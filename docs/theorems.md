@@ -2,11 +2,11 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2008 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2214 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
-- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 921 declarations
+- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1004 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 311 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 39 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 44 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 325 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 448 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -494,6 +494,96 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`EulerPentagonal.eulerCube_discrepancy_tendsto_one`](../NormalityChecker/EulerPentagonal.lean#L464) [GF-04](results.md#gf-04) | **Maximal discrepancy of Jacobi's triangular series (Track A2).** For every integer radix `b ≥ 2`, `D_N(eulerCubeSum b; b) → 1`. |
 | [`EulerPentagonal.eulerCube_preserves_discrepancy`](../NormalityChecker/EulerPentagonal.lean#L476) [GF-04](results.md#gf-04) | **Universal discrepancy preservation by Jacobi's triangular series (Track A2).** For every integer radix `b ≥ 2` and every real `x`, `D_N(x + eulerCubeSum b;… |
 | [`EulerPentagonal.cauchyConv_absMass_le`](../NormalityChecker/EulerPentagonal.lean#L497) [GF-04](results.md#gf-04) | **Cauchy convolution aggregate mass bound (Tracks A2 and B5).** For any integer sequences `a, c`, `absMass (cauchyConv a c) M ≤ (\|a 0\| + absMass a M) * (\|c 0\|… |
+
+### ExpansionArchitecture
+
+[`NormalityChecker/ExpansionArchitecture.lean`](../NormalityChecker/ExpansionArchitecture.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ExpansionArchitecture.carryStep_zero`](../NormalityChecker/ExpansionArchitecture.lean#L69) |  |
+| [`ExpansionArchitecture.carryStep_one`](../NormalityChecker/ExpansionArchitecture.lean#L71) |  |
+| [`ExpansionArchitecture.carryState_close`](../NormalityChecker/ExpansionArchitecture.lean#L84) | The two costs differ by at most one (`Δ ∈ {-1, 0, 1}`). |
+| [`ExpansionArchitecture.carryState_double`](../NormalityChecker/ExpansionArchitecture.lean#L93) |  |
+| [`ExpansionArchitecture.carryState_double_add_one`](../NormalityChecker/ExpansionArchitecture.lean#L97) |  |
+| [`ExpansionArchitecture.balancedCount_succ`](../NormalityChecker/ExpansionArchitecture.lean#L142) | Transition count `Z_{L+1} + Z_L = 2^L`. |
+| [`ExpansionArchitecture.blockWeightSum_succ`](../NormalityChecker/ExpansionArchitecture.lean#L152) | Block-weight recurrence `S_{L+1} = 2 S_L + Z_{L+1}`. |
+| [`ExpansionArchitecture.three_mul_balancedCount`](../NormalityChecker/ExpansionArchitecture.lean#L159) | `3 Z_L = 2^L + 2 (-1)^L`. |
+| [`ExpansionArchitecture.nine_mul_blockWeightSum`](../NormalityChecker/ExpansionArchitecture.lean#L169) [GF-58](results.md#gf-58) | **Exact integer form of the carry-coupled floor (`GF-51`, Theorem C4.3):** `9 ∑_{w < 2^L} h_L(w) = 3 L 2^L - 2^{L+1} + 2 (-1)^L`. |
+| [`ExpansionArchitecture.blockWeightSum_eq_carryFloor`](../NormalityChecker/ExpansionArchitecture.lean#L180) |  |
+| [`ExpansionArchitecture.blockWeight_average`](../NormalityChecker/ExpansionArchitecture.lean#L197) [GF-58](results.md#gf-58) | **The average block weight is the floor:** `(∑_{w < 2^L} h_L(w)) / (L 2^L) = m₁^{(2^L)}`. |
+| [`ExpansionArchitecture.carryFloor_values`](../NormalityChecker/ExpansionArchitecture.lean#L203) |  |
+| [`ExpansionArchitecture.blockWeightSum_eight`](../NormalityChecker/ExpansionArchitecture.lean#L209) [GF-58](results.md#gf-58) |  |
+| [`ExpansionArchitecture.signedPrefix_cast`](../NormalityChecker/ExpansionArchitecture.lean#L234) |  |
+| [`ExpansionArchitecture.pow_mul_eq_signedPrefix_add`](../NormalityChecker/ExpansionArchitecture.lean#L241) | `2^n x = P_n + T` with a tail `\|T\| ≤ 1`. |
+| [`ExpansionArchitecture.carry_mem`](../NormalityChecker/ExpansionArchitecture.lean#L264) | **Carry lemma (Theorem C4.3(a)):** for non-dyadic `x`, every signed binary representation has carries `P_n - ⌊2^n x⌋ ∈ {0, 1}`. |
+| [`ExpansionArchitecture.signed_digit_eq`](../NormalityChecker/ExpansionArchitecture.lean#L277) | **Two-state carry transition:** `s_{n+1} = β_{n+1} + c_{n+1} - 2 c_n`. |
+| [`ExpansionArchitecture.blockWeight_le_pathCost`](../NormalityChecker/ExpansionArchitecture.lean#L296) | **Automaton lower bound:** every carry path `e ∈ {0, 1}` through the block whose top `k` bits are `G k` costs at least `h_L(G L)`. |
+| [`ExpansionArchitecture.blockPrefix_div_two`](../NormalityChecker/ExpansionArchitecture.lean#L319) |  |
+| [`ExpansionArchitecture.blockPrefix_cast`](../NormalityChecker/ExpansionArchitecture.lean#L322) |  |
+| [`ExpansionArchitecture.blockPrefix_wordAt`](../NormalityChecker/ExpansionArchitecture.lean#L330) |  |
+| [`ExpansionArchitecture.binDigit_blockPrefix`](../NormalityChecker/ExpansionArchitecture.lean#L333) |  |
+| [`ExpansionArchitecture.blockWeight_wordAt_le`](../NormalityChecker/ExpansionArchitecture.lean#L343) | **Single-block bound:** the signed digits of one base-`2^L` block weigh at least `h_L` of the block's digit. |
+| [`ExpansionArchitecture.sum_blockWeight_le`](../NormalityChecker/ExpansionArchitecture.lean#L355) | **Block lower bound (Theorem C4.3(d)):** `∑_{r < M} h_L(d_r) ≤ ∑_{n < LM} \|s_{n+1}\|`, where `d_r` are the base-`2^L` digits of `x`. |
+| [`ExpansionArchitecture.tendsto_blockWeight_average`](../NormalityChecker/ExpansionArchitecture.lean#L368) | Simple normality in base `2^L` makes the average block weight tend to `L m₁^{(2^L)}`. |
+| [`ExpansionArchitecture.not_orderNormal_of_dyadic`](../NormalityChecker/ExpansionArchitecture.lean#L398) | Dyadic rationals are not simply normal in base `2^L` (`L ≥ 1`). |
+| [`ExpansionArchitecture.not_orderNormal_of_nonDyadic_light`](../NormalityChecker/ExpansionArchitecture.lean#L426) |  |
+| [`ExpansionArchitecture.not_orderNormal_of_light`](../NormalityChecker/ExpansionArchitecture.lean#L465) [GF-58](results.md#gf-58) | **Base-`2^L` simple-nonnormality criterion (`GF-51`, Theorem C4.3(d)):** if for infinitely many `N` some signed binary representation of `x` has weight at… |
+| [`ExpansionArchitecture.stonehamLag_succ`](../NormalityChecker/ExpansionArchitecture.lean#L482) |  |
+| [`ExpansionArchitecture.stonehamLag_zero`](../NormalityChecker/ExpansionArchitecture.lean#L485) |  |
+| [`ExpansionArchitecture.stonehamLag_one`](../NormalityChecker/ExpansionArchitecture.lean#L487) |  |
+| [`ExpansionArchitecture.stonehamLag_mul`](../NormalityChecker/ExpansionArchitecture.lean#L489) |  |
+| [`ExpansionArchitecture.one_le_stonehamLag_succ`](../NormalityChecker/ExpansionArchitecture.lean#L494) |  |
+| [`ExpansionArchitecture.le_stonehamLag`](../NormalityChecker/ExpansionArchitecture.lean#L497) |  |
+| [`ExpansionArchitecture.stonehamLag_sub_ge`](../NormalityChecker/ExpansionArchitecture.lean#L503) | `d_j - j ≥ c - 1` for `j ≥ 2`. |
+| [`ExpansionArchitecture.recipCoeff_zero`](../NormalityChecker/ExpansionArchitecture.lean#L521) |  |
+| [`ExpansionArchitecture.recipCoeff_succ`](../NormalityChecker/ExpansionArchitecture.lean#L523) |  |
+| [`ExpansionArchitecture.recipCoeff_modEq`](../NormalityChecker/ExpansionArchitecture.lean#L531) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Reciprocal Stoneham congruence (Theorem C3.1):** `h_n ≡ (-1)^n (mod c)` for every `c ≥ 2`. |
+| [`ExpansionArchitecture.recipCoeff_isCoprime`](../NormalityChecker/ExpansionArchitecture.lean#L582) |  |
+| [`ExpansionArchitecture.recipG_den`](../NormalityChecker/ExpansionArchitecture.lean#L589) | **Exact denominator (Theorem C3.1):** the reduced denominator of `g_n` is `c^n`. |
+| [`ExpansionArchitecture.padicValRat_recipG`](../NormalityChecker/ExpansionArchitecture.lean#L593) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Exact `p`-adic valuation:** `v_p(g_n) = -n` for every prime `p`. |
+| [`ExpansionArchitecture.recipG_zero`](../NormalityChecker/ExpansionArchitecture.lean#L597) |  |
+| [`ExpansionArchitecture.recipG_succ`](../NormalityChecker/ExpansionArchitecture.lean#L600) | The recursion of `g`: `g_n = -∑_{j ≥ 1, d_j ≤ n} c^{-j} g_{n - d_j}`. |
+| [`ExpansionArchitecture.stonehamA_mul_G`](../NormalityChecker/ExpansionArchitecture.lean#L621) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Reciprocal Stoneham series:** `A(u) G(u) = 1` coefficientwise, where `G(u) = ∑ g_n u^n`. |
+| [`ExpansionArchitecture.sum_abs_recipG_le`](../NormalityChecker/ExpansionArchitecture.lean#L661) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Elementary `ℓ¹` bound (Theorem C3.3):** `∑_{n ≤ N} \|g_n\| ≤ (c - 1)/(c - 2)` for `c ≥ 3`. |
+| [`ExpansionArchitecture.summable_abs_recipG`](../NormalityChecker/ExpansionArchitecture.lean#L694) |  |
+| [`ExpansionArchitecture.summable_recipG_mul_pow`](../NormalityChecker/ExpansionArchitecture.lean#L706) | **Absolute convergence on the closed unit disc (Theorem C3.3).** |
+| [`ExpansionArchitecture.pow_mul_lambertCoeff`](../NormalityChecker/ExpansionArchitecture.lean#L719) |  |
+| [`ExpansionArchitecture.lambertCoeffInt_modEq`](../NormalityChecker/ExpansionArchitecture.lean#L731) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Lambert coefficient theorem (Theorem C4.3):** `c^r c_r ≡ (-1)^{r+1} (mod c)` for `r ≥ 1`. |
+| [`ExpansionArchitecture.lambertCoeff_eq_div`](../NormalityChecker/ExpansionArchitecture.lean#L753) |  |
+| [`ExpansionArchitecture.lambertCoeff_den`](../NormalityChecker/ExpansionArchitecture.lean#L759) | **Exact denominator:** the reduced denominator of `c_r` is `c^r` (`r ≥ 1`). |
+| [`ExpansionArchitecture.padicValRat_lambertCoeff`](../NormalityChecker/ExpansionArchitecture.lean#L763) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) |  |
+| [`ExpansionArchitecture.abs_lambertCoeff_le`](../NormalityChecker/ExpansionArchitecture.lean#L769) | `\|c_r\| ≤ 1/(c - 2)` for `c ≥ 3`. |
+| [`ExpansionArchitecture.gauge_partial_sum`](../NormalityChecker/ExpansionArchitecture.lean#L798) | **Finite carry-gauge identity (Theorem A3.3):** for `δ₀ = 0` and `a'_n = a_n + b δ_n - δ_{n+1}`, `∑_{n ≤ N} a'_n b^{-n} = ∑_{n ≤ N} a_n b^{-n} - δ_{N+1}… |
+| [`ExpansionArchitecture.gauge_tendsto_iff`](../NormalityChecker/ExpansionArchitecture.lean#L814) | **Gauge transfer of values (Theorem A3.3):** along a gauge, the partial sums converge to the same value exactly when `δ_{N+1} b^{-N} → 0`. |
+| [`ExpansionArchitecture.gauge_hasSum_iff`](../NormalityChecker/ExpansionArchitecture.lean#L822) | `HasSum` form: for summable term sequences a growth-controlled gauge preserves the sum. |
+| [`ExpansionArchitecture.canonicalGauge_zero`](../NormalityChecker/ExpansionArchitecture.lean#L844) |  |
+| [`ExpansionArchitecture.canonicalGauge_succ`](../NormalityChecker/ExpansionArchitecture.lean#L847) |  |
+| [`ExpansionArchitecture.canonicalGauge_eq`](../NormalityChecker/ExpansionArchitecture.lean#L856) | The canonical gauge satisfies the gauge equation `a'_N = a_N + b δ_N - δ_{N+1}`. |
+| [`ExpansionArchitecture.gauge_unique`](../NormalityChecker/ExpansionArchitecture.lean#L862) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **Uniqueness of the gauge:** a solution with `δ₀ = 0` is the canonical gauge. |
+| [`ExpansionArchitecture.carry_gauge_iff`](../NormalityChecker/ExpansionArchitecture.lean#L873) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **Theorem A3.3 (exact integer carry-gauge theorem).** If the partial sums of `∑ a_n b^{-n}` converge to `x`, then those of `∑ a'_n b^{-n}` converge to `x`… |
+| [`ExpansionArchitecture.gauge_generating_sum`](../NormalityChecker/ExpansionArchitecture.lean#L897) | **Theorem A3.4 (generating-function form), truncated:** in every commutative ring and for every `z`, a gauge with `δ₀ = 0` gives `∑_{n ≤ N} (a'_n - a_n) z^n =… |
+| [`ExpansionArchitecture.subproduct_expand`](../NormalityChecker/ExpansionArchitecture.lean#L909) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **OP-12 subproduct expansion (Theorem A5.4(a)):** `∏_{j ∈ S} (1 + x^{s 2^j}) = ∑_{T ⊆ S} x^{s ∑_{j ∈ T} 2^j}`. |
+| [`ExpansionArchitecture.binary_sum_injective`](../NormalityChecker/ExpansionArchitecture.lean#L930) | **Uniqueness of binary representation:** `T ↦ ∑_{j ∈ T} 2^j` is injective on finite sets. |
+| [`ExpansionArchitecture.subproduct_exponent_injective`](../NormalityChecker/ExpansionArchitecture.lean#L953) | Binary uniqueness: distinct finite sets give distinct exponents `s ∑_{j ∈ T} 2^j`. |
+| [`ExpansionArchitecture.subproduct_coeff`](../NormalityChecker/ExpansionArchitecture.lean#L959) | **Exact `{0, 1}` coefficients (Theorem A5.4(a)):** the coefficient of `X^m` in `∏_{j ∈ S} (1 + X^{s 2^j})` is `1` if `m = s ∑_{j ∈ T} 2^j` for some `T ⊆ S`,… |
+| [`ExpansionArchitecture.subproduct_range`](../NormalityChecker/ExpansionArchitecture.lean#L970) | **Full subproduct (Theorem A5.4(a)):** `∏_{j < M} (1 + x^{s 2^j}) = ∑_{m < 2^M} x^{sm}`. |
+| [`ExpansionArchitecture.tendsto_subproduct`](../NormalityChecker/ExpansionArchitecture.lean#L979) |  |
+| [`ExpansionArchitecture.tendsto_op12_product`](../NormalityChecker/ExpansionArchitecture.lean#L987) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **OP-12 full product:** `∏_{j ≥ 0} (1 + b^{-s 2^j}) = b^s/(b^s - 1)` (limit of partial products). |
+| [`ExpansionArchitecture.normal_mul_rat_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1009) [GF-62](results.md#gf-62) | Multiplication by a nonzero rational preserves and reflects normality in every base `b ≥ 2`. |
+| [`ExpansionArchitecture.normal_affine_rat_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1018) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | **Rational-affine invariance of normality:** `x ↦ a + c x` (`a, c ∈ ℚ`, `c ≠ 0`). |
+| [`ExpansionArchitecture.quadratic_field_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1023) | **Field-level normality equivalence for `ℚ(√D)`.** |
+| [`ExpansionArchitecture.quadratic_field_all_irrationals_equiv`](../NormalityChecker/ExpansionArchitecture.lean#L1028) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | Any two elements `a + c√D` with `c ≠ 0` share their base-`b` normality status. |
+| [`ExpansionArchitecture.quadratic_field_irrational_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1035) | Every irrational element of `ℚ(√D)` has the normality status of `√D`. |
+| [`ExpansionArchitecture.quadratic_irrational_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1042) | For non-square `D`, `a + c√D` is irrational exactly when `c ≠ 0`. |
+| [`ExpansionArchitecture.quadratic_inv_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1049) | Inversion inside `ℚ(√D)`: `(a + c√D)^{-1}` has the normality status of `√D` when `c ≠ 0` and `a² - D c² ≠ 0`. |
+| [`ExpansionArchitecture.pell_unit_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1066) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | **Pell-unit multiplication invariance:** `u + v√D` with `v ≠ 0` has the status of `√D`. |
+| [`ExpansionArchitecture.pellPow_spec`](../NormalityChecker/ExpansionArchitecture.lean#L1078) |  |
+| [`ExpansionArchitecture.pellPow_conj_spec`](../NormalityChecker/ExpansionArchitecture.lean#L1087) |  |
+| [`ExpansionArchitecture.pellPow_norm`](../NormalityChecker/ExpansionArchitecture.lean#L1097) | The norm is multiplicative: `A_n² - D B_n² = (u² - D v²)^n`. |
+| [`ExpansionArchitecture.pellPow_snd_ne_zero`](../NormalityChecker/ExpansionArchitecture.lean#L1105) | For a Pell unit with `v ≠ 0` and `D ≥ 2`, no positive power is rational: `B_n ≠ 0`. |
+| [`ExpansionArchitecture.pell_pow_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1137) | **Pell powers:** for a unit `u² - D v² = ±1` with `v ≠ 0` and every `n ≥ 1`, `(u + v√D)^n` has the base-`b` normality status of `√D`. |
+| [`ExpansionArchitecture.pell_zpow_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1147) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | **Pell powers, all nonzero integer exponents.** |
 
 ### FourierTest
 
@@ -3612,6 +3702,136 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`HankelLogTwo.bbpHankel_clean_decomposition`](../NormalityChecker/HankelDeterminants.lean#L1051) [GF-50](results.md#gf-50) | **`B4`, clean prime-centred BBP window.** With integer shifts `m i j = 2^(i+j) m_M`, the real image of `bbpHankel p r` is `ε • v vᵀ - K(p - r + 1, r)`. |
 | [`HankelLogTwo.tailMatrix_sub_det`](../NormalityChecker/HankelDeterminants.lean#L1060) | **Matrix determinant lemma for `K`.** `det (K - ε • v vᵀ) = det K * (1 - ε vᵀ K⁻¹ v)`. |
 | [`HankelLogTwo.cleanWindow_det`](../NormalityChecker/HankelDeterminants.lean#L1080) [GF-50](results.md#gf-50) | **`B4`, determinant of the clean window** (Proposition 4.1(3)): `det (ε • v vᵀ - K) = (-1)^r det K (1 - ε vᵀ K⁻¹ v)`. |
+
+### LambertDisjunctivity
+
+[`NormalityChecker/LambertDisjunctivity.lean`](../NormalityChecker/LambertDisjunctivity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertDisjunctivity.Disjunctive.exists`](../NormalityChecker/LambertDisjunctivity.lean#L91) |  |
+| [`LambertDisjunctivity.Disjunctive.infinite`](../NormalityChecker/LambertDisjunctivity.lean#L96) |  |
+| [`LambertDisjunctivity.disjunctive_of_infinite`](../NormalityChecker/LambertDisjunctivity.lean#L104) |  |
+| [`LambertDisjunctivity.isLambertCoeff_tau`](../NormalityChecker/LambertDisjunctivity.lean#L125) |  |
+| [`LambertDisjunctivity.tauOdd_nonneg`](../NormalityChecker/LambertDisjunctivity.lean#L134) |  |
+| [`LambertDisjunctivity.tauOdd_le_card_divisors`](../NormalityChecker/LambertDisjunctivity.lean#L138) |  |
+| [`LambertDisjunctivity.tauOdd_of_odd`](../NormalityChecker/LambertDisjunctivity.lean#L142) |  |
+| [`LambertDisjunctivity.tauOdd_mul_of_coprime`](../NormalityChecker/LambertDisjunctivity.lean#L148) |  |
+| [`LambertDisjunctivity.isLambertCoeff_tauOdd`](../NormalityChecker/LambertDisjunctivity.lean#L181) |  |
+| [`LambertDisjunctivity.isLambertCoeff_aPlus`](../NormalityChecker/LambertDisjunctivity.lean#L188) |  |
+| [`LambertDisjunctivity.erdosBorweinPow_eq_lambertSeries`](../NormalityChecker/LambertDisjunctivity.lean#L216) |  |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_eq_lambertSeries`](../NormalityChecker/LambertDisjunctivity.lean#L222) |  |
+| [`LambertDisjunctivity.tauOdd_eq_sub`](../NormalityChecker/LambertDisjunctivity.lean#L227) | `τ_odd(n) = τ(n) - [2 ∣ n] τ(n/2)`. |
+| [`LambertDisjunctivity.erdosBorweinPow_eq_odd_add`](../NormalityChecker/LambertDisjunctivity.lean#L270) | `E(2^k) = E_odd(2^k) + E(2^{2k})`. |
+| [`LambertDisjunctivity.erdosBorweinOddPow_eq_tauOdd_series`](../NormalityChecker/LambertDisjunctivity.lean#L284) | **Lambert expansion of `E_odd(2^k)`:** `E_odd(2^k) = ∑_{n ≥ 1} τ_odd(n) 2^{-kn}`. |
+| [`LambertDisjunctivity.erdosBorweinOddPow_eq_lambertSeries`](../NormalityChecker/LambertDisjunctivity.lean#L324) |  |
+| [`LambertDisjunctivity.oddTarget_guardBit`](../NormalityChecker/LambertDisjunctivity.lean#L333) | **Odd-target guard bit (sharp on `[-1, 1)`).** If `W` is odd, `0 ≤ W < 2^m`, `2^m ∣ A` and `-1 ≤ ε < 1`, then `⌊A + W + ε⌋ mod 2^m ∈ {W - 1, W}`; dropping the… |
+| [`LambertDisjunctivity.guardBit_middle_bits`](../NormalityChecker/LambertDisjunctivity.lean#L375) | The guard-bit encoding `W = 2^{ℓ+1} + 2 w + 1` (binary `1 w 1`): its middle `ℓ` bits read `w` whatever the signed perturbation `ε ∈ [-1, 1)`. |
+| [`LambertDisjunctivity.summable_abs_coeff_shift`](../NormalityChecker/LambertDisjunctivity.lean#L407) | Summability of `∑ \|c(a + n + 1)\| 2^{-k(n+1)}` for coefficients dominated by `τ`. |
+| [`LambertDisjunctivity.summable_coeff_div`](../NormalityChecker/LambertDisjunctivity.lean#L427) |  |
+| [`LambertDisjunctivity.wordAt_lambertSeries_of_planted`](../NormalityChecker/LambertDisjunctivity.lean#L439) | **Planted-coefficient digit lemma.** Let `x = ∑_{m ≥ 1} c(m) 2^{-km}`. |
+| [`LambertDisjunctivity.card_filter_dvd_affine_le`](../NormalityChecker/LambertDisjunctivity.lean#L558) | If `gcd(a, b) = 1`, at most `T/q + 1` of the `t < T` satisfy `q ∣ a + b t`. |
+| [`LambertDisjunctivity.card_filter_dvd_affine_le_real`](../NormalityChecker/LambertDisjunctivity.lean#L592) | Real form of `card_filter_dvd_affine_le`. |
+| [`LambertDisjunctivity.card_divisors_le_two_mul_small`](../NormalityChecker/LambertDisjunctivity.lean#L600) | Divisor pairing: `τ(n) ≤ 2 #{d ≤ √X : d ∣ n}` for `n ≤ X`. |
+| [`LambertDisjunctivity.sum_Icc_one_div_le`](../NormalityChecker/LambertDisjunctivity.lean#L636) | `∑_{d ≤ D} 1/d ≤ 1 + log D`. |
+| [`LambertDisjunctivity.sum_card_divisors_affine_le`](../NormalityChecker/LambertDisjunctivity.lean#L644) | **Coprime progression divisor sum.** If `gcd(a, b) = 1` and `a + b t ≤ X` for `t < T`, then `∑_{t < T} τ(a + b t) ≤ 2 (T H_D + D)` with `D = ⌊√X⌋` and `H_D =… |
+| [`LambertDisjunctivity.card_divisors_mul_le`](../NormalityChecker/LambertDisjunctivity.lean#L672) | `τ(m n) ≤ τ(m) τ(n)`. |
+| [`LambertDisjunctivity.sum_card_divisors_affine_le_gcd`](../NormalityChecker/LambertDisjunctivity.lean#L679) | **Progression divisor sum with a common factor.** For `b > 0` and `a + b t ≤ X` (`t < T`), `∑_{t < T} τ(a + b t) ≤ gcd(a, b) · 2 (T H_D + D)`. |
+| [`LambertDisjunctivity.sum_Icc_five_inv_sq_le`](../NormalityChecker/LambertDisjunctivity.lean#L713) | `∑_{5 ≤ n ≤ D} 1/n² ≤ 1/4`. |
+| [`LambertDisjunctivity.card_filter_not_squarefree_affine_le`](../NormalityChecker/LambertDisjunctivity.lean#L742) | **Squarefree sieve on a progression.** If `gcd(a, b) = 1`, `6 ∣ b` and `a + b t ≤ X` for `t < T`, then at most `T/4 + √X` of the `t < T` have `a + b t` not… |
+| [`LambertDisjunctivity.prod_dvd_of_coprime_of_dvd`](../NormalityChecker/LambertDisjunctivity.lean#L816) |  |
+| [`LambertDisjunctivity.card_divisors_prime`](../NormalityChecker/LambertDisjunctivity.lean#L829) |  |
+| [`LambertDisjunctivity.card_divisors_prod_primes`](../NormalityChecker/LambertDisjunctivity.lean#L834) | `τ` of a product of distinct primes. |
+| [`LambertDisjunctivity.two_pow_card_dvd_coeff`](../NormalityChecker/LambertDisjunctivity.lean#L856) | **Peeling lemma.** If distinct odd primes `p_i` (`i ∈ S`) each divide `n` exactly once, then `2^{\|S\|}` divides every Lambert coefficient `c(n)`. |
+| [`LambertDisjunctivity.sigmaIdx_of_lt`](../NormalityChecker/LambertDisjunctivity.lean#L891) |  |
+| [`LambertDisjunctivity.sigmaIdx_pos`](../NormalityChecker/LambertDisjunctivity.lean#L894) |  |
+| [`LambertDisjunctivity.sigmaIdx_le`](../NormalityChecker/LambertDisjunctivity.lean#L897) |  |
+| [`LambertDisjunctivity.sigmaIdx_of_mem_block`](../NormalityChecker/LambertDisjunctivity.lean#L910) |  |
+| [`LambertDisjunctivity.plantM_eq`](../NormalityChecker/LambertDisjunctivity.lean#L941) |  |
+| [`LambertDisjunctivity.isPlanted_add_mul`](../NormalityChecker/LambertDisjunctivity.lean#L949) |  |
+| [`LambertDisjunctivity.exists_isPlanted`](../NormalityChecker/LambertDisjunctivity.lean#L963) | **Square-modulus CRT planting (existence).** |
+| [`LambertDisjunctivity.dvd_and_not_sq_dvd_of_modEq`](../NormalityChecker/LambertDisjunctivity.lean#L1021) | From `m ≡ c + p (mod p²)`: `p ∣ m - c` and `p² ∤ m - c` (in `ℤ`). |
+| [`LambertDisjunctivity.pow_dvd_and_not_of_modEq`](../NormalityChecker/LambertDisjunctivity.lean#L1037) |  |
+| [`LambertDisjunctivity.IsPlanted.odd`](../NormalityChecker/LambertDisjunctivity.lean#L1052) |  |
+| [`LambertDisjunctivity.IsPlanted.prime_facts`](../NormalityChecker/LambertDisjunctivity.lean#L1054) |  |
+| [`LambertDisjunctivity.IsPlanted.not_dvd_add`](../NormalityChecker/LambertDisjunctivity.lean#L1060) | A planted prime `p_i` divides `m + j` only if `p_i ∣ σ(i) + j`. |
+| [`LambertDisjunctivity.IsPlanted.dvd_P`](../NormalityChecker/LambertDisjunctivity.lean#L1072) |  |
+| [`LambertDisjunctivity.IsPlanted.plantG_dvd`](../NormalityChecker/LambertDisjunctivity.lean#L1080) |  |
+| [`LambertDisjunctivity.IsPlanted.coprime_cofactor`](../NormalityChecker/LambertDisjunctivity.lean#L1091) | The cofactor `u = m / G₀` is coprime to `b₀ = 6 P₀ Q`. |
+| [`LambertDisjunctivity.IsPlanted.card_divisors_eq`](../NormalityChecker/LambertDisjunctivity.lean#L1138) | `τ(m) = W · 2^r · τ(u)`. |
+| [`LambertDisjunctivity.IsPlanted.two_pow_dvd_block`](../NormalityChecker/LambertDisjunctivity.lean#L1170) | Each block coefficient `c(m - s)`, `1 ≤ s ≤ R`, is divisible by `2^R`. |
+| [`LambertDisjunctivity.IsPlanted.gcd_dvd`](../NormalityChecker/LambertDisjunctivity.lean#L1199) | Near-tail gcd control: `gcd(m + j + 1, M₀) ∣ 2 · 3^W` when every planted prime exceeds `R + j + 1`. |
+| [`LambertDisjunctivity.tsum_one_div_two_pow_succ`](../NormalityChecker/LambertDisjunctivity.lean#L1218) |  |
+| [`LambertDisjunctivity.summable_one_div_two_pow_succ`](../NormalityChecker/LambertDisjunctivity.lean#L1223) |  |
+| [`LambertDisjunctivity.tsum_succ_div_two_pow_succ`](../NormalityChecker/LambertDisjunctivity.lean#L1228) |  |
+| [`LambertDisjunctivity.tsum_abs_tail_le`](../NormalityChecker/LambertDisjunctivity.lean#L1244) | **Tail split.** `∑_{j ≥ 0} \|c(m + j + 1)\| 2^{-k(j+1)} ≤ ∑_{j < S₂} τ(m + j + 1) 2^{-(j+1)} + (m + S₂ + 2) 2^{-S₂}`. |
+| [`LambertDisjunctivity.sum_range_one_div_two_pow_succ_le`](../NormalityChecker/LambertDisjunctivity.lean#L1316) | `∑_{j < S} 2^{-(j+1)} ≤ 1`. |
+| [`LambertDisjunctivity.card_divisors_of_squarefree`](../NormalityChecker/LambertDisjunctivity.lean#L1322) |  |
+| [`LambertDisjunctivity.IsPlanted.wordAt_eq`](../NormalityChecker/LambertDisjunctivity.lean#L1338) | **Occurrence of the planted word.** If `m` is planted, its cofactor `u = m/G₀` is squarefree with `τ(u) < 2^{R - r - ℓ - 1}`, the near tail is below `2^r/2`… |
+| [`LambertDisjunctivity.sum_badness_le`](../NormalityChecker/LambertDisjunctivity.lean#L1382) | **Averaging bound (Markov).** Sum over `t < T` of the badness `[u(t) not squarefree] + τ(u(t))/B₁ + (near tail of m₀(t))/B₂`. |
+| [`LambertDisjunctivity.planted_good_shifts`](../NormalityChecker/LambertDisjunctivity.lean#L1446) | **Good shifts of the planted residue.** For the CRT solution `m₁ < M₀` and every `t < T`: the badness is nonnegative, its sum is at most `badBound`, and every… |
+| [`LambertDisjunctivity.exists_occurrence_of_params`](../NormalityChecker/LambertDisjunctivity.lean#L1549) | **Core planting theorem.** Under explicit size conditions on the parameters, some shift `m₀(t) = m★ + M₀ t` (`t < T`) of the CRT solution is good, and the… |
+| [`LambertDisjunctivity.count_occurrences_of_params`](../NormalityChecker/LambertDisjunctivity.lean#L1584) | **Core counting theorem.** If moreover the averaged badness is at most `T/2`, then the word `w` occurs at least `T/2` times among the first `kX` binary digits… |
+| [`LambertDisjunctivity.eventually_mul_pow_four_lt_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L1676) |  |
+| [`LambertDisjunctivity.paramB_le`](../NormalityChecker/LambertDisjunctivity.lean#L1695) |  |
+| [`LambertDisjunctivity.exists_param`](../NormalityChecker/LambertDisjunctivity.lean#L1709) | Choice of the free parameter `r`. |
+| [`LambertDisjunctivity.exists_bertrand_primes`](../NormalityChecker/LambertDisjunctivity.lean#L1744) | Bertrand primes `p_i ∈ (y 2^i, y 2^{i+1}]`. |
+| [`LambertDisjunctivity.plantM_le_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L1755) |  |
+| [`LambertDisjunctivity.sum_Icc_cube_le`](../NormalityChecker/LambertDisjunctivity.lean#L1780) |  |
+| [`LambertDisjunctivity.badness_lt_of_bounds`](../NormalityChecker/LambertDisjunctivity.lean#L1801) | The final real inequality of the averaging step. |
+| [`LambertDisjunctivity.lambertSeries_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1832) | **Unconditional base-2 disjunctivity of every Lambert series `∑ c(m) 2^{-km}` whose coefficients satisfy `IsLambertCoeff` (in particular `τ`, `τ_odd` and… |
+| [`LambertDisjunctivity.erdosBorweinPow_disjunctive_base2`](../NormalityChecker/LambertDisjunctivity.lean#L1907) [GF-57](results.md#gf-57) | **`E(2^k)` is disjunctive in base 2 for every `k ≥ 1`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_disjunctive_base2`](../NormalityChecker/LambertDisjunctivity.lean#L1913) [GF-57](results.md#gf-57) | **`E_odd(2^k)` is disjunctive in base 2 for every `k ≥ 1`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_base2`](../NormalityChecker/LambertDisjunctivity.lean#L1919) [GF-57](results.md#gf-57) | **`E_+(2^k)` is disjunctive in base 2 for every `k ≥ 1`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_one`](../NormalityChecker/LambertDisjunctivity.lean#L1925) | `E_odd(2)` agrees with the repository constant `erdosBorweinOdd = ∑_{m odd} 1/(2^m - 1)`. |
+| [`LambertDisjunctivity.bc37_erdosBorwein_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1951) [GF-57](results.md#gf-57) | **`BC-37`:** the Erdős–Borwein constant `E = ∑ 1/(2^n - 1)` is disjunctive in base 2. |
+| [`LambertDisjunctivity.bc38_erdosBorweinOdd_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1955) [GF-57](results.md#gf-57) | **`BC-38`:** `E_odd = ∑_{n odd} 1/(2^n - 1)` is disjunctive in base 2. |
+| [`LambertDisjunctivity.bc39_erdosBorweinPlus_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1961) [GF-57](results.md#gf-57) | **`BC-39`:** `E_+ = ∑ 1/(2^n + 1)` is disjunctive in base 2. |
+| [`LambertDisjunctivity.lambert_families_word_infinite`](../NormalityChecker/LambertDisjunctivity.lean#L1965) | Every binary word occurs infinitely often in `E(2^k)`, `E_odd(2^k)` and `E_+(2^k)`. |
+| [`LambertDisjunctivity.wordAt_two_pow_eq`](../NormalityChecker/LambertDisjunctivity.lean#L1977) | **Block identity.** A base-`2^s` word of length `L` at position `q` is the binary word of length `sL` at position `sq`. |
+| [`LambertDisjunctivity.wordAt_prefix`](../NormalityChecker/LambertDisjunctivity.lean#L1984) | **Prefix extraction.** |
+| [`LambertDisjunctivity.wordAt_suffix`](../NormalityChecker/LambertDisjunctivity.lean#L1995) | **Suffix extraction.** |
+| [`LambertDisjunctivity.spacerWord_lt`](../NormalityChecker/LambertDisjunctivity.lean#L2031) |  |
+| [`LambertDisjunctivity.wordAt_of_spacer`](../NormalityChecker/LambertDisjunctivity.lean#L2044) | **Spacer alignment.** If the spacer super-word occurs at binary position `n`, then `u` occurs at every position `n + i(m+1)`, `i ≤ j`. |
+| [`LambertDisjunctivity.alignPos_spec`](../NormalityChecker/LambertDisjunctivity.lean#L2072) |  |
+| [`LambertDisjunctivity.wordAt_alignPos`](../NormalityChecker/LambertDisjunctivity.lean#L2080) | **Spacer alignment (quantitative form).** A binary occurrence of `(u 0)^{s-1} u` at position `n` yields the base-`2^s` word `u` at position `alignPos s L n`. |
+| [`LambertDisjunctivity.disjunctive_two_pow_of_disjunctive_two`](../NormalityChecker/LambertDisjunctivity.lean#L2099) | **Binary disjunctivity implies disjunctivity in every radix `2^s`.** |
+| [`LambertDisjunctivity.disjunctive_two_of_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2113) | **Disjunctivity in radix `2^s` implies binary disjunctivity.** |
+| [`LambertDisjunctivity.disjunctive_two_pow_iff`](../NormalityChecker/LambertDisjunctivity.lean#L2130) [GF-57](results.md#gf-57) | **Related-radix equivalence:** for every `s ≥ 1`, disjunctivity in base `2^s` is equivalent to binary disjunctivity. |
+| [`LambertDisjunctivity.erdosBorweinPow_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2135) [GF-57](results.md#gf-57) | **`E(2^k)` is disjunctive in every radix `2^s`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2140) [GF-57](results.md#gf-57) | **`E_odd(2^k)` is disjunctive in every radix `2^s`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2145) [GF-57](results.md#gf-57) | **`E_+(2^k)` is disjunctive in every radix `2^s`.** |
+| [`LambertDisjunctivity.erdosBorweinPow_disjunctive_nonnormal`](../NormalityChecker/LambertDisjunctivity.lean#L2153) [GF-57](results.md#gf-57) | **`E(2^k)` (`k ≥ 3`) is disjunctive but not normal in every radix `2^s`.** Combines the planting theorem with the kernel-verified simple nonnormality of… |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_nonnormal_two`](../NormalityChecker/LambertDisjunctivity.lean#L2159) [GF-57](results.md#gf-57) | **`E_+(2^k)` (`k ≥ 3`) is disjunctive but not normal in base 2.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_nonnormal_four`](../NormalityChecker/LambertDisjunctivity.lean#L2165) [GF-57](results.md#gf-57) | **`E_+(2^k)` (`k ≥ 3`) is disjunctive but not normal in base 4.** |
+| [`LambertDisjunctivity.badBound_le_half`](../NormalityChecker/LambertDisjunctivity.lean#L2173) | The averaged badness is at most `T/2` under logarithmic size conditions. |
+| [`LambertDisjunctivity.tendsto_nat_log_two`](../NormalityChecker/LambertDisjunctivity.lean#L2209) |  |
+| [`LambertDisjunctivity.eventually_two_mul_add_le_two_pow_half`](../NormalityChecker/LambertDisjunctivity.lean#L2213) |  |
+| [`LambertDisjunctivity.sum_Icc_sqrt_le`](../NormalityChecker/LambertDisjunctivity.lean#L2226) |  |
+| [`LambertDisjunctivity.pow_conditions_of_bound`](../NormalityChecker/LambertDisjunctivity.lean#L2246) |  |
+| [`LambertDisjunctivity.div_two_pow_le_half_div`](../NormalityChecker/LambertDisjunctivity.lean#L2267) |  |
+| [`LambertDisjunctivity.wordCount_ge_of_logs`](../NormalityChecker/LambertDisjunctivity.lean#L2292) | **Quantitative core.** Under logarithmic size conditions on `X`, the word `w` occurs at least `X / 2^{B + 3}` times among the first `kX` binary digits, where… |
+| [`LambertDisjunctivity.lambertSeries_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2437) | **Quantitative base-2 occurrence bound.** For every word `w` of length `ℓ`, there is a constant `c₀` such that, for all large `X`, the word occurs at least `X… |
+| [`LambertDisjunctivity.wordCount_mono`](../NormalityChecker/LambertDisjunctivity.lean#L2459) |  |
+| [`LambertDisjunctivity.lambertSeries_wordCount_ge_prefix`](../NormalityChecker/LambertDisjunctivity.lean#L2467) | **Quantitative base-2 occurrence bound in prefix form.** For every word `w` of length `ℓ` there is a constant `C` with `wordCount ≥ N / 2^{C (⌊log₂ ⌊log₂ N⌋⌋… |
+| [`LambertDisjunctivity.wordCount_spacer_le`](../NormalityChecker/LambertDisjunctivity.lean#L2528) | **Quantitative spacer transfer (T3).** For every real `x`, `s ≥ 1` and `N`: `#{binary occurrences of (u 0)^{s-1} u starting below sN} ≤ s · #{base-2^s… |
+| [`LambertDisjunctivity.wordCount_two_pow_ge_spacer`](../NormalityChecker/LambertDisjunctivity.lean#L2575) | Real form of the quantitative transfer: `Occ_{2^s}(v) ≥ Occ_2(w*)/s`. |
+| [`LambertDisjunctivity.lambertSeries_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2590) | **Quantitative base-`2^s` bound for every `IsLambertCoeff` series.** Every base-`2^s` word of length `L` occurs at least `N / 2^{C (⌊log₂⌊log₂(sN)⌋⌋ + 1)⁴}`… |
+| [`LambertDisjunctivity.erdosBorweinPow_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2612) | **Quantitative binary occurrence bound for `E(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2619) | **Quantitative binary occurrence bound for `E_odd(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2626) | **Quantitative binary occurrence bound for `E_+(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPow_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2633) | **Quantitative base-`2^s` occurrence bound for `E(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2641) | **Quantitative base-`2^s` occurrence bound for `E_odd(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2649) | **Quantitative base-`2^s` occurrence bound for `E_+(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPow_eq_tsum_divisors`](../NormalityChecker/LambertDisjunctivity.lean#L2658) |  |
+| [`LambertDisjunctivity.erdosBorweinOddPow_eq_tsum_oddDivisors`](../NormalityChecker/LambertDisjunctivity.lean#L2662) |  |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_eq_tsum_aPlus`](../NormalityChecker/LambertDisjunctivity.lean#L2667) |  |
+| [`LambertDisjunctivity.natLog_two_mul_log_le`](../NormalityChecker/LambertDisjunctivity.lean#L2673) |  |
+| [`LambertDisjunctivity.eventually_two_pow_loglog_le_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2681) | `2^{C (⌊log₂⌊log₂ N⌋⌋ + 1)⁴} ≤ exp(16 C (log log N)⁴)` for all large `N`. |
+| [`LambertDisjunctivity.lambertSeries_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2730) | **Quantitative occurrence bound, exponential form.** For every `IsLambertCoeff` series and every binary word there is `C > 0` with `wordCount ≥ N exp(-C (log… |
+| [`LambertDisjunctivity.erdosBorweinPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2757) [GF-57](results.md#gf-57) | **`E(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2765) [GF-57](results.md#gf-57) | **`E_odd(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2773) [GF-57](results.md#gf-57) | **`E_+(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
 
 ### LogarithmBands
 

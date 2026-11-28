@@ -157,3 +157,5 @@ public import NormalityChecker.Phase24Cores
 public import NormalityChecker.NafGeometricTransfer
 public import NormalityChecker.HankelDeterminants
 public import NormalityChecker.ToeplitzDeterminants
+public import NormalityChecker.LambertDisjunctivity
+public import NormalityChecker.ExpansionArchitecture

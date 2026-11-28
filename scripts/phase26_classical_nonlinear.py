@@ -147,14 +147,14 @@ def section_F2():
             # |lambda_n| in [(13/15) E_b b^{-e_n}, 2 b^{-e_n}]  (b^{-e_n} handled via squares)
             lo_abs = min(abs(lam_lo), abs(lam_hi)) if lam_lo * lam_hi > 0 else Fr(0)
             hi_abs = max(abs(lam_lo), abs(lam_hi))
-            # compare squares to avoid half-integer exponents: x >= c b^{-e}  <=>  x^2 b^{2e} >= c^2
+            # compare squares to avoid half-integer exponents: x >= c b^{-e}  <=>  x^2 b^{2e} >= c^2 (outward: use Ehi)
             two_e = (3 * n + 2) * (n + 1)
-            check(lo_abs ** 2 * b ** two_e >= (Fr(13, 15) * Elo) ** 2, S, f"lam lower b={b} n={n}")
+            check(lo_abs ** 2 * b ** two_e >= (Fr(13, 15) * Ehi) ** 2, S, f"lam lower b={b} n={n}")
             check(hi_abs ** 2 * b ** two_e <= 4, S, f"lam upper b={b} n={n}")
             f = 2 * n * n + n
             check(abs(Q) <= 3 * b ** f, S, "Q upper")
-            # Thm 2.1(3) (repaired, review m1): ||Q_n| - b^f| <= b^f P_b / (b^{n+1} - 1), P_b <= 1/Elo
-            check(abs(abs(Q) - b ** f) * (b ** (n + 1) - 1) * Elo <= b ** f, S, "Q deviation bound")
+            # Thm 2.1(3) (outward: P_b = 1/E_b >= 1/Ehi, so |Q - b^f| <= b^f/(Ehi (b^{n+1}-1)) certifies <= b^f P_b/(b^{n+1}-1))
+            check(abs(abs(Q) - b ** f) * (b ** (n + 1) - 1) * Ehi <= b ** f, S, "Q deviation bound")
             if n >= 2:
                 check(2 * abs(Q) >= b ** f, S, "Q lower (n >= 2)")
             # the sign of lambda_n is (-1)^{2n+1} = negative (first tail term dominates)
@@ -197,6 +197,7 @@ def section_F2():
         n = 2
         while 16 * A * A > b ** ((3 * n + 2) * (n + 1)):
             n += 1
+        check((A * Elo - B) * (A * Ehi - B) > 0, S, f"measure interval excludes B for A={A}")
         dist = min(abs(A * Elo - B), abs(A * Ehi - B))
         bound = min(Fr(1, 2 * abs(Qn(b, n))), Fr(1, 2 * abs(Qn(b, n + 1))))
         check(dist >= bound, S, f"measure chain A={A}")
@@ -206,6 +207,7 @@ def section_F2():
         Elo, Ehi = E_enclosure(b, 70)
         for g in range(1, 400):
             k1 = min(x for x in pent if x > g)
+            check(frac_floor(b ** g * Elo) == frac_floor(b ** g * Ehi), S, f"isolation integer guard b={b} g={g}")
             lo = min(dist_int(b ** g * Elo), dist_int(b ** g * Ehi))
             check(2 * lo * b ** (k1 - g) >= 1, S, f"isolation b={b} g={g}")
             # and the gap g_{k+1} - g_k <= 2 i + 1 <= sqrt(8 g / 3) + 2
