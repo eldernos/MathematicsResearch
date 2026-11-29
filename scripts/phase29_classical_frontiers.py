@@ -1061,7 +1061,7 @@ def section_b3_ln2_coupling() -> dict:
 
     # Wait: at n0 = 300, xt_300 = s_300 + delta_0 = 2^300 y_0 - T_300, where T_300 ~ 1/301!
     # So ||xt_300|| ~ 1/301 (about 8 bits), while ||2^300 y_0|| = |2^300 ln 2 - x_tr0| < 2^{-177}!
-    # Check BOTH the real-orbit functional on 2^n y_i (where k=2 covers 375/375 = 100%!) AND
+    # Check the separate local orbits y_0 and y_1 on their respective blocks AND
     # the BBP-state distance ||xt_n|| < 1/(n+1) + 2^{-20} throughout!
     e_y0 = block_data[0]["err_tr_max"]
     e_y1 = block_data[1]["err_tr_max"]
