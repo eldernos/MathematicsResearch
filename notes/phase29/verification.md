@@ -70,3 +70,19 @@ The reports retain the findings against the drafts they reviewed. In Track A, th
 Track B now gives the six primes and 23 prime/rank windows behind the 69 Hankel tests, the two correct CC-08 residue classes, and the tested range for the quiet-band congruences. The finite two-block example is distinguished from the infinite reset theorem. The Pell check uses the theorem’s value 7 for the maximum return-gap bound at height 5. The folding proof gives the rational-approximation constants for both affine images. Section 4.4 was checked against §§3–4 and Appendix A of Stephan’s preprint, including the dyadic shift, the smooth map and the two external Lean hypotheses. [Original Track B review](reviews/track-b-review.md) · [Revised proof](classical-targeted-frontiers.md) · [Stephan’s primary text](https://arxiv.org/html/2610.21899v1)
 
 The E*(4) paper audit depends on an unrefereed external input. Only the carry implication with its explicit hypotheses is kernel-verified. The finite distribution identities have a separate formal proof. Cross-model review is not independent human peer review. [E*(4) reconstruction](reviews/audit-e-star-4.md) · [Finite distribution review](reviews/track-e3-review.md) · [Formal statements](../../NormalityChecker/ConstraintSynthesis.lean)
+
+## Reproducible candidate manuscript builds
+
+Hail built the seven existing candidates twice from an isolated copy of commit `80e547a`. Both passes used the repository’s `papers/build.sh` with explicit candidate directory names, fresh TeX output directories and `SOURCE_DATE_EPOCH=1795547923`. Each build resolved its citations and cross-references. All seven pairs had identical SHA-256 hashes. These builds cover the existing texts. The proposed XIV and XVI v2.0 revisions belong to Phase 30.
+
+```text
+af463261427fc89e8bff72cf6c35d88baa01423d9a72a87cb054cef814b7a4c6  papers/07-synthetic-expansions-v2/paper.pdf
+5cbc3437b5829484ca7397eae371770fd960d82468497c0243376c66cd73a74e  papers/11-generating-functions-digits/paper.pdf
+9f7dfe6a0efadcc8579506b793ca177e1861003ddc1de13d106a7e01f22ffaea  papers/12-all-prime-normality-exponents/paper.pdf
+778e4108bd2bd34be0e0cdfa06ed4939d27be0f0b8479e80f87c6edec553c793  papers/13-reciprocals-and-kernel-tower/paper.pdf
+819fedf564cbed01ef4b29effdef6f79bed7eefbe6ce43305c4df9a5edf1d5f2  papers/14-dense-digit-mass-lambert/paper.pdf
+4b4cfeeed99f47464d4de934376878e1460d972663f2b4aabcf0d63a9e5c9c16  papers/15-reciprocal-discrepancy-spectra/paper.pdf
+f04e16a82f0e14f09922350623ee058cfb7e80a6170a007be6f7a7099c51ae81  papers/16-computable-badly-approx-normality/paper.pdf
+```
+
+The closing comparison with the primary notes also corrected the Track B tables. They now identify the signed coefficients of E₊(8), the distinct marked-collision questions for E(4) and E(2), Euler’s product in the Euler-square theorem, and the reciprocal Lambert value C₃,₂. The reciprocal Stoneham row identifies the odd truncation numerator as the denominator after inversion. [Corrected frontiers](classical-targeted-frontiers.md) · [Marked pair laws](../phase28/lambert-intrinsic-classifications.md) · [Euler-square theorem](../phase28/modular-reciprocal-boundaries.md) · [Reciprocal definitions](challenge-packets/04-reciprocal-stoneham.md)
