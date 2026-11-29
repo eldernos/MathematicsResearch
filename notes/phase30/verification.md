@@ -32,6 +32,8 @@ The final independent reviewer accepted the integrated GF-87 theorem, the cap-tw
 
 The coordinator checked the revised inequality against the reviewer's example: at *x* = 4/3, *N* = 16, and *L* = 4, the discrepancy is 2/3 while the superseded lower bound gives 11/16. A second example at *N* = 64 and *L* = 5 gives 2/3 against 7/8. The revised inequality passes both and all 2,200 additional rational cases in the reproducible regression. This last check is a coordinator disposition after the independent review. The phase used 17 Codex child assignments, including eight research or formalization assignments and nine review or recheck assignments. [Regression test](../../scripts/test_phase30_frontiers.py)
 
+The corrected research head [0150881](https://github.com/eldernos/MathematicsResearch/commit/0150881a6e19a81224f6b1976aba282b746bd74a) passed **225/225** tests on both Windows and Hail. On a clean checkout at this SHA, Hail also repeated the 8,830-job build, 3,102-declaration axiom audit, 2,537-entry index verification, root kernel replay, coupled certificate, strict portal and site checks, figures and archive integrity. A Git comparison verified byte-identical Lean sources and toolchain inputs to the 283 individual module replays at `739bfe8`. The final note edits were checked for local link and section-anchor integrity across all 18 Phase 30 notes.
+
 ## Reproduction
 
 From the repository root on Hail, use the pinned Lean toolchain and run `bash scripts/verify.sh`. This runs regression tests, the root build, axiom audit, localized joint tests, manuscript companion checks, theorem-index and portal checks, citation and site checks, each Lean module replay and the separate root replay. The independent module replays can be scheduled in parallel.
