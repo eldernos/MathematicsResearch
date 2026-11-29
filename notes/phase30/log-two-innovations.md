@@ -103,6 +103,8 @@ $$
 
 CC-04 therefore gives equivalence of positive lower density in either arithmetic count with $D^+(x;2)<1$, and $D^+\le\max(2/3,1-p/3)$ for the nonneutral count. The kernel-verified transition estimate for $\ln2$ gives $\#(a_n=0)\ge\frac12\lfloor\log_{34}N\rfloor-O(1)$ at the actual frontier. This transfers an existing intrinsic estimate to arithmetic events. The stronger logarithmic coefficients reported at Phase 29 also transfer with the factor $1/2$. [Kernel-verified transition count](../../NormalityChecker/LogTwoTransitions.lean) · [Phase 29 dyadic bounds](../phase29/challenge-packets/02-ln2-global-coupling.md)
 
+The kernel-verified general theorem in GF-84 gives $D^+\le 1-\min(\eta/2,p)$ for lower nonneutral density $p$ under its residual margin. This also gives the offset-two $1/10000$ milestone above. [Lean statement](../../NormalityChecker/ConvergenceDynamics.lean)
+
 ## 4. Single-term crossings and their word consequences
 
 Keep the digit position fixed while adding just term $m+1$. The removed scaled tail is $w_n=AB/(2(m+1))=b_n/2$, including at a dyadic boundary. Put $R'_n=2^nT_{m+1}$, the offset-$(r+1)$ error at that same position. When $0<R'_n<R_n<1$,
@@ -225,7 +227,7 @@ $$
 \le b-a-(m-K)_+ .
 $$
 
-The empty-mark case follows by clipping. Hence for **every** partition into $s$ intervals ending at $N$, the negative binary logarithm of the GF-81 product is at most $N-M_N+Ks$, where $M_N$ counts all marks before $N$. An omitted initial segment has at least as much length as omitted marks. More sharply, the saved exponent is at least the sum of $(m-K)_+$ over the partition. This gives an independently testable sufficient product bound, e.g. $M_N>(K+1)k_N$ implies product $>2^{-(N-k_N)}$ for all $s\le k_N$. With offset 2, $K=3$. The direct discrepancy and single-symbol bounds above need less counting for the numerical milestone. [GF-81 product and its application](../phase29/classical-targeted-frontiers.md#33-the-exact-global-multi-scale-coupling-inequality-incompatible-with-every-reset-countermodel)
+The empty-mark case follows by clipping. Hence for **every** partition into $s$ intervals ending at $N$, the negative binary logarithm of the GF-81 product is at most $N-M_N+Ks$, where $M_N$ counts all marks before $N$. An omitted initial segment has at least as much length as omitted marks. More sharply, the saved exponent is at least the sum of $(m-K)_+$ over the partition. This gives an independently testable sufficient product bound, e.g. $M_N>(K+1)k_N$ implies product $>2^{-(N-k_N)}$ for all $s\le k_N$. With offset 2, $K=3$. The direct discrepancy and single-symbol bounds above need less counting for the numerical milestone. [GF-81 product and its application](../phase29/classical-targeted-frontiers.md#33-the-global-product-criterion-on-a-fixed-orbit)
 
 An alternative sufficient input concerns the coverage of long neutral windows. Let $U_{N,L}$ be the number of all-neutral length-$L$ windows contained in $[0,N)$. A mark can hit at most $L$ windows, so
 

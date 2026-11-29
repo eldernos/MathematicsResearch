@@ -82,8 +82,7 @@ frontier of \(\ln 2\). GF-71 gives the corresponding lower bound
 \(1/(2\log_2(3/2))\) for \(1/\alpha(2,3)\). A computable increasing lower frontier
 for the reciprocal is obtained by inverting decreasing certified upper bounds for
 the positive Stoneham series; an accompanying lower bound for the series certifies
-the reciprocal precision. These consequences use established intrinsic transition
-estimates in the reverse direction. [GF-72 proof](../phase28/classical-expansion-exploitation.md) · [GF-71 proof](../phase28/reciprocal-stoneham-periodicity.md)
+the reciprocal precision. These are paper deductions from established intrinsic transition estimates in the reverse direction. The GF-72 input uses the prime number theorem. [GF-72 proof](../phase28/classical-expansion-exploitation.md) · [GF-71 proof](../phase28/reciprocal-stoneham-periodicity.md)
 
 ## 3. A sharp band for normal inputs, including adaptive frontiers
 

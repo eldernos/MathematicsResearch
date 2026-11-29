@@ -38,7 +38,7 @@ def frontier_graph(base, signed=False):
 
 
 def couple(left, right):
-    """Project the synchronous product onto a single common output digit."""
+    """Match an output digit; signed finite paths also need compatible terminal states."""
     return [Edge(a.start + b.start, a.raw + b.raw, a.end + b.end, a.digit)
             for a in left for b in right if a.digit == b.digit]
 
