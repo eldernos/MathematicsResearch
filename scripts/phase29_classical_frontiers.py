@@ -924,6 +924,7 @@ def section_b3_ln2_coupling() -> dict:
             check_exact(p <= p_hi and p < n0, "prime bound")
         err_tr_lo = abs(val_lo - x_tr)
         err_tr_hi = abs(val_hi - x_tr)
+        err_tr_min = max(Fraction(0), val_lo - x_tr, x_tr - val_hi)
         err_tr_max = max(err_tr_lo, err_tr_hi)
         block_data.append(
             {
@@ -936,6 +937,7 @@ def section_b3_ln2_coupling() -> dict:
                 "offset": abs(a_chosen - a0),
                 "delta": delta,
                 "x_tr": x_tr,
+                "err_tr_min": err_tr_min,
                 "err_tr_max": err_tr_max,
                 "sel_primes": sel_primes,
                 "max_excess_bits_ok": max_excess_bits_ok,
@@ -1034,11 +1036,12 @@ def section_b3_ln2_coupling() -> dict:
         check_encl(tail_scaled_hi < Fraction(1, 2), f"L_p * 2^(M-M0) * I/Phi < 1/2 ({label})")
         # Certified lower bound on |2^{n0} ln 2 - x_tr0| from GF-72 D3.1:
         lb_d31 = fdiv(Fraction(1), Fraction(2 * Lp * abs(A0_tilde)))
-        actual_err = block_data[0]["err_tr_max"]
+        err_min = block_data[0]["err_tr_min"]
+        err_max = block_data[0]["err_tr_max"]
         # Confirm countermodel SATISFIES D3.1 with huge slack!
-        check_encl(actual_err > lb_d31, f"countermodel satisfies D3.1 ({label})")
+        check_encl(err_min > lb_d31, f"countermodel satisfies D3.1 ({label})")
         # Compute bit-slack = log2(actual_err / lb_d31)
-        ratio_iv = (fdiv(actual_err, lb_d31), fdiv(actual_err, lb_d31))
+        ratio_iv = (fdiv(err_min, lb_d31), fdiv(err_max, lb_d31))
         slack_bits = log_base_iv_encl(ratio_iv, 2, bits=40)
         # Finite effective mu_2 = 1 + log2(2 * L_p * |A0_tilde|) / n0
         denom_bits = log_base_iv_encl((Fraction(2 * Lp * abs(A0_tilde)), Fraction(2 * Lp * abs(A0_tilde))), 2, bits=40)
@@ -1046,8 +1049,7 @@ def section_b3_ln2_coupling() -> dict:
         rh_compat_results.append((label, p_test, tail_scaled_hi, fin_mu2_hi, slack_bits))
 
     # 6. Global Multi-Scale Coupling Functional E_N(u; k) checks
-    # On our countermodel [300, 675), choosing just k = 2 shifts (300, 450) covers
-    # min(150, floor(log2(1/(2||xt_300||)))) + min(225, floor(log2(1/(2||xt_450||))))
+    # Each local translate covers its own block. The two starting phases differ.
     def floor_log2_inv_2dist(x: Fraction) -> int:
         rem = x.numerator % x.denominator
         d = Fraction(min(rem, x.denominator - rem), x.denominator)
@@ -1066,8 +1068,8 @@ def section_b3_ln2_coupling() -> dict:
     e_y0 = block_data[0]["err_tr_max"]
     e_y1 = block_data[1]["err_tr_max"]
     # floor(log2(1 / (2 * e_y0))) >= 150 and floor(log2(1 / (2 * e_y1))) >= 225!
-    check_encl(2 * e_y0 * (1 << 150) < Fraction(1), "real orbit y_0 covers all 150 steps of W_0")
-    check_encl(2 * e_y1 * (1 << 225) < Fraction(1), "real orbit y_1 covers all 225 steps of W_1")
+    check_encl(floor_log2_inv_2dist(e_y0) >= 150 and 2 * e_y0 * (1 << 150) < Fraction(1), "real orbit y_0 covers all 150 steps of W_0")
+    check_encl(floor_log2_inv_2dist(e_y1) >= 225 and 2 * e_y1 * (1 << 225) < Fraction(1), "real orbit y_1 covers all 225 steps of W_1")
     # Single-block geometric schedule cover at lam = mu2_bare = 3.377684:
     # Number of shifts a_j = ceil(lam^j) up to N = 10^12 is <= 24 (out of 10^12!)
     lam_cur = Fraction(1)
