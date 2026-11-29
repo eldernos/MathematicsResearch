@@ -50,9 +50,11 @@ $$\limsup_{R \to \infty} \frac{1}{R} \sum_{r = 0}^{R - 1} k_{\mathrm{Pell}}(2^{n
 
 In Pell–Ostrowski coordinates, every jump $J_r = k_{\mathrm{Pell}}(2^{n_r + 1})$ equals the length of the trailing zero block produced when doubling the ground-state representation $2^{n_r}$ (i.e., the deepest Pell number $P_J$ such that the low-order carry propagation cancels every Pell digit $c_1, \dots, c_{J-1}$ simultaneously). **The narrowest missing mathematical input is:**
 
-> **Target Estimate (Excursion-Height Tail Bound):** Show that along the deterministic orbit $M_n = 2^n$, catastrophic trailing-zero carry cancellations $k_{\mathrm{Pell}}(2^{n_r + 1}) \ge H$ at ground-state return times $n_r$ satisfy a summable empirical tail bound:
-> $$\limsup_{R \to \infty} \frac{1}{R} \sum_{r = 0}^{R - 1} \mathbf{1}_{\{k_{\mathrm{Pell}}(2^{n_r + 1}) \ge H\}} \;\le\; \varepsilon(H) \quad \text{with } \sum_{H \ge 1} \varepsilon(H) < \infty$$
-> (equivalently, control the 2-adic / Pell-adic distribution of the $(9, 6)$-bimachine's carry chain on $2^n$ so that arbitrarily long carry avalanches do not consume density $1$ of binary shifts). Equivalently via `GF-73` Thm E2.4, prove a nontrivial lower bound on **piecewise grid switching** $\sigma_1^{\mathrm{pw}}(\Gamma_q; \sqrt{2}/q, N)$ between the $q$-torsion orbits of $\sqrt{2}/q$ for an odd $q \ge 3$ (e.g., $q = 3$).
+> **Target estimate (open).** Write $H_r=k_{\rm Pell}(2^{n_r+1})$ and $F_R(h)=R^{-1}\#\{0\le r<R:H_r\ge h\}$. The exact requirement is $\sup_{R\ge1}\sum_{h\ge1}F_R(h)<\infty$, by the finite tail-sum identity. A sufficient estimate is $F_R(h)\le\varepsilon(h)$ for **every** $R\ge R_0$ and $h\ge1$, with $\sum_h\varepsilon(h)<\infty$. Uniform integrability, $\lim_{K\to\infty}\limsup_{R\to\infty}R^{-1}\sum_{r<R}H_r\mathbf1_{H_r>K}=0$, also suffices. Either sufficient condition is stronger than bounded means.
+>
+> A bound on $\limsup_{R\to\infty}F_R(h)$ separately for each $h$ allows mass to escape to increasing heights. For instance, take height 1 except at $r=j^2$, where it is $1+j$. Each fixed tail above 1 tends to zero, yet these means tend to $3/2$ and the family fails uniform integrability. Replacing $j$ by $j^2$ makes the means diverge. Neither sequence is asserted to be a Pell orbit.
+>
+> Equivalently one can bound the mean signed logarithmic deficit of the actual integer norm defects. GF-73 Theorem E2.4 supplies the alternative piecewise-grid switching criterion for an odd $q\ge3$. [Integer product criterion](../../phase30/pi-factorial-algebraic.md#4-square-root-defects-pell-starts-and-the-orbit-of-1) · [Phase 31 fixed-orbit restrictions](../../phase31/classical-innovation-frontiers.md#fixed-orbit-norm-products-and-height-tails)
 
 ---
 
