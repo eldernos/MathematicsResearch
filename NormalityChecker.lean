@@ -159,3 +159,6 @@ public import NormalityChecker.HankelDeterminants
 public import NormalityChecker.ToeplitzDeterminants
 public import NormalityChecker.LambertDisjunctivity
 public import NormalityChecker.ExpansionArchitecture
+public import NormalityChecker.Base256Lambert
+public import NormalityChecker.ReciprocalPeriodicity
+public import NormalityChecker.PellOstrowskiOrbit

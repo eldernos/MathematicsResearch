@@ -4,9 +4,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 27"
+status_as_of = "Phase 28"
 family_count = 13
-record_count = 40
+record_count = 45
 
 # ---------------------------------------------------------------------------
 # 1. Taylor and rational-coefficient power series
@@ -25,7 +25,7 @@ insertion_schedule = "linear: term n is inserted at binary position n"
 denominator_structure = "R4_dense_all_prime: the coefficient 1/n contributes the odd part of n, so every odd prime p ≤ N enters the prefix denominator with depth up to ⌊log_p N⌋"
 convergence_rate = "geometric: 0 < ln 2 − X_N ≤ 1/((N + 1) 2^N)"
 carry_properties = "rational_periodic: each term 1/n has an eventually periodic binary expansion of period ord_{n′}(2) (n′ the odd part of n); there are no integer carries"
-equivalence_class = ["value:EA-14", "digit_oracle:EA-40"]
+equivalence_class = ["value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-42", "value:EA-43"]
 transfer_theorems = ["CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-19", "GF-50"]
 barriers = ["CC-02: the denominator rate 1/2 is optimal among finite dyadic logarithm identities", "CC-50: window–denominator barrier for pole-integral approximations", "AC-10: accurate polynomial-denominator models are rare on a fixed schedule", "A4.5: a radix-primary insertion ratio above 3.574554, in particular every Stoneham-like ratio ≥ 4, is excluded by μ(ln 2) ≤ 3.57455391", "A4.2: the generating function −ln(1 − z) is D-finite with coefficients 1/n of size at most 1 but not globally bounded (for any A, B a prime p ∤ AB gives B A^p/p ∉ ℤ); this is the non-globally-bounded alternative of the dichotomy, realized here by all-prime denominators"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base. In base 2: at least (0.3806 − o(1)) log₂ N digit transitions among the first N digits (GF-50; CC-05 gives 0.1966 log₂ N), and D⁺ < 1 is equivalent to a positive density of transitions (CC-04)."
@@ -95,7 +95,7 @@ insertion_schedule = "linear: term k is inserted at hexadecimal position k (bina
 denominator_structure = "R4_dense_all_prime: the denominators 8k + j (j = 1, 4, 5, 6) contain every odd prime with depth up to log_p(8K)"
 convergence_rate = "geometric: |π − X_K| ≤ (4/15) 16^{−K}"
 carry_properties = "rational_periodic: four rational terms per hexadecimal digit, each with periodic expansion; this is what makes digit extraction possible"
-equivalence_class = ["value:EA-05", "value:EA-08", "value:EA-13"]
+equivalence_class = ["value:EA-05", "value:EA-08", "value:EA-13", "value:EA-44"]
 transfer_theorems = ["CC-08", "CC-12", "SY-21"]
 barriers = ["SY-21: reduced denominator rates for BBP and Bellard prefixes", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8", "EXT: Bailey–Crandall (2001) reduce base-16 normality of π to the unproved Hypothesis A on a chaotic dynamical system (Conditional)"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base. The finite irrationality exponent μ(π) ≤ 7.1032 yields at least a constant times log N binary transitions. Base-16 normality is Conditional on Bailey–Crandall Hypothesis A."
@@ -117,7 +117,7 @@ insertion_schedule = "linear: term n is inserted at binary position 10n"
 denominator_structure = "R4_dense_all_prime: denominators 4n + 1, 4n + 3 and 10n + j for odd j"
 convergence_rate = "geometric: |π − X_K| ≤ (362/64)(1024/1023) 2^{−10(K+1)}"
 carry_properties = "rational_periodic: seven rational terms per block of ten binary digits, with alternating block signs"
-equivalence_class = ["value:EA-04", "value:EA-08", "value:EA-13"]
+equivalence_class = ["value:EA-04", "value:EA-08", "value:EA-13", "value:EA-44"]
 transfer_theorems = ["SY-21"]
 barriers = ["SY-21: reduced denominator rates for BBP and Bellard prefixes", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
@@ -166,8 +166,8 @@ denominator_structure = "R4_dense_all_prime: a single denominator n³ C(2n, n) n
 convergence_rate = "geometric: alternating with ratio about 1/4; error at most the next term"
 carry_properties = "rational_periodic: rational terms with periodic expansions of growing period"
 equivalence_class = ["value:EA-31"]
-transfer_theorems = ["GF-50"]
-barriers = ["A4.5: μ(ζ(3)) ≤ 5.513891 excludes every radix-primary insertion ratio ≥ 6", "A4.2: the generating function is a G-function but not globally bounded"]
+transfer_theorems = ["GF-50", "GF-72"]
+barriers = ["A4.5: μ(ζ(3)) ≤ 5.513891 excludes every radix-primary insertion ratio ≥ 6", "A4.2: the generating function is a G-function but not globally bounded", "GF-72: ALL-band cubic self-similarity p³ A_M ≡ A_{⌊M/p⌋} (mod p) for all p > 5, p² > 2M proves sharp denominator sandwich 3/2 ≤ liminf (log q_N)/N ≤ limsup ≤ 2 and unconditional CC-50 ceiling T_N ≤ 7.60 log₂ q_N (contrasting with EA-31 Padé cancellation)"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
 evidence_level = "Open"
 sources = ["A. A. Markov, Mémoire sur la transformation des séries (1890)", "R. Apéry, Astérisque 61 (1979) 11–13", "G. Rhin, C. Viola, Acta Arith. 97 (2001) 269–293: μ(ζ(3)) ≤ 5.513891"]
@@ -187,7 +187,7 @@ insertion_schedule = "linear: about eight decimal digits per term"
 denominator_structure = "R3_interfering_axes: (4k)!/(k!)⁴ = C(4k, k) C(3k, k) C(2k, k) is a multinomial coefficient, so it cancels (k!)⁴ completely and every term denominator divides 396^{4k} = 2^{8k} 3^{8k} 11^{4k}; the support is {2, 3, 11}. In base 2 the radix-coprime axes 3 and 11 occur in every term k ≥ 1, with depths 8k − c_k and 4k − c′_k, c_k, c′_k = O(log k) (Legendre), so they share shells, and ι_∞(2; 3, 11) = 2 (Theorem A4.9)"
 convergence_rate = "geometric: each term is smaller than the previous by a factor below 10^{−7}"
 carry_properties = "rational_periodic: rational terms whose radix-coprime denominators 3^{8k − c_k} 11^{4k − c′_k} give periodic binary expansions; the algebraic prefactor √2 stands outside the series"
-equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-13"]
+equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-13", "value:EA-44"]
 transfer_theorems = []
 barriers = ["A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8", "A4.2: Σ_k (4k)!(1103 + 26390k)/(k!)⁴ z^k ∈ ℤ[[z]] is globally bounded (A = B = 1) and D-finite with radius 1/256 < 1, so the integer coefficients grow like 256^k (E1); the foreign factor 396^{−4k} absorbs this growth", "A4.9: the two axes 3 and 11 of base 2 have interference index ι_∞(2; 3, 11) = 2"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
@@ -305,7 +305,7 @@ insertion_schedule = "linear: approximant n has error at most 4^{1−5n}, about 
 denominator_structure = "R4_dense_all_prime: the n-th approximant has denominator dividing 4^{n−1} lcm(1, …, 8n − 1); since q_n has leading term x^{8n−2}, a prime p = 8n − 1 divides the denominator of R_n, hence of X_n, exactly once, and there are infinitely many primes p ≡ 7 (mod 8) (Dirichlet), so the support is infinite"
 convergence_rate = "geometric: the n-th moment integral is at most 4^{−4n}, so the n-th approximant of π has error at most 4^{1−5n}"
 carry_properties = "none: a sequence of rational approximants rather than a digit series"
-equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-08"]
+equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-08", "value:EA-44"]
 transfer_theorems = ["SY-22", "SY-23"]
 barriers = ["CC-50: the remainder floor of polynomial-kernel integrals caps linear windows", "A4.3: the denominator bound 4^{n−1} lcm(1, …, 8n − 1) = 4ⁿ e^{(8 + o(1))n} exceeds the reciprocal error bound 4^{5n−1} by an exponential factor, so the family carries no irrationality-exponent or insertion-ratio information"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
@@ -327,7 +327,7 @@ insertion_schedule = "linear: approximant n has error I_n/|c_n| about (3 − 2�
 denominator_structure = "R4_dense_all_prime: the denominators of r_n divide 2ⁿ lcm(1, …, n)"
 convergence_rate = "geometric: |ln 2 + r_n/c_n| = I_n/|c_n| with I_n ≤ (3 − 2√2)ⁿ ln 2 and c_n = P_n(3) (Legendre), |c_n| ≍ (3 + 2√2)ⁿ/√n; certified 2^{−5.1n} < I_n/|c_n| < 2^{−5n} for 5 ≤ n ≤ 20"
 carry_properties = "none: a sequence of rational approximants rather than a digit series"
-equivalence_class = ["value:EA-01", "digit_oracle:EA-40"]
+equivalence_class = ["value:EA-01", "digit_oracle:EA-40", "value:EA-41", "value:EA-42", "value:EA-43"]
 transfer_theorems = ["CC-42", "CC-43", "CC-44", "CC-50"]
 barriers = ["CC-50: Legendre–Bezout windows and the window–denominator barrier", "CC-42: adaptive 5/12 denominator obstruction for balanced trace sources", "A4.5: the induced exponent bound μ(ln 2) ≤ 4.622 (Alladi–Robinson) already excludes radix-primary ratios ≥ 5"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base (see EA-01)."
@@ -931,7 +931,7 @@ insertion_schedule = "linear: every position is occupied"
 denominator_structure = "R4_dense_all_prime: every odd prime divides all prefix denominators from some point on, with prefix denominators 2^N e^{O(log N)}"
 convergence_rate = "geometric: the prefix error is at most 2^{−N}(1 + 1/L_{N+1})"
 carry_properties = "bounded: the gauge δ_n = 1/L_n is bounded"
-equivalence_class = ["digit_oracle:EA-01", "digit_oracle:EA-14"]
+equivalence_class = ["digit_oracle:EA-01", "digit_oracle:EA-14", "digit_oracle:EA-41", "digit_oracle:EA-42", "digit_oracle:EA-43"]
 transfer_theorems = ["GF-32", "GF-39", "GF-54"]
 barriers = ["A3.7: persistent all-prime support with near-radix denominators is achievable for every real number from a digit oracle, so it carries no arithmetic information"]
 distribution = "The gauge preserves the value and hence every distributional property of x; it proves nothing about ln 2 (Theorem A3.7). Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01); the record's paper-proved content is the construction, not a distributional statement."
@@ -939,3 +939,118 @@ evidence_level = "Open"
 sources = ["Repository GF-32 gauge identity (Phase 23, 2026)", "Repository GF-54 representation-versus-intrinsic lemma (Phase 26, 2026)"]
 reproduction = "python -B scripts/phase27_expansion_atlas.py runs check all_prime_gauge: the occupied-density-1 and all-prime gauges of the first 230 certified bits of ln 2, with exact values, the coefficients a′_0 = d_0 − 1/L_1 and a′_n = d_n + 2/L_n − 1/L_{n+1}, and prefix denominators"
 check = "all_prime_gauge"
+
+
+# ---------------------------------------------------------------------------
+# Phase 28 Track D additions (EA-41–EA-45)
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-41"
+name = "Symmetric quartic contracting polynomial kernel for ln 2"
+family = "moment_integral"
+formula = "ln 2 = Σ_{n ≥ 0} 128^{−(n+1)} ∫_0^1 (29 t³ + 35 t + 64) (t (t − 1) (29 t² − 29 t + 6))ⁿ dt (with P_{4,sym}(t) = t(t − 1)(29 t² − 29 t + 6), P_{4,sym}(2) = 128, ‖P_{4,sym}‖_∞ = 5/16)"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 128 = 2⁷, hence base 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term n has size at most (5/2048)ⁿ, adding log₂(2048/5) ≈ 8.678 binary bits per step"
+denominator_structure = "R4_dense_all_prime: odd reduced denominators divide odd(lcm(1, …, 4M)) with proven clearing rate d/R < 461/1000 < 1/2 (GF-60) and unconditional positive lower rate ρ_low ≥ 0.040304 via quiet-band Frobenius congruences, perpetual 3-cancellation, 29-degree-drop, and Quadratic Galois Dichotomy (145/p) at M = p − 1 (GF-72)"
+convergence_rate = "geometric: |ln 2 − S_M| ≤ (5/2048)^M"
+carry_properties = "rational_periodic: unrounded polynomial-moment terms with odd harmonic denominators up to 4M"
+equivalence_class = ["value:EA-01", "value:EA-14", "digit_oracle:EA-40", "value:EA-42", "value:EA-43"]
+transfer_theorems = ["CC-50", "GF-60", "GF-72"]
+barriers = ["CC-50: unconditional window–denominator blocking T_N ≤ 47.86 log₂ q_N + O(1) via GF-72 Theorem D1.2", "GF-72: quiet-band Frobenius law forces unconditional positive reduced-denominator rate ρ_low ≥ 0.040304"]
+distribution = "Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01)."
+evidence_level = "Open"
+sources = ["Repository GF-60 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_p4sym (and scripts/phase28_classical_exploitation.py checks quiet-band, Cartier splitting, and Galois dichotomy): exact polynomial division (128 − P_{4,sym}(t))/(2 − t) = 29 t³ + 35 t + 64, norm bound 5/16, partial sum enclosure against ln 2, and quiet-band congruence"
+check = "ln2_p4sym"
+
+[[expansion]]
+id = "EA-42"
+name = "Adaptive shifted telescoping multipole family for ln 2"
+family = "hybrid"
+formula = "Y_N = 2^{N − k_target} Σ_{a = A(N) + 1}^{2 A(N)} ∫_0^1 Q_a(t) dt, with single-step (M_a = 1) signed-greedy Chebyshev kernels P_a(a) = 2^{k_target} at poles a ∈ (A(N), 2 A(N)]"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 2 shifted dyadic approximation 2^N ln 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: adaptive N-dependent shifted family targeting precision > N bits"
+denominator_structure = "R4_dense_all_prime: oracle-free shifted denominators achieve log q_N^{sh} = O(N/log N) = o(N) in polynomial time (and clearing upper bound (2√(ln 2) + o(1)) √N globally), strictly below nearest-integer rounding (GF-72)"
+convergence_rate = "geometric: |2^N ln 2 − Y_N| < 2^{−2} with adaptive scale k_target(N)"
+carry_properties = "none: adaptive sequence of shifted rational approximants rather than a fixed digit series"
+equivalence_class = ["value:EA-01", "value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-43"]
+transfer_theorems = ["CC-50", "GF-60", "GF-72"]
+barriers = ["CC-50: incomplete-orbit hypothesis (H2) requires log q_N^{sh} = O(log N)", "GF-72: unshifted log q_N = o(N) is impossible (liminf ≥ 0.193911); consecutive shifted differences grow rapidly (den(Y_{61} − 2 Y_{60}) = 246,005,760)"]
+distribution = "Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01)."
+evidence_level = "Open"
+sources = ["Repository GF-60 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_adaptive_multipole (and scripts/phase28_classical_exploitation.py checks Table 2.1 through N = 200): exact telescoping identity Σ_{a = A + 1}^{2A} ∫_0^1 dt/(a − t) = ln 2 and M_a = 1 shifted enclosure for A = 4, N = 20"
+check = "ln2_adaptive_multipole"
+
+[[expansion]]
+id = "EA-43"
+name = "Decoupled prime-centered Rukhadze–Hata forms for ln 2"
+family = "moment_integral"
+formula = "Ã_0 (2^M ln 2) − 2^{M − M_0} B̃ = (−1)^c 2^{M − M_0} I(a, b, c)/Φ with I(a, b, c) = ∫_0^1 t^a (1 − t)^b/(2 − t)^{c+1} dt, a + b − c = p prime, M_0 = a − c < M < p"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 2 shifted dyadic forms 2^M ln 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: prime-centered parameter families (8, 8, 5; 11), (45, 45, 28; 62), and (3, 3, 2; 4)"
+denominator_structure = "R4_dense_all_prime: L_p B̃ ∈ ℤ with exact one-shot pole v_p(B̃) = −1 and numerator-dividing Lucas content Φ surviving 100% across all rational translates den(x) ∣ L_M (GF-64, GF-72)"
+convergence_rate = "geometric: yields uniform translate-robust dyadic measure μ_2 ≤ 3.527898 across all den(x) ∣ L_M (≥ 0.549810 log₂ N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ 0.569465 log₂ N transitions)"
+carry_properties = "none: sequence of Diophantine linear forms rather than a digit series"
+equivalence_class = ["value:EA-01", "value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-42"]
+transfer_theorems = ["GF-50", "GF-55", "GF-64", "GF-72"]
+barriers = ["GF-55: uniform reset-ratio bracket tightened unconditionally to [2.442695, 3.527898], still single-block linear-run / O(log N) transitions", "GF-72: exact Translate-Robustness Dichotomy v_q(A_n) ≥ 1 + v_q(L_M) − v_q(L_{N_n}) separates numerator-dividing from denominator-only savings"]
+distribution = "Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01). Forces ≥ (0.549810 − o(1)) log₂ N resets across all den(x) ∣ L_M and ≥ (0.569465 − o(1)) log₂ N bare binary transitions (GF-72)."
+evidence_level = "Open"
+sources = ["E. A. Rukhadze, Vestnik Moskov. Univ. Ser. I Mat. Mekh. (1987) 25–29", "M. Hata, Proc. Amer. Math. Soc. 110 (1990) 409–416", "Repository GF-64 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_decoupled_rh (and scripts/phase28_classical_exploitation.py checks all four tuple families): exact (8, 8, 5; 11) form at p = 11, one-shot pole v_{11}(B̃) = −1, Lucas factor Φ, and enclosure against 2^M ln 2"
+check = "ln2_decoupled_rh"
+
+[[expansion]]
+id = "EA-44"
+name = "Unrounded Machin / CC-12 arctan polynomial-kernel series for π"
+family = "moment_integral"
+formula = "π = 80 S_∞^{(arctan)}(P_5; 5) − 956 S_∞^{(arctan)}(P_{239}; 239) (and CC-12: 24 S_∞^{(arctan)}(P_3; 3) + 28 S_∞^{(arctan)}(P_7; 7)) with S_M^{(arctan)}(P; a) = ∫_0^1 (1 − (P(t²)/c)^M)/(a² + t²) dt"
+target = "π"
+benchmarks = ["BC-08"]
+radix_compatibility = "foreign_radix: geometric factors c_a = P_a(−a²) from arctan poles 5, 239 (or 3, 7)"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: geometric decay (‖P_a‖_∞/|c_a|)^M per step"
+denominator_structure = "R4_dense_all_prime: odd harmonic denominators 2r + 1 obey the quadratic-character quiet-band law p S_M^{(arctan)} ≡ (−1/p) S_{⌊M/p⌋}^{(arctan)} (mod p), proving unconditional ρ_low > 0 (GF-72) alongside unrounded clearing rate < 0.309 (GF-60)"
+convergence_rate = "geometric: each pole series contracts geometrically with factor ‖P_a‖_∞/|c_a| < 1"
+carry_properties = "rational_periodic: unrounded polynomial-moment terms with odd harmonic denominators"
+equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-08", "value:EA-13"]
+transfer_theorems = ["CC-12", "CC-50", "GF-60", "GF-72"]
+barriers = ["CC-50: unconditional window–denominator blocking T_N ≤ 1747.09 log₂ q_N + O(1) (Machin) and ≤ 1585.94 log₂ q_N + O(1) (CC-12) via GF-72 Theorem D4.1A", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8"]
+distribution = "Normality, simple normality and D⁺ < 1 of π are open in every base (see EA-04)."
+evidence_level = "Open"
+sources = ["J. Machin (1706)", "Repository GF-60 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi_machin_kernel (and scripts/phase28_classical_exploitation.py checks all 34 quiet-band instances): exact quadratic-kernel CC-12 and Machin partial sums against π plus quadratic-character quiet-band congruence"
+check = "pi_machin_kernel"
+
+[[expansion]]
+id = "EA-45"
+name = "Pure-G bivariate polynomial-kernel family for Catalan's constant G"
+family = "moment_integral"
+formula = "G = Σ_{n ≥ 0} c^{−(n+1)} ∬_{[0, 1]²} Q(x² y²) P(x² y²)ⁿ dx dy, where Q(u) = (c − P(u))/(1 + u), P(−1) = c ≠ 0, ‖P‖_∞ < |c| (e.g. Euler P(u) = 1 − u, c = 2; quadratic P_2(u) = u(u − 1), c = 2)"
+target = "Catalan's constant G"
+benchmarks = []
+radix_compatibility = "single_radix: base 2 for Euler P(u) = 1 − u and P_2(u) = u(u − 1) (both c = 2)"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: geometric decay (‖P‖_∞/|c|)^M per step"
+denominator_structure = "R4_dense_all_prime: squared odd denominators (2r + 1)² obey the squared-pole quadratic-character quiet-band law p² S_M^{(G)} ≡ (−1/p) S_{⌊M/p⌋}^{(G)} (mod p), proving unconditional ρ_low ≥ 1.227411 (Euler) and ≥ 0.233174 (P_2) (GF-72)"
+convergence_rate = "geometric: |G − S_M^{(G)}(P_2)| ≤ 8^{−M}"
+carry_properties = "rational_periodic: unrounded rational terms with squared odd denominators"
+equivalence_class = []
+transfer_theorems = ["GF-72"]
+barriers = ["GF-72: squared-pole quiet-band law forces unconditional positive reduced-denominator rate ρ_low > 0 for every contracting bivariate kernel; irrationality of Catalan's constant G itself remains open"]
+distribution = "Irrationality, normality, simple normality and D⁺ < 1 of Catalan's constant G are all open in every base."
+evidence_level = "Open"
+sources = ["E. Catalan, Mém. Acad. Roy. Sci. Lett. Beaux-Arts Belg. 35 (1865) 1–50", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check catalan_bivariate_kernel (and scripts/phase28_classical_exploitation.py checks squared-pole quiet-band congruences): exact P_2(u) = u(u − 1) partial sums against direct alternating Σ (−1)^k/(2k + 1)² enclosure of G plus mod-p squared-pole quiet-band check"
+check = "catalan_bivariate_kernel"

@@ -23,6 +23,7 @@ modules = [
 [stoneham]
 title = "Stoneham polynomial images and products"
 modules = [
+  "ReciprocalPeriodicity",
   "Phase16StonehamBounds",
   "PlateauEnvelope", "ProductThreeFiveNonrectangular", "ProductThreeFiveNonrectangularOrdinary",
   "ProductThreeFiveRectangleValuation", "QuadraticPlateauCycle", "QuadraticPlateauSpectrum",
@@ -104,7 +105,7 @@ modules = [
 title = "Classical constant arithmetic"
 modules = [
   "AdaptiveLogarithmBounds", "ChebyshevPoleApproximation", "WeightedLambertIdentities",
-  "HankelDeterminants", "LambertDisjunctivity",
+  "HankelDeterminants", "LambertDisjunctivity", "Base256Lambert", "PellOstrowskiOrbit",
   "ErdosBorweinArrivals", "GaussianLogarithmRelations", "LogarithmPrimaryCharacters",
   "TransitionWindows", "FredholmOrbit", "AffineDenominator",
   "CorrectedNumeratorIncidence", "ErdosBorweinFourier", "GaussianLogarithmCharacters",

@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2214 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2320 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1004 declarations
-- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 311 declarations
+- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 39 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 44 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 448 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 508 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -1939,6 +1939,59 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`StonehamPolynomial.product_tail_bound`](../NormalityChecker/QuantitativeStonehamTail.lean#L104) [ST-18](results.md#st-18) | For every cutoff, the absolute real tail is at most a computable constant divided by `n+1`. |
 
+### ReciprocalPeriodicity
+
+[`NormalityChecker/ReciprocalPeriodicity.lean`](../NormalityChecker/ReciprocalPeriodicity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ReciprocalPeriodicity.eventuallyPeriodicMod_iff_zmod`](../NormalityChecker/ReciprocalPeriodicity.lean#L99) |  |
+| [`ReciprocalPeriodicity.isMinimalEventualPeriod_not_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L103) |  |
+| [`ReciprocalPeriodicity.finiteA_eq`](../NormalityChecker/ReciprocalPeriodicity.lean#L128) |  |
+| [`ReciprocalPeriodicity.finiteAInt_eval_sub`](../NormalityChecker/ReciprocalPeriodicity.lean#L257) | Divided-difference identity `A_M(y) - A_M(x) = (y - x)(1 + c E)` over `ℤ`. |
+| [`ReciprocalPeriodicity.finiteAInt_root_exists`](../NormalityChecker/ReciprocalPeriodicity.lean#L267) | Constructive Hensel root existence for `finiteAInt c M` modulo `c ^ k` (and hence `p ^ t`). |
+| [`ReciprocalPeriodicity.finiteAInt_root_unique`](../NormalityChecker/ReciprocalPeriodicity.lean#L290) | Uniqueness of roots of `finiteAInt c M` modulo `p ^ t`. |
+| [`ReciprocalPeriodicity.finiteAInt_eval_mod_eq`](../NormalityChecker/ReciprocalPeriodicity.lean#L307) | Precision-compatibility of `finiteAInt c M` reduced modulo `p ^ t` for `t ≤ M`. |
+| [`ReciprocalPeriodicity.finiteA_root_exists_unique`](../NormalityChecker/ReciprocalPeriodicity.lean#L329) [GF-67](results.md#gf-67) | **Existence and uniqueness of the root of `finiteA c p t` in `ZMod (p ^ t)` (Track C1).** |
+| [`ReciprocalPeriodicity.finiteAInt_root_dvd_sub_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L351) | Divisibility transfer between a high-precision root `r` and evaluation at `x₀`. |
+| [`ReciprocalPeriodicity.finiteAInt_eval_neg_one_val`](../NormalityChecker/ReciprocalPeriodicity.lean#L385) | Exact `p`-adic valuation of `A_M(-1)` for `M ≥ 2`: `v_p(A_M(-1)) = v_p(c) * (c - 1)`. |
+| [`ReciprocalPeriodicity.finiteAInt_eval_one_two_val`](../NormalityChecker/ReciprocalPeriodicity.lean#L433) | Exact `2`-adic valuation of `A_M(1)` for `c = 2`, `M ≥ 2`: `v_2(A_M(1)) = 2`. |
+| [`ReciprocalPeriodicity.finiteA_root_isUnit`](../NormalityChecker/ReciprocalPeriodicity.lean#L520) | The unique root of `finiteA c p t` in `ZMod (p ^ t)` is a unit. |
+| [`ReciprocalPeriodicity.factorB_coeff_zero`](../NormalityChecker/ReciprocalPeriodicity.lean#L624) | The cofactor `B(u)` has constant term `B(0) = 1`. |
+| [`ReciprocalPeriodicity.finiteA_eq_linear_mul_factorB`](../NormalityChecker/ReciprocalPeriodicity.lean#L629) [GF-67](results.md#gf-67) | **Exact finite-ring factorization `A_t = (1 - λ X) B` in `(ZMod (p ^ t))[X]` (Track C1).** |
+| [`ReciprocalPeriodicity.factorB_mul_invC`](../NormalityChecker/ReciprocalPeriodicity.lean#L934) [GF-67](results.md#gf-67) | **Geometric polynomial inverse `B * C = 1` in `(ZMod (p ^ t))[X]` (Track C1).** |
+| [`ReciprocalPeriodicity.invC_eval_isUnit`](../NormalityChecker/ReciprocalPeriodicity.lean#L956) | `K = C(r)` is a unit in `ZMod (p ^ t)` (congruent to `1` modulo `p`). |
+| [`ReciprocalPeriodicity.invC_natDegree_eq`](../NormalityChecker/ReciprocalPeriodicity.lean#L983) [GF-67](results.md#gf-67) | **Exact degree of the inverse polynomial `C`: `deg C = c * ⌊(t - 1) / (v_p(c) * (c - 1))⌋` unconditionally for all `c ≥ 2`, prime `p ∣ c`, and `t ≥ 1`.** |
+| [`ReciprocalPeriodicity.recipCoeff_tail_formula`](../NormalityChecker/ReciprocalPeriodicity.lean#L1291) [GF-67](results.md#gf-67) | **Exact geometric tail formula for `recipCoeff c n` modulo `p ^ t` (Track C1):** for every `n ≥ C.natDegree`, `(recipCoeff c n : ZMod (p ^ t)) = C.eval r * λ… |
+| [`ReciprocalPeriodicity.recipCoeff_onset_sharp`](../NormalityChecker/ReciprocalPeriodicity.lean#L1316) [GF-67](results.md#gf-67) | **Sharpness of onset `N_h = C.natDegree` (Track C1):** when `0 < C.natDegree`, the geometric tail formula strictly fails at `n = C.natDegree - 1`. |
+| [`ReciprocalPeriodicity.lte_prime_step`](../NormalityChecker/ReciprocalPeriodicity.lean#L1380) | One prime-power lifting step: if `v_p(x - 1) = a` with `1 ≤ a` and `2 ≤ a * (p - 1)`, then `v_p(x ^ p - 1) = a + 1`. |
+| [`ReciprocalPeriodicity.lte_prime_pow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1437) | Prime-power Lifting-the-Exponent: `v_p(x ^ (p ^ k) - 1) = a + k`. |
+| [`ReciprocalPeriodicity.orderOf_zmod_pow_of_lte`](../NormalityChecker/ReciprocalPeriodicity.lean#L1494) | **Exact order of a principal unit in `ZMod (p ^ t)` via LTE:** if `v_p(x - 1) = a` with `1 ≤ a` and `2 ≤ a * (p - 1)`, then `orderOf (x : ZMod (p ^ t)) = p ^… |
+| [`ReciprocalPeriodicity.orderOf_root_eq_localPeriod`](../NormalityChecker/ReciprocalPeriodicity.lean#L1539) [GF-67](results.md#gf-67) | **Exact order of the lifted root `r` (and hence `λ = r⁻¹`) in `ZMod (p ^ t)` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_eventuallyPeriodicMod_primePow_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L1786) | **Exact local eventual-period characterization for `recipCoeff c` modulo `p ^ t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_periodicFrom_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1794) | **Explicit local periodicity from exact onset `localRecipOnset c p t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_minimalPeriod_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1805) [GF-67](results.md#gf-67) | **Exact minimal local eventual period for `recipCoeff c` modulo `p ^ t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_minimalOnset_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1813) [GF-67](results.md#gf-67) | **Exact minimal local onset for `recipCoeff c` modulo `p ^ t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_oddPrime_minimalPeriod`](../NormalityChecker/ReciprocalPeriodicity.lean#L1825) [GF-67](results.md#gf-67) | **Flagship Corollary (Odd prime `c = p`):** modulo `p ^ t`, `recipCoeff p` has exact minimal eventual period `2 * p ^ (t - (p - 1))`, exact minimal onset `p *… |
+| [`ReciprocalPeriodicity.recipCoeff_two_minimalPeriod`](../NormalityChecker/ReciprocalPeriodicity.lean#L1841) [GF-67](results.md#gf-67) | **Flagship Corollary (`c = 2`):** modulo `2 ^ t`, `recipCoeff 2` has exact minimal eventual period `2 ^ (t - 2)`, exact minimal onset `2 * (t - 1)`, and… |
+| [`ReciprocalPeriodicity.lcm_localPeriod_eq_composite`](../NormalityChecker/ReciprocalPeriodicity.lean#L1964) | **Exact CRT period identity:** for every `c ≥ 3` and `t ≥ 1`, `lcm_{p ∣ c} T_c(p, v_p(c) * t) = lcm(2, c ^ (t - (c - 1)))`. |
+| [`ReciprocalPeriodicity.recipCoeff_composite_eventuallyPeriodicMod_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2104) | **Flagship Composite Periodicity Theorem for `recipCoeff c` modulo `c ^ t` (`c ≥ 3`, Track C1):** `EventuallyPeriodicMod (recipCoeff c) (c ^ t) P ↔ 0 < P ∧… |
+| [`ReciprocalPeriodicity.recipCoeff_composite_minimalPeriod_and_onset`](../NormalityChecker/ReciprocalPeriodicity.lean#L2134) [GF-67](results.md#gf-67) [GF-71](results.md#gf-71) | **Flagship Composite Explicit Periodicity, Minimality, and Exact Onset for `recipCoeff c` modulo `c ^ t` (`c ≥ 3`, Track C1).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_modEq_neg_recipCoeff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2221) [GF-67](results.md#gf-67) | **Exact transfer congruence modulo `c ^ t` (Track C2):** `lambertCoeffInt c r ≡ -recipCoeff c r [ZMOD c ^ t]` for all `r ≥ 2 * t - 1` (`c ≥ 2`, `t ≥ 1`). |
+| [`ReciprocalPeriodicity.lambertCoeffInt_modEq_neg_recipCoeff_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2247) | **Exact local transfer congruence modulo `p ^ t` (Track C2):** `lambertCoeffInt c r ≡ -recipCoeff c r [ZMOD p ^ t]` for all `r ≥ 2 * ⌊(t - 1) / v_p(c)⌋ + 1`. |
+| [`ReciprocalPeriodicity.lambertCoeffInt_two_modEq_neg_recipCoeff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2266) | **Sharp `c = 2` transfer congruence modulo `2 ^ t` (Track C2):** `lambertCoeffInt 2 r ≡ -recipCoeff 2 r [ZMOD 2 ^ t]` for all `r ≥ 3 * ⌊(t - 1) / 2⌋ + 1`. |
+| [`ReciprocalPeriodicity.lambertCoeffInt_add_recipCoeff_val`](../NormalityChecker/ReciprocalPeriodicity.lean#L2318) | **Exact `p`-adic valuation of `lambertCoeffInt c r + recipCoeff c r` (Track C2):** when the set of proper admissible divisors `S(c, r)` is nonempty with… |
+| [`ReciprocalPeriodicity.lambertCoeffInt_eventuallyPeriodicMod_primePow_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2608) | **Exact local eventual-period characterization for `lambertCoeffInt c` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_periodicFrom_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2617) | **Explicit local periodicity of `lambertCoeffInt c` from exact onset `localLambertOnset c p t` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_minimalPeriod_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2628) | **Exact minimal local eventual period for `lambertCoeffInt c` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_minimalOnset_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2636) | **Exact minimal local onset for `lambertCoeffInt c` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_two_minimalPeriod_and_onset`](../NormalityChecker/ReciprocalPeriodicity.lean#L2648) [GF-67](results.md#gf-67) [GF-71](results.md#gf-71) | **Flagship `c = 2` Theorem for `lambertCoeffInt 2` modulo `2 ^ t` (Track C2):** exact minimal eventual period `2 ^ (t - 2)` and exact minimal onset `if t ≤ 3… |
+| [`ReciprocalPeriodicity.lambertCoeffInt_composite_eventuallyPeriodicMod_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2671) | **Flagship Composite Periodicity Theorem for `lambertCoeffInt c` modulo `c ^ t` (`c ≥ 3`, Track C2):** `EventuallyPeriodicMod (lambertCoeffInt c) (c ^ t) P ↔… |
+| [`ReciprocalPeriodicity.lambertCoeffInt_composite_minimalPeriod_and_onset`](../NormalityChecker/ReciprocalPeriodicity.lean#L2703) [GF-67](results.md#gf-67) [GF-71](results.md#gf-71) | **Flagship Composite Theorem for `lambertCoeffInt c` modulo `c ^ t` (`c ≥ 3`, Track C2):** exact minimal eventual period `Nat.lcm 2 (c ^ (t - (c - 1)))`,… |
+| [`ReciprocalPeriodicity.recipCoeff_composite_not_periodic_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L2776) | No positive `d < Nat.lcm 2 (c ^ (t - (c - 1)))` is an eventual period of `recipCoeff c` modulo `c ^ t` (`c ≥ 3`, `t ≥ 1`). |
+| [`ReciprocalPeriodicity.lambertCoeffInt_composite_not_periodic_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L2783) | No positive `d < Nat.lcm 2 (c ^ (t - (c - 1)))` is an eventual period of `lambertCoeffInt c` modulo `c ^ t` (`c ≥ 3`, `t ≥ 1`). |
+| [`ReciprocalPeriodicity.lambertCoeffInt_two_not_periodic_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L2791) | No positive `d < 2 ^ (t - 2)` is an eventual period of `lambertCoeffInt 2` modulo `2 ^ t` (`t ≥ 1`). |
+
 ### ResonantRadix
 
 [`NormalityChecker/ResonantRadix.lean`](../NormalityChecker/ResonantRadix.lean)
@@ -3338,6 +3391,20 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`hit_density_of_mean_age`](../NormalityChecker/AggregateGaps.lean#L48) | An upper bound on average age across all prefixes gives an explicit lower density. |
 | [`logTwo_discrepancy_of_mean_age`](../NormalityChecker/AggregateGaps.lean#L78) | A sufficient aggregate-gap estimate on the logarithmic recurrence. |
 
+### Base256Lambert
+
+[`NormalityChecker/Base256Lambert.lean`](../NormalityChecker/Base256Lambert.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`normalIn_of_normalIn_pow`](../NormalityChecker/Base256Lambert.lean#L17) | Normality in an integer power of a radix implies normality in the original radix. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_normalIn_two_pow`](../NormalityChecker/Base256Lambert.lean#L36) [GF-66](results.md#gf-66) | `E_+(2^k)` is nonnormal in every radix `2^s` for `k ≥ 3`. |
+| [`Base256Lambert.erdosBorweinPlusPow_disjunctive_nonnormal`](../NormalityChecker/Base256Lambert.lean#L41) [GF-66](results.md#gf-66) | `E_+(2^k)` is disjunctive and nonnormal in every radix `2^s` for `k ≥ 3`. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_simplyNormal_base4`](../NormalityChecker/Base256Lambert.lean#L163) [GF-66](results.md#gf-66) | `E_+(2^k)` is simply nonnormal in base `4` for `k ≥ 4`. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_simplyNormal_base8`](../NormalityChecker/Base256Lambert.lean#L169) [GF-66](results.md#gf-66) | `E_+(2^k)` is simply nonnormal in base `8` for `k ≥ 4`. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_simplyNormal_base256`](../NormalityChecker/Base256Lambert.lean#L550) [GF-66](results.md#gf-66) | `E_+(2^k)` is simply nonnormal in base `256` for `k ≥ 3`. |
+| [`Base256Lambert.erdosBorweinPlus_eight_not_simplyNormal_base256`](../NormalityChecker/Base256Lambert.lean#L559) [GF-66](results.md#gf-66) | `E_+(8)` is simply nonnormal in base `256`. |
+
 ### BBPDenominator
 
 [`NormalityChecker/BBPDenominator.lean`](../NormalityChecker/BBPDenominator.lean)
@@ -3967,6 +4034,66 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`corrected_shift_bound`](../NormalityChecker/OrderedTail.lean#L279) |  |
 | [`corrected_critical_shift`](../NormalityChecker/OrderedTail.lean#L294) |  |
 | [`correctedPrefix_normal`](../NormalityChecker/OrderedTail.lean#L305) |  |
+
+### PellOstrowskiOrbit
+
+[`NormalityChecker/PellOstrowskiOrbit.lean`](../NormalityChecker/PellOstrowskiOrbit.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`PellOstrowski.pell_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L65) |  |
+| [`PellOstrowski.pell_strictMono`](../NormalityChecker/PellOstrowskiOrbit.lean#L80) |  |
+| [`PellOstrowski.pell_ge_id`](../NormalityChecker/PellOstrowskiOrbit.lean#L83) |  |
+| [`PellOstrowski.halfPell_odd`](../NormalityChecker/PellOstrowskiOrbit.lean#L87) | Every half-companion Pell number `H_j` is odd. |
+| [`PellOstrowski.silverInv_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L103) |  |
+| [`PellOstrowski.silverInv_lt_half`](../NormalityChecker/PellOstrowskiOrbit.lean#L106) |  |
+| [`PellOstrowski.silverInv_lt_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L109) |  |
+| [`PellOstrowski.silverRatio_mul_silverInv`](../NormalityChecker/PellOstrowskiOrbit.lean#L112) |  |
+| [`PellOstrowski.silverInv_sq_add_two_mul`](../NormalityChecker/PellOstrowskiOrbit.lean#L115) |  |
+| [`PellOstrowski.silverInv_sq_eq`](../NormalityChecker/PellOstrowskiOrbit.lean#L118) |  |
+| [`PellOstrowski.pell_binet_error`](../NormalityChecker/PellOstrowskiOrbit.lean#L152) | Binet error identity: `H_{j-1} - P_j √2 = (-s)^j` for every `j ≥ 1`. |
+| [`PellOstrowski.pellRep_sum_lt`](../NormalityChecker/PellOstrowskiOrbit.lean#L207) | Any legal Pell–Ostrowski digit prefix strictly below index `n ≥ 1` sums to `< P_n`. |
+| [`PellOstrowski.pellRep_unique`](../NormalityChecker/PellOstrowskiOrbit.lean#L248) [GF-68](results.md#gf-68) | Uniqueness of canonical Pell–Ostrowski representations. |
+| [`PellOstrowski.pellRep_exists`](../NormalityChecker/PellOstrowskiOrbit.lean#L299) [GF-68](results.md#gf-68) | Greedy existence of a canonical Pell–Ostrowski representation supported strictly below `M + 1`. |
+| [`PellOstrowski.pellDigits_isPellRep`](../NormalityChecker/PellOstrowskiOrbit.lean#L407) |  |
+| [`PellOstrowski.pellDigits_spec`](../NormalityChecker/PellOstrowskiOrbit.lean#L410) |  |
+| [`PellOstrowski.pellDigits_eq_of_isPellRep`](../NormalityChecker/PellOstrowskiOrbit.lean#L413) |  |
+| [`PellOstrowski.pellDigits_support_nonempty`](../NormalityChecker/PellOstrowskiOrbit.lean#L417) |  |
+| [`PellOstrowski.leastPellIndex_zero`](../NormalityChecker/PellOstrowskiOrbit.lean#L437) |  |
+| [`PellOstrowski.pos_of_leastPellIndex_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L440) |  |
+| [`PellOstrowski.pellDigits_leastPellIndex_ne_zero`](../NormalityChecker/PellOstrowskiOrbit.lean#L446) |  |
+| [`PellOstrowski.leastPellIndex_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L452) |  |
+| [`PellOstrowski.pellDigits_eq_zero_of_lt_leastPellIndex`](../NormalityChecker/PellOstrowskiOrbit.lean#L459) |  |
+| [`PellOstrowski.leastPellIndex_eq_of_isPellRep`](../NormalityChecker/PellOstrowskiOrbit.lean#L474) |  |
+| [`PellOstrowski.pell_signed_error`](../NormalityChecker/PellOstrowskiOrbit.lean#L574) | Signed Pell error envelope: `Z - M√2 = (-s)^k * S` with `(c_k - 1) + s < S < c_k + s`. |
+| [`PellOstrowski.pell_signed_error_bracket`](../NormalityChecker/PellOstrowskiOrbit.lean#L639) | Explicit signed error bracket: `((c_k - 1) + s) * s^k < (-1)^k * (Z - M√2) < (c_k + s) * s^k`. |
+| [`PellOstrowski.pell_ostrowski_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L717) [GF-68](results.md#gf-68) | **Two-sided Pell–Ostrowski distance sandwich (`GF-62` Thm 6.1(1)):** `s^(k+1) < ‖M√2‖ < s^(k-1)` for every positive integer `M`, including the wrap check at… |
+| [`PellOstrowski.pell_subband_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L778) | Disjoint sub-bands at `√2 · s^k` for `k ≥ 2`, separating `c_k = 1` from `c_k = 2`. |
+| [`PellOstrowski.pell_floor_formula`](../NormalityChecker/PellOstrowskiOrbit.lean#L819) [GF-68](results.md#gf-68) | **Exact floor formula (`GF-62` Thm 6.1(2)):** `⌊M √2⌋ = ∑ c_j H_{j-1} - [k_Pell(M) even]`. |
+| [`PellOstrowski.pell_floor_mod_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L867) | The finite Pell–Ostrowski parity calculation recovers `⌊M √2⌋ mod 2` for every `M ≥ 1`. |
+| [`PellOstrowski.pell_binary_digit_parity`](../NormalityChecker/PellOstrowskiOrbit.lean#L875) [GF-68](results.md#gf-68) | **Exact binary digit parity readout at `M = 2^(n+1)` (`GF-62` Thm 6.1(2)):** |
+| [`PellOstrowski.pell_bit_readout`](../NormalityChecker/PellOstrowskiOrbit.lean#L884) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | Binary digit `n` (0-indexed) of `√2` equals the parity readout at `M = 2^(n+1)`. |
+| [`PellOstrowski.pell_fract_band`](../NormalityChecker/PellOstrowskiOrbit.lean#L936) | Exact fractional-part bands indexed by `k = leastPellIndex M`. |
+| [`PellOstrowski.pell_k_eq_one_iff`](../NormalityChecker/PellOstrowskiOrbit.lean#L966) | **Audit 3 exact `k_Pell = 1` interval characterization:** `k_Pell(M) = 1 ↔ 3 - 2√2 < {M√2} < 2 - √2`. |
+| [`PellOstrowski.pell_same_shift_cutoff_of_turnDistance`](../NormalityChecker/PellOstrowskiOrbit.lean#L995) | Any positive multiple `M` with `‖M√2‖ ≥ 1/4` has `k_Pell(M) ≤ 2`. |
+| [`PellOstrowski.pell_same_shift_transition_cutoff`](../NormalityChecker/PellOstrowskiOrbit.lean#L1007) [GF-68](results.md#gf-68) | **Same-shift transition cutoff `k_Pell ≤ 2` (`GF-62` Thm 6.1(3)):** every binary transition at shift `n` forces `k_Pell(2^n) ≤ 2`. |
+| [`PellOstrowski.pell_k_two_transition_exists`](../NormalityChecker/PellOstrowskiOrbit.lean#L1022) | Sharpness of the same-shift transition cutoff `k_Pell ≤ 2`: `2^2 = 2 P_2` is a binary transition with `k_Pell(2^2) = 2` and `‖2^2 √2‖ > 1/4`. |
+| [`PellOstrowski.pell_one_step_to_k_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1050) [GF-68](results.md#gf-68) | **Audit 3 one-step descent to `k_Pell = 1`:** every binary transition at shift `n` forces `k_Pell(2^n) = 1` or `k_Pell(2^(n+1)) = 1`. |
+| [`PellOstrowski.groundPellFrequency_eq_smallPellFrequency_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1107) |  |
+| [`PellOstrowski.groundPellFrequency_transition_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L1130) | Explicit finite-sample two-sided comparison between binary transitions and `k_Pell(2^n) = 1`. |
+| [`PellOstrowski.smallPellFrequency_two_transition_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L1169) | Explicit finite-sample two-sided comparison between binary transitions and `k_Pell(2^n) ≤ 2`. |
+| [`PellOstrowski.asymptoticDiscrepancy_lt_one_iff`](../NormalityChecker/PellOstrowskiOrbit.lean#L1207) | Equivalence between `asymptoticDiscrepancy x < 1` and uniform eventual strict gap `∃ c < 1, ∀ᶠ N, radixDiscrepancy 2 x N ≤ c`. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_k_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1237) [GF-68](results.md#gf-68) | **Audit 3 sharper density equivalence at `K = 1`:** `D⁺(√2; 2) < 1 ↔ k_Pell(2^n) = 1` on a set of positive lower density. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_ground_density`](../NormalityChecker/PellOstrowskiOrbit.lean#L1259) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of Audit 3's `k_Pell(2^n) = 1` density criterion. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_k_le_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1266) [GF-68](results.md#gf-68) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of the `k_Pell(2^n) ≤ 2` density criterion. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_small_pell_index`](../NormalityChecker/PellOstrowskiOrbit.lean#L1286) | Equivalence across arbitrary bounded Pell–Ostrowski index cutoffs `K ≥ 1`. |
+| [`PellOstrowski.pell_doubling_descent_ge_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1362) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 exact doubling descent law for `k_Pell(M) ≥ 3`:** `k_Pell(2M) = k_Pell(M) - 2` or `k_Pell(2M) = k_Pell(M)`. |
+| [`PellOstrowski.pell_doubling_descent_ge_three_digit_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1473) | When `k_Pell(M) ≥ 3` and the leading digit is `c_k = 2`, doubling forces strict descent `k_Pell(2M) = k_Pell(M) - 2`. |
+| [`PellOstrowski.pell_doubling_descent_eq_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1526) [GF-68](results.md#gf-68) | **Track E3 exact doubling descent law for `k_Pell(M) = 2`:** `k_Pell(2M) = 1` or `k_Pell(2M) = 2` (in particular `k_Pell(2M) ≤ 2`). |
+| [`PellOstrowski.pell_doubling_descent_eq_two_digit_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1558) | When `k_Pell(M) = 2` and `c_2 = 2`, doubling forces `k_Pell(2M) = 1`. |
+| [`PellOstrowski.pell_doubling_max_dwell_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1595) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 max dwell bound:** for any `k = k_Pell(M) ≥ 2`, the doubling orbit can remain at `k` for at most `3` consecutive steps (i.e. |
+| [`PellOstrowski.pell_doubling_unbounded_jump_from_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1685) [GF-68](results.md#gf-68) | **Unbounded upward jumps exclusively from `k_Pell = 1`:** for every `k' ≥ 1`, there exists `M > 0` with `k_Pell(M) = 1` and `k_Pell(2M) = k'`. |
+| [`PellOstrowski.pell_orbit_jump_sixty_four`](../NormalityChecker/PellOstrowskiOrbit.lean#L1792) [GF-68](results.md#gf-68) | Concrete doubling jump directly on the `2^n` orbit: `2^6 = 64 = P₁ + P₃ + 2 P₅` (`k_Pell = 1`) jumps to `2^7 = 128 = 2 P₅ + P₆` (`k_Pell = 5`). |
 
 ### PrimeCancellation
 

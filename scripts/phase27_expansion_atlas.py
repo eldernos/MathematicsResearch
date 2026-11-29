@@ -1511,6 +1511,177 @@ def ck_sign_change_split():
     once(sign_change_identities, verbose=False)
 
 
+def _poly_eval_int(coeffs, x):
+    acc = 0
+    for c in reversed(coeffs):
+        acc = acc * x + c
+    return acc
+
+
+def _poly_div_pole_int(coeffs, a):
+    """Exact quotient Q(t) = (P(a) - P(t)) / (a - t) for integer polynomial P."""
+    d = len(coeffs) - 1
+    q = [0] * d
+    rem = 0
+    for j in range(d, 0, -1):
+        rem = rem * a + coeffs[j]
+        q[j - 1] = rem
+    return q
+
+
+def _poly_int01(coeffs):
+    return sum((Fr(c, j + 1) for j, c in enumerate(coeffs)), Fr(0))
+
+
+def _poly_int01_odd(coeffs):
+    return sum((Fr(c, 2 * j + 1) for j, c in enumerate(coeffs)), Fr(0))
+
+
+def _poly_int01_odd_sq(coeffs):
+    return sum((Fr(c, (2 * j + 1) ** 2) for j, c in enumerate(coeffs)), Fr(0))
+
+
+def _poly_pow_int(coeffs, m):
+    out = [1]
+    base = list(coeffs)
+    e = m
+    while e > 0:
+        if e & 1:
+            out = poly_mul(out, base)
+        e >>= 1
+        if e:
+            base = poly_mul(base, base)
+    return out
+
+
+def ck_ln2_p4sym():
+    # P_{4,sym}(t) = t(t - 1)(29 t^2 - 29 t + 6) = 29 t^4 - 58 t^3 + 35 t^2 - 6 t
+    P = [0, -6, 35, -58, 29]
+    c = _poly_eval_int(P, 2)
+    eq("exact", c, 128, "EA-41: P_{4,sym}(2) = 128")
+    Q = _poly_div_pole_int(P, 2)
+    ok("exact", Q == [64, 35, 0, 29], "EA-41: (128 - P_{4,sym}(t))/(2 - t) = 29 t^3 + 35 t + 64")
+    # Exact max on [0, 1]: u = t(t-1) in [-1/4, 0], 29 u^2 + 6 u achieves max 5/16 at u = -1/4
+    eq("exact", Fr(29, 16) - Fr(6, 4), Fr(5, 16), "EA-41: norm 5/16 at t = 1/2")
+    # Partial sum S_M for M = 10 agrees with ln 2 within (5/2048)^10
+    M = 10
+    PM = _poly_pow_int(P, M)
+    HM = _poly_div_pole_int(PM, 2)
+    SM = _poly_int01(HM) * Fr(1, c ** M)
+    tail = Fr(5, 2048) ** M
+    agree("encl", Iv(SM - tail, SM + tail), ref("ln2"), "EA-41: S_10(P_{4,sym}) matches ln 2")
+    # Quiet-band check at p = 7, M = 8 (m = 1, r_0 = 1, 4*1 < 7, 7^2 > 32):
+    S1 = _poly_int01(Q) * Fr(1, c)
+    P8 = _poly_pow_int(P, 8)
+    S8 = _poly_int01(_poly_div_pole_int(P8, 2)) * Fr(1, c ** 8)
+    diff = 7 * S8 - S1
+    ok("exact", vp_frac(diff, 7) >= 1, "EA-41: quiet-band 7 S_8 == S_1 (mod 7)")
+
+
+def ck_ln2_adaptive_multipole():
+    # Telescoping identity: sum_{a=A+1}^{2A} int_0^1 dt/(a - t) = sum_{a=A+1}^{2A} ln(a/(a-1)) = ln 2
+    A = 4
+    # Single-step (M_a = 1) degree-12 contracting test P_a(t) = (t(t - 1))^6 (norm 1/4096 on [0, 1])
+    P = _poly_pow_int([0, -1, 1], 6)
+    approx = Fr(0)
+    tail = Fr(0)
+    for a in range(A + 1, 2 * A + 1):
+        ca = _poly_eval_int(P, a)
+        Qa = _poly_div_pole_int(P, a)
+        approx += _poly_int01(Qa) * Fr(1, ca)
+        tail += Fr(1, 4096 * ca * (a - 1))
+    agree("encl", Iv(approx - tail, approx + tail), ref("ln2"), "EA-42: telescoping multipole A=4 agrees with ln 2")
+    # Check 2^N shifted approximation has error < 1/4 at N = 20
+    N = 20
+    d_iv = ref("ln2") * (1 << N) - approx * (1 << N)
+    lt("encl", max(abs(d_iv.lo), abs(d_iv.hi)), Fr(1, 4), "EA-42: shifted 2^20 multipole error < 1/4")
+
+
+def ck_ln2_decoupled_rh():
+    # Decoupled prime-centered Rukhadze-Hata (a, b, c; p) = (8, 8, 5; 11): M_0 = a - c = 3, a + b - c = 11
+    a, b, c = 8, 8, 5
+    p = a + b - c
+    eq("exact", p, 11, "EA-43: a + b - c = 11")
+    # Expand t^a (1 - t)^b = sum_{j=0}^b (-1)^j C(b, j) t^{a + j}; integrate by parts c times against (2 - t)^{-(c+1)}
+    # Or directly compute exact I(a, b, c) = A_0 ln 2 - B via u = 2 - t (t = 2 - u, 1 - t = u - 1, u in [1, 2])
+    # (2 - u)^a (u - 1)^b = sum_{k=0}^{a+b} coeff_k u^k
+    p1 = _poly_pow_int([2, -1], a)
+    p2 = _poly_pow_int([-1, 1], b)
+    num = poly_mul(p1, p2)
+    A0 = num[c]  # coefficient of u^c -> int_1^2 u^{-1} du = ln 2
+    B = Fr(0)
+    for k, ck in enumerate(num):
+        if k == c or ck == 0:
+            continue
+        pw = k - c
+        # int_1^2 u^{pw - 1} du = (2^pw - 1) / pw
+        val = (Fr(1 << pw) - 1) if pw > 0 else (Fr(1, 1 << (-pw)) - 1)
+        B -= Fr(ck) * val * Fr(1, pw)
+    # Wait: I(a, b, c) = int_1^2 (sum ck u^{k-c-1}) du = A0 ln 2 - B > 0
+    eq("exact", vp_frac(B, p), -1, "EA-43: exact one-shot pole v_11(B) = -1 at (8,8,5;11)")
+    I_iv = ref("ln2") * A0 - B
+    lt("encl", Fr(0), I_iv.lo, "EA-43: I(8,8,5) > 0")
+    lt("encl", I_iv.hi, Fr(1, 100000), "EA-43: I(8,8,5) < 10^{-5}")
+    # Check 2^M translate-robustness for M = 8 (den(x) | L_8): L_11 * (A0 * 2^8 * x - 2^8 * B) integral?
+    # Note 2^c clears negative 2-powers from u^{k-c-1} (k < c), and M_0 = a - c = 3 <= M = 8.
+    L11 = lcm_upto(11)
+    eq("exact", (L11 * (2 ** c) * B).denominator, 1, "EA-43: 2^5 L_11 B integral")
+
+
+def ck_pi_machin_kernel():
+    # Quadratic-kernel CC-12: pi = 24 S_inf(P_3; 3) + 28 S_inf(P_7; 7), P(u) = u(u - 1) (norm 1/4 on [0, 1])
+    P = [0, -1, 1]
+    M = 8
+    PM = _poly_pow_int(P, M)
+    tot = Fr(0)
+    tail = Fr(0)
+    for w, a in ((24, 3), (28, 7)):
+        ca = _poly_eval_int(P, -(a * a))
+        # H_M(u) = (c^M - P(u)^M) / (a^2 + u) = (P(-a^2)^M - P(u)^M) / (u - (-a^2)) * (-1)
+        # Note _poly_div_pole_int(PM, -a^2) computes (P(-a^2)^M - P(u)^M) / (-a^2 - u) = -(c^M - P^M)/(a^2 + u)
+        HM = [-x for x in _poly_div_pole_int(PM, -(a * a))]
+        SM = _poly_int01_odd(HM) * Fr(1, ca ** M)
+        tot += w * SM
+        tail += Fr(abs(w), a * a) * (Fr(1, 4 * abs(ca)) ** M)
+    agree("encl", Iv(tot - tail, tot + tail), ref("pi"), "EA-44: quadratic-kernel CC-12 agrees with pi")
+    # Quadratic-character quiet-band check at a = 3, p = 7, M = 8 (m = 1, r_0 = 1, 2*2*1 < 7, (-1/7) = -1):
+    c3 = _poly_eval_int(P, -9)
+    S1 = _poly_int01_odd([-x for x in _poly_div_pole_int(P, -9)]) * Fr(1, c3)
+    S8 = _poly_int01_odd([-x for x in _poly_div_pole_int(PM, -9)]) * Fr(1, c3 ** 8)
+    ok("exact", vp_frac(7 * S8 + S1, 7) >= 1, "EA-44: quadratic-character quiet-band 7 S_8 == -S_1 (mod 7)")
+
+
+def ck_catalan_bivariate_kernel():
+    # Independent reference via Euler bivariate kernel P_E(u) = 1 - u (P_E(-1) = 2, norm 1, ratio 1/2)
+    # Wait: S_M(P_E) = sum_{n=0}^{M-1} 2^{-(n+1)} sum_{j=0}^n C(n, j) (-1)^j / (2j + 1)^2, error <= 2^{-M}
+    PE = [1, -1]
+    ME = 40
+    PME = _poly_pow_int(PE, ME)
+    HME = [-x for x in _poly_div_pole_int(PME, -1)]
+    SME = _poly_int01_odd_sq(HME) * Fr(1, 1 << ME)
+    G_ref = Iv(SME - Fr(1, 1 << ME), SME + Fr(1, 1 << ME))
+    # Bivariate quadratic kernel P_2(u) = u(u - 1), P_2(-1) = 2, norm 1/4 -> ratio 1/8
+    P = [0, -1, 1]
+    c = _poly_eval_int(P, -1)
+    eq("exact", c, 2, "EA-45: P_2(-1) = 2")
+    M = 12
+    PM = _poly_pow_int(P, M)
+    HM = [-x for x in _poly_div_pole_int(PM, -1)]
+    SM = _poly_int01_odd_sq(HM) * Fr(1, c ** M)
+    tail = Fr(1, 8 ** M)
+    agree("encl", Iv(SM - tail, SM + tail), G_ref, "EA-45: bivariate P_2 partial sum agrees with Euler Catalan G")
+    # Also cross-check against direct alternating partial sum sum_{k<200} (-1)^k / (2k + 1)^2
+    K = 200
+    s_alt = sum((Fr((-1) ** k, (2 * k + 1) ** 2) for k in range(K)), Fr(0))
+    t_alt = Fr(1, (2 * K + 1) ** 2)
+    ok("encl", s_alt - t_alt <= SM + tail and SM - tail <= s_alt + t_alt, "EA-45: matches alternating G sum")
+    # Squared-pole quiet-band check at p = 7, M = 8 (m = 1, r_0 = 1, 2*2*1 < 7, (-1/7) = -1):
+    P8 = _poly_pow_int(P, 8)
+    S8 = _poly_int01_odd_sq([-x for x in _poly_div_pole_int(P8, -1)]) * Fr(1, c ** 8)
+    S1 = _poly_int01_odd_sq([-x for x in _poly_div_pole_int(P, -1)]) * Fr(1, c)
+    ok("exact", vp_frac(49 * S8 + S1, 7) >= 1, "EA-45: squared-pole quiet-band 49 S_8 == -S_1 (mod 7)")
+
+
 CHECKS = {
     "ln2_taylor": ck_ln2_taylor,
     "e_taylor": ck_e_taylor,
@@ -1552,6 +1723,11 @@ CHECKS = {
     "sign_change_split": ck_sign_change_split,
     "valuation_schedule": ck_valuation_schedule,
     "all_prime_gauge": ck_all_prime_gauge,
+    "ln2_p4sym": ck_ln2_p4sym,
+    "ln2_adaptive_multipole": ck_ln2_adaptive_multipole,
+    "ln2_decoupled_rh": ck_ln2_decoupled_rh,
+    "pi_machin_kernel": ck_pi_machin_kernel,
+    "catalan_bivariate_kernel": ck_catalan_bivariate_kernel,
 }
 
 
