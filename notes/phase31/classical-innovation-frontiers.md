@@ -4,7 +4,7 @@ Two natural lower paths to π have a positive density of shifts at which a disag
 
 $$\frac{\log^2(8/7)}{2\log 16\log 625}.$$
 
-This is an arithmetic law of the actual truncations. Recurrence of the required **disagreement within those shifts** remains open. For $e$, mixed-word counts transfer from the rational factorial blocks with an explicit error even when the number of outstanding carries is unknown. For $\sqrt2,\sqrt3,\phi$, the odd norm defects at sufficiently close distinct shifts have distinct absolute values. Their primitive prime divisors give a lower bound for the product on each such range. All new infinite statements below are **Paper proof**, with external inputs identified where used. [Phase 30 frontiers, conventions and proofs](../phase30/pi-factorial-algebraic.md) · [Exact companion script](../../scripts/phase31_classical_frontiers.py)
+This is an arithmetic law of the actual truncations. Recurrence of the required **disagreement within those shifts** remains open. For $e$, mixed-word counts transfer from the rational factorial blocks with an explicit error even when the number of outstanding carries is unknown. For $\sqrt2,\sqrt3,\phi$, the odd norm defects at sufficiently close distinct shifts have distinct absolute values. Their distinctness and exclusion of unramified inert prime divisors give a lower bound for the product on each such range. A split prime can divide more than one defect. All new infinite statements below are **Paper proof**, with external inputs identified where used. [Phase 30 frontiers, conventions and proofs](../phase30/pi-factorial-algebraic.md) · [Exact companion script](../../scripts/phase31_classical_frontiers.py)
 
 ## Two natural truncation clocks for π
 

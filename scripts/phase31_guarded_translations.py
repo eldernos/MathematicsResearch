@@ -96,10 +96,14 @@ if __name__ == "__main__":
     print("finite window identities / guarded occurrences:", verify_guards())
     for k in (3, 6, 32):
         lower = entropy_lower(k)
-        assert lower > 0
+        assert floor(lower*10**6) == {3: 5763, 6: 162236, 32: 519375}[k]
         print("k, lower entropy in millionths of a nat:", k, floor(lower*10**6))
         for n in (128, 512, 2048):
             print("finite k,N,zero guards, +/- pair counts:", k, n, measured_pairs(k, n))
     bound = Q(3, 16) - (4*Q(1339116, 10**6)-Q(3,160))/32
     assert bound == Q(331143,16000000)
     print("strict lower frequency of each pair at k=32:", bound)
+
+    improved = Q(3, 16) - (4 + Q(436088, 10**6))/32
+    assert improved == Q(4887225, 10**8)
+    print("improved all-alignment pair floor at k=32:", improved)

@@ -19,7 +19,7 @@ $$D^+(\sqrt{2}; 2) < 1 \iff \liminf_{N \to \infty} \frac{1}{N} \#\bigl\{0 \le n 
 Moreover, the doubling dynamics $k_{\mathrm{Pell}}(2^n) \mapsto k_{\mathrm{Pell}}(2^{n+1})$ obey **kernel-verified exact laws** (`GF-68`):
 - Whenever $k_{\mathrm{Pell}}(M) \ge 3$, $k_{\mathrm{Pell}}(2M) \in \{k - 2, k\}$ (strictly $k - 2$ if $c_k = 2$); whenever $k_{\mathrm{Pell}}(M) = 2$, $k_{\mathrm{Pell}}(2M) \in \{1, 2\}$ (strictly $1$ if $c_2 = 2$).
 - No trajectory can dwell at any fixed $k \ge 2$ for more than **3 consecutive doublings** (`pell_doubling_max_dwell_three`).
-- **Upward jumps occur exclusively from the ground state $k_{\mathrm{Pell}} = 1$**, and are unbounded (e.g., $2^6 = 64 \mapsto 2^7 = 128$ jumps $1 \to 5$, `pell_orbit_jump_sixty_four`).
+- **Upward jumps occur exclusively from the ground state $k_{\mathrm{Pell}} = 1$**, and have unbounded heights when the starting positive integer is free. On the prescribed orbit the verified transition $64\mapsto128$ has height $1\to5$.
 
 Writing $0 = n_0 < n_1 < n_2 < \cdots$ for the return times to $k_{\mathrm{Pell}}(2^{n_r}) = 1$ and $J_r := k_{\mathrm{Pell}}(2^{n_r + 1})$ for the jump height launched from $n_r$, every excursion lasts $\Theta(J_r)$ steps, so $D^+(\sqrt{2}; 2) < 1$ holds **if and only if the empirical mean excursion height stays bounded**:
 $$\limsup_{R \to \infty} \frac{1}{R} \sum_{r = 0}^{R - 1} k_{\mathrm{Pell}}(2^{n_r + 1}) < \infty.$$
@@ -40,7 +40,7 @@ $$\limsup_{R \to \infty} \frac{1}{R} \sum_{r = 0}^{R - 1} k_{\mathrm{Pell}}(2^{n
 | **Exact transition–weight sandwich (`GF-73` E5.1)** | For every irrational $x$ and all $N \ge 1$, $\sigma_1(x; N) \le \chi_N(x) \le 2\,\sigma_1(x; N)$ with zero additive constant. | `Paper proof` |
 | **Wieferich dichotomy for rational scalings $a\sqrt{2}/q$ (`GF-73` E1) & piecewise grid-switching (`GF-73` E2)** | Non-Wieferich maximum $\max_{P^+(q) \notin \mathcal{W}_2} c(2a^2/q^2) = 5/14$ ($5\sqrt{2}/21 \implies \sqrt{5/7}\sqrt{N}$); Wieferich breakout $71/182$ at $q = 1093, a = 10413$ ($10413\sqrt{2}/1093 \implies \sqrt{71/91}\sqrt{N}$). Exact equivalence $\sigma_1(x; N)/B_q - 1 \le \sigma_1^{\mathrm{pw}}(\Gamma_q; x/q, N) \le \sigma_1(x; N)$ isolates **piecewise grid switching** as the exact barrier preventing transfer to $\sqrt{2}$. | `Paper proof` + `Finite certificate` |
 
-**External Literature Context (explicitly labeled):** Published baseline for $\sqrt{2}$ itself remains BBCP (2004, $\gg \sqrt{N}$ ones, density $0$), Adamczewski–Bugeaud (2007, $p(n)/n \to \infty$), Bugeaud–Evertse (2008, $\chi_N \gg (\log N)^{3/2}(\log\log N)^{-1/2}$), and Vandehey (2018). Two recent **unrefereed preprints (`External input`, not independently replayed here)** by Ralf Stephan clarify the boundary:
+**External Literature Context (explicitly labeled):** Published baseline for $\sqrt{2}$ itself remains BBCP (2004, $\gg \sqrt{N}$ ones, a sublinear lower bound), Adamczewski–Bugeaud (2007, $p(n)/n \to \infty$), Bugeaud–Evertse (2008, $\chi_N \gg (\log N)^{3/2}(\log\log N)^{-1/2}$), and Vandehey (2018). Two recent **unrefereed preprints (`External input`, not independently replayed here)** by Ralf Stephan clarify the boundary:
 - **R. Stephan, `arXiv:2610.21899` (Oct 2026, unrefereed preprint, `External input`):** *"Isaac's Condition (TU) is false"* — refutes Richard Isaac (2006)'s reduction of base-2 simple normality of $\sqrt{s}$ ($s$ nonsquare) to "Condition (TU)" (tail-only dependence of the upper binary-1 frequency of $\sqrt{\nu}$), proving Condition (TU) fails even along the full sequence (claims Lean 4 verification).
 - **R. Stephan, `arXiv:2610.30937` (Oct 2026, unrefereed preprint, `External input`):** claims block complexity $p(n, \xi, b)/(n(\log n)^\eta)$ unbounded for $\eta < 1/4$ (lifting $1/11 \to 1/4$), which still yields zero improvement on $\chi_N(\sqrt{2})$ or $D^+(\sqrt{2}; 2) < 1$.
 
@@ -48,7 +48,7 @@ $$\limsup_{R \to \infty} \frac{1}{R} \sum_{r = 0}^{R - 1} k_{\mathrm{Pell}}(2^{n
 
 ## 3. Exact Missing Mathematical Input
 
-In Pell–Ostrowski coordinates, every jump $J_r = k_{\mathrm{Pell}}(2^{n_r + 1})$ equals the length of the trailing zero block produced when doubling the ground-state representation $2^{n_r}$ (i.e., the deepest Pell number $P_J$ such that the low-order carry propagation cancels every Pell digit $c_1, \dots, c_{J-1}$ simultaneously). **The narrowest missing mathematical input is:**
+In Pell–Ostrowski coordinates, every jump $J_r = k_{\mathrm{Pell}}(2^{n_r + 1})$ is one plus the number of initial low-order zero digits produced when doubling the ground-state representation $2^{n_r}$ (i.e., the deepest Pell number $P_J$ such that the low-order carry propagation cancels every Pell digit $c_1, \dots, c_{J-1}$ simultaneously). **The narrowest missing mathematical input is:**
 
 > **Target estimate (open).** Write $H_r=k_{\rm Pell}(2^{n_r+1})$ and $F_R(h)=R^{-1}\#\{0\le r<R:H_r\ge h\}$. The exact requirement is $\sup_{R\ge1}\sum_{h\ge1}F_R(h)<\infty$, by the finite tail-sum identity. A sufficient estimate is $F_R(h)\le\varepsilon(h)$ for **every** $R\ge R_0$ and $h\ge1$, with $\sum_h\varepsilon(h)<\infty$. Uniform integrability, $\lim_{K\to\infty}\limsup_{R\to\infty}R^{-1}\sum_{r<R}H_r\mathbf1_{H_r>K}=0$, also suffices. Either sufficient condition is stronger than bounded means.
 >

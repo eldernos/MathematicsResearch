@@ -235,6 +235,13 @@ def logarithm_counts():
             directions = tuple(sum(v for (_, direction), v in half.items() if direction == sign)
                                for sign in (-1, 0, 1))
             summary.append((ahead, *directions))
+        expected = {
+            128: [(58, 1, 27, 36), (48, 1, 49, 14)],
+            256: [(115, 2, 61, 65), (98, 10, 81, 37)],
+            512: [(230, 2, 144, 110), (192, 19, 181, 56)],
+            1024: [(461, 4, 299, 209), (384, 25, 363, 124)],
+        }
+        assert summary == expected[block]
         print(f"Taylor/atanh B={block}: (H>T, -1, 0, +1) by half", summary)
 
     # Run all fifteen pair tests on a common marked window.
@@ -257,8 +264,13 @@ def logarithm_counts():
                 low, high = sorted((endpoint - left, endpoint - right))
                 check(bool(crossing) == (low <= endpoint % 1 < high), "crossing cylinder", n, i, j)
             counts[int(n >= 96)][i, j] += abs(crossing)
-    print("all pairs [64,96),[96,128):",
-          [(names[i] + names[j], counts[0][i, j], counts[1][i, j]) for i, j in pairs])
+    histogram = [(names[i] + names[j], counts[0][i, j], counts[1][i, j]) for i, j in pairs]
+    assert histogram == [
+        ("TH", 15, 7), ("TS", 22, 12), ("TP", 22, 13), ("TM", 25, 14), ("TG", 22, 14),
+        ("HS", 7, 7), ("HP", 7, 8), ("HM", 10, 9), ("HG", 7, 9), ("SP", 0, 1),
+        ("SM", 3, 2), ("SG", 0, 2), ("PM", 3, 1), ("PG", 0, 1), ("MG", 3, 0),
+    ]
+    print("all pairs [64,96),[96,128):", histogram)
 
 
 def incomplete_orbit_data():

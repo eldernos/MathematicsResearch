@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2537 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2614 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,10 +11,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 171 declarations
-- [Rational-orbit certificates](#rational-orbit-certificates) · 129 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 207 declarations
+- [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 508 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 536 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3252,6 +3252,56 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`CoupledInnovationCertificate.binary_frequencies_of_coupled_innovations`](../NormalityChecker/CoupledInnovationCertificate.lean#L243) | The coupled frequency theorem for the binary expansion of a real number. |
 | [`CoupledInnovationCertificate.frequencies_of_calibrated_frontiers`](../NormalityChecker/CoupledInnovationCertificate.lean#L264) [GF-87](results.md#gf-87) | For calibrated frontiers of the same real number, admissibility follows from the analytic bounds. |
 
+### GuardedTranslations
+
+[`NormalityChecker/GuardedTranslations.lean`](../NormalityChecker/GuardedTranslations.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`GuardedTranslations.adjustment_eq_floor`](../NormalityChecker/GuardedTranslations.lean#L21) |  |
+| [`GuardedTranslations.add_states`](../NormalityChecker/GuardedTranslations.lean#L34) |  |
+| [`GuardedTranslations.sub_states`](../NormalityChecker/GuardedTranslations.lean#L48) |  |
+| [`GuardedTranslations.word_translate`](../NormalityChecker/GuardedTranslations.lean#L65) [GF-103](results.md#gf-103) | The only hidden information in addition of two digit blocks is their two endpoint carries, of which the left one vanishes modulo the word modulus. |
+| [`GuardedTranslations.word_append`](../NormalityChecker/GuardedTranslations.lean#L72) |  |
+| [`GuardedTranslations.add_word_of_guard`](../NormalityChecker/GuardedTranslations.lean#L93) | A zero perturbation word and a source guard other than the all-maximal word certify that addition preserves this occurrence. |
+| [`GuardedTranslations.sub_word_of_guard`](../NormalityChecker/GuardedTranslations.lean#L111) | For subtraction the guard is any word other than the all-zero word. |
+| [`GuardedTranslations.add_guarded_word_count`](../NormalityChecker/GuardedTranslations.lean#L160) [GF-103](results.md#gf-103) | All counts use the same N starts, reading q+r digits at each. |
+| [`GuardedTranslations.sub_guarded_word_count`](../NormalityChecker/GuardedTranslations.lean#L168) [GF-103](results.md#gf-103) |  |
+
+### InnovationInformation
+
+[`NormalityChecker/InnovationInformation.lean`](../NormalityChecker/InnovationInformation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`InnovationInformation.correction_eq_signedCarry`](../NormalityChecker/InnovationInformation.lean#L36) |  |
+| [`InnovationInformation.innovation_residue`](../NormalityChecker/InnovationInformation.lean#L58) [GF-95](results.md#gf-95) | Residue in the canonical radix alphabet, with no sign, monotonicity or size hypothesis. |
+| [`InnovationInformation.observe_shift`](../NormalityChecker/InnovationInformation.lean#L75) |  |
+| [`InnovationInformation.terminalFiber_bijective`](../NormalityChecker/InnovationInformation.lean#L159) [GF-95](results.md#gf-95) | Each prescribed residue word has exactly one inverse branch at *every* terminal phase. |
+| [`InnovationInformation.observedWord_shift`](../NormalityChecker/InnovationInformation.lean#L182) | On an arithmetic window the deterministic observation recovers the actual residues when supplied with the signed residuals of that window. |
+| [`InnovationInformation.cylinder_volume`](../NormalityChecker/InnovationInformation.lean#L266) [GF-95](results.md#gf-95) | Under Lebesgue measure every residue word has mass exactly the terminal-set mass divided by the number of radix words. |
+| [`InnovationInformation.cylinder_volume_unit`](../NormalityChecker/InnovationInformation.lean#L281) |  |
+| [`InnovationInformation.collisions_eq_pairs`](../NormalityChecker/InnovationInformation.lean#L295) |  |
+| [`InnovationInformation.collisions_le_mul`](../NormalityChecker/InnovationInformation.lean#L313) | If the true word at each good start allows at most `K` residue words, its good-start collision count costs at most a factor `K` relative to the residue… |
+| [`InnovationInformation.collisions_exception_bound`](../NormalityChecker/InnovationInformation.lean#L344) | Each ordered pair touching a discarded start can contribute at most one collision. |
+| [`InnovationInformation.binary_collisions_walsh`](../NormalityChecker/InnovationInformation.lean#L377) | GF-83 computes the exact collision count of actual arithmetic innovation windows. |
+| [`InnovationInformation.neg_log_collision_le_shannon`](../NormalityChecker/InnovationInformation.lean#L391) | Shannon entropy dominates collision entropy for every finite probability vector. |
+| [`InnovationInformation.shannon_transfer`](../NormalityChecker/InnovationInformation.lean#L505) [GF-95](results.md#gf-95) | Finite Shannon transfer in nats. |
+| [`InnovationInformation.correctionMask_card_le`](../NormalityChecker/InnovationInformation.lean#L585) [GF-95](results.md#gf-95) | Across any finite sample realizing a single true word and a single signed residual vector, there are at most `L+1` distinct masks, including equality at a… |
+| [`InnovationInformation.observedWord_card_le`](../NormalityChecker/InnovationInformation.lean#L607) | The same `L+1` bound holds for distinct residue words on a fixed true word. |
+| [`InnovationInformation.observedWord_card_le_profiles`](../NormalityChecker/InnovationInformation.lean#L626) | If a fixed true word occurs with several residual vectors, count each distinct vector only once. |
+| [`InnovationInformation.arithmetic_window_collisions`](../NormalityChecker/InnovationInformation.lean#L659) [GF-95](results.md#gf-95) | Consequence for actual arithmetic windows: multiply the residue collision count by at most `(L+1) M` when there are at most `M` different right-end residual… |
+| [`InnovationInformation.weighted_sum_le_collision_sqrt`](../NormalityChecker/InnovationInformation.lean#L695) | Cauchy–Schwarz bounds every weighted observation by its collision count and the unweighted sum of squared costs across the output alphabet. |
+| [`InnovationInformation.gf76_collision_certificate`](../NormalityChecker/InnovationInformation.lean#L708) [GF-96](results.md#gf-96) | GF-76 dual certificate with an aggregate residue penalty. |
+| [`InnovationInformation.pooledLaw_probability`](../NormalityChecker/InnovationInformation.lean#L745) |  |
+| [`InnovationInformation.shannon_le_pooled`](../NormalityChecker/InnovationInformation.lean#L758) | Entropy of an arbitrary law on `m` consecutive blocks is at most `m` times the entropy of the pooled short-block law. |
+| [`InnovationInformation.event_bias_sq_le_entropy_deficit`](../NormalityChecker/InnovationInformation.lean#L840) | Pinsker's constant in nats: every nontrivial event in a finite alphabet differs from its uniform probability by at most the square root of half the entropy… |
+| [`InnovationInformation.pooled_event_collision_transfer`](../NormalityChecker/InnovationInformation.lean#L887) [GF-95](results.md#gf-95) | Finite collision-to-short-word transfer. |
+| [`InnovationInformation.pooled_empirical_endpoint`](../NormalityChecker/InnovationInformation.lean#L966) [GF-95](results.md#gf-95) | A pooled event on adjacent `q`-spaced blocks versus the ordinary empirical event at the first `N` starts. |
+| [`InnovationInformation.binary_collisions_walsh_all_N`](../NormalityChecker/InnovationInformation.lean#L1039) [GF-96](results.md#gf-96) | Unnormalized Walsh–Plancherel identity for signed binary innovations, at every sample size. |
+| [`InnovationInformation.empirical_collision`](../NormalityChecker/InnovationInformation.lean#L1062) |  |
+| [`InnovationInformation.empirical_pooled_collision_bound`](../NormalityChecker/InnovationInformation.lean#L1072) [GF-96](results.md#gf-96) | A count-only finite certificate for short-block bias. |
+
 ### ShellHistories
 
 [`NormalityChecker/ShellHistories.lean`](../NormalityChecker/ShellHistories.lean)
@@ -3346,6 +3396,26 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`model_orbit_bound`](../NormalityChecker/ArithmeticCertificate.lean#L45) |  |
 | [`normal_of_approximate_arithmetic_certificate`](../NormalityChecker/ArithmeticCertificate.lean#L62) [AC-01](results.md#ac-01) | A good block can use any smooth rational orbit whose mean phase distance is small. |
 | [`normal_of_arithmetic_certificate`](../NormalityChecker/ArithmeticCertificate.lean#L94) [AC-01](results.md#ac-01) | Sufficient conditions on rational prefixes. |
+
+### CapTwoJointWeyl
+
+[`NormalityChecker/CapTwoJointWeyl.lean`](../NormalityChecker/CapTwoJointWeyl.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CapTwoJointWeyl.jointUniform_of_independentModAlgebraic`](../NormalityChecker/CapTwoJointWeyl.lean#L32) [GF-102](results.md#gf-102) | In a field whose transcendental elements are normal in base `b`, a tuple independent modulo the real algebraic constants has joint box frequencies. |
+| [`CapTwoJointWeyl.independentModAlgebraic_monomials`](../NormalityChecker/CapTwoJointWeyl.lean#L51) | Distinct nonconstant monomials in algebraically independent generators are rationally linearly independent modulo the real algebraic constants. |
+| [`CapTwoJointWeyl.jointUniform_monomials`](../NormalityChecker/CapTwoJointWeyl.lean#L75) [GF-102](results.md#gf-102) | The monomial corollary applies to any finite list, including mixed monomials in an infinite family of algebraically independent generators. |
+| [`CapTwoJointWeyl.jointUniform_powers`](../NormalityChecker/CapTwoJointWeyl.lean#L87) [GF-102](results.md#gf-102) | GF-94's scalar conclusion for a single transcendental generator gives joint uniformity of its distinct positive powers in every allowed base. |
+| [`CapTwoJointWeyl.FairCapital.split_fair`](../NormalityChecker/CapTwoJointWeyl.lean#L130) | Clamping every computed score below at one suffices for exact fairness, regardless of the quality of those scores as estimates. |
+| [`CapTwoJointWeyl.FairCapital.split_nonneg`](../NormalityChecker/CapTwoJointWeyl.lean#L143) |  |
+| [`CapTwoJointWeyl.FairCapital.child_le_div_probability`](../NormalityChecker/CapTwoJointWeyl.lean#L152) | A bound valid for every nonnegative fair strategy, including incorrect guesses. |
+| [`CapTwoJointWeyl.FairCapital.split_ge_of_approx`](../NormalityChecker/CapTwoJointWeyl.lean#L161) | For a valid guess, a uniform additive approximation to child means at least one gives the multiplicative comparison with the ideal split. |
+| [`CapTwoJointWeyl.FairCapital.pool_truncation`](../NormalityChecker/CapTwoJointWeyl.lean#L195) | The uncomputed part of a countable pool is bounded by the omitted weight times a uniform capital bound, for any summable nonnegative weights. |
+| [`CapTwoJointWeyl.FairCapital.pool_fair`](../NormalityChecker/CapTwoJointWeyl.lean#L213) | A countable pool of fair strategies is fair when its weighted child capitals are summable. |
+| [`CapTwoJointWeyl.FairCapital.selectChild_capital_le`](../NormalityChecker/CapTwoJointWeyl.lean#L243) | The rational minimizer of an approximately computed truncated pool has full capital at most the parent plus twice the approximation error and the omitted… |
+| [`CapTwoJointWeyl.FairCapital.selectChild_pool_le`](../NormalityChecker/CapTwoJointWeyl.lean#L266) | A finite computation suffices at a node of a countable fair pool. |
+| [`CapTwoJointWeyl.FairCapital.selectPrefix_capital_le`](../NormalityChecker/CapTwoJointWeyl.lean#L314) | Certified approximation and truncation errors add along the selected prefix. |
 
 ### CellProfile
 
@@ -4152,6 +4222,29 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2765) [GF-57](results.md#gf-57) | **`E_odd(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
 | [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2773) [GF-57](results.md#gf-57) | **`E_+(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
 
+### LambertTransitionWindows
+
+[`NormalityChecker/LambertTransitionWindows.lean`](../NormalityChecker/LambertTransitionWindows.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertTransitionWindows.dead_count_add_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L41) | The carry recurrence makes every nondead column use at least one unit of digit or outgoing carry. |
+| [`LambertTransitionWindows.dead_of_zero_digits`](../NormalityChecker/LambertTransitionWindows.lean#L64) | A dead column followed by zero digits stays dead throughout that window. |
+| [`LambertTransitionWindows.dead_count_le_void_add_exits`](../NormalityChecker/LambertTransitionWindows.lean#L94) | An occupied forward window from a dead column forces an exit from zero to one. |
+| [`LambertTransitionWindows.rawColumn_le_log2`](../NormalityChecker/LambertTransitionWindows.lean#L200) | A column has at most logarithmically many candidate source sites. |
+| [`LambertTransitionWindows.sum_rawColumn_le`](../NormalityChecker/LambertTransitionWindows.lean#L216) | A prefix can only receive bits from the first `(N + log₂ N) / k` sources. |
+| [`LambertTransitionWindows.leastArrival_mem_sourceColumns`](../NormalityChecker/LambertTransitionWindows.lean#L242) | The auxiliary sieve arrival is one of the ordinary coefficient's arrivals. |
+| [`LambertTransitionWindows.hasLeastArrival_iff`](../NormalityChecker/LambertTransitionWindows.lean#L267) |  |
+| [`LambertTransitionWindows.erdosBorweinPow_eq_columnTail`](../NormalityChecker/LambertTransitionWindows.lean#L328) | Gathering the coefficient bits by their destination column preserves the real series. |
+| [`LambertTransitionWindows.carry_step`](../NormalityChecker/LambertTransitionWindows.lean#L371) | Nonnegative raw columns satisfy the carry recurrence for the actual binary digits, including terminating expansions. |
+| [`LambertTransitionWindows.erdosBorweinPow_carry_step`](../NormalityChecker/LambertTransitionWindows.lean#L404) | The raw columns and carries of the divisor series recover its binary digits. |
+| [`LambertTransitionWindows.carry_le_log2_add`](../NormalityChecker/LambertTransitionWindows.lean#L438) | The residual carry at a prefix boundary is at most logarithmic, up to a universal constant from the geometric tail. |
+| [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_ge`](../NormalityChecker/LambertTransitionWindows.lean#L529) | For any fixed width whose auxiliary void fraction is eventually at most `1/16`, the lower binary transition frequency is at least `1/(8G)`. |
+| [`LambertTransitionWindows.erdosBorwein_four_transitionDensity`](../NormalityChecker/LambertTransitionWindows.lean#L567) [GF-106](results.md#gf-106) | The ordinary value `E(4)` has a positive lower binary transition frequency under the two arithmetic inputs above. |
+| [`LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one`](../NormalityChecker/LambertTransitionWindows.lean#L574) [GF-106](results.md#gf-106) | The same inputs give strict upper binary discrepancy for `E(4)`. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L588) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L632) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
+
 ### LogarithmBands
 
 [`NormalityChecker/LogarithmBands.lean`](../NormalityChecker/LogarithmBands.lean)
@@ -4443,6 +4536,25 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`StrideResidueReturns.actual_split`](../NormalityChecker/StrideResidueReturns.lean#L207) |  |
 | [`StrideResidueReturns.actual_regular_digit`](../NormalityChecker/StrideResidueReturns.lean#L217) [CC-15](results.md#cc-15) | A common numerator and an invertible denominator simultaneously represent the rational prime-free sum and its finite-field value. |
 | [`StrideResidueReturns.logarithm_window`](../NormalityChecker/StrideResidueReturns.lean#L260) [CC-15](results.md#cc-15) | Any given residue occurs at most six times the one-phase bound in T positions of any p-block of the actual two-stride p-regular digits. |
+
+### TaylorInnovationTails
+
+[`NormalityChecker/TaylorInnovationTails.lean`](../NormalityChecker/TaylorInnovationTails.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`TaylorInnovationTails.reciprocal_expansion`](../NormalityChecker/TaylorInnovationTails.lean#L20) | Finite reciprocal expansion with its signed remainder. |
+| [`TaylorInnovationTails.geometricMoment_initial`](../NormalityChecker/TaylorInnovationTails.lean#L39) |  |
+| [`TaylorInnovationTails.hasSum_geometricMoment`](../NormalityChecker/TaylorInnovationTails.lean#L65) | The recurrence computes exactly the infinite moments, with index `j + 1` in Lean. |
+| [`TaylorInnovationTails.hasSum_logTwo_tail`](../NormalityChecker/TaylorInnovationTails.lean#L126) | The exact tail at depth `m`, with its common factor `2⁻ᵐ` removed. |
+| [`TaylorInnovationTails.scaled_tail_expansion`](../NormalityChecker/TaylorInnovationTails.lean#L164) [GF-98](results.md#gf-98) | The actual scaled `ln 2` tail equals its rational approximation plus an alternating-sign error. |
+| [`TaylorInnovationTails.scaled_tail_error_le`](../NormalityChecker/TaylorInnovationTails.lean#L216) [GF-98](results.md#gf-98) | The arbitrary-depth error bound with denominator `m^(J+1)`. |
+| [`TaylorInnovationTails.frontier_tail_error_le`](../NormalityChecker/TaylorInnovationTails.lean#L258) [GF-98](results.md#gf-98) | Uniform explicit `O(n⁻ᴶ)` error at every nonnegative frontier offset. |
+| [`TaylorInnovationTails.neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L287) | In the alphabet `{0, 1, 2}`, an all-ones window is characterized by its integer endpoint difference. |
+| [`TaylorInnovationTails.rat_neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L318) | The ternary criterion written solely in terms of rational approximants and floors. |
+| [`TaylorInnovationTails.calibrated_neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L326) | Calibration supplies the alphabet for the rational endpoint criterion. |
+| [`TaylorInnovationTails.gf88_calibrated`](../NormalityChecker/TaylorInnovationTails.lean#L351) | The GF-88 offset-two frontier is a monotone calibrated lower approximation. |
+| [`TaylorInnovationTails.gf88_neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L381) [GF-98](results.md#gf-98) | The actual GF-88 neutral window is exactly the offset-two rational endpoint relation, for any window length and starting shift. |
 
 ### TransitionWindows
 

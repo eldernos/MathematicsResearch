@@ -1,5 +1,5 @@
 # Convergence frontiers; field meanings are in CONVERGENCE_SCHEMA.md.
-version = 1
+version = 2
 radix = 2
 
 [[frontier]]
@@ -173,3 +173,223 @@ tail_bound = "Each arctangent bracket has width equal to its first omitted term;
 expansion_ids = []
 evidence = "Paper proof"
 reference = "notes/phase30/pi-factorial-algebraic.md"
+
+[[frontier]]
+id = "CV-16"
+name = "Product approximation to e at binary shifts"
+radix = 2
+orientation = "lower"
+stage = "For shift n ≥ 1 set k=3·2^(n−1) and take the complete binomial product."
+source = "(1+1/k)^k is increasing in k and has reduced denominator k^k."
+tail_bound = "The scaled residual lies between (e/3)(1−11/(12k)) and e/3."
+expansion_ids = ["EA-02"]
+reference = "notes/phase31/classical-innovation-frontiers.md"
+evidence = "Paper proof"
+
+[[frontier]]
+id = "CV-17"
+name = "Stoneham α(2,7), natural and half-place truncations"
+radix = 2
+orientation = "lower"
+stage = "Use the first stage whose scaled certified upper bound is at most one or one half; report the cutoff with the count."
+source = "Positive terms 1/(7^j·2^(7^j)), j starting at 1."
+tail_bound = "Twice the first omitted term bounds the unscaled remainder."
+expansion_ids = ["EA-33"]
+reference = "notes/phase31/entropy-transfer.md"
+evidence = "Paper proof"
+
+[[frontier]]
+id = "CV-18"
+name = "Compensated reciprocal Stoneham approximation"
+radix = 2
+orientation = "bracket"
+stage = "Group by t=3^k. Use both the next and the following summand when correcting the reciprocal."
+source = "With a=α_k, ε=2^(−3t)/(3t), η=2^(−9t)/(9t), use the cubic reciprocal Taylor partial sum minus η/a²."
+tail_bound = "The leading residual is asymptotic to 2·2^(−12t)/(27α³t²); use the explicit next-term tail enclosure for finite certification."
+expansion_ids = ["EA-33"]
+reference = "notes/phase31/lambert-reciprocal.md"
+evidence = "Paper proof"
+
+[[frontier]]
+id = "CV-19"
+name = "Natural decimal precision clock for π by BBP"
+radix = 10
+orientation = "lower"
+stage = "First m≥1 with 16^(−m)/(4m²) ≤ 10^(−n). The stage test is rational."
+source = "The first m complete positive hexadecimal BBP rows."
+tail_bound = "The actual tail is asymptotic to the proxy in the stage test. Exact finite endpoints use the two rational bounds from GF-90."
+expansion_ids = ["EA-04"]
+reference = "notes/phase31/classical-innovation-frontiers.md"
+evidence = "Paper proof"
+
+[[frontier]]
+id = "CV-20"
+name = "Natural decimal precision clock for π by Machin's identity"
+radix = 10
+orientation = "lower"
+stage = "First k≥1 with (10/13)625^(−k)/k ≤ 10^(−n)."
+source = "Use exactly 2k alternating terms at each pole in 16 arctan(1/5) − 4 arctan(1/239)."
+tail_bound = "Both arctangent remainders are positive and separately enclosed by their alternating tails. Direct domination gives a positive combined remainder with the indicated asymptotic proxy."
+expansion_ids = []
+reference = "notes/phase31/classical-innovation-frontiers.md"
+evidence = "Paper proof"
+
+[[observable]]
+id = "CO-01"
+name = "Residue block collision probability"
+frontier_ids = ["CV-01","CV-08","CV-17"]
+registry_ids = ["GF-95","GF-96","GF-97"]
+barrier_ids = ["BA-53","BA-54"]
+definition = "Sum of squared empirical residue-word masses, or matching ordered pairs of starts divided by N²."
+calibration = "Use L symbols at all N starts, or censor incomplete windows. Signed residuals include the floor of the error modulo the radix."
+dependence = "Depends on the frontier. A fixed mark vector permutes every terminal fibre."
+transfer = "A maximal collision exponent with sublinear correction-list loss forces normality; a positive exponent forces a positive lower intrinsic entropy rate in the observed radix."
+count_required = "First bound the limsup in N at each of an unbounded set of fixed lengths L."
+controls = "Actual Stoneham frontiers and a doubled normal source."
+countermodels = "A rational 1/3 orbit with oscillating near-threshold errors can display spurious positive residue entropy."
+evidence = "Kernel-verified finite bounds and paper limit deductions."
+limits = "No positive collision exponent for the actual ln 2 residue words has been proved."
+reference = "notes/phase31/entropy-transfer.md"
+
+[[observable]]
+id = "CO-02"
+name = "Taylor shrinking-target visits and neutral-window ambiguities"
+frontier_ids = ["CV-08"]
+registry_ids = ["GF-98","GF-99"]
+barrier_ids = ["BA-54"]
+definition = "Count rational Taylor phases within n^(−α) of a specified center; count comparisons left ambiguous by the rational residual enclosure."
+calibration = "Offset two from n≥8. Tail order and window length must give errors below the scale tested."
+dependence = "A rational phase is an observed partial sum, translated from the actual doubling orbit by its nonconstant residual."
+transfer = "The fixed-target count is Oα(N/log N). Fixed-radius concentration estimates also rule out atoms in limiting rational-phase laws."
+count_required = "A positive lower count of nonneutral residues or a strict upper bound on their collision energy at long lengths needs more than distinct rational phases."
+controls = "Moment recurrence and rational estimates at the genuine initial state."
+countermodels = "Reset orbits can retain the proved top-band denominator features while producing long neutral stretches."
+evidence = "Paper proof with kernel-verified tail expansion."
+limits = "The fixed-target upper bound has no positive-density conclusion for prescribed innovation words."
+reference = "notes/phase31/log-two-arithmetic.md"
+
+[[observable]]
+id = "CO-03"
+name = "Dyadic-clock marked crossings"
+frontier_ids = ["CV-01","CV-02","CV-10","CV-11","CV-12","CV-13"]
+registry_ids = ["GF-100"]
+barrier_ids = ["BA-52","BA-55"]
+definition = "Empirical distribution of the normalized dyadic position n/B, the common orbit and the ordered prefix differences."
+calibration = "Use complete blocks [B,2B), retain the final partial block for all-prefix bounds, and account for mass at thresholds."
+dependence = "Both rational frontiers observe one phase. The clock retains its position within the block."
+transfer = "Invariant conditional fibre laws constrain marked frequencies. Two labelled row constraints can force a sharp lower 1/16 frequency of 010."
+count_required = "Count crossings in the specified clock cells; ordering by itself gives no crossing."
+controls = "Explicit irrational marked constructions attaining 1/16."
+countermodels = "Separate rows and the unmarked mixture can each allow zero."
+evidence = "Paper proof and exact finite certificate."
+limits = "Positive lower disagreement density of the actual Taylor–atanh pair remains open."
+reference = "notes/phase31/marked-coupling.md"
+
+[[observable]]
+id = "CO-04"
+name = "Natural π residual bands in radix ten"
+frontier_ids = ["CV-19","CV-20"]
+registry_ids = ["GF-104"]
+barrier_ids = ["BA-55"]
+definition = "Count shifts at which the two residuals are ordered in the decimal interval [0.70,0.80]."
+calibration = "Use the distinct rational proxy stage tests for BBP and Machin and limiting log-clock law."
+dependence = "Residual ordering is set by the two series; the actual phase still decides whether the floors disagree."
+transfer = "Each disagreement inside the ordered band certifies a decimal 7; the band has a positive proved density."
+count_required = "Infinitely many arithmetic disagreements inside that band would suffice."
+controls = "Exact multiple-cutoff enclosure of selected stages."
+countermodels = "Other limits can preserve the reduced denominators and asymptotically sharp tail data."
+evidence = "Paper proof with published input and finite certificates."
+limits = "The density of available error bands is not the density of sevens."
+reference = "notes/phase31/classical-innovation-frontiers.md"
+
+[[observable]]
+id = "CO-05"
+name = "Factorial suffix and mixed-word loss"
+frontier_ids = ["CV-04","CV-16"]
+registry_ids = ["GF-104"]
+barrier_ids = ["BA-56"]
+definition = "For a fixed factorial stage count its corrected terminal suffix and the resulting difference in counts of a nonconstant word."
+calibration = "Include the true endpoint carry, and clip the block to the prefix under study."
+dependence = "Individual carries depend on the chosen rational stage. Adding one unit affects only a terminal carry chain."
+transfer = "For a fixed mixed word of length L the count error is at most 3L per block, hence sublinear across the factorial schedule."
+count_required = "Count the rational block words independently to obtain a final frequency."
+controls = "Exact factorial recurrence and endpoint valuations in binary and decimal."
+countermodels = "Single-stage lifts with identical prime-band data can produce empty or full suffixes."
+evidence = "Paper proof and finite certificates."
+limits = "The mixed-word distribution of the actual rational block sequence is open."
+reference = "notes/phase31/classical-innovation-frontiers.md"
+
+[[observable]]
+id = "CO-06"
+name = "Compensated reciprocal Weyl packets"
+frontier_ids = ["CV-18"]
+registry_ids = ["GF-108"]
+barrier_ids = ["BA-41","BA-57"]
+definition = "Measure the maximal partial exponential sum on the odd numerator-power modulus prescribed by the reciprocal expansion."
+calibration = "Track the full reduced denominator and use only the proven shift window; bound the last partial packet as well."
+dependence = "Different Taylor degrees depend on the same Stoneham tail."
+transfer = "The scalar Weyl criterion reduces normality to cancellation on the appropriate short packets."
+count_required = "Uniform o(t) partial sums for each fixed nonzero character are required on the actual residue."
+controls = "Exact reduced forms and test residues at increasing t=3^k."
+countermodels = "The next omitted Stoneham term caps the single-increment Taylor window."
+evidence = "Paper proof and finite certificate."
+limits = "No short-orbit cancellation theorem for these specific residues is known here."
+reference = "notes/phase31/lambert-reciprocal.md"
+
+[[frontier]]
+id = "CV-21"
+name = "Ordinary Erdős–Borwein series at stretch two"
+radix = 2
+orientation = "lower"
+stage = "Truncate the divisor series after source n=m. For the carry proof, split each divisor count into its individual set bits."
+source = "E(4) = sum tau(n)/4^n for n starting at 1."
+tail_bound = "Since tau(n) ≤ n, the unscaled tail after m is at most (3m+4)/(9·4^m)."
+expansion_ids = ["EA-15", "EA-17"]
+evidence = "Paper proof"
+reference = "notes/phase31/lambert-reciprocal.md"
+
+[[frontier]]
+id = "CV-22"
+name = "Power-of-two integer remainders of quadratic irrationals"
+radix = 2
+orientation = "bracket"
+stage = "At M=2^n isolate floor(Mα) by integer squaring or the defining quadratic."
+source = "At a ground return for α=√2, √3 or φ, evaluate the corresponding integer norm defect."
+tail_bound = "Integer square-root isolation bounds the scaled value by adjacent integers; higher precision is obtained by refining the same quadratic root."
+expansion_ids = ["EA-10", "EA-27"]
+evidence = "Paper proof"
+reference = "notes/phase31/classical-innovation-frontiers.md"
+
+[[observable]]
+id = "CO-07"
+name = "Mean logarithmic defect of the actual quadratic returns"
+frontier_ids = ["CV-22"]
+registry_ids = ["GF-82", "GF-91", "GF-105"]
+barrier_ids = ["BA-39"]
+definition = "Average log(M/J) over completed ground returns of the actual orbit, retaining the final clipped excursion for a time average."
+calibration = "Compute the norm defect and return state with the exact quadratic; fix the initial integer and the observation horizon."
+dependence = "The defect belongs to the prescribed quadratic orbit. Free starting integers can behave differently."
+transfer = "A bounded limsup mean deficit implies positive lower return density. Suppression of repeated absolute defect values gives a local spacing estimate."
+count_required = "Control the aggregate normalized defects over all sufficiently large prefixes, including rare large jumps."
+controls = "Exact return census for √2, √3 and the golden ratio."
+countermodels = "Pointwise tail bounds in height can have zero mass at each fixed level while sparse excursions dominate the mean."
+evidence = "Paper proof and finite certificates"
+limits = "Local spacing alone does not bound the normalized logarithmic mean."
+reference = "notes/phase31/classical-innovation-frontiers.md"
+
+[[observable]]
+id = "CO-08"
+name = "Dead raw columns and occupied future windows of ordinary E(4)"
+frontier_ids = ["CV-21"]
+registry_ids = ["GF-42", "GF-106", "GF-107"]
+barrier_ids = ["BA-22", "BA-40"]
+definition = "Count columns with zero arrivals and incoming carry, and the length-G windows containing a lowest-bit arrival."
+calibration = "Use the infinite nonnegative binary carry recurrence, the full popcount mean, and the indicated lower-bit sieve."
+dependence = "The observable is specific to this nonnegative divisor source and its bit expansion."
+transfer = "Sufficient positive excess of dead-column density over the empty-window fraction forces a positive lower frequency of 01 and 10."
+count_required = "An upper empty-window density and a lower dead fraction with positive margin at the same fixed G."
+controls = "Explicit positive sieve margin for stretch two and mixed runs for k ≥ r+1."
+countermodels = "Head-only carries can be changed by later terms. Use the full true tail or control its boundary error."
+evidence = "Paper proof with finite certificates and published sieve inputs"
+limits = "This observation does not determine simple normality, and the signed series needs different carry estimates."
+reference = "notes/phase31/lambert-reciprocal.md"

@@ -21,7 +21,7 @@ Hence $E^*(4)$ is simply nonnormal in base $2$ if and only if $\limsup_{N \to \i
 >
 > **Companion Open Problems (`Open`):**
 > - **1B (All-prefix deficit for $E^*(4)$):** Eliminate exceptional dyadic scales to prove $\limsup_{N \to \infty} f_{1,N}(E^*(4); 2) \le \frac{1}{2} - c_0$ for an absolute constant $c_0 > 0$ across **all** large $N$.
-> - **1C (Simple nonnormality & $D^+ < 1$ for $E(4)$):** Prove $\liminf_N f_{1,N}(E(4); 2) < \frac{1}{2}$ or $D^+(E(4); 2) < 1$ (currently both remain open even with `arXiv:2512.01739v2`).
+> - **1C (Simple nonnormality & $D^+ < 1$ for $E(4)$):** Prove $\liminf_N f_{1,N}(E(4); 2) < \frac{1}{2}$ or $D^+(E(4); 2) < 1$ **Phase 31 disposition:** the discrepancy alternative is proved for ordinary $E(4)$, with positive lower frequencies for both transitions. Simple nonnormality is open. [GF-106 proof](../../phase31/lambert-reciprocal.md)
 
 ---
 

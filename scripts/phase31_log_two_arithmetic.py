@@ -163,7 +163,7 @@ def cross_lags(stop, data, primes):
             if other >= 2 * block:
                 continue
             diff = (states[other] - states[n]) % den
-            if 64 * block * min(diff, den - diff) <= lag * den:
+            if 4 * lag <= block and 64 * block * min(diff, den - diff) <= lag * den:
                 if previous >= block:
                     assert (1 << (n - previous)) * 4 * lag > block
                 previous = n

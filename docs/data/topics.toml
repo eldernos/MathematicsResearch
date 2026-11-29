@@ -86,14 +86,14 @@ title = "Signed expansions, exact discrepancy and symbolic spectra"
 modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
   "ChangingShellSchedules", "ConstraintSynthesis", "ConvergenceRuns",
-  "ConvergenceDynamics", "CoupledInnovationCertificate",
+  "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "GuardedTranslations",
 ]
 
 [certificates]
 title = "Rational-orbit certificates"
 modules = [
   "ArithmeticCertificate", "ApproximateDiscrepancy", "SmoothOrbit", "SmoothCertificates", "OrbitSum", "CertificateBlocks",
-  "ModularHyperbolaBijection", "WeightedBlocks", "DiscrepancyChecker", "ExactProfile", "CellProfile", "JointFiveThirteen",
+  "CapTwoJointWeyl", "ModularHyperbolaBijection", "WeightedBlocks", "DiscrepancyChecker", "ExactProfile", "CellProfile", "JointFiveThirteen",
 ]
 
 [coverage]
@@ -106,7 +106,7 @@ modules = [
 title = "Classical constant arithmetic"
 modules = [
   "AdaptiveLogarithmBounds", "ChebyshevPoleApproximation", "WeightedLambertIdentities",
-  "HankelDeterminants", "LambertDisjunctivity", "Base256Lambert", "PellOstrowskiOrbit",
+  "TaylorInnovationTails", "LambertTransitionWindows", "HankelDeterminants", "LambertDisjunctivity", "Base256Lambert", "PellOstrowskiOrbit",
   "ErdosBorweinArrivals", "GaussianLogarithmRelations", "LogarithmPrimaryCharacters",
   "TransitionWindows", "FredholmOrbit", "AffineDenominator",
   "CorrectedNumeratorIncidence", "ErdosBorweinFourier", "GaussianLogarithmCharacters",

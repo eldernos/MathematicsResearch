@@ -79,8 +79,8 @@ def paired_constants():
     # Independent q=2 computation at 22 followed by all ones.
     witness_lo, witness_hi = (tail((2, 2), z) for z in (max_lo, max_hi))
     assert Q(3, 4) < 2 * witness_lo < 2 * witness_hi < 1
-    assert 2 * (1 - 2 * witness_hi) <= c0_hi
-    assert c0_lo <= 2 * (1 - 2 * witness_lo)
+    assert 2 * (1 - 2 * witness_hi) == c0_lo
+    assert 2 * (1 - 2 * witness_lo) == c0_hi
 
     denominators = pivots = 0
     for blocks in product((1, 2), repeat=8):
@@ -106,7 +106,7 @@ def paired_constants():
     left = tail((1,) * 24, Q(0))
     right = digit(2, tail((2,) * 22, Q(1, 2)))
     product_at_cut = 1 / (2 + left + right)
-    assert cinf_lo < product_at_cut < cinf_hi + Q(1, 10**9)
+    assert cinf_hi < product_at_cut < cinf_lo + Q(1, 10**9)
     print(f"Paired fractions: {denominators} cylinder-denominator bounds, {pivots} pivot identities")
     print("Sharp constants enclosed in (0.3207149, 0.3207150) and (0.3297883, 0.3297884)")
 

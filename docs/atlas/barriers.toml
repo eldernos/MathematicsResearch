@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 30"
+status_as_of = "Phase 31"
 category_count = 5
-record_count = 52
+record_count = 57
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -532,7 +532,7 @@ target_property = "reaching Queffélec–Ramaré's classical existence cap M = 2
 blocked_mechanism = "Two-block (and k-block) large-sieve Fourier-decay frameworks on Cantor sets F_M of bounded partial quotients ≤ M (both rectangle and tangent slanted-strip modular-hyperbola geometry)"
 statement = "Within GF-46/GF-54's two-block rectangle large-sieve architecture, exact optimality barriers exclude M ≤ 12 (elementary), M ≤ 7 (Weil–Estermann Kloosterman) and M ≤ 4 (any rectangle exponent), making M = 13 (GF-63) the exact rectangle optimum; GF-63's slanted-strip modular-hyperbola lemma breaks the M ≤ 7 rectangle barrier to reach computable polynomial/rational-function normality at M = 11 (elementary) and M = 7 (Weil–Estermann) and linear absolute normality at M = 4 (zero-Kloosterman bijection), with exact matching Hausdorff-dimension barriers H^{13/14}(F_{10}) = 0, H^{7/8}(F_6) = 0 and H^{3/4}(F_3) = 0, while k-block / higher-moment large sieves share the exact same two-block threshold."
 witness_or_bound = "Exact rectangle walls M ≤ 12 / 7 / 4; exact slanted-strip walls M ≤ 10 (elementary poly), M ≤ 6 (Weil poly), M ≤ 3 (zero-Kloosterman linear) for these strip arguments. GF-94 reaches cap two by a different method."
-bypass_conditions = "GF-94 uses published polynomial Fourier decay for the measure of a nonlinear analytic iterated function system and a computable selection among candidate decay bounds. This bypasses the two-block strip inequalities for a single generator."
+bypass_conditions = "GF-94 uses published polynomial Fourier decay for the measure of a nonlinear analytic iterated function system and a computable selection among candidate decay bounds. This bypasses the strip inequalities for one generator. GF-101 iterates the selection over effectively presented real closed fields."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only; transfer-operator certificates and barrier bounds verified zero-float in scripts/phase26_constructive_spectra.py and scripts/phase27_constructive_modular.py)"
 sources = ["notes/phase30/arithmetic-applications.md", "notes/phase26/constructive-normality-and-reciprocal-spectra.md", "notes/phase27/constructive-modular-boundaries.md"]
@@ -860,3 +860,83 @@ bypass_conditions = "Prove an arithmetic constraint specific to one frontier tha
 evidence_level = "Paper proof"
 lean_scope = "The split-term counterexample is an exact sum identity on paper."
 sources = ["notes/phase30/coupled-frontiers.md", "notes/phase30/convergence-dynamics.md"]
+
+[[barrier]]
+id = "BA-53"
+name = "Vanishing-amplitude residuals can hide positive information at an atom"
+category = "information_limitation"
+registry_ids = ["GF-95","GF-96"]
+expansion_ids = ["EA-40"]
+benchmarks = []
+target_property = "Infer the entropy rate of the true digits from limiting residual marks."
+blocked_mechanism = "A deterministic monotone binary half-place frontier with residuals converging exponentially to a constant."
+statement = "For x=1/3, perturbing residuals close to 1/3 by signed exponentially small amounts at alternating comparison times encodes a normal source on half the sites. The limiting residual profile is constant, while the true digit sequence is periodic and the residue entropy rate is (log 2)/2."
+witness_or_bound = "The two orbit phases are 1/3 and 2/3. Crossing the threshold near 1/3 changes the comparison at its atom while preserving calibration."
+bypass_conditions = "Control the conditional correction list or prove vanishing frequency of ambiguous comparisons, with actual ties treated explicitly."
+evidence_level = "Paper proof"
+lean_scope = "The limitation and its examples are written proofs."
+sources = ["notes/phase31/entropy-transfer.md"]
+
+[[barrier]]
+id = "BA-54"
+name = "Separated rational states do not bound residue-word collisions"
+category = "information_limitation"
+registry_ids = ["GF-47","GF-88","GF-99"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Prove a positive collision exponent for the residue words of the actual ln 2 Taylor orbit."
+blocked_mechanism = "Use upper small-ball counts or retained prime-local residues alone."
+statement = "Forced block resets can retain the identified top-band data and shadow long neutral windows. The observed binary words can agree even when the underlying rational states have distinct denominators."
+witness_or_bound = "The offset-two recurrence admits free initial states that follow a concentrated solution. In contrast, exact collisions of sufficiently late rational states on the actual orbit are excluded."
+bypass_conditions = "An estimate on binary word collisions at fixed length as the sample grows must use the prescribed initial state and globally compatible arithmetic across blocks."
+evidence_level = "Paper proof"
+lean_scope = "The limitation and its examples are written proofs."
+sources = ["notes/phase31/log-two-arithmetic.md"]
+
+[[barrier]]
+id = "BA-55"
+name = "Ordering two error clocks does not force an integer crossing"
+category = "information_limitation"
+registry_ids = ["GF-89","GF-100","GF-104"]
+expansion_ids = ["EA-04","EA-44"]
+benchmarks = ["BC-08","BC-09"]
+target_property = "Prove recurring digit 7 in π, or positive lower disagreement density of the natural logarithm pair."
+blocked_mechanism = "Count ordered residuals in a digit band without controlling the common fractional orbit point."
+statement = "A crossing of ordered lower prefixes is a half-open band hit on a single orbit. Two errors can lie in the correct decimal-7 band while both integer floors agree. The companion missing-digit construction preserves the indicated late-stage denominator data at another limit."
+witness_or_bound = "The natural π clock has a positive analytic band density. In the recorded finite band tests the prefixes agree. The denominator comparison isolates which local data survive a change of limit."
+bypass_conditions = "Count actual phase hits in the band using the two series, with the dyadic or decimal clock, including endpoint atoms."
+evidence_level = "Paper proof"
+lean_scope = "The limitation and its examples are written proofs."
+sources = ["notes/phase31/classical-innovation-frontiers.md"]
+
+[[barrier]]
+id = "BA-56"
+name = "A factorial prime band can realize opposite carry suffixes at a fixed stage"
+category = "information_limitation"
+registry_ids = ["GF-47","GF-90","GF-104"]
+expansion_ids = ["EA-02"]
+benchmarks = ["BC-16"]
+target_property = "Estimate the density of corrected factorial digits of e."
+blocked_mechanism = "Average over rational lifts preserving the reduced denominator and the selected highest prime-power residues."
+statement = "For suitable late full factorial blocks the available lifts include a zero-length and a full-length corrected suffix, although the average over the lifts is bounded."
+witness_or_bound = "The lifts are different possible limits at a single stage. None of their average bounds determines the suffix of the prescribed factorial orbit."
+bypass_conditions = "Prove a cross-stage restriction for the actual endpoint residue and carry, or count mixed rational words using the finite 3L loss per block."
+evidence_level = "Paper proof"
+lean_scope = "The limitation and its examples are written proofs."
+sources = ["notes/phase31/classical-innovation-frontiers.md"]
+
+[[barrier]]
+id = "BA-57"
+name = "Saturation of single-increment reciprocal Stoneham corrections"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-71","GF-108"]
+expansion_ids = ["EA-33"]
+benchmarks = []
+target_property = "Obtain normality of the reciprocal Stoneham value from a progressively longer Taylor expansion in the first omitted term."
+blocked_mechanism = "Keep only the first omitted Stoneham increment and increase the reciprocal Taylor degree."
+statement = "For fixed degree at least two the next Stoneham summand limits the one-increment approximation at leading shift 9t. The cubic compensation using both increments reaches 12t, but still leaves logarithmically short packets in the odd modulus."
+witness_or_bound = "The explicit inverse prefix has modulus containing U raised to a growing fixed power; prime-local congruences do not average its observed short orbit."
+bypass_conditions = "Supply cancellation on the actual sequence of incomplete Weyl packets, uniformly up to the clipped final packet."
+evidence_level = "Paper proof"
+lean_scope = "The limitation and its examples are written proofs."
+sources = ["notes/phase31/lambert-reciprocal.md"]

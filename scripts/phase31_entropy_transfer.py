@@ -238,7 +238,8 @@ def measure(raw, digits, radix, n, length):
         max_walsh = max(map(abs, spectrum[1:]))
         # Test an actual arithmetic coefficient directly against signed raw floors.
         mask = (1 << (length-1)) | 1
-        direct = sum((-1)**(raw[i]+raw[i+length-1]) for i in range(n))
+        positions = [j for j in range(length) if mask & (1 << (length-1-j))]
+        direct = sum((-1)**(sum(raw[i+j] for j in positions) % 2) for i in range(n))
         assert spectrum[mask] == F(direct, n)
     forced, possible = Counter(), Counter()
     unresolved = neutral = 0

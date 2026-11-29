@@ -428,8 +428,10 @@ class RadixResultTests(BenchmarkCase):
                             "forbidden character in source", "BC-10")
         self.assertRejected(*self.mutate("BC-10", self.rec(source="Someone 1990: $x$")),
                             "forbidden character in source", "BC-10")
-        self.assertRejected(*self.mutate("BC-10", self.rec(evidence="paper", source="GF-99")),
-                            "unknown inline registry id GF-99", "BC-10")
+        next_number = 1 + max(int(rid[3:]) for rid in self.ids if rid.startswith("GF-"))
+        unknown_id = f"GF-{next_number:02d}"
+        self.assertRejected(*self.mutate("BC-10", self.rec(evidence="paper", source=unknown_id)),
+                            f"unknown inline registry id {unknown_id}", "BC-10")
 
     def test_source_registry_ids_must_be_listed(self):
         self.assertRejected(*self.mutate("BC-10", self.rec(evidence="paper", source="GF-20")),

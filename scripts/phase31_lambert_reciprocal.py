@@ -3,11 +3,36 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations_with_replacement
-from math import gcd, isqrt
+from math import gcd, isqrt, lcm
 
 
 def odd(n):
     return n // (n & -n)
+
+
+def check_e4_sieve_weights():
+    """Test the coprime Möbius inversion, the quadratic form, and the final margin."""
+    g, h, mu = {1: F(1)}, {1: F(1)}, {1: 1}
+    for p in (7, 11, 13, 17):
+        for d in list(g):
+            g[p*d] = g[d] * F(2, p)
+            h[p*d] = h[d] * F(2, p-2)
+            mu[p*d] = -mu[d]
+    for level in (1, 13, 80, 105, 222):
+        divisors = [d for d in g if d <= level]
+        normalizer = sum(h[d] for d in divisors)
+        weights = {}
+        for d in divisors:
+            coprime_sum = sum(h[m] for m in divisors if d*m <= level and gcd(d, m) == 1)
+            weights[d] = mu[d]*h[d]*coprime_sum/(g[d]*normalizer)
+        assert weights[1] == 1 and all(abs(w) <= 1 for w in weights.values())
+        form = sum(v*w*g[lcm(d, e)] for d, v in weights.items() for e, w in weights.items())
+        assert form == 1/normalizer
+    kept = 1-F(1,128)-F(6,256)-F(8,512)
+    coverage = kept**2 / (F(2,8192) + F(48,47)*F(35,32)**2)
+    assert coverage == F(174887,235247)
+    assert (coverage-F(1339116,2000000))/8192 > F(1,2**17)
+    print("ordinary E(4): five exact sieve forms; occupied-window fraction", coverage)
 
 
 def naf(n):
@@ -391,6 +416,7 @@ if __name__ == "__main__":
     for stretch in (1,2):
         check_carry(stretch)
     check_dead_columns()
+    check_e4_sieve_weights()
     check_stoneham()
     check_euler()
     check_cube()

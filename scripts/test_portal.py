@@ -51,6 +51,15 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(portal.first_sentence("One. Two."), "One.")
         self.assertEqual(portal.first_sentence("a | b"), "a \\| b")
 
+    def test_three_digit_registry_references_and_order(self):
+        self.assertEqual(portal.ID_RE.findall("GF-99, GF-100 and GF-108"),
+                         [("GF", "99"), ("GF", "100"), ("GF", "108")])
+        self.assertIsNone(portal.ID_RE.fullmatch("GF-010"))
+        records, _ = portal.load_registry()
+        numbers = [int(r["id"][3:]) for r in records if r["id"].startswith("GF-")]
+        self.assertIn(100, numbers)
+        self.assertEqual(numbers, sorted(numbers))
+
 
 def paper(**kw):
     base = {"number": "I", "dir": "papers/01-x", "title": "T", "families": ["ST"], "principal": ["ST-01"],

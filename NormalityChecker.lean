@@ -167,3 +167,8 @@ public import NormalityChecker.ConvergenceDynamics
 public import NormalityChecker.ConvergenceRuns
 public import NormalityChecker.CoupledInnovationCertificate
 public import NormalityChecker.ModularHyperbolaBijection
+public import NormalityChecker.InnovationInformation
+public import NormalityChecker.TaylorInnovationTails
+public import NormalityChecker.CapTwoJointWeyl
+public import NormalityChecker.GuardedTranslations
+public import NormalityChecker.LambertTransitionWindows

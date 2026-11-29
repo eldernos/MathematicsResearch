@@ -2,7 +2,7 @@
 
 The curated result index [docs/results.md](../results.md) is generated from the TOML files in this directory by `python3 scripts/portal.py build`. Do not edit `docs/results.md` by hand.
 
-Identifiers are editorial and permanent. They stay attached to a mathematical statement when its Lean declaration moves or is renamed. A withdrawn identifier is kept with `status = "withdrawn"` and is never reassigned.
+Identifiers are editorial and permanent. The numeric suffix uses at least two digits, with no leading zero above 99. The directory orders results numerically within each family. They stay attached to a mathematical statement when its Lean declaration moves or is renamed. A withdrawn identifier is kept with `status = "withdrawn"` and is never reassigned.
 
 | Prefix | Family | Manuscript |
 | --- | --- | --- |

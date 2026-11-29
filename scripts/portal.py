@@ -98,7 +98,7 @@ META_AFFILIATION = "Independent Researcher"
 MSC_RE = re.compile(r"^\d{2}[A-Z](\d{2}|xx)$")
 WAVE2_FILES = ("paper.pdf", "paper.tex", "references.bib", "VERIFICATION.md", "LEDGER.md", "submission")
 REQUIRED = ("id", "title", "topic", "status", "statement", "scope", "proof")
-ID_RE = re.compile(r"\b(ST|LS|MW|CR|DS|AC|CC|SY|OP|GF)-(\d{2})\b")
+ID_RE = re.compile(r"\b(ST|LS|MW|CR|DS|AC|CC|SY|OP|GF)-([0-9]{2}|[1-9][0-9]{2,})\b")
 
 FIGURE_PAGES = ("README.md", "docs/survey.md", "docs/framework.md", "docs/guide-newcomers.md",
                 "docs/open-problems.md")
@@ -123,7 +123,14 @@ def load_registry():
         papers.extend(data.get("paper", []))
     papers = enrich_papers(papers)
     order = list(FAMILIES)
-    results.sort(key=lambda r: (order.index(r["id"][:2]) if r.get("id", "")[:2] in order else 99, r.get("id", "")))
+    def sort_key(result):
+        rid = result.get("id", "")
+        match = ID_RE.fullmatch(rid)
+        if match is None:
+            return len(order), 0, rid
+        return order.index(match[1]), int(match[2]), rid
+
+    results.sort(key=sort_key)
     return results, papers
 
 

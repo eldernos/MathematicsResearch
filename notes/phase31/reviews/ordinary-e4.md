@@ -70,7 +70,7 @@ where $z_\ell=\sum_{\ell\mid v}\lambda_v g(v)$. Indeed $1/g((v,w))=\sum_{\ell\mi
 ~~~math
 |\lambda_v|
 =\frac{h(v)}{g(v)H_Y}
-  \sum_{\substack{m\le Y/v\$m,v)=1}}h(m)
+  \sum_{\substack{m\le Y/v\\(m,v)=1}}h(m)
 \le1\quad(v\le Y).
 ~~~
 
