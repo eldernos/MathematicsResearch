@@ -1,5 +1,33 @@
 # Phase 29 verification
 
+The research checkpoint is commit [80e547a](https://github.com/eldernos/MathematicsResearch/commit/80e547a019c3c69053479de7a61c5a765ab49b57), directly following Phase 28 at `7b08a1f`. The research diff covers 41 files. Named public theorems and lemmas increased from 2,320 to 2,470, audited declarations from 2,834 to 3,015, registered results from 255 to 263, and regression tests from 216 to 221. Of the 150 additions to the named index, 65 belong to [ConstraintSynthesis.lean](../../NormalityChecker/ConstraintSynthesis.lean) and 85 to [ModularHyperbolaBijection.lean](../../NormalityChecker/ModularHyperbolaBijection.lean).
+
+## Delegated work and review verdicts
+
+The original Phase 29 run launched 13 child assignments. Eleven returned their assigned deliverables. Two further attempts contributed to the history of the second Lean module. The Gemini author hit quota after writing the draft, and the first repair was interrupted. Codex completed the repair. The counts below include both attempts.
+
+**Six Gemini 4 Neon assignments on Antigravity**
+
+1. Track A developed the common space of stationary word distributions, the three joint bounds and the 49-entry barrier atlas. [Proof and worked controls](distributional-constraint-synthesis.md)
+2. Track B developed the missing-digit countermodels for π, the multiscale test for ln 2, and the Pell excursion criteria for √2. [Classical frontiers](classical-targeted-frontiers.md)
+3. Tracks C1, C3 and C5 shared one assignment. It audited Papers XIV and XV and wrote five specialist challenge packets. The Paper XV audit found a missing growth hypothesis at the endpoint α = 1 and an initial-index error. [Paper XIV audit](paper14-synthesis-audit.md) · [Paper XV audit](paper15-audit.md) · [Challenge packets](challenge-packets/)
+4. Track D1 formalized the modular-hyperbola strip count, the continued-fraction transfer operator and its grid certificates. [Lean source](../../NormalityChecker/ModularHyperbolaBijection.lean)
+5. Track D2 produced the initial 3,147-line constraint-synthesis draft. Its first compiler pass exposed proof errors, and the agent reached its quota before completing the module. The final 3,284-line source includes the subsequent repairs. [Lean source](../../NormalityChecker/ConstraintSynthesis.lean)
+6. Track E3 proved the finite-distribution identities on paper and supplied exact enumerations of the toy examples. [Finite-distribution note](cryptographic-distinguisher-scope.md)
+
+**Six Grok 4.7 assignments on Cursor**
+
+1. The Stage 0.2 reviewer reconstructed the E*(4) argument from the stated external theorem to the carry deficit. Its verdict was **survives**, with zero critical, major or minor findings. The analytic input retains its unrefereed-preprint label. [Audit](reviews/audit-e-star-4.md)
+2. The Track A reviewer requested revisions with **two major and five minor findings**. The major findings concerned the infeasible equality witness for A5.3 and the attribution of two external Lean hypotheses in barrier BA-48. [Draft review](reviews/track-a-review.md)
+3. The Track B reviewer requested revisions with **two major and seven minor findings**. The note described the wrong primes and ranks for the Hankel checks and gave the wrong accounts of Stephan’s two proofs. [Draft review](reviews/track-b-review.md)
+4. The Track C2 reviewer reconstructed the Paper XVI argument and recorded **one major and four minor findings**. The major finding concerned the manuscript version. The stronger theorem is developed in the research notes, while the candidate manuscript still presents v1.0. [Paper XVI audit](paper16-end-to-end-audit.md)
+5. The Track E3 reviewer accepted the finite identities with **zero major and four minor findings**, including a complexity bound for a membership test and the scope of a citation. [Draft review](reviews/track-e3-review.md)
+6. The first Track D2 repair began diagnosing the compiler failures. The owner requested a switch to Codex, and this assignment was interrupted before verification.
+
+**One GPT-6.2 Sol assignment on Codex.** The replacement Track D2 agent repaired the Lean draft and built it on Hail with zero errors, warnings or proof placeholders. Its result reached the original parent after that parent had exhausted its Gemini quota.
+
+**Coordinator closeout.** The Codex takeover incorporated the Track A and B corrections, imported both Lean modules into the root, registered GF-76 through GF-83, regenerated the indexes and reran the full verification. The A and B verdicts above record the independent reviews of the drafts. For the repaired versions the evidence is the revised arguments, exact certificates and kernel checks described below. No additional independent agent issued a post-repair verdict. [Repair details](#disposition-of-the-mathematical-reviews)
+
 ## Lean and kernel replay
 
 Hail used the repository’s pinned Lean toolchain in an isolated source directory. Both new modules are public imports of `NormalityChecker`. The root build completed 8,824 jobs. The audit examined 3,015 public theorem declarations, including imported theorems beyond the 2,470 named declarations in the README index. Its permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The audit rejects a declaration that depends on another axiom. [Audit code](../../Audit.lean) · [Declaration index](../../docs/theorems.md)

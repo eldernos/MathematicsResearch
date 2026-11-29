@@ -4,6 +4,8 @@ Two bounds on one binary digit orbit can force a word that either bound alone al
 
 The checkpoint is on branch `research/phase-29-constraint-synthesis`, based on Phase 28 commit `7b08a1f143bee4d59c719e5a96cf8c575901a128`. The eight new records run from GF-76 to GF-83. The permanent benchmark roster contains 50 constants and 27 arithmetic families. Phase 29 adds no status upgrades. [Result registry](../../docs/registry/GF.toml) · [Verification](verification.md)
 
+Five of the new records state kernel-verified theorems (GF-76–79 and GF-83). GF-80 and GF-81 are paper proofs. GF-82 combines a kernel-verified equivalence with a paper argument about Pell excursions. The phase added 150 named public theorems and lemmas, 181 declarations in the axiom audit and five regression tests. The research commit is [80e547a](https://github.com/eldernos/MathematicsResearch/commit/80e547a019c3c69053479de7a61c5a765ab49b57). [Contributions of the 13 delegates and review verdicts](verification.md#delegated-work-and-review-verdicts)
+
 ## What the constraints decide
 
 - **The barrier atlas.** Of 49 records, 19 identify a limitation of a proof method, 10 identify missing information, six refute a transfer principle, nine give an actual arithmetic restriction, and five reformulate an open problem. Actual restrictions include divisibility and valuation laws. These restrict arithmetic objects directly. An example in a different sequence with the same local statistics establishes only what those statistics can decide. [Barrier records](../../docs/atlas/barriers.toml) · [Definitions](../../docs/atlas/BARRIERS_SCHEMA.md)
