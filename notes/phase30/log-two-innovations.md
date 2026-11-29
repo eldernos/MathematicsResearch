@@ -172,7 +172,7 @@ $$
 
 This deduction needs no proposed value of the density. Existence of that density for the actual Taylor sequence remains open.
 
-For a stabilization delay, let $J_n$ be the first $j\ge0$ for which $\lfloor2^n S_{m+j}\rfloor=\lfloor2^nx\rfloor$. Such a $j$ exists since $x=\ln2$ is irrational and the partial sums increase. For fixed $j$, $J_n>j$ is exactly $y_n<2^n T_{m+j}$. The same proof gives the all-prefix tail profile $A\,2^{-j}\log(2v)/v+o_j(1)$. Subtracting successive tails gives the individual positive-delay profiles. The $j=0$ to $j=1$ difference recovers the single-term count. Summing errors in $j$ would require separate tail control.
+For a stabilization delay fix an offset $r\ge1$ and let $J_n$ be the first $j\ge0$ for which $\lfloor2^n S_{m+j}\rfloor=\lfloor2^nx\rfloor$. Such a $j$ exists since $x=\ln2$ is irrational and the partial sums increase. For fixed $j$, $J_n>j$ is exactly $y_n<2^n T_{m+j}$. The same proof gives the all-prefix tail profile $A\,2^{-j}\log(2v)/v+o_j(1)$. Subtracting successive tails gives the individual positive-delay profiles. The $j=0$ to $j=1$ difference recovers the single-term count. Summing errors in $j$ would require separate tail control.
 
 ### A normality criterion using only the raw innovation bits
 

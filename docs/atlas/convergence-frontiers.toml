@@ -1,0 +1,175 @@
+# Convergence frontiers; field meanings are in CONVERGENCE_SCHEMA.md.
+version = 1
+radix = 2
+
+[[frontier]]
+id = "CV-01"
+name = "ln 2, Taylor"
+orientation = "lower"
+stage = "probe"
+source = "The first m terms of sum 1/(j 2^j), j starting at 1."
+tail_bound = "2/((m+1)2^(m+1))"
+expansion_ids = ["EA-01"]
+probe_label = "ln2 Taylor"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-02"
+name = "ln 2, inverse hyperbolic tangent"
+orientation = "lower"
+stage = "probe"
+source = "The first m odd terms of 2 atanh(1/3)."
+tail_bound = "(9/8) times the next term 2/((2m+1)3^(2m+1))"
+expansion_ids = []
+probe_label = "ln2 atanh"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-03"
+name = "π, hexadecimal BBP terms"
+orientation = "lower"
+stage = "probe"
+source = "The first m complete four-fraction BBP brackets, starting at index 0."
+tail_bound = "16/15 times the next complete term"
+expansion_ids = ["EA-04"]
+probe_label = "pi BBP"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-04"
+name = "e, factorial series"
+orientation = "lower"
+stage = "probe"
+source = "Terms from 0! through (m−1)! in the positive factorial series."
+tail_bound = "3 at m=0, otherwise (m+1)/(m m!)"
+expansion_ids = ["EA-02"]
+probe_label = "e factorial"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-05"
+name = "Binary Stoneham α(2,3)"
+orientation = "lower"
+stage = "probe"
+source = "Terms 1/(3^j 2^(3^j)) for 1 ≤ j ≤ m."
+tail_bound = "2 times the next term"
+expansion_ids = ["EA-33"]
+probe_label = "Stoneham (2,3)"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-06"
+name = "Erdős–Borwein E(8)"
+orientation = "lower"
+stage = "probe"
+source = "Terms 1/(8^j−1) for 1 ≤ j ≤ m."
+tail_bound = "8/7 times the next term"
+expansion_ids = ["EA-15","EA-17"]
+probe_label = "E(8)"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-07"
+name = "Binary sparse powers"
+orientation = "lower"
+stage = "probe"
+source = "Terms 2^(−2^j) for 1 ≤ j ≤ m; the first occupied position is 2."
+tail_bound = "2 times the next term"
+expansion_ids = ["EA-24"]
+probe_label = "Sparse powers"
+evidence = "Finite certificate"
+reference = "scripts/phase29_convergence_dynamics_probe.py"
+
+[[frontier]]
+id = "CV-08"
+name = "ln 2, Taylor offset two"
+orientation = "lower"
+stage = "For n sufficiently large set m=n−floor(log₂ n)+2."
+source = "The same Taylor sums as CV-01, with an offset clock."
+tail_bound = "2^(−m)/(m+1) bounds the unscaled tail; the signed correction uses the scaled tail."
+expansion_ids = ["EA-01"]
+evidence = "Paper proof"
+reference = "notes/phase30/log-two-innovations.md"
+
+[[frontier]]
+id = "CV-09"
+name = "Paired positive summands"
+orientation = "lower"
+stage = "Set m=ceil((n+2)/2)."
+source = "3 times the first m terms (1+u_j)/4^(j+1), with binary arithmetic source u_j."
+tail_bound = "The remaining error is between 4^(−m) and 2·4^(−m)."
+expansion_ids = []
+evidence = "Paper proof"
+reference = "notes/phase30/binary-low-innovations.md"
+
+[[frontier]]
+id = "CV-10"
+name = "ln 2, two-stride CC-01"
+orientation = "lower"
+stage = "Retain all binary exponents through n in both strides."
+source = "The weights in residues 0 to 5 modulo 6 are 1,0,4,3,4,0 in W_k/(k2^k)."
+tail_bound = "The scaled remainder is between zero and 4/(n+1)."
+expansion_ids = ["EA-01"]
+evidence = "Paper proof"
+reference = "notes/phase30/coupled-frontiers.md"
+
+[[frontier]]
+id = "CV-11"
+name = "ln 2, fixed polynomial integral"
+orientation = "lower"
+stage = "Take the first even m with 2^n(1/8)^m ≤ 1."
+source = "The pole at 2, P(t)=t(t−1), Q(t)=1+t, and the first m integrated geometric terms."
+tail_bound = "The scaled error belongs to [0,2^n(1/8)^m] on the even stages."
+expansion_ids = []
+evidence = "Paper proof"
+reference = "notes/phase30/coupled-frontiers.md"
+
+[[frontier]]
+id = "CV-12"
+name = "ln 2, two fixed poles"
+orientation = "lower"
+stage = "Choose the first even m_i with 2^n s_i^m_i ≤ 1 at each pole."
+source = "Add the pole integrals giving log(3/2) and log(4/3)."
+tail_bound = "The combined scaled residual is at most 2^n times the larger of s_i^m_i, with s_i=8/128 and 10/512."
+expansion_ids = []
+evidence = "Paper proof"
+reference = "notes/phase30/coupled-frontiers.md"
+
+[[frontier]]
+id = "CV-13"
+name = "ln 2, adaptive shifted multipoles"
+orientation = "lower"
+stage = "At shift n choose A=max(2,floor(sqrt n)) and the pole and degree schedule in GF-72 D2.2."
+source = "Shift the computed signed approximation Y_n down by 1/(n+1) in scaled coordinates."
+tail_bound = "The resulting scaled residual lies between zero and 2/(n+1). Monotonicity across shifts needs a separate argument."
+expansion_ids = ["EA-42"]
+evidence = "Paper proof"
+reference = "notes/phase30/coupled-frontiers.md"
+
+[[frontier]]
+id = "CV-14"
+name = "π, signed Bellard sums"
+orientation = "bracket"
+stage = "Truncate after M complete signed brackets; use nested envelopes if monotonicity is required."
+source = "The Bellard expansion in powers of 1/1024."
+tail_bound = "Absolute unscaled tail ≤362·1024^(1−M)/(64·1023·(4M+1))."
+expansion_ids = ["EA-05"]
+evidence = "Paper proof"
+reference = "notes/phase30/pi-factorial-algebraic.md"
+
+[[frontier]]
+id = "CV-15"
+name = "π, Machin arctangent brackets"
+orientation = "bracket"
+stage = "Use alternating endpoints from consecutive truncations at both poles."
+source = "16 arctan(1/5) − 4 arctan(1/239), with the endpoints reversed on the negative coefficient."
+tail_bound = "Each arctangent bracket has width equal to its first omitted term; the final width is the sum of the absolute weighted widths."
+expansion_ids = []
+evidence = "Paper proof"
+reference = "notes/phase30/pi-factorial-algebraic.md"

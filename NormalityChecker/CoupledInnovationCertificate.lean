@@ -256,4 +256,18 @@ theorem binary_frequencies_of_coupled_innovations (x : ℝ)
   have eq := tendsto_nhds_unique hd (normal 1 (by decide))
   norm_num at eq
 
+open ConvergenceDynamics
+
+/-- For calibrated frontiers of the same real number, admissibility follows
+from the analytic bounds. Both remaining statistical inputs concern rational
+prefix observations whenever the chosen approximants are rational. -/
+theorem frequencies_of_calibrated_frontiers {x : ℝ} {A B : ℕ → ℝ}
+    (a : Calibrated 2 x A) (b : Calibrated 2 x B)
+    (hA : 2 / 5 ≤ liminf (mean (high (innovation 2 A))) atTop)
+    (hB : limsup (mean (possible101 (innovation 2 B))) atTop ≤ 1 / 5) :
+    Tendsto (wordFreq 2 3 x 4) atTop (𝓝 (1 / 5)) ∧
+    Tendsto (digitFreq 2 x 1) atTop (𝓝 (2 / 5)) ∧ ¬ ConstraintSynthesis.SimplyNormalIn 2 x :=
+  binary_frequencies_of_coupled_innovations x
+    (ConvergenceRuns.edge_of_calibrated a) (ConvergenceRuns.edge_of_calibrated b) hA hB
+
 end NormalityChecker.CoupledInnovationCertificate

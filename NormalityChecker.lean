@@ -163,4 +163,7 @@ public import NormalityChecker.Base256Lambert
 public import NormalityChecker.ReciprocalPeriodicity
 public import NormalityChecker.PellOstrowskiOrbit
 public import NormalityChecker.ConstraintSynthesis
+public import NormalityChecker.ConvergenceDynamics
+public import NormalityChecker.ConvergenceRuns
+public import NormalityChecker.CoupledInnovationCertificate
 public import NormalityChecker.ModularHyperbolaBijection

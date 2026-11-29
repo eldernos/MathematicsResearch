@@ -493,8 +493,10 @@ def reset_checks():
             modulus = prod(primes)
             integer = common_floor(final, lo)
             assert integer is not None
-            phase = (final[0] + final[1]) * (1 << (lo-1)) - integer
-            target = floor_at(-modulus*phase + Q(1, 2), 0)
+            phase_lo, phase_hi = (x * (1 << lo) - integer for x in final)
+            nearest_box = (Q(1, 2) - modulus * phase_hi, Q(1, 2) - modulus * phase_lo)
+            target = common_floor(nearest_box, 0)
+            assert target is not None, ("ambiguous reset numerator", family, lo)
             shift = Q(target, modulus << lo)
             translated = [s + shift*(1 << n) for n, s in enumerate(states, lo)]
             assert all(a.denominator == b.denominator for a, b in zip(states, translated))

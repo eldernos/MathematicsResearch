@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2470 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2537 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 104 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 171 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 129 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 508 declarations
@@ -3123,7 +3123,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ConstraintSynthesis.stationary_naf_digitOne_bound`](../NormalityChecker/ConstraintSynthesis.lean#L897) | **Theorem A5.3 (stationary `WordDist 2 4` form via Farkas dual soundness):** for every stationary length-4 binary distribution `p`, if `p([3/16, 13/16)) ≤ 2ρ`… |
 | [`ConstraintSynthesis.wordFreq_1111_ge_of_naf_and_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L953) [GF-77](results.md#gf-77) | **Theorem A5.3 (exact finite-sample real-orbit inequality):** for every `x : ℝ` and every `N > 0`, `f_1(N; x) - (3/2) · F_N([3/16, 13/16); x) - 2 / N ≤… |
 | [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L1053) [GF-77](results.md#gf-77) | **Theorem A5.3 (asymptotic form):** if `limsup F_N([3/16, 13/16); x) ≤ 2ρ` and `liminf f_1(N; x) ≥ α`, then `liminf f_{1111}(N; x) ≥ α - 3ρ`. |
-| [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_nafDensityLE`](../NormalityChecker/ConstraintSynthesis.lean#L1079) | **Theorem A5.3 (`NafDensityLE` bridge):** any real number `x` with prefix NAF density `NafDensityLE x ρ` and `liminf f_1(N; x) ≥ α` obeys `liminf f_{1111}(N;… |
+| [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_nafDensityLE`](../NormalityChecker/ConstraintSynthesis.lean#L1079) [GF-93](results.md#gf-93) | **Theorem A5.3 (`NafDensityLE` bridge):** any real number `x` with prefix NAF density `NafDensityLE x ρ` and `liminf f_1(N; x) ≥ α` obeys `liminf f_{1111}(N;… |
 | [`ConstraintSynthesis.erdosBorweinPlus_64_wordFreq_1111_ge_of_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L1100) | **Concrete application to `E_+(64)` (`erdosBorweinPlusPow 6`):** combining `GF-44`'s kernel-verified NAF density bound for `E_+(64)` with `liminf f_1 ≥ 1/2`… |
 | [`ConstraintSynthesis.a53_countermodel_naf_only_dist`](../NormalityChecker/ConstraintSynthesis.lean#L1115) | Countermodel (a) in `WordDist 2 4`: `δ_{0000}` is stationary, satisfies `p([3/16, 13/16)) = 0 ≤ 2ρ` for every `ρ ≥ 0`, yet `p(1111) = 0`. |
 | [`ConstraintSynthesis.a53_countermodel_digitOne_only_dist`](../NormalityChecker/ConstraintSynthesis.lean#L1149) | Countermodel (b) in `WordDist 2 4`: the uniform cycle `{0111, 1110, 1101, 1011}` is stationary, satisfies `p(1***) = 3/4 ≥ α` for every `α ≤ 3/4`, yet… |
@@ -3163,6 +3163,94 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ConstraintSynthesis.collisionProb_eq_walsh_sum`](../NormalityChecker/ConstraintSynthesis.lean#L3221) [GF-83](results.md#gf-83) | **Walsh–Plancherel Collision-Probability Identity (`Theorem 3`):** `Coll(h) = 2^{-m} · ∑_α (walshCoeff h α)^2`. |
 | [`ConstraintSynthesis.collisionProb_eq_inv_card_add_nonzero_walsh`](../NormalityChecker/ConstraintSynthesis.lean#L3263) | **Walsh–Plancherel Collision-Bias Decomposition:** `Coll(h) = 2^{-m} + 2^{-m} · ∑_{α ≠ 0} (walshCoeff h α)^2`. |
 | [`ConstraintSynthesis.collisionProb_ge_inv_card`](../NormalityChecker/ConstraintSynthesis.lean#L3274) | **Uniform Collision Floor:** `2^{-m} ≤ Coll(h)` for every finite compression map `h`. |
+
+### ConvergenceDynamics
+
+[`NormalityChecker/ConvergenceDynamics.lean`](../NormalityChecker/ConvergenceDynamics.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ConvergenceDynamics.temporal_spatial`](../NormalityChecker/ConvergenceDynamics.lean#L28) |  |
+| [`ConvergenceDynamics.temporal_nonneg`](../NormalityChecker/ConvergenceDynamics.lean#L33) |  |
+| [`ConvergenceDynamics.wordAt_eq_prefix_sub`](../NormalityChecker/ConvergenceDynamics.lean#L39) | A word from the repository's intrinsic orbit, including terminating expansions at cylinder boundaries. |
+| [`ConvergenceDynamics.spatial_eq_digit`](../NormalityChecker/ConvergenceDynamics.lean#L55) |  |
+| [`ConvergenceDynamics.prefix_gap_eq_ceil`](../NormalityChecker/ConvergenceDynamics.lean#L62) | With no sign or precision assumption, the correction is a signed ceiling. |
+| [`ConvergenceDynamics.signed_prefix_bounds`](../NormalityChecker/ConvergenceDynamics.lean#L73) | A two-sided error of at most one scaled unit allows states `-1, 0, 1`. |
+| [`ConvergenceDynamics.innovation_ratCast`](../NormalityChecker/ConvergenceDynamics.lean#L97) |  |
+| [`ConvergenceDynamics.digit_eq_innovation`](../NormalityChecker/ConvergenceDynamics.lean#L105) |  |
+| [`ConvergenceDynamics.prefix_gap_eq_indicator`](../NormalityChecker/ConvergenceDynamics.lean#L113) | Exact formula at a single scale. |
+| [`ConvergenceDynamics.disagreement_eq_indicator`](../NormalityChecker/ConvergenceDynamics.lean#L133) [GF-84](results.md#gf-84) | Ordered frontiers disagree exactly on the half-open error band, including its lower end. |
+| [`ConvergenceDynamics.temporal_eq_indicator`](../NormalityChecker/ConvergenceDynamics.lean#L146) |  |
+| [`ConvergenceDynamics.shift_mem_of_disagreement`](../NormalityChecker/ConvergenceDynamics.lean#L155) | Enclosures for the errors turn an observable disagreement into orbit membership. |
+| [`ConvergenceDynamics.prefix_gauge`](../NormalityChecker/ConvergenceDynamics.lean#L165) |  |
+| [`ConvergenceDynamics.innovation_gauge`](../NormalityChecker/ConvergenceDynamics.lean#L170) |  |
+| [`ConvergenceDynamics.exists_calibrated_subsequence`](../NormalityChecker/ConvergenceDynamics.lean#L184) | Every increasing sequence converging to a real limit admits a calibrated subsequence. |
+| [`ConvergenceDynamics.Calibrated.correction_eq`](../NormalityChecker/ConvergenceDynamics.lean#L208) |  |
+| [`ConvergenceDynamics.Calibrated.correction_cases`](../NormalityChecker/ConvergenceDynamics.lean#L213) |  |
+| [`ConvergenceDynamics.Calibrated.digit_zero_of_correction`](../NormalityChecker/ConvergenceDynamics.lean#L218) |  |
+| [`ConvergenceDynamics.Calibrated.innovation_nonneg`](../NormalityChecker/ConvergenceDynamics.lean#L229) |  |
+| [`ConvergenceDynamics.Calibrated.innovation_le_base`](../NormalityChecker/ConvergenceDynamics.lean#L238) |  |
+| [`ConvergenceDynamics.Calibrated.backward_step`](../NormalityChecker/ConvergenceDynamics.lean#L253) |  |
+| [`ConvergenceDynamics.Calibrated.high_anchor`](../NormalityChecker/ConvergenceDynamics.lean#L265) |  |
+| [`ConvergenceDynamics.Calibrated.low_anchor`](../NormalityChecker/ConvergenceDynamics.lean#L274) |  |
+| [`ConvergenceDynamics.Calibrated.neutral`](../NormalityChecker/ConvergenceDynamics.lean#L277) |  |
+| [`ConvergenceDynamics.Calibrated.readState_correct`](../NormalityChecker/ConvergenceDynamics.lean#L286) |  |
+| [`ConvergenceDynamics.readState_neutral_run`](../NormalityChecker/ConvergenceDynamics.lean#L294) |  |
+| [`ConvergenceDynamics.innovation_block`](../NormalityChecker/ConvergenceDynamics.lean#L311) |  |
+| [`ConvergenceDynamics.Calibrated.anchored_word`](../NormalityChecker/ConvergenceDynamics.lean#L327) [GF-84](results.md#gf-84) | A nonneutral symbol after a word fixes the terminal state for a finite backward read. |
+| [`ConvergenceDynamics.Calibrated.word_of_forces`](../NormalityChecker/ConvergenceDynamics.lean#L409) | A finite universal certificate implies a genuine occurrence starting at shift `n`. |
+| [`ConvergenceDynamics.Calibrated.allows_word`](../NormalityChecker/ConvergenceDynamics.lean#L415) |  |
+| [`ConvergenceDynamics.eventCount_mono`](../NormalityChecker/ConvergenceDynamics.lean#L431) |  |
+| [`ConvergenceDynamics.eventFreq_mono`](../NormalityChecker/ConvergenceDynamics.lean#L436) |  |
+| [`ConvergenceDynamics.eventFreq_bounds`](../NormalityChecker/ConvergenceDynamics.lean#L440) |  |
+| [`ConvergenceDynamics.Calibrated.count_sandwich`](../NormalityChecker/ConvergenceDynamics.lean#L455) [GF-84](results.md#gf-84) |  |
+| [`ConvergenceDynamics.Calibrated.freq_sandwich`](../NormalityChecker/ConvergenceDynamics.lean#L463) |  |
+| [`ConvergenceDynamics.Calibrated.frequently_word`](../NormalityChecker/ConvergenceDynamics.lean#L471) |  |
+| [`ConvergenceDynamics.Calibrated.liminf_wordFreq_of_pattern`](../NormalityChecker/ConvergenceDynamics.lean#L476) | The arithmetic hypothesis can count any one specified innovation pattern. |
+| [`ConvergenceDynamics.binary_one_two_forces_zero_zero`](../NormalityChecker/ConvergenceDynamics.lean#L489) | In binary, the innovation pair `1,2` forces the ordinary word `00`, including the output of the high anchor itself. |
+| [`ConvergenceDynamics.liminf_zero_zero_of_one_two`](../NormalityChecker/ConvergenceDynamics.lean#L491) |  |
+| [`ConvergenceDynamics.Calibrated.wordFreq_tendsto`](../NormalityChecker/ConvergenceDynamics.lean#L502) |  |
+| [`ConvergenceDynamics.Calibrated.normalIn_of_windowLaw`](../NormalityChecker/ConvergenceDynamics.lean#L512) [GF-84](results.md#gf-84) |  |
+| [`ConvergenceDynamics.disagreement_freq_le`](../NormalityChecker/ConvergenceDynamics.lean#L523) | Counting cross-frontier disagreements bounds the frequency of visits to an enclosing interval for the error band. |
+| [`ConvergenceDynamics.Calibrated.gf76_window_bound`](../NormalityChecker/ConvergenceDynamics.lean#L538) | A GF-76 potential on output words can use finite innovation windows for its input statistics. |
+| [`ConvergenceDynamics.Calibrated.edge_dual`](../NormalityChecker/ConvergenceDynamics.lean#L564) [GF-84](results.md#gf-84) | Rational dual certificate on the decoder's own edges. |
+| [`ConvergenceDynamics.nonneutral_interior`](../NormalityChecker/ConvergenceDynamics.lean#L584) | This binary lemma only needs both scaled errors in `[η,1-η]`. |
+| [`ConvergenceDynamics.discrepancy_of_separated_marks`](../NormalityChecker/ConvergenceDynamics.lean#L645) | A finite discrepancy bound for marked starts whose binary shifts stay in a central interval after index `K`. |
+| [`ConvergenceDynamics.discrepancy_of_nonneutral`](../NormalityChecker/ConvergenceDynamics.lean#L740) [GF-84](results.md#gf-84) | The calibrated discrepancy gap is at least the smaller of the separation margin and the full nonneutral density. |
+
+### ConvergenceRuns
+
+[`NormalityChecker/ConvergenceRuns.lean`](../NormalityChecker/ConvergenceRuns.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ConvergenceRuns.innovation_from_phase`](../NormalityChecker/ConvergenceRuns.lean#L21) | A full prefix and its fractional part give the same innovation after subtracting the scaled errors at successive shifts. |
+| [`ConvergenceRuns.low_iff_phase_band`](../NormalityChecker/ConvergenceRuns.lean#L34) [GF-85](results.md#gf-85) | Exact half-open band for the rationally observable symbol zero. |
+| [`ConvergenceRuns.high_iff_phase_band`](../NormalityChecker/ConvergenceRuns.lean#L58) [GF-85](results.md#gf-85) | The opposite anchor occurs exactly between the half next residual and the current residual. |
+| [`ConvergenceRuns.edge_of_residuals`](../NormalityChecker/ConvergenceRuns.lean#L103) | Every real prefix and its two half-place residuals give an admissible edge as soon as the approximants are monotone (`s ≤ 2*r`). |
+| [`ConvergenceRuns.low_indicator`](../NormalityChecker/ConvergenceRuns.lean#L133) | Indicator identity, including the endpoint correction. |
+| [`ConvergenceRuns.transition_le_low_add_potential`](../NormalityChecker/ConvergenceRuns.lean#L140) | A pointwise integer dual certificate for the transition count. |
+| [`ConvergenceRuns.low_count_identity`](../NormalityChecker/ConvergenceRuns.lean#L150) [GF-85](results.md#gf-85) | The number of low innovations equals the number of zero digits, less adjacent double carries, up to the change in endpoint state. |
+| [`ConvergenceRuns.transition_count_le_low_count`](../NormalityChecker/ConvergenceRuns.lean#L164) | An endpoint-sensitive count for N consecutive pairs of digits. |
+| [`ConvergenceRuns.transition_count_le_twice_low_add_two`](../NormalityChecker/ConvergenceRuns.lean#L177) [GF-85](results.md#gf-85) | The additive constant two allows a window to cut a carry run at either end. |
+| [`ConvergenceRuns.edge_of_calibrated`](../NormalityChecker/ConvergenceRuns.lean#L190) | The abstract edge test holds on the actual digit stream of every monotone half-place frontier, including terminating expansions. |
+| [`ConvergenceRuns.binary_transition_count_from_frontier`](../NormalityChecker/ConvergenceRuns.lean#L202) [GF-85](results.md#gf-85) |  |
+
+### CoupledInnovationCertificate
+
+[`NormalityChecker/CoupledInnovationCertificate.lean`](../NormalityChecker/CoupledInnovationCertificate.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CoupledInnovationCertificate.pointwise_duals`](../NormalityChecker/CoupledInnovationCertificate.lean#L70) [GF-87](results.md#gf-87) | Both word certificates and the companion digit certificates at a single start. |
+| [`CoupledInnovationCertificate.endpoint_count_bounds`](../NormalityChecker/CoupledInnovationCertificate.lean#L97) [GF-87](results.md#gf-87) | Telescoping the two dual potentials gives exact endpoint corrections for both output counts. |
+| [`CoupledInnovationCertificate.count_bounds`](../NormalityChecker/CoupledInnovationCertificate.lean#L124) | Uniform losses of one at the lower endpoint and three at the upper endpoint. |
+| [`CoupledInnovationCertificate.tendsto_word100_and_one`](../NormalityChecker/CoupledInnovationCertificate.lean#L169) | The two one-sided raw frequency hypotheses suffice even if neither input frequency is assumed to converge. |
+| [`CoupledInnovationCertificate.binaryDigit_eq_floor_difference`](../NormalityChecker/CoupledInnovationCertificate.lean#L200) | The digit read by `wordAt` is the difference of successive scaled real prefixes. |
+| [`CoupledInnovationCertificate.mean_word100_eq_wordFreq`](../NormalityChecker/CoupledInnovationCertificate.lean#L231) | Equality of the empirical counts at every prefix length, including zero. |
+| [`CoupledInnovationCertificate.mean_one_eq_digitFreq`](../NormalityChecker/CoupledInnovationCertificate.lean#L237) | The empirical one-digit frequency in the same convention. |
+| [`CoupledInnovationCertificate.binary_frequencies_of_coupled_innovations`](../NormalityChecker/CoupledInnovationCertificate.lean#L243) | The coupled frequency theorem for the binary expansion of a real number. |
+| [`CoupledInnovationCertificate.frequencies_of_calibrated_frontiers`](../NormalityChecker/CoupledInnovationCertificate.lean#L264) [GF-87](results.md#gf-87) | For calibrated frontiers of the same real number, admissibility follows from the analytic bounds. |
 
 ### ShellHistories
 

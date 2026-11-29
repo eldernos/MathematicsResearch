@@ -5,6 +5,14 @@ open Lean in
 run_cmd do
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   let results := [
+    ``NormalityChecker.ConvergenceDynamics.Calibrated.count_sandwich,
+    ``NormalityChecker.ConvergenceDynamics.Calibrated.normalIn_of_windowLaw,
+    ``NormalityChecker.ConvergenceDynamics.discrepancy_of_nonneutral,
+    ``NormalityChecker.ConvergenceRuns.binary_transition_count_from_frontier,
+    ``NormalityChecker.ConvergenceRuns.low_iff_phase_band,
+    ``NormalityChecker.CoupledInnovationCertificate.frequencies_of_calibrated_frontiers,
+    ``NormalityChecker.ConvergenceRuns.transition_count_le_twice_low_add_two,
+    ``NormalityChecker.ConvergenceRuns.low_count_identity,
     ``NormalityChecker.ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_digit_and_zeroRun,
     ``NormalityChecker.ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_coupled_three,
     ``NormalityChecker.ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne,

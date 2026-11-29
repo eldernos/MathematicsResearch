@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 29"
+status_as_of = "Phase 30"
 category_count = 5
-record_count = 49
+record_count = 52
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -525,17 +525,17 @@ sources = ["notes/phase26/euler-square-and-modular-determinants.md"]
 id = "BA-32"
 name = "Optimal two-block large-sieve rectangle and slanted-strip caps for computable badly approximable polynomial-normal numbers"
 category = "proof_mechanism_limitation"
-registry_ids = ["GF-54", "GF-63"]
+registry_ids = ["GF-54", "GF-63", "GF-94"]
 expansion_ids = ["EA-27"]
 benchmarks = ["BC-04", "BF-25"]
 target_property = "reaching Queffélec–Ramaré's classical existence cap M = 2 for Turing-computable badly approximable (polynomial-)absolutely-normal numbers in F_M"
 blocked_mechanism = "Two-block (and k-block) large-sieve Fourier-decay frameworks on Cantor sets F_M of bounded partial quotients ≤ M (both rectangle and tangent slanted-strip modular-hyperbola geometry)"
 statement = "Within GF-46/GF-54's two-block rectangle large-sieve architecture, exact optimality barriers exclude M ≤ 12 (elementary), M ≤ 7 (Weil–Estermann Kloosterman) and M ≤ 4 (any rectangle exponent), making M = 13 (GF-63) the exact rectangle optimum; GF-63's slanted-strip modular-hyperbola lemma breaks the M ≤ 7 rectangle barrier to reach computable polynomial/rational-function normality at M = 11 (elementary) and M = 7 (Weil–Estermann) and linear absolute normality at M = 4 (zero-Kloosterman bijection), with exact matching Hausdorff-dimension barriers H^{13/14}(F_{10}) = 0, H^{7/8}(F_6) = 0 and H^{3/4}(F_3) = 0, while k-block / higher-moment large sieves share the exact same two-block threshold."
-witness_or_bound = "Exact rectangle walls M ≤ 12 / 7 / 4; exact slanted-strip walls M ≤ 10 (elementary poly), M ≤ 6 (Weil poly), M ≤ 3 (zero-Kloosterman linear) leaving computable M = 2 open."
-bypass_conditions = "Reaching computable M = 2 (or M = 3) requires a fundamentally new Fourier-decay mechanism beyond large-sieve two-block / k-block modular-hyperbola counting (such as constructive versions of Kaufman / Bourgain–Dyatlov / Queffélec–Ramaré)."
+witness_or_bound = "Exact rectangle walls M ≤ 12 / 7 / 4; exact slanted-strip walls M ≤ 10 (elementary poly), M ≤ 6 (Weil poly), M ≤ 3 (zero-Kloosterman linear) for these strip arguments. GF-94 reaches cap two by a different method."
+bypass_conditions = "GF-94 uses published polynomial Fourier decay for the measure of a nonlinear analytic iterated function system and a computable selection among candidate decay bounds. This bypasses the two-block strip inequalities for a single generator."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only; transfer-operator certificates and barrier bounds verified zero-float in scripts/phase26_constructive_spectra.py and scripts/phase27_constructive_modular.py)"
-sources = ["notes/phase26/constructive-normality-and-reciprocal-spectra.md", "notes/phase27/constructive-modular-boundaries.md"]
+sources = ["notes/phase30/arithmetic-applications.md", "notes/phase26/constructive-normality-and-reciprocal-spectra.md", "notes/phase27/constructive-modular-boundaries.md"]
 
 [[barrier]]
 id = "BA-33"
@@ -812,3 +812,51 @@ bypass_conditions = "Lowering D^+ below 4/11 (or proving normality D^+ = 0) is s
 evidence_level = "Lean-supported paper proof"
 lean_scope = "NormalityChecker.Phase17DiscrepancyBounds.{general_single_shape_one_one_max, general_single_shape_one_one_attained} verify the exact single-shape maximum and attainment; the empirical-mixture limit theorem and 4/11 reduction are on paper."
 sources = ["notes/phase17/mixed-product-orbits.md"]
+
+[[barrier]]
+id = "BA-50"
+name = "Zero next-term crossings for any digit-truncation history"
+category = "information_limitation"
+registry_ids = ["GF-59", "GF-85", "GF-92"]
+expansion_ids = ["EA-24", "EA-33", "EA-40"]
+benchmarks = []
+target_property = "Distinguish a normal orbit from maximal limiting discrepancy by next-term crossing counts."
+blocked_mechanism = "At shift n, take the first stage with a certified scaled remainder at most one and count whether the next summand crosses an integer."
+statement = "Use the radix-b truncations S_m = floor(b^m x)/b^m and U_m = b^(−m) for any x. The first stage is m=n. The increment scaled by b^n is a digit divided by b, starting at an integer, so the next-term crossing count is zero for every n."
+witness_or_bound = "Apply this history to a normal binary Stoneham number and to the powers-of-two sparse number with maximal limiting discrepancy. Both have exactly zero crossings. These digit-based histories encode the limits; GF-92 also proves zero natural crossings at every shift for the two native positive series used in the probe."
+bypass_conditions = "Use analytically justified frontiers computed from source arithmetic, and transfer a count that controls the output, such as low innovations with a positive residual margin."
+evidence_level = "Paper proof"
+lean_scope = "The historical one-step example is a direct floor calculation on paper."
+sources = ["notes/phase30/probe-and-controls.md", "notes/phase30/binary-low-innovations.md"]
+
+[[barrier]]
+id = "BA-51"
+name = "A normal value has no unique low-innovation frequency"
+category = "information_limitation"
+registry_ids = ["GF-85"]
+expansion_ids = ["EA-33", "EA-40"]
+benchmarks = []
+target_property = "Recover one universal raw-symbol frequency from ordinary normality under half-place calibration."
+blocked_mechanism = "Allow the choice of monotone rational frontier to depend on the value being observed."
+statement = "For any fixed binary normal x, every prescribed frequency p between 1/4 and 1/2 can be realized for innovation zero. Every monotone half-place frontier of x satisfies these two outer asymptotic bounds."
+witness_or_bound = "Upward dyadic rounding of x−r·2^(−n) for fixed 0<r≤1/2 gives frequency (1−r)/2. Fine downward truncation gives 1/2. Even r=1/4 and r=1/2 give different laws with a common positive lower error margin."
+bypass_conditions = "Specify the frontier and prove regularity of the marked residuals, or use the uniform inequality linking the count of zero innovations to digit transitions."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "ConvergenceRuns.low_count_identity and transition_count_le_twice_low_add_two verify the finite inequalities. Realization and passage to limiting frequencies are on paper."
+sources = ["notes/phase30/binary-low-innovations.md", "NormalityChecker/ConvergenceRuns.lean"]
+
+[[barrier]]
+id = "BA-52"
+name = "Regrouping summands gives identical frontier observations"
+category = "information_limitation"
+registry_ids = ["GF-59", "GF-84", "GF-89"]
+expansion_ids = ["EA-01", "EA-40"]
+benchmarks = ["BC-09"]
+target_property = "Improve a digit bound by treating two convergent representations of the same constant as independent observations."
+blocked_mechanism = "Use different term lists with frontiers at common partial-sum endpoints."
+statement = "Split every positive rational term into two equal halves, and retain both halves wherever the original list retained a term. Both frontiers have the same rational approximants and residuals at every shift. Every prefix disagreement is zero."
+witness_or_bound = "The Taylor expansion of ln 2 and its split-term expansion both obey the same calibrated analytic tail bound at those matched endpoints. Their joint observed path lies on the diagonal."
+bypass_conditions = "Prove an arithmetic constraint specific to one frontier that removes a feasible joint path remaining under the other input."
+evidence_level = "Paper proof"
+lean_scope = "The split-term counterexample is an exact sum identity on paper."
+sources = ["notes/phase30/coupled-frontiers.md", "notes/phase30/convergence-dynamics.md"]

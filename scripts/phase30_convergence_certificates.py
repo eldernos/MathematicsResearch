@@ -64,7 +64,7 @@ def output_words(edges, symbols, length, gaps=None):
 
 
 def word_counts(edges, symbols, word, lookahead, starts):
-    """Return certified, possible, unresolved and unread counts for the specified starts."""
+    """Count inspected windows; this does not test global consistency of the full trace."""
     if not word or starts < 0 or lookahead < 0:
         raise ValueError("invalid word, number of starts or lookahead")
     word = tuple(word)

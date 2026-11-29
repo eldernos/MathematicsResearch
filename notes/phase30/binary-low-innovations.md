@@ -75,7 +75,7 @@ superior proves the claim. For the converse, CC-04 gives
 
 In particular, a lower density \(1/5000\) of the **single** rationally observable
 symbol zero suffices for \(D^+(\ln 2;2)\le0.9999\) on a Taylor frontier with
-\(\delta\ge10^{-4}\). The actual density is open. There is also an unconditional
+\(\delta\ge10^{-4}\). The actual density is open. For offset two the geometric Taylor tail satisfies $2^n T_m\le 2^{n-m}/(m+1)$ and Jensen’s inequality gives $2^n T_m\ge 2^{n-m}/(m+2)$ by averaging $1/(m+j)$ with weights $2^{-j}$. For $n\ge8$ the sharper block calculation puts the residual strictly between $1/8$ and $4/15$. [Tail bounds](log-two-innovations.md) There is also an unconditional
 arithmetic conclusion at a smaller scale. GF-72's bare transition estimate gives
 \(\liminf Z_N/\log_2 N\ge1/(2\log_2 3.377684)\) for every half-place monotone
 frontier of \(\ln 2\). GF-71 gives the corresponding lower bound
@@ -146,7 +146,7 @@ are \(q,1-3q/2,q/2\), with \(O(1)\) count errors on every prefix. The final
 digit-one frequency is \(\alpha\); the transition density is \(q\). Every length
 \(\lceil1/q\rceil\) source block contains both symbols (sum the floor increments).
 The gap between consecutive low anchors is consequently at most \(2\lceil1/q\rceil\).
-This gives a uniformly bounded lookahead decoder on the natural frontier of this
+To decode the output at shift $n$, start the anchor search at $n+1$, propagate that state left to $c_{n+1}$, and read $(a_n+c_{n+1})\bmod2$. This gives a uniformly bounded lookahead decoder on the natural frontier of this
 family, and binary simple nonnormality for every irrational slope.
 
 *Thue–Morse source.* Choose \(u_j\) as the parity of the binary digit sum of \(j\).
