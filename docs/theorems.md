@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2320 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2470 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,8 +11,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 39 declarations
-- [Rational-orbit certificates](#rational-orbit-certificates) · 44 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 104 declarations
+- [Rational-orbit certificates](#rational-orbit-certificates) · 129 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 508 declarations
 
@@ -3092,6 +3092,78 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`SignedPhases.alternating_ratio_discrepancies`](../NormalityChecker/ChangingShellSchedules.lean#L19) [DS-09](results.md#ds-09) | Short and long zero shells have different discrepancies, even though their grouped zero indicators are both the alternating word 1010…. |
 
+### ConstraintSynthesis
+
+[`NormalityChecker/ConstraintSynthesis.lean`](../NormalityChecker/ConstraintSynthesis.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ConstraintSynthesis.isStationary_iff_marginals`](../NormalityChecker/ConstraintSynthesis.lean#L148) | Flow-conservation stationarity is equivalent to the explicit digit-marginal equation `∑_a p(u a) = ∑_a p(a u)` for every length-`k` word `u`. |
+| [`ConstraintSynthesis.IsStationary.sum_potential_diff_eq_zero`](../NormalityChecker/ConstraintSynthesis.lean#L209) | Under any stationary distribution `p`, every coboundary `Φ(suffix w) - Φ(prefix w)` has zero expectation. |
+| [`ConstraintSynthesis.farkas_lower_bound`](../NormalityChecker/ConstraintSynthesis.lean#L229) | **LP Farkas Lower-Bound Soundness (real form):** if nonnegative multipliers `μ` and a potential `Φ` satisfy the pointwise dual inequality `c + ∑_i μ_i (g_i(w)… |
+| [`ConstraintSynthesis.farkas_infeasible`](../NormalityChecker/ConstraintSynthesis.lean#L276) | **LP Farkas Infeasibility Soundness (real form):** if nonnegative multipliers `μ` and a potential `Φ` satisfy `∑_i μ_i g_i(w) + (Φ(suffix w) - Φ(prefix w)) <… |
+| [`ConstraintSynthesis.farkas_lower_bound_rat`](../NormalityChecker/ConstraintSynthesis.lean#L323) [GF-76](results.md#gf-76) | **Exact Rational LP Farkas Lower-Bound Soundness:** a pointwise rational dual certificate `(c, μ, Φ)` checked over `ℚ` certifies the real lower bound `(c : ℝ)… |
+| [`ConstraintSynthesis.farkas_infeasible_rat`](../NormalityChecker/ConstraintSynthesis.lean#L343) [GF-76](results.md#gf-76) | **Exact Rational LP Farkas Infeasibility Soundness:** a pointwise strict rational certificate `(μ, Φ)` over `ℚ` rules out every real stationary distribution… |
+| [`ConstraintSynthesis.shift_succ_eq_fract_mul`](../NormalityChecker/ConstraintSynthesis.lean#L366) | One base-`b` shift step: `shift b x (n + 1) = Int.fract (b * shift b x n)`. |
+| [`ConstraintSynthesis.wordPrefix_wordAtFin`](../NormalityChecker/ConstraintSynthesis.lean#L382) | The prefix of `wordAt b (k + 1) x n` is `wordAt b k x n`. |
+| [`ConstraintSynthesis.wordSuffix_wordAtFin`](../NormalityChecker/ConstraintSynthesis.lean#L393) | The suffix of `wordAt b (k + 1) x n` is `wordAt b k x (n + 1)`. |
+| [`ConstraintSynthesis.sum_wordFreq_mul_eq_avg`](../NormalityChecker/ConstraintSynthesis.lean#L424) | Weighted sum of `wordFreq` equals the empirical average along `wordAtFin`. |
+| [`ConstraintSynthesis.orbit_telescoping_wordFreq_bound`](../NormalityChecker/ConstraintSynthesis.lean#L449) [GF-76](results.md#gf-76) | **Universal Finite-Prefix Orbit Telescoping Lemma:** any pointwise coboundary inequality `g w + (Φ(suffix w) - Φ(prefix w)) ≤ f w` on `Fin (b ^ (k+1))` with… |
+| [`ConstraintSynthesis.compact_finite_intersection_empty_iff`](../NormalityChecker/ConstraintSynthesis.lean#L482) [GF-76](results.md#gf-76) | **Theorem A1.2(1) (Compactness & Finite-Intersection Reduction):** for a compact model space `K` and any family `{C_i}` of closed constraint sets, the joint… |
+| [`ConstraintSynthesis.compact_common_model_of_finite_subfamilies`](../NormalityChecker/ConstraintSynthesis.lean#L498) | **Common-Model Compactness Principle (contrapositive of Theorem A1.2(1)):** if every finite subfamily of closed constraints admits a common model in the… |
+| [`ConstraintSynthesis.compact_badSet_exclusion_iff`](../NormalityChecker/ConstraintSynthesis.lean#L510) | **Closed Bad-Set Exclusion Principle (Theorem A1.2(1) with explicit bad set `B`):** a closed bad set `B` is disjoint from `K ∩ ⋂ i, C i` if and only if it is… |
+| [`ConstraintSynthesis.compact_quantitative_gap`](../NormalityChecker/ConstraintSynthesis.lean#L521) | **Theorem A1.2(2) (Quantitative Positive Gap Principle):** if `g : X → ℝ` is continuous and nonnegative on the compact space `K`, and its zero locus `B_g = {x… |
+| [`ConstraintSynthesis.isCompact_stationaryPolytope`](../NormalityChecker/ConstraintSynthesis.lean#L552) | The shift-consistent word polytope `𝒫_b(k + 1)` is compact in the product topology. |
+| [`ConstraintSynthesis.shift_sparseSquareSeries_bounds`](../NormalityChecker/ConstraintSynthesis.lean#L652) | Exact tail formula for `shift 2 sparseSquareSeries n`: for every `n`, `shift 2 y n` equals the strictly positive tail `T_n ∈ (0, 2/3]`, bounded by `(4/3) *… |
+| [`ConstraintSynthesis.shift_neg_sparseSquareSeries`](../NormalityChecker/ConstraintSynthesis.lean#L738) | For `-sparseSquareSeries`, every binary shift equals `1 - shift 2 sparseSquareSeries n`. |
+| [`ConstraintSynthesis.sparseSquareSeries_tail_tendsto_zero`](../NormalityChecker/ConstraintSynthesis.lean#L746) | For any threshold `M`, the frequency of shifts `n < N` where `shift 2 sparseSquareSeries n ≥ (1 / 2) ^ M` tends to `0` as `N → ∞`. |
+| [`ConstraintSynthesis.asymptoticDiscrepancy_eq_one_of_sparseSquare`](../NormalityChecker/ConstraintSynthesis.lean#L836) | Any sequence whose shift lies in `[0, 1/2^M)` with frequency tending to `1` (or in `(1 - 1/2^M, 1)` with frequency tending to `1`) has `asymptoticDiscrepancy… |
+| [`ConstraintSynthesis.naf_digitOne_pointwise`](../NormalityChecker/ConstraintSynthesis.lean#L882) | Pointwise 16-case certificate for Theorem A5.3 (verified directly by `decide`): `2·1_{1111}(w) - 2·1_{w₀=1}(w) + 3·1_{[3/16,13/16)}(w) - (Φ(suffix w) -… |
+| [`ConstraintSynthesis.nafPotential_bounds`](../NormalityChecker/ConstraintSynthesis.lean#L891) | Exact potential bounds `-4 ≤ nafPotential u ≤ 0` for all `u : Fin 8`. |
+| [`ConstraintSynthesis.stationary_naf_digitOne_bound`](../NormalityChecker/ConstraintSynthesis.lean#L897) | **Theorem A5.3 (stationary `WordDist 2 4` form via Farkas dual soundness):** for every stationary length-4 binary distribution `p`, if `p([3/16, 13/16)) ≤ 2ρ`… |
+| [`ConstraintSynthesis.wordFreq_1111_ge_of_naf_and_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L953) [GF-77](results.md#gf-77) | **Theorem A5.3 (exact finite-sample real-orbit inequality):** for every `x : ℝ` and every `N > 0`, `f_1(N; x) - (3/2) · F_N([3/16, 13/16); x) - 2 / N ≤… |
+| [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L1053) [GF-77](results.md#gf-77) | **Theorem A5.3 (asymptotic form):** if `limsup F_N([3/16, 13/16); x) ≤ 2ρ` and `liminf f_1(N; x) ≥ α`, then `liminf f_{1111}(N; x) ≥ α - 3ρ`. |
+| [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_nafDensityLE`](../NormalityChecker/ConstraintSynthesis.lean#L1079) | **Theorem A5.3 (`NafDensityLE` bridge):** any real number `x` with prefix NAF density `NafDensityLE x ρ` and `liminf f_1(N; x) ≥ α` obeys `liminf f_{1111}(N;… |
+| [`ConstraintSynthesis.erdosBorweinPlus_64_wordFreq_1111_ge_of_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L1100) | **Concrete application to `E_+(64)` (`erdosBorweinPlusPow 6`):** combining `GF-44`'s kernel-verified NAF density bound for `E_+(64)` with `liminf f_1 ≥ 1/2`… |
+| [`ConstraintSynthesis.a53_countermodel_naf_only_dist`](../NormalityChecker/ConstraintSynthesis.lean#L1115) | Countermodel (a) in `WordDist 2 4`: `δ_{0000}` is stationary, satisfies `p([3/16, 13/16)) = 0 ≤ 2ρ` for every `ρ ≥ 0`, yet `p(1111) = 0`. |
+| [`ConstraintSynthesis.a53_countermodel_digitOne_only_dist`](../NormalityChecker/ConstraintSynthesis.lean#L1149) | Countermodel (b) in `WordDist 2 4`: the uniform cycle `{0111, 1110, 1101, 1011}` is stationary, satisfies `p(1***) = 3/4 ≥ α` for every `α ≤ 3/4`, yet… |
+| [`ConstraintSynthesis.a53_countermodel_naf_only_real`](../NormalityChecker/ConstraintSynthesis.lean#L1179) | Real-orbit countermodel (a) for Theorem A5.3: `x = 0` obeys `NafDensityLE 0 ρ` (for every `ρ ≥ 0`) and `limsup F_N([3/16, 13/16); 0) = 0 ≤ 2ρ`, yet `liminf… |
+| [`ConstraintSynthesis.a53_countermodel_digitOne_only_real`](../NormalityChecker/ConstraintSynthesis.lean#L1237) | Real-orbit countermodel (b) for Theorem A5.3: `x = 7 / 15 = (0111)^∞` obeys `liminf f_1(N; 7/15) = 3/4 ≥ α` for every `α ≤ 3/4`, yet `f_{1111}(N; 7/15) = 0`… |
+| [`ConstraintSynthesis.a51_level3_pointwise`](../NormalityChecker/ConstraintSynthesis.lean#L1337) | Pointwise 8-case Farkas certificate for Theorem A5.1 at `L = 3` (verified by `decide`): `τ(w) + (θ(suffix w) - θ(prefix w)) ≥ 1 - 1_{000}(w) - 1_{w₀=1}(w)`. |
+| [`ConstraintSynthesis.stationary_a51_level3_bound`](../NormalityChecker/ConstraintSynthesis.lean#L1346) | **Theorem A5.1 (`L = 3` stationary `WordDist 2 3` form via Farkas dual soundness):** if `p(1**) ≤ α` and `p(000) ≤ 1 - β`, then `τ(p) ≥ β - α`. |
+| [`ConstraintSynthesis.transitionFrequency_ge_of_digit_and_zeroRun`](../NormalityChecker/ConstraintSynthesis.lean#L1494) | **Theorem A5.1 (exact finite-sample inequality for every `L ≥ 2` and `N > 0`):** `(2 / (L - 1)) * (1 - f_{0^L}(N; x) - f_1(N; x)) - (L - 1) / N ≤ τ_N(x; 2)`. |
+| [`ConstraintSynthesis.transitionDensity_ge_of_digit_and_zeroRun`](../NormalityChecker/ConstraintSynthesis.lean#L1630) | **Theorem A5.1 (asymptotic transition-density lower bound):** if `limsup f_1(N; x) ≤ α` and `limsup f_{0^L}(N; x) ≤ 1 - β` (`L ≥ 2`), then `liminf τ_N(x; 2) ≥… |
+| [`ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_digit_and_zeroRun`](../NormalityChecker/ConstraintSynthesis.lean#L1667) [GF-77](results.md#gf-77) | **Theorem A5.1 (strict discrepancy bound `D⁺(x; 2) < 1`):** under `limsup f_1 ≤ α`, `limsup f_{0^L} ≤ 1 - β` (`L ≥ 2`, `α < β`), we obtain `D⁺(x; 2) ≤… |
+| [`ConstraintSynthesis.a51_countermodel_digitOne_only`](../NormalityChecker/ConstraintSynthesis.lean#L1686) | Countermodel (a) for Theorem A5.1: `sparseSquareSeries` obeys `limsup f_1 = 0 ≤ α` (for every `α ≥ 0`), yet `transitionDensity = 0` and `asymptoticDiscrepancy… |
+| [`ConstraintSynthesis.a51_countermodel_zeroRun_only`](../NormalityChecker/ConstraintSynthesis.lean#L1720) | Countermodel (b) for Theorem A5.1: `-sparseSquareSeries` obeys `limsup f_{0^L} = 0 ≤ 1 - β` (for every `L ≥ 1` and `β ≤ 1`), yet `transitionDensity = 0` and… |
+| [`ConstraintSynthesis.carry3_lt_three`](../NormalityChecker/ConstraintSynthesis.lean#L1766) |  |
+| [`ConstraintSynthesis.three_mul_shift_eq_carry3_add`](../NormalityChecker/ConstraintSynthesis.lean#L1774) | Exact fractional-part coupling: `3 * shift 2 y n = carry3 y n + shift 2 x n` whenever `3 * y - x = m` (`m : ℤ`). |
+| [`ConstraintSynthesis.carry3_transducer_step`](../NormalityChecker/ConstraintSynthesis.lean#L1792) | **Theorem A4.1 (exact 3-state carry transducer law on real orbits):** whenever `3 * y - x = m` (`m : ℤ`), every step obeys `2 * c_n + d_x(n) = 3 * d_y(n) +… |
+| [`ConstraintSynthesis.g23_step_eq`](../NormalityChecker/ConstraintSynthesis.lean#L1814) | Every `G_{2,3}` edge satisfies `2 * c + d_x = 3 * d_y + c'`. |
+| [`ConstraintSynthesis.g23_complement_automorphism`](../NormalityChecker/ConstraintSynthesis.lean#L1820) | Exact complement automorphism of `G_{2,3}`: `(c, d_x, d_y, c') ↦ (2 - c, 1 - d_x, 1 - d_y, 2 - c')`. |
+| [`ConstraintSynthesis.g23_word_001_or_110_forces_x_transition`](../NormalityChecker/ConstraintSynthesis.lean#L1829) | **Finite 24-path verification of Theorem A4.2(2) on `G_{2,3}`:** across ALL 3 carry states and ALL 8 length-3 `x`-bit words, whenever the emitted 3-bit… |
+| [`ConstraintSynthesis.shift_three_mul_transition_of_001_or_110`](../NormalityChecker/ConstraintSynthesis.lean#L1842) | **Pointwise real-orbit transition lift (Theorem A4.2(2)):** whenever `3 * y - x = m` (`m : ℤ`), every occurrence of `001` (`wordAt = 1`) or `110` (`wordAt =… |
+| [`ConstraintSynthesis.a52_telescoping_pointwise`](../NormalityChecker/ConstraintSynthesis.lean#L1869) | Exact 8-case coboundary identity on `Fin 8` (verified by `decide`): `(1_{011} + 1_{100}) - (Φ(suffix w) - Φ(prefix w)) = 1_{001} + 1_{110}`. |
+| [`ConstraintSynthesis.transitionFrequency_coupled_three_ge`](../NormalityChecker/ConstraintSynthesis.lean#L1879) | **Theorem A5.2 (exact finite-sample coupled transition inequality):** for any `x, y : ℝ` with `3 * y - x = m` (`m : ℤ`) and any `N > 0`, `τ_N(y; 2) -… |
+| [`ConstraintSynthesis.transitionDensity_coupled_three_ge`](../NormalityChecker/ConstraintSynthesis.lean#L1956) | **Theorem A5.2 (asymptotic transition-density lift):** if `3 * y - x = m`, `τ₀ ≤ transitionDensity y`, and `limsup (f_{010}(N; y) + f_{101}(N; y)) ≤ γ`, then… |
+| [`ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_coupled_three`](../NormalityChecker/ConstraintSynthesis.lean#L1986) [GF-77](results.md#gf-77) | **Theorem A5.2 (strict discrepancy bound `D⁺(x; 2) < 1`):** whenever `3 * y ≡ x (mod 1)`, `τ(y) ≥ τ₀`, and `f_{010}(y) + f_{101}(y) ≤ γ < τ₀`, we obtain… |
+| [`ConstraintSynthesis.a52_countermodel_y_trans_only`](../NormalityChecker/ConstraintSynthesis.lean#L2038) | Countermodel (a) for Theorem A5.2 (`GF-73` 3-torsion trap): `y = 1/3, x = 0` obeys `3 * y - x = 1 ∈ ℤ` and `transitionDensity y = 1 ≥ τ₀` (for every `τ₀ ≤… |
+| [`ConstraintSynthesis.a52_countermodel_torsion_only`](../NormalityChecker/ConstraintSynthesis.lean#L2066) | Countermodel (b) for Theorem A5.2: `y = 0, x = 0` obeys `3 * y - x = 0 ∈ ℤ` and `limsup (f_{010}(y) + f_{101}(y)) = 0 ≤ γ` (for every `γ ≥ 0`), yet… |
+| [`ConstraintSynthesis.a52_sharp_witness_one_fifth`](../NormalityChecker/ConstraintSynthesis.lean#L2115) [GF-77](results.md#gf-77) | **Sharpness witness for Theorem A5.2:** `y = 1/5 = (0011)^∞`, `x = 3/5 = (1001)^∞` satisfy `3 * y - x = 0`, `f_{010}(y) = f_{101}(y) = 0`, and `τ(y) = τ(x) =… |
+| [`ConstraintSynthesis.floor_half_ge_posPart_sub_one_div_two`](../NormalityChecker/ConstraintSynthesis.lean#L2303) | Pure combinatorial arrival-multiplicity lemma: `⌊r / 2⌋ ≥ (r - 1)₊ / 2` for every `r : ℕ`. |
+| [`ConstraintSynthesis.sum_sq_le_pos_card_mul_sum_sq`](../NormalityChecker/ConstraintSynthesis.lean#L2319) | Finite Cauchy–Schwarz second-moment inequality: for any nonnegative `Y` on a finite set `s`, `(∑_{a ∈ s} Y a)^2 ≤ #{a ∈ s : Y a > 0} · ∑_{a ∈ s} (Y a)^2`. |
+| [`ConstraintSynthesis.second_moment_pos_prob_ge`](../NormalityChecker/ConstraintSynthesis.lean#L2346) | **Paley–Zygmund / Cauchy–Schwarz Second-Moment Lower Bound:** `Pr_s(Y > 0) ≥ (E_s[Y])^2 / E_s[Y^2]` for every nonnegative `Y` on a nonempty finite set `s`. |
+| [`ConstraintSynthesis.omegaDistinct_le_self`](../NormalityChecker/ConstraintSynthesis.lean#L2364) | Every natural number `n` satisfies `ω(n) ≤ n`. |
+| [`ConstraintSynthesis.eStarFour_digitFreq_frequently_le`](../NormalityChecker/ConstraintSynthesis.lean#L2572) [GF-79](results.md#gf-79) | **Priority #6 Quantitative Deficit Theorem for `E*(4)`:** from `PubC Ctri`, `AveragedCollision cStar` (`cStar > 0`), `PrefixIdentity K`, and `ExcessToCarry… |
+| [`ConstraintSynthesis.eStarFour_not_simplyNormal_of_averagedCollision`](../NormalityChecker/ConstraintSynthesis.lean#L2814) [GF-79](results.md#gf-79) | **Priority #6 Headline Theorem (`audit-e-star-4.md` Track D Target):** combining `PubC`, the isolated external hypothesis `AveragedCollision cStar` (`cStar >… |
+| [`ConstraintSynthesis.distAdv_le_tvDist`](../NormalityChecker/ConstraintSynthesis.lean#L2903) | **Universal TV upper bound on any Boolean distinguisher:** `Adv_A(G) ≤ TV(G(U_n), U_ℓ)`. |
+| [`ConstraintSynthesis.wordBias_gives_distAdv`](../NormalityChecker/ConstraintSynthesis.lean#L2938) [GF-83](results.md#gf-83) | **Fixed-word bias yields a direct distinguisher with identical advantage.** |
+| [`ConstraintSynthesis.unifProb_parityBit_eq_half`](../NormalityChecker/ConstraintSynthesis.lean#L3035) | **Exact uniform parity balance:** for every nonzero Walsh mask `α`, `Pr_{U_ℓ}[⟨α, Y⟩ = 1] = 1/2`. |
+| [`ConstraintSynthesis.walshBias_gives_distAdv`](../NormalityChecker/ConstraintSynthesis.lean#L3089) [GF-83](results.md#gf-83) | **Exact Walsh–Fourier parity distinguisher identity (`Theorem 1(2)`):** for every nonzero mask `α`, `Adv_{parity_α}(G) = \|walshCoeff G α\| / 2`. |
+| [`ConstraintSynthesis.collisionProb_eq_walsh_sum`](../NormalityChecker/ConstraintSynthesis.lean#L3221) [GF-83](results.md#gf-83) | **Walsh–Plancherel Collision-Probability Identity (`Theorem 3`):** `Coll(h) = 2^{-m} · ∑_α (walshCoeff h α)^2`. |
+| [`ConstraintSynthesis.collisionProb_eq_inv_card_add_nonzero_walsh`](../NormalityChecker/ConstraintSynthesis.lean#L3263) | **Walsh–Plancherel Collision-Bias Decomposition:** `Coll(h) = 2^{-m} + 2^{-m} · ∑_{α ≠ 0} (walshCoeff h α)^2`. |
+| [`ConstraintSynthesis.collisionProb_ge_inv_card`](../NormalityChecker/ConstraintSynthesis.lean#L3274) | **Uniform Collision Floor:** `2^{-m} ≤ Coll(h)` for every finite compression map `h`. |
+
 ### ShellHistories
 
 [`NormalityChecker/ShellHistories.lean`](../NormalityChecker/ShellHistories.lean)
@@ -3244,6 +3316,98 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`LocalizedSupport.joint_five_thirteen_count`](../NormalityChecker/JointFiveThirteen.lean#L114) [AC-06](results.md#ac-06) | At the first precision alone the fraction simultaneously failing is at most 0.234 up to a fixed initial cost, at every integer cutoff. |
 | [`LocalizedSupport.first_precision_joint_discrepancy`](../NormalityChecker/JointFiveThirteen.lean#L128) [AC-06](results.md#ac-06) | The bound uses the two level-one tests only, including the partial final scale. |
+
+### ModularHyperbolaBijection
+
+[`NormalityChecker/ModularHyperbolaBijection.lean`](../NormalityChecker/ModularHyperbolaBijection.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ModularHyperbolaBijection.hyperbolaMap_apply`](../NormalityChecker/ModularHyperbolaBijection.lean#L102) |  |
+| [`ModularHyperbolaBijection.hyperbolaMap_involutive`](../NormalityChecker/ModularHyperbolaBijection.lean#L106) | The modular-hyperbola map `u ↦ -u⁻¹` on `(ZMod q)ˣ` is an involution. |
+| [`ModularHyperbolaBijection.hyperbolaMap_bijective`](../NormalityChecker/ModularHyperbolaBijection.lean#L110) | The modular-hyperbola map `u ↦ -u⁻¹` on `(ZMod q)ˣ` is a bijection. |
+| [`ModularHyperbolaBijection.hyperbolaMap_mul_eq_neg_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L114) | Every unit `u ∈ (ZMod q)ˣ` satisfies `u * (-u⁻¹) = -1` in `ZMod q`. |
+| [`ModularHyperbolaBijection.hyperbolaMap_iff_mul_eq_neg_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L119) | For units `u, v ∈ (ZMod q)ˣ`, `v = -u⁻¹` if and only if `u * v = -1` in `ZMod q`. |
+| [`ModularHyperbolaBijection.gcd_eq_one_of_mul_modEq_neg_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L132) | If `p * q' ≡ -1 [ZMOD q]`, then both `p` and `q'` are coprime to `q`. |
+| [`ModularHyperbolaBijection.isUnit_intCast_zmod_of_gcd_eq_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L144) | If `Int.gcd x q = 1`, then `(x : ZMod q)` is a unit in `ZMod q`. |
+| [`ModularHyperbolaBijection.mem_stripInts`](../NormalityChecker/ModularHyperbolaBijection.lean#L159) | An integer `n` belongs to `stripInts X H` iff `X ≤ n ≤ X + H`. |
+| [`ModularHyperbolaBijection.card_stripInts_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L164) | Any closed real interval `[X, X + H]` of width `H ≥ 0` contains at most `⌊H⌋₊ + 1` integers. |
+| [`ModularHyperbolaBijection.hyperbolaStripSet_snd_injOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L187) | Projection onto the second coordinate `q'` is injective on `hyperbolaStripSet q a L X H` whenever `L ≤ q`. |
+| [`ModularHyperbolaBijection.hyperbolaStripCount_le_coprime_card`](../NormalityChecker/ModularHyperbolaBijection.lean#L226) | The horizontal-strip count is bounded by the number of integers in `[X, X + H]` coprime to `q`. |
+| [`ModularHyperbolaBijection.hyperbolaStripCount_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L240) [GF-78](results.md#gf-78) | **`GF-63` Lemma F1.3(c) (horizontal strip upper bound, zero exponential sums, zero external inputs):** for every modulus `q`, every integer interval `[a, a +… |
+| [`ModularHyperbolaBijection.Ico_one_pred_eq_Icc`](../NormalityChecker/ModularHyperbolaBijection.lean#L250) | The half-open interval `[1, 1 + (q - 1))` equals the closed reduced residue range `[1, q - 1]`. |
+| [`ModularHyperbolaBijection.hyperbolaStripCount_complete_eq`](../NormalityChecker/ModularHyperbolaBijection.lean#L258) [GF-78](results.md#gf-78) | **`GF-63` Lemma F1.3(c) (exact equality on the complete reduced residue range `[1, q - 1]`):** for every `q ≥ 2`, `N(q, [1, q - 1], X, H) = #{q' ∈ [X, X + H]… |
+| [`ModularHyperbolaBijection.degOneBijection_feasible_iff`](../NormalityChecker/ModularHyperbolaBijection.lean#L365) [GF-78](results.md#gf-78) | **`GF-63` Theorem F1.4 (`r = 1` exact feasibility threshold):** the degree-1 bijection system is feasible if and only if `s > 3/4`. |
+| [`ModularHyperbolaBijection.tangentStrip_feasible_iff`](../NormalityChecker/ModularHyperbolaBijection.lean#L378) | **`GF-63` Theorem F1.4 (`r ≥ 2` exact feasibility threshold):** for `0 ≤ ρ < 1` and `s < 1`, the tangent-strip system `(2.5^tan)` is feasible if and only if… |
+| [`ModularHyperbolaBijection.threshold_table_values`](../NormalityChecker/ModularHyperbolaBijection.lean#L434) | Exact threshold table values at `ρ ∈ {0, 1/2, 3/4}`. |
+| [`ModularHyperbolaBijection.threshold_hierarchy`](../NormalityChecker/ModularHyperbolaBijection.lean#L446) | Exact threshold hierarchy `s*_lin(ρ) < s*_tan(ρ) < s*_rect(ρ)` for all `ρ < 1`. |
+| [`ModularHyperbolaBijection.threshold_strictMono`](../NormalityChecker/ModularHyperbolaBijection.lean#L459) | All three thresholds are strictly increasing in `ρ` on `(-∞, 1)`. |
+| [`ModularHyperbolaBijection.certC6_admissible`](../NormalityChecker/ModularHyperbolaBijection.lean#L471) | **Certificate C6 (`M = 4, s = 39/50, α = 13/50, β = 1/8, θ = 0`):** kernel verification of admissibility in the degree-1 bijection system. |
+| [`ModularHyperbolaBijection.certC6_margins`](../NormalityChecker/ModularHyperbolaBijection.lean#L478) | **Certificate C6 exact rational margins:** `m_lin = 1/50`, `m_A = 1/100`, `m_B^lin = 1/25`, `γ_1 = γ_5 = 23/100`, and `η_1 = 1/200`. |
+| [`ModularHyperbolaBijection.certC6_margins_pos`](../NormalityChecker/ModularHyperbolaBijection.lean#L491) | **Certificate C6 strict positivity and separation from tangent strips:** all rational margins and `η_1` are strictly positive, `39/50 > s*_lin(0) = 3/4`, and… |
+| [`ModularHyperbolaBijection.certC2_certC3_admissible`](../NormalityChecker/ModularHyperbolaBijection.lean#L505) | **Certificates C2 and C3 (`GF-63` Table F1.5):** exact admissibility in the tangent-strip system (and simultaneously in the degree-1 bijection system with `θ… |
+| [`ModularHyperbolaBijection.branch_arg_mem_Icc`](../NormalityChecker/ModularHyperbolaBijection.lean#L529) | For `a ≥ 1` and `x ≥ 0`, `1 / (a + x) ∈ [0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_nonneg`](../NormalityChecker/ModularHyperbolaBijection.lean#L538) | `transferOp M s` preserves nonnegativity on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_mono`](../NormalityChecker/ModularHyperbolaBijection.lean#L552) | `transferOp M s` is order-preserving (monotone in `h`) on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_const_mul`](../NormalityChecker/ModularHyperbolaBijection.lean#L567) | Scalar linearity of `transferOp M s`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_mono`](../NormalityChecker/ModularHyperbolaBijection.lean#L576) | Iterates of `transferOp M s` preserve order on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_nonneg`](../NormalityChecker/ModularHyperbolaBijection.lean#L587) | Iterates of `transferOp M s` preserve nonnegativity on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_const_mul`](../NormalityChecker/ModularHyperbolaBijection.lean#L598) | Scalar homogeneity of iterates of `transferOp M s`. |
+| [`ModularHyperbolaBijection.transferOp_antitoneOn_of_weighted_monotoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L616) | If `t ↦ t^{2s} h(t)` is monotone on `[0, 1]`, then `transferOp M s h` is antitone on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_weighted_monotoneOn_of_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L639) | If `s ≥ 0` and `h` is nonnegative and antitone on `[0, 1]`, then `x ↦ x^{2s} (transferOp M s h x)` is monotone on `[0, 1]`. |
+| [`ModularHyperbolaBijection.inTransferCone_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L675) | The constant function `1` belongs to the Birkhoff cone `InTransferCone s` for every `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_preserves_cone`](../NormalityChecker/ModularHyperbolaBijection.lean#L682) [GF-78](results.md#gf-78) | `transferOp M s` strictly preserves the invariant Birkhoff cone `InTransferCone s` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_preserves_cone`](../NormalityChecker/ModularHyperbolaBijection.lean#L689) | Every iterate `(transferOp M s)^[L]` preserves `InTransferCone s` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_one_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L698) | Every iterate `(transferOp M s)^[L] 1` is antitone on `[0, 1]` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_antitoneOn_of_monotoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L704) | `transferOp M s` maps every nonnegative monotone function on `[0, 1]` to an antitone function on `[0, 1]` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.not_transferOp_antitoneOn_of_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L716) | Sharpness remark: without the Birkhoff cone condition `x ↦ x^{2s} h(x)` monotone, `transferOp` does not preserve arbitrary nonnegative antitone functions on… |
+| [`ModularHyperbolaBijection.continuantMatrix_nil`](../NormalityChecker/ModularHyperbolaBijection.lean#L762) |  |
+| [`ModularHyperbolaBijection.continuantMatrix_singleton`](../NormalityChecker/ModularHyperbolaBijection.lean#L765) |  |
+| [`ModularHyperbolaBijection.continuantMatrix_append`](../NormalityChecker/ModularHyperbolaBijection.lean#L769) | Multiplicativity of continuant matrices under word concatenation: `M_{v ++ w} = M_v M_w`. |
+| [`ModularHyperbolaBijection.stepMatrix_transpose`](../NormalityChecker/ModularHyperbolaBijection.lean#L773) |  |
+| [`ModularHyperbolaBijection.continuantMatrix_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L778) | Exact reversal symmetry of continuant matrices: `M_{u.reverse} = (M_u)ᵀ`. |
+| [`ModularHyperbolaBijection.continuantQ_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L788) |  |
+| [`ModularHyperbolaBijection.continuantQPrev_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L791) |  |
+| [`ModularHyperbolaBijection.continuantP_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L794) |  |
+| [`ModularHyperbolaBijection.continuant_sum_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L798) | Reversal exchanges `(q_L, p_L)` with `(q_L, q_{L-1})`, so `(q + q')(u.reverse) = (q + p)(u)`. |
+| [`ModularHyperbolaBijection.continuant_append_singleton`](../NormalityChecker/ModularHyperbolaBijection.lean#L803) | Entry formulas for right-appending a single digit `a`. |
+| [`ModularHyperbolaBijection.continuantQ_pos`](../NormalityChecker/ModularHyperbolaBijection.lean#L814) | Every word with positive partial quotients has `q(u) ≥ 1`. |
+| [`ModularHyperbolaBijection.continuant_prev_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L826) | For every nonempty word with partial quotients `≥ 1`, `p' ≤ p` and `q' ≤ q`. |
+| [`ModularHyperbolaBijection.continuant_sum_submultiplicative`](../NormalityChecker/ModularHyperbolaBijection.lean#L839) | **Exact continuant matrix submultiplicativity (`GF-54` E2.1):** for every word `v` with partial quotients `≥ 1` and every word `w`, `(q + p)(v ++ w) ≤ (q +… |
+| [`ModularHyperbolaBijection.continuant_denom_concat`](../NormalityChecker/ModularHyperbolaBijection.lean#L862) | Denominator composition identity for right-appending a digit `a ≥ 1`. |
+| [`ModularHyperbolaBijection.mobiusAction_concat`](../NormalityChecker/ModularHyperbolaBijection.lean#L875) | Möbius composition identity `T_v(1 / (a + x)) = T_{v ++ [a]}(x)`. |
+| [`ModularHyperbolaBijection.wordDigits_pos`](../NormalityChecker/ModularHyperbolaBijection.lean#L898) |  |
+| [`ModularHyperbolaBijection.partitionSum_zero`](../NormalityChecker/ModularHyperbolaBijection.lean#L910) |  |
+| [`ModularHyperbolaBijection.wordDigits_append`](../NormalityChecker/ModularHyperbolaBijection.lean#L948) |  |
+| [`ModularHyperbolaBijection.wordDigits_rev`](../NormalityChecker/ModularHyperbolaBijection.lean#L964) |  |
+| [`ModularHyperbolaBijection.wordDigits_snoc`](../NormalityChecker/ModularHyperbolaBijection.lean#L976) |  |
+| [`ModularHyperbolaBijection.sum_Icc_one_eq_sum_fin`](../NormalityChecker/ModularHyperbolaBijection.lean#L993) |  |
+| [`ModularHyperbolaBijection.partitionSum_supermultiplicative`](../NormalityChecker/ModularHyperbolaBijection.lean#L1010) | **`GF-54` E2.1 Supermultiplicativity of the partition sum:** for all `M, L₁, L₂ : ℕ` and `s ≥ 0`, `Σ(M, L₁, s) * Σ(M, L₂, s) ≤ Σ(M, L₁ + L₂, s)`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_eq`](../NormalityChecker/ModularHyperbolaBijection.lean#L1047) | **Exact `L`-fold transfer-operator iteration identity:** for all `M, L : ℕ`, `s : ℝ`, `h : ℝ → ℝ`, and `x ≥ 0`, `(ℒ_{M, s}^L h)(x) = ∑_{u ∈ {1..M}^L} (q_L(u)… |
+| [`ModularHyperbolaBijection.transferOp_iterate_one_at_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L1101) | **`GF-54` E2.1 Transfer-operator iteration identity at `x = 1`:** for all `M, L : ℕ` and `s : ℝ`, `(ℒ_{M, s}^L 1)(1) = Σ(M, L, s)`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_ge_of_lower`](../NormalityChecker/ModularHyperbolaBijection.lean#L1123) | If `lam * h ≤ ℒ_{M, s} h` on `[0, 1]` with `lam ≥ 0`, then `lam^L * h ≤ ℒ_{M, s}^L h`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_le_of_upper`](../NormalityChecker/ModularHyperbolaBijection.lean#L1142) | If `ℒ_{M, s} h ≤ lam * h` on `[0, 1]` with `lam ≥ 0`, then `ℒ_{M, s}^L h ≤ lam^L * h`. |
+| [`ModularHyperbolaBijection.certificate_lower_general`](../NormalityChecker/ModularHyperbolaBijection.lean#L1164) | **Lower Certificate Lemma (general upper envelope `h ≤ Hmax` on `[0, 1]`):** if `0 < Hmax`, `h ≤ Hmax` on `[0, 1]`, `lam ≥ 0`, and `lam * h ≤ ℒ_{M, s} h` on… |
+| [`ModularHyperbolaBijection.certificate_upper_general`](../NormalityChecker/ModularHyperbolaBijection.lean#L1188) | **Upper Certificate Lemma (general lower envelope `0 < Hmin ≤ h` on `[0, 1]`):** if `0 < Hmin`, `Hmin ≤ h` on `[0, 1]`, `lam ≥ 0`, and `ℒ_{M, s} h ≤ lam * h`… |
+| [`ModularHyperbolaBijection.certificate_lower`](../NormalityChecker/ModularHyperbolaBijection.lean#L1213) [GF-78](results.md#gf-78) | **`GF-54` Certificate Lemma (lower half):** for any `h` with `0 < h 1 ≤ h x ≤ h 0` on `[0, 1]` and `lam ≥ 0`, `lam * h ≤ ℒ_{M, s} h` on `[0, 1]` implies… |
+| [`ModularHyperbolaBijection.certificate_upper`](../NormalityChecker/ModularHyperbolaBijection.lean#L1225) | **`GF-54` Certificate Lemma (upper half):** for any `h` with `0 < h 1 ≤ h x` on `[0, 1]` and `lam ≥ 0`, `ℒ_{M, s} h ≤ lam * h` on `[0, 1]` implies `Σ(M, L, s)… |
+| [`ModularHyperbolaBijection.certificate_of_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L1235) | Corollary of the `GF-54` Certificate Lemma for positive antitone functions on `[0, 1]`. |
+| [`ModularHyperbolaBijection.exists_grid_interval`](../NormalityChecker/ModularHyperbolaBijection.lean#L1253) | Any grid `0 = x 0, ..., x K = 1` (`K ≥ 1`) covers `[0, 1]` by its consecutive intervals. |
+| [`ModularHyperbolaBijection.grid_mem_Icc`](../NormalityChecker/ModularHyperbolaBijection.lean#L1275) |  |
+| [`ModularHyperbolaBijection.firstOrderGrid_lower_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1295) | **`GF-54` E2.1 First-order monotonicity grid soundness (lower certificate):** if `s ≥ 0`, `lam ≥ 0`, `h` is nonnegative and antitone on `[0, 1]`, and on every… |
+| [`ModularHyperbolaBijection.firstOrderGrid_upper_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1335) | **`GF-54` E2.1 First-order monotonicity grid soundness (upper certificate):** if `s ≥ 0`, `lam ≥ 0`, `h` is nonnegative and antitone on `[0, 1]`, and on every… |
+| [`ModularHyperbolaBijection.firstOrderUniformGrid_lower_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1371) | Uniform-grid specialization (`x_i = i / K`) of the first-order lower certificate soundness. |
+| [`ModularHyperbolaBijection.firstOrderUniformGrid_upper_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1387) | Uniform-grid specialization (`x_i = i / K`) of the first-order upper certificate soundness. |
+| [`ModularHyperbolaBijection.chord_remainder_eq`](../NormalityChecker/ModularHyperbolaBijection.lean#L1412) | **Exact linear-interpolation (chord) remainder formula:** if `f` is continuous on `[a, b]` and twice differentiable on `(a, b)`, then for every `x ∈ (a, b)`… |
+| [`ModularHyperbolaBijection.abs_sub_chord_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L1498) | **Second-order chord error bound:** if `\|f''\| ≤ C₂` on `(a, b)` with `C₂ ≥ 0`, then on `[a, b]` `f` differs from its chord by at most `C₂ * (b - a)² / 8`. |
+| [`ModularHyperbolaBijection.chord_nonneg_of_endpoints`](../NormalityChecker/ModularHyperbolaBijection.lean#L1538) | **Cell nonnegativity from endpoint curvature margin:** if `\|f''\| ≤ C₂` on `(a, b)` and `f(a), f(b) ≥ C₂ * (b - a)² / 8`, then `f ≥ 0` on `[a, b]`. |
+| [`ModularHyperbolaBijection.secondOrderUniformGrid_nonneg`](../NormalityChecker/ModularHyperbolaBijection.lean#L1574) | **`GF-63` Lemma F1.1 (abstract second-order uniform-grid soundness):** if `\|f''\| ≤ C₂` on `(0, 1)` (`C₂ ≥ 0`) and `f(i / K) ≥ C₂ / (8 K²)` for all `0 ≤ i ≤ K`… |
+| [`ModularHyperbolaBijection.hasDerivAt_rpow_comp_inv`](../NormalityChecker/ModularHyperbolaBijection.lean#L1622) | Helper derivative rule for `t ↦ (a + t)^{-r} F(1 / (a + t))`. |
+| [`ModularHyperbolaBijection.transferBranch_hasDerivAt`](../NormalityChecker/ModularHyperbolaBijection.lean#L1673) | Exact first-derivative theorem for `transferBranch a s h`. |
+| [`ModularHyperbolaBijection.transferBranch_hasSecondDerivAt`](../NormalityChecker/ModularHyperbolaBijection.lean#L1690) | **`GF-63` Lemma F1.1 branch second-derivative identity:** for `g_a(x) = y^{2s} h(y)` with `y = 1 / (a + x)`, `g_a''(x) = 2s(2s + 1) y^{2s+2} h(y) + (4s + 2)… |
+| [`ModularHyperbolaBijection.abs_transferBranchSecondDeriv_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L1715) | Exact curvature bound `\|g_a''(x)\| ≤ a^{-3} (6 H₀ + 6 H₁ + H₂)` for `1/2 ≤ s ≤ 1`, `a ≥ 1`, `x ≥ 0` (`GF-63` Lemma F1.1). |
+| [`ModularHyperbolaBijection.transferOp_secondOrderGrid_lower_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1790) [GF-78](results.md#gf-78) | **`GF-63` Lemma F1.1 (complete second-order transfer-operator grid soundness, lower half):** for `1/2 ≤ s ≤ 1`, `lam ≥ 0`, `K ≥ 1`, and a `C²` test function… |
+| [`ModularHyperbolaBijection.transferOp_secondOrderGrid_upper_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1880) | **`GF-63` Lemma F1.1 (complete second-order transfer-operator grid soundness, upper half):** under the same hypotheses, if `lam * h(i / K) - (ℒ_{M, s} h)(i /… |
 
 ### OrbitSum
 
@@ -4084,7 +4248,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`PellOstrowski.smallPellFrequency_two_transition_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L1169) | Explicit finite-sample two-sided comparison between binary transitions and `k_Pell(2^n) ≤ 2`. |
 | [`PellOstrowski.asymptoticDiscrepancy_lt_one_iff`](../NormalityChecker/PellOstrowskiOrbit.lean#L1207) | Equivalence between `asymptoticDiscrepancy x < 1` and uniform eventual strict gap `∃ c < 1, ∀ᶠ N, radixDiscrepancy 2 x N ≤ c`. |
 | [`PellOstrowski.sqrtTwo_discrepancy_iff_k_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1237) [GF-68](results.md#gf-68) | **Audit 3 sharper density equivalence at `K = 1`:** `D⁺(√2; 2) < 1 ↔ k_Pell(2^n) = 1` on a set of positive lower density. |
-| [`PellOstrowski.sqrtTwo_discrepancy_iff_ground_density`](../NormalityChecker/PellOstrowskiOrbit.lean#L1259) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of Audit 3's `k_Pell(2^n) = 1` density criterion. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_ground_density`](../NormalityChecker/PellOstrowskiOrbit.lean#L1259) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) [GF-82](results.md#gf-82) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of Audit 3's `k_Pell(2^n) = 1` density criterion. |
 | [`PellOstrowski.sqrtTwo_discrepancy_iff_k_le_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1266) [GF-68](results.md#gf-68) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of the `k_Pell(2^n) ≤ 2` density criterion. |
 | [`PellOstrowski.sqrtTwo_discrepancy_iff_small_pell_index`](../NormalityChecker/PellOstrowskiOrbit.lean#L1286) | Equivalence across arbitrary bounded Pell–Ostrowski index cutoffs `K ≥ 1`. |
 | [`PellOstrowski.pell_doubling_descent_ge_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1362) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 exact doubling descent law for `k_Pell(M) ≥ 3`:** `k_Pell(2M) = k_Pell(M) - 2` or `k_Pell(2M) = k_Pell(M)`. |

@@ -965,7 +965,7 @@ title = "Lowered computable badly approximable polynomial-normal caps M = 14 (el
 topic = "certificates"
 status = "paper"
 principal = true
-statement = "(1) Via a transfer-operator eigenfunction certificate for long block measures (L = 344 and L = 226), the bounded continued-fraction cap in GF-46's Turing-computable badly approximable polynomial-absolutely-normal construction is lowered from M = 42 to M = 14 with ZERO external inputs (q ‖q x‖ > 1/16, s = 18/19) and from M = 14 to M = 8 with the Weil–Estermann Kloosterman bound (q ‖q x‖ > 1/10, s = 46/51). Exact optimality barriers prove GF-46's two-block large-sieve framework cannot reach M ≤ 7 (Weil), M ≤ 12 (elementary), or M ≤ 4 (any rectangle exponent), showing that reaching Kaufman (1980) / Queffélec–Ramaré (2003)'s classical existence cap M = 2 requires a new Fourier-decay mechanism. (2) Reciprocal band-multiplier calculus and cyclotomic congruence theorem: Kronecker classification identifies periodic band operations with G = Π_{d ≥ 2} Φ_d^{ε_d} (ε_d ∈ {−1, 0, 1}); for every g ≥ 3, G ≡ 1 (mod g) forces G = 1, blocking orbit-preserving periodic band operations for b ≥ 4 and blocking cut-and-fold / band realization of δ_{r/D} for D ≥ 3 (D ∣ b − 1), whereas at g = 2 an exact contracting example G = Φ_6/Φ_3 preserves δ_{1/2} in base 3 (0.3000 → 0.1975 → 0.1590 → 0.1401, leaving δ_{1/2} in base 3 open); positive reciprocal additions include exact adjacent-cylinder frequency sums, power-radix M_b = M_{b^k} transfer of GF-45, and Liouville witnesses. (3) Representation-vs-intrinsic lemma (persistent all-prime support carries no intrinsic distributional content) and Toeplitz-vs-L^2 Fourier mass sandwich showing Toeplitz determinants add no new inverse-spectrum power."
+statement = "(1) Via a transfer-operator eigenfunction certificate for long block measures (L = 344 and L = 226), the bounded continued-fraction cap in GF-46's Turing-computable badly approximable polynomial-absolutely-normal construction is lowered from M = 42 to M = 14 with ZERO external inputs (q ‖q x‖ > 1/16, s = 18/19) and from M = 14 to M = 8 with the Weil–Estermann Kloosterman bound (q ‖q x‖ > 1/10, s = 46/51). Exact optimality barriers prove GF-46's two-block large-sieve framework cannot reach M ≤ 7 (Weil), M ≤ 12 (elementary), or M ≤ 4 (any rectangle exponent), showing that reaching Queffélec–Ramaré (2003)'s classical existence cap M = 2 (following Kaufman 1980 for dim_H(F_M) > 2/3, i.e., M ≥ 3) requires a new Fourier-decay mechanism. (2) Reciprocal band-multiplier calculus and cyclotomic congruence theorem: Kronecker classification identifies periodic band operations with G = Π_{d ≥ 2} Φ_d^{ε_d} (ε_d ∈ {−1, 0, 1}); for every g ≥ 3, G ≡ 1 (mod g) forces G = 1, blocking orbit-preserving periodic band operations for b ≥ 4 and blocking cut-and-fold / band realization of δ_{r/D} for D ≥ 3 (D ∣ b − 1), whereas at g = 2 an exact contracting example G = Φ_6/Φ_3 preserves δ_{1/2} in base 3 (0.3000 → 0.1975 → 0.1590 → 0.1401, leaving δ_{1/2} in base 3 open); positive reciprocal additions include exact adjacent-cylinder frequency sums, power-radix M_b = M_{b^k} transfer of GF-45, and Liouville witnesses. (3) Representation-vs-intrinsic lemma (persistent all-prime support carries no intrinsic distributional content) and Toeplitz-vs-L^2 Fourier mass sandwich showing Toeplitz determinants add no new inverse-spectrum power."
 scope = "Written proofs checked by all 39 exact integer/Fraction certificate counters (zero floats in any exact certificate) in scripts/phase26_constructive_spectra.py and post-repair accepted in notes/phase26/reviews/track-e-review.md (0 Critical, 0 Major, 0 Minor; not human peer review). Existence of badly approximable normal numbers is classical (Kaufman 1980; Queffélec–Ramaré 2003; Montgomery's original existence question was already resolved); GF-54's contribution concerns Turing-computable polynomial-absolutely-normal constructions with explicit continued-fraction caps (in-principle computability only, not currently computationally practical; historical priority remains provisional, and no formal MathSciNet/zbMATH database search has been performed by a human specialist). M = 13 in the elementary regime, M = 2 computably, δ_{1/2} in base 3, and general inverse measure realization R_b remain open. Authorizes zero benchmark status changes."
 proof = ["notes/phase26/constructive-normality-and-reciprocal-spectra.md"]
 inputs = ["Zero external inputs for M = 14, E1 (except Shallit 1979 and Kmošek 1979 for M_b ∩ Bad ≠ ∅), E3, E4, and E5 (Verblunsky–Kolmogorov–Krein for upper Szegő comparison); Weil (1948) and Estermann (1961) Kloosterman bound for M = 8; GF-45 and GF-46 (repository)."]
@@ -1152,7 +1152,7 @@ topic = "certificates"
 status = "paper"
 principal = true
 statement = "(1) Closing elementary M = 13: exact rational transfer-operator certificate Σ(13, 10848, 340009/360000) > 1 establishes computable polynomial-absolutely-normal x ∈ F_{13} (q ‖q x‖ > 1/15) with zero external inputs, closing Paper XVI's open M = 13 gap and proving M = 13 is the exact optimum of GF-54's rectangle architecture (against M ≤ 12). (2) Slanted-strip modular hyperbola lemma & breaking GF-54's M ≤ 7 barrier: bounding modular-hyperbola points in tangent slanted strips lowers the polynomial Frostman threshold from (5 − ρ)/(2(3 − ρ)) to (4 − ρ)/(5 − 2ρ) (13/14 elementary, 7/8 Weil–Estermann), yielding Turing-computable x ∈ F_M whose every nonconstant polynomial P(x) and rational function R(x) (via Sturm-certified pole-free cylinder localization matching GF-61 Theorem C5.B) is absolutely normal at M = 11 with ZERO external inputs (q ‖q x‖ > 1/13, optimal against H^{13/14}(F_{10}) = 0) and M = 7 with Weil–Estermann (q ‖q x‖ > 1/9, breaking GF-54's M ≤ 7 rectangle barrier, optimal against H^{7/8}(F_6) = 0); k-block / higher-moment large sieves are proved to share the exact same two-block threshold. (3) Zero-Kloosterman bijection linear cap M = 4 (discovered during adversarial review): for degree 1 (plain absolute normality of x), p ↦ −p̄ (mod q) gives horizontal-strip count ≤ ⌊W_0⌋ + 1 with ρ = 0 and zero external inputs, lowering the threshold to s > 3/4 and certifying Σ(4, 90, 39/50) > 1 (55 digits) for a Turing-computable absolutely normal x ∈ F_4 (q ‖q x‖ > 1/6) with ZERO external inputs — optimal against H^{3/4}(F_3) = 0 (computable M = 2 remains open). (4) Base-3 δ_{1/2} refutation: iterated Φ_6/Φ_3 multiplies reciprocals by ±1, preserving first-scale defects at density ≥ 16/(75 l_1) at distance ≈ 1/3 from 1/2 (under 3^{l_1} > 3^{a+2} Y; covering 30 of 798 GF-54 factors while 18 factors such as Φ_{15}/Φ_{30} escape; Conjecture E1.C stays open). (5) E_2² β-sieve diagnosis & Θ_3(1/2)³ inertness: proves no bilinear remainder input is missing (plain Σ |r_d| is controlled unconditionally at X^{1/2}), reducing 1/(3π) → ≈ 0.1148 strictly to (H1) primary-text κ = 3/4 β-sieve statement and (H2′) rigorous A_{3/4} < 2.383 enclosure (remaining strictly Conditional), and proves class-number rewritings of r_3(n) carry no new digit information. (6) Partition-constant P_2 & C_1(3)³: corrects GF-55 §10 Q3 (Leinonen–Leinonen–Matala-aho applies to d^s/N, not transposed A/((b − 1) b^n), so no sharpening of P_2's linear run bound follows) and pushes finite rational exclusion of C_1(3)³ = u/v from 6.636 × 10^{24} to 9.715 × 10^{36} (M = 48,229, gap 67; irrationality stays open)."
-scope = "Written proofs checked by 54,966 zero-float assertions (52,379 [exact] + 2,587 [encl] across 70 AST-audited exact-zone functions, with 5 strictly isolated _float_* helpers) in scripts/phase27_constructive_modular.py, post-repair accepted in notes/phase27/reviews/track-f-review.md, and deep-audited in notes/phase28/reviews/audit-2-gf63-f1.md (VALIDATED WITH REFINEMENTS: 0 Critical, 0 Major; all 9 transfer-operator certificates independently re-certified in pure integer Q-th root arithmetic; not human peer review). Exact Phase 27 constructive frontier: cap M = 4 (elementary) covers ordinary absolute normality and rational-affine consequences only (not arbitrary nonlinear transformations); caps M = 11 (elementary) and M = 7 (Weil–Estermann) cover polynomials and rational functions only (full algebraic-function closure over ℚ(x) is at caps 14 / 8 in GF-61; unified algebraic caps 11 / 7 are investigated separately in Phase 28 Track B1). Existence down to M = 2 is classical (Kaufman 1980, Queffélec–Ramaré 2003, Hochman–Shmerkin 2015); priority of computable caps M = 13, 11, 7, 4 is provisional (no formal MathSciNet/zbMATH database search performed). Within GF-63 itself, BC-29 remained Conditional on (H1)/(H2′) (subsequently resolved unconditionally in Phase 28 Stage 0.2 / Track F); GF-63 authorizes zero benchmark status changes on BC-01…BC-50."
+scope = "Written proofs checked by 54,966 zero-float assertions (52,379 [exact] + 2,587 [encl] across 70 AST-audited exact-zone functions, with 5 strictly isolated _float_* helpers) in scripts/phase27_constructive_modular.py, post-repair accepted in notes/phase27/reviews/track-f-review.md, and deep-audited in notes/phase28/reviews/audit-2-gf63-f1.md (VALIDATED WITH REFINEMENTS: 0 Critical, 0 Major; all 9 transfer-operator certificates independently re-certified in pure integer Q-th root arithmetic; not human peer review). Exact Phase 27 constructive frontier: cap M = 4 (elementary) covers ordinary absolute normality and rational-affine consequences only (not arbitrary nonlinear transformations); caps M = 11 (elementary) and M = 7 (Weil–Estermann) cover polynomials and rational functions only (full algebraic-function closure over ℚ(x) is at caps 14 / 8 in GF-61; unified algebraic caps 11 / 7 are investigated separately in Phase 28 Track B1). Existence of badly approximable normal numbers is classical (Kaufman 1980 for dim_H(F_M) > 2/3, i.e. M ≥ 3; Queffélec–Ramaré 2003 lowering the threshold to dim_H > 1/2 and reaching M = 2; Hochman–Shmerkin 2015); priority of computable caps M = 13, 11, 7, 4 is provisional (no formal MathSciNet/zbMATH database search performed). Within GF-63 itself, BC-29 remained Conditional on (H1)/(H2′) (subsequently resolved unconditionally in Phase 28 Stage 0.2 / Track F); GF-63 authorizes zero benchmark status changes on BC-01…BC-50."
 proof = ["notes/phase27/constructive-modular-boundaries.md"]
 inputs = ["Zero external inputs for M = 13, M = 11, M = 4, barriers M ≤ 12 / 10 / 6 / 3, F2.1, F3.2, and F4.2; Weil (1948) and Estermann (1961) for M = 7; Leinonen–Leinonen–Matala-aho (2016, arXiv:1412.4115v1) inspected directly for F4.1 correction; GF-46, GF-54, GF-55, GF-61 (repository)."]
 computation = ["scripts/phase27_constructive_modular.py"]
@@ -1286,8 +1286,8 @@ title = "Computable algebraic-function absolute normality at caps M = 11 (elemen
 topic = "certificates"
 status = "paper"
 principal = true
-statement = "(1) Unified algebraic-function absolute normality at caps M = 11 and M = 7 (B1): combining GF-61 Theorem C5.B's pole-free cylinder localization and effective resultant critical-point estimates with implicit third-derivative bounds |g'''| and GF-63's tangent-strip modular hyperbola lemma yields a Turing-computable transcendental x ∈ F_{11} (q ‖q x‖ > 1/13, L = 220, s = 93/100) with ZERO external analytic inputs — and x ∈ F_7 (q ‖q x‖ > 1/9, L = 84, s = 22/25) using ONLY the Weil–Estermann Kloosterman bound — such that EVERY real number y algebraic over ℚ(x) and transcendental over ℚ is absolutely normal. (2) Arbitrary countable transcendence degree (B2): in both regimes M = 11 (elementary) and M = 7 (Weil–Estermann), there exists a single uniformly computable, algebraically independent sequence in F_M^ℕ such that for every nonempty finite or countably infinite subfamily S, every transcendental element of the real algebraic closure of ℚ(S) is absolutely normal (realizing computable real closed fields of every positive finite or countably infinite transcendence degree). (3) Three-state Lagrange-sharpening subshifts (B3): forbidding the single word (1, M, 1) defines a finite-type subshift F_{M, ¬(1,M,1)} ⊂ F_M strictly beating F_M's sharp limiting infimum uniformly for all q ≥ 1 — certifying computable plain absolute normality on F_{4, ¬(1,4,1)} with q ‖q x‖ > 22/117 > 1/(4 + 2/√5) (zero external inputs), and computable algebraic-function absolute normality on F_{7, ¬(1,7,1)} with q ‖q x‖ > 34/285 (Weil–Estermann) and F_{11, ¬(1,11,1)} with q ‖q x‖ > 50/621 (zero external inputs). (4) Finite prototype & literature audit (B4–B5): executes a 16-digit / 256-leaf finite prototype illustrating in-principle computability vs practical cost, and audits Paper XVI's historical priority (explicitly flagging Figueira–Nies 2015 and Scheerer for specialist check)."
-scope = "Written proofs checked by exact zero-float integer/rational transfer-operator, branch-derivative, and subshift certificates (37/37 deterministic output lines, AST zero-float verified) in scripts/phase28_algebraic_normality.py and post-repair accepted in notes/phase28/reviews/track-b-review.md (0 Critical, 0 Major, 0 Minor remaining; not human peer review). Supersedes GF-61's algebraic-function caps 14 / 8 with 11 / 7 and unifies GF-61 + GF-63; existence of badly approximable normal numbers down to M = 2 is classical (Kaufman 1980, Queffélec–Ramaré 2003, Hochman–Shmerkin 2015), computable M = 2 and M = 3 remain open, construction is in-principle Turing computable (not practically fast), and formal human MathSciNet/zbMATH priority verification remains a mandatory pre-release gate for Paper XVI. Authorizes zero benchmark status changes on BC-01…BC-50."
+statement = "(1) Unified algebraic-function absolute normality at caps M = 11 and M = 7 (B1): combining GF-61 Theorem C5.B's pole-free cylinder localization and effective resultant critical-point estimates with implicit third-derivative bounds |g'''| and GF-63's tangent-strip modular hyperbola lemma yields a Turing-computable transcendental x ∈ F_{11} (q ‖q x‖ > 1/13, L = 220, s = 93/100) with ZERO external analytic inputs — and x ∈ F_7 (q ‖q x‖ > 1/9, L = 84, s = 22/25) using ONLY the Weil–Estermann Kloosterman bound — such that EVERY real number y algebraic over ℚ(x) and transcendental over ℚ is absolutely normal. (2) Arbitrary countable transcendence degree (B2): in both regimes M = 11 (elementary) and M = 7 (Weil–Estermann), there exists a single uniformly computable, algebraically independent sequence in F_M^ℕ such that for every nonempty finite or countably infinite subfamily S, every transcendental element of the real algebraic closure of ℚ(S) is absolutely normal (the mathematical field property holds for every nonempty subfamily S, while effective field presentations follow for the full computable sequence and appropriately effective/computable selections of generators — realizing computable real closed fields of every positive finite or countably infinite transcendence degree). (3) Three-state Lagrange-sharpening subshifts (B3): forbidding the single word (1, M, 1) defines a finite-type subshift F_{M, ¬(1,M,1)} ⊂ F_M strictly beating F_M's sharp limiting infimum uniformly for all q ≥ 1 — certifying computable plain absolute normality on F_{4, ¬(1,4,1)} with q ‖q x‖ > 22/117 > 1/(4 + 2/√5) (zero external inputs), and computable algebraic-function absolute normality on F_{7, ¬(1,7,1)} with q ‖q x‖ > 34/285 (Weil–Estermann) and F_{11, ¬(1,11,1)} with q ‖q x‖ > 50/621 (zero external inputs). (4) Finite prototype & literature audit (B4–B5): executes a 16-digit / 256-leaf finite prototype illustrating in-principle computability vs practical cost, and audits Paper XVI's historical priority (explicitly flagging Figueira–Nies 2015 and Scheerer for specialist check)."
+scope = "Written proofs checked by exact zero-float integer/rational transfer-operator, branch-derivative, and subshift certificates (37/37 deterministic output lines, AST zero-float verified) in scripts/phase28_algebraic_normality.py and post-repair accepted in notes/phase28/reviews/track-b-review.md (0 Critical, 0 Major, 0 Minor remaining; not human peer review). Supersedes GF-61's algebraic-function caps 14 / 8 with 11 / 7 and unifies GF-61 + GF-63. Effective field-presentation scope: every nonempty subfamily S of the uniformly computable algebraically independent sequence has the mathematical property that every transcendental in the real algebraic closure of ℚ(S) is absolutely normal, while effective presentations are established for the full computable sequence and appropriately effective selections of generators (not arbitrary non-computable subsets S ⊆ ℕ). Historical reconciliation: classical non-constructive existence of badly approximable normal numbers was proved by Kaufman (1980) for dim_H(F_M) > 2/3 (reaching M ≥ 3, not M = 2) and lowered to dim_H > 1/2 (reaching M = 2) by Queffélec–Ramaré (2003) (with Hochman–Shmerkin 2015 for Hausdorff measure); computable M = 2 and M = 3 remain open, construction is in-principle Turing computable (not practically fast), and formal human MathSciNet/zbMATH priority verification remains a mandatory pre-release gate for Paper XVI. Authorizes zero benchmark status changes on BC-01…BC-50."
 proof = ["notes/phase28/effective-algebraic-normality.md"]
 inputs = ["Zero external analytic inputs for M = 11 (algebraic functions & countable transcendence), F_{4, ¬(1,4,1)}, and F_{11, ¬(1,11,1)}; Weil (1948) and Estermann (1961) Kloosterman bound for M = 7 and F_{7, ¬(1,7,1)}; GF-46, GF-54, GF-61, GF-63 (repository)."]
 computation = ["scripts/phase28_algebraic_normality.py"]
@@ -1371,3 +1371,104 @@ proof = ["notes/phase28/applications-and-demonstrations.md"]
 inputs = ["Niederreiter (1992) Koksma–Hlawka inequality; Copeland–Erdős (1946); Bailey–Borwein–Plouffe (1997); ST-05, ST-11, ST-18, ST-28, LS-09, SY-02, SY-03, OP-18, GF-32, GF-45, GF-49, GF-57, GF-58, GF-60, GF-61, GF-64, GF-65 (repository)."]
 computation = ["scripts/phase28_applications_demo.py"]
 related = ["ST-05", "ST-11", "ST-28", "LS-09", "GF-45", "GF-49", "GF-57", "GF-58", "GF-60", "GF-61", "GF-65"]
+
+[[result]]
+id = "GF-76"
+title = "Finite certificates for stationary word frequencies"
+topic = "certificates"
+status = "lean"
+principal = false
+statement = "A pointwise linear inequality on fixed-length words, with nonnegative multipliers and a telescoping potential, gives a lower bound on every stationary word distribution satisfying its rows. A strict contradiction excludes every such distribution. For a compact family and closed constraints, emptiness of their intersection has a finite witness."
+scope = "The rational certificate verifies after passage to the reals. Arithmetic applicability requires independently proved inequalities for the same digit orbit."
+lean = ["NormalityChecker.ConstraintSynthesis.farkas_lower_bound_rat","NormalityChecker.ConstraintSynthesis.farkas_infeasible_rat","NormalityChecker.ConstraintSynthesis.compact_finite_intersection_empty_iff","NormalityChecker.ConstraintSynthesis.orbit_telescoping_wordFreq_bound"]
+proof = ["notes/phase29/distributional-constraint-synthesis.md"]
+computation = ["scripts/phase29_constraint_synthesis.py"]
+related = ["AC-11","GF-44"]
+
+[[result]]
+id = "GF-77"
+title = "Three combined constraints on binary words and transitions"
+topic = "discrepancy"
+status = "lean"
+principal = true
+statement = "If the lower frequency of digit 1 is at least α and the upper frequency of visits to the interval from 3/16 inclusive to 13/16 exclusive is at most 2ρ, then the lower frequency of 1111 is at least α − 3ρ. A bound on digit-one frequency together with zero-run exclusion also forces positive transition density. A third bound transfers transitions between the orbits of y and 3y modulo one via the frequencies of 010 and 101."
+scope = "The four-one bound gives strict positivity when α > 3ρ. The two discrepancy conclusions require the strict gaps in Theorems A5.1 and A5.2. Separate countermodels and equality examples are supplied in the proof."
+lean = ["NormalityChecker.ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne","NormalityChecker.ConstraintSynthesis.wordFreq_1111_ge_of_naf_and_digitOne","NormalityChecker.ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_digit_and_zeroRun","NormalityChecker.ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_coupled_three","NormalityChecker.ConstraintSynthesis.a52_sharp_witness_one_fifth"]
+proof = ["notes/phase29/distributional-constraint-synthesis.md"]
+computation = ["scripts/phase29_constraint_synthesis.py"]
+related = ["GF-76","GF-44","CC-04"]
+
+[[result]]
+id = "GF-78"
+title = "Modular hyperbola strip counts and transfer-operator certificates"
+topic = "certificates"
+status = "lean"
+principal = false
+statement = "The involution taking a unit modulo q to its negative inverse bounds a horizontal strip count by floor(H) + 1 for an interval of length at most q and a strip of height H ≥ 0. The complete reduced-residue range gives an exact coprime count. The continued-fraction transfer operator preserves the specified cone and admits first- and second-order grid certificates."
+scope = "The module checks the elementary strip estimates, feasibility inequalities and certificate soundness used in the constructive normality proofs. The algebraic-function normality theorem itself is a paper result."
+lean = ["NormalityChecker.ModularHyperbolaBijection.hyperbolaStripCount_le","NormalityChecker.ModularHyperbolaBijection.hyperbolaStripCount_complete_eq","NormalityChecker.ModularHyperbolaBijection.degOneBijection_feasible_iff","NormalityChecker.ModularHyperbolaBijection.transferOp_preserves_cone","NormalityChecker.ModularHyperbolaBijection.certificate_lower","NormalityChecker.ModularHyperbolaBijection.transferOp_secondOrderGrid_lower_sound"]
+proof = ["notes/phase29/paper16-end-to-end-audit.md","notes/phase27/README.md"]
+related = ["GF-54","GF-63","GF-70"]
+
+[[result]]
+id = "GF-79"
+title = "Carry transfer from averaged collisions for the distinct-prime-factor Lambert series"
+topic = "classical"
+status = "lean"
+principal = false
+statement = "Given positive averaged collision intensity c, the second-moment estimate, prefix identity and excess-to-carry inequality, infinitely many dyadic prefixes have digit-one frequency bounded away from one half. Hence E*(4) under these hypotheses is not simply normal in base two."
+scope = "The implication is kernel-verified. The paper instantiation of the averaged collision assumption invokes Tao and Teräväinen, Theorem 3.1(ii), arXiv:2512.01739v2, an unrefereed preprint. The published-input all-prefix bound has a vanishing deficit."
+lean = ["NormalityChecker.ConstraintSynthesis.eStarFour_not_simplyNormal_of_averagedCollision","NormalityChecker.ConstraintSynthesis.eStarFour_digitFreq_frequently_le"]
+proof = ["notes/phase29/reviews/audit-e-star-4.md"]
+related = ["GF-65","GF-69"]
+
+[[result]]
+id = "GF-80"
+title = "Missing-digit countermodels with prescribed irrationality exponents"
+topic = "counterexamples"
+status = "paper"
+principal = false
+statement = "For every base b ≥ 3, every excluded base-b digit, and every irrationality exponent from 2 through infinity, a folding construction gives a real with that exponent which avoids the digit. At exponent 2 the construction gives a badly approximable witness."
+scope = "The result describes missing-digit sets. Perturbed BBP-prefix examples in B2.3 preserve specified local denominator and determinant data. A digit-recurrence conclusion for π requires additional information."
+proof = ["notes/phase29/classical-targeted-frontiers.md"]
+computation = ["scripts/phase29_classical_frontiers.py"]
+related = ["GF-50","CC-08"]
+
+[[result]]
+id = "GF-81"
+title = "A global run-coverage test for binary discrepancy"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "For an irrational binary expansion, strict upper discrepancy below one is equivalent to a uniform deficit in the proportion of positions covered by long runs using a sufficiently small linear budget of starting positions. A simultaneous lower bound on products of dyadic distances in B3.2 suffices for an upper discrepancy of 0.9999 for ln 2."
+scope = "The product inequality for ln 2 is open. The infinite reset construction and its finite two-block diagnostic have separate scopes."
+proof = ["notes/phase29/classical-targeted-frontiers.md"]
+computation = ["scripts/phase29_classical_frontiers.py"]
+related = ["CC-04","GF-55","GF-72"]
+
+[[result]]
+id = "GF-82"
+title = "Mean Pell jump height and binary discrepancy of the square root of two"
+topic = "classical"
+status = "lean+paper"
+principal = false
+statement = "Along the doubling orbit for √2, strict upper discrepancy below one is equivalent to a finite limsup of the mean post-return jump heights. Equivalently, for some fixed height cutoff the large-jump excursions occupy an upper time fraction strictly below one."
+scope = "GF-68 verifies the reduction to positive ground-state density. The excursion length bounds and mean-height equivalence are proved on paper. Bounded mean height on the actual infinite orbit is open."
+lean = ["NormalityChecker.PellOstrowski.sqrtTwo_discrepancy_iff_ground_density"]
+proof = ["notes/phase29/classical-targeted-frontiers.md"]
+computation = ["scripts/phase29_classical_frontiers.py"]
+inputs = ["GF-68 (Pell ground-state equivalence) and CC-04 (transition criterion)."]
+related = ["GF-68","GF-73"]
+
+[[result]]
+id = "GF-83"
+title = "Finite Walsh bias, test advantage and collision probability"
+topic = "certificates"
+status = "lean"
+principal = false
+statement = "For a deterministic map from uniform finite binary seeds to fixed-length binary words, singleton word tests and parity tests witness their corresponding probability gaps. The collision probability equals the sum of squared Walsh coefficients with the stated normalization."
+scope = "The formal statements concern finite distributions. The worked examples enumerate small synthetic generators and hashes."
+lean = ["NormalityChecker.ConstraintSynthesis.wordBias_gives_distAdv","NormalityChecker.ConstraintSynthesis.walshBias_gives_distAdv","NormalityChecker.ConstraintSynthesis.collisionProb_eq_walsh_sum"]
+proof = ["notes/phase29/cryptographic-distinguisher-scope.md"]
+computation = ["scripts/phase29_toy_crypto_distinguishers.py"]
+related = ["GF-75"]

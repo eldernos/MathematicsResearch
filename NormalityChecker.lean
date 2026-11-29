@@ -162,3 +162,5 @@ public import NormalityChecker.ExpansionArchitecture
 public import NormalityChecker.Base256Lambert
 public import NormalityChecker.ReciprocalPeriodicity
 public import NormalityChecker.PellOstrowskiOrbit
+public import NormalityChecker.ConstraintSynthesis
+public import NormalityChecker.ModularHyperbolaBijection

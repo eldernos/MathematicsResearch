@@ -19,6 +19,8 @@ This directory holds reader guides, the result indexes and the verification docu
 
 ## Context
 
+- [Research purpose, applications, and scope](RESEARCH_PURPOSE_AND_APPLICATIONS.md): why the research exists, what the four objectives and benchmarks measure, proven vs. finite applications, and explicit non-claims.
+- [Certified randomness diagnostic corpus](benchmarks/diagnostic-corpus.md): nine-category binary ground-truth benchmark suite exposing finite-test false positives and false negatives.
 - [How the results fit together](framework.md): the common method, a proof-dependency map, and the difference between normality, exact discrepancy, bounds and coverage.
 - [Open problems and limitations](open-problems.md): what has not been proved.
 - [Verification and reproducibility](verification.md): toolchain, build, tests, axiom audit, kernel replay, generated indexes and exact-commit links.

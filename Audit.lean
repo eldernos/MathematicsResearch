@@ -5,6 +5,17 @@ open Lean in
 run_cmd do
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   let results := [
+    ``NormalityChecker.ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_digit_and_zeroRun,
+    ``NormalityChecker.ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_coupled_three,
+    ``NormalityChecker.ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne,
+    ``NormalityChecker.ConstraintSynthesis.liminf_wordFreq_1111_ge_of_nafDensityLE,
+    ``NormalityChecker.ConstraintSynthesis.eStarFour_not_simplyNormal_of_averagedCollision,
+    ``NormalityChecker.ConstraintSynthesis.collisionProb_eq_walsh_sum,
+    ``NormalityChecker.ModularHyperbolaBijection.hyperbolaStripCount_le,
+    ``NormalityChecker.ModularHyperbolaBijection.hyperbolaStripCount_complete_eq,
+    ``NormalityChecker.ModularHyperbolaBijection.degOneBijection_feasible_iff,
+    ``NormalityChecker.ModularHyperbolaBijection.transferOp_preserves_cone,
+    ``NormalityChecker.ModularHyperbolaBijection.transferOp_secondOrderGrid_lower_sound,
     ``NormalityChecker.normalIn_of_normalIn_pow,
     ``NormalityChecker.Base256Lambert.erdosBorweinPlusPow_not_normalIn_two_pow,
     ``NormalityChecker.Base256Lambert.erdosBorweinPlusPow_disjunctive_nonnormal,

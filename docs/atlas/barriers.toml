@@ -1,0 +1,814 @@
+# Systematic barrier atlas (Phase 29 Track A, Section A2). Format: docs/atlas/BARRIERS_SCHEMA.md.
+# Validated by: python -B scripts/phase29_constraint_synthesis.py
+# This atlas changes no benchmark status in BC-01–BC-50 or BF-01–BF-27.
+# Cross-model review is not independent human peer review.
+
+[meta]
+schema_version = 1
+status_as_of = "Phase 29"
+category_count = 5
+record_count = 49
+
+# ---------------------------------------------------------------------------
+# 1. Rational-orbit certificates, computability and classical denominator rates
+# ---------------------------------------------------------------------------
+
+[[barrier]]
+id = "BA-01"
+name = "Rarity of polynomial-denominator rational-orbit models on a fixed schedule"
+category = "proof_mechanism_limitation"
+registry_ids = ["AC-10"]
+expansion_ids = ["EA-01", "EA-04", "EA-33"]
+benchmarks = ["BC-08", "BC-09", "BF-01", "BF-23", "BF-24"]
+target_property = "base-b normality via fixed-schedule rational-orbit certificates"
+blocked_mechanism = "Stoneham-style polynomial-denominator rational shadowing on dyadic/geometric block schedules (AC-01)"
+statement = "For every integer radix b ≥ 2, degree d ≥ 0, schedule ratio B ≥ 2 and block length T = B^k, Lebesgue-almost every x ∈ [0, 1) admits a rational model y with den(y) ≤ T^d and block-averaged circle distance T^{−1} Σ_{i < T} ‖b^{n+i} x − b^i y‖ ≤ 1/(16 b^4) on only finitely many blocks."
+witness_or_bound = "Counting bound ≤ (2a − 1)^j / 2^{j − k} on words with ≤ k fixed-letter hits forces a convergent Borel–Cantelli sum for Lebesgue-almost every x."
+bypass_conditions = "Requires either superpolynomial denominators with independent period control or non-rational-shadowing normality mechanisms (for example, transfer-operator / Fourier-decay methods)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.few_symbol_words verifies the finite word-counting inequality; the Borel–Cantelli probabilistic deduction is on paper."
+sources = ["notes/finite-support-discrepancy.md"]
+
+[[barrier]]
+id = "BA-02"
+name = "Eight-class method-obstruction taxonomy and computable undecidability of normality"
+category = "information_limitation"
+registry_ids = ["AC-11"]
+expansion_ids = ["EA-01", "EA-02", "EA-15", "EA-33"]
+benchmarks = ["BC-09", "BC-16", "BC-37", "BC-49"]
+target_property = "base-2 normality and D^+ < 1 across computable digit-oracle real numbers"
+blocked_mechanism = "Eight finite-information proof schemas (fixed-support smooth models, overlapping models, nearby Taylor cutoffs, balanced trace sources, single-prime statistics, higher-rank projections, complex product endpoints, irrationality-exponent run bounds) and any computable/c.e./co-c.e. recognition procedure on digit-oracle codes"
+statement = "All eight surveyed proof-method classes admit paired witnesses separating D = 0 from D = 1; moreover, the set of digit-oracle program codes computing base-2 normal real numbers is neither computable, nor computably enumerable, nor co-computably enumerable (and admits Rosser-independent instances in any consistent r.e. extension of PA)."
+witness_or_bound = "Switched digit-oracle family via s-m-n specialization (exists_switchedDigit_index_map) separates D = 0 from D = 1 across halting/non-halting diagonalization."
+bypass_conditions = "No fixed r.e. certificate schema can be complete for computable normality; proofs must exploit specific structural arithmetic beyond black-box digit oracles."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ComputableNormalityUndecidability.{no_computable_normality_decider_on_names, no_re_normality_recognizer_on_names, no_re_nonnormality_recognizer_on_names} (8 audited declarations); Rosser independence and the eight paired method witnesses are on paper."
+sources = ["notes/phase17/limitations-and-undecidability.md"]
+
+[[barrier]]
+id = "BA-03"
+name = "Optimal 1/2 denominator rate among finite dyadic logarithm identities"
+category = "actual_restriction"
+registry_ids = ["CC-02"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "sub-1/2 reduced shifted denominator growth rate for dyadic logarithm series of ln 2"
+blocked_mechanism = "Finite integer linear combinations Σ a_k log(1 − 2^{−k}) = m ln 2 (and log(1 + 2^{−k}) via log(1 + x) = log(1 − x^2) − log(1 − x))"
+statement = "For every nonzero finite integer relation Σ_{k ≥ 1} a_k log(1 − 2^{−k}) = m ln 2 expanded as Σ W(n)/(n 2^n), the reduced odd denominator q_N of the shifted prefix Y_N = Σ_{1 ≤ n ≤ N} W(n) 2^{N − n}/n satisfies liminf (log q_N)/N ≥ 1/2 whenever m ≠ 0."
+witness_or_bound = "Exact rate floor liminf (log q_N)/N ≥ 1/2, attained by the Mercator–Euler series EA-01 and by strided dyadic combinations."
+bypass_conditions = "Escaping rate 1/2 requires leaving fixed finite dyadic logarithm identities (for example, polynomial-moment kernels in GF-60/GF-72 achieve clearing rate < 0.461, or adaptive shifted multipole families in EA-42 achieve O(N / log N))."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.DyadicRelations.{optimal_rate, coefficients_of_valuations, strict_half_of_first_band} (4 declarations) verify the odd-prime valuation lower bound; rewriting log(1 + 2^{−k}) and prime-number-theorem asymptotics are on paper."
+sources = ["notes/strided-logarithm.md"]
+
+[[barrier]]
+id = "BA-04"
+name = "Adaptive 5/12 denominator obstruction and universal balanced trace-source completeness"
+category = "actual_restriction"
+registry_ids = ["CC-42", "CC-43"]
+expansion_ids = ["EA-01", "EA-14"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "sub-5/12 denominator growth rate for adaptive balanced algebraic trace sources of ln 2"
+blocked_mechanism = "Adaptive rational combinations of flat and non-flat balanced algebraic logarithmic trace sources (roots of form 2^{a/e} ζ) with subexponential coefficient height log H_N = o(N)"
+statement = "Every monic balanced polynomial f ∈ ℤ[X] reduces to a flat balanced polynomial g(X^r) with identical homogeneous prime-band valuations (CC-43); across all adaptive rational combinations S^{(N)} of real/Gaussian/flat balanced trace sources with S^{(N)}(∞) = ln 2 and subexponential height log H_N = o(N), the reduced shifted denominator satisfies liminf (log q_N)/N ≥ 5/12."
+witness_or_bound = "730-node kernel-verified branch-and-bound certificate over ℚ^4 gives active cell mass ≥ 13/30 everywhere except minimizer (0, 0, 0, −5) (mass 7/18) and runner-up (0, 0, 0, −2) (mass 73/180), yielding exact rate barrier 5/12."
+bypass_conditions = "Requires non-balanced / polynomial-kernel approximants (EA-41, EA-42) or exponential coefficient height (at which point height overwhelms window shadowing)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.AdaptiveLogarithmBounds.{global_cell_mass_bound, minimizer_mass71, runnerup_mass71} verify the 730-node Q^4 cell-mass certificate; asymptotic transfer and CC-43 non-flat reduction are on paper."
+sources = ["notes/phase16/adaptive-logarithms.md", "notes/phase16/nonflat-approximants.md"]
+
+[[barrier]]
+id = "BA-05"
+name = "Weighted Lambert series for ln 2 and structural failure of local isolation"
+category = "actual_restriction"
+registry_ids = ["CC-45"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "local digit isolation in the Lambert expansion of ln 2"
+blocked_mechanism = "Direct carry/block isolation on ln 2 = Σ_{m ≥ 1} a_m/(2^m − 1) with a_m = (1/m) Π_{p | m} (1 − p)"
+statement = "For every m ≥ 2, the largest prime factor P^+(m) divides the reduced denominator of a_m to its exact valuation in m, while over odd m ≤ x the 2-adic valuation v_2(a_m) obeys an Erdős–Kac central limit theorem with mean 2 log log x + O(1), preventing local carry isolation."
+witness_or_bound = "Exact non-cancellation v_{P^+(m)}(a_m) = −v_{P^+(m)}(m) and unbounded 2-adic dispersion ~ 2 log log x."
+bypass_conditions = "Cannot be bypassed within the unweighted Lambert expansion of ln 2; requires nonlocal cancellation or non-Lambert representations."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.WeightedLambertIdentities.{lambert_head_eq_taylor, lambert_prime_band_mod_one, largest_prime_not_dvd_prod_sub_one} (4 declarations); Erdős–Kac law and structural diagnosis are on paper."
+sources = ["notes/phase16/weighted-lambert.md"]
+
+[[barrier]]
+id = "BA-06"
+name = "Sharp 16-column, parity-Bonferroni, correlation-order and trigonometric-degree barriers for Erdős–Borwein E(2)"
+category = "proof_mechanism_limitation"
+registry_ids = ["CC-49", "GF-28", "GF-51", "GF-65"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-37", "BF-18"]
+target_property = "simple nonnormality (limsup f_1(E; 2) < 1/2) of the Erdős–Borwein constant E = Σ 1/(2^n − 1)"
+blocked_mechanism = "Finite-column carry-knapsack LPs, low-order factorial/parity Bonferroni inequalities and low-degree trigonometric moment certificates on packed carry residues R_D"
+statement = "Certifying limsup f_1(E; 2) < 1/2 via the carry-knapsack statistic Ψ_D(R_D) plus the unconditional tail-mean μ ∈ [2.0762592, 2.0763285] fails for every truncation D ≤ 15 and requires at least D = 16 columns (threshold < 0.4962723); every parity-Bonferroni / correlation-order certificate at D ≥ 16 requires correlation order r_min(D) ∈ [7, 45] (7 ≤ r_min proved via scale-2^{64} outward-rounded interval certificate f(1) ≥ 0.518826 > 1/2 at order 6; upper bound tightened from 92 to 45 at W = 8)."
+witness_or_bound = "Sharp minimal truncation D_min = 16; minimal correlation order 7 ≤ r_min(D) ≤ 45; order-6 certified lower bound f(1) ≥ 0.518826 > 1/2."
+bypass_conditions = "Requires either controlling ≥ 7-point (and up to 45-point) joint divisor-arrival correlations across ≥ 16 columns, or a global non-column mechanism."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.Phase17DiscrepancyBounds.{carry_knapsack_le, parity_bonferroni_dual_le} verify the pointwise carry-knapsack and odd-r parity Bonferroni dual inequalities; the 16-column LP certificates, order-6 lower bound and W = 8 sharpening are on paper."
+sources = ["notes/phase17/erdos-borwein-bias.md", "notes/phase22/classical-targets-and-recon.md", "notes/phase26/mesoscopic-carry-correlations.md", "notes/phase27/lambert-frontier-continuation.md"]
+
+[[barrier]]
+id = "BA-07"
+name = "Legendre–Bezout window–denominator barrier and irrationality-exponent shadowing cap"
+category = "proof_mechanism_limitation"
+registry_ids = ["CC-50"]
+expansion_ids = ["EA-01", "EA-13", "EA-14", "EA-41", "EA-42", "EA-44"]
+benchmarks = ["BC-08", "BC-09", "BF-23", "BF-24"]
+target_property = "incomplete-orbit hypothesis (H2) and D^+(x; 2) < 1 via rational shadowing of pole-integral approximants"
+blocked_mechanism = "Pole-integral rational approximants p_N / q_N (Chebyshev, Legendre–Bezout, contracting kernels) used to shadow binary orbits of ln 2, π, e, √2, φ"
+statement = "If x has finite irrationality exponent μ(x) < ∞, then for every μ′ > μ(x) every rational shadowing window of precision T_N from an approximant of denominator q_N satisfies T_N ≤ (μ′ − 1) N + μ′ log_2 q_N + O_{μ′}(1); consequently every positive denominator rate liminf (log q_N)/N > 0 caps T_N linearly in log_2 q_N and excludes the incomplete-orbit hypothesis (H2) requiring log q_N^{sh} = O(log N)."
+witness_or_bound = "Chebyshev T_D remainder floor |E_D| ≍ D^{−2} caps windows at 2 log_2 D + O(1); shifted Legendre P_D reaches linear windows but stays trapped by T_N ≤ (μ′ − 1) N + μ′ log_2 q_N + O(1)."
+bypass_conditions = "Requires shifted rational approximants with sublogarithmic or O(log N) denominator growth (EA-42 reaches O(N / log N) = o(N), still far above O(log N)) or abandoning rational-shadowing certificates."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked across 40 exact rational E1/E2 rows and 2D–4D adaptive coset-ceiling scans)"
+sources = ["notes/phase17/classical-approximants.md"]
+
+[[barrier]]
+id = "BA-08"
+name = "Sum of two positive normal numbers can be irrational and nonnormal"
+category = "transfer_counterexample"
+registry_ids = ["CR-03"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BF-05"]
+target_property = "additive closure of base-b normality"
+blocked_mechanism = "Attempting to transfer normality from summands x and y to x + y without ruling out phase resonance"
+statement = "For every integer radix b ≥ 2 and every η < 1, there exist positive base-b normal numbers x = T_{c,1} and y = l T_{c,l} (with l = 2d + 1 and c = odd(b^{2d} + 1)) whose sum x + y is irrational yet nonnormal in base b, with upper frequency of every all-zero block 0^r at least η."
+witness_or_bound = "Explicit resonant pair x = T_{c,1}, y = (2d + 1) T_{c, 2d+1} achieving limsup f_{0^r}(N; x + y) ≥ η for every r ≥ 1."
+bypass_conditions = "Additive transfer of normality requires explicit non-resonance / multiplicative independence between the component scales and denominator axes."
+evidence_level = "Kernel-verified"
+lean_scope = "NormalityChecker.{severe_normal_summands, severe_resonance, radix_pair_zero_limsup} (8 audited declarations; axioms propext, Classical.choice, Quot.sound only)."
+sources = ["notes/normal-summands.md", "notes/results.md"]
+
+[[barrier]]
+id = "BA-09"
+name = "Rational division changes exact asymptotic discrepancy"
+category = "transfer_counterexample"
+registry_ids = ["DS-10"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BF-04", "BF-09"]
+target_property = "preservation of exact asymptotic discrepancy D_∞ under division by an integer"
+blocked_mechanism = "Extending the integer-multiplication discrepancy rule (DS-03) to rational division x ↦ x / m"
+statement = "For b = 2, p = 3, the signed Stoneham expansion Y with repeating phases (1, 0) and X = 9 Y + 3/8 satisfy D_∞(X; 2) = 3/4 whereas D_∞(X / 9; 2) = 1/2, showing that integer division can alter the exact discrepancy factor."
+witness_or_bound = "Explicit pair X = 9 Y + 3/8 and X / 9 = Y + 1/24 with D_∞(X; 2) = 3/4 ≠ 1/2 = D_∞(X / 9; 2)."
+bypass_conditions = "Exact discrepancy transfer under division requires tracking the full q-torsion coset lift of limit measures (see Phase 29 Section A4 and GF-73)."
+evidence_level = "Kernel-verified"
+lean_scope = "NormalityChecker.SignedPhases.division_by_nine_example (axioms propext, Classical.choice, Quot.sound only)."
+sources = ["notes/translated-shells.md"]
+
+[[barrier]]
+id = "BA-10"
+name = "Superpolynomial rational periods for shifted Taylor, BBP, Bellard and signed-Mahler prefixes"
+category = "actual_restriction"
+registry_ids = ["OP-11", "OP-22", "SY-21"]
+expansion_ids = ["EA-01", "EA-04", "EA-05"]
+benchmarks = ["BC-08", "BC-09", "BF-23", "BF-24"]
+target_property = "complete-period or fixed-complement grid traversal in polynomial-length windows for classical polylogarithmic series"
+blocked_mechanism = "Short-window full-period orbit averaging on chronological rational prefixes of Mercator–Euler ln 2, BBP/Bellard π and Euler's signed-Mahler dyadic product for ln 2"
+statement = "For the reduced odd denominator q_N of a shifted binary Taylor prefix of ln 2 (and analogously for BBP/Bellard prefixes of π with reduced denominator rates 3/2 and 1 in SY-21, and moving signed-Mahler truncations in OP-22), liminf (log ord_{q_N}(2)) / (log N · log log N) ≥ 1/(2 log 2), even after deleting one arbitrary prime-power axis or retaining only a positive proportion of top-band primes."
+witness_or_bound = "Superpolynomial period growth ord_{q_N}(2) ≥ exp((1/(2 log 2) − o(1)) log N log log N), exceeding N^C for every fixed C."
+bypass_conditions = "Complete-period averaging is impossible on polynomial windows; requires incomplete exponential-sum / character-sum cancellation over short arcs of length N ≪ ord_{q_N}(2)^{o(1)}."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase19/taylor-periods.md", "notes/phase18/classical.md"]
+
+[[barrier]]
+id = "BA-11"
+name = "Differential-algebra obstruction against finite functional constructions from lacunary rays"
+category = "actual_restriction"
+registry_ids = ["SY-14"]
+expansion_ids = ["EA-01", "EA-02", "EA-04", "EA-07", "EA-10", "EA-33"]
+benchmarks = ["BC-01", "BC-08", "BC-09", "BC-16", "BC-22", "BC-49"]
+target_property = "representing classical generating functions algebraically/differentially from finitely many lacunary Stoneham-type rays"
+blocked_mechanism = "Polynomial/rational/differential identities expressing polylogarithms, BBP π, exp(z), nonintegral binomials or the alternating Apéry series in terms of finitely many series with polylogarithmic support counts"
+statement = "The generating functions for positive-order polylogarithms, the four-term BBP series for π, exp(z), (1 − z)^α (α ∉ ℤ) and the alternating Apéry series for ζ(3) all lie outside the differential algebra over ℂ(z) generated by any finite list of formal power series having polylogarithmic support counts."
+witness_or_bound = "Exact transcendence/growth separation between dense D-finite singularities and the differential algebra generated by polylogarithmically supported series."
+bypass_conditions = "Does not exclude single-point numerical identities at one evaluation point z = 1/b (though single-point identities meet separate Diophantine insertion-ratio barriers in BA-36)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase18/functional-obstruction.md"]
+
+# ---------------------------------------------------------------------------
+# 2. Generating-function transfer, carry windows and kernel obstructions
+# ---------------------------------------------------------------------------
+
+[[barrier]]
+id = "BA-12"
+name = "Partition congruence wash-out and failure of multiplication/inversion closure in K_b"
+category = "transfer_counterexample"
+registry_ids = ["GF-06", "GF-08"]
+expansion_ids = ["EA-17", "EA-18", "EA-19", "EA-21", "EA-22", "EA-23"]
+benchmarks = ["BC-27", "BC-32", "BC-33", "BC-34", "BC-36", "BC-43", "BF-08", "BF-11", "BF-12", "BF-13", "BF-14"]
+target_property = "transferring K_b-membership through multiplication, inversion or coefficient congruences (from E_b, Θ_Q to P_b = 1/E_b, E_4, Σ σ(n) 2^{−n})"
+blocked_mechanism = "Closure of the numerical translation kernel K_b under products and reciprocals, and modular congruence transfer (Ramanujan congruences on p(n))"
+statement = "While integer-coefficient weight-1 theta values Θ_Q(1/b) and Euler's product E_b lie in K_b (GF-06), K_b is closed under neither multiplication nor inversion: explicit elements of K_b have products and reciprocals outside K_b (and even normal reciprocals in GF-16); furthermore, Ramanujan congruences p(5n + 4) ≡ 0 (mod 5) wash out completely from base-b digits of P_b = 1/E_b because carries depend on leading digits of unbounded tails of width (π √(2/3)/log b) √N + O(log N)."
+witness_or_bound = "Carry window width (π √(2/3)/log b) √N + O(log N) for P_b; explicit product/inversion witnesses separating K_b from its multiplicative/reciprocal images."
+bypass_conditions = "Distributional proofs for P_b, Θ_3(1/b)^3, Θ_3(1/b)^4, E_4(1/b) or Σ σ(n) 2^{−n} cannot black-box K_b closure or coefficient congruences; they must control global carry dynamics or independent Diophantine structure."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.CoefficientTransfer.{linear_mass_sparse_tendsto_one, finite_sparse_mass_transfer} verify the generic linear-mass sparse K_b transfer of GF-06; GF-08 carry-window wash-out and multiplication/inversion obstructions are on paper."
+sources = ["notes/phase20/theta-and-modular.md", "notes/phase20/dense-and-partitions.md"]
+
+[[barrier]]
+id = "BA-13"
+name = "Partition carry-window sharpness, pentagonal recurrence ambiguity and weight-2 width-density wall"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-17"]
+expansion_ids = ["EA-17", "EA-19", "EA-23"]
+benchmarks = ["BC-32", "BC-36", "BC-43", "BF-13", "BF-14"]
+target_property = "K_b-membership, non-K_b or D^+ < 1 for P_b = 1/E_b, Σ σ(n) 2^{−n} and higher-weight modular values"
+blocked_mechanism = "Carry-window transfer, pentagonal circle recurrences with admissible kicks, and truncated reciprocal approximants 1 / E_b^{(K)}"
+statement = "Elementary and η-refined carry windows for P_b = 1/E_b are sharp to log_b(N + L) + O(1) and (3/4) log_b(N + L) + O(1) digits; the pentagonal circle recurrence with admissible kicks admits both the zero orbit (D_N = 1) and almost-everywhere equidistributed {θ p(n)} (D_N → 0); truncated reciprocals 1 / E_b^{(K)} track P_b for at most Θ(√m_K) digits past denominator scale; and a weight-2 width-density wall blocks carry-window transfer already at Σ σ(n) b^{−n} (weight 2), well below E_4 (weight 4)."
+witness_or_bound = "Exact paired solutions D_N = 1 vs D_N → 0 of the pentagonal circle recurrence; Θ(√m_K) tracking cap; weight-2 carry width log_b n exceeding density-0 sparse threshold."
+bypass_conditions = "Requires analytic/Diophantine structure beyond local carry windows and pentagonal kick recurrences (for example, GF-55's q-Padé forms yield O(log N) transitions for P_b, though still short of D^+ < 1)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.DerivativeTransfer.{derivCoeff_tendsto_one, deriv_eulerPentagonal_discrepancy_tendsto_one, deriv_eulerCube_discrepancy_tendsto_one} (8 declarations) verify the positive derivative K_b transfers; all partition carry-window and weight-2 wall obstructions are on paper."
+sources = ["notes/phase21/partitions-and-higher-modular.md"]
+
+[[barrier]]
+id = "BA-14"
+name = "Strict radix-power kernel inclusion K_b ⊊ K_{b^k} and complementary-coverage additive obstruction"
+category = "transfer_counterexample"
+registry_ids = ["GF-18"]
+expansion_ids = ["EA-15", "EA-36"]
+benchmarks = ["BC-37", "BF-18", "BF-21"]
+target_property = "downward radix-power kernel transfer (K_{b^k} ⊆ K_b) and additive cancellation into K_b for divisor sums"
+blocked_mechanism = "Inferring x ∈ K_b from x ∈ K_{b^k} (k ≥ 2), or cancelling dense divisor sums into K_b by adding sparse/periodic weights"
+statement = "For every radix b ≥ 2 and k ≥ 1, the discrepancy deficit obeys the sharp inequality 1 − D_N(x; b^k) ≤ k (1 − D_{kN}(x; b)), yielding K_b ⊆ K_{b^k}, but for every k ≥ 2 the inclusion is strict (K_b ⊊ K_{b^k}); moreover, complementary-coverage support lower bounds block additive cancellation of dense divisor sums into K_b."
+witness_or_bound = "Explicit rational witness x = 1/(b^k − 1) satisfies D_N(x; b^k) = 1 (hence x ∈ K_{b^k}) while its base-b orbit cycles over k distinct points (hence x ∉ K_b)."
+bypass_conditions = "Downward transfer K_{b^k} → K_b requires ruling out nontrivial periodic cosets r/(b^k − 1) in the kernel decomposition K_{b^k} = F_{b^k} + M_b (see HigherOrderTower.lean)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ClassicalBarriers.{complementary_cover, supportCount_complementary_sum_ge, one_sub_radixDiscrepancy_pow_le} (6 audited declarations) verify the sharp deficit inequality, forward inclusion and complementary-cover lower bound; classical applications are on paper."
+sources = ["notes/phase21/classical-barriers.md"]
+
+[[barrier]]
+id = "BA-15"
+name = "Equality-boundary d = r Hooley run barrier, cubic obstructions and density-one logarithmic-window packet barrier"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-24", "GF-33"]
+expansion_ids = ["EA-39"]
+benchmarks = ["BF-19"]
+target_property = "normality and D^+(C^r; b) < 1 at the equality boundary d = r of valuation-weighted power schedules C(b, p, s, d)"
+blocked_mechanism = "Fixed-depth retirement filtrations, single-packet/logarithmic-window short-orbit cancellation and Hooley-type run bounds at d = r ∈ {2, 3}"
+statement = "While valuation-weighted power schedules C(b, p, s, d) satisfy uniform short-orbit normality for all polynomial degrees d ≥ r + 1 (GF-25), at the equality boundary d = r = 2 and d = r = 3 a Hooley run barrier and a density-one logarithmic-window packet barrier block short-orbit cancellation across almost all scales (despite C_s(2)^2 being proved irrational for s < (390/449) ord_p(b) log b in GF-33)."
+witness_or_bound = "Density-1 logarithmic-window packet obstruction at d = r ∈ {2, 3}; exact retirement deficit ≪ (log log N + H)/√(log N) leaving high-depth tail Z_H open."
+bypass_conditions = "Requires cancelling multi-packet interactions across unbounded valuation depths H → ∞ or exploiting non-local residue structure beyond logarithmic windows."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.Phase22Cores.{one_sub_radixDiscrepancy_natMul_le, fixed_depth_transfer_deficit_le} and Phase23Cores.{rat_det_folding_step, ratBadness_folding_step} verify the algebraic transfer cores; the Hooley run and density-1 packet barriers are on paper."
+sources = ["notes/phase22/nonlinear-equality-boundary.md", "notes/phase23/nonlinear-multivariate-and-denser-mu.md"]
+
+[[barrier]]
+id = "BA-16"
+name = "Signed-digit NAF width wall and intermediate partition-product period blow-up"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-27"]
+expansion_ids = ["EA-19"]
+benchmarks = ["BC-32", "BF-14"]
+target_property = "digit-distribution transfer for dense partition products P_b(M) and signed-digit expansions"
+blocked_mechanism = "Fixed-width signed-digit NAF carry bounds and periodic truncation analysis of intermediate partition products P_b(M) = Π_{m ∈ M} (1 − b^{−m})^{−1}"
+statement = "For intermediate partition products P_b(M), exact period formulas (including odd-chain lifts) force tetration/super-exponential period blow-up as M grows, while a signed-digit NAF width wall caps local signed-digit carry propagation methods once coefficient growth exceeds linear radix density."
+witness_or_bound = "Exact odd-chain lift period growth formulas and signed-digit NAF carry-width threshold."
+bypass_conditions = "Requires global signed-weight density transfer (realized for bounded-mean divisor series in GF-44) rather than fixed-width local carry bounds."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 1,256,966 exact integer/Fraction assertions)"
+sources = ["notes/phase22/partitions-carry-and-lemma-s.md"]
+
+[[barrier]]
+id = "BA-17"
+name = "Badly-approximable K_2 barrier separating continued-fraction approximability from discrepancy"
+category = "information_limitation"
+registry_ids = ["GF-28"]
+expansion_ids = ["EA-09", "EA-27", "EA-29", "EA-30"]
+benchmarks = ["BC-04", "BC-21", "BC-45", "BF-22"]
+target_property = "ruling out K_2-membership (or proving D^+ < 1) from bounded partial quotients / μ(x) = 2 alone"
+blocked_mechanism = "Any inference from bad approximability (bounded partial quotients, μ(x) = 2) to x ∉ K_2 or D^+(x; 2) < 1"
+statement = "Bad approximability (and even uniformly bounded partial quotients) does not prevent maximal base-2 discrepancy: explicit badly approximable numbers with bounded partial quotients (such as the Kempner–Fredholm number EA-24/EA-30 via Shallit folding) belong to K_2 with D_N → 1, proving that irrationality-exponent or continued-fraction boundedness data alone cannot exclude K_2."
+witness_or_bound = "Kempner–Fredholm number Σ 2^{−2^k} has partial quotients in {1, 2, 4, 6} (hence μ = 2, badly approximable) yet lies in K_2 with 1 − D_N = O((log N)^2/N)."
+bypass_conditions = "Must supply radix-2-specific arithmetic information beyond real Diophantine approximation quality μ(x) = 2 (for instance, p-adic/base-2 carry or Ostrowski transition bounds)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.Phase22Cores verifies E_+(b) coefficient identities; the badly-approximable K_2 barrier is a paper proof (with EA-30 certified in scripts/phase27_expansion_atlas.py)."
+sources = ["notes/phase22/classical-targets-and-recon.md", "notes/phase27/expansion-atlas-and-equivalence.md"]
+
+# ---------------------------------------------------------------------------
+# 3. Dense Lambert series, NAF complexity and carry locality barriers
+# ---------------------------------------------------------------------------
+
+[[barrier]]
+id = "BA-18"
+name = "Senge–Straus non-dyadic infinite-mass barrier and base-4 Wirsing obstruction"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-36"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-37", "BF-18", "BF-26"]
+target_property = "simple nonnormality of non-dyadic stretched Erdős–Borwein series E(b^k) in base b (e.g. E(9)_3, E(25)_5, E(100)_{10}) and E(4) in base 4"
+blocked_mechanism = "Dense digit-mass transfer limsup f_{≠0}(F_b(a); b) ≤ limsup N^{−1} Σ_{n ≤ N} w_b(a(n)) applied to a(n) = τ(n)"
+statement = "Whenever the radix b is not a power of 2, the Senge–Straus / Stewart theorem forces the mean base-b nonzero-digit weight N^{−1} Σ_{n ≤ N} w_b(τ(n)) to diverge to +∞ (with an exact multiplicative-dependence dichotomy for τ_r), completely blocking direct digit-mass transfer for E(b^k)_b; in base 4, Wirsing's theorem gives an analogous obstruction separating E(4)_4 from the digit-mass regime."
+witness_or_bound = "N^{−1} Σ_{n ≤ N} w_b(τ(n)) → +∞ for every radix b ≠ 2^m; contrasts with finite binary mean C_true ∈ [1.339103, 1.339116] for b = 2^m."
+bypass_conditions = "Working non-dyadic families replace τ(n) by radix-aligned multiplicative functions (such as τ_{b−1}, unitary b^{ω(n)}, or GF-65's base-3 twisted τ_2 ∗ χ_D), or use carry-coupled/transducer methods rather than uncancelled digit-mass sums."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.DigitMassTransfer (62 exported theorems) kernel-verifies the positive dyadic transfer for E(2^k) (k ≥ 3); the Senge–Straus non-dyadic barrier and base-4 Wirsing obstruction are paper proofs using Senge–Straus (1973)/Stewart (1980) and Wirsing (1967) as external inputs."
+sources = ["notes/phase24/dense-digit-mass-and-lambert.md", "H. G. Senge, E. G. Straus, Period. Math. Hungar. 3 (1973) 93–100", "C. L. Stewart, J. Reine Angew. Math. 319 (1980) 63–72"]
+
+[[barrier]]
+id = "BA-19"
+name = "Universal doubly-exponential period-growth barrier and non-dyadic +1-inversion obstruction"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-38"]
+expansion_ids = ["EA-19"]
+benchmarks = ["BC-32", "BF-10", "BF-14"]
+target_property = "controlling reciprocal periods of dense series and direct +1-inversion in non-dyadic bases"
+blocked_mechanism = "Explicit period tracking for dense reciprocals and direct x ↦ 1/(1 + x) reciprocal-spectrum lifting outside power-of-two bases"
+statement = "A universal doubly-exponential period-growth barrier governs dense reciprocal expansions, and a Bugeaud–Corvaja–Zannier obstruction blocks direct +1-inversion in non-dyadic bases (b ≠ 2^e) when constructing prescribed-discrepancy reciprocals of M_b elements."
+witness_or_bound = "Doubly-exponential lower bound on periodic approximation periods; exact quadratic period asymptotic for P_b truncations; non-dyadic carry interference in +1-inversion."
+bypass_conditions = "For the all-radix reciprocal discrepancy spectrum A_conv(b) = [0, 1], GF-45 bypassed the +1-inversion obstruction by constructing sparse-block witnesses directly in every base b ≥ 2."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 30,586 exact integer/Fraction assertions in scripts/phase24_partitions_reciprocals.py)"
+sources = ["notes/phase24/partitions-and-reciprocal-spectra.md"]
+
+[[barrier]]
+id = "BA-20"
+name = "Joint-BBP top-band prime-survival barriers for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-40"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "D^+(ln 2; 2) < 1 from top-band prime survival in BBP prefixes of ln 2"
+blocked_mechanism = "Using unconditional top-band prime survival (Σ_{p ∈ D_n} log p ≤ 4 n^{2/3}) alone to prevent binary concentration of ln 2"
+statement = "Although the dropped-prime set D_n = {p prime : √n < p ≤ n, p | A_{⌊n/p⌋}} of the ln 2 BBP prefixes satisfies Σ_{p ∈ D_n} log p ≤ 4 n^{2/3}, an explicit decomposition ln 2 = α_top + β_low and two sharp joint-BBP barriers prove that top-band prime survival alone is compatible with binary concentration (D^+ = 1) and cannot force D^+(ln 2; 2) < 1."
+witness_or_bound = "Top-band dropped-prime bound Σ_{p ∈ D_n} log p ≤ 4 n^{2/3} paired with explicit top-band-preserving concentration countermodels."
+bypass_conditions = "Must couple top-band prime survival with lower-band / full-denominator congruences or genuinely nonlocal orbit equidistribution."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked in scripts/phase24_classical.py)"
+sources = ["notes/phase24/classical-constants-and-joint-numerators.md"]
+
+[[barrier]]
+id = "BA-21"
+name = "Algebraic squaring signed-digit neutralization and exponential-carry deficit barriers"
+category = "information_limitation"
+registry_ids = ["GF-40"]
+expansion_ids = ["EA-10", "EA-11", "EA-12", "EA-27", "EA-32"]
+benchmarks = ["BC-01", "BC-02", "BC-03", "BC-04", "BF-22"]
+target_property = "positive lower binary transition density (D^+(ξ; 2) < 1) for quadratic algebraic irrationals √2, √3, φ"
+blocked_mechanism = "Deriving linear transition counts from exact quadratic squaring carry identities alone"
+statement = "While an exact squaring carry identity yields all-N carry lower bounds for √2, √3 and φ, signed-digit neutralization and exponential-carry deficit barriers prove that algebraic squaring carry counts alone are compatible with sublinear transition complexity (O(√N)) and cannot certify positive lower transition density."
+witness_or_bound = "Exact signed-digit neutralization examples showing Θ(N) squaring carries can cancel into O(√N) binary transitions."
+bypass_conditions = "Requires preventing global carry cancellation across scales (for example, controlling Ostrowski doubling-transducer ground-index density in GF-68/GF-73)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked in scripts/phase24_classical.py)"
+sources = ["notes/phase24/classical-constants-and-joint-numerators.md"]
+
+[[barrier]]
+id = "BA-22"
+name = "Head-only carry truncation divergence and finite-window locality barrier for E(4) and E^*(4)"
+category = "information_limitation"
+registry_ids = ["GF-41"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-37", "BF-18", "BF-26"]
+target_property = "simple nonnormality (f_1 < 1/2) of E(4) and E^*(4) from finite-head carry statistics"
+blocked_mechanism = "Estimating total Kummer carry counts from truncated head sums alone, or inferring global binary digit bias from fixed-window single-column statistics"
+statement = "In the exact infinite-sum Kummer carry identity S(N) = R(N) − K(N) + c_N for E(4), truncated head-only carry totals already diverge from the full carry total by 9 at N = 490 because a small tail perturbation can trigger an arbitrarily long carry chain; a finite-window locality barrier shows fixed-window 1-column data alone cannot cross the simple-nonnormality threshold for E(4)."
+witness_or_bound = "Exact divergence of 9 between head-only and full carry totals at N = 490 for E(4); certified overflow constant μ for shift-invariant W-column bounds."
+bypass_conditions = "Requires full infinite-tail Kummer carry conservation plus multi-column (at least 2-column adjacent-pair at W = 3 in GF-51) or collision lower bounds LLB(c)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 2,513,921 exact integer/Fraction assertions in scripts/phase25_e4_carries.py)"
+sources = ["notes/phase25/e4-carry-correlations.md"]
+
+[[barrier]]
+id = "BA-23"
+name = "Fixed-window signed carry-cancellation barrier for E_+(4) and universal transducer obstruction for E_+(8) simple normality"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-42"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-39", "BF-18", "BF-26"]
+target_property = "nonnormality of E_+(4) via fixed-block cancellation and base-2 simple nonnormality of E_+(8) via signed-weight bounds"
+blocked_mechanism = "Fixed-block-length B signed carry-cancellation averaging on E_+(4), and signed-weight-only transducer bounds for binary simple nonnormality of E_+(8)"
+statement = "For E_+(4), over any fixed block length B the average signed carry-cancellation saving decays to 0 at rate O_{k,B}((log log log log M)^{1/2}/(log log M)^{1/8}); for E_+(8), a universal transducer obstruction proves that signed-weight / NAF bounds alone are symmetric under 0 ↔ 1 and cannot by themselves determine individual binary digit frequencies f_1(E_+(8); 2)."
+witness_or_bound = "Vanishing fixed-block saving rate O((log_4 M)^{1/2}/(log_2 M)^{1/8}) for E_+(4); exact 0 ↔ 1 involution preserving signed weight while flipping f_1 ↦ 1 − f_1."
+bypass_conditions = "Proving simple nonnormality of E_+(8) in base 2 requires breaking 0 ↔ 1 symmetry (for example, tracking net sign bias of borrow runs rather than unsigned NAF weight); for E_+(4), requires growing-block or global signed-carry cancellation."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 188,766 zero-float assertions in scripts/phase25_lambert_eplus.py)"
+sources = ["notes/phase25/generalized-lambert-and-eplus.md"]
+
+[[barrier]]
+id = "BA-24"
+name = "Sharp order-3 NAF normality barrier and signed-weight-only LP discrepancy ceiling"
+category = "information_limitation"
+registry_ids = ["GF-44"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-39", "BF-18", "BF-26"]
+target_property = "disproving 3-normality of E_+(8) or raising D^−(E_+(8); 2) past 0.059108 using NAF signed-weight density alone"
+blocked_mechanism = "Any deduction using only an upper bound limsup σ_1(x; N)/N ≤ ρ on canonical NAF signed-weight density"
+statement = "The exact minimum NAF signed-weight density over all L-normal shift-invariant binary measures is ḡ_L = 1/3 − 4^{−⌊L/2⌋}/3, giving ḡ_3 = 1/4 < ḡ_4 = 5/16; since E_+(8) has NAF density bound ρ ∈ (1/4, 5/16), order 4 is sharp and order-3 nonnormality is strictly impossible from NAF density alone (witnessed by the exact 3-normal 4-cycle mixture (1/8)δ_{0^∞} + (1/8)δ_{1^∞} + (3/8)μ_{(001)^∞} + (3/8)μ_{(110)^∞} attaining ρ = 1/4). Moreover, a 16,076-bit periodic counterexample proves no bound using only limsup σ_1/N ≤ 0.912845/3 can exceed D^− ≥ 0.059108."
+witness_or_bound = "Exact floor ḡ_3 = 1/4 vs ḡ_4 = 5/16; 16,076-bit periodic witness pinning LP discrepancy ceiling at 0.059108 (matching GF-44's lower bound 0.058103 within 1.8%)."
+bypass_conditions = "Breaking order-3 requires either lowering ρ below 1/4 (achieved for F_{16,+}(τ_4) via GF-65's asymmetric (1, m) transfer) or combining NAF density with a second independent constraint (see Phase 29 Theorem A5.3)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.NafGeometricTransfer (39 audited declarations) kernel-verifies Reitwiesner NAF, the (2/3) 2^{−ℓ} orbit bound and non-4-normality of E_+(2^k) (k ≥ 3); the exact ḡ_L barrier and 16,076-bit LP ceiling are on paper (re-certified in scripts/phase29_constraint_synthesis.py)."
+sources = ["notes/phase25/digit-complexity-and-lp-witnesses.md", "notes/phase25/naf-geometric-transfer.md"]
+
+[[barrier]]
+id = "BA-25"
+name = "Fixed-distance collision and bounded-perturbation barriers for E(2) and E_+(2)"
+category = "information_limitation"
+registry_ids = ["GF-47"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-37", "BC-39", "BF-18"]
+target_property = "deciding binary digit frequencies or nonnormality of E(2) and E_+(2) from fixed-shift correlations"
+blocked_mechanism = "Fixed-distance divisor-arrival collision counts and finite-shift correlation statistics"
+statement = "For both E(2) and E_+(2), fixed-distance divisor-arrival collisions have asymptotic density o(N), and an explicit bounded-perturbation barrier in [−3, 3] proves that fixed-shift correlation statistics alone cannot decide their binary digit distributions."
+witness_or_bound = "o(N) fixed-distance collision density and explicit bounded perturbations in [−3, 3] flipping digit frequencies while preserving fixed-shift statistics."
+bypass_conditions = "Requires unbounded-shift / growing-scale correlation control or global divisor-structure transfer beyond fixed finite shifts."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 6,049,844 exact assertions in scripts/phase25_classical.py)"
+sources = ["notes/phase25/classical-constants-frontier.md"]
+
+[[barrier]]
+id = "BA-26"
+name = "Geometric O(log N)-reset barrier and uniform denominator-preserving reset bracket for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-47", "GF-55", "GF-64", "GF-72"]
+expansion_ids = ["EA-01", "EA-43"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "D^+(ln 2; 2) < 1 from BBP prime-band / denominator-preserving state resets"
+blocked_mechanism = "Prime-band BBP state-reset arguments and translate-robust dyadic linear forms within the uniform concentration (limsup ‖x̃_n‖ < 1/4) and denominator-preserving (den | L_{n_i}) countermodel regime"
+statement = "Band-indexed CRT decoupling proves large-prime BBP data impose zero cross-prime coupling, and full-denominator geometric reset countermodels exist for every ratio ρ < 1 + 1/ln 2 = 2.442695… (producing S_N(1) → 1 and D^+ = 1 with only Θ(log N) resets); conversely, decoupled translate-robust Rukhadze–Hata forms (GF-72) force ≥ 0.549810 log_2 N resets (μ_2 ≤ 3.527898), proving Θ(log N) is the exact reset order in the uniform denominator-preserving regime with optimal ratio bracketed in [2.442695…, 3.527898]."
+witness_or_bound = "Explicit countermodel certified on [1000, 2000) at ρ = 2 < 1 + 1/ln 2 ≈ 2.442695; upper bracket tightened 6.178813 → 4.764573 → 3.527898."
+bypass_conditions = "Escaping O(log N) resets requires breaking denominator-preserving local decoupling — either via genuinely global multi-scale cross-prime coupling or non-BBP orbit methods."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked in scripts/phase25_classical.py, phase26_classical_nonlinear.py, phase27_determinants_analytic.py and phase28_classical_exploitation.py)"
+sources = ["notes/phase25/classical-constants-frontier.md", "notes/phase26/classical-constants-and-nonlinear-boundaries.md", "notes/phase28/classical-expansion-exploitation.md"]
+
+# ---------------------------------------------------------------------------
+# 4. Determinant, Hankel, modular positivity and constructive-normality barriers
+# ---------------------------------------------------------------------------
+
+[[barrier]]
+id = "BA-27"
+name = "Orbit Toeplitz Gram separation-cost barrier for ln 2 BBP models"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-49"]
+expansion_ids = ["EA-01", "EA-04"]
+benchmarks = ["BC-08", "BC-09", "BF-23", "BF-24"]
+target_property = "uniformity or D^+(ln 2; 2) < 1 via growing-dimension Toeplitz Gram determinants det G_{N,r}(h)^{1/r}"
+blocked_mechanism = "Lower-bounding r × r Toeplitz Gram determinants det G_{N,r}(h) via Cauchy–Binet Vandermonde separation on rational BBP prefix orbits of denominator Q"
+statement = "In the Cauchy–Binet expansion det G_{N,r}(h) = N^{−r} Σ_{|I| = r} |V_I|^2, lower-bounding Vandermonde products over rational prefix models of denominator Q incurs a quadratic separation cost r(r − 1) log(Q/4), which exceeds the available arithmetic bit budget for every dimension r ≥ 2 on ln 2 BBP models and collapses the usable dimension to r = 1."
+witness_or_bound = "Separation penalty r(r − 1) log(Q/4) vs linear denominator bit budget log Q leaves only r = 1."
+bypass_conditions = "Requires bounding det G_{N,r}(h) directly from analytic/ergodic spectral gaps rather than pointwise rational-grid Vandermonde separation."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ToeplitzDeterminants (43 audited declarations) kernel-verifies Cauchy–Binet and sharp Gram inequalities; the ln 2 separation-cost barrier is on paper (using PNT for log Q asymptotics)."
+sources = ["notes/phase26/toeplitz-determinants-and-uniformity.md"]
+
+[[barrier]]
+id = "BA-28"
+name = "Optimal Toeplitz Lebesgue rate a_* strictness, Kleene schedule non-effectivity and Toeplitz positivity traps"
+category = "information_limitation"
+registry_ids = ["GF-49", "GF-64"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BC-49", "BF-01"]
+target_property = "inferring D^+ < 1 or a_* > 0 from finite-dimension Toeplitz Gram positivity, or computably selecting optimal Toeplitz dimension schedules r_e(N)"
+blocked_mechanism = "Using strict positivity det G_{N,r}(h) > 0 at fixed/bounded r as evidence for a_* > 0, or seeking a uniform computable map e ↦ r_e(N) attaining a_* = inf_{μ ∈ C_b(x)} μ(N_b)"
+statement = "The optimal Toeplitz root rate equals a_* = inf_{μ ∈ C_b(x)} μ(N_b), which is strictly stronger than D^+ < 1 (biased Bernoulli p = 1/3 has D < 1/4 yet a_* = 0); three positivity traps prove det G_{N,r}(h) > 0 ⇏ a_* > 0 (even the rational x = 1/3^K satisfies G_{P,r}(1) = I_r and det = 1 identically for all 1 ≤ r ≤ 3^{K−1}); and Kleene-recursion diagonalization on de Bruijn sequences proves no algorithm uniformly maps digit-oracle codes e to optimal schedules r_e(N) → ∞ ({a_* = 1} is Π^0_3-complete)."
+witness_or_bound = "Rational trap x = 1/3^K with det G_{P,r}(1) = 1 for all r ≤ 3^{K−1}; biased Bernoulli p = 1/3 with D^+ < 1 and a_* = 0; Π^0_3-completeness of {a_* = 1}."
+bypass_conditions = "Toeplitz determinants certify D^+ ≤ 1 − c only when liminf (det G_{N, r(N)})^{1/r(N)} ≥ c > 0 along an explicitly growing schedule r(N) → ∞ (and at r = 2 characterize D^+ < 1 ⇔ liminf det G_{N,2}(1) > 0)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ToeplitzDeterminants verifies strict positivity det G_{N,r}(h) > 0 for every irrational x and r ≤ N and exact mixture determinants; non-effectivity, Π^0_3-completeness and the three GF-64 positivity traps are on paper."
+sources = ["notes/phase26/toeplitz-determinants-and-uniformity.md", "notes/phase27/determinants-and-external-analytic.md"]
+
+[[barrier]]
+id = "BA-29"
+name = "Uvarov–Christoffel collapse of prime-centered BBP Hankel determinants and π/e/ζ(3) obstructions"
+category = "equivalence_reformulation"
+registry_ids = ["GF-50", "GF-64"]
+expansion_ids = ["EA-01", "EA-04", "EA-07", "EA-14", "EA-31", "EA-43"]
+benchmarks = ["BC-08", "BC-09", "BC-16", "BC-22", "BF-23", "BF-24"]
+target_property = "transcending 1-D Padé / irrationality-measure barriers via r × r prime-centered BBP Hankel determinants"
+blocked_mechanism = "Multi-dimensional r × r prime-centered Hankel matrices H_{i,j} = s_{M+i+j} − m_{i,j} (single-window, two-window H_{2W}, and mixed (ln 2, ln(3/2)) or (ln 2, Li_2(1/2)))"
+statement = "Exact Uvarov–Christoffel reduction collapses the r × r clean-window BBP Hankel determinant algebraically to a single 1-D asymmetric Jacobi Padé linear form det H_c = (−1)^r r C(p + r, r) det C · (I_{M,r−1} − ε P_{r−1}^{(0,M)}(3)), yielding only μ_2^{Hankel} = 6.178813 (O(log N) transitions) and remaining invariant on every reset-free window of GF-47 countermodels; two-window H_{2W} suffers gapped Uvarov–Christoffel collapse, mixed (ln 2, ln(3/2)) collapses to det ≡ 0, and e/ζ(3) suffer non-PD/indefinite kernel failure."
+witness_or_bound = "Exact algebraic collapse det H_c ∝ I_{M,r−1} − ε P_{r−1}^{(0,M)}(3); reset-free invariance across GF-47 blocks; R_1 R_3 < R_2^2 for e; indefinite K^{(ζ(3))} with benchmark +62.30 > 0."
+bypass_conditions = "Higher-dimensional Hankel determinants cannot beat 1-D Padé forms while the rank-1 perturbation ε v v^T has rank 1; escaping requires genuine multi-rank arithmetic perturbations."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.HankelLogTwo.{bbpHankel_det_ne_zero, bbpHankel_det_padicValRat, int_pow_dvd_det_of_rank_le} (36 audited declarations) verify B1 nonvanishing, exact v_p = −r pole, Loewner sandwich and rank-1 clean-window decomposition H_c = ε v v^T − K; Uvarov–Christoffel collapse, GF-64 two-window/mixed collapse and π/e/ζ(3) obstructions are on paper."
+sources = ["notes/phase26/arithmetic-hankel-determinants.md", "notes/phase27/determinants-and-external-analytic.md"]
+
+[[barrier]]
+id = "BA-30"
+name = "Odd m ≥ 5 Dirichlet-character Lambert cyclotomic-unit divergence barrier and E(4) 1-column converse"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-51"]
+expansion_ids = ["EA-15", "EA-16"]
+benchmarks = ["BC-37", "BC-40", "BF-17", "BF-18", "BF-26"]
+target_property = "digit-mass / NAF nonnormality for odd-order m ≥ 5 character Lambert series and 1-column simple nonnormality of E(4)"
+blocked_mechanism = "Signed-weight / NAF transfer on order-m Dirichlet-character Lambert series for odd m ≥ 5, and 1-column stationarity criteria for E(4) at W = 3"
+statement = "In the complete order-m Dirichlet character Lambert trichotomy, for every odd order m ≥ 5, Evertse's unit-equation theorem plus Halász's theorem force the signed-weight mean of the projected divisor coefficients to diverge, blocking NAF/digit-mass transfer (unlike m = 1, even m, and m = 3); separately, for E(4) at W = 3, an explicit 1-column + all-order stationarity converse attains ≥ 0.380742 > 0.370231, proving 1-column data alone cannot cross the E(4) simple-nonnormality threshold (making k_min = 2 exact)."
+witness_or_bound = "Cyclotomic-unit divergence for all odd m ≥ 5; E(4) 1-column converse 0.380742 > 0.370231 proving sharp minimal column-pair order k_min(E(4); W = 3) = 2."
+bypass_conditions = "For odd m ≥ 5, requires methods not relying on finite signed-weight means (Class III of GF-65's torsion-modulo-⟨b⟩ trichotomy); for E(4), requires ≥ 2 adjacent columns (plus 4 ≤ r_min^{marked} ≤ 6 correlations)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 27,325 zero-float assertions in scripts/phase26_mesoscopic_carries.py; odd m ≥ 5 uses Evertse 1984 Thm 1 and Halász 1968)"
+sources = ["notes/phase26/mesoscopic-carry-correlations.md", "J.-H. Evertse, Compositio Math. 53 (1984) 225–244"]
+
+[[barrier]]
+id = "BA-31"
+name = "Modular moment-positivity and SOS/Lasserre barrier for Euler's square E_2^2 and higher theta inertness"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-53"]
+expansion_ids = ["EA-18", "EA-21", "EA-22", "EA-23"]
+benchmarks = ["BC-29", "BC-34", "BC-35", "BC-36", "BF-08", "BF-11", "BF-13"]
+target_property = "improving the unconditional binary digit-frequency lower bound 1/(3π) for E_2^2 via PSD/SOS inequalities, and detecting digit bias of Θ_3(2^{−k})^3, Θ_3(2^{−k})^4 from local coefficient data"
+blocked_mechanism = "First-order signed-gap class B(K), multilinear sign correlations, 2 × 2 gap-indexed Gram bounds and every probability-law / PSD / Lasserre / SOS inequality on upper correlation bounds; plus local Legendre/4-adic/low-bit data for Θ_3^3, Θ_3^4"
+statement = "For Euler's square E_2^2 (BC-29), GF-43's lower binary digit frequency 1/(3π) is the exact supremum of the entire first-order class B(K), and every multilinear sign correlation, gap-indexed Gram matrix and PSD/Lasserre/SOS relaxation on upper correlation bounds is capped at 1/(3π) at every horizon; for Θ_3(2^{−k})^3 and Θ_3(2^{−k})^4, Legendre's zero set, 4-adic self-similarity of r_3, fixed low coefficient bits and leading-order size data are completely inert (compatible with every real value in an interval), while Θ_3(2^{−k})^4 has carry volume ≍ M log M."
+witness_or_bound = "Explicit signed model matching every input of GF-43 Thm 1 with W_+/N → 1/(3π) ≈ 0.106103; v_2(r_4(n))/log log n → 2 in density."
+bypass_conditions = "For E_2^2, bypassing 1/(3π) required lowering the sieve upper-bound constant K itself via Iwaniec's κ = 3/4 β-sieve in GF-74 (raising 1/(4K) from 1/(3π) to c_* > 0.114825293, where the same 1/(4K) sharpness recurs in BA-44)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 44,890 zero-float assertions in scripts/phase26_euler_modular.py)"
+sources = ["notes/phase26/euler-square-and-modular-determinants.md"]
+
+[[barrier]]
+id = "BA-32"
+name = "Optimal two-block large-sieve rectangle and slanted-strip caps for computable badly approximable polynomial-normal numbers"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-54", "GF-63"]
+expansion_ids = ["EA-27"]
+benchmarks = ["BC-04", "BF-25"]
+target_property = "reaching Queffélec–Ramaré's classical existence cap M = 2 for Turing-computable badly approximable (polynomial-)absolutely-normal numbers in F_M"
+blocked_mechanism = "Two-block (and k-block) large-sieve Fourier-decay frameworks on Cantor sets F_M of bounded partial quotients ≤ M (both rectangle and tangent slanted-strip modular-hyperbola geometry)"
+statement = "Within GF-46/GF-54's two-block rectangle large-sieve architecture, exact optimality barriers exclude M ≤ 12 (elementary), M ≤ 7 (Weil–Estermann Kloosterman) and M ≤ 4 (any rectangle exponent), making M = 13 (GF-63) the exact rectangle optimum; GF-63's slanted-strip modular-hyperbola lemma breaks the M ≤ 7 rectangle barrier to reach computable polynomial/rational-function normality at M = 11 (elementary) and M = 7 (Weil–Estermann) and linear absolute normality at M = 4 (zero-Kloosterman bijection), with exact matching Hausdorff-dimension barriers H^{13/14}(F_{10}) = 0, H^{7/8}(F_6) = 0 and H^{3/4}(F_3) = 0, while k-block / higher-moment large sieves share the exact same two-block threshold."
+witness_or_bound = "Exact rectangle walls M ≤ 12 / 7 / 4; exact slanted-strip walls M ≤ 10 (elementary poly), M ≤ 6 (Weil poly), M ≤ 3 (zero-Kloosterman linear) leaving computable M = 2 open."
+bypass_conditions = "Reaching computable M = 2 (or M = 3) requires a fundamentally new Fourier-decay mechanism beyond large-sieve two-block / k-block modular-hyperbola counting (such as constructive versions of Kaufman / Bourgain–Dyatlov / Queffélec–Ramaré)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; transfer-operator certificates and barrier bounds verified zero-float in scripts/phase26_constructive_spectra.py and scripts/phase27_constructive_modular.py)"
+sources = ["notes/phase26/constructive-normality-and-reciprocal-spectra.md", "notes/phase27/constructive-modular-boundaries.md"]
+
+[[barrier]]
+id = "BA-33"
+name = "Kronecker cyclotomic reciprocal rigidity and Toeplitz-vs-L^2 Fourier-mass equivalence"
+category = "actual_restriction"
+registry_ids = ["GF-54"]
+expansion_ids = ["EA-36", "EA-40"]
+benchmarks = ["BF-10", "BF-25"]
+target_property = "realizing prescribed atomic limit measures δ_{r/D} (D ≥ 3, D | b − 1) for reciprocals via orbit-preserving periodic band multipliers"
+blocked_mechanism = "Periodic band-multiplier calculus G = Π_{d ≥ 2} Φ_d^{ε_d} (ε_d ∈ {−1, 0, 1}) and Toeplitz inverse-spectrum extraction"
+statement = "By Kronecker's theorem, every orbit-preserving periodic band operation has the cyclotomic product form G = Π_{d ≥ 2} Φ_d^{ε_d}, and for every modulus g ≥ 3 the congruence G ≡ 1 (mod g) forces G = 1 identically, blocking orbit-preserving periodic band realization of δ_{r/D} for all D ≥ 3 (D | b − 1) and all bases b ≥ 4; additionally, a Toeplitz-vs-L^2 Fourier-mass sandwich proves Toeplitz determinants add no new inverse-spectrum power beyond L^2 Fourier mass."
+witness_or_bound = "Exact rigidity G ≡ 1 (mod g) ⇒ G = 1 for all g ≥ 3; contrasts with g = 2 where G = Φ_6/Φ_3 preserves δ_{1/2} in base 3 (subsequently blocked for iterated products in GF-63 and GF-74, see BA-46)."
+bypass_conditions = "Realizing δ_{r/D} for reciprocals of M_b elements requires non-periodic / aperiodic cut-and-fold or badly-approximable constructions (see GF-74 F3.3 for Bad witnesses)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase26_constructive_spectra.py)"
+sources = ["notes/phase26/constructive-normality-and-reciprocal-spectra.md"]
+
+[[barrier]]
+id = "BA-34"
+name = "Uniform linear run-method barrier for Euler's partition constant P_b = 1/E_b"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-55"]
+expansion_ids = ["EA-19"]
+benchmarks = ["BC-32", "BF-14"]
+target_property = "superlogarithmic digit transitions or D^+(P_b; b) < 1 via uniform constant-run length bounds"
+blocked_mechanism = "Transferring irrationality measures μ(P_b) ≤ λ (such as Bundschuh's 7/3) into uniform constant-run length caps after position N"
+statement = "Explicit q-Padé forms prove every constant run of P_b = 1/E_b after position N has length ≤ (4/3) N + 4.63 √N + O_b(1), yielding ≥ (1/ln(7/3) − o(1)) ln N ≥ (0.818 − o(1)) log_2 N transitions; however, b-power approximants are pinned to (3/8 + o(1)) N^2 runs and NO uniform linear run bound R(N) ≤ (λ − 1) N + o(N) can ever force more than log_λ N + O(1) transitions (obtaining sublinear runs via the uniform run-bound route is equivalent to proving a b-adic Ridout property for E_b)."
+witness_or_bound = "Exact ceiling log_λ N + O(1) transitions for any linear run bound R(N) ≤ (λ − 1) N; b-power approximant floor (3/8 + o(1)) N^2."
+bypass_conditions = "Going beyond O(log N) transitions for P_b requires either a b-adic Ridout theorem for E_b (sublinear runs) or non-run-length global distributional arguments (and within q-Padé itself, BA-47 pins the linear slope to 4/3)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase26_classical_nonlinear.py)"
+sources = ["notes/phase26/classical-constants-and-nonlinear-boundaries.md"]
+
+[[barrier]]
+id = "BA-35"
+name = "C_1(3)^3 gap-exponent barrier, multi-packet collapse and 68.8% depth plateaus"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-55", "GF-63", "GF-74"]
+expansion_ids = ["EA-39"]
+benchmarks = ["BF-19"]
+target_property = "irrationality and distributional properties of the equality-boundary cube C_1(3)^3"
+blocked_mechanism = "Denominator-only and low-residue finite-prefix truncation proofs, and finite multi-packet combinations for C_1(3)^3"
+statement = "Multi-packet collapse proves any finite family of exact prefixes of C_1(3)^3 reduces to a single propagated packet; exact exponent analysis proves denominator-only (h = 0) and low-residue (h ≤ (1 − ε) e_M) truncation proofs require cubic gap exponent 1 whereas Ghidelli's unconditional cubic gap exponent is 1/2; and GF-74's universal symmetry-cancellation theorem proves depth plateaus e_M = 3a across [3^{3a+1}, 29 · 3^{3a}) (68.8% of every logarithmic scale), alongside all-places non-Archimedean divergence of C_1(3) in ℚ_ℓ."
+witness_or_bound = "Required gap exponent 1 vs unconditional 1/2 (Ghidelli 2020); 68.8% scale plateaus [3^{3a+1}, 29·3^{3a}) with first drop at 29·3^{3a}; finite rational exclusion pushed to v ≤ 9.715 × 10^{36} (GF-63) while irrationality stays open."
+bypass_conditions = "Requires high-residue cancellation (h > (1 − ε) e_M) or a gap-exponent breakthrough well past 1/2, or an irrationality proof not based on finite prefix truncations."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase26_classical_nonlinear.py, phase27_constructive_modular.py and phase28_modular_reciprocal.py)"
+sources = ["notes/phase26/classical-constants-and-nonlinear-boundaries.md", "notes/phase27/constructive-modular-boundaries.md", "notes/phase28/modular-reciprocal-boundaries.md"]
+
+# ---------------------------------------------------------------------------
+# 5. Expansion-atlas, gauge, algebraic Pell, Lambert and Phase 28 barriers
+# ---------------------------------------------------------------------------
+
+[[barrier]]
+id = "BA-36"
+name = "Pareto insertion-ratio barrier, Ridout algebraic exclusion and D-finite / globally-bounded dichotomy"
+category = "actual_restriction"
+registry_ids = ["GF-59"]
+expansion_ids = ["EA-01", "EA-02", "EA-04", "EA-07", "EA-08", "EA-10", "EA-11", "EA-12", "EA-27", "EA-33"]
+benchmarks = ["BC-01", "BC-03", "BC-04", "BC-08", "BC-09", "BC-16", "BC-22", "BC-49", "BF-22", "BF-23", "BF-24"]
+target_property = "Stoneham-like lacunary radix-primary representations for classical algebraic and transcendental constants"
+blocked_mechanism = "Searching for geometric insertion-ratio representations (λ > 1) with radix-primary / S-unit prefix denominators or globally bounded D-finite generating functions with subexponential coefficients"
+statement = "Every representation with insertion ratio λ and denominator-rate parameter c satisfies the Pareto bound λ ≤ c μ(x) (attained by golden-ratio convergents at λ = 1, c = 1/2, μ = 2); consequently μ(ln 2) ≤ 3.574554 excludes every radix-primary ratio ≥ 4 (every Stoneham-like ratio), μ(e) = 2 excludes every ratio > 2, μ(π) ≤ 7.1032 excludes ≥ 8, and Ridout's theorem excludes every S-unit insertion ratio > 1 for algebraic irrationals (√2, √5, φ). Moreover, Pólya–Carlson / Fatou / Eisenstein force every irrational globally bounded D-finite series to have radius < 1 (exponential coefficient growth, hence exponential carries)."
+witness_or_bound = "Exact Pareto bound λ ≤ c μ(x); excluded radix-primary ratios: > 1 (algebraic), > 2 (e), ≥ 4 (ln 2), ≥ 6 (π^2, ζ(3)), ≥ 8 (π); Fatou radius 1/4 < 1 for √2 (EA-10/EA-11)."
+bypass_conditions = "None for the excluded ratios — these are intrinsic Diophantine/analytic restrictions on the constants themselves (ratio 3 for ln 2 remains arithmetically consistent with μ(ln 2) ≤ 3.574554, though unconstructed)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ExpansionArchitecture (GF-58, 18 declarations) verifies carry-gauge and OP-12 algebraic cores; the Pareto, Fatou/Pólya–Carlson and Ridout insertion-ratio barriers are paper proofs (using Ridout 1957, Fatou 1906, Pólya–Carlson 1921)."
+sources = ["notes/phase27/expansion-atlas-and-equivalence.md", "D. Ridout, Mathematika 4 (1957) 125–131", "P. Fatou, Acta Math. 30 (1906) 335–400"]
+
+[[barrier]]
+id = "BA-37"
+name = "Universal all-prime carry gauge and engineered counterexamples to density-monotone and sign-blind K_b criteria"
+category = "transfer_counterexample"
+registry_ids = ["GF-59", "OP-12", "GF-32"]
+expansion_ids = ["EA-36", "EA-37", "EA-38", "EA-40"]
+benchmarks = ["BC-09", "BF-21", "BF-27"]
+target_property = "inferring distributional properties from persistent all-prime denominator support, occupied support density alone, or unsigned coefficient magnitudes"
+blocked_mechanism = "Criteria based on persistent all-prime denominator support, support-density monotonicity for K_b, or sign-blind magnitude-only K_b tests"
+statement = "The universal bounded rational carry gauge a′_n = a_n + b δ_n − δ_{n+1} (δ_n = 1/L_n) gives EVERY real number (including ln 2 in EA-40, normal numbers and K_b elements alike) an exact radix series with occupied density 1 and persistent all-prime denominator support of size b^N e^{O(log N)}, proving that neither occupied density 1 nor all-prime denominator support carries intrinsic distributional content. Separately, OP-12 r-factor subproducts (EA-36), Sturmian pairs (EA-37) and the sign-flip split of Thue–Morse (EA-38) prove K_b-membership is neither monotone in support density nor invariant under sign flips."
+witness_or_bound = "EA-40 all-prime gauge certified to 230 bits of ln 2; EA-38 signed factors F_i^− ∈ K_b multiply to Y_b ∉ K_b whereas unsigned factors multiply to b/(b − 1) ∈ K_b; exact Sturmian deficit exponents (log N/N)^{1−α} and (log N/N)^α for every α ∈ (0, 1)."
+bypass_conditions = "Distributional transfer from denominators or supports must use gauge-invariant arithmetic observables (such as rational-prefix polar parts outside the gauge set, or carry-signed cancellations)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.Phase23Cores.{carry_gauge_telescoping, carry_gauge_telescoping_shift} and GF-58 carry-gauge/OP-12 binary-uniqueness theorems are kernel-verified; the EA-40 universal gauge and Sturmian/Y_b separations are on paper (certified zero-float in scripts/phase27_expansion_atlas.py)."
+sources = ["notes/phase27/expansion-atlas-and-equivalence.md", "notes/phase19/products-of-remainders.md", "notes/phase23/binary-partition-and-carry-complexity.md"]
+
+[[barrier]]
+id = "BA-38"
+name = "Pell-binomial Fatou–Parseval radius wall, arcsine-Hankel Pell collapse and Structured Norm-Form Padé barrier"
+category = "equivalence_reformulation"
+registry_ids = ["GF-62", "GF-73"]
+expansion_ids = ["EA-10", "EA-11", "EA-12", "EA-32"]
+benchmarks = ["BC-01", "BC-02", "BC-03", "BC-04", "BF-22"]
+target_property = "extracting new binary digit bounds for √2, √3, φ from Pell-binomial series, arcsine Hankel determinants or coupled algebraic norm-form Padé approximants"
+blocked_mechanism = "Möbius-transformed algebraic integer generating functions in ℤ[[w]], positive-moment arcsine Hankel determinants and coupled (√2, √3) norm-form Padé approximants"
+statement = "Every irrational algebraic generating function in ℤ[[w]] meets the Fatou–Parseval radius wall R < 1 (forcing exponential carries); the positive-moment arcsine Hankel determinant satisfies the exact closed form det H_r = 2^{−(2r−1)(r−1)} with v_p = 0 and numerator 1, collapsing Chebyshev–Padé approximants algebraically back to ordinary Pell convergents; and the Structured Norm-Form Padé barrier (gcd(P_r, Q_r) = g^{2r} 2^{ε_2 r}) proves exact Pell collapse whenever the odd reduced norm d_red = 1 and height degradation whenever d_red > 1."
+witness_or_bound = "Exact closed forms det H_r = 2^{−(2r−1)(r−1)} and N(det H_r(μ_{2,3})) = 2^{−8r^2 + 28r − 20}/9; exact p-adic polynomial forcing criterion showing BC-01…BC-07 fail forcing."
+bypass_conditions = "Escaping Pell-convergent collapse requires non-Padé dynamical or arithmetic inputs coupled directly to multiplication by 2 (rather than rational-function approximation of algebraic square roots)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "GF-58 verifies ℚ(√D) rational-affine normality equivalence; the arcsine-Hankel closed forms, Fatou–Parseval wall and Structured Norm-Form Padé barrier are paper proofs (certified zero-float in scripts/phase27_algebraic_quadratic.py and scripts/phase28_algebraic_pell.py)."
+sources = ["notes/phase27/algebraic-quadratic-representations.md", "notes/phase28/algebraic-pell-dynamics.md"]
+
+[[barrier]]
+id = "BA-39"
+name = "Piecewise grid-switching equivalence, q-torsion countermodels A–D and Ostrowski ground-index equivalences"
+category = "equivalence_reformulation"
+registry_ids = ["GF-62", "GF-68", "GF-73"]
+expansion_ids = ["EA-10", "EA-27"]
+benchmarks = ["BC-01", "BC-02", "BC-04", "BF-22"]
+target_property = "transferring linear signed-weight / transition lower bounds on rational multiples x/q to D^+(x; 2) < 1 for x = √2, √3, φ"
+blocked_mechanism = "Deducing linear transitions of x from simultaneous linear signed-weight bounds σ_1(x/q_i − j/q_i; N) ≫ N on rational multiples, or treating Ostrowski ground-index density as independent of D^+(x; 2) < 1"
+statement = "Explicit Countermodels A–D prove that simultaneous linear signed-weight lower bounds σ_1(x/q_i − j/q_i; N) ≫ N across rational multiples are compatible with x ∈ K_2 and σ_1(x; N) = O(log N) (via switching on the q-torsion grid Γ_q = {j/q}); piecewise grid-switching complexity is strictly equivalent to σ_1(x; N) itself (σ_1(x; N)/B_q − 1 ≤ σ_1^{pw}(Γ_q; x/q, N) ≤ σ_1(x; N)); and D^+(ξ; 2) < 1 is strictly equivalent to positive lower density of ground Ostrowski indices k_Pell(2^n) = 1 (√2, kernel-verified in GF-68), k_{√3}(2^n) = 1 (√3) and k_Zeck(2^n) = 2 (φ)."
+witness_or_bound = "Countermodel C attains 1 − D_N(x_C; 2) = Θ((log N)^2/N) with σ_1(x_C; N) = O(log N) despite linear σ_1 on torsion translates; Wieferich dichotomy caps non-Wieferich forcing at 5/14 vs 71/182 at q = 1093; sharp σ_1 ≤ χ_N ≤ 2 σ_1."
+bypass_conditions = "Transferring transitions from y = x/q to x requires ruling out q-torsion concentration (for q = 3, Phase 29 Theorem A5.2 proves that suppressing 010/101 resonance below τ(y) transfers transitions sharply to D^+(x; 2) < 1)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.PellOstrowski.{pell_bit_readout, sqrtTwo_discrepancy_iff_ground_density, pell_doubling_descent_ge_three} (GF-68, 16 audited declarations) kernel-verify the Pell–Ostrowski core and D^+(√2; 2) < 1 equivalence; Countermodels A–D, grid-switching equivalence, Wieferich dichotomy and √3/φ transducers are on paper."
+sources = ["notes/phase27/algebraic-quadratic-representations.md", "notes/phase28/algebraic-pell-dynamics.md"]
+
+[[barrier]]
+id = "BA-40"
+name = "Sharp asymmetric base-128 limitation for E_+(8), 2-state Markov pair-limit barrier for E(4) and single-source CRT optimality"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-65"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-37", "BC-39", "BF-18", "BF-26"]
+target_property = "base-128 simple nonnormality of E_+(8), crossing E(4) threshold t_3 via long-range pair limits, and beating (1/k) L^2 log L single-source CRT disjunctivity"
+blocked_mechanism = "Asymmetric (1, m) NAF-weight transfer for base-2^7 = 128 simple nonnormality of E_+(8), shift-averaged pair correlations for E(4), and single-source triangular CRT left-isolation schemes"
+statement = "A 92-interval pure-Fraction bisection plus analytic tails proves the sharp asymmetric base-128 limitation for E_+(8) across ALL λ ∈ [0, ∞] (closest approach at λ = 4/3 gives 0.331846 < 0.332159, confirming base 256 in GF-51 is sharp for NAF-weight methods); an explicit exponentially mixing 2-state Markov countermodel proves long-range shift-averaged pair limits cannot cross E(4)'s threshold t_3 (E[R_3/8] ≥ 0.372802, E[Ψ_{2,adj}] ≥ 0.402440 > 0.370232 ≥ t_3); and Proposition E2.4 proves single-source triangular CRT left-isolation cannot beat (1 − o(1))/k R^2 log R."
+witness_or_bound = "Base-128 miss 0.331846 < 0.332159 at λ = 4/3 across all λ ∈ [0, ∞]; 2-state Markov countermodel exceeding t_3; triangular CRT lower bound (1 − o(1))/k R^2 log R."
+bypass_conditions = "Reaching base 128 (or base 2) simple nonnormality for E_+(8) requires non-NAF signed asymmetry; crossing t_3 for E(4) requires ≥ 3-point local correlations; beating (1/k) L^2 log L requires multi-source or non-triangular isolation."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 24,265 zero-float assertions in scripts/phase27_lambert_frontier.py)"
+sources = ["notes/phase27/lambert-frontier-continuation.md"]
+
+[[barrier]]
+id = "BA-41"
+name = "ST-11 rational-function obstruction for 1/α(2, 3) and natural boundary |z| = 1 for normalized reciprocal Lambert series"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-71", "ST-11"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BC-49", "BF-01"]
+target_property = "base-2 normality of the reciprocal Stoneham constant 1/α(2, 3)"
+blocked_mechanism = "Extending the kernel-verified Stoneham polynomial-normality machinery (ST-11: protected primes and cofactor dominance) from polynomials P(α(2, 3)) to rational functions 1/α(2, 3), and analytic continuation of the normalized reciprocal Lambert generating function L_c(z)"
+statement = "While ST-11 proves every nonconstant rational polynomial P(α(b, c)) is normal in base b, GF-71 C5 proves that the protected-prime / cofactor polynomial-normality mechanism does not transfer to the reciprocal 1/α(2, 3) (which currently achieves only the sharpened linear binary run bound N/2 + O((log N)^2)); furthermore, the associated normalized reciprocal Lambert generating function L_c(z) has the unit circle |z| = 1 as a natural boundary for every c ≥ 2."
+witness_or_bound = "Exact eventual periodicity lcm(2, c^{max(0, t − c + 1)}) mod c^t (kernel-verified in GF-67), natural boundary |z| = 1, and C_{3,2} rational exclusion up to denominator 10^{116} while irrationality of C_{3,2} and normality of 1/α(2, 3) remain open."
+bypass_conditions = "Proving normality of 1/α(2, 3) requires controlling inversion carries / denominator cancellation across all Stoneham scales simultaneously without polynomial cofactor dominance."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.StonehamPolynomial.coprime_polynomial_normal (ST-11) and NormalityChecker.ReciprocalPeriodicity (GF-67) are kernel-verified; the C5 ST-11 obstruction, natural boundary |z| = 1 and N/2 run bound are paper proofs (checked by 24,266 zero-float checks in scripts/phase28_reciprocal_stoneham.py)."
+sources = ["notes/phase28/reciprocal-stoneham-periodicity.md", "notes/phase13/composite-polynomials.md"]
+
+[[barrier]]
+id = "BA-42"
+name = "Translate-Robustness Dichotomy for prime-centered Diophantine linear forms"
+category = "equivalence_reformulation"
+registry_ids = ["GF-72"]
+expansion_ids = ["EA-01", "EA-14", "EA-43"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "uniform translate-robust dyadic irrationality measures |2^M ln 2 − x| ≥ 2^{−(μ_2 − 1 + o(1)) M} across all den(x) | L_M"
+blocked_mechanism = "Transferring denominator-only permutation-group savings (such as Marcovecchio's group-action denominator reductions) to translate-robust bounds over all den(x) | L_M"
+statement = "In prime-centered Rukhadze–Hata / Padé linear forms A_n (2^M ln 2) − B_n = R_n, an extra prime-power saving at q survives across ALL rational translates x with den(x) | L_M if and only if the exact valuation criterion v_q(A_n) ≥ 1 + v_q(L_M) − v_q(L_{N_n}) holds (numerator-dividing Lucas content Φ), sharply separating translate-robust numerator-dividing savings from non-robust denominator-only savings."
+witness_or_bound = "Exact threshold v_q(A_n) ≥ 1 + v_q(L_M) − v_q(L_{N_n}); yields uniform translate-robust μ_2 ≤ 3.527898 at (45, 45, 28; 62) vs bare dyadic μ_2^{bare} ≤ 3.377684 at (3, 3, 2; 4)."
+bypass_conditions = "None within the den(x) | L_M translate-robust regime: denominator-only savings provably fail to survive worst-case rational translates with den(x) | L_M."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 9,532 zero-float assertions in scripts/phase28_classical_exploitation.py)"
+sources = ["notes/phase28/classical-expansion-exploitation.md"]
+
+[[barrier]]
+id = "BA-43"
+name = "Universal Frobenius quiet-band laws and unconditional CC-50 blocking across contracting polynomial kernels"
+category = "actual_restriction"
+registry_ids = ["GF-72", "CC-50"]
+expansion_ids = ["EA-07", "EA-41", "EA-42", "EA-44", "EA-45"]
+benchmarks = ["BC-08", "BC-09", "BC-22", "BF-23", "BF-24"]
+target_property = "sublinear reduced denominator growth (log q_N = o(N)) for fixed contracting polynomial-kernel expansions of ln 2, π, ζ(3) and Catalan's constant G"
+blocked_mechanism = "Fixed single-pole, multipole, arctan, unary multivariate and Apéry polynomial-kernel series (seeking zero reduced-denominator rate to escape CC-50)"
+statement = "For every contracting integer polynomial kernel P ∈ ℤ[t] (deg P = d, P(a) = c ≠ 0, p ∤ c, p^2 > d M), quiet-band primes (d (M mod p) < p) obey the Frobenius congruence p S_M(P; a) ≡ S_{⌊M/p⌋}(P; a) (mod p) (with quadratic-character sign (−1/p) for arctan π and squared-pole Catalan G, and ALL-band cubic self-similarity p^3 A_M ≡ A_{⌊M/p⌋} (mod p) for Apéry EA-07), forcing an unconditional positive reduced-denominator lower rate ρ_low(P) ≥ C_quiet(d)/R(P) > 0 and unconditional CC-50 blocking everywhere; for unshifted ln 2 approximants, liminf (log q_N)/N ≥ 0.193911."
+witness_or_bound = "Unconditional ρ_low ≥ 0.040304 and T_N ≤ 47.86 log_2 q_N (EA-41); T_N ≤ 1747.09 log_2 q_N (Machin π, EA-44); 3/2 ≤ liminf (log q_N)/N ≤ limsup ≤ 2 and T_N ≤ 7.60 log_2 q_N (Apéry ζ(3), EA-07); ρ_low ≥ 0.233174 (Catalan G, EA-45)."
+bypass_conditions = "Escaping positive reduced-denominator rate requires adaptive N-dependent shifted families (EA-42 reaches O(N / log N) = o(N), still far above CC-50's O(log N) requirement)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked by 9,532 zero-float assertions in scripts/phase28_classical_exploitation.py)"
+sources = ["notes/phase28/classical-expansion-exploitation.md"]
+
+[[barrier]]
+id = "BA-44"
+name = "Jacobsthal doubling-map local Palm-mean sign barrier for Euler's square E_2^2"
+category = "information_limitation"
+registry_ids = ["GF-74", "GF-53"]
+expansion_ids = ["EA-18"]
+benchmarks = ["BC-29", "BF-08"]
+target_property = "improving the unconditional binary digit-frequency lower bound c_* = 1/(4 K) (> 0.114825293) for E_2^2 via local sign-cancellation inputs"
+blocked_mechanism = "Local Palm-mean sign models equipped with upper sieve constant K > 7/4, all four local 2-point sign cancellations and local r-point vanishing on (0, 1/(K ρ))"
+statement = "GF-53's sharpness of 1/(4 K) extends to every K > 7/4 (covering GF-74's β-sieve constant K_{1/2}^β ∈ [2.17722061862, 2.17722061865], which yields c_* > 0.114825295084); moreover, the Jacobsthal doubling-map model proves that even imposing all four local 2-point sign cancellations plus local r-point vanishing on (0, 1/(K ρ)) still admits a limiting mass of exactly 1/(4 K) in the local Palm-mean sign model."
+witness_or_bound = "Exact Jacobsthal doubling-map witness matching all local 2-point and r-point cancellations on (0, 1/(K ρ)) while attaining mass exactly 1/(4 K) (≈ 0.114825295 at K = K_{1/2}^β)."
+bypass_conditions = "Beating 1/(4 K_{1/2}^β) requires either lowering K via level of distribution θ > 1/2 for η(12τ)^2 sign remainders or imposing genuinely non-local / multi-scale sign constraints beyond the local Palm-mean model."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase28_modular_reciprocal.py)"
+sources = ["notes/phase28/modular-reciprocal-boundaries.md", "notes/phase28/reviews/audit-0-euler-beta-sieve.md"]
+
+[[barrier]]
+id = "BA-45"
+name = "Valuation-displacement X^{o(1)} and Genus–Pall barriers for Θ_3(2^{−k})^3, Θ_3(2^{−k})^4 and Σ σ(n) 2^{−n}"
+category = "actual_restriction"
+registry_ids = ["GF-74"]
+expansion_ids = ["EA-17", "EA-21", "EA-23"]
+benchmarks = ["BC-35", "BC-36", "BC-43", "BF-13"]
+target_property = "positive-density bounded-tail isolation and digit-mass transfer for Θ_3(2^{−k})^3, Θ_3(2^{−k})^4 and Σ σ(n) 2^{−n}"
+blocked_mechanism = "Bounded-tail isolation on 2-adic valuation displacements and local/global Genus–Pall bounding of r_3(n) = 3-squares coefficients"
+statement = "A valuation-displacement X^{o(1)} barrier blocks positive-density bounded-tail isolation for both Θ_3(2^{−k})^4 and BC-43 (Σ σ(n) 2^{−n}); for Θ_3(2^{−k})^3, the exact Pall local exponent is α_3 = (2 ln 2)/(3 ln 3) ≈ 0.420620 with unconditional global Genus–Pall bounds G(m) < 3 m^{5/12} and O_ε(m^{1/3 + ε}) alongside a Siegel right-tail floor m^{1/6 − ε} 2^{−H(m)}, blocking bounded-carry isolation at every fixed stretch k."
+witness_or_bound = "Exact Pall local exponent α_3 = (2 ln 2)/(3 ln 3) ≈ 0.420620; global Genus–Pall upper bounds 3 m^{5/12} and O_ε(m^{1/3 + ε}); Siegel right-tail floor m^{1/6 − ε} 2^{−H(m)} (respecting Heath-Brown 1999 O_ε(X^{21/32 + ε}) error scope)."
+bypass_conditions = "Requires global cancellation of carries across growing widths H(m) ~ (1/2) log_2 m rather than isolated valuation displacements."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase28_modular_reciprocal.py; Siegel floor uses Siegel 1935)"
+sources = ["notes/phase28/modular-reciprocal-boundaries.md", "C. L. Siegel, Acta Arith. 1 (1935) 83–86"]
+
+[[barrier]]
+id = "BA-46"
+name = "Universal simultaneous (0, r/D) run-length barrier and T_b-invariance defect conservation for reciprocal δ_{1/2}"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-74", "GF-63"]
+expansion_ids = ["EA-36", "EA-38"]
+benchmarks = ["BF-10", "BF-25"]
+target_property = "realizing δ_{1/2} (and δ_{r/D}) as the unique base-b limit measure of reciprocals 1/x (x ∈ M_b) via signed band products"
+blocked_mechanism = "Simultaneous constant-run engineering near (0, r/D) in prime-power bases b = p^e ≥ 3, and iterated signed-power-of-b cyclotomic band products (including Φ_6/Φ_3)"
+statement = "In every prime-power base b = p^e ≥ 3, every irrational x > 0 satisfies the universal simultaneous (0, r/D) run-length barrier L ≤ M + C; moreover, T_b-invariance defect conservation rules out δ_{1/2}-realization for ALL 48 signed-power-of-b band products satisfying the summable-loss condition Δ(y_1) > Σ_{k ≥ 2} E_k / l_k (extending GF-63's refutation of iterated Φ_6/Φ_3 in base 3, where first-scale defects persist at density ≥ 16/(75 l_1) at distance ≈ 1/3 from 1/2)."
+witness_or_bound = "Universal run cap L ≤ M + C; defect conservation excluding all 48 summable-loss signed band products (GF-63: ≥ 16/(75 l_1) defect density for iterated Φ_6/Φ_3)."
+bypass_conditions = "Realizing δ_{r/D} requires abandoning summable-loss periodic band products (GF-74 F3.3 constructs badly-approximable witnesses x ∈ Bad realizing δ_{r/D} with W_1 = O_b((log N)/N), though x ∉ M_b)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase27_constructive_modular.py and scripts/phase28_modular_reciprocal.py)"
+sources = ["notes/phase28/modular-reciprocal-boundaries.md", "notes/phase27/constructive-modular-boundaries.md"]
+
+[[barrier]]
+id = "BA-47"
+name = "Three-parameter shifted q-Padé polytope barrier pinning P_b constant runs at (4/3)N"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-74", "GF-55"]
+expansion_ids = ["EA-19"]
+benchmarks = ["BC-32", "BF-14"]
+target_property = "beating the (4/3)N constant-run length bound for Euler's partition constant P_b = 1/E_b within q-Padé approximation"
+blocked_mechanism = "General 3-parameter shifted q-Padé linear forms for E_b and P_b = 1/E_b"
+statement = "Over the entire 3-parameter shifted q-Padé polytope for E_b, the run-length slope satisfies (q − e_P)/(ℓ + e_P) ≥ 4/3 identically, with unique equality at the unshifted Bundschuh point (0, 1, 0), proving that (4/3)N + O(√N) is the exact sharp constant-run ceiling of the entire 3-parameter shifted q-Padé method for P_b."
+witness_or_bound = "Exact polytope minimum (q − e_P)/(ℓ + e_P) = 4/3 uniquely attained at (0, 1, 0)."
+bypass_conditions = "Beating the (4/3)N run slope for P_b requires going outside 3-parameter shifted q-Padé forms (for example, higher-order Hermite–Padé or non-Padé modular/q-series methods)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; checked zero-float in scripts/phase28_modular_reciprocal.py)"
+sources = ["notes/phase28/modular-reciprocal-boundaries.md", "notes/phase26/classical-constants-and-nonlinear-boundaries.md"]
+
+[[barrier]]
+id = "BA-48"
+name = "Failure of Richard Isaac's Condition (TU) for base-2 simple normality of square roots (Ralf Stephan, arXiv:2610.21899)"
+category = "transfer_counterexample"
+registry_ids = []
+expansion_ids = ["EA-10", "EA-11", "EA-12", "EA-32"]
+benchmarks = ["BC-01", "BC-02", "BC-03", "BF-22"]
+target_property = "base-2 simple normality of √s (for non-square integers s ≥ 2) via Richard Isaac's 2006 tail-invariance reduction"
+blocked_mechanism = "Isaac's Condition (TU) (arXiv:math/0512404, 2005/2006): the claim that the upper frequency of the binary digit 1 in √ν along any subsequence depends only on the tail of the dyadic expansion of ν"
+statement = "In an external unrefereed preprint (arXiv:2610.21899, Oct 15, 2026), Ralf Stephan refutes Richard Isaac's Condition (TU) already for the full sequence via two proofs: (1) an elementary proof by contradiction under (TU)_1 constructing a Liouville square whose shift +1/4 violates (TU)_1, and (2) a measure-theoretic proof pushing a base-8 Cantor measure forward under g(ω) = √(ω²/4 + 1/4) and invoking Mosquera–Shmerkin (Fourier decay of smooth images) and Davenport–Erdős–LeVeque (simple normality almost everywhere), with Kaufman cited in Remark 4.5 for the ratio-1/8 Cantor measure decay estimate. This refutes Isaac's proposed reduction path to base-2 simple normality of √s without deciding simple normality of √2 itself."
+witness_or_bound = "Refutation already along the full sequence (elementary contradiction under (TU)_1 without exhibiting a standalone counterexample, plus almost-every-point counterexamples for the base-8 Cantor measure); leaves simple normality of √2 (BC-01) completely open."
+bypass_conditions = "Simple normality of √s cannot be deduced by claiming dyadic tail-invariance of digit-1 frequencies under ν ↦ √ν; any viable route must confront the global nonlinear carry coupling of the square-root map."
+evidence_level = "External input"
+lean_scope = "External unrefereed preprint (NOT in this repository's Lean kernel and NOT peer-reviewed): Stephan (arXiv:2610.21899, Appendix A) reports Lean 4 machine verification of both proofs, where Proof 1 uses only standard Lean axioms and Proof 2 takes exactly two external axioms: Mosquera–Shmerkin Theorem 4.1 (MS.fourierDecay_smoothImage) and Davenport–Erdős–LeVeque Theorem 4.2 (DEL.ae_simplyNormal_of_fourierDecay)."
+sources = ["R. Stephan, Isaac's Condition (TU) is false, arXiv:2610.21899 (Oct 15, 2026, unrefereed preprint)", "R. Isaac, On the simple normality to base 2 of the square root of s, for s not a perfect square, arXiv:math/0512404 (2005/2006)"]
+
+[[barrier]]
+id = "BA-49"
+name = "Zero-slack empirical-mixture 4/11 reduction for mixed-prime Stoneham products"
+category = "equivalence_reformulation"
+registry_ids = ["ST-35"]
+expansion_ids = ["EA-34"]
+benchmarks = ["BC-50", "BF-03"]
+target_property = "improving D^+(α(2, 3) α(2, 5); 2) ≤ 4/11 or proving normality of mixed-prime Stoneham products"
+blocked_mechanism = "Bounding D^+(α(B, p) α(B, q)) via empirical-mixture discrepancy over subsequential rational-cycle mixtures σ(w) = (1 − Σ w_c) λ + Σ w_c ν_c"
+statement = "For every mixed-prime Stoneham product x = α(B, p) α(B, q) with distinct odd primes p < q not dividing B, the upper discrepancy D^+(x) equals max_{w ∈ W} Δ(σ(w)) identically over subsequential rational-cycle mixtures; for α(2, 3) α(2, 5), breaking the 4/11 ceiling is strictly equivalent (zero slack) to proving an exact density upper bound for integral plateau residues under the interference index ι_∞(2; 3, 5) = 2."
+witness_or_bound = "Exact single-shape maximum M_{p,q} attained with zero slack at D^+ ≤ 4/11 + 2.85 × 10^{−10} for α(2, 3) α(2, 5)."
+bypass_conditions = "Lowering D^+ below 4/11 (or proving normality D^+ = 0) is strictly equivalent to ruling out integral plateau residue weights w_c > 0 in the subsequential rational-cycle mixture polytope W."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.Phase17DiscrepancyBounds.{general_single_shape_one_one_max, general_single_shape_one_one_attained} verify the exact single-shape maximum and attainment; the empirical-mixture limit theorem and 4/11 reduction are on paper."
+sources = ["notes/phase17/mixed-product-orbits.md"]
