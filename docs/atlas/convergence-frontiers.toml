@@ -536,7 +536,7 @@ source = "Positive BBP brackets for π, with A_m consisting of the first m terms
 tail_bound = "The scaled tail lies strictly between 16^(−3) and 16^(−1). It is below 16^(−2) exactly at a hold."
 expansion_ids = ["EA-04"]
 evidence = "Paper proof"
-reference = "notes/phase34/classical.md#1-π-at-native-hexadecimal-shifts"
+reference = "notes/phase34/classical.md"
 
 [[observable]]
 id = "CO-14"
@@ -560,7 +560,7 @@ id = "CO-15"
 name = "Native hexadecimal BBP advances and zero crossings"
 frontier_ids = ["CV-27"]
 registry_ids = ["GF-148"]
-barrier_ids = []
+barrier_ids = ["BA-65"]
 definition = "At each advance test whether the next positive BBP bracket changes the integer prefix at fixed hexadecimal scale."
 calibration = "A hold occurs at the explicit shifts in GF-148. Away from holds the one-digit residual exceeds 16^(−2)."
 dependence = "The position of the integer boundary depends on the actual rational numerator, beyond the individual row increments and most local denominator data."

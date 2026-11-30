@@ -7,7 +7,7 @@
 schema_version = 1
 status_as_of = "Phase 34"
 category_count = 5
-record_count = 64
+record_count = 65
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1052,3 +1052,19 @@ bypass_conditions = "Show that the actual least residues leave the anchored zero
 evidence_level = "Paper proof"
 lean_scope = "The residue relations and test reduction are written. The tested exclusions are finite."
 sources = ["notes/phase34/factorial-coupling.md", "notes/phase34/factorial-residue-followup.md"]
+
+[[barrier]]
+id = "BA-65"
+name = "Native BBP crossing placement under a common prime-band translation"
+category = "information_limitation"
+registry_ids = ["GF-148"]
+expansion_ids = ["EA-04"]
+benchmarks = ["BC-08"]
+target_property = "Infer a native hexadecimal crossing of the actual π frontier."
+blocked_mechanism = "Use the BBP row increments, reduced denominators and local principal parts outside the specified prime band alone."
+statement = "A common rational translation at a chosen sufficiently large scale preserves those data on the prescribed row window while allowing the crossing to be repositioned."
+witness_or_bound = "The translation grid uses primes congruent to 1 modulo 4 in the band (6m,7m). The exact finite check at stage 256 realizes every stated crossing choice."
+bypass_conditions = "Use an arithmetic condition tied to the prescribed numerator or a coupling across scales that constrains the actual initial phases."
+evidence_level = "Paper proof"
+lean_scope = "The scale-local construction is written. The tested crossing placements are finite certificates."
+sources = ["notes/phase34/classical.md"]

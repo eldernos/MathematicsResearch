@@ -988,7 +988,7 @@ discrepancy_status = "strict_upper_bound"
 digit_frequency_status = "nontrivial_bound"
 barrier_status = "barrier_proved"
 evidence = "paper"
-discrepancy_summary = "GF-134 proves positive lower frequency of every fixed word of signed E₊(2) and strict upper discrepancy in every fixed power-of-two radix. The complete counts are uniform in the stated short windows. The arithmetic uses published short-interval progression and upper-sieve inputs. GF-57 is the separate Lean disjunctivity theorem. Binary simple and full normality remain open."
+discrepancy_summary = "GF-134 proves positive lower frequency of every fixed word of signed E₊(2) and strict upper discrepancy in every fixed power-of-two radix. The complete counts are uniform in the stated short windows. The arithmetic uses published short-interval progression and upper-sieve inputs. GF-57 is the separate Lean disjunctivity theorem. The exact coefficient a₊(n) = (1 − v_2(n)) τ_odd(n) from GF-28 is zero exactly for n ≡ 2 (mod 4). Binary simple and full normality remain open."
 registry_ids = ["GF-28", "GF-35", "GF-36", "GF-40", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-134"]
 external_sources = [
   "Borwein 1991: Σ 1/(qⁿ + r) is irrational for integers q ≥ 2 and rational r ≠ 0 with r ≠ −qⁿ; here q = 2, r = 1",

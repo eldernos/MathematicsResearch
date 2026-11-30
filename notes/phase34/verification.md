@@ -8,6 +8,10 @@ Hail built both new Lean modules with Lean 4.36.0. The module authors independen
 
 The generated declaration directory lists 2,631 theorems and lemmas. The axioms of the seven new audited statements were checked in the module work. The full integrated log also checks the existing archive and the fixed roster memberships. Independent AI reviews are distinct from human peer review.
 
+## Integration gate corrections
+
+The full gate on `4d51f5096ea9aded607ccffad6b1e6f0f0a15524` exposed metadata regressions. The signed benchmark entry now retains the exact GF-28 coefficient formula in its new distribution summary. The native BBP frontier uses a file reference, and the crossing observable points to the recorded prime-band translation barrier. The barrier-atlas schema now names Phase 34. The separate Lean, declaration-index, Phase 34 certificate and archive checks on that first commit passed. The gate is rerun on the corrected commit to verify the combined result.
+
 ## Full-suite reproduction
 
 On Hail at the exact research commit, use the pinned Lean dependencies. Run:
