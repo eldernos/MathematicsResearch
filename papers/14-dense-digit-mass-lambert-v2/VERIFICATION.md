@@ -12,12 +12,12 @@ TZ=UTC SOURCE_DATE_EPOCH=1795996800 FORCE_SOURCE_DATE=1 \
 ```
 
 - TeX Live 2026, pdfTeX 1.40.29, latexmk 4.90.
-- Both clean builds succeeded. `cmp` found byte-identical 33-page letter PDFs, each 660,595 bytes. SHA-256 `f1a5e4ad28e974da17cd4d2004a9065f5aeb5e8c2dd4a44276da5667dd33fa1d`.
+- Both clean post-review builds succeeded. `cmp` found byte-identical 33-page letter PDFs, each 660,629 bytes. SHA-256 `ebb7e2ba15ca2158ada6416a9d83b095cf8dbb34acd3b5a25991e1040ceebecc`.
 - `pdfinfo` confirmed the manuscript title and author Christopher Anderson. Final TeX logs had no overfull boxes or unresolved citations or references. Twelve underfull box diagnostics remain in the inherited typesetting.
-- All pages were rendered with Poppler at 120 dpi and visually inspected, including the revised equations, tables, proofs and bibliography. The rendered margins and page numbers are intact. PDF link annotations were checked for the new proof notes and Lean locations, the pinned Mira Cult claim and the Perelli–Pintz–Salerno citation.
+- All pages of the author build were rendered with Poppler at 120 dpi and inspected, including the revised equations, tables, proofs and bibliography. After the link repairs, the renders of pages 1, 16 and 33 matched the corresponding integration-checkout renders byte for byte. The PDF annotations carry the corrected Mira Cult directory and the signed proof pin `009e72099bf784857a92b5818b791b89df4c6102`. The earlier Lean source pins and Perelli–Pintz–Salerno citation still apply.
 
 ## Evidence checks
 
 - Verified 183 Lean citation instances against the declaration lines in their four inherited commits and the Phase 33 commit, 12 pinned proof-note links, 66 distinct cross-reference targets and all 17 metadata claim IDs. The historical kernel checks are recorded in the [v1.1 verification map](../14-dense-digit-mass-lambert/VERIFICATION.md) and [Phase 33 verification](../../notes/phase33/verification.md).
 - Checked the displayed maximal progression estimate on pp. 529–530 in Perelli–Pintz–Salerno, including the Huxley–Iwaniec range above exponent $7/12$. The signed window quantifier and endpoint audit is in the [claim ledger](LEDGER.md#signed-window-quantifier-audit). [Published article](https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0/)
-- The Hail portal check passed for 310 registered results and 272 Markdown files, including the candidate's ledger and verification record. The candidate uses existing registered results.
+- The Hail portal check of the author build covered 310 registered results and 272 Markdown files. The integration receipt records the scope of the later combined check. [Independent review and repairs](../../notes/consolidation-phase33/reviews.md#independent-public-claims-and-paper-xiv-review)

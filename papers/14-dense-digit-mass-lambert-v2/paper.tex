@@ -19,6 +19,7 @@
 \newcommand{\phaseXXIVcommit}{04969b91f0c897ce55d21cb62c6b2c5aa3affe97}
 \newcommand{\phaseXXVcommit}{c06c97dd7d942bdf46d727aa58309869af88d5e7}
 \newcommand{\researchcommit}{40fb4ef4b3e54a494bfcc5f9132d4896b45ee1c5}
+\newcommand{\signednotecommit}{009e72099bf784857a92b5818b791b89df4c6102}
 \newcommand{\proofnote}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\researchcommit/notes/#1}{#2}}
 % \commitref{hash}: the full 40-hex commit, breakable anywhere, linked to its GitHub commit page.
 \newcommand{\commitref}[1]{\href{https://github.com/eldernos/MathematicsResearch/commit/#1}{\expandafter\nolinkurl\expandafter{#1}}}
@@ -964,7 +965,7 @@ The restriction $3\mid m'$ contributes a fraction $1/4+o(1)$ of incidence mass, 
 \[
 O_{\alpha,w}\!\left(\frac{1+\log^2(W+2)}{W}+e^{-16W}\right)+o_{N;W}(1).
 \]
-The last error is uniform in $H$ for fixed $W$. Choose $W$ using the fixed midpoint aperture before taking $N$ large. The chord bound, telescoping unit complex factors and Markov's inequality leave positive incidence mass inside the word cylinder. Cauchy--Schwarz with the full ordinary incidence second moment again gives $\gg_{\alpha,w}H$ distinct $n$. This is the deduction in the \proofnote{phase33/signed-isolation.md\#applying-the-reconstructed-marked-estimates}{signed proof}, using the all-window estimates in the reconstruction.
+The last error is uniform in $H$ for fixed $W$. Choose $W$ using the fixed midpoint aperture before taking $N$ large. The chord bound, telescoping unit complex factors and Markov's inequality leave positive incidence mass inside the word cylinder. Cauchy--Schwarz with the full ordinary incidence second moment again gives $\gg_{\alpha,w}H$ distinct $n$. This is the deduction in the \href{https://github.com/eldernos/MathematicsResearch/blob/\signednotecommit/notes/phase33/signed-isolation.md\#applying-the-reconstructed-marked-estimates}{signed proof}, using the all-window estimates in the reconstruction.
 
 For the ordinary shift $n-1$, the first digit has index $n$ and the last has index $n+\ell-1$. For the signed shift $n$ the respective indices are $n+1$ and $n+\ell$. Keep the original physical window for $n$ while counting incidences, then discard at most $\ell$ distinct starts at its right edge. This preserves a positive proportion after trimming, including at $H=N$. For a prefix of any sufficiently large length $M$, take $N=H=\lfloor M/2\rfloor$. The completed occurrences give a positive lower prefix frequency. Finally apply \Cref{thm:period} to $0^s1$ for each fixed $s$. The result bounds each fixed word away from zero, with constants that can depend on the word and $\alpha$. Exact limiting frequencies are unknown.
 \end{proof}
