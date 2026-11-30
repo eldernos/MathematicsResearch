@@ -208,6 +208,7 @@ source = "With a=α_k, ε=2^(−3t)/(3t), η=2^(−9t)/(9t), use the cubic recip
 tail_bound = "The leading residual is asymptotic to 2·2^(−12t)/(27α³t²); use the explicit next-term tail enclosure for finite certification."
 expansion_ids = ["EA-33"]
 reference = "notes/phase31/lambert-reciprocal.md"
+evidence = "Paper proof"
 
 [[frontier]]
 id = "CV-19"
@@ -455,7 +456,7 @@ id = "CO-11"
 name = "Distinct exact midpoint shifts in the signed Lambert series"
 frontier_ids = ["CV-24"]
 registry_ids = ["GF-115"]
-barrier_ids = []
+barrier_ids = ["BA-23"]
 definition = "Count binary shifts with an isolated actual divisor term at 3/8 or 5/8 modulo one, using the specified valuation classes."
 calibration = "Count distinct shifts and retain the prescribed sign. Measure the complementary residual separately."
 dependence = "The sites use the signed source coefficient. Its midpoint alone does not determine the complete shifted value."
@@ -466,4 +467,3 @@ countermodels = "An uncontrolled complementary term can move a midpoint outside 
 evidence = "Paper proof"
 limits = "The completed signed transition frequency remains open."
 reference = "notes/phase32/lambert-power-radices.md"
-evidence = "Paper proof"
