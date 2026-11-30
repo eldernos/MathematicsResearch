@@ -83,10 +83,12 @@ class Phase26Stage01CorrectionsTest(unittest.TestCase):
         cc20 = _load_cc()["CC-20"]
         cc21 = _load_cc()["CC-21"]
         bc37 = _load_constants()["BC-37"]
-        self.assertEqual(bc37["discrepancy_status"], "open")
-        self.assertEqual(bc37["digit_frequency_status"], "open")
         self.assertIn("residual", cc20["scope"])
         self.assertIn("residual", cc21["scope"])
+        self.assertEqual(bc37["discrepancy_status"], "strict_upper_bound")
+        self.assertEqual(bc37["digit_frequency_status"], "nontrivial_bound")
+        self.assertIn("GF-127", bc37["registry_ids"])
+        self.assertEqual(_load_gf()["GF-127"]["status"], "paper")
 
     def test_frontier_and_bf26_no_signed_k3_overstatement(self) -> None:
         frontier = (ROOT / "docs" / "benchmarks" / "classical-family-frontier.md").read_text(
