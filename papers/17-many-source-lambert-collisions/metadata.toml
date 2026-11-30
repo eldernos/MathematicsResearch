@@ -1,0 +1,45 @@
+id = "XVII"
+title = "Many-source collisions and digit deficits in squarefree Lambert series"
+short_title = "Many-source Lambert collisions"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-11-30
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11N25", "11N36", "11N60"]
+keywords = ["Lambert series", "simple nonnormality", "prime factors", "sieve methods", "carries"]
+registry_ids = ["GF-116", "GF-117"]
+supersedes = ""
+research_commit = "40fb4ef4b3e54a494bfcc5f9132d4896b45ee1c5"
+lean_commit = "40fb4ef4b3e54a494bfcc5f9132d4896b45ee1c5"
+integration_base = "aff2b535d7d122d1c813bff94d0929f539bded94"
+abstract = """
+For fixed integers k ≥ 1 and m ≥ 2, every sufficiently large interval
+(x/2,x] contains at least c(k,m)x disjoint groups of m integers of diameter
+at most √(log log x) on which ks − ω(s) is constant. Here ω counts distinct
+prime divisors. Exact small-prime counts, a two-sided CRT sieve and a bound
+on the conditional mean of omitted counts force coincidences in ordinary
+interval counts. The binary one-frequency of the squarefree-index Lambert
+value E*(4) is eventually bounded strictly below one half. The ternary
+mean digit of the sum of 3^(ω(s)−s) is eventually bounded strictly below one.
+Both digit deficits are fixed positive constants of unspecified size."""
+
+[evidence]
+arithmetic = "Paper proof"
+digit_consequences = "Lean-supported paper proof"
+finite_carry = "Kernel-verified"
+finite_checks = "Finite certificate"
+older_dyadic_asymptotic = "External input"
+older_input = "Tao–Teräväinen, arXiv:2512.01739v2, Theorem 3.1(ii)"
+lean_declaration = "NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Codex drafted this manuscript from the Phase 33 proof and its recorded AI reconstruction and performed the build, citation and rendered-page checks."
+review_status = "Independent human specialist review is outstanding. Cross-model review is not independent human peer review."

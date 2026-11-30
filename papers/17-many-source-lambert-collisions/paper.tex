@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Many-source collisions and digit deficits in squarefree Lambert series},
+  pdfauthor={Christopher Anderson},pdfsubject={Ordinary counts of coincident prime-factor shifts}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\proofref}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/40fb4ef4b3e54a494bfcc5f9132d4896b45ee1c5/#1}{#2}}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Many-source collisions and digit deficits\\[2pt]
+in squarefree Lambert series\par}
+\vspace{8pt}
+\makebyline{1.0}{30 November 2026}
+\end{center}
+
+\begin{abstract}
+Let $\omega(s)$ count the distinct prime divisors of $s$. For fixed
+integers $k\ge1$ and $m\ge2$, every sufficiently large interval
+$(x/2,x]$ contains at least $c_{k,m}x$ disjoint groups of $m$ integers
+of diameter at most $\sqrt{\log\log x}$ on which $ks-\omega(s)$ is
+constant. We prescribe the small-prime counts at many nearby integers
+and bound, on this same event, the mean number of omitted primes.
+A repeated omitted count gives an exact collision. A second moment
+counts the starting points, and each selected integer determines its
+own starting point. Applied to the squarefree-index Lambert value at
+$4$, pairs of equal binary columns force the one-frequency below
+$1/2$ by a fixed positive amount at every sufficiently long prefix.
+Triples give a fixed mean-digit deficit in a ternary series with
+squarefree divisor weights.
+\end{abstract}
+
+\section{Two digit deficits and the collision theorem}
+Write $\mu$ for the M\"obius function and put $\omega(1)=0$. Consider
+\begin{equation}\label{eq:values}
+ E^*(4)=\sum_{a\ge1}\frac{\mu(a)^2}{4^a-1},
+ \qquad
+ X_3=\sum_{a\ge1}\frac{\mu(a)^2\,2^{\omega(a)}}{3^a-1}.
+\end{equation}
+The $j$th digit of the fractional part of $X$ in radix $b$ is
+$d_j(X;b)=\lfloor b^j X\rfloor-b\lfloor b^{j-1}X\rfloor$ for $j\ge1$.
+This selects the terminating expansion at radix rationals. Simple
+normality means that each digit has limiting frequency $1/b$.
+
+\begin{mainthm}[Digit deficits]\label{thm:digits}
+There are constants $\delta_2,\delta_3>0$ such that for every
+sufficiently large integer $N$,
+\[
+ \frac{\#\{1\le j\le N:d_j(E^*(4);2)=1\}}{N}
+       \le \frac12-\delta_2,\qquad
+ \frac1N\sum_{j=1}^N d_j(X_3;3)\le 1-\delta_3 .
+\]
+Thus $E^*(4)$ is simply nonnormal in radix two and $X_3$ is simply
+nonnormal in radix three.
+\end{mainthm}
+
+Expanding each denominator in a geometric series gives a sum over
+divisors of the new index $s$. A squarefree divisor chooses a subset
+of the distinct primes of $s$. The sum of its weights equals
+$2^{\omega(s)}$ in the first series and $(1+2)^{\omega(s)}$ in the second.
+Consequently, for the \emph{column} $q_k(s)=ks-\omega(s)$,
+\begin{equation}\label{eq:raw}
+ E^*(4)=\sum_{s\ge1}2^{-q_2(s)},\qquad
+ X_3=\sum_{s\ge1}3^{-q_1(s)} .
+\end{equation}
+Each source $s$ contributes one unit to its column. For instance,
+$q_2(29)=q_2(30)=57$, since $29$ is prime and $30=2\cdot3\cdot5$.
+Likewise $64=2^6$, $65=5\cdot13$ and $66=2\cdot3\cdot11$ all give
+$q_1(s)=63$. Each pair in radix two or triple in radix three pays for
+one carry. The question is how often such groups can be selected
+without counting a source twice.
+
+\begin{mainthm}[Disjoint sources in ordinary interval counts]\label{thm:groups}
+Fix integers $k\ge1$ and $m\ge2$. There are $c_{k,m}>0$ and $x_0(k,m)$
+such that for every integer $x\ge x_0(k,m)$, the integers in $(x/2,x]$
+contain at least $c_{k,m}x$ pairwise disjoint $m$-element subsets $G$
+with
+\[
+ \max G-\min G\le H,\qquad q_k(s)=q_k(t)\quad(s,t\in G),
+ \qquad H=\lfloor\sqrt{\log\log x}\rfloor .
+\]
+Different groups may occupy the same column.
+\end{mainthm}
+
+In particular, at $k=m=2$ this counts pairs $s,s+d$ with
+$1\le d\le H$ and $\omega(s+d)-\omega(s)=2d$. Throughout, $\log$
+denotes the natural logarithm. The probability on base integers $n$
+is uniform counting on $(x/2,x-H]\cap\mathbb Z$, whose cardinality is
+$x/2+O(H+1)$. The restriction keeps all chosen sources inside the
+interval of Theorem~\ref{thm:groups}. Constants and thresholds may
+depend on fixed $k,m$. No averaging over $x$ will enter the proof.
+
+\section{Prescribing the small prime factors}
+Put $L=\log\log x$ and $a_0=\lfloor L\rfloor$. Fix an integer
+$K\ge256$. Its choice for general $m$ is made in
+Section~\ref{sec:moments} before $x$ tends to infinity. Set
+\[
+ \beta=(10^6K^2)^{-1},\qquad z=x^\beta,\qquad
+ \omega_z(s)=\sum_{p\le z}\ind_{p\mid s}.
+\]
+For a set $S$ of $r$ distinct offsets in $\{0,\ldots,H-1\}$, let
+\begin{equation}\label{eq:atom}
+ A_S=\{\omega_z(n+i)=a_0+ki\ \text{for every }i\in S\},
+ \qquad R_i=\omega(n+i)-\omega_z(n+i).
+\end{equation}
+On $A_S$ the true column of $n+i$ is $kn-a_0-R_i$. We shall
+first show that the truncated equalities survive a bound on their
+combined hit-prime product. This bound allows a sieve both above and
+below on the sampling interval.
+
+\paragraph{Prime sums.}
+We use the two Mertens estimates, with an absolute constant $B$,
+\begin{equation}\label{eq:mertens}
+ \sum_{p\le y}\frac{\log p}{p}=\log y+O(1),\qquad
+ \sum_{p\le y}\frac1p=\log\log y+B+O(1/\log y).
+\end{equation}
+For completeness, put $\vartheta(t)=\sum_{p\le t}\log p$. The primes
+in $(h,2h]$ divide $\binom{2h}{h}\le4^h$ for integer $h\ge1$.
+Summing the resulting bound over dyadic intervals gives
+$\vartheta(t)=O(t)$. Thus
+$\sum_{p^a\le t}\log p=O(t)$, since the terms with $a\ge2$ sum to
+$O(\sqrt t\log t)$. In
+$\log(\lfloor y\rfloor!)=\sum_{p^a\le y}\lfloor y/p^a\rfloor\log p$,
+removing the floors costs $O(y)$. Division by $y$ and comparison of
+the logarithmic sum with its integral give $\log y+O(1)$ on the left.
+The contribution from $a\ge2$ after division is bounded by
+$\sum_{h\ge2}\log h/[h(h-1)]$. This proves the first estimate.
+Partial summation with weight $1/\log t$ gives the second, since
+the integral of the bounded error against $dt/(t\log^2t)$ has tail
+$O(1/\log y)$. See also \cite[Theorems 13 and 15]{mertens}.
+
+\paragraph{The residue model.}
+Independently for each prime $p\le z$, choose a uniform residue $u_p$
+modulo $p$. The $i$th coordinate of the vector $V_p$ is
+$\ind_{u_p=-i\bmod p}$. Write $\PP_*,\EE_*$ for this model and use
+the same notation $A_S$ for its corresponding event. All labels in
+one residue class hit together. In particular these coordinates are
+generally dependent at a single prime.
+
+\begin{lemma}[Uniform local law]\label{lem:local}
+For $1\le r=|S|\le2K$, put $y_i=(a_0+ki-L)/\sqrt L$. Uniformly in $S$,
+\begin{equation}\label{eq:local}
+ \PP_*(A_S)=L^{-r/2}
+ \left((2\pi)^{-r/2}\exp\left(-\tfrac12\sum_{i\in S}y_i^2\right)+o(1)\right).
+\end{equation}
+The same formula holds conditional on any one specified $u_p$, with
+error uniform in the prime and its chosen residue.
+\end{lemma}
+
+\begin{proof}
+Order the labels in $S$. Each component of $\sum V_p$ has mean
+$L+O_\beta(1)$ and variance $L+O_\beta(1)$ by \eqref{eq:mertens}.
+For two different components the covariance per prime is $-1/p^2$
+when their classes differ and $1/p-1/p^2$ when they agree. The
+latter primes divide a nonzero difference of size at most $H$.
+The absolute value of the total covariance is
+$O(1+\sum_{p\le H}1/p)=o(L)$. Also
+$\sum_p\EE_*\|V_p-\EE_*V_p\|^3=O_r(L)$, since a hit has probability
+at most $r/p$ and the vector norm is bounded in fixed dimension.
+The logarithm of the centered characteristic function at
+$t/\sqrt L$ therefore tends to $-\|t\|^2/2$ on bounded $t$-sets.
+Taylor's cubic remainders sum to $O_r(\|t\|^3/\sqrt L)$, and the
+quadratic terms give the stated covariance limit.
+
+For $p>2(H+r)$, the zero vector has mass $1-r/p\ge1/2$ and each unit
+vector has mass $1/p$. In $1-|\phi_p(\theta)|^2$, where $\phi_p$ is the
+characteristic function of $V_p$, pair the zero and each unit vector
+in both orders. This gives at least
+$p^{-1}\sum_i(1-\cos\theta_i)$. The large primes have reciprocal sum
+$L-o(L)$ by \eqref{eq:mertens}. Multiplying moduli and using
+$1-u\le e^{-u}$ gives, for some $c>0$,
+\[
+ \left|\prod_{p\le z}\phi_p(\theta)\right|
+ \le \exp\left(-cL\sum_i(1-\cos\theta_i)\right),
+ \qquad \theta\in[-\pi,\pi]^r .
+\]
+After $\theta=t/\sqrt L$ this is bounded by $\exp(-c'\|t\|^2)$
+on the rescaled cube. Lattice Fourier inversion now gives
+\eqref{eq:local}, since the inverse transform of $e^{-\|t\|^2/2}$ is the
+Gaussian density, and replacing the mean by $L$ changes the rescaled
+target by $O_\beta(1/\sqrt L)$. Convergence in the inversion integral
+is uniform since the target phase has modulus one. Fixing one $u_p$
+deletes one bounded increment and adds a fixed vector. The means
+change by $O_r(1)$, the covariance limit and the dominating bound
+persist, and all estimates are uniform in this choice.
+\end{proof}
+
+Let $D_S$ be the squarefree product of \emph{all} primes $p\le z$
+hitting at least one offset. Since $|y_i|\le k+o(1)$, the leading
+Gaussian density has a positive minimum for these fixed dimensions.
+The conditioned and unconditioned local probabilities in
+Lemma~\ref{lem:local} thus have ratio $1+o(1)$. By Bayes' rule,
+summing over the at most $r$ hit residues at $p$ gives
+$\PP_*(\{p\mid D_S\}\mid A_S)\le(1+o(1))r/p$. Consequently
+\begin{equation}\label{eq:retain}
+ \EE_*[\log D_S\mid A_S]\le(1+o(1))r\beta\log x,\qquad
+ C_S=A_S\cap\{D_S\le x^{1/12}\}.
+\end{equation}
+For $r=K$, Markov's inequality discards at most
+$(1+o(1))12K\beta<0.01$ of the atom. In particular
+$\PP_*(C_S)\ge0.99\PP_*(A_S)\gg_{k,K} L^{-K/2}$.
+
+\section{An interval sieve for complete hit patterns}
+A pattern on $S$ specifies the primes dividing $D_S$ and, for each
+of them, the hit residue. At every other prime through $z$ it prescribes
+avoidance of all hit residues. The patterns are disjoint.
+Write $\PP$ for ordinary arithmetic probability on the base interval.
+
+\begin{lemma}[Two-sided comparison]\label{lem:sieve}
+Let $\mathcal C$ be any union of complete patterns on $1\le r\le2K$
+offsets with $D_S\le x^{1/6}$. Uniformly in the offsets and the family,
+\begin{equation}\label{eq:sieve}
+ 0.99\PP_*(\mathcal C)-O_K(x^{-1/2})
+ \le \PP(\mathcal C)\le 1.01\PP_*(\mathcal C)+O_K(x^{-1/2}).
+\end{equation}
+For any offset $i\in S$ there are nonnegative error bounds $e_\ell$ such that
+\begin{equation}\label{eq:extra}
+ \PP(\mathcal C\cap\{\ell\mid n+i\})
+ \le 1.01\,\PP_*(\mathcal C)/\ell+e_\ell,\qquad
+ \sum_{z<\ell\le x^{1/10}} e_\ell=O_K(x^{-1/2}),
+\end{equation}
+where $\ell$ runs through primes.
+\end{lemma}
+
+\begin{proof}
+Choose a constant $P>4K+2$ so large that
+$\sum_{w<p\le w^2}1/p\le2$ for every $w\ge P$, by
+\eqref{eq:mertens}. Refine each pattern by specifying the exact
+residue at \emph{every} prime up to $P$. This multiplies the number
+of assignments by at most a constant. Above $P$ impose the hit
+residues of the pattern. For the remaining primes $p$ the number of
+forbidden classes is $\nu(p)=|\{-i\bmod p:i\in S\}|\le r$.
+Group them into the nonempty bands
+\[
+ z^{2^{-j-1}}<p\le z^{2^{-j}},\qquad j=0,1,\dots,\qquad p>P.
+\]
+There are $O(\log\log x)$ bands. In the final clipped band the upper
+endpoint is at most $P^2$ if its lower endpoint is below $P$.
+In every band $\mu_j=\sum_p\nu(p)/p\le2r$. As $\nu(p)/p<1/2$,
+the model mass $v_j=\prod_p(1-\nu(p)/p)$ of avoidance is at least
+$e^{-2\mu_j}\ge e^{-4r}$.
+
+If $h_j$ primes in band $j$ hit a forbidden class, let $a_j=\ind_{h_j=0}$.
+Define the even and odd Bonferroni polynomials
+\[
+ U_j=\sum_{t=0}^{m_j}(-1)^t\binom{h_j}{t},\qquad
+ B_j=\sum_{t=0}^{m_j-1}(-1)^t\binom{h_j}{t},\qquad m_j=100r+2j .
+\]
+The alternating binomial identity gives $B_j\le a_j\le U_j$ and
+$U_j-B_j=\binom{h_j}{m_j}\ge0$. In the model the expectation of
+that gap is at most $\mu_j^{m_j}/m_j!$, by expansion over distinct
+primes. Thus its ratio to $v_j$ is at most
+$t_j=e^{4r}(e/50)^{100r+2j}$.
+The geometric series gives $T=\sum_jt_j<10^{-3}$ for $r\ge1$.
+
+To avoid multiplying possibly negative lower bounds, use the pointwise
+inequalities
+\begin{equation}\label{eq:bonferroni}
+ \prod_j U_j-\sum_j(U_j-B_j)\prod_{a\ne j}U_a
+ \ \le\ \prod_j a_j\ \le\ \prod_j U_j .
+\end{equation}
+Indeed, telescope $\prod U_j-\prod a_j$ one factor at a time, then
+bound all other nonnegative factors by $U_a$. Conditional on the
+prescribed residues, the bands in the model are independent.
+The mean of the upper polynomial is at most $e^T\prod v_j$.
+It is also at least $\prod v_j$, and the sum subtracted from it
+has mean at most $Te^T\prod v_j$. Hence the two polynomials bound
+the model mass within factors $0.99$ and $1.01$. Multiplication by
+the probability of the prescribed residues restores the mass of
+the refined pattern. A supplementary test modulo $\ell>z$
+multiplies each model main term by $1/\ell$.
+
+It remains to justify summation of the arithmetic errors in these
+polynomials. Each monomial chooses at most $m_j$ distinct sieve
+primes in band $j$, giving a squarefree product
+\[
+ e\le z^{\sum_{j\ge0}(100r+2j)2^{-j}}
+   =z^{200r+4}\le x^{1/100},
+\]
+since $r\le2K$ and $\beta=(10^6K^2)^{-1}$. The primes of $e$
+determine their bands. Its coefficient has absolute value at most
+one plus the number of bands, including all the correction terms
+in \eqref{eq:bonferroni}. There are at most $r^{\omega(e)}$ ways to
+choose its forbidden residues. For a fixed $D_S$ the number of
+required hit assignments is at most $r^{\omega(D_S)}$ up to the constant
+for the tiny primes. For fixed $r$ and each $\epsilon>0$ one has
+$r^{\omega(v)}\ll_{r,\epsilon} v^\epsilon$, by separating primes
+smaller than $r^{1/\epsilon}$.
+
+The imposed moduli (the tiny part, hit primes above $P$, sieve primes,
+and the optional $\ell$) are coprime. The Chinese remainder theorem
+(CRT) equates the main term for each expanded class with its model
+probability. The integer count in a single class differs from the
+sample size divided by its modulus by at most one. After normalization
+this costs $O(1/x)$. Summing absolute errors over every $D_S\le x^{1/6}$,
+every $e\le x^{1/100}$ and even every test prime $\ell\le x^{1/10}$
+costs at most
+\begin{equation}\label{eq:error}
+ x^{-1+1/6+1/100+1/10+o(1)}=x^{-217/300+o(1)}=O_K(x^{-1/2}).
+\end{equation}
+This proves both inequalities of \eqref{eq:sieve} and the summed
+absolute remainder in \eqref{eq:extra}.
+\end{proof}
+
+\section{Recovering full counts and counting the groups}\label{sec:moments}
+Take a $K$-element $S$. By \eqref{eq:retain} and the lower half of
+\eqref{eq:sieve}, $\PP(C_S)\gg_{k,K}L^{-K/2}$. The same retained
+event now serves as the conditioning event for omitted primes.
+There are at most ten prime divisors of $n+i\le x$ larger than
+$x^{1/10}$. For the others, sum \eqref{eq:extra} before dividing by
+$\PP(C_S)$. Equations \eqref{eq:mertens} and \eqref{eq:sieve} give,
+uniformly for $i\in S$,
+\begin{align}
+ \EE[R_i\mid C_S]
+ &\le 10+\frac{1.01\,\PP_*(C_S)}{\PP(C_S)}
+                \sum_{z<\ell\le x^{1/10}}\frac1\ell
+          +O_K\!\left(\frac{x^{-1/2}}{\PP(C_S)}\right) \notag\\
+ &\le 10+\frac{101}{99}\log\frac1{10\beta}+o(1).
+ \label{eq:omitted}
+\end{align}
+The sieve error vanishes even after division by the rare atom, since
+$K$ is fixed. The additive constant in the reciprocal-prime sum
+cancels when subtracting its values at the two power cutoffs.
+
+If each nonnegative integer occurs at most $m-1$ times among
+$(R_i)_{i\in S}$, sorting the list gives a minimum possible average
+\[
+ T_{K,m}=\frac1K\sum_{h=0}^{K-1}\left\lfloor\frac h{m-1}\right\rfloor .
+\]
+For $K=256$ the right side of \eqref{eq:omitted} is eventually
+less than $40$ (here $\log(10^5K^2)<25$).
+At $m=2$ one has $T_{256,2}=127.5$, and at $m=3$ one has
+$T_{256,3}=63.5$. For any other fixed $m$, choose $K\ge\max(256,m)$
+so that
+\[
+ T_{K,m}>11+\frac{101}{99}\log(10^5K^2).
+\]
+Such a choice exists because the left side grows linearly with $K$ for
+fixed $m$. Having fixed $K$, \eqref{eq:omitted} and Markov's inequality
+give a constant $\eta>0$ such that, conditional on $C_S$, the average
+of the $R_i$ is strictly below $T_{K,m}$ with probability at least
+$\eta$ for every sufficiently large $x$. Some $m$ residuals are then
+equal. By \eqref{eq:atom} these $m$ sources have the same true column.
+
+\paragraph{First and second moments.}
+For a sampled $n$ let $Z(n)$ count the $K$-element sets $S$ for
+which $C_S$ holds. Let $W(n)$ count those among them with an
+$m$-fold repetition. Since $H\sim\sqrt L$, for fixed $K$ we have
+\[
+ \EE W\ge\eta\sum_{|S|=K}\PP(C_S)
+       \gg_{k,K,m}\binom HK L^{-K/2}\gg_{k,K,m}1.
+\]
+For the second moment, two retained sets $S,S'$ have a union $U$
+of size $K\le r\le2K$. On their intersection $A_U$ holds and
+$D_U=\mathrm{lcm}(D_S,D_{S'})\le x^{1/6}$. Apply the upper half of
+\eqref{eq:sieve} to the family $A_U\cap\{D_U\le x^{1/6}\}$, then
+Lemma~\ref{lem:local} to its model majorant $A_U$. This gives
+$\PP(C_S\cap C_{S'})\ll_{k,K} L^{-r/2}$, including $S=S'$.
+There are $O_K(H^r)$ ordered pairs with this union size, obtained by
+choosing the union and then assigning membership in $S,S'$. Hence
+\[
+ \EE Z^2\ll_{k,K}\sum_{r=K}^{2K}H^r L^{-r/2}\ll_{k,K}1,\qquad
+ \PP(W>0)\ge\frac{(\EE W)^2}{\EE Z^2}\gg_{k,K,m}1,
+\]
+by Cauchy--Schwarz and $W\le Z$. This counts successful base
+integers even if one base supports many successful sets.
+
+\paragraph{Disjointness.}
+Select one group of $m$ coincident sources per successful base.
+For any selected $s=n+i$, the exact truncated target recovers its
+offset and its base through the identities
+\[
+ i=\frac{\omega_z(s)-a_0}{k},\qquad n=s-i.
+\]
+A source cannot occur in selections for two bases. Each selected
+group has diameter at most $H-1$, and all its members are in
+$(x/2,x]$. The cardinality of the base interval is asymptotic to $x/2$,
+so the lower probability just proved yields Theorem~\ref{thm:groups}.
+
+\section{Carries in the infinite series}
+Fix $b\ge2$ and $k\ge1$. Write $A_j=\#\{s\ge1:q_k(s)=j\}$ for
+the number of units arriving at column $j$ of
+$X=\sum_{s\ge1}b^{-q_k(s)}$. Since
+$0\le\omega(s)\le\log_2 s<s$ for integers $s\ge1$, all columns
+have positive indices and the series converges. Here and below
+$\log_2$ denotes the logarithm to base two.
+
+\begin{lemma}[Prefix identity with the full tail]\label{lem:carry}
+Define the integer carry into column $j$ by
+$c_j=\lfloor\sum_{t>j}A_t b^{j-t}\rfloor$ for $j\ge0$.
+Then $c_0=\lfloor X\rfloor$ and, for all $N\ge1$,
+\begin{equation}\label{eq:telescope}
+ \sum_{j=1}^N d_j(X;b)
+ =\sum_{j=1}^N A_j-(b-1)\sum_{j=0}^{N-1}c_j+c_N-c_0 .
+\end{equation}
+The raw sum is $N/k+O_k(\log(N+2))$, and
+$c_N=O_{b,k}(\log(N+2))$.
+\end{lemma}
+
+\begin{proof}
+Every $s\le N/k$ satisfies $q_k(s)\le N$. Conversely $ks\le N+\log_2 s$
+if $q_k(s)\le N$. As $\log_2 s\le s/2$ for $s\ge4$, this implies
+$s=O(N+1)$ and then $s\le N/k+O_k(\log(N+2))$. This proves the raw
+sum estimate. A source with $q_k(s)=t$ also satisfies $s\ge t/k$,
+so the same bounds give $A_t=O_k(\log(t+2))$. Weighting this bound
+geometrically in $t>N$ gives the claimed bound for $c_N$, since
+$\log(N+h+2)\le\log(N+2)+\log(h+1)$.
+
+The integer $\lfloor b^jX\rfloor$ equals the contribution of columns
+through $j$, in units of $b^{-j}$, plus $c_j$. Taking its difference
+from $b\lfloor b^{j-1}X\rfloor$ gives
+$A_j+c_j=d_j(X;b)+bc_{j-1}$. Summing over $1\le j\le N$ yields
+\eqref{eq:telescope}, with the integer part and the terminal carry
+both accounted for.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:digits}]
+Take $m=b$ in Theorem~\ref{thm:groups} and $x=\lfloor N/k\rfloor$.
+Every selected column has index $1\le j\le kx\le N$. If $v_j$
+of the source-disjoint groups occupy column $j$, then $A_j\ge bv_j$.
+The digit recurrence and $0\le d_j<b$ give
+$c_{j-1}=\lfloor(A_j+c_j)/b\rfloor\ge v_j$. Thus
+\[
+ \sum_{j=0}^{N-1}c_j\ge \sum_{j=1}^N v_j
+       \ge c_{k,b}\lfloor N/k\rfloor .
+\]
+Lemma~\ref{lem:carry} now gives
+\[
+ \frac1N\sum_{j=1}^N d_j(X;b)
+ \le \frac1k-\frac{b-1}{k}c_{k,b}
+      +O_{b,k}\!\left(\frac{\log(N+2)}N\right).
+\]
+At $(b,k)=(2,2)$ the mean digit is the one-frequency of $E^*(4)$
+by \eqref{eq:raw}. At $(b,k)=(3,1)$ it is the ternary digit mean of
+$X_3$. Simple normality would give mean $(b-1)/2$ in each case.
+Absorbing the vanishing term into the positive gap gives both
+inequalities for every sufficiently large $N$.
+\end{proof}
+
+\section{Comparison with the dyadic asymptotic}
+For the binary series, put $I=(x/2,x]\cap\mathbb Z$ and let
+$Y_x(s)=\#\{1\le d\le H:q_2(s+d)=q_2(s)\}$. This counts all partner
+shifts at a source and permits $s+d>x$. The selected pairs in
+Theorem~\ref{thm:groups} give
+$|I|^{-1}\sum_{s\in I}Y_x(s)\gg1$ for every sufficiently large $x$.
+The constant in this lower bound and the digit deficits in
+Theorem~\ref{thm:digits} remain unevaluated.
+
+An earlier argument \cite[section F1]{earlier} obtained a finer
+intensity on a restricted set of scales. For $x=2^h$ and $h$ in
+a set of positive integers of natural density one, it gives
+\begin{equation}\label{eq:older}
+ \frac1{|I|}\sum_{s\in I}Y_x(s)
+ \longrightarrow c_*=\frac1{2\sqrt\pi}\int_0^1 e^{-u^2}\,du .
+\end{equation}
+The measure inside this formula is ordinary counting on $I$.
+The density-one qualification applies to the \emph{exponents} $h$.
+The small-frequency part of a two-point Fourier integral yields the
+displayed constant. Controlling the remaining frequencies there uses
+Tao and Ter\"av\"ainen's quantitative correlation theorem
+\cite[Theorem 3.1(ii)]{tt}, cited in its preprint version. The
+many-source proof instead bounds the omitted counts on a specified
+truncated event. It proves the all-prefix classification independently
+of that input, while \eqref{eq:older} retains its preprint dependency.
+An earlier bound placed the one-frequency below
+$1/2-a/(\log N)^6$ for some $a>0$ and all large $N$
+\cite[section F1]{earlier}. That inequality allows a limiting
+one-frequency of $1/2$.
+
+\section*{Formal verification and data availability}
+Theorem~\ref{thm:groups} has a written proof (\emph{Paper proof}).
+Theorem~\ref{thm:digits} is a
+\emph{Lean-supported paper proof}. The \emph{Kernel-verified} step is the
+\proofref{NormalityChecker/LambertTransitionWindows.lean?plain=1\#L656}{finite grouped-arrival carry inequality}.
+With $R(j)=A_{j+1}$, $c(j)=c_j$ and $d(j)=d_{j+1}(X;b)$ it reads
+\[
+ (b-1)\sum_{j=1}^N\left\lfloor A_j/b\right\rfloor
+ +\sum_{j=1}^N d_j(X;b)+c_0
+ \le \sum_{j=1}^N A_j+c_N .
+\]
+Its hypotheses are the recurrence and the digit range. The written
+argument supplies the sieve, the disjoint groups, and those hypotheses
+for the infinite series. The
+\proofref{notes/phase33/e-star.md?plain=1}{research proof},
+\proofref{notes/phase33/reviews/e-star.md}{AI reconstruction}, and
+\proofref{scripts/phase33_e_star.py?plain=1}{exact finite checks}
+are available at the research checkpoint. The \emph{Finite certificate}
+checks the sieve budgets, evaluates \eqref{eq:bonferroni} on $4096$
+configurations, and selects $559$ disjoint binary pairs at $x=32768$
+using the illustrative parameters $z=61$, $H=8$ and $a_0=1$.
+The all-prefix deficit follows from the asymptotic count in
+Theorem~\ref{thm:groups}.
+
+\section*{Use of AI tools}
+This manuscript was produced in an AI-assisted research project.
+Large language models proposed conjectures and proof strategies, wrote
+the proofs and the text, implemented the exact computations and Lean~4
+formalizations, searched the literature and reviewed drafts across
+several model providers. The repository owner directed the project
+and is responsible for its release. The Lean kernel checked the
+declaration identified above. The written proofs and literature
+comparisons have received AI review only. Independent human specialist
+review is outstanding. Cross-model review is not independent human
+peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
