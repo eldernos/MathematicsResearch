@@ -43,7 +43,7 @@ An expanded monomial has squarefree band modulus $e\le z^{8r+4}$. For each $D,e$
 Write $\gamma=(1+\eta)/(1-\eta)=1001/999$. At most one prime above $\sqrt x$ divides a source. Tests in $z<p\le\sqrt x$ multiply the model mass of the retained event by $1/p$. Hence the conditional mean number of prime factors above $z$ is at most $1+\gamma\log(11K)+o(1)$. Inside $z$, summing the power tests bounds the conditional mean of $\sum_{p\le z,\ p\nmid M}\sum_{a\ge2}1_{p^a\mid n+i}$ by
 
 ~~~math
-\left(\gamma\,rac{11}{6}+o(1)\right)\sum_p\frac1{p(p-1)} < 2
+\left(\gamma\,\frac{11}{6}+o(1)\right)\sum_p\frac1{p(p-1)} < 2
 ~~~
 
 for all large $x$. To see the factor $11/6$, upper bound the mass of the eligible patterns hitting $n+i$ at $p$ by the mass without the $D$ cutoff, $(1+o(1))\prod_{j\in S} a_j/p$. Use the retained lower bound in the denominator, and $\sum_p1/(p(p-1))\le\sum_{n\ge2}1/(n(n-1))=1$. For $p>z$ the event of any square divisibility has unconditioned probability $O_M(z^{-1}+x^{-1/2})$ by elementary counting. Its conditional probability is $o(1)$ after dividing by the retained target mass. On that event the sum of the extra exponents of primes above $z$ is at most $1/\beta$. This proves

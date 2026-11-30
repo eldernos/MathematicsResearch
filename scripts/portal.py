@@ -1390,7 +1390,7 @@ def markdown_files():
     files = [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
     files += sorted((ROOT / "docs").rglob("*.md"))
     files += sorted((ROOT / "notes").glob("*.md"))
-    for phase in ("phase18", "phase19"):
+    for phase in ("phase18", "phase19", "phase34"):
         files += sorted((ROOT / "notes" / phase).rglob("*.md"))
     files += sorted((ROOT / "papers").rglob("*.md")) if (ROOT / "papers").exists() else []
     files += sorted((ROOT / ".github").rglob("*.md")) if (ROOT / ".github").exists() else []

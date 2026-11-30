@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 33"
+status_as_of = "Phase 34"
 category_count = 5
-record_count = 61
+record_count = 64
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1004,3 +1004,51 @@ bypass_conditions = "Use constraints tied to the prescribed initial numerator ra
 evidence_level = "Paper proof"
 lean_scope = "The common-lift obstruction is written."
 sources = ["notes/phase33/factorial.md"]
+
+[[barrier]]
+id = "BA-62"
+name = "All short-window word frequencies allow zero strong dimension"
+category = "information_limitation"
+registry_ids = ["GF-133"]
+expansion_ids = []
+benchmarks = []
+target_property = "Infer positive finite-state information or binary simple nonnormality from full-support short-window word counts."
+blocked_mechanism = "Use only the positive lower frequencies of fixed words and a coarse middle-interval bias."
+statement = "A computable simply normal binary control has positive lower frequency of every word even on all stated power-long windows, and both finite-state dimensions zero."
+witness_or_bound = "Periodic templates approach a full-support countable mixture with binary mean one half and vanishing normalized aligned block entropy."
+bypass_conditions = "An argument needs a uniform information-rate input or arithmetic constraints on the actual word law beyond individually positive frequencies."
+evidence_level = "Paper proof"
+lean_scope = "The periodic-template construction and entropy argument are written."
+sources = ["notes/phase34/word-frequency-control.md"]
+
+[[barrier]]
+id = "BA-63"
+name = "Squarefree multi-one planting requires simultaneous exact arrivals"
+category = "information_limitation"
+registry_ids = ["GF-135", "GF-137"]
+expansion_ids = ["EA-15"]
+benchmarks = []
+target_property = "Force a completed squarefree Lambert word with several ones by planting several dyadic terms."
+blocked_mechanism = "Prescribe truncated count atoms while allowing bounded omitted changes to move the proposed arrival columns."
+statement = "The truncated local comparison does not determine a lower bound for the joint event of several exact columns and simultaneous exclusion of competitors."
+witness_or_bound = "A conditional countermodel preserves the truncated comparison. With one exact anchor and other terms movable by two columns, there is a placement with no 11."
+bypass_conditions = "A lower arithmetic count on the simultaneous exact-arrival event can be combined with the available same-event residual bound."
+evidence_level = "Paper proof"
+lean_scope = "The exact-event reduction and obstruction are written."
+sources = ["notes/phase34/squarefree-word-groups.md"]
+
+[[barrier]]
+id = "BA-64"
+name = "Nested Euler residue tests on an eventually zero factorial packet"
+category = "information_limitation"
+registry_ids = ["GF-139", "GF-153"]
+expansion_ids = ["EA-02"]
+benchmarks = []
+target_property = "Exclude eventual zero blocks for the actual factorial source in one prescribed radix."
+blocked_mechanism = "Use the signed residue recurrences as independent tests across successive stages."
+statement = "Zero packets force a very narrow Euler residue interval at their start. The tests propagated at later stages are nested and still need an estimate for the actual least residues."
+witness_or_bound = "Exact arithmetic excludes the tested binary starts. The common factorial lift cannot also fit both consecutive Euler denominators and errors at the stated precision."
+bypass_conditions = "Show that the actual least residues leave the anchored zero interval infinitely often."
+evidence_level = "Paper proof"
+lean_scope = "The residue relations and test reduction are written. The tested exclusions are finite."
+sources = ["notes/phase34/factorial-coupling.md", "notes/phase34/factorial-residue-followup.md"]

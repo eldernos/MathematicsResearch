@@ -158,6 +158,7 @@ public import NormalityChecker.NafGeometricTransfer
 public import NormalityChecker.HankelDeterminants
 public import NormalityChecker.ToeplitzDeterminants
 public import NormalityChecker.LambertDisjunctivity
+public import NormalityChecker.PositivePowerRadix
 public import NormalityChecker.ExpansionArchitecture
 public import NormalityChecker.Base256Lambert
 public import NormalityChecker.ReciprocalPeriodicity
@@ -168,6 +169,7 @@ public import NormalityChecker.ConvergenceRuns
 public import NormalityChecker.CoupledInnovationCertificate
 public import NormalityChecker.ModularHyperbolaBijection
 public import NormalityChecker.InnovationInformation
+public import NormalityChecker.MarkedListCapacity
 public import NormalityChecker.TaylorInnovationTails
 public import NormalityChecker.CapTwoJointWeyl
 public import NormalityChecker.GuardedTranslations

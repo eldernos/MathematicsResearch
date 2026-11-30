@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2624 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2631 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,10 +11,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 213 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 216 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 539 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 543 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3309,6 +3309,16 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`InnovationInformation.collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147) [GF-112](results.md#gf-112) | Symmetrizing the two off-diagonal masses only decreases collision energy. |
 | [`InnovationInformation.collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153) [GF-122](results.md#gf-122) | Adding an exceptional nonnegative subdistribution costs at most its mass in the square root of collision probability. |
 
+### MarkedListCapacity
+
+[`NormalityChecker/MarkedListCapacity.lean`](../NormalityChecker/MarkedListCapacity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`MarkedListCapacity.columnMassEnvelope_le_iff`](../NormalityChecker/MarkedListCapacity.lean#L28) [GF-140](results.md#gf-140) | An upper bound for the envelope is exactly a bound for all admissible column subsets. |
+| [`MarkedListCapacity.selectedRowMass_le`](../NormalityChecker/MarkedListCapacity.lean#L36) [GF-140](results.md#gf-140) | For any selected true rows, add their exceptional mass to the lesser of the total good mass and the arithmetic column envelope at the sum of their capacities. |
+| [`MarkedListCapacity.selectedRowMass_le_exception_add_min`](../NormalityChecker/MarkedListCapacity.lean#L74) [GF-140](results.md#gf-140) | For a probability law at one mark, the selected rows have mass at most `ε + min (1 - ε) A(K)`, where `ε` is the full exceptional mass and `A(K)` is the… |
+
 ### ShellHistories
 
 [`NormalityChecker/ShellHistories.lean`](../NormalityChecker/ShellHistories.lean)
@@ -4251,7 +4261,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one`](../NormalityChecker/LambertTransitionWindows.lean#L574) [GF-106](results.md#gf-106) | The same inputs give strict upper binary discrepancy for `E(4)`. |
 | [`LambertTransitionWindows.binary_exit_count_balance`](../NormalityChecker/LambertTransitionWindows.lean#L581) [GF-113](results.md#gf-113) | Zero-to-one and one-to-zero counts differ by the endpoint digit change. |
 | [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget`](../NormalityChecker/LambertTransitionWindows.lean#L598) [GF-113](results.md#gf-113) | A single numerical budget for raw mass, terminal carry and empty windows controls the lower transition density without separately rounding the inputs. |
-| [`LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656) [GF-116](results.md#gf-116) [GF-117](results.md#gf-117) | Disjoint groups of radix-many raw arrivals each cost one unit of carry, even when several groups land at the same column. |
+| [`LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656) [GF-116](results.md#gf-116) [GF-117](results.md#gf-117) [GF-132](results.md#gf-132) | Disjoint groups of radix-many raw arrivals each cost one unit of carry, even when several groups land at the same column. |
 | [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L687) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
 | [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L731) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
 
@@ -4449,6 +4459,17 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`PellOstrowski.pell_doubling_max_dwell_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1595) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 max dwell bound:** for any `k = k_Pell(M) ≥ 2`, the doubling orbit can remain at `k` for at most `3` consecutive steps (i.e. |
 | [`PellOstrowski.pell_doubling_unbounded_jump_from_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1685) [GF-68](results.md#gf-68) | **Unbounded upward jumps exclusively from `k_Pell = 1`:** for every `k' ≥ 1`, there exists `M > 0` with `k_Pell(M) = 1` and `k_Pell(2M) = k'`. |
 | [`PellOstrowski.pell_orbit_jump_sixty_four`](../NormalityChecker/PellOstrowskiOrbit.lean#L1792) [GF-68](results.md#gf-68) | Concrete doubling jump directly on the `2^n` orbit: `2^6 = 64 = P₁ + P₃ + 2 P₅` (`k_Pell = 1`) jumps to `2^7 = 128 = 2 P₅ + P₆` (`k_Pell = 5`). |
+
+### PositivePowerRadix
+
+[`NormalityChecker/PositivePowerRadix.lean`](../NormalityChecker/PositivePowerRadix.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`PositivePowerRadix.completeWordStarts_two_pow_map`](../NormalityChecker/PositivePowerRadix.lean#L33) [GF-131](results.md#gf-131) | Multiplication by `s` bijects the complete base-`2^s` starts with the aligned complete binary starts for the same word. |
+| [`PositivePowerRadix.completeWordCount_spacer_le`](../NormalityChecker/PositivePowerRadix.lean#L52) [GF-131](results.md#gf-131) [GF-134](results.md#gf-134) | An aligned finite window loses at most the multiplicity factor `s` when transferring complete binary spacer occurrences to complete base-`2^s` occurrences. |
+| [`PositivePowerRadix.eventually_wordCount_two_pow_ge_mul`](../NormalityChecker/PositivePowerRadix.lean#L118) [GF-131](results.md#gf-131) | Every slope strictly below an eventual binary spacer slope is an eventual base-`2^s` prefix-count slope. |
+| [`PositivePowerRadix.eventually_wordFreq_two_pow_pos_of_spacer`](../NormalityChecker/PositivePowerRadix.lean#L149) [GF-131](results.md#gf-131) | A strictly positive eventual binary spacer slope yields positive lower prefix frequency for the encoded base-`2^s` word. |
 
 ### PrimeCancellation
 

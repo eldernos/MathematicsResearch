@@ -513,3 +513,61 @@ countermodels = "An all-neutral reset trajectory obeys the same canceled-lag law
 evidence = "Paper proof"
 limits = "The actual fixed-width Taylor collision gap remains open."
 reference = "notes/phase33/log-two.md"
+
+[[frontier]]
+id = "CV-26"
+name = "The two original factorial clocks in related radices"
+radix = 2
+orientation = "lower"
+stage = "Read each truncation on the original fine-radix stage and on the original power-radix stage. Keep the two aligned endpoints."
+source = "Factorial partial sums of e, paired in radices b and b^r with r≥2. The binary representative uses bases 2 and 4."
+tail_bound = "At each late fine endpoint the scaled residual is between b^(−3) and 1/b. The coarse endpoint differs from the fine endpoint by r−1 plus a residue modulo r."
+expansion_ids = ["EA-02"]
+evidence = "Paper proof"
+reference = "notes/phase34/factorial-coupling.md"
+
+[[frontier]]
+id = "CV-27"
+name = "Native hexadecimal BBP one-digit clock"
+radix = 16
+orientation = "lower"
+stage = "At shift n≥2, take the first m with the strict BBP upper tail enclosure at most 16^(−n−1)."
+source = "Positive BBP brackets for π, with A_m consisting of the first m terms."
+tail_bound = "The scaled tail lies strictly between 16^(−3) and 16^(−1). It is below 16^(−2) exactly at a hold."
+expansion_ids = ["EA-04"]
+evidence = "Paper proof"
+reference = "notes/phase34/classical.md#1-π-at-native-hexadecimal-shifts"
+
+[[observable]]
+id = "CO-14"
+name = "Strictly internal factorial pairs across both scheduled radices"
+frontier_ids = ["CV-26"]
+registry_ids = ["GF-139", "GF-153"]
+barrier_ids = ["BA-61", "BA-64"]
+definition = "Mark a stage if either original block is nonconstant. Count internal unequal adjacent rational digits inside the original blocks in the two radices."
+calibration = "The coarse interval includes the preceding fine endpoint and at least one whole coarse digit in the new fine block at all sufficiently late stages."
+dependence = "Read the same factorial truncation at both aligned physical endpoints. A consecutive Euler denominator pair supplies a separate constraint on common lifts."
+transfer = "The exact rule for consecutive unmarked stages and the true constant-run bound force at least logarithmically many marks through every prefix."
+count_required = "A separate actual estimate is needed to locate infinitely many pairs in one specified radix."
+controls = "Exact cross-radix stage comparisons and guarded Euler residue tests. Synthetic factorial lifts can still make both local readings constant without the Euler constraints."
+countermodels = "Denominator-preserving local lifts survive the two factorial readings but not both prescribed Euler denominators at sufficient precision."
+evidence = "Paper proof"
+limits = "The paired count gives no positive frequency and does not resolve an eventual-zero source at a prescribed radix."
+reference = "notes/phase34/factorial-coupling.md"
+
+[[observable]]
+id = "CO-15"
+name = "Native hexadecimal BBP advances and zero crossings"
+frontier_ids = ["CV-27"]
+registry_ids = ["GF-148"]
+barrier_ids = []
+definition = "At each advance test whether the next positive BBP bracket changes the integer prefix at fixed hexadecimal scale."
+calibration = "A hold occurs at the explicit shifts in GF-148. Away from holds the one-digit residual exceeds 16^(−2)."
+dependence = "The position of the integer boundary depends on the actual rational numerator, beyond the individual row increments and most local denominator data."
+transfer = "A calibrated crossing certifies the next hexadecimal digit zero. A complete run of two or more zeros starting at an advance forces a crossing."
+count_required = "An unbounded sequence of actual crossing shifts remains to be proved."
+controls = "34 actual finite crossings through shift 2048, checked against an independent Machin enclosure."
+countermodels = "A rational translation at a chosen scale can reposition crossings while retaining the stated denominator and local information outside one prime band."
+evidence = "Paper proof"
+limits = "Finite detections and comparison paths imply no infinite π digit recurrence."
+reference = "notes/phase34/classical.md"
