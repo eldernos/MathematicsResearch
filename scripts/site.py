@@ -539,7 +539,8 @@ Define signed <i>E</i><sub>+</sub>(<i>b</i>) by replacing −1 with +1 in the de
 Every fixed binary word has positive lower frequency in both ordinary <i>E</i>(2) and signed <i>E</i><sub>+</sub>(8).
 Their upper discrepancy is strictly below one in each fixed power-of-two radix. For ordinary <i>E</i>(4), upper binary discrepancy is at most 0.9945.</p>
 <p>Mira Cult established the ordinary <i>E</i>(2) word theorem in an unrefereed public argument. The project reconstructs it using published sieve inputs and extends the method to the signed value.
-Binary simple normality remains open for all three values. Signed <i>E</i><sub>+</sub>(8) is nonnormal in each power-of-two radix and is simply nonnormal in base 256 by a kernel-verified theorem.</p>"""),
+Binary simple normality remains open for all three values, and full normality remains open for ordinary <i>E</i>(2) and <i>E</i>(4).
+Signed <i>E</i><sub>+</sub>(8) is nonnormal in each power-of-two radix and is simply nonnormal in base 256 by a kernel-verified theorem.</p>"""),
     (("GF-87", "GF-110", "GF-122"), "Carry laws transfer digit information", """
 <p>Two individually insufficient innovation-frequency hypotheses can together determine exact digit frequencies under a calibrated convergence law.
 In every integer radix, the actual rational factorial-block source of <i>e</i> and its canonical digits have equal lower and strong finite-state dimensions.
@@ -550,13 +551,24 @@ A positive information rate for the actual factorial source remains open.</p>"""
 
 def flagship_sections(results):
     by_id = {r["id"]: r for r in results}
+    declarations, _ = portal.load_manifest()
     sections = []
     for ids, title, summary in FLAGSHIPS:
         sources = []
+        linked_proofs = set()
         for rid in ids:
             result = by_id[rid]
             sources.append(result_link(rid, f'{rid} · {EVIDENCE[result["status"]]}'))
-            sources.append(repo_link(result["proof"][0], f"{rid} proof"))
+            proof = result["proof"][0]
+            if proof not in linked_proofs:
+                sources.append(repo_link(proof, f"{rid} proof"))
+                linked_proofs.add(proof)
+        lead = by_id[ids[0]]
+        for declaration in lead.get("lean", [])[:1]:
+            entry = declarations[declaration]
+            sources.append(repo_link(f'{entry["file"]}#L{entry["line"]}', "Supporting Lean declaration"))
+        for script in lead.get("computation", [])[:1]:
+            sources.append(repo_link(script, "Exact reproduction"))
         sections.append(f'<section class="flagship"><h3>{title}</h3>{summary}'
                         f'<p class="proof-links">{" · ".join(sources)}</p></section>')
     return "\n".join(sections)
@@ -696,9 +708,10 @@ def results_page(results, base):
                          f'{entries(r for r in results if r["id"].startswith(key + "-"))}'
                          for key, (label, _) in portal.FAMILIES.items())
     _, declarations = portal.load_manifest()
+    module_count = sum(1 for _ in (portal.ROOT / "NormalityChecker").rglob("*.lean"))
     body = f"""
 <h1>Browse the research results</h1>
-<p>{len(results):,} registered results and {len(declarations):,} named Lean declarations.
+<p>{len(results):,} registered results, {len(declarations):,} named Lean declarations and {module_count:,} Lean source modules.
 Each registry entry links its proof and, where available, formal statements and exact reproduction scripts.</p>
 <p>{repo_link("docs/results.md", "Complete result registry")} · {repo_link("docs/theorems.md", "Lean declaration directory")} ·
 {repo_link("docs/survey.md", "Detailed mathematical survey")} · {repo_link("docs/research-objectives.md", "Standing objectives")}</p>

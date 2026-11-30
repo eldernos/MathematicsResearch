@@ -20,7 +20,7 @@ The work follows arithmetic representations through convergence, combines exact 
 
 ### A fixed binary digit deficit
 
-*Evidence: **Lean-supported paper proof** ([GF-116](docs/results.md#gf-116), [GF-117](docs/results.md#gf-117)).* Let μ be the Möbius function, and let ω(*n*) be the number of distinct prime factors of *n*. Define
+*Evidence: **Lean-supported paper proof** ([GF-116](docs/results.md#gf-116), [GF-117](docs/results.md#gf-117)). The arithmetic counting theorem has a paper proof.* Let μ be the Möbius function, and let ω(*n*) be the number of distinct prime factors of *n*. Define
 
 ```math
 E^*(4) = \sum_{m=1}^{\infty} \frac{\mu(m)^2}{4^m - 1}.
@@ -82,7 +82,7 @@ E(4) = \sum_{n=1}^{\infty} \frac{1}{4^n - 1},
 
 the upper binary discrepancy satisfies *D*<sup>+</sup>(*E*(4); 2) ≤ 1989/2000. A charged zero run certifies several distinct shifts away from zero, with a count that can be used at different tested arc lengths.
 
-*Scope.* Lean verifies the short lifted-orbit confinement: through a sufficiently short interval of lifts, a consecutive radix orbit stays on one integer branch. The all-prefix occupancy and the charged-run counts are the ordinary arithmetic of [GF-113](docs/results.md#gf-113). Binary simple and full normality of *E*(4) remain open.
+*Scope.* Lean verifies the short lifted-orbit confinement: through a sufficiently short interval of lifts, a consecutive radix orbit stays on one integer branch. The all-prefix occupancy and the charged-run counts come from written arguments in [GF-113](docs/results.md#gf-113), with the bound 1.339116 for the coefficient mean from a finite enclosure. Binary simple and full normality of *E*(4) remain open.
 
 [Lean: `radix_short_arc_lift_bound`](NormalityChecker/BinaryDiscrepancy.lean#L340) · [Proof](notes/phase33/ordinary-lambert.md) · [GF-118](docs/results.md#gf-118) · [GF-113](docs/results.md#gf-113)
 
@@ -98,7 +98,7 @@ One coupling is exact. Suppose two monotone half-place binary lower frontiers co
 | [GF-85](docs/results.md#gf-85) | Transitions are at most twice the zero innovations, plus two | Lean-supported paper proof | [note](notes/phase30/binary-low-innovations.md) |
 | [GF-86](docs/results.md#gf-86) | Exact innovation frequencies for three explicit binary sources | Paper proof | [note](notes/phase30/binary-low-innovations.md) |
 | [GF-87](docs/results.md#gf-87) | Two frontiers force frequency 1/5 for the word 100 | Kernel-verified | [note](notes/phase30/convergence-dynamics.md) |
-| [GF-88](docs/results.md#gf-88) | Taylor residuals of ln 2 lie between 1/8 and 4/15 | Paper proof | [note](notes/phase30/log-two-innovations.md) |
+| [GF-88](docs/results.md#gf-88) | Taylor residuals of ln 2 lie between 1/8 and 4/15 from stage 8 onward | Paper proof | [note](notes/phase30/log-two-innovations.md) |
 | [GF-89](docs/results.md#gf-89) | A refined logarithm comparison has a logarithmic-square disagreement count | Paper proof | [note](notes/phase30/coupled-frontiers.md) |
 | [GF-90](docs/results.md#gf-90) | BBP tails and factorial blocks have explicit phase laws | Paper proof | [note](notes/phase30/pi-factorial-algebraic.md) |
 | [GF-91](docs/results.md#gf-91) | Integer defects control ground-return gaps for √2, √3 and φ | Paper proof | [note](notes/phase30/pi-factorial-algebraic.md) |
@@ -118,7 +118,7 @@ Write *Q* for the probability that two independent draws of a word agree, and wr
 \sqrt{Q} \le \sqrt{K} \sqrt{Q_A} + \varepsilon.
 ```
 
-The same bound holds for the probability-weighted conditional collision norms that share a clock mark. With subexponential list size in the word length, the bound transfers a collision exponent at least the minimum of the source exponent and twice the exceptional exponent. The coefficient two is sharp.
+The same bound holds for the probability-weighted conditional collision norms that share a clock mark. With subexponential list size in the word length, the bound transfers a collision exponent at least the minimum of the source exponent and twice the exceptional exponent. The conditional version additionally uses a subexponential number of marks in the word length. The coefficient two is sharp.
 
 *Scope.* Lean proves the finite entropy split, the two-word collision comparison and the exceptional-mass inequality. The factorial application uses a sublinear number of exceptional boundaries and allows a linear corrected suffix. A positive lower information rate for the rational blocks of *e* remains open, and with it any digit law for *e* coming from this transfer. A separate written count, [GF-121](docs/results.md#gf-121), finds logarithmically many mixed factorial witnesses and leaves strict within-stage frequencies open.
 
