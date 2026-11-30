@@ -202,19 +202,19 @@ def main():
     h = recip_coeff(27)
     for n in range(28):
         assert h[n] % 3 == (-1) ** n % 3
-    # At pure powers of three the Lambert coefficient equals -h_r. Even the
-    # true absolute value leaves many integers in its GF-67 residue class.
+    # At pure powers of three the Lambert coefficient equals -h_r.
     witnesses = {}
-    for r in (9, 27):
+    for r, expected_value, expected_count in ((9, 190, 162), (27, 9019845586, 3188646)):
         modulus = 3 ** (1 + (r - 1) // 2)
-        value = h[r]
+        value = -h[r]
+        assert value == expected_value
         assert abs(value) <= 3 ** r
         residue = value % modulus
         bound = 3 ** r
         first = -((bound + residue) // modulus)
         last = (bound - residue) // modulus
         companions = last - first + 1
-        assert companions >= 100
+        assert companions == expected_count == 2 * 3 ** (r // 2)
         witnesses[r] = (value, modulus, companions)
 
     # a=1 reproduces GF-109 and makes both "at most 3a-2" intervals exact.
@@ -225,7 +225,7 @@ def main():
     assert all(e1[m - 1] == 1 for m in range(953, 972))
     assert e1[971] == 3
 
-    # a=2: inside [820D, 881D) the exponent reaches 0 and stays at most 1 nearby.
+    # a=2: inside [820D, 881D) depth one precedes the first tested depth zero.
     d2 = 27
     e2 = denominator_exponent(972 * d2)
     assert all(e2[m - 1] == 5 for m in range(783 * d2, 820 * d2))
@@ -233,7 +233,7 @@ def main():
     assert e2[972 * d2 - 1] == 6
     assert e2[23210 - 1] == 0
     assert 820 * d2 < 23210 < 881 * d2
-    assert max(e2[m - 1] for m in range(23185, 23211)) <= 1
+    assert all(e2[m - 1] == 1 for m in range(23185, 23210))
 
     positive, negative, covered = signed_gap_masses(pentagonal_square(20000))
     assert positive + negative == covered == 19998

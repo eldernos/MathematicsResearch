@@ -160,7 +160,7 @@ $$
 \equiv-\frac{(2a+1)!(2r-p)!}{(a!)^2(r!)^2}\pmod p.
 $$
 
-Multiplication by $p^3$ leaves the displayed $p^2$ correction. The other summands are integral at $p$ and vanish at this precision. [GF-72 original cubic congruence](../phase28/classical-expansion-exploitation.md#42-apérys-constant-ζ3-bc-22-unary-quiet-band-vs-all-band-apéry-ea-07-vs-ea-31)
+Multiplication by $p^3$ leaves the displayed $p^2$ correction. The other summands are integral at $p$ and vanish at this precision. [GF-72 original cubic congruence](../phase28/classical-expansion-exploitation.md#42-apérys-constant-zeta3-bc-22-unary-quiet-band-vs-all-band-apéry-ea-07-vs-ea-31)
 
 ### The upper denominator rate holds in natural density
 
@@ -200,7 +200,7 @@ $$
 \limsup_{m\to\infty}\frac{\log q_{2m}}{2m}=4.
 $$
 
-Along the paired binary frontier, $\log q_{M(N)}/N$ converges to $2$ in natural density of shifts, since the schedule has bounded multiplicity and $M(N)/N\to1/2$. The same conclusion holds for the reduced denominator of $2^N S_{M(N)}$, since scaling by $2^N$ preserves every odd prime and the removed $2$-part of $q_M$ has logarithm $O(\log M)$. This pins down the upper end of the Phase 28 sandwich even at the actual lower approximants. The limit along **all** stages remains open. A pointwise $o(M)$ estimate for the weighted missing primes in $(M,2M]$ is sufficient for that limit. The rational-orbit obstruction is quantitative for a density-one set of stages. It leaves the actual real residues and binary digit frequencies open. [GF-72 denominator sandwich](../phase28/classical-expansion-exploitation.md#42-apérys-constant-ζ3-bc-22-unary-quiet-band-vs-all-band-apéry-ea-07-vs-ea-31)
+Along the paired binary frontier, $\log q_{M(N)}/N$ converges to $2$ in natural density of shifts, since the schedule has bounded multiplicity and $M(N)/N\to1/2$. The same conclusion holds for the reduced denominator of $2^N S_{M(N)}$, since scaling by $2^N$ preserves every odd prime and the removed $2$-part of $q_M$ has logarithm $O(\log M)$. This pins down the upper end of the Phase 28 sandwich even at the actual lower approximants. The limit along **all** stages remains open. A pointwise $o(M)$ estimate for the weighted missing primes in $(M,2M]$ is sufficient for that limit. The rational-orbit obstruction is quantitative for a density-one set of stages. It leaves the actual real residues and binary digit frequencies open. [GF-72 denominator sandwich](../phase28/classical-expansion-exploitation.md#42-apérys-constant-zeta3-bc-22-unary-quiet-band-vs-all-band-apéry-ea-07-vs-ea-31)
 
 **Finite certificate.** Exact evaluation through $M=1024$ checks 5,128 cubic-layer congruences at primes $7\le p\le47$. It also checks the bound on consecutive cancellation pairs for every prime $7\le p\le1024$ across its entire upper half. In that range the largest exception count is four, attained at $p=197$.
 

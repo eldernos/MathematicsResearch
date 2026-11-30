@@ -24,7 +24,7 @@ $$
 \sum_{s\le n<t}a_n&=\sum_{s\le n<t}(\theta_n+\beta_n)+\theta_s-\theta_t.
 \end{aligned}
 $$
-Every visit in $V$ starts a true word $01$ or $001$. There are at most two per zero run, giving $V(N)\le\chi_N+O(1)$ for the number $\chi_N$ of binary digit changes up to $N$. The upper bound in CC-04 is $D^+(x;2)\le\max(2/3,1-\liminf\chi_N/N)$. [CC-04](../../NormalityChecker/SharpDiscrepancy.lean)
+Every visit in $V$ starts a true word $01$ or $001$, so it lies on one of the last two zeros of a run. Each completed zero run has one change entering it and one leaving it. The changes alternate, so the number of zero runs is at most $(\chi_N+1)/2$ up to a bounded endpoint error, where $\chi_N$ counts binary digit changes up to $N$. Thus $V(N)\le\chi_N+O(1)$. The upper bound in CC-04 is $D^+(x;2)\le\max(2/3,1-\liminf\chi_N/N)$. [CC-04](../../NormalityChecker/SharpDiscrepancy.lean)
 
 On $[B,2B)$ the forcing sum is $(B/4)\ln 2+O(k+1)$. Indeed, away from the hold the summand differs from $B/(4n)$ by $O(k/B)$, and the hold changes one bounded term. Summing completed blocks gives $B^{-1}\sum_{8\le n<B}\beta_n=(\ln 2)/4+O(k^2/B)$. Thus the proposed mean bound $0.8265=1653/2000$ gives
 $$
@@ -35,7 +35,7 @@ The exact neutral real orbit $\theta_n=1-R_n$ has dyadic mean $1-(\ln 2)/4+o(1)$
 $$
 D^+(x;2)\le 1-\frac{\delta}{2}=\frac{3653}{4000}+\frac{\ln 2}{8}<0.9999 .
 $$
-In this formula $1-\delta/2>2/3$. The strict numerical inequality uses $\ln 2<1733/2500$, which follows by taking the first three terms of $2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$ and bounding the tail by $2/[7\cdot3^7(1-1/9)]$. In particular $\delta/2>0.000106602429$. A small improvement uses both dyadic endpoints. For every $0<b<\delta$, eventually $V(N)\ge\max(bB,2bB-(2B-N))$, since $V$ increases by at most one per step. Division by $N$ and minimization at $N=(2-b)B$ give ordinary lower density at least $\delta/(2-\delta)$.
+In this formula $1-\delta/2>2/3$. The strict numerical inequality only requires $\delta/2>1/10000$. Use $\ln 2<1733/2500$, which follows by taking the first three terms of $2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$ and bounding the tail by $2/[7\cdot3^7(1-1/9)]$. The exact replay separately encloses $\delta/2$ from below by $0.000106602429$ using a finer series bound. A small improvement uses both dyadic endpoints. For every $0<b<\delta$, eventually $V(N)\ge\max(bB,2bB-(2B-N))$, since $V$ increases by at most one per step. Division by $N$ and minimization at $N=(2-b)B$ give ordinary lower density at least $\delta/(2-\delta)$.
 
 ## Approach 1. Prime-centered approximation on the actual phase
 

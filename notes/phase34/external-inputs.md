@@ -126,7 +126,7 @@ $$
 
 with a constant *C*_*ν* coming from the bounded ratio |*b*|/|*a*|. Every exponent strictly between 2 and *ν* therefore occurs infinitely often for *e*, contradicting *μ*(*e*)=2. The symmetric argument gives *μ*(1/*e*) ≥ *μ*(*e*). Thus *μ*(1/*e*)=2. Theorem 1 of §1.5 and Theorem 1.3 of §1.6 apply to 1/*e*. ∎
 
-**Evidence.** Paper deduction. The inputs are Euler's continued fraction, Adamczewski's published theorem, and the Monatshefte article. No unrefereed preprint is used. The limsup for *e* and both statements for 1/*e* are not recorded in the Phase 33 benchmark entries BC-16 and BC-17. They do not alter those open statuses: BC-45, the Kempner–Fredholm number, has *μ*=2 by Shallit's bounded partial quotients and still satisfies *D*ₙ → 1.
+**Evidence.** Paper deduction from Euler's continued fraction and the published complexity theorems. Adamczewski's discussion following Corollary 2 already gives the divergence for every nonzero rational power of *e*, including 1/*e*. Bugeaud–Kim already give a lower limit of at least 9/8 and an upper limit of at least 8/7 for the normalized complexity at exponent two. The 4/3 bound improves the upper-limit bound and is an application newly recorded in the repository. The general 4/3 theorem was publicly available in October 2025, and historical priority for its application is open here. These complexity results leave the open distributional statuses of BC-16 and BC-17 intact. [Adamczewski, p. 110](https://adamczewski.perso.math.cnrs.fr/Complexity_Periods.pdf#page=4) · [Bugeaud–Kim, Theorems 1.4–1.5](https://doi.org/10.2422/2036-2145.201603_002) · [First Bugeaud–Kaneko–Kim version](https://arxiv.org/abs/2510.17177v1)
 
 For every algebraic irrational, Adamczewski–Bugeaud, Ann. of Math. **165** (2007), 547–565, already gives liminf *p*(*n*)/*n*=∞ in every integer base. Theorem 1.3 is weaker on that class. It gives no new classification of √2, √3, √5, or *φ*.
 
@@ -176,9 +176,9 @@ $$
 
 The right-hand side may be driven down to (1−*λ*)₊ by letting *ε*′ ↓ 0. If *λ* > 1, choose *ε*′ < *λ*−1. Then *λ* > *K*′−1, which is the emptiness range already proved for a fixed cap. ∎
 
-The same specialization applies to every base *b* ≥ 2 in place of 2, and to ln 3 and ln 10 under the same unrefereed theorem. It is a convergence statement about growing windows. GF-88 equates *D*⁺(ln 2; 2)<1 with a positive lower density of the innovations themselves. Theorem B does not provide that density. A single nonneutral symbol at scale *s* serves every window of length *s* that covers it, and there may be only *O*(log *N*) such symbols.
+The bare power-denominator distance estimate also applies to every integer base *b* ≥ 2 and to ln 3 and ln 10 under the same unrefereed theorem. Theorem B applies to the stated offset-two binary Taylor recurrence of ln 2. Other innovation trajectories require a corresponding recurrence and neutral-run identity. GF-88 equates *D*⁺(ln 2; 2)<1 with a positive lower density of the innovations themselves. Theorem B only counts growing windows containing one. A single nonneutral symbol at scale *s* serves every window of length *s* that covers it.
 
-Theorem 1.1 of §1.3, in the case of one logarithm and height at least 2ⁿ, returns
+In the single-logarithm case of Theorem 1.1 of §1.3, take *h*₀ to be the negative nearest integer to 2ⁿ ln 2 and *h*₁=2ⁿ. The height is 2ⁿ for *n*≥1, and the theorem gives
 
 $$
 |h_0+2^n\ln 2|\ge C\,(2^n)^{-1-\varepsilon},
@@ -188,13 +188,15 @@ which is the same dyadic distance, with an ineffective *C*. It does not improve 
 
 ## 5. The exponent does not decide the distribution
 
-**Theorem C.** Let *κ*=Σₖ≥₀ 2^{−2ᵏ}. Then *μ*(*κ*)=2, the binary digit 1 occurs only at the positions 2ᵏ, the word 111 does not occur, and *D*ₙ(*κ*; 2)→1. Nevertheless every integer *n* ≥ 1 has a power of two in the half-open interval [*n*, 2*n*). Every binary window of length *n* therefore contains a digit 1, while the number of digit changes through position *N* is *O*(log *N*).
+**Theorem C.** Let *κ*=Σₖ≥₀ 2^{−2ᵏ}. Then *μ*(*κ*)=2, the binary digit 1 occurs only at positions 2ᵏ, the word 111 does not occur, and *D*ₙ(*κ*; 2)→1. The length-*n* binary window after shift *n* contains exactly one digit 1. For the Taylor forcing of ln 2 there is a synthetic trajectory with underlying digit string *κ* that meets a nonneutral step in every length-*n* window for *n*≥8, yet has only *O*(log *N*) nonneutral steps.
 
-**Proof.** Shallit's continued fraction shows that the partial quotients are bounded, so *μ*(*κ*)=2. The binary support and the discrepancy are the recorded description of BC-45. For *n* ≥ 1 let *k* be the least integer with 2ᵏ ≥ *n*, so *n* ≤ 2ᵏ. If *k*=0, then *n*=1 and 2ᵏ=1<2. If *k*≥1 and 2ᵏ ≥ 2*n*, then 2ᵏ⁻¹ ≥ *n*, contradicting minimality of *k*. Thus 2ᵏ < 2*n*. The window of *n* digits beginning at position *n* contains position 2ᵏ and hence a digit 1. There are *O*(log *N*) powers of two up to *N*, and each contributes *O*(1) changes of digit. ∎
+**Proof.** Shallit's example with parameters 2 and 1 gives bounded partial quotients for 2*κ*, so *μ*(*κ*)=2. The binary support and discrepancy are the recorded description of BC-45. The next *n* positions after shift *n*, namely *n*+1 through 2*n*, contain exactly one power of two. For *n*≥2 this block also has a zero. Since infinitely many zeros and ones follow the block, ∥2ⁿ*κ*∥>2⁻ⁿ.
 
-Theorem C is the exact obstruction to reading a distributional classification out of §§2–4. The Kempner–Fredholm number satisfies the strongest exponent hypothesis used in those sections, and it satisfies the density-one window conclusion of Theorem B, while it lies in *K*₂, omits 111, and has upper discrepancy 1. A limsup factor-complexity bound of 4/3 is a statement about distinct blocks occurring somewhere. The expansion of *κ* has at least *n*+1 distinct blocks of length *n* and still omits a block. Positive topological entropy, positive lower frequency, and *D*⁺<1 are separate properties.
+Use the actual Taylor residuals *R*ₙ and forcing βₙ from GF-88, with synthetic phase θ₈={2⁸*κ*−*R*₈}. The recurrence gives θₙ={{2ⁿ*κ*}−*R*ₙ}. The GF-120 neutral-window identity would force ∥2ⁿ*κ*∥≤2⁻ⁿ on an all-neutral length-*n* window. Thus no such window occurs from *n*=8. If the next four binary digits of *κ* are 0000, then *y*ₙ={2ⁿ*κ*}<1/16 and *y*ₙ₊₁=2*y*ₙ<1/8. Both phases are below their corresponding residuals. Consequently 2θₙ+βₙ=2+2*y*ₙ−*R*ₙ₊₁ lies strictly between 1 and 2, and that step is neutral. Nonneutral starts must see a 1 among the next four positions, so there are only *O*(log *N*) such starts. [Shallit's example following Theorem 11](https://cs.uwaterloo.ca/~shallit/Papers/scf.pdf)
 
-The same witness answers the restricted-denominator question. The denominators of the convergent approximations to *κ* may be restricted to powers of two, or the partial quotients may be required to stay bounded, and *D*⁺ remains 1. GF-28 already records this barrier for ln 2 and for *e*. An exponent 2, effective or not, lies on the permitted side of that barrier.
+Theorem C exhibits the separation between the exponent hypothesis and distribution. Bugeaud–Kaneko–Kim gives the 4/3 complexity limsup for *κ* itself. Its synthetic Taylor trajectory satisfies the length-*n* window conclusion of Theorem B. Its binary expansion still lies in *K*₂ and omits 111. Positive topological entropy, positive lower frequency, and strict upper discrepancy are separate properties.
+
+The same witness supplies dyadic truncations of approximation exponent two and has bounded partial quotients. Its dyadic truncations at denominators 2^{2ᵏ} have error strictly greater than the reciprocal square of that denominator, so those truncations are distinct from its continued-fraction convergents. GF-28 already records a related limitation for ln 2 and *e*.
 
 ## 6. Where the determinant argument stops
 
