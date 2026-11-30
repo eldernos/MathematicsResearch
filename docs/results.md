@@ -5260,7 +5260,7 @@ For the prescribed power-of-two orbits of √2, √3 and φ, absolute norm defec
 
 In the binary expansion of ordinary E(4), each of 01 and 10 has lower frequency at least 2^(−17). Consequently the lower transition density is at least 2^(−16) and upper binary discrepancy is at most 1−2^(−16). More generally, for every r≥1 and k≥r+1, each of the mixed words consisting of r zeros followed by one, and one followed by r zeros, has positive lower frequency in E(2^k).
 
-**Scope.** Lean derives the strict discrepancy conclusion for the actual infinite series from its coefficient popcount mean and least-arrival empty-window hypotheses. The arithmetic estimates supplying those hypotheses and numerical constants are paper proofs. Simple normality of E(4), strict upper binary discrepancy for E(2) and E₊(8), and the published-input simple-nonnormality problem for E*(4) remain open.
+**Scope.** Lean derives the strict discrepancy conclusion for the actual infinite series from its coefficient popcount mean and least-arrival empty-window hypotheses. The arithmetic estimates supplying those hypotheses and numerical constants are paper proofs. Binary simple normality of ordinary E(4) remains open. GF-118 strengthens its discrepancy bound. GF-127 and GF-128 establish strict discrepancy for E(2) and E₊(8), and GF-116 gives a fixed binary digit deficit for the distinct squarefree-index E*(4).
 
 - **Lean:** [`erdosBorwein_four_discrepancy_lt_one`](../NormalityChecker/LambertTransitionWindows.lean#L574) · [`erdosBorwein_four_transitionDensity`](../NormalityChecker/LambertTransitionWindows.lean#L567)
 - **Fully qualified:** `NormalityChecker.LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one`, `NormalityChecker.LambertTransitionWindows.erdosBorwein_four_transitionDensity`
@@ -5448,7 +5448,7 @@ For each of the two specified GF-115 midpoint families of E₊(8), a set of shif
 
 **Evidence:** Written proof
 
-For each fixed binary word and each fixed a>7/12, every sufficiently late moving window of length H with N^a≤H≤N in ordinary E(2) contains a positive proportion of complete occurrences of that word. In particular each binary digit has positive lower frequency and D⁺(E(2);2^s)<1 for each fixed s≥1.
+For each fixed binary word and each fixed 7/12<a≤1, every sufficiently late moving window of length H with N^a≤H≤N in ordinary E(2) contains a positive proportion of complete occurrences of that word. In particular each binary digit has positive lower frequency and D⁺(E(2);2^s)<1 for each fixed s≥1.
 
 **Scope.** Mira Cult's pinned public ordinary result is independently reconstructed in writing, with a different backward prime-bank cutoff. The published analytic inputs are short-interval Bombieri–Vinogradov and upper-bound sieving. The lower bound depends on the fixed word. Limiting normality and simple normality remain open.
 
@@ -5462,7 +5462,7 @@ For each fixed binary word and each fixed a>7/12, every sufficiently late moving
 
 **Evidence:** Written proof
 
-Every fixed binary word has positive lower frequency in signed E₊(8), with a positive lower bound on complete occurrences in sufficiently late moving windows N^a≤H≤N for fixed a>7/12. Hence D⁺(E₊(8);2^s)<1 for every fixed s≥1.
+Every fixed binary word has positive lower frequency in signed E₊(8), with a positive lower bound on complete occurrences in sufficiently late moving windows N^a≤H≤N for fixed 7/12<a≤1. Hence D⁺(E₊(8);2^s)<1 for every fixed s≥1.
 
 **Scope.** The signed midpoint uses a subfamily of ordinary affine prime incidences. Signed magnitudes and valuations control both signs of the deficit on the same retained event. The reconstructed arithmetic proof uses published short-interval sieve inputs. Neither binary simple normality nor a growing-width uniform bound is proved.
 
