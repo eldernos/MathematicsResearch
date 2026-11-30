@@ -39,7 +39,7 @@ The fair selection lemma in §3 is stated for the fair binary code space only (a
 * **Figueira–Nies (2015)** is added to the bibliography and to the computable-normal-number comparison (Phase 29 audit m2).
 * **v1.0 Question 1** (computable cap two) is answered by Part I, with external input. v1.0 Question 2 (the elementary gap $M=13$) is answered in the repository by a longer block length in the same transfer-operator framework; this is recorded in a remark in Part II and in `VERIFICATION.md` but not reproduced, and no theorem of this manuscript depends on it.
 * **Baker–Banaji's Theorem 1.2** is quoted with its own definitions of IFS, non-triviality, contraction and analyticity, and checked against the arXiv text (v2). The grouped systems of Lemma 2.6 are verified to satisfy those hypotheses.
-* **Li's Theorem 1.5** is quoted with its quantifiers. The reading of "for all $\xi$ large enough" as a threshold independent of the phase and amplitude is stated explicitly (Remark 2.4) and listed among the points for specialist review.
+* **Li's Theorem 1.5** is quoted with its quantifiers. The uniform frequency threshold follows from the quantifier order in arXiv:1811.06484v2 (Remark 2.4).
 
 ## Not included, and where it lives
 

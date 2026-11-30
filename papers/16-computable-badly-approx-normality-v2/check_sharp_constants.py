@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Independent finite checks of the sharp paired-shift Lagrange constants (Section 8).
+"""Finite checks of the sharp paired-shift Lagrange constants (Section 6).
 
-Everything here is a finite computation with 120-digit decimal arithmetic or exact
-rationals.  It supports, and does not prove, the written arguments.
+The searches and constant comparisons use 120-digit decimal arithmetic.
+The convergent identity is checked separately with exact rationals.
 
     python3 -B check_sharp_constants.py
 
@@ -11,6 +11,7 @@ Exit status 0 means every assertion held.
 from decimal import Decimal, getcontext
 from fractions import Fraction
 from itertools import product
+from random import Random
 
 getcontext().prec = 120
 D = Decimal
@@ -27,13 +28,16 @@ assert c0 < cinf
 assert abs(m * (2 + m) - 1) < D(10) ** -100 and abs(M * (1 + M) - 1) < D(10) ** -100
 
 
-def cf_value(digits, tail_digit):
-    """[0; digits..., tail_digit repeated] truncated deep enough for 100-digit accuracy."""
-    seq = list(digits) + [tail_digit] * 400
-    x = D(0)
-    for a in reversed(seq):
+def finite_cf_value(digits, zero):
+    """Evaluate the finite continued fraction in the supplied arithmetic."""
+    x = zero
+    for a in reversed(digits):
         x = 1 / (a + x)
     return x
+
+
+def cf_value(digits, tail_digit):
+    return finite_cf_value(list(digits) + [tail_digit] * 400, D(0))
 
 
 def pair_digits(word):
@@ -63,7 +67,7 @@ for npairs in range(0, 8):
         for tail in (1, 2):
             digs = pair_digits(word) + [tail, tail]  # tail pairs are constant aa..., keep paired
             x = cf_value(digs, tail)
-            v, q = min_product(x, QMAX)
+            v, _ = min_product(x, QMAX)
             worst_all = min(worst_all, v)
             assert v >= c0 - D(10) ** -90, (word, tail, v)
             if len(word) >= 1 and word[0] == 1:
@@ -84,7 +88,6 @@ for k in range(1, 13):
     digs = pair_digits([1] * k + [2] * k + [1] * 3)
     x = cf_value(digs, 1)
     # convergents of x
-    p0, q0, p1, q1 = 0, 1, 1, 0  # (p_{-1}, q_{-1}) placeholders, handled below
     pm1, qm1, p, q = 1, 0, 0, 1   # p_{-1}/q_{-1}, p_0/q_0
     n = 2 * k                     # pivot is a_{2k+1}: the convergent q_{2k}
     for a in digs[:n]:
@@ -96,20 +99,19 @@ gap = prev - cinf
 assert gap < D("0.002"), gap
 
 # 4. Exact rational spot check of the reciprocal formula 1/(q_n|q_n x - p_n|) = a_{n+1} + tail + reversed.
-import random
-random.seed(7)
+random = Random(7)
 for _ in range(50):
     n = random.randint(1, 12)
     digs = [random.choice((1, 2)) for _ in range(n + 30)]
-    x = cf_value(digs, 1)
+    x = finite_cf_value(digs, Fraction(0))
     pm1, qm1, p, q = 1, 0, 0, 1
     for a in digs[:n]:
         pm1, qm1, p, q = p, q, a * p + pm1, a * q + qm1
     lhs = 1 / (q * abs(q * x - p))
-    tail = cf_value(digs[n + 1:], 1)
-    rev = D(qm1) / D(q)
+    tail = finite_cf_value(digs[n + 1:], Fraction(0))
+    rev = Fraction(qm1, q)
     rhs = digs[n] + tail + rev
-    assert abs(lhs - rhs) < D(10) ** -60
+    assert lhs == rhs
 
 print("c0   = 2/(4+sqrt5)         =", str(c0)[:22])
 print("cinf = 2/(1+sqrt5+2sqrt2)  =", str(cinf)[:22])
