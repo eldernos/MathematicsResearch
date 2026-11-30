@@ -19,4 +19,4 @@ These distinctions determine the scope of the conclusions. The ordinary-count si
 
 ## Research and review
 
-The ledger accounts for the twelve primary assignments, formalization and independent checks. The phase began at the exact Phase 32 pushed head and used an isolated checkout on Hail for Linux verification. Independent review was performed by AI agents. Human peer review remains outstanding. [Assignment ledger](research-ledger.md) · [Primary inputs](literature.md)
+The ledger accounts for the twelve primary assignments, formalization and independent checks. The phase began at the exact Phase 32 pushed head and used an isolated checkout on Hail for Linux verification. Independent review was performed by AI agents. Human peer review remains outstanding. [Assignment ledger](research-ledger.md) · [Primary inputs](literature.md) · [Hail verification](verification.md)
