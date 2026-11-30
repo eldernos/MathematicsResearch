@@ -1,18 +1,12 @@
 # Research landing site
 
-The repository can publish a small static site: an index page and one page per current manuscript, with the title, author line, abstract, keywords, MSC2020 classification, download links, a BibTeX entry, the version history and links to the verification map. The site is generated from the same metadata as the README table, so it does not drift from it.
+The static site introduces the principal theorems, explains the arithmetic research framework and shows benchmark progress. Its result browser groups the registry by family and provides entry points by research objective. The manuscript pages retain abstracts, version histories, BibTeX entries, downloads and verification maps. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
 
-**Expected address:** <https://eldernos.github.io/MathematicsResearch/> (the address is not live until the owner enables Pages as described below).
+[Research site](https://eldernos.github.io/MathematicsResearch/) · [Result browser](https://eldernos.github.io/MathematicsResearch/results/)
 
-## How the owner enables it
+## Deployment
 
-1. Merge the branch that contains [.github/workflows/pages.yml](../.github/workflows/pages.yml) into `main`.
-2. In the repository on GitHub open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Run the workflow **Research site** from the **Actions** tab (**Run workflow**), or push to `main`. The workflow tests the generator, checks that `papers/BIBLIOGRAPHY.bib` is current, builds the site in strict mode, and deploys it with `actions/deploy-pages`.
-4. Open the address above and check one manuscript page: the PDF link, the BibTeX block and the version history.
-5. Optionally set the repository homepage ([repository-metadata.md](repository-metadata.md)).
-
-Before step 2 the deploy job fails with a message that Pages is not enabled. That is expected and harmless; the build job still validates the site.
+The [Research site workflow](../.github/workflows/pages.yml) runs on pushes to `main` and can also run manually. It checks the generator and bibliography, builds in strict mode and deploys using GitHub Pages' GitHub Actions source. Its live check matches the homepage build SHA to the workflow head, checks research navigation and compares the served manuscript PDF digests to the archive records.
 
 ## Build it locally
 
@@ -24,12 +18,15 @@ python3 -B scripts/test_site.py          # unit tests
 python3 -B scripts/check_live.py         # read-only check of the deployed pages, PDFs and alphaXiv records
 ```
 
-Open `site/index.html` in a browser. The pages use no JavaScript, external fonts, analytics or trackers, adapt to narrow screens and to a dark colour scheme, and have a skip link and landmark regions.
+Open `site/index.html` in a browser. The pages use native MathML for displayed equations and have no JavaScript, external fonts, analytics or trackers. The layout supports narrow screens, keyboard navigation and dark colour schemes. For a local HTTP check, set `--base-url` on both the build and live-check commands to the same address.
 
 ## Where the data come from
 
 | Page content | Source |
 | --- | --- |
+| Flagship statements, research pathways and evidence guide | [scripts/site.py](../scripts/site.py), with proof and evidence links from the registry |
+| Result families, statuses and Lean counts | [Result registry](registry/) and [declaration manifests](data/) via [scripts/portal.py](../scripts/portal.py) |
+| Benchmark counts | [Permanent benchmark records](benchmarks/) using the portal's counting rules |
 | Manuscript list, versions, status, supersession | [docs/registry/papers.toml](registry/papers.toml) |
 | Title, abstract, keywords, MSC2020 codes, registry identifiers | `metadata.toml` in each manuscript directory, validated by `python3 scripts/portal.py check` |
 | Paper III (version 1.1, retained) | `papers.toml`, because its archived directory is never edited |

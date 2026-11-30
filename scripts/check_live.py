@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only check of the public pages: GitHub Pages and the alphaXiv records.
 
-    python3 -B scripts/check_live.py [--base-url URL] [--no-alphaxiv] [--retries N]
+    python3 -B scripts/check_live.py [--base-url URL] [--expect-commit SHA] [--no-alphaxiv] [--retries N]
 
 For every current manuscript it fetches the deployed page and its same-directory PDF and compares the PDF's SHA-256
 with ``papers/SHA256SUMS``. For every record in ``papers/alphaxiv-records.toml`` it fetches the alphaXiv page and PDF,
@@ -44,6 +44,7 @@ def fetch(url, retries=0):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base-url", default=BASE_URL)
+    ap.add_argument("--expect-commit", help="verify that the homepage was built from this exact Git commit")
     ap.add_argument("--no-alphaxiv", action="store_true")
     ap.add_argument("--retries", type=int, default=0)
     a = ap.parse_args(argv)
@@ -57,6 +58,20 @@ def main(argv=None):
     records = {r["id"]: r for r in tomllib.loads(
         (ROOT / "papers" / "alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])}
     errors, warnings = [], []
+
+    if a.expect_commit:
+        status, body = fetch(f"{base}?commit={a.expect_commit}", a.retries)
+        text = body.decode("utf-8", "replace")
+        marker = f'name="research-commit" content="{a.expect_commit}"'
+        if status != 200 or marker not in text:
+            errors.append(f"{base}: HTTP {status}, homepage commit does not match {a.expect_commit}")
+        for path, markers in (("", ('id="headline-results"', 'papers/CANDIDATES.md')),
+                              ("results/", ('id="objectives"', 'id="families"', 'id="evidence"'))):
+            if path:
+                status, body = fetch(base + path, a.retries)
+                text = body.decode("utf-8", "replace")
+            if status != 200 or any(marker not in text for marker in markers):
+                errors.append(f"{base}{path}: HTTP {status}, research navigation missing")
 
     for p in sorted((q for q in papers if q["current"]), key=portal.paper_key):
         slug = portal.dir_name(p["dir"])

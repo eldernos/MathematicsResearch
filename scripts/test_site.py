@@ -206,13 +206,20 @@ class PageTests(unittest.TestCase):
     def test_build_site_writes_expected_files(self):
         out = self.root / "out"
         written = research_site.build_site(self.papers, out, BASE)
-        for name in ("index.html", "style.css", ".nojekyll", "404.html", "papers/06-x/index.html",
+        for name in ("index.html", "results/index.html", "style.css", ".nojekyll", "404.html", "papers/06-x/index.html",
                      "sitemap.xml", "robots.txt"):
             self.assertIn(name, written)
         index = (out / "index.html").read_text(encoding="utf-8")
         self.assertIn("Independent Researcher", index)
         self.assertIn("not\nindependent human peer review".replace("\n", " "), " ".join(index.split()))
         self.assertNotRegex(index, r"(?i)google scholar")
+        for target in ("notes/phase33/e-star.md", "notes/phase33/cap-two.md", "papers/CANDIDATES.md", '<math display="block">'):
+            self.assertIn(target, index)
+        results = (out / "results/index.html").read_text(encoding="utf-8")
+        self.assertIn('id="objectives"', results)
+        self.assertIn('id="families"', results)
+        self.assertIn('id="gf"', results)
+        self.assertIn("docs/results.md#gf-128", results)
 
 
 PDF_BYTES = b"%PDF-1.7\n% fixture\n"
@@ -292,7 +299,7 @@ class DeployTests(unittest.TestCase):
         self.assertEqual((out / "papers/06-x/paper.pdf").read_bytes(), PDF_BYTES)
         dom = xml.dom.minidom.parse(str(out / "sitemap.xml"))
         locs = [n.firstChild.data for n in dom.getElementsByTagName("loc")]
-        self.assertEqual(locs, [BASE, BASE + "papers/06-x/", BASE + "papers/06-x/paper.pdf"])
+        self.assertEqual(locs, [BASE, BASE + "results/", BASE + "papers/06-x/", BASE + "papers/06-x/paper.pdf"])
         self.assertEqual(dom.documentElement.namespaceURI, "http://www.sitemaps.org/schemas/sitemap/0.9")
         robots = (out / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("User-agent: *", robots)

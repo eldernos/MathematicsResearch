@@ -26,7 +26,8 @@ This directory holds reader guides, the result indexes and the verification docu
 - [Verification and reproducibility](verification.md): toolchain, build, tests, axiom audit, kernel replay, generated indexes and exact-commit links.
 - [Research history](history.md): the checkpoint record, kept separate from the exposition.
 - [Attribution and citation](attribution.md): how the work was done, what Lean verification covers, how to cite, license.
-- [Research landing site](site.md): the static GitHub Pages site built by `scripts/site.py`, and how the owner enables it.
+- [Research landing site](site.md): the Pages overview, result browser, and deployment verification.
+- [Phase 33 consolidation](../notes/consolidation-phase33/README.md): the integrated verification, candidates and Phase 34 baseline.
 - [Licensing proposal](licensing-proposal.md) and [repository metadata proposal](repository-metadata.md): decisions awaiting the owner's approval. Nothing in them has been applied.
 - [Contributing](../CONTRIBUTING.md): how to report a correction or a literature reference.
 

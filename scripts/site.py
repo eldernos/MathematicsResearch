@@ -4,9 +4,10 @@
     python3 scripts/site.py build [--out site] [--strict] [--base-url URL]
     python3 scripts/site.py bib [--check]      # write (or verify) papers/BIBLIOGRAPHY.bib
 
-``build`` writes plain HTML and one stylesheet into ``site/`` (git-ignored build output): an index page and one
-page per current manuscript. The pages need no JavaScript, load no external fonts, scripts or trackers, and
-carry Highwire Press ``citation_*`` meta tags and schema.org ``ScholarlyArticle`` JSON-LD. The data come from
+``build`` writes plain HTML and one stylesheet into ``site/`` (git-ignored build output): a research overview,
+a result browser and one page per current manuscript. The pages need no JavaScript, load no external fonts,
+scripts or trackers. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
+``ScholarlyArticle`` JSON-LD. The manuscript data come from
 ``docs/registry/papers.toml`` and from each manuscript's ``metadata.toml`` (see scripts/portal.py). With
 ``--strict`` a missing ``metadata.toml`` or ``paper.pdf`` is an error; without it the page is built from the
 registry summary and marked as pending.
@@ -40,9 +41,11 @@ REPO = portal.REPO
 RAW = "https://raw.githubusercontent.com/eldernos/MathematicsResearch"
 BASE_URL = "https://eldernos.github.io/MathematicsResearch/"
 DEFAULT_BRANCH = "main"
-SITE_TITLE = "Normality and Discrepancy of Arithmetic Expansions"
-DESCRIPTION = ("AI-assisted mathematical research on normal numbers, digit discrepancy, Stoneham constants, and "
-               "arithmetic expansions, with Lean 4 proofs and reproducible preprints.")
+SITE_TITLE = "Arithmetic Digit Distributions"
+MANUSCRIPT_COLLECTION_TITLE = "Normality and Discrepancy of Arithmetic Expansions"
+DESCRIPTION = ("Research on normality, convergence dynamics and information in the radix expansions of "
+               "explicit real numbers, with written proofs, Lean 4 formalization and exact computations.")
+CONVERGENCE_FIGURE = "classical-denominator-growth"
 AUTHOR_GIVEN, AUTHOR_FAMILY, AFFILIATION = "Christopher", "Anderson", "Independent Researcher"
 AUTHOR_NAME = f"{AUTHOR_GIVEN} {AUTHOR_FAMILY}"
 AUTHOR_BIB = f"{AUTHOR_FAMILY}, {AUTHOR_GIVEN}"
@@ -65,16 +68,19 @@ STYLE = """\
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .wrap{max-width:48rem;margin:0 auto;padding:0 1rem 3rem}
-a{color:var(--link)}a:visited{color:var(--visited)}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+a{color:var(--link);text-underline-offset:.16em}a:visited{color:var(--visited)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:var(--card);padding:.5rem 1rem}.skip:focus{left:0;z-index:10}
 header.site{border-bottom:1px solid var(--line);margin-bottom:1.5rem}
 header.site .wrap{padding-top:.75rem;padding-bottom:.75rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:baseline}
 header.site strong{font-size:1rem}
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
-h1{font-size:1.75rem;line-height:1.25;margin:.5rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}h3{font-size:1.1rem}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:1.75rem;margin:.5rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}h3{font-size:1.1rem}
+.research-title{font-family:Georgia,"Times New Roman",serif;font-size:2.75rem;letter-spacing:-.025em}
+.subtitle{font-size:1.2rem;color:var(--muted);margin:.15rem 0 1.25rem}
 .byline{color:var(--muted);margin:.25rem 0 1rem}
-.notice{background:var(--warnbg);color:var(--warn);border:1px solid var(--line);border-left:4px solid var(--warn);padding:.6rem .9rem;border-radius:4px;margin:1rem 0}
+.notice{background:var(--warnbg);color:var(--warn);border:1px solid var(--line);padding:.6rem .9rem;border-radius:4px;margin:1rem 0}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 .6rem;font-size:.9rem;background:var(--card);margin-right:.35rem}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.97rem}
@@ -83,9 +89,20 @@ th{background:var(--card)}
 pre{background:var(--card);border:1px solid var(--line);padding:.75rem;overflow-x:auto;font-size:.9rem;border-radius:4px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 .math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-style:italic}
+.flagship{border-top:1px solid var(--line);padding-top:.85rem;margin:1.4rem 0}
+.flagship h3{margin:0 0 .35rem}
+.evidence{font-size:.9rem;color:var(--muted);font-weight:600;margin:.3rem 0}
+.proof-links{font-size:.95rem;margin:.45rem 0}
+.research-figure{margin:1.3rem 0;padding:.85rem 1rem;background:var(--card)}
+.research-figure figcaption{font-size:.94rem;color:var(--muted);margin-top:.55rem}
+.research-figure img{display:block;max-width:100%;height:auto}
+.research-figure math{font-size:1.15rem}
+.paths{columns:2;column-gap:2rem;padding-left:1.25rem}
+.paths li{break-inside:avoid;margin-bottom:.25rem}
+.terms dt{font-weight:650;margin-top:.65rem}.terms dd{margin:0}
 ul.plain{padding-left:1.2rem}
 footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color:var(--muted);font-size:.95rem}
-@media (max-width:40em){h1{font-size:1.5rem}body{font-size:1rem}}
+@media (max-width:40em){h1{font-size:1.65rem}.research-title{font-size:2rem}body{font-size:1rem}.paths{columns:1}}
 @media print{header.site nav,.skip{display:none}}
 """
 
@@ -228,7 +245,7 @@ def release_bibtex(tag, year, papers_list) -> str:
     key = "anderson-release-" + tag.removeprefix("manuscripts-")
     return (f"@misc{{{key},\n"
             f"  author       = {{{AUTHOR_BIB}}},\n"
-            f"  title        = {{{SITE_TITLE}: manuscript release {tag.removeprefix('manuscripts-')}}},\n"
+            f"  title        = {{{MANUSCRIPT_COLLECTION_TITLE}: manuscript release {tag.removeprefix('manuscripts-')}}},\n"
             f"  year         = {{{year}}},\n"
             f"  howpublished = {{GitHub release {tag}}},\n"
             f"  note         = {{{papers_list}}},\n"
@@ -331,13 +348,14 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None) -> s
 <header class="site"><div class="wrap">
 <strong><a href="{up}index.html">{esc(SITE_TITLE)}</a></strong>
 <nav aria-label="Site"><ul>
+<li><a href="{up}index.html#headline-results">Theorems</a></li>
+<li><a href="{up}results/index.html">Browse results</a></li>
+<li><a href="{up}index.html#classical">Benchmarks</a></li>
 <li><a href="{up}index.html#manuscripts">Manuscripts</a></li>
-<li><a href="{up}index.html#classical">Classical constants</a></li>
-<li><a href="{up}index.html#process">How the work was done</a></li>
 <li><a href="{REPO}">Repository</a></li>
 </ul></nav>
 </div></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap" tabindex="-1">
 {body}
 </main>
 <footer><div class="wrap">
@@ -480,34 +498,138 @@ def manuscript_page(p, by_dir, base, strict):
                 description=short[:300], head_extra=head, canonical=url)
 
 
-CLASSICAL = [
-    ("ln 2", "Transcendental. Binary normality is open, and no asymptotic discrepancy bound below 1 is known.",
-     "Reduced denominators of shifted prefixes grow at a proved exponential rate; rational-orbit certificates need slower growth."),
-    ("π", "Transcendental. Normality is open in every base, and no discrepancy bound below 1 is known.",
-     "BBP and Machin-type rational models have exponentially growing denominators; a distribution estimate for their orbits is missing."),
-    ("e", "Transcendental. Normality is open in every base, and no discrepancy bound below 1 is known.",
-     "Taylor-prefix denominators and continued-fraction transition counts leave only logarithmic control."),
-    ("√2 and φ", "Algebraic of degree 2. Normality is open; known transition counts give density zero only.",
-     "Reduces to bounding digit runs on a set of positive density."),
-    ("Erdős–Borwein constant", "Irrational (Erdős, 1948). Neither normality nor non-normality is established here.",
-     "Finite column, moment and Fourier tests provably cannot certify the question below stated thresholds."),
-]
-
-HEADLINES = [
-    ("Polynomial images of Stoneham numbers", "Kernel-verified",
-     "For coprime b ≥ 2 and c > 2, every nonconstant rational polynomial of the Stoneham number α(b, c) is normal in base b."),
-    ("Localized polylogarithms", "Kernel-verified",
-     "On a finite prime support, the unsigned series has discrepancy limit 0 or 1 according to whether some support prime does not divide the radix."),
-    ("Synthetic expansions", "Kernel-verified switch; paper-proof rate",
-     "With coefficients 1/p^(s·v) at positions growing at least quadratically, the discrepancy tends to 1 at s = 0 and to 0 at every positive integer s."),
-    ("Multiplicative Lambert series", "Lean-supported paper proof",
-     "Binary multiplicative Lambert series of prime-support density δ in (0, 1) are disjunctive but not normal, with 1 − D_N of order (log log N)/(log N)^(1−δ)."),
-    ("Sharp translation identity", "Kernel-verified",
-     "The largest change of finite discrepancy under translation by z equals one minus the discrepancy of z."),
-]
+def repo_link(path, label):
+    return link(f"{REPO}/blob/{DEFAULT_BRANCH}/{path}", label)
 
 
-def index_page(papers, base):
+def result_link(rid, label=None):
+    return repo_link(f"docs/results.md#{portal.anchor(rid)}", label or rid)
+
+
+EVIDENCE = {
+    "lean": "Kernel-verified",
+    "lean+paper": "Lean-supported paper proof",
+    "paper": "Paper proof",
+    "computation": "Finite certificate",
+    "pending": "Formalization in progress",
+    "withdrawn": "Withdrawn",
+}
+
+FLAGSHIPS = (
+    (("GF-116", "GF-117"), "A fixed binary digit deficit in a squarefree Lambert series", """
+<p>Let <i>E</i><sup>∗</sup>(4) be the sum of 1/(4<sup><i>m</i></sup> − 1) over positive squarefree integers <i>m</i>.
+There is a δ &gt; 0 such that every sufficiently long binary prefix has one-frequency at most ½ − δ.
+For fixed integers <i>k</i> ≥ 1 and <i>r</i> ≥ 2, a positive proportion of the integers in every sufficiently late
+interval (<i>X</i>/2, <i>X</i>] lie in disjoint groups of <i>r</i> with equal arrival <i>kn</i> − ω(<i>n</i>), where ω counts distinct primes.
+The triple-collision case gives a ternary digit mean strictly below one for the sum of 3<sup>ω(<i>n</i>) − <i>n</i></sup> over positive <i>n</i>.</p>
+<p>The argument bounds the total contribution of omitted primes and uses the resulting collisions in the infinite carry law.
+It uses classical prime Mertens estimates. The earlier exact dyadic collision asymptotic retains a separate preprint input.</p>"""),
+    (("GF-126", "GF-101", "GF-102"), "Joint discrepancy in a computable cap-two field", """
+<p>There is a computably presented real closed field of countably infinite transcendence degree generated by a uniformly computable,
+algebraically independent sequence of continued fractions with digits in {1, 2}. Every transcendental element is absolutely normal.
+For any fixed <i>d</i>-tuple in the field linearly independent over ℚ modulo the real algebraic numbers, each integer radix <i>b</i> ≥ 2,
+and each ε &gt; 0, the first <i>N</i> fractional-part vectors of successive powers of <i>b</i> times the tuple have rectangle discrepancy</p>
+<math display="block"><mi>o</mi><mo>(</mo><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup>
+<msup><mrow><mi>log</mi><mo>(</mo><mn>2</mn><mi>N</mi><mo>)</mo></mrow><mrow><mi>d</mi><mo>+</mo><mn>3</mn><mo>/</mo><mn>2</mn><mo>+</mo><mi>ε</mi></mrow></msup><mo>)</mo></math>
+<p>Discrepancy is the supremum, over axis-aligned boxes, of the absolute difference between the fraction of visits and box volume.
+The proof uses effective selection and published Fourier estimates. The rate is pointwise in the selected field, tuple and radix.</p>"""),
+    (("GF-127", "GF-128", "GF-118"), "Positive lower word frequencies and strict discrepancy", """
+<p>Write <i>E</i>(<i>b</i>) for the sum of 1/(<i>b</i><sup><i>n</i></sup> − 1) over positive integers <i>n</i>.
+Define signed <i>E</i><sub>+</sub>(<i>b</i>) by replacing −1 with +1 in the denominator.
+Every fixed binary word has positive lower frequency in both ordinary <i>E</i>(2) and signed <i>E</i><sub>+</sub>(8).
+Their upper discrepancy is strictly below one in each fixed power-of-two radix. For ordinary <i>E</i>(4), upper binary discrepancy is at most 0.9945.</p>
+<p>Mira Cult established the ordinary <i>E</i>(2) word theorem in an unrefereed public argument. The project reconstructs it using published sieve inputs and extends the method to the signed value.
+Binary simple normality remains open for all three values. Signed <i>E</i><sub>+</sub>(8) is nonnormal in each power-of-two radix and is simply nonnormal in base 256 by a kernel-verified theorem.</p>"""),
+    (("GF-87", "GF-110", "GF-122"), "Carry laws transfer digit information", """
+<p>Two individually insufficient innovation-frequency hypotheses can together determine exact digit frequencies under a calibrated convergence law.
+In every integer radix, the actual rational factorial-block source of <i>e</i> and its canonical digits have equal lower and strong finite-state dimensions.
+A common-mark transfer theorem gives a square-root bound on the change in collision norm from exceptional mass, with sharp exponent.
+A positive information rate for the actual factorial source remains open.</p>"""),
+)
+
+
+def flagship_sections(results):
+    by_id = {r["id"]: r for r in results}
+    sections = []
+    for ids, title, summary in FLAGSHIPS:
+        sources = []
+        for rid in ids:
+            result = by_id[rid]
+            sources.append(result_link(rid, f'{rid} · {EVIDENCE[result["status"]]}'))
+            sources.append(repo_link(result["proof"][0], f"{rid} proof"))
+        sections.append(f'<section class="flagship"><h3>{title}</h3>{summary}'
+                        f'<p class="proof-links">{" · ".join(sources)}</p></section>')
+    return "\n".join(sections)
+
+
+def framework_section():
+    return f"""
+<h2 id="framework">From arithmetic to intrinsic digits</h2>
+<dl class="terms">
+<dt>Arithmetic representations</dt><dd>Start with a series, product, continued fraction or rational approximation. Track its coefficients, denominators and prime divisors.</dd>
+<dt>Convergence dynamics</dt><dd>Follow the frontier where approximations resolve digits. Scaled errors and integer-prefix corrections record exact carries. Finite innovation symbols and anchors make backward decoding possible on stated schedules.</dd>
+<dt>Information and distributional transfer</dt><dd>Transfer word certificates, Shannon information, finite-state dimension or collision bounds from arithmetic states to canonical digits.</dd>
+<dt>Constraint synthesis</dt><dd>Combine exact rational certificates and marked laws across expansions. Countermodels identify hypotheses that leave the digit distribution undetermined.</dd>
+<dt>Intrinsic classification</dt><dd>Establish normality, nonnormality, quantitative frequencies and discrepancy, or a rigorous barrier to one of those conclusions.</dd>
+</dl>
+<p>The Lambert argument uses arithmetic collisions and the carry law. The cap-two field uses effective selection and Fourier decay. Both reach intrinsic digit distributions through different arithmetic mechanisms.</p>
+<figure class="research-figure">
+<math display="block">
+<msup><mn>2</mn><mrow><mo>−</mo><mi>j</mi></mrow></msup><mo>+</mo>
+<msup><mn>2</mn><mrow><mo>−</mo><mi>j</mi></mrow></msup><mo>=</mo>
+<msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>j</mi></mrow></msup>
+</math>
+<figcaption>Two sources arriving at the same binary place require one carry. The all-prefix result accounts for further carries and the infinite tail. {result_link("GF-116", "Collision and carry proof")}</figcaption>
+</figure>
+<p>{repo_link("docs/framework.md", "Proof framework")} ·
+{repo_link("docs/atlas/convergence-frontiers.toml", "Convergence frontiers and observables")} ·
+{repo_link("docs/atlas/expansions.toml", "Expansion atlas")} ·
+{repo_link("docs/atlas/barriers.toml", "Barrier atlas")}</p>
+<h2 id="distribution">What the conclusions distinguish</h2>
+<ul class="plain">
+<li><strong>Disjunctive and nonnormal.</strong> Every word occurs in signed <i>E</i><sub>+</sub>(8), which has a rigorous distributional bias. {result_link("GF-57")} · {result_link("GF-44")}</li>
+<li><strong>Simply normal and nonnormal.</strong> The periodic binary word 0101… gives each digit frequency ½ and omits 00.</li>
+<li><strong>Strict discrepancy below one and zero information rate.</strong> The same periodic example alternates between phases ⅓ and ⅔. Its limiting interval discrepancy is ⅔ and its finite-state dimension is zero. {result_link("CC-04")}</li>
+<li><strong>Positive lower finite-state dimension and nonnormality.</strong> A binary sequence generic for independent bits with one-probability ⅓ has positive Shannon entropy rate and biased one-frequency. {result_link("GF-103", "Information-rate framework")}</li>
+<li><strong>Positive lower frequency for every fixed word.</strong> The word-dependent bounds for signed <i>E</i><sub>+</sub>(8) coexist with nonnormality and leave binary simple normality open. {result_link("GF-128")}</li>
+</ul>
+"""
+
+
+def classical_section(figure):
+    c_data, f_data = portal.load_benchmarks()
+    constants, families = c_data["constant"], f_data["family"]
+    rows = "".join(f"<li>{len(ctrl) + len(unres)} with {esc(label.partition('(')[2].removesuffix(')'))}</li>"
+                   for label, ctrl, unres, _, _ in portal.bench_cohort_counts(constants))
+    return f"""
+<h2 id="classical">Classical constants and benchmark progress</h2>
+<p>The permanent roster tracks {len(constants)} classical constants and {len(families)} arithmetic families.
+The classical counts overlap.</p>
+<ul class="paths">{rows}</ul>
+<p>Ordinary <i>E</i>(2) gained positive lower word frequencies and strict discrepancy in the classical roster. {result_link("GF-127")}</p>
+<dl class="terms">
+<dt>ln 2</dt><dd>Exact Taylor reset laws constrain growing neutral windows. A rational comparison law gives an exact collision statistic. The fixed-width intrinsic gap remains open. {result_link("GF-120")}</dd>
+<dt>π</dt><dd>Three certified decimal-7 crossings exhibit a finite BBP–Machin disagreement mechanism. The asymptotic crossing frequency remains open. {result_link("GF-130")}</dd>
+<dt><i>e</i></dt><dd>The factorial stages give logarithmic lower counts in the actual rational source, and carry transfer preserves finite-state dimensions. A common-lift countermodel identifies a limitation of reduced denominator data. {result_link("GF-110")} · {result_link("GF-121")}</dd>
+<dt>Quadratic irrationals</dt><dd>Pell orbit identities and consecutive-ground-return congruences restrict the rational dynamics. The positive-density distribution input for radix digit laws remains open. {result_link("GF-129")}</dd>
+</dl>
+<p>Normality, simple normality and positive lower digit frequencies for π, <i>e</i> and ln 2 remain open in the scopes investigated here.</p>
+<p>{repo_link("docs/benchmarks/progress.md", "Benchmark progress by objective and radix")} ·
+{repo_link("docs/open-problems.md", "Open problems and limitations")}</p>
+<figure class="research-figure">
+<picture><source media="(prefers-color-scheme: dark)" srcset="{esc(figure['dark'])}">
+<img src="{esc(figure['light'])}" alt="{esc(figure['alt'])}" loading="lazy"></picture>
+<figcaption>Exact reduced denominators on selected binary logarithm frontiers. The plot compares finite values of the natural log of each denominator divided by the digit position with reference rates from the proofs.
+{repo_link(f"docs/figures.md#{CONVERGENCE_FIGURE}", "Figure data and generator")}</figcaption>
+</figure>
+"""
+
+
+def index_page(papers, base, results=None, figure=None):
+    if results is None:
+        results, _ = portal.load_registry()
+    if figure is None:
+        figure = next(f for f in portal.load_figures() if f["slug"] == CONVERGENCE_FIGURE)
     current = sorted((p for p in papers if p["current"]), key=portal.paper_key)
     rows = []
     for p in current:
@@ -516,62 +638,101 @@ def index_page(papers, base):
                     f'<td><a href="papers/{esc(slug(p))}/index.html">{esc(p["title"])}</a></td>'
                     f'<td>{esc(p["version"])}</td><td>{esc(portal.paper_label(p))}</td>'
                     f'<td>{link(ax, "alphaXiv") if ax else ""}</td></tr>')
-    parts = [f"<h1>{esc(SITE_TITLE)}</h1>",
+    parts = [f'<h1 class="research-title">{esc(SITE_TITLE)}</h1>',
+             '<p class="subtitle">Normality, convergence dynamics and information</p>',
              f'<p class="byline">{esc(AUTHOR_NAME)} · {esc(AFFILIATION)}</p>',
              f"<p>{esc(DESCRIPTION)}</p>",
-             "<p>The work has four standing aims: establish normality, establish nonnormality, quantify digit "
-             "distribution, and establish rigorous mathematical limitations. Each result is registered with a "
-             "permanent identifier and one evidence label.</p>",
-             f'<p class="notice">{esc(REVIEW_STATEMENT)}</p>',
-             "<h2>Headline results</h2>",
-             '<ul class="plain">' + "".join(
-                 f"<li><strong>{esc(t)}</strong> ({esc(label)}). {esc(s)}</li>" for t, label, s in HEADLINES) + "</ul>",
-             f'<p>Exact statements, scope and proofs: <a href="{REPO}#principal-theorems">repository README</a> · '
-             f'<a href="{REPO}/blob/{DEFAULT_BRANCH}/docs/results.md">result index</a>.</p>',
+             '<h2 id="headline-results">Principal theorems</h2>', flagship_sections(results),
+             framework_section(), classical_section(figure),
              '<h2 id="manuscripts">Manuscripts</h2>',
-             f"<p>Release <code>{esc(portal.CANDIDATE_TAG)}</code>. Version 1.0 and 1.1 PDFs remain "
-             "unchanged at their release tags.</p>",
-             '<div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Manuscript</th>'
+             f'<p>{link(f"{REPO}/releases/tag/{portal.CANDIDATE_TAG}", "Archived manuscript release")} · '
+             f'{repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} · '
+             f'{repo_link("papers/RELEASES.md", "All manuscript versions")}</p>',
+             '<div class="scroll" role="region" aria-label="Manuscript table" tabindex="0">'
+             '<table><thead><tr><th scope="col">No.</th><th scope="col">Manuscript</th>'
              '<th scope="col">Version</th><th scope="col">Status</th>'
              '<th scope="col">Preprint server</th></tr></thead><tbody>' + "".join(rows) +
              "</tbody></table></div>",
              "<p>An alphaXiv link marks a manuscript that the owner posted there; alphaXiv screens submissions, "
              "and screening is not peer review. Each manuscript page also serves a copy of the PDF whose SHA-256 "
              "digest is recorded in the repository.</p>",
-             '<h2 id="classical">Classical constants: what is and is not known</h2>',
-             "<p>Nothing here proves normality, or an asymptotic discrepancy bound below 1, for any of these "
-             "constants.</p>",
-             '<div class="scroll"><table><thead><tr><th scope="col">Constant</th><th scope="col">Status</th>'
-             '<th scope="col">Where the methods stop</th></tr></thead><tbody>' + "".join(
-                 f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in CLASSICAL) +
-             "</tbody></table></div>",
-             f'<p>Details: <a href="{REPO}#classical-targets-status">classical targets status</a>.</p>',
              '<h2 id="process">How the work was done</h2>',
              f"<p>{esc(AI_STATEMENT)}</p>",
-             "<p>Lean 4 checks the formal declarations; every manuscript lists which statements are kernel-verified "
-             "and which rest on written arguments or published theorems. Review by models from different "
-             "providers found errors that were corrected, but it is not independent human peer review. "
-             "Human specialist review is outstanding.</p>",
-             f'<p>Attribution and verification scope: <a href="{REPO}/blob/{DEFAULT_BRANCH}/docs/attribution.md">'
-             "docs/attribution.md</a>.</p>",
+             f'<p>{repo_link("docs/attribution.md", "Attribution")} · '
+             f'{repo_link("docs/guide-formal-review.md", "Guide for Lean reviewers")} · '
+             f'{repo_link("notes/consolidation-phase33/README.md", "Verification and reproduction")} · '
+             f'{repo_link("docs/history.md", "Research history")}</p>',
              "<h2>Corrections and collaboration</h2>",
              f'<p>Corrections, prior-art references and questions about a specific result are welcome as '
              f'<a href="{REPO}/issues">GitHub issues</a>; quoting the result identifier helps. The issue tracker is '
              "the only contact route.</p>"]
-    desc = DESCRIPTION
-    return page(SITE_TITLE, "\n".join(parts), depth=0, description=desc, canonical=base)
+    revision = git("rev-parse", "HEAD")
+    head = [meta_tag("research-commit", revision)] if revision else []
+    return page(SITE_TITLE, "\n".join(parts), depth=0, description=DESCRIPTION, canonical=base, head_extra=head)
+
+
+OBJECTIVES = (
+    ("Establish normality", ("ST-01", "ST-05", "LS-01", "GF-101", "GF-126")),
+    ("Establish nonnormality", ("GF-44", "GF-66", "GF-116", "GF-117")),
+    ("Quantify digit distribution", ("GF-87", "GF-110", "GF-118", "GF-122", "GF-127", "GF-128")),
+    ("Establish rigorous limitations", ("AC-11", "GF-80", "GF-92", "GF-123", "GF-130")),
+)
+
+
+def results_page(results, base):
+    by_id = {r["id"]: r for r in results}
+
+    def entries(group):
+        return '<ul class="plain">' + "".join(
+            f'<li>{result_link(r["id"], "{} · {}".format(r["id"], r["title"]))} '
+            f'<span class="evidence">({esc(EVIDENCE[r["status"]])})</span></li>'
+            for r in group) + "</ul>"
+
+    objectives = "\n".join(f"<h3>{esc(label)}</h3>{entries(by_id[rid] for rid in ids)}"
+                           for label, ids in OBJECTIVES)
+    family_links = "".join(f'<li><a href="#{key.lower()}">{esc(label)}</a></li>'
+                           for key, (label, _) in portal.FAMILIES.items())
+    families = "\n".join(f'<h3 id="{key.lower()}">{esc(label)}</h3>'
+                         f'{entries(r for r in results if r["id"].startswith(key + "-"))}'
+                         for key, (label, _) in portal.FAMILIES.items())
+    _, declarations = portal.load_manifest()
+    body = f"""
+<h1>Browse the research results</h1>
+<p>{len(results):,} registered results and {len(declarations):,} named Lean declarations.
+Each registry entry links its proof and, where available, formal statements and exact reproduction scripts.</p>
+<p>{repo_link("docs/results.md", "Complete result registry")} · {repo_link("docs/theorems.md", "Lean declaration directory")} ·
+{repo_link("docs/survey.md", "Detailed mathematical survey")} · {repo_link("docs/research-objectives.md", "Standing objectives")}</p>
+<h2 id="evidence">Evidence labels</h2>
+<dl class="terms">
+<dt>Kernel-verified</dt><dd>Lean checks the stated conclusion.</dd>
+<dt>Lean-supported paper proof</dt><dd>A written deduction uses a designated formal statement. Its arithmetic inputs retain their own evidence scope.</dd>
+<dt>Paper proof</dt><dd>A complete written argument, with any external assumptions identified.</dd>
+<dt>Published external input / Unrefereed external input</dt><dd>A named theorem from a published source or a separately identified preprint.</dd>
+<dt>Conditional</dt><dd>The conclusion requires the stated hypothesis.</dd>
+<dt>Finite certificate / Finite measurement</dt><dd>An exact check on a stated finite range or an observed statistic with a recorded precision and sample.</dd>
+<dt>Open</dt><dd>The stated conclusion is unresolved.</dd>
+</dl>
+<h2 id="objectives">By research objective</h2>
+{objectives}
+<h2 id="families">By mathematical family</h2>
+<ul class="paths">{family_links}</ul>
+{families}
+"""
+    return page(f"Browse results · {SITE_TITLE}", body, depth=1,
+                description="Browse the mathematical results by research objective, family and evidence.",
+                canonical=f"{base}results/")
 
 
 NOT_FOUND = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · {SITE_TITLE}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
-<body><main class="wrap"><h1>Page not found</h1><p><a href="index.html">Back to the manuscripts</a></p></main></body></html>
+<body><main class="wrap"><h1>Page not found</h1><p><a href="index.html">Back to the research overview</a></p></main></body></html>
 """
 
 
 def sitemap_xml(papers, base) -> str:
-    """Sitemap 0.9: the landing page, each current manuscript page and each deployed PDF (no lastmod)."""
-    urls = [base]
+    """Sitemap 0.9: the overview, result browser, manuscript pages and PDFs."""
+    urls = [base, f"{base}results/"]
     for p in sorted((q for q in papers if q["current"]), key=portal.paper_key):
         urls.append(f"{base}papers/{slug(p)}/")
         if pdf_path(p).is_file():
@@ -586,7 +747,9 @@ def robots_txt(base) -> str:
     return f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n"
 
 
-def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = False):
+def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = False, results=None):
+    if results is None:
+        results, _ = portal.load_registry()
     base = base if base.endswith("/") else base + "/"
     by_dir = {p["dir"]: p for p in papers}
     out.mkdir(parents=True, exist_ok=True)
@@ -608,7 +771,11 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("style.css", STYLE)
     write(".nojekyll", "")
     write("404.html", NOT_FOUND)
-    write("index.html", index_page(papers, base))
+    figure = next(f for f in portal.load_figures() if f["slug"] == CONVERGENCE_FIGURE)
+    for mode in ("light", "dark"):
+        copy(figure[mode], portal.ROOT / figure[mode])
+    write("index.html", index_page(papers, base, results, figure))
+    write("results/index.html", results_page(results, base))
     for p in (q for q in papers if q["current"]):
         write(f"papers/{slug(p)}/index.html", manuscript_page(p, by_dir, base, strict))
         if pdf_path(p).is_file():
@@ -624,9 +791,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
 # ---------------------------------------------------------------------------
 
 def cmd_build(args):
-    _, papers = portal.load_registry()
+    results, papers = portal.load_registry()
     out = pathlib.Path(args.out)
-    written = build_site(papers, out, args.base_url, args.strict)
+    written = build_site(papers, out, args.base_url, args.strict, results)
     pending = [portal.dir_name(p["dir"]) for p in papers if p["current"] and p["metadata"] is None
                and p["layout"] == "wave2"]
     print(f"Wrote {len(written)} files to {out}")

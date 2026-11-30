@@ -57,4 +57,4 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - name: Check the deployed site
-        run: python3 -B scripts/check_live.py --no-alphaxiv --retries 4 --base-url "${{ needs.deploy.outputs.page_url }}"
+        run: python3 -B scripts/check_live.py --no-alphaxiv --retries 4 --expect-commit "$GITHUB_SHA" --base-url "${{ needs.deploy.outputs.page_url }}"

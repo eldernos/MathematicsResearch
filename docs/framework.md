@@ -1,8 +1,18 @@
 # How the results fit together
 
-The theorems in this repository concern different numbers, but their proofs share one structure. This page describes that structure, shows which techniques support which theorems, and explains the different strengths of conclusion that appear in the [result index](results.md).
+This project studies how arithmetic representations constrain the intrinsic digit distributions of explicit real numbers. It draws on analytic number theory, uniform distribution, symbolic dynamics, information theory and formal verification. The five layers describe questions that connect the results. Individual proofs use the layers that apply to their arithmetic.
 
-## One method in five steps
+## Five layers of the research
+
+1. **Arithmetic representations.** Rational approximants, series, products and continued fractions expose coefficient arithmetic, denominator structure and the positions at which new terms enter. [Expansion atlas](atlas/expansions.toml)
+2. **Convergence dynamics.** At a stated approximation frontier, scaled residuals and integer-prefix corrections track carry formation. A finite innovation alphabet and a distant anchor can decode preceding correction states. Calibrated and regular marked schedules yield forced or allowed word certificates and comparisons between distinct expansions. [Convergence proofs](../notes/phase30/README.md) · [Convergence frontiers and observables](atlas/convergence-frontiers.toml)
+3. **Information and distributional transfer.** Word bounds, Shannon entropy, collision probabilities, lower and strong finite-state dimension, and discrepancy can pass from arithmetic states to canonical digits. The hypotheses control correction lists, shared marks and exceptional sets. For the actual rational factorial-block source of *e*, both finite-state dimensions agree with those of the radix expansion. A positive source information rate remains open. [Factorial invariance](results.md#gf-110) · [Sharp collision-norm loss](results.md#gf-122)
+4. **Constraint synthesis.** Two individually insufficient innovation-frequency hypotheses can jointly determine exact intrinsic digit frequencies in the calibrated setting. Constructed countermodels identify the information lost by using a single observation or denominator alone. [Joint certificate](results.md#gf-87) · [Correction-free controls](results.md#gf-92) · [Barrier atlas](atlas/barriers.toml)
+5. **Intrinsic classification.** The conclusions include normality, nonnormality, lower word frequencies, limiting laws and quantitative discrepancy. The many-source Lambert proof counts exact collisions by controlling omitted primes collectively and then transfers the collision cost through infinite carries. The cap-two field theorem selects generators effectively using published Fourier estimates. [Many-source proof](../notes/phase33/e-star.md) · [Cap-two proof](../notes/phase33/cap-two.md) · [Evidence definitions](research-objectives.md)
+
+The convergence and information results include entropy preservation under large carry corrections, conditional information with shared marks, joint arithmetic constraints, quantitative loss under exceptional sets, and power-radix discrepancy. Each transfer theorem specifies its hypotheses. [Marked entropy and coupling](../notes/phase31/README.md) · [Information and power-radix results](../notes/phase32/README.md)
+
+## The rational-orbit method in five steps
 
 1. **Arithmetic expansion.** The object is a series in which the base-*b* digit positions of the terms are known: a Stoneham number, a logarithm restricted to finitely many primes, a series with polynomial or periodic weights, or a signed series with bounded phases.
 2. **Rational radix-orbit model.** Multiply by *b*ⁿ and keep only the terms whose digit position is at most *n*. The result is a rational number *R*ₙ, and *b*ⁿ*x* − *R*ₙ is a small tail. The fractional parts of *b*ⁿ*x* and of *R*ₙ are close, so statistics of the orbit can be read off the rational models.
