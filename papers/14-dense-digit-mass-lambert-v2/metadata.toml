@@ -1,0 +1,40 @@
+id = "XIV"
+title = "Digit-Mass Transfer and Nonnormality of Dense Arithmetic Lambert Series"
+short_title = "Digit mass and dense Lambert series"
+version = "2.0"
+status = "unreleased candidate draft"
+date = 2026-11-30
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+license = "CC-BY-4.0"
+supersedes = "papers/14-dense-digit-mass-lambert"
+lean_commit = "40fb4ef4b3e54a494bfcc5f9132d4896b45ee1c5"
+registry_ids = [
+  "GF-36", "GF-40", "GF-44", "GF-106", "GF-113", "GF-114", "GF-118",
+  "GF-119", "GF-127", "GF-128",
+]
+related_registry_ids = ["GF-41", "GF-65", "GF-66", "GF-69", "GF-115", "GF-116", "GF-117"]
+keywords = [
+  "Lambert series", "Erdős–Borwein constant", "digit sums", "signed digits",
+  "simple normality", "extreme discrepancy", "moving windows", "Lean 4",
+]
+msc_primary = "11K16"
+msc_secondary = ["11A63", "11K38", "11N37"]
+abstract = """
+Digit-mass and non-adjacent signed-weight transfer yield normality obstructions for
+dense arithmetic Lambert series. For ordinary E(4), upper binary discrepancy is at
+most 1989/2000. Results for ordinary E(2^k) distinguish radices below the construction
+radix, the construction radix for k at least 112, and any fixed range beyond it at
+sufficiently large k. Mira Cult's ordinary E(2) theorem and the project's signed
+E_+(8) extension give positive lower frequencies for every fixed binary word in
+sufficiently late windows N^alpha <= H <= N for fixed 7/12 < alpha <= 1. Each has
+strict upper discrepancy in every fixed power-of-two radix. The manuscript cites
+the separate GF-116 and GF-117 proof for the fixed binary and ternary digit deficits.
+"""
+ai_disclosure = """
+Large language models proposed proof strategies, drafted proofs and prose,
+implemented exact verification code and Lean formalizations, and reviewed
+underlying notes across providers. The repository owner directed the project
+and is responsible for release. Cross-model review is not independent human
+peer review.
+"""
