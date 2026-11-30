@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 1332 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2624 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
-- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 319 declarations
-- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 311 declarations
+- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1005 declarations
+- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 39 declarations
-- [Rational-orbit certificates](#rational-orbit-certificates) · 44 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 213 declarations
+- [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 251 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 539 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -130,6 +130,24 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Weyl.trapLo_eq_zero_outside`](../NormalityChecker/Analysis/Weyl.lean#L465) |  |
 | [`Weyl.equidistributed_of_weyl`](../NormalityChecker/Analysis/Weyl.lean#L487) | **Weyl's criterion**, the direction used by the normality wiring: vanishing Fourier means at every nonzero frequency give equidistribution. |
 
+### AntisymmetricLambert
+
+[`NormalityChecker/AntisymmetricLambert.lean`](../NormalityChecker/AntisymmetricLambert.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`AntisymmetricLambert.isOddPeriodic_antiIndicator`](../NormalityChecker/AntisymmetricLambert.lean#L67) |  |
+| [`AntisymmetricLambert.dirichletOneConv_sub`](../NormalityChecker/AntisymmetricLambert.lean#L94) |  |
+| [`AntisymmetricLambert.dirichletOneConv_eq_zero_of_odd_padicVal`](../NormalityChecker/AntisymmetricLambert.lean#L101) [GF-13](results.md#gf-13) | **Exact involution cancellation for odd periodic Dirichlet convolutions (Track B3).** If `f` is odd `M`-periodic, `p` is prime with `M ∣ p + 1`, `n ≠ 0`, and… |
+| [`AntisymmetricLambert.sum_card_divisors_eq`](../NormalityChecker/AntisymmetricLambert.lean#L204) | Exact divisor-counting identity `∑_{n=1}^X τ(n) = ∑_{d=1}^X ⌊X / d⌋`. |
+| [`AntisymmetricLambert.harmonic_sum_le_one_add_log`](../NormalityChecker/AntisymmetricLambert.lean#L251) | Elementary harmonic bound: `∑_{d=1}^X 1/d ≤ 1 + log X` for `X ≥ 1`. |
+| [`AntisymmetricLambert.absMass_dirichletOneConv_le`](../NormalityChecker/AntisymmetricLambert.lean#L271) [GF-13](results.md#gf-13) | **Logarithmic aggregate mass bound for bounded Dirichlet convolutions (Tracks B3–B4).** If `\|f(m)\| ≤ B` for all `m`, then `absMass (dirichletOneConv f) X ≤ 2… |
+| [`AntisymmetricLambert.residueLambert_eq_coeffSeries`](../NormalityChecker/AntisymmetricLambert.lean#L317) | Exact Lambert-to-Dirichlet expansion of a residue-class Lambert sum: `∑' k, 1 / (b^(k*M + r) - 1) = ∑' n, (#{d ∣ n : d % M = r}) / b^n`. |
+| [`AntisymmetricLambert.residueLambert_sub_eq_coeffSeries`](../NormalityChecker/AntisymmetricLambert.lean#L458) | **Exact antisymmetric residue-class Lambert identity (Track B3).** For every radix `b ≥ 2`, modulus `M ≥ 2`, and `1 ≤ r < M`, `A_{r, M}(b) - A_{M - r, M}(b) =… |
+| [`AntisymmetricLambert.qDigamma_reflection_eq_dirichletSeries`](../NormalityChecker/AntisymmetricLambert.lean#L492) | **Exact `q`-digamma reflection to Dirichlet series identity (Track B4).** At `q = b^(-M)`, `(ψ_q(r/M) - ψ_q(1 - r/M)) / log q = coeffSeries b… |
+| [`AntisymmetricLambert.bounded_dirichletOneConv_tendsto_one_of_sparse`](../NormalityChecker/AntisymmetricLambert.lean#L510) | **Conditional-on-sparsity `K_b` transfer for bounded Dirichlet convolutions (Track B3).** If `\|f m\| ≤ B` for all `m` and `supportCount (dirichletOneConv f) N… |
+| [`AntisymmetricLambert.qDigamma_reflection_tendsto_one_of_sparse`](../NormalityChecker/AntisymmetricLambert.lean#L525) [GF-13](results.md#gf-13) | **`q`-digamma reflection `K_b` transfer (Track B4).** Given the analytic support bound `S(N) * log(log(N + 3)) / N → 0` for `dirichletOneConv (antiIndicator M… |
+
 ### Basic
 
 [`NormalityChecker/Basic.lean`](../NormalityChecker/Basic.lean)
@@ -151,13 +169,30 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`binary_shift_step`](../NormalityChecker/BinaryDiscrepancy.lean#L61) |  |
 | [`transition_iff_bits`](../NormalityChecker/BinaryDiscrepancy.lean#L76) |  |
 | [`discrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L110) | A finite-sample bound for arbitrary half-open intervals, valid from N=2. |
-| [`asymptoticDiscrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L162) |  |
+| [`asymptoticDiscrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L162) [GF-113](results.md#gf-113) |  |
 | [`transition_near_interior`](../NormalityChecker/BinaryDiscrepancy.lean#L177) | If a shift is outside the two constant-word cylinders of length k+2, one of its next k+1 positions is a transition. |
 | [`count_within_steps`](../NormalityChecker/BinaryDiscrepancy.lean#L195) | Counting positions that can reach a marked position within k further steps. |
 | [`interior_frequency_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L218) |  |
 | [`discrepancy_lt_one_iff_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L229) [CC-04](results.md#cc-04) | Positive lower transition density is exactly the condition that the upper limiting discrepancy is strictly below one. |
 | [`anchored_difference`](../NormalityChecker/BinaryDiscrepancy.lean#L266) |  |
 | [`normal_iff_discrepancy_zero`](../NormalityChecker/BinaryDiscrepancy.lean#L280) |  |
+| [`radix_short_arc_lift_bound`](../NormalityChecker/BinaryDiscrepancy.lean#L340) [GF-118](results.md#gf-118) | In a sufficiently short interval of lifts, a consecutive radix orbit follows the same integer branch throughout. |
+
+### CharacterLambertTransfer
+
+[`NormalityChecker/CharacterLambertTransfer.lean`](../NormalityChecker/CharacterLambertTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CharacterLambertTransfer.shift_mul_pow`](../NormalityChecker/CharacterLambertTransfer.lean#L39) |  |
+| [`CharacterLambertTransfer.radixDiscrepancy_mul_pow_sub_le`](../NormalityChecker/CharacterLambertTransfer.lean#L97) | **Radix shift invariance of finite extreme discrepancy.** For every integer radix `b`, real `x`, `k : ℕ`, and `N > 0`, `\|D_N(b^k x; b) - D_N(x; b)\| ≤ k / N`. |
+| [`CharacterLambertTransfer.discDist_sum_intMul_le`](../NormalityChecker/CharacterLambertTransfer.lean#L149) | `discDist` of a finite integer linear combination from `0` is bounded by the weighted sum of individual deficits `1 - D_N(z_i)`. |
+| [`CharacterLambertTransfer.radix_pow_linear_transfer`](../NormalityChecker/CharacterLambertTransfer.lean#L175) [GF-07](results.md#gf-07) | **General power-of-radix linear discrepancy transfer.** If `b^k x - y = ∑ i ∈ s, c_i z_i` with integer coefficients `c_i`, then for every `N > 0`, `\|D_N(x; b)… |
+| [`CharacterLambertTransfer.summable_binaryLambert`](../NormalityChecker/CharacterLambertTransfer.lean#L229) | Summability of `binaryLambert w` for any bounded weight `\|w(m)\| ≤ B`. |
+| [`CharacterLambertTransfer.mod8_character_identities`](../NormalityChecker/CharacterLambertTransfer.lean#L299) [GF-07](results.md#gf-07) | Exact mod-8 character-orthogonality identities for `4 A_r - E_odd` (`r ∈ {1, 3, 5, 7}`). |
+| [`CharacterLambertTransfer.mod8_odd_discrepancy_diff`](../NormalityChecker/CharacterLambertTransfer.lean#L329) [GF-07](results.md#gf-07) | **Finite mod-8 transfer to the odd-index Erdős–Borwein sum (Track E1).** For every `r ∈ {1, 3, 5, 7}` and every `N > 0`, `\|D_N(A_r; 2) - D_N(E_odd; 2)\| ≤ 2/N… |
+| [`CharacterLambertTransfer.mod8_class_discrepancy_diff`](../NormalityChecker/CharacterLambertTransfer.lean#L381) [GF-07](results.md#gf-07) | **Pairwise mod-8 residue-class discrepancy transfer (Track E1).** For every `r, s ∈ {1, 3, 5, 7}` and `N > 0`, `\|D_N(A_r; 2) - D_N(A_s; 2)\| ≤ 4/N + 2·((1 -… |
+| [`CharacterLambertTransfer.mod8_asymptotic_equivalence`](../NormalityChecker/CharacterLambertTransfer.lean#L407) [GF-07](results.md#gf-07) | **Asymptotic discrepancy equivalence of mod-8 Lambert classes and `E_odd` (Track E1).** Given `D_N(L_{χ}; 2) → 1` for the three nonprincipal real characters… |
 
 ### CircleDiscrepancy
 
@@ -169,6 +204,47 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`CircleDiscrepancy.disc_le`](../NormalityChecker/CircleDiscrepancy.lean#L27) |  |
 | [`CircleDiscrepancy.disc_mixture_bound`](../NormalityChecker/CircleDiscrepancy.lean#L35) | A uniform error for interval counts transfers to the discrepancy of a mixture of Lebesgue measure and a finite sample, even at atoms. |
 | [`CircleDiscrepancy.disc_sub_tendsto`](../NormalityChecker/CircleDiscrepancy.lean#L137) | Vanishing signed differences of lifts leave the full prefix discrepancy unchanged asymptotically. |
+
+### ClassicalBarriers
+
+[`NormalityChecker/ClassicalBarriers.lean`](../NormalityChecker/ClassicalBarriers.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ClassicalBarriers.complementary_cover`](../NormalityChecker/ClassicalBarriers.lean#L58) [GF-18](results.md#gf-18) | **Complementary-support barrier (Track E1, Theorem 1.2).** For every `k`, `r`, and `n ≥ 1`, either `τ_{r, 2^k}(n) ≠ 0` or `a_{k, r}(n) ≠ 0`. |
+| [`ClassicalBarriers.supportCount_complementary_sum_ge`](../NormalityChecker/ClassicalBarriers.lean#L72) [GF-18](results.md#gf-18) | **Complementary support-count lower bound (Track E1, Theorem 1.2 consequence 2).** For every `k`, `r`, and `N`, `supportCount (tauModTwoPow k r) N +… |
+| [`ClassicalBarriers.one_sub_radixDiscrepancy_le_of_small`](../NormalityChecker/ClassicalBarriers.lean#L92) | **Small-number concentration core (Track E1, Lemma 1.1).** If `b ≥ 1`, `0 ≤ x`, `N ≥ 1`, and `b^(N - 1) * x < 1`, then `1 - D_N(x; b) ≤ b^(N - 1) * x`. |
+| [`ClassicalBarriers.one_sub_radixDiscrepancy_pow_le`](../NormalityChecker/ClassicalBarriers.lean#L141) [GF-18](results.md#gf-18) | **Radix-power discrepancy inequality (Track E2, Proposition 2.2).** For all `b ≥ 1`, `k ≥ 1`, `N ≥ 1`, and `x : ℝ`, `1 - D_N(x; b^k) ≤ k * (1 - D_{kN}(x; b))`. |
+| [`ClassicalBarriers.tendsto_radixDiscrepancy_pow_one`](../NormalityChecker/ClassicalBarriers.lean#L256) [GF-18](results.md#gf-18) | **Kernel inclusion `K_b ⊆ K_{b^k}` (Track E2, Proposition 2.2 corollary).** |
+| [`ClassicalBarriers.sum_pow_eq_zero_of_eq_neg_one`](../NormalityChecker/ClassicalBarriers.lean#L279) | Local vanishing at `ζ = -1` for odd exponent `e` (Track B1, Lemma 1.1). |
+| [`ClassicalBarriers.supportCount_combo_le`](../NormalityChecker/ClassicalBarriers.lean#L293) | **Support-union bound for finite linear combinations (Track B1, Theorem 1.5(1)).** |
+| [`ClassicalBarriers.dirichletOneConv_eq_zero_of_antiMul`](../NormalityChecker/ClassicalBarriers.lean#L318) [GF-18](results.md#gf-18) | **General anti-multiplicative vanishing theorem (Track B3, Theorem 3.2(2)).** If `p` is prime, `w (p * x) = - w x` for all `x`, `p ∤ m`, and `e` is odd, then… |
+| [`ClassicalBarriers.dirichletOneConv_strata`](../NormalityChecker/ClassicalBarriers.lean#L400) [GF-18](results.md#gf-18) | **Exact gcd-strata decomposition (Track B3, Lemma 3.3).** For any `M > 0`, `n > 0`, and `w : ℕ → ℤ`, `(1 * w)(n) = ∑_{g ∣ gcd(n, M)} (1 * w_g)(n / g)` where… |
+
+### CoefficientTransfer
+
+[`NormalityChecker/CoefficientTransfer.lean`](../NormalityChecker/CoefficientTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CoefficientTransfer.absMass_nonneg`](../NormalityChecker/CoefficientTransfer.lean#L67) |  |
+| [`CoefficientTransfer.absMass_mono`](../NormalityChecker/CoefficientTransfer.lean#L70) |  |
+| [`CoefficientTransfer.supportCount_mono`](../NormalityChecker/CoefficientTransfer.lean#L74) |  |
+| [`CoefficientTransfer.summable_abs_of_linear_mass`](../NormalityChecker/CoefficientTransfer.lean#L82) | Linear-mass summability: if `∑_{1 ≤ m ≤ X} \|a(m)\| ≤ C · X` for all `X` and `b ≥ 2`, then `∑' m, \|a(m)\| / b^m` converges. |
+| [`CoefficientTransfer.near_of_no_local_support`](../NormalityChecker/CoefficientTransfer.lean#L111) | If no nonzero coefficient occurs in `(n, n+L]` and the tail beyond `L` is at most `ε`, then `b^n F_b(a)` is within `ε` of an integer. |
+| [`CoefficientTransfer.nearSupport_card_le`](../NormalityChecker/CoefficientTransfer.lean#L201) | Counting shifts with a nonzero coefficient within the next `L` positions: `#{n < N : ∃ 1 ≤ j ≤ L, a(n + j) ≠ 0} ≤ L · S(N + L)`. |
+| [`CoefficientTransfer.farCount_le_local_add_tail`](../NormalityChecker/CoefficientTransfer.lean#L233) | Splitting `farCount` into local-support hits and large-tail shifts. |
+| [`CoefficientTransfer.markov_tail_card_le`](../NormalityChecker/CoefficientTransfer.lean#L264) | Markov bound on the number of shifts with `shiftedTail > ε`. |
+| [`CoefficientTransfer.sum_shiftedTail_le_of_linear_mass`](../NormalityChecker/CoefficientTransfer.lean#L326) | Total shifted tail budget under linear coefficient mass `A(X) ≤ C · X`: `∑_{n < N} shiftedTail b a n L ≤ C · (N + L + 2) / b^L`. |
+| [`CoefficientTransfer.finite_sparse_mass_transfer`](../NormalityChecker/CoefficientTransfer.lean#L392) [GF-01](results.md#gf-01) [GF-06](results.md#gf-06) | **Finite sparse-support / linear-mass discrepancy-transfer inequality (Track B1).** For every radix `b ≥ 2`, integer sequence `a` with `A(X) ≤ C · X`, cutoff… |
+| [`CoefficientTransfer.finite_sparse_mass_translation`](../NormalityChecker/CoefficientTransfer.lean#L423) [GF-01](results.md#gf-01) | Uniform translation version of `finite_sparse_mass_transfer`: bounds `\|D_N(x + F_b(a); b) - D_N(x; b)\|` for every `x : ℝ`. |
+| [`CoefficientTransfer.linear_mass_sparse_tendsto_one`](../NormalityChecker/CoefficientTransfer.lean#L434) [GF-01](results.md#gf-01) [GF-06](results.md#gf-06) | **Asymptotic coefficient-to-discrepancy transfer (Track B1).** If `A(X) = O(X)` and `S(X) = o(X)`, then `D_N(F_b(a); b) → 1`. |
+| [`CoefficientTransfer.linear_mass_sparse_preserves_discrepancy`](../NormalityChecker/CoefficientTransfer.lean#L512) [GF-01](results.md#gf-01) | **Universal discrepancy preservation (`F_b(a) ∈ K_b`).** Under `A(X) = O(X)` and `S(X) = o(X)`, `F_b(a)` universally preserves asymptotic extreme discrepancy… |
+| [`CoefficientTransfer.radixVal_pow_dvd`](../NormalityChecker/CoefficientTransfer.lean#L578) | `b^(radixVal b a)` divides `a` for every integer `a` and radix `b`. |
+| [`CoefficientTransfer.radixVal_mul_radixUnit`](../NormalityChecker/CoefficientTransfer.lean#L588) [GF-01](results.md#gf-01) | Exact displaced-source factorization: `a = b^(radixVal b a) * radixUnit b a`. |
+| [`CoefficientTransfer.not_dvd_radixUnit`](../NormalityChecker/CoefficientTransfer.lean#L594) | Maximality of `radixVal`: for `b ≥ 2` and `a ≠ 0`, `b` does not divide `radixUnit b a`. |
+| [`CoefficientTransfer.displaced_term_eq`](../NormalityChecker/CoefficientTransfer.lean#L617) [GF-01](results.md#gf-01) [GF-05](results.md#gf-05) | **Displaced-source shift identity (Track B2).** For `a = b^v U` (`v = radixVal b a`, `U = radixUnit b a`), the shifted term `b^n (a / b^m)` is an integer… |
+| [`CoefficientTransfer.one_sub_discrepancy_ge_of_bulk_and_far`](../NormalityChecker/CoefficientTransfer.lean#L686) [GF-01](results.md#gf-01) [GF-05](results.md#gf-05) | **Two-sided circular concentration lower bound (Tracks A1, B3, B4).** In any radix `b`, for any `x : ℝ`, `N > 0`, and `ε₀, δ : ℝ`: let `B` be the bulk of… |
 
 ### ComputableNormalityUndecidability
 
@@ -222,6 +298,102 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`binary_normal_of_odd_fourier`](../NormalityChecker/Correlations.lean#L129) | Odd signed frequencies suffice for the exact doubling orbit. |
 | [`fourierMean_zero_iff_of_error`](../NormalityChecker/Correlations.lean#L151) | A vanishing perturbation of the phases leaves each limiting Fourier mean unchanged. |
 | [`logTwo_normal_of_odd_prefix_fourier`](../NormalityChecker/Correlations.lean#L171) | One can test odd frequencies on the exact rational prefixes themselves. |
+
+### DerivativeTransfer
+
+[`NormalityChecker/DerivativeTransfer.lean`](../NormalityChecker/DerivativeTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`DerivativeTransfer.derivCoeff_supportCount_le`](../NormalityChecker/DerivativeTransfer.lean#L52) | Applying `D^j` does not enlarge the nonzero support count. |
+| [`DerivativeTransfer.derivCoeff_absMass_le`](../NormalityChecker/DerivativeTransfer.lean#L63) | Applying `D^j` multiplies aggregate absolute mass up to `X` by at most `X^j`. |
+| [`DerivativeTransfer.derivCoeff_poly_mass`](../NormalityChecker/DerivativeTransfer.lean#L77) | Polynomial mass preservation under `D^j`: `A_a(X) ≤ C (X + 1)^k` implies `A_{D^j a}(X) ≤ C (X + 1)^(k + j)`. |
+| [`DerivativeTransfer.derivCoeff_tendsto_one`](../NormalityChecker/DerivativeTransfer.lean#L96) [GF-17](results.md#gf-17) | If `a` has polynomial mass and `S_a(X) = o(X / log X)`, then `D^j F_b(a) ∈ K_b` for every `j ≥ 0` and every radix `b ≥ 2`. |
+| [`DerivativeTransfer.derivCoeff_preserves_discrepancy`](../NormalityChecker/DerivativeTransfer.lean#L111) | Discrepancy preservation for `D^j F_b(a)` under polynomial mass and `S_a(X) = o(X / log X)`. |
+| [`DerivativeTransfer.tendsto_sqrt_mul_log_div_self`](../NormalityChecker/DerivativeTransfer.lean#L131) | Elementary asymptotic: `((Nat.sqrt (2 * N) + 1) * log N) / N → 0`. |
+| [`DerivativeTransfer.deriv_eulerPentagonal_discrepancy_tendsto_one`](../NormalityChecker/DerivativeTransfer.lean#L196) [GF-17](results.md#gf-17) | **All derivatives of the Euler pentagonal series lie in `K_b` (Track D4.2).** For every `j ≥ 0` and every radix `b ≥ 2`, `D_N(D^j E_b; b) → 1`. |
+| [`DerivativeTransfer.deriv_eulerPentagonal_preserves_discrepancy`](../NormalityChecker/DerivativeTransfer.lean#L207) | Discrepancy preservation by `D^j E_b` for every `j ≥ 0`, `b ≥ 2`, `x ∈ ℝ`. |
+| [`DerivativeTransfer.deriv_eulerCube_discrepancy_tendsto_one`](../NormalityChecker/DerivativeTransfer.lean#L219) [GF-17](results.md#gf-17) | **All derivatives of Jacobi's cube series `E_b³` lie in `K_b` (Track D4.2).** |
+| [`DerivativeTransfer.deriv_eulerCube_preserves_discrepancy`](../NormalityChecker/DerivativeTransfer.lean#L233) | Discrepancy preservation by `D^j (E_b³)` for every `j ≥ 0`, `b ≥ 2`, `x ∈ ℝ`. |
+| [`DerivativeTransfer.thetaThree_supportCount_le`](../NormalityChecker/DerivativeTransfer.lean#L253) |  |
+| [`DerivativeTransfer.thetaThree_absMass_le`](../NormalityChecker/DerivativeTransfer.lean#L277) |  |
+| [`DerivativeTransfer.deriv_thetaThree_discrepancy_tendsto_one`](../NormalityChecker/DerivativeTransfer.lean#L291) [GF-17](results.md#gf-17) | **All derivatives of Jacobi's theta constant `Θ_3(1/b)` lie in `K_b` (Track D4.2).** |
+| [`DerivativeTransfer.deriv_thetaThree_preserves_discrepancy`](../NormalityChecker/DerivativeTransfer.lean#L306) | Discrepancy preservation by `D^j Θ_3(1/b)` for every `j ≥ 0`, `b ≥ 2`, `x ∈ ℝ`. |
+| [`DerivativeTransfer.six_dvd_sum_sq_num`](../NormalityChecker/DerivativeTransfer.lean#L325) | Exact divisibility `6 ∣ k * (k + 1) * (2 * k + 1)` for every `k : ℕ`. |
+| [`DerivativeTransfer.three_mul_eulerSqDerivCoeff`](../NormalityChecker/DerivativeTransfer.lean#L350) [GF-17](results.md#gf-17) | Exact integer identity `3 * eulerSqDerivCoeff m = derivCoeff 1 jacobiCubeCoeff m`. |
+| [`DerivativeTransfer.eulerSqDeriv_discrepancy_tendsto_one`](../NormalityChecker/DerivativeTransfer.lean#L373) [GF-17](results.md#gf-17) | **`E_b² · DE_b ∈ K_b` for every integer radix `b ≥ 2` (Track D4.2 / Corollary D4.3).** |
+| [`DerivativeTransfer.coprimePart_le_natAbs_radixUnit_mul`](../NormalityChecker/DerivativeTransfer.lean#L409) [GF-17](results.md#gf-17) | **Lemma W.1 (`b`-coprime parts survive in the displaced radix unit).** For any integer radix `b ≥ 2`, nonzero integers `x, y`, and any natural divisor `d ∣… |
+| [`DerivativeTransfer.carryWindow_succ_eq`](../NormalityChecker/DerivativeTransfer.lean#L440) | **Exact carry-window shift register (Proposition D3.5(1)).** For every `a : ℕ → ℤ` and `b, n, L : ℕ`, `R̂_{n+1, L} = b * R̂_{n, L} + a(n + L + 1) - a(n + 1) *… |
+| [`DerivativeTransfer.carryWindow_succ_modEq`](../NormalityChecker/DerivativeTransfer.lean#L478) [GF-17](results.md#gf-17) |  |
+
+### DigitMassTransfer
+
+[`NormalityChecker/DigitMassTransfer.lean`](../NormalityChecker/DigitMassTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`DigitMassTransfer.digitSum_zero`](../NormalityChecker/DigitMassTransfer.lean#L71) |  |
+| [`DigitMassTransfer.nonzeroDigits_zero`](../NormalityChecker/DigitMassTransfer.lean#L73) |  |
+| [`DigitMassTransfer.digitSum_eq`](../NormalityChecker/DigitMassTransfer.lean#L76) | The defining digit recursion `s_b(n) = (n mod b) + s_b(⌊n / b⌋)`. |
+| [`DigitMassTransfer.nonzeroDigits_eq`](../NormalityChecker/DigitMassTransfer.lean#L83) | The defining digit recursion `w_b(n) = [n mod b ≠ 0] + w_b(⌊n / b⌋)`. |
+| [`DigitMassTransfer.digitSum_mul_add`](../NormalityChecker/DigitMassTransfer.lean#L96) |  |
+| [`DigitMassTransfer.nonzeroDigits_mul_add`](../NormalityChecker/DigitMassTransfer.lean#L101) |  |
+| [`DigitMassTransfer.digitSum_mul_base`](../NormalityChecker/DigitMassTransfer.lean#L106) |  |
+| [`DigitMassTransfer.nonzeroDigits_mul_base`](../NormalityChecker/DigitMassTransfer.lean#L109) |  |
+| [`DigitMassTransfer.digitSum_of_lt`](../NormalityChecker/DigitMassTransfer.lean#L113) |  |
+| [`DigitMassTransfer.digitSum_le_self`](../NormalityChecker/DigitMassTransfer.lean#L116) |  |
+| [`DigitMassTransfer.digitSum_add_add_carries`](../NormalityChecker/DigitMassTransfer.lean#L191) [GF-36](results.md#gf-36) | **L1 (Kummer).** `s_b(a + c) + (b - 1) · κ_b(a, c) = s_b(a) + s_b(c)`, where `κ_b(a, c)` is the number of carries in the base-`b` addition of `a` and `c`. |
+| [`DigitMassTransfer.digitSum_add_le`](../NormalityChecker/DigitMassTransfer.lean#L196) | **L2.** Subadditivity of the digit sum. |
+| [`DigitMassTransfer.digitSum_mul_pow`](../NormalityChecker/DigitMassTransfer.lean#L202) | **L2.** Shifting by a power of the radix preserves the digit sum. |
+| [`DigitMassTransfer.digitSum_mul_le`](../NormalityChecker/DigitMassTransfer.lean#L216) | **L2.** Submultiplicativity of the digit sum. |
+| [`DigitMassTransfer.nonzeroDigits_add_le`](../NormalityChecker/DigitMassTransfer.lean#L258) [GF-36](results.md#gf-36) | **L2.** Subadditivity of the number of nonzero digits. |
+| [`DigitMassTransfer.nonzeroDigits_mul_le`](../NormalityChecker/DigitMassTransfer.lean#L338) | **L2.** `w_b(ac) ≤ min(s_b(a) w_b(c), 2 w_b(a) w_b(c))`. |
+| [`DigitMassTransfer.nonzeroDigits_pred_sq`](../NormalityChecker/DigitMassTransfer.lean#L387) [GF-36](results.md#gf-36) | **L3.** Naive submultiplicativity of `w_b` fails for every `b ≥ 3`: `w_b((b - 1)²) = 2 > 1 = w_b(b - 1)²`. |
+| [`DigitMassTransfer.digitSum_two_succ`](../NormalityChecker/DigitMassTransfer.lean#L405) | **L4.** Binary successor law `s₂(m + 1) + v₂(m + 1) = s₂(m) + 1`, i.e. |
+| [`DigitMassTransfer.signedWeight_zero`](../NormalityChecker/DigitMassTransfer.lean#L434) |  |
+| [`DigitMassTransfer.signedWeight_one`](../NormalityChecker/DigitMassTransfer.lean#L436) |  |
+| [`DigitMassTransfer.signedWeight_two_mul`](../NormalityChecker/DigitMassTransfer.lean#L444) | **L5.** `w_±(2n) = w_±(n)`. |
+| [`DigitMassTransfer.signedWeight_two_mul_add_one`](../NormalityChecker/DigitMassTransfer.lean#L451) | The odd-step recursion `w_±(2n + 1) = 1 + min(w_±(n), w_±(n + 1))`. |
+| [`DigitMassTransfer.signedWeight_mul_two_pow`](../NormalityChecker/DigitMassTransfer.lean#L459) |  |
+| [`DigitMassTransfer.signedWeight_le_digitSum`](../NormalityChecker/DigitMassTransfer.lean#L465) | **L5.** The signed weight never exceeds the binary digit sum. |
+| [`DigitMassTransfer.signedWeight_add_le`](../NormalityChecker/DigitMassTransfer.lean#L538) | **L5.** Subadditivity of the signed weight. |
+| [`DigitMassTransfer.signedWeight_sub_le`](../NormalityChecker/DigitMassTransfer.lean#L543) | **L5.** `w_±(m - n) ≤ w_±(m) + w_±(n)` for `n ≤ m`. |
+| [`DigitMassTransfer.signedWeight_mul_le`](../NormalityChecker/DigitMassTransfer.lean#L549) | **L5.** Submultiplicativity of the signed weight. |
+| [`DigitMassTransfer.transitions_rec`](../NormalityChecker/DigitMassTransfer.lean#L610) | The transition count obeys `T(A) = [A₀ ≠ A₁] + T(⌊A / 2⌋)` on two's-complement bits. |
+| [`DigitMassTransfer.transitions_zero`](../NormalityChecker/DigitMassTransfer.lean#L625) |  |
+| [`DigitMassTransfer.transitions_neg_one`](../NormalityChecker/DigitMassTransfer.lean#L627) |  |
+| [`DigitMassTransfer.transitions_add_two_pow`](../NormalityChecker/DigitMassTransfer.lean#L682) | **L6.** Adding a signed power of two changes the transition count by at most `2`. |
+| [`DigitMassTransfer.transitions_add_le`](../NormalityChecker/DigitMassTransfer.lean#L738) [GF-36](results.md#gf-36) | **L6.** `T(A + c) ≤ T(A) + 2 w_±(\|c\|)`. |
+| [`DigitMassTransfer.floor_pow_mul_eq_head_add_floor_tail`](../NormalityChecker/DigitMassTransfer.lean#L756) | **L7 (Theorem 2.1).** Exact prefix decomposition of `x = ∑_{n ≥ 1} a(n) b^{-kn}`: `⌊b^N x⌋ = ∑_{1 ≤ n ≤ N/k} a(n) b^{N - kn} + ⌊τ_N⌋`. |
+| [`DigitMassTransfer.digitSum_prefix_le`](../NormalityChecker/DigitMassTransfer.lean#L798) | **L8 (Theorem 2.2).** Unsigned prefix digit-sum bound for the integer prefix. |
+| [`DigitMassTransfer.transitions_prefix_le`](../NormalityChecker/DigitMassTransfer.lean#L819) | **L9 (Theorem 7.1).** Signed prefix transition bound. |
+| [`DigitMassTransfer.interval_le_radixDiscrepancy`](../NormalityChecker/DigitMassTransfer.lean#L827) | Every interval deviation is bounded by the extreme radix discrepancy. |
+| [`DigitMassTransfer.radixDiscrepancy_ge_nonzero_freq`](../NormalityChecker/DigitMassTransfer.lean#L863) | **L10 (Proposition 2.4(2)).** `D_N(x; b) ≥ (b - 1)/b - f_{≠0}(N)`, where the frequency of nonzero leading digits is the frequency of `[1/b, 1)`. |
+| [`DigitMassTransfer.binaryDiscrepancy_ge_half_sub_transition`](../NormalityChecker/DigitMassTransfer.lean#L883) [GF-36](results.md#gf-36) | **L10 (Proposition 2.4(4)).** `D_N(x; 2) ≥ 1/2 - (f₀₁ + f₁₀)(N)`. |
+| [`DigitMassTransfer.radixDiscrepancy_ge_zero_run`](../NormalityChecker/DigitMassTransfer.lean#L959) | **L12 (Proposition 2.4(3)).** Zero-run bound in base `2`: `D_N(x; 2) ≥ 1 - m ((N + m)/N) f₁(N + m) - 2^{-m}`. |
+| [`DigitMassTransfer.tendsto_average_of_summable_conv_mobius`](../NormalityChecker/DigitMassTransfer.lean#L1021) [GF-36](results.md#gf-36) | **L13 (Lemma 3.1).** Elementary Dirichlet-convolution mean value: if the squarefull kernel `h = G * μ` satisfies `∑ \|h(n)\|/n < ∞`, then `X⁻¹ ∑_{n ≤ X} G(n) →… |
+| [`DigitMassTransfer.local_factor_digitSum_two`](../NormalityChecker/DigitMassTransfer.lean#L1142) [GF-36](results.md#gf-36) | **L14 (Corollary 3.3(3)).** Exact local Euler factor of the digit-sum majorant: `(1 - p⁻¹) ∑_{e ≥ 0} s₂(e + 1) / p^e = ∑_{j ≥ 0} p / (p^{2^j} + 1)`. |
+| [`DigitMassTransfer.multOfPrimePow_apply`](../NormalityChecker/DigitMassTransfer.lean#L1223) |  |
+| [`DigitMassTransfer.multOfPrimePow_isMultiplicative`](../NormalityChecker/DigitMassTransfer.lean#L1227) |  |
+| [`DigitMassTransfer.multOfPrimePow_prime_pow`](../NormalityChecker/DigitMassTransfer.lean#L1238) |  |
+| [`DigitMassTransfer.multOfPrimePow_nonneg`](../NormalityChecker/DigitMassTransfer.lean#L1243) |  |
+| [`DigitMassTransfer.tauDigitMajorant_isMultiplicative`](../NormalityChecker/DigitMassTransfer.lean#L1272) |  |
+| [`DigitMassTransfer.tauDigitKernel_isMultiplicative`](../NormalityChecker/DigitMassTransfer.lean#L1275) |  |
+| [`DigitMassTransfer.tauDigitMajorant_prime_pow`](../NormalityChecker/DigitMassTransfer.lean#L1278) |  |
+| [`DigitMassTransfer.tauDigitKernel_prime_pow`](../NormalityChecker/DigitMassTransfer.lean#L1283) |  |
+| [`DigitMassTransfer.tauDigitMajorant_nonneg`](../NormalityChecker/DigitMassTransfer.lean#L1288) |  |
+| [`DigitMassTransfer.tauDigitKernel_mul_zeta`](../NormalityChecker/DigitMassTransfer.lean#L1291) |  |
+| [`DigitMassTransfer.tauDigitMajorant_mul_moebius`](../NormalityChecker/DigitMassTransfer.lean#L1308) | The kernel identity `G * μ = h`. |
+| [`DigitMassTransfer.digitSum_card_divisors_le`](../NormalityChecker/DigitMassTransfer.lean#L1313) | `s₂(τ(n)) ≤ G(n)`, from the submultiplicativity of `s₂` (L2). |
+| [`DigitMassTransfer.summable_abs_tauDigitKernel_div`](../NormalityChecker/DigitMassTransfer.lean#L1517) | **Summability hypothesis of L13 for the digit-sum majorant:** `∑ \|h(n)\|/n < ∞`. |
+| [`DigitMassTransfer.tsum_tauDigitKernel_div_le`](../NormalityChecker/DigitMassTransfer.lean#L1663) [GF-36](results.md#gf-36) | **The mean of the majorant:** `C = ∑ h(n)/n ≤ 29/20`, from the Euler product `C = ∏_p L(p)`, the local bounds `0 ≤ L(p) ≤ (1 - p⁻²)⁻¹ - p⁻³ - 2p⁻⁷` and `∑_{n… |
+| [`DigitMassTransfer.erdosBorweinPow_eq_divisor_series`](../NormalityChecker/DigitMassTransfer.lean#L1770) | Lambert-to-divisor expansion `E(2^k) = ∑_{n ≥ 1} τ(n) 2^{-kn}`. |
+| [`DigitMassTransfer.erdosBorwein_two_pow_digitFreq_limsup_le`](../NormalityChecker/DigitMassTransfer.lean#L2143) [GF-36](results.md#gf-36) | **L15 (Theorem 4.1(1)), unconditional.** For every `k ≥ 1`, `limsup_N f₁(N; E(2^k), 2) ≤ 29/(20k)`, where `E(2^k) = ∑_{m ≥ 1} 1/(2^{km} - 1)`. |
+| [`DigitMassTransfer.erdosBorwein_two_pow_radixDiscrepancy_eventually_ge`](../NormalityChecker/DigitMassTransfer.lean#L2161) | Eventual lower bound for the binary discrepancy: `D_N(E(2^k); 2) ≥ 1/2 - 29/(20k) - ε` for all large `N`. |
+| [`DigitMassTransfer.erdosBorwein_two_pow_lowerDiscrepancy_pos`](../NormalityChecker/DigitMassTransfer.lean#L2194) [GF-36](results.md#gf-36) | **L15′.** For every `k ≥ 3`, `E(2^k)` has positive lower discrepancy in base `2`: `D_N(E(2^k); 2) ≥ 1/120` for all large `N`. |
+| [`DigitMassTransfer.erdosBorwein_two_pow_not_simplyNormal_pow`](../NormalityChecker/DigitMassTransfer.lean#L2277) [GF-36](results.md#gf-36) | **L15′ (descent to every base `2^j`).** For every `k ≥ 3` and `j ≥ 1`, `E(2^k) = ∑_{m ≥ 1} 1/(2^{km} - 1)` is not simply normal in base `2^j`. |
+| [`DigitMassTransfer.erdosBorwein_two_pow_not_simplyNormal`](../NormalityChecker/DigitMassTransfer.lean#L2334) [GF-36](results.md#gf-36) | **L15′.** For every `k ≥ 3`, `E(2^k) = ∑_{m ≥ 1} 1/(2^{km} - 1)` is not simply normal in base `2`. |
+| [`DigitMassTransfer.radixDiscrepancy_descent`](../NormalityChecker/DigitMassTransfer.lean#L2417) | **L11 (Proposition 2.4(5)).** Radix descent: `D_{kN}(x; b) ≤ (b^k - 1)/(k (b - 1)) · D_N(x; b^k)`. |
 
 ### Dilation
 
@@ -291,6 +463,129 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`normal_of_dominated_perturbation`](../NormalityChecker/DominatedPerturbation.lean#L16) | Outside a sparse insertion schedule, two prefixes follow the radix orbit. |
 
+### EulerPentagonal
+
+[`NormalityChecker/EulerPentagonal.lean`](../NormalityChecker/EulerPentagonal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`EulerPentagonal.two_mul_pentMinus`](../NormalityChecker/EulerPentagonal.lean#L59) |  |
+| [`EulerPentagonal.two_mul_pentPlus`](../NormalityChecker/EulerPentagonal.lean#L68) |  |
+| [`EulerPentagonal.pentMinus_lt_pentPlus`](../NormalityChecker/EulerPentagonal.lean#L77) |  |
+| [`EulerPentagonal.pentPlus_lt_pentMinus_succ`](../NormalityChecker/EulerPentagonal.lean#L84) |  |
+| [`EulerPentagonal.pentMinus_strictMono`](../NormalityChecker/EulerPentagonal.lean#L92) |  |
+| [`EulerPentagonal.pentPlus_strictMono`](../NormalityChecker/EulerPentagonal.lean#L104) |  |
+| [`EulerPentagonal.pentMinus_ne_pentPlus`](../NormalityChecker/EulerPentagonal.lean#L111) |  |
+| [`EulerPentagonal.pentCoeff_zero`](../NormalityChecker/EulerPentagonal.lean#L135) |  |
+| [`EulerPentagonal.pentCoeff_pentMinus`](../NormalityChecker/EulerPentagonal.lean#L139) |  |
+| [`EulerPentagonal.pentCoeff_pentPlus`](../NormalityChecker/EulerPentagonal.lean#L159) |  |
+| [`EulerPentagonal.abs_pentCoeff_le_one`](../NormalityChecker/EulerPentagonal.lean#L175) |  |
+| [`EulerPentagonal.pentCoeff_absMass_le`](../NormalityChecker/EulerPentagonal.lean#L184) |  |
+| [`EulerPentagonal.pentagonal_index_bound`](../NormalityChecker/EulerPentagonal.lean#L191) |  |
+| [`EulerPentagonal.pentagonal_supportCount_le`](../NormalityChecker/EulerPentagonal.lean#L206) [GF-03](results.md#gf-03) | Support count of the pentagonal series through `M`: at most `2 * (Nat.sqrt (2 * M) + 1)`. |
+| [`EulerPentagonal.eulerPentagonal_finite_gap_upper`](../NormalityChecker/EulerPentagonal.lean#L283) [GF-03](results.md#gf-03) | **Finite discrepancy-gap upper bound for Euler's pentagonal series (Track A1).** |
+| [`EulerPentagonal.eulerPentagonal_discrepancy_tendsto_one`](../NormalityChecker/EulerPentagonal.lean#L301) [GF-03](results.md#gf-03) | **Maximal discrepancy of the pentagonal series (Track A1).** For every integer radix `b ≥ 2`, `D_N(eulerPentagonalSum b; b) → 1`; by Euler's pentagonal number… |
+| [`EulerPentagonal.eulerPentagonal_preserves_discrepancy`](../NormalityChecker/EulerPentagonal.lean#L316) [GF-03](results.md#gf-03) | **Universal discrepancy preservation by the pentagonal series (Track A1).** For every integer radix `b ≥ 2` and every real `x`, `D_N(x + eulerPentagonalSum b;… |
+| [`EulerPentagonal.two_mul_triNum`](../NormalityChecker/EulerPentagonal.lean#L334) |  |
+| [`EulerPentagonal.triNum_strictMono`](../NormalityChecker/EulerPentagonal.lean#L341) |  |
+| [`EulerPentagonal.triNum_index_bound`](../NormalityChecker/EulerPentagonal.lean#L357) |  |
+| [`EulerPentagonal.abs_jacobiCubeCoeff_triNum`](../NormalityChecker/EulerPentagonal.lean#L361) |  |
+| [`EulerPentagonal.jacobiCube_supportCount_le`](../NormalityChecker/EulerPentagonal.lean#L372) [GF-04](results.md#gf-04) | Support count of Jacobi's cube series: `S(M) ≤ Nat.sqrt (2 * M)`. |
+| [`EulerPentagonal.jacobiCube_absMass_le`](../NormalityChecker/EulerPentagonal.lean#L409) [GF-04](results.md#gf-04) | Aggregate absolute coefficient mass of Jacobi's cube series is linear: `A(M) ≤ 4 · M`. |
+| [`EulerPentagonal.eulerCube_discrepancy_tendsto_one`](../NormalityChecker/EulerPentagonal.lean#L464) [GF-04](results.md#gf-04) | **Maximal discrepancy of Jacobi's triangular series (Track A2).** For every integer radix `b ≥ 2`, `D_N(eulerCubeSum b; b) → 1`. |
+| [`EulerPentagonal.eulerCube_preserves_discrepancy`](../NormalityChecker/EulerPentagonal.lean#L476) [GF-04](results.md#gf-04) | **Universal discrepancy preservation by Jacobi's triangular series (Track A2).** For every integer radix `b ≥ 2` and every real `x`, `D_N(x + eulerCubeSum b;… |
+| [`EulerPentagonal.cauchyConv_absMass_le`](../NormalityChecker/EulerPentagonal.lean#L497) [GF-04](results.md#gf-04) | **Cauchy convolution aggregate mass bound (Tracks A2 and B5).** For any integer sequences `a, c`, `absMass (cauchyConv a c) M ≤ (\|a 0\| + absMass a M) * (\|c 0\|… |
+
+### ExpansionArchitecture
+
+[`NormalityChecker/ExpansionArchitecture.lean`](../NormalityChecker/ExpansionArchitecture.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ExpansionArchitecture.carryStep_zero`](../NormalityChecker/ExpansionArchitecture.lean#L69) |  |
+| [`ExpansionArchitecture.carryStep_one`](../NormalityChecker/ExpansionArchitecture.lean#L71) |  |
+| [`ExpansionArchitecture.carryState_close`](../NormalityChecker/ExpansionArchitecture.lean#L84) | The two costs differ by at most one (`Δ ∈ {-1, 0, 1}`). |
+| [`ExpansionArchitecture.carryState_double`](../NormalityChecker/ExpansionArchitecture.lean#L93) |  |
+| [`ExpansionArchitecture.carryState_double_add_one`](../NormalityChecker/ExpansionArchitecture.lean#L97) |  |
+| [`ExpansionArchitecture.balancedCount_succ`](../NormalityChecker/ExpansionArchitecture.lean#L142) | Transition count `Z_{L+1} + Z_L = 2^L`. |
+| [`ExpansionArchitecture.blockWeightSum_succ`](../NormalityChecker/ExpansionArchitecture.lean#L152) | Block-weight recurrence `S_{L+1} = 2 S_L + Z_{L+1}`. |
+| [`ExpansionArchitecture.three_mul_balancedCount`](../NormalityChecker/ExpansionArchitecture.lean#L159) | `3 Z_L = 2^L + 2 (-1)^L`. |
+| [`ExpansionArchitecture.nine_mul_blockWeightSum`](../NormalityChecker/ExpansionArchitecture.lean#L169) [GF-58](results.md#gf-58) | **Exact integer form of the carry-coupled floor (`GF-51`, Theorem C4.3):** `9 ∑_{w < 2^L} h_L(w) = 3 L 2^L - 2^{L+1} + 2 (-1)^L`. |
+| [`ExpansionArchitecture.blockWeightSum_eq_carryFloor`](../NormalityChecker/ExpansionArchitecture.lean#L180) |  |
+| [`ExpansionArchitecture.blockWeight_average`](../NormalityChecker/ExpansionArchitecture.lean#L197) [GF-58](results.md#gf-58) | **The average block weight is the floor:** `(∑_{w < 2^L} h_L(w)) / (L 2^L) = m₁^{(2^L)}`. |
+| [`ExpansionArchitecture.carryFloor_values`](../NormalityChecker/ExpansionArchitecture.lean#L203) |  |
+| [`ExpansionArchitecture.blockWeightSum_eight`](../NormalityChecker/ExpansionArchitecture.lean#L209) [GF-58](results.md#gf-58) |  |
+| [`ExpansionArchitecture.signedPrefix_cast`](../NormalityChecker/ExpansionArchitecture.lean#L234) |  |
+| [`ExpansionArchitecture.pow_mul_eq_signedPrefix_add`](../NormalityChecker/ExpansionArchitecture.lean#L241) | `2^n x = P_n + T` with a tail `\|T\| ≤ 1`. |
+| [`ExpansionArchitecture.carry_mem`](../NormalityChecker/ExpansionArchitecture.lean#L264) | **Carry lemma (Theorem C4.3(a)):** for non-dyadic `x`, every signed binary representation has carries `P_n - ⌊2^n x⌋ ∈ {0, 1}`. |
+| [`ExpansionArchitecture.signed_digit_eq`](../NormalityChecker/ExpansionArchitecture.lean#L277) | **Two-state carry transition:** `s_{n+1} = β_{n+1} + c_{n+1} - 2 c_n`. |
+| [`ExpansionArchitecture.blockWeight_le_pathCost`](../NormalityChecker/ExpansionArchitecture.lean#L296) | **Automaton lower bound:** every carry path `e ∈ {0, 1}` through the block whose top `k` bits are `G k` costs at least `h_L(G L)`. |
+| [`ExpansionArchitecture.blockPrefix_div_two`](../NormalityChecker/ExpansionArchitecture.lean#L319) |  |
+| [`ExpansionArchitecture.blockPrefix_cast`](../NormalityChecker/ExpansionArchitecture.lean#L322) |  |
+| [`ExpansionArchitecture.blockPrefix_wordAt`](../NormalityChecker/ExpansionArchitecture.lean#L330) |  |
+| [`ExpansionArchitecture.binDigit_blockPrefix`](../NormalityChecker/ExpansionArchitecture.lean#L333) |  |
+| [`ExpansionArchitecture.blockWeight_wordAt_le`](../NormalityChecker/ExpansionArchitecture.lean#L343) | **Single-block bound:** the signed digits of one base-`2^L` block weigh at least `h_L` of the block's digit. |
+| [`ExpansionArchitecture.sum_blockWeight_le`](../NormalityChecker/ExpansionArchitecture.lean#L355) | **Block lower bound (Theorem C4.3(d)):** `∑_{r < M} h_L(d_r) ≤ ∑_{n < LM} \|s_{n+1}\|`, where `d_r` are the base-`2^L` digits of `x`. |
+| [`ExpansionArchitecture.tendsto_blockWeight_average`](../NormalityChecker/ExpansionArchitecture.lean#L368) | Simple normality in base `2^L` makes the average block weight tend to `L m₁^{(2^L)}`. |
+| [`ExpansionArchitecture.not_orderNormal_of_dyadic`](../NormalityChecker/ExpansionArchitecture.lean#L398) | Dyadic rationals are not simply normal in base `2^L` (`L ≥ 1`). |
+| [`ExpansionArchitecture.not_orderNormal_of_nonDyadic_light`](../NormalityChecker/ExpansionArchitecture.lean#L426) |  |
+| [`ExpansionArchitecture.not_orderNormal_of_light`](../NormalityChecker/ExpansionArchitecture.lean#L465) [GF-58](results.md#gf-58) | **Base-`2^L` simple-nonnormality criterion (`GF-51`, Theorem C4.3(d)):** if for infinitely many `N` some signed binary representation of `x` has weight at… |
+| [`ExpansionArchitecture.stonehamLag_succ`](../NormalityChecker/ExpansionArchitecture.lean#L482) |  |
+| [`ExpansionArchitecture.stonehamLag_zero`](../NormalityChecker/ExpansionArchitecture.lean#L485) |  |
+| [`ExpansionArchitecture.stonehamLag_one`](../NormalityChecker/ExpansionArchitecture.lean#L487) |  |
+| [`ExpansionArchitecture.stonehamLag_mul`](../NormalityChecker/ExpansionArchitecture.lean#L489) |  |
+| [`ExpansionArchitecture.one_le_stonehamLag_succ`](../NormalityChecker/ExpansionArchitecture.lean#L494) |  |
+| [`ExpansionArchitecture.le_stonehamLag`](../NormalityChecker/ExpansionArchitecture.lean#L497) |  |
+| [`ExpansionArchitecture.stonehamLag_sub_ge`](../NormalityChecker/ExpansionArchitecture.lean#L503) | `d_j - j ≥ c - 1` for `j ≥ 2`. |
+| [`ExpansionArchitecture.recipCoeff_zero`](../NormalityChecker/ExpansionArchitecture.lean#L521) |  |
+| [`ExpansionArchitecture.recipCoeff_succ`](../NormalityChecker/ExpansionArchitecture.lean#L523) |  |
+| [`ExpansionArchitecture.recipCoeff_modEq`](../NormalityChecker/ExpansionArchitecture.lean#L531) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Reciprocal Stoneham congruence (Theorem C3.1):** `h_n ≡ (-1)^n (mod c)` for every `c ≥ 2`. |
+| [`ExpansionArchitecture.recipCoeff_isCoprime`](../NormalityChecker/ExpansionArchitecture.lean#L582) |  |
+| [`ExpansionArchitecture.recipG_den`](../NormalityChecker/ExpansionArchitecture.lean#L589) | **Exact denominator (Theorem C3.1):** the reduced denominator of `g_n` is `c^n`. |
+| [`ExpansionArchitecture.padicValRat_recipG`](../NormalityChecker/ExpansionArchitecture.lean#L593) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Exact `p`-adic valuation:** `v_p(g_n) = -n` for every prime `p`. |
+| [`ExpansionArchitecture.recipG_zero`](../NormalityChecker/ExpansionArchitecture.lean#L597) |  |
+| [`ExpansionArchitecture.recipG_succ`](../NormalityChecker/ExpansionArchitecture.lean#L600) | The recursion of `g`: `g_n = -∑_{j ≥ 1, d_j ≤ n} c^{-j} g_{n - d_j}`. |
+| [`ExpansionArchitecture.stonehamA_mul_G`](../NormalityChecker/ExpansionArchitecture.lean#L621) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Reciprocal Stoneham series:** `A(u) G(u) = 1` coefficientwise, where `G(u) = ∑ g_n u^n`. |
+| [`ExpansionArchitecture.sum_abs_recipG_le`](../NormalityChecker/ExpansionArchitecture.lean#L661) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Elementary `ℓ¹` bound (Theorem C3.3):** `∑_{n ≤ N} \|g_n\| ≤ (c - 1)/(c - 2)` for `c ≥ 3`. |
+| [`ExpansionArchitecture.summable_abs_recipG`](../NormalityChecker/ExpansionArchitecture.lean#L694) |  |
+| [`ExpansionArchitecture.summable_recipG_mul_pow`](../NormalityChecker/ExpansionArchitecture.lean#L706) | **Absolute convergence on the closed unit disc (Theorem C3.3).** |
+| [`ExpansionArchitecture.pow_mul_lambertCoeff`](../NormalityChecker/ExpansionArchitecture.lean#L719) |  |
+| [`ExpansionArchitecture.lambertCoeffInt_modEq`](../NormalityChecker/ExpansionArchitecture.lean#L731) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) | **Lambert coefficient theorem (Theorem C4.3):** `c^r c_r ≡ (-1)^{r+1} (mod c)` for `r ≥ 1`. |
+| [`ExpansionArchitecture.lambertCoeff_eq_div`](../NormalityChecker/ExpansionArchitecture.lean#L753) |  |
+| [`ExpansionArchitecture.lambertCoeff_den`](../NormalityChecker/ExpansionArchitecture.lean#L759) | **Exact denominator:** the reduced denominator of `c_r` is `c^r` (`r ≥ 1`). |
+| [`ExpansionArchitecture.padicValRat_lambertCoeff`](../NormalityChecker/ExpansionArchitecture.lean#L763) [GF-58](results.md#gf-58) [GF-61](results.md#gf-61) |  |
+| [`ExpansionArchitecture.abs_lambertCoeff_le`](../NormalityChecker/ExpansionArchitecture.lean#L769) | `\|c_r\| ≤ 1/(c - 2)` for `c ≥ 3`. |
+| [`ExpansionArchitecture.gauge_partial_sum`](../NormalityChecker/ExpansionArchitecture.lean#L798) | **Finite carry-gauge identity (Theorem A3.3):** for `δ₀ = 0` and `a'_n = a_n + b δ_n - δ_{n+1}`, `∑_{n ≤ N} a'_n b^{-n} = ∑_{n ≤ N} a_n b^{-n} - δ_{N+1}… |
+| [`ExpansionArchitecture.gauge_tendsto_iff`](../NormalityChecker/ExpansionArchitecture.lean#L814) | **Gauge transfer of values (Theorem A3.3):** along a gauge, the partial sums converge to the same value exactly when `δ_{N+1} b^{-N} → 0`. |
+| [`ExpansionArchitecture.gauge_hasSum_iff`](../NormalityChecker/ExpansionArchitecture.lean#L822) | `HasSum` form: for summable term sequences a growth-controlled gauge preserves the sum. |
+| [`ExpansionArchitecture.canonicalGauge_zero`](../NormalityChecker/ExpansionArchitecture.lean#L844) |  |
+| [`ExpansionArchitecture.canonicalGauge_succ`](../NormalityChecker/ExpansionArchitecture.lean#L847) |  |
+| [`ExpansionArchitecture.canonicalGauge_eq`](../NormalityChecker/ExpansionArchitecture.lean#L856) | The canonical gauge satisfies the gauge equation `a'_N = a_N + b δ_N - δ_{N+1}`. |
+| [`ExpansionArchitecture.gauge_unique`](../NormalityChecker/ExpansionArchitecture.lean#L862) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **Uniqueness of the gauge:** a solution with `δ₀ = 0` is the canonical gauge. |
+| [`ExpansionArchitecture.carry_gauge_iff`](../NormalityChecker/ExpansionArchitecture.lean#L873) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **Theorem A3.3 (exact integer carry-gauge theorem).** If the partial sums of `∑ a_n b^{-n}` converge to `x`, then those of `∑ a'_n b^{-n}` converge to `x`… |
+| [`ExpansionArchitecture.gauge_generating_sum`](../NormalityChecker/ExpansionArchitecture.lean#L897) | **Theorem A3.4 (generating-function form), truncated:** in every commutative ring and for every `z`, a gauge with `δ₀ = 0` gives `∑_{n ≤ N} (a'_n - a_n) z^n =… |
+| [`ExpansionArchitecture.subproduct_expand`](../NormalityChecker/ExpansionArchitecture.lean#L909) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **OP-12 subproduct expansion (Theorem A5.4(a)):** `∏_{j ∈ S} (1 + x^{s 2^j}) = ∑_{T ⊆ S} x^{s ∑_{j ∈ T} 2^j}`. |
+| [`ExpansionArchitecture.binary_sum_injective`](../NormalityChecker/ExpansionArchitecture.lean#L930) | **Uniqueness of binary representation:** `T ↦ ∑_{j ∈ T} 2^j` is injective on finite sets. |
+| [`ExpansionArchitecture.subproduct_exponent_injective`](../NormalityChecker/ExpansionArchitecture.lean#L953) | Binary uniqueness: distinct finite sets give distinct exponents `s ∑_{j ∈ T} 2^j`. |
+| [`ExpansionArchitecture.subproduct_coeff`](../NormalityChecker/ExpansionArchitecture.lean#L959) | **Exact `{0, 1}` coefficients (Theorem A5.4(a)):** the coefficient of `X^m` in `∏_{j ∈ S} (1 + X^{s 2^j})` is `1` if `m = s ∑_{j ∈ T} 2^j` for some `T ⊆ S`,… |
+| [`ExpansionArchitecture.subproduct_range`](../NormalityChecker/ExpansionArchitecture.lean#L970) | **Full subproduct (Theorem A5.4(a)):** `∏_{j < M} (1 + x^{s 2^j}) = ∑_{m < 2^M} x^{sm}`. |
+| [`ExpansionArchitecture.tendsto_subproduct`](../NormalityChecker/ExpansionArchitecture.lean#L979) |  |
+| [`ExpansionArchitecture.tendsto_op12_product`](../NormalityChecker/ExpansionArchitecture.lean#L987) [GF-58](results.md#gf-58) [GF-59](results.md#gf-59) | **OP-12 full product:** `∏_{j ≥ 0} (1 + b^{-s 2^j}) = b^s/(b^s - 1)` (limit of partial products). |
+| [`ExpansionArchitecture.normal_mul_rat_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1009) [GF-62](results.md#gf-62) | Multiplication by a nonzero rational preserves and reflects normality in every base `b ≥ 2`. |
+| [`ExpansionArchitecture.normal_affine_rat_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1018) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | **Rational-affine invariance of normality:** `x ↦ a + c x` (`a, c ∈ ℚ`, `c ≠ 0`). |
+| [`ExpansionArchitecture.quadratic_field_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1023) | **Field-level normality equivalence for `ℚ(√D)`.** |
+| [`ExpansionArchitecture.quadratic_field_all_irrationals_equiv`](../NormalityChecker/ExpansionArchitecture.lean#L1028) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | Any two elements `a + c√D` with `c ≠ 0` share their base-`b` normality status. |
+| [`ExpansionArchitecture.quadratic_field_irrational_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1035) | Every irrational element of `ℚ(√D)` has the normality status of `√D`. |
+| [`ExpansionArchitecture.quadratic_irrational_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1042) | For non-square `D`, `a + c√D` is irrational exactly when `c ≠ 0`. |
+| [`ExpansionArchitecture.quadratic_inv_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1049) | Inversion inside `ℚ(√D)`: `(a + c√D)^{-1}` has the normality status of `√D` when `c ≠ 0` and `a² - D c² ≠ 0`. |
+| [`ExpansionArchitecture.pell_unit_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1066) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | **Pell-unit multiplication invariance:** `u + v√D` with `v ≠ 0` has the status of `√D`. |
+| [`ExpansionArchitecture.pellPow_spec`](../NormalityChecker/ExpansionArchitecture.lean#L1078) |  |
+| [`ExpansionArchitecture.pellPow_conj_spec`](../NormalityChecker/ExpansionArchitecture.lean#L1087) |  |
+| [`ExpansionArchitecture.pellPow_norm`](../NormalityChecker/ExpansionArchitecture.lean#L1097) | The norm is multiplicative: `A_n² - D B_n² = (u² - D v²)^n`. |
+| [`ExpansionArchitecture.pellPow_snd_ne_zero`](../NormalityChecker/ExpansionArchitecture.lean#L1105) | For a Pell unit with `v ≠ 0` and `D ≥ 2`, no positive power is rational: `B_n ≠ 0`. |
+| [`ExpansionArchitecture.pell_pow_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1137) | **Pell powers:** for a unit `u² - D v² = ±1` with `v ≠ 0` and every `n ≥ 1`, `(u + v√D)^n` has the base-`b` normality status of `√D`. |
+| [`ExpansionArchitecture.pell_zpow_normal_iff`](../NormalityChecker/ExpansionArchitecture.lean#L1147) [GF-58](results.md#gf-58) [GF-62](results.md#gf-62) | **Pell powers, all nonzero integer exponents.** |
+
 ### FourierTest
 
 [`NormalityChecker/FourierTest.lean`](../NormalityChecker/FourierTest.lean)
@@ -307,6 +602,60 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`logTwo_normal_iff_lag_fourier`](../NormalityChecker/FourierTest.lean#L174) [CC-10](results.md#cc-10) | At any chosen fixed positive lag, odd-frequency correlations between separated rational prefixes give an equivalent test for binary normality. |
 | [`logTwo_not_normal_iff_odd_bias`](../NormalityChecker/FourierTest.lean#L183) [CC-10](results.md#cc-10) | One fixed odd frequency with a persistent bias along a subsequence is necessary and sufficient for binary nonnormality of log 2. |
 | [`logTwo_normal_iff_dyadic_lag_cancellation`](../NormalityChecker/FourierTest.lean#L190) [CC-10](results.md#cc-10) | An equivalent block estimate uniform in the endpoint of each dyadic interval. |
+
+### GeneralMassTransfer
+
+[`NormalityChecker/GeneralMassTransfer.lean`](../NormalityChecker/GeneralMassTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`GeneralMassTransfer.summable_pow_mul_geom`](../NormalityChecker/GeneralMassTransfer.lean#L47) | For `0 < r < 1` and any `k : ℕ`, `∑' j : ℕ, (j : ℝ)^k * r^j` converges. |
+| [`GeneralMassTransfer.polyGeomConst_nonneg`](../NormalityChecker/GeneralMassTransfer.lean#L79) |  |
+| [`GeneralMassTransfer.summable_poly_div_pow`](../NormalityChecker/GeneralMassTransfer.lean#L83) | Summability of `∑' j, (j : ℝ)^k / b^(j + 1)` for `b ≥ 2`. |
+| [`GeneralMassTransfer.summable_abs_of_poly_mass`](../NormalityChecker/GeneralMassTransfer.lean#L95) | Polynomial-mass summability: if `absMass a X ≤ C * (X + 1)^k` for all `X`, then `∑' m, \|a(m)\| / b^m` converges. |
+| [`GeneralMassTransfer.sum_shiftedTail_le_of_poly_mass`](../NormalityChecker/GeneralMassTransfer.lean#L152) | Bounding the sum of shifted tails `∑ n < N, shiftedTail b a n L` under polynomial mass `absMass a X ≤ C * (X + 1)^k`. |
+| [`GeneralMassTransfer.finite_poly_mass_transfer`](../NormalityChecker/GeneralMassTransfer.lean#L253) [GF-13](results.md#gf-13) | **Finite polynomial-mass sparse coefficient transfer inequality (Track D4 / B1).** |
+| [`GeneralMassTransfer.finite_poly_mass_translation`](../NormalityChecker/GeneralMassTransfer.lean#L286) | Uniform translation form of `finite_poly_mass_transfer`. |
+| [`GeneralMassTransfer.poly_mass_sparse_tendsto_one`](../NormalityChecker/GeneralMassTransfer.lean#L299) [GF-13](results.md#gf-13) | **Asymptotic polynomial-mass sparse coefficient transfer (Track D4).** If `A(X) ≤ C * (X + 1)^k` (arbitrary polynomial growth!) and `S(X) * log X / X → 0` (i.e. |
+| [`GeneralMassTransfer.poly_mass_sparse_preserves_discrepancy`](../NormalityChecker/GeneralMassTransfer.lean#L461) | Universal discrepancy preservation (`F_b(a) ∈ K_b`) under polynomial mass `A(X) = O(X^k)` and super-logarithmic sparsity `S(X) = o(X / log X)`. |
+| [`GeneralMassTransfer.summable_abs_of_log_mass`](../NormalityChecker/GeneralMassTransfer.lean#L488) | Logarithmic-mass summability: if `absMass a X ≤ C * X * (log (X + 2))^γ`, then `∑' m, \|a(m)\| / b^m` converges. |
+| [`GeneralMassTransfer.sum_shiftedTail_le_of_log_mass`](../NormalityChecker/GeneralMassTransfer.lean#L510) | Bounding the sum of shifted tails under logarithmic mass `absMass a X ≤ C * X * (log (X + 2))^γ`. |
+| [`GeneralMassTransfer.finite_log_mass_transfer`](../NormalityChecker/GeneralMassTransfer.lean#L657) [GF-13](results.md#gf-13) | **Finite logarithmic-mass sparse coefficient transfer inequality (Track B1–B4 & weight-1).** |
+| [`GeneralMassTransfer.log_mass_sparse_tendsto_one`](../NormalityChecker/GeneralMassTransfer.lean#L693) [GF-13](results.md#gf-13) | **Asymptotic logarithmic-mass sparse coefficient transfer (Track B1–B4 & weight-1 forms).** If `A(X) ≤ C * X * (log (X + 2))^γ` (e.g., `γ = 1` from the… |
+| [`GeneralMassTransfer.log_mass_sparse_preserves_discrepancy`](../NormalityChecker/GeneralMassTransfer.lean#L924) | Universal discrepancy preservation (`F_b(a) ∈ K_b`) under logarithmic mass `A(X) ≤ C * X * (log (X + 2))^γ` and `S(X) * log(log(X + 3)) / X → 0`. |
+| [`GeneralMassTransfer.qDigamma_term_eq_lambert`](../NormalityChecker/GeneralMassTransfer.lean#L962) | Termwise identity relating `q^(k + r/M) / (1 - q^(k + r/M))` at `q = b^(-M)` to `1 / (b^(k*M + r) - 1)`. |
+| [`GeneralMassTransfer.qDigamma_reflection_eq_residueLambert`](../NormalityChecker/GeneralMassTransfer.lean#L991) [GF-13](results.md#gf-13) | **Exact `q`-digamma reflection identity at `q = b^(-M)` (Track B4).** For every integer radix `b ≥ 2`, modulus `M ≥ 2`, and `1 ≤ r < M`, `(qDigamma (b^(-M))… |
+
+### HigherOrderTower
+
+[`NormalityChecker/HigherOrderTower.lean`](../NormalityChecker/HigherOrderTower.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`HigherOrderTower.wordCount_eq_sum_extensions`](../NormalityChecker/HigherOrderTower.lean#L109) | Counting a length-`L'` word equals the sum of counts of its `b^(L - L')` length-`L` extensions. |
+| [`HigherOrderTower.orderNormal_of_le`](../NormalityChecker/HigherOrderTower.lean#L156) | `L`-normality implies `L'`-normality for every lower order `L' ≤ L`. |
+| [`HigherOrderTower.farCount_div_le_circMean`](../NormalityChecker/HigherOrderTower.lean#L189) | Markov's inequality for `farCount`: `farCount b u ε N / N ≤ circMean b u N / ε`. |
+| [`HigherOrderTower.farCount_div_tendsto_zero_of_mem_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L213) | If `u ∈ zeroOrbitSubgroup b`, then `farCount b u ε N / N → 0` for every `ε > 0`. |
+| [`HigherOrderTower.zeroOrbit_subset_kernel`](../NormalityChecker/HigherOrderTower.lean#L222) | Every element of the zero-orbit subgroup `M_b` belongs to the discrepancy kernel `K_b`. |
+| [`HigherOrderTower.fixedPoint_add_zeroOrbit_mem_kernel`](../NormalityChecker/HigherOrderTower.lean#L235) | Every fixed-point translate `m / (b - 1) + u` with `u ∈ M_b` belongs to `K_b`. |
+| [`HigherOrderTower.intCast_mem_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L261) | Integer shifts belong to `zeroOrbitSubgroup b`. |
+| [`HigherOrderTower.mem_kernel_iff_exists_fixedPoint_add_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L331) | **Kernel decomposition with fixed-center stabilization (`K_b = F_b + M_b`):** for every `b ≥ 2`, `x ∈ K_b` if and only if `x = m / (b - 1) + u` for some `m :… |
+| [`HigherOrderTower.kernel_eq_fixedPoint_add_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L522) [GF-29](results.md#gf-29) | Subgroup-sum form of the kernel decomposition: `K_b = F_b + M_b`. |
+| [`HigherOrderTower.rat_add_zeroOrbit_mem_pow_kernel`](../NormalityChecker/HigherOrderTower.lean#L537) | Every element `r / (b^k - 1) + u` with `u ∈ M_b` lies in `K_{b^k}`. |
+| [`HigherOrderTower.mem_pow_kernel_decomp`](../NormalityChecker/HigherOrderTower.lean#L548) | **Exact kernel decomposition at level `k`:** every `x ∈ K_{b^k}` has a UNIQUE representation `x = r / (b^k - 1) + u` with `0 ≤ r < b^k - 1` and `u ∈ M_b`, and… |
+| [`HigherOrderTower.wordFreq_tower_limit`](../NormalityChecker/HigherOrderTower.lean#L715) [GF-29](results.md#gf-29) | **Coprime-rational cylinder word-frequency transfer:** for `b ≥ 2`, `k ≥ 2`, `L ≥ 1`, `0 < r < b^k - 1`, and `u ∈ zeroOrbitSubgroup b`, every length-`L` word… |
+| [`HigherOrderTower.exists_euler_circuit`](../NormalityChecker/HigherOrderTower.lean#L1122) [GF-29](results.md#gf-29) | **Hierholzer's Theorem (directed Euler circuit):** every finite balanced directed multigraph in which every vertex is reachable from every vertex by a… |
+| [`HigherOrderTower.exists_balanced_block`](../NormalityChecker/HigherOrderTower.lean#L1378) [GF-29](results.md#gf-29) | **Existence of balanced de Bruijn blocks:** for every `b ≥ 2` and `L ≥ 1`, there exists `0 < r < b^(b^L) - 1` such that `r / (b^(b^L) - 1)` hits every… |
+| [`HigherOrderTower.sparseQuadPerturb_mem_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L1846) | `sparseQuadPerturb b` belongs to `zeroOrbitSubgroup b` for every `b ≥ 2`. |
+| [`HigherOrderTower.sparseQuadPerturb_irrational`](../NormalityChecker/HigherOrderTower.lean#L1940) | `sparseQuadPerturb b` is irrational for every base `b ≥ 2`. |
+| [`HigherOrderTower.tower_irrational_exact_iff`](../NormalityChecker/HigherOrderTower.lean#L2065) [GF-29](results.md#gf-29) | **Main Higher-Order Tower Classification (irrational exact-order form):** for `b ≥ 2`, `k ≥ 2`, and `L ≥ 1`, there exists an irrational `x ∈ K_{b^k} \ K_b`… |
+| [`HigherOrderTower.tower_iff`](../NormalityChecker/HigherOrderTower.lean#L2228) [GF-29](results.md#gf-29) | **Main Higher-Order Tower Classification (`K_{b^k} \ K_b`):** for `b ≥ 2`, `k ≥ 2`, and `L ≥ 1`, there exists an `L`-normal element of `K_{b^k} \ K_b` if and… |
+| [`HigherOrderTower.altRuns_mem_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L2398) | `altRunsValue ∈ zeroOrbitSubgroup 2 ⊆ Kernel 2`. |
+| [`HigherOrderTower.altRuns_orderNormal_one`](../NormalityChecker/HigherOrderTower.lean#L2623) | `altRunsValue` is simply normal (`1`-normal) in base `2`. |
+| [`HigherOrderTower.all_kernel_pow_iff`](../NormalityChecker/HigherOrderTower.lean#L2779) [GF-29](results.md#gf-29) | **Complete Higher-Order Tower Classification (including the smaller kernel `K_b`):** for `b ≥ 2`, `k ≥ 2`, and `L ≥ 1`, there exists an `L`-normal element of… |
+| [`HigherOrderTower.radixDiscrepancy_le_grid_add`](../NormalityChecker/HigherOrderTower.lean#L2854) | **Universal grid-approximation discrepancy bound:** for every `b ≥ 1`, `L : ℕ`, `x : ℝ`, and `N : ℕ`, `D_N(x; b) ≤ 2 / b^L + ∑_{v < b^L} \|wordFreq b L x v N -… |
+| [`HigherOrderTower.eventually_radixDiscrepancy_le_of_orderNormal`](../NormalityChecker/HigherOrderTower.lean#L2966) | **Asymptotic universal discrepancy bound for `L`-normal reals:** every `L`-normal real satisfies `D_N(x; b) ≤ 2 / b^L + ε` eventually for every `ε > 0`. |
+| [`HigherOrderTower.limsup_radixDiscrepancy_le_of_orderNormal`](../NormalityChecker/HigherOrderTower.lean#L2983) [GF-29](results.md#gf-29) | **`limsup` form of the universal `L`-normal discrepancy bound:** every `L`-normal real satisfies `D^+(x; b) ≤ 2 / b^L`. |
 
 ### IndexedExpansion
 
@@ -333,6 +682,136 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`JointWeyl.rectangle_of_scalar_normal`](../NormalityChecker/JointWeyl.lean#L185) | Scalar normality for every nonzero integer linear combination implies convergence of the actual simultaneous rectangle frequencies in every finite dimension. |
 
+### NafGeometricTransfer
+
+[`NormalityChecker/NafGeometricTransfer.lean`](../NormalityChecker/NafGeometricTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`NafGeometricTransfer.abs_signedWeight_succ_sub_le`](../NormalityChecker/NafGeometricTransfer.lean#L72) | `\|w_±(n + 1) - w_±(n)\| ≤ 1`. |
+| [`NafGeometricTransfer.signedWeight_le_self`](../NormalityChecker/NafGeometricTransfer.lean#L81) | `w_±(n) ≤ n`. |
+| [`NafGeometricTransfer.signedWeight_parity_mono`](../NormalityChecker/NafGeometricTransfer.lean#L85) | **Parity monotonicity:** `w_±(2q) ≤ w_±(2q + 1)` and `w_±(2q + 2) ≤ w_±(2q + 1)`. |
+| [`NafGeometricTransfer.signedWeight_natAbs_add_le`](../NormalityChecker/NafGeometricTransfer.lean#L94) | Subadditivity of `w_±(\|·\|)` on `ℤ`. |
+| [`NafGeometricTransfer.signedWeight_natAbs_mul_two_pow`](../NormalityChecker/NafGeometricTransfer.lean#L119) |  |
+| [`NafGeometricTransfer.signedWeight_natAbs_sum_le`](../NormalityChecker/NafGeometricTransfer.lean#L125) | Finite signed sums: `w_±(\|∑_{i ∈ S} c_i 2^{e_i}\|) ≤ ∑_{i ∈ S} w_±(\|c_i\|)`. |
+| [`NafGeometricTransfer.signedWeight_natAbs_le_card_of_signed_sum`](../NormalityChecker/NafGeometricTransfer.lean#L137) | **Lemma A.1 (`w_rec ≤ w_min`).** If `A = ∑_{i ∈ S} ε_i 2^{m_i}` with every `ε_i ∈ {1, -1}` (repeated exponents allowed), then `w_±(\|A\|) ≤ #S`. |
+| [`NafGeometricTransfer.signedWeight_natAbs_le_card_support`](../NormalityChecker/NafGeometricTransfer.lean#L146) | Digit representations: if `\|c_i\| ≤ 1`, then `w_±(\|∑_{i<K} c_i 2^i\|) ≤ #{i < K : c_i ≠ 0}`. |
+| [`NafGeometricTransfer.nafDigit_zero`](../NormalityChecker/NafGeometricTransfer.lean#L175) |  |
+| [`NafGeometricTransfer.nafDigit_succ`](../NormalityChecker/NafGeometricTransfer.lean#L177) |  |
+| [`NafGeometricTransfer.nafRest_zero`](../NormalityChecker/NafGeometricTransfer.lean#L180) |  |
+| [`NafGeometricTransfer.nafRest_succ`](../NormalityChecker/NafGeometricTransfer.lean#L182) |  |
+| [`NafGeometricTransfer.nafHead_cases`](../NormalityChecker/NafGeometricTransfer.lean#L184) |  |
+| [`NafGeometricTransfer.abs_nafHead_le`](../NormalityChecker/NafGeometricTransfer.lean#L188) |  |
+| [`NafGeometricTransfer.nafHead_eq_zero_iff`](../NormalityChecker/NafGeometricTransfer.lean#L191) |  |
+| [`NafGeometricTransfer.two_mul_nafTail_add`](../NormalityChecker/NafGeometricTransfer.lean#L203) |  |
+| [`NafGeometricTransfer.nafHead_mul_nafHead_nafTail`](../NormalityChecker/NafGeometricTransfer.lean#L207) |  |
+| [`NafGeometricTransfer.nafDigit_eq_nafHead_nafRest`](../NormalityChecker/NafGeometricTransfer.lean#L216) |  |
+| [`NafGeometricTransfer.nafDigit_cases`](../NormalityChecker/NafGeometricTransfer.lean#L222) | **Lemma A.1:** every canonical NAF digit lies in `{0, 1, -1}`. |
+| [`NafGeometricTransfer.abs_nafDigit_le`](../NormalityChecker/NafGeometricTransfer.lean#L227) |  |
+| [`NafGeometricTransfer.nafDigit_mul_nafDigit_succ`](../NormalityChecker/NafGeometricTransfer.lean#L232) | **Lemma A.1 (non-adjacency):** `e_i(A) e_{i+1}(A) = 0`. |
+| [`NafGeometricTransfer.nafDigit_sum_add_nafRest`](../NormalityChecker/NafGeometricTransfer.lean#L238) | **Lemma A.1 (value reconstruction):** `∑_{i < K} e_i(A) 2^i + 2^K rest_K(A) = A`. |
+| [`NafGeometricTransfer.natAbs_nafTail_le`](../NormalityChecker/NafGeometricTransfer.lean#L255) |  |
+| [`NafGeometricTransfer.natAbs_nafRest_le`](../NormalityChecker/NafGeometricTransfer.lean#L259) |  |
+| [`NafGeometricTransfer.nafRest_eq_zero`](../NormalityChecker/NafGeometricTransfer.lean#L269) | **Lemma A.1 (termination):** `rest_K(A) = 0` once `K ≥ \|A\|`. |
+| [`NafGeometricTransfer.nafDigit_eq_zero_of_le`](../NormalityChecker/NafGeometricTransfer.lean#L274) | **Lemma A.1 (finite support):** `e_i(A) = 0` for `i ≥ \|A\|`. |
+| [`NafGeometricTransfer.nafDigit_sum_eq`](../NormalityChecker/NafGeometricTransfer.lean#L279) | **Lemma A.1 (existence):** `A = ∑_{i < K} e_i(A) 2^i` for every `K ≥ \|A\|`. |
+| [`NafGeometricTransfer.signedWeight_natAbs_nafTail_add_le`](../NormalityChecker/NafGeometricTransfer.lean#L288) | One canonical NAF step: `w_±(\|tail(A)\|) + \|e₀(A)\| ≤ w_±(\|A\|)`. |
+| [`NafGeometricTransfer.card_nafDigit_ne_zero_eq_sum`](../NormalityChecker/NafGeometricTransfer.lean#L321) | The number of nonzero canonical NAF digits below `K`, as `∑_{i<K} \|e_i(A)\|`. |
+| [`NafGeometricTransfer.sum_natAbs_nafDigit_le`](../NormalityChecker/NafGeometricTransfer.lean#L327) |  |
+| [`NafGeometricTransfer.card_nafDigit_ne_zero_le`](../NormalityChecker/NafGeometricTransfer.lean#L340) | **Lemma A.1 (`w_NAF ≤ w_rec`):** for every `K`, the canonical NAF has at most `w_±(\|A\|)` nonzero digits below position `K`. |
+| [`NafGeometricTransfer.nafWeight_eq_card_range`](../NormalityChecker/NafGeometricTransfer.lean#L345) |  |
+| [`NafGeometricTransfer.nafWeight_eq_signedWeight`](../NormalityChecker/NafGeometricTransfer.lean#L360) [GF-44](results.md#gf-44) | **Lemma A.1 (exact equivalence):** `W(naf(A)) = w_±(\|A\|) = signedWeight \|A\|`. |
+| [`NafGeometricTransfer.exists_naf`](../NormalityChecker/NafGeometricTransfer.lean#L367) [GF-44](results.md#gf-44) | **Lemma A.1 (packaged):** every integer has a finitely supported non-adjacent signed binary representation with exactly `w_±(\|A\|)` nonzero digits. |
+| [`NafGeometricTransfer.nafWeight_le_card_support`](../NormalityChecker/NafGeometricTransfer.lean#L376) [GF-44](results.md#gf-44) | **Lemma A.1 (minimality):** every signed binary representation `A = ∑_{i<K} c_i 2^i` with `\|c_i\| ≤ 1` has at least `W(naf(A)) = w_±(\|A\|)` nonzero digits. |
+| [`NafGeometricTransfer.three_mul_abs_sum_add_one_le`](../NormalityChecker/NafGeometricTransfer.lean#L386) | Non-adjacent digit sums: `3 \|∑_{i<K} d_i 2^i\| + 1 ≤ 2^{K+1}` whenever `\|d_i\| ≤ 1` and `d_i d_{i+1} = 0`. |
+| [`NafGeometricTransfer.two_pow_mul_div_eq`](../NormalityChecker/NafGeometricTransfer.lean#L428) | Dyadic shift: `2^j (A / 2^M) = rest_{M-j}(A) + low_{M-j}(A) / 2^{M-j}` for `j ≤ M`. |
+| [`NafGeometricTransfer.abs_nafLow_div_lt`](../NormalityChecker/NafGeometricTransfer.lean#L442) [GF-44](results.md#gf-44) | **Theorem A.2(1), strict geometric tail:** if the `ℓ` NAF digits just below position `r` vanish, then `\|low_r(A) / 2^r\| < (2/3) 2^{-ℓ}`. |
+| [`NafGeometricTransfer.fract_lt_or_gt_of_abs_lt`](../NormalityChecker/NafGeometricTransfer.lean#L472) | A real number within `c ≤ 1/2` of `0` has fractional part in `[0, c) ∪ (1 - c, 1)`. |
+| [`NafGeometricTransfer.exists_nafDigit_ne_zero_of_fract_mem`](../NormalityChecker/NafGeometricTransfer.lean#L491) | **Theorem A.2(1), contrapositive form:** if `{2^j A / 2^M} ∈ [c_ℓ, 1 - c_ℓ]`, `c_ℓ = 2/(3 · 2^ℓ)`, then some NAF digit `e_u(A) ≠ 0` with `M - j - ℓ ≤ u < M -… |
+| [`NafGeometricTransfer.naf_dyadic_count_le`](../NormalityChecker/NafGeometricTransfer.lean#L541) [GF-44](results.md#gf-44) | **Theorem A.2(1), orbit covering:** for every `A : ℤ`, `s, r ≥ 1` and `sN ≤ M`, at most `r · w_±(\|A\|)` of the shifts `{2^{sm} A / 2^M}`, `0 ≤ m < N`, lie in… |
+| [`NafGeometricTransfer.naf_orbit_count_le`](../NormalityChecker/NafGeometricTransfer.lean#L579) [GF-44](results.md#gf-44) | **Theorem A.2(1), binary orbit covering:** for every `A : ℤ`, `ℓ ≥ 1` and `N ≤ M`, at most `ℓ · w_±(\|A\|)` of the shifts `{2^n A / 2^M}`, `0 ≤ n < N`, lie in… |
+| [`NafGeometricTransfer.frequency_naf_interval_le`](../NormalityChecker/NafGeometricTransfer.lean#L594) | **Theorem A.2(2), finite form.** For every real `x`, `s, r ≥ 1`, `R` and `N`, `F_N([c + 2^{-R}, 1 - c); x, 2^s) ≤ r · w_±(⌊2^{sN + R} x⌋) / N`, `c = 2/(3 ·… |
+| [`NafGeometricTransfer.nafDensityLE_of_limsup_le`](../NormalityChecker/NafGeometricTransfer.lean#L666) | The `limsup` form: `limsup_M w_±(⌊2^M x⌋)/M ≤ ρ` implies `NafDensityLE x ρ`. |
+| [`NafGeometricTransfer.eventually_frequency_le_of_nafDensity`](../NormalityChecker/NafGeometricTransfer.lean#L680) | **Theorem A.2(2), asymptotic frequency bound:** `F_N([c + 2^{-R}, 1 - c); x, 2^s) ≤ rsρ + ε` eventually. |
+| [`NafGeometricTransfer.radixDiscrepancy_eventually_ge_of_nafDensity`](../NormalityChecker/NafGeometricTransfer.lean#L716) | **Theorem A.2(2), discrepancy form in base `2^s`:** `D_N(x; 2^s) ≥ 1 - (4/3) 2^{-sr} - rsρ - ε` eventually. |
+| [`NafGeometricTransfer.binary_radixDiscrepancy_eventually_ge_of_nafDensity`](../NormalityChecker/NafGeometricTransfer.lean#L745) [GF-44](results.md#gf-44) | **Theorem A.2(2), base `2`:** `D_N(x; 2) ≥ 1 - (4/3) 2^{-ℓ} - ℓρ - ε` eventually. |
+| [`NafGeometricTransfer.binary_radixDiscrepancy_eventually_ge_two_thirds`](../NormalityChecker/NafGeometricTransfer.lean#L753) | **`ℓ = 2` in base `2`:** `D_N(x; 2) ≥ 2/3 - 2ρ - ε` eventually. |
+| [`NafGeometricTransfer.base4_radixDiscrepancy_eventually_ge_two_thirds`](../NormalityChecker/NafGeometricTransfer.lean#L762) | **`r = 1` in base `4`:** `D_N(x; 4) ≥ 2/3 - 2ρ - ε` eventually (no radix-descent loss). |
+| [`NafGeometricTransfer.frequency_mono_interval`](../NormalityChecker/NafGeometricTransfer.lean#L771) | Frequencies of half-open intervals are monotone under enlargement. |
+| [`NafGeometricTransfer.sum_wordFreq_eq_frequency`](../NormalityChecker/NafGeometricTransfer.lean#L780) | Unions of adjacent length-`L` cylinders: `∑_{v₁ ≤ v < v₂} f_N(v) = F_N([v₁/b^L, v₂/b^L))`. |
+| [`NafGeometricTransfer.not_orderNormal_of_frequency_le`](../NormalityChecker/NafGeometricTransfer.lean#L828) | A uniform frequency gap on a union of cylinders excludes `L`-normality in base `b`. |
+| [`NafGeometricTransfer.not_orderNormal_two_four_of_nafDensity`](../NormalityChecker/NafGeometricTransfer.lean#L847) [GF-44](results.md#gf-44) | **Theorem B.1(2) mechanism:** `ρ < 5/16` excludes `4`-normality in base `2` (ten binary cylinders `[3/16, 13/16) ⊂ (1/6, 5/6)`, total length `5/8`). |
+| [`NafGeometricTransfer.not_orderNormal_four_two_of_nafDensity`](../NormalityChecker/NafGeometricTransfer.lean#L863) [GF-44](results.md#gf-44) | **Theorem B.1(2) mechanism in base `4`:** `ρ < 5/16` excludes `2`-normality in base `4`. |
+| [`NafGeometricTransfer.orderNormal_of_normalIn`](../NormalityChecker/NafGeometricTransfer.lean#L879) | Normality in base `b` implies `L`-normality for every `L ≥ 1`. |
+| [`NafGeometricTransfer.signedWeight_le_log`](../NormalityChecker/NafGeometricTransfer.lean#L902) | `w_±(T) ≤ ⌊log₂ T⌋ + 1`. |
+| [`NafGeometricTransfer.nafDensityLE_of_series`](../NormalityChecker/NafGeometricTransfer.lean#L1026) [GF-44](results.md#gf-44) | **Theorem A.2(3), signed series transfer.** If `\|a(n)\| ≤ C₀ n^B` and the mean signed weight of `a` is at most `C`, then `x = ∑_{n ≥ 1} a(n) 2^{-kn}` has upper… |
+| [`NafGeometricTransfer.aPlus_eq_erdosBorweinPlusCoeff`](../NormalityChecker/NafGeometricTransfer.lean#L1129) | `a_+` coincides with `Phase22Cores.erdosBorweinPlusCoeff` (`τ(n) - 2 [2 ∣ n] τ(n/2)`). |
+| [`NafGeometricTransfer.erdosBorweinPlusPow_eq_signed_series`](../NormalityChecker/NafGeometricTransfer.lean#L1148) [GF-44](results.md#gf-44) | **Lambert expansion:** `E_+(2^k) = ∑_{n ≥ 1} a_+(n) 2^{-kn}`. |
+| [`NafGeometricTransfer.multOfPrimePowAt_apply`](../NormalityChecker/NafGeometricTransfer.lean#L1213) |  |
+| [`NafGeometricTransfer.multOfPrimePowAt_isMultiplicative`](../NormalityChecker/NafGeometricTransfer.lean#L1217) |  |
+| [`NafGeometricTransfer.multOfPrimePowAt_prime_pow`](../NormalityChecker/NafGeometricTransfer.lean#L1228) |  |
+| [`NafGeometricTransfer.multOfPrimePowAt_nonneg`](../NormalityChecker/NafGeometricTransfer.lean#L1233) |  |
+| [`NafGeometricTransfer.ePlusLocal_zero`](../NormalityChecker/NafGeometricTransfer.lean#L1257) |  |
+| [`NafGeometricTransfer.ePlusLocal_nonneg`](../NormalityChecker/NafGeometricTransfer.lean#L1261) |  |
+| [`NafGeometricTransfer.abs_ePlusLocal_le`](../NormalityChecker/NafGeometricTransfer.lean#L1265) |  |
+| [`NafGeometricTransfer.ePlusKernelLocal_zero`](../NormalityChecker/NafGeometricTransfer.lean#L1274) |  |
+| [`NafGeometricTransfer.ePlusKernelLocal_of_ne_two`](../NormalityChecker/NafGeometricTransfer.lean#L1277) |  |
+| [`NafGeometricTransfer.ePlusKernelLocal_one_of_ne_two`](../NormalityChecker/NafGeometricTransfer.lean#L1284) |  |
+| [`NafGeometricTransfer.ePlusKernelLocal_two_one`](../NormalityChecker/NafGeometricTransfer.lean#L1288) |  |
+| [`NafGeometricTransfer.abs_ePlusKernelLocal_le`](../NormalityChecker/NafGeometricTransfer.lean#L1291) |  |
+| [`NafGeometricTransfer.ePlusMajorant_isMultiplicative`](../NormalityChecker/NafGeometricTransfer.lean#L1308) |  |
+| [`NafGeometricTransfer.ePlusKernel_isMultiplicative`](../NormalityChecker/NafGeometricTransfer.lean#L1311) |  |
+| [`NafGeometricTransfer.ePlusMajorant_prime_pow`](../NormalityChecker/NafGeometricTransfer.lean#L1314) |  |
+| [`NafGeometricTransfer.ePlusKernel_prime_pow`](../NormalityChecker/NafGeometricTransfer.lean#L1318) |  |
+| [`NafGeometricTransfer.ePlusMajorant_nonneg`](../NormalityChecker/NafGeometricTransfer.lean#L1322) |  |
+| [`NafGeometricTransfer.ePlusKernel_mul_zeta`](../NormalityChecker/NafGeometricTransfer.lean#L1325) |  |
+| [`NafGeometricTransfer.ePlusMajorant_mul_moebius`](../NormalityChecker/NafGeometricTransfer.lean#L1343) | The kernel identity `G₀ * μ = h₀`. |
+| [`NafGeometricTransfer.aPlus_two_pow`](../NormalityChecker/NafGeometricTransfer.lean#L1349) |  |
+| [`NafGeometricTransfer.aPlus_prime_pow_of_ne_two`](../NormalityChecker/NafGeometricTransfer.lean#L1366) |  |
+| [`NafGeometricTransfer.aPlus_mul_of_coprime`](../NormalityChecker/NafGeometricTransfer.lean#L1381) |  |
+| [`NafGeometricTransfer.abs_aPlus_le`](../NormalityChecker/NafGeometricTransfer.lean#L1421) | `\|a_+(n)\| ≤ τ(n) ≤ n`. |
+| [`NafGeometricTransfer.signedWeight_aPlus_le`](../NormalityChecker/NafGeometricTransfer.lean#L1439) | **Theorem B.2(1):** `w_±(\|a_+(n)\|) ≤ G₀(n)` for every `n`. |
+| [`NafGeometricTransfer.ePlusKernel_div_prime_pow`](../NormalityChecker/NafGeometricTransfer.lean#L1533) |  |
+| [`NafGeometricTransfer.abs_ePlusKernel_div_prime_pow`](../NormalityChecker/NafGeometricTransfer.lean#L1537) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_nonneg`](../NormalityChecker/NafGeometricTransfer.lean#L1545) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_le_head`](../NormalityChecker/NafGeometricTransfer.lean#L1552) |  |
+| [`NafGeometricTransfer.summable_abs_ePlusKernel_div`](../NormalityChecker/NafGeometricTransfer.lean#L1591) | **Summability hypothesis of L13 for `G₀`:** `∑ \|h₀(n)\|/n < ∞`. |
+| [`NafGeometricTransfer.tendsto_average_ePlusMajorant`](../NormalityChecker/NafGeometricTransfer.lean#L1661) | `(1/X) ∑_{n ≤ X} G₀(n) → W_+^{maj}`. |
+| [`NafGeometricTransfer.ePlusMean_nonneg`](../NormalityChecker/NafGeometricTransfer.lean#L1668) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_two_le`](../NormalityChecker/NafGeometricTransfer.lean#L1687) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_le_upper15`](../NormalityChecker/NafGeometricTransfer.lean#L1694) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_le_upper5`](../NormalityChecker/NafGeometricTransfer.lean#L1702) |  |
+| [`NafGeometricTransfer.nafKernelUpper5_le`](../NormalityChecker/NafGeometricTransfer.lean#L1710) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_le_upper`](../NormalityChecker/NafGeometricTransfer.lean#L1724) |  |
+| [`NafGeometricTransfer.ePlusLocalFactor_le_one_add_sq`](../NormalityChecker/NafGeometricTransfer.lean#L1732) |  |
+| [`NafGeometricTransfer.prod_ePlusUpper_le`](../NormalityChecker/NafGeometricTransfer.lean#L1747) | **Finite certificate:** `(∏_{p < 361} U(p)) · 1074/1073 ≤ 93694/100000` (exact rationals). |
+| [`NafGeometricTransfer.ePlusMean_le`](../NormalityChecker/NafGeometricTransfer.lean#L1836) [GF-44](results.md#gf-44) | **Theorem B.2(1), Euler-product certificate:** `W_+^{maj} = ∑ h₀(n)/n ≤ 93694/100000`. |
+| [`NafGeometricTransfer.erdosBorweinPlusPow_nafDensityLE`](../NormalityChecker/NafGeometricTransfer.lean#L1916) | `E_+(2^k)` has upper prefix NAF density at most `W_+^{maj}/k`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_radixDiscrepancy_eventually_ge`](../NormalityChecker/NafGeometricTransfer.lean#L1945) [GF-44](results.md#gf-44) | **Theorem B.1, base `2`:** for every `k ≥ 1` and `ε > 0`, eventually `D_N(E_+(2^k); 2) ≥ 2/3 - 2 · (937/1000)/k - ε`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_radixDiscrepancy_base4_eventually_ge`](../NormalityChecker/NafGeometricTransfer.lean#L1962) | **Theorem B.1, base `4`:** for every `k ≥ 1` and `ε > 0`, eventually `D_N(E_+(2^k); 4) ≥ 2/3 - 2 · (937/1000)/k - ε`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_lowerDiscrepancy_ge`](../NormalityChecker/NafGeometricTransfer.lean#L1978) [GF-44](results.md#gf-44) | **Theorem B.1(1):** for every `k ≥ 3`, `D_N(E_+(2^k); 2) ≥ 21/500` for all large `N`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_lowerDiscrepancy_pos`](../NormalityChecker/NafGeometricTransfer.lean#L1988) [GF-44](results.md#gf-44) | **Theorem B.1(1):** for every `k ≥ 3`, `E_+(2^k)` has positive lower discrepancy in base `2`: `∃ c > 0` (explicitly `c = 21/500`) with `c ≤ D_N(E_+(2^k); 2)`… |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_lowerDiscrepancy_base4_ge`](../NormalityChecker/NafGeometricTransfer.lean#L1993) | **Theorem B.1(1), base `4`:** for every `k ≥ 3`, `D_N(E_+(2^k); 4) ≥ 21/500` eventually. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_not_orderNormal_four`](../NormalityChecker/NafGeometricTransfer.lean#L2003) [GF-44](results.md#gf-44) | **Theorem B.1(2):** for every `k ≥ 3` (in particular `E_+(8)`), `E_+(2^k)` is **not** `4`-normal in base `2`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_not_orderNormal_base4_two`](../NormalityChecker/NafGeometricTransfer.lean#L2010) [GF-44](results.md#gf-44) | **Theorem B.1(2):** for every `k ≥ 3` (in particular `E_+(8)`), `E_+(2^k)` is **not** `2`-normal in base `4`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_not_normalIn_two`](../NormalityChecker/NafGeometricTransfer.lean#L2016) | For every `k ≥ 3`, `E_+(2^k)` is not normal in base `2`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_two_pow_not_normalIn_four`](../NormalityChecker/NafGeometricTransfer.lean#L2021) | For every `k ≥ 3`, `E_+(2^k)` is not normal in base `4`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_eight_not_orderNormal_four`](../NormalityChecker/NafGeometricTransfer.lean#L2026) [GF-44](results.md#gf-44) | **`E_+(8)`:** not `4`-normal in base `2`. |
+| [`NafGeometricTransfer.erdosBorweinPlus_eight_not_orderNormal_base4_two`](../NormalityChecker/NafGeometricTransfer.lean#L2030) [GF-44](results.md#gf-44) | **`E_+(8)`:** not `2`-normal in base `4`. |
+
+### NormalReciprocalCore
+
+[`NormalityChecker/NormalReciprocalCore.lean`](../NormalityChecker/NormalReciprocalCore.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`NormalReciprocalCore.exists_int_pow_sub_one_mul_rat`](../NormalityChecker/NormalReciprocalCore.lean#L44) | If `orderOf (b : ZMod R.den) ∣ m`, then `(b^m - 1) * R` is an integer. |
+| [`NormalReciprocalCore.band_identity`](../NormalityChecker/NormalReciprocalCore.lean#L74) [GF-16](results.md#gf-16) | **Lemma D2.1 (exact rational band identity).** If `2 ≤ b`, `1 ≤ m`, and `orderOf (b : ZMod R.den) ∣ m`, then for every `i, r : ℕ`, `b^(i * m + r) * (R * b^m /… |
+| [`NormalReciprocalCore.signed_band_identity`](../NormalityChecker/NormalReciprocalCore.lean#L139) [GF-16](results.md#gf-16) | **Proposition D2.5 (exact alternating-sign band identity).** With `+` in place of `-`, on every band `i` the leading multiplier is `1` for even `i` and `0`… |
+| [`NormalReciprocalCore.sum_residues_cexp_eq_zero`](../NormalityChecker/NormalReciprocalCore.lean#L255) [GF-16](results.md#gf-16) | **Lemma D2.2 (complete exponential sum over `ZMod D` vanishes off `D ∣ k`).** For `D ≥ 1`, `Nat.Coprime u D`, and `¬ D ∣ k`, `∑ c : ZMod D, Complex.exp (2 * π… |
+| [`NormalReciprocalCore.eulerAutomatonStep_bijective`](../NormalityChecker/NormalReciprocalCore.lean#L315) [GF-16](results.md#gf-16) | When `Nat.Coprime b d`, `eulerAutomatonStep b d L` is a bijection on `ZMod L × ZMod d`. |
+| [`NormalReciprocalCore.eulerAutomaton_purely_periodic`](../NormalityChecker/NormalReciprocalCore.lean#L336) [GF-16](results.md#gf-16) | **Theorem D1.1 (pure periodicity of the Euler automaton).** Any bijection on a nonempty finite type has a uniform positive period; in particular, for… |
+
 ### OrbitDifferencing
 
 [`NormalityChecker/OrbitDifferencing.lean`](../NormalityChecker/OrbitDifferencing.lean)
@@ -350,8 +829,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase17DiscrepancyBounds.one_sub_discrepancy_ge_transition`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L28) [CC-48](results.md#cc-48) | Lower discrepancy gap in terms of adjacent binary transitions (`01` and `10`): for every real `x` and `N ≥ 1`, `min (1/3) (transitionFrequency x N) - 1/N ≤ 1… |
 | [`Phase17DiscrepancyBounds.nonzero_shift_has_one_bit`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L46) | If `shift 2 x n ≥ 2⁻ᴸ` (`L ≥ 1`), then some position `n + j` with `j ≤ L - 1` has a `1`-bit (`shift 2 x (n + j) ≥ 1/2`). |
 | [`Phase17DiscrepancyBounds.upper_freq_le_one_bits`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L77) [CC-48](results.md#cc-48) | Frequency of shifts in `[2⁻ᴸ, 1)` is controlled by `L` times the `1`-bit frequency plus the boundary allowance `(L - 1) / N`. |
-| [`Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L98) [CC-48](results.md#cc-48) | Upper discrepancy gap in terms of the `1`-bit frequency: for every real `x`, `L ≥ 1`, and `N ≥ 1`, `1 - binaryDiscrepancy x N ≤ (1/2)^L + (L - 1)/N + L *… |
-| [`Phase17DiscrepancyBounds.one_sub_discrepancy_ge_of_separated_mass`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L123) [CC-48](results.md#cc-48) | Lower discrepancy gap from two separated positive-mass intervals `[0, ε)` and `[3ε, 1/2)`: if `0 < ε ≤ 1/6`, `Δ ≤ ε`, and both `[0, ε)` and `[3ε, 1/2)`… |
+| [`Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L98) [CC-48](results.md#cc-48) [GF-48](results.md#gf-48) [GF-56](results.md#gf-56) | Upper discrepancy gap in terms of the `1`-bit frequency: for every real `x`, `L ≥ 1`, and `N ≥ 1`, `1 - binaryDiscrepancy x N ≤ (1/2)^L + (L - 1)/N + L *… |
+| [`Phase17DiscrepancyBounds.one_sub_discrepancy_ge_of_separated_mass`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L123) [CC-48](results.md#cc-48) [GF-48](results.md#gf-48) [GF-56](results.md#gf-56) | Lower discrepancy gap from two separated positive-mass intervals `[0, ε)` and `[3ε, 1/2)`: if `0 < ε ≤ 1/6`, `Δ ≤ ε`, and both `[0, ε)` and `[3ε, 1/2)`… |
 | [`Phase17DiscrepancyBounds.general_single_shape_one_one_max`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L184) [ST-35](results.md#st-35) | Exact single-shape maximum relative length for the primary corner `(1, 1)` of `α(b, p) α(b, q)` for arbitrary real parameters `p, q > 1` and ratio `r = Q / P… |
 | [`Phase17DiscrepancyBounds.general_single_shape_one_one_attained`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L232) [ST-35](results.md#st-35) | Equality in `general_single_shape_one_one_max` is attained at `r = q(p - 1) / (p(q - 1))`. |
 | [`Phase17DiscrepancyBounds.jointUniform_of_established_degrees`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L254) [ST-33](results.md#st-33) | If `deg : Fin k → ℕ` lists distinct degrees and every nonzero integer polynomial in `α` whose degree lies in `Set.range deg` is normal in base `b`, then the… |
@@ -417,6 +896,133 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase18Synthetic.quadratic_insertions_le`](../NormalityChecker/Phase18Synthetic.lean#L825) | Quadratic insertion positions `(k+1)(k+2)` below `M` number at most `⌊√M⌋`. |
 | [`Phase18Synthetic.quadratic_sparse_transfer`](../NormalityChecker/Phase18Synthetic.lean#L837) [SY-12](results.md#sy-12) | **The flagship sparse perturbation** `Z = ∑_{k≥1} 2^-(k(k+1))`. |
 
+### Phase22Cores
+
+[`NormalityChecker/Phase22Cores.lean`](../NormalityChecker/Phase22Cores.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase22Cores.digits_eq_zero_of_fract_lt`](../NormalityChecker/Phase22Cores.lean#L63) | **Lemma 0.1 (positive side):** a nonnegative fractional part below `b^(-L)` forces `L` zero digits. |
+| [`Phase22Cores.digits_eq_top_of_fract_gt`](../NormalityChecker/Phase22Cores.lean#L77) | **Lemma 0.1 (negative side):** a fractional part above `1 - b^(-L)` forces `L` digits `b - 1`. |
+| [`Phase22Cores.dirichletOneConv_mul_of_coprime`](../NormalityChecker/Phase22Cores.lean#L94) | Multiplicativity of `dirichletOneConv χ` on coprime arguments. |
+| [`Phase22Cores.dirichletOneConv_prime_pow_of_completelyMul`](../NormalityChecker/Phase22Cores.lean#L165) | Prime-power evaluation of `1 * χ` for any completely multiplicative `χ : ℕ → ℤ`. |
+| [`Phase22Cores.dirichletOneConv_prime_pow_nonneg_of_realMul`](../NormalityChecker/Phase22Cores.lean#L207) | Explicit local prime-power nonnegativity of `1 * χ` for real completely multiplicative functions taking values in `{-1, 0, 1}` (Proposition 1.1 local factor). |
+| [`Phase22Cores.dirichletOneConv_nonneg_of_realMul`](../NormalityChecker/Phase22Cores.lean#L228) [GF-20](results.md#gf-20) | **Proposition 1.1 (Track A3): nonnegativity of `1 * χ` for completely multiplicative real characters.** If `χ : ℕ → ℤ` is completely multiplicative (`χ 1 =… |
+| [`Phase22Cores.chi12_one`](../NormalityChecker/Phase22Cores.lean#L277) |  |
+| [`Phase22Cores.chi12_neg`](../NormalityChecker/Phase22Cores.lean#L279) |  |
+| [`Phase22Cores.chi12_mul`](../NormalityChecker/Phase22Cores.lean#L282) |  |
+| [`Phase22Cores.chi12_sq_sub_sq`](../NormalityChecker/Phase22Cores.lean#L288) [GF-20](results.md#gf-20) | **Proposition 4.1 finite core (Track A3):** For `u, v : ZMod 12` with `u` odd, `v` even, and exactly one of `u, v` divisible by `3`, `χ₁₂(u² - v²) = 1` if `3… |
+| [`Phase22Cores.chi12_int_sq_sub_sq`](../NormalityChecker/Phase22Cores.lean#L297) [GF-20](results.md#gf-20) | Integer form of Proposition 4.1's sign rule: if `u, v : ℤ` have `u` odd, `v` even, and `u² + v² ≡ 1 [ZMOD 12]`, then exactly one of `u, v` is divisible by `3`… |
+| [`Phase22Cores.sum_alt_pent_gaps`](../NormalityChecker/Phase22Cores.lean#L346) | Exact closed form of the alternating pentagonal gap sum `∑_{k=1}^K (-1)^k (3k - 1)`. |
+| [`Phase22Cores.abs_sum_alt_pent_gaps_le`](../NormalityChecker/Phase22Cores.lean#L379) [GF-20](results.md#gf-20) | **Theorem 2 sign balance core (Track A3):** For every `K : ℕ`, `\|∑_{k=1}^K (-1)^k (3k - 1)\| ≤ (3K + 2) / 2`. |
+| [`Phase22Cores.atom_ne_grid`](../NormalityChecker/Phase22Cores.lean#L397) [GF-20](results.md#gf-20) | **Lemma 5.1 (Track A4):** nonzero atoms `c / d` (`0 < c < d`, `Nat.Coprime d b`) never land on a `b`-adic grid point `k / b^L`. |
+| [`Phase22Cores.two_mul_genPent`](../NormalityChecker/Phase22Cores.lean#L413) |  |
+| [`Phase22Cores.pentTerm_add_order`](../NormalityChecker/Phase22Cores.lean#L531) | Under odd multiplicative order `t = orderOf (b : ZMod d)`, shifting `j` by `t` negates `pentTerm b d j`. |
+| [`Phase22Cores.sum_pentTerm_two_orders_eq_zero`](../NormalityChecker/Phase22Cores.lean#L551) | Any block of `2 * orderOf (b : ZMod d)` consecutive pentagonal terms sums to `0` when the multiplicative order is odd. |
+| [`Phase22Cores.pentHeadSum_add_order`](../NormalityChecker/Phase22Cores.lean#L586) | **Theorem 5.3, Euler part (Track A4):** When `t = orderOf (b : ZMod d)` is odd and `Nat.Coprime b d`, the generalized pentagonal head sum is antiperiodic of… |
+| [`Phase22Cores.eulerAutomaton_iterate_eq`](../NormalityChecker/Phase22Cores.lean#L623) | Exact closed form of the `k`-th iterate of `NormalReciprocalCore.eulerAutomatonStep` from `(0, 1)` in terms of `pentHeadSum`. |
+| [`Phase22Cores.eulerAutomaton_snd_add_order`](../NormalityChecker/Phase22Cores.lean#L720) [GF-20](results.md#gf-20) | **Track A4 — Odd-order complement symmetry of `NormalReciprocalCore.eulerAutomatonStep`:** When `t = orderOf (b : ZMod d)` is odd, `Nat.Coprime b d`, `2 ∣ L`,… |
+| [`Phase22Cores.cubeHeadSum_add_period`](../NormalityChecker/Phase22Cores.lean#L758) [GF-20](results.md#gf-20) | **Theorem 5.3, Jacobi cube part (Track A4):** When `t = orderOf (b : ZMod d)` and `d` are both odd and `Nat.Coprime b d`, the Jacobi-cube head sum is… |
+| [`Phase22Cores.one_sub_radixDiscrepancy_natMul_le`](../NormalityChecker/Phase22Cores.lean#L888) [GF-24](results.md#gf-24) | **Lemma W (second inequality, Track C1):** For every radix `b`, cutoff `N > 0`, multiplier `m : ℕ`, and `x : ℝ`, `1 - D_N(m x; b) ≤ m * (1 - D_N(x; b))`. |
+| [`Phase22Cores.one_sub_radixDiscrepancy_intMul_le`](../NormalityChecker/Phase22Cores.lean#L894) [GF-24](results.md#gf-24) | Integer-multiplier version of Lemma W (Track C1): `1 - D_N(m x; b) ≤ \|m\| * (1 - D_N(x; b))` for every `m : ℤ`. |
+| [`Phase22Cores.fixed_depth_transfer_deficit_le`](../NormalityChecker/Phase22Cores.lean#L902) [GF-24](results.md#gf-24) | **Corollary R3(2) finite transfer bound (Track C1):** Whenever `m * x = F + z`, the discrepancy deficit of `x` is controlled from below by that of `z` minus… |
+| [`Phase22Cores.total_depth_split_sum`](../NormalityChecker/Phase22Cores.lean#L920) | **Theorem R1 finite core (Track C1): total-depth retirement split.** For any finite index set `S`, valuation function `v : ι → ℕ`, summand `f : ι → K`,… |
+| [`Phase22Cores.total_depth_split_sum_zpow`](../NormalityChecker/Phase22Cores.lean#L970) [GF-24](results.md#gf-24) | `zpow`-form corollary of `total_depth_split_sum` matching `p^(-s * v i)` notation directly. |
+| [`Phase22Cores.card_divisors_eq_succ_fac_two_mul_tauOdd`](../NormalityChecker/Phase22Cores.lean#L1023) | Exact factorization `τ(n) = (v₂(n) + 1) * τ_odd(n)` for `n > 0`. |
+| [`Phase22Cores.erdosBorweinPlusCoeff_eq`](../NormalityChecker/Phase22Cores.lean#L1052) [GF-28](results.md#gf-28) | **Proposition 1.1 (Track E1): exact coefficient formula for `E_+(b)`.** For every `n ≥ 1`, `erdosBorweinPlusCoeff n = (1 - v₂(n)) * tauOdd n`. |
+| [`Phase22Cores.erdosBorweinPlusCoeff_eq_altDivisorSum`](../NormalityChecker/Phase22Cores.lean#L1083) [GF-28](results.md#gf-28) | Alternating divisor-sum representation: for `n ≥ 1`, `erdosBorweinPlusCoeff n = ∑_{d ∣ n} (-1)^(d - 1)`. |
+| [`Phase22Cores.erdosBorweinPlusCoeff_pos_iff`](../NormalityChecker/Phase22Cores.lean#L1156) [GF-28](results.md#gf-28) | Exact positivity criterion for `a_+(n)`: for `n ≥ 1`, `0 < a_+(n) ↔ Odd n`. |
+| [`Phase22Cores.erdosBorweinPlusCoeff_eq_zero_iff`](../NormalityChecker/Phase22Cores.lean#L1177) [GF-28](results.md#gf-28) | **Proposition 1.1 vanishing criterion (Track E1):** For every `n ≥ 1`, `erdosBorweinPlusCoeff n = 0 ↔ n % 4 = 2`. |
+| [`Phase22Cores.erdosBorweinPlusCoeff_neg_iff`](../NormalityChecker/Phase22Cores.lean#L1202) [GF-28](results.md#gf-28) | Exact negativity criterion for `a_+(n)`: for `n ≥ 1`, `a_+(n) < 0 ↔ 4 ∣ n`. |
+| [`Phase22Cores.erdosBorweinPlusCoeff_odd_iff`](../NormalityChecker/Phase22Cores.lean#L1310) [GF-28](results.md#gf-28) | **Proposition 1.1 parity criterion (Track E1):** For every `n ≥ 1`, `Odd (erdosBorweinPlusCoeff n) ↔ IsSquare n`. |
+| [`Phase22Cores.erdosBorweinPlus_term_identity`](../NormalityChecker/Phase22Cores.lean#L1335) | Exact termwise algebraic identity `1 / (x + 1) = 1 / (x - 1) - 2 / (x^2 - 1)` for `1 < x`. |
+| [`Phase22Cores.erdosBorweinPlus_eq_sub`](../NormalityChecker/Phase22Cores.lean#L1345) [GF-28](results.md#gf-28) | **Proposition 1.1 series identity (Track E1):** For every integer base `b ≥ 2`, `E_+(b) = E(b) - 2 E(b^2)`. |
+
+### Phase23Cores
+
+[`NormalityChecker/Phase23Cores.lean`](../NormalityChecker/Phase23Cores.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase23Cores.ratDet_lower_of_approx`](../NormalityChecker/Phase23Cores.lean#L87) | Integer determinant form of a lower bound `B` on `l² \|a/q - h/l\|`: for any nonzero integers `l, L` with `q ∣ a * l - L`, we have `B ≤ \|l\| * \|L\| / q`. |
+| [`Phase23Cores.inv_le_ratBadness`](../NormalityChecker/Phase23Cores.lean#L152) | For every rational `a / q` (`q ≥ 1`), `1 / q ≤ ratBadness (a / q)`. |
+| [`Phase23Cores.ratBadness_pos`](../NormalityChecker/Phase23Cores.lean#L187) | Positivity of `ratBadness (a / q)` for `q ≥ 1`. |
+| [`Phase23Cores.ratBadness_le_one`](../NormalityChecker/Phase23Cores.lean#L193) | Universal upper bound `ratBadness u ≤ 1` for every real `u`. |
+| [`Phase23Cores.rat_det_folding_step`](../NormalityChecker/Phase23Cores.lean#L220) [GF-33](results.md#gf-33) | **Track C4, Lemma 5 (rational determinant folding inequality):** For reduced `u = a / q` (`q ≥ 1`, `gcd(a, q) = 1`), nonzero `z = c / d` (`d ≥ 1`, `c ≠ 0`),… |
+| [`Phase23Cores.ratBadness_folding_step`](../NormalityChecker/Phase23Cores.lean#L362) [GF-33](results.md#gf-33) | **Track C4, Lemma 5 (`ratBadness` form):** `min (\|c\|/d) (B(a/q) / (2 c²)) ≤ B(a/q + (c/d)/q²)`. |
+| [`Phase23Cores.sum_digit_cylinder_min_even_nat`](../NormalityChecker/Phase23Cores.lean#L387) [GF-31](results.md#gf-31) | Exact integer digit-cylinder minimum sum for even radix `b = 2 m`: `4 ∑_{d < 2m} min(d, 2m - 1 - d) = (2m)(2m - 2)`. |
+| [`Phase23Cores.sum_digit_cylinder_min_even`](../NormalityChecker/Phase23Cores.lean#L418) [GF-31](results.md#gf-31) | **Track B1, Theorem 4A (digit-cylinder minimum sum):** For even radix `b = 2 m` (`m ≥ 1`), `∑_{d < 2m} min(d, 2m - 1 - d) / (2m)² = 1/4 - 1/(2 · 2m)`. |
+| [`Phase23Cores.split_prime_local_factor_eq`](../NormalityChecker/Phase23Cores.lean#L447) [GF-31](results.md#gf-31) | **Track B1, §6 (split-prime local-factor identity):** For every `p ≥ 2` with `x = 1 / p`, `(1 - x)(1 + x) + x²(3 - 2x)/(1 - x) = 1 + (2p - 1)/(p²(p - 1))`. |
+| [`Phase23Cores.split_prime_local_factor_le`](../NormalityChecker/Phase23Cores.lean#L471) [GF-31](results.md#gf-31) | **Track B1, §6 (split-prime local-factor upper bound):** For every `p ≥ 2` with `x = 1 / p`, `(1 - x)(1 + x) + x²(3 - 2x)/(1 - x) ≤ 1 + 3 / p²`. |
+| [`Phase23Cores.binPart_zero`](../NormalityChecker/Phase23Cores.lean#L495) |  |
+| [`Phase23Cores.binPart_two_mul_add_one`](../NormalityChecker/Phase23Cores.lean#L497) |  |
+| [`Phase23Cores.binPart_two_mul_succ`](../NormalityChecker/Phase23Cores.lean#L502) |  |
+| [`Phase23Cores.binPart_two_mul`](../NormalityChecker/Phase23Cores.lean#L512) | Exact partial-sum recurrence for Mahler's binary partition function: `β(2 n) = ∑_{j = 0}^{n} β(j)`. |
+| [`Phase23Cores.binPart_even`](../NormalityChecker/Phase23Cores.lean#L520) [GF-32](results.md#gf-32) | Parity of Mahler's binary partition function: `β(n)` is even for every `n ≥ 2`. |
+| [`Phase23Cores.binPart_mahler_finite`](../NormalityChecker/Phase23Cores.lean#L542) [GF-32](results.md#gf-32) | **Track D3 (finite Mahler functional equation):** For every integer `b` and cutoff `M : ℕ`, `(b - 1) ∑_{n = 0}^M β(n) b^(M - n) = b ∑_{k = 0}^{⌊M/2⌋} β(k)… |
+| [`Phase23Cores.thueMorseSign_zero`](../NormalityChecker/Phase23Cores.lean#L602) |  |
+| [`Phase23Cores.thueMorseSign_two_mul`](../NormalityChecker/Phase23Cores.lean#L605) |  |
+| [`Phase23Cores.thueMorseSign_two_mul_add_one`](../NormalityChecker/Phase23Cores.lean#L614) |  |
+| [`Phase23Cores.thueMorseSign_add_pow_two`](../NormalityChecker/Phase23Cores.lean#L623) | Adding `2^r` to `n < 2^r` flips the Thue–Morse sign. |
+| [`Phase23Cores.prod_one_sub_pow_two_pow`](../NormalityChecker/Phase23Cores.lean#L644) [GF-32](results.md#gf-32) | **Track D3, Theorem 3.1 (signed Thue–Morse product identity):** For every commutative ring `R`, `q : R`, and `r : ℕ`, `∏_{j < r} (1 - q^(2^j)) = ∑_{n < 2^r}… |
+| [`Phase23Cores.radix_coboundary_sum_int`](../NormalityChecker/Phase23Cores.lean#L665) | **Track B3, Lemma 5.1 (finite integer coboundary telescoping):** `∑_{m=1}^M (b Δ(m) - Δ(m + 1)) b^(M - m) = Δ(1) b^M - Δ(M + 1)`. |
+| [`Phase23Cores.carry_gauge_telescoping`](../NormalityChecker/Phase23Cores.lean#L688) [GF-32](results.md#gf-32) | **Track B3, Theorem 5.2 (finite telescoping gauge identity, 0-indexed carry `δ`):** For `b ≥ 2` and any `a, δ : ℕ → ℤ` with `δ 0 = 0`, setting `a'(m) = a(m) +… |
+| [`Phase23Cores.carry_gauge_telescoping_shift`](../NormalityChecker/Phase23Cores.lean#L710) [GF-32](results.md#gf-32) | **Track B3, Lemma 5.1 (real telescoping gauge identity, shifted carry `Δ`):** For `b ≥ 2` and any `a, Δ : ℕ → ℤ`, setting `a'(m) = a(m) + b Δ(m) - Δ(m + 1)`… |
+| [`Phase23Cores.carry_kernel_iff`](../NormalityChecker/Phase23Cores.lean#L740) [GF-32](results.md#gf-32) | **Track B3, carry-kernel characterization (0-indexed):** `δ m - b * δ (m - 1) = 0` for all `m ≥ 1` iff `δ m = δ 0 * b^m` for all `m`. |
+| [`Phase23Cores.carry_kernel_eq_zero_of_tendsto`](../NormalityChecker/Phase23Cores.lean#L761) [GF-32](results.md#gf-32) | **Track B3, vanishing of `o(b^m)` zero-gauge carries (0-indexed):** If `δ m - b * δ (m - 1) = 0` for all `m ≥ 1` and `δ m / b^m → 0`, then `δ` is identically… |
+| [`Phase23Cores.carry_kernel_shift_iff`](../NormalityChecker/Phase23Cores.lean#L780) | **Track B3, carry-kernel characterization (shifted index `Δ`):** `b * Δ m - Δ (m + 1) = 0` for all `m ≥ 1` iff `Δ m = Δ 1 * b^(m - 1)` for all `m ≥ 1`. |
+| [`Phase23Cores.carry_kernel_shift_eq_zero_of_tendsto`](../NormalityChecker/Phase23Cores.lean#L806) | **Track B3, vanishing of `o(b^m)` zero-gauge carries (shifted index `Δ`):** If `b * Δ m - Δ (m + 1) = 0` for all `m ≥ 1` and `Δ m / b^m → 0`, then `Δ m = 0`… |
+| [`Phase23Cores.carry_zero_transition`](../NormalityChecker/Phase23Cores.lean#L832) | **Track B3, Theorem 5.5(b) (three-state zero-cost carry transitions):** For `b ≥ 2`, `δ, δ' ∈ {-1, 0, 1}`, and `0 ≤ d < b`, the cost-free transitions `d + b δ… |
+| [`Phase23Cores.erdosBorweinPlusCoeff_mul_add_odd_nonpos`](../NormalityChecker/Phase23Cores.lean#L845) [GF-35](results.md#gf-35) | **Track E1.2, Theorem 2.2(1) (pointwise odd-shift anticorrelation of `a_+`):** For every `n ≥ 1` and every odd `h`, `erdosBorweinPlusCoeff n *… |
+| [`Phase23Cores.erdosBorweinPlusCoeff_four_consec_eq_zero`](../NormalityChecker/Phase23Cores.lean#L868) [GF-35](results.md#gf-35) | **Track E1.2, §2.3 (four-point consecutive vanishing of `a_+`):** For every `n ≥ 1`, one of `n, n + 1, n + 2, n + 3` is `2 (mod 4)`, so `a_+(n) * a_+(n + 1) *… |
+| [`Phase23Cores.erdosBorweinPlusCoeff_emod_two`](../NormalityChecker/Phase23Cores.lean#L888) | **Track E1.1, Proposition 1.1 (exact mod-2 reduction of `a_+`):** For every `n ≥ 1`, `erdosBorweinPlusCoeff n % 2 = if IsSquare n then 1 else 0`. |
+| [`Phase23Cores.erdosBorweinPlusCoeff_peel_one`](../NormalityChecker/Phase23Cores.lean#L903) [GF-35](results.md#gf-35) | **Track E1.1, Theorem 1.5 (`j = 1` theta peeling identity):** For every `n ≥ 1`, `erdosBorweinPlusCoeff n = (if IsSquare n then 1 else 0) + 2 *… |
+| [`Phase23Cores.floor_half_tau_sub_floor_half_plus`](../NormalityChecker/Phase23Cores.lean#L911) | **Track E1.1, §1.4 (peel difference identity):** `⌊τ(n)/2⌋ - ⌊a_+(n)/2⌋ = [2 ∣ n] τ(n / 2)` for every `n : ℕ`. |
+| [`Phase23Cores.three_dvd_triNum_pow_mul_odd`](../NormalityChecker/Phase23Cores.lean#L921) [GF-30](results.md#gf-30) | **Track A3, §6 (exact content 3 of `D^j E^3`):** For every `k : ℕ` and every `j ≥ 1`, `3 ∣ (k * (k + 1) / 2) ^ j * (2 * k + 1)`. |
+| [`Phase23Cores.glaisher_wieferich_zmod`](../NormalityChecker/Phase23Cores.lean#L1018) [GF-35](results.md#gf-35) | **Track E2, Proposition 5.4 (Glaisher–Wieferich congruence in `ZMod p`):** For every odd prime `p`, `∑_{k = 1}^{p - 1} 2^(p - 1 - k) · k⁻¹ = ((2^(p - 1) - 1)… |
+| [`Phase23Cores.glaisher_wieferich_alt_zmod`](../NormalityChecker/Phase23Cores.lean#L1109) | Alternate reversed form of the Glaisher–Wieferich congruence: `((2^(p - 1) - 1) / p : ZMod p) = - ∑_{k = 1}^{p - 1} 2^(k - 1) · k⁻¹`. |
+| [`Phase23Cores.glaisher_wieferich_zero_iff`](../NormalityChecker/Phase23Cores.lean#L1135) [GF-35](results.md#gf-35) | **Track E2, Proposition 5.4 (Wieferich criterion in `ZMod p`):** For an odd prime `p`, the `ZMod p` BBP sum vanishes iff `p² ∣ 2^(p - 1) - 1`. |
+| [`Phase23Cores.ln2Prefix_num_dvd_iff_wieferich`](../NormalityChecker/Phase23Cores.lean#L1157) [GF-35](results.md#gf-35) | **Track E2, Proposition 5.4 (exact reduced numerator criterion for `ln 2`):** For every odd prime `p`, `p ∣ A_{p - 1} ↔ p² ∣ 2^(p - 1) - 1`, where `A_{p - 1}`… |
+
+### Phase24Cores
+
+[`NormalityChecker/Phase24Cores.lean`](../NormalityChecker/Phase24Cores.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase24Cores.binToBaseM_zero`](../NormalityChecker/Phase24Cores.lean#L75) |  |
+| [`Phase24Cores.binToBaseM_two_mul`](../NormalityChecker/Phase24Cores.lean#L78) |  |
+| [`Phase24Cores.binToBaseM_two_mul_add_one`](../NormalityChecker/Phase24Cores.lean#L87) |  |
+| [`Phase24Cores.binToBaseM_two_pow`](../NormalityChecker/Phase24Cores.lean#L95) | Exact evaluation on powers of two: `u_m(2^k) = m^k`. |
+| [`Phase24Cores.binToBaseM_add_two_pow`](../NormalityChecker/Phase24Cores.lean#L103) | Bit-splitting identity: for `n < 2^r`, `u_m(2^r + n) = m^r + u_m(n)`. |
+| [`Phase24Cores.binToBaseM_lt_succ`](../NormalityChecker/Phase24Cores.lean#L122) | Consecutive strict monotonicity of `binToBaseM m` for `m ≥ 2`. |
+| [`Phase24Cores.binToBaseM_strictMono`](../NormalityChecker/Phase24Cores.lean#L136) | Global strict monotonicity of `binToBaseM m` for `m ≥ 2`. |
+| [`Phase24Cores.binToBaseM_gap`](../NormalityChecker/Phase24Cores.lean#L142) [GF-37](results.md#gf-37) | **Sub-track B2, Theorem 1.1 (exact support-gap law):** for `m ≥ 2` and every `i : ℕ`, `(m - 1) * (u_m(i + 1) - u_m(i)) = (m - 2) * m^(v_2(i + 1)) + 1`. |
+| [`Phase24Cores.thueMorse_signed_even_gap_sum_mul`](../NormalityChecker/Phase24Cores.lean#L179) | **Sub-track B2, Theorem 1.5(1) (exact signed even-gap cancellation, multiplied form):** for `m ≥ 3` and `k ≥ 2`, all `1 ≤ r ≤ k - 2` layers cancel pairwise,… |
+| [`Phase24Cores.thueMorse_signed_even_gap_sum`](../NormalityChecker/Phase24Cores.lean#L268) [GF-37](results.md#gf-37) | **Sub-track B2, Theorem 1.5(1) (exact signed even-gap sum at `N = m^k`):** for `m ≥ 3` and `k ≥ 2`, `∑_{j=1}^{2^{k-1}} (-1)^{s_2(2j)} (u_m(2j) - u_m(2j - 1))… |
+| [`Phase24Cores.selberg_prime_switch_ineq`](../NormalityChecker/Phase24Cores.lean#L290) [GF-37](results.md#gf-37) | **Sub-track B1, Lemma 2.2 (prime-by-prime Selberg sieve switch inequality):** for `0 ≤ B ≤ A` and `0 ≤ β ≤ α`, `(A + α B)(1 + β) ≤ (A + β B)(1 + α)`. |
+| [`Phase24Cores.eulerSq_local_factor_identity`](../NormalityChecker/Phase24Cores.lean#L300) [GF-37](results.md#gf-37) | **Sub-track B1, Theorem 2.3 (exact local Euler-factor collapse):** exact rational identity collapsing the four local Euler factors into `1 + 2 / ((p - 1)(p^2… |
+| [`Phase24Cores.weighted_linear_sum_le`](../NormalityChecker/Phase24Cores.lean#L318) [GF-37](results.md#gf-37) | **Sub-track B1, Theorem 2.3 (weighted triangular sum inequality, integer form):** `2 D (K H) ≤ H^2 + D^2 K (K + 1)`, equivalently `(H - D K)^2 + D^2 K ≥ 0`. |
+| [`Phase24Cores.weighted_linear_finset_sum_le`](../NormalityChecker/Phase24Cores.lean#L325) | Real `Finset.Icc` sum form of `weighted_linear_sum_le`: `2 D ∑_{m=1}^K (H - D m) ≤ H^2`. |
+| [`Phase24Cores.b2_add_b_add_one_odd_and_order`](../NormalityChecker/Phase24Cores.lean#L353) | **Sub-track B3, Theorem 3.2:** for every `b : ℕ`, `b^2 + b + 1` is odd and divides `b^3 - 1`. |
+| [`Phase24Cores.b2_add_b_add_one_orderOf`](../NormalityChecker/Phase24Cores.lean#L369) [GF-37](results.md#gf-37) | Exact multiplicative order for the universal family: for `b ≥ 2`, `orderOf (b : ZMod (b^2 + b + 1)) = 3`. |
+| [`Phase24Cores.coprime_rat_complement_wordAt`](../NormalityChecker/Phase24Cores.lean#L420) | **Sub-track B3, Theorem 3.1 (digitwise `(b - 1)`-complement law for coprime rationals):** if `b ≥ 2`, `d ≥ 2`, `Nat.Coprime d b`, and `1 ≤ a < d`, then at… |
+| [`Phase24Cores.coprime_rat_complement_digitFreq`](../NormalityChecker/Phase24Cores.lean#L489) | **Sub-track B3, Theorem 3.1 (base-`b` complement digit-frequency identity):** for every `b ≥ 2`, `d ≥ 2`, `Nat.Coprime d b`, `1 ≤ a < d`, `e < b`, and cutoff… |
+| [`Phase24Cores.base2_complement_digit_sum`](../NormalityChecker/Phase24Cores.lean#L509) [GF-37](results.md#gf-37) | **Sub-track B3, Theorem 3.1(1) (base-2 complement digit-frequency sum):** for every odd `d ≥ 2` (`Nat.Coprime d 2`), `1 ≤ a < d`, binary digit `e < 2`, and `N… |
+| [`Phase24Cores.gcd_pow_sub_one`](../NormalityChecker/Phase24Cores.lean#L550) | Exact divisibility gcd identity: `gcd(b^{k₁} - 1, b^{k₂} - 1) = b^{gcd(k₁, k₂)} - 1` for every `b ≥ 2` and `k₁, k₂ : ℕ`. |
+| [`Phase24Cores.kernel_pow_inter_eq_gcd`](../NormalityChecker/Phase24Cores.lean#L585) [GF-37](results.md#gf-37) | **Sub-track B4, Theorem 4.3(1) (multi-radix kernel intersection law):** for every `b ≥ 2` and `k₁, k₂ ≥ 1`, `Kernel (b ^ k₁) ∩ Kernel (b ^ k₂) = Kernel (b ^… |
+| [`Phase24Cores.orderNormal_of_pow_orderNormal`](../NormalityChecker/Phase24Cores.lean#L752) [GF-37](results.md#gf-37) | **Sub-track B4, Theorem 4.1(1) (exact cross-radix order implication):** for `b ≥ 2`, `k ≥ 2`, and `L₂ ≥ 1`, every real that is `L₂`-normal in base `b^k` is… |
+| [`Phase24Cores.unimodular_best_approx`](../NormalityChecker/Phase24Cores.lean#L1063) | **Sub-track D3 (§3 unimodular best-approximation inequality):** if `(p_i, q_i)` and `(p_{i+1}, q_{i+1})` form a unimodular pair (`p_{i+1} q_i - p_i q_{i+1} =… |
+| [`Phase24Cores.cf_det`](../NormalityChecker/Phase24Cores.lean#L1150) | Exact continued-fraction unimodular determinant identity: `p_{n+1} q_n - p_n q_{n+1} = (-1)^(n + 1)`. |
+| [`Phase24Cores.cfDen_pos`](../NormalityChecker/Phase24Cores.lean#L1161) |  |
+| [`Phase24Cores.cfDen_le_succ`](../NormalityChecker/Phase24Cores.lean#L1169) |  |
+| [`Phase24Cores.cfDen_ge_index`](../NormalityChecker/Phase24Cores.lean#L1177) |  |
+| [`Phase24Cores.cf_complete_quotient_eq`](../NormalityChecker/Phase24Cores.lean#L1190) | Complete-quotient representation: if `x = 1 / α 0` and `α n = a n + 1 / α (n + 1)` with `1 ≤ a n` and `α n > 0` for all `n`, then `x = (α n * p_{n+1} + p_n) /… |
+| [`Phase24Cores.cf_approx_error`](../NormalityChecker/Phase24Cores.lean#L1227) | Exact signed convergent error identity: `q_{n+1} * x - p_{n+1} = (-1)^n / (α n * q_{n+1} + q_n)`. |
+| [`Phase24Cores.cf_convergent_gap`](../NormalityChecker/Phase24Cores.lean#L1247) | Exact convergent gap identity (`nonlinear-boundaries-and-approximation.md`, §3): `q_{n+1} \|q_{n+1} x - p_{n+1}\| = 1 / (α n + q_n / q_{n+1})`. |
+| [`Phase24Cores.cf_badly_approx_bound`](../NormalityChecker/Phase24Cores.lean#L1266) [GF-39](results.md#gf-39) | **Sub-track D3 (§3 general bounded-partial-quotient gap):** if `x = [0; a 0, a 1, ...]` has partial quotients `1 ≤ a n ≤ A`, then for every integer `q ≥ 1`… |
+| [`Phase24Cores.cf_one_two_badly_approx`](../NormalityChecker/Phase24Cores.lean#L1354) [GF-39](results.md#gf-39) | **Sub-track D3 (§3 `{1, 2}`-continued-fraction bad-approximation bound):** every continued fraction `x = [0; a 0, a 1, ...]` with partial quotients `a n ∈ {1,… |
+
 ### PositiveSummation
 
 [`NormalityChecker/PositiveSummation.lean`](../NormalityChecker/PositiveSummation.lean)
@@ -424,6 +1030,24 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`hasSum_positive_rational_multiples`](../NormalityChecker/PositiveSummation.lean#L15) [SY-07](results.md#sy-07) | Positive rational multiples of any prescribed positive generators can sum to any prescribed positive real. |
+
+### PowerSumPeeling
+
+[`NormalityChecker/PowerSumPeeling.lean`](../NormalityChecker/PowerSumPeeling.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`PowerSumPeeling.strictMono_add_pow_sub_pow`](../NormalityChecker/PowerSumPeeling.lean#L45) | For `d ≥ 2` and `e ≥ 1`, the map `c ↦ (c + e)^d - c^d` is strictly increasing on `ℕ`. |
+| [`PowerSumPeeling.nat_sub_dvd_pow_sub_pow`](../NormalityChecker/PowerSumPeeling.lean#L69) | For `c ≤ a`, `a - c` divides `a^d - c^d`. |
+| [`PowerSumPeeling.card_pow_diff_eq_le_divisors`](../NormalityChecker/PowerSumPeeling.lean#L79) [GF-14](results.md#gf-14) | **Divisor bound for `d`-th power differences (`d ≥ 2`).** Any finite set `S` of pairs `(a, c) ∈ ℕ × ℕ` satisfying `c < a` and `a^d - c^d = M` (for `M > 0`)… |
+| [`PowerSumPeeling.phiLead_ne_zero`](../NormalityChecker/PowerSumPeeling.lean#L127) |  |
+| [`PowerSumPeeling.phiPoly_spec`](../NormalityChecker/PowerSumPeeling.lean#L168) | Joint induction on `n = q - 2`: `phiPoly d n` has `X`-degree at most `n` and exact coefficient `C (phiLead d n)` at degree `n`. |
+| [`PowerSumPeeling.phiPoly_ne_zero`](../NormalityChecker/PowerSumPeeling.lean#L222) [GF-14](results.md#gf-14) | For every `d ≥ 1` and `n = q - 2 ≥ 0`, `phiPoly d n` is nonzero. |
+| [`PowerSumPeeling.phiPoly_natDegree`](../NormalityChecker/PowerSumPeeling.lean#L232) [GF-14](results.md#gf-14) | For every `d ≥ 1` and `n = q - 2 ≥ 0`, `phiPoly d n` has exact `X`-degree `n`. |
+| [`PowerSumPeeling.phiPoly_leadingCoeff`](../NormalityChecker/PowerSumPeeling.lean#L242) [GF-14](results.md#gf-14) | For every `d ≥ 1` and `n = q - 2 ≥ 0`, `phiPoly d n` has exact leading `X`-coefficient `C (phiLead d n)` (which is a nonzero constant in `ℤ[B]`). |
+| [`PowerSumPeeling.dominant_loss_unique_top_coord`](../NormalityChecker/PowerSumPeeling.lean#L372) [GF-14](results.md#gf-14) | **Dominant-loss `p`-adic coincidence peeling lemma (Track C1 / C3-M1).** Let `p` be prime and `d ≥ 1`. |
+| [`PowerSumPeeling.truncMass_sub`](../NormalityChecker/PowerSumPeeling.lean#L446) [GF-14](results.md#gf-14) | Exact difference of the truncated `r`-fold mass across `(u, u']`. |
+| [`PowerSumPeeling.truncMass_jump_of_isolated`](../NormalityChecker/PowerSumPeeling.lean#L483) [GF-14](results.md#gf-14) | **Exact jump of `truncMass` at an isolated centre with distinct coordinates (Track C1.3).** If `c : Fin r → ℚ` has pairwise distinct coordinates in `coords`,… |
 
 ### PrimePowerGrid
 
@@ -437,6 +1061,65 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`PrimePowerGrid.primePower_period_count`](../NormalityChecker/PrimePowerGrid.lean#L313) | **Prime-power period count.** Over one full period `n < t p^g`, the number of samples `fract (bⁿ a' / p^(e+g))` in `[a, c)` differs from `t p^g (c - a)` by at… |
 | [`PrimePowerGrid.crt_period_count`](../NormalityChecker/PrimePowerGrid.lean#L337) [OP-08](results.md#op-08) | **CRT period count.** Let `q = p^(e+g) Q` with `Q` prime to `p` and `Q ∣ b^t - 1`, where `e` is the exact `p`-adic valuation of `b^t - 1`. |
 
+### ProtectedPole
+
+[`NormalityChecker/ProtectedPole.lean`](../NormalityChecker/ProtectedPole.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ProtectedPole.prime_pow_dvd_rat_den_of_repr`](../NormalityChecker/ProtectedPole.lean#L45) | If `q = num / (p^d * M)` with `p` prime, `M > 0`, and `p^(v+1) ∤ num` (`v ≤ d`), then `p^(d - v) ∣ q.den`. |
+| [`ProtectedPole.not_prime_pow_succ_dvd_rat_den_of_repr`](../NormalityChecker/ProtectedPole.lean#L100) | Upper bound on `p`-adic denominator depth: if `q = num / (p^d * M)` with `p ∤ M`, then `¬ p^(d + 1) ∣ q.den`. |
+| [`ProtectedPole.shifted_prefix_aux_prime_dvd_den`](../NormalityChecker/ProtectedPole.lean#L143) [GF-10](results.md#gf-10) | **Auxiliary prime survival (Track C1).** If `ℓ k` is prime and coprime to `b`, `p`, and all earlier `ℓ j` (`1 ≤ j < k`), and `n j ≤ N` for all `1 ≤ j ≤ k`,… |
+| [`ProtectedPole.shifted_prefix_protected_prime_pow_dvd_den`](../NormalityChecker/ProtectedPole.lean#L245) [GF-10](results.md#gf-10) | **Exact protected prime-power depth of `W`'s shifted prefixes (Track C1).** If `p` is prime, `p ∤ b`, `p ∤ ℓ j` for `1 ≤ j ≤ k`, `e j < e k` for `1 ≤ j < k`,… |
+| [`ProtectedPole.truncated_poly_pole_dvd_den`](../NormalityChecker/ProtectedPole.lean#L347) [GF-10](results.md#gf-10) | **Truncated polynomial pole dominance (Track C1 core).** Let `U = u / (p^(e₁) · Q₁)` and `V = v / (p^(e₂) · Q₂)` with `p` prime and `p ∤ u, v, Q₁, Q₂`. |
+
+### RadixPowerTower
+
+[`NormalityChecker/RadixPowerTower.lean`](../NormalityChecker/RadixPowerTower.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`RadixPowerTower.inv_pow_sub_one_radixDiscrepancy_pow`](../NormalityChecker/RadixPowerTower.lean#L96) | For every `b ≥ 2`, `k ≥ 1`, and `N ≥ 1`, the rational `1 / (b^k - 1)` has base-`b^k` extreme discrepancy identically equal to `1`. |
+| [`RadixPowerTower.inv_pow_sub_one_mem_pow_kernel`](../NormalityChecker/RadixPowerTower.lean#L106) [GF-23](results.md#gf-23) | **Membership in the higher kernel:** for `b ≥ 2` and `k ≥ 1`, `1 / (b^k - 1) ∈ K_{b^k}`. |
+| [`RadixPowerTower.inv_pow_sub_one_radixDiscrepancy_le`](../NormalityChecker/RadixPowerTower.lean#L128) | **Uniform discrepancy ceiling for `1 / (b^k - 1)` in base `b` (Track G1 Correction A):** for `b ≥ 2`, `k ≥ 2`, and every `M ≥ 1`, `D_{kM}(1 / (b^k - 1); b)`… |
+| [`RadixPowerTower.inv_pow_sub_one_not_mem_kernel`](../NormalityChecker/RadixPowerTower.lean#L307) [GF-23](results.md#gf-23) | **Non-membership in the base kernel (Track G1 Correction A):** for every `b ≥ 2` and `k ≥ 2`, `1 / (b^k - 1) ∉ K_b`. |
+| [`RadixPowerTower.strict_kernel_inclusion`](../NormalityChecker/RadixPowerTower.lean#L347) [GF-23](results.md#gf-23) | **Strict radix-power kernel inclusion `K_b ⊊ K_{b^k}` (Track G1 Correction A, Track B4):** for every `b ≥ 2` and `k ≥ 2`, the discrepancy kernel `K_b` is a… |
+| [`RadixPowerTower.circDist_nonneg`](../NormalityChecker/RadixPowerTower.lean#L368) |  |
+| [`RadixPowerTower.circDist_le_half`](../NormalityChecker/RadixPowerTower.lean#L372) |  |
+| [`RadixPowerTower.circDist_fract`](../NormalityChecker/RadixPowerTower.lean#L378) |  |
+| [`RadixPowerTower.circDist_add_intCast`](../NormalityChecker/RadixPowerTower.lean#L381) |  |
+| [`RadixPowerTower.circDist_eq_zero_iff`](../NormalityChecker/RadixPowerTower.lean#L384) |  |
+| [`RadixPowerTower.circDist_le_abs_sub_int`](../NormalityChecker/RadixPowerTower.lean#L399) |  |
+| [`RadixPowerTower.exists_int_abs_sub_eq_circDist`](../NormalityChecker/RadixPowerTower.lean#L413) |  |
+| [`RadixPowerTower.circDist_add_le`](../NormalityChecker/RadixPowerTower.lean#L428) |  |
+| [`RadixPowerTower.circDist_neg`](../NormalityChecker/RadixPowerTower.lean#L436) |  |
+| [`RadixPowerTower.circDist_natMul_le`](../NormalityChecker/RadixPowerTower.lean#L446) |  |
+| [`RadixPowerTower.circMean_nonneg`](../NormalityChecker/RadixPowerTower.lean#L454) |  |
+| [`RadixPowerTower.circMean_pow_le`](../NormalityChecker/RadixPowerTower.lean#L467) | **Sharp lower comparison (Track B4, Theorem 7.1(i)):** `M_N(x; b^k) ≤ k * M_{kN}(x; b)` for all `k ≥ 1`, `N ≥ 1`. |
+| [`RadixPowerTower.circMean_le_circMean_pow`](../NormalityChecker/RadixPowerTower.lean#L531) | **Sharp upper comparison at multiples `k * N` (Track B4, Theorem 7.1(ii)):** `M_{kN}(x; b) ≤ ((b^k - 1) / (k * (b - 1))) * M_N(x; b^k)`. |
+| [`RadixPowerTower.circMean_le_circMean_pow_add`](../NormalityChecker/RadixPowerTower.lean#L553) | **General cutoff upper comparison (Track B4, Theorem 7.1(iii)):** for `b ≥ 2`, `k ≥ 1`, `r < k`, and `k * N + r > 0`, `M_{kN + r}(x; b) ≤ ((b^k - 1) / (b -… |
+| [`RadixPowerTower.circMean_le_circMean_pow_general`](../NormalityChecker/RadixPowerTower.lean#L581) | **General cutoff upper comparison with uniform constant for `M ≥ k`:** `M_M(x; b) ≤ (2 * (b^k - 1) / (k * (b - 1))) * M_{M / k + 1}(x; b^k)`. |
+| [`RadixPowerTower.tendsto_circMean_iff_pow`](../NormalityChecker/RadixPowerTower.lean#L625) | **Zero-orbit subgroup invariance `M_b = M_{b^k}` (Track B4, Theorem 7.1):** for every `b ≥ 2`, `k ≥ 1`, and `x : ℝ`, `M_N(x; b^k) → 0 ↔ M_N(x; b) → 0`. |
+| [`RadixPowerTower.zeroOrbitSubgroup_pow_eq`](../NormalityChecker/RadixPowerTower.lean#L694) [GF-23](results.md#gf-23) | `M_{b^k} = M_b` as additive subgroups of `ℝ`. |
+| [`RadixPowerTower.fixedPointSubgroup_le_pow`](../NormalityChecker/RadixPowerTower.lean#L723) | `F_b ≤ F_{b^k}` for all `b ≥ 2` and `k : ℕ`. |
+| [`RadixPowerTower.fixedPointCoordHom_ker`](../NormalityChecker/RadixPowerTower.lean#L759) |  |
+| [`RadixPowerTower.fixedPointCoordHom_surjective`](../NormalityChecker/RadixPowerTower.lean#L796) |  |
+| [`RadixPowerTower.fixedPoint_quotient_equiv_gen`](../NormalityChecker/RadixPowerTower.lean#L828) [GF-23](results.md#gf-23) | The canonical generator `1 / (b^k - 1) ∈ F_{b^k}` maps to `1 ∈ ZMod ((b^k - 1) / (b - 1))` under `fixedPoint_quotient_equiv`. |
+| [`RadixPowerTower.fixedPoint_quotient_card`](../NormalityChecker/RadixPowerTower.lean#L846) [GF-23](results.md#gf-23) | **Exact cardinality of the fixed-point quotient:** `\|F_{b^k} / F_b\| = (b^k - 1) / (b - 1)`. |
+| [`RadixPowerTower.fixedPoint_inter_zeroOrbit`](../NormalityChecker/RadixPowerTower.lean#L854) | **Fixed-point / zero-orbit intersection (Track B4, Theorem 8.1(1)):** `r / (b^k - 1) ∈ M_b ↔ (b^k - 1) ∣ r`. |
+| [`RadixPowerTower.fixedPointSubgroup_inter_zeroOrbitSubgroup`](../NormalityChecker/RadixPowerTower.lean#L896) [GF-23](results.md#gf-23) | Subgroup-intersection form `F_{b^k} ∩ M_b = ℤ` (Track B4, Theorem 8.1(1)). |
+| [`RadixPowerTower.coprime_rat_cylinder_margin`](../NormalityChecker/RadixPowerTower.lean#L928) [GF-20](results.md#gf-20) | **Strict cylinder interiority of coprime rationals (Track A4 Lemma 5.1, Track B4 Theorem 9.2(4)):** if `b ≥ 2`, `d ≥ 2`, `Nat.Coprime d b`, `1 ≤ r < d`, and… |
+| [`RadixPowerTower.coprime_rat_dist_grid_ge`](../NormalityChecker/RadixPowerTower.lean#L981) | Uniform separation from all `b`-adic grid points `m / b^L` (`m : ℤ`). |
+| [`RadixPowerTower.coprime_rat_cylinder_stable`](../NormalityChecker/RadixPowerTower.lean#L1012) [GF-20](results.md#gf-20) | **Cylinder stability under small perturbations:** any `y` within `1 / (d * b^L)` of `r / d` lies in the same base-`b` length-`L` cylinder `[k / b^L, (k + 1) /… |
+| [`RadixPowerTower.coprime_of_dvd_pow_sub_one`](../NormalityChecker/RadixPowerTower.lean#L1047) | If `D ∣ b^m - 1` with `b ≥ 1` and `m ≥ 1`, then `Nat.Coprime b D`. |
+| [`RadixPowerTower.dvd_pow_sub_one_iff_orderOf_dvd`](../NormalityChecker/RadixPowerTower.lean#L1063) | Equivalence `D ∣ b^m - 1 ↔ orderOf (b : ZMod D) ∣ m` for `b ≥ 2`. |
+| [`RadixPowerTower.pow_sub_one_dvd_pow_sub_one_iff`](../NormalityChecker/RadixPowerTower.lean#L1069) | Exact divisibility for pure Mersenne-like bases: `b^m - 1 ∣ b^n - 1 ↔ m ∣ n` for all `b ≥ 2`, `m ≥ 1`, `n ≥ 1`. |
+| [`RadixPowerTower.mul_pow_sub_one_dvd_pow_sub_one_iff`](../NormalityChecker/RadixPowerTower.lean#L1209) [GF-26](results.md#gf-26) | **Complete divisibility criterion for `D * (b^m - 1)`:** for every `b ≥ 2`, `D ≥ 1`, `m ≥ 1`, `n ≥ 1` with `D ∣ b^m - 1`, `D * (b^m - 1) ∣ b^n - 1 ↔ m * D ∣ n`. |
+| [`RadixPowerTower.orderOf_mul_pow_sub_one`](../NormalityChecker/RadixPowerTower.lean#L1247) [GF-26](results.md#gf-26) | **Exact reciprocal period identity for `D * (b^m - 1)` (Track D1–D2):** for every `b ≥ 2`, `D ≥ 1`, and `m ≥ 1` with `D ∣ b^m - 1`, `orderOf (b : ZMod (D *… |
+| [`RadixPowerTower.orderOf_mul_pow_sub_one_of_orderOf`](../NormalityChecker/RadixPowerTower.lean#L1264) [GF-26](results.md#gf-26) | Equivalent formulation of `orderOf_mul_pow_sub_one` assuming `orderOf (b : ZMod D) ∣ m`. |
+| [`RadixPowerTower.orderOf_mul_pow_add_one`](../NormalityChecker/RadixPowerTower.lean#L1272) [GF-26](results.md#gf-26) | **Exact reciprocal period identity for `D * (b^m + 1)` (Track D1–D2):** for every `b ≥ 2`, `D ≥ 1`, and `m ≥ 1` with `D ∣ b^m - 1`, `orderOf (b : ZMod (D *… |
+| [`RadixPowerTower.orderOf_mul_pow_add_one_of_orderOf`](../NormalityChecker/RadixPowerTower.lean#L1330) [GF-26](results.md#gf-26) | Equivalent formulation of `orderOf_mul_pow_add_one` assuming `orderOf (b : ZMod D) ∣ m`. |
+
 ### RadixTelescoping
 
 [`NormalityChecker/RadixTelescoping.lean`](../NormalityChecker/RadixTelescoping.lean)
@@ -447,6 +1130,21 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`normal_radix_telescope_iff`](../NormalityChecker/RadixTelescoping.lean#L22) | A rational endpoint preserves normality under weighted telescoping. |
 | [`radix_plateau_regroup`](../NormalityChecker/RadixTelescoping.lean#L38) | Regroup a summable weighted sequence along the half-open power intervals. |
 | [`radix_plateau_sum`](../NormalityChecker/RadixTelescoping.lean#L66) | Coefficients constant between consecutive powers of `c` can be regrouped exactly into a lacunary series. |
+
+### RadixWidthLaw
+
+[`NormalityChecker/RadixWidthLaw.lean`](../NormalityChecker/RadixWidthLaw.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`RadixWidthLaw.dist0_le_abs_sub_int`](../NormalityChecker/RadixWidthLaw.lean#L52) |  |
+| [`RadixWidthLaw.dist0_div_pow_ge`](../NormalityChecker/RadixWidthLaw.lean#L69) [GF-12](results.md#gf-12) | **Lower-band circle-distance bound (Track A, Lemma 3.2(1)).** For any radix `b ≥ 2`, integer `C` with `b ∤ C`, perturbation `\|A\| ≤ 1/2`, and `j ≥ 1`, `dist0… |
+| [`RadixWidthLaw.dist0_div_pow_eq`](../NormalityChecker/RadixWidthLaw.lean#L102) [GF-12](results.md#gf-12) | **Upper-band exact circle distance (Track A, Lemma 3.2(2)).** If `b ≥ 2`, `\|C\| < b^u`, `j ≥ u + 1`, and `\|A\| ≤ 1/2`, then `dist0 ((C + A) / b^j) = \|C + A\| /… |
+| [`RadixWidthLaw.card_far_in_gap_ge`](../NormalityChecker/RadixWidthLaw.lean#L139) [GF-12](results.md#gf-12) | **Guaranteed far shifts per isolated source (Track A, Lemma 3.2(3)).** If `b ≥ 2`, `b ∤ C`, `1 ≤ u`, `1 ≤ lam`, `b^(u - 1) ≤ \|C\| < b^u`, `\|A\| ≤ 1/2`, and `2 *… |
+| [`RadixWidthLaw.card_large_tail_le`](../NormalityChecker/RadixWidthLaw.lean#L225) [GF-12](results.md#gf-12) | **Isolated-tail Markov bound (Track A, step E4).** If `A t = A (t + R) / b^R` on a finite set `T` with `t + R < M`, then `#{t ∈ T : \|A t\| > 1/2} ≤ (2 / b^R) *… |
+| [`RadixWidthLaw.sum_log_eq_sum_primePow`](../NormalityChecker/RadixWidthLaw.lean#L327) [GF-12](results.md#gf-12) | **Exact first-moment identity for multiplicative functions (Track A1, Lemma 2.1).** For any multiplicative `c : ℕ → ℕ` (`c 1 = 1` and `c (m * n) = c m * c n`… |
+| [`RadixWidthLaw.padicVal_succ_pos_imp`](../NormalityChecker/RadixWidthLaw.lean#L461) | Valuation mechanism of Track A1 Lemma 2.3(2): if `q` is prime and `q ∣ e + 1`, then `q - 1 ≤ e`. |
+| [`RadixWidthLaw.width_law_upper`](../NormalityChecker/RadixWidthLaw.lean#L466) [GF-12](results.md#gf-12) | **Finite sub-threshold width-law upper bound (Track A, Theorem 1 upper half).** |
 
 ### RationalOrbitCycle
 
@@ -528,7 +1226,62 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`SharpTranslation.sharp_translation`](../NormalityChecker/SharpTranslation.lean#L343) [SY-04](results.md#sy-04) | **The exact worst-case change.** For every real `x`, `z` and every `N > 0`, `\|D_N(x+z) - D_N(x)\| ≤ 1 - D_N(z)`. |
 | [`SharpTranslation.radixDiscrepancy_zero`](../NormalityChecker/SharpTranslation.lean#L357) | The orbit of zero has extreme discrepancy one at every cutoff. |
 | [`SharpTranslation.sharp_translation_zero`](../NormalityChecker/SharpTranslation.lean#L378) | **Equality at `x = 0`.** |
-| [`SharpTranslation.sharp_translation_isGreatest`](../NormalityChecker/SharpTranslation.lean#L386) [SY-04](results.md#sy-04) | **Sharpness.** `sup_x \|D_N(x+z) - D_N(x)\| = 1 - D_N(z)`, and the supremum is attained at `x = 0`. |
+| [`SharpTranslation.sharp_translation_isGreatest`](../NormalityChecker/SharpTranslation.lean#L386) [SY-04](results.md#sy-04) [GF-05](results.md#gf-05) [GF-48](results.md#gf-48) [GF-56](results.md#gf-56) | **Sharpness.** `sup_x \|D_N(x+z) - D_N(x)\| = 1 - D_N(z)`, and the supremum is attained at `x = 0`. |
+
+### SimpleNormalityKernel
+
+[`NormalityChecker/SimpleNormalityKernel.lean`](../NormalityChecker/SimpleNormalityKernel.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`SimpleNormalityKernel.near_iff_distInt_le`](../NormalityChecker/SimpleNormalityKernel.lean#L94) | `Near y r` holds if and only if `distInt y ≤ r`. |
+| [`SimpleNormalityKernel.wordFreq_eq_frequency`](../NormalityChecker/SimpleNormalityKernel.lean#L173) | `wordFreq` agrees with `NormalityChecker.frequency` on the corresponding base-`b` cylinder. |
+| [`SimpleNormalityKernel.wordAt_lt`](../NormalityChecker/SimpleNormalityKernel.lean#L184) | Every base-`b` word of length `L` has integer value strictly less than `b^L`. |
+| [`SimpleNormalityKernel.wordCount_bounds`](../NormalityChecker/SimpleNormalityKernel.lean#L193) |  |
+| [`SimpleNormalityKernel.wordFreq_bounds`](../NormalityChecker/SimpleNormalityKernel.lean#L197) |  |
+| [`SimpleNormalityKernel.wordCount_add_le_of_ne`](../NormalityChecker/SimpleNormalityKernel.lean#L206) |  |
+| [`SimpleNormalityKernel.otherWordCount_eq_sub`](../NormalityChecker/SimpleNormalityKernel.lean#L223) |  |
+| [`SimpleNormalityKernel.otherWordCount_cast_eq`](../NormalityChecker/SimpleNormalityKernel.lean#L259) |  |
+| [`SimpleNormalityKernel.sum_wordCount_eq`](../NormalityChecker/SimpleNormalityKernel.lean#L273) |  |
+| [`SimpleNormalityKernel.otherWordCount_eq_sum`](../NormalityChecker/SimpleNormalityKernel.lean#L292) |  |
+| [`SimpleNormalityKernel.interior_fixed_point_margins`](../NormalityChecker/SimpleNormalityKernel.lean#L320) | **Lemma 1.1 (exact margins).** For `b ≥ 2`, `1 ≤ m ≤ b - 2`, and any `L`, the interior fixed point `c_m = m / (b - 1)` lies in the cylinder of `m^L` with… |
+| [`SimpleNormalityKernel.interior_fixed_point_margin`](../NormalityChecker/SimpleNormalityKernel.lean#L339) | **Lemma 1.1 (interior fixed-point margin).** For `1 ≤ m ≤ b - 2` and any `L`: 1. |
+| [`SimpleNormalityKernel.floor_eq_repunit_of_near`](../NormalityChecker/SimpleNormalityKernel.lean#L406) | **Lemma 1.1 (interior fixed points).** |
+| [`SimpleNormalityKernel.floor_eq_zero_or_top_of_near`](../NormalityChecker/SimpleNormalityKernel.lean#L414) | **Lemma 1.2 (the boundary fixed point).** |
+| [`SimpleNormalityKernel.exists_fixed_center_of_deficit`](../NormalityChecker/SimpleNormalityKernel.lean#L459) | **Lemma 2.2 (localization; strict form).** If `b ≥ 2`, `N ≥ 3`, and `1 - D_N(x; b) < δ ≤ 1/2 - 1/N`, then there is a fixed point `c_j = j / (b - 1)` (`0 ≤ j ≤… |
+| [`SimpleNormalityKernel.exists_fixed_center_of_deficit_le`](../NormalityChecker/SimpleNormalityKernel.lean#L640) [GF-19](results.md#gf-19) | **Lemma 2.2 (localization; exact non-strict deficit form).** For `b ≥ 2`, `N ≥ 3`, and `δ = 1 - D_N(x; b) < 1/2 - 1/N`, there is `j` with `j + 2 ≤ b` such… |
+| [`SimpleNormalityKernel.word_dichotomy_of_deficit`](../NormalityChecker/SimpleNormalityKernel.lean#L732) | **Theorem 3.2 (finite dichotomy; strict form).** |
+| [`SimpleNormalityKernel.mul_repunit_ne_boundary`](../NormalityChecker/SimpleNormalityKernel.lean#L816) | Helper: `m * repunit b L` is distinct from `0` and `b^L - 1` when `1 ≤ m ≤ b - 2` and `L ≥ 1`. |
+| [`SimpleNormalityKernel.finite_digit_dichotomy`](../NormalityChecker/SimpleNormalityKernel.lean#L841) [GF-19](results.md#gf-19) | **Theorem 3.2 (exact exclusive finite digit dichotomy).** Let `b ≥ 2`, `L ≥ 1`, `N ≥ 4`, and `δ = 1 - D_N(x; b) < b^{-(L+1)}`. |
+| [`SimpleNormalityKernel.exists_digit_freq_le_of_deficit`](../NormalityChecker/SimpleNormalityKernel.lean#L970) | **Corollary 3.3 (quantitative finite failure of simple normality).** For `b ≥ 3`, `N ≥ 4`, and `δ = 1 - D_N(x; b) < b^(-2)`, some base-`b` digit `d < b` has… |
+| [`SimpleNormalityKernel.not_simply_normal_of_mem_kernel`](../NormalityChecker/SimpleNormalityKernel.lean#L1049) [GF-19](results.md#gf-19) | **Theorem 3.4(d) / Corollary 3.3 (no simple normality in `K_b` for `b ≥ 3`).** For every integer base `b ≥ 3` and every `x ∈ K_b` (`D_N(x; b) → 1`), `x` is… |
+| [`SimpleNormalityKernel.binary_transitions_tendsto_zero_of_mem_kernel`](../NormalityChecker/SimpleNormalityKernel.lean#L1089) [GF-19](results.md#gf-19) | **Binary kernel transitions vanish.** For every `x ∈ K_2`, the frequencies of the length-2 binary words `01` (`v = 1`) and `10` (`v = 2`) both tend to `0`. |
+| [`SimpleNormalityKernel.not_two_normal_of_mem_binary_kernel`](../NormalityChecker/SimpleNormalityKernel.lean#L1122) [GF-19](results.md#gf-19) | **No 2-normality in the binary kernel `K_2`.** For every `x ∈ K_2`, the length-2 words `01` and `10` have frequency tending to `0`, so `x` is not 2-normal… |
+| [`SimpleNormalityKernel.wordFreq_transition_tendsto_zero_of_mem_kernel`](../NormalityChecker/SimpleNormalityKernel.lean#L1133) | For every base `b ≥ 2` and every `x ∈ K_b`, the length-2 non-constant word `0(b - 1)` (value `b - 1`) has frequency tending to `0`. |
+| [`SimpleNormalityKernel.not_normalIn_of_mem_kernel`](../NormalityChecker/SimpleNormalityKernel.lean#L1169) [GF-19](results.md#gf-19) | **No normality in `K_b` (Theorem 3.4(d)).** For every base `b ≥ 2`, no element of `K_b` is normal in base `b`. |
+| [`SimpleNormalityKernel.kernel_eventual_dichotomy`](../NormalityChecker/SimpleNormalityKernel.lean#L1192) | **Theorem 3.4(a–c) (asymptotic classification in `K_b`).** Every `x ∈ K_b` satisfies a single alternative valid for every word length `L ≥ 1`: -… |
+| [`SimpleNormalityKernel.posTailCount_add_negTailCount`](../NormalityChecker/SimpleNormalityKernel.lean#L1582) |  |
+| [`SimpleNormalityKernel.pow_mul_coeffSeries_eq_int_add_tail`](../NormalityChecker/SimpleNormalityKernel.lean#L1622) | **Lemma 5.1 (integer head + oriented tail decomposition).** |
+| [`SimpleNormalityKernel.shift_coeffSeries_eq_fract_tail`](../NormalityChecker/SimpleNormalityKernel.lean#L1650) | **Lemma 5.1.** `{b^n F_b(a)} = {T_n}` for every absolutely convergent integer coefficient series. |
+| [`SimpleNormalityKernel.shift_eq_fract_tail`](../NormalityChecker/SimpleNormalityKernel.lean#L1657) | Alias for `shift_coeffSeries_eq_fract_tail`. |
+| [`SimpleNormalityKernel.orientedTail_succ`](../NormalityChecker/SimpleNormalityKernel.lean#L1663) | **Lemma 5.1 (tail recursion).** `T_n = (a(n + 1) + T_{n + 1}) / b`. |
+| [`SimpleNormalityKernel.floor_fract_eq_zero`](../NormalityChecker/SimpleNormalityKernel.lean#L1681) | **Theorem 5.2(a) (positive side).** If `0 ≤ T < b^(-L)`, then `{T}` reads `0^L`. |
+| [`SimpleNormalityKernel.floor_fract_eq_top`](../NormalityChecker/SimpleNormalityKernel.lean#L1691) | **Theorem 5.2(a) (negative side).** If `-b^(-L) ≤ T < 0`, then `{T}` reads `(b - 1)^L`. |
+| [`SimpleNormalityKernel.otherWordCount_le_badTailCount`](../NormalityChecker/SimpleNormalityKernel.lean#L1710) | **Theorem 5.2(b) (other words bounded by bad tails).** |
+| [`SimpleNormalityKernel.wordCount_zeros_sub_posTail_le`](../NormalityChecker/SimpleNormalityKernel.lean#L1729) [GF-19](results.md#gf-19) | **Theorem 5.2(c) (finite oriented-tail bound for `0^L`).** Among the first `N` starts, the count of `0^L` differs from `#{n < N : T_n ≥ 0}` by at most… |
+| [`SimpleNormalityKernel.wordCount_maxDigit_sub_negTail_le`](../NormalityChecker/SimpleNormalityKernel.lean#L1797) [GF-19](results.md#gf-19) | **Theorem 5.2(c) (finite oriented-tail bound for `(b - 1)^L`).** Among the first `N` starts, the count of `(b - 1)^L` differs from `#{n < N : T_n < 0}` by at… |
+| [`SimpleNormalityKernel.nearSupport_card_le_succ`](../NormalityChecker/SimpleNormalityKernel.lean#L1859) | **Sharp local-support shadow bound.** The number of shifts `n < N` with a nonzero coefficient in `(n, n + L]` is at most `L * (1 + S(N - 1))` (using only… |
+| [`SimpleNormalityKernel.badTail_card_le_of_shiftedTail`](../NormalityChecker/SimpleNormalityKernel.lean#L1949) | **Theorem 5.3 (general shifted-tail bad-tail bound).** For every `b ≥ 2`, summable `a`, and `N, L, k : ℕ`, `badTailCount b a L N ≤ (L + k)(1 + S(N - 1)) + b^L… |
+| [`SimpleNormalityKernel.badTail_card_le_linear_mass`](../NormalityChecker/SimpleNormalityKernel.lean#L2028) | **Theorem 5.3 (linear-mass bad-tail bound).** Under `absMass a X ≤ C * X`, for all `N, L, k`: `badTailCount b a L N ≤ (L + k)(1 + S(N - 1)) + C * (N + L + k +… |
+| [`SimpleNormalityKernel.orientedTail_of_gap`](../NormalityChecker/SimpleNormalityKernel.lean#L2048) | **Proposition 6.1 (gap-exact tail scaling).** Across a gap of `g - 1` zero coefficients `a(n + 1) = ... |
+| [`SimpleNormalityKernel.abs_orientedTail_lt`](../NormalityChecker/SimpleNormalityKernel.lean#L2069) | **Lemma 6.2(b) (strict geometric tail bound).** If `\|a(n + 1 + j)\| ≤ H` for all `j` with strict inequality for at least one `j`, then `\|T_n\| < H / (b - 1)`. |
+| [`SimpleNormalityKernel.sign_of_dominant`](../NormalityChecker/SimpleNormalityKernel.lean#L2112) | **Lemma 6.2(c) (sign determination under dominance).** If `\|T_m\| < \|a(m)\|`, then `a(m) + T_m > 0 ↔ a(m) > 0`. |
+| [`SimpleNormalityKernel.badTail_card_le`](../NormalityChecker/SimpleNormalityKernel.lean#L2131) | **Corollary 6.4 (bounded coefficients with `H ≤ b - 1`).** If `\|a(m)\| ≤ H ≤ b - 1` for all `m` and `a` is not cofinally nonzero (infinitely many zero… |
+| [`SimpleNormalityKernel.badTailFreq_tendsto_zero_of_linear_mass`](../NormalityChecker/SimpleNormalityKernel.lean#L2186) | Under linear coefficient mass `A(X) ≤ C * X` and density-zero support `S(N) / N → 0`, the bad-tail frequency `B'_L(N) / N` tends to `0` for every word length… |
+| [`SimpleNormalityKernel.asymptotic_oriented_tail_transfer`](../NormalityChecker/SimpleNormalityKernel.lean#L2260) [GF-19](results.md#gf-19) | **Theorem 6.7 (asymptotic oriented-tail transfer).** 1. |
+| [`SimpleNormalityKernel.nonneg_sparse_zeros_tendsto_one`](../NormalityChecker/SimpleNormalityKernel.lean#L2334) [GF-19](results.md#gf-19) | **Corollary 7.1 (nonnegative sparse series read almost exclusively `0^L`).** For every base `b ≥ 2` (including `b = 2`), every nonnegative integer sequence `a… |
+| [`SimpleNormalityKernel.not_simply_normal_of_nonneg_sparse`](../NormalityChecker/SimpleNormalityKernel.lean#L2386) [GF-19](results.md#gf-19) | **Corollary 7.1 (non-simple-normality in EVERY base `b ≥ 2`, including base `2`).** Any nonnegative integer sequence with linear mass and density-zero support… |
+| [`SimpleNormalityKernel.beatty_odd_weight`](../NormalityChecker/SimpleNormalityKernel.lean#L2404) [GF-19](results.md#gf-19) | **Lemma 8.0 (odd-weighted Beatty sum).** For every real `α` and `K : ℕ`, `\|∑_{k=1}^K (⌊kα⌋ - ⌊(k-1)α⌋)(2k - 1) - α K^2\| ≤ 2K`. |
 
 ### SurvivingGrid
 
@@ -537,8 +1290,88 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`SurvivingGrid.return_iff`](../NormalityChecker/SurvivingGrid.lean#L13) [OP-08](results.md#op-08) | The exact return times for a stride `g` which fixes the complementary modulus and is one modulo the distinguished odd prime. |
-| [`SurvivingGrid.stride_order`](../NormalityChecker/SurvivingGrid.lean#L43) [OP-08](results.md#op-08) | Multiplicative order, hence the exact number of grid points, at any depth. |
+| [`SurvivingGrid.stride_order`](../NormalityChecker/SurvivingGrid.lean#L43) [OP-08](results.md#op-08) [GF-10](results.md#gf-10) | Multiplicative order, hence the exact number of grid points, at any depth. |
 | [`SurvivingGrid.visits_every_lift`](../NormalityChecker/SurvivingGrid.lean#L56) [OP-08](results.md#op-08) | If the return period equals the number of lifts of a fixed residue, every lift is visited. |
+
+### ToeplitzDeterminants
+
+[`NormalityChecker/ToeplitzDeterminants.lean`](../NormalityChecker/ToeplitzDeterminants.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ToeplitzDeterminants.orbitPoint_eq_phase`](../NormalityChecker/ToeplitzDeterminants.lean#L100) |  |
+| [`ToeplitzDeterminants.norm_orbitPoint`](../NormalityChecker/ToeplitzDeterminants.lean#L105) |  |
+| [`ToeplitzDeterminants.orbitPoint_zpow`](../NormalityChecker/ToeplitzDeterminants.lean#L109) |  |
+| [`ToeplitzDeterminants.orbitWeylSum_eq_pointWeylSum`](../NormalityChecker/ToeplitzDeterminants.lean#L117) |  |
+| [`ToeplitzDeterminants.orbitWeylSum_eq_pointWeylSum_one`](../NormalityChecker/ToeplitzDeterminants.lean#L121) |  |
+| [`ToeplitzDeterminants.orbitWeylSum_eq_mean`](../NormalityChecker/ToeplitzDeterminants.lean#L125) |  |
+| [`ToeplitzDeterminants.orbitWeylSum_eq_fourierMean`](../NormalityChecker/ToeplitzDeterminants.lean#L130) |  |
+| [`ToeplitzDeterminants.orbitGram_apply`](../NormalityChecker/ToeplitzDeterminants.lean#L134) |  |
+| [`ToeplitzDeterminants.orbitGram_eq_pointGram`](../NormalityChecker/ToeplitzDeterminants.lean#L137) |  |
+| [`ToeplitzDeterminants.natCast_smul_pointGram_eq_conjTranspose_mul_self`](../NormalityChecker/ToeplitzDeterminants.lean#L150) |  |
+| [`ToeplitzDeterminants.pointGram_eq_conjTranspose_mul_self`](../NormalityChecker/ToeplitzDeterminants.lean#L165) | Factorization `pointGram z r = Vᴴ * V` for unimodular points `z`. |
+| [`ToeplitzDeterminants.pointGram_quadForm`](../NormalityChecker/ToeplitzDeterminants.lean#L191) | Finite Fourier quadratic form identity for `pointGram`. |
+| [`ToeplitzDeterminants.pointGram_posSemidef`](../NormalityChecker/ToeplitzDeterminants.lean#L216) |  |
+| [`ToeplitzDeterminants.pointGram_isHermitian`](../NormalityChecker/ToeplitzDeterminants.lean#L221) |  |
+| [`ToeplitzDeterminants.pointGram_diag`](../NormalityChecker/ToeplitzDeterminants.lean#L225) |  |
+| [`ToeplitzDeterminants.pointGram_det_nonneg_complex`](../NormalityChecker/ToeplitzDeterminants.lean#L230) |  |
+| [`ToeplitzDeterminants.pointGram_det_nonneg`](../NormalityChecker/ToeplitzDeterminants.lean#L234) |  |
+| [`ToeplitzDeterminants.pointGram_det_im_eq_zero`](../NormalityChecker/ToeplitzDeterminants.lean#L238) |  |
+| [`ToeplitzDeterminants.orbitGram_quadForm`](../NormalityChecker/ToeplitzDeterminants.lean#L243) | Finite Fourier quadratic form identity for `orbitGram`. |
+| [`ToeplitzDeterminants.orbitGram_posSemidef`](../NormalityChecker/ToeplitzDeterminants.lean#L253) | `orbitGram x b N r h` is positive semidefinite for all parameters. |
+| [`ToeplitzDeterminants.orbitGram_isHermitian`](../NormalityChecker/ToeplitzDeterminants.lean#L259) | `orbitGram x b N r h` is Hermitian for all parameters. |
+| [`ToeplitzDeterminants.orbitGram_diag`](../NormalityChecker/ToeplitzDeterminants.lean#L264) | Unit diagonal of `orbitGram x b N r h` for `N ≥ 1`. |
+| [`ToeplitzDeterminants.orbitGram_det_nonneg`](../NormalityChecker/ToeplitzDeterminants.lean#L270) | The determinant of `orbitGram x b N r h` has nonnegative real part. |
+| [`ToeplitzDeterminants.orbitGram_det_im_eq_zero`](../NormalityChecker/ToeplitzDeterminants.lean#L276) | The determinant of `orbitGram x b N r h` is real (vanishing imaginary part). |
+| [`ToeplitzDeterminants.gramMatrix_det_eq_prod_gramSchmidt`](../NormalityChecker/ToeplitzDeterminants.lean#L308) | **Gram–Schmidt determinant product formula (Lemma 1.1).** For every finite family of vectors `v : Fin r → E` (including linearly dependent families and `r =… |
+| [`ToeplitzDeterminants.gramMatrix_det_re_eq_prod_gramSchmidt`](../NormalityChecker/ToeplitzDeterminants.lean#L371) |  |
+| [`ToeplitzDeterminants.gramMatrix_det_im_eq_zero`](../NormalityChecker/ToeplitzDeterminants.lean#L375) |  |
+| [`ToeplitzDeterminants.gramMatrix_det_nonneg`](../NormalityChecker/ToeplitzDeterminants.lean#L379) |  |
+| [`ToeplitzDeterminants.inner_gramSchmidt_eq_zero_of_mem_span`](../NormalityChecker/ToeplitzDeterminants.lean#L385) | Orthogonality of the `j`-th Gram–Schmidt residual to the span of the preceding vectors. |
+| [`ToeplitzDeterminants.norm_sub_sq_eq_norm_gramSchmidt_sq_add`](../NormalityChecker/ToeplitzDeterminants.lean#L398) | Exact Pythagorean decomposition of `‖v j - w‖^2` for any `w` in the span of `v_0, …, v_{j-1}`. |
+| [`ToeplitzDeterminants.norm_gramSchmidt_sq_le_sub`](../NormalityChecker/ToeplitzDeterminants.lean#L415) | Minimality of the Gram–Schmidt residual norm over the span of preceding vectors. |
+| [`ToeplitzDeterminants.gram_det_le_prod_consecutive`](../NormalityChecker/ToeplitzDeterminants.lean#L424) | **A1.1 (general Gram form).** For any finite family of vectors `v : Fin r → E` with `‖v i‖ ≤ 1` (including singular Gram matrices and `r = 0, 1`), the Gram… |
+| [`ToeplitzDeterminants.inner_pointVec`](../NormalityChecker/ToeplitzDeterminants.lean#L476) |  |
+| [`ToeplitzDeterminants.gramMatrix_pointVec`](../NormalityChecker/ToeplitzDeterminants.lean#L488) |  |
+| [`ToeplitzDeterminants.norm_pointVec`](../NormalityChecker/ToeplitzDeterminants.lean#L494) |  |
+| [`ToeplitzDeterminants.pointGram_det_le_pow`](../NormalityChecker/ToeplitzDeterminants.lean#L508) | **A1.1 for unimodular point sets.** For every `N ≥ 1`, `r`, and unimodular `z : Fin N → ℂ`, `det (pointGram z r) ≤ (1 - ‖S(1)‖^2)^(r - 1)`. |
+| [`ToeplitzDeterminants.orbitGram_det_le_pow`](../NormalityChecker/ToeplitzDeterminants.lean#L529) [GF-49](results.md#gf-49) | **A1.1 (Theorem 1.2) for `orbitGram`.** For every `x : ℝ`, `b`, `N ≥ 1`, `r`, `h : ℤ`, `det (orbitGram x b N r h) ≤ (1 - ‖orbitWeylSum x b N h‖^2)^(r - 1)`… |
+| [`ToeplitzDeterminants.pointGram_two_det`](../NormalityChecker/ToeplitzDeterminants.lean#L535) | **Exact `2 × 2` determinant identity** for `pointGram`. |
+| [`ToeplitzDeterminants.orbitGram_two_det`](../NormalityChecker/ToeplitzDeterminants.lean#L551) [GF-49](results.md#gf-49) | **Exact `2 × 2` determinant identity (A6.2)** for `orbitGram`: `det (orbitGram x b N 2 h) = 1 - ‖orbitWeylSum x b N h‖^2`. |
+| [`ToeplitzDeterminants.orbitGram_two_det_re`](../NormalityChecker/ToeplitzDeterminants.lean#L557) | Real-part form of the `2 × 2` determinant identity for `orbitGram`. |
+| [`ToeplitzDeterminants.pointGram_det_eq_pow_iff`](../NormalityChecker/ToeplitzDeterminants.lean#L611) | **A1.1 equality characterization** for `pointGram`: for `r ≥ 1`, `N ≥ 1`, equality holds in `pointGram_det_le_pow` iff the moments are geometric (`S(k) =… |
+| [`ToeplitzDeterminants.orbitGram_det_eq_pow_iff`](../NormalityChecker/ToeplitzDeterminants.lean#L806) [GF-49](results.md#gf-49) | **A1.1 equality characterization** for `orbitGram`. |
+| [`ToeplitzDeterminants.posSemidef_exists_gram`](../NormalityChecker/ToeplitzDeterminants.lean#L818) | Every complex positive semidefinite matrix is the Gram matrix of a finite family of vectors in `EuclideanSpace ℂ ι`. |
+| [`ToeplitzDeterminants.posSemidef_det_re_le_prod_diag`](../NormalityChecker/ToeplitzDeterminants.lean#L867) | **Hadamard's inequality for PSD matrices:** `det M ≤ ∏ i, (M i i).re`. |
+| [`ToeplitzDeterminants.posSemidef_det_fin_add_le`](../NormalityChecker/ToeplitzDeterminants.lean#L922) | **Hadamard–Fischer PSD block inequality on `Fin (a + b)`.** For any complex positive semidefinite `(a + b) × (a + b)` matrix `M` (singular blocks included),… |
+| [`ToeplitzDeterminants.posSemidef_det_le_mul_submatrix`](../NormalityChecker/ToeplitzDeterminants.lean#L955) | **General Hadamard–Fischer PSD inequality on `m ⊕ n`.** For any finite types `m, n` and any complex PSD matrix `M : Matrix (m ⊕ n) (m ⊕ n) ℂ`, `det M ≤ det… |
+| [`ToeplitzDeterminants.posSemidef_det_fromBlocks_le`](../NormalityChecker/ToeplitzDeterminants.lean#L985) [GF-49](results.md#gf-49) | **Hadamard–Fischer inequality for block PSD matrices `fromBlocks A B Bᴴ D`.** |
+| [`ToeplitzDeterminants.pointGram_det_add_le`](../NormalityChecker/ToeplitzDeterminants.lean#L996) | Submultiplicativity of Toeplitz Gram determinants: `det (pointGram z (a + c)) ≤ det (pointGram z a) · det (pointGram z c)`. |
+| [`ToeplitzDeterminants.pointGram_det_fischer`](../NormalityChecker/ToeplitzDeterminants.lean#L1012) | **Hadamard–Fischer with remainder block (Corollary 1.5(3))** for `pointGram`: `det G_{N,r} ≤ (det G_{N,m})^(r / m) · det G_{N, r % m}`. |
+| [`ToeplitzDeterminants.pointGram_det_le_one`](../NormalityChecker/ToeplitzDeterminants.lean#L1034) | Unit-diagonal upper bound `det (pointGram z r) ≤ 1` for `N ≥ 1`. |
+| [`ToeplitzDeterminants.orbitGram_det_add_le`](../NormalityChecker/ToeplitzDeterminants.lean#L1042) | Submultiplicativity of `orbitGram` determinants. |
+| [`ToeplitzDeterminants.orbitGram_det_fischer`](../NormalityChecker/ToeplitzDeterminants.lean#L1050) | **Hadamard–Fischer with remainder block (Corollary 1.5(3))** for `orbitGram`: `det G_{N,r}(h) ≤ (det G_{N,m}(h))^(r / m) · det G_{N, r % m}(h)`. |
+| [`ToeplitzDeterminants.orbitGram_det_le_pow_div`](../NormalityChecker/ToeplitzDeterminants.lean#L1058) [GF-49](results.md#gf-49) | **Hadamard–Fischer block bound for `orbitGram`** (unit-diagonal corollary): `det G_{N,r}(h) ≤ (det G_{N,m}(h))^(r / m)` for `N ≥ 1`. |
+| [`ToeplitzDeterminants.pointGram_det_pow_antitone`](../NormalityChecker/ToeplitzDeterminants.lean#L1135) | **Monotone normalized determinant root (Corollary 1.5(2))** for `pointGram`: for `m ≤ r`, `(det G_{N,r})^m ≤ (det G_{N,m})^r`. |
+| [`ToeplitzDeterminants.orbitGram_det_pow_antitone`](../NormalityChecker/ToeplitzDeterminants.lean#L1203) [GF-49](results.md#gf-49) | **Monotone normalized determinant root (Corollary 1.5(2))** for `orbitGram`: for `m ≤ r`, `(det G_{N,r}(h))^m ≤ (det G_{N,m}(h))^r`. |
+| [`ToeplitzDeterminants.betaI_add_alphaJ_det`](../NormalityChecker/ToeplitzDeterminants.lean#L1213) | **General compound-symmetric determinant** over any commutative ring `R`: for `r ≥ 1` and all `β, α : R`, `det (β • I_r + α • J_r) = β ^ (r - 1) * (β + r * α)`. |
+| [`ToeplitzDeterminants.oneSubAlphaI_add_alphaJ_det`](../NormalityChecker/ToeplitzDeterminants.lean#L1313) [GF-49](results.md#gf-49) | **A4 exact control matrix determinant (Proposition 4.1)** over any commutative ring `R`: for every `r ≥ 1` and every `α : R` (including negative `α`), `det… |
+| [`ToeplitzDeterminants.oneSubAlphaI_add_alphaJ_det_zero`](../NormalityChecker/ToeplitzDeterminants.lean#L1320) | `r = 0` case of the A4 control matrix determinant (`det = 1`). |
+| [`ToeplitzDeterminants.oneSubAlphaI_add_alphaJ_det_real`](../NormalityChecker/ToeplitzDeterminants.lean#L1325) | Real specialization of `oneSubAlphaI_add_alphaJ_det`. |
+| [`ToeplitzDeterminants.oneSubAlphaI_add_alphaJ_det_complex`](../NormalityChecker/ToeplitzDeterminants.lean#L1331) | Complex specialization of `oneSubAlphaI_add_alphaJ_det`. |
+| [`ToeplitzDeterminants.oneSubAlphaI_add_alphaJ_det_bounds`](../NormalityChecker/ToeplitzDeterminants.lean#L1338) | **A4 determinant sandwich** for `α ∈ [0, 1]` and `r ≥ 1`: `(1 - α)^r ≤ det ((1 - α) I_r + α J_r) ≤ r * (1 - α)^(r - 1)`. |
+| [`ToeplitzDeterminants.det_mul_eq_sum_powersetCard`](../NormalityChecker/ToeplitzDeterminants.lean#L1391) [GF-49](results.md#gf-49) | **General rectangular Cauchy–Binet theorem** over any commutative ring `R`: for `A : Matrix (Fin r) (Fin N) R` and `B : Matrix (Fin N) (Fin r) R`, `det (A *… |
+| [`ToeplitzDeterminants.pointGram_det_eq_cauchy_binet_complex`](../NormalityChecker/ToeplitzDeterminants.lean#L1560) | **A7 exact finite Cauchy–Binet expansion (complex form)** for `pointGram`: `N^r · det (pointGram z r) = ∑_{\|s\| = r} ∏_{a < b ∈ s} ‖z_a - z_b‖^2`. |
+| [`ToeplitzDeterminants.pointGram_det_eq_cauchy_binet`](../NormalityChecker/ToeplitzDeterminants.lean#L1591) | **A7 exact finite Cauchy–Binet expansion (real form)** for `pointGram`. |
+| [`ToeplitzDeterminants.orbitGram_det_eq_cauchy_binet_complex`](../NormalityChecker/ToeplitzDeterminants.lean#L1661) | **A7 exact finite Cauchy–Binet expansion for `orbitGram` (complex form):** `N^r · det (orbitGram x b N r h) = ∑_{s ⊆ {0,…,N-1}, \|s\|=r} ∏_{j < k ∈ s} ‖z_j -… |
+| [`ToeplitzDeterminants.orbitGram_det_eq_cauchy_binet`](../NormalityChecker/ToeplitzDeterminants.lean#L1673) [GF-49](results.md#gf-49) | **A7 exact finite Cauchy–Binet expansion for `orbitGram` (real form):** `(orbitGram x b N r h).det.re = N^(-r) · ∑_{s ⊆ {0,…,N-1}, \|s\|=r} ∏_{j < k ∈ s} ‖z_j -… |
+| [`ToeplitzDeterminants.orbitGram_det_eq_zero_of_lt`](../NormalityChecker/ToeplitzDeterminants.lean#L1683) | Vanishing of `orbitGram` determinant whenever `r > N`. |
+| [`ToeplitzDeterminants.orbitGram_det_pos_of_irrational`](../NormalityChecker/ToeplitzDeterminants.lean#L1701) [GF-49](results.md#gf-49) | **Rank-only positivity for irrational orbits (Proposition 1.6 / Theorem 7.4):** for every irrational `x`, base `b ≥ 2`, nonzero frequency `h`, and `r ≤ N`… |
+| [`ToeplitzDeterminants.posSemidef_regularized_posDef`](../NormalityChecker/ToeplitzDeterminants.lean#L1743) | **A6 finite regularization (complex-scalar form):** for any complex PSD matrix `G` and `0 < t ≤ 1`, the regularized matrix `(1 - t) G + t I` is positive… |
+| [`ToeplitzDeterminants.posSemidef_regularized_posDef_realSmul`](../NormalityChecker/ToeplitzDeterminants.lean#L1756) | **A6 finite regularization (real-scalar form):** for any complex PSD matrix `G` and `0 < t ≤ 1`, `(1 - t) • G + t • 1` is positive definite. |
+| [`ToeplitzDeterminants.posSemidef_regularized_det_ge`](../NormalityChecker/ToeplitzDeterminants.lean#L1763) | **A6 finite regularized determinant lower bound:** for any `r × r` complex PSD matrix `G` and `0 < t ≤ 1`, `det ((1 - t) G + t I) ≥ t ^ r`. |
+| [`ToeplitzDeterminants.orbitGram_regularized_posDef`](../NormalityChecker/ToeplitzDeterminants.lean#L1797) [GF-49](results.md#gf-49) | **A6 regularized orbit Gram matrix** is positive definite for `0 < t ≤ 1`. |
+| [`ToeplitzDeterminants.orbitGram_regularized_det_ge`](../NormalityChecker/ToeplitzDeterminants.lean#L1803) | **A6 regularized orbit Gram determinant floor** `det ((1 - t) G_{N,r}(h) + t I) ≥ t ^ r`. |
 
 ## Stoneham polynomial images and products
 
@@ -1106,6 +1939,59 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`StonehamPolynomial.product_tail_bound`](../NormalityChecker/QuantitativeStonehamTail.lean#L104) [ST-18](results.md#st-18) | For every cutoff, the absolute real tail is at most a computable constant divided by `n+1`. |
+
+### ReciprocalPeriodicity
+
+[`NormalityChecker/ReciprocalPeriodicity.lean`](../NormalityChecker/ReciprocalPeriodicity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ReciprocalPeriodicity.eventuallyPeriodicMod_iff_zmod`](../NormalityChecker/ReciprocalPeriodicity.lean#L99) |  |
+| [`ReciprocalPeriodicity.isMinimalEventualPeriod_not_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L103) |  |
+| [`ReciprocalPeriodicity.finiteA_eq`](../NormalityChecker/ReciprocalPeriodicity.lean#L128) |  |
+| [`ReciprocalPeriodicity.finiteAInt_eval_sub`](../NormalityChecker/ReciprocalPeriodicity.lean#L257) | Divided-difference identity `A_M(y) - A_M(x) = (y - x)(1 + c E)` over `ℤ`. |
+| [`ReciprocalPeriodicity.finiteAInt_root_exists`](../NormalityChecker/ReciprocalPeriodicity.lean#L267) | Constructive Hensel root existence for `finiteAInt c M` modulo `c ^ k` (and hence `p ^ t`). |
+| [`ReciprocalPeriodicity.finiteAInt_root_unique`](../NormalityChecker/ReciprocalPeriodicity.lean#L290) | Uniqueness of roots of `finiteAInt c M` modulo `p ^ t`. |
+| [`ReciprocalPeriodicity.finiteAInt_eval_mod_eq`](../NormalityChecker/ReciprocalPeriodicity.lean#L307) | Precision-compatibility of `finiteAInt c M` reduced modulo `p ^ t` for `t ≤ M`. |
+| [`ReciprocalPeriodicity.finiteA_root_exists_unique`](../NormalityChecker/ReciprocalPeriodicity.lean#L329) [GF-67](results.md#gf-67) | **Existence and uniqueness of the root of `finiteA c p t` in `ZMod (p ^ t)` (Track C1).** |
+| [`ReciprocalPeriodicity.finiteAInt_root_dvd_sub_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L351) | Divisibility transfer between a high-precision root `r` and evaluation at `x₀`. |
+| [`ReciprocalPeriodicity.finiteAInt_eval_neg_one_val`](../NormalityChecker/ReciprocalPeriodicity.lean#L385) | Exact `p`-adic valuation of `A_M(-1)` for `M ≥ 2`: `v_p(A_M(-1)) = v_p(c) * (c - 1)`. |
+| [`ReciprocalPeriodicity.finiteAInt_eval_one_two_val`](../NormalityChecker/ReciprocalPeriodicity.lean#L433) | Exact `2`-adic valuation of `A_M(1)` for `c = 2`, `M ≥ 2`: `v_2(A_M(1)) = 2`. |
+| [`ReciprocalPeriodicity.finiteA_root_isUnit`](../NormalityChecker/ReciprocalPeriodicity.lean#L520) | The unique root of `finiteA c p t` in `ZMod (p ^ t)` is a unit. |
+| [`ReciprocalPeriodicity.factorB_coeff_zero`](../NormalityChecker/ReciprocalPeriodicity.lean#L624) | The cofactor `B(u)` has constant term `B(0) = 1`. |
+| [`ReciprocalPeriodicity.finiteA_eq_linear_mul_factorB`](../NormalityChecker/ReciprocalPeriodicity.lean#L629) [GF-67](results.md#gf-67) | **Exact finite-ring factorization `A_t = (1 - λ X) B` in `(ZMod (p ^ t))[X]` (Track C1).** |
+| [`ReciprocalPeriodicity.factorB_mul_invC`](../NormalityChecker/ReciprocalPeriodicity.lean#L934) [GF-67](results.md#gf-67) | **Geometric polynomial inverse `B * C = 1` in `(ZMod (p ^ t))[X]` (Track C1).** |
+| [`ReciprocalPeriodicity.invC_eval_isUnit`](../NormalityChecker/ReciprocalPeriodicity.lean#L956) | `K = C(r)` is a unit in `ZMod (p ^ t)` (congruent to `1` modulo `p`). |
+| [`ReciprocalPeriodicity.invC_natDegree_eq`](../NormalityChecker/ReciprocalPeriodicity.lean#L983) [GF-67](results.md#gf-67) | **Exact degree of the inverse polynomial `C`: `deg C = c * ⌊(t - 1) / (v_p(c) * (c - 1))⌋` unconditionally for all `c ≥ 2`, prime `p ∣ c`, and `t ≥ 1`.** |
+| [`ReciprocalPeriodicity.recipCoeff_tail_formula`](../NormalityChecker/ReciprocalPeriodicity.lean#L1291) [GF-67](results.md#gf-67) | **Exact geometric tail formula for `recipCoeff c n` modulo `p ^ t` (Track C1):** for every `n ≥ C.natDegree`, `(recipCoeff c n : ZMod (p ^ t)) = C.eval r * λ… |
+| [`ReciprocalPeriodicity.recipCoeff_onset_sharp`](../NormalityChecker/ReciprocalPeriodicity.lean#L1316) [GF-67](results.md#gf-67) | **Sharpness of onset `N_h = C.natDegree` (Track C1):** when `0 < C.natDegree`, the geometric tail formula strictly fails at `n = C.natDegree - 1`. |
+| [`ReciprocalPeriodicity.lte_prime_step`](../NormalityChecker/ReciprocalPeriodicity.lean#L1380) | One prime-power lifting step: if `v_p(x - 1) = a` with `1 ≤ a` and `2 ≤ a * (p - 1)`, then `v_p(x ^ p - 1) = a + 1`. |
+| [`ReciprocalPeriodicity.lte_prime_pow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1437) | Prime-power Lifting-the-Exponent: `v_p(x ^ (p ^ k) - 1) = a + k`. |
+| [`ReciprocalPeriodicity.orderOf_zmod_pow_of_lte`](../NormalityChecker/ReciprocalPeriodicity.lean#L1494) | **Exact order of a principal unit in `ZMod (p ^ t)` via LTE:** if `v_p(x - 1) = a` with `1 ≤ a` and `2 ≤ a * (p - 1)`, then `orderOf (x : ZMod (p ^ t)) = p ^… |
+| [`ReciprocalPeriodicity.orderOf_root_eq_localPeriod`](../NormalityChecker/ReciprocalPeriodicity.lean#L1539) [GF-67](results.md#gf-67) | **Exact order of the lifted root `r` (and hence `λ = r⁻¹`) in `ZMod (p ^ t)` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_eventuallyPeriodicMod_primePow_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L1786) | **Exact local eventual-period characterization for `recipCoeff c` modulo `p ^ t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_periodicFrom_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1794) | **Explicit local periodicity from exact onset `localRecipOnset c p t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_minimalPeriod_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1805) [GF-67](results.md#gf-67) | **Exact minimal local eventual period for `recipCoeff c` modulo `p ^ t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_minimalOnset_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L1813) [GF-67](results.md#gf-67) | **Exact minimal local onset for `recipCoeff c` modulo `p ^ t` (Track C1).** |
+| [`ReciprocalPeriodicity.recipCoeff_oddPrime_minimalPeriod`](../NormalityChecker/ReciprocalPeriodicity.lean#L1825) [GF-67](results.md#gf-67) | **Flagship Corollary (Odd prime `c = p`):** modulo `p ^ t`, `recipCoeff p` has exact minimal eventual period `2 * p ^ (t - (p - 1))`, exact minimal onset `p *… |
+| [`ReciprocalPeriodicity.recipCoeff_two_minimalPeriod`](../NormalityChecker/ReciprocalPeriodicity.lean#L1841) [GF-67](results.md#gf-67) | **Flagship Corollary (`c = 2`):** modulo `2 ^ t`, `recipCoeff 2` has exact minimal eventual period `2 ^ (t - 2)`, exact minimal onset `2 * (t - 1)`, and… |
+| [`ReciprocalPeriodicity.lcm_localPeriod_eq_composite`](../NormalityChecker/ReciprocalPeriodicity.lean#L1964) | **Exact CRT period identity:** for every `c ≥ 3` and `t ≥ 1`, `lcm_{p ∣ c} T_c(p, v_p(c) * t) = lcm(2, c ^ (t - (c - 1)))`. |
+| [`ReciprocalPeriodicity.recipCoeff_composite_eventuallyPeriodicMod_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2104) | **Flagship Composite Periodicity Theorem for `recipCoeff c` modulo `c ^ t` (`c ≥ 3`, Track C1):** `EventuallyPeriodicMod (recipCoeff c) (c ^ t) P ↔ 0 < P ∧… |
+| [`ReciprocalPeriodicity.recipCoeff_composite_minimalPeriod_and_onset`](../NormalityChecker/ReciprocalPeriodicity.lean#L2134) [GF-67](results.md#gf-67) [GF-71](results.md#gf-71) | **Flagship Composite Explicit Periodicity, Minimality, and Exact Onset for `recipCoeff c` modulo `c ^ t` (`c ≥ 3`, Track C1).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_modEq_neg_recipCoeff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2221) [GF-67](results.md#gf-67) | **Exact transfer congruence modulo `c ^ t` (Track C2):** `lambertCoeffInt c r ≡ -recipCoeff c r [ZMOD c ^ t]` for all `r ≥ 2 * t - 1` (`c ≥ 2`, `t ≥ 1`). |
+| [`ReciprocalPeriodicity.lambertCoeffInt_modEq_neg_recipCoeff_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2247) | **Exact local transfer congruence modulo `p ^ t` (Track C2):** `lambertCoeffInt c r ≡ -recipCoeff c r [ZMOD p ^ t]` for all `r ≥ 2 * ⌊(t - 1) / v_p(c)⌋ + 1`. |
+| [`ReciprocalPeriodicity.lambertCoeffInt_two_modEq_neg_recipCoeff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2266) | **Sharp `c = 2` transfer congruence modulo `2 ^ t` (Track C2):** `lambertCoeffInt 2 r ≡ -recipCoeff 2 r [ZMOD 2 ^ t]` for all `r ≥ 3 * ⌊(t - 1) / 2⌋ + 1`. |
+| [`ReciprocalPeriodicity.lambertCoeffInt_add_recipCoeff_val`](../NormalityChecker/ReciprocalPeriodicity.lean#L2318) | **Exact `p`-adic valuation of `lambertCoeffInt c r + recipCoeff c r` (Track C2):** when the set of proper admissible divisors `S(c, r)` is nonempty with… |
+| [`ReciprocalPeriodicity.lambertCoeffInt_eventuallyPeriodicMod_primePow_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2608) | **Exact local eventual-period characterization for `lambertCoeffInt c` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_periodicFrom_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2617) | **Explicit local periodicity of `lambertCoeffInt c` from exact onset `localLambertOnset c p t` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_minimalPeriod_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2628) | **Exact minimal local eventual period for `lambertCoeffInt c` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_minimalOnset_primePow`](../NormalityChecker/ReciprocalPeriodicity.lean#L2636) | **Exact minimal local onset for `lambertCoeffInt c` modulo `p ^ t` (Track C2).** |
+| [`ReciprocalPeriodicity.lambertCoeffInt_two_minimalPeriod_and_onset`](../NormalityChecker/ReciprocalPeriodicity.lean#L2648) [GF-67](results.md#gf-67) [GF-71](results.md#gf-71) | **Flagship `c = 2` Theorem for `lambertCoeffInt 2` modulo `2 ^ t` (Track C2):** exact minimal eventual period `2 ^ (t - 2)` and exact minimal onset `if t ≤ 3… |
+| [`ReciprocalPeriodicity.lambertCoeffInt_composite_eventuallyPeriodicMod_iff`](../NormalityChecker/ReciprocalPeriodicity.lean#L2671) | **Flagship Composite Periodicity Theorem for `lambertCoeffInt c` modulo `c ^ t` (`c ≥ 3`, Track C2):** `EventuallyPeriodicMod (lambertCoeffInt c) (c ^ t) P ↔… |
+| [`ReciprocalPeriodicity.lambertCoeffInt_composite_minimalPeriod_and_onset`](../NormalityChecker/ReciprocalPeriodicity.lean#L2703) [GF-67](results.md#gf-67) [GF-71](results.md#gf-71) | **Flagship Composite Theorem for `lambertCoeffInt c` modulo `c ^ t` (`c ≥ 3`, Track C2):** exact minimal eventual period `Nat.lcm 2 (c ^ (t - (c - 1)))`,… |
+| [`ReciprocalPeriodicity.recipCoeff_composite_not_periodic_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L2776) | No positive `d < Nat.lcm 2 (c ^ (t - (c - 1)))` is an eventual period of `recipCoeff c` modulo `c ^ t` (`c ≥ 3`, `t ≥ 1`). |
+| [`ReciprocalPeriodicity.lambertCoeffInt_composite_not_periodic_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L2783) | No positive `d < Nat.lcm 2 (c ^ (t - (c - 1)))` is an eventual period of `lambertCoeffInt c` modulo `c ^ t` (`c ≥ 3`, `t ≥ 1`). |
+| [`ReciprocalPeriodicity.lambertCoeffInt_two_not_periodic_lt`](../NormalityChecker/ReciprocalPeriodicity.lean#L2791) | No positive `d < 2 ^ (t - 2)` is an eventual period of `lambertCoeffInt 2` modulo `2 ^ t` (`t ≥ 1`). |
 
 ### ResonantRadix
 
@@ -2207,6 +3093,222 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`SignedPhases.alternating_ratio_discrepancies`](../NormalityChecker/ChangingShellSchedules.lean#L19) [DS-09](results.md#ds-09) | Short and long zero shells have different discrepancies, even though their grouped zero indicators are both the alternating word 1010…. |
 
+### ConstraintSynthesis
+
+[`NormalityChecker/ConstraintSynthesis.lean`](../NormalityChecker/ConstraintSynthesis.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ConstraintSynthesis.isStationary_iff_marginals`](../NormalityChecker/ConstraintSynthesis.lean#L148) | Flow-conservation stationarity is equivalent to the explicit digit-marginal equation `∑_a p(u a) = ∑_a p(a u)` for every length-`k` word `u`. |
+| [`ConstraintSynthesis.IsStationary.sum_potential_diff_eq_zero`](../NormalityChecker/ConstraintSynthesis.lean#L209) | Under any stationary distribution `p`, every coboundary `Φ(suffix w) - Φ(prefix w)` has zero expectation. |
+| [`ConstraintSynthesis.farkas_lower_bound`](../NormalityChecker/ConstraintSynthesis.lean#L229) | **LP Farkas Lower-Bound Soundness (real form):** if nonnegative multipliers `μ` and a potential `Φ` satisfy the pointwise dual inequality `c + ∑_i μ_i (g_i(w)… |
+| [`ConstraintSynthesis.farkas_infeasible`](../NormalityChecker/ConstraintSynthesis.lean#L276) | **LP Farkas Infeasibility Soundness (real form):** if nonnegative multipliers `μ` and a potential `Φ` satisfy `∑_i μ_i g_i(w) + (Φ(suffix w) - Φ(prefix w)) <… |
+| [`ConstraintSynthesis.farkas_lower_bound_rat`](../NormalityChecker/ConstraintSynthesis.lean#L323) [GF-76](results.md#gf-76) | **Exact Rational LP Farkas Lower-Bound Soundness:** a pointwise rational dual certificate `(c, μ, Φ)` checked over `ℚ` certifies the real lower bound `(c : ℝ)… |
+| [`ConstraintSynthesis.farkas_infeasible_rat`](../NormalityChecker/ConstraintSynthesis.lean#L343) [GF-76](results.md#gf-76) | **Exact Rational LP Farkas Infeasibility Soundness:** a pointwise strict rational certificate `(μ, Φ)` over `ℚ` rules out every real stationary distribution… |
+| [`ConstraintSynthesis.shift_succ_eq_fract_mul`](../NormalityChecker/ConstraintSynthesis.lean#L366) | One base-`b` shift step: `shift b x (n + 1) = Int.fract (b * shift b x n)`. |
+| [`ConstraintSynthesis.wordPrefix_wordAtFin`](../NormalityChecker/ConstraintSynthesis.lean#L382) | The prefix of `wordAt b (k + 1) x n` is `wordAt b k x n`. |
+| [`ConstraintSynthesis.wordSuffix_wordAtFin`](../NormalityChecker/ConstraintSynthesis.lean#L393) | The suffix of `wordAt b (k + 1) x n` is `wordAt b k x (n + 1)`. |
+| [`ConstraintSynthesis.sum_wordFreq_mul_eq_avg`](../NormalityChecker/ConstraintSynthesis.lean#L424) | Weighted sum of `wordFreq` equals the empirical average along `wordAtFin`. |
+| [`ConstraintSynthesis.orbit_telescoping_wordFreq_bound`](../NormalityChecker/ConstraintSynthesis.lean#L449) [GF-76](results.md#gf-76) | **Universal Finite-Prefix Orbit Telescoping Lemma:** any pointwise coboundary inequality `g w + (Φ(suffix w) - Φ(prefix w)) ≤ f w` on `Fin (b ^ (k+1))` with… |
+| [`ConstraintSynthesis.compact_finite_intersection_empty_iff`](../NormalityChecker/ConstraintSynthesis.lean#L482) [GF-76](results.md#gf-76) | **Theorem A1.2(1) (Compactness & Finite-Intersection Reduction):** for a compact model space `K` and any family `{C_i}` of closed constraint sets, the joint… |
+| [`ConstraintSynthesis.compact_common_model_of_finite_subfamilies`](../NormalityChecker/ConstraintSynthesis.lean#L498) | **Common-Model Compactness Principle (contrapositive of Theorem A1.2(1)):** if every finite subfamily of closed constraints admits a common model in the… |
+| [`ConstraintSynthesis.compact_badSet_exclusion_iff`](../NormalityChecker/ConstraintSynthesis.lean#L510) | **Closed Bad-Set Exclusion Principle (Theorem A1.2(1) with explicit bad set `B`):** a closed bad set `B` is disjoint from `K ∩ ⋂ i, C i` if and only if it is… |
+| [`ConstraintSynthesis.compact_quantitative_gap`](../NormalityChecker/ConstraintSynthesis.lean#L521) | **Theorem A1.2(2) (Quantitative Positive Gap Principle):** if `g : X → ℝ` is continuous and nonnegative on the compact space `K`, and its zero locus `B_g = {x… |
+| [`ConstraintSynthesis.isCompact_stationaryPolytope`](../NormalityChecker/ConstraintSynthesis.lean#L552) | The shift-consistent word polytope `𝒫_b(k + 1)` is compact in the product topology. |
+| [`ConstraintSynthesis.shift_sparseSquareSeries_bounds`](../NormalityChecker/ConstraintSynthesis.lean#L652) | Exact tail formula for `shift 2 sparseSquareSeries n`: for every `n`, `shift 2 y n` equals the strictly positive tail `T_n ∈ (0, 2/3]`, bounded by `(4/3) *… |
+| [`ConstraintSynthesis.shift_neg_sparseSquareSeries`](../NormalityChecker/ConstraintSynthesis.lean#L738) | For `-sparseSquareSeries`, every binary shift equals `1 - shift 2 sparseSquareSeries n`. |
+| [`ConstraintSynthesis.sparseSquareSeries_tail_tendsto_zero`](../NormalityChecker/ConstraintSynthesis.lean#L746) | For any threshold `M`, the frequency of shifts `n < N` where `shift 2 sparseSquareSeries n ≥ (1 / 2) ^ M` tends to `0` as `N → ∞`. |
+| [`ConstraintSynthesis.asymptoticDiscrepancy_eq_one_of_sparseSquare`](../NormalityChecker/ConstraintSynthesis.lean#L836) | Any sequence whose shift lies in `[0, 1/2^M)` with frequency tending to `1` (or in `(1 - 1/2^M, 1)` with frequency tending to `1`) has `asymptoticDiscrepancy… |
+| [`ConstraintSynthesis.naf_digitOne_pointwise`](../NormalityChecker/ConstraintSynthesis.lean#L882) | Pointwise 16-case certificate for Theorem A5.3 (verified directly by `decide`): `2·1_{1111}(w) - 2·1_{w₀=1}(w) + 3·1_{[3/16,13/16)}(w) - (Φ(suffix w) -… |
+| [`ConstraintSynthesis.nafPotential_bounds`](../NormalityChecker/ConstraintSynthesis.lean#L891) | Exact potential bounds `-4 ≤ nafPotential u ≤ 0` for all `u : Fin 8`. |
+| [`ConstraintSynthesis.stationary_naf_digitOne_bound`](../NormalityChecker/ConstraintSynthesis.lean#L897) | **Theorem A5.3 (stationary `WordDist 2 4` form via Farkas dual soundness):** for every stationary length-4 binary distribution `p`, if `p([3/16, 13/16)) ≤ 2ρ`… |
+| [`ConstraintSynthesis.wordFreq_1111_ge_of_naf_and_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L953) [GF-77](results.md#gf-77) | **Theorem A5.3 (exact finite-sample real-orbit inequality):** for every `x : ℝ` and every `N > 0`, `f_1(N; x) - (3/2) · F_N([3/16, 13/16); x) - 2 / N ≤… |
+| [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L1053) [GF-77](results.md#gf-77) | **Theorem A5.3 (asymptotic form):** if `limsup F_N([3/16, 13/16); x) ≤ 2ρ` and `liminf f_1(N; x) ≥ α`, then `liminf f_{1111}(N; x) ≥ α - 3ρ`. |
+| [`ConstraintSynthesis.liminf_wordFreq_1111_ge_of_nafDensityLE`](../NormalityChecker/ConstraintSynthesis.lean#L1079) [GF-93](results.md#gf-93) | **Theorem A5.3 (`NafDensityLE` bridge):** any real number `x` with prefix NAF density `NafDensityLE x ρ` and `liminf f_1(N; x) ≥ α` obeys `liminf f_{1111}(N;… |
+| [`ConstraintSynthesis.erdosBorweinPlus_64_wordFreq_1111_ge_of_digitOne`](../NormalityChecker/ConstraintSynthesis.lean#L1100) | **Concrete application to `E_+(64)` (`erdosBorweinPlusPow 6`):** combining `GF-44`'s kernel-verified NAF density bound for `E_+(64)` with `liminf f_1 ≥ 1/2`… |
+| [`ConstraintSynthesis.a53_countermodel_naf_only_dist`](../NormalityChecker/ConstraintSynthesis.lean#L1115) | Countermodel (a) in `WordDist 2 4`: `δ_{0000}` is stationary, satisfies `p([3/16, 13/16)) = 0 ≤ 2ρ` for every `ρ ≥ 0`, yet `p(1111) = 0`. |
+| [`ConstraintSynthesis.a53_countermodel_digitOne_only_dist`](../NormalityChecker/ConstraintSynthesis.lean#L1149) | Countermodel (b) in `WordDist 2 4`: the uniform cycle `{0111, 1110, 1101, 1011}` is stationary, satisfies `p(1***) = 3/4 ≥ α` for every `α ≤ 3/4`, yet… |
+| [`ConstraintSynthesis.a53_countermodel_naf_only_real`](../NormalityChecker/ConstraintSynthesis.lean#L1179) | Real-orbit countermodel (a) for Theorem A5.3: `x = 0` obeys `NafDensityLE 0 ρ` (for every `ρ ≥ 0`) and `limsup F_N([3/16, 13/16); 0) = 0 ≤ 2ρ`, yet `liminf… |
+| [`ConstraintSynthesis.a53_countermodel_digitOne_only_real`](../NormalityChecker/ConstraintSynthesis.lean#L1237) | Real-orbit countermodel (b) for Theorem A5.3: `x = 7 / 15 = (0111)^∞` obeys `liminf f_1(N; 7/15) = 3/4 ≥ α` for every `α ≤ 3/4`, yet `f_{1111}(N; 7/15) = 0`… |
+| [`ConstraintSynthesis.a51_level3_pointwise`](../NormalityChecker/ConstraintSynthesis.lean#L1337) | Pointwise 8-case Farkas certificate for Theorem A5.1 at `L = 3` (verified by `decide`): `τ(w) + (θ(suffix w) - θ(prefix w)) ≥ 1 - 1_{000}(w) - 1_{w₀=1}(w)`. |
+| [`ConstraintSynthesis.stationary_a51_level3_bound`](../NormalityChecker/ConstraintSynthesis.lean#L1346) | **Theorem A5.1 (`L = 3` stationary `WordDist 2 3` form via Farkas dual soundness):** if `p(1**) ≤ α` and `p(000) ≤ 1 - β`, then `τ(p) ≥ β - α`. |
+| [`ConstraintSynthesis.transitionFrequency_ge_of_digit_and_zeroRun`](../NormalityChecker/ConstraintSynthesis.lean#L1494) | **Theorem A5.1 (exact finite-sample inequality for every `L ≥ 2` and `N > 0`):** `(2 / (L - 1)) * (1 - f_{0^L}(N; x) - f_1(N; x)) - (L - 1) / N ≤ τ_N(x; 2)`. |
+| [`ConstraintSynthesis.transitionDensity_ge_of_digit_and_zeroRun`](../NormalityChecker/ConstraintSynthesis.lean#L1630) | **Theorem A5.1 (asymptotic transition-density lower bound):** if `limsup f_1(N; x) ≤ α` and `limsup f_{0^L}(N; x) ≤ 1 - β` (`L ≥ 2`), then `liminf τ_N(x; 2) ≥… |
+| [`ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_digit_and_zeroRun`](../NormalityChecker/ConstraintSynthesis.lean#L1667) [GF-77](results.md#gf-77) | **Theorem A5.1 (strict discrepancy bound `D⁺(x; 2) < 1`):** under `limsup f_1 ≤ α`, `limsup f_{0^L} ≤ 1 - β` (`L ≥ 2`, `α < β`), we obtain `D⁺(x; 2) ≤… |
+| [`ConstraintSynthesis.a51_countermodel_digitOne_only`](../NormalityChecker/ConstraintSynthesis.lean#L1686) | Countermodel (a) for Theorem A5.1: `sparseSquareSeries` obeys `limsup f_1 = 0 ≤ α` (for every `α ≥ 0`), yet `transitionDensity = 0` and `asymptoticDiscrepancy… |
+| [`ConstraintSynthesis.a51_countermodel_zeroRun_only`](../NormalityChecker/ConstraintSynthesis.lean#L1720) | Countermodel (b) for Theorem A5.1: `-sparseSquareSeries` obeys `limsup f_{0^L} = 0 ≤ 1 - β` (for every `L ≥ 1` and `β ≤ 1`), yet `transitionDensity = 0` and… |
+| [`ConstraintSynthesis.carry3_lt_three`](../NormalityChecker/ConstraintSynthesis.lean#L1766) |  |
+| [`ConstraintSynthesis.three_mul_shift_eq_carry3_add`](../NormalityChecker/ConstraintSynthesis.lean#L1774) | Exact fractional-part coupling: `3 * shift 2 y n = carry3 y n + shift 2 x n` whenever `3 * y - x = m` (`m : ℤ`). |
+| [`ConstraintSynthesis.carry3_transducer_step`](../NormalityChecker/ConstraintSynthesis.lean#L1792) | **Theorem A4.1 (exact 3-state carry transducer law on real orbits):** whenever `3 * y - x = m` (`m : ℤ`), every step obeys `2 * c_n + d_x(n) = 3 * d_y(n) +… |
+| [`ConstraintSynthesis.g23_step_eq`](../NormalityChecker/ConstraintSynthesis.lean#L1814) | Every `G_{2,3}` edge satisfies `2 * c + d_x = 3 * d_y + c'`. |
+| [`ConstraintSynthesis.g23_complement_automorphism`](../NormalityChecker/ConstraintSynthesis.lean#L1820) | Exact complement automorphism of `G_{2,3}`: `(c, d_x, d_y, c') ↦ (2 - c, 1 - d_x, 1 - d_y, 2 - c')`. |
+| [`ConstraintSynthesis.g23_word_001_or_110_forces_x_transition`](../NormalityChecker/ConstraintSynthesis.lean#L1829) | **Finite 24-path verification of Theorem A4.2(2) on `G_{2,3}`:** across ALL 3 carry states and ALL 8 length-3 `x`-bit words, whenever the emitted 3-bit… |
+| [`ConstraintSynthesis.shift_three_mul_transition_of_001_or_110`](../NormalityChecker/ConstraintSynthesis.lean#L1842) | **Pointwise real-orbit transition lift (Theorem A4.2(2)):** whenever `3 * y - x = m` (`m : ℤ`), every occurrence of `001` (`wordAt = 1`) or `110` (`wordAt =… |
+| [`ConstraintSynthesis.a52_telescoping_pointwise`](../NormalityChecker/ConstraintSynthesis.lean#L1869) | Exact 8-case coboundary identity on `Fin 8` (verified by `decide`): `(1_{011} + 1_{100}) - (Φ(suffix w) - Φ(prefix w)) = 1_{001} + 1_{110}`. |
+| [`ConstraintSynthesis.transitionFrequency_coupled_three_ge`](../NormalityChecker/ConstraintSynthesis.lean#L1879) | **Theorem A5.2 (exact finite-sample coupled transition inequality):** for any `x, y : ℝ` with `3 * y - x = m` (`m : ℤ`) and any `N > 0`, `τ_N(y; 2) -… |
+| [`ConstraintSynthesis.transitionDensity_coupled_three_ge`](../NormalityChecker/ConstraintSynthesis.lean#L1956) | **Theorem A5.2 (asymptotic transition-density lift):** if `3 * y - x = m`, `τ₀ ≤ transitionDensity y`, and `limsup (f_{010}(N; y) + f_{101}(N; y)) ≤ γ`, then… |
+| [`ConstraintSynthesis.asymptoticDiscrepancy_lt_one_of_coupled_three`](../NormalityChecker/ConstraintSynthesis.lean#L1986) [GF-77](results.md#gf-77) | **Theorem A5.2 (strict discrepancy bound `D⁺(x; 2) < 1`):** whenever `3 * y ≡ x (mod 1)`, `τ(y) ≥ τ₀`, and `f_{010}(y) + f_{101}(y) ≤ γ < τ₀`, we obtain… |
+| [`ConstraintSynthesis.a52_countermodel_y_trans_only`](../NormalityChecker/ConstraintSynthesis.lean#L2038) | Countermodel (a) for Theorem A5.2 (`GF-73` 3-torsion trap): `y = 1/3, x = 0` obeys `3 * y - x = 1 ∈ ℤ` and `transitionDensity y = 1 ≥ τ₀` (for every `τ₀ ≤… |
+| [`ConstraintSynthesis.a52_countermodel_torsion_only`](../NormalityChecker/ConstraintSynthesis.lean#L2066) | Countermodel (b) for Theorem A5.2: `y = 0, x = 0` obeys `3 * y - x = 0 ∈ ℤ` and `limsup (f_{010}(y) + f_{101}(y)) = 0 ≤ γ` (for every `γ ≥ 0`), yet… |
+| [`ConstraintSynthesis.a52_sharp_witness_one_fifth`](../NormalityChecker/ConstraintSynthesis.lean#L2115) [GF-77](results.md#gf-77) | **Sharpness witness for Theorem A5.2:** `y = 1/5 = (0011)^∞`, `x = 3/5 = (1001)^∞` satisfy `3 * y - x = 0`, `f_{010}(y) = f_{101}(y) = 0`, and `τ(y) = τ(x) =… |
+| [`ConstraintSynthesis.floor_half_ge_posPart_sub_one_div_two`](../NormalityChecker/ConstraintSynthesis.lean#L2303) | Pure combinatorial arrival-multiplicity lemma: `⌊r / 2⌋ ≥ (r - 1)₊ / 2` for every `r : ℕ`. |
+| [`ConstraintSynthesis.sum_sq_le_pos_card_mul_sum_sq`](../NormalityChecker/ConstraintSynthesis.lean#L2319) | Finite Cauchy–Schwarz second-moment inequality: for any nonnegative `Y` on a finite set `s`, `(∑_{a ∈ s} Y a)^2 ≤ #{a ∈ s : Y a > 0} · ∑_{a ∈ s} (Y a)^2`. |
+| [`ConstraintSynthesis.second_moment_pos_prob_ge`](../NormalityChecker/ConstraintSynthesis.lean#L2346) | **Paley–Zygmund / Cauchy–Schwarz Second-Moment Lower Bound:** `Pr_s(Y > 0) ≥ (E_s[Y])^2 / E_s[Y^2]` for every nonnegative `Y` on a nonempty finite set `s`. |
+| [`ConstraintSynthesis.omegaDistinct_le_self`](../NormalityChecker/ConstraintSynthesis.lean#L2364) | Every natural number `n` satisfies `ω(n) ≤ n`. |
+| [`ConstraintSynthesis.eStarFour_digitFreq_frequently_le`](../NormalityChecker/ConstraintSynthesis.lean#L2572) [GF-79](results.md#gf-79) | **Priority #6 Quantitative Deficit Theorem for `E*(4)`:** from `PubC Ctri`, `AveragedCollision cStar` (`cStar > 0`), `PrefixIdentity K`, and `ExcessToCarry… |
+| [`ConstraintSynthesis.eStarFour_not_simplyNormal_of_averagedCollision`](../NormalityChecker/ConstraintSynthesis.lean#L2814) [GF-79](results.md#gf-79) | **Priority #6 Headline Theorem (`audit-e-star-4.md` Track D Target):** combining `PubC`, the isolated external hypothesis `AveragedCollision cStar` (`cStar >… |
+| [`ConstraintSynthesis.distAdv_le_tvDist`](../NormalityChecker/ConstraintSynthesis.lean#L2903) | **Universal TV upper bound on any Boolean distinguisher:** `Adv_A(G) ≤ TV(G(U_n), U_ℓ)`. |
+| [`ConstraintSynthesis.wordBias_gives_distAdv`](../NormalityChecker/ConstraintSynthesis.lean#L2938) [GF-83](results.md#gf-83) | **Fixed-word bias yields a direct distinguisher with identical advantage.** |
+| [`ConstraintSynthesis.unifProb_parityBit_eq_half`](../NormalityChecker/ConstraintSynthesis.lean#L3035) | **Exact uniform parity balance:** for every nonzero Walsh mask `α`, `Pr_{U_ℓ}[⟨α, Y⟩ = 1] = 1/2`. |
+| [`ConstraintSynthesis.walshBias_gives_distAdv`](../NormalityChecker/ConstraintSynthesis.lean#L3089) [GF-83](results.md#gf-83) | **Exact Walsh–Fourier parity distinguisher identity (`Theorem 1(2)`):** for every nonzero mask `α`, `Adv_{parity_α}(G) = \|walshCoeff G α\| / 2`. |
+| [`ConstraintSynthesis.collisionProb_eq_walsh_sum`](../NormalityChecker/ConstraintSynthesis.lean#L3221) [GF-83](results.md#gf-83) | **Walsh–Plancherel Collision-Probability Identity (`Theorem 3`):** `Coll(h) = 2^{-m} · ∑_α (walshCoeff h α)^2`. |
+| [`ConstraintSynthesis.collisionProb_eq_inv_card_add_nonzero_walsh`](../NormalityChecker/ConstraintSynthesis.lean#L3263) | **Walsh–Plancherel Collision-Bias Decomposition:** `Coll(h) = 2^{-m} + 2^{-m} · ∑_{α ≠ 0} (walshCoeff h α)^2`. |
+| [`ConstraintSynthesis.collisionProb_ge_inv_card`](../NormalityChecker/ConstraintSynthesis.lean#L3274) | **Uniform Collision Floor:** `2^{-m} ≤ Coll(h)` for every finite compression map `h`. |
+
+### ConvergenceDynamics
+
+[`NormalityChecker/ConvergenceDynamics.lean`](../NormalityChecker/ConvergenceDynamics.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ConvergenceDynamics.temporal_spatial`](../NormalityChecker/ConvergenceDynamics.lean#L28) |  |
+| [`ConvergenceDynamics.temporal_nonneg`](../NormalityChecker/ConvergenceDynamics.lean#L33) |  |
+| [`ConvergenceDynamics.wordAt_eq_prefix_sub`](../NormalityChecker/ConvergenceDynamics.lean#L39) | A word from the repository's intrinsic orbit, including terminating expansions at cylinder boundaries. |
+| [`ConvergenceDynamics.spatial_eq_digit`](../NormalityChecker/ConvergenceDynamics.lean#L55) |  |
+| [`ConvergenceDynamics.prefix_gap_eq_ceil`](../NormalityChecker/ConvergenceDynamics.lean#L62) | With no sign or precision assumption, the correction is a signed ceiling. |
+| [`ConvergenceDynamics.signed_prefix_bounds`](../NormalityChecker/ConvergenceDynamics.lean#L73) | A two-sided error of at most one scaled unit allows states `-1, 0, 1`. |
+| [`ConvergenceDynamics.innovation_ratCast`](../NormalityChecker/ConvergenceDynamics.lean#L97) |  |
+| [`ConvergenceDynamics.digit_eq_innovation`](../NormalityChecker/ConvergenceDynamics.lean#L105) |  |
+| [`ConvergenceDynamics.prefix_gap_eq_indicator`](../NormalityChecker/ConvergenceDynamics.lean#L113) | Exact formula at a single scale. |
+| [`ConvergenceDynamics.disagreement_eq_indicator`](../NormalityChecker/ConvergenceDynamics.lean#L133) [GF-84](results.md#gf-84) | Ordered frontiers disagree exactly on the half-open error band, including its lower end. |
+| [`ConvergenceDynamics.temporal_eq_indicator`](../NormalityChecker/ConvergenceDynamics.lean#L146) |  |
+| [`ConvergenceDynamics.shift_mem_of_disagreement`](../NormalityChecker/ConvergenceDynamics.lean#L155) | Enclosures for the errors turn an observable disagreement into orbit membership. |
+| [`ConvergenceDynamics.prefix_gauge`](../NormalityChecker/ConvergenceDynamics.lean#L165) |  |
+| [`ConvergenceDynamics.innovation_gauge`](../NormalityChecker/ConvergenceDynamics.lean#L170) |  |
+| [`ConvergenceDynamics.exists_calibrated_subsequence`](../NormalityChecker/ConvergenceDynamics.lean#L184) | Every increasing sequence converging to a real limit admits a calibrated subsequence. |
+| [`ConvergenceDynamics.Calibrated.correction_eq`](../NormalityChecker/ConvergenceDynamics.lean#L208) |  |
+| [`ConvergenceDynamics.Calibrated.correction_cases`](../NormalityChecker/ConvergenceDynamics.lean#L213) |  |
+| [`ConvergenceDynamics.Calibrated.digit_zero_of_correction`](../NormalityChecker/ConvergenceDynamics.lean#L218) |  |
+| [`ConvergenceDynamics.Calibrated.innovation_nonneg`](../NormalityChecker/ConvergenceDynamics.lean#L229) |  |
+| [`ConvergenceDynamics.Calibrated.innovation_le_base`](../NormalityChecker/ConvergenceDynamics.lean#L238) |  |
+| [`ConvergenceDynamics.Calibrated.backward_step`](../NormalityChecker/ConvergenceDynamics.lean#L253) |  |
+| [`ConvergenceDynamics.Calibrated.high_anchor`](../NormalityChecker/ConvergenceDynamics.lean#L265) |  |
+| [`ConvergenceDynamics.Calibrated.low_anchor`](../NormalityChecker/ConvergenceDynamics.lean#L274) |  |
+| [`ConvergenceDynamics.Calibrated.neutral`](../NormalityChecker/ConvergenceDynamics.lean#L277) |  |
+| [`ConvergenceDynamics.Calibrated.readState_correct`](../NormalityChecker/ConvergenceDynamics.lean#L286) |  |
+| [`ConvergenceDynamics.readState_neutral_run`](../NormalityChecker/ConvergenceDynamics.lean#L294) |  |
+| [`ConvergenceDynamics.innovation_block`](../NormalityChecker/ConvergenceDynamics.lean#L311) |  |
+| [`ConvergenceDynamics.Calibrated.anchored_word`](../NormalityChecker/ConvergenceDynamics.lean#L327) [GF-84](results.md#gf-84) | A nonneutral symbol after a word fixes the terminal state for a finite backward read. |
+| [`ConvergenceDynamics.Calibrated.word_of_forces`](../NormalityChecker/ConvergenceDynamics.lean#L409) | A finite universal certificate implies a genuine occurrence starting at shift `n`. |
+| [`ConvergenceDynamics.Calibrated.allows_word`](../NormalityChecker/ConvergenceDynamics.lean#L415) |  |
+| [`ConvergenceDynamics.eventCount_mono`](../NormalityChecker/ConvergenceDynamics.lean#L431) |  |
+| [`ConvergenceDynamics.eventFreq_mono`](../NormalityChecker/ConvergenceDynamics.lean#L436) |  |
+| [`ConvergenceDynamics.eventFreq_bounds`](../NormalityChecker/ConvergenceDynamics.lean#L440) |  |
+| [`ConvergenceDynamics.Calibrated.count_sandwich`](../NormalityChecker/ConvergenceDynamics.lean#L455) [GF-84](results.md#gf-84) |  |
+| [`ConvergenceDynamics.Calibrated.freq_sandwich`](../NormalityChecker/ConvergenceDynamics.lean#L463) |  |
+| [`ConvergenceDynamics.Calibrated.frequently_word`](../NormalityChecker/ConvergenceDynamics.lean#L471) |  |
+| [`ConvergenceDynamics.Calibrated.liminf_wordFreq_of_pattern`](../NormalityChecker/ConvergenceDynamics.lean#L476) | The arithmetic hypothesis can count any one specified innovation pattern. |
+| [`ConvergenceDynamics.binary_one_two_forces_zero_zero`](../NormalityChecker/ConvergenceDynamics.lean#L489) | In binary, the innovation pair `1,2` forces the ordinary word `00`, including the output of the high anchor itself. |
+| [`ConvergenceDynamics.liminf_zero_zero_of_one_two`](../NormalityChecker/ConvergenceDynamics.lean#L491) |  |
+| [`ConvergenceDynamics.Calibrated.wordFreq_tendsto`](../NormalityChecker/ConvergenceDynamics.lean#L502) |  |
+| [`ConvergenceDynamics.Calibrated.normalIn_of_windowLaw`](../NormalityChecker/ConvergenceDynamics.lean#L512) [GF-84](results.md#gf-84) |  |
+| [`ConvergenceDynamics.disagreement_freq_le`](../NormalityChecker/ConvergenceDynamics.lean#L523) | Counting cross-frontier disagreements bounds the frequency of visits to an enclosing interval for the error band. |
+| [`ConvergenceDynamics.Calibrated.gf76_window_bound`](../NormalityChecker/ConvergenceDynamics.lean#L538) | A GF-76 potential on output words can use finite innovation windows for its input statistics. |
+| [`ConvergenceDynamics.Calibrated.edge_dual`](../NormalityChecker/ConvergenceDynamics.lean#L564) [GF-84](results.md#gf-84) | Rational dual certificate on the decoder's own edges. |
+| [`ConvergenceDynamics.nonneutral_interior`](../NormalityChecker/ConvergenceDynamics.lean#L584) | This binary lemma only needs both scaled errors in `[η,1-η]`. |
+| [`ConvergenceDynamics.discrepancy_of_separated_marks`](../NormalityChecker/ConvergenceDynamics.lean#L645) | A finite discrepancy bound for marked starts whose binary shifts stay in a central interval after index `K`. |
+| [`ConvergenceDynamics.discrepancy_of_nonneutral`](../NormalityChecker/ConvergenceDynamics.lean#L740) [GF-84](results.md#gf-84) | The calibrated discrepancy gap is at least the smaller of the separation margin and the full nonneutral density. |
+
+### ConvergenceRuns
+
+[`NormalityChecker/ConvergenceRuns.lean`](../NormalityChecker/ConvergenceRuns.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ConvergenceRuns.innovation_from_phase`](../NormalityChecker/ConvergenceRuns.lean#L21) | A full prefix and its fractional part give the same innovation after subtracting the scaled errors at successive shifts. |
+| [`ConvergenceRuns.low_iff_phase_band`](../NormalityChecker/ConvergenceRuns.lean#L34) [GF-85](results.md#gf-85) | Exact half-open band for the rationally observable symbol zero. |
+| [`ConvergenceRuns.high_iff_phase_band`](../NormalityChecker/ConvergenceRuns.lean#L58) [GF-85](results.md#gf-85) | The opposite anchor occurs exactly between the half next residual and the current residual. |
+| [`ConvergenceRuns.edge_of_residuals`](../NormalityChecker/ConvergenceRuns.lean#L103) | Every real prefix and its two half-place residuals give an admissible edge as soon as the approximants are monotone (`s ≤ 2*r`). |
+| [`ConvergenceRuns.low_indicator`](../NormalityChecker/ConvergenceRuns.lean#L133) | Indicator identity, including the endpoint correction. |
+| [`ConvergenceRuns.transition_le_low_add_potential`](../NormalityChecker/ConvergenceRuns.lean#L140) | A pointwise integer dual certificate for the transition count. |
+| [`ConvergenceRuns.low_count_identity`](../NormalityChecker/ConvergenceRuns.lean#L150) [GF-85](results.md#gf-85) | The number of low innovations equals the number of zero digits, less adjacent double carries, up to the change in endpoint state. |
+| [`ConvergenceRuns.transition_count_le_low_count`](../NormalityChecker/ConvergenceRuns.lean#L164) | An endpoint-sensitive count for N consecutive pairs of digits. |
+| [`ConvergenceRuns.transition_count_le_twice_low_add_two`](../NormalityChecker/ConvergenceRuns.lean#L177) [GF-85](results.md#gf-85) | The additive constant two allows a window to cut a carry run at either end. |
+| [`ConvergenceRuns.edge_of_calibrated`](../NormalityChecker/ConvergenceRuns.lean#L190) | The abstract edge test holds on the actual digit stream of every monotone half-place frontier, including terminating expansions. |
+| [`ConvergenceRuns.binary_transition_count_from_frontier`](../NormalityChecker/ConvergenceRuns.lean#L202) [GF-85](results.md#gf-85) |  |
+
+### CoupledInnovationCertificate
+
+[`NormalityChecker/CoupledInnovationCertificate.lean`](../NormalityChecker/CoupledInnovationCertificate.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CoupledInnovationCertificate.pointwise_duals`](../NormalityChecker/CoupledInnovationCertificate.lean#L70) [GF-87](results.md#gf-87) | Both word certificates and the companion digit certificates at a single start. |
+| [`CoupledInnovationCertificate.endpoint_count_bounds`](../NormalityChecker/CoupledInnovationCertificate.lean#L97) [GF-87](results.md#gf-87) | Telescoping the two dual potentials gives exact endpoint corrections for both output counts. |
+| [`CoupledInnovationCertificate.count_bounds`](../NormalityChecker/CoupledInnovationCertificate.lean#L124) | Uniform losses of one at the lower endpoint and three at the upper endpoint. |
+| [`CoupledInnovationCertificate.tendsto_word100_and_one`](../NormalityChecker/CoupledInnovationCertificate.lean#L169) | The two one-sided raw frequency hypotheses suffice even if neither input frequency is assumed to converge. |
+| [`CoupledInnovationCertificate.binaryDigit_eq_floor_difference`](../NormalityChecker/CoupledInnovationCertificate.lean#L200) | The digit read by `wordAt` is the difference of successive scaled real prefixes. |
+| [`CoupledInnovationCertificate.mean_word100_eq_wordFreq`](../NormalityChecker/CoupledInnovationCertificate.lean#L231) | Equality of the empirical counts at every prefix length, including zero. |
+| [`CoupledInnovationCertificate.mean_one_eq_digitFreq`](../NormalityChecker/CoupledInnovationCertificate.lean#L237) | The empirical one-digit frequency in the same convention. |
+| [`CoupledInnovationCertificate.binary_frequencies_of_coupled_innovations`](../NormalityChecker/CoupledInnovationCertificate.lean#L243) | The coupled frequency theorem for the binary expansion of a real number. |
+| [`CoupledInnovationCertificate.frequencies_of_calibrated_frontiers`](../NormalityChecker/CoupledInnovationCertificate.lean#L264) [GF-87](results.md#gf-87) | For calibrated frontiers of the same real number, admissibility follows from the analytic bounds. |
+
+### GuardedTranslations
+
+[`NormalityChecker/GuardedTranslations.lean`](../NormalityChecker/GuardedTranslations.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`GuardedTranslations.adjustment_eq_floor`](../NormalityChecker/GuardedTranslations.lean#L21) |  |
+| [`GuardedTranslations.add_states`](../NormalityChecker/GuardedTranslations.lean#L34) |  |
+| [`GuardedTranslations.sub_states`](../NormalityChecker/GuardedTranslations.lean#L48) |  |
+| [`GuardedTranslations.word_translate`](../NormalityChecker/GuardedTranslations.lean#L65) [GF-103](results.md#gf-103) | The only hidden information in addition of two digit blocks is their two endpoint carries, of which the left one vanishes modulo the word modulus. |
+| [`GuardedTranslations.word_append`](../NormalityChecker/GuardedTranslations.lean#L72) |  |
+| [`GuardedTranslations.add_word_of_guard`](../NormalityChecker/GuardedTranslations.lean#L93) | A zero perturbation word and a source guard other than the all-maximal word certify that addition preserves this occurrence. |
+| [`GuardedTranslations.sub_word_of_guard`](../NormalityChecker/GuardedTranslations.lean#L111) | For subtraction the guard is any word other than the all-zero word. |
+| [`GuardedTranslations.add_guarded_word_count`](../NormalityChecker/GuardedTranslations.lean#L160) [GF-103](results.md#gf-103) | All counts use the same N starts, reading q+r digits at each. |
+| [`GuardedTranslations.sub_guarded_word_count`](../NormalityChecker/GuardedTranslations.lean#L168) [GF-103](results.md#gf-103) |  |
+
+### InnovationInformation
+
+[`NormalityChecker/InnovationInformation.lean`](../NormalityChecker/InnovationInformation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`InnovationInformation.correction_eq_signedCarry`](../NormalityChecker/InnovationInformation.lean#L36) |  |
+| [`InnovationInformation.innovation_residue`](../NormalityChecker/InnovationInformation.lean#L58) [GF-95](results.md#gf-95) | Residue in the canonical radix alphabet, with no sign, monotonicity or size hypothesis. |
+| [`InnovationInformation.observe_shift`](../NormalityChecker/InnovationInformation.lean#L75) |  |
+| [`InnovationInformation.terminalFiber_bijective`](../NormalityChecker/InnovationInformation.lean#L159) [GF-95](results.md#gf-95) | Each prescribed residue word has exactly one inverse branch at *every* terminal phase. |
+| [`InnovationInformation.observedWord_shift`](../NormalityChecker/InnovationInformation.lean#L182) | On an arithmetic window the deterministic observation recovers the actual residues when supplied with the signed residuals of that window. |
+| [`InnovationInformation.cylinder_volume`](../NormalityChecker/InnovationInformation.lean#L266) [GF-95](results.md#gf-95) | Under Lebesgue measure every residue word has mass exactly the terminal-set mass divided by the number of radix words. |
+| [`InnovationInformation.cylinder_volume_unit`](../NormalityChecker/InnovationInformation.lean#L281) |  |
+| [`InnovationInformation.collisions_eq_pairs`](../NormalityChecker/InnovationInformation.lean#L295) |  |
+| [`InnovationInformation.collisions_le_mul`](../NormalityChecker/InnovationInformation.lean#L313) | If the true word at each good start allows at most `K` residue words, its good-start collision count costs at most a factor `K` relative to the residue… |
+| [`InnovationInformation.collisions_exception_bound`](../NormalityChecker/InnovationInformation.lean#L344) | Each ordered pair touching a discarded start can contribute at most one collision. |
+| [`InnovationInformation.binary_collisions_walsh`](../NormalityChecker/InnovationInformation.lean#L377) | GF-83 computes the exact collision count of actual arithmetic innovation windows. |
+| [`InnovationInformation.neg_log_collision_le_shannon`](../NormalityChecker/InnovationInformation.lean#L391) | Shannon entropy dominates collision entropy for every finite probability vector. |
+| [`InnovationInformation.shannon_transfer`](../NormalityChecker/InnovationInformation.lean#L505) [GF-95](results.md#gf-95) | Finite Shannon transfer in nats. |
+| [`InnovationInformation.correctionMask_card_le`](../NormalityChecker/InnovationInformation.lean#L585) [GF-95](results.md#gf-95) | Across any finite sample realizing a single true word and a single signed residual vector, there are at most `L+1` distinct masks, including equality at a… |
+| [`InnovationInformation.observedWord_card_le`](../NormalityChecker/InnovationInformation.lean#L607) | The same `L+1` bound holds for distinct residue words on a fixed true word. |
+| [`InnovationInformation.observedWord_card_le_profiles`](../NormalityChecker/InnovationInformation.lean#L626) | If a fixed true word occurs with several residual vectors, count each distinct vector only once. |
+| [`InnovationInformation.arithmetic_window_collisions`](../NormalityChecker/InnovationInformation.lean#L659) [GF-95](results.md#gf-95) | Consequence for actual arithmetic windows: multiply the residue collision count by at most `(L+1) M` when there are at most `M` different right-end residual… |
+| [`InnovationInformation.weighted_sum_le_collision_sqrt`](../NormalityChecker/InnovationInformation.lean#L695) | Cauchy–Schwarz bounds every weighted observation by its collision count and the unweighted sum of squared costs across the output alphabet. |
+| [`InnovationInformation.gf76_collision_certificate`](../NormalityChecker/InnovationInformation.lean#L708) [GF-96](results.md#gf-96) | GF-76 dual certificate with an aggregate residue penalty. |
+| [`InnovationInformation.pooledLaw_probability`](../NormalityChecker/InnovationInformation.lean#L745) |  |
+| [`InnovationInformation.shannon_le_pooled`](../NormalityChecker/InnovationInformation.lean#L758) | Entropy of an arbitrary law on `m` consecutive blocks is at most `m` times the entropy of the pooled short-block law. |
+| [`InnovationInformation.event_bias_sq_le_entropy_deficit`](../NormalityChecker/InnovationInformation.lean#L840) | Pinsker's constant in nats: every nontrivial event in a finite alphabet differs from its uniform probability by at most the square root of half the entropy… |
+| [`InnovationInformation.pooled_event_collision_transfer`](../NormalityChecker/InnovationInformation.lean#L887) [GF-95](results.md#gf-95) | Finite collision-to-short-word transfer. |
+| [`InnovationInformation.pooled_empirical_endpoint`](../NormalityChecker/InnovationInformation.lean#L966) [GF-95](results.md#gf-95) | A pooled event on adjacent `q`-spaced blocks versus the ordinary empirical event at the first `N` starts. |
+| [`InnovationInformation.binary_collisions_walsh_all_N`](../NormalityChecker/InnovationInformation.lean#L1039) [GF-96](results.md#gf-96) | Unnormalized Walsh–Plancherel identity for signed binary innovations, at every sample size. |
+| [`InnovationInformation.empirical_collision`](../NormalityChecker/InnovationInformation.lean#L1062) |  |
+| [`InnovationInformation.empirical_pooled_collision_bound`](../NormalityChecker/InnovationInformation.lean#L1072) [GF-96](results.md#gf-96) | A count-only finite certificate for short-block bias. |
+| [`InnovationInformation.shannon_two_word_split`](../NormalityChecker/InnovationInformation.lean#L1111) [GF-110](results.md#gf-110) | Splitting a mass into two words changes the Shannon sum by at most that mass times `log 2`. |
+| [`InnovationInformation.collision_two_word_redistribution`](../NormalityChecker/InnovationInformation.lean#L1125) [GF-110](results.md#gf-110) | Two different splittings of the same mass have collision contributions within a factor two in both directions. |
+| [`InnovationInformation.stationary_binary_pair_collision_small`](../NormalityChecker/InnovationInformation.lean#L1135) [GF-112](results.md#gf-112) | The sharper low-marginal collision bound for a stationary two-letter law. |
+| [`InnovationInformation.stationary_binary_pair_collision_central`](../NormalityChecker/InnovationInformation.lean#L1141) [GF-112](results.md#gf-112) | The quadratic collision bound for the central range of marginals. |
+| [`InnovationInformation.collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147) [GF-112](results.md#gf-112) | Symmetrizing the two off-diagonal masses only decreases collision energy. |
+| [`InnovationInformation.collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153) [GF-122](results.md#gf-122) | Adding an exceptional nonnegative subdistribution costs at most its mass in the square root of collision probability. |
+
 ### ShellHistories
 
 [`NormalityChecker/ShellHistories.lean`](../NormalityChecker/ShellHistories.lean)
@@ -2302,6 +3404,26 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`normal_of_approximate_arithmetic_certificate`](../NormalityChecker/ArithmeticCertificate.lean#L62) [AC-01](results.md#ac-01) | A good block can use any smooth rational orbit whose mean phase distance is small. |
 | [`normal_of_arithmetic_certificate`](../NormalityChecker/ArithmeticCertificate.lean#L94) [AC-01](results.md#ac-01) | Sufficient conditions on rational prefixes. |
 
+### CapTwoJointWeyl
+
+[`NormalityChecker/CapTwoJointWeyl.lean`](../NormalityChecker/CapTwoJointWeyl.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CapTwoJointWeyl.jointUniform_of_independentModAlgebraic`](../NormalityChecker/CapTwoJointWeyl.lean#L32) [GF-102](results.md#gf-102) | In a field whose transcendental elements are normal in base `b`, a tuple independent modulo the real algebraic constants has joint box frequencies. |
+| [`CapTwoJointWeyl.independentModAlgebraic_monomials`](../NormalityChecker/CapTwoJointWeyl.lean#L51) | Distinct nonconstant monomials in algebraically independent generators are rationally linearly independent modulo the real algebraic constants. |
+| [`CapTwoJointWeyl.jointUniform_monomials`](../NormalityChecker/CapTwoJointWeyl.lean#L75) [GF-102](results.md#gf-102) | The monomial corollary applies to any finite list, including mixed monomials in an infinite family of algebraically independent generators. |
+| [`CapTwoJointWeyl.jointUniform_powers`](../NormalityChecker/CapTwoJointWeyl.lean#L87) [GF-102](results.md#gf-102) | GF-94's scalar conclusion for a single transcendental generator gives joint uniformity of its distinct positive powers in every allowed base. |
+| [`CapTwoJointWeyl.FairCapital.split_fair`](../NormalityChecker/CapTwoJointWeyl.lean#L130) | Clamping every computed score below at one suffices for exact fairness, regardless of the quality of those scores as estimates. |
+| [`CapTwoJointWeyl.FairCapital.split_nonneg`](../NormalityChecker/CapTwoJointWeyl.lean#L143) |  |
+| [`CapTwoJointWeyl.FairCapital.child_le_div_probability`](../NormalityChecker/CapTwoJointWeyl.lean#L152) | A bound valid for every nonnegative fair strategy, including incorrect guesses. |
+| [`CapTwoJointWeyl.FairCapital.split_ge_of_approx`](../NormalityChecker/CapTwoJointWeyl.lean#L161) | For a valid guess, a uniform additive approximation to child means at least one gives the multiplicative comparison with the ideal split. |
+| [`CapTwoJointWeyl.FairCapital.pool_truncation`](../NormalityChecker/CapTwoJointWeyl.lean#L195) | The uncomputed part of a countable pool is bounded by the omitted weight times a uniform capital bound, for any summable nonnegative weights. |
+| [`CapTwoJointWeyl.FairCapital.pool_fair`](../NormalityChecker/CapTwoJointWeyl.lean#L213) | A countable pool of fair strategies is fair when its weighted child capitals are summable. |
+| [`CapTwoJointWeyl.FairCapital.selectChild_capital_le`](../NormalityChecker/CapTwoJointWeyl.lean#L243) | The rational minimizer of an approximately computed truncated pool has full capital at most the parent plus twice the approximation error and the omitted… |
+| [`CapTwoJointWeyl.FairCapital.selectChild_pool_le`](../NormalityChecker/CapTwoJointWeyl.lean#L266) | A finite computation suffices at a node of a countable fair pool. |
+| [`CapTwoJointWeyl.FairCapital.selectPrefix_capital_le`](../NormalityChecker/CapTwoJointWeyl.lean#L314) | Certified approximation and truncation errors add along the selected prefix. |
+
 ### CellProfile
 
 [`NormalityChecker/CellProfile.lean`](../NormalityChecker/CellProfile.lean)
@@ -2359,6 +3481,98 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`LocalizedSupport.joint_five_thirteen_count`](../NormalityChecker/JointFiveThirteen.lean#L114) [AC-06](results.md#ac-06) | At the first precision alone the fraction simultaneously failing is at most 0.234 up to a fixed initial cost, at every integer cutoff. |
 | [`LocalizedSupport.first_precision_joint_discrepancy`](../NormalityChecker/JointFiveThirteen.lean#L128) [AC-06](results.md#ac-06) | The bound uses the two level-one tests only, including the partial final scale. |
+
+### ModularHyperbolaBijection
+
+[`NormalityChecker/ModularHyperbolaBijection.lean`](../NormalityChecker/ModularHyperbolaBijection.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ModularHyperbolaBijection.hyperbolaMap_apply`](../NormalityChecker/ModularHyperbolaBijection.lean#L102) |  |
+| [`ModularHyperbolaBijection.hyperbolaMap_involutive`](../NormalityChecker/ModularHyperbolaBijection.lean#L106) | The modular-hyperbola map `u ↦ -u⁻¹` on `(ZMod q)ˣ` is an involution. |
+| [`ModularHyperbolaBijection.hyperbolaMap_bijective`](../NormalityChecker/ModularHyperbolaBijection.lean#L110) | The modular-hyperbola map `u ↦ -u⁻¹` on `(ZMod q)ˣ` is a bijection. |
+| [`ModularHyperbolaBijection.hyperbolaMap_mul_eq_neg_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L114) | Every unit `u ∈ (ZMod q)ˣ` satisfies `u * (-u⁻¹) = -1` in `ZMod q`. |
+| [`ModularHyperbolaBijection.hyperbolaMap_iff_mul_eq_neg_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L119) | For units `u, v ∈ (ZMod q)ˣ`, `v = -u⁻¹` if and only if `u * v = -1` in `ZMod q`. |
+| [`ModularHyperbolaBijection.gcd_eq_one_of_mul_modEq_neg_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L132) | If `p * q' ≡ -1 [ZMOD q]`, then both `p` and `q'` are coprime to `q`. |
+| [`ModularHyperbolaBijection.isUnit_intCast_zmod_of_gcd_eq_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L144) | If `Int.gcd x q = 1`, then `(x : ZMod q)` is a unit in `ZMod q`. |
+| [`ModularHyperbolaBijection.mem_stripInts`](../NormalityChecker/ModularHyperbolaBijection.lean#L159) | An integer `n` belongs to `stripInts X H` iff `X ≤ n ≤ X + H`. |
+| [`ModularHyperbolaBijection.card_stripInts_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L164) | Any closed real interval `[X, X + H]` of width `H ≥ 0` contains at most `⌊H⌋₊ + 1` integers. |
+| [`ModularHyperbolaBijection.hyperbolaStripSet_snd_injOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L187) | Projection onto the second coordinate `q'` is injective on `hyperbolaStripSet q a L X H` whenever `L ≤ q`. |
+| [`ModularHyperbolaBijection.hyperbolaStripCount_le_coprime_card`](../NormalityChecker/ModularHyperbolaBijection.lean#L226) | The horizontal-strip count is bounded by the number of integers in `[X, X + H]` coprime to `q`. |
+| [`ModularHyperbolaBijection.hyperbolaStripCount_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L240) [GF-78](results.md#gf-78) | **`GF-63` Lemma F1.3(c) (horizontal strip upper bound, zero exponential sums, zero external inputs):** for every modulus `q`, every integer interval `[a, a +… |
+| [`ModularHyperbolaBijection.Ico_one_pred_eq_Icc`](../NormalityChecker/ModularHyperbolaBijection.lean#L250) | The half-open interval `[1, 1 + (q - 1))` equals the closed reduced residue range `[1, q - 1]`. |
+| [`ModularHyperbolaBijection.hyperbolaStripCount_complete_eq`](../NormalityChecker/ModularHyperbolaBijection.lean#L258) [GF-78](results.md#gf-78) | **`GF-63` Lemma F1.3(c) (exact equality on the complete reduced residue range `[1, q - 1]`):** for every `q ≥ 2`, `N(q, [1, q - 1], X, H) = #{q' ∈ [X, X + H]… |
+| [`ModularHyperbolaBijection.degOneBijection_feasible_iff`](../NormalityChecker/ModularHyperbolaBijection.lean#L365) [GF-78](results.md#gf-78) | **`GF-63` Theorem F1.4 (`r = 1` exact feasibility threshold):** the degree-1 bijection system is feasible if and only if `s > 3/4`. |
+| [`ModularHyperbolaBijection.tangentStrip_feasible_iff`](../NormalityChecker/ModularHyperbolaBijection.lean#L378) | **`GF-63` Theorem F1.4 (`r ≥ 2` exact feasibility threshold):** for `0 ≤ ρ < 1` and `s < 1`, the tangent-strip system `(2.5^tan)` is feasible if and only if… |
+| [`ModularHyperbolaBijection.threshold_table_values`](../NormalityChecker/ModularHyperbolaBijection.lean#L434) | Exact threshold table values at `ρ ∈ {0, 1/2, 3/4}`. |
+| [`ModularHyperbolaBijection.threshold_hierarchy`](../NormalityChecker/ModularHyperbolaBijection.lean#L446) | Exact threshold hierarchy `s*_lin(ρ) < s*_tan(ρ) < s*_rect(ρ)` for all `ρ < 1`. |
+| [`ModularHyperbolaBijection.threshold_strictMono`](../NormalityChecker/ModularHyperbolaBijection.lean#L459) | All three thresholds are strictly increasing in `ρ` on `(-∞, 1)`. |
+| [`ModularHyperbolaBijection.certC6_admissible`](../NormalityChecker/ModularHyperbolaBijection.lean#L471) | **Certificate C6 (`M = 4, s = 39/50, α = 13/50, β = 1/8, θ = 0`):** kernel verification of admissibility in the degree-1 bijection system. |
+| [`ModularHyperbolaBijection.certC6_margins`](../NormalityChecker/ModularHyperbolaBijection.lean#L478) | **Certificate C6 exact rational margins:** `m_lin = 1/50`, `m_A = 1/100`, `m_B^lin = 1/25`, `γ_1 = γ_5 = 23/100`, and `η_1 = 1/200`. |
+| [`ModularHyperbolaBijection.certC6_margins_pos`](../NormalityChecker/ModularHyperbolaBijection.lean#L491) | **Certificate C6 strict positivity and separation from tangent strips:** all rational margins and `η_1` are strictly positive, `39/50 > s*_lin(0) = 3/4`, and… |
+| [`ModularHyperbolaBijection.certC2_certC3_admissible`](../NormalityChecker/ModularHyperbolaBijection.lean#L505) | **Certificates C2 and C3 (`GF-63` Table F1.5):** exact admissibility in the tangent-strip system (and simultaneously in the degree-1 bijection system with `θ… |
+| [`ModularHyperbolaBijection.branch_arg_mem_Icc`](../NormalityChecker/ModularHyperbolaBijection.lean#L529) | For `a ≥ 1` and `x ≥ 0`, `1 / (a + x) ∈ [0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_nonneg`](../NormalityChecker/ModularHyperbolaBijection.lean#L538) | `transferOp M s` preserves nonnegativity on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_mono`](../NormalityChecker/ModularHyperbolaBijection.lean#L552) | `transferOp M s` is order-preserving (monotone in `h`) on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_const_mul`](../NormalityChecker/ModularHyperbolaBijection.lean#L567) | Scalar linearity of `transferOp M s`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_mono`](../NormalityChecker/ModularHyperbolaBijection.lean#L576) | Iterates of `transferOp M s` preserve order on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_nonneg`](../NormalityChecker/ModularHyperbolaBijection.lean#L587) | Iterates of `transferOp M s` preserve nonnegativity on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_const_mul`](../NormalityChecker/ModularHyperbolaBijection.lean#L598) | Scalar homogeneity of iterates of `transferOp M s`. |
+| [`ModularHyperbolaBijection.transferOp_antitoneOn_of_weighted_monotoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L616) | If `t ↦ t^{2s} h(t)` is monotone on `[0, 1]`, then `transferOp M s h` is antitone on `[0, 1]`. |
+| [`ModularHyperbolaBijection.transferOp_weighted_monotoneOn_of_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L639) | If `s ≥ 0` and `h` is nonnegative and antitone on `[0, 1]`, then `x ↦ x^{2s} (transferOp M s h x)` is monotone on `[0, 1]`. |
+| [`ModularHyperbolaBijection.inTransferCone_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L675) | The constant function `1` belongs to the Birkhoff cone `InTransferCone s` for every `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_preserves_cone`](../NormalityChecker/ModularHyperbolaBijection.lean#L682) [GF-78](results.md#gf-78) | `transferOp M s` strictly preserves the invariant Birkhoff cone `InTransferCone s` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_preserves_cone`](../NormalityChecker/ModularHyperbolaBijection.lean#L689) | Every iterate `(transferOp M s)^[L]` preserves `InTransferCone s` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_one_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L698) | Every iterate `(transferOp M s)^[L] 1` is antitone on `[0, 1]` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.transferOp_antitoneOn_of_monotoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L704) | `transferOp M s` maps every nonnegative monotone function on `[0, 1]` to an antitone function on `[0, 1]` when `s ≥ 0`. |
+| [`ModularHyperbolaBijection.not_transferOp_antitoneOn_of_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L716) | Sharpness remark: without the Birkhoff cone condition `x ↦ x^{2s} h(x)` monotone, `transferOp` does not preserve arbitrary nonnegative antitone functions on… |
+| [`ModularHyperbolaBijection.continuantMatrix_nil`](../NormalityChecker/ModularHyperbolaBijection.lean#L762) |  |
+| [`ModularHyperbolaBijection.continuantMatrix_singleton`](../NormalityChecker/ModularHyperbolaBijection.lean#L765) |  |
+| [`ModularHyperbolaBijection.continuantMatrix_append`](../NormalityChecker/ModularHyperbolaBijection.lean#L769) | Multiplicativity of continuant matrices under word concatenation: `M_{v ++ w} = M_v M_w`. |
+| [`ModularHyperbolaBijection.stepMatrix_transpose`](../NormalityChecker/ModularHyperbolaBijection.lean#L773) |  |
+| [`ModularHyperbolaBijection.continuantMatrix_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L778) | Exact reversal symmetry of continuant matrices: `M_{u.reverse} = (M_u)ᵀ`. |
+| [`ModularHyperbolaBijection.continuantQ_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L788) |  |
+| [`ModularHyperbolaBijection.continuantQPrev_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L791) |  |
+| [`ModularHyperbolaBijection.continuantP_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L794) |  |
+| [`ModularHyperbolaBijection.continuant_sum_reverse`](../NormalityChecker/ModularHyperbolaBijection.lean#L798) | Reversal exchanges `(q_L, p_L)` with `(q_L, q_{L-1})`, so `(q + q')(u.reverse) = (q + p)(u)`. |
+| [`ModularHyperbolaBijection.continuant_append_singleton`](../NormalityChecker/ModularHyperbolaBijection.lean#L803) | Entry formulas for right-appending a single digit `a`. |
+| [`ModularHyperbolaBijection.continuantQ_pos`](../NormalityChecker/ModularHyperbolaBijection.lean#L814) | Every word with positive partial quotients has `q(u) ≥ 1`. |
+| [`ModularHyperbolaBijection.continuant_prev_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L826) | For every nonempty word with partial quotients `≥ 1`, `p' ≤ p` and `q' ≤ q`. |
+| [`ModularHyperbolaBijection.continuant_sum_submultiplicative`](../NormalityChecker/ModularHyperbolaBijection.lean#L839) | **Exact continuant matrix submultiplicativity (`GF-54` E2.1):** for every word `v` with partial quotients `≥ 1` and every word `w`, `(q + p)(v ++ w) ≤ (q +… |
+| [`ModularHyperbolaBijection.continuant_denom_concat`](../NormalityChecker/ModularHyperbolaBijection.lean#L862) | Denominator composition identity for right-appending a digit `a ≥ 1`. |
+| [`ModularHyperbolaBijection.mobiusAction_concat`](../NormalityChecker/ModularHyperbolaBijection.lean#L875) | Möbius composition identity `T_v(1 / (a + x)) = T_{v ++ [a]}(x)`. |
+| [`ModularHyperbolaBijection.wordDigits_pos`](../NormalityChecker/ModularHyperbolaBijection.lean#L898) |  |
+| [`ModularHyperbolaBijection.partitionSum_zero`](../NormalityChecker/ModularHyperbolaBijection.lean#L910) |  |
+| [`ModularHyperbolaBijection.wordDigits_append`](../NormalityChecker/ModularHyperbolaBijection.lean#L948) |  |
+| [`ModularHyperbolaBijection.wordDigits_rev`](../NormalityChecker/ModularHyperbolaBijection.lean#L964) |  |
+| [`ModularHyperbolaBijection.wordDigits_snoc`](../NormalityChecker/ModularHyperbolaBijection.lean#L976) |  |
+| [`ModularHyperbolaBijection.sum_Icc_one_eq_sum_fin`](../NormalityChecker/ModularHyperbolaBijection.lean#L993) |  |
+| [`ModularHyperbolaBijection.partitionSum_supermultiplicative`](../NormalityChecker/ModularHyperbolaBijection.lean#L1010) | **`GF-54` E2.1 Supermultiplicativity of the partition sum:** for all `M, L₁, L₂ : ℕ` and `s ≥ 0`, `Σ(M, L₁, s) * Σ(M, L₂, s) ≤ Σ(M, L₁ + L₂, s)`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_eq`](../NormalityChecker/ModularHyperbolaBijection.lean#L1047) | **Exact `L`-fold transfer-operator iteration identity:** for all `M, L : ℕ`, `s : ℝ`, `h : ℝ → ℝ`, and `x ≥ 0`, `(ℒ_{M, s}^L h)(x) = ∑_{u ∈ {1..M}^L} (q_L(u)… |
+| [`ModularHyperbolaBijection.transferOp_iterate_one_at_one`](../NormalityChecker/ModularHyperbolaBijection.lean#L1101) | **`GF-54` E2.1 Transfer-operator iteration identity at `x = 1`:** for all `M, L : ℕ` and `s : ℝ`, `(ℒ_{M, s}^L 1)(1) = Σ(M, L, s)`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_ge_of_lower`](../NormalityChecker/ModularHyperbolaBijection.lean#L1123) | If `lam * h ≤ ℒ_{M, s} h` on `[0, 1]` with `lam ≥ 0`, then `lam^L * h ≤ ℒ_{M, s}^L h`. |
+| [`ModularHyperbolaBijection.transferOp_iterate_le_of_upper`](../NormalityChecker/ModularHyperbolaBijection.lean#L1142) | If `ℒ_{M, s} h ≤ lam * h` on `[0, 1]` with `lam ≥ 0`, then `ℒ_{M, s}^L h ≤ lam^L * h`. |
+| [`ModularHyperbolaBijection.certificate_lower_general`](../NormalityChecker/ModularHyperbolaBijection.lean#L1164) | **Lower Certificate Lemma (general upper envelope `h ≤ Hmax` on `[0, 1]`):** if `0 < Hmax`, `h ≤ Hmax` on `[0, 1]`, `lam ≥ 0`, and `lam * h ≤ ℒ_{M, s} h` on… |
+| [`ModularHyperbolaBijection.certificate_upper_general`](../NormalityChecker/ModularHyperbolaBijection.lean#L1188) | **Upper Certificate Lemma (general lower envelope `0 < Hmin ≤ h` on `[0, 1]`):** if `0 < Hmin`, `Hmin ≤ h` on `[0, 1]`, `lam ≥ 0`, and `ℒ_{M, s} h ≤ lam * h`… |
+| [`ModularHyperbolaBijection.certificate_lower`](../NormalityChecker/ModularHyperbolaBijection.lean#L1213) [GF-78](results.md#gf-78) | **`GF-54` Certificate Lemma (lower half):** for any `h` with `0 < h 1 ≤ h x ≤ h 0` on `[0, 1]` and `lam ≥ 0`, `lam * h ≤ ℒ_{M, s} h` on `[0, 1]` implies… |
+| [`ModularHyperbolaBijection.certificate_upper`](../NormalityChecker/ModularHyperbolaBijection.lean#L1225) | **`GF-54` Certificate Lemma (upper half):** for any `h` with `0 < h 1 ≤ h x` on `[0, 1]` and `lam ≥ 0`, `ℒ_{M, s} h ≤ lam * h` on `[0, 1]` implies `Σ(M, L, s)… |
+| [`ModularHyperbolaBijection.certificate_of_antitoneOn`](../NormalityChecker/ModularHyperbolaBijection.lean#L1235) | Corollary of the `GF-54` Certificate Lemma for positive antitone functions on `[0, 1]`. |
+| [`ModularHyperbolaBijection.exists_grid_interval`](../NormalityChecker/ModularHyperbolaBijection.lean#L1253) | Any grid `0 = x 0, ..., x K = 1` (`K ≥ 1`) covers `[0, 1]` by its consecutive intervals. |
+| [`ModularHyperbolaBijection.grid_mem_Icc`](../NormalityChecker/ModularHyperbolaBijection.lean#L1275) |  |
+| [`ModularHyperbolaBijection.firstOrderGrid_lower_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1295) | **`GF-54` E2.1 First-order monotonicity grid soundness (lower certificate):** if `s ≥ 0`, `lam ≥ 0`, `h` is nonnegative and antitone on `[0, 1]`, and on every… |
+| [`ModularHyperbolaBijection.firstOrderGrid_upper_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1335) | **`GF-54` E2.1 First-order monotonicity grid soundness (upper certificate):** if `s ≥ 0`, `lam ≥ 0`, `h` is nonnegative and antitone on `[0, 1]`, and on every… |
+| [`ModularHyperbolaBijection.firstOrderUniformGrid_lower_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1371) | Uniform-grid specialization (`x_i = i / K`) of the first-order lower certificate soundness. |
+| [`ModularHyperbolaBijection.firstOrderUniformGrid_upper_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1387) | Uniform-grid specialization (`x_i = i / K`) of the first-order upper certificate soundness. |
+| [`ModularHyperbolaBijection.chord_remainder_eq`](../NormalityChecker/ModularHyperbolaBijection.lean#L1412) | **Exact linear-interpolation (chord) remainder formula:** if `f` is continuous on `[a, b]` and twice differentiable on `(a, b)`, then for every `x ∈ (a, b)`… |
+| [`ModularHyperbolaBijection.abs_sub_chord_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L1498) | **Second-order chord error bound:** if `\|f''\| ≤ C₂` on `(a, b)` with `C₂ ≥ 0`, then on `[a, b]` `f` differs from its chord by at most `C₂ * (b - a)² / 8`. |
+| [`ModularHyperbolaBijection.chord_nonneg_of_endpoints`](../NormalityChecker/ModularHyperbolaBijection.lean#L1538) | **Cell nonnegativity from endpoint curvature margin:** if `\|f''\| ≤ C₂` on `(a, b)` and `f(a), f(b) ≥ C₂ * (b - a)² / 8`, then `f ≥ 0` on `[a, b]`. |
+| [`ModularHyperbolaBijection.secondOrderUniformGrid_nonneg`](../NormalityChecker/ModularHyperbolaBijection.lean#L1574) | **`GF-63` Lemma F1.1 (abstract second-order uniform-grid soundness):** if `\|f''\| ≤ C₂` on `(0, 1)` (`C₂ ≥ 0`) and `f(i / K) ≥ C₂ / (8 K²)` for all `0 ≤ i ≤ K`… |
+| [`ModularHyperbolaBijection.hasDerivAt_rpow_comp_inv`](../NormalityChecker/ModularHyperbolaBijection.lean#L1622) | Helper derivative rule for `t ↦ (a + t)^{-r} F(1 / (a + t))`. |
+| [`ModularHyperbolaBijection.transferBranch_hasDerivAt`](../NormalityChecker/ModularHyperbolaBijection.lean#L1673) | Exact first-derivative theorem for `transferBranch a s h`. |
+| [`ModularHyperbolaBijection.transferBranch_hasSecondDerivAt`](../NormalityChecker/ModularHyperbolaBijection.lean#L1690) | **`GF-63` Lemma F1.1 branch second-derivative identity:** for `g_a(x) = y^{2s} h(y)` with `y = 1 / (a + x)`, `g_a''(x) = 2s(2s + 1) y^{2s+2} h(y) + (4s + 2)… |
+| [`ModularHyperbolaBijection.abs_transferBranchSecondDeriv_le`](../NormalityChecker/ModularHyperbolaBijection.lean#L1715) | Exact curvature bound `\|g_a''(x)\| ≤ a^{-3} (6 H₀ + 6 H₁ + H₂)` for `1/2 ≤ s ≤ 1`, `a ≥ 1`, `x ≥ 0` (`GF-63` Lemma F1.1). |
+| [`ModularHyperbolaBijection.transferOp_secondOrderGrid_lower_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1790) [GF-78](results.md#gf-78) | **`GF-63` Lemma F1.1 (complete second-order transfer-operator grid soundness, lower half):** for `1/2 ≤ s ≤ 1`, `lam ≥ 0`, `K ≥ 1`, and a `C²` test function… |
+| [`ModularHyperbolaBijection.transferOp_secondOrderGrid_upper_sound`](../NormalityChecker/ModularHyperbolaBijection.lean#L1880) | **`GF-63` Lemma F1.1 (complete second-order transfer-operator grid soundness, upper half):** under the same hypotheses, if `lam * h(i / K) - (ℒ_{M, s} h)(i /… |
 
 ### OrbitSum
 
@@ -2505,6 +3719,20 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`gap_age_count_bound`](../NormalityChecker/AggregateGaps.lean#L36) | If a prefix contains few hits, its aggregate waiting time must be large. |
 | [`hit_density_of_mean_age`](../NormalityChecker/AggregateGaps.lean#L48) | An upper bound on average age across all prefixes gives an explicit lower density. |
 | [`logTwo_discrepancy_of_mean_age`](../NormalityChecker/AggregateGaps.lean#L78) | A sufficient aggregate-gap estimate on the logarithmic recurrence. |
+
+### Base256Lambert
+
+[`NormalityChecker/Base256Lambert.lean`](../NormalityChecker/Base256Lambert.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`normalIn_of_normalIn_pow`](../NormalityChecker/Base256Lambert.lean#L17) | Normality in an integer power of a radix implies normality in the original radix. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_normalIn_two_pow`](../NormalityChecker/Base256Lambert.lean#L36) [GF-66](results.md#gf-66) | `E_+(2^k)` is nonnormal in every radix `2^s` for `k ≥ 3`. |
+| [`Base256Lambert.erdosBorweinPlusPow_disjunctive_nonnormal`](../NormalityChecker/Base256Lambert.lean#L41) [GF-66](results.md#gf-66) | `E_+(2^k)` is disjunctive and nonnormal in every radix `2^s` for `k ≥ 3`. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_simplyNormal_base4`](../NormalityChecker/Base256Lambert.lean#L163) [GF-66](results.md#gf-66) | `E_+(2^k)` is simply nonnormal in base `4` for `k ≥ 4`. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_simplyNormal_base8`](../NormalityChecker/Base256Lambert.lean#L169) [GF-66](results.md#gf-66) | `E_+(2^k)` is simply nonnormal in base `8` for `k ≥ 4`. |
+| [`Base256Lambert.erdosBorweinPlusPow_not_simplyNormal_base256`](../NormalityChecker/Base256Lambert.lean#L550) [GF-66](results.md#gf-66) | `E_+(2^k)` is simply nonnormal in base `256` for `k ≥ 3`. |
+| [`Base256Lambert.erdosBorweinPlus_eight_not_simplyNormal_base256`](../NormalityChecker/Base256Lambert.lean#L559) [GF-66](results.md#gf-66) | `E_+(8)` is simply nonnormal in base `256`. |
 
 ### BBPDenominator
 
@@ -2790,6 +4018,243 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`logPrefix_centered_lag_bound`](../NormalityChecker/GrowingLags.lean#L36) | Centering by the drift gives a usable joint-character estimate up to lags with 2^r = o(n²). |
 | [`logPrefix_dyadic_lag_limit`](../NormalityChecker/GrowingLags.lean#L53) | A concrete critical scale: at n=a·2^k and lag k, the unwrapped drift tends to 1/a. |
 
+### HankelDeterminants
+
+[`NormalityChecker/HankelDeterminants.lean`](../NormalityChecker/HankelDeterminants.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`HankelLogTwo.mem_pIntegral`](../NormalityChecker/HankelDeterminants.lean#L64) |  |
+| [`HankelLogTwo.den_cast_ne_zero`](../NormalityChecker/HankelDeterminants.lean#L66) |  |
+| [`HankelLogTwo.pReduce_apply`](../NormalityChecker/HankelDeterminants.lean#L77) |  |
+| [`HankelLogTwo.cast_add_mem`](../NormalityChecker/HankelDeterminants.lean#L79) |  |
+| [`HankelLogTwo.cast_mul_mem`](../NormalityChecker/HankelDeterminants.lean#L83) |  |
+| [`HankelLogTwo.cast_sub_mem`](../NormalityChecker/HankelDeterminants.lean#L87) |  |
+| [`HankelLogTwo.cast_pow_mem`](../NormalityChecker/HankelDeterminants.lean#L91) |  |
+| [`HankelLogTwo.natCast_mem`](../NormalityChecker/HankelDeterminants.lean#L95) |  |
+| [`HankelLogTwo.intCast_mem`](../NormalityChecker/HankelDeterminants.lean#L97) |  |
+| [`HankelLogTwo.two_mem`](../NormalityChecker/HankelDeterminants.lean#L99) |  |
+| [`HankelLogTwo.two_pow_mem`](../NormalityChecker/HankelDeterminants.lean#L101) |  |
+| [`HankelLogTwo.inv_natCast_mem`](../NormalityChecker/HankelDeterminants.lean#L103) |  |
+| [`HankelLogTwo.cast_prime_mul`](../NormalityChecker/HankelDeterminants.lean#L109) |  |
+| [`HankelLogTwo.padicValRat_eq_zero_of_cast_ne_zero`](../NormalityChecker/HankelDeterminants.lean#L113) | A `p`-integral rational with nonzero reduction is a nonzero `p`-adic unit. |
+| [`HankelLogTwo.padicValRat_nonneg_of_mem`](../NormalityChecker/HankelDeterminants.lean#L124) | `p`-integral rationals have nonnegative `p`-adic valuation. |
+| [`HankelLogTwo.exists_eq_prime_mul_of_cast_eq_zero`](../NormalityChecker/HankelDeterminants.lean#L129) | A `p`-integral rational with zero reduction is `p` times a `p`-integral rational. |
+| [`HankelLogTwo.det_mem_and_cast`](../NormalityChecker/HankelDeterminants.lean#L150) | Determinants of `p`-integral matrices are `p`-integral and commute with reduction. |
+| [`HankelLogTwo.logPrefix_succ`](../NormalityChecker/HankelDeterminants.lean#L169) | The BBP recurrence `s_{n+1} = 2 s_n + 1/(n+1)` in inverse form. |
+| [`HankelLogTwo.logPrefix_mem_of_lt`](../NormalityChecker/HankelDeterminants.lean#L179) | `s_n` is `p`-integral for `n < p`. |
+| [`HankelLogTwo.logPrefix_prime_band`](../NormalityChecker/HankelDeterminants.lean#L188) | In the band `p ≤ n < 2p`, `p s_n` is `p`-integral and `p s_n ≡ 2 ^ (n - p) (mod p)`. |
+| [`HankelLogTwo.bbpHankel_apply`](../NormalityChecker/HankelDeterminants.lean#L237) |  |
+| [`HankelLogTwo.antiTriangular_det`](../NormalityChecker/HankelDeterminants.lean#L247) | Reversing the columns of the anti-triangular pattern gives a unipotent lower-triangular matrix, so its determinant is the sign of the reversal permutation. |
+| [`HankelLogTwo.sign_cast_ne_zero`](../NormalityChecker/HankelDeterminants.lean#L274) |  |
+| [`HankelLogTwo.bbpHankel_prime_mul_reduction`](../NormalityChecker/HankelDeterminants.lean#L286) | **`B1`, entrywise structure.** For `1 ≤ r ≤ p` and `p`-integral shifts, every entry of `p • H` is `p`-integral, and modulo `p` it is `0` strictly above the… |
+| [`HankelLogTwo.bbpHankel_antidiag_reduction`](../NormalityChecker/HankelDeterminants.lean#L309) | **`B1`, anti-diagonal.** On the anti-diagonal `i + j = r - 1`, `p H i j ≡ 1 (mod p)`. |
+| [`HankelLogTwo.bbpHankel_det_reduction`](../NormalityChecker/HankelDeterminants.lean#L317) | **`B1`, determinant congruence.** `p ^ r det H` is `p`-integral and congruent modulo `p` to the sign of the column reversal, i.e. |
+| [`HankelLogTwo.bbpHankel_det_ne_zero_and_padicValRat`](../NormalityChecker/HankelDeterminants.lean#L340) | **`B1` (Theorem 1.1).** For every prime `p` (including `p = 2`), every `1 ≤ r ≤ p` and every matrix of `p`-integral rational shifts, the prime-centred BBP… |
+| [`HankelLogTwo.bbpHankel_det_ne_zero_of_pIntegral`](../NormalityChecker/HankelDeterminants.lean#L357) | **`B1`, nonvanishing** for `p`-integral rational shifts. |
+| [`HankelLogTwo.bbpHankel_det_padicValRat_of_pIntegral`](../NormalityChecker/HankelDeterminants.lean#L362) | **`B1`, exact pole** for `p`-integral rational shifts: `v_p (det H) = -r`. |
+| [`HankelLogTwo.intCast_den_not_dvd`](../NormalityChecker/HankelDeterminants.lean#L367) |  |
+| [`HankelLogTwo.bbpHankel_det_ne_zero`](../NormalityChecker/HankelDeterminants.lean#L371) [GF-50](results.md#gf-50) | **`B1`, unconditional nonvanishing** for arbitrary integer shifts `m i j ∈ ℤ`. |
+| [`HankelLogTwo.bbpHankel_det_padicValRat`](../NormalityChecker/HankelDeterminants.lean#L376) [GF-50](results.md#gf-50) | **`B1`, exact pole** for arbitrary integer shifts: `v_p (det H) = -r`. |
+| [`HankelLogTwo.bbpHankel_hankelShift_det`](../NormalityChecker/HankelDeterminants.lean#L382) | **`B1` for genuine Hankel shifts** `H i j = s_{M+i+j} - m_{M+i+j}` with `m : ℕ → ℤ`. |
+| [`HankelLogTwo.updateCol_mulVec_of_apply_eq_zero`](../NormalityChecker/HankelDeterminants.lean#L395) |  |
+| [`HankelLogTwo.pow_dvd_det_of_le_finrank_ker`](../NormalityChecker/HankelDeterminants.lean#L408) | **Generic rank-sensitive divisibility.** Let `φ : S →+* F` be a surjection onto a field whose kernel is generated by `q`. |
+| [`HankelLogTwo.pow_dvd_det_of_rank_le`](../NormalityChecker/HankelDeterminants.lean#L483) | **Rank form.** If `A.map φ` has rank `≤ s`, then `q ^ (card n - s) ∣ det A`. |
+| [`HankelLogTwo.int_pow_dvd_det_of_rank_le`](../NormalityChecker/HankelDeterminants.lean#L496) [GF-50](results.md#gf-50) | **`B3` (Theorem 3.1(1), integer form).** If an integer matrix has rank `≤ s` modulo a prime `q`, then `q ^ (card n - s)` divides its determinant. |
+| [`HankelLogTwo.int_fin_pow_dvd_det_of_rank_le`](../NormalityChecker/HankelDeterminants.lean#L504) | **`B3` for `r × r` integer matrices**: rank `≤ s` modulo `q` forces `q ^ (r - s) ∣ det A`. |
+| [`HankelLogTwo.pReduce_surjective`](../NormalityChecker/HankelDeterminants.lean#L513) |  |
+| [`HankelLogTwo.pReduce_ker`](../NormalityChecker/HankelDeterminants.lean#L518) |  |
+| [`HankelLogTwo.ratMatrix_det_padicValRat_ge_neg_rank`](../NormalityChecker/HankelDeterminants.lean#L526) [GF-50](results.md#gf-50) | **`B3` (Theorem 3.1(1), rational form).** Let `H` be a rational matrix such that `q • H` is `q`-integral and its reduction modulo `q` has rank `≤ s`. |
+| [`HankelLogTwo.ratMatrix_det_padicValRat_ge_neg_rank_of_int`](../NormalityChecker/HankelDeterminants.lean#L557) | **`B3`, integer-entry form.** If `q • H = B` with `B` an integer matrix whose reduction modulo `q` has rank `≤ s`, and `det H ≠ 0`, then `v_q (det H) ≥ -s`. |
+| [`HankelLogTwo.padicValRat_det_add_smul_vecMulVec_ge`](../NormalityChecker/HankelDeterminants.lean#L570) | `q`-integral rank-one perturbations with a pole of depth `e`: if `A₀`, `u`, `w` are `q`-integral and `q ^ e • s` is `q`-integral, then `v_q (det (A₀ + s • u… |
+| [`HankelLogTwo.logPrefix_sub_pow_mem`](../NormalityChecker/HankelDeterminants.lean#L613) | If `q ∤ M + t` for `1 ≤ t ≤ k`, then `s_{M+k} - 2^k s_M` is `q`-integral. |
+| [`HankelLogTwo.bbpHankel_nonEntering_decomp`](../NormalityChecker/HankelDeterminants.lean#L632) | **Rank-one decomposition at a non-entering prime.** If `q` divides no integer of `(M, M + 2r - 2]` (`M = p - r + 1`) and the shifts are `q`-integral, then `H… |
+| [`HankelLogTwo.bbpHankel_nonEntering_rank_le_one`](../NormalityChecker/HankelDeterminants.lean#L651) | **`B3`, rank `≤ 1` at a non-entering prime of depth `≤ 1`.** If `q` divides no integer of `(M, M + 2r - 2]`, the shifts are `q`-integral and `q s_M` is… |
+| [`HankelLogTwo.bbpHankel_nonEntering_padicValRat_ge`](../NormalityChecker/HankelDeterminants.lean#L683) | **`B3`, non-entering prime of depth `e`.** If `q` divides no integer of `(M, M + 2r - 2]`, the shifts are `q`-integral, `q ^ e s_M` is `q`-integral and `det H… |
+| [`HankelLogTwo.bbpHankel_nonEntering_padicValRat_ge_neg_one`](../NormalityChecker/HankelDeterminants.lean#L699) | **`B3`, non-entering prime corollary for integer shifts (depth `1`).** Let `p` be prime, `1 ≤ r ≤ p`, `M = p - r + 1`, and let `q` be a prime dividing no… |
+| [`HankelLogTwo.bbpHankel_nonEntering_padicValRat_ge_neg_depth`](../NormalityChecker/HankelDeterminants.lean#L711) [GF-50](results.md#gf-50) | **`B3`, non-entering prime corollary for integer shifts (general depth `e`).** |
+| [`HankelLogTwo.two_sub_pos_of_mem`](../NormalityChecker/HankelDeterminants.lean#L729) |  |
+| [`HankelLogTwo.continuousOn_bbpWeight`](../NormalityChecker/HankelDeterminants.lean#L732) |  |
+| [`HankelLogTwo.bbpTail_integrable`](../NormalityChecker/HankelDeterminants.lean#L736) |  |
+| [`HankelLogTwo.bbpTail_zero`](../NormalityChecker/HankelDeterminants.lean#L742) |  |
+| [`HankelLogTwo.bbpTail_succ`](../NormalityChecker/HankelDeterminants.lean#L749) |  |
+| [`HankelLogTwo.two_pow_mul_log_two_eq_logPrefix_add_bbpTail`](../NormalityChecker/HankelDeterminants.lean#L766) [GF-50](results.md#gf-50) | **`B4`, integral form of the BBP tail.** `2ⁿ log 2 = s_n + ∫₀¹ tⁿ / (2 - t) dt`. |
+| [`HankelLogTwo.bbpTail_bounds`](../NormalityChecker/HankelDeterminants.lean#L776) | The integral tail agrees with the tail of `LogTwo.lean`, so `0 ≤ T_n ≤ 1/(n+1)`. |
+| [`HankelLogTwo.tailMatrix_eq_moment`](../NormalityChecker/HankelDeterminants.lean#L793) |  |
+| [`HankelLogTwo.cauchyMatrix_eq_moment`](../NormalityChecker/HankelDeterminants.lean#L798) |  |
+| [`HankelLogTwo.momentMatrix_quadForm`](../NormalityChecker/HankelDeterminants.lean#L805) | The quadratic form of a moment matrix is the integral of a squared polynomial. |
+| [`HankelLogTwo.momentMatrix_quadForm_mono`](../NormalityChecker/HankelDeterminants.lean#L836) | Pointwise comparison of weights gives Loewner comparison of moment matrices. |
+| [`HankelLogTwo.bbpWeight_bounds`](../NormalityChecker/HankelDeterminants.lean#L850) |  |
+| [`HankelLogTwo.tail_cauchy_sandwich`](../NormalityChecker/HankelDeterminants.lean#L857) | **`B4`, Loewner sandwich** `C / 2 ≤ K ≤ C` (as quadratic forms). |
+| [`HankelLogTwo.quadForm_pos_of_ne_zero`](../NormalityChecker/HankelDeterminants.lean#L877) | A nonzero coefficient vector gives a strictly positive squared-polynomial moment. |
+| [`HankelLogTwo.cauchyMatrix_isHermitian`](../NormalityChecker/HankelDeterminants.lean#L909) |  |
+| [`HankelLogTwo.tailMatrix_isHermitian`](../NormalityChecker/HankelDeterminants.lean#L914) |  |
+| [`HankelLogTwo.cauchyMatrix_posDef`](../NormalityChecker/HankelDeterminants.lean#L920) | **`B4`.** The Hilbert/Cauchy matrix `C(M, r)` is positive definite. |
+| [`HankelLogTwo.tailMatrix_posDef`](../NormalityChecker/HankelDeterminants.lean#L926) | **`B4`.** The BBP tail moment matrix `K(M, r)` is positive definite. |
+| [`HankelLogTwo.one_le_det_of_quadForm`](../NormalityChecker/HankelDeterminants.lean#L935) | A real symmetric matrix dominating the identity has determinant at least `1`. |
+| [`HankelLogTwo.det_le_det_of_quadForm_le`](../NormalityChecker/HankelDeterminants.lean#L954) [GF-50](results.md#gf-50) | **Loewner monotonicity of the determinant.** If `A` is positive definite, `B` is symmetric and `xᵀ A x ≤ xᵀ B x` for all `x`, then `det A ≤ det B`. |
+| [`HankelLogTwo.tailMatrix_det_bounds`](../NormalityChecker/HankelDeterminants.lean#L1014) [GF-50](results.md#gf-50) | **`B4`, determinant comparison.** `0 < det C`, `0 < det K` and `2 ^ (-r) det C ≤ det K ≤ det C`. |
+| [`HankelLogTwo.cleanWindow_decomposition`](../NormalityChecker/HankelDeterminants.lean#L1038) | **`B4`, clean-window decomposition** (Proposition 4.1(3)). |
+| [`HankelLogTwo.bbpHankel_clean_decomposition`](../NormalityChecker/HankelDeterminants.lean#L1051) [GF-50](results.md#gf-50) | **`B4`, clean prime-centred BBP window.** With integer shifts `m i j = 2^(i+j) m_M`, the real image of `bbpHankel p r` is `ε • v vᵀ - K(p - r + 1, r)`. |
+| [`HankelLogTwo.tailMatrix_sub_det`](../NormalityChecker/HankelDeterminants.lean#L1060) | **Matrix determinant lemma for `K`.** `det (K - ε • v vᵀ) = det K * (1 - ε vᵀ K⁻¹ v)`. |
+| [`HankelLogTwo.cleanWindow_det`](../NormalityChecker/HankelDeterminants.lean#L1080) [GF-50](results.md#gf-50) | **`B4`, determinant of the clean window** (Proposition 4.1(3)): `det (ε • v vᵀ - K) = (-1)^r det K (1 - ε vᵀ K⁻¹ v)`. |
+
+### LambertDisjunctivity
+
+[`NormalityChecker/LambertDisjunctivity.lean`](../NormalityChecker/LambertDisjunctivity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertDisjunctivity.Disjunctive.exists`](../NormalityChecker/LambertDisjunctivity.lean#L91) |  |
+| [`LambertDisjunctivity.Disjunctive.infinite`](../NormalityChecker/LambertDisjunctivity.lean#L96) |  |
+| [`LambertDisjunctivity.disjunctive_of_infinite`](../NormalityChecker/LambertDisjunctivity.lean#L104) |  |
+| [`LambertDisjunctivity.isLambertCoeff_tau`](../NormalityChecker/LambertDisjunctivity.lean#L125) |  |
+| [`LambertDisjunctivity.tauOdd_nonneg`](../NormalityChecker/LambertDisjunctivity.lean#L134) |  |
+| [`LambertDisjunctivity.tauOdd_le_card_divisors`](../NormalityChecker/LambertDisjunctivity.lean#L138) |  |
+| [`LambertDisjunctivity.tauOdd_of_odd`](../NormalityChecker/LambertDisjunctivity.lean#L142) |  |
+| [`LambertDisjunctivity.tauOdd_mul_of_coprime`](../NormalityChecker/LambertDisjunctivity.lean#L148) |  |
+| [`LambertDisjunctivity.isLambertCoeff_tauOdd`](../NormalityChecker/LambertDisjunctivity.lean#L181) |  |
+| [`LambertDisjunctivity.isLambertCoeff_aPlus`](../NormalityChecker/LambertDisjunctivity.lean#L188) |  |
+| [`LambertDisjunctivity.erdosBorweinPow_eq_lambertSeries`](../NormalityChecker/LambertDisjunctivity.lean#L216) |  |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_eq_lambertSeries`](../NormalityChecker/LambertDisjunctivity.lean#L222) |  |
+| [`LambertDisjunctivity.tauOdd_eq_sub`](../NormalityChecker/LambertDisjunctivity.lean#L227) | `τ_odd(n) = τ(n) - [2 ∣ n] τ(n/2)`. |
+| [`LambertDisjunctivity.erdosBorweinPow_eq_odd_add`](../NormalityChecker/LambertDisjunctivity.lean#L270) | `E(2^k) = E_odd(2^k) + E(2^{2k})`. |
+| [`LambertDisjunctivity.erdosBorweinOddPow_eq_tauOdd_series`](../NormalityChecker/LambertDisjunctivity.lean#L284) | **Lambert expansion of `E_odd(2^k)`:** `E_odd(2^k) = ∑_{n ≥ 1} τ_odd(n) 2^{-kn}`. |
+| [`LambertDisjunctivity.erdosBorweinOddPow_eq_lambertSeries`](../NormalityChecker/LambertDisjunctivity.lean#L324) |  |
+| [`LambertDisjunctivity.oddTarget_guardBit`](../NormalityChecker/LambertDisjunctivity.lean#L333) | **Odd-target guard bit (sharp on `[-1, 1)`).** If `W` is odd, `0 ≤ W < 2^m`, `2^m ∣ A` and `-1 ≤ ε < 1`, then `⌊A + W + ε⌋ mod 2^m ∈ {W - 1, W}`; dropping the… |
+| [`LambertDisjunctivity.guardBit_middle_bits`](../NormalityChecker/LambertDisjunctivity.lean#L375) | The guard-bit encoding `W = 2^{ℓ+1} + 2 w + 1` (binary `1 w 1`): its middle `ℓ` bits read `w` whatever the signed perturbation `ε ∈ [-1, 1)`. |
+| [`LambertDisjunctivity.summable_abs_coeff_shift`](../NormalityChecker/LambertDisjunctivity.lean#L407) | Summability of `∑ \|c(a + n + 1)\| 2^{-k(n+1)}` for coefficients dominated by `τ`. |
+| [`LambertDisjunctivity.summable_coeff_div`](../NormalityChecker/LambertDisjunctivity.lean#L427) |  |
+| [`LambertDisjunctivity.wordAt_lambertSeries_of_planted`](../NormalityChecker/LambertDisjunctivity.lean#L439) | **Planted-coefficient digit lemma.** Let `x = ∑_{m ≥ 1} c(m) 2^{-km}`. |
+| [`LambertDisjunctivity.card_filter_dvd_affine_le`](../NormalityChecker/LambertDisjunctivity.lean#L558) | If `gcd(a, b) = 1`, at most `T/q + 1` of the `t < T` satisfy `q ∣ a + b t`. |
+| [`LambertDisjunctivity.card_filter_dvd_affine_le_real`](../NormalityChecker/LambertDisjunctivity.lean#L592) | Real form of `card_filter_dvd_affine_le`. |
+| [`LambertDisjunctivity.card_divisors_le_two_mul_small`](../NormalityChecker/LambertDisjunctivity.lean#L600) | Divisor pairing: `τ(n) ≤ 2 #{d ≤ √X : d ∣ n}` for `n ≤ X`. |
+| [`LambertDisjunctivity.sum_Icc_one_div_le`](../NormalityChecker/LambertDisjunctivity.lean#L636) | `∑_{d ≤ D} 1/d ≤ 1 + log D`. |
+| [`LambertDisjunctivity.sum_card_divisors_affine_le`](../NormalityChecker/LambertDisjunctivity.lean#L644) | **Coprime progression divisor sum.** If `gcd(a, b) = 1` and `a + b t ≤ X` for `t < T`, then `∑_{t < T} τ(a + b t) ≤ 2 (T H_D + D)` with `D = ⌊√X⌋` and `H_D =… |
+| [`LambertDisjunctivity.card_divisors_mul_le`](../NormalityChecker/LambertDisjunctivity.lean#L672) | `τ(m n) ≤ τ(m) τ(n)`. |
+| [`LambertDisjunctivity.sum_card_divisors_affine_le_gcd`](../NormalityChecker/LambertDisjunctivity.lean#L679) | **Progression divisor sum with a common factor.** For `b > 0` and `a + b t ≤ X` (`t < T`), `∑_{t < T} τ(a + b t) ≤ gcd(a, b) · 2 (T H_D + D)`. |
+| [`LambertDisjunctivity.sum_Icc_five_inv_sq_le`](../NormalityChecker/LambertDisjunctivity.lean#L713) | `∑_{5 ≤ n ≤ D} 1/n² ≤ 1/4`. |
+| [`LambertDisjunctivity.card_filter_not_squarefree_affine_le`](../NormalityChecker/LambertDisjunctivity.lean#L742) | **Squarefree sieve on a progression.** If `gcd(a, b) = 1`, `6 ∣ b` and `a + b t ≤ X` for `t < T`, then at most `T/4 + √X` of the `t < T` have `a + b t` not… |
+| [`LambertDisjunctivity.prod_dvd_of_coprime_of_dvd`](../NormalityChecker/LambertDisjunctivity.lean#L816) |  |
+| [`LambertDisjunctivity.card_divisors_prime`](../NormalityChecker/LambertDisjunctivity.lean#L829) |  |
+| [`LambertDisjunctivity.card_divisors_prod_primes`](../NormalityChecker/LambertDisjunctivity.lean#L834) | `τ` of a product of distinct primes. |
+| [`LambertDisjunctivity.two_pow_card_dvd_coeff`](../NormalityChecker/LambertDisjunctivity.lean#L856) | **Peeling lemma.** If distinct odd primes `p_i` (`i ∈ S`) each divide `n` exactly once, then `2^{\|S\|}` divides every Lambert coefficient `c(n)`. |
+| [`LambertDisjunctivity.sigmaIdx_of_lt`](../NormalityChecker/LambertDisjunctivity.lean#L891) |  |
+| [`LambertDisjunctivity.sigmaIdx_pos`](../NormalityChecker/LambertDisjunctivity.lean#L894) |  |
+| [`LambertDisjunctivity.sigmaIdx_le`](../NormalityChecker/LambertDisjunctivity.lean#L897) |  |
+| [`LambertDisjunctivity.sigmaIdx_of_mem_block`](../NormalityChecker/LambertDisjunctivity.lean#L910) |  |
+| [`LambertDisjunctivity.plantM_eq`](../NormalityChecker/LambertDisjunctivity.lean#L941) |  |
+| [`LambertDisjunctivity.isPlanted_add_mul`](../NormalityChecker/LambertDisjunctivity.lean#L949) |  |
+| [`LambertDisjunctivity.exists_isPlanted`](../NormalityChecker/LambertDisjunctivity.lean#L963) | **Square-modulus CRT planting (existence).** |
+| [`LambertDisjunctivity.dvd_and_not_sq_dvd_of_modEq`](../NormalityChecker/LambertDisjunctivity.lean#L1021) | From `m ≡ c + p (mod p²)`: `p ∣ m - c` and `p² ∤ m - c` (in `ℤ`). |
+| [`LambertDisjunctivity.pow_dvd_and_not_of_modEq`](../NormalityChecker/LambertDisjunctivity.lean#L1037) |  |
+| [`LambertDisjunctivity.IsPlanted.odd`](../NormalityChecker/LambertDisjunctivity.lean#L1052) |  |
+| [`LambertDisjunctivity.IsPlanted.prime_facts`](../NormalityChecker/LambertDisjunctivity.lean#L1054) |  |
+| [`LambertDisjunctivity.IsPlanted.not_dvd_add`](../NormalityChecker/LambertDisjunctivity.lean#L1060) | A planted prime `p_i` divides `m + j` only if `p_i ∣ σ(i) + j`. |
+| [`LambertDisjunctivity.IsPlanted.dvd_P`](../NormalityChecker/LambertDisjunctivity.lean#L1072) |  |
+| [`LambertDisjunctivity.IsPlanted.plantG_dvd`](../NormalityChecker/LambertDisjunctivity.lean#L1080) |  |
+| [`LambertDisjunctivity.IsPlanted.coprime_cofactor`](../NormalityChecker/LambertDisjunctivity.lean#L1091) | The cofactor `u = m / G₀` is coprime to `b₀ = 6 P₀ Q`. |
+| [`LambertDisjunctivity.IsPlanted.card_divisors_eq`](../NormalityChecker/LambertDisjunctivity.lean#L1138) | `τ(m) = W · 2^r · τ(u)`. |
+| [`LambertDisjunctivity.IsPlanted.two_pow_dvd_block`](../NormalityChecker/LambertDisjunctivity.lean#L1170) | Each block coefficient `c(m - s)`, `1 ≤ s ≤ R`, is divisible by `2^R`. |
+| [`LambertDisjunctivity.IsPlanted.gcd_dvd`](../NormalityChecker/LambertDisjunctivity.lean#L1199) | Near-tail gcd control: `gcd(m + j + 1, M₀) ∣ 2 · 3^W` when every planted prime exceeds `R + j + 1`. |
+| [`LambertDisjunctivity.tsum_one_div_two_pow_succ`](../NormalityChecker/LambertDisjunctivity.lean#L1218) |  |
+| [`LambertDisjunctivity.summable_one_div_two_pow_succ`](../NormalityChecker/LambertDisjunctivity.lean#L1223) |  |
+| [`LambertDisjunctivity.tsum_succ_div_two_pow_succ`](../NormalityChecker/LambertDisjunctivity.lean#L1228) |  |
+| [`LambertDisjunctivity.tsum_abs_tail_le`](../NormalityChecker/LambertDisjunctivity.lean#L1244) | **Tail split.** `∑_{j ≥ 0} \|c(m + j + 1)\| 2^{-k(j+1)} ≤ ∑_{j < S₂} τ(m + j + 1) 2^{-(j+1)} + (m + S₂ + 2) 2^{-S₂}`. |
+| [`LambertDisjunctivity.sum_range_one_div_two_pow_succ_le`](../NormalityChecker/LambertDisjunctivity.lean#L1316) | `∑_{j < S} 2^{-(j+1)} ≤ 1`. |
+| [`LambertDisjunctivity.card_divisors_of_squarefree`](../NormalityChecker/LambertDisjunctivity.lean#L1322) |  |
+| [`LambertDisjunctivity.IsPlanted.wordAt_eq`](../NormalityChecker/LambertDisjunctivity.lean#L1338) | **Occurrence of the planted word.** If `m` is planted, its cofactor `u = m/G₀` is squarefree with `τ(u) < 2^{R - r - ℓ - 1}`, the near tail is below `2^r/2`… |
+| [`LambertDisjunctivity.sum_badness_le`](../NormalityChecker/LambertDisjunctivity.lean#L1382) | **Averaging bound (Markov).** Sum over `t < T` of the badness `[u(t) not squarefree] + τ(u(t))/B₁ + (near tail of m₀(t))/B₂`. |
+| [`LambertDisjunctivity.planted_good_shifts`](../NormalityChecker/LambertDisjunctivity.lean#L1446) | **Good shifts of the planted residue.** For the CRT solution `m₁ < M₀` and every `t < T`: the badness is nonnegative, its sum is at most `badBound`, and every… |
+| [`LambertDisjunctivity.exists_occurrence_of_params`](../NormalityChecker/LambertDisjunctivity.lean#L1549) | **Core planting theorem.** Under explicit size conditions on the parameters, some shift `m₀(t) = m★ + M₀ t` (`t < T`) of the CRT solution is good, and the… |
+| [`LambertDisjunctivity.count_occurrences_of_params`](../NormalityChecker/LambertDisjunctivity.lean#L1584) | **Core counting theorem.** If moreover the averaged badness is at most `T/2`, then the word `w` occurs at least `T/2` times among the first `kX` binary digits… |
+| [`LambertDisjunctivity.eventually_mul_pow_four_lt_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L1676) |  |
+| [`LambertDisjunctivity.paramB_le`](../NormalityChecker/LambertDisjunctivity.lean#L1695) |  |
+| [`LambertDisjunctivity.exists_param`](../NormalityChecker/LambertDisjunctivity.lean#L1709) | Choice of the free parameter `r`. |
+| [`LambertDisjunctivity.exists_bertrand_primes`](../NormalityChecker/LambertDisjunctivity.lean#L1744) | Bertrand primes `p_i ∈ (y 2^i, y 2^{i+1}]`. |
+| [`LambertDisjunctivity.plantM_le_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L1755) |  |
+| [`LambertDisjunctivity.sum_Icc_cube_le`](../NormalityChecker/LambertDisjunctivity.lean#L1780) |  |
+| [`LambertDisjunctivity.badness_lt_of_bounds`](../NormalityChecker/LambertDisjunctivity.lean#L1801) | The final real inequality of the averaging step. |
+| [`LambertDisjunctivity.lambertSeries_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1832) | **Unconditional base-2 disjunctivity of every Lambert series `∑ c(m) 2^{-km}` whose coefficients satisfy `IsLambertCoeff` (in particular `τ`, `τ_odd` and… |
+| [`LambertDisjunctivity.erdosBorweinPow_disjunctive_base2`](../NormalityChecker/LambertDisjunctivity.lean#L1907) [GF-57](results.md#gf-57) | **`E(2^k)` is disjunctive in base 2 for every `k ≥ 1`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_disjunctive_base2`](../NormalityChecker/LambertDisjunctivity.lean#L1913) [GF-57](results.md#gf-57) | **`E_odd(2^k)` is disjunctive in base 2 for every `k ≥ 1`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_base2`](../NormalityChecker/LambertDisjunctivity.lean#L1919) [GF-57](results.md#gf-57) | **`E_+(2^k)` is disjunctive in base 2 for every `k ≥ 1`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_one`](../NormalityChecker/LambertDisjunctivity.lean#L1925) | `E_odd(2)` agrees with the repository constant `erdosBorweinOdd = ∑_{m odd} 1/(2^m - 1)`. |
+| [`LambertDisjunctivity.bc37_erdosBorwein_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1951) [GF-57](results.md#gf-57) | **`BC-37`:** the Erdős–Borwein constant `E = ∑ 1/(2^n - 1)` is disjunctive in base 2. |
+| [`LambertDisjunctivity.bc38_erdosBorweinOdd_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1955) [GF-57](results.md#gf-57) | **`BC-38`:** `E_odd = ∑_{n odd} 1/(2^n - 1)` is disjunctive in base 2. |
+| [`LambertDisjunctivity.bc39_erdosBorweinPlus_disjunctive`](../NormalityChecker/LambertDisjunctivity.lean#L1961) [GF-57](results.md#gf-57) | **`BC-39`:** `E_+ = ∑ 1/(2^n + 1)` is disjunctive in base 2. |
+| [`LambertDisjunctivity.lambert_families_word_infinite`](../NormalityChecker/LambertDisjunctivity.lean#L1965) | Every binary word occurs infinitely often in `E(2^k)`, `E_odd(2^k)` and `E_+(2^k)`. |
+| [`LambertDisjunctivity.wordAt_two_pow_eq`](../NormalityChecker/LambertDisjunctivity.lean#L1977) | **Block identity.** A base-`2^s` word of length `L` at position `q` is the binary word of length `sL` at position `sq`. |
+| [`LambertDisjunctivity.wordAt_prefix`](../NormalityChecker/LambertDisjunctivity.lean#L1984) | **Prefix extraction.** |
+| [`LambertDisjunctivity.wordAt_suffix`](../NormalityChecker/LambertDisjunctivity.lean#L1995) | **Suffix extraction.** |
+| [`LambertDisjunctivity.spacerWord_lt`](../NormalityChecker/LambertDisjunctivity.lean#L2031) |  |
+| [`LambertDisjunctivity.wordAt_of_spacer`](../NormalityChecker/LambertDisjunctivity.lean#L2044) | **Spacer alignment.** If the spacer super-word occurs at binary position `n`, then `u` occurs at every position `n + i(m+1)`, `i ≤ j`. |
+| [`LambertDisjunctivity.alignPos_spec`](../NormalityChecker/LambertDisjunctivity.lean#L2072) |  |
+| [`LambertDisjunctivity.wordAt_alignPos`](../NormalityChecker/LambertDisjunctivity.lean#L2080) | **Spacer alignment (quantitative form).** A binary occurrence of `(u 0)^{s-1} u` at position `n` yields the base-`2^s` word `u` at position `alignPos s L n`. |
+| [`LambertDisjunctivity.disjunctive_two_pow_of_disjunctive_two`](../NormalityChecker/LambertDisjunctivity.lean#L2099) | **Binary disjunctivity implies disjunctivity in every radix `2^s`.** |
+| [`LambertDisjunctivity.disjunctive_two_of_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2113) | **Disjunctivity in radix `2^s` implies binary disjunctivity.** |
+| [`LambertDisjunctivity.disjunctive_two_pow_iff`](../NormalityChecker/LambertDisjunctivity.lean#L2130) [GF-57](results.md#gf-57) | **Related-radix equivalence:** for every `s ≥ 1`, disjunctivity in base `2^s` is equivalent to binary disjunctivity. |
+| [`LambertDisjunctivity.erdosBorweinPow_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2135) [GF-57](results.md#gf-57) | **`E(2^k)` is disjunctive in every radix `2^s`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2140) [GF-57](results.md#gf-57) | **`E_odd(2^k)` is disjunctive in every radix `2^s`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_two_pow`](../NormalityChecker/LambertDisjunctivity.lean#L2145) [GF-57](results.md#gf-57) | **`E_+(2^k)` is disjunctive in every radix `2^s`.** |
+| [`LambertDisjunctivity.erdosBorweinPow_disjunctive_nonnormal`](../NormalityChecker/LambertDisjunctivity.lean#L2153) [GF-57](results.md#gf-57) | **`E(2^k)` (`k ≥ 3`) is disjunctive but not normal in every radix `2^s`.** Combines the planting theorem with the kernel-verified simple nonnormality of… |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_nonnormal_two`](../NormalityChecker/LambertDisjunctivity.lean#L2159) [GF-57](results.md#gf-57) | **`E_+(2^k)` (`k ≥ 3`) is disjunctive but not normal in base 2.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_disjunctive_nonnormal_four`](../NormalityChecker/LambertDisjunctivity.lean#L2165) [GF-57](results.md#gf-57) | **`E_+(2^k)` (`k ≥ 3`) is disjunctive but not normal in base 4.** |
+| [`LambertDisjunctivity.badBound_le_half`](../NormalityChecker/LambertDisjunctivity.lean#L2173) | The averaged badness is at most `T/2` under logarithmic size conditions. |
+| [`LambertDisjunctivity.tendsto_nat_log_two`](../NormalityChecker/LambertDisjunctivity.lean#L2209) |  |
+| [`LambertDisjunctivity.eventually_two_mul_add_le_two_pow_half`](../NormalityChecker/LambertDisjunctivity.lean#L2213) |  |
+| [`LambertDisjunctivity.sum_Icc_sqrt_le`](../NormalityChecker/LambertDisjunctivity.lean#L2226) |  |
+| [`LambertDisjunctivity.pow_conditions_of_bound`](../NormalityChecker/LambertDisjunctivity.lean#L2246) |  |
+| [`LambertDisjunctivity.div_two_pow_le_half_div`](../NormalityChecker/LambertDisjunctivity.lean#L2267) |  |
+| [`LambertDisjunctivity.wordCount_ge_of_logs`](../NormalityChecker/LambertDisjunctivity.lean#L2292) | **Quantitative core.** Under logarithmic size conditions on `X`, the word `w` occurs at least `X / 2^{B + 3}` times among the first `kX` binary digits, where… |
+| [`LambertDisjunctivity.lambertSeries_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2437) | **Quantitative base-2 occurrence bound.** For every word `w` of length `ℓ`, there is a constant `c₀` such that, for all large `X`, the word occurs at least `X… |
+| [`LambertDisjunctivity.wordCount_mono`](../NormalityChecker/LambertDisjunctivity.lean#L2459) |  |
+| [`LambertDisjunctivity.lambertSeries_wordCount_ge_prefix`](../NormalityChecker/LambertDisjunctivity.lean#L2467) | **Quantitative base-2 occurrence bound in prefix form.** For every word `w` of length `ℓ` there is a constant `C` with `wordCount ≥ N / 2^{C (⌊log₂ ⌊log₂ N⌋⌋… |
+| [`LambertDisjunctivity.wordCount_spacer_le`](../NormalityChecker/LambertDisjunctivity.lean#L2528) | **Quantitative spacer transfer (T3).** For every real `x`, `s ≥ 1` and `N`: `#{binary occurrences of (u 0)^{s-1} u starting below sN} ≤ s · #{base-2^s… |
+| [`LambertDisjunctivity.wordCount_two_pow_ge_spacer`](../NormalityChecker/LambertDisjunctivity.lean#L2575) | Real form of the quantitative transfer: `Occ_{2^s}(v) ≥ Occ_2(w*)/s`. |
+| [`LambertDisjunctivity.lambertSeries_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2590) | **Quantitative base-`2^s` bound for every `IsLambertCoeff` series.** Every base-`2^s` word of length `L` occurs at least `N / 2^{C (⌊log₂⌊log₂(sN)⌋⌋ + 1)⁴}`… |
+| [`LambertDisjunctivity.erdosBorweinPow_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2612) | **Quantitative binary occurrence bound for `E(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2619) | **Quantitative binary occurrence bound for `E_odd(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2626) | **Quantitative binary occurrence bound for `E_+(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPow_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2633) | **Quantitative base-`2^s` occurrence bound for `E(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2641) | **Quantitative base-`2^s` occurrence bound for `E_odd(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_two_pow_ge`](../NormalityChecker/LambertDisjunctivity.lean#L2649) | **Quantitative base-`2^s` occurrence bound for `E_+(2^k)`.** |
+| [`LambertDisjunctivity.erdosBorweinPow_eq_tsum_divisors`](../NormalityChecker/LambertDisjunctivity.lean#L2658) |  |
+| [`LambertDisjunctivity.erdosBorweinOddPow_eq_tsum_oddDivisors`](../NormalityChecker/LambertDisjunctivity.lean#L2662) |  |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_eq_tsum_aPlus`](../NormalityChecker/LambertDisjunctivity.lean#L2667) |  |
+| [`LambertDisjunctivity.natLog_two_mul_log_le`](../NormalityChecker/LambertDisjunctivity.lean#L2673) |  |
+| [`LambertDisjunctivity.eventually_two_pow_loglog_le_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2681) | `2^{C (⌊log₂⌊log₂ N⌋⌋ + 1)⁴} ≤ exp(16 C (log log N)⁴)` for all large `N`. |
+| [`LambertDisjunctivity.lambertSeries_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2730) | **Quantitative occurrence bound, exponential form.** For every `IsLambertCoeff` series and every binary word there is `C > 0` with `wordCount ≥ N exp(-C (log… |
+| [`LambertDisjunctivity.erdosBorweinPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2757) [GF-57](results.md#gf-57) | **`E(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
+| [`LambertDisjunctivity.erdosBorweinOddPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2765) [GF-57](results.md#gf-57) | **`E_odd(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
+| [`LambertDisjunctivity.erdosBorweinPlusPow_wordCount_ge_exp`](../NormalityChecker/LambertDisjunctivity.lean#L2773) [GF-57](results.md#gf-57) | **`E_+(2^k)`: at least `N exp(-C (log log N)⁴)` occurrences of every binary word.** |
+
+### LambertTransitionWindows
+
+[`NormalityChecker/LambertTransitionWindows.lean`](../NormalityChecker/LambertTransitionWindows.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertTransitionWindows.dead_count_add_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L41) | The carry recurrence makes every nondead column use at least one unit of digit or outgoing carry. |
+| [`LambertTransitionWindows.dead_of_zero_digits`](../NormalityChecker/LambertTransitionWindows.lean#L64) | A dead column followed by zero digits stays dead throughout that window. |
+| [`LambertTransitionWindows.dead_count_le_void_add_exits`](../NormalityChecker/LambertTransitionWindows.lean#L94) | An occupied forward window from a dead column forces an exit from zero to one. |
+| [`LambertTransitionWindows.rawColumn_le_log2`](../NormalityChecker/LambertTransitionWindows.lean#L200) | A column has at most logarithmically many candidate source sites. |
+| [`LambertTransitionWindows.sum_rawColumn_le`](../NormalityChecker/LambertTransitionWindows.lean#L216) | A prefix can only receive bits from the first `(N + log₂ N) / k` sources. |
+| [`LambertTransitionWindows.leastArrival_mem_sourceColumns`](../NormalityChecker/LambertTransitionWindows.lean#L242) | The auxiliary sieve arrival is one of the ordinary coefficient's arrivals. |
+| [`LambertTransitionWindows.hasLeastArrival_iff`](../NormalityChecker/LambertTransitionWindows.lean#L267) |  |
+| [`LambertTransitionWindows.erdosBorweinPow_eq_columnTail`](../NormalityChecker/LambertTransitionWindows.lean#L328) | Gathering the coefficient bits by their destination column preserves the real series. |
+| [`LambertTransitionWindows.carry_step`](../NormalityChecker/LambertTransitionWindows.lean#L371) | Nonnegative raw columns satisfy the carry recurrence for the actual binary digits, including terminating expansions. |
+| [`LambertTransitionWindows.erdosBorweinPow_carry_step`](../NormalityChecker/LambertTransitionWindows.lean#L404) | The raw columns and carries of the divisor series recover its binary digits. |
+| [`LambertTransitionWindows.carry_le_log2_add`](../NormalityChecker/LambertTransitionWindows.lean#L438) | The residual carry at a prefix boundary is at most logarithmic, up to a universal constant from the geometric tail. |
+| [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_ge`](../NormalityChecker/LambertTransitionWindows.lean#L529) | For any fixed width whose auxiliary void fraction is eventually at most `1/16`, the lower binary transition frequency is at least `1/(8G)`. |
+| [`LambertTransitionWindows.erdosBorwein_four_transitionDensity`](../NormalityChecker/LambertTransitionWindows.lean#L567) [GF-106](results.md#gf-106) | The ordinary value `E(4)` has a positive lower binary transition frequency under the two arithmetic inputs above. |
+| [`LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one`](../NormalityChecker/LambertTransitionWindows.lean#L574) [GF-106](results.md#gf-106) | The same inputs give strict upper binary discrepancy for `E(4)`. |
+| [`LambertTransitionWindows.binary_exit_count_balance`](../NormalityChecker/LambertTransitionWindows.lean#L581) [GF-113](results.md#gf-113) | Zero-to-one and one-to-zero counts differ by the endpoint digit change. |
+| [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget`](../NormalityChecker/LambertTransitionWindows.lean#L598) [GF-113](results.md#gf-113) | A single numerical budget for raw mass, terminal carry and empty windows controls the lower transition density without separately rounding the inputs. |
+| [`LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656) [GF-116](results.md#gf-116) [GF-117](results.md#gf-117) | Disjoint groups of radix-many raw arrivals each cost one unit of carry, even when several groups land at the same column. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L687) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L731) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
+
 ### LogarithmBands
 
 [`NormalityChecker/LogarithmBands.lean`](../NormalityChecker/LogarithmBands.lean)
@@ -2925,6 +4390,66 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`corrected_critical_shift`](../NormalityChecker/OrderedTail.lean#L294) |  |
 | [`correctedPrefix_normal`](../NormalityChecker/OrderedTail.lean#L305) |  |
 
+### PellOstrowskiOrbit
+
+[`NormalityChecker/PellOstrowskiOrbit.lean`](../NormalityChecker/PellOstrowskiOrbit.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`PellOstrowski.pell_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L65) |  |
+| [`PellOstrowski.pell_strictMono`](../NormalityChecker/PellOstrowskiOrbit.lean#L80) |  |
+| [`PellOstrowski.pell_ge_id`](../NormalityChecker/PellOstrowskiOrbit.lean#L83) |  |
+| [`PellOstrowski.halfPell_odd`](../NormalityChecker/PellOstrowskiOrbit.lean#L87) | Every half-companion Pell number `H_j` is odd. |
+| [`PellOstrowski.silverInv_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L103) |  |
+| [`PellOstrowski.silverInv_lt_half`](../NormalityChecker/PellOstrowskiOrbit.lean#L106) |  |
+| [`PellOstrowski.silverInv_lt_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L109) |  |
+| [`PellOstrowski.silverRatio_mul_silverInv`](../NormalityChecker/PellOstrowskiOrbit.lean#L112) |  |
+| [`PellOstrowski.silverInv_sq_add_two_mul`](../NormalityChecker/PellOstrowskiOrbit.lean#L115) |  |
+| [`PellOstrowski.silverInv_sq_eq`](../NormalityChecker/PellOstrowskiOrbit.lean#L118) |  |
+| [`PellOstrowski.pell_binet_error`](../NormalityChecker/PellOstrowskiOrbit.lean#L152) | Binet error identity: `H_{j-1} - P_j √2 = (-s)^j` for every `j ≥ 1`. |
+| [`PellOstrowski.pellRep_sum_lt`](../NormalityChecker/PellOstrowskiOrbit.lean#L207) | Any legal Pell–Ostrowski digit prefix strictly below index `n ≥ 1` sums to `< P_n`. |
+| [`PellOstrowski.pellRep_unique`](../NormalityChecker/PellOstrowskiOrbit.lean#L248) [GF-68](results.md#gf-68) | Uniqueness of canonical Pell–Ostrowski representations. |
+| [`PellOstrowski.pellRep_exists`](../NormalityChecker/PellOstrowskiOrbit.lean#L299) [GF-68](results.md#gf-68) | Greedy existence of a canonical Pell–Ostrowski representation supported strictly below `M + 1`. |
+| [`PellOstrowski.pellDigits_isPellRep`](../NormalityChecker/PellOstrowskiOrbit.lean#L407) |  |
+| [`PellOstrowski.pellDigits_spec`](../NormalityChecker/PellOstrowskiOrbit.lean#L410) |  |
+| [`PellOstrowski.pellDigits_eq_of_isPellRep`](../NormalityChecker/PellOstrowskiOrbit.lean#L413) |  |
+| [`PellOstrowski.pellDigits_support_nonempty`](../NormalityChecker/PellOstrowskiOrbit.lean#L417) |  |
+| [`PellOstrowski.leastPellIndex_zero`](../NormalityChecker/PellOstrowskiOrbit.lean#L437) |  |
+| [`PellOstrowski.pos_of_leastPellIndex_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L440) |  |
+| [`PellOstrowski.pellDigits_leastPellIndex_ne_zero`](../NormalityChecker/PellOstrowskiOrbit.lean#L446) |  |
+| [`PellOstrowski.leastPellIndex_pos`](../NormalityChecker/PellOstrowskiOrbit.lean#L452) |  |
+| [`PellOstrowski.pellDigits_eq_zero_of_lt_leastPellIndex`](../NormalityChecker/PellOstrowskiOrbit.lean#L459) |  |
+| [`PellOstrowski.leastPellIndex_eq_of_isPellRep`](../NormalityChecker/PellOstrowskiOrbit.lean#L474) |  |
+| [`PellOstrowski.pell_signed_error`](../NormalityChecker/PellOstrowskiOrbit.lean#L574) | Signed Pell error envelope: `Z - M√2 = (-s)^k * S` with `(c_k - 1) + s < S < c_k + s`. |
+| [`PellOstrowski.pell_signed_error_bracket`](../NormalityChecker/PellOstrowskiOrbit.lean#L639) | Explicit signed error bracket: `((c_k - 1) + s) * s^k < (-1)^k * (Z - M√2) < (c_k + s) * s^k`. |
+| [`PellOstrowski.pell_ostrowski_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L717) [GF-68](results.md#gf-68) | **Two-sided Pell–Ostrowski distance sandwich (`GF-62` Thm 6.1(1)):** `s^(k+1) < ‖M√2‖ < s^(k-1)` for every positive integer `M`, including the wrap check at… |
+| [`PellOstrowski.pell_subband_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L778) | Disjoint sub-bands at `√2 · s^k` for `k ≥ 2`, separating `c_k = 1` from `c_k = 2`. |
+| [`PellOstrowski.pell_floor_formula`](../NormalityChecker/PellOstrowskiOrbit.lean#L819) [GF-68](results.md#gf-68) | **Exact floor formula (`GF-62` Thm 6.1(2)):** `⌊M √2⌋ = ∑ c_j H_{j-1} - [k_Pell(M) even]`. |
+| [`PellOstrowski.pell_floor_mod_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L867) | The finite Pell–Ostrowski parity calculation recovers `⌊M √2⌋ mod 2` for every `M ≥ 1`. |
+| [`PellOstrowski.pell_binary_digit_parity`](../NormalityChecker/PellOstrowskiOrbit.lean#L875) [GF-68](results.md#gf-68) | **Exact binary digit parity readout at `M = 2^(n+1)` (`GF-62` Thm 6.1(2)):** |
+| [`PellOstrowski.pell_bit_readout`](../NormalityChecker/PellOstrowskiOrbit.lean#L884) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | Binary digit `n` (0-indexed) of `√2` equals the parity readout at `M = 2^(n+1)`. |
+| [`PellOstrowski.pell_fract_band`](../NormalityChecker/PellOstrowskiOrbit.lean#L936) | Exact fractional-part bands indexed by `k = leastPellIndex M`. |
+| [`PellOstrowski.pell_k_eq_one_iff`](../NormalityChecker/PellOstrowskiOrbit.lean#L966) | **Audit 3 exact `k_Pell = 1` interval characterization:** `k_Pell(M) = 1 ↔ 3 - 2√2 < {M√2} < 2 - √2`. |
+| [`PellOstrowski.pell_same_shift_cutoff_of_turnDistance`](../NormalityChecker/PellOstrowskiOrbit.lean#L995) | Any positive multiple `M` with `‖M√2‖ ≥ 1/4` has `k_Pell(M) ≤ 2`. |
+| [`PellOstrowski.pell_same_shift_transition_cutoff`](../NormalityChecker/PellOstrowskiOrbit.lean#L1007) [GF-68](results.md#gf-68) | **Same-shift transition cutoff `k_Pell ≤ 2` (`GF-62` Thm 6.1(3)):** every binary transition at shift `n` forces `k_Pell(2^n) ≤ 2`. |
+| [`PellOstrowski.pell_k_two_transition_exists`](../NormalityChecker/PellOstrowskiOrbit.lean#L1022) | Sharpness of the same-shift transition cutoff `k_Pell ≤ 2`: `2^2 = 2 P_2` is a binary transition with `k_Pell(2^2) = 2` and `‖2^2 √2‖ > 1/4`. |
+| [`PellOstrowski.pell_one_step_to_k_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1050) [GF-68](results.md#gf-68) | **Audit 3 one-step descent to `k_Pell = 1`:** every binary transition at shift `n` forces `k_Pell(2^n) = 1` or `k_Pell(2^(n+1)) = 1`. |
+| [`PellOstrowski.groundPellFrequency_eq_smallPellFrequency_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1107) |  |
+| [`PellOstrowski.groundPellFrequency_transition_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L1130) | Explicit finite-sample two-sided comparison between binary transitions and `k_Pell(2^n) = 1`. |
+| [`PellOstrowski.smallPellFrequency_two_transition_bounds`](../NormalityChecker/PellOstrowskiOrbit.lean#L1169) | Explicit finite-sample two-sided comparison between binary transitions and `k_Pell(2^n) ≤ 2`. |
+| [`PellOstrowski.asymptoticDiscrepancy_lt_one_iff`](../NormalityChecker/PellOstrowskiOrbit.lean#L1207) | Equivalence between `asymptoticDiscrepancy x < 1` and uniform eventual strict gap `∃ c < 1, ∀ᶠ N, radixDiscrepancy 2 x N ≤ c`. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_k_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1237) [GF-68](results.md#gf-68) | **Audit 3 sharper density equivalence at `K = 1`:** `D⁺(√2; 2) < 1 ↔ k_Pell(2^n) = 1` on a set of positive lower density. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_ground_density`](../NormalityChecker/PellOstrowskiOrbit.lean#L1259) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) [GF-82](results.md#gf-82) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of Audit 3's `k_Pell(2^n) = 1` density criterion. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_k_le_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1266) [GF-68](results.md#gf-68) | Explicit `radixDiscrepancy 2 (Real.sqrt 2)` form of the `k_Pell(2^n) ≤ 2` density criterion. |
+| [`PellOstrowski.sqrtTwo_discrepancy_iff_small_pell_index`](../NormalityChecker/PellOstrowskiOrbit.lean#L1286) | Equivalence across arbitrary bounded Pell–Ostrowski index cutoffs `K ≥ 1`. |
+| [`PellOstrowski.pell_doubling_descent_ge_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1362) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 exact doubling descent law for `k_Pell(M) ≥ 3`:** `k_Pell(2M) = k_Pell(M) - 2` or `k_Pell(2M) = k_Pell(M)`. |
+| [`PellOstrowski.pell_doubling_descent_ge_three_digit_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1473) | When `k_Pell(M) ≥ 3` and the leading digit is `c_k = 2`, doubling forces strict descent `k_Pell(2M) = k_Pell(M) - 2`. |
+| [`PellOstrowski.pell_doubling_descent_eq_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1526) [GF-68](results.md#gf-68) | **Track E3 exact doubling descent law for `k_Pell(M) = 2`:** `k_Pell(2M) = 1` or `k_Pell(2M) = 2` (in particular `k_Pell(2M) ≤ 2`). |
+| [`PellOstrowski.pell_doubling_descent_eq_two_digit_two`](../NormalityChecker/PellOstrowskiOrbit.lean#L1558) | When `k_Pell(M) = 2` and `c_2 = 2`, doubling forces `k_Pell(2M) = 1`. |
+| [`PellOstrowski.pell_doubling_max_dwell_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1595) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 max dwell bound:** for any `k = k_Pell(M) ≥ 2`, the doubling orbit can remain at `k` for at most `3` consecutive steps (i.e. |
+| [`PellOstrowski.pell_doubling_unbounded_jump_from_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1685) [GF-68](results.md#gf-68) | **Unbounded upward jumps exclusively from `k_Pell = 1`:** for every `k' ≥ 1`, there exists `M > 0` with `k_Pell(M) = 1` and `k_Pell(2M) = k'`. |
+| [`PellOstrowski.pell_orbit_jump_sixty_four`](../NormalityChecker/PellOstrowskiOrbit.lean#L1792) [GF-68](results.md#gf-68) | Concrete doubling jump directly on the `2^n` orbit: `2^6 = 64 = P₁ + P₃ + 2 P₅` (`k_Pell = 1`) jumps to `2^7 = 128 = 2 P₅ + P₆` (`k_Pell = 5`). |
+
 ### PrimeCancellation
 
 [`NormalityChecker/PrimeCancellation.lean`](../NormalityChecker/PrimeCancellation.lean)
@@ -3021,6 +4546,25 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`StrideResidueReturns.actual_split`](../NormalityChecker/StrideResidueReturns.lean#L207) |  |
 | [`StrideResidueReturns.actual_regular_digit`](../NormalityChecker/StrideResidueReturns.lean#L217) [CC-15](results.md#cc-15) | A common numerator and an invertible denominator simultaneously represent the rational prime-free sum and its finite-field value. |
 | [`StrideResidueReturns.logarithm_window`](../NormalityChecker/StrideResidueReturns.lean#L260) [CC-15](results.md#cc-15) | Any given residue occurs at most six times the one-phase bound in T positions of any p-block of the actual two-stride p-regular digits. |
+
+### TaylorInnovationTails
+
+[`NormalityChecker/TaylorInnovationTails.lean`](../NormalityChecker/TaylorInnovationTails.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`TaylorInnovationTails.reciprocal_expansion`](../NormalityChecker/TaylorInnovationTails.lean#L20) | Finite reciprocal expansion with its signed remainder. |
+| [`TaylorInnovationTails.geometricMoment_initial`](../NormalityChecker/TaylorInnovationTails.lean#L39) |  |
+| [`TaylorInnovationTails.hasSum_geometricMoment`](../NormalityChecker/TaylorInnovationTails.lean#L65) | The recurrence computes exactly the infinite moments, with index `j + 1` in Lean. |
+| [`TaylorInnovationTails.hasSum_logTwo_tail`](../NormalityChecker/TaylorInnovationTails.lean#L126) | The exact tail at depth `m`, with its common factor `2⁻ᵐ` removed. |
+| [`TaylorInnovationTails.scaled_tail_expansion`](../NormalityChecker/TaylorInnovationTails.lean#L164) [GF-98](results.md#gf-98) | The actual scaled `ln 2` tail equals its rational approximation plus an alternating-sign error. |
+| [`TaylorInnovationTails.scaled_tail_error_le`](../NormalityChecker/TaylorInnovationTails.lean#L216) [GF-98](results.md#gf-98) | The arbitrary-depth error bound with denominator `m^(J+1)`. |
+| [`TaylorInnovationTails.frontier_tail_error_le`](../NormalityChecker/TaylorInnovationTails.lean#L258) [GF-98](results.md#gf-98) | Uniform explicit `O(n⁻ᴶ)` error at every nonnegative frontier offset. |
+| [`TaylorInnovationTails.neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L287) | In the alphabet `{0, 1, 2}`, an all-ones window is characterized by its integer endpoint difference. |
+| [`TaylorInnovationTails.rat_neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L318) | The ternary criterion written solely in terms of rational approximants and floors. |
+| [`TaylorInnovationTails.calibrated_neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L326) | Calibration supplies the alphabet for the rational endpoint criterion. |
+| [`TaylorInnovationTails.gf88_calibrated`](../NormalityChecker/TaylorInnovationTails.lean#L351) | The GF-88 offset-two frontier is a monotone calibrated lower approximation. |
+| [`TaylorInnovationTails.gf88_neutral_window_iff_endpoint`](../NormalityChecker/TaylorInnovationTails.lean#L381) [GF-98](results.md#gf-98) | The actual GF-88 neutral window is exactly the offset-two rational endpoint relation, for any window length and starting shift. |
 
 ### TransitionWindows
 

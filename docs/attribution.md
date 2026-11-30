@@ -4,6 +4,8 @@
 
 The research is AI-assisted. The repository owner directed the project, chose its questions and decided what to publish. Large language models, used both as conversational assistants and as autonomous coding agents, proposed conjectures and proof strategies, wrote the human-readable proofs, the Lean formalizations, the exact-arithmetic scripts and this documentation, and compared the results with the literature. Every Lean proof was checked by the Lean kernel; the written proofs and literature comparisons were produced in the same process and have not been reviewed by mathematicians outside the project. The research conversation that guided the early phases is [shared publicly](https://chatgpt.com/share/6b04aebe-d930-83e9-9175-772054b7d221), and the [commit history](https://github.com/eldernos/MathematicsResearch/commits/main) records every step.
 
+The owner directed the investigation of how digits form and change while rational approximations converge, and proposed combining arithmetic information from several representations. Those directions helped shape the convergence and constraint-synthesis studies. The proof and implementation contributions are documented by research stage and manuscript. [Research framework](framework.md) · [Phase 33 assignment ledger](../notes/phase33/research-ledger.md)
+
 Models from several providers also reviewed drafts and proofs against one another. That cross-model review found errors that were corrected, but it is not independent human peer review, and human specialist review is outstanding. [Research process](../README.md#how-the-research-was-done)
 
 The author of the manuscripts-v2.0.0 manuscripts is Christopher Anderson, Independent Researcher. The project has no institutional affiliation and no external endorsement. The only contact route is the [issue tracker](https://github.com/eldernos/MathematicsResearch/issues); no email address, ORCID or other affiliation is published. The manuscripts in [papers/](../papers/README.md) are drafts; none has been peer reviewed or accepted.
@@ -23,7 +25,7 @@ Verification does **not** establish:
 
 ### Release `manuscripts-v2.0.0`
 
-Cite a manuscript by author, title, version and release tag. The author of the v2 manuscripts is Christopher Anderson, Independent Researcher. The release is a **candidate** until the owner publishes the tag, and no DOI has been issued. A BibTeX entry for every current manuscript is in [papers/BIBLIOGRAPHY.bib](../papers/BIBLIOGRAPHY.bib), and the repository itself is described by [CITATION.cff](../CITATION.cff), which GitHub shows under "Cite this repository". Paper III is retained at version 1.1 in this release. The manuscripts are preprint drafts and have not been peer reviewed.
+Cite a manuscript by author, title, version and release tag. The author of the v2 manuscripts is Christopher Anderson, Independent Researcher. The release `manuscripts-v2.0.0` was published on 26 November 2026, and no DOI has been issued. A BibTeX entry for every current manuscript is in [papers/BIBLIOGRAPHY.bib](../papers/BIBLIOGRAPHY.bib), and the repository itself is described by [CITATION.cff](../CITATION.cff), which GitHub shows under "Cite this repository". Paper III is included in `manuscripts-v2.0.0` as the version 1.2 named-author edition (its archived version 1.1 stays unchanged at `manuscripts-v1.1.0`). The manuscripts are preprint drafts and have not been peer reviewed.
 
 ```bibtex
 @unpublished{anderson-stoneham-polynomials-v2,

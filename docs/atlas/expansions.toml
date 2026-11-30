@@ -1,0 +1,1056 @@
+# Expansion atlas (Phase 27 Track A, H5). Format: docs/atlas/SCHEMA.md.
+# Validated by: python -B scripts/phase27_expansion_atlas.py
+# The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+
+[meta]
+schema_version = 1
+status_as_of = "Phase 28"
+family_count = 13
+record_count = 45
+
+# ---------------------------------------------------------------------------
+# 1. Taylor and rational-coefficient power series
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-01"
+name = "Mercator–Euler series for ln 2"
+family = "taylor"
+formula = "ln 2 = Σ_{n ≥ 1} 1/(n 2ⁿ), the value of −ln(1 − z) at z = 1/2"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 2 and its powers; the factor 2^{−n} is native to base 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term n is inserted at binary position n"
+denominator_structure = "R4_dense_all_prime: the coefficient 1/n contributes the odd part of n, so every odd prime p ≤ N enters the prefix denominator with depth up to ⌊log_p N⌋"
+convergence_rate = "geometric: 0 < ln 2 − X_N ≤ 1/((N + 1) 2^N)"
+carry_properties = "rational_periodic: each term 1/n has an eventually periodic binary expansion of period ord_{n′}(2) (n′ the odd part of n); there are no integer carries"
+equivalence_class = ["value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-42", "value:EA-43"]
+transfer_theorems = ["CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-19", "GF-50"]
+barriers = ["CC-02: the denominator rate 1/2 is optimal among finite dyadic logarithm identities", "CC-50: window–denominator barrier for pole-integral approximations", "AC-10: accurate polynomial-denominator models are rare on a fixed schedule", "A4.5: a radix-primary insertion ratio above 3.574554, in particular every Stoneham-like ratio ≥ 4, is excluded by μ(ln 2) ≤ 3.57455391", "A4.2: the generating function −ln(1 − z) is D-finite with coefficients 1/n of size at most 1 but not globally bounded (for any A, B a prime p ∤ AB gives B A^p/p ∉ ℤ); this is the non-globally-bounded alternative of the dichotomy, realized here by all-prime denominators"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base. In base 2: at least (0.3806 − o(1)) log₂ N digit transitions among the first N digits (GF-50; CC-05 gives 0.1966 log₂ N), and D⁺ < 1 is equivalent to a positive density of transitions (CC-04)."
+evidence_level = "Open"
+sources = ["N. Mercator, Logarithmotechnia (1668)", "L. Euler, Introductio in analysin infinitorum (1748)", "R. Marcovecchio, Acta Arith. 139 (2009) 147–184: μ(ln 2) ≤ 3.57455391"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_taylor: exact truncation plus the tail bound 1/((K + 1) 2^K) against an independent artanh enclosure of ln 2"
+check = "ln2_taylor"
+
+[[expansion]]
+id = "EA-02"
+name = "Factorial series for e"
+family = "taylor"
+formula = "e = Σ_{k ≥ 0} 1/k!, the value of exp(z) at z = 1"
+target = "e"
+benchmarks = ["BC-16"]
+radix_compatibility = "radix_free: no geometric factor; the denominators k! eventually contain every prime"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term k contributes at radix scale log_b k!, about k log_b k"
+denominator_structure = "R4_dense_all_prime: v_p(k!) = (k − s_p(k))/(p − 1), so every prime enters with depth growing linearly"
+convergence_rate = "factorial: 0 < e − X_K ≤ 2/(K + 1)!"
+carry_properties = "rational_periodic: the terms 1/k! have eventually periodic radix expansions with periods growing with k"
+equivalence_class = ["value:EA-28"]
+transfer_theorems = ["CC-09", "GF-47", "AC-11"]
+barriers = ["GF-47: reset and bounded-perturbation barriers for e", "A4.5: since μ(e) = 2, every radix-primary insertion ratio above 2 is excluded", "A4.2: exp(z) is D-finite with denominators k!, outside every globally bounded class"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base. μ(e) = 2 yields only about log N binary transitions among the first N digits."
+evidence_level = "Open"
+sources = ["L. Euler, Introductio in analysin infinitorum (1748)", "C. Hermite, C. R. Acad. Sci. Paris 77 (1873): transcendence of e"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check e_taylor: the factorial series enclosure against the Euler continued fraction convergents"
+check = "e_taylor"
+
+[[expansion]]
+id = "EA-03"
+name = "Gregory series for arctan(1/2)"
+family = "taylor"
+formula = "arctan(1/2) = Σ_{k ≥ 0} (−1)^k/((2k + 1) 2^{2k+1})"
+target = "arctan(1/2)"
+benchmarks = ["BC-13"]
+radix_compatibility = "single_radix: base 2 and base 4"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term k is inserted at binary position 2k + 1"
+denominator_structure = "R4_dense_all_prime: every odd prime divides some 2k + 1, with depth up to ⌊log_p(2K + 1)⌋"
+convergence_rate = "geometric: |arctan(1/2) − X_K| ≤ 1/((2K + 3) 2^{2K+3})"
+carry_properties = "rational_periodic: signed terms with periodic binary expansions; borrows propagate through the alternating signs"
+equivalence_class = []
+transfer_theorems = ["CC-12"]
+barriers = ["A4.2: arctan(z) is D-finite but not globally bounded (denominators 2k + 1)", "EXT: arctan(1/2) = π/4 − arctan(1/3) ties its digits to π through a foreign-radix identity"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["J. Gregory, letter to Collins (1671)", "J. Machin, in W. Jones, Synopsis palmariorum matheseos (1706)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check arctan_half: alternating-series enclosure against π/4 − arctan(1/3) from Machin's formula"
+check = "arctan_half"
+
+# ---------------------------------------------------------------------------
+# 2. BBP and Bellard digit-extraction series
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-04"
+name = "Bailey–Borwein–Plouffe series for π"
+family = "bbp"
+formula = "π = Σ_{k ≥ 0} 16^{−k} (4/(8k + 1) − 2/(8k + 4) − 1/(8k + 5) − 1/(8k + 6))"
+target = "π"
+benchmarks = ["BC-08", "BF-24"]
+radix_compatibility = "single_radix: base 16, hence bases 2, 4 and 8 via m_k = 4k"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term k is inserted at hexadecimal position k (binary position 4k)"
+denominator_structure = "R4_dense_all_prime: the denominators 8k + j (j = 1, 4, 5, 6) contain every odd prime with depth up to log_p(8K)"
+convergence_rate = "geometric: |π − X_K| ≤ (4/15) 16^{−K}"
+carry_properties = "rational_periodic: four rational terms per hexadecimal digit, each with periodic expansion; this is what makes digit extraction possible"
+equivalence_class = ["value:EA-05", "value:EA-08", "value:EA-13", "value:EA-44"]
+transfer_theorems = ["CC-08", "CC-12", "SY-21"]
+barriers = ["SY-21: reduced denominator rates for BBP and Bellard prefixes", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8", "EXT: Bailey–Crandall (2001) reduce base-16 normality of π to the unproved Hypothesis A on a chaotic dynamical system (Conditional)"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base. The finite irrationality exponent μ(π) ≤ 7.1032 yields at least a constant times log N binary transitions. Base-16 normality is Conditional on Bailey–Crandall Hypothesis A."
+evidence_level = "Open"
+sources = ["D. Bailey, P. Borwein, S. Plouffe, Math. Comp. 66 (1997) 903–913", "D. Bailey, R. Crandall, Experiment. Math. 10 (2001) 175–190", "D. Zeilberger, W. Zudilin, Moscow J. Combin. Number Theory 9 (2020): μ(π) ≤ 7.103205"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi_bbp: exact truncation with the geometric tail bound against Machin's formula"
+check = "pi_bbp"
+
+[[expansion]]
+id = "EA-05"
+name = "Bellard series for π"
+family = "bbp"
+formula = "π = 2^{−6} Σ_{n ≥ 0} ((−1)^n/2^{10n}) (−2^5/(4n + 1) − 1/(4n + 3) + 2^8/(10n + 1) − 2^6/(10n + 3) − 2^2/(10n + 5) − 2^2/(10n + 7) + 1/(10n + 9))"
+target = "π"
+benchmarks = ["BC-08", "BF-24"]
+radix_compatibility = "single_radix: base 2^10 = 1024, hence base 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term n is inserted at binary position 10n"
+denominator_structure = "R4_dense_all_prime: denominators 4n + 1, 4n + 3 and 10n + j for odd j"
+convergence_rate = "geometric: |π − X_K| ≤ (362/64)(1024/1023) 2^{−10(K+1)}"
+carry_properties = "rational_periodic: seven rational terms per block of ten binary digits, with alternating block signs"
+equivalence_class = ["value:EA-04", "value:EA-08", "value:EA-13", "value:EA-44"]
+transfer_theorems = ["SY-21"]
+barriers = ["SY-21: reduced denominator rates for BBP and Bellard prefixes", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["F. Bellard, A new formula to compute the n-th binary digit of π (1997)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi_bellard: exact truncation with the block tail bound against Machin's formula"
+check = "pi_bellard"
+
+[[expansion]]
+id = "EA-06"
+name = "Bailey–Borwein–Plouffe series for π²"
+family = "bbp"
+formula = "π² = (9/8) Σ_{k ≥ 0} 64^{−k} (16/(6k + 1)² − 24/(6k + 2)² − 8/(6k + 3)² − 6/(6k + 4)² + 1/(6k + 5)²)"
+target = "π²"
+benchmarks = ["BC-12", "BF-24"]
+radix_compatibility = "single_radix: base 64, hence bases 2, 4 and 8"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term k is inserted at binary position 6k"
+denominator_structure = "R4_dense_all_prime: termwise, the squared linear denominators (6k + j)² give every prime even depth: a prime p ≥ 5 first enters at k = ⌊p/6⌋ (p = 6k + 1 or 6k + 5), where the prefix has p-depth exactly 2, and the prime 3 enters only through 6k + 3 = 3(2k + 1), whose factor 9 cancels against the prefactor 9/8, leaving termwise 3-depth exactly 2 v_3(2k + 1); prefix depths are depths of sums and need not be even (the prefix through k = 8 has 5-depth 1)"
+convergence_rate = "geometric: |π² − X_K| ≤ (9/8)(55)(64/63) 64^{−K−1}"
+carry_properties = "rational_periodic: five rational terms per block of six binary digits"
+equivalence_class = []
+transfer_theorems = []
+barriers = ["A4.5: μ(π²) ≤ 5.095412 excludes every radix-primary insertion ratio ≥ 6", "A4.2: polylogarithmic generating functions are D-finite but not globally bounded"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["D. Bailey, P. Borwein, S. Plouffe, Math. Comp. 66 (1997) 903–913", "W. Zudilin, Ann. Math. Québec 38 (2014) 101–117: μ(ζ(2)) ≤ 5.095412"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi2_bbp: exact truncation against the square of the Machin enclosure, the termwise 3-depths 2 v_3(2k + 1), the first appearance of every prime 5 ≤ p ≤ 337 with prefix depth 2, and an odd prefix depth"
+check = "pi2_bbp"
+
+# ---------------------------------------------------------------------------
+# 3. Hypergeometric and factorial-ratio series
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-07"
+name = "Markov–Apéry series for ζ(3)"
+family = "hypergeometric"
+formula = "ζ(3) = (5/2) Σ_{n ≥ 1} (−1)^{n−1}/(n³ C(2n, n))"
+target = "ζ(3)"
+benchmarks = ["BC-22"]
+radix_compatibility = "foreign_radix: the central binomial gives a geometric factor about 4^{−n}·√n, compatible with no fixed radix exactly"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term n has size about 4^{−n}, i.e. binary position about 2n"
+denominator_structure = "R4_dense_all_prime: a single denominator n³ C(2n, n) need not contain every prime below 2n (4³ C(8, 4) = 2⁷·5·7 has no factor 3), but the prefix denominators do: for every odd prime p the term n = p has p-depth 3 (no carry in p + p, Kummer), larger than the depth ≤ 1 of every earlier term, so the prefix through n = p has p-depth exactly 3 (exactly 2 for p = 5, after the factor 5/2)"
+convergence_rate = "geometric: alternating with ratio about 1/4; error at most the next term"
+carry_properties = "rational_periodic: rational terms with periodic expansions of growing period"
+equivalence_class = ["value:EA-31"]
+transfer_theorems = ["GF-50", "GF-72"]
+barriers = ["A4.5: μ(ζ(3)) ≤ 5.513891 excludes every radix-primary insertion ratio ≥ 6", "A4.2: the generating function is a G-function but not globally bounded", "GF-72: ALL-band cubic self-similarity p³ A_M ≡ A_{⌊M/p⌋} (mod p) for all p > 5, p² > 2M proves sharp denominator sandwich 3/2 ≤ liminf (log q_N)/N ≤ limsup ≤ 2 and unconditional CC-50 ceiling T_N ≤ 7.60 log₂ q_N (contrasting with EA-31 Padé cancellation)"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["A. A. Markov, Mémoire sur la transformation des séries (1890)", "R. Apéry, Astérisque 61 (1979) 11–13", "G. Rhin, C. Viola, Acta Arith. 97 (2001) 269–293: μ(ζ(3)) ≤ 5.513891"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check zeta3_apery_series: alternating enclosure against the direct sum of 1/n³ with integral tail bounds, the factorization 4³ C(8, 4) = 2⁷·5·7 and the p-depth of the prefix through n = p for every odd prime p ≤ 113"
+check = "zeta3_apery_series"
+
+[[expansion]]
+id = "EA-08"
+name = "Ramanujan series for 1/π"
+family = "hypergeometric"
+formula = "1/π = (2√2/9801) Σ_{k ≥ 0} (4k)! (1103 + 26390k)/((k!)⁴ 396^{4k}); the rational-term series S = Σ_k (4k)!(1103 + 26390k)/((k!)⁴ 396^{4k}) equals 9801/(2√2 π)"
+target = "π"
+benchmarks = ["BC-08"]
+radix_compatibility = "foreign_radix: geometric factor 396^{−4k} with 396 = 2²·3²·11, and an algebraic prefactor √2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: about eight decimal digits per term"
+denominator_structure = "R3_interfering_axes: (4k)!/(k!)⁴ = C(4k, k) C(3k, k) C(2k, k) is a multinomial coefficient, so it cancels (k!)⁴ completely and every term denominator divides 396^{4k} = 2^{8k} 3^{8k} 11^{4k}; the support is {2, 3, 11}. In base 2 the radix-coprime axes 3 and 11 occur in every term k ≥ 1, with depths 8k − c_k and 4k − c′_k, c_k, c′_k = O(log k) (Legendre), so they share shells, and ι_∞(2; 3, 11) = 2 (Theorem A4.9)"
+convergence_rate = "geometric: each term is smaller than the previous by a factor below 10^{−7}"
+carry_properties = "rational_periodic: rational terms whose radix-coprime denominators 3^{8k − c_k} 11^{4k − c′_k} give periodic binary expansions; the algebraic prefactor √2 stands outside the series"
+equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-13", "value:EA-44"]
+transfer_theorems = []
+barriers = ["A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8", "A4.2: Σ_k (4k)!(1103 + 26390k)/(k!)⁴ z^k ∈ ℤ[[z]] is globally bounded (A = B = 1) and D-finite with radius 1/256 < 1, so the integer coefficients grow like 256^k (E1); the foreign factor 396^{−4k} absorbs this growth", "A4.9: the two axes 3 and 11 of base 2 have interference index ι_∞(2; 3, 11) = 2"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["S. Ramanujan, Quart. J. Math. 45 (1914) 350–372", "J. M. Borwein, P. B. Borwein, Pi and the AGM (1987)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi_ramanujan: interval evaluation of 9801/(2√2 S) against Machin's formula; (4k)! = C(4k, k) C(3k, k) C(2k, k) (k!)⁴ for k ≤ 300; the coefficient ratio in [256(1 − 3/(2(k + 1))), 256); term and prefix denominators supported on {2, 3, 11} and the exact 3- and 11-depths 8k − c_k, 4k − c′_k for k ≤ 60"
+check = "pi_ramanujan"
+
+[[expansion]]
+id = "EA-09"
+name = "Bessel ratio I_1(2)/I_0(2)"
+family = "hypergeometric"
+formula = "I_1(2)/I_0(2) with I_ν(2) = Σ_{j ≥ 0} 1/(j! (j + ν)!), two ₀F₁ values"
+target = "I_1(2)/I_0(2) = [0; 1, 2, 3, …]"
+benchmarks = ["BC-21"]
+radix_compatibility = "radix_free: no geometric factor"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term j has size about 1/(j!)²"
+denominator_structure = "R4_dense_all_prime: j!(j + ν)! contains every prime ≤ j with depth growing linearly"
+convergence_rate = "factorial: tail at most twice the next term"
+carry_properties = "rational_periodic: a quotient of two rational series; no radix carries"
+equivalence_class = ["value:EA-29"]
+transfer_theorems = ["GF-28"]
+barriers = ["A4.2: ₀F₁ series are D-finite with factorial denominators, outside every globally bounded class"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["D. H. Lehmer, Scripta Math. 29 (1973) 17–24: continued fractions containing arithmetic progressions", "C. L. Siegel, Abh. Preuss. Akad. Wiss. (1929): transcendence of Bessel values"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check bessel_ratio: enclosures of I_0(2) and I_1(2) against the convergents of [0; 1, 2, 3, …]"
+check = "bessel_ratio"
+
+# ---------------------------------------------------------------------------
+# 4. Binomial and Catalan expansions
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-10"
+name = "Central binomial series for √2"
+family = "binomial_catalan"
+formula = "√2 = Σ_{n ≥ 0} C(2n, n) 8^{−n}, the value of (1 − 4z)^{−1/2} at z = 1/8"
+target = "√2"
+benchmarks = ["BC-01", "BF-22"]
+radix_compatibility = "single_radix: base 8, hence base 2 via m_n = 3n"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: term n is inserted at binary position 3n"
+denominator_structure = "R5_integer_only: integer coefficients C(2n, n) ~ 4ⁿ/√(πn)"
+convergence_rate = "geometric: 0 < √2 − X_N ≤ 2^{−N}"
+carry_properties = "exponential: coefficients of size about 4ⁿ in radix 8ⁿ, so each term carries across about 2n binary digits"
+equivalence_class = ["termwise:EA-32"]
+transfer_theorems = ["CC-04", "GF-40"]
+barriers = ["A4.1: an integer-coefficient D-finite series with subexponential coefficients has a rational value, so an irrational algebraic value forces exponential coefficient growth", "A4.6: Ridout excludes every Stoneham-like insertion ratio above 1 with S-unit prefix denominators for √2", "GF-40: algebraic carry-complexity bounds"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base. At least a constant times √N ones occur among the first N binary digits (Bailey–Borwein–Crandall–Pomerance 2004)."
+evidence_level = "Open"
+sources = ["I. Newton, letter to Oldenburg (1676): the binomial series", "D. H. Bailey, J. M. Borwein, R. E. Crandall, C. Pomerance, J. Théor. Nombres Bordeaux 16 (2004) 487–518"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check sqrt2_central_binomial: truncation plus tail 2^{−K} against the integer square root"
+check = "sqrt2_central_binomial"
+
+[[expansion]]
+id = "EA-11"
+name = "Catalan generating function at 1/8"
+family = "binomial_catalan"
+formula = "Σ_{n ≥ 0} C_n 8^{−n} = 4 − 2√2, with C_n = C(2n, n)/(n + 1) and Σ C_n zⁿ = (1 − √(1 − 4z))/(2z)"
+target = "4 − 2√2"
+benchmarks = ["BC-01"]
+radix_compatibility = "single_radix: base 8, hence base 2"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: term n is inserted at binary position 3n"
+denominator_structure = "R5_integer_only: integer Catalan coefficients of size about 4ⁿ n^{−3/2}"
+convergence_rate = "geometric: 0 < (4 − 2√2) − X_N ≤ 2^{−N}"
+carry_properties = "exponential: as for EA-10, the carries run across about 2n binary digits"
+equivalence_class = []
+transfer_theorems = ["GF-40"]
+barriers = ["A4.1: algebraic irrational value with integer coefficients forces radius 1/4 < 1 (Fatou)", "A4.2: Eisenstein constant 1 and radius 1/4: the strict inequality ρ < A of the algebraic extension"]
+distribution = "Open in every base; 4 − 2√2 is normal in base b exactly when √2 is (rational affine invariance)."
+evidence_level = "Open"
+sources = ["E. Catalan, J. Math. Pures Appl. 3 (1838) 508–516", "P. Fatou, Acta Math. 30 (1906) 335–400"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check catalan_8: truncation plus tail 2^{−K} against 4 − 2√2"
+check = "catalan_8"
+
+[[expansion]]
+id = "EA-12"
+name = "Signed Catalan series for √5"
+family = "binomial_catalan"
+formula = "√5 = 2 √(1 + 1/4) = 2 + 4 Σ_{n ≥ 1} (−1)^{n−1} C_{n−1} 16^{−n}"
+target = "√5"
+benchmarks = ["BC-03", "BF-22"]
+radix_compatibility = "single_radix: base 16, hence base 2"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: term n is inserted at binary position 4n"
+denominator_structure = "R5_integer_only: 4ⁿ C(1/2, n) = (−1)^{n−1} 2 C_{n−1} is an integer (Eisenstein constant 4)"
+convergence_rate = "geometric: alternating with ratio about 1/4; error at most the next term"
+carry_properties = "exponential: signed coefficients of size about 4ⁿ in radix 16ⁿ, with borrows of length about 2n bits"
+equivalence_class = []
+transfer_theorems = ["GF-40"]
+barriers = ["A4.2: (1 + z)^{1/2} has Eisenstein constant 4 and radius 1 < 4", "A4.6: Ridout excludes every S-unit Stoneham-like ratio above 1 for √5"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base. At least a constant times √N ones occur among the first N binary digits."
+evidence_level = "Open"
+sources = ["G. Eisenstein, Ber. Königl. Preuss. Akad. Wiss. Berlin (1852) 441–443", "D. H. Bailey, J. M. Borwein, R. E. Crandall, C. Pomerance, J. Théor. Nombres Bordeaux 16 (2004) 487–518"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check sqrt5_binomial: alternating enclosure against the integer square root of 5"
+check = "sqrt5_binomial"
+
+# ---------------------------------------------------------------------------
+# 5. Polynomial-moment and rational-integral expansions
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-13"
+name = "Dalzell integral for π"
+family = "moment_integral"
+formula = "π = 22/7 − ∫_0^1 x⁴(1 − x)⁴/(1 + x²) dx (n = 1), and for every n ≥ 1: x^{4n}(1 − x)^{4n} = (1 + x²) q_n(x) + (−4)ⁿ with q_n ∈ ℤ[x] monic of degree 8n − 2, so ∫_0^1 x^{4n}(1 − x)^{4n}/(1 + x²) dx = R_n + (−4)ⁿ π/4 with R_n = ∫_0^1 q_n, and the n-th approximant is X_n = −4R_n/(−4)ⁿ (X_1 = 22/7)"
+target = "π"
+benchmarks = ["BC-08"]
+radix_compatibility = "radix_free: a polynomial-moment identity with no geometric factor"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: approximant n has error at most 4^{1−5n}, about 10n binary digits"
+denominator_structure = "R4_dense_all_prime: the n-th approximant has denominator dividing 4^{n−1} lcm(1, …, 8n − 1); since q_n has leading term x^{8n−2}, a prime p = 8n − 1 divides the denominator of R_n, hence of X_n, exactly once, and there are infinitely many primes p ≡ 7 (mod 8) (Dirichlet), so the support is infinite"
+convergence_rate = "geometric: the n-th moment integral is at most 4^{−4n}, so the n-th approximant of π has error at most 4^{1−5n}"
+carry_properties = "none: a sequence of rational approximants rather than a digit series"
+equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-08", "value:EA-44"]
+transfer_theorems = ["SY-22", "SY-23"]
+barriers = ["CC-50: the remainder floor of polynomial-kernel integrals caps linear windows", "A4.3: the denominator bound 4^{n−1} lcm(1, …, 8n − 1) = 4ⁿ e^{(8 + o(1))n} exceeds the reciprocal error bound 4^{5n−1} by an exponential factor, so the family carries no irrationality-exponent or insertion-ratio information"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["D. P. Dalzell, J. London Math. Soc. 19 (1944) 133–134", "F. Beukers, Bull. London Math. Soc. 11 (1979) 268–272"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi_dalzell: the polynomial division identity, the exact moments 22/7 and 1/630, the bracket 22/7 − 1/630 < π < 22/7 − 1/1260 against Machin's formula, and for n ≤ 12 the exact division by 1 + x², the denominator bound, the error bound 4^{1−5n} and the prime 8n − 1 in the denominator when it is prime"
+check = "pi_dalzell"
+
+[[expansion]]
+id = "EA-14"
+name = "Alladi–Robinson integrals for ln 2"
+family = "moment_integral"
+formula = "I_n = ∫_0^1 xⁿ(1 − x)ⁿ/(1 + x)^{n+1} dx = r_n + c_n ln 2 with c_n ∈ ℤ and 2ⁿ lcm(1, …, n) r_n ∈ ℤ; 0 < I_n ≤ (3 − 2√2)ⁿ ln 2"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "radix_free: the approximants −r_n/c_n have no geometric radix factor"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: approximant n has error I_n/|c_n| about (3 − 2√2)^{2n}, i.e. about 5.09n binary digits (2 log₂(3 + 2√2) = 5.086…)"
+denominator_structure = "R4_dense_all_prime: the denominators of r_n divide 2ⁿ lcm(1, …, n)"
+convergence_rate = "geometric: |ln 2 + r_n/c_n| = I_n/|c_n| with I_n ≤ (3 − 2√2)ⁿ ln 2 and c_n = P_n(3) (Legendre), |c_n| ≍ (3 + 2√2)ⁿ/√n; certified 2^{−5.1n} < I_n/|c_n| < 2^{−5n} for 5 ≤ n ≤ 20"
+carry_properties = "none: a sequence of rational approximants rather than a digit series"
+equivalence_class = ["value:EA-01", "digit_oracle:EA-40", "value:EA-41", "value:EA-42", "value:EA-43"]
+transfer_theorems = ["CC-42", "CC-43", "CC-44", "CC-50"]
+barriers = ["CC-50: Legendre–Bezout windows and the window–denominator barrier", "CC-42: adaptive 5/12 denominator obstruction for balanced trace sources", "A4.5: the induced exponent bound μ(ln 2) ≤ 4.622 (Alladi–Robinson) already excludes radix-primary ratios ≥ 5"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base (see EA-01)."
+evidence_level = "Open"
+sources = ["K. Alladi, M. L. Robinson, Lecture Notes in Math. 751 (1979) 1–9", "R. Marcovecchio, Acta Arith. 139 (2009) 147–184"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_alladi_robinson: exact evaluation of r_n and c_n for n ≤ 20, integrality, positivity and the upper bound against enclosures of ln 2 and √2, c_n = P_n(3), and the error bracket 2^{−5.1n} < I_n/|c_n| < 2^{−5n} for 5 ≤ n ≤ 20"
+check = "ln2_alladi_robinson"
+
+# ---------------------------------------------------------------------------
+# 6. Lambert series and weighted divisor sums
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-15"
+name = "Erdős–Borwein Lambert series"
+family = "lambert_divisor"
+formula = "E = Σ_{n ≥ 1} 1/(2ⁿ − 1) = Σ_{m ≥ 1} τ(m) 2^{−m}"
+target = "Erdős–Borwein constant E"
+benchmarks = ["BC-37", "BF-18"]
+radix_compatibility = "every_radix: E(b) = Σ 1/(bⁿ − 1) is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: the divisor form inserts τ(m) at binary position m"
+denominator_structure = "R5_integer_only: the regrouped divisor form has integer coefficients τ(m) = m^{o(1)}"
+convergence_rate = "geometric: Σ_{m > M} τ(m) 2^{−m} ≤ (M + 2) 2^{−M}"
+carry_properties = "subexponential: coefficients τ(m) ≤ m^{O(1/log log m)} cause carries of length O(log m / log log m)"
+equivalence_class = []
+transfer_theorems = ["CC-20", "CC-21", "CC-28", "CC-49", "GF-18", "GF-52"]
+barriers = ["CC-49: sharp 16-column statistic and trigonometric degree barrier", "GF-18: complementary coverage blocks additive K_b cancellation", "GF-47: fixed-distance collision and bounded-perturbation barriers"]
+distribution = "Base-2 disjunctivity is proved with zero external inputs and at least N exp(−37 (log log N)³) occurrences per word (GF-52). Normality and D⁺ < 1 are open."
+evidence_level = "Paper proof"
+sources = ["P. Erdős, J. Indian Math. Soc. 12 (1948) 63–66", "P. Borwein, J. Number Theory 37 (1991) 253–259"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check erdos_borwein: the Lambert form and the divisor form enclosed independently and compared"
+check = "erdos_borwein"
+
+[[expansion]]
+id = "EA-16"
+name = "Multiplicative Lambert series L_χ4(2)"
+family = "lambert_divisor"
+formula = "L_χ4(2) = Σ_{m ≥ 1} χ_4(m)/(2^m − 1) = Σ_{n ≥ 1} (r_2(n)/4) 2^{−n}"
+target = "L_χ4(2)"
+benchmarks = ["BC-40", "BF-15"]
+radix_compatibility = "every_radix: L_χ(b) is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: r_2(n)/4 is inserted at binary position n"
+denominator_structure = "R5_integer_only: integer coefficients r_2(n)/4 = Σ_{d | n} χ_4(d)"
+convergence_rate = "geometric: Σ_{n > M} (r_2(n)/4) 2^{−n} ≤ (M + 2) 2^{−M}"
+carry_properties = "subexponential: coefficients r_2(n)/4 ≤ τ(n), supported on a set of density zero (Landau)"
+equivalence_class = []
+transfer_theorems = ["CC-46", "CC-48", "GF-05", "GF-12", "SY-24"]
+barriers = ["GF-05: the deficit 1 − D_N decays only like (log log N)/√(log N)"]
+distribution = "Proved in K_2 with 1 − D_N ∼ (K/(2 log 2)) (log log N)/√(log N), K the Landau–Ramanujan constant (GF-05); the digit 1 has frequency 0 and every binary word occurs (CC-46, CC-48)."
+evidence_level = "Lean-supported paper proof"
+sources = ["J. H. Lambert, Anlage zur Architectonic (1771)", "E. Landau, Arch. Math. Phys. 13 (1908) 305–312"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check lambert_chi4: Jacobi's r_2 identity for n ≤ 360 and the two forms enclosed and compared"
+check = "lambert_chi4"
+
+[[expansion]]
+id = "EA-17"
+name = "Divisor-sum Lambert value"
+family = "lambert_divisor"
+formula = "Σ_{n ≥ 1} n/(2ⁿ − 1) = Σ_{n ≥ 1} σ(n) 2^{−n} = (1 − P(1/2))/24, with P the weight-2 Eisenstein series"
+target = "Σ σ(n) 2^{−n}"
+benchmarks = ["BC-43"]
+radix_compatibility = "every_radix: defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: σ(n) is inserted at binary position n"
+denominator_structure = "R5_integer_only: integer coefficients σ(n) ≍ n on average"
+convergence_rate = "geometric: Σ_{m > M} σ(m) 2^{−m} ≤ (M² + 4M + 6) 2^{−M}"
+carry_properties = "polynomial: coefficients of size about n force carries of length about log₂ n at every position"
+equivalence_class = []
+transfer_theorems = ["GF-08", "GF-17"]
+barriers = ["GF-17: weight-2 width-density wall for carry-window transfer", "GF-08: carry-window transfer cannot pass multiplication or inversion"]
+distribution = "Open: normality, simple normality, D⁺ < 1, and membership or non-membership in K_2."
+evidence_level = "Open"
+sources = ["J. H. Lambert, Anlage zur Architectonic (1771)", "S. Ramanujan, Trans. Cambridge Philos. Soc. 22 (1916) 159–184"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check sigma_lambert: Lambert and divisor forms enclosed independently and compared"
+check = "sigma_lambert"
+
+# ---------------------------------------------------------------------------
+# 7. Euler products and partition generating functions
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-18"
+name = "Euler product and pentagonal series"
+family = "euler_partition"
+formula = "E_2 = ∏_{k ≥ 1} (1 − 2^{−k}) = 1 + Σ_{k ≥ 1} (−1)^k (2^{−k(3k−1)/2} + 2^{−k(3k+1)/2})"
+target = "Euler's product E_2"
+benchmarks = ["BC-27", "BF-08"]
+radix_compatibility = "every_radix: E_b = ∏ (1 − b^{−k}) is defined uniformly in b"
+coefficient_type = "integer_bounded"
+insertion_schedule = "polynomial: signed coefficients ±1 at the pentagonal numbers k(3k ± 1)/2"
+denominator_structure = "R5_integer_only: coefficients in {−1, 0, 1}"
+convergence_rate = "super_geometric: the tail after k = K is at most 4·2^{−(K+1)(3K+2)/2}"
+carry_properties = "bounded: isolated ±1 coefficients; each negative coefficient causes one borrow run"
+equivalence_class = []
+transfer_theorems = ["GF-01", "GF-02", "GF-03"]
+barriers = ["A5.9: K_b-membership of sparse 0/1 series is not monotone in support density, so the pentagonal sparsity alone does not decide the class"]
+distribution = "Proved nonnormal and in K_2 with exact gap 1 − D_N = √(2/3)(log₂ N)/√N + O(1/√N); the words 0^L and 1^L each have frequency 1/2 (GF-03)."
+evidence_level = "Lean-supported paper proof"
+sources = ["L. Euler, Novi Comment. Acad. Sci. Petropol. 5 (1760) 75–83: the pentagonal number theorem", "G. H. Hardy, E. M. Wright, An Introduction to the Theory of Numbers (1938)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check euler_pentagonal: the finite product with tail factor bracket against the pentagonal series"
+check = "euler_pentagonal"
+
+[[expansion]]
+id = "EA-19"
+name = "Partition generating function at 1/2"
+family = "euler_partition"
+formula = "P_2 = Σ_{n ≥ 0} p(n) 2^{−n} = 1/E_2"
+target = "Partition constant P_2"
+benchmarks = ["BC-32", "BF-14"]
+radix_compatibility = "every_radix: P_b = 1/E_b is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: p(n) is inserted at binary position n"
+denominator_structure = "R5_integer_only: integer coefficients p(n) ~ exp(π√(2n/3))/(4n√3)"
+convergence_rate = "geometric: Σ_{n > M} p(n) 2^{−n} ≤ 3 P(3/4) (2/3)^{M+1}"
+carry_properties = "subexponential: coefficients exp(c√n) in radix 2ⁿ cause carries of length about π√(2n/3)/ln 2"
+equivalence_class = []
+transfer_theorems = ["GF-08", "GF-17", "GF-55"]
+barriers = ["GF-08: inversion obstruction for carry-window transfer in K_b", "GF-17: partition carry-window obstructions", "A1.6: smaller denominators (none) are paid for by explosive carries"]
+distribution = "Open: normality, simple normality, D⁺ < 1, membership or non-membership in K_2. Every constant run after N has length at most (4/3)N + 4.63√N + O(1), giving at least (0.818 − o(1)) log₂ N transitions (GF-55)."
+evidence_level = "Open"
+sources = ["G. H. Hardy, S. Ramanujan, Proc. London Math. Soc. (2) 17 (1918) 75–115", "H. Rademacher, Proc. London Math. Soc. (2) 43 (1937) 241–254"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check partition_reciprocal: Euler's recurrence for p(n), n ≤ 600, with the tail bound p(n) ≤ P(3/4)(4/3)ⁿ, against 1/E_2"
+check = "partition_reciprocal"
+
+[[expansion]]
+id = "EA-20"
+name = "Jacobi series for Euler's cube"
+family = "euler_partition"
+formula = "E_2³ = ∏_{k ≥ 1} (1 − 2^{−k})³ = Σ_{k ≥ 0} (−1)^k (2k + 1) 2^{−k(k+1)/2}"
+target = "Euler's cube E_2³"
+benchmarks = ["BC-30", "BF-08"]
+radix_compatibility = "every_radix: E_b³ is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "polynomial: coefficient (−1)^k (2k + 1) at the triangular number k(k + 1)/2"
+denominator_structure = "R5_integer_only: integer coefficients of linear size on a quadratic support, hence linear coefficient mass"
+convergence_rate = "super_geometric: alternating with error at most the next term (2K + 3) 2^{−(K+1)(K+2)/2}"
+carry_properties = "polynomial: coefficients 2k + 1 at isolated positions; each causes a carry of length about log₂ k"
+equivalence_class = []
+transfer_theorems = ["GF-01", "GF-04"]
+barriers = ["A5.8: linear coefficient mass is exactly the GF-01 threshold, and both outcomes occur at the threshold; E_2⁴ already has dense support of superlinear mass"]
+distribution = "Proved nonnormal and in K_2 with exact gap 1 − D_N = √2 (log₂ N)/√N + O(1/√N); every binary word occurs (GF-04)."
+evidence_level = "Lean-supported paper proof"
+sources = ["C. G. J. Jacobi, Fundamenta nova theoriae functionum ellipticarum (1829)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check euler_cube_jacobi: the cube of the product enclosure against the alternating Jacobi series"
+check = "euler_cube_jacobi"
+
+# ---------------------------------------------------------------------------
+# 8. Theta functions, eta products and modular forms
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-21"
+name = "Jacobi theta value Θ_3(1/2)"
+family = "theta_modular"
+formula = "Θ_3(1/2) = Σ_{n ∈ ℤ} 2^{−n²} = ∏_{m ≥ 1} (1 − 4^{−m})(1 + 2^{1−2m})²"
+target = "Θ_3(1/2)"
+benchmarks = ["BC-33", "BF-11"]
+radix_compatibility = "every_radix: Θ_3(1/b) is defined uniformly in b"
+coefficient_type = "integer_bounded"
+insertion_schedule = "polynomial: coefficient 2 at the squares n²"
+denominator_structure = "R5_integer_only: coefficients in {0, 1, 2}"
+convergence_rate = "super_geometric: tail at most 4·2^{−(K+1)²}"
+carry_properties = "bounded: the coefficient 2 at position n² becomes the binary digit 1 at position n² − 1"
+equivalence_class = []
+transfer_theorems = ["GF-01", "GF-02", "GF-06", "GF-19"]
+barriers = ["A4.1: the theta series has the unit circle as natural boundary; it escapes the D-finite barrier only by being modular"]
+distribution = "The binary digit 1 occurs exactly at the positions n² − 1 (n ≥ 2); Θ_3(1/2) ∈ K_2 with 1 − D_N = O((log N)/√N) (GF-01, GF-02, GF-19, GF-20)."
+evidence_level = "Lean-supported paper proof"
+sources = ["C. G. J. Jacobi, Fundamenta nova theoriae functionum ellipticarum (1829): the triple product", "D. Duverney, K. Nishioka, K. Nishioka, I. Shiokawa, Proc. Japan Acad. 73 (1997) 140–142"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check theta3_triple_product: the triple product with explicit tail-factor bracket against the theta series"
+check = "theta3_triple_product"
+
+[[expansion]]
+id = "EA-22"
+name = "Squared theta value Θ_3(1/2)²"
+family = "theta_modular"
+formula = "Θ_3(1/2)² = Σ_{n ≥ 0} r_2(n) 2^{−n} = 1 + 4 L_χ4(2)"
+target = "Θ_3(1/2)²"
+benchmarks = ["BC-34", "BF-11"]
+radix_compatibility = "every_radix: Θ_3(1/b)² is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: r_2(n) is inserted at binary position n, on a support of density zero"
+denominator_structure = "R5_integer_only: integer coefficients r_2(n) ≤ 4τ(n)"
+convergence_rate = "geometric: Σ_{n > M} r_2(n) 2^{−n} ≤ 4(M + 2) 2^{−M}"
+carry_properties = "subexponential: coefficients r_2(n) = n^{o(1)}"
+equivalence_class = []
+transfer_theorems = ["GF-05", "GF-06", "CC-46"]
+barriers = ["GF-05: the deficit decays only like (log log N)/√(log N)"]
+distribution = "In K_2 with 1 − D_N ∼ (K/(2 log 2)) (log log N)/√(log N); the digit 1 has frequency 0 and every binary word occurs (GF-05, CC-46)."
+evidence_level = "Lean-supported paper proof"
+sources = ["C. G. J. Jacobi, Fundamenta nova theoriae functionum ellipticarum (1829): the two-squares theorem"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check theta_square_lambert: the square of the Θ_3 enclosure against 1 + 4 L_χ4(2)"
+check = "theta_square_lambert"
+
+[[expansion]]
+id = "EA-23"
+name = "Eisenstein series E_4 at 1/2"
+family = "theta_modular"
+formula = "E_4(1/2) = 1 + 240 Σ_{n ≥ 1} σ_3(n) 2^{−n} = 1 + 240 Σ_{n ≥ 1} n³/(2ⁿ − 1)"
+target = "E_4(1/2)"
+benchmarks = ["BC-36", "BF-13"]
+radix_compatibility = "every_radix: E_4(1/b) is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: 240 σ_3(n) is inserted at binary position n"
+denominator_structure = "R5_integer_only: integer coefficients of size about n³"
+convergence_rate = "geometric: tail after M at most (M + 1)⁴ 2^{−M−1} times an explicit ratio factor"
+carry_properties = "polynomial: coefficients about n³ give carries of length about 3 log₂ n at every position"
+equivalence_class = []
+transfer_theorems = ["GF-08", "GF-17"]
+barriers = ["GF-17: the weight-2 width-density wall already blocks carry-window transfer below weight 4", "A5.8: coefficient mass grows like X⁴, far above the linear threshold of GF-01"]
+distribution = "Open: normality, simple normality, D⁺ < 1, and membership or non-membership in K_2."
+evidence_level = "Open"
+sources = ["G. Eisenstein, J. Reine Angew. Math. 35 (1847) 153–274", "Yu. V. Nesterenko, Sb. Math. 187 (1996) 1319–1348"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check eisenstein_e4: Lambert and σ_3 forms enclosed with ratio-test tails and compared"
+check = "eisenstein_e4"
+
+# ---------------------------------------------------------------------------
+# 9. Mahler functions and automatic or regular coefficient systems
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-24"
+name = "Kempner–Fredholm lacunary Mahler series"
+family = "mahler_automatic"
+formula = "Σ_{k ≥ 0} 2^{−2^k}, the value at z = 1/2 of f(z) = Σ z^{2^k}, which satisfies f(z) = z + f(z²)"
+target = "Kempner–Fredholm number Σ 2^{−2^k}"
+benchmarks = ["BC-45", "BF-21"]
+radix_compatibility = "every_radix: Σ b^{−2^k} is defined uniformly in b"
+coefficient_type = "integer_bounded"
+insertion_schedule = "geometric: positions 2^k, insertion ratio 2"
+denominator_structure = "R5_integer_only: coefficients in {0, 1}"
+convergence_rate = "super_geometric: tail after k = K below 2^{1−2^{K+1}}"
+carry_properties = "none: the coefficients are the binary digits"
+equivalence_class = ["value:EA-30"]
+transfer_theorems = ["GF-01", "GF-02"]
+barriers = ["A4.2: a Mahler function that is D-finite is rational, so this irrational Mahler value lies outside the D-finite barrier", "A4.3: insertion ratio 2 with radix-power denominators forces μ ≥ 2 only"]
+distribution = "The binary digit 1 occurs only at the positions 2^k; the number is in K_2 with 1 − D_N = O((log N)²/N) (GF-01, GF-02)."
+evidence_level = "Paper proof"
+sources = ["A. J. Kempner, Trans. Amer. Math. Soc. 17 (1916) 476–482", "K. Mahler, Math. Ann. 101 (1929) 342–366"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check kempner_mahler: the Mahler equation on exact truncations and the binary digits to position 1024"
+check = "kempner_mahler"
+
+[[expansion]]
+id = "EA-25"
+name = "Signed Thue–Morse product"
+family = "mahler_automatic"
+formula = "Y_b = ∏_{j ≥ 0} (1 − b^{−2^j}) = Σ_{m ≥ 0} (−1)^{s_2(m)} b^{−m} = 1/X_b"
+target = "Y_b = 1/X_b = ∏_{j ≥ 0} (1 − b^{−2^j})"
+benchmarks = ["BF-27"]
+radix_compatibility = "every_radix: defined uniformly in b"
+coefficient_type = "integer_bounded"
+insertion_schedule = "linear: the signed Thue–Morse coefficient (−1)^{s_2(m)} at every position m"
+denominator_structure = "R5_integer_only: coefficients ±1, a 2-automatic sequence"
+convergence_rate = "super_geometric: the product truncated after J factors is exact below position 2^J"
+carry_properties = "bounded: Y_b + b/(b − 1) has base-b digits 2·[s_2(m) even] for b ≥ 3"
+equivalence_class = ["regrouping:EA-38"]
+transfer_theorems = ["GF-32"]
+barriers = ["A4.2: the Thue–Morse product vanishes at every 2^k-th root of unity, so the unit circle is a natural boundary"]
+distribution = "Y_b ∉ K_b and Y_b is nonnormal, with 2/b² ≤ D⁻ ≤ D⁺ ≤ 1 − 4/(15b²) (GF-32). For b ≥ 3, Theorem A5.7 sharpens the upper bound to D⁺ ≤ max(1 − min(1/2, γ_b), β_2 − α_1), for example D⁺(Y_3; 3) ≤ 23/27. Scope of the benchmark pointer: BF-27 records the m-ary analogues Y_{b,m} (m ≥ 3), reached from this binary case by the tower transfer of GF-37; the binary case m = 2 itself is GF-32."
+evidence_level = "Paper proof"
+sources = ["A. Thue, Skr. Vid. Kristiania (1912)", "M. Morse, Trans. Amer. Math. Soc. 22 (1921) 84–100", "K. Mahler, Math. Ann. 101 (1929) 342–366"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check thue_morse_product: the truncated product equals the signed Thue–Morse polynomial below 2^12"
+check = "thue_morse_product"
+
+[[expansion]]
+id = "EA-26"
+name = "Mahler binary partition constant"
+family = "mahler_automatic"
+formula = "X_2 = Σ_{n ≥ 0} b_2(n) 2^{−n} = ∏_{j ≥ 0} 1/(1 − 2^{−2^j}), with b_2 the binary partition function and X(z)(1 − z) = X(z²)"
+target = "Mahler binary partition constant X_2"
+benchmarks = ["BF-27"]
+radix_compatibility = "every_radix: X_b is defined uniformly in b"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: b_2(n) is inserted at binary position n"
+denominator_structure = "R5_integer_only: integer coefficients with log b_2(n) ~ (log n)²/(2 log 2)"
+convergence_rate = "geometric: the coefficients are quasi-polynomial in size, so the tail after M is 2^{−M + O((log M)²)}"
+carry_properties = "subexponential: carries of length about (log₂ n)²/2"
+equivalence_class = []
+transfer_theorems = ["GF-32", "GF-37"]
+barriers = ["GF-32: normality, K_b-membership and D⁺ < 1 for X_b remain open after the tower transfer"]
+distribution = "Open: normality, simple normality, D⁺ < 1, and membership or non-membership in K_2 (GF-32). Its reciprocal Y_2 is not in K_2. Scope of the benchmark pointer: BF-27 records the reciprocals Y_{b,m} of the m-ary analogues X_{b,m} (m ≥ 3); it says nothing about X_2 itself."
+evidence_level = "Open"
+sources = ["K. Mahler, J. London Math. Soc. 15 (1940) 115–123", "R. F. Churchhouse, Proc. Cambridge Philos. Soc. 66 (1969) 371–376"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check mahler_partition: the Mahler equation and X_2·Y_2 = 1 on exact coefficients below 1025"
+check = "mahler_partition"
+
+# ---------------------------------------------------------------------------
+# 10. Continued fractions and folding constructions
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-27"
+name = "Golden ratio and its Euler–Minding series"
+family = "continued_fraction"
+formula = "φ = [1; 1, 1, 1, …] = 1 + Σ_{n ≥ 1} (−1)^{n−1}/(F_n F_{n+1})"
+target = "Golden ratio φ"
+benchmarks = ["BC-04", "BF-22"]
+radix_compatibility = "radix_free: the convergent denominators are Fibonacci numbers"
+coefficient_type = "partial_quotients"
+insertion_schedule = "linear: term n has denominator F_n F_{n+1} = (L_{2n+1} − (−1)ⁿ)/5 ≈ (φ/5) φ^{2n}"
+denominator_structure = "R4_dense_all_prime: every prime divides some Fibonacci number"
+convergence_rate = "geometric: |φ − F_{n+2}/F_{n+1}| = 1/(F_{n+1}(φ F_{n+1} + F_n)) = 1/(F_{n+1} φ^{n+1}) = √5/(φ^{2n+2} − (−1)^{n+1}) ≈ (√5/φ²) φ^{−2n}"
+carry_properties = "none: the partial sums are exactly the convergents"
+equivalence_class = []
+transfer_theorems = ["CC-04", "CC-07"]
+barriers = ["A4.3: the convergents attain the Pareto bound λ = c μ with λ = 1, c = 1/2, μ = 2", "A4.6: Ridout excludes every S-unit insertion ratio above 1"]
+distribution = "Normality and D⁺ < 1 are open in every base; binary D⁺(φ) < 1 holds exactly when a positive lower density of n have bounded least Zeckendorf index of 2ⁿ (CC-07)."
+evidence_level = "Open"
+sources = ["J.-L. Lagrange, Additions aux Éléments d'algèbre d'Euler (1770)", "A. Ya. Khinchin, Continued Fractions (1935)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check golden_minding: the alternating series against (1 + √5)/2, prefix = convergent identities, φ^{n+1} = F_{n+1}φ + F_n, 5F_nF_{n+1} = L_{2n+1} − (−1)ⁿ, the exact error √5/(φ^{2n+2} − (−1)^{n+1}), and q² |φ − p/q| ∈ (2/5, 1/2)"
+check = "golden_minding"
+
+[[expansion]]
+id = "EA-28"
+name = "Euler continued fraction of e"
+family = "continued_fraction"
+formula = "e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, …], partial quotients (1, 2k, 1) for k ≥ 1"
+target = "e"
+benchmarks = ["BC-16"]
+radix_compatibility = "radix_free: convergent denominators have no radix structure"
+coefficient_type = "partial_quotients"
+insertion_schedule = "linear: after the k-th block (1, 2k, 1) the convergent denominator satisfies 4^k k! ≤ q_{3k} ≤ 4^k (k + 1)!, i.e. q_{3k} = (4k/e)^k k^{O(1)}, so the convergents sit at radix positions log_b q_n ≈ (n/3) log_b n, the class of EA-02 (positions k log_b k)"
+denominator_structure = "R4_dense_all_prime: every prime p ≤ 400 divides some convergent denominator (Finite certificate); the support is infinite because the steps q_{3k+1} = q_{3k} + q_{3k−1} (partial quotient 1) are coprime solutions of the S-unit equation x + y = z, which has only finitely many solutions for each finite prime set S (Mahler 1933; External input)"
+convergence_rate = "factorial: |e − p_n/q_n| < 1/(q_n q_{n+1}) with q_{3k} = 4^k k! k^{O(1)}"
+carry_properties = "none: a sequence of convergents"
+equivalence_class = ["value:EA-02"]
+transfer_theorems = ["CC-09", "GF-47"]
+barriers = ["A4.5: μ(e) = 2 excludes every radix-primary insertion ratio above 2"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["L. Euler, De fractionibus continuis dissertatio (1737)", "C. D. Olds, Amer. Math. Monthly 77 (1970) 968–974"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check e_continued_fraction: the last two convergents bracket e and are compared with the factorial series; (4k + 1) q_{3k−3} ≤ q_{3k} ≤ (4k + 3) q_{3k−3} and 4^k k! ≤ q_{3k} ≤ 4^k (k + 1)! for k ≤ 39; every prime p ≤ 400 divides some q_n"
+check = "e_continued_fraction"
+
+[[expansion]]
+id = "EA-29"
+name = "Continued fraction [0; 1, 2, 3, …]"
+family = "continued_fraction"
+formula = "[0; 1, 2, 3, 4, …] = I_1(2)/I_0(2)"
+target = "I_1(2)/I_0(2) = [0; 1, 2, 3, …]"
+benchmarks = ["BC-21"]
+radix_compatibility = "radix_free: no geometric factor"
+coefficient_type = "partial_quotients"
+insertion_schedule = "linear: q_n = n q_{n−1} + q_{n−2} gives n! ≤ q_n ≤ 3·n!, so the convergents sit at radix positions log_b q_n ≈ n log_b n, the class of EA-02"
+denominator_structure = "R4_dense_all_prime: every prime p ≤ 400 divides some convergent denominator q_n, n < 12000 (Finite certificate); that the support is infinite, as regime R4 requires, is not proved here (Open), and the label records the certified behaviour"
+convergence_rate = "factorial: |x − p_n/q_n| < 1/(q_n q_{n+1})"
+carry_properties = "none: a sequence of convergents"
+equivalence_class = ["value:EA-09"]
+transfer_theorems = ["GF-28"]
+barriers = ["A4.3: unbounded partial quotients growing linearly give μ = 2 and no insertion-ratio room"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
+evidence_level = "Open"
+sources = ["D. H. Lehmer, Scripta Math. 29 (1973) 17–24"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check cf_bessel: the convergents against the ratio of the two Bessel enclosures, n! ≤ q_n ≤ 3·n! for n < 69, and every prime p ≤ 400 dividing some q_n"
+check = "cf_bessel"
+
+[[expansion]]
+id = "EA-30"
+name = "Shallit folding continued fraction of the Kempner number"
+family = "continued_fraction"
+formula = "S = Σ_{k ≥ 0} 2^{−2^k} = [0; 1, 4, 2, 4, 4, 6, 4, 2, 4, 6, 2, 4, 6, 4, …], the infinite simple continued fraction obtained by Shallit's folding from S_K = Σ_{k ≤ K} u^{−2^k} (u = 2): S_{K+1} = S_K + 1/q_K² with q_K = u^{2^K} the reduced denominator of S_K, and if S_K = [a_0; a_1, …, a_n] with n even, then S_{K+1} = [a_0; a_1, …, a_{n−1}, a_n + 1, a_n − 1, a_{n−1}, …, a_1] after removing zeros, so each fold keeps a_0, …, a_{n−1}"
+target = "Kempner–Fredholm number Σ 2^{−2^k}"
+benchmarks = ["BC-45"]
+radix_compatibility = "every_radix: the folding works for every u ≥ 2 in Σ u^{−2^k}; the record concerns u = 2"
+coefficient_type = "partial_quotients"
+insertion_schedule = "linear: with bounded partial quotients the convergent denominators q_m grow geometrically in m (F_{m+1} ≤ q_m ≤ 7^m), so the convergents sit at radix positions linear in m; each fold doubles the length of the computed expansion"
+denominator_structure = "R4_dense_all_prime: the convergent denominators q_m = 1, 1, 5, 11, 49, 207, 1291, … are odd (on the 512 certified partial quotients every a_m with m ≥ 2 is even) and never powers of 2 beyond q_0 = q_1 = 1: S − S_K > S_{K+1} − S_K = 1/q_K², whereas every convergent satisfies |S − p_m/q_m| < 1/q_m², so no fold prefix S_K is a convergent; 32 distinct odd primes below 10⁴ divide q_0, …, q_39 (Finite certificate), and the support is infinite because the partial quotients are bounded (Shallit 1979) and a coprime S-unit equation with bounded coefficients a q_{m−1} + q_{m−2} = q_m has only finitely many solutions (Mahler 1933; External inputs)"
+convergence_rate = "geometric: |S − p_m/q_m| < 1/(q_m q_{m+1}) with q_m growing geometrically in m"
+carry_properties = "none: a sequence of convergents; the partial quotients after a_1 = 1 lie in {2, 4, 6} on the certified range"
+equivalence_class = ["value:EA-24"]
+transfer_theorems = ["GF-01", "GF-02"]
+barriers = ["A3.2: the continued fraction and the lacunary series EA-24 share no approximant at all (S − S_K > 1/q_K² excludes every prefix S_K from the convergents), so they are value-equivalent only; the folding lemma runs along the prefixes S_K, not along the convergents", "A4.3: bounded partial quotients make S badly approximable, so μ(S) = 2 and the convergents attain λ = cμ with λ = 1, c = 1/2, leaving no insertion-ratio room"]
+distribution = "Same number as EA-24: in K_2 with 1 − D_N = O((log N)²/N) (GF-01, GF-02); the continued-fraction representation itself proves nothing about the digits."
+evidence_level = "Paper proof"
+sources = ["J. Shallit, J. Number Theory 11 (1979) 209–217", "A. J. van der Poorten, J. Shallit, Math. Intelligencer 14 (1992) 20–26"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check kempner_folding: the folding lemma checked exactly for u = 2, 3, 4, 5 and K ≤ 6 (value, canonical form, preserved partial quotients, S − S_K > 1/q_K²), and for u = 2 the 512 partial quotients of S certified from an enclosure, odd convergent denominators, no fold prefix among the convergents, |S − p_m/q_m| < 1/q_m² for m < 200, and the odd prime divisors of q_0, …, q_39"
+check = "kempner_folding"
+
+# ---------------------------------------------------------------------------
+# 11. Multivariate generating functions and diagonal extractions
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-31"
+name = "Apéry approximations to ζ(3) as diagonal coefficients"
+family = "multivariate_diagonal"
+formula = "A_n = Σ_k C(n, k)² C(n + k, k)², the diagonal of 1/((1 − x₁ − x₂)(1 − x₃ − x₄) − x₁x₂x₃x₄); B_n/A_n → ζ(3) with 2 lcm(1, …, n)³ B_n ∈ ℤ"
+target = "ζ(3)"
+benchmarks = ["BC-22"]
+radix_compatibility = "radix_free: the approximants B_n/A_n have no geometric radix factor"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: approximant n has error about (√2 − 1)^{8n}"
+denominator_structure = "R4_dense_all_prime: the approximant B_n/A_n has denominator dividing 2 lcm(1, …, n)³ A_n, not lcm(1, …, n)³ alone (B_1/A_1 = 6/5); by the Casoratian B_n/A_n − B_{n−1}/A_{n−1} = 6/(n³ A_n A_{n−1}), every prime p ≥ 5 divides the denominator of B_p/A_p or of B_{p−1}/A_{p−1} (of B_p/A_p for 5 ≤ p ≤ 37, Finite certificate), so the support is infinite"
+convergence_rate = "geometric: |ζ(3) − B_n/A_n| ≈ (√2 − 1)^{8n}"
+carry_properties = "exponential: A_n grows like (1 + √2)^{4n}"
+equivalence_class = ["value:EA-07"]
+transfer_theorems = ["GF-50"]
+barriers = ["A4.2: integer diagonals of rational functions are D-finite (Lipshitz), so subexponential growth would force a rational generating function; Apéry numbers grow like (1 + √2)^{4n}"]
+distribution = "Normality, simple normality and D⁺ < 1 are open in every base (see EA-07)."
+evidence_level = "Open"
+sources = ["R. Apéry, Astérisque 61 (1979) 11–13", "A. van der Poorten, Math. Intelligencer 1 (1979) 195–203", "A. Straub, Algebra Number Theory 8 (2014) 1985–2007", "L. Lipshitz, J. Algebra 113 (1988) 373–378"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check apery_diagonal: diagonal coefficients for n ≤ 5, the recurrences for A_n (n ≤ 60) and B_n (n ≤ 40), integrality of 2 lcm(1, …, n)³ B_n, the approximant denominators dividing 2 lcm(1, …, n)³ A_n, the Casoratian, the primes 5 ≤ p ≤ 37 in the denominator of B_p/A_p, and the approximation to ζ(3)"
+check = "apery_diagonal"
+
+[[expansion]]
+id = "EA-32"
+name = "Central binomial coefficients as a bivariate diagonal"
+family = "multivariate_diagonal"
+formula = "C(2n, n) = [xⁿyⁿ] 1/(1 − x − y), so Σ C(2n, n) zⁿ = (1 − 4z)^{−1/2} is algebraic (Furstenberg); at z = 1/8 this is √2"
+target = "√2"
+benchmarks = ["BC-01"]
+radix_compatibility = "single_radix: base 8, hence base 2"
+coefficient_type = "integer_unbounded"
+insertion_schedule = "linear: term n is inserted at binary position 3n"
+denominator_structure = "R5_integer_only: integer diagonal coefficients"
+convergence_rate = "geometric: 0 < √2 − X_N ≤ 2^{−N}"
+carry_properties = "exponential: coefficients about 4ⁿ"
+equivalence_class = ["termwise:EA-10"]
+transfer_theorems = ["GF-40"]
+barriers = ["A4.2: bivariate diagonals are algebraic, so the Fatou alternative applies: rational or radius below 1"]
+distribution = "Open in every base (see EA-10)."
+evidence_level = "Open"
+sources = ["G. Pólya, Math. Ann. 87 (1922) 1–3", "H. Furstenberg, J. Algebra 7 (1967) 271–277"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check central_binomial_diagonal: the diagonal extraction and P-recursion for n < 60 and the value √2"
+check = "central_binomial_diagonal"
+
+# ---------------------------------------------------------------------------
+# 12. Lacunary rational series
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-33"
+name = "Binary Stoneham constant α(2, 3)"
+family = "lacunary"
+formula = "α(2, 3) = Σ_{j ≥ 1} 1/(3^j 2^{3^j})"
+target = "Binary Stoneham constant α(2, 3)"
+benchmarks = ["BC-49", "BF-01"]
+radix_compatibility = "every_radix: α(b, c) is defined for coprime b ≥ 2, c ≥ 3"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "geometric: positions 3^j, insertion ratio 3"
+denominator_structure = "R1_single_axis: prefix denominators exactly 3^n 2^{3^n}; 2 is a primitive root modulo every power of 3"
+convergence_rate = "super_geometric: 0 < α − X_n ≤ 2·3^{−n−1} 2^{−3^{n+1}}"
+carry_properties = "rational_periodic: each term 1/3^j has purely periodic binary expansion of period 2·3^{j−1}, covering its full residue orbit"
+equivalence_class = []
+transfer_theorems = ["ST-01", "ST-05", "ST-08", "ST-18"]
+barriers = ["A4.3: the representation satisfies both hypotheses with ratio 3, so μ(α(2, 3)) ≥ 3", "A4.6: Ridout shows that no algebraic irrational has such a representation"]
+distribution = "Normal in base 2 with a power-saving discrepancy bound (ST-08, ST-18); every nonconstant rational polynomial in α(2, 3) is base-2 normal (ST-01)."
+evidence_level = "Kernel-verified"
+sources = ["R. Stoneham, Acta Arith. 22 (1973) 277–286", "D. H. Bailey, R. E. Crandall, Experiment. Math. 11 (2002) 527–546"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check stoneham_23: exact reduced prefix denominators, error brackets for n ≤ 7, and the orders of 2 modulo 3^j for j ≤ 8"
+check = "stoneham_23"
+
+[[expansion]]
+id = "EA-34"
+name = "Stoneham product α(2, 3) α(2, 5)"
+family = "lacunary"
+formula = "α(2, 3) α(2, 5) = Σ_{j, k ≥ 1} 1/(3^j 5^k 2^{3^j + 5^k})"
+target = "Stoneham product α(2, 3) α(2, 5)"
+benchmarks = ["BC-50", "BF-03"]
+radix_compatibility = "every_radix: α(b, c) α(b, d) for coprime multiplicatively independent c, d"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "sparse: positions 3^j + 5^k, a double lacunary schedule"
+denominator_structure = "R3_interfering_axes: two prime axes 3 and 5 on a common shell; the orbit of 2 modulo 3^e 5^f has index ι = gcd(ord_{3^e} 2, ord_{5^f} 2) = 2 in the product of the single-axis orbits"
+convergence_rate = "super_geometric: the error after the shell of 3^j and 5^k is about 2^{−min(3^{j+1}, 5^{k+1})}"
+carry_properties = "rational_periodic: products of two periodic expansions whose joint orbit covers half of the product torus orbit"
+equivalence_class = []
+transfer_theorems = ["ST-06", "ST-14", "ST-25", "ST-32", "ST-35"]
+barriers = ["A4.9: interference index 2 for (b; p, q) = (2; 3, 5) at every depth", "ST-35: D⁺ ≤ 4/11 is equivalent to an exact density bound for integral plateau residues"]
+distribution = "Logarithmically equidistributed with D⁻ = 0 and D⁺ ≤ 4/11 + 2.85 × 10^{−10} (ST-32). Normality is open. The label Paper proof is deliberately conservative: ST-32 itself has registry status Lean-supported paper proof, and the label follows the entry-level evidence paper of BC-50, the weakest label among the results needed."
+evidence_level = "Paper proof"
+sources = ["R. Stoneham, Acta Arith. 22 (1973) 277–286", "Repository Phase 17–25 mixed-product notes (2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check stoneham_product_interference: ι(2; 3^e, 5^f) = 2 for e ≤ 6, f ≤ 4 and exact two-axis orbit sizes"
+check = "stoneham_product_interference"
+
+[[expansion]]
+id = "EA-35"
+name = "Liouville constant"
+family = "lacunary"
+formula = "Σ_{k ≥ 1} 10^{−k!}"
+target = "Liouville's constant"
+benchmarks = ["BC-46", "BF-21"]
+radix_compatibility = "single_radix: base 10; the analogous Σ b^{−k!} is in K_b for every b"
+coefficient_type = "integer_bounded"
+insertion_schedule = "factorial: positions k!, insertion ratio k + 1 → ∞"
+denominator_structure = "R5_integer_only: coefficients in {0, 1}; prefix denominators 10^{n!}"
+convergence_rate = "super_geometric: 0 < x − X_n < 2·10^{−(n+1)!}"
+carry_properties = "none: the coefficients are the decimal digits"
+equivalence_class = []
+transfer_theorems = ["GF-01", "GF-02"]
+barriers = ["A4.3: insertion ratio → ∞ with radix-power denominators forces μ = ∞, so the number is Liouville"]
+distribution = "Only the digits 0 and 1 occur; the number lies in K_10 with the explicit rate of GF-02 (GF-01)."
+evidence_level = "Paper proof"
+sources = ["J. Liouville, J. Math. Pures Appl. 16 (1851) 133–142"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check liouville_constant: exact prefix denominators and |x − X_n| < (den X_n)^{−n} for n ≤ 6"
+check = "liouville_constant"
+
+# ---------------------------------------------------------------------------
+# 13. Artificial hybrid families
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-36"
+name = "r-factor multiplicative separation"
+family = "hybrid"
+formula = "F_i = ∏_{j ≥ 0, j ≡ i (mod r)} (1 + b^{−s 2^j}), i = 0, …, r − 1; ∏_i F_i = b^s/(b^s − 1), while each proper subproduct over T is Σ_{m ∈ A_T} b^{−sm} with A_T the integers whose binary digits lie in positions ≡ T (mod r)"
+target = "b^s/(b^s − 1) as a product of r elements of K_b"
+benchmarks = ["BF-21"]
+radix_compatibility = "every_radix: the construction works in every base b ≥ 2 and every scale s ≥ 1"
+coefficient_type = "integer_bounded"
+insertion_schedule = "sparse: positions s·A_T, a set of counting exponent k/r for |T| = k"
+denominator_structure = "R5_integer_only: every subproduct has coefficients in {0, 1} by uniqueness of binary representation"
+convergence_rate = "super_geometric: the subproduct truncated at 2^J is exact below position s 2^J"
+carry_properties = "none: coefficients are base-b digits of every subproduct"
+equivalence_class = []
+transfer_theorems = ["OP-12", "GF-01", "GF-02", "GF-18", "GF-23"]
+barriers = ["A5.4: every proper subproduct lies in K_b with 1 − D_N ≍ (log N/N)^{1−k/r}, while the full product is a rational with D_∞ < 1 for s ≥ 2", "A5.2: D_∞(b^s/(b^s − 1); b) = max_{0 ≤ j < s} ((j + 1)/s − (b^j − 1)/(b^s − 1)) < 1 for s ≥ 2"]
+distribution = "Each proper subproduct is in K_b and transcendental; the full product b^s/(b^s − 1) has D_∞ < 1 for s ≥ 2, with ⌊log_b s⌋ − 3/2 ≤ s(1 − D_∞) ≤ ⌊log_b s⌋ + 2, so D_∞ = 1 − (log_b s + O(1))/s, and lies in K_b for s = 1 (Theorems A5.2, A5.4)."
+evidence_level = "Paper proof"
+sources = ["N. G. de Bruijn, Nieuw Arch. Wisk. (3) 4 (1956) 15–17: number systems and the Moser–de Bruijn sequence", "Repository OP-12 (Phase 19, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check op12_r_factor: the product identity for r = 2–5, {0,1} subproducts supported on A_T and the support counts; Section 5 adds the gap lemma on orbits"
+check = "op12_r_factor"
+
+[[expansion]]
+id = "EA-37"
+name = "Sturmian prescribed-dimension pair"
+family = "hybrid"
+formula = "Π_1 = {p ≥ 0 : ⌊(p + 1)α⌋ − ⌊pα⌋ = 1}, Π_2 = ℕ ∖ Π_1; A_i = integers with binary digits in Π_i; x_i = Σ_{m ∈ A_i} b^{−sm}; x_1 x_2 = b^s/(b^s − 1)"
+target = "b^s/(b^s − 1) as a product of two K_b elements of support dimensions α and 1 − α"
+benchmarks = ["BF-21"]
+radix_compatibility = "every_radix: every base b ≥ 2 and scale s ≥ 1; α ∈ (0, 1) any real"
+coefficient_type = "integer_bounded"
+insertion_schedule = "sparse: positions s·A_i with #(A_i ∩ [0, Y)) = Y^{α_i + o(1)}"
+denominator_structure = "R5_integer_only: coefficients in {0, 1}"
+convergence_rate = "super_geometric: exact below position s 2^J after truncating at bit J"
+carry_properties = "none: coefficients are digits"
+equivalence_class = []
+transfer_theorems = ["OP-12", "GF-01", "GF-02"]
+barriers = ["A5.5: for every real α ∈ (0, 1) the factors have exact deficit exponents 1 − D_N ≍ (log N/N)^{1−α} and (log N/N)^{α}"]
+distribution = "Both factors are in K_b with the exact deficit orders above; their product is the rational b^s/(b^s − 1) (Theorem A5.5)."
+evidence_level = "Paper proof"
+sources = ["M. Morse, G. A. Hedlund, Amer. J. Math. 62 (1940) 1–42: Sturmian sequences", "Repository OP-12 (Phase 19, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check sturmian_pair: Sturmian counts, balance, bounded gaps and F_{A_1}F_{A_2} = 1/(1 − z) for α = (√5 − 1)/2 and √2 − 1"
+check = "sturmian_pair"
+
+[[expansion]]
+id = "EA-38"
+name = "Sign-change split of the Thue–Morse product"
+family = "hybrid"
+formula = "F_i^− = ∏_{j ≡ i (mod r)} (1 − b^{−2^j}); ∏_i F_i^− = Y_b = Σ (−1)^{s_2(m)} b^{−m}, while the unsigned factors multiply to b/(b − 1)"
+target = "Y_b = 1/X_b = ∏_{j ≥ 0} (1 − b^{−2^j})"
+benchmarks = ["BF-27"]
+radix_compatibility = "every_radix: every base b ≥ 2"
+coefficient_type = "integer_bounded"
+insertion_schedule = "sparse: each signed factor has support of counting exponent 1/r"
+denominator_structure = "R5_integer_only: coefficients in {−1, 0, 1}"
+convergence_rate = "super_geometric: exact below position 2^J after J factors"
+carry_properties = "bounded: signed ±1 coefficients produce isolated borrow runs"
+equivalence_class = ["regrouping:EA-25"]
+transfer_theorems = ["GF-01", "GF-32"]
+barriers = ["A5.7: the signed factors lie in K_b (GF-01), the unsigned product b/(b − 1) lies in K_b, the signed product Y_b does not"]
+distribution = "Y_b ∉ K_b (GF-32 for every b; Theorem A5.7 gives the self-contained bound D⁺ ≤ max(1 − min(1/2, γ_b), β_2 − α_1) for b ≥ 3), while each signed factor is in K_b. Scope of the benchmark pointer: BF-27 records the m-ary analogues Y_{b,m} (m ≥ 3); the binary case m = 2 treated here is GF-32."
+evidence_level = "Paper proof"
+sources = ["A. Thue, Skr. Vid. Kristiania (1912)", "Repository GF-32 (Phase 23, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check sign_change_split: signed split products equal Thue–Morse for r = 2, 3, the digit identity of Y_b + b/(b − 1) and the cluster constants"
+check = "sign_change_split"
+
+[[expansion]]
+id = "EA-39"
+name = "Valuation-weighted power schedule"
+family = "hybrid"
+formula = "C(b, p, s, d) = Σ_{i ≥ 1} p^{−s v_p(i)} b^{−t i^d}, with t a multiple of ord_p(b); here b = 2, p = 3, t = 2, d = 2"
+target = "Valuation-weighted series C(2, 3, s, 2)"
+benchmarks = ["BF-19"]
+radix_compatibility = "every_radix: every radix coprime to p"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "polynomial: positions t i^d"
+denominator_structure = "R1_single_axis: the prefix through index K has 3-adic valuation exactly −s ⌊log_3 K⌋ (SY-01)"
+convergence_rate = "super_geometric: the error after index K is about 2^{−t(K+1)^d}"
+carry_properties = "rational_periodic: numerators 1 over p-powers, independently controlled by v_p(i)"
+equivalence_class = []
+transfer_theorems = ["SY-01", "SY-02"]
+barriers = ["A4.10: the numerator, denominator and insertion axes are controlled independently, which is why the switch s = 0 versus s ≥ 1 is provable"]
+distribution = "D_N → 1 at s = 0 and D_N → 0 (normality) at every positive integer order s (SY-02)."
+evidence_level = "Kernel-verified"
+sources = ["Repository SY-01, SY-02 (Phase 18, 2026)", "R. Stoneham, Acta Arith. 22 (1973) 277–286"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check valuation_schedule: the exact 3-adic valuation of every prefix K ≤ 60 for s = 1, 2"
+check = "valuation_schedule"
+
+[[expansion]]
+id = "EA-40"
+name = "All-prime carry gauge of a digit expansion"
+family = "hybrid"
+formula = "a′_0 = d_0 − 1/L_1 and a′_n = d_n + 2/L_n − 1/L_{n+1} for n ≥ 1 (the gauge δ_0 = 0, δ_n = 1/L_n), with d_n the binary digits of x = ln 2 (d_0 = 0 its integer part) and L_n the product of the odd primes ≤ ⌊log₂ n⌋ + 3; Σ_{n ≥ 0} a′_n 2^{−n} = x"
+target = "ln 2"
+benchmarks = ["BC-09"]
+radix_compatibility = "single_radix: base 2 (any base works)"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: every position is occupied"
+denominator_structure = "R4_dense_all_prime: every odd prime divides all prefix denominators from some point on, with prefix denominators 2^N e^{O(log N)}"
+convergence_rate = "geometric: the prefix error is at most 2^{−N}(1 + 1/L_{N+1})"
+carry_properties = "bounded: the gauge δ_n = 1/L_n is bounded"
+equivalence_class = ["digit_oracle:EA-01", "digit_oracle:EA-14", "digit_oracle:EA-41", "digit_oracle:EA-42", "digit_oracle:EA-43"]
+transfer_theorems = ["GF-32", "GF-39", "GF-54"]
+barriers = ["A3.7: persistent all-prime support with near-radix denominators is achievable for every real number from a digit oracle, so it carries no arithmetic information"]
+distribution = "The gauge preserves the value and hence every distributional property of x; it proves nothing about ln 2 (Theorem A3.7). Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01); the record's paper-proved content is the construction, not a distributional statement."
+evidence_level = "Open"
+sources = ["Repository GF-32 gauge identity (Phase 23, 2026)", "Repository GF-54 representation-versus-intrinsic lemma (Phase 26, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check all_prime_gauge: the occupied-density-1 and all-prime gauges of the first 230 certified bits of ln 2, with exact values, the coefficients a′_0 = d_0 − 1/L_1 and a′_n = d_n + 2/L_n − 1/L_{n+1}, and prefix denominators"
+check = "all_prime_gauge"
+
+
+# ---------------------------------------------------------------------------
+# Phase 28 Track D additions (EA-41–EA-45)
+# ---------------------------------------------------------------------------
+
+[[expansion]]
+id = "EA-41"
+name = "Symmetric quartic contracting polynomial kernel for ln 2"
+family = "moment_integral"
+formula = "ln 2 = Σ_{n ≥ 0} 128^{−(n+1)} ∫_0^1 (29 t³ + 35 t + 64) (t (t − 1) (29 t² − 29 t + 6))ⁿ dt (with P_{4,sym}(t) = t(t − 1)(29 t² − 29 t + 6), P_{4,sym}(2) = 128, ‖P_{4,sym}‖_∞ = 5/16)"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 128 = 2⁷, hence base 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: term n has size at most (5/2048)ⁿ, adding log₂(2048/5) ≈ 8.678 binary bits per step"
+denominator_structure = "R4_dense_all_prime: odd reduced denominators divide odd(lcm(1, …, 4M)) with proven clearing rate d/R < 461/1000 < 1/2 (GF-60) and unconditional positive lower rate ρ_low ≥ 0.040304 via quiet-band Frobenius congruences, perpetual 3-cancellation, 29-degree-drop, and Quadratic Galois Dichotomy (145/p) at M = p − 1 (GF-72)"
+convergence_rate = "geometric: |ln 2 − S_M| ≤ (5/2048)^M"
+carry_properties = "rational_periodic: unrounded polynomial-moment terms with odd harmonic denominators up to 4M"
+equivalence_class = ["value:EA-01", "value:EA-14", "digit_oracle:EA-40", "value:EA-42", "value:EA-43"]
+transfer_theorems = ["CC-50", "GF-60", "GF-72"]
+barriers = ["CC-50: unconditional window–denominator blocking T_N ≤ 47.86 log₂ q_N + O(1) via GF-72 Theorem D1.2", "GF-72: quiet-band Frobenius law forces unconditional positive reduced-denominator rate ρ_low ≥ 0.040304"]
+distribution = "Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01)."
+evidence_level = "Open"
+sources = ["Repository GF-60 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_p4sym (and scripts/phase28_classical_exploitation.py checks quiet-band, Cartier splitting, and Galois dichotomy): exact polynomial division (128 − P_{4,sym}(t))/(2 − t) = 29 t³ + 35 t + 64, norm bound 5/16, partial sum enclosure against ln 2, and quiet-band congruence"
+check = "ln2_p4sym"
+
+[[expansion]]
+id = "EA-42"
+name = "Adaptive shifted telescoping multipole family for ln 2"
+family = "hybrid"
+formula = "Y_N = 2^{N − k_target} Σ_{a = A(N) + 1}^{2 A(N)} ∫_0^1 Q_a(t) dt, with single-step (M_a = 1) signed-greedy Chebyshev kernels P_a(a) = 2^{k_target} at poles a ∈ (A(N), 2 A(N)]"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 2 shifted dyadic approximation 2^N ln 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: adaptive N-dependent shifted family targeting precision > N bits"
+denominator_structure = "R4_dense_all_prime: oracle-free shifted denominators achieve log q_N^{sh} = O(N/log N) = o(N) in polynomial time (and clearing upper bound (2√(ln 2) + o(1)) √N globally), strictly below nearest-integer rounding (GF-72)"
+convergence_rate = "geometric: |2^N ln 2 − Y_N| < 2^{−2} with adaptive scale k_target(N)"
+carry_properties = "none: adaptive sequence of shifted rational approximants rather than a fixed digit series"
+equivalence_class = ["value:EA-01", "value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-43"]
+transfer_theorems = ["CC-50", "GF-60", "GF-72"]
+barriers = ["CC-50: incomplete-orbit hypothesis (H2) requires log q_N^{sh} = O(log N)", "GF-72: unshifted log q_N = o(N) is impossible (liminf ≥ 0.193911); consecutive shifted differences grow rapidly (den(Y_{61} − 2 Y_{60}) = 246,005,760)"]
+distribution = "Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01)."
+evidence_level = "Open"
+sources = ["Repository GF-60 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_adaptive_multipole (and scripts/phase28_classical_exploitation.py checks Table 2.1 through N = 200): exact telescoping identity Σ_{a = A + 1}^{2A} ∫_0^1 dt/(a − t) = ln 2 and M_a = 1 shifted enclosure for A = 4, N = 20"
+check = "ln2_adaptive_multipole"
+
+[[expansion]]
+id = "EA-43"
+name = "Decoupled prime-centered Rukhadze–Hata forms for ln 2"
+family = "moment_integral"
+formula = "Ã_0 (2^M ln 2) − 2^{M − M_0} B̃ = (−1)^c 2^{M − M_0} I(a, b, c)/Φ with I(a, b, c) = ∫_0^1 t^a (1 − t)^b/(2 − t)^{c+1} dt, a + b − c = p prime, M_0 = a − c < M < p"
+target = "ln 2"
+benchmarks = ["BC-09", "BF-23"]
+radix_compatibility = "single_radix: base 2 shifted dyadic forms 2^M ln 2"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: prime-centered parameter families (8, 8, 5; 11), (45, 45, 28; 62), and (3, 3, 2; 4)"
+denominator_structure = "R4_dense_all_prime: L_p B̃ ∈ ℤ with exact one-shot pole v_p(B̃) = −1 and numerator-dividing Lucas content Φ surviving 100% across all rational translates den(x) ∣ L_M (GF-64, GF-72)"
+convergence_rate = "geometric: yields uniform translate-robust dyadic measure μ_2 ≤ 3.527898 across all den(x) ∣ L_M (≥ 0.549810 log₂ N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ 0.569465 log₂ N transitions)"
+carry_properties = "none: sequence of Diophantine linear forms rather than a digit series"
+equivalence_class = ["value:EA-01", "value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-42"]
+transfer_theorems = ["GF-50", "GF-55", "GF-64", "GF-72"]
+barriers = ["GF-55: uniform reset-ratio bracket tightened unconditionally to [2.442695, 3.527898], still single-block linear-run / O(log N) transitions", "GF-72: exact Translate-Robustness Dichotomy v_q(A_n) ≥ 1 + v_q(L_M) − v_q(L_{N_n}) separates numerator-dividing from denominator-only savings"]
+distribution = "Normality, simple normality and D⁺ < 1 of ln 2 are open in every base (see EA-01). Forces ≥ (0.549810 − o(1)) log₂ N resets across all den(x) ∣ L_M and ≥ (0.569465 − o(1)) log₂ N bare binary transitions (GF-72)."
+evidence_level = "Open"
+sources = ["E. A. Rukhadze, Vestnik Moskov. Univ. Ser. I Mat. Mekh. (1987) 25–29", "M. Hata, Proc. Amer. Math. Soc. 110 (1990) 409–416", "Repository GF-64 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check ln2_decoupled_rh (and scripts/phase28_classical_exploitation.py checks all four tuple families): exact (8, 8, 5; 11) form at p = 11, one-shot pole v_{11}(B̃) = −1, Lucas factor Φ, and enclosure against 2^M ln 2"
+check = "ln2_decoupled_rh"
+
+[[expansion]]
+id = "EA-44"
+name = "Unrounded Machin / CC-12 arctan polynomial-kernel series for π"
+family = "moment_integral"
+formula = "π = 80 S_∞^{(arctan)}(P_5; 5) − 956 S_∞^{(arctan)}(P_{239}; 239) (and CC-12: 24 S_∞^{(arctan)}(P_3; 3) + 28 S_∞^{(arctan)}(P_7; 7)) with S_M^{(arctan)}(P; a) = ∫_0^1 (1 − (P(t²)/c)^M)/(a² + t²) dt"
+target = "π"
+benchmarks = ["BC-08"]
+radix_compatibility = "foreign_radix: geometric factors c_a = P_a(−a²) from arctan poles 5, 239 (or 3, 7)"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: geometric decay (‖P_a‖_∞/|c_a|)^M per step"
+denominator_structure = "R4_dense_all_prime: odd harmonic denominators 2r + 1 obey the quadratic-character quiet-band law p S_M^{(arctan)} ≡ (−1/p) S_{⌊M/p⌋}^{(arctan)} (mod p), proving unconditional ρ_low > 0 (GF-72) alongside unrounded clearing rate < 0.309 (GF-60)"
+convergence_rate = "geometric: each pole series contracts geometrically with factor ‖P_a‖_∞/|c_a| < 1"
+carry_properties = "rational_periodic: unrounded polynomial-moment terms with odd harmonic denominators"
+equivalence_class = ["value:EA-04", "value:EA-05", "value:EA-08", "value:EA-13"]
+transfer_theorems = ["CC-12", "CC-50", "GF-60", "GF-72"]
+barriers = ["CC-50: unconditional window–denominator blocking T_N ≤ 1747.09 log₂ q_N + O(1) (Machin) and ≤ 1585.94 log₂ q_N + O(1) (CC-12) via GF-72 Theorem D4.1A", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8"]
+distribution = "Normality, simple normality and D⁺ < 1 of π are open in every base (see EA-04)."
+evidence_level = "Open"
+sources = ["J. Machin (1706)", "Repository GF-60 (Phase 27, 2026)", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check pi_machin_kernel (and scripts/phase28_classical_exploitation.py checks all 34 quiet-band instances): exact quadratic-kernel CC-12 and Machin partial sums against π plus quadratic-character quiet-band congruence"
+check = "pi_machin_kernel"
+
+[[expansion]]
+id = "EA-45"
+name = "Pure-G bivariate polynomial-kernel family for Catalan's constant G"
+family = "moment_integral"
+formula = "G = Σ_{n ≥ 0} c^{−(n+1)} ∬_{[0, 1]²} Q(x² y²) P(x² y²)ⁿ dx dy, where Q(u) = (c − P(u))/(1 + u), P(−1) = c ≠ 0, ‖P‖_∞ < |c| (e.g. Euler P(u) = 1 − u, c = 2; quadratic P_2(u) = u(u − 1), c = 2)"
+target = "Catalan's constant G"
+benchmarks = []
+radix_compatibility = "single_radix: base 2 for Euler P(u) = 1 − u and P_2(u) = u(u − 1) (both c = 2)"
+coefficient_type = "rational_unbounded_denominator"
+insertion_schedule = "linear: geometric decay (‖P‖_∞/|c|)^M per step"
+denominator_structure = "R4_dense_all_prime: squared odd denominators (2r + 1)² obey the squared-pole quadratic-character quiet-band law p² S_M^{(G)} ≡ (−1/p) S_{⌊M/p⌋}^{(G)} (mod p), proving unconditional ρ_low ≥ 1.227411 (Euler) and ≥ 0.233174 (P_2) (GF-72)"
+convergence_rate = "geometric: |G − S_M^{(G)}(P_2)| ≤ 8^{−M}"
+carry_properties = "rational_periodic: unrounded rational terms with squared odd denominators"
+equivalence_class = []
+transfer_theorems = ["GF-72"]
+barriers = ["GF-72: squared-pole quiet-band law forces unconditional positive reduced-denominator rate ρ_low > 0 for every contracting bivariate kernel; irrationality of Catalan's constant G itself remains open"]
+distribution = "Irrationality, normality, simple normality and D⁺ < 1 of Catalan's constant G are all open in every base."
+evidence_level = "Open"
+sources = ["E. Catalan, Mém. Acad. Roy. Sci. Lett. Beaux-Arts Belg. 35 (1865) 1–50", "Repository GF-72 (Phase 28, 2026)"]
+reproduction = "python -B scripts/phase27_expansion_atlas.py runs check catalan_bivariate_kernel (and scripts/phase28_classical_exploitation.py checks squared-pole quiet-band congruences): exact P_2(u) = u(u − 1) partial sums against direct alternating Σ (−1)^k/(2k + 1)² enclosure of G plus mod-p squared-pole quiet-band check"
+check = "catalan_bivariate_kernel"

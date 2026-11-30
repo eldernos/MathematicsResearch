@@ -2,7 +2,7 @@
 
 The curated result index [docs/results.md](../results.md) is generated from the TOML files in this directory by `python3 scripts/portal.py build`. Do not edit `docs/results.md` by hand.
 
-Identifiers are editorial and permanent. They stay attached to a mathematical statement when its Lean declaration moves or is renamed. A withdrawn identifier is kept with `status = "withdrawn"` and is never reassigned.
+Identifiers are editorial and permanent. The numeric suffix uses at least two digits, with no leading zero above 99. The directory orders results numerically within each family. They stay attached to a mathematical statement when its Lean declaration moves or is renamed. A withdrawn identifier is kept with `status = "withdrawn"` and is never reassigned.
 
 | Prefix | Family | Manuscript |
 | --- | --- | --- |
@@ -15,12 +15,13 @@ Identifiers are editorial and permanent. They stay attached to a mathematical st
 | CC | Classical constant arithmetic | [papers/05-classical-denominators](../../papers/05-classical-denominators) |
 | SY | Synthetic expansions and translations | [papers/07-synthetic-expansions](../../papers/07-synthetic-expansions) (candidate; research record in [Phase 18](../../notes/phase18/README.md)) |
 | OP | Arithmetic of discrepancy and unrestricted prime support | [Phase 19 research](../../notes/phase19/README.md) |
+| GF | Arithmetic generating functions and transfer | [Phase 20 research](../../notes/phase20/README.md) |
 
 ## Fields of a `[[result]]` table
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `id` | yes | Identifier such as `ST-01`. The prefix fixes the family. SY and OP record research preceding a manuscript release. |
+| `id` | yes | Identifier such as `ST-01`. The prefix fixes the family. SY, OP and GF record research preceding a manuscript release. |
 | `title` | yes | A short name of the result, readable without notation. |
 | `topic` | yes | One of the topic keys listed below. |
 | `principal` | no | `true` for results featured in the README. |

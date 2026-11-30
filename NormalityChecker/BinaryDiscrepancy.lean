@@ -334,4 +334,56 @@ theorem normal_iff_discrepancy_zero (x : ℝ) :
     have H := (grid N).trans_lt (hK N hn)
     simpa only [Real.dist_eq,show ((m:ℝ)+1)/q-m/q=1/q by ring,q,Nat.cast_ofNat] using H
 
+/-- In a sufficiently short interval of lifts, a consecutive radix orbit follows
+the same integer branch throughout. Its initial lift is close to that branch's
+fixed point, with exponential improvement in the run length. -/
+theorem radix_short_arc_lift_bound (v : ℕ → ℝ) {b a width : ℝ} {r : ℕ}
+    (hb : 1 < b) (hr : 0 < r) (hwidth : (b + 1) * width < 1)
+    (hmem : ∀ i ≤ r, v i ∈ Set.Icc a (a + width))
+    (hstep : ∀ i < r, ∃ z : ℤ, b * v i - v (i+1) = z) :
+    ∃ z : ℤ, |v 0 - (z : ℝ)/(b-1)| * (b^r-1) ≤ width := by
+  obtain ⟨z, hz⟩ := hstep 0 hr
+  have bounds (i : ℕ) (hi : i < r) :
+      b*a - (a+width) ≤ b*v i - v (i+1) ∧
+      b*v i - v (i+1) ≤ b*(a+width)-a := by
+    obtain ⟨hl, hu⟩ := hmem i hi.le
+    obtain ⟨hl', hu'⟩ := hmem (i+1) (by omega)
+    exact ⟨by linarith [mul_le_mul_of_nonneg_left hl (by linarith : 0 ≤ b)],
+      by linarith [mul_le_mul_of_nonneg_left hu (by linarith : 0 ≤ b)]⟩
+  have step (i : ℕ) (hi : i < r) : b*v i - v (i+1) = (z : ℝ) := by
+    obtain ⟨w, hw⟩ := hstep i hi
+    have h₁ := bounds 0 hr
+    have h₂ := bounds i hi
+    rw [hz] at h₁
+    rw [hw] at h₂
+    have hlo : (-1 : ℝ) < (w : ℝ) - (z : ℝ) := by
+      nlinarith only [hwidth, h₁.2, h₂.1]
+    have hhi : (w : ℝ) - (z : ℝ) < (1 : ℝ) := by
+      nlinarith only [hwidth, h₁.1, h₂.2]
+    have hlo' : (-1 : ℤ) < w-z := by exact_mod_cast hlo
+    have hhi' : w-z < (1 : ℤ) := by exact_mod_cast hhi
+    simpa [show w = z by omega] using hw
+  let fixed := (z : ℝ)/(b-1)
+  have hf : b*fixed-fixed = z := by
+    dsimp [fixed]
+    field_simp [show b - 1 ≠ 0 by linarith]
+  have iterate (i : ℕ) (hi : i ≤ r) : v i - fixed = b^i * (v 0 - fixed) := by
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      have old := ih (by omega)
+      have now := step i (by omega)
+      have next : v (i+1) - fixed = b * (v i - fixed) := by nlinarith only [now, hf]
+      rw [next, old, pow_succ]
+      ring
+  have hdiff : v r-v 0 = (v 0-fixed)*(b^r-1) := by nlinarith only [iterate r le_rfl]
+  have hpos : 0 ≤ b^r-1 := by
+    have : 1 ≤ b^r := one_le_pow₀ hb.le
+    linarith
+  refine ⟨z, ?_⟩
+  change |v 0-fixed| * (b^r-1) ≤ width
+  rw [← abs_of_nonneg hpos, ← abs_mul, ← hdiff]
+  exact abs_le.mpr ⟨by linarith [(hmem r le_rfl).1, (hmem 0 (Nat.zero_le r)).2],
+    by linarith [(hmem r le_rfl).2, (hmem 0 (Nat.zero_le r)).1]⟩
+
 end NormalityChecker

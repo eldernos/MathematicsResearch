@@ -21,7 +21,7 @@ lake exe cache get $(sed -nE 's/^(public )?import (Mathlib\.[A-Za-z0-9_.]+)$/\2/
 scripts/verify.sh
 ```
 
-The same script runs in [Lean continuous integration](../.github/workflows/lean.yml) on every push. The separate [manuscript workflow](../.github/workflows/manuscripts.yml) checks the archived PDFs and the exact source lines embedded in them, then rebuilds all five papers from LaTeX. [Workflow runs](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml)
+The same script runs in [Lean continuous integration](../.github/workflows/lean.yml) on every push. The separate [manuscript workflow](../.github/workflows/manuscripts.yml) checks the archived PDFs and the pinned source lines embedded in them, then rebuilds the archived versions from LaTeX and compares two outputs. The Phase 33 consolidation receipt also lists the arithmetic and atlas replays, candidate manuscript checks and exact Pages deployment. [Phase 33 verification](../notes/consolidation-phase33/README.md) · [Workflow runs](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml)
 
 ## What each step establishes
 

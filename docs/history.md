@@ -22,10 +22,19 @@ After Checkpoint 11 the joint uniformity of distinct Stoneham powers ([ST-05](re
 
 ## Detailed phase records
 
-The research notes keep the status tables of the last two phases, including results later superseded.
+The research notes keep the original phase statements, verification and review records, including results later superseded.
 
 - [Phase 11 results and evidence](../notes/results.md#phase-11)
 - [Phase 10 results and evidence](../notes/results.md#phase-10)
 - [Comparisons with the literature by phase](../notes/reviewers.md#phase-10-comparisons)
+
+## Later research checkpoints
+
+- **Phases 13–19.** Arithmetic classifications of Stoneham and Lambert expansions, rational-orbit limits, exact discrepancy spectra, and synthetic expansions. [Phase 13](../notes/phase13/README.md) · [Phase 17](../notes/phase17/README.md) · [Phase 18](../notes/phase18/README.md) · [Phase 19](../notes/phase19/README.md)
+- **Phases 20–29.** Generating-function digit laws, protected denominators, reciprocity, constructive normality and joint constraint certificates. These stages developed the permanent benchmark and atlas records. [Phase 20](../notes/phase20/README.md) · [Phase 24](../notes/phase24/README.md) · [Phase 28](../notes/phase28/README.md) · [Phase 29](../notes/phase29/README.md)
+- **Phase 30.** Calibrated convergence and exact innovation certificates. [Phase 30](../notes/phase30/README.md)
+- **Phase 31.** Arithmetic innovation laws, a computable cap-two field tower and marked entropy transfer. [Phase 31](../notes/phase31/README.md)
+- **Phase 32.** Power-radix discrepancy, arithmetic information laws and factorial carry invariance. [Phase 32](../notes/phase32/README.md)
+- **Phase 33.** Many-source Lambert collisions, an effective quantitative selection, and actual arithmetic word and discrepancy estimates. [Phase 33](../notes/phase33/README.md) · [Consolidation record](../notes/consolidation-phase33/README.md)
 
 The full development history is in the [commit log](https://github.com/eldernos/MathematicsResearch/commits/main). The research conversation that guided the early phases is [archived as a shared transcript](https://chatgpt.com/share/6b04aebe-d930-83e9-9175-772054b7d221).

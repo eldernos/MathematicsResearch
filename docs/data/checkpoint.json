@@ -537,6 +537,10 @@
    "NormalityChecker/ArithmeticCertificate.lean",
    34
   ],
+  "NormalityChecker.asymptoticDiscrepancy_le_transitions": [
+   "NormalityChecker/BinaryDiscrepancy.lean",
+   162
+  ],
   "NormalityChecker.binaryNormalTest_correct": [
    "NormalityChecker/FiniteClassification.lean",
    129

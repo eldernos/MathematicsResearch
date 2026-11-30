@@ -5,6 +5,12 @@
 [foundations]
 title = "Normality, discrepancy and Fourier criteria"
 modules = [
+  "CoefficientTransfer", "GeneralMassTransfer", "RadixWidthLaw", "DerivativeTransfer",
+  "NormalReciprocalCore", "SimpleNormalityKernel", "RadixPowerTower", "Phase22Cores",
+  "HigherOrderTower", "Phase23Cores", "DigitMassTransfer", "Phase24Cores", "NafGeometricTransfer",
+  "ToeplitzDeterminants", "ExpansionArchitecture",
+  "EulerPentagonal", "CharacterLambertTransfer", "AntisymmetricLambert",
+  "ClassicalBarriers", "ProtectedPole", "PowerSumPeeling",
   "DiscrepancyGeometry", "SurvivingGrid", "PrimePowerGrid", "AdditionSpectrum",
   "SharpTranslation", "Phase18Synthetic", "PositiveSummation", "RetirementDenominator",
   "Phase17DiscrepancyBounds", "ComputableNormalityUndecidability",
@@ -17,6 +23,7 @@ modules = [
 [stoneham]
 title = "Stoneham polynomial images and products"
 modules = [
+  "ReciprocalPeriodicity",
   "Phase16StonehamBounds",
   "PlateauEnvelope", "ProductThreeFiveNonrectangular", "ProductThreeFiveNonrectangularOrdinary",
   "ProductThreeFiveRectangleValuation", "QuadraticPlateauCycle", "QuadraticPlateauSpectrum",
@@ -78,14 +85,15 @@ modules = [
 title = "Signed expansions, exact discrepancy and symbolic spectra"
 modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
-  "ChangingShellSchedules",
+  "ChangingShellSchedules", "ConstraintSynthesis", "ConvergenceRuns",
+  "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "GuardedTranslations",
 ]
 
 [certificates]
 title = "Rational-orbit certificates"
 modules = [
   "ArithmeticCertificate", "ApproximateDiscrepancy", "SmoothOrbit", "SmoothCertificates", "OrbitSum", "CertificateBlocks",
-  "WeightedBlocks", "DiscrepancyChecker", "ExactProfile", "CellProfile", "JointFiveThirteen",
+  "CapTwoJointWeyl", "ModularHyperbolaBijection", "WeightedBlocks", "DiscrepancyChecker", "ExactProfile", "CellProfile", "JointFiveThirteen",
 ]
 
 [coverage]
@@ -98,6 +106,7 @@ modules = [
 title = "Classical constant arithmetic"
 modules = [
   "AdaptiveLogarithmBounds", "ChebyshevPoleApproximation", "WeightedLambertIdentities",
+  "TaylorInnovationTails", "LambertTransitionWindows", "HankelDeterminants", "LambertDisjunctivity", "Base256Lambert", "PellOstrowskiOrbit",
   "ErdosBorweinArrivals", "GaussianLogarithmRelations", "LogarithmPrimaryCharacters",
   "TransitionWindows", "FredholmOrbit", "AffineDenominator",
   "CorrectedNumeratorIncidence", "ErdosBorweinFourier", "GaussianLogarithmCharacters",
