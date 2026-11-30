@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2614 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2621 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,10 +11,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 207 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 212 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 536 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 538 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -169,7 +169,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`binary_shift_step`](../NormalityChecker/BinaryDiscrepancy.lean#L61) |  |
 | [`transition_iff_bits`](../NormalityChecker/BinaryDiscrepancy.lean#L76) |  |
 | [`discrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L110) | A finite-sample bound for arbitrary half-open intervals, valid from N=2. |
-| [`asymptoticDiscrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L162) |  |
+| [`asymptoticDiscrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L162) [GF-113](results.md#gf-113) |  |
 | [`transition_near_interior`](../NormalityChecker/BinaryDiscrepancy.lean#L177) | If a shift is outside the two constant-word cylinders of length k+2, one of its next k+1 positions is a transition. |
 | [`count_within_steps`](../NormalityChecker/BinaryDiscrepancy.lean#L195) | Counting positions that can reach a marked position within k further steps. |
 | [`interior_frequency_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L218) |  |
@@ -3301,6 +3301,11 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`InnovationInformation.binary_collisions_walsh_all_N`](../NormalityChecker/InnovationInformation.lean#L1039) [GF-96](results.md#gf-96) | Unnormalized Walsh–Plancherel identity for signed binary innovations, at every sample size. |
 | [`InnovationInformation.empirical_collision`](../NormalityChecker/InnovationInformation.lean#L1062) |  |
 | [`InnovationInformation.empirical_pooled_collision_bound`](../NormalityChecker/InnovationInformation.lean#L1072) [GF-96](results.md#gf-96) | A count-only finite certificate for short-block bias. |
+| [`InnovationInformation.shannon_two_word_split`](../NormalityChecker/InnovationInformation.lean#L1111) [GF-110](results.md#gf-110) | Splitting a mass into two words changes the Shannon sum by at most that mass times `log 2`. |
+| [`InnovationInformation.collision_two_word_redistribution`](../NormalityChecker/InnovationInformation.lean#L1125) [GF-110](results.md#gf-110) | Two different splittings of the same mass have collision contributions within a factor two in both directions. |
+| [`InnovationInformation.stationary_binary_pair_collision_small`](../NormalityChecker/InnovationInformation.lean#L1135) [GF-112](results.md#gf-112) | The sharper low-marginal collision bound for a stationary two-letter law. |
+| [`InnovationInformation.stationary_binary_pair_collision_central`](../NormalityChecker/InnovationInformation.lean#L1141) [GF-112](results.md#gf-112) | The quadratic collision bound for the central range of marginals. |
+| [`InnovationInformation.collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147) [GF-112](results.md#gf-112) | Symmetrizing the two off-diagonal masses only decreases collision energy. |
 
 ### ShellHistories
 
@@ -4242,8 +4247,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_ge`](../NormalityChecker/LambertTransitionWindows.lean#L529) | For any fixed width whose auxiliary void fraction is eventually at most `1/16`, the lower binary transition frequency is at least `1/(8G)`. |
 | [`LambertTransitionWindows.erdosBorwein_four_transitionDensity`](../NormalityChecker/LambertTransitionWindows.lean#L567) [GF-106](results.md#gf-106) | The ordinary value `E(4)` has a positive lower binary transition frequency under the two arithmetic inputs above. |
 | [`LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one`](../NormalityChecker/LambertTransitionWindows.lean#L574) [GF-106](results.md#gf-106) | The same inputs give strict upper binary discrepancy for `E(4)`. |
-| [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L588) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
-| [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L632) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
+| [`LambertTransitionWindows.binary_exit_count_balance`](../NormalityChecker/LambertTransitionWindows.lean#L581) [GF-113](results.md#gf-113) | Zero-to-one and one-to-zero counts differ by the endpoint digit change. |
+| [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget`](../NormalityChecker/LambertTransitionWindows.lean#L598) [GF-113](results.md#gf-113) | A single numerical budget for raw mass, terminal carry and empty windows controls the lower transition density without separately rounding the inputs. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L662) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L706) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
 
 ### LogarithmBands
 

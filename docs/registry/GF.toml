@@ -1805,3 +1805,81 @@ scope = "The self-similar congruence modulo nine determines these intervals at e
 proof = ["notes/phase31/lambert-reciprocal.md"]
 computation = ["scripts/phase31_lambert_reciprocal.py"]
 related = ["GF-55", "GF-63", "GF-74"]
+
+[[result]]
+id = "GF-110"
+title = "Factorial carries preserve Shannon and collision information rates"
+topic = "classical"
+status = "lean+paper"
+principal = false
+statement = "For e in every integer radix, the rational factorial-stage string and the canonical digit string have equal lower and equal upper finite-state dimensions. At every simultaneous empirical limit and each fixed word length, the Shannon entropies differ by at most log 2 and the collision probabilities differ by at most a factor of two in either direction."
+scope = "Lean proves the finite entropy split and collision mass comparisons. The written proof applies them to the exact factorial carry structure with a sublinear number of exceptional boundaries. The conclusion allows a linear corrected suffix mass. No positive lower information rate for the rational blocks is known here."
+lean = ["NormalityChecker.InnovationInformation.shannon_two_word_split", "NormalityChecker.InnovationInformation.collision_two_word_redistribution"]
+proof = ["notes/phase32/factorial-information.md"]
+inputs = ["GF-104 factorial suffix law. Aligned block entropy characterizations of finite-state dimension and finite-state strong dimension."]
+computation = ["scripts/phase32_certificates.py"]
+related = ["GF-90", "GF-95", "GF-96", "GF-104"]
+
+[[result]]
+id = "GF-111"
+title = "Common information of calibrated arithmetic frontiers"
+topic = "certificates"
+status = "paper"
+principal = false
+statement = "For arithmetic words A and B observing a true word D at a common empirical start and with a shared mark Z, conditional mutual information is bounded below by H(D given Z) minus the two individual decoding losses and above by H(D given Z) plus the smaller encoding loss. Two-way sublinear list-entropy losses make their individual, joint and common information rates agree with the true-word information rate."
+scope = "A finite Shannon chain rule and conditional list bound. Two arithmetic inputs may still yield distinct marked frequency constraints. The theorem assumes decoding hypotheses and supplies no such count for a classical constant."
+proof = ["notes/phase32/coupled-information.md#finite-common-information"]
+inputs = ["Finite Shannon chain rule. Case–Lutz for the separate aligned block mutual-dimension characterization."]
+related = ["GF-87", "GF-95", "GF-96", "GF-100"]
+
+[[result]]
+id = "GF-112"
+title = "Sharp two-letter collision tests for nonneutral density"
+topic = "certificates"
+status = "lean+paper"
+principal = false
+statement = "For a stationary binary label law with one-marginal p ≤ 1/2, the sharp minimum collision probability at length two is 1−4p+6p² for p≤1/4 and 1/4+2(p−1/2)² for p≥1/4. Finite consecutive samples can be symmetrized with an endpoint error at most 1/(2N) in the marginal."
+scope = "The finite quadratic bounds and symmetrization are kernel-verified. The stationary extremizers and the conditional Taylor discrepancy deduction are written. No upper limiting Taylor residue collision probability below one is established."
+lean = ["NormalityChecker.InnovationInformation.stationary_binary_pair_collision_small", "NormalityChecker.InnovationInformation.stationary_binary_pair_collision_central", "NormalityChecker.InnovationInformation.collision_off_diagonal_symmetrize"]
+proof = ["notes/phase32/coupled-information.md#sharp-two-letter-collision-certificate"]
+computation = ["scripts/phase32_certificates.py"]
+related = ["GF-83", "GF-88", "GF-96", "GF-99"]
+
+[[result]]
+id = "GF-113"
+title = "Shorter arrival windows sharpen ordinary E(4) discrepancy"
+topic = "classical"
+status = "lean+paper"
+principal = false
+statement = "Each of the binary words 01 and 10 has lower frequency at least 1/2000 in ordinary E(4). Its upper binary discrepancy is at most 999/1000."
+scope = "The exact sieve uses an exponential moment for the displacement left outside the middle prime band. The sharper carry-budget implication is kernel-verified. The sieve, coefficient mean and numerical specialization are written arithmetic proofs. Binary simple normality remains open."
+lean = ["NormalityChecker.LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget", "NormalityChecker.LambertTransitionWindows.binary_exit_count_balance", "NormalityChecker.asymptoticDiscrepancy_le_transitions"]
+proof = ["notes/phase32/lambert-power-radices.md#ordinary-e4"]
+inputs = ["The dimension-two pair and least-arrival sieve in GF-106. Reciprocal-prime Mertens asymptotic."]
+computation = ["scripts/phase32_certificates.py"]
+related = ["GF-36", "GF-42", "GF-106", "GF-107"]
+
+[[result]]
+id = "GF-114"
+title = "Period-breaking words bound discrepancy in power radices"
+topic = "discrepancy"
+status = "paper"
+principal = false
+statement = "If the lower frequency of unequal b-digits a distance s apart is δ, then in radix B=b^s upper discrepancy is at most 1−min(B^(-2),δ/2) and at most 1−min(1/(B+1),δ/3). Thus ordinary E(2^k) has strict upper discrepancy in every radix 2^s with 1≤s≤k−1, including D⁺(E(8);4)≤1−3/80000. Every y±E(2^k) with y binary normal and k≥3 has strict upper discrepancy in every power-of-two radix."
+scope = "Uses only power radices of the same base and includes terminating endpoints. The E(8) estimate is for the unsigned series and uses its actual least-arrival arithmetic. The entropy-based bounds concern normal translates."
+proof = ["notes/phase32/lambert-power-radices.md#a-word-absent-from-the-periodic-blocks", "notes/phase32/lambert-power-radices.md#normal-translates-in-every-power-of-two"]
+computation = ["scripts/phase32_certificates.py"]
+related = ["GF-103", "GF-106", "GF-107", "GF-113"]
+
+[[result]]
+id = "GF-115"
+title = "Positive lower density of signed Lambert midpoint sites"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "In the actual signed series E₊(8), each of the two midpoints 3/8 and 5/8 of the binary mixed two-word cylinders is the contribution modulo one of a prescribed single divisor coefficient at a set of binary shifts with lower density greater than 1/7000."
+scope = "The squarefree odd part of the source selects the displacement. The signed midpoint comes from a fixed valuation at two. This proves a count of term-contribution sites; the residual from all other terms has to be controlled to obtain a completed digit count."
+proof = ["notes/phase32/lambert-power-radices.md#exact-midpoint-terms-in-the-signed-series"]
+inputs = ["GF-106 dimension-two pair comparison and GF-113 exponential-tail refinement. Odd squarefree natural density by Euler product."]
+computation = ["scripts/phase32_certificates.py"]
+related = ["GF-44", "GF-66", "GF-106", "GF-113"]

@@ -1104,5 +1104,49 @@ theorem empirical_pooled_collision_bound {ι α β : Type*} [DecidableEq ι]
   change 2 * m * ((∑ a ∈ U, pooledLaw p a) - U.card / (Fintype.card α : ℝ))^2 ≤ _
   linarith
 
+/-! ## Two-word corrections and stationary two-letter certificates -/
+
+/-- Splitting a mass into two words changes the Shannon sum by at most that
+mass times `log 2`. The same pair of bounds holds at zero mass. -/
+theorem shannon_two_word_split (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    Real.negMulLog (x + y) ≤ Real.negMulLog x + Real.negMulLog y ∧
+    Real.negMulLog x + Real.negMulLog y ≤
+      Real.negMulLog (x + y) + (x + y) * Real.log 2 := by
+  let p (i : Bool) := if i then x else y
+  have hp (i : Bool) : 0 ≤ p i := by cases i <;> simp [p, hx, hy]
+  have lower := negMulLog_sum_le (univ : Finset Bool) p (fun i _ => hp i)
+  have upper := uniform_row p hp univ (fun i hi => (hi (mem_univ i)).elim) 2 (by simp)
+  constructor
+  · simpa [p, Fintype.sum_bool, add_comm] using lower
+  · simpa [p, shannon, Fintype.sum_bool, add_comm] using upper
+
+/-- Two different splittings of the same mass have collision contributions within
+a factor two in both directions. -/
+theorem collision_two_word_redistribution (x y u v : ℝ)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hu : 0 ≤ u) (hv : 0 ≤ v) (hm : x + y = u + v) :
+    x^2 + y^2 ≤ 2 * (u^2 + v^2) ∧ u^2 + v^2 ≤ 2 * (x^2 + y^2) := by
+  have hsq : (x + y)^2 = (u + v)^2 := congrArg (fun a : ℝ => a^2) hm
+  constructor
+  · nlinarith [mul_nonneg hx hy, sq_nonneg (u - v)]
+  · nlinarith [mul_nonneg hu hv, sq_nonneg (x - y)]
+
+/-- The sharper low-marginal collision bound for a stationary two-letter law.
+Here `p` is the one-marginal and `u` is the mass on `11`. -/
+theorem stationary_binary_pair_collision_small (p u : ℝ) (hp : p ≤ 1/4) (hu : 0 ≤ u) :
+    1 - 4*p + 6*p^2 ≤ (1 - 2*p + u)^2 + 2*(p - u)^2 + u^2 := by
+  have ht : 0 ≤ 2 - 8*p := by linarith
+  nlinarith [mul_nonneg ht hu, sq_nonneg u]
+
+/-- The quadratic collision bound for the central range of marginals. -/
+theorem stationary_binary_pair_collision_central (p u : ℝ) :
+    1/4 + 2*(p - 1/2)^2 ≤ (1 - 2*p + u)^2 + 2*(p - u)^2 + u^2 := by
+  nlinarith [sq_nonneg (u - p + 1/4)]
+
+/-- Symmetrizing the two off-diagonal masses only decreases collision energy.
+The symmetrized law has the pooled one-marginal even in a finite sample. -/
+theorem collision_off_diagonal_symmetrize (p q : ℝ) :
+    2*((p + q)/2)^2 ≤ p^2 + q^2 := by
+  nlinarith [sq_nonneg (p - q)]
+
 end
 end NormalityChecker.InnovationInformation

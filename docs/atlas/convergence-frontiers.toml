@@ -208,7 +208,6 @@ source = "With a=α_k, ε=2^(−3t)/(3t), η=2^(−9t)/(9t), use the cubic recip
 tail_bound = "The leading residual is asymptotic to 2·2^(−12t)/(27α³t²); use the explicit next-term tail enclosure for finite certification."
 expansion_ids = ["EA-33"]
 reference = "notes/phase31/lambert-reciprocal.md"
-evidence = "Paper proof"
 
 [[frontier]]
 id = "CV-19"
@@ -381,15 +380,90 @@ reference = "notes/phase31/classical-innovation-frontiers.md"
 id = "CO-08"
 name = "Dead raw columns and occupied future windows of ordinary E(4)"
 frontier_ids = ["CV-21"]
-registry_ids = ["GF-42", "GF-106", "GF-107"]
+registry_ids = ["GF-42", "GF-106", "GF-107", "GF-113"]
 barrier_ids = ["BA-22", "BA-40"]
 definition = "Count columns with zero arrivals and incoming carry, and the length-G windows containing a lowest-bit arrival."
 calibration = "Use the infinite nonnegative binary carry recurrence, the full popcount mean, and the indicated lower-bit sieve."
 dependence = "The observable is specific to this nonnegative divisor source and its bit expansion."
 transfer = "Sufficient positive excess of dead-column density over the empty-window fraction forces a positive lower frequency of 01 and 10."
 count_required = "An upper empty-window density and a lower dead fraction with positive margin at the same fixed G."
-controls = "Explicit positive sieve margin for stretch two and mixed runs for k ≥ r+1."
+controls = "At stretch two GF-113 gives an explicit occupied width-300 fraction above 0.8227. GF-106 covers mixed runs for k ≥ r+1."
 countermodels = "Head-only carries can be changed by later terms. Use the full true tail or control its boundary error."
 evidence = "Paper proof with finite certificates and published sieve inputs"
 limits = "This observation does not determine simple normality, and the signed series needs different carry estimates."
 reference = "notes/phase31/lambert-reciprocal.md"
+
+[[frontier]]
+id = "CV-23"
+name = "e, factorial blocks at radix precision"
+orientation = "lower"
+stage = "At shift n take the least m with the certified upper tail at most b^(-n-1). Consecutive shifts taking the same m form one block."
+source = "S_m = U_m/m!, where U_0=1 and U_(m+1)=(m+1)U_m+1."
+tail_bound = "The upper tail after m is (m+2)/((m+1)(m+1)!)."
+expansion_ids = ["EA-02"]
+evidence = "Paper proof"
+reference = "notes/phase32/factorial-information.md"
+
+[[observable]]
+id = "CO-09"
+name = "Stationary two-letter innovation collisions"
+frontier_ids = ["CV-08"]
+registry_ids = ["GF-88", "GF-99", "GF-112"]
+barrier_ids = ["BA-54"]
+definition = "Sum the squares of the four empirical probabilities of adjacent neutral and nonneutral labels, including equal starts."
+calibration = "Symmetrize the two off-diagonal masses and use the pooled one-marginal, with at most 1/(2N) error relative to the initial marginal."
+dependence = "The sharp probability inequality is general; the arithmetic count depends on the actual selected frontier."
+transfer = "A fixed collision bound below one forces a positive lower nonneutral density via the sharp quadratic envelope."
+count_required = "An all-prefix upper collision bound below one on the prescribed Taylor path."
+controls = "Stationary minimizing tables and exact finite Taylor counts."
+countermodels = "Reset paths can have neutral words almost everywhere while preserving strong rational-phase denominator information."
+evidence = "Lean-supported paper proof"
+limits = "No asymptotic Taylor collision gap follows from the displayed finite counts."
+reference = "notes/phase32/coupled-information.md"
+
+[[observable]]
+id = "CO-10"
+name = "Factorial collision and entropy after coalescing extreme words"
+frontier_ids = ["CV-23"]
+registry_ids = ["GF-104", "GF-110"]
+barrier_ids = ["BA-56"]
+definition = "Compare the rational and true overlapping word laws after identifying the all-zero and all-maximal words."
+calibration = "Discard windows crossing a block boundary or intersecting a first corrected digit, and send the prefix length to infinity at fixed word length."
+dependence = "Coalescence uses the form of the exact carry chain, rather than assuming small total corrected mass."
+transfer = "At paired limits Shannon entropies differ by at most log 2 and the collision probabilities are within a factor of two."
+count_required = "Prove a positive lower entropy rate or suitable word counts for the actual rational block source."
+controls = "Rational and true word counts on exact binary, base-six and decimal factorial samples."
+countermodels = "Even a linear corrected mass need not change information rates."
+evidence = "Lean-supported paper proof"
+limits = "The entropy and collision transfer do not establish the arithmetic information rate of e."
+reference = "notes/phase32/factorial-information.md"
+
+[[frontier]]
+id = "CV-24"
+name = "Signed Lambert midpoint at a prescribed source"
+radix = 2
+orientation = "bracket"
+stage = "For each odd squarefree m and a equal to 4 or 6, isolate the term at n=2^a m at binary shift 3n−ω(m)−3."
+source = "Use the actual signed divisor expansion of E₊(8) and distinguish the selected term from the complete residual."
+tail_bound = "The reciprocal representation gives a positive full-tail bracket. For the signed midpoint test, all other terms modulo one must lie at circle distance below 1/8."
+expansion_ids = ["EA-15"]
+evidence = "Paper proof"
+reference = "notes/phase32/lambert-power-radices.md"
+
+[[observable]]
+id = "CO-11"
+name = "Distinct exact midpoint shifts in the signed Lambert series"
+frontier_ids = ["CV-24"]
+registry_ids = ["GF-115"]
+barrier_ids = []
+definition = "Count binary shifts with an isolated actual divisor term at 3/8 or 5/8 modulo one, using the specified valuation classes."
+calibration = "Count distinct shifts and retain the prescribed sign. Measure the complementary residual separately."
+dependence = "The sites use the signed source coefficient. Its midpoint alone does not determine the complete shifted value."
+transfer = "At each midpoint site a complementary residual of circle norm strictly below 1/8 certifies the corresponding true mixed two-letter word."
+count_required = "Establish a positive lower count of isolated sites with the quantitative residual bound."
+controls = "The lower fraction of narrow midpoint sites is greater than 1/7000 for each class. An independent finite enclosure checks the actual signed prefix."
+countermodels = "An uncontrolled complementary term can move a midpoint outside the target cell."
+evidence = "Paper proof"
+limits = "The completed signed transition frequency remains open."
+reference = "notes/phase32/lambert-power-radices.md"
+evidence = "Paper proof"

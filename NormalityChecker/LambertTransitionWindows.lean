@@ -577,6 +577,80 @@ theorem erdosBorwein_four_discrepancy_lt_one
   obtain ⟨G, hG, h⟩ := erdosBorwein_four_transitionDensity hmean hwindow
   exact (discrepancy_lt_one_iff_transitions _).2 ((by positivity : (0 : ℝ) < 1 / (8 * G)).trans_le h)
 
+/-- Zero-to-one and one-to-zero counts differ by the endpoint digit change. -/
+theorem binary_exit_count_balance (b : ℕ → Bool) (N : ℕ) :
+    ((range N).filter (fun j => b j = false ∧ b (j+1) = true)).card + (b 0).toNat =
+    ((range N).filter (fun j => b j = true ∧ b (j+1) = false)).card + (b N).toNat := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    have fresh (p : ℕ → Prop) [DecidablePred p] : N ∉ (range N).filter p :=
+      fun h => notMem_range_self (mem_filter.mp h).1
+    rw [range_add_one, filter_insert, filter_insert]
+    cases h : b N <;> cases b (N + 1) <;>
+      simp only [h, Bool.toNat_false, Bool.toNat_true, Bool.false_eq_true, Bool.true_eq_false,
+        and_self, false_and, and_false, ite_true, ite_false, card_insert_of_notMem (fresh _)] at ih ⊢ <;>
+      omega
+
+/-- A single numerical budget for raw mass, terminal carry and empty windows
+controls the lower transition density without separately rounding the inputs.
+The factor two uses the balance of the two transition orientations. -/
+theorem erdosBorweinPow_transitionDensity_of_budget {k G : ℕ} (hk : 2 ≤ k)
+    (hG : 0 < G) {a : ℝ}
+    (budget : ∀ᶠ N : ℕ in atTop,
+      (∑ j ∈ range N, (rawColumn k j : ℝ)) + carry (rawColumn k) N +
+        voidCount k G N + 2*(G : ℝ) ≤ (1 - a*(G : ℝ)/2) * N) :
+    a ≤ transitionDensity (erdosBorweinPow k) := by
+  classical
+  let x := erdosBorweinPow k
+  let T (N : ℕ) := ((range N).filter (fun j => 1 / 4 ≤ shift 2 x j ∧ shift 2 x j < 3 / 4)).card
+  apply le_liminf_of_le (isCoboundedUnder_ge_of_le _
+    (fun N => (frequency_bounds (shift 2 x) (1 / 4) (3 / 4) N).2))
+  filter_upwards [budget, eventually_gt_atTop (0 : ℕ)] with N hN hpos
+  let E := ((range N).filter (fun j => binaryBit x j = false ∧ binaryBit x (j + 1) = true)).card
+  let F := ((range N).filter (fun j => binaryBit x j = true ∧ binaryBit x (j + 1) = false)).card
+  have hT : T N = E + F := by
+    have eqn : (range N).filter (fun j => 1 / 4 ≤ shift 2 x j ∧ shift 2 x j < 3 / 4) =
+        (range N).filter (fun j => binaryBit x j = false ∧ binaryBit x (j + 1) = true) ∪
+        (range N).filter (fun j => binaryBit x j = true ∧ binaryBit x (j + 1) = false) := by
+      ext j
+      simp only [mem_filter, mem_union, ← and_or_left, transition_iff_bits]
+      cases binaryBit x j <;> cases binaryBit x (j + 1) <;> simp
+    have dis : Disjoint (range N |>.filter (fun j => binaryBit x j = false ∧ binaryBit x (j+1) = true))
+        (range N |>.filter (fun j => binaryBit x j = true ∧ binaryBit x (j+1) = false)) := by
+      apply disjoint_left.mpr
+      intro j hj hj'
+      simp [(mem_filter.mp hj).2.1] at hj'
+    change _ = E + F
+    dsimp only [T]
+    rw [eqn, card_union_of_disjoint dis]
+  have balance := binary_exit_count_balance (binaryBit x) N
+  change E + (binaryBit x 0).toNat = F + (binaryBit x N).toNat at balance
+  have hend : (binaryBit x N).toNat ≤ 1 := by cases binaryBit x N <;> decide
+  have hEF : 2*E ≤ T N+1 := by omega
+  have hdead := dead_count_add_raw_add_carry (rawColumn k) (carry (rawColumn k))
+    (wordAt 2 1 x) (erdosBorweinPow_carry_step hk) N
+  have hcharge := dead_count_le_void_add_exits (x := x)
+    (A := HasLeastArrival k) (fun _ => rawColumn_pos_of_leastArrival)
+    (erdosBorweinPow_carry_step hk) N hG
+  change _ ≤ voidCount k G N + (G - 1) + G * E at hcharge
+  have htotal : N ≤ (∑ j ∈ range N, rawColumn k j) + carry (rawColumn k) N +
+      voidCount k G N + G + G*E := by omega
+  have hmul := Nat.mul_le_mul_left G hEF
+  have hn : 2*N ≤ 2*((∑ j ∈ range N, rawColumn k j) + carry (rawColumn k) N +
+      voidCount k G N + 2*G) + G*T N := by
+    simp only [Nat.mul_add, Nat.mul_one] at hmul
+    rw [show G*(2*E) = 2*(G*E) by ac_rfl] at hmul
+    omega
+  have hn' : (2 : ℝ)*N ≤ 2*((∑ j ∈ range N, (rawColumn k j : ℝ)) +
+      carry (rawColumn k) N + voidCount k G N + 2*(G : ℝ)) + (G : ℝ)*T N := by
+    exact_mod_cast hn
+  have hg : (0 : ℝ) < G := by exact_mod_cast hG
+  change a ≤ (T N : ℝ) / N
+  apply (le_div_iff₀ (by exact_mod_cast hpos)).2
+  apply le_of_mul_le_mul_left _ hg
+  nlinarith only [hn', hN]
+
 /-- Starts in the first `N` positions whose width-`r` windows meet a one.
 The starts include windows crossing the right boundary of the prefix. -/
 def nonzeroStarts (b : ℕ → Bool) (r N : ℕ) : Finset ℕ :=

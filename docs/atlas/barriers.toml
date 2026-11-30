@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 31"
+status_as_of = "Phase 32"
 category_count = 5
-record_count = 57
+record_count = 58
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -940,3 +940,19 @@ bypass_conditions = "Supply cancellation on the actual sequence of incomplete We
 evidence_level = "Paper proof"
 lean_scope = "The limitation and its examples are written proofs."
 sources = ["notes/phase31/lambert-reciprocal.md"]
+
+[[barrier]]
+id = "BA-58"
+name = "Redundancy of two low-loss readings of one word"
+category = "information_limitation"
+registry_ids = ["GF-111"]
+expansion_ids = []
+benchmarks = []
+target_property = "Obtain additive growth of intrinsic block entropy by combining two calibrated readings."
+blocked_mechanism = "Adding entropies of two readings that each encode and decode the same true word with sublinear conditional entropy cost."
+statement = "The joint and mutual information of the two readings each agree with the intrinsic information up to sublinear loss, with the same common clock conditioning."
+witness_or_bound = "A bijective relabeling gives exactly the same joint entropy as one reading. Complementary half-words show that the one-way joint reconstruction bound alone need not force any shared information."
+bypass_conditions = "Use separate arithmetic count restrictions or improve finite decoding without treating two readings as independent sources."
+evidence_level = "Paper proof"
+lean_scope = "The conditional chain-rule comparisons are written; GF-95 verifies a directed finite Shannon list bound."
+sources = ["notes/phase32/coupled-information.md"]

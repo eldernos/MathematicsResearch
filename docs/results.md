@@ -125,6 +125,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-96](#gf-96) | Collision exponents imply intrinsic entropy and digit laws | Lean + written deduction |  |
 | [GF-100](#gf-100) | Marked dyadic coupling and sharp frequency bounds | Written proof |  |
 | [GF-103](#gf-103) | Guarded word frequencies for Stoneham–Lambert translates | Lean + written deduction |  |
+| [GF-114](#gf-114) | Period-breaking words bound discrepancy in power radices | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -157,6 +158,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-95](#gf-95) ★ | Signed innovation residues and finite information transfer | Lean |  |
 | [GF-101](#gf-101) ★ | Uniform relative cap-two selection and a computable real closed field tower | Written proof |  |
 | [GF-102](#gf-102) | Joint uniformity and sharp continued-fraction bounds at cap two | Lean + written deduction |  |
+| [GF-111](#gf-111) | Common information of calibrated arithmetic frontiers | Written proof |  |
+| [GF-112](#gf-112) | Sharp two-letter collision tests for nonneutral density | Lean + written deduction |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -279,6 +282,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-106](#gf-106) ★ | Strict upper discrepancy of the ordinary Erdős–Borwein value E(4) | Lean + written deduction |  |
 | [GF-107](#gf-107) | All-alignment zero-word bounds for ordinary Lambert values | Written proof |  |
 | [GF-109](#gf-109) | Exact first denominator-depth drop for the cubic valuation series | Written proof |  |
+| [GF-110](#gf-110) | Factorial carries preserve Shannon and collision information rates | Lean + written deduction |  |
+| [GF-113](#gf-113) | Shorter arrival windows sharpen ordinary E(4) discrepancy | Lean + written deduction |  |
+| [GF-115](#gf-115) | Positive lower density of signed Lambert midpoint sites | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -2525,6 +2531,20 @@ Under addition, a zero perturbation block preserves the source word if the follo
 - **Computation:** [phase31_guarded_translations.py](../scripts/phase31_guarded_translations.py)
 - **Related:** [ST-11](#st-11) · [GF-36](#gf-36) · [GF-44](#gf-44) · [GF-93](#gf-93)
 
+<a id="gf-114"></a>
+
+### GF-114 · Period-breaking words bound discrepancy in power radices
+
+**Evidence:** Written proof
+
+If the lower frequency of unequal b-digits a distance s apart is δ, then in radix B=b^s upper discrepancy is at most 1−min(B^(-2),δ/2) and at most 1−min(1/(B+1),δ/3). Thus ordinary E(2^k) has strict upper discrepancy in every radix 2^s with 1≤s≤k−1, including D⁺(E(8);4)≤1−3/80000. Every y±E(2^k) with y binary normal and k≥3 has strict upper discrepancy in every power-of-two radix.
+
+**Scope.** Uses only power radices of the same base and includes terminating endpoints. The E(8) estimate is for the unsigned series and uses its actual least-arrival arithmetic. The entropy-based bounds concern normal translates.
+
+- **Proof:** [lambert-power-radices.md § a word absent from the periodic blocks](../notes/phase32/lambert-power-radices.md#a-word-absent-from-the-periodic-blocks) · [lambert-power-radices.md § normal translates in every power of two](../notes/phase32/lambert-power-radices.md#normal-translates-in-every-power-of-two)
+- **Computation:** [phase32_certificates.py](../scripts/phase32_certificates.py)
+- **Related:** [GF-103](#gf-103) · [GF-106](#gf-106) · [GF-107](#gf-107) · [GF-113](#gf-113)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -3050,6 +3070,36 @@ For field tuples whose rational-linear classes are independent modulo the real a
 - **External inputs:** GF-101 for the scalar field hypothesis; classical convergent error formula, Legendre criterion and multidimensional Weyl criterion.
 - **Computation:** [phase31_cap_two_fields.py](../scripts/phase31_cap_two_fields.py)
 - **Related:** [GF-94](#gf-94) · [GF-101](#gf-101)
+
+<a id="gf-111"></a>
+
+### GF-111 · Common information of calibrated arithmetic frontiers
+
+**Evidence:** Written proof
+
+For arithmetic words A and B observing a true word D at a common empirical start and with a shared mark Z, conditional mutual information is bounded below by H(D given Z) minus the two individual decoding losses and above by H(D given Z) plus the smaller encoding loss. Two-way sublinear list-entropy losses make their individual, joint and common information rates agree with the true-word information rate.
+
+**Scope.** A finite Shannon chain rule and conditional list bound. Two arithmetic inputs may still yield distinct marked frequency constraints. The theorem assumes decoding hypotheses and supplies no such count for a classical constant.
+
+- **Proof:** [coupled-information.md § finite common information](../notes/phase32/coupled-information.md#finite-common-information)
+- **External inputs:** Finite Shannon chain rule. Case–Lutz for the separate aligned block mutual-dimension characterization.
+- **Related:** [GF-87](#gf-87) · [GF-95](#gf-95) · [GF-96](#gf-96) · [GF-100](#gf-100)
+
+<a id="gf-112"></a>
+
+### GF-112 · Sharp two-letter collision tests for nonneutral density
+
+**Evidence:** Lean + written deduction
+
+For a stationary binary label law with one-marginal p ≤ 1/2, the sharp minimum collision probability at length two is 1−4p+6p² for p≤1/4 and 1/4+2(p−1/2)² for p≥1/4. Finite consecutive samples can be symmetrized with an endpoint error at most 1/(2N) in the marginal.
+
+**Scope.** The finite quadratic bounds and symmetrization are kernel-verified. The stationary extremizers and the conditional Taylor discrepancy deduction are written. No upper limiting Taylor residue collision probability below one is established.
+
+- **Lean:** [`stationary_binary_pair_collision_small`](../NormalityChecker/InnovationInformation.lean#L1135) · [`stationary_binary_pair_collision_central`](../NormalityChecker/InnovationInformation.lean#L1141) · [`collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147)
+- **Fully qualified:** `NormalityChecker.InnovationInformation.stationary_binary_pair_collision_small`, `NormalityChecker.InnovationInformation.stationary_binary_pair_collision_central`, `NormalityChecker.InnovationInformation.collision_off_diagonal_symmetrize`
+- **Proof:** [coupled-information.md § sharp two letter collision certificate](../notes/phase32/coupled-information.md#sharp-two-letter-collision-certificate)
+- **Computation:** [phase32_certificates.py](../scripts/phase32_certificates.py)
+- **Related:** [GF-83](#gf-83) · [GF-88](#gf-88) · [GF-96](#gf-96) · [GF-99](#gf-99)
 
 ## Complementary coverage and rigidity
 
@@ -5173,6 +5223,56 @@ For the shifted rational prefix of C₁(3)³, put D=27^(a−1) for a≥1. The ex
 - **Proof:** [lambert-reciprocal.md](../notes/phase31/lambert-reciprocal.md)
 - **Computation:** [phase31_lambert_reciprocal.py](../scripts/phase31_lambert_reciprocal.py)
 - **Related:** [GF-55](#gf-55) · [GF-63](#gf-63) · [GF-74](#gf-74)
+
+<a id="gf-110"></a>
+
+### GF-110 · Factorial carries preserve Shannon and collision information rates
+
+**Evidence:** Lean + written deduction
+
+For e in every integer radix, the rational factorial-stage string and the canonical digit string have equal lower and equal upper finite-state dimensions. At every simultaneous empirical limit and each fixed word length, the Shannon entropies differ by at most log 2 and the collision probabilities differ by at most a factor of two in either direction.
+
+**Scope.** Lean proves the finite entropy split and collision mass comparisons. The written proof applies them to the exact factorial carry structure with a sublinear number of exceptional boundaries. The conclusion allows a linear corrected suffix mass. No positive lower information rate for the rational blocks is known here.
+
+- **Lean:** [`shannon_two_word_split`](../NormalityChecker/InnovationInformation.lean#L1111) · [`collision_two_word_redistribution`](../NormalityChecker/InnovationInformation.lean#L1125)
+- **Fully qualified:** `NormalityChecker.InnovationInformation.shannon_two_word_split`, `NormalityChecker.InnovationInformation.collision_two_word_redistribution`
+- **Proof:** [factorial-information.md](../notes/phase32/factorial-information.md)
+- **External inputs:** GF-104 factorial suffix law. Aligned block entropy characterizations of finite-state dimension and finite-state strong dimension.
+- **Computation:** [phase32_certificates.py](../scripts/phase32_certificates.py)
+- **Related:** [GF-90](#gf-90) · [GF-95](#gf-95) · [GF-96](#gf-96) · [GF-104](#gf-104)
+
+<a id="gf-113"></a>
+
+### GF-113 · Shorter arrival windows sharpen ordinary E(4) discrepancy
+
+**Evidence:** Lean + written deduction
+
+Each of the binary words 01 and 10 has lower frequency at least 1/2000 in ordinary E(4). Its upper binary discrepancy is at most 999/1000.
+
+**Scope.** The exact sieve uses an exponential moment for the displacement left outside the middle prime band. The sharper carry-budget implication is kernel-verified. The sieve, coefficient mean and numerical specialization are written arithmetic proofs. Binary simple normality remains open.
+
+- **Lean:** [`erdosBorweinPow_transitionDensity_of_budget`](../NormalityChecker/LambertTransitionWindows.lean#L598) · [`binary_exit_count_balance`](../NormalityChecker/LambertTransitionWindows.lean#L581) · [`asymptoticDiscrepancy_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L162)
+- **Checkpoint 11:** [`asymptoticDiscrepancy_le_transitions`](https://github.com/eldernos/MathematicsResearch/blob/a09e011720bc74396a27f4cb3ce2d8a5b3ce5035/NormalityChecker/BinaryDiscrepancy.lean#L162)
+- **Fully qualified:** `NormalityChecker.LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget`, `NormalityChecker.LambertTransitionWindows.binary_exit_count_balance`, `NormalityChecker.asymptoticDiscrepancy_le_transitions`
+- **Proof:** [lambert-power-radices.md § ordinary e4](../notes/phase32/lambert-power-radices.md#ordinary-e4)
+- **External inputs:** The dimension-two pair and least-arrival sieve in GF-106. Reciprocal-prime Mertens asymptotic.
+- **Computation:** [phase32_certificates.py](../scripts/phase32_certificates.py)
+- **Related:** [GF-36](#gf-36) · [GF-42](#gf-42) · [GF-106](#gf-106) · [GF-107](#gf-107)
+
+<a id="gf-115"></a>
+
+### GF-115 · Positive lower density of signed Lambert midpoint sites
+
+**Evidence:** Written proof
+
+In the actual signed series E₊(8), each of the two midpoints 3/8 and 5/8 of the binary mixed two-word cylinders is the contribution modulo one of a prescribed single divisor coefficient at a set of binary shifts with lower density greater than 1/7000.
+
+**Scope.** The squarefree odd part of the source selects the displacement. The signed midpoint comes from a fixed valuation at two. This proves a count of term-contribution sites; the residual from all other terms has to be controlled to obtain a completed digit count.
+
+- **Proof:** [lambert-power-radices.md § exact midpoint terms in the signed series](../notes/phase32/lambert-power-radices.md#exact-midpoint-terms-in-the-signed-series)
+- **External inputs:** GF-106 dimension-two pair comparison and GF-113 exponential-tail refinement. Odd squarefree natural density by Euler product.
+- **Computation:** [phase32_certificates.py](../scripts/phase32_certificates.py)
+- **Related:** [GF-44](#gf-44) · [GF-66](#gf-66) · [GF-106](#gf-106) · [GF-113](#gf-113)
 
 ## Counterexamples and impossibility results
 
