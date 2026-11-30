@@ -1148,5 +1148,28 @@ theorem collision_off_diagonal_symmetrize (p q : ℝ) :
     2*((p + q)/2)^2 ≤ p^2 + q^2 := by
   nlinarith [sq_nonneg (p - q)]
 
+/-- Adding an exceptional nonnegative subdistribution costs at most its mass
+in the square root of collision probability. -/
+theorem collision_sqrt_add_exception {α : Type*} [Fintype α]
+    (good bad : α → ℝ) (hbad : ∀ a, 0 ≤ bad a) :
+    Real.sqrt (∑ a, (good a + bad a)^2) ≤
+      Real.sqrt (∑ a, (good a)^2) + ∑ a, bad a := by
+  let G := ∑ a, (good a)^2
+  let B := ∑ a, (bad a)^2
+  have hg : 0 ≤ G := sum_nonneg fun _ _ => sq_nonneg _
+  have hb : 0 ≤ B := sum_nonneg fun _ _ => sq_nonneg _
+  have hm : 0 ≤ ∑ a, bad a := sum_nonneg fun a _ => hbad a
+  have cs := Real.sum_mul_le_sqrt_mul_sqrt (univ : Finset α) good bad
+  have split : (∑ a, (good a + bad a)^2) = G + B + 2 * ∑ a, good a * bad a := by
+    simp only [G, B, add_sq, sum_add_distrib, mul_assoc, ← mul_sum]
+    ring
+  have triangle : Real.sqrt (∑ a, (good a + bad a)^2) ≤ Real.sqrt G + Real.sqrt B := by
+    rw [Real.sqrt_le_left (by positivity), split]
+    nlinarith only [cs, Real.sq_sqrt hg, Real.sq_sqrt hb]
+  have mass : Real.sqrt B ≤ ∑ a, bad a := by
+    rw [Real.sqrt_le_left hm]
+    exact sum_sq_le_sq_sum_of_nonneg (fun a _ => hbad a)
+  exact triangle.trans (add_le_add le_rfl mass)
+
 end
 end NormalityChecker.InnovationInformation

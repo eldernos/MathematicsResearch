@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2621 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2624 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
-- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1004 declarations
+- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1005 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 212 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 213 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 538 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 539 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -176,6 +176,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`discrepancy_lt_one_iff_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L229) [CC-04](results.md#cc-04) | Positive lower transition density is exactly the condition that the upper limiting discrepancy is strictly below one. |
 | [`anchored_difference`](../NormalityChecker/BinaryDiscrepancy.lean#L266) |  |
 | [`normal_iff_discrepancy_zero`](../NormalityChecker/BinaryDiscrepancy.lean#L280) |  |
+| [`radix_short_arc_lift_bound`](../NormalityChecker/BinaryDiscrepancy.lean#L340) [GF-118](results.md#gf-118) | In a sufficiently short interval of lifts, a consecutive radix orbit follows the same integer branch throughout. |
 
 ### CharacterLambertTransfer
 
@@ -3306,6 +3307,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`InnovationInformation.stationary_binary_pair_collision_small`](../NormalityChecker/InnovationInformation.lean#L1135) [GF-112](results.md#gf-112) | The sharper low-marginal collision bound for a stationary two-letter law. |
 | [`InnovationInformation.stationary_binary_pair_collision_central`](../NormalityChecker/InnovationInformation.lean#L1141) [GF-112](results.md#gf-112) | The quadratic collision bound for the central range of marginals. |
 | [`InnovationInformation.collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147) [GF-112](results.md#gf-112) | Symmetrizing the two off-diagonal masses only decreases collision energy. |
+| [`InnovationInformation.collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153) [GF-122](results.md#gf-122) | Adding an exceptional nonnegative subdistribution costs at most its mass in the square root of collision probability. |
 
 ### ShellHistories
 
@@ -4249,8 +4251,9 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one`](../NormalityChecker/LambertTransitionWindows.lean#L574) [GF-106](results.md#gf-106) | The same inputs give strict upper binary discrepancy for `E(4)`. |
 | [`LambertTransitionWindows.binary_exit_count_balance`](../NormalityChecker/LambertTransitionWindows.lean#L581) [GF-113](results.md#gf-113) | Zero-to-one and one-to-zero counts differ by the endpoint digit change. |
 | [`LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget`](../NormalityChecker/LambertTransitionWindows.lean#L598) [GF-113](results.md#gf-113) | A single numerical budget for raw mass, terminal carry and empty windows controls the lower transition density without separately rounding the inputs. |
-| [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L662) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
-| [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L706) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
+| [`LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656) [GF-116](results.md#gf-116) [GF-117](results.md#gf-117) | Disjoint groups of radix-many raw arrivals each cost one unit of carry, even when several groups land at the same column. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_bound`](../NormalityChecker/LambertTransitionWindows.lean#L687) | The F4 width inequality with a right-boundary loss of at most `r - 1` in the unnormalized count. |
+| [`LambertTransitionWindows.zeroLed_nonzeroStarts_period`](../NormalityChecker/LambertTransitionWindows.lean#L731) | The periodic stream `0ʷ1` attains the width ratio on a full period. |
 
 ### LogarithmBands
 

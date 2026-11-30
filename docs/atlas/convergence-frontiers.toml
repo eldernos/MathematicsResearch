@@ -455,15 +455,61 @@ reference = "notes/phase32/lambert-power-radices.md"
 id = "CO-11"
 name = "Distinct exact midpoint shifts in the signed Lambert series"
 frontier_ids = ["CV-24"]
-registry_ids = ["GF-115"]
+registry_ids = ["GF-115", "GF-124", "GF-128"]
 barrier_ids = ["BA-23"]
 definition = "Count binary shifts with an isolated actual divisor term at 3/8 or 5/8 modulo one, using the specified valuation classes."
 calibration = "Count distinct shifts and retain the prescribed sign. Measure the complementary residual separately."
 dependence = "The sites use the signed source coefficient. Its midpoint alone does not determine the complete shifted value."
 transfer = "At each midpoint site a complementary residual of circle norm strictly below 1/8 certifies the corresponding true mixed two-letter word."
-count_required = "Establish a positive lower count of isolated sites with the quantitative residual bound."
-controls = "The lower fraction of narrow midpoint sites is greater than 1/7000 for each class. An independent finite enclosure checks the actual signed prefix."
+count_required = "For the original two site families, establish a lower count jointly satisfying the local and far-residual bounds."
+controls = "Each original narrow site family has lower density greater than 1/7000. GF-124 bounds its far tail on a positive proportion of shifts."
 countermodels = "An uncontrolled complementary term can move a midpoint outside the target cell."
 evidence = "Paper proof"
-limits = "The completed signed transition frequency remains open."
-reference = "notes/phase32/lambert-power-radices.md"
+limits = "GF-128 proves positive completed word frequencies using a different marked prime incidence family. It does not prove local isolation on the two original fixed valuation families."
+reference = "notes/phase33/signed-isolation.md"
+
+[[frontier]]
+id = "CV-25"
+name = "Squarefree Lambert arrivals and a small-prime comparison"
+radix = 2
+orientation = "lower"
+stage = "Truncate the positive raw arrival series by source index. For the sieve observe primes up to X^β in each source separately."
+source = "E*(4)=Σ 2^(−q(n)), q(n)=2n−ω(n). A truncated arrival replaces ω(n) by its distinct-prime count up to X^β."
+tail_bound = "Only O(log N) additional source indices can move into the first N columns. The terminal carry is O(log N)."
+expansion_ids = ["EA-15"]
+evidence = "Lean-supported paper proof"
+reference = "notes/phase33/e-star.md"
+
+[[observable]]
+id = "CO-12"
+name = "Many-source exact truncated Lambert arrivals"
+frontier_ids = ["CV-25"]
+registry_ids = ["GF-116", "GF-117"]
+barrier_ids = ["BA-22"]
+definition = "At each base source count fixed-size tuples whose truncated prime counts are b₀+ki at the selected offsets i."
+calibration = "Use the exact joint prime-hit classes, retaining a bounded product of hit primes. The ordinary sampling interval and all offsets are explicit."
+dependence = "Neighboring offsets may share a prime residue. Their CRT outcomes are joint per prime."
+transfer = "A small mean total of omitted prime counts forces repeated true arrivals. Source-disjoint groups each charge a carry."
+count_required = "A lower rare-atom estimate, conditional omitted-prime mean and an upper second moment."
+controls = "Exact band-weight and repeated-value controls. The published-input proof establishes a fixed binary and ternary digit deficit."
+countermodels = "A two-source equality alone can be destroyed by an omitted prime. Many candidate sources permit a pigeonhole argument."
+evidence = "Lean-supported paper proof"
+limits = "The sharper asymptotic collision constant is a separate theorem with stronger inputs."
+reference = "notes/phase33/e-star.md"
+
+[[observable]]
+id = "CO-13"
+name = "Canceled Taylor phases and actual two-bit prefixes"
+frontier_ids = ["CV-08"]
+registry_ids = ["GF-120"]
+barrier_ids = ["BA-59"]
+definition = "Compare the collision law of low P_n residues with the independent-looking bit of a canceled logarithmic-lag phase."
+calibration = "Retain exact holds and rational forcing. Take the all-prefix collision limsup after the correct partial dyadic block normalization."
+dependence = "The paired prefix residues keep the actual trajectory. The canceled lag is independent of the starting state."
+transfer = "A fixed gap for the actual two-bit prefix residue would give intrinsic strict upper discrepancy."
+count_required = "Prove a fixed upper collision bound below one for the actual prefix residue."
+controls = "The canceled lag has exact upper collision probability 5/16 and the paired prefix has a proved vanishing deficit."
+countermodels = "An all-neutral reset trajectory obeys the same canceled-lag law."
+evidence = "Paper proof"
+limits = "The actual fixed-width Taylor collision gap remains open."
+reference = "notes/phase33/log-two.md"

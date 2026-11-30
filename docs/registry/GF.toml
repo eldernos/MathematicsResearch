@@ -1883,3 +1883,193 @@ proof = ["notes/phase32/lambert-power-radices.md#exact-midpoint-terms-in-the-sig
 inputs = ["GF-106 dimension-two pair comparison and GF-113 exponential-tail refinement. Odd squarefree natural density by Euler product."]
 computation = ["scripts/phase32_certificates.py"]
 related = ["GF-44", "GF-66", "GF-106", "GF-113"]
+
+[[result]]
+id = "GF-116"
+title = "Fixed all-prefix binary digit deficit for squarefree-index E*(4)"
+topic = "classical"
+status = "lean+paper"
+principal = false
+statement = "For every sufficiently large X there are at least cX source-disjoint pairs in (X/2,X], separated by at most sqrt(log log X), whose arrivals 2n−ω(n) coincide. Consequently the upper binary one-frequency of E*(4) is strictly below 1/2."
+scope = "A written many-source argument uses ordinary counting, exact CRT hit patterns and an elementary two-sided sieve. The finite carry-cost inequality is kernel-verified. The earlier asymptotic collision constant on good dyadic scales has a separate preprint dependency."
+lean = ["NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry"]
+proof = ["notes/phase33/e-star.md"]
+inputs = ["Classical reciprocal-prime and log-weighted prime Mertens estimates."]
+computation = ["scripts/phase33_e_star.py"]
+related = ["GF-41", "GF-65", "GF-69", "GF-79"]
+
+[[result]]
+id = "GF-117"
+title = "Fixed-multiplicity Lambert collisions and a ternary digit deficit"
+topic = "classical"
+status = "lean+paper"
+principal = false
+statement = "For every fixed positive stretch k and multiplicity r≥2, a positive proportion of sources in each sufficiently large interval (X/2,X] can be grouped into disjoint r-tuples with common kn−ω(n). In particular the ternary digit mean of Σ 3^ω(n)·3^(−n) is eventually bounded strictly below one."
+scope = "The many-source proof and its extension are written. The finite carry cost for groups of radix-many arrivals is kernel-verified. The ternary result concerns the stated weighted squarefree series and implies simple nonnormality."
+lean = ["NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry"]
+proof = ["notes/phase33/e-star.md"]
+inputs = ["Classical prime Mertens estimates as in GF-116."]
+computation = ["scripts/phase33_e_star.py"]
+related = ["GF-36", "GF-116"]
+
+[[result]]
+id = "GF-118"
+title = "Charged run lengths sharpen binary discrepancy of ordinary E(4)"
+topic = "classical"
+status = "lean+paper"
+principal = false
+statement = "The upper binary discrepancy of ordinary E(4) is at most 1989/2000 = 0.9945. A charged zero run yields multiple distinct phases away from the origin, depending on the tested arc length."
+scope = "Lean verifies the short lifted-orbit confinement inequality. The all-prefix occupancy and digit-run inputs are the actual ordinary arithmetic from GF-113. Binary simple normality of E(4) remains open."
+lean = ["NormalityChecker.radix_short_arc_lift_bound"]
+proof = ["notes/phase33/ordinary-lambert.md#a-sharper-binary-bound-for-e4"]
+inputs = ["GF-113 ordinary least-arrival occupancy and raw carry charge bound."]
+computation = ["scripts/phase33_lambert.py"]
+related = ["GF-106", "GF-113", "GF-114"]
+
+[[result]]
+id = "GF-119"
+title = "Two positive-frequency words can exclude one periodic template"
+topic = "discrepancy"
+status = "paper"
+principal = false
+statement = "A finite family of length-at-most-s+1 words with common lower frequency δ>0, including a nonconstant word, gives D⁺(x;b^s)≤1−min(b^(−2s),δ/2) if no period-s digit cycle contains the entire family. Ordinary E(2^k) has strict upper discrepancy in radix 2^k for k≥112, and for each fixed h in every radix 2^s with k≤s≤k+h when k is sufficiently large."
+scope = "Each tested short arc determines a common fixed-point template. The word excluded by it may depend on the arc. The arithmetic applications use actual positive lower word frequencies from GF-65, GF-69 and GF-106."
+proof = ["notes/phase33/ordinary-lambert.md#two-words-can-exclude-the-same-periodic-cycle"]
+computation = ["scripts/phase33_lambert.py"]
+related = ["GF-65", "GF-69", "GF-106", "GF-114"]
+
+[[result]]
+id = "GF-120"
+title = "Growing-window reset bounds and paired rational laws for ln 2"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "On the actual offset-two Taylor orbit of ln 2, wholly neutral windows of length ceil(λn) have upper ordinary density at most max(0,1−λ/2.377684). For a different bit read from the canceled rational phase at logarithmic lag, the upper adjacent collision probability is exactly 5/16. Two low rational prefix bits also give an unconditional logarithmic-over-prefix collision deficit."
+scope = "The proportional-window estimate uses the bare dyadic approximation bound. The exact logarithmic-lag law survives the completely neutral reset solution and cannot establish an intrinsic fixed-width gap. The paired-prefix test still has only a vanishing certified deficit for ln 2."
+proof = ["notes/phase33/log-two.md"]
+inputs = ["GF-72 dyadic approximation bound. Classical van der Corput derivative and differencing estimates."]
+computation = ["scripts/phase33_log_two.py"]
+related = ["GF-72", "GF-88", "GF-98", "GF-99", "GF-112"]
+
+[[result]]
+id = "GF-121"
+title = "Growing factorial-block digit counts and common-lift obstruction for e"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "The actual factorial source of e in each integer radix has liminf mixed-pair count divided by log N at least 1/log 2 with one-place overlap. The original schedule has that same lower count of digits different from each prescribed positive digit. A common rational lift can preserve every reduced denominator in growing packets of consecutive stages while realizing either constant or alternating internal rational blocks."
+scope = "The overlapping count does not prove a growing strictly internal mixed-word count. The construction with a different common lift is an obstruction to a denominator-only argument, not a model of the prescribed initial e trajectory."
+proof = ["notes/phase33/factorial.md"]
+inputs = ["Published irrationality exponent μ(e)=2. Exact factorial carry bounds in GF-90 and GF-104."]
+computation = ["scripts/phase33_factorial.py"]
+related = ["GF-90", "GF-104", "GF-110"]
+
+[[result]]
+id = "GF-122"
+title = "Quadratic exceptional loss in arithmetic word collision transfer"
+topic = "certificates"
+status = "lean+paper"
+principal = false
+statement = "If each true word admits at most K arithmetic readings off an exceptional event of mass ε, its square-root collision probability is at most sqrt(K) times that of the arithmetic reading plus ε. This also holds for the probability-weighted conditional collision norms with a common clock mark. The resulting exponent loss is the minimum of the source exponent and twice the exceptional exponent, and the coefficient two is sharp."
+scope = "Lean proves the finite exceptional-mass norm inequality. The list and conditioning deductions are written. Taking growing factorial word widths is useful only with an independently justified arithmetic collision estimate."
+lean = ["NormalityChecker.InnovationInformation.collision_sqrt_add_exception"]
+proof = ["notes/phase33/collision-tail.md"]
+related = ["GF-95", "GF-96", "GF-110", "GF-111"]
+
+[[result]]
+id = "GF-123"
+title = "Zero marked disagreement at positive entropy for Taylor and atanh clocks"
+topic = "counterexamples"
+status = "paper"
+principal = false
+statement = "At each fixed interior dyadic clock value there is an invariant rotation–doubling joining at the actual Taylor–atanh rotation rate with positive binary entropy and zero disagreement. Any such joining with small disagreement also satisfies a quantitative entropy ceiling obtained from the marked word 01."
+scope = "This constrains arguments using only the marked clock limit and the doubling update. The constructed initial state is synthetic. Actual rational Taylor–atanh prefix disagreements for ln 2 remain unresolved."
+proof = ["notes/phase33/marked-survivor.md"]
+related = ["GF-89", "GF-100", "GF-111"]
+
+[[result]]
+id = "GF-124"
+title = "Absolute far-tail cleaning at signed Lambert midpoint sites"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "For each of the two specified GF-115 midpoint families of E₊(8), a set of shifts of lower density greater than 1/15000 has absolute signed nonadjacent-form tail beyond sixteen columns below 1/16."
+scope = "Uses an actual all-prefix tail bound and the ordinary counting measure on distinct shifts. The local sixteen-column signed residual is a separate condition."
+proof = ["notes/phase33/signed-isolation.md#an-unconditional-sixteen-column-bound"]
+computation = ["scripts/phase33_signed.py"]
+related = ["GF-44", "GF-69", "GF-115"]
+
+[[result]]
+id = "GF-125"
+title = "Growing-harmonic resonance of the binary Stoneham reciprocal"
+topic = "stoneham"
+status = "paper"
+principal = false
+statement = "For the actual reciprocal of α(2,3), use the next Stoneham numerator as harmonic h and write t=3^k. The phases h·2^(3t+j)/α(2,3) have circle norm O(2^(−εt)) for every j≤(3−ε)t. At shifts 6t+d their limiting phase is −2^d/(3α(2,3)) modulo one."
+scope = "The harmonic grows with the packet. The theorem leaves the fixed-frequency Weyl criterion open. The linked independent finite enclosure for normalized reciprocal Lambert C₃,₂ excludes denominators through 10^2400 and does not prove irrationality."
+proof = ["notes/phase33/reciprocal.md"]
+computation = ["scripts/phase33_reciprocal.py"]
+related = ["GF-67", "GF-71", "GF-108"]
+
+[[result]]
+id = "GF-126"
+title = "Quantitative joint discrepancy in a computable cap-two field"
+topic = "localized"
+status = "paper"
+principal = false
+statement = "There is a computably presented real closed field of countably infinite transcendence degree generated by computable cap-two continued fractions, in which every eligible d-tuple independent modulo real algebraic constants has joint rectangle discrepancy o(N^(−1/2)(log(2N))^(d+3/2+ε)) in every integer base and for every ε>0."
+scope = "The pointwise rate uses a growing vector cutoff and separate effective candidate tail budgets. The selected field maintains finite linear-form type. Arbitrary starting fields can contain near-resonant Liouville directions. Numerical Fourier exponents and a uniform effective onset are not obtained."
+proof = ["notes/phase33/cap-two.md"]
+inputs = ["Li, Annales scientifiques de l’École normale supérieure 55 (2022), uniform oscillatory-integral theorem for projective stationary measures. Erdős–Turán–Koksma. The effective GF-101 field presentation and fair pool."]
+computation = ["scripts/phase33_cap_two.py"]
+related = ["GF-94", "GF-101", "GF-102"]
+
+[[result]]
+id = "GF-127"
+title = "Reconstructed positive lower word frequencies for ordinary E(2)"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "For each fixed binary word and each fixed a>7/12, every sufficiently late moving window of length H with N^a≤H≤N in ordinary E(2) contains a positive proportion of complete occurrences of that word. In particular each binary digit has positive lower frequency and D⁺(E(2);2^s)<1 for each fixed s≥1."
+scope = "Mira Cult's pinned public ordinary result is independently reconstructed in writing, with a different backward prime-bank cutoff. The published analytic inputs are short-interval Bombieri–Vinogradov and upper-bound sieving. The lower bound depends on the fixed word. Limiting normality and simple normality remain open."
+proof = ["notes/phase33/mira-audit.md", "notes/phase33/reviews/mira-signed.md"]
+inputs = ["Mira Cult, public unrefereed claim 0002 at pinned commit 149831943806a656c9efaa14cacbd9c915b2a2ba. Huxley–Iwaniec short-interval prime progression theorem, as printed by Perelli–Pintz–Salerno. Upper-bound sieve. GF-114 for the power-radix deduction."]
+related = ["CC-21", "GF-57", "GF-69", "GF-114"]
+
+[[result]]
+id = "GF-128"
+title = "Completed signed Lambert words from the reconstructed marked prime sieve"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "Every fixed binary word has positive lower frequency in signed E₊(8), with a positive lower bound on complete occurrences in sufficiently late moving windows N^a≤H≤N for fixed a>7/12. Hence D⁺(E₊(8);2^s)<1 for every fixed s≥1."
+scope = "The signed midpoint uses a subfamily of ordinary affine prime incidences. Signed magnitudes and valuations control both signs of the deficit on the same retained event. The reconstructed arithmetic proof uses published short-interval sieve inputs. Neither binary simple normality nor a growing-width uniform bound is proved."
+proof = ["notes/phase33/signed-isolation.md", "notes/phase33/mira-audit.md", "notes/phase33/reviews/mira-signed.md"]
+inputs = ["GF-127 reconstructed marked prime comparison and its published short-interval progression and sieve inputs. GF-114 power-radix transfer."]
+computation = ["scripts/phase33_signed.py"]
+related = ["GF-44", "GF-114", "GF-115", "GF-124", "GF-127"]
+
+[[result]]
+id = "GF-129"
+title = "All-shift norm products and consecutive ground-return congruences"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "On each prescribed dyadic orbit for √2, √3 and φ, the weighted all-shift geometric mean of normalized defects converges exactly to sqrt(c), for c respectively 8, 12 and 5. The unweighted means have lower limit at least 2 sqrt(c)/π. Proportional defect depths have summable p-moments for p>3, and successive ground numerators differ from the scaled preceding numerator by exactly ±1."
+scope = "Ridout controls the terminal sine in the elapsed-time product, and quantitative Ridout bounds count extreme proportional depths. The ground-return-only average remains open. Consecutive congruences apply to the actual prescribed return orbit."
+proof = ["notes/phase33/pi-quadratics.md"]
+inputs = ["Ridout's theorem. Bugeaud–Evertse quantitative Corollary 5.2. The actual orbit transition and gap laws in GF-91."]
+computation = ["scripts/phase33_classical.py"]
+related = ["GF-82", "GF-91", "GF-105"]
+
+[[result]]
+id = "GF-130"
+title = "Certified decimal-7 clock disagreements and a positive-dimensional agreement control"
+topic = "classical"
+status = "paper"
+principal = false
+statement = "Exact enclosures certify three actual BBP–Machin prefix disagreements in the ordered decimal-7 band through shift 262144, certifying sevens at positions 15986, 24933 and 60483. Separately, the two prescribed residual clocks admit a positive-dimensional family of comparison phases with positive lower seven frequency and eventual prefix agreement."
+scope = "The three actual crossings are a finite certificate. The positive-dimensional control is a written proof for comparison limits and denominator-compatible rational approximants. Infinitely many actual crossings or sevens remain open."
+proof = ["notes/phase33/pi-quadratics.md"]
+computation = ["scripts/phase33_classical.py"]
+related = ["GF-80", "GF-90", "GF-104"]

@@ -5,6 +5,7 @@ open Lean in
 run_cmd do
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   let results := [
+    ``NormalityChecker.radix_short_arc_lift_bound,
     ``NormalityChecker.InnovationInformation.cylinder_volume,
     ``NormalityChecker.InnovationInformation.empirical_pooled_collision_bound,
     ``NormalityChecker.InnovationInformation.binary_collisions_walsh_all_N,
@@ -13,6 +14,7 @@ run_cmd do
     ``NormalityChecker.InnovationInformation.stationary_binary_pair_collision_small,
     ``NormalityChecker.InnovationInformation.stationary_binary_pair_collision_central,
     ``NormalityChecker.InnovationInformation.collision_off_diagonal_symmetrize,
+    ``NormalityChecker.InnovationInformation.collision_sqrt_add_exception,
     ``NormalityChecker.TaylorInnovationTails.scaled_tail_expansion,
     ``NormalityChecker.TaylorInnovationTails.gf88_neutral_window_iff_endpoint,
     ``NormalityChecker.CapTwoJointWeyl.jointUniform_of_independentModAlgebraic,
@@ -22,6 +24,7 @@ run_cmd do
     ``NormalityChecker.LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one,
     ``NormalityChecker.LambertTransitionWindows.erdosBorwein_four_transitionDensity,
     ``NormalityChecker.LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget,
+    ``NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry,
     ``NormalityChecker.ConvergenceDynamics.Calibrated.count_sandwich,
     ``NormalityChecker.ConvergenceDynamics.Calibrated.normalIn_of_windowLaw,
     ``NormalityChecker.ConvergenceDynamics.discrepancy_of_nonneutral,

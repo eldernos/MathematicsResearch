@@ -651,6 +651,31 @@ theorem erdosBorweinPow_transitionDensity_of_budget {k G : ℕ} (hk : 2 ≤ k)
   apply le_of_mul_le_mul_left _ hg
   nlinarith only [hn', hN]
 
+/-- Disjoint groups of radix-many raw arrivals each cost one unit of carry,
+even when several groups land at the same column. -/
+theorem grouped_arrivals_add_digits_le_raw_add_carry {b : ℕ} (hb : 2 ≤ b) (R c d : ℕ → ℕ)
+    (step : ∀ j, R j + c (j + 1) = d j + b * c j)
+    (digit : ∀ j, d j < b) (N : ℕ) :
+    (b-1) * (∑ j ∈ range N, R j / b) + (∑ j ∈ range N, d j) + c 0 ≤
+      (∑ j ∈ range N, R j) + c N := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    have hstep := step N
+    have hd := digit N
+    have hcost : R N / b ≤ c N := by
+      apply Nat.lt_succ_iff.mp
+      apply (Nat.div_lt_iff_lt_mul (by omega : 0 < b)).mpr
+      rw [Nat.succ_mul, Nat.mul_comm (c N) b]
+      omega
+    have hpay := Nat.mul_le_mul_left (b-1) hcost
+    have hsplit : (b-1) * c N + c N = b * c N := by
+      calc
+        _ = ((b-1)+1) * c N := by rw [Nat.add_mul, Nat.one_mul]
+        _ = _ := by rw [show (b-1)+1 = b by omega]
+    simp only [sum_range_succ, Nat.mul_add]
+    omega
+
 /-- Starts in the first `N` positions whose width-`r` windows meet a one.
 The starts include windows crossing the right boundary of the prefix. -/
 def nonzeroStarts (b : ℕ → Bool) (r N : ℕ) : Finset ℕ :=
