@@ -78,7 +78,7 @@ title = "Cyclotomic resonance and finite combinations"
 modules = [
   "CyclotomicCell", "CyclotomicClassification", "CyclotomicDistribution", "CyclotomicExamples", "CyclotomicFourier",
   "CyclotomicLift", "CyclotomicTest", "FiniteClassification", "GeneralResonance", "Resonance", "ResonantDensity",
-  "OrderedComponents", "Linearization",
+  "OrderedComponents", "Linearization", "Phase35Resonance",
 ]
 
 [discrepancy]

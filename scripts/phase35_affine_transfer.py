@@ -148,9 +148,21 @@ def main():
         self_check()
         return
     b, p, q, shift, length, word = args.certificate
-    inputs = (int(b), int(p), int(q), Fraction(shift), int(length), int(word))
-    result = certificate(*inputs)
-    verify(*inputs, result)
+    try:
+        if any(len(value) > 128 for value in args.certificate):
+            raise ValueError("Each argument may have at most 128 characters.")
+        b, p, q, shift, length, word = (int(b), int(p), int(q), Fraction(shift), int(length), int(word))
+        if not (2 <= b <= 36 and 1 <= q <= 32 and 1 <= length <= 64 and shift.denominator <= 4096):
+            raise ValueError("Use radix 2–36, slope denominator 1–32, width 1–64 and shift denominator at most 4096.")
+        if q * len(phases(b, q, shift)) > 256:
+            raise ValueError("The certificate may have at most 256 phase and branch rows.")
+        inputs = (b, p, q, shift, length, word)
+        result = certificate(*inputs)
+        if result[0] * (b - 1).bit_length() > 12_000:
+            raise ValueError("The source cylinder is too large for the command's decimal output.")
+        verify(*inputs, result)
+    except (ValueError, ZeroDivisionError) as error:
+        parser.error(str(error))
     source_length, source_word, rows = result
     print(f"Source length {source_length}, source index {source_word}")
     print(f"Maximum charge {len(rows)}, no endpoint loss")

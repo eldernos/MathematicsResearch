@@ -58,3 +58,11 @@ In this example two unit arrivals meet at column one. They produce an integer ca
 The `ordinary` coefficients count divisors. The `squarefree` coefficients count squarefree divisors. A custom input supplies a JSON array of nonnegative integer coefficients *a*₁ through *a*ₘ. The finite sum is Σ *a*ⱼ *b*⁻ˢʲ, where *s* is the stretch. Each nonzero raw coefficient digit is tagged with its source. The program reports coincident columns, groups arrivals, propagates carries to the left and checks equality of the reconstructed and direct sums exactly. At most 512 coefficients are allowed, each below 10³², with *ms* ≤ 2048. An infinite Lambert expansion can have additional carries from its tail. [Many-source arithmetic](../phase34/many-source.md) · [Exact carry proofs](../phase34/spacer-and-carry.md)
 
 Run `python3 -B -m unittest discover -s scripts -p test_research_tools.py -v` to reproduce the tool checks.
+
+## Rational-affine word transfer
+
+```sh
+python3 -B scripts/phase35_affine_transfer.py --certificate 2 1 3 0 3 1
+```
+
+The arguments are the radix, slope numerator, slope denominator, rational shift, target length and target index. This example targets `001` in *x*/3. It finds a source cylinder of length 17 and index 8968. Its three branch rows have delays 3, 8 and 13. A complete source occurrence in any finite window forces the target inside that window, with charge at most three. The program verifies the images of both source endpoints by exact arithmetic. Run it without arguments for the finite replay suite. The command is bounded to small explicit certificates. The existence theorem applies to arbitrary fixed rational parameters. [Transfer proof and applications](affine-transfer.md#finite-rational-certificate) · [Certificate program](../../scripts/phase35_affine_transfer.py)
