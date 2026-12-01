@@ -2,7 +2,7 @@
 """Exact finite checks for the Phase 36 factorial and classical note."""
 
 from fractions import Fraction
-from math import ceil, comb, factorial, gcd, isqrt, prod
+from math import ceil, comb, factorial, gcd, isqrt, log2, pi, prod, sin
 
 from phase33_classical import in_ground
 from phase33_factorial import digits, stages
@@ -117,6 +117,53 @@ def factorial_alignments():
         assert checked and (r > s or leading)
         print("Translated factorial exponents", (b, r, s), "checked stages", checked,
               "leading pairs", leading, "right endpoint orders", sorted(endpoint_order))
+
+    # Actual e replay for F2 non-dividing pairs (4, 32) and (9, 243), stages 100..400 (R3 M2)
+    for b, r, s in ((2, 2, 5), (3, 2, 5)):
+        stop_e = 400
+        g = gcd(r, s)
+        beta = b**g
+        fine = stages(b**r, stop_e)
+        coarse = stages(b**s, stop_e)
+        base_rows = stages(beta, stop_e)
+        unmarked_syms = {}
+        internal_r = 0
+        internal_s = 0
+        covered_unmarked = 0
+        for i in range(100, stop_e - 1):
+            br = block(b**r, fine, i)
+            bs = block(b**s, coarse, i)
+            ir = sum(x != y for x, y in zip(br, br[1:]))
+            is_ = sum(x != y for x, y in zip(bs, bs[1:]))
+            internal_r += ir
+            internal_s += is_
+            hr = (r // g) * fine[i][2]
+            hs = (s // g) * coarse[i][2]
+            fine_left = (r // g) * fine[i - 1][2]
+            assert hr > hs
+            if hs - fine_left < r // g + s // g - 1:
+                continue
+            if ir == 0 and is_ == 0:
+                covered_unmarked += 1
+                num, den, _ = base_rows[i]
+                left_h = (s // g) * coarse[i - 1][2]
+                union_digits = digits((num * beta**hr) // den, beta, hr - left_h)
+                # L1: union reads a single constant beta-digit
+                assert len(set(union_digits)) == 1
+                unmarked_syms[i] = union_digits[0]
+                if (i - 1) in unmarked_syms:
+                    # L2: only allowed transition is (beta - 1) -> 0
+                    prev_d, cur_d = unmarked_syms[i - 1], unmarked_syms[i]
+                    assert cur_d == prev_d or (prev_d == beta - 1 and cur_d == 0)
+        # L3: no three consecutive unmarked zero stages
+        for i in unmarked_syms:
+            if unmarked_syms[i] == 0 and unmarked_syms.get(i + 1) == 0:
+                assert unmarked_syms.get(i + 2) != 0
+        end_pos = r * fine[stop_e - 2][2]
+        assert internal_r + internal_s >= log2(end_pos)
+        print("Actual e F2 check", (b**r, b**s), "stages 100..398:",
+              "internal transitions", internal_r, "+", internal_s,
+              "covered unmarked", covered_unmarked, "end pos", end_pos)
 
 
 def crossing_lifts(window, scale, bank, multiplier):
@@ -333,12 +380,43 @@ def cahen_controls():
     print("Cahen reduced denominators", len(denominators), "restricted comparisons", checks)
 
 
+def quadratic_product_identity_check():
+    """Verify the shifted G3 product identity residual stays O_c(1) (R3 M1)."""
+    N_max = 400
+    guard = 80
+    prec = N_max + guard
+    for c in (8, 12, 5):
+        # Integer square root of c * 4^prec gives 2^prec * sqrt(c) to within 1
+        root_int = isqrt(c << (2 * prec))
+        # y_n = {2^n * sqrt(c)} for n = 0..N_max (extract top 53 fractional bits accurately)
+        mask = (1 << prec) - 1
+        ys = [(((root_int << n) & mask) >> (prec - 53)) / (1 << 53) for n in range(N_max + 1)]
+        lhs = 0.0
+        sum_W = 0.0
+        resids = []
+        for n in range(1, N_max + 1):
+            # v_n = nearest odd integer to 2^n * sqrt(c) = 2 * floor(2^{n-1} * sqrt(c)) + 1
+            fl = root_int >> (prec - (n - 1))
+            v_n = 2 * fl + 1
+            J_n = abs(v_n * v_n - (c << (2 * n)))
+            lhs += log2(J_n) - n
+            d_prev = abs(2.0 * ys[n - 1] - 1.0)
+            W_prev = log2(pi / 2.0) if d_prev < 1e-12 else log2(sin(pi * d_prev / 2.0) / d_prev)
+            sum_W += W_prev
+            rhs = n * 0.5 * log2(c) - sum_W + log2(abs(sin(pi * ys[n])))
+            resids.append(lhs - rhs)
+        span = max(resids) - min(resids)
+        assert span < 0.25, f"G3 shifted product residual span too large for c={c}: {span}"
+        print(f"G3 shifted product identity c={c}: N=1..{N_max} residual span = {span:.4f}")
+
+
 def main():
     euler_residues()
     factorial_alignments()
     bbp_controls()
     apery_controls()
     quadratic_controls()
+    quadratic_product_identity_check()
     exp_two_controls()
     cahen_controls()
 

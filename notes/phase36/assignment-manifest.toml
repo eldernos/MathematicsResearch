@@ -171,7 +171,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r3-sonnet"
-status = "running"
+status = "completed"
+commit = "c184c31d8614ce196c4a0dbed415804d6fad93d6"
 deliverables = ["notes/phase36/reviews/r3-classical-efg-e-sonnet.md"]
 
 [[assignment]]
@@ -196,7 +197,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r5-sonnet"
-status = "running"
+status = "completed"
+commit = "a98528a"
 deliverables = ["notes/phase36/reviews/r5-cap2-lambert-sonnet.md"]
 
 [[assignment]]
@@ -224,3 +226,15 @@ task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38
 status = "completed"
 commit = "9376b92462cff36c20946cc41c51bee4305cd76b"
 deliverables = ["notes/phase36/reviews/r6-eplus-asymmetry-sol.md"]
+
+[[assignment]]
+id = "W2-R7-Sonnet"
+wave = 2
+tracks = ["A", "B"]
+role = "review"
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r7-sonnet"
+status = "running"
+deliverables = ["notes/phase36/reviews/r7-stretch-closure-sonnet.md"]
