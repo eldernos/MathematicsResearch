@@ -66,7 +66,13 @@ def main(argv=None):
         if status != 200 or marker not in text:
             errors.append(f"{base}: HTTP {status}, homepage commit does not match {a.expect_commit}")
         for path, markers in (("", ('id="headline-results"', 'papers/CANDIDATES.md')),
-                              ("results/", ('id="objectives"', 'id="families"', 'id="evidence"'))):
+                              ("results/", ('id="objectives"', 'id="families"', 'id="evidence"')),
+                              ("progress/", ('id="objectives"', 'id="roster"')),
+                              ("tools/", ('id="find"', 'id="mechanisms"')),
+                              ("framework/", ('id="chain"',)),
+                              ("papers/", ('id="process"',)),
+                              ("verification/", ('id="evidence"', 'id="reproduce"')),
+                              ("open/", ('id="constants"', 'id="collaboration"'))):
             if path:
                 status, body = fetch(base + path, a.retries)
                 text = body.decode("utf-8", "replace")

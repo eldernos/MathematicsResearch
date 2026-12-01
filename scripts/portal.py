@@ -345,7 +345,8 @@ def build_results(results, papers, manifest, figures, ckpt):
             star = " ★" if r.get("principal") else ""
             out.append(f"| [{r['id']}](#{anchor(r['id'])}){star} | {r['title']} | {STATUS[r['status']]} | "
                        f"{p['number'] if p else ''} |")
-    out.append("\n★ marks the principal results presented in the [README](../README.md).\n")
+    out.append("\n★ marks the principal results presented in the [README](../README.md) and on the "
+               "[principal results page](principal-results.md).\n")
     for topic, title in TOPICS.items():
         items = by_topic.get(topic, [])
         if not items:
@@ -895,6 +896,11 @@ def build_benchmarks_progress(c_data, f_data):
         f"({len(families)} arithmetic families). See [research-objectives.md](../research-objectives.md) and "
         "[SCHEMA.md](SCHEMA.md).\n",
         "**Evidence legend.** " + " · ".join(f"`{k}` = {v}" for k, v in BENCH_EVIDENCE_LABEL.items()) + ".\n",
+        "**Contents.** [Summary by objective](#summary-by-objective-50-fixed-constants) · "
+        "[Controls and unresolved targets](#control-constants-and-initially-unresolved-targets) · "
+        "[Counts by category](#counts-by-category) · [The 50 constants](#classical-constants-bc-01--bc-50) · "
+        "[Per-radix results](#per-radix-and-per-property-results) · [Arithmetic families](#arithmetic-families-bf-01-) · "
+        "[The same record on the research site](https://eldernos.github.io/MathematicsResearch/progress/)\n",
         "## Summary by objective (50 fixed constants)\n",
         "Objective counts overlap (for example, *E*<sub>2</sub> is simply normal, proved nonnormal, and in *K*<sub>2</sub>) and do not sum to 50.\n",
         "| Objective | Count / 50 | Criterion |\n| --- | ---: | --- |",

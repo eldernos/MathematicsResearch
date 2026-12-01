@@ -1,12 +1,22 @@
 # Research landing site
 
-The static site introduces the principal theorems, explains the arithmetic research framework and shows benchmark progress. Its result browser groups the registry by family and provides entry points by research objective. The manuscript pages retain abstracts, version histories, BibTeX entries, downloads and verification maps. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
+The static site is organised as eight destinations, each with one purpose. The overview tells a first-time visitor what the project studies, shows one self-contained theorem and routes to the rest. Results holds the principal theorems with notation, scope and sources, and a browser of every registered result. Progress shows the fixed benchmark. Tools explains the proof mechanisms and four runnable utilities. Framework explains how the ideas fit together. Papers lists the manuscripts, whose pages keep their abstracts, version histories, BibTeX entries, downloads and verification maps. Verification explains evidence labels and reproduction. Open problems records what is not proved. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
 
-[Research site](https://eldernos.github.io/MathematicsResearch/) · [Result browser](https://eldernos.github.io/MathematicsResearch/results/)
+[Research site](https://eldernos.github.io/MathematicsResearch/) · [Results](https://eldernos.github.io/MathematicsResearch/results/) · [Progress](https://eldernos.github.io/MathematicsResearch/progress/) · [Tools](https://eldernos.github.io/MathematicsResearch/tools/)
 
 ## Deployment
 
 The [Research site workflow](../.github/workflows/pages.yml) runs on pushes to `main` and can also run manually. It checks the generator and bibliography, builds in strict mode and deploys using GitHub Pages' GitHub Actions source. Its live check matches the homepage build SHA to the workflow head, checks research navigation and compares the served manuscript PDF digests to the archive records.
+
+## Design system
+
+The design follows a reading brief: calm, scannable, credible to mathematicians, and clear about what is proved.
+
+- **Type.** Body text uses a system serif stack for sustained reading and lining numerals. Navigation, labels and tables use the system sans stack. Code uses the system monospace stack. No font is downloaded.
+- **Colour.** A cool neutral ground, near-black ink and one ink-blue accent for links and the current page. Light and dark schemes follow `prefers-color-scheme`. Body text has a contrast ratio above 15:1 and secondary text above 7:1.
+- **Evidence labels.** A small typographic mark beside the label text: a filled square for Kernel-verified, half filled for Lean-supported paper proof, outlined for Paper proof, dotted for Finite certificate, a diamond for External input and dashed for Conditional or Open. The label text always carries the meaning.
+- **Layout.** A reading column of about 70 characters, a sticky "On this page" list from 62em, and a statement-and-sources layout for theorems. Tables scroll inside labelled regions, and the benchmark tables become labelled records below 40em. Long equations scroll inside their own block.
+- **Accessibility.** One `h1` and one `main` per page, a skip link, visible focus rings, `aria-current` on the current destination and no information carried by colour alone. `scripts/test_site.py` checks these properties on every page.
 
 ## Build it locally
 
@@ -14,19 +24,22 @@ The [Research site workflow](../.github/workflows/pages.yml) runs on pushes to `
 python3 scripts/site.py build            # writes site/ (git-ignored)
 python3 scripts/site.py build --strict   # also fails if a manuscript lacks metadata.toml or paper.pdf
 python3 scripts/site.py bib              # regenerates papers/BIBLIOGRAPHY.bib
+python3 scripts/site.py tools-doc        # regenerates docs/tools.md from docs/data/tools.toml
+python3 scripts/site.py tools-doc --check  # fails when docs/tools.md is stale
 python3 -B scripts/test_site.py          # unit tests
 python3 -B scripts/check_live.py         # read-only check of the deployed pages, PDFs and alphaXiv records
 ```
 
-Open `site/index.html` in a browser. The pages use native MathML for displayed equations and have no JavaScript, external fonts, analytics or trackers. The layout supports narrow screens, keyboard navigation and dark colour schemes. For a local HTTP check, set `--base-url` on both the build and live-check commands to the same address.
+Open `site/index.html` in a browser. The pages use native MathML for displayed equations and have no JavaScript, external fonts, analytics or trackers. The layout supports narrow screens, keyboard navigation and dark colour schemes. The generator is split into `scripts/site_theme.py` (stylesheet, page shell, evidence marks), `scripts/site_pages.py` (the overview, results, progress, tools, framework, verification and open-problems pages) and `scripts/site.py` (manuscript pages, bibliography, sitemap and the build). For a local HTTP check, set `--base-url` on both the build and live-check commands to the same address.
 
 ## Where the data come from
 
 | Page content | Source |
 | --- | --- |
-| Flagship statements, research pathways and evidence guide | [scripts/site.py](../scripts/site.py), with proof and evidence links from the registry |
+| Flagship statements, notation and evidence guide | [scripts/site_pages.py](../scripts/site_pages.py), with proof, Lean and computation links drawn from the registry |
 | Result families, statuses and Lean counts | [Result registry](registry/) and [declaration manifests](data/) via [scripts/portal.py](../scripts/portal.py) |
-| Benchmark counts | [Permanent benchmark records](benchmarks/) using the portal's counting rules |
+| Progress page: objectives, cohorts, the 50 constants and 27 families | [Permanent benchmark records](benchmarks/) using the portal's counting functions, never recounted by the site |
+| Tools page and [docs/tools.md](tools.md) | [data/tools.toml](data/tools.toml), checked against the registry and the repository files it cites |
 | Manuscript list, versions, status, supersession | [docs/registry/papers.toml](registry/papers.toml) |
 | Title, abstract, keywords, MSC2020 codes, registry identifiers | `metadata.toml` in each manuscript directory, validated by `python3 scripts/portal.py check` |
 | Paper III (version 1.1, retained) | `papers.toml`, because its archived directory is never edited |

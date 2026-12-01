@@ -27,7 +27,7 @@ class Collector(HTMLParser):
     def __init__(self):
         super().__init__()
         self.stack, self.tags, self.links, self.scripts, self.errors = [], [], [], [], []
-        self.void = {"meta", "link", "br", "img", "hr", "input"}
+        self.void = {"meta", "link", "br", "img", "hr", "input", "source"}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -183,6 +183,7 @@ class PageTests(unittest.TestCase):
         self.assertIn("<em>every</em>", text)
         self.assertIn("<p>We show", text)
         self.assertIn("Second paragraph.", text)
+        self.assertIn('aria-current="page">Papers</a>', text)
 
     def test_escaping_of_titles(self):
         (p,) = portal.enrich_papers([wave2()], root=self.root / "none")
@@ -213,11 +214,18 @@ class PageTests(unittest.TestCase):
         self.assertIn("Independent Researcher", index)
         self.assertIn("not\nindependent human peer review".replace("\n", " "), " ".join(index.split()))
         self.assertNotRegex(index, r"(?i)google scholar")
-        for target in ("notes/phase33/e-star.md", "notes/phase33/cap-two.md", "papers/CANDIDATES.md", '<math display="block">'):
+        for target in ("papers/CANDIDATES.md", '<math display="block">', 'id="headline-results"', "results/index.html",
+                       "tools/index.html", "progress/index.html"):
             self.assertIn(target, index)
+        for name in ("progress/index.html", "tools/index.html", "framework/index.html", "verification/index.html",
+                     "open/index.html", "papers/index.html"):
+            self.assertIn(name, written)
         results = (out / "results/index.html").read_text(encoding="utf-8")
+        for target in ("notes/phase33/e-star.md", "notes/phase33/cap-two.md"):
+            self.assertIn(target, results)
         self.assertIn('id="objectives"', results)
         self.assertIn('id="families"', results)
+        self.assertIn('id="evidence"', results)
         self.assertIn('id="gf"', results)
         self.assertIn("docs/results.md#gf-128", results)
 
@@ -299,15 +307,17 @@ class DeployTests(unittest.TestCase):
         self.assertEqual((out / "papers/06-x/paper.pdf").read_bytes(), PDF_BYTES)
         dom = xml.dom.minidom.parse(str(out / "sitemap.xml"))
         locs = [n.firstChild.data for n in dom.getElementsByTagName("loc")]
-        self.assertEqual(locs, [BASE, BASE + "results/", BASE + "papers/06-x/", BASE + "papers/06-x/paper.pdf"])
+        self.assertEqual(locs, [BASE] + [BASE + s for s in research_site.SECTION_PAGES]
+                         + [BASE + "papers/06-x/", BASE + "papers/06-x/paper.pdf"])
         self.assertEqual(dom.documentElement.namespaceURI, "http://www.sitemaps.org/schemas/sitemap/0.9")
         robots = (out / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("User-agent: *", robots)
         self.assertIn(f"Sitemap: {BASE}sitemap.xml", robots)
         self.assertIn('name="robots" content="noindex"', (out / "404.html").read_text(encoding="utf-8"))
         index = (out / "index.html").read_text(encoding="utf-8")
-        self.assertIn(RECORD, index)
-        self.assertNotRegex(index + self.page(), r"(?i)google scholar|\bindexed\b")
+        papers_index = (out / "papers/index.html").read_text(encoding="utf-8")
+        self.assertIn(RECORD, papers_index)
+        self.assertNotRegex(index + papers_index + self.page(), r"(?i)google scholar|\bindexed\b")
 
     def test_strict_build_rejects_pdf_that_differs_from_sha256sums(self):
         (self.root / "papers/06-x/paper.pdf").write_bytes(PDF_BYTES + b"x")
@@ -315,6 +325,123 @@ class DeployTests(unittest.TestCase):
             research_site.build_site(self.papers, self.root / "out", BASE, strict=True)
         self.assertIn("SHA256SUMS", str(ctx.exception))
         research_site.build_site(self.papers, self.root / "out2", BASE, strict=False)  # non-strict still builds
+
+
+class DesignSystemTests(unittest.TestCase):
+    """The redesigned pages: structure, navigation, accessibility, no scripts, and the tools source."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = pathlib.Path(cls.tmp.name)
+        results, cls.papers = portal.load_registry()
+        research_site.build_site(cls.papers, cls.out, BASE, results=results)
+        cls.pages = {p.relative_to(cls.out).as_posix(): p.read_text(encoding="utf-8")
+                     for p in cls.out.rglob("index.html")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_destination_exists_and_is_in_the_navigation(self):
+        for section in research_site.SECTION_PAGES:
+            self.assertIn(section + "index.html", self.pages)
+        nav = [label for label, _, _ in research_site.site_theme.NAV]
+        for rel in ("index.html", "results/index.html", "progress/index.html", "tools/index.html",
+                    "framework/index.html", "papers/index.html", "verification/index.html", "open/index.html"):
+            text = self.pages[rel]
+            for label in nav:
+                self.assertIn(f">{label}</a>", text, rel)
+            self.assertEqual(text.count('aria-current="page"'), 1, rel)
+
+    def test_pages_are_wellformed_with_one_h1_and_one_main(self):
+        for rel, text in self.pages.items():
+            c = parse(text)
+            self.assertEqual(c.errors, [], rel)
+            self.assertEqual(c.stack, [], rel)
+            self.assertEqual(len(re.findall(r"<h1>", text)), 1, rel)
+            self.assertEqual(len([t for t, _ in c.tags if t == "main"]), 1, rel)
+            self.assertIn('class="skip"', text, rel)
+            self.assertEqual([s for s in c.scripts if s.get("type") != "application/ld+json"], [], rel)
+
+    def test_links_inside_the_site_resolve(self):
+        for rel, text in self.pages.items():
+            base = (self.out / rel).parent
+            for url in parse(text).links:
+                if re.match(r"^[a-z]+:", url) or url.startswith("#"):
+                    continue
+                target = (base / url.split("#")[0]).resolve()
+                self.assertTrue(target.exists(), f"{rel}: broken link {url}")
+
+    def test_in_page_anchors_exist(self):
+        for rel, text in self.pages.items():
+            ids = set(re.findall(r'\sid="([^"]+)"', text))
+            for frag in re.findall(r'href="#([^"]+)"', text):
+                self.assertIn(frag, ids, f"{rel}: missing #{frag}")
+
+    def test_stylesheet_is_privacy_conscious_and_accessible(self):
+        css = research_site.STYLE
+        for needle in ("prefers-color-scheme:dark", ":focus-visible", "@media print", "max-width:40em", "overflow-x:auto"):
+            self.assertIn(needle, css)
+        self.assertNotIn("http", css)
+        self.assertNotIn("@font-face", css)
+
+    def test_tables_scroll_and_label_their_regions(self):
+        for rel in ("progress/index.html", "tools/index.html"):
+            text = self.pages[rel]
+            self.assertIn('class="scroll" role="region"', text)
+            self.assertEqual(text.count("<table"), text.count('<th scope="col"') and text.count("<table"))
+            self.assertNotIn("<table><tr>", text)
+
+    def test_progress_separates_controls_from_unresolved_targets(self):
+        text = " ".join(self.pages["progress/index.html"].split())
+        for needle in ("Controls", "Initially unresolved targets", "New intrinsic classifications",
+                       "Quantitative improvements", "Arithmetic-family progress", "The 50 fixed constants",
+                       "BC-01", "BC-50", "BF-27"):
+            self.assertIn(needle, text)
+
+    def test_overview_is_short_and_does_not_duplicate_the_registry(self):
+        text = self.pages["index.html"]
+        words = len(re.sub(r"<[^>]+>", " ", text).split())
+        self.assertLess(words, 1400)
+        self.assertLess(text.count("<a "), 70)
+        self.assertNotIn("Browse the research results", text)
+
+    def test_tools_page_states_its_boundary_and_lists_the_commands(self):
+        text = " ".join(self.pages["tools/index.html"].split())
+        self.assertIn("No tool here decides whether a given constant is normal", text)
+        for command in ("research_tools.py digits 00101101 --radix 2 --width 3 --orbit-precision 4",
+                        "research_tools.py stationary INPUT.json", "research_tools.py frontier --example ln2 --levels 8",
+                        "research_tools.py arrivals --example ordinary --length 12 --stretch 2",
+                        "notes/phase35/toolbox-cli.md", "scripts/research_tools.py"):
+            self.assertIn(command, text)
+        for needle in ("Rational-orbit normality certificates", "Many-source collision certificates",
+                       "Effective constructive-normality selection", "Known limits", "Worked example"):
+            self.assertIn(needle, text)
+
+    def test_tools_source_is_valid_and_markdown_is_current(self):
+        results, _ = portal.load_registry()
+        data = research_site.site_pages.load_tools()
+        self.assertEqual(research_site.site_pages.validate_tools(data, results), [])
+        self.assertEqual(len(data["utility"]), 4)
+        self.assertEqual(len(data["mechanism"]), 13)
+        md = research_site.site_pages.tools_markdown(results)
+        self.assertEqual((research_site.ROOT / research_site.site_pages.TOOLS_MD).read_text(encoding="utf-8"), md)
+
+    def test_flagships_cite_registered_results_with_their_registry_labels(self):
+        results, _ = portal.load_registry()
+        reg = {r["id"]: r for r in results}
+        for f in research_site.site_pages.FLAGSHIPS:
+            for rid in f["ids"] + f["lead"]:
+                self.assertIn(rid, reg)
+            self.assertTrue(set(f["lead"]) <= set(f["ids"]))
+        text = self.pages["results/index.html"]
+        self.assertIn("9724401", text)
+        self.assertIn("Binary simple normality and full normality of", text.replace("\n", " "))
+
+    def test_review_statement_on_every_page(self):
+        for rel, text in self.pages.items():
+            self.assertIn("cross-model review is not independent human peer review", " ".join(text.split()), rel)
 
 
 class BibliographyTests(unittest.TestCase):

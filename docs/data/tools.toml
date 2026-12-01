@@ -1,0 +1,294 @@
+# Source of the public tools page.
+#
+# `python3 scripts/site.py tools-doc` writes docs/tools.md from this file, and `python3 scripts/site.py build`
+# writes the /tools/ page of the research site from the same file. `python3 scripts/site.py tools-doc --check`
+# fails when docs/tools.md is stale. Edit this file, not the generated Markdown.
+#
+# Text fields are plain sentences. `*x*` marks emphasis (italic variables), `<sub>` and `<sup>` are allowed, and
+# backticks mark code. Registry identifiers (GF-87, AC-01, ...) are linked automatically. Every `results` entry
+# must exist in docs/registry/*.toml; its Lean declarations and proof notes are linked from the registry.
+# A repository path in `proof`, `code` or `note` is checked by `site.py tools-doc --check`.
+
+[meta]
+status_as_of = "Phase 34 baseline (Phase 35 additions are recorded here as they are verified)"
+cli_script = "scripts/research_tools.py"
+cli_note = "notes/phase35/toolbox-cli.md"
+python = "Python 3.11 or later, standard library only"
+
+# ---------------------------------------------------------------------------
+# Runnable utilities. Each command is `python3 scripts/research_tools.py <command> ...`.
+
+[[utility]]
+id = "digits"
+name = "Finite digit-distribution analyzer"
+question = "What does a finite digit string look like, exactly?"
+command = "python3 scripts/research_tools.py digits 00101101 --radix 2 --width 3 --orbit-precision 4"
+input = "A finite digit string and its radix; a word width; optionally a precision for the orbit points."
+reports = "Digit and word counts, transition frequencies, empirical Shannon entropy, collision probability and, when the precision suffices, the finite discrepancy of the orbit points."
+guarantee = "Exact counts from the string you supply. Every statistic describes that finite sample and nothing else."
+fails = "A finite statistic is never evidence for a limit. The tool cannot say whether a constant is normal, and it cannot extend a string beyond its input."
+example_input = "00101101 in radix 2, word width 3"
+example_result = "Worked by hand: four 0s and four 1s. The six overlapping words of width 3 are 001, 010, 101, 011, 110 and 101, so 101 occurs twice and every other word once. The command's exact output format is documented in the CLI note."
+related = []
+
+[[utility]]
+id = "stationary"
+name = "Stationary constraint certificate verifier"
+question = "Is a claimed finite word law, and a claimed dual certificate, consistent with the stated constraints?"
+command = "python3 scripts/research_tools.py stationary INPUT.json"
+input = "A JSON file with a finite word distribution, arithmetic frequency inequalities and, optionally, a rational dual certificate."
+reports = "Whether the masses are nonnegative and normalized, whether the stationarity equalities hold, whether each lower and upper word-frequency bound holds, whether the law is feasible and whether a claimed dual certificate proves the stated bound."
+guarantee = "Checks run in exact rational arithmetic on the supplied data. A passed dual certificate proves the bound for every finite law satisfying the same linear constraints, up to the stated endpoint allowances."
+fails = "A feasible finite law is not an arithmetic realization. It does not show that any real number has those frequencies, and two limit statements about different subsequences cannot be combined as simultaneous constraints."
+example_input = "The binary law of GF-77: lower frequency of the digit 1 at least α, upper frequency of the middle interval at most 2ρ."
+example_result = "The constraints force a lower frequency of 1111 of at least α − 3ρ, with strict positivity when α > 3ρ. The proof supplies separate countermodels showing that neither hypothesis suffices alone."
+related = ["GF-76", "GF-77", "GF-87"]
+
+[[utility]]
+id = "frontier"
+name = "Rational frontier and carry demonstrator"
+question = "What does a rational lower frontier actually force about the digits it converges to?"
+command = "python3 scripts/research_tools.py frontier --example ln2 --levels 8"
+input = "A built-in example (`ln2`, `cycle` or `champernowne`) with a number of levels, or a JSON array of rationals given with `--input`."
+reports = "Scaled residual bounds, integer-prefix corrections, innovation symbols, certified digits, forced and allowed words, and the positions that remain unresolved."
+guarantee = "Exact rational arithmetic. A digit or word reported as forced follows from the supplied approximants alone. The built-in controls (a periodic nonnormal example, a normal example and an actual approximation of ln 2) show how the same decoder behaves on each."
+fails = "The tool never uses unknown true digits as input. Unresolved positions stay unresolved, and a finite run says nothing about the digit frequencies of ln 2, π or *e*. The phase laws of GF-90 leave those open."
+example_input = "`--example ln2 --levels 8`"
+example_result = "The first eight Taylor levels of ln 2, decoded as a finite table of certified digits, innovations and unresolved positions."
+related = ["GF-84", "GF-85", "GF-86", "GF-88"]
+
+[[utility]]
+id = "arrivals"
+name = "Arithmetic arrival and collision analyzer"
+question = "How do the raw terms of a Lambert-type series collide, carry and become digits?"
+command = "python3 scripts/research_tools.py arrivals --example ordinary --length 12 --stretch 2"
+input = "A built-in Lambert example (`ordinary` or `squarefree`) with a length and a stretch, or a JSON array of coefficients given with `--input`."
+reports = "Raw arrivals by column, coincident columns, grouped collisions, carry propagation, the completed finite digit contributions and an exact conservation check."
+guarantee = "Exact integer arithmetic on the finite array, including the conservation identity that raw arrivals equal digits plus carries."
+fails = "A finite experiment illustrates the collision structure. It is not the asymptotic many-source theorem, and it proves no frequency for the infinite series."
+example_input = "`--example ordinary --length 12 --stretch 2`"
+example_result = "The first twelve arrivals of the ordinary series at stretch 2, with their coincident columns and carries."
+related = ["GF-116", "GF-136", "GF-142"]
+
+# ---------------------------------------------------------------------------
+# Routing: from what a researcher has to the mechanism that may apply.
+
+[[route]]
+have = "A finite digit string, or the first digits of a constant"
+use = "Finite digit-distribution analyzer"
+mechanism = "digits"
+gives = "Exact counts, entropy and discrepancy of the sample"
+stops = "Cannot decide a limit statement"
+
+[[route]]
+have = "A series or product with integer or arithmetic coefficients"
+use = "Many-source collision certificates, with the arrival analyzer"
+mechanism = "many-source-collisions"
+gives = "Raw arrivals, collisions and a carry budget"
+stops = "Finite experiments only; the theorem is asymptotic"
+
+[[route]]
+have = "A monotone sequence of rational approximations from below"
+use = "Radix convergence-frontier decoders, with the frontier demonstrator"
+mechanism = "frontier-decoders"
+gives = "Forced digits and words, with the unresolved positions kept visible"
+stops = "Unresolved positions give no information"
+
+[[route]]
+have = "Several frequency bounds on one digit expansion"
+use = "Stationary word-frequency constraint synthesis, with the verifier"
+mechanism = "stationary-synthesis"
+gives = "A consequence none of the bounds gives alone, or a countermodel"
+stops = "A feasible law is not an arithmetic realization"
+
+[[route]]
+have = "A known normal summand and an exact identity for the target"
+use = "Discrepancy transfer under arithmetic operations"
+mechanism = "discrepancy-transfer"
+gives = "An exact bound on how far the sum can be from normal"
+stops = "Requires a bound on the remainder, not only its existence"
+
+[[route]]
+have = "A word frequency known in radix 2 and a question in radix 2<sup>*s*</sup>"
+use = "Power-radix alignment"
+mechanism = "power-radix-alignment"
+gives = "Positive lower frequency of every fixed word in radix 2<sup>*s*</sup>"
+stops = "Power radices only; constants depend on the word"
+
+# ---------------------------------------------------------------------------
+# Mathematical mechanisms. Each is a reusable proof mechanism, not a procedure that decides normality.
+
+[[mechanism]]
+id = "rational-orbit-certificates"
+name = "Rational-orbit normality certificates"
+problem = "Prove normality, or a discrepancy bound, by matching blocks of the radix orbit of a number with orbits of rationals whose reduced denominators are controlled."
+inputs = "A radix *b*; for each block of positions, a rational model with an explicit error and a reduced denominator whose prime support is known."
+assumptions = "The models track the number on most blocks, and the denominators are small enough for exact orbit and cancellation estimates, for example smooth denominators."
+guarantee = "Normality, or a discrepancy bound from partial coverage, with the finite blocks and the coverage fraction explicit."
+families = "Stoneham numbers and their polynomial images, localized logarithms and polylogarithms, valuation-weighted series."
+example = "For coprime *b* ≥ 2 and *c* > 2, every nonconstant rational polynomial of the Stoneham number α(*b*, *c*) is normal in base *b*. The certificate supplies the rational models and the exact prefix denominators."
+limits = "For the actual Taylor prefixes of ln 2, the order of 2 modulo the surviving odd denominator outgrows every polynomial in the cutoff, and a window–denominator barrier excludes the incomplete-orbit hypothesis. The method does not reach ln 2, π or *e*."
+results = ["AC-01", "AC-03", "AC-04", "ST-11"]
+barriers = ["CC-43", "CC-50", "OP-11"]
+computation = ["scripts/localized_certificate.py"]
+
+[[mechanism]]
+id = "frontier-decoders"
+name = "Radix convergence-frontier decoders"
+problem = "Read the intrinsic digits of a real number from a monotone lower rational frontier, and bound the digit words that the frontier forces or allows."
+inputs = "A radix *b* and a monotone lower rational frontier whose scaled error is at most 1/*b*."
+assumptions = "Each innovation is an integer from 0 through *b*. Neutral labels carry state backwards, and a resolving anchor fixes the preceding word."
+guarantee = "Forced and allowed counts of every word on every finite prefix. Window laws on the innovations imply normality."
+families = "Binary and radix Taylor, Lambert and factorial frontiers; paired summands."
+example = "Two monotone half-place binary lower frontiers of one real number: innovation 2 with lower frequency at least 2/5 on the first, and the raw triples 020, 021, 100, 101 with combined upper frequency at most 1/5 on the second, force the word 100 to have frequency exactly 1/5."
+limits = "Positions that are not certified stay unresolved. The phase laws for ln 2, π, *e*, √2 and φ leave their digit frequencies open."
+results = ["GF-84", "GF-85", "GF-87", "GF-86"]
+computation = ["scripts/phase30_convergence_certificates.py"]
+tool = "frontier"
+
+[[mechanism]]
+id = "carry-accounting"
+name = "Signed and unsigned carry accounting"
+problem = "Bound how much of a sum of aligned raw terms can survive as digits, by counting carries exactly."
+inputs = "The multiset of raw arrival positions of a series in radix *b*, with the sign pattern when the series is signed."
+assumptions = "Groups of *b* raw arrivals at one column are source-disjoint. For signed series the signed magnitudes and valuations are controlled on the same retained event."
+guarantee = "Each disjoint group of radix-many raw arrivals costs one unit of carry, including when several groups share a column. This turns a count of collisions into an upper bound on the digit sum."
+families = "Ordinary, squarefree-index and weighted Lambert series; signed and odd-index variants."
+example = "In binary, 2<sup>−*j*</sup> + 2<sup>−*j*</sup> = 2<sup>1−*j*</sup>: two raw arrivals in one column leave a single carry and no digit in that column."
+limits = "A strict mean bound alone does not classify a constant. The weighted family *F*<sub>2,1</sub> is not decided by it, and the arithmetic gap has no stated numerical value."
+results = ["GF-132", "GF-116", "GF-117", "GF-59"]
+computation = ["scripts/phase34_spacer_carry.py"]
+tool = "arrivals"
+
+[[mechanism]]
+id = "protected-primes"
+name = "Protected-prime denominator methods"
+problem = "Control the reduced denominators of orbit prefixes by dedicating primes to the series, so that rational-orbit certificates apply to polynomials in several generators."
+inputs = "A finite list of distinct primes not dividing the radix and a coefficient schedule that places a prescribed power of each prime in the denominators."
+assumptions = "Off-axis prefix limits are programmed by congruences. Complete periods must stay small relative to the positions."
+guarantee = "With one dedicated denominator prime per generator, every nonconstant rational polynomial in the generators is normal and Liouville, and the generators are algebraically independent."
+families = "Synthetic Stoneham-type expansions; series retaining every odd prime."
+example = "A binary series with a term at position 2<sup>4*m*</sup> for each odd prime power *m* = *p*<sup>*j*</sup>, with coefficient 1/*m*, except 1/*m*<sup>2</sup> when *p* = 3, is normal and Liouville with all-prefix discrepancy *O*(1/log *N*)."
+limits = "The method designs numbers. It does not apply to a given classical constant, and the local depth formula permits a density-zero set of exceptional cutoff windows."
+results = ["OP-17", "OP-09", "ST-15"]
+computation = ["scripts/phase19_independent_axes.py"]
+
+[[mechanism]]
+id = "many-source-collisions"
+name = "Many-source collision certificates"
+problem = "Show that a positive proportion of the sources in every long interval collide, and convert the collisions into a digit deficit or into long zero words."
+inputs = "Arrivals *kn* − *f*(*n*) of a Lambert-type series, with *f* a bounded additive weight such as the number ω(*n*) of distinct prime factors, and a fixed multiplicity *r* ≥ 2."
+assumptions = "Prime-power Chinese-remainder patterns, a scalar lattice local law, an omitted-weight bound and harmonic-span hypotheses, as stated in the proof."
+guarantee = "Linearly many source-disjoint collision groups in every sufficiently large interval (*X*/2, *X*]. With carry accounting this gives a strict upper bound on the one-frequency, or positive lower frequency of long zero words."
+families = "Squarefree-index series *E*\\*(4) and its weighted relatives; ordinary *E*(2<sup>*k*</sup>) through the divisor popcount."
+example = "In *E*\\*(4), for large *X* the interval (*X*/2, *X*] contains at least *cX* source-disjoint pairs of integers *n* with equal arrival 2*n* − ω(*n*), for an absolute constant *c* > 0. The upper binary one-frequency is therefore strictly below ½."
+limits = "For the ordinary series the popcount saving does not reach the simple-normality threshold of *E*(4) or *E*(2). The theorem is asymptotic: a finite analyzer run illustrates it and does not verify it."
+results = ["GF-136", "GF-142", "GF-116", "GF-132"]
+computation = ["scripts/phase34_many_source.py"]
+tool = "arrivals"
+
+[[mechanism]]
+id = "incidence-isolation"
+name = "Marked arithmetic incidence isolation"
+problem = "Prove positive lower frequency of every fixed word by isolating, on one retained event, prime incidences that control the carry of both signs."
+inputs = "A Lambert-type series *E*(2<sup>*k*</sup>), *E*<sub>+</sub>(2<sup>*k*</sup>) or *E*<sub>odd</sub>(2<sup>*k*</sup>), a fixed word and a window exponent *α* with 7/12 < *α* ≤ 1."
+assumptions = "Published short-interval prime-progression theorems and an upper-bound sieve, with arbitrary fixed cofactors on a common retained event."
+guarantee = "Positive lower frequency of every fixed word in radix 2<sup>*s*</sup>, uniformly for complete occurrences in late windows *N*<sup>*α*</sup> ≤ *H* ≤ *N*."
+families = "Ordinary, signed and odd-index Lambert series at every dyadic stretch."
+example = "Every fixed binary word has positive lower frequency in the Erdős–Borwein constant *E*(2) and in the signed value *E*<sub>+</sub>(8). The ordinary *k* = 1 case reconstructs Mira Cult's public claim."
+limits = "The constant depends on the word, so the result gives no uniform bound in the word length. Simple normality at these parameters remains open."
+results = ["GF-134", "GF-127", "GF-128", "GF-135"]
+computation = ["scripts/phase34_marked_lambert.py"]
+
+[[mechanism]]
+id = "stationary-synthesis"
+name = "Stationary word-frequency constraint synthesis"
+problem = "Find what several digit-frequency bounds on one expansion jointly force, or show that they are compatible with an unwanted pattern."
+inputs = "An alphabet and word length, nonnegative word masses with normalization and shift-stationarity equalities, and lower or upper frequency bounds on words, transitions or intervals."
+assumptions = "All constraints refer to the same expansion and the same family of prefixes. Mark-conditioned and power-radix constraints are aligned before they are combined."
+guarantee = "An exact linear consequence, with its finite-prefix error, or a feasible law that realizes the bounds without the conclusion."
+families = "Any expansion with proved frequency or discrepancy bounds in a fixed radix."
+example = "If the digit 1 has lower frequency at least *α* and the middle interval [3/16, 13/16) has upper visit frequency at most 2*ρ*, then 1111 has lower frequency at least *α* − 3*ρ*."
+limits = "A feasible finite law is not an arithmetic realization. Two limsup or liminf statements may concern different subsequences, so they combine only when a common cluster is available."
+results = ["GF-76", "GF-77", "GF-87", "GF-100"]
+computation = ["scripts/phase29_constraint_synthesis.py"]
+tool = "stationary"
+
+[[mechanism]]
+id = "dual-certificates"
+name = "Exact rational dual certificates"
+problem = "Prove that a linear system of frequency constraints forces a bound by exhibiting rational multipliers that can be checked line by line."
+inputs = "The linear constraints and a rational multiplier for each, together with the finite endpoint losses."
+assumptions = "Linear constraints only. Strict inequalities are kept strict through the dual."
+guarantee = "A checked certificate proves the bound for every law satisfying the constraints, and an equality example shows when it is sharp."
+families = "Binary word and transition constraints; calibrated frontier couplings."
+example = "The two-frontier theorem is proved by integer dual certificates with finite endpoint losses, with a period-five example that attains equality and separate countermodels for each hypothesis alone."
+limits = "Nonlinear collision and entropy constraints need convex bounds or majorization instead. A numerical optimum may suggest a certificate and is not one."
+results = ["GF-87", "GF-76", "GF-77"]
+computation = ["scripts/phase30_convergence_certificates.py"]
+tool = "stationary"
+
+[[mechanism]]
+id = "information-transfer"
+name = "Entropy and collision-information transfer"
+problem = "Transfer entropy, collision exponents or finite-state dimension from an arithmetic word source to the canonical digits."
+inputs = "An arithmetic word source, a radix stage or carry map with scaled error below one, a list size *K* for the readings of a true word, and an exceptional mass *ε*."
+assumptions = "Sublinear stage counts and subexponential list sizes in the word length, as stated in each theorem."
+guarantee = "Equal lower and strong finite-state dimension for the source and the digits, Shannon entropies within log 2, and the collision bound √*Q* ≤ √*K* √*Q*<sub>*A*</sub> + *ε* with a sharp coefficient."
+families = "Rational factorial blocks of *e*; rational stages with either error sign; guarded translates of Lambert values."
+example = "In every integer radix the rational factorial-stage string of *e* and its canonical digit string have equal lower and strong finite-state dimension."
+limits = "The transfer preserves rates and does not compute them. A positive information rate for the actual factorial source of *e* is open, and with it any digit law for *e* from this route."
+results = ["GF-110", "GF-122", "GF-141", "GF-103"]
+computation = ["scripts/phase34_information_transfer.py"]
+
+[[mechanism]]
+id = "list-capacity"
+name = "Correction-list capacity bounds"
+problem = "Bound the probability mass that a short list of arithmetic readings can carry, in order to charge the exceptions in a transfer exactly."
+inputs = "For each true word a list of at most *K* arithmetic readings, the arithmetic mass profile, and an exceptional mass *ε*."
+assumptions = "List capacities are heterogeneous but known. No forbidden columns are assigned in advance."
+guarantee = "The conditional mass at a common mark is at most *ε* + min(1 − *ε*, *A*(*K*)), where *A*(*K*) is the largest arithmetic mass on at most *K* columns. Sorted capacities give sharp collision and Shannon envelopes."
+families = "Any marked arithmetic source with a bounded correction list."
+example = "With total list capacity *K* and exceptional mass *ε*, the selected-row mass at a common mark is bounded by the *K* heaviest arithmetic columns plus *ε*."
+limits = "Lean checks the finite selected-row bound. Decreasing rearrangement, attainment and the entropy consequences are written proofs."
+results = ["GF-140", "GF-122"]
+computation = ["scripts/phase34_information_transfer.py"]
+
+[[mechanism]]
+id = "power-radix-alignment"
+name = "Power-radix alignment"
+problem = "Move a word-frequency statement between a radix *b* and the radix *b*<sup>*s*</sup>."
+inputs = "A positive lower frequency of every fixed word in the base radix on complete windows, and the exponent *s*."
+assumptions = "Complete occurrences in windows with identical physical endpoints. The spacer construction of the underlying arithmetic series."
+guarantee = "Every fixed word in radix 2<sup>*s*</sup> has positive lower frequency on the same windows. Lean checks the finite alignment and count."
+families = "Ordinary and signed Lambert values in power-of-two radices."
+example = "Positive lower frequency of every binary word in *E*(2) on windows *N*<sup>*α*</sup> ≤ *H* ≤ *N* gives positive lower frequency of every word in radix 2<sup>*s*</sup> on the same windows."
+limits = "Constants depend on the word, the radix and the fixed exponent. Radices that are not powers of the base radix are not covered."
+results = ["GF-131", "GF-134"]
+computation = ["scripts/phase34_spacer_carry.py"]
+
+[[mechanism]]
+id = "discrepancy-transfer"
+name = "Discrepancy transfer under arithmetic operations"
+problem = "Bound the discrepancy of a sum, translate or rational multiple from the discrepancies of its parts."
+inputs = "The finite or limiting discrepancies of the summands in radix *b*."
+assumptions = "Discrepancy is the extreme interval discrepancy of the radix orbit, unanchored. Bounds hold at every finite prefix."
+guarantee = "For every real *z*, max over *x* of |*D*<sub>*N*</sub>(*x* + *z*) − *D*<sub>*N*</sub>(*x*)| = 1 − *D*<sub>*N*</sub>(*z*). The limiting discrepancies of *x*, *y*, *x* + *y* are exactly the triples with max(0, *α* + *β* − 1) ≤ *γ* ≤ 1 − |*α* − *β*|."
+families = "All real numbers and all radices; sums of normal components with arithmetic remainders."
+example = "Translating by a number *z* whose own discrepancy tends to 1 preserves both limiting discrepancies for every *x*, and only such translations do."
+limits = "The transfer concerns discrepancy, not simple normality or exact frequencies. A useful strict bound for a sum needs a bound on the remainder, not merely its existence."
+results = ["SY-04", "OP-01", "DS-03", "GF-05"]
+computation = ["scripts/phase20_transfer.py"]
+
+[[mechanism]]
+id = "effective-selection"
+name = "Effective constructive-normality selection"
+problem = "Produce, by a computable procedure, explicit numbers or fields all of whose relevant elements are normal, with a rate."
+inputs = "A radix, a tuple dimension, and a computable selection of continued-fraction paths with digits in {1, 2}."
+assumptions = "Published Fourier-decay inputs: Baker and Banaji for normality, Li's oscillatory-integral estimate and the Erdős–Turán–Koksma inequality for the joint rate."
+guarantee = "A computably presented real closed field of countably infinite transcendence degree in which every transcendental element is absolutely normal, and a pointwise joint rectangle discrepancy rate for eligible tuples."
+families = "Cap-two continued-fraction fields."
+example = "For every eligible tuple *y* and radix *b*, the joint rectangle discrepancy is *O*(√((1 + log log 4*N*)/*N*)) with constants depending on *y* and *b*."
+limits = "The selection constructs numbers. It says nothing about ln 2, π or *e*. The rate is pointwise on a fresh selection, and a uniform effective onset is not claimed."
+results = ["GF-152", "GF-101", "GF-126", "GF-94"]
+computation = ["scripts/phase34_rectangle_followup.py"]

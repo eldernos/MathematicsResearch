@@ -366,7 +366,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-145](#gf-145) | Signed budget countermodel and exact octal test for the E₊(8) marginal | Written proof |  |
 | [GF-162](#gf-162) | Sharp normalized word floors and entropy | Written proof |  |
 
-★ marks the principal results presented in the [README](../README.md).
+★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
 ## Stoneham polynomial images and products
 

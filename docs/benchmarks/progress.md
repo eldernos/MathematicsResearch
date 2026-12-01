@@ -6,6 +6,8 @@
 
 **Evidence legend.** `lean` = Kernel-verified · `lean+paper` = Lean-supported paper proof · `paper` = Paper proof · `external` = External input · `open` = Open.
 
+**Contents.** [Summary by objective](#summary-by-objective-50-fixed-constants) · [Controls and unresolved targets](#control-constants-and-initially-unresolved-targets) · [Counts by category](#counts-by-category) · [The 50 constants](#classical-constants-bc-01--bc-50) · [Per-radix results](#per-radix-and-per-property-results) · [Arithmetic families](#arithmetic-families-bf-01-) · [The same record on the research site](https://eldernos.github.io/MathematicsResearch/progress/)
+
 ## Summary by objective (50 fixed constants)
 
 Objective counts overlap (for example, *E*<sub>2</sub> is simply normal, proved nonnormal, and in *K*<sub>2</sub>) and do not sum to 50.
