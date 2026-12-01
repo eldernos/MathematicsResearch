@@ -52,6 +52,15 @@ def dec(fr, digits=6):
     return f"{sign}{whole}.{frac:0{digits}d}"
 
 
+def dec_up(fr, digits=6):
+    """Decimal string of a nonnegative Fraction rounded upward (outward upper endpoint)."""
+    fr = Fraction(fr)
+    assert fr >= 0
+    scaled = (fr.numerator * 10 ** digits + fr.denominator - 1) // fr.denominator
+    whole, frac = divmod(scaled, 10 ** digits)
+    return f"{whole}.{frac:0{digits}d}"
+
+
 def sieve(n):
     flags = bytearray([1]) * (n + 1)
     flags[0:2] = b"\x00\x00"
@@ -416,7 +425,7 @@ def section_B():
     l2 = ln_int(2, 200)
     lo_nu = Fraction(4 * l2[0] - 2 * (1 << 200), 2 * l2[1] + 2 * (1 << 200))
     hi_nu = Fraction(4 * l2[1] - 2 * (1 << 200), 2 * l2[0] + 2 * (1 << 200))
-    say("     predicted limit nu_inf = (4 ln2 - 2)/(2 ln2 + 2) in [%s, %s]" % (dec(lo_nu, 4), dec(hi_nu, 4)))
+    say("     predicted limit nu_inf = (4 ln2 - 2)/(2 ln2 + 2) in [%s, %s]" % (dec(lo_nu, 4), dec_up(hi_nu, 4)))
 
     # B5: ratio I_n / I_{n+1} > 16 (Sondow Lemma 3) and Cor. 8 statistics
     Ivals = {}
@@ -428,7 +437,7 @@ def section_B():
     for n in range(1, 60):
         check(Ivals[n][0] > 16 * Ivals[n + 1][1], f"I_n > 16 I_(n+1) at n={n}")
     say("  B5 I_n > 16 I_(n+1) verified n=1..59; I_59/I_60 in [%s, %s]"
-        % (dec(Ivals[59][0] / Ivals[60][1], 4), dec(Ivals[59][1] / Ivals[60][0], 4)))
+        % (dec(Ivals[59][0] / Ivals[60][1], 4), dec_up(Ivals[59][1] / Ivals[60][0], 4)))
     same = 0
     holds = 0
     viol = []
@@ -590,7 +599,7 @@ def section_C():
     tauS_lo = Fraction(l2[0], one200) / (2 * Fraction(l2[1], one200) + 2)
     tauS_hi = Fraction(l2[1], one200) / (2 * Fraction(l2[0], one200) + 2)
     say("     escape-threshold exponents tau (threshold = height^(-tau)): Sondow in [%s, %s]; SZ m=2^n in [%s, %s]; SZ m=2^(n+1) in [%s, %s]"
-        % (dec(tauS_lo, 4), dec(tauS_hi, 4), dec(tau2_lo, 4), dec(tau2_hi, 4), dec(tau1_lo, 4), dec(tau1_hi, 4)))
+        % (dec(tauS_lo, 4), dec_up(tauS_hi, 4), dec(tau2_lo, 4), dec_up(tau2_hi, 4), dec(tau1_lo, 4), dec_up(tau1_hi, 4)))
 
     # C3: window parameters: multiplier M_n = d_(2^n) 2^(2^n) = 2^(2^n + n) o_n, o_n odd
     for n in (3, 6, 9):

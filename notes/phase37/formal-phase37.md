@@ -49,6 +49,14 @@ The definition `vacca N` sums (−1)ᵏ⌊log₂ *k*⌋/*k* from *k* = 1 to *N* 
 - `carry_window_identity` gives the exact rational finite-window balance for *R*ⱼ₊₁ + *c*ⱼ₊₁ = *d*ⱼ₊₁ + *b c*ⱼ, with positive radix *b*. It expresses the initial carry as the sum of discounted raw-minus-digit columns plus the discounted right-boundary carry. This is the finite identity used in the stationary-law argument. [Stage 0 audit, §5.3](audits/s0-audit-gf176-179-180-sonnet.md#53-generalized-theorem-and-proof)
 - `carry_overflow_window_identity` applies the same telescope to the capped transition. It expresses the initial carry overflow as the sum of discounted raw overflow minus capped slack, plus the discounted right-boundary carry overflow. It uses arbitrary natural raw and carry caps. [Single-transition cap identity](../../NormalityChecker/CarryClosure.lean)
 
+## Not formalized (remains paper proof)
+
+Per [R5 review](reviews/r5-formal-phase37-sonnet.md), the following steps in the companion Phase 37 notes remain written **Paper proof** (or **Finite certificate**) and are **not** formalized in `SignedBorrowClosure.lean`:
+
+- **Signed carries (Theorem 1 of `w1-signed-descent-sol-gemini.md`):** the asymptotic limiting form (`liminf` / `limsup` as $N \to \infty$ using $o(N)$ boundary carries) and the sieve/stick-breaking threshold descent ($k \ge 20$ / $k \ge 19$).
+- **Canonical NAF (Theorem 4 of `w1-signed-descent-sol-gemini.md`):** existence and $\ell^1$-minimality of canonical NAF representations, the bridge from a finite canonical NAF prefix to a two-state carry path, the asymptotic implication from base-$2^\ell$ simple normality to $\rho \ge \kappa(\ell)$, superadditivity of $\ell\kappa(\ell)$, and the $\ell = 12$ floor $\kappa(12) = 2579/8192$ (`naf_block_floors` verifies the finite averages $\kappa(2) = \kappa(3) = 1/4$ and $\kappa(4) = 9/32$, while `naf_floor_eq_zero_or_neg_one` verifies the $\{0, -1\}$ carry range for infinite canonical NAF tails).
+- **Stationary carry closure (`S0-Audit-Sonnet` §5.3):** passing `carry_window_identity` and `carry_overflow_window_identity` to shift-invariant expectations as $w \to \infty$.
+
 ## Hail verification
 
 The checks ran on Lean 4.36.0 in `~/phase37-f1-sol.ntGq3T`, a scratch checkout of `e3efa596` with the Wave II files overlaid and the Phase 36 build cache copied in.

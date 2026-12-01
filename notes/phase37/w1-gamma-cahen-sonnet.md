@@ -6,7 +6,7 @@ Baseline `2a17ac2`. Tracks F1–F6 (γ) and G1–G2 (Cahen / Sylvester). Evidenc
 
 | ID | Statement | Label |
 | --- | --- | --- |
-| F1.2 | Sondow's and Sondow–Zudilin's escape conditions are, up to the boundary, restricted-denominator Diophantine statements ‖*M*γ‖ ≥ θ for one explicit multiplier *M* per scale; decay exponents τ = 0.2046 / 0.5137 / 0.7261. | Paper proof + Finite certificate |
+| F1.2 | Sondow's and Sondow–Zudilin's escape conditions are equivalent to the **one-sided** exclusion *u*ₙγ mod 1 ∉ [δₙ − θₙ, δₙ] (implied by, and implying up to one-sidedness, the two-sided restricted-denominator bound ‖*M*γ‖ ≥ θ); decay exponents τ ∈ [0.2046, 0.2047] / [0.5137, 0.5138] / [0.7261, 0.7262]. | Paper proof + Finite certificate |
 | F1.4 | Prime-local logarithmic forms, bracketing, synchronized phases and shrinking targets each reduce to the same statement or to a Lebesgue-null avoidance property; Baker-type bounds fall short by orders of magnitude. | Paper proof / External input |
 | F2.2, F3.2 | *v*₂(*R*ₘ) = *v*₂(*m*+2) − *m* − 1 for *R*ₘ = (*m*+1)*H*₂ᵐ − *m**H*₂ᵐ⁺¹ (all *m* ≥ 1), via the 2-adic stabilization of 2ᵐ*H*₂ᵐ. | Paper proof + Finite certificate |
 | F3.3, F3.4 | Prime shells of den(*R*ₘ) and the top-shell obstruction: no rational combination of dyadic harmonic numbers of bounded height cancels the primes of its last dyadic shell; ln den ≥ (½ − *o*(1))2ᴹ. | Paper proof + Finite certificate |
@@ -65,21 +65,21 @@ where ln₂(1+*z*) = Σ_{ℓ≥1} *z*/(2^ℓ+*z*) is the 2-logarithm. With *I*_{
 \{\ln S_n\}\le 2^{-n}\ \Longrightarrow\ \|u_n\gamma\|<2^{-n}.
 ~~~
 
-The same holds for the SZ tests with *M*_{*n*,*m*} = *d*_{2ⁿ}2ᵐ and θ_{*n*,*m*}. Consequently Sondow's condition "{ln *S*ₙ} > 2⁻ⁿ infinitely often" is, up to the boundary, the restricted-denominator statement
+The same holds for the SZ tests with *M*_{*n*,*m*} = *d*_{2ⁿ}2ᵐ and θ_{*n*,*m*}. Precisely (per [R3 review](reviews/r3-transducer-gamma-cahen-lit-gemini.md)), because ln *S*ₙ = δₙ + *a*ₙ − *u*ₙγ with 0 < δₙ < 2⁻ⁿ, Sondow's escape condition "{ln *S*ₙ} > 2⁻ⁿ" is **equivalent** to the **one-sided** exclusion *u*ₙγ mod 1 ∉ [δₙ − 2⁻ⁿ, δₙ] (which is implied by the two-sided restricted-denominator bound ‖*u*ₙγ‖ ≥ 2⁻ⁿ, i.e., |γ − *a*/*u*ₙ| ≥ 2⁻ⁿ/*u*ₙ for all *a* ∈ ℤ, and whose failure forces ‖*u*ₙγ‖ < 2⁻ⁿ):
 
 ~~~math
-\Big|\gamma-\frac a{u_n}\Big|\ \ge\ \frac{2^{-n}}{u_n}\quad\text{for all }a\in\mathbb Z,\ \text{for infinitely many }n,
+\|u_n\gamma\|\ge 2^{-n}\ \Longrightarrow\ u_n\gamma\bmod 1\notin [\delta_n-2^{-n},\delta_n]\ \Longleftrightarrow\ \{\ln S_n\}>2^{-n},
 ~~~
 
-and the SZ conditions are the same statement with denominator *M*_{*n*,*m*} = *d*_{2ⁿ}·2ᵐ.
+and the SZ conditions have the exact same one-sided equivalence with denominator *M*_{*n*,*m*} = *d*_{2ⁿ}·2ᵐ and threshold θ_{*n*,*m*}.
 
 *Paper proof.* Theorem F1.0 and Lemma F1.1 with *z* = *u*ₙγ, θ = 2⁻ⁿ (resp. θ_{*n*,*m*}). ∎
 
 **Corollary F1.3 (exponents).** Write the threshold as θ = (height)^{−τ}. Using *d*_N = e^{N(1+*o*(1))} (PNT) and C(2*n*,*n*) = 4ⁿ·*n*^{O(1)}:
 
-- Sondow: height (4e²)ⁿ, threshold 2⁻ⁿ, τ = ln 2/(2 ln 2 + 2) ∈ [0.2046, 0.2046].
-- SZ, *m* = 2ⁿ (*r* = 2): τ = (3 ln 3 − (7/2) ln 2)/(1 + ln 2) ∈ [0.5137, 0.5137].
-- SZ, *m* = 2ⁿ⁺¹ (*r* = 1): τ = (5/2) ln 2/(1 + 2 ln 2) ∈ [0.7261, 0.7261]. This is the strongest published test.
+- Sondow: height (4e²)ⁿ, threshold 2⁻ⁿ, τ = ln 2/(2 ln 2 + 2) ∈ [0.2046, 0.2047].
+- SZ, *m* = 2ⁿ (*r* = 2): τ = (3 ln 3 − (7/2) ln 2)/(1 + ln 2) ∈ [0.5137, 0.5138].
+- SZ, *m* = 2ⁿ⁺¹ (*r* = 1): τ = (5/2) ln 2/(1 + 2 ln 2) ∈ [0.7261, 0.7262]. This is the strongest published test.
 
 (enclosures computed in C2b; **Finite certificate** for the numerical values, **Paper proof** for the formulas.)
 
@@ -149,7 +149,7 @@ R_m=\gamma+\frac{m+2}{2^{m+2}}-\frac{3m+4}{48\cdot4^m}+\frac{15m+16}{1920\cdot16
 
 *Paper proof.* For *p* > 2ᵐ⁻¹ only multiples *kp* with *k* ≤ 3 occur and *p*² > 2^{m+1}. For *p* ∈ (2ᵐ, 2^{m+1}] the pole is −*m*/*p* and *p* ∤ *m*. For *p* ∈ (2ᵐ⁻¹, 2ᵐ] the polar coefficient is ((*m*+1) − *m**h*_b)/*p* with *h*₂ = 3/2, *h*₃ = 11/6, i.e. (2−*m*)/(2*p*) or (6−5*m*)/(6*p*); its numerator is nonzero and of absolute value < *p* when *m* ≥ 6. ∎ **Finite certificate:** exact for *m* = 6,…,14 (polar-coefficient formula checked on every prime of the shell; exceptions for *m* ≤ 5 are exactly (*m*, *p*) = (2, 3) and (5, 19), where 5*m* − 6 = 19 = *p*). Observed: bits(den *R*ₘ) = 741, 5916, 47219 against bits(lcm(1..2ᵐ⁺¹)) = 743, 5925, 47230 at *m* = 8, 11, 14.
 
-**Theorem F3.4 (top-shell obstruction; cancellation question).** Let *w*₀,…,*w*_M ∈ ℚ, *w*_M ≠ 0, Φ = Σ_{j≤M} *w*_j*H*₂ʲ. If a prime *p* ∈ (2^{M−1}, 2^M] divides no denominator of any *w*_j and does not divide the numerator of *w*_M, then *v*_p(Φ) = −1. Hence ln den(Φ) ≥ θ(2^M) − θ(2^{M−1}) − ln height(*w*) = (½ − *o*(1))2^M whenever ln height(*w*) = *o*(2^M).
+**Theorem F3.4 (top-shell obstruction; cancellation question).** Let *w*₀,…,*w*_M ∈ ℚ, *w*_M ≠ 0, Φ = Σ_{j≤M} *w*_j*H*₂ʲ, and define the total weight height *H*_{\mathrm{prod}}(*w*) := |num(*w*_M)| · ∏_{j=0}^M den(*w*_j) (so ln *H*_{\mathrm{prod}}(*w*) ≤ (*M* + 2) ln *H*_{\max}(*w*) where *H*_{\max}(*w*) = max_j max(|num(*w*_j)|, den(*w*_j))). If a prime *p* ∈ (2^{M−1}, 2^M] divides no denominator of any *w*_j and does not divide the numerator of *w*_M, then *v*_p(Φ) = −1. Hence ln den(Φ) ≥ θ(2^M) − θ(2^{M−1}) − ln *H*_{\mathrm{prod}}(*w*) = (½ − *o*(1))2^M whenever ln *H*_{\mathrm{prod}}(*w*) = *o*(2^M) (in particular whenever (*M* + 2) ln *H*_{\max}(*w*) = *o*(2^M)).
 
 *Paper proof.* 1/*p* occurs in *H*₂ᴹ once and in no earlier *H*₂ʲ (*p* > 2^{M−1} ≥ 2ʲ). ∎ **Finite certificate:** three arbitrary weight vectors with *M* = 10 (D3).
 
@@ -166,7 +166,7 @@ R_m=\gamma+\frac{m+2}{2^{m+2}}-\frac{3m+4}{48\cdot4^m}+\frac{15m+16}{1920\cdot16
 
 All errors are positive (Φ > γ). The largest ratio is 0.733 (*J* = 3, *m* = 1); for fixed *J* the ratio decays with *m*. **Finite certificate.** For fixed *J* the accuracy grows roughly linearly in *m* (slopes about 1, 2, 4, 6 for *J* = 1,…,4), while the height is 1.44·2^{*m*+*J*} bits up to 1% (e.g. 740 bits at (*J*, *m*) = (4, 5)).
 
-**Priority.** *R*ₘ and the identities 2^{m+1}*R*ₘ = (*m*+2)*X*ₘ − *m*Δₘ, F3.2, F3.3, F3.4 were not located in the literature by the searches described in §0; this is not a claim of novelty. Related classical items: Euler–Maclaurin for *H*ₙ, Richardson extrapolation of the harmonic numbers, the known behaviour *v*₂(*H*ₙ) = −⌊log₂ *n*⌋.
+**Priority (cross-referenced with `W1-M-Sonnet` and `SignedBorrowClosure.lean`).** `W1-M-Sonnet` Proposition R1 proves (and `NormalityChecker.SignedBorrowClosure.vacca_harmonic_identity` kernel-verifies) the exact identity *R*ₘ = *V*(2^{m+1} − 1) + (*m* + 2)/2^{m+1}, where *V* is the partial sum of Vacca's series. Consequently **no novelty is claimed for *R*ₘ itself**; the new verified results of Section F3 are the all-*m* 2-adic valuation law (F3.2, resolving the *m* ≡ 2 mod 4 case left open in `W1-M-Sonnet`), the prime-shell exactness theorem (F3.3), and the top-shell denominator obstruction (F3.4). Related classical items: Vacca's series, Euler–Maclaurin for *H*ₙ, Richardson extrapolation of harmonic numbers, and *v*₂(*H*ₙ) = −⌊log₂ *n*⌋.
 
 ## F4. Apéry-like families and classical series
 

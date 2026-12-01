@@ -342,12 +342,33 @@ def check_signed_floor_carries():
     return checks
 
 
+def naf_floor_dp(length):
+    """Exact canonical-NAF block floor kappa(length) via carry-difference DP."""
+    state = {0: (1, 0)}
+    for _ in range(length):
+        next_state = {}
+        for diff, (count, sum_w0) in state.items():
+            for bit in (0, 1):
+                w = (0, diff)
+                nw = [
+                    min(w[left] + abs(bit + right - 2 * left) for left in (0, 1) if abs(bit + right - 2 * left) <= 1)
+                    for right in (0, 1)
+                ]
+                add0, ndiff = nw[0], nw[1] - nw[0]
+                oc, os = next_state.get(ndiff, (0, 0))
+                next_state[ndiff] = (oc + count, os + sum_w0 + count * add0)
+        state = next_state
+    total = sum(sum_w0 + count * min(0, diff) for diff, (count, sum_w0) in state.items())
+    return F(total, length * (1 << length))
+
+
 def check_radix_floors():
     checks = 0
     for length, expected in (
         (2, F(1, 4)),
         (3, F(1, 4)),
         (4, F(9, 32)),
+        (5, F(23, 80)),
         (12, F(2579, 8192)),
     ):
         costs = []
@@ -363,8 +384,9 @@ def check_radix_floors():
                     for right in (0, 1)
                 )
             costs.append(min(weight))
-        assert F(sum(costs), length * 2**length) == expected
-        checks += len(costs)
+        avg = F(sum(costs), length * 2**length)
+        assert avg == expected and naf_floor_dp(length) == expected
+        checks += len(costs) + 1
     return checks
 
 
@@ -379,15 +401,15 @@ def main():
     negative_factor = sum(F(odd_part(a - 1), 2 ** (a + 1)) for a in range(2, 41))
     assert odd_mean * (negative_factor + F(42, 2**41)) < F(52, 100)
     c_s2_odd_ub, pos_s2_ub, neg_s2_ub = certify_s2_constants()
-    # Canonical-NAF radix-2^l simple nonnormality comparisons (zero sieve):
-    #   E_+(2^k) and E_+^*(2^k) for k >= 4: raw signed density < 1/4 (bases 4, 8, 16, ...)
-    #   E_+^*(8) (k = 3): raw signed density = 1/4 < 9/32 (base 16, ...)
-    #   E_+(8)   (k = 3): raw signed density <= (pos_s2_ub + neg_s2_ub)/3 < 2579/8192 (base 2^12)
+    # Canonical-NAF radix-2^l simple nonnormality comparisons (zero sieve + superadditivity):
+    #   E_+(2^k) and E_+^*(2^k) for k >= 4: raw signed density < 1/4 <= kappa(l) for all l >= 2
+    #   E_+^*(8) (k = 3): raw signed density = 1/4 < kappa(l) for all l >= 4 (via l = 4, 5, 6, 7)
+    #   E_+(8)   (k = 3): raw signed density <= (pos_s2_ub + neg_s2_ub)/3 < kappa(l) for all l >= 12 (via l = 12..23)
     ord_signed_budget = pos_s2_ub + neg_s2_ub
     assert ord_signed_budget / 4 < F(1, 4)
     assert F(3, 16) < F(1, 4)
-    assert F(1, 4) < F(9, 32)
-    assert ord_signed_budget / 3 < F(2579, 8192)
+    assert all(F(1, 4) < naf_floor_dp(length) for length in range(4, 8))
+    assert all(ord_signed_budget / 3 < naf_floor_dp(length) for length in range(12, 24))
 
     coefficients, single, factors = adjusted_polynomial()
     integral = primitive(coefficients)
