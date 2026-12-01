@@ -384,7 +384,7 @@ target_property = "nonnormality of E_+(4) via fixed-block cancellation and base-
 blocked_mechanism = "Fixed-block-length B signed carry-cancellation averaging on E_+(4), and signed-weight-only transducer bounds for binary simple nonnormality of E_+(8)"
 statement = "For E_+(4), over any fixed block length B the average signed carry-cancellation saving decays to 0 at rate O_{k,B}((log log log log M)^{1/2}/(log log M)^{1/8}); for E_+(8), a universal transducer obstruction proves that signed-weight / NAF bounds alone are symmetric under 0 ↔ 1 and cannot by themselves determine individual binary digit frequencies f_1(E_+(8); 2)."
 witness_or_bound = "Vanishing fixed-block saving rate O((log_4 M)^{1/2}/(log_2 M)^{1/8}) for E_+(4); exact 0 ↔ 1 involution preserving signed weight while flipping f_1 ↦ 1 − f_1."
-bypass_conditions = "Proving simple nonnormality of E_+(8) in base 2 requires breaking 0 ↔ 1 symmetry (for example, tracking net sign bias of borrow runs rather than unsigned NAF weight); for E_+(4), requires growing-block or global signed-carry cancellation."
+bypass_conditions = "Proving simple nonnormality of E_+(8) in base 2 requires breaking 0 ↔ 1 symmetry (for example, tracking net sign bias of borrow runs rather than unsigned NAF weight); GF-176 realizes this signed-packet asymmetry bypass unconditionally for E_+(2^k) at every k ≥ 78 (and E_+^*(2^k) at every k ≥ 76), while 1 ≤ k ≤ 77 (including E_+(8) and E_+(4)) remains open."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only; checked by 188,766 zero-float assertions in scripts/phase25_lambert_eplus.py)"
 sources = ["notes/phase25/generalized-lambert-and-eplus.md"]
@@ -1132,3 +1132,83 @@ bypass_conditions = "Use new precision near the full archimedean width, the exac
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only)"
 sources = ["notes/phase35/constructions-and-reciprocals.md"]
+
+[[barrier]]
+id = "BA-70"
+name = "Transition-floor discrepancy barrier for ordinary E(4)"
+category = "information_limitation"
+registry_ids = ["GF-164", "GF-178", "GF-185"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-18"]
+target_property = "Proving D^+(E(4); 2) ≤ 0.9 from lower bounds on the two transition frequencies 01 and 10 alone."
+blocked_mechanism = "Deductions from symmetric transition-floor bounds f_{01}, f_{10} ≥ c without additional capped-run or carry-structure constraints."
+statement = "The periodic orbit of 1/(2^59 − 1) has both transition frequencies equal to 1/59 ≈ 0.016949 and exact extreme arc discrepancy D_59 ≈ 0.900953 > 0.9 (while 1/(2^135 − 1) has discrepancy 0.947743, pinning GF-164's bound within 1.1 × 10^{−4}). Consequently no transition-floor-only argument with floor ≤ 1/59 can establish D^+ ≤ 0.9."
+witness_or_bound = "Exact periodic orbits 1/(2^59 − 1) (D_59 = 0.900953) and 1/(2^135 − 1) (D_135 = 0.947743)."
+bypass_conditions = "Raise the transition floor above 1/59 (achieved unconditionally for E(8) and E(16) in GF-178 using second-bit occupancy and capped zero-run counts, giving D^+(E(8);2) < 0.869 and D^+(E(16);2) < 0.844) or add genuine carry-multiplicity constraints beyond transition floors."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact rational arc checks in scripts/phase36_lambert_structural_sonnet.py)"
+sources = ["notes/phase36/w1-lambert-structural-sonnet.md", "notes/phase36/w2-lambert-stretch-discrepancy-sol.md"]
+
+[[barrier]]
+id = "BA-71"
+name = "Submesoscopic source-bundle zero-carry barrier for ordinary Lambert series"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-136", "GF-185"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-37", "BF-18"]
+target_property = "Producing a positive asymptotic carry budget for E(2^k) from fixed-gap or submesoscopic source-disjoint bundles."
+blocked_mechanism = "Packing sources into source-disjoint finite bundles of source diameter D = o(sqrt(log log M)) and summing their isolated bundle carries."
+statement = "For every fixed stretch k ≥ 1 (including E(2) and E(4)), every source-disjoint packing of sources into finite bundles of diameter o(sqrt(log log M)) contributes zero asymptotic carry mean per binary column, despite fixed-gap links dominating finite prefixes."
+witness_or_bound = "Pair co-occurrence bound O(M D / sqrt(log log M)) + o(M) and uniform single-source carry truncation giving lim_N N^{−1} Σ_j Σ_B c_j^B = 0."
+bypass_conditions = "Must operate at the full mesoscopic separation scale Θ(sqrt(log log M)), as in GF-136, where source-disjoint collisions carry positive density."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite diagnostics in scripts/phase36_lambert_ordinary_sol.py)"
+sources = ["notes/phase36/w1-lambert-ordinary-sol.md"]
+
+[[barrier]]
+id = "BA-72"
+name = "Full-language union-bound barrier for irrational grid-translation remainders"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-181"]
+expansion_ids = []
+benchmarks = []
+target_property = "Proving a decaying quantitative discrepancy bound for y + z using the I2.1 union bound over all length-(M+K) digit blocks of an irrational remainder z."
+blocked_mechanism = "Substituting the full block-language size P_z(M+K) for the finite-grid cardinality d in the square-root block-variance inequality of GF-181."
+statement = "By Morse–Hedlund, any non-eventually-periodic expansion z has P_z(M+K) ≥ M+K+1, so the middle term sqrt(C_b P_z(M+K)/M) stays strictly above 1/2 (bounded and nondecaying at linear complexity, and diverging whenever P_z(M+K)/M → ∞)."
+witness_or_bound = "Lower bound sqrt(C_b (M+K+1)/M) > 1/2 for every irrational remainder z, including Sturmian and automatic expansions."
+bypass_conditions = "Use density-zero exceptional start sets against a finite rational grid (as in GF-181 for sparse remainders), compressed/occurrence-weighted representatives, or qualitative zero-entropy invariance."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof using Morse–Hedlund; Sturmian illustration in scripts/phase36_spectra_transfer_sonnet.py)"
+sources = ["notes/phase36/w1-spectra-transfer-sonnet.md"]
+
+[[barrier]]
+id = "BA-73"
+name = "Transverse fixed-order omitted-prime and Menon prime-bank barriers for the squarefree marked diagonal"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-167", "GF-186"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "Closing the Track C marked diagonal for squarefree Lambert multi-one words (11, 101) via fixed-order omitted-prime tests or digit-marked prime banks."
+blocked_mechanism = "Fixed-order transverse label tests with pairwise-disjoint prime supports, or transferring Menon-type digit-marked prime-bank estimates to the narrow alias events."
+statement = "An explicit transverse countermodel with s+1 disjoint label groups matches every s-label conditional law identically across aliases while deleting the entire diagonal; separately, three structural obstructions block transferring digit-marked prime-bank theorems (such as Menon) to the narrow alias-conditioned omitted-count law."
+witness_or_bound = "Exact s-label-indistinguishable parity countermodel (checked for orders 1 to 4) and three Menon transfer obstructions."
+bypass_conditions = "Requires an arithmetic estimate controlling the terminal omitted-prime bank on the actual narrow alias event (or a direct non-diagonal mechanism for non-power-of-two isolated piles)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact checks in scripts/phase36_squarefree_signed_sol.py and scripts/phase36_exploratory_sonnet.py)"
+sources = ["notes/phase36/w1-squarefree-signed-sol.md", "notes/phase36/w1-literature-exploratory-sonnet.md"]
+
+[[barrier]]
+id = "BA-74"
+name = "Partial-modulus coherent-lift obstruction for reciprocal Stoneham packets and rational-sum interval ambiguity for reciprocal Lambert"
+category = "information_limitation"
+registry_ids = ["GF-170", "GF-187"]
+expansion_ids = []
+benchmarks = ["BF-01"]
+target_property = "Proving o(t) packet Weyl cancellation for 1/α(2,3) from partial-modulus congruences, or proving irrationality of C_{3,2} from coefficient residue classes alone."
+blocked_mechanism = "Bounding incomplete doubling Weyl sums uniformly over unit lifts of a congruence class mod D ∣ Q, or ruling out rationality of Σ H_r/12^r from residue classes mod m_r with m_r/3^r → 0."
+statement = "In every unit class mod D ∣ Q (where D shares all prime factors of Q), the least positive lift a ≤ D produces a coherent prefix sum of magnitude at least ⌊log₂(Q/D)⌋ − 2π|h| despite full distinctness of the 6t residues; separately, any prescribed compatible coefficient classes with m_r/3^r → 0 and |H_r| ≤ 3^r still sum to every rational in a nontrivial interval."
+witness_or_bound = "Coherent lift length log₂(Q/D) = t + log₂ t + O(1) at Q = U_k^3, D = U_k^2; exact pair-construction filling [P_R − 4^{−R}/6, P_R + 4^{−R}/6]."
+bypass_conditions = "For 1/α(2,3), must exploit the exact inverse relation (V+1)A ≡ t/9 (mod U_k^3) beyond partial-modulus congruences; for C_{3,2}, must use the full integer lag recurrence or an archimedean linear-form sequence."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite checks in scripts/phase36_cap2_reciprocal_sol.py)"
+sources = ["notes/phase36/w1-cap2-reciprocal-sol.md"]

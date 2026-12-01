@@ -10,7 +10,7 @@
 # A repository path in `proof`, `code` or `note` is checked by `site.py tools-doc --check`.
 
 [meta]
-status_as_of = "Phase 35"
+status_as_of = "Phase 36"
 cli_script = "scripts/research_tools.py"
 cli_note = "notes/phase35/toolbox-cli.md"
 python = "Python 3.11 or later, standard library only"
@@ -81,8 +81,21 @@ reports = "The source word length and index and exact endpoint checks for each d
 guarantee = "A complete source occurrence forces a target occurrence in the same window. The number of branches and phases bounds the multiplicity."
 fails = "The tool supplies a finite implication. An arithmetic lower frequency requires a lower count for the source word."
 example_input = "Target 001 in *x*/3, in binary."
-example_result = "A source word of length 17 and index 8968 works with delays 3, 8 and 13 and maximum charge three."
-related = ["GF-157", "GF-158", "GF-159"]
+example_result = "Phase 35 constructs a source word of length 17 (index 8968, delays 3, 8, 13); Phase 36's tighter core spacing (GF-181, kernel-verified in `CyclotomicSpectra.lean`) lowers this to length 13 (index 1092, delays 2, 6, 10) with the same maximum charge three."
+related = ["GF-157", "GF-158", "GF-159", "GF-181"]
+
+[[utility]]
+id = "closure"
+name = "Cap-with-overflow carry and borrow closure verifier"
+question = "Do capped raw/carry or signed-borrow stationary constraints, with overflow conservation, certify a digit-frequency bound?"
+command = "python3 scripts/research_tools.py closure --mode carry --radix 2 --raw-cap 4 --carry-cap 2 --input INPUT.json"
+input = "A mode (`carry` or `signed-borrow`), caps, and a JSON file specifying a capped stationary transition distribution and optional rational dual certificate."
+reports = "Exact conservation checks for the split-cap overflow identities (`S1` raw overflow, `S2` carry overflow, or signed borrow transducer balance), certified digit/borrow bounds, or rejection of any inconsistent law."
+guarantee = "Exact rational arithmetic mirroring the kernel-verified identities in `NormalityChecker/CarryClosure.lean` (GF-180)."
+fails = "Verifies finite-cap stationary closure constraints and dual bounds; it does not supply the missing arithmetic lower bounds on raw collisions or signed borrows."
+example_input = "Unsigned carry closure at binary raw cap 4, carry cap 2, or signed borrow closure on the 8-state transducer."
+example_result = "Exact overflow accounting separating capped transitions from `S1`/`S2` overflow regimes, matching the unit tests in `scripts/test_research_tools.py`."
+related = ["GF-180", "GF-176", "GF-185"]
 
 # ---------------------------------------------------------------------------
 # Routing: from what a researcher has to the mechanism that may apply.

@@ -12,7 +12,7 @@ AI-assisted mathematical research on the digit distributions of explicit real nu
 
 ### The ordinary Erdős–Borwein value *E*(4)
 
-*Evidence: **Paper proof** ([GF-164](docs/results.md#gf-164)).* Define
+*Evidence: **Paper proof** ([GF-178](docs/results.md#gf-178), sharpening [GF-164](docs/results.md#gf-164)).* Define
 
 ```math
 E(4) = \sum_{n=1}^{\infty} \frac{1}{4^n - 1}.
@@ -21,12 +21,12 @@ E(4) = \sum_{n=1}^{\infty} \frac{1}{4^n - 1}.
 Then its upper binary interval discrepancy satisfies
 
 ```math
-D^+(E(4); 2) \le \frac{9705969}{10240000} < 0.94785,
+D^+(E(4); 2) \le \frac{24349641781}{26214400000} < 0.929,
 ```
 
-and each of the binary words 01 and 10 has lower frequency at least 37/5000. Binary simple normality and full normality of *E*(4) remain open. Lean checks the short-arc confinement lemma used by the written carry and occupancy proof.
+with *D*<sup>+</sup>(*E*(8); 2) ≤ 111175689/128000000 < 0.869 and *D*<sup>+</sup>(*E*(16); 2) ≤ 27003721/32000000 < 0.844. Binary simple normality and full normality of *E*(4) remain open. Lean checks the short-arc confinement lemma and the cap-with-overflow carry identities used in the written carry and occupancy analysis.
 
-[Proof](notes/phase35/lambert-aggregation.md#3-ordinary-carry-aggregation-and-discrepancy) ? [Short-arc lemma in Lean](NormalityChecker/BinaryDiscrepancy.lean#L340) ? [Exact computation](scripts/phase35_lambert_aggregation.py)
+[Proof](notes/phase36/w2-lambert-stretch-discrepancy-sol.md) · [Short-arc lemma in Lean](NormalityChecker/BinaryDiscrepancy.lean#L340) · [Carry closure in Lean](NormalityChecker/CarryClosure.lean) · [Exact computation](scripts/phase36_w2_lambert_discrepancy.py)
 
 ### Two frontiers force an exact word frequency
 
@@ -34,11 +34,13 @@ and each of the binary words 01 and 10 has lower frequency at least 37/5000. Bin
 
 [Proof](notes/phase30/convergence-dynamics.md) · [Lean: `frequencies_of_calibrated_frontiers`](NormalityChecker/CoupledInnovationCertificate.lean#L264) · [GF-87](docs/results.md#gf-87)
 
-**More flagship results.** Each links its registry entry, with its scope and proof. The full statements are on the [principal results page](docs/principal-results.md).
+**More flagship results.** Each links its registry entry, with its scope and proof. The full statements are on the [principal results page](docs/principal-results.md) and the [Phase 36 checkpoint](notes/phase36/README.md).
 
+- **Signed Lambert binary simple nonnormality.** For every integer *k* ≥ 78, the signed Lambert series *E*<sub>+</sub>(2<sup>*k*</sup>) = Σ 1/(2<sup>*kn*</sup> + 1) is simply nonnormal in base 2, and its binary one-frequency approaches 1/3 as *k* grows (with *k* ≥ 76 for squarefree-index *E*<sub>+</sub>\*(2<sup>*k*</sup>)). *Lean-supported paper proof.* [GF-176](docs/results.md#gf-176)
+- **Exact cyclotomic dimension spectra.** For every prime *p* ≥ 3 and radix *b* coprime to *p*, the exact attainable finite-state dimension pairs (*α*, *β*) of cyclotomic series are {(1, 1)} together with all 0 < *α* < *β* < 1 obeying *β*/(1 − *β*) ≤ *p* *α*/(1 − *α*), and the explicit scaling *U*/13 is binary 2-normal yet nonnormal. *Lean-supported paper proof.* [GF-177](docs/results.md#gf-177)
 - **Many-source collisions.** In the squarefree-index Lambert series *E*\*(4) the upper frequency of the binary digit 1 is strictly below 1/2, and weighted collisions extend to ordinary divisor bits. *Lean-supported paper proof* and *paper proof.* [GF-116](docs/results.md#gf-116) · [GF-136](docs/results.md#gf-136)
 - **Lambert word frequencies.** Every fixed word in every power-of-two radix has positive lower frequency in ordinary, signed and odd-index Lambert series and their nonconstant rational-affine images, on late windows. *Lean-supported paper proof.* [GF-134](docs/results.md#gf-134) · [GF-157](docs/results.md#gf-157)
-- **Cap-two fields.** A computably presented real closed field has absolutely normal transcendental elements and a joint rectangle discrepancy rate on polynomial-length moving windows for every eligible tuple. *Paper proof.* [GF-169](docs/results.md#gf-169) · [GF-101](docs/results.md#gf-101)
+- **Cap-two fields.** A computably presented real closed field has absolutely normal transcendental elements and a joint rectangle discrepancy rate across all moving-window lengths 1 ≤ *M* ≤ *T* − *u* for every eligible tuple. *Paper proof.* [GF-179](docs/results.md#gf-179) · [GF-169](docs/results.md#gf-169) · [GF-101](docs/results.md#gf-101)
 - **Factorial information invariance.** Rational stages preserve finite-state dimension and collision exponents; for *e* the factorial source and the digits have equal dimensions in every integer radix. *Paper proof* and *Lean-supported paper proof.* [GF-141](docs/results.md#gf-141) · [GF-110](docs/results.md#gf-110)
 
 <details>
@@ -133,7 +135,7 @@ Every result family has a place in the [curated result index](docs/results.md), 
 | **Classical constant arithmetic** | [50](docs/results.md#cc-01) (CC-01 to CC-50) | 17 | 15 | 16 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
 | **Synthetic expansions and translations** | [24](docs/results.md#sy-01) (SY-01 to SY-24) | 7 | 0 | 17 | 0 | VI, VII, X | [survey](docs/survey.md#iv-designing-the-distribution-through-rational-insertions) |
 | **Arithmetic of discrepancy and unrestricted prime support** | [22](docs/results.md#op-01) (OP-01 to OP-22) | 2 | 1 | 19 | 0 | VII, X | [survey](docs/survey.md#v-arithmetic-operations-and-all-prime-support) |
-| **Arithmetic generating functions and transfer** | [175](docs/results.md#gf-01) (GF-01 to GF-175) | 15 | 57 | 103 | 0 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
+| **Arithmetic generating functions and transfer** | [187](docs/results.md#gf-01) (GF-01 to GF-187) | 16 | 60 | 111 | 0 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
 <!-- END FAMILIES -->
 
 ## Classical targets status
@@ -142,7 +144,7 @@ None of the results in this repository, and none of the literature we know of, p
 
 ## Mathematical tools
 
-The tools page explains the assumptions and examples for each proof mechanism. Five utilities measure finite digits, verify stationary certificates, certify words from rational frontiers, analyze carries and construct affine word certificates. They use Python 3.11 or later and the standard library. [Tools page](docs/tools.md) · [Constraint inventory](notes/phase35/constraint-synthesis.md)
+The tools page explains the assumptions and examples for each proof mechanism. Six utilities measure finite digits, verify stationary certificates, certify words from rational frontiers, analyze carries, construct affine word certificates and check cap-with-overflow carry/borrow closure. They use Python 3.11 or later and the standard library. [Tools page](docs/tools.md) · [Constraint closure](notes/phase36/constraint-closure.md) · [Constraint inventory](notes/phase35/constraint-synthesis.md)
 
 ```sh
 python3 scripts/research_tools.py digits 00101101 --radix 2 --width 3 --orbit-precision 4
@@ -197,7 +199,7 @@ The following are **not** proved here. [Full list with partial results](docs/ope
 ## Reading paths
 
 - **New to normal numbers:** [a guided tour](docs/guide-newcomers.md) of normal numbers, Stoneham numbers and what the theorems add.
-- **The principal results.** [Principal results](docs/principal-results.md), the [research site](https://eldernos.github.io/MathematicsResearch/results/) and the [Phase 35 checkpoint](notes/phase35/README.md).
+- **The principal results.** [Principal results](docs/principal-results.md), the [research site](https://eldernos.github.io/MathematicsResearch/results/), the [Phase 36 checkpoint](notes/phase36/README.md) and the [Phase 35 checkpoint](notes/phase35/README.md).
 - **Checking a theorem:** [how to check a theorem](docs/guide-mathematicians.md), from its statement through the written proof, literature and manuscript.
 - **Lean reviewers:** [how to audit a formal statement](docs/guide-formal-review.md) and the [declaration directory](docs/theorems.md).
 - **Using the mathematics:** the [tools page](docs/tools.md).

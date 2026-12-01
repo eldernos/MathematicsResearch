@@ -66,3 +66,11 @@ python3 -B scripts/phase35_affine_transfer.py --certificate 2 1 3 0 3 1
 ```
 
 The arguments are the radix, slope numerator, slope denominator, rational shift, target length and target index. This example targets `001` in *x*/3. It finds a source cylinder of length 17 and index 8968. Its three branch rows have delays 3, 8 and 13. A complete source occurrence in any finite window forces the target inside that window, with charge at most three. The program verifies the images of both source endpoints by exact arithmetic. Run it without arguments for the finite replay suite. The command is bounded to small explicit certificates. The existence theorem applies to arbitrary fixed rational parameters. [Transfer proof and applications](affine-transfer.md#finite-rational-certificate) · [Certificate program](../../scripts/phase35_affine_transfer.py)
+
+## Cap-with-overflow carry and borrow closure
+
+```sh
+python3 -B scripts/research_tools.py closure --mode carry --radix 2 --raw-cap 4 --carry-cap 2 --input closure.json
+```
+
+The `closure` subcommand checks exact rational conservation and dual feasibility for capped raw/carry transition laws (`--mode carry`) and the 8-state signed-borrow transducer (`--mode signed-borrow`). The split-cap overflow identities (`S1` raw overflow and `S2` carry overflow) mirror the kernel-verified lemmas in `NormalityChecker/CarryClosure.lean`. It verifies finite-cap stationary constraints and dual bounds; establishing the corresponding asymptotic bounds on an actual arithmetic orbit requires a separate proof. [Constraint closure note](../phase36/constraint-closure.md) · [Lean formalization](../../NormalityChecker/CarryClosure.lean)

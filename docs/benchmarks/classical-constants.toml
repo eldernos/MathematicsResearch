@@ -3,7 +3,7 @@
 
 [meta]
 schema_version = 2
-status_as_of = "Phase 35"
+status_as_of = "Phase 36"
 roster_size = 50
 
 # ---------------------------------------------------------------- algebraic
@@ -24,7 +24,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Among the first N binary digits at least a constant times √N are ones, which is still density zero."
-registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73"]
+registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: an algebraic irrational of degree d has at least a constant times N^{1/d} ones among its first N binary digits",
   "Adamczewski–Bugeaud 2007: the subword complexity p(n) of an algebraic irrational in an integer base satisfies p(n)/n → ∞",
@@ -33,7 +33,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "Main open question: binary D⁺(√2) < 1, which is equivalent to a positive lower density of binary digit transitions (CC-04). Closing the gap from density zero to positive density needs control of digit runs on a set of positive density; the window–denominator barrier applies (CC-50, GF-18), GF-40 establishes exact squaring carry lower bounds alongside signed-digit neutralization and exponential-carry deficit barriers, GF-47 proves an exact signed-digit complexity equivalence σ ≤ χ (sharpened in GF-73 to σ_1 ≤ χ_N ≤ 2 σ_1 with zero additive constant), GF-58 kernel-verifies full rational-affine normality equivalence across all irrationals in ℚ(√2), GF-62 adds Pell-binomial / arcsine-moment barriers, self-contained squaring bounds, exact perturbed doubling map for E_N remainders, and universal Pell–Ostrowski discrepancy criteria, GF-68 kernel-verifies in Lean 4 (PellOstrowskiOrbit.lean) canonical Pell–Ostrowski representations, binary parity readout, the sharp ground-index density equivalence D⁺(√2; 2) < 1 ↔ positive lower density of {n : k_Pell(2ⁿ) = 1}, and doubling descent/dwell/jump laws, and GF-73 establishes the Wieferich dichotomy for rational representatives (5/14 unique non-Wieferich max at q = 21; 71/182 at q = 1093), piecewise grid-switching equivalence, universal 7-carry Ostrowski transducer, and perturbed arcsine Hankel barriers (with no new asymptotic bound for √2 itself)."
+notes = "Main open question: binary D⁺(√2) < 1, which is equivalent to a positive lower density of binary digit transitions (CC-04). Closing the gap from density zero to positive density needs control of digit runs on a set of positive density; the window–denominator barrier applies (CC-50, GF-18), GF-40 establishes exact squaring carry lower bounds alongside signed-digit neutralization and exponential-carry deficit barriers, GF-47 proves an exact signed-digit complexity equivalence σ ≤ χ (sharpened in GF-73 to σ_1 ≤ χ_N ≤ 2 σ_1 with zero additive constant), GF-58 kernel-verifies full rational-affine normality equivalence across all irrationals in ℚ(√2), GF-62 adds Pell-binomial / arcsine-moment barriers, self-contained squaring bounds, exact perturbed doubling map for E_N remainders, and universal Pell–Ostrowski discrepancy criteria, GF-68 kernel-verifies in Lean 4 (PellOstrowskiOrbit.lean) canonical Pell–Ostrowski representations, binary parity readout, the sharp ground-index density equivalence D⁺(√2; 2) < 1 ↔ positive lower density of {n : k_Pell(2ⁿ) = 1}, and doubling descent/dwell/jump laws, GF-73 establishes the Wieferich dichotomy for rational representatives (5/14 unique non-Wieferich max at q = 21; 71/182 at q = 1093), piecewise grid-switching equivalence, universal 7-carry Ostrowski transducer, and perturbed arcsine Hankel barriers, and GF-184 establishes the unweighted geometric-mean equivalence for D⁺(α; 2) < 1 via shifted product identities (with no new asymptotic bound for √2 itself)."
 
 [[constant]]
 id = "BC-02"
@@ -51,7 +51,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. At least a constant times √N ones occur among the first N binary digits."
-registry_ids = ["GF-40", "GF-58", "GF-62"]
+registry_ids = ["GF-40", "GF-58", "GF-62", "GF-184"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -103,7 +103,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Binary D⁺(φ) < 1 holds exactly when, for some K, a positive lower density of n have least Zeckendorf index k(2ⁿ) ≤ K (CC-07)."
-registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62"]
+registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -209,7 +209,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The first N binary digits contain at least a constant times log N transitions, from the finite irrationality exponent μ(π) ≤ 7.1032, far below positive density."
-registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174"]
+registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184"]
 external_sources = [
   "Lambert 1761: π is irrational",
   "Lindemann 1882: π is transcendental",
@@ -218,7 +218,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "BBP and Bellard prefixes have exact denominator rates 3/2 and 1 per binary shift (SY-21); Legendre rounding gives odd-denominator rational models with linear windows (SY-23). BBP extraction is position-local rather than low-denominator, and the window–denominator barrier applies (CC-50). GF-50 extends the prime-centered base-16 BBP Hankel determinant to π (exact pole v_p = −r and positive-definite tail matrix K^{(π)} ≻ 0 across all odd classes mod 8, with symmetric M = 0 linear-balance excess +1.8731 > 0), and GF-60 constructs fixed unrounded multipole kernels reaching combined clearing upper bounds < 0.392 (CC-12) and < 0.309 (Machin), proves an exact self-similar prime-band law and unconditional CC-50 lower-rate blocking for Euler's π series (ρ_low = 2(1 − ln 2), T_N ≤ 14.00 log_2 q_N), and identifies zero-valued BBP relations as kernel gauges. Main open question: D⁺(π; b) < 1 in some base b. GF-174 gives the exact binary valuation of every native BBP prefix and at each specified hold. This is arithmetic frontier evidence."
+notes = "BBP and Bellard prefixes have exact denominator rates 3/2 and 1 per binary shift (SY-21); Legendre rounding gives odd-denominator rational models with linear windows (SY-23). BBP extraction is position-local rather than low-denominator, and the window–denominator barrier applies (CC-50). GF-50 extends the prime-centered base-16 BBP Hankel determinant to π (exact pole v_p = −r and positive-definite tail matrix K^{(π)} ≻ 0 across all odd classes mod 8, with symmetric M = 0 linear-balance excess +1.8731 > 0), and GF-60 constructs fixed unrounded multipole kernels reaching combined clearing upper bounds < 0.392 (CC-12) and < 0.309 (Machin), proves an exact self-similar prime-band law and unconditional CC-50 lower-rate blocking for Euler's π series (ρ_low = 2(1 − ln 2), T_N ≤ 14.00 log_2 q_N), and identifies zero-valued BBP relations as kernel gauges. Main open question: D⁺(π; b) < 1 in some base b. GF-174 gives the exact binary valuation of every native BBP prefix and at each specified hold, and GF-184 proves that deleting finitely many prime bands preserves those valuation laws while shifting the real crossing locus arbitrarily (arithmetic frontier and obstruction evidence only)."
 
 [[constant]]
 id = "BC-09"
@@ -236,13 +236,13 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base; the binary bound D⁺(ln 2) ≤ 0.9999 is open. Decoupled prime-centered Rukhadze–Hata forms (GF-72) certify uniform translate-robust μ_2 ≤ 3.527898 across every den(x) ∣ L_M (≥ (0.549810 − o(1)) log_2 N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ (0.569465 − o(1)) log_2 N binary transitions) — improving GF-64's 4.764573 / 0.443981, GF-50's 6.178813 / 0.3806, and CC-05's 0.1966 log_2 N (earlier bounds that were weaker than published irrationality-measure consequences for bare ln 2: Alladi–Robinson 1980, Rukhadze 1987, and Marcovecchio 2009), while remaining single-block O(log N) bounds."
-registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172"]
+registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "The denominator rate 1/2 is optimal among finite dyadic logarithm identities (CC-02); every balanced algebraic trace source has rate at least 5/12 (CC-43); outside CC-02's class, GF-60 classifies all contracting integer polynomial kernels through degree 4 (P_{4,sym} reaches clearing rate < 0.461), approaches the classical Chebyshev limit 0.393220 (first signed crossing < 5/12 at d = 107), and builds fixed unrounded multipole kernels with combined clearing rates < 0.275, < 0.206, < 0.174 → 0, and GF-72 removes GF-60's Conditional CC-50 caveat unconditionally across all fixed single-pole, Chebyshev, and multipole kernels via universal Frobenius quiet-band laws (ρ_low > 0) alongside Cartier splitting, the Quadratic Galois Dichotomy (145/p), and an oracle-free adaptive shifted telescoping family achieving log q_N^{sh} = O(N/log N) = o(N); the window–denominator barrier excludes the incomplete-orbit hypothesis at every positive denominator rate (CC-50); the actual Taylor prefixes have superpolynomial rational periods (OP-11); the logarithmic Euler-product representation collapses to the Taylor prefixes (GF-09); the badly-approximable K_2 barrier (GF-28) shows μ = 2 and bounded partial quotients cannot exclude K_2; GF-35, GF-40, GF-47, GF-49, GF-50, and GF-55 map BBP prime bands, Toeplitz separation-cost barriers, prime-centered BBP Hankel nonvanishing (v_p = −r), and CRT decoupling; GF-72 slashes GF-64's uniform translate-robust measure across every den(x) ∣ L_M by 25.95% from 4.764573 to μ_2 ≤ 3.527898 (decoupled Rukhadze–Hata M_0 < M < p, tightening GF-55's uniform reset-ratio bracket unconditionally to [2.442695…, 3.527898…]) and certifies bare dyadic μ_2^{bare} ≤ 3.377684; and GF-59 proves the insertion-ratio barrier excluding ratio ≥ 4. Normality of the logarithm restricted to finitely many primes (LS-01) does not pass to ln 2. GF-171 retains the sharper 3.376665 exponent for a growing class of comparison denominators and bounds periodic agreement for growing lags. GF-172 sharpens the entropy threshold for a specific full comparison. The actual mean and strict upper discrepancy remain open."
+notes = "The denominator rate 1/2 is optimal among finite dyadic logarithm identities (CC-02); every balanced algebraic trace source has rate at least 5/12 (CC-43); outside CC-02's class, GF-60 classifies all contracting integer polynomial kernels through degree 4 (P_{4,sym} reaches clearing rate < 0.461), approaches the classical Chebyshev limit 0.393220 (first signed crossing < 5/12 at d = 107), and builds fixed unrounded multipole kernels with combined clearing rates < 0.275, < 0.206, < 0.174 → 0, and GF-72 removes GF-60's Conditional CC-50 caveat unconditionally across all fixed single-pole, Chebyshev, and multipole kernels via universal Frobenius quiet-band laws (ρ_low > 0) alongside Cartier splitting, the Quadratic Galois Dichotomy (145/p), and an oracle-free adaptive shifted telescoping family achieving log q_N^{sh} = O(N/log N) = o(N); the window–denominator barrier excludes the incomplete-orbit hypothesis at every positive denominator rate (CC-50); the actual Taylor prefixes have superpolynomial rational periods (OP-11); the logarithmic Euler-product representation collapses to the Taylor prefixes (GF-09); the badly-approximable K_2 barrier (GF-28) shows μ = 2 and bounded partial quotients cannot exclude K_2; GF-35, GF-40, GF-47, GF-49, GF-50, and GF-55 map BBP prime bands, Toeplitz separation-cost barriers, prime-centered BBP Hankel nonvanishing (v_p = −r), and CRT decoupling; GF-72 slashes GF-64's uniform translate-robust measure across every den(x) ∣ L_M by 25.95% from 4.764573 to μ_2 ≤ 3.527898 (decoupled Rukhadze–Hata M_0 < M < p, tightening GF-55's uniform reset-ratio bracket unconditionally to [2.442695…, 3.527898…]) and certifies bare dyadic μ_2^{bare} ≤ 3.377684; and GF-59 proves the insertion-ratio barrier excluding ratio ≥ 4. Normality of the logarithm restricted to finitely many primes (LS-01) does not pass to ln 2. GF-171 retains the sharper 3.376665 exponent for a growing class of comparison denominators and bounds periodic agreement for growing lags. GF-172 sharpens the entropy threshold for a specific full comparison. GF-182 establishes opposite-sign same-prime bounds up to 1 ≤ D ≤ 2^{3.365 n}, ≥ 0.324 L distinct words in length-L runs, a 3/2 Taylor-to-binary conversion rate (0.8265798), a three-packet 0.210080-nat ceiling, an unconditional three-path Taylor + atanh(1/3) + Mercator(3/2, 4/3) clock coupling (0.068442–0.169415 nats), and CR-07 tail obstructions. The actual mean and strict upper discrepancy remain open."
 
 [[constant]]
 id = "BC-10"
@@ -409,14 +409,14 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The irrationality exponent is μ(e) = 2, and from μ = 2 alone one can deduce only about log N binary transitions among the first N digits."
-registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173"]
+registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183"]
 external_sources = [
   "Euler 1744: continued fraction e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …], proving irrationality (and implying μ(e) = 2)",
   "Hermite 1873: e is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "The logarithmic transition count is sharp for the information μ = 2: the Kempner–Fredholm number BC-45 also has μ = 2 and only O(log N) transitions (CC-50, AC-11). Taylor shifted denominators have rate ln 2 and Euler convergents rate ln 2/2; GF-47 proves a factorial-prefix p-adic band law p^m e_K ≡ (−1)^m e_{K−mp}/m! (mod p) and rigidity transfer, and GF-50 proves exact multi-band Hankel poles v_p = −mr alongside non-PD (R_1 R_3 < R_2²) and B3 clearing obstructions, all purely arithmetic results establishing no new ordinary-radix normality or discrepancy classification. GF-173 proves a restricted-denominator error bound and a corresponding all-late run cap in radices supported on 2, 3 and 5. Its paired-schedule theorem leaves the exceptional radix unspecified."
+notes = "The logarithmic transition count is sharp for the information μ = 2: the Kempner–Fredholm number BC-45 also has μ = 2 and only O(log N) transitions (CC-50, AC-11). Taylor shifted denominators have rate ln 2 and Euler convergents rate ln 2/2; GF-47 proves a factorial-prefix p-adic band law p^m e_K ≡ (−1)^m e_{K−mp}/m! (mod p) and rigidity transfer, and GF-50 proves exact multi-band Hankel poles v_p = −mr alongside non-PD (R_1 R_3 < R_2²) and B3 clearing obstructions, all purely arithmetic results establishing no new ordinary-radix normality or discrepancy classification. GF-173 proves a restricted-denominator error bound and a corresponding all-late run cap in radices supported on 2, 3 and 5. GF-183 extends this to every radix divisible by 2, 3, or 5 and resolves non-dividing factorial power-radix pairs (b^r, b^s) with s ≥ 2r, while leaving the single prescribed-radix escape open."
 
 [[constant]]
 id = "BC-17"
@@ -434,11 +434,11 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-149"]
+registry_ids = ["GF-149", "GF-183"]
 external_sources = ["Hermite 1873: e is transcendental, hence so is 1/e"]
 control_provenance = {}
 radix_results = []
-notes = "No constant-specific result is recorded in the repository. GF-149 records the published-input all-radix limsup word-complexity ratio bound of 4/3. This gives no positive information rate."
+notes = "GF-149 records the published-input all-radix limsup word-complexity ratio bound of 4/3 (no positive information rate). GF-183 proves an exponent-2 restricted-denominator approximation bound for 1/e in every radix divisible by a prime in {2, 5, 7, 11, 13}; intrinsic digit distributions remain open."
 
 [[constant]]
 id = "BC-18"
@@ -456,11 +456,11 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = []
+registry_ids = ["GF-183"]
 external_sources = ["Hermite 1873: e is transcendental, hence so is e²"]
 control_provenance = {}
 radix_results = []
-notes = "No constant-specific result is recorded in the repository."
+notes = "GF-183 establishes paired factorial mixed-digit growth and μ(e²) = 2 alongside the published-input all-radix limsup subword-complexity bound of 4/3; intrinsic digit distributions remain open."
 
 [[constant]]
 id = "BC-19"
@@ -554,11 +554,11 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-28", "GF-50", "GF-146", "GF-175"]
+registry_ids = ["GF-28", "GF-50", "GF-146", "GF-175", "GF-184"]
 external_sources = ["Apéry 1978: ζ(3) is irrational"]
 control_provenance = {}
 radix_results = []
-notes = "Apéry and Dirichlet-series denominators carry cubic prime powers p³ ∥ den, triggering a superlinear denominator barrier against rational-orbit transfer (GF-28); GF-50 proves exact cubic Broadhurst base-2^{12} Hankel poles v_p = −3r alongside an indefiniteness obstruction for K^{(ζ(3))} and symmetric M = 0 balance excess +62.30 > 0. GF-175 determines the binary denominator depth and leading residue of differences of Markov?Ap?ry prefixes. Intrinsic digit distributions remain open."
+notes = "Apéry and Dirichlet-series denominators carry cubic prime powers p³ ∥ den, triggering a superlinear denominator barrier against rational-orbit transfer (GF-28); GF-50 proves exact cubic Broadhurst base-2^{12} Hankel poles v_p = −3r alongside an indefiniteness obstruction for K^{(ζ(3))} and symmetric M = 0 balance excess +62.30 > 0. GF-175 determines the binary denominator depth and leading residue of differences of Markov–Apéry prefixes, and GF-184 extends this to all-precision mod-2^t Apéry step laws alongside a prime-erasure obstruction. Intrinsic digit distributions remain open."
 
 [[constant]]
 id = "BC-23"
@@ -725,7 +725,7 @@ digit_frequency_status = "nontrivial_bound"
 barrier_status = "resolved"
 evidence = "lean+paper"
 discrepancy_summary = "E_2² ∈ K_2 with exact constant 1 − D_N ∼ (3 C_η/(4 log 2)) (log log N)/(log N)^{3/4}, where C_η = 2.41852914… (GF-12); the coefficient support has counting function ≍ X/(log X)^{3/4} (GF-04), both 0^L and 1^L have strictly positive lower asymptotic frequency (GF-20, GF-27), and each binary digit 0 and 1 (as well as every constant word 0^L, 1^L) has unconditional explicit lower frequency at least c_∗ ∈ [0.114825295084, 0.114825295086] > 0.114825293 (upper frequency at most 1 − c_∗), improving GF-43's 1/(3π) ≈ 0.106103 by 8.22%, GF-37's 1/26 by nearly 3×, and GF-29's 1/40000 by > 4,593× (GF-74 via primary-verified Iwaniec 1980 Acta Arith. 36 Thm 1)."
-registry_ids = ["GF-04", "GF-12", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-63", "GF-74"]
+registry_ids = ["GF-04", "GF-12", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-63", "GF-74", "GF-181", "GF-187"]
 external_sources = [
   "Nesterenko 1996: E_2 is transcendental, hence so is E_2²",
   "Iwaniec 1980 (Acta Arith. 36, pp. 171–202, Theorem 1): κ = 3/4 β-sieve upper bound at s = 1 (primary-text verified in Phase 28 Stage 0.2)",
@@ -931,7 +931,7 @@ digit_frequency_status = "nontrivial_bound"
 barrier_status = "barrier_proved"
 evidence = "paper"
 discrepancy_summary = "GF-127 reconstructs Mira Cult's ordinary fixed-word result. GF-131 gives the complete aligned count and GF-134 includes E(2) in the all-stretch theorem. Every fixed word has positive lower frequency uniformly on the stated moving windows in each fixed power-of-two radix, and upper discrepancy is strictly below one there. Binary simple and full normality remain open."
-registry_ids = ["CC-20", "CC-21", "CC-22", "CC-28", "CC-29", "CC-30", "CC-35", "CC-47", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-41", "GF-42", "GF-47", "GF-48", "GF-49", "GF-51", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-127", "GF-131", "GF-134", "GF-157", "GF-159", "GF-165", "GF-168"]
+registry_ids = ["CC-20", "CC-21", "CC-22", "CC-28", "CC-29", "CC-30", "CC-35", "CC-47", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-41", "GF-42", "GF-47", "GF-48", "GF-49", "GF-51", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-127", "GF-131", "GF-134", "GF-157", "GF-159", "GF-165", "GF-168", "GF-180", "GF-185"]
 external_sources = [
   "Erdős 1948: Σ 1/(2ⁿ − 1) is irrational",
   "Captain Sude 2026, release erdos-borwein-disjunctivity-elementary (8 September 2026, commit d51e93e): external Lean-verified base-2 disjunctivity, with at least N exp(−70000 (log log N)³) occurrences of each fixed word among the first N digits",
@@ -943,7 +943,7 @@ radix_results = [
   { radix = "base 2", property = "digit_frequency_status", status = "nontrivial_bound", evidence = "paper", source = "GF-127: each of 0 and 1 has positive lower frequency" },
   { radix = "base 2", property = "disjunctivity", status = "proved_disjunctive", evidence = "lean", source = "GF-57 (NormalityChecker.LambertDisjunctivity.bc37_erdosBorwein_disjunctive): kernel-verified zero-external-input base-2 (and every base-2^s) disjunctivity of E(2), complementing Captain Sude 2026's external Lean 4 release" },
 ]
-notes = "Main open question: simple non-normality, f(1) < 1/2; the comparison model gives p∗ ∈ [0.492450290, 0.492460864]. Sixteen columns is the sharp minimal single-window truncation, column subsets of size at most 4 and trigonometric certificates of degree at most 110 provably cannot certify f(1) < 1/2 (CC-49), and an outward-rounded order-6 certificate establishes 7 ≤ r_min(D) ≤ 92 for all D ≥ 16 (GF-28); GF-41 halves the column threshold to 8 under shift invariance (conditional criterion B_8 ≤ 0.497108) and GF-51 halves the Bonferroni order at W = 8 from 92 to 46, while GF-47 proves fixed-distance collision density o(N) and a bounded-perturbation barrier in [−3, 3]; GF-57 kernel-verifies base-2 and base-2^s disjunctivity in Lean 4 with zero external inputs (alongside Captain Sude 2026's external Lean release, sharper paper rate GF-52, and unconditional moving windows down to H ≥ N^a for a > 1/3 in GF-64); GF-35 adds an elementary uniform divisor-correlation bound and iterated 2-adic peeling; GF-36 kernel-verifies unconditional simple nonnormality and D⁻ > 0 for every E(2^k) with k ≥ 3 (in base 2 and every base 2^j), GF-57 adds kernel-verified disjunctive nonnormality in every base 2^s for k ≥ 3, and GF-42 adds unconditional D⁺(E(2^k); 2) < 1 and E(2^k) ∉ K_2 for k ≥ 3, with the smaller stretch cases treated subsequently by GF-118 and GF-127; GF-48 records a strictly Conditional Dirichlet GRH dependency audit of Mira Cult pushing 7/12 → 1/2 (authorizing no status change). Certified finite shell frequencies are not asymptotic evidence. GF-127 independently reconstructs the needed analytic inputs for the fixed-word lower bound, with a repaired prime-bank construction."
+notes = "Main open question: simple non-normality, f(1) < 1/2; the comparison model gives p∗ ∈ [0.492450290, 0.492460864]. Sixteen columns is the sharp minimal single-window truncation, column subsets of size at most 4 and trigonometric certificates of degree at most 110 provably cannot certify f(1) < 1/2 (CC-49), and an outward-rounded order-6 certificate establishes 7 ≤ r_min(D) ≤ 92 for all D ≥ 16 (GF-28); GF-41 halves the column threshold to 8 under shift invariance (conditional criterion B_8 ≤ 0.497108) and GF-51 halves the Bonferroni order at W = 8 from 92 to 46, while GF-47 proves fixed-distance collision density o(N) and a bounded-perturbation barrier in [−3, 3]; GF-57 kernel-verifies base-2 and base-2^s disjunctivity in Lean 4 with zero external inputs (alongside Captain Sude 2026's external Lean release, sharper paper rate GF-52, and unconditional moving windows down to H ≥ N^a for a > 1/3 in GF-64); GF-35 adds an elementary uniform divisor-correlation bound and iterated 2-adic peeling; GF-36 kernel-verifies unconditional simple nonnormality and D⁻ > 0 for every E(2^k) with k ≥ 3 (in base 2 and every base 2^j), GF-57 adds kernel-verified disjunctive nonnormality in every base 2^s for k ≥ 3, and GF-42 adds unconditional D⁺(E(2^k); 2) < 1 and E(2^k) ∉ K_2 for k ≥ 3, with the smaller stretch cases treated subsequently by GF-118 and GF-127; GF-48 records a strictly Conditional Dirichlet GRH dependency audit of Mira Cult pushing 7/12 → 1/2 (authorizing no status change). Certified finite shell frequencies are not asymptotic evidence. GF-127 independently reconstructs the needed analytic inputs for the fixed-word lower bound, with a repaired prime-bank construction. GF-180 kernel-verifies cap-with-overflow carry closure and GF-185 proves the submesoscopic zero-carry bundle barrier (BA-71) separating E(2) from finite-width carry thresholds."
 
 [[constant]]
 id = "BC-38"
@@ -989,7 +989,7 @@ digit_frequency_status = "nontrivial_bound"
 barrier_status = "barrier_proved"
 evidence = "paper"
 discrepancy_summary = "GF-134 proves positive lower frequency of every fixed word of signed E₊(2) and strict upper discrepancy in every fixed power-of-two radix. The complete counts are uniform in the stated short windows. The arithmetic uses published short-interval progression and upper-sieve inputs. GF-57 is the separate Lean disjunctivity theorem. The exact coefficient a₊(n) = (1 − v_2(n)) τ_odd(n) from GF-28 is zero exactly for n ≡ 2 (mod 4). Binary simple and full normality remain open."
-registry_ids = ["GF-28", "GF-35", "GF-36", "GF-40", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-134", "GF-157", "GF-168"]
+registry_ids = ["GF-28", "GF-35", "GF-36", "GF-40", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-134", "GF-157", "GF-168", "GF-176"]
 external_sources = [
   "Borwein 1991: Σ 1/(qⁿ + r) is irrational for integers q ≥ 2 and rational r ≠ 0 with r ≠ −qⁿ; here q = 2, r = 1",
 ]
@@ -999,7 +999,7 @@ radix_results = [
   { radix = "base 2", property = "digit_frequency_status", status = "nontrivial_bound", evidence = "paper", source = "GF-134: each binary digit, and every fixed word, has positive lower frequency" },
   { radix = "base 2", property = "disjunctivity", status = "proved_disjunctive", evidence = "lean", source = "GF-57 (NormalityChecker.LambertDisjunctivity.bc39_erdosBorweinPlus_disjunctive): kernel-verified zero-external-input base-2 (and every base-2^s) disjunctivity of E_+(2)" },
 ]
-notes = "GF-57 kernel-verifies unconditionally in Lean 4 with zero external inputs that E_+(2^k) is base-2 and base-2^s disjunctive for every k ≥ 1 (including E_+ = E_+(2) here), and GF-66 (Base256Lambert.lean) completes end-to-end kernel verification in Lean 4 of E_+(2^k) disjunctive nonnormality in EVERY power-of-two radix base 2^s for k ≥ 3 and E_+(8) simple nonnormality in base 256 (with sharper paper moving windows down to a > 6/25 and a > 1/5 in GF-69). The exact identity E_+ = E − 2 E(4) has bounded signed mean ln 2 and a 14-column two-sided comparison model (GF-28). GF-35 proves unconditionally that the signed tail has mean square ≍ log³ X (leading variance ratio 1/3 against E via Ingham), a_+(k²) ≡ λ(k) (mod 4), and iterated 2-adic peeling D_N(E_+) − D_N(B_j) → 0; GF-40 eliminates Phase 23 Hypothesis (H2) unconditionally via Topacogullari (2017) Theorem 1.2; GF-44 kernel-verifies in Lean 4 (NafGeometricTransfer.lean) that E_+(2^k) is not 4-normal in base 2 and not 2-normal in base 4 with D_N(E_+(2^k); 2) ≥ 21/500 = 0.042 eventually for every k ≥ 3 (including E_+(8); on paper ≥ 17431/300000 and ≥ 11477/187500); GF-51, GF-65, and GF-69 slash the unconditional D⁺(E_+(2^k); 2) < 1 threshold to k_0 = 25 → 17 → 16 (1 − D⁺ ≥ 1.1882 × 10^{−5}), and GF-128 gives strict upper discrepancy for signed E_+(8) in every fixed power-of-two radix using a written proof. GF-134 resolves strict upper discrepancy for E_+(2) while its simple and full normality remain open. Binary simple normality of E_+(8) remains open. GF-47 gives fixed-distance collision and bounded-perturbation barriers."
+notes = "GF-57 kernel-verifies unconditionally in Lean 4 with zero external inputs that E_+(2^k) is base-2 and base-2^s disjunctive for every k ≥ 1 (including E_+ = E_+(2) here), and GF-66 (Base256Lambert.lean) completes end-to-end kernel verification in Lean 4 of E_+(2^k) disjunctive nonnormality in EVERY power-of-two radix base 2^s for k ≥ 3 and E_+(8) simple nonnormality in base 256 (with sharper paper moving windows down to a > 6/25 and a > 1/5 in GF-69). The exact identity E_+ = E − 2 E(4) has bounded signed mean ln 2 and a 14-column two-sided comparison model (GF-28). GF-35 proves unconditionally that the signed tail has mean square ≍ log³ X (leading variance ratio 1/3 against E via Ingham), a_+(k²) ≡ λ(k) (mod 4), and iterated 2-adic peeling D_N(E_+) − D_N(B_j) → 0; GF-40 eliminates Phase 23 Hypothesis (H2) unconditionally via Topacogullari (2017) Theorem 1.2; GF-44 kernel-verifies in Lean 4 (NafGeometricTransfer.lean) that E_+(2^k) is not 4-normal in base 2 and not 2-normal in base 4 with D_N(E_+(2^k); 2) ≥ 21/500 = 0.042 eventually for every k ≥ 3 (including E_+(8); on paper ≥ 17431/300000 and ≥ 11477/187500); GF-51, GF-65, and GF-69 slash the unconditional D⁺(E_+(2^k); 2) < 1 threshold to k_0 = 25 → 17 → 16 (1 − D⁺ ≥ 1.1882 × 10^{−5}), and GF-128 gives strict upper discrepancy for signed E_+(8) in every fixed power-of-two radix using a written proof. GF-134 resolves strict upper discrepancy for E_+(2) while its simple and full normality remain open. Binary simple normality of E_+(8) remains open; GF-176 establishes unconditional binary simple nonnormality of E_+(2^k) for every k ≥ 78 (and asymptotic 1/3 binary digit law as k → ∞). GF-47 gives fixed-distance collision and bounded-perturbation barriers."
 
 [[constant]]
 id = "BC-40"
@@ -1119,11 +1119,11 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No distributional result is known in any base."
-registry_ids = ["GF-28"]
+registry_ids = ["GF-28", "GF-183"]
 external_sources = ["Davison–Shallit 1991: explicit continued fraction and transcendence of Cahen's constant"]
 control_provenance = {}
 radix_results = []
-notes = "Its continued fraction is explicit, and alternating Sylvester growth s_{k+1} ≈ s_k² (with L ≈ 1.5202, 1/L ≈ 0.6578) produces a doubly-exponential carry-drift barrier against radix transfer (GF-28; compare BC-45)."
+notes = "Its continued fraction is explicit, and alternating Sylvester growth s_{k+1} ≈ s_k² (with L ≈ 1.5202, 1/L ≈ 0.6578) produces a doubly-exponential carry-drift barrier against radix transfer (GF-28; compare BC-45). GF-183 proves an exponent-2 restricted-denominator approximation bound in every integer radix b ≥ 2 (beating its irrationality exponent μ = 3) with corresponding all-late run caps; intrinsic digit distributions remain open."
 
 [[constant]]
 id = "BC-45"

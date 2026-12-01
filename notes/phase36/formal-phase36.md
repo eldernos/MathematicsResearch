@@ -16,9 +16,9 @@ The notation is `bar x = min x M` and `overflow x = (x − M)₊`, with the raw 
 - `carry_window_overflow` gives, for `b ≥ 2` and `R (i+1) + c (i+1) = d (i+1) + b*c i`,
 
   ```math
-  (c_j-M)_+ le
-  sum_{i=1}^{w} rac{(R_{j+i}-(b-1)M)_+}{b^i}
-  + rac{(c_{j+w}-M)_+}{b^w}.
+  (c_j-M)_+ \le
+  \sum_{i=1}^{w} \frac{(R_{j+i}-(b-1)M)_+}{b^i}
+  + \frac{(c_{j+w}-M)_+}{b^w}.
   ```
 
 [Lean declarations](../../NormalityChecker/CarryClosure.lean)
@@ -31,7 +31,7 @@ The notation is `bar x = min x M` and `overflow x = (x − M)₊`, with the raw 
 - `coefficient_pos_of_odd`, `coefficient_zero_of_mod_four`, and `coefficient_neg_of_four_dvd` give strict positivity for odd `m`, zero for `m % 4 = 2`, and strict negativity for positive multiples of four.
 - `p3 n` is the rational number `(1−n)*(5*n−17)^2/289`. `p3_minorant` gives `p3 0 = 1` and `p3 n ≤ 0` for every natural `n ≥ 1`.
 - `p3_falling_factorial` gives `p3 n = 1−n + (120/289)*n*(n−1) − (25/289)*n*(n−1)*(n−2)`, with the subtractions in the rationals.
-- `Q3 t` is `1−t + (120/289)*t² − (25/289)*t³`. `Q3_integral` evaluates the integral from `0` to `191/100`, multiplied by `2/3), as exactly `3526006879/6936000000` and proves it is strictly greater than `1/2`.
+- `Q3 t` is `1−t + (120/289)*t² − (25/289)*t³`. `Q3_integral` evaluates the integral from `0` to `191/100`, multiplied by `2/3`, as exactly `3526006879/6936000000` and proves it is strictly greater than `1/2`.
 
 The private lemma `coefficient_two_pow_mul` proves the divisor-sum identity at `2^k*u` under `2 ∤ u`.
 

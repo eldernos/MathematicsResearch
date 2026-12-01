@@ -73,6 +73,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
 | [GF-152](#gf-152) ★ | Direct rectangle moments remove the harmonic logarithms in a cap-two field | Written proof |  |
 | [GF-169](#gf-169) ★ | Moving-window joint rectangle discrepancy in a selected cap-two field | Written proof |  |
+| [GF-179](#gf-179) ★ | All-length moving-window joint rectangle discrepancy in a selected cap-two field | Written proof |  |
 | [MW-01](#mw-01) ★ | Classification of full-support rational polynomial weights | Lean | II |
 | [MW-02](#mw-02) | Masks retaining late powers of an off-base prime | Lean | II |
 | [MW-03](#mw-03) | Masks on a single prime-power axis | Lean | II |
@@ -88,6 +89,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CR-06](#cr-06) | A finite rational test for binary combinations with parameter 3 | Lean | III |
 | [CR-07](#cr-07) | Every ordered partial sum of a decomposition of ln 2 is binary normal | Lean | III |
 | [GF-160](#gf-160) ★ | All-prefix digit laws and exact dimensions of the seventh cyclotomic triple | Lean + written deduction |  |
+| [GF-177](#gf-177) ★ | Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness | Lean + written deduction |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -138,6 +140,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-158](#gf-158) | Strict upper discrepancy for affine images of squarefree-index Lambert values | Written proof |  |
 | [GF-161](#gf-161) | Exact dimension spectrum for Euler translates of the resonant triple | Written proof |  |
 | [GF-163](#gf-163) | Quantitative normality from rational-grid arithmetic remainders | Written proof |  |
+| [GF-181](#gf-181) | Square-root rational-grid translation, lossless Bernoulli floor transfer and length-13 affine witness | Lean + written deduction |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -181,6 +184,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-159](#gf-159) | Exact simultaneous-word constraints on rational-affine circle images | Written proof |  |
 | [GF-167](#gf-167) | Joint bounded-width exact arrival clusters | Written proof |  |
 | [GF-172](#gf-172) | Successive-packet restrictions for the actual Taylor–atanh comparison | Written proof |  |
+| [GF-180](#gf-180) | Cap-with-overflow marked carry closure and finite-window overflow bounds | Lean |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -340,6 +344,14 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-173](#gf-173) | Restricted-denominator approximation to e and paired factorial schedules | Written proof |  |
 | [GF-174](#gf-174) | Exact binary valuations of the native BBP prefixes of π | Written proof |  |
 | [GF-175](#gf-175) | Exact quadratic return valuations and binary layers of Apéry prefix differences | Written proof |  |
+| [GF-176](#gf-176) ★ | Binary simple nonnormality and asymptotic 1/3 digit law of signed Lambert series | Lean + written deduction |  |
+| [GF-178](#gf-178) ★ | Sharper binary upper discrepancy bounds for ordinary E(4), E(8) and E(16) | Written proof |  |
+| [GF-182](#gf-182) | Opposite-sign same-prime binary bounds for ln 2, three-path clock coupling and CR-07 tail obstructions | Written proof |  |
+| [GF-183](#gf-183) | Restricted-denominator approximation to e, 1/e, e² and Cahen's constant in every base | Written proof |  |
+| [GF-184](#gf-184) | All-precision mod-2^t Apéry step laws, BBP/Apéry prime-erasure obstructions and quadratic excursion equivalence | Written proof |  |
+| [GF-185](#gf-185) | Quantitative ordinary Lambert concentration, submesoscopic zero-carry bundle barrier and transition-floor barrier | Written proof |  |
+| [GF-186](#gf-186) | Squarefree exponential gap law, critical E∗(2) carry seam and marked-diagonal obstructions | Written proof |  |
+| [GF-187](#gf-187) | Reciprocal Stoneham packet distinctness, Euler-square single-cutoff equivalence and uniform cubic depth templates | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -1606,6 +1618,22 @@ In a single fresh computably presented paired cap-two field, each eligible fixed
 - **Computation:** [phase34_rectangle_followup.py](../scripts/phase34_rectangle_followup.py)
 - **Related:** [GF-102](#gf-102) · [GF-126](#gf-126) · [GF-150](#gf-150) · [GF-152](#gf-152)
 
+<a id="gf-179"></a>
+
+### GF-179 · All-length moving-window joint rectangle discrepancy in a selected cap-two field
+
+**Evidence:** Written proof
+
+In a single computably presented paired cap-two real closed field, for every tuple y with transcendental coordinates, every integer radix b≥2, and every T≥2, u≥0, 1≤M≤T−u, the moving-window circular-rectangle count relative to the annihilator projection P_{L₀(y)} has error at most C_{y,b} sqrt(M(1+log(T/M)+log log(4T))), uniformly in circular rectangles. Consequently uniform relative discrepancy tends to zero whenever M/log T → ∞, matching the proved Haar log T obstruction.
+
+**Scope.** Removes Phase 35's M≥T^ε restriction via a short-block reverse-martingale coupling and covers dependent transcendental tuples on moving cosets. Uses Li's uniform oscillatory estimate as external input. Effective numerical rates remain conditional on the single calibration Q_Li; matching lower bounds on the selected field remain open.
+
+- **Proof:** [w1-cap2-reciprocal-sol.md § j moving windows of every length](../notes/phase36/w1-cap2-reciprocal-sol.md#j-moving-windows-of-every-length)
+- **External inputs:** Li's uniform oscillatory estimate (GF-126) and GF-101, GF-150 and GF-152.
+- **Computation:** [phase36_cap2_reciprocal_sol.py](../scripts/phase36_cap2_reciprocal_sol.py)
+- **Supersedes:** [GF-169](#gf-169)
+- **Related:** [GF-101](#gf-101) · [GF-102](#gf-102) · [GF-126](#gf-126) · [GF-150](#gf-150) · [GF-152](#gf-152) · [GF-169](#gf-169)
+
 ## Polynomial weights and masked supports
 
 <a id="mw-01"></a>
@@ -1966,6 +1994,24 @@ For the integer-cleared CR-04 triple U, let Z(N) count shifts before N in interv
 - **Proof:** [resonance-and-information.md § exact all prefix word laws for the resonant triple](../notes/phase35/resonance-and-information.md#exact-all-prefix-word-laws-for-the-resonant-triple) · [formal-resonance.md](../notes/phase35/formal-resonance.md)
 - **External inputs:** CR-04 partial-cell Fourier estimate and GF-110's overlapping entropy characterization.
 - **Related:** [CR-04](#cr-04) · [GF-110](#gf-110)
+
+<a id="gf-177"></a>
+
+### GF-177 · Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness
+
+**Evidence:** Lean + written deduction
+
+For an odd prime p and a p-independent signed integer-weight cyclotomic combination U in base b coprime to p, the attainable pairs (dim_FS, Dim_FS) are exactly {(1,1)} ∪ {(α,β) ∈ ℚ² : 0<α<β<1, β/(1−β) ≤ p·α/(1−α)}, with equality iff the resonant cells form a single cyclic run; in particular no member has equal finite-state dimensions in (0,1). Rational-affine images (h/d)U+r have explicit multi-atom limit laws preserving Haar mass, entropy, dimensions and uniform floor (also under zero-entropy translations and power radices). For U=2(3A₁+A₂) at p=3, b=2, the explicit rational multiple U/13 is normal of order 2 in base 2, fails order-3 normality (and full normality), and has finite-state dimensions (1/4, 1/2).
+
+**Scope.** Lean verifies the strict separation 0<α<β<1, the sharp odds inequality β/(1−β)≤p·α/(1−α) and single-cyclic-run equality. The constructive realization, multi-atom rational-affine Haar proof (including p∣d on nonresonant cells), invariance theorems and order-2-normal witness U/13 are written proofs building on CyclotomicCell and CyclotomicFourier. Digit and arc-discrepancy spectra are not invariant under general rational shifts. Composite-modulus combinations and non-power radices remain open.
+
+- **Lean:** [`cutoff_odds`](../NormalityChecker/CyclotomicSpectra.lean#L77)
+- **Fully qualified:** `NormalityChecker.CyclotomicSpectra.cutoff_odds`
+- **Proof:** [w1-spectra-transfer-sonnet.md](../notes/phase36/w1-spectra-transfer-sonnet.md) · [formal-phase36.md § cyclotomic odds and affine transfer](../notes/phase36/formal-phase36.md#cyclotomic-odds-and-affine-transfer)
+- **External inputs:** CR-01/CR-04 cell and Fourier theorems, GF-110 prefix entropy characterization, and uniqueness of the measure of maximal entropy.
+- **Computation:** [phase36_spectra_transfer_sonnet.py](../scripts/phase36_spectra_transfer_sonnet.py)
+- **Supersedes:** [GF-160](#gf-160) · [GF-161](#gf-161)
+- **Related:** [CR-01](#cr-01) · [CR-04](#cr-04) · [GF-110](#gf-110) · [GF-160](#gf-160) · [GF-161](#gf-161) · [GF-181](#gf-181)
 
 ## Exact discrepancy and symbolic spectra
 
@@ -2782,6 +2828,24 @@ If y is a nonconstant rational polynomial in a Stoneham value α(b,c) with c>2 a
 - **External inputs:** ST-28 power-saving discrepancy and GF-03's pentagonal support theorem.
 - **Related:** [GF-03](#gf-03) · [GF-103](#gf-103) · [OP-05](#op-05) · [ST-28](#st-28)
 
+<a id="gf-181"></a>
+
+### GF-181 · Square-root rational-grid translation, lossless Bernoulli floor transfer and length-13 affine witness
+
+**Evidence:** Lean + written deduction
+
+For any finite T_b-invariant rigid set Γ of size d and separation s, the block variance discrepancy bound scales as sqrt(d/M) rather than d/M, allowing slowly growing grids d(N)=o(log N) and giving D_N(y+qz;b)=O((log N)^(−1/2)) on prefixes for every power-saving y and sparse remainder z among E_b, E_b³, θ₃(1/b), twisted theta, Σ b^(−n^k) and Σ b^(−n!) (plus qualitative prefix grid concentration for E_b² via Landau–Ramanujan). Rational-affine maps and zero-entropy translations preserve the uniform Bernoulli floor losslessly, and for finite-support remainders the normalized floors stabilize once b^L > 2·lcm(Q,S₀,D_Γ), excluding infinite-order de Bruijn mixtures. In binary, the length-13 word 1092 forces 001 in x/3 at delays 2, 6 or 10 with charge at most 3.
+
+**Scope.** Lean kernel-verifies the length-13 binary affine witness `completeWordCount_div_three_001_length13` (improving GF-157's length 17). The √d translation bound, full-language Morse–Hedlund union-bound barrier (I2.3), lossless floor transfer and stabilization theorem are written proofs; sparse-remainder applications hold on prefixes (not arbitrary moving windows, as E₂³ has full block language).
+
+- **Lean:** [`completeWordCount_div_three_001_length13`](../NormalityChecker/CyclotomicSpectra.lean#L211)
+- **Fully qualified:** `NormalityChecker.CyclotomicSpectra.completeWordCount_div_three_001_length13`
+- **Proof:** [w1-spectra-transfer-sonnet.md § 3 track i quantitative transfer deterministic remainders and floors](../notes/phase36/w1-spectra-transfer-sonnet.md#3-track-i-quantitative-transfer-deterministic-remainders-and-floors) · [formal-phase36.md § cyclotomic odds and affine transfer](../notes/phase36/formal-phase36.md#cyclotomic-odds-and-affine-transfer)
+- **External inputs:** ST-28 power-saving discrepancy, Jacobi's triple product for E_b³, Landau–Ramanujan for E_b², Morse–Hedlund for I2.3, and uniqueness of the measure of maximal entropy.
+- **Computation:** [phase36_spectra_transfer_sonnet.py](../scripts/phase36_spectra_transfer_sonnet.py)
+- **Supersedes:** [GF-163](#gf-163)
+- **Related:** [GF-157](#gf-157) · [GF-162](#gf-162) · [GF-163](#gf-163) · [GF-177](#gf-177) · [ST-28](#st-28)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -3476,6 +3540,22 @@ For an interior clock slice 1<u<8/7, uniform rotation marginal and violation pro
 - **External inputs:** GF-100 marked limiting laws and the GF-123 and GF-156 clock rules.
 - **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
 - **Related:** [GF-100](#gf-100) · [GF-123](#gf-123) · [GF-156](#gf-156) · [GF-171](#gf-171)
+
+<a id="gf-180"></a>
+
+### GF-180 · Cap-with-overflow marked carry closure and finite-window overflow bounds
+
+**Evidence:** Lean
+
+For any radix b≥2, raw cap M_R, carry cap M_c and carry recurrence R+c_in = d+b·c_out, the raw and carry overflows satisfy exact integer conservation (R−M_R)₊+(c_in−M_c)₊−b(c_out−M_c)₊ = d+b·min(c_out,M_c)−min(R,M_R)−min(c_in,M_c), isolating pure raw overflow on S₁ and pure carry overflow on S₂ in any weighted finite window. For even binary caps 2m, ⌊R/2⌋ = ⌊min(R,2m)/2⌋ + ⌊(R−2m)₊/2⌋, and across w columns (c_j−M)₊ ≤ Σ_{i=1}^w (R_{j+i}−(b−1)M)₊ b^(−i) + (c_{j+w}−M)₊ b^(−w).
+
+**Scope.** Kernel-verified over natural, integer and rational numbers in Lean 4 with zero sorry and standard axioms only. Paired with the exact rational CLI verifier `research_tools.py closure` for both unsigned carry and signed borrow systems.
+
+- **Lean:** [`split_cap`](../NormalityChecker/CarryClosure.lean#L15) · [`split_cap_S1`](../NormalityChecker/CarryClosure.lean#L28) · [`split_cap_S2`](../NormalityChecker/CarryClosure.lean#L36) · [`split_cap_weighted`](../NormalityChecker/CarryClosure.lean#L44) · [`immediate_carry_even_cap`](../NormalityChecker/CarryClosure.lean#L76) · [`immediate_carry_even_cap_le`](../NormalityChecker/CarryClosure.lean#L81) · [`carry_window_mono`](../NormalityChecker/CarryClosure.lean#L87) · [`carry_window_overflow`](../NormalityChecker/CarryClosure.lean#L104)
+- **Fully qualified:** `NormalityChecker.CarryClosure.split_cap`, `NormalityChecker.CarryClosure.split_cap_S1`, `NormalityChecker.CarryClosure.split_cap_S2`, `NormalityChecker.CarryClosure.split_cap_weighted`, `NormalityChecker.CarryClosure.immediate_carry_even_cap`, `NormalityChecker.CarryClosure.immediate_carry_even_cap_le`, `NormalityChecker.CarryClosure.carry_window_mono`, `NormalityChecker.CarryClosure.carry_window_overflow`
+- **Proof:** [constraint-closure.md](../notes/phase36/constraint-closure.md) · [formal-phase36.md § carry closure](../notes/phase36/formal-phase36.md#carry-closure)
+- **Computation:** [phase36_constraint_closure.py](../scripts/phase36_constraint_closure.py) · [research_tools.py](../scripts/research_tools.py)
+- **Related:** [GF-76](#gf-76) · [GF-77](#gf-77) · [GF-87](#gf-87) · [GF-165](#gf-165) · [GF-176](#gf-176)
 
 ## Complementary coverage and rigidity
 
@@ -6168,6 +6248,131 @@ The stated quadratic signed return block of span L≥2 has v₂(D_{n_j}−A²)=L
 - **External inputs:** GF-129/147 signed return law and the Markov–Apéry identity used in GF-146.
 - **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
 - **Related:** [GF-91](#gf-91) · [GF-129](#gf-129) · [GF-146](#gf-146) · [GF-147](#gf-147)
+
+<a id="gf-176"></a>
+
+### GF-176 · Binary simple nonnormality and asymptotic 1/3 digit law of signed Lambert series
+
+**Evidence:** Lean + written deduction
+
+For the signed dyadic Lambert series E₊(2^k)=Σ_{n≥1}(2^(kn)+1)^(−1), every fixed binary word w of length L satisfies lim_{k→∞} liminf_N f_w(E₊(2^k);N) = lim_{k→∞} limsup_N f_w(E₊(2^k);N) = (2/3)·1_{w=0^L} + (1/3)·1_{w=1^L}, and the binary one-frequency converges uniformly to 1/3 on late windows N^α≤H≤N for each fixed 1/2<α≤1. Explicitly, E₊(2^k) is unconditionally not simply normal in base 2 for every integer k≥78 (with limsup f₁ ≤ 0.499198 < 1/2, and at k=100 the certified bracket [0.260153, 0.467461] strictly separates liminf f₁ from 1/4), and E₊∗(2^k)=Σ_{n≥1} μ²(n)(2^(kn)+1)^(−1) is not simply normal in base 2 for every k≥76 (limsup f₁ ≤ 0.499155). Generalized signed families realize every dyadic rational p/2^r ∈ (0,1) as their large-k binary one-frequency limit.
+
+**Scope.** Lean verifies the exact alternating divisor-sum coefficient identities, sign partition (odd positive, 2 mod 4 zero, multiples of 4 negative), cubic falling-factorial minorant and exact integral > 1/2. The multivariate local Gaussian factorial-moment proof and self-contained two-sided sieve use only elementary Mertens estimates; exact zero-float rational arithmetic certifies all k≥78 (E₊) and k≥76 (E₊∗). Binary simple normality for 1≤k≤77 (including E₊(2), E₊(4) and E₊(8)) and cubic-character L_± seam laws remain open.
+
+- **Lean:** [`coefficient_valuation`](../NormalityChecker/SignedLambertAsymmetry.lean#L44) · [`coefficient_decomposition`](../NormalityChecker/SignedLambertAsymmetry.lean#L52) · [`coefficient_pos_of_odd`](../NormalityChecker/SignedLambertAsymmetry.lean#L79) · [`coefficient_zero_of_mod_four`](../NormalityChecker/SignedLambertAsymmetry.lean#L87) · [`coefficient_neg_of_four_dvd`](../NormalityChecker/SignedLambertAsymmetry.lean#L92) · [`p3_minorant`](../NormalityChecker/SignedLambertAsymmetry.lean#L102) · [`p3_falling_factorial`](../NormalityChecker/SignedLambertAsymmetry.lean#L108) · [`Q3_integral`](../NormalityChecker/SignedLambertAsymmetry.lean#L117)
+- **Fully qualified:** `NormalityChecker.SignedLambertAsymmetry.coefficient_valuation`, `NormalityChecker.SignedLambertAsymmetry.coefficient_decomposition`, `NormalityChecker.SignedLambertAsymmetry.coefficient_pos_of_odd`, `NormalityChecker.SignedLambertAsymmetry.coefficient_zero_of_mod_four`, `NormalityChecker.SignedLambertAsymmetry.coefficient_neg_of_four_dvd`, `NormalityChecker.SignedLambertAsymmetry.p3_minorant`, `NormalityChecker.SignedLambertAsymmetry.p3_falling_factorial`, `NormalityChecker.SignedLambertAsymmetry.Q3_integral`
+- **Proof:** [w1-eplus-simple-nonnormality-gemini.md](../notes/phase36/w1-eplus-simple-nonnormality-gemini.md) · [w1-squarefree-signed-sol.md](../notes/phase36/w1-squarefree-signed-sol.md) · [formal-phase36.md § signed lambert coefficients and cubic certificate](../notes/phase36/formal-phase36.md#signed-lambert-coefficients-and-cubic-certificate)
+- **External inputs:** Elementary Mertens estimates (plus GF-136 Gaussian/CRT local-atom theory for the moving-window version).
+- **Computation:** [phase36_eplus_asymmetry.py](../scripts/phase36_eplus_asymmetry.py) · [phase36_squarefree_signed_sol.py](../scripts/phase36_squarefree_signed_sol.py)
+- **Related:** [GF-40](#gf-40) · [GF-44](#gf-44) · [GF-51](#gf-51) · [GF-66](#gf-66) · [GF-134](#gf-134) · [GF-136](#gf-136) · [GF-168](#gf-168)
+
+<a id="gf-178"></a>
+
+### GF-178 · Sharper binary upper discrepancy bounds for ordinary E(4), E(8) and E(16)
+
+**Evidence:** Written proof
+
+For ordinary dyadic Lambert values E(2^k)=Σ_{n≥1}(2^(kn)−1)^(−1) in radix 2, the lower frequencies of both transitions 01 and 10 and the upper interval discrepancies satisfy: for E(4), transitions ≥ 5551/500000 and D⁺(E(4);2) ≤ 24349641781/26214400000 < 0.929 (with f₁⁺(E(4);2) ≤ C/2 − 10^(−61)); for E(8), transitions ≥ 12539/500000 and D⁺(E(8);2) ≤ 111175689/128000000 < 0.869; and for E(16), transitions ≥ 31343/1000000 and D⁺(E(16);2) ≤ 27003721/32000000 < 0.844.
+
+**Scope.** Retains a second divisor bit from the odd part modulo 32 via exact CRT convolution together with exponential sieve truncation and the exact capped zero-run short-arc optimization. All rational constants are verified in exact integer/Fraction arithmetic. Binary simple normality of E(4) and the 0.9 milestone for E(4) remain open.
+
+- **Proof:** [w2-lambert-stretch-discrepancy-sol.md](../notes/phase36/w2-lambert-stretch-discrepancy-sol.md) · [w1-lambert-ordinary-sol.md](../notes/phase36/w1-lambert-ordinary-sol.md)
+- **External inputs:** Elementary Mertens estimates, GF-36 popcount mean, GF-106 square-weight comparison and GF-118 short-arc confinement.
+- **Computation:** [phase36_w2_lambert_discrepancy.py](../scripts/phase36_w2_lambert_discrepancy.py) · [phase36_lambert_ordinary_sol.py](../scripts/phase36_lambert_ordinary_sol.py)
+- **Supersedes:** [GF-164](#gf-164)
+- **Related:** [GF-36](#gf-36) · [GF-42](#gf-42) · [GF-106](#gf-106) · [GF-118](#gf-118) · [GF-144](#gf-144) · [GF-164](#gf-164) · [GF-185](#gf-185)
+
+<a id="gf-182"></a>
+
+### GF-182 · Opposite-sign same-prime binary bounds for ln 2, three-path clock coupling and CR-07 tail obstructions
+
+**Evidence:** Written proof
+
+For all sufficiently large n and every integer 1≤D≤2^(3.365n), ‖D·2^n ln 2‖ > (2^n D)^(−2.376664), yielding K=3.400431 at D≤2^(n/100) and at least 0.324L distinct length-L binary words in the first L+⌊L/2.376664⌋ digits; under (H_{σ,K}) the sharp quadratic-log transition-window coefficient is 1/(2 log₂ K_eff) with K_eff=1+(K−1)/(1+σ). A 3/2 signed Taylor visit conversion weakens the D⁺(ln 2;2)<0.9999 dyadic mean hypothesis to 0.8265798, a three-packet rule lowers the Taylor–atanh zero-disagreement entropy ceiling to 0.210080 nats (against the moving-hole floor 0.176539 nats), and the unconditional three-path coupling Taylor + atanh(1/3) + Mercator(3/2,4/3) gives slice ceilings in (0.068442, 0.169415) nats. Every fixed nonempty CR-07 complementary tail has density-1 support, chronological log odd denominator n+o(n) and the unit circle as a natural boundary.
+
+**Scope.** Written proofs using the prime number theorem and GF-72/100/138/172 inputs, with exact rational certificates for the margins, logarithm enclosures and finite controls. D⁺(ln 2;2)<1, positive lower finite-state dimension and positive disagreement density remain open.
+
+- **Proof:** [w1-log2-analytic-sol.md](../notes/phase36/w1-log2-analytic-sol.md) · [w1-log2-creative-sonnet.md](../notes/phase36/w1-log2-creative-sonnet.md)
+- **External inputs:** Prime number theorem, GF-72/138 saddle and Lucas estimates, GF-88/89/100 Taylor–atanh clocks and CR-07 finite partial-sum normality.
+- **Computation:** [phase36_log2_analytic_sol.py](../scripts/phase36_log2_analytic_sol.py) · [phase36_log2_creative_sonnet.py](../scripts/phase36_log2_creative_sonnet.py)
+- **Supersedes:** [GF-171](#gf-171)
+- **Related:** [CC-01](#cc-01) · [CR-07](#cr-07) · [GF-72](#gf-72) · [GF-88](#gf-88) · [GF-89](#gf-89) · [GF-100](#gf-100) · [GF-123](#gf-123) · [GF-171](#gf-171) · [GF-172](#gf-172)
+
+<a id="gf-183"></a>
+
+### GF-183 · Restricted-denominator approximation to e, 1/e, e² and Cahen's constant in every base
+
+**Evidence:** Written proof
+
+Euler triple antiperiodicity modulo odd M and periodicity modulo 2^a extend |e−a/(mb^n)|>1/(3m²b^(2n)) (1≤m≤b^n) to every radix b divisible by 2, 3 or 5; non-dividing power-radix factorial schedules (b^r,b^s) with s≥2r satisfy I_{b^r}(⌊N/r⌋)+I_{b^s}(⌊N/s⌋)≥log₂N−O(1). The same bound holds for 1/e (BC-17) whenever b has a prime factor in {2,5,7,11,13}, while e² (BC-18) satisfies μ(e²)=2 with paired factorial lower count (1−o(1))log₂N. For Cahen's constant C (BC-44), every integer base b≥2 admits an effective c_b>0 such that |C−a/(mb^n)|>c_b/(m²b^(2n)) for all 1≤m≤b^n and large n, beating its unrestricted irrationality exponent 3 down to 2, capping constant runs at 2u+O_b(1) and forcing ≥ log₂N−O_b(1) transitions.
+
+**Scope.** Written proofs from Euler's continued fraction, Legendre's criterion, explicit integral linear forms for e², and pairwise coprimality of Sylvester denominators for Cahen's constant. D⁺<1 and normality for e, 1/e, e² and Cahen's constant remain open.
+
+- **Proof:** [w1-classical-efg-sol.md](../notes/phase36/w1-classical-efg-sol.md)
+- **External inputs:** Euler's continued fraction, Legendre's criterion, and the Sylvester denominator formula for Cahen's constant (plus Diaconis for conditional directed counts and Bugeaud–Kaneko–Kim for the 4/3 complexity remark on e²).
+- **Computation:** [phase36_classical_efg_sol.py](../scripts/phase36_classical_efg_sol.py)
+- **Supersedes:** [GF-173](#gf-173)
+- **Related:** [GF-121](#gf-121) · [GF-139](#gf-139) · [GF-149](#gf-149) · [GF-153](#gf-153) · [GF-173](#gf-173)
+
+<a id="gf-184"></a>
+
+### GF-184 · All-precision mod-2^t Apéry step laws, BBP/Apéry prime-erasure obstructions and quadratic excursion equivalence
+
+**Evidence:** Written proof
+
+For every t≥1 and k≥⌈t/2⌉, the normalized Markov–Apéry prefix numerator 2^(3k+2)S_M mod 2^t is a common step function of M/2^k with jumps only at dyadic points of denominator dividing 2^(⌊(t−1)/2⌋) (certified explicitly mod 64 and mod 256). At calibrated BBP (π) and Markov–Apéry (ζ(3)) shifts, rational prime-erasure translations preserve arbitrary finite prime-power precisions outside the erased band while realizing any prescribed single next-row crossing or none. For the prescribed dyadic orbits of √2, √3 and φ, the limsup of unweighted all-shift geometric means of J_n/2^n is strictly below √c iff ground visits have positive lower density (with the shifted finite product identity verified), alongside sign-specific post-excursion gap upper bounds.
+
+**Scope.** Written proofs using the prime number theorem (in APs mod 4 for BBP) for the erasure models and elementary 2-adic/interval analysis for Apéry and quadratic orbits. Intrinsic digit laws and D⁺<1 for π, ζ(3), √2, √3 and φ remain open.
+
+- **Proof:** [w1-classical-efg-sol.md § g1 bbp crossing placements with additional prime precision](../notes/phase36/w1-classical-efg-sol.md#g1-bbp-crossing-placements-with-additional-prime-precision)
+- **External inputs:** Prime number theorem (and PNT mod 4), GF-91 ground cover, GF-129/147 signed return law, GF-146/175 Apéry identities and GF-148/174 BBP valuations.
+- **Computation:** [phase36_classical_efg_sol.py](../scripts/phase36_classical_efg_sol.py)
+- **Related:** [GF-91](#gf-91) · [GF-129](#gf-129) · [GF-146](#gf-146) · [GF-147](#gf-147) · [GF-148](#gf-148) · [GF-174](#gf-174) · [GF-175](#gf-175)
+
+<a id="gf-185"></a>
+
+### GF-185 · Quantitative ordinary Lambert concentration, submesoscopic zero-carry bundle barrier and transition-floor barrier
+
+**Evidence:** Written proof
+
+For ordinary dyadic Lambert streams aE(2^k), length-H raw-window deviations are O_{a,k,ε}(1/H), and when ρ_a<1 (k≥2 for a=1) finite-window carry recovery satisfies limsup E_N(c_j−c_j^(W)) ≪_{a,k} 1/W. Every source-disjoint packing of sources into bundles of diameter o(sqrt(log log M)) has zero asymptotic carry budget at every stretch k≥1. Conversely, the periodic orbit of 1/(2^59−1) has transition floors 1/59 and arc discrepancy 0.90095>0.9 (and 1/(2^135−1) pins GF-164 to 1.1×10^(−4)), proving no transition-floor-only argument with floor ≤1/59 can establish D⁺≤0.9. An entropy bridge h(d)≥h(R)−H_max(ρ−f₁) is paired with a zero-entropy irrational-rotation raw control meeting occupancy and concentration.
+
+**Scope.** Written proofs and exact integer/Fraction certificates establishing quantitative bounds and sharp structural barriers for ordinary E(4) and signed E₊(8). Binary simple normality of E(4) and E₊(8) and positive finite-state dimension remain open.
+
+- **Proof:** [w1-lambert-ordinary-sol.md](../notes/phase36/w1-lambert-ordinary-sol.md) · [w1-lambert-structural-sonnet.md](../notes/phase36/w1-lambert-structural-sonnet.md)
+- **External inputs:** Elementary Mertens estimates, GF-36 popcount majorant, GF-106 square-weight comparison and GF-145/165 stationary carry bounds.
+- **Computation:** [phase36_lambert_ordinary_sol.py](../scripts/phase36_lambert_ordinary_sol.py) · [phase36_lambert_structural_sonnet.py](../scripts/phase36_lambert_structural_sonnet.py)
+- **Related:** [GF-106](#gf-106) · [GF-136](#gf-136) · [GF-145](#gf-145) · [GF-164](#gf-164) · [GF-165](#gf-165) · [GF-178](#gf-178)
+
+<a id="gf-186"></a>
+
+### GF-186 · Squarefree exponential gap law, critical E∗(2) carry seam and marked-diagonal obstructions
+
+**Evidence:** Written proof
+
+For squarefree-index Lambert series F_{b,k} (and ordinary/signed streams X,Y,P,M), k times the mean incoming carry vanishes in the iterated limit N→∞ then k→∞, uniformly on windows N^α≤H≤N (every 0<α≤1 for squarefree F_{b,k}, 1/2<α≤1 for divisor streams). For binary E∗(2^k), consecutive-one gaps g in [ak,bk) have rescaled limiting density e^(−a)−e^(−b). At E∗(2), the exact finite-window carry-recovery error is max_{μ∈L} μ(A≡1, d≡0). Three independent obstructions block fixed-order transverse omitted-prime tests and Menon-type digit-marked prime-bank transfers from closing the Track C marked diagonal.
+
+**Scope.** Written proofs building on GF-136 local-atom comparison and Phase 35 stationary carry bounds, plus exact finite-certificate verifications. Fixed binary gaps 11 and 101 in E∗(2^k) and binary simple normality of E∗(2) remain open.
+
+- **Proof:** [w1-squarefree-signed-sol.md](../notes/phase36/w1-squarefree-signed-sol.md) · [w1-literature-exploratory-sonnet.md](../notes/phase36/w1-literature-exploratory-sonnet.md)
+- **External inputs:** GF-136 Gaussian/CRT local-atom theory and Phase 35 uniform-integrability and ergodic-mean bounds for F_{b,k}.
+- **Computation:** [phase36_squarefree_signed_sol.py](../scripts/phase36_squarefree_signed_sol.py) · [phase36_exploratory_sonnet.py](../scripts/phase36_exploratory_sonnet.py)
+- **Related:** [GF-132](#gf-132) · [GF-135](#gf-135) · [GF-136](#gf-136) · [GF-165](#gf-165) · [GF-166](#gf-166) · [GF-167](#gf-167) · [GF-176](#gf-176)
+
+<a id="gf-187"></a>
+
+### GF-187 · Reciprocal Stoneham packet distinctness, Euler-square single-cutoff equivalence and uniform cubic depth templates
+
+**Evidence:** Written proof
+
+For the binary Stoneham reciprocal 1/α(2,3) at t=3^k and q=U_{k+1}, every positive return q^s∣h(2^r−1) satisfies r>4t+log₂(q^s/h), proving all 6t packet residues are pairwise distinct while partial-modulus congruences admit coherent unit lifts of length log₂(Q/D)−O_h(1). For Euler's square E₂² (BC-29), positive limiting overshoot of a sign is equivalent to a single rational cutoff u>1/K with liminf V_{σ,N}(u)>0. For reciprocal Lambert series C_{3,2}, prescribed coefficient classes with m_r/3^r→0 still sum to every rational in an interval; for the cubic series C₁(3)³, normalized mod-3^h coefficient events rescale by 27^(a−h−1) for all a≥h+1 and yield shift-invariant capped depth profiles for all a≥max(h+1,⌈(4h+2)/3⌉) (certified with 57 events mod 27 for all a≥5).
+
+**Scope.** Written proofs and exact integer/Fraction certificates. Fixed-frequency Weyl cancellation for 1/α(2,3), simple normality of E₂² and irrationality of C_{3,2} and C₁(3)³ remain open.
+
+- **Proof:** [w1-cap2-reciprocal-sol.md](../notes/phase36/w1-cap2-reciprocal-sol.md)
+- **External inputs:** GF-108/154 Stoneham shadow bounds, GF-43/74 Euler-square gap moments (Matomäki–Radziwiłł), and GF-109 cubic depth normalization.
+- **Computation:** [phase36_cap2_reciprocal_sol.py](../scripts/phase36_cap2_reciprocal_sol.py)
+- **Related:** [GF-43](#gf-43) · [GF-74](#gf-74) · [GF-108](#gf-108) · [GF-109](#gf-109) · [GF-125](#gf-125) · [GF-154](#gf-154) · [GF-155](#gf-155) · [GF-170](#gf-170)
 
 ## Counterexamples and impossibility results
 
