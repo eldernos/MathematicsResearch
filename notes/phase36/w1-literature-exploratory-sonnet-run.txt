@@ -1,0 +1,26 @@
+[1] sources up to 2000000: cluster-size histogram {1: 888917, 2: 425169, 3: 81907, 4: 3737, 5: 15}
+[1] structure lemma verified on every cluster in range
+[2] 400 random systems: all pairwise linear parts proportional
+[3] h=1 design ((3, 2), (20, 13), (26, 17)): omega(x)=3, omega(x+1)=that+1 for all 3 pairs
+[3] h=1 design ((4, 1), (21, 5), (30, 7)): omega(x)=3, omega(x+1)=that+1 for all 3 pairs
+[3] h=1 design ((5, 3), (12, 7), (22, 13)): omega(x)=3, omega(x+1)=that+1 for all 3 pairs
+[3] h=1 design ((7, 3), (12, 5), (26, 11)): omega(x)=3, omega(x+1)=that+1 for all 3 pairs
+[3] exhaustive search coefficients <= 45: h=1 designs 22; h=2 designs in box: 0
+[4] j, bits(D_j), bits(1/(C-S_j)) ~ bits(s_{2j+2}), ratio
+[4]  2       15       44 0.3409
+[4]  3       58      174 0.3333
+[4]  4      232      693 0.3348
+[4]  5      924     2770 0.3336
+[4]  6     3694    11079 0.3334
+[5] first 16384 binary digits after the point; finite measurements only
+[5] constant | freq1 | transitions | longest0 | longest1 | f(00) | f(11) | log2 N
+[5] BC-29 E2^2                   0.4932 0.4234   18   17 0.2951 0.2815  14.0
+[5] BC-31 E2^4                   0.4978 0.5008   11   13 0.2518 0.2475  14.0
+[5] BC-32 1/E2                   0.4984 0.5032   12   14 0.2500 0.2468  14.0
+[5] BC-43 sum sigma 2^-n         0.5070 0.4992   13   14 0.2435 0.2573  14.0
+[5] BC-36 E4(1/2)                0.5027 0.5015   13   12 0.2466 0.2519  14.0
+[5] BC-35 theta3(1/2)^3          0.4964 0.5050   13   13 0.2511 0.2439  14.0
+[5] BC-44 Cahen                  0.4998 0.4974   12   13 0.2515 0.2511  14.0
+[5] BC-42 sum 1/F_n              0.4985 0.5042   13   15 0.2493 0.2464  14.0
+[5] BC-37 Erdos-Borwein E (ref)  0.5087 0.5007   13   14 0.2410 0.2583  14.0
+ALL CHECKS PASSED
