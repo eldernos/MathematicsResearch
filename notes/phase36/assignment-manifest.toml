@@ -35,7 +35,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-b-sonnet"
-status = "running"
+status = "completed"
+commit = "ae39b7b2fd7cfda28f1b47754528de1c94acf5d4"
 deliverables = ["notes/phase36/w1-lambert-structural-sonnet.md", "scripts/phase36_lambert_structural_sonnet.py"]
 
 [[assignment]]
@@ -70,7 +71,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-e-sonnet"
-status = "running"
+status = "completed"
+commit = "14991c1bb438b71e88f0ed3fdf878b3ec0836838"
 deliverables = ["notes/phase36/w1-log2-creative-sonnet.md", "scripts/phase36_log2_creative_sonnet.py"]
 
 [[assignment]]
@@ -93,7 +95,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-hi-sonnet"
-status = "running"
+status = "completed"
+commit = "a76d1fdc0c9a4ec5c1d95a6271a6d36618497cc2"
 deliverables = ["notes/phase36/w1-spectra-transfer-sonnet.md", "scripts/phase36_spectra_transfer_sonnet.py"]
 
 [[assignment]]
@@ -116,7 +119,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-l-sonnet"
-status = "running"
+status = "completed"
+commit = "c681fb4954a407f4d02b1a7e74bed50bff18fcf3"
 deliverables = ["notes/phase36/w1-literature-exploratory-sonnet.md", "scripts/phase36_exploratory_sonnet.py"]
 
 [[assignment]]
