@@ -90,6 +90,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CR-07](#cr-07) | Every ordered partial sum of a decomposition of ln 2 is binary normal | Lean | III |
 | [GF-160](#gf-160) ★ | All-prefix digit laws and exact dimensions of the seventh cyclotomic triple | Lean + written deduction |  |
 | [GF-177](#gf-177) ★ | Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness | Lean + written deduction |  |
+| [GF-190](#gf-190) ★ | Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues | Lean + written deduction |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -141,6 +142,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-161](#gf-161) | Exact dimension spectrum for Euler translates of the resonant triple | Written proof |  |
 | [GF-163](#gf-163) | Quantitative normality from rational-grid arithmetic remainders | Written proof |  |
 | [GF-181](#gf-181) | Square-root rational-grid translation, lossless Bernoulli floor transfer and length-13 affine witness | Lean + written deduction |  |
+| [GF-191](#gf-191) ★ | Unified marked arithmetic point-process theorem, full real proportion spectrum [0,1], cubic-character arrival law and C₁(3)³ gap | Written proof |  |
+| [GF-192](#gf-192) ★ | Weighted Cauchy–Schwarz translation bound past Morse–Hedlund, sharp floor stabilization and floor-free carry-hierarchy convergence | Lean + written deduction |  |
+| [GF-196](#gf-196) | Phase 37 structural barriers: signed marginal relaxation, dyadic harmonic top-shell, Cahen doubling, GGPY non-transfer and seam-run necessity | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -352,6 +356,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-185](#gf-185) | Quantitative ordinary Lambert concentration, submesoscopic zero-carry bundle barrier and transition-floor barrier | Written proof |  |
 | [GF-186](#gf-186) | Squarefree exponential gap law, critical E∗(2) carry seam and marked-diagonal obstructions | Written proof |  |
 | [GF-187](#gf-187) | Reciprocal Stoneham packet distinctness, Euler-square single-cutoff equivalence and uniform cubic depth templates | Written proof |  |
+| [GF-188](#gf-188) ★ | Signed Lambert binary threshold descent to k≥20 / k≥19, signed-floor carry conservation and canonical-NAF radix floors | Lean + written deduction |  |
+| [GF-189](#gf-189) ★ | Resolution of the critical E∗(2) carry seam, Gaussian raw-count fluctuations and refined ordinary E(4)/E(8)/E(16) discrepancy | Written proof |  |
+| [GF-193](#gf-193) | Euler–Mascheroni γ arithmetic frontier: Vacca–harmonic identity, all-m 2-adic valuation, top-shell obstruction and Sondow/SZ Diophantine form | Lean + written deduction |  |
+| [GF-194](#gf-194) | Fourth ln 2 clock, prime p=79 for e, transverse BBP projection and 2-adic plastic-number Apéry shell tree | Written proof |  |
+| [GF-195](#gf-195) | Cahen–Sylvester Farey-neighbor resonance refinement and doubling-chain barrier | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -2013,6 +2022,23 @@ For an odd prime p and a p-independent signed integer-weight cyclotomic combinat
 - **Supersedes:** [GF-160](#gf-160) · [GF-161](#gf-161)
 - **Related:** [CR-01](#cr-01) · [CR-04](#cr-04) · [GF-110](#gf-110) · [GF-160](#gf-160) · [GF-161](#gf-161) · [GF-181](#gf-181)
 
+<a id="gf-190"></a>
+
+### GF-190 · Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues
+
+**Evidence:** Lean + written deduction
+
+For every integer radix b≥2, odd prime p∤b, order L≥1, and admissible rational pair (α,β)∈ℚ² with 0<α<β<1 and β/(1−β)≤p·α/(1−α), the explicit cyclotomic translate x=U+r_L (with r_L a de Bruijn rational of order L) is normal of exact overlapping order L in base b, fails order L+1 at every (L+1)-word, has exact finite-state dimensions (dim_FS, Dim_FS)=(α,β), has zero resonant carry seam (orbit separated from dyadic/b-adic endpoints by ≥1/(b^π−1)), and admits an aligned power-radix variant for b^s when gcd(s,b)>1. For every non-b-adic rational shift r∈ℚ∖ℤ[1/b], the discrepancy spectrum locks exactly at D⁺=(1−α)D(ν) and D⁻=(1−β)D(ν) with D⁺−D⁻=(β−α)D(ν)>0 and D(ν)≤2b^(−L). Separately, for denominators divisible by p, the resonant-cell integer prefix satisfies an affine p-adic law P_{up^k}≡C_u+kB_u (mod p^a) with period dividing p^(a−1), closing the Phase 36 p∣d atom gap.
+
+**Scope.** Builds on kernel-verified CyclotomicSpectra.cutoff_odds and StonehamOrbit.stoneham_orbit_small; arbitrary-order realization, discrepancy locking, tuple classification on non-b-adic shifts, and the p∣d affine residue law (independently proved via divided differences in S0-Audit-Sol) are written proofs with exact rational checks. Irrational finite-state dimension pairs remain conditional on (TW) and (AG); equal pairs α=β∈(0,1) remain open (and impossible for frozen lacunary resonance curves).
+
+- **Lean:** [`cutoff_odds`](../NormalityChecker/CyclotomicSpectra.lean#L77)
+- **Fully qualified:** `NormalityChecker.CyclotomicSpectra.cutoff_odds`
+- **Proof:** [w1-cyclotomic-transfer-sonnet.md](../notes/phase37/w1-cyclotomic-transfer-sonnet.md) · [s0-audit-gf177-181-sol.md](../notes/phase37/audits/s0-audit-gf177-181-sol.md)
+- **External inputs:** GF-34 order-L de Bruijn discrepancy bound, GF-177 rational dimension classification, and StonehamOrbit uniform cancellation.
+- **Computation:** [phase37_cyclotomic_transfer_sonnet.py](../scripts/phase37_cyclotomic_transfer_sonnet.py) · [phase37_s0_audit_sol.py](../scripts/phase37_s0_audit_sol.py)
+- **Related:** [CR-01](#cr-01) · [CR-04](#cr-04) · [GF-34](#gf-34) · [GF-177](#gf-177) · [GF-181](#gf-181) · [GF-192](#gf-192)
+
 ## Exact discrepancy and symbolic spectra
 
 <a id="ds-01"></a>
@@ -2845,6 +2871,53 @@ For any finite T_b-invariant rigid set Γ of size d and separation s, the block 
 - **Computation:** [phase36_spectra_transfer_sonnet.py](../scripts/phase36_spectra_transfer_sonnet.py)
 - **Supersedes:** [GF-163](#gf-163)
 - **Related:** [GF-157](#gf-157) · [GF-162](#gf-162) · [GF-163](#gf-163) · [GF-177](#gf-177) · [ST-28](#st-28)
+
+<a id="gf-191"></a>
+
+### GF-191 · Unified marked arithmetic point-process theorem, full real proportion spectrum [0,1], cubic-character arrival law and C₁(3)³ gap
+
+**Evidence:** Written proof
+
+A unified marked arithmetic point-process theorem on large-stretch Lambert-type series recovers GF-176 and GF-186 as special cases, realizes every real (rational or irrational) proportion θ∈[0,1] as the large-k symbolic limit (1−θ)δ_{0^∞}+θδ_{(b−1)^∞} via binary digit-reversal marks, realizes interior-digit constant-word laws in every radix b≥3, and gives a diagonal family Y_{r,k_r} whose fixed-r large-k limits are zero-entropy periodic mixtures converging weak-* as r→∞ to the uniform Bernoulli measure of entropy log b. For cubic Dirichlet characters χ, the unsigned projected arrival streams obey the Poisson point-process law with exact rates δ₊ and δ₋=(2/3)δ₊ and one-point sign balance, isolating the remaining sign estimate to omitted-large-prime parity correlation. For the cubic reciprocal Lambert series C₁(3)³, an exact 100-column gap at columns 752805..752905 excludes all rational denominators through 1.36×10^55.
+
+**Scope.** Written proofs and exact integer/Fraction certificates (scripts/phase37_pointprocess_reciprocal_sol.py). No single fixed-r member Y_{r,k_r} is proved to have positive entropy; signed cubic-character asymmetry and irrationality of C₁(3)³ remain open.
+
+- **Proof:** [w1-pointprocess-reciprocal-sol.md](../notes/phase37/w1-pointprocess-reciprocal-sol.md)
+- **External inputs:** GF-31 cubic character projections, GF-136 local-atom comparison, Mertens in progressions, and Selberg–Delange estimates.
+- **Computation:** [phase37_pointprocess_reciprocal_sol.py](../scripts/phase37_pointprocess_reciprocal_sol.py)
+- **Related:** [GF-31](#gf-31) · [GF-109](#gf-109) · [GF-136](#gf-136) · [GF-176](#gf-176) · [GF-186](#gf-186) · [GF-187](#gf-187)
+
+<a id="gf-192"></a>
+
+### GF-192 · Weighted Cauchy–Schwarz translation bound past Morse–Hedlund, sharp floor stabilization and floor-free carry-hierarchy convergence
+
+**Evidence:** Lean + written deduction
+
+Replacing the uniform block-count factor sqrt(d) in GF-181 by the occurrence-weighted Cauchy–Schwarz sum Σ_{g∈G} sqrt(π(g)) and counting bad starts directly (removing the factor M from the exceptional term) breaks the Morse–Hedlund uniform-count barrier for digit-sparse remainders with ω(X)=O(X/(log X)^(1+η)) on arbitrary moving windows, while preserving the barrier for near-uniform block languages. For x=U+r_L, the normalized Bernoulli floor profile is exactly 1 for ℓ≤L and α for ℓ>L, proving sharpness of GF-181's stabilization threshold b^ℓ>K. For general radix-b carry systems, floor-free finite-window carry and overflow identities hold without assuming canonical-floor representations, and under stationary conservation/transversality c_N/N→0, geometric overflow domination and seam-run decay, the capped carry-window hierarchy converges at an explicit geometric rate (while a bounded-raw counterexample proves seam-run decay is necessary).
+
+**Scope.** Lean 4 kernel-verifies the floor-free rational finite-window identities `carry_window_identity` and `carry_overflow_window_identity` in SignedBorrowClosure.lean (completing the S0-Audit-Sonnet §5.3 repair of GF-180). The weighted translation bound, sharp floor profile, hierarchy convergence rates, and seam-necessity counterexample are written proofs with exact rational checks.
+
+- **Lean:** [`carry_window_identity`](../NormalityChecker/SignedBorrowClosure.lean#L171) · [`carry_overflow_window_identity`](../NormalityChecker/SignedBorrowClosure.lean#L182)
+- **Fully qualified:** `NormalityChecker.SignedBorrowClosure.carry_window_identity`, `NormalityChecker.SignedBorrowClosure.carry_overflow_window_identity`
+- **Proof:** [w1-cyclotomic-transfer-sonnet.md](../notes/phase37/w1-cyclotomic-transfer-sonnet.md) · [s0-audit-gf176-179-180-sonnet.md](../notes/phase37/audits/s0-audit-gf176-179-180-sonnet.md) · [formal-phase37.md](../notes/phase37/formal-phase37.md)
+- **External inputs:** GF-180 CarryClosure overflow identities and GF-181 block-variance translation framework.
+- **Computation:** [phase37_cyclotomic_transfer_sonnet.py](../scripts/phase37_cyclotomic_transfer_sonnet.py) · [phase37_s0_audit_sonnet.py](../scripts/phase37_s0_audit_sonnet.py)
+- **Related:** [GF-163](#gf-163) · [GF-180](#gf-180) · [GF-181](#gf-181) · [GF-190](#gf-190)
+
+<a id="gf-196"></a>
+
+### GF-196 · Phase 37 structural barriers: signed marginal relaxation, dyadic harmonic top-shell, Cahen doubling, GGPY non-transfer and seam-run necessity
+
+**Evidence:** Written proof
+
+Five structural limitations delimit Phase 37's frontier (BA-75–BA-79): (1) relaxing column-load/tail independence in the E₊(2^k) signed parity transducer leaves f₁∈[0.157,0.542]∋1/2 at k=3; (2) no subexponential-height rational combination of dyadic harmonic numbers H_{2^j} cancels primes in (2^(M−1),2^M]; (3) Cahen–Sylvester worst-case near-resonance chains double at every step, capping transitions at log₂N without excluding (b^d−1)b^u=qD_k±jD_{k−1}; (4) five explicit printed hypothesis mismatches prevent GGPY (arXiv:math/0609615, 0803.2636) from transferring to BA-73's squarefree marked diagonal (alongside the cubic omitted-prime parity obstruction); and (5) seam-run decay (Σ) is strictly necessary for carry-hierarchy convergence, while equal finite-state dimensions α=β∈(0,1) are impossible for frozen lacunary cyclotomic resonance curves.
+
+**Scope.** Written proofs, exact finite countermodels, and literature TeX audit across W1-AC-Sonnet, W1-FG-Sonnet, W1-IK-Sonnet, W1-JL-Sol, and W1-M-Sonnet; recorded as permanent barrier entries BA-75 through BA-79.
+
+- **Proof:** [w1-signed-transducer-sonnet.md](../notes/phase37/w1-signed-transducer-sonnet.md) · [w1-gamma-cahen-sonnet.md](../notes/phase37/w1-gamma-cahen-sonnet.md) · [w1-cyclotomic-transfer-sonnet.md](../notes/phase37/w1-cyclotomic-transfer-sonnet.md) · [w1-pointprocess-reciprocal-sol.md](../notes/phase37/w1-pointprocess-reciprocal-sol.md) · [w1-literature-priority-sonnet.md](../notes/phase37/w1-literature-priority-sonnet.md)
+- **External inputs:** GF-168, GF-180, GF-181, GF-183, GF-186, and published GGPY theorems (math/0609615, 0803.2636).
+- **Computation:** [phase37_signed_transducer_sonnet.py](../scripts/phase37_signed_transducer_sonnet.py) · [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py) · [phase37_cyclotomic_transfer_sonnet.py](../scripts/phase37_cyclotomic_transfer_sonnet.py) · [phase37_literature_sonnet.py](../scripts/phase37_literature_sonnet.py)
+- **Related:** [GF-168](#gf-168) · [GF-180](#gf-180) · [GF-185](#gf-185) · [GF-186](#gf-186) · [GF-192](#gf-192) · [GF-193](#gf-193) · [GF-195](#gf-195)
 
 ## Rational-orbit certificates
 
@@ -6373,6 +6446,87 @@ For the binary Stoneham reciprocal 1/α(2,3) at t=3^k and q=U_{k+1}, every posit
 - **External inputs:** GF-108/154 Stoneham shadow bounds, GF-43/74 Euler-square gap moments (Matomäki–Radziwiłł), and GF-109 cubic depth normalization.
 - **Computation:** [phase36_cap2_reciprocal_sol.py](../scripts/phase36_cap2_reciprocal_sol.py)
 - **Related:** [GF-43](#gf-43) · [GF-74](#gf-74) · [GF-108](#gf-108) · [GF-109](#gf-109) · [GF-125](#gf-125) · [GF-154](#gf-154) · [GF-155](#gf-155) · [GF-170](#gf-170)
+
+<a id="gf-188"></a>
+
+### GF-188 · Signed Lambert binary threshold descent to k≥20 / k≥19, signed-floor carry conservation and canonical-NAF radix floors
+
+**Evidence:** Lean + written deduction
+
+For signed Lambert series E₊(2^k)=Σ_{n≥1}(2^(kn)+1)^(−1) and squarefree-index E₊∗(2^k)=Σ_{n≥1}μ(n)²/(2^(kn)+1), exact signed-floor carry conservation on unwrapped bit-expanded tails, one-source stick-breaking omitted-prime enclosures (F_r(200), E(200)≤113.291225), a zero-independence W(m)≥1 anchor floor (F₀(200)≤10^(−18)), adaptive per-horizon opponent buffers, a submultiplicative binary-popcount Euler product (C_{s2,odd}≤1.177436), and even-Bonferroni companion floors prove unconditional binary simple nonnormality for every integer k≥20 for E₊(2^k) (f₀⁻≥0.500740 on [20,29], ≥0.525609 for k≥30; f₁(E₊(2^78))∈[0.290232,0.384298]) and every integer k≥19 for E₊∗(2^k) (f₀⁻≥0.506081 on [19,29], ≥0.533806 for k≥30). Separately, canonical-NAF block floors κ(2)=κ(3)=1/4, κ(4)=9/32, κ(5)=23/80 and κ(12)=2579/8192 together with superadditivity of ℓκ(ℓ) prove unconditionally (with zero sieve input) that E₊(2^k) and E₊∗(2^k) are simply nonnormal in every base 2^ℓ (ℓ≥2) for every k≥4, E₊∗(8) is simply nonnormal in every base 2^ℓ (ℓ≥4, starting at base 16), and E₊(8) is simply nonnormal in every base 2^ℓ (ℓ≥12).
+
+**Scope.** Lean 4 kernel-verifies the finite signed-floor carry conservation inequalities (`floor_sub_bounds`, `signed_digit_succ`, `signed_prefix_conservation`), canonical-NAF infinite-tail carry range {0,−1} (`naf_tail_abs_le`, `naf_floor_eq_zero_or_neg_one`), and exact finite block-floor sums for ℓ=2,3,4 (`blockWeight_attained`, `naf_block_floors`) in SignedBorrowClosure.lean. The limiting forms, stick-breaking sieve threshold descent, superadditivity, κ(12), and the separate conditional Poisson-limit model (W1-AC-Sonnet: f₁^{Poi}(k)≤0.481163 for 1≤k≤77, model-only) are written proofs and zero-float rational certificates. Binary simple nonnormality of E₊(2^k) for 1≤k≤19 and E₊∗(2^k) for 1≤k≤18 remains open.
+
+- **Lean:** [`floor_sub_bounds`](../NormalityChecker/SignedBorrowClosure.lean#L25) · [`binDigit_eq_zero_or_one`](../NormalityChecker/SignedBorrowClosure.lean#L58) · [`signed_digit_succ`](../NormalityChecker/SignedBorrowClosure.lean#L91) · [`signed_prefix_sum`](../NormalityChecker/SignedBorrowClosure.lean#L113) · [`signed_prefix_conservation`](../NormalityChecker/SignedBorrowClosure.lean#L122) · [`naf_prefix_abs_le`](../NormalityChecker/SignedBorrowClosure.lean#L208) · [`naf_tail_abs_le`](../NormalityChecker/SignedBorrowClosure.lean#L247) · [`naf_floor_eq_zero_or_neg_one`](../NormalityChecker/SignedBorrowClosure.lean#L260) · [`blockWeight_attained`](../NormalityChecker/SignedBorrowClosure.lean#L323) · [`naf_block_weight_sums`](../NormalityChecker/SignedBorrowClosure.lean#L339) · [`naf_block_floors`](../NormalityChecker/SignedBorrowClosure.lean#L343)
+- **Fully qualified:** `NormalityChecker.SignedBorrowClosure.floor_sub_bounds`, `NormalityChecker.SignedBorrowClosure.binDigit_eq_zero_or_one`, `NormalityChecker.SignedBorrowClosure.signed_digit_succ`, `NormalityChecker.SignedBorrowClosure.signed_prefix_sum`, `NormalityChecker.SignedBorrowClosure.signed_prefix_conservation`, `NormalityChecker.SignedBorrowClosure.naf_prefix_abs_le`, `NormalityChecker.SignedBorrowClosure.naf_tail_abs_le`, `NormalityChecker.SignedBorrowClosure.naf_floor_eq_zero_or_neg_one`, `NormalityChecker.SignedBorrowClosure.blockWeight_attained`, `NormalityChecker.SignedBorrowClosure.naf_block_weight_sums`, `NormalityChecker.SignedBorrowClosure.naf_block_floors`
+- **Proof:** [w1-signed-descent-sol-gemini.md](../notes/phase37/w1-signed-descent-sol-gemini.md) · [w1-signed-transducer-sonnet.md](../notes/phase37/w1-signed-transducer-sonnet.md) · [formal-phase37.md](../notes/phase37/formal-phase37.md)
+- **External inputs:** GF-176 multivariate local Gaussian factorial-moment theorem, elementary Mertens estimates, and the Poisson–Dirichlet(1) prime-factor limit law (Billingsley 1972).
+- **Computation:** [phase37_signed_descent_sol.py](../scripts/phase37_signed_descent_sol.py) · [phase37_signed_transducer_sonnet.py](../scripts/phase37_signed_transducer_sonnet.py)
+- **Supersedes:** [GF-176](#gf-176)
+- **Related:** [GF-36](#gf-36) · [GF-44](#gf-44) · [GF-66](#gf-66) · [GF-167](#gf-167) · [GF-168](#gf-168) · [GF-176](#gf-176) · [GF-180](#gf-180)
+
+<a id="gf-189"></a>
+
+### GF-189 · Resolution of the critical E∗(2) carry seam, Gaussian raw-count fluctuations and refined ordinary E(4)/E(8)/E(16) discrepancy
+
+**Evidence:** Written proof
+
+At every fixed integer stretch k≥1, both ordinary E(2^k) and squarefree E∗(2^k) binary raw window counts satisfy arbitrarily high inverse-power linear-deviation bounds P_N(|S_W−ρW|>aW) ≪_{k,a,m} W^(−m), and squarefree raw window counts satisfy full standard Gaussian fluctuations lim_{W→∞} limsup_{N→∞} |P_N((S_W−W/k)/sqrt(W/k)≤u)−Φ(u)|=0. At the critical stretch E∗(2) (k=1), this forces lim_W limsup_N P_N(S_W=W)=0, eliminates the all-ones raw component in every joint empirical limit (max_ν ν(A≡1, d≡0)=0), resolves the GF-186 critical carry seam with lim_W limsup_N E_N(c_j−c_j^[W])=0, eliminates both constant completed digit components 0^∞ and 1^∞, and proves uniform first-moment gap tightness at k=1 and O_{k,m}(W^(−m)) finite-window carry recovery error at every k≥2. For ordinary Lambert series, refined short-arc chains improve binary upper discrepancy to D⁺(E(4);2)<0.928861, D⁺(E(8);2)<0.868436 and D⁺(E(16);2)<0.843470.
+
+**Scope.** Written proofs building on GF-136 truncated local-atom comparison, GF-165 recovery bounds and GF-186 seam identities, with exact rational verification in scripts/phase37_ordinary_squarefree_sol.py. Binary simple normality of E(2), E(4) and E∗(2), the D⁺(E(4);2)≤0.9 milestone, and prescribed isolated non-power-of-two pile frequencies remain open.
+
+- **Proof:** [w1-ordinary-squarefree-sol.md](../notes/phase37/w1-ordinary-squarefree-sol.md)
+- **External inputs:** GF-36 popcount mean, GF-135 one-1 word floors, GF-136 uniform truncated local-atom and CRT comparison, GF-165 finite-window recovery, and GF-186 exact seam identity.
+- **Computation:** [phase37_ordinary_squarefree_sol.py](../scripts/phase37_ordinary_squarefree_sol.py)
+- **Supersedes:** [GF-178](#gf-178)
+- **Related:** [GF-36](#gf-36) · [GF-135](#gf-135) · [GF-136](#gf-136) · [GF-164](#gf-164) · [GF-165](#gf-165) · [GF-178](#gf-178) · [GF-185](#gf-185) · [GF-186](#gf-186)
+
+<a id="gf-193"></a>
+
+### GF-193 · Euler–Mascheroni γ arithmetic frontier: Vacca–harmonic identity, all-m 2-adic valuation, top-shell obstruction and Sondow/SZ Diophantine form
+
+**Evidence:** Lean + written deduction
+
+The dyadic harmonic extrapolation R_m=(m+1)H_{2^m}−mH_{2^(m+1)} satisfies the exact Vacca identity R_m=V(2^(m+1)−1)+(m+2)/2^(m+1) (hence R_m itself is not novel), exact 2-adic valuation v₂(R_m)=v₂(m+2)−m−1 for every m≥1 via 2-adic stabilization of 2^m H_{2^m}, prime-shell exactness v_p(R_m)=−1 for every odd prime p∈(2^(m−1),2^(m+1)] (m≥6), and a top-shell obstruction proving ln den(Σ_{j≤M} w_j H_{2^j}) ≥ (1/2−o(1))2^M for all subexponential-height rational weights. Sondow's and Sondow–Zudilin's irrationality criteria are equivalent to one-sided restricted-denominator exclusions u_n γ mod 1 ∉ [δ_n−θ_n,δ_n] with decay exponents τ∈[0.2046,0.2047], [0.5137,0.5138], [0.7261,0.7262], and an independent TeX audit and exact replay of Kalisch et al. (arXiv:2610.13919v1) confirms its proved order-3 trajectory is gauge-equivalent to Rivoal's recurrence with empirical irrationality-measure exponent tending to −1.
+
+**Scope.** Lean 4 kernel-verifies `vacca_dyadic` and `vacca_harmonic_identity` in SignedBorrowClosure.lean. The all-m 2-adic valuation proof, prime-shell/top-shell denominator obstructions, Sondow/SZ one-sided reformulations, and Kalisch audit are written proofs and exact zero-float replays. Irrationality and all digit-distribution properties of γ remain completely open; no novelty is claimed for R_m itself.
+
+- **Lean:** [`vacca_dyadic`](../NormalityChecker/SignedBorrowClosure.lean#L412) · [`vacca_harmonic_identity`](../NormalityChecker/SignedBorrowClosure.lean#L423)
+- **Fully qualified:** `NormalityChecker.SignedBorrowClosure.vacca_dyadic`, `NormalityChecker.SignedBorrowClosure.vacca_harmonic_identity`
+- **Proof:** [w1-gamma-cahen-sonnet.md](../notes/phase37/w1-gamma-cahen-sonnet.md) · [w1-literature-priority-sonnet.md](../notes/phase37/w1-literature-priority-sonnet.md) · [formal-phase37.md](../notes/phase37/formal-phase37.md)
+- **External inputs:** Vacca (1910), Sondow (2003, math/0209070), Sondow–Zudilin (2003, math/0304021), Kalisch et al. (2026, arXiv:2610.13919v1, unrefereed), and prime number theorem.
+- **Computation:** [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py) · [phase37_literature_sonnet.py](../scripts/phase37_literature_sonnet.py)
+- **Related:** [GF-182](#gf-182) · [GF-183](#gf-183) · [GF-196](#gf-196)
+
+<a id="gf-194"></a>
+
+### GF-194 · Fourth ln 2 clock, prime p=79 for e, transverse BBP projection and 2-adic plastic-number Apéry shell tree
+
+**Evidence:** Written proof
+
+For ln 2 (BC-09), D⁻(x;2)<1 is equivalent to a fixed dyadic Taylor mean deficit and to limsup C_{01}(N)/N>0; a fourth lower path U from ln 2 = ln(3/2)+ln(7/6)+ln(8/7) with an independent 36-clock rotation halves the zero-disagreement entropy ceiling to 0.0847075 nats on [1.01,8/7), alongside a common prime-band rational translation obstruction preserving all four clocks. For e (BC-16) and 1/e (BC-17), a general bounded-prime-power valuation theorem extends |x−a/(mb^n)|>1/(3m²b^(2n)) up to m≤exp(exp(γn)), identifying p=79 as the first odd prime with a root mod p and none mod p² up to 97 (v_{79}(D_k)≤1) alongside unit primes {17,19,23,29,37} for e and {17,23,29,31,37} for 1/e. For π (BC-08), a transverse BBP/Machin/Bellard prime-band projection satisfies pA_m≡4 (mod p) for 6m<p<7m, p≡1 (mod 4). For ζ(3) (BC-22), the 2-adic stabilized Apéry shell tree satisfies v₂(F(v)−F(u))=3d−1−j with generating function z²/(1−z²−z³) (plastic-number growth r³=r+1) and odd-prime congruence p³S_M≡5/4 (mod p²).
+
+**Scope.** Written proofs and exact rational certificates in scripts/phase37_log2_classical_sol.py. D⁺<1, digit frequencies and normality of ln 2, e, 1/e, π and ζ(3) remain open.
+
+- **Proof:** [w1-log2-classical-sol.md](../notes/phase37/w1-log2-classical-sol.md)
+- **External inputs:** GF-182 three-path ln 2 coupling, GF-183 Euler/factorial arithmetic, GF-184 BBP/Apéry step laws, and classical Machin/Bellard/BBP/Apéry series.
+- **Computation:** [phase37_log2_classical_sol.py](../scripts/phase37_log2_classical_sol.py)
+- **Related:** [GF-171](#gf-171) · [GF-173](#gf-173) · [GF-174](#gf-174) · [GF-175](#gf-175) · [GF-182](#gf-182) · [GF-183](#gf-183) · [GF-184](#gf-184)
+
+<a id="gf-195"></a>
+
+### GF-195 · Cahen–Sylvester Farey-neighbor resonance refinement and doubling-chain barrier
+
+**Evidence:** Written proof
+
+Consecutive rational partial sums N_k/D_k of Cahen's constant C (BC-44) are Farey neighbors satisfying N_k D_{k−1}−N_{k−1} D_k=(−1)^k. In every integer radix b≥2, constant digit runs of length t at shift u satisfy the resonance-refined bound (2j−1)b^t < 2(b^d−1)D_k (where j is the exact modular determinant), sharpening GF-183's envelope near the top of a Sylvester interval, and near-extremal runs force the two-logarithm exponential Diophantine equation (b^d−1)b^u = qD_k ± jD_{k−1}. Conversely, worst-case near-resonance run chains double at every step, proving this method cannot improve the log₂N transition rate without excluding that Diophantine equation.
+
+**Scope.** Written proofs and exact integer/Fraction verification over 9,319 (base, shift) pairs in scripts/phase37_gamma_cahen_sonnet.py. Intrinsic digit frequencies and D⁺<1 for Cahen's constant remain open; BC-44 retains its exact prior benchmark classification.
+
+- **Proof:** [w1-gamma-cahen-sonnet.md](../notes/phase37/w1-gamma-cahen-sonnet.md)
+- **External inputs:** Davison–Shallit (1991), Sondow (2020), Duverney–Shiokawa (2020), and GF-183 Sylvester denominator coprimality.
+- **Computation:** [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py)
+- **Related:** [GF-28](#gf-28) · [GF-183](#gf-183) · [GF-196](#gf-196)
 
 ## Counterexamples and impossibility results
 

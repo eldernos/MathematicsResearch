@@ -12,7 +12,7 @@ AI-assisted mathematical research on the digit distributions of explicit real nu
 
 ### The ordinary Erdős–Borwein value *E*(4)
 
-*Evidence: **Paper proof** ([GF-178](docs/results.md#gf-178), sharpening [GF-164](docs/results.md#gf-164)).* Define
+*Evidence: **Paper proof** ([GF-189](docs/results.md#gf-189), sharpening [GF-178](docs/results.md#gf-178) and [GF-164](docs/results.md#gf-164)).* Define
 
 ```math
 E(4) = \sum_{n=1}^{\infty} \frac{1}{4^n - 1}.
@@ -21,12 +21,12 @@ E(4) = \sum_{n=1}^{\infty} \frac{1}{4^n - 1}.
 Then its upper binary interval discrepancy satisfies
 
 ```math
-D^+(E(4); 2) \le \frac{24349641781}{26214400000} < 0.929,
+D^+(E(4); 2) < 0.928861,
 ```
 
-with *D*<sup>+</sup>(*E*(8); 2) ≤ 111175689/128000000 < 0.869 and *D*<sup>+</sup>(*E*(16); 2) ≤ 27003721/32000000 < 0.844. Binary simple normality and full normality of *E*(4) remain open. Lean checks the short-arc confinement lemma and the cap-with-overflow carry identities used in the written carry and occupancy analysis.
+with *D*<sup>+</sup>(*E*(8); 2) < 0.868436 and *D*<sup>+</sup>(*E*(16); 2) < 0.843470. The same raw-count moment proof resolves the critical squarefree Lambert carry seam for *E*\*(2) (eliminating both constant completed components 0<sup>∞</sup> and 1<sup>∞</sup>). Binary simple normality and full normality of *E*(4) and *E*\*(2) remain open. Lean checks the short-arc confinement lemma, cap-with-overflow carry identities, and floor-free carry-window conservation used in the carry and occupancy analysis.
 
-[Proof](notes/phase36/w2-lambert-stretch-discrepancy-sol.md) · [Short-arc lemma in Lean](NormalityChecker/BinaryDiscrepancy.lean#L340) · [Carry closure in Lean](NormalityChecker/CarryClosure.lean) · [Exact computation](scripts/phase36_w2_lambert_discrepancy.py)
+[Proof](notes/phase37/w1-ordinary-squarefree-sol.md) · [Short-arc lemma in Lean](NormalityChecker/BinaryDiscrepancy.lean#L340) · [Carry closure in Lean](NormalityChecker/CarryClosure.lean) · [Signed borrow closure in Lean](NormalityChecker/SignedBorrowClosure.lean) · [Exact computation](scripts/phase37_ordinary_squarefree_sol.py)
 
 ### Two frontiers force an exact word frequency
 
@@ -34,10 +34,11 @@ with *D*<sup>+</sup>(*E*(8); 2) ≤ 111175689/128000000 < 0.869 and *D*<sup>+</s
 
 [Proof](notes/phase30/convergence-dynamics.md) · [Lean: `frequencies_of_calibrated_frontiers`](NormalityChecker/CoupledInnovationCertificate.lean#L264) · [GF-87](docs/results.md#gf-87)
 
-**More flagship results.** Each links its registry entry, with its scope and proof. The full statements are on the [principal results page](docs/principal-results.md) and the [Phase 36 checkpoint](notes/phase36/README.md).
+**More flagship results.** Each links its registry entry, with its scope and proof. The full statements are on the [principal results page](docs/principal-results.md) and the [Phase 37 checkpoint](notes/phase37/README.md).
 
-- **Signed Lambert binary simple nonnormality.** For every integer *k* ≥ 78, the signed Lambert series *E*<sub>+</sub>(2<sup>*k*</sup>) = Σ 1/(2<sup>*kn*</sup> + 1) is unconditionally simply nonnormal in base 2 (and *k* ≥ 76 for squarefree-index *E*<sub>+</sub>\*(2<sup>*k*</sup>)), with iterated large-stretch limit lim<sub>*k*→∞</sub> liminf<sub>*N*</sub> *f*<sub>1</sub> = lim<sub>*k*→∞</sub> limsup<sub>*N*</sub> *f*<sub>1</sub> = 1/3 (fixed-*k* convergence to 1/3 is not claimed). Lean checks the signed coefficient identities and cubic integral; the asymptotic thresholds are written proofs. *Lean-supported paper proof.* [GF-176](docs/results.md#gf-176)
-- **Exact rational cyclotomic dimension spectra.** For every odd prime *p* and radix *b* coprime to *p*, the exact attainable finite-state dimension pairs (*α*, *β*) of integer-weight cyclotomic combinations are {(1, 1)} together with all rational pairs (*α*, *β*) ∈ ℚ² obeying 0 < *α* < *β* < 1 and *β*/(1 − *β*) ≤ *p* *α*/(1 − *α*). Lean checks the sharp odds inequality; constructive realization is written. At *p* = 3, *b* = 2, the parameter-three witness *U*/13 with *U* = 2(3*A*<sub>1</sub> + *A*<sub>2</sub>) and *A*<sub>*m*</sub> = Σ<sub>*j*≥0</sub> 3<sup>−*j*</sup> 2<sup>−*m*·3<sup>*j*</sup></sup> is overlapping binary 2-normal yet nonnormal. *Lean-supported paper proof.* [GF-177](docs/results.md#gf-177)
+- **Signed Lambert binary and small-radix simple nonnormality.** For every integer *k* ≥ 20, the signed Lambert series *E*<sub>+</sub>(2<sup>*k*</sup>) = Σ 1/(2<sup>*kn*</sup> + 1) is unconditionally simply nonnormal in base 2 (and *k* ≥ 19 for squarefree-index *E*<sub>+</sub>\*(2<sup>*k*</sup>)), with iterated large-stretch limit 1/3 (fixed-*k* convergence to 1/3 is not claimed); canonical-NAF block floors also prove unconditional simple nonnormality in every base 2<sup>ℓ</sup> (ℓ ≥ 2) for *k* ≥ 4, in base 16 for *E*<sub>+</sub>\*(8), and in base 2<sup>12</sup> for *E*<sub>+</sub>(8). Lean checks finite signed-floor carry conservation, canonical-NAF tail/block bounds, and the signed coefficient identities; the asymptotic thresholds are written proofs. *Lean-supported paper proof.* [GF-188](docs/results.md#gf-188) · [GF-176](docs/results.md#gf-176)
+- **Exact rational cyclotomic dimension spectra and arbitrary-order normality.** For every odd prime *p* and radix *b* coprime to *p*, the exact attainable finite-state dimension pairs (*α*, *β*) of integer-weight cyclotomic combinations are {(1, 1)} together with all rational pairs (*α*, *β*) ∈ ℚ² obeying 0 < *α* < *β* < 1 and *β*/(1 − *β*) ≤ *p* *α*/(1 − *α*). For every order *L* ≥ 1 and every admissible rational pair (*α*, *β*), *U* + *r*<sub>*L*</sub> is normal of exact order *L* in base *b* with dimensions (*α*, *β*), discrepancy locking *D*<sup>+</sup> − *D*<sup>−</sup> > 0, and affine *p*-adic residues closing *p* ∣ *d*. Lean checks the sharp odds inequality; constructive realization and transfer are written. *Lean-supported paper proof.* [GF-177](docs/results.md#gf-177) · [GF-190](docs/results.md#gf-190) · [GF-192](docs/results.md#gf-192)
+- **Critical *E*\*(2) carry seam and marked point processes.** Full Gaussian raw-count fluctuations eliminate the all-ones raw seam and both constant completed components for squarefree *E*\*(2), while a unified marked point-process theorem realizes every real proportion θ ∈ [0, 1] and interior digits in bases *b* ≥ 3. *Paper proof.* [GF-189](docs/results.md#gf-189) · [GF-191](docs/results.md#gf-191)
 - **Many-source collisions.** In the squarefree-index Lambert series *E*\*(4) the upper frequency of the binary digit 1 is strictly below 1/2, and weighted collisions extend to ordinary divisor bits. *Lean-supported paper proof* and *paper proof.* [GF-116](docs/results.md#gf-116) · [GF-136](docs/results.md#gf-136)
 - **Lambert word frequencies.** Every fixed word in every power-of-two radix has positive lower frequency in ordinary, signed and odd-index Lambert series and their nonconstant rational-affine images, on late windows. *Lean-supported paper proof.* [GF-134](docs/results.md#gf-134) · [GF-157](docs/results.md#gf-157)
 - **Cap-two fields.** A computably presented real closed field has absolutely normal transcendental elements and a joint rectangle discrepancy rate across all moving-window lengths 1 ≤ *M* ≤ *T* − *u* for every eligible tuple (matching the general Haar log *T* obstruction; a matching lower bound for the selected field itself remains open). *Paper proof.* [GF-179](docs/results.md#gf-179) · [GF-169](docs/results.md#gf-169) · [GF-101](docs/results.md#gf-101)
@@ -135,7 +136,7 @@ Every result family has a place in the [curated result index](docs/results.md), 
 | **Classical constant arithmetic** | [50](docs/results.md#cc-01) (CC-01 to CC-50) | 17 | 15 | 16 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
 | **Synthetic expansions and translations** | [24](docs/results.md#sy-01) (SY-01 to SY-24) | 7 | 0 | 17 | 0 | VI, VII, X | [survey](docs/survey.md#iv-designing-the-distribution-through-rational-insertions) |
 | **Arithmetic of discrepancy and unrestricted prime support** | [22](docs/results.md#op-01) (OP-01 to OP-22) | 2 | 1 | 19 | 0 | VII, X | [survey](docs/survey.md#v-arithmetic-operations-and-all-prime-support) |
-| **Arithmetic generating functions and transfer** | [187](docs/results.md#gf-01) (GF-01 to GF-187) | 16 | 60 | 111 | 0 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
+| **Arithmetic generating functions and transfer** | [196](docs/results.md#gf-01) (GF-01 to GF-196) | 16 | 64 | 116 | 0 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
 <!-- END FAMILIES -->
 
 ## Classical targets status

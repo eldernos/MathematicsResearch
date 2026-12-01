@@ -3001,7 +3001,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`CyclotomicSpectra.cutoff_odds`](../NormalityChecker/CyclotomicSpectra.lean#L77) [GF-177](results.md#gf-177) | For a nonempty proper resonance pattern the least and greatest nonresonant fractions are distinct. |
+| [`CyclotomicSpectra.cutoff_odds`](../NormalityChecker/CyclotomicSpectra.lean#L77) [GF-177](results.md#gf-177) [GF-190](results.md#gf-190) | For a nonempty proper resonance pattern the least and greatest nonresonant fractions are distinct. |
 | [`CyclotomicSpectra.completeWordCount_div_three_001_length13`](../NormalityChecker/CyclotomicSpectra.lean#L211) [GF-181](results.md#gf-181) | The length-13 binary word of value 1092 forces `001` in `x / 3` at a delay of 2, 6, or 10. |
 
 ### CyclotomicTest

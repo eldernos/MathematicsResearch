@@ -3,7 +3,7 @@
 
 [meta]
 schema_version = 2
-status_as_of = "Phase 36"
+status_as_of = "Phase 37"
 roster_size = 50
 
 # ---------------------------------------------------------------- algebraic
@@ -209,7 +209,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The first N binary digits contain at least a constant times log N transitions, from the finite irrationality exponent μ(π) ≤ 7.1032, far below positive density."
-registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184"]
+registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194"]
 external_sources = [
   "Lambert 1761: π is irrational",
   "Lindemann 1882: π is transcendental",
@@ -236,7 +236,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base; the binary bound D⁺(ln 2) ≤ 0.9999 is open. Decoupled prime-centered Rukhadze–Hata forms (GF-72) certify uniform translate-robust μ_2 ≤ 3.527898 across every den(x) ∣ L_M (≥ (0.549810 − o(1)) log_2 N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ (0.569465 − o(1)) log_2 N binary transitions) — improving GF-64's 4.764573 / 0.443981, GF-50's 6.178813 / 0.3806, and CC-05's 0.1966 log_2 N (earlier bounds that were weaker than published irrationality-measure consequences for bare ln 2: Alladi–Robinson 1980, Rukhadze 1987, and Marcovecchio 2009), while remaining single-block O(log N) bounds."
-registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182"]
+registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
@@ -409,7 +409,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The irrationality exponent is μ(e) = 2, and from μ = 2 alone one can deduce only about log N binary transitions among the first N digits."
-registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183"]
+registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194"]
 external_sources = [
   "Euler 1744: continued fraction e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …], proving irrationality (and implying μ(e) = 2)",
   "Hermite 1873: e is transcendental",
@@ -434,7 +434,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-149", "GF-183"]
+registry_ids = ["GF-149", "GF-183", "GF-194"]
 external_sources = ["Hermite 1873: e is transcendental, hence so is 1/e"]
 control_provenance = {}
 radix_results = []
@@ -554,7 +554,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-28", "GF-50", "GF-146", "GF-175", "GF-184"]
+registry_ids = ["GF-28", "GF-50", "GF-146", "GF-175", "GF-184", "GF-194"]
 external_sources = ["Apéry 1978: ζ(3) is irrational"]
 control_provenance = {}
 radix_results = []
@@ -931,7 +931,7 @@ digit_frequency_status = "nontrivial_bound"
 barrier_status = "barrier_proved"
 evidence = "paper"
 discrepancy_summary = "GF-127 reconstructs Mira Cult's ordinary fixed-word result. GF-131 gives the complete aligned count and GF-134 includes E(2) in the all-stretch theorem. Every fixed word has positive lower frequency uniformly on the stated moving windows in each fixed power-of-two radix, and upper discrepancy is strictly below one there. Binary simple and full normality remain open."
-registry_ids = ["CC-20", "CC-21", "CC-22", "CC-28", "CC-29", "CC-30", "CC-35", "CC-47", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-41", "GF-42", "GF-47", "GF-48", "GF-49", "GF-51", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-127", "GF-131", "GF-134", "GF-157", "GF-159", "GF-165", "GF-168", "GF-180", "GF-185"]
+registry_ids = ["CC-20", "CC-21", "CC-22", "CC-28", "CC-29", "CC-30", "CC-35", "CC-47", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-41", "GF-42", "GF-47", "GF-48", "GF-49", "GF-51", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-127", "GF-131", "GF-134", "GF-157", "GF-159", "GF-165", "GF-168", "GF-180", "GF-185", "GF-189"]
 external_sources = [
   "Erdős 1948: Σ 1/(2ⁿ − 1) is irrational",
   "Captain Sude 2026, release erdos-borwein-disjunctivity-elementary (8 September 2026, commit d51e93e): external Lean-verified base-2 disjunctivity, with at least N exp(−70000 (log log N)³) occurrences of each fixed word among the first N digits",
@@ -1119,11 +1119,11 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No distributional result is known in any base."
-registry_ids = ["GF-28", "GF-183"]
-external_sources = ["Davison–Shallit 1991: explicit continued fraction and transcendence of Cahen's constant"]
+registry_ids = ["GF-28", "GF-183", "GF-195", "GF-196"]
+external_sources = ["Davison–Shallit 1991: explicit continued fraction and transcendence of Cahen's constant", "Sondow 2020 and Duverney–Shiokawa 2020: irrationality exponent μ = 3 and approximation properties of Cahen's constant"]
 control_provenance = {}
 radix_results = []
-notes = "Its continued fraction is explicit, and alternating Sylvester growth s_{k+1} ≈ s_k² (with L ≈ 1.5202, 1/L ≈ 0.6578) produces a doubly-exponential carry-drift barrier against radix transfer (GF-28; compare BC-45). GF-183 proves an exponent-2 restricted-denominator approximation bound in every integer radix b ≥ 2 (for denominators m b^n with 1 ≤ m ≤ b^n; this does not replace its known unrestricted irrationality exponent μ = 3) with corresponding all-late run caps; intrinsic digit distributions remain open."
+notes = "Its continued fraction is explicit, and alternating Sylvester growth s_{k+1} ≈ s_k² (with L ≈ 1.5202, 1/L ≈ 0.6578) produces a doubly-exponential carry-drift barrier against radix transfer (GF-28; compare BC-45). GF-183 proves an exponent-2 restricted-denominator approximation bound in every integer radix b ≥ 2 (for denominators m b^n with 1 ≤ m ≤ b^n; this does not replace its known unrestricted irrationality exponent μ = 3) with corresponding all-late run caps; GF-195 proves consecutive partial sums are Farey neighbors, sharpens the run bound via (2j − 1) b^t < 2(b^d − 1) D_k, and proves the doubling-chain barrier (BA-77) blocking improvements past log_2 N transitions without excluding (b^d − 1) b^u = q D_k ± j D_{k−1}. Intrinsic digit distributions remain open."
 
 [[constant]]
 id = "BC-45"

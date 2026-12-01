@@ -4,7 +4,7 @@ phase = 37
 branch = "research/phase-37-arithmetic-classification"
 base_commit = "f6359514be5f1463a670c40d8b5e9aef6cb6b4b1"
 coordinator = "Gemini 4 Neon (High)"
-status = "wave1_in_progress"
+status = "complete"
 
 [[assignment]]
 id = "S0-Audit-Sonnet"
@@ -13,7 +13,8 @@ tracks = ["Audit GF-176", "Audit GF-179", "Audit GF-180"]
 model = "claude-sonnet-5-5"
 effort = "high"
 provider = "claudeAgent"
-status = "launched"
+status = "completed"
+commit = "1a932d9"
 outputs = ["notes/phase37/audits/s0-audit-gf176-179-180-sonnet.md", "scripts/phase37_s0_audit_sonnet.py"]
 
 [[assignment]]
@@ -23,28 +24,20 @@ tracks = ["Audit GF-177", "Audit GF-181"]
 model = "gpt-6.2-sol"
 effort = "xhigh"
 provider = "codex"
-status = "launched"
+status = "completed"
+commit = "a914bc6"
 outputs = ["notes/phase37/audits/s0-audit-gf177-181-sol.md", "scripts/phase37_s0_audit_sol.py"]
 
 [[assignment]]
-id = "W1-A-Gemini"
+id = "W1-A-Sol-Gemini"
 wave = "Wave I"
-tracks = ["A1", "A2", "A3", "A4"]
-model = "gemini-4-neon"
-effort = "high"
-provider = "antigravity"
-status = "in_progress"
-outputs = ["notes/phase37/w1-signed-descent-gemini.md", "scripts/phase37_signed_descent_gemini.py"]
-
-[[assignment]]
-id = "W1-A-Sol"
-wave = "Wave I"
-tracks = ["A1", "A2", "A3", "A4", "A5"]
-model = "gpt-6.2-sol"
-effort = "xhigh"
-provider = "codex"
-status = "launched"
-outputs = ["notes/phase37/w1-signed-descent-sol.md", "scripts/phase37_signed_descent_sol.py"]
+tracks = ["A1", "A3", "A5"]
+model = "gpt-6.2-sol + gemini-4-neon"
+effort = "xhigh / high"
+provider = "codex + antigravity"
+status = "completed"
+commit = "4bd44f9"
+outputs = ["notes/phase37/w1-signed-descent-sol-gemini.md", "scripts/phase37_signed_descent_sol.py"]
 
 [[assignment]]
 id = "W1-AC-Sonnet"
@@ -53,7 +46,8 @@ tracks = ["A2", "A4", "A5", "C1", "C2", "C3"]
 model = "claude-sonnet-5-5"
 effort = "high"
 provider = "claudeAgent"
-status = "launched"
+status = "completed"
+commit = "649dd2a"
 outputs = ["notes/phase37/w1-signed-transducer-sonnet.md", "scripts/phase37_signed_transducer_sonnet.py"]
 
 [[assignment]]
@@ -63,7 +57,8 @@ tracks = ["B1", "B2", "B3", "B4", "D1", "D2", "D3", "D4"]
 model = "gpt-6.2-sol"
 effort = "xhigh"
 provider = "codex"
-status = "launched"
+status = "completed"
+commit = "ed035d1"
 outputs = ["notes/phase37/w1-ordinary-squarefree-sol.md", "scripts/phase37_ordinary_squarefree_sol.py"]
 
 [[assignment]]
@@ -73,7 +68,8 @@ tracks = ["E1", "E2", "E3", "E4", "E5", "H1", "H2", "H3", "H4"]
 model = "gpt-6.2-sol"
 effort = "xhigh"
 provider = "codex"
-status = "launched"
+status = "completed"
+commit = "ed035d1"
 outputs = ["notes/phase37/w1-log2-classical-sol.md", "scripts/phase37_log2_classical_sol.py"]
 
 [[assignment]]
@@ -83,7 +79,8 @@ tracks = ["F1", "F2", "F3", "F4", "F5", "F6", "G1", "G2"]
 model = "claude-sonnet-5-5"
 effort = "high"
 provider = "claudeAgent"
-status = "launched"
+status = "completed"
+commit = "9933dce"
 outputs = ["notes/phase37/w1-gamma-cahen-sonnet.md", "scripts/phase37_gamma_cahen_sonnet.py"]
 
 [[assignment]]
@@ -93,7 +90,8 @@ tracks = ["I1", "I2", "I3", "I4", "K1", "K2", "K3"]
 model = "claude-sonnet-5-5"
 effort = "high"
 provider = "claudeAgent"
-status = "launched"
+status = "completed"
+commit = "cb0ae59"
 outputs = ["notes/phase37/w1-cyclotomic-transfer-sonnet.md", "scripts/phase37_cyclotomic_transfer_sonnet.py"]
 
 [[assignment]]
@@ -103,15 +101,83 @@ tracks = ["J1", "J2", "J3", "L1", "L2", "L3"]
 model = "gpt-6.2-sol"
 effort = "xhigh"
 provider = "codex"
-status = "launched"
+status = "completed"
+commit = "ed035d1"
 outputs = ["notes/phase37/w1-pointprocess-reciprocal-sol.md", "scripts/phase37_pointprocess_reciprocal_sol.py"]
 
 [[assignment]]
 id = "W1-M-Sonnet"
 wave = "Wave I"
-tracks = ["M", "Publication Priority"]
+tracks = ["M1", "M2", "M3", "M4", "M5"]
 model = "claude-sonnet-5-5"
 effort = "high"
 provider = "claudeAgent"
-status = "launched"
-outputs = ["notes/phase37/w1-literature-priority-sonnet.md"]
+status = "completed"
+commit = "693eab2"
+outputs = ["notes/phase37/w1-literature-priority-sonnet.md", "scripts/phase37_literature_sonnet.py"]
+
+[[assignment]]
+id = "W2-F1-Sol"
+wave = "Wave II"
+tracks = ["Lean 4 SignedBorrowClosure"]
+model = "gpt-6.2-sol"
+effort = "xhigh"
+provider = "codex"
+status = "completed"
+commit = "1f0bb43"
+outputs = ["NormalityChecker/SignedBorrowClosure.lean", "NormalityChecker.lean", "Audit.lean", "notes/phase37/formal-phase37.md"]
+
+[[assignment]]
+id = "R1-Sonnet"
+wave = "Review"
+tracks = ["Review Tracks A, B, D"]
+model = "claude-sonnet-5-5"
+effort = "high"
+provider = "claudeAgent"
+status = "completed"
+commit = "b996000"
+outputs = ["notes/phase37/reviews/r1-signed-ordinary-squarefree-sonnet.md"]
+
+[[assignment]]
+id = "R2-Sonnet"
+wave = "Review"
+tracks = ["Review Tracks E, H, J, L"]
+model = "claude-sonnet-5-5"
+effort = "high"
+provider = "claudeAgent"
+status = "completed"
+commit = "7950642"
+outputs = ["notes/phase37/reviews/r2-log2-classical-pointprocess-sonnet.md"]
+
+[[assignment]]
+id = "R3-Gemini"
+wave = "Review"
+tracks = ["Review W1-AC, W1-FG, W1-M"]
+model = "gemini-4-neon"
+effort = "high"
+provider = "antigravity"
+status = "completed"
+commit = "84fdb71"
+outputs = ["notes/phase37/reviews/r3-transducer-gamma-cahen-lit-gemini.md"]
+
+[[assignment]]
+id = "R4-Gemini"
+wave = "Review"
+tracks = ["Review W1-IK-Sonnet"]
+model = "gemini-4-neon"
+effort = "high"
+provider = "antigravity"
+status = "completed"
+commit = "91b51e9"
+outputs = ["notes/phase37/reviews/r4-cyclotomic-transfer-gemini.md"]
+
+[[assignment]]
+id = "R5-Sonnet"
+wave = "Review"
+tracks = ["Review SignedBorrowClosure.lean"]
+model = "claude-sonnet-5-5"
+effort = "high"
+provider = "claudeAgent"
+status = "completed"
+commit = "ad2686e"
+outputs = ["notes/phase37/reviews/r5-formal-phase37-sonnet.md"]

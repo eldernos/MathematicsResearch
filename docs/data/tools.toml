@@ -10,7 +10,7 @@
 # A repository path in `proof`, `code` or `note` is checked by `site.py tools-doc --check`.
 
 [meta]
-status_as_of = "Phase 36"
+status_as_of = "Phase 37"
 cli_script = "scripts/research_tools.py"
 cli_note = "notes/phase35/toolbox-cli.md"
 python = "Python 3.11 or later, standard library only"
@@ -86,16 +86,16 @@ related = ["GF-157", "GF-158", "GF-159", "GF-181"]
 
 [[utility]]
 id = "closure"
-name = "Cap-with-overflow carry and borrow closure verifier"
-question = "Do capped raw/carry or signed-borrow stationary constraints, with overflow conservation, certify a digit-frequency bound?"
+name = "Cap-with-overflow carry, signed-borrow and canonical-NAF floor verifier"
+question = "Do capped raw/carry or signed-borrow stationary constraints, or exact canonical-NAF block floors, certify a digit-frequency or base-power nonnormality bound?"
 command = "python3 scripts/research_tools.py closure --mode carry --radix 2 --raw-cap 4 --carry-cap 2 --input INPUT.json"
-input = "A mode (`carry` or `signed-borrow`), caps, and a JSON file specifying a capped stationary transition distribution and optional rational dual certificate."
-reports = "Exact conservation checks for the split-cap overflow identities (`S1` raw overflow, `S2` carry overflow, or signed borrow transducer balance), certified digit/borrow bounds, or rejection of any inconsistent law."
-guarantee = "Exact rational arithmetic mirroring the kernel-verified identities in `NormalityChecker/CarryClosure.lean` (GF-180)."
-fails = "Verifies finite-cap stationary closure constraints and dual bounds; it does not supply the missing arithmetic lower bounds on raw collisions or signed borrows."
-example_input = "Unsigned carry closure at binary raw cap 4, carry cap 2, or signed borrow closure on the 8-state transducer."
-example_result = "Exact overflow accounting separating capped transitions from `S1`/`S2` overflow regimes, matching the unit tests in `scripts/test_research_tools.py`."
-related = ["GF-180", "GF-176", "GF-185"]
+input = "A mode (`carry`, `signed-borrow`, or `naf-floor`), caps or block length, and optional rational density/constraint bounds."
+reports = "Exact conservation checks for the split-cap overflow identities (`S1`/`S2`), signed-borrow transducer bounds, or exact canonical-NAF block floors κ(ℓ) over all 2^ℓ binary blocks (1/4 for ℓ=2,3; 9/32 for ℓ=4; 2579/8192 for ℓ=12) via `--mode naf-floor --block-length L --signed-density P/Q`."
+guarantee = "Exact rational arithmetic mirroring the kernel-verified identities in `NormalityChecker/CarryClosure.lean` (GF-180) and `NormalityChecker/SignedBorrowClosure.lean` (GF-188, GF-192)."
+fails = "Verifies finite-cap stationary closure constraints, dual bounds, and canonical-NAF block floors; it does not supply the missing arithmetic lower bounds on raw collisions or signed borrows."
+example_input = "`--mode naf-floor --block-length 4 --signed-density 1/4` (base-16 simple nonnormality of *E*<sub>+</sub>*(8)), or `--mode carry` / `--mode signed-borrow`."
+example_result = "Certifies κ(4) = 9/32 > 1/4 (margin 1/32), matching `naf_block_floors` and the unit tests in `scripts/test_research_tools.py`."
+related = ["GF-180", "GF-188", "GF-192", "GF-185"]
 
 # ---------------------------------------------------------------------------
 # Routing: from what a researcher has to the mechanism that may apply.

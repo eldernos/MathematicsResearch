@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 36"
+status_as_of = "Phase 37"
 category_count = 5
-record_count = 74
+record_count = 79
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1212,3 +1212,83 @@ bypass_conditions = "For 1/α(2,3), must exploit the exact inverse relation (V+1
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite checks in scripts/phase36_cap2_reciprocal_sol.py)"
 sources = ["notes/phase36/w1-cap2-reciprocal-sol.md"]
+
+[[barrier]]
+id = "BA-75"
+name = "Signed column-parity marginal-relaxation barrier for small-stretch E₊(2^k)"
+category = "information_limitation"
+registry_ids = ["GF-188", "GF-196"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "Certifying binary simple nonnormality (f₁ < 1/2) of E₊(8) (or small-stretch E₊(2^k)) from column-load and tail parity marginals without column-to-tail independence."
+blocked_mechanism = "Marginal-only stationary transducer relaxations fixing P(R_j odd) and P(ι_j odd) (or sign-symmetric aggregate controls) while dropping independence of R_j and ι_j."
+statement = "In the exact column-parity transducer d_j ≡ R_j + ι_j (mod 2) for E₊(2^k), dropping independence between the current signed column load R_j and the future tail integer part ι_j while retaining both exact Poisson-model parity marginals yields f₁ ∈ [0.157, 0.542] at k = 3 (certified inner intersection; union [0.149, 0.550]), containing 1/2; every sign-symmetric source law has g_k = E(−1)^{⌊T⌋} = 0 and f₁ = 1/2 identically."
+witness_or_bound = "Certified inner intersection [0.157, 0.542] ∋ 1/2 at k = 3; exact sign-antisymmetry g_k ↦ −g_k under global sign reversal."
+bypass_conditions = "Requires an unconditional finite-window independence/total-variation local limit H_win(k) coupling R_j to ι_j (certified in the Poisson model to give f₁^{Poi}(k) ≤ 0.481163 for all 1 ≤ k ≤ 77) or lowering the signed-floor carry descent threshold of GF-188 below k = 20."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with zero-float certificate in scripts/phase37_signed_transducer_sonnet.py)"
+sources = ["notes/phase37/w1-signed-transducer-sonnet.md", "notes/phase37/reviews/r3-transducer-gamma-cahen-lit-gemini.md"]
+
+[[barrier]]
+id = "BA-76"
+name = "Dyadic harmonic top-shell denominator obstruction for Euler–Mascheroni γ"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-193", "GF-196"]
+expansion_ids = []
+benchmarks = []
+target_property = "Obtaining irrationality-grade rational approximations to Euler's constant γ from linear combinations of dyadic harmonic numbers H_{2^j}."
+blocked_mechanism = "Forming rational linear combinations Φ = Σ_{j ≤ M} w_j H_{2^j} (including R_m = (m+1)H_{2^m} − mH_{2^{m+1}} and arbitrary Romberg extrapolations) with weights of subexponential height."
+statement = "Every odd prime p ∈ (2^{M−1}, 2^M] dividing no denominator of w_j and not dividing num(w_M) appears in H_{2^M} to the exact first power and in no earlier H_{2^j}, forcing v_p(Φ) = −1 and ln den(Φ) ≥ θ(2^M) − θ(2^{M−1}) − ln H_prod(w) = (1/2 − o(1)) 2^M whenever ln H_prod(w) = o(2^M), destroying any irrationality quality ratio ν = accuracy/height."
+witness_or_bound = "Exact prime-shell bound ln den(R_m) ≥ (3/2 + o(1)) 2^m for m ≥ 6 (verified through m = 14) and top-shell bound (1/2 − o(1)) 2^M; Romberg accuracy/height peaks at 0.733 and decays with m."
+bypass_conditions = "Requires integral or Padé/Apéry-like linear forms whose denominators cancel top-shell primes via auxiliary logarithmic or special-function terms rather than finite rational combinations of dyadic harmonic numbers."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.SignedBorrowClosure.{vacca_dyadic, vacca_harmonic_identity} kernel-verify R_m = V(2^{m+1}−1) + (m+2)/2^{m+1}; the all-m 2-adic valuation and top-shell prime obstruction are written proofs with exact checks in scripts/phase37_gamma_cahen_sonnet.py."
+sources = ["notes/phase37/w1-gamma-cahen-sonnet.md", "notes/phase37/w1-literature-priority-sonnet.md"]
+
+[[barrier]]
+id = "BA-77"
+name = "Cahen–Sylvester near-resonance doubling-chain barrier"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-183", "GF-195", "GF-196"]
+expansion_ids = []
+benchmarks = ["BC-44"]
+target_property = "Improving the unconditional O(log₂ N) digit-transition lower bound for Cahen's constant C (BC-44) in base b via Sylvester partial-sum Farey resonance bounds."
+blocked_mechanism = "Bounding constant digit runs from consecutive Sylvester partial-sum denominators D_k and the exact Farey-neighbor run envelope (2j − 1) b^t < 2(b^d − 1) D_k."
+statement = "While consecutive Cahen partial sums satisfy N_k D_{k−1} − N_{k−1} D_k = (−1)^k and yield the resonance-refined run bound (2j − 1) b^t < 2(b^d − 1) D_k, worst-case near-resonance run lengths double at every step along the exponential Diophantine locus (b^d − 1) b^u = q D_k ± j D_{k−1}, so chaining the envelope cannot exceed the log₂ N transition growth rate of GF-183."
+witness_or_bound = "Exact worst-case chains in bases 2, 3, and 10 reach length > 74,000 in 11–12 steps (log₂ ratio 10–11) in scripts/phase37_gamma_cahen_sonnet.py."
+bypass_conditions = "Requires excluding solutions (or proving quantitative lower bounds on j(u)) for the two-logarithm exponential Diophantine equation (b^d − 1) b^u = q D_k ± j D_{k−1}."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact integer/Fraction verification in scripts/phase37_gamma_cahen_sonnet.py)"
+sources = ["notes/phase37/w1-gamma-cahen-sonnet.md"]
+
+[[barrier]]
+id = "BA-78"
+name = "GGPY non-transfer and cubic omitted-prime parity obstruction for Lambert marked diagonals"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-186", "GF-191", "GF-196"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "Closing the BA-73 squarefree marked diagonal (Track D2) or the signed cubic-character isolation estimate (Track J3) from published prime-tuple theorems."
+blocked_mechanism = "Applying published GGPY theorems (arXiv:math/0609615, 0803.2636) directly to narrow alias-conditioned omitted-prime counts, or deducing cubic signed asymmetry from unsigned Poisson arrivals and truncated CRT parity alone."
+statement = "Five printed hypothesis mismatches (fixed forms and constant C, existence vs positive proportion, unbounded Gaussian cofactors, short-window uniformity, and exact prime-count control above a random bank cutoff) prevent published GGPY statements from transferring to BA-73's marked diagonal; separately, for cubic characters χ, unsigned arrivals obey the Poisson law with rates δ₊ and δ₋ = (2/3)δ₊ and truncated CRT parity centers to zero, isolating the remaining obstruction to omitted-large-prime parity correlation at the first arrival."
+witness_or_bound = "Five itemized hypothesis mismatches verified against the TeX of math/0609615 and 0803.2636; exact cubic projection rates δ₋ = (2/3)δ₊ with odd-index Selberg–Delange exponents 2/3, −1/3, 2/3."
+bypass_conditions = "Requires a uniform positive-proportion prime-tuple parity estimate for unbounded cofactors above a dynamic bank cutoff (or a non-diagonal mechanism bypassing omitted-prime parity)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof and literature TeX audit with checks in scripts/phase37_literature_sonnet.py and scripts/phase37_pointprocess_reciprocal_sol.py)"
+sources = ["notes/phase37/w1-literature-priority-sonnet.md", "notes/phase37/w1-pointprocess-reciprocal-sol.md"]
+
+[[barrier]]
+id = "BA-79"
+name = "Carry-hierarchy seam-run necessity and frozen-lacunary equal-dimension impossibility"
+category = "transfer_counterexample"
+registry_ids = ["GF-180", "GF-190", "GF-192", "GF-196"]
+expansion_ids = []
+benchmarks = ["BF-05"]
+target_property = "Guaranteeing convergence of finite-window carry approximations from bounded raw moments alone, or realizing equal finite-state dimensions α = β ∈ (0, 1) via frozen lacunary cyclotomic combinations."
+blocked_mechanism = "Dropping seam-run decay (Σ) in capped carry-window hierarchies, or intersecting resonant sets of lacunary cyclotomic blocks separated beyond the freezing threshold k_*."
+statement = "Explicit bounded raw streams (R_i = b − 1 for 1 ≤ i ≤ ℓ, R_{ℓ+1} = b) satisfy stationary conservation and geometric overflow domination while having window-carry mismatch density ≥ 1 − w/ℓ → 1 for every fixed window w, proving seam-run decay (Σ) is necessary; separately, every frozen lacunary cyclotomic combination has a p-self-similar limiting resonance curve ζ_{R_∞} whose extrema satisfy 0 < α < β < 1 and θ(β) ≤ p θ(α), making α = β ∈ (0, 1) impossible throughout the frozen regime."
+witness_or_bound = "Bounded counterexample with 181/200 mismatched columns at ℓ = 200, w = 20 (b = 2, 3); exact slope rigidity ζ_R' = (1_R − ζ_R)/t a.e."
+bypass_conditions = "Carry hierarchies require explicit seam-run decay (Σ) (proved for E∗(2) in GF-189); equal finite-state dimensions in (0, 1) require coupled non-frozen infinite combinations or a non-cyclotomic construction."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact checks in scripts/phase37_cyclotomic_transfer_sonnet.py; floor-free window identities are kernel-verified in SignedBorrowClosure.lean)"
+sources = ["notes/phase37/w1-cyclotomic-transfer-sonnet.md", "notes/phase37/reviews/r4-cyclotomic-transfer-gemini.md"]
