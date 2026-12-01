@@ -510,7 +510,13 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
 def cmd_build(args):
     results, papers = portal.load_registry()
     out = pathlib.Path(args.out)
-    written = build_site(papers, out, args.base_url, args.strict, results)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,199}", args.source_ref):
+        raise SystemExit("error: --source-ref must be a Git branch, tag or commit")
+    token = site_theme.SOURCE_REF.set(args.source_ref)
+    try:
+        written = build_site(papers, out, args.base_url, args.strict, results)
+    finally:
+        site_theme.SOURCE_REF.reset(token)
     pending = [portal.dir_name(p["dir"]) for p in papers if p["current"] and p["metadata"] is None
                and p["layout"] == "wave2"]
     print(f"Wrote {len(written)} files to {out}")
@@ -562,6 +568,7 @@ def main(argv=None):
     b.add_argument("--out", default=str(ROOT / "site"))
     b.add_argument("--strict", action="store_true", help="fail when a manuscript has no metadata.toml or PDF")
     b.add_argument("--base-url", default=BASE_URL)
+    b.add_argument("--source-ref", default=DEFAULT_BRANCH, help="Git ref used for proof and source links")
     c = sub.add_parser("bib")
     c.add_argument("--check", action="store_true")
     t = sub.add_parser("tools-doc")

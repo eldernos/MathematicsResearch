@@ -21,16 +21,16 @@ The research branch starts at `29eb2f6c21a249be0c35cd488836c3590c12cff6`. The re
 
 - **F01 · Kernel-verified finite resonance geometry.** Sol `xhigh`, author commit `3e6eb34`. The isolated Hail build and module replay passed with the permitted axioms. The module formalizes the four-cell test, exact count, corrected bounds and equality endpoints. [Four declaration scopes](formal-resonance.md)
 - **F02 · Kernel-verified finite affine certificate.** Sol `xhigh`, author commit `690b14b`. The isolated module build, full build and module replay passed on Hail. The five declarations give phase coverage, endpoint soundness, bounded-delay counting and the length-17 witness for `001` in *x*/3. [Declaration scope](formal-affine.md)
-- **R01 · Resonance and normalized floor.** Grok 4.7 high, non-fast. Separate proof reconstruction for partial-cell limits, symbolic lifts, entropy and realizability.
+- **R01 · Resonance and normalized floor, accepted after corrections.** Grok 4.7 high, non-fast. Reconstructed all-prefix limits, the one-sided canonical tail, simultaneous Euler joinings and each power radix. Corrected the displayed formula and made the lower entropy proof use concavity explicitly. Lean finite counting was validated in F01 separately.
 - **R02 · Affine transfer.** Grok 4.7 high, non-fast. Separate reconstruction of branch endpoints, synchronized support and squarefree discrepancy.
-- **R03 · Lambert carry and arrival proofs.** Grok 4.7 high, non-fast. Separate review of periodic pair estimates, unbounded carry limits, sharper discrepancy, constellations and signed borrow.
+- **R03 · Lambert carry and arrival proofs, accepted after corrections.** Grok 4.7 high, non-fast. Independently reconstructed the periodic estimates, unbounded carry limits, sharper discrepancy, constellations and signed borrow. The note now derives the squarefree L¹ limit from the deviation bound and mean identity. The signed check uses the strict upper endpoint rule even at integral bounds.
 - **R04 · Cap-two and reciprocal proofs.** Grok 4.7 high, non-fast. Separate review of block-scale moment tests and the first nonzero 3-adic error digit.
 - **R05 · Classical intersections.** Grok 4.7 high, non-fast. Separate reconstruction of the approximation, clock, valuation and congruence results.
 
 ## Public design
 
 - **M01 · Blocked at skill discovery.** Antigravity Claude Sonnet 5.5 high located Impeccable in the Windows Codex plugin cache and stopped before design because it was not listed in Antigravity's built-in skill inventory. The run made no edits.
-- **M02 · Sonnet implementation.** Antigravity Claude Sonnet 5.5 high was assigned the discovered local Impeccable path and the mathematical tools interface. The design record gives its outcome and rendered checks.
+- **M02 · Design delivered before provider interruption.** Antigravity Claude Sonnet 5.5 high applied the installed Impeccable skill and committed the redesign and ten visual captures at `adbcbf4`. Antigravity exhausted its separate third-party quota during final reporting. The design commit was recovered and integrated. The coordinator refreshed mathematical statements and tool data while retaining Sonnet's layout and navigation. [Design record](design-review.md)
 
 ## Next arithmetic assignments
 

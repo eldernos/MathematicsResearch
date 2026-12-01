@@ -9,6 +9,7 @@ half filled, outlined, dotted or dashed) beside the label text, so the meaning n
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 import html
 import re
 
@@ -18,6 +19,7 @@ REPO = portal.REPO
 RAW = "https://raw.githubusercontent.com/eldernos/MathematicsResearch"
 BASE_URL = "https://eldernos.github.io/MathematicsResearch/"
 DEFAULT_BRANCH = "main"
+SOURCE_REF = ContextVar("site_source_ref", default=DEFAULT_BRANCH)
 SITE_TITLE = "Arithmetic Digit Distributions"
 DESCRIPTION = ("Research on normality, convergence dynamics and information in the radix expansions of "
                "explicit real numbers, with written proofs, Lean 4 formalization and exact computations.")
@@ -231,7 +233,7 @@ def link(url, text) -> str:
 
 
 def repo_link(path, label) -> str:
-    return link(f"{REPO}/blob/{DEFAULT_BRANCH}/{path}", label)
+    return link(f"{REPO}/blob/{SOURCE_REF.get()}/{path}", label)
 
 
 def result_link(rid, label=None) -> str:

@@ -1,6 +1,6 @@
 # Research landing site
 
-The static site is organised as eight destinations, each with one purpose. The overview tells a first-time visitor what the project studies, shows one self-contained theorem and routes to the rest. Results holds the principal theorems with notation, scope and sources, and a browser of every registered result. Progress shows the fixed benchmark. Tools explains the proof mechanisms and four runnable utilities. Framework explains how the ideas fit together. Papers lists the manuscripts, whose pages keep their abstracts, version histories, BibTeX entries, downloads and verification maps. Verification explains evidence labels and reproduction. Open problems records what is not proved. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
+The static site is organised as eight destinations, each with one purpose. The overview tells a first-time visitor what the project studies, shows one self-contained theorem and routes to the rest. Results holds the principal theorems with notation, scope and sources, and a browser of every registered result. Progress shows the fixed benchmark. Tools explains the proof mechanisms and five runnable utilities. Framework explains how the ideas fit together. Papers lists the manuscripts, whose pages keep their abstracts, version histories, BibTeX entries, downloads and verification maps. Verification explains evidence labels and reproduction. Open problems records what is not proved. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
 
 [Research site](https://eldernos.github.io/MathematicsResearch/) · [Results](https://eldernos.github.io/MathematicsResearch/results/) · [Progress](https://eldernos.github.io/MathematicsResearch/progress/) · [Tools](https://eldernos.github.io/MathematicsResearch/tools/)
 
@@ -31,6 +31,8 @@ python3 -B scripts/check_live.py         # read-only check of the deployed pages
 ```
 
 Open `site/index.html` in a browser. The pages use native MathML for displayed equations and have no JavaScript, external fonts, analytics or trackers. The layout supports narrow screens, keyboard navigation and dark colour schemes. The generator is split into `scripts/site_theme.py` (stylesheet, page shell, evidence marks), `scripts/site_pages.py` (the overview, results, progress, tools, framework, verification and open-problems pages) and `scripts/site.py` (manuscript pages, bibliography, sitemap and the build). For a local HTTP check, set `--base-url` on both the build and live-check commands to the same address.
+
+For a research-branch preview, pass `--source-ref` with the pushed branch or commit. This points theorem, proof and tool links to that revision. Archive downloads still use the recorded manuscript versions.
 
 ## Where the data come from
 

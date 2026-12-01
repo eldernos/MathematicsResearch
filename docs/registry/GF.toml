@@ -2480,7 +2480,7 @@ id = "GF-162"
 title = "Sharp normalized word floors and entropy"
 topic = "counterexamples"
 status = "paper"
-statement = "For a stationary law μ on b symbols, a_L=min_{|w|=L} b^L μ[w] decreases to the maximal uniform Bernoulli component weight a, and its entropy is at least a log b. Every specified nonincreasing sequence of floors in [0,1] is realized exactly at this optimal entropy rate. A positive rational computable floor tending to zero also has a computable irrational zero-dimension realization uniformly on every fixed polynomial-length moving-window range."
+statement = "For a stationary law μ on b symbols, a_L=min_{|w|=L} b^L μ[w] is nonincreasing with limit equal to the maximal uniform Bernoulli component weight a, and its entropy is at least a log b. Every specified nonincreasing sequence of floors in [0,1] is realized exactly at this optimal entropy rate. A positive rational computable floor tending to zero also has a computable irrational zero-dimension realization uniformly on every fixed polynomial-length moving-window range."
 scope = "The extremizer mixes de Bruijn cycles, a constant sequence and a Bernoulli part. The word 0^L attains the minimum at every length. Arbitrarily slow decay of the normalized floor is insufficient to force positive entropy."
 proof = ["notes/phase35/resonance-and-information.md#the-sharp-normalized-word-floor"]
 related = ["GF-76", "GF-110", "GF-133", "GF-145"]

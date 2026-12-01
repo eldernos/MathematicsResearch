@@ -2,6 +2,8 @@
 
 This is the durable record of the Track M public-presentation assignment (M1 to M10). The work is on branch `t3/phase-35-public-design`, built from the verified Phase 34 head `29eb2f6`. It has not been pushed, deployed or merged.
 
+The Sonnet design commit was recovered after Antigravity reported a third-party quota limit during the final capture and reporting pass. The screenshots below show Sonnet's implementation before the Phase 35 mathematical data were refreshed. The integrated branch keeps the layout and adds the upgraded E(4) statement, historical README anchor links, the fifth affine utility and links between the tools and the constraint inventory. [Integrated phase checkpoint](README.md) · [Tool commands](toolbox-cli.md)
+
 ## Configuration actually used
 
 - **Model.** Claude Sonnet 5.5 with high reasoning, run through the Antigravity harness inside T3 Code. No other model produced any design decision, copy or code in this assignment. No subagent was used.

@@ -177,7 +177,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-141](#gf-141) | Information invariance for rational stages with either error sign | Written proof |  |
 | [GF-153](#gf-153) | Euler residue tests for consecutive factorial zero blocks | Written proof |  |
 | [GF-156](#gf-156) | Sharper entropy ceiling for the marked Taylor–atanh clock | Written proof |  |
-| [GF-157](#gf-157) ★ | Same-window rational-affine transfer of positive lower word frequencies | Written proof |  |
+| [GF-157](#gf-157) ★ | Same-window rational-affine transfer of positive lower word frequencies | Lean + written deduction |  |
 | [GF-159](#gf-159) | Exact simultaneous-word constraints on rational-affine circle images | Written proof |  |
 | [GF-167](#gf-167) | Joint bounded-width exact arrival clusters | Written proof |  |
 | [GF-172](#gf-172) | Successive-packet restrictions for the actual Taylor–atanh comparison | Written proof |  |
@@ -3419,13 +3419,15 @@ Under the retained marked mixed-pair constraints for interior Taylor–atanh clo
 
 ### GF-157 · Same-window rational-affine transfer of positive lower word frequencies
 
-**Evidence:** Written proof
+**Evidence:** Lean + written deduction
 
 For every integer radix b≥2, rational r≠0 and s, and target word w, an exact construction gives a source word v and integer R≥1 such that C_b(v;x;N,H)≤R C_b(w;rx+s;N,H) for every x,N,H. Counts require complete occurrences. Thus all-word positive lower frequencies are equivalent on every fixed sequence of windows with H→∞. The Phase 34 ordinary, signed, odd-index and stated mixed Lambert theorems pass to their rational-affine images with the same moving-window exponents.
 
-**Scope.** The source word, delays and maximum charge depend on the affine map and target word. The rational endpoint checker gives finite certificate evidence. The Lambert applications inherit the published prime-sieve inputs. The theorem concerns positivity and does not preserve simple normality or the value of a digit frequency.
+**Scope.** Lean checks phase coverage by the rational grid, verification of endpoints and same-window counting for a supplied certificate, including the example of 001 in x/3. The existence construction for all target words and the Lambert deductions are paper proofs. The Lambert applications inherit the published prime-sieve inputs. Positivity survives even when the actual marginal changes.
 
-- **Proof:** [affine-transfer.md](../notes/phase35/affine-transfer.md)
+- **Lean:** [`completeWordCount_le_of_affine_certificate`](../NormalityChecker/Phase35AffineCertificate.lean#L186) · [`sound`](../NormalityChecker/Phase35AffineCertificate.lean#L47) · [`shift_rat_mem_phases`](../NormalityChecker/Phase35AffineCertificate.lean#L122) · [`completeWordCount_le_of_delays`](../NormalityChecker/Phase35AffineCertificate.lean#L159) · [`completeWordCount_div_three_001`](../NormalityChecker/Phase35AffineCertificate.lean#L205)
+- **Fully qualified:** `NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_affine_certificate`, `NormalityChecker.Phase35AffineCertificate.EndpointRow.sound`, `NormalityChecker.Phase35AffineCertificate.shift_rat_mem_phases`, `NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_delays`, `NormalityChecker.Phase35AffineCertificate.completeWordCount_div_three_001`
+- **Proof:** [affine-transfer.md](../notes/phase35/affine-transfer.md) · [formal-affine.md](../notes/phase35/formal-affine.md)
 - **External inputs:** The existing arithmetic word counts in GF-131 and GF-134 for the Lambert applications only.
 - **Computation:** [phase35_affine_transfer.py](../scripts/phase35_affine_transfer.py)
 - **Related:** [GF-58](#gf-58) · [GF-77](#gf-77) · [GF-114](#gf-114) · [GF-131](#gf-131) · [GF-134](#gf-134)
@@ -6584,7 +6586,7 @@ A binary simply normal control fits the stated termwise asymmetric signed budget
 
 **Evidence:** Written proof
 
-For a stationary law μ on b symbols, a_L=min_{|w|=L} b^L μ[w] decreases to the maximal uniform Bernoulli component weight a, and its entropy is at least a log b. Every specified nonincreasing sequence of floors in [0,1] is realized exactly at this optimal entropy rate. A positive rational computable floor tending to zero also has a computable irrational zero-dimension realization uniformly on every fixed polynomial-length moving-window range.
+For a stationary law μ on b symbols, a_L=min_{|w|=L} b^L μ[w] is nonincreasing with limit equal to the maximal uniform Bernoulli component weight a, and its entropy is at least a log b. Every specified nonincreasing sequence of floors in [0,1] is realized exactly at this optimal entropy rate. A positive rational computable floor tending to zero also has a computable irrational zero-dimension realization uniformly on every fixed polynomial-length moving-window range.
 
 **Scope.** The extremizer mixes de Bruijn cycles, a constant sequence and a Bernoulli part. The word 0^L attains the minimum at every length. Arbitrarily slow decay of the normalized floor is insufficient to force positive entropy.
 

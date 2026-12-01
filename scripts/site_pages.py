@@ -61,7 +61,7 @@ def lambert_sum(base: str):
 
 E4_DISPLAY = (mi("E") + mo("(") + mn("4") + mo(")") + mo("=") + lambert_sum("4"))
 E4_BOUND = (msup(mi("D"), mo("+")) + mo("(") + mi("E") + mo("(") + mn("4") + mo(")") + mo(";") + mn("2") + mo(")")
-            + mo("≤") + mfrac(mn("9724401"), mn("10240000")) + mo("&lt;") + mn("0.94965"))
+            + mo("≤") + mfrac(mn("9705969"), mn("10240000")) + mo("&lt;") + mn("0.94785"))
 CAP_TWO_RATE = (mi("O") + mo("(") + mrow(
     "<msqrt>" + mfrac(mrow(mn("1"), mo("+"), mi("log"), mi("log"), mo("("), mn("4"), mi("N"), mo(")")), mi("N"))
     + "</msqrt>") + mo(")"))
@@ -180,16 +180,16 @@ FLAGSHIPS = (
             "constant depends on the word, so a bound uniform in the word length is open. Simple normality at "
             "these parameters is open.</p>")),
     dict(
-        key="e4-discrepancy", lead=("GF-144",), ids=("GF-144", "GF-106", "GF-118"), lean_from="GF-118",
+        key="e4-discrepancy", lead=("GF-164",), ids=("GF-164", "GF-144", "GF-118"), lean_from="GF-118",
         title="Strict discrepancy for the ordinary value <i>E</i>(4)",
-        short=("The upper binary interval discrepancy of Σ 1/(4<sup><i>n</i></sup> − 1) is at most 9724401/10240000, "
-               "below 0.94965, and each of the words 01 and 10 has lower frequency at least 71/10000."),
+        short=("The upper binary interval discrepancy of Σ 1/(4<sup><i>n</i></sup> − 1) is at most 9705969/10240000, "
+               "below 0.94785, and each of the words 01 and 10 has lower frequency at least 37/5000."),
         body=lambda: (
             "<p>Let <i>E</i>(4) be the sum of 1/(4<sup><i>n</i></sup> − 1) over positive integers <i>n</i>:</p>"
             + mathblock(E4_DISPLAY, "E of 4 as a Lambert sum") +
             "<p>Its upper binary interval discrepancy <i>D</i><sup>+</sup> satisfies</p>"
             + mathblock(E4_BOUND, "discrepancy bound for E of 4") +
-            "<p>and each of the binary words 01 and 10 has lower frequency at least 71/10000.</p>"),
+            "<p>and each of the binary words 01 and 10 has lower frequency at least 37/5000.</p>"),
         scope=(
             "<p>A weighted short-window witness controls the loss from moved least-bit arrivals by a quadratic "
             "displacement cost. Charging the actual binary zero runs and applying short-arc confinement gives the "
@@ -382,7 +382,7 @@ def index_page(papers, base, results, figure, revision=""):
 <h1>{esc(SITE_TITLE)}</h1>
 <p class="byline">Christopher Anderson · Independent Researcher</p>
 <p class="lede">Are the digits of π, <i>e</i> or ln 2 evenly spread? For most explicit constants the answer is not known. This project proves what can be proved about the digit distributions of explicit real numbers, states exactly how far each proof reaches, and ties every claim to a written proof, a Lean 4 declaration or an exact computation.</p>
-<p>The baseline is the verified Phase 34 checkpoint: {len(results):,} registered results, {decls:,} named Lean theorems and lemmas in {modules:,} modules, {len(constants)} fixed benchmark constants and {len(families)} arithmetic families. Normality of ln 2, π and <i>e</i> in any base is not proved here or in the literature we know of.</p>
+<p>The Phase 35 research branch contains {len(results):,} registered results, {decls:,} named Lean theorems and lemmas in {modules:,} modules, {len(constants)} fixed benchmark constants and {len(families)} arithmetic families. Normality of ln 2, π and <i>e</i> in any base is not proved here or in the literature we know of.</p>
 <div class="statement">
 <h2 style="border:0;padding:0;margin:0 0 .5rem;font-size:1.05rem;font-family:var(--sans)">A representative result</h2>
 <p>{ev("paper")}</p>
@@ -390,7 +390,7 @@ def index_page(papers, base, results, figure, revision=""):
 {mathblock(E4_DISPLAY, "E of 4 as a Lambert sum")}
 <p>The upper binary interval discrepancy <i>D</i><sup>+</sup> of a number is at most one, and it is zero exactly when the number is normal in base 2. For <i>E</i>(4) it satisfies</p>
 {mathblock(E4_BOUND, "discrepancy bound for E of 4")}
-<p class="small">Binary simple normality of <i>E</i>(4) remains open. {result_link("GF-144", "Registry entry GF-144")} · {repo_link("notes/phase34/lambert-discrepancy.md", "Proof")} · <a href="results/index.html#e4-discrepancy">Scope</a></p>
+<p class="small">Binary simple normality of <i>E</i>(4) remains open. {result_link("GF-164", "Registry entry GF-164")} · {repo_link("notes/phase35/lambert-aggregation.md#3-ordinary-carry-aggregation-and-discrepancy", "Proof")} · <a href="results/index.html#e4-discrepancy">Scope</a></p>
 </div>
 </div>
 <div>
@@ -408,7 +408,7 @@ def index_page(papers, base, results, figure, revision=""):
 <p>The Lambert arguments reach intrinsic digits through arithmetic collisions and the carry law. The cap-two field reaches them through effective selection and Fourier decay. <a href="framework/index.html">Read the framework.</a></p>
 
 <h2 id="headline-results">Flagship results</h2>
-<p>Six results from the Phase 34 baseline. Each page entry gives the full statement, its scope and its sources. {ev("lean")} marks a Lean-checked statement and {ev("paper")} a written proof; <a href="verification/index.html#evidence">all labels are explained</a>.</p>
+<p>Six principal results. Each page entry gives the full statement, its scope and its sources. {ev("lean")} marks a Lean-checked statement and {ev("paper")} a written proof; <a href="verification/index.html#evidence">all labels are explained</a>.</p>
 <ul class="rows">{flag_rows}</ul>
 
 <h2 id="open">What remains open</h2>
@@ -421,7 +421,7 @@ def index_page(papers, base, results, figure, revision=""):
 <p><a href="open/index.html">Open problems, limitations and collaboration</a></p>
 
 <h2 id="manuscripts">Papers and tools</h2>
-<p>Ten preprint drafts hold the longer arguments, each with a verification map. {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} are listed separately. <a href="papers/index.html">All papers</a>. The <a href="tools/index.html">tools page</a> explains the reusable proof mechanisms and four runnable utilities, and where each one stops.</p>
+<p>Ten preprint drafts hold the longer arguments, each with a verification map. {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} are listed separately. <a href="papers/index.html">All papers</a>. The <a href="tools/index.html">tools page</a> explains the reusable proof mechanisms and five runnable utilities, and where each one stops.</p>
 """
     head = ([f'<meta name="research-commit" content="{esc(revision)}">'] if revision else [])
     return page(SITE_TITLE, body, depth=0, description=DESCRIPTION, canonical=base, head_extra=head,
@@ -464,7 +464,7 @@ def results_page(results, base):
            ("evidence", "Evidence labels"), ("objectives", "By objective"), ("families", "By family")]
     body = f"""
 <h1>Results</h1>
-<p class="lede">The principal theorems of the Phase 34 baseline, each with its scope, and a browser of all {len(results):,} registered results.</p>
+<p class="lede">The principal theorems, each with its scope, and a browser of all {len(results):,} registered results.</p>
 <p>Every statement carries one evidence label. A result with a Lean label has a kernel-checked core, and its written inputs keep their own labels. Open conclusions are named as open next to the result they qualify.</p>
 {key}
 
@@ -815,6 +815,8 @@ def validate_tools(data, results):
         for rid in u.get("related", []):
             if rid not in reg:
                 errors.append(f"{TOOLS_TOML}: utility {u['id']} cites unknown result {rid}")
+        if u.get("code") and not (ROOT / u["code"]).is_file():
+            errors.append(f"{TOOLS_TOML}: utility {u['id']} cites missing file {u['code']}")
     for r in data["route"]:
         if r["mechanism"] not in ids | uids:
             errors.append(f"{TOOLS_TOML}: route cites unknown mechanism {r['mechanism']}")
@@ -870,7 +872,7 @@ def tools_page(results, base):
 <dt>Where it fails</dt><dd class="limits">{md_inline(u['fails'])}</dd>
 <dt>Example</dt><dd><span class="dim">{md_inline(u['example_input'].rstrip('.'))}.</span><br>{md_inline(u['example_result'])}</dd>
 </dl>
-<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(script, 'Script')} · {repo_link(note, 'Usage, mathematics and caveats')}</p>
+<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(u.get('code', script), 'Script')} · {repo_link(note, 'Usage, mathematics and caveats')}</p>
 </section>""")
     route_rows = []
     for r in data["route"]:
@@ -904,7 +906,7 @@ def tools_page(results, base):
     toc = [("find", "Find a method"), ("run", "Run a tool"), ("mechanisms", "Proof mechanisms")]
     body = f"""
 <h1>Mathematical tools</h1>
-<p class="lede">Reusable proof mechanisms from the research, and four small utilities that run on your own data. Proof mechanisms are theorems with written proofs. Utilities are finite computations.</p>
+<p class="lede">Reusable proof mechanisms and small utilities that run on your own data.</p>
 
 <div class="notice warn" role="note">No tool here decides whether a given constant is normal. Each proof mechanism proves a stated conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the finite data you give it. A finite computation is never evidence for a limit statement.</div>
 <h2 id="find">Find a method</h2>
@@ -912,10 +914,10 @@ def tools_page(results, base):
 <div class="scroll" role="region" aria-label="Methods by starting point" tabindex="0"><table>
 <thead><tr><th scope="col">You have</th><th scope="col">Use</th><th scope="col">It can give</th><th scope="col">It stops at</th></tr></thead>
 <tbody>{''.join(route_rows)}</tbody></table></div>
-<p class="small">To go from a constant to the known results about it, use the {link("../progress/index.html", "progress page")}, then the {link("../results/index.html", "results")} of its family, then the mechanisms below.</p>
+<p class="small">The {repo_link('notes/phase35/classical-compatibility.md', 'classical benchmark scan')} starts from a constant. The {repo_link('notes/phase35/constraint-synthesis.md', 'constraint inventory')} connects each representation to available tools, compatible arithmetic inputs and missing hypotheses.</p>
 
 <h2 id="run">Run a tool</h2>
-<p>The utilities need {esc(meta['python'])} and one script, {repo_link(script, script)}. The exact flags, output fields and caveats are in the {repo_link(note, 'command-line note')}. Inputs are validated, and nothing evaluates a user-supplied expression.</p>
+<p>The utilities use {esc(meta['python'])}. Each command links its script. The exact flags and output fields are in the {repo_link(note, 'command-line note')}.</p>
 {''.join(util_html)}
 
 <h2 id="mechanisms">Proof mechanisms</h2>
@@ -923,7 +925,7 @@ def tools_page(results, base):
 {''.join(mech_html)}
 """
     return page(f"Tools · {SITE_TITLE}", body, depth=1,
-                description="Reusable proof mechanisms and four runnable utilities for digit distributions, with "
+                description="Reusable proof mechanisms and runnable utilities for digit distributions, with "
                             "exact inputs, guarantees and limits.",
                 canonical=f"{base}tools/", current="tools", toc=toc)
 
@@ -943,7 +945,7 @@ def tools_markdown(results):
     script, note = meta["cli_script"], meta["cli_note"]
     out = [portal.GENERATED_NOTE.format(src=TOOLS_TOML).replace("scripts/portal.py", "scripts/site.py"),
            "# Mathematical tools\n",
-           "Reusable proof mechanisms from the research, and four small utilities that run on your own data. "
+           "Reusable proof mechanisms and small utilities that run on your own data. "
            f"Status: {meta['status_as_of']}.\n",
            "> **No tool here decides whether a given constant is normal.** Each proof mechanism proves a stated "
            "conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the "
@@ -962,10 +964,10 @@ def tools_markdown(results):
         out.append(f"| {md_text(r['have'])} | [{r['use']}](#{portal.slug(anchor)}) | {md_text(r['gives'])} | "
                    f"{md_text(r['stops'])} |")
     out.append("")
+    out.append("The [classical benchmark scan](../notes/phase35/classical-compatibility.md) starts from a constant. "
+               "The [constraint inventory](../notes/phase35/constraint-synthesis.md) links its representations to available tools and missing hypotheses.\n")
     out += ["## Runnable utilities\n",
-           f"Requirements: {meta['python']}. One script, [`{script}`](../{script}), provides all four commands. "
-           f"Exact flags, output fields and caveats are in the [command-line note](../{note}). Inputs are "
-           "validated, and nothing evaluates a user-supplied expression.\n"]
+           f"The utilities use {meta['python']}. Exact flags and output fields are in the [command-line note](../{note}).\n"]
     for u in data["utility"]:
         out.append(f"### {u['name']}\n")
         out.append(f"{u['question']}\n")
@@ -975,6 +977,7 @@ def tools_markdown(results):
         out.append(f"- **Guarantee.** {md_text(u['guarantee'])}")
         out.append(f"- **Where it fails.** {md_text(u['fails'])}")
         out.append(f"- **Example.** {md_text(u['example_input'].rstrip('.'))}. {md_text(u['example_result'])}")
+        out.append(f"- [Script](../{u.get('code', script)})")
         if u.get("related"):
             out.append("- **Related results.** " + " · ".join(md_text(r) for r in u["related"]))
         out.append("")

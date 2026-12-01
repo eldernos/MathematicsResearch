@@ -1,6 +1,6 @@
 # Phase 35 · Combining constraints on arithmetic orbits
 
-This phase starts from the exact Phase 34 head `29eb2f6c21a249be0c35cd488836c3590c12cff6` on `research/phase-35-global-constraint-synthesis`. The consolidated main and published research tag both name `8a24992de91233bd61a7badc9ec9b1374fbc6367` at the start. The fixed classical and arithmetic-family rosters are retained. [Phase 34 checkpoint](../phase34/README.md) · [Constraint synthesis and inventory](constraint-synthesis.md) · [Assignment ledger](research-ledger.md)
+This phase starts from the exact Phase 34 head `29eb2f6c21a249be0c35cd488836c3590c12cff6` on `research/phase-35-global-constraint-synthesis`. The consolidated main and published research tag both name `8a24992de91233bd61a7badc9ec9b1374fbc6367` at the start. The fixed classical and arithmetic-family rosters are retained. [Phase 34 checkpoint](../phase34/README.md) · [Constraint synthesis and inventory](constraint-synthesis.md) · [Assignment ledger](research-ledger.md) · [Verification](verification.md)
 
 ## Principal advances
 
@@ -28,7 +28,7 @@ This phase starts from the exact Phase 34 head `29eb2f6c21a249be0c35cd488836c359
 14. **Which countermodels failed?** Independent full-support marginals cannot realize the prescribed affine joint orbit. An atom at the seam fails the new combined ordinary *E*(4) raw/carry restrictions. Very long periodic comparison blocks fail the actual logarithm phase bound. The normalized-floor, signed and grouped-displacement countermodels remain within their stated information classes.
 15. **What decisive mathematics remains missing?** The common signed borrow and carry mean, the marked squarefree omitted-count diagonal, a positive fixed-rate Taylor event, the prescribed factorial least-residue escape and actual fixed-frequency reciprocal cancellation. [Frontier summaries](../../docs/atlas/convergence-frontiers.toml)
 16. **What tools can a researcher run?** Finite digit measurement, exact stationary law certificates, rational frontier enclosures, arithmetic carries and affine branch certificates. [Commands, examples and guarantees](toolbox-cli.md)
-17. **What changed in the public design?** The design record describes the Sonnet work, the resulting navigation and the scope of the rendered verification.
+17. **What changed in the public design?** Claude Sonnet 5.5 High applied Impeccable, shortened the README, preserved the full historical statements, and gave the eight site destinations distinct purposes. The Progress page presents the full fixed benchmarks, and the Tools page connects the proof mechanisms and runnable commands to the constraint inventory. [Design record and screenshots](design-review.md)
 18. **What remained unresolved or deferred?** The assignment ledger gives each proof's outcome, the distinct blockers, and the follow-up work. [Ledger](research-ledger.md)
 
 ## The four standing objectives

@@ -4,7 +4,7 @@ This page holds the full statements of the research's principal results, with th
 
 **Contents.** [Phase 34 results](#phase-34-results) · [Results through Phase 33](#results-through-phase-33) · [Flagship statements](#flagship-statements) · [Principal theorems](#principal-theorems) · [Classical targets status](#classical-targets-status) · [Results by topic](#results-by-topic) · [Open problems and limitations](#open-problems-and-limitations) · [Reading paths](#reading-paths)
 
-**Reading note.** The statements are kept as published. The ordinary *E*(4) bound 1989/2000 in the Phase 33 statements below is superseded by the Phase 34 bound 9724401/10240000 ([GF-144](results.md#gf-144)); both remain true, and the later bound is the strongest. Each result carries one evidence label, and cross-model review is not independent human peer review.
+The historical statements retain their original bounds. The current ordinary *E*(4) upper bound is 9705969/10240000. Each result carries an evidence label. Cross-model review is not independent human peer review. [Phase 35 bound](results.md#gf-164) · [Phase 35 checkpoint](../notes/phase35/README.md)
 
 ## Phase 34 results
 

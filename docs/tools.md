@@ -2,7 +2,7 @@
 
 # Mathematical tools
 
-Reusable proof mechanisms from the research, and four small utilities that run on your own data. Status: Phase 34 baseline (Phase 35 additions are recorded here as they are verified).
+Reusable proof mechanisms and small utilities that run on your own data. Status: Phase 35.
 
 > **No tool here decides whether a given constant is normal.** Each proof mechanism proves a stated conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the finite data you give it. A finite computation is never evidence for a limit statement.
 
@@ -14,6 +14,7 @@ Proof mechanisms are theorems and methods with a written proof, and some with Le
 
 | You have | Use | It can give | It stops at |
 | --- | --- | --- | --- |
+| A rational-affine image and a specified target word | [Rational-affine word certificate](#rational-affine-word-certificate) | A verified source word and a same-window count inequality | A source lower count is still required |
 | A finite digit string, or the first digits of a constant | [Finite digit-distribution analyzer](#finite-digit-distribution-analyzer) | Exact counts, entropy and discrepancy of the sample | Cannot decide a limit statement |
 | A series or product with integer or arithmetic coefficients | [Many-source collision certificates, with the arrival analyzer](#many-source-collision-certificates) | Raw arrivals, collisions and a carry budget | Finite experiments only; the theorem is asymptotic |
 | A monotone sequence of rational approximations from below | [Radix convergence-frontier decoders, with the frontier demonstrator](#radix-convergence-frontier-decoders) | Forced digits and words, with the unresolved positions kept visible | Unresolved positions give no information |
@@ -21,9 +22,11 @@ Proof mechanisms are theorems and methods with a written proof, and some with Le
 | A known normal summand and an exact identity for the target | [Discrepancy transfer under arithmetic operations](#discrepancy-transfer-under-arithmetic-operations) | An exact bound on how far the sum can be from normal | Requires a bound on the remainder, not only its existence |
 | A word frequency known in radix 2 and a question in radix 2<sup>*s*</sup> | [Power-radix alignment](#power-radix-alignment) | Positive lower frequency of every fixed word in radix 2<sup>*s*</sup> | Power radices only; constants depend on the word |
 
+The [classical benchmark scan](../notes/phase35/classical-compatibility.md) starts from a constant. The [constraint inventory](../notes/phase35/constraint-synthesis.md) links its representations to available tools and missing hypotheses.
+
 ## Runnable utilities
 
-Requirements: Python 3.11 or later, standard library only. One script, [`scripts/research_tools.py`](../scripts/research_tools.py), provides all four commands. Exact flags, output fields and caveats are in the [command-line note](../notes/phase35/toolbox-cli.md). Inputs are validated, and nothing evaluates a user-supplied expression.
+The utilities use Python 3.11 or later, standard library only. Exact flags and output fields are in the [command-line note](../notes/phase35/toolbox-cli.md).
 
 ### Finite digit-distribution analyzer
 
@@ -34,10 +37,11 @@ python3 scripts/research_tools.py digits 00101101 --radix 2 --width 3 --orbit-pr
 ```
 
 - **Input.** A finite digit string and its radix; a word width; optionally a precision for the orbit points.
-- **It reports.** Digit and word counts, transition frequencies, empirical Shannon entropy, collision probability and, when the precision suffices, the finite discrepancy of the orbit points.
-- **Guarantee.** Exact counts from the string you supply. Every statistic describes that finite sample and nothing else.
+- **It reports.** Digit and word counts, transition frequencies, empirical Shannon entropy in bits, collision probability, and optional bounds on the discrepancy of the supplied prefix's orbit.
+- **Guarantee.** Counts, collision probabilities and discrepancy bounds use exact arithmetic. Entropy is a floating-point approximation.
 - **Where it fails.** A finite statistic is never evidence for a limit. The tool cannot say whether a constant is normal, and it cannot extend a string beyond its input.
 - **Example.** 00101101 in radix 2, word width 3. Worked by hand: four 0s and four 1s. The six overlapping words of width 3 are 001, 010, 101, 011, 110 and 101, so 101 occurs twice and every other word once. The command's exact output format is documented in the CLI note.
+- [Script](../scripts/research_tools.py)
 
 ### Stationary constraint certificate verifier
 
@@ -51,7 +55,8 @@ python3 scripts/research_tools.py stationary INPUT.json
 - **It reports.** Whether the masses are nonnegative and normalized, whether the stationarity equalities hold, whether each lower and upper word-frequency bound holds, whether the law is feasible and whether a claimed dual certificate proves the stated bound.
 - **Guarantee.** Checks run in exact rational arithmetic on the supplied data. A passed dual certificate proves the bound for every finite law satisfying the same linear constraints, up to the stated endpoint allowances.
 - **Where it fails.** A feasible finite law is not an arithmetic realization. It does not show that any real number has those frequencies, and two limit statements about different subsequences cannot be combined as simultaneous constraints.
-- **Example.** The binary law of [GF-77](results.md#gf-77): lower frequency of the digit 1 at least α, upper frequency of the middle interval at most 2ρ. The constraints force a lower frequency of 1111 of at least α − 3ρ, with strict positivity when α > 3ρ. The proof supplies separate countermodels showing that neither hypothesis suffices alone.
+- **Example.** A binary stationary law with frequency at least 1/4 for 01, with the rational certificate from the command-line note. The verifier checks that 10 has minimum frequency 1/4, using stationarity and a law realizing equality.
+- [Script](../scripts/research_tools.py)
 - **Related results.** [GF-76](results.md#gf-76) · [GF-77](results.md#gf-77) · [GF-87](results.md#gf-87)
 
 ### Rational frontier and carry demonstrator
@@ -64,9 +69,10 @@ python3 scripts/research_tools.py frontier --example ln2 --levels 8
 
 - **Input.** A built-in example (`ln2`, `cycle` or `champernowne`) with a number of levels, or a JSON array of rationals given with `--input`.
 - **It reports.** Scaled residual bounds, integer-prefix corrections, innovation symbols, certified digits, forced and allowed words, and the positions that remain unresolved.
-- **Guarantee.** Exact rational arithmetic. A digit or word reported as forced follows from the supplied approximants alone. The built-in controls (a periodic nonnormal example, a normal example and an actual approximation of ln 2) show how the same decoder behaves on each.
+- **Guarantee.** Exact rational arithmetic. A word reported as forced applies to every real in the intersection of the calibrated closed enclosures. The built-in examples use a periodic control, binary Champernowne and ln 2.
 - **Where it fails.** The tool never uses unknown true digits as input. Unresolved positions stay unresolved, and a finite run says nothing about the digit frequencies of ln 2, π or *e*. The phase laws of [GF-90](results.md#gf-90) leave those open.
 - **Example.** `--example ln2 --levels 8`. The first eight Taylor levels of ln 2, decoded as a finite table of certified digits, innovations and unresolved positions.
+- [Script](../scripts/research_tools.py)
 - **Related results.** [GF-84](results.md#gf-84) · [GF-85](results.md#gf-85) · [GF-86](results.md#gf-86) · [GF-88](results.md#gf-88)
 
 ### Arithmetic arrival and collision analyzer
@@ -79,10 +85,27 @@ python3 scripts/research_tools.py arrivals --example ordinary --length 12 --stre
 
 - **Input.** A built-in Lambert example (`ordinary` or `squarefree`) with a length and a stretch, or a JSON array of coefficients given with `--input`.
 - **It reports.** Raw arrivals by column, coincident columns, grouped collisions, carry propagation, the completed finite digit contributions and an exact conservation check.
-- **Guarantee.** Exact integer arithmetic on the finite array, including the conservation identity that raw arrivals equal digits plus carries.
+- **Guarantee.** Exact integer arithmetic checks equality between the weighted raw sum and the completed finite value.
 - **Where it fails.** A finite experiment illustrates the collision structure. It is not the asymptotic many-source theorem, and it proves no frequency for the infinite series.
 - **Example.** `--example ordinary --length 12 --stretch 2`. The first twelve arrivals of the ordinary series at stretch 2, with their coincident columns and carries.
+- [Script](../scripts/research_tools.py)
 - **Related results.** [GF-116](results.md#gf-116) · [GF-136](results.md#gf-136) · [GF-142](results.md#gf-142)
+
+### Rational-affine word certificate
+
+Which source word guarantees a particular word after a rational-affine map?
+
+```sh
+python3 scripts/phase35_affine_transfer.py --certificate 2 1 3 0 3 1
+```
+
+- **Input.** An integer radix, nonzero rational slope, rational shift and target word given by length and integer index.
+- **It reports.** The source word length and index and exact endpoint checks for each division branch and translation phase.
+- **Guarantee.** A complete source occurrence forces a target occurrence in the same window. The number of branches and phases bounds the multiplicity.
+- **Where it fails.** The tool supplies a finite implication. An arithmetic lower frequency requires a lower count for the source word.
+- **Example.** Target 001 in *x*/3, in binary. A source word of length 17 and index 8968 works with delays 3, 8 and 13 and maximum charge three.
+- [Script](../scripts/phase35_affine_transfer.py)
+- **Related results.** [GF-157](results.md#gf-157) · [GF-158](results.md#gf-158) · [GF-159](results.md#gf-159)
 
 ## Proof mechanisms
 

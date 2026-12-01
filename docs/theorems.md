@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2635 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2640 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 59 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 216 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 221 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 543 declarations
@@ -3329,6 +3329,18 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`MarkedListCapacity.columnMassEnvelope_le_iff`](../NormalityChecker/MarkedListCapacity.lean#L28) [GF-140](results.md#gf-140) | An upper bound for the envelope is exactly a bound for all admissible column subsets. |
 | [`MarkedListCapacity.selectedRowMass_le`](../NormalityChecker/MarkedListCapacity.lean#L36) [GF-140](results.md#gf-140) | For any selected true rows, add their exceptional mass to the lesser of the total good mass and the arithmetic column envelope at the sum of their capacities. |
 | [`MarkedListCapacity.selectedRowMass_le_exception_add_min`](../NormalityChecker/MarkedListCapacity.lean#L74) [GF-140](results.md#gf-140) | For a probability law at one mark, the selected rows have mass at most `ε + min (1 - ε) A(K)`, where `ε` is the full exceptional mass and `A(K)` is the… |
+
+### Phase35AffineCertificate
+
+[`NormalityChecker/Phase35AffineCertificate.lean`](../NormalityChecker/Phase35AffineCertificate.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase35AffineCertificate.EndpointRow.sound`](../NormalityChecker/Phase35AffineCertificate.lean#L47) [GF-157](results.md#gf-157) | Exact rational endpoint checks force the target word for every real point of the closed source cell. |
+| [`Phase35AffineCertificate.shift_rat_mem_phases`](../NormalityChecker/Phase35AffineCertificate.lean#L122) [GF-157](results.md#gf-157) | The full grid covers every shift of a rational, including any transient phases. |
+| [`Phase35AffineCertificate.completeWordCount_le_of_delays`](../NormalityChecker/Phase35AffineCertificate.lean#L159) [GF-157](results.md#gf-157) | A complete source occurrence can be charged to any row giving a target occurrence. |
+| [`Phase35AffineCertificate.completeWordCount_le_of_affine_certificate`](../NormalityChecker/Phase35AffineCertificate.lean#L186) [GF-157](results.md#gf-157) | A checked table for every supplied phase and division branch transfers complete word counts on the same window. |
+| [`Phase35AffineCertificate.completeWordCount_div_three_001`](../NormalityChecker/Phase35AffineCertificate.lean#L205) [GF-157](results.md#gf-157) | The length-17 binary word of value 8968 forces the word `001` in `x / 3` at a delay of 3, 8, or 13. |
 
 ### ShellHistories
 

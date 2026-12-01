@@ -413,7 +413,9 @@ class DesignSystemTests(unittest.TestCase):
         for command in ("research_tools.py digits 00101101 --radix 2 --width 3 --orbit-precision 4",
                         "research_tools.py stationary INPUT.json", "research_tools.py frontier --example ln2 --levels 8",
                         "research_tools.py arrivals --example ordinary --length 12 --stretch 2",
-                        "notes/phase35/toolbox-cli.md", "scripts/research_tools.py"):
+                        "notes/phase35/toolbox-cli.md", "scripts/research_tools.py",
+                        "phase35_affine_transfer.py --certificate 2 1 3 0 3 1",
+                        "notes/phase35/constraint-synthesis.md"):
             self.assertIn(command, text)
         for needle in ("Rational-orbit normality certificates", "Many-source collision certificates",
                        "Effective constructive-normality selection", "Known limits", "Worked example"):
@@ -423,7 +425,7 @@ class DesignSystemTests(unittest.TestCase):
         results, _ = portal.load_registry()
         data = research_site.site_pages.load_tools()
         self.assertEqual(research_site.site_pages.validate_tools(data, results), [])
-        self.assertEqual(len(data["utility"]), 4)
+        self.assertEqual(len(data["utility"]), 5)
         self.assertEqual(len(data["mechanism"]), 13)
         md = research_site.site_pages.tools_markdown(results)
         self.assertEqual((research_site.ROOT / research_site.site_pages.TOOLS_MD).read_text(encoding="utf-8"), md)
@@ -436,7 +438,7 @@ class DesignSystemTests(unittest.TestCase):
                 self.assertIn(rid, reg)
             self.assertTrue(set(f["lead"]) <= set(f["ids"]))
         text = self.pages["results/index.html"]
-        self.assertIn("9724401", text)
+        self.assertIn("9705969", text)
         self.assertIn("Binary simple normality and full normality of", text.replace("\n", " "))
 
     def test_review_statement_on_every_page(self):
