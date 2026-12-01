@@ -9,7 +9,10 @@ from math import isqrt, log2
 from pathlib import Path
 import re
 
-from phase29_constraint_synthesis import shift_polytope, verify_lp_infeasible, verify_lp_optimal
+from phase29_constraint_synthesis import (
+    shift_polytope, simplex_min, verify_lp_infeasible, verify_lp_optimal,
+)
+from phase36_constraint_closure import build_binary_carry_polytope, sub_step
 
 
 DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -271,6 +274,138 @@ def analyze_arrivals(coefficients, radix, stretch):
             "exact_sum": Fraction(reconstructed, radix**rightmost), "mass_conserved": True}
 
 
+def analyze_carry_closure(cap, rho_lo, rho_hi, p_ge2=None, imm_lo=None, prop_lo=None, test_simple_normal=False):
+    """Exact Cap-with-Overflow stationary carry-threshold feasibility and Farkas separation."""
+    integer(cap, 1, 5, "cap")
+    rho_lo, rho_hi = rational(rho_lo), rational(rho_hi)
+    if rho_lo < 0 or rho_hi < rho_lo:
+        raise ValueError("require 0 <= rho_lo <= rho_hi")
+
+    def extra_ge(trans, n_vars, S1, i1, i2, i3):
+        rows = []
+        if p_ge2 is not None:
+            val = rational(p_ge2)
+            if not 0 <= val <= 1:
+                raise ValueError("p_ge2 must lie in [0, 1]")
+            rows.append(([Fraction(1 if R >= 2 else 0) for (_, R, _, _) in trans] + [Fraction(0)] * 3, val))
+        if imm_lo is not None:
+            val = rational(imm_lo)
+            if val < 0:
+                raise ValueError("imm_lo must be nonnegative")
+            rows.append(([Fraction(R // 2) for (_, R, _, _) in trans] + [Fraction(0)] * 3, val))
+        if prop_lo is not None:
+            val = rational(prop_lo)
+            if not 0 <= val <= 1:
+                raise ValueError("prop_lo must lie in [0, 1]")
+            rows.append(([Fraction(1 if (R % 2 == 1 and ci >= 1) else 0) for (ci, R, _, _) in trans]
+                         + [Fraction(0)] * 3, val))
+        return rows
+
+    trans, n_vars, Ae, be, Ag, bg = build_binary_carry_polytope(cap, rho_lo, rho_hi, extra_ge=extra_ge)
+    c_d = [Fraction(d) for (_, _, _, d) in trans] + [Fraction(0)] * 3
+    st_min, v_min, x_min, u_min, y_min = simplex_min(Ae, be, Ag, bg, c_d)
+    if st_min == "infeasible":
+        contradiction = verify_lp_infeasible(Ae, be, Ag, bg, u_min, y_min, "carry closure input")
+        return {"scope": "Exact Cap-with-Overflow countable-state carry closure", "mode": "carry",
+                "cap": cap, "transitions": len(trans), "feasible": False, "contradiction": contradiction}
+    verify_lp_optimal(Ae, be, Ag, bg, c_d, v_min, x_min, u_min, y_min, "carry closure min f1")
+    st_max, v_max, x_max, u_max, y_max = simplex_min(Ae, be, Ag, bg, [-v for v in c_d])
+    verify_lp_optimal(Ae, be, Ag, bg, [-v for v in c_d], v_max, x_max, u_max, y_max, "carry closure max f1")
+    result = {
+        "scope": "Exact Cap-with-Overflow countable-state carry closure",
+        "mode": "carry",
+        "cap": cap,
+        "transitions": len(trans),
+        "feasible": True,
+        "f1_bounds": [v_min, -v_max],
+    }
+    if test_simple_normal:
+        Ae_sn = Ae + [c_d]
+        be_sn = be + [Fraction(1, 2)]
+        st_sn, v_sn, x_sn, u_sn, y_sn = simplex_min(Ae_sn, be_sn, Ag, bg, [Fraction(0)] * n_vars)
+        if st_sn == "infeasible":
+            contradiction = verify_lp_infeasible(Ae_sn, be_sn, Ag, bg, u_sn, y_sn, "carry simple-normality test")
+            result["simple_normality"] = {
+                "feasible": False, "contradiction": contradiction,
+                "farkas_eq": u_sn, "farkas_ge": y_sn,
+            }
+        else:
+            verify_lp_optimal(Ae_sn, be_sn, Ag, bg, [Fraction(0)] * n_vars, v_sn, x_sn, u_sn, y_sn,
+                              "carry simple-normality witness")
+            support = {f"({ci},{R}->{co},{d})": x_sn[i]
+                       for i, (ci, R, co, d) in enumerate(trans) if x_sn[i] > 0}
+            result["simple_normality"] = {
+                "feasible": True, "witness_support": support,
+                "overflows": {"dR_rem": x_sn[-3], "dc_rem": x_sn[-2], "dc": x_sn[-1]},
+            }
+    return result
+
+
+def analyze_signed_borrow_closure(c_hi, stretch, naf_hi, borrow_hi=None, test_simple_normal=False):
+    """Exact Coupled Subtraction-Borrow + Reitwiesner NAF Transducer closure for E_+(2^k)."""
+    integer(stretch, 1, 32, "stretch")
+    c_hi, naf_hi = rational(c_hi), rational(naf_hi)
+    if c_hi < 0 or not 0 <= naf_hi <= 1:
+        raise ValueError("require c_hi >= 0 and naf_hi in [0, 1]")
+    states = [(I, cn, d) for I in (0, 1) for cn in (0, 1) for d in (0, 1)]
+    trans = []
+    for st in states:
+        I_in, cn_in, d_cur = st
+        for a_l in (0, 1):
+            for b_l in (0, 1):
+                I_out, d_left = sub_step(a_l, b_l, I_in)
+                s = d_cur + cn_in
+                if s == 0:
+                    nz, cn_out = 0, 0
+                elif s == 2:
+                    nz, cn_out = 0, 1
+                else:
+                    nz, cn_out = 1, d_left
+                trans.append((st, a_l, b_l, (I_out, cn_out, d_left), nz))
+    n_t = len(trans)
+    Ae = [[Fraction(1)] * n_t]
+    be = [Fraction(1)]
+    for st in states[:-1]:
+        Ae.append([Fraction(1 if t[0] == st else 0) - Fraction(1 if t[3] == st else 0) for t in trans])
+        be.append(Fraction(0))
+    Ag = [
+        [-Fraction(t[1]) for t in trans],
+        [-Fraction(t[2]) for t in trans],
+        [-Fraction(t[4]) for t in trans],
+    ]
+    bg = [-c_hi / stretch, -c_hi / (2 * stretch), -naf_hi]
+    c_d = [Fraction(t[0][2]) for t in trans]
+    c_I = [Fraction(t[0][0]) for t in trans]
+    if borrow_hi is not None:
+        bh = rational(borrow_hi)
+        if not 0 <= bh <= 1:
+            raise ValueError("borrow_hi must lie in [0, 1]")
+        Ag.append([-v for v in c_I])
+        bg.append(-bh)
+    st_min, v_min, x_min, u_min, y_min = simplex_min(Ae, be, Ag, bg, c_d)
+    verify_lp_optimal(Ae, be, Ag, bg, c_d, v_min, x_min, u_min, y_min, "signed borrow min f1")
+    st_max, v_max, x_max, u_max, y_max = simplex_min(Ae, be, Ag, bg, [-v for v in c_d])
+    verify_lp_optimal(Ae, be, Ag, bg, [-v for v in c_d], v_max, x_max, u_max, y_max, "signed borrow max f1")
+    result = {
+        "scope": "Exact Coupled Subtraction-Borrow + Reitwiesner NAF Transducer closure",
+        "mode": "signed-borrow",
+        "stretch": stretch,
+        "transitions": n_t,
+        "f1_bounds": [v_min, -v_max],
+    }
+    if test_simple_normal:
+        Ae_sn = Ae + [c_d]
+        be_sn = be + [Fraction(1, 2)]
+        st_sn, v_sn, x_sn, u_sn, y_sn = simplex_min(Ae_sn, be_sn, Ag, bg, c_I)
+        if st_sn == "infeasible":
+            contradiction = verify_lp_infeasible(Ae_sn, be_sn, Ag, bg, u_sn, y_sn, "signed simple-normality test")
+            result["simple_normality"] = {"feasible": False, "contradiction": contradiction}
+        else:
+            verify_lp_optimal(Ae_sn, be_sn, Ag, bg, c_I, v_sn, x_sn, u_sn, y_sn, "signed simple-normality min borrow")
+            result["simple_normality"] = {"feasible": True, "min_borrow": v_sn}
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -295,6 +430,19 @@ def main(argv=None):
     arrivals.add_argument("--length", type=int, default=12)
     arrivals.add_argument("--radix", type=int, default=2)
     arrivals.add_argument("--stretch", type=int, default=1)
+    closure = commands.add_parser("closure", help="certify exact cap-with-overflow carry or signed-borrow closure")
+    closure.add_argument("--mode", choices=["carry", "signed-borrow"], required=True)
+    closure.add_argument("--cap", type=int, default=3)
+    closure.add_argument("--rho-lo", default="1339103/2000000")
+    closure.add_argument("--rho-hi", default="1339116/2000000")
+    closure.add_argument("--p-ge2")
+    closure.add_argument("--imm-lo")
+    closure.add_argument("--prop-lo")
+    closure.add_argument("--c-hi", default="1339116/1000000")
+    closure.add_argument("--stretch", type=int, default=3)
+    closure.add_argument("--naf-hi", default="908184/3000000")
+    closure.add_argument("--borrow-hi")
+    closure.add_argument("--test-simple-normal", action="store_true")
     args = parser.parse_args(argv)
 
     try:
@@ -302,6 +450,18 @@ def main(argv=None):
             result = analyze_digits(args.sequence, args.radix, args.width, args.orbit_precision)
         elif args.command == "stationary":
             result = verify_stationary(load_json(args.input))
+        elif args.command == "closure":
+            if args.mode == "carry":
+                result = analyze_carry_closure(
+                    args.cap, args.rho_lo, args.rho_hi,
+                    p_ge2=args.p_ge2, imm_lo=args.imm_lo, prop_lo=args.prop_lo,
+                    test_simple_normal=args.test_simple_normal,
+                )
+            else:
+                result = analyze_signed_borrow_closure(
+                    args.c_hi, args.stretch, args.naf_hi,
+                    borrow_hi=args.borrow_hi, test_simple_normal=args.test_simple_normal,
+                )
         elif args.command == "frontier":
             if args.example and args.radix != 2:
                 raise ValueError("built-in frontiers use binary")

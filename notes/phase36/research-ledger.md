@@ -22,10 +22,17 @@ Phase 36 starts from the verified Phase 35 head `4f395ec6d521132d9c0a890c9ed2c08
 | `W1-L-Sonnet` | Track L (Literature/Menon audit & 50-constant exploratory scan) | Claude Sonnet 5.5 High | Worktree | `completed (c681fb49)` | `notes/phase36/w1-literature-exploratory-sonnet.md`, `scripts/phase36_exploratory_sonnet.py` |
 | `W1-D-Gemini` | Track D+ ($E_+(2^k)$ binary simple nonnormality & 1/3 asymptotic law) | Gemini 4 Neon High | Worktree | `running` | `notes/phase36/w1-eplus-simple-nonnormality-gemini.md`, `scripts/phase36_eplus_asymmetry.py` |
 
-## Wave II assignments
+## Wave II assignments (active)
 
-*Pending Wave I synthesis and Track A reverse-engineering feedback.*
+| ID | Scope | Model & effort | Isolation | Status | Deliverable |
+|---|---|---|---|---|---|
+| `W2-R1-Sonnet` | Adversarial reconstruction of `W1-CD-Sol` ($E_+(2^k) \to 1/3$, $E^*(2^k)$ gaps, $E^*(2)$ seam) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r1-squarefree-signed-sonnet.md` |
+| `W2-R2-Sol` | Adversarial reconstruction of `W1-HI-Sonnet` (cyclotomic realization H1–H5, transfer I1–I3) | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r2-spectra-transfer-sol.md` |
+| `W2-R3-Sonnet` | Adversarial reconstruction of `W1-E-Sol` ($\ln 2$) & `W1-FG-Sol` ($e, 1/e, e^2, \pi, \zeta(3)$, quadratics, Cahen) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r3-classical-efg-e-sonnet.md` |
+| `W2-R4-Sol` | Adversarial reconstruction of `W1-E-Sonnet` & `W1-B-Sonnet` + Wave II Track B $E(8)/E(16)$ discrepancy sharpening | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r4-sonnet-tracks-be-sol.md`, `notes/phase36/w2-lambert-stretch-discrepancy-sol.md`, `scripts/phase36_w2_lambert_discrepancy.py` |
+| `W2-R5-Sonnet` | Adversarial reconstruction of `W1-JK-Sol` (all-length cap-two, reciprocals) & `W1-B-Sol` ($E(4)$) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r5-cap2-lambert-sonnet.md` |
+| `W2-F1-Sol` | Lean 4 kernel formalization on Hail (`CarryClosure`, `SignedLambertAsymmetry`, `CyclotomicSpectra`, length-13 affine witness) | GPT-6.2 Sol xhigh | Worktree | `running` | `NormalityChecker/{CarryClosure,SignedLambertAsymmetry,CyclotomicSpectra}.lean`, `notes/phase36/formal-phase36.md` |
 
 ## Formalization and cross-provider review ledger
 
-*Pending Wave I/II proof completions.*
+*Wave II cross-provider reviews `R1`–`R5` and formalization `F1` are running in isolated worktrees. Independent human peer review remains outstanding.*

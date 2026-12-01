@@ -133,3 +133,75 @@ isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-d-gemini"
 status = "running"
 deliverables = ["notes/phase36/w1-eplus-simple-nonnormality-gemini.md", "scripts/phase36_eplus_asymmetry.py"]
+
+[[assignment]]
+id = "W2-R1-Sonnet"
+wave = 2
+tracks = ["C", "D"]
+role = "review"
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r1-sonnet"
+status = "running"
+deliverables = ["notes/phase36/reviews/r1-squarefree-signed-sonnet.md"]
+
+[[assignment]]
+id = "W2-R2-Sol"
+wave = 2
+tracks = ["H", "I"]
+role = "review"
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r2-sol"
+status = "running"
+deliverables = ["notes/phase36/reviews/r2-spectra-transfer-sol.md"]
+
+[[assignment]]
+id = "W2-R3-Sonnet"
+wave = 2
+tracks = ["E", "F", "G"]
+role = "review"
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r3-sonnet"
+status = "running"
+deliverables = ["notes/phase36/reviews/r3-classical-efg-e-sonnet.md"]
+
+[[assignment]]
+id = "W2-R4-Sol"
+wave = 2
+tracks = ["B", "D", "E"]
+role = "review+research"
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r4-sol"
+status = "running"
+deliverables = ["notes/phase36/reviews/r4-sonnet-tracks-be-sol.md", "notes/phase36/w2-lambert-stretch-discrepancy-sol.md", "scripts/phase36_w2_lambert_discrepancy.py"]
+
+[[assignment]]
+id = "W2-R5-Sonnet"
+wave = 2
+tracks = ["B", "J", "K"]
+role = "review"
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r5-sonnet"
+status = "running"
+deliverables = ["notes/phase36/reviews/r5-cap2-lambert-sonnet.md"]
+
+[[assignment]]
+id = "W2-F1-Sol"
+wave = 2
+tracks = ["A", "D", "H", "I"]
+role = "formalization"
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-f1-sol"
+status = "running"
+deliverables = ["NormalityChecker/CarryClosure.lean", "NormalityChecker/SignedLambertAsymmetry.lean", "NormalityChecker/CyclotomicSpectra.lean", "notes/phase36/formal-phase36.md"]
