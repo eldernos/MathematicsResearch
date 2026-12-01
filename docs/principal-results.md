@@ -4,7 +4,7 @@ This page holds the full statements of the research's principal results, with th
 
 **Contents.** [Phase 34 results](#phase-34-results) · [Results through Phase 33](#results-through-phase-33) · [Flagship statements](#flagship-statements) · [Principal theorems](#principal-theorems) · [Classical targets status](#classical-targets-status) · [Results by topic](#results-by-topic) · [Open problems and limitations](#open-problems-and-limitations) · [Reading paths](#reading-paths)
 
-The historical statements retain their original bounds. The current ordinary *E*(4) upper bound is 24349641781/26214400000 (< 0.929), with *E*(8) < 0.869 and *E*(16) < 0.844, alongside Phase 36 binary simple nonnormality of signed *E*<sub>+</sub>(2<sup>*k*</sup>) for *k* ≥ 78 and exact cyclotomic finite-state dimension spectra. Each result carries an evidence label. Cross-model review is not independent human peer review. [Phase 36 bound](results.md#gf-178) · [Phase 36 checkpoint](../notes/phase36/README.md) · [Phase 35 checkpoint](../notes/phase35/README.md)
+The historical statements retain their original bounds. The current ordinary *E*(4) upper bound is 24349641781/26214400000 (< 0.929), with *E*(8) < 0.869 and *E*(16) < 0.844, alongside Phase 36 binary simple nonnormality of signed *E*<sub>+</sub>(2<sup>*k*</sup>) for *k* ≥ 78 (iterated large-stretch limit 1/3) and exact rational cyclotomic finite-state dimension spectra (*α*, *β*) ∈ ℚ². Each result carries an evidence label. Cross-model review is not independent human peer review. [Phase 36 bound](results.md#gf-178) · [Phase 36 checkpoint](../notes/phase36/README.md) · [Phase 35 checkpoint](../notes/phase35/README.md)
 
 ## Phase 34 results
 
