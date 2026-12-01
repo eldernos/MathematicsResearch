@@ -393,6 +393,19 @@ class DesignSystemTests(unittest.TestCase):
             self.assertEqual(text.count("<table"), text.count('<th scope="col"') and text.count("<table"))
             self.assertNotIn("<table><tr>", text)
 
+    def test_mobile_tables_keep_the_detail_labels(self):
+        for rel, region, label in (
+            ("tools/index.html", "Methods by starting point", "It stops at"),
+            ("progress/index.html", "Progress by objective", "By repository result"),
+            ("papers/index.html", "Manuscript table", "Version"),
+        ):
+            with self.subTest(page=rel):
+                _, marker, rest = self.pages[rel].partition(f'aria-label="{region}"')
+                self.assertTrue(marker, f"Missing the {region} region")
+                table = rest.partition("</table>")[0]
+                self.assertRegex(table, r'<table class="records(?: stack)?">')
+                self.assertIn(f'data-label="{label}"', table)
+
     def test_progress_separates_controls_from_unresolved_targets(self):
         text = " ".join(self.pages["progress/index.html"].split())
         for needle in ("Controls", "Initially unresolved targets", "New intrinsic classifications",

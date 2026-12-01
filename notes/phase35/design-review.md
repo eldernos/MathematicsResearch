@@ -4,6 +4,12 @@ This is the durable record of the Track M public-presentation assignment (M1 to 
 
 The Sonnet design commit was recovered after Antigravity reported a third-party quota limit during the final capture and reporting pass. The screenshots below show Sonnet's implementation before the Phase 35 mathematical data were refreshed. The integrated branch keeps the layout and adds the upgraded E(4) statement, historical README anchor links, the fifth affine utility and links between the tools and the constraint inventory. [Integrated phase checkpoint](README.md) · [Tool commands](toolbox-cli.md)
 
+## Direct Sonnet signoff
+
+The owner authorized a final pass by Claude Sonnet 5.5 at high reasoning through direct Anthropic. The review began at `910a8f8` and signed off with the mobile repair in `a9ce69a`. The Tools routing, Progress objective and Papers manuscript tables display as stacked records below 40em, with their detail labels visible. The CLI descriptions now match sample runs of all five commands. The affine example returns source length 17, index 8968 and charge three.
+
+Sonnet checked internal navigation across all eight destinations, manuscript archive links and digests, the strict 35-file build, the generated tools document and the site tests. It rendered the page types at 360 pixels. The remaining checks include screen readers, forced colours, physical devices and external alphaXiv resolution. [Tool commands](toolbox-cli.md) · [Verification](verification.md)
+
 ## Configuration actually used
 
 - **Model.** Claude Sonnet 5.5 with high reasoning, run through the Antigravity harness inside T3 Code. No other model produced any design decision, copy or code in this assignment. No subagent was used.

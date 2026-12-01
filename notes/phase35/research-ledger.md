@@ -31,6 +31,7 @@ The research branch starts at `29eb2f6c21a249be0c35cd488836c3590c12cff6`. The re
 
 - **M01 · Blocked at skill discovery.** Antigravity Claude Sonnet 5.5 high located Impeccable in the Windows Codex plugin cache and stopped before design because it was not listed in Antigravity's built-in skill inventory. The run made no edits.
 - **M02 · Design delivered before provider interruption.** Antigravity Claude Sonnet 5.5 high applied the installed Impeccable skill and committed the redesign and ten visual captures at `adbcbf4`. Antigravity exhausted its separate third-party quota during final reporting. The design commit was recovered and integrated. The coordinator refreshed mathematical statements and tool data while retaining Sonnet's layout and navigation. [Design record](design-review.md)
+- **M03 · Signed off after a mobile repair.** Direct Anthropic Claude Sonnet 5.5 high used Impeccable to review the integrated site and ran the five tool commands. Commit `a9ce69a` stacks the routing, objective and manuscript tables on phones and aligns the tool descriptions with their output. The coordinator added a regression test for the mobile record labels. [Final design review](design-review.md#direct-sonnet-signoff)
 
 ## Next arithmetic assignments
 
