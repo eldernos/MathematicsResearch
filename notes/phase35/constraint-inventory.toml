@@ -11,7 +11,7 @@ quantifiers = "every N≥2 with data fixed"
 statement = "The order-d rational polynomial has D_N ≤ C N^(−1/(2(2^(d+1)−2)))."
 evidence = "Lean-supported paper proof"
 registry = ["ST-28"]
-proof = "NormalityChecker/QuantitativeStoneham.lean"
+proof = "NormalityChecker/QuantitativeStonehamDiscrepancy.lean"
 
 [[constraint]]
 id = "localized-certificate"

@@ -7,7 +7,7 @@ Write *T*ₘ for the binary Stoneham-type component with parameter seven and ind
 For each fixed nonempty binary word *w* of length *L*, let *f*₍w₎(*N*) count its occurrences starting at shifts 0 through *N* − 1, divided by *N*. Then
 
 ```math
-f_w(N)=left(1-\frac{Z(N)}N\right)2^{-L}
+f_w(N)=\left(1-\frac{Z(N)}N\right)2^{-L}
        +\frac{Z(N)}N\,1_{w=0^L}+o(1).
 ```
 
@@ -35,11 +35,11 @@ This application uses a fixed explicit resonant sum and independently proved con
 
 ## The sharp normalized word floor
 
-Let μ be a stationary symbolic law on *b* symbols and β the uniform Bernoulli law. For *L* ≥ 1 define *a*ₗ = min₍w₎ *b*ᴸ μ[w], with the minimum over length-*L* words. Then *a*ₗ decreases with *L*, and its limit *a* is the greatest weight for which μ dominates *a*β. In particular the entropy rate of μ is at least *a* log *b*.
+Let μ be a stationary symbolic law on *b* symbols and β the uniform Bernoulli law. For *L* ≥ 1 define *a*ₗ = min₍w₎ *b*ᴸ μ[w], with the minimum over length-*L* words. Then *a*ₗ is nonincreasing in *L*, and its limit *a* is the greatest weight for which μ dominates *a*β. In particular the entropy rate of μ is at least *a* log *b*.
 
 Conversely, for every nonincreasing sequence 1 ≥ *a*₁ ≥ *a*₂ ≥ … ≥ 0 there is a stationary law with exactly those normalized floors and entropy rate exactly (lim *a*ₗ) log *b*. If *a*₁ = 1 its one-letter marginal is uniform. Thus even a floor of *a*ₗ *b*⁻ᴸ, with *a*ₗ decreasing arbitrarily slowly to zero, is compatible with zero entropy. For nonincreasing computable rational *a*ₗ with limit zero and all *a*ₗ > 0, there is a computable irrational realizing that law on every polynomial-length moving-window range of the form *N*ᵅ ≤ *H* ≤ *N*, for each fixed α > 0. [Earlier full-support control](../phase34/word-frequency-control.md)
 
-**Proof.** A mass at width *L* is the sum of its *b* extensions. Hence each width-*L* ratio is the average of the extension ratios, and the minima decrease. Domination of cylinders at all widths gives domination of measures by the monotone class theorem. The mixture decomposition and the binary flag entropy bound give the rate inequality.
+**Proof.** A mass at width *L* is the sum of its *b* extensions. Hence each width-*L* ratio is the average of the extension ratios, and the minima are nonincreasing. Domination of cylinders at all widths gives domination of measures by the monotone class theorem. With μ decomposed as *a*β plus a positive remainder, concavity gives block entropy at least *aL* log *b*. Dividing by *L* and taking the limit gives the rate inequality.
 
 For the converse, put *a* = lim *a*ₗ. Use β with weight *a*, the uniform cyclic law on a *b*-ary de Bruijn cycle of order *j* with weight *a*ⱼ − *a*ⱼ₊₁, and the all-one string with weight 1 − *a*₁. Every cycle of order *j* ≥ *L* assigns to each length-*L* word the mass *b*⁻ᴸ. A cycle of order *j* < *L* cannot contain 0ᴸ because it would have two distinct starts of 0ʲ. The all-one string never contributes to 0ᴸ. Each mass is at least *a*ₗ *b*⁻ᴸ, with equality at 0ᴸ. The countable mixture of periodic laws has zero entropy: distinguishing the first finitely many periodic components and their starting phases costs a finite amount per block, and the remaining weight tends to zero. The entropy rate of the full mixture is *a* log *b*.
 

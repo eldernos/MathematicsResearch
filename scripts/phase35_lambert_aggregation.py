@@ -241,10 +241,11 @@ def check_reciprocal_tests(stretch, stages=80):
                 Fraction((-sign)**(m // j) * radix**(m % j), radix**j + sign)
                 for j in range(1, m + 1)
             )
-            assert (residue * radix // 1) % radix == (endpoint * scale // 1) % radix
+            digit = (-((-residue * radix) // 1) - 1 if sign == 1 else residue * radix // 1) % radix
+            assert digit == (last if sign == 1 else first) % radix
             if first == last:
                 assert first == expected
-                assert (residue * radix // 1) % radix == expected % radix
+                assert digit == expected % radix
                 checks += 1
     assert checks >= 2 * (stages - 3)
     return checks
