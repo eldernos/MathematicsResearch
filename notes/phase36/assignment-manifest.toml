@@ -12,8 +12,9 @@ tracks = ["A"]
 model = "antigravity/gemini-4-neon"
 effort = "high"
 isolation = "main-branch"
-status = "in_progress"
-deliverables = ["notes/phase36/constraint-closure.md", "scripts/phase36_constraint_closure.py"]
+status = "completed"
+commit = "534727f"
+deliverables = ["notes/phase36/constraint-closure.md", "scripts/phase36_constraint_closure.py", "scripts/research_tools.py"]
 
 [[assignment]]
 id = "W1-B-Sol"
@@ -144,7 +145,8 @@ model = "claudeAgent/claude-sonnet-5-5"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r1-sonnet"
-status = "running"
+status = "completed"
+commit = "50216af"
 deliverables = ["notes/phase36/reviews/r1-squarefree-signed-sonnet.md"]
 
 [[assignment]]
@@ -156,7 +158,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r2-sol"
-status = "running"
+status = "completed"
+commit = "6836567b82dea4b9b1648ac23c6b9695d5be8dbe"
 deliverables = ["notes/phase36/reviews/r2-spectra-transfer-sol.md"]
 
 [[assignment]]
@@ -180,7 +183,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r4-sol"
-status = "running"
+status = "completed"
+commit = "33481234f8618bf0e39c2aaa0f9c2539383633b6"
 deliverables = ["notes/phase36/reviews/r4-sonnet-tracks-be-sol.md", "notes/phase36/w2-lambert-stretch-discrepancy-sol.md", "scripts/phase36_w2_lambert_discrepancy.py"]
 
 [[assignment]]
@@ -204,7 +208,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-f1-sol"
-status = "running"
+status = "completed"
+commit = "71ed40fa10975e358b79db655ada100ba9ddc361"
 deliverables = ["NormalityChecker/CarryClosure.lean", "NormalityChecker/SignedLambertAsymmetry.lean", "NormalityChecker/CyclotomicSpectra.lean", "notes/phase36/formal-phase36.md"]
 
 [[assignment]]
@@ -216,5 +221,6 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r6-sol"
-status = "running"
+status = "completed"
+commit = "9376b92462cff36c20946cc41c51bee4305cd76b"
 deliverables = ["notes/phase36/reviews/r6-eplus-asymmetry-sol.md"]

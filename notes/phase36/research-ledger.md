@@ -10,7 +10,7 @@ Phase 36 starts from the verified Phase 35 head `4f395ec6d521132d9c0a890c9ed2c08
 
 | ID | Tracks | Model & effort | Isolation | Status | Deliverable |
 |---|---|---|---|---|---|
-| `W1-A-Gemini` | Track A (Global constraint closure) | Gemini 4 Neon High | Main Phase 36 branch | `in_progress` | `notes/phase36/constraint-closure.md`, `scripts/phase36_constraint_closure.py` |
+| `W1-A-Gemini` | Track A (Global constraint closure) | Gemini 4 Neon High | Main Phase 36 branch | `completed (ee56085, 534727f)` | `notes/phase36/constraint-closure.md`, `scripts/phase36_constraint_closure.py`, `scripts/research_tools.py` |
 | `W1-B-Sol` | Track B (Ordinary E(4)/E(2) analytic) | GPT-6.2 Sol xhigh | Worktree | `completed (436feabe)` | `notes/phase36/w1-lambert-ordinary-sol.md`, `scripts/phase36_lambert_ordinary_sol.py` |
 | `W1-B-Sonnet` | Tracks B & D (Structural/transducer/LP) | Claude Sonnet 5.5 High | Worktree | `completed (ae39b7b2)` | `notes/phase36/w1-lambert-structural-sonnet.md`, `scripts/phase36_lambert_structural_sonnet.py` |
 | `W1-CD-Sol` | Tracks C & D (Squarefree diagonal & signed analytic) | GPT-6.2 Sol xhigh | Worktree | `recovered & verified` | `notes/phase36/w1-squarefree-signed-sol.md`, `scripts/phase36_squarefree_signed_sol.py` |
@@ -26,13 +26,13 @@ Phase 36 starts from the verified Phase 35 head `4f395ec6d521132d9c0a890c9ed2c08
 
 | ID | Scope | Model & effort | Isolation | Status | Deliverable |
 |---|---|---|---|---|---|
-| `W2-R1-Sonnet` | Adversarial reconstruction of `W1-CD-Sol` ($E_+(2^k) \to 1/3$, $E^*(2^k)$ gaps, $E^*(2)$ seam) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r1-squarefree-signed-sonnet.md` |
-| `W2-R2-Sol` | Adversarial reconstruction of `W1-HI-Sonnet` (cyclotomic realization H1–H5, transfer I1–I3) | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r2-spectra-transfer-sol.md` |
+| `W2-R1-Sonnet` | Adversarial reconstruction of `W1-CD-Sol` ($E_+(2^k) \to 1/3$, $E^*(2^k)$ gaps, $E^*(2)$ seam) | Claude Sonnet 5.5 High | Worktree | `completed (50216af): 0 Critical, 5 Moderate, 6 Minor — all headline theorems survived` | `notes/phase36/reviews/r1-squarefree-signed-sonnet.md` |
+| `W2-R2-Sol` | Adversarial reconstruction of `W1-HI-Sonnet` (cyclotomic realization H1–H5, transfer I1–I3) | GPT-6.2 Sol xhigh | Worktree | `completed (6836567b): H1–H3, U/13, sqrt(d), I3.1, I1.1 survived; H4/H5/I3.3/I2.2 repairs queued` | `notes/phase36/reviews/r2-spectra-transfer-sol.md` |
 | `W2-R3-Sonnet` | Adversarial reconstruction of `W1-E-Sol` ($\ln 2$) & `W1-FG-Sol` ($e, 1/e, e^2, \pi, \zeta(3)$, quadratics, Cahen) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r3-classical-efg-e-sonnet.md` |
-| `W2-R4-Sol` | Adversarial reconstruction of `W1-E-Sonnet` & `W1-B-Sonnet` + Wave II Track B $E(8)/E(16)$ discrepancy sharpening | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r4-sonnet-tracks-be-sol.md`, `notes/phase36/w2-lambert-stretch-discrepancy-sol.md`, `scripts/phase36_w2_lambert_discrepancy.py` |
+| `W2-R4-Sol` | Adversarial reconstruction of `W1-E-Sonnet` & `W1-B-Sonnet` + Wave II Track B $E(4)/E(8)/E(16)$ discrepancy sharpening | GPT-6.2 Sol xhigh | Worktree | `completed (33481234): D+(E(4))<0.929, D+(E(8))<0.869, D+(E(16))<0.844; R4 repairs queued` | `notes/phase36/reviews/r4-sonnet-tracks-be-sol.md`, `notes/phase36/w2-lambert-stretch-discrepancy-sol.md`, `scripts/phase36_w2_lambert_discrepancy.py` |
 | `W2-R5-Sonnet` | Adversarial reconstruction of `W1-JK-Sol` (all-length cap-two, reciprocals) & `W1-B-Sol` ($E(4)$) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r5-cap2-lambert-sonnet.md` |
-| `W2-F1-Sol` | Lean 4 kernel formalization on Hail (`CarryClosure`, `SignedLambertAsymmetry`, `CyclotomicSpectra`, length-13 affine witness) | GPT-6.2 Sol xhigh | Worktree | `running` | `NormalityChecker/{CarryClosure,SignedLambertAsymmetry,CyclotomicSpectra}.lean`, `notes/phase36/formal-phase36.md` |
-| `W2-R6-Sol` | Adversarial reconstruction of `W1-D-Gemini` ($E_+(2^k)$ explicit $k_0 = 78$, $E_+^*(2^k)$ $k_0 = 76$, dyadic-rational spectrum) | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r6-eplus-asymmetry-sol.md` |
+| `W2-F1-Sol` | Lean 4 kernel formalization on Hail (`CarryClosure`, `SignedLambertAsymmetry`, `CyclotomicSpectra`, length-13 affine witness) | GPT-6.2 Sol xhigh | Worktree | `completed (71ed40fa): 8,858 jobs, 3,270 audited (+24), all 3 leanchecker replays passed` | `NormalityChecker/{CarryClosure,SignedLambertAsymmetry,CyclotomicSpectra}.lean`, `notes/phase36/formal-phase36.md` |
+| `W2-R6-Sol` | Adversarial reconstruction of `W1-D-Gemini` ($E_+(2^k)$ explicit $k_0 = 78$, $E_+^*(2^k)$ $k_0 = 76$, dyadic-rational spectrum) | GPT-6.2 Sol xhigh | Worktree | `completed (9376b924): k>=78 & k>=76 & Thm 1 SURVIVED; 1 Critical (cubic-char remark only), 4 Moderate queued` | `notes/phase36/reviews/r6-eplus-asymmetry-sol.md` |
 
 ## Formalization and cross-provider review ledger
 
