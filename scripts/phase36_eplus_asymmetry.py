@@ -497,7 +497,9 @@ def certify_euler_constants():
     # sum_{m >= 0} 1/(2m + P_cut + 1)^2 < int_{P_cut - 1}^{inf} dx / (2 x^2) = 1 / (2*(P_cut - 1)).
     tail_p2 = Fraction(1, 2 * (P_cut - 1))
 
-    # 1. C_{U,odd} = prod_{p > 2} L_p^{odd}, where L_p^{odd} < 1 + 2/p^2 for p >= 3.
+    # 1. C_{U,odd} = prod_{p > 2} L_p^{odd}, where for p > P_cut = 10,000,
+    # L_p^{odd} = 1 + 2/p^2 - 2/p^3 + (1 - 1/p) * sum_{e >= 4} (odd(e+1) - 1)/p^e
+    # < 1 + 2/p^2 - 2/p^3 + (5p - 4)/(p^3 (p-1)^2) < 1 + 2/p^2.
     prod_odd = Fraction(1, 1)
     for p in primes:
         if p == 2:
@@ -900,19 +902,35 @@ def finite_prefix_eplus(k: int, N_bits: int) -> tuple:
 # ---------------------------------------------------------------------------
 
 
-def frac_to_dec(x: Fraction, digits: int = 6) -> str:
-    """Pure integer decimal formatting of a Fraction (zero floats)."""
-    sign = "-" if x < 0 else ""
-    ax = -x if x < 0 else x
+def frac_to_dec_down(x: Fraction, digits: int = 6) -> str:
+    """Directed downward (floor) pure-integer decimal formatting of a nonnegative Fraction."""
+    assert x >= 0, f"Expected nonnegative Fraction, got {x}"
     scale = 10 ** digits
-    scaled = (ax.numerator * scale) // ax.denominator
+    scaled = (x.numerator * scale) // x.denominator
+    assert Fraction(scaled, scale) <= x
     whole = scaled // scale
     rem = scaled % scale
-    return f"{sign}{whole}.{rem:0{digits}d}"
+    return f"{whole}.{rem:0{digits}d}"
+
+
+def frac_to_dec_up(x: Fraction, digits: int = 6) -> str:
+    """Directed upward (ceiling) pure-integer decimal formatting of a nonnegative Fraction."""
+    assert x >= 0, f"Expected nonnegative Fraction, got {x}"
+    scale = 10 ** digits
+    scaled = (x.numerator * scale + x.denominator - 1) // x.denominator
+    assert Fraction(scaled, scale) >= x
+    whole = scaled // scale
+    rem = scaled % scale
+    return f"{whole}.{rem:0{digits}d}"
+
+
+def frac_to_dec(x: Fraction, digits: int = 6) -> str:
+    """Alias for downward truncation (safe for lower bounds and finite counts)."""
+    return frac_to_dec_down(x, digits)
 
 
 def main():
-    # Self-audit: zero floats in the entire script!
+    # Self-audit: zero float literals, zero explicit float() calls, zero math imports.
     with open(__file__, "r", encoding="utf-8") as fh:
         src = fh.read()
     tree = ast.parse(src)
@@ -933,11 +951,15 @@ def main():
     exact_checks += check_bonferroni_polynomials()
 
     C_U_odd_ub, C_U_plus_ub, beta_odd_ub, H0_ub = certify_euler_constants()
-    encl_checks += 4
-    print(f"[encl] C_{{U,odd}} <= {frac_to_dec(C_U_odd_ub, 6)}  (< 1.4026)")
-    print(f"[encl] C_{{U,+}}   <= {frac_to_dec(C_U_plus_ub, 6)}  (< 1.2205)")
-    print(f"[encl] beta_odd  <= {frac_to_dec(beta_odd_ub, 6)}  (< 0.2013)")
-    print(f"[encl] H_0       <= {frac_to_dec(H0_ub, 6)}  (< 3.5000)")
+    assert C_U_odd_ub <= Fraction(1402570, 1000000)
+    assert C_U_plus_ub <= Fraction(1220408, 1000000)
+    assert beta_odd_ub <= Fraction(201285, 1000000)
+    assert H0_ub <= Fraction(3463604, 1000000)
+    encl_checks += 8
+    print(f"[encl] C_{{U,odd}} <= {frac_to_dec_up(C_U_odd_ub, 6)}  (< 1.4026)")
+    print(f"[encl] C_{{U,+}}   <= {frac_to_dec_up(C_U_plus_ub, 6)}  (< 1.2205)")
+    print(f"[encl] beta_odd  <= {frac_to_dec_up(beta_odd_ub, 6)}  (< 0.2013)")
+    print(f"[encl] H_0       <= {frac_to_dec_up(H0_ub, 6)}  (< 3.5000)")
 
     # Certified explicit k_0 ladder for E_+(2^k)
     eplus_configs = [
@@ -1027,13 +1049,26 @@ def main():
     # Certified two-sided brackets on f_1(E_+(2^k)) using deg 11 at sample large k
     print("\n--- Certified asymptotic brackets on f_1(E_+(2^k)) ---")
     _, roots11, _, _, Delta11, tmax11, g11, invb11, us11, usel11, bp11 = eplus_configs[-1]
+    published_brackets = {
+        78: (Fraction(243439, 1000000), Fraction(499198, 1000000)),
+        100: (Fraction(260153, 1000000), Fraction(467461, 1000000)),
+        200: (Fraction(291122, 1000000), Fraction(408532, 1000000)),
+        500: (Fraction(310569, 1000000), Fraction(371441, 1000000)),
+        2000: (Fraction(320549, 1000000), Fraction(352384, 1000000)),
+    }
     for k_sample in (78, 100, 200, 500, 2000):
         lb1, ub1 = certify_asymptotic_bracket_at_k(
             k_sample, roots11, Delta11, tmax11, g11, invb11, us11, usel11, bp11,
             C_U_plus_ub, beta_odd_ub, H0_ub,
         )
-        encl_checks += 2
-        print(f"[encl] k = {k_sample:4d}: {frac_to_dec(lb1, 6)} <= liminf f_1 <= limsup f_1 <= {frac_to_dec(ub1, 6)}  (limit 1/3 = 0.333333...)")
+        pub_lo, pub_hi = published_brackets[k_sample]
+        assert lb1 >= pub_lo, f"Lower bound failed for k={k_sample}: {lb1} < {pub_lo}"
+        assert ub1 <= pub_hi, f"Upper bound failed for k={k_sample}: {ub1} > {pub_hi}"
+        encl_checks += 4
+        print(
+            f"[encl] k = {k_sample:4d}: {frac_to_dec_down(lb1, 6)} <= liminf f_1 <= limsup f_1 <= "
+            f"{frac_to_dec_up(ub1, 6)}  (limit 1/3 = 0.333333...)"
+        )
 
     # Isolated finite prefix measurements (strictly NOT evidence for asymptotic claims!)
     print("\n--- Isolated [finite] 6,000-bit prefix measurements (finite-scale 1/4 illusion vs asymptotic 1/3) ---")
