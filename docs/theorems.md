@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2631 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2635 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -10,7 +10,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
-- [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 55 declarations
+- [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 59 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 216 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
@@ -3059,6 +3059,17 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`hasSum_prime_rays_logTwo`](../NormalityChecker/OrderedComponents.lean#L32) [SY-09](results.md#sy-09) | Grouping the Taylor terms by their prime-free part sums to log 2 for every prime. |
 | [`hasSum_components_logTwo`](../NormalityChecker/OrderedComponents.lean#L53) [CR-07](results.md#cr-07) | Grouping positive indices by the power of three dividing them recovers exactly log 2. |
 | [`ordered_phase_ne_zero`](../NormalityChecker/OrderedComponents.lean#L60) [CR-07](results.md#cr-07) | The arithmetic nonvanishing part of the proposed classification of ordered finite Stoneham sums. |
+
+### Phase35Resonance
+
+[`NormalityChecker/Phase35Resonance.lean`](../NormalityChecker/Phase35Resonance.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase35Resonance.isResonant_iff_cell`](../NormalityChecker/Phase35Resonance.lean#L38) [GF-160](results.md#gf-160) | The shifts in a scale cell are resonant exactly when the cyclotomic test marks that cell for the binary seventh triple with weights `1, 2, 3`. |
+| [`Phase35Resonance.prefixCount_eq_on_scale`](../NormalityChecker/Phase35Resonance.lean#L91) [GF-160](results.md#gf-160) | All earlier scales contribute `2 * (7^k - 1) / 3` shifts. |
+| [`Phase35Resonance.prefixCount_bounds`](../NormalityChecker/Phase35Resonance.lean#L107) [GF-160](results.md#gf-160) | For every positive cutoff the corrected proportion `(prefixCount N + 2/3) / N` lies between `2/9` and `2/3`. |
+| [`Phase35Resonance.prefixCount_endpoints`](../NormalityChecker/Phase35Resonance.lean#L132) [GF-160](results.md#gf-160) | The lower bound is attained at the start of each scale and the upper bound at the end of its resonant interval, for the same constant correction. |
 
 ### Resonance
 

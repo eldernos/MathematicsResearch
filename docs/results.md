@@ -72,6 +72,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
 | [GF-152](#gf-152) ★ | Direct rectangle moments remove the harmonic logarithms in a cap-two field | Written proof |  |
+| [GF-169](#gf-169) ★ | Moving-window joint rectangle discrepancy in a selected cap-two field | Written proof |  |
 | [MW-01](#mw-01) ★ | Classification of full-support rational polynomial weights | Lean | II |
 | [MW-02](#mw-02) | Masks retaining late powers of an off-base prime | Lean | II |
 | [MW-03](#mw-03) | Masks on a single prime-power axis | Lean | II |
@@ -86,6 +87,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CR-05](#cr-05) | Positive combinations are normal when the base is 1 modulo the prime | Lean | III |
 | [CR-06](#cr-06) | A finite rational test for binary combinations with parameter 3 | Lean | III |
 | [CR-07](#cr-07) | Every ordered partial sum of a decomposition of ln 2 is binary normal | Lean | III |
+| [GF-160](#gf-160) ★ | All-prefix digit laws and exact dimensions of the seventh cyclotomic triple | Lean + written deduction |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -133,6 +135,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-114](#gf-114) | Period-breaking words bound discrepancy in power radices | Written proof |  |
 | [GF-119](#gf-119) | Two positive-frequency words can exclude one periodic template | Written proof |  |
 | [GF-143](#gf-143) | Quantitative power-radix guards for signed Lambert normal translates | Written proof |  |
+| [GF-158](#gf-158) | Strict upper discrepancy for affine images of squarefree-index Lambert values | Written proof |  |
+| [GF-161](#gf-161) | Exact dimension spectrum for Euler translates of the resonant triple | Written proof |  |
+| [GF-163](#gf-163) | Quantitative normality from rational-grid arithmetic remainders | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -172,6 +177,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-141](#gf-141) | Information invariance for rational stages with either error sign | Written proof |  |
 | [GF-153](#gf-153) | Euler residue tests for consecutive factorial zero blocks | Written proof |  |
 | [GF-156](#gf-156) | Sharper entropy ceiling for the marked Taylor–atanh clock | Written proof |  |
+| [GF-157](#gf-157) ★ | Same-window rational-affine transfer of positive lower word frequencies | Written proof |  |
+| [GF-159](#gf-159) | Exact simultaneous-word constraints on rational-affine circle images | Written proof |  |
+| [GF-167](#gf-167) | Joint bounded-width exact arrival clusters | Written proof |  |
+| [GF-172](#gf-172) | Successive-packet restrictions for the actual Taylor–atanh comparison | Written proof |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -322,6 +331,15 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-149](#gf-149) | All-radix subword-complexity lower bounds for e and its reciprocal | Written proof |  |
 | [GF-154](#gf-154) | Fixed-frequency reciprocal Stoneham shadows at moving moduli | Written proof |  |
 | [GF-155](#gf-155) | Limits of reciprocal coefficient recovery and exact modular depth controls | Written proof |  |
+| [GF-164](#gf-164) ★ | Sharper all-prefix upper discrepancy for ordinary E(4) | Written proof |  |
+| [GF-165](#gf-165) | Raw Lambert window concentration and unbounded stationary carries | Written proof |  |
+| [GF-166](#gf-166) | Squarefree Lambert word unions with several separated ones | Written proof |  |
+| [GF-168](#gf-168) | Exact dyadic Lambert prefix tests and common borrow statistic | Written proof |  |
+| [GF-170](#gf-170) | Exact 3-adic contact of normalized reciprocal Lambert coefficients | Written proof |  |
+| [GF-171](#gf-171) | Growing-denominator binary phase exclusions for ln 2 | Written proof |  |
+| [GF-173](#gf-173) | Restricted-denominator approximation to e and paired factorial schedules | Written proof |  |
+| [GF-174](#gf-174) | Exact binary valuations of the native BBP prefixes of π | Written proof |  |
+| [GF-175](#gf-175) | Exact quadratic return valuations and binary layers of Apéry prefix differences | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -346,6 +364,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-133](#gf-133) | Uniform short-window full support with zero strong finite-state dimension | Written proof |  |
 | [GF-137](#gf-137) | Truncated prime-count information and an obstruction to two exact marks | Written proof |  |
 | [GF-145](#gf-145) | Signed budget countermodel and exact octal test for the E₊(8) marginal | Written proof |  |
+| [GF-162](#gf-162) | Sharp normalized word floors and entropy | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md).
 
@@ -1572,6 +1591,21 @@ A computably presented paired cap-two field can be selected so every eligible fi
 - **Computation:** [phase34_rectangle_followup.py](../scripts/phase34_rectangle_followup.py)
 - **Related:** [GF-101](#gf-101) · [GF-126](#gf-126) · [GF-150](#gf-150)
 
+<a id="gf-169"></a>
+
+### GF-169 · Moving-window joint rectangle discrepancy in a selected cap-two field
+
+**Evidence:** Written proof
+
+In a single fresh computably presented paired cap-two field, each eligible fixed tuple and integer radix have rectangle count error O(sqrt(M(1+log(T/M)+log log(4T)))) uniformly on windows of length M≥T^ε contained in [0,T), for each fixed ε>0.
+
+**Scope.** Eligibility is rational linear independence modulo the real algebraic numbers. Finite tests range over dyadic time blocks, their prefixes and rectangle grids. The proof retains the separate sharp-approximation conditions. No optimality, uniform numerical onset or practical construction cost is claimed.
+
+- **Proof:** [constructions-and-reciprocals.md § j rectangle discrepancy in moving windows](../notes/phase35/constructions-and-reciprocals.md#j-rectangle-discrepancy-in-moving-windows)
+- **External inputs:** Li's uniform oscillatory estimate and GF-101, GF-150 and GF-152.
+- **Computation:** [phase34_rectangle_followup.py](../scripts/phase34_rectangle_followup.py)
+- **Related:** [GF-102](#gf-102) · [GF-126](#gf-126) · [GF-150](#gf-150) · [GF-152](#gf-152)
+
 ## Polynomial weights and masked supports
 
 <a id="mw-01"></a>
@@ -1916,6 +1950,22 @@ and for every *K* ≥ 1 the finite partial sum of *T*ₘ over 1 ≤ *m* ≤ *K* 
 - **Fully qualified:** `NormalityChecker.ordered_sum_binary_normal`, `NormalityChecker.hasSum_components_logTwo`, `NormalityChecker.ordered_phase_ne_zero`
 - **Proof:** [finite-sums.md § consequences and scope](../notes/finite-sums.md#consequences-and-scope) · [results.md § which digit questions the proofs settle](../notes/results.md#which-digit-questions-the-proofs-settle)
 - **Related:** [CR-06](#cr-06)
+
+<a id="gf-160"></a>
+
+### GF-160 · All-prefix digit laws and exact dimensions of the seventh cyclotomic triple
+
+**Evidence:** Lean + written deduction
+
+For the integer-cleared CR-04 triple U, let Z(N) count shifts before N in intervals [3·7^k,7·7^k). For every fixed binary word w of length L, its prefix frequency is (1−Z(N)/N)2^(−L)+(Z(N)/N)·1_{w=0^L}+o(1). The set of one-frequency limits is [1/6,7/18]. The triple is disjunctive and simply nonnormal, with lower and strong finite-state dimensions 1/3 and 7/9.
+
+**Scope.** Lean verifies the resonance test on the cells and the exact finite prefix counts, their sharp corrected bounds and equality endpoints. The positive tail side and partial-cell Haar count are used in the written digit law. The dimensions are a written deduction from the whole family of empirical laws.
+
+- **Lean:** [`prefixCount_bounds`](../NormalityChecker/Phase35Resonance.lean#L107) · [`prefixCount_endpoints`](../NormalityChecker/Phase35Resonance.lean#L132) · [`prefixCount_eq_on_scale`](../NormalityChecker/Phase35Resonance.lean#L91) · [`isResonant_iff_cell`](../NormalityChecker/Phase35Resonance.lean#L38)
+- **Fully qualified:** `NormalityChecker.Phase35Resonance.prefixCount_bounds`, `NormalityChecker.Phase35Resonance.prefixCount_endpoints`, `NormalityChecker.Phase35Resonance.prefixCount_eq_on_scale`, `NormalityChecker.Phase35Resonance.isResonant_iff_cell`
+- **Proof:** [resonance-and-information.md § exact all prefix word laws for the resonant triple](../notes/phase35/resonance-and-information.md#exact-all-prefix-word-laws-for-the-resonant-triple) · [formal-resonance.md](../notes/phase35/formal-resonance.md)
+- **External inputs:** CR-04 partial-cell Fourier estimate and GF-110's overlapping entropy characterization.
+- **Related:** [CR-04](#cr-04) · [GF-110](#gf-110)
 
 ## Exact discrepancy and symbolic spectra
 
@@ -2689,6 +2739,49 @@ If y is binary normal, k≥3 and s≥1, the digits of y±E₊(2^k) at distance s
 - **Computation:** [phase34_information_transfer.py](../scripts/phase34_information_transfer.py)
 - **Related:** [GF-44](#gf-44) · [GF-103](#gf-103) · [GF-114](#gf-114)
 
+<a id="gf-158"></a>
+
+### GF-158 · Strict upper discrepancy for affine images of squarefree-index Lambert values
+
+**Evidence:** Written proof
+
+For every k,s≥1, each nonconstant rational-affine image of E∗(2^k) has strict upper discrepancy below one in radix 2^s. The conclusion holds on prefixes and uniformly over sufficiently late windows N^α≤H≤N for each fixed 7/12<α≤1.
+
+**Scope.** The lower laws for 0^m1 force infinite support of every empirical cluster. Finite affine branching and power-radix alignment preserve this obstruction to concentration. An explicit finite gap uses a rational separation and one actual source frequency. A full squarefree all-word theorem is open.
+
+- **Proof:** [affine-transfer.md § squarefree index lambert values and discrepancy](../notes/phase35/affine-transfer.md#squarefree-index-lambert-values-and-discrepancy)
+- **External inputs:** GF-135 and its published progression and upper-sieve inputs.
+- **Computation:** [phase35_affine_transfer.py](../scripts/phase35_affine_transfer.py)
+- **Related:** [GF-114](#gf-114) · [GF-132](#gf-132) · [GF-135](#gf-135) · [GF-157](#gf-157)
+
+<a id="gf-161"></a>
+
+### GF-161 · Exact dimension spectrum for Euler translates of the resonant triple
+
+**Evidence:** Written proof
+
+For every rational q, the explicit value U+qE₂, with U from GF-160, has lower and strong finite-state dimensions 1/3 and 7/9 in every radix 2^s, s≥1. In that radix every fixed length-L word has lower frequency at least (1/3)2^(−sL).
+
+**Scope.** A common joining separates the normal part of the actual triple from its resonant component, and the rational Euler remainder has finite-grid support in every circle limit. The translated single-digit marginal is not classified.
+
+- **Proof:** [resonance-and-information.md § translations by eulers product](../notes/phase35/resonance-and-information.md#translations-by-eulers-product)
+- **External inputs:** GF-03 Euler concentration, GF-160 resonant-cell proportions, and the GF-103/GF-110 entropy tools.
+- **Related:** [CR-04](#cr-04) · [GF-03](#gf-03) · [GF-103](#gf-103) · [GF-110](#gf-110) · [GF-160](#gf-160)
+
+<a id="gf-163"></a>
+
+### GF-163 · Quantitative normality from rational-grid arithmetic remainders
+
+**Evidence:** Written proof
+
+If y is a nonconstant rational polynomial in a Stoneham value α(b,c) with c>2 and coprime b,c, then every sum y+qE_b with rational q has base-b discrepancy D_N=O((log N)^(−1/2)). More generally a finite block variance bound controls the discrepancy of y+z using the discrepancy of y and the count of orbit points of z away from a fixed rational grid.
+
+**Scope.** The Stoneham application is a deduction from ST-28 and the Euler pentagonal support count. This includes denominator primes outside the radix and does not need independence. For radix-primary denominators the earlier direct estimate may be faster.
+
+- **Proof:** [rational-grid-translation.md](../notes/phase35/rational-grid-translation.md)
+- **External inputs:** ST-28 power-saving discrepancy and GF-03's pentagonal support theorem.
+- **Related:** [GF-03](#gf-03) · [GF-103](#gf-103) · [OP-05](#op-05) · [ST-28](#st-28)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -3321,6 +3414,66 @@ Under the retained marked mixed-pair constraints for interior Taylor–atanh clo
 - **External inputs:** GF-123 marked survivor and actual Taylor–atanh clock law.
 - **Computation:** [phase34_information_transfer.py](../scripts/phase34_information_transfer.py)
 - **Related:** [GF-111](#gf-111) · [GF-123](#gf-123) · [GF-140](#gf-140)
+
+<a id="gf-157"></a>
+
+### GF-157 · Same-window rational-affine transfer of positive lower word frequencies
+
+**Evidence:** Written proof
+
+For every integer radix b≥2, rational r≠0 and s, and target word w, an exact construction gives a source word v and integer R≥1 such that C_b(v;x;N,H)≤R C_b(w;rx+s;N,H) for every x,N,H. Counts require complete occurrences. Thus all-word positive lower frequencies are equivalent on every fixed sequence of windows with H→∞. The Phase 34 ordinary, signed, odd-index and stated mixed Lambert theorems pass to their rational-affine images with the same moving-window exponents.
+
+**Scope.** The source word, delays and maximum charge depend on the affine map and target word. The rational endpoint checker gives finite certificate evidence. The Lambert applications inherit the published prime-sieve inputs. The theorem concerns positivity and does not preserve simple normality or the value of a digit frequency.
+
+- **Proof:** [affine-transfer.md](../notes/phase35/affine-transfer.md)
+- **External inputs:** The existing arithmetic word counts in GF-131 and GF-134 for the Lambert applications only.
+- **Computation:** [phase35_affine_transfer.py](../scripts/phase35_affine_transfer.py)
+- **Related:** [GF-58](#gf-58) · [GF-77](#gf-77) · [GF-114](#gf-114) · [GF-131](#gf-131) · [GF-134](#gf-134)
+
+<a id="gf-159"></a>
+
+### GF-159 · Exact simultaneous-word constraints on rational-affine circle images
+
+**Evidence:** Written proof
+
+For rational-affine coordinates of a number with positive lower frequency of every word, each eventual translation phase has full conditional support on its exact affine circle image. Simultaneous cylinders have positive lower marked frequency exactly when the corresponding intersection of their open pullbacks is nonempty. For (E(4),E(4)/3) in binary, (01,001) has positive lower joint frequency and (00,001) is impossible. The factor-three transition row improves GF-77 by four nonnegative cylinder masses.
+
+**Scope.** The marked statement uses a common cluster on the same windows, and the finite row accounts for one endpoint. Individual full support does not license a product law for the joint orbit.
+
+- **Proof:** [affine-transfer.md § synchronized laws on the exact joint orbit](../notes/phase35/affine-transfer.md#synchronized-laws-on-the-exact-joint-orbit)
+- **External inputs:** GF-134 for the arithmetic application.
+- **Computation:** [phase35_affine_transfer.py](../scripts/phase35_affine_transfer.py)
+- **Related:** [GF-76](#gf-76) · [GF-77](#gf-77) · [GF-100](#gf-100) · [GF-131](#gf-131) · [GF-157](#gf-157)
+
+<a id="gf-167"></a>
+
+### GF-167 · Joint bounded-width exact arrival clusters
+
+**Evidence:** Written proof
+
+Under the GF-136 harmonic lattice hypotheses, at each sufficiently large scale there are linearly many source-disjoint collections of any fixed number of collision groups, each of any fixed size. Every group has exactly equal completed arrival within its group. The group columns lie within a fixed error of prescribed sufficiently separated lattice offsets from a common origin.
+
+**Scope.** Weighted squarefree power-sized groups force several separated layers of propagated carries. A grouped bounded-displacement control retains those layers while the completed local sum avoids 11. The marked exact joint-arrival lower estimate remains open.
+
+- **Proof:** [lambert-aggregation.md § 5 joint bounded width many source constellations](../notes/phase35/lambert-aggregation.md#5-joint-bounded-width-many-source-constellations)
+- **External inputs:** GF-136 many-source atom comparison and its conditional omitted-count estimate.
+- **Computation:** [phase35_lambert_aggregation.py](../scripts/phase35_lambert_aggregation.py)
+- **Related:** [GF-135](#gf-135) · [GF-136](#gf-136) · [GF-137](#gf-137) · [GF-142](#gf-142)
+
+<a id="gf-172"></a>
+
+### GF-172 · Successive-packet restrictions for the actual Taylor–atanh comparison
+
+**Evidence:** Written proof
+
+For an interior clock slice 1<u<8/7, uniform rotation marginal and violation probability p, the full local comparison gives entropy at most ρ log 2−log(17/16) log(4/3)/log 9+H₂(p)+5p log 2, with ρ=1/log₂9.
+
+**Scope.** The two extra rules forbid an escape from type 11 and disallow consecutive type 01 packets on a specified disjoint mark set. The zero-disagreement ceiling is smaller than GF-156's retained-rule ceiling, but positive-entropy full-agreement controls survive.
+
+- **Proof:** [classical-intersections.md § 2 the full tayloratanh comparison restricts successive packets](../notes/phase35/classical-intersections.md#2-the-full-tayloratanh-comparison-restricts-successive-packets)
+- **External inputs:** GF-100 marked limiting laws and the GF-123 and GF-156 clock rules.
+- **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
+- **Related:** [GF-100](#gf-100) · [GF-123](#gf-123) · [GF-156](#gf-156) · [GF-171](#gf-171)
 
 ## Complementary coverage and rigidity
 
@@ -5878,6 +6031,142 @@ At the legal GF-67 precision the normalized reciprocal Lambert coefficient class
 - **Computation:** [phase34_reciprocal_modular.py](../scripts/phase34_reciprocal_modular.py)
 - **Related:** [GF-43](#gf-43) · [GF-67](#gf-67) · [GF-109](#gf-109) · [GF-125](#gf-125) · [GF-154](#gf-154)
 
+<a id="gf-164"></a>
+
+### GF-164 · Sharper all-prefix upper discrepancy for ordinary E(4)
+
+**Evidence:** Written proof
+
+Ordinary E(4) in binary has lower frequencies at least 37/5000 for each transition 01 and 10, and D⁺≤9705969/10240000<0.94785.
+
+**Scope.** The occupied-window count is charged to output hits and incoming carries on one common window. The GF-118 short-arc argument then applies to the sharper run count. Neither the binary single-digit limit nor its comparison with one half is settled.
+
+- **Proof:** [lambert-aggregation.md § 3 ordinary carry aggregation and discrepancy](../notes/phase35/lambert-aggregation.md#3-ordinary-carry-aggregation-and-discrepancy)
+- **External inputs:** GF-144 quadratic displacement and GF-118 short-arc bounds.
+- **Computation:** [phase35_lambert_aggregation.py](../scripts/phase35_lambert_aggregation.py)
+- **Supersedes:** [GF-144](#gf-144)
+- **Related:** [GF-36](#gf-36) · [GF-106](#gf-106) · [GF-113](#gf-113) · [GF-118](#gf-118) · [GF-134](#gf-134)
+
+<a id="gf-165"></a>
+
+### GF-165 · Raw Lambert window concentration and unbounded stationary carries
+
+**Evidence:** Written proof
+
+The average raw mass of length-H windows tends in iterated L¹ to C/k for ordinary E(2^k), or 1/k for the weighted squarefree F_{b,k}. Every joint stationary carry limit preserves first moments. When this mean lies strictly between zero and b−1, upper frequencies of both constant extreme words tend to zero with their length, no radix-preimage atom of zero survives, and the mean carry is approximable by fixed-width truncations.
+
+**Scope.** The prefix limit is taken for each fixed window width before sending the width to infinity. Global mean carry thresholds for binary simple normality at ordinary stretches one and two are unresolved.
+
+- **Proof:** [lambert-aggregation.md § 1 long window concentration of actual raw arrivals](../notes/phase35/lambert-aggregation.md#1-long-window-concentration-of-actual-raw-arrivals) · [lambert-aggregation.md § 2 zero run tails multiple one extensions and true carry means](../notes/phase35/lambert-aggregation.md#2-zero-run-tails-multiple-one-extensions-and-true-carry-means)
+- **External inputs:** GF-36 mean and majorant, GF-106 pair comparison and GF-132 carry conservation.
+- **Computation:** [phase35_lambert_aggregation.py](../scripts/phase35_lambert_aggregation.py)
+- **Related:** [GF-41](#gf-41) · [GF-106](#gf-106) · [GF-132](#gf-132) · [GF-164](#gf-164)
+
+<a id="gf-166"></a>
+
+### GF-166 · Squarefree Lambert word unions with several separated ones
+
+**Evidence:** Written proof
+
+For E∗(2^k) at every k≥1, each prescribed finite list of lower bounds on successive zero gaps is realized with a positive lower frequency of a finite union of words with the corresponding many ones and bounded gaps. Counts are complete and uniform on the GF-135 windows for each fixed exponent above 7/12.
+
+**Scope.** Nearest-one extensions of a fixed one-1 word have few failures by spacing. This conclusion is for a fixed finite union. It does not select a member with positive lower frequency or prescribe exact gaps.
+
+- **Proof:** [lambert-aggregation.md § 2 zero run tails multiple one extensions and true carry means](../notes/phase35/lambert-aggregation.md#2-zero-run-tails-multiple-one-extensions-and-true-carry-means)
+- **External inputs:** GF-135 one-1 counts and their published prime-sieve inputs.
+- **Computation:** [phase35_lambert_aggregation.py](../scripts/phase35_lambert_aggregation.py)
+- **Related:** [GF-135](#gf-135) · [GF-137](#gf-137) · [GF-142](#gf-142)
+
+<a id="gf-168"></a>
+
+### GF-168 · Exact dyadic Lambert prefix tests and common borrow statistic
+
+**Evidence:** Written proof
+
+The signed and ordinary dyadic Lambert values at every fixed stretch have eventually exact rational integer-prefix tests. At signed E₊(8), binary simple normality requires the mean borrow in E(8)−2E(64) plus the normalized ordinary carry difference to converge to 1/2−C/6.
+
+**Scope.** A proportional mixed-word bound prevents a long constant block following an unresolved endpoint. The resulting statistic is on one common physical digit clock. The inherited signed-weight controls still admit a balanced binary marginal.
+
+- **Proof:** [lambert-aggregation.md § 4 signed rational tests and the ordinary series borrow](../notes/phase35/lambert-aggregation.md#4-signed-rational-tests-and-the-ordinary-series-borrow)
+- **External inputs:** GF-134 moving-window word theorem and GF-36 ordinary carry mean.
+- **Computation:** [phase35_lambert_aggregation.py](../scripts/phase35_lambert_aggregation.py)
+- **Related:** [GF-44](#gf-44) · [GF-134](#gf-134) · [GF-145](#gf-145) · [GF-165](#gf-165)
+
+<a id="gf-170"></a>
+
+### GF-170 · Exact 3-adic contact of normalized reciprocal Lambert coefficients
+
+**Evidence:** Written proof
+
+For r=3^s with s≥1, the normalized reciprocal Lambert coefficient H_r satisfies v₃(H_r+Kλ^r)=2r/3+3, where Kλ^r is the GF-67 geometric term. At r≥27 even the first error digit leaves exactly 2·3^(r/3−4) representatives in the allowed interval.
+
+**Scope.** The exact valuation comes from the first surviving tail of the lifted linear factor. It improves the uniform precision at these indices. The ambiguity concerns this residue and size information. It does not imply irrationality of C_{3,2} or cancellation on a reciprocal Stoneham orbit.
+
+- **Proof:** [constructions-and-reciprocals.md § k exact geometric contact at powers of three](../notes/phase35/constructions-and-reciprocals.md#k-exact-geometric-contact-at-powers-of-three)
+- **External inputs:** GF-67 lifted root and GF-155 exact power-of-three identity.
+- **Computation:** [phase35_lambert_contact.py](../scripts/phase35_lambert_contact.py)
+- **Related:** [GF-67](#gf-67) · [GF-71](#gf-71) · [GF-125](#gf-125) · [GF-155](#gf-155)
+
+<a id="gf-171"></a>
+
+### GF-171 · Growing-denominator binary phase exclusions for ln 2
+
+**Evidence:** Written proof
+
+For (σ,K)=(10^(−8),3.376665) or (1/100,3.423), all sufficiently large n satisfy ‖D·2^n ln 2‖>2^(−(K−1)n) uniformly over integers 1≤D≤2^(σn). A binary period-d block starting after n, with d≤σn, has length below (K−1)n+log₂(2^d−1). The refined Taylor–CC-01 disagreement count has lower coefficient at least 1/(2 log₂ 3.376665) on the (log₂ N)^2 scale.
+
+**Scope.** A prime window contains at least one prime not dividing the growing comparison denominator. This is a restriction on the actual Taylor phase. Strict upper discrepancy and positive innovation density are open.
+
+- **Proof:** [classical-intersections.md § 1 a growing denominator approximation bound for ln 2](../notes/phase35/classical-intersections.md#1-a-growing-denominator-approximation-bound-for-ln-2)
+- **External inputs:** Prime number theorem, GF-72/138 primitive linear forms and GF-89's comparison thresholds.
+- **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
+- **Related:** [CC-01](#cc-01) · [GF-72](#gf-72) · [GF-89](#gf-89) · [GF-138](#gf-138)
+
+<a id="gf-173"></a>
+
+### GF-173 · Restricted-denominator approximation to e and paired factorial schedules
+
+**Evidence:** Written proof
+
+When b has prime divisors among 2,3,5, for all sufficiently large n and integers 1≤m≤b^n, a, one has |e−a/(mb^n)|>1/(3m²b^(2n)). Consequently a constant radix-b run starting after n cannot end past 2n+O_b(1). In any finite divisibility chain of power radices, all but at most one member have at least half the two-schedule logarithmic mixed-pair guarantee at each common physical cutoff.
+
+**Scope.** The restricted-denominator bound uses periodic Euler denominator residues. The written proof also gives directed word counts conditional on an eventual zero fine factorial source. No exclusion for a prescribed individual factorial radix follows.
+
+- **Proof:** [classical-intersections.md § 3 the euler denominators and factorial blocks of e](../notes/phase35/classical-intersections.md#3-the-euler-denominators-and-factorial-blocks-of-e)
+- **External inputs:** Euler's continued fraction, Legendre's criterion, GF-139 and GF-153. The conditional counts use Diaconis's factorial leading-digit theorem.
+- **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
+- **Related:** [GF-121](#gf-121) · [GF-139](#gf-139) · [GF-149](#gf-149) · [GF-153](#gf-153)
+
+<a id="gf-174"></a>
+
+### GF-174 · Exact binary valuations of the native BBP prefixes of π
+
+**Evidence:** Written proof
+
+Writing A_m for the GF-148 BBP prefix of π, v₂(16^(m−1)A_m)=v₂(m) for every m≥1. On the specified hexadecimal hold at n=2^(2u−3)+u−3, the shifted prefix numerator with odd denominator has valuation 6u−11.
+
+**Scope.** The proof uses a 2-adic logarithm identity and unit divided differences. It controls arithmetic prefix residues, with no infinite recurrence theorem for a completed word.
+
+- **Proof:** [classical-intersections.md § 4 exact binary valuations of the bbp prefixes of π](../notes/phase35/classical-intersections.md#4-exact-binary-valuations-of-the-bbp-prefixes-of-π)
+- **External inputs:** The BBP series, GF-90 row formula and GF-148 hold law.
+- **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
+- **Related:** [GF-90](#gf-90) · [GF-130](#gf-130) · [GF-148](#gf-148)
+
+<a id="gf-175"></a>
+
+### GF-175 · Exact quadratic return valuations and binary layers of Apéry prefix differences
+
+**Evidence:** Written proof
+
+The stated quadratic signed return block of span L≥2 has v₂(D_{n_j}−A²)=L+1. The binary denominator depth of a difference of Markov–Apéry prefixes and its normalized residue modulo four are determined by the unique intervening index of largest binary valuation.
+
+**Scope.** Both laws concern the prescribed arithmetic paths. The mean quadratic gap per return and the intrinsic digit statistics for ζ(3) remain open.
+
+- **Proof:** [classical-intersections.md § 5 two exact refinements for quadratic and apéry numerators](../notes/phase35/classical-intersections.md#5-two-exact-refinements-for-quadratic-and-apéry-numerators)
+- **External inputs:** GF-129/147 signed return law and the Markov–Apéry identity used in GF-146.
+- **Computation:** [phase35_classical_intersections.py](../scripts/phase35_classical_intersections.py)
+- **Related:** [GF-91](#gf-91) · [GF-129](#gf-129) · [GF-146](#gf-146) · [GF-147](#gf-147)
+
 ## Counterexamples and impossibility results
 
 <a id="ls-08"></a>
@@ -6288,6 +6577,19 @@ A binary simply normal control fits the stated termwise asymmetric signed budget
 - **Proof:** [lambert-discrepancy.md § an exact signed arithmetic test](../notes/phase34/lambert-discrepancy.md#an-exact-signed-arithmetic-test) · [lambert-discrepancy.md § how much uniform word frequency can a signed budget allow](../notes/phase34/lambert-discrepancy.md#how-much-uniform-word-frequency-can-a-signed-budget-allow)
 - **Computation:** [phase34_lambert_discrepancy.py](../scripts/phase34_lambert_discrepancy.py)
 - **Related:** [GF-44](#gf-44) · [GF-66](#gf-66) · [GF-128](#gf-128) · [GF-133](#gf-133)
+
+<a id="gf-162"></a>
+
+### GF-162 · Sharp normalized word floors and entropy
+
+**Evidence:** Written proof
+
+For a stationary law μ on b symbols, a_L=min_{|w|=L} b^L μ[w] decreases to the maximal uniform Bernoulli component weight a, and its entropy is at least a log b. Every specified nonincreasing sequence of floors in [0,1] is realized exactly at this optimal entropy rate. A positive rational computable floor tending to zero also has a computable irrational zero-dimension realization uniformly on every fixed polynomial-length moving-window range.
+
+**Scope.** The extremizer mixes de Bruijn cycles, a constant sequence and a Bernoulli part. The word 0^L attains the minimum at every length. Arbitrarily slow decay of the normalized floor is insufficient to force positive entropy.
+
+- **Proof:** [resonance-and-information.md § the sharp normalized word floor](../notes/phase35/resonance-and-information.md#the-sharp-normalized-word-floor)
+- **Related:** [GF-76](#gf-76) · [GF-110](#gf-110) · [GF-133](#gf-133) · [GF-145](#gf-145)
 
 ## Manuscripts
 

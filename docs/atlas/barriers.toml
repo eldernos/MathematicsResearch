@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 34"
+status_as_of = "Phase 35"
 category_count = 5
-record_count = 65
+record_count = 69
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1068,3 +1068,67 @@ bypass_conditions = "Use an arithmetic condition tied to the prescribed numerato
 evidence_level = "Paper proof"
 lean_scope = "The scale-local construction is written. The tested crossing placements are finite certificates."
 sources = ["notes/phase34/classical.md"]
+
+[[barrier]]
+id = "BA-66"
+name = "Decaying normalized word floors permit zero entropy"
+category = "information_limitation"
+registry_ids = ["GF-133", "GF-162"]
+expansion_ids = []
+benchmarks = []
+target_property = "Positive finite-state information from lower frequencies of all words."
+blocked_mechanism = "Infer positive entropy from positive lower word floors whose normalization by the fair frequency converges to zero."
+statement = "Any nonincreasing positive normalized lower envelope converging to zero is realized exactly by a zero-entropy stationary mixture of periodic de Bruijn laws. Computable rational envelopes have effective short-window realizations."
+witness_or_bound = "The word 0^L attains the specified lower envelope at every length L. A positive limit a instead forces entropy at least a log b, and this bound is sharp."
+bypass_conditions = "Prove a uniform positive lower floor after normalization, or use independent constraints on growth of conditional block entropy."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase35/resonance-and-information.md"]
+
+[[barrier]]
+id = "BA-67"
+name = "Separated collision clusters do not determine a completed squarefree word"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-137", "GF-167"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "Positive lower frequency of a prescribed binary word with multiple ones in squarefree-index Lambert expansions."
+blocked_mechanism = "Use exact coincidences within many separated groups and a bounded common displacement in place of a marked joint arrival law."
+statement = "A finite control moves all units in each power-of-two bundle together, retaining its propagated carry layers and separations, while the completed sum avoids 11."
+witness_or_bound = "Each bundle's shared displacement lies in {0,1,2}. One anchor can stay fixed, and the relative separation of well separated bundles changes by at most two."
+bypass_conditions = "Prove a same-event positive diagonal estimate for the omitted arithmetic prime counts or another intrinsic mechanism for the specified word."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase35/lambert-aggregation.md"]
+
+[[barrier]]
+id = "BA-68"
+name = "Rational-affine word positivity does not preserve a uniform digit marginal"
+category = "transfer_counterexample"
+registry_ids = ["GF-58", "GF-157"]
+expansion_ids = []
+benchmarks = []
+target_property = "Simple normality after a rational-affine change of variable."
+blocked_mechanism = "Use the transfer of positive lower word frequencies as preservation of digit frequencies."
+statement = "There is a simply normal binary real x with positive lower frequencies of all words for which 3x has one-frequency 1/4 and still has positive lower frequencies of all words."
+witness_or_bound = "Concatenate increasing normal prefixes with alternating blocks and a short guard. The guard selects the side of approach to integer phases after multiplication by three."
+bypass_conditions = "Use the stronger uniform all-word normality hypothesis or give exact joint integer-branch counts relevant to the chosen marginal."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase35/affine-transfer.md"]
+
+[[barrier]]
+id = "BA-69"
+name = "Exact geometric contact leaves reciprocal Lambert coefficient ambiguity"
+category = "information_limitation"
+registry_ids = ["GF-155", "GF-170"]
+expansion_ids = []
+benchmarks = []
+target_property = "Recover the actual reciprocal Lambert coefficient from its geometric congruence and size bound."
+blocked_mechanism = "Use the exact geometric precision at r=3^s and the first nonzero error digit together with |H_r|≤3^r."
+statement = "At r≥27 in the stated power subsequence, the resulting residue class contains exponentially many representatives in the size bound."
+witness_or_bound = "The exact representative count with the first error digit is 2·3^(r/3−4), split evenly between the signs."
+bypass_conditions = "Use new precision near the full archimedean width, the exact lag recurrence, or a real approximation theorem independent of coefficient reconstruction."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase35/constructions-and-reciprocals.md"]

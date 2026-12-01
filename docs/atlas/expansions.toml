@@ -4,7 +4,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 28"
+status_as_of = "Phase 35"
 family_count = 13
 record_count = 45
 
@@ -26,7 +26,7 @@ denominator_structure = "R4_dense_all_prime: the coefficient 1/n contributes the
 convergence_rate = "geometric: 0 < ln 2 − X_N ≤ 1/((N + 1) 2^N)"
 carry_properties = "rational_periodic: each term 1/n has an eventually periodic binary expansion of period ord_{n′}(2) (n′ the odd part of n); there are no integer carries"
 equivalence_class = ["value:EA-14", "digit_oracle:EA-40", "value:EA-41", "value:EA-42", "value:EA-43"]
-transfer_theorems = ["CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-19", "GF-50"]
+transfer_theorems = ["CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-19", "GF-50", "GF-138", "GF-171", "GF-172"]
 barriers = ["CC-02: the denominator rate 1/2 is optimal among finite dyadic logarithm identities", "CC-50: window–denominator barrier for pole-integral approximations", "AC-10: accurate polynomial-denominator models are rare on a fixed schedule", "A4.5: a radix-primary insertion ratio above 3.574554, in particular every Stoneham-like ratio ≥ 4, is excluded by μ(ln 2) ≤ 3.57455391", "A4.2: the generating function −ln(1 − z) is D-finite with coefficients 1/n of size at most 1 but not globally bounded (for any A, B a prime p ∤ AB gives B A^p/p ∉ ℤ); this is the non-globally-bounded alternative of the dichotomy, realized here by all-prime denominators"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base. In base 2: at least (0.3806 − o(1)) log₂ N digit transitions among the first N digits (GF-50; CC-05 gives 0.1966 log₂ N), and D⁺ < 1 is equivalent to a positive density of transitions (CC-04)."
 evidence_level = "Open"
@@ -48,7 +48,7 @@ denominator_structure = "R4_dense_all_prime: v_p(k!) = (k − s_p(k))/(p − 1),
 convergence_rate = "factorial: 0 < e − X_K ≤ 2/(K + 1)!"
 carry_properties = "rational_periodic: the terms 1/k! have eventually periodic radix expansions with periods growing with k"
 equivalence_class = ["value:EA-28"]
-transfer_theorems = ["CC-09", "GF-47", "AC-11"]
+transfer_theorems = ["CC-09", "GF-47", "AC-11", "GF-139", "GF-153", "GF-173"]
 barriers = ["GF-47: reset and bounded-perturbation barriers for e", "A4.5: since μ(e) = 2, every radix-primary insertion ratio above 2 is excluded", "A4.2: exp(z) is D-finite with denominators k!, outside every globally bounded class"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base. μ(e) = 2 yields only about log N binary transitions among the first N digits."
 evidence_level = "Open"
@@ -96,7 +96,7 @@ denominator_structure = "R4_dense_all_prime: the denominators 8k + j (j = 1, 4, 
 convergence_rate = "geometric: |π − X_K| ≤ (4/15) 16^{−K}"
 carry_properties = "rational_periodic: four rational terms per hexadecimal digit, each with periodic expansion; this is what makes digit extraction possible"
 equivalence_class = ["value:EA-05", "value:EA-08", "value:EA-13", "value:EA-44"]
-transfer_theorems = ["CC-08", "CC-12", "SY-21"]
+transfer_theorems = ["CC-08", "CC-12", "SY-21", "GF-148", "GF-174"]
 barriers = ["SY-21: reduced denominator rates for BBP and Bellard prefixes", "A4.5: μ(π) ≤ 7.1032 excludes every radix-primary insertion ratio ≥ 8", "EXT: Bailey–Crandall (2001) reduce base-16 normality of π to the unproved Hypothesis A on a chaotic dynamical system (Conditional)"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base. The finite irrationality exponent μ(π) ≤ 7.1032 yields at least a constant times log N binary transitions. Base-16 normality is Conditional on Bailey–Crandall Hypothesis A."
 evidence_level = "Open"
@@ -166,7 +166,7 @@ denominator_structure = "R4_dense_all_prime: a single denominator n³ C(2n, n) n
 convergence_rate = "geometric: alternating with ratio about 1/4; error at most the next term"
 carry_properties = "rational_periodic: rational terms with periodic expansions of growing period"
 equivalence_class = ["value:EA-31"]
-transfer_theorems = ["GF-50", "GF-72"]
+transfer_theorems = ["GF-50", "GF-72", "GF-146", "GF-175"]
 barriers = ["A4.5: μ(ζ(3)) ≤ 5.513891 excludes every radix-primary insertion ratio ≥ 6", "A4.2: the generating function is a G-function but not globally bounded", "GF-72: ALL-band cubic self-similarity p³ A_M ≡ A_{⌊M/p⌋} (mod p) for all p > 5, p² > 2M proves sharp denominator sandwich 3/2 ≤ liminf (log q_N)/N ≤ limsup ≤ 2 and unconditional CC-50 ceiling T_N ≤ 7.60 log₂ q_N (contrasting with EA-31 Padé cancellation)"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
 evidence_level = "Open"
@@ -354,7 +354,7 @@ denominator_structure = "R5_integer_only: the regrouped divisor form has integer
 convergence_rate = "geometric: Σ_{m > M} τ(m) 2^{−m} ≤ (M + 2) 2^{−M}"
 carry_properties = "subexponential: coefficients τ(m) ≤ m^{O(1/log log m)} cause carries of length O(log m / log log m)"
 equivalence_class = []
-transfer_theorems = ["CC-20", "CC-21", "CC-28", "CC-49", "GF-18", "GF-52"]
+transfer_theorems = ["CC-20", "CC-21", "CC-28", "CC-49", "GF-18", "GF-52", "GF-157", "GF-158", "GF-164", "GF-165", "GF-166", "GF-167", "GF-168"]
 barriers = ["CC-49: sharp 16-column statistic and trigonometric degree barrier", "GF-18: complementary coverage blocks additive K_b cancellation", "GF-47: fixed-distance collision and bounded-perturbation barriers"]
 distribution = "Base-2 disjunctivity is proved with zero external inputs and at least N exp(−37 (log log N)³) occurrences per word (GF-52). Normality and D⁺ < 1 are open."
 evidence_level = "Paper proof"
@@ -424,7 +424,7 @@ denominator_structure = "R5_integer_only: coefficients in {−1, 0, 1}"
 convergence_rate = "super_geometric: the tail after k = K is at most 4·2^{−(K+1)(3K+2)/2}"
 carry_properties = "bounded: isolated ±1 coefficients; each negative coefficient causes one borrow run"
 equivalence_class = []
-transfer_theorems = ["GF-01", "GF-02", "GF-03"]
+transfer_theorems = ["GF-01", "GF-02", "GF-03", "GF-161", "GF-163"]
 barriers = ["A5.9: K_b-membership of sparse 0/1 series is not monotone in support density, so the pentagonal sparsity alone does not decide the class"]
 distribution = "Proved nonnormal and in K_2 with exact gap 1 − D_N = √(2/3)(log₂ N)/√N + O(1/√N); the words 0^L and 1^L each have frequency 1/2 (GF-03)."
 evidence_level = "Lean-supported paper proof"
@@ -656,7 +656,7 @@ denominator_structure = "R4_dense_all_prime: every prime p ≤ 400 divides some 
 convergence_rate = "factorial: |e − p_n/q_n| < 1/(q_n q_{n+1}) with q_{3k} = 4^k k! k^{O(1)}"
 carry_properties = "none: a sequence of convergents"
 equivalence_class = ["value:EA-02"]
-transfer_theorems = ["CC-09", "GF-47"]
+transfer_theorems = ["CC-09", "GF-47", "GF-139", "GF-173"]
 barriers = ["A4.5: μ(e) = 2 excludes every radix-primary insertion ratio above 2"]
 distribution = "Normality, simple normality and D⁺ < 1 are open in every base."
 evidence_level = "Open"

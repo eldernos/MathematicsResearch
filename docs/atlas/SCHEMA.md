@@ -22,7 +22,7 @@ The file begins with a `[meta]` table with exactly these keys.
 | Key | Type | Values | Meaning |
 | --- | --- | --- | --- |
 | `schema_version` | `int` | `1` | Version of this format. |
-| `status_as_of` | `string` | `Phase 27`, `Phase 28` | The research phase whose results the records reflect. |
+| `status_as_of` | `string` | `Phase 27`, `Phase 28`, `Phase 35` | The research phase whose results the records reflect. |
 | `family_count` | `int` | — | Number of values of the `family` enum below; currently 13. |
 | `record_count` | `int` | — | Number of `[[expansion]]` tables. |
 

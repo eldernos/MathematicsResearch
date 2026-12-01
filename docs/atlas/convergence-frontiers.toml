@@ -559,10 +559,10 @@ reference = "notes/phase34/factorial-coupling.md"
 id = "CO-15"
 name = "Native hexadecimal BBP advances and zero crossings"
 frontier_ids = ["CV-27"]
-registry_ids = ["GF-148"]
+registry_ids = ["GF-148", "GF-174"]
 barrier_ids = ["BA-65"]
 definition = "At each advance test whether the next positive BBP bracket changes the integer prefix at fixed hexadecimal scale."
-calibration = "A hold occurs at the explicit shifts in GF-148. Away from holds the one-digit residual exceeds 16^(−2)."
+calibration = "A hold occurs at the explicit shifts in GF-148. Away from holds the one-digit residual exceeds 16^(−2). At a hold indexed by u, the scaled numerator's binary valuation is 6u−11."
 dependence = "The position of the integer boundary depends on the actual rational numerator, beyond the individual row increments and most local denominator data."
 transfer = "A calibrated crossing certifies the next hexadecimal digit zero. A complete run of two or more zeros starting at an advance forces a crossing."
 count_required = "An unbounded sequence of actual crossing shifts remains to be proved."
@@ -571,3 +571,48 @@ countermodels = "A rational translation at a chosen scale can reposition crossin
 evidence = "Paper proof"
 limits = "Finite detections and comparison paths imply no infinite π digit recurrence."
 reference = "notes/phase34/classical.md"
+
+[[frontier]]
+id = "CV-28"
+name = "Ordinary and signed dyadic Lambert reciprocal brackets"
+orientation = "bracket"
+stage = "Use the first m terms in each positive reciprocal series at fixed Q=2^k and choose t_m=2m−ceil(m^α), with fixed 7/12<α<1."
+source = "Replace the remaining reciprocal series by its first geometric term Q^(−m)/(Q−1). For the signed borrow compare E(Q), 2E(Q²) and E₊(Q) at the same binary shift."
+tail_bound = "Ordinary tails exceed the replacement by less than 2Q^(−2m)/(Q²−1). Signed tails fall below it by less than Q^(−2m)/(Q²−1)."
+expansion_ids = ["EA-15"]
+evidence = "Paper proof"
+reference = "notes/phase35/lambert-aggregation.md"
+
+[[observable]]
+id = "CO-16"
+name = "Truncated carry means and seam atoms of Lambert orbits"
+frontier_ids = ["CV-20", "CV-25"]
+registry_ids = ["GF-41", "GF-132", "GF-165"]
+barrier_ids = []
+definition = "Take the floor of the scaled raw tail truncated at a fixed width W and compare its ordinary mean with the true carry mean."
+calibration = "When the raw per-column mean lies in (0,b−1), both extreme constant words have upper frequencies tending to zero in their length. Each fixed width is sent to the prefix limit before taking W large."
+dependence = "Use the actual raw and true output on the same clock. Positive raw mean alone does not control the probability of a long empty raw window."
+transfer = "The mean-raw-window law and exact carry identity exclude a seam atom and make the truncation error in the carry mean tend to zero."
+count_required = "To decide simple normality, bound the resulting fixed-width carry means against the stretch-specific threshold."
+controls = "Finite streams and exact infinite-series enclosures reproduce the column equations and inequalities."
+countermodels = "The paper's synthetic packet stream can satisfy aggregate carry and collision rows with a fair completed binary marginal."
+evidence = "Paper proof"
+limits = "Zero seam mass is weaker than an atomless full law. No carry threshold for E(2) or E(4) follows."
+reference = "notes/phase35/lambert-aggregation.md"
+
+[[observable]]
+id = "CO-17"
+name = "Common-clock borrow in the signed Lambert difference"
+frontier_ids = ["CV-28"]
+registry_ids = ["GF-134", "GF-145", "GF-168"]
+barrier_ids = []
+definition = "At binary shift n, compare the two fractional prefixes of E(2^k) and 2E(2^(2k)); the borrow is also the exact difference of the three integer prefix floors."
+calibration = "The moving-window mixed-word theorem makes the rational brackets eventually determine all three floors at the same physical position."
+dependence = "The borrow law depends on the joint ordinary phases; termwise signed code budgets do not fix it."
+transfer = "The normalized ordinary carry difference and mean borrow determine the signed one-frequency up to an error tending to zero."
+count_required = "Estimate that combined statistic relative to 1/2−C/(2k)."
+controls = "The finite exact replay matches the borrow and digits computed using a separate enclosure of the true reciprocal series."
+countermodels = "Balanced signed-only controls remain possible under the aggregate sign budgets."
+evidence = "Paper proof"
+limits = "The binary simple-normality target for signed E₊(8) remains open."
+reference = "notes/phase35/lambert-aggregation.md"

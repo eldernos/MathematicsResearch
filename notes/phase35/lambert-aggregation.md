@@ -120,7 +120,7 @@ The exact new bound is $9705969/10240000$. This improves the Phase 34 bound $972
 
 ## 4. Signed rational tests and the ordinary-series borrow
 
-**Eventually exact tests at each fixed dyadic stretch.** Let $Q=2^k$ and, for $arepsilon\in\{-1,1\}$, define
+**Eventually exact tests at each fixed dyadic stretch.** Let $Q=2^k$ and, for $\varepsilon\in\{-1,1\}$, define
 
 ~~~math
 X_\varepsilon(Q)=\sum_{j\ge1}\frac1{Q^j+\varepsilon},\qquad
@@ -151,7 +151,7 @@ f_1(Z;N)=\frac{C}{2k}+\frac{K_Y(N)-K_X(N)}{N}
                  +\frac1N\sum_{j=0}^{N-1}I_j+o(1).
 ~~~
 
-Thus at $k=3$ simple normality requires the joint carry difference plus the mean borrow to converge to $1/2-C/6\in[0.276814,,0.276817]$. It also requires the lower mean borrow to be at least $1/2-C/3\ge0.053628$, by the raw upper one-mean for $X$ and the nonnegative one-mean for $Y$. These are necessary constraints on the actual joint orbit. The termwise NAF budgets and the marked positive word estimates supply no quantitative law for that joint carry difference and borrow. In particular this argument does not exclude the GF-145 simply normal controls from the signed-only constraints. No conclusion on the marginal at $k=1$ or $2$ follows from these exact tests.
+Thus at $k=3$ simple normality requires the joint carry difference plus the mean borrow to converge to $1/2-C/6\in[0.276814,0.276817]$. It also requires the lower mean borrow to be at least $1/2-C/3\ge0.053628$, by the raw upper one-mean for $X$ and the nonnegative one-mean for $Y$. These are necessary constraints on the actual joint orbit. The termwise NAF budgets and the marked positive word estimates supply no quantitative law for that joint carry difference and borrow. In particular this argument does not exclude the GF-145 simply normal controls from the signed-only constraints. No conclusion on the marginal at $k=1$ or $2$ follows from these exact tests.
 
 ## 5. Joint bounded-width many-source constellations
 
