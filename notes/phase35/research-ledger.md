@@ -20,7 +20,7 @@ The research branch starts at `29eb2f6c21a249be0c35cd488836c3590c12cff6`. The re
 ## Formalization and review assignments
 
 - **F01 · Kernel-verified finite resonance geometry.** Sol `xhigh`, author commit `3e6eb34`. The isolated Hail build and module replay passed with the permitted axioms. The module formalizes the four-cell test, exact count, corrected bounds and equality endpoints. [Four declaration scopes](formal-resonance.md)
-- **F02 · Finite affine certificate.** Sol `xhigh`. Separate assignment to verify endpoint soundness and bounded-delay counting in Lean.
+- **F02 · Kernel-verified finite affine certificate.** Sol `xhigh`, author commit `690b14b`. The isolated module build, full build and module replay passed on Hail. The five declarations give phase coverage, endpoint soundness, bounded-delay counting and the length-17 witness for `001` in *x*/3. [Declaration scope](formal-affine.md)
 - **R01 · Resonance and normalized floor.** Grok 4.7 high, non-fast. Separate proof reconstruction for partial-cell limits, symbolic lifts, entropy and realizability.
 - **R02 · Affine transfer.** Grok 4.7 high, non-fast. Separate reconstruction of branch endpoints, synchronized support and squarefree discrepancy.
 - **R03 · Lambert carry and arrival proofs.** Grok 4.7 high, non-fast. Separate review of periodic pair estimates, unbounded carry limits, sharper discrepancy, constellations and signed borrow.

@@ -10,7 +10,7 @@ C_b(v;x;N,H)\le R\,C_b(w;rx+s;N,H)
 
 for every $x,N,H$. The witness and bounded delays are computable by rational arithmetic. The Phase 34 Lambert word laws extend to rational-affine images. A separate weaker hypothesis gives all rational-affine images of squarefree-index Lambert values strict upper discrepancy below one on prefixes and the same moving windows.
 
-Baseline `29eb2f6c21a249be0c35cd488836c3590c12cff6`. The transfer arguments are **Paper proof**. The script checks individual instances as **Finite certificate** evidence. The Lambert applications use the stated Phase 34 proofs and published analytic inputs. Cross-model review is not independent human peer review. [Phase 34 arithmetic proof](../phase34/marked-lambert.md) · [GF-131 and GF-134–135](../../docs/registry/GF.toml)
+Baseline `29eb2f6c21a249be0c35cd488836c3590c12cff6`. The existence construction and asymptotic arguments are **Paper proof**. Lean verifies the finite implication from a supplied endpoint certificate, and the script checks individual instances as **Finite certificate** evidence. The Lambert applications use the stated Phase 34 proofs and published analytic inputs. Cross-model review is not independent human peer review. [Lean scope](formal-affine.md) · [Phase 34 arithmetic proof](../phase34/marked-lambert.md) · [GF-131 and GF-134–135](../../docs/registry/GF.toml)
 
 ## Finite rational certificate
 
@@ -147,6 +147,6 @@ The exact script on Hail checks 564 branch rows, 1,800 affine window inequalitie
 
 Suggested registry records, with identifiers assigned on integration:
 
-- **Paper proof**, principal. Rational-affine preservation of positive lower word frequencies on the same prefixes and moving windows, with the finite witness inequality and GF-134 applications. The source endpoint checks are **Finite certificate** evidence.
+- **Lean-supported paper proof**, principal. Rational-affine preservation of positive lower word frequencies on the same prefixes and moving windows, with the finite witness inequality and GF-134 applications. Lean checks a supplied certificate's implication and the existence proof is written.
 - **Paper proof**, principal. Infinite-support preservation and strict discrepancy for all rational-affine images of squarefree-index dyadic Lambert values, including a quantitative moving-window inequality. Arithmetic input GF-135, with nonnormality for $k\ge2$ via GF-132 and GF-58.
 - **Paper proof**. Exact marked support and admissible joint words for affine coordinates, and the factor-three stationary transition identity and finite row. Related to GF-76, GF-77, GF-100 and GF-131. The rational arc verifier is **Finite certificate** evidence.

@@ -14,6 +14,7 @@ public import NormalityChecker.GrowingLags
 public import NormalityChecker.OrderedTail
 public import NormalityChecker.CyclotomicExamples
 public import NormalityChecker.Phase35Resonance
+public import NormalityChecker.Phase35AffineCertificate
 public import NormalityChecker.LogTwoTransitions
 public import NormalityChecker.SparseTransitions
 public import NormalityChecker.FirstFrequency
