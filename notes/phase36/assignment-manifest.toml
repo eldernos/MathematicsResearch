@@ -1,0 +1,126 @@
+schema_version = 1
+phase = 36
+branch = "research/phase-36-constraint-closure"
+starting_commit = "4f395ec6d521132d9c0a890c9ed2c083138691c0"
+full_hail_baseline_commit = "0acb7484555c40ce0429fb73cda10b2de04f071f"
+coordinator = "antigravity/gemini-4-neon (high)"
+
+[[assignment]]
+id = "W1-A-Gemini"
+wave = 1
+tracks = ["A"]
+model = "antigravity/gemini-4-neon"
+effort = "high"
+isolation = "main-branch"
+status = "in_progress"
+deliverables = ["notes/phase36/constraint-closure.md", "scripts/phase36_constraint_closure.py"]
+
+[[assignment]]
+id = "W1-B-Sol"
+wave = 1
+tracks = ["B"]
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-b-sol"
+status = "running"
+deliverables = ["notes/phase36/w1-lambert-ordinary-sol.md", "scripts/phase36_lambert_ordinary_sol.py"]
+
+[[assignment]]
+id = "W1-B-Sonnet"
+wave = 1
+tracks = ["B", "D"]
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-b-sonnet"
+status = "running"
+deliverables = ["notes/phase36/w1-lambert-structural-sonnet.md", "scripts/phase36_lambert_structural_sonnet.py"]
+
+[[assignment]]
+id = "W1-CD-Sol"
+wave = 1
+tracks = ["C", "D"]
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-cd-sol"
+status = "running"
+deliverables = ["notes/phase36/w1-squarefree-signed-sol.md", "scripts/phase36_squarefree_signed_sol.py"]
+
+[[assignment]]
+id = "W1-E-Sol"
+wave = 1
+tracks = ["E"]
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-e-sol"
+status = "running"
+deliverables = ["notes/phase36/w1-log2-analytic-sol.md", "scripts/phase36_log2_analytic_sol.py"]
+
+[[assignment]]
+id = "W1-E-Sonnet"
+wave = 1
+tracks = ["E"]
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-e-sonnet"
+status = "running"
+deliverables = ["notes/phase36/w1-log2-creative-sonnet.md", "scripts/phase36_log2_creative_sonnet.py"]
+
+[[assignment]]
+id = "W1-FG-Sol"
+wave = 1
+tracks = ["F", "G"]
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-fg-sol"
+status = "running"
+deliverables = ["notes/phase36/w1-classical-efg-sol.md", "scripts/phase36_classical_efg_sol.py"]
+
+[[assignment]]
+id = "W1-HI-Sonnet"
+wave = 1
+tracks = ["H", "I"]
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-hi-sonnet"
+status = "running"
+deliverables = ["notes/phase36/w1-spectra-transfer-sonnet.md", "scripts/phase36_spectra_transfer_sonnet.py"]
+
+[[assignment]]
+id = "W1-JK-Sol"
+wave = 1
+tracks = ["J", "K"]
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-jk-sol"
+status = "running"
+deliverables = ["notes/phase36/w1-cap2-reciprocal-sol.md", "scripts/phase36_cap2_reciprocal_sol.py"]
+
+[[assignment]]
+id = "W1-L-Sonnet"
+wave = 1
+tracks = ["L", "F", "G"]
+model = "claudeAgent/claude-sonnet-5-5"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-l-sonnet"
+status = "running"
+deliverables = ["notes/phase36/w1-literature-exploratory-sonnet.md", "scripts/phase36_exploratory_sonnet.py"]
+
+[[assignment]]
+id = "W1-D-Gemini"
+wave = 1
+tracks = ["D"]
+model = "antigravity/gemini-4-neon"
+effort = "high"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-d-gemini"
+status = "running"
+deliverables = ["notes/phase36/w1-eplus-simple-nonnormality-gemini.md", "scripts/phase36_eplus_asymmetry.py"]
