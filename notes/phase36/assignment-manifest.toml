@@ -23,7 +23,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-b-sol"
-status = "running"
+status = "completed"
+commit = "436feabeeac284c3b9f25b250315e28d5708b0ed"
 deliverables = ["notes/phase36/w1-lambert-ordinary-sol.md", "scripts/phase36_lambert_ordinary_sol.py"]
 
 [[assignment]]
@@ -56,7 +57,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-e-sol"
-status = "running"
+status = "completed"
+commit = "4a9e8bacc03da2b4728f1289afbefda64fe655ed"
 deliverables = ["notes/phase36/w1-log2-analytic-sol.md", "scripts/phase36_log2_analytic_sol.py"]
 
 [[assignment]]
@@ -78,7 +80,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-fg-sol"
-status = "running"
+status = "recovered"
+note = "Transient Codex 400 Bad Request after Hail replay passed; full note and script recovered intact from worktree t3-7cea56fe-1cd619d725fe3d6a."
 deliverables = ["notes/phase36/w1-classical-efg-sol.md", "scripts/phase36_classical_efg_sol.py"]
 
 [[assignment]]
