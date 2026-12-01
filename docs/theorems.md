@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2640 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2658 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -10,11 +10,11 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
-- [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 59 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 221 declarations
+- [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 229 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 543 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -2995,6 +2995,15 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`inverse_lift_precision`](../NormalityChecker/CyclotomicLift.lean#L53) | The inverse Teichmüller lift cancels each inserted radix power at the precision of its denominator. |
 | [`lift_eval_zero_iff`](../NormalityChecker/CyclotomicLift.lean#L76) |  |
 
+### CyclotomicSpectra
+
+[`NormalityChecker/CyclotomicSpectra.lean`](../NormalityChecker/CyclotomicSpectra.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CyclotomicSpectra.cutoff_odds`](../NormalityChecker/CyclotomicSpectra.lean#L77) [GF-177](results.md#gf-177) | For a nonempty proper resonance pattern the least and greatest nonresonant fractions are distinct. |
+| [`CyclotomicSpectra.completeWordCount_div_three_001_length13`](../NormalityChecker/CyclotomicSpectra.lean#L211) [GF-181](results.md#gf-181) | The length-13 binary word of value 1092 forces `001` in `x / 3` at a delay of 2, 6, or 10. |
+
 ### CyclotomicTest
 
 [`NormalityChecker/CyclotomicTest.lean`](../NormalityChecker/CyclotomicTest.lean)
@@ -3095,6 +3104,21 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`geometric_cells_limsup`](../NormalityChecker/ResonantDensity.lean#L12) | Summing disjoint intervals from earlier scales improves the single-interval bound. |
 
 ## Signed expansions, exact discrepancy and symbolic spectra
+
+### CarryClosure
+
+[`NormalityChecker/CarryClosure.lean`](../NormalityChecker/CarryClosure.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CarryClosure.split_cap`](../NormalityChecker/CarryClosure.lean#L15) [GF-180](results.md#gf-180) | Conservation of raw and carry overflow under separate caps. |
+| [`CarryClosure.split_cap_S1`](../NormalityChecker/CarryClosure.lean#L28) [GF-180](results.md#gf-180) | On S₁ only raw overflow contributes to the capped slack. |
+| [`CarryClosure.split_cap_S2`](../NormalityChecker/CarryClosure.lean#L36) [GF-180](results.md#gf-180) | On S₂ only incoming carry overflow contributes to the capped slack. |
+| [`CarryClosure.split_cap_weighted`](../NormalityChecker/CarryClosure.lean#L44) [GF-180](results.md#gf-180) | The S₁ and S₂ overflow decompositions for a weighted finite window. |
+| [`CarryClosure.immediate_carry_even_cap`](../NormalityChecker/CarryClosure.lean#L76) [GF-180](results.md#gf-180) | An even cap splits the immediate binary carry into two integer quotients exactly. |
+| [`CarryClosure.immediate_carry_even_cap_le`](../NormalityChecker/CarryClosure.lean#L81) [GF-180](results.md#gf-180) | The even-cap immediate carry bound with a linear rational overflow term. |
+| [`CarryClosure.carry_window_mono`](../NormalityChecker/CarryClosure.lean#L87) [GF-180](results.md#gf-180) | Comparing capped inputs over a finite window preserves carry order from the right boundary. |
+| [`CarryClosure.carry_window_overflow`](../NormalityChecker/CarryClosure.lean#L104) [GF-180](results.md#gf-180) | A finite geometric bound with the overflow at the right boundary retained. |
 
 ### ChangingShellSchedules
 
@@ -4537,6 +4561,21 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`logShadow_theta_lower`](../NormalityChecker/ShadowGrowth.lean#L13) | A whole interval of surviving primes gives a finite logarithmic lower bound. |
 | [`logShadow_subcritical_growth`](../NormalityChecker/ShadowGrowth.lean#L32) | All `r ≤ θ n` satisfy the exponential denominator lower bound simultaneously, for any fixed fraction below one and any positive slack in the exponent. |
+
+### SignedLambertAsymmetry
+
+[`NormalityChecker/SignedLambertAsymmetry.lean`](../NormalityChecker/SignedLambertAsymmetry.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`SignedLambertAsymmetry.coefficient_valuation`](../NormalityChecker/SignedLambertAsymmetry.lean#L44) [GF-176](results.md#gf-176) | Factoring out the exact power of two gives the alternating divisor-sum identity. |
+| [`SignedLambertAsymmetry.coefficient_decomposition`](../NormalityChecker/SignedLambertAsymmetry.lean#L52) [GF-176](results.md#gf-176) | The coefficient is the odd divisor-count term minus a divisor-count term supported on multiples of four. |
+| [`SignedLambertAsymmetry.coefficient_pos_of_odd`](../NormalityChecker/SignedLambertAsymmetry.lean#L79) [GF-176](results.md#gf-176) |  |
+| [`SignedLambertAsymmetry.coefficient_zero_of_mod_four`](../NormalityChecker/SignedLambertAsymmetry.lean#L87) [GF-176](results.md#gf-176) |  |
+| [`SignedLambertAsymmetry.coefficient_neg_of_four_dvd`](../NormalityChecker/SignedLambertAsymmetry.lean#L92) [GF-176](results.md#gf-176) |  |
+| [`SignedLambertAsymmetry.p3_minorant`](../NormalityChecker/SignedLambertAsymmetry.lean#L102) [GF-176](results.md#gf-176) |  |
+| [`SignedLambertAsymmetry.p3_falling_factorial`](../NormalityChecker/SignedLambertAsymmetry.lean#L108) [GF-176](results.md#gf-176) |  |
+| [`SignedLambertAsymmetry.Q3_integral`](../NormalityChecker/SignedLambertAsymmetry.lean#L117) [GF-176](results.md#gf-176) |  |
 
 ### SparseTransitions
 

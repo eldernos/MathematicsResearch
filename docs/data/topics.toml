@@ -78,14 +78,14 @@ title = "Cyclotomic resonance and finite combinations"
 modules = [
   "CyclotomicCell", "CyclotomicClassification", "CyclotomicDistribution", "CyclotomicExamples", "CyclotomicFourier",
   "CyclotomicLift", "CyclotomicTest", "FiniteClassification", "GeneralResonance", "Resonance", "ResonantDensity",
-  "OrderedComponents", "Linearization", "Phase35Resonance",
+  "OrderedComponents", "Linearization", "Phase35Resonance", "CyclotomicSpectra",
 ]
 
 [discrepancy]
 title = "Signed expansions, exact discrepancy and symbolic spectra"
 modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
-  "ChangingShellSchedules", "ConstraintSynthesis", "ConvergenceRuns",
+  "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "ConvergenceRuns",
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
 ]
 
@@ -106,7 +106,7 @@ modules = [
 title = "Classical constant arithmetic"
 modules = [
   "AdaptiveLogarithmBounds", "ChebyshevPoleApproximation", "WeightedLambertIdentities",
-  "TaylorInnovationTails", "LambertTransitionWindows", "HankelDeterminants", "LambertDisjunctivity", "PositivePowerRadix", "Base256Lambert", "PellOstrowskiOrbit",
+  "TaylorInnovationTails", "LambertTransitionWindows", "SignedLambertAsymmetry", "HankelDeterminants", "LambertDisjunctivity", "PositivePowerRadix", "Base256Lambert", "PellOstrowskiOrbit",
   "ErdosBorweinArrivals", "GaussianLogarithmRelations", "LogarithmPrimaryCharacters",
   "TransitionWindows", "FredholmOrbit", "AffineDenominator",
   "CorrectedNumeratorIncidence", "ErdosBorweinFourier", "GaussianLogarithmCharacters",
