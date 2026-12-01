@@ -20,7 +20,7 @@ Phase 36 starts from the verified Phase 35 head `4f395ec6d521132d9c0a890c9ed2c08
 | `W1-HI-Sonnet` | Tracks H & I (Cyclotomic spectra, deterministic transfer, entropy floor) | Claude Sonnet 5.5 High | Worktree | `completed (a76d1fdc)` | `notes/phase36/w1-spectra-transfer-sonnet.md`, `scripts/phase36_spectra_transfer_sonnet.py` |
 | `W1-JK-Sol` | Tracks K & J (Reciprocal Stoneham/Lambert, E_2^2, cap-two windows) | GPT-6.2 Sol xhigh | Worktree | `recovered & verified` | `notes/phase36/w1-cap2-reciprocal-sol.md`, `scripts/phase36_cap2_reciprocal_sol.py` |
 | `W1-L-Sonnet` | Track L (Literature/Menon audit & 50-constant exploratory scan) | Claude Sonnet 5.5 High | Worktree | `completed (c681fb49)` | `notes/phase36/w1-literature-exploratory-sonnet.md`, `scripts/phase36_exploratory_sonnet.py` |
-| `W1-D-Gemini` | Track D+ ($E_+(2^k)$ binary simple nonnormality & 1/3 asymptotic law) | Gemini 4 Neon High | Worktree | `running` | `notes/phase36/w1-eplus-simple-nonnormality-gemini.md`, `scripts/phase36_eplus_asymmetry.py` |
+| `W1-D-Gemini` | Track D+ ($E_+(2^k)$ binary simple nonnormality & 1/3 asymptotic law) | Gemini 4 Neon High | Worktree | `completed (5326ed50)` | `notes/phase36/w1-eplus-simple-nonnormality-gemini.md`, `scripts/phase36_eplus_asymmetry.py` |
 
 ## Wave II assignments (active)
 
@@ -32,6 +32,7 @@ Phase 36 starts from the verified Phase 35 head `4f395ec6d521132d9c0a890c9ed2c08
 | `W2-R4-Sol` | Adversarial reconstruction of `W1-E-Sonnet` & `W1-B-Sonnet` + Wave II Track B $E(8)/E(16)$ discrepancy sharpening | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r4-sonnet-tracks-be-sol.md`, `notes/phase36/w2-lambert-stretch-discrepancy-sol.md`, `scripts/phase36_w2_lambert_discrepancy.py` |
 | `W2-R5-Sonnet` | Adversarial reconstruction of `W1-JK-Sol` (all-length cap-two, reciprocals) & `W1-B-Sol` ($E(4)$) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/reviews/r5-cap2-lambert-sonnet.md` |
 | `W2-F1-Sol` | Lean 4 kernel formalization on Hail (`CarryClosure`, `SignedLambertAsymmetry`, `CyclotomicSpectra`, length-13 affine witness) | GPT-6.2 Sol xhigh | Worktree | `running` | `NormalityChecker/{CarryClosure,SignedLambertAsymmetry,CyclotomicSpectra}.lean`, `notes/phase36/formal-phase36.md` |
+| `W2-R6-Sol` | Adversarial reconstruction of `W1-D-Gemini` ($E_+(2^k)$ explicit $k_0 = 78$, $E_+^*(2^k)$ $k_0 = 76$, dyadic-rational spectrum) | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/reviews/r6-eplus-asymmetry-sol.md` |
 
 ## Formalization and cross-provider review ledger
 

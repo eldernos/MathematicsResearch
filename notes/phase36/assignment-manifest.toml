@@ -131,7 +131,8 @@ model = "antigravity/gemini-4-neon"
 effort = "high"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-d-gemini"
-status = "running"
+status = "completed"
+commit = "5326ed508a4016ac2d84882964406fd552719abc"
 deliverables = ["notes/phase36/w1-eplus-simple-nonnormality-gemini.md", "scripts/phase36_eplus_asymmetry.py"]
 
 [[assignment]]
@@ -205,3 +206,15 @@ isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-f1-sol"
 status = "running"
 deliverables = ["NormalityChecker/CarryClosure.lean", "NormalityChecker/SignedLambertAsymmetry.lean", "NormalityChecker/CyclotomicSpectra.lean", "notes/phase36/formal-phase36.md"]
+
+[[assignment]]
+id = "W2-R6-Sol"
+wave = 2
+tracks = ["D"]
+role = "review"
+model = "codex/gpt-6.2-sol"
+effort = "xhigh"
+isolation = "worktree"
+task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w2-r6-sol"
+status = "running"
+deliverables = ["notes/phase36/reviews/r6-eplus-asymmetry-sol.md"]
