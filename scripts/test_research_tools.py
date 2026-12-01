@@ -9,8 +9,8 @@ from pathlib import Path
 
 from research_tools import (
     analyze_arrivals, analyze_carry_closure, analyze_digits, analyze_frontier,
-    analyze_signed_borrow_closure, arrival_example, extreme_discrepancy,
-    frontier_example, verify_stationary,
+    analyze_naf_block_floor, analyze_signed_borrow_closure, arrival_example,
+    extreme_discrepancy, frontier_example, verify_stationary,
 )
 
 
@@ -102,6 +102,16 @@ class ResearchToolsTests(unittest.TestCase):
             "1339116/1000000", 3, "908184/3000000", borrow_hi="53/1000", test_simple_normal=True
         )
         self.assertFalse(res_sb_sep["simple_normality"]["feasible"])
+
+    def test_naf_block_floor(self):
+        for length, expected in ((2, Fraction(1, 4)), (3, Fraction(1, 4)), (4, Fraction(9, 32)), (12, Fraction(2579, 8192))):
+            res = analyze_naf_block_floor(length)
+            self.assertEqual(res["floor_per_bit"], expected)
+        res_excl = analyze_naf_block_floor(4, signed_density="1/4")
+        self.assertTrue(res_excl["base_power_simple_normality_excluded"])
+        self.assertEqual(res_excl["margin"], Fraction(1, 32))
+        res_edge = analyze_naf_block_floor(2, signed_density="1/4")
+        self.assertFalse(res_edge["base_power_simple_normality_excluded"])
 
     def test_cli_outputs_and_malformed_certificate(self):
         script = Path(__file__).with_name("research_tools.py")

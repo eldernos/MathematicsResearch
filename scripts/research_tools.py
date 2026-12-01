@@ -406,6 +406,53 @@ def analyze_signed_borrow_closure(c_hi, stretch, naf_hi, borrow_hi=None, test_si
     return result
 
 
+def analyze_naf_block_floor(block_length, signed_density=None):
+    """Exact canonical-NAF block floor kappa(L) over all 2^L binary blocks.
+
+    Mirrors NormalityChecker.SignedBorrowClosure.naf_block_floors: in canonical NAF,
+    every block-boundary floor carry lies in {0, -1}, so the per-bit L1 signed-digit
+    density of any base-(2^L) simply normal number is at least kappa(L).
+    """
+    if block_length < 1:
+        raise ValueError("block_length must be >= 1")
+
+    def step(diff, bit):
+        w = (0, diff)
+        nw = []
+        for right in (0, 1):
+            vals = [w[left] + abs(bit + right - 2 * left) for left in (0, 1) if abs(bit + right - 2 * left) <= 1]
+            nw.append(min(vals))
+        return nw[0], nw[1] - nw[0]
+
+    state = {0: (1, 0)}
+    for _ in range(block_length):
+        next_state = {}
+        for diff, (count, sum_w0) in state.items():
+            for bit in (0, 1):
+                add0, ndiff = step(diff, bit)
+                oc, os = next_state.get(ndiff, (0, 0))
+                next_state[ndiff] = (oc + count, os + sum_w0 + count * add0)
+        state = next_state
+    total_weight = sum(sum_w0 + count * min(0, diff) for diff, (count, sum_w0) in state.items())
+    floor_val = Fraction(total_weight, block_length * (1 << block_length))
+    result = {
+        "scope": "Exact canonical-NAF block floor over all 2^L binary blocks (NormalityChecker.SignedBorrowClosure)",
+        "mode": "naf-floor",
+        "block_length": block_length,
+        "radix": 1 << block_length,
+        "total_min_weight": total_weight,
+        "floor_per_bit": floor_val,
+    }
+    if signed_density is not None:
+        rho = rational(signed_density)
+        if rho < 0:
+            raise ValueError("signed_density must be nonnegative")
+        result["signed_density"] = rho
+        result["base_power_simple_normality_excluded"] = rho < floor_val
+        result["margin"] = floor_val - rho
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -430,8 +477,8 @@ def main(argv=None):
     arrivals.add_argument("--length", type=int, default=12)
     arrivals.add_argument("--radix", type=int, default=2)
     arrivals.add_argument("--stretch", type=int, default=1)
-    closure = commands.add_parser("closure", help="certify exact cap-with-overflow carry or signed-borrow closure")
-    closure.add_argument("--mode", choices=["carry", "signed-borrow"], required=True)
+    closure = commands.add_parser("closure", help="certify exact cap-with-overflow carry, signed-borrow, or NAF-floor closure")
+    closure.add_argument("--mode", choices=["carry", "signed-borrow", "naf-floor"], required=True)
     closure.add_argument("--cap", type=int, default=3)
     closure.add_argument("--rho-lo", default="1339103/2000000")
     closure.add_argument("--rho-hi", default="1339116/2000000")
@@ -442,6 +489,8 @@ def main(argv=None):
     closure.add_argument("--stretch", type=int, default=3)
     closure.add_argument("--naf-hi", default="908184/3000000")
     closure.add_argument("--borrow-hi")
+    closure.add_argument("--block-length", type=int, default=4)
+    closure.add_argument("--signed-density")
     closure.add_argument("--test-simple-normal", action="store_true")
     args = parser.parse_args(argv)
 
@@ -457,6 +506,8 @@ def main(argv=None):
                     p_ge2=args.p_ge2, imm_lo=args.imm_lo, prop_lo=args.prop_lo,
                     test_simple_normal=args.test_simple_normal,
                 )
+            elif args.mode == "naf-floor":
+                result = analyze_naf_block_floor(args.block_length, signed_density=args.signed_density)
             else:
                 result = analyze_signed_borrow_closure(
                     args.c_hi, args.stretch, args.naf_hi,
