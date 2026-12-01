@@ -13,6 +13,7 @@ public import NormalityChecker.FourierTest
 public import NormalityChecker.GrowingLags
 public import NormalityChecker.OrderedTail
 public import NormalityChecker.CyclotomicExamples
+public import NormalityChecker.CyclotomicSpectra
 public import NormalityChecker.Phase35Resonance
 public import NormalityChecker.Phase35AffineCertificate
 public import NormalityChecker.LogTwoTransitions
@@ -176,3 +177,5 @@ public import NormalityChecker.TaylorInnovationTails
 public import NormalityChecker.CapTwoJointWeyl
 public import NormalityChecker.GuardedTranslations
 public import NormalityChecker.LambertTransitionWindows
+public import NormalityChecker.CarryClosure
+public import NormalityChecker.SignedLambertAsymmetry
