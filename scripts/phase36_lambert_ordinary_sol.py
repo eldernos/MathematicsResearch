@@ -75,8 +75,8 @@ def check_discrepancy():
     assert gap > distance / 16
     assert gap < min(distance / 8, Fraction(1, 14))
     assert 1 - gap < Fraction(9305, 10000)
-    print(f"coverage > {Fraction(8311, 10000)}, transition >= {transition}, D+ <= {1 - gap}")
-    assert coverage > Fraction(8311, 10000)
+    print(f"coverage > {Fraction(8312, 10000)}, transition >= {transition}, D+ <= {1 - gap}")
+    assert coverage > Fraction(8312, 10000)
 
 
 def check_bundle_floor():
