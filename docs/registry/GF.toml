@@ -2423,7 +2423,7 @@ statement = "For every integer radix b≥2, rational r≠0 and s, and target wor
 scope = "Lean checks phase coverage by the rational grid, verification of endpoints and same-window counting for a supplied certificate, including the example of 001 in x/3. The existence construction for all target words and the Lambert deductions are paper proofs. The Lambert applications inherit the published prime-sieve inputs. Positivity survives even when the actual marginal changes."
 lean = ["NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_affine_certificate", "NormalityChecker.Phase35AffineCertificate.EndpointRow.sound", "NormalityChecker.Phase35AffineCertificate.shift_rat_mem_phases", "NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_delays", "NormalityChecker.Phase35AffineCertificate.completeWordCount_div_three_001"]
 proof = ["notes/phase35/affine-transfer.md", "notes/phase35/formal-affine.md"]
-inputs = ["The existing arithmetic word counts in GF-131 and GF-134 for the Lambert applications only."]
+inputs = ["GF-134 and the Phase 34 mixed-family midpoint argument supply the arithmetic word counts. The spacer inequality in the GF-131 proof aligns the mixed-family counts in power radices."]
 computation = ["scripts/phase35_affine_transfer.py"]
 related = ["GF-58", "GF-77", "GF-114", "GF-131", "GF-134"]
 

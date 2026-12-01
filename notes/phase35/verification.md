@@ -29,6 +29,17 @@ The standard driver checks Python regressions, the Lean build and selected theor
 
 The new kernel checks cover the finite resonance prefix geometry and the implication certified by supplied affine endpoints. The general affine certificate construction, infinite digit laws and other asymptotic deductions use the written proofs and their named inputs. Exact finite checks do not establish an infinite word-frequency law. Cross-model review is not independent human peer review. [Formal resonance](formal-resonance.md) · [Formal affine implication](formal-affine.md) · [Assignment dispositions](research-ledger.md)
 
+## Exact Hail receipt
+
+The full gate passed at research commit `0acb7484555c40ce0429fb73cda10b2de04f071f`, tree `eb2934a3e9a9f0711683219e779bd9f2f536957b`. The following documentation commit records the independent review dispositions and corrects the cited source scope for the affine deductions and the denominator wording for the BBP prefix. Its Lean sources, test code and dependency pins are identical to those at the full-gate commit.
+
+- Hail passed 257 Python regressions, the 8,852-job Lean build, the audit of 3,246 declarations, all 292 source-module kernel replays and the separate root replay. The 2,640 public declaration entries regenerated without changes.
+- All 37 arithmetic and atlas replay scripts passed, including five Phase 35 scripts. The exact inventory checked 17 selected constraints, eight compatibility edges and all 50 entries in the fixed classical scan.
+- Strict portal verification covered 355 registered results through GF-175, 300 Markdown files and 18 reproducible figure variants. The atlas has 45 expansions, 69 barriers, 28 convergence frontiers and 17 observables. The fixed 50 classical and 27 arithmetic-family roster entries and their status fields passed comparison against Phase 34.
+- The strict site build produced 35 files. Citation and bibliography checks passed. The archival check verified the source companions, SHA-256 digests, history and pins for all 15 manuscripts. The recovered Sonnet layout was also checked at 360 pixels for overview, results, tools, progress and a manuscript page. The rendered result and overview equations had no horizontal clipping. [Preview record](design-review.md)
+
+Hail retains the full transcript in `~/phase35-integration.u41lEWrw/run-full-0acb7484555c40ce0429fb73cda10b2de04f071f.log`, alongside the detailed verification and certificate logs in the `full-0acb7484555c40ce0429fb73cda10b2de04f071f` directory.
+
 ## Read the preview
 
 Build from the pushed research revision with `--source-ref` set to that revision so the unpublished proof paths resolve. Open `site/index.html` to navigate the generated pages. Verify the README on GitHub on the pushed branch separately from the site’s native MathML output. [Site build](../../docs/site.md#build-it-locally) · [Sonnet design and rendered evidence](design-review.md)

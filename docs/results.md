@@ -3428,7 +3428,7 @@ For every integer radix b≥2, rational r≠0 and s, and target word w, an exact
 - **Lean:** [`completeWordCount_le_of_affine_certificate`](../NormalityChecker/Phase35AffineCertificate.lean#L186) · [`sound`](../NormalityChecker/Phase35AffineCertificate.lean#L47) · [`shift_rat_mem_phases`](../NormalityChecker/Phase35AffineCertificate.lean#L122) · [`completeWordCount_le_of_delays`](../NormalityChecker/Phase35AffineCertificate.lean#L159) · [`completeWordCount_div_three_001`](../NormalityChecker/Phase35AffineCertificate.lean#L205)
 - **Fully qualified:** `NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_affine_certificate`, `NormalityChecker.Phase35AffineCertificate.EndpointRow.sound`, `NormalityChecker.Phase35AffineCertificate.shift_rat_mem_phases`, `NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_delays`, `NormalityChecker.Phase35AffineCertificate.completeWordCount_div_three_001`
 - **Proof:** [affine-transfer.md](../notes/phase35/affine-transfer.md) · [formal-affine.md](../notes/phase35/formal-affine.md)
-- **External inputs:** The existing arithmetic word counts in GF-131 and GF-134 for the Lambert applications only.
+- **External inputs:** GF-134 and the Phase 34 mixed-family midpoint argument supply the arithmetic word counts. The spacer inequality in the GF-131 proof aligns the mixed-family counts in power radices.
 - **Computation:** [phase35_affine_transfer.py](../scripts/phase35_affine_transfer.py)
 - **Related:** [GF-58](#gf-58) · [GF-77](#gf-77) · [GF-114](#gf-114) · [GF-131](#gf-131) · [GF-134](#gf-134)
 

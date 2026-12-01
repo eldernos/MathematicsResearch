@@ -135,7 +135,7 @@ Let $A_m=\sum_{k=0}^{m-1}16^{-k}B_k$ denote the lower BBP truncation as in GF-14
 v_2(16^{m-1}A_m)=v_2(m).
 ~~~
 
-In particular its reduced denominator has exactly $4(m-1)-v_2(m)$ factors of 2. At any native hexadecimal shift $n\ge m=m(n)$ the rational number $16^n A_m$ has odd denominator and exact numerator valuation $4(n-m+1)+v_2(m)$. On the explicit GF-148 hold at $n=2^{2u-3}+u-3$, the latter valuation is $6u-11$. [GF-90 row polynomial](../phase30/pi-factorial-algebraic.md#prime-local-contributions-and-joint-innovations) · [GF-148 hold law](../phase34/classical.md#calibration-and-the-actual-crossing-observable)
+In particular the reduced denominator of the unscaled prefix $A_m$ has exactly $4(m-1)-v_2(m)$ factors of 2. The scaled value $16^{m-1}A_m$ has odd reduced denominator. At any native hexadecimal shift $n\ge m=m(n)$ the rational number $16^n A_m$ has odd denominator and exact numerator valuation $4(n-m+1)+v_2(m)$. On the explicit GF-148 hold at $n=2^{2u-3}+u-3$, the latter valuation is $6u-11$. [GF-90 row polynomial](../phase30/pi-factorial-algebraic.md#prime-local-contributions-and-joint-innovations) · [GF-148 hold law](../phase34/classical.md#calibration-and-the-actual-crossing-observable)
 
 Use the row polynomial at arbitrary $k\in\mathbb Z_2$,
 

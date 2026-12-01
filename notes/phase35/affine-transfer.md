@@ -8,7 +8,7 @@ Let $b\ge2$ be an integer and use canonical base-$b$ digits, with the terminatin
 C_b(v;x;N,H)\le R\,C_b(w;rx+s;N,H)
 ~~~
 
-for every $x,N,H$. The witness and bounded delays are computable by rational arithmetic. The Phase 34 Lambert word laws extend to rational-affine images. A separate weaker hypothesis gives all rational-affine images of squarefree-index Lambert values strict upper discrepancy below one on prefixes and the same moving windows.
+for every $x,N,H$. The witness and bounded delays are computable by rational arithmetic. The Phase 34 Lambert word laws extend to nonconstant rational-affine images. A separate weaker hypothesis gives all nonconstant rational-affine images of squarefree-index Lambert values strict upper discrepancy below one on prefixes and the same moving windows.
 
 Baseline `29eb2f6c21a249be0c35cd488836c3590c12cff6`. The existence construction and asymptotic arguments are **Paper proof**. Lean verifies the finite implication from a supplied endpoint certificate, and the script checks individual instances as **Finite certificate** evidence. The Lambert applications use the stated Phase 34 proofs and published analytic inputs. Cross-model review is not independent human peer review. [Lean scope](formal-affine.md) · [Phase 34 arithmetic proof](../phase34/marked-lambert.md) · [GF-131 and GF-134–135](../../docs/registry/GF.toml)
 
@@ -92,7 +92,7 @@ Fix $k,s_0\ge1$ and $7/12<\alpha\le1$. Put $Q=2^k$ and use observation radix $2^
 - $\sum_{(n,M)=1}(Q^n-1)^{-1}$ for fixed $M\ge1$, including $E_{\rm odd}(Q)$ for $M=2$.
 - The mixed family in the Phase 34 proof, with indices squarefree outside a fixed nonempty finite set of primes.
 
-The third and fourth cases use the coefficient variants in that proof. First apply GF-131 to the binary windows $(s_0N,s_0H)$, which satisfy the same exponent condition. Then apply the padded certificate in the observation radix, retaining the full window at $\alpha=1$ as well. A proportional late window fits in each sufficiently long prefix. The arithmetic input gives positive constants, with the affine loss given by the certificate. The constants and onsets depend on the analytic input in GF-134. [Phase 34 coefficient variants](../phase34/marked-lambert.md#exact-midpoints-and-coefficient-comparisons) · [GF-131 power-radix alignment](../phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows)
+GF-134 already gives the ordinary, signed and coprime-index cases in the observation radix. The mixed family follows from the separate Phase 34 midpoint construction using a marked prime in its finite exceptional set. Use the spacer inequality from the GF-131 proof to transfer its binary counts from the windows $(s_0N,s_0H)$ to the observation radix, including at $\alpha=1$. The padded affine certificate then applies to each family in that radix. A proportional late window fits in each sufficiently long prefix. The constants and onsets depend on the corresponding arithmetic input. [Phase 34 coefficient variants](../phase34/marked-lambert.md#exact-midpoints-and-coefficient-comparisons) · [Power-radix spacer inequality](../phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows)
 
 For concrete sums, the assertions apply to every nonzero rational scaling of every fixed tail $\sum_{n>h}(Q^n\pm1)^{-1}$, with $h$ fixed. The omitted terms are rational, including non-dyadic translations such as the first term for ordinary $Q=4$ or signed $Q=8$. Two further identities are
 
@@ -101,7 +101,7 @@ E_{\rm odd}(Q)-E_+(Q)=E(Q^2),\qquad
 E(Q)-E_+(Q)=2E(Q^2).
 ~~~
 
-These follow from $1/(t+1)=1/(t-1)-2/(t^2-1)$ and deleting the even indices from the ordinary sum. The normalized gap $Z=(E_{\rm odd}(2)-E_+(2))/3$ equals $E(4)/3$. The binary pair $(E(4),Z)$ has a positive lower joint frequency of `01` in the first coordinate with `001` in the second, since $t\in(1/8,1/6)$ satisfies those cylinder conditions for $(3t,t)$. The pair with `00` in the first coordinate and `001` in the second is impossible since $3[1/8,1/4)$ misses $[0,1/4)$. The four added terms in the transition row each have positive lower frequency on the actual $Z$ windows. For signed $k\ge3$, GF-58 and GF-66 also give nonnormality of every rational-affine image in each fixed radix $2^{s_0}$. Together these prove **disjunctive nonnormality** for those images. Full nonnormality uses the existing kernel theorems. [Expansion atlas](../../docs/atlas/expansions.toml) · [GF-58 and GF-66](../../docs/registry/GF.toml)
+These follow from $1/(t+1)=1/(t-1)-2/(t^2-1)$ and deleting the even indices from the ordinary sum. The normalized gap $Z=(E_{\rm odd}(2)-E_+(2))/3$ equals $E(4)/3$. The binary pair $(E(4),Z)$ has a positive lower joint frequency of `01` in the first coordinate with `001` in the second, since $t\in(1/8,1/6)$ satisfies those cylinder conditions for $(3t,t)$. The pair with `00` in the first coordinate and `001` in the second is impossible since $3[1/8,1/4)$ misses $[0,1/4)$. The four added terms in the transition row each have positive lower frequency on the actual $Z$ windows. For signed $k\ge3$, GF-66 gives nonnormality in each fixed radix $2^{s_0}$ and GF-58 transfers it to each nonconstant rational-affine image. The positive-frequency transfer supplies disjunctivity of those same images. [Expansion atlas](../../docs/atlas/expansions.toml) · [GF-58 and GF-66](../../docs/registry/GF.toml)
 
 ### Squarefree-index Lambert values and discrepancy
 
@@ -148,5 +148,5 @@ The exact script on Hail checks 564 branch rows, 1,800 affine window inequalitie
 Suggested registry records, with identifiers assigned on integration:
 
 - **Lean-supported paper proof**, principal. Rational-affine preservation of positive lower word frequencies on the same prefixes and moving windows, with the finite witness inequality and GF-134 applications. Lean checks a supplied certificate's implication and the existence proof is written.
-- **Paper proof**, principal. Infinite-support preservation and strict discrepancy for all rational-affine images of squarefree-index dyadic Lambert values, including a quantitative moving-window inequality. Arithmetic input GF-135, with nonnormality for $k\ge2$ via GF-132 and GF-58.
+- **Paper proof**, principal. Infinite-support preservation and strict discrepancy for all nonconstant rational-affine images of squarefree-index dyadic Lambert values, including a quantitative moving-window inequality. Arithmetic input GF-135, with nonnormality for $k\ge2$ via GF-132 and GF-58.
 - **Paper proof**. Exact marked support and admissible joint words for affine coordinates, and the factor-three stationary transition identity and finite row. Related to GF-76, GF-77, GF-100 and GF-131. The rational arc verifier is **Finite certificate** evidence.
