@@ -406,16 +406,17 @@ def papers_page(papers, base):
     for p in current:
         ax = alphaxiv_record(p.get("metadata"))
         rows.append(f'<tr><th scope="row">{esc(p["number"])}</th>'
-                    f'<td><a href="{esc(slug(p))}/index.html">{esc(p["title"])}</a></td>'
-                    f'<td>{esc(p["version"])}</td><td>{esc(portal.paper_label(p))}</td>'
-                    f'<td>{link(ax, "alphaXiv") if ax else ""}</td></tr>')
+                    f'<td class="name" data-label=""><a href="{esc(slug(p))}/index.html">{esc(p["title"])}</a></td>'
+                    f'<td data-label="Version">{esc(p["version"])}</td>'
+                    f'<td data-label="Status">{esc(portal.paper_label(p))}</td>'
+                    f'<td data-label="Preprint server">{link(ax, "alphaXiv") if ax else ""}</td></tr>')
     body = f"""
 <h1>Papers and manuscript candidates</h1>
 <p class="lede">Ten preprint drafts hold the longer arguments. None has been peer reviewed.</p>
 <p>Each current manuscript has its own page with the abstract, a verification map that ties each theorem to its evidence label and Lean declarations, a claim-to-source ledger for priority, a citation, and a PDF whose SHA-256 digest is recorded in the repository. Earlier versions stay unchanged at their release tags.</p>
 <p>{link(f"{REPO}/releases/tag/{portal.CANDIDATE_TAG}", "Archived manuscript release")} · {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} · {repo_link("papers/RELEASES.md", "All manuscript versions")} · {repo_link("papers/ARCHIVING.md", "Archiving and citation")}</p>
 <div class="scroll" role="region" aria-label="Manuscript table" tabindex="0">
-<table><thead><tr><th scope="col">No.</th><th scope="col">Manuscript</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Preprint server</th></tr></thead>
+<table class="records"><thead><tr><th scope="col">No.</th><th scope="col">Manuscript</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Preprint server</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
 <p class="small">An alphaXiv link marks a manuscript that the owner posted there. alphaXiv screens submissions, and screening is not peer review.</p>
 

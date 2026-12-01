@@ -558,8 +558,10 @@ def progress_page(results, base):
     unresolved = [e for e in constants if e["cohort"] == "unresolved"]
     rows = portal.bench_cohort_counts(constants)
     obj_rows = "".join(
-        f'<tr><th scope="row">{esc(label)}</th><td class="num">{len(ctrl)}</td><td class="num">{len(unres)}</td>'
-        f'<td class="num">{len(repo)}</td><td class="num">{len(ext)}</td></tr>'
+        f'<tr><th scope="row">{esc(label)}</th><td class="num" data-label="Controls (of {len(control)})">{len(ctrl)}</td>'
+        f'<td class="num" data-label="Unresolved targets (of {len(unresolved)})">{len(unres)}</td>'
+        f'<td class="num" data-label="By repository result">{len(repo)}</td>'
+        f'<td class="num" data-label="By external input">{len(ext)}</td></tr>'
         for label, ctrl, unres, repo, ext in rows)
     decided = [e for e in unresolved if e["full_normality"] != "open"]
     quantitative = [e for e in unresolved if e["full_normality"] == "open"
@@ -587,7 +589,7 @@ def progress_page(results, base):
 <p>The status of a benchmark changes only when a registered result or a named published theorem establishes it, never because of a finite computation, a conditional theorem or a heuristic.</p>
 
 <h2 id="objectives">Progress by objective</h2>
-<div class="scroll" role="region" aria-label="Progress by objective" tabindex="0"><table>
+<div class="scroll" role="region" aria-label="Progress by objective" tabindex="0"><table class="records">
 <thead><tr><th scope="col">Objective</th><th scope="col" class="num">Controls (of {len(control)})</th><th scope="col" class="num">Unresolved targets (of {len(unresolved)})</th><th scope="col" class="num">By repository result</th><th scope="col" class="num">By external input</th></tr></thead>
 <tbody>{obj_rows}</tbody></table></div>
 <p class="small">Objective 4 counts constants with a proved barrier. {repo_link("docs/benchmarks/progress.md", "The generated progress document")} keeps every per-radix record, the pre-program classification of each control and the counts by category.</p>
@@ -879,8 +881,10 @@ def tools_page(results, base):
         target = f"#tool-{r['mechanism']}" if r["mechanism"] in {u["id"] for u in data["utility"]} \
             else f"#{r['mechanism']}"
         route_rows.append(
-            f'<tr><td>{md_inline(r["have"])}</td><td><a href="{target}">{md_inline(r["use"])}</a></td>'
-            f'<td>{md_inline(r["gives"])}</td><td class="dim">{md_inline(r["stops"])}</td></tr>')
+            f'<tr><th scope="row">{md_inline(r["have"])}</th>'
+            f'<td data-label="Use"><a href="{target}">{md_inline(r["use"])}</a></td>'
+            f'<td data-label="It can give">{md_inline(r["gives"])}</td>'
+            f'<td class="dim" data-label="It stops at">{md_inline(r["stops"])}</td></tr>')
     mech_html = []
     for m in data["mechanism"]:
         evid = " ".join(f'{result_link(rid)} {ev(s)}' for rid, s in mechanism_evidence(m, reg))
@@ -911,7 +915,7 @@ def tools_page(results, base):
 <div class="notice warn" role="note">No tool here decides whether a given constant is normal. Each proof mechanism proves a stated conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the finite data you give it. A finite computation is never evidence for a limit statement.</div>
 <h2 id="find">Find a method</h2>
 <p>Start from what you have.</p>
-<div class="scroll" role="region" aria-label="Methods by starting point" tabindex="0"><table>
+<div class="scroll" role="region" aria-label="Methods by starting point" tabindex="0"><table class="records stack">
 <thead><tr><th scope="col">You have</th><th scope="col">Use</th><th scope="col">It can give</th><th scope="col">It stops at</th></tr></thead>
 <tbody>{''.join(route_rows)}</tbody></table></div>
 <p class="small">The {repo_link('notes/phase35/classical-compatibility.md', 'classical benchmark scan')} starts from a constant. The {repo_link('notes/phase35/constraint-synthesis.md', 'constraint inventory')} connects each representation to available tools, compatible arithmetic inputs and missing hypotheses.</p>

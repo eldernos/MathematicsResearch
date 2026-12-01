@@ -37,10 +37,10 @@ python3 scripts/research_tools.py digits 00101101 --radix 2 --width 3 --orbit-pr
 ```
 
 - **Input.** A finite digit string and its radix; a word width; optionally a precision for the orbit points.
-- **It reports.** Digit and word counts, transition frequencies, empirical Shannon entropy in bits, collision probability, and optional bounds on the discrepancy of the supplied prefix's orbit.
+- **It reports.** Counts and exact frequencies of single digits, pairs and words of the chosen width, the collision probability of each, empirical Shannon entropy in bits, and, with an orbit precision, an enclosure for the discrepancy of the first shifts.
 - **Guarantee.** Counts, collision probabilities and discrepancy bounds use exact arithmetic. Entropy is a floating-point approximation.
 - **Where it fails.** A finite statistic is never evidence for a limit. The tool cannot say whether a constant is normal, and it cannot extend a string beyond its input.
-- **Example.** 00101101 in radix 2, word width 3. Worked by hand: four 0s and four 1s. The six overlapping words of width 3 are 001, 010, 101, 011, 110 and 101, so 101 occurs twice and every other word once. The command's exact output format is documented in the CLI note.
+- **Example.** 00101101 in radix 2, word width 3. Four 0s and four 1s. The six overlapping words of width 3 are 001, 010, 101, 011, 110 and 101, so 101 occurs twice and every other word once. With four-digit orbit points the exact extreme discrepancy of the five truncated points is 7/20, which places the discrepancy of the true shifts in [9/40, 19/40]. The field names are in the command-line note.
 - [Script](../scripts/research_tools.py)
 
 ### Stationary constraint certificate verifier
@@ -52,7 +52,7 @@ python3 scripts/research_tools.py stationary INPUT.json
 ```
 
 - **Input.** A JSON file with a finite word distribution, arithmetic frequency inequalities and, optionally, a rational dual certificate.
-- **It reports.** Whether the masses are nonnegative and normalized, whether the stationarity equalities hold, whether each lower and upper word-frequency bound holds, whether the law is feasible and whether a claimed dual certificate proves the stated bound.
+- **It reports.** The certified claim: a feasible law, an exact minimum of a cylinder frequency, or an exact infeasibility contradiction. An input that fails any exact check is rejected with an error.
 - **Guarantee.** Checks run in exact rational arithmetic on the supplied data. A passed dual certificate proves the bound for every finite law satisfying the same linear constraints, up to the stated endpoint allowances.
 - **Where it fails.** A feasible finite law is not an arithmetic realization. It does not show that any real number has those frequencies, and two limit statements about different subsequences cannot be combined as simultaneous constraints.
 - **Example.** A binary stationary law with frequency at least 1/4 for 01, with the rational certificate from the command-line note. The verifier checks that 10 has minimum frequency 1/4, using stationarity and a law realizing equality.
@@ -68,10 +68,10 @@ python3 scripts/research_tools.py frontier --example ln2 --levels 8
 ```
 
 - **Input.** A built-in example (`ln2`, `cycle` or `champernowne`) with a number of levels, or a JSON array of rationals given with `--input`.
-- **It reports.** Scaled residual bounds, integer-prefix corrections, innovation symbols, certified digits, forced and allowed words, and the positions that remain unresolved.
+- **It reports.** The enclosure of the common real, and for each level the scaled residual bounds, the prefix corrections, the innovation symbol and, once the level reaches the word width, the allowed words and the forced word when there is only one.
 - **Guarantee.** Exact rational arithmetic. A word reported as forced applies to every real in the intersection of the calibrated closed enclosures. The built-in examples use a periodic control, binary Champernowne and ln 2.
 - **Where it fails.** The tool never uses unknown true digits as input. Unresolved positions stay unresolved, and a finite run says nothing about the digit frequencies of ln 2, π or *e*. The phase laws of [GF-90](results.md#gf-90) leave those open.
-- **Example.** `--example ln2 --levels 8`. The first eight Taylor levels of ln 2, decoded as a finite table of certified digits, innovations and unresolved positions.
+- **Example.** `--example ln2 --levels 8`. The enclosure and a per-level table for the first eight Taylor levels of ln 2. A level whose allowed words are not unique reports no forced word.
 - [Script](../scripts/research_tools.py)
 - **Related results.** [GF-84](results.md#gf-84) · [GF-85](results.md#gf-85) · [GF-86](results.md#gf-86) · [GF-88](results.md#gf-88)
 
@@ -84,7 +84,7 @@ python3 scripts/research_tools.py arrivals --example ordinary --length 12 --stre
 ```
 
 - **Input.** A built-in Lambert example (`ordinary` or `squarefree`) with a length and a stretch, or a JSON array of coefficients given with `--input`.
-- **It reports.** Raw arrivals by column, coincident columns, grouped collisions, carry propagation, the completed finite digit contributions and an exact conservation check.
+- **It reports.** For each column the raw arrivals, the raw mass, the carry in, the digit and the carry out, the coincident columns, the integer part, the fractional digits, the exact sum and an exact conservation check.
 - **Guarantee.** Exact integer arithmetic checks equality between the weighted raw sum and the completed finite value.
 - **Where it fails.** A finite experiment illustrates the collision structure. It is not the asymptotic many-source theorem, and it proves no frequency for the infinite series.
 - **Example.** `--example ordinary --length 12 --stretch 2`. The first twelve arrivals of the ordinary series at stretch 2, with their coincident columns and carries.
