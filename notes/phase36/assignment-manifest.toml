@@ -46,7 +46,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-cd-sol"
-status = "running"
+status = "recovered"
+note = "Transient Codex 400 Bad Request during final Hail rerun; full note and script recovered intact from worktree t3-44c8d306-9ad8a102bb021a8a and verified."
 deliverables = ["notes/phase36/w1-squarefree-signed-sol.md", "scripts/phase36_squarefree_signed_sol.py"]
 
 [[assignment]]
@@ -103,7 +104,8 @@ model = "codex/gpt-6.2-sol"
 effort = "xhigh"
 isolation = "worktree"
 task_id = "node:delegated-task:command%3Amcp%3A2c34733e-67e4-46d7-9f7e-11f8c3b38113%3Adelegate-task%3Aphase36-w1-jk-sol"
-status = "running"
+status = "recovered"
+note = "Transient Codex 400 Bad Request right before commit; full note and script recovered intact from worktree t3-acccd5cb-0bd4fef791c8967b and verified."
 deliverables = ["notes/phase36/w1-cap2-reciprocal-sol.md", "scripts/phase36_cap2_reciprocal_sol.py"]
 
 [[assignment]]

@@ -13,12 +13,12 @@ Phase 36 starts from the verified Phase 35 head `4f395ec6d521132d9c0a890c9ed2c08
 | `W1-A-Gemini` | Track A (Global constraint closure) | Gemini 4 Neon High | Main Phase 36 branch | `in_progress` | `notes/phase36/constraint-closure.md`, `scripts/phase36_constraint_closure.py` |
 | `W1-B-Sol` | Track B (Ordinary E(4)/E(2) analytic) | GPT-6.2 Sol xhigh | Worktree | `completed (436feabe)` | `notes/phase36/w1-lambert-ordinary-sol.md`, `scripts/phase36_lambert_ordinary_sol.py` |
 | `W1-B-Sonnet` | Tracks B & D (Structural/transducer/LP) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/w1-lambert-structural-sonnet.md`, `scripts/phase36_lambert_structural_sonnet.py` |
-| `W1-CD-Sol` | Tracks C & D (Squarefree diagonal & signed analytic) | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/w1-squarefree-signed-sol.md`, `scripts/phase36_squarefree_signed_sol.py` |
+| `W1-CD-Sol` | Tracks C & D (Squarefree diagonal & signed analytic) | GPT-6.2 Sol xhigh | Worktree | `recovered & verified` | `notes/phase36/w1-squarefree-signed-sol.md`, `scripts/phase36_squarefree_signed_sol.py` |
 | `W1-E-Sol` | Track E (ln 2 analytic: Taylor mean, growing-D, CR-07) | GPT-6.2 Sol xhigh | Worktree | `completed (4a9e8bac)` | `notes/phase36/w1-log2-analytic-sol.md`, `scripts/phase36_log2_analytic_sol.py` |
 | `W1-E-Sonnet` | Track E (ln 2 creative representations & multi-clock entropy) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/w1-log2-creative-sonnet.md`, `scripts/phase36_log2_creative_sonnet.py` |
 | `W1-FG-Sol` | Tracks F & G (e factorial escape, pi, zeta(3), quadratics) | GPT-6.2 Sol xhigh | Worktree | `recovered & verified` | `notes/phase36/w1-classical-efg-sol.md`, `scripts/phase36_classical_efg_sol.py` |
 | `W1-HI-Sonnet` | Tracks H & I (Cyclotomic spectra, deterministic transfer, entropy floor) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/w1-spectra-transfer-sonnet.md`, `scripts/phase36_spectra_transfer_sonnet.py` |
-| `W1-JK-Sol` | Tracks K & J (Reciprocal Stoneham/Lambert, E_2^2, cap-two windows) | GPT-6.2 Sol xhigh | Worktree | `running` | `notes/phase36/w1-cap2-reciprocal-sol.md`, `scripts/phase36_cap2_reciprocal_sol.py` |
+| `W1-JK-Sol` | Tracks K & J (Reciprocal Stoneham/Lambert, E_2^2, cap-two windows) | GPT-6.2 Sol xhigh | Worktree | `recovered & verified` | `notes/phase36/w1-cap2-reciprocal-sol.md`, `scripts/phase36_cap2_reciprocal_sol.py` |
 | `W1-L-Sonnet` | Track L (Literature/Menon audit & 50-constant exploratory scan) | Claude Sonnet 5.5 High | Worktree | `running` | `notes/phase36/w1-literature-exploratory-sonnet.md`, `scripts/phase36_exploratory_sonnet.py` |
 | `W1-D-Gemini` | Track D+ ($E_+(2^k)$ binary simple nonnormality & 1/3 asymptotic law) | Gemini 4 Neon High | Worktree | `running` | `notes/phase36/w1-eplus-simple-nonnormality-gemini.md`, `scripts/phase36_eplus_asymmetry.py` |
 
