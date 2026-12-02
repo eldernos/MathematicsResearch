@@ -13,6 +13,7 @@ from phase29_constraint_synthesis import (
     shift_polytope, simplex_min, verify_lp_infeasible, verify_lp_optimal,
 )
 from phase36_constraint_closure import build_binary_carry_polytope, sub_step
+import representation_synthesis
 
 
 DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -32,12 +33,12 @@ def rational(value):
     raise ValueError("use an integer or a rational string such as '2/3'")
 
 
-def load_json(path):
+def load_json(path, **decoder):
     with Path(path).open("rb") as file:
         data = file.read(2_000_001)
     if len(data) > 2_000_000:
         raise ValueError("the input file exceeds 2 MB")
-    return json.loads(data)
+    return json.loads(data, **decoder)
 
 
 def word_text(word):
@@ -492,6 +493,14 @@ def main(argv=None):
     closure.add_argument("--block-length", type=int, default=4)
     closure.add_argument("--signed-density")
     closure.add_argument("--test-simple-normal", action="store_true")
+    synthesis = commands.add_parser("synthesis", help="check exact Phase 38 representation certificates")
+    actions = synthesis.add_subparsers(dest="action", required=True)
+    actions.add_parser("templates", help="list graph templates and registry hypotheses").add_argument("--id")
+    explain = actions.add_parser("explain", help="trace routes from a graph node")
+    explain.add_argument("target")
+    explain.add_argument("--to")
+    for action in ("match", "rewrite", "cancel", "group", "partition", "residual"):
+        actions.add_parser(action).add_argument("input", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -499,6 +508,16 @@ def main(argv=None):
             result = analyze_digits(args.sequence, args.radix, args.width, args.orbit_precision)
         elif args.command == "stationary":
             result = verify_stationary(load_json(args.input))
+        elif args.command == "synthesis":
+            if args.action == "templates":
+                spec = {"id": args.id} if args.id else {}
+            elif args.action == "explain":
+                spec = {"target": args.target, "to": args.to}
+            else:
+                spec = load_json(args.input, parse_float=representation_synthesis.reject_inexact,
+                                 parse_constant=representation_synthesis.reject_inexact,
+                                 object_pairs_hook=representation_synthesis.unique_object)
+            result = representation_synthesis.run(args.action, spec)
         elif args.command == "closure":
             if args.mode == "carry":
                 result = analyze_carry_closure(
