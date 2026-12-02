@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Phase 40 Wave I, Tracks A and D, W1-A-Sonnet: critical squarefree E*(2), carry dual, recovery sandwich, dither barrier.
 
-Pure standard library, exact int / Fraction arithmetic only.  Zero floats, no true division outside fdiv/qdiv
-(AST audited, section 0).  Companion of notes/phase40/w1-critical-squarefree-sonnet.md.  Last section checks
-that every number printed in the SUMMARY block occurs verbatim in that note.
+Pure standard library, exact int / Fraction arithmetic only.  Zero float literals in this script, no true division
+outside fdiv/qdiv (script-local AST audit, section 0; the audit does NOT cover the transitive stdlib import closure:
+CPython's fractions.py contains float fallback paths that int/Fraction operands do not take).  Companion of
+notes/phase40/w1-critical-squarefree-sonnet.md.  Last section checks that every string of the SUMMARY block occurs as a
+substring of that note (an occurrence check of listed strings, not a check of every number in the note).
 
 Conventions (identical to Phase 39):  A_j = #{m >= 1 : m - omega(m) = j} (all positive integers m, so E*(2) = sum_j A_j 2^-j),
 carry recurrence A_j + c_j = d_j + 2 c_{j-1}, V_W = sum_{i<=W} 2^(W-i) A_{j+i}, F_W = floor(V_W / 2^W).
@@ -178,8 +180,9 @@ def ast_audit():
         if isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] not in GOOD_IMPORTS:
             bad.append("module import %s" % node.module)
     ok(not bad, "AST audit: " + "; ".join(bad[:6]))
-    print("  audited %d AST nodes: 0 floats/complex, 0 stray '/', 0 unsafe calls, imports within %s" %
+    print("  audited %d script-local AST nodes: 0 float/complex literals, 0 stray '/', 0 unsafe calls, imports within %s" %
           (count, sorted(GOOD_IMPORTS)))
+    print("  scope: script source only; stdlib internals (fractions.py float fallbacks) are not audited, int/Fraction operands are type-checked in eq/le/lt")
 
 
 # ---------------------------------------------------------------------------
@@ -563,6 +566,8 @@ def iid_models():
         ub = zero_run_pos_carry(q, nu, 12 - mm) + k * Fr(1, 1 << 12)
         le(z12, eps, name + ": z_12 <= eps_12")
         le(eps, ub, name + ": eps_12 <= z_{12-m} + kappa 2^-12")
+        # the necessary lower test is NOT an equivalence: strict inequality z_12 < eps_12 at the same width
+        lt(z12, eps, name + ": z_12 < eps_12 strictly, so a tolerance in [z_12, eps_12) passes the necessary test but fails recovery")
         print("  sandwich W=12 %-10s: z_12 = %s <= eps_12 = %s <= %s  (m = %d)" % (name, dec(z12, 9), dec(eps, 9), dec(ub, 9), mm))
         key("z12_" + name, dec(z12, 9))
         key("eps12_" + name, dec(eps, 9))
@@ -574,8 +579,14 @@ def iid_models():
     eps_old = Fr(6497973595, 10 ** 12)                     # Phase 39 W3: eps_W <= 0.006497973595 at W = 100611128
     tail7 = Fr(223, 10 ** 7)                               # E(A-128)_+ < 0.0000223 (m = 7)
     ok(W_new >= 100, "W_new large")
-    le(Fr(1, 1 << 100), Fr(1, 10 ** 30), "2^-100 <= 10^-30")
-    eps_new = eps_old + tail7 + Fr(1, 10 ** 30)             # 2^-W_new <= 2^-100
+    # H5 bounds the displayed expression eps_W <= 2^-W + 2^(H-W) + f+_{0^H} with W = H + 32 (Lambert note 2.2), so
+    # f+_{0^H} <= eps_old - 2^-32 - 2^-W_old < eps_old - 2^-32.  Sandwich with m = 7 and kappa <= 1:
+    #   eps_{H+7} <= f+_{0^H} + E(A-128)_+ + 2^-(H+7) <= eps_old - 2^-32 + tail7 + 2^-100.
+    eq(W_old - H_rec, 32, "W = H + 32 in the Phase 39 recovery bound")
+    f_plus = eps_old - Fr(1, 1 << 32)                       # upper bound for f+_{0^H} (the omitted 2^-W_old only helps)
+    ok(f_plus > 0, "f+ bound positive")
+    eps_new = f_plus + tail7 + Fr(1, 1 << 100)             # 2^-(H+7) <= 2^-100
+    lt(eps_new, Fr(6520274, 10 ** 9), "recovery budget eps_{H+7} < 0.006520274")
     print("  arithmetic recovery budget: W = H + 7 = %d (was %d, saving %d columns); eps <= %s (was %s)" %
           (W_new, W_old, W_old - W_new, decc(eps_new, 9), decc(eps_old, 9)))
     key("W_new", str(W_new))
@@ -722,6 +733,18 @@ def lp_ladder(laws):
     eq(res2["hi"], Fr(7196, 10000), "q5 width 2: sup = 0.7196")
     key("q5_w2_inf", "0.4044")
     key("q5_w2_sup", "0.7196")
+    # Prop 3.2 hypotheses: (i) the mean-one hypothesis on the raw marginal is needed.  rho_1 = delta_0 gives a feasible
+    # zero-carry LP (optimum 0) but the class S(rho_1) is empty because E A = 0 != 1.
+    res0 = window_lp(1, [Fr(1)], 1)
+    eq(res0["lo"], Fr(0), "zero-word marginal: LP is feasible with optimum 0")
+    eq(res0["hi"], Fr(0), "zero-word marginal: LP optimum 0 (both extremes)")
+    raw_mean0 = sum((v[0] * p for v, p in zip(res0["var"], res0["x_lo"])), Fr(0))
+    eq(raw_mean0, Fr(0), "zero-word marginal has raw mean 0, so no law of the class S (E A = 1) has this marginal")
+    ok(raw_mean0 != 1, "mean-one hypothesis is violated by the zero word")
+    # (ii) the LP is exact for the recurrence class as defined, not for genuine carries: A = 1, c = 0, d = 1 solves the
+    # recurrence A + c = d + 2c while T = sum 2^-i = 1 has floor(T) = 1 != c.
+    eq(1 + 0, 1 + 2 * 0, "constant law A=1, c=0, d=1 solves the recurrence")
+    eq(sum((Fr(1, 1 << i) for i in range(1, 61)), Fr(0)) + Fr(1, 1 << 60), Fr(1), "T = sum 2^-i = 1, floor(T) = 1 != 0")
     return out
 
 
@@ -741,6 +764,27 @@ def dither_checks(laws, kap):
         m1, m2 = moments(q)
         print("  %-12s mean %s second moment %s  kappa = 1/2  all 62 words of length <= 5 exactly uniform" %
               (name, m1, m2))
+    # kappa = 1/2 does NOT characterize normality: the uniform-phase genuine raw cycle (0,2) has carries 0,1 alternating
+    # (kappa = 1/2) and an alternating digit sequence 0101.. in which neither 00 nor 11 ever occurs.
+    cyc = [0, 2]
+    c_a = periodic_carries(cyc, 0)
+    c_b = periodic_carries(cyc, 10 ** 3)
+    ok(c_a == c_b, "(0,2): the recurrence has a unique periodic solution (genuine carries)")
+    eq(Fr(sum(c_a), 2), Fr(1, 2), "(0,2) cycle: kappa = 1/2")
+    digs = [(cyc[j] + c_a[(j + 1) % 2]) & 1 for j in range(2)]
+    ok(digs[0] != digs[1], "(0,2) cycle: digits alternate, so the digit sequence is not normal although kappa = 1/2")
+    ok(c_a in ([0, 1], [1, 0]), "(0,2) cycle: carries alternate 0,1")
+    # T values of the two phases: 2/3 and 4/3 (floors 0 and 1); 2 * (1/4 + 1/16 + ...) = 2 * (1/4)/(3/4)
+    eq(2 * qdiv(Fr(1, 4), Fr(3, 4)), Fr(2, 3), "T = 2/3 for the phase A=(0,2,0,2,..)")
+    print("  raw cycle (0,2): carries %s, kappa = 1/2, digits %s: alternating, not normal" % (c_a, digs))
+    # right skew alone does not give kappa > 1/2: the dither pmf has positive third central moment and kappa = 1/2;
+    # {T} is uniform (reflection symmetric) while P(A=3) > 0, so reflection symmetry of {T} does not force A <= 2.
+    q3 = laws["dither_q3"]
+    third = sum(((a - 1) ** 3 * p for a, p in enumerate(q3)), Fr(0))
+    eq(third, Fr(3, 4), "dither pmf: third central moment 3/4 > 0 (right skew) with kappa = 1/2")
+    ok(q3[3] > 0, "dither pmf: P(A=3) > 0 although {T} is uniform (reflection symmetric)")
+    print("  dither pmf: third central moment %s > 0 (right skew), kappa = 1/2, P(A=3) = %s > 0" % (third, q3[3]))
+    key("dither_third", "third central moment $+3/4")
     # non-dithered controls: kappa differs, digits not uniform
     for name in ("var1_a", "var1_b", "q5"):
         q = laws[name]
@@ -823,8 +867,14 @@ def inventory_check(name, q, expect_kappa_rel):
     pe = sum((p for a, p in enumerate(q) if a % 2 == 0), Fr(0))
     rho = max(pe, 1 - pe)
     lt(rho, Fr(1), name + ": both parities occur")
-    H0 = 4096          # P(constant word of length H) <= 2 rho^H is nonincreasing in H, so H0 <= 44080 suffices
-    le(2 * rho ** H0, 1 - INVENTORY["mixed_floor"], name + ": P(constant H-word) <= 2 rho^H <= 2 rho^4096, so the mixed floor at H=44080 holds")
+    H0 = 4096          # P(constant word of length H) <= 2 rho^H is nonincreasing in H, so H0 <= 8080 suffices
+    # backward scan: given the terminal carry (independent of the raw entry at the last column), every digit equals a
+    # prescribed value with conditional probability <= rho = max(P(A even), P(A odd)); so P(constant H-word) <= 2 rho^H.
+    # The largest cited mixed-word floor is 0.043303009819 (H = 42620); it dominates the floors at H = 8080, 8620, 10120, 44080.
+    top_floor = Fr(43303009819, 10 ** 12)
+    for fl in (Fr(509922366, 10 ** 12), Fr(1275165032, 10 ** 12), Fr(4081947705, 10 ** 12), INVENTORY["mixed_floor"]):
+        le(fl, top_floor, name + ": every cited mixed-word floor is at most the H=42620 floor")
+    le(2 * rho ** H0, 1 - top_floor, name + ": P(constant H-word) <= 2 rho^H <= 2 rho^4096, so every cited mixed-word floor holds at all H >= 4096")
     # no hole / no pile windows of any length >= 4096 (monotone in the length)
     le((1 - q0) ** 4096, INVENTORY["nohole"], name + ": no-hole window probability")
     le((1 - pile) ** 4096, INVENTORY["nopile"], name + ": no-pile window probability")
@@ -896,6 +946,32 @@ def sharp_p0_lp():
           (L, L - 3, L, dec(kappa_per, 9), L, dec(voids, 9)))
     key("per_kappa", dec(kappa_per, 9))
     key("per_L", "period %d" % L)
+    # Period 43010 alone has P(A=0) = 2/43010 > p0, so kappa = 1/43010 > p0/2: it does not by itself attain p0/2.
+    lt(p0, voids, "period 43010: P(A=0) = 2/43010 strictly above p0")
+    lt(qdiv(p0, 2), kappa_per, "period 43010 alone: kappa = 1/43010 strictly above p0/2")
+    # Mix with the period 43011 construction (P(A=0) = 2/43011 < p0) to hit P(A=0) = p0 exactly with kappa = p0/2.
+    L2 = 43011
+    word2 = [0, 0, 3] + [1] * (L2 - 3)
+    eq(sum(word2), L2, "period-43011 word has mean exactly 1")
+    c2a = periodic_carries(word2, 0)
+    c2b = periodic_carries(word2, 10 ** 6)
+    ok(c2a == c2b, "period 43011: unique periodic solution (genuine carries)")
+    kappa2 = Fr(sum(c2a), L2)
+    eq(kappa2, Fr(1, L2), "period 43011: kappa = 1/43011")
+    voids2 = Fr(2, L2)
+    lt(voids2, p0, "period 43011 alone: P(A=0) = 2/43011 strictly below p0 (infeasible alone)")
+    lam_mix = qdiv(p0 - voids2, voids - voids2)
+    ok(Fr(0) < lam_mix < Fr(1), "mixture weight in (0,1)")
+    eq(lam_mix * voids + (1 - lam_mix) * voids2, p0, "mixture has P(A=0) = p0 exactly")
+    eq(lam_mix * kappa_per + (1 - lam_mix) * kappa2, qdiv(p0, 2), "mixture has kappa = p0/2 exactly (attains the LP minimum)")
+    print("  mixture of periods 43010 and 43011 (weight %s on 43010): P(A=0) = p0 exactly, kappa = p0/2 exactly" % dec(lam_mix, 9))
+    key("mix_weight_43010", dec(lam_mix, 9))
+    # Upper endpoint: the equal mixture of the constant laws (A,c) = (0,0) and (2,2) has E A = 1, P(A=0) = 1/2, kappa = 1.
+    for a_c, c_c in ((0, 0), (2, 2)):
+        eq(a_c + c_c, 0 + 2 * c_c, "constant law A=%d, c=%d solves the recurrence with d=0" % (a_c, c_c))
+    eq(qdiv(0 + 2, 2), Fr(1), "equal mixture: E A = 1")
+    le(p0, Fr(1, 2), "equal mixture: P(A=0) = 1/2 >= p0")
+    eq(qdiv(0 + 2, 2), Fr(1), "equal mixture: kappa = 1 = sup")
     return lo
 
 
@@ -1061,16 +1137,24 @@ def discrepancy():
     # monotone: gap increases with theta
     for i in range(len(tbl) - 1):
         lt(tbl[i][1], tbl[i + 1][1], "gap increases with theta")
-    # slope needed for gap 1e-4 : bisect exactly on a rational grid
-    lo, hi = Fr(0), Fr(1, 10 ** 3)
-    for _ in range(60):
-        mid = qdiv(lo + hi, 2)
-        if gap_of(mid)[0] >= Fr(1, 10 ** 4):
-            hi = mid
-        else:
-            lo = mid
-    print("  slope needed for gap >= 10^-4: theta >= %s  (i.e. delta_H >= %s*(H-1))" % (decc(hi, 9), decc(hi, 9)))
-    key("theta_1e-4", decc(hi, 9))
+    # exact slope threshold for gap 1e-4: gap(theta) >= 1e-4 iff theta >= max_s (1e-4 - eta 2^-(s+1)) / (s-1)
+    target = Fr(1, 10 ** 4)
+    cand = [(qdiv(target - eta * Fr(1, 1 << (s + 1)), s - 1), s) for s in range(2, 400)]
+    theta_star, s_act = max(cand)
+    eq(s_act, 16, "active scale of the exact threshold is s = 16")
+    eq(theta_star, Fr(5416669588347, 879609302220800000), "exact threshold theta_* = 5416669588347/879609302220800000")
+    lt(Fr(6158040, 10 ** 12), theta_star, "theta_* > 0.000006158040")
+    lt(theta_star, Fr(6158041, 10 ** 12), "theta_* < 0.000006158041")
+    eq(gap_of(theta_star, 399)[0], target, "gap at theta_* is exactly 10^-4")
+    for t_try in (theta_star - Fr(1, 10 ** 18), theta_star - Fr(1, 10 ** 12)):
+        lt(gap_of(t_try, 399)[0], target, "gap just below theta_* is below 10^-4 (theta_* is necessary and sufficient)")
+    lt(theta_star, Fr(6159, 10 ** 9), "the rounded value 0.000006159 is a sufficient threshold above theta_*")
+    print("  exact slope threshold for gap >= 10^-4: theta_* = 5416669588347/879609302220800000 = %s... at active scale s = %d" %
+          (decf(theta_star, 12), s_act))
+    print("  (0.000006159 is a rounded SUFFICIENT threshold, not a necessary lower bound on the slope)")
+    key("theta_star", "5416669588347/879609302220800000")
+    key("theta_star_bounds", "0.000006158040<\\theta_*<0.000006158041")
+    key("theta_1e-4", "0.000006159")
     return g
 
 
@@ -1097,6 +1181,20 @@ def multi_one():
             n_ok += 1
     key("n_cyc", "%d cyclic words" % n_ok)
     print("  %d cyclic words: #11 >= 2*#1 - n and #00 >= n - 2*#1 exactly  =>  f_11 >= 1 - 2 kappa" % n_ok)
+    # (a') literal finite NONcyclic words: the cyclic bounds fail (the word 11 has one window 11, 2*#1 - n = 2); the
+    # correct bounds are #11 >= 2#1 - (n+1) and #00 >= n - 2#1 - 1 (runs alternate: r1 <= r0 + 1, r0 <= r1 + 1).
+    lt(sum(1 for i in range(1) if (1, 1)[i] == 1 and (1, 1)[i + 1] == 1), 2 * 2 - 2, "noncyclic 11: #11 = 1 < 2#1 - n = 2 (cyclic bound fails)")
+    n_lit = 0
+    for n in range(1, 13):
+        for word in itertools.product((0, 1), repeat=n):
+            ones = sum(word)
+            c11 = sum(1 for i in range(n - 1) if word[i] == 1 and word[i + 1] == 1)
+            c00 = sum(1 for i in range(n - 1) if word[i] == 0 and word[i + 1] == 0)
+            ok(c11 >= 2 * ones - (n + 1), "noncyclic #11 >= 2#1 - (n+1)")
+            ok(c00 >= n - 2 * ones - 1, "noncyclic #00 >= n - 2#1 - 1")
+            n_lit += 1
+    key("n_lit", "%d noncyclic words" % n_lit)
+    print("  %d literal noncyclic words (n <= 12): #11 >= 2#1 - (n+1) and #00 >= n - 2#1 - 1 exactly" % n_lit)
     # (b) narrow-range identity: #complete zero runs of length in [g1,g2] = R(g1) - R(g2+1), R(g) = #(1 0^g) windows
     nn = 0
     for n in range(2, 13):
@@ -1111,6 +1209,25 @@ def multi_one():
                 nn += 1
     key("n_mixed", "%d mixed cyclic words" % nn)
     print("  narrow-range identity verified on %d mixed cyclic words" % nn)
+    # (b') noncyclic: R(g1) - R(g2+1) = (#complete runs, i.e. bounded by ones on both sides, with length in [g1,g2])
+    #      + [the single terminal incomplete run of zeros has length in [g1,g2]]
+    n_nc = 0
+    for n in range(2, 13):
+        for word in itertools.product((0, 1), repeat=n):
+            if 1 not in word:
+                continue
+            first = word.index(1)
+            last = n - 1 - word[::-1].index(1)
+            inner = [r for r in zero_run_lengths_cyclic(word[first:last + 1])] if last > first else []
+            term = n - 1 - last
+            Rn = lambda g: sum(1 for i in range(n - g) if word[i] == 1 and all(word[i + 1 + k] == 0 for k in range(g)))
+            for g1 in range(1, n):
+                for g2 in range(g1, n):
+                    cnt = sum(1 for r in inner if g1 <= r <= g2) + (1 if g1 <= term <= g2 else 0)
+                    eq(cnt, Rn(g1) - Rn(g2 + 1), "noncyclic: R(g1) - R(g2+1) = complete runs + terminal run indicator")
+            n_nc += 1
+    key("n_nc", "%d noncyclic words" % n_nc)
+    print("  noncyclic narrow-range identity (complete runs + at most one terminal incomplete run) on %d words" % n_nc)
     # (c) shield catalog: raw signatures (a_1..a_h; terminal X) producing a word, with c_j and terminal fixed
     cat = {}
     for name, h, w in (("11", 2, 3), ("101", 3, 5), ("1001", 4, 9), ("10001", 5, 17)):

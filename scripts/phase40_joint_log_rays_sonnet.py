@@ -2,7 +2,10 @@
 """Phase 40 Wave I, Tracks E and F (W1-EF-Sonnet, independent dual track): joint logarithm rays.
 
 Companion to notes/phase40/w1-joint-log-rays-sonnet.md.  Standard library only; exact `int` / `Fraction`
-arithmetic throughout (no float, no true division outside the single helper `qdiv`).
+arithmetic throughout (no float literal, no true division outside the single helper `qdiv`).  The AST audit (section A)
+covers this script's own source only: it does not cover the transitive standard-library import closure (CPython's
+`fractions.py` contains float fallback paths, and `bisect`/`math`-level natives sit below it), which the int/Fraction
+operands used here do not exercise.
 
 What is verified (all exact):
   B  rational enclosures of ln 2, ln 3, ln 5 and integer-only bounds for log_2 of rationals.
@@ -275,10 +278,18 @@ def kappa(x, grid=256):
 def neg_log2_floor(err):
     """Largest integer P with err <= 2^-P (err a positive Fraction)."""
     err = Fraction(err)
-    P = (err.denominator // err.numerator).bit_length() - 1
-    while (1 << P) * err.numerator > err.denominator:
+
+    def le_pow(P):
+        """err <= 2^-P, valid for negative P as well."""
+        if P >= 0:
+            return (err.numerator << P) <= err.denominator
+        return err.numerator <= (err.denominator << (-P))
+
+    P = (err.denominator // err.numerator).bit_length() - 1 if err.denominator >= err.numerator \
+        else -((err.numerator // err.denominator).bit_length())
+    while not le_pow(P):
         P -= 1
-    while (1 << (P + 1)) * err.numerator <= err.denominator:
+    while le_pow(P + 1):
         P += 1
     return P
 
@@ -397,16 +408,21 @@ def odd_node_primes(nodes):
 def schedule_data(nodes, lam, grid=256):
     """Per-schedule invariants (rationals): Pi = min lam_i kappa_i^- (a lower bound of the true precision rate),
     D2 = max lam_i u_i, Delta_p for odd node primes, exact rho."""
-    ks = [kappa(x, grid)[0] for a, x in nodes]
+    kb = [kappa(x, grid) for a, x in nodes]
+    ks = [k[0] for k in kb]
     Pi = min(l * k for l, k in zip(lam, ks))
+    Pi_hi = min(l * k[1] for l, k in zip(lam, kb))        # certified upper bound of the true Pi
     us = [node_u(x) for a, x in nodes]
     D2 = max(l * u for l, u in zip(lam, us))
     rho, zero, K0, tstar, cells = rho_exact(nodes, lam)
     Dp = {}
     for p in odd_node_primes(nodes):
         Dp[p] = max(l * max(0, -vpq(x, p)) for l, (a, x) in zip(lam, nodes))
-    return dict(Pi=Pi, D2=D2, rho=rho, zero=zero, K0=K0, tstar=tstar, ncells=len(cells), Dp=Dp,
-                rhohat=qdiv(rho, Pi), delta=max(Fraction(0), qdiv(D2, Pi) - 1), us=us, ks=ks)
+    # rhohat, delta use the certified LOWER value Pi^- of the precision rate, so they are computed UPPER bounds of the
+    # true coordinates; rhohat_lo, delta_lo use Pi^+ and are certified lower bounds.
+    return dict(Pi=Pi, Pi_hi=Pi_hi, D2=D2, rho=rho, zero=zero, K0=K0, tstar=tstar, ncells=len(cells), Dp=Dp,
+                rhohat=qdiv(rho, Pi), delta=max(Fraction(0), qdiv(D2, Pi) - 1), us=us, ks=ks,
+                rhohat_lo=qdiv(rho, Pi_hi), delta_lo=max(Fraction(0), qdiv(D2, Pi_hi) - 1))
 
 
 def schedule_common(nodes, grid=256):
@@ -513,7 +529,8 @@ def sec_A():
     problems = audit_source()
     for p in problems:
         say("  AUDIT:", p)
-    check(not problems, "source audit: no float, no true division outside qdiv, no unsafe call or forbidden module")
+    check(not problems, "script-local source audit: no float literal, no true division outside qdiv, no unsafe call or forbidden module")
+    say("  scope: this script's source only; the transitive stdlib import closure (fractions.py float fallbacks, native bisect) is not audited")
 
 
 def sec_B():
@@ -644,20 +661,50 @@ def sec_D():
         led(f"{name}_balanced_delta", dec(dd["delta"], 4))
     dd = schedule_data(TWO_NODE, schedule_balanced(TWO_NODE))
     check(dd["rhohat"] == F_(1, 3) and dd["Pi"] == 1, "two-node balanced: rho-hat = 1/3 exactly (kappa_min = 3)")
+    # Top band (needs a UNIQUE largest schedule): for t in (lambda_(2), lambda_(1)] only the deepest node contributes, with the
+    # truncated head a * l_k(x), k = floor(lambda_(1)/t) >= 1, which has the sign of a x (alternating decreasing terms).
+    ntop = 0
+    for name, nodes, lam in (("CC-01 exp", CC01, schedule_exponent(CC01)), ("two-node bal", TWO_NODE, schedule_balanced(TWO_NODE)),
+                             ("three-node bal", THREE_NODE, schedule_balanced(THREE_NODE)), ("K1 bal", K1, schedule_balanced(K1)),
+                             ("K2 bal", K2, schedule_balanced(K2)), ("K3 bal", K3, schedule_balanced(K3))):
+        top = max(lam)
+        distinct = sorted(set(lam), reverse=True)
+        if lam.count(top) != 1 or len(distinct) < 2:
+            say(f"  top band: {name}: largest schedule not unique, no top-band claim")
+            continue
+        i0 = lam.index(top)
+        second = distinct[1]
+        K0, tstar, cells = build_cells(nodes, lam)
+        sgn = Fraction(nodes[i0][0]) * Fraction(nodes[i0][1])
+        for lo, hi, v in cells:
+            if lo >= second:
+                check(v != 0 and ((v > 0) == (sgn > 0)), f"top band {name}: R != 0 with the sign of a x on the cell ({fr(lo)}, {fr(hi)}]")
+                ntop += 1
+        meas = sum((hi - lo for lo, hi, v in cells if lo >= second), Fraction(0))
+        check(meas == top - second and dd is not None, f"top band {name}: the cells above lambda_(2) have total measure lambda_(1) - lambda_(2)")
+    say(f"  top-band cells checked: {ntop}")
 
 
 def meas_row(name, nodes, lam, N, with_period=False):
     """Finite measurement at cutoff schedule lam, N: depth d, precision P, scaled depth e, odd part q, bits(A)."""
     S = S_N(nodes, lam, N)
     d = vp(S.denominator, 2)
+    # S_N is rational and ln 2 is irrational, so S_N - ln 2 != 0 always.  The enclosure certifies the sign and the
+    # floor: S lies outside [LN2_LO, LN2_HI], and the floors computed from the largest and the smallest possible error agree.
+    check(S < LN2_LO or S > LN2_HI, f"{name}: S_N lies outside the ln 2 enclosure (error certified nonzero)")
     err = max(abs(S - LN2_LO), abs(S - LN2_HI))
+    err_min = min(abs(S - LN2_LO), abs(S - LN2_HI))
     P = neg_log2_floor(err)
+    check(neg_log2_floor(err_min) == P, f"{name}: precision P = floor(-log2|S_N - ln 2|) is certified (both enclosure ends agree)")
     Y = S * (1 << P)
     e = vp(Y.denominator, 2)
     A = Y.numerator
     q = Y.denominator >> e
     check(e == max(0, d - P), f"{name}: e = max(0, d - P)")
-    check(bits(A) - (P + e + bits(q)) in range(-3, 4), f"{name}: bits(A) = P + e + bits(q) + O(1)")
+    if S == 0:
+        check(A == 0 and q == 1 and bits(A) == 0, f"{name}: S_N = 0: numerator A = 0, bits(A) := 0, q := 1 by convention")
+    else:
+        check(bits(A) - (P + e + bits(q)) in range(-3, 4), f"{name}: bits(A) = P + e + bits(q) + O(1)")
     row = dict(S=S, d=d, P=P, e=e, bitsA=bits(A), bitsq=bits(q), q=q)
     if with_period and q < 10 ** 13:
         row["period"] = mult_order(2, q) if q > 1 else 1
@@ -684,7 +731,14 @@ def sec_E():
             Dcoef = Dcoef * den // gcd(Dcoef, den)
         Mmax = max(cutoffs(lam, N))
         check(r["d"] <= pred_d + Mmax.bit_length() + vp(Dcoef, 2) + 1, f"{name}: d <= D2*N + log2 M + v_2(D) + 1")
-        check(r["P"] >= d["Pi"] * N - 12, f"{name}: P >= Pi*N - 12")
+        check(r["P"] >= d["Pi"] * N - 12, f"{name}: finite measurement at N = {N}: P >= Pi*N - 12 (NOT a general theorem, see counterexample below)")
+        # general bound with an identity-dependent constant:  |S_N - ln 2| <= sum |a_i| |x_i|^(M_i+1)/((M_i+1)(1-|x_i|))
+        # <= C 2^(-Pi N), C = H/(1-xi), hence P >= Pi N - log2 C - 1  (Pi^- is the certified lower grid value of Pi)
+        Hh = sum((abs(Fraction(a)) for a, x in nodes), Fraction(0))
+        xi_ = max(abs(Fraction(x)) for a, x in nodes)
+        Cc = qdiv(Hh, 1 - xi_)
+        log2C = log2_upper_frac(Cc) if Cc > 1 else Fraction(0)
+        check(r["P"] >= d["Pi"] * N - log2C - 1, f"{name}: P >= Pi*N - log2(H/(1-xi)) - 1 (identity-dependent constant, N = {N})")
         key = name.lower().replace(" ", "_").replace("-", "")
         led(f"meas96_{key}", f"d={r['d']} P={r['P']} e={r['e']} bitsA={r['bitsA']} bitsq={r['bitsq']}")
     for r_ in (4, 5, 6, 7):
@@ -696,6 +750,24 @@ def sec_E():
         Nn = 1 << r_
         S = S_N(TAYLOR, [F_(1)], Nn)
         check(vp(S.denominator, 2) == Nn + r_, f"Taylor: d = N + log2 N at N = {Nn}")
+    # Counterexample to the universal bound P >= Pi N - 12 at a finite cutoff: the Taylor identity plus two cancelling
+    # ln(3/2) terms with coefficients +-2^30 and schedules 1 and 2.  Pi = 1 exactly, but at N = 16 the exact
+    # perturbation exceeds 2 while the Taylor tail is below 1, so |S_16 - ln 2| > 1 and P < 0 while Pi N - 12 = 4.
+    CEX2 = [(F_(-1), F_(-1, 2)), (F_(1 << 30), F_(1, 2)), (F_(-(1 << 30)), F_(1, 2))]
+    lam_cex2 = [F_(1), F_(1), F_(2)]
+    verify_identity(CEX2, "EF2 counterexample (Taylor + 2^30 (ln(3/2) - ln(3/2)))")
+    check(all(abs(Fraction(x)) == F_(1, 2) for a, x in CEX2) and min(lam_cex2) == 1,
+          "EF2 counterexample: all nodes have |x| = 1/2 (kappa = 1 exactly), schedules 1, 1, 2, hence Pi = 1 exactly")
+    N2 = 16
+    pert = (1 << 30) * (ell(cutoffs(lam_cex2, N2)[1], F_(1, 2)) - ell(cutoffs(lam_cex2, N2)[2], F_(1, 2)))
+    taylor_part = -ell(cutoffs(lam_cex2, N2)[0], F_(-1, 2))
+    check(abs(pert) > 2, "EF2 counterexample: the exact perturbation at N = 16 has magnitude > 2")
+    check(abs(taylor_part - LN2_LO) < 1 and abs(taylor_part - LN2_HI) < 1, "EF2 counterexample: the Taylor part is within 1 of ln 2 at N = 16")
+    S16 = S_N(CEX2, lam_cex2, N2)
+    check(S16 == taylor_part + pert, "EF2 counterexample: S_16 = Taylor part + perturbation (exact)")
+    P16 = neg_log2_floor(max(abs(S16 - LN2_LO), abs(S16 - LN2_HI)))
+    check(P16 < 0 and N2 * 1 - 12 == 4 and P16 < N2 - 12, f"EF2 counterexample: P = {P16} < 0 while Pi*N - 12 = 4, so the universal bound P >= Pi N - 12 fails")
+    led("EF2_counterexample_P_at_N16", f"P = {P16} (negative) against Pi N - 12 = 4")
     pr = {}
     for name, nodes, lam, Nn in (("Taylor", TAYLOR, schedule_common(TAYLOR), 24), ("CC-01", CC01, schedule_exponent(CC01), 24),
                                  ("two-node", TWO_NODE, schedule_balanced(TWO_NODE), 24)):
@@ -943,6 +1015,13 @@ def sec_H():
               f"T_2(b) = (5 - b)/8 and T_3(b) = (16 - b)/24 at b = {fr(bb)}")
     check(F_(1, 2) * (1 - 1) == 0 and (1 - F_(1)) * a_h[0] + 1 * b_h[0] == 0, "T_1(b) = (1 - b)/2 vanishes exactly at b = 1")
     led("line_T1_T2_T3", "T_1 = (1-b)/2, T_2 = (5-b)/8, T_3 = (16-b)/24")
+    # Nonnegativity of the weights w_b(k) = (1-b) + b w(k) on the line (w(k) in {0,1,3,4}): the values at w = 0, 1, 3, 4 are
+    # 1-b, 1, 1+2b, 1+3b, so w_b >= 0 for all k iff -1/3 <= b <= 1: an interval, containing Taylor (b = 0) and CC-01 (b = 1).
+    for bb in (F_(-1, 3), F_(-1, 4), F_(0), F_(1, 2), F_(1)):
+        check(all(w_line(bb, k) >= 0 for k in range(1, 500)), f"line b = {fr(bb)}: all weights nonnegative (k < 500)")
+    for bb in (F_(-1, 2), F_(-2, 5), F_(11, 10), F_(2)):
+        check(any(w_line(bb, k) < 0 for k in range(1, 500)), f"line b = {fr(bb)}: some weight is negative (k < 500)")
+    led("line_weights_nonnegative_range", "w_b(k) >= 0 for all k iff -1/3 <= b <= 1 (Taylor b = 0 and CC-01 b = 1 both inside)")
     led("cc01_ray_constant_primes_checked", "5,7,11,13,17 (k p <= 700)")
     led("cc01_tail_bound_checks", 3)
 
@@ -1056,21 +1135,24 @@ def sec_I():
                 if c0 == 0 or c1 == 0 or c2 == 0:
                     continue
                 res.append(((i, j, l), (Fraction(c0, det), Fraction(c1, det), Fraction(c2, det))))
-        scr = []
+        # EVERY K = 0 identity is evaluated with exact cells (no surrogate prefilter): a screened subset could not prove
+        # dominance of a discarded candidate, because the screen only gives an upper bound for its true rate.
+        n_eval = 0
         for sub, sol in res:
-            kmin = min(ks[i][0] for i in sub)
-            dmax = max(qdiv(pl[i][0], ks[i][0]) for i in sub)
-            scr.append((qdiv(1, kmin), dmax - 1, sub, sol))
-        front = pareto([(r, d, (sub, sol)) for r, d, sub, sol in scr])
-        say(f"  S = {primes}: pool {len(pl)} nodes, {len(res)} K=0 identities with all coefficients nonzero, "
-            f"screening frontier {len(front)} points")
-        led(f"search_K0_S{''.join(map(str, primes))}_pool_identities", f"{len(pl)} nodes, {len(res)} identities")
-        for r, d, (sub, sol) in front:
             nodes = [(a, pl[i][2] - 1) for a, i in zip(sol, sub)]
-            verify_identity(nodes, f"frontier K=0 S={primes} nodes {[fr(x) for a, x in nodes]}")
+            # exact prime-exponent equations of  prod (y_j)^(a_j) = 2  (y_j = n_j / 2^u_j an S-unit):
+            #   - sum a_j u_j = 1 (exponent of 2),  sum a_j e_{p,j} = 0 for every p in S
+            check(-sum(a * pl[i][0] for a, i in zip(sol, sub)) == 1, "K=0 identity: exponent of 2 equals 1 (exact)")
+            for t_ in range(len(primes)):
+                check(sum(a * pl[i][1][t_] for a, i in zip(sol, sub)) == 0, f"K=0 identity: exponent of {primes[t_]} is 0 (exact)")
             sd = schedule_data(nodes, schedule_balanced(nodes))
             H = sum((abs(a) for a, x in nodes), Fraction(0))
             allpts.append((sd["rhohat"], sd["delta"], (0, primes, nodes, H, "bal", sd)))
+            n_eval += 1
+        check(n_eval == len(res), f"S = {primes}: all {len(res)} K=0 identities evaluated with exact cells")
+        say(f"  S = {primes}: pool {len(pl)} nodes, {len(res)} K=0 identities with all coefficients nonzero, "
+            f"all {n_eval} evaluated exactly (cells + prime-exponent equations)")
+        led(f"search_K0_S{''.join(map(str, primes))}_pool_identities", f"{len(pl)} nodes, {len(res)} identities")
     # moment-cancelling identities K >= 1 (small pools): common and balanced schedules
     for U, primes, Ks in ((28, (3,), (1, 2, 3)), (12, (3, 5), (1,))):
         pl = pool_dyadic(U, primes)
@@ -1086,6 +1168,9 @@ def sec_I():
                 if H > 5000:
                     continue
                 cnt += 1
+                check(-sum(a * pl[i][0] for a, i in zip(sol, sub)) == 1
+                      and all(sum(a * pl[i][1][t_] for a, i in zip(sol, sub)) == 0 for t_ in range(len(primes))),
+                      "K>=1 identity: prime-exponent equations hold exactly")
                 for sch, f in (("common", schedule_common), ("bal", schedule_balanced)):
                     sd = schedule_data(nodes, f(nodes))
                     allpts.append((sd["rhohat"], sd["delta"], (K, primes, nodes, H, sch, sd)))
@@ -1096,14 +1181,23 @@ def sec_I():
         sd = schedule_data(nodes, lam)
         allpts.append((sd["rhohat"], sd["delta"], (0, (3,), nodes, sum((abs(a) for a, x in nodes), Fraction(0)), nm, sd)))
     front = pareto(allpts)
-    say("  combined non-dominated frontier (rho-hat, delta, K, S, nodes, coefficients, H, schedule):")
-    prev_delta = None
+    say("  computed non-dominated set of the searched pool in the two coordinates (rho-hat^+, delta^+) "
+        "(upper-enclosed values; K, S, nodes, coefficients, H, schedule):")
     for i, (rh, de, (K, primes, nodes, H, sch, sd)) in enumerate(front):
-        say(f"    rho-hat={dec(rh, 4)} delta={dec(de, 4)} K={K} S={primes} sched={sch} H={dec(H, 1)} "
-            f"x={[fr(x) for a, x in nodes]} a={[fr(a) for a, x in nodes]}")
-        led(f"frontier_{i:02d}", f"rhohat={dec(rh, 4)} delta={dec(de, 4)} K={K} S={'{2,' + ','.join(map(str, primes)) + '}'} "
+        # independent exact check of the identity by factorisation, and interval-certified non-dominance:
+        # no other searched point has upper coordinates at most the lower coordinates of this one, strictly better in one.
+        verify_identity(nodes, f"candidate frontier point {i}")
+        beaten = [q for q in allpts if q[2][5] is not sd and q[0] <= sd["rhohat_lo"] and q[1] <= sd["delta_lo"]
+                  and (q[0] < sd["rhohat_lo"] or q[1] < sd["delta_lo"])]
+        ties = [q for q in allpts if q[2][5] is not sd and q[0] == rh and q[1] == de]
+        check(not beaten, f"candidate frontier point {i}: not certifiably dominated by any searched point (interval test)")
+        say(f"    #{i} rho-hat in [{dec(sd['rhohat_lo'], 4)}, {dec(rh, 4)}] delta in [{dec(sd['delta_lo'], 4)}, {dec(de, 4)}] "
+            f"K={K} S={primes} sched={sch} H={dec(H, 1)} x={[fr(x) for a, x in nodes]} a={[fr(a) for a, x in nodes]} "
+            f"(tied searched points: {len(ties)})")
+        led(f"candidate_frontier_{i:02d}", f"rhohat={dec(rh, 4)} delta={dec(de, 4)} K={K} S={'{2,' + ','.join(map(str, primes)) + '}'} "
             f"sched={sch} H={dec(H, 1)} x=[{','.join(fr(x) for a, x in nodes)}] a=[{','.join(fr(a) for a, x in nodes)}]")
-    led("frontier_size", len(front))
+    led("candidate_frontier_size", len(front))
+    led("candidate_frontier_coordinates", "(rhohat, delta) only; height H is reported, not ranked")
     check(front[0][0] == F_(1, 2) and front[0][1] == 0, "frontier starts at CC-01 (rho-hat, delta) = (1/2, 0); Taylor (1, 0) is dominated")
     check(any(p[0] == F_(1, 2) and p[1] == 0 for p in front), "CC-01 (1/2, 0) is on the frontier")
     zero_delta = [p for p in allpts if p[1] == 0]
@@ -1212,12 +1306,29 @@ def sec_K():
         v3 = vp(S.denominator, 3)
         check(M2 <= v3 <= M2 + vp_bound(M2, 3) + 1, f"ODD1 N={N}: M_2 <= v_3(den S_N) = {v3} <= M_2 + log_3(M_2) + 1 (M_2 = {M2})")
         led(f"odd1_v3_N{N}", f"{v3} (M_2={M2})")
-    # equality v_3 = M + v_3(M) when the deepest node is alone
+    # v_3(den l_M(1/3)) <= max_(k<=M) (k + v_3(k)) always; EQUALITY holds when the maximiser is unique (strictly smallest
+    # valuation among the terms), but not in general: the maximum can be attained twice and cancel.
     for N in (60, 120, 240):
         M2 = cutoffs(lam, N)[1]
         S = S_N([ODD1[1]], [lam[1]], N)
-        mxv = max(k + vp(k, 3) for k in range(1, M2 + 1))
-        check(vp(S.denominator, 3) == mxv, f"single node 1/3 at M={M2}: v_3(den) = max_(k<=M) (k + v_3(k)) = {mxv}")
+        vals = [k + vp(k, 3) for k in range(1, M2 + 1)]
+        mxv = max(vals)
+        check(vp(S.denominator, 3) <= mxv, f"single node 1/3 at M={M2}: v_3(den) <= max_(k<=M) (k + v_3(k)) = {mxv}")
+        if vals.count(mxv) == 1:
+            check(vp(S.denominator, 3) == mxv, f"single node 1/3 at M={M2}: unique maximiser, so equality v_3(den) = {mxv} is forced")
+        else:
+            # two maximisers (here k = 150 and k = 151 at M = 151): equality is NOT forced; it is a finite measurement that
+            # no cancellation occurs in this instance
+            check(vals.count(mxv) == 2 and vp(S.denominator, 3) == mxv,
+                  f"single node 1/3 at M={M2}: two maximisers; equality v_3(den) = {mxv} holds in this instance (measurement, not forced)")
+    # counterexample to 'depth of a sum = maximum of the term depths': x = 1/3, M = 4
+    v43 = [k + vp(k, 3) for k in range(1, 5)]
+    S43 = ell(4, F_(1, 3))
+    check(S43 == F_(31, 108), "l_4(1/3) = 31/108")
+    check(max(v43) == 4 and v43.count(4) == 2 and v43[2] == 4 and v43[3] == 4,
+          "x = 1/3, M = 4: maximal term depth 4, attained twice (k = 3 and k = 4)")
+    check(vp(S43.denominator, 3) == 3 < max(v43), "l_4(1/3) has 3-adic depth 3 < 4: the maximum of the term depths is only an upper bound")
+    led("depth_sum_counterexample", "l_4(1/3) = 31/108, depth 3 at the prime 3, maximal term depth 4 (terms 3 and 4)")
     # per-bit exceptional cost of a node x = 1/n (n odd) at its own precision rate: (v_p sum) ln p / kappa = ln n / log2 n = ln 2
     for n in (3, 5, 15, 45, 75):
         x = Fraction(1, n)
@@ -1232,9 +1343,57 @@ def sec_K():
     d = schedule_data(STORMER, lam)
     cost_lo = sum((d["Dp"][p] * LNP[p][0] for p in d["Dp"]), Fraction(0))
     check(set(d["Dp"]) == {3, 5}, "Stormer nodes: exceptional primes {3, 5}")
-    check(cost_lo > LN2_HI * d["Pi"], "Stormer balanced: sum Delta_p ln p > ln 2 * Pi (certified enclosure)")
+    check(cost_lo > LN2_HI * d["Pi"], "Stormer balanced: envelope sum Delta_p ln p > ln 2 * Pi^- (certified enclosure; Pi^- = grid-lower value of Pi)")
+    # The algebraic reason (valid for the true Pi): both exceptional primes are carried by the node 1/15, and
+    # ln 3 + ln 5 = ln 15 = kappa_15 ln 2, so sum_p Delta_p ln p >= lambda_15 ln 15 = ln 2 * lambda_15 kappa_15 >= ln 2 * Pi.
+    check(LN3_LO + LN5_LO >= kappa(F_(1, 15))[0] * LN2_LO, "ln 15 >= kappa^-_15 ln 2 (certified): ln 3 + ln 5 = log2(15) ln 2")
     led("stormer_exceptional_cost_over_Pi", dec(qdiv(cost_lo, d["Pi"]), 4))
     led("stormer_delta_primes", f"3:{dec(d['Dp'][3], 4)} 5:{dec(d['Dp'][5], 4)}")
+    # unique leading slope at BOTH exceptional primes (the node 1/15), so the envelope is the actual limsup rate there:
+    for pr_ in (3, 5):
+        slopes = [l * max(0, -vpq(x, pr_)) for l, (a, x) in zip(lam, STORMER)]
+        top = max(slopes)
+        check(top > 0 and slopes.count(top) == 1 and slopes.index(top) == 0,
+              f"Stormer balanced, prime {pr_}: the leading slope lambda_i kappa_i({pr_}) is attained by the node 1/15 alone")
+    # (2b) COUNTEREXAMPLE with distinct nodes to 'full rate = rho-hat + sum Delta_l ln l / Pi' and to the universal ln 2 bound:
+    # adjoin the nodes 1/3, -1/3, -1/9 with coefficients 1, 1, -1 and schedules 1, 1, 1/2 to exponent-scheduled CC-01.
+    # Pairing the Taylor terms gives  l_N(x) + l_N(-x) = l_floor(N/2)(-x^2),  so the adjoined combination vanishes at every N.
+    for Kc in range(0, 40):
+        for xx in (F_(1, 3), F_(2, 7)):
+            check(ell(Kc, xx) + ell(Kc, -xx) == ell(Kc // 2, -xx * xx), "l_K(x) + l_K(-x) = l_floor(K/2)(-x^2)")
+    CEX1 = CC01 + [(F_(1), F_(1, 3)), (F_(1), F_(-1, 3)), (F_(-1), F_(-1, 9))]
+    lam1 = schedule_exponent(CC01) + [F_(1), F_(1), F_(1, 2)]
+    verify_identity(CEX1, "EF1 counterexample (CC-01 + adjoined vanishing combination)")
+    for Nc in range(0, 121):
+        check(S_N(CEX1, lam1, Nc) == S_N(CC01, schedule_exponent(CC01), Nc),
+              f"EF1 counterexample: S_N coincides with the CC-01 exponent-schedule prefix at N = {Nc}")
+    dc1 = schedule_data(CEX1, lam1)
+    check(odd_node_primes(CEX1) == [3], "EF1 counterexample: exceptional node prime 3 only")
+    check(dc1["Dp"] == {3: F_(1)}, "EF1 counterexample: envelope slope Delta_3 = 1 (three nodes tie at lambda kappa(3) = 1)")
+    check(dc1["Pi"] == 1 and all(l * kappa(x)[0] > 1 for l, (a, x) in zip(lam1[2:], CEX1[2:]))
+          and all(abs(Fraction(x)) in (F_(1, 8), F_(1, 4)) and l * node_u(x) == 1 for l, (a, x) in zip(lam1[:2], CEX1[:2])),
+          "EF1 counterexample: Pi = 1 exactly (CC-01 nodes give exactly 1, the adjoined nodes give lambda kappa > 1.5)")
+    check(dc1["rho"] == F_(1, 2) and dc1["delta"] == 0, "EF1 counterexample: good-prime rate rho = 1/2 and delta = 0, same as CC-01")
+    env = F_(1, 2) + qdiv(LN3_LO * dc1["Dp"][3], dc1["Pi"])
+    check(env > LN2_HI, "EF1 counterexample: the envelope rho-hat + Delta_3 ln 3 / Pi exceeds ln 2 (about 1.598)")
+    v3s = [vp(S_N(CEX1, lam1, Nc).denominator, 3) for Nc in range(1, 121)]
+    check(max(v3s) <= vp_bound(120, 3) + 2, "EF1 counterexample: the ACTUAL v_3(den S_N) stays O(log N) (max over N <= 120 is %d), far below Delta_3 N" % max(v3s))
+    led("EF1_counterexample_envelope", "rho-hat + Delta_3 ln 3 / Pi = 1/2 + ln 3 = 1.5986 > ln 2, actual rate 1/2")
+    led("EF1_counterexample_max_v3_N_le_120", max(v3s))
+    # (2c) Unique leading slope: the envelope Delta_l is attained along N = V l^r.  Replay: nodes 1/2 and 1/3, schedule (1, 1):
+    # at N = 3^r the node 1/3 has the unique valuation minimum at its last term, so v_3(den S_N) = N + r.
+    for r_ in range(1, 6):
+        Nn = 3 ** r_
+        Sx = S_N(ODD1, [F_(1), F_(1)], Nn)
+        check(vp(Sx.denominator, 3) == Nn + r_, f"unique leading slope: N = 3^{r_}: v_3(den S_N) = N + r = {Nn + r_}")
+    # schedule (1, 2/3) at N = 3^(r+1): M_2 = 2 * 3^r, v_3(den S_N) = M_2 + v_3(M_2) = M_2 + r
+    for r_ in range(1, 5):
+        Nn = 3 ** (r_ + 1)
+        Sx = S_N(ODD1, [F_(1), F_(2, 3)], Nn)
+        M2c = cutoffs([F_(1), F_(2, 3)], Nn)[1]
+        check(M2c == 2 * 3 ** r_ and vp(Sx.denominator, 3) == M2c + r_,
+              f"unique leading slope, lambda = 2/3: N = 3^{r_ + 1}: v_3(den S_N) = M_2 + r = {M2c + r_}")
+    led("unique_leading_slope_replay", "N = 3^r: v_3(den S_N) = N + r (r = 1..5); lambda = 2/3, N = 3^(r+1): M_2 + r (r = 1..4)")
     # (3) coefficient-only primes: K2 (85 = 5*17, 17), K3
     for name, nodes in (("K2", K2), ("K3", K3)):
         cp = coef_primes(nodes)
@@ -1501,6 +1660,9 @@ def sec_L():
             s = 1 << (Kp.bit_length() - 1)
             check(s > Kp // 2 and s % p != 0, f"p={p}, K'={Kp}: doubling blocks use the power of two {s} (not a multiple of p)")
         led(f"L5_p{p}_bertrand_exceptions", ",".join(map(str, ex)) if ex else "none")
+    # K' = 1 is outside the scan (K' >= 2): the interval (1/2, 1] contains no prime for ANY p (the block (0, 1] = {1} has |M| = 1,
+    # trivially witnessed), so the listed Bertrand exceptions are exceptions among K' >= 2 only.
+    check(not [q for q in range(1, 2) if q > 1], "K' = 1: the Bertrand interval (1/2, 1] contains no prime for any p")
     # L6: doubling blocks K <= K'/2: witness 2^s, exhaustive for K' <= 600
     ok = True
     for p in (3, 5, 7, 11, 13):
@@ -1560,6 +1722,9 @@ def sec_M():
         table[p] = exc
         if p <= 17 or p == 101:
             led(f"M_p{p}_head_exceptions_K_le_{N}", ",".join(map(str, exc)) if exc else "none")
+    # the head F_1^(p) is EMPTY (w(1) = 0): the exceptional table below concerns nonempty heads K >= 2 only
+    check(all(cc_head_witness(1, p_, primes) is None for p_ in table), "M0: the head K = 1 is empty (w(1) = 0) for every tested p; the table covers nonempty heads")
+    check(all(cc_head_witness(Kk, p_, primes) is not None for p_ in table for Kk in range(2, 4)), "M0: the heads K = 2, 3 are nonempty")
     check(all(max(e) <= 33 for e in table.values() if e), "M1: all unique-minimum exceptions of CC-01 heads have K <= 33 (K <= 240)")
     union = set()
     for e in table.values():
@@ -1628,11 +1793,15 @@ def sec_N():
     section("N. Growth obstruction: exponentially weighted rays and the radix-2 ray-constant identities")
     # a node x = n/2^u contributes n^k / (k 2^(uk)); as a base-2 ray weight g(k) = n^k 2^(-(u-1) k)
     nodes = [("K1 -5/32", F_(-5, 32)), ("CC01 1/8", F_(1, 8)), ("two-node -13/256", F_(-13, 256)), ("-1/4", F_(-1, 4)), ("-3/128", F_(-3, 128))]
+    # SINGLETON weights at their original index: the Taylor term (-1)^(k+1) x^k / k = g(k) / (k 2^k) with the sign included,
+    # g(k) = (-1)^(k+1) r^k, r = 2x = n / 2^(u-1).  For odd p the sign (-1)^(kp+1) = (-1)^(k+1) cancels in g(kp) = g(k), so the test
+    # reduces to r^(k(p-1)) = 1, i.e. |r| = 1 (r = +-1).  This does NOT exhaust finite combinations regrouped at other indices.
     for name, x in nodes:
         n, u = x.numerator, node_u(x)
-        g = lambda k: Fraction(n) ** k * Fraction(1, 2) ** ((u - 1) * k) if u >= 1 else Fraction(0)
-        const = all(g(5 * k) == g(k) for k in range(1, 4))
-        check(const == (abs(n) == 1 and u == 1), f"{name}: base-2 ray weight g(k) = n^k 2^(-(u-1)k) is ray-constant iff |n| = 1, u = 1")
+        g = lambda k: (-1) ** (k + 1) * Fraction(n) ** k * Fraction(1, 2) ** ((u - 1) * k) if u >= 1 else Fraction(0)
+        for pp in (3, 5, 7):
+            const = all(g(pp * k) == g(k) for k in range(1, 4))
+            check(const == (abs(n) == 1 and u == 1), f"{name}: singleton weight g(k) = (-1)^(k+1) n^k 2^(-(u-1)k) is ray-constant for p = {pp} iff |n| = 1, u = 1")
     led("ray_constant_only_nodes", "x = ±1/2 (u = 1, |n| = 1) in base 2")
     # in the L-alphabet: node x = -2^-u, weights w(k) = -sum_{u|k} u c_u are integers, and ray-constant for p ∤ lcm(supp u)
     for b in (F_(1), F_(2), F_(-1), F_(3, 2)):

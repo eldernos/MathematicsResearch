@@ -4,7 +4,11 @@
 Companion of notes/phase40/w1-euler-modular-sonnet.md.  Standard library only.
 Every numerical assertion uses Python int or fractions.Fraction.  No float, no true
 division, no eval/exec.  An AST audit of this very file runs first and aborts on any
-float literal, '/' operator, forbidden call, or non-whitelisted import.
+float literal, '/' operator, forbidden call, or non-whitelisted import.  The audit is script-local:
+it does NOT cover the transitive standard-library import closure (fractions.py contains
+floating-point constants and mixed-number fallback paths; math/_decimal are in the closure).  The
+checks exercise only int/Fraction operands, which do not reach those paths, but that is an
+observation about the run and not part of the audit.
 
 Run from the repository root:   python -B scripts/phase40_euler_modular_sonnet.py
 Exit code 0 means every assertion passed.  Lines tagged [exact], [encl], [finite],
@@ -88,7 +92,7 @@ def audit_source():
     if open_calls != open_ok:
         bad.append("open() outside read_self")
     check("AST audit clean: " + "; ".join(bad), not bad)
-    say("exact", "AST audit: %d nodes, 0 floats, 0 '/' operators, no forbidden calls" % n_nodes)
+    say("exact", "AST audit (script-local; transitive stdlib closure, e.g. fractions.py float fallbacks, NOT audited): %d nodes, 0 floats, 0 '/' operators, no forbidden calls" % n_nodes)
 
 
 # ----------------------------------------------------------------------------
@@ -469,6 +473,7 @@ def part1_finite_E2():
     for n in range(len(inU)):
         pref[n + 1] = pref[n] + inU[n]
     nid = 0
+    raws = []
     for H in (1, 2, 3, 5, 8, 13, 21, 34, 55):
         mins = 0
         for i in range(1, len(supp)):
@@ -492,10 +497,48 @@ def part1_finite_E2():
         check("inclusion-exclusion identity H=%d" % H, tot == mins)
         t1 = sum(counts)
         t2 = sum(c * (c - 1) // 2 for c in counts)
-        check("Bonferroni order 1 (class B inequality) H=%d" % H, mins >= t1 - t2)
-        check("Bonferroni order 2 upper H=%d" % H, mins <= t1)
-        nid += 4
+        check("two-term Bonferroni lower bound S_1 - S_2 (class B inequality) H=%d" % H, mins >= t1 - t2)
+        check("one-term Bonferroni upper bound S_1 H=%d" % H, mins <= t1)
+        # exact boundary-clipped linear term:  sum_n C_n = sum_{m in U, m>=1} min(m, H)   (J1)
+        lin = sum((m if m < H else H) for m in supp if m >= 1)
+        check("exact clipped linear term H=%d" % H, t1 == lin)
+        check("clipped linear term <= H*S", lin <= H * len([m for m in supp if m >= 1]))
+        # exact pair term: pair a<b in U (a>=1, b-a<H) lies in max(0, a - max(0, b-H)) windows (n in [0,m_last))
+        pair = 0
+        raw = 0
+        for i in range(len(supp)):
+            a_ = supp[i]
+            j = i + 1
+            while j < len(supp) and supp[j] - a_ < H:
+                b_ = supp[j]
+                lo_ = b_ - H
+                if lo_ < 0:
+                    lo_ = 0
+                w_ = a_ - lo_
+                if w_ > 0:
+                    pair += w_
+                raw += H - (b_ - a_)
+                j += 1
+        check("exact clipped pair term (weights max(0, a - max(0, b-H))) H=%d" % H, t2 == pair)
+        check("raw weights (H-h) over all pairs overcount the exact pair term (left boundary), H=%d" % H, raw >= pair)
+        defect = raw - pair
+        Spos = len([m for m in supp if m >= 1])
+        check("boundary bound 0 <= H*S - S_1 <= H(H-1)/2, H=%d" % H, 0 <= H * Spos - lin <= H * (H - 1) // 2)
+        check("boundary bound 0 <= raw S_2 - S_2 <= H^3/2, H=%d" % H, 0 <= defect <= H * H * H // 2)
+        raws.append((H, defect))
+        nid += 10
     say("exact", "pair-gap (window / inclusion-exclusion / Bonferroni) identities verified on E_2^2 support, %d assertions" % nid)
+    say("finite", "raw-weight minus exact pair term (left-boundary defect) through 6000 by H: %s" % str(raws))
+    # J1 counterexample to the raw weights: U = {0,1,2}, H = 2, window domain n in {0,1}
+    Uc = (0, 1, 2)
+    Hc = 2
+    cnt_c = [len([m for m in Uc if n < m <= n + Hc]) for n in range(0, 2)]
+    check("window counts for U={0,1,2}, H=2 are (2,1)", cnt_c == [2, 1])
+    pair_binom = sum(c * (c - 1) // 2 for c in cnt_c)
+    raw_c = sum(Hc - (b_ - a_) for a_ in Uc for b_ in Uc if a_ < b_ and b_ - a_ < Hc)
+    exact_c = sum(max(0, a_ - max(0, b_ - Hc)) for a_ in Uc for b_ in Uc if a_ < b_ and b_ - a_ < Hc)
+    check("pair binomials sum to 1, raw weight (H-h) gives 2 (adjacent pairs), clipped weight gives 1", pair_binom == 1 and raw_c == 2 and exact_c == 1)
+    say("exact", "J1 counterexample U={0,1,2}, H=2: sum_n C(C_n,2) = %d but raw sum of (H-h) over adjacent pairs = %d; clipped weights give %d" % (pair_binom, raw_c, exact_c))
 
 
 # ----------------------------------------------------------------------------
@@ -560,6 +603,27 @@ def singular_sum_check():
     check("polynomial-sieve local ratio, n=1 mod 12, 12|h : 1/4", dv(r12, u6) == Fr(1, 4))
     say("exact", "AP restriction factor 1/phi(m): 1/2 (m=4), 1/2 (m=6), 1/4 (m=12), matched by the polynomial-sieve local-density ratios")
 
+    # explicit one-dimensional sieve product (J4): sifting the shifted prime endpoints p - h.  At primes l | h the
+    # excluded proportion is 0, otherwise 1/(l-1) (l odd); l = 2 divides h for every admissible (even) h.
+    # V_h(P) = prod_{2<l<=P, l not| h} (1 - 1/(l-1)) = [prod_{l<=P} (1-1/l)] * S(h), S(h) = 2 C_P prod_{l | h, l>2} (l-1)/(l-2).
+    mert = Fr(1, 2)                                   # factor at l = 2
+    for p in ps:
+        mert = mert * (1 - Fr(1, p))
+        check("per-prime identity (l-2)/(l-1) = (1-1/l)(1-1/(l-1)^2), l=%d" % p,
+              Fr(p - 2, p - 1) == (1 - Fr(1, p)) * (1 - Fr(1, (p - 1) * (p - 1))))
+    nh = 0
+    for h in (4, 6, 12, 24, 36, 60, 84, 120, 180, 360, 420, 840, 2310 * 2):
+        V = Fr(1)
+        for p in ps:
+            if h % p != 0:
+                V = V * (1 - Fr(1, p - 1))
+        check("V_h(P) = prod_{l<=P}(1-1/l) * S(h), h=%d, P=%d" % (h, P), V == mert * S0(h))
+        nh += 1
+    # level bookkeeping: D = X^{1/2-eps}, z = D^{1/2}  =>  1/log z = 4/((1-2 eps) log X)
+    for eps in (Fr(1, 100), Fr(1, 20), Fr(1, 10)):
+        check("log z / log X = (1-2 eps)/4 for D = X^(1/2-eps), z = D^(1/2)", (Fr(1, 2) - eps) * Fr(1, 2) == (1 - 2 * eps) * Fr(1, 4))
+    say("exact", "one-dimensional sieve product: per-prime identity for %d primes, V_h(P) = prod(1-1/l) S(h) for %d shifts h; level bookkeeping log z = (1-2eps)/4 log X" % (len(ps), nh))
+
 
 def threshold_table():
     """minimal integer stretch k with C0*c*lambda < 1 where lambda=(w-1)/(2 k ln2), i.e. k ln2 > C0 c (w-1)/2"""
@@ -604,7 +668,7 @@ def tau_table():
         pubv = Fr(int(dec), ipow(10, len(dec)))
         check("reproduces GF-53 published bound tau_{%d,%d}" % (w, k), t3 == pubv)
     say("exact", "GF-53 published tau_{w,k} (six values) reproduced by the C0 = 64 formula: normalisation confirmed")
-    say("exact", "certified lower bounds  tau > (1/2 - (C0/2) lam) c'_w lam / 2  (lam = (w-1)/(2 k ln 2); c*lam in the Euler index), downward 3-digit truncation")
+    say("exact", "theorem: tau >= E(lam) = (1/2 - (C0/2) lam) c'_w lam / 2  (lam = (w-1)/(2 k ln 2); c*lam in the Euler index); each printed v is a downward 3-digit truncation of an exact rational lower bound E_lo <= E, so tau >= E >= E_lo > v (strict, checked)")
     for C0 in (64, 32, 16, 8):
         for lam in (Fr(1, 2 * C0), Fr(1, 3 * C0), Fr(1, 5 * C0), Fr(1, 4 * C0)):
             lhs = Fr(1, 16 * C0) - (Fr(1, 2) - Fr(C0, 2) * lam) * lam * Fr(1, 2)
@@ -624,8 +688,9 @@ def tau_table():
                 check("tau below cap c'/(16 C0)", (Fr(1, 2) - Fr(C0, 2) * lam_lo) * cprime[w] * lam_hi * Fr(1, 2) <= cprime[w] * Fr(1, 16 * C0) + Fr(1, 10 ** 15))
                 t3 = trunc_down(tau_lo, 3)
                 check("truncation is a lower bound", t3 <= tau_lo)
+                check("analytic lower expression strictly exceeds the printed certificate", t3 < tau_lo)
                 rows.append((tier, w, k, t3))
-                say("exact", "  %s w=%d modular k=%3d : tau > %s" % (tier, w, k, fmt(t3, 9)))
+                say("exact", "  %s w=%d modular k=%3d : tau >= E >= E_lo > %s" % (tier, w, k, fmt(t3, 9)))
     # Euler-index prime parts: stretch k/c, i.e. lam -> c*lam and outer factor c (same as modular with lam_eff = c lam)
     especs = (("T2", 16, ((2, 6, 70), (3, 4, 93), (4, 3, 104))), ("T3", 8, ((2, 6, 35), (3, 4, 47), (4, 3, 52))))
     for tier, C0, ks in especs:
@@ -637,8 +702,9 @@ def tau_table():
             check("Euler tau positive", tau_lo > 0)
             t3 = trunc_down(tau_lo, 3)
             check("truncation is a lower bound", t3 <= tau_lo)
+            check("analytic lower expression strictly exceeds the printed certificate (Euler)", t3 < tau_lo)
             rows.append((tier + "E", w, k, t3))
-            say("exact", "  %s Euler-index prime part r=%d (w=%d, c=%d) k=%3d : tau > %s" % (tier, 2 * w, w, c, k, fmt(t3, 9)))
+            say("exact", "  %s Euler-index prime part r=%d (w=%d, c=%d) k=%3d : tau >= E >= E_lo > %s" % (tier, 2 * w, w, c, k, fmt(t3, 9)))
     return rows
 
 
@@ -647,7 +713,7 @@ def serre_classification():
     terms = pentagonal_terms(M)
     spf_cap = 24 * M + 40
     spf = spf_table(spf_cap)
-    say("finite", "Serre's list: exact expansions of E(q)^r through q^%d" % M)
+    say("finite", "Serre's even-power list {2,4,6,8,10,14,26} (and the examples r=1,3): exact expansions of E(q)^r through q^%d -- a finite replication of Serre's global support results for 10, 14, 26 (Serre sec. 2.5-2.7), not a new classification" % M)
     # helper: allowed-set predicates on the modular index m
     def odd_exp_prime(m, cond):
         f = factor(m, spf)
@@ -705,11 +771,20 @@ def serre_classification():
     sup26 = set(n for n in range(M + 1) if a26[n] != 0)
     u26 = [n for n in range(M + 1) if (not odd_exp_prime(24 * n + 26, inert_qi)) or (not odd_exp_prime(24 * n + 26, inert_q3))]
     both26 = [n for n in range(M + 1) if (not odd_exp_prime(24 * n + 26, inert_qi)) and (not odd_exp_prime(24 * n + 26, inert_q3))]
-    check("E^26 support contained in Q(i)-type union Q(sqrt-3)-type, m=24n+26", sup26 <= set(u26))
+    check("E^26 support contained in the union of the Q(i)-type and Q(sqrt-3)-type sets, m=24n+26", sup26 <= set(u26))
     zeros26 = [n for n in u26 if n not in sup26]
     check("E^26 zeros inside the union occur only where both types hold", all(n in set(both26) for n in zeros26))
-    table.append((26, len(sup26), "union of Q(i)- and Q(sqrt-3)-types, m=24n+26", "X/(log X)^{1/2}"))
-    say("finite", "E^26: support %d, union set %d, intersection (both types) %d, accidental zeros inside union %d: %s" %
+    table.append((26, len(sup26), "support contained in union of Q(i)- and Q(sqrt-3)-types, m=24n+26", "X/(log X)^{1/2}"))
+    # nine intersection zeros: 12n+13 is a square whose prime factors are all = -1 mod 12 (Serre's second condition shape)
+    for n in zeros26:
+        t_ = 12 * n + 13
+        s_ = isqrt(t_)
+        fz = factor(s_, spf) if s_ > 1 else {}
+        check("E^26 zero n=%d: 12n+13 = %d is a perfect square" % (n, t_), s_ * s_ == t_)
+        check("E^26 zero n=%d: all prime factors of sqrt(12n+13) are = 11 mod 12" % n, all(q_ % 12 == 11 for q_ in fz))
+    say("finite", "E^26 zeros n in %s: 12n+13 = square of a number whose prime factors are all = -1 mod 12 (e.g. n=1219: 12n+13 = 11^4)" % str(zeros26))
+    check("n=1219: 12n+13 = 11^4", 12 * 1219 + 13 == 11 ** 4)
+    say("finite", "E^26: support %d, union set %d (support is CONTAINED in it), intersection (both types) %d, deletions inside the union %d: %s" %
         (len(sup26), len(u26), len(both26), len(zeros26), str(zeros26)))
     for r, cnt, desc, ex in table:
         say("finite", "  r=%2d  support count %4d / %d   %s   expected X-scale %s" % (r, cnt, M + 1, desc, ex))

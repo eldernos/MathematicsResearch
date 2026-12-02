@@ -7,6 +7,11 @@ float/complex literals, float()/complex()/eval()/exec()/compile()/__import__(), 
 negative constant exponents, forbidden imports, and any call to open() other than its own single
 read of __file__.
 
+Scope of the audit: it is script-local.  It does NOT cover the transitive standard-library import
+closure; in particular fractions.py contains floating-point constants and mixed-number fallback paths
+(and math/_decimal are in the closure).  The proofs here only exercise int/Fraction operands, which
+never reach those paths, but that is an observation about this run and not part of the audit.
+
 Every printed check is a FINITE computation for the stated finite sample.  Nothing here certifies a
 dimension, an entropy rate, or the normality of any real number; the asymptotic statements of the
 note are paper proofs (or external inputs) and are only *illustrated* here.  Cross-model review is not
@@ -90,8 +95,8 @@ def audit_source():
     if opens != 1:
         bad.append("open() used %d times (exactly one self-read allowed)" % opens)
     ok(not bad, "AST audit: %s" % bad)
-    print("AST audit passed: no float/complex literal, no float()/eval()/exec(), no '/', no forbidden import,"
-          " exactly one open() (self-read)")
+    print("AST audit passed (script-local; the transitive stdlib closure, e.g. fractions.py's float fallbacks, is NOT audited): "
+          "no float/complex literal, no float()/eval()/exec(), no '/', no forbidden import, exactly one open() (self-read)")
 
 
 # --------------------------------------------------------------------------------------------
@@ -479,6 +484,47 @@ def section_N():
     print("T20+T28+T35 (unit coefficients, b=2, p=3): cyclotomic zeros u in %s; u*=%d, c_min=%d, Q0=%d; "
           "Dim_FS <= %s, dim_FS <= %s" % (zs, ustar, cmin, Q0, d_up, d_lo))
 
+    # GH7: the support statement of Cor 3.3 holds only after a finite initial prefix (positions <= u).
+    pre = {}
+    for name, cf, ustar_ in cases[1:]:
+        pre[name] = ray_prefix(cf, b, p, 3)
+    ok(pre["T1+(2/3)T2"] == Fraction(5, 8) and pre["3T1+2T2"] == Fraction(15, 8),
+       "prefix through position 3: 5/8 and 15/8")
+    key("GH7_prefix_through_3", "T1+(2/3)T2: 5/8 ; 3T1+2T2: 15/8")
+    print("prefix through position 3 (initial block, u=3): T1+(2/3)T2 -> %s, 3T1+2T2 -> %s (finite prefix exception to the support formula)"
+          % (pre["T1+(2/3)T2"], pre["3T1+2T2"]))
+    for name, cf, ustar_ in cases:
+        cs_ = [m * p ** jm(m, p, ustar_) for m in cf]
+        cmin_ = min(cs_)
+        K_ = 6
+        Ntop = ustar_ * p ** K_
+        V = ray_prefix(cf, b, p, Ntop)
+        W = V * 2 ** Ntop
+        ok(W.denominator == 1, "%s: prefix to u p^K is dyadic" % name)
+        Mint = W.numerator % (2 ** Ntop)          # fractional part of the prefix
+        bits = format(Mint, "b").zfill(Ntop)
+        inS = [False] * (Ntop + 1)
+        for k in range(1, K_ + 1):
+            for pos in range(cmin_ * p ** k + 1, ustar_ * p ** k + 1):
+                inS[pos] = True
+        outside = [i + 1 for i, ch in enumerate(bits) if ch == "1" and not inS[i + 1]]
+        ok(all(i <= ustar_ for i in outside), "%s: ones outside S only in the initial block (positions <= u): %s" % (name, outside))
+        print("%s: prefix of length %d: ones outside S=U_{k>=1}(c_min p^k, u p^k] lie only at positions %s (<= u=%d)"
+              % (name, Ntop, outside, ustar_))
+        key("%s_ones_outside_S" % name, outside)
+    # GH3: the prime-to-p part of den(Pi_k) divides the LCM of the coefficient denominators, not the denominator of their sum
+    b4, p3 = 4, 3
+    cf = {1: Fraction(1, 5), 2: Fraction(-2, 5)}
+    ok(2 in cyclotomic_zeros(cf, b4, p3), "b=4,p=3: Phi_1 | P_2")
+    ok(cf[1] + cf[2] * finv(2) == 0, "sum of a_m/c_m is zero (c = (1,2))")
+    Qlcm = 5
+    for k in range(1, 7):
+        Pk = packet_sum(cf, b4, p3, 2, k)
+        ok(Pk.denominator % 5 == 0 and (Pk * Qlcm).denominator == 1,
+           "b=4,p=3,u=2: den(Pi_%d) divisible by 5 although sum a_m/c_m = 0; lcm-formula Q0=5 works" % k)
+    print("GH3 counterexample b=4,p=3,u=2, coefficients (1/5, -2/5): sum a_m/c_m = 0 but 5 | den(Pi_k) for k=1..6; Q0 = lcm = 5 gives Q0 Pi_k integral")
+    key("GH3_lcm_example", "b=4,p=3,u=2,a=(1/5,-2/5): den(Pi_k) divisible by 5, k<=6")
+
     # dichotomy table for other (b,p): is there ANY zero for two-term combos T_1 + a T_2 (small a)?
     table = []
     for (bb, pp) in [(2, 3), (2, 5), (2, 7), (3, 5), (3, 7), (5, 3), (4, 3), (7, 3)]:
@@ -757,15 +803,45 @@ def section_B():
     Nd = 900
     d_ = digits_frac(Delta, b, Nd)
     nz = [i + 1 for i, x in enumerate(d_) if x != 0]
-    # all nonzero digits are within a few places of a position p_l (carry/overlap only if multiplicity > 1)
-    near = all(any(0 <= pp - i < 2 for pp in pos) for i in nz)
-    ok(near, "digits of sparse bounded-numerator defect series occur only at its support positions")
     width = 2   # nu <= A < b^width
     ok(A < b ** width, "numerators fit in width digits")
-    ok(len(nz) <= width * len(E), "number of nonzero digits <= width * number of defects")
-    print("bounded-numerator b-adic defects (b=3, nu<=%d, max collision multiplicity %d): %d nonzero digits among first %d "
-          "(<= %d * #packets = %d)" % (A, maxmult, len(nz), Nd, width, width * len(E)))
+    # Prop 2.4 hypothesis (GH2): the delayed supports I_l = (s_l - w, s_l], s_l = E_l + m_l, are pairwise disjoint
+    spos = sorted(pos)
+    ok(all(spos[i + 1] - spos[i] >= width for i in range(len(spos) - 1)) and spos[0] - width >= 0,
+       "delayed supports (s_l - w, s_l] are pairwise disjoint")
+    supp = set()
+    for sp in pos:
+        for q_ in range(sp - width + 1, sp + 1):
+            supp.add(q_)
+    ok(all(i in supp for i in nz), "every nonzero digit lies in the union of the delayed supports")
+    # count through N + w - 1 (endpoints beyond N can still reach back w - 1 places)
+    cnt_end = sum(1 for sp in pos if sp <= Nd + width - 1)
+    ok(len(nz) <= width * cnt_end, "number of nonzero digits among the first N is <= w * #{l : s_l <= N+w-1}")
+    # with disjoint supports the digits ARE the padded numerators (no carries)
+    for i in range(len(E)):
+        if pos[i] <= Nd:
+            vblk = 0
+            for q_ in range(pos[i] - width + 1, pos[i] + 1):
+                vblk = vblk * b + d_[q_ - 1]
+            ok(vblk == nu[i], "base-3 block digits at s_l equal the padded numerator nu_l (no carries)")
+    print("bounded-numerator b-adic defects (b=3, nu<=%d, w=%d, supports pairwise disjoint, max collision multiplicity %d): "
+          "%d nonzero digits among first %d (<= w * #{s_l <= N+w-1} = %d)"
+          % (A, width, maxmult, len(nz), Nd, width * cnt_end))
     key("B_sparse_nonzero_digits", len(nz))
+    # GH2 counterexamples: without disjoint delayed supports the prefix/support claim FAILS (exact)
+    # (i) endpoint collision, b=2, w=1, (E_1,m_1)=(1,2), (E_2,m_2)=(2,1), numerators 1: both land at s=3
+    D1 = Fraction(1, 2 ** (1 + 2)) + Fraction(1, 2 ** (2 + 1))
+    ok(D1 == Fraction(1, 4), "2^-3 + 2^-3 = 2^-2")
+    dig1 = digits_frac(D1, 2, 2)
+    ok(dig1 == [0, 1], "prefix of length 2 contains a one although no delayed endpoint (s=3) lies within it")
+    # (ii) w=2, strictly increasing endpoints s=3,4 (numerators 3=11_2): supports {2,3},{3,4} intersect
+    D2 = Fraction(3, 2 ** 3) + Fraction(3, 2 ** 4)
+    ok(D2 == Fraction(9, 16), "3/8 + 3/16 = 9/16")
+    dig2 = digits_frac(D2, 2, 4)
+    ok(dig2 == [1, 0, 0, 1], "9/16 = .1001_2 has a one at position 1, outside the union {2,3,4} of the supports")
+    print("GH2 counterexamples (b=2): (i) w=1, (E,m)=(1,2),(2,1): Delta=2^-2, digits(2)=%s; (ii) w=2, s=3,4, nu=3,3: Delta=9/16=.%s, "
+          "a one at position 1 outside the supports {2,3,4}" % (dig1, "".join(str(x) for x in dig2)))
+    key("GH2_counterexamples", "collision 2^-3+2^-3=2^-2 ; overlap 3/8+3/16=9/16=.1001_2")
 
     # free-digit blocks: disjoint blocks => digit string is exactly the padded numerators
     b = 2
@@ -795,25 +871,42 @@ def section_B():
     print("disjoint free-digit blocks: digit string equals padded numerators exactly; support size %d of %d positions" % (len(S), Nd))
     key("B_support", len(S))
 
-    # universality (Prop 2.2): any digit string is a defect series with delta_l = digits of packet l+1
-    import itertools as _it
+    # universality (Prop 2.5): any digit string is a defect series with delta_l = digits of packet l+1,
+    # INCLUDING the initial defect delta_0 at E_0 = 0 (GH1)
     xs = [(7 * i * i + 3 * i + 1) % 2 for i in range(1, 121)]
     L = [3 * i + 1 for i in range(1, 9)]
     Es = [0]
     for li in L:
         Es.append(Es[-1] + li)
     total = Fraction(0)
+    total_noE0 = Fraction(0)
     for l in range(len(L)):
         delta = Fraction(0)
         for i in range(1, L[l] + 1):
             delta += Fraction(xs[Es[l] + i - 1], 2 ** i)
         ok(0 <= delta < 1, "delta in [0,1)")
         total += delta * finv(2 ** Es[l])
+        if l >= 1:
+            total_noE0 += delta * finv(2 ** Es[l])
     target = sum(Fraction(xs[i - 1], 2 ** i) for i in range(1, Es[-1] + 1))
-    ok(total == target, "sum_l delta_l 2^{-E_l} equals the prescribed number")
-    print("universality: with trivial ordinary part, defects delta_l=digits of the next packet reproduce an arbitrary prescribed "
-          "%d-digit string exactly" % Es[-1])
+    ok(total == target, "sum_{l>=0} delta_l 2^{-E_l} equals the prescribed number (l = 0 is the initial defect at E_0 = 0)")
+    d0 = Fraction(0)
+    for i in range(1, L[0] + 1):
+        d0 += Fraction(xs[i - 1], 2 ** i)
+    ok(total - total_noE0 == d0 and total_noE0 != target,
+       "dropping the E_0 = 0 defect changes the value by exactly delta_0 (here the first packet of the prescribed digits)")
+    print("universality: with trivial ordinary part, defects delta_l (l >= 0, delta_0 at E_0 = 0) = digits of the next packet reproduce an "
+          "arbitrary prescribed %d-digit string exactly; omitting delta_0 loses exactly the first packet" % Es[-1])
     key("X_universality_digits", Es[-1])
+    # GH1: a pure defect series with E_1 >= 1 and delta_l in [0,1) has value < 1/(b-1); for b = 3 this misses [1/2, 1)
+    b3 = 3
+    sup_trunc = Fraction(0)
+    for l in range(1, 60):
+        sup_trunc += Fraction(1, b3 ** l)        # largest possible: E_l = l, delta_l -> 1
+    ok(sup_trunc < Fraction(1, b3 - 1) and Fraction(1, b3 - 1) - sup_trunc == Fraction(1, 2 * b3 ** 59),
+       "sum_{l>=1} 3^-l < 1/2 : strict, and the truncation error is exactly 3^-59/2")
+    ok(Fraction(2, 3) >= Fraction(1, 2), "x = 2/3 in [0,1) exceeds every pure defect value with E_1 >= 1, b = 3")
+    key("GH1_pure_defect_sup_b3", "1/(b-1) = 1/2 (b=3)")
 
 
 # ============================================================================================
@@ -846,6 +939,25 @@ def section_D():
                 checked += 1
     print("positional barrier: v_{p'}(sum_{K<n<=K'} 1/(n b^n)) = -1 for p' = largest prime <= K' whenever it lies in the block: %d blocks, b in {2,3,4,5,6,10}, K'<=%d" % (checked, Nmax))
     key("D1_blocks_checked", checked)
+    # GH4: Bertrand's prime need not be coprime to b unless K exceeds every prime divisor of b.
+    ok([q for q in primes_upto(4) if q > 2] == [3] and 3 % 3 == 0,
+       "(b,K,K')=(3,2,4): the only prime in (2,4] is 3, which divides b")
+    s34 = Fraction(1, 3 * 3 ** 3) + Fraction(1, 4 * 3 ** 4)
+    ok(s34 == Fraction(5, 324) and vfrac(s34, 3) == -4, "block sum 5/324: v_3 = -4 (b-adic), not -1; the exhibited justification fails")
+    # for K above every prime divisor of b (and any proposed fixed prime set) the Bertrand prime in (K'/2, K'] qualifies
+    witness = 0
+    for bb in (2, 3, 4, 5, 6, 10):
+        pbmax = max(q for q in primes_upto(bb) if bb % q == 0)
+        for K in range(pbmax, 70):
+            for Kp in (2 * K, 2 * K + 1, 3 * K):
+                if Kp <= K:
+                    continue
+                qs = [q for q in primes_upto(Kp) if 2 * q > Kp and q > K]
+                ok(len(qs) >= 1 and all(bb % q != 0 for q in qs),
+                   "b=%d, K=%d >= P(b): Bertrand prime in (K'/2, K'] lies in the block and is coprime to b (K'=%d)" % (bb, K, Kp))
+                witness += 1
+    print("GH4: (3,2,4) counterexample to 'every doubling block works' (only prime 3 | b); for K >= P(b) every block with K' >= 2K has a Bertrand prime q in (K'/2,K'] with q > K, q coprime to b: %d (b,K,K') triples" % witness)
+    key("GH4_large_K_triples", witness)
 
     # D2: exact valuation law of the full past phase A_N = sum_{m<=N} b^{N-m}/m  (b=2), incremental A_N = 2 A_{N-1} + 1/N
     b = 2
@@ -932,6 +1044,13 @@ def section_D():
         bound = A * (K + 1)
         ok(cnt <= bound, "coverage count %d <= A(K+1) = %d" % (cnt, bound))
         cov.append((D, A, bb, cnt, bound))
+    # GH4: clamp at zero when A N < D (no m <= N can satisfy m a = D b^k with a <= A)
+    for (D, A, bb) in [(1, 1, 2), (3, 2, 2), (7, 5, 3), (12, 9, 2)]:
+        for Nn in range(1, 60):
+            if A * Nn >= D:
+                break
+            ok(not any(any(D * bb ** kk == m * a for kk in range(0, 8) for a in range(1, A + 1)) for m in range(1, Nn + 1)),
+               "A N < D: no covered m")
     print("delay-lattice coverage of coefficients 1/m, m<=5000: (D,A,b,#covered,A(K+1))=%s ; fraction covered <= 0.005" % cov)
     ok(all(c[3] * 200 <= 5000 * 1 or c[3] <= 25 for c in cov), "covered fraction tiny")
     key("D4_coverage", cov)
@@ -1155,8 +1274,11 @@ def section_U():
     p = 3
     # explicit example: blocks (0,2], (2,5] with coefficients (1, 10)
     coefs = {1: 1, 2: 1, 4: 10, 5: 10}
-    ok(unique_min_prime_exists(coefs, 3, primes_upto(200)) is None, "(1,10) on blocks (0,2],(2,5]: no unique-min prime")
-    print("blocks (0,2],(2,5], coefficients (1,10): no prime q != 3 (q<=200) has a unique strict minimum of v_q(a_m/m)")
+    ok(unique_min_prime_exists(coefs, 3, primes_upto(400)) is None, "(1,10) on blocks (0,2],(2,5]: no unique-min prime (q<=400)")
+    # primes q > 5 do not divide any of 1,2,4,5,10: all four valuations v_q(a_m/m) are 0, so they tie by direct factorization
+    ok(all(vfrac(Fraction(Fraction(a), m), q) == 0 for q in primes_upto(400) if q > 5 for m, a in coefs.items()),
+       "q > 5: all four valuations are zero (tie by direct factorization)")
+    print("blocks (0,2],(2,5], coefficients (1,10): no prime q != 3 with q <= 400 has a unique strict minimum of v_q(a_m/m); every q > 5 ties by factorization (all valuations 0)")
     # general adversary: c1 = prod_{a'<a} q^{a-a'}, c2 = prod_{a'>=a} q^{a'-a}
     tested = 0
     for (K0, K1, K2) in [(0, 2, 5), (0, 3, 7), (1, 4, 8), (0, 5, 11), (2, 6, 13), (0, 7, 16), (3, 9, 17), (0, 10, 23)]:
@@ -1181,12 +1303,21 @@ def section_U():
         ok(unique_min_prime_exists(coefs, p, primes_upto(400)) is None,
            "blocks (%d,%d,%d]: adversary defeats unique-minimum criterion" % (K0, K1, K2))
         tested += 1
-    print("adversarial coefficient pairs defeat the unique-minimum criterion for %d tested consecutive block pairs (any prime q != 3)" % tested)
+    print("adversarial coefficient pairs defeat the unique-minimum criterion for %d tested consecutive block pairs (any prime q != 3, q <= 400)" % tested)
     key("U_block_pairs", tested)
-    # but CR-01 (exact) still decides: for p=7 the same two-block tuples are jointly normal
+    # apples to apples (GH6): the SAME tuple 2 T_2 + 3 T_3 at p = 7 (b = 2): normalized coefficients a_m/m = 1 and 1,
+    # so no prime q != 7 has a unique strict minimum; the exact rank test (and CR-01 directly) nevertheless gives normality.
+    cf = {2: 2, 3: 3}
+    ok(unique_min_prime_exists(cf, 7, primes_upto(400)) is None, "2T_2+3T_3 at p=7: no unique-min prime q != 7 (q <= 400)")
+    ok(all(vfrac(Fraction(Fraction(a), m), q) == 0 for q in primes_upto(400) if q != 7 for m, a in cf.items()),
+       "a_m/m = 1 for both m: every valuation vanishes")
+    ok(cyclotomic_zeros(cf, 2, 7) == [], "CR-01: Phi_3 divides no P_u for 2T_2 + 3T_3 at p=7, b=2 (normal)")
     mn, nb, d, ph = block_rank_profile(2, 7, [1, 2, 3])
     ok(mn == 2, "p=7 blocks {2},{3}: rank 2")
-    print("exact CR-01 rank test: p=7 heads K=(1,2,3): min_u rank = %d = phi(d): jointly normal although the unique-minimum test is blind" % mn)
+    ok(mn == ph and nb == 2, "rank 2 = phi(ord_7(2)) = phi(3)")
+    print("same tuple 2T_2+3T_3 (b=2, p=7): a_m/m = (1,1), no prime q != 7 (q<=400) has a unique strict minimum, "
+          "while exact CR-01 rank test gives min_u rank = %d = phi(d) and no cyclotomic zero: normal" % mn)
+    key("U_apples_to_apples", "2T2+3T3 p=7: no unique-min prime (q<=400); rank 2 = phi(d); CR-01 normal")
 
 
 # ============================================================================================
