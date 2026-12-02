@@ -55,7 +55,10 @@ def rational(value):
     if isinstance(value, Fraction):
         return value
     if isinstance(value, str) and len(value) <= 128 and re.fullmatch(r"[+-]?[0-9]+(?:/[0-9]+)?", value):
-        return Fraction(value)
+        try:
+            return Fraction(value)
+        except ZeroDivisionError as error:
+            raise ValueError("a rational denominator must be nonzero") from error
     raise ValueError("use an integer or an exact rational string of at most 128 characters such as '2/3'")
 
 
@@ -72,10 +75,22 @@ def unit(value):
     return value
 
 
-def fields(record, allowed):
+def fields(record, allowed, *, required="", label="input"):
+    if not isinstance(record, dict):
+        raise ValueError(f"{label} must be an object")
     unknown = record.keys() - set(allowed.split())
     if unknown:
-        raise ValueError(f"unsupported fields: {', '.join(sorted(unknown))}")
+        raise ValueError(f"unsupported fields: {', '.join(sorted(map(str, unknown)))}")
+    missing = set(required.split()) - record.keys()
+    if missing:
+        raise ValueError(f"{label} is missing required fields: {', '.join(sorted(missing))}")
+
+
+def array(value, label, low, high):
+    if not isinstance(value, (list, tuple)) or not low <= len(value) <= high:
+        count = str(low) if low == high else f"{low} to {high}"
+        raise ValueError(f"{label} must be an array with {count} entries")
+    return value
 
 
 def factor(n):
@@ -2007,24 +2022,31 @@ def carry_dual(spec):
                 source=PHASE39 + "w1-squarefree-closure-sonnet.md")
 
 
+def hall_inputs(spec):
+    fields(spec, "matrix dimensions weights", required="matrix")
+    matrix = array(spec["matrix"], "matrix", 1, 16)
+    m = len(array(matrix[0], "matrix row", 1, 12))
+    matrix = [[integer(x, "matrix entry", -10**128, 10**128) for x in array(row, "matrix row", m, m)]
+              for row in matrix]
+    dimensions = list(map(unit, array(spec["dimensions"], "dimensions", m, m))) if "dimensions" in spec else None
+    weights = rational_vector(array(spec["weights"], "weights", m, m)) if "weights" in spec else None
+    if weights is not None and any(w < 0 for w in weights):
+        raise ValueError("use one nonnegative weight per column")
+    return matrix, dimensions, weights
+
+
 def entropy_rank(spec):
-    fields(spec, "matrix dimensions weights")
-    matrix = spec["matrix"]
-    if not isinstance(matrix, (list, tuple)) or not 1 <= len(matrix) <= 16:
-        raise ValueError("use a matrix with 1 to 16 rows")
-    m = integer(len(matrix[0]), "matrix columns", 1, 12)
-    if any(len(row) != m for row in matrix):
-        raise ValueError("matrix rows must have equal length")
-    matrix = [[integer(x, "matrix entry", -10**128, 10**128) for x in row] for row in matrix]
+    return hall_constraints(*hall_inputs(spec))
+
+
+def hall_constraints(matrix, dimensions, weights):
+    m = len(matrix[0])
     row_sums = list(map(sum, matrix))
     report = {"source": PHASE39 + "w1-entropy-rank-sonnet.md",
               "evidence": "Finite certificate", "row_sums": row_sums}
     if any(row_sums):
         return dict(report, status="rejected", reason_kind="hypothesis_failed",
                     reason="Every row must sum to zero.")
-    dimensions = list(map(unit, spec["dimensions"])) if "dimensions" in spec else None
-    if dimensions is not None and len(dimensions) != m:
-        raise ValueError("use one dimension for each column")
     indices = tuple(range(m))
     rank = column_rank(matrix, indices)
     _, independent = reduced_rows(list(zip(*matrix)), len(matrix))
@@ -2047,10 +2069,7 @@ def entropy_rank(spec):
                   hall=hall, violation=violation,
                   dimensions_pass_hall=None if dimensions is None else violation is None,
                   premise="The independent rows of Ay are jointly uniform, where z_i = x - y_i.")
-    if "weights" in spec:
-        weights = rational_vector(spec["weights"])
-        if len(weights) != m or any(w < 0 for w in weights):
-            raise ValueError("use one nonnegative weight per column")
+    if weights is not None:
         basis = []
         for i in sorted(indices, key=lambda i: (weights[i], i)):
             if column_rank(matrix, [*basis, i]) > len(basis):
@@ -2155,10 +2174,11 @@ def multicutoff(spec):
     }
     preset = spec.get("preset")
     if preset is not None:
-        if preset not in presets or {"nodes", "coefficients"} & spec.keys():
+        if not isinstance(preset, str) or preset not in presets or {"nodes", "coefficients"} & spec.keys():
             raise ValueError("use preset Astra or CC-01 without custom nodes or coefficients")
         nodes, coefficients, default_slopes = presets[preset]
     else:
+        fields(spec, "preset nodes coefficients slopes b N shift max_cutoff", required="nodes coefficients slopes")
         nodes, coefficients, default_slopes = spec["nodes"], spec["coefficients"], None
     nodes = node_vector(nodes)
     coefficients = rational_vector(coefficients)
@@ -2174,6 +2194,7 @@ def multicutoff(spec):
     base = integer(spec.get("b", 2), "radix", 2)
     n = integer(spec.get("N", 1), "N", 1)
     cap = integer(spec.get("max_cutoff", 512), "maximum cutoff", 1, 2048)
+    shift = integer(spec["shift"], "shift", 0) if "shift" in spec else None
     primes, matrix = log_system([x for x, _ in rows], {2: 1})
     exponents = {p: sum(a * e for (_, a), e in zip(rows, row)) for p, row in zip(primes, matrix)}
     if any(a != int(p == 2) for p, a in exponents.items()):
@@ -2189,7 +2210,8 @@ def multicutoff(spec):
     absolute_lo = min(abs(err_lo), abs(err_hi)) if err_lo * err_hi > 0 else None
     guaranteed = precision_bits(absolute_hi)
     max_precision = precision_bits(absolute_lo) if absolute_lo else None
-    shift = integer(spec.get("shift", max(0, guaranteed or 0) if base == 2 else 0), "shift", 0)
+    if shift is None:
+        shift = integer(max(0, guaranteed or 0) if base == 2 else 0, "shift", 0)
     shifted = value * base**shift
     radix_primes = factor(base)
     prefix_depths = {p: depth(value.denominator, p) for p in radix_primes}
@@ -2270,21 +2292,18 @@ def price_score(p_plus, p_minus, potential, law, stretch, padding):
 def weight_cone(spec):
     fields(spec, "mode width p_plus p_minus potential grid potentials symmetric source marks stretch padding")
     mode = spec.get("mode", "evaluate")
-    if mode not in {"evaluate", "bounded", "symmetric_eplus8", "astra_eplus8"}:
+    if mode not in ("evaluate", "bounded", "symmetric_eplus8", "astra_eplus8"):
         raise ValueError("unknown weight_cone mode")
     if mode == "evaluate":
-        fields(spec, "mode p_plus p_minus potential source marks stretch padding")
+        fields(spec, "mode p_plus p_minus potential source marks stretch padding", required="p_plus")
         plus = rational_vector(spec["p_plus"])
         minus = rational_vector(spec.get("p_minus", plus))
         width = integer(len(plus), "period", 1, 10)
         if len(minus) != width or min(plus + minus) <= 0:
             raise ValueError("both price vectors must be positive and have the same length")
-        if not cyclic_prices(plus) or not cyclic_prices(minus):
-            return phase40_result("proven_mathematical_rejection", WEIGHT_NOTE,
-                                  reason="A cyclic same-sign carry would increase cost.")
         candidates = [(plus, minus, rational(spec.get("potential", 0)))]
     elif mode == "bounded":
-        fields(spec, "mode width grid potentials symmetric source marks stretch padding")
+        fields(spec, "mode width grid potentials symmetric source marks stretch padding", required="width grid")
         width = integer(spec["width"], "period", 1, 10)
         grid = sorted(set(rational_vector(spec["grid"])))
         potentials = sorted(set(rational_vector(spec.get("potentials", [0]))))
@@ -2315,10 +2334,12 @@ def weight_cone(spec):
             raise ValueError("E_+(8) uses its own mark law and stretch 3")
         law = lambert_price_law()
     elif source == "finite":
-        marks = spec["marks"]
-        integer(len(marks), "mark count", 1, 256)
+        if "marks" not in spec:
+            raise ValueError("finite source requires marks")
+        marks = array(spec["marks"], "marks", 1, 256)
         signed = {1: defaultdict(Fraction), -1: defaultdict(Fraction)}
-        for n, mass in marks:
+        for item in marks:
+            n, mass = array(item, "mark", 2, 2)
             n = integer(n, "signed mark", -10**9, 10**9)
             if not n:
                 raise ValueError("signed marks must be nonzero")
@@ -2328,12 +2349,15 @@ def weight_cone(spec):
         law = [(masses, 1, 0) for masses in signed.values()]
     elif source is not None or "marks" in spec:
         raise ValueError("source must be finite or E_+(8)")
+    if mode == "evaluate" and (not cyclic_prices(plus) or not cyclic_prices(minus)):
+        return phase40_result("proven_mathematical_rejection", WEIGHT_NOTE,
+                              reason="A cyclic same-sign carry would increase cost.")
     if law is not None and len(candidates) * width * sum(len(m) for m, _, _ in law) > 120_000:
         raise SearchLimit("source cost evaluation exceeds the price grid budget")
     scores = [price_score(p, m, h, law, stretch, padding) for p, m, h in candidates]
     if mode == "symmetric_eplus8":
         for row in scores:
-            normalization = Fraction(width, sum(row["p_plus"]))
+            normalization = Fraction(1, sum(row["p_plus"]))
             row["normalized_margin"] = [x * normalization for x in row["margin"]]
         lo = max(row["normalized_margin"][0] for row in scores)
         hi = max(row["normalized_margin"][1] for row in scores)
@@ -2392,9 +2416,9 @@ def packet_phases(base, packets, initial=Fraction(0), start=0):
 
 
 def ray_components(raw):
-    integer(len(raw), "ray component count", 1, 32)
     rows = {}
-    for m, coefficient in raw:
+    for item in array(raw, "ray components", 1, 32):
+        m, coefficient = array(item, "ray component", 2, 2)
         m = integer(m, "ray component index", 1, 2048)
         if m in rows:
             raise ValueError("ray component indices must be distinct within each sum")
@@ -2428,8 +2452,12 @@ def ray_remainder(rows, ends, order, phi):
 
 
 def cyclotomic_reset(spec, base):
-    fields(spec, "mode b p components u levels")
+    fields(spec, "mode b p components u levels", required="p components")
     p = prime_key(spec["p"])
+    components = ray_components(spec["components"])
+    scale = max(components)
+    u = integer(spec.get("u", scale), "cell u", scale, p * scale - 1)
+    levels = integer(spec.get("levels", 0), "packet levels", 0, 16)
     if p == 2 or base % p == 0:
         return phase40_result("missing_theorem_hypothesis", PACKET_NOTE,
                               reason="The reset theorem requires an odd off-radix prime.")
@@ -2437,10 +2465,6 @@ def cyclotomic_reset(spec, base):
     if order > 256:
         raise SearchLimit("cyclotomic order exceeds 256")
     phi = cyclotomic(order)
-    components = ray_components(spec["components"])
-    scale = max(components)
-    u = integer(spec.get("u", scale), "cell u", scale, p * scale - 1)
-    levels = integer(spec.get("levels", 0), "packet levels", 0, 16)
     ends = {m: ray_end(m, p, u) for m in components}
     remainder = ray_remainder(components, ends, order, phi)
     report = {"order": order, "cyclotomic_polynomial": phi, "u": u, "ends": ends,
@@ -2451,7 +2475,7 @@ def cyclotomic_reset(spec, base):
     denominators = [Fraction(a, ends[m]).denominator for m, a in components.items()]
     q0 = p**max(0, max(depth(d, p) for d in denominators) - 1) * lcm(
         *(coprime_part(d, p) for d in denominators))
-    report.update(c_min=c_min, denominator_bound_divisor=q0, packets=[])
+    report.update(c_min=c_min, packets=[])
     if levels:
         if u * p**levels * base.bit_length() > 30_000:
             raise SearchLimit("cyclotomic packet exponents exceed the exact computation budget")
@@ -2469,7 +2493,9 @@ def cyclotomic_reset(spec, base):
             packets.append((u * (power - power // p), total, None))
         report.update(initial_sum=initial, initial_phase=initial % 1, packets=packet_phases(base, packets, initial, u))
         if any(q0 % row["sum"].denominator for row in report["packets"]):
-            raise AssertionError("cyclotomic packet denominator does not divide Q0")
+            return phase40_result("missing_theorem_hypothesis", PACKET_NOTE, **report,
+                                  reason="A replayed packet denominator does not divide Q0.")
+    report["denominator_bound_divisor"] = q0
     if any(a < 0 for a in components.values()):
         return phase40_result("missing_theorem_hypothesis", PACKET_NOTE, **report,
                               reason="The dimension bound requires nonnegative coefficients.")
@@ -2486,15 +2512,14 @@ def reset_check(spec):
         return cyclotomic_reset(spec, base)
     if mode != "rational":
         raise ValueError("reset_check mode must be rational or cyclotomic")
-    fields(spec, "mode b packets require_exact")
+    fields(spec, "mode b packets require_exact", required="packets")
     require_exact = spec.get("require_exact", False)
     if type(require_exact) is not bool:
         raise ValueError("require_exact must be Boolean")
-    integer(len(spec["packets"]), "packet count", 1, 128)
     packets = []
     position = 0
-    for item in spec["packets"]:
-        fields(item, "length sum terms expected_phase")
+    for item in array(spec["packets"], "packets", 1, 128):
+        fields(item, "length sum terms expected_phase", required="length", label="packet")
         length = integer(item["length"], "packet length", 1, 4096)
         position += length
         if position * base.bit_length() > 30_000:
@@ -2502,8 +2527,7 @@ def reset_check(spec):
         if ("sum" in item) == ("terms" in item):
             raise ValueError("use exactly one of sum and terms in each packet")
         if "terms" in item:
-            terms = item["terms"]
-            integer(len(terms), "packet term count", 0, 256)
+            terms = [array(term, "packet term", 2, 2) for term in array(item["terms"], "packet terms", 0, 256)]
             offsets = [integer(offset, "packet offset", 1, length) for offset, _ in terms]
             if len(set(offsets)) != len(offsets):
                 raise ValueError("packet term offsets must be distinct")
@@ -2589,9 +2613,10 @@ def complete_dyadic(limit, anchors, used):
 
 
 def protected_partition_rows(spec):
-    fields(spec, "mode anchors max_index")
-    anchors = spec["anchors"]
-    integer(len(anchors), "protected anchor count", 1, 8)
+    fields(spec, "mode anchors max_index", required="anchors")
+    anchors = [integer(n, "protected anchor", 2, 128) for n in array(spec["anchors"], "anchors", 1, 8)]
+    if len(set(anchors)) != len(anchors):
+        raise ValueError("protected anchors must be distinct")
     max_index = integer(spec.get("max_index", 50_000), "max_index", 2, 100_000)
     used = set()
     groups = []
@@ -2608,7 +2633,6 @@ def protected_partition_rows(spec):
         return value
 
     for n in anchors:
-        n = integer(n, "protected anchor", 2, 128)
         if n in used:
             raise ValueError("an anchor is already used by a protected group")
         if n > max_index:
@@ -2651,12 +2675,10 @@ def protected_partition_rows(spec):
 
 
 def partition_window(spec):
-    fields(spec, "mode block p filter")
-    left, right = spec["block"]
+    fields(spec, "mode block p filter", required="block")
+    left, right = array(spec["block"], "block endpoints", 2, 2)
     left = integer(left, "left endpoint", 0)
     right = integer(right, "right endpoint", left + 1)
-    if right - left > 8192:
-        raise SearchLimit("protected-prime block exceeds 8192 indices")
     if spec.get("filter") == "coprime10" and "p" not in spec:
         excluded = {2, 5}
         p = None
@@ -2667,6 +2689,8 @@ def partition_window(spec):
         excluded = {p}
     else:
         raise ValueError("use p or the coprime10 filter")
+    if right - left > 8192:
+        raise SearchLimit("protected-prime block exceeds 8192 indices")
     retained = [m for m in range(left + 1, right + 1) if all(m % q for q in excluded)]
     maximizers = defaultdict(list)
     for m in retained:
@@ -2678,10 +2702,6 @@ def partition_window(spec):
         found = [m for e, m in values if e == best]
         if len(found) == 1:
             witnesses.append([q, found[0], best])
-    if len(retained) == 1:
-        q = 2 if p else 3
-        if all(row[0] != q for row in witnesses):
-            witnesses.insert(0, [q, retained[0], depth(retained[0], q)])
     report = {"retained": retained, "witnesses": witnesses}
     if p is not None and retained:
         bit = (left ^ right).bit_length() - 1
@@ -2694,8 +2714,13 @@ def partition_window(spec):
         if formula != direct:
             raise AssertionError("the 2-adic window formula disagreed with the direct maximum")
         report.update(peak=peak, left_size=l, right_size=r, side_threshold=side_threshold, two_is_witness=formula)
-    status = "valid_finite_certificate" if witnesses else "proven_mathematical_rejection"
-    return phase40_result(status, WINDOW_NOTE if p else CUTOFF_NOTE, evidence="Finite certificate", **report)
+    source = WINDOW_NOTE if p is not None else CUTOFF_NOTE
+    if not witnesses:
+        reason = ("no prime has a unique positive maximal exponent in the retained block" if retained else
+                  "block empty after deletion")
+        return phase40_result("missing_theorem_hypothesis", source, evidence="Finite certificate", reason=reason,
+                              **report)
+    return phase40_result("valid_finite_certificate", source, evidence="Finite certificate", **report)
 
 
 def partition_plan(spec):
@@ -2705,7 +2730,7 @@ def partition_plan(spec):
     if mode == "protected_rows":
         return protected_partition_rows(spec)
     if mode == "weighted_head":
-        fields(spec, "mode b p K")
+        fields(spec, "mode b p K", required="p K")
         base = integer(spec.get("b", 2), "radix", 2, 3)
         p = prime_key(spec["p"])
         k = integer(spec["K"], "head cutoff", 1, 2048)
@@ -2726,12 +2751,13 @@ def partition_plan(spec):
     if "X" in spec:
         fields(spec, "mode X indices")
         limit = integer(spec["X"], "X", 1, 128)
-        selected = [integer(n, "anchor index", 1, limit) for n in spec.get("indices", list(range(1, limit + 1)))]
+        indices = array(spec.get("indices", tuple(range(1, limit + 1))), "indices", 0, limit)
+        selected = [integer(n, "anchor index", 1, limit) for n in indices]
         if len(set(selected)) != len(selected):
             raise ValueError("completion indices must be distinct")
         group = complete_dyadic(limit, selected, set())
         return phase40_result("valid_finite_certificate", COMPLETION_NOTE, evidence="Finite certificate", group=group)
-    fields(spec, "mode N")
+    fields(spec, "mode N", required="N")
     n = integer(spec["N"], "N", 1, 128)
     last_stage = 1 << (n - 1).bit_length()
     used = set()
@@ -2751,9 +2777,6 @@ def partition_plan(spec):
 
 
 def log_phase_relation(primes, harmonic, terms):
-    if len(harmonic) != len(primes):
-        raise ValueError("use one log-phase coefficient per prime")
-    harmonic = [integer(h, "log-phase coefficient", -10**128, 10**128) for h in harmonic]
     support = [(p, h) for p, h in zip(primes, harmonic) if h]
     report = {"harmonic": harmonic, "annihilates": None}
     if not support:
@@ -2774,7 +2797,6 @@ def log_phase_relation(primes, harmonic, terms):
 
 
 def sparse_resonance(axis, base, p):
-    fields(axis, "p seeds")
     order = ray_order(base, p)
     rows = ray_components(axis["seeds"])
     if any(m % p == 0 or m % order or a.denominator != 1 for m, a in rows.items()):
@@ -2797,8 +2819,7 @@ def sparse_resonance(axis, base, p):
     return {"p": p, "order": order, "cells": cells, "has_resonant_cell": any(c["resonant"] for c in cells)}
 
 
-def ray_rank_profile(item, base, p):
-    fields(item, "p sums")
+def ray_rank_profile(sums, base, p):
     if p == 2:
         return {"p": p, "status": "missing_theorem_hypothesis",
                 "reason": "The CR-01 rank theorem used here requires an odd prime."}
@@ -2807,8 +2828,7 @@ def ray_rank_profile(item, base, p):
         raise SearchLimit("cyclotomic order exceeds 256")
     phi = cyclotomic(order)
     dimension = len(phi) - 1
-    count = integer(len(item["sums"]), "number of ray sums", 1, 16)
-    sums = [ray_components(rows) for rows in item["sums"]]
+    count = len(sums)
     indices = set().union(*sums)
     scale = max(indices)
     ends = {m: ray_end(m, p, scale) for m in indices}
@@ -2841,64 +2861,80 @@ def ray_rank_profile(item, base, p):
             "proven_mathematical_rejection"}
 
 
+def condition_status(passed):
+    return "valid_finite_certificate" if passed else "proven_mathematical_rejection"
+
+
 def multi_prime(spec):
     fields(spec, "b primes relations log_terms resonance cuts ray_families dense hall target")
-    if "target" in spec:
-        return phase40_result("missing_checker", MULTI_PRIME_NOTE,
-                              reason="No checker binds these representation candidates to a named target.")
+    if "target" in spec and (not isinstance(spec["target"], str) or not spec["target"].strip()):
+        raise ValueError("target must be a nonempty string")
     base = integer(spec.get("b", 2), "radix", 2)
-    primes = [prime_key(p) for p in spec.get("primes", [])]
-    if len(primes) > 16 or len(set(primes)) != len(primes) or any(base % p == 0 for p in primes):
+    primes = [prime_key(p) for p in array(spec.get("primes", []), "primes", 0, 16)]
+    if len(set(primes)) != len(primes) or any(base % p == 0 for p in primes):
         raise ValueError("use up to 16 distinct off-radix primes")
     terms = integer(spec.get("log_terms", 24), "log enclosure terms", 1, 128)
-    relation_rows = spec.get("relations", [])
-    integer(len(relation_rows), "number of proposed relations", 0, 32)
+    relation_rows = array(spec.get("relations", []), "relations", 0, 32)
     if relation_rows and not primes:
         raise ValueError("declare a prime list when testing log-phase relations")
-    relations = [log_phase_relation(primes, row, terms) for row in relation_rows]
+    harmonics = [[integer(h, "log-phase coefficient", -10**128, 10**128)
+                  for h in array(row, "log-phase relation", len(primes), len(primes))] for row in relation_rows]
     axes = {}
-    for key in ("resonance", "ray_families", "dense"):
-        items = spec.get(key, [])
-        integer(len(items), "number of prime axes", 0, 16)
-        pairs = [(prime_key(item["p"]), item) for item in items]
+    for key, data in (("resonance", "seeds"), ("ray_families", "sums"), ("dense", "K")):
+        pairs = []
+        for item in array(spec.get(key, []), key, 0, 16):
+            fields(item, f"p {data}", required=f"p {data}", label=f"{key} entry")
+            pairs.append((prime_key(item["p"]), item))
         if len(dict(pairs)) != len(pairs) or any(base % p == 0 or (primes and p not in primes) for p, _ in pairs):
             raise ValueError("each family needs distinct off-radix primes from the declared list, if given")
         axes[key] = pairs
     resonance = [sparse_resonance(item, base, p) for p, item in axes["resonance"]]
-    cuts = spec.get("cuts", [])
-    integer(len(cuts), "number of finite phase cuts", 0, 128)
+    cuts = [integer(x, "phase cut", 1, 10**12) for x in array(spec.get("cuts", []), "phase cuts", 0, 128)]
     if cuts and not resonance:
         raise ValueError("finite phase cuts require sparse resonance axes")
+    ray_families = [(p, [ray_components(rows) for rows in array(item["sums"], "ray sums", 1, 16)])
+                    for p, item in axes["ray_families"]]
+    dense = [(p, integer(item["K"], "coefficient cap", 1, 10**2048)) for p, item in axes["dense"]]
+    candidates = {}
+    for candidate in array(spec.get("hall", []), "Hall candidates", 0, 8):
+        fields(candidate, "name matrix dimensions weights", required="name matrix", label="Hall candidate")
+        name = candidate["name"]
+        if not isinstance(name, str) or not name or name in candidates:
+            raise ValueError("Hall candidate names must be nonempty and distinct")
+        candidates[name] = hall_inputs({key: value for key, value in candidate.items() if key != "name"})
+    if "target" in spec:
+        return phase40_result("missing_checker", MULTI_PRIME_NOTE,
+                              reason="No checker binds these representation candidates to a named target.")
+    if not (primes or resonance or ray_families or dense or candidates):
+        raise ValueError("submit at least one prime axis, relation or Hall candidate")
+
+    relations = [log_phase_relation(primes, row, terms) for row in harmonics]
+    for axis in resonance:
+        axis["status"] = condition_status(axis["has_resonant_cell"])
     samples = []
     for x in cuts:
-        x = integer(x, "phase cut", 1, 10**12)
         values = {}
         for axis in resonance:
             p = axis["p"]
             t = Fraction(x, ray_end(1, p, x))
             values[p] = next(c["value"] for c in axis["cells"] if c["lo"] <= t < c["hi"])
-        samples.append({"cut": x, "values": values, "simultaneous_resonance": not any(values.values())})
-    ranks = [ray_rank_profile(item, base, p) for p, item in axes["ray_families"]]
+        simultaneous = not any(values.values())
+        samples.append({"cut": x, "values": values, "simultaneous_resonance": simultaneous,
+                        "status": condition_status(simultaneous)})
+    ranks = [ray_rank_profile(sums, base, p) for p, sums in ray_families]
     thresholds = []
-    for p, item in axes["dense"]:
-        fields(item, "p K")
-        coefficient_cap = integer(item["K"], "coefficient cap", 1, 10**2048)
+    for p, coefficient_cap in dense:
         order = ray_order(base, p)
         if order > 256:
             raise SearchLimit("dense radix order exceeds 256")
         radix = base**order
         threshold = radix * (radix - 1) + 1 if p != 2 else radix**2 + (radix - 1) // 2
+        fills = coefficient_cap >= threshold
         thresholds.append({"p": p, "B": radix, "K": coefficient_cap, "threshold": threshold,
-                           "fills_convex_hull": coefficient_cap >= threshold, "evidence": "Paper proof"})
+                           "fills_convex_hull": fills, "status": condition_status(fills), "evidence": "Paper proof"})
     hall = []
-    raw_hall = spec.get("hall", [])
-    integer(len(raw_hall), "number of Hall candidates", 0, 8)
-    for candidate in raw_hall:
-        fields(candidate, "name matrix dimensions weights")
-        name = candidate["name"]
-        if not isinstance(name, str) or not name or name in {row["name"] for row in hall}:
-            raise ValueError("Hall candidate names must be nonempty and distinct")
-        result = entropy_rank({key: value for key, value in candidate.items() if key != "name"})
+    for name, inputs in candidates.items():
+        result = hall_constraints(*inputs)
         if "rank" not in result or result.get("dimensions_pass_hall") is None:
             status = "missing_theorem_hypothesis"
         elif result["violation"]:
@@ -2906,9 +2942,7 @@ def multi_prime(spec):
         else:
             status = "valid_finite_certificate"
         hall.append(dict(result, name=name, status=status, pruned=status == "proven_mathematical_rejection"))
-    if not (primes or relations or resonance or ranks or thresholds or hall):
-        raise ValueError("submit at least one prime axis, relation or Hall candidate")
-    statuses = {row["status"] for row in [*relations, *ranks, *hall]}
+    statuses = {row["status"] for row in [*relations, *resonance, *samples, *ranks, *thresholds, *hall]}
     status = next((s for s in ("missing_theorem_hypothesis", "proven_mathematical_rejection") if s in statuses),
                   "valid_finite_certificate")
     return phase40_result(status, MULTI_PRIME_NOTE, evidence="Finite certificate",
@@ -2920,6 +2954,8 @@ def multi_prime(spec):
 
 PHASE40_OPERATIONS = {function.__name__: function for function in
                       (multicutoff, weight_cone, reset_check, partition_plan, multi_prime)}
+PHASE40_SOURCES = {"multicutoff": CUTOFF_NOTE, "weight_cone": WEIGHT_NOTE, "reset_check": PACKET_NOTE,
+                   "partition_plan": COMPLETION_NOTE, "multi_prime": MULTI_PRIME_NOTE}
 
 
 OPERATIONS = {function.__name__: function for function in
@@ -2966,7 +3002,10 @@ def run(action, spec):
     except SearchLimit as error:
         if action not in PHASE40_OPERATIONS:
             raise
-        result = {"status": "incomplete_search", "reason": str(error)}
+        source = PHASE40_SOURCES[action]
+        if action == "partition_plan" and arguments.get("mode") == "window":
+            source = CUTOFF_NOTE if arguments.get("filter") == "coprime10" else WINDOW_NOTE
+        result = phase40_result("incomplete_search", source, reason=str(error))
     if formal and result["formal_series_equality"] is not True:
         result.update(status="rejected", failed_hypothesis="formal series equality is required")
     return {"schema": 1, "operation": action, "input": spec, **result}

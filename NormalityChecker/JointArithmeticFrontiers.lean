@@ -204,7 +204,8 @@ theorem hexadecimal_cyclic_prices :
       ([1, 2, 4, 2] : List ℤ)[(i.val + 1) % 4]! ≤ 2 * ([1, 2, 4, 2] : List ℤ)[i.val]! := by
   decide +kernel
 
-/-- The prices and potential from the signed Lambert hexadecimal test. -/
+/-- The free-end two-state dynamic program for the signed Lambert hexadecimal
+prices and endpoint potential. -/
 def hexadecimalBlockCost (n : ℕ) : ℤ :=
   let (c₀, c₁) := asymmetricCarryMinima (-1) [(2, 1), (1, 2), (2, 4), (1, 2)] n
   min c₀ (1 + c₁)
@@ -214,7 +215,9 @@ theorem hexadecimal_block_costs :
     (List.range 16).map hexadecimalBlockCost = [0, 2, 1, 3, 2, 4, 3, 2, 1, 3, 2, 4, 3, 2, 1, 0] := by
   decide +kernel
 
-/-- Under uniform hexadecimal digits, the exact mean block cost is 33/16. -/
+/-- The exact uniform mean of the sixteen hexadecimal path minima is 33/16.
+The transfer to arbitrary signed representations of the full real number is
+proved in the accompanying paper argument. -/
 theorem hexadecimal_uniform_block_floor :
     (((List.range 16).map hexadecimalBlockCost).sum : ℚ) / 16 = 33 / 16 := by
   rw [hexadecimal_block_costs]
@@ -271,6 +274,18 @@ theorem four_node_dyadic_product :
       (1 - 49 / 16384) ^ (-12 : ℤ) * (1 + 37 / 32768) ^ (22 : ℤ) = 2 := by
   norm_num
 
+/-- The real logarithm identity obtained from the four-node rational product. -/
+theorem four_node_log_identity :
+    -41 * Real.log (1 - 23 / 2048) + 24 * Real.log (1 + 29 / 4096) +
+      (-12) * Real.log (1 - 49 / 16384) + 22 * Real.log (1 + 37 / 32768) = Real.log 2 := by
+  have h := congrArg (fun q : ℚ => Real.log (q : ℝ)) four_node_dyadic_product
+  push_cast at h
+  rw [Real.log_mul, Real.log_mul, Real.log_mul] at h
+  · simp only [Real.log_zpow] at h
+    norm_num at h ⊢
+    exact h
+  all_goals norm_num
+
 /-- The first weighted moments enter the large-prime bands with positive sign. -/
 theorem four_node_first_moments :
     (-41 : ℚ) * (-23 / 2048) = 943 / 2048 ∧
@@ -279,8 +294,8 @@ theorem four_node_first_moments :
       (22 : ℚ) * (37 / 32768) = 407 / 16384 := by
   norm_num
 
-/-- At the four cutoff slopes, the dominant absolute Taylor term is at the
-first node, and even that term is below 2⁻⁹⁶. -/
+/-- The absolute node powers at the four cutoffs are largest at the first
+node, whose power is below 2⁻⁹⁶. -/
 theorem four_node_schedule_power_bounds :
     (23 / 2048 : ℚ) ^ 15 < 1 / 2 ^ 96 ∧
       (29 / 4096 : ℚ) ^ 14 < (23 / 2048 : ℚ) ^ 15 ∧
@@ -482,24 +497,6 @@ theorem weighted_ray_term_identity (j : ℕ) :
   rw [h]
   field_simp
 
-/-- Every completed prefix clears at its last index. The strict power
-comparison is the algebraic condition for a positive-length tail window. -/
-theorem weighted_ray_prefix_clears (J n : ℕ) (hn : 3 ^ J ≤ n) :
-    (∃ z : ℤ, (16 : ℚ) ^ n * ∑ j ∈ range (J + 1), weightedRay16 j = z) ∧
-      (3 : ℕ) ^ 3 < 16 ^ 2 := by
-  refine ⟨?_, by norm_num⟩
-  refine ⟨∑ j ∈ range (J + 1), (16 : ℤ) ^ (n - 3 ^ j) * 3 ^ (3 ^ j - j), ?_⟩
-  push_cast
-  rw [mul_sum]
-  apply sum_congr rfl
-  intro j hj
-  have hjJ : j ≤ J := by simpa using mem_range.mp hj
-  have hle : 3 ^ j ≤ n := (pow_le_pow_right₀ (by norm_num : 1 ≤ (3 : ℕ)) hjJ).trans hn
-  have hsplit : (16 : ℚ) ^ n = 16 ^ (n - 3 ^ j) * 16 ^ (3 ^ j) := by
-    rw [← pow_add, Nat.sub_add_cancel hle]
-  rw [weightedRay16, hsplit]
-  field_simp
-
 /-- The last level fixes the exact radix-prime pole of a weighted prefix. -/
 theorem weighted_ray_prefix_pole (J : ℕ) :
     padicValRat 2 (∑ j ∈ range (J + 1), weightedRay16 j) = -4 * (3 ^ J : ℕ) := by
@@ -513,6 +510,52 @@ theorem weighted_ray_prefix_pole (J : ℕ) :
       rw [(weighted_ray_valuation J).2, (weighted_ray_valuation i).2]
       linarith)
   simpa only [(weighted_ray_valuation J).2] using h.2.1
+
+/-- A scaled weighted prefix is integral exactly from the last index onward. -/
+theorem weighted_ray_prefix_clears (J n : ℕ) :
+    (∃ z : ℤ, (16 : ℚ) ^ n * ∑ j ∈ range (J + 1), weightedRay16 j = z) ↔ 3 ^ J ≤ n := by
+  constructor
+  · rintro ⟨z, hz⟩
+    let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    have hp : padicValRat 2 (16 : ℚ) = 4 := by
+      change padicValRat 2 ((16 : ℕ) : ℚ) = 4
+      rw [valuation_natCast Nat.prime_two]
+      exact_mod_cast Nat.factorization_pow_self (n := 4) Nat.prime_two
+    have hsum : (∑ j ∈ range (J + 1), weightedRay16 j) ≠ 0 := by
+      intro he
+      have hv := weighted_ray_prefix_pole J
+      rw [he, padicValRat.zero] at hv
+      have hpos : (0 : ℤ) < (3 ^ J : ℕ) := by positivity
+      omega
+    have h := congrArg (padicValRat 2) hz
+    rw [padicValRat.mul (by positivity) hsum, padicValRat.pow, hp, weighted_ray_prefix_pole,
+      padicValRat.of_int] at h
+    have hnonneg : 0 ≤ padicValInt 2 z := by simp [padicValInt]
+    omega
+  · intro hn
+    refine ⟨∑ j ∈ range (J + 1), (16 : ℤ) ^ (n - 3 ^ j) * 3 ^ (3 ^ j - j), ?_⟩
+    push_cast
+    rw [mul_sum]
+    apply sum_congr rfl
+    intro j hj
+    have hjJ : j ≤ J := by simpa using mem_range.mp hj
+    have hle : 3 ^ j ≤ n := (pow_le_pow_right₀ (by norm_num : 1 ≤ (3 : ℕ)) hjJ).trans hn
+    have hsplit : (16 : ℚ) ^ n = 16 ^ (n - 3 ^ j) * 16 ^ (3 ^ j) := by
+      rw [← pow_add, Nat.sub_add_cancel hle]
+    rw [weightedRay16, hsplit]
+    field_simp
+
+/-- The upper endpoint of the paper tail window has a strictly greater
+linear slope than the prefix clearing shift, since 3³ < 16². -/
+theorem weighted_ray_tail_window_slope :
+    1 < 3 * (Real.log (16 / 3) / Real.log 16) := by
+  have h := Real.log_lt_log (by positivity : 0 < (3 : ℝ) ^ 3)
+    (by norm_num : (3 : ℝ) ^ 3 < 16 ^ 2)
+  rw [Real.log_pow, Real.log_pow] at h
+  have h16 : 0 < Real.log (16 : ℝ) := Real.log_pos (by norm_num)
+  rw [← mul_div_assoc, lt_div_iff₀ h16, Real.log_div (by norm_num) (by norm_num)]
+  norm_num at h
+  linarith
 
 /-- The weighted prefix is a multiple of 3 at the protected prime.
 The first summand gives the exact valuation. -/
@@ -656,9 +699,10 @@ private theorem dvd_sub_center {n c t : ℕ} (hc : t ∣ c) :
     exact ⟨fun hn => Nat.dvd_sub hn hc, fun hd => by
       simpa [Nat.sub_add_cancel (le_of_not_ge h)] using Nat.dvd_add hd hc⟩
 
-/-- After deleting multiples of an odd prime from a nonempty interval, 2
-witnesses a unique maximum exactly when the center survives or just one side
-reaches the largest surviving power of two. -/
+/-- After deleting multiples of an odd prime, assume an interval retains at
+least one index. Then 2 witnesses a unique maximum when the center survives or,
+if the center is deleted, when exactly one side reaches the largest power of
+two at most the larger side's length. -/
 theorem two_adic_window_witness {p K U c : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hc : c ∈ Ioc K U) (hl : c - K - 1 < 2 ^ c.factorization 2)
     (hr : U - c < 2 ^ c.factorization 2)

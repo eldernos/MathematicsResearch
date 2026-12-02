@@ -574,7 +574,11 @@ def main(argv=None):
                 sys.set_int_max_str_digits(limit)
         else:
             print(json.dumps(result, default=str, indent=2))
-    except (AssertionError, AttributeError, IndexError, OSError, TypeError, ValueError, KeyError, ZeroDivisionError) as error:
+    except ValueError as error:
+        if args.command == "synthesis" and args.action in representation_synthesis.PHASE40_OPERATIONS:
+            parser.error(f"{args.action}: {error}")
+        parser.error(str(error))
+    except (AssertionError, AttributeError, IndexError, OSError, TypeError, KeyError, ZeroDivisionError) as error:
         parser.error(str(error))
 
 
