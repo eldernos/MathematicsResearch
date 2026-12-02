@@ -1701,14 +1701,14 @@ sources = ["notes/phase39/w1-classical-general-sol.md", "scripts/phase39_classic
 
 [[barrier]]
 id = "BA-105"
-name = "Dither-convolution laws realize carry mean 1/2: moment, marginal and cylinder duals cannot force κ > 1/2 for critical squarefree E*(2)"
+name = "Dither-convolution laws realize carry mean 1/2: constraints compatible with an exhibited dither law cannot exclude κ = 1/2 for critical squarefree E*(2)"
 category = "information_limitation"
 registry_ids = ["GF-229", "GF-228"]
 expansion_ids = []
 benchmarks = ["BF-26"]
 target_property = "A strict inequality κ > 1/2 (equivalently an upper binary one-frequency below 1/2) for the carry mean of E*(2) = Σ μ(n)²/(2^n − 1), which would give simple nonnormality with a unit-scale margin."
-blocked_mechanism = "Any dual or linear program built from linear constraints (moments, marginals, pairwise, triple or cylinder constraints) on the stationary law of the raw counts A_j and carries c_j of the carry recurrence A_j + c_j = d_j + 2c_(j−1)."
-statement = "Let (Y_j) be any stationary process in the nonnegative integers with mean 1/2 and (B_j) iid fair bits independent of Y. Then A_j = B_j + Y_j is a stationary law of the carry-recurrence class with mean raw load 1 whose carry mean is exactly 1/2, whatever the dependence of Y. Consequently every linear family of constraints satisfied by some dither-convolution law admits a feasible law with κ = 1/2, and every proved quantitative constraint of Phase 40 is also satisfied by variance-1 iid laws with κ < 1/2 (0.311420280) and κ > 1/2 (0.501983918); the exact stationary LP under the proved one-column constraint only gives the interval [P(A = 0)/2, 1]."
+blocked_mechanism = "Any dual or linear program whose tested constraint set (moments, marginals, pairwise, triple, or cylinder constraints) is satisfied by an exhibited dither-convolution law of the carry recurrence A_j + c_j = d_j + 2c_(j−1)."
+statement = "Let (Y_j) be any stationary process in the nonnegative integers with mean 1/2 and (B_j) iid fair bits independent of Y. Then A_j = B_j + Y_j is a stationary law of the carry-recurrence class with mean raw load 1 whose carry mean is exactly 1/2, whatever the dependence of Y. Consequently any collection of constraints compatible with an exhibited dither-convolution law cannot exclude κ = 1/2, and the specific Phase 39–40 constraints tested are also satisfied by variance-1 iid laws with κ < 1/2 (0.311420280) and κ > 1/2 (0.501983918); the exact stationary LP under the proved one-column constraint gives only [P(A = 0)/2, 1]. This does not rule out stronger actual arithmetic cylinder or residue estimates that exclude every dither-convolution law."
 witness_or_bound = "The dither theorem (W1-A-Sonnet Theorem 4.1 and Corollary 4.2) with the replayed exact LP on bounded support, the best-minorant statement F_w (Proposition 3.1), and the sharp interval [p_0/2, 1] (Theorem 3.3)."
 bypass_conditions = "A unit-scale joint-law input that excludes every dither-convolution law, for example unit-scale lower bounds on every cluster-law cylinder {A_(j+1..j+w) = a} with Σ F_w(a) ℓ_a > 1/2, or the odd-Fourier reflection formula applied to the actual orbit of 2^j E*(2)."
 evidence_level = "Lean-supported paper proof"

@@ -1,0 +1,14 @@
+# Phase 41 Opportunistic Discovery Ledger (§2.4)
+
+Standing ledger of mathematical opportunities, new research branches, and cross-applications discovered during Phase 41 outside the initial assigned targets.
+**Cross-provider AI review is not independent human peer review.**
+
+## Opportunity Q1 (Coordinator-initiated Wildcard Track Q) — Sparse Quadratic-Exponent $q$-Series Residue Automata, Ramanujan False Theta Functions & Universal Finite-Order Normality
+
+- **What was observed:** Phase 40 (`GF-238`) revealed that dividing sparse quadratic-exponent $q$-series ($D\mathcal{E}$, $D\mathcal{E}^3$) by an integer $d$ coprime to $b$ produces exact finite-state residue automata whose stationary distributions are governed by quadratic Gauss/character sums modulo $d$, yielding infinite binary families ($7^a$) that are unconditionally simply normal yet order-2 nonnormal.
+- **Why it appears mathematically interesting:** The same sparse quadratic-exponent geometry governs **Ramanujan's false theta functions** (e.g., $\Psi(q) = \sum_{n \ge 0} (-1)^n q^{n(n+1)/2}$, $\sum_{n \ge 1} (\frac{12}{n}) q^{(n^2-1)/24}$ — the false-theta companion to Euler's pentagonal series!), **Jacobi's $\psi(1/b)$ and $\phi(-1/b)$**, their iterated $q$-derivatives, AND **coupled pairs** $(F_1(1/b)/d_1, F_2(1/b)/d_2)$ evaluated at the same $q = 1/b$. This immediately raises a deep structural question: **what is the exact finite-order normality ceiling achievable by rational scalings of sparse quadratic-exponent classical $q$-series, and do coupled pairs exhibit exact joint digit laws?**
+- **Whether it is already known:** Individual binary/ternary laws for $\mathcal{E}_b$, $\mathcal{E}_b^3$, $\Theta_3(1/b)$, and $D\mathcal{E}/d$, $D\mathcal{E}^3/d$ (`GF-04`, `GF-16`, `GF-20`, `GF-238`) are in the repository; Ramanujan's false theta functions, exact normality-order ceilings for quadratic-exponent residue automata, and coupled same-$q$ joint laws have never been classified here.
+- **Which existing tools suggest a route:** `GF-238` residue automata, `GF-20` exact-order normality, `GF-217` joint information, and exact rational/CRT finite-state verification.
+- **Potential cross-program impact:** Enriches Candidate G (Euler Products, Modular Derivatives and Theta Digit Laws), supplies new kernel-verifiable exact digit laws, and tests whether higher-order normality ($k \ge 2$) arises naturally inside classical $q$-series.
+- **Next mathematical question:** Classify exact digit laws for Ramanujan false theta values and their rational scalings/derivatives, determine the exact finite-order normality ceiling of single-denominator quadratic-exponent automata (can order-2 or order-3 normality occur naturally?), and derive exact joint digit/mutual-information laws for coupled classical $q$-series pairs at the same $q = 1/b$.
+- **Disposition:** Opened as **Wave I Track Q** (`W1-Q-Astra`, paired with `W1-K-Sol` / `W1-K-Sonnet` cross-checks).

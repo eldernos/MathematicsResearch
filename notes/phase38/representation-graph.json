@@ -5023,7 +5023,7 @@
     {
       "id": "BA-105",
       "kind": "barrier",
-      "label": "Dither-convolution laws realize carry mean 1/2: moment, marginal and cylinder duals cannot force κ > 1/2 for critical squarefree E*(2)",
+      "label": "Dither-convolution laws realize carry mean 1/2: constraints compatible with an exhibited dither law cannot exclude κ = 1/2 for critical squarefree E*(2)",
       "registry_ids": [
         "GF-229",
         "GF-228"

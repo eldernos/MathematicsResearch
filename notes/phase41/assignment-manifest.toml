@@ -1,0 +1,28 @@
+# Phase 41 assignment manifest — Arithmetic Synthesis, Frontier Expansion and Systematic Discovery
+# Branch: research/phase-41-arithmetic-synthesis
+# Cross-provider AI review is not independent human peer review.
+
+[meta]
+phase = 41
+branch = "research/phase-41-arithmetic-synthesis"
+baseline_commit = "aaa7b25ed581e13e2cd44625282ae6cadf7dc5d8"
+baseline_full_gate_commit = "886114e2a7e81e2aff5f2e42d4703f84b8abc307"
+baseline_tree = "edf170e7e0f47a659d32be40d806671625bb83fd"
+coordinator = "Gemini 4 Neon (antigravity, thought_level=high)"
+status = "in_progress"
+
+[[assignment]]
+id = "S0-Cleanup"
+stage = "Stage 0"
+provider = "antigravity"
+model = "gemini-4-neon"
+status = "completed"
+deliverables = [
+  "docs/registry/GF.toml",
+  "docs/results.md",
+  "docs/atlas/barriers.toml",
+  "notes/phase38/representation-graph.json",
+  "notes/phase41/assignment-manifest.toml",
+  "notes/phase41/research-ledger.md",
+  "notes/phase41/opportunistic-ledger.md",
+]
