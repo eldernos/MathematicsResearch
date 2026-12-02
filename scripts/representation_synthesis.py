@@ -1430,16 +1430,24 @@ def band_certificate(rows, target, tolerance, cap):
     if not rows:
         alpha = Fraction(0)
     tolerance_met = remainder < tolerance
+    excluded = sorted({p for x, _ in rows for p in factor(x.denominator) if p != 2})
+    full_established = alpha is not None and not excluded
     return {"status": "verified" if alpha is not None else "unsupported",
             "reason_kind": None if alpha is not None else "no_checker",
             "K0": h, "prefixes": prefixes, "zero_bands": zeros,
             "partial_rate": partial, "band_tail_bound": remainder,
             "tolerance_met": tolerance_met, "log_tail_bound": tail,
             "target_log_enclosure": [lower, upper], "nonzero_from": no_future_zeros_from,
-            "alpha": alpha, "alpha_enclosure": [alpha, alpha] if alpha is not None
+            "alpha": alpha, "good_prime_rate": alpha,
+            "full_odd_rate": alpha if full_established else None,
+            "full_odd_rate_established": full_established,
+            "full_odd_rate_reason": "exceptional_primes" if (alpha is not None and excluded) else None,
+            "alpha_enclosure": [alpha, alpha] if alpha is not None
             else [partial, partial + remainder],
-            "excluded_odd_node_primes": sorted({p for x, _ in rows for p in factor(x.denominator) if p != 2}),
-            "scope": "Asymptotic rate per common index for good odd primes; full odd rate for dyadic nodes.",
+            "excluded_odd_node_primes": excluded,
+            "scope": ("Asymptotic rate per common index for good odd primes; full odd rate for dyadic nodes. "
+                      "Non-radix node denominator primes (e.g. p = 3 for atanh(1/3) in base 2, v_3(den) = M + r "
+                      "per R1-Sol EF-C1) can add linear denominator growth outside the band rate."),
             "asymptotic_input": "Prime number theorem (External input)"}
 
 

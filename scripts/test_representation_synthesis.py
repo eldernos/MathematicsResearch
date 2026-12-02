@@ -726,6 +726,29 @@ class Phase39InterfaceTests(unittest.TestCase):
                     self.assertEqual(bad.returncode, 2)
                     self.assertIn("non-integer JSON number", bad.stderr)
 
+    def test_moments_flags_exceptional_node_primes_and_interior_zero_bands(self):
+        # R4-Sonnet U-M1: atanh(1/3) in base 2 has non-radix prime 3 -> full odd rate not established
+        atanh_third = request("moments", nodes=["1/3", "-1/3"], coefficients=[1, -1])
+        self.assertEqual(atanh_third["status"], "verified")
+        bands = atanh_third["bands"]
+        self.assertEqual(bands["excluded_odd_node_primes"], [3])
+        self.assertEqual(bands["good_prime_rate"], Fraction(1))
+        self.assertFalse(bands["full_odd_rate_established"])
+        self.assertIsNone(bands["full_odd_rate"])
+        self.assertEqual(bands["full_odd_rate_reason"], "exceptional_primes")
+
+        # Dyadic identity establishes full odd rate
+        dyadic = request("moments", nodes=["-1/2"], coefficients=[-1])
+        self.assertTrue(dyadic["bands"]["full_odd_rate_established"])
+        self.assertEqual(dyadic["bands"]["full_odd_rate"], Fraction(1))
+        self.assertIsNone(dyadic["bands"]["full_odd_rate_reason"])
+
+        # R4-Sonnet U-m4: interior zero band strictly between vanishing order and K0
+        interior = request("moments", nodes=["-2/5", "-1/10", "1/2"], coefficients=[1, -1, 1], target={})
+        self.assertEqual(interior["status"], "verified")
+        self.assertEqual(interior["bands"]["zero_bands"], [2])
+        self.assertEqual(interior["bands"]["good_prime_rate"], Fraction(5, 6))
+
 
 if __name__ == "__main__":
     unittest.main()
