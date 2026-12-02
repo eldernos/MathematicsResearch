@@ -192,6 +192,8 @@ def blocks():
         facts.append(f)
     one = two = top+1
     counts = [0, 0]
+    single_deletion_intervals = 0
+    immediate_witnesses = 0
     for k in reversed(range(top)):
         if k+1 > 5 and spf[k+1] == k+1:
             two, one = one, k+1
@@ -201,10 +203,14 @@ def blocks():
         for L in range(k//64+1, min(two-k, k+1)):
             vals = range(k+1, k+L+1)
             unique = max(vals, key=lambda v:v & -v)
-            for p in facts[unique]:
-                if p != 2:
-                    assert witness([v for v in vals if v % p], facts)
-                    counts[0] += 1
+            # Every other odd deletion leaves the unique v_2 witness intact.
+            protected = [p for p in facts[unique] if p != 2]
+            single_deletion_intervals += 1
+            if not protected:
+                immediate_witnesses += 1
+            for p in protected:
+                assert witness([v for v in vals if v % p], facts)
+                counts[0] += 1
         for L in range(k//2048+1, min(one-k, k+1)):
             assert witness([n for n in range(k+1,k+L+1) if gcd(n,10)==1], facts)
             counts[1] += 1
@@ -216,7 +222,11 @@ def blocks():
         for r in range(10):
             h = sum(gcd(n,10)==1 for n in range(r+1,r+L+1))
             assert h <= 1 or (2048*L)**h > initial*lcm(*range(1,L+1))**2
-    print("filtered interval residual checks", counts)
+    assert counts == [4785, 103703] and single_deletion_intervals == 3912
+    assert immediate_witnesses == 222
+    print("CR-07 residual checks:", single_deletion_intervals, "intervals,",
+          immediate_witnesses, "settled by v_2 alone;", counts[0], "(K, L, p) triples;",
+          counts[1], "gcd-10 intervals")
 
 
 def rays():

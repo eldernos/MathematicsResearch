@@ -12,9 +12,8 @@ def audit():
     functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
     allowed = functions | {
         "F", "Path", "abs", "all", "enumerate", "factorial", "isinstance",
-        "int", "len", "max", "min", "print", "range", "sum", "target", "tuple", "zip",
+        "int", "len", "max", "min", "print", "range", "sum", "tuple", "zip",
     }
-    methods = {"ast.parse", "ast.walk", "read_text", "append", "split"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             assert tuple(alias.name for alias in node.names) == ("ast",)
@@ -32,7 +31,7 @@ def audit():
             else:
                 assert isinstance(fn, ast.Attribute)
                 if isinstance(fn.value, ast.Name) and fn.value.id == "ast":
-                    assert "ast." + fn.attr in methods
+                    assert fn.attr in {"parse", "walk"}
                 else:
                     assert fn.attr in {"read_text", "append", "split"}
 
@@ -90,17 +89,26 @@ def trim(order, q):
     degree = cutoff.numerator // cutoff.denominator
     single = F(8 * factorial(degree), power(cutoff, degree))
     band = F(1, 1 << (4 * a - 2 * order - 2))
-    return 2 * (order * single + band), 2 * single
+    strip_loss = F(single, 4)
+    relative, omitted = 2 * (order * single + band), 2 * single
+    assert (1 + band) * (order * single + order * strip_loss) + band < relative
+    assert single + strip_loss < omitted
+    return relative, omitted, strip_loss
 
 
-def check_envelope(coefficients, lam, target, direction):
-    # All forward differences have the required sign beyond the last check.
-    assert target in (ramp, counts_as_busy)
+def envelope_error(coefficients, z, direction):
+    target = ramp(z) if direction == -1 else counts_as_busy(z)
+    return direction * (evaluate(coefficients, z) - target)
+
+
+def check_envelope(coefficients, lam, direction):
+    # Both targets are constant for z >= 0. Since 8*lam > 0, the
+    # signed error on the tail is a polynomial of the same degree.
+    assert lam > 0 and direction in (-1, 1)
     stop = 8 * lam
     for z in range(-lam, stop):
-        assert direction * (evaluate(coefficients, z) - target(z)) >= 0
-    tail = [direction * (evaluate(coefficients, stop + i) - target(stop + i))
-            for i in range(len(coefficients))]
+        assert envelope_error(coefficients, z, direction) >= 0
+    tail = [envelope_error(coefficients, stop + i, direction) for i in range(len(coefficients))]
     assert all(a >= 0 for a in differences(tail))
 
 
@@ -127,9 +135,9 @@ def mixed_and_gaps():
     v, guard, lipschitz_den = 441, 80, 38
     nodes = [-43, -31, 0, 36, 37]
     polynomial = interpolate(nodes, [ramp(x) for x in nodes])
-    check_envelope(polynomial, v, ramp, -1)
+    check_envelope(polynomial, v, -1)
     expected, norm = ledger(polynomial, v)
-    relative, omitted = trim(4, 11)
+    relative, omitted, _ = trim(4, 11)
     # 2 atanh(1/3) bounds log(2) on [0.69, 0.70].
     partial = 2 * (F(1, 3) + F(1, 81))
     assert F(69, 100) < partial < partial + F(2, 5 * 243) * F(9, 8) < F(7, 10)
@@ -138,7 +146,7 @@ def mixed_and_gaps():
     # The old guard is independently replayed with the stronger trim estimate.
     lam = guard - 26
     guard_mean, guard_norm = ledger([0] * 6 + [F(1, power(lam, 6))], lam)
-    guard_error, _ = trim(6, 12)
+    guard_error, _, _ = trim(6, 12)
     guard_void = guard_mean + guard_norm * guard_error + F(1, 1 << (26 + 1 - 12))
     credit = lipschitz_den * (expected - relative * norm) - motion - v * omitted
     mixed = F(credit - 1, lipschitz_den) - guard_void
@@ -153,21 +161,24 @@ def mixed_and_gaps():
     assert lower_decimal(mixed) == "0.055968580" and lower_decimal(gap) == "0.001306021"
     assert lower_decimal(family) == "0.000003818" and lower_decimal(transition) == "0.000053815"
     assert upper_decimal(guard_void) == "0.000128720"
+    assert upper_decimal(1 - gap) == "0.998693979"
+    assert upper_decimal(1 - transition) == "0.999946185"
     # The digit-zero bound retains the entire clipped deficit in the telescope.
     carry_floor = F(credit, v + 1)
     assert lower_decimal(carry_floor) == "0.007085288"
     print("mixed521 >=", lower_decimal(mixed), "arc gap >=", lower_decimal(gap))
     print("each transition >=", lower_decimal(transition), "gap family >=", lower_decimal(family))
     print("carry mean >=", lower_decimal(carry_floor), "guard void <=", upper_decimal(guard_void))
+    print("D+ <=", upper_decimal(1 - gap), "carry mean <=", upper_decimal(1 - transition))
 
 
 def recovery():
     lam, m, q, b, look = 5329, 140, 25, 40, 17
     nodes = [-173, -172, -57, 51, 52, 168, 169]
     polynomial = interpolate(nodes, [counts_as_busy(x) for x in nodes])
-    check_envelope(polynomial, lam, counts_as_busy, 1)
+    check_envelope(polynomial, lam, 1)
     expected, norm = ledger(polynomial, lam)
-    relative, omitted = trim(6 * m, q)
+    relative, omitted, strip_loss = trim(6 * m, q)
     product_error = relative * power(norm, m)
     assert 0 < expected < 1 and product_error < F(1, 1 << 30)
     width = m * lam
@@ -175,7 +186,10 @@ def recovery():
             + m * (lam * omitted + F(1, 1 << (b + 1 - q)) + F(1, 1 << look)))
     error = busy + F(1, 1 << width)
     assert width == 746060 and upper_decimal(error) == "0.005738176"
-    print("W", width, "recovery error <=", upper_decimal(error))
+    assert m * lam * strip_loss < F(5738176, 1000000000) - error
+    ratio = F(100611128, width)
+    assert ratio == F(25152782, 186515)
+    print("W", width, "recovery error <=", upper_decimal(error), "previous/new width", ratio)
 
 
 def residue_reference():

@@ -14,6 +14,11 @@ LIMIT = 729
 CUTOFF = 4095
 
 
+def power(base, exponent):
+    assert isinstance(exponent, int) and exponent >= 0
+    return pow(base, exponent)
+
+
 def ceil_div(n, d):
     return -(-n // d)
 
@@ -33,10 +38,10 @@ def mark_bounds():
     moment = SCALE
     cap = 32
     for p in primes(CUTOFF):
-        den = p**cap
+        den = power(p, cap)
         local = Counter()
         for e in range(cap):
-            local[odd(e + 1)] += (p - 1) * p**(cap - 1 - e)
+            local[odd(e + 1)] += (p - 1) * power(p, cap - 1 - e)
         update = Counter()
         for n, count in mass.items():
             for t, weight in local.items():
@@ -54,10 +59,10 @@ def mark_bounds():
         factor = F(0)
         for a in (range(2, 41) if negative else (0,)):
             t = odd(a - 1) if negative else 1
-            factor += F(t, 2**(a + 1))
+            factor += F(t, power(2, a + 1))
             for n, count in mass.items():
                 if n * t <= LIMIT:
-                    masses[n * t] += count * (tail_den - 1) // (tail_den * 2**(a + 1))
+                    masses[n * t] += count * (tail_den - 1) // (tail_den * power(2, a + 1))
         if negative:
             factor += F(41, 2**41)  # sum of (a-1)/2^(a+1) from 41 onwards
         upper = ceil_div(moment * factor.numerator, factor.denominator)
@@ -106,7 +111,7 @@ def primitive(row):
 def det(rows):
     if not rows:
         return 1
-    return sum((-1)**i * x * det([r[:i] + r[i+1:] for r in rows[1:]])
+    return sum(power(-1, i) * x * det([r[:i] + r[i+1:] for r in rows[1:]])
                for i, x in enumerate(rows[0]) if x)
 
 
@@ -125,7 +130,7 @@ def path_forms(n, length):
 def rays(facets, length):
     points = set()
     for rows in combinations(facets, length - 1):
-        v = primitive([(-1)**i * det([r[:i] + r[i+1:] for r in rows]) for i in range(length)])
+        v = primitive([power(-1, i) * det([r[:i] + r[i+1:] for r in rows]) for i in range(length)])
         if sum(v) < 0:
             v = tuple(-x for x in v)
         if min(v) > 0 and all(dot(v, a) >= 0 for a in facets):
@@ -160,9 +165,10 @@ def fan(length):
 
 
 def endpoint(q, upper=False, digits=9):
-    scaled = q.numerator * 10**digits
+    scale = power(10, digits)
+    scaled = q.numerator * scale
     ticks = ceil_div(scaled, q.denominator) if upper else scaled // q.denominator
-    whole, frac = divmod(abs(ticks), 10**digits)
+    whole, frac = divmod(abs(ticks), scale)
     return f"{'-' if ticks < 0 else ''}{whole}.{frac:0{digits}d}"
 
 
@@ -171,13 +177,22 @@ def symmetric(laws):
         cells = fan(length)
         vertices = sorted(set().union(*cells))
         scores = []
+        potential_checks = 0
         for w in vertices:
             profile = [costs(n,w,w,0,length,True) for n in range(1 << length)]
-            floor = F(sum(profile), (1 << length) * sum(w))
+            total = sum(profile)
+            for h in range(-12, 13):
+                with_potential = sum(costs(n, w, w, 0, length, True, h)
+                                     for n in range(1 << length))
+                assert with_potential <= total
+                potential_checks += 1
+            floor = F(total, (1 << length) * sum(w))
             factor = F(length, sum(w))
             lo, hi = (x * factor for x in source_interval(w,w,laws,3))
             scores.append((w, floor, floor-hi, floor-lo, F(floor, hi), F(floor, lo)))
         print("fan", length, len(cells), len(vertices))
+        assert potential_checks == 25 * len(vertices)
+        print("endpoint-potential comparisons", potential_checks)
         assert (len(cells), len(vertices)) == ((1,1),(2,3),(4,8),(11,24))[length-1]
         for lower, upper in ((2,3),(4,5)):
             best = max(row[lower] for row in scores)
@@ -208,7 +223,12 @@ def flagship(laws):
 
 
 def cdf(u, mesh=128):
-    """Directed sums for the one-tag omitted-prime recurrence, r=0,...,24."""
+    """Bracket the one-tag recurrence for r=0,...,24.
+
+    Each CDF is nonincreasing in the cutoff parameter, so left sums are
+    upper bounds and right sums are lower bounds. In the right sum the
+    last term is the unknown itself, leaving n-1 on the left.
+    """
     low = [deque((0,), maxlen=mesh + 1) for _ in range(25)]
     high = [deque((0,), maxlen=mesh + 1) for _ in range(25)]
     for n in range(u * mesh + 1):
@@ -228,17 +248,18 @@ def cdf(u, mesh=128):
 
 def chernoff(level, order, tilt):
     # Ein(tilt) = sum tilt^j/(j*j!). Ratios after term 31 are <= tilt/32.
-    ein = sum(F(tilt**j, j*factorial(j)) for j in range(1, 31))
+    ein = sum(F(power(tilt, j), j*factorial(j)) for j in range(1, 31))
     ein += F(tilt**31 * 32, 31 * factorial(31) * (32 - tilt))
     x = level * tilt - order * ein
     assert x > 0
-    return F(1, sum(F(x**j, factorial(j)) for j in range(46)))
+    # The positive 46-term exponential sum bounds exp(x) below.
+    return F(1, sum(F(power(x, j), factorial(j)) for j in range(46)))
 
 
 def historical_credit_cap(k, raw, extra, low):
     """Majorize every candidate in the published companion maximization."""
     # log(185) >= 5.22 by the lower atanh series after range reduction.
-    log_lower = sum(F(2, 2*j+1) * (7*F(1,3)**(2*j+1) + F(57,313)**(2*j+1))
+    log_lower = sum(F(2, 2*j+1) * (7*power(F(1,3), 2*j+1) + power(F(57,313), 2*j+1))
                     for j in range(12))
     assert log_lower > F(522,100)
     best = F(0)
@@ -251,7 +272,7 @@ def historical_credit_cap(k, raw, extra, low):
             if width < 2:
                 continue
             x = F(F(core,4) + extra,k)
-            exp_lower = sum(F((-x)**j, factorial(j)) for j in range(16))
+            exp_lower = sum(F(power(-x, j), factorial(j)) for j in range(16))
             value = F(1-exp_lower-F(loss,4*k)-F(raw,k),width-1)
             best = max(best,value)
     return best
@@ -266,6 +287,8 @@ def binary(laws):
     low, high = cdf(32)
     historic_low, _ = cdf(185)
     masses, missing = laws[1]
+    # Inherited selector endpoints in scripts/phase39_lambert_exploitation_sol.py.
+    # The right displacement endpoints are the retained cutoffs in Wave I §4.
     for k, right, old in ((14,7,508445581794),(15,6,508107154440)):
         if k == 14:
             raw = upper = F(1,4)
@@ -307,14 +330,19 @@ def further_checks(laws):
         exact = [d+x for x in plus if d+x in minus]
         near = [d+x for x in plus if d+x+1 in minus]
         assert exact and near and exact[0] != near[0]+1
-    assert F(2,16) + F(2*32+5,u) < 1
-    assert F(4,16) + F(2*64+5,u) < 1
+    for order in (2, 3, 4):
+        assert F(order, 16) + F(2*32+5, u) < 1
+        trim_loss = F(16 * order, u)
+        band_loss = 4 * power(4, order) * power(F(3 * order, 32), 32)
+        assert F(1, 8) + trim_loss + (1 + band_loss) * band_loss < F(1, 2)
+        assert 1 + band_loss < 2
+    print("collision budget: 2049 offsets; nominal moment orders 2, 3, 4")
     # Sign densities of a mixture of iid binary recodings.
     mix = F(152,251)
     plus_rate = mix*F(5,16) + (1-mix)*F(1,6)
     minus_rate = mix*F(1,16) + (1-mix)*F(1,6)
     assert (plus_rate,minus_rate) == (F(64,251),F(26,251))
-    common = sum(F(1,2**(a+1)) for a in (2,3,5))
+    common = sum(F(1,power(2, a+1)) for a in (2,3,5))
     obstruction = min(F(F(1,2),plus_rate),F(common,minus_rate)) + 2*(F(1,4)-common)
     assert obstruction == F(263,128) > 2
     mix = F(8,17)
@@ -327,7 +355,7 @@ def audit():
     functions = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
     allowed = functions | set(
         "Counter F Path abs all any combinations deque divmod enumerate factorial gcd "
-        "int isinstance isqrt len list max min print range set sorted str sum tuple zip".split())
+        "int isinstance isqrt len list max min pow print range set sorted str sum tuple zip".split())
     methods = set("add append bit_count bit_length dump index items parse read_text split startswith union walk".split())
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant):
@@ -335,7 +363,7 @@ def audit():
         if isinstance(node, ast.BinOp):
             assert not isinstance(node.op, ast.Div)
             if isinstance(node.op, ast.Pow):
-                assert not isinstance(node.right, ast.UnaryOp)
+                assert isinstance(node.right, ast.Constant) and node.right.value >= 0
         if isinstance(node, ast.AugAssign):
             assert not isinstance(node.op, ast.Div)
         if isinstance(node, ast.Call):

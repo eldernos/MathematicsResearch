@@ -26,12 +26,14 @@ CREDIT = {
     4: (3, (2, 5, 0, 2), F(1, 8), 171),
 }
 # Width, GF-223 occupancy numerator, GF-223 discrepancy numerator, target.
+# Source: notes/phase39/w3-lambert-exploitation-sol.md, Section 3.
 PHASE39 = {
     2: (12, 930136115537, 873994321739, F(85, 100)),
     3: (10, 811922370593, 815653691167, F(4, 5)),
     4: (9, 709211905533, 797102919214, F(3, 4)),
 }
 # BA-92 occupancy numerators in consecutive widths, starting at the given width.
+# Source: PHASE38 in scripts/phase39_ordinary_stationary_sonnet.py (BA-92).
 PHASE38 = {
     2: (7, (
         679985855881, 750654895964, 813964889875, 856823615630, 884995024202, 912832810983,
@@ -104,6 +106,7 @@ def log_upper(x):
 
 def log_series(z):
     assert 0 <= z <= F(1, 3)
+    # Every omitted odd term has denominator at least 41, leaving a geometric tail.
     return 2 * (sum(z**(2*i + 1) * F(1, 2*i + 1) for i in range(20))
                 + z**41 * F(1, 41 * (1 - z*z)))
 

@@ -48,6 +48,7 @@ def taylor(n):
 
 
 def subset(candidates, weights, p, target):
+    """Reconstruct the first path to the target after its earliest reachable prefix."""
     previous = {0: None}
     for n, weight in zip(candidates, weights):
         assert weight % p
@@ -107,7 +108,8 @@ def check_partition():
         groups.append(group)
         assert set(range(1, limit + 1)) <= used
     for n in range(1, 65):
-        assert max(max(g) for g in groups if min(g) <= n) <= 16 * n**2
+        stage = 1 << (n - 1).bit_length()
+        assert max(max(g) for g in groups if min(g) <= n) <= 4 * stage**2 < 16 * n**2
     print("Partition (size, closing index)", [(len(g), max(g)) for g in groups])
 
 

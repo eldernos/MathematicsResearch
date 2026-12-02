@@ -87,7 +87,7 @@ In the second moment there are $n_a-t$ common sites of mark $a$ and two ordered,
 | $L_G$, every fixed $G\ge2$ | 3 | 4 | $(2,7,0,1)$ | $3/20$ | 195 | $0.000000000000008201669$ |
 | $L_G$, every fixed $G\ge2$ | 4 | 3 | $(2,5,0,2)$ | $1/8$ | 171 | $0.000000000000000897490$ |
 
-The immediate floor improves the Phase 39 lower carry endpoint by more than a factor of $10^6$. It also lower-bounds the mean of $\lfloor S_G\rfloor$ for every fixed $G\ge1$. These statements use the actual simultaneous bits of the selected sources. The joint CRT calculation conditions on the nominal tuple and uses first moments for its omitted prime counts, so it needs no joint omitted-prime displacement law.
+The immediate floor improves the Phase 39 lower carry endpoint by more than a factor of $10^6$. The table entries are certified lower bounds. The millionfold ratio compares two very small carry guarantees, and the discrepancy milestones in §2.2 remain open. The immediate floor also lower-bounds the mean of $\lfloor S_G\rfloor$ for every fixed $G\ge1$. These statements use the actual simultaneous bits of the selected sources. The joint CRT calculation conditions on the nominal tuple and uses first moments for its omitted prime counts, so it needs no joint omitted-prime displacement law.
 
 ## 2. Discrepancy from a two-sided run count and a one-sided arc
 
@@ -138,7 +138,7 @@ For an auxiliary component, repeat digit period $100$, using the variants $a=0$ 
 | $E(8)$ | 21, 22 | $12/100$ | 4 | **$0.800348484483$** |
 | $E(16)$ | 18, 19 | $30/100$ | 4 | **$0.776965051054$** |
 
-Thus each requested milestone fails for a stationary model even with these additional carry observables and Phase 39 occupancy floors. These are feasible witnesses for the specified set of constraints. Optimizing over all feasible stationary rows remains open.
+Thus each requested milestone fails for a stationary model even with these additional carry observables and Phase 39 occupancy floors. These are feasible witnesses for the specified set of constraints. The models provide no digit-law conclusion for the arithmetic values $E(4)$, $E(8)$ or $E(16)$. Optimizing over all feasible stationary rows remains open.
 
 The stretch-two witness has one-frequency below $1/2$, hence a carry mean above $\kappa_*$. For the opposite sign, retain the auxiliary component with the same weight and use a zero-carry balanced periodic binary row as the main component. Its raw bits are successive differences of $\lfloor j\rho\rfloor$ and all consecutive pairs contain a one because $\rho>1/2$. A rational period exists, its occupancy on all tested widths equals one, and the total carry mean is only $10^{-5}(\rho-1/3)<\rho-1/2$. Both witnesses can also accommodate qualitative positivity of all finite words. For each finite word, repeat a period containing it and a distinguished one followed by a long stretch of zeros. Take a period length divisible by the denominator of $\rho$. With the period sufficiently long, its target integer raw sum minus its digit sum is nonnegative and fits within the long zero stretch as the number of active carry cuts beginning at the distinguished one. The resulting periodic component has the same exact raw mean. Mix countably many such components with small positive weights of arbitrarily small total mass. The strict margins of the finitely many occupancy and arc constraints, the positive width-two score margin, and the two strict carry signs persist.
 

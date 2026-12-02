@@ -269,6 +269,8 @@ def derivative_prefix(d, places):
         if n <= stop:
             head += (-1)**j*(2*j+1)*n*2**(stop-n)
     error = 4*((stop+1)**2+4*(stop+1)+6)
+    # The low bits of this negative scaled floor encode the fractional part.
+    assert -d * 2**stop < head-error <= head+error < 0
     divisor = d*2**(stop-places)
     low = (head-error)//divisor
     assert low == (head+error)//divisor

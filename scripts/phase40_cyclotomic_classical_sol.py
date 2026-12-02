@@ -277,6 +277,7 @@ def check_mixed_product():
 
 
 def check_windows():
+    # Finite packing illustration for radix 2. The general radix bound is in L1.
     tests = 0
     for digits in product(range(2), repeat=10):
         for m in range(2, 7):
@@ -426,17 +427,71 @@ def quadratic_rows():
     A = lift24((16, -16, -8, -16, -4, -4, 2, 0), 16)
     B = tuple(sum(w * x for w, x in zip((36, -36, -12, 6), v)) for v in
               zip(*(dyadic_polylog(d) for d in (1, 2, 3, 6))))
-    C = []
+    C_prime = []
     for j in range(1, 25):
-        value = -Q(72, 25) * gaussian_pow((Q(-1, 2), Q(1, 2)), j)[0]
+        value = -Q(144, 5) * gaussian_pow((Q(-1, 2), Q(1, 2)), j)[0]
         if j % 2 == 0:
-            value += Q(288, 25) * gaussian_pow((0, Q(1, 2)), j // 2)[0]
+            value += 4 * Q(144, 5) * gaussian_pow((0, Q(1, 2)), j // 2)[0]
         if j % 3 == 0:
-            value -= Q(216, 25) * gaussian_pow((Q(1, 4), Q(1, 4)), j // 3)[0]
-        C.append(value)
-    E = tuple((100 * c - 9 * a) * Q(1, 91) for a, c in zip(A, C))
-    F = tuple((91 * e - 2 * b) * Q(1, 89) for b, e in zip(B, E))
-    return A, B, tuple(C), E, F
+            value -= 9 * Q(48, 5) * gaussian_pow((Q(1, 4), Q(1, 4)), j // 3)[0]
+        C_prime.append(value)
+    E_prime = tuple(10 * c - 9 * a for a, c in zip(A, C_prime))
+    F_prime = tuple(2 * b - e for b, e in zip(B, E_prime))
+    return A, B, tuple(C_prime), E_prime, F_prime
+
+
+def bbp_interval(row, order):
+    blocks = 8
+    partial = sum(Q(a, 4096 ** n * (24 * n + j) ** order)
+                  for n in range(blocks) for j, a in enumerate(row, 1))
+    radius = sum(abs(a) for a in row) * Q(1, 4095 * 4096 ** (blocks - 1))
+    return partial - radius, partial + radius
+
+
+def log_interval(z):
+    # log((1+z)/(1-z)); all omitted terms are positive.
+    terms = 48
+    partial = 2 * sum(Q(z ** (2 * k + 1), 2 * k + 1) for k in range(terms))
+    tail = Q(2 * z ** (2 * terms + 1), (2 * terms + 1) * (1 - z * z))
+    return partial, partial + tail
+
+
+def atan_interval(z):
+    partial = sum(Q((-1) ** k * z ** (2 * k + 1), 2 * k + 1) for k in range(48))
+    return partial, partial + Q(z ** 97, 97)
+
+
+def check_bbp_values(first_order, quadratics, cubic):
+    atan5_lo, atan5_hi = atan_interval(Q(1, 5))
+    atan239_lo, atan239_hi = atan_interval(Q(1, 239))
+    pi_lo, pi_hi = 16 * atan5_lo - 4 * atan239_hi, 16 * atan5_hi - 4 * atan239_lo
+    log32_lo, log32_hi = log_interval(Q(1, 5))
+    log54_lo, log54_hi = log_interval(Q(1, 9))
+    li2_lo = sum(Q(1, 2 ** j * j ** 2) for j in range(1, 81))
+    # Euler transform of eta(3), with differences in [0, 1]:
+    # the integral for 1/(j+1)^3 turns each difference into
+    # the integral of (1-t)^k * log(t)^2 / 2 on [0, 1].
+    terms = 80
+    eta = sum(Q((-1) ** j * comb(k, j), 2 ** (k + 1) * (j + 1) ** 3)
+              for k in range(terms) for j in range(k + 1))
+    zeta_scaled = 896 * eta  # 672 zeta(3) = 896 eta(3)
+    references = (log_interval(Q(1, 3)), (-log32_hi, -log32_lo),
+                  (-log54_hi * Q(1, 2), -log54_lo * Q(1, 2)),
+                  atan_interval(Q(1, 2)), (pi_lo, pi_hi),
+                  (li2_lo, li2_lo + Q(1, 2 ** 80)),
+                  *((pi_lo ** 2, pi_hi ** 2),) * 5,
+                  (zeta_scaled, zeta_scaled + Q(896, 2 ** terms)))
+    rows = ([(lift24(row, 16), 1) for row in first_order]
+            + [(row, 2) for row in (dyadic_polylog(1), *quadratics)]
+            + [(cubic, 3)])
+    labels = ("ln 2", "-ln(3/2)", "-ln(5/4)/2", "atan(1/2)", "pi", "Li2(1/2)",
+              "A", "B", "C'", "E'", "F'", "672 zeta(3)")
+    require(len(rows) == len(references) == len(labels) == 12, "value check coverage")
+    for (row, order), (ref_lo, ref_hi), label in zip(rows, references, labels):
+        lo, hi = bbp_interval(row, order)
+        require(max(lo, ref_lo) <= min(hi, ref_hi), label)
+        require(max(hi, ref_hi) - min(lo, ref_lo) < Q(1, 2 ** 60), label)
+    print("M1/M2: 12 real-value enclosure checks, including five pi^2 rows; union widths < 2^-60")
 
 
 def shell_coefficient(row, s, r, sign, h):
@@ -446,12 +501,12 @@ def shell_coefficient(row, s, r, sign, h):
 
 
 def check_bbp():
-    A, B, C, E, F = quadratic_rows()
-    require(rank((dyadic_polylog(1), A, B, C)) == 4, (A, B, C))
+    A, B, C_prime, E_prime, F_prime = quadratic_rows()
+    require(rank((dyadic_polylog(1), A, B, C_prime)) == 4, (A, B, C_prime))
     residues = [r for r in range(1, 24) if gcd(r, 24) == 1]
     for r, sign in product(residues, (-1, 1)):
-        require(all(shell_coefficient(F, 2, r, sign, h) == 0 for h in (1, 2)), (r, sign))
-        require(shell_coefficient(F, 2, r, sign, 3) != 0, (r, sign))
+        require(all(shell_coefficient(F_prime, 2, r, sign, h) == 0 for h in (1, 2)), (r, sign))
+        require(shell_coefficient(F_prime, 2, r, sign, 3) != 0, (r, sign))
     cubic = (2048, -11264, -1024, 11776, -512, 4096, 256, 3456, 128, -704, -64,
              -128, -32, -176, 16, 216, 8, 64, -4, 46, -2, -11, 1, 0)
     first_order = [tuple(a for v in row for a in (0, v)) for row in
@@ -460,16 +515,17 @@ def check_bbp():
     first_order.append((4, 0, 0, -2, -1, -1, 0, 0))
     zero = (0,) * 24
     mixed = [lift24(row, 16) + zero + zero for row in first_order]
-    mixed.extend(zero + row + zero for row in (dyadic_polylog(1), A, B, C))
+    mixed.extend(zero + row + zero for row in (dyadic_polylog(1), A, B, C_prime))
     mixed.append(zero + zero + cubic)
     require(rank(mixed) == 10, "mixed-order rank")
+    check_bbp_values(first_order, (A, B, C_prime, E_prime, F_prime), cubic)
     checks = 0
     for p in range(7, 80):
         if not prime(p):
             continue
         r = p % 24
         sign = 1 if p % 8 in (1, 7) else -1
-        for row, s in ((A, 2), (B, 2), (C, 2), (E, 2), (F, 2), (cubic, 3)):
+        for row, s in ((A, 2), (B, 2), (C_prime, 2), (E_prime, 2), (F_prime, 2), (cubic, 3)):
             for h in range(1, 6):
                 if any(Q(v).denominator % p == 0 for v in row):
                     continue
@@ -478,6 +534,7 @@ def check_bbp():
                 predicted = shell_coefficient(row, s, r, sign, h)
                 require(rational_mod(actual, p) == rational_mod(predicted, p), (row, p, h))
                 checks += 1
+    require(checks == 570, checks)
     print("M1/M2: 3-dimensional pi^2 row span, order-two rank 4, mixed-order rank 10;",
           checks, "native shell congruences")
 
