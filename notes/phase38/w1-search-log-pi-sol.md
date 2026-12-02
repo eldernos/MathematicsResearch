@@ -155,7 +155,7 @@ nonzero rational scaling and radix shifts preserve the depth for large
 The odd entries of \(A+hK\), in order \(1,3,5,7\), are
 \((4-8h,4h,-1+2h,-h)\). At \(h=0\) classes \(1,5\) survive.
 At \(h=1/2\) classes \(3,7\) survive and the vector is
-\((0,4,2,2,0,0,-1,0)\). Every other \(h\) retains all four classes.
+\((0,4,2,2,0,0,-1/2,0)\). Every other \(h\) retains all four classes.
 By the prime number theorem in progressions modulo 8, every retained
 class contributes \(N+o(N)\) to the log of the odd denominator
 in this band. The minimum is \(2N+o(N)\). In particular every
@@ -523,8 +523,7 @@ For every fixed \(\epsilon>0\), at most
 dimension at most \(1-\epsilon\).
 [SY-08 and the finite compatibility lemma](../phase18/summation.md)
 
-**Paper proof.** The common period-24 clock gives synchronized,
-jointly uniform finite approximants to the eight-dimensional vector
+**Paper proof (sketch; mixed-order extension of SY-08; per `R2-Sonnet` F2).** The common period-24 clock gives synchronized finite approximants to the eight-dimensional vector
 
 $$
 (\ln2,\ln3,\ln5,\theta,\pi,\operatorname{Li}_2(1/2),\pi^2,\zeta(3)).
@@ -535,26 +534,7 @@ The first five coefficient arrays are independent by §2, the two
 order-two arrays are independent because only one has active odd
 slots, and the order-three array is nonzero. Lifting preserves
 rank because its first eight slots retain the original arrays.
-The replay checks rank 8 directly. After finitely many rays the
-partition has met every active slot. For any nonzero integer
-combination of the eight coordinates some slot has a nonzero
-coefficient in some order. In each such finite truncation choose
-a ray from that slot. In the shifted prefix of this scalar
-combination the highest nonzero order on that ray eventually
-has the unique deepest \(p_i\)-pole at the last included index.
-Lower orders there have linearly smaller depth, earlier terms
-of the highest order have strictly smaller depth, and other rays
-have bounded \(p_i\)-denominators. This extends the fixed-support
-proof of SY-08 to multiple orders on one ray. The union still has
-\(O(\log N)\) sites and the shifted denominators are polynomially
-bounded in \(N\) on fixed support. The short-orbit and real-tail
-arguments of that proof give scalar normality, and Weyl gives
-joint uniformity for every sufficiently late finite approximant.
-The sums converge coordinatewise by absolute convergence.
-Including \(\ln10\) as a ninth coordinate imposes
-\(\ln10=\ln2+\ln5\) on the same truncations, placing their
-joint orbit law on a proper subtorus. The result concerns fixed
-finite approximants as the orbit length tends to infinity.
+The replay checks rank 8 directly. Let $m_0$ be the finite ray count after which the partition has met every active slot of the lifted arrays (uniform across all combinations). For any nonzero integer combination of the eight coordinates some slot has a nonzero coefficient in some order; on a ray from that slot, for each fixed combination (once $s_*(n_{\max} + v_{p_i}(r)) > v_{p_i}(A)$ so any prime divisibility of the combination coefficient is overcome), the highest nonzero order eventually has the unique deepest $p_i$-pole at the last included index, while lower orders have linearly smaller depth and other rays have bounded $p_i$-denominators. Completing this to a full proof of joint uniformity requires verifying the mixed-order coefficient-growth and real-tail hypotheses of `SmoothOrbit.lean` explicitly; this paragraph is retained as a proof sketch (not promoted as an unconditional joint registry entry), whereas the individual-constant applications above rest directly on SY-08. Including \(\ln10\) as a ninth coordinate imposes \(\ln10=\ln2+\ln5\) on the same truncations, placing their joint orbit law on a proper subtorus. The result concerns fixed finite approximants as the orbit length tends to infinity.
 
 **Conditional.** One strong-dimension-zero remainder would prove
 normality of that target by translation. The budget allows at most

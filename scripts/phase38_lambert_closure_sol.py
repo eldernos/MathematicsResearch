@@ -262,6 +262,7 @@ def check_radices():
     assert (raw_pos + raw_neg) / 2 > F(1, 3) and F(3, 8) > F(1, 3)
     print(f"[encl] E_+(8): NAF density <= {DEC_UP(budget, 9)}; nonnormal in every base 2^l, l>=8")
     print("[exact] block floors for l=7..15:", ", ".join(str(previous.naf_floor_dp(l)) for l in range(7, 16)))
+    assert previous.naf_floor_dp(2) == F(1, 4) and previous.naf_floor_dp(3) == F(1, 4)
     print("[exact] E_+*(8): density 1/4 equals the block floors for l=2 and l=3")
 
 

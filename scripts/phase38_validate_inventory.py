@@ -300,6 +300,13 @@ def main():
     for r in ROOTS:
         if r not in nodes:
             err("route search: root %s missing" % r)
+    # Negative reachability check (R3-Sol A1): dense ordinary/signed Lambert constants must NOT
+    # have a zero-gap route into the sparse-mass K_b template (contradicting D^+(E(4);2) < 1).
+    for dense_root in ("K-E4", "K-EP8"):
+        if dense_root in nodes:
+            best_dense = search(dense_root)
+            if "T-X-KB-SPARSE" in best_dense and best_dense["T-X-KB-SPARSE"][0] == 0:
+                err("false zero-gap route from %s to T-X-KB-SPARSE" % dense_root)
     print()
     print("=" * 78)
     print("SHORTEST MULTI-STEP ROUTES FROM THE ROOT CONSTANTS TO TEMPLATES")

@@ -2777,9 +2777,9 @@
   {
    "id": "H-OPEN-EP8-MARGINAL",
    "kind": "hypothesis",
-   "label": "finite-window column-to-tail independence (or total-variation local limit) for the sign...",
+   "label": "separation of E_+(8) binary mean from 1/2 (or borrow+carry mean separated from 1/2 - C/6)",
    "status": "open",
-   "statement": "finite-window column-to-tail independence (or total-variation local limit) for the signed parity transducer at k = 3, equivalently convergence of the mean borrow in E(8) - 2E(64) plus the normalized ordinary carry difference to 1/2 - C/6 (GF-168), or descent of the GF-188 threshold below k = 20"
+   "statement": "binary simple nonnormality of E_+(8) (k = 3) requires a liminf/limsup binary one-frequency separated from 1/2 — equivalently, mean borrow in E(8) - 2E(64) plus normalized ordinary carry difference separated from 1/2 - C/6 (GF-168; convergence to 1/2 - C/6 is required for simple normality, not nonnormality) — or finite-window column-to-tail independence H_win(3), or lowering the GF-188 threshold to k = 3 (per R3-Sol A2)"
   },
   {
    "id": "H-OPEN-PROTECTED-DENSITY",
@@ -6419,15 +6419,13 @@
     "GF-188",
     "GF-168"
    ],
-   "required_hypotheses": [
-    "H-STR-K-GE-20"
-   ],
+   "required_hypotheses": [],
    "missing_hypotheses": [
     "H-OPEN-EP8-MARGINAL"
    ],
    "status": "route_gap",
    "evidence_level": "Open",
-   "description": "binary simple nonnormality of E_+(8) requires mean borrow plus normalized ordinary carry difference to converge to 1/2 - C/6"
+   "description": "binary simple nonnormality of E_+(8) (k = 3) requires mean borrow plus normalized ordinary carry difference to be separated from 1/2 - C/6 (GF-168: convergence to 1/2 - C/6 is necessary for simple normality, not nonnormality; per R3-Sol A2)"
   },
   {
    "id": "E-0120",
@@ -6689,7 +6687,7 @@
   },
   {
    "id": "E-0136",
-   "source": "X-DIVISOR-REGROUP",
+   "source": "T-X-LAMBERT-MULT",
    "target": "TT-GF01-SPARSE-MASS",
    "edge_type": "sufficient_implication",
    "property": "nonnormality",
@@ -6701,7 +6699,7 @@
    "missing_hypotheses": [],
    "status": "established",
    "evidence_level": "Lean-supported paper proof",
-   "description": "sparse (1*chi) support puts character Lambert series in K_b"
+   "description": "sparse (1*chi) support puts character Lambert series in K_b (does not apply to dense ordinary divisor coefficients tau(m) of E(4) or signed E_+(8); per R3-Sol A1)"
   },
   {
    "id": "E-0137",
@@ -7464,7 +7462,7 @@
    ],
    "status": "route_gap",
    "evidence_level": "Open",
-   "description": "tail in K_b (D -> 1) would suffice for every partial sum; two normal summands can have an irrational nonnormal sum (CR-03)"
+   "description": "some single tail in K_b (D -> 1) would suffice by SY-04; at most one ordered tail can lie in K_2 because z_1 - z_2 = T_2 is binary normal (per R3-Sol A3)"
   },
   {
    "id": "E-0184",

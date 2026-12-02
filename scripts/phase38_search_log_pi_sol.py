@@ -289,20 +289,26 @@ def prime_mask_region(signatures):
     """Top band cancellation from the unique divisible slot, in orders 1–3."""
     require(all(signature[4] == 0 for signature in signatures[1::2]),
             "pi absent from the even-slot value space")
+    pi_vector = (Q(4), Q(0), Q(0), Q(-2), Q(-1), Q(-1), Q(0), Q(0))
+    kernel = (Q(-8), Q(8), Q(4), Q(8), Q(2), Q(2), Q(-1), Q(0))
+    second_min = tuple(a + Q(1, 2) * k for a, k in zip(pi_vector, kernel))
+    require(second_min == (Q(0), Q(4), Q(2), Q(2), Q(0), Q(0), Q(-1, 2), Q(0)),
+            "second pi minimizer must equal A + K/2")
+    pi_sq_vector = tuple(-2 * k for k in kernel)
     checks = 0
     for n in range(4, 25):
         primes = [p for p in range(4*n+1, 8*n+1) if factor(p) == {p: 1}]
         for s in (1, 2, 3):
-            for rows in ((4, 0, 0, -2, -1, -1, 0, 0), (0, 4, 2, 2, 0, 0, -1, 0),
-                         (16, -16, -8, -16, -4, -4, 2, 0)):
-                prefix = sum(Q(a, 16**k*(8*k+j)**s) for k in range(n)
+            for rows in (pi_vector, second_min, pi_sq_vector):
+                prefix = sum(a / (16**k*(8*k+j)**s) for k in range(n)
                              for j, a in enumerate(rows, 1) if a)
                 for p in primes:
                     k, j = divmod(p-1, 8)
                     residue = p**s * prefix
                     require(residue.denominator % p != 0, (n, s, p))
                     observed = residue.numerator * pow(residue.denominator, -1, p) % p
-                    expected = rows[j] * pow(16, -k, p) % p
+                    a_j = rows[j]
+                    expected = (a_j.numerator * pow(a_j.denominator, -1, p) * pow(16, -k, p)) % p
                     require(observed == expected, (n, s, p, rows))
                     checks += 1
     return checks
