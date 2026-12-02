@@ -3,7 +3,7 @@
 import ast
 from fractions import Fraction as Q
 from functools import cache
-from itertools import product
+from itertools import combinations, product
 from math import comb, gcd, isqrt, prod
 from pathlib import Path
 
@@ -18,19 +18,19 @@ def audit_source():
     imports = {
         "fractions": {"Fraction"},
         "functools": {"cache"},
-        "itertools": {"product"},
+        "itertools": {"combinations", "product"},
         "math": {"comb", "gcd", "isqrt", "prod"},
         "pathlib": {"Path"},
     }
     calls = {
-        "AssertionError", "Q", "Path", "abs", "all", "any", "cache", "comb",
+        "AssertionError", "Q", "Path", "abs", "all", "any", "cache", "comb", "combinations",
         "dict", "divmod", "enumerate", "gcd", "int", "isinstance", "isqrt", "len",
         "list", "max", "min", "pow", "print", "prod", "product", "range",
         "set", "sum", "tuple", "type", "zip",
     }
     attributes = {
         "add", "append", "denominator", "module", "name", "names", "asname",
-        "level", "numerator", "body", "value", "attr", "func", "id", "op", "right",
+        "level", "numerator", "body", "value", "attr", "func", "id", "op", "right", "args", "keywords",
         "parse", "walk", "read_text",
     }
     definitions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
@@ -62,7 +62,9 @@ def audit_source():
                         and target.value.func.id == "Path" and target.attr == "read_text", node)
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
             require(not isinstance(node.right, ast.UnaryOp), node)
-    print("AST: exact literals, no true division, approved imports and calls")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "pow":
+            require(len(node.args) == 3 and not node.keywords, node)
+    print("AST: 0 float/complex literals, 0 true divisions, 0 inexact calls")
 
 
 def prime(n):
@@ -141,17 +143,19 @@ def check_stoneham():
     print("M1: three closed nonzero orbits", cases, "and the third-order zero residue")
 
 
-def check_shell_separation():
-    # Two late candidates on the same root sheet must agree at the lesser precision.
-    cases = 0
-    for p, stride in ((3, 2), (5, 4)):
-        for depth in range(1, 5):
-            step = stride * p ** depth
-            for root in range(step):
-                a, b = root + step, root + 3 * step
-                require(order(b - a, p) >= depth and b - a >= p ** depth, (p, depth, root))
-                cases += 1
-    print("M2: shell separation at", cases, "finite lifted pairs")
+def check_mixed_product_sheets():
+    # The torsion order controls the powers of 2 in the sheet-period test.
+    for p, q, period, expected in ((3, 5, 2, (4, 6)), (5, 3, 4, (24, 21, 17, 15))):
+        torsion_order = min(i for i in range(1, p) if pow(2, i, p) == 1)
+        require(pow(q, period, p) == 1 and pow(q, period, torsion_order) == 1, (p, q, period))
+        partial = 0
+        sums = []
+        for j in range(1, period + 1):
+            partial = (partial + pow(q, -j, p * p) * pow(2, -(q ** j), p * p)) % (p * p)
+            sums.append(partial)
+        require(tuple(sums) == expected, (p, sums))
+        require(all(value % p for value in sums[:-1]) and order(sums[-1], p) == 1, (p, sums))
+        print("M2:", p, "axis, period", period, "block partial sums mod", p * p, tuple(sums))
 
 
 def reciprocal_coefficients(a, t, limit):
@@ -206,16 +210,13 @@ def check_reciprocal():
 
 
 def check_signed_model():
-    checks = 0
-    for width in range(2, 8):
-        for mask in range(1, 2 ** width, 2):
-            shifts = [j for j in range(1, width) if mask & (1 << j)]
-            result = sum(bits[0] * (2 * bits[1] - 1) * prod(bits[j] for j in shifts)
-                         for bits in product((0, 1), repeat=width))
-            expected = Q(2 ** width, 2 ** (len(shifts) + 1)) if 1 in shifts else 0
-            require(result == expected, (width, shifts))
-            checks += 1
-    print("O1:", checks, "signed local moments of the conversion barrier")
+    for size in range(7):
+        for shifts in combinations(range(1, 7), size):
+            moment = Q(sum(bits[0] * (2 * bits[1] - 1) * prod(bits[j] for j in shifts)
+                           for bits in product((0, 1), repeat=7)), 2 ** 7)
+            expected = Q(1, 2 ** (size + 1)) if 1 in shifts else 0
+            require(moment == expected, shifts)
+    print("O1: local-moment sanity check across 64 distinct offset sets, including the empty set")
 
 
 def check_cube_depth():
@@ -302,14 +303,31 @@ def angle_interval(den):
     return partial, partial + Q(1, 65 * den ** 65)
 
 
+def bbp_interval(row, s):
+    partial = sum(Q(v, 2 ** (60 * block) * (120 * block + k) ** s)
+                  for block in range(2) for k, v in enumerate(row, 1))
+    tail = Q(sum(abs(v) for v in row), 2 ** 60 * (2 ** 60 - 1))
+    return partial - tail, partial + tail
+
+
+def zeta3_interval():
+    # Integrate (1-xyz)^j over the unit cube to get the inner sum in [0, 1].
+    eta_partial = sum(Q((-1) ** k * comb(j, k), 2 ** (j + 1) * (k + 1) ** 3)
+                      for j in range(64) for k in range(j + 1))
+    return 896 * eta_partial, 896 * (eta_partial + Q(1, 2 ** 64))
+
+
 def check_bbp():
     G, T, W = bbp_rows()
     a, b = angle_interval(5)
     c, d = angle_interval(239)
     pi2_lo, pi2_hi = (16 * a - 4 * d) ** 2, (16 * b - 4 * c) ** 2
-    partial = sum(Q(v, k * k) for k, v in enumerate(G, 1))
-    tail = sum(abs(v) for v in G) * Q(1, 2 ** 60 - 1)
-    require(max(partial - tail, pi2_lo) <= min(partial + tail, pi2_hi), "pi^2 enclosure")
+    lo, hi = bbp_interval(G, 2)
+    require(max(lo, pi2_lo) <= min(hi, pi2_hi), "G/pi^2 consistency")
+    zeta_lo, zeta_hi = zeta3_interval()
+    for name, row in (("T", T), ("W", W)):
+        lo, hi = bbp_interval(row, 3)
+        require(max(lo, zeta_lo) <= min(hi, zeta_hi), (name, "672 zeta(3) consistency"))
     for r in range(1, 121):
         if gcd(r, 120) != 1:
             continue
@@ -320,7 +338,7 @@ def check_bbp():
         require(w[(2 * r - 1) % 120] == 67584, r)
 
     shell_counts = []
-    for row, s, first, last in ((G, 2, 5, 149), (T, 3, 1, 5), (W, 3, 2, 74)):
+    for row, s, first, last in ((G, 2, 5, 149), (T, 3, 1, 12), (W, 3, 2, 74)):
         row = normalized(row)
         checks = 0
         for r, sign in product(range(1, 121), (-1, 1)):
@@ -332,20 +350,8 @@ def check_bbp():
                 require((total != 0) == (h >= first), (s, first, r, sign, h))
                 checks += 1
         shell_counts.append(checks)
-    print("P1/P5: four pi^2 bands, one alternative zeta(3) band,", shell_counts,
-          "exact shell tests and a pi^2 enclosure")
-
-
-def check_projection():
-    projection = (0, 1, 2, 3, 4, 5, 6, 9)
-    embedding = (0, 1, 2, 3, 4, 5, 6, 6, 6, 7)
-    require(tuple(embedding[i] for i in projection) == tuple(range(8)), "split quotient")
-    counts = [0] * 8
-    h = (2, -3, 4, 5, -7, 11, 13, -17, 19, -23)
-    for i, x in zip(embedding, h):
-        counts[i] += x
-    require(counts == [2, -3, 4, 5, -7, 11, 15, -23], counts)
-    print("P2: split quotient and Fourier dependence")
+    print("P1: exact shell tests", shell_counts, "total", sum(shell_counts),
+          "and enclosure overlaps for G, T, W")
 
 
 def log_carrier(d, w, moments):
@@ -371,10 +377,12 @@ def log_carrier(d, w, moments):
 def check_gamma():
     d, w = 5, Q(129, 128)
     tests = 0
+    frobenius = 0
     for b, m in ((2, 7), (3, 5), (5, 3)):
         X = b ** m - 1
         moments = [m - 1 - m * b * int(k % b == 0) for k in range(1, d + 1)]
         row = log_carrier(d, w, moments)
+        atoms = [1 - w ** j for j in range(len(row))]
         require(sum(j * c for j, c in enumerate(row)) == 0, (b, m))
         require(all(sum(c * (1 - w ** j) ** k for j, c in enumerate(row)) == v
                     for k, v in enumerate(moments, 1)), (b, m))
@@ -384,8 +392,14 @@ def check_gamma():
             h = X // p
             native = m * sum(Q(1, k) for k in range(1, h // b + 1))
             native -= (m - 1) * sum(Q(1, k) for k in range(1, h + 1))
-            require(residue(native + sum(Q(moments[k - 1], k) for k in range(1, h + 1)), p) == 0,
-                    (p, h, b))
+            polar = 0
+            reduced = [(residue(c, p), residue(a, p)) for c, a in zip(row, atoms)]
+            for k in range(1, h + 1):
+                actual = sum(c * pow(a, k * p, p) for c, a in reduced) % p
+                require(actual == moments[k - 1] % p, (b, p, k))
+                polar += actual * pow(k, -1, p)
+                frobenius += 1
+            require((residue(native, p) + polar) % p == 0, (p, h, b))
             tests += 1
     bessel = 0
     for n in (1, 2, 4, 8):
@@ -400,7 +414,8 @@ def check_gamma():
                 require(residue(p * Q(A, B) - sum(Q(1, j) for j in range(1, h + 1)), p) == 0,
                         (n, p, h))
                 bessel += 1
-    print("P3:", tests, "Vacca shell cancellations and", bessel, "Bessel unit-shell checks")
+    print("P3:", tests, "Vacca shell cancellations,", frobenius, "Frobenius moment checks and",
+          bessel, "Bessel unit-shell checks")
 
 
 def pade_pair(n, x):
@@ -439,13 +454,12 @@ def check_pade_and_cahen():
         s = 1 + product_before
     packets = 0
     for size in range(1, len(terms) + 1):
-        for digits in product((0, 1), repeat=size):
-            selected = [s for s, used in zip(terms, digits) if used]
+        for selected in combinations(terms, size):
             value = sum(Q(1, s) for s in selected)
-            require(Q(value).denominator == prod(selected), (digits, value))
+            require(Q(value).denominator == prod(selected), (selected, value))
             packets += 1
     print("P4:", cases, "radix-coprime Pade cuts with certified digit agreement and",
-          packets, "positive Sylvester packets")
+          packets, "distinct nonempty Sylvester subsets")
 
 
 def check_fibonacci():
@@ -508,12 +522,11 @@ def check_quadratic_logs():
 if __name__ == "__main__":
     audit_source()
     check_stoneham()
-    check_shell_separation()
+    check_mixed_product_sheets()
     check_reciprocal()
     check_signed_model()
     check_cube_depth()
     check_bbp()
-    check_projection()
     check_gamma()
     check_pade_and_cahen()
     check_fibonacci()

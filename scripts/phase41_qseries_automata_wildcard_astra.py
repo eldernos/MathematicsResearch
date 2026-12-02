@@ -11,14 +11,55 @@ from pathlib import Path
 def audit():
     if not __debug__:
         raise RuntimeError("run with assertions enabled")
-    tree = ast.parse(Path(__file__).read_bytes())
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    imports = {
+        "collections": {"Counter"},
+        "fractions": {"Fraction"},
+        "itertools": {"product"},
+        "math": {"gcd", "isqrt", "lcm"},
+        "pathlib": {"Path"},
+    }
+    calls = {
+        "Counter", "F", "Path", "RuntimeError", "abs", "all", "dict", "divmod",
+        "format", "gcd", "int", "isinstance", "isqrt", "lcm", "len", "list", "max",
+        "min", "pow", "print", "product", "range", "reversed", "sorted", "str",
+        "sum", "tuple", "type", "zip",
+    }
+    methods = {"__floor__", "append", "bit_length", "extend", "get", "items", "join", "keys", "total"}
+    attributes = methods | {"args", "asname", "attr", "body", "func", "id", "keywords", "level",
+                            "module", "name", "names", "op", "right", "value", "read_text"}
+    definitions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant):
-            assert type(node.value) in (int, str, bool, type(None))
-        assert not isinstance(node, ast.Div)
-        if isinstance(node, (ast.Name, ast.Attribute)):
-            name = node.id if isinstance(node, ast.Name) else node.attr
-            assert name not in {"float", "complex", "eval", "exec", "Decimal", "log", "exp"}
+            assert type(node.value) in {int, str, bool, type(None)}, node
+        assert not isinstance(node, (ast.Div, ast.Lambda)), node
+        if isinstance(node, ast.Import):
+            assert all(item.name == "ast" and item.asname is None for item in node.names), node
+        if isinstance(node, ast.ImportFrom):
+            assert node.level == 0 and node.module in imports, node
+            assert all(item.name in imports[node.module] and
+                       item.asname == ("F" if item.name == "Fraction" else None)
+                       for item in node.names), node
+        if isinstance(node, ast.Attribute):
+            assert (node.attr in attributes or
+                    isinstance(node.value, ast.Name) and node.value.id == "ast"), node
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            assert not isinstance(node.right, ast.UnaryOp), node
+        if isinstance(node, ast.Call):
+            target = node.func
+            if isinstance(target, ast.Name):
+                assert target.id in calls or target.id in definitions, node
+                if target.id == "pow":
+                    assert len(node.args) == 3 and not node.keywords, node
+            else:
+                assert isinstance(target, ast.Attribute), node
+                assert (target.attr in methods or
+                        isinstance(target.value, ast.Name) and target.value.id == "ast"
+                        and target.attr in {"parse", "walk"} or
+                        isinstance(target.value, ast.Call)
+                        and isinstance(target.value.func, ast.Name)
+                        and target.value.func.id == "Path" and target.attr == "read_text"), node
+    print("AST: 0 float/complex literals, 0 true divisions, 0 inexact calls")
 
 
 def order(b, d):
@@ -154,10 +195,12 @@ def direct_terms(family, end):
 def enclosed_digits(terms, b, d, count, radius):
     """Truncate at twice the requested length, then round both rational endpoints."""
     end = 2*count
-    numerator = 0
-    for t, c in terms:
-        numerator += c*b**(end-t)
-    scale = d*b**(end-count)
+    if b == 2:
+        numerator = sum(c << (end-t) for t, c in terms)
+        scale = d << (end-count)
+    else:
+        numerator = sum(c*b**(end-t) for t, c in terms)
+        scale = d*b**(end-count)
     lo, hi = (numerator-radius)//scale, (numerator+radius)//scale
     assert lo == hi
     digits = lo % b**count
@@ -192,7 +235,8 @@ def observed(stream, b, length):
 
 def compare(sample, predicted, tolerance):
     histogram = Counter(sample)
-    error = max(abs(F(histogram[w], len(sample))-predicted[w])
+    count = histogram.total()
+    error = max(abs(F(histogram[w], count)-predicted[w])
                 for w in histogram.keys() | predicted.keys())
     assert error <= tolerance, (error, tolerance)
     return error
@@ -227,6 +271,72 @@ def check_interiors(stream, family, j, b, d, length, dilation=1, multiplier=1):
         n += 1
 
 
+def oriented_prefix_indices(stream, count, d):
+    """Round ten certified digits at each shift to the nearest grid index in [0, d]."""
+    width = 10
+    scale = 2 ** width
+    lookup = [(d*word+scale//2)//scale for word in range(scale)]
+    return (lookup[int(stream[t:t+width], 2)] for t in range(count))
+
+
+def check_joints():
+    count = 2 ** 19
+    prefixes = {}
+    max_word_error = F(0)
+    max_site_error = F(0)
+    for left, right, j, d, masses, disc in (
+            ("euler", "tri", 0, 1, (1, 1, 1, 1), 1),
+            ("euler", "cube", 0, 1, (1, 1, 1, 1), 1),
+            ("euler", "theta", 0, 1, (1, 0, 1, 0), 1),
+            ("tri", "cube", 0, 1, (1, 0, 0, 1), 1),
+            ("euler", "cube", 1, 7, (1, 1, 1, 1), F(55, 147)),
+            ("tri", "pent", 0, 3, (2, 3, 1, 2), F(9, 16))):
+        lc, rc = columns(left, j, 2, d), columns(right, j, 2, d)
+        if (left, right) == ("tri", "cube"):
+            law = {(r, r): w for r, w in average(lc).items()}
+        else:
+            law = skew_joint(lc, rc)
+        digit_law = word_pairs(law, 2)
+        assert [digit_law[p]*sum(masses) for p in product(range(2), repeat=2)] == list(masses)
+        assert discrepancy(law) == disc
+        for family in (left, right):
+            key = family, j, d
+            if key not in prefixes:
+                prefixes[key] = prefix(family, j, 2, d, count=count+9)
+        x, y = prefixes[left, j, d], prefixes[right, j, d]
+        for length in (1, 2):
+            end = count+length-1
+            error = compare(zip(observed(x[:end], 2, length), observed(y[:end], 2, length)),
+                            word_pairs(law, 2**length), F(1, 100))
+            max_word_error = max(max_word_error, error)
+        print(left, right, j, d, "joint", sorted(digit_law.items()), "D", disc)
+        if d > 1:
+            clock_vectors = {
+                3: ((1, 2, 1, 0), (1, 5, 2, 4)),
+                7: ((17, 8, 14, 24, 24, 14, 8, 17), (3, 2, 10, 6, 6, 10, 2, 3)),
+            }
+            for col, vector in zip((lc[0], rc[0]), clock_vectors[d]):
+                assert tuple(sum(vector)*col[F(i, d)] for i in range(d+1)) == vector
+            rounded = Counter(zip(oriented_prefix_indices(x, count, d),
+                                  oriented_prefix_indices(y, count, d)))
+            empirical = Counter({(F(i, d), F(j, d)): F(hits, count)
+                                 for (i, j), hits in rounded.items()})
+            error = max(abs(empirical[p]-law[p]) for p in empirical.keys() | law.keys())
+            assert error <= F(1, 500), (d, error)
+            max_site_error = max(max_site_error, error)
+            limiting_deficit = 1-sum(w for (r, s), w in law.items() if 0 < r < 1 and 0 < s < 1)
+            measured_deficit = 1-sum(w for (r, s), w in empirical.items() if 0 < r < 1 and 0 < s < 1)
+            assert limiting_deficit == disc
+            assert abs(measured_deficit-disc) <= F(1, 200), (d, measured_deficit, disc)
+            measured_disc = discrepancy(empirical)
+            assert abs(measured_disc-disc) <= F(1, 200), (d, measured_disc, disc)
+            boxes = ((d+1)*(d+2)//2)**2
+            print("  clock-zero vectors", clock_vectors[d], "boxes", boxes,
+                  "rounded open-square deficit", measured_deficit, "rounded D", measured_disc)
+    print("6 paired checks at", count, "shifts each; max word / site-pair error",
+          max_word_error, max_site_error)
+
+
 def run():
     audit()
     thirds = {"psi": (12, 6, 6, 0), "tri": (6, 9, 9, 0),
@@ -235,8 +345,9 @@ def run():
                        "phi": (12, 24, 24, 12), "pent": (6, 25, 25, 16),
                        "signed": (14, 23, 23, 12)}
     even_derivatives = {**odd_derivatives, "pent": (10, 27, 27, 8), "signed": (10, 27, 27, 8)}
-    data = {}
     worst = F(0)
+    max_dilated_error = F(0)
+    max_sharp_error = F(0)
     checked = 0
     for family in ("psi", "tri", "cube", "phi", "theta", "pent", "signed", "euler"):
         cases = [(0, 2, 1), (1, 2, 1), (0, 2, 3), (1, 2, 7), (2, 3, 5)]
@@ -246,19 +357,25 @@ def run():
             col = columns(family, j, b, d)
             law = average(col)
             stream = prefix(family, j, b, d, count=65536 if b == 2 else 8192)
-            data[family, j, b, d] = col, stream
             checked += check_interiors(stream, family, j, b, d, 3)
             for length in (1, 2, 3):
-                error = compare(observed(stream, b, length), words(law, b**length), F(1, 9))
+                error = compare(observed(stream, b, length), words(law, b**length), F(1, 12))
                 worst = max(worst, error)
             if j == 0 and d in (1, 3):
-                print(family, d, "one", words(law, 2)[1], "D",
-                      discrepancy({(r,): w for r, w in law.items()}))
+                disc = discrepancy({(r,): w for r, w in law.items()})
+                print(family, d, "one", words(law, 2)[1], "D", disc)
+                if d == 1:
+                    expected = {"psi": F(0), "theta": F(0), "pent": F(2, 3)}
+                    assert disc == 1 and law[1] == expected.get(family, F(1, 2))
                 if d == 3 and family in thirds:
                     assert tuple(24*law[F(i, 3)] for i in range(4)) == thirds[family]
+                    expected = {"psi": F(1, 2), "tri": F(5, 12), "pent": F(5, 12)}
+                    assert disc == expected.get(family, F(1, 3))
             if j > 0 and d == 3:
                 expected = odd_derivatives if j == 1 else even_derivatives
                 assert tuple(72*law[F(i, 3)] for i in range(4)) == expected[family]
+                if family == "phi":
+                    assert discrepancy({(r,): w for r, w in law.items()}) == F(1, 3)
     for bits, a, d, dilation in (("0011", 1, 5, 4), ("00010111", 23, 255, 8)):
         k = len(bits).bit_length()-1
         law = average(columns("phi", 0, 2, d, dilation, a))
@@ -267,8 +384,13 @@ def run():
         stream = prefix("phi", 0, 2, d, dilation, a)
         checked += check_interiors(stream, "phi", 0, 2, d, k+1, dilation, a)
         for length in (k, k+1):
-            compare(observed(stream, 2, length), words(law, 2**length), F(1, 50))
-        print("theta order", k, "D", discrepancy({(r,): w for r, w in law.items()}))
+            error = compare(observed(stream, 2, length), words(law, 2**length), F(1, 400))
+            max_dilated_error = max(max_dilated_error, error)
+        disc = discrepancy({(r,): w for r, w in law.items()})
+        if k == 2:
+            assert disc == F(2, 5)
+            assert words(law, 8) == {i: F(1, 4) for i in (1, 3, 4, 6)}
+        print("theta order", k, "D", disc)
     for b, k in ((2, 3), (3, 2)):
         d = b**k-1
         o = order(b, d)
@@ -278,29 +400,12 @@ def run():
         # Bounded coefficient tail after rescaling by b^(2*count) is <= d/(b-1).
         stream = enclosed_digits(terms, b, d, count, d)
         uniform = Counter({m: F(1, d+1) for m in range(d+1)})
-        compare(observed(stream, b, k), uniform, F(1, 32))
-    for left, right, j, d, masses, disc in (
-            ("euler", "tri", 0, 1, (1, 1, 1, 1), 1),
-            ("euler", "cube", 0, 1, (1, 1, 1, 1), 1),
-            ("euler", "theta", 0, 1, (1, 0, 1, 0), 1),
-            ("tri", "cube", 0, 1, (1, 0, 0, 1), 1),
-            ("euler", "cube", 1, 7, (1, 1, 1, 1), F(55, 147)),
-            ("tri", "pent", 0, 3, (2, 3, 1, 2), F(9, 16))):
-        lc, x = data[left, j, 2, d]
-        rc, y = data[right, j, 2, d]
-        if (left, right) == ("tri", "cube"):
-            law = {(r, r): w for r, w in average(lc).items()}
-        else:
-            law = skew_joint(lc, rc)
-        for length in (1, 2):
-            compare(list(zip(observed(x, 2, length), observed(y, 2, length))),
-                    word_pairs(law, 2**length), F(1, 25))
-        digit_law = word_pairs(law, 2)
-        assert [digit_law[p]*sum(masses) for p in product(range(2), repeat=2)] == list(masses)
-        assert discrepancy(law) == disc
-        print(left, right, j, d, "joint", sorted(digit_law.items()), "D", disc)
-    print("50 ordinary, 2 dilated, 2 sharp-denominator prefixes; 6 paired checks")
+        error = compare(observed(stream, b, k), uniform, F(1, 128))
+        max_sharp_error = max(max_sharp_error, error)
+    print("50 ordinary, 2 dilated, 2 sharp-denominator prefixes")
     print("individual interior words", checked, "max ordinary error", worst)
+    print("max dilated error", max_dilated_error, "max sharp-denominator error", max_sharp_error)
+    check_joints()
 
 
 if __name__ == "__main__":
