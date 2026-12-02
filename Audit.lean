@@ -95,6 +95,7 @@ import Lean.Util.CollectAxioms
 #print axioms NormalityChecker.ArithmeticSynthesis.divisor_difference_local_product
 #print axioms NormalityChecker.ArithmeticSynthesis.finite_euler_product_bound
 #print axioms NormalityChecker.ArithmeticSynthesis.divisor_difference_binary_bound
+#print axioms NormalityChecker.ArithmeticSynthesis.divisor_difference_finite_product_binary_bound
 
 -- Public equations exported by the Phase 41 definitions.
 #print axioms NormalityChecker.ArithmeticSynthesis.cellIndex.eq_1

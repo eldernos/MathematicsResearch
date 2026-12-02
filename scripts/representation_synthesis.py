@@ -1622,7 +1622,7 @@ def precision_bits(error):
     if error == 0:
         return None
     bits = error.denominator.bit_length() - error.numerator.bit_length()
-    threshold = Fraction(2)**(-bits)
+    threshold = Fraction(1, 1 << bits) if bits >= 0 else Fraction(1 << -bits)
     return bits - int(error > threshold)
 
 
@@ -3096,9 +3096,11 @@ def structured_reservoir(spec):
         fields(spec, "mode b N end", required="N")
         start = integer(spec["N"], "first top", 2)
         end = integer(spec.get("end", start), "last top", start, min(start + 4096, 100_000))
+        predecessor_support = base * (base + 1)
         candidates = [n for n in range(start, end + 1)
-                      if coprime_part(n * (n - 1), base * (base + 1)) == 1]
+                      if coprime_part(n, base) == 1 and coprime_part(n - 1, predecessor_support) == 1]
         return {"status": "impossible", "evidence": "Paper proof", "external_input": "Størmer's theorem",
+                "scope": "The paper theorem covers all indices. The interval scan checks a necessary condition.",
                 "source": PARTITION41_NOTE, "smooth_top_candidates": candidates, "interval": [start, end]}
     if mode == "bank":
         fields(spec, "mode p H multiplier target", required="p H")
@@ -3344,12 +3346,16 @@ def packed_ba107(stretch, occupancy_length):
     periods = {2: (38, 39), 3: (21, 22), 4: (18, 19)}[stretch]
     share = {2: Fraction(62, 100), 3: Fraction(12, 100), 4: Fraction(30, 100)}[stretch]
     primary = []
+    period_means = []
     for period in periods:
         low, mix = divmod(rho * period - 1, 1)
-        for a in (low, low + 1):
-            primary.append([0] + [1] * (a - 1) + [2] + [0] * (period - a - 1))
-        if Fraction(low + 1 + mix, period) != rho:
-            raise AssertionError("principal tile mixture has the wrong mean")
+        tiles = [[0] + [1] * (a - 1) + [2] + [0] * (period - a - 1) for a in (low, low + 1)]
+        primary.extend(tiles)
+        low_mean, high_mean = (Fraction(sum(tile), len(tile)) for tile in tiles)
+        period_means.append((1 - mix) * low_mean + mix * high_mean)
+    first_mean, second_mean = period_means
+    if share * first_mean + (1 - share) * second_mean != rho:
+        raise AssertionError("principal tile mixture has the wrong mean")
     auxiliary = [[1, 0, 0], [0, 1, 2]]
     auxiliary_share = Fraction(3 * rho - 1, 2)
     if not 0 < auxiliary_share < 1:
@@ -3379,7 +3385,7 @@ def packed_ba107(stretch, occupancy_length):
         report["low_carry"] = exclusion(True, -(-rho * occupancy_length // 1) < occupancy_length)
     status = "excluded_named_witnesses" if all(any(row.values()) for key, row in report.items()
                                                if key in {"high_discrepancy", "low_carry"}) else "inconclusive"
-    return {"status": status, "evidence": "Paper proof", "finite_evidence": "Finite certificate",
+    return {"status": status, "evidence": "Finite certificate", "theorem_evidence": "Paper proof",
             "source": PACKED_NOTE, **report}
 
 
@@ -3864,7 +3870,9 @@ SWEEP_HOOKS = (
     ("cellwise-annihilator", "BF-05", "applicable", "Finite fixed-prime ray tuples.", CELL_NOTE),
     ("cellwise-annihilator", "BC-08 BC-12 BC-23 BF-24", "blocked", "The natural consecutive tails retain an off-radix pole.", "BA-112"),
     ("cellwise-annihilator", "BC-24 BC-25 BF-06", "needs_prerequisite", "A fixed-support ray law for the relevant negative, affine or joint local supports.", SWEEP_NOTE),
-    ("qseries-automaton", "BC-27 BC-28 BC-30 BC-33 BF-08 BF-09", "applicable", "Euler, its cube and square-exponent Jacobi specializations.", QSERIES_NOTE),
+    ("qseries-automaton", "BC-27 BC-28 BC-30 BC-33", "applicable", "Euler, its cube and square-exponent Jacobi specializations.", QSERIES_NOTE),
+    ("qseries-automaton", "BF-08 BF-09", "restricted",
+     "Powers 1 and 3 use isolated quadratic jumps. E_2^2 and E_2^4 are blocked by their full coefficient support.", QSERIES_NOTE),
     ("qseries-automaton", "BC-29 BC-31 BC-32 BC-34 BC-35 BC-36 BC-43 BF-13 BF-14",
      "blocked", "The full coefficient support lacks isolated quadratic jumps.", "BA-114"),
     ("qseries-automaton", "BC-14 BC-15 BC-19 BC-20", "blocked", "The relevant modular specialization uses q = exp(-pi), outside the radix-compatible inputs.", SWEEP_NOTE),
@@ -3899,7 +3907,7 @@ def cross_app_sweep(spec):
             checks.append({"mechanism": mechanism, "status": status, "gate": detail, "source": source})
             counts[status] += 1
         results.append({"id": identifier, "kind": kind, "name": benchmark["name"], "checks": checks})
-    return {"status": "compatibility_inventory", "source": SWEEP_NOTE, "mechanisms": {
+    return {"status": "compatibility_inventory", "evidence": "Open", "source": SWEEP_NOTE, "mechanisms": {
         name: {"method": SWEEP_MECHANISMS[name][0], "prerequisites": SWEEP_MECHANISMS[name][1]}
         for name in mechanisms}, "counts": counts, "benchmarks": results}
 

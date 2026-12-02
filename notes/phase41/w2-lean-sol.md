@@ -1,6 +1,6 @@
 # Phase 41 Wave II Lean formalization
 
-**Kernel-verified.** The [ArithmeticSynthesis module](../../NormalityChecker/ArithmeticSynthesis.lean) contains **60 authored public theorems and 32 public definitions**. [Audit.lean](../../Audit.lean) lists all 92 by name, along with 14 exported equation lemmas, for **106 explicitly audited declarations**. The module is imported by [NormalityChecker.lean](../../NormalityChecker.lean).
+**Kernel-verified.** The [ArithmeticSynthesis module](../../NormalityChecker/ArithmeticSynthesis.lean) contains **61 authored public theorems and 32 public definitions**. [Audit.lean](../../Audit.lean) lists all 93 by name, along with 14 exported equation lemmas, for **107 explicitly audited declarations**. The module is imported by [NormalityChecker.lean](../../NormalityChecker.lean).
 
 ## Positive partitions and factorial groups
 
@@ -14,10 +14,10 @@ The partition construction, the growth of the odd denominator with the cutoff an
 
 ## Oriented residue laws
 
-- `word_count_le_states` sends each positive-mass word to an emitting state by surjectivity. `pure_residue_word_ceiling` bounds the number of such words by *d* for *d* states. `oriented_residue_word_ceiling` gives *b*ᵏ ≤ *d* + 1 for an oriented grid with two sites at residue zero.
+- `word_count_le_states` sends each positive-mass word to an emitting state by surjectivity. `pure_residue_word_ceiling` gives *b*ᵏ ≤ *d* for *d* states if all *b*ᵏ length-*k* words have positive mass. `oriented_residue_word_ceiling` gives *b*ᵏ ≤ *d* + 1 for an oriented grid with two sites at residue zero.
 - `sharp_head_cycle` computes the normalized heads of the increments −*d*, 1, …, 1 and assigns the final zero head to the endpoint site *d*. `sharp_oriented_word_uniformity` assigns equal mass to the *d* + 1 oriented sites at *d* = *b*ᵏ − 1 and gives every length-*k* word mass 1/*b*ᵏ. The two zero orientations supply the endpoint bins at 0 and 1.
 - `theta_five_residues` computes the doubling cycles of the two square heads. `theta_five_pairs` assigns count one out of four to every pair. `theta_five_triples` gives counts (0, 1, 0, 1, 1, 0, 1, 0). `theta_five_interval_discrepancy` bounds all open-deficit and closed-excess scores on the oriented grid and exhibits an attaining interval. The maximum is 8/20 = 2/5.
-- `euler_seventeen_parameters` proves that *j* ≡ 10 mod 16 and *k* ≡ 0 mod 8 give the same reduced derivative multiplier and stretch, including at zero. `euler_seventeen_head_weights` replays 34 rows and checks closure and the full table of weights over 102. `euler_seventeen_pairs` gives 204 hits out of 816 per overlapping binary pair. `euler_seventeen_triples` gives (28, 23, 28, 23, 23, 28, 23, 28)/204. `euler_seventeen_aligned_quaternary` gives (29, 22, 22, 29)/102 on the four base-four clocks.
+- `euler_seventeen_parameters` proves that *j* ≡ 10 mod 16 and *k* ≡ 0 mod 8 give the same reduced derivative multiplier and stretch, including at zero. `euler_seventeen_head_weights` replays 34 pentagonal indices (68 exponents) and checks closure and the full table of weights over 102. `euler_seventeen_pairs` gives 204 hits out of 816 per overlapping binary pair. `euler_seventeen_triples` gives (28, 23, 28, 23, 23, 28, 23, 28)/204. `euler_seventeen_aligned_quaternary` gives (29, 22, 22, 29)/102 on the four base-four clocks.
 - `triangular_pentagonal_heads` proves closure and the two exact clock-zero weight tables from the triangular and Rogers–Fine pentagonal recurrences. `triangular_pentagonal_joint_pairs` pushes the two averaged clock-conditioned outer products to binary pair masses (2, 3, 1, 2)/8. `triangular_pentagonal_rectangle_discrepancy` checks all pairs of oriented grid intervals and exhibits the open unit square as a maximizer at 486/864 = 9/16.
 
 The assignment of the finite laws to the infinite series uses the paper's gap weights, control of the approach to oriented endpoints and the joint phase equidistribution argument. The Lean statements about discrepancy are the finite open-deficit and closed-excess formulas. [Theta and joint residue laws](w1-qseries-automata-wildcard-astra.md) · [Euler residue law](w1-euler-automata-astra.md)
@@ -40,7 +40,7 @@ The link from the pole kernels to the Haar slice law, the identification of the 
 - `twelve_node_cancelled_band` proves that the rational reduced band sum is zero for 12*n* < *p* ≤ 24*n*. `twelve_node_prime_band_cancellation` lifts the cancellation to the full reduced denominator for every odd prime in that band.
 - `twelve_node_short_band_tail` checks the minimal normalized cutoffs by rational powers and gives the geometric remainder majorant below 1/2. `twelve_node_short_band_positive` proves positivity of the real Taylor sum whenever each cutoff meets its minimum.
 - `shallow_longest_tie_nonzero` rules out cancellation in every nonempty subset using only nodes of depth below eight. `twelve_node_zero_tie_depth_lower` derives the clearing slope bound 8/5 when a nonempty longest tie of length at least 1/5 cancels.
-- `twelve_node_schedule_certificate` verifies the maximal nominal depth 192 and its endpoint coefficient −17/2. It certifies the slope-120 tail power and a positive leading coefficient across the tied nodes. `twelve_node_normalized_rates` gives 12/120 = 1/10 and 192/120 − 1 = 3/5 and compares them to the two earlier thresholds.
+- `twelve_node_schedule_certificate` verifies the maximal nominal depth 192 and its endpoint coefficient −17/2. It certifies the slope-120 tail power and a positive leading coefficient across the tied nodes. `twelve_node_normalized_rates` computes the largest cutoff below the longest band (12) and the largest depth times cutoff (192) from the node tables. It normalizes them at slope 120 to obtain 1/10 and 3/5 and compares them to the earlier thresholds 3/20 and 5/8.
 
 The asymptotic prime count, the local valuation subsequence for reduced binary depth, the Taylor remainder asymptotics and the identification of the normalized values with the rate and shifted-depth limsup use the Wave I paper argument. [Twelve-node identity and schedule optimality](w1-log-frontiers-rays-astra.md)
 
@@ -49,9 +49,9 @@ The asymptotic prime count, the local valuation subsequence for reduced binary d
 - `packed_carry_decomposition` splits the integer Euclidean quotient into the packed raw quotient and the quotient of the residue plus the incoming carry. `packed_carry_threshold` characterizes exactly when the extra carry is positive.
 - `discrete_boundary_flux` proves finite summation by parts with the final boundary term retained. `source_boundary_flux` builds the flux from signed source movements and applies the identity to a weighted profile with zero terminal flux.
 - `source_disjoint_matching_bound` credits each matched replacement once against the separate-source budget. The arbitrary credit includes seven for the octal matching certificate.
-- `divisor_count_second_difference` proves the valuation-zero delta identity. `divisor_difference_local_product` combines those identities across a finite prime set. `finite_euler_product_bound` bounds a finite product of nonnegative excess factors by the reciprocal of one minus their sum. `divisor_difference_binary_bound` evaluates the majorant and proves 200/(411*k*) < 1/2 for every positive *k*.
+- `divisor_count_second_difference` proves the valuation-zero delta identity. `divisor_difference_local_product` combines those identities across a finite prime set. `finite_euler_product_bound` bounds a finite product of nonnegative excess factors by the reciprocal of one minus their sum. `divisor_difference_binary_bound` evaluates the majorant and proves 200/(411*k*) < 1/2 for every positive *k*. `divisor_difference_finite_product_binary_bound` applies that budget to any finite product of local factors with nonnegative excesses summing to at most (9/4)(7/50).
 
-The source-density estimates, passage to the infinite Euler product and nonnormality of the signed series use the paper arguments. [Packed residues and flux](w1-lambert-residues-sol.md) · [Signed matching and divisor differences](w1-signed-octal-binary-astra.md)
+The paper supplies 9/4 for the odd-mark excess, 7/50 for the reciprocal-square sum, and 1/3 for the support density. The passage to the infinite Euler product and the nonnormality conclusion also use the paper arguments. [Packed residues and flux](w1-lambert-residues-sol.md) · [Signed matching and divisor differences](w1-signed-octal-binary-astra.md)
 
 ## Private proof lemmas
 
@@ -62,9 +62,9 @@ The source-density estimates, passage to the infinite Euler product and nonnorma
 
 ## Verification receipt
 
-Hail verification completed on 2026-12-02 at 22:54 UTC with Lean 4.36.0 in `/tmp/phase41-w2-lean-sol.5FjnHhrc`. The scratch directory used a copy of the Phase 38 build and dependency cache.
+Hail verification of the review repairs completed on 2026-12-02 at 23:22 UTC with Lean 4.36.0. The scratch directory used a copy of the Phase 38 build and dependency cache and was deleted after verification.
 
 - `lake build` exited 0 with zero warnings and 8,868 jobs.
-- `lake env lean Audit.lean` exited 0 with zero warnings. The project sweep checked 3,525 declarations. Its 106 ArithmeticSynthesis entries matched the 106 explicit `#print axioms` outputs. The only axioms reported for these entries were `propext`, `Classical.choice` and `Quot.sound`.
-- `lake env leanchecker NormalityChecker.ArithmeticSynthesis` exited 0. The aggregate CLI prefix replay exited 1 with empty output. The repository's root-only replay, ``#eval replayFromImports `NormalityChecker`` via `lake env lean --stdin`, exited 0.
+- `lake env lean Audit.lean` exited 0 with zero warnings. The project sweep checked 3,526 declarations. All 93 authored ArithmeticSynthesis declarations were covered, and all 107 explicit `#print axioms` entries produced output. The only axioms reported were `propext`, `Classical.choice` and `Quot.sound`.
+- `lake env leanchecker NormalityChecker.ArithmeticSynthesis` exited 0. The original Wave II run also passed the repository's root-only replay, ``#eval replayFromImports `NormalityChecker`` via `lake env lean --stdin`. In that run the aggregate CLI prefix replay exited 1 with empty output.
 - The local `python -B scripts/portal.py check` passed for 424 registered results and 300 Markdown files.

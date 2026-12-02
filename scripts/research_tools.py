@@ -6,7 +6,7 @@ import ast
 from collections import Counter, defaultdict
 from fractions import Fraction
 import json
-from math import gcd, isqrt, lcm, log2
+from math import gcd, isqrt, lcm
 from pathlib import Path
 import re
 import sys
@@ -56,6 +56,9 @@ def extreme_discrepancy(points):
 
 
 def analyze_digits(sequence, radix, width, orbit_precision):
+    """Measure a finite digit sample, with an approximate Shannon entropy."""
+    from math import log2
+
     integer(radix, 2, len(DIGITS), "radix")
     if not sequence or len(sequence) > 100_000 or set(sequence) - set(DIGITS[:radix]):
         raise ValueError("give 1–100,000 uppercase radix digits with no separators")
@@ -460,7 +463,8 @@ def audit_zero_float(source, *, imports=None, checked_powers=False):
 
     ``imports`` maps module names to allowed from-import bindings. An empty
     set permits a plain import. By default import sites are all rejected.
-    Set ``checked_powers`` for code that separately validates exponent domains.
+    Set ``checked_powers`` for code that separately validates nonnegative
+    exponent domains. Direct Fraction powers always require integer literals.
     """
     tree = ast.parse(source) if isinstance(source, (str, bytes)) else source
     imports = imports or {}
@@ -483,11 +487,17 @@ def audit_zero_float(source, *, imports=None, checked_powers=False):
         elif isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Pow):
             exponent = node.right if isinstance(node, ast.BinOp) else node.value
             base = node.left if isinstance(node, ast.BinOp) else node.target
-            exact_base = (isinstance(base, ast.Call) and isinstance(base.func, ast.Name)
-                          and base.func.id == "Fraction")
-            natural_literal = isinstance(exponent, ast.Constant) and type(exponent.value) is int and exponent.value >= 0
-            negative_literal = isinstance(exponent, ast.UnaryOp) and isinstance(exponent.op, ast.USub)
-            if not (exact_base or natural_literal or (checked_powers and not negative_literal)):
+            fraction_base = (isinstance(base, ast.Call) and isinstance(base.func, ast.Name)
+                             and base.func.id == "Fraction")
+            signed = isinstance(exponent, ast.UnaryOp) and isinstance(exponent.op, (ast.UAdd, ast.USub))
+            literal = exponent.operand if signed else exponent
+            integer_literal = isinstance(literal, ast.Constant) and type(literal.value) is int
+            negative = signed and isinstance(exponent.op, ast.USub)
+            if fraction_base:
+                allowed = integer_literal
+            else:
+                allowed = not negative and (integer_literal or (checked_powers and not isinstance(literal, ast.Constant)))
+            if not allowed:
                 problem = "unchecked exponentiation"
         elif isinstance(node, ast.Name) and node.id in forbidden and id(node) not in modular_calls:
             problem = f"forbidden reference {node.id}"

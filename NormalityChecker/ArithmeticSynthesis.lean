@@ -393,9 +393,9 @@ def eulerBins (m radix clocks w : ℕ) : ℕ :=
     if gridWord m 17 (eulerSite (radix ^ u) r) = w then eulerWeight r else 0).sum).sum
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-/-- The 34 Euler rows close, with the two zero orientations each carrying
-weight five in a total weight of 102. -/
+set_option maxHeartbeats 400000 in
+/-- The head cycle closes after 34 pentagonal indices (68 exponents).
+The two zero orientations each carry weight five out of 102. -/
 theorem euler_seventeen_head_weights :
     eulerHead 67 = 0 ∧
       List.ofFn (fun v : Fin 18 => ((List.range 68).map fun r =>
@@ -404,20 +404,20 @@ theorem euler_seventeen_head_weights :
   decide
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 400000 in
 /-- Eight overlapping binary clocks give 204 hits in each pair bin out of 816. -/
 theorem euler_seventeen_pairs : ∀ w : Fin 4, eulerBins 4 2 8 w = 204 := by
   decide
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 400000 in
 /-- The exact overlapping triple frequencies have denominator 204. -/
 theorem euler_seventeen_triples : ∀ w : Fin 8,
     eulerBins 8 2 8 w = 4 * (![28, 23, 28, 23, 23, 28, 23, 28] : Fin 8 → ℕ) w := by
   decide
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 400000 in
 /-- Four aligned base-four clocks give masses (29,22,22,29)/102. -/
 theorem euler_seventeen_aligned_quaternary : ∀ w : Fin 4,
     eulerBins 4 4 4 w = 4 * (![29, 22, 22, 29] : Fin 4 → ℕ) w := by
@@ -938,7 +938,7 @@ def logWeight : Fin 12 → ℤ := ![-183, 18, -180, -172, -18, 174, -360, 174, 9
 def logNode (i : Fin 12) : ℚ := logNumerator i / 2 ^ logDepth i
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 400000 in
 /-- The exact twelve-node rational product is 2. -/
 theorem twelve_node_dyadic_product : ∏ i : Fin 12, (1 + logNode i) ^ logWeight i = 2 := by
   decide +kernel
@@ -1153,12 +1153,17 @@ theorem twelve_node_schedule_certificate :
       logWeight i * logNode i / (logCutoff i * (1 + logNode i)) else 0) > 0 := by
   decide +kernel
 
-/-- At precision 120 the surviving band length and shifted depth give the
-two normalized rates and improve both Phase 40 thresholds. -/
+/-- Normalize the largest cutoff below the longest band and the maximal
+nominal depth by the precision slope 120 from `twelve_node_schedule_certificate`.
+The resulting numbers are below both Phase 40 thresholds. -/
 theorem twelve_node_normalized_rates :
-    (12 : ℚ) / 120 = 1 / 10 ∧ (192 : ℚ) / 120 - 1 = 3 / 5 ∧
-      (12 : ℚ) / 120 < 3 / 20 ∧ (192 : ℚ) / 120 - 1 < 5 / 8 := by
-  norm_num
+    let cutoffs := List.ofFn logCutoff
+    let longest := cutoffs.foldl max 0
+    let surviving := (cutoffs.filter (· < longest)).foldl max 0
+    let depth := (List.ofFn fun i => logDepth i * logCutoff i).foldl max 0
+    (surviving : ℚ) / 120 = 1 / 10 ∧ (depth : ℚ) / 120 - 1 = 3 / 5 ∧
+      (surviving : ℚ) / 120 < 3 / 20 ∧ (depth : ℚ) / 120 - 1 < 5 / 8 := by
+  decide +kernel
 
 end LogarithmBands
 
@@ -1298,8 +1303,8 @@ theorem finite_euler_product_bound {ι : Type*} (S : Finset ι) (f : ι → ℚ)
         nlinarith [mul_nonneg hfi (add_nonneg hfi hsum)]
       _ ≤ 1 := ih hnS (by linarith)
 
-/-- The explicit odd-mark majorant and one-third support density yield the
-ordinary divisor-difference unit budget, strictly below binary uniformity. -/
+/-- The paper's local excess bound `(9 / 4) * (7 / 50)` and support density
+bound `1 / 3` give a unit budget strictly below binary uniformity. -/
 theorem divisor_difference_binary_bound (k : ℕ) (hk : 0 < k) :
     (1 / (1 - (9 / 4 : ℚ) * (7 / 50))) / (3 * k) = 200 / (411 * k) ∧
       (200 : ℚ) / (411 * k) < 1 / 2 := by
@@ -1308,6 +1313,21 @@ theorem divisor_difference_binary_bound (k : ℕ) (hk : 0 < k) :
   · ring
   · rw [div_lt_iff₀ (by positivity : 0 < (411 : ℚ) * k)]
     linarith
+
+/-- Apply the binary budget to a finite product whose total excess satisfies
+the paper's majorant. The local factors can be any nonnegative rationals. -/
+theorem divisor_difference_finite_product_binary_bound {ι : Type*} (S : Finset ι)
+    (f : ι → ℚ) (hn : ∀ i ∈ S, 0 ≤ f i)
+    (hs : ∑ i ∈ S, f i ≤ (9 / 4 : ℚ) * (7 / 50)) (k : ℕ) (hk : 0 < k) :
+    (∏ i ∈ S, (1 + f i)) / (3 * k) ≤ 200 / (411 * k) ∧
+      (200 : ℚ) / (411 * k) < 1 / 2 := by
+  have hmajor : (9 / 4 : ℚ) * (7 / 50) < 1 := by norm_num
+  have hprod := finite_euler_product_bound S f hn (hs.trans_lt hmajor)
+  have hrecip := one_div_le_one_div_of_le (sub_pos.mpr hmajor) (sub_le_sub_left hs 1)
+  obtain ⟨hbudget, huniform⟩ := divisor_difference_binary_bound k hk
+  refine ⟨?_, huniform⟩
+  rw [← hbudget]
+  exact div_le_div_of_nonneg_right (hprod.trans hrecip) (by positivity)
 
 end SignedBounds
 

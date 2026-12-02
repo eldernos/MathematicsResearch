@@ -1253,6 +1253,22 @@ class Phase41ReservoirTests(unittest.TestCase):
         result = request("structured-reservoir", b=base, u=3, N=1)
         self.assertEqual(result["groups"][0]["sum"], Fraction(3, base))
 
+    def test_prime_power_radix_with_odd_numerator(self):
+        single = request("structured-reservoir", b=8, u=3, N=1)
+        self.assertEqual(single["status"], "valid_finite_certificate")
+        self.assertEqual(single["prefix"], Fraction(3, 8))
+        # The cutoff excludes the smallest prime divisor, so the lift is 8.
+        self.assertEqual(single["stages"][0]["window"], [2, 64])
+
+        result = request("structured-reservoir", b=8, u=3, N=5, stages=[1, 5])
+        self.assertEqual(result["status"], "valid_finite_certificate")
+        self.assertEqual(result["prefix"], sum(Fraction(3**n, n * 8**n) for n in range(1, 6)))
+        self.assertEqual([bank["prime"] for bank in result["stages"][1]["banks"]], [5])
+        for group in result["groups"]:
+            total = sum(Fraction(3**n, n * 8**n) for n in group["indices"])
+            self.assertEqual(total, group["sum"])
+            self.assertEqual(total.denominator.bit_count(), 1)
+
     def test_false_partition_certificates(self):
         self.assertEqual(request("structured-reservoir", mode="verify", N=3, groups=[[1, 2]])["missing"], [3])
         self.assertEqual(request("structured-reservoir", mode="verify", N=1, groups=[[1, 3]])["status"], "rejected")
@@ -1264,7 +1280,11 @@ class Phase41ReservoirTests(unittest.TestCase):
         self.assertEqual(result["status"], "impossible")
         self.assertEqual(result["smooth_top_candidates"], [])
         self.assertEqual(request("structured-reservoir", mode="factorial", b=5, N=80, end=82)
-                         ["smooth_top_candidates"], [81])
+                         ["smooth_top_candidates"], [])
+        small = request("structured-reservoir", mode="factorial", b=2, N=2, end=60)
+        self.assertEqual(small["status"], "impossible")
+        self.assertEqual(small["smooth_top_candidates"], [2, 4])
+        self.assertIn("necessary condition", small["scope"])
 
 
 class Phase41SignedTests(unittest.TestCase):
@@ -1278,6 +1298,38 @@ class Phase41SignedTests(unittest.TestCase):
         self.assertEqual(result["saving"], 14)
         ids = sum((r["sources"] for r in result["groups"]), [])
         self.assertEqual(len(set(ids)), 4)
+
+    def test_matching_with_custom_prices_against_brute_force(self):
+        sources = [(0, 3), (1, 1), (2, 3), (0, -1), (2, -3), (3, -1)]
+        plus, minus = (Fraction(3, 2), 2), (3, 2)
+        span = 2
+
+        def brute_cost(value, bit):
+            width = 8
+            prices = [{-1: minus[(bit + j) % 2], 0: 0, 1: plus[(bit + j) % 2]} for j in range(width)]
+            return min(sum(price[digit] for price, digit in zip(prices, digits))
+                       for digits in product((-1, 0, 1), repeat=width)
+                       if sum(digit << j for j, digit in enumerate(digits)) == value)
+
+        costs = [brute_cost(mark, bit) for bit, mark in sources]
+        credits = {}
+        for i, j in product(range(3), range(3, 6)):
+            bit, mark = sources[i]
+            other_bit, other_mark = sources[j]
+            if abs(bit - other_bit) <= span:
+                start = min(bit, other_bit)
+                amount = (mark << (bit - start)) + (other_mark << (other_bit - start))
+                credits[i, j] = costs[i] + costs[j] - brute_cost(amount, start)
+        optimum = max(sum(credits[edge] for edge in matching)
+                      for size in range(4) for matching in combinations(credits, size)
+                      if len({i for edge in matching for i in edge}) == 2 * size)
+        self.assertGreater(optimum, 0)
+
+        result = request("signed-matching", sources=sources, span=span, p_plus=plus, p_minus=minus)
+        self.assertTrue(result["optimized"])
+        self.assertEqual(result["separate_cost"], sum(costs))
+        self.assertEqual(result["saving"], optimum)
+        self.assertTrue(all(row["saving"] == credits[tuple(row["sources"])] for row in result["groups"]))
 
     def test_verify_common_negative_pack(self):
         rows = [[0, -1]] * 2 + [[1, -1]] * 2
@@ -1340,6 +1392,8 @@ class Phase41PackedTests(unittest.TestCase):
         for stretch in (2, 3, 4):
             case = request("packed-residue-audit", mode="ba107", stretch=stretch)
             self.assertEqual(case["status"], "excluded_named_witnesses")
+            self.assertEqual(case["evidence"], "Finite certificate")
+            self.assertEqual(case["theorem_evidence"], "Paper proof")
             self.assertTrue(all(case["high_discrepancy"].values()))
             self.assertEqual(case["occupancy_charge_lower_bound"]["binary_exponent"], 2 - 2**27)
             if stretch == 2:
@@ -1463,6 +1517,7 @@ class Phase41UtilityTests(unittest.TestCase):
 
     def test_full_benchmark_sweep_and_structural_gates(self):
         result = request("cross-app-sweep")
+        self.assertEqual(result["evidence"], "Open")
         self.assertEqual(sum(row["kind"] == "constant" for row in result["benchmarks"]), 50)
         self.assertEqual(sum(row["kind"] == "family" for row in result["benchmarks"]), 27)
         self.assertEqual(sum(result["counts"].values()), 77 * len(result["mechanisms"]))
@@ -1470,8 +1525,18 @@ class Phase41UtilityTests(unittest.TestCase):
                          mechanisms=["structured-reservoir", "qseries-automaton", "multi_prime"])
         self.assertEqual([row["checks"][i]["status"] for i, row in enumerate(subset["benchmarks"])],
                          ["applicable", "blocked", "needs_prerequisite"])
+        powers = request("cross-app-sweep", ids=["BF-08", "BF-09", "BC-29", "BC-31"],
+                         mechanisms=["qseries-automaton"])
+        self.assertEqual([row["checks"][0]["status"] for row in powers["benchmarks"]],
+                         ["restricted", "restricted", "blocked", "blocked"])
         with self.assertRaises(ValueError):
             request("cross-app-sweep", ids=["BC-51"])
+
+    def test_sweep_hook_ids_exist_in_benchmark_rosters(self):
+        known_ids = {row["id"] for row in request("cross-app-sweep")["benchmarks"]}
+        for mechanism, targets, *_ in synthesis.SWEEP_HOOKS:
+            with self.subTest(mechanism=mechanism, targets=targets):
+                self.assertEqual(set(targets.split()) - known_ids, set())
 
     def test_residue_subsets_use_entries_once(self):
         self.assertEqual(residue_subset(7, [2, 2], 4), (3, [0, 1]))
@@ -1517,6 +1582,20 @@ class Phase41UtilityTests(unittest.TestCase):
             with self.subTest(source=bad), self.assertRaisesRegex(ValueError, "zero-float audit"):
                 audit_zero_float(bad, imports={"math": {"isqrt"}})
 
+    def test_ast_fraction_powers_require_literal_integer_exponents(self):
+        imports = {"fractions": {"Fraction"}}
+        prefix = "from fractions import Fraction\n"
+        for checked in (False, True):
+            for exponent in ("Fraction(1, 2)", "e", "-e", "True", "2 - 1", "0.5"):
+                with self.subTest(exponent=exponent, checked_powers=checked):
+                    with self.assertRaisesRegex(ValueError, "unchecked exponentiation"):
+                        audit_zero_float(prefix + f"x = Fraction(2) ** ({exponent})",
+                                         imports=imports, checked_powers=checked)
+        for exponent in ("0", "3", "+3", "-3"):
+            with self.subTest(exponent=exponent):
+                self.assertIsInstance(audit_zero_float(prefix + f"x = Fraction(2) ** {exponent}",
+                                                       imports=imports), ast.Module)
+
     def test_phase41_cli_actions_and_audit(self):
         cases = {
             "structured-reservoir": ({"N": 3}, "valid_finite_certificate"),
@@ -1533,11 +1612,15 @@ class Phase41UtilityTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "input.json"
             command = [sys.executable, "-B", str(script)]
+            routed = [sys.executable, "-B", str(script.with_name("research_tools.py")), "synthesis"]
             for action, (spec, status) in cases.items():
                 with self.subTest(action=action):
                     path.write_text(json.dumps(spec), encoding="utf-8")
                     proc = subprocess.run(command + [action, str(path)], capture_output=True, text=True,
                                           encoding="utf-8", check=True)
+                    forwarded = subprocess.run(routed + [action, str(path)], capture_output=True, text=True,
+                                               encoding="utf-8", check=True)
+                    self.assertEqual(forwarded.stdout, proc.stdout)
                     result = json.loads(proc.stdout)
                     self.assertEqual((result["operation"], result["status"]), (action, status))
             path.write_text('{"N":1.0}', encoding="utf-8")
