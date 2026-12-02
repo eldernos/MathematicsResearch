@@ -14,6 +14,7 @@ import Lean.Util.CollectAxioms
 #print axioms NormalityChecker.FrontierEscape.entropy_rank_deficit
 #print axioms NormalityChecker.FrontierEscape.left_kernel_finrank
 #print axioms NormalityChecker.FrontierEscape.hall_information_lower
+#print axioms NormalityChecker.FrontierEscape.hall_information_lower_int
 #print axioms NormalityChecker.FrontierEscape.weighted_sum_ge_of_level_sets
 #print axioms NormalityChecker.FrontierEscape.weighted_hall_lower
 #print axioms NormalityChecker.FrontierEscape.protected_prime_unique_minimum
@@ -34,6 +35,7 @@ import Lean.Util.CollectAxioms
 #print axioms NormalityChecker.FrontierEscape.weighted_carry_minima_exact
 #print axioms NormalityChecker.FrontierEscape.weighted_free_end_minimum
 #print axioms NormalityChecker.FrontierEscape.weighted_block_floors
+#print axioms NormalityChecker.FrontierEscape.weighted_block_floor_base32_opt
 #print axioms NormalityChecker.FrontierEscape.mixedWindowStarts.eq_1
 #print axioms NormalityChecker.FrontierEscape.protectedRayTerm.eq_1
 #print axioms NormalityChecker.FrontierEscape.momentPrefix.eq_1
@@ -100,6 +102,7 @@ run_cmd do
     ``NormalityChecker.FrontierEscape.entropy_rank_deficit,
     ``NormalityChecker.FrontierEscape.left_kernel_finrank,
     ``NormalityChecker.FrontierEscape.hall_information_lower,
+    ``NormalityChecker.FrontierEscape.hall_information_lower_int,
     ``NormalityChecker.FrontierEscape.weighted_sum_ge_of_level_sets,
     ``NormalityChecker.FrontierEscape.weighted_hall_lower,
     ``NormalityChecker.FrontierEscape.protected_prime_unique_minimum,
@@ -120,6 +123,7 @@ run_cmd do
     ``NormalityChecker.FrontierEscape.weighted_carry_minima_exact,
     ``NormalityChecker.FrontierEscape.weighted_free_end_minimum,
     ``NormalityChecker.FrontierEscape.weighted_block_floors,
+    ``NormalityChecker.FrontierEscape.weighted_block_floor_base32_opt,
     ``NormalityChecker.FrontierEscape.mixedWindowStarts.eq_1,
     ``NormalityChecker.FrontierEscape.protectedRayTerm.eq_1,
     ``NormalityChecker.FrontierEscape.momentPrefix.eq_1,

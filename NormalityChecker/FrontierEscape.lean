@@ -438,6 +438,105 @@ theorem hall_information_lower (A : Matrix (Fin r) (Fin m) ℚ)
   rw [← hdim]
   exact h.trans (hinfo B hsupp)
 
+end Hall
+
+section HallInt
+
+open Matrix
+
+/-- Integer-matrix Hall submatrix bound over any additive abelian group (including `ℝ`
+and the circle `ℝ/ℤ`), obtained by clearing rational denominators from a basis of the
+left kernel so that integer-linear carry bounds compose directly without `[Module ℚ α]`. -/
+theorem hall_information_lower_int {α : Type*} [AddCommGroup α] {r m : ℕ}
+    (A : Matrix (Fin r) (Fin m) ℤ)
+    (hA : ∀ k, ∑ i, A k i = 0) (x : α) (y z : Fin m → α)
+    (hsplit : ∀ i, x = y i + z i) (V : Finset (Fin m))
+    (F : (s : ℕ) → (Fin s → α) → ℝ) (Δ : α → ℝ)
+    (hfull : ∀ {s} (B : Matrix (Fin s) (Fin r) ℤ),
+      LinearIndependent ℚ (fun k j => (B k j : ℚ)) →
+      (s : ℝ) ≤ F s (fun k => ∑ i, (B * A) k i • y i))
+    (hinfo : ∀ {s} (B : Matrix (Fin s) (Fin r) ℤ),
+      (∀ k i, i ∉ V → (B * A) k i = 0) →
+      F s (fun k => ∑ i, (-(B * A) k i) • z i) ≤ ∑ i ∈ V, Δ (z i)) :
+    ((r - ((A.map (Int.cast : ℤ → ℚ)).submatrix id
+        (Subtype.val : (Vᶜ : Finset (Fin m)) → Fin m)).rank : ℕ) : ℝ) ≤
+      ∑ i ∈ V, Δ (z i) := by
+  classical
+  let Aq : Matrix (Fin r) (Fin m) ℚ := A.map (Int.cast : ℤ → ℚ)
+  let C := Aq.submatrix id (Subtype.val : (Vᶜ : Finset (Fin m)) → Fin m)
+  let W := Cᵀ.mulVecLin.ker
+  let s := Module.finrank ℚ W
+  let basis := Module.finBasis ℚ W
+  let d : Fin s → ℕ := fun k => ∏ j : Fin r, ((basis k).val j).den
+  have hd_pos (k : Fin s) : 0 < d k :=
+    Finset.prod_pos fun j _ => ((basis k).val j).pos
+  have hd_ne (k : Fin s) : (d k : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt (hd_pos k))
+  let B : Matrix (Fin s) (Fin r) ℤ :=
+    fun k j => ((d k / ((basis k).val j).den : ℕ) : ℤ) * ((basis k).val j).num
+  have hB_cast (k : Fin s) (j : Fin r) : (B k j : ℚ) = (d k : ℚ) * (basis k).val j := by
+    have hdvd : ((basis k).val j).den ∣ d k :=
+      Finset.dvd_prod_of_mem _ (Finset.mem_univ j)
+    have hmul : (d k / ((basis k).val j).den : ℕ) * ((basis k).val j).den = d k :=
+      Nat.div_mul_cancel hdvd
+    have hq : ((basis k).val j) * (((basis k).val j).den : ℚ) = (((basis k).val j).num : ℚ) :=
+      Rat.mul_den_eq_num ((basis k).val j)
+    simp only [B, Int.cast_mul, Int.cast_natCast]
+    calc
+      ((d k / ((basis k).val j).den : ℕ) : ℚ) * (((basis k).val j).num : ℚ)
+          = ((d k / ((basis k).val j).den : ℕ) : ℚ) *
+              (((basis k).val j) * (((basis k).val j).den : ℚ)) := by rw [hq]
+      _ = (((d k / ((basis k).val j).den : ℕ) * ((basis k).val j).den : ℕ) : ℚ) *
+              ((basis k).val j) := by push_cast; ring
+      _ = (d k : ℚ) * (basis k).val j := by rw [hmul]
+  have hBq : LinearIndependent ℚ (fun k => (basis k).val) :=
+    basis.linearIndependent.map' W.subtype (LinearMap.ker_eq_bot.mpr W.subtype_injective)
+  have hB : LinearIndependent ℚ (fun k j => (B k j : ℚ)) := by
+    rw [Fintype.linearIndependent_iff] at hBq ⊢
+    intro g hg k
+    have hscaled : ∑ l : Fin s, (g l * (d l : ℚ)) • (basis l).val = 0 := by
+      funext j
+      have hj := congrFun hg j
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hj ⊢
+      simpa [hB_cast, mul_assoc] using hj
+    have h0 := hBq (fun l => g l * (d l : ℚ)) hscaled k
+    exact (mul_eq_zero.mp h0).resolve_right (hd_ne k)
+  have hsupp (k : Fin s) (i : Fin m) (hi : i ∉ V) : (B * A) k i = 0 := by
+    let j : (Vᶜ : Finset (Fin m)) := ⟨i, mem_compl.mpr hi⟩
+    have hker : Cᵀ.mulVecLin (basis k).val = 0 := (basis k).property
+    have hzero := congrFun hker j
+    simp only [Matrix.mulVecLin_apply, Matrix.mulVec_transpose, Matrix.vecMul, dotProduct,
+      C, Aq, Matrix.submatrix_apply, Matrix.map_apply, id_eq, Pi.zero_apply] at hzero
+    apply Int.cast_injective (α := ℚ)
+    simp only [Matrix.mul_apply, Int.cast_sum, Int.cast_mul, Int.cast_zero, hB_cast]
+    calc
+      ∑ l : Fin r, (d k : ℚ) * (basis k).val l * (A l i : ℚ)
+          = (d k : ℚ) * ∑ l : Fin r, (basis k).val l * (A l i : ℚ) := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun l _ => by ring
+      _ = 0 := by rw [hzero, mul_zero]
+  have hrow (k : Fin s) : ∑ i, (B * A) k i = 0 := by
+    simp only [Matrix.mul_apply]
+    rw [sum_comm]
+    simp only [← mul_sum, hA, mul_zero, sum_const_zero]
+  have heq : (fun k => ∑ i, (B * A) k i • y i) = fun k => ∑ i, (-(B * A) k i) • z i := by
+    funext k
+    have hz : (∑ i, (B * A) k i • y i) + ∑ i, (B * A) k i • z i = 0 := by
+      simp only [← sum_add_distrib, ← smul_add, ← hsplit, ← sum_smul, hrow, zero_smul]
+    simpa [neg_smul, sum_neg_distrib] using eq_neg_of_add_eq_zero_left hz
+  have h := hfull B hB
+  rw [heq] at h
+  have hdim : s = r - C.rank := left_kernel_finrank Aq V
+  rw [← hdim]
+  exact h.trans (hinfo B hsupp)
+
+end HallInt
+
+section Hall
+
+open Matrix
+
+variable {α : Type*} [AddCommGroup α] [Module ℚ α] {r m : ℕ}
+
 /-- A finite weighted sum preserves comparisons on every upper level set. -/
 theorem weighted_sum_ge_of_level_sets {ι : Type*} [Fintype ι] (d e θ : ι → ℝ)
     (hθ : ∀ i, 0 ≤ θ i)
@@ -1316,6 +1415,14 @@ theorem weighted_block_floors :
   have h₆ : weightedBlockCostSum [1, 1, 2, 2, 2, 2] = 196 := by decide +kernel
   have h₇ : weightedBlockCostSum [1, 1, 2, 2, 2, 2, 2] = 476 := by decide +kernel
   norm_num [weightedBlockFloor, h₅, h₆, h₇]
+
+/-- Exact normalized weighted floor `33 / 112` for the Wave III base-32 winning
+weight vector `[1, 2, 3, 4, 4]` (cyclic inequality `w_{i+1} ≤ 2 w_i` holds,
+including wraparound `1 ≤ 2 * 4`), checked by kernel reduction. -/
+theorem weighted_block_floor_base32_opt :
+    weightedBlockFloor [1, 2, 3, 4, 4] = 33 / 112 := by
+  have h₅ : weightedBlockCostSum [1, 2, 3, 4, 4] = 132 := by decide +kernel
+  norm_num [weightedBlockFloor, h₅]
 
 end SignedDigits
 
