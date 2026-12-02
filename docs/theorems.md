@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2737 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 308 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 350 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3385,6 +3385,55 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`InnovationInformation.stationary_binary_pair_collision_central`](../NormalityChecker/InnovationInformation.lean#L1141) [GF-112](results.md#gf-112) | The quadratic collision bound for the central range of marginals. |
 | [`InnovationInformation.collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147) [GF-112](results.md#gf-112) | Symmetrizing the two off-diagonal masses only decreases collision energy. |
 | [`InnovationInformation.collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153) [GF-122](results.md#gf-122) | Adding an exceptional nonnegative subdistribution costs at most its mass in the square root of collision probability. |
+
+### JointArithmeticFrontiers
+
+[`NormalityChecker/JointArithmeticFrontiers.lean`](../NormalityChecker/JointArithmeticFrontiers.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`JointArithmeticFrontiers.asymmetric_signed_normalization`](../NormalityChecker/JointArithmeticFrontiers.lean#L41) | Carry pairs of equal signs at their own unit price and cancel pairs of opposite signs. |
+| [`JointArithmeticFrontiers.periodic_asymmetric_signed_normalization`](../NormalityChecker/JointArithmeticFrontiers.lean#L87) [GF-231](results.md#gf-231) | Cyclic price inequalities for each sign suffice at every binary position. |
+| [`JointArithmeticFrontiers.signed_suffix_borrow`](../NormalityChecker/JointArithmeticFrontiers.lean#L102) | The suffix difference determines a Boolean borrow, since the difference is a multiple of the column scale and lies strictly between -2B and B. |
+| [`JointArithmeticFrontiers.asymmetric_carry_paths_cons_iff`](../NormalityChecker/JointArithmeticFrontiers.lean#L127) [GF-231](results.md#gf-231) | A path step accepts exactly the signed digits -1, 0, and 1 and charges their respective prices. |
+| [`JointArithmeticFrontiers.asymmetric_carry_minima_exact`](../NormalityChecker/JointArithmeticFrontiers.lean#L169) [GF-231](results.md#gf-231) | The two-state dynamic program attains the least legal cost in each state. |
+| [`JointArithmeticFrontiers.asymmetric_free_end_minimum`](../NormalityChecker/JointArithmeticFrontiers.lean#L186) [GF-231](results.md#gf-231) | A free initial state with the opposite initial potential gives the minimum of the cost plus the difference in endpoint potentials. |
+| [`JointArithmeticFrontiers.carry_potential_telescopes`](../NormalityChecker/JointArithmeticFrontiers.lean#L194) [GF-231](results.md#gf-231) | Consecutive blocks pay the carry potential only at the two outer endpoints. |
+| [`JointArithmeticFrontiers.hexadecimal_cyclic_prices`](../NormalityChecker/JointArithmeticFrontiers.lean#L201) | Both hexadecimal price vectors satisfy the wraparound carry inequality. |
+| [`JointArithmeticFrontiers.hexadecimal_block_costs`](../NormalityChecker/JointArithmeticFrontiers.lean#L214) [GF-231](results.md#gf-231) | The hexadecimal free-end minimum in digit order. |
+| [`JointArithmeticFrontiers.hexadecimal_uniform_block_floor`](../NormalityChecker/JointArithmeticFrontiers.lean#L221) [GF-231](results.md#gf-231) | The exact uniform mean of the sixteen hexadecimal path minima is 33/16. |
+| [`JointArithmeticFrontiers.fermat_prime_band_multicutoff`](../NormalityChecker/JointArithmeticFrontiers.lean#L245) [GF-235](results.md#gf-235) | Each node can use its own truncation index in the good-prime congruence. |
+| [`JointArithmeticFrontiers.four_node_dyadic_product`](../NormalityChecker/JointArithmeticFrontiers.lean#L272) [GF-235](results.md#gf-235) | The product underlying the four-node logarithm identity. |
+| [`JointArithmeticFrontiers.four_node_log_identity`](../NormalityChecker/JointArithmeticFrontiers.lean#L278) [GF-235](results.md#gf-235) | The real logarithm identity obtained from the four-node rational product. |
+| [`JointArithmeticFrontiers.four_node_first_moments`](../NormalityChecker/JointArithmeticFrontiers.lean#L290) [GF-235](results.md#gf-235) | The first weighted moments enter the large-prime bands with positive sign. |
+| [`JointArithmeticFrontiers.four_node_schedule_power_bounds`](../NormalityChecker/JointArithmeticFrontiers.lean#L299) [GF-235](results.md#gf-235) | The absolute node powers at the four cutoffs are largest at the first node, whose power is below 2⁻⁹⁶. |
+| [`JointArithmeticFrontiers.zero_run_carry_recovery`](../NormalityChecker/JointArithmeticFrontiers.lean#L312) [GF-229](results.md#gf-229) | Pointwise recovery sandwich. |
+| [`JointArithmeticFrontiers.finite_carry_recovery_mean`](../NormalityChecker/JointArithmeticFrontiers.lean#L379) [GF-229](results.md#gf-229) | Finite weighted carry recovery averages to the difference between the full carry mean and the mean of the floored raw prefixes. |
+| [`JointArithmeticFrontiers.dither_carry_mean`](../NormalityChecker/JointArithmeticFrontiers.lean#L395) [GF-229](results.md#gf-229) | The algebraic mean in the dither argument. |
+| [`JointArithmeticFrontiers.dither_word_translation`](../NormalityChecker/JointArithmeticFrontiers.lean#L401) [GF-229](results.md#gf-229) | Translation of a uniform finite word residue is a permutation. |
+| [`JointArithmeticFrontiers.defect_phase_recursion`](../NormalityChecker/JointArithmeticFrontiers.lean#L407) [GF-233](results.md#gf-233) | At a packet boundary, only the previous phase and the current defect enter the new phase. |
+| [`JointArithmeticFrontiers.radix_defect_forgetting`](../NormalityChecker/JointArithmeticFrontiers.lean#L418) [GF-233](results.md#gf-233) | A radix-power denominator clears after sufficiently many shifts. |
+| [`JointArithmeticFrontiers.coprime_defect_permutation`](../NormalityChecker/JointArithmeticFrontiers.lean#L430) [GF-233](results.md#gf-233) | On residues of a denominator coprime to the radix, the affine phase update is a permutation for every shift length and every additive defect. |
+| [`JointArithmeticFrontiers.weighted_ray_valuation`](../NormalityChecker/JointArithmeticFrontiers.lean#L462) | Exponential weighting removes the protected 3-adic pole and produces the displayed exact valuation at the radix prime. |
+| [`JointArithmeticFrontiers.weighted_ray_term_identity`](../NormalityChecker/JointArithmeticFrontiers.lean#L491) | The canceled form is exactly the original exponential summand. |
+| [`JointArithmeticFrontiers.weighted_ray_prefix_pole`](../NormalityChecker/JointArithmeticFrontiers.lean#L501) | The last level fixes the exact radix-prime pole of a weighted prefix. |
+| [`JointArithmeticFrontiers.weighted_ray_prefix_clears`](../NormalityChecker/JointArithmeticFrontiers.lean#L515) [GF-236](results.md#gf-236) | A scaled weighted prefix is integral exactly from the last index onward. |
+| [`JointArithmeticFrontiers.weighted_ray_tail_window_slope`](../NormalityChecker/JointArithmeticFrontiers.lean#L550) [GF-236](results.md#gf-236) | The upper endpoint of the paper tail window has a strictly greater linear slope than the prefix clearing shift, since 3³ < 16². |
+| [`JointArithmeticFrontiers.weighted_ray_prefix_at_three`](../NormalityChecker/JointArithmeticFrontiers.lean#L562) | The weighted prefix is a multiple of 3 at the protected prime. |
+| [`JointArithmeticFrontiers.cyclotomic_packet_reset`](../NormalityChecker/JointArithmeticFrontiers.lean#L582) | After clearing fixed rational coefficient denominators, evaluation of a cyclotomic factor preserves its divisibility by a prime power. |
+| [`JointArithmeticFrontiers.cyclotomic_packet_scaled_integrality`](../NormalityChecker/JointArithmeticFrontiers.lean#L590) [GF-233](results.md#gf-233) | A cyclotomic lift to depth k+1 pays for the packet divisor p^k and recovers one factor of p from the scale used to clear the coefficients. |
+| [`JointArithmeticFrontiers.ternary_packet_divisibility`](../NormalityChecker/JointArithmeticFrontiers.lean#L613) [GF-233](results.md#gf-233) | The order-two cyclotomic lift governing the natural ternary packets. |
+| [`JointArithmeticFrontiers.ternary_packet_integrality`](../NormalityChecker/JointArithmeticFrontiers.lean#L634) [GF-233](results.md#gf-233) | Both natural two-node resets have integral scaled packet values. |
+| [`JointArithmeticFrontiers.two_adic_window_center`](../NormalityChecker/JointArithmeticFrontiers.lean#L664) [GF-236](results.md#gf-236) | The entire interval lies strictly between the neighboring multiples of the maximal power of two about its center. |
+| [`JointArithmeticFrontiers.two_adic_window_witness`](../NormalityChecker/JointArithmeticFrontiers.lean#L706) [GF-236](results.md#gf-236) | After deleting multiples of an odd prime, assume an interval retains at least one index. |
+| [`JointArithmeticFrontiers.subset_sums_cover_prime`](../NormalityChecker/JointArithmeticFrontiers.lean#L921) [GF-232](results.md#gf-232) | The subset sums of at least p−1 nonzero residues fill the prime field. |
+| [`JointArithmeticFrontiers.two_lifts_in_window`](../NormalityChecker/JointArithmeticFrontiers.lean#L959) | Every positive ray starting at or below Y has a first lift in (Y, 2Y]. |
+| [`JointArithmeticFrontiers.two_lifts_in_window_exact`](../NormalityChecker/JointArithmeticFrontiers.lean#L978) | Exactly two lifts of a positive odd part occur in the helper interval. |
+| [`JointArithmeticFrontiers.prime_power_helper_bank`](../NormalityChecker/JointArithmeticFrontiers.lean#L1021) [GF-232](results.md#gf-232) | The p−1 helper indices are distinct. |
+| [`JointArithmeticFrontiers.scaled_integral_iff_depth`](../NormalityChecker/JointArithmeticFrontiers.lean#L1115) | Scaling by p^e clears a rational denominator at p exactly when the original denominator has p-depth at most e. |
+| [`JointArithmeticFrontiers.eliminate_prime_power_level`](../NormalityChecker/JointArithmeticFrontiers.lean#L1203) [GF-232](results.md#gf-232) | One bank of distinct helpers removes one denominator level at p. |
+| [`JointArithmeticFrontiers.dyadic_subset_completion`](../NormalityChecker/JointArithmeticFrontiers.lean#L1280) [GF-232](results.md#gf-232) | Every subset of [1,X] can be completed by distinct unused positive terms in (X²,4X²], with a power-of-two reduced denominator for its sum. |
+| [`JointArithmeticFrontiers.quadratic_dyadic_partition`](../NormalityChecker/JointArithmeticFrontiers.lean#L1390) [GF-232](results.md#gf-232) | There is one partition of the positive indices into finite dyadic-sum blocks. |
 
 ### MarkedListCapacity
 
