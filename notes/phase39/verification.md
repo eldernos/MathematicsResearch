@@ -1,6 +1,6 @@
 # Phase 39 Verification Receipt
 
-**Branch:** `research/phase-39-frontier-escape` (branched from Phase 38 final receipt `cc087900d986dc21e50ecb559412203f852f2e5`; `main` and all `manuscripts-v2.0.0` release archives untouched).
+**Branch:** `research/phase-39-frontier-escape` (branched from Phase 38 final receipt `cc087900d9986dc21e50ecb559412203f852f2e5`; `main` and all `manuscripts-v2.0.0` release archives untouched).
 **Full-gate verified commit:** `b3e8ed21e1f5e7552083be9cc90b7e365050810e`
 **Full-gate verified tree:** `bc5ae64e4f034ce7682460e2dc1dd552920b2e54`
 **Build & verification host:** Remote Linux build server `Hail` (`ssh hail`, Lean `4.36.0`, Python `3.14.4`; WSL was never used).

@@ -5,7 +5,7 @@
 [meta]
 phase = 39
 branch = "research/phase-39-frontier-escape"
-baseline_commit = "cc087900d986dc21e50ecb559412203f852f2e5"
+baseline_commit = "cc087900d9986dc21e50ecb559412203f852f2e5"
 baseline_full_gate_commit = "eec06ca21d0bbfb9a40366e5852facd61feec9f3"
 baseline_tree = "280076764562902194cfac53f831b0b20e48a594"
 coordinator = "Gemini 4 Neon (antigravity, thought_level=high)"

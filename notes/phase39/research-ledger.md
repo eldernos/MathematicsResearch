@@ -1,6 +1,6 @@
 # Phase 39 Research Ledger
 
-Branch: `research/phase-39-frontier-escape` (branched from Phase 38 final receipt `cc087900d986dc21e50ecb559412203f852f2e5`, full-gate verified commit `eec06ca21d0bbfb9a40366e5852facd61feec9f3`, tree `280076764562902194cfac53f831b0b20e48a594`).
+Branch: `research/phase-39-frontier-escape` (branched from Phase 38 final receipt `cc087900d9986dc21e50ecb559412203f852f2e5`, full-gate verified commit `eec06ca21d0bbfb9a40366e5852facd61feec9f3`, tree `280076764562902194cfac53f831b0b20e48a594`).
 **Cross-provider AI review is not independent human peer review.**
 
 ## Chronological Commit & Disposition Ledger
