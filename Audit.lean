@@ -1,6 +1,54 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+#print axioms NormalityChecker.FrontierEscape.short_arc_binary_lifts
+#print axioms NormalityChecker.FrontierEscape.discrepancy_gap_of_mixed_windows
+#print axioms NormalityChecker.FrontierEscape.carry_recovery
+#print axioms NormalityChecker.FrontierEscape.carry_zero_coalescence
+#print axioms NormalityChecker.FrontierEscape.carry_truncation_le
+#print axioms NormalityChecker.FrontierEscape.binary_carry_recovery_nat
+#print axioms NormalityChecker.FrontierEscape.carry_step_mem
+#print axioms NormalityChecker.FrontierEscape.integer_linear_digit_carry
+#print axioms NormalityChecker.FrontierEscape.zero_row_sum_head_eq_neg_tail
+#print axioms NormalityChecker.FrontierEscape.submatrix_information_lower
+#print axioms NormalityChecker.FrontierEscape.entropy_rank_deficit
+#print axioms NormalityChecker.FrontierEscape.left_kernel_finrank
+#print axioms NormalityChecker.FrontierEscape.hall_information_lower
+#print axioms NormalityChecker.FrontierEscape.weighted_sum_ge_of_level_sets
+#print axioms NormalityChecker.FrontierEscape.weighted_hall_lower
+#print axioms NormalityChecker.FrontierEscape.protected_prime_unique_minimum
+#print axioms NormalityChecker.FrontierEscape.protected_ray_term_valuation
+#print axioms NormalityChecker.FrontierEscape.protected_ray_block_valuation
+#print axioms NormalityChecker.FrontierEscape.valuation_of_unique_maximal_index
+#print axioms NormalityChecker.FrontierEscape.cr01_normal_of_unique_minimum
+#print axioms NormalityChecker.FrontierEscape.ordered_head_normal
+#print axioms NormalityChecker.FrontierEscape.prime_cutoff_block_normal
+#print axioms NormalityChecker.FrontierEscape.cutoff_difference_normal_of_unique_maximal_index
+#print axioms NormalityChecker.FrontierEscape.prime_power_cutoff_difference_normal
+#print axioms NormalityChecker.FrontierEscape.prime_cutoff_difference_normal
+#print axioms NormalityChecker.FrontierEscape.fermat_prime_band
+#print axioms NormalityChecker.FrontierEscape.moment_cancellation_support
+#print axioms NormalityChecker.FrontierEscape.weighted_signed_normalization
+#print axioms NormalityChecker.FrontierEscape.periodic_weighted_signed_normalization
+#print axioms NormalityChecker.FrontierEscape.weighted_carry_paths_cons_iff
+#print axioms NormalityChecker.FrontierEscape.weighted_carry_minima_exact
+#print axioms NormalityChecker.FrontierEscape.weighted_free_end_minimum
+#print axioms NormalityChecker.FrontierEscape.weighted_block_floors
+#print axioms NormalityChecker.FrontierEscape.mixedWindowStarts.eq_1
+#print axioms NormalityChecker.FrontierEscape.protectedRayTerm.eq_1
+#print axioms NormalityChecker.FrontierEscape.momentPrefix.eq_1
+#print axioms NormalityChecker.FrontierEscape.signedUnitValue.eq_1
+#print axioms NormalityChecker.FrontierEscape.signedUnitsValue.eq_1
+#print axioms NormalityChecker.FrontierEscape.signedUnitsCost.eq_1
+#print axioms NormalityChecker.FrontierEscape.weightedCarryPaths.eq_1
+#print axioms NormalityChecker.FrontierEscape.weightedCarryPaths.eq_2
+#print axioms NormalityChecker.FrontierEscape.weightedCarryPaths.eq_3
+#print axioms NormalityChecker.FrontierEscape.signedCarryDigit.eq_1
+#print axioms NormalityChecker.FrontierEscape.weightedCarryMinima.eq_1
+#print axioms NormalityChecker.FrontierEscape.weightedCarryMinima.eq_2
+#print axioms NormalityChecker.FrontierEscape.weightedBlockCostSum.eq_1
+#print axioms NormalityChecker.FrontierEscape.weightedBlockFloor.eq_1
+
 #print axioms NormalityChecker.RepresentationSynthesis.translation_deficit_add_le
 #print axioms NormalityChecker.RepresentationSynthesis.sum_translation_deficit_le
 #print axioms NormalityChecker.RepresentationSynthesis.grouped_remainder_budget
@@ -39,6 +87,53 @@ open Lean in
 run_cmd do
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   let results := [
+    ``NormalityChecker.FrontierEscape.short_arc_binary_lifts,
+    ``NormalityChecker.FrontierEscape.discrepancy_gap_of_mixed_windows,
+    ``NormalityChecker.FrontierEscape.carry_recovery,
+    ``NormalityChecker.FrontierEscape.carry_zero_coalescence,
+    ``NormalityChecker.FrontierEscape.carry_truncation_le,
+    ``NormalityChecker.FrontierEscape.binary_carry_recovery_nat,
+    ``NormalityChecker.FrontierEscape.carry_step_mem,
+    ``NormalityChecker.FrontierEscape.integer_linear_digit_carry,
+    ``NormalityChecker.FrontierEscape.zero_row_sum_head_eq_neg_tail,
+    ``NormalityChecker.FrontierEscape.submatrix_information_lower,
+    ``NormalityChecker.FrontierEscape.entropy_rank_deficit,
+    ``NormalityChecker.FrontierEscape.left_kernel_finrank,
+    ``NormalityChecker.FrontierEscape.hall_information_lower,
+    ``NormalityChecker.FrontierEscape.weighted_sum_ge_of_level_sets,
+    ``NormalityChecker.FrontierEscape.weighted_hall_lower,
+    ``NormalityChecker.FrontierEscape.protected_prime_unique_minimum,
+    ``NormalityChecker.FrontierEscape.protected_ray_term_valuation,
+    ``NormalityChecker.FrontierEscape.protected_ray_block_valuation,
+    ``NormalityChecker.FrontierEscape.valuation_of_unique_maximal_index,
+    ``NormalityChecker.FrontierEscape.cr01_normal_of_unique_minimum,
+    ``NormalityChecker.FrontierEscape.ordered_head_normal,
+    ``NormalityChecker.FrontierEscape.prime_cutoff_block_normal,
+    ``NormalityChecker.FrontierEscape.cutoff_difference_normal_of_unique_maximal_index,
+    ``NormalityChecker.FrontierEscape.prime_power_cutoff_difference_normal,
+    ``NormalityChecker.FrontierEscape.prime_cutoff_difference_normal,
+    ``NormalityChecker.FrontierEscape.fermat_prime_band,
+    ``NormalityChecker.FrontierEscape.moment_cancellation_support,
+    ``NormalityChecker.FrontierEscape.weighted_signed_normalization,
+    ``NormalityChecker.FrontierEscape.periodic_weighted_signed_normalization,
+    ``NormalityChecker.FrontierEscape.weighted_carry_paths_cons_iff,
+    ``NormalityChecker.FrontierEscape.weighted_carry_minima_exact,
+    ``NormalityChecker.FrontierEscape.weighted_free_end_minimum,
+    ``NormalityChecker.FrontierEscape.weighted_block_floors,
+    ``NormalityChecker.FrontierEscape.mixedWindowStarts.eq_1,
+    ``NormalityChecker.FrontierEscape.protectedRayTerm.eq_1,
+    ``NormalityChecker.FrontierEscape.momentPrefix.eq_1,
+    ``NormalityChecker.FrontierEscape.signedUnitValue.eq_1,
+    ``NormalityChecker.FrontierEscape.signedUnitsValue.eq_1,
+    ``NormalityChecker.FrontierEscape.signedUnitsCost.eq_1,
+    ``NormalityChecker.FrontierEscape.weightedCarryPaths.eq_1,
+    ``NormalityChecker.FrontierEscape.weightedCarryPaths.eq_2,
+    ``NormalityChecker.FrontierEscape.weightedCarryPaths.eq_3,
+    ``NormalityChecker.FrontierEscape.signedCarryDigit.eq_1,
+    ``NormalityChecker.FrontierEscape.weightedCarryMinima.eq_1,
+    ``NormalityChecker.FrontierEscape.weightedCarryMinima.eq_2,
+    ``NormalityChecker.FrontierEscape.weightedBlockCostSum.eq_1,
+    ``NormalityChecker.FrontierEscape.weightedBlockFloor.eq_1,
     ``NormalityChecker.radix_short_arc_lift_bound,
     ``NormalityChecker.InnovationInformation.cylinder_volume,
     ``NormalityChecker.InnovationInformation.empirical_pooled_collision_bound,
