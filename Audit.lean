@@ -1,6 +1,117 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 41 declarations are printed individually. The sweep also checks the
+-- standard-axiom allowlist for both theorems and definitions from this module.
+#print axioms NormalityChecker.ArithmeticSynthesis.denominator_depth_add_integral
+#print axioms NormalityChecker.ArithmeticSynthesis.unfinished_odd_denominator
+#print axioms NormalityChecker.ArithmeticSynthesis.regrouping_conserves_odd_denominator
+#print axioms NormalityChecker.ArithmeticSynthesis.dyadic_fermat_self_similarity
+#print axioms NormalityChecker.ArithmeticSynthesis.group_binary_depth_le
+#print axioms NormalityChecker.ArithmeticSynthesis.group_binary_depth_eq_of_unique
+#print axioms NormalityChecker.ArithmeticSynthesis.factorialDen
+#print axioms NormalityChecker.ArithmeticSynthesis.factorial_top_gap_prime_support
+#print axioms NormalityChecker.ArithmeticSynthesis.factorial_penultimate_prime_support
+#print axioms NormalityChecker.ArithmeticSynthesis.factorial_consecutive_prime_support
+#print axioms NormalityChecker.ArithmeticSynthesis.word_count_le_states
+#print axioms NormalityChecker.ArithmeticSynthesis.pure_residue_word_ceiling
+#print axioms NormalityChecker.ArithmeticSynthesis.oriented_residue_word_ceiling
+#print axioms NormalityChecker.ArithmeticSynthesis.gridWord
+#print axioms NormalityChecker.ArithmeticSynthesis.sharp_oriented_word_uniformity
+#print axioms NormalityChecker.ArithmeticSynthesis.sharp_head_cycle
+#print axioms NormalityChecker.ArithmeticSynthesis.orientedSite
+#print axioms NormalityChecker.ArithmeticSynthesis.binWeights
+#print axioms NormalityChecker.ArithmeticSynthesis.thetaSite
+#print axioms NormalityChecker.ArithmeticSynthesis.theta_five_residues
+#print axioms NormalityChecker.ArithmeticSynthesis.theta_five_pairs
+#print axioms NormalityChecker.ArithmeticSynthesis.theta_five_triples
+#print axioms NormalityChecker.ArithmeticSynthesis.thetaIntervalScore
+#print axioms NormalityChecker.ArithmeticSynthesis.theta_five_interval_discrepancy
+#print axioms NormalityChecker.ArithmeticSynthesis.eulerExponent
+#print axioms NormalityChecker.ArithmeticSynthesis.eulerHead
+#print axioms NormalityChecker.ArithmeticSynthesis.eulerSite
+#print axioms NormalityChecker.ArithmeticSynthesis.eulerWeight
+#print axioms NormalityChecker.ArithmeticSynthesis.eulerBins
+#print axioms NormalityChecker.ArithmeticSynthesis.euler_seventeen_head_weights
+#print axioms NormalityChecker.ArithmeticSynthesis.euler_seventeen_pairs
+#print axioms NormalityChecker.ArithmeticSynthesis.euler_seventeen_triples
+#print axioms NormalityChecker.ArithmeticSynthesis.euler_seventeen_aligned_quaternary
+#print axioms NormalityChecker.ArithmeticSynthesis.euler_seventeen_parameters
+#print axioms NormalityChecker.ArithmeticSynthesis.modThreeClock
+#print axioms NormalityChecker.ArithmeticSynthesis.triangularHead
+#print axioms NormalityChecker.ArithmeticSynthesis.pentagonalHead
+#print axioms NormalityChecker.ArithmeticSynthesis.triangularWeights
+#print axioms NormalityChecker.ArithmeticSynthesis.pentagonalWeights
+#print axioms NormalityChecker.ArithmeticSynthesis.triangular_pentagonal_heads
+#print axioms NormalityChecker.ArithmeticSynthesis.jointGridWeight
+#print axioms NormalityChecker.ArithmeticSynthesis.triangular_pentagonal_joint_pairs
+#print axioms NormalityChecker.ArithmeticSynthesis.jointRectangleScore
+#print axioms NormalityChecker.ArithmeticSynthesis.triangular_pentagonal_rectangle_discrepancy
+#print axioms NormalityChecker.ArithmeticSynthesis.cellIndex
+#print axioms NormalityChecker.ArithmeticSynthesis.cellPole
+#print axioms NormalityChecker.ArithmeticSynthesis.pair_annihilator_cell_two
+#print axioms NormalityChecker.ArithmeticSynthesis.pair_annihilator_cells_three_to_five
+#print axioms NormalityChecker.ArithmeticSynthesis.triple_cell_poles
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryRayAtom
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryRayPrefix
+#print axioms NormalityChecker.ArithmeticSynthesis.cell_two_integral_packet
+#print axioms NormalityChecker.ArithmeticSynthesis.cell_two_integral_prefix
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryPrefixNumerator
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryRay
+#print axioms NormalityChecker.ArithmeticSynthesis.ternary_ray_tail_bound
+#print axioms NormalityChecker.ArithmeticSynthesis.cell_two_ray_binary_digit_identity
+#print axioms NormalityChecker.ArithmeticSynthesis.shifted_ray_packet_zero
+#print axioms NormalityChecker.ArithmeticSynthesis.shifted_ray_atom_identity
+#print axioms NormalityChecker.ArithmeticSynthesis.resonantMass
+#print axioms NormalityChecker.ArithmeticSynthesis.single_run_mass_extrema
+#print axioms NormalityChecker.ArithmeticSynthesis.single_run_dimension_theta
+#print axioms NormalityChecker.ArithmeticSynthesis.first_pair_dimensions
+#print axioms NormalityChecker.ArithmeticSynthesis.second_pair_dimensions
+#print axioms NormalityChecker.ArithmeticSynthesis.triple_dimensions
+#print axioms NormalityChecker.ArithmeticSynthesis.logDepth
+#print axioms NormalityChecker.ArithmeticSynthesis.logNumerator
+#print axioms NormalityChecker.ArithmeticSynthesis.logCutoff
+#print axioms NormalityChecker.ArithmeticSynthesis.logWeight
+#print axioms NormalityChecker.ArithmeticSynthesis.logNode
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_dyadic_product
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_log_identity
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_first_moments
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_cancelled_band
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_prime_band_cancellation
+#print axioms NormalityChecker.ArithmeticSynthesis.shortBandCutoff
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_short_band_tail
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_short_band_positive
+#print axioms NormalityChecker.ArithmeticSynthesis.shallow_longest_tie_nonzero
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_zero_tie_depth_lower
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_schedule_certificate
+#print axioms NormalityChecker.ArithmeticSynthesis.twelve_node_normalized_rates
+#print axioms NormalityChecker.ArithmeticSynthesis.packed_carry_decomposition
+#print axioms NormalityChecker.ArithmeticSynthesis.packed_carry_threshold
+#print axioms NormalityChecker.ArithmeticSynthesis.discrete_boundary_flux
+#print axioms NormalityChecker.ArithmeticSynthesis.sourceFlux
+#print axioms NormalityChecker.ArithmeticSynthesis.source_boundary_flux
+#print axioms NormalityChecker.ArithmeticSynthesis.source_disjoint_matching_bound
+#print axioms NormalityChecker.ArithmeticSynthesis.divisor_count_second_difference
+#print axioms NormalityChecker.ArithmeticSynthesis.divisor_difference_local_product
+#print axioms NormalityChecker.ArithmeticSynthesis.finite_euler_product_bound
+#print axioms NormalityChecker.ArithmeticSynthesis.divisor_difference_binary_bound
+
+-- Public equations exported by the Phase 41 definitions.
+#print axioms NormalityChecker.ArithmeticSynthesis.cellIndex.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.cellPole.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.factorialDen.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.gridWord.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.logCutoff.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.logDepth.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.logNode.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.logNumerator.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.logWeight.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.resonantMass.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.sourceFlux.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryRay.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryRayAtom.eq_1
+#print axioms NormalityChecker.ArithmeticSynthesis.ternaryRayPrefix.eq_1
+
 -- Selected Phase 40 statements are printed here. The automatic sweep below
 -- enforces the axiom allowlist for every public theorem and generated equation.
 #print axioms NormalityChecker.JointArithmeticFrontiers.periodic_asymmetric_signed_normalization
@@ -1329,12 +1440,16 @@ run_cmd do
   let mut audited := results.toArray
   let listed := Std.HashSet.ofList results
   for (name, info) in env.constants.toList do
-    let .thmInfo _ := info | continue
     if isPrivateName name || name.isInternal || listed.contains name then continue
     let some idx := env.getModuleIdxFor? name | continue
-    if `NormalityChecker |>.isPrefixOf env.header.moduleNames[idx.toNat]! then
+    let origin := env.header.moduleNames[idx.toNat]!
+    let includeDecl := match info with
+      | .thmInfo _ => `NormalityChecker |>.isPrefixOf origin
+      | .defnInfo _ => origin == `NormalityChecker.ArithmeticSynthesis
+      | _ => false
+    if includeDecl then
       audited := audited.push name
-  logInfo m!"Auditing {audited.size} public theorem declarations."
+  logInfo m!"Auditing {audited.size} public declarations."
   for decl in audited do
     let axioms ← collectAxioms decl
     let unexpected := axioms.filter fun a => !permitted.contains a
