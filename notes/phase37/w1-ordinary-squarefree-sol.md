@@ -117,7 +117,23 @@ The extra bits visible modulo 32 yield smaller improvements than the arc geometr
 
 ### Capped run counts and separated chains inside arcs
 
-By the carry recurrence, an occupied raw window after cut $j$ forces an output hit or $c_j\ge1$. Output-hit starts contribute the ones plus $\min(m,G-1)$ per complete zero run of length $m$. The mean total of the digit and carry charges is $C/k+o(1)$, so the lower density of the capped run sum is at least $(G-1)t_0$. In particular each transition lower frequency is at least $t_0$. For $1\le r\le G-1$ the last $\min(m,r)$ zeros and the last one of the following one run provide phases of circle norm at least $2^{-r-1}$. Their count per run is at least $(r+1)\min(m,G-1)/(G-1)$, so the lower density of these phases is at least $(r+1)t_0$.
+By the carry recurrence, an occupied raw window after cut $j$ forces an output hit or $c_j\ge1$. Output-hit starts contribute the ones plus $\min(m,G-1)$ per complete zero run of length $m$. The mean total of the digit and carry charges is $C/k+o(1)$, so the lower density of the capped run sum is at least $(G-1)t_0$. In particular each transition lower frequency is at least $t_0$.
+
+**Explicit ordinary-transfer inequality chain (`S0-Audit-Sonnet` M2).** For each stretch $k \in \{2, 3, 4\}$, let $G$ be the window width, $M_{\mathrm{cap}}$ the doubled cap, $J$ the log-band sieve divisor, $\varepsilon_{\mathrm{prod}}$ the product-truncation loss (`exponential_loss` at $(11/4, 1, 1/8)$), $\varepsilon_{\mathrm{sieve}}$ the sieve loss (`exponential_loss` at $(19/8, 2, 3/16)$), and $\delta_{\mathrm{shift}}$ the omitted-prime shift cost (`check_displacement`). Combining the modulo-32 CRT residue masses `masses` with the truncation, sieve, and shift inequalities gives
+```math
+O_G(E(2^k)) \ge \mathrm{coverage}(k, G, M_{\mathrm{cap}}, \mathrm{masses}, \varepsilon_{\mathrm{prod}}, \varepsilon_{\mathrm{sieve}}, \delta_{\mathrm{shift}}) > \frac{C_{\mathrm{upper}}}{k} + (G - 1) t_0,
+\qquad
+D^+(E(2^k); 2) \le 1 - \mathrm{phase\_gap}(\mathrm{radial\_floors}(t_0, G)) < D_{\mathrm{ceil}},
+```
+with exact certified rational parameters verified in `check_ordinary_discrepancy` (`scripts/phase37_ordinary_squarefree_sol.py`):
+
+| Constant | $k$ | $G$ | $M_{\mathrm{cap}}$ | $J$ | $\varepsilon_{\mathrm{prod}}$ | $\varepsilon_{\mathrm{sieve}}$ | $\delta_{\mathrm{shift}}$ | Certified $t_0$ | Certified $D_{\mathrm{ceil}}$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $E(4)$ | 2 | 16 | 19 | 44 | $243 \times 10^{-6}$ | $75 \times 10^{-6}$ | $22367 \times 10^{-4}$ | $111029 \times 10^{-7}$ | $0.928861$ |
+| $E(8)$ | 3 | 11 | 14 | 43 | $343 \times 10^{-6}$ | $117 \times 10^{-6}$ | $22241 \times 10^{-4}$ | $250786 \times 10^{-7}$ | $0.868436$ |
+| $E(16)$ | 4 | 10 | 12 | 42 | $483 \times 10^{-6}$ | $182 \times 10^{-6}$ | $22143 \times 10^{-4}$ | $313435 \times 10^{-7}$ | $0.843470$ |
+
+For $1\le r\le G-1$ the last $\min(m,r)$ zeros and the last one of the following one run provide phases of circle norm at least $2^{-r-1}$. Their count per run is at least $(r+1)\min(m,G-1)/(G-1)$, so the lower density of these phases is at least $(r+1)t_0$.
 
 A lower frequency $u$ of `101` raises the bound by $(2-(r+1)/(G-1))u$, because each zero run of length one contributes two phases. For $r\ge2$ a lower frequency $v$ of `110` further adds $v$. The penultimate one of every one run of length at least two has this prefix and is distinct from the other marks. These charges use complete windows up to bounded endpoint errors at fixed $G,r$. Let $b_r$ be the corresponding lower bound on phase density.
 
