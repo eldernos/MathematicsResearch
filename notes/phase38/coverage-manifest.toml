@@ -1924,7 +1924,7 @@ reason = "Dense zero-entropy carry-gauge remainders and fixed-denominator-lattic
 [[entry]]
 id = "GF-202"
 category = "cancellation_rationalization"
-reason = "Collective cancellation of jointly normal ray components to 5/8 and conditional entropy dependence"
+reason = "Collective cancellation of individually normal ray components (all proper subsums normal) to 5/8 and conditional entropy dependence"
 
 [[entry]]
 id = "GF-203"

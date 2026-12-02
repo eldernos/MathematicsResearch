@@ -1,0 +1,138 @@
+[phase]
+number = 39
+title = "Arithmetic Frontier Escape and Intrinsic Classification"
+branch = "research/phase-39-frontier-escape"
+base_commit = "cc087900d9986dc21e50ecb559412203f852f2e5"
+phase38_full_gate_commit = "eec06ca21d0bbfb9a40366e5852facd61feec9f3"
+phase38_full_gate_tree = "280076764562902194cfac53f831b0b20e48a594"
+coordinator = "gemini-4-neon (antigravity, thought_level=high)"
+
+[[task]]
+id = "S0-Cleanup-Gemini"
+wave = "Stage 0"
+track = "Stage 0 (§2–§3)"
+model = "gemini-4-neon"
+provider = "antigravity"
+effort = "high"
+status = "completed"
+objective = "Verify Phase 38 baseline and workflow correspondence; repair GF-198, GF-201, GF-202, GF-203/BA-82, GF-205/BA-87, GF-206/BA-89, GF-210 short-arc proof, GF-211, GF-212 scope precision."
+
+[[task]]
+id = "S0-Audit-Sonnet"
+wave = "Stage 0"
+track = "Stage 0 (§4: GF-209, GF-210, GF-211)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Heavyweight independent cross-provider reconstruction of GF-209-210 (signed threshold descent, NAF compression, ordinary discrepancy, critical E*(2) carry recovery and repaired §3.6 wrapping-arc short-arc proof) and GF-211 (infinite cyclotomic real-pair realization and dense non-grid transfer)."
+
+[[task]]
+id = "S0-Audit-Sol"
+wave = "Stage 0"
+track = "Stage 0 (§4: GF-197..200, GF-203..204, GF-206..207)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Heavyweight independent cross-provider reconstruction of GF-203-204 (signed open-state calculus, positive partition deadlines, frontier conservation), GF-206-207 (log relation lattices, hex BBP fibre, joint-ray entropy budgets), and GF-197-200 (finite-window entropy, information geometry, countable remainder criteria)."
+
+[[task]]
+id = "W1-AD-Sol"
+wave = "Wave I"
+track = "Tracks A & D (Critical E*(2) Carry Mean, Local Arrival Laws & Multi-One Squarefree Words)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Attack critical E*(2) carry mean vs 1/2 (A1-A3, A5): rigorous finite-window local arrival laws, effective numerical recovery constants epsilon_W, sharper mixed-word discrepancy gaps far past 1 - 13e-12, and Track D isolated 3/5-source piles for 11 and 101."
+
+[[task]]
+id = "W1-A-Sonnet"
+wave = "Wave I"
+track = "Track A Independent (E*(2) Carry-Closure Dual Certificates & Shorter-Width Discrepancy)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Independent attack on E*(2) via floor-free cap-with-overflow stationary constraint closure (A4), reduced sufficient observables for carry mean vs 1/2, shorter-width discrepancy gaps, and adversarial countermodels."
+
+[[task]]
+id = "W1-B-Sol"
+wave = "Wave I"
+track = "Track B Local Arithmetic (Ordinary E(4)/E(8)/E(16) Multi-Bit Occupancy & Carry Mean)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Overcome the larger-modulus quadratic-loss obstruction in multi-bit visible occupancy (B1), pursue D^+(E(4);2) < 0.85, E(8) < 0.8, E(16) < 0.8 (B2), and attack E(4)'s critical carry mean kappa_* = C/2 - 1/2 (B3)."
+
+[[task]]
+id = "W1-B-Sonnet"
+wave = "Wave I"
+track = "Track B Independent (Multi-Width Stationary Arc Optimization & Completed-Digit Entropy)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Systematic multi-width stationary arc optimization without double-counting (B2), alternative carry bounds (B3), and local completed-digit / conditional raw-parity entropy tested against de Bruijn countermodels (B4)."
+
+[[task]]
+id = "W1-C-Sol"
+wave = "Wave I"
+track = "Track C (Signed Lambert Descent <17/15, E_+(8) Bases 128/64, Stretch 1/2 & Local Limits)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Push signed binary simple nonnormality below 17/15 (C1), attack ordinary E_+(8) in bases 128 (saving 0.002638260) and 64 (0.007102546) (C2), investigate E_+(2)/E_+(4) across radices (C3), and attack H_win(k)/H_Poi(k) and limiting frequency envelopes (C4-C5)."
+
+[[task]]
+id = "W1-E-Sol"
+wave = "Wave I"
+track = "Track E (Simultaneous Power-Moment Cancellation in General Rational Logarithm Identities)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Formulate and solve exact prime-exponent + power-moment cancellation systems s_j = sum a_i x_i^j = 0 (E1-E5), Fermat congruence s_{jp} = s_j (mod p), multiobjective frontier trade-offs (odd-denom vs 2-adic depth), rank obstructions, and parameter-growing families."
+
+[[task]]
+id = "W1-EF-Sonnet"
+wave = "Wave I"
+track = "Tracks E & F Independent (Frontier-Changing Identities, Protected Primes & Alternate Radices)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Independent creative discovery of moment-cancelling log identities (E1-E4), class-S/hypergeometric/functional-equation frontier-changing rewrites (F1), protected-prime regrouping (F2), non-nested normal heads (F3), ternary/base-5/base-10 native log representations (F4), and direct ln 2 orbit advances (F5)."
+
+[[task]]
+id = "W1-GH-Sonnet"
+wave = "Wave I"
+track = "Tracks G & H (General Entropy-Rank Obstruction, Correlated Heads & Rational Entropy Transfer)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Prove the general entropy-rank obstruction sum (1 - Dim_FS(z_i)) <= m - r for zero-row-sum integer matrices A and partial joint-entropy/matroid versions (G1-G2), correlated normal-head families (G3), quotient metric geometry (G4), rational-coefficient entropy transfer beyond fixed lattices (H1-H2), and collective cancellation (H4-H5)."
+
+[[task]]
+id = "W1-HI-Sol"
+wave = "Wave I"
+track = "Tracks H & I (Dense Rational Compression, Ray Transducer/Sparse CRT Info & Positive Partitions)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Generalize dense non-grid weighted compression to arithmetic/rational functions (H1-H3), analyze Ray Transducer recurrence and sparse CRT open-state information/observation accuracy (I1-I3), improve the positive global partition upper bound M_N <= N 2^(N-1) (I4), and protected-prime Z[1/S] partitions (I5-I6)."
+
+[[task]]
+id = "W1-JKLM-Sol"
+wave = "Wave I"
+track = "Tracks J, K, L & M (Higher-Order BBP/Gaussian Logs, Gamma/e/Cahen, Cyclotomic/Cap-2 & Reciprocals/Cubic)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Higher-order BBP & mixed-order joint-ray theorem (J1-J2), Gaussian-rational log/arctan search with branch control (J3-J4), gamma/e/Cahen/algebraic escapes (K1-K4), genuine cyclotomic equal dimensions & two-prime NN cells (L1-L2), cap-two individual-window lower bounds (L3), reciprocal Stoneham quadratic sums (M1), C_1(3)^3 unbounded gaps (M2), and cubic-character signed local moments (M3)."

@@ -47,6 +47,7 @@ Only `notes/phase38/verification.md` changes between `eec06ca21d0bbfb9a40366e585
 
 | Commit | Workflow | Run ID | Status / Notes |
 |---|---|---|---|
-| `2f15733b68813da9de45c3a9a5a22f36833136f9` | `Manuscript verification` | `46805471375` | `success` (ran on integration commit touching `papers/CANDIDATES.md`) |
+| `2f15733b68813da9de45c3a9a5a22f36833136f9` | `Manuscript verification` | `46805471375` | `success` (ran on integration commit touching `papers/CANDIDATES.md`; diff `2f15733..eec06ca` touches only `README.md`, `docs/data/declarations.json`, and `docs/theorems.md`) |
 | `2f15733b68813da9de45c3a9a5a22f36833136f9` | `Lean verification` | `46805471335` | `failure` (expected pre-Hail-refresh state before `eec06ca` updated `readme_theorems.lean`) |
 | `eec06ca21d0bbfb9a40366e5852facd61feec9f3` | `Lean verification` | `46805635402` | `success` (completed `2026-12-02T04:26:37Z`; exact full-gate verified commit) |
+| `cc087900d9986dc21e50ecb559412203f852f2e5` | `Lean verification` | `46810327884` | `success` (ran on final receipt commit; diff `eec06ca..cc08790` touches only `notes/phase38/verification.md`) |
