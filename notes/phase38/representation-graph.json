@@ -4766,6 +4766,259 @@
       "category": "proof_mechanism_limitation",
       "blocked_property": "Removing the sign-parity obstruction of the cubic-character Lambert marked diagonal by regrouping into cube-free shells.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-92",
+      "kind": "barrier",
+      "label": "Phase 38 raw-occupancy floors alone cannot certify D⁺ < 0.85 for E(4) or D⁺ < 0.80 for E(8)",
+      "registry_ids": [
+        "GF-223",
+        "GF-210",
+        "GF-136"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [
+        "BF-18",
+        "BF-26"
+      ],
+      "atlas_id": "BA-92",
+      "category": "information_limitation",
+      "blocked_property": "Further strict improvement of the extreme discrepancy D⁺ of the doubling orbit of E(4) and E(8) from Phase 38's occupancy floors alone.",
+      "evidence_level": "Finite certificate"
+    },
+    {
+      "id": "BA-93",
+      "kind": "barrier",
+      "label": "Finite-window word, entropy and collision statistics cannot force positive entropy: de Bruijn countermodels",
+      "registry_ids": [
+        "GF-223",
+        "GF-222"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-93",
+      "category": "information_limitation",
+      "blocked_property": "Positive lower finite-state dimension (positive entropy rate) of E(2^k) or E*(2) from local bounded-window statistics.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-94",
+      "kind": "barrier",
+      "label": "Critical squarefree carry κ = 1/2 is not decided by single-column laws, small-width Poisson proximity, or coarse stationary raw data",
+      "registry_ids": [
+        "GF-222",
+        "GF-210",
+        "GF-180"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-94",
+      "category": "information_limitation",
+      "blocked_property": "The sign of κ − 1/2 for the carry mean of E*(2), equivalently simple binary normality of E*(2).",
+      "evidence_level": "Finite certificate"
+    },
+    {
+      "id": "BA-95",
+      "kind": "barrier",
+      "label": "Symmetric position-weighted termwise NAF transfer fails at Lambert stretches k = 1 and k = 2",
+      "registry_ids": [
+        "GF-224",
+        "GF-209",
+        "GF-65"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [
+        "BF-18",
+        "BF-26"
+      ],
+      "atlas_id": "BA-95",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Simple nonnormality of E₊(2^k) at stretches k = 1 and k = 2 via periodic-weight termwise NAF block floors.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-96",
+      "kind": "barrier",
+      "label": "Rate–height and 2-adic depth trade-off for moment-cancelling logarithm identities",
+      "registry_ids": [
+        "GF-214",
+        "GF-215",
+        "GF-60",
+        "GF-72"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-96",
+      "category": "actual_restriction",
+      "blocked_property": "Lowering the odd-denominator rate of finite logarithm identities for ln 2 below 1/2 without paying exponentially in coefficient height or linearly/superlinearly in 2-adic depth.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-97",
+      "kind": "barrier",
+      "label": "Frontier-changing logarithm identities leave the node alphabet of fixed-prime normality templates",
+      "registry_ids": [
+        "GF-215",
+        "GF-216",
+        "CC-02",
+        "CR-01",
+        "LS-01",
+        "ST-01"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-97",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Combining an odd-denominator rate below 1/2 for ln 2 with a proved normality template (LS-01, ST-01, CC-37, CR-01) for its heads or blocks.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-98",
+      "kind": "barrier",
+      "label": "Row linear independence does not imply joint uniformity; the general entropy-rank and Hall bounds are sharp",
+      "registry_ids": [
+        "GF-217",
+        "GF-197",
+        "GF-202"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-98",
+      "category": "transfer_counterexample",
+      "blocked_property": "Inferring joint uniformity of Ay from linear independence of the rows of A, or strengthening Σ Dim_FS(z_i) ≥ r and the Hall/base-polytope inequalities.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-99",
+      "kind": "barrier",
+      "label": "Cyclic-tiling barrier for three or more half-dimensional normal-difference heads",
+      "registry_ids": [
+        "GF-218",
+        "GF-199"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-99",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Constructing three or more reals of finite-state dimension 1/2 with pairwise normal differences via i.i.d. digit-set blocks.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-100",
+      "kind": "barrier",
+      "label": "Coefficient-entropy budgets are vacuous for CR-07 tails and unrestricted rational-coefficient expansions",
+      "registry_ids": [
+        "GF-219",
+        "CR-07",
+        "GF-203"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-100",
+      "category": "information_limitation",
+      "blocked_property": "Upper-bounding Dim_FS of CR-07 tails of ln 2 from the empirical entropy of their rational coefficient windows.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-101",
+      "kind": "barrier",
+      "label": "Sparse CRT open-state linear-height obstruction under one coordinate per prime",
+      "registry_ids": [
+        "GF-220",
+        "GF-203",
+        "GF-205"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-101",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Achieving sublinear open-state coefficient height in signed regroupings of Σ 1/(n 2^n) using one retained coordinate per prime in (N/2, N].",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-102",
+      "kind": "barrier",
+      "label": "Sondow-integral top-prime non-cancellation for γ and fixed-support Legendre limit for Cahen's constant",
+      "registry_ids": [
+        "GF-225",
+        "GF-208",
+        "GF-195"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-44"
+      ],
+      "atlas_id": "BA-102",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Exact top-prime cancellation in Sondow-type logarithmic forms for γ, and infinite S-unit Legendre-quality approximants to Cahen's constant.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-103",
+      "kind": "barrier",
+      "label": "Weighted-cube C₁(3)³ CRT limits: length-2 local congruence cap and Ω(K² log K) modulus budget",
+      "registry_ids": [
+        "GF-226",
+        "GF-55",
+        "GF-187"
+      ],
+      "expansion_ids": [
+        "EA-39"
+      ],
+      "benchmarks": [
+        "BF-19"
+      ],
+      "atlas_id": "BA-103",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Proving irrationality or arbitrarily long qualifying gaps for C₁(3)³ by CRT incompatibility across many offsets.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-104",
+      "kind": "barrier",
+      "label": "Dense cyclotomic seed alphabets are interval-universal for K ≥ 13 and carry no intrinsic digit constraint",
+      "registry_ids": [
+        "GF-226",
+        "GF-211"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-05"
+      ],
+      "atlas_id": "BA-104",
+      "category": "information_limitation",
+      "blocked_property": "Deriving any digit-distribution restriction solely from membership in bounded-coefficient combinations of dense cyclotomic rays.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

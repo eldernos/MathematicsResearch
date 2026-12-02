@@ -92,6 +92,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-177](#gf-177) ★ | Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness | Lean + written deduction |  |
 | [GF-190](#gf-190) ★ | Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues | Lean + written deduction |  |
 | [GF-211](#gf-211) ★ | Unconditional real and equal finite-state dimension pairs and non-grid dense weighted transfer | Written proof |  |
+| [GF-216](#gf-216) ★ | q-adic unique-minimum CR-01 normality criterion, protected-prime ordered heads and native ternary heads of ln 2 | Lean + written deduction |  |
+| [GF-226](#gf-226) ★ | Dense cyclotomic equal-dimension realization (threshold 13), two-prime NN-cell Haar law, individual cap-two windows and cubic packet obstructions | Written proof |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -151,6 +153,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-200](#gf-200) ★ | Finite and moving-cutoff discrepancy approximation budgets and sharp countable-aggregation criteria | Lean + written deduction |  |
 | [GF-209](#gf-209) ★ | Signed Lambert simple nonnormality for E₊(2^k) (k ≥ 17), E₊*(2^k) (k ≥ 15), E₊*(8) in every base 2^ℓ (ℓ ≥ 2) and E₊(8) in every base 2^ℓ (ℓ ≥ 8) | Lean + written deduction |  |
 | [GF-212](#gf-212) | Cubic-character regrouping limitation, cap-two two-window Ω(log T) lower bound, reciprocal first-half reduction and 150-column C₁(3)³ gap | Written proof |  |
+| [GF-217](#gf-217) ★ | General entropy-rank theorem, integer-linear carry recursion, Hall/matroid bounds and base-polytope sharpness | Lean + written deduction |  |
+| [GF-218](#gf-218) | Isometric Hamming-cube slice heads, continuum non-separability of (ℝ/D_b, d_b), splice convergence and cyclic-tiling barrier | Written proof |  |
+| [GF-219](#gf-219) ★ | Rational-coefficient phase/delay-lattice entropy transfer, relation deficit theorem and unbounded-denominator rational packet discrepancy transfer | Written proof |  |
+| [GF-224](#gf-224) ★ | Position-weighted periodic NAF floors: unconditional simple nonnormality of E₊(8) in every base 2^ℓ (ℓ ≥ 5) and binary E₊(2^k) for every k ≥ 16 | Lean + written deduction |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -196,6 +202,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-172](#gf-172) | Successive-packet restrictions for the actual Taylor–atanh comparison | Written proof |  |
 | [GF-180](#gf-180) | Cap-with-overflow marked carry closure and finite-window overflow bounds | Lean |  |
 | [GF-213](#gf-213) | Complete 393-result representation compatibility graph, Phase 1–20 mechanism recovery and exact-arithmetic synthesis toolbox | Exact computation |  |
+| [GF-227](#gf-227) | Phase 39 exact-arithmetic frontier-escape synthesis toolbox and 56-test adversarial corpus | Exact computation |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -375,6 +382,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-207](#gf-207) ★ | Complete classification of rational first-order hexadecimal representations of π, sparse-template exclusion and ray entropy budget | Written proof |  |
 | [GF-208](#gf-208) | Base-b Vacca–Addison identity, generalized harmonic top-shell obstruction for γ and 50-constant whole-roster compatibility scan | Lean + written deduction |  |
 | [GF-210](#gf-210) ★ | Ordinary E(4)/E(8)/E(16) binary discrepancy below 0.9 and quantitative critical E*(2) discrepancy gap and superpolynomial run/carry decay | Written proof |  |
+| [GF-214](#gf-214) ★ | Band-residue law, exact good-prime and full odd-denominator rates, minimal support and rate–height law for finite logarithm identities | Lean + written deduction |  |
+| [GF-215](#gf-215) ★ | Explicit moment-cancelling logarithm identities for ln 2, general-K existence and sublinear-odd growing-order family | Written proof |  |
+| [GF-220](#gf-220) | Ray transducer affine-cycle law, sparse CRT release locality and linear-height obstruction, and protected-prime valuation localization | Lean + written deduction |  |
+| [GF-221](#gf-221) ★ | Subexponential global deadline M_N ≤ 2^(O(N / log log N)) for positive dyadic partitions of Σ 1/(n 2^n) | Written proof |  |
+| [GF-222](#gf-222) ★ | Critical squarefree Lambert E*(2): multi-scale discrepancy gap 1.918 × 10^(−5), effective carry recovery, physical-column laws and exact carry identities | Lean + written deduction |  |
+| [GF-223](#gf-223) ★ | Ordinary Lambert E(16) below 0.80, sharpened E(4)/E(8) visible-footprint discrepancy bounds and stationary/de Bruijn barriers | Written proof |  |
+| [GF-225](#gf-225) | Order-two π² top-band-eliminating fibre, mixed-order BBP joint uniformity, γ/Padé shells, Cahen fixed-support obstruction and algebraic Newton orbits | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -2071,6 +2085,38 @@ For an odd prime p ∤ b, a bounded-weight single-prime infinite cyclotomic seri
 - **Computation:** [phase38_cyclotomic_pointprocess_sol.py](../scripts/phase38_cyclotomic_pointprocess_sol.py)
 - **Related:** [GF-177](#gf-177) · [GF-190](#gf-190) · [GF-192](#gf-192) · [GF-196](#gf-196)
 
+<a id="gf-216"></a>
+
+### GF-216 · q-adic unique-minimum CR-01 normality criterion, protected-prime ordered heads and native ternary heads of ln 2
+
+**Evidence:** Lean + written deduction
+
+Let b ≥ 2, let p be an odd prime coprime to b, and let T_m = Σ_{j ≥ 0} 1/(m p^j b^(m p^j)) be the CR-01 rays. If M is a finite index set with nonzero rational coefficients a_m and there exists ANY prime q ≠ p such that v_q(a_m / m) attains its strict minimum over M at a unique index m*, then F = Σ_{m ∈ M} a_m T_m is normal in base b. Consequently, for every odd p ∤ b: (i) every ordered head F_K^(p) (K ≥ 1) is normal in base b (via q = 2 at the largest power of two ≤ K); (ii) every doubling block (K, K'] with K ≤ K'/2 and every prime-cutoff block (K, K'] containing a prime q ≠ p with 2q > K' is normal in base b; and (iii) in native base 3 with p = 5, ln 2 = 2 Σ_{m odd, 5 ∤ m} T_m^(3,5) has every ordered head and every prime-cutoff block normal in base 3 (via q = 3). Selective CRT retention with protected prime p = 3 reproduces the CR-07 ray decomposition, and by GF-200 ln 2 is binary normal iff D_N(F_N) → 0 along the moving cutoff K = N.
+
+**Scope.** Lean 4 kernel-verifies all eight core valuation and normality theorems (`protected_prime_unique_minimum`, `valuation_of_unique_maximal_index`, `cr01_normal_of_unique_minimum`, `ordered_head_normal`, `prime_cutoff_block_normal`, `cutoff_difference_normal_of_unique_maximal_index`, `prime_power_cutoff_difference_normal`, `prime_cutoff_difference_normal`) in NormalityChecker/FrontierEscape.lean (audited on Hail by R4-Sonnet with 0 Critical findings). Finite certificates verify prime witnesses on all 19,199 CR-07 blocks with K' ≤ 240, all 16,272 gap-regime blocks with K' ≤ 5000, and 994 native ternary blocks. Concerns finite heads and blocks only; does not decide normality of ln 2 in base 2 or base 3. Cross-model review is not independent human peer review.
+
+- **Lean:** [`protected_prime_unique_minimum`](../NormalityChecker/FrontierEscape.lean#L705) · [`valuation_of_unique_maximal_index`](../NormalityChecker/FrontierEscape.lean#L824) · [`cr01_normal_of_unique_minimum`](../NormalityChecker/FrontierEscape.lean#L897) · [`ordered_head_normal`](../NormalityChecker/FrontierEscape.lean#L965) · [`prime_cutoff_block_normal`](../NormalityChecker/FrontierEscape.lean#L1002) · [`cutoff_difference_normal_of_unique_maximal_index`](../NormalityChecker/FrontierEscape.lean#L1051) · [`prime_power_cutoff_difference_normal`](../NormalityChecker/FrontierEscape.lean#L1068) · [`prime_cutoff_difference_normal`](../NormalityChecker/FrontierEscape.lean#L1088)
+- **Fully qualified:** `NormalityChecker.FrontierEscape.protected_prime_unique_minimum`, `NormalityChecker.FrontierEscape.valuation_of_unique_maximal_index`, `NormalityChecker.FrontierEscape.cr01_normal_of_unique_minimum`, `NormalityChecker.FrontierEscape.ordered_head_normal`, `NormalityChecker.FrontierEscape.prime_cutoff_block_normal`, `NormalityChecker.FrontierEscape.cutoff_difference_normal_of_unique_maximal_index`, `NormalityChecker.FrontierEscape.prime_power_cutoff_difference_normal`, `NormalityChecker.FrontierEscape.prime_cutoff_difference_normal`
+- **Proof:** [w1-frontier-escape-sonnet.md](../notes/phase39/w1-frontier-escape-sonnet.md) · [formal-phase39.md](../notes/phase39/formal-phase39.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r4-lean-utility-sonnet.md](../notes/phase39/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** CR-01 kernel-verified cyclotomic normality classification.
+- **Computation:** [phase39_frontier_escape_sonnet.py](../scripts/phase39_frontier_escape_sonnet.py)
+- **Related:** [CR-01](#cr-01) · [CR-07](#cr-07) · [GF-199](#gf-199) · [GF-200](#gf-200) · [GF-203](#gf-203) · [GF-215](#gf-215)
+
+<a id="gf-226"></a>
+
+### GF-226 · Dense cyclotomic equal-dimension realization (threshold 13), two-prime NN-cell Haar law, individual cap-two windows and cubic packet obstructions
+
+**Evidence:** Written proof
+
+In base 2 with p = 3, the dense cyclotomic rays a_k = Σ_{j ≥ 0} 3^(−j) 2^(−2k 3^j) (3 ∤ k) with bounded coefficients c_k ∈ {0, …, K} fill the full interval [0, K Σ a_k] iff K ≥ 13 (having gaps accumulating at 0 for 1 ≤ K ≤ 12), realizing every equal finite-state dimension pair dim_FS = Dim_FS = α ∈ (0, 1) inside this dense cyclotomic family (via non-effective, α-dependent dense coefficients outside the sparse regime of BA-79). For sparse seeds (N^(o(1)) up to N) on one or two odd primes p ∤ b, bounded-weight cyclotomic sums obey the exact word law f_w = (1 − ζ_N) b^(−|w|) + ζ_N ν[w] + o(1) including simultaneous two-prime NN cells (macroscopically Haar), and still exclude equal interior dimension pairs. On the selected cap-two field (GF-179), every prescribed window length M in L ≤ M ≤ T^θ (θ < 1/2) satisfies the individual-window raw discrepancy lower bound M D_T(M) ≥ (1/2 − θ) log_b T − O_{y,b}(log_b(2 + log log(4T))). For reciprocal Stoneham 1/α(2, 3), the second-half cubic correction incurs prefix comparison error ≥ 1/√2 − o(1) against the quadratic orbit; for C_1(3)³, local congruence m ≢ 4, 5 (mod 9) caps direct CRT blocks at length 2 and disjoint-prime first-moment CRT over K offsets requires log modulus Ω(K² log K), while cubic-character signs cancel uniformly at every prescribed split-prime count.
+
+**Scope.** Mixed labels: sparse two-prime NN-cell law is a Lean-supported paper proof (SmoothOrbit.lean); dense cyclotomic interval threshold K = 13, reciprocal cubic second-half obstruction, and C_1(3)³ CRT bounds are Paper proofs; individual-window cap-two lower bound uses GF-126 (Li oscillatory estimate, External input) via GF-179 (repaired per R3-Sonnet JKLM-M2/M3); weighted-cube gaps use Ghidelli (arXiv:1910.05070) and cubic signs use Selberg–Delange as External input. Audited by R3-Sonnet with 0 Critical findings. Open: effective/sparse equal-dimension cyclotomic realization, cap-two windows up to T/4, fixed-start reciprocal Weyl cancellation, and C_1(3)³ irrationality. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-classical-general-sol.md](../notes/phase39/w1-classical-general-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+- **External inputs:** Ghidelli (arXiv:1910.05070) gaps between sums of three cubes. Li oscillatory estimate (GF-126 via GF-179). Selberg–Delange method, Dirichlet's theorem, and Bourke–Hitchcock–Vinodchandran aligned block entropy.
+- **Computation:** [phase39_classical_general_sol.py](../scripts/phase39_classical_general_sol.py)
+- **Related:** [GF-211](#gf-211) · [GF-212](#gf-212) · [GF-179](#gf-179) · [GF-187](#gf-187) · [GF-191](#gf-191) · [GF-55](#gf-55)
+
 ## Exact discrepancy and symbolic spectra
 
 <a id="ds-01"></a>
@@ -3033,6 +3079,70 @@ For an order-three Dirichlet character χ, nonsplit primes factor as (1 − conj
 - **Computation:** [phase38_cyclotomic_pointprocess_sol.py](../scripts/phase38_cyclotomic_pointprocess_sol.py)
 - **Related:** [GF-179](#gf-179) · [GF-187](#gf-187) · [GF-191](#gf-191) · [GF-196](#gf-196)
 
+<a id="gf-217"></a>
+
+### GF-217 · General entropy-rank theorem, integer-linear carry recursion, Hall/matroid bounds and base-polytope sharpness
+
+**Evidence:** Lean + written deduction
+
+For an integer-linear form v = Σ c_i t_i in base b ≥ 2, the digit recursion obeys κ_{n−1} = ⌊(D_n + κ_n)/b⌋ preserving [−C⁻, C⁺ − 1] (at most ‖c‖₁ states). For decompositions x = y_i + z_i (i = 1, …, m) and any zero-row-sum integer matrix A ∈ ℤ^(r × m), Ay = −Az and for every nonempty start set W, window length L, and row subset K: H_W^L((Ay)_K) ≤ H_W^L(z_{σ(K)}) + Σ_{k ∈ K} log ‖a_k‖₁. Asymptotically, if Ay is jointly uniform then Σ_{i=1}^m Dim_FS(z_i) ≥ r (deficit Σ(1 − Dim_FS(z_i)) ≤ m − r), and more sharply: (i) Hall / contrapolymatroid form: Σ_{i ∈ V} Dim_FS(z_i) ≥ r − rk_A(V^c) for every V ⊆ [m]; (ii) weighted matroid-greedy form: Σ θ_i Dim_FS(z_i) ≥ min_{bases B of M(A)} θ(B) for every θ ≥ 0; (iii) sharpness: for every full-rank A equality Σ Dim_FS(z_i) = r is attained with all heads normal, and for b-regular A every rational point of the base polytope B(M(A)) is attained. Linear independence of rows of A does not imply joint uniformity (witnessed in base 5 by normal u and digitwise v = 2u mod 5, where u + 2v has digits in {0, 1, 2}, and universally for any finite coefficient list by v = b^D u).
+
+**Scope.** Lean 4 kernel-verifies the carry-interval preservation, real integer-linear digit/carry recursion, zero-row-sum identity, abstract submatrix/rank-deficit bounds, rational and integer-matrix Hall bounds (`hall_information_lower` and `hall_information_lower_int` over any `[AddCommGroup α]`, added per R4-Sonnet L-M1), and weighted level-set/Hall lower bounds (10 declarations in NormalityChecker/FrontierEscape.lean). Shannon-entropy limits, Edmonds greedy saturation, base-polytope attainment (using direct conditional-bijection atomlessness repaired per R1-Sol GH-C1), and row-independence counterexamples are Paper proofs backed by 782,757 exact checks. Restates multi-operand carry ideas from GF-197 and Bergelson–Downarowicz (arXiv:2506.12929) for the basic inequality; new content is the Hall/contrapolymatroid/matroid-greedy framework and base-polytope classification. Proves no bound for any classical constant. Cross-model review is not independent human peer review.
+
+- **Lean:** [`carry_step_mem`](../NormalityChecker/FrontierEscape.lean#L273) · [`integer_linear_digit_carry`](../NormalityChecker/FrontierEscape.lean#L312) · [`zero_row_sum_head_eq_neg_tail`](../NormalityChecker/FrontierEscape.lean#L346) · [`submatrix_information_lower`](../NormalityChecker/FrontierEscape.lean#L356) · [`entropy_rank_deficit`](../NormalityChecker/FrontierEscape.lean#L367) · [`left_kernel_finrank`](../NormalityChecker/FrontierEscape.lean#L388) · [`hall_information_lower`](../NormalityChecker/FrontierEscape.lean#L401) · [`hall_information_lower_int`](../NormalityChecker/FrontierEscape.lean#L450) · [`weighted_sum_ge_of_level_sets`](../NormalityChecker/FrontierEscape.lean#L541) · [`weighted_hall_lower`](../NormalityChecker/FrontierEscape.lean#L619)
+- **Fully qualified:** `NormalityChecker.FrontierEscape.carry_step_mem`, `NormalityChecker.FrontierEscape.integer_linear_digit_carry`, `NormalityChecker.FrontierEscape.zero_row_sum_head_eq_neg_tail`, `NormalityChecker.FrontierEscape.submatrix_information_lower`, `NormalityChecker.FrontierEscape.entropy_rank_deficit`, `NormalityChecker.FrontierEscape.left_kernel_finrank`, `NormalityChecker.FrontierEscape.hall_information_lower`, `NormalityChecker.FrontierEscape.hall_information_lower_int`, `NormalityChecker.FrontierEscape.weighted_sum_ge_of_level_sets`, `NormalityChecker.FrontierEscape.weighted_hall_lower`
+- **Proof:** [w1-entropy-rank-sonnet.md](../notes/phase39/w1-entropy-rank-sonnet.md) · [formal-phase39.md](../notes/phase39/formal-phase39.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r4-lean-utility-sonnet.md](../notes/phase39/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** Block-entropy characterization of finite-state dimension (Dai–Lathrop–Lutz–Mayordomo 2004; Bourke–Hitchcock–Vinodchandran 2005; Case–Lutz). Weyl criterion; Edmonds polymatroid greedy theorem.
+- **Computation:** [phase39_entropy_rank_sonnet.py](../scripts/phase39_entropy_rank_sonnet.py)
+- **Related:** [GF-197](#gf-197) · [GF-198](#gf-198) · [GF-199](#gf-199) · [GF-200](#gf-200) · [GF-202](#gf-202)
+
+<a id="gf-218"></a>
+
+### GF-218 · Isometric Hamming-cube slice heads, continuum non-separability of (ℝ/D_b, d_b), splice convergence and cyclic-tiling barrier
+
+**Evidence:** Written proof
+
+For jointly normal (u, v) in base b and subsets S_1, …, S_n ⊆ ℤ/P, the slice heads y_i = u + v|_{S_i} are normal with exact distance d_b(y_i, y_j) = Dim_FS(y_i − y_j) = dim_FS(y_i − y_j) = |S_i Δ S_j|/P, embedding every normalized Hamming cube isometrically into (ℝ/D_b, d_b) by normal numbers and realizing every rational-weight cut metric of total mass ≤ 1. Walsh slices give 2^k normal heads at pairwise distance 1/2, and disjoint slices of rational density δ/2 give ⌊2/δ⌋ normal heads at pairwise cost δ within δ/2 of u (attaining the GF-199 packing threshold). Extending to Walsh masks on 2^ℕ yields a continuum-size family of normal numbers at pairwise distance 1/2, so (ℝ/D_b, d_b) is neither totally bounded nor separable. Moreover N_b is d_b-closed with d_b(x, N_b) ≥ 1 − dim_FS(x), and any d_b-Cauchy sequence admitting a uniform window profile converges (Splice Theorem, sufficient criterion for completeness). Conversely, for i.i.d. base-B digit-set heads with |A_i| = √B, at most two subsets of ℤ/B are pairwise tiling for every B ≥ 2.
+
+**Scope.** Paper proof with Finite certificates (repaired per R1-Sol GH-C1, GH-C2, GH-C3, GH-M2, GH-M3, including the complete Borel–Cantelli + Weyl-sum proof of continuum non-separability Theorem 6.2 and restricting Proposition 6.4 to a sufficient criterion). Completeness of (ℝ/D_b, d_b), whether the multiplier subring M_b ⊆ D_b exceeds ℚ, and three reals of dimension 1/2 with pairwise normal differences by non-tiling mechanisms remain open. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-entropy-rank-sonnet.md](../notes/phase39/w1-entropy-rank-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md)
+- **External inputs:** Progression invariance of normality (Niven–Zuckerman; Wall). Rauzy / Bergelson–Downarowicz characterization of D_b (arXiv:2506.12929). Coven–Meyerowitz / Newman / Sands cyclotomic tiling theory of cyclic groups.
+- **Computation:** [phase39_entropy_rank_sonnet.py](../scripts/phase39_entropy_rank_sonnet.py)
+- **Related:** [GF-198](#gf-198) · [GF-199](#gf-199) · [GF-217](#gf-217) · [OP-05](#op-05)
+
+<a id="gf-219"></a>
+
+### GF-219 · Rational-coefficient phase/delay-lattice entropy transfer, relation deficit theorem and unbounded-denominator rational packet discrepancy transfer
+
+**Evidence:** Written proof
+
+For z = Σ c_m b^(−m) with rational c_m, each length-L output window is determined up to 3 candidates by the coefficient window of length L + K_0 and leading digits of the past phase θ_n, yielding two-sided limsup/liminf phase-entropy bounds; for b-adic delay lattices c_m = a_m/(D b^(k_m)) with bounded numerators and bounded collision multiplicity, Dim_FS(z) ≤ ĥ(c')/log b (extending GF-201 beyond fixed denominator lattices). For k reals obeying ρ independent rational relations Mw = R, Dim_J(w) ≤ k − ρ + Dim_J(R) (attaining Dim_J = k − 1 for circuits whenever a (k−1)-subtuple is jointly normal). Rational Packet Theorem: placing bounded rational periodic coefficients with denominators q_{jk} and periods P_{jk} inside square packets l² ≤ n < (l + 1)² of type (j, k) = (v₂(l), v₃(l)) with exact end-of-packet residues so completed packets lie in b^(−e)ℤ, whenever B = Σ √(q_{jk} P_{jk}) 2^(−j/2) 3^(−k/2) < ∞ one obtains Dim_FS(z; b) = 0 and D_N(y + z; b) = O((log N)^(−1/2)) for any normal y with D_N(y; b) = O(N^(−κ))—giving explicit full-support non-grid remainders with unbounded off-radix denominators.
+
+**Scope.** Paper proof with Finite certificates (phase-formula, delay-lattice, deficit-theorem, and square-packet resets verified in scripts/phase39_entropy_rank_sonnet.py and scripts/phase39_partitions_states_sol.py; audited by R1-Sol and R3-Sonnet and repaired per GH-C4, GH-C5, GH-M4, H-m2). Extends GF-211 from bounded integer/grid coefficients to unbounded off-radix rational denominators; representative-budget entropy bounds remain vacuous for CR-07 tails (BA-100). Gives no bound for any classical constant. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-partitions-states-sol.md](../notes/phase39/w1-partitions-states-sol.md) · [w1-entropy-rank-sonnet.md](../notes/phase39/w1-entropy-rank-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+- **External inputs:** Block-entropy characterization of finite-state dimension (Bourke–Hitchcock–Vinodchandran 2005; Case–Lutz).
+- **Computation:** [phase39_partitions_states_sol.py](../scripts/phase39_partitions_states_sol.py) · [phase39_entropy_rank_sonnet.py](../scripts/phase39_entropy_rank_sonnet.py)
+- **Related:** [GF-211](#gf-211) · [GF-201](#gf-201) · [GF-202](#gf-202) · [GF-203](#gf-203) · [GF-217](#gf-217) · [GF-218](#gf-218)
+
+<a id="gf-224"></a>
+
+### GF-224 · Position-weighted periodic NAF floors: unconditional simple nonnormality of E₊(8) in every base 2^ℓ (ℓ ≥ 5) and binary E₊(2^k) for every k ≥ 16
+
+**Evidence:** Lean + written deduction
+
+For positive period-ℓ weights w_0, …, w_{ℓ−1} satisfying w_{i+1} ≤ 2 w_i cyclically, normalizing signed digits preserves or reduces weighted cost, and Halász's mean-value theorem gives uniform least-bit phase equidistribution modulo ℓ for each fixed odd mark of E₊(2^k) = Σ_{n ≥ 1} 1/(2^(kn) + 1). Evaluating the exact free-end two-state block floors and phase-dependent odd-mark savings proves ordinary E₊(8) is unconditionally simply nonnormal in base 32 (weights (1, 2, 3, 4, 4), floor 33/112, arithmetic cost ≤ 0.294317477143, prefix-limit TV ≥ 0.000650760001), base 64 (weights (1, 1, 2, 2, 2, 2), floor 49/160, cost ≤ 0.299789039, TV ≥ 0.012921922), and base 128 (weights (1, 1, 2, 2, 2, 2, 2), floor 119/384, cost ≤ 0.300487124, TV ≥ 0.018817419); combined with GF-209 (ℓ ≥ 8), ordinary E₊(8) is unconditionally simply nonnormal in EVERY power-of-two base 2^ℓ for ℓ ≥ 5. In binary, marked three-tag descent lowers unconditional binary simple nonnormality of ordinary E₊(2^k) to EVERY k ≥ 16 (at k = 16, f₀⁻ ≥ 0.500169014 and one-frequency enclosure [0.197430484, 0.499830986]), while sharpening upper one-frequency bounds to 0.508107154440 for ordinary E₊(2^15) and 0.508445581794 for squarefree E₊*(2^14). Conversely, symmetric weighted termwise transfer has uniform floor ≤ 1/3 against minimum source cost 3/(4k), blocking stretches k = 1, 2.
+
+**Scope.** Lean 4 kernel-verifies weighted signed-digit normalization (`weighted_signed_normalization`, `periodic_weighted_signed_normalization`), exact two-state carry-path DP optimality (`weighted_carry_paths_cons_iff`, `weighted_carry_minima_exact`, `weighted_free_end_minimum`), and exact uniform carry-path block floors `19/64`, `49/160`, `119/384` (`weighted_block_floors`) and the winning base-32 floor `33/112` (`weighted_block_floor_base32_opt`) in NormalityChecker/FrontierEscape.lean. Phase equidistribution (using Halász's mean-value theorem and Dirichlet prime sums as External input), grouped-prime odd-mark convolutions, and the marked three-tag descent at k ≥ 16 are Paper proofs with zero-float Finite certificates (scripts/phase39_signed_lambert_sol.py, scripts/phase39_lambert_exploitation_sol.py; audited by R2-Sonnet, R4-Sonnet, and R5-Sonnet with 0 Critical findings; base-32 holds independently of the 2^(−479) pile credit; k = 16 has margin 1.69 × 10^(−4) with anchor-shift, marked-companion, and mixed-profile components load-bearing per R2-Sonnet C-M1). Ordinary E₊(8) in bases 2, 4, 8, 16, ordinary E₊(2^k) (k ≤ 15), squarefree E₊*(2^k) (k ≤ 14), and fixed-k limiting frequencies remain open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`weighted_signed_normalization`](../NormalityChecker/FrontierEscape.lean#L1259) · [`periodic_weighted_signed_normalization`](../NormalityChecker/FrontierEscape.lean#L1306) · [`weighted_carry_paths_cons_iff`](../NormalityChecker/FrontierEscape.lean#L1337) · [`weighted_carry_minima_exact`](../NormalityChecker/FrontierEscape.lean#L1378) · [`weighted_free_end_minimum`](../NormalityChecker/FrontierEscape.lean#L1392) · [`weighted_block_floors`](../NormalityChecker/FrontierEscape.lean#L1410) · [`weighted_block_floor_base32_opt`](../NormalityChecker/FrontierEscape.lean#L1422)
+- **Fully qualified:** `NormalityChecker.FrontierEscape.weighted_signed_normalization`, `NormalityChecker.FrontierEscape.periodic_weighted_signed_normalization`, `NormalityChecker.FrontierEscape.weighted_carry_paths_cons_iff`, `NormalityChecker.FrontierEscape.weighted_carry_minima_exact`, `NormalityChecker.FrontierEscape.weighted_free_end_minimum`, `NormalityChecker.FrontierEscape.weighted_block_floors`, `NormalityChecker.FrontierEscape.weighted_block_floor_base32_opt`
+- **Proof:** [w3-lambert-exploitation-sol.md](../notes/phase39/w3-lambert-exploitation-sol.md) · [w1-signed-lambert-sol.md](../notes/phase39/w1-signed-lambert-sol.md) · [formal-phase39.md](../notes/phase39/formal-phase39.md) · [r2-sol-lambert-sonnet.md](../notes/phase39/reviews/r2-sol-lambert-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase39/reviews/r4-lean-utility-sonnet.md) · [r5-w3-lambert-sonnet.md](../notes/phase39/reviews/r5-w3-lambert-sonnet.md)
+- **External inputs:** Halász mean-value theorem (Acta Math. Acad. Sci. Hungar. 19, 1968). Dirichlet's theorem on primes in arithmetic progressions and Mertens estimates. GF-209 for ℓ ≥ 8 and GF-176/GF-188 signed descent framework.
+- **Computation:** [phase39_lambert_exploitation_sol.py](../scripts/phase39_lambert_exploitation_sol.py) · [phase39_signed_lambert_sol.py](../scripts/phase39_signed_lambert_sol.py)
+- **Related:** [GF-209](#gf-209) · [GF-188](#gf-188) · [GF-176](#gf-176) · [GF-66](#gf-66) · [GF-44](#gf-44)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -3758,6 +3868,21 @@ A complete machine-validated audit classifies all 393 registered results (the 37
 - **External inputs:** All 376 registered results through Phase 37, docs/atlas/expansions.toml, and docs/atlas/barriers.toml.
 - **Computation:** [phase38_validate_inventory.py](../scripts/phase38_validate_inventory.py) · [representation_synthesis.py](../scripts/representation_synthesis.py) · [test_representation_synthesis.py](../scripts/test_representation_synthesis.py)
 - **Related:** [CR-01](#cr-01) · [SY-04](#sy-04) · [OP-05](#op-05) · [SY-15](#sy-15) · [GF-198](#gf-198) · [GF-199](#gf-199) · [GF-200](#gf-200) · [GF-203](#gf-203) · [GF-206](#gf-206) · [GF-207](#gf-207)
+
+<a id="gf-227"></a>
+
+### GF-227 · Phase 39 exact-arithmetic frontier-escape synthesis toolbox and 56-test adversarial corpus
+
+**Evidence:** Exact computation
+
+The exact-arithmetic CLI toolbox (`research_tools.py synthesis`, scripts/representation_synthesis.py) extends GF-213's eight operations with five Phase 39 exact-rational actions (`moments`, `frontier`, `protect`, `carry_dual`, `entropy_rank`), covering prime-exponent moment-cancellation systems and band-rate certification (explicitly flagging exceptional non-radix node denominator primes as `full_odd_rate_established: false` per R4-Sonnet U-M1), multiobjective Pareto frontier comparison with template-compatibility verdicts, q-adic unique-minimum CR-01 witness & cyclotomic nonresonance checking, exact carry-recovery / one-sided LP duals / cyclic weighted NAF block floors (certifying 19/64, 49/160, 119/384, and 33/112), and zero-row-sum Hall / matroid-greedy entropy-rank certificates. Zero floating-point operations occur on any proof path (AST-audited), fail-closed status separation is preserved, and 56 unit/adversarial tests (31 Phase 38 + 25 Phase 39) pass alongside all 316 repository tests.
+
+**Scope.** Finite certificate and machine-validated exact-arithmetic software artifact (scripts/representation_synthesis.py, scripts/research_tools.py, scripts/test_representation_synthesis.py; audited by R4-Sonnet with 0 Critical findings, 150 adversarial inputs, and 1,506 + 300 randomized brute-force checks; U-M1 and U-m4 repaired in 079d9de). Never certifies normality of any unresolved classical constant from a finite search or graph route. Cross-model review is not independent human peer review.
+
+- **Proof:** [w2-synthesis-utility-sol.md](../notes/phase39/w2-synthesis-utility-sol.md) · [r4-lean-utility-sonnet.md](../notes/phase39/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** GF-213 Phase 38 synthesis toolbox and Phase 39 mechanisms (GF-214–GF-224).
+- **Computation:** [representation_synthesis.py](../scripts/representation_synthesis.py) · [test_representation_synthesis.py](../scripts/test_representation_synthesis.py)
+- **Related:** [GF-213](#gf-213) · [GF-214](#gf-214) · [GF-216](#gf-216) · [GF-217](#gf-217) · [GF-222](#gf-222) · [GF-224](#gf-224)
 
 ## Complementary coverage and rigidity
 
@@ -6768,6 +6893,117 @@ Multi-bit visible occupancy and capped zero-run chains bypass the BA-70 transiti
 - **Computation:** [phase38_lambert_exploitation_sol.py](../scripts/phase38_lambert_exploitation_sol.py) · [phase38_lambert_closure_sol.py](../scripts/phase38_lambert_closure_sol.py)
 - **Supersedes:** [GF-189](#gf-189)
 - **Related:** [GF-135](#gf-135) · [GF-178](#gf-178) · [GF-180](#gf-180) · [GF-186](#gf-186) · [GF-189](#gf-189)
+
+<a id="gf-214"></a>
+
+### GF-214 · Band-residue law, exact good-prime and full odd-denominator rates, minimal support and rate–height law for finite logarithm identities
+
+**Evidence:** Lean + written deduction
+
+Let ln 2 = Σ a_i ln(1 + x_i) be a finite identity with distinct rational nodes 0 < |x_i| < 1 and rational coefficients, put s_j = Σ a_i x_i^j and P_M = Σ_{n ≤ M} (−1)^(n−1) s_n / n, and let p be an odd prime coprime to the common denominator of the nodes and coefficients with p² > M. Then p P_M ≡ P_h (mod p) for h = ⌊M/p⌋, so v_p(den P_M) = 1 exactly when P_h ≢ 0 (mod p); in particular s_1 = … = s_r = 0 cancels every good prime in (M/(r + 1), M] above √M. With α = Σ over h with P_h ≠ 0 of 1/(h(h + 1)), the good-prime part of den P_M has logarithm αM + o(M) (and the full b-coprime denominator has logarithm αM + Σ_{p ∤ b, p | ∏ den(x_j)} v_p(den P_M) ln p + o(M), equalling αM + o(M) for dyadic/b-smooth node denominators), α is a positive rational determined by finite verification up to K_0, α ≤ 1/(r + 1) when r moments vanish, and the odd-denominator rate is α/κ nats per bit of absolute precision with κ = log₂(1/max|x_i|). An identity on n nodes cannot have n + 1 consecutive vanishing bands (so α ≥ 1/(n + 1)²), r vanishing moments require at least r + 1 nodes (attained for every r), and K vanishing moments force ℓ¹ height ≥ (K + 1)(1 − ξ) ln 2 · ξ^(−(K+1)) with ξ = max|x_i|.
+
+**Scope.** Lean 4 kernel-verifies the Fermat prime-band congruence `fermat_prime_band` and the minimal-support Vandermonde theorem `moment_cancellation_support` in NormalityChecker/FrontierEscape.lean. The PNT asymptotic rate formula (including the explicit non-radix node-denominator prime correction verified in R1-Sol EF-C1 and R4-Sonnet U-M1, e.g. atanh(1/3) in base 2 having rate 1 + ln 3 along M = 3^r) and rate–height law are Paper proofs using the prime number theorem (External input), audited by R1-Sol, R3-Sonnet, and R4-Sonnet. Gives no digit distribution or irrationality exponent for ln 2. Cross-model review is not independent human peer review.
+
+- **Lean:** [`fermat_prime_band`](../NormalityChecker/FrontierEscape.lean#L1194) · [`moment_cancellation_support`](../NormalityChecker/FrontierEscape.lean#L1213)
+- **Fully qualified:** `NormalityChecker.FrontierEscape.fermat_prime_band`, `NormalityChecker.FrontierEscape.moment_cancellation_support`
+- **Proof:** [w1-moment-logs-sol.md](../notes/phase39/w1-moment-logs-sol.md) · [w1-frontier-escape-sonnet.md](../notes/phase39/w1-frontier-escape-sonnet.md) · [formal-phase39.md](../notes/phase39/formal-phase39.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+- **External inputs:** Prime number theorem. Bang–Zsigmondy primitive prime divisor theorem (Bang 1886, Zsigmondy 1892).
+- **Computation:** [phase39_moment_logs_sol.py](../scripts/phase39_moment_logs_sol.py) · [phase39_frontier_escape_sonnet.py](../scripts/phase39_frontier_escape_sonnet.py)
+- **Related:** [GF-60](#gf-60) · [GF-72](#gf-72) · [GF-206](#gf-206) · [GF-207](#gf-207) · [CC-01](#cc-01) · [CC-02](#cc-02) · [CC-50](#cc-50)
+
+<a id="gf-215"></a>
+
+### GF-215 · Explicit moment-cancelling logarithm identities for ln 2, general-K existence and sublinear-odd growing-order family
+
+**Evidence:** Written proof
+
+The five-term dyadic identity 2 = (63/64)^44 (15/16)^(−2) (35/32)^2 (7/8)^(−46) (9/8)^(−43) cancels the first power moment (s_1 = 0) with all later Taylor bands positive, achieving exact odd-denominator rate 1/6 nats per bit (≈ 0.240 bits/bit) and shifted 2-adic depth limsup 1 per bit—strictly improving asymptotically on both common-cutoff controls I3 and I5 on both metrics. Three-smooth S-unit identities with K = 1, 2, 3 vanishing moments exist explicitly (e.g. ln 2 = −22 ln(3/4) − 19 ln(9/8) + 20 ln(27/32) at K = 1) with exact rates 1/4, 1/6, 1/8 per digit at ξ = 1/4, and for every K ≥ 1 a 3-smooth S-unit identity with K vanishing moments exists via linear independence of valuations and power sums on 3^v/2^u ∈ [3/4, 5/4]. For every r ≥ 1 there is an identity on exactly r + 1 nodes (attaining minimal support), and a uniformly contracting growing-order family with r = ⌊N^(1/12)⌋ achieves sublinear odd denominator Ω(N^(3/4)) ≤ ln q ≤ O(N^(11/12)) against superlinear radix depth Θ(N^(13/12)) and coefficient height O(r³) bits. Any fixed dyadic common-cutoff identity with r ≥ 1 pays positive radix depth (K₂ ≥ κ, equality only on ±2^(−K₂)).
+
+**Scope.** Paper proof with Finite certificates (exact unique-factorisation, rank certificates 1/4/1, and exact band verification in scripts/phase39_moment_logs_sol.py and scripts/phase39_frontier_escape_sonnet.py; audited by R1-Sol and R3-Sonnet with 0 Critical findings on W1-E-Sol and all R1-Sol repairs applied to W1-EF-Sonnet). Escapes class-R (BA-80) and Taylor regrouping (BA-81) on odd-denominator rate, at the cost of 2-adic depth/height (BA-96) and leaving the fixed-prime normality template alphabet (BA-97). Gives no irrationality exponent or normality statement for ln 2. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-moment-logs-sol.md](../notes/phase39/w1-moment-logs-sol.md) · [w1-frontier-escape-sonnet.md](../notes/phase39/w1-frontier-escape-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+- **External inputs:** Prime number theorem. Finite irrationality exponent of ln 2 (External input) for CC-50 comparison only.
+- **Computation:** [phase39_moment_logs_sol.py](../scripts/phase39_moment_logs_sol.py) · [phase39_frontier_escape_sonnet.py](../scripts/phase39_frontier_escape_sonnet.py)
+- **Related:** [GF-214](#gf-214) · [GF-60](#gf-60) · [GF-72](#gf-72) · [GF-206](#gf-206) · [CC-01](#cc-01) · [CC-02](#cc-02) · [CC-50](#cc-50) · [AC-01](#ac-01) · [LS-01](#ls-01)
+
+<a id="gf-220"></a>
+
+### GF-220 · Ray transducer affine-cycle law, sparse CRT release locality and linear-height obstruction, and protected-prime valuation localization
+
+**Evidence:** Lean + written deduction
+
+For the Ray Transducer on odd rays m_j = d 2^j (d ≥ 3) of Σ 1/(m 2^m), each release u_j a_{m_j} + (1 − u_{j+1}) a_{2 m_j} = A_{d,j}/2^(2 m_j + j + 1) vanishes iff u_j = 0, carries the sign of u_j, has reduced binary denominator exponent 2 m_j + j + 1 − v₂(|1 − u_{j+1}|), follows an exact eventually-periodic affine-cycle law giving exact state/sign/zero masses on every ray, and attains |u_j| ≥ d/4 − 1 on rays d = 2^(2^a) − 1. For the sparse CRT open-state construction, each release changes at most 1 + ω_odd(N) coordinates while keeping support ≤ π(N) − 1 in (N/2, N], yet suffers a linear-in-prime height obstruction on a fixed prime band when at most one late-window coordinate per prime is permitted. Protected-prime localization: for a finite prime set S containing the primes of b, h > 1 supported on S, and periodic rational weights w with h ≡ 1 (mod R), every ray n = d h^j of Σ w(n) b^(−n)/n^s admits a finite-block partition in ℤ[1/S] whose blocks containing maximal level J preserve the exact valuation v_p = v_p(w(d)) − s(v_p(d) + J v_p(h)) − d h^J v_p(b) at every prime p | h or p | b.
+
+**Scope.** Lean 4 kernel-verifies the exact protected-ray term and finite-block valuation invariants (`protected_ray_term_valuation`, `protected_ray_block_valuation`) in NormalityChecker/FrontierEscape.lean. The Ray Transducer affine-cycle law, sparse CRT release locality, linear-height obstruction, and protected-prime partition constructions are Paper proofs with exact finite checks in scripts/phase39_partitions_states_sol.py (audited by R3-Sonnet with 0 Critical, 0 Moderate findings). Refines GF-203/GF-204; joint cutoff-weighted phase laws and classical digit distributions remain open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`protected_ray_term_valuation`](../NormalityChecker/FrontierEscape.lean#L767) · [`protected_ray_block_valuation`](../NormalityChecker/FrontierEscape.lean#L785)
+- **Fully qualified:** `NormalityChecker.FrontierEscape.protected_ray_term_valuation`, `NormalityChecker.FrontierEscape.protected_ray_block_valuation`
+- **Proof:** [w1-partitions-states-sol.md](../notes/phase39/w1-partitions-states-sol.md) · [formal-phase39.md](../notes/phase39/formal-phase39.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase39/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** Chinese remainder theorem and elementary multiplicative orders.
+- **Computation:** [phase39_partitions_states_sol.py](../scripts/phase39_partitions_states_sol.py)
+- **Related:** [GF-203](#gf-203) · [GF-204](#gf-204) · [GF-205](#gf-205) · [GF-207](#gf-207) · [GF-221](#gf-221)
+
+<a id="gf-221"></a>
+
+### GF-221 · Subexponential global deadline M_N ≤ 2^(O(N / log log N)) for positive dyadic partitions of Σ 1/(n 2^n)
+
+**Evidence:** Written proof
+
+There exists one simultaneous partition of ℕ into finite positive dyadic blocks for the Taylor series Σ_{n ≥ 1} 1/(n 2^n) of ln 2 such that every block touching [1, N] closes by index M_N ≤ 2^(O(N / log log N)), exponentially improving the GF-204 upper bound N 2^(N − 1) against the universal lower bound M_N ≥ (1 − o(1)) N log₂ N. The construction operates independently on odd rays n = d 2^i using unit residues r_i(d) = 2^(−d 2^i − i) mod d, a triple-collision bound on multiplicative orders modulo large divisors of d, and the DeVos–Goddyn–Mohar–Šámal quadratic subset-sum filling theorem in finite abelian groups.
+
+**Scope.** Paper proof using DeVos–Goddyn–Mohar–Šámal (Acta Arith. 129, 2007, subset-sum theorem in cyclic groups ℤ/d) as External input, with exact finite bookkeeping checks in scripts/phase39_partitions_states_sol.py (audited and re-derived step by step by R3-Sonnet with 0 Critical, 0 Moderate findings; the finite replay at L = 6 verifies algebraic bookkeeping while the asymptotic triple-collision regime activates at d ≥ 2^96). Whether a polynomial deadline M_N = N^(O(1)) exists remains open; gives no digit statement for ln 2. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-partitions-states-sol.md](../notes/phase39/w1-partitions-states-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+- **External inputs:** DeVos–Goddyn–Mohar–Šámal, A quadratic lower bound for subset sums, Acta Arith. 129 (2007) (Theorem 1.6 / main quadratic subset-sum bound specialized to ℤ/d).
+- **Computation:** [phase39_partitions_states_sol.py](../scripts/phase39_partitions_states_sol.py)
+- **Related:** [GF-204](#gf-204) · [GF-203](#gf-203) · [GF-220](#gf-220)
+
+<a id="gf-222"></a>
+
+### GF-222 · Critical squarefree Lambert E*(2): multi-scale discrepancy gap 1.918 × 10^(−5), effective carry recovery, physical-column laws and exact carry identities
+
+**Evidence:** Lean + written deduction
+
+For x = E*(2) = Σ_{n ≥ 1} μ(n)²/(2^n − 1) = Σ_{n ≥ 1} 2^(ω(n) − n): combining a one-sided crossing budget and Cauchy–Schwarz mixed-word certificates (lower prefix frequencies ≥ 0.000509922366 at length 8,080 and ≥ 0.043303009819 at length 42,620) with a multi-scale wrapping-arc lift inequality proves unconditionally D⁺(E*(2); 2) ≤ 1 − 0.000019180188607 (a 1.475 million-fold improvement over GF-210's 13 × 10^(−12)) and min(f⁻_01, f⁻_10) ≥ 0.000000508024705. The upper mean error of width-W carry truncation is numerically effective: ≤ 0.006497973595 at W = 100,611,128 (and < 0.013 at W = 75,559,408). Physical-column laws establish raw void lower frequency > 0.0000465, raw pile Pr(A_j ≥ 2) > 190 × 10^(−9), E(A_j − 128)₊ < 0.0000223, arbitrarily many consecutive disjoint fixed-width blocks each containing a true raw pile ≥ K with positive lower frequency, and combined completed-word frequency ≥ 0.000000328623259 for 1 0^g 1 (1 ≤ g < 2^22). Structurally, carry truncation obeys the exact recovery identity c_j − c_j^[W] = ⌈(c_{j+W} − D_W)₊ / 2^W⌉ and one-sided lower bound κ ≥ E⌊S_w⌋ with unit-weight LP dual (requiring no recovery error), while Poisson-model comparison predicts κ ≥ 0.514005169 first crossing 1/2 at width w = 5 (sufficient TV tolerances η ≤ 0.00127 at w = 5, η ≤ 0.0049 at w = 8; heuristic reference only).
+
+**Scope.** Lean 4 kernel-verifies consistent real wrapping-arc lifts (`short_arc_binary_lifts`), mixed-window discrepancy conversion (`discrepancy_gap_of_mixed_windows`), exact carry recovery (`carry_recovery`, `binary_carry_recovery_nat`), zero-carry coalescence (`carry_zero_coalescence`), and one-sided truncation (`carry_truncation_le`) in NormalityChecker/FrontierEscape.lean. The analytic crossing budget, multi-scale arc amplification (audited across all scales including 1/8 < ℓ < 1/4 and s > H by R5-Sonnet with 0 Critical findings), effective carry-recovery bounds, and physical-column laws are Paper proofs with zero-float Finite certificates (scripts/phase39_critical_squarefree_sol.py, scripts/phase39_squarefree_closure_sonnet.py, scripts/phase39_lambert_exploitation_sol.py; audited by R1-Sol, R2-Sonnet, R4-Sonnet, R5-Sonnet). The Poisson model values are heuristic references, not arithmetic theorems. Whether κ > 1/2, simple normality/nonnormality of E*(2), prescribed words 11/101 at late positions, and positive lower finite-state dimension remain open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`short_arc_binary_lifts`](../NormalityChecker/FrontierEscape.lean#L33) · [`discrepancy_gap_of_mixed_windows`](../NormalityChecker/FrontierEscape.lean#L143) · [`carry_recovery`](../NormalityChecker/FrontierEscape.lean#L209) · [`carry_zero_coalescence`](../NormalityChecker/FrontierEscape.lean#L229) · [`carry_truncation_le`](../NormalityChecker/FrontierEscape.lean#L237) · [`binary_carry_recovery_nat`](../NormalityChecker/FrontierEscape.lean#L247)
+- **Fully qualified:** `NormalityChecker.FrontierEscape.short_arc_binary_lifts`, `NormalityChecker.FrontierEscape.discrepancy_gap_of_mixed_windows`, `NormalityChecker.FrontierEscape.carry_recovery`, `NormalityChecker.FrontierEscape.carry_zero_coalescence`, `NormalityChecker.FrontierEscape.carry_truncation_le`, `NormalityChecker.FrontierEscape.binary_carry_recovery_nat`
+- **Proof:** [w3-lambert-exploitation-sol.md](../notes/phase39/w3-lambert-exploitation-sol.md) · [w1-critical-squarefree-sol.md](../notes/phase39/w1-critical-squarefree-sol.md) · [w1-squarefree-closure-sonnet.md](../notes/phase39/w1-squarefree-closure-sonnet.md) · [formal-phase39.md](../notes/phase39/formal-phase39.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r2-sol-lambert-sonnet.md](../notes/phase39/reviews/r2-sol-lambert-sonnet.md) · [r5-w3-lambert-sonnet.md](../notes/phase39/reviews/r5-w3-lambert-sonnet.md)
+- **External inputs:** Mertens-type prime-factorization estimates and Phase 37/38 Gaussian falling-moment and CRT comparison (GF-210).
+- **Computation:** [phase39_lambert_exploitation_sol.py](../scripts/phase39_lambert_exploitation_sol.py) · [phase39_critical_squarefree_sol.py](../scripts/phase39_critical_squarefree_sol.py) · [phase39_squarefree_closure_sonnet.py](../scripts/phase39_squarefree_closure_sonnet.py)
+- **Related:** [GF-210](#gf-210) · [GF-180](#gf-180) · [GF-189](#gf-189) · [GF-135](#gf-135)
+
+<a id="gf-223"></a>
+
+### GF-223 · Ordinary Lambert E(16) below 0.80, sharpened E(4)/E(8) visible-footprint discrepancy bounds and stationary/de Bruijn barriers
+
+**Evidence:** Written proof
+
+Counting each source's complete visible bit footprint as a union of intervals (removing larger-modulus quadratic loss) and incorporating carry-conservation inequalities improves upper binary interval discrepancy to D⁺(E(4); 2) ≤ 0.873994321739 (strictly excluding the periodic comparator 1/(2^43 − 1)), D⁺(E(8); 2) ≤ 0.815653691167 (excluding 1/(2^25 − 1)), and D⁺(E(16); 2) ≤ 0.797102919214 < 0.80 (excluding 1/(2^22 − 1) and breaking the 0.80 milestone unconditionally; Wave I values 0.874018518, 0.815685117, 0.797686552). Every prefix cluster value of the carry mean of E(4) lies in [3.245 × 10^(−18), 0.645875130] (conservative C_UPPER arithmetic carry caps ≤ 0.647120, 0.407861, 0.290831 for E(4), E(8), E(16)). Conversely, Phase 38's single-width occupancy floors O_G already attain the multi-width capped-run LP optimum, and periodic superperiod raw-level barrier measures consistent with Phase 38's O_G (repaired per R1-Sol B-C1) prove D⁺(E(4); 2) < 0.85 and D⁺(E(8); 2) < 0.80 cannot follow from Phase 38's O_G alone; moreover de Bruijn orbits B(2, m) show no finite-window word, conditional-entropy, or fixed-scale collision criterion can imply positive entropy rate.
+
+**Scope.** Paper proof with outward-rounded zero-float Finite certificates (scripts/phase39_ordinary_lambert_sol.py, scripts/phase39_ordinary_stationary_sonnet.py, scripts/phase39_lambert_exploitation_sol.py; audited by R1-Sol, R2-Sonnet, and R5-Sonnet with 0 Critical findings on Sol tracks and all R1-Sol repairs applied to Sonnet track). Per R2-Sonnet B-M1 and R5-Sonnet M2, the u = 115 width-9 cutoff is load-bearing for E(16) < 0.80 and the Wave III bounds do not depend on the 2^(−479) pile credit. Relies on weighted/reciprocal-prime Mertens estimates and Phase 37/38 CRT/popcount inputs. D⁺(E(8); 2) < 0.80, D⁺(E(4); 2) < 0.85, binary simple normality of E(4), and positive lower finite-state dimension remain open. Cross-model review is not independent human peer review.
+
+- **Proof:** [w3-lambert-exploitation-sol.md](../notes/phase39/w3-lambert-exploitation-sol.md) · [w1-ordinary-lambert-sol.md](../notes/phase39/w1-ordinary-lambert-sol.md) · [w1-ordinary-stationary-sonnet.md](../notes/phase39/w1-ordinary-stationary-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md) · [r2-sol-lambert-sonnet.md](../notes/phase39/reviews/r2-sol-lambert-sonnet.md) · [r5-w3-lambert-sonnet.md](../notes/phase39/reviews/r5-w3-lambert-sonnet.md)
+- **External inputs:** Weighted and reciprocal-prime Mertens estimates. Prime-factorization limit law for the popcount mean (GF-36, Phase 37).
+- **Computation:** [phase39_lambert_exploitation_sol.py](../scripts/phase39_lambert_exploitation_sol.py) · [phase39_ordinary_lambert_sol.py](../scripts/phase39_ordinary_lambert_sol.py) · [phase39_ordinary_stationary_sonnet.py](../scripts/phase39_ordinary_stationary_sonnet.py)
+- **Related:** [GF-210](#gf-210) · [GF-136](#gf-136) · [GF-36](#gf-36) · [GF-222](#gf-222)
+
+<a id="gf-225"></a>
+
+### GF-225 · Order-two π² top-band-eliminating fibre, mixed-order BBP joint uniformity, γ/Padé shells, Cahen fixed-support obstruction and algebraic Newton orbits
+
+**Evidence:** Written proof
+
+At (L, b) = (24, 4096) the order-two π² plane (1 − u)A + uB built from the hexadecimal BBP formula and dilogarithm ladder has a unique representative u = 1 eliminating the entire native top prime band (12N, 24N] (dropping its band log-denominator contribution from 24N + o(N) to 12N + o(N) on (6N, 12N]). For any radix b, stride L, and finitely many distinct primes p_i ∤ b, any finite collection of distinct ray/order pairs X_{i,s} is jointly uniform (completing joint uniformity of eight synchronized mixed-order BBP heads for ln 2, ln 3, ln 5, arctan(1/2), π, Li_2(1/2), π², ζ(3) in bases 4096, 16, and 2). For γ, divisor-summatory approximants 2R(X) − R(X²) = γ + O(X^(−1/2)) have radix-supported denominator dividing 2X², while Brent–McMillan Bessel quotients have simple poles at shell primes (72 certified for 1 ≤ n ≤ 12) and Sondow integral combinations face top-prime non-cancellation. Exponential Padé denominators obey prime reflection Q_n(x) ≡ (−x)^(n−s) Q_s(x) (mod p) and exact reduced-denominator/gcd laws for e, 1/e, e². Cahen's constant admits only finitely many Legendre-quality approximations with denominators in any fixed S-unit set, and the plastic-number Newton orbit from 31/23 has log-denominator Θ(3^n) vs log-error Θ(2^n) (approximation exponent → 0).
+
+**Scope.** Mixed labels: mixed-order joint uniformity is a Lean-supported paper proof resting on SmoothOrbit.lean (`fixed_support_orbit_estimate`); π² fibre, γ/Padé, Cahen (using Davison–Shallit 1991 convergent exhaustiveness repaired per R3-Sonnet JKLM-M1), and Newton orbits are Paper proofs with Finite certificates (including 306,880 Gaussian-rational log/arctan candidates yielding 388 principal-branch + 66 branch-alias identities; audited by R3-Sonnet with 0 Critical findings). Changes no benchmark status in BC-01–BC-50. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-classical-general-sol.md](../notes/phase39/w1-classical-general-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+- **External inputs:** Bailey–Borwein–Plouffe (1997); Broadhurst (arXiv:math/9803067, formulas 48–49). Brent–McMillan γ quotients; Davison–Shallit (Monatsh. Math. 111, 1991) Cahen continued fraction. Prime number theorem and Dirichlet's theorem.
+- **Computation:** [phase39_classical_general_sol.py](../scripts/phase39_classical_general_sol.py)
+- **Related:** [GF-207](#gf-207) · [GF-208](#gf-208) · [GF-193](#gf-193) · [GF-195](#gf-195) · [GF-196](#gf-196) · [SY-08](#sy-08)
 
 ## Counterexamples and impossibility results
 

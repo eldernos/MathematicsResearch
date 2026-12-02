@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 393
-count_representation_synthesis = 96
-count_transfer_tool = 81
-count_cancellation_rationalization = 57
-count_limitation = 57
-count_target_constant = 98
+total = 407
+count_representation_synthesis = 101
+count_transfer_tool = 83
+count_cancellation_rationalization = 59
+count_limitation = 59
+count_target_constant = 101
 count_not_presently_relevant = 4
 
 [[entry]]
@@ -1980,3 +1980,73 @@ reason = "Cubic-character regrouping limitation, cap-two two-window lower bound,
 id = "GF-213"
 category = "representation_synthesis"
 reason = "Complete representation compatibility graph, Phase 1-20 mechanism recovery, and exact-arithmetic synthesis toolbox"
+
+[[entry]]
+id = "GF-214"
+category = "cancellation_rationalization"
+reason = "Kernel-verified Fermat prime-band congruence, exact odd-denominator rate, minimal support r+1, and rate-height law"
+
+[[entry]]
+id = "GF-215"
+category = "representation_synthesis"
+reason = "Explicit moment-cancelling ln 2 identities (5-term rate 1/6 depth 1, K=1..3, general-K existence, growing-order sublinear odd family)"
+
+[[entry]]
+id = "GF-216"
+category = "transfer_tool"
+reason = "Kernel-verified q-adic unique-minimum CR-01 normality criterion, all ordered heads F_K^(p), and native ternary heads of ln 2"
+
+[[entry]]
+id = "GF-217"
+category = "limitation"
+reason = "Kernel-verified general entropy-rank, integer-linear carry, Hall/matroid bounds, base-polytope sharpness, and base-5 counterexample"
+
+[[entry]]
+id = "GF-218"
+category = "representation_synthesis"
+reason = "Isometric Hamming-cube slice heads, continuum non-separability of (R/D_b, d_b), splice convergence, and cyclic-tiling barrier"
+
+[[entry]]
+id = "GF-219"
+category = "transfer_tool"
+reason = "Rational-coefficient phase/delay-lattice transfer, deficit theorem, and unbounded-off-radix-denominator rational packet theorem"
+
+[[entry]]
+id = "GF-220"
+category = "cancellation_rationalization"
+reason = "Ray transducer affine-cycle law, sparse CRT release locality/height obstruction, and kernel-verified protected-ray valuations"
+
+[[entry]]
+id = "GF-221"
+category = "representation_synthesis"
+reason = "Simultaneous subexponential global deadline M_N <= 2^{O(N/log log N)} for positive dyadic partitions of sum 1/(n 2^n)"
+
+[[entry]]
+id = "GF-222"
+category = "target_constant"
+reason = "Critical E*(2) multi-scale discrepancy gap 1.918e-5, effective carry recovery, physical-column laws, and kernel-verified carry/arc identities"
+
+[[entry]]
+id = "GF-223"
+category = "target_constant"
+reason = "Ordinary E(16) < 0.80 (0.797103), sharpened E(4)/E(8) visible-footprint bounds, superperiod LP barriers, and de Bruijn entropy barrier"
+
+[[entry]]
+id = "GF-224"
+category = "target_constant"
+reason = "Kernel-verified periodic NAF floors (including 33/112), E_+(8) simply nonnormal in every base 2^l (l>=5), and binary E_+(2^k) for k>=16"
+
+[[entry]]
+id = "GF-225"
+category = "limitation"
+reason = "Order-two pi^2 top-band elimination, 8-constant mixed-order BBP joint uniformity, gamma/Pade shells, Cahen S-unit limit, Newton orbits"
+
+[[entry]]
+id = "GF-226"
+category = "representation_synthesis"
+reason = "Dense cyclotomic equal-dimension realization (sharp K=13), two-prime NN-cell Haar law, individual cap-two windows, cubic obstructions"
+
+[[entry]]
+id = "GF-227"
+category = "representation_synthesis"
+reason = "Phase 39 exact-arithmetic frontier-escape synthesis toolbox (moments, frontier, protect, carry_dual, entropy_rank) and 56-test corpus"

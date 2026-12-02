@@ -48,9 +48,9 @@ HYP_STATUS = ("open", "structural", "external", "external_input", "conditional",
 ROOTS = ("K-LN2", "K-PI", "K-E", "K-GAMMA", "K-ZETA3", "K-CAHEN", "K-E4", "K-EP8")
 TEMPLATE_KINDS = ("normal_template", "nonnormal_template", "classification_template")
 REG_ID = re.compile(r"^(?:ST|LS|MW|CR|DS|AC|CC|SY|OP|GF)-\d{2,3}$")
-BA_ID = re.compile(r"^BA-\d{2}$")
+BA_ID = re.compile(r"^BA-\d{2,3}$")
 EA_ID = re.compile(r"^EA-\d{2}$")
-ID_SCAN = re.compile(r"\b(?:(?:ST|LS|MW|CR|DS|AC|CC|SY|OP|GF)-\d{2,3}|BA-\d{2}|EA-\d{2})\b")
+ID_SCAN = re.compile(r"\b(?:(?:ST|LS|MW|CR|DS|AC|CC|SY|OP|GF)-\d{2,3}|BA-\d{2,3}|EA-\d{2})\b")
 
 errors = []
 
@@ -121,8 +121,8 @@ def main():
     covered = len(set(seen) & set(reg))
     print("manifest coverage: %d/%d registered results, %d entries" % (covered, len(reg), len(entries)))
     print("manifest categories: " + ", ".join("%s=%d" % (c, counts[c]) for c in CATEGORIES))
-    if len(reg) != 393:
-        err("registry holds %d results; the Phase 38 inventory expects 393" % len(reg))
+    if len(reg) != 407:
+        err("registry holds %d results; the Phase 39 inventory expects 407" % len(reg))
 
     # ---------------- 2. graph schema ----------------
     with open(GRAPH, "rb") as fh:

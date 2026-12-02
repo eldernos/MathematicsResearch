@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 38"
+status_as_of = "Phase 39"
 category_count = 5
-record_count = 91
+record_count = 104
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1485,3 +1485,211 @@ bypass_conditions = "A uniform positive-proportion prime-tuple parity estimate f
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof; Dirichlet's theorem as external input)"
 sources = ["notes/phase38/w1-cyclotomic-pointprocess-sol.md"]
+
+[[barrier]]
+id = "BA-92"
+name = "Phase 38 raw-occupancy floors alone cannot certify D⁺ < 0.85 for E(4) or D⁺ < 0.80 for E(8)"
+category = "information_limitation"
+registry_ids = ["GF-223", "GF-210", "GF-136"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-18", "BF-26"]
+target_property = "Further strict improvement of the extreme discrepancy D⁺ of the doubling orbit of E(4) and E(8) from Phase 38's occupancy floors alone."
+blocked_mechanism = "Any argument whose only arithmetic inputs are the stationary carry identity, the raw mean C/k per component, and the certified capped raw-occupancy floors O_G of Phase 38, including simultaneous capped zero-run floors at several widths."
+statement = "The multi-width run-mass linear program has the radial floors (r + 1) s* of Phase 38 as its exact optimum, so several widths give nothing beyond the best single width G*. Explicit periodic superperiod stationary measures (repaired per R1-Sol B-C1 so every ergodic component has exact mean ρ) consistent with the stationary carry identity and Phase 38's O_G achieve doubling-orbit discrepancy approaching 0.870930 for E(4), 0.810305 for E(8), and 0.790312 for E(16); hence from Phase 38's O_G alone D⁺(E(4); 2) < 0.85 and D⁺(E(8); 2) < 0.80 are impossible, whereas D⁺(E(16); 2) < 0.80 was not excluded and is achieved unconditionally in GF-223 (0.797103)."
+witness_or_bound = "Superperiod barrier witnesses approaching 0.870930, 0.810305, 0.790312 (with ε = 10^(−5) zero-void 001 blocks preserving strict exclusion of 0.85 and 0.80); Phase 39 Wave III bounds 0.873994321739, 0.815653691167, 0.797102919214 lie above these barrier values."
+bypass_conditions = "Stronger visible-footprint multi-bit occupancy floors (as in GF-223), floors on completed words 11, 101, or 000, or a floor on carry-mean excess beyond immediate pairing."
+evidence_level = "Finite certificate"
+lean_scope = "none (paper proof and exact rational replay in scripts/phase39_ordinary_stationary_sonnet.py; finite nonnegative carry recurrence kernel-verified in NormalityChecker/CarryClosure.lean)"
+sources = ["notes/phase39/w1-ordinary-stationary-sonnet.md", "scripts/phase39_ordinary_stationary_sonnet.py", "notes/phase39/w3-lambert-exploitation-sol.md"]
+
+[[barrier]]
+id = "BA-93"
+name = "Finite-window word, entropy and collision statistics cannot force positive entropy: de Bruijn countermodels"
+category = "information_limitation"
+registry_ids = ["GF-223", "GF-222"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "Positive lower finite-state dimension (positive entropy rate) of E(2^k) or E*(2) from local bounded-window statistics."
+blocked_mechanism = "Any criterion built from finitely many bounded-window word frequencies, finite-window conditional entropies, collision sums at a fixed scale, or finite-alphabet circulation expectations."
+statement = "The de Bruijn orbits B(2, m) satisfy every bounded-window word, conditional-entropy, and fixed-scale collision criterion with exact Bernoulli(1/2) values at scale at most m while having entropy rate zero; more generally any rational balanced flow on a finite-alphabet window graph decomposes into a finite mixture of periodic orbits with zero entropy (repaired per R1-Sol B-C4). Hence no finite collection of fixed-scale statistics implies h > 0."
+witness_or_bound = "B(2, m) checked exactly for m ≤ 10; all word frequencies up to length m equal 2^(−length), conditional entropies equal log 2, entropy rate 0."
+bypass_conditions = "A bound on completed-block collision sums or block Shannon entropies at unbounded widths uniform over prefix cluster laws."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; exact enumeration for m ≤ 10 in scripts/phase39_ordinary_stationary_sonnet.py)"
+sources = ["notes/phase39/w1-ordinary-stationary-sonnet.md", "scripts/phase39_ordinary_stationary_sonnet.py", "notes/phase39/w1-critical-squarefree-sol.md"]
+
+[[barrier]]
+id = "BA-94"
+name = "Critical squarefree carry κ = 1/2 is not decided by single-column laws, small-width Poisson proximity, or coarse stationary raw data"
+category = "information_limitation"
+registry_ids = ["GF-222", "GF-210", "GF-180"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "The sign of κ − 1/2 for the carry mean of E*(2), equivalently simple binary normality of E*(2)."
+blocked_mechanism = "Single-column occupancy observables (since P(A ≥ 2) ≤ 1/2 whenever E A = 1), small-width total-variation comparison with Poisson products (widths ≤ 4), and coarse stationary raw data with mean 1, Gaussian variance 1, and exponential constant-word bounds."
+statement = "No single-column occupancy observable can force κ > 1/2. Exact rational mixtures of periodic processes with κ = 1/2 lie within total variation 0.0011 (width 1), 0.0017 (width 2), and 0.0173 (width 3) of the binned Poisson-class product, and CLT-compatible mixtures of i.i.d. mean-one variance-one laws achieve κ = 1/2 at single-column distance 0.0676 from Poisson. Stationary nonnegative raw processes with unit intensity, long-window Gaussian variance 1, and exponential constant-word bounds achieve carry means below, equal to, and above 1/2. Under the Poisson model reference, E⌊S_w⌋ first crosses 1/2 at width w = 5 (certified TV tolerances η ≤ 0.00127 at w = 5 and η ≤ 0.0049 at w = 8 per R1-Sol A-C2)."
+witness_or_bound = "Poisson reference κ ≥ 0.514005169 (model heuristic); E⌊S_4⌋ < 0.491984; certified sufficient TV thresholds η ≤ 0.00127 (w = 5, margin > 1.308 × 10^(−5)) and η ≤ 0.0049 (w = 8, margin > 7.494 × 10^(−5))."
+bypass_conditions = "Unit-scale arithmetic lower bounds for E⌊S_w⌋ above 1/2 at width w ≥ 5, or uniform prefix cluster TV proximity to Poisson below 0.00127 (w = 5) / 0.0049 (w = 8)."
+evidence_level = "Finite certificate"
+lean_scope = "NormalityChecker.FrontierEscape.{carry_recovery, carry_zero_coalescence, carry_truncation_le, binary_carry_recovery_nat} kernel-verify the exact recovery and one-sided truncation identities; countermodels and Poisson envelopes are exact rational certificates in scripts/phase39_squarefree_closure_sonnet.py."
+sources = ["notes/phase39/w1-squarefree-closure-sonnet.md", "notes/phase39/w1-critical-squarefree-sol.md", "scripts/phase39_squarefree_closure_sonnet.py"]
+
+[[barrier]]
+id = "BA-95"
+name = "Symmetric position-weighted termwise NAF transfer fails at Lambert stretches k = 1 and k = 2"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-224", "GF-209", "GF-65"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-18", "BF-26"]
+target_property = "Simple nonnormality of E₊(2^k) at stretches k = 1 and k = 2 via periodic-weight termwise NAF block floors."
+blocked_mechanism = "Positive period-ℓ weights with w_{i+1} ≤ 2 w_i applied termwise to each source's signed expansion against the free-end uniform block floor κ_w(ℓ)."
+statement = "At stretch k every normalized signed representation of a source carries a unit at its least-bit column, so under uniform least-bit phase equidistribution its normalized weighted cost is at least 3/(4k), whereas greedy NAF of a uniform integer satisfies κ_w(ℓ) ≤ 1/3 for every admissible periodic weight vector. Since 3/4 > 1/3 and 3/8 > 1/3, symmetric termwise weighted transfer cannot decide k = 1 or k = 2; it activates at k = 3, where GF-224 settles every power-of-two base 2^ℓ (ℓ ≥ 5) including base 32 (floor 33/112 vs cost 0.294317), while base 16 (floor 7/24 vs cost 0.296353, shortfall 0.004686) remains open."
+witness_or_bound = "Minimum source costs 3/(4k) = 3/4 (k = 1), 3/8 (k = 2) vs universal ceiling κ_w(ℓ) ≤ 1/3; at k = 3 base-16 shortfall ≤ 0.004685957065 for weights (1, 1, 2, 2)."
+bypass_conditions = "Cross-source cancellation savings (beyond the 2^(−479) four-source packing certificate), non-termwise joint window laws, or higher-stretch selectors."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.FrontierEscape.{weighted_signed_normalization, periodic_weighted_signed_normalization, weighted_block_floors, weighted_block_floor_base32_opt} kernel-verify weighted normalization and exact floors 19/64, 49/160, 119/384, and 33/112; Halász phase equidistribution and the κ_w(ℓ) ≤ 1/3 ceiling are paper proofs."
+sources = ["notes/phase39/w1-signed-lambert-sol.md", "notes/phase39/w3-lambert-exploitation-sol.md", "notes/phase39/formal-phase39.md"]
+
+[[barrier]]
+id = "BA-96"
+name = "Rate–height and 2-adic depth trade-off for moment-cancelling logarithm identities"
+category = "actual_restriction"
+registry_ids = ["GF-214", "GF-215", "GF-60", "GF-72"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Lowering the odd-denominator rate of finite logarithm identities for ln 2 below 1/2 without paying exponentially in coefficient height or linearly/superlinearly in 2-adic depth."
+blocked_mechanism = "Finite rational-node identities ln 2 = Σ a_i ln(1 + x_i) evaluated at a common Taylor cutoff."
+statement = "An identity on n nodes cannot vanish on n + 1 consecutive prime bands (forcing good-prime rate α ≥ 1/(n + 1)²), r vanishing moments require at least r + 1 nodes (kernel-verified), K vanishing moments force ℓ¹ coefficient height ≥ (K + 1)(1 − ξ) ln 2 · ξ^(−(K+1)) with ξ = max|x_i|, and any fixed dyadic common-cutoff identity with r ≥ 1 pays positive limsup 2-adic depth (K₂ ≥ κ, equality only on ±2^(−K₂)). Non-radix node denominator primes add an extra linear term Σ_{p ∤ b, p | ∏ den(x_j)} v_p(den P_M) ln p (e.g. 1 + ln 3 for atanh(1/3) in base 2 along M = 3^r)."
+witness_or_bound = "Five-term order-1 identity achieves odd rate 1/6 nats/bit at 2-adic depth limsup 1 per bit; K = 1, 2, 3 S-unit identities pay ℓ¹ heights 61, 1125.6, 16205.4 and measured 2-adic depths 3P–4.5P; growing-order family trades Ω(N^(3/4)) ≤ ln q ≤ O(N^(11/12)) against 2-adic depth Θ(N^(13/12))."
+bypass_conditions = "Non-common-cutoff schedules or non-logarithmic representations; simultaneous reduction of odd denominator, 2-adic depth, and height remains open."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.FrontierEscape.{fermat_prime_band, moment_cancellation_support} kernel-verify the Fermat band congruence and minimal support m ≥ r + 1; the PNT rate, height lower bound, and 2-adic depth trade-offs are paper proofs."
+sources = ["notes/phase39/w1-moment-logs-sol.md", "notes/phase39/w1-frontier-escape-sonnet.md", "notes/phase39/formal-phase39.md"]
+
+[[barrier]]
+id = "BA-97"
+name = "Frontier-changing logarithm identities leave the node alphabet of fixed-prime normality templates"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-215", "GF-216", "CC-02", "CR-01", "LS-01", "ST-01"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Combining an odd-denominator rate below 1/2 for ln 2 with a proved normality template (LS-01, ST-01, CC-37, CR-01) for its heads or blocks."
+blocked_mechanism = "Applying fixed-prime normality templates to dyadic-rational or S-unit moment-cancelling logarithm identities."
+statement = "Inside the CC-02 alphabet {ln(1 − 2^(−k))} with integer coefficients, the odd-denominator rate is ≥ 1/2 (BA-03); periodic-weight finite ray selections of CC-01 remain constant on p-rays for odd p ≠ 3 (per R1-Sol EF-C3) and also sit at rate 1/2. Every certified identity with rate < 1/2 introduces nodes x_j = c_j / 2^(k_j) with |c_j| ≠ 1, whose ray coefficients carry exponential factors c_j^(m p^j) incompatible with the constant-on-ray form a_m/(m p^j) of CR-01 (and non-P-smooth support for LS-01). No representation of ln 2 is known that is simultaneously frontier-changing (rate < 1/2) and compatible with a fixed-prime normality template."
+witness_or_bound = "Compatibility table across LS-01, ST-01, CC-37, CR-01 vs rates 1/4, 1/6, 1/8 (K = 1, 2, 3) and 1/6 (5-term dyadic identity)."
+bypass_conditions = "A normality template accepting exponential ray weights c^(m p^j), or a constant-ray-weight identity achieving odd rate < 1/2."
+evidence_level = "Paper proof"
+lean_scope = "CR-01 and GF-216's q-adic criterion are kernel-verified in CyclotomicClassification.lean and FrontierEscape.lean; template mismatch for |c_j| ≠ 1 is a paper proof."
+sources = ["notes/phase39/w1-frontier-escape-sonnet.md", "notes/phase39/reviews/r1-sonnet-tracks-sol.md"]
+
+[[barrier]]
+id = "BA-98"
+name = "Row linear independence does not imply joint uniformity; the general entropy-rank and Hall bounds are sharp"
+category = "transfer_counterexample"
+registry_ids = ["GF-217", "GF-197", "GF-202"]
+expansion_ids = []
+benchmarks = []
+target_property = "Inferring joint uniformity of Ay from linear independence of the rows of A, or strengthening Σ Dim_FS(z_i) ≥ r and the Hall/base-polytope inequalities."
+blocked_mechanism = "Linear-rank arguments substituting for Weyl joint uniformity of integer-linear forms, and attempts to tighten the entropy-rank sum or Hall bounds."
+statement = "Linear independence of rows of A does not force joint uniformity of Ay: in base 5, normal u paired with digitwise v = 2u mod 5 makes u, v, and every c₁ u + c₂ v with c₁ + 2 c₂ ≢ 0 (mod 5) normal while u + 2v has digits in {0, 1, 2}, and for any finite prescribed list of nonzero integer vectors, v = b^D u (large D) makes every listed combination normal while failing joint normality. Conversely, for every full-rank A the equality Σ Dim_FS(z_i) = r is attained with all heads normal, and for b-regular A every rational point of the base polytope B(M(A)) is attained."
+witness_or_bound = "Base-5 digitwise witness (Dim(u + 2v) = 1 − (4/5) log_5 2 ≈ 0.655) and universal v = b^D u family; 782,757 exact checks in scripts/phase39_entropy_rank_sonnet.py."
+bypass_conditions = "Joint uniformity of Ay must be proved independently (e.g. via Weyl sums across all nonzero integer vectors); irrational base-polytope profiles remain open."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.FrontierEscape.{zero_row_sum_head_eq_neg_tail, entropy_rank_deficit, hall_information_lower, hall_information_lower_int, weighted_hall_lower} kernel-verify the abstract rank and Hall bounds; the counterexamples and base-polytope attainment are paper proofs."
+sources = ["notes/phase39/w1-entropy-rank-sonnet.md", "notes/phase39/formal-phase39.md", "scripts/phase39_entropy_rank_sonnet.py"]
+
+[[barrier]]
+id = "BA-99"
+name = "Cyclic-tiling barrier for three or more half-dimensional normal-difference heads"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-218", "GF-199"]
+expansion_ids = []
+benchmarks = []
+target_property = "Constructing three or more reals of finite-state dimension 1/2 with pairwise normal differences via i.i.d. digit-set blocks."
+blocked_mechanism = "Base-B block digit sets A_i ⊆ [0, B − 1] of size √B with pairwise differences tiling the cyclic group ℤ/B."
+statement = "For every integer B ≥ 2, at most two subsets of ℤ/B of size √B can be pairwise tiling (by cyclotomic prime-power divisibility of Φ_{p^s} dividing A(x) or A'(x), forcing complementary prime-power partitions). The digitwise (ℤ/p)^P spread heuristic fails in real carry arithmetic, as the naive base-2 triple {0, 2}, {0, 1}, {0, 3} ⊂ ℤ/4 shows."
+witness_or_bound = "Exact census on ℤ/4, ℤ/9, ℤ/16 gives 2, 9, 128 tiling pairs and 0 pairwise-tiling triples."
+bypass_conditions = "A non-tiling (e.g., carry-dependent or non-injective equidistributing) mechanism for pairwise normal differences; open whether three dim-1/2 reals with pairwise normal differences exist."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; cyclotomic tiling background after Coven–Meyerowitz 1999; exact census in scripts/phase39_entropy_rank_sonnet.py)"
+sources = ["notes/phase39/w1-entropy-rank-sonnet.md", "scripts/phase39_entropy_rank_sonnet.py"]
+
+[[barrier]]
+id = "BA-100"
+name = "Coefficient-entropy budgets are vacuous for CR-07 tails and unrestricted rational-coefficient expansions"
+category = "information_limitation"
+registry_ids = ["GF-219", "CR-07", "GF-203"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Upper-bounding Dim_FS of CR-07 tails of ln 2 from the empirical entropy of their rational coefficient windows."
+blocked_mechanism = "Rényi-1/2 representative-budget and coefficient-window entropy inequalities applied to unbounded-denominator sequences 1/n."
+statement = "A fixed CR-07 tail has N − O(log N) distinct singleton coefficient values through N, so its coefficient-window entropy diverges (ĥ(c) = ∞) and renders phase-entropy inequalities vacuous; moreover every real number admits a density-zero rational-coefficient series with unbounded b-adic denominators, so unrestricted rational-coefficient structure imposes no digit constraint."
+witness_or_bound = "Exact distinct-window count N for 1/n (and N − O(log N) after subtracting fixed ray heads) plus universal density-zero rational representation (finite certificates H4 and H5)."
+bypass_conditions = "Structured rational coefficients obeying b-adic delay-lattice or square-packet reset budgets (GF-219), or arithmetic orbit cancellation specific to the tail."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; exact checks in scripts/phase39_entropy_rank_sonnet.py)"
+sources = ["notes/phase39/w1-entropy-rank-sonnet.md", "scripts/phase39_entropy_rank_sonnet.py"]
+
+[[barrier]]
+id = "BA-101"
+name = "Sparse CRT open-state linear-height obstruction under one coordinate per prime"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-220", "GF-203", "GF-205"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Achieving sublinear open-state coefficient height in signed regroupings of Σ 1/(n 2^n) using one retained coordinate per prime in (N/2, N]."
+blocked_mechanism = "Sparse CRT open-state rules prescribing each odd prime's primary residue via a single coordinate m_p ∈ (N/2, N]."
+statement = "Although the sparse CRT rule keeps open support ≤ π(N) − 1 and changes at most 1 + ω_odd(N) coordinates per release, restricting to one coordinate per prime in the late window forces linear-in-prime coefficient height on a fixed band of primes (e.g. 8u ≡ 131, 3v ≡ 131 mod p); independently, the Ray Transducer attains |u_j| ≥ d/4 − 1 on rays d = 2^(2^a) − 1."
+witness_or_bound = "Exact N = 548, p = 137 sparse CRT witness and doubling-orbit lower bound |u_j| ≥ d/4 − 1 on d = 2^(2^a) − 1."
+bypass_conditions = "Allocating multiple late-window coordinates per prime (trading larger support for lower height), or global non-chronological regroupings."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; exact finite checks in scripts/phase39_partitions_states_sol.py)"
+sources = ["notes/phase39/w1-partitions-states-sol.md", "scripts/phase39_partitions_states_sol.py"]
+
+[[barrier]]
+id = "BA-102"
+name = "Sondow-integral top-prime non-cancellation for γ and fixed-support Legendre limit for Cahen's constant"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-225", "GF-208", "GF-195"]
+expansion_ids = []
+benchmarks = ["BC-44"]
+target_property = "Exact top-prime cancellation in Sondow-type logarithmic forms for γ, and infinite S-unit Legendre-quality approximants to Cahen's constant."
+blocked_mechanism = "Rational combinations of Sondow integral forms with separated top indices n' ≤ (1 − δ) n, and chains of approximations to Cahen's constant with denominators dividing b^u(b^d − 1)."
+statement = "Every prime p ∈ (max(n, 2n'), 2n] appears only via ln p in the largest Sondow form, so unique factorization prevents simultaneous exact cancellation; for Cahen's constant C, Davison–Shallit's exhaustiveness of Sylvester convergent denominators D_k together with Legendre's criterion implies only finitely many rationals P/Q with S-unit denominator Q satisfy |C − P/Q| < 1/(2Q²), ruling out any infinite fixed-support denominator route."
+witness_or_bound = "Prime number theorem on (max(n, 2n'), 2n]; pairwise coprimality of Sylvester terms s_k and constant S-part factor C_b."
+bypass_conditions = "Closely spaced Sondow ensembles with quantitative (not exact) cancellation, or non-fixed-support denominators for Cahen's constant."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; PNT, Legendre's criterion, and Davison–Shallit 1991 as external inputs)"
+sources = ["notes/phase39/w1-classical-general-sol.md", "scripts/phase39_classical_general_sol.py"]
+
+[[barrier]]
+id = "BA-103"
+name = "Weighted-cube C₁(3)³ CRT limits: length-2 local congruence cap and Ω(K² log K) modulus budget"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-226", "GF-55", "GF-187"]
+expansion_ids = ["EA-39"]
+benchmarks = ["BF-19"]
+target_property = "Proving irrationality or arbitrarily long qualifying gaps for C₁(3)³ by CRT incompatibility across many offsets."
+blocked_mechanism = "Direct local congruence exclusion of sums of three positive cubes, and first-moment disjoint-prime CRT strategies assigning primes p > 256 to K offsets."
+statement = "An integer is locally a sum of three cubes at every modulus iff m ≢ 4, 5 (mod 9), capping direct local exclusion blocks at length 2; assigning disjoint primes p > 256 to push the relative representation density below e^(−1) at each of K offsets requires log product log W ≫ K² log K (from the Weil/Gauss-sum bound |r_p(m) − p²| ≤ 8 p^(3/2)). Ghidelli's unbounded cube-sum gaps of order √(log N)/(log log N)² fall far short of the qualifying depth-weighted threshold (4/3 + δ) log₄ M."
+witness_or_bound = "Local obstruction m ≢ 4, 5 (mod 9), Gauss-sum saving ≤ 16/√p per prime, and √(log N)/(log log N)² vs (4/3 + δ) log₄ M."
+bypass_conditions = "A depth-weighted gap theorem for sums of three positive cubes, or a non-CRT irrationality mechanism."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; Ghidelli arXiv:1910.05070, Cauchy–Davenport, and Weil Gauss-sum bounds as external inputs)"
+sources = ["notes/phase39/w1-classical-general-sol.md", "scripts/phase39_classical_general_sol.py"]
+
+[[barrier]]
+id = "BA-104"
+name = "Dense cyclotomic seed alphabets are interval-universal for K ≥ 13 and carry no intrinsic digit constraint"
+category = "information_limitation"
+registry_ids = ["GF-226", "GF-211"]
+expansion_ids = []
+benchmarks = ["BF-05"]
+target_property = "Deriving any digit-distribution restriction solely from membership in bounded-coefficient combinations of dense cyclotomic rays."
+blocked_mechanism = "Using dense-alphabet cyclotomic representation {Σ c_k a_k : c_k ∈ {0, …, K}} (a_k = Σ 3^(−j) 2^(−2k 3^j), 3 ∤ k) as a structural constraint."
+statement = "For K ≥ 13 the achievable value set covers the entire interval [0, K Σ a_k] (whereas 1 ≤ K ≤ 12 leaves gaps accumulating at 0), so every real in that interval—including every normal number and every prescribed equal finite-state dimension pair α = β ∈ (0, 1)—admits a dense bounded-coefficient representation. Thus dense cyclotomic membership carries no intrinsic distributional constraint, whereas sparse seed sets (N^(o(1)) seeds up to N) preserve exact resonance laws and still exclude equal interior dimension pairs (BA-79)."
+witness_or_bound = "Exact covering threshold 13 R_k ≥ a_k vs tail ratio 5/63 at k ≡ 2 (mod 3) where 12 fails."
+bypass_conditions = "Restricting to sparse (N^(o(1))) or structured seed sets where smooth-orbit resonance laws apply."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; aligned block-entropy characterization of finite-state dimension as external input)"
+sources = ["notes/phase39/w1-classical-general-sol.md", "scripts/phase39_classical_general_sol.py"]

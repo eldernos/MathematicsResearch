@@ -248,7 +248,7 @@ def validate_barrier_atlas():
             ok("exact", name in r, "%s has field %s" % (rid, name))
             v = r[name]
             if typ == "id":
-                ok("exact", re.fullmatch(r"BA-\d\d", v) is not None, "%s id format BA-NN" % rid)
+                ok("exact", re.fullmatch(r"BA-\d{2,3}", v) is not None, "%s id format BA-NN/BA-NNN" % rid)
                 eq("exact", int(v[3:]), k, "%s sequential id" % rid)
             elif typ == "string":
                 ok("exact", type(v) is str and len(v.strip()) > 0, "%s.%s nonempty string" % (rid, name))
