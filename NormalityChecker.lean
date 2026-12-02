@@ -182,3 +182,4 @@ public import NormalityChecker.SignedLambertAsymmetry
 public import NormalityChecker.SignedBorrowClosure
 public import NormalityChecker.RepresentationSynthesis
 public import NormalityChecker.FrontierEscape
+public import NormalityChecker.JointArithmeticFrontiers

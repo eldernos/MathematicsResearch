@@ -1,6 +1,17 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+#print axioms NormalityChecker.JointArithmeticFrontiers.periodic_asymmetric_signed_normalization
+#print axioms NormalityChecker.JointArithmeticFrontiers.hexadecimal_uniform_block_floor
+#print axioms NormalityChecker.JointArithmeticFrontiers.quadratic_dyadic_partition
+#print axioms NormalityChecker.JointArithmeticFrontiers.fermat_prime_band_multicutoff
+#print axioms NormalityChecker.JointArithmeticFrontiers.four_node_dyadic_product
+#print axioms NormalityChecker.JointArithmeticFrontiers.two_adic_window_witness
+#print axioms NormalityChecker.JointArithmeticFrontiers.weighted_ray_prefix_pole
+#print axioms NormalityChecker.JointArithmeticFrontiers.zero_run_carry_recovery
+#print axioms NormalityChecker.JointArithmeticFrontiers.defect_phase_recursion
+#print axioms NormalityChecker.JointArithmeticFrontiers.ternary_packet_integrality
+
 #print axioms NormalityChecker.FrontierEscape.short_arc_binary_lifts
 #print axioms NormalityChecker.FrontierEscape.discrepancy_gap_of_mixed_windows
 #print axioms NormalityChecker.FrontierEscape.carry_recovery
