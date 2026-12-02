@@ -1,9 +1,9 @@
-"""Exact, bounded representation synthesis for the Phase 38 research toolbox."""
+"""Exact, bounded representation synthesis for the research toolbox."""
 
 from collections import defaultdict, deque
 from fractions import Fraction
 from functools import cache
-from itertools import combinations
+from itertools import combinations, product
 import json
 from math import factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
@@ -25,6 +25,13 @@ PARTITION_NOTE = WAVE + "w1-partitions-sol.md"
 SHELL_NOTE = WAVE + "w1-shell-regrouping-sonnet.md"
 DISCREPANCY_NOTE = WAVE + "w1-discrepancy-remainder-sol.md"
 ENTROPY_NOTE = WAVE + "w1-collective-remainder-sonnet.md"
+PHASE39 = "notes/phase39/"
+MOMENT_NOTE = PHASE39 + "w1-moment-logs-sol.md"
+FRONTIER_NOTE = PHASE39 + "w1-frontier-escape-sonnet.md"
+
+
+class SearchLimit(ValueError):
+    """An exact search exceeded the supported computation budget."""
 
 
 def integer(value, label, low=0, high=100_000):
@@ -73,7 +80,7 @@ def factor(n):
     p = 3
     while p * p <= n:
         if p > 100_000:
-            raise ValueError("prime factor search exceeded trial divisor 100000")
+            raise SearchLimit("prime factor search exceeded trial divisor 100000")
         while n % p == 0:
             powers[p] = powers.get(p, 0) + 1
             n //= p
@@ -98,14 +105,14 @@ def mobius(n):
 
 @cache
 def inventory():
-    graph = json.loads((ROOT / GRAPH).read_text(encoding="utf-8"))
+    graph = json.loads(ROOT.joinpath(GRAPH).read_text(encoding="utf-8"))
     return {node["id"]: node for node in graph["nodes"]}, graph["edges"]
 
 
 @cache
 def registry_family(family):
     path = f"docs/registry/{family}.toml"
-    with (ROOT / path).open("rb") as stream:
+    with ROOT.joinpath(path).open("rb") as stream:
         return path, {row["id"]: row for row in tomllib.load(stream)["result"]}
 
 
@@ -274,16 +281,16 @@ def cyclotomic_cells(base, p, rows):
         coefficients[m] = rational(a)
     scale = max(coefficients, default=1)
     if (p - 1) * scale > 4096:
-        raise ValueError("CR-01 computation is bounded to 4096 cells")
+        raise SearchLimit("CR-01 computation is bounded to 4096 cells")
     reductions = {m: polynomial_remainder([0] * (m % order) + [1], phi)
                   for m in coefficients}
     next_change = {m: m * p for m in coefficients}
-    current = {m: a / m for m, a in coefficients.items()}
+    current = {m: Fraction(a, m) for m, a in coefficients.items()}
     cells = []
     for u in range(1, p * scale):
         for m in next_change:
             if next_change[m] == u:
-                current[m] /= p
+                current[m] = Fraction(current[m], p)
                 next_change[m] *= p
         if u >= scale:
             rest = [Fraction(0)] * (len(phi) - 1)
@@ -1180,7 +1187,7 @@ def residual(spec):
         # ln(2) < 7/10 follows by summing atanh(1/3) with a geometric tail.
         log_bound = Fraction(7, 10) * (base - 1).bit_length()
         floor = max(0, lower - upper)
-        tv_square = width * (1 - floor) * log_bound / 2
+        tv_square = Fraction(width * (1 - floor) * log_bound, 2)
         tv = min(1, square_root_bound(tv_square, scale))
         cylinder = Fraction(1, base**width)
         return {"status": "conditional", "dimension_floor": floor,
@@ -1204,7 +1211,7 @@ def residual(spec):
             if total < gamma or (total == gamma and (a in strict or b in strict)):
                 violations.append([a, b])
         return {"status": "rejected" if violations else "necessary_condition_passed",
-                "gamma": gamma, "strict_radius": gamma / 2, "violating_pairs": violations,
+                "gamma": gamma, "strict_radius": Fraction(gamma, 2), "violating_pairs": violations,
                 "other_tail_lower_bounds": {key: max(0, gamma - value) for key, value in uppers.items()},
                 "premise": "The indexed tails are distinct and every pairwise difference has lower dimension at least gamma.",
                 "source": DISCREPANCY_NOTE, "theorem": "E7", "evidence": "Conditional"}
@@ -1221,8 +1228,8 @@ def residual(spec):
         for phase in orbit(remainder, base, start, n):
             counts[(phase * size).__floor__()] += 1
         bad = Fraction(sum(count for word, count in counts.items() if word not in dictionary), n)
-        tv = (sum((abs(Fraction(count, n) - Fraction(1, size)) for count in counts.values()), Fraction(0))
-              + Fraction(size - len(counts), size)) / 2
+        tv = Fraction(sum(abs(Fraction(count, n) - Fraction(1, size)) for count in counts.values())
+                      + Fraction(size - len(counts), size), 2)
         return {"status": "certified", "start": start, "n": n, "word_counts": dict(counts),
                 "outside_dictionary_mass": bad, "uniform_tv": tv,
                 "source": DISCREPANCY_NOTE, "theorem": "GF-192 local word-law input",
@@ -1230,8 +1237,818 @@ def residual(spec):
     raise ValueError(f"unknown residual method {method!r}")
 
 
+def reduced_rows(rows, columns):
+    """RREF with a designated coefficient block, leaving any RHS unpivoted."""
+    matrix = [list(map(Fraction, row)) for row in rows]
+    pivots = []
+    for col in range(columns):
+        rank = len(pivots)
+        pivot = next((i for i in range(rank, len(matrix)) if matrix[i][col]), None)
+        if pivot is None:
+            continue
+        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
+        row = matrix[rank]
+        matrix[rank] = row = [Fraction(value, row[col]) for value in row]
+        for i, other in enumerate(matrix):
+            if i != rank and other[col]:
+                matrix[i] = [a - other[col] * b for a, b in zip(other, row)]
+        pivots.append(col)
+    return matrix, pivots
+
+
+def column_rank(rows, columns):
+    return len(reduced_rows([[row[i] for i in columns] for row in rows], len(columns))[1])
+
+
+def solve_columns(rows, rhs, columns, nonzero_row=None):
+    matrix, pivots = reduced_rows(
+        [[row[i] for i in columns] + [value] for row, value in zip(rows, rhs)], len(columns))
+    if any(row[-1] for row in matrix[len(pivots):]):
+        return None
+    solution = [Fraction(0)] * len(columns)
+    for row, pivot in zip(matrix, pivots):
+        solution[pivot] = row[-1]
+    if nonzero_row is None:
+        return solution
+    linear = [nonzero_row[i] for i in columns]
+    if sum(a * b for a, b in zip(solution, linear)):
+        return solution
+    for j in sorted(set(range(len(columns))) - set(pivots)):
+        if linear[j] != sum(linear[p] * row[j] for p, row in zip(pivots, matrix)):
+            solution[j] = Fraction(1)
+            for p, row in zip(pivots, matrix):
+                solution[p] -= row[j]
+            return solution
+    return None
+
+
+def prime_key(key):
+    if isinstance(key, str) and re.fullmatch(r"[1-9][0-9]{0,5}", key):
+        key = int(key)
+    p = integer(key, "prime", 2)
+    if factor(p) != {p: 1}:
+        raise ValueError(f"{p} is not prime")
+    return p
+
+
+def exponent_vector(target):
+    if target == "ln 2":
+        return {2: Fraction(1)}
+    if not isinstance(target, dict):
+        raise ValueError("target must be 'ln 2' or a prime-exponent object")
+    if len(target) > 32:
+        raise ValueError("use at most 32 target primes")
+    values = {}
+    for key, value in target.items():
+        p = prime_key(key)
+        if p in values:
+            raise ValueError("target primes must be distinct")
+        values[p] = rational(value)
+    return {p: a for p, a in values.items() if a}
+
+
+def node_vector(values):
+    nodes = rational_vector(values)
+    if not 1 <= len(nodes) <= 16 or any(not 0 < abs(x) < 1 for x in nodes):
+        raise ValueError("use 1 to 16 nodes with 0 < |x| < 1")
+    return nodes
+
+
+def active_nodes(nodes, coefficients):
+    if len(nodes) != len(coefficients):
+        raise ValueError("one coefficient per node is required")
+    weights = defaultdict(Fraction)
+    for x, a in zip(nodes, coefficients):
+        weights[x] += a
+    return [(x, a) for x, a in weights.items() if a]
+
+
+def log_system(nodes, target):
+    factors = [(factor((1 + x).numerator), factor(x.denominator)) for x in nodes]
+    primes = sorted(set(target).union(*(num.keys() | den.keys() for num, den in factors)))
+    return primes, [[num.get(p, 0) - den.get(p, 0) for num, den in factors] for p in primes]
+
+
+def log_tail(rows, cutoffs):
+    return sum((Fraction(abs(a) * abs(x)**(m + 1), (m + 1) * (1 - abs(x)))
+                for (x, a), m in zip(rows, cutoffs)), Fraction(0))
+
+
+@cache
+def log_near_one(value, terms):
+    """Enclose ln(value) for 1 <= value <= 2 using the positive atanh series."""
+    z = Fraction(value - 1, value + 1)
+    power = 2 * z
+    square = z * z
+    prefix = Fraction(0)
+    for j in range(terms):
+        prefix += Fraction(power, 2 * j + 1)
+        power *= square
+    return prefix, prefix + Fraction(power, (2 * terms + 1) * (1 - square))
+
+
+def log_integer(n, terms):
+    bits = n.bit_length() - 1
+    low, high = log_near_one(Fraction(n, 1 << bits), terms)
+    ln2_low, ln2_high = log_near_one(2, terms)
+    return low + bits * ln2_low, high + bits * ln2_high
+
+
+def target_enclosure(target, terms):
+    lower = upper = Fraction(0)
+    scale = 1 << (4 * terms)
+    for p, exponent in target.items():
+        lo, hi = log_integer(p, terms)
+        endpoints = [Fraction((lo * scale).__floor__(), scale) * exponent,
+                     Fraction((hi * scale).__ceil__(), scale) * exponent]
+        lower += min(endpoints)
+        upper += max(endpoints)
+    return lower, upper
+
+
+def logarithm_prefix(x, cutoff):
+    power = -x
+    total = Fraction(0)
+    for k in range(1, cutoff + 1):
+        total -= Fraction(power, k)
+        power *= -x
+    return total
+
+
+def zero_target_separation(rows, h):
+    """Prove all subsequent remainders nonzero, on both cutoff parities."""
+    radius = max(abs(x) for x, _ in rows)
+    dominant = [(x, a) for x, a in rows if abs(x) == radius]
+    smaller = [(x, a) for x, a in rows if abs(x) < radius]
+    ratios = [(Fraction(abs(x), radius), Fraction(abs(a), 1 - abs(x))) for x, a in smaller]
+    if any((h + 3) * ratio > h + 2 for ratio, _ in ratios):
+        return False
+    smaller_error = sum(a * ratio**(h + 1) for ratio, a in ratios)
+    mass = sum(abs(a) for _, a in dominant)
+    first_error = Fraction(mass * radius, (1 - radius)**2 * (h + 2))
+    second_error = Fraction(2 * mass * radius**2, (1 - radius)**3 * (h + 3))
+    for sign in (-1, 1):
+        weighted = [(x, a if x > 0 else sign * a) for x, a in dominant]
+        at_one = sum(Fraction(a, 1 + x) for x, a in weighted)
+        if at_one:
+            if abs(at_one) <= first_error + smaller_error:
+                return False
+        else:
+            slope = sum(Fraction(-a * x, (1 + x)**2) for x, a in weighted)
+            if abs(slope) <= second_error + (h + 2) * smaller_error:
+                return False
+    return True
+
+
+def band_certificate(rows, target, tolerance, cap):
+    lower, upper = target_enclosure(target, 128)
+    separation = max(lower, -upper, 0)
+    powers = [x for x, _ in rows]
+    running = partial = Fraction(0)
+    zeros, prefixes = [], []
+    no_future_zeros_from = None
+    node_scale_bits = lcm(*(x.denominator for x, _ in rows)).bit_length()
+    cap = min(cap, max(1, 10_000 // node_scale_bits))
+    for h in range(1, cap + 1):
+        moment = sum(a * power for (_, a), power in zip(rows, powers))
+        running += Fraction((-1)**(h - 1) * moment, h)
+        powers = [power * x for (x, _), power in zip(rows, powers)]
+        tail = sum((Fraction(abs(a * power), (h + 1) * (1 - abs(x)))
+                    for (x, a), power in zip(rows, powers)), Fraction(0))
+        prefixes.append(running)
+        if running:
+            partial += Fraction(1, h * (h + 1))
+        else:
+            zeros.append(h)
+        if no_future_zeros_from is None and (tail < separation or
+                (not target and rows and zero_target_separation(rows, h))):
+            no_future_zeros_from = h
+        remainder = Fraction(1, h + 1)
+        if remainder < tolerance and (no_future_zeros_from is not None or not rows):
+            break
+    alpha = partial + remainder if no_future_zeros_from is not None else None
+    if not rows:
+        alpha = Fraction(0)
+    tolerance_met = remainder < tolerance
+    return {"status": "verified" if alpha is not None else "unsupported",
+            "reason_kind": None if alpha is not None else "no_checker",
+            "K0": h, "prefixes": prefixes, "zero_bands": zeros,
+            "partial_rate": partial, "band_tail_bound": remainder,
+            "tolerance_met": tolerance_met, "log_tail_bound": tail,
+            "target_log_enclosure": [lower, upper], "nonzero_from": no_future_zeros_from,
+            "alpha": alpha, "alpha_enclosure": [alpha, alpha] if alpha is not None
+            else [partial, partial + remainder],
+            "excluded_odd_node_primes": sorted({p for x, _ in rows for p in factor(x.denominator) if p != 2}),
+            "scope": "Asymptotic rate per common index for good odd primes; full odd rate for dyadic nodes.",
+            "asymptotic_input": "Prime number theorem (External input)"}
+
+
+def moments(spec):
+    fields(spec, "nodes coefficients target order exact_order tolerance max_prefix")
+    nodes = node_vector(spec["nodes"])
+    order = integer(spec.get("order", 0), "moment order", 0, 16)
+    exact_order = spec.get("exact_order", False)
+    if type(exact_order) is not bool:
+        raise ValueError("exact_order must be Boolean")
+    target = exponent_vector(spec.get("target", "ln 2"))
+    tolerance = unit(spec.get("tolerance", "1/32"))
+    if not tolerance:
+        raise ValueError("band tail tolerance must be positive")
+    cap = integer(spec.get("max_prefix", 512), "band prefix cap", 1, 1024)
+    coefficients = rational_vector(spec["coefficients"]) if "coefficients" in spec else None
+    if coefficients is None and len(set(nodes)) != len(nodes):
+        raise ValueError("support search requires distinct nodes")
+    try:
+        primes, valuations = log_system(nodes, target)
+    except SearchLimit as error:
+        return {"status": "unsupported", "reason_kind": "no_checker", "reason": str(error)}
+    power_rows = [[x**j for x in nodes] for j in range(1, order + 2)]
+    matrix = valuations + power_rows[:order]
+    rhs = [target.get(p, 0) for p in primes] + [0] * order
+    columns = tuple(range(len(nodes)))
+    _, pivots = reduced_rows(matrix, len(nodes))
+    reduced, _ = reduced_rows([row + [v] for row, v in zip(matrix, rhs)], len(nodes))
+    consistent = not any(row[-1] for row in reduced[len(pivots):])
+    report = {"source": MOMENT_NOTE, "evidence": "Finite certificate", "nodes": nodes,
+              "target_prime_exponents": target, "prime_rows": dict(zip(primes, valuations)),
+              "prime_rank": column_rank(valuations, columns),
+              "vandermonde_rank": column_rank(power_rows[:order], columns),
+              "system_rank": len(pivots), "augmented_rank": len(pivots) + int(not consistent)}
+    if coefficients is None:
+        minimum = order + 1 if target or exact_order else 0
+        nonzero_row = power_rows[-1] if exact_order else None
+        full_solution = solve_columns(matrix, rhs, columns, nonzero_row) if consistent else None
+        if full_solution is None:
+            return dict(report, status="rejected", reason_kind="hypothesis_failed",
+                        reason="No solution meets the requested moment and target equations.")
+        if len(columns) > 12:
+            return dict(report, status="unsupported", reason_kind="no_checker",
+                        reason="Minimum support search is bounded to 12 nodes.")
+        for size in range(minimum, len(columns) + 1):
+            for subset in combinations(columns, size):
+                solution = solve_columns(matrix, rhs, subset, nonzero_row)
+                if solution is not None:
+                    coefficients = [Fraction(0)] * len(nodes)
+                    for i, a in zip(subset, solution):
+                        coefficients[i] = a
+                    break
+            if coefficients is not None:
+                break
+        report["minimum_support"] = sum(a != 0 for a in coefficients)
+    rows = active_nodes(nodes, coefficients)
+    observed = {p: sum(a * value for a, value in zip(coefficients, row))
+                for p, row in zip(primes, valuations)}
+    values = [sum((a * x**j for x, a in rows), Fraction(0))
+              for j in range(1, max(order + 1, len(rows)) + 1)]
+    first = next((j for j, v in enumerate(values, 1) if v), None)
+    actual = None if first is None else first - 1
+    identity = all(observed[p] == target.get(p, 0) for p in primes)
+    matches_order = (actual == order if exact_order else actual is None or actual >= order)
+    report.update(coefficients=coefficients, support=len(rows), prime_exponents=observed,
+                  identity_verified=identity, moments=values, vanishing_order=actual,
+                  identically_zero_series=not rows, order_verified=matches_order)
+    if not identity or not matches_order:
+        return dict(report, status="rejected", reason_kind="hypothesis_failed",
+                    reason="The supplied coefficients failed the target or moment equations.")
+    bands = band_certificate(rows, target, tolerance, cap)
+    report["bands"] = bands
+    if bands["status"] == "unsupported" or not bands["tolerance_met"]:
+        return dict(report, status="unsupported", reason_kind="no_checker",
+                    reason="The band prefix cap did not certify the exact rate and requested tail tolerance.")
+    return dict(report, status="verified")
+
+
+LOG_PRESETS = {
+    "Taylor": (("-1/2",), (-1,)),
+    "CC-01": (("-1/4", "1/8"), (-2, 1)),
+    "I3": (("-3/128", "-11/256", "383/8192"), (-1, -9, 6)),
+    "I5": (("-3/128", "-23/2048", "491/16384"), (-10, -9, 12)),
+    "W1-E-Sol": (("-1/64", "-1/16", "3/32", "-1/8", "1/8"), (44, -2, 2, -46, -43)),
+    "W1-EF-Sonnet-K1": (("1/8", "-5/32", "-1/4"), (-19, 20, -22)),
+    "W1-EF-Sonnet-K2": (("-13/256", "1/8", "-5/32", "-1/4"),
+                       ("-25856/85", "8081/85", "43716/85", "-3606/17")),
+    "W1-EF-Sonnet-K3": (("-13/256", "139/2048", "1/8", "-5/32", "-1/4"),
+                       ("-75860833024/12229035", "8534228992/2445807", "-427250731/239785",
+                        "3500788268/940695", "-63307782/62713")),
+}
+
+
+def template_verdicts(preset, rows):
+    templates = ("LS-01", "ST-01", "CC-37", "CR-01")
+    nonunit = [x for x, _ in rows if abs(x.numerator) != 1]
+    if nonunit:
+        reason = ("A reduced node numerator is not ±1. Its powers introduce an exponent-dependent "
+                  "numerator in the submitted series.")
+        return {key: {"status": "rejected", "reason_kind": "hypothesis_failed", "reason": reason,
+                      "obstructing_nodes": nonunit} for key in templates}
+    if preset == "Taylor":
+        reasons = (
+            "The complete index set is not smooth over a fixed finite prime set.",
+            "The complete series uses infinitely many rays; the single ray m=1 has Stoneham form.",
+            "The complete series has no fixed cofactor bound; fixed-width binary heads have CC-37 form.",
+            "The complete series uses infinitely many rays; fixed finite p-ray heads can be tested with protect.",
+        )
+    elif preset == "CC-01":
+        reasons = (
+            "The periodic signed coefficient mask is outside the smooth-index localized sum.",
+            "The periodic coefficient mask supplies no fixed Stoneham polynomial.",
+            "The periodic signed mask is not a fixed-width Taylor restriction.",
+            "The complete signed mask uses infinitely many ray seeds for every fixed p.",
+        )
+    else:
+        return {key: {"status": "unsupported", "reason_kind": "no_checker",
+                      "reason": "Unit numerators alone do not furnish the required index or ray representation."}
+                for key in templates}
+    return {key: {"status": "rejected", "reason_kind": "hypothesis_failed", "reason": reason}
+            for key, reason in zip(templates, reasons)}
+
+
+def binary_period(odd, known_primes):
+    remaining, period = odd, 1
+    for p in sorted(known_primes - {2}):
+        e = depth(remaining, p)
+        if e:
+            modulus = p**e
+            remaining //= modulus
+            local = (p - 1) * p**(e - 1)
+            for q in factor(p - 1).keys() | {p}:
+                while local % q == 0 and pow(2, local // q, modulus) == 1:
+                    local //= q
+            period = lcm(period, local)
+    if remaining != 1:
+        raise AssertionError("prefix denominator contains a prime outside its exact scale")
+    return period
+
+
+def precision_bits(error):
+    if error == 0:
+        return None
+    bits = error.denominator.bit_length() - error.numerator.bit_length()
+    threshold = Fraction(2)**(-bits)
+    return bits - int(error > threshold)
+
+
+def odd_log_enclosure(odd):
+    e = odd.bit_length() - 1
+    if odd == 1 << e:
+        return [e * bound for bound in log_near_one(2, 16)]
+    # Enclose the normalized integer on a fixed dyadic grid before applying log.
+    scale = 1 << 48
+    rounded, rest = divmod(odd * scale, 1 << e)
+    low = log_near_one(Fraction(rounded, scale), 16)[0]
+    high = log_near_one(Fraction(rounded + bool(rest), scale), 16)[1]
+    ln2_low, ln2_high = log_near_one(2, 16)
+    return [low + e * ln2_low, high + e * ln2_high]
+
+
+def frontier_row(representation, n, shift, mode, orbit_metric):
+    if isinstance(representation, str):
+        preset = label = representation
+        if preset not in LOG_PRESETS:
+            raise ValueError(f"unknown frontier preset {preset!r}")
+        nodes, weights = LOG_PRESETS[preset]
+    else:
+        fields(representation, "name nodes coefficients")
+        preset, label = None, representation["name"]
+        if not isinstance(label, str) or not label:
+            raise ValueError("a custom representation requires a nonempty name")
+        nodes, weights = representation["nodes"], representation["coefficients"]
+    rows = active_nodes(node_vector(nodes), rational_vector(weights))
+    nodes, weights = zip(*rows) if rows else ((), ())
+    templates = template_verdicts(preset, rows)
+    report = {"name": label, "template_compatibility": templates}
+    try:
+        primes, valuations = log_system(nodes, {2: 1})
+        if any(sum(a * v for a, v in zip(weights, row)) != int(p == 2)
+               for p, row in zip(primes, valuations)):
+            return dict(report, status="rejected", reason_kind="hypothesis_failed",
+                        reason="The representation fails the prime-exponent equations for ln 2.")
+        node_scale = lcm(*(x.denominator for x in nodes))
+        coefficient_scale = lcm(*(a.denominator for a in weights))
+        # Cap denominator growth and JSON integer field sizes on the exact path.
+        cap = min(512, 10_000 // node_scale.bit_length())
+
+        def cutoffs(clock):
+            return [clock // 2, clock // 3] if preset == "CC-01" else [clock] * len(rows)
+
+        def tail(clock):
+            if preset == "CC-01":
+                return Fraction(4, (clock + 1) * 2**clock)
+            return log_tail(rows, cutoffs(clock))
+
+        clock = n
+        if mode == "bit_budget":
+            threshold = Fraction(1, 2**n)
+            if tail(cap) > threshold:
+                raise SearchLimit("the clock cap cannot certify the requested bit budget")
+            left, right = 0, cap
+            while left < right:
+                mid = (left + right) // 2
+                if tail(mid) <= threshold:
+                    right = mid
+                else:
+                    left = mid + 1
+            clock = left
+        if clock > cap:
+            raise SearchLimit("prefix exceeds the supported clock or denominator growth")
+        cuts = cutoffs(clock)
+        value = sum(a * logarithm_prefix(x, m) for (x, a), m in zip(rows, cuts))
+        low, high = log_near_one(2, 256)
+        error = min(tail(clock), max(abs(low - value), abs(high - value)))
+        denominator = value.denominator
+        two = depth(denominator, 2)
+        odd = denominator >> two
+        period_or_support = len(rows)
+        if orbit_metric == "period":
+            known_primes = factor(coefficient_scale).keys() | factor(node_scale).keys()
+            known_primes.update(p for k in range(1, max(cuts) + 1) for p in factor(k))
+            period_or_support = binary_period(odd, known_primes)
+    except SearchLimit as error:
+        return dict(report, status="unsupported", reason_kind="no_checker", reason=str(error))
+    bits = precision_bits(error)
+    quadruple = [odd.bit_length(), max(0, two - shift), bits, period_or_support]
+    return dict(report, status="verified", prefix=value, clock=clock, cutoffs=cuts,
+                shift=shift, odd_denominator=odd, ln_q_enclosure=odd_log_enclosure(odd),
+                error_bound=error, odd_denom_bits=quadruple[0], shifted_2adic_depth=quadruple[1],
+                guaranteed_precision_bits=bits, period_or_support=period_or_support,
+                quadruple=quadruple)
+
+
+def frontier(spec):
+    fields(spec, "representations N shift mode odd_metric orbit_metric")
+    n = integer(spec["N"], "N", 1, 512)
+    shift = integer(spec.get("shift", n), "binary shift", 0, 512)
+    mode = spec.get("mode", "cutoff")
+    odd_metric = spec.get("odd_metric", "bits")
+    orbit_metric = spec.get("orbit_metric", "period")
+    if mode not in {"cutoff", "bit_budget"} or odd_metric not in {"bits", "ln_q"}:
+        raise ValueError("use cutoff or bit_budget mode and bits or ln_q for the odd metric")
+    if orbit_metric not in {"period", "support"}:
+        raise ValueError("orbit metric must be period or support")
+    representations = spec["representations"]
+    if not isinstance(representations, (list, tuple)) or not 1 <= len(representations) <= 16:
+        raise ValueError("use 1 to 16 representations")
+    rows = [frontier_row(row, n, shift, mode, orbit_metric) for row in representations]
+    if len({row["name"] for row in rows}) != len(rows):
+        raise ValueError("frontier names must be distinct")
+    verified = [row for row in rows if row["status"] == "verified"]
+
+    def objectives(row):
+        odd = row["odd_denominator"] if odd_metric == "ln_q" else row["odd_denom_bits"]
+        return odd, row["shifted_2adic_depth"], -row["guaranteed_precision_bits"], row["period_or_support"]
+
+    for row in verified:
+        objective = objectives(row)
+        row["dominated_by"] = [other["name"] for other in verified
+                               if objectives(other) != objective
+                               and all(a <= b for a, b in zip(objectives(other), objective))]
+    status = "verified"
+    if len(verified) != len(rows):
+        status = "unsupported" if any(row["status"] == "unsupported" for row in rows) else "rejected"
+    return {"status": status, "evidence": "Finite certificate", "source": FRONTIER_NOTE,
+            "mode": mode, "odd_metric": odd_metric, "orbit_metric": orbit_metric,
+            "rows": rows, "comparison_scope": "Verified input rows only",
+            "non_dominated": [row["name"] for row in verified if not row["dominated_by"]],
+            "dominated": [row["name"] for row in verified if row["dominated_by"]]}
+
+
+def valuation(value, p):
+    return depth(abs(value.numerator), p) - depth(value.denominator, p)
+
+
+def unique_minimum(rows, p):
+    if len(rows) == 1:
+        m, a = rows[0]
+        q = 2
+        return {"status": "verified", "witness": [q, m, valuation(Fraction(a, m), q)]}
+    try:
+        factors = {m: (factor(abs(a.numerator)), factor(a.denominator))
+                   for m, a in ((m, Fraction(a, m)) for m, a in rows)}
+    except SearchLimit as error:
+        return {"status": "unsupported", "reason_kind": "no_checker", "reason": str(error)}
+    candidates = sorted(set().union(*(num.keys() | den.keys() for num, den in factors.values())) - {p})
+    report = {"candidate_primes": candidates, "witness": None}
+    for q in candidates:
+        values = {m: num.get(q, 0) - den.get(q, 0) for m, (num, den) in factors.items()}
+        minimum = min(values.values())
+        indices = [m for m, v in values.items() if v == minimum]
+        if len(indices) == 1:
+            return dict(report, status="verified", witness=[q, indices[0], minimum],
+                        valuations=values)
+    return dict(report, status="rejected", reason_kind="hypothesis_failed",
+                reason="No prime q other than p has a unique minimum.")
+
+
+def fraction_mod(value, modulus):
+    if modulus == 1:
+        return 0
+    return value.numerator * pow(value.denominator, -1, modulus) % modulus
+
+
+def protected_ray(spec, b, p):
+    """Construct a group by the anchored residue expansion of I5–I6."""
+    fields(spec, "seed level weight order residues")
+    seed = integer(spec["seed"], "ray seed", 1, 4096)
+    start = integer(spec.get("level", 0), "anchor level", 0, 4096)
+    weight = rational(spec.get("weight", 1))
+    order = integer(spec.get("order", 1), "denominator order", 1, 8)
+    if seed % p == 0 or not weight:
+        raise ValueError("use a p-free seed and a nonzero constant ray weight")
+    head = Fraction(weight, seed**order)
+    raw_residues = spec.get("residues", {})
+    prescribed = {prime_key(q): value for q, value in raw_residues.items()}
+    if len(prescribed) != len(raw_residues):
+        raise ValueError("protected residue primes must be distinct")
+    modulus = head.denominator
+    for q in factor(b).keys() | {p}:
+        modulus //= q**depth(modulus, q)
+    target = 0
+    for q, residue in prescribed.items():
+        qpower = q**depth(modulus, q)
+        if qpower == 1:
+            raise ValueError("requested residue needs an available prime power outside bp")
+        if type(residue) is not int or not 0 <= residue < qpower:
+            raise ValueError("a protected residue must be in its prime-power residue range")
+        other = modulus // qpower
+        target += residue * other * pow(other, -1, qpower)
+    target %= modulus
+    if modulus > 4096:
+        raise SearchLimit("protected ray modulus exceeds 4096")
+
+    def index(level):
+        n = seed * p**level
+        if n > 4096 or n * b.bit_length() > 10_000:
+            raise SearchLimit("protected ray index or denominator growth exceeds the exact computation cap")
+        return n
+
+    scaled_head = modulus * head
+
+    def residue(level):
+        n = index(level)
+        if modulus == 1:
+            return 0
+        scale = pow(p, level * order, modulus) * pow(b, n, modulus)
+        return fraction_mod(scaled_head, modulus) * pow(scale, -1, modulus) % modulus
+
+    reachable = {residue(start): (start,)}
+    for level in range(start + 1, start + modulus):
+        if target in reachable:
+            break
+        step = residue(level)
+        for r, levels in list(reachable.items()):
+            reachable.setdefault((r + step) % modulus, levels + (level,))
+    levels = reachable[target]
+    indices = [index(level) for level in levels]
+    value = sum((Fraction(weight, n**order * b**n) for n in indices), Fraction(0))
+    actual = fraction_mod(modulus * value, modulus)
+    expected = valuation(head, p) - levels[-1] * order
+    retained = depth(value.denominator, p)
+    if actual != target or not value or valuation(value, p) != expected:
+        raise AssertionError("selective CRT group certificate failed")
+    return {"status": "verified", "evidence": "Finite certificate",
+            "source": PHASE39 + "w1-partitions-states-sol.md", "levels": levels, "indices": indices,
+            "value": value, "modulus": modulus, "target_residue": target, "actual_residue": actual,
+            "prescribed_residues": prescribed, "protected_prime": p,
+            "protected_valuation": expected, "retained_depth": retained,
+            "scope": "One anchored group of original terms on a constant-weight ray."}
+
+
+def protect(spec):
+    fields(spec, "p b components block cyclotomic ray target encoding")
+    source = {"source": FRONTIER_NOTE, "theorem": "F-1 / CR-01"}
+    if "target" in spec or spec.get("encoding", "canonical") != "canonical":
+        return dict(source, status="unsupported", reason_kind="policy_refusal",
+                    reason="Classification requires a canonical finite sum specified by its own ray components.")
+    p = prime_key(integer(spec["p"], "protected prime", 2))
+    b = integer(spec["b"], "radix", 2)
+    if b % p == 0:
+        return dict(source, status="rejected", reason_kind="hypothesis_failed",
+                    reason="The protected prime must be coprime to the radix.")
+    if "ray" in spec:
+        if any(key in spec for key in ("components", "block", "cyclotomic")):
+            raise ValueError("give one protected CRT ray or one finite CR-01 instance")
+        try:
+            return protected_ray(spec["ray"], b, p)
+        except SearchLimit as error:
+            return dict(source, status="unsupported", reason_kind="no_checker", reason=str(error))
+    if p == 2:
+        return dict(source, status="rejected", reason_kind="hypothesis_failed",
+                    reason="F-1 and CR-01 require an odd prime.")
+    if ("components" in spec) == ("block" in spec):
+        raise ValueError("specify either components or a block (K, K']")
+    if "cyclotomic" in spec and type(spec["cyclotomic"]) is not bool:
+        raise ValueError("cyclotomic must be Boolean")
+    if "block" in spec:
+        first, last = spec["block"]
+        first = integer(first, "K", 0, 9999)
+        last = integer(last, "K'", first + 1, 10_000)
+        rows = [(m, Fraction(1)) for m in range(first + 1, last + 1) if m % p]
+    else:
+        rows = [(integer(m, "component index", 1, 10_000), rational(a)) for m, a in spec["components"]]
+        if len({m for m, _ in rows}) != len(rows):
+            raise ValueError("component indices must be distinct")
+        rows = sorted((m, a) for m, a in rows if a)
+    if not rows:
+        return dict(source, status="established", evidence="Paper proof", classification="nonnormal",
+                    reason="The specified finite sum is zero.", radix=b, p=p, components=rows)
+    criterion = unique_minimum(rows, p)
+    scale = rows[-1][0]
+    within_cell_budget = p <= 127 and scale <= 2048 and (p - 1) * scale <= 4096
+    check = spec.get("cyclotomic", True)
+    cells = {"status": "unsupported", "reason_kind": "no_checker",
+             "reason": "Cyclotomic calculation skipped or outside the automatic bounds."}
+    classification = "normal" if criterion["status"] == "verified" else None
+    if check and within_cell_budget:
+        cells = cyclotomic_cells(b, p, rows)
+        resonances = [cell["u"] for cell in cells["cells"] if cell["resonant"]]
+        if resonances and classification == "normal":
+            raise AssertionError("F-1 witness contradicts exact CR-01 cells")
+        cells.update(status="verified", resonant_cells=resonances,
+                     nonresonant=not resonances, evidence="Finite certificate")
+        classification = "nonnormal" if resonances else "normal"
+    return dict(source, status="established" if classification else "unsupported",
+                reason_kind=None if classification else "no_checker",
+                evidence="Paper proof" if classification else "Finite certificate",
+                classification=classification, radix=b, p=p, components=rows,
+                unique_minimum=criterion, cyclotomic=cells,
+                scope="Classification of the specified fixed finite ray sum in the construction radix.")
+
+
+def raw_window(values, width):
+    if not isinstance(values, (list, tuple)) or len(values) != width:
+        raise ValueError("each arrival window must match the specified width")
+    return tuple(integer(a, "raw arrival", 0, 10**128) for a in values)
+
+
+def packed_arrivals(word):
+    width = len(word)
+    return sum(a << (width - i - 1) for i, a in enumerate(word))
+
+
+def carry_recovery(spec, default_width):
+    fields(spec, "arrivals incoming")
+    width = integer(len(spec["arrivals"]), "recovery width", 1, 64)
+    if default_width is not None and width != default_width:
+        raise ValueError("recovery window must match width")
+    arrivals = raw_window(spec["arrivals"], width)
+    incoming = integer(spec["incoming"], "incoming carry", 0, 10**128)
+    carry, digits = incoming, 0
+    for i, a in enumerate(reversed(arrivals)):
+        carry, digit = divmod(a + carry, 2)
+        digits |= digit << i
+    scale = 1 << width
+    packed = packed_arrivals(arrivals)
+    truncated = packed // scale
+    correction = (max(0, incoming - digits) + scale - 1) // scale
+    if packed + incoming != digits + scale * carry or carry - truncated != correction:
+        raise AssertionError("finite carry recovery identity failed")
+    return {"status": "verified", "width": width, "V_W": packed, "X": incoming, "D_W": digits,
+            "carry": carry, "truncated_carry": truncated, "recovery": correction}
+
+
+def periodic_naf(weights):
+    weights = rational_vector(weights)
+    length = integer(len(weights), "weight period", 1, 16)
+    if any(w <= 0 or weights[(i + 1) % length] > 2 * w for i, w in enumerate(weights)):
+        return {"status": "rejected", "reason_kind": "hypothesis_failed",
+                "reason": "Weights must be positive and meet the cyclic inequality w[i+1] <= 2*w[i]."}
+    scale = lcm(*(w.denominator for w in weights))
+    costs = [int(w * scale) for w in weights]
+    total = maximum = 0
+    for word in product((0, 1), repeat=length):
+        zero = one = 0
+        for bit, w in zip(word, costs):
+            if bit == 0:
+                zero, one = min(zero, one + w), one + w
+            else:
+                zero, one = zero + w, min(one, zero + w)
+        cost = min(zero, one)
+        total += cost
+        maximum = max(maximum, cost)
+    return {"status": "verified", "weights": weights, "word_count": 1 << length,
+            "kappa": Fraction(total, (1 << length) * sum(costs)),
+            "maximum_normalized_cost": Fraction(maximum, sum(costs)),
+            "source": PHASE39 + "w1-signed-lambert-sol.md"}
+
+
+def window_dual(spec, width):
+    if "pmf" in spec:
+        pmf = {integer(a, "raw arrival", 0, 10**128): unit(mass) for a, mass in spec["pmf"]}
+        if len(pmf) != len(spec["pmf"]) or sum(pmf.values()) != 1:
+            raise ValueError("the raw-arrival pmf needs distinct outcomes with total mass one")
+        pmf = {a: mass for a, mass in pmf.items() if mass}
+        if len(pmf)**width > 65_536:
+            raise SearchLimit("independent pmf expands to more than 65536 cylinders")
+        lower = {word: prod(pmf[a] for a in word) for word in product(pmf, repeat=width)}
+    else:
+        lower = {raw_window(word, width): unit(mass) for word, mass in spec["cylinders"]}
+        if len(lower) != len(spec["cylinders"]):
+            raise ValueError("cylinders must be distinct")
+    mass = sum(lower.values(), Fraction(0))
+    if mass > 1:
+        return {"status": "rejected", "reason_kind": "hypothesis_failed",
+                "reason": "Cylinder lower bounds exceed total mass one."}
+    zero = (0,) * width
+    rows = []
+    for word in lower.keys() | {zero}:
+        ell = lower.get(word, Fraction(0))
+        cost = packed_arrivals(word) >> width
+        rows.append({"arrivals": word, "lower_bound": ell, "cost": cost, "dual_y": cost,
+                     "primal_mass": ell + (1 - mass if word == zero else 0)})
+    dual = sum((row["lower_bound"] * row["dual_y"] for row in rows), Fraction(0))
+    primal = sum((row["primal_mass"] * row["cost"] for row in rows), Fraction(0))
+    if (sum(row["primal_mass"] for row in rows) != 1 or dual != primal
+            or any(row["primal_mass"] < row["lower_bound"] or not 0 <= row["dual_y"] <= row["cost"]
+                   for row in rows)):
+        raise AssertionError("one-sided carry LP certificate failed")
+    return {"status": "verified", "width": width, "lower_carry_mean": dual,
+            "normalization_multiplier": 0, "primal_objective": primal, "dual_objective": dual,
+            "cylinders": sorted(rows, key=lambda row: row["arrivals"]),
+            "law": "independent product of the supplied pmf" if "pmf" in spec else "cylinder lower bounds"}
+
+
+def carry_dual(spec):
+    fields(spec, "width cylinders pmf recovery weights")
+    if not spec.keys() & {"cylinders", "pmf", "recovery", "weights"}:
+        raise ValueError("supply cylinders, a pmf, a recovery window, or periodic weights")
+    if "pmf" in spec and "cylinders" in spec:
+        raise ValueError("choose either cylinder lower bounds or a pmf")
+    width = integer(spec["width"], "width", 1, 64) if "width" in spec else None
+    results = {}
+    if "pmf" in spec or "cylinders" in spec:
+        if width is None:
+            raise ValueError("cylinder and pmf inputs require width")
+        try:
+            results["dual"] = window_dual(spec, width)
+        except SearchLimit as error:
+            results["dual"] = {"status": "unsupported", "reason_kind": "no_checker", "reason": str(error)}
+    if "recovery" in spec:
+        results["recovery"] = carry_recovery(spec["recovery"], width)
+    if "weights" in spec:
+        results["naf"] = periodic_naf(spec["weights"])
+    statuses = {row["status"] for row in results.values()}
+    status = "rejected" if "rejected" in statuses else "unsupported" if "unsupported" in statuses else "verified"
+    return dict(results, status=status, evidence="Finite certificate",
+                source=PHASE39 + "w1-squarefree-closure-sonnet.md")
+
+
+def entropy_rank(spec):
+    fields(spec, "matrix dimensions weights")
+    matrix = spec["matrix"]
+    if not isinstance(matrix, (list, tuple)) or not 1 <= len(matrix) <= 16:
+        raise ValueError("use a matrix with 1 to 16 rows")
+    m = integer(len(matrix[0]), "matrix columns", 1, 12)
+    if any(len(row) != m for row in matrix):
+        raise ValueError("matrix rows must have equal length")
+    matrix = [[integer(x, "matrix entry", -10**128, 10**128) for x in row] for row in matrix]
+    row_sums = list(map(sum, matrix))
+    report = {"source": PHASE39 + "w1-entropy-rank-sonnet.md",
+              "evidence": "Finite certificate", "row_sums": row_sums}
+    if any(row_sums):
+        return dict(report, status="rejected", reason_kind="hypothesis_failed",
+                    reason="Every row must sum to zero.")
+    dimensions = list(map(unit, spec["dimensions"])) if "dimensions" in spec else None
+    if dimensions is not None and len(dimensions) != m:
+        raise ValueError("use one dimension for each column")
+    indices = tuple(range(m))
+    rank = column_rank(matrix, indices)
+    _, independent = reduced_rows(list(zip(*matrix)), len(matrix))
+    norms = [sum(map(abs, row)) for row in matrix]
+    hall = []
+    for size in range(m + 1):
+        for v in combinations(indices, size):
+            complement_rank = column_rank(matrix, sorted(set(indices) - set(v)))
+            required = rank - complement_rank
+            record = {"V": v, "complement_rank": complement_rank, "required": required}
+            if dimensions is not None:
+                record["actual"] = sum((dimensions[i] for i in v), Fraction(0))
+                record["slack"] = record["actual"] - required
+            hall.append(record)
+    violation = next((row for row in hall if row.get("slack", 0) < 0), None)
+    report.update(status="rejected" if violation else "verified",
+                  reason_kind="hypothesis_failed" if violation else None,
+                  rank=rank, independent_rows=independent, row_l1_norms=norms,
+                  carry_budget=prod(norms), independent_row_carry_budget=prod(norms[i] for i in independent),
+                  hall=hall, violation=violation,
+                  dimensions_pass_hall=None if dimensions is None else violation is None,
+                  premise="The independent rows of Ay are jointly uniform, where z_i = x - y_i.")
+    if "weights" in spec:
+        weights = rational_vector(spec["weights"])
+        if len(weights) != m or any(w < 0 for w in weights):
+            raise ValueError("use one nonnegative weight per column")
+        basis = []
+        for i in sorted(indices, key=lambda i: (weights[i], i)):
+            if column_rank(matrix, [*basis, i]) > len(basis):
+                basis.append(i)
+        report["greedy"] = {"basis": basis, "minimum_weight": sum((weights[i] for i in basis), Fraction(0))}
+        if dimensions is not None:
+            report["greedy"]["weighted_dimensions"] = sum(a * b for a, b in zip(weights, dimensions))
+    return report
+
+
 OPERATIONS = {function.__name__: function for function in
-              (templates, match, rewrite, cancel, group, partition, residual, explain)}
+              (templates, match, rewrite, cancel, group, partition, residual, explain,
+               moments, frontier, protect, carry_dual, entropy_rank)}
 
 
 def reject_inexact(token):

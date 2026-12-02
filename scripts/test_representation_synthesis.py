@@ -1,8 +1,8 @@
-"""Controlled Phase 38 corpus. Exact values alone cannot certify a proof route."""
+"""Controlled Phase 38–39 corpus. Exact values alone cannot certify a proof route."""
 
 import ast
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 import json
 from pathlib import Path
 import subprocess
@@ -435,16 +435,296 @@ class SynthesisInterfaceTests(unittest.TestCase):
     def test_proof_module_uses_no_float_literals_and_returns_exact_rationals(self):
         source = Path(synthesis.__file__).read_text(encoding="utf-8")
         tree = ast.parse(source)
-        self.assertFalse(any(isinstance(node, ast.Constant) and type(node.value) is float
-                             for node in ast.walk(tree)))
         for node in ast.walk(tree):
+            if isinstance(node, ast.Constant):
+                self.assertNotIn(type(node.value), {float, complex}, getattr(node, "lineno", None))
+            self.assertNotIsInstance(node, ast.Div)
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                self.assertNotIn(node.func.id, {"float", "round"})
+                self.assertNotIn(node.func.id, {"float", "complex", "round", "eval", "exec", "__import__"})
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+                if isinstance(node.right, ast.UnaryOp) and isinstance(node.right.op, ast.USub):
+                    self.assertIsInstance(node.left, ast.Call)
+                    self.assertEqual(node.left.func.id, "Fraction")
+            if isinstance(node, ast.Import):
+                self.assertLessEqual({a.name for a in node.names}, {"json", "re", "tomllib"})
             if isinstance(node, ast.ImportFrom) and node.module == "math":
                 names = {alias.name for alias in node.names}
-                self.assertFalse(names & {"sqrt", "log", "log2", "log10", "exp", "sin", "cos"})
+                self.assertLessEqual(names, {"factorial", "gcd", "isqrt", "lcm", "prod"})
+            if isinstance(node, ast.ImportFrom):
+                self.assertIn(node.module, {"collections", "fractions", "functools", "itertools", "math", "pathlib"})
         self.assertIsInstance(request("group", family="ln2", indices=[1, 2])
                               ["groups"][0]["value"], Fraction)
+
+
+class Phase39MomentsTests(unittest.TestCase):
+    def test_exact_minimum_support_with_extra_nodes(self):
+        result = request("moments", nodes=["-1/2", "-3/4", "-7/8"], order=1, exact_order=True)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["coefficients"], [3, -2, 0])
+        self.assertEqual((result["minimum_support"], result["vanishing_order"]), (2, 1))
+        self.assertEqual((result["prime_rank"], result["vandermonde_rank"], result["system_rank"]), (1, 1, 2))
+        self.assertEqual(result["bands"]["prefixes"][:2], [0, Fraction(3, 16)])
+        self.assertEqual(result["bands"]["alpha"], Fraction(1, 2))
+        self.assertLess(result["bands"]["band_tail_bound"], Fraction(1, 32))
+
+    def test_general_negative_target_and_odd_denominator_axes(self):
+        negative = request("moments", nodes=["1/2"], coefficients=[-1], target={"2": 1, "3": -1})
+        self.assertEqual(negative["status"], "verified")
+        self.assertLess(negative["bands"]["target_log_enclosure"][1], 0)
+        self.assertEqual(negative["bands"]["alpha"], 1)
+        odd = request("moments", nodes=["1/7", "-1/7", "5/7", "-5/7"],
+                      coefficients=[1, 1, -1, -1], order=1)
+        self.assertEqual(odd["vanishing_order"], 1)
+        self.assertEqual(odd["bands"]["alpha"], Fraction(1, 2))
+        self.assertEqual(odd["bands"]["excluded_odd_node_primes"], [7])
+
+    def test_zero_target_nontrivial_and_empty_series(self):
+        result = request("moments", nodes=["1/4", "-1/2", "-3/8"],
+                         coefficients=[1, 1, -1], target={})
+        self.assertEqual(result["status"], "verified")
+        self.assertIsNotNone(result["bands"]["nonzero_from"])
+        self.assertEqual(result["bands"]["alpha"], 1)
+        empty = request("moments", nodes=["1/4", "1/4"], coefficients=[1, -1], target={})
+        self.assertTrue(empty["identically_zero_series"])
+        self.assertEqual(empty["bands"]["alpha"], 0)
+
+    def test_exact_order_requires_nonzero_next_moment(self):
+        result = request("moments", nodes=["-1/2", "-3/4"], order=0, exact_order=True)
+        self.assertEqual(result["minimum_support"], 1)
+        self.assertEqual(result["vanishing_order"], 0)
+        failure = request("moments", nodes=["-1/2", "-3/4"], coefficients=[3, -2],
+                          order=0, exact_order=True)
+        self.assertEqual(failure["status"], "rejected")
+        self.assertTrue(failure["identity_verified"])
+        self.assertFalse(failure["order_verified"])
+        self.assertNotIn("bands", failure)
+
+    def test_inconsistent_and_unchecked_systems(self):
+        result = request("moments", nodes=["-1/2"], order=1)
+        self.assertEqual(result["status"], "rejected")
+        self.assertEqual((result["system_rank"], result["augmented_rank"]), (1, 2))
+        wrong = request("moments", nodes=["-1/2"], coefficients=[1])
+        self.assertFalse(wrong["identity_verified"])
+        hard = request("moments", nodes=["-1/2"], coefficients=[-1], max_prefix=1)
+        self.assertEqual(hard["status"], "unsupported")
+        self.assertTrue(hard["identity_verified"])
+        self.assertEqual(hard["bands"]["status"], "verified")
+        self.assertFalse(hard["bands"]["tolerance_met"])
+        slow = request("moments", nodes=["-15/16"], coefficients=["-1/4"], max_prefix=1)
+        self.assertIsNone(slow["bands"]["alpha"])
+        self.assertEqual(slow["bands"]["alpha_enclosure"], [Fraction(1, 2), Fraction(1)])
+        with self.assertRaisesRegex(ValueError, "is not prime"):
+            request("moments", nodes=["-1/2"], target={"4": 1})
+
+    def test_wave_one_band_rates(self):
+        for name, order in (("W1-E-Sol", 1), ("W1-EF-Sonnet-K1", 1),
+                            ("W1-EF-Sonnet-K2", 2), ("W1-EF-Sonnet-K3", 3)):
+            with self.subTest(name=name):
+                nodes, coefficients = synthesis.LOG_PRESETS[name]
+                row = request("moments", nodes=nodes, coefficients=coefficients, order=order, exact_order=True)
+                self.assertEqual(row["status"], "verified")
+                self.assertEqual(row["bands"]["zero_bands"], list(range(1, order + 1)))
+                self.assertEqual(row["bands"]["alpha"], Fraction(1, order + 1))
+
+
+class Phase39FrontierTests(unittest.TestCase):
+    def test_native_cc01_clock_and_exact_pareto_dominance(self):
+        result = request("frontier", representations=["Taylor", "CC-01"], N=4, odd_metric="ln_q")
+        taylor, cc = result["rows"]
+        self.assertEqual((taylor["prefix"], cc["prefix"]), (Fraction(131, 192), Fraction(11, 16)))
+        self.assertEqual(taylor["quadruple"], [2, 2, 6, 2])
+        self.assertEqual(cc["quadruple"], [1, 0, 7, 1])
+        self.assertEqual(cc["cutoffs"], [2, 1])
+        self.assertEqual(result["non_dominated"], ["CC-01"])
+        self.assertEqual(taylor["dominated_by"], ["CC-01"])
+        lo, hi = taylor["ln_q_enclosure"]
+        self.assertTrue(Fraction(109, 100) < lo < hi < Fraction(11, 10))
+
+    def test_presets_fit_budget_and_report_nonunit_obstruction(self):
+        result = request("frontier", representations=list(synthesis.LOG_PRESETS),
+                         N=32, mode="bit_budget", orbit_metric="support")
+        self.assertEqual(result["status"], "verified")
+        for row in result["rows"]:
+            self.assertGreaterEqual(row["guaranteed_precision_bits"], 32)
+            self.assertLessEqual(row["error_bound"], Fraction(1, 2**32))
+            self.assertEqual(set(row["template_compatibility"]), {"LS-01", "ST-01", "CC-37", "CR-01"})
+            if row["name"] not in {"Taylor", "CC-01"}:
+                for verdict in row["template_compatibility"].values():
+                    self.assertEqual(verdict["status"], "rejected")
+                    self.assertTrue(all(abs(x.numerator) != 1 for x in verdict["obstructing_nodes"]))
+
+    def test_ties_and_false_ln2_identities(self):
+        equal = {"name": "Same", "nodes": ["-1/2", "3/4"], "coefficients": [-1, 0]}
+        wrong = {"name": "Wrong", "nodes": ["-1/2"], "coefficients": [1]}
+        result = request("frontier", representations=["Taylor", equal, wrong], N=8)
+        self.assertEqual(result["status"], "rejected")
+        self.assertEqual(result["non_dominated"], ["Taylor", "Same"])
+        self.assertEqual(result["dominated"], [])
+        self.assertNotIn("quadruple", result["rows"][2])
+        self.assertEqual(result["rows"][1]["template_compatibility"]["CR-01"]["reason_kind"], "no_checker")
+
+    def test_order_period_minimal_and_shift_does_not_change_it(self):
+        result = request("frontier", representations=["Taylor"], N=17, shift=0)["rows"][0]
+        q, order = result["odd_denominator"], result["period_or_support"]
+        self.assertGreater(q, 1)
+        self.assertEqual(pow(2, order, q), 1)
+        self.assertTrue(all(pow(2, k, q) != 1 for k in range(1, order)))
+        shifted = request("frontier", representations=["Taylor"], N=17, shift=17)["rows"][0]
+        self.assertEqual(shifted["period_or_support"], order)
+        self.assertEqual(shifted["shifted_2adic_depth"], 3)
+
+    def test_budget_exhaustion_does_not_create_frontier_row(self):
+        slow = {"name": "Slow", "nodes": ["-255/256"], "coefficients": ["-1/8"]}
+        result = request("frontier", representations=[slow], N=256, mode="bit_budget")
+        self.assertEqual(result["status"], "unsupported")
+        self.assertEqual(result["non_dominated"], [])
+
+
+class Phase39ProtectTests(unittest.TestCase):
+    def test_q_valuations_can_be_positive_and_use_numerator_primes(self):
+        result = request("protect", p=3, b=2, components=[[1, 5], [2, 50]])
+        self.assertEqual(result["unique_minimum"]["witness"], [5, 1, 1])
+        self.assertEqual(result["unique_minimum"]["candidate_primes"], [5])
+        self.assertEqual(result["status"], "established")
+        self.assertTrue(result["cyclotomic"]["nonresonant"])
+
+    def test_head_block_and_q_dividing_radix(self):
+        result = request("protect", p=3, b=2, block=[0, 8])
+        self.assertEqual(result["unique_minimum"]["witness"], [2, 8, -3])
+        self.assertEqual([m for m, _ in result["components"]], [1, 2, 4, 5, 7, 8])
+        self.assertEqual(result["classification"], "normal")
+
+    def test_excluded_p_and_resonance(self):
+        rows = [[1, 1], [2, "2/3"]]
+        unchecked = request("protect", p=3, b=2, components=rows, cyclotomic=False)
+        self.assertEqual(unchecked["unique_minimum"]["status"], "rejected")
+        self.assertEqual(unchecked["status"], "unsupported")
+        self.assertIsNone(unchecked["classification"])
+        checked = request("protect", p=3, b=2, components=rows)
+        self.assertEqual(checked["classification"], "nonnormal")
+        self.assertEqual(checked["cyclotomic"]["resonant_cells"], [3, 4, 5])
+        fallback = request("protect", p=3, b=10, components=[[1, 1], [2, 2]])
+        self.assertEqual(fallback["classification"], "normal")
+        self.assertEqual(fallback["unique_minimum"]["status"], "rejected")
+
+    def test_invalid_or_unbound_targets(self):
+        self.assertEqual(request("protect", p=3, b=6, block=[0, 2])["status"], "rejected")
+        self.assertEqual(request("protect", p=2, b=3, block=[0, 2])["status"], "rejected")
+        fixed = request("protect", p=3, b=2, block=[0, 12], target="K-LN2")
+        self.assertEqual(fixed["status"], "unsupported")
+        self.assertEqual(fixed["reason_kind"], "policy_refusal")
+        self.assertNotIn("classification", fixed)
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            request("protect", p=3, b=2, components=[[1, 1], [1, -1]])
+
+    def test_selective_crt_anchors_original_terms_and_retains_depth(self):
+        result = request("protect", p=3, b=2, ray={"seed": 5})
+        self.assertEqual(result["levels"], (0, 2))
+        self.assertEqual(result["indices"], [5, 45])
+        self.assertEqual(result["value"], Fraction(1, 5 * 2**5) + Fraction(1, 45 * 2**45))
+        self.assertEqual(result["retained_depth"], 2)
+        self.assertEqual(result["value"].denominator, 9 * 2**45)
+        multi = request("protect", p=3, b=2, ray={"seed": 5, "weight": "1/7", "residues": {"7": 6}})
+        self.assertEqual((multi["modulus"], multi["target_residue"]), (35, 20))
+        self.assertEqual(multi["value"].denominator, 7 * 9 * 2**45)
+        singleton = request("protect", p=3, b=2, ray={"seed": 1})
+        self.assertEqual(singleton["levels"], (0,))
+        self.assertEqual(singleton["value"], Fraction(1, 2))
+
+
+class Phase39CarryTests(unittest.TestCase):
+    def test_cylinder_dual_certifies_primal_optimum(self):
+        result = request("carry_dual", width=2, cylinders=[[[3, 0], "1/3"], [[5, 1], "1/4"]])
+        dual = result["dual"]
+        self.assertEqual(dual["lower_carry_mean"], Fraction(5, 6))
+        self.assertEqual(dual["primal_objective"], dual["dual_objective"])
+        self.assertEqual(dual["normalization_multiplier"], 0)
+        self.assertEqual(dual["cylinders"][0]["primal_mass"], Fraction(5, 12))
+        self.assertTrue(all(row["dual_y"] == row["cost"] for row in dual["cylinders"]))
+
+    def test_iid_pmf_and_infeasible_cylinders(self):
+        result = request("carry_dual", width=2, pmf=[[0, "1/2"], [3, "1/2"]])
+        self.assertEqual(result["dual"]["lower_carry_mean"], Fraction(3, 4))
+        bad = request("carry_dual", width=1, cylinders=[[[2], "2/3"], [[3], "2/3"]])
+        self.assertEqual(bad["status"], "rejected")
+        self.assertNotIn("lower_carry_mean", bad["dual"])
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            request("carry_dual", width=1, cylinders=[[[2], "1/4"], [[2], "1/4"]])
+
+    def test_carry_recovery_including_threshold_and_multiunit_carry(self):
+        for window in product(range(3), repeat=3):
+            raw = sum(a * b for a, b in zip(window, (4, 2, 1)))
+            for incoming in (0, 1, 7, 8, 23):
+                recovery = request("carry_dual", recovery={"arrivals": window, "incoming": incoming})["recovery"]
+                carry, digits = divmod(raw + incoming, 8)
+                self.assertEqual((recovery["carry"], recovery["D_W"]), (carry, digits))
+                self.assertEqual(recovery["recovery"], carry - raw // 8)
+
+    def test_weighted_floors_and_cyclic_inequality(self):
+        for width, expected in ((5, Fraction(19, 64)), (6, Fraction(49, 160)), (7, Fraction(119, 384))):
+            result = request("carry_dual", weights=[1, 1] + [2] * (width - 2))
+            self.assertEqual(result["naf"]["kappa"], expected)
+        scaled = request("carry_dual", weights=["1/3", "1/3", "2/3", "2/3", "2/3"])
+        self.assertEqual(scaled["naf"]["kappa"], Fraction(19, 64))
+        self.assertEqual(request("carry_dual", weights=[3, 1])["naf"]["status"], "rejected")
+
+
+class Phase39EntropyTests(unittest.TestCase):
+    def test_hall_detects_local_deficit_despite_full_total(self):
+        matrix = [[1, -1, 0, 0], [0, 0, 1, -1], [2, -2, 0, 0]]
+        result = request("entropy_rank", matrix=matrix, dimensions=[1, 1, 0, 0])
+        self.assertEqual(result["rank"], 2)
+        self.assertEqual(result["carry_budget"], 16)
+        self.assertEqual(result["independent_row_carry_budget"], 4)
+        self.assertEqual(result["status"], "rejected")
+        self.assertEqual(result["violation"]["V"], (2, 3))
+        self.assertEqual(result["violation"]["slack"], -1)
+
+    def test_greedy_exact_weight_and_all_hall_subsets(self):
+        result = request("entropy_rank", matrix=[[1, -1, 0, 0], [0, 0, 1, -1]],
+                         dimensions=["1/2"] * 4, weights=["2/3", "2/3", 1, "7/8"])
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(len(result["hall"]), 16)
+        self.assertEqual(result["greedy"]["basis"], [0, 3])
+        self.assertEqual(result["greedy"]["minimum_weight"], Fraction(37, 24))
+        self.assertEqual(result["greedy"]["weighted_dimensions"], Fraction(77, 48))
+
+    def test_zero_rows_and_bad_matrix_hypotheses(self):
+        zero = request("entropy_rank", matrix=[[0, 0]], dimensions=[0, 0], weights=[0, 0])
+        self.assertEqual(zero["rank"], 0)
+        self.assertEqual(zero["carry_budget"], 0)
+        self.assertEqual(zero["independent_row_carry_budget"], 1)
+        self.assertEqual(zero["greedy"]["basis"], [])
+        self.assertEqual(request("entropy_rank", matrix=[[1, 1]])["status"], "rejected")
+        with self.assertRaisesRegex(ValueError, "nonnegative"):
+            request("entropy_rank", matrix=[[1, -1]], weights=[-1, 0])
+
+
+class Phase39InterfaceTests(unittest.TestCase):
+    def test_cli_dispatches_all_five_actions_with_exact_json(self):
+        cases = {
+            "moments": ({"nodes": ["-1/2"], "coefficients": [-1]}, "verified"),
+            "frontier": ({"N": 4, "representations": ["CC-01"]}, "verified"),
+            "protect": ({"b": 2, "p": 3, "block": [0, 2]}, "established"),
+            "carry_dual": ({"width": 1, "cylinders": [[[2], "1/3"]]}, "verified"),
+            "entropy_rank": ({"matrix": [[1, -1]], "dimensions": [0, 0]}, "rejected"),
+        }
+        script = Path(synthesis.__file__).with_name("research_tools.py")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "case.json"
+            for action, (spec, status) in cases.items():
+                with self.subTest(action=action):
+                    command = [sys.executable, "-B", str(script), "synthesis", action, str(path)]
+                    path.write_text(json.dumps(spec), encoding="utf-8")
+                    output = subprocess.run(command, text=True, encoding="utf-8", capture_output=True, check=True)
+                    result = json.loads(output.stdout)
+                    self.assertEqual((result["operation"], result["status"]), (action, status))
+                    if action == "carry_dual":
+                        self.assertEqual(result["dual"]["lower_carry_mean"], "1/3")
+                    path.write_text('{"nested":[0.5]}', encoding="utf-8")
+                    bad = subprocess.run(command, text=True, encoding="utf-8", capture_output=True)
+                    self.assertEqual(bad.returncode, 2)
+                    self.assertIn("non-integer JSON number", bad.stderr)
 
 
 if __name__ == "__main__":

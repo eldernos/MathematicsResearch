@@ -493,7 +493,7 @@ def main(argv=None):
     closure.add_argument("--block-length", type=int, default=4)
     closure.add_argument("--signed-density")
     closure.add_argument("--test-simple-normal", action="store_true")
-    synthesis = commands.add_parser("synthesis", help="check exact Phase 38 representation certificates")
+    synthesis = commands.add_parser("synthesis", help="check exact representation certificates")
     actions = synthesis.add_subparsers(dest="action", required=True)
     actions.add_parser("templates", help="list graph templates and registry hypotheses").add_argument("--id")
     explain = actions.add_parser("explain", help="trace routes from a graph node")
@@ -501,6 +501,14 @@ def main(argv=None):
     explain.add_argument("--to")
     for action in ("match", "rewrite", "cancel", "group", "partition", "residual"):
         actions.add_parser(action).add_argument("input", type=Path)
+    for action, summary in (
+        ("moments", "verify or solve exact logarithm moment systems"),
+        ("frontier", "compare exact binary prefix costs"),
+        ("protect", "check finite protected-prime rays and selective CRT groups"),
+        ("carry_dual", "verify carry bounds, recovery and weighted block floors"),
+        ("entropy_rank", "compute Hall inequalities and minimum-weight matroid bases"),
+    ):
+        actions.add_parser(action, help=summary).add_argument("input", type=Path)
     args = parser.parse_args(argv)
 
     try:
