@@ -9,20 +9,29 @@ from math import factorial
 from pathlib import Path
 
 import phase40_cross_track_exploitation_astra as prior
+from phase41_captwo_audit_sol import audit_zero_float
 
 
 def audit():
-    if not __debug__:
-        raise RuntimeError("Run the certificate with assertions enabled")
-    prior.audit(Path(prior.__file__).read_text(encoding="utf-8"))
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    tree = audit_zero_float(Path(__file__))
+    prior_path = Path(prior.__file__)
+    prior.audit(prior_path.read_text(encoding="utf-8"))
     dependency = "phase40_cross_track_exploitation_astra"
     imports = [node for node in tree.body if isinstance(node, ast.Import)
                and any(alias.name == dependency for alias in node.names)]
     assert len(imports) == 1 and len(imports[0].names) == 1
     assert imports[0].names[0].asname == "prior"
     tree.body.remove(imports[0])  # This exact import was separately audited above.
+    helper_imports = [node for node in tree.body if isinstance(node, ast.ImportFrom)
+                      and node.module == "phase41_captwo_audit_sol"]
+    assert len(helper_imports) == 1 and helper_imports[0].level == 0
+    assert [(alias.name, alias.asname) for alias in helper_imports[0].names] == [
+        ("audit_zero_float", None)
+    ]
+    tree.body.remove(helper_imports[0])
     prior.audit(ast.unparse(tree))
+    print("Source AST audit passed: 0 float/complex literals, true divisions, or forbidden references")
+    print("Phase 40 dependency passed its own AST audit")
 
 
 def endpoint(value):
@@ -276,7 +285,15 @@ def packing():
 
 
 def window_budgets():
-    # Rational slack in the large-t trial proof. Logs are needed only at 2.
+    # At t=44 the CRT and product-trim bounds hold. The note proves monotonicity.
+    t = 44
+    u = 1 << t
+    r = 32768 * t
+    band_degree = 64 * r + 128
+    assert F(1, 8) + F(2 * band_degree + 5, u) < 1
+    assert u // (8 * r) // 2 - 3 >= 12000 * t
+    assert 4 * band_degree - 2 * r - 2 >= 12000 * t
+    # Rational slack in the trial proof. Logs are needed only at 2.
     assert F(69,100) < 2*(F(1,3)+F(1,81)) < prior.log_upper(F(2)) < F(7,10)
     assert sum(F(1,factorial(i)) for i in range(6)) + F(7,6*factorial(6)) < F(11,4)
     assert F(11,4)*F(7,10) < 2

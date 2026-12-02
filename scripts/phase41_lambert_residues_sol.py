@@ -6,17 +6,21 @@ from itertools import product
 from math import comb, factorial
 from pathlib import Path
 
+from phase41_captwo_audit_sol import audit_zero_float
+
 
 def audit():
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    tree = audit_zero_float(Path(__file__))
     functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
     names = functions | {
         "F", "Path", "SystemExit", "abs", "all", "any", "comb", "enumerate", "factorial", "int",
-        "isinstance", "len", "max", "min", "print", "product", "range", "sum", "tuple", "zip",
+        "audit_zero_float", "isinstance", "len", "max", "min", "print", "product", "range", "sum",
+        "tuple", "zip",
     }
     imports = {
         "fractions": (("Fraction", "F"),), "itertools": (("product", None),),
         "math": (("comb", None), ("factorial", None)), "pathlib": (("Path", None),),
+        "phase41_captwo_audit_sol": (("audit_zero_float", None),),
     }
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -24,9 +28,6 @@ def audit():
         if isinstance(node, ast.ImportFrom):
             assert node.level == 0
             assert tuple((a.name, a.asname) for a in node.names) == imports[node.module]
-        if isinstance(node, ast.Constant):
-            assert not isinstance(node.value, (float, complex))
-        assert not isinstance(node, ast.Div)
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
             assert isinstance(node.left, ast.Constant) and isinstance(node.left.value, int)
             assert isinstance(node.right, ast.Constant) and isinstance(node.right.value, int)
@@ -39,7 +40,7 @@ def audit():
                 assert fn.attr in {"parse", "walk"}
             else:
                 assert isinstance(fn, ast.Attribute) and fn.attr in {"append", "bit_count", "bit_length", "read_text"}
-    print("AST audit: integer/rational operations and imports only")
+    print("Source AST audit passed: 0 float/complex literals, true divisions, or forbidden references")
 
 
 def power(base, exponent):

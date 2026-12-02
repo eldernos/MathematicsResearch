@@ -6,27 +6,29 @@ from functools import cache
 from math import isqrt, lcm
 from pathlib import Path
 
+from phase41_captwo_audit_sol import audit_zero_float
+
 
 def audit():
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled")
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    tree = audit_zero_float(Path(__file__))
     imports = {"ast", "fractions", "functools", "math", "pathlib"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             assert all(alias.name in imports for alias in node.names)
         if isinstance(node, ast.ImportFrom):
+            assert node.level == 0
+            if node.module == "phase41_captwo_audit_sol":
+                assert [(alias.name, alias.asname) for alias in node.names] == [
+                    ("audit_zero_float", None)
+                ]
+                continue
             assert node.module in imports
             if node.module == "math":
                 assert {alias.name for alias in node.names} <= {"isqrt", "lcm"}
-        if isinstance(node, ast.Constant):
-            assert not isinstance(node.value, (float, complex))
-        assert not isinstance(node, (ast.Div, ast.Pow))
-        if isinstance(node, ast.Call):
-            name = getattr(node.func, "id", getattr(node.func, "attr", None))
-            assert name not in {"float", "complex", "eval", "exec", "compile", "__import__"}
-            if name == "pow":
-                assert len(node.args) == 3
+        assert not isinstance(node, ast.Pow)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "pow":
+            assert len(node.args) == 3
+    print("Source AST audit passed: 0 float/complex literals, true divisions, or forbidden references")
 
 
 def primes(limit):

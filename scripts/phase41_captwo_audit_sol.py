@@ -6,18 +6,31 @@ from fractions import Fraction
 from pathlib import Path
 
 
-def audit_source():
-    source = Path(__file__).read_text(encoding="utf-8")
-    allowed_imports = {"ast", "fractions", "pathlib"}
-    forbidden_names = {"float", "complex", "eval", "exec", "compile", "getattr", "__import__"}
-    nodes = list(ast.walk(ast.parse(source)))
-    for node in nodes:
+def audit_zero_float(path):
+    """Check one source file for forbidden literals, operators, and references."""
+    if not __debug__:
+        raise RuntimeError("Run the exact checks with Python assertions enabled")
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    forbidden = {"float", "complex", "eval", "exec", "compile", "getattr", "__import__"}
+    for node in ast.walk(tree):
         if isinstance(node, ast.Constant):
-            assert type(node.value).__name__ not in {"float", "complex"}
+            assert type(node.value).__name__ not in {"float", "complex"}, node.lineno
+        assert not isinstance(node, ast.Div), path
         if isinstance(node, ast.Name):
-            assert node.id not in forbidden_names
+            assert node.id not in forbidden, node.lineno
+        if isinstance(node, ast.Attribute):
+            assert node.attr not in forbidden, node.lineno
+        if isinstance(node, ast.alias):
+            assert node.name not in forbidden and node.asname not in forbidden, node.lineno
+    return tree
+
+
+def audit_source():
+    tree = audit_zero_float(Path(__file__))
+    allowed_imports = {"ast", "fractions", "pathlib"}
+    nodes = list(ast.walk(tree))
+    for node in nodes:
         if isinstance(node, (ast.BinOp, ast.AugAssign)):
-            assert not isinstance(node.op, ast.Div)
             if isinstance(node.op, ast.Pow):
                 exponent = node.right if isinstance(node, ast.BinOp) else node.value
                 assert isinstance(exponent, ast.Constant)
@@ -206,9 +219,8 @@ def check_windows():
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run the exact checks with Python assertions enabled")
-    print(f"Zero-float AST audit passed on {audit_source()} nodes")
+    print(f"Source AST audit passed on {audit_source()} nodes: "
+          "0 float/complex literals, true divisions, or forbidden references")
     check_matrices()
     print("Matrix stationarity generators, fixed points and Zariski-density witnesses verified")
     print(f"Verified {check_packing()} exact packing cases")
