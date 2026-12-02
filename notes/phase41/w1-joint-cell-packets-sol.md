@@ -8,7 +8,7 @@
 - **Proposed method.** Expand each $p$-adic prefix into successive pole orders. Use the saturated common kernel to specify the Haar part and compute the residue in its torus quotient. Integrate the cell laws along the actual log flow. Use the pole criterion for exact packets and bound their entropy on the intervening gaps.
 - **Independent alternative.** Derive the binary relation directly from integral packets and the normality of one ray on long subcells. For the classical remainder, a direct bound on the number of occupied length-$L$ phase cylinders could bypass reduced denominator height.
 - **Weakest sufficient new theorem.** For J5, a fixed bounded phase alphabet on a fixed positive fraction of aligned starts at every sufficiently large block length would give a strict strong-dimension bound. For arbitrary signed sparse supports, a log-phase law for the packet sign labels in §5 would let one read the word spectra directly on the phase subgroup.
-- **Evidence classification.** **Lean-supported paper proof** uses the cited kernel estimate or registry result. **Paper proof** identifies a written deduction. **External input** is a named theorem used in that deduction. **Finite certificate** is a bounded exact replay. **Open** marks the remaining questions. Cross-model review is not independent human peer review.
+- **Evidence classification.** **Lean-supported paper proof** marks a step carried by a named Lean declaration. Here it applies to the qualitative fixed-support Fourier estimate. **Paper proof** identifies a written deduction, including deductions from registry results. **External input** is a named theorem used in that deduction. **Finite certificate** is a bounded exact replay. **Open** marks the remaining questions. Cross-model review is not independent human peer review.
 
 ## 1. Complete cellwise joint distribution (I1 and I4)
 
@@ -31,7 +31,7 @@ B_{p,a}(u_p)=\frac{1}{1-p^a}\sum_{s\ge a}\frac{(-\ell)^{s-a}}{(s-a)!} M_{p;s,a}(
 
 Here $O_p(1)$ means bounded $p$-adic norm, uniformly in late cells and scales. Expand each exponential through degree $s-1$ and divide by $(mp^j)^s$. The omitted term after division is $(-\ell)^s/s!$ plus a term of valuation tending to infinity with $j$. Indeed $v_p(\ell)\ge1$ for odd $p$ and $\ge2$ for $p=2$, so all exponential coefficients are $p$-integral and degrees $s+1$ and higher have residual valuation at least $v_p(mp^j)$ after division. The polar terms are finite geometric sums in $p^{-a}$, with last factor $(c_m p^{k_p})^{-a}$. The initial $j_0$ corrections and the lower ends of the geometric sums are bounded. Moreover the bounded remainder modulo any fixed $p$-adic precision is eventually affine in $k_p$, since the regular summand is a constant at that precision for all sufficiently large $j$.
 
-**External input.** Mahler's $p$-adic Hermite–Lindemann theorem says the convergent $p$-adic exponential of a nonzero algebraic input in its open convergence disk is transcendental. Here $\ell\ne0$, since its exponential is $b/\zeta$ or $\varepsilon b$, algebraic and different from 1. Thus $\ell$ is transcendental, and powers of it are linearly independent over $\mathbb Q(\zeta)$. [Mahler's 1932 proof, English reprint](https://doi.org/10.4171/DMS/8/18)
+**External input.** Mahler's $p$-adic Hermite–Lindemann theorem says the convergent $p$-adic exponential of a nonzero algebraic input in its open convergence disk is transcendental. Here $\ell\ne0$, since its exponential is $b/\zeta$ or $\varepsilon b$, algebraic and different from 1. Thus $\ell$ is transcendental, and powers of it are linearly independent over $\mathbb Q(\zeta)$. [Mahler, *Ein Beweis der Transzendenz der P-adischen Exponentialfunktion*, J. Reine Angew. Math. 169 (1933), 61–66](https://doi.org/10.1515/crll.1933.169.61)
 
 **Paper proof (lattice and maximal rank).** For a joint cell $u=(u_p)_p$, define
 
@@ -50,11 +50,15 @@ For allowed order sets $J_p$, the maximal jointly normal tuple size is exactly
 
 The upper bound is the number of rational moment rows. For equality take one coordinate per ray, using for each $(p,s)$ exactly $s$ distinct $p$-free seeds in each residue $0,\ldots,\varphi(d_p)-1$ modulo $d_p$. Such seeds exist because $p\nmid d_p$. Within each residue the $c_m$ are distinct in every cell, by their distinct $p$-free parts. The matrix with rows $c_m^{-a}$, $1\le a\le s$, is Vandermonde after factoring $c_m^{-1}$ from each column. The cyclotomic powers in those residues are a basis. The primes give separate row blocks. For order one this recovers GF-234. The lower pole matters even in a single order-two block, where the maximum is $2\varphi(d_p)$. For a specified tuple the joint-normality criterion is full rank on every cell of positive asymptotic mass, as made precise in §3.
 
-**Lean-supported paper proof (law on a joint cell).** Fix a basis $h_1,\ldots,h_\lambda$ of $L_u$ and use it to identify $\mathbb T^r/H_u$ with $\mathbb T^\lambda$. Let $v(u,k)$ be the off-radix part of $(h_i\cdot Z_n)_i\bmod1$, where $Z_n$ is constant on the cell. The quotient of the shifted prefix is exactly $b^n v(u,k)$ once the radix-primary transient has passed. There is a common denominator $Q$ coprime to $b$ for these representatives, uniformly over late cells and scales. At an off-radix pole prime the expansion bounds the denominator of a lattice projection. At every other off-radix prime use the individual denominators of $A_{p,m,s}/m^s$ and $R$. At a radix prime the transient has uniformly bounded length after the latest event since every coefficient has fixed denominator valuation there.
+**Paper proof (law on a joint cell).** Fix a basis $h_1,\ldots,h_\lambda$ of $L_u$ and use it to identify $\mathbb T^r/H_u$ with $\mathbb T^\lambda$. Let $v(u,k)$ be the off-radix part of $(h_i\cdot Z_n)_i\bmod1$, where $Z_n$ is constant on the cell. The quotient of the shifted prefix is exactly $b^n v(u,k)$ once the radix-primary transient has passed. There is a common denominator $Q$ coprime to $b$ for these representatives, uniformly over late cells and scales. At an off-radix pole prime the expansion bounds the denominator of a lattice projection. At every other off-radix prime use the individual denominators of $A_{p,m,s}/m^s$ and $R$. At a radix prime the transient has uniformly bounded length after the latest event since every coefficient has fixed denominator valuation there.
 
 The value $v(u,k)$ is eventually periodic in each $k_p$, with periods that can be taken common over the finitely many cells. Here is an exact residue procedure. At $q^e\parallel Q$ compute $q^e h_i\cdot Z_n\bmod q^e$ locally and divide by $q^e$ to obtain the primary component. For a $q$-ray use the eventually affine bounded remainder above, reducing at sufficient precision to allow for coefficient denominators. For any other $p$-ray clear its fixed $q$-denominator and compute the prefix using $p^j$ modulo a fixed power of $q$ and modulo the order of $b$ at that power. These residues are eventually periodic under multiplication by $p$. The partial sums are periodic after multiplying the summand period by the modulus. Include $R$ in the local residues. Equivalently, compute a rational prefix using any sufficiently late depth vector with the specified period classes and take its off-radix primary components. This procedure allows denominators of rational weights divisible by a pole prime.
 
-On $n\equiv j\bmod B$, where $B=\operatorname{ord}_Q(b)$ (use $B=1$ for $Q=1$), the cell law is Haar on the coset with quotient phase $b^jv(u,k)$. A mode $h\in L_u$ has this exact prefix phase. For $h\notin L_u$, its rational prefix orbit restricted to the progression has denominator tending to infinity and bounded by a fixed power of the cutoff. Its support is fixed and coprime to $b$ after the transient. Apply the kernel-verified fixed-support estimate with base $b^B$. On $[N^\delta,N]$ this gives cancellation uniformly on cell subintervals of length at least $N^\eta$ for any fixed positive $\delta,\eta$. The shifted tails are $O(1/n)$, since the combined coefficients at each index are $O(1/n)$ and the radix factors decay geometrically. They change each fixed Fourier mode by $o(1)$. The limiting Fourier transform is that of the stated coset Haar measure. [Fixed-support estimate](../../NormalityChecker/SmoothOrbit.lean#L207)
+On $n\equiv j\bmod B$, where $B=\operatorname{ord}_Q(b)$ (use $B=1$ for $Q=1$), the cell law is Haar on the coset with quotient phase $b^jv(u,k)$. A mode $h\in L_u$ has this exact prefix phase. For $h\notin L_u$, its rational prefix orbit restricted to the progression has denominator tending to infinity and bounded by a fixed power of the cutoff. Its support is fixed and coprime to $b$ after the transient.
+
+**Lean-supported paper proof (fixed-support Fourier step).** Apply the qualitative estimate with base $b^B$. On $[N^\delta,N]$ this gives cancellation uniformly on cell subintervals of length at least $N^\eta$ for any fixed positive $\delta,\eta$. [Lean declaration: fixed_support_orbit_estimate](../../NormalityChecker/SmoothOrbit.lean#L207)
+
+**Paper proof (passage to the real orbit).** The shifted tails are $O(1/n)$, since the combined coefficients at each index are $O(1/n)$ and the radix factors decay geometrically. They change each fixed Fourier mode by $o(1)$. The limiting Fourier transform is that of the stated coset Haar measure.
 
 Without a stride restriction, average equally over $j\bmod B$. The quotient points form one finite multiplication-by-$b$ orbit, uniform on its distinct points. This finite set need not be a translate of a subgroup. For example the quotient orbit of $1/7$ under $b=2$ is $\{1,2,4\}/7$. The quotient can thus have finite torsion phases even though $H_u$ itself is connected. Using unsaturated generators as defining relations could introduce spurious components. On any fixed stride use the subcycle it visits.
 
@@ -79,7 +83,7 @@ Use circular box discrepancy $D(\mu)=\sup_E|\mu(E)-|E||$, over half-open circula
 
 ## 3. Several primes and the actual prefix spectrum (I5)
 
-**Lean-supported paper proof.** Let $M_p$ be common depth periods for the residuals in §1. Put
+**Paper proof.** Extend the GF-240 log-phase flow using the common depth periods $M_p$ for the residuals in §1. Put
 
 ```math
 \omega_p=(\log p)^{-1},\qquad v_p(x)=\log_p(x/S_p)\pmod{M_p},\qquad
@@ -111,7 +115,7 @@ The accumulation values are the closed essential range on $X$ of this averaged f
 
 ### 4.4. The three scalar dimension pairs
 
-**Lean-supported paper proof.** Use $T_m=T_{3,m,1}$ in base 2. For $F=\sum_m a_m T_m$ choose $C$ clearing the reduced denominators of $a_m/m$. The integer normalization of GF-177/GF-190 is
+**Paper proof.** Use $T_m=T_{3,m,1}$ in base 2. For $F=\sum_m a_m T_m$ choose $C$ clearing the reduced denominators of $a_m/m$. The integer normalization of GF-177/GF-190 is
 
 ```math
 2CF=(3-1)\sum_m (Ca_m/m)\sum_{j\ge0}3^{-j}2^{-m3^j}.
@@ -129,13 +133,15 @@ The first term sums the completed geometric shells. Inside a resonant run $z$ in
 
 - For $T_1+2T_2$, $S=2$ and the resonant interval is $[2,3)$. The pole test is $-1+2/2=0$ there and $-1/3+2/2\ne0$ on $[3,6)$. The extrema of $z$ are $1/4$ at $2$ and $1/2$ at $3$. The pair is **$(1/2,3/4)$**.
 - For $3T_1+2T_2$, $S=2$ and the resonant interval is $[3,6)$, since $-3/3+2/2=0$. The extrema of $z$ are $1/2$ at $3$ and $3/4$ at $2$ or $6$. The pair is **$(1/4,1/2)$**. The same pair holds for $T_1+(2/3)T_2$ by scaling.
-- For $T_{20}+T_{28}+T_{35}$, $S=35$. The pole values on $[35,60),[60,84),[84,105)$ are $2/35,1/42,0$, by evaluating $1/c_{20}+1/c_{28}-1/35$. The run has length 21, and the minimum and maximum past masses are $21/(2\cdot84)=1/8$ at 84 and $21/(2\cdot35)=3/10$ at the shell seam. The pair is **$(7/10,7/8)$**. Both GF-233 upper bounds are attained.
+- For $T_{20}+T_{28}+T_{35}$, $S=35$. The pole values on $[35,60),[60,84),[84,105)$ are $2/35,1/42,0$, by evaluating $1/c_{20}+1/c_{28}-1/35$. The run has length 21, and the minimum and maximum past masses are $21/(2\cdot84)=1/8$ at 84 and $21/(2\cdot35)=3/10$ at the shell seam. The pair is **$(7/10,7/8)$**.
+
+All three scalar pairs attain their respective GF-233 upper bounds for both dimension and strong dimension. The first calculation supersedes GF-234's open remark on the scalar dimensions of $T_1+2T_2$. Registry and ledger updates for these results are pending. Any GF or benchmark status updates follow registration.
 
 The general admissible region alone does not identify a particular example. For these positive scalar sums the resonant atoms approach from the positive side, including any at 0. [GF-177 fixed-cell formula](../phase36/w1-spectra-transfer-sonnet.md#h2-spectrum-rigidity-and-the-sharp-inequality)
 
 ### 4.5. The exact binary joint law
 
-**Lean-supported paper proof.** On $[2\cdot3^k,3\cdot3^k)$ the primitive relation is $(1,2)$; on $[3\cdot3^k,6\cdot3^k)$ it is $(3,2)$. Their completed scalar prefixes are integers after the radix shift. At the first endpoint the initial unshifted prefix is $3/4$, at the second it is $15/8$, and subsequent packets in both cases have scaled value $(2^{3^k}+1)/3^k$, $k\ge1$. This is integral by $v_3(2^{3^k}+1)=k+1$. No new terms enter on either cell. The two local measures are
+**Paper proof.** The GF-233 packet resets give the relations for the pair studied in GF-234. On $[2\cdot3^k,3\cdot3^k)$ the primitive relation is $(1,2)$, and on $[3\cdot3^k,6\cdot3^k)$ it is $(3,2)$. Their completed scalar prefixes are integers after the radix shift. At the first endpoint the initial unshifted prefix is $3/4$, at the second it is $15/8$, and subsequent packets in both cases have scaled value $(2^{3^k}+1)/3^k$, $k\ge1$. This is integral by $v_3(2^{3^k}+1)=k+1$. No new terms enter on either cell. The two local measures are
 
 ```math
 \mu_a=\operatorname{Law}((-2Z,aZ)\bmod1),\quad Z\sim{\rm Haar}(\mathbb T),\qquad a=1,3.
@@ -147,7 +153,7 @@ The vector $(-2,a)$ is primitive and each marginal is uniform on both cells. The
 w\mu_1+(1-w)\mu_3,\qquad \tfrac14\le w\le\tfrac12 .
 ```
 
-Here $w=z(t)$ for the first resonant interval. In particular **$(\dim_J,\operatorname{Dim}_J)=(1,1)$**. With alphabet-of-four normalization the pair is $(1/2,1/2)$. The mutual-information rate spectrum is the singleton **$\{1\}$** bit per binary position, and the two conditional rate spectra are **$\{0\}$**.
+Here $w=z(t)$ for the first resonant interval. In particular **$(\dim_J,\operatorname{Dim}_J)=(1,1)$**, sharpening GF-234's bound $\dim_J\in[1,5/4]$. With alphabet-of-four normalization the pair is $(1/2,1/2)$. The mutual-information rate spectrum is the singleton **$\{1\}$** bit per binary position, and the two conditional rate spectra are **$\{0\}$**.
 
 Given the real orbit coordinate of $T_1$ on one cell, $T_2$ has two equally likely branches from the two preimages of $X=-2Z\bmod1$. In the prefix mixture it has four branches of masses $w/2,w/2,(1-w)/2,(1-w)/2$ for almost every $X$. Branch collisions between different slopes occur only at the four intersections of their lines. The discrete branch entropy is $1+H_2(w)$ bits. Conditioning on length-$L$ words for $T_1$ instead gives an unnormalized conditional entropy tending to $1+H_2(w)+(1-w)H_2(1/3)$. Indeed each $X$ bin maps in each branch to one interval of length $a/(2\cdot 2^L)$ with dyadic half-bin endpoints. For $a=1$ it lies in one output bin. For $a=3$ it splits $1:2$ across two output bins. Within each line the two branches' output bins are disjoint for large $L$. Across the two lines shared grid cells lie within $O(2^{-L})$ of their intersections, so their total mass is $O(2^{-L})$.
 
@@ -177,7 +183,7 @@ Complementing $B$ reverses this sign, and the complement is also attainable as $
 
 ## 5. Slowly growing ray families (I6)
 
-**Lean-supported paper proof.** The following extension uses bounded integer vector weights on a fixed finite set of orders and primes, with $N^{o(1)}$ active $p$-free seeds through $N$ per prime:
+**Paper proof.** Extend the finite-support pole law of §1 and the GF-240 log flow of §3 to bounded integer vector weights on a fixed finite set of orders and primes, with $N^{o(1)}$ active $p$-free seeds through $N$ per prime.
 
 ```math
 F=R+\sum_{p,m,s} A_{p,m,s}\sum_{j\ge0}p^{-sj}b^{-mp^j},

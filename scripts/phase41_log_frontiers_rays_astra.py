@@ -6,26 +6,52 @@ from math import gcd, isqrt, lcm, prod
 from pathlib import Path
 
 
-def audit():
+def audit(source):
     if not __debug__:
         raise RuntimeError("Replay requires assertions")
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
-    functions = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
-    calls = functions | set("F Path RuntimeError abs all any enumerate gcd int isinstance isqrt lcm len list max min next pow print prod range set sorted sum tuple zip".split())
+    tree = ast.parse(source)
+    functions = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    checked_power = functions["power"].body[-1].value if "power" in functions else None
+    calls = set(functions) | set("AssertionError F Path RuntimeError abs all any enumerate gcd isinstance isqrt lcm len list max min next print prod range set sorted sum tuple type zip".split())
     methods = set("append bit_length dump get items parse read_text split walk".split())
     imports = {"fractions": {("Fraction", "F")}, "math": {(s, None) for s in ("gcd", "lcm", "prod", "isqrt")}, "pathlib": {("Path", None)}}
     for n in ast.walk(tree):
         if isinstance(n, ast.Constant):
             assert isinstance(n.value, (int, str)) or n.value is None
-        assert not isinstance(n, ast.Div)
+        assert not isinstance(n, (ast.Div, ast.Pow))
         if isinstance(n, ast.Import):
             assert all(a.name == "ast" and a.asname is None for a in n.names)
         if isinstance(n, ast.ImportFrom):
             assert n.level == 0 and all((a.name, a.asname) in imports[n.module] for a in n.names)
         if isinstance(n, ast.Call):
             f = n.func
-            assert (isinstance(f, ast.Name) and f.id in calls or
-                    isinstance(f, ast.Attribute) and f.attr in methods), ast.dump(f)
+            if isinstance(f, ast.Name) and f.id == "pow":
+                if n is checked_power:
+                    assert not n.keywords and len(n.args) == 2
+                    assert tuple(a.id for a in n.args if isinstance(a, ast.Name)) == ("base", "exponent")
+                else:
+                    assert len(n.args) == 3 and not n.keywords
+                    assert not any(isinstance(a, ast.Starred) for a in n.args)
+                    assert not (isinstance(n.args[2], ast.Constant) and n.args[2].value is None)
+            else:
+                assert (isinstance(f, ast.Name) and f.id in calls or
+                        isinstance(f, ast.Attribute) and f.attr in methods), ast.dump(f)
+
+
+def power(base, exponent):
+    assert type(base) in (int, F) and type(exponent) is int and exponent >= 0
+    return pow(base, exponent)
+
+
+def weighted_factor(x, weight):
+    factor = 1+x
+    if weight < 0:
+        factor = F(factor.denominator, factor.numerator)
+    return power(factor, abs(weight))
+
+
+def floor(q):
+    return q.numerator // q.denominator
 
 
 # Binary depth, odd numerator, cutoff multiplier, logarithm coefficient.
@@ -43,17 +69,17 @@ def val(n, p):
 
 
 def ell(x, m):
-    return sum((F((-1)**(r-1)*x**r, r) for r in range(1, m+1)), F(0))
+    return sum((F(power(-1, r-1)*power(x, r), r) for r in range(1, m+1)), F(0))
 
 
 def prefix(scale):
-    return sum(a*ell(F(j, 2**k), int(h*scale)) for k, j, h, a in NODES)
+    return sum(a*ell(F(j, 1 << k), floor(h*scale)) for k, j, h, a in NODES)
 
 
 def determinant(rows):
     if not rows:
         return 1
-    return sum((-1)**i*x*determinant([r[:i]+r[i+1:] for r in rows[1:]])
+    return sum(power(-1, i)*x*determinant([r[:i]+r[i+1:] for r in rows[1:]])
                for i, x in enumerate(rows[0]))
 
 
@@ -67,13 +93,30 @@ def order(b, q):
     return t
 
 
+def shifted_data(y, shift):
+    shifted = y*(1 << shift)
+    depth = val(shifted.denominator, 2)
+    odd = shifted.denominator >> depth
+    return odd, depth, shifted.numerator.bit_length(), order(2, odd)
+
+
+def enclosed_precision(y):
+    low = 2*sum(F(1, (2*r+1)*power(3, 2*r+1)) for r in range(100))
+    high = low + F(3, power(3, 201))
+    assert (low-y)*(high-y) > 0
+    bits = tuple(floor_log(2, floor(F(1, abs(z-y)))) for z in (low, high))
+    assert bits[0] == bits[1]
+    return bits[0]
+
+
 def frontier():
     primes = (3, 5, 7, 13)
     cols = []
     for k, j, h, a in NODES:
-        vs = [val(2**k+j, p) for p in primes]
-        assert prod(p**v for p, v in zip(primes, vs)) == 2**k+j
-        cols.append([-k]+vs+[F(j, 2**k) if h == 25 else F(0)])
+        numerator = (1 << k)+j
+        vs = [val(numerator, p) for p in primes]
+        assert prod(power(p, v) for p, v in zip(primes, vs)) == numerator
+        cols.append([-k]+vs+[F(j, 1 << k) if h == 25 else F(0)])
     rows = list(zip(*cols))
     assert [sum(c*a for c, (_, _, _, a) in zip(r, NODES)) for r in rows] == [1, 0, 0, 0, 0, 0]
     assert determinant(rows) == F(1, 128)
@@ -81,18 +124,15 @@ def frontier():
         assert any(sum(r[i]*NODES[i][3] for i in range(6) if (mask >> i) & 1) for r in rows[:5])
     assert prefix(F(1, 25)) == 0
     assert prefix(F(1, 18)) > 0 and prefix(F(1, 16)) > 0
-    assert sum(F(abs(a)*j*j, 2**k*(2**k-abs(j))) for k, j, h, a in NODES) < F(1, 2)
-    slow = F(5, 512)**18
-    assert all(F(abs(j), 2**k)**h < slow for k, j, h, a in NODES if k != 9)
-    assert slow*2**120 < 1 and max(k*h for k, j, h, a in NODES) == 195
+    assert sum(F(abs(a)*j*j, (1 << k)*((1 << k)-abs(j))) for k, j, h, a in NODES) < F(1, 2)
+    slow = power(F(5, 512), 18)
+    assert all(power(F(abs(j), 1 << k), h) < slow for k, j, h, a in NODES if k != 9)
+    assert slow*(1 << 120) < 1 and max(k*h for k, j, h, a in NODES) == 195
     y = prefix(1)
-    depth = val(y.denominator, 2)
-    q = y.denominator >> depth
-    low = 2*sum(F(1, (2*r+1)*3**(2*r+1)) for r in range(100))
-    high = low + F(3, 3**201)
-    assert (low-y)*(high-y) > 0
-    assert all(2**123*abs(z-y) < 1 < 2**124*abs(z-y) for z in (low, high))
-    assert (q, depth, (y*2**120).numerator.bit_length(), order(2, q)) == (17017, 192, 206, 120)
+    step_one = (enclosed_precision(y), *shifted_data(y, 120))
+    assert step_one == (123, 17017, 72, 206, 120)
+    band_end = max(h for _, _, h, _ in NODES if prefix(F(1, h)))
+    assert band_end == 18
     count = 0
     for n in range(1, 13):
         y = prefix(n)
@@ -102,8 +142,9 @@ def frontier():
                 diff = p*y-z
                 assert diff.denominator % p and diff.numerator % p == 0
                 count += 1
-    print("G1-G3: surviving band (0,18], exact residue tests", count,
-          "step 1: precision 123, odd 17017, shifted depth 72, numerator bits 206, period 120")
+    print(f"G1-G3: six-node surviving band (0,{band_end}], exact residue tests {count}")
+    print("Six-node step 1 (precision, odd denominator, shifted depth, numerator bits, period):",
+          step_one)
 
 
 def local_and_groups():
@@ -113,11 +154,11 @@ def local_and_groups():
     for n in range(1, 17):
         x = F(1, 6)
         assert ell(x, 2*n)+ell(-x, 2*n) == ell(-x*x, n)
-    def_rows = [sum(a*F((-1)**(r-1)*F(j, 2**k)**r, r) for k, j, h, a in NODES)
-                - F(2, r*64**r) for r in range(1, 33)]
+    def_rows = [sum(a*F(power(-1, r-1)*power(F(j, 1 << k), r), r) for k, j, h, a in NODES)
+                - F(2, r*power(64, r)) for r in range(1, 33)]
     assert sum(def_rows[:6]) > 0 and all(z > 0 for z in def_rows[6:])
     assert sum(def_rows[:4]) > 0 and min(def_rows[4:6]) > 0
-    assert 82*3**7 > (2+sum(abs(a) for k, j, h, a in NODES if k != 7))*2**7
+    assert 82*power(3, 7) > (2+sum(abs(a) for k, j, h, a in NODES if k != 7))*(1 << 7)
     # Positive helper bank, including a nontrivial closure of the initial six rows.
     X = 6
     z = sum(def_rows[:X])
@@ -132,7 +173,7 @@ def local_and_groups():
             helpers += [m, 2*m]
         for mask in range(1 << len(helpers)):
             selected = [m for i, m in enumerate(helpers) if (mask >> i) & 1]
-            new = z+sum(F(1, m*64**m) for m in selected)
+            new = z+sum(F(1, m*power(64, m)) for m in selected)
             if new.denominator % p:
                 used += selected
                 z = new
@@ -150,7 +191,7 @@ def local_and_groups():
     half = len(labels)//2
     assert 2*H <= p and stride*(2*H-1) <= 4*T
     assert len(labels) > H//3 and half*(len(labels)-half)+1 >= p
-    print("G4-G6: simultaneous 2,3 depths; exact equal-slope collapse; positive helpers", used)
+    print("G4 and G6: simultaneous 2,3 depths; exact equal-slope collapse; positive helpers", used)
 
 
 WIDE = ((5,-1,24,-183), (5,1,24,18), (6,1,24,-180), (7,-3,24,-172),
@@ -159,42 +200,49 @@ WIDE = ((5,-1,24,-183), (5,1,24,18), (6,1,24,-180), (7,-3,24,-172),
 
 
 def wider_frontier():
-    values = [(F(j, 2**k), h, a) for k, j, h, a in WIDE]
-    assert prod((1+x)**a for x, h, a in values) == 2
+    values = [(F(j, 1 << k), h, a) for k, j, h, a in WIDE]
+    assert prod(weighted_factor(x, a) for x, h, a in values) == 2
     # Meet in the middle: exclude every nonempty zero-log subpacket.
     sides = []
     for half in (values[:6], values[6:]):
-        sides.append([prod((1+x)**a for i, (x, h, a) in enumerate(half) if mask >> i & 1)
+        sides.append([prod(weighted_factor(x, a) for i, (x, h, a) in enumerate(half) if mask >> i & 1)
                       for mask in range(64)])
     assert sum(u*v == 1 for u in sides[0] for v in sides[1]) == 1
     assert sum(a*x for x, h, a in values if h == 24) == 0
     assert sum(a*ell(x, h//12) for x, h, a in values) == F(18573, 32768)
-    assert sum(F(abs(a)*abs(x)**(1+h//11), 1-abs(x)) for x, h, a in values) < F(1, 2)
+    assert sum(F(abs(a)*power(abs(x), 1+h//11), 1-abs(x)) for x, h, a in values) < F(1, 2)
     # At every t <= 1/10, all schedules with one bit of termwise precision
     # include at least this many terms at each node.
     residual = F(0)
     for x, h, a in values:
         m = 0
-        while abs(x)**(m+1)*2**10 >= 1:
+        while power(abs(x), m+1)*(1 << 10) >= 1:
             m += 1
-        residual += F(abs(a)*abs(x)**(m+1), (m+1)*(1-abs(x)))
+        residual += F(abs(a)*power(abs(x), m+1), (m+1)*(1-abs(x)))
     assert residual < F(1, 2)
-    shallow = [a*F(j,2**k) for k,j,h,a in WIDE if k < 8]
+    shallow = [a*F(j, 1 << k) for k, j, h, a in WIDE if k < 8]
+    assert [128*z for z in shallow] == [732, 72, -360, 516]
     assert all(sum(y for i,y in enumerate(shallow) if mask >> i & 1)
                for mask in range(1, 1 << len(shallow)))
-    assert max(abs(x)**h for x, h, a in values) == F(1, 2**120)
-    tied = [(x, h, a) for x, h, a in values if abs(x)**h == F(1, 2**120)]
+    slow = max(power(abs(x), h) for x, h, a in values)
+    precision_slope = floor_log(2, slow.denominator)
+    assert precision_slope == 120 and slow == F(1, 1 << precision_slope)
+    tied = [(x, h, a) for x, h, a in values if power(abs(x), h) == slow]
     assert all(h % 2 == 0 for x, h, a in tied)
     assert sum(F(a*x, h*(1+x)) for x, h, a in tied) > 0
-    assert max(k*h for k, j, h, a in WIDE) == 192
-    assert sum(F(a,h) for k,j,h,a in WIDE if k*h == 192) == F(-17,2)
+    depth_slope = max(k*h for k, j, h, a in WIDE)
+    assert depth_slope == 192
+    assert sum(F(a,h) for k,j,h,a in WIDE if k*h == depth_slope) == F(-17,2)
     y = sum(a*ell(x, h) for x, h, a in values)
-    q = y.denominator >> val(y.denominator, 2)
-    assert (q, val(y.denominator, 2), (2**120*y).numerator.bit_length(), order(2,q)) == (1155,193,203,60)
-    low = 2*sum(F(1, (2*r+1)*3**(2*r+1)) for r in range(100))
-    assert all(2**121*abs(z-y) < 1 < 2**122*abs(z-y) for z in (low, low+F(3,3**201)))
-    assert (low-y)*(low+F(3,3**201)-y) > 0
-    print("G1-G4: twelve-node full odd rate 1/10, shifted limsup 3/5, step 1 period 60")
+    step_one = (enclosed_precision(y), *shifted_data(y, precision_slope))
+    assert step_one == (121, 1155, 73, 203, 60)
+    band_end = max(h for _, h, _ in values if sum(a*ell(x, m//h) for x, m, a in values))
+    odd_rate = F(band_end, precision_slope)
+    shifted_rate = F(depth_slope-precision_slope, precision_slope)
+    assert (odd_rate, shifted_rate) == (F(1, 10), F(3, 5))
+    print("G1-G4: twelve-node full odd rate", odd_rate, "shifted depth limsup", shifted_rate)
+    print("Twelve-node step 1 (precision, odd denominator, shifted depth, numerator bits, period):",
+          step_one)
 
 
 def ceil_log(b, n):
@@ -216,31 +264,41 @@ MIXED = (
 
 
 def mixed_frontier():
-    values = [(F(j, d*2**k), h, a) for d,k,j,h,a in MIXED]
-    assert prod((1+x)**a for x,h,a in values) == 2
+    values = [(F(j, d*(1 << k)), h, a) for d, k, j, h, a in MIXED]
+    assert prod(weighted_factor(x, a) for x, h, a in values) == 2
     # The empty subset supplies the unique product-one subset.
-    halves = [[prod((1+x)**a for i,(x,h,a) in enumerate(half) if mask >> i & 1)
+    halves = [[prod(weighted_factor(x, a) for i, (x, h, a) in enumerate(half) if mask >> i & 1)
                for mask in range(1 << len(half))] for half in (values[:7], values[7:])]
     reciprocals = {F(1,u) for u in halves[0][1:]}
     assert 1 not in reciprocals and 1 not in halves[1][1:]
     assert not any(v in reciprocals for v in halves[1])
     assert sum(a*x for x,h,a in values if h == 24) == 0
-    assert sum(F(abs(a)*abs(x)**(h//12+1),1-abs(x)) for x,h,a in values) < F(1,2)
-    assert max(abs(x)**h for x,h,a in values) == F(1,2**120)
-    assert all(h % 2 == 0 for x,h,a in values if abs(x)**h == F(1,2**120))
-    assert sum(F(a*x,h*(1+x)) for x,h,a in values if abs(x)**h == F(1,2**120)) == F(2738381,2796200)
-    assert max(k*h for d,k,j,h,a in MIXED) == 192
-    assert sum(F(a,h) for d,k,j,h,a in MIXED if k*h == 192) == F(13,2)
+    assert sum(F(abs(a)*power(abs(x), h//12+1), 1-abs(x)) for x, h, a in values) < F(1, 2)
+    slow = max(power(abs(x), h) for x, h, a in values)
+    precision_slope = floor_log(2, slow.denominator)
+    assert precision_slope == 120 and slow == F(1, 1 << precision_slope)
+    tied = [(x, h, a) for x, h, a in values if power(abs(x), h) == slow]
+    assert all(h % 2 == 0 for x, h, a in tied)
+    assert sum(F(a*x, h*(1+x)) for x, h, a in tied) == F(2738381, 2796200)
+    binary_slope = max(k*h for d, k, j, h, a in MIXED)
+    ternary_slope = max(h for d, k, j, h, a in MIXED if d == 3)
+    assert (binary_slope, ternary_slope) == (192, 6)
+    assert sum(F(a,h) for d,k,j,h,a in MIXED if k*h == binary_slope) == F(13,2)
     assert sum(F(a,h) for d,k,j,h,a in MIXED if d == 3) == 30
-    assert sum(F(9,8)**r * F(1,prod(range(1,r+1))) for r in range(6)) > 3
+    assert sum(power(F(9, 8), r) * F(1, prod(range(1, r+1))) for r in range(6)) > 3
     y = sum(a*ell(x,h) for x,h,a in values)
-    q = y.denominator >> val(y.denominator,2)
-    assert (q,val(y.denominator,2),(2**120*y).numerator.bit_length(),order(2,q)) == (93555,193,209,1620)
+    step_one = shifted_data(y, precision_slope)
+    assert step_one == (93555, 73, 209, 1620)
     n = 36
     y = sum(a*ell(x, n*h) for x, h, a in values)
-    assert val(y.denominator, 2) == 192*n+val(n, 2)+1
-    assert val(y.denominator, 3) == 6*n+val(n, 3)-1
-    print("G3-G4: mixed good rate 1/10; synchronized exceptional 3-slope 6 and binary slope 192")
+    assert val(y.denominator, 2) == binary_slope*n+val(n, 2)+1
+    assert val(y.denominator, 3) == ternary_slope*n+val(n, 3)-1
+    band_end = max(h for _, h, _ in values if sum(a*ell(x, m//h) for x, m, a in values))
+    good_rate = F(band_end, precision_slope)
+    assert good_rate == F(1, 10)
+    print("G3-G4: mixed good rate", good_rate, "synchronized exceptional 3-slope",
+          ternary_slope, "and binary slope", binary_slope)
+    print("Mixed step 1 (odd denominator, shifted depth, numerator bits, period):", step_one)
 
 
 def floor_log(b, n):
@@ -248,27 +306,47 @@ def floor_log(b, n):
 
 
 def gaps():
-    # Compute floor(b^L S_next) from the previous cleared residue, modulo b^(L-L0).
-    for b, c, d, p, s in ((5, 3, 5, 7, 1), (16, 3, 16, 3, 1), (6, 1, 2, 5, 2)):
-        L0, y = 1, F(c, d)
+    cases = ((5, 3, 5, 7, 1, 1), (16, 3, 16, 3, 1, 1), (6, 1, 2, 5, 2, 1),
+             (12, -3, 8, 5, 1, 2), (12, -3, 8, 5, 1, 3))
+    checked = 0
+    for b, c, d, p, s, m in cases:
+        primes = [l for l in range(2, d+1) if d % l == 0
+                  and all(l % i for i in range(2, isqrt(l)+1))]
+        tau = max(F(val(d, l), val(b, l)) for l in primes)
+        ratio = F(d, abs(c))
+        assert 1 < power(ratio, tau.denominator) < power(b, tau.numerator)
+        assert power(b, tau.numerator) < power(ratio, p*tau.denominator)
+
+        M, Q, r = m, 1, 0
+        y = power(F(c, d), M)
+        L0 = -floor(-tau*M)
+        p_step = power(p, s)
         for j in range(4):
-            M = p**j
-            L = p*L0
-            Q = p**(s*j)
-            r = (b**L0*Q*y)
-            assert r.denominator == 1
-            r = r.numerator % Q
-            num = p**s*b**(L-L0)*r + c**(p*M)*(b**L//d**(p*M))
-            y += F(c**(p*M), d**(p*M)*Q*p**s)
-            quotient, modulus = num//(Q*p**s), b**(L-L0)
-            assert quotient % modulus == int(b**L*y) % modulus
+            M *= p
+            L = -floor(-tau*M)
+            modulus = power(b, L-L0)
+            scale = power(b, L)
+            denominator = power(d, M)
+            assert scale % denominator == 0
+            num = p_step*modulus*r + power(c, M)*(scale//denominator)
+            Q *= p_step
+            quotient, r = num//Q, num % Q
+
+            y += F(power(c, M), denominator*Q)
+            direct = scale*y
+            assert quotient % modulus == floor(direct) % modulus
+            cleared = Q*direct
+            assert cleared.denominator == 1 and r == cleared.numerator % Q
             if c % p:
-                assert val((b**L*y).denominator, p) == s*(j+1)
+                assert direct.denominator == Q == power(p, s*(j+1))
             else:
-                assert (b**L*y).denominator == 1
+                assert direct.denominator == 1
+            if c < 0 and m % 2:
+                assert direct < 0 and direct.denominator > 1  # Flooring changes the digit slab.
             L0 = L
-    assert 5**7 > 3**10 and 16**2 > 3**5
-    print("H1-H2: 12 uncovered-window integers, unit poles and BA-111 integral resets")
+            checked += 1
+    assert power(5, 7) > power(3, 10) and power(16, 2) > power(3, 5)
+    print(f"H1-H2: {checked} singleton uncovered-window integers and reset residues")
 
 
 def block_constants(b, p, K, length):
@@ -280,27 +358,27 @@ def block_constants(b, p, K, length):
                    and all(q % d for d in range(2, isqrt(q)+1))
                    and sum(val(m, q) == max(val(u, q) for u in M) for m in M) == 1)
     D = lcm(*M)
-    C = D//b**val(D, b)
+    C = D//power(b, val(D, b))
     T = order(b, C)
     A, B = 0, 0
     # Work modulo a power larger than the archimedean norm bound.
     for w in range(S, p*S):
         offsets = [floor_log(p, w//m) for m in M]
         U = max(offsets)
-        size = 2*len(M)*D*p**U
-        exponent = ceil_log(p, size**2+1)
-        mod = p**exponent
-        omega = pow(pow(b, -1, mod), p**exponent, mod)
-        z = sum((1 if b == 2 else 2)*(D//m)*p**(U-e)*pow(omega, m, mod)
+        size = 2*len(M)*D*power(p, U)
+        exponent = ceil_log(p, size*size+1)
+        mod = power(p, exponent)
+        omega = pow(pow(b, -1, mod), mod, mod)
+        z = sum((1 if b == 2 else 2)*(D//m)*power(p, U-e)*pow(omega, m, mod)
                 for m, e in zip(M, offsets)) % mod
         assert z
         v = val(z, p)
         A, B = max(A, v-U), max(B, U)
         k = max(1, v+1)
         # Independently accumulate the scaled prefix modulo p^(k+U+1).
-        modulus = p**(k+U+1)
+        modulus = power(p, k+U+1)
         inv = pow(b, -1, modulus)
-        residue = sum((1 if b == 2 else 2)*(D//m)*p**(k+U-i)*pow(inv, m*p**i, modulus)
+        residue = sum((1 if b == 2 else 2)*(D//m)*power(p, k+U-i)*pow(inv, m*power(p, i), modulus)
                       for m, e in zip(M, offsets) for i in range(k+e+1)) % modulus
         assert residue and val(residue, p) == v
     return witness, T, A, B
@@ -315,17 +393,30 @@ def block_replay():
                 result = block_constants(b, p, K, length)
                 if result:
                     checked += 1
-        example = block_constants(b, p, 12, 4)
-        q, T, A, B = example
-        J = 1024
-        assert J >= max(128, 16, 8*(A+2), 2*B)
-        assert 100*p*p*(T+1)*(J+2)**3*100 < p**(J//16)
-        print("H3-H4: radix", b, "nonempty blocks", checked, "(12,16] q,T,A,B", example,
-              "uniform discrepancy < 1/100 from N=16*p^1024")
+        K, length, J, target = 12, 4, 1024, F(1, 100)
+        S = K+length
+        example = block_constants(b, p, K, length)
+        _, T, A, B = example
+        assert J >= max(128, S, 8*(A+2), 2*B)
+        assert F(100*p*p*(T+1)*power(J+2, 3), power(p, J//16)) < target
+        print(f"H3-H4: radix {b} nonempty blocks {checked} ({K},{S}] q,T,A,B {example}",
+              f"uniform discrepancy < {target} from N={S}*p^{J}")
 
 
 if __name__ == "__main__":
-    audit()
+    audit(Path(__file__).read_text(encoding="utf-8"))
+    for snippet in ("2**-1", "pow(2, -1)", "1/2", "0.5", "float(1)"):
+        try:
+            audit(snippet)
+        except AssertionError:
+            continue
+        raise AssertionError(snippet)
+    try:
+        power(2, -1)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("negative exponent accepted")
     frontier()
     wider_frontier()
     mixed_frontier()

@@ -181,14 +181,6 @@ def derivative_tests():
                     head = (head+c*pow(t, 3, d)*pow(b, -t, d)) % d
                     for modulus, tab in local_tables.items():
                         assert head % modulus == tab[(k-1) % len(tab)][i]
-    zero_sides = Counter()
-    head = 0
-    for k in range(1, 13):
-        for t, c, w, side in rows("euler", k):
-            head = (head + t*c*pow(2, -t, 3)) % 3
-            if head == 0:
-                zero_sides[w, side] += w
-    assert zero_sides == {(1, 1): 6, (2, 1): 4, (2, -1): 4}
     for stride in (1, 2):
         print("euler d=5, stride", stride, *words(law("euler", 2, 5, [(1, 1)], stride)[0], 2, 5, 2))
     polynomial = [(10, 1)]
@@ -207,6 +199,52 @@ def derivative_tests():
     aligned = direct("euler", 2, 17, polynomial, 2, 2, stretch=8)
     assert tuple(102*f for f in aligned) == (29, 22, 22, 29)
     print("D^10 E(1/256)/17: overlapping triples", *triples, "aligned pairs", *aligned)
+
+
+def mixed_one_frequency():
+    d = 3
+    period = order(2, d)
+    row_period = 2*lcm(d, period)
+
+    # The cube head stays at zero. Its two signs have equal unit-length intervals.
+    cube_sides = Counter()
+    for k in range(1, row_period+1):
+        for t, c, w, side in rows("cube", k):
+            assert t*c % d == 0 and w == 1
+            cube_sides[side] += 1
+    assert cube_sides[1] == cube_sides[-1] and cube_sides[1] > 0
+
+    head = total = 0
+    zero_sides = Counter()
+    for k in range(1, row_period+1):
+        for t, c, w, side in rows("euler", k):
+            head = (head + t*c*pow(2, -t, d)) % d
+            total += w
+            if head == 0:
+                zero_sides[w, side] += w
+            else:
+                assert {head*pow(2, i, d) % d for i in range(period)} == {1, 2}
+    assert head == 0 and total == 36
+    assert zero_sides == {(1, 1): 6, (2, 1): 4, (2, -1): 4}
+
+    # (a, b) denotes a + b*sqrt(3). Integrate max(0, 1-sqrt(3)*x)
+    # over the Euler distance x, uniform on [0, width].
+    rational, radical = Fraction(1, 2), Fraction(0)
+    for (weight, side), count in zero_sides.items():
+        width = Fraction(weight, 3)
+        if 3*width*width <= 1:
+            wins = (1, -width*Fraction(1, 2))
+        else:
+            wins = (0, Fraction(1, 6*width))
+        bias_weight = Fraction(-side*count, 2*total)
+        rational += bias_weight*wins[0]
+        radical += bias_weight*wins[1]
+    fractional = (rational, radical)
+    magnitude = (1-rational, -radical)
+    assert fractional == (Fraction(5, 12), Fraction(1, 72))
+    assert magnitude == (Fraction(7, 12), Fraction(-1, 72))
+    print(f"Mixed derivative one-frequency (a, b) for a + b*sqrt(3): "
+          f"fractional part ({rational}, {radical}), magnitude ({magnitude[0]}, {magnitude[1]})")
 
 
 def lattice_test(hexagonal):
@@ -257,7 +295,8 @@ def actual_binary_prefix():
     assert low == high < 0
     bits = format(low % (1 << digits), "0" + str(digits) + "b")
     pairs = Counter(bits[i:i+2] for i in range(digits-1))
-    print("actual 4096-bit fractional prefix, overlapping counts", sorted(pairs.items()))
+    print(f"Finite sanity check: {digits}-bit fractional prefix, overlapping pair counts",
+          sorted(pairs.items()))
 
 
 def eta_coeffs(r, n):
@@ -362,6 +401,7 @@ if __name__ == "__main__":
             continue
         raise AssertionError(snippet)
     derivative_tests()
+    mixed_one_frequency()
     actual_binary_prefix()
     print("square and hexagonal head identities:", lattice_test(False), lattice_test(True))
     gap_tests()
