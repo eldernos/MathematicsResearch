@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2702 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2737 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 273 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 308 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3287,6 +3287,48 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`CoupledInnovationCertificate.mean_one_eq_digitFreq`](../NormalityChecker/CoupledInnovationCertificate.lean#L237) | The empirical one-digit frequency in the same convention. |
 | [`CoupledInnovationCertificate.binary_frequencies_of_coupled_innovations`](../NormalityChecker/CoupledInnovationCertificate.lean#L243) | The coupled frequency theorem for the binary expansion of a real number. |
 | [`CoupledInnovationCertificate.frequencies_of_calibrated_frontiers`](../NormalityChecker/CoupledInnovationCertificate.lean#L264) [GF-87](results.md#gf-87) | For calibrated frontiers of the same real number, admissibility follows from the analytic bounds. |
+
+### FrontierEscape
+
+[`NormalityChecker/FrontierEscape.lean`](../NormalityChecker/FrontierEscape.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`FrontierEscape.short_arc_binary_lifts`](../NormalityChecker/FrontierEscape.lean#L33) [GF-222](results.md#gf-222) | Consecutive doubling lifts in a single short interval have one integer branch and one canonical first binary digit. |
+| [`FrontierEscape.discrepancy_gap_of_mixed_windows`](../NormalityChecker/FrontierEscape.lean#L143) [GF-222](results.md#gf-222) | A mixed-window density bound yields a uniform discrepancy gap. |
+| [`FrontierEscape.carry_recovery`](../NormalityChecker/FrontierEscape.lean#L209) [GF-222](results.md#gf-222) | An exact ceiling formula for carry recovery, valid even for a signed raw prefix. |
+| [`FrontierEscape.carry_zero_coalescence`](../NormalityChecker/FrontierEscape.lean#L229) [GF-222](results.md#gf-222) | Zero incoming carry makes the truncated and full carries coincide. |
+| [`FrontierEscape.carry_truncation_le`](../NormalityChecker/FrontierEscape.lean#L237) [GF-222](results.md#gf-222) | Truncation gives a lower bound whenever the incoming carry is nonnegative. |
+| [`FrontierEscape.binary_carry_recovery_nat`](../NormalityChecker/FrontierEscape.lean#L247) [GF-222](results.md#gf-222) | Natural-number ceiling form for a binary window of width `W`. |
+| [`FrontierEscape.carry_step_mem`](../NormalityChecker/FrontierEscape.lean#L273) [GF-217](results.md#gf-217) | The interval of integer-linear carries is preserved by one radix step. |
+| [`FrontierEscape.integer_linear_digit_carry`](../NormalityChecker/FrontierEscape.lean#L312) [GF-217](results.md#gf-217) | Integer-linear combinations of radix orbits obey the exact digit and carry recursions. |
+| [`FrontierEscape.zero_row_sum_head_eq_neg_tail`](../NormalityChecker/FrontierEscape.lean#L346) [GF-217](results.md#gf-217) | A zero-row-sum integer matrix sends the head tuple to the negative of the tail image. |
+| [`FrontierEscape.submatrix_information_lower`](../NormalityChecker/FrontierEscape.lean#L356) [GF-217](results.md#gf-217) | A joint-information estimate on a selected column set transfers to the heads. |
+| [`FrontierEscape.entropy_rank_deficit`](../NormalityChecker/FrontierEscape.lean#L367) [GF-217](results.md#gf-217) | The abstract entropy-rank deficit bound with zero information loss. |
+| [`FrontierEscape.left_kernel_finrank`](../NormalityChecker/FrontierEscape.lean#L388) [GF-217](results.md#gf-217) | The dimension of the row combinations supported on a column set is the number of rows minus the rank on the complementary columns. |
+| [`FrontierEscape.hall_information_lower`](../NormalityChecker/FrontierEscape.lean#L401) [GF-217](results.md#gf-217) | Hall's submatrix bound for an abstract joint-information functional. |
+| [`FrontierEscape.hall_information_lower_int`](../NormalityChecker/FrontierEscape.lean#L450) [GF-217](results.md#gf-217) | Integer-matrix Hall submatrix bound over any additive abelian group (including `ℝ` and the circle `ℝ/ℤ`), obtained by clearing rational denominators from a… |
+| [`FrontierEscape.weighted_sum_ge_of_level_sets`](../NormalityChecker/FrontierEscape.lean#L541) [GF-217](results.md#gf-217) | A finite weighted sum preserves comparisons on every upper level set. |
+| [`FrontierEscape.weighted_hall_lower`](../NormalityChecker/FrontierEscape.lean#L619) [GF-217](results.md#gf-217) | Hall's rank inequalities imply the weighted comparison with any basis saturating the ranks on lower weight level sets. |
+| [`FrontierEscape.protected_prime_unique_minimum`](../NormalityChecker/FrontierEscape.lean#L705) [GF-216](results.md#gf-216) | A finite rational sum with a unique minimum valuation retains that minimum. |
+| [`FrontierEscape.protected_ray_term_valuation`](../NormalityChecker/FrontierEscape.lean#L767) [GF-220](results.md#gf-220) | The exact valuation of an individual constant-weight ray term. |
+| [`FrontierEscape.protected_ray_block_valuation`](../NormalityChecker/FrontierEscape.lean#L785) [GF-220](results.md#gf-220) | At a protected prime dividing the radix or ray multiplier, a finite block retains the valuation of its last level. |
+| [`FrontierEscape.valuation_of_unique_maximal_index`](../NormalityChecker/FrontierEscape.lean#L824) [GF-216](results.md#gf-216) | The unique maximal index-valuation test works for every prime, with arbitrary signed numerators and prime-to-`q` extra denominator factors. |
+| [`FrontierEscape.cr01_normal_of_unique_minimum`](../NormalityChecker/FrontierEscape.lean#L897) [GF-216](results.md#gf-216) | CR-01 normality with a unique minimum at any prime distinct from the ray prime. |
+| [`FrontierEscape.ordered_head_normal`](../NormalityChecker/FrontierEscape.lean#L965) [GF-216](results.md#gf-216) | Every nonempty ordered protected-prime head is normal in each coprime base. |
+| [`FrontierEscape.prime_cutoff_block_normal`](../NormalityChecker/FrontierEscape.lean#L1002) [GF-216](results.md#gf-216) | A ray block containing a prime whose double exceeds the cutoff is normal. |
+| [`FrontierEscape.cutoff_difference_normal_of_unique_maximal_index`](../NormalityChecker/FrontierEscape.lean#L1051) [GF-216](results.md#gf-216) | A cutoff difference is normal if a prime distinct from the ray prime has a unique maximal index valuation on the block. |
+| [`FrontierEscape.prime_power_cutoff_difference_normal`](../NormalityChecker/FrontierEscape.lean#L1068) [GF-216](results.md#gf-216) | Distinct cutoffs that are powers of any prime `q ≠ p` have a normal difference. |
+| [`FrontierEscape.prime_cutoff_difference_normal`](../NormalityChecker/FrontierEscape.lean#L1088) [GF-216](results.md#gf-216) | The prime-cutoff block is the difference of the corresponding ordered heads. |
+| [`FrontierEscape.fermat_prime_band`](../NormalityChecker/FrontierEscape.lean#L1194) [GF-214](results.md#gf-214) | Above the square-root cutoff, the scaled Taylor prefix reduces to the prefix at `M / p`, for arbitrary `p`-integral nodes and coefficients. |
+| [`FrontierEscape.moment_cancellation_support`](../NormalityChecker/FrontierEscape.lean#L1213) [GF-214](results.md#gf-214) | Distinct nonzero nodes and a nontrivial coefficient vector require more nodes than the number of consecutive zero moments starting at order one. |
+| [`FrontierEscape.weighted_signed_normalization`](../NormalityChecker/FrontierEscape.lean#L1259) [GF-224](results.md#gf-224) | Normalizing a finite multiset of signed binary units preserves value and does not increase the cost when the next position costs at most twice as much. |
+| [`FrontierEscape.periodic_weighted_signed_normalization`](../NormalityChecker/FrontierEscape.lean#L1306) [GF-224](results.md#gf-224) | The cyclic weight condition implies the position-wise normalization bound for periodic weights. |
+| [`FrontierEscape.weighted_carry_paths_cons_iff`](../NormalityChecker/FrontierEscape.lean#L1337) [GF-224](results.md#gf-224) | Each recursive path step charges the absolute signed digit and accepts exactly the transitions that produce a digit of magnitude at most one. |
+| [`FrontierEscape.weighted_carry_minima_exact`](../NormalityChecker/FrontierEscape.lean#L1378) [GF-224](results.md#gf-224) | The two-state recursion attains the least cost of all legal paths in each state. |
+| [`FrontierEscape.weighted_free_end_minimum`](../NormalityChecker/FrontierEscape.lean#L1392) [GF-224](results.md#gf-224) | With both carry ends free, the smaller of the two starting costs is attained. |
+| [`FrontierEscape.weighted_block_floors`](../NormalityChecker/FrontierEscape.lean#L1410) [GF-224](results.md#gf-224) | Exact normalized weighted floors for block lengths five, six, and seven. |
+| [`FrontierEscape.weighted_block_floor_base32_opt`](../NormalityChecker/FrontierEscape.lean#L1422) [GF-224](results.md#gf-224) | Exact normalized weighted floor `33 / 112` for the Wave III base-32 winning weight vector `[1, 2, 3, 4, 4]` (cyclic inequality `w_{i+1} ≤ 2 w_i` holds,… |
 
 ### GuardedTranslations
 
