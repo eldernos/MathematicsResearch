@@ -180,3 +180,4 @@ public import NormalityChecker.LambertTransitionWindows
 public import NormalityChecker.CarryClosure
 public import NormalityChecker.SignedLambertAsymmetry
 public import NormalityChecker.SignedBorrowClosure
+public import NormalityChecker.RepresentationSynthesis
