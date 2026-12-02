@@ -1,0 +1,517 @@
+# Phase 41 Wave II/III draft registry entries GF-245 .. GF-263 and draft barriers BA-118 .. BA-125.
+# Agent W2-Synthesis-Sonnet (Claude Sonnet 5.5). NOT APPLIED: docs/registry/GF.toml and docs/atlas/barriers.toml are untouched.
+# The Coordinator copies each [[results]] table into docs/registry/GF.toml as a [[result]] table and each [[barriers]] table
+# into docs/atlas/barriers.toml as a [[barrier]] table (then sets [meta] record_count = 125 and status_as_of = "Phase 41").
+# Formats: docs/registry/SCHEMA.md and docs/atlas/BARRIERS_SCHEMA.md. Evidence labels as in docs/research-objectives.md.
+# Cross-provider AI review is not independent human peer review. Nothing below was checked by a human mathematician.
+
+# ======================================================================================================================
+# GF results
+# ======================================================================================================================
+
+[[results]]
+id = "GF-245"
+title = "Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25"
+topic = "classical"
+status = "paper"
+statement = """
+There is one partition of the positive integers into finite groups G such that every sum of 1/(n 2^n) over n in G is dyadic and the closing index M_N = max over groups meeting [1, N] of max G satisfies M_N = N^(1+o(1)). Quantitatively M_N ≤ N exp((2 log 2 + o(1)) log N / log log N); the first proof gives the coefficient 60 and the bank-lemma refinement gives every constant C > 2 log 2. The input is a uniform subset-sum bank: for every fixed 0 < α < 1, every large prime p, H = ⌈p^α⌉ and every nonzero residue B, the subset sums of B^m/m over H ≤ m < 2H fill the field of p elements. The same bank gives, with the same deadline, native positive radix-6 partitions of the odd rows of BC-10 (ln 3, terms 2^(1−n)/n on odd n) and BC-25 (L(1, χ₈), terms 2^(−(n+1)/2)/n), a positive dyadic dissection of BC-25 (splitting each atom at n = j + 1 into 2^(−n−1)/n and 2^(−n−1)/(n(2n−1))), a positive ternary dissection of BC-24 (L(1, χ₋₃)), and positive dyadic Taylor representations of ln 3 and ln 10 (via log 3 = log 2 + log(3/2) and log 10 = 3 log 2 + log(5/4)). Every positive dyadic partition of log 2 has closing index at least N(log₂N − 2 log₂ log₂N − O(1)); for the native odd rows of BC-10 and BC-25 with any finite set of radix primes the closing index of any finite-group partition is at least 2N(log₂N − 2 log₂ log₂N − O(1)).
+"""
+scope = """
+Paper proof, with a Finite certificate for the replayed finite cases and External input for the prime number theorem and the polynomial and divisor-counting estimates used in the bank lemma. Lean-supported only for the algebraic ingredients listed in `lean` (Fermat self-similarity of the scaled atoms, the exact last binary position n + v₂(n) of a group and its attainment under a unique maximizer); the subset-sum bank, the closing-index exponent and the lower bound are not kernel-checked. The statement is about the chronological deadline of a positive partition. It gives no digit law, no normality statement and no benchmark status change for ln 2, ln 3, ln 10, BC-24 or BC-25. Standalone BBP rows (Lerch slots with modulus above 1) and harmonic differences remain Open. A polylogarithmic bank bound and a matching N log N deadline remain Open. A dyadic partition of the unsplit native odd rows of BC-10 and BC-25 is Open (the dissections of BC-24 and BC-25 split atoms, so they are not partitions of the native series); a finite certificate exhibits two disjoint native BC-25 radix-6 groups with 4 and 32 rows and largest indices 45 and 4131. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.dyadic_fermat_self_similarity",
+  "NormalityChecker.ArithmeticSynthesis.group_binary_depth_le",
+  "NormalityChecker.ArithmeticSynthesis.group_binary_depth_eq_of_unique",
+  "NormalityChecker.ArithmeticSynthesis.denominator_depth_add_integral",
+]
+proof = ["notes/phase41/w1-partitions-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md", "notes/phase41/reviews/r2-astrasol-part1-sonnet.md", "notes/phase41/reviews/r5-w3-exploitation-sonnet.md"]
+inputs = ["Prime number theorem with de la Vallée Poussin error term.", "Weil-type and Fourier-inversion estimates for the bank lemma as written in the cited note; polynomial-factorization and divisor-counting bounds (standard)."]
+computation = ["scripts/phase41_partitions_astra.py", "scripts/phase41_cross_track_exploitation_astra.py"]
+supersedes = ["GF-232"]
+related = ["GF-232", "GF-221", "GF-246", "GF-247", "GF-248", "GF-251"]
+
+[[results]]
+id = "GF-246"
+title = "Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit"
+topic = "classical"
+status = "paper"
+statement = """
+There is a positive dyadic partition of log 2 = Σ 1/(n 2^n) with M_N < 64 N^(3/2) + 64 N for all N, improving the constant 384 of GF-232 (the exponent 3/2 is unchanged in this entry; GF-245 gives the exponent 1 + o(1)). For the series Σ u^n/(n b^n) in every radix b ≥ 2, with r the least prime factor of b, the deadline is 2 r^5 N^(3/2) + 4 r^4 N outside finitely many pole primes below an explicit threshold, which are handled by a finite certificate F(b,u) run for seven pairs; for the triple (u, b, σ) = (3, 4, 5) no positive partition exists at all. Conditionally on a bound ρ̂ for the window length needed to cover the residue field by subset sums of the universal sequence m ↦ (m 2^m)^(-1), M_N ≤ 16 N ρ̂(4N). Every positive dyadic partition has M_N ≥ N(log₂N − 2 log₂ log₂N − O(1)).
+"""
+scope = """
+Paper proof with External input: Dias da Silva–Hamidoune 1994 (restricted subset sums in prime fields), Cauchy–Davenport, Størmer 1897 and Lehmer 1964 for the non-existence cases, Rosser–Schoenfeld and the prime number theorem. The window-length reduction is Conditional on ρ̂ and finite evidence (ρ ≤ 5 for p ≤ 1500) is a Finite certificate only. A counting-only argument (any argument whose only input is the number of distinct residues of the sequence) cannot use a window shorter than about 2√p, because arithmetic progressions have few distinct subset sums, so it cannot give an exponent below 3/2; this limits the method, not the closing index (BA-119). The 4/3 lower bound for the actual closing index is Open. Not kernel-checked. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/reviews/r1-sonnet-tracks-sol.md"]
+inputs = ["Dias da Silva and Hamidoune, Cyclic spaces for Grassmann derivatives and additive theory, Bull. London Math. Soc. 26 (1994).", "Størmer (1897) and Lehmer (1964) on consecutive smooth integers."]
+computation = ["scripts/phase41_partitions_sonnet.py"]
+related = ["GF-232", "GF-245", "GF-247", "GF-248", "GF-221"]
+
+[[results]]
+id = "GF-247"
+title = "Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n)"
+topic = "counterexamples"
+status = "paper"
+statement = """
+For every radix b ≥ 2 there is no positive partition of the positive integers (coefficients all equal to one) into finite groups such that every sum of 1/(n! b^n) over a group has a denominator dividing a power of b. The top two indices of any such group would be forced to be b(b+1)-smooth, and consecutive smooth integers are finite in number by Størmer's theorem. The proof is elementary for b = 2, where the top index is at most 9, and uses Størmer and Lehmer in general.
+"""
+scope = """
+Paper proof with External input (Størmer 1897, Lehmer 1964). The prime-support lemmas (top gap, penultimate index, consecutive indices) are kernel-checked for sums whose denominator divides a power of b and are the first three listed declarations; the global impossibility deduction and the singleton case are Paper proof. The statement is about positive partitions of the factorial row only. It does not exclude signed or weighted completions, positive partitions of different rows, or non-partition representations. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.factorial_consecutive_prime_support",
+  "NormalityChecker.ArithmeticSynthesis.factorial_top_gap_prime_support",
+  "NormalityChecker.ArithmeticSynthesis.factorial_penultimate_prime_support",
+]
+proof = ["notes/phase41/w1-partitions-sonnet.md"]
+inputs = ["Størmer, Quelques théorèmes sur l'équation de Pell (1897); Lehmer, On a problem of Størmer, Illinois J. Math. 8 (1964)."]
+computation = ["scripts/phase41_partitions_sonnet.py"]
+related = ["GF-246", "GF-245", "GF-232"]
+
+[[results]]
+id = "GF-248"
+title = "Odd-denominator conservation of the unfinished aggregate, the 0.72 N compression barrier and the positional bound |U_N| ≥ (1 − o(1)) N / log N"
+topic = "classical"
+status = "paper"
+statement = """
+Let a prefix of the log 2 series be partitioned into completed dyadic groups and an unfinished aggregate. The odd part of the denominator of the unfinished aggregate equals the odd part of the denominator of the original prefix, and any two collections of completed groups give the same odd part (denominator depth at an odd prime is unchanged by adding an increment integral at that prime). Consequently the odd denominator of the unfinished aggregate at cutoff N has at least (0.72 − o(1)) N bits, while the accuracy of the unfinished aggregate is at most (1 + o(1)) N / log₂N bits. Hence an improved closing-index deadline cannot compress the odd-denominator information of the unfinished aggregate, and the number of positions on which the unfinished aggregate can be informative is at least (1 − o(1)) N / log N.
+"""
+scope = """
+Lean-supported paper proof: the conservation of the odd denominator under completed groups and under regrouping is kernel-checked (declarations listed); the counting of the odd denominator at 0.72 N bits, the accuracy bound and the positional bound use the prime number theorem and are Paper proof. This is a statement about the unfinished aggregate of a chronological partition; it does not bound the closing index M_N and does not exclude non-chronological or non-additive schemes. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.unfinished_odd_denominator",
+  "NormalityChecker.ArithmeticSynthesis.regrouping_conserves_odd_denominator",
+  "NormalityChecker.ArithmeticSynthesis.denominator_depth_add_integral",
+]
+proof = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w1-joint-cell-packets-sonnet.md"]
+inputs = ["Prime number theorem (Hadamard, de la Vallée Poussin)."]
+related = ["GF-245", "GF-246", "GF-232", "GF-259"]
+
+[[results]]
+id = "GF-249"
+title = "Twelve-node dyadic product identity for ln 2: exact band cancellation, positive short band and the normalized values 1/10 and 3/5 (finite kernel statements)"
+topic = "classical"
+status = "lean"
+statement = """
+Let the twelve nodes (k, j, h, a) be the integer tuples displayed in the cited note, with x = j/2^k. Then the rational product of (1 + x)^a over the nodes equals 2 and, taking real logarithms, Σ a log(1 + x) = log 2. The longest first moments sum to zero, and the next Taylor band evaluates to 18573/32768. For every odd prime p with 12 n < p ≤ 24 n the rational reduced band sum vanishes and the cancellation lifts to the full reduced denominator. For cutoffs meeting their minima the real Taylor sum of the short band is positive with a geometric remainder below 1/2, no nonempty subset of nodes of depth below eight cancels, the maximal nominal depth is 192 with endpoint coefficient −17/2, and, normalized at slope 120 from the node tables (largest cutoff below the longest band 12; largest depth times cutoff 192), the exact values are 1/10 and 3/5, against the earlier thresholds 3/20 and 5/8.
+"""
+scope = """
+Kernel-verified in NormalityChecker/ArithmeticSynthesis.lean (axioms propext, Classical.choice, Quot.sound only; Lean 4.36.0 on Hail). Every statement here is an exact finite or termwise statement about the twelve displayed nodes. The passage to the limsup rates (full odd rate 1/10 and shifted depth 3/5 as n tends to infinity) uses the prime number theorem and the local-valuation subsequence and is GF-250 (Paper proof). No digit law is proved. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_log_identity",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_dyadic_product",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_first_moments",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_cancelled_band",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_prime_band_cancellation",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_short_band_tail",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_short_band_positive",
+  "NormalityChecker.ArithmeticSynthesis.shallow_longest_tie_nonzero",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_zero_tie_depth_lower",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_schedule_certificate",
+  "NormalityChecker.ArithmeticSynthesis.twelve_node_normalized_rates",
+]
+proof = ["notes/phase41/w2-lean-sol.md", "notes/phase41/w1-log-frontiers-rays-astra.md"]
+related = ["GF-235", "GF-250", "GF-251"]
+
+[[results]]
+id = "GF-250"
+title = "Twelve-node ln 2 prime-band cancellation: full odd rate 1/10 and shifted depth 3/5, exact schedule optimum on the fixed nodes, the unsplit-sum ray obstruction and the integer-window test with d₋ > 2/5"
+topic = "classical"
+status = "paper"
+statement = """
+For the twelve-node identity of GF-249 the surviving length is 12 at slope 120, so the full odd log-denominator per precision bit has limsup rate 1/10 and the shifted binary denominator depth has limsup 3/5; on the fixed twelve nodes the exact schedule optimum is lexicographic (1/10, 3/5), against 3/20 and 5/8 for the six-node and four-node benchmarks. A mixed example with exceptional prime 3 has rate below 5/32. For the unsplit six-node sum no odd prime gives ray-constant chronological weights (W(7p) = 574 · 3^p). On uncovered windows an integer test (BA-111 test) gives lower frequency d₋ > 2/5, and over consecutive blocks the discrepancy obeys the explicit uniform bound D_N ≤ 100 p² (T+1)(J+2)³ p^(−J/16). Simultaneous local slopes at one prefix are governed by the same band equations.
+"""
+scope = """
+Paper proof with External input (prime number theorem); finite node tables and exact schedules are Finite certificates replayed in scripts/phase41_log_frontiers_rays_astra.py; the kernel-checked finite core is GF-249. Optimality is for the fixed nodes only; global Pareto optimality over all identities is Open. The rates are limsup statements about denominators, not digit frequencies, and no benchmark status changes. The d₋ > 2/5 statement is a lower frequency for the integer test on uncovered windows, not a discrepancy for ln 2. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-log-frontiers-rays-astra.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md"]
+inputs = ["Prime number theorem; Taylor remainder estimates for log(1 + x)."]
+computation = ["scripts/phase41_log_frontiers_rays_astra.py"]
+related = ["GF-249", "GF-235", "GF-236", "GF-232", "GF-251"]
+
+[[results]]
+id = "GF-251"
+title = "Prime-band cancellation for BC-24 and BC-25: log reduced denominator X/3 + o(X) away from the primes 2, 3, 7 and positive dyadic dissections"
+topic = "classical"
+status = "paper"
+statement = """
+For the quadratic-field logarithm constants BC-24 and BC-25, the prime bands cancel identically, so the logarithm of the reduced denominator of the order-X native rational approximant is X/3 + o(X) away from the primes 2, 3, 7, where the 506 polar congruences are verified. Together with the positive dyadic dissection of GF-245 this places BC-24 and BC-25 inside the same band-cancellation framework as ln 2 at a smaller rate than the single-band benchmark.
+"""
+scope = """
+Paper proof with External input (prime number theorem) and a Finite certificate for the 506 polar congruences (scripts/phase41_cross_track_exploitation_astra.py). The statement concerns the size of reduced denominators of approximants, not digit distributions: no normality, nonnormality or discrepancy statement for BC-24 or BC-25 follows, and no benchmark status changes. The three exceptional primes are excluded from the claim. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w3-cross-track-exploitation-astra.md", "notes/phase41/reviews/r5-w3-exploitation-sonnet.md"]
+inputs = ["Prime number theorem."]
+computation = ["scripts/phase41_cross_track_exploitation_astra.py"]
+related = ["GF-245", "GF-250", "GF-243", "GF-235"]
+
+[[results]]
+id = "GF-252"
+title = "All-period octal separate-source price obstruction: any universal separate-source lower test uses at most 98 percent of the arithmetic budget; pair matching saves more than 2.01 × 10⁻²⁸ per octal digit"
+topic = "counterexamples"
+status = "paper"
+statement = """
+For signed ordinary Lambert E₊(8) in base 8, a base-4/8 digit circulation shows that prices can use only 98 percent of the arithmetic budget; periods 6 and 9 give the minimum 7/2. Hence every universal separate-source lower test built from termwise prices, at any period, is at most 98 percent of the budget (the all-period octal obstruction). A pair-matching argument gives a saving greater than 10⁻⁴¹ per octal digit (W1-BC) and, by the later suffix-sieve estimate with witness (n, v, u, γ) = (13, 2, 265, 1/6) and the Cauchy–Schwarz second-moment bound, greater than 2.01 × 10⁻²⁸ per octal digit; matches are credited once against the separate-source budget. Companion statements: the binary ceilings 0.507045813 (k = 14) and 0.502700256 (k = 15) for clipped whole marks, and the divisor-difference bound 200/(411 k) < 1/2 for every positive k.
+"""
+scope = """
+Paper proof with External input (Halász-type bound from Granville–Soundararajan 1999, Corollary 1, arXiv:math/9911246 v1, used in the binary companion) and Finite certificate for the replayed period-6 and period-9 cone. The kernel-checked ingredients are the boundary-flux summation by parts, the source-boundary flux, the disjoint-matching credit and the finite divisor-difference bounds (declarations listed); the passage to the infinite Euler product, the saving constants and the obstruction are Paper proof. The result is an obstruction to a proof mechanism and a quantitative saving; it does not prove simple normality or nonnormality of E₊(8) in base 8, whose status in BF-26 is unchanged. The saving does not close the 98 percent gap. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.source_disjoint_matching_bound",
+  "NormalityChecker.ArithmeticSynthesis.discrete_boundary_flux",
+  "NormalityChecker.ArithmeticSynthesis.source_boundary_flux",
+  "NormalityChecker.ArithmeticSynthesis.divisor_count_second_difference",
+  "NormalityChecker.ArithmeticSynthesis.divisor_difference_local_product",
+  "NormalityChecker.ArithmeticSynthesis.finite_euler_product_bound",
+  "NormalityChecker.ArithmeticSynthesis.divisor_difference_binary_bound",
+  "NormalityChecker.ArithmeticSynthesis.divisor_difference_finite_product_binary_bound",
+]
+proof = ["notes/phase41/w1-signed-octal-binary-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md", "notes/phase41/reviews/r2-astrasol-part1-sonnet.md"]
+inputs = ["Granville and Soundararajan, Decay of mean values of multiplicative functions, arXiv:math/9911246 v1 (1999), Corollary 1 (arXiv HTML text read by the W2 synthesis audit; the journal version was not checked)."]
+computation = ["scripts/phase41_signed_octal_binary_astra.py", "scripts/phase41_cross_track_exploitation_astra.py"]
+related = ["GF-231", "GF-224", "GF-253"]
+
+[[results]]
+id = "GF-253"
+title = "Critical squarefree Lambert value E∗(2): upper binary discrepancy D⁺ ≤ 0.996864033, gap family 10^g 1 for g < 476, boundary-flux transport and growing-width total variation separation"
+topic = "discrepancy"
+status = "paper"
+statement = """
+For E∗(2) = Σ μ(n)²/(2^n − 1) the upper extreme binary discrepancy satisfies D⁺(E∗(2); 2) ≤ 0.996864033, improving 0.998422979 (GF-228) and the intermediate 0.997785627983 (carry recovery at width 134,400 with error at most 0.001969634163). The words 10^g 1 with 1 ≤ g < 476, counted together, have lower limiting frequency at least 1.030 × 10⁻¹². The proof tests suffixes with many possible starting cuts and a common right boundary, with the reflected-count recursion W_r = max(0, W_{r−1} + 1 − Z_r), parameters (a, q) = (1400, 28) and (476, 25) and d₀ = 0.370411360. Dither convolutions give growing-width total variation separation 1 − O(((1 + log log N)/w)^(1/4)). The ordinary joint raw constraints from E(4), E(8) and E(16) exclude the BA-107 witness families.
+"""
+scope = """
+Paper proof with Finite certificates for the exact constants (scripts/phase41_cross_track_exploitation_astra.py for 0.996864033 and scripts/phase41_lambert_residues_sol.py for the intermediate 0.997785627983 and the family g < 550). Kernel-checked only for the packed-carry decomposition and threshold (declarations listed); the discrepancy bound, the gap family and the transport arguments are Paper proof. D⁺ < 1 is an upper bound on the largest cylinder-count deficit and is not a normality or nonnormality statement: simple nonnormality of E∗(2) in base 2 remains Open. Finite digit statistics are not evidence for any asymptotic claim here. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.packed_carry_decomposition",
+  "NormalityChecker.ArithmeticSynthesis.packed_carry_threshold",
+]
+proof = ["notes/phase41/w3-cross-track-exploitation-astra.md", "notes/phase41/w1-lambert-residues-sol.md", "notes/phase41/reviews/r5-w3-exploitation-sonnet.md"]
+computation = ["scripts/phase41_cross_track_exploitation_astra.py", "scripts/phase41_lambert_residues_sol.py"]
+supersedes = ["GF-228"]
+related = ["GF-228", "GF-229", "GF-252", "GF-231"]
+
+[[results]]
+id = "GF-254"
+title = "Finite oriented residue-automaton laws, kernel-verified: word ceilings b^k ≤ d + 1, sharp uniform site laws, the five-residue theta law, the denominator-17 Euler law and the triangular–pentagonal joint law"
+topic = "classical"
+status = "lean"
+statement = """
+Let a residue automaton have d states emitting length-k words in radix b. If all b^k words have positive mass then b^k ≤ d for a pure residue automaton and b^k ≤ d + 1 for an oriented grid with two sites at residue zero. For d = b^k − 1 the oriented grid with increments −d, 1, …, 1 has normalized heads 0, 1, …, d − 1, 0 and assigns equal mass 1/b^k to every length-k word. Concretely: the denominator-5 square-head theta law has uniform residues, pair counts one out of four, triple counts (0, 1, 0, 1, 1, 0, 1, 0) and interval discrepancy at most 2/5 attained; the denominator-17 Euler law for exponents j ≡ 10 mod 16 and k ≡ 0 mod 8 has 204 hits out of 816 per overlapping binary pair, 3-bit masses (28, 23, 28, 23, 23, 28, 23, 28)/204 and aligned quaternary masses (29, 22, 22, 29)/102; the triangular and Rogers–Fine pentagonal heads give binary pair masses (2, 3, 1, 2)/8 and an open unit-square rectangle discrepancy 486/864 = 9/16.
+"""
+scope = """
+Kernel-verified in NormalityChecker/ArithmeticSynthesis.lean (Lean 4.36.0 on Hail; axioms propext, Classical.choice, Quot.sound only). Every statement is a finite statement about the stated residue automata or oriented grids. The assignment of these finite laws to the infinite series (gap weights, control of approach to oriented endpoints, joint phase equidistribution) is GF-255, GF-256 and GF-257 (Paper proof). Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.oriented_residue_word_ceiling",
+  "NormalityChecker.ArithmeticSynthesis.word_count_le_states",
+  "NormalityChecker.ArithmeticSynthesis.pure_residue_word_ceiling",
+  "NormalityChecker.ArithmeticSynthesis.sharp_head_cycle",
+  "NormalityChecker.ArithmeticSynthesis.sharp_oriented_word_uniformity",
+  "NormalityChecker.ArithmeticSynthesis.theta_five_residues",
+  "NormalityChecker.ArithmeticSynthesis.theta_five_pairs",
+  "NormalityChecker.ArithmeticSynthesis.theta_five_triples",
+  "NormalityChecker.ArithmeticSynthesis.theta_five_interval_discrepancy",
+  "NormalityChecker.ArithmeticSynthesis.euler_seventeen_parameters",
+  "NormalityChecker.ArithmeticSynthesis.euler_seventeen_head_weights",
+  "NormalityChecker.ArithmeticSynthesis.euler_seventeen_pairs",
+  "NormalityChecker.ArithmeticSynthesis.euler_seventeen_triples",
+  "NormalityChecker.ArithmeticSynthesis.euler_seventeen_aligned_quaternary",
+  "NormalityChecker.ArithmeticSynthesis.triangular_pentagonal_heads",
+  "NormalityChecker.ArithmeticSynthesis.triangular_pentagonal_joint_pairs",
+  "NormalityChecker.ArithmeticSynthesis.triangular_pentagonal_rectangle_discrepancy",
+]
+proof = ["notes/phase41/w2-lean-sol.md", "notes/phase41/w1-qseries-automata-wildcard-astra.md", "notes/phase41/w1-euler-automata-astra.md"]
+related = ["GF-255", "GF-256", "GF-257", "GF-238"]
+
+[[results]]
+id = "GF-255"
+title = "Exact finite procedure for word frequencies of quadratic-exponent q-series, the sharp denominator bound b^k ≤ d + 1 and unbounded finite orders of normality inside one Jacobi theta family"
+topic = "classical"
+status = "paper"
+statement = """
+Let Q(n) = A n² + B n + C be integer-valued with A > 0, let c(n) be an integer-valued quasipolynomial, and let b ≥ 2 and d ≥ 1 be coprime integers. Then every word frequency of the base-b expansion of Σ c(n) b^(−Q(n))/d is computed by a finite procedure from an oriented residue automaton, and the series has finite-state dimension zero. If the series has order of normality k then b^k ≤ d + 1, where d is the denominator coprime to b; the bound is sharp, the smallest coprime denominator at order k is exactly d = b^k − 1, and every positive integer occurs as the exact order of normality among rational scalings of dilations of one Jacobi theta function. Examples: φ(−2^(−4))/5 has order exactly two (repeating word 0011, all four two-bit words of frequency 1/4, discrepancy 2/5) and 23 φ(−2^(−8))/255 has order three (repeating word 00010111). Simultaneous shifts of two such series obey a joint finite law (Theorem 3) with binary joint laws including 9/16 and 55/147. The which-false-theta-and-which-sign question is settled through the Rogers–Fine form Σ q^(P_n^+)(1 − q^(2n+1)) = Σ (−1)^n q^(T_n)/(−q;q)_n.
+"""
+scope = """
+Paper proof, with the finite residue statements of GF-254 kernel-checked. The Rogers–Fine identity is External input (Andrews–Berndt, Ramanujan's Lost Notebook Part I, Springer 2005, Section 6.2 eq. (6.2.48) and Entry 9.4.7). The order-k statements are exact finite orders of simple normality of the stated reals; they are not full normality, and finite-state dimension zero is a statement about the whole expansion. The series are fixed rational points of theta-type q-series; no claim is made for generic q. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-qseries-automata-wildcard-astra.md", "notes/phase41/reviews/r3b-mopq-sonnet.md"]
+inputs = ["Andrews and Berndt, Ramanujan's Lost Notebook, Part I, Springer (2005), Section 6.2 and Entry 9.4.7.", "Jacobi theta function identities (classical)."]
+computation = ["scripts/phase41_qseries_automata_wildcard_astra.py"]
+related = ["GF-254", "GF-256", "GF-257", "GF-238"]
+
+[[results]]
+id = "GF-256"
+title = "Exact word laws for Euler-derivative series P(D)F(1/b)/d at every odd d, the irrational one-frequency 5/12 + √3/72, the even-order family and a terminating finite-normality decision test"
+topic = "classical"
+status = "paper"
+statement = """
+For F equal to Euler's function E, E³ or θ₃, a polynomial P and every odd denominator d, the base-b word law of P(D)F(1/b)/d (with D = q d/dq) is exact and computable, because odd local factors have zero drift. The even-order family D^j E³(1/2)/(3e) is simply normal in the order-two sense when ord_e 2 is odd. The real number (DE + D(E³))(1/2)/3 has a single binary one-frequency equal to the irrational number 5/12 + √3/72. At the denominator 17, exponents j ≡ 10 mod 16 and k ≡ 0 mod 8 give D^j E(2^(−k))/17 the exact order-two law with 3-bit masses (28, 23, 28, 23, 23, 28, 23, 28)/204. Square and hexagonal lattice theta series obey exact laws of the same type. A finite terminating test decides finite normality for the K2 family. Gap repulsion is required for the two-prime test.
+"""
+scope = """
+Paper proof; the finite denominator-17 law is also kernel-checked in GF-254. The exact word law is for the stated rational points and polynomial operators; no claim is made at general q or for general P beyond the stated families. The irrational frequency 5/12 + √3/72 is an exact frequency for one binary digit, not a statement about full normality. The K2 decision test decides finite normality only. No pure Euler derivative is order-two normal at a primitive-root prime (BA-125). Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-euler-automata-astra.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md"]
+computation = ["scripts/phase41_euler_automata_astra.py"]
+related = ["GF-238", "GF-254", "GF-255", "GF-257"]
+
+[[results]]
+id = "GF-257"
+title = "Same-q joint laws for pairs of Euler and theta series: the triangular–pentagonal binary law 9/16, the order-three Euler-derivative and false-theta pair with rectangle discrepancy 5/9, and positive mutual information"
+topic = "classical"
+status = "paper"
+statement = """
+Evaluated at the same argument q = 1/2, the triangular false theta and the Rogers–Fine pentagonal series have exact joint binary pair masses (2, 3, 1, 2)/8 with open unit-square rectangle discrepancy 9/16. At order three, φ(−1/16)/15 has exact order three (binary periods 0001 and 1110, whose eight cyclic triples are the eight binary triples). At the same argument q = 1/2, the Euler derivative DE/3 and a classical false theta scaled by 1/3 have a same-argument joint law with 12 rows, rectangle discrepancy 5/9 and positive one-digit mutual information, so the joint law is not the product law.
+"""
+scope = """
+Paper proof with the finite triangular–pentagonal tables of GF-254 kernel-checked; the order-three joint law is a Paper proof with Finite certificate (scripts/phase41_cross_track_exploitation_astra.py). Joint laws are for the stated rational arguments only. Positive mutual information does not by itself decide full joint normality (Open). Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-qseries-automata-wildcard-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md"]
+computation = ["scripts/phase41_cross_track_exploitation_astra.py", "scripts/phase41_qseries_automata_wildcard_astra.py"]
+related = ["GF-254", "GF-255", "GF-256"]
+
+[[results]]
+id = "GF-258"
+title = "Exact joint law of the ternary ray pair (T₁, T₂), the finite-state dimension pairs (1/2, 3/4), (1/4, 1/2), (7/10, 7/8) and the same-prime reconciliation of GF-233 and GF-234"
+topic = "classical"
+status = "paper"
+statement = """
+For the cell-2 ternary ray sums T₁ and T₂ the n-th binary digit of T₁ and the (n+1)-st binary digit of T₂ sum to one for 2·3^k < n ≤ 3^(k+1) and k ≥ 1. The pair has exact joint law w μ₁ + (1 − w) μ₃ with w ∈ [1/4, 1/2], joint finite-state dimensions (dim_J, Dim_J) = (1, 1), mutual-information rate one bit and circular box discrepancy (1 + 2w)/24 ranging over [1/16, 1/12]. The scalar finite-state dimension pairs (dim_FS, Dim_FS) are exactly (1/2, 3/4) for T₁ + 2 T₂, (1/4, 1/2) for 3 T₁ + 2 T₂ and for T₁ + (2/3) T₂, and (7/10, 7/8) for T₂₀ + T₂₈ + T₃₅. The integer kernel of the cell-2 pole vector is ℤ(1, 2) and of the pole vectors in cells 3 to 5 is ℤ(3, 2).
+"""
+scope = """
+Lean-supported paper proof: the digit identity for the infinite sums, the cell kernels, the packet integrality, the tail bound, the single-run extrema and the exact dimension evaluations at the run endpoints are kernel-checked (declarations listed); the link from pole kernels to the Haar slice law and the identification with finite-state dimensions by GF-177 are Paper proof. This reconciles the older statements: the GF-234 scope that dim_J lies in [1, 5/4] and that T₁ + 2 T₂ has open dimension is replaced by (1, 1) and (1/2, 3/4). Slowly growing ray families have open arithmetic side labels. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticSynthesis.cell_two_ray_binary_digit_identity",
+  "NormalityChecker.ArithmeticSynthesis.pair_annihilator_cell_two",
+  "NormalityChecker.ArithmeticSynthesis.pair_annihilator_cells_three_to_five",
+  "NormalityChecker.ArithmeticSynthesis.triple_cell_poles",
+  "NormalityChecker.ArithmeticSynthesis.cell_two_integral_packet",
+  "NormalityChecker.ArithmeticSynthesis.cell_two_integral_prefix",
+  "NormalityChecker.ArithmeticSynthesis.ternary_ray_tail_bound",
+  "NormalityChecker.ArithmeticSynthesis.shifted_ray_atom_identity",
+  "NormalityChecker.ArithmeticSynthesis.shifted_ray_packet_zero",
+  "NormalityChecker.ArithmeticSynthesis.single_run_mass_extrema",
+  "NormalityChecker.ArithmeticSynthesis.single_run_dimension_theta",
+  "NormalityChecker.ArithmeticSynthesis.first_pair_dimensions",
+  "NormalityChecker.ArithmeticSynthesis.second_pair_dimensions",
+  "NormalityChecker.ArithmeticSynthesis.triple_dimensions",
+]
+proof = ["notes/phase41/w1-joint-cell-packets-sol.md", "notes/phase41/w1-joint-cell-packets-sonnet.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md"]
+inputs = ["Mahler (1933), p-adic Hermite–Lindemann theorem, J. Reine Angew. Math. 169 (1933) 61–66 (used for the cellwise joint law)."]
+computation = ["scripts/phase41_joint_cell_packets_sol.py", "scripts/phase41_joint_cell_packets_sonnet.py"]
+supersedes = ["GF-234"]
+related = ["GF-233", "GF-234", "GF-177", "GF-236", "GF-259"]
+
+[[results]]
+id = "GF-259"
+title = "Reset defects, exact natural resets for BC-01 to BC-05, the doubling-block pole obstruction for logarithmic rows, binomial √2 footprint concurrency and sparse Lambert rows of finite-state dimension zero"
+topic = "classical"
+status = "paper"
+statement = """
+Reset defects of slowly growing ray families are classified exactly (J2). For the roster constants BC-01 (√2), BC-02 (√3), BC-03 (√5), BC-04 (φ) and BC-05 (∛2) the binomial-type series have integer packets, so every prefix has reduced denominator part one and the reset potential vanishes identically (J3, Theorem 5.1). For the logarithmic-type rows (ln 2, ln 3, arctan(1/2), Li₃(1/2), BBP π) no doubling block (K, K'] with K' ≥ 2K is a reset: Bertrand's postulate gives an odd prime q in (K'/2, K'] dividing exactly one term of the block, which carries a pole of exact order r at q (r = 1 for 1/n, ln 3 and arctan(1/2); r = 3 for Li₃) (BA-123). For the binomial series of √2 the footprint concurrency is 2j/3 and the efficiency tends to 1/3. Sparse Lambert rows with Σ log(2 + |c_d|)/d < ∞ have Dim_FS = 0 (J4).
+"""
+scope = """
+Paper proof with finite measurements (scripts/phase41_joint_cell_packets_sonnet.py); the roster scan table is a Finite certificate on the displayed ranges only and asserts no asymptotic law. The Bertrand deduction needs K' ≥ 2K (or the unique pole as a hypothesis) and does not apply to non-doubling blocks, for example the single term n = 8 of ln 2 is dyadic; this is the scope correction A-7 of BA-112, and the BBP analogue needs a unique-slot prime q ≡ 1 mod 4 in [8K + 9, 16K + 5]. Wall's theorem and affine invariance of finite-state dimension are External inputs. No normality or nonnormality conclusion follows for any roster constant. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-joint-cell-packets-sonnet.md", "notes/phase41/s0-captwo-crossapp-sonnet.md", "notes/phase41/reviews/r1-sonnet-tracks-sol.md"]
+computation = ["scripts/phase41_joint_cell_packets_sonnet.py"]
+related = ["GF-258", "GF-233", "GF-234", "GF-236"]
+
+[[results]]
+id = "GF-260"
+title = "Stoneham polynomial images: three infinite families of degrees 3·2731^r, 4·43691^r and 4·262657^r, the mixed-product cluster set [0, D⁺] with D⁻ = 0 and a third-order residue obstruction"
+topic = "stoneham"
+status = "paper"
+statement = """
+Three infinite families of Stoneham polynomial degrees are covered: 3·2731^r, 4·43691^r and 4·262657^r for every r ≥ 0, with reachable-row counts 1270, 67643 and 42454 in the finite tables of the note. At packet order three there is a residue obstruction in the 2-adic integers that excludes the remaining degrees of the stated shape from this method. For the mixed products the lower discrepancy is D⁻ = 0 and the cluster set of discrepancies is the interval [0, D⁺], with harmonic sparsity O_ε(1 + log∗ log X); reciprocal phases occur at each fixed packet order. Outside a set of scales of logarithmic density zero, ordinary (unweighted) cancellation holds by Tao–Teräväinen, Algebra Number Theory 13 (2019), Corollary 1.8.
+"""
+scope = """
+Paper proof with External input (Tao and Teräväinen, Algebra Number Theory 13 (2019), no. 9, Corollary 1.8: unweighted Elliott correlations outside a set of scales of logarithmic density zero when the product of the factors weakly pretends to be no twisted character). The residue obstruction does not give an actual zero in the 2-adic integers; the all-degree classification, including 2^r for r ≥ 8 and the remaining 2 p^r, is Open. Not kernel-checked in this entry. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-stoneham-classical-sol.md", "notes/phase41/reviews/r3b-mopq-sonnet.md"]
+inputs = ["Tao and Teräväinen, The structure of correlations of multiplicative functions at almost all scales, with applications to the Chowla and Elliott conjectures, Algebra Number Theory 13 (2019), no. 9, Corollary 1.8 (primary PDF read by the W2 synthesis audit; not the Duke Math. J. paper)."]
+computation = ["scripts/phase41_stoneham_classical_sol.py"]
+related = ["ST-31", "ST-32", "ST-35", "GF-241", "GF-226"]
+
+[[results]]
+id = "GF-261"
+title = "Classical constants: four prime bands for π², order-three BBP quotient, Euler γ and Padé digit events, Cahen packets, the quadratic height of BC-42 and the BC-01 to BC-07 repetition obstruction"
+topic = "classical"
+status = "paper"
+statement = """
+Using Adegoke's dilogarithm identities and period-120 lifts of the Phase 40 rows, there is a value-certified row G with C₂(G) = π² whose first four multiples of every prime p > 5 vanish term by term, so four native prime bands are removed (extending the two-band elimination of GF-243) and log den_odd(G_X) = (2/5 + o(1)) X at native cut X = 120 N. At order three the row W = 4V − 3T of value 672 ζ(3) (T from Borwein–Bradley, V from Adegoke (6.16)) removes the entire first band; the odd part of the reduced denominator of T_X has log (3 + o(1)) X. A BBP quotient and a ten-head projected law are also treated. For Euler's constant γ the Padé approximants p_n/q_n of e^x with x in {−1, 1, 2} have gcd(q_n, b) = 1 and error at most C_x/(n q_n²); consequently every radix shift of p_n/q_n up to a length L = ⌊log_b(c_x n q_n)⌋ lies at distance at least 1/q_n from an integer, which gives an explicit obstruction to short eventually periodic descriptions of an actual prefix, and Cahen packets (Sylvester terms) are classified. For BC-42 the log height of the n-th approximant has the quadratic form (3 log φ/π²) N² (Matiyasevich–Guy). For BC-01 to BC-07 a quantitative repetition obstruction of Ridout type applies, and the quadratic-field logarithm carriers of BC-22 to BC-26 are catalogued.
+"""
+scope = """
+Paper proof with External inputs: Adegoke (arXiv:1603.05810, eq. 5.15 with the published coefficients 144/5, 144/5, 48/5), Broadhurst (arXiv:math/9803067), Sondow (2003), Brent–Johansson (2015), Davison–Shallit (1991), Matiyasevich–Guy (1986), Ridout (1957). No digit law and no benchmark status change for any classical constant. The repetition obstruction concerns short eventually periodic descriptions, not normality. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w1-stoneham-classical-sol.md", "notes/phase41/reviews/r3b-mopq-sonnet.md"]
+inputs = ["Adegoke, arXiv:1603.05810, eqs. (5.1), (5.7), (5.15), (6.16) (published coefficients 144/5, 144/5, 48/5 in eq. (5.15)).", "Borwein and Bradley, row for 672 ζ(3) (carma Zeta21 preprint, page 6); Nagura, Proc. Japan Acad. 28 (1952) (a prime in (y, 6y/5) for y ≥ 25).", "Broadhurst, arXiv:math/9803067.", "Matiyasevich and Guy, A new formula for π, Amer. Math. Monthly 93 (1986).", "Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957)."]
+computation = ["scripts/phase41_stoneham_classical_sol.py"]
+related = ["GF-243", "GF-251", "GF-193", "GF-207", "GF-211", "GF-225"]
+
+[[results]]
+id = "GF-262"
+title = "Unpaired bounded continued fractions and cap-M Fourier decay via Li's Theorem 1.5: the two-step bridge, prescribed windows and the dimension of ν"
+topic = "discrepancy"
+status = "paper"
+statement = """
+Let μ be a Zariski-dense probability measure on SL₂(ℝ) with a finite exponential moment and ν its Furstenberg stationary measure. Under Li's Theorem 1.5 (Fourier decay of ∫ e^(iξφ) r dν with polynomial rate for large ξ) the unpaired-digit two-step SL₂(ℝ) argument (μ∗μ) gives decay for unpaired bounded continued-fraction digit windows and for the cap-M families, with prescribed-window results and a computable real closed field description. For the cap-two example the rigorous enclosure of the integral exponent is 2.7133748 < λ < 2.7133750, and, conditionally on the dimension formula dim ν = ln 2 / λ, 0.2554557 < dim ν < 0.2554558.
+"""
+scope = """
+Paper proof using External input: Li, Fourier decay, renewal theorem and spectral gaps for random walks on split semisimple Lie groups, Ann. Sci. École Norm. Sup. 55 (2022) 1613–1686, arXiv:1811.06484 v2, Theorem 1.5 (the arXiv text was read; the journal text was not). Li's exponents (which depend on μ) and the "ξ large enough" threshold are non-effective, so every conclusion that depends on them is non-effective as well; the threshold is chosen before the pair of functions, and the theorem requires a finite exponential moment (not only a finite moment). The arXiv v2 abstract page carries no journal-reference field; the Ann. Sci. ENS citation is recorded from repository notes and was not confirmed against a journal page by this audit. The dimension statement is Conditional on the dimension formula dim ν = ln 2 / λ for strongly separated conformal IFS (External input, not re-derived); the enclosure of λ is a Finite certificate. The coordinator brief's arXiv number 1810.02985 was wrong. The hypothesis bridge to the cap-two measure is stated in the note and no human specialist review has been obtained. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/s0-captwo-audit-sol.md", "notes/phase41/s0-captwo-crossapp-sonnet.md", "notes/phase41/w3-cross-track-exploitation-astra.md"]
+inputs = ["J. Li, Fourier decay, renewal theorem and spectral gaps for random walks on split semisimple Lie groups, Ann. Sci. ENS 55 (2022), arXiv:1811.06484 v2, Theorem 1.5."]
+computation = ["scripts/phase41_captwo_audit_sol.py"]
+related = ["GF-126", "GF-179", "GF-212", "GF-226", "GF-242", "GF-101"]
+
+[[results]]
+id = "GF-263"
+title = "Phase 41 exact-arithmetic synthesis toolbox extension: structured-reservoir, signed-matching, packed-residue-audit, cellwise-annihilator, qseries-automaton and cross-app-sweep actions"
+topic = "certificates"
+status = "computation"
+statement = """
+The representation-synthesis toolbox of GF-213, GF-227 and GF-244 is extended by six exact-arithmetic actions: structured-reservoir, signed-matching, packed-residue-audit, cellwise-annihilator, qseries-automaton and cross-app-sweep. Each action reproduces the finite tables of the Phase 41 Wave I notes with exact rational arithmetic and no floating-point comparisons.
+"""
+scope = """
+Finite certificate only: the entry records that the scripts run and reproduce their finite claims on the stated inputs (replay by W2-Utility-Sol; review R4-Sonnet accepted with repairs: an audit-helper issue M-1 and a stale index M-2 were recorded and are tracked in the cleanup checklist of the W2 synthesis note). It proves no infinite statement and changes no benchmark status. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase41/w2-utility-sol.md", "notes/phase41/reviews/r4-w2-lean-utility-sonnet.md"]
+computation = ["scripts/representation_synthesis.py"]
+related = ["GF-213", "GF-227", "GF-244"]
+
+# ======================================================================================================================
+# Barriers
+# ======================================================================================================================
+
+[[barriers]]
+id = "BA-118"
+name = "All-period octal separate-source price barrier: universal separate-source lower tests use at most 98 percent of the arithmetic budget"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-252", "GF-231"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "Unconditional simple nonnormality of ordinary signed Lambert E₊(8) in base 8."
+blocked_mechanism = "Termwise separate-source signed-digit price transfer with telescoping borrow potentials at any fixed period, without credit for matched replacements."
+statement = "A base-4/8 digit circulation shows that every universal separate-source lower test built from termwise prices is at most 98 percent of the arithmetic budget, at every period; periods 6 and 9 give the minimum 7/2. The matching saving above 2.01 × 10⁻²⁸ per octal digit is far below the missing 2 percent. Hence separate-source pricing cannot by itself close base 8, even after adding the period-3 asymmetric obstruction of BA-117."
+witness_or_bound = "Circulation bound 98 percent; periods 6 and 9 minimum 7/2; matching saving > 2.01 × 10⁻²⁸ per octal digit (W3-Exploitation-Astra)."
+bypass_conditions = "Non-separate-source arguments that couple opposite-sign marks across columns with quantitative joint-law input, or a matching count with a saving comparable to 2 percent of the budget per digit."
+evidence_level = "Paper proof"
+lean_scope = "Boundary-flux, source-flux and disjoint-matching credit lemmas are kernel-verified in ArithmeticSynthesis.lean; the circulation bound and the obstruction are Paper proof."
+sources = ["notes/phase41/w1-signed-octal-binary-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md"]
+
+[[barriers]]
+id = "BA-119"
+name = "Dias da Silva–Hamidoune counting-only 3/2 window barrier for positive dyadic partitions"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-246", "GF-245"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "A deadline M_N = o(N^(3/2)) for a positive dyadic partition of log 2 by an argument whose only input is the number of distinct residues of subset sums of the sequence (m 2^m)^(-1)."
+blocked_mechanism = "Counting-only subset-sum inputs (Cauchy–Davenport, Kneser, Dias da Silva–Hamidoune) for the universal residue sequence over windows of the cutoff."
+statement = "Every argument whose only input is the number of distinct residues of the sequence needs a window of about 2√p residues, because arithmetic progressions have few distinct subset sums; with helper windows at height T/p^e this gives T of order X^(3/2). The worst-case reserved endpoint is (4/3)(log₂p − 1). The barrier concerns the method, not the closing index, and is bypassed by exponential-sum information on windows below √p (GF-245 gives M_N = N^(1+o(1)))."
+witness_or_bound = "Arithmetic-progression residue sequences of length 2√p with few distinct subset sums; Dias da Silva–Hamidoune plus the collision lemma give a sufficient window about 6√p (W1-A-Sonnet §2.4)."
+bypass_conditions = "A subpower bank by Fourier and polynomial arguments (GF-245) or exponential-sum bounds for m ↦ (m 2^m)^(-1) on windows shorter than √p."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External input: Dias da Silva–Hamidoune 1994)"
+sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w1-partitions-astra.md"]
+
+[[barriers]]
+id = "BA-120"
+name = "Factorial positive-partition impossibility in every radix"
+category = "actual_restriction"
+registry_ids = ["GF-247"]
+expansion_ids = []
+benchmarks = ["BC-16", "BC-18"]
+target_property = "A positive partition into finite groups with denominators dividing a power of b for the factorial row Σ 1/(n! b^n)."
+blocked_mechanism = "Chronological positive completion of the factorial row, whose top pair of indices must be b(b+1)-smooth."
+statement = "For every radix b ≥ 2 there is no positive partition of the positive integers into finite groups such that every group sum of 1/(n! b^n) has denominator dividing a power of b. The top index of a group has all prime factors dividing b and its predecessor has all prime factors dividing b(b+1); consecutive smooth integers are finitely many by Størmer's theorem (for b = 2 the top index is at most 9)."
+witness_or_bound = "Top-pair smoothness lemma, Størmer 1897 and Lehmer 1964; elementary proof for b = 2."
+bypass_conditions = "Signed or weighted completions, non-partition representations, or rows other than the factorial row."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "factorial_top_gap_prime_support, factorial_penultimate_prime_support and factorial_consecutive_prime_support are kernel-verified; the global impossibility deduction via Størmer is Paper proof."
+sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w2-lean-sol.md"]
+
+[[barriers]]
+id = "BA-121"
+name = "Unfinished-denominator compression barrier: the odd denominator of the unfinished aggregate has at least (0.72 − o(1)) N bits"
+category = "information_limitation"
+registry_ids = ["GF-248"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Extracting digit information from a chronological positive dyadic partition of log 2 by controlling the unfinished aggregate."
+blocked_mechanism = "Improving the closing-index deadline of completed groups in order to shrink the denominator information of the unfinished aggregate."
+statement = "The odd denominator of the unfinished aggregate equals the odd part of the prefix denominator and is conserved under every regrouping of completed groups; it has at least (0.72 − o(1)) N bits while the accuracy of the aggregate is at most (1 + o(1)) N / log₂N bits. No improvement of the closing index compresses this information, and the unfinished aggregate can be informative on at least (1 − o(1)) N / log N positions only."
+witness_or_bound = "Kernel-verified conservation of the odd denominator (unfinished_odd_denominator, regrouping_conserves_odd_denominator) combined with the prime number theorem count."
+bypass_conditions = "Non-chronological schemes, non-additive transfers or algebraic relations that cancel odd primes of the prefix denominator (for example prime-band cancellation of GF-250)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Odd-denominator conservation and regrouping invariance are kernel-verified; the 0.72 N count and the accuracy bound use the prime number theorem and are Paper proof."
+sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w1-joint-cell-packets-sonnet.md", "notes/phase41/w2-lean-sol.md"]
+
+[[barriers]]
+id = "BA-122"
+name = "Fixed-S growing-order search barrier: logarithmic denominators of growing searches over a fixed prime set are at least half the precision"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-250"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Prime-band cancellation rates below 1/2 for logarithm identities found by searching over a fixed finite prime set S with growing order."
+blocked_mechanism = "Exhaustive fixed-S multiplicative-relation search with a growing number of nodes."
+statement = "For fixed-S searches of growing order, a Matveev-type linear-forms-in-logarithms lower bound gives liminf log q_P / P ≥ 1/2, and the bound is sharp via the CC-01 identities. Hence rates below 1/2 require either a growing prime set or a non-multiplicative mechanism, as in the twelve-node identity with rate 1/10."
+witness_or_bound = "Matveev lower bound for linear forms in logarithms against the fixed prime set; sharpness via CC-01 (W1-GH-Astra G5)."
+bypass_conditions = "Growing prime sets, non-fixed-S identities such as the twelve-node tables of GF-249, or effective Baker-type bounds with better constants for the actual nodes."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External input: Matveev linear forms in logarithms)"
+sources = ["notes/phase41/w1-log-frontiers-rays-astra.md", "scripts/phase41_log_frontiers_rays_astra.py"]
+
+[[barriers]]
+id = "BA-123"
+name = "Doubling-block pole-order barrier: no doubling block of a logarithmic-type tail is a positional packet reset"
+category = "actual_restriction"
+registry_ids = ["GF-259", "GF-233"]
+expansion_ids = []
+benchmarks = ["BC-08", "BC-09", "BC-10", "BC-13"]
+target_property = "Exact positional packet resets across consecutive blocks (K, K'] of the natural tails of ln 2, ln 3, arctan(1/2), Li₃(1/2) and the BBP series for π."
+blocked_mechanism = "The Phase 39 rational packet method (packet sums with integer or bounded-denominator fractional part) applied to a doubling block K' ≥ 2K."
+statement = "For K ≥ 2 and K' ≥ 2K, Bertrand's postulate gives an odd prime q with K'/2 < q ≤ K' (so q > K and 2q > K'), which divides exactly one term of the block; the block therefore carries a pole of exact order r at q (r = 1 for 1/n, ln 3 and arctan(1/2); r = 3 for Li₃) and is not a reset. The BBP analogue needs a unique-slot prime q ≡ 1 mod 4 in [8K + 9, 16K + 5]. This is the correct quantifier for BA-112 (which is stated without the doubling restriction); for non-doubling blocks the deduction fails, for example the single term n = 8 of ln 2 is dyadic."
+witness_or_bound = "Checked on the 413 blocks 2 ≤ K ≤ 60, 2K ≤ K' ≤ 2K + 6 for ln 2 and on 23 further exact blocks (ln-type, Li₃ pole order 3, arctan) (W1-IJ-Sonnet §3.5.1, scan table of J3)."
+bypass_conditions = "Non-doubling blocks with a controlled pole structure, approximate resets with a classified defect series (GF-233 defect calculus), natural integer-packet resets as for BC-01 to BC-05, or a non-prime-local joint-law mechanism."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with Finite certificates)"
+sources = ["notes/phase41/w1-joint-cell-packets-sonnet.md", "notes/phase41/s0-captwo-crossapp-sonnet.md"]
+
+[[barriers]]
+id = "BA-124"
+name = "Sharp automaton denominator barrier: order of normality k of a fixed quadratic-exponent series needs b^k ≤ d + 1"
+category = "actual_restriction"
+registry_ids = ["GF-255", "GF-254"]
+expansion_ids = []
+benchmarks = ["BF-11"]
+target_property = "Simple normality of order k for a fixed integral quadratic-exponent q-series divided by a denominator d coprime to the base b."
+blocked_mechanism = "Finite residue automaton with at most d + 1 oriented sites emitting length-k words."
+statement = "A fixed integral quadratic-exponent series divided by a denominator d coprime to b has order of normality k only if b^k ≤ d + 1; the bound is attained exactly by d = b^k − 1. Large orders at one rational argument therefore need large denominators, and full normality cannot be reached by this mechanism at any fixed denominator."
+witness_or_bound = "Support bound from the oriented grid with d + 1 sites, kernel-verified for the finite automaton, and the sharp example with increments −d, 1, …, 1 giving every length-k word mass 1/b^k."
+bypass_conditions = "Series whose denominator grows with the argument, non-automatic mechanisms, or positive-drift primes in the denominator."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "word_count_le_states, pure_residue_word_ceiling, oriented_residue_word_ceiling, sharp_head_cycle and sharp_oriented_word_uniformity are kernel-verified for the finite automata; the assignment to the infinite series is Paper proof."
+sources = ["notes/phase41/w1-qseries-automata-wildcard-astra.md", "notes/phase41/w2-lean-sol.md"]
+
+[[barriers]]
+id = "BA-125"
+name = "No pure Euler derivative at a primitive-root prime: order-two normality fails at binary denominators p with 2 primitive modulo p"
+category = "actual_restriction"
+registry_ids = ["GF-256"]
+expansion_ids = []
+benchmarks = ["BF-09"]
+target_property = "Order-two normality of a pure Euler-derivative series D^j E(1/2)/p at an odd prime denominator p."
+blocked_mechanism = "Single nonzero doubling orbit visited uniformly, with a closed block that ends at head zero and a fixed fraction of the orbit in the cylinder [1/4, 1/2)."
+statement = "If p is an odd prime and 2 is a primitive root modulo p, neither Euler series at binary denominator p has order-two normality for any j ≥ 1: the zero mass is positive because the final record of a closed block has head zero, and for p ≡ 1 mod 4 the proportion of the nonzero orbit in the cylinder [1/4, 1/2) is 1/4, so the total falls short. The argument extends to denominators p^a for p ≡ 1 mod 4 whenever 2 generates the units modulo p^a."
+witness_or_bound = "Cylinder proportion 1/4 of the units for p ≡ 1 mod 4; positive zero mass from the closed block head."
+bypass_conditions = "Sums of derivatives (the 17-family and DE + D(E³) of GF-256), denominators at which 2 is not primitive, or higher-order mechanisms with drift."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof)"
+sources = ["notes/phase41/w1-euler-automata-astra.md", "scripts/phase41_euler_automata_astra.py"]
