@@ -13,7 +13,15 @@ Evidence labels printed by this script (see notes/phase39/w1-entropy-rank-sonnet
   [encl]    exact rational enclosure / integer comparison replacing an irrational quantity.
 
 The script certifies only finite lemmas.  It never certifies an entropy *rate*, a dimension, or
-normality of any real number.  Cross-model review is not independent human peer review.
+normality of any real number.  Each printed check is a finite computation for the stated finite
+sample (e.g. the C2 4-digit seeds, the H2 delays up to 3, the G window count of one circuit); none of
+them equals the asymptotic theorem it illustrates.  Cross-model review is not independent human peer review.
+
+Repair (R1 referee report, GH track): C2b universal finite-list construction v = b^D u (GH-M1);
+D3b ingredients of the simultaneous Borel-Cantelli argument of Theorem 6.2 (GH-C2); D5 full grid
+enumeration, 4-point cut decompositions and rational-delta packing (GH-M2); G the factorial-position
+example (GH-C5); H1b/H1c telescoping counterexample and the circle-interval bound of Theorem 7.1 (GH-C4);
+H5b fixed ray-head subtraction (GH-M4); I exceptional splice digit and the de Bruijn orbit laws (GH-M3, GH-C3).
 Run:  python -B scripts/phase39_entropy_rank_sonnet.py
 """
 import ast
@@ -378,7 +386,26 @@ def section_C():
         dd = digs(u + 2 * v, 5, T)
         ok("exact", all(d in (0, 1, 2) for d in dd), "u+2v digits in {0,1,2}")
     print("C2: base 5, v=2u digitwise: every c1u+c2v with c1+2c2 != 0 (mod 5), |c|<=6, injective on all 5^%d seeds; "
-          "u+2v has digits only in {0,1,2} (not normal)  [%d combos]" % (T, len(cmb)))
+          "u+2v has digits only in {0,1,2} (not normal)  [%d combos; a finite sample, not a proof of normality]" % (T, len(cmb)))
+
+    # C2b (GH-M1): for ANY prescribed finite list of nonzero integer vectors in a fixed base choose D with c1 + c2 b^D != 0
+    # for every listed vector and put v = b^D u.  Then c1 u + c2 v = (c1 + c2 b^D) u is a nonzero rational multiple of u
+    # (normal by EXT-3 when u is normal) while the pair (u, v) is not jointly normal: v - b^D u = 0.
+    lst = [(c1, c2) for c1 in range(-9, 10) for c2 in range(-9, 10) if (c1, c2) != (0, 0)]
+    for bb in (2, 3, 5, 10):
+        D = 1
+        while any(c1 + c2 * bb ** D == 0 for c1, c2 in lst):
+            D += 1
+        ok("exact", all(c1 + c2 * bb ** D != 0 for c1, c2 in lst), "c1 + c2 b^D nonzero on the whole list")
+        ok("exact", (-(bb ** D), 1) not in lst, "the killing relation is outside the listed vectors")
+        uu = Fraction(7, bb ** 6 - 1)
+        vv = bb ** D * uu
+        for c1, c2 in lst:
+            ok("exact", c1 * uu + c2 * vv == (c1 + c2 * bb ** D) * uu, "listed combination is a rational multiple of u")
+        ok("exact", -(bb ** D) * uu + vv == 0, "-b^D u + v = 0: the pair is not jointly normal")
+    print("C2b: v = b^D u: for the 360 listed vectors with |c1|,|c2| <= 9, b in {2,3,5,10}, the smallest D with c1 + c2 b^D != 0 on the whole "
+          "list exists, every listed combination is the rational multiple (c1 + c2 b^D) u of u, and -b^D u + v = 0 kills the pair "
+          "(finite arithmetic; normality of rational multiples is EXT-3)")
 
     # C3: the naive 'spread triple' in base 2 fails at the level of real subtraction
     def pair_sets(T, sa, sb):
@@ -398,7 +425,8 @@ def section_C():
         ok("exact", pair_sets(T, A1, A3) == full, "z1-z3 injective")
         ok("exact", pair_sets(T, A2, A3) < full, "z2-z3 NOT injective")
     print("C3: base 2, P=2: digit sets {(x,0)},{(0,c)},{(e,e)}: z1-z2, z1-z3 injective mod 1 but z2-z3 collides "
-          "(Z/4: {0,1}-{0,3} = {0,1,1,2}); the digitwise 'spread triple' is NOT a valid example")
+          "(Z/4: {0,1}-{0,3} = {0,1,1,2}); these collisions refute the INJECTIVE-difference mechanism for this triple "
+          "(they do not exclude other mechanisms)")
 
     # C4: exhaustive: no three pairwise-tiling subsets of size sqrt(B) in Z/B  (B = 4, 9, 16)
     def tiles(A, Bp, B):
@@ -485,6 +513,12 @@ def popcount(n):
     return bin(n).count("1")
 
 
+def dec_pair(q):
+    """Decimal string (4 digits, truncated) of a nonnegative Fraction, for display only."""
+    n = (q.numerator * 10 ** 4) // q.denominator
+    return "%d.%04d" % (n // 10 ** 4, n % 10 ** 4)
+
+
 def section_D():
     banner("D. Slice heads: recovery lemma, Walsh family, non-periodic masks")
     g = Lcg(77)
@@ -555,6 +589,45 @@ def section_D():
             ok("exact", len(pats) <= 8 * L, "mask complexity <= 8L (L=%d, got %d)" % (L, len(pats)))
     print("D3: S_gamma (gamma infinite-support type, truncated at 12 bits): prefix discrepancy <= 2^j, window patterns <= 8L")
 
+    # D3b (GH-C2): ingredients of the simultaneous Borel-Cantelli / Weyl-sum argument of Theorem 6.2
+    # (i) active count in every window: |2 count - L| <= 2^(j+2) with j = lowest set bit of gamma (aligned blocks of
+    #     length 2^(j+1) are exactly balanced); (ii) the prefix [0, n) of S_gamma depends on at most 2n distinct
+    #     low-bit patterns; (iii) the PAIR of masks (S_alpha, S_beta) has at most 32 L window patterns.
+    nwin = 0
+    for _ in range(40):
+        j = g.nxt(6)
+        gam = (1 << j) | (g.nxt(1 << 10) << (j + 1))
+        Nn = 1 << 11
+        mask = [popcount(gam & n) % 2 for n in range(Nn)]
+        pre = [0]
+        for x in mask:
+            pre.append(pre[-1] + x)
+        for L in (1, 3, 7, 16, 33, 100):
+            for n0 in range(0, Nn - L):
+                ok("exact", abs(2 * (pre[n0 + L] - pre[n0]) - L) <= 2 ** (j + 2), "window active count L/2 + O(2^j)")
+                nwin += 1
+    npre = 0
+    for n in (5, 37, 100, 1000):
+        top = 1 << (n - 1).bit_length()
+        prefixes = {tuple(popcount(gm & i) % 2 for i in range(n)) for gm in range(top)}
+        ok("exact", len(prefixes) <= 2 * n, "at most 2n distinct prefixes of the masks on [0,n)")
+        npre += 1
+    worst = 0
+    for _ in range(40):
+        j = g.nxt(5)
+        ga = (1 << j) | (g.nxt(1 << 10) << (j + 1))
+        gb = g.nxt(1 << 12) | 1
+        Nn = 1 << 12
+        ma = [popcount(ga & n) % 2 for n in range(Nn)]
+        mb = [popcount(gb & n) % 2 for n in range(Nn)]
+        for L in (3, 5, 8, 16):
+            pats = {(tuple(ma[n:n + L]), tuple(mb[n:n + L])) for n in range(Nn - L)}
+            ok("exact", len(pats) <= 32 * L, "pair of masks: at most 32 L window patterns (L=%d, got %d)" % (L, len(pats)))
+            worst = max(worst, len(pats) * 16 // L)
+    print("D3b: Theorem 6.2 ingredients: %d window active counts with |2 count - L| <= 2^(j+2); prefix classes <= 2n on %d sizes; "
+          "pairs of masks have <= 32 L window patterns on 160 (pair, L) trials (largest ratio patterns/L about %d/16); "
+          "finite verification of counting facts used in the proof, not of the continuum statement" % (nwin, npre, worst))
+
     # D4: u-window uniform given the rest => y = u + v|_S window bijective in u-window
     cnt = 0
     for b in (2, 3):
@@ -575,26 +648,66 @@ def section_D():
             cnt += 1
     print("D4: for fixed v-window and fixed u-future, u-window -> y-window is a bijection: %d cases" % cnt)
 
-    # D5: cut decomposition of a 3-point metric by slice heads
-    for _ in range(200):
-        d12 = Fraction(1 + g.nxt(8), 8)
-        d13 = Fraction(1 + g.nxt(8), 8)
-        d23 = Fraction(1 + g.nxt(8), 8)
-        if d12 + d13 + d23 > 2 or d12 > d13 + d23 or d13 > d12 + d23 or d23 > d12 + d13:
+    # D5 (GH-M2): all grid 3-point metrics (denominator 8), every admissible one realized by slice sets in Z/16
+    adm = tot = 0
+    for a1 in range(1, 9):
+        for a2 in range(1, 9):
+            for a3 in range(1, 9):
+                d12, d13, d23 = Fraction(a1, 8), Fraction(a2, 8), Fraction(a3, 8)
+                tot += 1
+                if d12 + d13 + d23 > 2 or d12 > d13 + d23 or d13 > d12 + d23 or d23 > d12 + d13:
+                    continue
+                adm += 1
+                l1 = (d12 + d13 - d23) * Fraction(1, 2)
+                l2 = (d12 + d23 - d13) * Fraction(1, 2)
+                l3 = (d13 + d23 - d12) * Fraction(1, 2)
+                P = 16
+                n1, n2, n3 = int(l1 * P), int(l2 * P), int(l3 * P)
+                ok("exact", n1 + n2 + n3 <= P and l1 * P == n1 and l2 * P == n2 and l3 * P == n3, "cut sizes")
+                pos = list(range(P))
+                S1 = set(pos[:n1])
+                S2 = set(pos[n1:n1 + n2])
+                S3 = set(pos[n1 + n2:n1 + n2 + n3])
+                ok("exact", Fraction(len(S1 ^ S2), P) == d12 and Fraction(len(S1 ^ S3), P) == d13
+                   and Fraction(len(S2 ^ S3), P) == d23, "slice sets realize the 3-point metric")
+    ok("exact", tot == 512 and adm > 0, "grid size")
+    print("D5: ALL %d grid triples (denominator 8) enumerated: %d admissible (triangle inequality and perimeter <= 2), each realized exactly "
+          "as |S_i triangle S_j|/16 by slice sets in Z/16; the earlier random-draw sample (200 draws) is replaced by this enumeration"
+          % (tot, adm))
+    # four points: a metric is realized iff it has a cut decomposition of total mass <= 1; here random decompositions with
+    # rational weights n_T/16 (total <= 16) are realized and the metric is read off from the cuts
+    pts = (0, 1, 2, 3)
+    cuts = [frozenset(c) for r in (1, 2) for c in itertools.combinations(pts, r) if not (r == 2 and 0 not in c)]
+    for _ in range(60):
+        w = {T: g.nxt(5) for T in cuts}
+        if sum(w.values()) > 16:
             continue
-        l1 = (d12 + d13 - d23) * Fraction(1, 2)
-        l2 = (d12 + d23 - d13) * Fraction(1, 2)
-        l3 = (d13 + d23 - d12) * Fraction(1, 2)
-        P = 16
-        n1, n2, n3 = int(l1 * P), int(l2 * P), int(l3 * P)
-        ok("exact", n1 + n2 + n3 <= P and l1 * P == n1 and l2 * P == n2 and l3 * P == n3, "cut sizes")
-        pos = list(range(P))
-        S1 = set(pos[:n1])
-        S2 = set(pos[n1:n1 + n2])
-        S3 = set(pos[n1 + n2:n1 + n2 + n3])
-        ok("exact", Fraction(len(S1 ^ S2), P) == d12 and Fraction(len(S1 ^ S3), P) == d13
-           and Fraction(len(S2 ^ S3), P) == d23, "slice sets realize the 3-point metric")
-    print("D5: every rational 3-point metric of perimeter <= 2 (denominator 8) is realized as |S_i triangle S_j|/P")
+        sets = {i: set() for i in pts}
+        posn = 0
+        for T in cuts:
+            blk = set(range(posn, posn + w[T]))
+            posn += w[T]
+            for i in pts:
+                if i in T:
+                    sets[i] |= blk
+        for i, j in itertools.combinations(pts, 2):
+            dij = Fraction(sum(w[T] for T in cuts if (i in T) != (j in T)), 16)
+            ok("exact", Fraction(len(sets[i] ^ sets[j]), 16) == dij, "4-point cut decomposition realized by slice sets")
+    # disjoint-set packing with RATIONAL delta: floor(2/delta) sets of density delta/2 with pairwise cost delta
+    for dnum, dden, P in ((1, 2, 8), (1, 4, 16), (2, 5, 10), (3, 8, 16), (1, 3, 12)):
+        delta = Fraction(dnum, dden)
+        size = delta * P * Fraction(1, 2)
+        if size.denominator != 1:
+            continue
+        size = int(size)
+        mcount = (2 * dden) // dnum
+        if mcount * size > P:
+            continue
+        sets = [set(range(i * size, (i + 1) * size)) for i in range(mcount)]
+        for i, j in itertools.combinations(range(mcount), 2):
+            ok("exact", Fraction(len(sets[i] ^ sets[j]), P) == delta, "packing pairwise cost delta")
+    print("D5b: 4-point metrics given by cut decompositions of total mass <= 1 (rational weights n_T/16) and the disjoint-set packing "
+          "family for rational delta are realized exactly; all of these have RATIONAL distances (fixed period), irrational delta is not covered")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -806,8 +919,24 @@ def section_G():
                     win.add((tuple(d1[p:p + L]), tuple(d2[p:p + L]), tuple(d3[p:p + L])))
         ok("exact", len(win) <= thr, "joint support of circuit triple <= 3 b^(2L)")
         ok("exact", len(win) < b ** (3 * L), "strict deficit")
-    print("G: circuit (g1, g2, -(g1+g2)), b=2, L=3, all 2^14 seed pairs, all starts: joint support %d <= 3*b^(2L)=%d < b^(3L)=%d"
+    print("G: circuit (g1, g2, -(g1+g2)), b=2, L=3, all 2^14 seed pairs, all starts: joint support %d <= 3*b^(2L)=%d < b^(3L)=%d "
+          "(a finite support computation for this one circuit; it does not impose equality Dim_J = k-1 on arbitrary circuits)"
           % (len(win), 3 * b ** 6, b ** 9))
+    # G2 (GH-C5): w = (alpha, -alpha) with alpha deterministic, binary ones only at factorial positions after the first digit:
+    # neither singleton is rational, yet the joint windows are few (the joint upper dimension is 0 < k - 1 = 1)
+    nn = 900
+    dsA = [0] * nn
+    for f in (2, 6, 24, 120, 720):
+        dsA[f - 1] = 1
+    A = Fraction(sum(d * 2 ** (nn - 1 - i) for i, d in enumerate(dsA)), 2 ** nn)
+    nd = digs(1 - A, 2, nn)
+    for L in (4, 6, 8, 10):
+        wins = {(tuple(dsA[i:i + L]), tuple(nd[i:i + L])) for i in range(nn - L - 20)}
+        ok("exact", len(wins) <= 2 * L + 6, "factorial example: joint windows of (alpha, -alpha) are O(L), L=%d got %d" % (L, len(wins)))
+        ok("exact", len(wins) < 2 ** (2 * L), "joint support far below b^(2L)")
+    print("G2: w = (alpha, -alpha), alpha with ones only at binary positions 2, 6, 24, 120, 720 (a 900-digit prefix of a factorial-position number): "
+          "joint L-windows number at most 2L+6 for L = 4, 6, 8, 10 (against b^(2L)): Dim_J can be far below k-1 = 1 for a circuit; "
+          "equality needs a (k-1)-subtuple joint-normality hypothesis")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -819,6 +948,7 @@ def section_H():
     g = Lcg(404)
     # H1: finite-lookahead / phase formula for rational coefficients
     cases = 0
+    circ = 0
     for _ in range(60):
         b = (2, 3)[g.nxt(2)]
         Mtot = 36
@@ -845,9 +975,39 @@ def section_H():
                 # the actual digits of {b^n z} are digits of frac(theta+s_n)
                 dw = digs(z * b ** n, b, L)
                 ok("exact", true_int % (b ** L) == sum(d * b ** (L - 1 - i) for i, d in enumerate(dw)), "window = floor(b^L x) mod b^L")
+                # GH-C4 reverse inequality: the output L-window W and the coefficient window of length L+K0 confine the
+                # past phase theta_n, ON THE CIRCLE, to an interval of length <= 2 b^-L, which meets at most 2 b^K0 + 2
+                # cylinders of length L+K0 (also across the seam 0 = 1); only the length-L output window is used.
+                Wv = sum(d * b ** (L - 1 - i) for i, d in enumerate(dw))
+                sp = sum(c[n + j - 1] * Fraction(1, b ** j) for j in range(1, L + K0 + 1))
+                tb = Fraction(Cb, (b - 1) * b ** (L + K0))
+                lo_i = Fraction(Wv, b ** L) - sp - tb
+                hi_i = Fraction(Wv + 1, b ** L) - sp + tb
+                ok("exact", hi_i - lo_i <= Fraction(2, b ** L), "circle interval has length <= 2 b^-L")
+                Bq = b ** (L + K0)
+                ks = range((lo_i * Bq).numerator // (lo_i * Bq).denominator, (hi_i * Bq).numerator // (hi_i * Bq).denominator + 1)
+                ok("exact", len(ks) <= 2 * b ** K0 + 2, "interval meets at most 2 b^K0 + 2 cylinders of length L+K0")
+                ok("exact", any((t - Th) % Bq == 0 for t in ks), "the true phase cylinder is among them (mod 1)")
+                circ += 1
                 cases += 1
     print("H1: phase/lookahead formula (Theorem 7.1) with rational coefficients |c|<=3: %d cases; window integer within 1 of "
-          "the value computed from (c-window of length L+K0, leading L+K0 digits of the past phase)" % cases)
+          "the value computed from (c-window of length L+K0, leading L+K0 digits of the past phase); %d circle-interval checks "
+          "(interval length <= 2 b^-L, at most 2 b^K0 + 2 phase cylinders, true cylinder included)" % (cases, circ))
+    # H1b (GH-C4): with c_n = theta_n - b theta_(n-1), theta_0 = 0, the exact past phases are the prescribed theta_n and the
+    # series telescopes to 0; so the outer phase limit of Theorem 7.1 can fail to exist (limsup/liminf over L only).
+    ntel = 0
+    for bb in (2, 3):
+        for _ in range(30):
+            thetas = [Fraction(0)] + [Fraction(g.nxt(bb ** 20), bb ** 20) for _ in range(40)]
+            cs = [thetas[n] - bb * thetas[n - 1] for n in range(1, 41)]
+            ok("exact", all(-bb < cc < 1 for cc in cs), "coefficients bounded")
+            for n in range(1, 41):
+                ok("exact", sum(cs[m - 1] * bb ** (n - m) for m in range(1, n + 1)) == thetas[n], "past phase equals theta_n")
+                ok("exact", sum(cs[m - 1] * Fraction(1, bb ** m) for m in range(1, n + 1)) == thetas[n] * Fraction(1, bb ** n),
+                   "partial sums telescope to theta_n b^-n -> 0")
+                ntel += 1
+    print("H1b: c_n = theta_n - b theta_(n-1): bounded coefficients, exact past phase theta_n, partial sums theta_n b^-n -> 0 "
+          "(%d checks): the series is 0 while the phase laws are arbitrary, so the displayed outer phase limit need not exist" % ntel)
 
     # H2: b-adic delay lattice = integer-coefficient series after re-indexing
     for _ in range(100):
@@ -862,7 +1022,9 @@ def section_H():
             cp[m + 1 + kd[m]] = cp.get(m + 1 + kd[m], 0) + a[m]
         z2 = Fraction(1, Dn) * sum(Fraction(v, b ** p) for p, v in cp.items())
         ok("exact", z == z2, "delay re-indexing identity")
-    print("H2: z = sum a_m D^{-1} b^{-(m+k_m)} = D^{-1} sum c'_p b^{-p} (b-adic delay lattice): 100 exact identities")
+    print("H2: z = sum a_m D^{-1} b^{-(m+k_m)} = D^{-1} sum c'_p b^{-p} (b-adic delay lattice): 100 exact re-indexing identities "
+          "with delays only up to 3; this tests the finite reindexing identity, it does not certify the infinite examples "
+          "(Beatty or square-root delays)")
     # entropy chain H(z-window) <= H(c'-window) + log(2C+1) for integer coefficient series
     cases = 0
     for _ in range(120):
@@ -905,6 +1067,16 @@ def section_H():
             ok("exact", len(wins) == N, "coefficients 1/n have N distinct L-windows")
     print("H5: coefficient windows of c_n = 1/n are pairwise distinct (empirical window entropy = log N): the Theorem-7.1 "
           "coefficient-entropy bound is vacuous for CR-07 tails")
+    # H5b (GH-M4): subtracting a fixed ray head zeros O(log N) coefficients only; N - O(log N) distinct singleton values remain
+    rows5 = []
+    for N in (200, 1000, 3000):
+        zeroed = {m * 3 ** j for m in (1, 2, 4) for j in range(0, 20) if m * 3 ** j <= N}
+        vals5 = {Fraction(0) if n in zeroed else Fraction(1, n) for n in range(1, N + 1)}
+        ok("exact", len(vals5) == N - len(zeroed) + 1, "distinct singleton values after zeroing a fixed ray head")
+        ok("exact", len(zeroed) <= 3 * (N.bit_length()), "the zeroed set has O(log N) elements")
+        rows5.append((N, len(zeroed), len(vals5)))
+    print("H5b: zeroing the fixed ray head {1,2,4} x 3^j in c_n = 1/n leaves N - O(log N) distinct singleton values %s "
+          "(N, zeroed, distinct): the window entropies still diverge, so hat h(c) = infinity" % (rows5,))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -915,6 +1087,7 @@ def section_I():
     banner("I. Splice boundary lemma (Theorem 6.3)")
     g = Lcg(31337)
     cases = 0
+    exc = 0
     for _ in range(3000):
         b = (2, 3, 4)[g.nxt(3)]
         M = 14
@@ -928,6 +1101,8 @@ def section_I():
         R2 = digs(Aj - Ak, b, M)
         D = [aj[n] - ak[n] for n in range(M)]
         m0 = max([n for n in range(s) if D[n] != 0], default=-1)
+        if m0 >= 0 and R1[m0] != R2[m0]:
+            exc += 1
         for n in range(0, m0):
             ok("exact", R1[n] == R2[n], "outputs agree strictly left of the last nonzero difference digit")
         for n in range(m0 + 1, s):
@@ -935,7 +1110,58 @@ def section_I():
             ok("exact", R1[n] == R1[m0 + 1] and R2[n] == R2[m0 + 1], "run is constant")
         cases += 1
     print("I: %d random (b, a_k, a_j, a_j', splice) cases: (y - a_k) and (a_j - a_k) have equal digits left of the last "
-          "nonzero difference digit before the splice, and constant 0 / (b-1) runs after it" % cases)
+          "nonzero difference digit before the splice, and constant 0 / (b-1) runs after it; the digit AT that last nonzero "
+          "position differs in %d of the cases, so it is counted among the exceptional positions (one per block, bounding the "
+          "changed window mass by O(J L / N))" % (cases, exc))
+
+    # I2 (GH-C3): fixed rational translate of a de Bruijn orbit.  The cyclic de Bruijn word of order n has exactly uniform
+    # window laws for L <= n; after subtracting the fixed rational a_k = 1/3 (period 2) the fixed-L window law is still
+    # supported on all words and its maximal relative deviation from uniform is measured below (it is small for n = 10, 12 and not monotone at small n), consistent with f(L) -> 1 for fixed L.
+    def debruijn(k, n):
+        aa = [0] * (k * n)
+        seq = []
+
+        def db(t, pp):
+            if t > n:
+                if n % pp == 0:
+                    seq.extend(aa[1:pp + 1])
+            else:
+                aa[t] = aa[t - pp]
+                db(t + 1, pp)
+                for jj in range(aa[t - pp] + 1, k):
+                    aa[t] = jj
+                    db(t + 1, t)
+        db(1, 1)
+        return seq
+    devs = []
+    for nn in (6, 8, 10, 12):
+        sq = debruijn(2, nn)
+        Pp = len(sq)
+        ok("exact", Pp == 2 ** nn, "de Bruijn period")
+        for L in range(1, nn + 1):
+            cnt0 = {}
+            for i in range(Pp):
+                w = tuple(sq[(i + t) % Pp] for t in range(L))
+                cnt0[w] = cnt0.get(w, 0) + 1
+            ok("exact", len(cnt0) == 2 ** L and set(cnt0.values()) == {Pp // 2 ** L}, "de Bruijn window laws exactly uniform for L <= n")
+        aj = Fraction(sum(d * 2 ** (Pp - 1 - i) for i, d in enumerate(sq)), 2 ** Pp - 1)
+        xx = aj - Fraction(1, 3)
+        dd = digs(xx, 2, 2 * Pp)
+        dev = Fraction(0)
+        for L in (1, 2, 3):
+            cnt = {}
+            for i in range(Pp):
+                w = tuple(dd[i:i + L])
+                cnt[w] = cnt.get(w, 0) + 1
+            ok("exact", len(cnt) == 2 ** L, "translated orbit still has every word of length L (n=%d, L=%d)" % (nn, L))
+            for v in cnt.values():
+                dev = max(dev, abs(Fraction(v * 2 ** L, Pp) - 1))
+        devs.append((nn, dev))
+    ok("exact", devs[-1][1] <= Fraction(1, 4), "max relative deviation of the 1/3-translate at n = 12 and L <= 3")
+    print("I2: de Bruijn orbits of order n = 6, 8, 10, 12 (period 2^n): exact uniform window laws for L <= n; translated by the fixed "
+          "rational 1/3 the window law (L <= 3) keeps full support with max relative deviation from uniform %s (n, deviation) - "
+          "finite measurement of the fixed-L behaviour used to refute (U) on these representatives"
+          % ([(n, dec_pair(d)) for n, d in devs],))
 
 
 # ---------------------------------------------------------------------------------------------

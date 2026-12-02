@@ -17,6 +17,13 @@ Evidence labels used in the output:
   [TABLE]  exact measurement of a finite object (a finite measurement, not an asymptotic claim)
 Nothing here is a statement about the digits of ln 2.  Cross-provider AI review is not independent human peer review.
 
+Repairs (R1 referee report, W1-EF-Sonnet): EF-C1 the band formula is tested only for the node-coprime b-coprime
+denominator and the non-radix node-prime contribution is measured separately (section D2: v_3(den S_M) = M + r on
+M = 3^r for atanh(1/3) in binary; Machin node primes); EF-C2 system size K+2, finite zero-set test T_k != 0 on
+K < k < K_0, K_0 = K+1 certified against the enclosure of ln 2; EF-C3 combined binary-exponent weights and
+p-ray constancy (section P); EF-C4 rate partition with the correct head/tail limits and the K = N row;
+EF-M1/M2 enclosure columns and exact e-formula; EF-M4 direct doubling proof; EF-M6 linear-algebra span check.
+
 Run:  python3 -B scripts/phase39_frontier_escape_sonnet.py     (exit status 0 iff every check passes)
 """
 from __future__ import annotations
@@ -225,6 +232,13 @@ def Fr(a, b=1):
     return Fraction(a, b)
 
 
+TAYLOR_ID = [(Fraction(-1), Fraction(-1, 2))]
+CC01_ID = [(Fraction(-2), Fraction(-1, 4)), (Fraction(1), Fraction(1, 8))]
+I3_ID = [(Fraction(-1), Fraction(-3, 128)), (Fraction(-9), Fraction(-11, 256)), (Fraction(6), Fraction(383, 8192))]
+I5_ID = [(Fraction(-10), Fraction(-3, 128)), (Fraction(-9), Fraction(-23, 2048)), (Fraction(12), Fraction(491, 16384))]
+ATANH35_ID = [(Fraction(1, 2), Fraction(3, 5)), (Fraction(-1, 2), Fraction(-3, 5))]
+
+
 def log1p_prefix(x, M):
     """sum_{m<=M} (-1)^(m+1) x^m / m  (exact)."""
     s = Fraction(0)
@@ -353,10 +367,46 @@ def exceptional_primes(ident, b):
     return E
 
 
+def fixed_primes(ident, b):
+    """Primes dividing b or a coefficient denominator: a fixed finite set (O(log M) contribution when absent
+    from the node denominators)."""
+    E = set(prime_set(b))
+    for a, x in ident:
+        E |= prime_set(a.denominator)
+    return E
+
+
+def node_primes(ident, b):
+    """EF-C1: primes dividing a node denominator but not b.  Such a prime can contribute LINEARLY to ln q."""
+    E = set()
+    for a, x in ident:
+        E |= prime_set(x.denominator)
+    return E - set(prime_set(b))
+
+
+def pole_valuation(ident, M, p):
+    """Exact data for the p-adic pole of S_M = sum_{m<=M} c_m: returns (min_m v_p(c_m), number of minimising m, S_M).
+    c_m = (-1)^(m+1) (sum_j a_j x_j^m)/m (zero terms skipped)."""
+    S = ident_prefix(ident, [M] * len(ident))
+    best, cnt = None, 0
+    for m in range(1, M + 1):
+        c = sum((a * x ** m for a, x in ident), Fraction(0))
+        if c == 0:
+            continue
+        v = vq_frac(Fraction(c, m), p)
+        if best is None or v < best:
+            best, cnt = v, 1
+        elif v == best:
+            cnt += 1
+    return best, cnt, S
+
+
 def band_lemma_check(ident, M, b, label, Tcache=None):
-    """[LEMMA] for common cutoff M: every odd prime p not in E with p^2 > M and p <= M satisfies
+    """[LEMMA] for common cutoff M: every odd prime p NOT in E (E = primes of b, of the coefficient denominators
+    and of the node denominators; those primes are skipped on purpose, because the lemma does not control them and
+    the node primes can contribute linearly, see check_node_primes) with p^2 > M and p <= M satisfies
     v_p(den S_M) = 1 iff p does not divide numerator(T_{floor(M/p)}); v_p(den S_M)=0 otherwise;
-    primes M < p <= M+80 never divide the denominator."""
+    primes M < p <= M+80 never divide the denominator.  This verifies the NODE-COPRIME b-coprime denominator."""
     E = exceptional_primes(ident, b)
     S = ident_prefix(ident, [M] * len(ident))
     kneed = 1
@@ -394,8 +444,16 @@ def band_lemma_check(ident, M, b, label, Tcache=None):
 # ----------------------------------------------------------------------------------------
 # frontier measurement (exact finite measurement)
 # ----------------------------------------------------------------------------------------
+FLOOR_GF72 = Fraction(193911, 10 ** 6)   # GF-72 D2.1 liminf floor ln2/3.574554, for the FULL reduced denominator
+
+
 def frontier(S, b=2):
-    d = S.denominator
+    """Scaled frontier of the rational S (exact finite measurement).
+    e = least t with den_b(S) | b^t, equal to max_{p|b} ceil(v_p(den S)/v_p(b)) (asserted);
+    P = largest integer with the ENCLOSURE bound |ln2 - S| <= b^-P (a guaranteed precision);
+    exactP = True iff the lower error bound also excludes b^-(P+1) (so P is the exact maximal precision)."""
+    d0 = S.denominator
+    d = d0
     rp = 1
     for p in prime_set(b):
         while d % p == 0:
@@ -404,18 +462,195 @@ def frontier(S, b=2):
     t = 0
     while b ** t % rp != 0:
         t += 1
+    t_formula = max((-(-vp(d0, p) // vp(b, p)) for p in prime_set(b)), default=0)
+    assert t == t_formula, (t, t_formula)
     err = max(abs(LN2_HI - S), abs(S - LN2_LO))
     P = prec_digits(err, b)
-    return {"P": P, "e": t, "qbits": d.bit_length(), "Abits": abs(S.numerator).bit_length(), "q": d}
+    errlo = min(abs(LN2_HI - S), abs(S - LN2_LO))
+    exact_p = (S < LN2_LO or S > LN2_HI) and errlo.numerator * b ** (P + 1) > errlo.denominator
+    return {"P": P, "e": t, "qbits": d.bit_length(), "Abits": abs(S.numerator).bit_length(), "q": d, "exactP": exact_p}
+
+
+def ln_interval_from_bits(bits, extra_b_exp=0):
+    """Rigorous enclosure of ln(n) for an integer n with the given bit length (2^(bits-1) <= n < 2^bits),
+    optionally times 2^extra: [(bits-1) ln2, bits ln2) + extra ln 2."""
+    return (Fraction(bits - 1 + extra_b_exp) * LN2_LO, Fraction(bits + extra_b_exp) * LN2_HI)
 
 
 def row(label, S, b=2):
     f = frontier(S, b)
     P = f["P"]
-    qn = Fraction(f["qbits"]) * LN2_MID  # ln q (nats), up to one bit
-    say(f"  {label:<34} P={P:>5}  e-P={f['e'] - P:>6}  ln q/P={dec(qdiv(qn, P), 3)}  "
+    lo, hi = ln_interval_from_bits(f["qbits"])                      # enclosure of ln q (nats)
+    say(f"  {label:<34} P={P:>5}  e-P={f['e'] - P:>6}  ln q/P in [{dec(qdiv(lo, P), 3)}, {dec(qdiv(hi, P), 3)}]  "
         f"bits(A)/P={dec(qdiv(f['Abits'], P), 2)}")
+    if b == 2:
+        # consistency with GF-72 D2.1 (FULL reduced denominator q 2^e of an approximation to ln 2 with error <= 2^-P)
+        tot_lo = lo + Fraction(f["e"]) * LN2_LO
+        check(tot_lo >= FLOOR_GF72 * P, f"row {label}: full-denominator log {dec(qdiv(tot_lo, P), 3)} P >= GF-72 floor")
     return f
+
+
+def check_node_primes():
+    """EF-C1.  A prime outside the radix that divides a node denominator contributes LINEARLY to ln q.
+    (i) atanh(1/3) = (1/2) ln 2 in radix 2: v_3(den S_M) = M + r on M = 3^r (unique minimum of v_3(c_m));
+    (ii) the same pole formula v_p(den S_M) = -min_m v_p(c_m) at other cutoffs and for the Machin node primes;
+    (iii) for every identity used with b-smooth node denominators no such prime exists."""
+    A3 = [(Fr(1), Fr(1, 3)), (Fr(-1), Fr(-1, 3))]
+    out = []
+    for r in (2, 3, 4, 5):
+        M = 3 ** r
+        mn, cnt, S = pole_valuation(A3, M, 3)
+        check(cnt == 1 and -mn == M + r and vp(S.denominator, 3) == M + r, f"v_3(den S_M) = M + r at M = 3^{r}")
+        out.append((M, r, vp(S.denominator, 3)))
+    for M in (100, 101, 150, 200):
+        mn, cnt, S = pole_valuation(A3, M, 3)
+        if cnt == 1:
+            check(vp(S.denominator, 3) == -mn, f"unique-minimum pole formula at M={M}")
+        check(vp(S.denominator, 3) >= M - 2, f"v_3(den S_M) >= M - 2 at M={M} (finite sample)")
+    # the full b-coprime denominator at M = 243: the 3-part alone costs M ln 3, the node-coprime part costs ~ M
+    M = 243
+    S = ident_prefix(A3, [M, M])
+    q3 = vp(S.denominator, 3)
+    d = S.denominator
+    for pp in (2, 3):
+        while d % pp == 0:
+            d //= pp
+    lo3, hi3 = ln_interval_from_bits(max(1, (3 ** q3).bit_length()))
+    lo_rest, hi_rest = ln_interval_from_bits(d.bit_length())
+    check(lo3 >= Fraction(M) * Fraction(1098, 1000), "3-part of the denominator at M=243 exceeds M ln 3 (> 1.098 M)")
+    say(f"  [EXACT] atanh(1/3), radix 2, M = 3^r: v_3(den S_M) = M + r for r = 2..5: {out}")
+    say(f"           M = 243: ln(3-part) >= {dec(qdiv(lo3, M), 3)} M (= (1 + r/M) ln 3 M), ln(part coprime to 6) in "
+        f"[{dec(qdiv(lo_rest, M), 3)} M, {dec(qdiv(hi_rest, M), 3)} M]: the full b-coprime rate along M = 3^r tends to 1 + ln 3, NOT 1 [finite sample]")
+    # Machin: node primes 13 (from 26), 4801, 8749, radix 2, M = 101
+    MACH = [(Fr(9), Fr(1, 26)), (Fr(-9), Fr(-1, 26)), (Fr(-1), Fr(1, 4801)), (Fr(1), Fr(-1, 4801)),
+            (Fr(4), Fr(1, 8749)), (Fr(-4), Fr(-1, 8749))]
+    M = 101
+    for q in (13, 673, 4801):
+        mn, cnt, S = pole_valuation(MACH, M, q)
+        check(vp(S.denominator, q) == -mn and -mn >= M, f"Machin node prime {q}: v_q(den S_{M}) = {-mn} >= M")
+    say(f"  [EXACT] Machin 26/4801/8749, M = {M}: each node prime q in (13, 673, 4801) (8749 = 13 * 673) has v_q(den S_M) >= M")
+    # b-smooth node denominators have no exceptional node primes
+    nsets = {"Taylor": (TAYLOR_ID, 2), "CC-01": (CC01_ID, 2), "I3": (I3_ID, 2), "I5": (I5_ID, 2),
+             "atanh(1/3) radix 3": (A3, 3), "atanh(3/5) radix 5": (ATANH35_ID, 5)}
+    for nm, (idt, b) in nsets.items():
+        check(not node_primes(idt, b), f"{nm}: all node denominators are b-smooth")
+    check(node_primes(A3, 2) == {3}, "atanh(1/3) in radix 2 has the non-radix node prime 3")
+    check(node_primes(MACH, 2) == {13, 673, 4801}, "Machin node primes in radix 2 (8749 = 13 * 673)")
+    say("  [EXACT] node denominators b-smooth (no exceptional prime): Taylor, CC-01, I3, I5, K1-K3 (via the checks in C), "
+        "atanh(1/3) radix 3, atanh(3/5) radix 5; non-radix node primes: atanh(1/3) radix 2 -> {3}, Machin radix 2 -> {13, 673, 4801}")
+
+
+def rank_fraction(rows):
+    """Rank over Q of a matrix given as a list of rows (exact Gaussian elimination)."""
+    M = [list(map(Fraction, r)) for r in rows]
+    rk = 0
+    ncol = len(M[0]) if M else 0
+    for c in range(ncol):
+        piv = None
+        for r in range(rk, len(M)):
+            if M[r][c] != 0:
+                piv = r
+                break
+        if piv is None:
+            continue
+        M[rk], M[piv] = M[piv], M[rk]
+        pv = M[rk][c]
+        for r in range(len(M)):
+            if r != rk and M[r][c] != 0:
+                f = Fraction(M[r][c], pv)
+                M[r] = [x - f * y for x, y in zip(M[r], M[rk])]
+        rk += 1
+    return rk
+
+
+def basic_solution(rows, rhs):
+    """A basic solution (free variables 0) of rows * a = rhs over Q, or None if inconsistent."""
+    nr, nc = len(rows), len(rows[0])
+    M = [list(map(Fraction, r)) + [Fraction(t)] for r, t in zip(rows, rhs)]
+    piv_cols = []
+    rk = 0
+    for c in range(nc):
+        piv = None
+        for r in range(rk, nr):
+            if M[r][c] != 0:
+                piv = r
+                break
+        if piv is None:
+            continue
+        M[rk], M[piv] = M[piv], M[rk]
+        pv = M[rk][c]
+        M[rk] = [Fraction(x, pv) for x in M[rk]]
+        for r in range(nr):
+            if r != rk and M[r][c] != 0:
+                f = M[r][c]
+                M[r] = [x - f * y for x, y in zip(M[r], M[rk])]
+        piv_cols.append(c)
+        rk += 1
+    for r in range(rk, nr):
+        if M[r][nc] != 0:
+            return None
+    a = [Fraction(0)] * nc
+    for i, c in enumerate(piv_cols):
+        a[c] = M[i][nc]
+    return a
+
+
+def check_span(Kmax):
+    """EF-M6.  Columns (v_2(y), v_3(y), x, x^2, ..., x^K) over the 21 admissible S-unit nodes y = 1 + x in [3/4, 5/4]
+    (u, v <= 44).  For each K the evaluation matrix has rank K+2 and the unit vector e_1 lies in its column span, so
+    a moment-cancelling identity with first K moments zero exists on this node set (finite scope: 21 candidates)."""
+    cands = candidates(2, [2, 3], 44, Fr(1, 4))
+    res = {}
+    for K in range(0, Kmax + 1):
+        rows = [[vec[0] for _, vec in cands], [vec[1] for _, vec in cands]]
+        for i in range(1, K + 1):
+            rows.append([x ** i for x, _ in cands])
+        rhs = [Fraction(1), Fraction(0)] + [Fraction(0)] * K
+        rk = rank_fraction(rows)
+        sol = basic_solution(rows, rhs)
+        check(rk == K + 2, f"rank of the K={K} evaluation matrix is K+2")
+        check(sol is not None, f"K={K}: unit vector in the column span")
+        idt = [(a, x) for a, (x, _) in zip(sol, cands) if a != 0]
+        check(verify_product(idt), f"K={K}: basic solution is an exact product identity")
+        _, sl = T_list(idt, K + 1)
+        check(all(sl[i] == 0 for i in range(1, K + 1)), f"K={K}: s_1..s_K vanish")
+        res[K] = (rk, len(idt))
+    return len(cands), res
+
+
+# ----------------------------------------------------------------------------------------
+# combined binary-exponent weights (EF-C3)
+# ----------------------------------------------------------------------------------------
+def binary_weights(ident, kmax):
+    """ln 2 = sum_k w(k)/(k 2^k) with k the BINARY exponent: a node x = c/2^e contributes
+    a e (-1)^(m+1) c^m to w(e m).  Requires every node denominator to be a power of two."""
+    w = {}
+    for a, x in ident:
+        c, den = x.numerator, x.denominator
+        e = den.bit_length() - 1
+        assert den == 1 << e and e >= 1
+        m = 1
+        while e * m <= kmax:
+            k = e * m
+            w[k] = w.get(k, Fraction(0)) + a * e * (-1) ** (m + 1) * c ** m
+            m += 1
+    return w
+
+
+def nonconstant_rays(w, p, kmax):
+    """Indices m (p does not divide m) whose p-ray {m p^j <= kmax} carries a non-constant weight."""
+    bad = []
+    for m in range(1, kmax + 1):
+        if m % p == 0:
+            continue
+        vals = []
+        k = m
+        while k <= kmax:
+            vals.append(w.get(k, Fraction(0)))
+            k *= p
+        if len(set(vals)) > 1:
+            bad.append(m)
+    return bad
 
 
 # ----------------------------------------------------------------------------------------
@@ -629,12 +864,8 @@ def main():
     say("  ln 2 enclosure ok; width < 2^-1600")
 
     # ---------------------------------------------------------------- identities
-    TAYLOR = [(Fr(-1), Fr(-1, 2))]
-    CC01 = [(Fr(-2), Fr(-1, 4)), (Fr(1), Fr(1, 8))]
-    I3 = [(Fr(-1), Fr(-3, 128)), (Fr(-9), Fr(-11, 256)), (Fr(6), Fr(383, 8192))]
-    I5 = [(Fr(-10), Fr(-3, 128)), (Fr(-9), Fr(-23, 2048)), (Fr(12), Fr(491, 16384))]
+    TAYLOR, CC01, I3, I5, ATANH35 = TAYLOR_ID, CC01_ID, I3_ID, I5_ID, ATANH35_ID
     ATANH3 = [(Fr(1), Fr(1, 3)), (Fr(-1), Fr(-1, 3))]
-    ATANH35 = [(Fr(1, 2), Fr(3, 5)), (Fr(-1, 2), Fr(-3, 5))]
     MACHIN = [(Fr(9), Fr(1, 26)), (Fr(-9), Fr(-1, 26)), (Fr(-1), Fr(1, 4801)), (Fr(1), Fr(-1, 4801)),
               (Fr(4), Fr(1, 8749)), (Fr(-4), Fr(-1, 8749))]
 
@@ -663,14 +894,39 @@ def main():
         say("           a_j     = " + ", ".join(str(a) for a in sol))
     say("  K=1 identity (integers): ln 2 = -22 ln(3/4) - 19 ln(9/8) + 20 ln(27/32)")
     check(sorted(KID[1], key=lambda t: t[1]) == [(Fr(-22), Fr(-1, 4)), (Fr(20), Fr(-5, 32)), (Fr(-19), Fr(1, 8))], "K=1 identity data")
+    # EF-C2: system size K+2 (two valuation rows and K moment rows); nodes n = K+2.  The zero set is NOT deduced from
+    # s_{K+1} != 0 plus a tail bound; instead the finite test T_k != 0 is run on every K < k < K_0, with K_0 the
+    # node-specific tail index computed against the certified lower bound ln 2 > LN2_LO > 0.693.
+    for K in (1, 2, 3):
+        idt = KID[K]
+        check(len(idt) == K + 2, f"K={K}: n = K+2 = {K + 2} nodes (system size K+2)")
+        K0 = tail_k0(idt)
+        T, _ = T_list(idt, K0 + len(idt) + 3)
+        zeros = [k for k in range(1, K0 + len(idt) + 3) if T[k] == 0]
+        middle = [k for k in range(K + 1, K0)]
+        check(all(T[k] != 0 for k in middle), f"K={K}: T_k != 0 on K < k < K_0")
+        check(zeros == list(range(1, K + 1)), f"K={K}: exact zero set Z = {{1..K}}")
+        check(all(T[k] > 0 for k in range(K0, K0 + len(idt) + 3)), f"K={K}: T_k > 0 for k >= K_0 (tail bound against ln 2 > 0.693)")
+        check(K0 == K + 1, f"K={K}: node-specific K_0 = {K + 1}")
+        say(f"  [LEMMA] K={K}: n = {len(idt)} = K+2 nodes; K_0 = {K0} (tail bound < 0.693 < ln 2); finite test on K < k < K_0: "
+            f"{middle if middle else 'empty range'}; exact zero set Z = {zeros}")
+
+    section("C2. EF-M6: linear-algebra span check over the 21 admissible S-unit nodes in [3/4, 5/4]")
+    ncand, spanres = check_span(12)
+    say(f"  [EXACT] {ncand} admissible nodes y = 3^v/2^u, u,v <= 44, in [3/4, 5/4] (y != 1); for K = 0..12 the evaluation matrix of "
+        "(v_2, v_3, x, ..., x^K) has rank K+2 and (1, 0, ..., 0) lies in the column span; basic solution (nonzero part) is an exact "
+        "product identity with s_1..s_K = 0.  Scope: these 21 candidates only (the proof for all K is in the note).")
+    say("  basic-solution support sizes by K: " + ", ".join(f"K={K}: {spanres[K][1]}" for K in sorted(spanres)))
 
     # ---------------------------------------------------------------- E-1
-    section("D. Theorem E-1: band-residue lemma and exact odd-denominator rate")
-    say("  band-residue lemma verified for every prime sqrt(M) < p <= M, and for M < p <= M+80  [LEMMA]")
+    section("D. Theorem E-1: band-residue lemma and exact node-coprime b-coprime denominator rate")
+    say("  band-residue lemma verified for every prime sqrt(M) < p <= M outside E (primes of b, of coefficient denominators and of "
+        "node denominators), and for M < p <= M+80  [LEMMA]")
+    say("  (the skipped node primes are NOT covered by the band formula: section D2 measures them separately)")
     lemma_ids = [("Taylor", TAYLOR, 2), ("CC-01", CC01, 2), ("I3", I3, 2), ("I5", I5, 2),
                  ("K1", KID[1], 2), ("K2", KID[2], 2), ("K3", KID[3], 2),
-                 ("atanh(1/3) radix 2 (p!=3)", ATANH3, 2), ("atanh(1/3) radix 3", ATANH3, 3),
-                 ("atanh(3/5) radix 5", ATANH35, 5), ("Machin radix 2 (p not in {2,13,4801,8749})", MACHIN, 2)]
+                 ("atanh(1/3) radix 2 (node-coprime: p!=3)", ATANH3, 2), ("atanh(1/3) radix 3", ATANH3, 3),
+                 ("atanh(3/5) radix 5", ATANH35, 5), ("Machin radix 2 (node-coprime: p not in {2,13,673,4801})", MACHIN, 2)]
     for nm, idt, b in lemma_ids:
         Tc = T_list(idt, 130)
         tot = [0, 0, 0]
@@ -680,6 +936,8 @@ def main():
             r = band_lemma_check(idt, M, b, nm, Tcache=Tc)
             tot = [x + y for x, y in zip(tot, r)]
         say(f"  {nm:<46} poles={tot[0]:>4}  fully cancelled={tot[1]:>4}  accidental(p | num T_k)={tot[2]:>3}")
+    section("D2. EF-C1: non-radix node primes contribute linearly to ln q (the band formula covers the node-coprime part only)")
+    check_node_primes()
     # k-bands that vanish identically
     say("  exact vanishing set Z = {k : T_k = 0} (k <= 40):")
     for nm, idt, b in lemma_ids[:5]:
@@ -695,7 +953,8 @@ def main():
 
     section("E. Exact rates rho = |{t>0: R(t) != 0}| (common-index and binary-exponent schedules)")
     rates = {}
-    say("  columns: schedule, rho (= lim ln q / N), kappa=log_b(1/xi) bounds, rho per unit of precision")
+    say("  columns: schedule, rho (= lim ln q / N for the node-coprime b-coprime denominator), kappa=log_b(1/xi) bounds, "
+        "rho/kappa = nats per b-ary digit of precision; nu = (rho/kappa)/ln b")
     for nm, idt, b, kind in [("Taylor", TAYLOR, 2, "common"), ("CC-01", CC01, 2, "binexp"),
                              ("CC-01 as common-index", CC01, 2, "common"),
                              ("I3 common", I3, 2, "common"), ("I3 per-log (binexp)", I3, 2, "binexp"),
@@ -708,7 +967,9 @@ def main():
         # precision per unit N : min_j kappa_j * lam_j  (lower bound uses kappa lower bounds)
         pr_lo = min(kappa_bounds(abs(x), b)[0] * lam for (_, x), lam in zip(idt, lams))
         pr_hi = min(kappa_bounds(abs(x), b)[1] * lam for (_, x), lam in zip(idt, lams))
-        check(pr_lo >= 1, f"schedule {nm} reaches precision >= N")
+        # an EXPONENT comparison inside a bound (kappa_lo * lambda >= 1); it is not a guarantee that the finite target
+        # precision P >= N is reached (the K3 row of section G has P = 127 at target 128).
+        check(pr_lo >= 1, f"schedule {nm}: exponent comparison min_j kappa_j lambda_j >= 1")
         lo = qdiv(rho, pr_hi)
         hi = qdiv(rho, pr_lo)
         rates[nm] = (rho, lo, hi, zeros)
@@ -789,18 +1050,28 @@ def main():
         M3 = N3 + 2
         S3 = ident_prefix(ATANH3, [M3, M3])
         f3 = frontier(S3, 3)
+        lo3_, hi3_ = ln_interval_from_bits(f3['qbits'])
         say(f"  {'atanh(1/3) native radix 3 (M=' + str(M3) + ')':<34} P3={f3['P']:>5}  e3-P3={f3['e'] - f3['P']:>5}  "
-            f"ln q/P3={dec(qdiv(Fraction(f3['qbits']) * LN2_MID, f3['P']), 3)} (nats per ternary digit)")
+            f"ln q/P3 in [{dec(qdiv(lo3_, f3['P']), 3)}, {dec(qdiv(hi3_, f3['P']), 3)}] (nats per ternary digit)")
         M5 = N // 4
         S5 = ident_prefix(ATANH35, [M5, M5])
         f5 = frontier(S5, 5)
+        lo5_, hi5_ = ln_interval_from_bits(f5['qbits'])
         say(f"  {'atanh(3/5) native radix 5 (M=' + str(M5) + ')':<34} P5={f5['P']:>5}  e5-P5={f5['e'] - f5['P']:>5}  "
-            f"ln q/P5={dec(qdiv(Fraction(f5['qbits']) * LN2_MID, f5['P']), 3)} (nats per quinary digit)")
+            f"ln q/P5 in [{dec(qdiv(lo5_, f5['P']), 3)}, {dec(qdiv(hi5_, f5['P']), 3)}] (nats per quinary digit)")
         Mm = N // 5 + 1
         Sm = ident_prefix(MACHIN, [Mm] * 6)
         row(f"Machin 26/4801/8749 radix 2 (M={Mm})", Sm)
     # floor comparison for odd part (K identities)
     check(tab[("K1", 128)]["e"] - tab[("K1", 128)]["P"] > 100, "K1 carries radix depth beyond precision")
+    # EF-M2: e - P = 0 is observed on the two sampled Taylor cutoffs only; it is not an identity (M = 3 gives 2/3)
+    S3 = ident_prefix(TAYLOR, [3])
+    f3t = frontier(S3, 2)
+    check(S3 == Fr(2, 3) and f3t["e"] - f3t["P"] != 0, "Taylor M=3: S = 2/3 and e - P != 0 (so e = P is not an identity)")
+    say(f"  [EXACT] Taylor cutoff M=3: S = {S3}, P = {f3t['P']}, e = {f3t['e']}, e - P = {f3t['e'] - f3t['P']} (e = P is a property of the sampled rows only)")
+    nex = sum(1 for key, v in tab.items() if v["exactP"])
+    say(f"  [ENC] P is the exact maximal precision for {nex} of the {len(tab)} tabulated radix-2 rows (lower enclosure bound excludes 2^-(P+1)); "
+        "otherwise P is the guaranteed (enclosure) precision")
 
     # ---------------------------------------------------------------- class R and CF
     section("H. Class-R rewrites keep the frontier; continued-fraction convergents")
@@ -844,7 +1115,9 @@ def main():
         err = max(abs(LN2_HI - S), abs(S - LN2_LO))
         check(err < Fraction(1, 2 ** (2 * k // 3)), f"CF convergent {k} accurate")
         row(f"Euler-Gauss CF convergent k={k}", S)
-    say("  [TABLE] CF convergents are neither chronological prefixes of the Taylor series nor of any series at 1/2; their total denominators are about 0.72 P bits.")
+    say("  [TABLE] CF convergents are not chronological prefixes of the Taylor series; their total denominators are about 0.72 P bits.  "
+        "(Any rational sequence u_n -> ln 2 is the prefix sequence of sum_n 2^n (u_n - u_(n-1)) 2^-n, so the CF is a prefix sequence of "
+        "SOME series at 1/2; what differs is the sequence of rationals, not the radix.)")
 
     # ---------------------------------------------------------------- radix searches
     section("I. Native radix searches (b = 3, 5, 10): plain identities with small |x|")
@@ -961,6 +1234,24 @@ def main():
                 miss2 += 1
     say(f"  [SEARCH] gap-regime blocks (p0(K') <= K < K'), 9 <= K' <= 5000: {gap_blocks} blocks, without prime witness: {miss2}")
     check(miss2 == 0, "every gap-regime block K'<=5000 has a prime witness")
+    # EF-M4: direct doubling proof.  For 0 <= K <= K'/2 the largest power of two r <= K' satisfies K < r <= K', r is prime
+    # to every odd p, and r is the unique maximizer of v_2 on (K, K'].
+    ndbl = 0
+    for Kp in range(1, 801):
+        r = 1 << (Kp.bit_length() - 1)
+        a2 = vp(r, 2)
+        for K in range(0, Kp // 2 + 1):
+            assert K < r <= Kp, (K, Kp)
+            # r is the only multiple of 2^a2 in (K, Kp]  (a second one would be >= 2 r > Kp)
+            assert Kp // (1 << a2) - K // (1 << a2) == 1, (K, Kp)
+            ndbl += 1
+    check(ndbl > 0, "doubling scan ran")
+    say(f"  [SEARCH] direct doubling argument: for every 1 <= K' <= 800 and 0 <= K <= K'/2 ({ndbl} blocks) the largest power of two "
+        "r <= K' lies in (K, K'], is prime to every odd p, and is the unique maximizer of v_2 on (K, K']; no Bertrand variant needed")
+    check([q for q in primes_upto(6) if 3 < q <= 6 and q != 5] == [], "K'=6, p=5: no prime q != 5 in (K'/2, K'] (plain prime argument fails)")
+    check(block_witness_fast(0, 1, small_pl) == 2, "singleton block (0,1] has a witness (the first loop started at K'=2)")
+    say("  [EXACT] K'=6, p=5: (3,6] contains no prime other than 5, but r = 4 is the doubling witness; the singleton block (0,1] "
+        "(omitted by the loop starting at K'=2) is covered by the same argument")
     # Bertrand-type doubling schedules K_j = 10 * 2^j
     sched = [10 * 2 ** j for j in range(0, 9)]
     bad = 0
@@ -1014,8 +1305,11 @@ def main():
                 a3 *= 3
             ok &= (a3 in coeffs)
             ok &= not any(vp(m, 3) == vp(a3, 3) and m != a3 for m in coeffs)
+            wq = prime_witness(coeffs, p, [3])                      # protected prime p, witness prime q = 3 (different roles)
+            ok &= (wq is not None and wq[1] == a3 and (wq[0] == 3 or len(coeffs) == 1))
         check(ok, f"ternary ordered heads p={p} K<={Kmax}")
-        say(f"  radix 3, p={p:>2} (ord_p(3)={d}): ordered heads 2*sum_(m<=K, m odd, p!|m) T_m nonresonant for K<={Kmax}; largest power of 3 is the unique 3-adic maximum")
+        say(f"  radix 3, (b,p,q) = (3,{p},3), ord_p(3)={d}: protected ray prime p={p}, unique-minimum witness prime q=3; ordered heads "
+            f"2*sum_(m<=K, m odd, p!|m) T_m nonresonant for K<={Kmax}; largest power of 3 is the unique 3-adic maximum")
 
     # ---------------------------------------------------------------- F-2 partition certificate
     section("M. Rate partition for ray heads: odd denominator of head F_K read at cutoff N")
@@ -1049,8 +1343,24 @@ def main():
         check((L * 3 ** J) % odd_den(head) == 0, f"head odd denominator divides lcm*3^J (K={K})")
         qh, qt, qa = odd_den(head).bit_length(), odd_den(tail).bit_length(), odd_den(tay).bit_length()
         rows.append((K, qh, qt, qa))
+        # head: log lcm(m <= K, 3 !| m) <= psi(K) <= 1.04 K (Rosser-Schoenfeld-type bound; 1.04/ln 2 < 3/2): bits <= 3K/2 + 1
+        check(L.bit_length() <= (3 * K) // 2 + 2, f"K={K}: bits(lcm) <= 3K/2 + 2 (psi(K) = K + o(K), here 1.04K)")
+        # tail: every prime p in (max(K, N/2), N], p >= 5, divides the odd denominator of the tail and not that of the head
+        ptail = [pp for pp in primes_upto(N) if pp >= 5 and pp > max(K, N // 2)]
+        check(all(odd_den(tail) % pp == 0 and odd_den(head) % pp != 0 for pp in ptail), f"K={K}: top-band primes are tail poles")
+        if K == N:
+            check(tail == 0, "K = N: the tail is empty and the head is the whole prefix (the 'no cutoff transfers' claim is false)")
         say(f"  N={N} K={K:>3}: bits(odd den head)={qh:>4}  bits(lcm(1..K,3!|m))={L.bit_length():>4}  bits(odd den tail)={qt:>4}  bits(odd den Taylor prefix)={qa:>4}")
     check(rows[0][1] < rows[2][1] < rows[-1][1], "head odd denominator grows with K")
+    # limiting tail rate for K/N -> alpha in [0,1]:  liminf ln q_tail / N >= 1 - max(alpha, 1/2)  (exact rational function)
+    def tail_floor(alpha):
+        return 1 - max(alpha, Fr(1, 2))
+    vals = {a: tail_floor(a) for a in (Fr(0), Fr(1, 4), Fr(1, 2), Fr(3, 4), Fr(1))}
+    check(vals == {Fr(0): Fr(1, 2), Fr(1, 4): Fr(1, 2), Fr(1, 2): Fr(1, 2), Fr(3, 4): Fr(1, 4), Fr(1): Fr(0)}, "tail floor 1 - max(alpha, 1/2)")
+    say("  [EXACT] head: ln den_odd(head) <= psi(K) + J ln 3 = K + o(K) + O(log N) (min(K, N) if K > N); tail: every prime in "
+        "(max(K, N/2), N] is a unique pole, so liminf ln den_odd(tail)/N >= 1 - max(alpha, 1/2) for K/N -> alpha in [0, 1]")
+    say("  tail floor 1 - max(alpha,1/2): " + ", ".join(f"alpha={a}: {v}" for a, v in vals.items()) +
+        "; at K = N the tail is EMPTY (head = whole prefix), so the earlier 'no cutoff puts the rate budget on the head' is false for K = N")
 
     # ---------------------------------------------------------------- alternation lemma
     section("N. Alternation lemma: P_u(zeta) cannot vanish on two consecutive jump intervals")
@@ -1089,8 +1399,54 @@ def main():
     check(viol == 0, "no consecutive resonant cells across a jump")
     say(f"  [EXACT] {sampled} random rational combinations: no jump has resonance on both sides")
 
+    # ---------------------------------------------------------------- EF-C3: combined weights
+    section("O. EF-C3: combined binary-exponent weights w(k) and p-ray constancy (CR-01 shape); CC-01 heads under the exact CR-01 test")
+    say("  ln 2 = sum_k w(k) / (k 2^k); a node x = c/2^e contributes a e (-1)^(m+1) c^m to w(e m).  CR-01 shape needs w constant on")
+    say("  p-rays {m p^j}; kmax = 400 (CC-01 and Taylor) or 300 (others)")
+    w_tay = binary_weights(TAYLOR, 400)
+    check(all(w_tay.get(k, 0) == 1 for k in range(1, 401)), "Taylor weight is identically 1")
+    w_cc = binary_weights(CC01, 400)
+    closed = {k: Fr(4 * (k % 2 == 0) + 3 * (-1) ** (k // 3 + 1) * (k % 3 == 0)) for k in range(1, 401)}
+    check(all(w_cc.get(k, Fr(0)) == closed[k] for k in range(1, 401)), "CC-01 weight = 4[2|k] + 3(-1)^(k/3+1)[3|k]")
+    check(set(w_cc.values()) <= {Fr(1), Fr(3), Fr(4)}, "CC-01 weights lie in {1, 3, 4}")
+    say("  [EXACT] CC-01: w(k) = 4 [2|k] + 3 (-1)^(k/3+1) [3|k]  (k <= 400; values in {1,3,4}); note the coefficient 4 = 2 * 2 on even k")
+    for q in (5, 7, 11, 13):
+        check(not nonconstant_rays(w_cc, q, 400), f"CC-01 weight is constant on every {q}-ray")
+        check(not nonconstant_rays(w_tay, q, 400), f"Taylor weight is constant on every {q}-ray")
+    nc3 = nonconstant_rays(w_cc, 3, 400)
+    check(1 in nc3 and 2 in nc3, "CC-01 weight is NOT constant on the 3-rays (protected prime 3 is excluded)")
+    say(f"  [EXACT] CC-01: constant on every p-ray for p = 5, 7, 11, 13 (kmax 400); non-constant on 3-rays (first rays m = {nc3[:4]}): "
+        "protected prime must be an odd p != 3, so finite full-ray selections have the CR-01 shape with rational weights w(m)")
+    for p, Kmax in ((5, 30), (7, 24), (11, 16)):
+        d = order_mod(2, p)
+        resid = x_residues(d, Kmax + 2)
+        nb = nres = 0
+        for K in range(1, Kmax + 1):
+            co = {m: Fr(int(w_cc[m])) for m in range(1, K + 1) if m % p and w_cc.get(m, 0) != 0}
+            if not co:
+                continue
+            nb += 1
+            if cr01_resonant_cells(co, p, d, resid):
+                nres += 1
+        check(nres == 0, f"CC-01 heads b=2, p={p}: no resonant cell")
+        say(f"  [EXACT] CC-01 ordered heads sum_(m<=K, p!|m) w(m) T_m^({p}), K <= {Kmax}: {nb} heads, exact CR-01 test: {nres} resonant "
+            "(CR-01 is checked head by head; it applies to finite sums only)")
+    for nm, idt in (("I3", I3), ("I5", I5), ("K1", KID[1]), ("K2", KID[2]), ("K3", KID[3])):
+        w = binary_weights(idt, 300)
+        res = {q: nonconstant_rays(w, q, 300) for q in (3, 5, 7)}
+        check(all(res[q] for q in res), f"{nm}: combined weight non-constant on p-rays for p = 3, 5, 7")
+        q0 = 5
+        m0 = res[q0][0]
+        ray = []
+        k = m0
+        while k <= 300:
+            ray.append(str(w.get(k, Fr(0))))
+            k *= q0
+        say(f"  [EXACT] {nm}: combined weight non-constant on p-rays for p = 3, 5, 7 (kmax 300); e.g. p = 5, m = {m0}: "
+            f"w(m 5^j) = [{', '.join(ray)}] (nodes with |c| != 1 give weights c^(k/e))")
+
     # ---------------------------------------------------------------- summary
-    section("O. Summary")
+    section("P. Summary")
     say(f"  checks run: {COUNT[0]}")
     for k, v in SECTION_COUNTS.items():
         say(f"    section {k[:60]:<60} {v}")
