@@ -121,8 +121,8 @@ def main():
     covered = len(set(seen) & set(reg))
     print("manifest coverage: %d/%d registered results, %d entries" % (covered, len(reg), len(entries)))
     print("manifest categories: " + ", ".join("%s=%d" % (c, counts[c]) for c in CATEGORIES))
-    if len(reg) != 376:
-        err("registry holds %d results; the Phase 38 inventory was built against 376" % len(reg))
+    if len(reg) != 393:
+        err("registry holds %d results; the Phase 38 inventory expects 393" % len(reg))
 
     # ---------------- 2. graph schema ----------------
     with open(GRAPH, "rb") as fh:
@@ -391,7 +391,7 @@ def main():
         for m in errors[:80]:
             print("  - " + m)
         return 1
-    print("OK: coverage 376/376, graph schema, identifier existence and composition checks all pass")
+    print("OK: coverage %d/%d, graph schema (%d nodes, %d edges), identifier existence and composition checks all pass" % (covered, len(reg), len(nodes), len(edges)))
     return 0
 
 

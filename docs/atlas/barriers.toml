@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 37"
+status_as_of = "Phase 38"
 category_count = 5
-record_count = 79
+record_count = 91
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1137,14 +1137,14 @@ sources = ["notes/phase35/constructions-and-reciprocals.md"]
 id = "BA-70"
 name = "Transition-floor discrepancy barrier for ordinary E(4)"
 category = "information_limitation"
-registry_ids = ["GF-164", "GF-178", "GF-185"]
+registry_ids = ["GF-164", "GF-178", "GF-185", "GF-210"]
 expansion_ids = ["EA-15"]
 benchmarks = ["BF-18"]
 target_property = "Proving D^+(E(4); 2) ≤ 0.9 from lower bounds on the two transition frequencies 01 and 10 alone."
 blocked_mechanism = "Deductions from symmetric transition-floor bounds f_{01}, f_{10} ≥ c without additional capped-run or carry-structure constraints."
 statement = "The periodic orbit of 1/(2^59 − 1) has both transition frequencies equal to 1/59 ≈ 0.016949 and exact extreme arc discrepancy D_59 ≈ 0.900953 > 0.9 (while 1/(2^135 − 1) has discrepancy 0.947743, pinning GF-164's bound within 1.1 × 10^{−4}). Consequently no transition-floor-only argument with floor ≤ 1/59 can establish D^+ ≤ 0.9."
 witness_or_bound = "Exact periodic orbits 1/(2^59 − 1) (D_59 = 0.900953) and 1/(2^135 − 1) (D_135 = 0.947743)."
-bypass_conditions = "Raise the transition floor above 1/59 (achieved unconditionally for E(8) and E(16) in GF-178 using second-bit occupancy and capped zero-run counts, giving D^+(E(8);2) < 0.869 and D^+(E(16);2) < 0.844) or add genuine carry-multiplicity constraints beyond transition floors."
+bypass_conditions = "Bypassed unconditionally in Phase 38 (GF-210) via multi-bit visible occupancy and capped zero-run floors above 1/59 (t₀ ≈ 1/44.6 for E(4)), giving D^+(E(4); 2) ≤ 0.878996330 < 0.9 (excluding 1/(2^45 − 1), D_45 = 0.879861), D^+(E(8); 2) ≤ 0.821966245 (excluding 1/(2^26 − 1)), and D^+(E(16); 2) ≤ 0.805660805 (excluding 1/(2^23 − 1))."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact rational arc checks in scripts/phase36_lambert_structural_sonnet.py)"
 sources = ["notes/phase36/w1-lambert-structural-sonnet.md", "notes/phase36/w2-lambert-stretch-discrepancy-sol.md"]
@@ -1292,3 +1292,196 @@ bypass_conditions = "Carry hierarchies require explicit seam-run decay (Σ) (pro
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact checks in scripts/phase37_cyclotomic_transfer_sonnet.py; floor-free window identities are kernel-verified in SignedBorrowClosure.lean)"
 sources = ["notes/phase37/w1-cyclotomic-transfer-sonnet.md", "notes/phase37/reviews/r4-cyclotomic-transfer-gemini.md"]
+
+
+[[barrier]]
+id = "BA-80"
+name = "Class-R rewrites of the Taylor series are chronological-prefix invariant"
+category = "equivalence_reformulation"
+registry_ids = ["GF-206", "GF-09", "OP-22"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Obtaining new frontier information about ln 2 by rewriting the Taylor series into an equivalent formal series."
+blocked_mechanism = "Any rewrite returning the same formal power series (geometric or valuation partitions, residue filters, Möbius inversion, cyclotomic factorisation, telescoping products, Mahler functional equations, polylogarithm duplication)."
+statement = "If a rewrite of Λ(t) = −log(1 − t) returns Λ coefficientwise, its exponent-weight function is ω(n) = 1/n and its chronological prefixes are Σ_{n≤N} 2^(−n)/n, so every barrier phrased for those prefixes (BA-10, BA-37, BA-52) transfers verbatim. New information requires a non-chronological truncation, a substitution, or a value-level coincidence between logarithms."
+witness_or_bound = "Eleven of sixteen catalogued rules are class R (190 zero-float exact checks); the formal-series versus special-value gap is certified."
+bypass_conditions = "Leave the class: non-chronological truncations (rows, kernels, rough Möbius masks), class-S substitutions, or logarithm coincidences outside the ℚ-span of ln(1 ± 2^(−k))."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact checks in scripts/phase38_rewrite_log2_sonnet.py)"
+sources = ["notes/phase38/w1-rewrite-log2-sonnet.md", "notes/phase38/w2-synthesis-literature-sonnet.md"]
+
+[[barrier]]
+id = "BA-81"
+name = "Unique-pole persistence: every positive or signed regrouping keeps the odd denominator of the Taylor prefix"
+category = "actual_restriction"
+registry_ids = ["GF-203", "GF-204", "SY-10", "OP-11"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Replacing the unfinished aggregate of ln 2 at an original cutoff by a bounded-information object through rationalisation into dyadic or S-supported blocks."
+blocked_mechanism = "Positive partitions and signed regroupings with block sums in ℤ[1/S] (S finite) and any schedule of observation cutoffs."
+statement = "For every regrouping with block sums in ℤ[1/S] and every prime p ∉ S, the unfinished aggregate at cutoff N satisfies v_p(den) = v_p(den) of the Taylor prefix (positive: v_p(den(2^N U_N)) = v_p(den(2^N A_N)); signed: ⟨U_N, a⟩ − P_N ∈ ℤ[1/2]), so log den_odd = N + o(N) uniformly in the regrouping. Top-band primes in (N/2, N] have a unique pole, while a finite protected prime set costs only O(log N) bits."
+witness_or_bound = "Top-band prime pole p ∈ (N/2, N] via Bertrand; at N = 100, 300, 1000 the odd denominator has 130, 418, 1424 bits against 17, 19, 28 bits for the {3,5,7}-part."
+bypass_conditions = "Change the observation cutoff or object (completed sum plus rounded unfinished term, which is a dyadic truncation and circular), or enlarge S with the denominator primes."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.RepresentationSynthesis.{open_state_conservation, open_state_coordinate_conservation, open_state_release_isDyadic} verify telescoping conservation and dyadicity of releases; PNT/Bertrand asymptotics are written proofs."
+sources = ["notes/phase38/w1-partitions-sol.md", "notes/phase38/w1-shell-regrouping-sonnet.md", "notes/phase38/formal-phase38.md"]
+
+[[barrier]]
+id = "BA-82"
+name = "Positive-partition delay N log₂ N versus exact signed delay ratio two"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-203", "GF-204", "SY-10", "OP-19"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Completing dyadic regroupings of the ln 2 Taylor series rapidly, with bounded diameter ratio, small unfinished support or a faster observation schedule."
+blocked_mechanism = "Positive finite dyadic groups using each term once; signed regroupings with any observation schedule."
+statement = "Every positive partition has closing index ≥ (1 − o(1)) N log₂ N for groups touching [1, N], unbounded diameter ratio, and Ω(N log log N / log N) unfinished indices. Every signed regrouping completes odd prime index p no earlier than 2p and has block diameter ratio ≥ 2; the class-level window w(N) = min p^e ⌊N/p^e⌋ lies in (N/2, p*(N)], no observation schedule beats ratio 2, and at least (1 − o(1))π(N) indices are open at cutoff N. No regrouping is confined to shells [r^k, r^(k+1)). Attained by the finite-automaton Ray Transducer with heights < d/2 + 1."
+witness_or_bound = "Exact ratio 2 on primes; open set ≤ π(N) − 1; window ratio 0.501–0.540 for 50 ≤ N ≤ 1499; positive local delay p·k(p) with k(p) ≤ 11 for 41 ≤ p ≤ 400."
+bypass_conditions = "Pay coefficient height ≈ odd(m)/2 (signed Ray Transducer) or change representation; positive groups cannot avoid the log N factor."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.RepresentationSynthesis.prime_completion_delay kernel-verifies that any dyadic signed block with p ∤ c_p contains a multiple of p ≥ 2p; the A1(2) existence step, transducer, shell impossibility, and positive bounds are written proofs."
+sources = ["notes/phase38/w1-shell-regrouping-sonnet.md", "notes/phase38/w1-partitions-sol.md", "notes/phase38/formal-phase38.md"]
+
+[[barrier]]
+id = "BA-83"
+name = "Nested normal decompositions: at most one tail below half dimension"
+category = "information_limitation"
+registry_ids = ["GF-199", "GF-198", "SY-08", "CR-07"]
+expansion_ids = ["EA-01", "EA-04"]
+benchmarks = ["BC-08", "BC-09"]
+target_property = "Proving normality of ln 2 or π by writing the constant as a normal head plus a tail of strong finite-state dimension tending to zero using nested ray partial sums."
+blocked_mechanism = "Entropy approximation x = y_m + z_m with y_m the ordered partial sums of a series whose consecutive finite sums are normal (SY-08 ray enumerations; CR-07 partial sums F_{2^j} and any unique-maximal-valuation cutoff set)."
+statement = "For any family of decompositions x = y_i + z_i whose heads are γ-separated, distinct tails satisfy Δ(z_i) + Δ(z_j) ≥ γ, so at most one tail has Δ < γ/2. For CR-07 power-of-two heads F_{2^j} of ln 2, every block difference F_{2^j} − F_{2^i} is binary normal, so at most one tail z_j = ln 2 − F_{2^j} satisfies Dim_FS(z_j) < 1/2 (or ρ₂(z_j, 0) < 1/2) and liminf Dim_FS(z_j) ≥ 1/2. For jointly uniform SY-08 ray sums, Σ(1 − Dim_FS(z_m)) ≤ 1."
+witness_or_bound = "Attained at radius 1/2 by even/odd coordinate splits; CR-07 heads F_{2^j} are infinitely 1-separated."
+bypass_conditions = "Use non-nested approximants, prove a dimension bound for a single designated tail directly, or use non-chronological truncations; normality of consecutive CR-07 blocks with 2-adic ties remains open."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.RepresentationSynthesis.{separated_heads_tail_cost, small_tail_indices_subsingleton, valuation_of_unique_maximal_index, cutoff_resonance_valuation, cutoff_difference_binary_normal, cutoff_heads_asymDist, cutoff_tails_asymDist_subsingleton} kernel-verify the abstract packing, exact 2-adic phase valuations, CR-07 block normality, and asymptotic-discrepancy packing; the Dim_FS instantiation and Σ T_m = ln 2 identity are written proofs."
+sources = ["notes/phase38/w1-collective-remainder-sonnet.md", "notes/phase38/w1-discrepancy-remainder-sol.md", "notes/phase38/w2-synthesis-literature-sonnet.md", "notes/phase38/formal-phase38.md"]
+
+[[barrier]]
+id = "BA-84"
+name = "Dimension-theoretic transfer failures: countable subadditivity, lower dimension and smallness"
+category = "transfer_counterexample"
+registry_ids = ["GF-197", "GF-198"]
+expansion_ids = []
+benchmarks = []
+target_property = "Passing from real-number smallness of a remainder or from lower finite-state dimension to digit information."
+blocked_mechanism = "Summing remainder dimensions over countable aggregates, using lower dimension as a distance, or using |z| < b^(−m) alongside a normal head."
+statement = "Countable subadditivity Dim_FS(Σ z_j) ≤ Σ Dim_FS(z_j) fails (every normal number is a sum of b-adic rationals); lower finite-state dimension violates the triangle inequality (dim u = dim v = 0 with dim(u + v) = 1 on complementary interval unions); and for every real x and m ≥ 1 there exists a normal y with |x − y| < 2^(−m), so x = y + z with |z| < 2^(−m) conveys no digit information without an entropy or discrepancy bound on z."
+witness_or_bound = "u = w|_E, v = w|_{E^c} on intervals [N_{2k}, N_{2k+1}) with N_{j+1} ≥ j N_j; y = x + 2^(−m−1) ν with ν normal."
+bypass_conditions = "Control strong dimension or discrepancy deficit of the actual real remainder rather than its individual terms or real magnitude."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; abstract pseudometric geometry of strong cost Δ is kernel-verified in RepresentationSynthesis.lean)"
+sources = ["notes/phase38/w1-collective-remainder-sonnet.md", "notes/phase38/w1-rewrite-log2-sonnet.md"]
+
+[[barrier]]
+id = "BA-85"
+name = "Moving-cutoff and prefix-to-window transfer failures for discrepancy and dimension"
+category = "transfer_counterexample"
+registry_ids = ["GF-200", "GF-197", "GF-192"]
+expansion_ids = []
+benchmarks = []
+target_property = "Transferring discrepancy or dimension bounds through a moving cutoff J(N) → ∞, or from a prefix to a moving window."
+blocked_mechanism = "Taking the cutoff J(N) → ∞ while controlling head discrepancy and real tail magnitude separately; using prefix Dim_FS to control a window of proportion θ."
+statement = "For a normal y with O(N^(−1/2)) discrepancy and z_j = −(digit j of y) b^(−j), every y + P_J is normal and |R_J| ≤ b^(−J), yet for J(N)/N → c ∈ [0, 1] one has D_N(y + P_{J(N)}) → c and τ_N(R_{J(N)}) → 1 − c while x = 0. A window of proportion θ of a prefix inherits Dim_FS(z)/θ and the loss is attained by numbers with random digits only on [N_k, N_k + √N_k) (prefix Dim_FS = 0, full-entropy windows)."
+witness_or_bound = "Cutoff J(N) = ⌊cN⌋ attains tail cost 1 − c; J = ⌊√N⌋ gives cost → 1; J = N gives head discrepancy → 1."
+bypass_conditions = "Control both head discrepancy and remainder deficit on the same schedule J(N) with vanishing sum, or use an iterated limit (N → ∞ for fixed J, then J → ∞)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.RepresentationSynthesis.{grouped_remainder_budget, finite_remainder_budget, translation_deficit_le_first_orbit} kernel-verify the exact finite budgets; moving-cutoff asymptotics and counterexamples are written proofs."
+sources = ["notes/phase38/w1-discrepancy-remainder-sol.md", "notes/phase38/w1-collective-remainder-sonnet.md", "notes/phase38/formal-phase38.md"]
+
+[[barrier]]
+id = "BA-86"
+name = "Fixed-denominator-lattice obstruction for chronological CR-07 complementary tails"
+category = "actual_restriction"
+registry_ids = ["GF-201", "GF-182", "GF-203"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Representing a fixed complementary CR-07 tail of ln 2 as a sparse, bounded-coefficient or zero-entropy digit stream via a carry gauge in chronological slots."
+blocked_mechanism = "Gauge representations a_n = e_n + 2 g_n − g_{n+1} with (e_n) and (g_n) in a fixed rational denominator lattice, or telescoping with subexponential gauge denominator at index N + 1."
+statement = "For fixed M, the chronological complementary CR-07 tail has coefficient 1/n when n/3^{v₃(n)} > M (density-one support, O_M(log X) deletions) and coefficient 1/p at every prime p > max(3, M); no fixed-denominator-lattice gauge representation exists, and the reduced odd denominator of the scaled chronological prefix Σ_{n≤N} a_n 2^(N−n) has logarithm N + o(N)."
+witness_or_bound = "Primes N/H < p ≤ N with congruence p Q ≡ 2^N Σ_{s ≤ N/p} 2^(−s)/s (mod p) and PNT give log den ≥ (1 − 1/H)N + o_H(N)."
+bypass_conditions = "An unrestricted rational gauge with a proved sparse target, or a non-chronological approximant family."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; prime number theorem as external input)"
+sources = ["notes/phase38/w1-discrepancy-remainder-sol.md"]
+
+[[barrier]]
+id = "BA-87"
+name = "Factorial odd-part height obstruction, complete 1/e dyadic closure and circular signed evasion"
+category = "actual_restriction"
+registry_ids = ["GF-205", "GF-203"]
+expansion_ids = []
+benchmarks = ["BC-16", "BC-17"]
+target_property = "Regrouping the factorial series of e or 1/e into dyadic or S-supported finite blocks to transport digit information."
+blocked_mechanism = "Finite signed blocks of 1/n! with sums in ℤ[1/2], unit-weight signed subsets of 1/e, and positive S-partitions of e for fixed finite prime set S."
+statement = "Every signed block of 1/n! with top index M > 0 and dyadic sum satisfies odd(M) | c_M, forcing M to be a power of two for unit-coefficient blocks (excluded for e when M ≥ 3 by SY-15, and excluded for ALL M ≥ 8 for 1/e by the R4-Sol 2-adic proof, leaving only subsets of {0,1,2,3,4} containing {3,4} or inside {0,1,2}). For any fixed finite prime set S, e admits no complete positive S-partition (Størmer). Signed evasion exists via centered residues mod odd(N!) but produces circular dyadic truncations of e with height ≈ odd(N!)."
+witness_or_bound = "65,528 positive subsets of e without a dyadic sum; complete classification of all dyadic subsets of 1/e for all M (zero solutions with M ≥ 8); signed height spectra up to M ≤ 14."
+bypass_conditions = "Coefficients of size ≈ odd(M) (circular), or a non-factorial representation of e or 1/e."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.RepresentationSynthesis.{oddPart_dvd_last_factorial_coeff, last_factorial_index_eq_pow_two} kernel-verify odd(M) | c_M and the unit-weight power-of-two reduction; the M = 2^r cases, 1/e M ≥ 8 closure, and Størmer obstruction are written proofs."
+sources = ["notes/phase38/w1-shell-regrouping-sonnet.md", "notes/phase38/w1-partitions-sol.md", "notes/phase38/reviews/r4-shell-entropy-sol.md", "notes/phase38/formal-phase38.md"]
+
+[[barrier]]
+id = "BA-88"
+name = "First-order hexadecimal representations of π retain at least two odd residue classes"
+category = "actual_restriction"
+registry_ids = ["GF-207", "SY-08", "GF-60"]
+expansion_ids = ["EA-04"]
+benchmarks = ["BC-08"]
+target_property = "Removing native top-band prime poles of the BBP prefix by altering the rational eight-slot first-order hexadecimal coefficient vector."
+blocked_mechanism = "Adding any rational multiple hK of the unique kernel vector K = (−8, 8, 4, 8, 2, 2, −1, 0) to the BBP vector A = (4, 0, 0, −2, −1, −1, 0, 0)."
+statement = "Every rational first-order eight-slot hexadecimal representation of π has the form A + hK (kernel ℚK proved via Baker's theorem and norm/trace in ℚ(√2)). Its odd-slot entries (1, 3, 5, 7) are (4 − 8h, 4h, −1 + 2h, −h), so exactly two vectors minimize retained odd classes mod 8: h = 0 ({1, 5}) and h = 1/2 ({3, 7}), while all other h retain all four classes. Each retained class contributes N + o(N) to the log odd denominator in the native top band, forcing minimum 2N + o(N) and blocking fixed prime support."
+witness_or_bound = "Exact minimizers h = 0 and h = 1/2 (2N + o(N)); complete H = 8, m = 7 counts (25, 2, 17, 17, 2, 15, 15) and 151,272 exact reverse exclusions."
+bypass_conditions = "Higher-order, non-periodic, or non-first-order representations (the kernel vector K acquires a nonzero value at order two)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; Baker's theorem and PNT in progressions as external inputs; exact checks in scripts/phase38_search_log_pi_sol.py)"
+sources = ["notes/phase38/w1-search-log-pi-sol.md"]
+
+[[barrier]]
+id = "BA-89"
+name = "Rank-two closure of finite dyadic logarithm identities (extends BA-03)"
+category = "actual_restriction"
+registry_ids = ["GF-206", "GF-207", "CC-01", "CC-02"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Circumventing the 1/2 odd-denominator rate barrier BA-03 by a finite integer combination of logarithms ln(1 ± 2^(−k))."
+blocked_mechanism = "Finite integer or rational combinations of ln(1 − 2^(−k)) and ln(1 + 2^(−k)), including the Fermat-type plus family ln(1 + 2^(−2^j))."
+statement = "Σ a_k ln(1 − 2^(−k)) ∈ ℚ ln 2 iff a ∈ ℤ e_1 + ℤ(e_6 − e_3 − 2 e_2), exhausting all value-level coincidences among ln(1 ± 2^(−k)) via Zsigmondy–Bang primitive prime divisors of Φ_e(2) (e ∉ {1, 2, 6}). For the plus family ln(1 + 2^(−2^j)) alone, λ₂ ln 2 + λ₃ ln 3 + λ₅ ln 5 lies in the span iff λ₂ + λ₃ + 2λ₅ = 0, excluding ln 2, ln 3, ln 5, and ln 10 at arbitrary height."
+witness_or_bound = "Zsigmondy–Bang exceptions among k ≤ 400 exactly {1, 6}; valuation matrix on 95 odd primes (k ≤ 64) has rank 62, nullity 2; Fermat numbers F_j pairwise coprime."
+bypass_conditions = "Leave the class via dyadic-rational arguments ln(1 + c/2^k) (trading odd-denominator rate against linearly growing 2-adic depth), Gaussian dyadic points, or non-periodic masks."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; Zsigmondy–Bang as external input; exact checks in scripts/phase38_rewrite_log2_sonnet.py and scripts/phase38_search_log_pi_sol.py)"
+sources = ["notes/phase38/w1-rewrite-log2-sonnet.md", "notes/phase38/w1-search-log-pi-sol.md"]
+
+[[barrier]]
+id = "BA-90"
+name = "Generalised top-shell denominator law and weight-height cost law for Euler's constant (extends BA-76)"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-208", "GF-193", "GF-196"]
+expansion_ids = []
+benchmarks = []
+target_property = "Escaping the dyadic harmonic top-shell obstruction BA-76 for Euler–Mascheroni γ by a base-b extrapolation, a non-geometric skeleton, a base-b Vacca–Addison series or Sondow-type integral weights."
+blocked_mechanism = "Rational combinations Φ = Σ w_j H_{N_j} on skeletons N_0 < … < N_M with N_M ≤ N_(M−1)² (bases b, factorials, squares, Fibonacci) and weights independent of top-shell primes."
+statement = "Every prime p ∈ (N_(M−1), N_M] avoiding denominator/numerator exceptions satisfies v_p(Φ) = −1, enforcing the weight-height cost law ln den(Φ) + ln H(w) ≥ ln Π(top-shell primes); the base-b Vacca–Addison partial sum V_b(b^(m+1) − 1) embeds exactly into the base-b harmonic extrapolant R_m^(b) + (m − b(m + 1))/b^(m+1)."
+witness_or_bound = "Zero exceptions across 1,000+ good primes on b^j (b = 2, 3, 5, 6, 10), j!, j², and Fibonacci skeletons; Sondow-type integral weights exhibit bit height ≥ 0.75 N_max on sampled ranges."
+bypass_conditions = "Weights of height comparable to the top-shell prime product, or non-harmonic linear forms."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.RepresentationSynthesis.{vaccaAddison_harmonic_sub_one, vaccaAddison_harmonic_identity} kernel-verify the exact base-b Vacca–Addison harmonic embedding for all b ≥ 2; top-shell prime/cost laws are written proofs with exact checks in scripts/phase38_classical_scan_sonnet.py."
+sources = ["notes/phase38/w1-classical-scan-sonnet.md", "notes/phase38/formal-phase38.md"]
+
+[[barrier]]
+id = "BA-91"
+name = "Cube-shell regrouping retains signed parity: cubic-character isolation limitation"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-212", "GF-191"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-26"]
+target_property = "Removing the sign-parity obstruction of the cubic-character Lambert marked diagonal by regrouping into cube-free shells."
+blocked_mechanism = "Exact analytic regrouping F(z) = Σ_{d∈D} G(z^(d³)) with truncation of shells d > D (cost O(R/D²)) applied to the unsigned Poisson arrival stream."
+statement = "The cube-free nonsplit kernel carries opposite signs ω and −ω in the same fixed residue class modulo any enlarged modulus (via products of primes in classes a, a, a² versus a single prime), so removing cube shells d > D cannot produce sign-free arrivals; signed isolation for the actual cubic stream and two-prime NN-cell cancellation with both moduli of order N remain open."
+witness_or_bound = "Explicit witnesses 3·17 ≡ 23 (mod 7) and 2·11 ≡ 13 (mod 9); uses Dirichlet's theorem."
+bypass_conditions = "A uniform positive-proportion prime-tuple parity estimate for unbounded cofactors (cf. BA-78), or a non-diagonal mechanism."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; Dirichlet's theorem as external input)"
+sources = ["notes/phase38/w1-cyclotomic-pointprocess-sol.md"]

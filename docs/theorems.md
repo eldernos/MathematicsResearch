@@ -3397,7 +3397,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`SignedBorrowClosure.binDigit_eq_zero_or_one`](../NormalityChecker/SignedBorrowClosure.lean#L58) [GF-188](results.md#gf-188) | The floor readout gives a binary digit, including at dyadic endpoints. |
 | [`SignedBorrowClosure.signed_digit_succ`](../NormalityChecker/SignedBorrowClosure.lean#L91) [GF-188](results.md#gf-188) | The digit in position `j + 1` is the raw signed column plus the net carry. |
 | [`SignedBorrowClosure.signed_prefix_sum`](../NormalityChecker/SignedBorrowClosure.lean#L113) [GF-188](results.md#gf-188) | Exact finite-prefix conservation for the signed stream. |
-| [`SignedBorrowClosure.signed_prefix_conservation`](../NormalityChecker/SignedBorrowClosure.lean#L122) [GF-188](results.md#gf-188) | Lower bounds on the zero and one counts, with exact initial and terminal carry terms. |
+| [`SignedBorrowClosure.signed_prefix_conservation`](../NormalityChecker/SignedBorrowClosure.lean#L122) [GF-188](results.md#gf-188) [GF-209](results.md#gf-209) | Lower bounds on the zero and one counts, with exact initial and terminal carry terms. |
 | [`SignedBorrowClosure.carry_window_identity`](../NormalityChecker/SignedBorrowClosure.lean#L171) [GF-192](results.md#gf-192) | The raw-minus-digit balance over a finite window with its right-boundary carry. |
 | [`SignedBorrowClosure.carry_overflow_window_identity`](../NormalityChecker/SignedBorrowClosure.lean#L182) [GF-192](results.md#gf-192) | Exact carry overflow over a window, retaining the capped slack and the right-boundary overflow. |
 | [`SignedBorrowClosure.naf_prefix_abs_le`](../NormalityChecker/SignedBorrowClosure.lean#L208) [GF-188](results.md#gf-188) | Each finite NAF tail is bounded by the geometric sum `1/2 + 1/8 + ⋯ = 2/3`. |
@@ -3405,7 +3405,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`SignedBorrowClosure.naf_floor_eq_zero_or_neg_one`](../NormalityChecker/SignedBorrowClosure.lean#L260) [GF-188](results.md#gf-188) | Integer floor carries of NAF tails are exactly restricted to the two states `0` and `-1`. |
 | [`SignedBorrowClosure.blockWeight_attained`](../NormalityChecker/SignedBorrowClosure.lean#L323) [GF-188](results.md#gf-188) | The block automaton attains its cost on a path using only binary carry states and signed digits in `{-1, 0, 1}`. |
 | [`SignedBorrowClosure.naf_block_weight_sums`](../NormalityChecker/SignedBorrowClosure.lean#L339) [GF-188](results.md#gf-188) | Exhaustive integer totals of the existing two-state block automaton at lengths `2`, `3`, and `4`. |
-| [`SignedBorrowClosure.naf_block_floors`](../NormalityChecker/SignedBorrowClosure.lean#L343) [GF-188](results.md#gf-188) | Dividing the exact totals by `L * 2^L` gives the three normalized block floors. |
+| [`SignedBorrowClosure.naf_block_floors`](../NormalityChecker/SignedBorrowClosure.lean#L343) [GF-188](results.md#gf-188) [GF-209](results.md#gf-209) | Dividing the exact totals by `L * 2^L` gives the three normalized block floors. |
 | [`SignedBorrowClosure.vacca_dyadic`](../NormalityChecker/SignedBorrowClosure.lean#L412) [GF-193](results.md#gf-193) | Abel summation at powers of two with the last term omitted from each harmonic number. |
 | [`SignedBorrowClosure.vacca_harmonic_identity`](../NormalityChecker/SignedBorrowClosure.lean#L423) [GF-193](results.md#gf-193) | The harmonic combination at powers of two is the Vacca sum plus its exact endpoint term. |
 

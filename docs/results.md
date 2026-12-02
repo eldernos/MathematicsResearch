@@ -91,6 +91,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-160](#gf-160) ★ | All-prefix digit laws and exact dimensions of the seventh cyclotomic triple | Lean + written deduction |  |
 | [GF-177](#gf-177) ★ | Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness | Lean + written deduction |  |
 | [GF-190](#gf-190) ★ | Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues | Lean + written deduction |  |
+| [GF-211](#gf-211) ★ | Unconditional real and equal finite-state dimension pairs and non-grid dense weighted transfer | Written proof |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -145,6 +146,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-191](#gf-191) ★ | Unified marked arithmetic point-process theorem, full real proportion spectrum [0,1], cubic-character arrival law and C₁(3)³ gap | Written proof |  |
 | [GF-192](#gf-192) ★ | Weighted Cauchy–Schwarz translation bound past Morse–Hedlund, sharp floor stabilization and floor-free carry-hierarchy convergence | Lean + written deduction |  |
 | [GF-196](#gf-196) | Phase 37 structural barriers: signed marginal relaxation, dyadic harmonic top-shell, Cahen doubling, GGPY non-transfer and seam-run necessity | Written proof |  |
+| [GF-197](#gf-197) | Finite-window entropy triangle and entropy approximation with quantitative floors | Written proof |  |
+| [GF-198](#gf-198) | Information pseudometric d_b, abstract information geometry and comparison with the discrepancy pseudometric | Lean + written deduction |  |
+| [GF-200](#gf-200) ★ | Finite and moving-cutoff discrepancy approximation budgets and sharp countable-aggregation criteria | Lean + written deduction |  |
+| [GF-209](#gf-209) ★ | Signed Lambert simple nonnormality for E₊(2^k) (k ≥ 17), E₊*(2^k) (k ≥ 15), E₊*(8) in every base 2^ℓ (ℓ ≥ 2) and E₊(8) in every base 2^ℓ (ℓ ≥ 8) | Lean + written deduction |  |
+| [GF-212](#gf-212) | Cubic-character regrouping limitation, cap-two two-window Ω(log T) lower bound, reciprocal first-half reduction and 150-column C₁(3)³ gap | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -189,6 +195,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-167](#gf-167) | Joint bounded-width exact arrival clusters | Written proof |  |
 | [GF-172](#gf-172) | Successive-packet restrictions for the actual Taylor–atanh comparison | Written proof |  |
 | [GF-180](#gf-180) | Cap-with-overflow marked carry closure and finite-window overflow bounds | Lean |  |
+| [GF-213](#gf-213) | Complete 393-result representation compatibility graph, Phase 1–20 mechanism recovery and exact-arithmetic synthesis toolbox | Exact computation |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -361,6 +368,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-193](#gf-193) | Euler–Mascheroni γ arithmetic frontier: Vacca–harmonic identity, all-m 2-adic valuation, top-shell obstruction and Sondow/SZ Diophantine form | Lean + written deduction |  |
 | [GF-194](#gf-194) | Fourth ln 2 clock, prime p=79 for e, transverse BBP projection and 2-adic plastic-number Apéry shell tree | Written proof |  |
 | [GF-195](#gf-195) | Cahen–Sylvester Farey-neighbor resonance refinement and doubling-chain barrier | Written proof |  |
+| [GF-203](#gf-203) ★ | Signed versus positive regrouping dichotomy for ln 2: open-state calculus, exact delay ratio 2 and unfinished-aggregate invariance | Lean + written deduction |  |
+| [GF-204](#gf-204) | Global positive dyadic partitions, deadline-König existence, selective CRT retention and observation-accuracy limits | Written proof |  |
+| [GF-205](#gf-205) | Factorial odd-part obstruction, complete closure of 1/e signed dyadic subsets and regrouping obstructions for Lambert, BBP and Vacca series | Lean + written deduction |  |
+| [GF-206](#gf-206) | Sixteen-rule rewrite grammar invariance and Zsigmondy–Bang rank-2 closure of dyadic logarithm identities | Written proof |  |
+| [GF-207](#gf-207) ★ | Complete classification of rational first-order hexadecimal representations of π, sparse-template exclusion and ray entropy budget | Written proof |  |
+| [GF-208](#gf-208) | Base-b Vacca–Addison identity, generalized harmonic top-shell obstruction for γ and 50-constant whole-roster compatibility scan | Lean + written deduction |  |
+| [GF-210](#gf-210) ★ | Ordinary E(4)/E(8)/E(16) binary discrepancy below 0.9 and quantitative critical E*(2) discrepancy gap and superpolynomial run/carry decay | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -386,6 +400,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-137](#gf-137) | Truncated prime-count information and an obstruction to two exact marks | Written proof |  |
 | [GF-145](#gf-145) | Signed budget countermodel and exact octal test for the E₊(8) marginal | Written proof |  |
 | [GF-162](#gf-162) | Sharp normalized word floors and entropy | Written proof |  |
+| [GF-199](#gf-199) ★ | Nested-decomposition tail packing and unconditional power-of-two CR-07 tail separation | Lean + written deduction |  |
+| [GF-201](#gf-201) | Dense zero-entropy remainders and the fixed-denominator-lattice obstruction for chronological CR-07 tails | Written proof |  |
+| [GF-202](#gf-202) | Collective cancellation of jointly normal components without individual determinism | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -2039,6 +2056,21 @@ For every integer radix b≥2, odd prime p∤b, order L≥1, and admissible rati
 - **Computation:** [phase37_cyclotomic_transfer_sonnet.py](../scripts/phase37_cyclotomic_transfer_sonnet.py) · [phase37_s0_audit_sol.py](../scripts/phase37_s0_audit_sol.py)
 - **Related:** [CR-01](#cr-01) · [CR-04](#cr-04) · [GF-34](#gf-34) · [GF-177](#gf-177) · [GF-181](#gf-181) · [GF-192](#gf-192)
 
+<a id="gf-211"></a>
+
+### GF-211 · Unconditional real and equal finite-state dimension pairs and non-grid dense weighted transfer
+
+**Evidence:** Written proof
+
+For an odd prime p ∤ b, a bounded-weight single-prime infinite cyclotomic series unconditionally discharges the Phase 37 hypotheses (TW) and (AG) via exact p-power denominator persistence and aggregated cancellation, realizing every real pair 0 < α < β < 1 obeying β/(1 − β) ≤ p α/(1 − α) (including irrational and boundary pairs) with exact word law f_w = (1 − ζ_N) b^(−|w|) + ζ_N ν[w] + o(1) and discrepancy law D_N = ζ_N D(ν) + o(1). Separately, a non-cyclotomic square-packet arithmetic digit series realizes every equal finite-state dimension pair α = β ∈ (0, 1) (rational or irrational) with exact order and discrepancy laws (consistent with BA-79, which excludes nontrivial equal pairs for frozen lacunary cyclotomic curves). For jointly compressed remainders, weighted transfer yields D_{u,N}(y + z) ≤ 2ε + Σ_g √π_g √(C_b/M + 4 b^M D_{u,N}(y)/((b−1)M)) + π_bad + M/N, and for the explicit full-support non-grid remainder d_n = 1 + 1(2 v₂(⌊√n⌋) + 3 | n) + 1(v₃(⌊√n⌋) + 2 | n) (b ≥ 4), any normal y with D_N(y) = O(N^(−κ)) obeys D_N(y + z) = O((log N)^(−1/2)) even though no fixed finite grid carries almost all phases of z.
+
+**Scope.** Paper proof with exact finite replays (audited by R1-Sonnet with 0 Critical findings). Abstract realizability of dimension pairs is classical (Doty–Lutz–Nandakumar); the new content is the unconditional discharge of (TW)/(AG) for bounded-weight cyclotomic series, the explicit packet laws, and the non-grid full-support dense quantitative transfer. Two-prime NN-cell cancellation with both moduli of order N remains open; the dense transfer rate is proved for prefixes. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-cyclotomic-pointprocess-sol.md](../notes/phase38/w1-cyclotomic-pointprocess-sol.md) · [r1-lambert-cyclotomic-sonnet.md](../notes/phase38/reviews/r1-lambert-cyclotomic-sonnet.md)
+- **External inputs:** Bourke–Hitchcock–Vinodchandran (2005) aligned block entropy. Erdős–Turán inequality. GF-190 and GF-192.
+- **Computation:** [phase38_cyclotomic_pointprocess_sol.py](../scripts/phase38_cyclotomic_pointprocess_sol.py)
+- **Related:** [GF-177](#gf-177) · [GF-190](#gf-190) · [GF-192](#gf-192) · [GF-196](#gf-196)
+
 ## Exact discrepancy and symbolic spectra
 
 <a id="ds-01"></a>
@@ -2919,6 +2951,88 @@ Five structural limitations delimit Phase 37's frontier (BA-75–BA-79): (1) rel
 - **Computation:** [phase37_signed_transducer_sonnet.py](../scripts/phase37_signed_transducer_sonnet.py) · [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py) · [phase37_cyclotomic_transfer_sonnet.py](../scripts/phase37_cyclotomic_transfer_sonnet.py) · [phase37_literature_sonnet.py](../scripts/phase37_literature_sonnet.py)
 - **Related:** [GF-168](#gf-168) · [GF-180](#gf-180) · [GF-185](#gf-185) · [GF-186](#gf-186) · [GF-192](#gf-192) · [GF-193](#gf-193) · [GF-195](#gf-195)
 
+<a id="gf-197"></a>
+
+### GF-197 · Finite-window entropy triangle and entropy approximation with quantitative floors
+
+**Evidence:** Written proof
+
+For reals x = y + z in any radix b, every finite start set and every window length L: H(y^L) ≤ H(x^L) + H(z^L) + log 2 in all three roles, and H(y^L) ≤ H(x^L) + H(z₁…z_m^L) + log(m+1) for m summands. Hence dim_FS(x) ≥ dim_FS(y) − Dim_FS(z) and Dim_FS(x) ≥ Dim_FS(y) − Dim_FS(z) (and the reverse upper bounds). If x = y_m + z_m with every y_m normal and inf_m Dim_FS(z_m) = 0, then x is normal. With Δ = (1 − dim_FS(y) + Dim_FS(z)) log b, every limiting q-word law of x is within total variation √(qΔ/2) of uniform and limsup D_N(x) ≤ min over q of (2b^(−q) + √(qΔ/2)).
+
+**Scope.** Paper proof with Finite certificate of the finite exponentiated form (9,927,472 zero-float checks). No novelty is claimed for the dimension inequalities: they restate Bergelson–Downarowicz (arXiv:2506.12929, Prop. 4.9, orbit-entropy sums; upper inequality attributed there to Kamae) and Doty–Lutz–Nandakumar (rational case) in finite-state-dimension language. Local content: finite windows with explicit log 2 over arbitrary start sets, explicit Pinsker TV and D_N ≤ TV + 2b^(−q) floors, sharpness examples, and prefix-to-window loss factor 1/θ. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w2-synthesis-literature-sonnet.md](../notes/phase38/w2-synthesis-literature-sonnet.md)
+- **External inputs:** Bourke–Hitchcock–Vinodchandran (2005) and Dai–Lathrop–Lutz–Mayordomo (2004) block-entropy characterization of finite-state dimension. Bergelson–Downarowicz (arXiv:2506.12929, unrefereed preprint), Prop. 4.9.
+- **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py)
+- **Related:** [GF-103](#gf-103) · [GF-181](#gf-181) · [GF-190](#gf-190) · [GF-192](#gf-192)
+
+<a id="gf-198"></a>
+
+### GF-198 · Information pseudometric d_b, abstract information geometry and comparison with the discrepancy pseudometric
+
+**Evidence:** Lean + written deduction
+
+For any normalized symmetric subadditive cost functional Δ on an additive group, d(x,y) = Δ(x−y) is a translation-invariant pseudometric whose zero-distance kernel is an equivalence relation, with Δ(y) − Δ(z) ≤ Δ(y+z) and full lower dimension forced whenever heads have dimension 1 and tail costs have infimum 0. Instantiating Δ = Dim_FS gives d_b(x,y) = Dim_FS(x−y) with kernel the Rauzy-deterministic numbers D_b, isometric under rational-affine maps and x ↦ bx. The numerical discrepancy kernel K_b of OP-05 satisfies K_b ⊊ D_b with explicit modulus d_b(x,y) ≤ (h₂(t) + t log(b−1))/log b whenever limsup(1 − D_N(x−y)) < t < b^(−3), while no converse modulus exists (d_b(1/3,0) = 0 vs discrepancy distance 1/2 in base 2). The lower-dimension analogue fails the triangle inequality, and irrational scaling is not well defined on ℝ/D_b.
+
+**Scope.** Lean 4 kernel-verifies the six abstract information-geometry theorems in NormalityChecker/RepresentationSynthesis.lean. The finite-state dimension instantiation, explicit K_b ⊊ D_b modulus, lower-dimension counterexample, and Rauzy-determinism identification (Bergelson–Downarowicz Thm 3.12, unrefereed) are written proofs. Completeness of (ℝ/D_b, d_b) and multiplicative closure of D_b remain open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`information_dist_comm`](../NormalityChecker/RepresentationSynthesis.lean#L140) · [`information_dist_triangle`](../NormalityChecker/RepresentationSynthesis.lean#L144) · [`information_cost_nonneg`](../NormalityChecker/RepresentationSynthesis.lean#L149) · [`information_kernel_equivalence`](../NormalityChecker/RepresentationSynthesis.lean#L157) · [`information_approximation_lower`](../NormalityChecker/RepresentationSynthesis.lean#L168) · [`full_dimension_of_iInf_cost_zero`](../NormalityChecker/RepresentationSynthesis.lean#L178)
+- **Fully qualified:** `NormalityChecker.RepresentationSynthesis.information_dist_comm`, `NormalityChecker.RepresentationSynthesis.information_dist_triangle`, `NormalityChecker.RepresentationSynthesis.information_cost_nonneg`, `NormalityChecker.RepresentationSynthesis.information_kernel_equivalence`, `NormalityChecker.RepresentationSynthesis.information_approximation_lower`, `NormalityChecker.RepresentationSynthesis.full_dimension_of_iInf_cost_zero`
+- **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
+- **External inputs:** Bergelson–Downarowicz (arXiv:2506.12929), Thm 3.12 and Prop. 4.9.
+- **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py) · [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py)
+- **Related:** [OP-05](#op-05) · [SY-04](#sy-04) · [GF-197](#gf-197)
+
+<a id="gf-200"></a>
+
+### GF-200 · Finite and moving-cutoff discrepancy approximation budgets and sharp countable-aggregation criteria
+
+**Evidence:** Lean + written deduction
+
+With translation deficit τ_N(r) = 1 − D_N(r), subadditivity τ_N(u+v) ≤ τ_N(u) + τ_N(v) yields for every decomposition x = y + P_J + R_J and every cutoff N, J: |D_N(x) − D_N(y)| ≤ τ_N(P_J + R_J) ≤ Σ_{j≤J} τ_N(z_j) + τ_N(R_J), and any real remainder r obeys τ_N(r) ≤ min(1, (b^(m−1) − 1)|r| + (N−m)/N) for 1 ≤ m ≤ N. Passing to moving schedules J(N) yields normality of x whenever D_N(y + P_J) → 0 for fixed J and lim_J limsup_N τ_N(R_J) = 0; an absolute tail ≤ C b^(−cN) gives τ_N(R) ≤ 1 − c + O((log N)/N), and sparse collective supports ω(X) = O(X^σ) (σ < 1) give cost O(N^(σ−1) log N). The moving-cutoff bound is sharp: for a normal y with O(N^(−1/2)) discrepancy and z_j = −(digit j of y) b^(−j), J(N)/N → c gives D_N(y + P_{J(N)}) → c and τ_N(R_{J(N)}) → 1 − c while x = 0.
+
+**Scope.** Lean 4 kernel-verifies all eight finite discrepancy-budget and first-orbit displacement theorems in NormalityChecker/RepresentationSynthesis.lean. Countable limit transfer, moving-cutoff rates, sparse collective support rates, and the sharpness counterexample are written proofs with 36,072 exact checks. Binary normality of ln 2 via moving CR-07 cutoffs is conditional on D_N(F_{J(N)}) → 0 and remains open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`translation_deficit_add_le`](../NormalityChecker/RepresentationSynthesis.lean#L23) · [`sum_translation_deficit_le`](../NormalityChecker/RepresentationSynthesis.lean#L30) · [`grouped_remainder_budget`](../NormalityChecker/RepresentationSynthesis.lean#L42) · [`finite_remainder_budget`](../NormalityChecker/RepresentationSynthesis.lean#L49) · [`radixDiscrepancy_add_sum_remainder_le`](../NormalityChecker/RepresentationSynthesis.lean#L57) · [`translation_deficit_le_of_segment`](../NormalityChecker/RepresentationSynthesis.lean#L66) · [`translation_deficit_le_first_orbit`](../NormalityChecker/RepresentationSynthesis.lean#L100) · [`radixDiscrepancy_change_le_first_orbit`](../NormalityChecker/RepresentationSynthesis.lean#L126)
+- **Fully qualified:** `NormalityChecker.RepresentationSynthesis.translation_deficit_add_le`, `NormalityChecker.RepresentationSynthesis.sum_translation_deficit_le`, `NormalityChecker.RepresentationSynthesis.grouped_remainder_budget`, `NormalityChecker.RepresentationSynthesis.finite_remainder_budget`, `NormalityChecker.RepresentationSynthesis.radixDiscrepancy_add_sum_remainder_le`, `NormalityChecker.RepresentationSynthesis.translation_deficit_le_of_segment`, `NormalityChecker.RepresentationSynthesis.translation_deficit_le_first_orbit`, `NormalityChecker.RepresentationSynthesis.radixDiscrepancy_change_le_first_orbit`
+- **Proof:** [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
+- **External inputs:** SY-04 sharp translation bound, OP-05 discrepancy triangle, and Erdős–Turán.
+- **Computation:** [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py)
+- **Related:** [SY-04](#sy-04) · [OP-05](#op-05) · [CR-07](#cr-07) · [GF-192](#gf-192)
+
+<a id="gf-209"></a>
+
+### GF-209 · Signed Lambert simple nonnormality for E₊(2^k) (k ≥ 17), E₊*(2^k) (k ≥ 15), E₊*(8) in every base 2^ℓ (ℓ ≥ 2) and E₊(8) in every base 2^ℓ (ℓ ≥ 8)
+
+**Evidence:** Lean + written deduction
+
+Using exact odd-mark subpopulations {1, 3, 5} (ordinary) and a three-tag two-small-opponent pair inequality (squarefree), unconditional binary simple nonnormality descends to E₊(2^k) for every k ≥ 17 (with binary one-frequency enclosure [0.204116587, 0.498875002] at k = 17 and f₀⁻ ≥ 0.525609441 for k ≥ 30) and to squarefree E₊*(2^k) for every k ≥ 15 (enclosure [0.203417518, 0.498229146] at k = 15 and f₀⁻ ≥ 0.533806333 for k ≥ 30). For E₊*(8), compressing m = 2^40 colliding nominal sources in a single column via Paley–Zygmund and Reitwiesner NAF minimality breaks the exact 1/4 = 1/4 equality against the kernel-verified length-2 and length-3 NAF floors, proving E₊*(8) is unconditionally simply nonnormal in bases 4 and 8 and hence in EVERY power-of-two base 2^ℓ (ℓ ≥ 2). For ordinary E₊(8), grouped-prime odd-part popcount ≤ 1.164184414 lowers the signed unit density to ≤ 0.303977546, clearing the length-8 NAF floor 313/1024 and proving E₊(8) is simply nonnormal in every base 2^ℓ (ℓ ≥ 8). Conversely, the symmetric free-end two-state block floor is sharp at every block length under aligned uniform block marginals alone.
+
+**Scope.** Lean 4 kernel-verifies the signed-floor carry recurrence, exact NAF block floors (1/4, 1/4, 9/32), and Reitwiesner NAF minimality in NormalityChecker/SignedBorrowClosure.lean and NormalityChecker/NafGeometricTransfer.lean. The asymptotic thresholds (k ≥ 17, k ≥ 15), clustered-source NAF compression for E₊*(8) in bases 4 and 8, length-8 NAF bound for E₊(8), and sharpness of the two-state block floor are written proofs backed by exact zero-float certificates (independently re-derived, ablated, and replayed on Hail by R1-Sonnet and R6-Sonnet with 0 Critical findings). Binary simple normality below k = 17 / k = 15, ordinary E₊(8) in bases 2^ℓ (2 ≤ ℓ ≤ 7), signed k = 1, 2, and fixed-stretch limiting frequencies remain open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`signed_prefix_conservation`](../NormalityChecker/SignedBorrowClosure.lean#L122) · [`naf_block_floors`](../NormalityChecker/SignedBorrowClosure.lean#L343)
+- **Fully qualified:** `NormalityChecker.SignedBorrowClosure.signed_prefix_conservation`, `NormalityChecker.SignedBorrowClosure.naf_block_floors`
+- **Proof:** [w3-lambert-exploitation-sol.md](../notes/phase38/w3-lambert-exploitation-sol.md) · [w1-lambert-closure-sol.md](../notes/phase38/w1-lambert-closure-sol.md) · [r6-w3-lambert-sonnet.md](../notes/phase38/reviews/r6-w3-lambert-sonnet.md)
+- **External inputs:** GF-44 Reitwiesner NAF minimality. GF-176 local Gaussian factorial-moment theorem. GF-188 signed descent framework. Billingsley (1972) Poisson–Dirichlet stick-breaking.
+- **Computation:** [phase38_lambert_exploitation_sol.py](../scripts/phase38_lambert_exploitation_sol.py) · [phase38_lambert_closure_sol.py](../scripts/phase38_lambert_closure_sol.py)
+- **Supersedes:** [GF-188](#gf-188)
+- **Related:** [GF-44](#gf-44) · [GF-66](#gf-66) · [GF-176](#gf-176) · [GF-188](#gf-188) · [GF-196](#gf-196)
+
+<a id="gf-212"></a>
+
+### GF-212 · Cubic-character regrouping limitation, cap-two two-window Ω(log T) lower bound, reciprocal first-half reduction and 150-column C₁(3)³ gap
+
+**Evidence:** Written proof
+
+For an order-three Dirichlet character χ, nonsplit primes factor as (1 − conj(χ(p))X)/(1 − X³), giving cube-shell regrouping F(z) = Σ_{d∈D} G(z^(d³)) at shell-truncation cost O(R/D²), but the cube-free nonsplit kernel still carries opposite signs in every residue class (e.g. 3·17 vs 23 mod 7), blocking sign-free arrivals. For any transcendental y in the selected cap-two field (GF-179), there exists L(T) = (1/2) log_b T − O(log_b(2 + log log 4T)) such that max(D_T(M), D_T(M + L)) ≥ (1 − 1/b) L / (2(M + L)) for every 1 ≤ M ≤ T/4. For reciprocal Stoneham 1/α(2,3), the first half of the actual packet reduces to the quadratic-phase real orbit of J_k = t B⁴/U − t B²/(3 U²) with reduced denominator U². For Y = C₁(3)³, an exact 150-column gap at M = 22,770,965 with reduced denominator 3¹² excludes all positive integer denominators v ≤ 6.388 × 10⁸³.
+
+**Scope.** Paper proof (cubic limitation, cap-two two-window lower bound, reciprocal first-half reduction, Euler-square variance floor) and Finite certificate (exact 150-column C₁(3)³ gap superseding GF-191's 1.36 × 10⁵⁵ threshold; audited by R1-Sonnet with 0 Critical findings). Numerical onset of the cap-two bound is conditional on the GF-179 calibration. Fixed-frequency reciprocal cancellation, unbounded gaps for C₁(3)³, square-root-scale cap-two lower bounds, and signed cubic isolation remain open. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-cyclotomic-pointprocess-sol.md](../notes/phase38/w1-cyclotomic-pointprocess-sol.md) · [r1-lambert-cyclotomic-sonnet.md](../notes/phase38/reviews/r1-lambert-cyclotomic-sonnet.md)
+- **External inputs:** Dirichlet's theorem on primes in progressions. GF-179 cap-two moving-window calibration. GF-187 and GF-191.
+- **Computation:** [phase38_cyclotomic_pointprocess_sol.py](../scripts/phase38_cyclotomic_pointprocess_sol.py)
+- **Related:** [GF-179](#gf-179) · [GF-187](#gf-187) · [GF-191](#gf-191) · [GF-196](#gf-196)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -3629,6 +3743,21 @@ For any radix b≥2, raw cap M_R, carry cap M_c and carry recurrence R+c_in = d+
 - **Proof:** [constraint-closure.md](../notes/phase36/constraint-closure.md) · [formal-phase36.md § carry closure](../notes/phase36/formal-phase36.md#carry-closure)
 - **Computation:** [phase36_constraint_closure.py](../scripts/phase36_constraint_closure.py) · [research_tools.py](../scripts/research_tools.py)
 - **Related:** [GF-76](#gf-76) · [GF-77](#gf-77) · [GF-87](#gf-87) · [GF-165](#gf-165) · [GF-176](#gf-176)
+
+<a id="gf-213"></a>
+
+### GF-213 · Complete 393-result representation compatibility graph, Phase 1–20 mechanism recovery and exact-arithmetic synthesis toolbox
+
+**Evidence:** Exact computation
+
+A complete machine-validated audit classifies all 393 registered results (the 376-result Phase 37 baseline plus GF-197–GF-213) alongside all 45 expansion-atlas records (EA-01–EA-45) and all 91 barrier records (BA-01–BA-91) into a typed 348-node, 486-edge compatibility graph (notes/phase38/representation-graph.json; 336 nodes / 474 edges at the Wave I baseline), recovering 16 Phase 1–20 mechanisms (M-24–M-39), 7 uncatalogued limitations, and 7 candidate compositions (NC-1–NC-7). An exact-arithmetic CLI toolbox (`research_tools.py synthesis`) implements all eight synthesis operations (`templates`, `explain`, `match`, `rewrite`, `cancel`, `group`, `partition`, `residual`) with zero floating-point operations on proof paths, separating mathematical refutations (`rejected`, `hypothesis_failed`) from fail-closed policies and missing checkers (`unsupported`, `policy_refusal`/`no_checker`), and is validated by a 31-test, 10-category controlled adversarial corpus.
+
+**Scope.** Finite certificate and machine-validated software/inventory artifact (`scripts/phase38_validate_inventory.py`, `scripts/representation_synthesis.py`, `scripts/test_representation_synthesis.py`; audited by R3-Sol and R5-Sonnet and repaired in 1472e5e and f780d47). Graph routes are research leads and never certify a classical constant without an explicit identity and verified theorem hypotheses; general equality of computable reals is undecidable. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-inventory-graph-sonnet.md](../notes/phase38/w1-inventory-graph-sonnet.md) · [w2-synthesis-utility-sol.md](../notes/phase38/w2-synthesis-utility-sol.md) · [r5-formal-utility-sonnet.md](../notes/phase38/reviews/r5-formal-utility-sonnet.md)
+- **External inputs:** All 376 registered results through Phase 37, docs/atlas/expansions.toml, and docs/atlas/barriers.toml.
+- **Computation:** [phase38_validate_inventory.py](../scripts/phase38_validate_inventory.py) · [representation_synthesis.py](../scripts/representation_synthesis.py) · [test_representation_synthesis.py](../scripts/test_representation_synthesis.py)
+- **Related:** [CR-01](#cr-01) · [SY-04](#sy-04) · [OP-05](#op-05) · [SY-15](#sy-15) · [GF-198](#gf-198) · [GF-199](#gf-199) · [GF-200](#gf-200) · [GF-203](#gf-203) · [GF-206](#gf-206) · [GF-207](#gf-207)
 
 ## Complementary coverage and rigidity
 
@@ -6528,6 +6657,118 @@ Consecutive rational partial sums N_k/D_k of Cahen's constant C (BC-44) are Fare
 - **Computation:** [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py)
 - **Related:** [GF-28](#gf-28) · [GF-183](#gf-183) · [GF-196](#gf-196)
 
+<a id="gf-203"></a>
+
+### GF-203 · Signed versus positive regrouping dichotomy for ln 2: open-state calculus, exact delay ratio 2 and unfinished-aggregate invariance
+
+**Evidence:** Lean + written deduction
+
+Finite signed regroupings of a rational series are characterized by integer open-state vectors U_N obeying telescoping conservation ⟨U_N, a⟩ ≡ P_N (mod ℤ[1/b]). For a_m = 1/(m·2^m), every signed regrouping completes an odd prime index p no earlier than cutoff 2p and has block diameter ratio at least 2; the exact class-level window is w(N) = min_{p odd, e_p(N)>0} q⌊N/q⌋ (q = p^{e_p(N)}) lying in (N/2, p^*(N)], no observation schedule lowers the ratio below 2, and at least (1 − o(1))π(N) indices are open at cutoff N. An explicit eventually-periodic finite-automaton Ray Transducer attains completion 2m, diameter ratio 2, and at most π(N) − 1 open indices with heights < d/2 + 1. By contrast, every positive partition has closing index ≥ (1 − o(1)) N log₂ N, unbounded diameter ratio, and Ω(N log log N / log N) open indices. No regrouping (positive or signed) is confined to shells [r^k, r^(k+1)), and for every regrouping the unfinished aggregate at cutoff N retains the exact odd denominator of the Taylor prefix (log den_odd = (1 + o(1))N).
+
+**Scope.** Lean 4 kernel-verifies open-state telescoping conservation, coordinate conservation, dyadicity of releases, and the block-level prime completion delay ≥ 2p in NormalityChecker/RepresentationSynthesis.lean. The infinite classification, A1(2) existence step, Ray Transducer construction, sparse open-state bounds, shell impossibility (using PNT for 1 < r < 2 and Bertrand for r ≥ 2), and positive-partition dichotomy are written proofs with 34,624 exact checks. Completed sums are dyadic truncations (circularity principle); no digit frequency for ln 2 follows. Cross-model review is not independent human peer review.
+
+- **Lean:** [`open_state_conservation`](../NormalityChecker/RepresentationSynthesis.lean#L231) · [`open_state_coordinate_conservation`](../NormalityChecker/RepresentationSynthesis.lean#L243) · [`open_state_release_isDyadic`](../NormalityChecker/RepresentationSynthesis.lean#L252) · [`prime_completion_delay`](../NormalityChecker/RepresentationSynthesis.lean#L270)
+- **Fully qualified:** `NormalityChecker.RepresentationSynthesis.open_state_conservation`, `NormalityChecker.RepresentationSynthesis.open_state_coordinate_conservation`, `NormalityChecker.RepresentationSynthesis.open_state_release_isDyadic`, `NormalityChecker.RepresentationSynthesis.prime_completion_delay`
+- **Proof:** [w1-shell-regrouping-sonnet.md](../notes/phase38/w1-shell-regrouping-sonnet.md) · [w1-partitions-sol.md](../notes/phase38/w1-partitions-sol.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
+- **External inputs:** Prime number theorem. Bertrand's postulate. Dias da Silva–Hamidoune (1994), Bull. London Math. Soc. 26, 140–146.
+- **Computation:** [phase38_shell_regrouping_sonnet.py](../scripts/phase38_shell_regrouping_sonnet.py) · [phase38_partitions_sol.py](../scripts/phase38_partitions_sol.py)
+- **Related:** [SY-10](#sy-10) · [OP-19](#op-19) · [OP-11](#op-11) · [SY-15](#sy-15)
+
+<a id="gf-204"></a>
+
+### GF-204 · Global positive dyadic partitions, deadline-König existence, selective CRT retention and observation-accuracy limits
+
+**Evidence:** Written proof
+
+No literal Taylor prefix [1, N] (N ≥ 3) of ln 2 admits a positive dyadic partition, while an explicit infinite positive partition of 1/(n·2^n) closes every group touching [1, N] by index M_N ≤ N·2^(N−1) against the universal lower bound M_N ≥ (1 − o(1)) N log₂ N. Global partition optimization strictly beats earliest-completion greedy: on horizon 28 the global max delay is 21 versus greedy 22, and on horizon 24 global unfinished absolute mass improves greedy by exactly 346795/134217728. For every positive S-partition (S finite), v_p(den(2^N U_N)) = v_p(den(2^N A_N)) for every p ∉ S, −log₂ U_N ≤ (1 + o(1)) N / log₂ N, and absolute tracking accuracy 2^(−L) from completed groups alone forces L ≤ (1 + o(1)) N / log₂ N. A positive S-partition exists iff the finitely many non-recurrent classes sum into the subgroup generated by recurrent classes, and a deadline-f partition exists iff every [1, f(N)] admits a disjoint eligible cover of [1, N] (König); selective CRT prime retention requires simultaneous satisfaction across all prime coordinates.
+
+**Scope.** Paper proof with Finite certificate (exact cover, selective CRT, and 65,528 factorial subset checks in scripts/phase38_partitions_sol.py). External inputs: prime number theorem, Dias da Silva–Hamidoune (1994), and Størmer (1897). Whether a polynomial upper bound on M_N exists remains open. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-partitions-sol.md](../notes/phase38/w1-partitions-sol.md)
+- **External inputs:** Prime number theorem. Dias da Silva–Hamidoune (1994). Størmer (1897).
+- **Computation:** [phase38_partitions_sol.py](../scripts/phase38_partitions_sol.py)
+- **Related:** [GF-203](#gf-203) · [SY-10](#sy-10) · [OP-19](#op-19) · [SY-15](#sy-15)
+
+<a id="gf-205"></a>
+
+### GF-205 · Factorial odd-part obstruction, complete closure of 1/e signed dyadic subsets and regrouping obstructions for Lambert, BBP and Vacca series
+
+**Evidence:** Lean + written deduction
+
+For any finite signed block of the factorial terms 1/n! with maximal index M > 0 and dyadic sum in ℤ[1/2], the odd part of M divides the leading coefficient c_M; consequently unit-coefficient blocks force M to be a power of two. For e, positive blocks with M ≥ 3 have no dyadic sum (SY-15) and for every fixed finite prime set S there is no complete positive S-partition of 1/n! (Størmer); signed evasion exists via centered residues mod odd(N!) but is circular with height ≈ odd(N!). For 1/e = Σ (−1)^n/n!, no signed unit-weight subset with maximal index M ≥ 8 has a dyadic sum (proved for all M ≥ 8 via 2-adic valuation of the top power-of-two term), so the 8 subsets containing {3, 4} (plus subsets of {0, 1, 2}) are the ONLY dyadic subsets of 1/e for all M. For the Lambert alphabet 1/(b^n − 1), every finite S-supported group has bounded maximal index (Zsigmondy).
+
+**Scope.** Lean 4 kernel-verifies `oddPart_dvd_last_factorial_coeff` and `last_factorial_index_eq_pow_two` in NormalityChecker/RepresentationSynthesis.lean. The power-of-two maximal-index cases M = 4, 8, … of SY-15, the complete all-M ≥ 8 closure for 1/e (proved in R4-Sol and integrated into w1-shell-regrouping-sonnet.md), Størmer's S-partition impossibility for e, and Zsigmondy's Lambert obstruction are written proofs with exact finite checks. Cross-model review is not independent human peer review.
+
+- **Lean:** [`oddPart_dvd_last_factorial_coeff`](../NormalityChecker/RepresentationSynthesis.lean#L320) · [`last_factorial_index_eq_pow_two`](../NormalityChecker/RepresentationSynthesis.lean#L386)
+- **Fully qualified:** `NormalityChecker.RepresentationSynthesis.oddPart_dvd_last_factorial_coeff`, `NormalityChecker.RepresentationSynthesis.last_factorial_index_eq_pow_two`
+- **Proof:** [w1-shell-regrouping-sonnet.md](../notes/phase38/w1-shell-regrouping-sonnet.md) · [w1-partitions-sol.md](../notes/phase38/w1-partitions-sol.md) · [r4-shell-entropy-sol.md](../notes/phase38/reviews/r4-shell-entropy-sol.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
+- **External inputs:** Zsigmondy (1892). Størmer (1897). SY-15 factorial non-dyadicity.
+- **Computation:** [phase38_shell_regrouping_sonnet.py](../scripts/phase38_shell_regrouping_sonnet.py) · [phase38_partitions_sol.py](../scripts/phase38_partitions_sol.py)
+- **Related:** [SY-15](#sy-15) · [GF-203](#gf-203) · [GF-193](#gf-193)
+
+<a id="gf-206"></a>
+
+### GF-206 · Sixteen-rule rewrite grammar invariance and Zsigmondy–Bang rank-2 closure of dyadic logarithm identities
+
+**Evidence:** Written proof
+
+Sixteen catalogued rewrite rules for Λ(t) = −log(1 − t) separate into 11 class-R formal-series regroupings (preserving chronological prefixes Σ_{n≤N} 2^(−n)/n so BA-10, BA-37, and BA-52 transfer verbatim) and 5 class-S substitutions. For finitely supported integers a_k, Σ a_k ln(1 − 2^(−k)) ∈ ℚ ln 2 holds if and only if a ∈ ℤ e_1 + ℤ(e_6 − e_3 − 2 e_2) (corresponding to ln(1 − 2^(−1)) = −ln 2 and ln(1 − 2^(−6)) − ln(1 − 2^(−3)) − 2 ln(1 − 2^(−2)) = ln 2), exhausting all finite integer relations among ln(1 ± 2^(−k)) and proving BA-03 cannot be circumvented within that class. Leaving the class via dyadic-rational arguments ln(1 + c_j/2^(k_j)) (e.g. 2 = (1 − 3/128)^(−1)(1 − 11/256)^(−9)(1 + 383/8192)^6) trades a smaller odd-denominator rate against linearly growing 2-adic depth.
+
+**Scope.** Paper proof with Finite certificate (190 zero-float checks in scripts/phase38_rewrite_log2_sonnet.py; repaired per R3-Sol). External input: Zsigmondy–Bang primitive prime divisors (1886, 1892). Non-chronological truncations, substitutions, and value coincidences outside the ℚ-span of ln(1 ± 2^(−k)) remain open; no normality claim for ln 2. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-rewrite-log2-sonnet.md](../notes/phase38/w1-rewrite-log2-sonnet.md)
+- **External inputs:** Bang (1886) and Zsigmondy (1892) primitive prime divisors.
+- **Computation:** [phase38_rewrite_log2_sonnet.py](../scripts/phase38_rewrite_log2_sonnet.py)
+- **Related:** [GF-09](#gf-09) · [CC-01](#cc-01) · [CC-02](#cc-02) · [OP-22](#op-22)
+
+<a id="gf-207"></a>
+
+### GF-207 · Complete classification of rational first-order hexadecimal representations of π, sparse-template exclusion and ray entropy budget
+
+**Evidence:** Written proof
+
+On rational eight-slot vectors a ∈ ℚ⁸, the first-order hexadecimal value map C₁(a) = Σ_{n≥0} 16^(−n) Σ_{j=1}^8 a_j/(8n + j) has exact kernel ℚK with K = (−8, 8, 4, 8, 2, 2, −1, 0), so every rational first-order representation of π is A + hK with A = (4, 0, 0, −2, −1, −1, 0, 0) and h ∈ ℚ. Its odd-slot entries (1, 3, 5, 7) are (4 − 8h, 4h, −1 + 2h, −h), giving exactly two minimizers retaining complementary odd residue classes mod 8: h = 0 ({1, 5}) and h = 1/2 ({3, 7}), while all other h retain all four odd classes; hence every rational first-order eight-slot representation of π has native odd-denominator logarithm at least 2N + o(N). For the Fermat-type family ln(1 + 2^(−2^j)), λ₂ ln 2 + λ₃ ln 3 + λ₅ ln 5 lies in the span iff λ₂ + λ₃ + 2λ₅ = 0 (excluding ln 2, ln 3, ln 5, ln 10 at arbitrary height). For sparse templates with insertion sites u c^n, any irrational polynomial value of degree d has irrationality exponent μ ≥ G/d; and for finite sums y_m of jointly uniform SY-08 ray components with tails z_m = x − y_m, Σ_{m∈I} (1 − Dim_FS(z_m)) ≤ 1 for every finite I.
+
+**Scope.** Paper proof with Finite certificate (complete counts at H = 8, m = 7; 71,712 Stoneham-atom boxes + 79,560 factorial-schedule candidates = 151,272 exact reverse comparisons separating all nine classical targets, plus 2,196 prime congruences in scripts/phase38_search_log_pi_sol.py; repaired per R2-Sonnet). External inputs: Baker's linear forms in logarithms, prime number theorem in progressions, and published irrationality measures. Higher-order hexadecimal equality remains open; no normality claim for π. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-search-log-pi-sol.md](../notes/phase38/w1-search-log-pi-sol.md)
+- **External inputs:** Baker's linear forms in logarithms. Bailey–Borwein–Plouffe (1997). Prime number theorem in arithmetic progressions.
+- **Computation:** [phase38_search_log_pi_sol.py](../scripts/phase38_search_log_pi_sol.py)
+- **Related:** [SY-08](#sy-08) · [GF-60](#gf-60) · [GF-174](#gf-174) · [GF-184](#gf-184)
+
+<a id="gf-208"></a>
+
+### GF-208 · Base-b Vacca–Addison identity, generalized harmonic top-shell obstruction for γ and 50-constant whole-roster compatibility scan
+
+**Evidence:** Lean + written deduction
+
+For every integer base b ≥ 2 and m ≥ 0, the base-b Vacca–Addison partial sum V_b(b^(m+1) − 1) satisfies the exact rational identity V_b(b^(m+1) − 1) = (m + 1) H_{b^m} − m H_{b^(m+1)} + (m − b(m + 1))/b^(m+1), generalizing Vacca's base-2 formula and bracketing γ with width O((m+1)/b^(m+1)). For rational combinations Φ = Σ w_j H_{N_j} on skeletons N_0 < … < N_M with N_M ≤ N_(M−1)² (including geometric b^j, factorial, square, and Fibonacci skeletons), primes p ∈ (N_(M−1), N_M] avoiding denominator/numerator exceptions satisfy v_p(Φ) = −1, enforcing the weight-height cost law ln den(Φ) + ln H(w) ≥ ln Π(top-shell primes) (extending BA-76). A systematic 50-constant whole-roster scan across BC-01–BC-50 (including 259 transcendence-pruned algebraic/transcendental pairs) confirms that no unresolved roster constant enters a proved normality or nonnormality template.
+
+**Scope.** Lean 4 kernel-verifies `vaccaAddison_harmonic_sub_one` and `vaccaAddison_harmonic_identity` for all integer bases b ≥ 2 in NormalityChecker/RepresentationSynthesis.lean. The analytic γ bracket, top-shell prime/cost laws (repaired per R3-Sol), and 50-constant compatibility scan are written proofs and exact zero-float checks (183 checks in scripts/phase38_classical_scan_sonnet.py). Base-2 Vacca is classical (1910; Sondow–Zudilin 2006). Zero benchmark statuses in BC-01–BC-50 change; irrationality and digit distribution of γ remain open. Cross-model review is not independent human peer review.
+
+- **Lean:** [`vaccaAddison_harmonic_sub_one`](../NormalityChecker/RepresentationSynthesis.lean#L717) · [`vaccaAddison_harmonic_identity`](../NormalityChecker/RepresentationSynthesis.lean#L735)
+- **Fully qualified:** `NormalityChecker.RepresentationSynthesis.vaccaAddison_harmonic_sub_one`, `NormalityChecker.RepresentationSynthesis.vaccaAddison_harmonic_identity`
+- **Proof:** [w1-classical-scan-sonnet.md](../notes/phase38/w1-classical-scan-sonnet.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
+- **External inputs:** Vacca (1910); Addison (1967); Sondow–Zudilin (2006).
+- **Computation:** [phase38_classical_scan_sonnet.py](../scripts/phase38_classical_scan_sonnet.py)
+- **Related:** [GF-193](#gf-193) · [GF-196](#gf-196)
+
+<a id="gf-210"></a>
+
+### GF-210 · Ordinary E(4)/E(8)/E(16) binary discrepancy below 0.9 and quantitative critical E*(2) discrepancy gap and superpolynomial run/carry decay
+
+**Evidence:** Written proof
+
+Multi-bit visible occupancy and capped zero-run chains bypass the BA-70 transition-floor barrier and sharpen binary upper interval discrepancy to D⁺(E(4); 2) ≤ 0.878996330 (< 0.9, excluding the periodic orbit 1/(2^45 − 1)), D⁺(E(8); 2) ≤ 0.821966245 (excluding 1/(2^26 − 1)), and D⁺(E(16); 2) ≤ 0.805660805 (excluding 1/(2^23 − 1)). At the critical squarefree stretch E*(2), a certified nonconstant length-2^(31) word event of lower density 0.028744339 proves the explicit quantitative discrepancy bound D⁺(E*(2); 2) ≤ 1 − 13 × 10^(−12) and min(f₀⁻, f₁⁻) ≥ 13 × 10^(−12). Moreover, the upper prefix frequencies of 0^W and 1^W, the upper mean error of width-W carry truncation (hence uniform approximation of critical carry-mean cluster values and fixed completed words), and every p-th run-length moment tail in joint prefix cluster laws decay as O_{p,A}(W^(−A)) for every A > 0.
+
+**Scope.** Paper proof with exact zero-float rational certificates (independently re-derived and replayed on Hail by R1-Sonnet and R6-Sonnet with 0 Critical findings, checking each bound strictly between consecutive single-one periodic orbits D_44/D_45, D_25/D_26, D_22/D_23 and reproducing 1.3385 × 10^(−11) > 1.3 × 10^(−11) for E*(2)). Relies on audited Phase 37 raw-window deviation and Gaussian CRT inputs. Binary simple normality and full normality of E(4) and E*(2), the critical carry comparison against 1/2 (E*(2)) and C/2 − 1/2 (E(4)), and prescribed multi-one squarefree word lower frequencies remain open. Cross-model review is not independent human peer review.
+
+- **Proof:** [w3-lambert-exploitation-sol.md](../notes/phase38/w3-lambert-exploitation-sol.md) · [w1-lambert-closure-sol.md](../notes/phase38/w1-lambert-closure-sol.md) · [r6-w3-lambert-sonnet.md](../notes/phase38/reviews/r6-w3-lambert-sonnet.md)
+- **External inputs:** GF-135 one-1 word floors. GF-189 Gaussian raw-count fluctuations and critical E*(2) carry-seam resolution.
+- **Computation:** [phase38_lambert_exploitation_sol.py](../scripts/phase38_lambert_exploitation_sol.py) · [phase38_lambert_closure_sol.py](../scripts/phase38_lambert_closure_sol.py)
+- **Supersedes:** [GF-189](#gf-189)
+- **Related:** [GF-135](#gf-135) · [GF-178](#gf-178) · [GF-180](#gf-180) · [GF-186](#gf-186) · [GF-189](#gf-189)
+
 ## Counterexamples and impossibility results
 
 <a id="ls-08"></a>
@@ -6951,6 +7192,53 @@ For a stationary law μ on b symbols, a_L=min_{|w|=L} b^L μ[w] is nonincreasing
 
 - **Proof:** [resonance-and-information.md § the sharp normalized word floor](../notes/phase35/resonance-and-information.md#the-sharp-normalized-word-floor)
 - **Related:** [GF-76](#gf-76) · [GF-110](#gf-110) · [GF-133](#gf-133) · [GF-145](#gf-145)
+
+<a id="gf-199"></a>
+
+### GF-199 · Nested-decomposition tail packing and unconditional power-of-two CR-07 tail separation
+
+**Evidence:** Lean + written deduction
+
+In any family of decompositions x = y_i + z_i whose heads have pairwise separation Δ(y_i − y_j) ≥ γ, distinct tails satisfy Δ(z_i) + Δ(z_j) ≥ γ, so at most one index has Δ(z_i) < γ/2. For the CR-07 decomposition ln 2 = Σ_{3∤m} T_m with ordered partial sums F_K, every block F_{K'} − F_K whose index set {m ∈ (K, K'] : 3∤m} has a unique index of maximal 2-adic valuation (in particular every power-of-two pair K = 2^i < K' = 2^j) has nonvanishing cyclotomic resonance phases of exact 2-adic valuation −j and is therefore binary normal. Consequently the nested tails z_j = ln 2 − F_{2^j} have pairwise asymptotic discrepancy distance and strong finite-state dimension sum at least 1, at most one j satisfies Dim_FS(z_j) < 1/2 (or ρ₂(z_j, 0) < 1/2), and liminf_j Dim_FS(z_j) ≥ 1/2.
+
+**Scope.** Lean 4 kernel-verifies abstract packing (`separated_heads_tail_cost`, `small_tail_indices_subsingleton`), exact 2-adic phase valuations (`valuation_of_unique_maximal_index`, `cutoff_resonance_valuation`), binary normality of power-of-two head differences (`cutoff_difference_binary_normal`), and asymptotic-discrepancy tail packing (`cutoff_heads_asymDist`, `cutoff_tails_asymDist_subsingleton`) in NormalityChecker/RepresentationSynthesis.lean. The finite-state dimension instantiation and the CR-07 series identity Σ T_m = ln 2 are written proofs. Normality of every consecutive CR-07 block with 2-adic ties (such as {10, 14}) remains open (finite certificate of 576 + 3,792 passing blocks). Does not decide normality of ln 2; rules out feeding the entropy approximation theorem from the nested heads F_{2^j}. Cross-model review is not independent human peer review.
+
+- **Lean:** [`separated_heads_tail_cost`](../NormalityChecker/RepresentationSynthesis.lean#L194) · [`small_tail_indices_subsingleton`](../NormalityChecker/RepresentationSynthesis.lean#L210) · [`valuation_of_unique_maximal_index`](../NormalityChecker/RepresentationSynthesis.lean#L404) · [`cutoff_resonance_valuation`](../NormalityChecker/RepresentationSynthesis.lean#L508) · [`cutoff_difference_binary_normal`](../NormalityChecker/RepresentationSynthesis.lean#L555) · [`cutoff_heads_asymDist`](../NormalityChecker/RepresentationSynthesis.lean#L589) · [`cutoff_tails_asymDist_subsingleton`](../NormalityChecker/RepresentationSynthesis.lean#L615)
+- **Fully qualified:** `NormalityChecker.RepresentationSynthesis.separated_heads_tail_cost`, `NormalityChecker.RepresentationSynthesis.small_tail_indices_subsingleton`, `NormalityChecker.RepresentationSynthesis.valuation_of_unique_maximal_index`, `NormalityChecker.RepresentationSynthesis.cutoff_resonance_valuation`, `NormalityChecker.RepresentationSynthesis.cutoff_difference_binary_normal`, `NormalityChecker.RepresentationSynthesis.cutoff_heads_asymDist`, `NormalityChecker.RepresentationSynthesis.cutoff_tails_asymDist_subsingleton`
+- **Proof:** [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md) · [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w2-synthesis-literature-sonnet.md](../notes/phase38/w2-synthesis-literature-sonnet.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
+- **External inputs:** CR-01 kernel-verified cyclotomic classification and GF-190 audit.
+- **Computation:** [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py) · [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py)
+- **Related:** [CR-01](#cr-01) · [CR-06](#cr-06) · [CR-07](#cr-07) · [SY-08](#sy-08) · [GF-198](#gf-198)
+
+<a id="gf-201"></a>
+
+### GF-201 · Dense zero-entropy remainders and the fixed-denominator-lattice obstruction for chronological CR-07 tails
+
+**Evidence:** Written proof
+
+A series with bounded integer coefficients has Dim_FS bounded by the upper entropy rate of its coefficient sequence divided by log b, so dense support with zero-entropy coefficients gives Dim_FS = 0 (including an elementary reproof for B-free / squarefree constants). For integer carry gauges g_n = 1, n+1, and 1/n, the dense positive expansions a_n = d_n + b g_n − g_{n+1} of 1 + s and 2 + s (s = Σ b^(−2^k)) lie in K_b with full support. By contrast, for fixed M the chronological complementary CR-07 tail of ln 2 (coefficient 1/n when n/3^{v₃(n)} > M, density-one support) admits no gauge representation a_n = e_n + 2 g_n − g_{n+1} in any fixed rational denominator lattice, and the reduced odd denominator of its scaled chronological prefix has logarithm N + o(N).
+
+**Scope.** Paper proof with Finite certificate. The B-free zero-entropy statement is classical (Cellarosi–Sinai 2013; Kułaga-Przymus–Lemańczyk–Weiss; El Abdalaoui–Lemańczyk–de la Rue) and is included only as a self-contained elementary reproof with no novelty claimed. Unrestricted rational gauges with a proved sparse target are not excluded, and no entropy bound for any fixed CR-07 tail is claimed. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md)
+- **External inputs:** Prime number theorem. Cellarosi–Sinai (2013) J. Eur. Math. Soc. 15, 1343–1374 (B-free priority).
+- **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py) · [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py)
+- **Related:** [GF-182](#gf-182) · [GF-181](#gf-181) · [CR-07](#cr-07)
+
+<a id="gf-202"></a>
+
+### GF-202 · Collective cancellation of jointly normal components without individual determinism
+
+**Evidence:** Written proof
+
+For P_m(q) = Σ_{k≥0} q^(m·3^k)/(m·3^k) satisfying P_m(q) − P_m(q³)/3 = q^m/m, setting q = 1/2 yields A = P_1(1/2), B = P_2(1/2), C = −(P_1(1/8) + P_2(1/8))/3 with A + B + C = 5/8 such that every nonempty proper subsum is binary normal while the full sum is dyadic; the construction extends to arbitrarily many power-of-two components and, after adding a dense K_2 value, to an irrational K_2 full sum. Conversely, any cancellation z₁ + z₂ = R of positive-entropy components forces conditional entropy H(z₂^L | z₁^L) ≤ H(R^L) + log 2 and |Dim_FS(z₁) − Dim_FS(z₂)| ≤ Dim_FS(R). The Möbius–Lambert identity Σ μ(n)/(b^n − 1) = 1/b does not qualify as collective cancellation of positive-entropy components.
+
+**Scope.** Paper proof with Finite certificate. Also clarifies that disjoint digit supports do not exclude cancellation in ℝ (only carry-free addition avoids borrowing), and distinguishes coefficient-identity pairs from genuine normal-subsum cancellations. Cross-model review is not independent human peer review.
+
+- **Proof:** [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md) · [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md)
+- **External inputs:** CR-01 cyclotomic normality classification.
+- **Computation:** [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py) · [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py)
+- **Related:** [CR-01](#cr-01) · [CR-04](#cr-04) · [CR-06](#cr-06) · [CR-07](#cr-07) · [SY-08](#sy-08) · [GF-199](#gf-199)
 
 ## Manuscripts
 

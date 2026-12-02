@@ -10,7 +10,7 @@
 # A repository path in `proof`, `code` or `note` is checked by `site.py tools-doc --check`.
 
 [meta]
-status_as_of = "Phase 37"
+status_as_of = "Phase 38"
 cli_script = "scripts/research_tools.py"
 cli_note = "notes/phase35/toolbox-cli.md"
 python = "Python 3.11 or later, standard library only"
@@ -97,6 +97,20 @@ example_input = "`--mode naf-floor --block-length 4 --signed-density 1/4` (base-
 example_result = "Certifies κ(4) = 9/32 > 1/4 (margin 1/32), matching `naf_block_floors` and the unit tests in `scripts/test_research_tools.py`."
 related = ["GF-180", "GF-188", "GF-192", "GF-185"]
 
+[[utility]]
+id = "synthesis"
+name = "Exact arithmetic representation synthesis and cancellation toolbox"
+question = "Which registered normality/nonnormality templates match an arithmetic representation, which exact rewrites/groupings/CRT cancellations hold, and which barriers or missing hypotheses block a target?"
+command = "python3 scripts/research_tools.py synthesis templates"
+code = "scripts/representation_synthesis.py"
+input = "An action (`templates`, `explain`, `match`, `rewrite`, `cancel`, `group`, `partition`, or `residual`) and either a graph node ID or an exact-JSON specification using integers and rational strings."
+reports = "Exact-arithmetic certificates carrying `schema: 1`, `status` (`matched`, `certified`, `rejected`, `unsupported`, or `conditional`), `reason_kind` (`hypothesis_failed`, `policy_refusal`, `no_checker`), arithmetic witnesses, per-branch evidence labels, and blocking barriers from the 348-node compatibility graph."
+guarantee = "Pure integer, rational, congruence, and polynomial arithmetic (zero floating-point operations on proof paths), backed by a 31-test 10-category controlled adversarial corpus (`scripts/test_representation_synthesis.py`) and 29 kernel-verified theorems in `NormalityChecker/RepresentationSynthesis.lean`."
+fails = "Proves instances of canonical schemas and finite exact searches only; general equality of computable reals is undecidable, fail-closed policies (`countable_sum`, `cap_two`, non-canonical encodings, unbound targets) return `status: \"unsupported\"` rather than refutations, and no decision procedure for classical constant normality is supplied."
+example_input = "`synthesis templates`, `synthesis explain K-LN2 --to T-N-CYCLOTOMIC-FINITE`, or `synthesis rewrite` on the BBP first-order zero vector."
+example_result = "Lists all 32 canonical templates, exposes the shortest open route from ln 2 to `T-N-CYCLOTOMIC-FINITE` with missing obligation `H-OPEN-RAY-TAIL` and barrier `BA-10`, and certifies that the BBP zero vector satisfies special-value equality while failing formal-series equality."
+related = ["CR-01", "SY-04", "OP-05", "SY-15", "GF-198", "GF-199", "GF-200", "GF-203", "GF-206", "GF-207", "GF-213"]
+
 # ---------------------------------------------------------------------------
 # Routing: from what a researcher has to the mechanism that may apply.
 
@@ -141,6 +155,13 @@ use = "Discrepancy transfer under arithmetic operations"
 mechanism = "discrepancy-transfer"
 gives = "An exact bound on how far the sum can be from normal"
 stops = "Requires a bound on the remainder, not only its existence"
+
+[[route]]
+have = "A structured arithmetic series, rewrite identity, finite grouping pool, or remainder budget"
+use = "Exact arithmetic representation synthesis and cancellation toolbox"
+mechanism = "synthesis"
+gives = "Matched canonical templates, shortest graph routes with missing proof obligations, exact CRT/partition/rewrite certificates, and discrepancy/entropy residual bounds"
+stops = "Canonical schemas and bounded exact searches only; cannot bind an arbitrary constant without a proved identity"
 
 [[route]]
 have = "A word frequency known in radix 2 and a question in radix 2<sup>*s*</sup>"

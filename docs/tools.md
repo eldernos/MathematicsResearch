@@ -2,7 +2,7 @@
 
 # Mathematical tools
 
-Reusable proof mechanisms and small utilities that run on your own data. Status: Phase 37.
+Reusable proof mechanisms and small utilities that run on your own data. Status: Phase 38.
 
 > **No tool here decides whether a given constant is normal.** Each proof mechanism proves a stated conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the finite data you give it. A finite computation is never evidence for a limit statement.
 
@@ -20,6 +20,7 @@ Proof mechanisms are theorems and methods with a written proof, and some with Le
 | A monotone sequence of rational approximations from below | [Radix convergence-frontier decoders, with the frontier demonstrator](#radix-convergence-frontier-decoders) | Forced digits and words, with the unresolved positions kept visible | Unresolved positions give no information |
 | Several frequency bounds on one digit expansion | [Stationary word-frequency constraint synthesis, with the verifier](#stationary-word-frequency-constraint-synthesis) | A consequence none of the bounds gives alone, or a countermodel | A feasible law is not an arithmetic realization |
 | A known normal summand and an exact identity for the target | [Discrepancy transfer under arithmetic operations](#discrepancy-transfer-under-arithmetic-operations) | An exact bound on how far the sum can be from normal | Requires a bound on the remainder, not only its existence |
+| A structured arithmetic series, rewrite identity, finite grouping pool, or remainder budget | [Exact arithmetic representation synthesis and cancellation toolbox](#exact-arithmetic-representation-synthesis-and-cancellation-toolbox) | Matched canonical templates, shortest graph routes with missing proof obligations, exact CRT/partition/rewrite certificates, and discrepancy/entropy residual bounds | Canonical schemas and bounded exact searches only; cannot bind an arbitrary constant without a proved identity |
 | A word frequency known in radix 2 and a question in radix 2<sup>*s*</sup> | [Power-radix alignment](#power-radix-alignment) | Positive lower frequency of every fixed word in radix 2<sup>*s*</sup> | Power radices only; constants depend on the word |
 
 The [classical benchmark scan](../notes/phase35/classical-compatibility.md) starts from a constant. The [constraint inventory](../notes/phase35/constraint-synthesis.md) links its representations to available tools and missing hypotheses.
@@ -122,6 +123,22 @@ python3 scripts/research_tools.py closure --mode carry --radix 2 --raw-cap 4 --c
 - **Example.** `--mode naf-floor --block-length 4 --signed-density 1/4` (base-16 simple nonnormality of *E*<sub>+</sub>*(8)), or `--mode carry` / `--mode signed-borrow`. Certifies κ(4) = 9/32 > 1/4 (margin 1/32), matching `naf_block_floors` and the unit tests in `scripts/test_research_tools.py`.
 - [Script](../scripts/research_tools.py)
 - **Related results.** [GF-180](results.md#gf-180) · [GF-188](results.md#gf-188) · [GF-192](results.md#gf-192) · [GF-185](results.md#gf-185)
+
+### Exact arithmetic representation synthesis and cancellation toolbox
+
+Which registered normality/nonnormality templates match an arithmetic representation, which exact rewrites/groupings/CRT cancellations hold, and which barriers or missing hypotheses block a target?
+
+```sh
+python3 scripts/research_tools.py synthesis templates
+```
+
+- **Input.** An action (`templates`, `explain`, `match`, `rewrite`, `cancel`, `group`, `partition`, or `residual`) and either a graph node ID or an exact-JSON specification using integers and rational strings.
+- **It reports.** Exact-arithmetic certificates carrying `schema: 1`, `status` (`matched`, `certified`, `rejected`, `unsupported`, or `conditional`), `reason_kind` (`hypothesis_failed`, `policy_refusal`, `no_checker`), arithmetic witnesses, per-branch evidence labels, and blocking barriers from the 348-node compatibility graph.
+- **Guarantee.** Pure integer, rational, congruence, and polynomial arithmetic (zero floating-point operations on proof paths), backed by a 31-test 10-category controlled adversarial corpus (`scripts/test_representation_synthesis.py`) and 29 kernel-verified theorems in `NormalityChecker/RepresentationSynthesis.lean`.
+- **Where it fails.** Proves instances of canonical schemas and finite exact searches only; general equality of computable reals is undecidable, fail-closed policies (`countable_sum`, `cap_two`, non-canonical encodings, unbound targets) return `status: "unsupported"` rather than refutations, and no decision procedure for classical constant normality is supplied.
+- **Example.** `synthesis templates`, `synthesis explain K-LN2 --to T-N-CYCLOTOMIC-FINITE`, or `synthesis rewrite` on the BBP first-order zero vector. Lists all 32 canonical templates, exposes the shortest open route from ln 2 to `T-N-CYCLOTOMIC-FINITE` with missing obligation `H-OPEN-RAY-TAIL` and barrier `BA-10`, and certifies that the BBP zero vector satisfies special-value equality while failing formal-series equality.
+- [Script](../scripts/representation_synthesis.py)
+- **Related results.** [CR-01](results.md#cr-01) · [SY-04](results.md#sy-04) · [OP-05](results.md#op-05) · [SY-15](results.md#sy-15) · [GF-198](results.md#gf-198) · [GF-199](results.md#gf-199) · [GF-200](results.md#gf-200) · [GF-203](results.md#gf-203) · [GF-206](results.md#gf-206) · [GF-207](results.md#gf-207) · [GF-213](results.md#gf-213)
 
 ## Proof mechanisms
 

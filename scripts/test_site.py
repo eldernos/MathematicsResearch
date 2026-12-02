@@ -429,6 +429,7 @@ class DesignSystemTests(unittest.TestCase):
                         "notes/phase35/toolbox-cli.md", "scripts/research_tools.py",
                         "phase35_affine_transfer.py --certificate 2 1 3 0 3 1",
                         "research_tools.py closure --mode carry --radix 2 --raw-cap 4 --carry-cap 2 --input INPUT.json",
+                        "research_tools.py synthesis templates",
                         "notes/phase35/constraint-synthesis.md"):
             self.assertIn(command, text)
         for needle in ("Rational-orbit normality certificates", "Many-source collision certificates",
@@ -439,7 +440,7 @@ class DesignSystemTests(unittest.TestCase):
         results, _ = portal.load_registry()
         data = research_site.site_pages.load_tools()
         self.assertEqual(research_site.site_pages.validate_tools(data, results), [])
-        self.assertEqual(len(data["utility"]), 6)
+        self.assertEqual(len(data["utility"]), 7)
         self.assertEqual(len(data["mechanism"]), 13)
         md = research_site.site_pages.tools_markdown(results)
         self.assertEqual((research_site.ROOT / research_site.site_pages.TOOLS_MD).read_text(encoding="utf-8"), md)

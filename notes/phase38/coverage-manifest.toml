@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 376
-count_representation_synthesis = 93
-count_transfer_tool = 78
-count_cancellation_rationalization = 54
-count_limitation = 52
-count_target_constant = 95
+total = 393
+count_representation_synthesis = 96
+count_transfer_tool = 81
+count_cancellation_rationalization = 57
+count_limitation = 57
+count_target_constant = 98
 count_not_presently_relevant = 4
 
 [[entry]]
@@ -1894,3 +1894,89 @@ reason = "Linear shadowing windows for shifted pi on odd rational grids"
 id = "SY-24"
 category = "transfer_tool"
 reason = "Sharp translation rates for multiplicative Lambert families"
+
+
+[[entry]]
+id = "GF-197"
+category = "transfer_tool"
+reason = "Finite-window entropy triangle H(y^L)<=H(x^L)+H(z^L)+log 2 and entropy approximation floors"
+
+[[entry]]
+id = "GF-198"
+category = "transfer_tool"
+reason = "Information pseudometric d_b=Dim_FS(x-y), kernel-verified abstract geometry, and K_b subset D_b modulus"
+
+[[entry]]
+id = "GF-199"
+category = "limitation"
+reason = "Nested-decomposition half-radius tail packing and kernel-verified CR-07 power-of-two tail separation"
+
+[[entry]]
+id = "GF-200"
+category = "transfer_tool"
+reason = "Kernel-verified finite discrepancy budgets, moving-cutoff criteria, and sharp moving-cutoff counterexample"
+
+[[entry]]
+id = "GF-201"
+category = "representation_synthesis"
+reason = "Dense zero-entropy carry-gauge remainders and fixed-denominator-lattice obstruction on chronological CR-07 tails"
+
+[[entry]]
+id = "GF-202"
+category = "cancellation_rationalization"
+reason = "Collective cancellation of jointly normal ray components to 5/8 and conditional entropy dependence"
+
+[[entry]]
+id = "GF-203"
+category = "cancellation_rationalization"
+reason = "Signed vs positive regrouping dichotomy for ln 2, kernel-verified open-state calculus and prime delay 2p"
+
+[[entry]]
+id = "GF-204"
+category = "cancellation_rationalization"
+reason = "Global positive dyadic partitions, deadline-Konig criterion, selective CRT retention and mass optimization"
+
+[[entry]]
+id = "GF-205"
+category = "limitation"
+reason = "Kernel-verified factorial odd-part obstruction odd(M)|c_M, complete M>=8 closure of 1/e, and Stormer/Zsigmondy limits"
+
+[[entry]]
+id = "GF-206"
+category = "limitation"
+reason = "Sixteen-rule rewrite grammar class-R prefix invariance and Zsigmondy-Bang rank-2 closure of dyadic log identities"
+
+[[entry]]
+id = "GF-207"
+category = "limitation"
+reason = "Complete first-order 8-slot hex fibre of pi (minimum 2N+o(N)), Fermat exclusions, and 151,272 reverse comparisons"
+
+[[entry]]
+id = "GF-208"
+category = "limitation"
+reason = "Kernel-verified base-b Vacca-Addison identity, generalized gamma top-shell cost law, and 50-constant scan"
+
+[[entry]]
+id = "GF-209"
+category = "target_constant"
+reason = "Signed Lambert simple nonnormality: E_+(2^k) k>=17, E_+*(2^k) k>=15, E_+*(8) all 2^l (l>=2), E_+(8) l>=8"
+
+[[entry]]
+id = "GF-210"
+category = "target_constant"
+reason = "Ordinary D^+(E(4);2)<=0.878996330 (<0.9), E(8)/E(16), explicit D^+(E*(2);2)<=1-13e-12, and O_A(W^-A) moments"
+
+[[entry]]
+id = "GF-211"
+category = "representation_synthesis"
+reason = "Unconditional real/irrational cyclotomic dimension pairs, equal square-packet dimensions, and non-grid dense transfer"
+
+[[entry]]
+id = "GF-212"
+category = "target_constant"
+reason = "Cubic-character regrouping limitation, cap-two two-window lower bound, reciprocal reduction, and 150-col C_1(3)^3 gap"
+
+[[entry]]
+id = "GF-213"
+category = "representation_synthesis"
+reason = "Complete representation compatibility graph, Phase 1-20 mechanism recovery, and exact-arithmetic synthesis toolbox"
