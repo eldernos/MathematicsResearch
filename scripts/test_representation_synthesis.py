@@ -10,6 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+import phase40_signed_lambert_astra
 import representation_synthesis as synthesis
 
 
@@ -451,7 +452,8 @@ class SynthesisInterfaceTests(unittest.TestCase):
                 names = {alias.name for alias in node.names}
                 self.assertLessEqual(names, {"factorial", "gcd", "isqrt", "lcm", "prod"})
             if isinstance(node, ast.ImportFrom):
-                self.assertIn(node.module, {"collections", "fractions", "functools", "itertools", "math", "pathlib"})
+                self.assertIn(node.module, {"collections", "fractions", "functools", "itertools", "math", "pathlib",
+                                            "phase40_signed_lambert_astra"})
         self.assertIsInstance(request("group", family="ln2", indices=[1, 2])
                               ["groups"][0]["value"], Fraction)
 
@@ -748,6 +750,359 @@ class Phase39InterfaceTests(unittest.TestCase):
         self.assertEqual(interior["status"], "verified")
         self.assertEqual(interior["bands"]["zero_bands"], [2])
         self.assertEqual(interior["bands"]["good_prime_rate"], Fraction(5, 6))
+
+
+class Phase40MulticutoffTests(unittest.TestCase):
+    def test_four_node_precision_and_full_odd_rate(self):
+        row = request("multicutoff", preset="Astra", N=1, shift=96)
+        self.assertEqual(row["status"], "proven_exact_identity")
+        self.assertEqual(row["rho"], 15)
+        self.assertTrue(row["full_odd_rate_established"])
+        self.assertEqual(row["precision_bits"], [102, 102])
+        self.assertTrue(row["actual_precision_slope_established"])
+        self.assertGreater(row["precision_slope_bits"][0], 96)
+        self.assertLess(row["full_odd_rate_nats_per_bit"][1], Fraction(5, 32))
+        self.assertLess(row["precision_shifted_depth_per_bit_upper"], Fraction(3, 4))
+        self.assertEqual((row["coefficient_height"], row["radix_prime_depth_slopes_upper"]), (41, {2: 168}))
+        self.assertEqual((row["odd_denominator"], row["shifted_radix_depth"], row["shifted_numerator_bits"]),
+                         (9009, 72, 181))
+
+    def test_zero_depth_frontier_and_breakpoint_ties(self):
+        row = request("multicutoff", preset="CC-01", N=12, shift=12)
+        self.assertEqual(row["full_odd_rate_nats_per_bit"], [Fraction(1, 2)] * 2)
+        self.assertEqual(row["precision_slope_bits"], [1, 1])
+        self.assertTrue(row["actual_precision_slope_established"])
+        self.assertEqual(row["precision_shifted_depth_slope_upper"], 0)
+        self.assertEqual(row["cells"][0]["hi"], Fraction(1, 2))
+        row = request("multicutoff", nodes=["-1/4", "1/8", "-3/4", "-3/4"],
+                      coefficients=[-2, 1, 1, -1], slopes=["1/2", "1/3", "1/2", "1/3"])
+        self.assertIn(Fraction(1, 6), [cell["hi"] for cell in row["cells"]])
+        for cell in row["cells"]:
+            counts = [s // cell["hi"] for _, _, s in row["rows"]]
+            self.assertEqual(cell["cutoffs"], counts)
+            direct = sum(a * sum(Fraction((-1)**(j - 1) * x**j, j) for j in range(1, m + 1))
+                         for (x, a, _), m in zip(row["rows"], counts))
+            self.assertEqual(cell["value"], direct)
+        self.assertEqual(row["rho"], row["terminal_nonzero_through"] + sum(
+            row["hi"] - row["lo"] for row in row["cells"] if row["value"]))
+
+    def test_prime_band_values_match_the_actual_prefix_modulo_good_primes(self):
+        n = 24
+        row = request("multicutoff", preset="Astra", N=n)
+        for p in (241, 251, 257, 277, 311, 337, 347, 359):
+            t = Fraction(p, n)
+            cell = next(cell for cell in row["cells"] if cell["lo"] < t <= cell["hi"])
+            self.assertEqual(synthesis.fraction_mod(p * row["prefix"], p),
+                             synthesis.fraction_mod(cell["value"], p))
+
+    def test_exceptional_primes_depend_on_support_and_radix(self):
+        params = dict(nodes=["1/2", "1/3"], coefficients=[1, 1], slopes=[1, 1], N=8)
+        odd = request("multicutoff", **params)
+        self.assertIn(3, odd["exceptional_node_primes"])
+        self.assertFalse(odd["full_odd_rate_established"])
+        self.assertIsNone(odd["full_odd_rate"])
+        ternary = request("multicutoff", **params, b=3)
+        self.assertEqual(ternary["exceptional_node_primes"], [2])
+        self.assertTrue(ternary["full_odd_rate_established"])
+        self.assertFalse(ternary["full_off_radix_rate_established"])
+        coeff = request("multicutoff", nodes=["-1/2", "1/2", "-1/4"],
+                        coefficients=["-2/3", "1/3", "-1/3"], slopes=[1, 1, "1/2"])
+        self.assertEqual(coeff["exceptional_coefficient_primes"], [3])
+        self.assertTrue(coeff["full_odd_rate_established"])
+
+    def test_wrong_identity_budget_and_different_schedules(self):
+        wrong = request("multicutoff", nodes=["-1/2"], coefficients=[1], slopes=[1])
+        self.assertEqual(wrong["status"], "proven_mathematical_rejection")
+        self.assertNotIn("rho", wrong)
+        capped = request("multicutoff", preset="Astra", max_cutoff=1)
+        self.assertEqual(capped["status"], "incomplete_search")
+        self.assertNotIn("rho", capped)
+        row = request("multicutoff", nodes=["-1/2", "-1/2"], coefficients=[1, -2], slopes=[1, 2])
+        self.assertEqual(row["cutoffs"], [1, 2])
+        self.assertEqual(row["prefix"], Fraction(3, 4))
+        with self.assertRaises(ValueError):
+            request("multicutoff", preset="CC-01", slopes=[True, 1])
+
+
+class Phase40WeightConeTests(unittest.TestCase):
+    def test_astra_signed_floor_and_lambert_margin(self):
+        row = request("weight_cone", mode="astra_eplus8")
+        self.assertEqual(row["profile"], [0, 2, 1, 3, 2, 4, 3, 2, 1, 3, 2, 4, 3, 2, 1, 0])
+        self.assertEqual(row["uniform_floor"], Fraction(33, 16))
+        self.assertEqual(row["total_variation_lower"], Fraction(18053127520463640709457, 2000000000000000000000000))
+
+    def test_symmetric_base16_obstruction_and_optimizer(self):
+        row = request("weight_cone", mode="symmetric_eplus8")
+        self.assertEqual(row["status"], "proven_mathematical_rejection")
+        self.assertEqual((row["chambers"], row["rays"]), (11, 24))
+        self.assertEqual(row["possible_maximizers"], [(1, 1, 2, 2)])
+        self.assertLess(row["optimum_enclosure"][1], 0)
+
+    def test_two_state_dp_against_exhaustive_carry_paths(self):
+        plus = [Fraction(3, 2), Fraction(3, 4), 1]
+        minus = [1, Fraction(3, 2), 2]
+        h = Fraction(-2, 3)
+        result = request("weight_cone", p_plus=plus, p_minus=minus, potential=h)
+        for word, cost in enumerate(result["profile"]):
+            paths = []
+            for state in product((0, 1), repeat=4):
+                digits = [((word >> i) & 1) + state[i] - 2 * state[i + 1] for i in range(3)]
+                if max(map(abs, digits)) <= 1:
+                    paths.append(sum(plus[i] if d == 1 else minus[i] if d == -1 else 0 for i, d in enumerate(digits))
+                                 + h * (state[-1] - state[0]))
+            self.assertEqual(cost, min(paths))
+
+    def test_asymmetric_padding_can_improve_the_source_minimum(self):
+        args = {"p_plus": [2, 4, 8, 16], "p_minus": ["1/8"] * 4, "marks": [[7, 1]]}
+        short = request("weight_cone", **args, padding=1)
+        exact = request("weight_cone", **args)
+        self.assertEqual(exact["source_cost"][0], exact["source_cost"][1])
+        self.assertLess(exact["source_cost"][1], short["source_cost"][1])
+        self.assertEqual(exact["source_cost"][0], short["source_cost"][0])
+
+    def test_bounded_symmetric_and_asymmetric_search_exhausts_grid(self):
+        args = dict(grid=[1, 2], width=2, potentials=[-1, 0, 1], marks=[[1, "1/2"], [-3, "1/4"]])
+        for symmetric, count in ((True, 12), (False, 48)):
+            row = request("weight_cone", mode="bounded", symmetric=symmetric, **args)
+            self.assertEqual(row["evaluated"], count)
+            self.assertEqual(row["true_optimum_enclosure"], [row["optimum"]] * 2)
+            candidates = [request("weight_cone", p_plus=p, p_minus=m, potential=h, marks=args["marks"])
+                          for p, m, h in product(product(args["grid"], repeat=2),
+                                                product(args["grid"], repeat=2), args["potentials"])
+                          if not symmetric or p == m]
+            self.assertEqual(row["optimum"], max(r["margin"][0] for r in candidates))
+
+    def test_invalid_prices_masses_and_budget(self):
+        self.assertEqual(request("weight_cone", p_plus=[1, 3])["status"], "proven_mathematical_rejection")
+        self.assertEqual(request("weight_cone", mode="bounded", width=10, grid=[1, 2, 3])["status"],
+                         "incomplete_search")
+        with self.assertRaises(ValueError):
+            request("weight_cone", p_plus=[1], marks=[[1, 1], [-1, 1]])
+
+
+class Phase40ResetTests(unittest.TestCase):
+    def test_defect_phase_propagation_and_composite_radix(self):
+        row = request("reset_check", b=12, packets=[{"length": 1, "sum": "1/90"},
+                                                    {"length": 1, "sum": 0, "expected_phase": "2/15"},
+                                                    {"length": 1, "sum": "2/5", "expected_phase": 0}])
+        first, second, third = row["packets"]
+        self.assertEqual(first["defect"], {"kind": "mixed", "radix_delay": 2, "coprime_denominator": 5})
+        self.assertFalse(second["inherited_radix_part_forgotten"])
+        self.assertTrue(third["inherited_radix_part_forgotten"])
+        self.assertTrue(third["inherited_coprime_part_persists"])
+        self.assertEqual(third["inherited_phase"], Fraction(3, 5))
+        self.assertEqual(third["phase"], 0)
+        self.assertTrue(third["expected_phase_matches"])
+
+    def test_negative_packet_floor_and_dyadic_forgetting(self):
+        row = request("reset_check", packets=[{"length": 2, "terms": [[1, "-1/4"], [2, "1/3"]]},
+                                             {"length": 1, "sum": "1/8"}, {"length": 3, "sum": 0}])
+        first = row["packets"][0]
+        self.assertEqual((first["sum"], first["N"], first["delta"]),
+                         (Fraction(-1, 6), -1, Fraction(5, 6)))
+        pure = request("reset_check", packets=[{"length": 1, "sum": "1/8"}, {"length": 3, "sum": 0}])
+        self.assertEqual(pure["packets"][1]["phase"], 0)
+        self.assertTrue(pure["packets"][1]["inherited_radix_part_forgotten"])
+        self.assertEqual(request("reset_check", packets=[{"length": 1, "sum": "1/3"}], require_exact=True)
+                         ["status"], "proven_mathematical_rejection")
+
+    def test_cyclotomic_dimension_and_exact_packet_replay(self):
+        row = request("reset_check", mode="cyclotomic", b=2, p=3, components=[[1, 1], [2, 2]], u=2, levels=4)
+        self.assertEqual(row["status"], "valid_finite_certificate")
+        self.assertTrue(row["cyclotomic_divides"])
+        self.assertEqual(row["dimension_upper_bounds"], {"Dim_FS": Fraction(3, 4), "dim_FS": Fraction(1, 2)})
+        self.assertEqual(row["denominator_bound_divisor"], 1)
+        for k, packet in enumerate(row["packets"], 1):
+            power = 3**k
+            self.assertEqual(packet["sum"], Fraction(2**power + 1, power))
+            self.assertEqual(packet["delta"], 0)
+
+    def test_nonresonant_signed_and_invalid_hypotheses(self):
+        args = {"mode": "cyclotomic", "p": 3}
+        failed = request("reset_check", **args, components=[[1, 1], [2, 1]])
+        self.assertEqual(failed["status"], "proven_mathematical_rejection")
+        self.assertNotIn("dimension_upper_bounds", failed)
+        signed = request("reset_check", **args, components=[[1, -1], [2, -2]])
+        self.assertTrue(signed["cyclotomic_divides"])
+        self.assertEqual(signed["status"], "missing_theorem_hypothesis")
+        self.assertNotIn("dimension_upper_bounds", signed)
+        self.assertEqual(request("reset_check", **args, b=6, components=[[1, 1]])["status"],
+                         "missing_theorem_hypothesis")
+        with self.assertRaises(ValueError):
+            request("reset_check", packets=[{"length": 1, "terms": [[1, 2], [1, -2]]}])
+
+    def test_cyclotomic_bounded_defect_need_not_be_integral(self):
+        row = request("reset_check", mode="cyclotomic", p=3, components=[[20, 1], [28, 1], [35, 1]],
+                      u=84, levels=2)
+        self.assertEqual(row["denominator_bound_divisor"], 140)
+        self.assertEqual(row["dimension_upper_bounds"], {"Dim_FS": Fraction(7, 8), "dim_FS": Fraction(7, 10)})
+        self.assertTrue(any(p["delta"] for p in row["packets"]))
+        self.assertTrue(all(140 % p["sum"].denominator == 0 for p in row["packets"]))
+
+
+class Phase40PartitionTests(unittest.TestCase):
+    def check_group(self, group):
+        scale = group["X"]
+        value = sum(Fraction(1, n * 2**n) for n in group["indices"])
+        self.assertEqual(value, group["sum"])
+        self.assertEqual(value.denominator.bit_count(), 1)
+        self.assertTrue(all(scale**2 < m <= 4 * scale**2 for m in group["helpers"]))
+        offered = [m for step in group["descent"] for m in step["offered"]]
+        self.assertEqual(len(offered), len(set(offered)))
+        for step in group["descent"]:
+            p, q = step["p"], step["power"]
+            self.assertTrue(all(m % q == 0 and m % (p * q) for m in step["offered"]))
+            residue = sum(pow((m // q) * pow(2, m, p), -1, p) for m in step["chosen"]) % p
+            self.assertEqual(residue, step["target"])
+            self.assertLess(step["after_depth"], synthesis.depth(q, p))
+
+    def test_dyadic_completion_arbitrary_subsets_and_deadline(self):
+        for indices in ([], [1], [9, 11, 12], list(range(1, 13))):
+            row = request("partition_plan", X=12, indices=indices)
+            self.assertEqual(row["group"]["anchors"], indices)
+            self.check_group(row["group"])
+        result = request("partition_plan", N=17)
+        seen = set()
+        for group in result["groups"]:
+            self.check_group(group)
+            self.assertFalse(seen.intersection(group["indices"]))
+            seen.update(group["indices"])
+        self.assertTrue(set(range(1, 18)) <= seen)
+        self.assertLessEqual(result["M_N"], 16 * 17**2)
+        with self.assertRaises(ValueError):
+            request("partition_plan", X=12, indices=[9, 9])
+
+    def test_window_defect_and_weighted_witness(self):
+        row = request("partition_plan", mode="window", p=3, block=[4, 7])
+        self.assertFalse(row["two_is_witness"])
+        self.assertEqual(row["retained"], [5, 7])
+        self.assertEqual(row["witnesses"], [[5, 5, 1], [7, 7, 1]])
+        self.assertTrue(request("partition_plan", mode="window", p=3, block=[4, 6])["two_is_witness"])
+        empty = request("partition_plan", mode="window", block=[2, 3], p=3)
+        self.assertEqual(empty["status"], "proven_mathematical_rejection")
+        self.assertEqual(request("partition_plan", mode="window", block=[1, 9], filter="coprime10")
+                         ["retained"], [3, 7, 9])
+        head = request("partition_plan", mode="weighted_head", b=3, p=5, K=15)
+        self.assertEqual(head["unique_minimum"]["witness"], [3, 9, -2])
+        self.assertEqual(request("partition_plan", mode="weighted_head", p=5, K=4)["status"],
+                         "missing_theorem_hypothesis")
+
+    def test_selective_gf215_protected_prime_group(self):
+        report = request("partition_plan", mode="protected_rows", anchors=[14])
+        group, = report["groups"]
+        self.assertIn(14, group["indices"])
+        self.assertIn(group["marker"], group["indices"])
+        self.assertEqual(len(set(group["indices"])), len(group["indices"]))
+        self.assertEqual(synthesis.coprime_part(group["sum"].denominator, 2), 15**group["depth_3_and_5"])
+        capped = request("partition_plan", mode="protected_rows", anchors=[14], max_index=20)
+        self.assertEqual(capped["status"], "incomplete_search")
+        self.assertNotIn("groups", capped)
+
+
+class Phase40MultiPrimeTests(unittest.TestCase):
+    def test_actual_log_flow_relations_keep_unknowns_open(self):
+        result = request("multi_prime", primes=[3, 5, 7], log_terms=1,
+                         relations=[[0, 0, 0], [1, -1, 0], [1, 1, 1], [1, 1, -3]])
+        exact, prime_fact, separated, unresolved = result["relations"]
+        self.assertTrue(exact["annihilates"])
+        self.assertFalse(prime_fact["annihilates"])
+        self.assertFalse(separated["annihilates"])
+        self.assertIsNone(unresolved["annihilates"])
+        self.assertEqual(unresolved["status"], "missing_theorem_hypothesis")
+        self.assertIsNone(result["declared_phase_torus_dimension"])
+        self.assertEqual(request("multi_prime", primes=[3, 5])["declared_phase_torus_dimension"], 2)
+
+    def test_sparse_cells_and_exact_simultaneous_cut_phases(self):
+        report = request("multi_prime", resonance=[{"p": 3, "seeds": [[10, 1], [14, -1]]},
+                                                   {"p": 5, "seeds": [[28, 1], [32, -1]]}], cuts=[9, 10, 14])
+        p3, p5 = report["resonance"]
+        self.assertEqual(p3["cells"][1], {"lo": Fraction(10, 9), "hi": Fraction(14, 9),
+                                          "value": -18, "resonant": False})
+        self.assertTrue(p5["has_resonant_cell"])
+        self.assertEqual([row["simultaneous_resonance"] for row in report["cut_samples"]], [True, False, True])
+        singleton = request("multi_prime", resonance=[{"p": 3, "seeds": [[2, 1]]}])
+        self.assertTrue(singleton["simultaneous_resonance_excluded"])
+        with self.assertRaises(ValueError):
+            request("multi_prime", resonance=[{"p": 3, "seeds": [[6, 1]]}])
+
+    def test_rank_and_dense_thresholds(self):
+        report = request("multi_prime", ray_families=[{"p": 3, "sums": [[[1, 1]], [[2, 2]]]},
+                                                     {"p": 5, "sums": [[[1, 1]], [[2, 1]]]}],
+                         dense=[{"p": 3, "K": 12}, {"p": 5, "K": 241}])
+        bad, good = report["ray_ranks"]
+        self.assertEqual((bad["phi_d"], bad["minimum_rank"]), (1, 1))
+        self.assertEqual(bad["dependency"], {"u": 2, "integer_coefficients": [1, 1]})
+        self.assertTrue(good["full_rank"])
+        self.assertEqual(good["minimum_rank"], 2)
+        self.assertEqual([r["threshold"] for r in report["dense_thresholds"]], [13, 241])
+        self.assertEqual([r["fills_convex_hull"] for r in report["dense_thresholds"]], [False, True])
+        self.assertEqual(request("multi_prime", b=3, dense=[{"p": 2, "K": 10}])
+                         ["dense_thresholds"][0]["threshold"], 10)
+
+    def test_hall_prunes_local_deficit_and_refuses_named_binding(self):
+        matrix = [[1, -1, 0, 0], [0, 0, 1, -1]]
+        rows = request("multi_prime", hall=[{"name": "local", "matrix": matrix, "dimensions": [1, 1, 0, 0]},
+                                             {"name": "pass", "matrix": matrix, "dimensions": ["1/2"] * 4,
+                                              "weights": ["2/3", "2/3", 1, "7/8"]},
+                                             {"name": "open", "matrix": matrix}])["hall"]
+        self.assertTrue(rows[0]["pruned"])
+        self.assertEqual(rows[0]["violation"]["V"], (2, 3))
+        self.assertEqual(rows[1]["greedy"]["minimum_weight"], Fraction(37, 24))
+        self.assertFalse(rows[1]["pruned"])
+        self.assertEqual(rows[2]["status"], "missing_theorem_hypothesis")
+        blocked = request("multi_prime", target="K-LN2", ray_families=[{"p": 5, "sums": [[[1, 1]]]}])
+        self.assertEqual(blocked["status"], "missing_checker")
+        self.assertNotIn("ray_ranks", blocked)
+
+
+class Phase40InterfaceTests(unittest.TestCase):
+    def test_all_new_cli_actions_and_inexact_json(self):
+        cases = {
+            "multicutoff": ({"preset": "CC-01"}, "proven_exact_identity", "rho", "1/2"),
+            "weight_cone": ({"p_plus": [1, 1]}, "valid_finite_certificate", "uniform_floor", "1/2"),
+            "reset_check": ({"packets": [{"length": 1, "sum": "1/3"}]}, "valid_finite_certificate",
+                            "finite_defect_denominator_lcm", 3),
+            "partition_plan": ({"N": 1}, "valid_finite_certificate", "M_N", 1),
+            "multi_prime": ({"primes": [3, 5]}, "valid_finite_certificate", "declared_phase_torus_dimension", 2),
+        }
+        script = Path(synthesis.__file__).with_name("research_tools.py")
+        with TemporaryDirectory() as directory:
+            case = Path(directory) / "input.json"
+            for action, (spec, status, key, value) in cases.items():
+                with self.subTest(action=action):
+                    command = [sys.executable, "-B", str(script), "synthesis", action, str(case)]
+                    case.write_text(json.dumps(spec), encoding="utf-8")
+                    output = subprocess.run(command, text=True, encoding="utf-8", capture_output=True, check=True)
+                    result = json.loads(output.stdout)
+                    self.assertEqual((result["operation"], result["status"], result[key]), (action, status, value))
+                    case.write_text('{"nested":[1e0]}', encoding="utf-8")
+                    bad = subprocess.run(command, text=True, encoding="utf-8", capture_output=True)
+                    self.assertEqual(bad.returncode, 2)
+                    self.assertIn("non-integer JSON number", bad.stderr)
+
+    def test_cli_serializes_large_exact_fractions(self):
+        script = Path(synthesis.__file__).with_name("research_tools.py")
+        with TemporaryDirectory() as directory:
+            case = Path(directory) / "input.json"
+            case.write_text('{"preset":"Astra","shift":18000}', encoding="utf-8")
+            command = [sys.executable, "-B", str(script), "synthesis", "multicutoff", str(case)]
+            output = subprocess.run(command, text=True, encoding="utf-8", capture_output=True, check=True)
+            encoded = json.loads(output.stdout)["shifted_prefix"]
+        numerator, odd = encoded.split("/")
+        self.assertGreater(len(numerator), 4300)
+        self.assertEqual(odd, "9009")
+
+    def test_weight_dependency_and_cli_dispatch_are_exact(self):
+        phase40_signed_lambert_astra.audit()
+        path = Path(synthesis.__file__).with_name("research_tools.py")
+        main = next(n for n in ast.parse(path.read_text(encoding="utf-8")).body
+                    if isinstance(n, ast.FunctionDef) and n.name == "main")
+        self.assertFalse(any(isinstance(n, ast.Div) or (isinstance(n, ast.Constant) and type(n.value) is float)
+                             or (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "float")
+                             for n in ast.walk(main)))
+        self.assertEqual(len(synthesis.OPERATIONS), 18)
+        with self.assertRaises(ValueError):
+            request("reset_check", packets=[{"length": 1, "sum": 0.5}])
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import json
 from math import isqrt, log2
 from pathlib import Path
 import re
+import sys
 
 from phase29_constraint_synthesis import (
     shift_polytope, simplex_min, verify_lp_infeasible, verify_lp_optimal,
@@ -507,6 +508,11 @@ def main(argv=None):
         ("protect", "check finite protected-prime rays and selective CRT groups"),
         ("carry_dual", "verify carry bounds, recovery and weighted block floors"),
         ("entropy_rank", "compute Hall inequalities and minimum-weight matroid bases"),
+        ("multicutoff", "certify per-node logarithm cutoffs and prime-band rates"),
+        ("weight_cone", "evaluate and optimize periodic signed-digit prices"),
+        ("reset_check", "check rational defects and cyclotomic packet resets"),
+        ("partition_plan", "construct dyadic completions and protected-prime witnesses"),
+        ("multi_prime", "check multi-prime resonance, ray rank and Hall constraints"),
     ):
         actions.add_parser(action, help=summary).add_argument("input", type=Path)
     args = parser.parse_args(argv)
@@ -558,7 +564,16 @@ def main(argv=None):
             if not isinstance(coefficients, list):
                 raise ValueError("arrivals input is a JSON array of nonnegative integers")
             result = analyze_arrivals(coefficients, args.radix, args.stretch)
-        print(json.dumps(result, default=str, indent=2))
+        if args.command == "synthesis" and args.action in representation_synthesis.PHASE40_OPERATIONS:
+            # Exact bounded certificates can contain numerators larger than the input parser's limit.
+            limit = sys.get_int_max_str_digits()
+            try:
+                sys.set_int_max_str_digits(0)
+                print(json.dumps(result, default=str, indent=2))
+            finally:
+                sys.set_int_max_str_digits(limit)
+        else:
+            print(json.dumps(result, default=str, indent=2))
     except (AssertionError, AttributeError, IndexError, OSError, TypeError, ValueError, KeyError, ZeroDivisionError) as error:
         parser.error(str(error))
 
