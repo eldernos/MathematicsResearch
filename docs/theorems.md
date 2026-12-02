@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2673 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2702 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 244 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 273 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3365,6 +3365,42 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase35AffineCertificate.completeWordCount_le_of_delays`](../NormalityChecker/Phase35AffineCertificate.lean#L159) [GF-157](results.md#gf-157) | A complete source occurrence can be charged to any row giving a target occurrence. |
 | [`Phase35AffineCertificate.completeWordCount_le_of_affine_certificate`](../NormalityChecker/Phase35AffineCertificate.lean#L186) [GF-157](results.md#gf-157) | A checked table for every supplied phase and division branch transfers complete word counts on the same window. |
 | [`Phase35AffineCertificate.completeWordCount_div_three_001`](../NormalityChecker/Phase35AffineCertificate.lean#L205) [GF-157](results.md#gf-157) | The length-17 binary word of value 8968 forces the word `001` in `x / 3` at a delay of 3, 8, or 13. |
+
+### RepresentationSynthesis
+
+[`NormalityChecker/RepresentationSynthesis.lean`](../NormalityChecker/RepresentationSynthesis.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`RepresentationSynthesis.translation_deficit_add_le`](../NormalityChecker/RepresentationSynthesis.lean#L23) [GF-200](results.md#gf-200) | Translation deficits are subadditive in the displacement. |
+| [`RepresentationSynthesis.sum_translation_deficit_le`](../NormalityChecker/RepresentationSynthesis.lean#L30) [GF-200](results.md#gf-200) | The deficit of the aggregate displacement is bounded by the sum of the individual deficits. |
+| [`RepresentationSynthesis.grouped_remainder_budget`](../NormalityChecker/RepresentationSynthesis.lean#L42) [GF-200](results.md#gf-200) | A grouped head and remainder give a discrepancy budget before estimating the head termwise. |
+| [`RepresentationSynthesis.finite_remainder_budget`](../NormalityChecker/RepresentationSynthesis.lean#L49) [GF-200](results.md#gf-200) | A finite head and a separately supplied remainder give an absolute discrepancy budget. |
+| [`RepresentationSynthesis.radixDiscrepancy_add_sum_remainder_le`](../NormalityChecker/RepresentationSynthesis.lean#L57) [GF-200](results.md#gf-200) | The one-sided discrepancy budget for a finite head and remainder. |
+| [`RepresentationSynthesis.translation_deficit_le_of_segment`](../NormalityChecker/RepresentationSynthesis.lean#L66) [GF-200](results.md#gf-200) | A real segment containing the first `m` unwrapped orbit points bounds the deficit by its length and the fraction of positions that can lie outside the segment. |
+| [`RepresentationSynthesis.translation_deficit_le_first_orbit`](../NormalityChecker/RepresentationSynthesis.lean#L100) [GF-200](results.md#gf-200) | For `1 ≤ m ≤ N`, the first `m` lifts have diameter at most `(b^(m-1)-1) * \|r\|`. |
+| [`RepresentationSynthesis.radixDiscrepancy_change_le_first_orbit`](../NormalityChecker/RepresentationSynthesis.lean#L126) [GF-200](results.md#gf-200) | The first-orbit deficit bound also bounds the displacement of the discrepancy itself. |
+| [`RepresentationSynthesis.information_dist_comm`](../NormalityChecker/RepresentationSynthesis.lean#L140) [GF-198](results.md#gf-198) | Symmetry of the distance induced by a functional invariant under negation. |
+| [`RepresentationSynthesis.information_dist_triangle`](../NormalityChecker/RepresentationSynthesis.lean#L144) [GF-198](results.md#gf-198) | The triangle inequality induced by subadditivity. |
+| [`RepresentationSynthesis.information_cost_nonneg`](../NormalityChecker/RepresentationSynthesis.lean#L149) [GF-198](results.md#gf-198) | Normalization, symmetry and subadditivity force the functional to be nonnegative. |
+| [`RepresentationSynthesis.information_kernel_equivalence`](../NormalityChecker/RepresentationSynthesis.lean#L157) [GF-198](results.md#gf-198) | A normalized, symmetric, subadditive functional induces an equivalence relation at distance zero. |
+| [`RepresentationSynthesis.information_approximation_lower`](../NormalityChecker/RepresentationSynthesis.lean#L168) [GF-198](results.md#gf-198) | Translation by the remainder costs at most its information functional. |
+| [`RepresentationSynthesis.full_dimension_of_iInf_cost_zero`](../NormalityChecker/RepresentationSynthesis.lean#L178) [GF-198](results.md#gf-198) | If every head has lower dimension one, an infimum of zero for the upper costs forces the bounded lower dimension of the approximated point to be one. |
+| [`RepresentationSynthesis.separated_heads_tail_cost`](../NormalityChecker/RepresentationSynthesis.lean#L194) [GF-199](results.md#gf-199) | Separated heads of a common sum force a lower bound on the combined tail costs. |
+| [`RepresentationSynthesis.small_tail_indices_subsingleton`](../NormalityChecker/RepresentationSynthesis.lean#L210) [GF-199](results.md#gf-199) | The indices whose tail cost is strictly below half the head separation form a subsingleton. |
+| [`RepresentationSynthesis.open_state_conservation`](../NormalityChecker/RepresentationSynthesis.lean#L231) [GF-203](results.md#gf-203) | Successive open states telescope. |
+| [`RepresentationSynthesis.open_state_coordinate_conservation`](../NormalityChecker/RepresentationSynthesis.lean#L243) [GF-203](results.md#gf-203) | The total signed weight released at coordinate `m` by cutoff `N` is its initial contribution (one if `m < N`) minus its unfinished weight. |
+| [`RepresentationSynthesis.open_state_release_isDyadic`](../NormalityChecker/RepresentationSynthesis.lean#L252) [GF-203](results.md#gf-203) | If the completed value at each cutoff is dyadic, each successive signed release is dyadic. |
+| [`RepresentationSynthesis.prime_completion_delay`](../NormalityChecker/RepresentationSynthesis.lean#L270) [GF-203](results.md#gf-203) | A dyadic finite signed log-two block with a nonzero coefficient modulo an odd prime at the prime index must contain a later multiple of that prime, at least… |
+| [`RepresentationSynthesis.oddPart_dvd_last_factorial_coeff`](../NormalityChecker/RepresentationSynthesis.lean#L320) [GF-205](results.md#gf-205) | The odd part of the last index of a dyadic signed factorial sum divides its last coefficient. |
+| [`RepresentationSynthesis.last_factorial_index_eq_pow_two`](../NormalityChecker/RepresentationSynthesis.lean#L386) [GF-205](results.md#gf-205) | A dyadic signed factorial sum with last coefficient one ends at a power of two. |
+| [`RepresentationSynthesis.valuation_of_unique_maximal_index`](../NormalityChecker/RepresentationSynthesis.lean#L404) [GF-199](results.md#gf-199) | With an odd signed numerator at the maximal index and odd additional denominator factors, a unique maximal 2-adic exponent in the indices determines the… |
+| [`RepresentationSynthesis.cutoff_resonance_valuation`](../NormalityChecker/RepresentationSynthesis.lean#L508) [GF-199](results.md#gf-199) | Every CR-07 phase of the difference between two ordered power-of-two cutoffs is nonzero and has 2-adic valuation exactly minus the larger cutoff exponent. |
+| [`RepresentationSynthesis.cutoff_difference_binary_normal`](../NormalityChecker/RepresentationSynthesis.lean#L555) [GF-199](results.md#gf-199) | Distinct ordered CR-07 heads at power-of-two cutoffs have a binary-normal difference. |
+| [`RepresentationSynthesis.cutoff_heads_asymDist`](../NormalityChecker/RepresentationSynthesis.lean#L589) [GF-199](results.md#gf-199) | The ordered power-of-two heads are pairwise at asymptotic discrepancy distance one. |
+| [`RepresentationSynthesis.cutoff_tails_asymDist_subsingleton`](../NormalityChecker/RepresentationSynthesis.lean#L615) [GF-199](results.md#gf-199) | For any common sum, at most one complementary CR-07 tail is at asymptotic discrepancy distance strictly less than one half from zero. |
+| [`RepresentationSynthesis.vaccaAddison_harmonic_sub_one`](../NormalityChecker/RepresentationSynthesis.lean#L717) [GF-208](results.md#gf-208) | Abel summation over radix shells, with the last term omitted from each harmonic number. |
+| [`RepresentationSynthesis.vaccaAddison_harmonic_identity`](../NormalityChecker/RepresentationSynthesis.lean#L735) [GF-208](results.md#gf-208) | The base-`b` Vacca–Addison partial sum at `b^(m+1)-1` is the harmonic extrapolant plus its exact rational endpoint correction. |
 
 ### ShellHistories
 
