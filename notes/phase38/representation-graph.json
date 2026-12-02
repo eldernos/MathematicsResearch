@@ -2670,6 +2670,13 @@
       "statement": "uniform absolute-tail transfer from normality (or joint uniformity) of every finite ray partial sum to the infinite sum; shared by ln 2 (CR-07, SY-08) and pi (SY-08); finite sums of normal numbers may have an irrational nonnormal limit (CR-03)"
     },
     {
+      "id": "H-OPEN-CR07-SINGLE-TAIL-KB",
+      "kind": "hypothesis",
+      "label": "existence of one fixed ordered CR-07 tail in K_2 (or a moving-cutoff schedule with joint D_N and tau_N limits)",
+      "status": "open",
+      "statement": "existence of one fixed ordered CR-07 tail z_K = ln 2 - F_K lying in K_2 (paired with its normal head F_K; at most one ordered tail can lie in K_2 by GF-199), or separately a moving-cutoff schedule J(N) with both D_N(F_{J(N)}) -> 0 and tau_N(R_{J(N)}) -> 0 (GF-200)"
+    },
+    {
       "id": "H-OPEN-LN2-WIDTH-UNIFORM",
       "kind": "hypothesis",
       "label": "uniform cancellation as the cofactor width of the fixed-width projection grows with the...",
@@ -6621,7 +6628,7 @@
       "missing_hypotheses": [],
       "status": "established",
       "evidence_level": "Paper proof",
-      "description": "both summands are ordinary Lambert values (k = 3 and k = 6)"
+      "description": "two-operand signed difference on the common clock (k = 3 and k = 6); carries no default property transfer to or from individual operands"
     },
     {
       "id": "E-0118",
@@ -7684,15 +7691,17 @@
       "property": "normality",
       "source_ids": [
         "SY-04",
-        "CR-03"
+        "CR-03",
+        "GF-199",
+        "GF-200"
       ],
       "required_hypotheses": [],
       "missing_hypotheses": [
-        "H-OPEN-RAY-TAIL"
+        "H-OPEN-CR07-SINGLE-TAIL-KB"
       ],
       "status": "route_gap",
       "evidence_level": "Open",
-      "description": "some single tail in K_b (D -> 1) would suffice by SY-04; at most one ordered tail can lie in K_2 because z_1 - z_2 = T_2 is binary normal (per R3-Sol A3)"
+      "description": "existence of one fixed ordered tail in K_2 (paired with its normal head) would suffice by SY-04; at most one ordered tail can lie in K_2 because z_1 - z_2 = T_2 is binary normal (GF-199; moving-cutoff transfer requires separate joint limits per GF-200)"
     },
     {
       "id": "E-0184",
@@ -13014,7 +13023,7 @@
       "shared_missing": [
         "H-OPEN-EP8-MARGINAL"
       ],
-      "note": "Full nonnormality (base 2) and base-256 simple nonnormality are already established (GF-66). Binary simple nonnormality reduces to one convergence statement on the borrow statistic."
+      "note": "Full nonnormality (base 2) and base-256 simple nonnormality are established (GF-66, GF-209). By GF-168, binary simple normality requires convergence of mean borrow plus normalized ordinary carry difference to 1/2 - C/6, so separation from 1/2 - C/6 suffices for binary simple nonnormality; any marginal hypothesis must supply an actual bias."
     },
     {
       "id": "NC-4",
@@ -13040,7 +13049,7 @@
     },
     {
       "id": "NC-5",
-      "title": "Tail as translation: SY-04 turns the ln 2 tail obligation into a numerical-preserver question",
+      "title": "Tail as translation: SY-04 turns the ln 2 tail obligation into a single-tail K_2 or moving-cutoff question",
       "status": "candidate",
       "kind": "conditional_route",
       "routes": [
@@ -13049,9 +13058,9 @@
         ]
       ],
       "shared_missing": [
-        "H-OPEN-RAY-TAIL"
+        "H-OPEN-CR07-SINGLE-TAIL-KB"
       ],
-      "note": "If every tail Sum_{m>K,3 does not divide m} T_m were a numerical preserver (D -> 1) then CR-07 would give normality of ln 2. SY-04 makes the condition sufficient only."
+      "note": "If one fixed ordered tail z_K = Sum_{m>K, 3 does not divide m} T_m lay in K_2 (paired with its normal head F_K), then SY-04 would give normality of ln 2 (at most one ordered tail can lie in K_2 by GF-199). Moving-cutoff transfer requires separate joint limits D_N(F_{J(N)}) -> 0 and tau_N(R_{J(N)}) -> 0 (GF-200)."
     },
     {
       "id": "NC-6",

@@ -149,7 +149,7 @@ The eight fields per constant are: (1) existing representations; (2) compatible 
 | BC-47 | Champernowne's constant | 0 | Closed in base 10; binary question open (no known route). |
 | BC-48 | Copeland–Erdős constant | S | Closed in base 10; transcendence open. |
 | BC-49 | Binary Stoneham constant α(2, 3) | 0 | Closed (control, Lean-verified baseline). |
-| BC-50 | Stoneham product α(2, 3) α(2, 5) | S | ST-32/ST-35 integral plateau residue bound D+<=4/11. |
+| BC-50 | Stoneham product α(2, 3) α(2, 5) | S | Unconditional ST-32 bound D⁺ ≤ 4/11 + 285/10¹² (ST-35 gives D⁺ ≤ 4/11 conditionally on an open residue condition); ST-07 isolated-sum transcendence; union-of-supports scan applies to {3^j} ∪ {5^k} alone. |
 
 ### BC-01 · √2
 
@@ -233,8 +233,8 @@ The eight fields per constant are: (1) existing representations; (2) compatible 
 - **1. Existing representations** EA-04 BBP (hex), EA-05 Bellard, EA-08 Ramanujan 1/pi (support {2,3,11}), EA-13 Dalzell integral, EA-44 Machin/CC-12 arctangent kernels; Gauss/Machin Gaussian-integer decompositions (the only two-term arctan(1/a),arctan(1/b) relations with a<=60, b<=240, |c|<=8 are the four classical ones; verified).
 - **2. Compatible normality templates** SY-08: explicit hex ray decomposition of pi in which every finite collection of components is jointly uniform. Bailey-Crandall: base-16 normality of pi follows from Hypothesis A (Conditional, not a theorem).
 - **3. Compatible nonnormality / classification templates** None.
-- **4. Rationalization / cancellation mechanisms** BBP prefix denominators: primes p in (4n+3,8n+1], p=1,5 mod 8 divide den (CC-08, re-verified for shifts 20/40/60) with rate 3/2 (SY-21); Bellard rate 1; arctangent identities with large poles drive the rate to 0 (SY-22); mixing BBP with Bellard cannot remove BBP-only top-band primes (verified, this note).
-- **5. Provably impossible representation classes** Radix-primary insertion ratio >= 8 (mu(pi)<=7.1032, BA-36); rational orbits with polynomial denominators on a fixed schedule (BA-01); finite functional constructions from lacunary rays (BA-11); common prime-band translations preserve crossings (BA-65, BA-55); signed-ray convex combinations of BBP and Bellard (this note).
+- **4. Rationalization / cancellation mechanisms** BBP prefix denominators: primes p in (4n+3,8n+1], p=1,5 mod 8 divide den (CC-08, re-verified for shifts 20/40/60) with rate 3/2 (SY-21); Bellard rate 1; arctangent identities with large poles drive the rate to 0 (SY-22); for any rational BBP–Bellard mixture whose BBP weight is a p-unit and whose Bellard weight is p-integral, BBP-only top-band poles survive at p (with finitely many exceptions for any fixed nonzero BBP weight, e.g., shift 20 and prime 37 where a specific rational combination cancels the pole; verified in Prop. P4 of this note).
+- **5. Provably impossible representation classes** Radix-primary insertion ratio >= 8 (mu(pi)<=7.1032, BA-36); rational orbits with polynomial denominators on a fixed schedule (BA-01); finite functional constructions from lacunary rays (BA-11); common prime-band translations preserve crossings (BA-65, BA-55); BBP–Bellard mixtures with fixed nonzero BBP weight cannot remove all but finitely many eligible BBP-only top-band primes (Prop. P4).
 - **6. Best available transfer route** SY-08 ray decomposition; passage to the full constant needs a uniform absolute-tail estimate (SY-08 scope).
 - **7. Weakest unresolved proof obligation** A uniform tail estimate across the hex ray collection, equivalently control of carries/crossings between scales (Bailey-Crandall Hypothesis A; BA-65).
 - **8. New Phase 38 route?** [S] Controlled decomposition pi=y_m+z_m: 0<z_m<(16/15)r_{m+1}16^{-m-1} with r_k=8(120k^2+151k+47)/prod(8k+j) decreasing (polynomial certificate); y_n alone decides 150/150 hex digits with smallest carry margin 0.019 hex units, cleanly separating digit extraction from normality. No gain from mixing identities.

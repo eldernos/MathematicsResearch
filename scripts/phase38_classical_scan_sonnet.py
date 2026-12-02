@@ -763,7 +763,7 @@ def s4_gamma():
     allok = True
     summ = []
     for name, Ns in cases:
-        assert all(Ns[i + 1] <= Ns[i] ** 2 or Ns[i] == 1 for i in range(len(Ns) - 1)) or name != "x"
+        assert Ns[-1] <= Ns[-2] ** 2, f"skeleton {name} fails final-pair hypothesis N_M <= N_(M-1)^2"
         ok, nshell, ngood = skeleton_check(name, Ns, rng)
         allok &= ok and ngood > 0
         summ.append((name, nshell, ngood))
@@ -1689,14 +1689,14 @@ row("BC-49",
     "None.",
     "0", "No new route; Ridout parameter verified.")
 row("BC-50",
-    "alpha(2,3)*alpha(2,5) (product of Stoneham constants); disjunctive; log-equidistributed with D-=0 and D+<=4/11+2.85e-10 (ST-32); union-of-supports gap lemma {3^j}U{5^k} verified (S7).",
+    "alpha(2,3)*alpha(2,5) (product of Stoneham constants); disjunctive; log-equidistributed with D-=0 and unconditional D+<=4/11+285/10^12 (ST-32); transcendence via ST-07 isolated-sum argument on {3^j+5^k} (union scan S7 applies to {3^j}U{5^k} alone).",
     "None for full normality; simple normality open.",
     "ST-06/ST-07/ST-14/ST-25/ST-27/ST-29/ST-32/ST-35 (the product theory; 4/11 is the fixed-depth shell barrier).",
-    "Union-of-supports gap lemma (for the pairs (c,d) in {(2,3),(3,5),(2,5),(3,7),(5,7),(7,11)}): the support has a gap ratio >= big^(1/(#gaps)) in every window, so the Ridout class applies to the product's prefixes.",
+    "ST-07 isolated-sum transcendence on product insertion sites {3^j+5^k}; separate S7 union-of-supports scan verifies Ridout gaps for {c^j}U{d^k} unions alone.",
     "Normality template of Stoneham type does not apply to the product (the two supports interleave); the 4/11 shell barrier (ST-32) blocks depth-bounded methods.",
-    "ST-32/ST-35 integral plateau residue bound D+<=4/11.",
+    "Unconditional ST-32 bound D+<=4/11+285/10^12 (ST-35 achieves D+<=4/11 conditionally on an open residue condition).",
     "Full normality, simple normality: open; the D+ < 1/2 digit-frequency lower bound 0.136 is the current record.",
-    "S", "Finite parameter check of the Ridout union-gap lemma that underlies BC-50's transcendence deduction (ST-07); no change of normality status.")
+    "S", "Finite parameter check of the union-of-supports Ridout gap lemma for {c^j}U{d^k} alone (BC-50 transcendence uses ST-07's isolated-sum argument on {3^j+5^k}); no change of normality status.")
 
 
 # ============================================================================ S8
