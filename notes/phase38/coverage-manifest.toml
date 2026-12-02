@@ -1,0 +1,1896 @@
+# Phase 38 Wave I Track A coverage manifest: every registered result in exactly one category.
+# Categories: representation_synthesis, transfer_tool, cancellation_rationalization, limitation, target_constant, not_presently_relevant.
+# Classification is an inventory judgement about relevance to representation / cancellation synthesis;
+# it does not change any registry status, benchmark status or evidence label, and cross-model review is not independent human peer review.
+
+[manifest]
+phase = 38
+track = "W1-A"
+base_commit = "780f4fb"
+total = 376
+count_representation_synthesis = 93
+count_transfer_tool = 78
+count_cancellation_rationalization = 54
+count_limitation = 52
+count_target_constant = 95
+count_not_presently_relevant = 4
+
+[[entry]]
+id = "AC-01"
+category = "transfer_tool"
+reason = "Normality from accurate rational orbit models on most blocks (smooth denominators)"
+
+[[entry]]
+id = "AC-02"
+category = "transfer_tool"
+reason = "Partial coverage bounds the discrepancy: block-coverage transfer"
+
+[[entry]]
+id = "AC-03"
+category = "cancellation_rationalization"
+reason = "Rigidity of overlapping smooth rational models: forces cancellation or distinct residues"
+
+[[entry]]
+id = "AC-04"
+category = "cancellation_rationalization"
+reason = "Cancellation in short radix orbits with smooth denominators (equidistribution of short orbits)"
+
+[[entry]]
+id = "AC-05"
+category = "transfer_tool"
+reason = "Exact rational discrepancy certificates for prime-restricted logarithmic series"
+
+[[entry]]
+id = "AC-06"
+category = "transfer_tool"
+reason = "Charging only simultaneous failures of several prime tests"
+
+[[entry]]
+id = "AC-07"
+category = "transfer_tool"
+reason = "Discrepancy bounds from certified paths between prefix endpoints"
+
+[[entry]]
+id = "AC-08"
+category = "cancellation_rationalization"
+reason = "Square-root bound for incomplete orbits of 2 modulo powers of 3: exponential-sum cancellation input"
+
+[[entry]]
+id = "AC-09"
+category = "transfer_tool"
+reason = "Concentration near finitely many residues forces nonnormality: nonnormality criterion"
+
+[[entry]]
+id = "AC-10"
+category = "limitation"
+reason = "Accurate polynomial-denominator models are rare on a fixed schedule (BA-01)"
+
+[[entry]]
+id = "AC-11"
+category = "limitation"
+reason = "Method-obstruction taxonomy, computable undecidability and Rosser independence (BA-02)"
+
+[[entry]]
+id = "CC-01"
+category = "cancellation_rationalization"
+reason = "Exact finite dyadic log identity gives ln 2 denominator rate 1/2 per shift"
+
+[[entry]]
+id = "CC-02"
+category = "limitation"
+reason = "Rate 1/2 is optimal among finite dyadic logarithm identities (BA-03)"
+
+[[entry]]
+id = "CC-03"
+category = "cancellation_rationalization"
+reason = "Exact prime cancellation in the standard ln 2 series: reduced denominator Q_n versus lcm(1..n)"
+
+[[entry]]
+id = "CC-04"
+category = "transfer_tool"
+reason = "Binary discrepancy below one is equivalent to positive transition density: criterion"
+
+[[entry]]
+id = "CC-05"
+category = "target_constant"
+reason = "Target BC-09: unconditional logarithmic count of digit transitions in ln 2"
+
+[[entry]]
+id = "CC-06"
+category = "cancellation_rationalization"
+reason = "Denominator rate 1/k for the dyadic logarithms -log(1-2^-k)"
+
+[[entry]]
+id = "CC-07"
+category = "target_constant"
+reason = "Target BC-04: Zeckendorf criterion for the binary discrepancy of the golden ratio"
+
+[[entry]]
+id = "CC-08"
+category = "cancellation_rationalization"
+reason = "Exponentially accurate rational models and surviving primes for hexadecimal shifts of pi (BBP)"
+
+[[entry]]
+id = "CC-09"
+category = "cancellation_rationalization"
+reason = "Periodic residues and short returns of Taylor numerators of e: factorial-series denominator arithmetic"
+
+[[entry]]
+id = "CC-10"
+category = "transfer_tool"
+reason = "Rational Fourier criteria for binary normality of ln 2: equivalence of normality and exponential sums"
+
+[[entry]]
+id = "CC-11"
+category = "cancellation_rationalization"
+reason = "Diagonally corrected ln 2 models keep large denominators in moving windows"
+
+[[entry]]
+id = "CC-12"
+category = "cancellation_rationalization"
+reason = "Denominator rate 2/3 for binary arctangent models of pi"
+
+[[entry]]
+id = "CC-13"
+category = "cancellation_rationalization"
+reason = "Corrected two-stride ln 2 models with common denominators and explicit errors"
+
+[[entry]]
+id = "CC-14"
+category = "cancellation_rationalization"
+reason = "Gaussian logarithm prefix of ln 2 with reduced-denominator exponent 5/12"
+
+[[entry]]
+id = "CC-15"
+category = "cancellation_rationalization"
+reason = "Short returns of the regular part of the two-stride log prefix modulo a prime"
+
+[[entry]]
+id = "CC-16"
+category = "cancellation_rationalization"
+reason = "Fourier deficit for the joint log prefix modulo a prime square"
+
+[[entry]]
+id = "CC-17"
+category = "cancellation_rationalization"
+reason = "Incidence bounds for actual residues of corrected log prefixes across primes"
+
+[[entry]]
+id = "CC-18"
+category = "target_constant"
+reason = "Target BC-09: certified digit changes on four complete binary shells of ln 2 (finite certificate)"
+
+[[entry]]
+id = "CC-19"
+category = "target_constant"
+reason = "Target BC-09: squared-logarithm discrepancy gap at every large prefix"
+
+[[entry]]
+id = "CC-20"
+category = "transfer_tool"
+reason = "Erdos-Borwein word count implies a Fourier deficit: transfer step"
+
+[[entry]]
+id = "CC-21"
+category = "target_constant"
+reason = "Target BC-37: positive lower word frequencies in Erdos-Borwein windows"
+
+[[entry]]
+id = "CC-22"
+category = "transfer_tool"
+reason = "Localization of the divisor Fourier sum for the Erdos-Borwein constant"
+
+[[entry]]
+id = "CC-23"
+category = "limitation"
+reason = "Two smallest denominator rates for real parts of dyadic Gaussian logarithms (rate floor)"
+
+[[entry]]
+id = "CC-24"
+category = "cancellation_rationalization"
+reason = "Simultaneous cancellation of prime-primary logarithm characters (Bourgain-Chang)"
+
+[[entry]]
+id = "CC-25"
+category = "cancellation_rationalization"
+reason = "Cancellation for most complements away from equal frequencies"
+
+[[entry]]
+id = "CC-26"
+category = "target_constant"
+reason = "Target BC-09: overlapping binary words and a transition criterion for ln 2"
+
+[[entry]]
+id = "CC-27"
+category = "target_constant"
+reason = "Target BC-09: certified overlapping-word changes on seven shells (finite certificate)"
+
+[[entry]]
+id = "CC-28"
+category = "transfer_tool"
+reason = "Local law for individual Erdos-Borwein divisor coefficients"
+
+[[entry]]
+id = "CC-29"
+category = "transfer_tool"
+reason = "Narrower divisor band for the Erdos-Borwein Fourier phase"
+
+[[entry]]
+id = "CC-30"
+category = "limitation"
+reason = "32-position obstruction to the independent Poisson model for Erdos-Borwein"
+
+[[entry]]
+id = "CC-31"
+category = "transfer_tool"
+reason = "Radial (Fredholm) criterion for strict binary discrepancy"
+
+[[entry]]
+id = "CC-32"
+category = "limitation"
+reason = "A moving product parameter can miss maximal discrepancy: Fredholm-method limitation"
+
+[[entry]]
+id = "CC-33"
+category = "limitation"
+reason = "Mesh contribution to pooled prime variance: variance floor even for a constant target"
+
+[[entry]]
+id = "CC-34"
+category = "cancellation_rationalization"
+reason = "Exact feasibility and error of affine denominator removal by integer combinations"
+
+[[entry]]
+id = "CC-35"
+category = "target_constant"
+reason = "Target BC-37: short-window radial growth deficit of the Erdos-Borwein orbit"
+
+[[entry]]
+id = "CC-36"
+category = "limitation"
+reason = "Multiplier height and escape from a sparse binary orbit: higher-rank limitation"
+
+[[entry]]
+id = "CC-37"
+category = "cancellation_rationalization"
+reason = "Fixed-width projection of the ln 2 Taylor series is normal and retains the full 3-power denominator"
+
+[[entry]]
+id = "CC-38"
+category = "transfer_tool"
+reason = "Incomplete runs and lower transition density: return-time criterion"
+
+[[entry]]
+id = "CC-39"
+category = "limitation"
+reason = "Rational ambiguity in eventual upper-band data: prefix data fixes the real only up to a rational"
+
+[[entry]]
+id = "CC-40"
+category = "cancellation_rationalization"
+reason = "Affine combinations of nearby Taylor cutoffs retain the odd-denominator rate"
+
+[[entry]]
+id = "CC-41"
+category = "cancellation_rationalization"
+reason = "Cyclotomic trace sources with half-integral binary exponents reduce to real and Gaussian sources"
+
+[[entry]]
+id = "CC-42"
+category = "limitation"
+reason = "Adaptive 5/12 denominator obstruction and linear-height thresholds (BA-04)"
+
+[[entry]]
+id = "CC-43"
+category = "limitation"
+reason = "Universal balanced completeness of algebraic logarithmic trace sources"
+
+[[entry]]
+id = "CC-44"
+category = "cancellation_rationalization"
+reason = "Explicit ln 2-free rounded Chebyshev-pole integrals below the 5/12 rate"
+
+[[entry]]
+id = "CC-45"
+category = "limitation"
+reason = "Weighted Lambert series for ln 2: local isolation fails structurally (BA-05)"
+
+[[entry]]
+id = "CC-46"
+category = "representation_synthesis"
+reason = "Character Lambert series: nonnormality plus exact disjunctive word order (nonnormal template)"
+
+[[entry]]
+id = "CC-47"
+category = "transfer_tool"
+reason = "Two-source local Euler factors and mesoscopic Poisson correlations for Erdos-Borwein"
+
+[[entry]]
+id = "CC-48"
+category = "representation_synthesis"
+reason = "Multiplicative Lambert series: moving-window word counts, exact discrepancy gap, transcendence"
+
+[[entry]]
+id = "CC-49"
+category = "limitation"
+reason = "Sharp 16-column statistic, parity Bonferroni threshold and trigonometric degree barrier for E (BA-06)"
+
+[[entry]]
+id = "CC-50"
+category = "limitation"
+reason = "Legendre-Bezout window-denominator barrier for ln 2 pole-integral approximations (BA-07)"
+
+[[entry]]
+id = "CR-01"
+category = "representation_synthesis"
+reason = "Cyclotomic criterion: finite combination of Stoneham-type components is normal iff Phi_d does not divide a cell polynomial P_u"
+
+[[entry]]
+id = "CR-02"
+category = "limitation"
+reason = "Exactly two rational coefficients (2 and 2/3) make the binary two-term sum nonnormal: resonance failure set"
+
+[[entry]]
+id = "CR-03"
+category = "limitation"
+reason = "Two positive normal numbers with irrational nonnormal sum in every base (BA-08): additive closure fails"
+
+[[entry]]
+id = "CR-04"
+category = "representation_synthesis"
+reason = "Exact weak limits and two different limiting distributions for one resonant sum (nonnormal template)"
+
+[[entry]]
+id = "CR-05"
+category = "representation_synthesis"
+reason = "Positive combinations are normal when b is 1 mod p: positivity avoids cyclotomic resonance"
+
+[[entry]]
+id = "CR-06"
+category = "representation_synthesis"
+reason = "Finite rational test for binary combinations with parameter 3"
+
+[[entry]]
+id = "CR-07"
+category = "representation_synthesis"
+reason = "Regrouping of ln 2 by power of 3 into rays T_m; every ordered partial sum is binary normal; infinite sum untouched"
+
+[[entry]]
+id = "DS-01"
+category = "representation_synthesis"
+reason = "Exact discrepancy of signed Stoneham expansions: shell-phase template with prescribed limit data"
+
+[[entry]]
+id = "DS-02"
+category = "representation_synthesis"
+reason = "Periodic phase patterns realize discrepancy values 27/40, 3/4, 12/13"
+
+[[entry]]
+id = "DS-03"
+category = "transfer_tool"
+reason = "Rational translation multiplies discrepancy by that of the rational orbit"
+
+[[entry]]
+id = "DS-04"
+category = "representation_synthesis"
+reason = "Attainable discrepancies equal the values of suffix-maximal binary words: spectrum classification"
+
+[[entry]]
+id = "DS-05"
+category = "representation_synthesis"
+reason = "Compactness, gap above zero and periodic approximation in the discrepancy spectrum"
+
+[[entry]]
+id = "DS-06"
+category = "representation_synthesis"
+reason = "Signed expansion is normal iff phases are eventually nonzero: normal/nonnormal dichotomy"
+
+[[entry]]
+id = "DS-07"
+category = "representation_synthesis"
+reason = "Irrationality and transcendence criterion for signed Stoneham-type expansions"
+
+[[entry]]
+id = "DS-08"
+category = "transfer_tool"
+reason = "Rational translations by t^{-k} give arbitrarily small positive discrepancy: exact translate effect"
+
+[[entry]]
+id = "DS-09"
+category = "representation_synthesis"
+reason = "Changing the shell schedule with equal zero patterns changes discrepancy 9/13 vs 12/13"
+
+[[entry]]
+id = "DS-10"
+category = "limitation"
+reason = "Division by an integer changes the discrepancy factor (BA-09): rational scaling is not discrepancy-neutral"
+
+[[entry]]
+id = "DS-11"
+category = "representation_synthesis"
+reason = "Hausdorff dimension of the discrepancy spectrum S_p equals log2/log p"
+
+[[entry]]
+id = "GF-01"
+category = "transfer_tool"
+reason = "Finite sparse linear-mass coefficient transfer: A(X)=O(X), S(X)=o(X) places F_b(a) in K_b"
+
+[[entry]]
+id = "GF-02"
+category = "transfer_tool"
+reason = "Sharp linear-mass rate, displaced-source width transfer and isolated-source constants"
+
+[[entry]]
+id = "GF-03"
+category = "target_constant"
+reason = "Targets BC-27: exact base-b digit blocks and sharp discrepancy gap of Euler's pentagonal product"
+
+[[entry]]
+id = "GF-04"
+category = "target_constant"
+reason = "Targets BC-29/BC-30: Euler cube and square, low-degree polynomial and rational-scaling classification in K_b"
+
+[[entry]]
+id = "GF-05"
+category = "target_constant"
+reason = "Targets BC-34/BC-40: exact leading discrepancy constant for L_chi4 and the squared theta value"
+
+[[entry]]
+id = "GF-06"
+category = "representation_synthesis"
+reason = "Nonnormal template: every binary quadratic-form theta value and integer weight-one modular form lies in K_b"
+
+[[entry]]
+id = "GF-07"
+category = "cancellation_rationalization"
+reason = "K_b-cancellation: differences of residue-class Lambert sums lie in K_b, 2^k A_{gH} = E_q modulo K_b"
+
+[[entry]]
+id = "GF-08"
+category = "limitation"
+reason = "Carry-window transfer, partition congruence wash-out and multiplication/inversion obstructions in K_b (BA-12)"
+
+[[entry]]
+id = "GF-09"
+category = "cancellation_rationalization"
+reason = "Logarithmic Euler-product Mobius collapse of ln 2: chronological prefixes coincide with Taylor prefixes"
+
+[[entry]]
+id = "GF-10"
+category = "representation_synthesis"
+reason = "Universal all-prime polynomial normality: protected-pole W normal and Liouville for every nonconstant polynomial"
+
+[[entry]]
+id = "GF-11"
+category = "representation_synthesis"
+reason = "Higher-degree polynomial normality on power schedules below the schedule degree"
+
+[[entry]]
+id = "GF-12"
+category = "target_constant"
+reason = "Targets BC-29/BC-33/BC-34/BC-40: exact radix-dependent discrepancy constants for Lambert series and Euler's square"
+
+[[entry]]
+id = "GF-13"
+category = "transfer_tool"
+reason = "Polynomial-mass and logarithmic-mass transfers; even-order character and q-digamma reflections in K_b"
+
+[[entry]]
+id = "GF-14"
+category = "transfer_tool"
+reason = "Effective nonlinear discrepancy rates and multivariate distinct-order normality on power schedules; d=r boundary"
+
+[[entry]]
+id = "GF-15"
+category = "representation_synthesis"
+reason = "Denser all-prime polynomial normality on polynomial and quasi-polynomial schedules"
+
+[[entry]]
+id = "GF-16"
+category = "transfer_tool"
+reason = "Rational-scaling discrepancy limits for Euler powers; normal reciprocals of K_b elements"
+
+[[entry]]
+id = "GF-17"
+category = "limitation"
+reason = "Partition carry-window obstructions and the weight-2 width-density wall (BA-13)"
+
+[[entry]]
+id = "GF-18"
+category = "limitation"
+reason = "Classical transfer barriers, strict radix-power kernel inclusion K_b < K_{b^k}, complementary-coverage obstruction (BA-14)"
+
+[[entry]]
+id = "GF-19"
+category = "transfer_tool"
+reason = "Universal simple-nonnormality dichotomy in K_b and signed coefficient digit-frequency transfer"
+
+[[entry]]
+id = "GF-20"
+category = "target_constant"
+reason = "Targets BC-29/BC-33/BC-34: flagship digit laws, q-digamma sign bias, binary simple normality of rational scalings"
+
+[[entry]]
+id = "GF-21"
+category = "transfer_tool"
+reason = "Even-composite radix threshold jumps and general class-group constants for multiplicative series"
+
+[[entry]]
+id = "GF-22"
+category = "representation_synthesis"
+reason = "Nonnormal/disjunctive template: every odd-order character Lambert series is disjunctive in every radix"
+
+[[entry]]
+id = "GF-23"
+category = "transfer_tool"
+reason = "Complete radix-power kernel tower K_{b^k}/K_b and simple-normality characterization"
+
+[[entry]]
+id = "GF-24"
+category = "limitation"
+reason = "Nonlinear equality-boundary d=r retirement filtration, Hooley run barrier, cubic obstructions (BA-15)"
+
+[[entry]]
+id = "GF-25"
+category = "representation_synthesis"
+reason = "Uniform short-orbit cancellation for d>=r+1; non-Liouville all-prime polynomial-normal numbers"
+
+[[entry]]
+id = "GF-26"
+category = "transfer_tool"
+reason = "Exact reciprocal periods and balanced-multiplier normality rates for reciprocals of K_b elements"
+
+[[entry]]
+id = "GF-27"
+category = "limitation"
+reason = "Selberg-sieve closure for (a/d)E_b^2 and signed-digit NAF width wall for partition products (BA-16)"
+
+[[entry]]
+id = "GF-28"
+category = "target_constant"
+reason = "Targets BC-37/BC-21: Erdos-Borwein correlation-order lower bound, E_+ and badly approximable K_2 barrier"
+
+[[entry]]
+id = "GF-29"
+category = "target_constant"
+reason = "Target BC-29: explicit lower binary digit frequency for Euler's square"
+
+[[entry]]
+id = "GF-30"
+category = "target_constant"
+reason = "Targets BC-29/BC-34: rational-scaling symmetry, Conjecture 5.5 checks, base-10 counterexample, theta simple normality"
+
+[[entry]]
+id = "GF-31"
+category = "representation_synthesis"
+reason = "Nonnormal template: dense cubic-character Lambert series simply nonnormal with D- > 0; non-fundamental form constants"
+
+[[entry]]
+id = "GF-32"
+category = "target_constant"
+reason = "Target BF-27 (Mahler binary partition constant X_b): tower transfer, automaticity, Thue-Morse reciprocal"
+
+[[entry]]
+id = "GF-33"
+category = "representation_synthesis"
+reason = "Explicit mu=2 all-prime polynomial-normal series and full-range multivariate effective rate for d>=r+1"
+
+[[entry]]
+id = "GF-34"
+category = "representation_synthesis"
+reason = "Dense convergent reciprocal discrepancies and anchored normal reciprocals with polylog rate"
+
+[[entry]]
+id = "GF-35"
+category = "target_constant"
+reason = "Targets BC-37/BC-39/BC-09: correlations and Liouville mod-4 law for E and E_+, ln 2 BBP band law"
+
+[[entry]]
+id = "GF-36"
+category = "target_constant"
+reason = "Targets BC-37..39: simple nonnormality of E(2^k), k>=3; Senge-Straus barrier; signed transition transfer"
+
+[[entry]]
+id = "GF-37"
+category = "target_constant"
+reason = "Targets BF-27/BC-29: Mahler reciprocal cluster set and 1/26 lower frequency for Euler's square"
+
+[[entry]]
+id = "GF-38"
+category = "limitation"
+reason = "Universal doubly-exponential period-growth barrier for dense reciprocal series (BA-19)"
+
+[[entry]]
+id = "GF-39"
+category = "representation_synthesis"
+reason = "Badly approximable all-base polynomial normality and occupied-density-1 mu=2 family through geometric regrouping"
+
+[[entry]]
+id = "GF-40"
+category = "limitation"
+reason = "Joint-BBP numerator barriers for ln 2 and 4-state transducer nonnormality of E_+(8) (BA-20, BA-21, BA-23)"
+
+[[entry]]
+id = "GF-41"
+category = "limitation"
+reason = "Arithmetic carry correlations for E(4)/E^*(4) and head-only carry locality barrier (BA-22)"
+
+[[entry]]
+id = "GF-42"
+category = "limitation"
+reason = "Double-sided discrepancy 0<D-<=D+<1 for dense Lambert series; E_+(4) carry barrier (BA-23)"
+
+[[entry]]
+id = "GF-43"
+category = "target_constant"
+reason = "Target BC-29: Euler's square lower binary frequency 1/(3 pi) and theta-power growth barriers"
+
+[[entry]]
+id = "GF-44"
+category = "target_constant"
+reason = "Target BC-39: NAF geometric transfer and order-4 nonnormality of E_+(2^k), k>=3"
+
+[[entry]]
+id = "GF-45"
+category = "representation_synthesis"
+reason = "All-radix convergent reciprocal discrepancy spectrum A_conv(b)=[0,1]"
+
+[[entry]]
+id = "GF-46"
+category = "representation_synthesis"
+reason = "Computable badly approximable polynomial-absolutely-normal numbers at cap M=42"
+
+[[entry]]
+id = "GF-47"
+category = "limitation"
+reason = "Fixed-distance collision and bounded-perturbation barriers for E(2), E_+(2), ln 2 reset barrier (BA-25, BA-26)"
+
+[[entry]]
+id = "GF-48"
+category = "transfer_tool"
+reason = "Window discrepancy gap for multiplicative Lambert series and unconditional GF-22 windows"
+
+[[entry]]
+id = "GF-49"
+category = "limitation"
+reason = "Orbit Toeplitz Gram determinants: separation-cost barrier and optimal Lebesgue rate non-effectivity (BA-27, BA-28)"
+
+[[entry]]
+id = "GF-50"
+category = "cancellation_rationalization"
+reason = "Prime-centered BBP Hankel determinants for ln 2: p-adic pole, Cauchy-block cancellation, Uvarov-Christoffel collapse"
+
+[[entry]]
+id = "GF-51"
+category = "target_constant"
+reason = "Targets BC-37/BC-39: mesoscopic carry correlations E(4), E(2); k_0=25 for E_+(2^k)"
+
+[[entry]]
+id = "GF-52"
+category = "target_constant"
+reason = "Targets BC-37/BC-38/BC-39: unconditional base-2 disjunctivity of E(2^k), E_odd(2^k), E_+(2^k)"
+
+[[entry]]
+id = "GF-53"
+category = "limitation"
+reason = "Sharpness of 1/(3 pi) and modular moment-positivity barrier for Euler's square (BA-31)"
+
+[[entry]]
+id = "GF-54"
+category = "representation_synthesis"
+reason = "Lowered computable badly approximable polynomial-normal caps M=14 and M=8; cyclotomic reciprocal rigidity"
+
+[[entry]]
+id = "GF-55"
+category = "limitation"
+reason = "Linear run barrier for P_b=1/E_b, reset thresholds for ln 2, C_1(3)^3 exclusion (BA-34, BA-35)"
+
+[[entry]]
+id = "GF-56"
+category = "transfer_tool"
+reason = "Moving-window upgrades (7/12 all, 1/6 almost all) and Shiu halving that the Lambert word-frequency transfers consume"
+
+[[entry]]
+id = "GF-57"
+category = "target_constant"
+reason = "Targets BC-37/BC-38/BC-39: kernel-verified disjunctivity of E(2^k), E_odd(2^k), E_+(2^k) in power-of-two radices"
+
+[[entry]]
+id = "GF-58"
+category = "cancellation_rationalization"
+reason = "Kernel-verified carry-gauge identity a'_n=a_n+b d_n-d_{n+1}, reciprocal Stoneham congruences and quadratic-field normality equivalence"
+
+[[entry]]
+id = "GF-59"
+category = "representation_synthesis"
+reason = "Expansion atlas EA-01..40, six-level equivalence hierarchy and rational carry-gauge theory: backbone of the graph"
+
+[[entry]]
+id = "GF-60"
+category = "cancellation_rationalization"
+reason = "Polynomial-kernel, integer-Chebyshev and unrounded multipole expansions of ln 2 and pi with explicit clearing rates"
+
+[[entry]]
+id = "GF-61"
+category = "representation_synthesis"
+reason = "Reciprocal Stoneham coefficient theorem and transformation closure matrix; algebraic-function extension"
+
+[[entry]]
+id = "GF-62"
+category = "transfer_tool"
+reason = "Quadratic-field normality equivalence and universal Ostrowski discrepancy criteria"
+
+[[entry]]
+id = "GF-63"
+category = "representation_synthesis"
+reason = "Caps M=13, 11, 7, 4 for computable badly approximable polynomial-normal numbers via slanted strips"
+
+[[entry]]
+id = "GF-64"
+category = "limitation"
+reason = "Translate-robust Rukhadze-Hata bounds and Toeplitz positivity traps for ln 2 (BA-28, BA-42)"
+
+[[entry]]
+id = "GF-65"
+category = "target_constant"
+reason = "Targets BC-37/BC-39: optimal single-source CRT disjunctivity, positive word density, base-128 barrier for E_+(8)"
+
+[[entry]]
+id = "GF-66"
+category = "target_constant"
+reason = "Target BC-39: kernel-verified base-256 simple nonnormality of E_+(8) and disjunctive nonnormality of E_+(2^k)"
+
+[[entry]]
+id = "GF-67"
+category = "transfer_tool"
+reason = "Kernel-verified exact periodicity and onsets of reciprocal Stoneham and normalized Lambert coefficients"
+
+[[entry]]
+id = "GF-68"
+category = "target_constant"
+reason = "Targets BC-01 and sqrt orbits: Pell-Ostrowski representations and discrepancy equivalence for sqrt 2"
+
+[[entry]]
+id = "GF-69"
+category = "target_constant"
+reason = "Targets E^*(4), E_+(2^k): intrinsic Lambert classifications and lowered word thresholds"
+
+[[entry]]
+id = "GF-70"
+category = "representation_synthesis"
+reason = "Computable algebraic-function absolute normality at caps 11 and 7; real closed fields of countable transcendence degree"
+
+[[entry]]
+id = "GF-71"
+category = "limitation"
+reason = "Exact reciprocal Stoneham periodicity, natural boundary and ST-11 obstruction for 1/alpha(2,3) (BA-41)"
+
+[[entry]]
+id = "GF-72"
+category = "cancellation_rationalization"
+reason = "Universal Frobenius quiet-band laws, Cartier splitting and decoupled Rukhadze-Hata forms for ln 2 denominators"
+
+[[entry]]
+id = "GF-73"
+category = "target_constant"
+reason = "Targets sqrt 2 / q-torsion orbits: Wieferich dichotomy and Ostrowski transducer for algebraic irrationals"
+
+[[entry]]
+id = "GF-74"
+category = "target_constant"
+reason = "Target BC-29: unconditional beta-sieve upgrade for Euler's square; Jacobsthal and theta barriers"
+
+[[entry]]
+id = "GF-75"
+category = "not_presently_relevant"
+reason = "Quadrature benchmarks, ground-truth test corpus and constant solvers: applications outside inverse representation"
+
+[[entry]]
+id = "GF-76"
+category = "transfer_tool"
+reason = "Finite LP/Farkas certificates for stationary word frequencies"
+
+[[entry]]
+id = "GF-77"
+category = "transfer_tool"
+reason = "Three combined constraints on binary words and transitions"
+
+[[entry]]
+id = "GF-78"
+category = "transfer_tool"
+reason = "Modular hyperbola strip counts and transfer-operator certificates"
+
+[[entry]]
+id = "GF-79"
+category = "transfer_tool"
+reason = "Carry transfer from averaged collisions for the distinct-prime-factor Lambert series"
+
+[[entry]]
+id = "GF-80"
+category = "representation_synthesis"
+reason = "Nonnormal template: missing-digit countermodels with prescribed irrationality exponents"
+
+[[entry]]
+id = "GF-81"
+category = "transfer_tool"
+reason = "Global run-coverage test for strict upper binary discrepancy"
+
+[[entry]]
+id = "GF-82"
+category = "target_constant"
+reason = "Target BC-01: mean Pell jump height and binary discrepancy of sqrt 2"
+
+[[entry]]
+id = "GF-83"
+category = "not_presently_relevant"
+reason = "Walsh bias and test advantage of finite binary seed maps: distinguisher scope, no inverse-representation content"
+
+[[entry]]
+id = "GF-84"
+category = "transfer_tool"
+reason = "Decoding intrinsic digit words from calibrated rational frontiers"
+
+[[entry]]
+id = "GF-85"
+category = "transfer_tool"
+reason = "One low innovation controls binary transitions on a monotone frontier"
+
+[[entry]]
+id = "GF-86"
+category = "transfer_tool"
+reason = "Exact innovation frequencies for paired arithmetic summands"
+
+[[entry]]
+id = "GF-87"
+category = "transfer_tool"
+reason = "Two calibrated frontiers force exact binary word frequencies"
+
+[[entry]]
+id = "GF-88"
+category = "target_constant"
+reason = "Target BC-09: Taylor innovation and single-term correction laws for ln 2"
+
+[[entry]]
+id = "GF-89"
+category = "target_constant"
+reason = "Targets BC-09/BC-45: disagreement counts for coupled ln 2 and lacunary frontiers"
+
+[[entry]]
+id = "GF-90"
+category = "target_constant"
+reason = "Targets BC-08/BC-16: geometric BBP and factorial laws for convergence frontiers"
+
+[[entry]]
+id = "GF-91"
+category = "target_constant"
+reason = "Targets BC-01/BC-02/BC-04: integer defects characterize ground-return gaps of quadratic orbits"
+
+[[entry]]
+id = "GF-92"
+category = "limitation"
+reason = "Correction-free native series with opposite digit laws: zero crossings carry no distribution information (BA-50)"
+
+[[entry]]
+id = "GF-93"
+category = "target_constant"
+reason = "Target BC-37: lower four-zero frequency for ordinary Lambert values E(2^k), k>=6"
+
+[[entry]]
+id = "GF-94"
+category = "representation_synthesis"
+reason = "Computable cap-two generator whose algebraic images over Q(x) are absolutely normal"
+
+[[entry]]
+id = "GF-95"
+category = "transfer_tool"
+reason = "Signed innovation residues and finite information transfer"
+
+[[entry]]
+id = "GF-96"
+category = "transfer_tool"
+reason = "Collision exponents imply intrinsic entropy and digit laws"
+
+[[entry]]
+id = "GF-97"
+category = "transfer_tool"
+reason = "All-scale correction counts for native Stoneham truncations (frontier statistic)"
+
+[[entry]]
+id = "GF-98"
+category = "target_constant"
+reason = "Target BC-09: higher Taylor moments and neutral-window endpoints for ln 2"
+
+[[entry]]
+id = "GF-99"
+category = "target_constant"
+reason = "Target BC-09: arithmetic spacing and mean tests on the actual ln 2 Taylor frontier"
+
+[[entry]]
+id = "GF-100"
+category = "transfer_tool"
+reason = "Marked dyadic coupling of normalized clock and doubling orbit with sharp frequency bounds"
+
+[[entry]]
+id = "GF-101"
+category = "representation_synthesis"
+reason = "Uniform relative cap-two selection and computable real closed field tower"
+
+[[entry]]
+id = "GF-102"
+category = "representation_synthesis"
+reason = "Joint uniformity and sharp continued-fraction bounds at cap two"
+
+[[entry]]
+id = "GF-103"
+category = "transfer_tool"
+reason = "Guarded word frequencies for Stoneham-Lambert translates: addition of normal y to E(2^k)"
+
+[[entry]]
+id = "GF-104"
+category = "target_constant"
+reason = "Targets BC-08/BC-16: decimal error clocks for pi and mixed-word transfer for e"
+
+[[entry]]
+id = "GF-105"
+category = "target_constant"
+reason = "Targets quadratic orbits sqrt 2, sqrt 3, phi: spacing of return defects"
+
+[[entry]]
+id = "GF-106"
+category = "target_constant"
+reason = "Target E(4): strict upper discrepancy of ordinary E(4)"
+
+[[entry]]
+id = "GF-107"
+category = "target_constant"
+reason = "Target E(2^k): all-alignment zero-word bounds for ordinary Lambert values"
+
+[[entry]]
+id = "GF-108"
+category = "limitation"
+reason = "Saturation and compensation in reciprocal Stoneham approximants (BA-57)"
+
+[[entry]]
+id = "GF-109"
+category = "cancellation_rationalization"
+reason = "Exact first denominator-depth drop for the cubic valuation series C_1(3)^3"
+
+[[entry]]
+id = "GF-110"
+category = "transfer_tool"
+reason = "Factorial carries preserve Shannon and collision information rates for e"
+
+[[entry]]
+id = "GF-111"
+category = "limitation"
+reason = "Common information of calibrated arithmetic frontiers: two readings of one word are redundant (BA-58)"
+
+[[entry]]
+id = "GF-112"
+category = "transfer_tool"
+reason = "Sharp two-letter collision tests for nonneutral density"
+
+[[entry]]
+id = "GF-113"
+category = "target_constant"
+reason = "Target E(4): shorter arrival windows sharpen the ordinary E(4) discrepancy"
+
+[[entry]]
+id = "GF-114"
+category = "transfer_tool"
+reason = "Period-breaking words bound discrepancy in power radices"
+
+[[entry]]
+id = "GF-115"
+category = "target_constant"
+reason = "Target E_+(8): positive lower density of signed Lambert midpoint sites"
+
+[[entry]]
+id = "GF-116"
+category = "target_constant"
+reason = "Target E^*(4): fixed all-prefix binary digit deficit"
+
+[[entry]]
+id = "GF-117"
+category = "target_constant"
+reason = "Targets E(2^k) stretches: fixed-multiplicity Lambert collisions and ternary digit deficit"
+
+[[entry]]
+id = "GF-118"
+category = "target_constant"
+reason = "Target E(4): charged run lengths give D+ <= 1989/2000"
+
+[[entry]]
+id = "GF-119"
+category = "transfer_tool"
+reason = "Two positive-frequency words exclude one periodic template: finite-pattern exclusion"
+
+[[entry]]
+id = "GF-120"
+category = "target_constant"
+reason = "Target BC-09: growing-window reset bounds and paired rational laws for ln 2"
+
+[[entry]]
+id = "GF-121"
+category = "target_constant"
+reason = "Target BC-16: growing factorial-block digit counts and common-lift obstruction for e"
+
+[[entry]]
+id = "GF-122"
+category = "transfer_tool"
+reason = "Quadratic exceptional loss in arithmetic word collision transfer"
+
+[[entry]]
+id = "GF-123"
+category = "limitation"
+reason = "Zero marked disagreement at positive entropy for Taylor-atanh clocks (BA-60)"
+
+[[entry]]
+id = "GF-124"
+category = "target_constant"
+reason = "Target E_+(8): absolute far-tail cleaning at signed Lambert midpoint sites"
+
+[[entry]]
+id = "GF-125"
+category = "target_constant"
+reason = "Target 1/alpha(2,3): growing-harmonic resonance of the binary Stoneham reciprocal"
+
+[[entry]]
+id = "GF-126"
+category = "representation_synthesis"
+reason = "Quantitative joint discrepancy in a computably presented cap-two field"
+
+[[entry]]
+id = "GF-127"
+category = "target_constant"
+reason = "Target BC-37: reconstructed positive lower word frequencies for E(2) in moving windows"
+
+[[entry]]
+id = "GF-128"
+category = "target_constant"
+reason = "Target E_+(8): completed signed Lambert words from the reconstructed marked prime sieve"
+
+[[entry]]
+id = "GF-129"
+category = "target_constant"
+reason = "Targets sqrt 2, sqrt 3, phi: all-shift norm products and ground-return congruences"
+
+[[entry]]
+id = "GF-130"
+category = "target_constant"
+reason = "Target BC-08: certified decimal-7 clock disagreements and agreement control for pi"
+
+[[entry]]
+id = "GF-131"
+category = "transfer_tool"
+reason = "Complete-window spacer transfer for positive power-radix word frequencies"
+
+[[entry]]
+id = "GF-132"
+category = "target_constant"
+reason = "Targets weighted squarefree Lambert series F_{b,k}: fixed digit-sum deficit"
+
+[[entry]]
+id = "GF-133"
+category = "limitation"
+reason = "Uniform short-window full support with zero strong dimension: positivity does not give information (BA-62)"
+
+[[entry]]
+id = "GF-134"
+category = "target_constant"
+reason = "Targets E(2^k), E_+(2^k), E_odd(2^k): completed words at every dyadic stretch"
+
+[[entry]]
+id = "GF-135"
+category = "target_constant"
+reason = "Target E^*(2^k): one-one words and strict power-radix discrepancy"
+
+[[entry]]
+id = "GF-136"
+category = "transfer_tool"
+reason = "Many-source collisions for weighted prime counts and ordinary divisor bits"
+
+[[entry]]
+id = "GF-137"
+category = "limitation"
+reason = "Truncated prime-count information and obstruction to two exact marks (BA-63)"
+
+[[entry]]
+id = "GF-138"
+category = "target_constant"
+reason = "Target BC-09: sharper dyadic Taylor exclusion exponent 3.376665 and signed-mean criterion"
+
+[[entry]]
+id = "GF-139"
+category = "target_constant"
+reason = "Target BC-16: strictly internal factorial pairs across two power-radix schedules"
+
+[[entry]]
+id = "GF-140"
+category = "transfer_tool"
+reason = "Sharp finite mass envelope for heterogeneous marked list capacities"
+
+[[entry]]
+id = "GF-141"
+category = "transfer_tool"
+reason = "Information invariance for rational stages with either error sign (signed rational stages)"
+
+[[entry]]
+id = "GF-142"
+category = "target_constant"
+reason = "Target F_{b,k}: many-source collision and occupancy force long-zero words"
+
+[[entry]]
+id = "GF-143"
+category = "transfer_tool"
+reason = "Quantitative power-radix guards for signed Lambert translates of normal numbers"
+
+[[entry]]
+id = "GF-144"
+category = "target_constant"
+reason = "Target E(4): weighted short-window discrepancy bound"
+
+[[entry]]
+id = "GF-145"
+category = "limitation"
+reason = "Signed budget countermodel and exact octal test for the E_+(8) marginal"
+
+[[entry]]
+id = "GF-146"
+category = "target_constant"
+reason = "Target BC-22: reduced Markov-Apery denominator rate for zeta(3) on a density-one set"
+
+[[entry]]
+id = "GF-147"
+category = "target_constant"
+reason = "Targets quadratic orbits: full signed return blocks bound later outgoing gaps"
+
+[[entry]]
+id = "GF-148"
+category = "target_constant"
+reason = "Target BC-08: native hexadecimal BBP holds, crossings and arithmetic limitation for pi"
+
+[[entry]]
+id = "GF-149"
+category = "target_constant"
+reason = "Targets BC-16/BC-17: all-radix subword-complexity lower bounds for e and 1/e"
+
+[[entry]]
+id = "GF-150"
+category = "representation_synthesis"
+reason = "Higher-moment discrepancy bounds and computable coefficient type in cap-two fields"
+
+[[entry]]
+id = "GF-151"
+category = "representation_synthesis"
+reason = "Adaptive all-prime normal constructions below complete orbit periods"
+
+[[entry]]
+id = "GF-152"
+category = "representation_synthesis"
+reason = "Direct rectangle moments remove harmonic logarithms in a cap-two field"
+
+[[entry]]
+id = "GF-153"
+category = "limitation"
+reason = "Euler residue tests on consecutive factorial zero blocks: packet cannot be excluded (BA-64)"
+
+[[entry]]
+id = "GF-154"
+category = "target_constant"
+reason = "Target 1/alpha(2,3): fixed-frequency reciprocal Stoneham shadows at moving moduli"
+
+[[entry]]
+id = "GF-155"
+category = "limitation"
+reason = "Limits of reciprocal Lambert coefficient recovery and modular depth controls (BA-69)"
+
+[[entry]]
+id = "GF-156"
+category = "target_constant"
+reason = "Target BC-09: sharper entropy ceiling for the marked Taylor-atanh clock"
+
+[[entry]]
+id = "GF-157"
+category = "transfer_tool"
+reason = "Same-window rational-affine transfer of positive lower word frequencies"
+
+[[entry]]
+id = "GF-158"
+category = "target_constant"
+reason = "Target E^*(2^k): strict upper discrepancy for rational-affine images"
+
+[[entry]]
+id = "GF-159"
+category = "transfer_tool"
+reason = "Exact simultaneous-word constraints on rational-affine circle images"
+
+[[entry]]
+id = "GF-160"
+category = "representation_synthesis"
+reason = "Seventh cyclotomic triple: all-prefix digit laws, one-frequency range [1/6,7/18], dimensions 1/3 and 7/9"
+
+[[entry]]
+id = "GF-161"
+category = "representation_synthesis"
+reason = "Exact dimension spectrum for Euler translates of the resonant triple"
+
+[[entry]]
+id = "GF-162"
+category = "transfer_tool"
+reason = "Sharp normalized word floors and entropy for stationary laws"
+
+[[entry]]
+id = "GF-163"
+category = "transfer_tool"
+reason = "Quantitative normality from rational-grid arithmetic remainders: y+qE_b has D_N=O((log N)^{-1/2})"
+
+[[entry]]
+id = "GF-164"
+category = "target_constant"
+reason = "Target E(4): sharper all-prefix upper discrepancy bound"
+
+[[entry]]
+id = "GF-165"
+category = "transfer_tool"
+reason = "Raw Lambert window concentration and unbounded stationary carries"
+
+[[entry]]
+id = "GF-166"
+category = "target_constant"
+reason = "Target E^*(2^k): squarefree Lambert word unions with several separated ones"
+
+[[entry]]
+id = "GF-167"
+category = "transfer_tool"
+reason = "Joint bounded-width exact arrival clusters under harmonic lattice hypotheses"
+
+[[entry]]
+id = "GF-168"
+category = "transfer_tool"
+reason = "Exact dyadic Lambert prefix tests and common borrow statistic"
+
+[[entry]]
+id = "GF-169"
+category = "representation_synthesis"
+reason = "Moving-window joint rectangle discrepancy in a selected cap-two field"
+
+[[entry]]
+id = "GF-170"
+category = "cancellation_rationalization"
+reason = "Exact 3-adic contact of normalized reciprocal Lambert coefficients"
+
+[[entry]]
+id = "GF-171"
+category = "target_constant"
+reason = "Target BC-09: growing-denominator binary phase exclusions for ln 2"
+
+[[entry]]
+id = "GF-172"
+category = "target_constant"
+reason = "Target BC-09: successive-packet restrictions for the Taylor-atanh comparison"
+
+[[entry]]
+id = "GF-173"
+category = "target_constant"
+reason = "Target BC-16: restricted-denominator approximation to e and paired factorial schedules"
+
+[[entry]]
+id = "GF-174"
+category = "target_constant"
+reason = "Target BC-08: exact binary valuations of native BBP prefixes of pi"
+
+[[entry]]
+id = "GF-175"
+category = "target_constant"
+reason = "Target BC-22: exact quadratic return valuations and binary layers of Apery prefix differences"
+
+[[entry]]
+id = "GF-176"
+category = "target_constant"
+reason = "Target E_+(2^k): simple nonnormality for k>=78 and asymptotic 1/3 digit law"
+
+[[entry]]
+id = "GF-177"
+category = "representation_synthesis"
+reason = "Exact classification of cyclotomic finite-state dimension pairs; order-2-normal nonnormal witness"
+
+[[entry]]
+id = "GF-178"
+category = "target_constant"
+reason = "Targets E(4), E(8), E(16): sharper binary upper discrepancy bounds"
+
+[[entry]]
+id = "GF-179"
+category = "representation_synthesis"
+reason = "All-length moving-window joint rectangle discrepancy in a selected cap-two field"
+
+[[entry]]
+id = "GF-180"
+category = "transfer_tool"
+reason = "Cap-with-overflow marked carry closure and finite-window overflow bounds"
+
+[[entry]]
+id = "GF-181"
+category = "transfer_tool"
+reason = "Square-root rational-grid translation bound, lossless Bernoulli floor transfer, length-13 affine witness"
+
+[[entry]]
+id = "GF-182"
+category = "target_constant"
+reason = "Targets BC-09/BC-11: opposite-sign same-prime binary bounds for ln 2 and CR-07 tail obstruction"
+
+[[entry]]
+id = "GF-183"
+category = "target_constant"
+reason = "Targets BC-16/BC-17/BC-18/BC-44: restricted-denominator approximation to e, 1/e, e^2 and Cahen"
+
+[[entry]]
+id = "GF-184"
+category = "target_constant"
+reason = "Targets BC-22/BC-08: mod-2^t Apery step laws and BBP/Apery prime-erasure obstructions"
+
+[[entry]]
+id = "GF-185"
+category = "limitation"
+reason = "Quantitative ordinary Lambert concentration; zero-carry bundle and transition-floor barriers (BA-70, BA-71)"
+
+[[entry]]
+id = "GF-186"
+category = "target_constant"
+reason = "Target E^*(2): squarefree exponential gap law and critical E^*(2) carry seam"
+
+[[entry]]
+id = "GF-187"
+category = "limitation"
+reason = "Reciprocal Stoneham packet distinctness: partial-modulus coherent-lift obstruction (BA-74)"
+
+[[entry]]
+id = "GF-188"
+category = "target_constant"
+reason = "Target E_+(2^k): binary simple nonnormality for k>=20, signed-floor carry conservation"
+
+[[entry]]
+id = "GF-189"
+category = "target_constant"
+reason = "Targets E^*(2), E(4), E(8), E(16): critical E^*(2) seam resolved, Gaussian raw counts"
+
+[[entry]]
+id = "GF-190"
+category = "representation_synthesis"
+reason = "Arbitrary-order normality with prescribed rational cyclotomic dimensions and discrepancy locking"
+
+[[entry]]
+id = "GF-191"
+category = "representation_synthesis"
+reason = "Unified marked arithmetic point-process theorem and full real proportion spectrum [0,1]"
+
+[[entry]]
+id = "GF-192"
+category = "transfer_tool"
+reason = "Weighted Cauchy-Schwarz translation bound past Morse-Hedlund; floor-free carry hierarchy convergence"
+
+[[entry]]
+id = "GF-193"
+category = "target_constant"
+reason = "Target gamma (not in roster): Vacca-harmonic identity, 2-adic valuation and top-shell obstruction"
+
+[[entry]]
+id = "GF-194"
+category = "target_constant"
+reason = "Targets BC-09/BC-16/BC-17/BC-22: fourth ln 2 clock, prime 79 for e, transverse BBP projection, Apery shell tree"
+
+[[entry]]
+id = "GF-195"
+category = "target_constant"
+reason = "Target BC-44: Cahen-Sylvester Farey-neighbor resonance and doubling-chain barrier"
+
+[[entry]]
+id = "GF-196"
+category = "limitation"
+reason = "Phase 37 structural barriers BA-75..BA-79: signed marginal relaxation, harmonic top shell, Cahen doubling, GGPY non-transfer, seam-run necessity"
+
+[[entry]]
+id = "LS-01"
+category = "representation_synthesis"
+reason = "Dichotomy: finite-support localized logarithm sum over smooth indices is normal or has discrepancy bounded below"
+
+[[entry]]
+id = "LS-02"
+category = "cancellation_rationalization"
+reason = "Exact discrepancy from persistent p-adic cancellation at every order in the localized log"
+
+[[entry]]
+id = "LS-03"
+category = "cancellation_rationalization"
+reason = "Persistent failed cancellation regions are Lebesgue-null; supports unsigned normality at the selected prime"
+
+[[entry]]
+id = "LS-04"
+category = "representation_synthesis"
+reason = "Template: two-generator localized logarithms with discrepancy 1/log log N"
+
+[[entry]]
+id = "LS-05"
+category = "representation_synthesis"
+reason = "Template: rational polynomial weights on the two-generator support q^a c^j"
+
+[[entry]]
+id = "LS-06"
+category = "cancellation_rationalization"
+reason = "Finite-depth termination of the order-s certificate on two-prime full supports"
+
+[[entry]]
+id = "LS-07"
+category = "cancellation_rationalization"
+reason = "Finite-depth termination of the certificate at large order for every finite prime set"
+
+[[entry]]
+id = "LS-08"
+category = "limitation"
+reason = "Counterexample at order two: a deeply failed cell need not clear the prime; depth rule fails"
+
+[[entry]]
+id = "LS-09"
+category = "representation_synthesis"
+reason = "Joint rectangle frequencies at distinct localized orders on a common smooth support"
+
+[[entry]]
+id = "LS-10"
+category = "cancellation_rationalization"
+reason = "Computable common certificate depth for positive error: effective cancellation test"
+
+[[entry]]
+id = "MW-01"
+category = "representation_synthesis"
+reason = "Classification of full-support rational polynomial weights: normal iff r<s and an off-radix prime exists"
+
+[[entry]]
+id = "MW-02"
+category = "representation_synthesis"
+reason = "Masks retaining late powers of an off-radix prime on smooth supports are normal"
+
+[[entry]]
+id = "MW-03"
+category = "representation_synthesis"
+reason = "Arbitrary masks on a single prime-power axis are normal iff the mask is infinite"
+
+[[entry]]
+id = "MW-04"
+category = "representation_synthesis"
+reason = "Dense polynomial weights on power intervals c^j <= n < c^{j+1} are normal (telescoping reduction)"
+
+[[entry]]
+id = "MW-05"
+category = "representation_synthesis"
+reason = "Periodic weights on power intervals reduce to a finite cyclic test"
+
+[[entry]]
+id = "MW-06"
+category = "limitation"
+reason = "Nonzero periodic weights with a vanishing phase give a nonnormal value: failure case of MW-05"
+
+[[entry]]
+id = "MW-07"
+category = "representation_synthesis"
+reason = "Rational-weight series with exact limiting discrepancy 2/3: prescribed-discrepancy template"
+
+[[entry]]
+id = "MW-08"
+category = "representation_synthesis"
+reason = "Joint uniformity at distinct orders on a common mask"
+
+[[entry]]
+id = "MW-09"
+category = "cancellation_rationalization"
+reason = "Which rational weights keep finitely many denominator primes: tests pole survival before summation"
+
+[[entry]]
+id = "MW-10"
+category = "representation_synthesis"
+reason = "Finite cycle test for sparse signed periodic weights on a prime-power axis"
+
+[[entry]]
+id = "OP-01"
+category = "transfer_tool"
+reason = "Exact limiting discrepancy spectrum for addition: triple (alpha,beta,gamma) iff inequalities"
+
+[[entry]]
+id = "OP-02"
+category = "representation_synthesis"
+reason = "Uniform cubic realization of every admissible addition triple with algebraically independent inputs"
+
+[[entry]]
+id = "OP-03"
+category = "transfer_tool"
+reason = "Spectrum of any finite family of summands and their sum"
+
+[[entry]]
+id = "OP-04"
+category = "transfer_tool"
+reason = "Finite rational forms: joint discrepancy spectra of rational matrix rows"
+
+[[entry]]
+id = "OP-05"
+category = "transfer_tool"
+reason = "Translation deficits form finite and asymptotic pseudometrics (information geometry hook)"
+
+[[entry]]
+id = "OP-06"
+category = "transfer_tool"
+reason = "Rational scalar ring and fixed-point lifts for the numerical-preserver kernel"
+
+[[entry]]
+id = "OP-07"
+category = "transfer_tool"
+reason = "Boundary spectrum and inverse inequality for integer dilation"
+
+[[entry]]
+id = "OP-08"
+category = "cancellation_rationalization"
+reason = "Exact prime-power grid inside a complete rational orbit: p-primary grid of a prefix"
+
+[[entry]]
+id = "OP-09"
+category = "representation_synthesis"
+reason = "Normal Liouville series retaining every odd prime"
+
+[[entry]]
+id = "OP-10"
+category = "representation_synthesis"
+reason = "Full-support series with superpolynomial denominators that are still normal"
+
+[[entry]]
+id = "OP-11"
+category = "limitation"
+reason = "Superpolynomial rational periods for actual Taylor prefixes of ln 2 (BA-10)"
+
+[[entry]]
+id = "OP-12"
+category = "representation_synthesis"
+reason = "Two numerical preservers whose product b^r/(b^r-1) is outside the kernel; sharp missing-digit rates"
+
+[[entry]]
+id = "OP-13"
+category = "cancellation_rationalization"
+reason = "Horizontal logarithm rows: combination is a numerical preserver iff coefficients and constant are dyadic"
+
+[[entry]]
+id = "OP-14"
+category = "representation_synthesis"
+reason = "Normality of the flagship cubic-schedule square and quadratic forms"
+
+[[entry]]
+id = "OP-15"
+category = "representation_synthesis"
+reason = "Every polynomial on rapidly varying power schedules is normal"
+
+[[entry]]
+id = "OP-16"
+category = "representation_synthesis"
+reason = "Polynomial-normal algebra with separated pole depths on one prime"
+
+[[entry]]
+id = "OP-17"
+category = "representation_synthesis"
+reason = "Polynomial-normal algebra on distinct retained primes (algebraically independent generators)"
+
+[[entry]]
+id = "OP-18"
+category = "representation_synthesis"
+reason = "Quantitative joint box distribution from an algebraic direction on a cubic schedule"
+
+[[entry]]
+id = "OP-19"
+category = "cancellation_rationalization"
+reason = "Earliest positive dyadic group containing a prime-index log term: exact completion index"
+
+[[entry]]
+id = "OP-20"
+category = "cancellation_rationalization"
+reason = "Mean denominator loss in the shifted binary Taylor series is O(X^{3/7})"
+
+[[entry]]
+id = "OP-21"
+category = "cancellation_rationalization"
+reason = "Wieferich bands: exact retained prime powers in log and dilog prefixes"
+
+[[entry]]
+id = "OP-22"
+category = "limitation"
+reason = "Moving-tail and period obstruction for the signed Euler-Mahler transform of ln 2"
+
+[[entry]]
+id = "ST-01"
+category = "representation_synthesis"
+reason = "Universal template: every nonconstant rational polynomial in the Stoneham value alpha(b,p^e), p odd off-radix, is normal in radix b"
+
+[[entry]]
+id = "ST-02"
+category = "representation_synthesis"
+reason = "Universal template: products of Stoneham values on one odd-prime axis with arbitrary dilations m_i and strides e_i are normal in radix b"
+
+[[entry]]
+id = "ST-03"
+category = "cancellation_rationalization"
+reason = "Exact reduced-denominator profile of the binary Stoneham square: surviving-pole bookkeeping that feeds normality of alpha(2,3)^2"
+
+[[entry]]
+id = "ST-04"
+category = "representation_synthesis"
+reason = "Template: rational combinations of single-axis Stoneham monomials with a unique leading monomial are normal"
+
+[[entry]]
+id = "ST-05"
+category = "representation_synthesis"
+reason = "Joint uniform distribution of distinct Stoneham powers: multivariate normality template"
+
+[[entry]]
+id = "ST-06"
+category = "target_constant"
+reason = "Target BC-50 (alpha(2,3)alpha(2,5)): discrepancy below one and irrationality; normality stays open"
+
+[[entry]]
+id = "ST-07"
+category = "target_constant"
+reason = "Arithmetic nature (transcendence) of the BC-50 product of two independent Stoneham numbers; says nothing about digits"
+
+[[entry]]
+id = "ST-08"
+category = "representation_synthesis"
+reason = "Single Stoneham components T_{b,c,m} with odd parameter and their integer multiples are normal"
+
+[[entry]]
+id = "ST-09"
+category = "representation_synthesis"
+reason = "Polynomially spaced insertions added to a Stoneham base value preserve binary normality"
+
+[[entry]]
+id = "ST-10"
+category = "not_presently_relevant"
+reason = "Ternary word-complexity measurement of the binary Stoneham number; cross-radix statistic with no bearing on inverse representation"
+
+[[entry]]
+id = "ST-11"
+category = "representation_synthesis"
+reason = "Universal template: polynomial images and joint powers of alpha(b,c) for every coprime c>2 are normal in radix b"
+
+[[entry]]
+id = "ST-12"
+category = "representation_synthesis"
+reason = "Parameter-two Stoneham square is normal in odd radix b>=3 with exact prefix denominators"
+
+[[entry]]
+id = "ST-13"
+category = "representation_synthesis"
+reason = "Parameter two: every rational polynomial of odd prime-power degree is normal"
+
+[[entry]]
+id = "ST-14"
+category = "target_constant"
+reason = "Target BC-50: kernel-verified bound limsup D_N <= 27/40 for the two-prime product"
+
+[[entry]]
+id = "ST-15"
+category = "cancellation_rationalization"
+reason = "Exact prefix tests and persistent denominator loss on two prime axes; the cancellation ledger of the BC-50 product"
+
+[[entry]]
+id = "ST-16"
+category = "representation_synthesis"
+reason = "Tied leading degrees with divisible coefficients: normality of combinations beyond the unique-leader case"
+
+[[entry]]
+id = "ST-17"
+category = "limitation"
+reason = "Radix change: Stoneham polynomial images are nonnormal in radix b^a c once a is large; radix-sensitivity limit"
+
+[[entry]]
+id = "ST-18"
+category = "transfer_tool"
+reason = "Power-saving discrepancy transfer for odd-prime Stoneham polynomials (effective rate)"
+
+[[entry]]
+id = "ST-19"
+category = "cancellation_rationalization"
+reason = "Exact prefix denominators of parameter-two quadratics; cancellation bookkeeping for the quadratic template"
+
+[[entry]]
+id = "ST-20"
+category = "representation_synthesis"
+reason = "Iff-criterion for normality of every rational quadratic in alpha(b,2) with discrepancy bounds"
+
+[[entry]]
+id = "ST-21"
+category = "transfer_tool"
+reason = "Exact upper discrepancy as an empirical mixture of rational cycles: converts cycle data to D+"
+
+[[entry]]
+id = "ST-22"
+category = "limitation"
+reason = "Two resonant radix classes where shifted-square denominators lose depth; boundary of the quadratic criterion"
+
+[[entry]]
+id = "ST-23"
+category = "representation_synthesis"
+reason = "Parameter two: every degree-four rational polynomial image is normal"
+
+[[entry]]
+id = "ST-24"
+category = "representation_synthesis"
+reason = "Parameter two: polynomial normality in degrees 3 through 15 with joint powers"
+
+[[entry]]
+id = "ST-25"
+category = "target_constant"
+reason = "Target BC-50: sharper kernel-verified bound 143881/250000 on the product"
+
+[[entry]]
+id = "ST-26"
+category = "target_constant"
+reason = "Target BC-50: certified numerical density of simultaneous top-power failures"
+
+[[entry]]
+id = "ST-27"
+category = "cancellation_rationalization"
+reason = "Joint denominator losses at arbitrary depths on two prime axes; cancellation depth ledger for BC-50"
+
+[[entry]]
+id = "ST-28"
+category = "transfer_tool"
+reason = "Power-saving discrepancy transfer for coprime Stoneham parameters; the rate used by GF-163/GF-181"
+
+[[entry]]
+id = "ST-29"
+category = "target_constant"
+reason = "Target BC-50: removal of full rectangles lowers the discrepancy bound to 0.37048"
+
+[[entry]]
+id = "ST-30"
+category = "representation_synthesis"
+reason = "Parameter-two quadratic: functional equation, transcendence, 2-adic isometry and recurrence for the template"
+
+[[entry]]
+id = "ST-31"
+category = "representation_synthesis"
+reason = "Parameter two: polynomial normality degrees 3..120 plus seven infinite cyclic-descent families"
+
+[[entry]]
+id = "ST-32"
+category = "target_constant"
+reason = "Target BC-50: discrepancy within 2.85e-10 of 4/11 and iterated-log sparsity"
+
+[[entry]]
+id = "ST-33"
+category = "representation_synthesis"
+reason = "Parameter two: least orbit order, degree 128 and sixteen infinite normal families"
+
+[[entry]]
+id = "ST-34"
+category = "transfer_tool"
+reason = "Plateau-cycle spectra turn parameter-two quadratics into explicit D+ bounds below 1/4"
+
+[[entry]]
+id = "ST-35"
+category = "limitation"
+reason = "Zero-slack 4/11 empirical-mixture reduction for mixed-prime products (BA-49): 4/11 cannot be improved by this method"
+
+[[entry]]
+id = "SY-01"
+category = "cancellation_rationalization"
+reason = "Denominators of shifted valuation-scheduled prefixes: exact pole bookkeeping"
+
+[[entry]]
+id = "SY-02"
+category = "representation_synthesis"
+reason = "All-prefix normality switch for valuation-scheduled series: s=0 maximal discrepancy, s>0 normal"
+
+[[entry]]
+id = "SY-03"
+category = "representation_synthesis"
+reason = "Cubic positive expansions prescribing any limiting discrepancy delta in [0,1]"
+
+[[entry]]
+id = "SY-04"
+category = "transfer_tool"
+reason = "Sharp worst-case change of finite discrepancy under translation: 1 - D(z)"
+
+[[entry]]
+id = "SY-05"
+category = "representation_synthesis"
+reason = "Liouville numbers with prescribed limiting discrepancy"
+
+[[entry]]
+id = "SY-06"
+category = "representation_synthesis"
+reason = "Positive sum over infinitely many denominator primes with discrepancy 1/sqrt(log N)"
+
+[[entry]]
+id = "SY-07"
+category = "cancellation_rationalization"
+reason = "Rationalization: every positive real is a sum of positive rational multiples of any positive sequence"
+
+[[entry]]
+id = "SY-08"
+category = "representation_synthesis"
+reason = "Explicit decompositions of ln 2 and pi into geometric rays with jointly uniform components"
+
+[[entry]]
+id = "SY-09"
+category = "cancellation_rationalization"
+reason = "Exact regrouping of the ln 2 Taylor series by p-free part into geometric rays"
+
+[[entry]]
+id = "SY-10"
+category = "cancellation_rationalization"
+reason = "Completion delay for positive dyadic Taylor groups: unfinished-group aggregate retains odd denominator"
+
+[[entry]]
+id = "SY-11"
+category = "cancellation_rationalization"
+reason = "Geometric grouping into weighted finite groups; positive rational state corrections"
+
+[[entry]]
+id = "SY-12"
+category = "transfer_tool"
+reason = "Finite circle bound for sparse translations: addition of sparse terms"
+
+[[entry]]
+id = "SY-13"
+category = "representation_synthesis"
+reason = "Prescribing limit sets of orbit measures with positive rational insertions"
+
+[[entry]]
+id = "SY-14"
+category = "limitation"
+reason = "Differential-algebra limit on finite functional constructions from lacunary rays (BA-11)"
+
+[[entry]]
+id = "SY-15"
+category = "cancellation_rationalization"
+reason = "Finite positive dyadic groups for the ln 2 series; no dyadic finite groups exist for the factorial series of e"
+
+[[entry]]
+id = "SY-16"
+category = "transfer_tool"
+reason = "Quantitative convergence exponents on polynomial insertion schedules"
+
+[[entry]]
+id = "SY-17"
+category = "representation_synthesis"
+reason = "Polynomial and linear images of factorial and power-schedule synthetic series are normal"
+
+[[entry]]
+id = "SY-18"
+category = "representation_synthesis"
+reason = "Positive two-axis product with a surviving first prime at every cutoff"
+
+[[entry]]
+id = "SY-19"
+category = "representation_synthesis"
+reason = "Normal Liouville family on factorial schedules"
+
+[[entry]]
+id = "SY-20"
+category = "not_presently_relevant"
+reason = "Single certified upper-discrepancy number for the square of one synthetic example; reusable rule already in ST-28/SY-16"
+
+[[entry]]
+id = "SY-21"
+category = "cancellation_rationalization"
+reason = "Reduced denominator rates for BBP (3/2) and Bellard (1) prefixes"
+
+[[entry]]
+id = "SY-22"
+category = "cancellation_rationalization"
+reason = "Chebyshev approximations to shifted pi from fixed arctangent identities"
+
+[[entry]]
+id = "SY-23"
+category = "cancellation_rationalization"
+reason = "Linear shadowing windows for shifted pi on odd rational grids"
+
+[[entry]]
+id = "SY-24"
+category = "transfer_tool"
+reason = "Sharp translation rates for multiplicative Lambert families"
