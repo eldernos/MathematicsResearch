@@ -1,9 +1,9 @@
 # Phase 39 · Track E · Moment cancellation in logarithm prefixes
 
 **Paper proof.** A five-term dyadic identity for $\ln 2$ cancels the first
-power moment and has exact odd-denominator rate $1/6$ per bit of absolute
-precision. Its shifted radix depth has limsup $1$ per bit. Both rates
-strictly improve on the Phase 38 common-cutoff identities I3 and I5. For
+power moment and has exact odd-denominator rate $1/6$ nats per bit of absolute
+precision ($\approx 0.240$ bits per bit). Its shifted radix depth has limsup $1$ per bit. Both asymptotic rates
+strictly improve on the Phase 38 common-cutoff identities I3 and I5 (the finite sample at $N=96$ shows 16 vs 15 odd bits for I5, so the odd-bit advantage over I5 is asymptotic). For
 arbitrary cancellation order $r$, there are identities on exactly $r+1$
 nodes, the smallest possible support. A separate, uniformly contracting
 family with growing $r$ achieves sublinear odd-denominator cost and has
@@ -229,7 +229,7 @@ a native zero-linear-depth control such as CC-01 while matching its
 zero linear-depth rate. This assertion concerns common Taylor cutoffs.
 [CC-01 registry](../../docs/registry/CC.toml)
 
-The odd-denominator example in `2 illustrates the role of the hypothesis.
+The odd-denominator example in §2 illustrates the role of the hypothesis.
 It has $\kappa=\log_2(7/5)$ and zero **actual** shifted depth for
 all sufficiently large $M$, since $v_2(\operatorname{den}P_M)
 \le\log_2 M$. Its nonzero Taylor terms occur at every even index, with
@@ -237,7 +237,7 @@ positive sign. Hence $\alpha=1/2$, and (3)–(4) give an odd rate limsup
 $(1/2+\ln7)/\kappa$, charging the fixed odd axis.
 
 **Paper proof and finite certificate.** The unique five-term grid
-identity in `2 is
+identity in §2 is
 ```math
  2=(63/64)^{44}(15/16)^{-2}(35/32)^2(7/8)^{-46}(9/8)^{-43}.
  \tag{6}
@@ -370,7 +370,7 @@ the slope gap of at least one between the deepest node and all others
 dominates these coefficient valuations. Thus
 $v_2(s_n)=v_2(a_*)-K n$ there. For $n<M/2$, the denominator
 depth of $s_n/n$ is at most $KM/2+O(r^3+\log M)$.
-The alignment argument of `3 applies to the remaining terms, so
+The alignment argument of §3 applies to the remaining terms, so
 ```math
  e=K M+v_2(M)-v_2(a_*)-N=\Theta(rN).
 ```
@@ -384,7 +384,7 @@ would miss the main cost of this construction.
 **Paper proof.** There is a fixed band of proportional length in
 every fixed identity, because some $P_h\ne0$. In the growing
 family the surviving primes include a positive proportion in
-$(M/(2L+1),M/L]$, by the logarithmic count in `4.
+$(M/(2L+1),M/L]$, by the logarithmic count in §4.
 For either case let $X$ be the upper endpoint of such an interval
 and $\Pi=\operatorname{ord}_q(2)$. For a common local order $d$
 the primes divide $2^d-1$, so there are $O(d/\log X)$ possibilities
@@ -455,9 +455,9 @@ joint clearing bounds apply to a broader kernel problem than the
 common Taylor cutoff. The shared Frobenius congruence and
 fixed-schedule positive-denominator mechanism are prior work.
 The low-order subtraction of canceled prime mass also has a direct
-precedent in the fixed unbalanced trace formula of Phase 16 `2:
+precedent in the fixed unbalanced trace formula of Phase 16 §2:
 when its clock reduces to a common index, the integral of $x^{-2}$
-over the nonzero bands becomes the sum in `1. Its proof already uses
+over the nonzero bands becomes the sum in §1. Its proof already uses
 a consecutive-prefix difference for a 2-adic limsup lower bound.
 The extension here is an exact odd-band limit for arbitrary fixed
 rational weights and nodes off the denominator primes, systematic
@@ -465,7 +465,7 @@ moment synthesis and rank certificates, the two-cost witness, and
 uniform estimates with an increasing cancellation order.
 [GF-60 proof](../phase27/classical-expansion-discovery.md) ·
 [GF-72 proof](../phase28/classical-expansion-exploitation.md) ·
-[Phase 16 unbalanced trace proof](../phase16/nonflat-approximants.md#2-unbalanced-algebraic-trace-sources-m--a)
+[Phase 16 unbalanced trace proof](../phase16/nonflat-approximants.md)
 
 BA-04 is a **Lean-supported paper proof** about adaptive balanced
 algebraic trace sources evaluated at their homogeneous precision cutoffs.
