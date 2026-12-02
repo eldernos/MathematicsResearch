@@ -311,25 +311,34 @@ def dmin(L):
     return (L * L + 3 * L - 3) // (3 * L - 2)          # ceil(L^2/(3L-2))
 
 
-def arith_ok(p, r):
-    """DdSH-regime inequalities R1/R2 for radix with least prime factor r (window ratio r^2)"""
-    w = isqrt(4 * p) + 4
-    if r * r * w < p:
-        d = dmin((r * r - 1) * w)
-        if d * d // 4 < p - 1:
-            return False
-    L = ((r * r - 1) * p + r ** 3 - 1) // r ** 3 - 1      # ceil((r^2-1)p/r^3) - 1
+def p1_threshold(r):
+    """analytic R2 threshold P1(r) = ceil(36 r^6 / (r^2-1)^2): for p >= P1(r), ((r^2-1) p / (3 r^3))^2 >= 4 p"""
+    den = (r * r - 1) ** 2
+    return (36 * r ** 6 + den - 1) // den
+
+
+def r1_chain_ok(p, r):
+    """R1 chain: w >= 2*ceil(sqrt p)+4, L=(r^2-1)w, d=ceil(L^2/(3L-2)) satisfies floor(d^2/4) >= p-1 (exact integers)"""
+    s = isqrt(p - 1) + 1 if p > 1 else 1               # ceil(sqrt p)
+    w = 2 * s + 4
+    L = (r * r - 1) * w
     d = dmin(L)
-    return d * d // 4 >= p - 1
+    return d >= w + 1 and (d * d) // 4 >= p - 1
 
 
-def arith_threshold(r, top=60000):
-    """least P1 such that arith_ok holds for every prime p in [P1, top]"""
-    last_bad = 0
-    for p in primes_upto(top):
-        if p > 2 and not arith_ok(p, r):
-            last_bad = p
-    return last_bad + 1
+def r2_analytic_ok(p, r):
+    """R2 analytic inequality ((r^2-1) p)^2 >= 36 r^6 p, i.e. L/3 >= (r^2-1)p/(3 r^3) >= 2 sqrt p  (exact integers)"""
+    return ((r * r - 1) * p) ** 2 >= 36 * r ** 6 * p
+
+
+def r2_chain_ok(p, r):
+    """R2 chain at the worst case w = ceil(p/r^2) (r^2 w >= p, r w < p-1): L = r w - floor(w/r), d = ceil(L^2/(3L-2))"""
+    w = (p + r * r - 1) // (r * r)
+    if r * w >= p - 1:
+        return True                                    # regime R3
+    L = r * w - w // r
+    d = dmin(L)
+    return (d * d) // 4 >= p - 1
 
 
 def s3_pools():
@@ -344,37 +353,47 @@ def s3_pools():
         for w in range((p - 1) // 2, 4 * p):
             ok(pool_size(p, w) >= p - 1, "pool size >= p-1 p=%d w=%d" % (p, w))
             nchecks += 1
-    print("Thm 2.1 finite part: %d pool checks for the %d odd primes p<300" % (nchecks, len(prs)))
+    print("Thm 2.1 finite part: %d pool checks for the %d odd primes p<300 (analytically only p<P1(2)=256 is needed; 300 is a superset)" % (nchecks, len(prs)))
     key("S3_pool_checks", nchecks)
-    # (b) arithmetic part of the DdSH regime
-    arith = 0
-    for p in range(300, 200001):
-        ok(arith_ok(p, 2), "R1/R2 arithmetic p=%d" % p)
-        arith += 1
-    thr = {r: arith_threshold(r) for r in (2, 3, 5, 7)}
-    print("Thm 2.1 arithmetic part: R1/R2 inequalities floor(ceil(L^2/(3L-2))^2/4) >= p-1 for all %d integers 300<=p<=200000 (radix 2)" % arith)
-    print("least thresholds P1(r) such that the inequalities hold for every prime p in [P1, 60000]: %s" % sorted(thr.items()))
-    ok(thr[2] <= 300, "P1(2) <= 300")
+    # (b) arithmetic part of the DdSH regime: ALL-PRIME analytic argument, exact-integer sanity replay
+    P1 = {r: p1_threshold(r) for r in (2, 3, 5, 7)}
+    ok(P1 == {2: 256, 3: 411, 5: 977, 7: 1839}, "analytic thresholds P1(r) = ceil(36 r^6/(r^2-1)^2): %s" % P1)
+    ok(all(P1[r] <= 46 * r * r for r in (3, 5, 7)) and P1[2] == 256, "P1(r) <= 46 r^2 (r >= 3), P1(2) = 256")
     for r in (2, 3, 5, 7):
-        ok(thr[r] <= 60 * r * r, "P1(r) <= 60 r^2")
-        key("S3_P1_r%d" % r, thr[r])
+        ok(r2_analytic_ok(P1[r], r) and not r2_analytic_ok(P1[r] - 1, r), "P1(%d) is the least integer with the R2 analytic inequality" % r)
+    arith = 0
+    for r in (2, 3, 5, 7):
+        for p in primes_upto(200000):
+            if p > 2:
+                ok(r1_chain_ok(p, r), "R1 chain p=%d r=%d" % (p, r))
+                arith += 1
+                if p >= P1[r]:
+                    ok(r2_analytic_ok(p, r), "R2 analytic inequality p=%d r=%d" % (p, r))
+                    ok(r2_chain_ok(p, r), "R2 chain p=%d r=%d" % (p, r))
+                    arith += 2
+    print("Thm 2.1/4.1 arithmetic part: all-prime analytic argument (R1: d > w >= 2 sqrt p + 4; R2: d > (r^2-1)p/(3r^3) >= 2 sqrt p for p >= P1(r)); "
+          "exact-integer replay of both chains for r in {2,3,5,7} and all odd primes p <= 200000: %d checks" % arith)
+    print("analytic thresholds P1(r) = ceil(36 r^6/(r^2-1)^2): %s" % sorted(P1.items()))
+    for r in (2, 3, 5, 7):
+        key("S3_P1_r%d" % r, P1[r])
     key("S3_arith_checks", arith)
-    # (a') the same finite certificate for other radices / numerators (Thm 4.1 finite part)
+    # (a') the finite certificate F(b,u): pole primes p < P1(r) (Thm 4.1 finite part)
     gen = {}
     for (b, u) in ((3, 1), (3, 2), (4, 1), (5, 2), (6, 1), (10, 3), (12, 5)):
         r = least_prime_factor(b)
         cnt = 0
-        for p in primes_upto(thr[r] - 1):
+        for p in primes_upto(P1[r] - 1):
             if (b * u) % p == 0:
                 continue                                 # p | b is free, p | u has no pole for sigma = 1
-            for w in range(isqrt(4 * p), (p - 1) // r + 1):
+            wtop = (p - 1 + r - 1) // r                   # ceil((p-1)/r): R3 (r w >= p-1) starts here
+            for w in range(isqrt(4 * p), wtop):
                 ok(pool_cover(p, w, b, u), "pool covering b=%d u=%d p=%d w=%d" % (b, u, p, w))
                 cnt += 1
-            for w in range(max(1, (p - 1) // r), (p - 1) // r + 4 * r * r):
+            for w in range(wtop, wtop + 4 * r * r):
                 ok(pool_size(p, w, b) >= p - 1, "pool size b=%d p=%d w=%d" % (b, p, w))
                 cnt += 1
-        gen[(b, u)] = (r, thr[r], cnt)
-    print("Thm 4.1 finite part (b,u): (r, P1(r), #checks) = %s" % sorted(gen.items()))
+        gen[(b, u)] = (r, P1[r], cnt)
+    print("Thm 4.1 finite part F(b,u) (b,u): (r, P1(r), #checks) = %s" % sorted(gen.items()))
     key("S3_general_radix_checks", sum(v[2] for v in gen.values()))
     # (c) rho_pool(p): least rho such that every w>=rho has a covering pool (w >= p/2 is automatic)
     best = (0, 0)
@@ -388,7 +407,7 @@ def s3_pools():
                 rho = w + 1
         hist[rho] = hist.get(rho, 0) + 1
         ok(8 ** rho >= p, "counting lower bound: a pool of 3w elements has at most 8^w subset sums, p=%d" % p)
-        ok(rho <= ilog2(p) // 3 + 3, "rho_pool(p) <= floor(log2 p / 3) + 3 on the sample p=%d" % p)
+        ok(rho <= ilog2(p) // 3 + 3, "rho_pool(p) <= floor(floor(log2 p)/3) + 3 = floor(log2 p / 3) + 3 on the sample p=%d" % p)
         if rho > best[0]:
             best = (rho, p)
     print("rho_pool(p) for odd primes p<=1500: max %d at p=%d; histogram %s" % (best[0], best[1], sorted(hist.items())))
@@ -398,7 +417,10 @@ def s3_pools():
     # (d) single-target Z(p) and full-coverage C(p) radii for the universal sequence, p < 30000
     Zmax = (0, 0)
     Cmax = (0, 0)
-    ratio = (0, 0)
+    ratio = (0, 0, 0)                                    # (1000*C/floor(log2 p), p, C)
+    zfail = []                                           # primes where Z(p) > 1.5 log2 p   <=>  2^(2Z) > p^3
+    cfail = []                                           # primes where C(p) > 1.5 log2 p
+    zc = {}
     for p in primes_upto(30000):
         if p < 5:
             continue
@@ -415,17 +437,31 @@ def s3_pools():
                 C = R
                 break
         ok(Z is not None and C is not None and Z <= C, "radii p=%d" % p)
+        zc[p] = (Z, C)
         if Z > Zmax[0]:
             Zmax = (Z, p)
         if C > Cmax[0]:
             Cmax = (C, p)
         r = C * 1000 // ilog2(p)
         if r > ratio[0]:
-            ratio = (r, p)
+            ratio = (r, p, C)
+        if (1 << (2 * Z)) > p ** 3:
+            zfail.append(p)
+        if (1 << (2 * C)) > p ** 3:
+            cfail.append(p)
     print("single-target Z(p): max %d at p=%d; full coverage C(p) (all targets): max %d at p=%d, p<30000" % (Zmax + Cmax))
-    print("max C(p)/floor(log2 p) (per mille) %d at p=%d" % ratio)
+    print("max C(p)/floor(log2 p) = %d/1000 at p=%d (C=%d); this ratio is the finite maximum of C(p)/floor(log2 p), attained at the smallest primes" % ratio)
+    ok(zc[5] == (2, 4) and zc[7] == (6, 6), "exact radius pairs (Z,C): p=5 -> (2,4), p=7 -> (6,6)")
+    ok(7 in zfail and 5 in cfail and 7 in cfail, "the individual bounds Z(p), C(p) <= 1.5 log2 p FAIL (e.g. Z at p=7, C at p=5, 7): Z at p in %s, C at p in %s" % (zfail, cfail))
+    key("S3_Z_fail_count_p30000", len(zfail))
+    key("S3_C_fail_count_p30000", len(cfail))
+    key("S3_C_fail_last", cfail[-1])
+    ok((1 << (2 * Zmax[0])) <= Zmax[1] ** 3 and (1 << (2 * Cmax[0])) <= Cmax[1] ** 3,
+       "at their arguments the maxima satisfy max Z <= 1.5 log2(18539) and max C <= 1.5 log2(27919) (exact: 2^(2Z) <= p^3)")
+    print("primes with Z(p) > 1.5 log2 p: %s; primes with C(p) > 1.5 log2 p: %s" % (zfail, cfail))
     key("S3_Z_max_p30000", Zmax[0])
     key("S3_C_max_p30000", Cmax[0])
+    key("S3_C_over_floorlog_x1000_max", ratio[0])
     ok(Cmax[0] <= 3 * ilog2(30000), "C(p) = O(log p) on the sample")
 
 
@@ -588,6 +624,22 @@ def s4_constructions():
         M = max(max(G) for X, G, nh in stages_w if X <= Xstar)
         # M <= 64 N sqrt(N) + 64 N  <=>  (M - 64N)^2 <= 64^2 N^3 when M>64N
         ok(M <= 64 * N or (M - 64 * N) ** 2 <= 4096 * N ** 3, "M_N bound N=%d" % N)
+    # every N <= 1024 (not only powers of 4): M_N = max index of a group meeting [1,N]; X* = least power of 4 >= N
+    worst_ratio = (0, 0)
+    for N in range(1, 1025):
+        Xs_ = 1
+        while Xs_ < N:
+            Xs_ *= 4
+        ok(Xs_ < 4 * N, "X* < 4N, N=%d" % N)
+        MN = max(max(G) for X, G, nh in stages_w if min(G) <= N)
+        ok(all(X <= Xs_ for X, G, nh in stages_w if min(G) <= N), "only stages X <= X* meet [1,N], N=%d" % N)
+        T_ = Xs_ * (2 * isqrt(Xs_) + 4)
+        ok(MN <= 4 * T_, "M_N <= 4 T_X*, N=%d" % N)
+        ok(4 * T_ == 8 * Xs_ * isqrt(Xs_) + 16 * Xs_, "4T = 8 X^{3/2} + 16 X")
+        ok(MN <= 64 * N or (MN - 64 * N) ** 2 < 4096 * N ** 3, "M_N < 64 N^{3/2} + 64 N, N=%d" % N)
+        worst_ratio = max(worst_ratio, ((MN * 1000) // (64 * N * isqrt(N) + 64 * N), N))
+    print("every N in [1,1024]: M_N <= 4 T_{X*} and M_N < 64 N^{3/2} + 64 N in exact integers (largest M_N/(64N^{3/2}+64N) = %d/1000 at N=%d)" % worst_ratio)
+    key("S4_every_N_checked", 1024)
     Mw = {}
     for i in range(1, 6):
         N = 4 ** i
@@ -661,6 +713,7 @@ def s5_lower():
             c = sum((Fraction(1, m * (1 << m)) for m in S), Fraction(0))
             ok(c > 0 and c.numerator < bound, "numerator bounded by 2^k lcm(1..k), k=%d" % k)
             nset.add((c.numerator, tuple(S)))
+        ok(len(nset) == 1 << (k - 1), "exactly 2^(k-1) candidate subsets S containing 1 in [1,k], k=%d" % k)
         nums[k] = nset
     # identity check for primes p in (k, 400): p | num(c_S) iff modular subset sum vanishes
     checked = 0
@@ -706,7 +759,7 @@ def s5_lower():
     # (no PNT constant is used here; the integer-valued count of primes in (N-N/ln N, N] is replaced by a direct sieve)
     sp = primes_upto(1 << 16)
     for N in (1 << 10, 1 << 12, 1 << 14, 1 << 16):
-        Y = N - N // (ilog2(N) * 7 // 10)       # N(1 - 1/ln N) up to the integer approximation ln N ~ 0.7 log2 N
+        Y = N - N // (ilog2(N) * 7 // 10)       # integer cutoff Y = N - floor(N / floor(0.7 log2 N)); any integer Y <= N is admissible in the proof of Thm 3.1
         cnt = sum(1 for p in sp if Y < p <= N)
         # need cnt <= 2^(k-1) * (number of prime factors > Y of an integer < 2^k lcm(1..k))
         k = 2
@@ -717,7 +770,8 @@ def s5_lower():
             if (1 << (k - 1)) * fac_max >= cnt:
                 break
             k += 1
-        print("N=%6d: primes in (%d,%d] = %5d  -> window k >= %2d  (M_N >= %d, N log2 N = %d)" % (N, Y, N, cnt, k, Y * k, N * ilog2(N)))
+        print("N=%6d: integer cutoff Y=%d; primes in (Y,N] = %5d  -> window k >= %2d  (M_N >= min(Y^2, Y k) = %d, N log2 N = %d)" % (N, Y, cnt, k, Y * k, N * ilog2(N)))
+        ok(Y * k < Y * Y, "Y k < Y^2, so the bound is Y k")
         ok(Y * k <= N * ilog2(N), "lower bound below N log2 N (consistent)")
     key("S5_lower_bound_k_at_65536", k)
 
@@ -812,7 +866,44 @@ def s6_factorial():
                     fr = p ** e * Fraction(1, n * b ** n)
                     lhs = fr.numerator * pow(fr.denominator, -1, p) % p
                     ok(lhs == pow(m * pow(b, m, p) % p, -1, p), "general-b Fermat b=%d p=%d e=%d m=%d" % (b, p, e, m))
-    print("Fermat reduction p^e a_{p^e m} = (m b^m)^(-1) mod p for b in {3,5,6,10}: verified on a finite grid")
+    # (e2) lone poles at a prime l | u, l not dividing b, with l v_l(u) < sigma; the 3-adic valuation does not depend on b (3 does not divide b);
+    # convergent instances need u < b, so (u,b) = (3,4) is used together with the b = 2 control
+    for (bb, sg, exp_poles, expmin) in [(2, 5, [3, 9], -2), (4, 5, [3, 9], -2), (4, 4, [3], -1)]:
+        vals = {}
+        for n in range(1, 3000):
+            c = Fraction(3 ** n, n ** sg * bb ** n)
+            vals[n] = vp(c.numerator, 3) - vp(c.denominator, 3)
+        mn = min(vals.values())
+        ok(mn == expmin and [n for n, v in vals.items() if v == mn] == [3], "(u,b,sigma)=(3,%d,%d): unique minimum valuation %d at n = 3" % (bb, sg, expmin))
+        ok(all(vals[n] == n - sg * vp(n, 3) for n in range(1, 3000)), "v_3(3^n/n^%d) = n - %d v_3(n) (b=%d)" % (sg, sg, bb))
+        ok(sorted(n for n, v in vals.items() if v < 0) == exp_poles, "poles of 3^n/(n^%d %d^n) at l=3 occur only at n in %s" % (sg, bb, exp_poles))
+    for (l, v1, sig) in [(3, 1, 2), (3, 1, 3), (5, 1, 5), (3, 2, 6), (2, 1, 2), (3, 1, 4)]:
+        has = any(n * v1 - sig * vp(n, l) < 0 for n in range(1, 2000))
+        ok(has == (l * v1 < sig), "pole at l | u iff l v_l(u) < sigma: l=%d v=%d sigma=%d" % (l, v1, sig))
+    print("sigma >= 2: a prime l | u, l not dividing b, has poles iff l v_l(u) < sigma; (u,b,sigma) = (3,4,5) and (3,4,4): a lone pole at n = 3 (order 2, resp. 1) cannot be cancelled by any group, so NO partition exists")
+    # (e3) singleton factorial groups: {t} is Z[1/b]-integral iff every prime <= t divides b
+    for b in (2, 3, 4, 5, 6, 7, 10, 12, 30):
+        Pb = set(fac(b).keys())
+        tmax = 0
+        for t in range(0, 40):
+            fr = Fraction(1, fact_cache[t] * b ** t)
+            d = fr.denominator
+            for l in Pb:
+                while d % l == 0:
+                    d //= l
+            single_ok = (d == 1)
+            pr_ok = all(l in Pb for l in primes_upto(t)) if t >= 2 else True
+            ok(single_ok == pr_ok, "singleton {t=%d} is Z[1/b]-integral iff all primes <= t divide b=%d" % (t, b))
+            if single_ok:
+                tmax = t
+        key("S6_singleton_top_b%d" % b, tmax)
+    # (e4) b = 2: residues mod 8 used in the unconditional bound 9 for consecutive {2,3}-smooth pairs
+    for c in range(0, 60):
+        ok((3 ** c) % 8 in (1, 3), "3^c mod 8 in {1,3}")
+        if c % 2 == 1:
+            ok((3 ** c) % 8 == 3, "3^c = 3 mod 8 for odd c")
+    ok(all((2 ** a - 1) % 8 == 7 and (2 ** a + 1) % 8 == 1 for a in range(3, 60)), "2^a -1 = 7, 2^a + 1 = 1 (mod 8) for a >= 3")
+    print("Fermat reduction p^e a_{p^e m} = (m b^m)^(-1) mod p for b in {3,5,6,10}: verified on a finite grid (probes of the reduction; the in-range sample 1 <= u < b is the S3/S4 list)")
     # (g) Euler/prime-power example of Lemma 5.4: pool size for radix r=3 with window ratio r^2 and r-free parts
     for p in (11, 13, 17, 23):
         r = 3
@@ -883,6 +974,26 @@ def s7_information(stages_w, stages_g):
             lead = R - s.numerator.bit_length() + 1
             sp.append((X, lead, R))
         return sp
+    # window construction: every stage X >= 4 has a helper > T_X (Bertrand prime in (X/2, X] is unused and forces a helper)
+    for X, G, nh in stages_w:
+        if X >= 4:
+            T_ = X * (2 * isqrt(X) + 4)
+            ok(max(G) > T_ and nh >= 1, "window stage X=%d has a helper > T_X" % X)
+            pr_ = [q for q in primes_upto(X) if 2 * q > X and q > 2]
+            ok(pr_ and all(q in G for q in pr_), "odd primes in (X/2, X] lie in the stage-%d group" % X)
+    env = {}
+    for bexp in (10, 20, 30, 40, 60):
+        bb = 1 << bexp
+        cntX = 0
+        Xc = 1
+        while 2 * Xc <= bb:
+            if Xc * (2 * isqrt(Xc) + 4) >= bb:
+                cntX += 1
+            Xc *= 4
+        env[bexp] = cntX
+        ok(cntX >= bexp // 6 - 2, "a priori envelope multiplicity #{X=4^i: 2X <= b <= T_X} >= log2(b)/6 - 2 at b=2^%d" % bexp)
+    print("window construction, a priori ENVELOPE multiplicity #{X=4^i : 2X <= b <= T_X} at b=2^10,2^20,2^30,2^40,2^60: %s (>= log2(b)/6 - 2; this is the envelope [2X,T_X] contained in [lambda, E_G], not the reduced support)" % sorted(env.items()))
+    key("S7_envelope_mult_b2_60", env[60])
     spg = spans(stages_g, 256)
     mx = 0
     argmx = 0

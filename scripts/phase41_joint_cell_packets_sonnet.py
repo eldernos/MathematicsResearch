@@ -297,6 +297,41 @@ def int_kernel(cols_in, r):
     return [U[j] for j in range(piv, r)]
 
 
+def det_int(M):
+    """exact integer determinant (Bareiss, fraction-free)"""
+    n = len(M)
+    if n == 0:
+        return 1
+    A = [list(r) for r in M]
+    sign, prev = 1, 1
+    for k in range(n - 1):
+        if A[k][k] == 0:
+            sw = None
+            for i in range(k + 1, n):
+                if A[i][k] != 0:
+                    sw = i
+                    break
+            if sw is None:
+                return 0
+            A[k], A[sw] = A[sw], A[k]
+            sign = -sign
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                A[i][j] = (A[i][j] * A[k][k] - A[i][k] * A[k][j]) // prev
+        prev = A[k][k]
+    return sign * A[n - 1][n - 1]
+
+
+def minors_gcd(B):
+    """gcd of all s x s minors of an s x r integer matrix B; the rows of B span a SATURATED sublattice of Z^r iff this equals 1"""
+    s = len(B)
+    r = len(B[0]) if B else 0
+    g = 0
+    for cols in itertools.combinations(range(r), s):
+        g = gcd(g, det_int([[B[i][j] for j in cols] for i in range(s)]))
+    return g
+
+
 def normalize_vec(v):
     g = 0
     for x in v:
@@ -440,6 +475,26 @@ def section_A():
     ok(cnt == 2, "only a in {2/3, 2} reset on the grid (CR-02)")
     ok(Fraction(1, 3) < Fraction(1, 2) and Fraction(3, 5) < Fraction(3, 4), "Phase 40 Cor 3.2 lower bounds are not sharp")
     info("Phase 40 Cor 3.2 lower bounds (1/3, 3/5) for T_1+2T_2 are strictly below the exact (1/2, 3/4)")
+    # Theorem 2.1 closed forms for EVERY single resonant run [a, a+rho) in [S, pS) (synthetic rate profiles, exact),
+    # including the degenerate full run (rho = (p-1) S, a = S) where zeta is constant and f(t) <= t only weakly
+    runs = 0
+    for pp in (3, 5):
+        for S in range(2, 7):
+            for a in range(S, pp * S):
+                for rho in range(1, pp * S - a + 1):
+                    rates = {u: Fraction(1 if a <= u < a + rho else 0) for u in range(S, pp * S)}
+                    mn, mx, _, _ = cutoff_extrema(rates, pp)
+                    ok(mn == Fraction(rho, (pp - 1) * a) and mx == Fraction(pp * rho, (pp - 1) * (a + rho)),
+                       "Thm 2.1 closed forms p=%d S=%d run [%d,%d)" % (pp, S, a, a + rho))
+                    runs += 1
+                    f = Fraction(rho, pp - 1)
+                    for u in range(S, pp * S + 1):
+                        ok(f <= u, "f(t) <= t (weak inequality) at integer cutoffs")
+                        if u < pp * S:
+                            f += rates[u]
+    full = cutoff_extrema({u: Fraction(1) for u in range(2, 6)}, 3)
+    ok(full[0] == 1 and full[1] == 1, "full resonant run: zeta constant 1 (weak inequality f <= t, derivative >= 0)")
+    info("Theorem 2.1 closed forms verified for all %d single runs with p in {3,5}, S<=6; full resonant run gives constant zeta = 1" % runs)
 
 
 # --------------------------------------------------------------------------------------------
@@ -491,13 +546,35 @@ def section_B():
             ok(Z2.bit(j) == 0, "z2 gap bit %d" % j)
     info("z1 = T_1+2T_2 has binary digits 0 on (2*3^k, 3^(k+1)], k=1..8; z2 = 3T_1+2T_2 on (3^(k+1), 2*3^(k+1)], k=0..8 "
          "(first 40000 digits, certified)")
-    # exact complement-shift identity in cell 2
+    # exact complement-shift identity in cell 2 on the full proved range 2*3^k < j <= 3^(k+1), k = 1..8
     checked = 0
-    for k in range(3, 9):
-        for j in range(2 * 3 ** k + 1, 3 ** (k + 1) - 40):
+    for k in range(1, 9):
+        for j in range(2 * 3 ** k + 1, 3 ** (k + 1) + 1):
             ok(T1.bit(j) + T2.bit(j + 1) == 1, "cell-2 complement identity at j=%d" % j)
             checked += 1
-    info("cell 2: bit_j(T_1) + bit_{j+1}(T_2) = 1 verified at %d positions (k=3..8): x = 1 - 2y digitwise" % checked)
+    info("cell 2: bit_j(T_1) + bit_{j+1}(T_2) = 1 verified at all %d positions 2*3^k < j <= 3^(k+1), k=1..8 (the proved range)" % checked)
+    # proof ingredients of Theorem 3.1(iii): truncations x_k, y_k, exact denominator 3^k, exact sum 1, distance to the dyadic grid, tail bound
+    for k in range(1, 7):
+        xk = sum((Fraction(1, 3 ** j * 2 ** (3 ** j)) for j in range(0, k + 1)), Fraction(0))
+        yk = sum((Fraction(1, 2 * 3 ** j * 2 ** (2 * 3 ** j)) for j in range(0, k + 1)), Fraction(0))
+        ok(((xk + 2 * yk) * 2 ** (2 * 3 ** k)).denominator == 1, "2^(2*3^k) (x_k + 2 y_k) is an integer (LTE pairing), k=%d" % k)
+        for n in (2 * 3 ** k, 2 * 3 ** k + 1, 3 ** (k + 1) - 1, 3 ** (k + 1)):
+            a = frac_part(2 ** n * xk)
+            c = frac_part(2 ** (n + 1) * yk)
+            ok(a.denominator == 3 ** k and c.denominator == 3 ** k, "fractional parts have exact denominator 3^k, k=%d n=%d" % (k, n))
+            ok(a + c == 1, "{2^n x_k} + {2^(n+1) y_k} = 1 exactly (not eps), k=%d n=%d" % (k, n))
+            for L in (1, 2, 5, 9):
+                # distance of a/3^k to every point of the grid 2^-L Z is at least 3^-k 2^-L
+                for mm in range(0, 2 ** L + 1):
+                    d = abs(a - Fraction(mm, 2 ** L))
+                    ok(d >= Fraction(1, 3 ** k * 2 ** L), "grid distance >= 3^-k 2^-L, k=%d n=%d L=%d" % (k, n, L))
+                if n + L <= 3 ** (k + 1):
+                    # tail bound t_x < 2 * 3^-(k+1) 2^-3^(k+1); need 2^n t_x < 3^-k 2^-L, i.e. 2^(n+1+L) 3^k < 3^(k+1) 2^(3^(k+1))
+                    ok(2 ** (n + 1 + L) * 3 ** k < 3 ** (k + 1) * 2 ** (3 ** (k + 1)), "scaled tail below the grid distance, k=%d n=%d L=%d" % (k, n, L))
+        # consecutive-term ratio of the A_1 tail: (1/3) 2^(-2*3^j) <= 1/512 for j >= 1, so the tail is < 2 x first term
+        ok(all(Fraction(1, 3 * 2 ** (2 * 3 ** j)) <= Fraction(1, 512) for j in range(k + 1, k + 8)), "tail ratio bound")
+    info("Theorem 3.1(iii) proof: x_k, y_k truncations at depth k <= 6: exact denominator 3^k, {2^n x_k} + {2^(n+1) y_k} = 1, "
+         "grid distance >= 3^-k 2^-L, and tail < grid distance whenever n + L <= 3^(k+1): exact")
 
     # support counts of the limit measures (open dyadic cell meets the line a x + c y in Z)
     def supp(L, a, c):
@@ -511,14 +588,33 @@ def section_B():
                     pairs.add((w1, w2))
         return pairs
 
-    S2, S3 = {}, {}
-    for L in range(1, 8):
+    def supp_strip(L, a, c):
+        """boxes that can contain a point with a x + c y in Z + (0, 2^-L): exists integer j with s <= j 2^L <= s + a + c - 1"""
+        n = 1 << L
+        pairs = set()
+        for w1 in range(n):
+            for w2 in range(n):
+                s = a * w1 + c * w2
+                jmin = -((-s) // n)
+                if jmin * n <= s + a + c - 1:
+                    pairs.add((w1, w2))
+        return pairs
+
+    S2, S3, T2s, T3s = {}, {}, {}, {}
+    for L in range(1, 9):
         S2[L] = supp(L, 1, 2)
         S3[L] = supp(L, 3, 2)
+        T2s[L] = supp_strip(L, 1, 2)
+        T3s[L] = supp_strip(L, 3, 2)
         ok(len(S2[L]) == 2 ** (L + 1), "support of Haar on {x+2y=0}: exactly 2^(L+1) cells, L=%d" % L)
         ok(2 ** (L + 1) <= len(S3[L]) <= 5 * 2 ** L, "support of Haar on {3x+2y=0} between 2^(L+1) and 5*2^L, L=%d" % L)
-    info("support sizes |supp(L)|: cell 2 (x+2y=0): %s ; cells 3,4,5 (3x+2y=0): %s" %
-         ([len(S2[L]) for L in range(1, 8)], [len(S3[L]) for L in range(1, 8)]))
+        ok(S2[L] <= T2s[L] and S3[L] <= T3s[L], "line supports are inside the strip supports, L=%d" % L)
+        ok(len(T2s[L]) <= 5 * 2 ** L + 9 and len(T3s[L]) <= 9 * 2 ** L + 25,
+           "strip supports: |S~_2(L)| <= 5*2^L + 9 and |S~_3(L)| <= 9*2^L + 25, L=%d" % L)
+    info("support sizes |supp(L)|, L=1..8: cell 2 line x+2y=0: %s ; cells 3,4,5 line 3x+2y=0: %s" %
+         ([len(S2[L]) for L in range(1, 9)], [len(S3[L]) for L in range(1, 9)]))
+    info("strip supports |S~(L)| (boxes meeting a x + c y in Z + (0, 2^-L)): x+2y: %s ; 3x+2y: %s  (bounds 5*2^L+9, 9*2^L+25)" %
+         ([len(T2s[L]) for L in range(1, 9)], [len(T3s[L]) for L in range(1, 9)]))
 
     def window(T, n, L):
         w = 0
@@ -535,8 +631,17 @@ def section_B():
         ok(seen2 <= S2[L], "observed cell-2 joint windows inside predicted support, L=%d" % L)
         ok(seen3 <= S3[L], "observed cells-3..5 joint windows inside predicted support, L=%d" % L)
         ok(len(seen2) == len(S2[L]), "cell-2 support filled on the sample, L=%d" % L)
-        info("L=%d: observed distinct joint windows: cell 2: %d (support %d); cells 3-5: %d (support %d); 4^L = %d" %
-             (L, len(seen2), len(S2[L]), len(seen3), len(S3[L]), 4 ** L))
+        # tight proved margins (Theorem 3.2): windows with n + L <= 3^(k+1) (cell 2) and n + L <= 2*3^(k+1) (cells 3-5, n >= 3^(k+1)), k = 8,
+        # must lie in the STRIP supports (not necessarily in the line supports)
+        tight2, tight3 = set(), set()
+        for n in range(2 * 3 ** 8, 3 ** 9 - L + 1):
+            tight2.add((window(T1, n, L), window(T2, n, L)))
+        for n in range(3 ** 9, 2 * 3 ** 9 - L + 1):
+            tight3.add((window(T1, n, L), window(T2, n, L)))
+        ok(tight2 <= T2s[L] and tight3 <= T3s[L], "tight-margin windows inside the strip supports, L=%d" % L)
+        info("L=%d: observed distinct joint windows (margin 46): cell 2: %d (line support %d); cells 3-5: %d (line support %d); 4^L = %d; "
+             "tight margin (strip supports %d, %d): observed %d, %d" %
+             (L, len(seen2), len(S2[L]), len(seen3), len(S3[L]), 4 ** L, len(T2s[L]), len(T3s[L]), len(tight2), len(tight3)))
         if L >= 4:
             ok(len(seen2 | seen3) < 4 ** L, "the pair is not jointly uniform at scale 3^8..3^9, L=%d" % L)
         m1 = set(w for w, _ in seen2 | seen3)
@@ -559,6 +664,51 @@ def section_B():
                 pts.add((x, y))
     ok(len(pts) == 4, "the two annihilator subgroups meet in exactly 4 points")
     info("Lambda_2 = Z(1,2) (cell 2), Lambda_u = Z(3,2) (cells 3,4,5); the two annihilator circles meet in 4 points")
+    torus_map_lemma()
+
+
+def torus_map_lemma():
+    """Box-counting lemma for the determinant -4 torus endomorphism (u,v) -> (u + 2v, 3u + 2v) mod 1 (reset pair from (T_1,T_2)):
+    (i) an input box of side 2^-(L+3) meets at most 4 output boxes of side 2^-L;
+    (ii) the preimage of an output L-box meets at most 24*4 = 96 input L-boxes (analytic bound; exact enumeration gives the maximum below)."""
+    best_out = 0
+    best_in = 0
+    for L in range(1, 5):
+        n = 1 << L
+        m = 1 << (L + 3)
+        for a in range(m):
+            for b in range(m):
+                x0, x1 = a + 2 * b, a + 1 + 2 * (b + 1)          # integer numerators over m
+                y0, y1 = 3 * a + 2 * b, 3 * (a + 1) + 2 * (b + 1)
+                # output cell index k covers [k/n, (k+1)/n); the open interval (x0/m, x1/m) meets cells floor(x0 n/m) .. ceil(x1 n/m) - 1
+                cx = (x1 * n + m - 1) // m - (x0 * n) // m
+                cy = (y1 * n + m - 1) // m - (y0 * n) // m
+                best_out = max(best_out, cx * cy)
+        ok(best_out <= 4, "an input (L+3)-box meets at most 4 output L-boxes, L=%d" % L)
+        # preimage of an output box: (u,v) = M^-1 (x + kx, y + ky), M^-1 = (1/4) [[-2, 2], [3, -1]]; bounding rectangles over kx in 0..3, ky in 0..5
+        for i in range(n):
+            for j in range(n):
+                boxes = set()
+                for kx in range(0, 4):
+                    for ky in range(0, 6):
+                        us, vs = [], []
+                        for (xx, yy) in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)):
+                            X = xx + kx * n
+                            Y = yy + ky * n                      # coordinates scaled by n
+                            us.append(Fraction(-2 * X + 2 * Y, 4))   # u * n
+                            vs.append(Fraction(3 * X - Y, 4))        # v * n
+                        u0, u1, v0, v1 = min(us), max(us), min(vs), max(vs)
+                        if u1 <= 0 or u0 >= n or v1 <= 0 or v0 >= n:
+                            continue
+                        ulo, uhi, vlo, vhi = max(u0, Fraction(0)), min(u1, Fraction(n)), max(v0, Fraction(0)), min(v1, Fraction(n))
+                        for a in range(ulo.numerator // ulo.denominator, -((-uhi.numerator) // uhi.denominator)):
+                            for b in range(vlo.numerator // vlo.denominator, -((-vhi.numerator) // vhi.denominator)):
+                                boxes.add((a, b))
+                best_in = max(best_in, len(boxes))
+        ok(best_in <= 96, "a preimage meets at most 96 input L-boxes (analytic), L=%d" % L)
+    info("torus map (u,v) -> (u+2v, 3u+2v), det -4: max output L-boxes per input (L+3)-box = %d (<= 4); max input L-boxes per output-box preimage "
+         "(bounding rectangles, L<=4) = %d (<= 96 analytic)" % (best_out, best_in))
+    ok(best_out == 4 and best_in <= 16, "exact constants 4 and <= 16 on L <= 4")
 
 
 # --------------------------------------------------------------------------------------------
@@ -578,8 +728,16 @@ def tuple_data(rays, p, b):
         for v in vecs:
             for x in v:
                 den = lcm(den, x.denominator)
-        K = int_kernel([[int(x * den) for x in v] for v in vecs], len(rays))
-        cells[u] = (rank_Q(vecs), sum(1 for v in vecs if any(x != 0 for x in v)), sorted(normalize_vec(k) for k in K))
+        icols = [[int(x * den) for x in v] for v in vecs]
+        K = int_kernel(icols, len(rays))
+        rk = rank_Q(vecs)
+        ok(len(K) == len(rays) - rk, "kernel lattice rank = r - rank")
+        for kv in K:
+            for row in range(len(icols[0])):
+                ok(sum(kv[j] * icols[j][row] for j in range(len(rays))) == 0, "kernel vector annihilates the cell vectors")
+        if K:
+            ok(minors_gcd(K) == 1, "kernel basis is SATURATED (gcd of maximal minors = 1): it is a Z-basis of the full integral kernel")
+        cells[u] = (rk, sum(1 for v in vecs if any(x != 0 for x in v)), sorted(normalize_vec(k) for k in K))
     return S, cells
 
 
@@ -616,9 +774,18 @@ def section_C():
     cells, dj, dmi = joint_summary([{1: 1, 2: 2}, {1: 3, 2: 2}], 3, 2)
     ok([cells[u][0] for u in sorted(cells)] == [1, 1, 1, 1], "(T_1+2T_2, 3T_1+2T_2): rank 1 in every cell")
     ok([cells[u][1] for u in sorted(cells)] == [1, 1, 1, 1], "exactly one nonresonant member per cell")
-    ok(dj[0] == 1 and dj[1] == 1, "dim_J of the reset pair = 1")
-    ok(dmi[0] == 0 and dmi[1] == 0, "MI rate 0 for the reset pair")
-    info("(T_1+2T_2, 3T_1+2T_2): marginal dimensions (1/2,3/4) and (1/4,1/2), but dim_J = Dim_J = 1 and mutual information rate 0")
+    ok(dj[0] == 1 and dj[1] == 1, "cell-rank upper bound of the reset pair: Dim_J <= 1 (the value 1 itself follows from the torus-map lemma, not from ranks)")
+    ok(dmi[0] == 0 and dmi[1] == 0, "per-cell (nonresonant members - rank) = 0 for the reset pair")
+    info("(T_1+2T_2, 3T_1+2T_2): marginal dimensions (1/2,3/4) and (1/4,1/2); cell-rank bound Dim_J <= 1 (equality by the det -4 torus-map lemma); "
+         "per-cell excess (#nonresonant - rank) = 0, i.e. in every cell one marginal is the constant zero window (cutoff-normalized MI -> 0)")
+    # saturation: the kernel routine uses unimodular column operations, so it returns a Z-basis of the FULL integral kernel;
+    # contrast with a naive rational basis with cleared denominators
+    Kc = int_kernel([[2], [1], [1]], 3)
+    ok(len(Kc) == 2 and minors_gcd(Kc) == 1, "int_kernel of 2x+y+z=0 is saturated")
+    naive = [[-1, 2, 0], [-1, 0, 2]]
+    ok(minors_gcd(naive) == 2, "the naive basis (-1,2,0),(-1,0,2) of the same rational kernel is NOT saturated (gcd of minors 2): it misses (-1,1,1)")
+    ok(all(2 * v[0] + v[1] + v[2] == 0 for v in Kc), "basis vectors lie in the kernel")
+    info("saturation test (gcd of maximal minors = 1) passes for every lattice computed by this verifier; naive basis of 2x+y+z=0 has gcd 2")
     cells, dj, dmi = joint_summary([{1: 1}, {2: 1}, {3: 1}], 3, 2)
     ok(all(len(c[2]) == 2 for c in cells.values()), "(T_1,T_2,T_3): kernel lattice of rank 2 in each cell")
     ok(dj[0] == 1 and dmi[0] == 2, "(T_1,T_2,T_3): dim_J = 1, MI rate 2")
@@ -700,6 +867,77 @@ def section_D():
         cnt3.append(len(w3))
         ok(len(w3) == 2 ** L, "{3^-k : k<=10} realises all 2^L words at L=%d" % L)
     info("window complexity |W_X(L)|, L=1..8: X={1/(2^s-1)}: %s (<= L(L+1)/2+L+2);  X={3^-k}: %s (= 2^L)" % (cnt1, cnt3))
+    # C-03: finite coprime parts do NOT imply a finite phase set.  E_l = l(l+1), coefficient b^-l at position E_l:
+    # packet Pi_l = b^(E_l - E_l) b^-l ... = b^-l, so N_l = 0, delta_l = b^-l, Phi_l = b^-l  (the previous phase scales by b^L_l, an integer multiple)
+    for bb in (2, 3, 5):
+        Es = [l * (l + 1) for l in range(1, 9)]
+        coef_c3 = {Es[l - 1]: Fraction(1, bb ** l) for l in range(1, 9)}
+        res = phase_recursion(coef_c3, bb, Es)
+        for l, (Phi, delta, N) in enumerate(res, start=1):
+            ok(N == 0 and delta == Fraction(1, bb ** l), "C-03 counterexample: packet l=%d has N_l = 0, delta_l = b^-l (b=%d)" % (l, bb))
+            ok(Phi == Fraction(1, bb ** l), "C-03 counterexample: Phi_l = b^-l exactly (b=%d, l=%d)" % (bb, l))
+            ok(bfree(Phi.denominator, bb) == 1, "C-03 counterexample: coprime part of the denominator of Phi_l is 1")
+        ok(len(set(x[0] for x in res)) == len(res), "C-03 counterexample: all eight phases are distinct (b=%d)" % bb)
+    info("C-03: E_l = l(l+1), coefficient b^-l at E_l (b = 2,3,5): N_l = 0, Phi_l = b^-l pairwise distinct while every coprime part is 1; "
+         "a finite coprime part set does not give a finite phase set")
+    # unbounded radix-adic transients, bounded coprime part: the digit sequence of Phi_l = b^-l is 0^(l-1) 1 0 ..., windows of length L: <= L+1 words
+    for bb in (2, 3):
+        # words of b^-l (terminating): the digit string 0^(l-1) 1 0^infinity; windows of length 6 seen over l <= 59
+        W6 = set()
+        for l in range(1, 60):
+            digs = [0] * (l - 1) + [1] + [0] * 80
+            for s0 in range(0, l + 1):
+                W6.add(tuple(digs[s0:s0 + 6]))
+        ok(len(W6) <= 6 + 1, "terminating phases b^-l: at most L+1 windows of length L=6 (b=%d)" % bb)
+    info("(window complexity) the terminating phases b^-l have at most L+1 windows of length L: bounded transients are not needed for a complexity hypothesis")
+    # Mersenne union window bound, s <= 40, L <= 10:  s >= L gives <= L+1 words (at most one 1); s < L gives <= s words each
+    mers = {}
+    for L in range(1, 11):
+        Wm = set()
+        for s in range(2, 41):
+            Wm.update(period_words(1, 2 ** s - 1, L))
+        mers[L] = len(Wm)
+        ok(len(Wm) <= (L * L + L + 2) // 2 + L, "Mersenne union window bound at L=%d" % L)
+        # analytic count: s >= L: windows with at most one 1: L+1 words; s < L: at most s cyclic shifts
+        ana = (L + 1) + sum(s for s in range(2, L))
+        ok(len(Wm) <= ana, "analytic count (L+1) + sum_{s<L} s bounds the union at L=%d" % L)
+    info("Mersenne phases {1/(2^s-1): 2<=s<=40}: union window counts L=1..10: %s; analytic bound (L+1) + sum_{2<=s<L} s "
+         "holds at every L" % [mers[L] for L in range(1, 11)])
+    # carry lemma (Theorem 4.2): if tau < b^-(s+r+1) and r is the longest run of digits b-1 of the (purely periodic) phase Phi,
+    # then the first s digits of Phi + tau are those of Phi; equivalent to frac(b^s Phi) <= 1 - b^-(r+1)
+    nchk = 0
+    for bb in (2, 3, 10):
+        for q in (5, 7, 9, 11, 13, 17, 31, 63, 127):
+            if gcd(q, bb) != 1:
+                continue
+            for a in range(1, q):
+                digs = [w[0] for w in period_words(a, q, 1, bb)]
+                per = len(digs)
+                r = 0
+                for st in range(per):
+                    run = 0
+                    while run < per and digs[(st + run) % per] == bb - 1:
+                        run += 1
+                    r = max(r, run)
+                for sft in range(per):
+                    x = Fraction(a * bb ** sft % q, q)
+                    ok(x <= 1 - Fraction(1, bb ** (r + 1)), "carry lemma: frac(b^s Phi) <= 1 - b^-(r+1), b=%d q=%d a=%d" % (bb, q, a))
+                    nchk += 1
+    info("carry lemma frac(b^s Phi) <= 1 - b^-(r+1) (r = longest run of digits b-1) checked at %d (b,q,a,s) cases" % nchk)
+    # endpoint charge densities for T_1 + 2T_2 at the stage ends E_k = 2*3^k (Theorem 4.2): charge ell_k = bitlen(N_k) per window length 4*3^(k-1)
+    ends = [2 * 3 ** k for k in range(0, 9)]
+    resz = phase_recursion(ray_coefficients({1: 1, 2: 2}, 3, 2 * 3 ** 8), 2, ends)
+    chg = []
+    cum_l, cum_len = 0, 0
+    for k in range(1, 9):
+        Nk = resz[k][2]
+        ell = bitlen(Nk)
+        Lk = ends[k] - ends[k - 1]
+        cum_l += ell
+        cum_len += Lk
+        chg.append((k, ell, Lk, Fraction(cum_l, ends[k])))
+    ok(all(abs(c[3] - Fraction(3, 4)) < Fraction(1, 5) for c in chg[3:]), "T_1+2T_2: cumulative footprint charge ratio near 3/4 at endpoints (k>=4)")
+    info("T_1+2T_2 stage ends E_k = 2*3^k: (k, ell_k, L_k, cumulative charge / E_k) = %s" % [(k, e, l, str(c)) for k, e, l, c in chg])
     # full-period near-uniformity of prime-power phases
     worst = Fraction(0)
     for k in range(2, 9):
@@ -828,8 +1066,8 @@ def section_E():
        "single-prime dims %s %s" % (d3[:2], d5[:2]))
     info("single-prime exact dimensions in base 14: p=3 (1/2, 3/4), p=5 (1/4, 5/8)")
     nmax = 10 ** 60
-    I3 = intervals(r3, 3, 2, nmax, 2)
-    I5 = intervals(r5, 5, 2, nmax, 2)
+    I3 = intervals(r3, 3, 2, nmax, 0)      # kmin = 0: the full sequence of resonant intervals from scale 0 (first interval [2,3))
+    I5 = intervals(r5, 5, 2, nmax, 0)
     pts = []
     N = 10 ** 6
     while N < nmax // 10:
@@ -840,29 +1078,49 @@ def section_E():
     info("(finite measurement) joint resonant density over %d cutoffs N in [10^6, 10^59]: min %s, max %s" %
          (len(pts), min(dens), max(dens)))
 
-    def digits14(parts, N):
+    # intersections of the resonant interval sequences (full sequence from scale 0)
+    Jl = []
+    for (a1, b1) in I3:
+        for (a2, b2) in I5:
+            lo, hi = max(a1, a2), min(b1, b2)
+            if lo < hi and hi <= 10 ** 4:
+                Jl.append((lo, hi))
+    ok(Jl[:4] == [(2, 3), (18, 25), (54, 81), (486, 625)], "first intersections of the resonant interval sequences: [2,3), [18,25), [54,81), [486,625): %s" % Jl[:6])
+    info("intersections J = I_3 cap I_5 (positions up to 10^4): %s" % Jl)
+
+    def digits14(parts, N, tail):
+        """first N base-14 digits with a rigorous tail enclosure: value in [tot, tot + 4*14^-(N+tail)] and the floors agree."""
         tot = Fraction(0)
         for p, cf in parts:
             for m, a in cf.items():
                 j = 0
-                while m * p ** j <= N + 40:
+                while m * p ** j <= N + tail:
                     n = m * p ** j
                     tot += Fraction(a) * Fraction(1, m * p ** j * 14 ** n)
                     j += 1
-        X = (tot.numerator * 14 ** N) // tot.denominator
+        top = tot + Fraction(4, 14 ** (N + tail))
+        lo = (tot.numerator * 14 ** N) // tot.denominator
+        hi = (top.numerator * 14 ** N) // top.denominator
+        ok(lo == hi, "base-14 digit enclosure: partial sum and partial sum + 4*14^-(N+tail) have the same %d-digit floor" % N)
         ds = []
+        X = lo
         for _ in range(N):
             ds.append(X % 14)
             X //= 14
         return ds[::-1]
 
-    ds = digits14([(3, {1: 1, 2: 2}), (5, {1: 1, 2: 2})], 700)
+    ds = digits14([(3, {1: 1, 2: 2}), (5, {1: 1, 2: 2})], 700, 60)
+    for (a1, b1) in Jl:
+        if b1 <= 700:
+            ok(all(ds[j - 1] == 0 for j in range(a1 + 1, b1)), "digits on (a, b) of J = [a,b) vanish, [a,b)=[%d,%d)" % (a1, b1))
+            ok(a1 == 2 or ds[a1 - 1] != 0, "the left end position a is a nonzero digit (a = %d)" % a1)
     bad = [j for j in range(490, 617) if ds[j - 1] != 0]
     ok(not bad, "base-14 digits 490..616 of the p=3 plus p=5 sum vanish: %s" % bad[:5])
     nz = [j for j in range(1, 486) if ds[j - 1] != 0]
-    ok(len(nz) > 100, "digits before the joint stretch are not zero (sanity)")
-    info("base-14 digits 490..616 of (T_1+2T_2)^(3) + (T_1+2T_2)^(5) are all 0 (jointly resonant stretch [486,625)): exact; "
-         "%d nonzero digits among positions 1..485" % len(nz))
+    ok(len(nz) == 418, "418 nonzero digits among positions 1..485")
+    ok(sum(1 for j in range(490, 617) if ds[j - 1] == 0) == 127, "127 zeros among positions 490..616")
+    info("base-14 digits (enclosed) of (T_1+2T_2)^(3) + (T_1+2T_2)^(5): zero on (a,b) for J = [2,3),[18,25),[54,81),[486,625) (n <= 700); "
+         "127 zeros in 490..616; %d nonzero digits among positions 1..485" % len(nz))
 
 
 # --------------------------------------------------------------------------------------------
@@ -963,6 +1221,84 @@ def section_F():
         ok(vfrac(sblock, q) == -1, "BBP pi block (%d,%d] has a simple pole at q=%d" % (K, Kp, q))
         tot += 1
     info("Bertrand barrier checked on %d exact blocks (ln-type, Li_3 pole order 3, arctan, BBP pi)" % tot)
+    # C-05: the pole argument covers DOUBLING blocks (K, K'] with K' >= 2K (Bertrand prime q in (K'/2, K'] is a unique multiple) -- not every consecutive block
+    nblk, nres = 0, []
+    for K in range(2, 61):
+        for Kp in range(2 * K, 2 * K + 7):
+            qs = [q for q in primes_upto(Kp) if 2 * q > Kp and q % 2 == 1 and q > K]
+            ok(qs, "doubling block (%d,%d] has an odd prime in (K'/2, K'] and above K" % (K, Kp))
+            qq = qs[-1]
+            blk = sum((Fraction(1, n * 2 ** n) for n in range(K + 1, Kp + 1)), Fraction(0))
+            ok(vfrac(blk, qq) == -1, "doubling ln 2 block (%d,%d]: simple pole at q=%d" % (K, Kp, qq))
+            nblk += 1
+    # blocks with K' < 2K can have no unique pole at all: single terms 1/(n 2^n) with n a power of 2 are dyadic (the scan for ln 2 on every block (K,K'])
+    resets = []
+    for K in range(0, 64):
+        for Kp in range(K + 1, 65):
+            blk = sum((Fraction(1, n * 2 ** n) for n in range(K + 1, Kp + 1)), Fraction(0))
+            if bfree(blk.denominator, 2) == 1:
+                resets.append((K, Kp))
+    ok(all(Kp < 2 * K for (K, Kp) in resets if K >= 2), "every dyadic block (K,K'] of ln 2 with 2 <= K <= 63, K' <= 64 has K' < 2K (consistent with the doubling barrier)")
+    ok((7, 8) in resets and (15, 16) in resets and (31, 32) in resets and (63, 64) in resets, "the single terms n = 8, 16, 32, 64 are dyadic resets of ln 2")
+    pw = [(K, Kp) for (K, Kp) in resets if Kp == K + 1 and K >= 1]
+    ok(pw == [(K, K + 1) for K in (1, 3, 7, 15, 31, 63)], "single-term dyadic resets (K,K+1] <=> K+1 a power of two: %s" % pw)
+    info("doubling blocks (K,K'] with 2<=K<=60, 2K<=K'<=2K+6: %d exact checks of the unique pole -1 at an odd prime in (K'/2,K']; "
+         "every dyadic block of ln 2 with 2<=K, K'<=64 has K'<2K; single-term resets (K,K+1] exactly at K+1 = 2^a: %s" % (nblk, pw))
+    # BBP slot argument: block K < n <= 2K, denominators 8n+1, 8n+4, 8n+5, 8n+6 lie in [8K+9, 16K+6]; a prime q = 1 mod 4 in [8K+9, 16K+5] divides exactly one slot
+    missing = []
+    for K in range(1, 301):
+        qs = [q for q in primes_upto(16 * K + 5) if q % 4 == 1 and q >= 8 * K + 9]
+        if not qs:
+            missing.append(K)
+            continue
+        for q in qs:
+            hits = [(n, d) for n in range(K + 1, 2 * K + 1) for d in (8 * n + 1, 8 * n + 4, 8 * n + 5, 8 * n + 6) if d % q == 0]
+            ok(len(hits) == 1 and hits[0][1] == q and hits[0][1] % 8 in (1, 5), "BBP block K=%d: prime q=%d = 1 mod 4 divides exactly one slot (itself, 8n+1 or 8n+5)" % (K, q))
+    ok(all(vfrac(sum((Fraction(4, 8 * k + 1) - Fraction(2, 8 * k + 4) - Fraction(1, 8 * k + 5) - Fraction(1, 8 * k + 6)) * Fraction(1, 16 ** k)
+                     for k in range(K + 1, 2 * K + 1)), min(q for q in primes_upto(16 * K + 5) if q % 4 == 1 and q >= 8 * K + 9)) == -1
+           for K in range(5, 41) if K not in missing), "BBP block pole -1 at the least admissible prime, 5 <= K <= 40")
+    info("BBP slot argument: for every K <= 300 outside %s the interval [8K+9,16K+5] contains a prime q = 1 (mod 4), which divides exactly one denominator slot "
+         "(q itself); existence for all large K is the fixed-modulus prime number theorem (an External input)" % missing)
+    # M-11: integer packet positions for sqrt 3, sqrt 5, phi: positions 4n+1, 4n+1, 4n+2 (b=2), exact prefix denominators, exact value sandwiches
+    c3 = {4 * n + 1: Fraction(3 * central_binom(n)) for n in range(0, 61)}                   # sqrt 3 = sum 3 C(2n,n) 2^-(4n+1)
+    c5 = {4 * n + 1: Fraction(5 * (-1) ** n * central_binom(n)) for n in range(0, 61)}        # sqrt 5 = sum 5 (-1)^n C(2n,n) 2^-(4n+1)
+    cphi = {1: Fraction(1)}                                                                   # phi = 1/2 + sum 5 (-1)^n C(2n,n) 2^-(4n+2)
+    for n in range(0, 61):
+        cphi[4 * n + 2] = Fraction(5 * (-1) ** n * central_binom(n))
+    for nm, cf in (("sqrt 3 at 4n+1", c3), ("sqrt 5 at 4n+1", c5), ("phi at 1 and 4n+2", cphi)):
+        z = Fraction(0)
+        for E in range(1, max(cf) + 1):
+            if E in cf:
+                z += cf[E] * Fraction(1, 2 ** E)
+            ok(bfree(z.denominator, 2) == 1, "%s: every prefix has b-free denominator 1 (E=%d)" % (nm, E))
+    for n in range(1, 61):
+        S3 = sum((Fraction(3 * central_binom(k), 2 ** (4 * k + 1)) for k in range(0, n + 1)), Fraction(0))
+        t3 = Fraction(3 * central_binom(n + 1), 2 ** (4 * n + 5))
+        ok(S3 * S3 < 3 < (S3 + 2 * t3) ** 2, "sqrt 3 sandwich S_n < sqrt 3 < S_n + (4/3)t_{n+1} < S_n + 2 t_{n+1}, n=%d" % n)
+        S5 = sum((Fraction(5 * (-1) ** k * central_binom(k), 2 ** (4 * k + 1)) for k in range(0, n + 1)), Fraction(0))
+        S5n = S5 + Fraction(5 * (-1) ** (n + 1) * central_binom(n + 1), 2 ** (4 * n + 5))
+        lo5, hi5 = min(S5, S5n), max(S5, S5n)
+        ok(lo5 * lo5 < 5 < hi5 * hi5, "sqrt 5 between consecutive partial sums, n=%d" % n)
+        Sphi = Fraction(1, 2) + sum((Fraction(5 * (-1) ** k * central_binom(k), 2 ** (4 * k + 2)) for k in range(0, n + 1)), Fraction(0))
+        Sphin = Sphi + Fraction(5 * (-1) ** (n + 1) * central_binom(n + 1), 2 ** (4 * n + 6))
+        lo_, hi_ = min(Sphi, Sphin), max(Sphi, Sphin)
+        ok(lo_ * lo_ - lo_ - 1 < 0 < hi_ * hi_ - hi_ - 1, "phi between consecutive partial sums (x^2 - x - 1 changes sign), n=%d" % n)
+    info("sqrt 3 = sum 3 C(2n,n) 2^-(4n+1), sqrt 5 = sum 5 (-1)^n C(2n,n) 2^-(4n+1), phi = 1/2 + sum 5 (-1)^n C(2n,n) 2^-(4n+2): integer coefficients at "
+         "positions 4n+1, 4n+1, 4n+2; every prefix (E <= 242) has b-free denominator 1; exact value sandwiches n <= 60. SIGNED packets for sqrt 5 and phi: "
+         "the nonnegative-coefficient compression theorem does not apply to them")
+    # cube root of 2: coefficient (1/3)_n / n! = prod(3k-2)/(3^n n!) -- exponent of 3 is exactly -(n + v_3(n!)); other primes: nonnegative
+    prodk = 1
+    fct = 1
+    for n in range(1, 70):
+        prodk *= (3 * n - 2)
+        fct *= n
+        ok(val(prodk, 3) == 0, "prod (3k-2) is prime to 3, n=%d" % n)
+        for q in primes_upto(70):
+            if q != 3:
+                ok(val(prodk, q) - val(fct, q) >= 0, "binom(-1/3,n) is integral at every prime q != 3, q=%d n=%d" % (q, n))
+        ok(-(val(prodk, 3) - val(fct, 3) - n) == n + v3fact(n), "exact 3-adic pole of the n-th term of 2^(1/3) is n + v_3(n!), n=%d" % n)
+    info("2^(1/3) = sum (1/3)_n/n! 2^-n: the n-th term is prod(3k-2)/(n! 6^n); at base 6 the coefficient 6^{E_n} prod(3k-2)/(n! 6^n), E_n = n + v_3(n!), is an integer "
+         "(exact 3-adic pole n + v_3(n!); integrality at every other prime; n <= 69)")
     # integer-coefficient (Lambert / partition) series: exact resets are trivial, footprints overflow
     Nd = 20000
     dcount = [0] * (Nd + 1)
@@ -1039,8 +1375,21 @@ def section_G():
             t += 1
         ok((Sn + Fraction(1, 2 ** t)) ** 2 > 2 and (Sn + Fraction(1, 2 ** (t + 1))) ** 2 <= 2, "error exponent t_n found")
         horizon[n] = t
-        ok(n <= t <= n + 8, "0 < sqrt2 - S_n < 2^-t_n with n <= t_n <= n + 8 (n=%d)" % n)
+        ok(n <= t <= n + 8, "(checked sample only) 0 < sqrt2 - S_n < 2^-t_n with n <= t_n <= n + 8 (n=%d)" % n)
+        # asymptotic bracket: u = c_{n+1}/8^(n+1); u < sqrt2 - S_n < 2u (consecutive term ratio < 1/2) hence
+        # 4^(t_n - n + 1) > 3(n+1)  and  4^(t_n - n - 2) < n+1, i.e. t_n = n + (1/2) log2 n + O(1)
+        u = Fraction(central_binom(n + 1), 8 ** (n + 1))
+        ok((Sn + u) ** 2 < 2 < (Sn + 2 * u) ** 2, "u < sqrt 2 - S_n < 2u, n=%d" % n)
+        ok(4 ** (t - n + 1) > 3 * (n + 1) and 4 ** (t - n - 2) < n + 1, "t_n = n + (1/2) log2 n + O(1) bracket, n=%d" % n)
     info("error exponents t_n (0 < sqrt2 - S_n < 2^-t_n, maximal): %s" % {n: horizon[n] for n in (10, 50, 100, 150, 200)})
+    for n in range(0, Nm + 1):
+        Mn = M[n]
+        ok(bitlen(Mn) == 3 * n + 1, "M_n has exactly 3n+1 binary digits (S_n in [1, sqrt 2)), n=%d" % n)
+    for n in range(1, Nm):
+        ok(central_binom(n + 1) * (n + 1) == 2 * (2 * n + 1) * central_binom(n), "c_{n+1} (n+1) = 2(2n+1) c_n, n=%d" % n)
+        ok(central_binom(n + 1) < 4 * central_binom(n), "term ratio c_{n+1}/(8 c_n) < 1/2, n=%d" % n)
+    info("exact: M_n has 3n+1 bits for n <= %d; c_{n+1}(n+1) = 2(2n+1)c_n so the consecutive term ratio is < 1/2; bracket 4^(t_n-n+1) > 3(n+1), 4^(t_n-n-2) < n+1 "
+         "on the sample n = 10, 20, ..., 200: t_n = n + (1/2) log2 n + O(1)" % Nm)
     ratios = {n: Fraction(horizon[n], 3 * n) for n in (50, 100, 150, 200)}
     ok(all(r < Fraction(2, 5) for r in ratios.values()), "efficiency (correct digits)/(bits of M_n) < 2/5")
     info("efficiency t_n/(3n) = %s -> 1/3" % {n: str(r) for n, r in ratios.items()})
@@ -1056,17 +1405,36 @@ def section_G():
         if prev_foot is not None:
             ok(foot[0] <= prev_foot[1], "group footprints overlap (group %d)" % l)
         prev_foot, prev_nl = foot, nl
-    info("groups n in (3^(l-1), 3^l]: (l, n_l, bitlen N_l, footprint, overlap with previous) = %s" % rows)
+    info("groups (0,3], (3,9], ..., (3^(l-1), 3^l]: (l, n_l, bitlen N_l, footprint, overlap with previous) = %s" % rows)
+    # C-04: overflow is NOT universal: exhaustive check of every consecutive group (a, b'] with 0 <= a < b' <= 60:
+    # footprint length = bitlen(N) with N = sum c_n 8^(b'-n), window length 3(b'-a)
+    nonover = []
+    cache = {}
+    for a in range(0, 61):
+        for bp in range(a + 1, 61):
+            Nn = sum(central_binom(n) * 8 ** (bp - n) for n in range(a + 1, bp + 1))
+            Lw = 3 * (bp - a)
+            if bitlen(Nn) <= Lw:
+                nonover.append((a, bp, bitlen(Nn), Lw))
+            if a >= 2:
+                ok(central_binom(a + 1) > 8 and Nn > 8 ** (bp - a) and bitlen(Nn) > Lw, "group (%d,%d]: c_{a+1} > 8 forces overflow" % (a, bp))
+            if a == 1 and bp >= 3:
+                ok(bitlen(Nn) > Lw, "group (1,%d] overflows" % bp)
+    ok(sorted(x for x in nonover if x[0] >= 1) == [(1, 2, 3, 3)], "the only non-overflowing group with a >= 1 is (1,2] (bit length 3 = window length 3)")
+    ok(all(x[0] == 0 and x[2] == x[3] - 1 for x in nonover if x[0] == 0), "every group (0,b'] has bit length 3b'-1 < 3b' (no overflow)")
+    ok((0, 1, 2, 3) in nonover, "(0,1]: bit length 2 versus window length 3")
+    info("overflow (bitlen N > window length) of consecutive groups (a,b'], 0<=a<b'<=60: fails for every group (0,b'] (bit length 3b'-1 < 3b') and for (1,2] (3 = 3); "
+         "holds for all a >= 1 otherwise; for a >= 2 it is forced by c_{a+1} > 8; (1,b'] for b' >= 3 by 6*8^(k-1)+20*8^(k-2) > 8^k")
     P2 = 8000
     r = isqrt(2 * 4 ** P2)
     bits = [(r >> (P2 - j)) & 1 for j in range(1, P2 + 1)]
     for L in (1, 2, 3, 4, 5, 6):
         cnt = {}
-        for i in range(0, P2 - L):
+        for i in range(0, P2 - L + 1):
             w = tuple(bits[i:i + L])
             cnt[w] = cnt.get(w, 0) + 1
         ok(len(cnt) == 2 ** L, "all %d-windows occur among the first %d bits of sqrt2" % (L, P2))
-        info("L=%d: min count %d, max count %d (uniform %s)   [finite measurement]" % (L, min(cnt.values()), max(cnt.values()), Fraction(P2 - L, 2 ** L)))
+        info("L=%d: min count %d, max count %d (uniform %s; %d complete windows)   [finite measurement]" % (L, min(cnt.values()), max(cnt.values()), Fraction(P2 - L + 1, 2 ** L), P2 - L + 1))
 
 
 # --------------------------------------------------------------------------------------------
@@ -1168,6 +1536,52 @@ def section_H():
         cheb[N] = bitlen(Pn)
         ok(2 * bitlen(Pn) >= N, "unfinished aggregate carries >= N/2 bits of odd-denominator information at N=%d" % N)
     info("bitlen of prod{odd primes in (N/2, N]} (lower bound for den_odd(A_N), conserved under regrouping): %s" % cheb)
+    # M-12: Theorem 6.1 corrected.  Only the NEGATIVE parts of the odd-prime valuations are conserved: min(0, v_p(A_N)) = min(0, v_p(S_N)) for odd p;
+    # nonnegative valuations can differ (example A_1 = 0, S_1 = 1/2)
+    ok(groups[0][1] == [1] and groups[0][2] == Fraction(1, 2), "stage X=1 is the group {1} with sum 1/2")
+    ok(sum((S for X, G, S in groups if max(G) <= 1), Fraction(0)) == Fraction(1, 2), "A_1 = S_1 - 1/2 = 0 (the group {1} closes at N=1)")
+    ok(Fraction(1, 2) - Fraction(1, 2) == 0 and vfrac(Fraction(1, 2), 3) == 0, "v_3(S_1) = 0 while A_1 = 0 has valuation +infinity: nonnegative valuations disagree")
+    ndiff = 0
+    for N in range(1, 129):
+        SN = sum((Fraction(1, n * 2 ** n) for n in range(1, N + 1)), Fraction(0))
+        closed = sum((S for X, G, S in groups if max(G) <= N), Fraction(0))
+        AN = SN - closed
+        for pp in primes_upto(max(N, 3)):
+            if pp % 2 == 1:
+                if AN == 0:
+                    vA = None
+                else:
+                    vA = vfrac(AN, pp)
+                vS = vfrac(SN, pp)
+                negA = 0 if (vA is None or vA >= 0) else vA
+                negS = 0 if vS >= 0 else vS
+                ok(negA == negS, "negative parts of v_p(A_N) and v_p(S_N) agree, p=%d N=%d" % (pp, N))
+                if vA is None or vA != vS:
+                    ndiff += 1
+    ok(ndiff >= 1, "nonnegative valuations differ at least once (A_1 = 0)")
+    info("conservation: negative parts of the odd-prime valuations of A_N and S_N agree for all N <= 128; (N,p) pairs with v_p(A_N) != v_p(S_N) (nonnegative range): %d" % ndiff)
+    # min G_X = X/2 + 1 (stage X >= 4: earlier helpers are even and all smaller indices are taken)
+    for X, G, S in groups:
+        if X >= 4:
+            ok(min(G) == X // 2 + 1, "min G_X = X/2 + 1, X=%d" % X)
+            # e_X >= X^2 - O(X): A0 = unused-base sum, D its odd denominator, positive helper sum < 2^-X^2
+            A0 = sum((Fraction(1, n * 2 ** n) for n in G if n <= X), Fraction(0))
+            Hs = sum((Fraction(1, m * 2 ** m) for m in G if m > X * X), Fraction(0))
+            ok(A0 + Hs == S and all(m > X * X for m in G if m > X), "G_X = unused base indices <= X plus helpers > X^2, X=%d" % X)
+            ok(0 < Hs < Fraction(1, 2 ** (X * X)), "0 < helper sum < 2^-X^2, X=%d" % X)
+            Dodd = bfree(A0.denominator, 2)
+            ok(val(A0.denominator, 2) <= X + bitlen(X) - 1, "den(A0) has 2-part at most 2^(X + floor(log2 X)), X=%d" % X)
+            e_X = S.denominator.bit_length() - 1
+            ok(e_X + bitlen(Dodd) >= X * X, "e_X + log2(D) >= X^2: e_X >= X^2 - O(X), X=%d" % X)
+            ok(e_X >= X * X - bitlen(Dodd), "e_X >= X^2 - bitlen(D_X), X=%d" % X)
+    info("min G_X = X/2 + 1 for X = 4,...,128; e_X + bitlen(odd part of den(A0)) >= X^2 with positive helper sum < 2^-X^2 (the proof ingredients of e_X >= X^2 - O(X))")
+    # open-group lower bound for the ORIGINAL stages: every power of two X in [sqrt N, N], X >= 4, has min G_X <= N < X^2 < max G_X
+    for N in range(4, 129):
+        cnt_open = sum(1 for X, G, S in groups if X >= 4 and min(G) <= N < max(G))
+        cnt_pred = sum(1 for X, G, S in groups if X >= 4 and X <= N and X * X >= N)
+        ok(cnt_open >= cnt_pred, "open groups at N=%d: at least the stages with sqrt N <= X <= N (%d)" % (N, cnt_pred))
+        ok(cnt_pred >= bitlen(N) // 2 - 2 or N < 16, "stage count >= log2(N)/2 - 1 up to rounding, N=%d" % N)
+    info("number of open groups at N is >= the number of powers of two X with 4 <= X, sqrt N <= X <= N, which is about (1/2) log2 N - 1 (exact count verified N <= 128)")
     foot = [(row[5], row[4]) for row in table]
     for i in range(1, len(foot)):
         if table[i][0] >= 8:
