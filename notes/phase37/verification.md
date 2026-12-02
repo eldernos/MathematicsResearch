@@ -39,3 +39,11 @@ The complete unbroken Hail gate passed at integrated research commit `fdcbe61d76
 - **Benchmarks & site & archives:** Automated comparison against Phase 36 (`f6359514be5f1463a670c40d8b5e9aef6cb6b4b1`) confirmed **zero** roster or status/evidence changes across all **50** classical constants (`BC-01`–`BC-50`) and all **27** arithmetic families (`BF-01`–`BF-27`). Strict site build wrote **35** files; `CITATION.cff` and `papers/BIBLIOGRAPHY.bib` checks passed; `papers/check_release.py --require-all --verify-history --verify-pins` verified source companions, SHA-256 digests, history, and PDF pins for all **15** manuscripts.
 
 Hail retains the full verification transcript at `~/phase37-full-gate-fdcbe61d76461cf8026a66cf3d550b117559b23c.log`.
+
+## GitHub Actions workflow-to-commit correspondence
+
+| Commit SHA | Workflow | Run ID | Outcome | Notes |
+|---|---|---:|---|---|
+| `2b9b4102d4618cf15454a537391199d70294a184` | `Manuscript verification` | `46763364342` | `success` | Preceded generated declaration-manifest update (`docs/data/declarations.json`, `docs/theorems.md`, `README.md`) |
+| `fdcbe61d76461cf8026a66cf3d550b117559b23c` | `Lean verification` | `46763582766` | `success` | Exact Hail full-gate commit (`41m1s`) |
+| `153bdcd4ee22db301f94c971fbd0ec2c82960aed` | `Lean verification` | `46770039789` | `success` | Documentation-only receipt commit (`notes/phase37/verification.md` only; `30m5s`) |

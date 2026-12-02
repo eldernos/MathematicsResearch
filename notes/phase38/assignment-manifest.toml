@@ -1,0 +1,137 @@
+[phase]
+number = 38
+title = "Inverse Arithmetic Representation, Cancellation and Normality Synthesis"
+branch = "research/phase-38-representation-synthesis"
+base_commit = "153bdcd4ee22db301f94c971fbd0ec2c82960aed"
+phase37_full_gate_commit = "fdcbe61d76461cf8026a66cf3d550b117559b23c"
+coordinator = "gemini-4-neon (antigravity, thought_level=high)"
+
+[[task]]
+id = "S0-Cleanup-Gemini"
+wave = "Stage 0"
+track = "Stage 0 (§2–§3)"
+model = "gemini-4-neon"
+provider = "antigravity"
+effort = "high"
+status = "completed"
+objective = "Verify Phase 37 baseline and workflow-to-commit correspondence; repair GF-188..GF-196 reporting/scope precision (discrepancy locking order-L hypothesis, GF-192 prefix vs moving-window sparsity, GF-188 historical-record banner, GF-189 seam scope, GF-191 computability/iterated-limit scope, GF-193..195 attribution)."
+
+[[task]]
+id = "S0-Audit-Sol"
+wave = "Stage 0"
+track = "Stage 0 (§4: GF-190, GF-192)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Cross-provider adversarial mathematical audit of GF-190 (arbitrary-order normality, discrepancy locking, affine p|d residues) and GF-192 (weighted Cauchy–Schwarz transfer, floor profile, carry-hierarchy convergence)."
+
+[[task]]
+id = "S0-Audit-Sonnet"
+wave = "Stage 0"
+track = "Stage 0 (§4: GF-188, GF-189, GF-191)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Cross-provider adversarial mathematical audit of GF-188 (signed threshold descent: stick-breaking omitted primes and adaptive isolation budget), GF-189 (Gaussian fluctuation theorem and E*(2) carry seam resolution), and GF-191 (marked point-process realization)."
+
+[[task]]
+id = "W1-A-Sonnet"
+wave = "Wave I"
+track = "Track A (Full-Toolbox Inventory & Representation Graph)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Survey all 376 registered results (especially Phases 1–20), 45 EA-* and 79 BA-* records; produce A1 normality catalogue, A2 nonnormality/classification catalogue, A3 cancellation/rationalization inventory, A4 typed machine-readable representation compatibility graph, and A5 complete 376-result coverage manifest."
+
+[[task]]
+id = "W1-BC-Sonnet"
+wave = "Wave I"
+track = "Tracks B & C (Creative Rewrite Grammar & Classical Logarithm Synthesis)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Develop exact rewrite grammar (B1–B2), bidirectional symbolic search, and independent classical logarithm synthesis for ln 2 (C1–C6: product/Mahler/cyclotomic identities, multiplicative rational log relations, Möbius/divisor-lattice synthesis, template matching, controlled-information decompositions ln 2 = y_m + z_m)."
+
+[[task]]
+id = "W1-BC-Sol"
+wave = "Wave I"
+track = "Tracks B, C & F1–F2 (Bounded Exact Search, Search Limitations & Logarithm/Pi Synthesis)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Independent rigorous bounded exact search spaces, completeness/decidability/exclusion theorems (B3–B6), and exact logarithm/polylogarithm/pi synthesis (C3–C6, F1–F2: ln 2, ln 3, ln 5, ln 10, arctan(1/2), pi, pi^2, zeta(3))."
+
+[[task]]
+id = "W1-D-Sol"
+wave = "Wave I"
+track = "Track D (Combinatorial Rationalization, Exact Cover & Global Partition Optimization)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Reconstruct SY-15/OP-19, formulate finite arithmetic exact-cover / CRT / vector subset-sum optimization, compare global vs greedy partitions, multi-prime cancellation preserving equidistribution primes, unfinished-group trade-off theorems, and general arithmetic partition theorems (D1–D7)."
+
+[[task]]
+id = "W1-D-Sonnet"
+wave = "Wave I"
+track = "Track D (Interval/Shell Regrouping & Recursive Partition Rules)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Independent interval and shell regrouping (D3–D7) for ln 2, BBP, harmonic differences, Lambert, and factorial series (respecting SY-15 for e), seeking recursive multi-scale grouping rules and signed vs positive rationalization trade-offs."
+
+[[task]]
+id = "W1-E-Sonnet"
+wave = "Wave I"
+track = "Track E (Collective Remainder Theory, Entropy Approximation & Information Geometry)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Develop four-level cancellation framework (E1), finite/countable remainder aggregation (E2–E3), Entropy Approximation Theorem (E5), information geometry d_b(x,y) = Dim_FS(x-y) (E6), nested normal decomposition obstruction (E7), dense deterministic remainders (E8), and collective cancellation without individual determinism (E9)."
+
+[[task]]
+id = "W1-E-Sol"
+wave = "Wave I"
+track = "Track E (Discrepancy Approximation, Countable Aggregation & Dense Zero-Entropy Constructions)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Independent rigorous Discrepancy Approximation Theorem (E4) with moving truncation J(N), sharp countable aggregation sufficient criteria and counterexamples (E3), generalized nested-decomposition & pseudometric obstructions (E6–E7), and arithmetic dense-support zero-entropy / collective-cancellation constructions (E8–E9)."
+
+[[task]]
+id = "W1-F-Sonnet"
+wave = "Wave I"
+track = "Track F (Classical Constants Beyond ln 2 & Whole-Roster 50-Constant Compatibility Scan)"
+model = "claude-sonnet-5-5"
+provider = "claudeAgent"
+effort = "high"
+status = "planned"
+objective = "Investigate pi/pi^2, Euler–Mascheroni gamma escaping BA-76, e/1/e/e^2, Cahen BC-44, transcendence-impossibility pruning for algebraic constants, and deliver the full 50-constant whole-roster compatibility scan (F2–F6)."
+
+[[task]]
+id = "W1-GH-Sol"
+wave = "Wave I"
+track = "Tracks G & H (Signed Lambert Descent Below 20/19, Critical E*(2) Carry Closure & Ordinary E(4))"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Push signed binary simple nonnormality below k=20/19 and classify small stretches in binary or power-of-two radices (G1–G4); exploit resolved E*(2) carry seam for finite-window carry mean vs 1/2, push D^+(E(4);2) toward 0.9, attack prescribed multiple-one squarefree words respecting BA-73/BA-78, and bridge E_+(Q)=E(Q)-2E(Q^2) with collective cancellation (H1–H4)."
+
+[[task]]
+id = "W1-I-Sol"
+wave = "Wave I"
+track = "Track I (Cyclotomic Spectra, Weighted Transfer, Cubic Point Processes, Cap-Two & Reciprocals)"
+model = "gpt-6.2-sol"
+provider = "codex_codex_manual"
+effort = "xhigh"
+status = "planned"
+objective = "Investigate infinite cyclotomic combinations and equal dimensions in (0,1) (I1), weighted deterministic transfer on genuinely dense arithmetic remainders (I2), cubic-character omitted-large-prime parity correlation / regrouping bypass (I3), and cap-two / reciprocal Stoneham / Euler-square advances (I4)."

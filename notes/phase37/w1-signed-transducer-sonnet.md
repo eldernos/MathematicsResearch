@@ -1,6 +1,7 @@
 # Phase 37 · Wave I · Tracks A2/A4/A5 & C — Exact Column-Parity Identity, Joint `Z = P − M` Transducer, and a Certified Small-Stretch Digit Law for `E₊(2^k)`
 
 **Agent:** `W1-AC-Sonnet` (Claude Sonnet 5.5). **Base commit:** `2a17ac2`.
+**Historical assignment record note (Phase 38 Stage 0):** This Wave I note was written concurrently with Track A's threshold descent and retains the earlier Phase 36 threshold `k₀ = 78` (`GF-176`) as a historical baseline; the current project conclusion is `GF-188` (unconditional binary simple nonnormality for `E₊(2^k)` at `k ≥ 20` and `E₊∗(2^k)` at `k ≥ 19`, plus unconditional power-of-two radix simple nonnormality via canonical-NAF block floors, strictly separated from this note's conditional fixed-stretch Poisson-model predictions and unproved fixed-`k` limiting frequencies).
 **Verification script:** [`scripts/phase37_signed_transducer_sonnet.py`](../../scripts/phase37_signed_transducer_sonnet.py) (standard library only, AST-audited for zero float literals / `float()` calls / `math` imports; `python -B scripts/phase37_signed_transducer_sonnet.py` exits `0` in about 90 s; counters **33,184 `[exact]`**, **202 `[encl]`**, **13 `[finite]`**).
 *Cross-model review is not independent human peer review.* Nothing here modifies `docs/registry/`, `docs/benchmarks/`, `README.md` or `site/`.
 
