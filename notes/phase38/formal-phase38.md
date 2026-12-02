@@ -57,7 +57,7 @@ when its reduced denominator divides a power of two.
 - [`open_state_release_isDyadic`, line 252](../../NormalityChecker/RepresentationSynthesis.lean#L252) proves each release dyadic when all completed values are dyadic.
 - [`prime_completion_delay`, line 270](../../NormalityChecker/RepresentationSynthesis.lean#L270) shows that a dyadic signed block with prime-index coefficient nonzero modulo an odd prime *p* contains a multiple of *p* at least 2*p*. Its maximum is therefore at least 2*p*.
 - [`oddPart_dvd_last_factorial_coeff`, line 320](../../NormalityChecker/RepresentationSynthesis.lean#L320) proves that the odd part of the maximal index divides its coefficient after clearing the factorial denominators.
-- [`last_factorial_index_eq_pow_two`, line 386](../../NormalityChecker/RepresentationSynthesis.lean#L386) specializes to last coefficient +1. This gives the maximal-index divisibility obstruction for a positive dyadic group of the factorial series for *e*.
+- [`last_factorial_index_eq_pow_two`, line 386](../../NormalityChecker/RepresentationSynthesis.lean#L386) specializes to last coefficient +1, forcing the maximal index to be a power of two (the remaining power-of-two cases $M = 4, 8, \dots$ of `SY-15` remain **Paper proof**).
 
 ## CR-07 power-of-two cutoffs
 
@@ -73,7 +73,7 @@ difference.
 - [`cutoff_resonance_valuation`, line 508](../../NormalityChecker/RepresentationSynthesis.lean#L508) gives valuation −*j* and the odd numerator and denominator of the scaled rational in every CR-07 phase.
 - [`cutoff_difference_binary_normal`, line 555](../../NormalityChecker/RepresentationSynthesis.lean#L555) proves binary normality of the larger ordered head minus the smaller one.
 - [`cutoff_heads_asymDist`, line 589](../../NormalityChecker/RepresentationSynthesis.lean#L589) shows that distinct heads have maximal asymptotic discrepancy distance one.
-- [`cutoff_tails_asymDist_subsingleton`, line 615](../../NormalityChecker/RepresentationSynthesis.lean#L615) applies the packing bound in asymptotic discrepancy distance to the complementary tails of any common sum, including log 2.
+- [`cutoff_tails_asymDist_subsingleton`, line 615](../../NormalityChecker/RepresentationSynthesis.lean#L615) applies the packing bound in asymptotic discrepancy distance to the complementary tails of any common sum *x* (for example ln 2 via the CR-07 series identity, which lies outside this module).
 
 ## Base-b Vacca–Addison identity
 
@@ -101,7 +101,7 @@ corresponding definitions.
 
 - The finite budgets are available pointwise at any cutoff. The countable limit transfer, moving-cutoff rates, sharpness examples, and dictionary/entropy estimates remain in the Wave I proofs. Binary normality of log 2 via moving CR-07 cutoffs is **Conditional** on the necessary discrepancy estimates. Binary normality of log 2 itself remains **Open**. [Discrepancy and countable remainders](w1-discrepancy-remainder-sol.md)
 - The finite-state dimension and entropy instantiations of the abstract geometry remain **Paper proof**, with the external inputs identified in their sources. These include the digit carry entropy inequalities and finite-state dimension bounds for the CR-07 tails. The concrete Lean packing statement uses asymptotic discrepancy distance. [Collective remainder theory](w1-collective-remainder-sonnet.md)
-- The full classification of infinite signed regroupings, the sharp completion schedule using the ray transducer, and the sparse unfinished-state bounds remain **Paper proof**. The finite maximal-index factorial obstruction is the result verified here. [Shell regrouping](w1-shell-regrouping-sonnet.md)
+- The full classification of infinite signed regroupings, the existence step from Theorem A1(2) ensuring some block carries $c_p \not\equiv 0 \pmod p$ for `prime_completion_delay`, the sharp completion schedule using the ray transducer, the sparse unfinished-state bounds, and the power-of-two maximal-index cases $M = 4, 8, \dots$ of `SY-15` remain **Paper proof**. The finite block-delay and maximal-index odd-part divisibility obstructions are the results verified here. [Shell regrouping](w1-shell-regrouping-sonnet.md)
 - The analytic Euler–Mascheroni bracket and the wider top-shell obstructions remain in Wave I. The formal Vacca–Addison theorem concerns finite rational sums. The classical scans, rewrite grammar, and finite checker results retain their original evidence labels. [Classical scan](w1-classical-scan-sonnet.md) · [Rewrite grammar](w1-rewrite-log2-sonnet.md)
 
 ## Hail verification

@@ -551,7 +551,7 @@ def main(argv=None):
                 raise ValueError("arrivals input is a JSON array of nonnegative integers")
             result = analyze_arrivals(coefficients, args.radix, args.stretch)
         print(json.dumps(result, default=str, indent=2))
-    except (AssertionError, OSError, TypeError, ValueError, KeyError, ZeroDivisionError) as error:
+    except (AssertionError, AttributeError, IndexError, OSError, TypeError, ValueError, KeyError, ZeroDivisionError) as error:
         parser.error(str(error))
 
 

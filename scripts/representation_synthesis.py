@@ -34,11 +34,15 @@ def integer(value, label, low=0, high=100_000):
 
 
 def rational(value):
-    if type(value) is int or isinstance(value, Fraction):
+    if type(value) is int:
+        if abs(value) > 10**128:
+            raise ValueError("integer magnitude exceeds 10^128")
         return Fraction(value)
-    if isinstance(value, str) and re.fullmatch(r"[+-]?[0-9]+(?:/[0-9]+)?", value):
+    if isinstance(value, Fraction):
+        return value
+    if isinstance(value, str) and len(value) <= 128 and re.fullmatch(r"[+-]?[0-9]+(?:/[0-9]+)?", value):
         return Fraction(value)
-    raise ValueError("use an integer or an exact rational string such as '2/3'")
+    raise ValueError("use an integer or an exact rational string of at most 128 characters such as '2/3'")
 
 
 def rational_vector(values):
@@ -323,22 +327,30 @@ def match(spec):
         passed.setdefault(key, []).append({"id": identifier, "conclusion": conclusion,
                                            "radix": radix, "evidence": evidence})
 
-    def reject(key, reason, barrier=None):
-        rejected[key] = {"hypothesis": reason, "barriers": [barrier] if barrier else []}
+    def reject(key, reason, barrier=None, kind="hypothesis_failed"):
+        rejected[key] = {"hypothesis": reason, "reason_kind": kind,
+                         "barriers": [barrier] if barrier else []}
 
     general = None
+    general_kind = "hypothesis_failed"
     if spec.get("encoding", "canonical") != "canonical":
         general = "an isolated canonical arithmetic definition independent of the target digits is required"
+        general_kind = "policy_refusal"
     elif family in {"cap_two", "protected_poles"}:
         general = "existence or selection supplies its own witness; no fixed or externally supplied witness is certified"
+        general_kind = "policy_refusal"
     elif family == "countable_sum":
         general = "termwise normality or determinism does not supply a joint law or uniform tail estimate"
+        general_kind = "policy_refusal"
     elif target == "K-SQRT2" and family == "stoneham":
         general = "a nonconstant rational polynomial in the transcendental Stoneham generator cannot equal algebraic sqrt 2"
+        general_kind = "hypothesis_failed"
     elif family not in MATCH_FIELDS:
         general = "no exact definition checker for this representation family"
+        general_kind = "no_checker"
     elif family == "named_constant" and target not in {"K-LN2", "K-E", "K-CAHEN"}:
         general = "no named-constant checker for the supplied graph node"
+        general_kind = "no_checker"
     else:
         try:
             fields(spec, "family radix target encoding " + MATCH_FIELDS[family])
@@ -348,8 +360,10 @@ def match(spec):
             parameters = {key: spec.get(key) for key in MATCH_FIELDS[family].split()}
             if (family, parameters) != TARGET_SPECS.get(target):
                 general = "an exact identity binding the supplied representation to the fixed target is required"
+                general_kind = "no_checker"
         elif target == "K-SQRT2":
             general = "an exact identity binding the supplied representation to algebraic sqrt 2 is required"
+            general_kind = "no_checker"
 
     if general is None:
         try:
@@ -358,15 +372,21 @@ def match(spec):
             general = str(error)
     if general is not None:
         for key in candidates:
-            reject(key, general, "BA-37" if family == "protected_poles" else None)
+            reject(key, general, "BA-37" if family == "protected_poles" else None, general_kind)
     for key, node in candidates.items():
         if key not in passed and key not in rejected:
             reason = ("selected or constructed witness required" if node["quantifier"] in
                       {"selection", "existence"} else
                       f"no verified {family} instance of the theorem hypotheses in radix {radix}")
-            reject(key, reason)
+            reject(key, reason, kind="policy_refusal" if node["quantifier"] in {"selection", "existence"} else "no_checker")
+    if passed or supporting:
+        status = "matched"
+    elif general_kind in {"policy_refusal", "no_checker"} and general is not None:
+        status = "unsupported"
+    else:
+        status = "rejected"
     return {
-        "status": "matched" if passed or supporting else "rejected",
+        "status": status,
         "source": GRAPH, "matched_templates": list(passed),
         "applicable_theorems": [row for records in passed.values() for row in records] + supporting,
         "rejected_templates": rejected, "witness": witness,
@@ -454,9 +474,12 @@ def match_family(spec, radix, accept, reject):
         target = spec["target"]
         if target == "K-LN2" and radix == 2:
             accept("T-C-LOG-TRANSITIONS", "CC-05", "at least floor(log_34 N) - O(1) transitions")
-        elif target == "K-CAHEN" or (target == "K-E" and any(radix % p == 0 for p in (2, 3, 5))):
+        elif target == "K-CAHEN":
             accept("T-C-RESTRICTED-DENOM", "GF-183",
-                   "restricted-denominator lower bound and at least log_2 N - O(1) transitions")
+                   "restricted-denominator lower bound and at least log_2 N - O_b(1) transitions")
+        elif target == "K-E" and any(radix % p == 0 for p in (2, 3, 5)):
+            accept("T-C-RESTRICTED-DENOM", "GF-183",
+                   "restricted-denominator lower bound and paired power-radix factorial-schedule transition count")
         else:
             raise ValueError("no single-radix transition theorem selected for this constant and radix")
         return {"graph_node": target}, []
@@ -506,11 +529,14 @@ def match_family(spec, radix, accept, reject):
         coefficient = integer(spec.get("coefficient", 1), "lacunary coefficient", 1)
         accept("T-X-KB-SPARSE", "GF-01", "K_b membership and nonnormality")
         source = DISCREPANCY_NOTE
-        return {
+        witness = {
             "canonical_value": "sum_{j>=1} coefficient*b^(-2^j)",
             "coefficient": coefficient,
             "integer_offset": int(family == "dense_gauge"),
-        }, [{"id": "E8", "conclusion": "strong finite-state dimension zero",
+        }
+        if family == "dense_gauge":
+            witness["gauge"] = "g_n=1; coefficients d_n+(b-1)"
+        return witness, [{"id": "E8", "conclusion": "strong finite-state dimension zero",
              "source": source, "radix": radix, "evidence": "Paper proof"}]
     return {"canonical_value": "sum_{n>=1} mu(n)^2*b^(-n)"}, [
         {"id": "E8 squarefree indicator", "conclusion": "strong finite-state dimension zero",
@@ -654,12 +680,18 @@ def rewrite(spec):
         convergence = "Termwise geometric expansions converge absolutely at 1/Q. Subtracting the coefficientwise minimum gives disjoint support."
     else:
         raise ValueError(f"unknown rewrite rule {rule!r}")
+    if rule == "log_relation":
+        evidence = "Finite certificate"
+    elif rule == "bbp_slots" and not equal and order == 1:
+        evidence = "Paper proof; External input (Baker)"
+    else:
+        evidence = "Paper proof"
     return {"status": "certified" if equal else "rejected", "rule": rule, "class": kind,
             "identity": identity, "evaluation_point": at, "value": value,
             "formal_series_equality": formal, "special_value_equality": equal,
             "chronological_prefixes_invariant": prefixes, "chronological_clock": "formal exponent",
             "convergence": convergence, "barriers": barriers, "source": source,
-            "evidence": "Paper proof", "witness": witness, "failed_hypothesis": failure}
+            "evidence": evidence, "witness": witness, "failed_hypothesis": failure}
 
 
 def bit_positions(mask):
@@ -878,8 +910,12 @@ def cancel(spec):
             status = "certified" if matches else "rejected"
     else:
         raise ValueError(f"unknown cancellation method {method!r}")
+    if method == "rank_two" and status == "rejected":
+        evidence = "Paper proof; External input (Zsigmondy–Bang)"
+    else:
+        evidence = "Finite certificate"
     return {"status": status, "method": method, "source": source, "witness": witness,
-            "evidence": "Finite certificate"}
+            "evidence": evidence}
 
 
 def ray_group(spec):
@@ -909,12 +945,15 @@ def ray_group(spec):
     unfinished = state * values[m // 2] if odd > 1 else Fraction(0)
     original = fractions_record(sum(values.values(), Fraction(0)), 2)
     open_record = fractions_record(unfinished, 2)
-    return {"status": "certified", "groups": groups, "original_prefix": original,
+    balance_ok = sum((row["value"] for row in groups), unfinished) == original["value"]
+    dyadic_ok = all(not row["odd_primes"] for row in groups)
+    return {"status": "certified" if (balance_ok and dyadic_ok) else "rejected",
+            "groups": groups, "original_prefix": original,
             "unfinished": open_record,
             "unfinished_weight": state if odd > 1 else 0,
             "unfinished_completion_index": m if odd > 1 and state else None,
             "odd_denominator_preserved": original["odd_primes"] == open_record["odd_primes"],
-            "balance": sum((row["value"] for row in groups), unfinished) == original["value"],
+            "balance": balance_ok,
             "source": SHELL_NOTE + "#33-the-ray-transducer-theorem-b2", "evidence": "Finite certificate"}
 
 

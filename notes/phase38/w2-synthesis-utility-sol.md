@@ -21,8 +21,10 @@ python -B scripts/research_tools.py synthesis match INPUT.json
 The other file-based actions are `rewrite`, `cancel`, `group`, `partition`
 and `residual`. Use JSON integers and rational strings such as `"1/2"`.
 An invalid mathematical claim can produce a JSON certificate with
-`status: "rejected"` and exit code zero. Malformed input and exhausted search
-bounds produce a command-line error.
+`status: "rejected"` and exit code zero; an out-of-scope or fail-closed
+request produces `status: "unsupported"` (with `reason_kind` set to
+`policy_refusal` or `no_checker`, distinct from `hypothesis_failed`).
+Malformed input and exhausted search bounds produce a command-line error.
 
 - **`templates` and `explain`**. The catalogue preserves the graph's quantifier
   and lists registry statements, scopes, and evidence. Use graph node IDs for
@@ -42,10 +44,12 @@ bounds produce a command-line error.
   `mahler_reciprocal` with `b,m`, and `named_constant` for supported graph
   targets. The deterministic controls are `squarefree_indicator`,
   `sparse_radix` (a fixed coefficient at powers of two), `dense_gauge`
-  (the same unit lacunary digits plus a constant gauge), and
+  (the same lacunary digits plus constant gauge $g_n = 1$, i.e. coefficients
+  $d_n + (b - 1)$), and
   `stoneham_poles_removed`. All take `radix`. A supplied `target` requires a
-  supported exact identity. Unsupported catalogue instances return the
-  unverified hypothesis or scope restriction. [CR-01](../../docs/registry/CR.toml)
+  supported exact identity. Unsupported catalogue instances return
+  `status: "unsupported"` with the unverified hypothesis or scope restriction
+  and its `reason_kind`. [CR-01](../../docs/registry/CR.toml)
 - **`rewrite`**. Set `rule` to `product_log` (`r,at`),
   `mobius_log` or `mobius_polylog` (`at,order,degree`),
   `log_relation` (`logs` as argument and weight pairs, plus `target` as a
@@ -66,7 +70,7 @@ bounds produce a command-line error.
   subset or `required` to anchor the search. Cancellation methods are
   `prime_local`, `crt`, `modular` (`moduli,vectors,target`),
   `log_relation` (same inputs as the rewrite), `rank_two`
-  (`coefficients` indexed by logarithm exponent), and `mobius`
+  (`coefficients` keyed by $k$ in $\ell_k = \ln(1 - 2^{-k})$), and `mobius`
   (`degree,order`). The grouping methods `ray` (`odd,cutoff`) and
   `factorial` (`coefficients` as index and integer weight pairs) check the
   signed constructions and obstructions. A partition compares global and
@@ -111,6 +115,10 @@ in the Wave I proofs.
 The matcher proves instances of its canonical schemas. An arbitrary
 expansion of a fixed real requires its own identity and hypothesis proof.
 Selection results apply to the witnesses constructed by their theorem.
+In particular, `countable_sum`, `cap_two`/`protected_poles`, non-canonical
+`encoding`, and unbound `target` requests are fail-closed policies or
+unsupported-checker reports (`status: "unsupported"`, `reason_kind` in
+`{"policy_refusal", "no_checker"}`), not mathematical refutations.
 Finite searches and finite orbit measurements have finite scope, and
 general equality of computable real values is undecidable. The supported
 identities and criteria supply no decision procedure for fixed-constant

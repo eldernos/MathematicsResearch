@@ -36,6 +36,9 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         self.assertIn("normality", verdicts(match("stoneham_product", b=2, p=3, factors=[[1, 1], [2, 3]])))
         self.assertEqual(match("stoneham", radix=3, b=3, c=2,
                                polynomial=[0, 1, 1])["status"], "rejected")
+        self.assertEqual(match("stoneham", b=2, c=3, polynomial=[5])["status"], "rejected")
+        self.assertEqual(match("stoneham_component", b=2, c=4, m=1)["status"], "rejected")
+        self.assertIn("normality", verdicts(match("stoneham_component", b=2, c=3, m=1)))
 
     def test_finite_nonresonant_cyclotomic_cells(self):
         result = match("cyclotomic", b=2, p=3, components=[[1, 1], [2, 1]])
@@ -46,9 +49,14 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         other = match("cyclotomic", b=2, p=5, components=[[1, 1]])
         self.assertEqual(other["witness"]["cyclotomic_polynomial"], (1, 0, 1))
         self.assertIn("normality", verdicts(other))
+        nonprim = match("cyclotomic", b=2, p=7, components=[[1, 1], [2, 2], [3, 3]])
+        self.assertEqual(nonprim["witness"]["order"], 3)
+        self.assertEqual(nonprim["witness"]["cyclotomic_polynomial"], (1, 1, 1))
+        self.assertIn("nonnormality", verdicts(nonprim))
 
     def test_other_constructive_templates(self):
         self.assertIn("normality", verdicts(match("fixed_width_log", primes=[2, 3], width=10)))
+        self.assertEqual(match("fixed_width_log", primes=[2, 5], width=10)["status"], "rejected")
         self.assertIn("normality", verdicts(match("power_interval", b=2, c=3, order=2,
                                                   polynomial=[0, 1])))
         self.assertEqual(match("power_interval", b=2, c=3, order=1,
@@ -69,6 +77,7 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         self.assertEqual(theorem["evidence"], "Lean-supported paper proof")
         self.assertNotIn("simple_nonnormality", verdicts(match("lambert", kind="signed", k=19)))
         self.assertIn("simple_nonnormality", verdicts(match("lambert", kind="signed_squarefree", k=19)))
+        self.assertNotIn("simple_nonnormality", verdicts(match("lambert", kind="signed_squarefree", k=18)))
         self.assertNotIn("simple_nonnormality", verdicts(match("lambert", target="K-EP8",
                                                                kind="signed", k=3)))
         self.assertIn("simple_nonnormality", verdicts(match("lambert", radix=256, kind="signed", k=3)))
@@ -113,13 +122,21 @@ class ControlledMathematicalCorpus(unittest.TestCase):
     def test_rank_two_relation_and_exact_multiplicative_witness(self):
         relation = request("cancel", method="rank_two", coefficients={"6": 1, "3": -1, "2": -2})
         self.assertEqual(relation["witness"]["log2_multiple"], 1)
+        self.assertEqual(relation["evidence"], "Finite certificate")
         same = request("rewrite", rule="log_relation", logs=[["63/64", 1], ["7/8", -1],
                                                             ["3/4", -2]], target=2)
         self.assertTrue(same["special_value_equality"])
+        self.assertEqual(same["evidence"], "Finite certificate")
         self.assertEqual(same["witness"]["left_product"], 2)
         self.assertFalse(same["chronological_prefixes_invariant"])
-        self.assertEqual(request("cancel", method="rank_two",
-                                 coefficients={"6": 1, "2": -2})["status"], "rejected")
+        bad_rewrite = request("rewrite", rule="log_relation", logs=[["63/64", 1], ["3/4", -2]], target=2)
+        self.assertEqual(bad_rewrite["status"], "rejected")
+        self.assertEqual(bad_rewrite["evidence"], "Finite certificate")
+        bad_cancel = request("cancel", method="log_relation", logs=[["63/64", 1], ["3/4", -2]], target=2)
+        self.assertEqual(bad_cancel["status"], "rejected")
+        bad_rank = request("cancel", method="rank_two", coefficients={"6": 1, "2": -2})
+        self.assertEqual(bad_rank["status"], "rejected")
+        self.assertEqual(bad_rank["evidence"], "Paper proof; External input (Zsigmondy–Bang)")
         self.assertEqual(request("cancel", method="mobius", order=3, degree=17)
                          ["witness"]["coefficients"][-1]["coefficient"], 0)
 
@@ -127,10 +144,13 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         zero, kernel = [0] * 8, list(synthesis.BBP_ZERO)
         valid = request("rewrite", rule="bbp_slots", left=kernel, right=zero)
         invalid = request("rewrite", rule="bbp_slots", left=kernel, right=zero, require_formal=True)
+        outside = request("rewrite", rule="bbp_slots", left=[1, 0, 0, 0, 0, 0, 0, 0], right=zero)
         self.assertEqual(valid["status"], "certified")
         self.assertTrue(invalid["special_value_equality"])
         self.assertFalse(invalid["formal_series_equality"])
         self.assertEqual(invalid["status"], "rejected")
+        self.assertEqual(outside["status"], "rejected")
+        self.assertEqual(outside["evidence"], "Paper proof; External input (Baker)")
         self.assertEqual(request("rewrite", rule="bbp_slots", order=2, left=kernel, right=zero)
                          ["status"], "rejected")
 
@@ -180,42 +200,57 @@ class ControlledMathematicalCorpus(unittest.TestCase):
                          strict=["R2", "R4"])
         self.assertEqual(strict["status"], "rejected")
 
-    def test_countable_rational_terms_cannot_certify_determinism(self):
+    def test_countable_rational_terms_policy_refusal_and_entropy_bounds(self):
         claim = match("countable_sum")
-        self.assertEqual(claim["status"], "rejected")
+        self.assertEqual(claim["status"], "unsupported")
+        self.assertEqual(claim["rejected_templates"]["T-N-NORMAL-PLUS-KB"]["reason_kind"], "policy_refusal")
         self.assertIn("uniform tail",
                       claim["rejected_templates"]["T-N-NORMAL-PLUS-KB"]["hypothesis"])
         floor = request("residual", method="entropy", dim_y_lower=1, Dim_z_upper="1/100", width=3)
         self.assertEqual(floor["dimension_floor"], Fraction(99, 100))
         self.assertGreater(floor["word_frequency_floor"], 0)
         self.assertGreaterEqual(floor["limiting_word_law_tv_upper_bound"]**2, floor["pinsker_squared_bound"])
+        self.assertEqual(floor["limsup_discrepancy_upper_bound"],
+                         floor["limiting_word_law_tv_upper_bound"] + Fraction(2, 8))
         self.assertEqual(floor["status"], "conditional")
+        ternary = request("residual", method="entropy", radix=3, dim_y_lower=1, Dim_z_upper="1/100", width=2)
+        self.assertGreater(ternary["pinsker_squared_bound"], Fraction(1, 100) * Fraction(7, 10) / 2)
+        self.assertEqual(ternary["limsup_discrepancy_upper_bound"],
+                         ternary["limiting_word_law_tv_upper_bound"] + Fraction(2, 9))
 
-    # 6. False matches are rejected even for equal or plausibly equal inputs.
+    # 6. False matches are rejected and unsupported/policy-refused inputs are distinguished.
     def test_non_coprime_stoneham(self):
         bad = match("stoneham", b=2, c=4)
         self.assertEqual(bad["status"], "rejected")
+        self.assertEqual(bad["rejected_templates"]["T-N-STONEHAM-POLY"]["reason_kind"], "hypothesis_failed")
         self.assertIn("gcd(2, 4) = 2", bad["rejected_templates"]["T-N-STONEHAM-POLY"]["hypothesis"])
 
-    def test_same_stoneham_value_with_an_oracle_is_rejected(self):
+    def test_same_stoneham_value_with_noncanonical_encoding_is_policy_refused(self):
         canonical = match("stoneham", b=2, c=3)
         for encoding in ("digit_oracle", "non_isolated"):
             bad = match("stoneham", b=2, c=3, encoding=encoding)
             self.assertIn("normality", verdicts(canonical))
+            self.assertEqual(bad["status"], "unsupported")
             self.assertEqual(bad["applicable_theorems"], [])
+            self.assertEqual(bad["rejected_templates"]["T-N-STONEHAM-POLY"]["reason_kind"], "policy_refusal")
             self.assertIn("independent of the target digits",
                           bad["rejected_templates"]["T-N-STONEHAM-POLY"]["hypothesis"])
         arbitrary = match("stoneham", b=2, c=3, hidden_digit_source="self")
         self.assertEqual(arbitrary["status"], "rejected")
 
-    def test_selected_field_cannot_be_bound_to_fixed_constant(self):
+    def test_selected_field_and_unbound_targets_are_distinguished(self):
         for target in ("K-LN2", "K-SQRT2"):
             result = match("cap_two", target=target)
-            self.assertEqual(result["status"], "rejected")
+            self.assertEqual(result["status"], "unsupported")
+            self.assertEqual(result["rejected_templates"]["T-N-CAP-TWO"]["reason_kind"], "policy_refusal")
             self.assertIn("selection", result["rejected_templates"]["T-N-CAP-TWO"]["hypothesis"])
         fixed = match("stoneham", b=2, c=3, target="K-SQRT2")
+        self.assertEqual(fixed["status"], "rejected")
+        self.assertEqual(fixed["rejected_templates"]["T-N-STONEHAM-POLY"]["reason_kind"], "hypothesis_failed")
         self.assertIn("algebraic sqrt 2", fixed["rejected_templates"]["T-N-STONEHAM-POLY"]["hypothesis"])
-        self.assertEqual(match("stoneham", b=2, c=3, target="K-LN2")["status"], "rejected")
+        unbound = match("stoneham", b=2, c=3, target="K-LN2")
+        self.assertEqual(unbound["status"], "unsupported")
+        self.assertEqual(unbound["rejected_templates"]["T-N-STONEHAM-POLY"]["reason_kind"], "no_checker")
 
     # 7. Exact rationalizations and simultaneous, rather than coordinatewise, CRT.
     def test_taylor_dyadic_subset(self):
@@ -235,9 +270,15 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         row = valid["witness"]["first_eligible_subset"]
         self.assertEqual(row["value"], Fraction(1, 5))
         self.assertEqual({c["prime"]: c["retained_depth"] for c in row["crt_coordinates"]}, {3: 0, 5: 1})
+        wrong_depth = request("cancel", method="crt", terms=[[1, "1/45"], [2, "8/45"]],
+                              retain={"5": 2}, select=[1, 2])
+        self.assertEqual(wrong_depth["status"], "rejected")
         invalid = request("cancel", method="modular", moduli=[3, 5],
                           vectors=[[2, 1], [0, 4]], target=[2, 4])
         self.assertEqual(invalid["status"], "rejected")
+        valid_mod = request("cancel", method="modular", moduli=[3, 5],
+                            vectors=[[2, 1], [0, 3]], target=[2, 4])
+        self.assertEqual(valid_mod["status"], "certified")
 
     def test_signed_ray_and_global_partition(self):
         ray = request("group", method="ray", odd=5, cutoff=80)
@@ -270,6 +311,8 @@ class ControlledMathematicalCorpus(unittest.TestCase):
                                     coefficients=[[i, 1] for i in (*earlier, last)])
                     self.assertEqual(proof["status"], "rejected")
                     self.assertTrue(proof["SY-15_applies"])
+        with self.assertRaisesRegex(ValueError, r"all \+1 in positive mode"):
+            request("group", method="factorial", mode="positive", coefficients=[[3, 2]])
 
     def test_signed_factorial_necessary_divisibility_is_not_sufficient(self):
         obstructed = request("group", method="factorial", mode="signed",
@@ -319,6 +362,12 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         self.assertEqual(finite[0]["tail_cost"], 0)
         for row in finite:
             self.assertLessEqual(row["D_sum"], row["termwise_budget"])
+        shifted = request("residual", method="discrepancy", samples=[
+            {"start": 4, "n": 16, "y": "1/7", "remainder": "1/64",
+             "tail_bound": "1/64", "near_shifts": 2},
+        ])["samples"][0]
+        self.assertLessEqual(shifted["tail_cost"], shifted["real_tail_cost_bound"])
+        self.assertGreater(shifted["real_tail_cost_bound"], Fraction(1, 32))
 
     def test_global_sparsity_does_not_bound_local_dictionary_cost(self):
         cluster = "0000100110101111" * 4
@@ -329,6 +378,8 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         self.assertLess(prefix["outside_dictionary_mass"], Fraction(1, 50))
         self.assertGreater(local["outside_dictionary_mass"], Fraction(9, 10))
         self.assertLess(local["uniform_tv"], Fraction(1, 16))
+        sparse_win = request("residual", method="window", remainder=0, start=0, n=8, width=2, dictionary=[0])
+        self.assertEqual(sparse_win["uniform_tv"], Fraction(3, 4))
 
     # 10. Removing off-radix poles changes the theorem and the value.
     def test_pole_removal_destroys_the_normal_template(self):
@@ -336,12 +387,15 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         collapsed = match("stoneham_poles_removed", b=2, c=3)
         self.assertIn("K_b membership and nonnormality", verdicts(collapsed))
         self.assertNotIn("normality", verdicts(collapsed))
-        self.assertIn("removed", collapsed["rejected_templates"]["T-N-STONEHAM-POLY"]["hypothesis"])
+        self.assertIn("the factor c^j in each denominator was removed",
+                      collapsed["rejected_templates"]["T-N-STONEHAM-POLY"]["hypothesis"])
         retained = match("localized", b=2, order=2, primes=[2, 3])
         no_pole = match("localized", b=2, order=2, primes=[2])
         self.assertIn("normality", verdicts(retained))
         self.assertIn("K_b membership and nonnormality", verdicts(no_pole))
-        self.assertEqual(match("protected_poles", b=2, target="K-LN2")["status"], "rejected")
+        protected = match("protected_poles", b=2, target="K-LN2")
+        self.assertEqual(protected["status"], "unsupported")
+        self.assertEqual(protected["rejected_templates"]["T-N-LOCALIZED-LOG"]["reason_kind"], "policy_refusal")
 
 
 class SynthesisInterfaceTests(unittest.TestCase):
@@ -383,6 +437,12 @@ class SynthesisInterfaceTests(unittest.TestCase):
         tree = ast.parse(source)
         self.assertFalse(any(isinstance(node, ast.Constant) and type(node.value) is float
                              for node in ast.walk(tree)))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                self.assertNotIn(node.func.id, {"float", "round"})
+            if isinstance(node, ast.ImportFrom) and node.module == "math":
+                names = {alias.name for alias in node.names}
+                self.assertFalse(names & {"sqrt", "log", "log2", "log10", "exp", "sin", "cos"})
         self.assertIsInstance(request("group", family="ln2", indices=[1, 2])
                               ["groups"][0]["value"], Fraction)
 
