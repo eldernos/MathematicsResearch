@@ -85,7 +85,7 @@ modules = [
 title = "Signed expansions, exact discrepancy and symbolic spectra"
 modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
-  "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "SignedBorrowClosure", "RepresentationSynthesis", "FrontierEscape", "ConvergenceRuns",
+  "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "SignedBorrowClosure", "RepresentationSynthesis", "FrontierEscape", "JointArithmeticFrontiers", "ConvergenceRuns",
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
 ]
 

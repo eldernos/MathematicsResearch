@@ -1271,8 +1271,8 @@ discrepancy_status = "strict_upper_bound"
 digit_frequency_status = "nontrivial_bound"
 barrier_status = "barrier_proved"
 evidence = "paper"
-discrepancy_summary = "Logarithmically equidistributed with D⁻ = 0 and D⁺ ≤ 4/11 + 2.85 × 10⁻¹⁰ (ST-32); D⁺ ≤ 4/11 is equivalent to an exact density bound for integral plateau residues (ST-35)."
-registry_ids = ["ST-06", "ST-07", "ST-14", "ST-25", "ST-27", "ST-29", "ST-32", "ST-35"]
+discrepancy_summary = "Logarithmically equidistributed with D⁻ = 0 and D⁺ ≤ 4/11 + 2.85 × 10⁻³⁰ (GF-241, slashing ST-32's 2.85 × 10⁻¹⁰ slack by 20 orders of magnitude); D⁺ ≤ 4/11 is equivalent to an exact density bound for integral plateau residues (ST-35)."
+registry_ids = ["ST-06", "ST-07", "ST-14", "ST-25", "ST-27", "ST-29", "ST-32", "ST-35", "GF-241"]
 external_sources = [
   "Bailey–Crandall 2002: each factor is normal in base 2",
   "Ridout 1957: restricted-denominator form of Roth's theorem",

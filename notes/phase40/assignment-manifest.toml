@@ -9,7 +9,7 @@ baseline_commit = "0ee96deb4ec0144598f97030cd741b937313a6bc"
 baseline_full_gate_commit = "b3e8ed21e1f5e7552083be9cc90b7e365050810e"
 baseline_tree = "bc5ae64e4f034ce7682460e2dc1dd552920b2e54"
 coordinator = "Gemini 4 Neon (antigravity, thought_level=high)"
-status = "in_progress"
+status = "completed"
 
 [[assignment]]
 id = "S0-Cleanup"
@@ -17,12 +17,233 @@ stage = "Stage 0"
 provider = "antigravity"
 model = "gemini-4-neon"
 status = "completed"
-deliverables = [
-  "notes/phase39/assignment-manifest.toml",
-  "notes/phase39/research-ledger.md",
-  "notes/phase39/verification.md",
-  "docs/registry/GF.toml",
-  "docs/results.md",
-  "notes/phase40/assignment-manifest.toml",
-  "notes/phase40/research-ledger.md",
-]
+commit = "9ca1247"
+deliverables = ["notes/phase39/assignment-manifest.toml", "notes/phase39/research-ledger.md", "notes/phase39/verification.md", "docs/registry/GF.toml", "docs/results.md", "notes/phase40/assignment-manifest.toml", "notes/phase40/research-ledger.md"]
+
+[[assignment]]
+id = "S0-Audit-Sol"
+stage = "Stage 0"
+provider = "codex_codex_manual"
+model = "gpt-6.2-sol (xhigh)"
+status = "completed_and_repaired"
+commit = "dd63cf5"
+repair_commit = "2fe1bd4"
+deliverables = ["notes/phase40/s0-audit-sol.md"]
+
+[[assignment]]
+id = "S0-Audit-Sonnet"
+stage = "Stage 0"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "completed_and_repaired"
+commit = "78a7d1b"
+repair_commit = "2fe1bd4"
+deliverables = ["notes/phase40/s0-audit-sonnet.md"]
+
+[[assignment]]
+id = "W1-A-Astra"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-astra (xhigh)"
+status = "reviewed_and_repaired"
+commit = "554cba6"
+review = "R2-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-critical-squarefree-astra.md", "scripts/phase40_critical_squarefree_astra.py"]
+
+[[assignment]]
+id = "W1-A-Sonnet"
+stage = "Wave I"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "reviewed_and_repaired"
+commit = "e0a0a03"
+review = "R1-Sol"
+repair_commit = "108f2bb"
+deliverables = ["notes/phase40/w1-critical-squarefree-sonnet.md", "scripts/phase40_critical_squarefree_sonnet.py"]
+
+[[assignment]]
+id = "W1-B-Sol"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-sol (xhigh)"
+status = "reviewed_and_repaired"
+commit = "9f11424"
+review = "R2-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-ordinary-lambert-sol.md", "scripts/phase40_ordinary_lambert_sol.py"]
+
+[[assignment]]
+id = "W1-C-Astra"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-astra (xhigh)"
+status = "reviewed_and_repaired"
+commit = "0880d51"
+review = "R2-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-signed-lambert-astra.md", "scripts/phase40_signed_lambert_astra.py"]
+
+[[assignment]]
+id = "W1-EF-Astra"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-astra (xhigh)"
+status = "reviewed_and_repaired"
+commit = "f81bb7e"
+review = "R3-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-joint-log-rays-astra.md", "scripts/phase40_joint_log_rays_astra.py"]
+
+[[assignment]]
+id = "W1-EF-Sonnet"
+stage = "Wave I"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "reviewed_and_repaired"
+commit = "efceef0"
+review = "R1-Sol"
+repair_commit = "108f2bb"
+deliverables = ["notes/phase40/w1-joint-log-rays-sonnet.md", "scripts/phase40_joint_log_rays_sonnet.py"]
+
+[[assignment]]
+id = "W1-GI-Astra"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-astra (xhigh)"
+status = "reviewed_and_repaired"
+commit = "2b1385e"
+review = "R3-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-packets-partitions-astra.md", "scripts/phase40_packets_partitions_astra.py"]
+
+[[assignment]]
+id = "W1-GH-Sonnet"
+stage = "Wave I"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "reviewed_and_repaired"
+commit = "f097a12"
+review = "R1-Sol"
+repair_commit = "108f2bb"
+deliverables = ["notes/phase40/w1-packets-information-sonnet.md", "scripts/phase40_packets_information_sonnet.py"]
+
+[[assignment]]
+id = "W1-J-Astra"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-astra (xhigh)"
+status = "reviewed_and_repaired"
+commit = "83a6ff1"
+review = "R2-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-euler-modular-astra.md", "scripts/phase40_euler_modular_astra.py"]
+
+[[assignment]]
+id = "W1-J-Sonnet"
+stage = "Wave I"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "reviewed_and_repaired"
+commit = "a89ffc4"
+review = "R1-Sol"
+repair_commit = "108f2bb"
+deliverables = ["notes/phase40/w1-euler-modular-sonnet.md", "scripts/phase40_euler_modular_sonnet.py"]
+
+[[assignment]]
+id = "W1-KLM-Sol"
+stage = "Wave I"
+provider = "codex_codex_manual"
+model = "gpt-6.2-sol (xhigh)"
+status = "reviewed_and_repaired"
+commit = "1cb240e"
+review = "R3-Sonnet"
+repair_commit = "14418d3"
+deliverables = ["notes/phase40/w1-cyclotomic-classical-sol.md", "scripts/phase40_cyclotomic_classical_sol.py"]
+
+[[assignment]]
+id = "W2-Lean-Sol"
+stage = "Wave II"
+provider = "codex_codex_manual"
+model = "gpt-6.2-sol (xhigh)"
+status = "reviewed_and_repaired"
+commit = "a0f0088"
+review = "R4-Sonnet"
+repair_commit = "73efefc"
+deliverables = ["NormalityChecker/JointArithmeticFrontiers.lean", "NormalityChecker.lean", "Audit.lean", "notes/phase40/formal-phase40.md"]
+
+[[assignment]]
+id = "W2-Utility-Sol"
+stage = "Wave II"
+provider = "codex_codex_manual"
+model = "gpt-6.2-sol (xhigh)"
+status = "reviewed_and_repaired"
+commit = "cfd7822"
+review = "R4-Sonnet"
+repair_commit = "73efefc"
+deliverables = ["scripts/representation_synthesis.py", "scripts/research_tools.py", "scripts/test_representation_synthesis.py", "notes/phase40/w2-synthesis-utility-sol.md"]
+
+[[assignment]]
+id = "W2-Synthesis-Sonnet"
+stage = "Wave II"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "completed"
+commit = "80a8861"
+deliverables = ["notes/phase40/w2-synthesis-literature-sonnet.md"]
+
+[[assignment]]
+id = "W3-Exploitation-Astra"
+stage = "Wave III"
+provider = "codex_codex_manual"
+model = "gpt-6.2-astra (xhigh)"
+status = "reviewed_and_repaired"
+commit = "3968fbc"
+review = "R5-Sonnet"
+repair_commit = "14a786e"
+deliverables = ["notes/phase40/w3-cross-track-exploitation-astra.md", "scripts/phase40_cross_track_exploitation_astra.py"]
+
+[[assignment]]
+id = "R1-Sol"
+stage = "Review"
+provider = "codex_codex_manual"
+model = "gpt-6.2-sol (xhigh)"
+status = "completed"
+commit = "8b7fcab"
+deliverables = ["notes/phase40/reviews/r1-sonnet-tracks-sol.md"]
+
+[[assignment]]
+id = "R2-Sonnet"
+stage = "Review"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "completed"
+commit = "d75916a"
+deliverables = ["notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md"]
+
+[[assignment]]
+id = "R3-Sonnet"
+stage = "Review"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "completed"
+commit = "f03b3ba"
+deliverables = ["notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md"]
+
+[[assignment]]
+id = "R4-Sonnet"
+stage = "Review"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "completed"
+commit = "2863461"
+deliverables = ["notes/phase40/reviews/r4-lean-utility-sonnet.md"]
+
+[[assignment]]
+id = "R5-Sonnet"
+stage = "Review"
+provider = "claudeAgent"
+model = "claude-sonnet-5-5 (high)"
+status = "completed"
+commit = "c157e1e"
+deliverables = ["notes/phase40/reviews/r5-w3-exploitation-sonnet.md"]

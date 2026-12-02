@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 407
-count_representation_synthesis = 101
+total = 424
+count_representation_synthesis = 108
 count_transfer_tool = 83
 count_cancellation_rationalization = 59
-count_limitation = 59
-count_target_constant = 101
+count_limitation = 62
+count_target_constant = 108
 count_not_presently_relevant = 4
 
 [[entry]]
@@ -2050,3 +2050,89 @@ reason = "Dense cyclotomic equal-dimension realization (sharp K=13), two-prime N
 id = "GF-227"
 category = "representation_synthesis"
 reason = "Phase 39 exact-arithmetic frontier-escape synthesis toolbox (moments, frontier, protect, carry_dual, entropy_rank) and 56-test corpus"
+
+
+[[entry]]
+id = "GF-228"
+category = "target_constant"
+reason = "Critical squarefree E*(2): D^+ <= 0.998422979, carry recovery width 297,500 (error 0.001970270), and 1 0^g 1 (g < 1,400) via omitted-prime transport"
+
+[[entry]]
+id = "GF-229"
+category = "limitation"
+reason = "Critical squarefree carry: optimal floor minorant, kernel-verified dither barrier (kappa = 1/2), zero-run recovery sandwich, and single-input arc ceiling"
+
+[[entry]]
+id = "GF-230"
+category = "target_constant"
+reason = "Ordinary E(4)/E(8)/E(16) sharpened discrepancy ceilings, E(4) carry floor 6.637e-12, packed-residue entropy equivalence, and stationary barrier witnesses"
+
+[[entry]]
+id = "GF-231"
+category = "target_constant"
+reason = "Ordinary signed E_+(8) unconditionally simply nonnormal in base 16 (every 2^l, l >= 4) via kernel-verified asymmetric 33/16 floor, plus base-8/16 cone barriers and binary ceilings"
+
+[[entry]]
+id = "GF-232"
+category = "representation_synthesis"
+reason = "Subquadratic M_N <= 384 N^(3/2) and kernel-verified quadratic M_N <= 16 N^2 positive dyadic partitions of sum 1/(n 2^n), plus Mersenne-ray barrier"
+
+[[entry]]
+id = "GF-233"
+category = "representation_synthesis"
+reason = "Kernel-verified packet defect calculus, natural cyclotomic Teichmuller resets with Dim_FS < 1, binomial sqrt(2) resets, square-index Lambert Dim_FS = 0, and classical tail barriers"
+
+[[entry]]
+id = "GF-234"
+category = "limitation"
+reason = "Hall polymatroid direction obstruction, single-prime ray joint-normality rank <= phi(d), correlated normal pair (T_1, T_2), and half-dimension triple budget"
+
+[[entry]]
+id = "GF-235"
+category = "representation_synthesis"
+reason = "Kernel-verified per-node multicutoff Fermat congruence, 4-node dyadic ln 2 breakthrough (< 5/32 nats/bit, depth < 3/4), Zsigmondy radix classification, and zero-depth 1/2 barrier"
+
+[[entry]]
+id = "GF-236"
+category = "representation_synthesis"
+reason = "Complete consecutive CR-07 and native ternary block normality, kernel-verified 2-adic window theorem, CC-01 protected heads (K >= 58), and weighted-ray dichotomy"
+
+[[entry]]
+id = "GF-237"
+category = "target_constant"
+reason = "Euler squares simultaneous all-radix sign prediction, two-prime unsigned-gap sufficiency, and density-zero coefficient-prescription barrier for Delta and lacunary Euler powers"
+
+[[entry]]
+id = "GF-238"
+category = "target_constant"
+reason = "Infinite exact digit-law classification of D(E)(1/b)/d and D(E^3)(1/b)/d (binary 7^a simply normal yet order-2 nonnormal; 5^a opposite biases) and theta_3(1/b)^2/8 discrepancy dichotomy"
+
+[[entry]]
+id = "GF-239"
+category = "limitation"
+reason = "Euler-square 0.114825 barrier anatomy (K* = 2^(3/4) * sieve, successor/Bonferroni blindness), Serre-list catalogue, 8x sharper CM thresholds, and eta(12 tau)^2 prime subseries"
+
+[[entry]]
+id = "GF-240"
+category = "representation_synthesis"
+reason = "Arbitrary finite off-radix prime sparse cyclotomic word/dimension laws on actual log-phase subgroup, sharp dense threshold K_*(b, p), and computable equal-dimension realization"
+
+[[entry]]
+id = "GF-241"
+category = "target_constant"
+reason = "Parameter-two Stoneham polynomial normality at degree 129 and mixed-prime product bound D^+(alpha(2,3) alpha(2,5); 2) <= 4/11 + 285/10^32"
+
+[[entry]]
+id = "GF-242"
+category = "representation_synthesis"
+reason = "Cap-two individual-window logarithmic raw lower bound through M <= T/4, reciprocal Stoneham sqrt(3)/2 obstruction, weighted-cube deficits, and all-orders logarithmic signed cubic cancellation"
+
+[[entry]]
+id = "GF-243"
+category = "target_constant"
+reason = "Repaired two-band pi^2 elimination (Adegoke 144/5, E' = 100C - 9A, F' = 9A + 2B - 100C), ten-head BBP uniformity and scale barrier, Gaussian log/gamma cancellation, Pade progressions, Cahen congruences"
+
+[[entry]]
+id = "GF-244"
+category = "representation_synthesis"
+reason = "Phase 40 exact-arithmetic synthesis toolbox (18 CLI actions adding multicutoff, weight_cone, reset_check, partition_plan, multi_prime) and 87-test zero-float adversarial corpus"

@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 39"
+status_as_of = "Phase 40"
 category_count = 5
-record_count = 104
+record_count = 117
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1693,3 +1693,216 @@ bypass_conditions = "Restricting to sparse (N^(o(1))) or structured seed sets wh
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof; aligned block-entropy characterization of finite-state dimension as external input)"
 sources = ["notes/phase39/w1-classical-general-sol.md", "scripts/phase39_classical_general_sol.py"]
+
+
+# ---------------------------------------------------------------------------
+# Phase 40 permanent barriers (BA-105 through BA-117)
+# ---------------------------------------------------------------------------
+
+[[barrier]]
+id = "BA-105"
+name = "Dither-convolution laws realize carry mean 1/2: moment, marginal and cylinder duals cannot force κ > 1/2 for critical squarefree E*(2)"
+category = "information_limitation"
+registry_ids = ["GF-229", "GF-228"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "A strict inequality κ > 1/2 (equivalently an upper binary one-frequency below 1/2) for the carry mean of E*(2) = Σ μ(n)²/(2^n − 1), which would give simple nonnormality with a unit-scale margin."
+blocked_mechanism = "Any dual or linear program built from linear constraints (moments, marginals, pairwise, triple or cylinder constraints) on the stationary law of the raw counts A_j and carries c_j of the carry recurrence A_j + c_j = d_j + 2c_(j−1)."
+statement = "Let (Y_j) be any stationary process in the nonnegative integers with mean 1/2 and (B_j) iid fair bits independent of Y. Then A_j = B_j + Y_j is a stationary law of the carry-recurrence class with mean raw load 1 whose carry mean is exactly 1/2, whatever the dependence of Y. Consequently every linear family of constraints satisfied by some dither-convolution law admits a feasible law with κ = 1/2, and every proved quantitative constraint of Phase 40 is also satisfied by variance-1 iid laws with κ < 1/2 (0.311420280) and κ > 1/2 (0.501983918); the exact stationary LP under the proved one-column constraint only gives the interval [P(A = 0)/2, 1]."
+witness_or_bound = "The dither theorem (W1-A-Sonnet Theorem 4.1 and Corollary 4.2) with the replayed exact LP on bounded support, the best-minorant statement F_w (Proposition 3.1), and the sharp interval [p_0/2, 1] (Theorem 3.3)."
+bypass_conditions = "A unit-scale joint-law input that excludes every dither-convolution law, for example unit-scale lower bounds on every cluster-law cylinder {A_(j+1..j+w) = a} with Σ F_w(a) ℓ_a > 1/2, or the odd-Fourier reflection formula applied to the actual orbit of 2^j E*(2)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Finite dither residue translation and carry-mean identity kernel-verified in NormalityChecker/JointArithmeticFrontiers.lean (`dither_word_translation`, `dither_carry_mean`); infinite stationary digit law and LP countermodels are Paper proof + Finite certificate."
+sources = ["notes/phase40/w1-critical-squarefree-sonnet.md", "scripts/phase40_critical_squarefree_sonnet.py", "NormalityChecker/JointArithmeticFrontiers.lean"]
+
+[[barrier]]
+id = "BA-106"
+name = "Single-input arc ceiling: certified slope per window length bounds the multi-scale discrepancy gap of E*(2) within a factor 1.1060"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-229", "GF-228"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "A quantitative upper bound D⁺(E*(2); 2) ≤ 1 − 10⁻⁴ by amplifying a single certified Phase 39 mixed-word floor through wrapping arcs."
+blocked_mechanism = "Multi-scale arc amplification that uses as its only certified input the slope θ = δ_H/(H − 1) of the Phase 39 mixed-word floor at one window length H."
+statement = "The number of nonconstant windows of length s in a finite binary word is a concave function of s with value 0 at s = 1. A single certified input of slope θ ≈ 1.016 × 10⁻⁶ therefore cannot yield an arc gap larger than 0.000021212289479 (realized by the periodic word 0^984204 1^984204); Phase 39's certified gap lies within a factor 1.1060 of this ceiling. Reaching D⁺ ≤ 1 − 10⁻⁴ needs a certified slope of at least θ* = 5416669588347/879609302220800000 ≈ 0.000006158."
+witness_or_bound = "Periodic word 0^984204 1^984204 with δ_42620 ≥ 0.043303009819 (W1-A-Sonnet Theorem 5.2) and the exact concavity identity C_s = (n − s + 1) − Σ over runs of (m − s + 1)_+ (Proposition 5.1)."
+bypass_conditions = "Bypassed in Phase 40 by GF-228's new omitted-prime boundary-flux transport, which supplies a steeper mixed-word floor and achieves D⁺(E*(2); 2) ≤ 0.998422979."
+evidence_level = "Finite certificate"
+lean_scope = "none (paper proof and exact finite replay only)"
+sources = ["notes/phase40/w1-critical-squarefree-sonnet.md", "scripts/phase40_critical_squarefree_sonnet.py"]
+
+[[barrier]]
+id = "BA-107"
+name = "Stationary rows with all published occupancy and carry floors reach high discrepancy for E(4), E(8), E(16) and match any bounded-window law by periodic mixtures"
+category = "information_limitation"
+registry_ids = ["GF-230", "GF-223"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "Binary upper discrepancy milestones D⁺ < 0.85, 0.80, 0.75 for the ordinary Lambert series E(4), E(8), E(16), carry-mean sign for E(4), and positive lower finite-state dimension of the ordinary family."
+blocked_mechanism = "Arguments whose inputs are the exact raw mean in each ergodic component, the nonnegative carry identity with actual floor carries, the Phase 38–40 occupancy floors and weighted carry credits, or any fixed-window collision law of the raw and carry coordinates."
+statement = "For each of the three series there is a stationary row satisfying all those inputs with anchored discrepancy excess 0.864503525505, 0.800348484483 and 0.776965051054 respectively, so none of the three milestones follows from them. The E(4) rows admit carry means on both sides of the critical value (C − 1)/2. Moreover every stationary law on a countable local alphabet is matched in all window laws of a fixed length by a countable mixture of periodic joint rows, whose binary projection has entropy rate zero, so fixed-window information cannot give positive finite-state dimension."
+witness_or_bound = "Periods (38, 39), (21, 22), (18, 19) with auxiliary component of weight 10⁻⁵ (W1-B-Sol Section 3) and the circulation decomposition of the overlap graph (Section 4.2)."
+bypass_conditions = "Quantitative control of residue collisions of packed raw sums on a positive fraction of cuts at arbitrarily large block lengths, or a joint prime-pair count for the actual weighted column thresholds."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; witnesses are exact finite certificates)"
+sources = ["notes/phase40/w1-ordinary-lambert-sol.md", "scripts/phase40_ordinary_lambert_sol.py"]
+
+[[barrier]]
+id = "BA-108"
+name = "Symmetric termwise prices cannot reach the base-16 threshold for E_+(8); only sign-dependent prices pass"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-231", "GF-209"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "Simple nonnormality of the ordinary signed Lambert series E_+(8) in base 16."
+blocked_mechanism = "Zero-potential symmetric cost arguments in which the two arithmetic source populations (+ at valuation 0 and − at valuation at least 2) are charged equal prices for positive and negative signed digits."
+statement = "Exact global optimization over the full zero-potential continuous symmetric weight cone yields strictly negative best margin in bases 2, 4, 8, and 16, so symmetric weights alone cannot separate base-16 digits of E_+(8) from uniform. Sign-dependent periodic prices (p₊, p₋, h) = ((2, 1, 2, 1), (1, 2, 4, 2), −1) with telescoping borrow potential bypass this barrier and lower the mean cost per hexadecimal digit to at most 2.026393745 < 33/16."
+witness_or_bound = "Free-end cost table 0, 2, 1, 3, 2, 4, 3, 2, 1, 3, 2, 4, 3, 2, 1, 0 of exact mean 33/16 against sign-dependent mean ≤ 2.026393745; TV ≥ 0.009026563 (W1-C-Astra Section 1)."
+bypass_conditions = "Bypassed in base 16 by the asymmetric sign-dependent price method of GF-231; base 8 faces the period-3 asymmetric barrier BA-117."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Asymmetric carry normalization, exact two-state DP minima, and the uniform hexadecimal mean 33/16 are kernel-verified in NormalityChecker/JointArithmeticFrontiers.lean (`periodic_asymmetric_signed_normalization`, `hexadecimal_uniform_block_floor`); global symmetric-cone impossibility and arithmetic source cost are Paper proof + Finite certificate."
+sources = ["notes/phase40/w1-signed-lambert-astra.md", "scripts/phase40_signed_lambert_astra.py", "NormalityChecker/JointArithmeticFrontiers.lean"]
+
+[[barrier]]
+id = "BA-109"
+name = "Mersenne-ray quadratic deadline for ray-only positive dyadic partitions of the logarithm series"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-232", "GF-221"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "A subquadratic closing index M_N for a positive dyadic partition of Σ 1/(n 2^n) that treats each odd-part ray separately."
+blocked_mechanism = "Partitions whose every group consists of indices on a single odd-part ray {d, 2d, 4d, …} (ray-only partitions), as in the GF-221 construction."
+statement = "For d = 2^k − 1 with k ≥ 2, every nonempty finite dyadic group drawn from d, 2d, 4d, … has at least k indices. In a ray-only partition this forces M_d ≥ d·2^(k−1) = d(d + 1)/2 along the subsequence d = 2^k − 1."
+witness_or_bound = "M_d ≥ d(d + 1)/2 for d = 2^k − 1 (W1-GI-Astra Theorem 2), contrasted with the cross-ray bounds M_N ≤ 16 N² (kernel-verified) and M_N ≤ 384 N^(3/2) of GF-232."
+bypass_conditions = "Bypassed by cross-ray completion (M_N ≤ 16 N²) and cross-stage reservoir coupling (M_N ≤ 384 N^(3/2)) in GF-232."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; the cross-ray quadratic bypass is kernel-verified in JointArithmeticFrontiers.quadratic_dyadic_partition)"
+sources = ["notes/phase40/w1-packets-partitions-astra.md", "scripts/phase40_packets_partitions_astra.py"]
+
+[[barrier]]
+id = "BA-110"
+name = "Zero scaled depth forces rate at least 1/2 for dyadic logarithm identities; only radices 2 and 3 carry a cyclotomic representation of ln 2"
+category = "actual_restriction"
+registry_ids = ["GF-235", "GF-215"]
+expansion_ids = []
+benchmarks = ["BF-23", "BC-09"]
+target_property = "Rate ρ̂ below 1/2 nat per precision bit for a moment-cancelling logarithm identity of ln 2 at scaled depth δ = 0, and cyclotomic representations of ln 2 in other radices."
+blocked_mechanism = "Finite rational identities ln 2 = Σ a_i ln(1 + x_i) with dyadic nodes x_i in ℤ[1/2] and any cutoff schedule of zero scaled depth, and finite combinations of ln(1 − b^(−u)) in a radix b."
+statement = "If ln 2 is a finite rational combination of the numbers ln(1 − b^(−u)) then b = 2, with coefficients on a single rational line containing the Taylor and CC-01 identities, or b = 3 with (c_1, c_2) = (−2, 1). For dyadic nodes and δ = 0 the rate satisfies ρ̂ ≥ 1/2, with equality uniquely for CC-01, and ρ̂ ≥ 7/12 for every other point of the line. Conditionally on Baker–Wüstholz, driving balanced S-unit rates to ε incurs scaled depth at least of order ε exp(1/(Cε))."
+witness_or_bound = "ρ̂ = Σ over h ≥ 1 with T_h(b′) ≠ 0 of 1/(h(h + 1)), with T_1 = (1 − b′)/2, T_2 = (5 − b′)/8, T_3 = (16 − b′)/24 (W1-EF-Sonnet Theorem E40-3); exhaustive searches over 73,949+ candidates."
+bypass_conditions = "Positive scaled depth (e.g. GF-235's four-node dyadic identity achieving full odd rate < 5/32 at shifted depth < 3/4), or a non-dyadic mechanism."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; Zsigmondy and Baker–Wüstholz as External input)"
+sources = ["notes/phase40/w1-joint-log-rays-sonnet.md", "notes/phase40/w1-joint-log-rays-astra.md", "scripts/phase40_joint_log_rays_sonnet.py"]
+
+[[barrier]]
+id = "BA-111"
+name = "Exponentially weighted rays can fail single-ray normality: base-16 counterexample and growth obstruction for weighted rays"
+category = "transfer_counterexample"
+registry_ids = ["GF-235", "GF-236"]
+expansion_ids = []
+benchmarks = ["BF-23"]
+target_property = "Transfer of normality from unweighted logarithm rays to rays with exponential weights via the unique-minimum criterion."
+blocked_mechanism = "Applying the unique-minimum criterion of CR-01 unconditionally to exponentially weighted rays Σ u^(m p^j)/(p^(sj) b^(m p^j)) or ray-grouped decompositions of nodes x = n/2^u other than ±1/2."
+statement = "For b = 16 and u = p = 3 with m = s = 1, every numerator 3^(3^j) clears 3^j in the denominator (`weighted_ray_prefix_clears`), and for shifts n up to 3 M log_16(16/3) − j² (with strict slope separation 3 log_16(16/3) > 1, `weighted_ray_tail_window_slope`) the scaled tail tends uniformly to zero on an interval of positive relative length, making the singleton weighted ray nonnormal in base 16. In base 2 a node x = n/2^u has weight r^k with r = n/2^(u − 1), and ray-constancy at a prime p ≥ 3 forces n = ±1 and u = 1."
+witness_or_bound = "Unconditional base-16 counterexample (W1-EF-Astra Section 5, kernel-verified prefix clearing and slope separation) and ray-constancy criterion |r| = 1 (W1-EF-Sonnet F40-7)."
+bypass_conditions = "Commensurable-radix pole test of GF-236, or weights constant on p-rays for primes p ∤ b (cyclotomic alphabet L_u = ln(1 − 2^(−u)))."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Exact prefix clearing shift and strict tail-window slope separation kernel-verified in NormalityChecker/JointArithmeticFrontiers.lean (`weighted_ray_prefix_clears`, `weighted_ray_tail_window_slope`); real tail estimate and nonnormality deduction are Paper proof."
+sources = ["notes/phase40/w1-joint-log-rays-astra.md", "notes/phase40/w1-joint-log-rays-sonnet.md", "NormalityChecker/JointArithmeticFrontiers.lean"]
+
+[[barrier]]
+id = "BA-112"
+name = "Natural classical tails admit no positional packet reset: unbounded phase denominators and delay-lattice coverage"
+category = "actual_restriction"
+registry_ids = ["GF-233", "GF-219"]
+expansion_ids = []
+benchmarks = ["BF-23", "BF-24"]
+target_property = "Sub-unit finite-state dimension of the classical logarithm tails Σ 1/(n b^n) by exact positional packet resets."
+blocked_mechanism = "The Phase 39 rational packet method, which requires packet sums with integer or bounded-denominator fractional part, applied to consecutive blocks of Σ 1/(n b^n)."
+statement = "For K ≥ P(b), every consecutive block (K, K′] of Σ 1/(n b^n) contains a prime q ∤ b with 2q > K′ giving q-adic valuation −1, so no positional packet reset occurs. The reduced denominator of the past phase satisfies log den ~ N (modulo the prime number theorem), and the number of coefficients 1/m on a delay lattice {a/(D b^k) : a ≤ A} up to N is at most A(log_b(AN/D) + 1)."
+witness_or_bound = "No reset across checked blocks with K ≥ P(b) (plus explicit (3, 2, 4) low-K check and 1,200 (b, K, K') checks) and exact denominator law checked on 43,258 pairs (W1-GH-Sonnet Theorems 4.1–4.3)."
+bypass_conditions = "Approximate resets with a classified defect series (GF-233 defect calculus) or natural cyclotomic Teichmüller resets on CR-01 rays T_m."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; prime number theorem as External input)"
+sources = ["notes/phase40/w1-packets-information-sonnet.md", "scripts/phase40_packets_information_sonnet.py"]
+
+[[barrier]]
+id = "BA-113"
+name = "Hall constraints define an up-closed region: no upper bound on dimension follows from joint-information data"
+category = "information_limitation"
+registry_ids = ["GF-234", "GF-217"]
+expansion_ids = []
+benchmarks = ["BF-05"]
+target_property = "Upper bounds Dim y_i ≤ c or nonnormality conclusions for correlated normal heads from Hall-type entropy-rank inequalities."
+blocked_mechanism = "The Hall (contrapolymatroid) inequalities Σ over i in V of Dim y_i ≥ ρ_A(V) as an inverse selection principle."
+statement = "The set of vectors satisfying all Hall inequalities is up-closed in [0, 1]^m and contains (1, …, 1); raising any coordinate preserves membership. Hence Hall constraints supply necessary conditions only and no inequality of the form Dim y_i ≤ c follows from them alone."
+witness_or_bound = "Proposition 5.4 of W1-GH-Sonnet, contrasted with arithmetic upper bounds from cyclotomic resets giving d_2(T_1 + 2 T_2, N_2) ≥ 1/2 and d_2(T_20 + T_28 + T_35, N_2) ≥ 3/10."
+bypass_conditions = "An arithmetic input supplying upper bounds, such as the natural cyclotomic Teichmüller reset of GF-233."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase40/w1-packets-information-sonnet.md", "scripts/phase40_packets_information_sonnet.py"]
+
+[[barrier]]
+id = "BA-114"
+name = "Approximate-coefficient limit: diverging allowances and density-zero edits realize any digit law for lacunary Euler powers, Δ and θ₃⁴"
+category = "information_limitation"
+registry_ids = ["GF-237"]
+expansion_ids = []
+benchmarks = ["BF-08", "BF-13"]
+target_property = "Digit laws of E(q)^r at q = 1/b (r ∈ {2, 4, 6, 8}), Δ = E²⁴ and θ₃⁴ from approximate or congruence-only coefficient data."
+blocked_mechanism = "Any argument using only the coefficient sequence a_n up to a diverging allowance M(n) → ∞, or using only coefficient signs, prime-power coefficients, and congruences modulo a fixed integer for Δ or θ₃⁴."
+statement = "For every prescribed digit law there is a modified coefficient sequence with |a′_n − a_n| ≤ M(n) (for any M(n) → ∞) whose value at q = 1/b has that law (for r ∈ {2, 4, 6, 8}). For the dense supports of Δ = E²⁴ and θ₃⁴, edits supported on a density-zero index set prescribe arbitrary digits up to density-zero errors while preserving every coefficient sign, every prime-power coefficient, and every coefficient modulo any fixed integer; bounded density-zero edits preserve all weak subsequential orbit laws."
+witness_or_bound = "Padding by 2Q times the sign and block substitution V′ = P + ((U − P) mod Q) with reserved places costing o(N) (W1-J-Astra Section 3); 44,884 block substitutions checked."
+bypass_conditions = "Exact global coefficient structure beyond bounded/density-zero allowances (e.g. exact residue-automaton formulas for Euler derivatives in GF-238)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase40/w1-euler-modular-astra.md", "scripts/phase40_euler_modular_astra.py"]
+
+[[barrier]]
+id = "BA-115"
+name = "Level-of-distribution and sieve barrier for E_2²: first-order frequency constant 1/(4K) with K* = 2^(3/4) times a dimension-3/4 sieve factor, successor and Bonferroni inputs blind"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-239", "GF-53", "GF-74"]
+expansion_ids = []
+benchmarks = ["BF-08", "BF-12"]
+target_property = "A frequency bound above 0.114825295084 for the words 0^L and (b − 1)^L in E_b², and binary simple normality of E_2²."
+blocked_mechanism = "Arguments built from averaged sign-selected endpoint measures, successor sieves, left-endpoint signs, or boundary-clipped two-term/one-term Bonferroni window bounds."
+statement = "Every such argument gives at most 1/(4K) with K* = 1/(4c*) ∈ [2.17722061861, 2.17722061865] factoring as 2^(3/4) (Bombieri–Vinogradov level X^(1/2)) times a dimension-3/4 β-sieve factor in [1.294, 1.295]. Averaged successor-sieve inputs, left-endpoint signs, and boundary-clipped Bonferroni bounds are provably blind beyond 1/(4K). With this β-sieve, level θ > 0.5600 would yield > 1/8, θ ≥ 0.8218 gives 1/6, and 1/5 needs θ > 1."
+witness_or_bound = "Exact slack factorization of c* (W1-J-Sonnet Prop. 2.1), averaged successor-sieve blindness (Thm 3.1, 3,544 inequalities), and exact boundary-clipped window identity (Prop. 3.2)."
+bypass_conditions = "Higher level of distribution θ > 0.5600 for sign-selected endpoint measures, or two-prime unsigned-gap correlations beyond first-order endpoint sieving."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof; sieve inputs are External input)"
+sources = ["notes/phase40/w1-euler-modular-sonnet.md", "scripts/phase40_euler_modular_sonnet.py"]
+
+[[barrier]]
+id = "BA-116"
+name = "Scale constraint on synchronized heads: uniform-in-head convergence is impossible for the full ten π² coordinates"
+category = "information_limitation"
+registry_ids = ["GF-243", "GF-225"]
+expansion_ids = []
+benchmarks = ["BC-12"]
+target_property = "Transfer of joint uniformity of the synchronized ten-head tuple for π² to the actual constant by a uniform-in-head orbit estimate."
+blocked_mechanism = "Estimates that converge uniformly in the heads in a tail-compatible regime for all ten coordinates on the common ray partition."
+statement = "For a nonzero difference d_m of two heads with b^N |d_m| ≤ ε < 1/2, all of its first N orbit points lie in the arc of radius ε about 0, so its discrepancy is at least 1 − 2ε. Hence no estimate that converges uniformly in the heads can hold for the full ten-head tuple; a transfer needs estimates on a complement of the forced differences or an explicit treatment of the dependence in the limiting law."
+witness_or_bound = "Arc of radius ε about zero tested at length N (W1-KLM-Sol M2), with order-two rank four of the ten-head tuple."
+bypass_conditions = "Projection to the actual constant space avoiding forced difference coordinates, or a limit law with explicit dependence."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Joint uniformity of the synchronized tuple uses the Phase 39 last-pole argument through GF-225 (`SmoothOrbit.fixed_support_orbit_estimate`); the scale constraint is a short paper deduction."
+sources = ["notes/phase40/w1-cyclotomic-classical-sol.md", "scripts/phase40_cyclotomic_classical_sol.py"]
+
+[[barrier]]
+id = "BA-117"
+name = "Period-3 asymmetric termwise price obstruction for ordinary signed Lambert E_+(8) in base 8"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-231", "GF-224"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "Unconditional simple nonnormality of ordinary E_+(8) = Σ 1/(8^n + 1) in base 8 (radix 2³)."
+blocked_mechanism = "Additive termwise period-3 asymmetric positive/negative signed-digit price transfer with telescoping borrow potentials."
+statement = "Exact global optimization over the full cone of period-3 asymmetric signed-digit prices and borrow potentials yields a strictly negative normalized margin in [−0.008442473, −0.008349579] for ordinary E_+(8) in base 8. Thus while asymmetric prices decisively settle base 16 (GF-231), additive termwise period-3 asymmetric transfer alone cannot settle base 8."
+witness_or_bound = "Exact global optimum normalized margin ∈ [−0.008442473, −0.008349579] (W3-Exploitation-Astra Probe 1, independently verified across 225 random-start checks by R5-Sonnet)."
+bypass_conditions = "Higher-period (period 6, 9, …) multi-block asymmetric couplings, stronger opposite-sign same-column / adjacent-column cancellation beyond termwise source cost, or non-additive digit-word obstructions."
+evidence_level = "Paper proof"
+lean_scope = "Asymmetric normalization core kernel-verified in JointArithmeticFrontiers.lean; exact base-8 global cone optimum is Paper proof + Finite certificate."
+sources = ["notes/phase40/w3-cross-track-exploitation-astra.md", "scripts/phase40_cross_track_exploitation_astra.py"]

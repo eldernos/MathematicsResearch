@@ -5019,6 +5019,231 @@
       "category": "information_limitation",
       "blocked_property": "Deriving any digit-distribution restriction solely from membership in bounded-coefficient combinations of dense cyclotomic rays.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-105",
+      "kind": "barrier",
+      "label": "Dither-convolution laws realize carry mean 1/2: moment, marginal and cylinder duals cannot force κ > 1/2 for critical squarefree E*(2)",
+      "registry_ids": [
+        "GF-229",
+        "GF-228"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-105",
+      "category": "information_limitation",
+      "blocked_property": "A strict inequality κ > 1/2 (equivalently an upper binary one-frequency below 1/2) for the carry mean of E*(2) = Σ μ(n)²/(2^n − 1), which would give simple nonnormality with a unit-scale margin.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-106",
+      "kind": "barrier",
+      "label": "Single-input arc ceiling: certified slope per window length bounds the multi-scale discrepancy gap of E*(2) within a factor 1.1060",
+      "registry_ids": [
+        "GF-229",
+        "GF-228"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-106",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "A quantitative upper bound D⁺(E*(2); 2) ≤ 1 − 10⁻⁴ by amplifying a single certified Phase 39 mixed-word floor through wrapping arcs.",
+      "evidence_level": "Finite certificate"
+    },
+    {
+      "id": "BA-107",
+      "kind": "barrier",
+      "label": "Stationary rows with all published occupancy and carry floors reach high discrepancy for E(4), E(8), E(16) and match any bounded-window law by periodic mixtures",
+      "registry_ids": [
+        "GF-230",
+        "GF-223"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-107",
+      "category": "information_limitation",
+      "blocked_property": "Binary upper discrepancy milestones D⁺ < 0.85, 0.80, 0.75 for the ordinary Lambert series E(4), E(8), E(16), carry-mean sign for E(4), and positive lower finite-state dimension of the ordinary family.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-108",
+      "kind": "barrier",
+      "label": "Symmetric termwise prices cannot reach the base-16 threshold for E_+(8); only sign-dependent prices pass",
+      "registry_ids": [
+        "GF-231",
+        "GF-209"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-108",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Simple nonnormality of the ordinary signed Lambert series E_+(8) in base 16.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-109",
+      "kind": "barrier",
+      "label": "Mersenne-ray quadratic deadline for ray-only positive dyadic partitions of the logarithm series",
+      "registry_ids": [
+        "GF-232",
+        "GF-221"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-109",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "A subquadratic closing index M_N for a positive dyadic partition of Σ 1/(n 2^n) that treats each odd-part ray separately.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-110",
+      "kind": "barrier",
+      "label": "Zero scaled depth forces rate at least 1/2 for dyadic logarithm identities; only radices 2 and 3 carry a cyclotomic representation of ln 2",
+      "registry_ids": [
+        "GF-235",
+        "GF-215"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-23",
+        "BC-09"
+      ],
+      "atlas_id": "BA-110",
+      "category": "actual_restriction",
+      "blocked_property": "Rate ρ̂ below 1/2 nat per precision bit for a moment-cancelling logarithm identity of ln 2 at scaled depth δ = 0, and cyclotomic representations of ln 2 in other radices.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-111",
+      "kind": "barrier",
+      "label": "Exponentially weighted rays can fail single-ray normality: base-16 counterexample and growth obstruction for weighted rays",
+      "registry_ids": [
+        "GF-235",
+        "GF-236"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-23"
+      ],
+      "atlas_id": "BA-111",
+      "category": "transfer_counterexample",
+      "blocked_property": "Transfer of normality from unweighted logarithm rays to rays with exponential weights via the unique-minimum criterion.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-112",
+      "kind": "barrier",
+      "label": "Natural classical tails admit no positional packet reset: unbounded phase denominators and delay-lattice coverage",
+      "registry_ids": [
+        "GF-233",
+        "GF-219"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-23",
+        "BF-24"
+      ],
+      "atlas_id": "BA-112",
+      "category": "actual_restriction",
+      "blocked_property": "Sub-unit finite-state dimension of the classical logarithm tails Σ 1/(n b^n) by exact positional packet resets.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-113",
+      "kind": "barrier",
+      "label": "Hall constraints define an up-closed region: no upper bound on dimension follows from joint-information data",
+      "registry_ids": [
+        "GF-234",
+        "GF-217"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-05"
+      ],
+      "atlas_id": "BA-113",
+      "category": "information_limitation",
+      "blocked_property": "Upper bounds Dim y_i ≤ c or nonnormality conclusions for correlated normal heads from Hall-type entropy-rank inequalities.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-114",
+      "kind": "barrier",
+      "label": "Approximate-coefficient limit: diverging allowances and density-zero edits realize any digit law for lacunary Euler powers, Δ and θ₃⁴",
+      "registry_ids": [
+        "GF-237"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-08",
+        "BF-13"
+      ],
+      "atlas_id": "BA-114",
+      "category": "information_limitation",
+      "blocked_property": "Digit laws of E(q)^r at q = 1/b (r ∈ {2, 4, 6, 8}), Δ = E²⁴ and θ₃⁴ from approximate or congruence-only coefficient data.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-115",
+      "kind": "barrier",
+      "label": "Level-of-distribution and sieve barrier for E_2²: first-order frequency constant 1/(4K) with K* = 2^(3/4) times a dimension-3/4 sieve factor, successor and Bonferroni inputs blind",
+      "registry_ids": [
+        "GF-239",
+        "GF-53",
+        "GF-74"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-08",
+        "BF-12"
+      ],
+      "atlas_id": "BA-115",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "A frequency bound above 0.114825295084 for the words 0^L and (b − 1)^L in E_b², and binary simple normality of E_2².",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-116",
+      "kind": "barrier",
+      "label": "Scale constraint on synchronized heads: uniform-in-head convergence is impossible for the full ten π² coordinates",
+      "registry_ids": [
+        "GF-243",
+        "GF-225"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-12"
+      ],
+      "atlas_id": "BA-116",
+      "category": "information_limitation",
+      "blocked_property": "Transfer of joint uniformity of the synchronized ten-head tuple for π² to the actual constant by a uniform-in-head orbit estimate.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-117",
+      "kind": "barrier",
+      "label": "Period-3 asymmetric termwise price obstruction for ordinary signed Lambert E_+(8) in base 8",
+      "registry_ids": [
+        "GF-231",
+        "GF-224"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-117",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Unconditional simple nonnormality of ordinary E_+(8) = Σ 1/(8^n + 1) in base 8 (radix 2³).",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

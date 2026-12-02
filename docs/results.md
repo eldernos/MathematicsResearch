@@ -59,6 +59,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-97](#gf-97) | All-scale correction counts for native Stoneham truncations | Written proof |  |
 | [GF-108](#gf-108) | Saturation and compensation in reciprocal Stoneham approximants | Written proof |  |
 | [GF-125](#gf-125) | Growing-harmonic resonance of the binary Stoneham reciprocal | Written proof |  |
+| [GF-241](#gf-241) | Parameter-two Stoneham polynomial normality at degree 129 and mixed-prime product bound D⁺(α(2, 3) α(2, 5); 2) ≤ 4/11 + 285/10^32 | Written proof |  |
 | [LS-01](#ls-01) ★ | Unsigned finite-support dichotomy | Lean | II |
 | [LS-02](#ls-02) ★ | Exact discrepancy from persistent cancellation at every order | Lean | II |
 | [LS-03](#ls-03) ★ | Persistent failed regions are null | Lean | II |
@@ -94,6 +95,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-211](#gf-211) ★ | Unconditional real and equal finite-state dimension pairs and non-grid dense weighted transfer | Written proof |  |
 | [GF-216](#gf-216) ★ | q-adic unique-minimum CR-01 normality criterion, protected-prime ordered heads and native ternary heads of ln 2 | Lean + written deduction |  |
 | [GF-226](#gf-226) ★ | Dense cyclotomic equal-dimension realization (threshold 13), two-prime NN-cell Haar law, individual cap-two windows and cubic packet obstructions | Written proof |  |
+| [GF-233](#gf-233) ★ | Packet defect calculus, natural cyclotomic Teichmüller resets with Dim_FS < 1, positive binomial √2 resets, square-index Lambert Dim_FS = 0 and classical tail barriers | Lean + written deduction |  |
+| [GF-234](#gf-234) | Hall polymatroid direction obstruction, single-prime ray joint-normality rank φ(d), arithmetic correlated normal pair (T_1, T_2) and half-dimension triple budget | Written proof |  |
+| [GF-236](#gf-236) ★ | Complete consecutive CR-07 and native ternary block normality, exact 2-adic window theorem, CC-01 protected heads (K ≥ 58) and exponentially weighted ray dichotomy | Lean + written deduction |  |
+| [GF-240](#gf-240) ★ | Arbitrary finite off-radix prime sparse cyclotomic word/dimension laws on the actual log-phase subgroup, sharp dense threshold K_*(b, p) and computable equal-dimension realization | Written proof |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -157,6 +162,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-218](#gf-218) | Isometric Hamming-cube slice heads, continuum non-separability of (ℝ/D_b, d_b), splice convergence and cyclic-tiling barrier | Written proof |  |
 | [GF-219](#gf-219) ★ | Rational-coefficient phase/delay-lattice entropy transfer, relation deficit theorem and unbounded-denominator rational packet discrepancy transfer | Written proof |  |
 | [GF-224](#gf-224) ★ | Position-weighted periodic NAF floors: unconditional simple nonnormality of E₊(8) in every base 2^ℓ (ℓ ≥ 5) and binary E₊(2^k) for every k ≥ 16 | Lean + written deduction |  |
+| [GF-228](#gf-228) ★ | Critical squarefree E*(2): upper discrepancy 0.998422979, carry recovery width 297,500 and bounded-gap word 1 0^g 1 (g < 1,400) | Written proof |  |
+| [GF-229](#gf-229) | Critical squarefree carry: optimal floor minorant, dither barrier, zero-run recovery sandwich and single-input arc ceiling | Lean + written deduction |  |
+| [GF-230](#gf-230) | Ordinary Lambert E(4), E(8), E(16): sharpened discrepancy ceilings, E(4) carry floor 6.637 × 10^(−12), packed-residue entropy and stationary barriers | Written proof |  |
+| [GF-231](#gf-231) ★ | Ordinary signed Lambert E₊(8) is unconditionally simply nonnormal in base 16 (every 2^ℓ, ℓ ≥ 4) by asymmetric sign prices, with global base-8/16 cone obstructions and sharper binary ceilings | Lean + written deduction |  |
+| [GF-237](#gf-237) | Euler squares across all native radices simultaneously, two-prime unsigned-gap sufficiency and density-zero coefficient-prescription barrier for Δ and lacunary Euler powers | Written proof |  |
+| [GF-238](#gf-238) ★ | Infinite exact digit-law classification of Euler derivatives D(E)(1/b)/d and D(E³)(1/b)/d (every binary 7^a simply normal yet order-2 nonnormal; 5^a opposite biases) and exact θ₃(1/b)²/8 discrepancy dichotomy | Written proof |  |
+| [GF-239](#gf-239) | Euler-square 0.114825295084 barrier anatomy, Serre-list lacunary support catalogue, 8× sharper CM prime-subseries thresholds and η(12τ)² prime-subseries enclosure [1/16, 15/16] | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -203,6 +215,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-180](#gf-180) | Cap-with-overflow marked carry closure and finite-window overflow bounds | Lean |  |
 | [GF-213](#gf-213) | Complete 393-result representation compatibility graph, Phase 1–20 mechanism recovery and exact-arithmetic synthesis toolbox | Exact computation |  |
 | [GF-227](#gf-227) | Phase 39 exact-arithmetic frontier-escape synthesis toolbox and 56-test adversarial corpus | Exact computation |  |
+| [GF-232](#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction |  |
+| [GF-244](#gf-244) | Phase 40 exact-arithmetic joint-frontier synthesis toolbox (18 CLI actions) and 87-test zero-float adversarial corpus | Exact computation |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -389,6 +403,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-222](#gf-222) ★ | Critical squarefree Lambert E*(2): multi-scale discrepancy gap 1.918 × 10^(−5), effective carry recovery, physical-column laws and exact carry identities | Lean + written deduction |  |
 | [GF-223](#gf-223) ★ | Ordinary Lambert E(16) below 0.80, sharpened E(4)/E(8) visible-footprint discrepancy bounds and stationary/de Bruijn barriers | Written proof |  |
 | [GF-225](#gf-225) | Order-two π² top-band-eliminating fibre, mixed-order BBP joint uniformity, γ/Padé shells, Cahen fixed-support obstruction and algebraic Newton orbits | Written proof |  |
+| [GF-235](#gf-235) ★ | Multicutoff logarithm synthesis: per-node Fermat band law, four-node dyadic ln 2 breakthrough (< 5/32 nats/bit, depth < 3/4), Zsigmondy radix classification and zero-depth barrier 1/2 | Lean + written deduction |  |
+| [GF-242](#gf-242) | Cap-two individual-window logarithmic raw lower bound through M ≤ T/4, reciprocal Stoneham √3/2 obstruction, weighted-cube deficits and all-orders logarithmic signed cubic cancellation | Written proof |  |
+| [GF-243](#gf-243) | Classical constant denominators: repaired two-band π² elimination, ten-head mixed-order BBP uniformity and scale obstruction, Gaussian log/γ band cancellation, Padé progressions and Cahen congruences | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -1365,6 +1382,21 @@ For the actual reciprocal of α(2,3), use the next Stoneham numerator as harmoni
 - **Computation:** [phase33_reciprocal.py](../scripts/phase33_reciprocal.py)
 - **Related:** [GF-67](#gf-67) · [GF-71](#gf-71) · [GF-108](#gf-108)
 
+<a id="gf-241"></a>
+
+### GF-241 · Parameter-two Stoneham polynomial normality at degree 129 and mixed-prime product bound D⁺(α(2, 3) α(2, 5); 2) ≤ 4/11 + 285/10^32
+
+**Evidence:** Written proof
+
+Exact dyadic-automaton nonvanishing certificates for the dyadic mass M_d on [1, 2) establish normality in every odd base b of every rational polynomial of exact degree d = 129 in X = Σ 2^(−j) b^(−2^j) (also independently re-certifying d = 65 and d = 96 inside ST-31's range 3..120; precisions 404, 651, 917 with 198, 259, 414 leaves). For the binary mixed-prime Stoneham product x = α(2, 3) α(2, 5), certifying zero simultaneous collisions across 3,667,986 shape pairs slashes the slack above 4/11 by 20 orders of magnitude (from ST-32's 2.85 × 10^(−10)) to D⁺(α(2, 3) α(2, 5); 2) ≤ 4/11 + 285/10³² = 4/11 + 2.85 × 10^(−30).
+
+**Scope.** Lean-supported paper proof (Phase 16–17 dyadic/mixed Stoneham transfers) with zero-float Finite certificate (scripts/phase40_cyclotomic_classical_sol.py; audited by R3-Sonnet and W2-Synthesis-Sonnet with 0 Critical findings on Track K3, clarifying that only degree 129 is new beyond ST-31). The zero-slack bound D⁺ ≤ 4/11 and simple/full normality of α(2, 3) α(2, 5) remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-cyclotomic-classical-sol.md](../notes/phase40/w1-cyclotomic-classical-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md)
+- **External inputs:** Phase 16–17 dyadic and mixed Stoneham transfers (ST-31, ST-32, ST-35).
+- **Computation:** [phase40_cyclotomic_classical_sol.py](../scripts/phase40_cyclotomic_classical_sol.py)
+- **Related:** [ST-31](#st-31) · [ST-32](#st-32) · [ST-33](#st-33) · [ST-35](#st-35) · [GF-226](#gf-226)
+
 ## Localized logarithms and polylogarithms
 
 <a id="ls-01"></a>
@@ -2116,6 +2148,70 @@ In base 2 with p = 3, the dense cyclotomic rays a_k = Σ_{j ≥ 0} 3^(−j) 2^(�
 - **External inputs:** Ghidelli (arXiv:1910.05070) gaps between sums of three cubes. Li oscillatory estimate (GF-126 via GF-179). Selberg–Delange method, Dirichlet's theorem, and Bourke–Hitchcock–Vinodchandran aligned block entropy.
 - **Computation:** [phase39_classical_general_sol.py](../scripts/phase39_classical_general_sol.py)
 - **Related:** [GF-211](#gf-211) · [GF-212](#gf-212) · [GF-179](#gf-179) · [GF-187](#gf-187) · [GF-191](#gf-191) · [GF-55](#gf-55)
+
+<a id="gf-233"></a>
+
+### GF-233 · Packet defect calculus, natural cyclotomic Teichmüller resets with Dim_FS < 1, positive binomial √2 resets, square-index Lambert Dim_FS = 0 and classical tail barriers
+
+**Evidence:** Lean + written deduction
+
+Every packet series obeys the defect decomposition z = Σ N_l b^(−E_l) + Σ δ_l b^(−E_l) with phase update Φ_l = {b^(L_l) Φ_{l−1} + δ_l}: b-adic defects are forgotten after one packet, coprime-denominator defects permute residue classes bijectively forever, and every real in [0, 1) is a defect series (including initial E_0 = 0). Natural Cyclotomic Reset Theorem: whenever Φ_d | P_u in CR-01, natural packets (no artificial end terms) have bounded denominators and Dim_FS ≤ p(u − c_min)/((p − 1)u) < 1; in base 2 with p = 3 this gives 1/3 ≤ dim_FS ≤ 1/2, 3/5 ≤ Dim_FS ≤ 3/4 for T_1 + 2 T_2, dim_FS ≤ 1/4, Dim_FS ≤ 1/2 for T_1 + (2/3) T_2 and 3 T_1 + 2 T_2, and dim_FS ≤ 7/10, Dim_FS ≤ 7/8 for the CR-07 sub-sum T_20 + T_28 + T_35. Separately, a positive binomial expansion of √2 exhibits exact natural packet resets, a guarded cumulative-phase theorem bounds approximate-reset radix amplification, and the square-index Lambert series and its correction satisfy Dim_FS = 0 (paired with cutoff-weighted Ray Transducer laws and exact CRT height 13 at support thresholds 2 and 3). Conversely, consecutive blocks of Σ 1/(n b^n) with K ≥ P(b) admit no positional reset (Bertrand), with phase log-denominator ~ N and delay-lattice coverage O(A log N).
+
+**Scope.** Lean 4 kernel-verifies defect-phase recursion (`defect_phase_recursion`), b-adic defect forgetting (`radix_defect_forgetting`), coprime-denominator permutation (`coprime_defect_permutation`), cyclotomic scaled packet integrality (`cyclotomic_packet_scaled_integrality`), and natural ternary packet divisibility/integrality (`ternary_packet_divisibility`, `ternary_packet_integrality`) in NormalityChecker/JointArithmeticFrontiers.lean (audited on Hail by R4-Sonnet with 0 Critical findings). Entropy-dimension bounds, guarded phase propagation, binomial √2 resets, square-index Lambert Dim_FS = 0, CRT height 13, and classical tail barriers are Paper proofs with zero-float Finite certificates (scripts/phase40_packets_information_sonnet.py, scripts/phase40_packets_partitions_astra.py; audited by R1-Sol and R3-Sonnet and all findings repaired). Whether any classical constant remainder attains Dim_FS < 1 by approximate resets remains open. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`defect_phase_recursion`](../NormalityChecker/JointArithmeticFrontiers.lean#L407) · [`radix_defect_forgetting`](../NormalityChecker/JointArithmeticFrontiers.lean#L418) · [`coprime_defect_permutation`](../NormalityChecker/JointArithmeticFrontiers.lean#L430) · [`cyclotomic_packet_scaled_integrality`](../NormalityChecker/JointArithmeticFrontiers.lean#L590) · [`ternary_packet_divisibility`](../NormalityChecker/JointArithmeticFrontiers.lean#L613) · [`ternary_packet_integrality`](../NormalityChecker/JointArithmeticFrontiers.lean#L634)
+- **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.defect_phase_recursion`, `NormalityChecker.JointArithmeticFrontiers.radix_defect_forgetting`, `NormalityChecker.JointArithmeticFrontiers.coprime_defect_permutation`, `NormalityChecker.JointArithmeticFrontiers.cyclotomic_packet_scaled_integrality`, `NormalityChecker.JointArithmeticFrontiers.ternary_packet_divisibility`, `NormalityChecker.JointArithmeticFrontiers.ternary_packet_integrality`
+- **Proof:** [w1-packets-information-sonnet.md](../notes/phase40/w1-packets-information-sonnet.md) · [w1-packets-partitions-astra.md](../notes/phase40/w1-packets-partitions-astra.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** CR-01 cyclotomic classification, Bertrand's postulate, prime number theorem.
+- **Computation:** [phase40_packets_information_sonnet.py](../scripts/phase40_packets_information_sonnet.py) · [phase40_packets_partitions_astra.py](../scripts/phase40_packets_partitions_astra.py)
+- **Related:** [CR-01](#cr-01) · [GF-216](#gf-216) · [GF-217](#gf-217) · [GF-218](#gf-218) · [GF-219](#gf-219) · [GF-220](#gf-220)
+
+<a id="gf-234"></a>
+
+### GF-234 · Hall polymatroid direction obstruction, single-prime ray joint-normality rank φ(d), arithmetic correlated normal pair (T_1, T_2) and half-dimension triple budget
+
+**Evidence:** Written proof
+
+The Hall inequalities of GF-217 define an up-closed region of [0, 1]^m containing (1, …, 1), so they give necessary conditions only and can never yield an upper bound Dim_FS ≤ c without an arithmetic input; the deficit function c_A(V) = |V| − r + rk_A(V^c) is submodular with greedy maxima. Under one prime p ∤ b, a finite tuple of CR-01 rays is jointly normal iff its cyclotomic evaluations P_u(ζ_d) are ℚ-linearly independent (hence at most φ(d) rays can be jointly normal; tuples attaining rank φ(d) certified for p ∈ {5, 7, 11, 13, 17, 19}). In base 2 with p = 3, the explicit arithmetic pair of normal rays (T_1, T_2) obeys dim_J(T_1, T_2) ∈ [1, 5/4] with mutual information rate ≥ 1/2 (and ≥ 3/4 along a subsequence), while d_2(T_1 + 2 T_2, N_2) ≥ 1/2 and d_2(T_20 + T_28 + T_35, N_2) ≥ 3/10. Any three reals of dimension 1/2 with pairwise normal differences must have non-jointly-normal independent differences (dim_J ≤ 3/2, mutual information ≥ 1/2).
+
+**Scope.** Paper proof from CR-01 and the Weyl criterion, with 297,619 exact checks in scripts/phase40_packets_information_sonnet.py (audited by R1-Sol with all Track GH findings repaired, including unimodular basis O(1) error, order of limits, and like-for-like p = 7 comparison). Completeness of (ℝ/D_b, d_b), existence of a non-tiling triple of dimension-1/2 reals, and exact dimensions of T_1 + 2 T_2 remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-packets-information-sonnet.md](../notes/phase40/w1-packets-information-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md)
+- **External inputs:** CR-01 cyclotomic classification and multidimensional Weyl equidistribution criterion.
+- **Computation:** [phase40_packets_information_sonnet.py](../scripts/phase40_packets_information_sonnet.py)
+- **Related:** [GF-217](#gf-217) · [GF-218](#gf-218) · [GF-233](#gf-233) · [CR-01](#cr-01) · [GF-216](#gf-216)
+
+<a id="gf-236"></a>
+
+### GF-236 · Complete consecutive CR-07 and native ternary block normality, exact 2-adic window theorem, CC-01 protected heads (K ≥ 58) and exponentially weighted ray dichotomy
+
+**Evidence:** Lean + written deduction
+
+For every odd prime p ∤ b and every nonempty consecutive interval (K, K + L] with multiples of p removed, there exists a prime q ≠ p attaining a unique maximum of v_q on the retained set, so every nonempty consecutive block of CR-01 rays with coefficients 1/m is normal in base b—in particular EVERY nonempty consecutive CR-07 block of ln 2 is normal in base 2 and EVERY nonempty consecutive odd 5-free block of native ternary ln 2 is normal in base 3. Sharply, 2 is a witness on (K, K'] ∖ pℕ iff p ∤ m* or min(ℓ, r) < 2^⌊log₂ max(ℓ, r)⌋ (exact 2-adic window theorem), with exact Bertrand exceptions (p, K') ∈ {(3, 4), (5, 6), (7, 10)} for K' ≥ 2. For weighted CC-01 ordered heads F_K^(p), every prime p ≥ 5 and every K ≥ 58 is normal in base 2 (only K ∈ {4, 5, 9, 10, 11, 16, 17, 33} lack a unique-minimum witness for K ≤ 57). For exponentially weighted rays Σ u^(m p^j)/(p^(sj) b^(m p^j)) in commensurable radices, a complete pole test gives joint uniformity for up to s rays of common order s, whereas the unrestricted unique-minimum extension fails unconditionally at the nonnormal singleton b = 16, u = p = 3, m = s = 1.
+
+**Scope.** Lean 4 kernel-verifies the exact 2-adic window center and witness criterion (`two_adic_window_center`, `two_adic_window_witness`), exact prefix clearing shift (`weighted_ray_prefix_clears`), and strict tail-window slope separation `3 log₁₆(16/3) > 1` (`weighted_ray_tail_window_slope`) in NormalityChecker/JointArithmeticFrontiers.lean (audited on Hail by R4-Sonnet with 0 Critical findings), building on CR-01 / GF-216 (`cr01_normal_of_unique_minimum`). The complete consecutive-block closure (3,912 single-deletion intervals / 4,785 triples and 103,703 gcd-10 native ternary intervals with zero gap between Dusart/Hanson analytic regimes and finite remainders), CC-01 K ≥ 58 closure (Nagura), and weighted-ray pole test are Lean-supported paper proofs with zero-float Finite certificates (scripts/phase40_joint_log_rays_astra.py, scripts/phase40_joint_log_rays_sonnet.py; independently verified by R3-Sonnet and R1-Sol with 0 Critical findings on W1-EF-Astra and all repairs applied). Normality of ln 2 itself remains open. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`two_adic_window_center`](../NormalityChecker/JointArithmeticFrontiers.lean#L664) · [`two_adic_window_witness`](../NormalityChecker/JointArithmeticFrontiers.lean#L706) · [`weighted_ray_prefix_clears`](../NormalityChecker/JointArithmeticFrontiers.lean#L515) · [`weighted_ray_tail_window_slope`](../NormalityChecker/JointArithmeticFrontiers.lean#L550)
+- **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.two_adic_window_center`, `NormalityChecker.JointArithmeticFrontiers.two_adic_window_witness`, `NormalityChecker.JointArithmeticFrontiers.weighted_ray_prefix_clears`, `NormalityChecker.JointArithmeticFrontiers.weighted_ray_tail_window_slope`
+- **Proof:** [w1-joint-log-rays-astra.md](../notes/phase40/w1-joint-log-rays-astra.md) · [w1-joint-log-rays-sonnet.md](../notes/phase40/w1-joint-log-rays-sonnet.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** CR-01 / GF-216 kernel-verified unique-minimum normality criterion. Dusart (arXiv:1002.0442, Prop. 6.8), Hanson (1972), Nagura (1952), Sylvester–Schur (Erdős 1934), Vandehey (arXiv:1606.07911).
+- **Computation:** [phase40_joint_log_rays_astra.py](../scripts/phase40_joint_log_rays_astra.py) · [phase40_joint_log_rays_sonnet.py](../scripts/phase40_joint_log_rays_sonnet.py)
+- **Related:** [CR-01](#cr-01) · [CR-07](#cr-07) · [GF-216](#gf-216) · [GF-235](#gf-235)
+
+<a id="gf-240"></a>
+
+### GF-240 · Arbitrary finite off-radix prime sparse cyclotomic word/dimension laws on the actual log-phase subgroup, sharp dense threshold K_*(b, p) and computable equal-dimension realization
+
+**Evidence:** Written proof
+
+For any finite set of distinct primes p_1, …, p_r ∤ b (including p = 2 when b is odd), bounded integer weights on N^(o(1)) distinct p-free multiples of ord_p(b) per prime obey the exact fixed-word law f_w = (1 − Z_N) b^(−|w|) + Z_N ν[w] + o(1) and discrepancy Z_N D(ν) + o(1) on the actual log-phase subgroup closure in (ℝ/ℤ)^r—requiring NO rational-independence assumption on {1/log p_i}. In the dense cyclotomic family a_k = Σ_{j ≥ 0} p^(−j) B^(−k p^j) with B = b^(ord_p(b)), coefficients in {0, …, K} fill the full convex hull interval iff K ≥ K_*(b, p), where K_*(b, p) = B(B − 1) + 1 for odd p and B² + (B − 1)/2 for p = 2 (recovering K_*(2, 3) = 13 of GF-226), and an explicit computable coefficient rule realizes every computable equal finite-state dimension pair dim_FS = Dim_FS = α ∈ (0, 1) inside the dense family.
+
+**Scope.** Lean-supported paper proof for the sparse multi-prime law (via SmoothOrbit.lean `fixed_support_orbit_estimate`) and Paper proof with zero-float Finite certificates for K_*(b, p) and the computable equal-dimension construction (scripts/phase40_cyclotomic_classical_sol.py; audited by R3-Sonnet with 0 Critical findings on Track K). Sparse equal interior dimensions remain excluded; does not decide any classical constant. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-cyclotomic-classical-sol.md](../notes/phase40/w1-cyclotomic-classical-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md)
+- **External inputs:** SmoothOrbit.lean (`fixed_support_orbit_estimate`); GF-226.
+- **Computation:** [phase40_cyclotomic_classical_sol.py](../scripts/phase40_cyclotomic_classical_sol.py)
+- **Related:** [GF-225](#gf-225) · [GF-226](#gf-226) · [GF-211](#gf-211) · [GF-190](#gf-190) · [GF-177](#gf-177)
 
 ## Exact discrepancy and symbolic spectra
 
@@ -3143,6 +3239,117 @@ For positive period-ℓ weights w_0, …, w_{ℓ−1} satisfying w_{i+1} ≤ 2 w
 - **Computation:** [phase39_lambert_exploitation_sol.py](../scripts/phase39_lambert_exploitation_sol.py) · [phase39_signed_lambert_sol.py](../scripts/phase39_signed_lambert_sol.py)
 - **Related:** [GF-209](#gf-209) · [GF-188](#gf-188) · [GF-176](#gf-176) · [GF-66](#gf-66) · [GF-44](#gf-44)
 
+<a id="gf-228"></a>
+
+### GF-228 · Critical squarefree E*(2): upper discrepancy 0.998422979, carry recovery width 297,500 and bounded-gap word 1 0^g 1 (g < 1,400)
+
+**Evidence:** Written proof
+
+For the binary expansion of E*(2) = Σ_{n ≥ 1} μ(n)²/(2^n − 1) = Σ_{m ≥ 1} 2^(ω(m) − m) (with column arrivals A_j = #{m ≥ 1 : m − ω(m) = j} summed over all positive integers m), exact omitted-prime boundary-flux transport combined with multi-scale wrapping-arc amplification proves unconditionally D⁺(E*(2); 2) ≤ 0.998422979 (improving GF-222's 1 − 0.000019180188607 by over 82× via Wave I 0.998693979 and Wave III 0.998422979, crossing both the 0.9999 and 0.999 milestones). Effective carry recovery requires width W = 297,500 with upper mean error at most 0.001970270 (slashing GF-222's W = 100,611,128 by 338× via Wave I W = 746,060, error 0.005738176). The combined lower frequency of 1 0^g 1 with 1 ≤ g < 1,400 is strictly positive (narrowing GF-222's g < 2^22 by 3,000× via Wave I g < 20,000 with lower frequency ≥ 0.000003818), and every carry-mean cluster value lies in [0.007085288, 0.999946185].
+
+**Scope.** Paper proof for omitted-prime boundary transport, high-moment sieve trimming, directed trial carry recovery, and dynamical deductions; every numerical bound is an outward-rounded zero-float Finite certificate (scripts/phase40_critical_squarefree_astra.py, scripts/phase40_cross_track_exploitation_astra.py; audited by R2-Sonnet and R5-Sonnet with 0 Critical findings and all Moderate/Minor repairs applied). Zero independence is assumed; Mertens estimates are External input. Separation of the carry mean κ from 1/2 in either direction and individual frequencies of 11, 101, 1001 remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w3-cross-track-exploitation-astra.md](../notes/phase40/w3-cross-track-exploitation-astra.md) · [w1-critical-squarefree-astra.md](../notes/phase40/w1-critical-squarefree-astra.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md) · [r5-w3-exploitation-sonnet.md](../notes/phase40/reviews/r5-w3-exploitation-sonnet.md)
+- **External inputs:** Mertens estimates for prime reciprocal and logarithmically weighted prime sums.
+- **Computation:** [phase40_cross_track_exploitation_astra.py](../scripts/phase40_cross_track_exploitation_astra.py) · [phase40_critical_squarefree_astra.py](../scripts/phase40_critical_squarefree_astra.py)
+- **Supersedes:** [GF-222](#gf-222)
+- **Related:** [GF-222](#gf-222) · [GF-229](#gf-229) · [GF-186](#gf-186) · [GF-189](#gf-189) · [GF-210](#gf-210)
+
+<a id="gf-229"></a>
+
+### GF-229 · Critical squarefree carry: optimal floor minorant, dither barrier, zero-run recovery sandwich and single-input arc ceiling
+
+**Evidence:** Lean + written deduction
+
+For stationary integer processes in the mean-one carry-recurrence class (containing every cluster law of E*(2)), the floor observable ⌊V_w/2^w⌋ is the unique optimal pointwise one-sided minorant (piecewise-linear, polynomial, and multi-block observables cannot beat a single wider window), and the stationary LP on bounded support is exact; under the proved single-column constraint the sharp interval for κ is [P(A = 0)/2, 1]. Dither Barrier: for any stationary integer process Y of mean 1/2 and independent iid fair bits B, A = B + Y has carry mean κ = 1/2 exactly and iid fair digits, while variance-1 iid laws consistent with every proved moment/marginal constraint realize κ < 1/2 (0.311420280), κ = 1/2, and κ > 1/2 (0.501983918), proving no moment/marginal/cylinder dual can separate κ from 1/2. The carry-recovery error obeys z_W ≤ ε_W ≤ z_{W−m} + E[(A − 2^m)₊] + κ 2^(−W) and ε_W = κ − E[⌊S_W⌋], and concavity of nonconstant-window counts places single-input multi-scale amplification within factor 1.1060 of the periodic ceiling 0.000021212289479 (bypassed only by GF-228's new arithmetic transport).
+
+**Scope.** Lean 4 kernel-verifies the pointwise zero-run carry-recovery sandwich (`zero_run_carry_recovery`), weighted finite recovery mean (`finite_carry_recovery_mean`), finite dither residue translation (`dither_word_translation`), and dither carry-mean identity (`dither_carry_mean`) in NormalityChecker/JointArithmeticFrontiers.lean (audited on Hail by R4-Sonnet with 0 Critical findings). The stationary LP exactness, dither-process digit law, concavity ceiling, and periodic word mixtures omitting 11, 101, 1001 are Paper proofs backed by 1,674,353 exact checks in scripts/phase40_critical_squarefree_sonnet.py (audited by R1-Sol and all 7 Track A findings repaired). Statements about κ concern stationary laws, not E*(2) directly; κ vs 1/2 remains open. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`zero_run_carry_recovery`](../NormalityChecker/JointArithmeticFrontiers.lean#L312) · [`finite_carry_recovery_mean`](../NormalityChecker/JointArithmeticFrontiers.lean#L379) · [`dither_word_translation`](../NormalityChecker/JointArithmeticFrontiers.lean#L401) · [`dither_carry_mean`](../NormalityChecker/JointArithmeticFrontiers.lean#L395)
+- **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.zero_run_carry_recovery`, `NormalityChecker.JointArithmeticFrontiers.finite_carry_recovery_mean`, `NormalityChecker.JointArithmeticFrontiers.dither_word_translation`, `NormalityChecker.JointArithmeticFrontiers.dither_carry_mean`
+- **Proof:** [w1-critical-squarefree-sonnet.md](../notes/phase40/w1-critical-squarefree-sonnet.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** GF-222 and GF-186 comparison, recovery identity, and mixed-word floors.
+- **Computation:** [phase40_critical_squarefree_sonnet.py](../scripts/phase40_critical_squarefree_sonnet.py)
+- **Related:** [GF-222](#gf-222) · [GF-228](#gf-228) · [GF-186](#gf-186) · [GF-189](#gf-189)
+
+<a id="gf-230"></a>
+
+### GF-230 · Ordinary Lambert E(4), E(8), E(16): sharpened discrepancy ceilings, E(4) carry floor 6.637 × 10^(−12), packed-residue entropy and stationary barriers
+
+**Evidence:** Written proof
+
+Marked-source multi-bit visible packing and carry-conservation bounds sharpen upper binary interval discrepancy to D⁺(E(4); 2) ≤ 0.873994321622952, D⁺(E(8); 2) ≤ 0.815649906271320, and D⁺(E(16); 2) ≤ 0.797087898843704, while raising the unconditional lower carry-mean bound for ordinary E(4) by over two millionfold (from GF-223's 3.245 × 10^(−18)) to 6.637247 × 10^(−12) (Wave I 4.369287 × 10^(−12) → Wave III 6.637247 × 10^(−12); upper cap 0.645869080406). Explicit stationary witnesses consistent with all published occupancy and carry floors attain anchored excess 0.864503525505, 0.800348484483, and 0.776965051054, proving D⁺ < 0.85, 0.80, 0.75 cannot follow from these observables alone. Finally, lower finite-state dimension equals the lower entropy rate of packed raw residues, yielding an equivalent growing-scale collision criterion escaping BA-93 while any fixed-window law is matched by zero-entropy periodic mixtures.
+
+**Scope.** Paper proof with zero-float Finite certificates (scripts/phase40_ordinary_lambert_sol.py, scripts/phase40_cross_track_exploitation_astra.py; audited by R2-Sonnet and R5-Sonnet with 0 Critical findings and all Moderate/Minor repairs applied). External inputs: GF-136 Gaussian atom/CRT comparison, GF-36 popcount mean, and block-entropy characterization of finite-state dimension. D⁺(E(8); 2) < 0.80, D⁺(E(4); 2) < 0.85, binary simple normality of E(4), and positive lower finite-state dimension remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-ordinary-lambert-sol.md](../notes/phase40/w1-ordinary-lambert-sol.md) · [w3-cross-track-exploitation-astra.md](../notes/phase40/w3-cross-track-exploitation-astra.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md) · [r5-w3-exploitation-sonnet.md](../notes/phase40/reviews/r5-w3-exploitation-sonnet.md)
+- **External inputs:** GF-136 Gaussian atom comparison and CRT proof. GF-36 popcount mean 1.339103 ≤ C ≤ 1.339116. Block-entropy characterization of finite-state dimension (Bourke–Hitchcock–Vinodchandran 2005).
+- **Computation:** [phase40_ordinary_lambert_sol.py](../scripts/phase40_ordinary_lambert_sol.py) · [phase40_cross_track_exploitation_astra.py](../scripts/phase40_cross_track_exploitation_astra.py)
+- **Supersedes:** [GF-223](#gf-223)
+- **Related:** [GF-223](#gf-223) · [GF-136](#gf-136) · [GF-189](#gf-189) · [GF-210](#gf-210)
+
+<a id="gf-231"></a>
+
+### GF-231 · Ordinary signed Lambert E₊(8) is unconditionally simply nonnormal in base 16 (every 2^ℓ, ℓ ≥ 4) by asymmetric sign prices, with global base-8/16 cone obstructions and sharper binary ceilings
+
+**Evidence:** Lean + written deduction
+
+Assigning separate periodic prices p₊ = (2, 1, 2, 1) and p₋ = (1, 2, 4, 2) with telescoping borrow potential h = −1 to positive and negative signed digits yields exact uniform hexadecimal mean block cost 33/16 = 2.0625 against certified arithmetic cost ≤ 2.026393745 for E₊(8) = Σ_{n ≥ 1} 1/(8^n + 1). Consequently every prefix-limit base-16 digit distribution of ordinary E₊(8) has total variation distance from uniform at least 18053127520463640709457/(2 × 10²⁴) > 0.009026563, proving ordinary E₊(8) is unconditionally simply nonnormal in base 16 and hence EVERY power-of-two base 2^ℓ for ℓ ≥ 4 (combining with GF-224). Conversely, exact global optimization over the full zero-potential continuous symmetric weight cone gives strictly negative margin in bases 2, 4, 8, and 16, and exact global optimization over period-3 asymmetric prices in base 8 gives normalized margin in [−0.008442473, −0.008349579], while the stretch-1/2 termwise obstruction extends to arbitrary-period asymmetric prices. In binary, upper one-frequency ceilings tighten to 0.504140030 for ordinary E₊(2^15) and 0.507244057 for squarefree E₊*(2^14).
+
+**Scope.** Lean 4 kernel-verifies periodic asymmetric signed-digit carry normalization (`periodic_asymmetric_signed_normalization`), legal two-state carry transitions (`asymmetric_carry_paths_cons_iff`), exact DP minima with borrow potential (`asymmetric_carry_minima_exact`, `asymmetric_free_end_minimum`, `carry_potential_telescopes`), all 16 hexadecimal block costs (`hexadecimal_block_costs`), and their exact uniform mean `33/16` (`hexadecimal_uniform_block_floor`) in NormalityChecker/JointArithmeticFrontiers.lean (audited on Hail by R4-Sonnet with 0 Critical findings). Passing from normalized finite prefixes to arbitrary signed representations of the real number, Halász phase equidistribution, grouped-prime odd-mark costs, global cone optimizations, and binary ceilings are Lean-supported paper proofs with zero-float Finite certificates (scripts/phase40_signed_lambert_astra.py, scripts/phase40_cross_track_exploitation_astra.py; audited by R2-Sonnet and R5-Sonnet with 0 Critical findings and all Moderate/Minor repairs applied). Ordinary E₊(8) in bases 2, 4, 8, binary E₊(2^k) (k ≤ 15), E₊*(2^k) (k ≤ 14), and fixed-k limiting frequencies remain open. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`periodic_asymmetric_signed_normalization`](../NormalityChecker/JointArithmeticFrontiers.lean#L87) · [`asymmetric_carry_paths_cons_iff`](../NormalityChecker/JointArithmeticFrontiers.lean#L127) · [`asymmetric_carry_minima_exact`](../NormalityChecker/JointArithmeticFrontiers.lean#L169) · [`asymmetric_free_end_minimum`](../NormalityChecker/JointArithmeticFrontiers.lean#L186) · [`carry_potential_telescopes`](../NormalityChecker/JointArithmeticFrontiers.lean#L194) · [`hexadecimal_block_costs`](../NormalityChecker/JointArithmeticFrontiers.lean#L214) · [`hexadecimal_uniform_block_floor`](../NormalityChecker/JointArithmeticFrontiers.lean#L221)
+- **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.periodic_asymmetric_signed_normalization`, `NormalityChecker.JointArithmeticFrontiers.asymmetric_carry_paths_cons_iff`, `NormalityChecker.JointArithmeticFrontiers.asymmetric_carry_minima_exact`, `NormalityChecker.JointArithmeticFrontiers.asymmetric_free_end_minimum`, `NormalityChecker.JointArithmeticFrontiers.carry_potential_telescopes`, `NormalityChecker.JointArithmeticFrontiers.hexadecimal_block_costs`, `NormalityChecker.JointArithmeticFrontiers.hexadecimal_uniform_block_floor`
+- **Proof:** [w1-signed-lambert-astra.md](../notes/phase40/w1-signed-lambert-astra.md) · [w3-cross-track-exploitation-astra.md](../notes/phase40/w3-cross-track-exploitation-astra.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md) · [r5-w3-exploitation-sonnet.md](../notes/phase40/reviews/r5-w3-exploitation-sonnet.md)
+- **External inputs:** Halász mean-value theorem (Acta Math. Acad. Sci. Hungar. 19, 1968). Dirichlet's theorem on primes in arithmetic progressions and Mertens estimates. GF-224 for bases 2^ℓ (ℓ ≥ 5).
+- **Computation:** [phase40_signed_lambert_astra.py](../scripts/phase40_signed_lambert_astra.py) · [phase40_cross_track_exploitation_astra.py](../scripts/phase40_cross_track_exploitation_astra.py)
+- **Related:** [GF-224](#gf-224) · [GF-209](#gf-209) · [GF-188](#gf-188) · [GF-176](#gf-176) · [GF-66](#gf-66)
+
+<a id="gf-237"></a>
+
+### GF-237 · Euler squares across all native radices simultaneously, two-prime unsigned-gap sufficiency and density-zero coefficient-prescription barrier for Δ and lacunary Euler powers
+
+**Evidence:** Written proof
+
+Fix L ≥ 1. Outside a common set of o(N) starts, simultaneously for every integer radix b ≥ 2, the next L digits of E_b² are 0^L when the right-endpoint local sign is +1 and (b − 1)^L when it is −1; a two-prime-dilation criterion using only unsigned gaps suffices conditionally for binary simple normality of E_2². Conversely, for b ≥ 2 and r ∈ {2, 4, 6, 8}, any prescribed digit law is realized by modifying coefficients of E(q)^r within any diverging allowance M(n) → ∞; for the dense supports of Δ = E²⁴ and θ₃⁴, edits supported on a density-zero index set can prescribe arbitrary digits up to density-zero errors while preserving every coefficient sign, every prime-power coefficient, and every coefficient modulo any fixed integer (whereas bounded density-zero edits preserve all weak subsequential orbit laws).
+
+**Scope.** Paper proof with zero-float Finite certificates (scripts/phase40_euler_modular_astra.py; audited by R2-Sonnet with 0 Critical findings and all Moderate/Minor citation repairs applied). External inputs: Serre (Glasgow Math. J. 27, 1985, Thm 2(iv)) and Matomäki–Radziwiłł (arXiv:2007.04290, preprint). The two-prime criterion is Conditional; digit laws of complete higher powers E_b^r (r ≥ 4), Δ(1/b), and simple normality of E_2² remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-euler-modular-astra.md](../notes/phase40/w1-euler-modular-astra.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md)
+- **External inputs:** Serre, Glasgow Math. J. 27 (1985) 203–221, Theorem 2(iv). Matomäki–Radziwiłł, Multiplicative functions in short intervals (arXiv:2007.04290).
+- **Computation:** [phase40_euler_modular_astra.py](../scripts/phase40_euler_modular_astra.py)
+- **Related:** [GF-04](#gf-04) · [GF-27](#gf-27) · [GF-43](#gf-43) · [GF-53](#gf-53) · [GF-196](#gf-196) · [GF-239](#gf-239)
+
+<a id="gf-238"></a>
+
+### GF-238 · Infinite exact digit-law classification of Euler derivatives D(E)(1/b)/d and D(E³)(1/b)/d (every binary 7^a simply normal yet order-2 nonnormal; 5^a opposite biases) and exact θ₃(1/b)²/8 discrepancy dichotomy
+
+**Evidence:** Written proof
+
+Let D = q d/dq and E(q) = Π_{n ≥ 1} (1 − q^n). An exact finite residue-automaton formula decides every fixed-word frequency for the fractional parts {Y} = Y − ⌊Y⌋ of BOTH negative derivative quotients D(E)(1/b)/d and D(E³)(1/b)/d at every integer d coprime to b ≥ 2. In binary (b = 2): for every a ≥ 1, BOTH D(E)(1/2)/7^a and D(E³)(1/2)/7^a are unconditionally simply normal yet order-2 nonnormal (at d = 7, D(E³)(1/2)/7 has exact 2-bit frequencies (3, 4, 4, 3)/14, limiting extreme discrepancy 1/7, and frequency 0 for 0001); for every a ≥ 1, D(E)(1/2)/5^a and D(E³)(1/2)/5^a have exact opposite binary one-frequency biases 1/2 ∓ 1/(8 · 5^a) (at d = 5, 21/40 for D(E³)(1/2)/5; taking |Y| swaps the ± bias signs while preserving the opposite-bias pair and all 7^a classifications); and D(E³)(1/2)/9 has exact binary one-frequency 7/12 and discrepancy 1/2. Separately, for every odd base b ≥ 3, the base-b orbit of θ₃(1/b)²/8 is asymptotically uniform on {1, 5}/8 when b ≡ 1 (mod 4) and on {1, 3, 5, 7}/8 when b ≡ 3 (mod 4), giving exact limiting extreme discrepancy 1/2 and 1/4 respectively (never simply normal in base b).
+
+**Scope.** Paper proof via exact residue automata of Euler's pentagonal theorem, Jacobi's triple-product identity for E³, and two-square sums, backed by zero-float Finite certificates (scripts/phase40_euler_modular_astra.py, scripts/phase40_cross_track_exploitation_astra.py; audited by R2-Sonnet including a 2,000,000-bit independent check and R5-Sonnet with 0 Critical findings and M4-1 sign-convention repair applied). Concerns the stated fractional parts {Y} = Y − ⌊Y⌋; does not alter BC-27 or BC-30 directly. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-euler-modular-astra.md](../notes/phase40/w1-euler-modular-astra.md) · [w3-cross-track-exploitation-astra.md](../notes/phase40/w3-cross-track-exploitation-astra.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md) · [r5-w3-exploitation-sonnet.md](../notes/phase40/reviews/r5-w3-exploitation-sonnet.md)
+- **External inputs:** Euler's pentagonal number theorem and Jacobi's identity for Π(1 − q^n)³.
+- **Computation:** [phase40_euler_modular_astra.py](../scripts/phase40_euler_modular_astra.py) · [phase40_cross_track_exploitation_astra.py](../scripts/phase40_cross_track_exploitation_astra.py)
+- **Related:** [GF-16](#gf-16) · [GF-17](#gf-17) · [GF-20](#gf-20) · [GF-04](#gf-04) · [GF-53](#gf-53) · [GF-237](#gf-237)
+
+<a id="gf-239"></a>
+
+### GF-239 · Euler-square 0.114825295084 barrier anatomy, Serre-list lacunary support catalogue, 8× sharper CM prime-subseries thresholds and η(12τ)² prime-subseries enclosure [1/16, 15/16]
+
+**Evidence:** Written proof
+
+The GF-74 frequency constant c* ∈ [0.114825295084, 0.114825295086] for constant words 0^L and (b − 1)^L of E_2² factors exactly as K* = 1/(4 c*) ∈ [2.17722061861, 2.17722061865] = 2^(3/4) × [1.294, 1.295] (Bombieri–Vinogradov level factor times dimension-3/4 β-sieve factor); averaged successor-sieve inputs, left-endpoint signs, and two-term/one-term boundary-clipped Bonferroni bounds are provably blind beyond 1/(4 K). For Serre's even lacunary list r ∈ {2, 4, 6, 8, 10, 14, 26}, exact integer expansions through q^2000 replicate Serre §§2.5–2.7 (E^26 contained in the union of two CM supports with 9 accidental zeros where 12n + 13 is a square of primes ≡ 11 mod 12). Using a split-class singular-series lemma, the CM prime-subseries isolation constant drops from 64 (GF-53) to 32 (T1, no new input), 16 (T2, restricted polynomial Selberg sieve), and 8 (T3, Bombieri–Davenport), slashing dichotomy stretch thresholds for E(2^(−k))^r (r = 4, 6, 8) from k ≥ 277, 370, 416 down to 139, 185, 208 (T1), 70, 93, 104 (T2), and 35, 47, 52 (T3). The weight-one prime subseries of η(12τ)² has binary digit frequencies in [1/16, 15/16] (Bombieri–Davenport) and [1/32, 31/32] (Selberg).
+
+**Scope.** Paper proof with 41,135 exact zero-float checks in scripts/phase40_euler_modular_sonnet.py (audited by R1-Sol with all Track J findings J1–J5 repaired), using Serre (1985), Iwaniec (1980), Bombieri–Davenport (1966), Murty–Petersen (2013), and Matomäki–Radziwiłł as External inputs. Simple normality/disjunctivity of E_2² and full-value digit laws of E_b^r (r ≥ 4) remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-euler-modular-sonnet.md](../notes/phase40/w1-euler-modular-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md)
+- **External inputs:** Serre, Glasgow Math. J. 27 (1985) 203–221. Iwaniec, Acta Arith. 36 (1980) 171–202. Bombieri–Davenport, Proc. Roy. Soc. A 293 (1966). Murty–Petersen (2013); Matomäki–Radziwiłł (arXiv:2007.04290).
+- **Computation:** [phase40_euler_modular_sonnet.py](../scripts/phase40_euler_modular_sonnet.py)
+- **Related:** [GF-29](#gf-29) · [GF-43](#gf-43) · [GF-53](#gf-53) · [GF-74](#gf-74) · [GF-196](#gf-196) · [GF-237](#gf-237)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -3883,6 +4090,39 @@ The exact-arithmetic CLI toolbox (`research_tools.py synthesis`, scripts/represe
 - **External inputs:** GF-213 Phase 38 synthesis toolbox and Phase 39 mechanisms (GF-214–GF-224).
 - **Computation:** [representation_synthesis.py](../scripts/representation_synthesis.py) · [test_representation_synthesis.py](../scripts/test_representation_synthesis.py)
 - **Related:** [GF-213](#gf-213) · [GF-214](#gf-214) · [GF-216](#gf-216) · [GF-217](#gf-217) · [GF-222](#gf-222) · [GF-224](#gf-224)
+
+<a id="gf-232"></a>
+
+### GF-232 · Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier
+
+**Evidence:** Lean + written deduction
+
+There exists one simultaneous partition of ℕ into finite disjoint positive dyadic blocks for the original Taylor series Σ_{n ≥ 1} 1/(n 2^n) of ln 2 whose closing deadline satisfies M_N ≤ 16 N² (elementary prime-power descent completing every unused subset of [1, X] by distinct lifted helpers in (X², 4X²], using zero external additive-combinatorial inputs and completely kernel-verified in Lean 4), and by cross-stage reservoir coupling an improved single simultaneous positive partition satisfies the subquadratic deadline M_N ≤ 384 N^(3/2) = o(N²) for BOTH Σ 1/(n 2^n) and the grouped four-node dyadic identity of GF-235—exponentially shattering GF-221's 2^(O(N/log log N)) and eliminating its external DeVos–Goddyn–Mohar–Šámal dependency. Conversely, for ray-only partitions, Mersenne rays d = 2^k − 1 force M_d ≥ d(d + 1)/2, proving quadratic growth is sharp without cross-ray coupling.
+
+**Scope.** Lean 4 completely kernel-verifies the elementary quadratic positive dyadic partition theorem (`prime_power_helper_bank`, `subset_sums_cover_prime`, `eliminate_prime_power_level`, `dyadic_subset_completion`, `quadratic_dyadic_partition`) in NormalityChecker/JointArithmeticFrontiers.lean (zero sorry, standard axioms only, audited on Hail by R4-Sonnet with 0 Critical findings). The subquadratic M_N ≤ 384 N^(3/2) construction (both for Σ 1/(n 2^n) and the four-node identity) and Mersenne lower bound M_d ≥ d(d + 1)/2 are Paper proofs with zero-float Finite certificates (scripts/phase40_packets_partitions_astra.py, scripts/phase40_cross_track_exploitation_astra.py; replayed through X = 256 exercising large primes p ∈ [157, 251] and independently verified by R3-Sonnet through 5.38M helpers and R5-Sonnet through X = 4096 with 0 Critical findings). Concerns chronological partition indices only (not binary denominator exponent); optimal unrestricted deadline between (1 − o(1)) N log₂ N and 384 N^(3/2) remains open; gives no digit statement for ln 2. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`prime_power_helper_bank`](../NormalityChecker/JointArithmeticFrontiers.lean#L1021) · [`subset_sums_cover_prime`](../NormalityChecker/JointArithmeticFrontiers.lean#L921) · [`eliminate_prime_power_level`](../NormalityChecker/JointArithmeticFrontiers.lean#L1203) · [`dyadic_subset_completion`](../NormalityChecker/JointArithmeticFrontiers.lean#L1280) · [`quadratic_dyadic_partition`](../NormalityChecker/JointArithmeticFrontiers.lean#L1390)
+- **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.prime_power_helper_bank`, `NormalityChecker.JointArithmeticFrontiers.subset_sums_cover_prime`, `NormalityChecker.JointArithmeticFrontiers.eliminate_prime_power_level`, `NormalityChecker.JointArithmeticFrontiers.dyadic_subset_completion`, `NormalityChecker.JointArithmeticFrontiers.quadratic_dyadic_partition`
+- **Proof:** [w1-packets-partitions-astra.md](../notes/phase40/w1-packets-partitions-astra.md) · [w3-cross-track-exploitation-astra.md](../notes/phase40/w3-cross-track-exploitation-astra.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md) · [r5-w3-exploitation-sonnet.md](../notes/phase40/reviews/r5-w3-exploitation-sonnet.md)
+- **External inputs:** Elementary prime factorization and subset sums in ℤ/p (zero external additive-combinatorial inputs; DeVos–Goddyn–Mohar–Šámal Acta Arith. 129, 2007 cited for comparison with GF-221 only).
+- **Computation:** [phase40_packets_partitions_astra.py](../scripts/phase40_packets_partitions_astra.py) · [phase40_cross_track_exploitation_astra.py](../scripts/phase40_cross_track_exploitation_astra.py)
+- **Supersedes:** [GF-221](#gf-221)
+- **Related:** [GF-221](#gf-221) · [GF-204](#gf-204) · [GF-220](#gf-220) · [GF-219](#gf-219) · [GF-235](#gf-235)
+
+<a id="gf-244"></a>
+
+### GF-244 · Phase 40 exact-arithmetic joint-frontier synthesis toolbox (18 CLI actions) and 87-test zero-float adversarial corpus
+
+**Evidence:** Exact computation
+
+The exact-arithmetic CLI toolbox (`research_tools.py synthesis`, scripts/representation_synthesis.py) preserves all 13 GF-213/GF-227 actions and adds five Phase 40 exact-rational operations (`multicutoff`, `weight_cone`, `reset_check`, `partition_plan`, `multi_prime`), certifying per-node multicutoff prime-band rates and exceptional non-radix primes (reproducing GF-235's < 5/32 nats/bit and CC-01's zero-depth 1/2 frontier), symmetric and asymmetric signed-digit weight cones (certifying both base-16 symmetric cone impossibility and GF-231's 33/16 asymmetric hexadecimal floor), rational/cyclotomic packet resets and defect phase chains, quadratic 16 N² positive dyadic partitions and 2-adic window witnesses (returning `missing_theorem_hypothesis` fail-closed when sufficient tests do not fire), and multi-prime cyclotomic resonance / ray rank / Hall pruning. Zero floats or complex values occur on any proof path (verified by AST and runtime audits across 955,591+ evaluations), with 87 synthesis tests (31 new in Phase 40) passing alongside all 347 repository unit tests on Hail.
+
+**Scope.** Finite certificate and machine-validated exact-arithmetic software artifact (scripts/representation_synthesis.py, scripts/research_tools.py, scripts/test_representation_synthesis.py; audited on Hail by R4-Sonnet with 0 Critical findings and U1 + all 8 Minor findings repaired). Never certifies normality of any unresolved classical constant from a finite search or graph route. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w2-synthesis-utility-sol.md](../notes/phase40/w2-synthesis-utility-sol.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** GF-213 and GF-227 synthesis toolbox and Phase 40 mechanisms (GF-228–GF-243).
+- **Computation:** [representation_synthesis.py](../scripts/representation_synthesis.py) · [test_representation_synthesis.py](../scripts/test_representation_synthesis.py)
+- **Related:** [GF-213](#gf-213) · [GF-227](#gf-227) · [GF-231](#gf-231) · [GF-232](#gf-232) · [GF-233](#gf-233) · [GF-235](#gf-235) · [GF-236](#gf-236) · [GF-240](#gf-240)
 
 ## Complementary coverage and rigidity
 
@@ -7004,6 +7244,53 @@ At (L, b) = (24, 4096) the order-two π² plane (1 − u)A + uB built from the h
 - **External inputs:** Bailey–Borwein–Plouffe (1997); Broadhurst (arXiv:math/9803067, formulas 48–49). Brent–McMillan γ quotients; Davison–Shallit (Monatsh. Math. 111, 1991) Cahen continued fraction. Prime number theorem and Dirichlet's theorem.
 - **Computation:** [phase39_classical_general_sol.py](../scripts/phase39_classical_general_sol.py)
 - **Related:** [GF-207](#gf-207) · [GF-208](#gf-208) · [GF-193](#gf-193) · [GF-195](#gf-195) · [GF-196](#gf-196) · [SY-08](#sy-08)
+
+<a id="gf-235"></a>
+
+### GF-235 · Multicutoff logarithm synthesis: per-node Fermat band law, four-node dyadic ln 2 breakthrough (< 5/32 nats/bit, depth < 3/4), Zsigmondy radix classification and zero-depth barrier 1/2
+
+**Evidence:** Lean + written deduction
+
+For finite logarithm identities ln 2 = Σ a_i ln(1 + x_i) with nonuniform per-node cutoffs M_i = ⌊λ_i N⌋, every odd good prime p with max M_i < p² satisfies p S_N ≡ Σ a_i ℓ_{⌊M_i/p⌋}(x_i) (mod p), giving exact good-prime band rate ρ̂ = ρ/Π nats per precision bit with exceptional non-radix node/coefficient primes tracked separately (with an explicit unique-leading-slope limsup envelope replacing any naive term-sum identity). Exact polyhedral schedule optimization yields a four-node dyadic identity strictly beating Phase 39's five-term record across all metrics simultaneously: full odd-denominator rate < 5/32 nats/bit (down from 1/6), shifted 2-adic depth limsup < 3/4 per bit (down from 1), and coefficient height 41 (down from 46), with a growing-order nonuniform family preserving the four-node rates. By Zsigmondy's theorem, only radices 2 (a single rational line containing Taylor and CC-01) and 3 (the unique native ternary identity) carry cyclotomic representations of ln 2; at zero scaled radix depth every dyadic identity obeys ρ̂ ≥ 1/2, with equality uniquely at CC-01 (and ≥ 7/12 elsewhere on the line), while driving balanced S-unit rates to ε incurs exp(1/(Cε)) depth conditionally on Baker–Wüstholz.
+
+**Scope.** Lean 4 kernel-verifies the per-node multicutoff Fermat prime-band congruence (`fermat_prime_band_multicutoff`), four-node exact rational product (`four_node_dyadic_product`), real logarithm identity (`four_node_log_identity`), first-moment check (`four_node_first_moments`), and schedule power bounds (`four_node_schedule_power_bounds`) in NormalityChecker/JointArithmeticFrontiers.lean (audited on Hail by R4-Sonnet with 0 Critical findings). Prime-band PNT asymptotics, polyhedral schedule optimization, Zsigmondy radix classification, zero-depth 1/2 barrier, and unique-leading-slope limsup envelope (repaired per R1-Sol EF1–EF5, withdrawing the earlier universal Størmer lower bound with explicit cancellation counterexamples) are Paper proofs with zero-float Finite certificates (scripts/phase40_joint_log_rays_astra.py, scripts/phase40_joint_log_rays_sonnet.py; audited by R1-Sol and R3-Sonnet). Normality and intrinsic discrepancy of ln 2 remain open. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`fermat_prime_band_multicutoff`](../NormalityChecker/JointArithmeticFrontiers.lean#L245) · [`four_node_dyadic_product`](../NormalityChecker/JointArithmeticFrontiers.lean#L272) · [`four_node_log_identity`](../NormalityChecker/JointArithmeticFrontiers.lean#L278) · [`four_node_first_moments`](../NormalityChecker/JointArithmeticFrontiers.lean#L290) · [`four_node_schedule_power_bounds`](../NormalityChecker/JointArithmeticFrontiers.lean#L299)
+- **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.fermat_prime_band_multicutoff`, `NormalityChecker.JointArithmeticFrontiers.four_node_dyadic_product`, `NormalityChecker.JointArithmeticFrontiers.four_node_log_identity`, `NormalityChecker.JointArithmeticFrontiers.four_node_first_moments`, `NormalityChecker.JointArithmeticFrontiers.four_node_schedule_power_bounds`
+- **Proof:** [w1-joint-log-rays-astra.md](../notes/phase40/w1-joint-log-rays-astra.md) · [w1-joint-log-rays-sonnet.md](../notes/phase40/w1-joint-log-rays-sonnet.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
+- **External inputs:** Prime number theorem. Zsigmondy's theorem (1892). Baker–Wüstholz / Matveev bounds (for the conditional small-rate depth barrier only).
+- **Computation:** [phase40_joint_log_rays_astra.py](../scripts/phase40_joint_log_rays_astra.py) · [phase40_joint_log_rays_sonnet.py](../scripts/phase40_joint_log_rays_sonnet.py)
+- **Related:** [GF-214](#gf-214) · [GF-215](#gf-215) · [GF-216](#gf-216) · [GF-232](#gf-232) · [GF-236](#gf-236) · [CC-01](#cc-01)
+
+<a id="gf-242"></a>
+
+### GF-242 · Cap-two individual-window logarithmic raw lower bound through M ≤ T/4, reciprocal Stoneham √3/2 obstruction, weighted-cube deficits and all-orders logarithmic signed cubic cancellation
+
+**Evidence:** Written proof
+
+On a freshly selected computable cap-two real closed field, every transcendental element y and every integer radix b ≥ 2 obeys simultaneous individual-window logarithmic raw discrepancy lower bounds across all prescribed window lengths up to the quarter horizon M ≤ T/4 (extending GF-226's M ≤ T^θ, θ < 1/2). For reciprocal Stoneham 1/α(2, 3), the second-half cubic packet comparison obstruction strengthens from 1/√2 to √3/2 − o(1). For weighted cubes C_1(3)³, exact local triple-sum counts modulo p sharpen the nonzero-target CRT gap barrier; and for cubic-character signs, all-orders (r ≥ 2) fixed-shift logarithmic averages vanish via Tao–Teräväinen.
+
+**Scope.** Paper proof using External inputs (Li Fourier decay via GF-126/GF-179—noting W2-Synthesis-Sonnet's audit flag that Li's published theorem addresses stationary measures of Zariski-dense walks so GF-126's hypothesis bridge should be re-audited for any standalone publication—Gauss/Mertens estimates, and Tao–Teräväinen Duke Math. J. 2019 Cor. 1.6), with zero-float Finite certificates in scripts/phase40_cyclotomic_classical_sol.py (audited by R3-Sonnet with 0 Critical findings on Track L and citation repairs applied). Fixed-start reciprocal Weyl cancellation, qualifying C_1(3)³ gaps, and ordinary-mean growing-shift cubic correlations remain open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-cyclotomic-classical-sol.md](../notes/phase40/w1-cyclotomic-classical-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md)
+- **External inputs:** Li, Fourier decay, renewal and gap theorems (Ann. Sci. ENS 2022) via GF-126/GF-179. Tao–Teräväinen, Odd order cases of the logarithmically averaged Chowla conjecture (Duke Math. J. 2019, Cor. 1.6).
+- **Computation:** [phase40_cyclotomic_classical_sol.py](../scripts/phase40_cyclotomic_classical_sol.py)
+- **Related:** [GF-126](#gf-126) · [GF-179](#gf-179) · [GF-212](#gf-212) · [GF-226](#gf-226) · [GF-101](#gf-101)
+
+<a id="gf-243"></a>
+
+### GF-243 · Classical constant denominators: repaired two-band π² elimination, ten-head mixed-order BBP uniformity and scale obstruction, Gaussian log/γ band cancellation, Padé progressions and Cahen congruences
+
+**Evidence:** Written proof
+
+Using Adegoke's published binary BBP-type identity (coefficients 144/5, 144/5, 48/5) together with the period-24 order-2 π² rows A, B, the exact value-certified rows E' = 100C − 9A and F' = 9A + 2B − 100C (both equalling π², verified to interval width < 2^(−60)) eliminate TWO entire native prime bands while retaining the next surviving band. Mixed-order BBP joint uniformity extends to ten synchronized finite heads at every sufficiently large ray cutoff m ≥ m_0, paired with an exact scale obstruction proving uniform-in-head convergence is impossible on the full ten-coordinate tuple when forced head differences vanish exponentially. Gaussian rational logarithm identities with simultaneous moment cancellation remove arbitrarily many fixed native prime bands for ln 2, ln 3, ln 10, arctan(1/2) and yield O(1/n) approximants to γ with arbitrarily many top bands cancelled; radix-coprime Padé residues occur on explicit progressions for e, 1/e, e², and strong periodic approximants to Cahen's constant satisfy period-length divisibility unions.
+
+**Scope.** Paper proof (and Lean-supported paper proof via SmoothOrbit.lean for the synchronized ten-head law) with zero-float Finite certificates in scripts/phase40_cyclotomic_classical_sol.py (audited by R3-Sonnet; KLM-C1 Adegoke factor-of-10 scaling defect fully repaired with 12 rational value-enclosure checks < 2^(−60) across all five π² rows). External inputs: Adegoke (arXiv:1603.05810 eq. 5.15), Broadhurst (arXiv:math/9803067 eqs. 48–49), Sondow (2003), Brent–Johansson (2015), Davison–Shallit (1991). Gives no digit law or benchmark status change for any classical constant. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-cyclotomic-classical-sol.md](../notes/phase40/w1-cyclotomic-classical-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md)
+- **External inputs:** Adegoke (arXiv:1603.05810, eq. 5.15); Broadhurst (arXiv:math/9803067, eqs. 48–49). Sondow (Proc. AMS 2003); Brent–Johansson (Math. Comp. 2015); Davison–Shallit (Monatsh. Math. 1991).
+- **Computation:** [phase40_cyclotomic_classical_sol.py](../scripts/phase40_cyclotomic_classical_sol.py)
+- **Related:** [GF-225](#gf-225) · [GF-193](#gf-193) · [GF-207](#gf-207) · [GF-211](#gf-211)
 
 ## Counterexamples and impossibility results
 
