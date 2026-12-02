@@ -1,6 +1,8 @@
 """Exact, bounded representation synthesis for the research toolbox."""
 
-from collections import defaultdict, deque
+import argparse
+import ast
+from collections import Counter, defaultdict, deque
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
@@ -8,6 +10,7 @@ import json
 from math import factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
 import re
+import sys
 import tomllib
 
 from phase40_signed_lambert_astra import (
@@ -15,6 +18,11 @@ from phase40_signed_lambert_astra import (
     costs as signed_price_cost,
     fan as symmetric_price_fan,
     mark_bounds,
+)
+from phase41_signed_octal_binary_astra import FLOWS as SIGNED_FLOWS
+from research_tools import (
+    audit_zero_float, boundary_flux, integer_kernel, integer_power, minimum_cost_flow,
+    prefix_rate_extrema, residue_subset,
 )
 
 
@@ -2159,11 +2167,15 @@ def cutoff_precision(rows, slopes):
     lower = min(interval[0] for interval in intervals)
     upper = min(interval[1] for interval in intervals)
     unique_slowest = sum(lo <= upper for lo, _ in intervals) == 1
+    tied = [(x, a, h) for (x, a), h, (lo, hi) in zip(rows, slopes, intervals) if lo <= upper]
+    even_tie = (lower == upper and all(lo == hi == lower for lo, hi in intervals if lo <= upper)
+                and all(h.denominator == 1 and h.numerator % 2 == 0 for _, _, h in tied)
+                and sum(Fraction(a * x, h * (1 + x)) for x, a, h in tied) != 0)
     cc_nodes = {Fraction(-1, 4): -2, Fraction(1, 8): 1}
     cc_schedule = len(rows) == 2 and dict(rows) == cc_nodes and lower == upper and all(
         lo == hi == lower for lo, hi in intervals)
     # A unique slowest integral remainder dominates. The balanced CC-01 tail has nonnegative weights.
-    return [lower, upper], unique_slowest or cc_schedule
+    return [lower, upper], unique_slowest or cc_schedule or even_tie
 
 
 def multicutoff(spec):
@@ -2228,6 +2240,11 @@ def multicutoff(spec):
     rate = [Fraction(rho, slope_hi), Fraction(rho, slope_lo)] if slope_lo > 0 else None
     radix_slopes = {p: max(s * fs.get(p, 0) for s, fs in zip(slopes, node_factors))
                     for p in radix_primes}
+    endpoint_sums = {
+        p: sum(Fraction(a, s) for (_, a), s, fs in zip(rows, slopes, node_factors)
+               if s * fs.get(p, 0) == height)
+        for p, height in radix_slopes.items() if height
+    }
     shifted_slope_upper = max(0, radix_slopes[2] - slope_lo) if base == 2 else None
     return phase40_result(
         "proven_exact_identity", CUTOFF_NOTE, evidence="Lean-supported paper proof", prime_exponents=exponents,
@@ -2244,6 +2261,10 @@ def multicutoff(spec):
         radix_prime_depth_slopes_upper=radix_slopes, precision_shifted_depth_slope_upper=shifted_slope_upper,
         precision_shifted_depth_per_bit_upper=(Fraction(shifted_slope_upper, slope_lo)
                                                if base == 2 and slope_lo > 0 else None),
+        radix_depth_endpoint_sums=endpoint_sums,
+        precision_shifted_depth_per_bit_limsup=(
+            Fraction(shifted_slope_upper, slope_lo) if base == 2 and slope_lo == slope_hi and slope_lo > 0
+            and precision_slope_established and all(endpoint_sums.values()) else None),
         coefficient_height=max(abs(a) for _, a in rows), coefficient_l1=sum(abs(a) for _, a in rows),
         signed_error_enclosure=[err_lo, err_hi], precision_bits=[guaranteed, max_precision],
         precision_bits_per_step=Fraction(guaranteed, n) if guaranteed is not None else None,
@@ -2952,6 +2973,976 @@ def multi_prime(spec):
                           ray_ranks=ranks, dense_thresholds=thresholds, hall=hall)
 
 
+PHASE41 = "notes/phase41/"
+RESERVOIR_NOTE = PHASE41 + "w1-partitions-astra.md"
+PARTITION41_NOTE = PHASE41 + "w1-partitions-sonnet.md"
+SIGNED41_NOTE = PHASE41 + "w1-signed-octal-binary-astra.md"
+PACKED_NOTE = PHASE41 + "w1-lambert-residues-sol.md"
+CELL_NOTE = PHASE41 + "w1-joint-cell-packets-sol.md"
+QSERIES_NOTE = PHASE41 + "w1-qseries-automata-wildcard-astra.md"
+SWEEP_NOTE = PHASE41 + "s0-captwo-crossapp-sonnet.md"
+
+
+def twisted_bank(prime, height, multiplier):
+    entries = [pow(multiplier, m, prime) * pow(m, -1, prime) % prime
+               for m in range(height, 2 * height)]
+    # A cyclic bitset records all residues, including when equal weights are used.
+    mask = (1 << prime) - 1
+    reachable = 1
+    for residue in entries:
+        reachable |= ((reachable << residue) | (reachable >> (prime - residue))) & mask
+    return entries, reachable.bit_count()
+
+
+def reservoir_completion(base, numerator, term, cutoff, used, height_cache, lift):
+    powers = []
+    for p in reversed(range(2, cutoff + 1)):
+        if gcd(p, base * numerator) == 1 and factor(p) == {p: 1}:
+            local = []
+            q = p
+            while q <= cutoff:
+                local.append((p, q))
+                q *= p
+            powers.extend(reversed(local))
+    for p, _ in powers:
+        if p not in height_cache:
+            height_cache[p] = next((h for h in range(1, p // 2 + 1)
+                                    if all(twisted_bank(p, h, b)[1] == p for b in range(1, p))), p)
+    threshold = cutoff * max((height_cache[p] for p, _ in powers), default=1)
+    maximum = lift**2 * threshold
+    if powers and maximum * base.bit_length() > 250_000:
+        raise SearchLimit("reservoir window exceeds the exact exponent budget")
+    group = set(range(1, cutoff + 1)) - used
+    total = sum((term(n) for n in group), Fraction(0))
+    steps = []
+    offered_all = set()
+    for p, q in powers:
+        height = height_cache[p]
+        offered = []
+        if height < p:
+            scale = q
+            while scale * height <= threshold:
+                scale *= lift
+            offered = [scale * k for k in range(height, 2 * height)]
+        else:
+            for k in range(1, p):
+                if k % lift:
+                    m = q * k
+                    while m <= threshold:
+                        m *= lift
+                    offered.extend((m, lift * m))
+            offered = offered[:p - 1]
+        if (set(offered) & (used | group | offered_all) or len(set(offered)) != len(offered)
+                or any(not threshold < m <= maximum or depth(m, p) != depth(q, p) for m in offered)):
+            raise AssertionError("reservoir banks must be fresh and lie at their claimed depth")
+        offered_all.update(offered)
+        target = fraction_mod(-q * total, p)
+        entries = [fraction_mod(q * term(m), p) for m in offered]
+        coverage, positions = residue_subset(p, entries, target)
+        if coverage != p or positions is None:
+            raise AssertionError("reservoir failed full coverage")
+        chosen = [offered[i] for i in positions]
+        group.update(chosen)
+        total += sum(term(m) for m in chosen)
+        if depth(total.denominator, p) >= depth(q, p):
+            raise AssertionError("reservoir did not eliminate the active prime depth")
+        steps.append({"prime": p, "power": q, "target": target, "coverage": coverage,
+                      "offered": offered, "chosen": chosen, "height": height})
+    for step in steps:
+        if depth(total.denominator, step["prime"]):
+            raise AssertionError("a finished prime reappeared")
+    return sorted(group), {"cutoff": cutoff, "window": [threshold + 1, maximum], "banks": steps}
+
+
+def reservoir_certificate(groups, base, term, cutoff, deadline):
+    used = set()
+    records = []
+    completed = Fraction(0)
+    closing = 0
+    for group in groups:
+        top = max(group)
+        if used.intersection(group) or len(group) != len(set(group)):
+            raise ValueError("partition indices must be source-disjoint")
+        used.update(group)
+        value = sum((term(n) for n in group), Fraction(0))
+        if coprime_part(value.denominator, base) != 1:
+            return {"status": "rejected", "reason": "group has an off-radix denominator",
+                    "indices": group, "sum": value}
+        records.append({"indices": group, "sum": value, "closing_index": top,
+                        "radix_depth": phase_class(value, base)["radix_delay"]})
+        if min(group) <= cutoff:
+            closing = max(closing, top)
+        if top <= cutoff:
+            completed += value
+    missing = sorted(set(range(1, cutoff + 1)) - used)
+    prefix = sum((term(n) for n in range(1, cutoff + 1)), Fraction(0))
+    unfinished = sum((term(n) for row in records if row["closing_index"] > cutoff
+                      for n in row["indices"] if n <= cutoff), Fraction(0))
+    denominator = coprime_part(prefix.denominator, base)
+    invariant = (not missing and completed + unfinished == prefix
+                 and coprime_part(unfinished.denominator, base) == denominator)
+    return {"status": "valid_finite_certificate" if invariant and closing <= deadline else "rejected",
+            "groups": records, "N": cutoff, "deadline": deadline, "M_N": None if missing else closing,
+            "missing": missing, "prefix": prefix, "completed": completed, "unfinished": unfinished,
+            "off_radix_denominator": denominator, "unfinished_denominator_invariant": invariant}
+
+
+def structured_reservoir(spec):
+    mode = spec.get("mode", "solve")
+    base = spec.get("b", 2)
+    if type(base) is not int or base < 2:
+        raise ValueError("radix must be an integer at least two")
+    if mode == "factorial":
+        fields(spec, "mode b N end", required="N")
+        start = integer(spec["N"], "first top", 2)
+        end = integer(spec.get("end", start), "last top", start, min(start + 4096, 100_000))
+        candidates = [n for n in range(start, end + 1)
+                      if coprime_part(n * (n - 1), base * (base + 1)) == 1]
+        return {"status": "impossible", "evidence": "Paper proof", "external_input": "Størmer's theorem",
+                "source": PARTITION41_NOTE, "smooth_top_candidates": candidates, "interval": [start, end]}
+    if mode == "bank":
+        fields(spec, "mode p H multiplier target", required="p H")
+        p = integer(prime_key(spec["p"]), "bank prime", 2, 4096)
+        height = integer(spec["H"], "bank height", 1, p // 2)
+        multipliers = [integer(spec["multiplier"], "multiplier", 1, p - 1)] if "multiplier" in spec else range(1, p)
+        target = integer(spec.get("target", 0), "target residue", 0, p - 1)
+        coverage = {}
+        witness = {}
+        for multiplier in multipliers:
+            entries, count = twisted_bank(p, height, multiplier)
+            coverage[multiplier] = count
+            _, positions = residue_subset(p, entries, target)
+            witness[multiplier] = None if positions is None else [height + i for i in positions]
+        return {"status": "verified" if min(coverage.values()) == p else "incomplete_bank",
+                "source": RESERVOIR_NOTE, "evidence": "Finite certificate",
+                "coverage": coverage, "witness": witness, "target": target}
+    fields(spec, "mode b u N deadline groups stages", required="N")
+    numerator = integer(spec.get("u", 1), "numerator", 1, base - 1)
+    cutoff = integer(spec["N"], "prefix cutoff", 1, 256)
+    deadline = integer(spec.get("deadline", 250_000), "deadline", 1, 250_000)
+
+    @cache
+    def term(n):
+        if n * base.bit_length() > 250_000:
+            raise SearchLimit("row exceeds the exact exponent budget")
+        return Fraction(integer_power(numerator, n), n * integer_power(base, n))
+
+    stages = []
+    if mode == "verify":
+        fields(spec, "mode b u N deadline groups", required="N groups")
+        groups = [[integer(n, "group index", 1, 250_000) for n in array(row, "group", 1, 4096)]
+                  for row in array(spec["groups"], "groups", 1, 256)]
+    elif mode == "solve":
+        fields(spec, "mode b u N deadline stages", required="N")
+        cutoffs = [integer(n, "stage cutoff", 1, cutoff)
+                   for n in array(spec.get("stages", [cutoff]), "stages", 1, 16)]
+        lift = next((r for r in range(2, cutoff + 1) if base % r == 0), base)
+        if cutoffs[-1] != cutoff or any(b < lift**2 * a for a, b in zip(cutoffs, cutoffs[1:])):
+            raise ValueError("stages must end at N and grow by at least the square of the radix lift")
+        used = set()
+        heights = {}
+        groups = []
+        for stage in cutoffs:
+            group, replay = reservoir_completion(base, numerator, term, stage, used, heights, lift)
+            used.update(group)
+            if group:
+                groups.append(group)
+            stages.append(replay)
+    else:
+        raise ValueError("reservoir mode must be solve, verify, bank or factorial")
+    result = reservoir_certificate(groups, base, term, cutoff, deadline)
+    return {**result, "source": RESERVOIR_NOTE, "evidence": "Finite certificate", "stages": stages}
+
+
+def signed_prices(row, default_plus=(1, 2, 4), default_minus=(6, 12, 3)):
+    plus = rational_vector(row.get("p_plus", default_plus))
+    minus = rational_vector(row.get("p_minus", default_minus))
+    length = integer(len(plus), "price period", 1, 24)
+    if len(minus) != length or any(
+            price <= 0 or vector[(i + 1) % length] > 2 * price
+            for vector in (plus, minus) for i, price in enumerate(vector)):
+        raise ValueError("prices require equal periods, positivity and cyclic doubling inequalities")
+    return plus, minus
+
+
+def signed_mark_cost(value, bit, plus, minus):
+    if value < 0:
+        plus, minus = minus, plus
+    return signed_price_cost(abs(value), plus, minus, bit, abs(value).bit_length() + len(plus), False)
+
+
+def signed_packing(spec):
+    fields(spec, "mode sources p_plus p_minus span groups", required="sources")
+    plus, minus = signed_prices(spec)
+    span = integer(spec.get("span", 2), "matching span", 0, 64)
+    sources = []
+    for item in array(spec["sources"], "sources", 1, 96):
+        bit, mark = array(item, "source [bit,signed mark]", 2, 2)
+        sources.append((integer(bit, "bit position", -100_000), integer(mark, "signed mark", -65535, 65535)))
+    if any(mark % 2 == 0 for _, mark in sources):
+        raise ValueError("a source mark must be signed, odd and nonzero")
+    costs = [signed_mark_cost(mark, bit, plus, minus) for bit, mark in sources]
+
+    def saving(group):
+        phase = min(sources[i][0] for i in group)
+        if max(sources[i][0] for i in group) - phase > 64:
+            raise SearchLimit("a packing group spans more than 64 positions")
+        total = sum(mark << (bit - phase) for bit, mark in (sources[i] for i in group))
+        return sum(costs[i] for i in group) - signed_mark_cost(total, phase, plus, minus)
+
+    candidates = []
+    if "groups" in spec:
+        used = set()
+        for row in array(spec["groups"], "groups", 1, len(sources)):
+            group = [integer(i, "source id", 0, len(sources) - 1) for i in array(row, "group", 2, len(sources))]
+            if len(group) != len(set(group)) or used.intersection(group):
+                raise ValueError("packing groups must be source-disjoint")
+            used.update(group)
+            candidates.append((group, saving(group)))
+        selected = candidates
+    else:
+        positives = [i for i, (_, mark) in enumerate(sources) if mark > 0]
+        negatives = [i for i, (_, mark) in enumerate(sources) if mark < 0]
+        split = 1 + len(positives)
+        sink = split + len(negatives)
+        edges = [(0, j, 1, 0) for j in range(1, split)]
+        edges += [(j, sink, 1, 0) for j in range(split, sink)]
+        edges.append((0, sink, len(positives), 0))
+        fixed_edges = len(edges)
+        for row, i in enumerate(positives, 1):
+            for column, j in enumerate(negatives, split):
+                if abs(sources[i][0] - sources[j][0]) <= span:
+                    credit = saving([i, j])
+                    if credit > 0:
+                        candidates.append(([i, j], credit))
+                        edges.append((row, column, 1, -credit))
+        _, optimum, flow = minimum_cost_flow(sink + 1, edges, 0, sink, len(positives))
+        selected = [candidate for candidate, count in zip(candidates, flow[fixed_edges:]) if count]
+        if sum(credit for _, credit in selected) != -optimum:
+            raise AssertionError("matching objective does not agree with the selected edges")
+    return {"status": "valid_finite_certificate", "source": SIGNED41_NOTE, "evidence": "Finite certificate",
+            "separate_cost": sum(costs), "saving": sum(credit for _, credit in selected),
+            "groups": [{"sources": ids, "saving": credit} for ids, credit in selected],
+            "candidate_count": len(candidates), "optimized": "groups" not in spec}
+
+
+def uniform_price_floor(radix, plus, minus, potential):
+    bits = radix.bit_length() - 1
+    period = lcm(bits, len(plus)) // bits
+    split = 1 + period
+    sink = split + radix
+    edges = [(0, j, radix, 0) for j in range(1, split)]
+    edges += [(split + digit, sink, period, 0) for digit in range(radix)]
+    offset = len(edges)
+    edges += [(1 + j, split + d, radix, signed_price_cost(d, plus, minus, bits * j, bits, True, potential))
+              for j in range(period) for d in range(radix)]
+    amount, optimum, flow = minimum_cost_flow(sink + 1, edges, 0, sink, radix * period)
+    if amount != radix * period:
+        raise AssertionError("uniform marginal transportation is infeasible")
+    return {"block_period": period, "floor": Fraction(optimum, amount),
+            "allocation": [flow[i:i + radix] for i in range(offset, len(flow), radix)]}
+
+
+def signed_circulation(base, injections, emissions, capacities, fraction):
+    balance = Counter()
+    digits = Counter()
+    uses = Counter()
+    neighbors = defaultdict(set)
+    for a, z, count in [(z, z + mark, n) for z, mark, n in injections] + [
+            (z, z // base, n) for z, n in emissions]:
+        balance[a] -= count
+        balance[z] += count
+        neighbors[a].add(z)
+    for z, n in emissions:
+        digits[z % base] += n
+    for _, mark, n in injections:
+        uses[mark] += n
+    seen = {0}
+    queue = deque([0])
+    while queue:
+        fresh = neighbors[queue.popleft()] - seen
+        seen.update(fresh)
+        queue.extend(fresh)
+    total = sum(digits.values())
+    circulation = bool(total) and not any(balance.values()) and seen == set(balance)
+    uniform = bool(total) and len(set(digits[d] for d in range(base))) == 1
+    use_rates = {mark: Fraction(count, total) for mark, count in uses.items()} if total else {}
+    surplus = all(rate <= fraction * capacities.get(mark, 0) for mark, rate in use_rates.items())
+    return {"circulation": circulation, "uniform_digits": uniform, "states": len(seen), "digits": total,
+            "use_per_digit": use_rates, "capacity_fraction": fraction, "capacity_test": surplus,
+            "all_periods_obstructed": circulation and uniform and surplus and fraction < 1}
+
+
+def signed_matching(spec):
+    mode = spec.get("mode", "matching")
+    if mode == "matching":
+        return signed_packing(spec)
+    fields(spec, "mode base prices injections emissions capacities capacity_fraction")
+    if mode not in {"flow", "prices"}:
+        raise ValueError("signed-matching mode must be matching, flow or prices")
+    base = integer(spec.get("base", 8), "block radix", 2, 32)
+    if base.bit_count() != 1:
+        raise ValueError("the block radix must be a power of two")
+    floors = []
+    for row in array(spec.get("prices", []), "price systems", int(mode == "prices"), 16):
+        fields(row, "p_plus p_minus potential")
+        prices = signed_prices(row)
+        floors.append(uniform_price_floor(base, *prices, rational(row.get("potential", 0))))
+    result = {"status": "valid_finite_certificate", "source": SIGNED41_NOTE,
+              "evidence": "Finite certificate", "price_floors": floors}
+    if mode == "prices":
+        fields(spec, "mode base prices")
+        return result
+    fraction = unit(spec.get("capacity_fraction", "49/50"))
+    if {"injections", "emissions", "capacities"} & spec.keys():
+        fields(spec, "mode base prices injections emissions capacities capacity_fraction",
+               required="injections emissions capacities")
+        injections = [(integer(z, "state", -100_000), integer(mark, "atom", -100_000),
+                       integer(n, "multiplicity", 1, 10**12))
+                      for z, mark, n in (array(row, "injection", 3, 3)
+                                         for row in array(spec["injections"], "injections", 0, 1024))]
+        emissions = [(integer(z, "state", -100_000), integer(n, "multiplicity", 1, 10**12))
+                     for z, n in (array(row, "emission", 2, 2)
+                                  for row in array(spec["emissions"], "emissions", 1, 1024))]
+        capacities = {integer(mark, "atom", -100_000): unit(rate)
+                      for mark, rate in (array(row, "capacity", 2, 2)
+                                         for row in array(spec["capacities"], "capacities", 0, 1024))}
+        if len(capacities) != len(spec["capacities"]) or any(not mark for _, mark, _ in injections):
+            raise ValueError("source capacities must be distinct and source atoms nonzero")
+        result["capacity_scope"] = "supplied phase-homogeneous capacities"
+    else:
+        if base not in SIGNED_FLOWS:
+            raise ValueError("the built-in Lambert flow supports bases 4 and 8")
+        _, injections, emissions = SIGNED_FLOWS[base]
+        laws = mark_bounds()
+        capacities = {}
+        for _, mark, _ in injections:
+            odd = abs(mark) >> depth(abs(mark), 2)
+            capacities[mark] = Fraction(laws[int(mark < 0)][0][odd], 3 * SIGNED_MARK_SCALE)
+        result["capacity_scope"] = "signed Lambert stretch three, lower mark masses"
+    witness = signed_circulation(base, injections, emissions, capacities, fraction)
+    if not (witness["circulation"] and witness["uniform_digits"] and witness["capacity_test"]):
+        result["status"] = "rejected"
+    return {**result, **witness}
+
+
+def packed_characters(counts, orders):
+    """At primitive dyadic order, a histogram polynomial vanishes iff opposite weights agree."""
+    results = []
+    for order_bits in orders:
+        half = 1 << (order_bits - 1)
+        compressed = Counter()
+        for r, mass in counts.items():
+            compressed[r % (2 * half)] += mass
+        nonzero = any(mass != compressed[r ^ half] for r, mass in compressed.items())
+        results.append({"order_bits": order_bits, "nonzero": nonzero})
+    return results
+
+
+def packed_ba107(stretch, occupancy_length):
+    rho = Fraction(1339103, 10**6 * stretch)
+    periods = {2: (38, 39), 3: (21, 22), 4: (18, 19)}[stretch]
+    share = {2: Fraction(62, 100), 3: Fraction(12, 100), 4: Fraction(30, 100)}[stretch]
+    primary = []
+    for period in periods:
+        low, mix = divmod(rho * period - 1, 1)
+        for a in (low, low + 1):
+            primary.append([0] + [1] * (a - 1) + [2] + [0] * (period - a - 1))
+        if Fraction(low + 1 + mix, period) != rho:
+            raise AssertionError("principal tile mixture has the wrong mean")
+    auxiliary = [[1, 0, 0], [0, 1, 2]]
+    auxiliary_share = Fraction(3 * rho - 1, 2)
+    if not 0 < auxiliary_share < 1:
+        raise AssertionError("auxiliary share is outside (0,1)")
+
+    def vanish(tiles):
+        # Every tile contains a zero, so an occupied run crosses at most one join.
+        runs = [row for x in tiles for y in tiles for row in (x + y,)]
+        cap = max(map(max, tiles))
+        doubles = any(a >= 2 and b >= 2 for row in runs for a, b in zip(row, row[1:]))
+        occupied = any(all(row[i:i + occupancy_length]) for row in runs
+                       for i in range(len(row) - occupancy_length + 1))
+        return not doubles, not occupied and cap <= 2
+
+    primary_double, primary_charge = vanish(primary)
+    auxiliary_double, auxiliary_charge = vanish(auxiliary)
+    charge_floor = {"factor": Fraction(5, 18 * stretch), "binary_exponent": 2 - (1 << occupancy_length)}
+
+    def exclusion(doubles, charge):
+        return {"excluded_by_adjacent_doubles": doubles and auxiliary_double,
+                "excluded_by_occupancy_charge": charge and auxiliary_charge}
+    report = {"stretch": stretch, "mean": rho, "occupancy_length": occupancy_length,
+              "occupancy_charge_lower_bound": charge_floor, "primary_periods": periods,
+              "first_period_share": share, "auxiliary_share_of_012": auxiliary_share,
+              "high_discrepancy": exclusion(primary_double, primary_charge)}
+    if stretch == 2:
+        report["low_carry"] = exclusion(True, -(-rho * occupancy_length // 1) < occupancy_length)
+    status = "excluded_named_witnesses" if all(any(row.values()) for key, row in report.items()
+                                               if key in {"high_discrepancy", "low_carry"}) else "inconclusive"
+    return {"status": status, "evidence": "Paper proof", "finite_evidence": "Finite certificate",
+            "source": PACKED_NOTE, **report}
+
+
+def packed_ray(spec):
+    fields(spec, "mode b C D p m s levels eta_lower", required="b C D p eta_lower")
+    base = integer(spec["b"], "radix", 2)
+    c = integer(spec["C"], "ratio numerator", 1)
+    d = integer(spec["D"], "ratio denominator", c + 1)
+    p = prime_key(spec["p"])
+    m = integer(spec.get("m", 1), "ray index", 1, 2048)
+    s = integer(spec.get("s", 1), "pole order", 1, 8)
+    levels = integer(spec.get("levels", 3), "ray levels", 1, 16)
+    lower = rational(spec["eta_lower"])
+    if gcd(base, p) != 1 or gcd(c, d) != 1 or coprime_part(d, base) != 1:
+        raise ValueError("require a reduced ratio and a b-supported denominator with p off radix")
+    tau = max(Fraction(depth(d, q), exponent) for q, exponent in factor(base).items())
+    a, h = lower.numerator, lower.denominator
+    if (not tau < p * lower or max(a, h) > 4096
+            or integer_power(base, a) * integer_power(c, h) >= integer_power(d, h)
+            or integer_power(d, tau.denominator) >= integer_power(base, tau.numerator)
+            * integer_power(c, tau.denominator)):
+        raise ValueError("supply a strict rational bound eta_lower with tau/p < eta_lower < eta < tau")
+    records = []
+    residue = 0
+    integral = m * p * depth(c, p) >= s
+    site = m
+    prefix = Fraction(integer_power(c, m), integer_power(d, m))
+    for j in range(levels):
+        if p * site * base.bit_length() > 30_000:
+            raise SearchLimit("ray window exceeds the exact exponent budget")
+        left = -(-tau * site // 1)
+        right = -(-tau * site * p // 1)
+        pole = integer_power(p, s * (j + 1))
+        power_c, power_d = integer_power(c, p * site), integer_power(d, p * site)
+        shift = integer_power(base, right)
+        scale, remainder = divmod(shift, power_d)
+        if remainder:
+            raise AssertionError("ray denominator did not clear at the predicted column")
+        width_modulus = integer_power(base, right - left)
+        packet = integer_power(p, s) * width_modulus * residue + power_c * scale
+        packed = packet // pole % width_modulus
+        prefix += Fraction(power_c, power_d * pole)
+        residue = packet % pole
+        actual = shift * prefix
+        if actual // 1 % width_modulus != packed or (actual * pole) % pole != residue:
+            raise AssertionError("ray recurrence differs from direct rational evaluation")
+        records.append({"left": left, "right": right, "packed": packed, "residue": residue})
+        site *= p
+    return {"status": "valid_finite_certificate", "source": PHASE41 + "w1-log-frontiers-rays-astra.md",
+            "evidence": "Finite certificate", "windows": records, "integral_ray": integral,
+            "strict_zero_frequency_lower_bound": Fraction(p * lower - tau, (p - 1) * tau) if integral else None,
+            "bound_evidence": "Paper proof" if integral else None}
+
+
+def packed_residue_audit(spec):
+    mode = spec.get("mode", "windows")
+    if mode == "ray":
+        return packed_ray(spec)
+    if mode == "ba107":
+        fields(spec, "mode stretch occupancy_length")
+        return packed_ba107(integer(spec.get("stretch", 2), "stretch", 2, 4),
+                            integer(spec.get("occupancy_length", 27), "occupancy length", 2, 27))
+    fields(spec, "mode width windows motions tilt character_orders cylinders pmf", required="width")
+    if mode != "windows" or not (spec.keys() & {"windows", "motions", "cylinders", "pmf"}):
+        raise ValueError("supply windows, motions, cylinders or pmf for windows mode")
+    width = integer(spec["width"], "width", 1, 64)
+    scale = 1 << width
+    tilt = rational(spec.get("tilt", Fraction(1, scale)))
+    if not Fraction(1, scale) <= tilt < 1:
+        raise ValueError("tilt must lie in [2^-width,1)")
+    orders = [integer(s, "character order bits", 1, width)
+              for s in array(spec.get("character_orders", [width]), "character orders", 0, width)]
+    result = {"status": "valid_finite_certificate", "source": PACKED_NOTE,
+              "evidence": "Finite certificate", "scale": scale}
+    if "windows" in spec:
+        counts = Counter()
+        rows = []
+        for row in array(spec["windows"], "windows", 1, 4096):
+            fields(row, "arrivals incoming weight", required="arrivals incoming")
+            carry = carry_recovery({"arrivals": row["arrivals"], "incoming": row["incoming"]}, width)
+            weight = rational(row.get("weight", 1))
+            if weight <= 0:
+                raise ValueError("window weights must be positive")
+            residue = carry["V_W"] % scale
+            hinge = max(0, 1 - tilt * (scale - residue))
+            upper = tilt * carry["X"] + hinge
+            if carry["recovery"] != (residue + carry["X"]) // scale or carry["recovery"] > upper:
+                raise AssertionError("packed carry upper bound failed")
+            counts[residue] += weight
+            rows.append({**carry, "residue": residue, "weight": weight,
+                         "price": Fraction(residue, scale) - hinge, "extra_carry_upper": upper})
+        weight = sum(counts.values())
+        result.update(windows=rows, residue_law={r: Fraction(v, weight) for r, v in sorted(counts.items())},
+                      characters=packed_characters(counts, orders),
+                      mean_residue=Fraction(sum(r * v for r, v in counts.items()), weight * scale),
+                      mean_price=Fraction(sum(row["price"] * row["weight"] for row in rows), weight))
+    if "motions" in spec:
+        motions = [(integer(a, "nominal site", -100_000), integer(b, "physical site", -100_000),
+                    integer(c, "source weight", -10**128, 10**128))
+                   for a, b, c in (array(row, "motion", 3, 3)
+                                   for row in array(spec["motions"], "motions", 0, 4096))]
+        profile = {i: 1 << (width - i) for i in range(1, width + 1)}
+        transport = boundary_flux(motions, profile)
+        nominal = sum(c * profile.get(a, 0) for a, _, c in motions)
+        physical = sum(c * profile.get(b, 0) for _, b, c in motions)
+        transport.update(nominal_residue=nominal % scale, physical_residue=physical % scale,
+                         residue_change=transport["change"] % scale,
+                         character_phase_exponents={s: transport["change"] % (1 << s) for s in orders})
+        result["transport"] = transport
+    if spec.keys() & {"cylinders", "pmf"}:
+        dual = carry_dual({key: spec[key] for key in ("width", "cylinders", "pmf") if key in spec})
+        result["carry_dual"] = dual
+        if dual["status"] != "verified":
+            result["status"] = dual["status"]
+    return result
+
+
+def cellwise_annihilator(spec):
+    fields(spec, "b p coordinates split", required="p coordinates")
+    base = integer(spec.get("b", 2), "radix", 2)
+    p = prime_key(spec["p"])
+    order = ray_order(base, p)
+    if order > 128:
+        raise SearchLimit("cellwise cyclotomic order exceeds 128")
+    phi = cyclotomic(order)
+    coordinates = []
+    seeds = set()
+    orders = set()
+    for coordinate in array(spec["coordinates"], "coordinates", 1, 8):
+        component = {}
+        for row in array(coordinate, "coordinate rays", 0, 32):
+            seed, weight, *degree = array(row, "ray [seed,weight,order?]", 2, 3)
+            m = integer(seed, "ray seed", 1, 2048)
+            s = integer(degree[0], "pole order", 1, 8) if degree else 1
+            if (m, s) in component:
+                raise ValueError("ray seed and pole order must be distinct within a coordinate")
+            component[m, s] = rational(weight)
+            if component[m, s]:
+                seeds.add(m)
+                orders.add(s)
+        coordinates.append(component)
+    scale = max(seeds, default=1)
+    count = (p - 1) * scale
+    if count * len(phi) * max(1, sum(orders)) * len(coordinates) > 200_000:
+        raise SearchLimit("cellwise moment matrix exceeds the exact computation budget")
+    reductions = {m: polynomial_remainder([0] * (-m % order) + [1], phi) for m in seeds}
+    arity = len(coordinates)
+    split = (integer(spec["split"], "coordinate split", 1, arity - 1) if "split" in spec
+             else 1 if arity == 2 else None)
+    cells = []
+    for u in range(scale, p * scale):
+        ends = {m: ray_end(m, p, u) for m in seeds}
+        moments = []
+        for s in sorted(orders):
+            for a in range(1, s + 1):
+                block = [[Fraction(0)] * arity for _ in range(len(phi) - 1)]
+                for col, coordinate in enumerate(coordinates):
+                    for (m, degree), weight in coordinate.items():
+                        if degree == s and weight:
+                            for j, coefficient in enumerate(reductions[m]):
+                                block[j][col] += Fraction(weight * coefficient, integer_power(ends[m], a))
+                moments.extend(block)
+        lattice = integer_kernel(moments, arity)
+        rank = arity - len(lattice)
+        marginal_ranks = [int(any(row[i] for row in moments)) for i in range(arity)]
+        cell = {"u": u, "rank": rank, "marginal_ranks": marginal_ranks, "annihilator_basis": lattice,
+                "total_correlation_rate": sum(marginal_ranks) - rank}
+        if split is not None:
+            left = column_rank(moments, list(range(split)))
+            right = column_rank(moments, list(range(split, arity)))
+            cell["mutual_information_rate"] = left + right - rank
+        cells.append(cell)
+    joint = prefix_rate_extrema(p, scale, [cell["rank"] for cell in cells])
+    result = {"status": "exact_cellwise_dimensions", "source": CELL_NOTE, "evidence": "Paper proof",
+              "finite_evidence": "Finite certificate", "cyclotomic_polynomial": phi, "scale": scale,
+              "cells": cells, "dim_J": joint[0], "Dim_J": joint[1], "normalization": "per radix digit",
+              "total_correlation_rate": prefix_rate_extrema(p, scale, [c["total_correlation_rate"] for c in cells])}
+    if split is not None:
+        result["mutual_information_rate"] = prefix_rate_extrema(p, scale, [c["mutual_information_rate"] for c in cells])
+    marginal = []
+    for i in range(arity):
+        rates = [c["marginal_ranks"][i] for c in cells]
+        lower, upper = prefix_rate_extrema(p, scale, rates)
+        runs = sum(a and not b for a, b in zip(rates, rates[1:] + rates[:1]))
+        entry = {"dim": lower, "Dim": upper, "resonant_cells": [scale + j for j, rate in enumerate(rates) if not rate],
+                 "resonant_runs": runs}
+        if runs == 1:
+            theta = [Fraction(x, 1 - x) for x in (lower, upper)]
+            if theta[1] != p * theta[0]:
+                raise AssertionError("single resonant run violates the odds relation")
+            entry["theta"] = theta
+        marginal.append(entry)
+    result["marginals"] = marginal
+    return result
+
+
+# Each branch is (B, C, periodic weights, coefficient polynomial) with
+# exponent (A*n*n + B*n + C)/2. Polynomial coefficients are in ascending order.
+QSERIES_FAMILIES = {
+    "euler": (3, ((1, 0, (1, -1), (1,)), (5, 2, (-1, 1), (1,)))),
+    "euler-cube": (1, ((1, 0, (1, -1), (1, 2)),)),
+    "phi": (2, ((0, 0, (1,), (2,)),)),
+    "psi": (1, ((1, 0, (1,), (1,)),)),
+    "false-triangular": (1, ((1, 0, (1, -1), (1,)),)),
+    "false-pentagonal-u": (3, ((1, 0, (1,), (1,)), (5, 2, (-1,), (1,)))),
+    "false-pentagonal-v": (3, ((1, 0, (1, -1), (1,)), (5, 2, (1, -1), (1,)))),
+}
+
+
+def qseries_parameters(spec):
+    fields(spec, "family d dilation derivative multiplier q_sign curvature branches", required="family")
+    kind = spec["family"]
+    if kind == "quadratic":
+        fields(spec, "family d dilation derivative multiplier q_sign curvature branches",
+               required="curvature branches")
+        curvature = integer(spec["curvature"], "twice the quadratic coefficient", 1, 256)
+        branches = []
+        for row in array(spec["branches"], "quadratic branches", 1, 16):
+            fields(row, "linear constant weights polynomial", required="linear constant weights")
+            linear = integer(row["linear"], "twice the linear coefficient", -256, 256)
+            constant = integer(row["constant"], "twice the constant coefficient", 0, 4096)
+            weights = tuple(integer(w, "periodic weight", -10**9, 10**9)
+                            for w in array(row["weights"], "periodic weights", 1, 64))
+            poly = tuple(integer(c, "polynomial coefficient", -10**9, 10**9)
+                         for c in array(row.get("polynomial", [1]), "polynomial", 1, 9))
+            if not all(weights) or not poly[-1] or (curvature + linear) % 2 or constant % 2:
+                raise ValueError("branches require integral exponents and nonzero periodic and leading coefficients")
+            branches.append((linear, constant, weights, poly))
+        first = branches[0]
+        cyclic = (first[0] + 2 * curvature, sum((curvature, first[0], first[1])))
+        for (b, c, _, _), (next_b, next_c) in zip(branches, [r[:2] for r in branches[1:]] + [cyclic]):
+            if next_b <= b or next_c <= c:
+                raise ValueError("all jumps must be nonnegative, strictly ordered, with positive gap slopes")
+    elif isinstance(kind, str) and kind in QSERIES_FAMILIES:
+        if spec.keys() & {"curvature", "branches"}:
+            raise ValueError("only family quadratic takes explicit branches")
+        curvature, branches = QSERIES_FAMILIES[kind]
+    else:
+        raise ValueError("unknown quadratic q-series family")
+    return curvature, branches
+
+
+def qseries_cycle(spec, base):
+    curvature, branches = qseries_parameters(spec)
+    d = integer(spec.get("d", 1), "coprime denominator", 1, 4096)
+    if gcd(base, d) != 1:
+        raise ValueError("q-series denominator must be coprime to the radix")
+    dilation = integer(spec.get("dilation", 1), "q dilation", 1, 4096)
+    derivative = integer(spec.get("derivative", 0), "Euler derivative order", 0, 1024)
+    multiplier = integer(spec.get("multiplier", 1), "numerator multiplier", -10**9, 10**9)
+    sign = integer(spec.get("q_sign", 1), "q sign", -1, 1)
+    if not sign or not multiplier:
+        raise ValueError("q sign and multiplier must be nonzero")
+    clock = next(k for k in range(1, d + 1) if pow(base, k, d) == 1 % d)
+    period = lcm(2 * d, 2 * clock, 4, *(len(weights) for _, _, weights, _ in branches))
+    if period * len(branches) > 75_000:
+        raise SearchLimit("the q-series coefficient cycle exceeds 75000 jumps")
+
+    def term(n, j):
+        linear, constant, weights, polynomial = branches[j]
+        e = (curvature * n * n + linear * n + constant) // 2
+        coefficient = multiplier * weights[n % len(weights)] * (sign if e % 2 else 1)
+        value = sum(a * pow(n, i, d) for i, a in enumerate(polynomial))
+        increment = coefficient * value * pow(e, derivative, d) * pow(base, -dilation * e, d) % d
+        return increment, coefficient * polynomial[-1] < 0
+
+    # Jacobi phi has constant 1 and coefficient amplitude 2 at positive squares.
+    initial = (-multiplier if spec["family"] == "phi" and not derivative else 0) % d
+    head = initial
+    jumps = []
+    for n in range(period):
+        for j, (linear, _, _, _) in enumerate(branches):
+            delta, _ = term(n, j)
+            head = (head + delta) % d
+            next_row, next_branch = divmod(j + 1, len(branches))
+            _, negative = term(n + next_row, next_branch)
+            jumps.append((n + Fraction(linear, 2 * curvature), head, negative))
+    drift = (head - initial) % d
+    cycles = d // gcd(d, drift)
+    if cycles * len(jumps) > 75_000:
+        raise SearchLimit("the full q-series head cycle exceeds 75000 jumps")
+    length = period * cycles
+    steps = {(start + k * period) % length: ((head + k * drift) % d, negative)
+             for k in range(cycles) for start, head, negative in jumps}
+    return {"d": d, "A2": dilation * curvature, "clock": clock, "period": length,
+            "steps": steps, "drift": drift}
+
+
+def cyclic_phase_law(steps, period):
+    cuts = sorted(steps)
+    law = Counter()
+    for point, next_point in zip(cuts, cuts[1:] + [cuts[0] + period]):
+        law[steps[point]] += Fraction(next_point - point, period)
+    return law
+
+
+def coupled_phase_law(left, right):
+    ratio = Fraction(left["A2"], right["A2"])
+    numerator = isqrt(ratio.numerator)
+    denominator = isqrt(ratio.denominator)
+    if numerator * numerator != ratio.numerator or denominator * denominator != ratio.denominator:
+        a, b = (cyclic_phase_law(row["steps"], row["period"]) for row in (left, right))
+        if len(a) * len(b) > 150_000:
+            raise SearchLimit("conditional joint phase law exceeds 150000 states")
+        return Counter({(x, y): u * v for x, u in a.items() for y, v in b.items()}), "conditional_product"
+    repeat_right = denominator * right["period"]
+    length = lcm(left["period"], repeat_right // gcd(numerator, repeat_right))
+    ratio = Fraction(numerator, denominator)
+    left_cycles = length // left["period"]
+    right_cycles = length * ratio // right["period"]
+    if left_cycles * len(left["steps"]) + right_cycles * len(right["steps"]) > 150_000:
+        raise SearchLimit("shared q-series phase refinement exceeds 150000 jumps")
+    a = {point + k * left["period"]: head for point, head in left["steps"].items() for k in range(left_cycles)}
+    b = {Fraction(point + k * right["period"], ratio): head
+         for point, head in right["steps"].items() for k in range(right_cycles)}
+    cuts = sorted({0} | a.keys() | b.keys())
+    x, y = a[max(a)], b[max(b)]
+    law = Counter()
+    for start, end in zip(cuts, cuts[1:] + [length]):
+        x, y = a.get(start, x), b.get(start, y)
+        law[x, y] += Fraction(end - start, length)
+    return law, "common_phase"
+
+
+def oriented_site(state, multiplier, denominator):
+    residue, negative = state
+    point = residue * multiplier % denominator
+    return Fraction(denominator if not point and negative else point, denominator)
+
+
+def qseries_sites(cycles, base, stride, offset):
+    period = lcm(*(row["clock"] for row in cycles))
+    if len(cycles) == 1:
+        row = cycles[0]
+        phases = {(state,): weight for state, weight in cyclic_phase_law(row["steps"], row["period"]).items()}
+        coupling = "scalar"
+    else:
+        phases, coupling = coupled_phase_law(*cycles)
+    clocks = range(offset % gcd(period, stride), period, gcd(period, stride))
+    if len(clocks) * len(phases) > 1_000_000:
+        raise SearchLimit("joint digit clock exceeds one million state updates")
+    law = Counter()
+    for clock in clocks:
+        multipliers = [pow(base, clock, row["d"]) for row in cycles]
+        for state, weight in phases.items():
+            point = tuple(oriented_site(s, m, row["d"]) for s, m, row in zip(state, multipliers, cycles))
+            law[point] += Fraction(weight, len(clocks))
+    if sum(law.values()) != 1:
+        raise AssertionError("oriented site law failed to normalize")
+    return law, coupling
+
+
+def qseries_words(law, sizes):
+    words = Counter()
+    for point, mass in law.items():
+        word = tuple(min(size - 1, size * x // 1) for size, x in zip(sizes, point))
+        words[word] += mass
+    return words
+
+
+def qseries_discrepancy(law):
+    if len(next(iter(law))) == 1:
+        cumulative = 0
+        low = high = 0
+        for (point,), mass in sorted(law.items()):
+            low = min(low, cumulative - point)
+            cumulative += mass
+            high = max(high, cumulative - point)
+        return high - low
+    axes = [sorted({0, 1, *axis}) for axis in zip(*law)]
+    x, y = axes
+    if len(x)**2 * len(y)**2 > 4_000_000:
+        raise SearchLimit("joint discrepancy grid exceeds the exact box budget")
+    scale = lcm(*(mass.denominator for mass in law.values()))
+    grid = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]
+    for i, point_x in enumerate(x, 1):
+        for j, point_y in enumerate(y, 1):
+            grid[i][j] = (grid[i - 1][j] + grid[i][j - 1] - grid[i - 1][j - 1]
+                          + int(scale * law.get((point_x, point_y), 0)))
+
+    def rectangle(a, b, c, d):
+        return grid[b][d] - grid[a][d] - grid[b][c] + grid[a][c]
+
+    best = Fraction(0)
+    for i, a in enumerate(x):
+        for j in range(i, len(x)):
+            for k, c in enumerate(y):
+                for m in range(k, len(y)):
+                    volume = (x[j] - a) * (y[m] - c)
+                    closed = rectangle(i, j + 1, k, m + 1)
+                    opened = rectangle(i + 1, j, k + 1, m) if i < j and k < m else 0
+                    best = max(best, Fraction(closed, scale) - volume, volume - Fraction(opened, scale))
+    return best
+
+
+def qseries_normality_order(law, base, denominator):
+    order = 0
+    size = base
+    while size <= denominator + 1:
+        words = qseries_words(law, (size,))
+        if len(words) != size or any(size * mass != 1 for mass in words.values()):
+            break
+        order += 1
+        size *= base
+    return order
+
+
+def qseries_automaton(spec):
+    fields(spec, "b series widths stride offset requested_order discrepancy", required="series")
+    base = integer(spec.get("b", 2), "radix", 2)
+    stride = integer(spec.get("stride", 1), "digit stride", 1)
+    offset = integer(spec.get("offset", 0), "digit offset", 0)
+    cycles = [qseries_cycle(row, base) for row in array(spec["series"], "series", 1, 2)]
+    widths = [integer(w, "word width", 1, 32)
+              for w in array(spec.get("widths", [1] * len(cycles)), "widths", len(cycles), len(cycles))]
+    requested = integer(spec.get("requested_order", 1), "requested normality order", 0, 64)
+    discrepancy_requested = spec.get("discrepancy", True)
+    if type(discrepancy_requested) is not bool:
+        raise ValueError("discrepancy must be Boolean")
+    law, coupling = qseries_sites(cycles, base, stride, offset)
+    words = qseries_words(law, [integer_power(base, w) for w in widths])
+    marginals = []
+    for i, cycle in enumerate(cycles):
+        marginal = Counter()
+        for point, mass in law.items():
+            marginal[point[i],] += mass
+        order = qseries_normality_order(marginal, base, cycle["d"])
+        marginals.append({"d": cycle["d"], "head_period": cycle["period"], "drift": cycle["drift"],
+                          "clock_period": cycle["clock"], "order": order,
+                          "requested_order": requested,
+                          "denominator_bound_holds": integer_power(base, requested) <= cycle["d"] + 1,
+                          "requested_order_holds": requested <= order})
+    result = {"status": "exact_limiting_law", "evidence": "Paper proof", "finite_evidence": "Finite certificate",
+              "source": QSERIES_NOTE, "coupling": coupling, "widths": widths, "marginals": marginals,
+              "site_law": [[point, weight] for point, weight in sorted(law.items())],
+              "word_law": [[word, weight] for word, weight in sorted(words.items())]}
+    if discrepancy_requested:
+        result["limiting_discrepancy"] = qseries_discrepancy(law)
+    if len(cycles) == 2:
+        left, right = Counter(), Counter()
+        for (a, b), weight in words.items():
+            left[a] += weight
+            right[b] += weight
+        # Retain the logarithms symbolically, so even irrational information is exact.
+        logs = Counter()
+        for (a, b), weight in words.items():
+            ratio = Fraction(weight, left[a] * right[b])
+            if ratio != 1:
+                logs[ratio] += weight
+        result["mutual_information_bits_log2_terms"] = [[weight, ratio] for ratio, weight in sorted(logs.items())]
+    return result
+
+
+SWEEP_MECHANISMS = {
+    "signed-prices": ("signed-pricing", ("signed integer columns", "sign-split budgets", "strict price gap")),
+    "signed-matching": ("signed-pairs", ("true least-bit columns", "source-disjoint placement", "sufficient saving")),
+    "packed-residue-audit": ("boundary-flux", ("marked integer arrivals", "controlled omitted-prime motion")),
+    "structured-reservoir": ("positive-banks", ("positive indexed rows", "complete fresh prime-power banks")),
+    "multicutoff": ("prime-bands", ("exact rational-node identity", "certified band and tail")),
+    "cellwise-annihilator": ("cyclotomic-rays", ("finite fixed-prime ray representation", "fixed-support pole law")),
+    "qseries-automaton": ("quadratic-support", ("isolated quadratic jumps", "radix-compatible specialization")),
+    "multi_prime": ("log-phase", ("sparse fixed-prime support", "reachable log-phase cells")),
+}
+
+# Structural hooks and precise gates are drawn from the Stage 0 matrix and Wave I.
+# Status fields in the benchmark TOMLs are intentionally not used as hypotheses.
+SWEEP_HOOKS = (
+    ("signed-prices", "BC-39", "blocked", "Stretch one has an all-period separate-source obstruction.", "BA-95"),
+    ("signed-prices", "BF-18 BF-26", "applicable", "Signed stretch three in base 16.", "GF-231"),
+    ("signed-prices", "BF-04", "needs_prerequisite", "A certified arithmetic sign-split bound.", SWEEP_NOTE),
+    ("signed-matching", "BF-18 BF-26", "needs_prerequisite", "True joint source placement at density sufficient for the octal gap.", SIGNED41_NOTE),
+    ("packed-residue-audit", "BC-37 BC-38 BF-18", "needs_prerequisite", "Control of omitted-prime motion for the relevant ordinary or odd arrivals.", SWEEP_NOTE),
+    ("packed-residue-audit", "BF-26", "applicable", "Critical squarefree binary transport and ordinary named witness exclusions at stretches 2–4.", PACKED_NOTE),
+    ("structured-reservoir", "BC-09 BF-23", "applicable", "The log 2 positive partition specialization.", RESERVOIR_NOTE),
+    ("structured-reservoir", "BC-08 BC-12 BF-24", "needs_prerequisite", "Fresh whole-row banks for the standalone multi-denominator series.", RESERVOIR_NOTE),
+    ("structured-reservoir", "BC-10 BC-11 BC-13 BC-24 BC-25", "needs_prerequisite", "A fresh bank on the actual restricted, paired or affine row indices.", SWEEP_NOTE),
+    ("structured-reservoir", "BC-16 BC-18", "restricted", "The factorial-row version is obstructed even with a fixed enlargement of denominator support.", PARTITION41_NOTE),
+    ("multicutoff", "BC-09 BC-10 BC-11 BF-23", "applicable", "Rational logarithm nodes admit finite cutoff analysis.", "GF-235"),
+    ("multicutoff", "BC-08 BC-13 BC-23 BC-24 BF-24", "needs_prerequisite", "A prime-band law for the Gaussian, signed or multi-denominator rows.", SWEEP_NOTE),
+    ("multicutoff", "BC-12", "restricted", "Prime bands are known for selected identities. A matching per-row precision schedule remains a separate gate.", "GF-243"),
+    ("cellwise-annihilator", "BC-09 BF-23", "restricted", "The cyclotomic law applies to qualifying sub-sums of log 2.", "GF-233"),
+    ("cellwise-annihilator", "BF-05", "applicable", "Finite fixed-prime ray tuples.", CELL_NOTE),
+    ("cellwise-annihilator", "BC-08 BC-12 BC-23 BF-24", "blocked", "The natural consecutive tails retain an off-radix pole.", "BA-112"),
+    ("cellwise-annihilator", "BC-24 BC-25 BF-06", "needs_prerequisite", "A fixed-support ray law for the relevant negative, affine or joint local supports.", SWEEP_NOTE),
+    ("qseries-automaton", "BC-27 BC-28 BC-30 BC-33 BF-08 BF-09", "applicable", "Euler, its cube and square-exponent Jacobi specializations.", QSERIES_NOTE),
+    ("qseries-automaton", "BC-29 BC-31 BC-32 BC-34 BC-35 BC-36 BC-43 BF-13 BF-14",
+     "blocked", "The full coefficient support lacks isolated quadratic jumps.", "BA-114"),
+    ("qseries-automaton", "BC-14 BC-15 BC-19 BC-20", "blocked", "The relevant modular specialization uses q = exp(-pi), outside the radix-compatible inputs.", SWEEP_NOTE),
+    ("qseries-automaton", "BF-11 BF-12", "needs_prerequisite", "A residue law for the full, possibly dense support. The square-theta law uses separate input.", SWEEP_NOTE),
+    ("multi_prime", "BF-05", "applicable", "Fixed-support finite-prime combinations.", "GF-240"),
+    ("multi_prime", "BC-09 BF-06 BF-07 BF-23", "needs_prerequisite", "Identify sparse support and the reachable log-phase cells for the proposed subseries.", SWEEP_NOTE),
+)
+
+
+def cross_app_sweep(spec):
+    fields(spec, "ids mechanisms")
+    directory = ROOT.joinpath("docs", "benchmarks")
+    benchmarks = {}
+    for filename, kind in (("classical-constants.toml", "constant"), ("arithmetic-families.toml", "family")):
+        with directory.joinpath(filename).open("rb") as source:
+            benchmarks.update({row["id"]: (kind, row) for row in tomllib.load(source)[kind]})
+    ids = list(array(spec.get("ids", list(benchmarks)), "benchmark ids", 1, len(benchmarks)))
+    mechanisms = list(array(spec.get("mechanisms", list(SWEEP_MECHANISMS)), "mechanisms", 1, len(SWEEP_MECHANISMS)))
+    for values, index in ((ids, benchmarks), (mechanisms, SWEEP_MECHANISMS)):
+        if any(not isinstance(item, str) or item not in index for item in values) or len(set(values)) != len(values):
+            raise ValueError("select distinct known benchmark ids and mechanisms")
+    hooks = {(identifier, mechanism): (status, detail, source)
+             for mechanism, targets, status, detail, source in SWEEP_HOOKS for identifier in targets.split()}
+    results = []
+    counts = Counter()
+    for identifier in ids:
+        kind, benchmark = benchmarks[identifier]
+        checks = []
+        for mechanism in mechanisms:
+            status, detail, source = hooks.get((identifier, mechanism), (
+                "unassessed", "No compatible representation is recorded in this sweep.", SWEEP_NOTE))
+            checks.append({"mechanism": mechanism, "status": status, "gate": detail, "source": source})
+            counts[status] += 1
+        results.append({"id": identifier, "kind": kind, "name": benchmark["name"], "checks": checks})
+    return {"status": "compatibility_inventory", "source": SWEEP_NOTE, "mechanisms": {
+        name: {"method": SWEEP_MECHANISMS[name][0], "prerequisites": SWEEP_MECHANISMS[name][1]}
+        for name in mechanisms}, "counts": counts, "benchmarks": results}
+
+
+PHASE41_OPERATIONS = {fn.__name__.replace("_", "-"): fn for fn in (
+    structured_reservoir, signed_matching, packed_residue_audit,
+    cellwise_annihilator, qseries_automaton, cross_app_sweep,
+)}
+PHASE41_SOURCES = dict(zip(PHASE41_OPERATIONS, (
+    RESERVOIR_NOTE, SIGNED41_NOTE, PACKED_NOTE, CELL_NOTE, QSERIES_NOTE, SWEEP_NOTE,
+)))
+
+
+def audit_exact_sources():
+    bindings = {
+        **dict.fromkeys(("argparse", "ast", "json", "re", "sys", "tomllib"), set()),
+        "collections": {"Counter", "defaultdict", "deque"}, "fractions": {"Fraction"},
+        "functools": {"cache"}, "itertools": {"combinations", "product"},
+        "math": {"factorial", "gcd", "isqrt", "lcm", "prod"}, "pathlib": {"Path"},
+        "phase40_signed_lambert_astra": {"SCALE", "costs", "fan", "mark_bounds"},
+        "phase41_signed_octal_binary_astra": {"FLOWS"},
+        "research_tools": {"audit_zero_float", "boundary_flux", "integer_kernel", "integer_power", "minimum_cost_flow",
+                           "prefix_rate_extrema", "residue_subset"},
+    }
+    source = Path(__file__)
+    implementation = ast.parse(source.read_bytes())
+    partition = next(i for i, node in enumerate(implementation.body)
+                     if isinstance(node, ast.FunctionDef) and node.name == "twisted_bank")
+    audit_zero_float(ast.Module(body=implementation.body[:partition], type_ignores=[]),
+                     imports=bindings, checked_powers=True)
+    audit_zero_float(ast.Module(body=implementation.body[partition:], type_ignores=[]))
+    library = source.with_name("research_tools.py")
+    helpers = bindings["research_tools"]
+    tree = ast.parse(library.read_bytes())
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in helpers]
+    if {fn.name for fn in functions} != helpers:
+        raise ValueError("exact library audit could not locate its helpers")
+    for function in functions:
+        audit_zero_float(function, checked_powers=function.name == "integer_power")
+    return {"status": "verified", "module": source.name, "library_helpers": sorted(helpers),
+            "action_count": len(OPERATIONS)}
+
+
 PHASE40_OPERATIONS = {function.__name__: function for function in
                       (multicutoff, weight_cone, reset_check, partition_plan, multi_prime)}
 PHASE40_SOURCES = {"multicutoff": CUTOFF_NOTE, "weight_cone": WEIGHT_NOTE, "reset_check": PACKET_NOTE,
@@ -2962,6 +3953,7 @@ OPERATIONS = {function.__name__: function for function in
               (templates, match, rewrite, cancel, group, partition, residual, explain,
                moments, frontier, protect, carry_dual, entropy_rank)}
 OPERATIONS.update(PHASE40_OPERATIONS)
+OPERATIONS.update(PHASE41_OPERATIONS)
 
 
 def reject_inexact(token):
@@ -3000,12 +3992,41 @@ def run(action, spec):
     try:
         result = OPERATIONS[action](arguments)
     except SearchLimit as error:
-        if action not in PHASE40_OPERATIONS:
+        if action not in (PHASE40_OPERATIONS.keys() | PHASE41_OPERATIONS.keys()):
             raise
-        source = PHASE40_SOURCES[action]
+        source = PHASE41_SOURCES[action] if action in PHASE41_OPERATIONS else PHASE40_SOURCES[action]
         if action == "partition_plan" and arguments.get("mode") == "window":
             source = CUTOFF_NOTE if arguments.get("filter") == "coprime10" else WINDOW_NOTE
         result = phase40_result("incomplete_search", source, reason=str(error))
     if formal and result["formal_series_equality"] is not True:
         result.update(status="rejected", failed_hypothesis="formal series equality is required")
     return {"schema": 1, "operation": action, "input": spec, **result}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit", action="store_true", help="verify the exact-arithmetic source policy")
+    parser.add_argument("action", choices=OPERATIONS, nargs="?")
+    parser.add_argument("input", type=Path, nargs="?", help="path to an exact JSON object")
+    args = parser.parse_args(argv)
+    try:
+        if args.audit and args.action is None and args.input is None:
+            result = audit_exact_sources()
+        elif args.action is not None and args.input is not None and not args.audit:
+            spec = json.loads(args.input.read_text(encoding="utf-8-sig"), parse_float=reject_inexact,
+                              parse_constant=reject_inexact, object_pairs_hook=unique_object)
+            result = run(args.action, spec)
+        else:
+            parser.error("use --audit or ACTION INPUT")
+        limit = sys.get_int_max_str_digits()
+        try:
+            sys.set_int_max_str_digits(0)
+            print(json.dumps(result, indent=2, default=str))
+        finally:
+            sys.set_int_max_str_digits(limit)
+    except (ValueError, AssertionError, OSError, TypeError, KeyError, ZeroDivisionError) as error:
+        parser.error(f"{args.action or 'audit'}: {error}")
+
+
+if __name__ == "__main__":
+    main()

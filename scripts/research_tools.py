@@ -2,10 +2,11 @@
 """Finite digit, stationary law, frontier, and carry tools (Python 3.11+)."""
 
 import argparse
+import ast
 from collections import Counter, defaultdict
 from fractions import Fraction
 import json
-from math import isqrt, log2
+from math import gcd, isqrt, lcm, log2
 from pathlib import Path
 import re
 import sys
@@ -14,7 +15,6 @@ from phase29_constraint_synthesis import (
     shift_polytope, simplex_min, verify_lp_infeasible, verify_lp_optimal,
 )
 from phase36_constraint_closure import build_binary_carry_polytope, sub_step
-import representation_synthesis
 
 
 DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -455,7 +455,208 @@ def analyze_naf_block_floor(block_length, signed_density=None):
     return result
 
 
+def audit_zero_float(source, *, imports=None, checked_powers=False):
+    """Reject inexact syntax and dynamic access in an exact computation module.
+
+    ``imports`` maps module names to allowed from-import bindings. An empty
+    set permits a plain import. By default import sites are all rejected.
+    Set ``checked_powers`` for code that separately validates exponent domains.
+    """
+    tree = ast.parse(source) if isinstance(source, (str, bytes)) else source
+    imports = imports or {}
+    forbidden = {"float", "complex", "round", "eval", "exec", "compile", "__import__",
+                 "getattr", "setattr", "delattr", "vars", "globals", "locals", "breakpoint",
+                 "__builtins__", "__dict__", "__getattribute__", "__getattr__", "__class__",
+                 "__mro__", "__subclasses__", "__globals__", "__truediv__", "__rtruediv__",
+                 "__itruediv__", "__pow__", "__rpow__", "__ipow__", "from_float", "truediv", "itruediv", "pow"}
+    modular_calls = {id(node.func) for node in ast.walk(tree) if isinstance(node, ast.Call)
+                     and isinstance(node.func, ast.Name) and node.func.id == "pow"
+                     and len(node.args) == 3 and not node.keywords
+                     and not any(isinstance(arg, ast.Starred) for arg in node.args)
+                     and not (isinstance(node.args[2], ast.Constant) and node.args[2].value is None)}
+    for node in ast.walk(tree):
+        problem = None
+        if isinstance(node, ast.Constant) and type(node.value).__name__ in {"float", "complex"}:
+            problem = "inexact literal"
+        elif isinstance(node, ast.Div):
+            problem = "true division"
+        elif isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Pow):
+            exponent = node.right if isinstance(node, ast.BinOp) else node.value
+            base = node.left if isinstance(node, ast.BinOp) else node.target
+            exact_base = (isinstance(base, ast.Call) and isinstance(base.func, ast.Name)
+                          and base.func.id == "Fraction")
+            natural_literal = isinstance(exponent, ast.Constant) and type(exponent.value) is int and exponent.value >= 0
+            negative_literal = isinstance(exponent, ast.UnaryOp) and isinstance(exponent.op, ast.USub)
+            if not (exact_base or natural_literal or (checked_powers and not negative_literal)):
+                problem = "unchecked exponentiation"
+        elif isinstance(node, ast.Name) and node.id in forbidden and id(node) not in modular_calls:
+            problem = f"forbidden reference {node.id}"
+        elif isinstance(node, ast.Attribute) and node.attr in forbidden:
+            problem = f"forbidden attribute {node.attr}"
+        elif isinstance(node, ast.alias) and (node.name in forbidden or node.asname in forbidden):
+            problem = "forbidden import binding"
+        elif isinstance(node, ast.Import) and any(imports.get(alias.name) != set() for alias in node.names):
+            problem = "unaudited import"
+        elif isinstance(node, ast.ImportFrom) and (node.level or any(
+                alias.name not in imports.get(node.module, set()) for alias in node.names)):
+            problem = "unaudited from-import"
+        if problem:
+            line = node.lineno if hasattr(node, "lineno") else "operator"
+            raise ValueError(f"zero-float audit at {line}: {problem}")
+    return tree
+
+
+def integer_power(base, exponent):
+    """Power with a checked integer codomain, including when base is zero."""
+    if type(base) is not int or type(exponent) is not int or exponent < 0:
+        raise ValueError("integer power requires an integer base and a nonnegative integer exponent")
+    return base**exponent
+
+
+def residue_subset(modulus, entries, target):
+    """Return reachable count and distinct entry positions for one residue target."""
+    if modulus < 1:
+        raise ValueError("residue modulus must be positive")
+    previous = {0: None}
+    for index, value in enumerate(entries):
+        for residue in tuple(previous):
+            previous.setdefault((residue + value) % modulus, (residue, index))
+        if len(previous) == modulus:
+            break
+    cursor = target % modulus
+    if cursor not in previous:
+        return len(previous), None
+    selected = []
+    while cursor:
+        cursor, index = previous[cursor]
+        selected.append(index)
+    return len(previous), list(reversed(selected))
+
+
+def minimum_cost_flow(size, edges, source, sink, demand):
+    """Exact integral min-cost flow on an initially acyclic capacitated network.
+
+    Edges are (start, end, capacity, rational cost) in topological node order. Returns the amount sent,
+    its cost, and flow in input-edge order. Successive shortest augmenting
+    paths maintain the absence of negative residual cycles.
+    """
+    if not 0 <= source < sink < size or type(demand) is not int or demand < 0:
+        raise ValueError("flow needs ordered endpoints and nonnegative integer demand")
+    edges = list(edges)
+    graph = [[] for _ in range(size)]
+    forward = []
+    for start, end, capacity, cost in edges:
+        if (not 0 <= start < end < size or type(capacity) is not int or capacity < 0
+                or not isinstance(cost, (int, Fraction))):
+            raise ValueError("flow edges need topological order, nonnegative integer capacity and exact cost")
+        arc = [end, capacity, cost, len(graph[end])]
+        graph[end].append([start, 0, -cost, len(graph[start])])
+        graph[start].append(arc)
+        forward.append(arc)
+    sent = 0
+    total = Fraction(0)
+    while sent < demand:
+        distances = [None] * size
+        parent = [None] * size
+        distances[source] = 0
+        for _ in range(size - 1):
+            changed = False
+            for start, distance in enumerate(distances):
+                if distance is None:
+                    continue
+                for arc in graph[start]:
+                    end, capacity, cost, _ = arc
+                    if capacity and (distances[end] is None or distance + cost < distances[end]):
+                        distances[end] = distance + cost
+                        parent[end] = (start, arc)
+                        changed = True
+            if not changed:
+                break
+        if distances[sink] is None:
+            break
+        amount = demand - sent
+        path = []
+        end = sink
+        while end != source:
+            start, arc = parent[end]
+            path.append(arc)
+            amount = min(amount, arc[1])
+            end = start
+        for arc in path:
+            arc[1] -= amount
+            graph[arc[0]][arc[3]][1] += amount
+        sent += amount
+        total += amount * distances[sink]
+    return sent, total, [edge[2] - arc[1] for edge, arc in zip(edges, forward)]
+
+
+def integer_kernel(matrix, columns):
+    """A basis over Z of the full integral kernel of rational rows."""
+    basis = [[int(i == j) for i in range(columns)] for j in range(columns)]
+    for row in matrix:
+        row = list(map(Fraction, row))
+        if len(row) != columns:
+            raise ValueError("matrix row has the wrong number of columns")
+        scale = lcm(*(a.denominator for a in row))
+        integral = [int(a * scale) for a in row]
+        values = [sum(a * b for a, b in zip(integral, vector)) for vector in basis]
+        if not any(values):
+            continue
+        for i in range(1, len(basis)):
+            a, b = values[0], values[i]
+            if not b:
+                continue
+            common = gcd(a, b)
+            x = pow(a // common, -1, abs(b) // common)
+            y = (common - a * x) // b
+            head, other = basis[0], basis[i]
+            basis[0] = [x * u + y * v for u, v in zip(head, other)]
+            basis[i] = [(a * v - b * u) // common for u, v in zip(head, other)]
+            values[0] = common
+        basis.pop(0)
+    return [vector if next(x for x in vector if x) > 0 else [-x for x in vector] for vector in basis]
+
+
+def prefix_rate_extrema(prime, start, rates):
+    """Extrema of the prefix mean of a step profile repeating by scale prime."""
+    mass = Fraction(sum(rates), prime - 1)
+    candidates = [Fraction(mass, start)]
+    for end, rate in enumerate(rates, start + 1):
+        mass += rate
+        candidates.append(Fraction(mass, end))
+    if len(rates) != (prime - 1) * start or candidates[-1] != candidates[0]:
+        raise ValueError("rates must cover a full multiplicative shell")
+    return [min(candidates), max(candidates)]
+
+
+def boundary_flux(motions, profile):
+    """Evaluate a scalar piecewise-finite profile against signed source motion."""
+    weights = defaultdict(Fraction, profile)
+    jumps = {i: weights[i] - weights[i + 1] for i in set(weights) | {j - 1 for j in weights}}
+    displacement = sum(weight * (weights[physical] - weights[nominal])
+                       for nominal, physical, weight in motions)
+    events = defaultdict(Fraction)
+    for nominal, physical, weight in motions:
+        events[physical] += weight
+        events[nominal] -= weight
+    flux = Fraction(0)
+    terms = []
+    positive = negative = Fraction(0)
+    for cut in sorted(events.keys() | jumps.keys()):
+        flux += events.get(cut, 0)
+        if jumps.get(cut):
+            contribution = flux * jumps[cut]
+            positive += max(0, contribution)
+            negative += max(0, -contribution)
+            terms.append([cut, flux, jumps[cut]])
+    if flux or displacement != positive - negative:
+        raise AssertionError("boundary flux identity failed")
+    return {"change": displacement, "positive_bound": positive, "negative_bound": negative, "terms": terms}
+
+
 def main(argv=None):
+    import representation_synthesis
+
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     digits = commands.add_parser("digits", help="measure a finite digit string")
@@ -515,6 +716,8 @@ def main(argv=None):
         ("multi_prime", "check multi-prime resonance, ray rank and Hall constraints"),
     ):
         actions.add_parser(action, help=summary).add_argument("input", type=Path)
+    for action in representation_synthesis.PHASE41_OPERATIONS:
+        actions.add_parser(action).add_argument("input", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -564,7 +767,8 @@ def main(argv=None):
             if not isinstance(coefficients, list):
                 raise ValueError("arrivals input is a JSON array of nonnegative integers")
             result = analyze_arrivals(coefficients, args.radix, args.stretch)
-        if args.command == "synthesis" and args.action in representation_synthesis.PHASE40_OPERATIONS:
+        if args.command == "synthesis" and args.action in (representation_synthesis.PHASE40_OPERATIONS.keys()
+                                                           | representation_synthesis.PHASE41_OPERATIONS.keys()):
             # Exact bounded certificates can contain numerators larger than the input parser's limit.
             limit = sys.get_int_max_str_digits()
             try:
@@ -575,7 +779,8 @@ def main(argv=None):
         else:
             print(json.dumps(result, default=str, indent=2))
     except ValueError as error:
-        if args.command == "synthesis" and args.action in representation_synthesis.PHASE40_OPERATIONS:
+        if args.command == "synthesis" and args.action in (representation_synthesis.PHASE40_OPERATIONS.keys()
+                                                           | representation_synthesis.PHASE41_OPERATIONS.keys()):
             parser.error(f"{args.action}: {error}")
         parser.error(str(error))
     except (AssertionError, AttributeError, IndexError, OSError, TypeError, KeyError, ZeroDivisionError) as error:

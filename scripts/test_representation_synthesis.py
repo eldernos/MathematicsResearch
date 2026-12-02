@@ -13,7 +13,12 @@ import unittest
 from unittest.mock import patch
 
 import phase40_signed_lambert_astra
+from phase41_log_frontiers_rays_astra import WIDE
 import representation_synthesis as synthesis
+from research_tools import (
+    audit_zero_float, boundary_flux, integer_kernel, integer_power, minimum_cost_flow,
+    prefix_rate_extrema, residue_subset,
+)
 
 
 def match(family, radix=2, **parameters):
@@ -436,26 +441,7 @@ class SynthesisInterfaceTests(unittest.TestCase):
             self.assertIn("distinct keys", output.stderr)
 
     def test_proof_module_uses_no_float_literals_and_returns_exact_rationals(self):
-        source = Path(synthesis.__file__).read_text(encoding="utf-8")
-        tree = ast.parse(source)
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Constant):
-                self.assertNotIn(type(node.value), {float, complex}, getattr(node, "lineno", None))
-            self.assertNotIsInstance(node, ast.Div)
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                self.assertNotIn(node.func.id, {"float", "complex", "round", "eval", "exec", "__import__"})
-            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
-                if isinstance(node.right, ast.UnaryOp) and isinstance(node.right.op, ast.USub):
-                    self.assertIsInstance(node.left, ast.Call)
-                    self.assertEqual(node.left.func.id, "Fraction")
-            if isinstance(node, ast.Import):
-                self.assertLessEqual({a.name for a in node.names}, {"json", "re", "tomllib"})
-            if isinstance(node, ast.ImportFrom) and node.module == "math":
-                names = {alias.name for alias in node.names}
-                self.assertLessEqual(names, {"factorial", "gcd", "isqrt", "lcm", "prod"})
-            if isinstance(node, ast.ImportFrom):
-                self.assertIn(node.module, {"collections", "fractions", "functools", "itertools", "math", "pathlib",
-                                            "phase40_signed_lambert_astra"})
+        self.assertEqual(synthesis.audit_exact_sources()["status"], "verified")
         self.assertIsInstance(request("group", family="ln2", indices=[1, 2])
                               ["groups"][0]["value"], Fraction)
 
@@ -1220,9 +1206,347 @@ class Phase40InterfaceTests(unittest.TestCase):
         self.assertFalse(any(isinstance(n, ast.Div) or (isinstance(n, ast.Constant) and type(n.value) is float)
                              or (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "float")
                              for n in ast.walk(main)))
-        self.assertEqual(len(synthesis.OPERATIONS), 18)
+        self.assertEqual(len(synthesis.OPERATIONS.keys() - synthesis.PHASE41_OPERATIONS.keys()), 18)
         with self.assertRaises(ValueError):
             request("reset_check", packets=[{"length": 1, "sum": 0.5}])
+
+
+class Phase41ReservoirTests(unittest.TestCase):
+    def test_uniform_subpower_bank_and_witnesses(self):
+        result = request("structured-reservoir", mode="bank", p=17, H=7, target=11)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["coverage"], dict.fromkeys(range(1, 17), 17))
+        for b, witness in result["witness"].items():
+            self.assertEqual(len(set(witness)), len(witness))
+            self.assertTrue(all(7 <= m < 14 for m in witness))
+            self.assertEqual(sum(pow(b, m, 17) * pow(m, -1, 17) for m in witness) % 17, 11)
+        incomplete = request("structured-reservoir", mode="bank", p=17, H=1, multiplier=2, target=11)
+        self.assertEqual(incomplete["witness"], {2: None})
+
+    def test_positive_partition_and_independent_deadline_check(self):
+        result = request("structured-reservoir", N=17, stages=[1, 4, 17])
+        self.assertEqual(result["status"], "valid_finite_certificate")
+        self.assertTrue(any(bank["prime"] == 17 and bank["height"] == 7
+                            for stage in result["stages"] for bank in stage["banks"]))
+        groups = [row["indices"] for row in result["groups"]]
+        self.assertEqual(len(set().union(*map(set, groups))), sum(map(len, groups)))
+        for row in result["groups"]:
+            self.assertEqual(row["sum"], sum(Fraction(1, n * 2**n) for n in row["indices"]))
+            self.assertEqual(row["sum"].denominator.bit_count(), 1)
+        closing = result["M_N"]
+        for deadline, status in ((closing, "valid_finite_certificate"), (closing - 1, "rejected")):
+            replay = request("structured-reservoir", mode="verify", N=17, groups=groups, deadline=deadline)
+            self.assertEqual(replay["status"], status)
+            self.assertEqual(replay["completed"] + replay["unfinished"], replay["prefix"])
+
+    def test_general_radix_and_numerator(self):
+        for base, u in ((3, 2), (6, 4), (7, 3), (10, 3)):
+            with self.subTest(base=base, u=u):
+                result = request("structured-reservoir", b=base, u=u, N=8)
+                self.assertTrue(result["unfinished_denominator_invariant"])
+                self.assertEqual(result["prefix"], sum(Fraction(u**n, n * base**n) for n in range(1, 9)))
+                self.assertEqual(result["off_radix_denominator"],
+                                 synthesis.coprime_part(result["unfinished"].denominator, base))
+                self.assertTrue(all(bank["prime"] not in synthesis.factor(base * u)
+                                    for stage in result["stages"] for bank in stage["banks"]))
+        base = 10**100 + 39
+        result = request("structured-reservoir", b=base, u=3, N=1)
+        self.assertEqual(result["groups"][0]["sum"], Fraction(3, base))
+
+    def test_false_partition_certificates(self):
+        self.assertEqual(request("structured-reservoir", mode="verify", N=3, groups=[[1, 2]])["missing"], [3])
+        self.assertEqual(request("structured-reservoir", mode="verify", N=1, groups=[[1, 3]])["status"], "rejected")
+        with self.assertRaisesRegex(ValueError, "source-disjoint"):
+            request("structured-reservoir", mode="verify", N=2, groups=[[1, 2], [2]])
+
+    def test_factorial_impossibility(self):
+        result = request("structured-reservoir", mode="factorial", b=2, N=10, end=60)
+        self.assertEqual(result["status"], "impossible")
+        self.assertEqual(result["smooth_top_candidates"], [])
+        self.assertEqual(request("structured-reservoir", mode="factorial", b=5, N=80, end=82)
+                         ["smooth_top_candidates"], [81])
+
+
+class Phase41SignedTests(unittest.TestCase):
+    def test_good_unit_pair_edges(self):
+        saving = {(i, d) for i in range(3) for d in range(-2, 3)
+                  if request("signed-matching", sources=[[i, 1], [i + d, -1]])["saving"] == 7}
+        self.assertEqual(saving, {(0, 0), (1, -1), (1, 0), (2, -2), (2, -1), (2, 0), (2, 1)})
+
+    def test_duplicate_positions_are_distinct_sources(self):
+        result = request("signed-matching", sources=[[0, 1], [0, 1], [0, -1], [0, -1], [1, -1]])
+        self.assertEqual(result["saving"], 14)
+        ids = sum((r["sources"] for r in result["groups"]), [])
+        self.assertEqual(len(set(ids)), 4)
+
+    def test_verify_common_negative_pack(self):
+        rows = [[0, -1]] * 2 + [[1, -1]] * 2
+        result = request("signed-matching", sources=rows, groups=[[0, 1, 2, 3]])
+        self.assertGreater(result["saving"], 0)
+        self.assertFalse(result["optimized"])
+        with self.assertRaisesRegex(ValueError, "source-disjoint"):
+            request("signed-matching", sources=rows, groups=[[0, 1], [1, 2]])
+
+    def test_price_floors_over_two_and_three_block_phases(self):
+        prices = [{"p_plus": [x + 1 + j % 2 for j in range(blocks) for x in (1, 2, 4)],
+                   "p_minus": [x + 2 - j % 2 for j in range(blocks) for x in (6, 12, 3)], "potential": 1}
+                  for blocks in (2, 3)]
+        result = request("signed-matching", mode="prices", prices=prices)
+        for count, row in enumerate(result["price_floors"], 2):
+            self.assertEqual(row["block_period"], count)
+            self.assertEqual(row["floor"], Fraction(7, 2))
+            self.assertEqual(list(map(sum, row["allocation"])), [8] * count)
+            self.assertEqual(list(map(sum, zip(*row["allocation"]))), [count] * 8)
+
+    def test_all_periods_separate_source_obstruction(self):
+        for base, digits, states in ((4, 1_000_000, 16), (8, 2_000_000, 38)):
+            proof = request("signed-matching", mode="flow", base=base)
+            self.assertEqual((proof["digits"], proof["states"]), (digits, states))
+            self.assertTrue(proof["all_periods_obstructed"])
+            self.assertEqual(proof["capacity_fraction"], Fraction(49, 50))
+            failed = request("signed-matching", mode="flow", base=base, capacity_fraction="1/2")
+            self.assertFalse(failed["all_periods_obstructed"])
+
+    def test_disconnected_flow_with_uniform_marginal_is_rejected(self):
+        result = request("signed-matching", mode="flow", base=2, injections=[], emissions=[[0, 1], [-1, 1]],
+                         capacities=[])
+        self.assertTrue(result["uniform_digits"])
+        self.assertFalse(result["circulation"])
+        self.assertEqual(result["status"], "rejected")
+
+
+class Phase41PackedTests(unittest.TestCase):
+    def test_carry_dual_and_character_vanishing(self):
+        rows = [{"arrivals": [i, j], "incoming": 3} for i, j in product(range(2), repeat=2)]
+        case = request("packed-residue-audit", width=2, windows=rows, character_orders=[1, 2],
+                       cylinders=[[[2, 0], "3/4"]])
+        self.assertEqual(case["residue_law"], dict.fromkeys(range(4), Fraction(1, 4)))
+        self.assertFalse(any(r["nonzero"] for r in case["characters"]))
+        self.assertEqual(case["carry_dual"]["dual"]["lower_carry_mean"], Fraction(3, 4))
+        self.assertEqual([r["recovery"] for r in case["windows"]], [0, 1, 1, 1])
+        case = request("packed-residue-audit", width=2, windows=[{"arrivals": [2, 1], "incoming": 3}])
+        self.assertTrue(case["characters"][0]["nonzero"])
+        self.assertEqual(case["windows"][0]["residue"], 1)
+
+    def test_transport_checks_boundary_sign_and_modulus(self):
+        case = request("packed-residue-audit", width=3, motions=[[0, 1, 3], [3, 4, 2], [2, 1, -1]],
+                       character_orders=[1, 2, 3])["transport"]
+        self.assertEqual(case["change"], 8)
+        self.assertEqual(case["residue_change"], 0)
+        self.assertEqual(case["nominal_residue"], case["physical_residue"])
+        self.assertEqual(case["character_phase_exponents"], {1: 0, 2: 0, 3: 0})
+
+    def test_ba107_named_witness_exclusions(self):
+        for stretch in (2, 3, 4):
+            case = request("packed-residue-audit", mode="ba107", stretch=stretch)
+            self.assertEqual(case["status"], "excluded_named_witnesses")
+            self.assertTrue(all(case["high_discrepancy"].values()))
+            self.assertEqual(case["occupancy_charge_lower_bound"]["binary_exponent"], 2 - 2**27)
+            if stretch == 2:
+                self.assertTrue(all(case["low_carry"].values()))
+
+    def test_hexadecimal_nonunit_ray_countermodel(self):
+        case = request("packed-residue-audit", mode="ray", b=16, C=3, D=16, p=3, eta_lower="3/5")
+        self.assertTrue(case["integral_ray"])
+        self.assertEqual(case["strict_zero_frequency_lower_bound"], Fraction(2, 5))
+        for j, row in enumerate(case["windows"], 1):
+            m = 3**j
+            self.assertEqual(row["residue"], 0)
+            self.assertEqual(row["packed"], 3**(m - j) % (16**(m - m // 3)))
+        with self.assertRaisesRegex(ValueError, "strict rational bound"):
+            request("packed-residue-audit", mode="ray", b=16, C=3, D=16, p=3, eta_lower="2/3")
+
+
+class Phase41CellTests(unittest.TestCase):
+    def test_binary_tuple_annihilator_lattices(self):
+        result = request("cellwise-annihilator", p=3, coordinates=[[[1, 1]], [[2, 1]]])
+        self.assertEqual([row["annihilator_basis"] for row in result["cells"]],
+                         [[[1, 2]], [[3, 2]], [[3, 2]], [[3, 2]]])
+        self.assertEqual((result["dim_J"], result["Dim_J"]), (1, 1))
+        self.assertEqual(result["mutual_information_rate"], [1, 1])
+
+    def test_three_scalar_resonant_runs(self):
+        for rays, pair, cells in (
+            ([[1, 1], [2, 2]], ("1/2", "3/4"), [2]),
+            ([[1, 3], [2, 2]], ("1/4", "1/2"), [3, 4, 5]),
+            ([[20, 1], [28, 1], [35, 1]], ("7/10", "7/8"), list(range(84, 105))),
+        ):
+            with self.subTest(rays=rays):
+                row = request("cellwise-annihilator", p=3, coordinates=[rays])["marginals"][0]
+                self.assertEqual([row["dim"], row["Dim"]], list(map(Fraction, pair)))
+                self.assertEqual(row["resonant_cells"], cells)
+                self.assertEqual(row["theta"][1], 3 * row["theta"][0])
+
+    def test_joint_reset_dimensions_and_independent_pole_orders(self):
+        case = request("cellwise-annihilator", p=3, coordinates=[[[1, 1], [2, 2]], [[1, 3], [2, 2]]])
+        self.assertEqual((case["dim_J"], case["Dim_J"], case["mutual_information_rate"]), (1, 1, [0, 0]))
+        case = request("cellwise-annihilator", p=3, coordinates=[[[1, 1, 2]], [[1, 1, 1]]])
+        self.assertTrue(all(row["rank"] == 2 for row in case["cells"]))
+        p2 = request("cellwise-annihilator", b=3, p=2, coordinates=[[[1, 1]], [[3, 1]]])
+        self.assertEqual((p2["dim_J"], p2["Dim_J"]), (1, 1))
+
+    def test_zero_footprint_packet_countermodel(self):
+        packets = [{"length": 2 * 3**(i - 1), "sum": Fraction(1, 3**(i + 1))} for i in range(1, 7)]
+        case = request("reset_check", packets=packets)
+        self.assertEqual([p["N"] for p in case["packets"]], [0] * 6)
+        self.assertEqual([p["phase"].denominator for p in case["packets"]], [3**i for i in range(2, 8)])
+        case = request("cellwise-annihilator", p=3, coordinates=[[[1, "2/3"]]])
+        self.assertEqual((case["dim_J"], case["Dim_J"]), (1, 1))
+
+
+class Phase41QSeriesTests(unittest.TestCase):
+    def test_phi_order_two_and_exact_discrepancy(self):
+        result = request("qseries-automaton", series=[{"family": "phi", "q_sign": -1, "d": 5, "dilation": 4}],
+                         widths=[3], requested_order=3)
+        self.assertEqual(result["word_law"], [[(i,), Fraction(1, 4)] for i in (1, 3, 4, 6)])
+        self.assertEqual(result["marginals"][0]["order"], 2)
+        self.assertFalse(result["marginals"][0]["denominator_bound_holds"])
+        self.assertEqual(result["limiting_discrepancy"], Fraction(2, 5))
+
+    def test_euler_derivatives_and_aligned_clock(self):
+        for j, k in ((10, 8), (26, 16)):
+            series = [{"family": "euler", "derivative": j, "d": 17, "dilation": k}]
+            result = request("qseries-automaton", series=series, widths=[3])
+            self.assertEqual(result["marginals"][0]["order"], 2)
+            self.assertEqual([204 * w for _, w in result["word_law"]], [28, 23, 28, 23, 23, 28, 23, 28])
+            aligned = request("qseries-automaton", series=series, widths=[2], stride=2)
+            self.assertEqual([102 * w for _, w in aligned["word_law"]], [29, 22, 22, 29])
+
+    def test_same_q_false_theta_clock_dependence(self):
+        result = request("qseries-automaton", series=[
+            {"family": "false-triangular", "d": 3}, {"family": "false-pentagonal-u", "d": 3}])
+        self.assertEqual(result["coupling"], "conditional_product")
+        self.assertEqual([8 * w for _, w in result["word_law"]], [2, 3, 1, 2])
+        self.assertEqual(result["limiting_discrepancy"], Fraction(9, 16))
+        self.assertEqual(len(result["mutual_information_bits_log2_terms"]), 3)
+
+    def test_commensurate_shared_phase(self):
+        result = request("qseries-automaton", series=[{"family": "false-triangular"}, {"family": "euler-cube"}])
+        self.assertEqual(result["coupling"], "common_phase")
+        self.assertEqual(result["word_law"], [[(0, 0), Fraction(1, 2)], [(1, 1), Fraction(1, 2)]])
+        self.assertEqual(result["mutual_information_bits_log2_terms"], [[1, 2]])
+        result = request("qseries-automaton", series=[{"family": "false-triangular"},
+                                                    {"family": "euler-cube", "dilation": 4}], widths=[2, 1])
+        self.assertEqual(dict(result["word_law"]), dict.fromkeys(((0, 0), (0, 1), (3, 0), (3, 1)), Fraction(1, 4)))
+
+    def test_sharp_denominator_quadratic_family(self):
+        for radix, d, k, period in ((2, 7, 3, 3), (3, 8, 2, 2)):
+            q = {"family": "quadratic", "d": d, "curvature": 2 * period,
+                 "branches": [{"linear": 0, "constant": 0, "weights": [-d] + [1] * d}]}
+            result = request("qseries-automaton", b=radix, series=[q], widths=[k], requested_order=k)
+            self.assertEqual(result["marginals"][0]["order"], k)
+            self.assertTrue(result["marginals"][0]["denominator_bound_holds"])
+            self.assertEqual([w for _, w in result["word_law"]], [Fraction(1, d + 1)] * (d + 1))
+        case = request("qseries-automaton", series=[{"family": "psi", "d": 5}], requested_order=3)
+        self.assertFalse(case["marginals"][0]["denominator_bound_holds"])
+
+    def test_unsupported_series_rejected(self):
+        with self.assertRaisesRegex(ValueError, "coprime"):
+            request("qseries-automaton", series=[{"family": "psi", "d": 8}])
+        with self.assertRaisesRegex(ValueError, "positive gap"):
+            request("qseries-automaton", series=[{"family": "quadratic", "curvature": 2, "branches": [
+                {"linear": 0, "constant": 0, "weights": [1]},
+                {"linear": 0, "constant": 2, "weights": [1]}]}])
+
+
+class Phase41UtilityTests(unittest.TestCase):
+    def test_wide_logarithm_frontier(self):
+        nodes, slopes, coefficients = zip(*[(Fraction(j, 2**k), h, a) for k, j, h, a in WIDE])
+        row = request("multicutoff", nodes=nodes, slopes=slopes, coefficients=coefficients, shift=120)
+        self.assertEqual(row["precision_slope_bits"], [120, 120])
+        self.assertTrue(row["actual_precision_slope_established"])
+        self.assertEqual(row["full_odd_rate_nats_per_bit"], [Fraction(1, 10)] * 2)
+        self.assertEqual(row["precision_shifted_depth_per_bit_limsup"], Fraction(3, 5))
+        self.assertEqual(row["radix_depth_endpoint_sums"][2], Fraction(-17, 2))
+        self.assertEqual((row["odd_denominator"], row["shifted_radix_depth"], row["shifted_numerator_bits"]),
+                         (1155, 73, 203))
+
+    def test_full_benchmark_sweep_and_structural_gates(self):
+        result = request("cross-app-sweep")
+        self.assertEqual(sum(row["kind"] == "constant" for row in result["benchmarks"]), 50)
+        self.assertEqual(sum(row["kind"] == "family" for row in result["benchmarks"]), 27)
+        self.assertEqual(sum(result["counts"].values()), 77 * len(result["mechanisms"]))
+        subset = request("cross-app-sweep", ids=["BC-09", "BC-29", "BF-07"],
+                         mechanisms=["structured-reservoir", "qseries-automaton", "multi_prime"])
+        self.assertEqual([row["checks"][i]["status"] for i, row in enumerate(subset["benchmarks"])],
+                         ["applicable", "blocked", "needs_prerequisite"])
+        with self.assertRaises(ValueError):
+            request("cross-app-sweep", ids=["BC-51"])
+
+    def test_residue_subsets_use_entries_once(self):
+        self.assertEqual(residue_subset(7, [2, 2], 4), (3, [0, 1]))
+        self.assertEqual(residue_subset(7, [2], 4), (2, None))
+        self.assertEqual(residue_subset(1, [], -3), (1, []))
+
+    def test_integral_kernel_saturation(self):
+        from math import gcd
+        rows = integer_kernel([[Fraction(2, 7), Fraction(3, 7), Fraction(5, 7)]], 3)
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(sum(x * y for x, y in zip(row, [2, 3, 5])) == 0 for row in rows))
+        minors = [abs(rows[0][i] * rows[1][j] - rows[0][j] * rows[1][i]) for i, j in combinations(range(3), 2)]
+        self.assertEqual(gcd(*minors), 1)
+
+    def test_min_cost_flow_reroutes_to_find_global_optimum(self):
+        edges = [(0, 1, 1, 0), (0, 2, 1, 0), (1, 3, 1, -3), (1, 4, 1, -2), (2, 3, 1, -2),
+                 (3, 5, 1, 0), (4, 5, 1, 0)]
+        self.assertEqual(minimum_cost_flow(6, iter(edges), 0, 5, 2), (2, -4, [1, 1, 0, 1, 1, 1, 1]))
+        self.assertEqual(minimum_cost_flow(6, edges, 0, 5, 3)[0], 2)
+        with self.assertRaises(ValueError):
+            minimum_cost_flow(2, [(0, 1, 1, 0.5)], 0, 1, 1)
+
+    def test_prefix_rate_and_flux_helpers(self):
+        self.assertEqual(prefix_rate_extrema(3, 2, [0, 1, 1, 1]), [Fraction(1, 2), Fraction(3, 4)])
+        with self.assertRaises(ValueError):
+            prefix_rate_extrema(3, 2, [1, 2])
+        flux = boundary_flux([(0, 3, Fraction(2))], {1: 3, 3: 2})
+        self.assertEqual(flux["change"], 4)
+        self.assertEqual(flux["positive_bound"] - flux["negative_bound"], 4)
+        self.assertEqual(integer_power(-2, 3), -8)
+        for value in (-1, Fraction(1, 2), True):
+            with self.assertRaises(ValueError):
+                integer_power(2, value)
+
+    def test_ast_rejects_float_division_import_and_getattr_bypasses(self):
+        self.assertIsInstance(audit_zero_float("x = pow(3, -1, 7)"), ast.Module)
+        self.assertIsInstance(audit_zero_float("from math import isqrt", imports={"math": {"isqrt"}}), ast.Module)
+        for bad in ("x = 1.0", "x = 1j", "x = 1 / 2", "x /= 2", "x = 2**-1", "x = 2**(0-1)",
+                    "x = pow(2, -1)", "x = pow(2, -1, None)", "x = pow(*(2, -1, 7))",
+                    "f = getattr", 'b.getattr(c, "float")', 'obj.__getattribute__("float")',
+                    "from math import sqrt as isqrt", "import operator as op",
+                    "from math import *", "from .math import isqrt", "x = v.from_float(0)", "int.__pow__(2, -1)"):
+            with self.subTest(source=bad), self.assertRaisesRegex(ValueError, "zero-float audit"):
+                audit_zero_float(bad, imports={"math": {"isqrt"}})
+
+    def test_phase41_cli_actions_and_audit(self):
+        cases = {
+            "structured-reservoir": ({"N": 3}, "valid_finite_certificate"),
+            "signed-matching": ({"sources": [[0, 1], [0, -1]]}, "valid_finite_certificate"),
+            "packed-residue-audit": ({"width": 2, "windows": [{"arrivals": [1, 0], "incoming": 1}]},
+                                     "valid_finite_certificate"),
+            "cellwise-annihilator": ({"p": 3, "coordinates": [[[1, 1]], [[2, 1]]]}, "exact_cellwise_dimensions"),
+            "qseries-automaton": ({"series": [{"family": "phi", "d": 5, "q_sign": -1, "dilation": 4}]},
+                                  "exact_limiting_law"),
+            "cross-app-sweep": ({"ids": ["BC-09"]}, "compatibility_inventory"),
+        }
+        self.assertEqual(set(cases), set(synthesis.PHASE41_OPERATIONS))
+        script = Path(synthesis.__file__)
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "input.json"
+            command = [sys.executable, "-B", str(script)]
+            for action, (spec, status) in cases.items():
+                with self.subTest(action=action):
+                    path.write_text(json.dumps(spec), encoding="utf-8")
+                    proc = subprocess.run(command + [action, str(path)], capture_output=True, text=True,
+                                          encoding="utf-8", check=True)
+                    result = json.loads(proc.stdout)
+                    self.assertEqual((result["operation"], result["status"]), (action, status))
+            path.write_text('{"N":1.0}', encoding="utf-8")
+            proc = subprocess.run(command + ["structured-reservoir", str(path)], capture_output=True,
+                                  text=True, encoding="utf-8")
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("non-integer JSON number", proc.stderr)
+            proc = subprocess.run(command + ["--audit"], capture_output=True, text=True, encoding="utf-8", check=True)
+            self.assertEqual(json.loads(proc.stdout)["action_count"], 24)
 
 
 if __name__ == "__main__":
