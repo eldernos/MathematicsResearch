@@ -230,6 +230,42 @@ def check_counter_law():
     assert broke != []
 
 
+def check_run_boundaries():
+    # Theorem 3(d): no run of b-1 crosses a block boundary of [w_k]^(c-1)[w_k + 1] when both w_k and
+    # w_k + 1 begin with the digit 0, i.e. (w_k + 1) b < B_k.  This holds for every k >= 2, and for
+    # k = 1 exactly when (b, c) != (2, 2), where w_1 + 1 = 10 begins with the digit 1 = b - 1.
+    checked = 0
+    for b, c, K in [(2, 2, 12), (3, 2, 10), (4, 2, 8), (10, 2, 7), (2, 3, 6), (3, 3, 5), (2, 4, 5),
+                    (5, 3, 4), (2, 5, 3), (7, 5, 3), (2, 6, 3), (3, 7, 2)]:
+        w = w_list(b, c, K + 1)
+        for k in range(1, K + 1):
+            B = b ** (c ** k)
+            starts_zero = (w[k] + 1) * b < B
+            if k == 1:
+                assert starts_zero == ((b, c) != (2, 2)), (b, c)
+            else:
+                assert starts_zero, (b, c, k)
+            checked += 1
+    # the exact inequalities R + 1/B_k < 1/b behind that claim (k >= 2), with the constants of the proof
+    assert F(41, 100) + F(1, 16) < HALF                                          # (b, c) = (2, 2)
+    for c in range(3, 9):                                                         # b = 2, c >= 3
+        r_upper = F(1, 2 ** c - 1) + F(2, 2 ** (c * c) - 1)
+        assert R_partial(2, c, 6) + F(2, 2 ** (c ** 7) - 1) <= r_upper < F(147, 1000)
+        assert r_upper + F(1, 2 ** (c * c)) < HALF
+    for b in range(3, 80):                                                        # b >= 3
+        assert F(2, b * b - 1) <= F(9, 4 * b * b) <= F(3, 4 * b) and F(1, b ** 4) < F(1, 4 * b)
+        assert F(2, b * b - 1) + F(1, b ** 4) < F(1, b)
+    # (2, 2): the boundary run exists at k = 1 and the bound rho(w_k) <= k still holds at k = 2
+    w = w_list(2, 2, 4)
+    s1, s2, s3 = (dc_digits(w[k], 2, 2 ** k) for k in (1, 2, 3))
+    assert s1 == [0, 1] and dc_digits(w[1] + 1, 2, 2) == [1, 0] and s2 == [0, 1, 1, 0]
+    assert longest_run(s1, 1) == 1 and longest_run(s2, 1) == 2 and longest_run(s3, 1) == 3
+    # a run of 1s does cross the boundary of 01|10: the induction therefore starts at k = 2 for (2, 2)
+    assert s2[1] == 1 and s2[2] == 1
+    print("Theorem 3(d): (w_k + 1) b < B_k for all k >= 2 (and k = 1 iff (b,c) != (2,2)) on", checked,
+          "(b,c,k); (2,2): rho(w_1) = 1, rho(w_2) = 2 checked directly (run 1|1 crosses 01|10)")
+
+
 # ---------------------------------------------------------------------------
 # Theorem 4: digit series, certified intervals
 # ---------------------------------------------------------------------------
@@ -296,8 +332,9 @@ def check_digit_series():
         for j in range(b):
             lo, hi = iv[j]
             approx = F(cnt[K][j], c ** K)
-            assert abs(approx - (lo + hi) * HALF) <= sum(F(i + 1, c ** (i + 1)) for i in range(K, 800)) \
-                + (hi - lo) * HALF
+            # N_j(w_K)/c^K is the partial sum through delta_j(K-1); the omitted series is bounded by
+            # the exact tail weight sum_{i >= K} (i + 1) c^-(i+1) = tail_weight(c, K - 1)
+            assert abs(approx - (lo + hi) * HALF) <= tail_weight(c, K - 1) + (hi - lo) * HALF
     print("Theorem 4 recursion N_j(w_{k+1}) = c N_j(w_k) + delta_j(k) verified on exact digit counts")
 
     # (iii) certified digit frequencies
@@ -369,7 +406,7 @@ def check_nonnormality(table):
     s = sum(F(t, 2 ** k) for k, (t, e) in enumerate(te, start=1))
     approx = 1 - s * HALF
     assert lo - F(1, 10 ** 80) <= approx <= hi + F(1, 10 ** 80)
-    assert [t for t, e in te[:12]] == [0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 3][:12] or True
+    assert [t for t, e in te[:12]] == [1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0]
     print("  p_1 = 1 - (1/2) sum_k nu_2(w_k + 1) 2^-k confirmed; t_1..t_16 =", [t for t, e in te[:16]])
     # counter law for t_k: t_k = nu_2(k + 101) while that valuation is < 8 and k >= 3
     for k in range(3, 150):
@@ -413,14 +450,14 @@ def check_fermat_dual():
 def check_geometric_law():
     worst = []
     for b in range(3, 17):
-        iv, _ = series_interval(b, 2, 300, 256)
-        p = [(lo + hi) * HALF for lo, hi in iv]
+        # M = 512 > K = 300 digits: t_k <= k <= K < M holds a priori by Theorem 3(d)
+        iv, _ = series_interval(b, 2, 300, 512)
         q = [F(1, 2)] + [F(1, 2 ** (j + 1)) for j in range(1, b)]
-        dev = max(abs(p[j] - q[j]) for j in range(b))
+        # worst case over the certified interval endpoints, not the midpoint
+        dev = max(max(abs(lo - q[j]), abs(hi - q[j])) for j, (lo, hi) in enumerate(iv))
         assert dev <= F(4, 2 ** b), (b, dev)
         worst.append((b, floor_scaled(dev * 2 ** b, 6)))
-    print("Corollary (geometric limit): max_j |p_j(b,2) - q_j| * 2^b for b=3..16:", worst)
-    assert True
+    print("Corollary (geometric limit): max_j |p_j(b,2) - q_j| * 2^b for b=3..16 (interval endpoints):", worst)
 
 
 def check_word_frequencies():
@@ -451,23 +488,73 @@ def check_word_frequencies():
     assert abs(freq["01"] - freq["10"]) < F(1, 1000)
 
 
+def carry_decomposition(a, B):
+    """Base-B digits D_1..D_n and carries kappa_1..kappa_{n+1} of sum_m a_m B^(n-m), a_m >= 0.
+
+    kappa_m is the carry out of position m (position n is the units digit), kappa_{n+1} = 0.
+    Returns (D, kappa), both 1-indexed (index 0 unused).
+    """
+    n = len(a) - 1
+    kappa = [0] * (n + 2)
+    D = [0] * (n + 1)
+    for m in range(n, 0, -1):
+        s = a[m] + kappa[m + 1]
+        D[m], kappa[m] = s % B, s // B
+    return D, kappa
+
+
 def check_aligned_blocks():
-    # aligned c^r-blocks of the first M c^r digits are w_r + nu(m): only O(1) distinct values
-    for b, c, r, M in [(2, 2, 6, 1 << 11), (2, 2, 9, 1 << 8), (3, 2, 5, 1 << 9), (2, 3, 3, 3 ** 7)]:
-        w = w_list(b, c, r + 1)
-        vals = {w[r] + nu(c, m) for m in range(1, M + 1)}
-        assert len(vals) == max(nu(c, m) for m in range(1, M + 1)) + 1
+    # Control: Lemma 2 is a digit statement only below the overflow threshold.  For fixed r and
+    # M -> infinity the aligned c^r-blocks of the prefix are NOT w_r + nu(m): at (2, 2), r = 1,
+    # M = 8 blocks 7 and 8 of w_4 differ, because block 8 (w_1 + nu(8) = 4 = B_1) overflows.
+    w = w_list(2, 2, 5)
+    true_blocks = dc_digits(w[4], 4, 8)
+    naive_blocks = [w[1] + nu(2, m) for m in range(1, 9)]
+    assert true_blocks == [1, 2, 1, 3, 1, 2, 2, 0], true_blocks
+    assert naive_blocks == [1, 2, 1, 3, 1, 2, 1, 4], naive_blocks
+    print("  control: (2,2), r=1, M=8: true aligned 2-blocks", true_blocks, "vs w_1 + nu(m)", naive_blocks)
+
+    # Theorem 5(d) carry balance.  With a_m = w_r + nu(m), n = c^J, B = B_r and the carries kappa_m of
+    # sum_m a_m B^(n-m) (which equals w_{r+J} < B^n by Lemma 2), for r >= 2 (so w_r < B/b <= B/2):
+    #   (B/2) kappa_m <= nu(m) + kappa_{m+1};   (B/2 - 1) sum kappa_m <= sum nu(m) <= c^J/(c-1);
+    #   D_m = w_r + nu(m) unless kappa_m or kappa_{m+1} is positive;
+    #   for c^(J-1) < M <= c^J the fraction of affected blocks among the first M is at most
+    #   delta_r = 2c / ((c-1)(B/2 - 1)) = 4c / ((c-1)(B-2));  mean of nu over m <= M is <= 1/(c-1).
+    cases, carried, worst_affected = 0, 0, 0
+    for b, c, r, Jmax in [(2, 2, 2, 12), (2, 2, 3, 10), (2, 2, 4, 8), (2, 2, 5, 7), (3, 2, 2, 9),
+                          (10, 2, 2, 8), (2, 3, 2, 6), (3, 3, 2, 5), (2, 4, 2, 4), (4, 2, 3, 8)]:
+        w = w_list(b, c, r + Jmax + 1)
         B = b ** (c ** r)
-        full = sum((w[r] + nu(c, m)) * B ** (M - m) for m in range(1, M + 1))
-        # compare with the true prefix when M is a power of c (Lemma 2)
-        j = 0
-        while c ** j < M:
-            j += 1
-        if c ** j == M:
-            wl = w_list(b, c, r + j + 1)
-            assert wl[r + j] == full
-        print("  aligned %d^%d-blocks, M=%d: %d distinct values (does not grow with r)" % (
-            c, r, M, len(vals)))
+        assert w[r] * b < B and B >= 16
+        for J in range(0, Jmax + 1):
+            n = c ** J
+            a = [None] + [w[r] + nu(c, m) for m in range(1, n + 1)]
+            D, kappa = carry_decomposition(a, B)
+            assert kappa[1] == 0 and D[1:] == dc_digits(w[r + J], B, n), (b, c, r, J)
+            for m in range(1, n + 1):
+                assert B * kappa[m] <= 2 * (nu(c, m) + kappa[m + 1]), (b, c, r, J, m)
+            sum_kappa = sum(kappa)
+            sum_nu = sum(nu(c, m) for m in range(1, n + 1))
+            assert sum_nu * (c - 1) <= n
+            assert (B - 2) * sum_kappa <= 2 * sum_nu, (b, c, r, J)
+            affected_prefix = [0] * (n + 1)
+            for m in range(1, n + 1):
+                affected = D[m] != a[m]
+                assert affected or (kappa[m] == 0 and kappa[m + 1] == 0)
+                affected_prefix[m] = affected_prefix[m - 1] + (1 if affected else 0)
+            nu_prefix = 0
+            for M in range(1, n + 1):
+                nu_prefix += nu(c, M)
+                assert nu_prefix * (c - 1) <= M
+                if J == 0 or M > c ** (J - 1):
+                    assert affected_prefix[M] * (c - 1) * (B - 2) <= 4 * c * M, (b, c, r, J, M)
+                    worst_affected = max(worst_affected, affected_prefix[M])
+            carried += 1 if sum_kappa > 0 else 0
+            cases += 1
+    print("Theorem 5(d) carry balance (B/2-1) sum kappa <= sum nu <= c^J/(c-1) and affected fraction <= delta_r"
+          " verified on", cases, "(b,c,r,J) cases,", carried, "with a genuine carry (max affected prefix count",
+          worst_affected, ")")
+    assert carried > 0
 
 
 # ---------------------------------------------------------------------------
@@ -488,9 +575,9 @@ def check_negative_controls():
         assert bin(x)[2:].zfill(32) != truth, name
     print("negative controls: [w][w+2], [w][w-1], Thue-Morse complement, plain repetition all differ")
     # the naive heuristic 'digit = nu_2(u) mod b' is false at b = 2 (carries) ...
-    iv, _ = series_interval(2, 2, 300, 256)
+    iv, _ = series_interval(2, 2, 300, 512)
     p1 = (iv[1][0] + iv[1][1]) * HALF
-    naive = F(1, 2)   # P(nu_2(u) odd)... is 1/3 for ruler digits; carries change it
+    # P(nu_2 odd) = 1/3 for the ruler digits; carries change it
     ruler_odd = sum(F(1, 2 ** (2 * i + 2)) for i in range(0, 200))   # P(nu_2 = 2i+1) = 2^-(2i+2)
     assert ruler_odd < F(1, 3) and abs(p1 - ruler_odd) > F(1, 10)
     print("  naive ruler heuristic (P[nu_2 odd] = 1/3) misses the true binary frequency by > 0.1")
@@ -526,6 +613,7 @@ def run():
     check_prefix_law()
     check_block_identity()
     check_counter_law()
+    check_run_boundaries()
     table = check_digit_series()
     check_nonnormality(table)
     check_fermat_dual()
