@@ -1,31 +1,12 @@
 """Exact finite replay for the Phase 44 positive partition and Lambert note."""
 
-import ast
 from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import product
 from math import prod
-from pathlib import Path
-import sys
 
-
-def check_source():
-    """Keep the verifier's source on integer and rational arithmetic paths."""
-    assert sys.flags.optimize == 0
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
-    allowed = {"ast", "collections", "fractions", "functools", "itertools", "math", "pathlib", "sys"}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant):
-            assert type(node.value).__name__ not in {"float", "complex"}
-        if isinstance(node, ast.BinOp):
-            assert not isinstance(node.op, ast.Div)
-        if isinstance(node, ast.Import):
-            assert all(alias.name in allowed for alias in node.names)
-        if isinstance(node, ast.ImportFrom):
-            assert node.level == 0 and node.module in allowed
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            assert node.func.id not in {"float", "complex", "eval", "exec", "__import__"}
+from phase44_classical_intrinsic_sol import check_arithmetic_source, power as exact_power
 
 
 def primes_through(limit):
@@ -53,26 +34,26 @@ def width_condition(bits, colors, bound):
     radius = bits
     window_bits = (8 * (radius + 1)).bit_length()
     return (
-        max(2**20, 32 * radius + 1, 512 * bits * colors) <= bound
-        and radius * bound < 2 ** (bits - 1)
-        and bound >= 128 * 1024**2 * bits**3 * colors**3 * radius**2
+        max(exact_power(2, 20), 32 * radius + 1, 512 * bits * colors) <= bound
+        and radius * bound < exact_power(2, bits - 1)
+        and bound >= 128 * exact_power(1024, 2) * exact_power(bits, 3) * exact_power(colors, 3) * exact_power(radius, 2)
         * window_bits * bound.bit_length()
     )
 
 
 def check_banks():
-    sample = 2**20
+    sample = exact_power(2, 20)
     pool = [prime for prime in primes_through(sample) if prime > sample // 32]
     # log(sample) > bit_length(sample) / 2.
     assert 4 * sample.bit_length() * len(pool) >= sample
     for bits in (256, 1024, 4096):
         colors = 2 + bits.bit_length()
-        bound = 2**20
+        bound = exact_power(2, 20)
         while not width_condition(bits, colors, bound):
             bound *= 2
-            assert bits * bound < 2 ** (bits - 1)
+            assert bits * bound < exact_power(2, bits - 1)
         window_bits = (8 * (bits + 1)).bit_length()
-        assert Fraction(2 * (bits + 1), 2 ** (4 * window_bits)) < Fraction(1, 2)
+        assert Fraction(2 * (bits + 1), exact_power(2, 4 * window_bits)) < Fraction(1, 2)
         assert Fraction(8, 1024) + Fraction(4, 512) < Fraction(1, 32)
 
     prime = 101
@@ -84,15 +65,15 @@ def check_banks():
             for base in range(1, prime):
                 reached = {0}
                 for cofactor in cofactors:
-                    residue = pow(base, cofactor, prime) * pow(cofactor, -1, prime)
+                    residue = exact_power(base, cofactor, prime) * exact_power(cofactor, -1, prime)
                     reached |= {(value + residue) % prime for value in reached}
                 assert len(reached) == prime
 
     for prime, k in ((17, 3), (31, 5), (43, 7)):
         radius = prime.bit_length()
         for base in range(1, prime):
-            ratio = pow(base, k, prime)
-            powers = [pow(ratio, i, prime) for i in range(radius + 1)]
+            ratio = exact_power(base, k, prime)
+            powers = [exact_power(ratio, i, prime) for i in range(radius + 1)]
             residues = {}
             for signs in product((-1, 1), repeat=radius + 1):
                 residue = sum(s * power for s, power in zip(signs, powers)) % prime
@@ -107,7 +88,7 @@ def check_banks():
             for character in (1, prime // 2, prime - 1):
                 scaled = [0]
                 for j in range(1, len(coefficients) - start):
-                    residue = character * powers[j] * pow(k * j, -1, prime) % prime
+                    residue = character * powers[j] * exact_power(k * j, -1, prime) % prime
                     centered = (residue + prime // 2) % prime - prime // 2
                     scaled.append(j * centered)
                 padded = sum(c * value for c, value in zip(coefficients[start:], scaled))
@@ -137,10 +118,10 @@ def check_banks():
 
 def check_record_overlap():
     # A dyadic-spaced record model attaining logarithmic order of overlap.
-    minima = [2**i for i in range(1, 250)]
-    maxima = [(2 * i + 2) * 2**i for i in range(1, 250)]
+    minima = [exact_power(2, i) for i in range(1, 250)]
+    maxima = [(2 * i + 2) * exact_power(2, i) for i in range(1, 250)]
     for power in range(20, 220):
-        cutoff = 2**power
+        cutoff = exact_power(2, power)
         log_span = power.bit_length() - 1
         eligible = [(u, v) for u, v in zip(minima, maxima)
                     if cutoff >> log_span <= u <= cutoff]
@@ -152,33 +133,33 @@ def check_record_overlap():
 def depth_offsets(count):
     offsets = [0]
     for _ in range(count - 1):
-        offsets.append(offsets[-1] + 2 ** offsets[-1])
+        offsets.append(offsets[-1] + exact_power(2, offsets[-1]))
     return offsets
 
 
 def depth_residue(offsets, x, modulus):
     largest = offsets[-1]
-    end = largest + 2**largest * x
-    return sum(pow((end - offset) // 2**offset, -1, modulus) for offset in offsets) % modulus
+    end = largest + exact_power(2, largest) * x
+    return sum(exact_power((end - offset) // exact_power(2, offset), -1, modulus) for offset in offsets) % modulus
 
 
 def exact_odd_lift(offsets, depth):
     x = 1
     for level in range(1, depth + 1):
-        modulus = 2 ** (level + 1)
+        modulus = exact_power(2, level + 1)
         left = depth_residue(offsets, x, modulus)
-        right = depth_residue(offsets, x + 2**level, modulus)
-        assert {left, right} == {0, 2**level}
+        right = depth_residue(offsets, x + exact_power(2, level), modulus)
+        assert {left, right} == {0, exact_power(2, level)}
         if (left == 0) == (level == depth):
-            x += 2**level
-    assert depth_residue(offsets, x, 2 ** (depth + 1)) == 2**depth
+            x += exact_power(2, level)
+    assert depth_residue(offsets, x, exact_power(2, depth + 1)) == exact_power(2, depth)
     return x
 
 
 def crt(congruences):
     residue, modulus = 0, 1
     for target, factor in congruences:
-        residue += modulus * ((target - residue) * pow(modulus, -1, factor) % factor)
+        residue += modulus * ((target - residue) * exact_power(modulus, -1, factor) % factor)
         modulus *= factor
     return residue, modulus
 
@@ -188,8 +169,8 @@ def check_depth_packets():
                  2048, 2056, 2058, 2059)
     depths = [index + valuation(index, 2) for index in completed]
     assert max(depths) == 2059 and depths.count(2059) == 4
-    seed = sum(Fraction(2 ** (2059 - index), index) for index in completed[-4:])
-    whole = sum(Fraction(2 ** (2059 - index), index) for index in completed)
+    seed = sum(Fraction(exact_power(2, 2059 - index), index) for index in completed[-4:])
+    whole = sum(Fraction(exact_power(2, 2059 - index), index) for index in completed)
     assert seed.denominator > 1 and seed.denominator % 2 == 1
     assert whole.denominator == 1 and valuation(whole.numerator, 2) == 1
     for size in (2, 4):
@@ -198,12 +179,12 @@ def check_depth_packets():
         assert offsets == [0, 1, 3, 11][:size]
         for depth in (1, 2, 7, 20, 64):
             x = exact_odd_lift(offsets, depth)
-            dyadic_modulus = 2 ** (largest + depth + 1)
-            conditions = [(largest + 2**largest * x, dyadic_modulus)]
+            dyadic_modulus = exact_power(2, largest + depth + 1)
+            conditions = [(largest + exact_power(2, largest) * x, dyadic_modulus)]
             powers = []
             for offset, prime in zip(offsets, (3, 5, 7, 11)):
                 power = prime
-                while power < depth**8:
+                while power < exact_power(depth, 8):
                     power *= prime
                 powers.append((prime, power))
                 conditions.append((offset + power, prime * power))
@@ -218,8 +199,8 @@ def check_depth_packets():
                     reserved.add(atom)
                     assert valuation(atom, 2) == offset
                     assert atom % (power * prime) == power
-                    assert atom // power <= end // depth**8
-                    scaled_sum += Fraction(2**offset, atom)
+                    assert atom // power <= end // exact_power(depth, 8)
+                    scaled_sum += Fraction(exact_power(2, offset), atom)
                 assert scaled_sum.denominator % 2 == 1
                 assert valuation(scaled_sum.numerator, 2) == depth
                 assert end.bit_length() <= largest + depth + 2 + sum(
@@ -240,7 +221,7 @@ def floor(value):
 
 
 def periodic_tails(row):
-    modulus = 2 ** len(row) - 1
+    modulus = exact_power(2, len(row)) - 1
     return [Fraction(pack(row[j:] + row[:j]), modulus) for j in range(len(row))]
 
 
@@ -262,19 +243,19 @@ def check_carry():
             )
     for length in range(1, 10):
         for tail in (Fraction(0), Fraction(63, 64), Fraction(1), Fraction(65, 64)):
-            value = Fraction(2**length - 1, 2**length) + tail * Fraction(1, 2**length)
+            value = Fraction(exact_power(2, length) - 1, exact_power(2, length)) + tail * Fraction(1, exact_power(2, length))
             assert (floor(value) >= 1) == (tail >= 1)
     print("E5: canonical countable-period carry telescope and complementary boundary")
 
 
 def check_selective_rows():
-    original_row = Fraction(1, 3 * 2**9)
-    clean_original_row = Fraction(1, 12 * 2**12)
-    assert original_row + clean_original_row == Fraction(11, 2**14)
+    original_row = Fraction(1, 3 * exact_power(2, 9))
+    clean_original_row = Fraction(1, 12 * exact_power(2, 12))
+    assert original_row + clean_original_row == Fraction(11, exact_power(2, 14))
     for prime in (3, 5, 7, 11, 13):
         reached = {0}
         for lift in range(prime - 1):
-            residue = pow(2, -(prime * 2**lift + lift), prime)
+            residue = exact_power(2, -(prime * exact_power(2, lift) + lift), prime)
             new = reached | {(value + residue) % prime for value in reached}
             assert len(new) > len(reached) or len(reached) == prime
             reached = new
@@ -333,24 +314,24 @@ def check_flux():
                 assert actual[cut] == nominal[cut] + flux[cut] - flux[cut - 1]
             geometric = Fraction(
                 pack([2 * nominal[j] + flux[j] for j in range(cut + 1, last + 1)]),
-                2 ** (last - cut + 1),
+                exact_power(2, last - cut + 1),
             ) - Fraction(flux[cut], 2)
             exact = Fraction(
                 pack([actual[j] for j in range(cut + 1, last + 1)]),
-                2 ** (last - cut),
+                exact_power(2, last - cut),
             )
             assert exact == geometric
-            truncated = Fraction(pack(flux[cut + 1:cut + width + 1]), 2**width)
+            truncated = Fraction(pack(flux[cut + 1:cut + width + 1]), exact_power(2, width))
             if mode == 1:
-                tail_bound = Fraction((2 * (cut + width) + 2).bit_length() + 2, 2**width)
-                assert truncated <= Fraction(pack(flux[cut + 1:last + 1]), 2 ** (last - cut))
-                assert Fraction(pack(flux[cut + 1:last + 1]), 2 ** (last - cut)) <= (
+                tail_bound = Fraction((2 * (cut + width) + 2).bit_length() + 2, exact_power(2, width))
+                assert truncated <= Fraction(pack(flux[cut + 1:last + 1]), exact_power(2, last - cut))
+                assert Fraction(pack(flux[cut + 1:last + 1]), exact_power(2, last - cut)) <= (
                     truncated + tail_bound
                 )
             else:
                 parity_tail = Fraction(1 if cut % 2 == 0 else 2, 3)
                 nominal_base = [int(j % 2 == 0) for j in range(cut + 1, last + 1)]
-                scale = 2 ** (last - cut)
+                scale = exact_power(2, last - cut)
                 assert Fraction(pack(nominal_base), scale) + Fraction(1, 3 * scale) == parity_tail
             differences = [flux[j] - flux[j - 1] for j in range(cut + 1, cut + width + 1)]
             assert 2 * pack(differences) == (
@@ -362,7 +343,7 @@ def check_flux():
         odd = m >> exponent
         assert signed[m] == (1 - exponent) * divisors[odd]
         sign = 1 if exponent == 0 else 0 if exponent == 1 else -2
-        assert signed_squarefree[m] == sign * 2**omega[odd]
+        assert signed_squarefree[m] == sign * exact_power(2, omega[odd])
     print("F1–F2: actual divisor transport, weighted flux and terminal boundary identities")
 
 
@@ -393,7 +374,7 @@ def check_recoding():
     assert tuple(local_costs[-v] for v in range(8)) == OCTAL_NEGATIVE_PRICES
     for length in range(8):
         positions = [0] + [3 * i + 2 for i in range(length)] + [3 * length + 2] * 3
-        units = [2**bit for bit in positions]
+        units = [exact_power(2, bit) for bit in positions]
         for subset in product((0, 1), repeat=len(units)):
             price = 6 * subset[0] + 3 * sum(subset[1:])
             magnitude = sum(unit * chosen for unit, chosen in zip(units, subset))
@@ -403,9 +384,9 @@ def check_recoding():
             distances = [4 * stretch * i - bit for i, bit in enumerate(physical)]
             assert max(distances) - min(distances) == 4 * stretch * (length + 3) - (3 * length + 2)
             assert distances[2] - distances[0] == 8 * stretch
-    assert Fraction(7, 60) < Fraction(118194622, 10**9)
-    assert Fraction(502541799, 10**9) - Fraction(1, 2) == Fraction(2541799, 10**9)
-    assert Fraction(506904887, 10**9) - Fraction(1, 2) == Fraction(6904887, 10**9)
+    assert Fraction(7, 60) < Fraction(118194622, exact_power(10, 9))
+    assert Fraction(502541799, exact_power(10, 9)) - Fraction(1, 2) == Fraction(2541799, exact_power(10, 9))
+    assert Fraction(506904887, exact_power(10, 9)) - Fraction(1, 2) == Fraction(6904887, exact_power(10, 9))
 
     displacement = 24
     odd_primes = primes_through(100)[1:]
@@ -418,7 +399,7 @@ def check_recoding():
         if not remaining:
             return 1
         return min(
-            odd_primes[prime_index] ** (2**part - 1)
+            exact_power(odd_primes[prime_index], exact_power(2, part) - 1)
             * least_odd_index(remaining - part, prime_index + 1, part)
             for part in range(1, min(remaining, max_part) + 1)
         )
@@ -427,7 +408,7 @@ def check_recoding():
     # A single exponent exceeding its bit length makes a trial index too large.
     cap = upper_bits.bit_length()
     ordinary_minimum = min(
-        2 ** (1 + 2**u) * least_odd_index(displacement - u, 0, cap)
+        exact_power(2, 1 + exact_power(2, u)) * least_odd_index(displacement - u, 0, cap)
         for u in range(cap + 1)
     )
     assert ordinary_minimum == 22179326745768945738513143616000
@@ -437,7 +418,7 @@ def check_recoding():
 def check_fourier_and_collision():
     # Discrete square-wave numerator in Z[z]/(z**(M/2)+1) for odd primitive modes.
     for width in range(2, 8):
-        modulus = 2**width
+        modulus = exact_power(2, width)
         for mode in range(1, modulus):
             histogram = [0] * modulus
             for j in range(modulus // 2, modulus):
@@ -457,7 +438,7 @@ def check_fourier_and_collision():
                 assert all(difference[j] == difference[j + modulus // 2]
                            for j in range(1, modulus // 2))
     for width in range(1, 6):
-        modulus = 2**width
+        modulus = exact_power(2, width)
         for cap in (1, 2, 3, 5):
             raw, digits, slices = Counter(), Counter(), {}
             for r, carry in product(range(modulus), range(2 * cap)):
@@ -467,35 +448,41 @@ def check_fourier_and_collision():
                 slices.setdefault(carry, Counter())[r] += weight
             total = sum(raw.values())
             tail = sum(sum(row.values()) for carry, row in slices.items() if carry >= cap)
-            raw_collision = sum(weight**2 for weight in raw.values())
-            digit_collision = sum(weight**2 for weight in digits.values())
+            raw_collision = sum(exact_power(weight, 2) for weight in raw.values())
+            digit_collision = sum(exact_power(weight, 2) for weight in digits.values())
             for marginal in (raw_collision, digit_collision):
-                assert modulus * marginal >= total**2
+                assert modulus * marginal >= exact_power(total, 2)
             for initial, completed in ((raw_collision, digit_collision), (digit_collision, raw_collision)):
-                excess = completed - cap * initial - tail**2
+                excess = completed - cap * initial - exact_power(tail, 2)
                 if excess > 0:
-                    assert excess**2 <= 4 * cap * initial * tail**2
-                if 2 * tail <= total and tail**2 <= initial:
+                    assert exact_power(excess, 2) <= 4 * cap * initial * exact_power(tail, 2)
+                if 2 * tail <= total and exact_power(tail, 2) <= initial:
                     assert completed <= 4 * cap * initial
-    for width in (1, 16, 128, 2046, 2047, 3000, 10**6):
-        minimum = max(2**16, 32 * (width + 2))
+    for width in (1, 16, 128, 2046, 2047, 3000, exact_power(10, 6)):
+        minimum = max(exact_power(2, 16), 32 * (width + 2))
         cutoff = 1 << (minimum - 1).bit_length()
         assert cutoff // 32 >= width + 2
         assert minimum <= cutoff < 2 * minimum
         assert 4 * (2 * cutoff) <= 16 * minimum
     # The factor H in the squared slice inequality is attained with no tail.
     for width in range(1, 10):
-        size = 2**width
+        size = exact_power(2, width)
         raw = Counter(range(size))
         digits = Counter((r + (-r % size)) % size for r in raw)
-        assert sum(count**2 for count in digits.values()) == (
-            size * sum(count**2 for count in raw.values())
+        assert sum(exact_power(count, 2) for count in digits.values()) == (
+            size * sum(exact_power(count, 2) for count in raw.values())
         )
     print("F5–F6: odd Fourier projection, two-sided collision slices and cutoff constants")
 
 
 def main():
-    check_source()
+    check_arithmetic_source(__file__, {
+        "collections": {"Counter"},
+        "functools": {"cache"},
+        "itertools": {"product"},
+        "math": {"prod"},
+        "phase44_classical_intrinsic_sol": {"check_arithmetic_source", "power"},
+    })
     check_banks()
     check_record_overlap()
     check_depth_packets()

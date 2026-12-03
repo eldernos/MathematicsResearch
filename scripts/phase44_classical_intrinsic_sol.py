@@ -1,16 +1,18 @@
 """Exact finite replay for Phase 44 Track D. Run with python -B."""
 
 import ast
+from builtins import pow as builtin_power
 from fractions import Fraction as F
 from math import comb, factorial, gcd, isqrt, lcm
 from pathlib import Path
 
 
-def audit(source):
+def audit(source, extra_imports):
     allowed = {
         "fractions": {"Fraction"},
         "math": {"comb", "factorial", "gcd", "isqrt", "lcm"},
         "pathlib": {"Path"},
+        **extra_imports,
     }
     for node in ast.walk(ast.parse(source)):
         match node:
@@ -18,7 +20,7 @@ def audit(source):
                 raise ValueError("inexact literal")
             case ast.Div() | ast.Pow():
                 raise ValueError("operator outside the integer/rational grammar")
-            case ast.Name(id=name) if name in {"float", "complex", "eval", "exec", "__import__"}:
+            case ast.Name(id=name) if name in {"float", "complex", "eval", "exec", "__import__", "pow"}:
                 raise ValueError("name outside the integer/rational grammar")
             case ast.Import(names=names) if any(alias.name != "ast" for alias in names):
                 raise ValueError("unexpected module")
@@ -27,9 +29,36 @@ def audit(source):
                     raise ValueError("unexpected import")
 
 
-def power(base, exponent):
-    assert isinstance(base, (int, F)) and isinstance(exponent, int) and exponent >= 0
-    return pow(base, exponent)
+def power(base, exponent, modulus=None):
+    if modulus is None:
+        assert type(base) in (int, F) and type(exponent) is int and exponent >= 0
+        result = builtin_power(base, exponent)
+        assert type(result) in (int, F)
+    else:
+        # Negative exponents here compute exact modular inverses.
+        assert type(base) is int and type(exponent) is int and type(modulus) is int
+        result = builtin_power(base, exponent, modulus)
+        assert type(result) is int
+    return result
+
+
+def check_arithmetic_source(path, extra_imports):
+    if not __debug__:
+        raise RuntimeError("Run the exact replay with assertions enabled")
+    audit(Path(path).read_text(encoding="utf-8"), extra_imports)
+    for control in ("x = 1.0", "z = 1j", "x = 1 / 2", "x /= 2", "x = 2 ** -1",
+                    "x = (-1) ** n", "pow(2, -1)", "import random", "from math import log", "float(1)"):
+        try:
+            audit(control, extra_imports)
+        except ValueError:
+            continue
+        raise AssertionError(f"inexact source passed: {control}")
+    try:
+        power(-1, -1)
+    except AssertionError:
+        assert power(2, -1, 5) == 3
+    else:
+        raise AssertionError("negative ordinary exponent passed the runtime guard")
 
 
 def floor(value):
@@ -56,7 +85,7 @@ def valuation(value, prime):
 
 def residue(value, prime):
     assert value.denominator % prime
-    return value.numerator * pow(value.denominator, -1, prime) % prime
+    return value.numerator * power(value.denominator, -1, prime) % prime
 
 
 def primes_through(end):
@@ -191,8 +220,8 @@ def replay_preclearing(states, moments):
 
     for rows, shifts in fixtures:
         z, depth, odd_lcm = raw_log_sum(rows)
-        u = z * pow(odd_lcm, -1, 1 << depth) % (1 << depth)
-        v = z * pow(1 << depth, -1, odd_lcm) % odd_lcm
+        u = z * power(odd_lcm, -1, 1 << depth) % (1 << depth)
+        v = z * power(1 << depth, -1, odd_lcm) % odd_lcm
         approximation = F(z, odd_lcm << depth)
         tail = F(0)
         for k, node, cutoff, weight in rows:
@@ -329,10 +358,10 @@ def replay_legendre():
         for c, multiplier in ((2, 1), (3, 2), (-4, -2), (-9, -3)):
             approximation = even_legendre(c, multiplier, n)
             assert valuation(approximation.denominator, p) == 1
-            assert residue(p * approximation, p) == multiplier * pow(pow(c, n, p), -1, p) % p
+            assert residue(p * approximation, p) == multiplier * power(power(c, n, p), -1, p) % p
             quadratic[c] = approximation
         if p % 8 == 7:
-            assert pow(2, (p - 1) // 2, p) == 1
+            assert power(2, (p - 1) // 2, p) == 1
             ln2 = linear_legendre(1, 2, p)
             ln3 = ln2 + linear_legendre(2, 3, p)
             ln10 = 3 * ln2 + linear_legendre(4, 5, p)
@@ -397,7 +426,7 @@ def replay_hybrid_head():
         for q, factor in extra:
             auxiliary *= factor
             stride = lcm(stride, factor - factor // q)
-        assert stride <= auxiliary and pow(b, stride, auxiliary) == 1
+        assert stride <= auxiliary and power(b, stride, auxiliary) == 1
         moduli = [factor for _, factor in core] + [auxiliary]
         budget = 1
         for modulus in moduli:
@@ -406,9 +435,9 @@ def replay_hybrid_head():
             while m % b == 0:
                 m //= b
             assert budget % m == 0
-        cleared = pow(b, stride, budget) - 1
+        cleared = power(b, stride, budget) - 1
         for q, factor in core:
-            cleared *= pow(b, factor - factor // q, budget) - 1
+            cleared *= power(b, factor - factor // q, budget) - 1
         assert cleared % budget == 0
 
         events = []
@@ -584,16 +613,7 @@ def replay_transition_reduction():
 
 
 def main():
-    if not __debug__:
-        raise RuntimeError("Run the exact replay with assertions enabled")
-    audit(Path(__file__).read_text(encoding="utf-8"))
-    for control in ("x = 1.0", "z = 1j", "x = 1 / 2", "x = 2 ** -1",
-                    "import random", "from math import log", "float(1)"):
-        try:
-            audit(control)
-        except ValueError:
-            continue
-        raise AssertionError(f"inexact source passed: {control}")
+    check_arithmetic_source(__file__, {"builtins": {"pow"}})
     states, moments = replay_taylor()
     replay_preclearing(states, moments)
     replay_legendre()
@@ -604,7 +624,7 @@ def main():
     replay_pell()
     replay_fibonacci_and_gamma()
     replay_transition_reduction()
-    print("Phase 44 Track D exact finite replay passed (D1–D6, seven audit controls).")
+    print("Phase 44 Track D exact finite replay passed (D1–D6, source and runtime arithmetic guards).")
 
 
 if __name__ == "__main__":
