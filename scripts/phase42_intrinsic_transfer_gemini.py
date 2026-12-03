@@ -423,7 +423,7 @@ def verify_b1_horizon():
     low, high = ln2_enclosure(120)
     assert high - low < F(1, 1 << 360)
 
-    # 1. Certify exact precision of 12-node step 1 (P_1 = 121) and step 2 (P_2 = 240)
+    # 1. Certify exact floor(P_real) = 121 for 12-node step 1
     S1 = ln2_nodes(TWELVE_NODES, 1)
     assert S1 < low
     err1_lo = low - S1
@@ -431,13 +431,13 @@ def verify_b1_horizon():
     # 2^{-122} < ln 2 - S1 < 2^{-121}
     assert F(1, 1 << 122) < err1_lo and err1_hi < F(1, 1 << 121)
 
-    # 2. Constructive Sharp Horizon Converse (Theorem B1.2) on S1:
-    # Both x1 and x2 lie strictly in (S1, S1 + 2^{-121}], matching S1 through bit 120,
-    # yet on the 60 post-horizon shifts [122, 182), x1 has ALL 60 bits = 0 while
-    # x2 has alternating 0101... (exact period-2 orbit 1/3, 2/3 -> 100% transitions).
+    # 2. Constructive finite rational witnesses for post-horizon divergence on S1:
+    # Both exact Fraction witnesses x1 and x2 lie strictly in (S1, S1 + 2^{-121}),
+    # matching S1 and ln 2 through bit 120, yet on the 60 post-horizon shifts [122, 182),
+    # x1 has ALL 60 bits = 0 while x2 has the exact two-cycle 1/3, 2/3 (0101..., Theorem B1.2(2)).
     K = 122
     r0 = frac_part(S1 * (1 << K))
-    # Choose delta1 in (0, 2^{-K}] so 2^K (S1 + delta1) is an integer (then add tiny 2^{-200})
+    # Choose delta1 in (0, 2^{-K}] so 2^K (S1 + delta1) is an integer (then add tiny 2^{-210})
     y1 = F(1, 1) - r0 if r0 > 0 else F(0, 1)
     x1 = S1 + y1 * F(1, 1 << K) + F(1, 1 << 210)
     # Choose delta2 in (0, 2^{-K}] so {2^K (S1 + delta2)} = 1/3
@@ -482,8 +482,8 @@ def verify_b1_horizon():
     assert abs(D_P - D_S) <= bound_disc
 
     print(
-        "B1: horizon converse certified on 12-node S_1 (P=121, 120-bit match, "
-        f"post-horizon D1>{F(999,1000)}, D2={D_post_2}); "
+        "B1: finite rational horizon-converse witnesses certified on 12-node S_1 "
+        f"(floor(P_real)=121, 120-bit match, post-horizon D1>{F(999,1000)}, D2={D_post_2}); "
         f"exact discrepancy transfer |D_P-D_S| <= {bound_disc} "
         f"(approx {(abs(D_P - D_S).numerator * 10000) // abs(D_P - D_S).denominator}/10000)"
     )
@@ -558,18 +558,75 @@ def verify_b2_preclearing():
         assert high - F(Q0, mod2) < F(1, 1 << P_real) + F(1, 1 << a_n)
         step_records.append((n, a_n, P_real, a_n - P_real, q_n.bit_length()))
 
-    # 2. Verify top-term 2-adic valuation congruence N(24*n) == 4 (mod 8) for 1 <= n <= 200
-    # and unique maximum of 8*r + v_2(r) on [1, 24*n] for all 1 <= n <= 300.
+    # 2. Verify top-term 2-adic valuation congruence N(24*n) == 12 (mod 32) for 1 <= n <= 200
+    # and full-interval unique maximum of 8*r + v_2(r) - v_2(N(r)) on [1, 24*n] for all 1 <= n <= 300
+    # (using v_2(N(r)) >= 1 for all r and v_2(N(24*n)) = 2, i.e., 8*r + v_2(r) - 1 < 8*M + v_2(M) - 2).
     for n in range(1, 201):
         r = 24 * n
         # N(r) = -(-18 * 3^r + 174 - 360 * 5^r) mod 32
         nr_mod32 = (18 * pow(3, r, 32) - 174 + 360 * pow(5, r, 32)) % 32
         assert nr_mod32 == 12  # 204 mod 32 = 12 => v_2(N(24*n)) = 2 identically!
+    for r in range(1, 256):
+        assert (r & -r).bit_length() - 1 == val(r, 2)
     for n in range(1, 301):
         M = 24 * n
-        top_val = 8 * M + val(M, 2)
-        for r in range(max(1, M - 40), M):
-            assert 8 * r + val(r, 2) < top_val
+        top_score = 8 * M + ((M & -M).bit_length() - 1) - 2
+        for r in range(1, M):
+            assert 8 * r + ((r & -r).bit_length() - 1) - 1 < top_score
+
+    # 2b. Verify exact all-n uniform overhang (fast-tail bound) and deep-band bound (Theorem B2.3)
+    slow_count = 0
+    fast_coeff_sum = F(0, 1)
+    for k, j, h, coeff in TWELVE_NODES:
+        abs_j = abs(j)
+        # |x_i|^{h_i} vs 2^{-120}:
+        pow_ratio = F(ipow(abs_j, h) * (1 << 120), 1 << (k * h))
+        if pow_ratio == F(1, 1):
+            slow_count += 1
+            assert (h & 1) == 0
+            # Signed leading remainder term (-1)^{h*n} * a_i * x_i^{h*n + 1} > 0
+            assert coeff * j > 0
+        else:
+            assert pow_ratio < F(1, 1)
+            # (|a_i| / h_i) * (|x_i| / (1 - |x_i|)) * (2^{120} * |x_i|^{h_i})
+            term_bound = F(abs(coeff), h) * F(abs_j, (1 << k) - abs_j) * pow_ratio
+            fast_coeff_sum += term_bound
+    assert slow_count == 3
+    assert fast_coeff_sum < F(183, 32 * 25) - F(1, 8)
+
+    deep_tail_sum = F(0, 1)
+    for k, j, h, coeff in TWELVE_NODES:
+        if k == 8:
+            abs_j = abs(j)
+            x16 = ipow(F(abs_j, 1 << 8), 16)
+            assert x16 < F(1, 1 << 80)
+            deep_tail_sum += F(abs(coeff), 16) * x16 * F(1 << 8, (1 << 8) - abs_j)
+    assert deep_tail_sum < F(1, 1 << 80)
+
+    # 2c. Exact giant-index modular stress tests (Theorem B2.3):
+    # n_win = (2^65 + 1)/3 => m = 1 beats endpoint by +1 (a_n = E + 1).
+    # n_tie = (5*2^64 + 1)/3 => endpoint & m = 1 tie with normalized units == 3 (mod 4) each => a_n = E - 1.
+    assert ((1 << 65) + 1) % 3 == 0
+    n_win = ((1 << 65) + 1) // 3
+    assert val(n_win, 2) == 0 and val(3 * n_win - 1, 2) == 65
+    assert 3 * n_win - 2 < (1 << 128)  # no m >= 2 can reach E
+
+    assert (5 * (1 << 64) + 1) % 3 == 0
+    n_tie = (5 * (1 << 64) + 1) // 3
+    assert val(n_tie, 2) == 0 and val(3 * n_tie - 1, 2) == 64
+    assert 3 * n_tie - 2 < (1 << 127)  # no m >= 2 can even reach E - 1
+    r0_tie = 24 * n_tie
+    r1_tie = 24 * n_tie - 8
+    for r_t in (r0_tie, r1_tie):
+        assert r_t % 8 == 0
+        nr_mod16 = (18 * pow(3, r_t, 16) - 174 + 360 * pow(5, r_t, 16)) % 16
+        assert nr_mod16 == 12  # N(r)/4 == 3 (mod 4)
+    odd_r0 = r0_tie >> val(r0_tie, 2)
+    odd_r1 = r1_tie >> val(r1_tie, 2)
+    assert odd_r0 % 4 == 1 and odd_r1 == 5 and odd_r1 % 4 == 1
+    unit_r0 = (3 * pow(odd_r0, -1, 4)) % 4
+    unit_r1 = (3 * pow(odd_r1, -1, 4)) % 4
+    assert unit_r0 == 3 and unit_r1 == 3 and (unit_r0 + unit_r1) % 4 == 2
 
     # 3. Constructive verification of Theorem B2.2 (Pre-Clearing Adelic Masking Barrier)
     # on 12-node n = 1 (a = 193, P = 121, q = 1155) and n = 2 (a = 386, P = 240).
@@ -671,9 +728,11 @@ def verify_b2_preclearing():
 
     print(
         f"B2: 12-node exact depth law a_n=192n+v2(n)+1 verified for n=1..6 {step_records}; "
+        f"full-interval [1,24n) unique-max verified for n=1..300; "
+        f"all-n fast-tail/deep-band bounds and giant-index stress tests (E+1, E-1) certified; "
         f"{masked_checks} exact adelic masking witnesses verified; "
         f"60-bit real-vs-2-adic reversal duality verified at q_1={q1}; "
-        f"phantom-depth cancellation certified (|T_deep|<2^-80, pi_2 in (1/10,9/10))"
+        f"n=1 deep-band cancellation certified (|T_deep|<2^-80, pi_2 and pi_odd in (1/10,9/10))"
     )
 
 
@@ -715,29 +774,40 @@ def verify_b3_multirep():
     assert rep_summary[4][2] == 0
 
     # 2. Scale incompatibility witness: 12-node post-clearing starts at j = 193,
-    # where {2^{193} S_1^{(12)}} has completely decoupled from {2^{193} ln 2}!
+    # where {2^{193} S_1^{(12)}} has decoupled from {2^{193} ln 2} across the entire enclosure!
     S12 = reps[3][1]
     a12 = val(S12.denominator, 2)
     assert a12 == 193
     post_S12 = frac_part(S12 * (1 << a12))
     post_lo = frac_part(low * (1 << a12))
-    post_hi = frac_part(high * (1 << a12))
-    # Ensure no wrap between post_lo and post_hi (their gap is < 2^{-160})
-    assert abs(post_hi - post_lo) < F(1, 1 << 160)
-    circ_sep = dist_to_int(post_S12 - post_lo)
-    assert circ_sep > F(1, 10)  # Decoupled by > 0.1 on the circle!
+    encl_rad = (high - low) * (1 << a12)
+    assert encl_rad < F(1, 1 << 160)
+    circ_sep_lo = dist_to_int(post_S12 - post_lo) - encl_rad
+    assert circ_sep_lo > F(123, 1000)  # Certified > 123/1000 across the entire enclosure!
+
+    # 2b. Theorem B3.3 lcm-vs-product separating witness (x=5/8, S1=1/2, S2=3/4, D=4, eps=1/6):
+    x_sep = F(5, 8)
+    s1_sep, s2_sep = F(1, 2), F(3, 4)
+    eps_sep = F(1, 6)
+    D_sep = 4
+    assert abs(x_sep - s1_sep) <= eps_sep and abs(x_sep - s2_sep) <= eps_sep
+    lcm_sep_bd = min(
+        F(1, ilcm(s1_sep.denominator, D_sep)) - eps_sep,
+        F(1, ilcm(s2_sep.denominator, D_sep)) - eps_sep,
+    )
+    prod_sep_bd = min(
+        F(1, s1_sep.denominator * D_sep) - eps_sep,
+        F(1, s2_sep.denominator * D_sep) - eps_sep,
+    )
+    assert lcm_sep_bd == F(1, 12) > F(0, 1) and prod_sep_bd == F(-5, 48) < F(0, 1)
 
     # 3. Verify Theorem B3.2a (Same-Sign Interior-Visit & Transition Certifier):
-    # Pair Taylor S^{(1)} = ln2_taylor(M1) and CC-01 S^{(2)} = ln2_cc01(M2) at shifts j in [16, 128]
-    # where M1 = j - flog(2, j) + 1 (so R_j^{(1)} in (1/4, 1/2]) and M2 = j - flog(2, j) + 2
-    # (actually compare Taylor(j - k + 1) vs CC-01(j - k + 2) where both are below ln 2).
+    # Pair Taylor S^{(1)} = ln2_taylor(M1) and CC-01 S^{(2)} = ln2_cc01(j - k + 3) on 16 <= j <= 128.
     same_sign_hits = 0
     transition_hits = 0
     for j in range(16, 129):
         k = flog(2, j)
         M1 = j - k + 1
-        # Choose Taylor at M1 (below ln 2, R_j^{(1)} ~ 2^{k-1}/j in (1/4, 1/2])
-        # and CC-01 at M2 = j - k + 3 (closer to ln 2, R_j^{(2)} < R_j^{(1)}).
         S1 = ln2_taylor(M1)
         S2 = ln2_cc01(j - k + 3)
         assert S1 < S2 < low
@@ -745,28 +815,31 @@ def verify_b3_multirep():
         R1_hi = (high - S1) * (1 << j)
         R2_lo = (low - S2) * (1 << j)
         R2_hi = (high - S2) * (1 << j)
-        assert F(0, 1) < R2_hi < R1_lo < F(1, 1)
+        # Validate 0 < R2 < R1 < 1 across the ENTIRE enclosure!
+        assert F(0, 1) < R2_lo <= R2_hi < R1_lo <= R1_hi < F(1, 1)
         chi = floor_frac(S2 * (1 << j)) - floor_frac(S1 * (1 << j))
         assert chi in (0, 1)
+        # Certify single floor interval across the entire enclosure [low, high]:
+        assert floor_frac(low * (1 << j)) == floor_frac(high * (1 << j))
         y_lo = frac_part(low * (1 << j))
         y_hi = frac_part(high * (1 << j))
         assert y_lo <= y_hi
+        # Compare like endpoints (since y(x) - R_i(x) = 2^j S^{(i)} - M_j is constant on [low, high]):
+        in_lo = R2_lo <= y_lo < R1_lo
+        in_hi = R2_hi <= y_hi < R1_hi
+        assert in_lo == in_hi == (chi == 1)
         if chi == 1:
             same_sign_hits += 1
-            # Exact equivalence: chi == 1 => {2^j ln 2} in [R2, R1)
-            assert R2_lo <= y_lo and y_hi < R1_hi
             if R2_lo >= F(1, 4) and R1_hi <= F(3, 4):
-                # Must be a binary transition (01 or 10)!
-                bits = binary_digits(low * (1 << j), 2)
-                assert bits in ([0, 1], [1, 0])
+                bits_lo = binary_digits(low * (1 << j), 2)
+                bits_hi = binary_digits(high * (1 << j), 2)
+                assert bits_lo == bits_hi and bits_lo in ([0, 1], [1, 0])
                 transition_hits += 1
 
-    # Also test a calibrated pair where [R2, R1) lies inside [1/4, 3/4) to ensure transition_hits > 0!
+    # Calibrated pair where [R2, R1) lies inside [1/4, 3/4) across the full enclosure:
     cal_transitions = 0
     for j in range(16, 129):
         k = flog(2, j)
-        # M1 = j - k gives R1 ~ 2^k / j in (1/2, 1] -> shift to M1 = j - k + 1 (R1 in (1/4, 1/2])
-        # Better: M1 = j - k, check if R1_hi <= 3/4 and R2_lo >= 1/4 using M2 = j - k + 1!
         S1 = ln2_taylor(j - k)
         S2 = ln2_cc01(j - k + 1)
         if not (S1 < S2 < low):
@@ -776,12 +849,17 @@ def verify_b3_multirep():
         R2_lo = (low - S2) * (1 << j)
         R2_hi = (high - S2) * (1 << j)
         if R2_lo >= F(1, 4) and R1_hi <= F(3, 4) and R2_hi < R1_lo:
+            assert floor_frac(low * (1 << j)) == floor_frac(high * (1 << j))
             chi = floor_frac(S2 * (1 << j)) - floor_frac(S1 * (1 << j))
+            y_lo = frac_part(low * (1 << j))
+            y_hi = frac_part(high * (1 << j))
+            assert (R2_lo <= y_lo < R1_lo) == (R2_hi <= y_hi < R1_hi) == (chi == 1)
             if chi == 1:
-                bits = binary_digits(low * (1 << j), 2)
-                assert bits in ([0, 1], [1, 0])
+                bits_lo = binary_digits(low * (1 << j), 2)
+                bits_hi = binary_digits(high * (1 << j), 2)
+                assert bits_lo == bits_hi and bits_lo in ([0, 1], [1, 0])
                 cal_transitions += 1
-    assert same_sign_hits > 0 and cal_transitions > 0
+    assert same_sign_hits == 12 and cal_transitions == 2
 
     # 4. Verify Theorem B3.2b (Opposite-Sign Straddling Pair):
     # S_N^- = ln2_taylor(N) < ln 2 < S_N^+ = S_N^- + 1/((N+1) 2^N)
@@ -798,17 +876,34 @@ def verify_b3_multirep():
         assert psi in (0, 1)
         R_neg_lo = (low - S_neg) * (1 << j)
         R_pos_lo = (S_pos - high) * (1 << j)
+        assert R_neg_lo > F(0, 1) and R_pos_lo > F(0, 1)
         if psi == 0:
             straddle_interior += 1
-            assert floor_frac(low * (1 << j)) == floor_frac(S_neg * (1 << j))
+            # Certify BOTH endpoints (hence the entire enclosure [low, high]) share the exact floor
+            # and satisfy R_neg_lo <= {2^j x} < 1 - R_pos_lo!
+            m_neg = floor_frac(S_neg * (1 << j))
+            assert floor_frac(low * (1 << j)) == m_neg
+            assert floor_frac(high * (1 << j)) == m_neg
+            y_lo = frac_part(low * (1 << j))
+            y_hi = frac_part(high * (1 << j))
+            assert R_neg_lo <= y_lo <= y_hi < F(1, 1) - R_pos_lo
             assert dist_to_int(low * (1 << j)) >= min(R_neg_lo, R_pos_lo)
-    assert straddle_interior > 50
+            assert dist_to_int(high * (1 << j)) >= min(R_neg_lo, R_pos_lo)
+        else:
+            for z_ep in (low, high):
+                yz = frac_part(z_ep * (1 << j))
+                rn_z = (z_ep - S_neg) * (1 << j)
+                rp_z = (S_pos - z_ep) * (1 << j)
+                assert yz < rn_z or yz >= F(1, 1) - rp_z
+    assert straddle_interior == 98
 
     print(
         f"B3: 5 compatible ln 2 reps at P>=120 verified {rep_summary}; "
-        f"12-node post-clearing decoupled by > {(circ_sep.numerator * 1000) // circ_sep.denominator}/1000; "
-        f"same-sign hits={same_sign_hits}, calibrated transitions={cal_transitions}, "
-        f"straddle interior certs={straddle_interior}"
+        f"12-node post-clearing decoupled across full enclosure by > "
+        f"{(circ_sep_lo.numerator * 1000) // circ_sep_lo.denominator}/1000; "
+        f"lcm-vs-product witness verified; "
+        f"exact full-enclosure counts: same-sign hits={same_sign_hits}, "
+        f"calibrated transitions={cal_transitions}, straddle interior certs={straddle_interior}"
     )
 
 
@@ -834,7 +929,7 @@ def carmichael_lcm(S):
     return res
 
 
-def b4_block_constants_deg1(b, p, K, length):
+def b4_block_constants_deg1(b, p, K, length, require_full_head_unit=False):
     """Exact degree-1 integer Z_w/omega evaluation and block constants (T, vT, A, B, D)."""
     S = K + length
     M = [m for m in range(K + 1, S + 1) if (m % p != 0) and (b == 2 or (m & 1) == 1)]
@@ -868,6 +963,13 @@ def b4_block_constants_deg1(b, p, K, length):
         assert z != 0
         # Verify sharp degree-1 integer norm bound |z| <= c * D * harm * p^U!
         assert F(abs(z), 1) <= F(c_fac * D * ipow(p, U), 1) * harm
+        if require_full_head_unit:
+            # Direct p-adic unit assertion v_p(Z_w) = 0 and exact Theorem B4.2(1) residue!
+            assert z % p != 0
+            if b == 2:
+                assert z % 3 in (D % 3, (-D) % 3)
+            else:
+                assert z % 5 in ((2 * D) % 5, (3 * D) % 5)
         v = val(z, p)
         if v - U > A:
             A = v - U
@@ -904,12 +1006,12 @@ def b4_discrepancy_bound(b, p, K, length, J, u):
 
 
 def verify_b4_ray_cutoff():
-    # 1. Verify Exact Zero-Valuation Theorem A(0, S) = 0 for ALL 1 <= S <= 40
-    # in BOTH binary (b=2, p=3) and native ternary (b=3, p=5)!
+    # 1. Verify Exact Zero-Valuation Theorem v_p(Z_w) = 0 (direct unit check, hence A(0, S) = 0)
+    # for ALL 1 <= S <= 40 in BOTH binary (b=2, p=3) and native ternary (b=3, p=5)!
     head_cells_checked = 0
     for b, p in ((2, 3), (3, 5)):
         for S in range(1, 41):
-            T, vT, A, B, D = b4_block_constants_deg1(b, p, 0, S)
+            T, vT, A, B, D = b4_block_constants_deg1(b, p, 0, S, require_full_head_unit=True)
             assert A == 0, f"A(0, {S}) != 0 for b={b}, p={p}"
             head_cells_checked += (p - 1) * S
 
@@ -969,17 +1071,38 @@ def verify_b4_ray_cutoff():
             T = mult_order_smooth(b, C, S)
             assert lam_S % T == 0
 
-    # 6. Certify slashed explicit onsets for (12, 16] with D_N < 1/100 (vs Phase 41 J = 1024!)
-    bd_bin = b4_discrepancy_bound(2, 3, 12, 4, 33, 7)
-    bd_ter = b4_discrepancy_bound(3, 5, 12, 4, 21, 5)
-    assert bd_bin < F(1, 100)
-    assert bd_ter < F(1, 100)
+    # 6. Certify slashed explicit all-N onsets for (12, 16] with D_N < 1/100 (vs Phase 41 J = 1024!):
+    # Using 1/N <= 1/(16 * p^J), check BOTH parities J_0 and J_0 + 1 plus exact two-step
+    # monotonicity conditions (J -> J + 2 strictly decreases every J-dependent term for all J >= J_0).
+    onset_results = []
+    for b, p, J0, u_fix, cap0, cap1, fl0, fl1 in (
+        (2, 3, 33, 7, F(48, 10000), F(50, 10000), 4784, 4910),
+        (3, 5, 21, 5, F(40, 10000), F(42, 10000), 3969, 4131),
+    ):
+        T_o, vT_o, A_o, B_o, D_o = b4_block_constants_deg1(b, p, 12, 4)
+        k0_o = A_o + u_fix + vT_o + 2
+        g_left_o = val(D_o, b)
+        bd0 = b4_discrepancy_bound(b, p, 12, 4, J0, u_fix)
+        bd1 = b4_discrepancy_bound(b, p, 12, 4, J0 + 1, u_fix)
+        bd2 = b4_discrepancy_bound(b, p, 12, 4, J0 + 2, u_fix)
+        bd3 = b4_discrepancy_bound(b, p, 12, 4, J0 + 3, u_fix)
+        assert bd0 < cap0 < F(1, 100) and bd1 < cap1 < F(1, 100)
+        assert (bd0.numerator * 1000000) // bd0.denominator == fl0
+        assert (bd1.numerator * 1000000) // bd1.denominator == fl1
+        # Exact algebraic two-step (J -> J + 2) monotonicity for ALL J >= J0:
+        # Guard term ratio ((g_left + J + 4)*(J - k0 + 3)) / (p^2 * (g_left + J + 2)*(J - k0 + 1)) < 1,
+        # and completion ratio (1 + 2*(J + B + 2)) / (p * (1 + 2*(J + B))) < 1 (both decrease with J).
+        assert (g_left_o + J0 + 4) * (J0 - k0_o + 3) < p * p * (g_left_o + J0 + 2) * (J0 - k0_o + 1)
+        assert 1 + 2 * (J0 + B_o + 2) < p * (1 + 2 * (J0 + B_o))
+        assert bd2 < bd0 and bd3 < bd1
+        onset_results.append((b, J0, fl0, fl1))
 
     print(
-        f"B4: A(0,S)=0 certified on {head_cells_checked} cells (1<=S<=40, b=2,3); "
-        f"{blocks_checked} blocks degree-1 norm verified; {kernel_checks} kernel-vanishing checks; "
-        f"(12,16] D_N<1/100 onsets slashed to J=33 (bin, {bd_bin.numerator*10000//bd_bin.denominator}/10000) "
-        f"and J=21 (ter, {bd_ter.numerator*10000//bd_ter.denominator}/10000) vs Phase 41 J=1024"
+        f"B4: direct unit v_p(Z_w)=0 (A(0,S)=0) certified on {head_cells_checked} cells (1<=S<=40, b=2,3); "
+        f"{blocks_checked} blocks degree-1 norm verified; {kernel_checks} order-p kernel-subgroup checks; "
+        f"(12,16] all-N D_N<1/100 onsets slashed to J0=33 (bin: {onset_results[0][2]},{onset_results[0][3]} x 10^-6 "
+        f"at J=33,34) and J0=21 (ter: {onset_results[1][2]},{onset_results[1][3]} x 10^-6 at J=21,22) "
+        f"with two-step monotonicity vs Phase 41 J=1024"
     )
 
 
@@ -1077,14 +1200,29 @@ def verify_b5_bc24():
     # Certify short-prefix distinct L-word density 1 / 7.31 > 1367/10000
     assert F(100, 731) > F(1367, 10000)
 
+    # Certify Hata 1993 derived constants (mu = 4.603, c = 3.603):
+    # ln(4603/1000) = 2 * atanh(3603/5603) => 1 / ln(4.603) > 6549/10000 and 1 / 3.603 > 2775/10000
+    zh = F(3603, 5603)
+    zh2 = zh * zh
+    ln4603_hi = F(0, 1)
+    zhp = zh
+    M_h = 40
+    for k in range(M_h):
+        ln4603_hi += F(2, 2 * k + 1) * zhp
+        zhp = zhp * zh2
+    one_sub_zh2 = F(1, 1) - zh2
+    ln4603_hi += F(2, 2 * M_h + 1) * zhp * F(one_sub_zh2.denominator, one_sub_zh2.numerator)
+    assert ln4603_hi * F(6549, 10000) < F(1, 1)
+    assert F(1000, 3603) > F(2775, 10000)
+
     # Certify post-clearing window ratio 4*ln(2+sqrt(3)) / (2*ln(2+sqrt(3)) + 2) > 1136/1000
     assert F(4, 1) * ln_lo * F(1000, 1) > F(1136, 1) * (F(2, 1) * ln_hi + F(2, 1))
 
     # 2. Verify BC-24 symmetric shifted-Legendre linear forms for n = 0..16:
-    # Exact oddness of A_n, evenness of Q_n, L_{2n-1} clearing, sign (-1)^n,
+    # Exact oddness of A_n, evenness of Q_n, L_{2n-1}*B_n/2 integrality, sign (-1)^n,
     # Lyapunov/Holder growth |A_{n+1}| >= 5|A_n|, exact Laplace upper bound on |I_n|,
-    # strict monotonicity B_n/(2*A_n) < B_{n+1}/(2*A_{n+1}) < L(1, chi_{-3}),
-    # and two-approximant exclusion (Theorem B3.3) on r = S_n itself!
+    # strict monotonic separation B_n/(2*A_n) < B_{n+1}/(2*A_{n+1}) < L(1, chi_{-3}),
+    # and an explicit Theorem B3.3 product & lcm threshold replay on (S_15, S_16).
     twoL_lo, twoL_hi = bc24_two_L_enclosure(160)
     assert twoL_hi - twoL_lo < F(1, ipow(3, 155))
     # Rational bounds for (2 + sqrt(3))^2 = 7 + 4*sqrt(3) and (2 - sqrt(3))^2 = 7 - 4*sqrt(3)
@@ -1110,7 +1248,7 @@ def verify_b5_bc24():
         B = -sum((F(c, k + 1) for k, c in enumerate(quot)), F(0, 1))
         if n >= 1:
             L = ilcm_list(range(1, 2 * n))
-            assert (B * L).denominator == 1
+            assert (B * F(L, 2)).denominator == 1  # L_{2n-1} * B_n / 2 in Z
             # S_n = B_n / (2 A_n) has 2-adic depth <= floor(log_2(2n - 1))!
             S_n = B * F(1, 2 * A)
             a_depth = val(S_n.denominator, 2)
@@ -1127,8 +1265,7 @@ def verify_b5_bc24():
         assert max(abs(I_lo), abs(I_hi)) <= twoL_hi * ipow(rho_minus_hi, n)
         forms.append((n, A, B, S_n, a_depth, I_lo, I_hi))
 
-    # Verify strict monotonicity, Lyapunov |A_{n+1}| >= 5|A_n|, det != 0, and
-    # two-approximant exclusion on r = S_n (which S_n fails to exclude, S_{n+1} excludes!)
+    # Verify strict monotonic separation, Lyapunov |A_{n+1}| >= 5|A_n|, and det != 0:
     L_lo = twoL_lo * F(1, 2)
     L_hi = twoL_hi * F(1, 2)
     for idx in range(len(forms) - 1):
@@ -1137,11 +1274,26 @@ def verify_b5_bc24():
         assert abs(A1) >= 5 * abs(A0)
         assert A0 * B1 - A1 * B0 != 0
         assert S0 < S1 < L_lo
-        # Test r = S0: S0 == r fails single-form exclusion, S1 != r certifies |L - r| > 0!
-        assert S1 != S0 and (L_lo - S0) > (S1 - S0)
+        # Monotonic separation check: L_lo - S0 > S1 - S0 > 0
+        assert (L_lo - S0) > (S1 - S0) > F(0, 1)
+
+    # Explicit Theorem B3.3 product & lcm threshold replay on the irrationality-grade pair (S_15, S_16):
+    _, _, _, S15, _, _, _ = forms[15]
+    _, _, _, S16, a16, _, _ = forms[16]
+    Q15, Q16 = S15.denominator, S16.denominator
+    eps15, eps16 = L_hi - S15, L_hi - S16
+    assert S15 != S16
+    for r_test in (forms[1][3], forms[2][3], F(3, 5), F(5, 8)):
+        D_t = r_test.denominator
+        # Verify BOTH product thresholds Q_i * D * eps_i < 1 (and hence lcm thresholds < 1):
+        assert F(Q15 * D_t, 1) * eps15 < F(1, 1)
+        assert F(Q16 * D_t, 1) * eps16 < F(1, 1)
+        prod_bd = min(F(1, Q15 * D_t) - eps15, F(1, Q16 * D_t) - eps16)
+        lcm_bd = min(F(1, ilcm(Q15, D_t)) - eps15, F(1, ilcm(Q16, D_t)) - eps16)
+        assert F(0, 1) < prod_bd <= lcm_bd
+        assert min(abs(L_lo - r_test), abs(L_hi - r_test)) >= lcm_bd
 
     # Verify irrationality-grade post-clearing window W_post > log_2(q_16) at n = 16!
-    _, _, _, S16, a16, _, _ = forms[16]
     P16_lo = flog(2, floor_frac(F(1, L_hi - S16)))
     P16_hi = flog(2, floor_frac(F(1, L_lo - S16)))
     assert P16_lo == P16_hi
@@ -1172,10 +1324,11 @@ def verify_b5_bc24():
 
     print(
         f"B5 (BC-24): self-contained Laplace-Legendre forms n=0..16 verified "
-        f"(all A_n odd, Q_n even, a_n<=floor(log2(2n-1)), |A_{{n+1}}|>=5|A_n|, "
-        f"strict S_0<...<S_16<L; at n=16 P_16={P16_lo} > full_den_bits={S16.denominator.bit_length()}, "
+        f"(all A_n odd, Q_n even, L_{{2n-1}}*B_n/2 in Z, a_n<=floor(log2(2n-1)), |A_{{n+1}}|>=5|A_n|, "
+        f"strict monotonic S_0<...<S_16<L; B3.3 product/lcm threshold replay on (S_15,S_16) passed; "
+        f"at n=16 P_16={P16_lo} > full_den_bits={S16.denominator.bit_length()}, "
         f"W_post={W_post_16} > odd_den_bits={q16_odd.bit_length()}); "
-        f"exact rational mu_0 < 831/100 certified; "
+        f"exact rational mu_0 < 831/100 and Hata derived constants certified; "
         f"(5n,2n) top-band Lucas content verified for n=1..4 (phis={lucas_phis})"
     )
 
