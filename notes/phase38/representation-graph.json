@@ -5143,7 +5143,7 @@
     {
       "id": "BA-112",
       "kind": "barrier",
-      "label": "Natural classical tails admit no positional packet reset: unbounded phase denominators and delay-lattice coverage",
+      "label": "Bertrand prime-pole barrier: doubling blocks (K’ ≥ 2K) of natural classical tails admit no positional packet reset",
       "registry_ids": [
         "GF-233",
         "GF-219"
@@ -5243,6 +5243,142 @@
       "atlas_id": "BA-117",
       "category": "proof_mechanism_limitation",
       "blocked_property": "Unconditional simple nonnormality of ordinary E_+(8) = Σ 1/(8^n + 1) in base 8 (radix 2³).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-118",
+      "kind": "barrier",
+      "label": "All-period octal separate-source price barrier: universal separate-source lower tests use at most 98 percent of the arithmetic budget",
+      "registry_ids": [
+        "GF-252",
+        "GF-231"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-26"
+      ],
+      "atlas_id": "BA-118",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Unconditional simple nonnormality of ordinary signed Lambert E₊(8) in base 8.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-119",
+      "kind": "barrier",
+      "label": "Dias da Silva–Hamidoune counting-only 3/2 window barrier for positive dyadic partitions",
+      "registry_ids": [
+        "GF-246",
+        "GF-245"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-119",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "A deadline M_N = o(N^(3/2)) for a positive dyadic partition of log 2 by an argument whose only input is the number of distinct residues of subset sums of the sequence (m 2^m)^(-1).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-120",
+      "kind": "barrier",
+      "label": "Factorial positive-partition impossibility in every radix",
+      "registry_ids": [
+        "GF-247"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-16",
+        "BC-18"
+      ],
+      "atlas_id": "BA-120",
+      "category": "actual_restriction",
+      "blocked_property": "A positive partition into finite groups with denominators dividing a power of b for the factorial row Σ 1/(n! b^n).",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-121",
+      "kind": "barrier",
+      "label": "Unfinished-denominator compression barrier: the odd denominator of the unfinished aggregate has at least (0.72 − o(1)) N bits",
+      "registry_ids": [
+        "GF-248"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-121",
+      "category": "information_limitation",
+      "blocked_property": "Extracting digit information from a chronological positive dyadic partition of log 2 by controlling the unfinished aggregate.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-122",
+      "kind": "barrier",
+      "label": "Fixed-S growing-order search barrier: logarithmic denominators of growing searches over a fixed prime set are at least half the precision",
+      "registry_ids": [
+        "GF-250"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-122",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Prime-band cancellation rates below 1/2 for logarithm identities found by searching over a fixed finite prime set S with growing order.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-123",
+      "kind": "barrier",
+      "label": "Doubling-block pole-order barrier: no doubling block of a logarithmic-type tail is a positional packet reset",
+      "registry_ids": [
+        "GF-259",
+        "GF-233"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-08",
+        "BC-09",
+        "BC-10",
+        "BC-13"
+      ],
+      "atlas_id": "BA-123",
+      "category": "actual_restriction",
+      "blocked_property": "Exact positional packet resets across consecutive blocks (K, K'] of the natural tails of ln 2, ln 3, arctan(1/2), Li₃(1/2) and the BBP series for π.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-124",
+      "kind": "barrier",
+      "label": "Sharp automaton denominator barrier: order of normality k of a fixed quadratic-exponent series needs b^k ≤ d + 1",
+      "registry_ids": [
+        "GF-255",
+        "GF-254"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-11"
+      ],
+      "atlas_id": "BA-124",
+      "category": "actual_restriction",
+      "blocked_property": "Simple normality of order k for a fixed integral quadratic-exponent q-series divided by a denominator d coprime to the base b.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-125",
+      "kind": "barrier",
+      "label": "No pure Euler derivative at a primitive-root prime: order-two normality fails at binary denominators p with 2 primitive modulo p",
+      "registry_ids": [
+        "GF-256"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-09"
+      ],
+      "atlas_id": "BA-125",
+      "category": "actual_restriction",
+      "blocked_property": "Order-two normality of a pure Euler-derivative series D^j E(1/2)/p at an odd prime denominator p.",
       "evidence_level": "Paper proof"
     }
   ],

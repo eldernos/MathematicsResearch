@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 40"
+status_as_of = "Phase 41"
 category_count = 5
-record_count = 117
+record_count = 125
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1708,7 +1708,7 @@ expansion_ids = []
 benchmarks = ["BF-26"]
 target_property = "A strict inequality κ > 1/2 (equivalently an upper binary one-frequency below 1/2) for the carry mean of E*(2) = Σ μ(n)²/(2^n − 1), which would give simple nonnormality with a unit-scale margin."
 blocked_mechanism = "Any dual or linear program whose tested constraint set (moments, marginals, pairwise, triple, or cylinder constraints) is satisfied by an exhibited dither-convolution law of the carry recurrence A_j + c_j = d_j + 2c_(j−1)."
-statement = "Let (Y_j) be any stationary process in the nonnegative integers with mean 1/2 and (B_j) iid fair bits independent of Y. Then A_j = B_j + Y_j is a stationary law of the carry-recurrence class with mean raw load 1 whose carry mean is exactly 1/2, whatever the dependence of Y. Consequently any collection of constraints compatible with an exhibited dither-convolution law cannot exclude κ = 1/2, and the specific Phase 39–40 constraints tested are also satisfied by variance-1 iid laws with κ < 1/2 (0.311420280) and κ > 1/2 (0.501983918); the exact stationary LP under the proved one-column constraint gives only [P(A = 0)/2, 1]. This does not rule out stronger actual arithmetic cylinder or residue estimates that exclude every dither-convolution law."
+statement = "Let (Y_j) be any stationary process in the nonnegative integers with mean 1/2 and (B_j) iid fair bits independent of Y. Then A_j = B_j + Y_j is a stationary law of the carry-recurrence class with mean raw load 1 whose carry mean is exactly 1/2, whatever the dependence of Y. Consequently any collection of constraints compatible with an exhibited dither-convolution law cannot exclude κ = 1/2, and the specific Phase 39–40 constraints tested are also satisfied by variance-1 iid laws with κ < 1/2 (0.311420280) and κ > 1/2 (0.501983918); the exact stationary LP under the proved one-column constraint gives only [P(A = 0)/2, 1]. This does not rule out stronger actual arithmetic cylinder or residue estimates that exclude every dither-convolution law. BA-105 restricts dual-LP routes compatible with the exhibited dither law only and does not exclude the reflected-count recursion of GF-253."
 witness_or_bound = "The dither theorem (W1-A-Sonnet Theorem 4.1 and Corollary 4.2) with the replayed exact LP on bounded support, the best-minorant statement F_w (Proposition 3.1), and the sharp interval [p_0/2, 1] (Theorem 3.3)."
 bypass_conditions = "A unit-scale joint-law input that excludes every dither-convolution law, for example unit-scale lower bounds on every cluster-law cylinder {A_(j+1..j+w) = a} with Σ F_w(a) ℓ_a > 1/2, or the odd-Fourier reflection formula applied to the actual orbit of 2^j E*(2)."
 evidence_level = "Lean-supported paper proof"
@@ -1820,7 +1820,7 @@ expansion_ids = []
 benchmarks = ["BF-23", "BF-24"]
 target_property = "Sub-unit finite-state dimension of the classical logarithm tails Σ 1/(n b^n) by exact positional packet resets."
 blocked_mechanism = "The Phase 39 rational packet method, which requires packet sums with integer or bounded-denominator fractional part, applied to consecutive blocks of Σ 1/(n b^n)."
-statement = "For K ≥ P(b), every consecutive block (K, K′] of Σ 1/(n b^n) contains a prime q ∤ b with 2q > K′ giving q-adic valuation −1, so no positional packet reset occurs. The reduced denominator of the past phase satisfies log den ~ N (modulo the prime number theorem), and the number of coefficients 1/m on a delay lattice {a/(D b^k) : a ≤ A} up to N is at most A(log_b(AN/D) + 1)."
+statement = "For K ≥ P(b), every consecutive block (K, K′] of Σ 1/(n b^n) contains a prime q ∤ b with 2q > K′ giving q-adic valuation −1, so no positional packet reset occurs. The reduced denominator of the past phase satisfies log den ~ N (modulo the prime number theorem), and the number of coefficients 1/m on a delay lattice {a/(D b^k) : a ≤ A} up to N is at most A(log_b(AN/D) + 1). Scope correction (Phase 41, BA-123): the Bertrand deduction requires doubling blocks K’ ≥ 2K (or a unique-slot prime q ≡ 1 mod 4 in [8K + 9, 16K + 5] for BBP π); non-doubling blocks are not covered (e.g., n = 8 for ln 2 is dyadic)."
 witness_or_bound = "No reset across checked blocks with K ≥ P(b) (plus explicit (3, 2, 4) low-K check and 1,200 (b, K, K') checks) and exact denominator law checked on 43,258 pairs (W1-GH-Sonnet Theorems 4.1–4.3)."
 bypass_conditions = "Approximate resets with a classified defect series (GF-233 defect calculus) or natural cyclotomic Teichmüller resets on CR-01 rays T_m."
 evidence_level = "Paper proof"
@@ -1906,3 +1906,131 @@ bypass_conditions = "Higher-period (period 6, 9, …) multi-block asymmetric cou
 evidence_level = "Paper proof"
 lean_scope = "Asymmetric normalization core kernel-verified in JointArithmeticFrontiers.lean; exact base-8 global cone optimum is Paper proof + Finite certificate."
 sources = ["notes/phase40/w3-cross-track-exploitation-astra.md", "scripts/phase40_cross_track_exploitation_astra.py"]
+
+[[barrier]]
+id = "BA-118"
+name = "All-period octal separate-source price barrier: universal separate-source lower tests use at most 98 percent of the arithmetic budget"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-252", "GF-231"]
+expansion_ids = []
+benchmarks = ["BF-26"]
+target_property = "Unconditional simple nonnormality of ordinary signed Lambert E₊(8) in base 8."
+blocked_mechanism = "Termwise separate-source signed-digit price transfer with telescoping borrow potentials at any fixed period, without credit for matched replacements."
+statement = "A base-4/8 digit circulation shows that every universal separate-source lower test built from termwise prices is at most 98 percent of the arithmetic budget, at every period; periods 6 and 9 give the minimum 7/2. The matching saving above 2.01 × 10⁻²⁸ per octal digit is far below the missing 2 percent. Hence separate-source pricing cannot by itself close base 8, even after adding the period-3 asymmetric obstruction of BA-117."
+witness_or_bound = "Circulation bound 98 percent; periods 6 and 9 minimum 7/2; matching saving > 2.01 × 10⁻²⁸ per octal digit (W3-Exploitation-Astra)."
+bypass_conditions = "Non-separate-source arguments that couple opposite-sign marks across columns with quantitative joint-law input, or a matching count with a saving comparable to 2 percent of the budget per digit."
+evidence_level = "Paper proof"
+lean_scope = "Boundary-flux, source-flux and disjoint-matching credit lemmas are kernel-verified in ArithmeticSynthesis.lean; the circulation bound and the obstruction are Paper proof."
+sources = ["notes/phase41/w1-signed-octal-binary-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md"]
+
+[[barrier]]
+id = "BA-119"
+name = "Dias da Silva–Hamidoune counting-only 3/2 window barrier for positive dyadic partitions"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-246", "GF-245"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "A deadline M_N = o(N^(3/2)) for a positive dyadic partition of log 2 by an argument whose only input is the number of distinct residues of subset sums of the sequence (m 2^m)^(-1)."
+blocked_mechanism = "Counting-only subset-sum inputs (Cauchy–Davenport, Kneser, Dias da Silva–Hamidoune) for the universal residue sequence over windows of the cutoff."
+statement = "Every argument whose only input is the number of distinct residues of the sequence needs a window of about 2√p residues, because arithmetic progressions have few distinct subset sums; with helper windows at height T/p^e this gives T of order X^(3/2). The worst-case reserved endpoint is (4/3)(log₂p − 1). The barrier concerns the method, not the closing index, and is bypassed by exponential-sum information on windows below √p (GF-245 gives M_N = N^(1+o(1)))."
+witness_or_bound = "Arithmetic-progression residue sequences of length 2√p with few distinct subset sums; Dias da Silva–Hamidoune plus the collision lemma give a sufficient window about 6√p (W1-A-Sonnet §2.4)."
+bypass_conditions = "A subpower bank by Fourier and polynomial arguments (GF-245) or exponential-sum bounds for m ↦ (m 2^m)^(-1) on windows shorter than √p."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External input: Dias da Silva–Hamidoune 1994)"
+sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w1-partitions-astra.md"]
+
+[[barrier]]
+id = "BA-120"
+name = "Factorial positive-partition impossibility in every radix"
+category = "actual_restriction"
+registry_ids = ["GF-247"]
+expansion_ids = []
+benchmarks = ["BC-16", "BC-18"]
+target_property = "A positive partition into finite groups with denominators dividing a power of b for the factorial row Σ 1/(n! b^n)."
+blocked_mechanism = "Chronological positive completion of the factorial row, whose top pair of indices must be b(b+1)-smooth."
+statement = "For every radix b ≥ 2 there is no positive partition of the positive integers into finite groups such that every group sum of 1/(n! b^n) has denominator dividing a power of b. The top index of a group has all prime factors dividing b and its predecessor has all prime factors dividing b(b+1); consecutive smooth integers are finitely many by Størmer's theorem (for b = 2 the top index is at most 9)."
+witness_or_bound = "Top-pair smoothness lemma, Størmer 1897 and Lehmer 1964; elementary proof for b = 2."
+bypass_conditions = "Signed or weighted completions, non-partition representations, or rows other than the factorial row."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "factorial_top_gap_prime_support, factorial_penultimate_prime_support and factorial_consecutive_prime_support are kernel-verified; the global impossibility deduction via Størmer is Paper proof."
+sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w2-lean-sol.md"]
+
+[[barrier]]
+id = "BA-121"
+name = "Unfinished-denominator compression barrier: the odd denominator of the unfinished aggregate has at least (0.72 − o(1)) N bits"
+category = "information_limitation"
+registry_ids = ["GF-248"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Extracting digit information from a chronological positive dyadic partition of log 2 by controlling the unfinished aggregate."
+blocked_mechanism = "Improving the closing-index deadline of completed groups in order to shrink the denominator information of the unfinished aggregate."
+statement = "The odd denominator of the unfinished aggregate equals the odd part of the prefix denominator and is conserved under every regrouping of completed groups; it has at least (0.72 − o(1)) N bits while the accuracy of the aggregate is at most (1 + o(1)) N / log₂N bits. No improvement of the closing index compresses this information, and the unfinished aggregate can be informative on at least (1 − o(1)) N / log N positions only."
+witness_or_bound = "Kernel-verified conservation of the odd denominator (unfinished_odd_denominator, regrouping_conserves_odd_denominator) combined with the prime number theorem count."
+bypass_conditions = "Non-chronological schemes, non-additive transfers or algebraic relations that cancel odd primes of the prefix denominator (for example prime-band cancellation of GF-250)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Odd-denominator conservation and regrouping invariance are kernel-verified; the 0.72 N count and the accuracy bound use the prime number theorem and are Paper proof."
+sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w1-joint-cell-packets-sonnet.md", "notes/phase41/w2-lean-sol.md"]
+
+[[barrier]]
+id = "BA-122"
+name = "Fixed-S growing-order search barrier: logarithmic denominators of growing searches over a fixed prime set are at least half the precision"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-250"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Prime-band cancellation rates below 1/2 for logarithm identities found by searching over a fixed finite prime set S with growing order."
+blocked_mechanism = "Exhaustive fixed-S multiplicative-relation search with a growing number of nodes."
+statement = "For fixed-S searches of growing order, a Matveev-type linear-forms-in-logarithms lower bound gives liminf log q_P / P ≥ 1/2, and the bound is sharp via the CC-01 identities. Hence rates below 1/2 require either a growing prime set or a non-multiplicative mechanism, as in the twelve-node identity with rate 1/10."
+witness_or_bound = "Matveev lower bound for linear forms in logarithms against the fixed prime set; sharpness via CC-01 (W1-GH-Astra G5)."
+bypass_conditions = "Growing prime sets, non-fixed-S identities such as the twelve-node tables of GF-249, or effective Baker-type bounds with better constants for the actual nodes."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External input: Matveev linear forms in logarithms)"
+sources = ["notes/phase41/w1-log-frontiers-rays-astra.md", "scripts/phase41_log_frontiers_rays_astra.py"]
+
+[[barrier]]
+id = "BA-123"
+name = "Doubling-block pole-order barrier: no doubling block of a logarithmic-type tail is a positional packet reset"
+category = "actual_restriction"
+registry_ids = ["GF-259", "GF-233"]
+expansion_ids = []
+benchmarks = ["BC-08", "BC-09", "BC-10", "BC-13"]
+target_property = "Exact positional packet resets across consecutive blocks (K, K'] of the natural tails of ln 2, ln 3, arctan(1/2), Li₃(1/2) and the BBP series for π."
+blocked_mechanism = "The Phase 39 rational packet method (packet sums with integer or bounded-denominator fractional part) applied to a doubling block K' ≥ 2K."
+statement = "For K ≥ 2 and K' ≥ 2K, Bertrand's postulate gives an odd prime q with K'/2 < q ≤ K' (so q > K and 2q > K'), which divides exactly one term of the block; the block therefore carries a pole of exact order r at q (r = 1 for 1/n, ln 3 and arctan(1/2); r = 3 for Li₃) and is not a reset. The BBP analogue needs a unique-slot prime q ≡ 1 mod 4 in [8K + 9, 16K + 5]. This is the correct quantifier for BA-112 (which is stated without the doubling restriction); for non-doubling blocks the deduction fails, for example the single term n = 8 of ln 2 is dyadic."
+witness_or_bound = "Checked on the 413 blocks 2 ≤ K ≤ 60, 2K ≤ K' ≤ 2K + 6 for ln 2 and on 23 further exact blocks (ln-type, Li₃ pole order 3, arctan) (W1-IJ-Sonnet §3.5.1, scan table of J3)."
+bypass_conditions = "Non-doubling blocks with a controlled pole structure, approximate resets with a classified defect series (GF-233 defect calculus), natural integer-packet resets as for BC-01 to BC-05, or a non-prime-local joint-law mechanism."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with Finite certificates)"
+sources = ["notes/phase41/w1-joint-cell-packets-sonnet.md", "notes/phase41/s0-captwo-crossapp-sonnet.md"]
+
+[[barrier]]
+id = "BA-124"
+name = "Sharp automaton denominator barrier: order of normality k of a fixed quadratic-exponent series needs b^k ≤ d + 1"
+category = "actual_restriction"
+registry_ids = ["GF-255", "GF-254"]
+expansion_ids = []
+benchmarks = ["BF-11"]
+target_property = "Simple normality of order k for a fixed integral quadratic-exponent q-series divided by a denominator d coprime to the base b."
+blocked_mechanism = "Finite residue automaton with at most d + 1 oriented sites emitting length-k words."
+statement = "A fixed integral quadratic-exponent series divided by a denominator d coprime to b has order of normality k only if b^k ≤ d + 1; the bound is attained exactly by d = b^k − 1. Large orders at one rational argument therefore need large denominators, and full normality cannot be reached by this mechanism at any fixed denominator."
+witness_or_bound = "Support bound from the oriented grid with d + 1 sites, kernel-verified for the finite automaton, and the sharp example with increments −d, 1, …, 1 giving every length-k word mass 1/b^k."
+bypass_conditions = "Series whose denominator grows with the argument, non-automatic mechanisms, or positive-drift primes in the denominator."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "word_count_le_states, pure_residue_word_ceiling, oriented_residue_word_ceiling, sharp_head_cycle and sharp_oriented_word_uniformity are kernel-verified for the finite automata; the assignment to the infinite series is Paper proof."
+sources = ["notes/phase41/w1-qseries-automata-wildcard-astra.md", "notes/phase41/w2-lean-sol.md"]
+
+[[barrier]]
+id = "BA-125"
+name = "No pure Euler derivative at a primitive-root prime: order-two normality fails at binary denominators p with 2 primitive modulo p"
+category = "actual_restriction"
+registry_ids = ["GF-256"]
+expansion_ids = []
+benchmarks = ["BF-09"]
+target_property = "Order-two normality of a pure Euler-derivative series D^j E(1/2)/p at an odd prime denominator p."
+blocked_mechanism = "Single nonzero doubling orbit visited uniformly, with a closed block that ends at head zero and a fixed fraction of the orbit in the cylinder [1/4, 1/2)."
+statement = "If p is an odd prime and 2 is a primitive root modulo p, neither Euler series at binary denominator p has order-two normality for any j ≥ 1: the zero mass is positive because the final record of a closed block has head zero, and for p ≡ 1 mod 4 the proportion of the nonzero orbit in the cylinder [1/4, 1/2) is 1/4, so the total falls short. The argument extends to denominators p^a for p ≡ 1 mod 4 whenever 2 generates the units modulo p^a."
+witness_or_bound = "Cylinder proportion 1/4 of the units for p ≡ 1 mod 4; positive zero mass from the closed block head."
+bypass_conditions = "Sums of derivatives (the 17-family and DE + D(E³) of GF-256), denominators at which 2 is not primitive, or higher-order mechanisms with drift."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof)"
+sources = ["notes/phase41/w1-euler-automata-astra.md", "scripts/phase41_euler_automata_astra.py"]
