@@ -1,0 +1,199 @@
+schema_version = 1
+phase = 43
+title = "Phase 43 — Intrinsic Distribution, Automated Discovery and Research Release"
+branch = "research/phase-43-intrinsic-discovery-release"
+baseline_receipt_commit = "b25ee4f655c9362c70478028b3d3f03fd16108d6"
+baseline_full_gate_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+baseline_full_gate_tree = "ef9f561885f55cb0703a1e7548e8850f7c9b31ab"
+baseline_main_commit = "944e0c466978dc636f348552058a4ef65c9ed8be"
+baseline_engine_branch = "development/arithmetic-research-engine"
+baseline_engine_commit = "40df7d5"
+coordinator = "gemini-4-neon (thought_level=high)"
+model_policy = "Neon high, Claude Sonnet 5.5 high, GPT-6.2 Sol only (no Astra)"
+epistemic_note = "Cross-provider AI review is not independent human peer review."
+
+[[assignment]]
+id = "S0-Init-Coordinator"
+wave = "Stage 0"
+campaign = "Stage 0"
+model = "gemini-4-neon"
+effort = "high"
+role = "coordinator"
+status = "completed"
+deliverables = [
+  "notes/phase43/assignment-manifest.toml",
+  "notes/phase43/research-ledger.md",
+  "notes/phase43/opportunistic-ledger.md",
+]
+notes = "Verified Phase 42 baseline (20df915 / b25ee4f, CI 47042761551 & 47038724384, main 944e0c46, engine branch 40df7d5) and initialized Phase 43 branch."
+
+[[assignment]]
+id = "S0-Audit-Banks-CM-Automata-Sol"
+wave = "Stage 0 / Wave I"
+campaign = "Stage 0 (§3.4, §3.6, §3.7)"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+role = "audit"
+status = "planned"
+deliverables = [
+  "notes/phase43/s0-audit-banks-automata-cm-sol.md",
+  "scripts/phase43_audit_banks_automata_sol.py",
+]
+
+[[assignment]]
+id = "W1-AC-IntrinsicTransfer-Sol"
+wave = "Wave I"
+campaign = "Campaign I (Tracks A & C)"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+role = "research"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-intrinsic-transfer-sol.md",
+  "scripts/phase43_intrinsic_transfer_sol.py",
+]
+
+[[assignment]]
+id = "W1-B-RaysRemainders-Gemini"
+wave = "Wave I"
+campaign = "Campaign I (Track B)"
+model = "gemini-4-neon"
+effort = "high"
+role = "research"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-rays-remainders-gemini.md",
+  "scripts/phase43_rays_remainders_gemini.py",
+]
+
+[[assignment]]
+id = "W1-D-Partitions-Sol"
+wave = "Wave I"
+campaign = "Campaign II (Track D)"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+role = "research"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-partitions-sol.md",
+  "scripts/phase43_partitions_sol.py",
+]
+
+[[assignment]]
+id = "W1-EF-AutomataDiscrepancy-Gemini"
+wave = "Wave I"
+campaign = "Campaign III (Tracks E & F)"
+model = "gemini-4-neon"
+effort = "high"
+role = "research"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-automata-discrepancy-gemini.md",
+  "scripts/phase43_automata_discrepancy_gemini.py",
+]
+
+[[assignment]]
+id = "W1-GHJ-LambertFrontiers-Sol"
+wave = "Wave I"
+campaign = "Campaigns IV & V (Tracks G, H, J)"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+role = "research"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-lambert-frontiers-sol.md",
+  "scripts/phase43_lambert_frontiers_sol.py",
+]
+
+[[assignment]]
+id = "W1-W1-Wildcard-Sol"
+wave = "Wave I"
+campaign = "Campaign VI (Protected Wildcard #1)"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+role = "wildcard"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-wildcard-sol.md",
+  "scripts/phase43_wildcard_sol.py",
+]
+
+[[assignment]]
+id = "W1-W2-Wildcard-Sonnet"
+wave = "Wave I"
+campaign = "Campaign VI (Protected Wildcard #2)"
+model = "claude-sonnet-5-5"
+effort = "high"
+role = "wildcard"
+status = "planned"
+deliverables = [
+  "notes/phase43/w1-wildcard-sonnet.md",
+  "scripts/phase43_wildcard_sonnet.py",
+]
+
+[[assignment]]
+id = "W1-T-Engine-Sol"
+wave = "Wave I"
+campaign = "Campaign VII (Track T Engine Integration)"
+model = "gpt-6.2-sol"
+effort = "high"
+role = "engineering"
+status = "planned"
+deliverables = [
+  "scripts/arithmetic_engine/",
+  "docs/engine/",
+  "notes/phase43/w1-engine-integration-sol.md",
+]
+
+[[assignment]]
+id = "W1-U-Glossary-Sonnet"
+wave = "Wave I"
+campaign = "Campaign VIII (Track U Website Glossary)"
+model = "claude-sonnet-5-5"
+effort = "high"
+role = "design-engineering"
+status = "planned"
+deliverables = [
+  "docs/data/glossary.toml",
+  "notes/phase43/w1-glossary-audit-sonnet.md",
+]
+
+[[assignment]]
+id = "W1-P1-PaperAB-Sonnet"
+wave = "Wave I"
+campaign = "Campaign IX (Papers A & B — Expanded Candidate I & Updated Candidate H)"
+model = "claude-sonnet-5-5"
+effort = "high"
+role = "manuscripts"
+status = "planned"
+deliverables = [
+  "papers/candidate-i-qseries-automata-v2/",
+  "papers/candidate-h-positive-partitions-v2/",
+]
+
+[[assignment]]
+id = "W1-P2-PaperCD-Sonnet"
+wave = "Wave I"
+campaign = "Campaign IX (Papers C & D — Automatic Discrepancies & Updated Candidate A)"
+model = "claude-sonnet-5-5"
+effort = "high"
+role = "manuscripts"
+status = "planned"
+deliverables = [
+  "papers/candidate-j-automatic-discrepancies-v1/",
+  "papers/candidate-a-signed-lambert-v2/",
+]
+
+[[assignment]]
+id = "W1-P3-PaperE-P2-Sonnet"
+wave = "Wave I"
+campaign = "Campaign IX (Paper E Sequel to VI & §P2 Assessments / Paper VII v2)"
+model = "claude-sonnet-5-5"
+effort = "high"
+role = "manuscripts"
+status = "planned"
+deliverables = [
+  "papers/candidate-k-multiplicative-lambert-sequel-v1/",
+  "papers/07-synthetic-expansions-v2/",
+  "notes/phase43/p2-additional-manuscripts-sonnet.md",
+]
