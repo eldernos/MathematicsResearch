@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Exact digit laws and arbitrary finite orders of normality for quadratic-exponent q-series},
+  pdfauthor={Christopher Anderson},pdfsubject={Residue automata, orders of normality and joint digit laws}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ev}[1]{\textup{[\emph{#1}]}}
+\newcommand{\pin}{b4c8865f9730b58d84492848d8964e804d87f74b}
+\newcommand{\leanline}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\pin/NormalityChecker/ArithmeticSynthesis.lean\#L#1}{\texttt{#2}}}
+\newcommand{\repopin}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\pin/#1}{#2}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact digit laws and arbitrary finite orders of\\[2pt]
+normality for quadratic-exponent $q$-series\par}
+\vspace{8pt}
+\makebyline{1.0}{2 December 2026}
+\end{center}
+
+\begin{abstract}
+Fix a radix $b\ge2$ and a denominator $d$ coprime to $b$. Let
+$Y=d^{-1}\sum_n c(n)\,b^{-Q(n)}$, where $Q$ is an integer-valued quadratic
+polynomial with positive leading coefficient and $c$ is an integer-valued
+quasipolynomial. Examples are rational multiples of Jacobi's
+$\varphi(-b^{-M})=1+2\sum_{n\ge1}(-1)^nb^{-Mn^2}$, of the triangular false theta series and of
+Euler's pentagonal series at $q=1/b$, and of their derivatives. We show that the frequency of every
+base-$b$ word in $Y$ exists and is computed by a finite oriented residue automaton with at most
+$d+1$ output sites; $Y$ has finite-state dimension $0$. If $Y$ is normal of order $k$, that is, all
+words of length $k$ have frequency $b^{-k}$, then $b^k\le d+1$. The bound is sharp: the least
+admissible denominator at order $k$ is exactly $b^k-1$, and every positive integer $k$ is the exact
+order of a rational multiple of a dilated Jacobi function $\varphi(-b^{-b^k})$. For example
+$\varphi(-2^{-4})/5$ has exact binary order $2$ and $\varphi(-2^{-4})/15$ has exact binary order $3$. Two series at
+the same argument have an exact joint digit law; the triangular and pentagonal false thetas at
+$q=1/2$, scaled by $1/3$, have extreme rectangle discrepancy $9/16$, and Euler's derivative and a
+second pentagonal series have $5/9$. The finite automaton statements are checked by the Lean kernel; the
+transfer to the infinite series is a written proof. Existence of numbers of each finite order is
+classical; the contribution here is exact realization and the sharp classification inside an explicit
+arithmetic family.
+\end{abstract}
+
+\section{Statements and scope}\label{sec:intro}
+\subsection{Orders of normality}
+Fix an integer $b\ge2$. For an irrational real $x$ let $x_1x_2\dots$ be the base-$b$ digits of
+$\{x\}=x-\lfloor x\rfloor$. For a word $w\in\{0,\dots,b-1\}^L$ put
+\[
+ f_N(w;x)=\frac1N\#\{0\le t<N:\ x_{t+1}\cdots x_{t+L}=w\}.
+\]
+All starting positions are counted, so overlapping occurrences count. Following the definition
+of Borel \cite{borel1909} as recast by Niven and Zuckerman \cite{nivenzuckerman1951}, call $x$
+\emph{normal of order $k$} (or $k$-normal) in base $b$ if $f_N(w;x)\to b^{-k}$ for every word of
+length $k$. A $k$-normal number is $j$-normal for $j\le k$, because a word of length $j$ is
+the disjoint union of its $b^{k-j}$ extensions. Say that the \emph{exact order} is $k$ if $x$ is
+$k$-normal and not $(k+1)$-normal. A $1$-normal number is \emph{simply normal}, and a number that is
+$k$-normal for all $k$ is normal. Existence of reals of each exact finite order is classical and elementary: a periodic decimal whose period is
+a cyclic de~Bruijn word of order $k$ \cite{good1946,debruijn1946} is already $k$-normal and not $(k+1)$-normal; see
+Section~\ref{sec:scope}. This paper concerns \emph{exact realization} of such orders by irrational values of explicit $q$-series, and a
+sharp classification of which orders occur for which denominators.
+
+For a real $s\in[0,1]$ and $L\ge1$ let $J_L(s)=\min(b^L-1,\lfloor b^Ls\rfloor)$, read as a word of
+length $L$ in base $b$. Thus $J_L(1)=(b-1)^L$.
+
+\subsection{The series}
+\begin{definition}\label{def:admissible}
+An \emph{admissible series} consists of the following data. Integers $b\ge2$ and $d\ge1$ with
+$\gcd(b,d)=1$. An integer $s\ge1$. Integer-valued quadratic polynomials
+$Q_h(n)=An^2+B_hn+C_h$ for $1\le h\le s$ with a common leading coefficient $A>0$, such that the gaps
+$\lambda_h=B_{h+1}-B_h$ for $h<s$ and $\lambda_s=2A+B_1-B_s$ are all positive. (Then for large $n$
+\[Q_1(n)<Q_2(n)<\cdots<Q_s(n)<Q_1(n+1),\]
+and the gap that follows jump $(n,h)$ is $\lambda_hn+O(1)$; note $\sum_h\lambda_h=2A$.) Integer-valued
+quasipolynomials $c_h:\Z_{\ge0}\to\Z$, meaning that there are $p\ge1$, $n_0$ and polynomials
+$f_{h,r}\in\Q[x]$ with $c_h(n)=f_{h,r}(n)$ for $n\ge n_0$, $n\equiv r\pmod p$. The finitely many values
+$c_h(n)$, $n<n_0$, are arbitrary integers. The series is
+\[
+ Y=\frac1d\sum_{n\ge0}\sum_{h=1}^s c_h(n)\,b^{-Q_h(n)}.
+\]
+\end{definition}
+The sum converges since $Q_h(n)\to\infty$ quadratically and $c_h$ grows polynomially.
+\begin{example}\label{ex:thetas}
+(1) \emph{Dilated Jacobi theta.} $s=1$, $Q(n)=Mn^2$, $c(0)=a$, $c(n)=2a(-1)^n$ for $n\ge1$, so $Y=(a/d)\,\varphi(-b^{-M})$
+with $\varphi(-q)=1+2\sum_{n\ge1}(-1)^nq^{n^2}$.
+(2) \emph{Triangular false theta.} $s=1$, $Q(n)=n(n+1)/2$, $c(n)=(-1)^n$, $A=1/2$: the value at $q=1/b$ of
+$\sum_{n\ge0}(-1)^nq^{n(n+1)/2}$. (3) \emph{Pentagonal series.} $s=2$, $Q_1(n)=n(3n+1)/2=P_n^+$,
+$Q_2(n)=(n+1)(3n+2)/2=P_{n+1}^-$ where $P_n^\pm=n(3n\pm1)/2$, $A=3/2$, $(\lambda_1,\lambda_2)=(2,1)$. The
+coefficients $(c_1,c_2)(n)=((-1)^n,(-1)^{n+1})$ give Euler's $E(q)=\prod_{m\ge1}(1-q^m)$; $(1,-1)$ gives
+$U(q)=\sum_{n\ge0}q^{P_n^+}-\sum_{n\ge1}q^{P_n^-}$, an alternating sum over the generalized pentagonal numbers
+$0,1,2,5,7,12,15,\dots$ (this series is a Ramanujan false theta function; see \cite{andrewsberndt2005}, whose section and page numbers have not been verified, and no result below depends on the identification); and $((-1)^n,(-1)^n)$ gives $V(q)=\sum_{n\ge0}(-1)^nq^{P_n^+}-\sum_{n\ge1}(-1)^nq^{P_n^-}$.
+(4) \emph{Derivatives.} Multiplying the coefficient of $q^e$ by $e^j$ (the operator $(q\,d/dq)^j$ applied
+before evaluation) keeps a series admissible. Rational scalings are absorbed in $d$ and $a$.
+\end{example}
+
+\subsection{Main results}
+Write $o=\operatorname{ord}_d(b)$ for the multiplicative order of $b$ modulo $d$ (with $o=1$ if $d=1$).
+The statements use the finite \emph{oriented residue automaton} of Section~\ref{sec:proofA}. It has a normalized head
+$H\in\Z/d$ and the sign $\sigma=\pm1$ of the next nonzero term; the pair
+$(z,\sigma)$ with $z=b^uH\bmod d$ determines an \emph{oriented site} $z/d\in[0,1]$, where $z=0$ with
+$\sigma<0$ is placed at the endpoint $1$ rather than at $0$. There are $d+1$ possible sites.
+
+\begin{mainthm}[Exact word law]\label{thm:A}
+Let $Y$ be admissible with infinitely many nonzero terms. Then $Y$ is irrational, and there is a finitely supported
+probability measure $\nu$ on the $d+1$ sites $\{0,1/d,\dots,(d-1)/d,1\}$, computable from the data by a finite
+procedure, with the following properties.
+\begin{enumerate}
+\item[(a)] For every $L\ge1$ and every word $w$ of length $L$,
+\[f_N(w;Y)=\nu\{s:J_L(s)=w\}+O_{Y,L}\!\big(\log(2N)/\sqrt N\big).\]
+\item[(b)] For each $L$ at most $d+1$ words of length $L$ have positive limiting frequency. The finite-state
+dimension and finite-state strong dimension of $Y$ in base $b$ both equal $0$. In particular $Y$ is not normal.
+\item[(c)] Let $w_i=\nu\{i/d\}$ for $1\le i<d$ and $w_0=\nu\{0\}+\nu\{1\}$. The extreme interval discrepancy
+$D_N=\sup_{0\le a<c\le1}\bigl|\frac1N\#\{t<N:\{b^tY\}\in[a,c)\}-(c-a)\bigr|$ satisfies
+\[
+ \lim_{N\to\infty}D_N=\max_{0\le i<d,\ 1\le h\le d}\Bigl(\sum_{j=0}^{h-1}w_{(i+j)\bmod d}-\frac{h-1}{d}\Bigr).
+\]
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Sharp denominators and every finite order]\label{thm:B}
+Let $Y$ be admissible with $\gcd(b,d)=1$.
+\begin{enumerate}
+\item[(a)] \emph{Ceiling.} If $Y$ is normal of order $k$ in base $b$ then $b^k\le d+1$.
+\item[(b)] \emph{Attainment at $d=b^k-1$.} For all $b\ge2$, $k\ge1$ and $d=b^k-1$ there is an admissible series with
+$s=1$, $Q(n)=kn^2$, and coefficients of period $d+1$ equal to $-d,1,\dots,1$, whose measure $\nu$ is
+uniform on its $d+1$ sites. Every word of length $k$ has frequency $b^{-k}$, its exact order is $k$, and
+its extreme discrepancy is $2b^{-k}$. Hence the least denominator admitting order $k$ is exactly $b^k-1$.
+\item[(c)] \emph{Dilated Jacobi theta.} Let $k\ge1$, $M=b^k$ and $d=b^M-1$. Let $a\in(0,d)$ be the
+integer whose $M$ base-$b$ digits, with leading zeros, form a cyclic de~Bruijn word of order $k$. Then $Y_k=(a/d)\varphi(-b^{-M})$ has
+exact order $k$ in base $b$ and finite-state dimension $0$. So every positive integer is the exact order of a
+rational multiple of a dilation of one classical Jacobi function.
+\end{enumerate}
+\end{mainthm}
+
+\begin{example}\label{ex:orders}
+In base $2$: $\varphi(-2^{-4})/5$ ($a=3$, repeating word $0011$) has exact order $2$; all four $2$-bit words have
+frequency $1/4$, the words $000,010,101,111$ have frequency $0$ and the others $1/4$, and the extreme discrepancy is $2/5$.
+$\varphi(-2^{-4})/15$ ($a=1$, repeating words $0001$ and $1110$) has exact order $3$: each $3$-bit word has frequency $1/8$, only
+the eight $4$-bit words $0001,0010,0100,1000,1110,1101,1011,0111$ occur, each with frequency $1/8$, and $D=7/30$.
+Also $23\varphi(-2^{-8})/255$ (the word $00010111$) has exact order $3$. The sharp series with $(b,k)=(2,2)$, $(2,3)$, $(3,2)$ have
+$d=3,7,8$ and discrepancy $1/2,1/4,2/9$.
+\end{example}
+
+\begin{mainthm}[Same-argument joint laws]\label{thm:C}
+Let $Y_1,Y_2$ be admissible in the same radix $b$ with leading coefficients $A_1,A_2$ and orders $o_1,o_2$; put $O=\operatorname{lcm}(o_1,o_2)$.
+For each clock $u\in\Z/O$ let $\nu_i^{u}$ be the measure $\nu_i$ restricted to clocks $\equiv u\pmod{o_i}$ and renormalized.
+\begin{enumerate}
+\item[(a)] If $A_1/A_2$ is not the square of a rational number, the pair of oriented sites of $(\{b^tY_1\},\{b^tY_2\})$ has limiting law
+$\nu_{12}=O^{-1}\sum_{u\in\Z/O}\nu_1^{u}\otimes\nu_2^{u}$.
+\item[(b)] If $Y_1,Y_2$ have the same exponent polynomials $Q_h$, their sites are read on the same rows and the limiting joint law
+$\nu_{12}$ pairs the two oriented sites at the same row class, jump and clock.
+\end{enumerate}
+In either case simultaneous frequencies of pairs of words, of possibly different lengths, at the same shift $t$ exist and are
+obtained by applying $(J_{L_1},J_{L_2})$ to $\nu_{12}$. The limit of the extreme rectangle discrepancy is given by the formula of
+Section~\ref{sec:proofC}.
+\end{mainthm}
+
+\begin{example}\label{ex:joint}
+At $q=1/2$ let $\Psi=\sum_{n\ge0}(-1)^nq^{n(n+1)/2}$ (triangular) and $U$ as above. The pair $(\Psi/3,U/3)$ has binary
+pair masses $(2,3,1,2)/8$ in the order $00,01,10,11$ (first digit from $\Psi/3$) and extreme rectangle
+discrepancy $9/16$. With $D=q\,d/dq$ and $V$ as above, $((DE)(1/2)/3,\ V(1/2)/3)$ has joint digit masses
+$(4,3,2,3)/12$ and rectangle discrepancy $5/9$. In both examples the one-digit mutual information is strictly positive.
+\end{example}
+
+\subsection{Scope, formal status and relation to the literature}\label{sec:scope}
+\textbf{Evidence labels.} Statements are of four kinds.
+\begin{itemize}\sloppy\setlength{\itemsep}{2pt}
+\item \emph{Kernel-verified:} the finite combinatorial statements in the Lean~4 module
+\repopin{NormalityChecker/ArithmeticSynthesis.lean}{\texttt{ArithmeticSynthesis.lean}} at the pinned revision \texttt{b4c8865}, namely
+\leanline{267}{word\_\allowbreak{}count\_\allowbreak{}le\_\allowbreak{}states}, \leanline{280}{pure\_\allowbreak{}residue\_\allowbreak{}word\_\allowbreak{}ceiling} and \leanline{287}{oriented\_\allowbreak{}residue\_\allowbreak{}word\_\allowbreak{}ceiling}
+(an emission map from $d+1$ sites onto the $b^k$ words with equal weights forces $b^k\le d+1$);
+\leanline{326}{sharp\_\allowbreak{}head\_\allowbreak{}cycle} and \leanline{317}{sharp\_\allowbreak{}oriented\_\allowbreak{}word\_\allowbreak{}uniformity} (the head cycle $0,1,\dots,d-1,0$ of the sharp series and the
+resulting uniform word masses); the denominator-5 theta law (from \leanline{348}{theta\_\allowbreak{}five\_\allowbreak{}residues}); the denominator-17 Euler law (from \leanline{399}{euler\_\allowbreak{}seventeen\_\allowbreak{}head\_\allowbreak{}weights});
+and the triangular--pentagonal tables \leanline{463}{triangular\_\allowbreak{}pentagonal\_\allowbreak{}heads}, \leanline{475}{triangular\_\allowbreak{}pentagonal\_\allowbreak{}joint\_\allowbreak{}pairs} and
+\leanline{492}{triangular\_\allowbreak{}pentagonal\_\allowbreak{}rectangle\_\allowbreak{}discrepancy}, whose maximization over the $100$ grid rectangles gives $486/864=9/16$.
+\item \emph{Paper proof:} everything that passes from a finite automaton to the infinite series (gap weights, dominance of the next term, control at the endpoints,
+phase equidistribution, the dimension statement, the Jacobi dilation construction and the identification of the extreme discrepancy). The Lean module does not mention any infinite series.
+\item \emph{Finite certificate:} exact arithmetic replays of the examples and comparisons with finite digit prefixes. These are finite measurements and prove nothing about limits.
+\item \emph{External input:} the block-entropy characterization of finite-state dimension \cite{bourke2005}.
+\end{itemize}
+Cross-provider AI review is not independent human peer review, and no human specialist has reviewed this paper.
+
+\textbf{What is classical.} That finite orders of normality can be separated, and that periodic decimals with all $k$-blocks equally frequent
+exist, is classical \cite{good1946,debruijn1946,nivenzuckerman1951}. The finite-state theory of randomness goes back to Schnorr and
+Stimm \cite{schnorrstimm1972}, and finite-state dimension is due to Dai, Lathrop, Lutz and Mayordomo \cite{dai2004}. We use only the
+block-entropy characterization of Bourke, Hitchcock and Vinodchandran \cite{bourke2005}.
+
+\textbf{What is new here} (to the best of the author's knowledge; a human priority search has not been carried out): the exact word
+laws for the whole admissible class, the ceiling $b^k\le d+1$ with oriented sites, the exact minimum $d=b^k-1$ and
+its attainment, the realization of every order inside dilates of one theta function, and the exact same-argument joint laws.
+Observe the two different constructions in Theorem~\ref{thm:B}: part~(b) is a \emph{general} quadratic-exponent series with a periodic
+coefficient sequence and attains the minimum $b^k-1$; part~(c) is the \emph{narrower} Jacobi dilation, which needs the much larger
+denominator $b^{b^k}-1$ because one cyclic de~Bruijn word of length $b^k$ is used. (Example~\ref{ex:orders} shows that
+a Jacobi dilate can do better when a word and its complement together cover all $k$-words.)
+
+\textbf{Limits.} An exact finite order of simple normality is not normality: $Y$ has finite-state dimension $0$. The
+series are evaluated at one \emph{fixed rational} argument $1/b^{M}$; nothing is claimed for generic $q$. Whether
+denominator-only rescalings of a fixed, undilated triangular false theta at $q=1/2$ realize unbounded exact orders is not decided here
+(Section~\ref{sec:open}). Rational coefficient data are essential: if $c$ is allowed to be real, the construction fails (Remark~\ref{rem:real}).
+No statement concerns a benchmark constant.
+
+\section{The oriented residue automaton: proof of Theorem A}\label{sec:proofA}
+Let $\beta$ be an inverse of $b$ modulo $d$ ($\beta=0$ if $d=1$). List the \emph{jumps} $(n,h)$ in the order of their exponents
+$Q_h(n)$; for $n\ge n_1$ this is lexicographic order by $(n,h)$ and the exponents increase strictly.
+The \emph{head} after jump $(n,h)$ is
+\[
+ H_{n,h}=\sum_{(m,g)\le(n,h)}c_g(m)\,\beta^{Q_g(m)}\pmod d,
+\]
+the sum running over \emph{all} jumps up to and including $(n,h)$, with the earliest ones included. Let $\sigma_{n,h}\in\{\pm1\}$ be the sign of the next nonzero
+coefficient after $(n,h)$ in exponent order. (If all later coefficients vanish, $Y$ is rational; this case is excluded in
+Theorem~\ref{thm:A}.)
+
+\begin{lemma}[Periodicity]\label{lem:period}
+There are $n_1$ and $T\ge1$ such that $(H_{n+T,h},\sigma_{n+T,h})=(H_{n,h},\sigma_{n,h})$ for all $n\ge n_1$ and all $h$.
+\end{lemma}
+\begin{proof}
+An integer-valued polynomial $g$ satisfies $g(m+d\,r!)\equiv g(m)\pmod d$ where $r=\deg g$ (expand in binomial coefficients
+$\binom mi$ with $i\le r$). On each residue class $n\equiv r_0\pmod p$ the function $n\mapsto f_{h,r_0}(r_0+pm)$ is
+integer-valued in $m$, and $Q_h(n)\bmod o$ is periodic in $n$ since $Q_h$ is integer-valued of degree $2$. Hence the increments
+$\tau_{n,h}=c_h(n)\beta^{Q_h(n)}\bmod d$ are periodic in $n\ge n_0$ with a common period $P$. A nonzero polynomial has finitely
+many zeros and finitely many sign changes, so for large $n$ the vanishing pattern $[c_h(n)=0]$ and the signs of $c_h(n)$ are
+periodic as well, after enlarging $P$; this also makes $\sigma_{n,h}$ periodic. Therefore $H_{n+P,h}=H_{n,h}+\Delta$ with
+$\Delta\in\Z/d$ independent of $(n,h)$, and $T=Pd$ works since $d\Delta\equiv0$.
+\end{proof}
+
+For a clock $u\in\Z/o$ and a state $(H,\sigma)$ put $z=b^uH\bmod d$ and define the oriented site
+\[
+ \operatorname{site}(H,\sigma,u)=\begin{cases}1&z=0,\ \sigma=-1,\\ z/d&\text{otherwise.}\end{cases}
+\]
+Define the measure
+\begin{equation}\label{eq:nu}
+ \nu=\frac1{To}\sum_{\rho\in\Z/T}\ \sum_{h=1}^s\ \sum_{u\in\Z/o}\frac{\lambda_h}{2A}\ \delta_{\operatorname{site}(H_{\rho,h},\sigma_{\rho,h},u)},
+\end{equation}
+where $\rho$ stands for a row $n\ge n_1$ with $n\equiv\rho\pmod T$. It does not depend on the admissible choice of $T$.
+(\textit{Equivalent description:} the state is a uniform row class, the jump $h$ has probability $\lambda_h/2A$ and the clock is uniform.)
+
+\begin{lemma}[Dominance of the next term]\label{lem:dom}
+Let $e_1<e_2<\cdots$ be the exponents of the nonzero terms, with integer coefficients $\gamma_i\ne0$, and for $e_j\le t<e_{j+1}$ put
+$R_j(t)=\sum_{i>j}\gamma_ib^{t-e_i}$. There are $C,D$ with $|\gamma_i|\le C(1+e_i)^{D}$, and $j_0$, such that for $j\ge j_0$:
+$\operatorname{sign}R_j(t)=\operatorname{sign}\gamma_{j+1}$ and $|R_j(t)|\le2|\gamma_{j+1}|\,b^{-(e_{j+1}-t)}$. In particular, for every $L$ there is $K$ such that
+$|R_j(t)|<1/(db^L)$ whenever $t\le e_{j+1}-K\log(j+2)$ and $j\ge j_0$.
+\end{lemma}
+\begin{proof}
+Let $n$ be the row of the $(j{+}1)$st nonzero jump. Each row contains at most $s$ jumps, and consecutive nonzero exponents satisfy $e_{i+1}-e_i\ge\kappa n_i$ for some $\kappa>0$ and large $i$
+($n_i$ the row of the $i$th), so $\Delta_l:=e_{j+1+l}-e_{j+1}\ge\kappa nl$. Since $|\gamma_i|\le C(1+e_i)^D$ and $1+e_{j+1+l}\le(1+e_{j+1})(1+\Delta_l)$,
+\[
+ \sum_{l\ge1}|\gamma_{j+1+l}|\,b^{-\Delta_l}\le C(1+e_{j+1})^D\sum_{l\ge1}(1+\Delta_l)^Db^{-\Delta_l}\longrightarrow0,
+\]
+because $1+e_{j+1}\asymp n^2$ is polynomial in $n$ while the sum decays like $b^{-\kappa n}$ times a polynomial. As $|\gamma_{j+1}|\ge1$, the first term dominates in sign and size,
+giving the first two assertions. For the last one, $|\gamma_{j+1}|\le C'(j+2)^{D'}$, while $b^{-K\log(j+2)}=(j+2)^{-K\log b}$ is smaller than any fixed power once $K$ is large.
+\end{proof}
+
+\begin{lemma}[Reading a word]\label{lem:read}
+Let $L\ge1$. Write $x_t=\{b^tY\}$. For $e_j\le t<e_{j+1}$ with $t\le e_{j+1}-K\log(j+2)$, $K=K(L,d,b)$ large and $j$ large, the
+first $L$ digits of $x_t$ equal $J_L(\operatorname{site}(H,\sigma,t\bmod o))$, where $(H,\sigma)$ is the head and sign after the last jump $(n,h)$ with $Q_h(n)\le t$.
+\end{lemma}
+\begin{proof}
+All terms with exponent $\le t$ contribute integers $c\,b^{t-e}$ to $b^tY d$, with sum $\equiv b^tH\pmod d$ since $\beta$ inverts $b$. So
+$b^tY=\lfloor\cdot\rfloor+z/d+\varepsilon$ with $z=b^tH\bmod d$, $b^t$ depending only on $t\bmod o$, and $\varepsilon=R_j/d$ of the sign and size in
+Lemma~\ref{lem:dom}, chosen with $|\varepsilon|<1/(db^L)$. If $z\ne0$ then $z/d\notin b^{-L}\Z$ since $\gcd(b,d)=1$, so $|z/d-m/b^L|\ge1/(db^L)$ for
+all $m$, and $z/d+\varepsilon$ lies in the same $b$-adic cylinder of length $L$ as $z/d$, namely $\lfloor b^Lz/d\rfloor$. If $z=0$ then
+$x_t=\varepsilon>0$ has digits $0^L=J_L(0)$ when $\sigma=+1$, and $x_t=1+\varepsilon$ has digits $(b-1)^L=J_L(1)$ when $\sigma=-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(a)]
+\emph{Irrationality.} Suppose $Y=r/v$ with integers $r,v\ge1$. Take $t=e_j$. Then $b^tY-d^{-1}\sum_{e_i\le t}\gamma_ib^{t-e_i}=R_j(t)/d$. The left side lies in
+$v^{-1}\Z+d^{-1}\Z\subset(vd)^{-1}\Z$. By Lemma~\ref{lem:dom} the number $R_j(e_j)$ is nonzero and tends to $0$ as $j\to\infty$, since $e_{j+1}-e_j\to\infty$. A nonzero element of $(vd)^{-1}\Z$ has absolute value at least $1/(vd)$, a contradiction for large $j$.
+
+\emph{Frequencies.} Partition the shifts $t\ge Q_1(n_1)$ into \emph{segments} $[Q_h(n),Q_{h+1}(n))$ (with $Q_{s+1}(n)=Q_1(n+1)$) of length
+$g_h(n)=\lambda_hn+O(1)$; on a segment the head and sign are those after jump $(n,h)$. Call a shift \emph{exceptional} if it lies within $K\log(n+2)$
+of the next nonzero exponent: there are $O(\log(n+2))$ per segment. By Lemma~\ref{lem:read}, a non-exceptional shift in segment $(n,h)$
+with $t\equiv u\pmod o$ shows the word $J_L(\operatorname{site}(H_{n,h},\sigma_{n,h},u))$. On a segment each residue class of $t$ modulo $o$
+has $g_h(n)/o+O(1)$ shifts. Sum over the complete rows with $n\le M$; then $N=AM^2+O(M)$. A row class $\rho\bmod T$ and jump $h$ receive
+$\sum_{n\equiv\rho,\,n\le M}g_h(n)=\lambda_hM^2/(2T)+O(M)$ shifts, i.e.\ a share $\lambda_h/(2AT)+O(1/M)$ of $N$. The incomplete row costs $O(M)$,
+the exceptional shifts $O(M\log M)$, and the rounding $O(M)$. Dividing by $N$ gives (a) with error $O(\log N/\sqrt N)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(b)]
+There are at most $d+1$ sites, so at most $d+1$ words of each length have positive $\nu_L$-mass. Fix $L$. All but $O(\sqrt N\log N)$ shifts
+$t<N$ are non-exceptional; among the multiples of $L$ at most the same number are exceptional. The aligned block at a non-exceptional
+shift lies in the set $W_L$ of at most $d+1$ words. Hence the empirical distribution of the aligned $L$-blocks of the first $N$ digits has mass
+$1-O(L\log N/\sqrt N)$ on $W_L$ and its Shannon entropy $H_L(N)$ satisfies, by the Fano-type bound for a distribution with mass $1-\eta$ on a set of $d+1$ words, $H_L(N)\le\log2+\eta L\log b+\log(d+1)$ with $\eta=O(L\log N/\sqrt N)$. Dividing by $L\log b$ and taking
+$\limsup_N$ gives at most $\log(d+1)/(L\log b)$, which tends to $0$ as $L\to\infty$. By the block-entropy theorem of Bourke, Hitchcock and
+Vinodchandran \cite{bourke2005} (an \emph{External input}; the cited statements are for binary sequences and extend verbatim to a
+$b$-letter alphabet by normalizing with $\log b$, which has not been rechecked against the publisher's text),
+$\dim_{FS}Y\le\operatorname{Dim}_{FS}Y=\lim_{L}\limsup_NH_L(N)/(L\log b)=0$. A normal number has finite-state dimension $1$
+\cite{schnorrstimm1972,dai2004}, so $Y$ is not normal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(c)]
+Let $\mu_N$ be the empirical measure of $x_0,\dots,x_{N-1}$ on $[0,1)$ and write $\bar\nu$ for the image of $\nu$ on the circle $\R/\Z$
+(identifying $0$ and $1$), whose weights are $w_i$ at $i/d$. By the proof of (a), for each $\epsilon>0$ all but $o(N)$ points $x_t$ lie
+within $\epsilon$ of a site, and the site masses converge. Both the excess $\mu_N(I)-|I|$ and the deficit $|I|-\mu_N(I)$ of an interval $I\subset[0,1)$ are the excess
+of a circular arc (the deficit is the excess of the complementary arc, which may pass through $0\equiv1$). If an arc's $\epsilon$-thickening contains a
+set of $h$ cyclically consecutive atoms, it has length $\ge(h-1)/d-2\epsilon$ and $\mu_N$-mass $\le\sum w+o(1)$; so the excess is at most the displayed
+maximum plus $2\epsilon+o(1)$. Conversely thicken an optimal block of $h$ consecutive atoms by $\epsilon$ on each side; its mass is $\ge\sum w-o(1)$ and its length is
+$(h-1)/d+2\epsilon$. Let $N\to\infty$, then $\epsilon\to0$. The case $d=1$ has the single atom $w_0=1$ and gives $1$.
+\end{proof}
+
+\begin{remark}[Denominators sharing a prime with $b$]\label{rem:radix}
+If $d=d_0u$ with $\gcd(d_0,b)=1$ and $u\mid b^g$, then $b^gY=d_0^{-1}\sum(b^g/u)c_h(n)b^{-Q_h(n)}$ is admissible with denominator $d_0$.
+Shifting by $g$ digits does not change overlapping word frequencies, so Theorems~\ref{thm:A} and~\ref{thm:B}(a) hold with $d$ replaced by $d_0$.
+\end{remark}
+
+\section{Orders of normality: proof of Theorem B}\label{sec:proofB}
+\begin{proof}[Proof of Theorem~\ref{thm:B}(a)]
+Order $k$ forces every one of the $b^k$ words to have frequency $b^{-k}>0$. By Theorem~\ref{thm:A}(a) each word's frequency is the $\nu$-mass of the
+sites $s$ with $J_k(s)=w$, so each of the $b^k$ words is the image of at least one site of positive mass. There are $d+1$ sites, hence $b^k\le d+1$.
+The finite statement ``an emission map from $d+1$ sites with positive weights onto $b^k$ words forces $b^k\le d+1$'' is
+\texttt{oriented\_residue\_word\_ceiling} in the Lean module.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(b)]
+Put $d=b^k-1$, so $o=k$ (for $d=1$ the convention $o=1=k$ applies), $Q(n)=kn^2$ and $c(n)=-d$ if $(d+1)\mid n$ and $c(n)=1$ otherwise. All exponents are
+$\equiv0\pmod o$, so $\beta^{Q(n)}\equiv1\pmod d$ and the head after jump $n$ is $\sum_{i\le n}c(i)\bmod d$. In each period of $d+1$ indices
+the heads are $0,1,\dots,d-1,0$; this is \texttt{sharp\_head\_cycle}. The first zero is followed by the coefficient $+1$ (site $0$); the
+second is followed by $-d<0$ (site $1$). The row gap is $k(2n+1)$, $\lambda=2A=2k$, and the $d+1$ row classes of the period have equal share.
+Multiplication by $b^u$ permutes the interior residues $1,\dots,d-1$ and fixes the two oriented endpoints. So for every $u$ each of the $d+1$ sites
+receives mass $1/(d+1)=b^{-k}$ in $\nu$. Since $\lfloor b^ki/d\rfloor=\lfloor(d+1)i/d\rfloor=i$ for $0\le i<d$ and $J_k(1)=d$,
+the map $s\mapsto J_k(s)$ is a bijection from the sites onto the $b^k$ words, giving frequency $b^{-k}$ to each (\texttt{sharp\_oriented\_word\_uniformity}). By (a) of Theorem B no order
+$k+1$ is possible since $b^{k+1}>d+1$. For the discrepancy, $w_0=2/(d+1)$ and $w_i=1/(d+1)$ for $0<i<d$, so in Theorem~\ref{thm:A}(c) the term $h=1$, $i=0$ equals $2/(d+1)$. A block of $h\ge2$ atoms containing the atom $0$ has value at most $(h+1)/(d+1)-(h-1)/d=(2d-h+1)/(d(d+1))\le(2d-1)/(d(d+1))<2/(d+1)$, and a block not containing it has value at most $1/(d+1)$. So $D=2b^{-k}$.
+Together with (a) this proves minimality of $d=b^k-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(c)]
+Let $w$ be a cyclic de~Bruijn word of order $k$ over $\{0,\dots,b-1\}$: a cyclic word of length $M=b^k$ in which each word of length $k$ occurs exactly once as a cyclic window.
+Such words exist \cite{debruijn1946}: follow an Euler circuit of the directed graph whose vertices are the words of length $k-1$ and whose edges are the words of length $k$.
+Let $a$ be the integer with base-$b$ digits $w$ (leading zeros allowed), $0<a<d=b^M-1$ since $w$ is not constant. Then $a/d=0.\overline{w}$ and $1-a/d=0.\overline{\bar w}$
+where $\bar w$ is the digitwise complement $x\mapsto b-1-x$. The series $Y_k=(a/d)\varphi(-b^{-M})$ is admissible with $Q(n)=Mn^2$, and $b^M\equiv1\pmod d$ gives $\beta^{Q(n)}\equiv1$. The heads are
+$H_n=a(1+2\sum_{i=1}^n(-1)^i)=(-1)^na\pmod d$, the nonzero residues $\pm a$, never $0$ because $0<a<d$. Hence there is no orientation ambiguity: in even rows the
+shift $t$ reads the cyclic rotation of $w$ by $t\bmod M$ (the residue $b^ta\bmod d$ has expansion $0.\overline{\text{rotation}}$), and in odd rows it reads the rotation of $\bar w$, since the
+head is $-a\equiv d-a$. The row gap $M(2n+1)$ is a multiple of $M$, so each rotation occurs exactly $2n+1$ times per row, and even and odd rows have equal limiting share. Therefore the frequency of a word $v$ of length $k$ is
+$\tfrac12\cdot b^{-k}+\tfrac12\cdot b^{-k}$: it occurs once cyclically in $w$ and, as $\bar w$ is also a de~Bruijn word, once in $\bar w$. So $Y_k$ is $k$-normal. In a de~Bruijn word the word $0^k$ occurs exactly once cyclically, so $0^{k+1}$
+does not occur (it would contain $0^k$ at two consecutive starting positions); symmetrically $0^{k+1}$ does not occur in $\bar w$ because $(b-1)^k$ occurs once in $w$.
+So $0^{k+1}$ has frequency $0\ne b^{-(k+1)}$ and the exact order is $k$. By Theorem~\ref{thm:A}(b), $\operatorname{Dim}_{FS}Y_k=0$.
+\end{proof}
+
+\begin{proof}[Verification of Example~\ref{ex:orders}]
+For $a=3$, $M=4$, $w=0011$, $\bar w=1100$ (a rotation of $w$): the cyclic $3$-windows of $w$ and of $\bar w$ are $001,011,110,100$, each with weight $1/4$,
+and the $2$-windows are $00,01,11,10$. The sites are the orbit $\{1,2,4,3\}/5$ of the doubling map modulo $5$ with equal weights $1/4$, and the maximum in Theorem~\ref{thm:A}(c) is attained by the
+$h=4$ consecutive atoms $1,\dots,4$: $1-3/5=2/5$. (This finite law is \texttt{theta\_five\_*} in the Lean module.) For $a=1$, $d=15$: the words $0001$ and $1110$ have cyclic $3$-windows $\{000,001,010,100\}$ and $\{111,110,101,011\}$, so each $3$-word has frequency $1/8$; only eight $4$-windows occur.
+The sites are $\{1,2,4,8,14,13,11,7\}/15$ with weight $1/8$ each, and the maximum is $7/30$. The order is exactly $3$ since $0000$ is absent.
+For $23\varphi(-2^{-8})/255$ see \cite{repo41}; its discrepancy is $46/255$ (Finite certificate).
+\end{proof}
+
+\section{Joint laws: proof of Theorem C and Example~\ref{ex:joint}}\label{sec:proofC}
+\begin{lemma}\label{lem:weyl}
+Let $\alpha_1,\alpha_2>0$ with $\alpha_1/\alpha_2\notin\Q$, let $O\ge1$ and $u\in\Z$. Then $(\alpha_1\sqrt t,\alpha_2\sqrt t)\bmod1$ for $t\le N$, $t\equiv u\pmod O$ is equidistributed in $\mathbb T^2$.
+\end{lemma}
+\begin{proof}
+By Weyl's criterion \cite{weyl1916,kuipers1974} it suffices to show $\sum e(\lambda\sqrt t)=o(N)$ for $\lambda=m_1\alpha_1+m_2\alpha_2\ne0$, which holds for $(m_1,m_2)\ne(0,0)$ by irrationality of the ratio.
+Put $F(x)=e(\lambda\sqrt{u+Ox})$, so $|F'(x)|\ll x^{-1/2}$. First-order Euler--Maclaurin summation gives $\sum_{m\le X}F(m)=\int_0^XF+O(1+\int_0^X|F'|)=\int_0^XF+O(\sqrt X)$, and with $y=\sqrt{u+Ox}$ the integral is $\int e(\lambda y)\,(2y/O)\,dy=O(\sqrt X)$ by integration by parts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+(b) The two series are read on the same segments $(n,h)$ with the same exceptional sets (a union of two sets of $O(\log)$ per segment). The count in the proof of Theorem~\ref{thm:A}
+applies verbatim to the pair of states, with period $\operatorname{lcm}(T_1,T_2)$ and clock $u\bmod O$.
+
+(a) Fix a clock $u\bmod O$. For series $i$ put $v_i(t)=\sqrt{t/A_i}$. Solving $Q_h(n)=t$ gives $v_i=n+B_h/(2A_i)+O(1/n)$ at $t=Q_h(n)$. Hence the state $(\rho,h)$ of series $i$ at shift $t$ (row class $\rho\bmod T_i$ and jump $h$) is
+a step function $\Phi_i(v_i(t)\bmod T_i)$ up to boundary displacements $O(1/n)$, with the interval of $v\in[0,T_i)$ carrying state $(\rho,h)$ having length $(B_{h+1}-B_h)/(2A_i)=\lambda_h/(2A_i)$.
+By Lemma~\ref{lem:weyl} applied to $\alpha_i=1/(T_i\sqrt{A_i})$, whose ratio is irrational exactly when $A_1/A_2$ is not a rational square, the point $(v_1/T_1,v_2/T_2)\bmod1$ is equidistributed for $t\equiv u\pmod O$. The step functions have Jordan measurable
+pieces, and the $O(1/n)$ displacements and the exceptional shifts change counts by $o(N)$. So the joint law on the states, given $u$, is the product of the marginal state laws, i.e. $\nu_1^u\otimes\nu_2^u$ on the sites. Averaging over $u\in\Z/O$ gives $\nu_{12}$.
+\end{proof}
+
+\paragraph{Rectangle discrepancy.}
+Let $\mu_N$ be the empirical measure of the pairs $(x^{(1)}_t,x^{(2)}_t)\in[0,1)^2$ and $D^{(2)}_N=\sup_B|\mu_N(B)-|B||$ over boxes $B=[a,z)\times[c,e)$. Let $G_i$ be the sites
+$\{0,1/d_i,\dots,1\}$. For the limit measure $\nu_{12}$ let $B$ range over closed boxes with faces in $G_1\times G_2$ (coincident faces allowed) and $B^\circ$ be the interior with \emph{both} inequalities strict, even at $0$ and $1$. Then
+\[
+ \lim_ND^{(2)}_N=\max_B\max\{\nu_{12}(B)-|B|,\ |B|-\nu_{12}(B^\circ)\}.
+\]
+The proof is that of Theorem~\ref{thm:A}(c): all but $o(N)$ pairs lie within $\epsilon$ of a pair of sites; thickening a closed box by $\epsilon$ captures its sites and shrinking an open box excludes its boundary sites; the optimum is reached with faces at sites.
+(Upper bound: let faces of a competing box move inwards until they meet a site for the excess and outwards for the deficit.) This general statement is a \emph{Paper proof}; for the specific $4\times4$ grids below the finite maximization is the Lean statement \texttt{triangular\_pentagonal\_rectangle\_discrepancy} and the verifier replay.
+
+\paragraph{The triangular--pentagonal pair ($9/16$).}
+Take $b=2$, $d_1=d_2=3$, $o_1=o_2=2$, $O=2$. For $\Psi/3$ we have $A_1=1/2$, and for $U/3$ we have $A_2=3/2$, so $A_1/A_2=1/3$ is not a rational square and Theorem~\ref{thm:C}(a) applies.
+For $\Psi$ the head after row $n$ is $\sum_{i\le n}(-1)^i2^{-T_i}\bmod3$ with $2^{-1}\equiv-1$, giving the period $1,2,1,0$ in $n$, and the signs of the next coefficient are $-,+,-,+$.
+At the clock $u=0$ the sites are $1/3,2/3,1/3,0$, so $\nu_1^0=(1,2,1,0)/4$ on $(0,1/3,2/3,1)$. For $U$ the heads over $12$ rows with weights $2,1$ per row (total $36$)
+give $\nu_2^0=(1,5,2,4)/12$. Doubling exchanges the residues $1\leftrightarrow2$ and fixes $0$ and the endpoint, so $\nu_i^1$ is obtained by exchanging the middle two sites.
+The one-digit map is $J_1(s)=1$ iff $s\ge1/2$, i.e.\ sites $2/3,1$. The joint pair masses are
+$(2,3,1,2)/8$ for $(00,01,10,11)$. The marginal frequencies of the digit $1$ are $3/8$ for $\Psi/3$ and $5/8$ for $U/3$, so neither
+coordinate is simply normal. The mutual information is $\tfrac12\log_2\tfrac{16}{15}+\tfrac38\log_2\tfrac{24}{25}+\tfrac18\log_2\tfrac89>0$: indeed $p_{11}=1/4$ while $p_{1*}p_{*1}=15/64$. The maximum rectangle discrepancy over the $100$ grid boxes is $9/16$, attained as a deficit at the open unit square, which has $\nu_{12}$-mass $7/16$ (Lean: $486/864=9/16$).
+
+\paragraph{The Euler-derivative--pentagonal pair ($5/9$).}
+Take $b=2$, $d=3$ for both and the common exponents $Q_1=P_n^+$, $Q_2=P_{n+1}^-$ (so Theorem~\ref{thm:C}(b) applies, and the heads close after $12$ rows). The first coordinate has coefficients $c_h(n)=(-1)^{n+h-1}Q_h(n)$ (the factor $Q_h(n)$ is the exponent, from $D=q\,d/dq$). The value $(DE)(1/2)$ is negative, and its fractional part $\{Y\}=Y-\lfloor Y\rfloor$ is read; the proof of Theorem~\ref{thm:A} never uses the sign of $Y$. The second coordinate is $V$ with $c=((-1)^n,(-1)^n)$. Table~\ref{tab:rows} lists the two heads and signs after each of the $24$ jumps of one closed period.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{r|cccc|cccc}
+\toprule
+$n \bmod 12$ & \multicolumn{4}{c|}{after $P_n^+$ (weight $2$)} & \multicolumn{4}{c}{after $P_{n+1}^-$ (weight $1$)}\\
+ & $H_E$ & $\sigma_E$ & $H_V$ & $\sigma_V$ & $H_E$ & $\sigma_E$ & $H_V$ & $\sigma_V$\\
+\midrule
+0 & 0 & $-$ & 1 & $+$ & 1 & $-$ & 0 & $-$\\
+1 & 2 & $+$ & 2 & $-$ & 0 & $+$ & 0 & $+$\\
+2 & 2 & $-$ & 2 & $+$ & 2 & $-$ & 0 & $-$\\
+3 & 2 & $+$ & 1 & $-$ & 0 & $+$ & 0 & $+$\\
+4 & 2 & $-$ & 1 & $+$ & 1 & $-$ & 0 & $-$\\
+5 & 0 & $+$ & 2 & $-$ & 0 & $+$ & 0 & $+$\\
+6 & 0 & $-$ & 2 & $+$ & 2 & $-$ & 0 & $-$\\
+7 & 1 & $+$ & 1 & $-$ & 0 & $+$ & 0 & $+$\\
+8 & 1 & $-$ & 1 & $+$ & 1 & $-$ & 0 & $-$\\
+9 & 1 & $+$ & 2 & $-$ & 0 & $+$ & 0 & $+$\\
+10 & 1 & $-$ & 2 & $+$ & 2 & $-$ & 0 & $-$\\
+11 & 0 & $+$ & 1 & $-$ & 0 & $+$ & 0 & $+$\\
+\bottomrule
+\end{tabular}
+\caption{Heads $H$ modulo $3$ and next-term signs $\sigma$ for $DE$ (coordinate $E$) and $V$ at $q=1/2$ for rows $n\equiv0,\dots,11\pmod{12}$, taken from rows $24,\dots,35$.}\label{tab:rows}
+\end{table}
+At each clock $u\in\{0,1\}$ rotate both heads by $2^u$ and pair the sites; the mass in the $4\times4$ grid with sites $(0,1/3,2/3,1)^2$ is, times $72$,
+\[
+ \begin{pmatrix}12&4&4&0\\0&8&8&6\\0&8&8&6\\0&4&4&0\end{pmatrix}.
+\]
+Pushing through $J_1$ gives digit masses $(4,3,2,3)/12$ for $(00,01,10,11)$ with marginals $(7,5)/12$ and $(6,6)/12$: the second coordinate $V(1/2)/3$ is simply normal while the first has zero-frequency $7/12$, and the pair is not a product (mutual information
+$\tfrac13\log_2\tfrac87+\tfrac14\log_2\tfrac67+\tfrac16\log_2\tfrac45+\tfrac14\log_2\tfrac65>0$). The open unit square has $\nu_{12}$-mass $(8+8+8+8)/72=4/9$, so its deficit is $1-4/9=5/9$, and $5/9$ is the maximum over the $100$ grid boxes (\emph{Paper proof} with a \emph{Finite certificate}; not Lean-checked). The independent replay in the verification receipt reproduces the matrix and $5/9$ exactly.
+
+\medskip
+\noindent\textbf{Consequence.} A pair whose limiting joint digit-pair law is not the product of uniform laws is not jointly simply normal in base $2$. The two pairs above are of this type; this excludes joint uniformity of these pairs in base $2$ at the same argument. It does not decide any
+question about the marginals beyond what Theorem~\ref{thm:A} already computes, and it says nothing about other radices.
+
+\section{Remarks, limits and open questions}\label{sec:open}
+\begin{remark}[Real coefficients]\label{rem:real}
+Integrality of $c$ is essential. Take $x\in(0,1)$ normal in base $b$ and $c(n)=x/\sum_{i\ge0}b^{-i^2}$, a real constant. Then $\sum_{n\ge0}c\,b^{-n^2}=x$, which is normal and has no finite residue automaton. So no theorem of the kind above holds for real periodic coefficients.
+\end{remark}
+\begin{remark}[No ceiling for varying data, ceiling for fixed data]
+Theorem~\ref{thm:B} shows that the order of normality inside the admissible class is bounded by $\log_b(d+1)$ for fixed $d$ and unbounded as $d$ varies. So there is no universal finite ceiling on the exact order within this class.
+\end{remark}
+\begin{remark}[Where the irrational Euler frequency belongs]\label{rem:euler}
+For $F=E,E^3,\theta_3$ the classification of $P(D)F(1/b)/d$ at every denominator prime to $b$ is also within Theorem~\ref{thm:A} when $P(D)F$ is a \emph{single} series.
+The real number $(DE+D(E^3))(1/2)/3$ is a sum of two such series with \emph{different} exponent systems. There the merged exponent sequence interleaves two incommensurable square-root schedules, which is not of the form of Definition~\ref{def:admissible}: which of two nearby competing terms comes next, and hence the sign of the tail, depends on an irrational comparison. Its
+one-digit frequency $5/12+\sqrt3/72$ comes from a polygon-area comparison of the two competing terms and is not an instance of Theorem~\ref{thm:A}. It is therefore not proved here; see \cite{repo41}.
+\end{remark}
+\begin{remark}[Questions not settled]
+(i) The undilated triangular false theta $\sum(-1)^nq^{n(n+1)/2}$ at $q=1/2$ divided by a denominator $d$: the algorithm decides each $d$, but whether unbounded exact orders occur for this one function is open. (ii) Full normality of any $Y$ of this class is excluded by Theorem~\ref{thm:A}(b); order $k$ requires $d\ge b^k-1$. (iii) Whether the sharp series of Theorem~\ref{thm:B}(b) can be taken with coefficients of a classical modular form is not addressed.
+\end{remark}
+
+\section*{Reproduction and evidence}
+The Lean module is \repopin{NormalityChecker/ArithmeticSynthesis.lean}{here}; it was built with Lean $4.36.0$ and the audit printed the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only (repository verification receipt, Hail).
+Exact replays are in \repopin{scripts/phase41_qseries_automata_wildcard_astra.py}{\texttt{phase41\_\allowbreak{}qseries\_\allowbreak{}automata\_\allowbreak{}wildcard\_\allowbreak{}astra.py}} and
+\repopin{scripts/phase41_cross_track_exploitation_astra.py}{\texttt{phase41\_\allowbreak{}cross\_\allowbreak{}track\_\allowbreak{}exploitation\_\allowbreak{}astra.py}}; the accompanying \texttt{independent\_\allowbreak{}check.py} recomputes the headline examples from scratch.
+All finite checks of digit prefixes are finite measurements.
+
+\section*{Use of AI tools}
+This manuscript was produced in an AI-assisted research project. Large language models proposed conjectures and proof strategies, wrote the proofs and the text, implemented the exact computations and Lean~4 formalizations, searched the literature and reviewed drafts across several model providers.
+The repository owner directed the project and is responsible for its release. The Lean kernel checked the declarations identified above. The written proofs and literature comparisons have received AI review only. Independent human specialist review is outstanding.
+Cross-model review is not independent human peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

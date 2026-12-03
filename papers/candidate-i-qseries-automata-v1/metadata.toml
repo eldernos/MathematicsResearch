@@ -1,0 +1,49 @@
+id = "candidate-i-qseries-automata"
+title = "Exact Digit Laws and Arbitrary Finite Orders of Normality for Quadratic-Exponent q-Series"
+short_title = "Quadratic-exponent q-series automata"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-02
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11A63", "11B85", "68Q45", "05A05"]
+keywords = ["normal numbers", "finite orders of normality", "q-series", "theta functions", "finite-state dimension", "residue automata", "digit distributions"]
+registry_ids = ["GF-254", "GF-255", "GF-256", "GF-257"]
+barrier_ids = ["BA-124"]
+supersedes = ""
+# Source pin: the verified Phase 41 baseline. The Phase 42 branch tip that holds this manuscript carries
+# the same Lean and script sources (no change under NormalityChecker/ or scripts/ since b4c8865).
+research_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+lean_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+baseline_receipt = "343979cae3cd25d5fc50e4895a34ef37505b59a2"
+abstract = """
+Let Y = d^{-1} sum c(n) b^{-Q(n)} with b >= 2, d coprime to b, Q an integer-valued quadratic polynomial of positive
+leading coefficient and c an integer-valued quasipolynomial; examples are rational multiples of the dilated Jacobi function
+phi(-b^{-M}), of the triangular false theta function and of Euler's pentagonal series at q = 1/b, and their derivatives.
+The frequency of every base-b word in Y exists and is computed by a finite oriented residue automaton with at most d + 1
+output sites, and Y has finite-state dimension 0. If Y is normal of order k then b^k <= d + 1; the bound is sharp, the
+least denominator at order k is exactly b^k - 1, and every positive integer k is the exact order of a rational multiple of
+phi(-b^{-b^k}). Two series at one argument have an exact joint digit law, with extreme rectangle discrepancy 9/16 for the
+triangular and pentagonal false thetas and 5/9 for Euler's derivative and a second pentagonal series at q = 1/2. The finite
+automaton statements are kernel-verified; the transfer to the infinite series is a written proof. Existence of numbers of
+each finite order is classical."""
+
+[evidence]
+finite_automaton_laws = "Kernel-verified (NormalityChecker/ArithmeticSynthesis.lean, GF-254)"
+series_transfer = "Paper proof (GF-255, GF-257)"
+dimension_zero = "Paper proof with External input (block-entropy characterization of finite-state dimension)"
+joint_5_over_9 = "Paper proof with Finite certificate"
+finite_checks = "Finite certificate"
+lean_declarations = "NormalityChecker.ArithmeticSynthesis.oriented_residue_word_ceiling; sharp_head_cycle; sharp_oriented_word_uniformity; theta_five_*; euler_seventeen_*; triangular_pentagonal_*"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+priority = "PRIORITY_AND_READINESS.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Claude Sonnet 5.5 (Phase 42 agent W1-P1-Manuscript-CandI-Sonnet) drafted this manuscript from the Phase 41 proofs, re-derived the examples with an independent exact computation, compiled it on Hail and wrote the claim ledger."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."
