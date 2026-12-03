@@ -6,25 +6,25 @@
 
 ## §P6 release-readiness classification
 
-The classification scheme (A: ready for journal submission; B: ready for independent human specialist review; C: needs mathematical work first; D: not releasable) and the "§P5 package" below are defined in this file for Phase 42; the repository contains no earlier definition, and the owner may replace them.
+Vocabulary of `papers/CANDIDATES.md` (the same scale used by Candidates I and H): Category 2 targeted specialist review, Category 3 strong candidate for a future public preprint, Category 4 merits immediate release consideration. The "§P5 package" below is the Phase 42 package checklist; the owner may replace it. An earlier draft of this file used a private A/B/C/D scale; its "B" corresponds to Category 2 / gated Category 3 below, and the scale has been withdrawn in favour of the repository vocabulary.
 
-**Classification: B — ready for independent human specialist review; not ready for journal submission.**
+**Classification: Category 2 — ready for targeted independent human specialist review now; gated Category 3 (a strong candidate for a future public preprint only after the gates below). Not Category 4, and not ready for journal submission.**
 
-Reasons for B rather than A:
+Reasons for Category 2 / gated Category 3 rather than Category 4:
 
 1. No human specialist has read the proofs. The analytic part of Theorem A (local Gaussian factorial moments, Bonferroni truncation, Mertens-only arrival counts, limit interchange) and the Halász-type phase equidistribution used for the radix floors are written proofs with AI review only.
 2. Most journals that fit the topic restrict AI-generated mathematical content or require that the main ideas originate with the authors (see [submission policies](../submission/POLICIES.md): *Acta Arithmetica*, *Integers*, *Experimental Mathematics*, *Uniform Distribution Theory*). The AI-use disclosure of this paper would fail several of these rules as drafted. This is an owner decision, not a mathematical one.
 3. The priority search was not exhaustive (below).
 4. Granville–Soundararajan Cor. 1 was checked only in its arXiv text, not in the journal version.
 
-Reasons for B rather than C:
+Reasons it is nonetheless ready for targeted specialist review (Category 2) rather than needing mathematical work first:
 
 1. The principal theorems have complete written proofs; the finite carry, coefficient, block-floor and base-256 statements are kernel-verified; every finite certificate replays in exact arithmetic on two machines.
 2. Scope is stated precisely: the one-third law is an iterated limit, no fixed-`k` exact frequency is claimed, the conditional Poisson model is segregated, and the open range (binary `k ≤ 15`, squarefree `k ≤ 14`, `E_+(8)` in bases 2, 4, 8) is stated with its numerical ceilings.
 
-Reasons for B rather than D: there is no known error, and no result depends on an unverified external claim beyond classical estimates and Granville–Soundararajan Cor. 1.
+There is no known error, and no result depends on an unverified external claim beyond classical estimates and Granville–Soundararajan Cor. 1 (used only for the least-bit phase law; see the ledger).
 
-**What would move it to A:** one independent human reading of Section 4 (the one-third law) and Section 6 (radix floors), an exhaustive literature and priority search by a specialist, and an owner decision on venue and AI-authorship policy.
+**What would move it from gated Category 3 to an ungated public-preprint candidate:** one independent human reading of Section 4 (the one-third law) and Section 6 (radix floors), an exhaustive literature and priority search by a specialist, and an owner decision on venue and AI-authorship policy.
 
 ## One-page summary
 

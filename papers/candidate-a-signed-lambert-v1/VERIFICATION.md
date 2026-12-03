@@ -9,14 +9,14 @@ Cross-model review is not independent human peer review. Nothing below is a refe
 | Item | Result |
 |---|---|
 | Host | `ssh hail` (Linux, TinyTeX); no WSL |
-| Directory | clean `/tmp/phase42-canda-pdf`, removed after copying the PDF |
+| Directory | clean `/tmp/phase42-canda-repair` (rebuilt after the Campaign VIII cross-provider repair pass), removed after copying the PDF |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (`SOURCE_DATE_EPOCH=1796169600`, `TZ=UTC`) |
 | Pages | 14, US letter |
 | Undefined references / citations | 0 / 0 |
 | BibTeX | 11 entries, all cited, no warnings |
 | Overfull boxes | 0 |
 | Underfull boxes | 1 (badness 5345, front matter, cosmetic) |
-| `paper.pdf` SHA-256 | `4aa966ff38c63101571323705b841ee76e82b571c477867a58630f22a6ed97f5` |
+| `paper.pdf` SHA-256 | `a996c8f613572b9c2026e8b8005f8a9743631003060d1799a8bf3c965a2a28e1` (rebuilt after the repair pass; the previous digest `4aa966ff…97f5` is superseded) |
 
 The PDF was compiled on Hail from `paper.tex`, `byline.tex` and `references.bib` in this directory and copied back unchanged.
 
@@ -36,7 +36,7 @@ Kernel-verified declarations that the manuscript quotes. Line numbers are those 
 | Base-16 block costs and uniform floor | `JointArithmeticFrontiers.hexadecimal_block_costs`, `hexadecimal_uniform_block_floor` | 214, 221 |
 | Weighted block floors | `FrontierEscape.weighted_block_floors`, `weighted_block_floor_base32_opt` | 1410, 1422 |
 | Theorem C(d) | `Base256Lambert.normalIn_of_normalIn_pow`, `erdosBorweinPlusPow_not_normalIn_two_pow`, `erdosBorweinPlusPow_disjunctive_nonnormal`, `erdosBorweinPlus_eight_not_simplyNormal_base256` | 17, 36, 41, 559 |
-| Boundary flux and matching credit (BA-118) | `ArithmeticSynthesis.discrete_boundary_flux`, `source_boundary_flux`, `source_disjoint_matching_bound` | 1196, 1214, 1249 |
+| Theorem D(d): source-displacement boundary flux (summation by parts for the endpoint-count bound) and matching credit | `ArithmeticSynthesis.discrete_boundary_flux`, `source_boundary_flux`, `source_disjoint_matching_bound` | 1196, 1214, 1249 |
 | Companion `200/(411k)` inequality | `ArithmeticSynthesis.divisor_difference_binary_bound` | 1308 |
 
 **Kernel-verified.** The Phase 41 receipt reports that `Audit.lean` found standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`/`admit`, and that `lake env leanchecker NormalityChecker.ArithmeticSynthesis` passed. The `Base256Lambert` file has no external input.
@@ -45,7 +45,7 @@ Kernel-verified declarations that the manuscript quotes. Line numbers are those 
 
 ## Exact certificates
 
-`checks/replay_certificates.py` reproduces, in exact integer and `Fraction` arithmetic with no floating point, the finite identities quoted in the paper: the coefficient table, the cubic integral `3526006879/6936000000 > 1/2`, the two-state block-floor tables, the base-16 mean `33/16` against the arithmetic cost, the total-variation constant `> 0.009026563`, and the companion inequality `200/(411k) < 1/2` for `k = 1, …, 399`.
+`checks/replay_certificates.py` reproduces, in exact integer and `Fraction` arithmetic with no floating point, the finite identities quoted in the paper: the coefficient table, the cubic integral `3526006879/6936000000 > 1/2`, the two-state block-floor tables, the base-16 mean `33/16` (recomputed from scratch) and the total-variation inequality checked against the quoted `GF-231` certified arithmetic-cost bound `2.026393745` (a quoted input; its full prime-convolution certificate is in `scripts/phase40_signed_lambert_astra.py`), the total-variation constant `> 0.009026563`, and the companion inequality `200/(411k) < 1/2` for `k = 1, …, 399`.
 
 ```sh
 python3 -B checks/replay_certificates.py
@@ -66,7 +66,7 @@ These scripts were not re-run in W1-P3; their recorded Hail exit status is in th
 
 ## External inputs
 
-Mertens estimates; Halász 1968; Granville–Soundararajan 1999, Corollary 1 (arXiv HTML text read by the Phase 41 W2 audit, journal version not checked); Billingsley's Poisson–Dirichlet limit; Reitwiesner 1960. **External input**, used as stated.
+Mertens estimates; Halász 1968; Granville–Soundararajan 1999, Corollary 1 (arXiv HTML text read by the Phase 41 W2 audit, journal version not checked), used for the quantitative least-bit phase law in Theorem C and Theorem D(a)–(c) and not for the matching count or the `200/(411k)` companion bound; Billingsley's Poisson–Dirichlet limit; Reitwiesner 1960. **External input**, used as stated.
 
 ## Citations and links
 

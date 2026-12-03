@@ -1,6 +1,6 @@
 # Digit Asymmetry and Simple Nonnormality in Signed Lambert Series
 
-> **DRAFT ONLY. NOT SUBMITTED.** Submission to alphaXiv or anywhere else is an owner decision. The candidate's release classification is B in `../PRIORITY_AND_READINESS.md`.
+> **DRAFT ONLY. NOT SUBMITTED.** Submission to alphaXiv or anywhere else is an owner decision. The candidate's release classification in `../PRIORITY_AND_READINESS.md` is Category 2 (targeted specialist review now), gated Category 3, on the vocabulary of `papers/CANDIDATES.md`.
 
 **Christopher Anderson**, Independent Researcher
 
