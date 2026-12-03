@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 43"
+status_as_of = "Phase 44"
 category_count = 5
-record_count = 143
+record_count = 159
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -2316,9 +2316,265 @@ expansion_ids = ["EA-21"]
 benchmarks = ["BF-09", "BF-11"]
 target_property = "Exact binary normality order k ≥ 3 of the undilated Jacobi theta quotient φ(−1/2)/d for odd d."
 blocked_mechanism = "Denominators d whose peeled core has binary order o = ord_d(2) with small 2-adic valuation, and single-prime-chain denominators below the exhaustively scanned range."
-statement = "For the undilated quotient φ(−1/2)/d with odd d and 4 dividing o = ord_d(2), the least increment period is o/2 and any irreducible peeled core realizing binary normality order k ≥ 2 satisfies v_2(ord_d(2)) ≥ max(2, ⌈(k + 1)/2⌉); in particular no denominator with v_2(ord_d(2)) = 2 (this includes every composite built from the primes 5, 13, 29, 37, 41, 53, 61, … and arbitrary odd-order primes) attains binary normality order 4. Moreover order three forces an odd-order prime at the end of a prime-order chain and an odd number of representative rows with long runs, so every order-three denominator, if one exists, exceeds 10^6, while d = 164365 = 5·71·463 is the unique order-two denominator up to 200,000."
+statement = "For the undilated quotient φ(−1/2)/d with odd d and 4 dividing o = ord_d(2), the least increment period is o/2 and any irreducible peeled core realizing binary normality order k ≥ 2 satisfies v_2(ord_d(2)) ≥ max(2, ⌈(k + 1)/2⌉); in particular no denominator with v_2(ord_d(2)) = 2 (this includes every composite built from the primes 5, 13, 29, 37, 41, 53, 61, … and arbitrary odd-order primes) attains binary normality order 4. Moreover order three forces an odd-order prime at the end of a prime-order chain and an odd number of representative rows with long runs, so every order-three denominator, if one exists, exceeds 10^6, while d = 164365 = 5·71·463 is the least order-two denominator and the unique order-two closed surviving core in the finite scan through 10^6."
 witness_or_bound = "Exhaustive scans: 1,265 unpeelable odd cores with 4 dividing ord_d(2) up to 200,000 (927 irreducible), and 5876 candidates with 4362 closed tables through 10^6 where the only order-two core hit has P·o = 10,672,200 and B = 1,333,665 against 1,334,025 required for order three."
 bypass_conditions = "An odd denominator above 10^6 with v_2(ord_d(2)) at least 3, an odd-order prime terminating an even-order prime chain and the required odd run parity, or a dilated quotient φ(−2^(−h))/d (minimal odd denominators 5, 15, 255 for orders 2, 3, 4 in a free-numerator family, per GF-272)."
 evidence_level = "Paper proof"
 lean_scope = "none for the valuation floor and the order-three exclusion (Paper proof with Finite certificates in scripts/phase43_automata_discrepancy_gemini.py and scripts/phase43_exploitation_sol.py; the order-three exclusion was reviewed per R8-W3Exploitation-Gemini (Sound with repairs; the default 300,000 and extended 1,000,000 replays of commit 8d47f04 pass)); the factorization 164365 = 5·71·463 together with the primality of 5, 71 and 463 (R7 L-m3) and the order and half-period arithmetic are kernel-verified in NormalityChecker.IntrinsicDiscovery.theta_factorization, theta_multiplicative_order, theta_half_period_power and theta_half_period_drift (cross-provider AI review is not independent human peer review)."
 sources = ["notes/phase43/w1-automata-discrepancy-gemini.md", "notes/phase43/w3-cross-track-exploitation-sol.md", "notes/phase43/r4-review-ef-sol.md", "NormalityChecker/IntrinsicDiscovery.lean", "notes/phase43/r7-review-lean-engine-sonnet.md", "notes/phase43/r8-review-w3-exploitation-gemini.md"]
+
+[[barrier]]
+id = "BA-144"
+name = "Short-offset Taylor reflection fails at protected primes"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-303"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Obtaining binary balance of ln 2 by exact reflection of bounded-offset Taylor remainders."
+blocked_mechanism = "Pairing the scaled rational Taylor heads at n and n+h with exact complementary phases."
+statement = "A prime p in (n/2,n] with p > 4+5·2^h survives in the denominator of the sum. Thus no such pair has integral sum."
+witness_or_bound = "The excluded offsets eventually include every h ≥ 1 with 4+5·2^h ≤ n/2."
+bypass_conditions = "Use other approximants, approximate pairings with guards, or digit-only reflection."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.protected_prime_excludes_reflection. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/w1-classical-intrinsic-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-145"
+name = "Raw Taylor digit-mass budgets diverge on both complement sides"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-304"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Bounded binary digit mass for ln 2 or its complement via raw budgets."
+blocked_mechanism = "Separate packet popcounts without grouping or carry subtraction."
+statement = "The raw mass divided by the prefix length tends to infinity for each of the two positive Taylor representations."
+witness_or_bound = "For any K use K fixed packets with asymptotic slope 1/2 each (indices 3^k or 2^k, respectively)."
+bypass_conditions = "Group packets or prove substantial carry deductions."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/w1-balance-families-sonnet.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-146"
+name = "Vanishing circle error does not transfer first-order balance"
+category = "transfer_counterexample"
+registry_ids = ["GF-311"]
+expansion_ids = []
+benchmarks = []
+target_property = "Transfer of one-digit balance from circle approximations."
+blocked_mechanism = "Perfectly balanced rational models of polynomial denominator with vanishing circle error alone."
+statement = "For every rational 0 < κ < 1/2, SB-04 has a target with binary ones frequency 1/2−κ, balanced limiting model mean and wrap frequency κ."
+witness_or_bound = "Concatenate blocks with a bounded-run mixed part and a deliberate zero block. The positive approximation error is below 1/(n+1), with model denominators at most 4(n+1)."
+bypass_conditions = "Control the signed seam contribution or the boundary visits in addition to circle error."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-balance-families-sonnet.md", "notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/r5-review-sonnet-tracks-sol.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-147"
+name = "Bounded-offset unweighted packets miss large prime seeds"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-308"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Covering all native seeds by exact unweighted pole resets."
+blocked_mechanism = "A fixed layer-offset cap and normalized spread below the prime-axis radix factor."
+statement = "A binary packet with a prime seed q at offset d requires q ≤ K·K!, K=3^(d+1)−1. The analogous odd ternary packet uses K=5^(d+1)−1."
+witness_or_bound = "The q-part after clearing has nonzero highest local pole. With zero binary offset every q ≥ 5 is excluded."
+bypass_conditions = "Use weights or permit unbounded offsets or changed spread."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-finite-family-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-148"
+name = "The BC-26 factor 3/4 is incompatible with same-index integer-radix lanes"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-327"]
+expansion_ids = []
+benchmarks = ["BC-11", "BC-26", "BF-23"]
+target_property = "Same-index native representation of the 3/4 Taylor row for L(1, χ₁₂)."
+blocked_mechanism = "Finite lanes of rational-function weights times integer-base exponential factors with positive rational slopes."
+statement = "On an unbounded partition cell the slowest surviving exponential forces 3/4=b^(−r), impossible by its positive 3-adic valuation. The specified ln 10 correction with ratio 3/8 has the same obstruction."
+witness_or_bound = "The coefficient of the slowest rate has logarithm O(log j). Taking j-th roots identifies that rate."
+bypass_conditions = "Use the separate 1/3 representation of BC-26, or change the indexing or representation class."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-partitions-lambert-sol.md", "notes/phase44/r4-review-defghj-sonnet.md", "notes/phase44/s0-audit-phase43-sol.md", "notes/phase43/w1-partitions-sol.md"]
+
+[[barrier]]
+id = "BA-149"
+name = "Cap-two interval profiles and popcounts do not determine completed bias"
+category = "information_limitation"
+registry_ids = ["GF-326"]
+expansion_ids = []
+benchmarks = []
+target_property = "Determining the binary bias of a positive dyadic group sum."
+blocked_mechanism = "Using the overlap profile and individual group popcounts alone."
+statement = "The patterns (2,1^a,0,1^b) and (2,1^b,0,1^a) give opposite biases for a ≠ b and identical profiles and popcounts."
+witness_or_bound = "The frequencies are (a+1)/(a+b+2) and (b+1)/(a+b+2)."
+bypass_conditions = "Track the true carry at cuts or retain the column ordering."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.cap_two_popcounts_insufficient. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-partitions-lambert-sol.md", "notes/phase44/r4-review-defghj-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-150"
+name = "Seven-unit octal packets require wide negative-source displacement"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-329"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BC-39", "BF-18", "BF-26"]
+target_property = "Obtaining the required octal saving from negative mark-one packets of every length."
+blocked_mechanism = "A common bounded valuation-displacement band or a packing restricted to long packets."
+statement = "The necessary spread is at least 4k(L+3)−(3L+2), and the top triple alone needs 8k. At k=3 and L≥11 the density credit is at most 7/60, below the inherited budget."
+witness_or_bound = "Consecutive nominal sites give the sharp grid span. Single-source thresholds at stretch three are B(24) and B∗(25)."
+bypass_conditions = "Establish an arithmetic supply of shorter or other packets. A binary threshold also needs a binary transfer."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-partitions-lambert-sol.md", "notes/phase44/r4-review-defghj-sonnet.md"]
+
+[[barrier]]
+id = "BA-151"
+name = "Distinct reciprocal packet residues permit Weyl mean one"
+category = "information_limitation"
+registry_ids = ["GF-339"]
+expansion_ids = []
+benchmarks = ["BF-10"]
+target_property = "Cancellation of a reciprocal packet Weyl mean."
+blocked_mechanism = "Using the distinctness of the 6t residue shadows as the sole cancellation input."
+statement = "The explicit abstract starts have all 6t residues distinct and Weyl mean tending to one."
+witness_or_bound = "Take Q=2^(3t)+1 and start 1. The first and second halves are the positive and negative powers of two below 2^(3t), with total circle distance less than two."
+bypass_conditions = "Prove spread or cancellation for the actual starting residues."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-general-discovery-sol.md", "notes/phase44/r4-review-defghj-sonnet.md"]
+
+[[barrier]]
+id = "BA-152"
+name = "Divisibility-chain Lambert constants have universal finite-order caps"
+category = "actual_restriction"
+registry_ids = ["GF-342"]
+expansion_ids = []
+benchmarks = []
+target_property = "Normality in the defining radix of a divisibility-chain Lambert sum."
+blocked_mechanism = "Any choice of chain with every successive quotient an integer at least two."
+statement = "The sparse correction law uniformly precludes L-normality for L≥10 in radix 2, L≥6 in radix 3, L≥5 in radix 4 and L≥3 in radix 10, and precludes full normality for every defining radix."
+witness_or_bound = "The explicit cylinder counts have polylogarithmic prefix errors and doubly-exponential waiting lower bounds."
+bypass_conditions = "The obstruction uses the divisible chain and defining radix. Other radices and families are outside its scope."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-wildcard-sonnet.md", "notes/phase44/r5-review-sonnet-tracks-sol.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-153"
+name = "Fixed-prime native catalogues cannot cover infinitely many new prime indices"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-306"]
+expansion_ids = ["EA-01", "EA-04", "EA-15"]
+benchmarks = ["BC-08", "BC-09", "BC-24", "BC-26", "BF-23", "BF-24"]
+target_property = "Exact source coverage by a finite native catalogue."
+blocked_mechanism = "Fixed-prime-support lanes and finitely many exceptional indices."
+statement = "If infinitely many primes divide native indices, some such prime lies outside the finite union of all lane supports and exceptional index factors."
+witness_or_bound = "The 4 mod 8 BBP lane contains 4q for every odd prime q. The log, Dirichlet and Lambert rows give the other examples."
+bypass_conditions = "Admit varying prime support, use a different source, or change the coverage relation."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-finite-family-sol.md", "notes/phase44/w1-balance-families-sonnet.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-154"
+name = "First-order Stoneham cyclic descent vanishes on a degree-two slice"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-338"]
+expansion_ids = []
+benchmarks = ["BF-02"]
+target_property = "Proving retained denominators for every degree 2p^r at parameter two."
+blocked_mechanism = "First-order cyclic reduction to the degree-two mass modulo p."
+statement = "The degree-two mass M_2(y) vanishes on 3/2 ≤ y < 2. The normalized cuts for degree 2p^r range over the entire octave, so the first-order residue test encounters zero."
+witness_or_bound = "The unrestricted degree-two mass is one, and on that interval only the zero-deficit tuple of weight one is omitted."
+bypass_conditions = "Use higher congruences or a direct dyadic nonvanishing proof."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof for the vanishing obstruction. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-general-discovery-sol.md", "notes/phase44/r4-review-defghj-sonnet.md", "NormalityChecker/StonehamPolynomialRetention.lean", "notes/phase16/dyadic-stoneham.md", "notes/phase17/dyadic-stoneham-classification.md"]
+
+[[barrier]]
+id = "BA-155"
+name = "Finite-order radix-power transfer requires a phase hypothesis"
+category = "transfer_counterexample"
+registry_ids = ["GF-315"]
+expansion_ids = []
+benchmarks = []
+target_property = "Transferring fixed finite-order laws between b and b^m for m ≥ 2."
+blocked_mechanism = "Treating arbitrary overlapping frequencies as the phase-zero aligned law, or claiming more than the sharp downwards order."
+statement = "Order k in b^m forces base-b overlapping uniformity through (k−1)m+1, and this guarantee is sharp. No fixed base-b overlapping order forces simple normality in b^m."
+witness_or_bound = "A delayed copy biases the first window spanning the last phase across k+1 blocks. In the opposite direction a phase-tagged Euler circuit has uniform pooled words with a biased phase-zero first digit."
+bypass_conditions = "Control the necessary aligned phase law, or use the stated sharp transfer length."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-order-extension-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md"]
+
+[[barrier]]
+id = "BA-156"
+name = "Short dyadic partition deadlines force growing open-group overlap"
+category = "actual_restriction"
+registry_ids = ["GF-324"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Near-logarithmic positive partition deadlines under finite overlap."
+blocked_mechanism = "Uniformly bounded open-group capacity at every cut."
+statement = "For L+1 active consecutive records whose minima grow by at most a factor R per step, their first and last minima differ by at most a factor R^L. If M_N ≤ A N log₂ N (log₂ log₂ N)^β eventually, the liminf of Ω(N)(log A + β log(log₂ log₂ N))/log log N is at least one."
+witness_or_bound = "Use the maximum closing-record bound over the cut interval and the fixed-support lower bound from GF-287."
+bypass_conditions = "Allow growing capacity or a longer closing deadline."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.variable_overlap_record_bound. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-partitions-lambert-sol.md", "notes/phase44/r4-review-defghj-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-157"
+name = "Primitive-root Euler prime-power quotient obstruction"
+category = "actual_restriction"
+registry_ids = ["GF-334"]
+expansion_ids = ["EA-18", "EA-20"]
+benchmarks = ["BF-08", "BF-09"]
+target_property = "Second-order normality of binary Euler polynomial-operator quotients."
+blocked_mechanism = "Using primitive-root prime-power denominators to make every binary cylinder uniform."
+statement = "For binary primitive-root prime powers p^a with p ≡ 1 mod 4, every nonzero polynomial operator on Euler or Euler cube has a strict length-two interior-word deficit."
+witness_or_bound = "The prime-power grid formula and the zero-row weight give an explicit strict deficiency in the stated range."
+bypass_conditions = "Use denominators with a compensating nonzero-head contribution or a different clock."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-general-discovery-sol.md", "notes/phase44/r4-review-defghj-sonnet.md"]
+
+[[barrier]]
+id = "BA-158"
+name = "A reflection-invariant circle law can retain an integer-seam defect"
+category = "transfer_counterexample"
+registry_ids = ["GF-307"]
+expansion_ids = []
+benchmarks = []
+target_property = "Concluding collective mean carry balance from joint reflection symmetry."
+blocked_mechanism = "Testing only continuous reflection on the circle and exact seam hits."
+statement = "A normal component together with a sparse irrational lacunary component can give a reflection-invariant joint circle law, with no exact seam hits and carry defect mean −1/2."
+witness_or_bound = "Use X=Σ 2^(−2^k) and a normal A. The limiting joint law is Haar times the point mass at zero."
+bypass_conditions = "Control the signed seam neighborhood or its vanishing visitation density."
+evidence_level = "Paper proof"
+lean_scope = "Paper proof. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-finite-family-sol.md", "notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/w1-balance-families-sonnet.md", "notes/phase44/r5-review-sonnet-tracks-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-159"
+name = "Complement-invariant data cannot identify the sign of binary bias"
+category = "information_limitation"
+registry_ids = ["GF-311"]
+expansion_ids = []
+benchmarks = []
+target_property = "Inferring a directed binary frequency bias."
+blocked_mechanism = "A data map identical on a target and its complement."
+statement = "The two binary frequencies sum to one for complementary non-dyadic inputs. The same data therefore cannot distinguish the two bias directions whenever a biased example is admitted."
+witness_or_bound = "The kernel implication supplies the contradiction for any proposed directed conclusion invariant under complementation."
+bypass_conditions = "Include a complement-sensitive observable or conclude a bias magnitude."
+evidence_level = "Kernel-verified"
+lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.complement_bias_direction_barrier. Cross-provider AI review is not independent human peer review."
+sources = ["notes/phase44/w1-balance-families-sonnet.md", "notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/r5-review-sonnet-tracks-sol.md", "NormalityChecker/ArithmeticBalance.lean"]

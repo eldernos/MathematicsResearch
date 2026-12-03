@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 479
-count_representation_synthesis = 132
-count_transfer_tool = 90
-count_cancellation_rationalization = 65
-count_limitation = 69
-count_target_constant = 119
+total = 526
+count_representation_synthesis = 146
+count_transfer_tool = 104
+count_cancellation_rationalization = 68
+count_limitation = 77
+count_target_constant = 127
 count_not_presently_relevant = 4
 
 [[entry]]
@@ -2411,3 +2411,238 @@ reason = "Reciprocal Fermat constant 1 - R_(2,2): simple nonnormality, disjuncti
 id = "GF-299"
 category = "representation_synthesis"
 reason = "Offline arithmetic research engine integration: exact adapters, certificate replay, snapshot ingestion, schema-2 migration and the Phase 43 discovery example"
+
+[[entry]]
+id = "GF-300"
+category = "transfer_tool"
+reason = "A: Radix digit mass and the binary orbit mean. Finite radix digit mass is (b − 1) times the sum of the orbit phases plus initial phase minus terminal phase. Binary simple normality is equivalent to convergence of the phase mean to 1/2."
+
+[[entry]]
+id = "GF-301"
+category = "transfer_tool"
+reason = "A: Exact Taylor wraps and integer carries for the binary logarithm. For r_n the fractional part of the scaled Taylor head and e_n its scaled tail, the orbit equals r_n + e_n minus the positive wrap. The wrap occurs exactly when the actual phase is less than e_n and then forces a zero digit for n > 0. Rational carry symbols give an exact run-recovery rule."
+
+[[entry]]
+id = "GF-302"
+category = "limitation"
+reason = "A: Separation and abundance bounds for positive Taylor-wrap starts. If 2^H ≤ M + 1, positive wrap starts from M onward are separated by at least H + 1. On a finite interval at or beyond M the episode and total bounds count starts with the stated endpoint allowance."
+
+[[entry]]
+id = "GF-303"
+category = "limitation"
+reason = "A: Protected primes exclude short-offset Taylor reflection. Choose a prime p in (n/2,n] with p > 4 + 5·2^h. The two scaled Taylor heads at n and n+h have a protected p-pole in their sum. Bertrand's postulate gives simultaneous exclusion for all h ≥ 1 with 4 + 5·2^h ≤ n/2 eventually."
+
+[[entry]]
+id = "GF-304"
+category = "cancellation_rationalization"
+reason = "A: Two independent complement budgets and arithmetic digit-frequency examples. Independent upper budgets for completed binary mass on the two sides of x + (1 − x) = 1 yield the interval [1 − U⁻/N,U⁺/N]. Half budgets imply simple normality. A factorial base-four construction is simply normal and nonnormal. Square-index octal digits give binary ones frequency 1/3."
+
+[[entry]]
+id = "GF-305"
+category = "transfer_tool"
+reason = "A: Digit transfer from guarded local models. For covered length C, model balance error B and indicator mismatch bound E, the digit count lies between C/b − B − E and C/b + B + E + N − C. Full coverage and sublinear errors suffice for balance. Boundary visits and total circle error bound mismatches."
+
+[[entry]]
+id = "GF-306"
+category = "representation_synthesis"
+reason = "B: Finite native logarithm partitions and tagged source families. Factor each native index uniquely by its chosen prime axis and restrict layers by the lane congruence. Binary and ternary ln 2 each split into four infinite families, including a Stoneham core. The binary partition has a second normal smooth family and includes staggered seven-ray packets on a positive-density set of seeds."
+
+[[entry]]
+id = "GF-307"
+category = "cancellation_rationalization"
+reason = "B: Collective carry, reflected seams and pair-complement sums. The exact collective carry is the floor of the sum of component phases. Binary balance subtracts the average of that carry. Under reflection-invariance the seam correction is the signed difference between the two boundary masses. Pair-complement words are simply normal and have order two exactly when pair-type repeats have zero density."
+
+[[entry]]
+id = "GF-308"
+category = "limitation"
+reason = "A bounded-offset prime-seed obstruction for unweighted packets. A fixed layer-offset cap and normalized spread strictly below three exclude all sufficiently large prime seeds from exact unweighted binary logarithm reset packets. The highest local pole in the q-part cannot cancel."
+
+[[entry]]
+id = "GF-309"
+category = "transfer_tool"
+reason = "AB: Odd-period bias and cyclotomic balance of periodic models. An odd period T has bias at least 1/(2T). An even binary period has complementary halves exactly when its half-turn is −1 modulo the reduced odd denominator. The local order valuations give a prime-power criterion."
+
+[[entry]]
+id = "GF-310"
+category = "transfer_tool"
+reason = "Signed-digit orbit events and independent binary charges. With the repaired signed head, the nonzero signed digits are controlled by the half-open phase set [1/6,1/3) ∪ [2/3,5/6). Events are nonadjacent and can be charged separately to zeros and ones, giving a two-sided bound from an event-density lower bound."
+
+[[entry]]
+id = "GF-311"
+category = "limitation"
+reason = "Boundary wraps can defeat balanced circle models. For each rational 0 < κ < 1/2, SB-04 constructs a target with binary ones frequency 1/2−κ and perfectly balanced limiting dyadic model means. The positive error is below 1/(n+1), model denominators are at most 4(n+1), and the wrap frequency tends to κ. Complement-invariant data cannot choose a sign of bias."
+
+[[entry]]
+id = "GF-312"
+category = "transfer_tool"
+reason = "C: Stationary order extension as an endpoint contrast table. The two sliding lower marginals differ by at most an endpoint term. With fixed compatible lower marginals the next-order affine dimension is b^(k−2)(b−1)^2 for k ≥ 2. The nonlast endpoint cells reconstruct the entire table, with explicit error amplification."
+
+[[entry]]
+id = "GF-313"
+category = "transfer_tool"
+reason = "C: Anchored binary Walsh coordinates and order-two correlation. After fixing both lower marginals, the binary Walsh coefficients using both endpoints reconstruct the remaining word law. At order two, uniform lower marginals and zero endpoint correlation characterize the uniform table."
+
+[[entry]]
+id = "GF-314"
+category = "transfer_tool"
+reason = "C: Conditional zero-mean contrasts for arbitrary radix. Tensor products of zero-mean endpoint contrasts reconstruct the free cells of a stationary extension after the lower marginals are fixed."
+
+[[entry]]
+id = "GF-315"
+category = "transfer_tool"
+reason = "C: Finite-order transfer through powers, affine maps and quotient tiling. Uniformity at sufficiently many overlapping positions and all starting phases gives lower-order power-radix laws. In the original radix integer affine maps admit guarded finite-order estimates. Uniform independent quotient carry gives exact order preservation under the stated coprimality."
+
+[[entry]]
+id = "GF-316"
+category = "representation_synthesis"
+reason = "An irrational automatic example upgraded by multiplication by thirteen. Concatenate twelve-bit blocks spelling the integers 63 and 126 according to the Thue–Morse sequence. Multiplying by thirteen gives a uniform binary pair law. The preimage has exact order one and the image exact order two."
+
+[[entry]]
+id = "GF-317"
+category = "representation_synthesis"
+reason = "Exact order steps at every order and linear decision certificates. For k ≥ 2, two rotations of a de Bruijn word with a common nonzero seam vertex give exact order k under Thue–Morse block selection, with prefix frequency error at most b^k/N. The finite stationary-law decision procedure returns a rational witness, a dual certificate or an infeasibility certificate."
+
+[[entry]]
+id = "GF-318"
+category = "target_constant"
+reason = "D: Protected prime sections of actual classical digit windows. For ln 2 and L(1, χ₋₃), the prime-index Legendre quotients have a protected pole. Guarded post-clearing blocks contain linearly many distinct words in log₂ q with no complementary pair, where q is the odd reduced denominator after clearing."
+
+[[entry]]
+id = "GF-319"
+category = "target_constant"
+reason = "D: Actual logarithm transition windows from an odd-denominator Taylor recurrence. A recurrence for the exact odd residue of an adaptively truncated Taylor head supplies signed enclosures for actual binary transitions. The short guard certifies an infinite schedule at bounded multiplicative scales. Absolute Taylor enclosures also restrict the high pre-clearing residues of other heads."
+
+[[entry]]
+id = "GF-320"
+category = "target_constant"
+reason = "D: Protected quadratic, logarithmic, Padé, Apéry and Cahen schedules. Prime-index quadratic forms protect several log and arctangent combinations. A ternary BC-26 schedule clears logarithmic depth. Odd exponential Padé sections have precision-to-log-denominator ratio tending to two. Apéry and Cahen recurrences supply separate protected prime sections, and Pell and reciprocal Fibonacci sections give guarded approximation inputs."
+
+[[entry]]
+id = "GF-321"
+category = "target_constant"
+reason = "D: Hybrid full and smooth growing logarithm heads. For the binary and ternary native logarithm families, adding any subset of smooth seeds through (log N)^A to the admissible consecutive head preserves discrepancy O((log N)^(−δ)) for fixed A > 1 and 0 < δ < 1/4. Taking all eligible seeds gives positive limiting retention at this scale."
+
+[[entry]]
+id = "GF-322"
+category = "target_constant"
+reason = "D: Strict binary upper discrepancy is equivalent to positive lower transition density. For any binary orbit, D⁺ < 1 holds exactly when the lower transition density is positive, equivalently when the lower mean of the distance to the nearest integer is positive. The same positivity can be tested through guarded rational windows of comparable successive lengths and negligible clearing."
+
+[[entry]]
+id = "GF-323"
+category = "representation_synthesis"
+reason = "Elementary sixth-power subset-sum banks and positive partition deadlines. A short extrapolation and prime-divisor count give twisted scalar banks of maximum cofactor O((log p)^6(log log p)^2) on a wider multiplicative interval. Colored allocation yields a positive dyadic ln 2 partition closing by O(N(log N)^6(log log N)^5)."
+
+[[entry]]
+id = "GF-324"
+category = "limitation"
+reason = "Variable overlap needed for near-logarithmic deadlines. For L+1 active consecutive records whose minima grow by at most a factor R per step, their first and last minima differ by at most a factor R^L. If M_N ≤ A N log₂ N (log₂ log₂ N)^β eventually, the liminf of Ω(N)(log A + β log(log₂ log₂ N))/log log N is at least one."
+
+[[entry]]
+id = "GF-325"
+category = "cancellation_rationalization"
+reason = "EF: Simultaneous depth drops with any fixed even number of tied atoms. For any fixed even number of deepest atoms and any fixed number of disjoint packets, CRT and shallower completion realize prescribed binary depth drops. With four tied deepest atoms, a 17-atom completed witness has native depth 2059 and reduced depth 2058."
+
+[[entry]]
+id = "GF-326"
+category = "limitation"
+reason = "EF: Cap-two profiles and packet popcounts allow opposite digit bias. The positive dyadic patterns (2,1^a,0,1^b) with a,b ≥ 1 have the same support profile and packet popcounts for a fixed a+b. Their completed one-frequency is (a+1)/(a+b+2). Swapping a and b reverses a strict bias when a ≠ b."
+
+[[entry]]
+id = "GF-327"
+category = "representation_synthesis"
+reason = "Selective unsplit localization and the BC-26 radix distinction. An original clean helper row u b^(−dn)/n with the specified units permits whole-row localization for a positive alphabet whose remaining unretained primary denominators are O(N). A different BC-26 Taylor row of rate 3/4 cannot be a finite catalogue of same-index integer-radix lanes with positive rational slopes. Its rate 1/3 representation fits."
+
+[[entry]]
+id = "GF-328"
+category = "transfer_tool"
+reason = "EF: Genuine binary Lambert carries from weighted boundary flux. For leftward transports of binary units, the actual column count equals the nominal count plus the first difference of boundary flux. The carry is the floor of the geometric nominal tail plus one half of the geometric flux tail minus one half of the present flux. A linear flux envelope gives exact finite floor brackets."
+
+[[entry]]
+id = "GF-329"
+category = "limitation"
+reason = "EF: Physical displacement and supply obstructions for the seven-unit octal packet. A negative mark-one packet of length parameter L at stretch k needs displacement spread at least 4k(L+3)−(3L+2), including 8k for the top triple. At stretch three, a source-disjoint packing using L ≥ 11 earns at most 7/60 per octal digit."
+
+[[entry]]
+id = "GF-330"
+category = "transfer_tool"
+reason = "EF: One Fejér-weighted Fourier projection tests signed binary first-order balance. Under the inherited seam and absolute mark estimates, one iterated Fejér-weighted imaginary projection gives a necessary and sufficient test for convergence of the one-frequency and for simple normality. True aliases are retained inside the finite arithmetic tail."
+
+[[entry]]
+id = "GF-331"
+category = "transfer_tool"
+reason = "EF: Raw collisions control fixed-order completed binary entropy. A two-way collision comparison with a carry cutoff bounds every fixed-order completed entropy defect for a stationary joint prefix law of critical E∗(2). A raw log collision deficit o(w) along unbounded widths forces a fair completed cluster law, and fairness gives an O(log w) raw deficit."
+
+[[entry]]
+id = "GF-332"
+category = "representation_synthesis"
+reason = "GHJ: Minimal polynomials and joint laws of mixed-clock frequencies. A finite linear-dependence algorithm computes the minimal polynomial of each algebraic word frequency. Rationality of one oriented zero-site mass tests rationality of all frequencies. Two least-degree clocks with prescribed rational sign densities and an independently uniform higher-degree head realize explicit families."
+
+[[entry]]
+id = "GF-333"
+category = "representation_synthesis"
+reason = "GHJ: Prime-power drift reduction for fixed undilated theta quotients. A descending-prime pass computes the drift core. At 3^a with a ≥ 2 the local drift vanishes. The order-two core 164365 supports the specified order-preserving lifts."
+
+[[entry]]
+id = "GF-334"
+category = "target_constant"
+reason = "Euler prime-power obstructions and completed-tail balance reduction. If b generates the units modulo an odd prime power p^a and b^k divides p−1, each Euler or Euler-cube polynomial operator has the length-k uniform word law mixed with positive mass on the two constant words. Binary simple normality is equivalent to equality of the two oriented zero masses. Signed polygonal subsequences realize rational splits, and actual Euler-square balance reduces to a signed preceding-gap limit."
+
+[[entry]]
+id = "GF-335"
+category = "transfer_tool"
+reason = "GHJ: Increment-clock histograms, affine and joint laws. Local edit sums determine all word frequencies and approximate limiting discrepancy at arbitrary precision. Rational affine transformations and aligned or coprime increment clocks have the stated marginal or joint laws. The substitution endpoint test uses a certified cylinder floor."
+
+[[entry]]
+id = "GF-336"
+category = "representation_synthesis"
+reason = "GHJ: Composite Kempner ladders and periodic Stern or Gould weights. For every a ≥ 1, K_(3,2)/(2·163^a) has exact ternary order four, and K_(3,8)/(2·487^a) has exact order five in radix 3 and order one in radix 243. Dyadic periodic weights of arbitrary period for the Stern and Gould clocks admit an exact criterion at moduli coprime to six."
+
+[[entry]]
+id = "GF-337"
+category = "representation_synthesis"
+reason = "GHJ: Exact discrepancy of the positive Gould clock at every odd denominator. At odd d=3^e m with 3 coprime to m, the limiting extreme discrepancy is 1/(2^e m), and the binary zero-frequency is 1/2 + 1/(2^(e+1)m)."
+
+[[entry]]
+id = "GF-338"
+category = "representation_synthesis"
+reason = "Stoneham retention in degree 256 and two infinite degree-four descents. For odd construction radix and parameter two, degree 256 and degrees 4p^r for r ≥ 0 and p in {616318177,164511353} meet the retained-denominator criterion. The generic transfer then gives normality of every rational polynomial of each listed degree evaluated at the Stoneham number."
+
+[[entry]]
+id = "GF-339"
+category = "limitation"
+reason = "GHJ: Distinct reciprocal packet residues can have Weyl means tending to one. There are abstract admissible reciprocal packet starts with all 6t residues distinct whose Weyl mean tends to one. Pairwise distinct shadows cannot by themselves imply cancellation."
+
+[[entry]]
+id = "GF-340"
+category = "transfer_tool"
+reason = "Rationally related cap-M clocks and an almost-sure rate. Under the cap-M continued-fraction measure assumptions, simultaneous analytic observables sampled at floor(λ_i n)+h_i for positive rational λ_i are jointly uniform if each same-effective-base group has no nonzero constant rational combination. Fixed nonzero Weyl frequencies decay almost surely as O(N^(−1/2+ε))."
+
+[[entry]]
+id = "GF-341"
+category = "representation_synthesis"
+reason = "Exact digit laws of polynomial phases and ternary cubic order four. For an irrational leading coefficient α and degree d, the limiting digit law depends only on b,d and the fractional part of d!α. At d+1 distinct offsets, uniformity holds exactly when a primitive relation coefficient is divisible by b. Degree p^a in radix p gives uniformity through at least d+⌊d/2⌋. Every such ternary cubic has exact order four. The limiting orbit measure has an exact polytope formula and its discrepancy is computable by radix-grid enclosures under the algebraic input hypothesis."
+
+[[entry]]
+id = "GF-342"
+category = "representation_synthesis"
+reason = "W2: Divisibility-chain Lambert reflection, sparse word laws and nonnormality. For 2 ≤ a_1 and a_(j+1)/a_j an integer ≥ 2, the Lambert sum of 1/(b^a_j−1) has a reflected prefix controlled by its b-adic ruler column series and the level counter. Local corrections give exact word frequencies with O_L(log² N) counting error. The limit has a full-measure set of Hausdorff dimension zero. Universal finite-order caps imply nonnormality in the defining radix."
+
+[[entry]]
+id = "GF-343"
+category = "target_constant"
+reason = "W2: Outward exact discrepancies for divisibility-chain Lambert examples. At word depth 120 and correction cutoff 105, the finite rational enclosure of D_∞(R_(2,2);2) is [0.211806683357029269532497753, 0.211806683357029269532497755]. The same discrepancy holds for the reflected reciprocal Fermat orbit by GF-298. Four other outward enclosures are in the proof note."
+
+[[entry]]
+id = "GF-344"
+category = "representation_synthesis"
+reason = "T: Offline proof-accessibility frontiers, exact adapters and resource recovery. Finite regression fixtures cover stationary order constraints and dual replay, balance/phase and native source checks, exact nullspace enumeration, bounded resumable work, private SQLite snapshots and loopback reporting."
+
+[[entry]]
+id = "GF-345"
+category = "target_constant"
+reason = "X: Exact undilated theta tables at 1001155 and 1001755. Exact half-period replays at cap 250000 give zero drift, equal one-bit counts and unequal two-bit counts for both denominators. The two-bit counts are (20046186636,20045866264,20045866264,20046186636) and (20070421884,20069700616,20069700616,20070421884), respectively."
+
+[[entry]]
+id = "GF-346"
+category = "representation_synthesis"
+reason = "V: Dependency-aware verification and Hail execution receipts. The verifier inventories reverse Lean and script dependencies, reuses trusted receipts under conservative keys, and exposes dev, integration and full tiers. The documented Hail trials report exact executed and reused check counts and Linux process-group timeout cleanup."

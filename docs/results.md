@@ -186,13 +186,40 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-289](#gf-289) | Universal mixed-degree multi-clock algebraic digit-frequency theorem: every higher-degree polynomial-exponent series has computable exact word frequencies, and every algebraic degree D ≥ 2 is realized by two clocks | Written proof |  |
 | [GF-290](#gf-290) | Undilated theta and Euler operators: minimal binary order-2 denominator 164365 for φ(−1/2)/d, an infinite order-2 family, order-3 exclusion through 10^6 and the universal Euler zero-row obstruction | Written proof |  |
 | [GF-291](#gf-291) | Exact discrepancies of the Period-Doubling, Mephisto Waltz, Tribonacci and Baum–Sweet constants and the Sturmian plateau separation P_2 ⊊ P_3 via the algorithmic finite-depth endpoint criterion | Written proof |  |
-| [GF-292](#gf-292) | Universal fiber-holonomy equidistribution principle and the odd-denominator scaling dichotomies for Rudin–Shapiro, Period-Doubling and Mephisto Waltz constants (including the odd divisors of b ± 1) | Written proof |  |
+| [GF-292](#gf-292) | Universal fiber-holonomy equidistribution principle and the odd-denominator scaling dichotomies for Rudin–Shapiro, Period-Doubling and Mephisto Waltz constants (including odd divisors of b + 1 and odd prime divisors of b − 1) | Written proof |  |
 | [GF-293](#gf-293) | All-radix two-clock Kempner–Mahler constants of every exact order, prime-power primitive-root lifting, signed, weighted and undilated Stern clocks, and the all-modulus classification of Gould's sequence | Written proof |  |
 | [GF-294](#gf-294) | Critical squarefree Lambert value D⁺(E∗(2); 2) ≤ 0.994137369 by directed shorter-path discrepancy transfer, O(log(w + 2)) collision-entropy gap between raw and completed digits, and cap-M mixed-radix window laws | Written proof |  |
 | [GF-295](#gf-295) | Octal signed pricing: for every L ≥ 0 an (L + 4)-source packet of span 3L + 2 saves seven units as a whole while every proper subset saves zero | Written proof |  |
 | [GF-296](#gf-296) | Two-term discrepancy gaps for powers of lacunary series: 1 − D_N = (T^(k+1) − 2k T^k log T + O(T^k))/(N k! (log λ)^k log b) and second-order shell-rearrangement sensitivity (−4 versus −2) | Written proof |  |
 | [GF-297](#gf-297) | Increment-doubling words: the digits of Σ 1/(b^(c^n) − 1) follow a prefix recursion with increment in place of complement, a counter law, carry-free tails and an exact 2-adic ruler digit frequency | Written proof |  |
-| [GF-298](#gf-298) | Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary digit frequency 0.53701…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d | Written proof |  |
+| [GF-298](#gf-298) | Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary ones frequency 0.462989…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d | Written proof |  |
+| [GF-300](#gf-300) | Radix digit mass and the binary orbit mean | Lean |  |
+| [GF-301](#gf-301) | Exact Taylor wraps and integer carries for the binary logarithm | Lean |  |
+| [GF-304](#gf-304) | Two independent complement budgets and arithmetic digit-frequency examples | Lean + written deduction |  |
+| [GF-305](#gf-305) | Digit transfer from guarded local models | Lean + written deduction |  |
+| [GF-309](#gf-309) | Odd-period bias and cyclotomic balance of periodic models | Lean + written deduction |  |
+| [GF-310](#gf-310) | Signed-digit orbit events and independent binary charges | Lean + written deduction |  |
+| [GF-312](#gf-312) | Stationary order extension as an endpoint contrast table | Lean + written deduction |  |
+| [GF-313](#gf-313) | Anchored binary Walsh coordinates and order-two correlation | Lean |  |
+| [GF-314](#gf-314) | Conditional zero-mean contrasts for arbitrary radix | Lean + written deduction |  |
+| [GF-315](#gf-315) | Finite-order transfer through powers, affine maps and quotient tiling | Written proof |  |
+| [GF-316](#gf-316) | An irrational automatic example upgraded by multiplication by thirteen | Lean + written deduction |  |
+| [GF-317](#gf-317) | Exact order steps at every order and linear decision certificates | Written proof |  |
+| [GF-325](#gf-325) | Simultaneous depth drops with any fixed even number of tied atoms | Lean + written deduction |  |
+| [GF-328](#gf-328) | Genuine binary Lambert carries from weighted boundary flux | Written proof |  |
+| [GF-330](#gf-330) | One Fejér-weighted Fourier projection tests signed binary first-order balance | Written proof |  |
+| [GF-331](#gf-331) | Raw collisions control fixed-order completed binary entropy | Written proof |  |
+| [GF-332](#gf-332) | Minimal polynomials and joint laws of mixed-clock frequencies | Written proof |  |
+| [GF-333](#gf-333) | Prime-power drift reduction for fixed undilated theta quotients | Written proof |  |
+| [GF-334](#gf-334) | Euler prime-power obstructions and completed-tail balance reduction | Written proof |  |
+| [GF-335](#gf-335) | Increment-clock histograms, affine and joint laws | Written proof |  |
+| [GF-336](#gf-336) | Composite Kempner ladders and periodic Stern or Gould weights | Written proof |  |
+| [GF-337](#gf-337) | Exact discrepancy of the positive Gould clock at every odd denominator | Lean + written deduction |  |
+| [GF-338](#gf-338) | Stoneham retention in degree 256 and two infinite degree-four descents | Written proof |  |
+| [GF-340](#gf-340) | Rationally related cap-M clocks and an almost-sure rate | Written proof |  |
+| [GF-341](#gf-341) | Exact digit laws of polynomial phases and ternary cubic order four | Lean + written deduction |  |
+| [GF-342](#gf-342) | Divisibility-chain Lambert reflection, sparse word laws and nonnormality | Lean + written deduction |  |
+| [GF-343](#gf-343) | Outward exact discrepancies for divisibility-chain Lambert examples | Exact computation |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -244,6 +271,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-263](#gf-263) | Phase 41 exact-arithmetic synthesis toolbox extension: structured-reservoir, signed-matching, packed-residue-audit, cellwise-annihilator, qseries-automaton and cross-app-sweep actions | Exact computation |  |
 | [GF-281](#gf-281) | Phase 42 exact-arithmetic synthesis toolbox extension: log-identity, log-pareto, log-dual, dyadic-packet, quadratic-word-law, coupled-recoding, stern-residues and kempner-mahler actions | Exact computation |  |
 | [GF-299](#gf-299) | Offline arithmetic research engine and its Phase 43 discovery example: exact adapters, certificate replay, snapshot ingestion and schema-2 migration | Exact computation |  |
+| [GF-344](#gf-344) | Offline proof-accessibility frontiers, exact adapters and resource recovery | Exact computation |  |
+| [GF-345](#gf-345) | Exact undilated theta tables at 1001155 and 1001755 | Exact computation |  |
+| [GF-346](#gf-346) | Dependency-aware verification and Hail execution receipts | Exact computation |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -458,7 +488,16 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-283](#gf-283) | Exact pre-clearing numerator recurrences for logarithm families, common-translation masking of difference data and a density below 10^(-6) of low-depth cutoffs for the 24-node ln 2 approximants | Written proof |  |
 | [GF-284](#gf-284) | Classical Legendre digit windows: positive post-clearing slack 1.27 log_2 q_n for ln 2 and 1.136 log_2 q_n for L(1, χ₋₃) in every prime-power radix, linearly many distinct words after clearing, and quadratic reciprocal-Fibonacci windows | Written proof |  |
 | [GF-287](#gf-287) | Sharpened positive dyadic partition deadline N (log N)^4 (log log N)^14/(log log log N)^9, small-order and joint prime-power banks of widths (log p)^(3+θ) and (log Q)^(4S+4), and the cap-K Pareto schedule with matching necessary exponent K/(K−1) | Written proof |  |
-| [GF-288](#gf-288) | Sharp reduced-depth cancellation with M_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups | Written proof |  |
+| [GF-288](#gf-288) | Sharp reduced-depth cancellation with E_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups | Written proof |  |
+| [GF-306](#gf-306) | Finite native logarithm partitions and tagged source families | Lean + written deduction |  |
+| [GF-307](#gf-307) | Collective carry, reflected seams and pair-complement sums | Lean + written deduction |  |
+| [GF-318](#gf-318) | Protected prime sections of actual classical digit windows | Lean + written deduction |  |
+| [GF-319](#gf-319) | Actual logarithm transition windows from an odd-denominator Taylor recurrence | Lean + written deduction |  |
+| [GF-320](#gf-320) | Protected quadratic, logarithmic, Padé, Apéry and Cahen schedules | Written proof |  |
+| [GF-321](#gf-321) | Hybrid full and smooth growing logarithm heads | Written proof |  |
+| [GF-322](#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Written proof |  |
+| [GF-323](#gf-323) | Elementary sixth-power subset-sum banks and positive partition deadlines | Written proof |  |
+| [GF-327](#gf-327) | Selective unsplit localization and the BC-26 radix distinction | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -489,6 +528,14 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-202](#gf-202) | Collective cancellation of individually normal components (all proper subsums normal) without individual determinism | Written proof |  |
 | [GF-247](#gf-247) | Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) | Written proof |  |
 | [GF-252](#gf-252) | All-period octal separate-source price obstruction: any universal separate-source lower test uses at most 98 percent of the arithmetic budget; pair matching saves more than 2.01 × 10⁻²⁸ per octal digit | Written proof |  |
+| [GF-302](#gf-302) | Separation and abundance bounds for positive Taylor-wrap starts | Lean |  |
+| [GF-303](#gf-303) | Protected primes exclude short-offset Taylor reflection | Lean + written deduction |  |
+| [GF-308](#gf-308) | A bounded-offset prime-seed obstruction for unweighted packets | Lean + written deduction |  |
+| [GF-311](#gf-311) | Boundary wraps can defeat balanced circle models | Lean + written deduction |  |
+| [GF-324](#gf-324) | Variable overlap needed for near-logarithmic deadlines | Lean + written deduction |  |
+| [GF-326](#gf-326) | Cap-two profiles and packet popcounts allow opposite digit bias | Lean + written deduction |  |
+| [GF-329](#gf-329) | Physical displacement and supply obstructions for the seven-unit octal packet | Written proof |  |
+| [GF-339](#gf-339) | Distinct reciprocal packet residues can have Weyl means tending to one | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -3642,14 +3689,14 @@ Fix integer radix b ≥ 2 and factor every integer d ≥ 1 coprime to b uniquely
 
 **Evidence:** Written proof
 
-(1) Linear independence: for distinct primes p_1, …, p_s and r ≥ 2, [ℚ(p_1^(1/r), …, p_s^(1/r)) : ℚ] = r^s (Besicovitch's theorem, proved here by Kummer theory and cyclotomic ramification). (2) Universal theorem: for finitely many eventually strictly increasing integer-valued polynomial exponents Q_i(n) = A_i n^(r_i) + B_i n^(r_i−1) + … + C_i with r_i ≥ 2, rational quasipolynomial coefficients, finitely many initial exceptions and a rational constant, after clearing every denominator and absorbing radix primes into a base-b shift, every overlapping or arithmetic-progression word frequency exists and is computed by exact arithmetic in a real radical field, using subleading polynomial splitting (all sub-clusters contribute to the modular head increment while only the lexicographically minimal surviving sub-cluster sets the density-one tail sign); every nonconstant word has a frequency in the radical field and order-by-order normality is decidable. (3) Attainable degrees: for every r ≥ 2 and b ≥ 2 the two-clock series −S_1^(r)(1/b) + S_2^(r)(1/b), with S_a^(r)(q) = Σ_{n ≥ 1} q^(a n^r), has exact maximal-digit frequency (and frequency of (b−1)^L for all L ≥ 1) equal to 1 − 2^(−(1+1/r)), a root of 2^(r+1)(1 − x)^r − 1 = 0 of exact algebraic degree r; in particular −S_1^(3)(1/2) + S_2^(3)(1/2) has the cubic binary one-frequency 1 − (1/4)·4^(1/3), breaking the multiquadratic 2^k-degree ceiling of GF-272. Hence every integer algebraic degree D ≥ 2 is attained by exactly two clocks, and power spectra r^k are realized.
+(1) Linear independence: for distinct primes p_1, …, p_s and r ≥ 2, [ℚ(p_1^(1/r), …, p_s^(1/r)) : ℚ] = r^s (Besicovitch's theorem, proved here by odd-primary Kummer theory and the real quadratic tower). (2) Universal theorem: for finitely many eventually strictly increasing integer-valued polynomial exponents Q_i(n) = A_i n^(r_i) + B_i n^(r_i−1) + … + C_i with r_i ≥ 2, rational quasipolynomial coefficients, finitely many initial exceptions and a rational constant, after clearing every denominator and absorbing radix primes into a base-b shift, every overlapping or arithmetic-progression word frequency exists and is computed by exact arithmetic in a real radical field, using subleading polynomial splitting (all sub-clusters contribute to the modular head increment while only the lexicographically minimal surviving sub-cluster sets the density-one tail sign); every word other than the two extreme constant words has rational frequency. All frequencies lie in the lowest surviving degree’s ratio field. Order-by-order normality is decidable. (3) Attainable degrees: for every r ≥ 2 and b ≥ 2 the two-clock series −S_1^(r)(1/b) + S_2^(r)(1/b), with S_a^(r)(q) = Σ_{n ≥ 1} q^(a n^r), has exact maximal-digit frequency (and frequency of (b−1)^L for all L ≥ 1) equal to 1 − 2^(−(1+1/r)), a root of 2^(r+1)(1 − x)^r − 1 = 0 of exact algebraic degree r; in particular −S_1^(3)(1/2) + S_2^(3)(1/2) has the cubic binary one-frequency 1 − (1/4)·4^(1/3), breaking the multiquadratic 2^k-degree ceiling of GF-272. The least number of clocks needed to realize each algebraic degree D ≥ 2 is two. The separate power-spectrum construction realizes r^k using an unramified-prime argument.
 
-**Scope.** Paper proof (Wave I Track E reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed)) with kernel-verified ingredients clock_eisenstein, clock_root_minpoly and clock_frequency_minpoly in NormalityChecker/IntrinsicDiscovery.lean (the Eisenstein irreducibility of X^r − 2 type polynomials and the minimal-polynomial statement for the frequency; audited in root Audit.lean). External inputs: standard Kummer radical-subgroup correspondence and unramifiedness of primes not dividing r in ℚ(ζ_r) (linear independence of real r-th roots), Bertrand's postulate (Eisenstein irreducibility of X^r − r! only). Finite certificates in scripts/phase43_automata_discrepancy_gemini.py (exact radical arithmetic replays at several degrees, 34,766 default exact checks across Tracks E and F). Exact frequencies of Euler-power coefficients (GF-290) and any normality statement for a named classical constant are not claimed; no benchmark status changes. Priority relative to Besicovitch (1940) and Boreico (2008) for the independence statement is attribution only. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. Cross-provider AI review is not independent human peer review.
+**Scope.** Paper proof (Wave I Track E reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed)) with kernel-verified ingredients clock_eisenstein, clock_root_minpoly and clock_frequency_minpoly in NormalityChecker/IntrinsicDiscovery.lean (the Eisenstein irreducibility of X^r − 2 type polynomials and the minimal-polynomial statement for the frequency; audited in root Audit.lean). External inputs: standard Kummer radical-subgroup correspondence for the odd-primary part of real radical independence, completed by a real quadratic tower. Unramifiedness away from r in ℚ(ζ_r) enters the separate power-spectrum construction. Bertrand's postulate enters the Eisenstein proof for X^r − r! only. Finite certificates in scripts/phase43_automata_discrepancy_gemini.py (exact radical arithmetic replays at several degrees, 34,766 default exact checks across Tracks E and F). Exact frequencies of Euler-power coefficients (GF-290) and any normality statement for a named classical constant are not claimed; no benchmark status changes. Priority relative to Besicovitch (1940) and Boreico (2008) for the independence statement is attribution only. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. Cross-provider AI review is not independent human peer review.
 
 - **Lean:** [`clock_eisenstein`](../NormalityChecker/IntrinsicDiscovery.lean#L765) · [`clock_root_minpoly`](../NormalityChecker/IntrinsicDiscovery.lean#L789) · [`clock_frequency_minpoly`](../NormalityChecker/IntrinsicDiscovery.lean#L797)
 - **Fully qualified:** `NormalityChecker.IntrinsicDiscovery.clock_eisenstein`, `NormalityChecker.IntrinsicDiscovery.clock_root_minpoly`, `NormalityChecker.IntrinsicDiscovery.clock_frequency_minpoly`
 - **Proof:** [w1-automata-discrepancy-gemini.md](../notes/phase43/w1-automata-discrepancy-gemini.md) · [r4-review-ef-sol.md](../notes/phase43/r4-review-ef-sol.md) · [r7-review-lean-engine-sonnet.md](../notes/phase43/r7-review-lean-engine-sonnet.md)
-- **External inputs:** A. S. Besicovitch (1940, J. London Math. Soc.) and Boreico (2008) linear independence of real radicals via Kummer theory and cyclotomic ramification. Bertrand's postulate (Eisenstein irreducibility of X^r − r! only).
+- **External inputs:** A. S. Besicovitch (1940, J. London Math. Soc.) and Boreico (2008) linear independence of real radicals. The proof uses Kummer theory and a real quadratic tower. Cyclotomic unramifiedness is used for the separate power-spectrum construction. Bertrand's postulate (Eisenstein irreducibility of X^r − r! only).
 - **Computation:** [phase43_automata_discrepancy_gemini.py](../scripts/phase43_automata_discrepancy_gemini.py)
 - **Related:** [GF-272](#gf-272) · [GF-290](#gf-290) · [GF-293](#gf-293)
 
@@ -3659,9 +3706,9 @@ Fix integer radix b ≥ 2 and factor every integer d ≥ 1 coprime to b uniquely
 
 **Evidence:** Written proof
 
-(1) Half-period forcing: for the undilated Jacobi theta quotient φ(−1/2)/d with odd d and o = ord_d(2) divisible by 4, the least increment period is o/2, and any irreducible peeled core of binary normality order k ≥ 2 has v_2(ord_d(2)) ≥ max(2, ⌈(k + 1)/2⌉); in particular no denominator with v_2(ord_d(2)) = 2 attains binary normality order 4. (2) Minimal order-2 witness: among all 1 ≤ d ≤ 200,000 there is a unique denominator of binary normality order at least 2, namely d = 164365 = 5·71·463 with ord_5(2) = 4, ord_71(2) = 35, ord_463(2) = 231, o = 4620, half-period 2310, half-period drift 0 modulo d and all exact two-bit counts equal to 2,668,050 on the 10,672,200 oriented sites, resolving the composite-denominator question left open in GF-272; an infinite family of order-2 denominators follows from the same half-period mechanism. (3) Order three: every denominator of binary normality order 3 for φ(−1/2)/d, if one exists, is greater than 10^6 (candidates: 1862 through 3·10^5 and 5876 through 10^6, with 4362 closed tables; the only order-2 core hit has P·o = 10,672,200 and B = 1,333,665 versus the 1,334,025 order three would require). (4) Universal zero-row obstruction: for every nonzero integer polynomial P (of any degree), b ≥ 2 and d ≥ 3 coprime to b, the head cycle of P(D)E(1/b)/d and P(D)E(1/b)^3/d closes modulo d and the zero-head row has strictly positive asymptotic weight (at least 1/(3L) and 1/L for L = 2 lcm(d, ord_d(b))); at b = 2, d = 5 every nonzero head has exact 01-frequency 1/4 while the zero row contributes none, so f_01(P(D)E(1/2)/5; 2) < 1/4 and f_01(P(D)E(1/2)^3/5; 2) < 1/4 for every nonzero P, excluding binary order-2 normality at d = 5 (BA-139, BA-143).
+(1) Half-period forcing: for the undilated Jacobi theta quotient φ(−1/2)/d with odd d and o = ord_d(2) divisible by 4, the least increment period is o/2, and any irreducible peeled core of binary normality order k ≥ 2 has v_2(ord_d(2)) ≥ max(2, ⌈(k + 1)/2⌉); in particular no denominator with v_2(ord_d(2)) = 2 attains binary normality order 4. (2) Minimal order-2 witness: the least denominator of binary normality order at least 2 for the numerator-one undilated quotient is d = 164365 = 5·71·463 with ord_5(2) = 4, ord_71(2) = 35, ord_463(2) = 231, o = 4620, half-period 2310, half-period drift 0 modulo d and all exact two-bit counts equal to 2,668,050 on the 10,672,200 oriented sites, resolving the composite-denominator question left open in GF-272; binary shifts and drift-equivalent lifts give further order-two denominators, including 328730 and 821825. The family 2^j·5^a·71·463·M has order two for j ≥ 0, a ≥ 1 and M supported on even-order primes at least 13. (3) Order three: every denominator giving binary normality order at least 3 for the numerator-one undilated φ(−1/2)/d, if one exists, is greater than 10^6 (candidates: 1862 through 3·10^5 and 5876 through 10^6, with 4362 closed tables; the only order-2 core hit has P·o = 10,672,200 and B = 1,333,665 versus the 1,334,025 order three would require). (4) Universal zero-row obstruction: for every nonzero integer polynomial P (of any degree), b ≥ 2 and d ≥ 3 coprime to b, the head cycle of P(D)E(1/b)/d and P(D)E(1/b)^3/d closes modulo d over L branch indices, with 2L event rows for E and L for E³ and the zero-head row has strictly positive asymptotic weight (at least 1/(3L) and 1/L for L = 2 lcm(d, ord_d(b))); at b = 2, d = 5 every nonzero head has exact 01-frequency 1/4 while the zero row contributes none, so f_01(P(D)E(1/2)/5; 2) < 1/4 and f_01(P(D)E(1/2)^3/5; 2) < 1/4 for every nonzero P, excluding binary order-2 normality at d = 5 (BA-139, BA-143).
 
-**Scope.** Paper proof (Wave I Track E reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed); the Wave II/III order-three exclusion from W3-Exploitation-Sol was reviewed per R8-W3Exploitation-Gemini (Sound with repairs; the default 300,000 replay and the extended 1,000,000 replay of commit 8d47f04 both pass, with the unique order-two hit d = 164365 and no order-three denominator)) with kernel-verified arithmetic ingredients theta_factorization, theta_multiplicative_order, theta_half_period_power, theta_half_period_drift, euler_zero_row, five_order_two_excluded and euler_five_order_two_excluded in NormalityChecker/IntrinsicDiscovery.lean (the factorization 164365 = 5·71·463, the multiplicative orders, the half-period identities and the zero-row and d = 5 exclusion lemmas; audited in root Audit.lean). Finite certificates in scripts/phase43_automata_discrepancy_gemini.py (exhaustive scan d ≤ 200,000 with 1,265 unpeelable odd cores, Euler-operator scans at d ∈ {3, 5, 9, 15}) and scripts/phase43_exploitation_sol.py (extended scan through 10^6). Exact normality orders at least 3 for undilated φ(−1/2)/d across all d, existence of an order-3 denominator beyond 10^6 and intrinsic digit laws for E(1/2)^2 and E(1/2)^4 remain Open; no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. After R7 L-m3 theta_factorization also states that 5, 71 and 463 are prime; the order-two count, the exhaustive scan, the exact two-bit counts and the asymptotic order-two conclusion are Paper proof and Finite certificate, not Lean statements. euler_five_order_two_excluded is a presentational wrapper of five_order_two_excluded (R7 L-m5). Cross-provider AI review is not independent human peer review.
+**Scope.** Paper proof (Wave I Track E reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed); the Wave II/III order-three exclusion from W3-Exploitation-Sol was reviewed per R8-W3Exploitation-Gemini (Sound with repairs; the default 300,000 replay and the extended 1,000,000 replay of commit 8d47f04 both pass. The extended scan through one million has one order-two closed surviving core, 164365, and excludes order at least three for every denominator in the range by binary shift and drift reduction)) with kernel-verified arithmetic ingredients theta_factorization, theta_multiplicative_order, theta_half_period_power, theta_half_period_drift, euler_zero_row, five_order_two_excluded and euler_five_order_two_excluded in NormalityChecker/IntrinsicDiscovery.lean (the factorization 164365 = 5·71·463, the multiplicative orders, the half-period identities and the zero-row and d = 5 exclusion lemmas; audited in root Audit.lean). Finite certificates in scripts/phase43_automata_discrepancy_gemini.py (exhaustive scan d ≤ 200,000 with 1,265 unpeelable odd cores, Euler-operator scans at d ∈ {3, 5, 9, 15}) and scripts/phase43_exploitation_sol.py (extended scan through 10^6). Exact normality orders at least 3 for undilated φ(−1/2)/d across all d, existence of an order-3 denominator beyond 10^6 and intrinsic digit laws for E(1/2)^2 and E(1/2)^4 remain Open; no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. After R7 L-m3 theta_factorization also states that 5, 71 and 463 are prime; the order-two count, the exhaustive scan, the exact two-bit counts and the asymptotic order-two conclusion are Paper proof and Finite certificate, not Lean statements. euler_five_order_two_excluded is a presentational wrapper of five_order_two_excluded (R7 L-m5). Cross-provider AI review is not independent human peer review.
 
 - **Lean:** [`theta_factorization`](../NormalityChecker/IntrinsicDiscovery.lean#L627) · [`theta_multiplicative_order`](../NormalityChecker/IntrinsicDiscovery.lean#L640) · [`theta_half_period_power`](../NormalityChecker/IntrinsicDiscovery.lean#L657) · [`theta_half_period_drift`](../NormalityChecker/IntrinsicDiscovery.lean#L1336) · [`euler_zero_row`](../NormalityChecker/IntrinsicDiscovery.lean#L584) · [`five_order_two_excluded`](../NormalityChecker/IntrinsicDiscovery.lean#L600) · [`euler_five_order_two_excluded`](../NormalityChecker/IntrinsicDiscovery.lean#L616)
 - **Fully qualified:** `NormalityChecker.IntrinsicDiscovery.theta_factorization`, `NormalityChecker.IntrinsicDiscovery.theta_multiplicative_order`, `NormalityChecker.IntrinsicDiscovery.theta_half_period_power`, `NormalityChecker.IntrinsicDiscovery.theta_half_period_drift`, `NormalityChecker.IntrinsicDiscovery.euler_zero_row`, `NormalityChecker.IntrinsicDiscovery.five_order_two_excluded`, `NormalityChecker.IntrinsicDiscovery.euler_five_order_two_excluded`
@@ -3675,7 +3722,7 @@ Fix integer radix b ≥ 2 and factor every integer d ≥ 1 coprime to b uniquely
 
 **Evidence:** Written proof
 
-Extending the Finite-Depth Extremal-Endpoint Principle of GF-279 to an algorithmic criterion (a uniquely ergodic subshift with injective radix map, atomless pushforward and a preimage-contraction inequality has cylinder floor m(L) ≥ b^(−(L−1)) for all L > L_0, with L_0 effectively computable): (1) Period-Doubling δ_b = Σ_{k ≥ 1} (−1)^(k−1)/(b^(2^k) − 1): m(2) = 1/3, the floor L_0 is 3 at b = 2 and 1 for b ≥ 3, the 2-adic extremizers are M_n = v_2(3n + 2) mod 2 and m_n = v_2(3n + 1) mod 2, and D_∞(δ_b; b) = 1 − (π_b(M) − π_b(m)) is a Jacobsthal Mahler series with D_∞(δ_2; 2) ∈ [0.407904180793, 0.407904180794] and D_∞(δ_3; 3) ∈ [0.637957526148, 0.637957526149]. (2) Mephisto Waltz M_b (fixed point of 0 ↦ 001, 1 ↦ 110): exact binary normality order 2 at Dim_FS = 0 (all four 2-bit words have frequency 1/4, the 3-bit frequencies are (1, 2, 1, 2, 2, 1, 2, 1)/12), and D_∞(M_b; b) = (b − 2)/(b − 1) + 2 π_b(m_MW) for every b ≥ 2. (3) Tribonacci Θ_b (b ≥ 3): D_∞ has a two-regime phase transition at b = 7, with hybrid algebraic-transcendental values at b = 3, 4, 5, 6 (enclosures 0.4725421685 (b = 3), 0.5745744774 (b = 4), 0.6315935495 (b = 5), 0.6681154052 (b = 6), each to ten digits) and the exact rational value 1 − 2/b for every b ≥ 7. (4) Baum–Sweet B_b (non-primitive degenerate boundary): D_∞(B_b; b) = 1 exactly. (5) Sturmian plateau: with P_b the set of irrational slopes α with D_∞(x_(α,b); b) = 1 − 1/b, one has P_b ⊆ P_(b′) for 2 ≤ b ≤ b′; the silver mean √2 − 1 lies in P_b for every b ≥ 2; and √3 − 1 satisfies D_∞(x_(√3−1,2); 2) > 0.515392279 > 1/2 while D_∞(x_(√3−1,b); b) = 1 − 1/b for every b ≥ 3, so P_2 ⊊ P_3 and bounded partial quotients do not force membership in P_2.
+Extending the Finite-Depth Extremal-Endpoint Principle of GF-279 to an algorithmic criterion (a uniquely ergodic subshift with injective radix map, atomless pushforward and a preimage-contraction inequality has cylinder floor m(L) ≥ b^(−(L−1)) for all L > L_0, with a proposed L_0 certified by a finite seed range and explicit bounds verifying the eventual preimage and amplification inequalities): (1) Period-Doubling δ_b = Σ_{k ≥ 1} (−1)^(k−1)/(b^(2^k) − 1): m(2) = 1/3, the floor L_0 is 3 at b = 2 and 1 for b ≥ 3, the 2-adic extremizers are M_n = v_2(3n + 2) mod 2 and m_n = v_2(3n + 1) mod 2, and D_∞(δ_b; b) = 1 − (π_b(M) − π_b(m)) is a Jacobsthal Mahler series with D_∞(δ_2; 2) ∈ [0.407904180793, 0.407904180794] and D_∞(δ_3; 3) ∈ [0.637957526148, 0.637957526149]. (2) Mephisto Waltz M_b (fixed point of 0 ↦ 001, 1 ↦ 110): exact binary normality order 2 at Dim_FS = 0 (all four 2-bit words have frequency 1/4, the 3-bit frequencies are (1, 2, 1, 2, 2, 1, 2, 1)/12), and D_∞(M_b; b) = (b − 2)/(b − 1) + 2 π_b(m_MW) for every b ≥ 2. (3) Tribonacci Θ_b (b ≥ 3): D_∞ has a two-regime phase transition at b = 7, with hybrid algebraic-transcendental values at b = 3, 4, 5, 6 (enclosures 0.4725421685 (b = 3), 0.5745744774 (b = 4), 0.6315935495 (b = 5), 0.6681154052 (b = 6), each to ten digits) and the exact rational value 1 − 2/b for every b ≥ 7. (4) Baum–Sweet B_b (non-primitive degenerate boundary): D_∞(B_b; b) = 1 exactly. (5) Sturmian plateau: with P_b the set of irrational slopes α with D_∞(x_(α,b); b) = 1 − 1/b, one has P_b ⊆ P_(b′) for 2 ≤ b ≤ b′; the silver mean √2 − 1 lies in P_b for every b ≥ 2; and √3 − 1 satisfies D_∞(x_(√3−1,2); 2) > 0.515392279 > 1/2 while D_∞(x_(√3−1,b); b) = 1 − 1/b for every b ≥ 3, so P_2 ⊊ P_3 and bounded partial quotients do not force membership in P_2.
 
 **Scope.** Paper proof with Finite certificates (Wave I Track F reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed); 232 exact checks in verify_track_f1_extremal_discrepancies of scripts/phase43_automata_discrepancy_gemini.py covering finite cylinder trees at b = 2, 3, 4, depth-40 Sturmian rotation cuts, interval certificates over ℚ(ψ) for the Tribonacci root ψ and Jacobsthal prefixes). No Lean declaration is attached. External inputs: Bourke–Hitchcock–Vinodchandran (2005, Thm. 5.10) for Dim_FS = 0, and the transcendence commentary (Mahler 1929, Ferenczi–Mauduit 1997, Adamczewski–Bugeaud 2007 Thms. 1.1 and 1.3, Büchi–Bruyère in Allouche–Shallit 2003) is commentary only. Lebesgue measure and Hausdorff dimension of the binary Sturmian 1/2-plateau P_2, exact closed forms for Φ_b/d (non-uniform Fibonacci substitution) and normality of the reciprocal of each constant remain Open. Priority is provisional pending human specialist literature review. Cross-provider AI review is not independent human peer review.
 
@@ -3686,11 +3733,11 @@ Extending the Finite-Depth Extremal-Endpoint Principle of GF-279 to an algorithm
 
 <a id="gf-292"></a>
 
-### GF-292 · Universal fiber-holonomy equidistribution principle and the odd-denominator scaling dichotomies for Rudin–Shapiro, Period-Doubling and Mephisto Waltz constants (including the odd divisors of b ± 1)
+### GF-292 · Universal fiber-holonomy equidistribution principle and the odd-denominator scaling dichotomies for Rudin–Shapiro, Period-Doubling and Mephisto Waltz constants (including odd divisors of b + 1 and odd prime divisors of b − 1)
 
 **Evidence:** Written proof
 
-(1) Principle: if a k-automatic sequence with atomless uniquely ergodic subshift admits a skew-product lift over a k-regular, strongly connected, aperiodic base automaton, with invertible affine edge bijections, a lifted seed loop, projected holonomy surjectivity at every reachable base state and k^K-block isolation of the carry modulo d, then for every d coprime to b the carry equidistributes uniformly modulo d independently of every finite word, giving the exact d-fold uniform tiling D_∞(x/d; b) = D_∞(x; b)/d and preservation of the exact normality order. (2) Rudin–Shapiro ρ_b: for every base b ≥ 2 and every odd d coprime to b (Fermat-order denominators included) D_∞(ρ_b/d; b) = D_∞(ρ_b; b)/d, ρ_2/d has exact binary normality order 3 for every odd d, and an explicit denominator-2 dichotomy holds. (3) Period-Doubling: D_∞(δ_b/d; b) = D_∞(δ_b; b)/d and f_1(δ_2/d; 2) = 1/2 − 1/(6d) for every odd d. (4) Mephisto Waltz: the signed series Y_b^MW = Π_{j ≥ 0}(1 + b^(−3^j) − b^(−2·3^j)) satisfies the exact zero-carry cancellation b^(3^k−1) Y_b^MW/d = m Y_(b^(3^k))^MW whenever d divides D_k^MW(b) = Π_{j<k}(b^(2·3^j) + b^(3^j) − 1) (D_1^MW(2) = 5, D_2^MW(2) = 355), so D_∞(Y_2^MW/D_k^MW(2); 2) > 1 − (2k + 2)/3^k → 1 at Dim_FS = 0; and for every odd d dividing b + 1 (including M_2/3) and every odd prime p dividing b − 1, D_∞(M_b/d; b) = D_∞(M_b; b)/d with the full tiling law and preservation of all exact orders (the cancellation factors are −1 mod d, respectively 1 mod p).
+(1) Principle: if a k-automatic sequence with atomless uniquely ergodic subshift admits a skew-product lift over a k-regular, strongly connected, aperiodic base automaton, with invertible affine edge bijections, a lifted seed loop, projected holonomy surjectivity at every reachable base state and k^K-block isolation of the carry modulo d, then for each coprime d satisfying these hypotheses the carry equidistributes uniformly modulo d independently of every finite word, giving the exact d-fold uniform tiling D_∞(x/d; b) = D_∞(x; b)/d and preservation of the exact normality order. (2) Rudin–Shapiro ρ_b: for every base b ≥ 2 and every odd d coprime to b (Fermat-order denominators included) D_∞(ρ_b/d; b) = D_∞(ρ_b; b)/d, ρ_2/d has exact binary normality order 3 for every odd d, and an explicit denominator-2 dichotomy holds. (3) Period-Doubling: D_∞(δ_b/d; b) = D_∞(δ_b; b)/d and f_1(δ_2/d; 2) = 1/2 − 1/(6d) for every odd d coprime to b. (4) Mephisto Waltz: the signed series Y_b^MW = Π_{j ≥ 0}(1 + b^(−3^j) − b^(−2·3^j)) satisfies the exact zero-carry cancellation b^(3^k−1) Y_b^MW/d = m Y_(b^(3^k))^MW whenever d divides D_k^MW(b) = Π_{j<k}(b^(2·3^j) + b^(3^j) − 1) (D_1^MW(2) = 5, D_2^MW(2) = 355), so D_∞(Y_2^MW/D_k^MW(2); 2) > 1 − (2k + 2)/3^k → 1 at Dim_FS = 0; and for every odd d dividing b + 1 (including M_2/3) and for d an odd prime dividing b − 1, D_∞(M_b/d; b) = D_∞(M_b; b)/d with the full tiling law and preservation of all exact orders (the cancellation factors are −1 mod d, respectively 1 mod p).
 
 **Scope.** Paper proof with Finite certificates (Wave I Track F reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed); the Wave II/III Mephisto Waltz scaling at b ≡ ±1 from W3-Exploitation-Sol was reviewed per R8-W3Exploitation-Gemini (Sound with repairs; commit 8d47f04 extended the verifier to the return words of seven primes in the b ≡ 1 case and to the full 2p^2 lifted states at p = 3 and 5)) in scripts/phase43_automata_discrepancy_gemini.py and scripts/phase43_exploitation_sol.py (signed carry graphs with 4d reachable states at d = 3, 5, 9, 15, 35 and return words for seven primes in the b ≡ 1 case). The kernel-verified ingredients rudin_shapiro_constant_run_carry and rudin_shapiro_forbidden_scaled_runs in NormalityChecker/IntrinsicDiscovery.lean (for the Rudin–Shapiro bit recurrence, the parity of a constant four-bit run equals its modulo-two scaling carry, and the two forbidden scaled-run patterns cannot occur; audited in root Audit.lean) are algebraic facts about the Rudin–Shapiro sequence recorded with this entry; the holonomy, equidistribution and tiling deductions are Paper proof. External inputs: Bourke–Hitchcock–Vinodchandran (2005, Thm. 5.10) for Dim_FS = 0. The full coprime Mephisto Waltz denominator classification outside the cancellation products, the rational scaling of Φ_b/d (non-uniform Fibonacci substitution) and P_b/d for general composite d > 3 remain Open; no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. Cross-provider AI review is not independent human peer review.
 
@@ -3707,7 +3754,7 @@ Extending the Finite-Depth Extremal-Endpoint Principle of GF-279 to an algorithm
 
 **Evidence:** Written proof
 
-(1) All-radix Kempner–Mahler: for integers b ≥ 2 and k ≥ 1 put L = b^k, d = b^L − 1, c = 3L, let A be the base-b integer of a cyclic radix-b de Bruijn word of order k rotated to begin with 0^k, C_1 = (b − 1) A and C_2 = d − (b − 1) A. Then X_(b,k) = A/d + (C_1/d) Σ_{n ≥ 0} b^(−L c^n) + (C_2/d) Σ_{n ≥ 0} b^(−2 L c^n) is irrational with exact base-b normality order k, O_(b,k,h)(log N) word-count error, Dim_FS = 0 and D_∞(X_(b,k); b) = (1 + x_(L−1) − x_0)/L ∈ ((2 − 2/L)/L, 2/L), where the x_i are the sorted rotations of A/d. (2) Prime-power lifting: if b is a primitive root modulo p² for an odd prime p and the head sequence of K_(b,c)/p avoids 0 mod p, then for every e ≥ 1 the quotient K_(b,c)/p^e has zero polygon oscillation, exact normality order max{k : b^k divides p − 1} and D_∞ = 2/p^e; in particular K_(2,2)/37^e has binary order 2 and K_(3,2)/163^e ternary order 4. (3) Stern clocks: for H(n) = Σ_{j<n} s(j), the signed sums H_±(n) = Σ_{j<n} (−1)^j s(j) satisfy H_±(2m) = −H(m + 1) and H_±(2m + 1) = −H(m), so H_±(n) ≡ r mod d has density p_d(−r), and for every odd d ≥ 3 and k ≥ 2 the signed series (1/d) Σ (−1)^n s(n) 2^(−o n^k), o = ord_d(2), is binary simply normal of exact order 1 with discrepancy 1/d (3 ∤ d) or 5/(4d) (3 ∣ d); weighted and undilated variants are classified in the range stated in the proof. (4) Gould: for g(n) = 2^(s_2(n)) and H_G(n) = Σ_{j<n} g(j), the density of H_G(n) ≡ r mod d exists with power saving; for odd d = 3^e m with gcd(m, 6) = 1 it factors as (1/m) p_(3^e)^Gould(r mod 3^e) with p_(3^e)^Gould(r) = 2^(−e) if 3^e divides r and 1/(2^(t+2) 3^(e−1−t)) if v_3(r) = t < e.
+(1) All-radix Kempner–Mahler: for integers b ≥ 2 and k ≥ 1 put L = b^k, d = b^L − 1, c = 3L, let A be the base-b integer of a cyclic radix-b de Bruijn word of order k rotated to begin with 0^k, C_1 = (b − 1) A and C_2 = d − (b − 1) A. Then X_(b,k) = A/d + (C_1/d) Σ_{n ≥ 0} b^(−L c^n) + (C_2/d) Σ_{n ≥ 0} b^(−2 L c^n) is irrational with exact base-b normality order k, O_(b,k,h)(log N) word-count error, Dim_FS = 0 and D_∞(X_(b,k); b) = (1 + x_(L−1) − x_0)/L ∈ ((2 − 2/L)/L, 2/L), where the x_i are the sorted rotations of A/d. (2) Prime-power lifting: if b is a primitive root modulo p² for an odd prime p and the head sequence of K_(b,c)/p avoids 0 mod p, then for every e ≥ 1 the quotient K_(b,c)/p^e has zero polygon oscillation, exact normality order max{k : b^k divides p − 1} and D_∞ = 2/p^e; in particular K_(2,2)/37^e has binary order 2 and K_(3,2)/163^e ternary order 4. (3) Stern clocks: for H(n) = Σ_{j<n} s(j), the signed sums H_±(n) = Σ_{j<n} (−1)^j s(j) satisfy H_±(2m) = −H(m + 1) and H_±(2m + 1) = −H(m), so H_±(n) ≡ r mod d has density p_d(−r), and for every odd d ≥ 3 and k ≥ 2 the signed series (1/d) Σ (−1)^n s(n) 2^(−o n^k), o = ord_d(2), is binary simply normal of exact order 1 with discrepancy 1/d (3 ∤ d) or 5/(4d) (3 ∣ d); weighted and undilated variants are classified in the range stated in the proof. (4) Gould: with shifts 0 ≤ n < N, the residue-one proportions modulo 4 at N = 2^(2k) and N = 2^(2k+1) are 2(4^k−1)/(3·4^k) and (2·4^k+1)/(6·4^k), with cluster interval [1/3,2/3]. For g(n) = 2^(s_2(n)) and H_G(n) = Σ_{j<n} g(j), the density of H_G(n) ≡ r mod d exists with power saving for odd and twice-odd moduli. For 4 dividing d the full residue law does not converge. For odd d = 3^e m with gcd(m, 6) = 1 it factors as (1/m) p_(3^e)^Gould(r mod 3^e) with p_(3^e)^Gould(r) = 2^(−e) if 3^e divides r and 1/(2^(t+2) 3^(e−1−t)) if v_3(r) = t < e.
 
 **Scope.** Paper proof with Finite certificates (Wave I Track F reviewed per R4-EF-Sol (verdict Blocked / Major gap on commit 251e15d; repaired in commit 3e8fde5; the repaired text has not been re-reviewed); verify_track_f4_f5_kempner_stern_gould in scripts/phase43_automata_discrepancy_gemini.py) and kernel-verified ingredients gould_even_step, gould_odd_step, gould_commutator, gould_height_is_prefix_sum and gould_valuation in NormalityChecker/IntrinsicDiscovery.lean (the Gould recurrence steps, the commutator identity over a field with 2 and 3 invertible, and the 3-adic valuation of the prefix sum; audited in root Audit.lean). External inputs: Bourke–Hitchcock–Vinodchandran (2005, Thm. 5.10) for Dim_FS = 0, and Reznick (2008) for the non-uniformity of s(m) mod p in the collapsed weighted Stern case. Priority of the Stern and Gould density laws relative to Reznick (2008), Northshield (2022) and the Pascal-triangle literature is provisional pending human review. Undilated Stern series (1/d) Σ s(n) b^(−n^k) when ord_d(b) does not divide 4 (and odd k when ord_d(b) = 4), unconditional unboundedness of single-clock prime ternary orders and exact orders at least 3 for single-clock binary quotients remain Open; no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. Cross-provider AI review is not independent human peer review.
 
@@ -3773,7 +3820,7 @@ In octal signed-digit pricing, with single-unit price vectors (1, 2, 4), (6, 5, 
 
 **Evidence:** Written proof
 
-For integers b, c ≥ 2 let R_(b,c) = Σ_{n ≥ 1} 1/(b^(c^n) − 1) = Σ_{u ≥ 1} ν(u) b^(−u), where ν(u) counts the n ≥ 1 with c^n dividing u. (1) Prefix recursion: the first c^k base-b digits of R_(b,c) spell an integer w_k with w_1 = 1 and w_(k+1) = (1 + B_k + … + B_k^(c−1)) w_k + 1, where B_k = b^(c^k): the length-c^(k+1) prefix is the length-c^k prefix repeated c − 1 times followed by that prefix plus one (a Thue–Morse recursion with increment in place of complement). At (b, c) = (2, 2) the prefixes are 01, 0110, 01100111, 0110011101101000, …. Equivalently, in the indexing of the Lean declarations (P_k = w_(k+1)), P_k = (b^(c^(k+1)) − 1) Σ_{i<k} 1/(b^(c^(i+1)) − 1) + 1, the actual numerator of the partial sum before the unit is added. (2) Counter law: w_k ≡ w_(k_0) + (k − k_0) mod b^(c^(k_0)); in particular w_k ≡ k mod b^c. (3) Carry-free tails: for B ≥ 16 a head at most 41/100 plus an error at most (2B − 1)/(B − 1)² cannot carry, and the first block is carry-free for B ≥ 4. (4) Frequencies: every finite-word frequency of R_(b,c) exists with error O_L(log N/√N); at (2, 2) the digit-1 frequency is p_1 = 1 − (1/2) Σ_{k ≥ 1} ν_2(w_k + 1)/2^k = 0.53701074643456627472… (an enclosure of width below 10^(−400)), a ruler series with a 2-adic shift built from the digits of the number itself. In large bases p_j(b, 2) = 2^(−(j+1)) up to about 1.25·2^(−b) (finite certificate for 3 ≤ b ≤ 16).
+For integers b, c ≥ 2 let R_(b,c) = Σ_{n ≥ 1} 1/(b^(c^n) − 1) = Σ_{u ≥ 1} ν(u) b^(−u), where ν(u) counts the n ≥ 1 with c^n dividing u. (1) Prefix recursion: the first c^k base-b digits of R_(b,c) spell an integer w_k with w_1 = 1 and w_(k+1) = (1 + B_k + … + B_k^(c−1)) w_k + 1, where B_k = b^(c^k): the length-c^(k+1) prefix is the length-c^k prefix repeated c − 1 times followed by that prefix plus one (a Thue–Morse recursion with increment in place of complement). At (b, c) = (2, 2) the prefixes are 01, 0110, 01100111, 0110011101101000, …. Equivalently, in the indexing of the Lean declarations (P_k = w_(k+1)), P_k = (b^(c^(k+1)) − 1) Σ_{i<k} 1/(b^(c^(i+1)) − 1) + 1, the common-denominator numerator of the partial sum plus one. (2) Counter law: w_k ≡ w_(k_0) + (k − k_0) mod b^(c^(k_0)); in particular w_k ≡ k mod b^c. (3) Carry-free tails: for B ≥ 16 a head at most 41/100 plus an error at most (2B − 1)/(B − 1)² cannot carry, and the first block is carry-free for B ≥ 4. (4) Frequencies: every finite-word frequency of R_(b,c) exists with error O_L(log N/√N); for R_(2,2) specifically the binary ones frequency is p_1 = 1 − (1/2) Σ_{k ≥ 1} ν_2(w_k + 1)/2^k = 0.53701074643456627472… (an enclosure of width below 10^(−400)), a ruler series with a 2-adic shift built from the digits of the number itself. In large bases p_j(b, 2) = 2^(−(j+1)) up to about 1.25·2^(−b) (finite certificate for 3 ≤ b ≤ 16).
 
 **Scope.** Paper proof (Wave I Protected Wildcard 2 W1-W2-Wildcard-Sonnet; reviewed in R1-Wildcards-S0-Gemini and the repair pass for the carry-balance proof) with kernel-verified ingredients prefix_numerator, prefix_counter, prefix_last_digit, prefix_floor_of_tail, carry_free_tail, first_block_carry_free, carry_balance and increment_prefix_recursion in NormalityChecker/IntrinsicDiscovery.lean (the numerator identity, the counter congruence, the trailing digit, the floor-of-tail step, the carry-free tail inequalities, the general carry-balance lemma and the prefix recursion; audited in root Audit.lean). Finite certificate in scripts/phase43_wildcard_sonnet.py (exact integers and fractions with an embedded AST audit). The identification of p_1 as a rigorous interval uses the verified prefix and counter laws; a closed form for p_1 and the sign structure of other digit frequencies in small bases are not claimed. No benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. increment_prefix_recursion is a bookkeeping lemma that repeats the defining equation incrementPrefix.eq_2 (R7 L-m4). Cross-provider AI review is not independent human peer review.
 
@@ -3785,13 +3832,13 @@ For integers b, c ≥ 2 let R_(b,c) = Σ_{n ≥ 1} 1/(b^(c^n) − 1) = Σ_{u ≥
 
 <a id="gf-298"></a>
 
-### GF-298 · Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary digit frequency 0.53701…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d
+### GF-298 · Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary ones frequency 0.462989…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d
 
 **Evidence:** Written proof
 
-(1) Simple nonnormality: R_(b,c) is simply nonnormal for every b, c ≥ 2: the digit 0 is overweight for b ≥ 3, the digit 1 is underweight for b = 2 and c ≥ 3, and at (2, 2) the digit-1 frequency 0.53701074643456627… differs from 1/2. The reciprocal Fermat constant Σ_{n ≥ 0} 1/(2^(2^n) + 1) = 1 − R_(2,2) has the bitwise-complementary expansion, so its ones-frequency is 1 − p_1 = 0.46298925356543372528… and its finite-state dimension is zero (Dim_FS = 0 for every (b, c)). (2) Disjunctivity and limit measure: for all b, c ≥ 2 the canonical base-b expansion of R_(b,c) is disjunctive; every finite word has positive limiting frequency; the first occurrence of a word of length L ends by c^(s + b^L − 1) after any scan start, and successive certified start positions have ratio at most c; the limiting orbit measure ν_(b,c) on the base-b circle is ergodic, has full support and is atomless. (3) Quotients: for every d coprime to b, division by d gives the uniform d-fold tiling of ν_(b,c), preserves simple nonnormality and scales the limiting extreme discrepancy by 1/d, D_∞(R_(b,c)/d; b) = D_∞(R_(b,c); b)/d; at (b, c) = (2, 2) the limiting extreme discrepancy D_∞ of R_(2,2) lies strictly between 0.211787 and 0.211826 (the same bounds for 1 − R_(2,2) with its measure reflected before tiling).
+(1) Simple nonnormality: R_(b,c) is simply nonnormal for every b, c ≥ 2: the digit 0 is overweight for b ≥ 3, the digit 1 is underweight for b = 2 and c ≥ 3, and R_(2,2) has binary ones frequency p_1 = 0.53701074643456627…, strictly above 1/2. The reciprocal Fermat constant F = Σ_{n ≥ 0} 1/(2^(2^n) + 1) = 1 − R_(2,2) has the bitwise-complementary expansion and binary ones frequency 1 − p_1 = 0.46298925356543372528… and its finite-state dimension is zero (Dim_FS = 0 for every (b, c)). (2) Disjunctivity and limit measure: for all b, c ≥ 2 the canonical base-b expansion of R_(b,c) is disjunctive; every finite word has positive limiting frequency; for any scan start N and word length L, choose a starting level s with c^s ≥ N + L. The level counter certifies an occurrence ending by c^(s + b^L − 1). Once an occurrence is known, the copied occurrences at sufficiently late levels have successive certified start positions of ratio at most c; the limiting orbit measure ν_(b,c) on the base-b circle is ergodic, has full support and is atomless. (3) Quotients: for every d coprime to b, division by d gives the uniform d-fold tiling of ν_(b,c), preserves simple nonnormality and scales the limiting extreme discrepancy by 1/d, D_∞(R_(b,c)/d; b) = D_∞(R_(b,c); b)/d; at (b, c) = (2, 2) the limiting extreme discrepancy D_∞ of R_(2,2) lies strictly between 0.211787 and 0.211826 (the same bounds for 1 − R_(2,2) with its measure reflected before tiling).
 
-**Scope.** Paper proof (Wave II/III W3-Exploitation-Sol, reviewed per R8-W3Exploitation-Gemini (Sound with repairs: 0 critical, 1 moderate, 6 minor; repaired in commit 8d47f04, whose quotient replay enumerates seven lifted graphs with power-cycle lengths 1, 1, 2, 2, 1, 2, 3, including the genuine length-3 fourth-power cycle 7, 25, 16 modulo 27 at (b, c, d) = (4, 4, 27) with 19,683 carry states; the default 300,000 and extended 1,000,000 replays both pass); the Wave I prefix recursion is GF-297, reviewed in R1-Wildcards-S0-Gemini) with kernel-verified ingredients fermat_reciprocal_finite, binary_fermat_complement_finite, nonbinary_zero_bias, binary_higher_clock_one_bias, binary_trailing_eight in NormalityChecker/IntrinsicDiscovery.lean (the finite reciprocal-Fermat identity and its complement, the numerical zero and one bias inequalities and the trailing-run step; audited in root Audit.lean) together with binary_increment_frequency_enclosure as a Lean-supported paper proof (the enclosure 133/256 ≤ p ≤ 69/128 of the digit-one frequency). Finite certificates in scripts/phase43_wildcard_sonnet.py and scripts/phase43_exploitation_sol.py (exact enclosures). External input: Bourke–Hitchcock–Vinodchandran (2005, Thm. 5.10) for Dim_FS = 0 only. A closed form for D_∞, the exact exponent in the waiting-time bound, and normality or non-disjunctivity statements for any classical benchmark constant are not claimed; R_(b,c) is not one of the fifty roster constants, so no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. binary_increment_frequency_enclosure is a Lean-supported paper proof, not Kernel-verified: its enclosure of partial sums is conditional on the uniform run-length bound hrun (binaryTrailing k at most k + 1 for k < N, Wave I Theorem 3(d)), and the unconditional enclosure of the limiting ones-frequency is Paper proof (R7 L-m2); the second conjunct of binary_higher_clock_one_bias is a closed numeral (R7 L-m4). Cross-provider AI review is not independent human peer review.
+**Scope.** Paper proof (Wave II/III W3-Exploitation-Sol, reviewed per R8-W3Exploitation-Gemini (Sound with repairs: 0 critical, 1 moderate, 6 minor; repaired in commit 8d47f04, whose quotient replay enumerates seven lifted graphs with power-cycle lengths 1, 1, 2, 2, 1, 2, 3, including the genuine length-3 fourth-power cycle 7, 25, 16 modulo 27 at (b, c, d) = (4, 4, 27) with 19,683 carry states; the default 300,000 and extended 1,000,000 replays both pass); the Wave I prefix recursion is GF-297, reviewed in R1-Wildcards-S0-Gemini) with kernel-verified ingredients fermat_reciprocal_finite, binary_fermat_complement_finite, nonbinary_zero_bias, binary_higher_clock_one_bias, binary_trailing_eight in NormalityChecker/IntrinsicDiscovery.lean (the finite reciprocal-Fermat identity and its complement, the numerical zero and one bias inequalities and the trailing-run step; audited in root Audit.lean) together with the kernel-verified partial-sum implication binary_increment_frequency_enclosure under its run-length hypothesis. The unconditional interval 133/256 ≤ p_1(R_(2,2)) ≤ 69/128 uses the paper run bound, giving a Lean-supported paper proof. The sharper decimals are Finite certificates. Finite certificates in scripts/phase43_wildcard_sonnet.py and scripts/phase43_exploitation_sol.py (exact enclosures). External input: Bourke–Hitchcock–Vinodchandran (2005, Thm. 5.10) for Dim_FS = 0 only. A closed form for D_∞, the exact exponent in the waiting-time bound, and normality or non-disjunctivity statements for any classical benchmark constant are not claimed; R_(b,c) is not one of the fifty roster constants, so no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. binary_increment_frequency_enclosure is a Lean-supported paper proof, not Kernel-verified: its enclosure of partial sums is conditional on the uniform run-length bound hrun (binaryTrailing k at most k + 1 for k < N, Wave I Theorem 3(d)), and the unconditional enclosure of the limiting ones-frequency is Paper proof (R7 L-m2); the second conjunct of binary_higher_clock_one_bias is a closed numeral (R7 L-m4). Cross-provider AI review is not independent human peer review.
 
 - **Lean:** [`fermat_reciprocal_finite`](../NormalityChecker/IntrinsicDiscovery.lean#L171) · [`binary_fermat_complement_finite`](../NormalityChecker/IntrinsicDiscovery.lean#L1290) · [`nonbinary_zero_bias`](../NormalityChecker/IntrinsicDiscovery.lean#L1143) · [`binary_higher_clock_one_bias`](../NormalityChecker/IntrinsicDiscovery.lean#L1166) · [`binary_trailing_eight`](../NormalityChecker/IntrinsicDiscovery.lean#L1183) · [`binary_increment_frequency_enclosure`](../NormalityChecker/IntrinsicDiscovery.lean#L1200)
 - **Fully qualified:** `NormalityChecker.IntrinsicDiscovery.fermat_reciprocal_finite`, `NormalityChecker.IntrinsicDiscovery.binary_fermat_complement_finite`, `NormalityChecker.IntrinsicDiscovery.nonbinary_zero_bias`, `NormalityChecker.IntrinsicDiscovery.binary_higher_clock_one_bias`, `NormalityChecker.IntrinsicDiscovery.binary_trailing_eight`, `NormalityChecker.IntrinsicDiscovery.binary_increment_frequency_enclosure`
@@ -3799,6 +3846,408 @@ For integers b, c ≥ 2 let R_(b,c) = Σ_{n ≥ 1} 1/(b^(c^n) − 1) = Σ_{u ≥
 - **External inputs:** C. Bourke, J. M. Hitchcock and N. V. Vinodchandran (2005, Theoret. Comput. Sci. 349, Thm 5.10) for finite-state strong dimension Dim_FS = 0.
 - **Computation:** [phase43_wildcard_sonnet.py](../scripts/phase43_wildcard_sonnet.py) · [phase43_exploitation_sol.py](../scripts/phase43_exploitation_sol.py)
 - **Related:** [GF-01](#gf-01) · [GF-279](#gf-279) · [GF-280](#gf-280) · [GF-297](#gf-297)
+
+<a id="gf-300"></a>
+
+### GF-300 · Radix digit mass and the binary orbit mean
+
+**Evidence:** Lean
+
+Finite radix digit mass is (b − 1) times the sum of the orbit phases plus initial phase minus terminal phase. Binary simple normality is equivalent to convergence of the phase mean to 1/2.
+
+**Scope.** Kernel-verified for the canonical greedy digits. The binary equivalence is a criterion. Balance for ln 2 is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`greedy_digit_step`](../NormalityChecker/ArithmeticBalance.lean#L24) · [`radix_digit_sum`](../NormalityChecker/ArithmeticBalance.lean#L33) · [`binary_one_freq_balance`](../NormalityChecker/ArithmeticBalance.lean#L75) · [`binary_simply_normal_iff_mean`](../NormalityChecker/ArithmeticBalance.lean#L123)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.greedy_digit_step`, `NormalityChecker.ArithmeticBalance.radix_digit_sum`, `NormalityChecker.ArithmeticBalance.binary_one_freq_balance`, `NormalityChecker.ArithmeticBalance.binary_simply_normal_iff_mean`
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
+- **Related:** [GF-283](#gf-283)
+
+<a id="gf-301"></a>
+
+### GF-301 · Exact Taylor wraps and integer carries for the binary logarithm
+
+**Evidence:** Lean
+
+For r_n the fractional part of the scaled Taylor head and e_n its scaled tail, the orbit equals r_n + e_n minus the positive wrap. The wrap occurs exactly when the actual phase is less than e_n and then forces a zero digit for n > 0. Rational carry symbols give an exact run-recovery rule.
+
+**Scope.** Kernel-verified for the listed Taylor identities, wrap criterion and run ending at a non-neutral symbol. Counting a prefix by this procedure may require inspecting beyond its endpoint. The wrap and carry averages are Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). The standalone bound q_n ∈ {0,1,2} and the digit classification of a run of ones are Paper proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`log_prefix_sum`](../NormalityChecker/ArithmeticBalance.lean#L148) · [`log_tail_step`](../NormalityChecker/ArithmeticBalance.lean#L164) · [`log_wrap_identity`](../NormalityChecker/ArithmeticBalance.lean#L178) · [`log_wrap_iff`](../NormalityChecker/ArithmeticBalance.lean#L197) · [`log_wrap_forces_zero`](../NormalityChecker/ArithmeticBalance.lean#L215) · [`log_rational_carry`](../NormalityChecker/ArithmeticBalance.lean#L228) · [`log_carry_symbols`](../NormalityChecker/ArithmeticBalance.lean#L247) · [`log_carry_run_recovery`](../NormalityChecker/ArithmeticBalance.lean#L266)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.log_prefix_sum`, `NormalityChecker.ArithmeticBalance.log_tail_step`, `NormalityChecker.ArithmeticBalance.log_wrap_identity`, `NormalityChecker.ArithmeticBalance.log_wrap_iff`, `NormalityChecker.ArithmeticBalance.log_wrap_forces_zero`, `NormalityChecker.ArithmeticBalance.log_rational_carry`, `NormalityChecker.ArithmeticBalance.log_carry_symbols`, `NormalityChecker.ArithmeticBalance.log_carry_run_recovery`
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
+
+<a id="gf-304"></a>
+
+### GF-304 · Two independent complement budgets and arithmetic digit-frequency examples
+
+**Evidence:** Lean + written deduction
+
+Independent upper budgets for completed binary mass on the two sides of x + (1 − x) = 1 yield the interval [1 − U⁻/N,U⁺/N]. Half budgets imply simple normality. A factorial base-four construction is simply normal and nonnormal. Square-index octal digits give binary ones frequency 1/3.
+
+**Scope.** Kernel-verified complement counts and frequency bounds. Paper proof deduction gives the packet construction, both arithmetic examples and divergence of both uncompressed Taylor budgets without carry deductions. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`complemented_digit_counts`](../NormalityChecker/ArithmeticBalance.lean#L827) · [`two_sided_digit_mass`](../NormalityChecker/ArithmeticBalance.lean#L857) · [`binary_simply_normal_of_two_mass_budgets`](../NormalityChecker/ArithmeticBalance.lean#L872)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.complemented_digit_counts`, `NormalityChecker.ArithmeticBalance.two_sided_digit_mass`, `NormalityChecker.ArithmeticBalance.binary_simply_normal_of_two_mass_budgets`
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
+
+<a id="gf-305"></a>
+
+### GF-305 · Digit transfer from guarded local models
+
+**Evidence:** Lean + written deduction
+
+For covered length C, model balance error B and indicator mismatch bound E, the digit count lies between C/b − B − E and C/b + B + E + N − C. Full coverage and sublinear errors suffice for balance. Boundary visits and total circle error bound mismatches.
+
+**Scope.** Kernel-verified finite coverage and mismatch inequalities. Paper proof deduction gives the guard and sharp coverage examples. Overlap rigidity for phase models requires the distinct AC-03 hypotheses. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`block_coverage`](../NormalityChecker/ArithmeticBalance.lean#L492) · [`local_model_frequency_bounds`](../NormalityChecker/ArithmeticBalance.lean#L502) · [`local_model_mismatch_budget`](../NormalityChecker/ArithmeticBalance.lean#L531)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.block_coverage`, `NormalityChecker.ArithmeticBalance.local_model_frequency_bounds`, `NormalityChecker.ArithmeticBalance.local_model_mismatch_budget`
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
+- **Related:** [AC-03](#ac-03)
+
+<a id="gf-309"></a>
+
+### GF-309 · Odd-period bias and cyclotomic balance of periodic models
+
+**Evidence:** Lean + written deduction
+
+An odd period T has bias at least 1/(2T). An even binary period has complementary halves exactly when its half-turn is −1 modulo the reduced odd denominator. The local order valuations give a prime-power criterion.
+
+**Scope.** Kernel-verified odd-period inequality and sufficiency of the modular half-turn. Paper proof gives the converse and CRT tests, the binary two-block Midy criterion. First-order balance alone leaves order two Open for a given application. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). R7 M2: the cyclotomic residue certificate is Lean-supported at the residue level only and is not tied in Lean to the binary digits of a/q. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`odd_period_bias`](../NormalityChecker/ArithmeticBalance.lean#L894) · [`cyclotomic_half_turn`](../NormalityChecker/ArithmeticBalance.lean#L916) · [`cyclotomic_period_balance`](../NormalityChecker/ArithmeticBalance.lean#L931)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.odd_period_bias`, `NormalityChecker.ArithmeticBalance.cyclotomic_half_turn`, `NormalityChecker.ArithmeticBalance.cyclotomic_period_balance`
+- **Proof:** [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **External inputs:** Hasse's prime density result for the optional density comparison
+- **Computation:** [phase44_balance_families_sonnet.py](../scripts/phase44_balance_families_sonnet.py)
+
+<a id="gf-310"></a>
+
+### GF-310 · Signed-digit orbit events and independent binary charges
+
+**Evidence:** Lean + written deduction
+
+With the repaired signed head, the nonzero signed digits are controlled by the half-open phase set [1/6,1/3) ∪ [2/3,5/6). Events are nonadjacent and can be charged separately to zeros and ones, giving a two-sided bound from an event-density lower bound.
+
+**Scope.** Kernel-verified local orbit membership and separate zero and one charges under their stated hypotheses. Paper proof deduction explains the repaired finite head and the resulting interval. The orbit set overlaps GF-44. Event density alone permits exact balance. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`naf_orbit_set`](../NormalityChecker/ArithmeticBalance.lean#L1031) · [`naf_nonadjacent`](../NormalityChecker/ArithmeticBalance.lean#L1051) · [`naf_digit_charges`](../NormalityChecker/ArithmeticBalance.lean#L1069) · [`naf_charging_bound`](../NormalityChecker/ArithmeticBalance.lean#L1097)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.naf_orbit_set`, `NormalityChecker.ArithmeticBalance.naf_nonadjacent`, `NormalityChecker.ArithmeticBalance.naf_digit_charges`, `NormalityChecker.ArithmeticBalance.naf_charging_bound`
+- **Proof:** [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_balance_families_sonnet.py](../scripts/phase44_balance_families_sonnet.py)
+- **Related:** [GF-44](#gf-44)
+
+<a id="gf-312"></a>
+
+### GF-312 · Stationary order extension as an endpoint contrast table
+
+**Evidence:** Lean + written deduction
+
+The two sliding lower marginals differ by at most an endpoint term. With fixed compatible lower marginals the next-order affine dimension is b^(k−2)(b−1)^2 for k ≥ 2. The nonlast endpoint cells reconstruct the entire table, with explicit error amplification.
+
+**Scope.** Kernel-verified finite identities, unique zero-marginal completion, dimension count and stability. Paper proof deduction identifies the stationary-law extension space and its feasible probability polytope. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`sliding_marginal_identity`](../NormalityChecker/ArithmeticBalance.lean#L552) · [`sliding_marginal_bound`](../NormalityChecker/ArithmeticBalance.lean#L558) · [`sliding_marginal_tendsto_zero`](../NormalityChecker/ArithmeticBalance.lean#L566) · [`complete_table_marginals`](../NormalityChecker/ArithmeticBalance.lean#L603) · [`complete_table_unique`](../NormalityChecker/ArithmeticBalance.lean#L613) · [`independent_order_extension_dimension`](../NormalityChecker/ArithmeticBalance.lean#L652) · [`endpoint_contrast_stability`](../NormalityChecker/ArithmeticBalance.lean#L658)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.sliding_marginal_identity`, `NormalityChecker.ArithmeticBalance.sliding_marginal_bound`, `NormalityChecker.ArithmeticBalance.sliding_marginal_tendsto_zero`, `NormalityChecker.ArithmeticBalance.complete_table_marginals`, `NormalityChecker.ArithmeticBalance.complete_table_unique`, `NormalityChecker.ArithmeticBalance.independent_order_extension_dimension`, `NormalityChecker.ArithmeticBalance.endpoint_contrast_stability`
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
+
+<a id="gf-313"></a>
+
+### GF-313 · Anchored binary Walsh coordinates and order-two correlation
+
+**Evidence:** Lean
+
+After fixing both lower marginals, the binary Walsh coefficients using both endpoints reconstruct the remaining word law. At order two, uniform lower marginals and zero endpoint correlation characterize the uniform table.
+
+**Scope.** Kernel-verified duality, inversion, cardinality and reconstruction for the displayed rational tables. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`walsh_duality`](../NormalityChecker/ArithmeticBalance.lean#L697) · [`walsh_inversion`](../NormalityChecker/ArithmeticBalance.lean#L720) · [`anchored_walsh_count`](../NormalityChecker/ArithmeticBalance.lean#L737) · [`anchored_walsh_reconstruction`](../NormalityChecker/ArithmeticBalance.lean#L740) · [`binary_transition_correlation`](../NormalityChecker/ArithmeticBalance.lean#L756) · [`binary_correlation_zero_iff`](../NormalityChecker/ArithmeticBalance.lean#L762)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.walsh_duality`, `NormalityChecker.ArithmeticBalance.walsh_inversion`, `NormalityChecker.ArithmeticBalance.anchored_walsh_count`, `NormalityChecker.ArithmeticBalance.anchored_walsh_reconstruction`, `NormalityChecker.ArithmeticBalance.binary_transition_correlation`, `NormalityChecker.ArithmeticBalance.binary_correlation_zero_iff`
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
+
+<a id="gf-314"></a>
+
+### GF-314 · Conditional zero-mean contrasts for arbitrary radix
+
+**Evidence:** Lean + written deduction
+
+Tensor products of zero-mean endpoint contrasts reconstruct the free cells of a stationary extension after the lower marginals are fixed.
+
+**Scope.** Kernel-verified the rational contrast basis, reconstruction of a mean-zero vector and removal of marginal terms. Paper proof deduction supplies the finite-order extension criterion. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`digit_contrast_zero_mean`](../NormalityChecker/ArithmeticBalance.lean#L774) · [`zero_mean_contrast_reconstruction`](../NormalityChecker/ArithmeticBalance.lean#L779) · [`contrast_eliminates_marginals`](../NormalityChecker/ArithmeticBalance.lean#L793)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.digit_contrast_zero_mean`, `NormalityChecker.ArithmeticBalance.zero_mean_contrast_reconstruction`, `NormalityChecker.ArithmeticBalance.contrast_eliminates_marginals`
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
+- **Related:** [GF-312](#gf-312) · [GF-313](#gf-313)
+
+<a id="gf-315"></a>
+
+### GF-315 · Finite-order transfer through powers, affine maps and quotient tiling
+
+**Evidence:** Written proof
+
+Uniformity at sufficiently many overlapping positions and all starting phases gives lower-order power-radix laws. In the original radix integer affine maps admit guarded finite-order estimates. Uniform independent quotient carry gives exact order preservation under the stated coprimality.
+
+**Scope.** Paper proof. Fixed finite-order normality does not in general pass through multiplication. The guarded bounds require their stated horizon, phase coverage and carry hypotheses. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md)
+- **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
+- **Related:** [GF-292](#gf-292) · [GF-298](#gf-298)
+
+<a id="gf-316"></a>
+
+### GF-316 · An irrational automatic example upgraded by multiplication by thirteen
+
+**Evidence:** Lean + written deduction
+
+Concatenate twelve-bit blocks spelling the integers 63 and 126 according to the Thue–Morse sequence. Multiplying by thirteen gives a uniform binary pair law. The preimage has exact order one and the image exact order two.
+
+**Scope.** Kernel-verified block values and cyclic pair counts. Paper proof deduction handles seams, irrationality and the limiting triple obstruction. The rational 1/65 example is a separate control. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`multiplier_thirteen_block`](../NormalityChecker/ArithmeticBalance.lean#L1333) · [`multiplier_thirteen_pairs`](../NormalityChecker/ArithmeticBalance.lean#L1338)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.multiplier_thirteen_block`, `NormalityChecker.ArithmeticBalance.multiplier_thirteen_pairs`
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
+
+<a id="gf-317"></a>
+
+### GF-317 · Exact order steps at every order and linear decision certificates
+
+**Evidence:** Written proof
+
+For k ≥ 2, two rotations of a de Bruijn word with a common nonzero seam vertex give exact order k under Thue–Morse block selection, with prefix frequency error at most b^k/N. The finite stationary-law decision procedure returns a rational witness, a dual certificate or an infeasibility certificate.
+
+**Scope.** Paper proof for the order construction and the rational procedure. Resource limits may interrupt search. Premises of the feasible polytope must be justified for the target. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [w1-engine-proof-accessibility-sol.md](../notes/phase44/w1-engine-proof-accessibility-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md)
+- **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
+
+<a id="gf-325"></a>
+
+### GF-325 · Simultaneous depth drops with any fixed even number of tied atoms
+
+**Evidence:** Lean + written deduction
+
+For any fixed even number of deepest atoms and any fixed number of disjoint packets, CRT and shallower completion realize prescribed binary depth drops. With four tied deepest atoms, a 17-atom completed witness has native depth 2059 and reduced depth 2058.
+
+**Scope.** Kernel-verified for the displayed four-atom seeds and completed finite depth-drop witness. Paper proof deduction for the general completion and simultaneous construction. R4 E-m2 distinguishes the finite one-bit drop from the general family. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`four_tied_atoms_depth_drop`](../NormalityChecker/ArithmeticBalance.lean#L951) · [`simultaneous_four_atom_seed_drop`](../NormalityChecker/ArithmeticBalance.lean#L966)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.four_tied_atoms_depth_drop`, `NormalityChecker.ArithmeticBalance.simultaneous_four_atom_seed_drop`
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-288](#gf-288)
+
+<a id="gf-328"></a>
+
+### GF-328 · Genuine binary Lambert carries from weighted boundary flux
+
+**Evidence:** Written proof
+
+For leftward transports of binary units, the actual column count equals the nominal count plus the first difference of boundary flux. The carry is the floor of the geometric nominal tail plus one half of the geometric flux tail minus one half of the present flux. A linear flux envelope gives exact finite floor brackets.
+
+**Scope.** Paper proof for ordinary E(4) and critical E∗(2) carry formulas. The required mean comparisons with their first-order thresholds are Open. Finite certificates verify flux identities only in the replayed ranges. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-294](#gf-294)
+
+<a id="gf-330"></a>
+
+### GF-330 · One Fejér-weighted Fourier projection tests signed binary first-order balance
+
+**Evidence:** Written proof
+
+Under the inherited seam and absolute mark estimates, one iterated Fejér-weighted imaginary projection gives a necessary and sufficient test for convergence of the one-frequency and for simple normality. True aliases are retained inside the finite arithmetic tail.
+
+**Scope.** Paper proof for the equivalences. Bounds on the projected arithmetic estimates at open stretches are Conditional, and those estimates themselves are Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-294](#gf-294)
+
+<a id="gf-331"></a>
+
+### GF-331 · Raw collisions control fixed-order completed binary entropy
+
+**Evidence:** Written proof
+
+A two-way collision comparison with a carry cutoff bounds every fixed-order completed entropy defect for a stationary joint prefix law of critical E∗(2). A raw log collision deficit o(w) along unbounded widths forces a fair completed cluster law, and fairness gives an O(log w) raw deficit.
+
+**Scope.** Paper proof for the entropy bound with the inherited carry-tail estimate. Normality of the actual series would require the deficit condition for every cluster law. The arithmetic assertion is Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **External inputs:** GF-294 exponential carry tail
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-294](#gf-294)
+
+<a id="gf-332"></a>
+
+### GF-332 · Minimal polynomials and joint laws of mixed-clock frequencies
+
+**Evidence:** Written proof
+
+A finite linear-dependence algorithm computes the minimal polynomial of each algebraic word frequency. Rationality of one oriented zero-site mass tests rationality of all frequencies. Two least-degree clocks with prescribed rational sign densities and an independently uniform higher-degree head realize explicit families.
+
+**Scope.** Paper proof in the mixed polynomial-clock hypotheses of GF-289. Simple normality is decidable within this class. The term realization refers to the displayed family. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-289](#gf-289)
+
+<a id="gf-333"></a>
+
+### GF-333 · Prime-power drift reduction for fixed undilated theta quotients
+
+**Evidence:** Written proof
+
+A descending-prime pass computes the drift core. At 3^a with a ≥ 2 the local drift vanishes. The order-two core 164365 supports the specified order-preserving lifts.
+
+**Scope.** Paper proof for the drift and reduction. The existence of an order-three or a second order-two core is Open. Bounded scans and two additional evaluations are separate Finite certificates. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-290](#gf-290) · [GF-345](#gf-345)
+
+<a id="gf-334"></a>
+
+### GF-334 · Euler prime-power obstructions and completed-tail balance reduction
+
+**Evidence:** Written proof
+
+If b generates the units modulo an odd prime power p^a and b^k divides p−1, each Euler or Euler-cube polynomial operator has the length-k uniform word law mixed with positive mass on the two constant words. Binary simple normality is equivalent to equality of the two oriented zero masses. Signed polygonal subsequences realize rational splits, and actual Euler-square balance reduces to a signed preceding-gap limit.
+
+**Scope.** Paper proof for the obstruction and reduction. The ordinary completed first-order balance of Euler square and corresponding higher CM powers is Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-289](#gf-289) · [GF-290](#gf-290)
+
+<a id="gf-335"></a>
+
+### GF-335 · Increment-clock histograms, affine and joint laws
+
+**Evidence:** Written proof
+
+Local edit sums determine all word frequencies and approximate limiting discrepancy at arbitrary precision. Rational affine transformations and aligned or coprime increment clocks have the stated marginal or joint laws. The substitution endpoint test uses a certified cylinder floor.
+
+**Scope.** Paper proof for the laws with their denominator and clock conditions. Finite certificate for the 24-place outward enclosure of reciprocal Fermat discrepancy. In binary the ones frequency of R_(2,2) is 0.53701074643456627… and that of its complement F is 0.46298925356543373…. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-291](#gf-291) · [GF-297](#gf-297) · [GF-298](#gf-298) · [GF-343](#gf-343)
+
+<a id="gf-336"></a>
+
+### GF-336 · Composite Kempner ladders and periodic Stern or Gould weights
+
+**Evidence:** Written proof
+
+For every a ≥ 1, K_(3,2)/(2·163^a) has exact ternary order four, and K_(3,8)/(2·487^a) has exact order five in radix 3 and order one in radix 243. Dyadic periodic weights of arbitrary period for the Stern and Gould clocks admit an exact criterion at moduli coprime to six.
+
+**Scope.** Paper proof with Finite certificates for the core tables and recurrence weights. The order results concern the displayed clocks and denominators. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-293](#gf-293)
+
+<a id="gf-337"></a>
+
+### GF-337 · Exact discrepancy of the positive Gould clock at every odd denominator
+
+**Evidence:** Lean + written deduction
+
+At odd d=3^e m with 3 coprime to m, the limiting extreme discrepancy is 1/(2^e m), and the binary zero-frequency is 1/2 + 1/(2^(e+1)m).
+
+**Scope.** Kernel-verified valuation and local discrepancy cell. Paper proof deduction uses the inherited residue law and its positive orientation at zero. Exact finite evaluation is a separate check. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`gould_height_divisibility`](../NormalityChecker/ArithmeticBalance.lean#L1305) · [`gould_discrepancy_cell`](../NormalityChecker/ArithmeticBalance.lean#L1319)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.gould_height_divisibility`, `NormalityChecker.ArithmeticBalance.gould_discrepancy_cell`
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-293](#gf-293)
+
+<a id="gf-338"></a>
+
+### GF-338 · Stoneham retention in degree 256 and two infinite degree-four descents
+
+**Evidence:** Written proof
+
+For odd construction radix and parameter two, degree 256 and degrees 4p^r for r ≥ 0 and p in {616318177,164511353} meet the retained-denominator criterion. The generic transfer then gives normality of every rational polynomial of each listed degree evaluated at the Stoneham number.
+
+**Scope.** Paper proof reduces retention to nonvanishing on the stated domains. Finite certificates give two closed residue orbits and a 582-cell degree-256 partition at working budget 2050. The normality deduction is a Lean-supported paper proof using the existing rational_sum_normal_of_retention theorem. The first-order degree-two cyclic descent has zero residue on some cuts, so that method cannot certify every degree 2p^r. Remaining degrees beyond the earlier classifications and the present cases are Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [StonehamPolynomialRetention.lean § L161](../NormalityChecker/StonehamPolynomialRetention.lean#L161)
+- **External inputs:** Phase 16 and 17 generic Stoneham retention transfer
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [ST-12](#st-12) · [ST-13](#st-13) · [ST-23](#st-23)
+
+<a id="gf-340"></a>
+
+### GF-340 · Rationally related cap-M clocks and an almost-sure rate
+
+**Evidence:** Written proof
+
+Under the cap-M continued-fraction measure assumptions, simultaneous analytic observables sampled at floor(λ_i n)+h_i for positive rational λ_i are jointly uniform if each same-effective-base group has no nonzero constant rational combination. Fixed nonzero Weyl frequencies decay almost surely as O(N^(−1/2+ε)).
+
+**Scope.** Paper proof under the cap-M hypotheses. The almost-sure assertion concerns the random model. An explicit arithmetic construction rate and growing-shift ordinary estimates are Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-294](#gf-294)
+
+<a id="gf-341"></a>
+
+### GF-341 · Exact digit laws of polynomial phases and ternary cubic order four
+
+**Evidence:** Lean + written deduction
+
+For an irrational leading coefficient α and degree d, the limiting digit law depends only on b,d and the fractional part of d!α. At d+1 distinct offsets, uniformity holds exactly when a primitive relation coefficient is divisible by b. Degree p^a in radix p gives uniformity through at least d+⌊d/2⌋. Every such ternary cubic has exact order four. The limiting orbit measure has an exact polytope formula and its discrepancy is computable by radix-grid enclosures under the algebraic input hypothesis.
+
+**Scope.** Kernel-verified finite-difference relation and Fourier factor divisibility. Paper proof applies Weyl and computes the exact order by a terminating polytope algorithm for algebraic phase. The prime-power uniformity lower bound may be strict. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`polynomial_phase_relation`](../NormalityChecker/ArithmeticBalance.lean#L1138) · [`relation_geometric_factor`](../NormalityChecker/ArithmeticBalance.lean#L1168) · [`relation_fourier_divisibility`](../NormalityChecker/ArithmeticBalance.lean#L1183)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.polynomial_phase_relation`, `NormalityChecker.ArithmeticBalance.relation_geometric_factor`, `NormalityChecker.ArithmeticBalance.relation_fourier_divisibility`
+- **Proof:** [w1-wildcard-sol.md](../notes/phase44/w1-wildcard-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **External inputs:** Weyl polynomial equidistribution
+- **Computation:** [phase44_wildcard_sol.py](../scripts/phase44_wildcard_sol.py)
+
+<a id="gf-342"></a>
+
+### GF-342 · Divisibility-chain Lambert reflection, sparse word laws and nonnormality
+
+**Evidence:** Lean + written deduction
+
+For 2 ≤ a_1 and a_(j+1)/a_j an integer ≥ 2, the Lambert sum of 1/(b^a_j−1) has a reflected prefix controlled by its b-adic ruler column series and the level counter. Local corrections give exact word frequencies with O_L(log² N) counting error. The limit has a full-measure set of Hausdorff dimension zero. Universal finite-order caps imply nonnormality in the defining radix.
+
+**Scope.** Kernel-verified finite reflection and a prefix identity given its strict tail enclosure. Paper proof deduction supplies the enclosure for the actual infinite series, recurrence, correction law and caps. The O(K+L) digit count covers correction data only. The geometric binary increment series R has ones frequency 0.53701074643456627…, and its reciprocal Fermat complement F has 0.46298925356543373…. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`lambert_chain_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1201) · [`lambert_chain_cleared_prefix`](../NormalityChecker/ArithmeticBalance.lean#L1269) · [`lambert_chain_prefix_from_tail`](../NormalityChecker/ArithmeticBalance.lean#L1286)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.lambert_chain_reflection`, `NormalityChecker.ArithmeticBalance.lambert_chain_cleared_prefix`, `NormalityChecker.ArithmeticBalance.lambert_chain_prefix_from_tail`
+- **Proof:** [w1-wildcard-sonnet.md](../notes/phase44/w1-wildcard-sonnet.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_wildcard_sonnet.py](../scripts/phase44_wildcard_sonnet.py)
+- **Related:** [GF-297](#gf-297) · [GF-298](#gf-298) · [GF-335](#gf-335)
+
+<a id="gf-343"></a>
+
+### GF-343 · Outward exact discrepancies for divisibility-chain Lambert examples
+
+**Evidence:** Exact computation
+
+At word depth 120 and correction cutoff 105, the finite rational enclosure of D_∞(R_(2,2);2) is [0.211806683357029269532497753, 0.211806683357029269532497755]. The same discrepancy holds for the reflected reciprocal Fermat orbit by GF-298. Four other outward enclosures are in the proof note.
+
+**Scope.** Finite certificate for the rational endpoint evaluation using the separate Paper proof grid and tail bound. This is discrepancy, distinct from either binary ones frequency. The repaired outward rounding incorporates R5 W-1. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-wildcard-sonnet.md](../notes/phase44/w1-wildcard-sonnet.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md)
+- **Computation:** [phase44_wildcard_sonnet.py](../scripts/phase44_wildcard_sonnet.py)
+- **Related:** [GF-298](#gf-298) · [GF-335](#gf-335) · [GF-342](#gf-342)
 
 ## Rational-orbit certificates
 
@@ -4615,6 +5064,48 @@ The independent arithmetic research engine (branch development/arithmetic-resear
 - **Proof:** [w1-engine-integration-sol.md](../notes/phase43/w1-engine-integration-sol.md) · [w2-engine-feedback-sol.md](../notes/phase43/w2-engine-feedback-sol.md) · [README.md](../docs/engine/README.md) · [r7-review-lean-engine-sonnet.md](../notes/phase43/r7-review-lean-engine-sonnet.md)
 - **Computation:** [arithmetic_research_engine.py](../scripts/arithmetic_research_engine.py) · [cli.py](../scripts/arithmetic_engine/cli.py) · [phase43-discovery.json](../docs/engine/examples/phase43-discovery.json)
 - **Related:** [GF-213](#gf-213) · [GF-227](#gf-227) · [GF-244](#gf-244) · [GF-263](#gf-263) · [GF-264](#gf-264) · [GF-265](#gf-265) · [GF-272](#gf-272) · [GF-277](#gf-277) · [GF-278](#gf-278) · [GF-281](#gf-281)
+
+<a id="gf-344"></a>
+
+### GF-344 · Offline proof-accessibility frontiers, exact adapters and resource recovery
+
+**Evidence:** Exact computation
+
+Finite regression fixtures cover stationary order constraints and dual replay, balance/phase and native source checks, exact nullspace enumeration, bounded resumable work, private SQLite snapshots, loopback reporting and the five Wave II adapter checkers with tampered-witness rejections.
+
+**Scope.** Finite certificate and operational regression evidence. R6 reported 1,658 tamper rejections and five Moderate issues M1–M5 on evidence attribution and the arithmetic source gate. The repair W2-Engine-Repair-Sync-Sol (commit 9718c01) closes M1–M5 and the minor items m1–m9 with regression tests. The engine now advertises 35 capabilities, 34 of them replayable certificate checkers, including five Wave II adapters for divisibility-chain reflection, Gould discrepancy, Kempner multi-radix order, theta prime-power cores and Taylor transitions. The 112 arithmetic tests pass on Hail with zero skips, and on Windows 110 pass with the two Linux-only tests skipped. A submitted carry model or finite digit check stays within its evaluated scope. No classical digit law follows. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-engine-proof-accessibility-sol.md](../notes/phase44/w1-engine-proof-accessibility-sol.md) · [engine-resource-ops.md](../notes/phase44/engine-resource-ops.md) · [computational-research-handoff.md](../notes/phase44/computational-research-handoff.md) · [r2-review-engine-sonnet.md](../notes/phase44/r2-review-engine-sonnet.md) · [r6-review-track-t-sonnet.md](../notes/phase44/r6-review-track-t-sonnet.md) · [capabilities.md](../docs/engine/capabilities.md)
+- **Computation:** [test_arithmetic_phase44.py](../scripts/test_arithmetic_phase44.py) · [phase44.py](../scripts/arithmetic_engine/phase44.py) · [phase44_balance.py](../scripts/arithmetic_engine/phase44_balance.py) · [phase44_wave2.py](../scripts/arithmetic_engine/phase44_wave2.py)
+- **Related:** [GF-299](#gf-299) · [GF-317](#gf-317)
+
+<a id="gf-345"></a>
+
+### GF-345 · Exact undilated theta tables at 1001155 and 1001755
+
+**Evidence:** Exact computation
+
+Exact half-period replays at cap 250000 give zero drift, equal one-bit counts and unequal two-bit counts for both denominators. The two-bit counts are (20046186636,20045866264,20045866264,20046186636) and (20070421884,20069700616,20069700616,20070421884), respectively.
+
+**Scope.** Finite certificate for these two reconstructed tables. GF-290 supplies the Paper proof interpreting each as exact binary order one. This is a targeted two-case retry. The gap beyond one million has no new exhaustive claim. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [computational-research-handoff.md](../notes/phase44/computational-research-handoff.md) · [r2-review-engine-sonnet.md](../notes/phase44/r2-review-engine-sonnet.md) · [theta-extension-receipt.json](../notes/phase44/theta-extension-receipt.json)
+- **Computation:** [phase44_theta_extension_sol.py](../scripts/phase44_theta_extension_sol.py)
+- **Related:** [GF-290](#gf-290) · [GF-333](#gf-333)
+
+<a id="gf-346"></a>
+
+### GF-346 · Dependency-aware verification and Hail execution receipts
+
+**Evidence:** Exact computation
+
+The verifier inventories reverse Lean and script dependencies, reuses trusted receipts under conservative keys, and exposes dev, integration and full tiers. The documented Hail trials report exact executed and reused check counts and Linux process-group timeout cleanup.
+
+**Scope.** Finite certificate for the stated runs and regression fixtures. The recorded durations are host-specific measurements. R1 distinguishes the full release gate from narrower accelerated tiers. This evidence does not certify an arithmetic digit limit. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [dependency-aware-verification.md](../notes/phase44/dependency-aware-verification.md) · [r1-review-infra-sonnet.md](../notes/phase44/r1-review-infra-sonnet.md)
+- **Computation:** [verify.sh](../scripts/verify.sh)
+- **Related:** [GF-299](#gf-299)
 
 ## Complementary coverage and rigidity
 
@@ -8119,11 +8610,11 @@ For any fixed finite prime set S containing the prime divisors of radix b: (1) L
 
 **Evidence:** Written proof
 
-(1) Primary-source citation: the scalar polylogarithmic bank of GF-269 rests on Proposition 24 of E. Breuillard and P. P. Varjú, Irreducibility of random polynomials of large degree, Acta Math. 223 (2019), 195–249 (DOI 10.4310/ACTA.2019.v223.n2.a1, pp. 220–221); the Bernoulli-convolution paper arXiv:1610.09154 is a different paper. Proposition 24 applies in the one-dimensional prime-field case with R, c ≠ 0 and n ≥ 200 L l, and no GRH assumption enters. (2) Elementary joint bank: for fixed S, A ≥ 1, Q = p^A, L = log p, l = log L, all sufficiently large p and H = ⌈C(S,A) L^(4S+3) l^2⌉ with C(S,A) sufficiently large, the indexed vectors (B^m/m, …, B^m/m^S) for H ≤ m < 2H cover (ℤ/Q)^S by subset sums, with one common subset for every target, using only integer arithmetic and the elementary Chebyshev-type bounds x/4 ≤ θ(x) ≤ 4x (no Breuillard–Varjú, Dobrowolski or prime number theorem). (3) Consequently the scalar bank has elementary width O((log p)^7 (log log p)^2) and the corresponding positive dyadic partition of ln 2 = Σ 1/(n 2^n) has elementary closing deadline M_N ≪ N (log N)^7 (log log N)^2, replacing the earlier statement that no polylogarithmic width is known without analytic input (GF-269 keeps its stronger N (log N)^4 (log log N)^20 deadline). (4) Independent re-derivation: a forward-propagation exact certificate, using GF-273's arithmetic transfer as input, re-proves D⁺(E∗(2); 2) ≤ 0.994440814 (slightly below GF-273's 0.994447110) together with a directed frequency floor 0.387486349. (5) Audit verdicts: GF-269 and GF-272 are sound with repairs (correct citation, explicit prime-counting dependency, Serre sections 2.1 and 2.2 cited separately), GF-273 is sound; the completed-digit consequence of the CM fourth-power coefficient bounds remains Conditional on a density-one carry hypothesis.
+(1) Primary-source citation: the scalar polylogarithmic bank of GF-269 rests on Proposition 24 of E. Breuillard and P. P. Varjú, Irreducibility of random polynomials of large degree, Acta Math. 223 (2019), 195–249 (DOI 10.4310/ACTA.2019.v223.n2.a1, pp. 220–221); the Bernoulli-convolution paper arXiv:1610.09154 is a different paper. Proposition 24 applies in the one-dimensional prime-field case with R, c ≠ 0 and n ≥ 200 L l, and no GRH assumption enters. (2) Elementary joint bank: for fixed S, A ≥ 1, Q = p^A, L = log p, l = log L, all sufficiently large p and H = ⌈C(S,A) L^(4S+3) l^2⌉ with C(S,A) sufficiently large, the indexed vectors (B^m/m, …, B^m/m^S) for H ≤ m < 2H cover (ℤ/Q)^S by subset sums, with one common subset for every target, using only integer arithmetic and the elementary Chebyshev-type bounds x/4 ≤ θ(x) ≤ 4x (no Breuillard–Varjú, Dobrowolski or prime number theorem). (3) Consequently the scalar bank has elementary width O((log p)^7 (log log p)^2) and the corresponding positive dyadic partition of ln 2 = Σ 1/(n 2^n) has elementary closing deadline M_N ≪ N (log N)^7 (log log N)^2, replacing the earlier statement that no polylogarithmic width is known without analytic input (the Candidate H manuscript proves the coarser analytic N (log N)^4 (log log N)^20 estimate for the same least-successful-width construction, and GF-287 gives the sharper Track D full-interval analytic estimate N (log N)^4 (log log N)^14/(log log log N)^9). (4) Independent re-derivation: a forward-propagation exact certificate, using GF-273's arithmetic transfer as input, re-proves D⁺(E∗(2); 2) ≤ 0.994440814 (slightly below GF-273's 0.994447110) together with a directed frequency floor 0.387486349. (5) Audit verdicts: GF-269 and GF-272 are sound with repairs (correct citation, explicit prime-counting dependency, Serre sections 2.1 and 2.2 cited separately), GF-273 is sound; the completed-digit consequence of the CM fourth-power coefficient bounds remains Conditional on a density-one carry hypothesis.
 
-**Scope.** Paper proof (Stage 0 audit S0-Audit-Banks-CM-Automata-Sol; reviewed by R1-Wildcards-S0-Gemini) with a Finite certificate in scripts/phase43_audit_banks_automata_sol.py (exact integers and fractions, embedded AST audit rejecting floating-point literals). The elementary bank and deadline use no external theorem. The analytic widths of GF-269 and the Track D scalar bank (GF-287) keep their External inputs (Breuillard–Varjú 2019, Dobrowolski 1979, prime number theorem). The CM statements audited in GF-272 use Serre (1985) and Matomäki–Radziwiłł (arXiv:2007.04290) as External inputs. The effective constant C(S,A) is not tabulated; the elementary test allows H = 2^180 at 1024-bit scalar primes, far outside exhaustive search. An O(N log N) deadline, optimal bank widths, an unconditional fourth-power completed-digit law and the weighted carry sign for the Euler square remain Open. This audit establishes no Kernel-verified result and changes no benchmark status. Cross-provider AI review is not independent human peer review.
+**Scope.** Paper proof (Stage 0 audit S0-Audit-Banks-CM-Automata-Sol; reviewed by R1-Wildcards-S0-Gemini) with a Finite certificate in scripts/phase43_audit_banks_automata_sol.py (exact integers and fractions, embedded AST audit rejecting floating-point literals). The elementary bank and deadline use no external theorem. The analytic widths of GF-269 and the Track D scalar bank (GF-287) keep their External inputs (Breuillard–Varjú 2019, Dobrowolski 1979, prime number theorem). The CM statements audited in GF-272 use Serre (1985) and Matomäki–Radziwiłł (arXiv:2007.04290) as External inputs. The effective constant C(S,A) is not tabulated; H = 2^180 at 1024-bit scalar primes illustrates a sufficient width, not a lower bound on resources. An O(N log N) deadline, optimal bank widths, an unconditional fourth-power completed-digit law and the weighted carry sign for the Euler square remain Open. This audit establishes no Kernel-verified result and changes no benchmark status. Cross-provider AI review is not independent human peer review.
 
-- **Proof:** [s0-audit-banks-automata-cm-sol.md](../notes/phase43/s0-audit-banks-automata-cm-sol.md) · [r1-review-wildcards-s0-gemini.md](../notes/phase43/r1-review-wildcards-s0-gemini.md)
+- **Proof:** [s0-audit-banks-automata-cm-sol.md](../notes/phase43/s0-audit-banks-automata-cm-sol.md) · [r1-review-wildcards-s0-gemini.md](../notes/phase43/r1-review-wildcards-s0-gemini.md) · [s0-audit-phase43-sol.md](../notes/phase44/s0-audit-phase43-sol.md)
 - **External inputs:** E. Breuillard and P. P. Varjú, Irreducibility of random polynomials of large degree, Acta Math. 223 (2019), Proposition 24 (the scalar analytic bank only; not used by the elementary bank). E. Dobrowolski (1979, Acta Arith. 34) lower bound for the Mahler measure (the scalar analytic bank only).
 - **Computation:** [phase43_audit_banks_automata_sol.py](../scripts/phase43_audit_banks_automata_sol.py)
 - **Related:** [GF-245](#gf-245) · [GF-269](#gf-269) · [GF-270](#gf-270) · [GF-271](#gf-271) · [GF-272](#gf-272) · [GF-273](#gf-273) · [GF-287](#gf-287)
@@ -8181,11 +8672,11 @@ Work with positive dyadic partitions of ln 2 = Σ 1/(n 2^n) and L = log p, l = l
 
 <a id="gf-288"></a>
 
-### GF-288 · Sharp reduced-depth cancellation with M_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups
+### GF-288 · Sharp reduced-depth cancellation with E_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups
 
 **Evidence:** Written proof
 
-For a positive dyadic group G let M_G = max f(n) with f(n) = n + v_2(n), 2^(R_G) the reduced binary denominator and E_G − R_G the binary depth drop. (1) Sharp drop: there are positive dyadic groups with M_G − R_G = log_2 M_G − 8 log_2 log_2 M_G − 28 log_2 log_2 log_2 M_G + O(1) = (1 − o(1)) log_2 M_G, built from a two-atom top pair whose indices are fixed by Chinese remainder conditions (E ≡ 3^(−1) + 2^L mod 2^(L+1), E ≡ 5^r mod 5^(r+1), E ≡ 1 + 7^s mod 7^(s+1)) and completed by helpers of indices and depths o(E); with exactly two deep atoms the drop is at most ⌊log_2 M_G⌋ + 1, so the two-atom coefficient one is optimal, and in general the drop is at most C(k,2) log_2 M_G + k − 1. This improves the cubic-family coefficient 1/3 of GF-270. (2) Finite certificate: adjoining the atoms 699050 and 699051 to the 27-atom set {3, 5, 6, 7, 9, 18, 21, 22, 25, 31, 62, 86, 93, 124, 129, 172, 186, 217, 287, 5419, 10838, 32514, 43352, 48771, 54190, 65028, 75866} gives a 29-atom packet with denominator 2^699031, that is, a drop of 20, with the two deepest atoms (699050, 699051) having that binary depth on their own and a nontrivial odd denominator. (3) Series localization: the unsplit positive Taylor rows of BC-10, BC-25 and BC-26 localize in radix six (BC-10, BC-25) and radix three (BC-26) with deadline O(N (log N)^5 (log log N)^3); mixed whole BBP, harmonic-difference and adjacent BC-24 rows localize with a separate clean helper stream; and the positive dissections, the synchronized five-coordinate dissection (common deadline O(N (log N)^24 log log N)) and the character-block dissections of BC-24, BC-25, BC-26 (common deadline O(N (log N)^16 log log N) in radix two) give one-width deadlines. (4) Common groups for Li_j(2/3) hold with exponent 24 for Li_5(2/3) and 28 for Li_6(2/3).
+For a finite positive dyadic group G let M_G = max G be its closing index, E_G = max_{n ∈ G}(n + v_2(n)) its maximum native binary depth, and R_G = v_2(den(Σ_{n ∈ G} 1/(n 2^n))) its reduced binary depth. The binary depth drop is E_G − R_G. (1) Sharp drop: there are positive dyadic groups with M_G = E_G and E_G − R_G = log_2 M_G − 8 log_2 log_2 M_G − 28 log_2 log_2 log_2 M_G + O(1) = (1 − o(1)) log_2 M_G, built from a two-atom top pair whose indices are fixed by Chinese remainder conditions (E ≡ 3^(−1) + 2^L mod 2^(L+1), E ≡ 5^r mod 5^(r+1), E ≡ 1 + 7^s mod 7^(s+1)) and completed by helpers of indices and depths o(E); with exactly two deep atoms the drop is at most ⌊log_2 M_G⌋ + 1, so the two-atom coefficient one is optimal, and in general the drop is at most C(k,2) log_2 M_G + k − 1. This improves the cubic-family coefficient 1/3 of GF-270. (2) Finite certificate: adjoining the atoms 699050 and 699051 to the 27-atom set {3, 5, 6, 7, 9, 18, 21, 22, 25, 31, 62, 86, 93, 124, 129, 172, 186, 217, 287, 5419, 10838, 32514, 43352, 48771, 54190, 65028, 75866} gives a 29-atom packet with M_G = E_G = 699051 and reduced denominator 2^699031, so R_G = 699031 and E_G − R_G = 20, with the two deepest atoms (699050, 699051) having that binary depth on their own and a nontrivial odd denominator. (3) Series localization: the unsplit positive Taylor rows of BC-10, BC-25 and BC-26 localize in radix six (BC-10, BC-25) and radix three (BC-26) with deadline O(N (log N)^5 (log log N)^3); mixed whole BBP, harmonic-difference and adjacent BC-24 rows localize with a separate clean helper stream; and the positive dissections, the synchronized five-coordinate dissection (common deadline O(N (log N)^24 log log N)) and the character-block dissections of BC-24, BC-25, BC-26 (common deadline O(N (log N)^16 log log N) in radix two) give one-width deadlines. (4) Common groups for Li_j(2/3) hold with exponent 24 for Li_5(2/3) and 28 for Li_6(2/3).
 
 **Scope.** Paper proof (Wave I Track D reviewed per R2-DGHJT-Gemini (Sound; two minor findings recorded)) with kernel-verified ingredients partition_packet_atoms, partition_packet_reduced_depth and partition_packet_drop in NormalityChecker/IntrinsicDiscovery.lean (the 29-atom packet, its reduced depth and the drop 20; audited in root Audit.lean). External inputs: Breuillard–Varjú, Dobrowolski and the prime number theorem for the scalar bank used inside the completion step, fixed-support smooth-pair finiteness for the factorial obstruction. Finite certificates in scripts/phase43_partitions_sol.py (the 29-atom packet, seven CRT replays, whole and dissected BBP examples, synchronized coordinates, positive character-block dissections, a native BC-26 Taylor packet, a common group for orders 1–3 at 2/3 and groups for orders 5 and 6). Standalone whole BBP, harmonic or BC-24 pair localization is Conditional on fresh disjoint banks of the whole rows and the unsplit dyadic BC-10 and BC-25 Taylor cases, a drop coefficient above one with at least three deep atoms, superlogarithmic drops and all digit laws remain Open; no benchmark status changes. Lean module audit: R7-Lean-Engine-Sonnet (Sound with repairs) read all 67 public theorems of NormalityChecker/IntrinsicDiscovery.lean for statement fidelity and non-vacuity, and the repair commit a2922d0 (Repair-W2-Lean-Engine-Sol) was replayed on Hail with all 67 public theorems and 15 generated declarations free of sorryAx and ofReduceBool and with leanchecker exit status 0. Cross-provider AI review is not independent human peer review.
 
@@ -8195,6 +8686,143 @@ For a positive dyadic group G let M_G = max f(n) with f(n) = n + v_2(n), 2^(R_G)
 - **External inputs:** E. Breuillard and P. P. Varjú, Acta Math. 223 (2019), Proposition 24, and E. Dobrowolski (1979, Acta Arith. 34) (scalar completion bank only). Prime number theorem (scalar completion bank only).
 - **Computation:** [phase43_partitions_sol.py](../scripts/phase43_partitions_sol.py)
 - **Related:** [GF-245](#gf-245) · [GF-269](#gf-269) · [GF-270](#gf-270) · [GF-271](#gf-271) · [GF-276](#gf-276) · [GF-287](#gf-287)
+
+<a id="gf-306"></a>
+
+### GF-306 · Finite native logarithm partitions and tagged source families
+
+**Evidence:** Lean + written deduction
+
+Factor each native index uniquely by its chosen prime axis and restrict layers by the lane congruence. Binary and ternary ln 2 each split into four infinite families, including a Stoneham core. The binary partition has a second normal smooth family and includes staggered seven-ray packets on a positive-density set of seeds.
+
+**Scope.** Kernel-verified ray ownership and the seven-ray diagonal and local pole clearing. Paper proof deduction for packing and restrictions to tagged log, polylogarithm and Lambert rows. The binary smooth-family result is inherited Paper proof. Aggregate carry balance for the whole logarithm is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`prime_ray_unique`](../NormalityChecker/ArithmeticBalance.lean#L393) · [`binary_three_free_rays`](../NormalityChecker/ArithmeticBalance.lean#L406) · [`ternary_odd_five_free_rays`](../NormalityChecker/ArithmeticBalance.lean#L410) · [`seven_ray_diagonal`](../NormalityChecker/ArithmeticBalance.lean#L421) · [`seven_ray_pole_clearing`](../NormalityChecker/ArithmeticBalance.lean#L473)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.prime_ray_unique`, `NormalityChecker.ArithmeticBalance.binary_three_free_rays`, `NormalityChecker.ArithmeticBalance.ternary_odd_five_free_rays`, `NormalityChecker.ArithmeticBalance.seven_ray_diagonal`, `NormalityChecker.ArithmeticBalance.seven_ray_pole_clearing`
+- **Proof:** [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_finite_family_sol.py](../scripts/phase44_finite_family_sol.py)
+- **Related:** [GF-285](#gf-285) · [GF-286](#gf-286)
+
+<a id="gf-307"></a>
+
+### GF-307 · Collective carry, reflected seams and pair-complement sums
+
+**Evidence:** Lean + written deduction
+
+The exact collective carry is the floor of the sum of component phases. Binary balance subtracts the average of that carry. Under reflection-invariance the seam correction is the signed difference between the two boundary masses. Pair-complement words are simply normal and have order two exactly when pair-type repeats have zero density.
+
+**Scope.** Kernel-verified finite carry identities, pair-complement first-order balance and the abstract reflection pairing. Paper proof deduction for the infinite second-order criterion. Reflection and the seam condition for the native logarithm partition are Conditional, and its balance is Open. The verified repeat criterion incorporates R5 AB-1. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). R7 M1: pair_complement_block and pair_complement_prefix are combinatorial models that assert no real expansion, so they do not by themselves formalize the factorial or square examples. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`collective_carry_state`](../NormalityChecker/ArithmeticBalance.lean#L286) · [`two_component_carry`](../NormalityChecker/ArithmeticBalance.lean#L297) · [`collective_binary_digit_balance`](../NormalityChecker/ArithmeticBalance.lean#L302) · [`reflected_carry_defect`](../NormalityChecker/ArithmeticBalance.lean#L324) · [`pair_complement_block`](../NormalityChecker/ArithmeticBalance.lean#L332) · [`pair_complement_prefix`](../NormalityChecker/ArithmeticBalance.lean#L340) · [`pair_complement_simply_normal`](../NormalityChecker/ArithmeticBalance.lean#L352) · [`complement_involution_pairing`](../NormalityChecker/ArithmeticBalance.lean#L818)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.collective_carry_state`, `NormalityChecker.ArithmeticBalance.two_component_carry`, `NormalityChecker.ArithmeticBalance.collective_binary_digit_balance`, `NormalityChecker.ArithmeticBalance.reflected_carry_defect`, `NormalityChecker.ArithmeticBalance.pair_complement_block`, `NormalityChecker.ArithmeticBalance.pair_complement_prefix`, `NormalityChecker.ArithmeticBalance.pair_complement_simply_normal`, `NormalityChecker.ArithmeticBalance.complement_involution_pairing`
+- **Proof:** [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_finite_family_sol.py](../scripts/phase44_finite_family_sol.py)
+
+<a id="gf-318"></a>
+
+### GF-318 · Protected prime sections of actual classical digit windows
+
+**Evidence:** Lean + written deduction
+
+For ln 2 and L(1, χ₋₃), the prime-index Legendre quotients have a protected pole. Guarded post-clearing blocks contain linearly many distinct words in log₂ q with no complementary pair, where q is the odd reduced denominator after clearing.
+
+**Scope.** Kernel-verified one-step residue and word-grid arithmetic. Paper proof uses the Legendre congruences, protected orders and approximation slopes. These are moving windows. Whole-orbit transition density is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`protected_grid_word_step`](../NormalityChecker/ArithmeticBalance.lean#L1386)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.protected_grid_word_step`
+- **Proof:** [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **External inputs:** Prime number theorem in arithmetic progressions for the specified prime class
+- **Computation:** [phase44_classical_intrinsic_sol.py](../scripts/phase44_classical_intrinsic_sol.py)
+- **Related:** [GF-284](#gf-284)
+
+<a id="gf-319"></a>
+
+### GF-319 · Actual logarithm transition windows from an odd-denominator Taylor recurrence
+
+**Evidence:** Lean + written deduction
+
+A recurrence for the exact odd residue of an adaptively truncated Taylor head supplies signed enclosures for actual binary transitions. The short guard certifies an infinite schedule at bounded multiplicative scales. Absolute Taylor enclosures also restrict the high pre-clearing residues of other heads.
+
+**Scope.** Kernel-verified one-step residue and guarded cylinder implications. Paper proof supplies the error and recurrence schedule. Finite certificate counts 1,044 of 1,049 reference transitions on the specified prefix. Positive lower transition density is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`odd_taylor_residue_update`](../NormalityChecker/ArithmeticBalance.lean#L1349) · [`taylor_transition_cylinder`](../NormalityChecker/ArithmeticBalance.lean#L1360)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.odd_taylor_residue_update`, `NormalityChecker.ArithmeticBalance.taylor_transition_cylinder`
+- **Proof:** [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **External inputs:** Finite irrationality exponent of ln 2, as cited in Track D
+- **Computation:** [phase44_classical_intrinsic_sol.py](../scripts/phase44_classical_intrinsic_sol.py)
+- **Related:** [GF-283](#gf-283) · [GF-284](#gf-284)
+
+<a id="gf-320"></a>
+
+### GF-320 · Protected quadratic, logarithmic, Padé, Apéry and Cahen schedules
+
+**Evidence:** Written proof
+
+Prime-index quadratic forms protect several log and arctangent combinations. A ternary BC-26 schedule clears logarithmic depth. Odd exponential Padé sections have precision-to-log-denominator ratio tending to two. Apéry and Cahen recurrences supply separate protected prime sections, and Pell and reciprocal Fibonacci sections give guarded approximation inputs.
+
+**Scope.** Paper proof for the local arithmetic and guarded windows. The Gaussian arctan(1/3) leg reaches irrationality grade independently. Distributional limits for these named targets are Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **External inputs:** Phase 43 Legendre and Apéry approximation bounds Arndt corrected Gosper series for reciprocal Fibonacci
+- **Computation:** [phase44_classical_intrinsic_sol.py](../scripts/phase44_classical_intrinsic_sol.py)
+- **Related:** [GF-283](#gf-283) · [GF-284](#gf-284)
+
+<a id="gf-321"></a>
+
+### GF-321 · Hybrid full and smooth growing logarithm heads
+
+**Evidence:** Written proof
+
+For the binary and ternary native logarithm families, adding any subset of smooth seeds through (log N)^A to the admissible consecutive head preserves discrepancy O((log N)^(−δ)) for fixed A > 1 and 0 < δ < 1/4. Taking all eligible seeds gives positive limiting retention at this scale.
+
+**Scope.** Paper proof for growing subseries. A translated half-interval bound uniform in the endpoint already controls all harmonics by doubling invariance. Full consecutive heads beyond the old cutoff and the actual completed logarithm remain Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **External inputs:** GF-285 active-prefix and sieved differencing estimates Erdős–Turán inequality, prime number theorem, Selberg sieve and Dickman–de Bruijn law
+- **Computation:** [phase44_classical_intrinsic_sol.py](../scripts/phase44_classical_intrinsic_sol.py)
+- **Related:** [GF-285](#gf-285)
+
+<a id="gf-322"></a>
+
+### GF-322 · Strict binary upper discrepancy is equivalent to positive lower transition density
+
+**Evidence:** Written proof
+
+For any binary orbit, D⁺ < 1 holds exactly when the lower transition density is positive, equivalently when the lower mean of the distance to the nearest integer is positive. The same positivity can be tested through guarded rational windows of comparable successive lengths and negligible clearing.
+
+**Scope.** Paper proof of the criterion. Its logarithm instance reduces to one explicit odd-residue interval-count theorem. That density estimate and the corresponding named-constant discrepancy conclusions are Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_classical_intrinsic_sol.py](../scripts/phase44_classical_intrinsic_sol.py)
+- **Related:** [GF-284](#gf-284) · [GF-319](#gf-319) · [GF-320](#gf-320)
+
+<a id="gf-323"></a>
+
+### GF-323 · Elementary sixth-power subset-sum banks and positive partition deadlines
+
+**Evidence:** Written proof
+
+A short extrapolation and prime-divisor count give twisted scalar banks of maximum cofactor O((log p)^6(log log p)^2) on a wider multiplicative interval. Colored allocation yields a positive dyadic ln 2 partition closing by O(N(log N)^6(log log N)^5).
+
+**Scope.** Paper proof. Ordinary banks treat primes below 2^85 as exceptional. An effective sufficient stage ratio R is greater than 2^(2^85). The narrower elementary bank and the stronger analytic GF-287 deadline have distinct bounds. The N log N deadline is Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-282](#gf-282) · [GF-287](#gf-287)
+
+<a id="gf-327"></a>
+
+### GF-327 · Selective unsplit localization and the BC-26 radix distinction
+
+**Evidence:** Written proof
+
+An original clean helper row u b^(−dn)/n with the specified units permits whole-row localization for a positive alphabet whose remaining unretained primary denominators are O(N). A different BC-26 Taylor row of rate 3/4 cannot be a finite catalogue of same-index integer-radix lanes with positive rational slopes. Its rate 1/3 representation fits.
+
+**Scope.** Paper proof for the helper-row theorem and elementary rational-base mismatch. Positive dissection and addition of an auxiliary stream yield different localization assertions. Pure unsplit localization in the remaining radices and intrinsic digit laws are Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [s0-audit-phase43-sol.md](../notes/phase44/s0-audit-phase43-sol.md) · [w1-partitions-sol.md](../notes/phase43/w1-partitions-sol.md) · [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-288](#gf-288) · [GF-323](#gf-323)
 
 ## Counterexamples and impossibility results
 
@@ -8700,6 +9328,128 @@ For signed ordinary Lambert E₊(8) in base 8, a base-4/8 digit circulation show
 - **External inputs:** Granville and Soundararajan, Decay of mean values of multiplicative functions, arXiv:math/9911246 v1 (1999), Corollary 1 (arXiv HTML text read by the W2 synthesis audit; the journal version was not checked).
 - **Computation:** [phase41_signed_octal_binary_astra.py](../scripts/phase41_signed_octal_binary_astra.py) · [phase41_cross_track_exploitation_astra.py](../scripts/phase41_cross_track_exploitation_astra.py)
 - **Related:** [GF-231](#gf-231) · [GF-224](#gf-224) · [GF-253](#gf-253)
+
+<a id="gf-302"></a>
+
+### GF-302 · Separation and abundance bounds for positive Taylor-wrap starts
+
+**Evidence:** Lean
+
+If 2^H ≤ M + 1, positive wrap starts from M onward are separated by at least H + 1. On a finite interval at or beyond M the episode and total bounds count starts with the stated endpoint allowance.
+
+**Scope.** Kernel-verified for positive starts. The duration-weighted mean needed for binary ln 2 is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). The negative-tail half, the combined episode bound and the asymptotic (1+o(1)) N/log₂ N start count are Paper proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`positive_wrap_starts_separated`](../NormalityChecker/ArithmeticBalance.lean#L1459) · [`positive_wrap_episode_bound`](../NormalityChecker/ArithmeticBalance.lean#L1472) · [`positive_wrap_total_bound`](../NormalityChecker/ArithmeticBalance.lean#L1505)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.positive_wrap_starts_separated`, `NormalityChecker.ArithmeticBalance.positive_wrap_episode_bound`, `NormalityChecker.ArithmeticBalance.positive_wrap_total_bound`
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
+
+<a id="gf-303"></a>
+
+### GF-303 · Protected primes exclude short-offset Taylor reflection
+
+**Evidence:** Lean + written deduction
+
+Choose a prime p in (n/2,n] with p > 4 + 5·2^h. The two scaled Taylor heads at n and n+h have a protected p-pole in their sum. Bertrand's postulate gives simultaneous exclusion for all h ≥ 1 with 4 + 5·2^h ≤ n/2 eventually.
+
+**Scope.** Kernel-verified protected-prime modular contradiction. Paper proof identifies the uncancelled Taylor terms. Approximate pairing and digit-only pairing remain possible. Finite certificate covers the Padé and Pell half-turn examples and their guarded prefixes. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1372)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.protected_prime_excludes_reflection`
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **External inputs:** Bertrand's postulate
+- **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
+
+<a id="gf-308"></a>
+
+### GF-308 · A bounded-offset prime-seed obstruction for unweighted packets
+
+**Evidence:** Lean + written deduction
+
+A fixed layer-offset cap and normalized spread strictly below three exclude all sufficiently large prime seeds from exact unweighted binary logarithm reset packets. The highest local pole in the q-part cannot cancel.
+
+**Scope.** Kernel-verified rational-denominator obstruction with the stated unique-divisibility hypothesis. Paper proof deduction gives the explicit cutoff and the geometric reduction. Weighted and wider-offset schemes are outside these hypotheses. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`large_prime_seed_obstruction`](../NormalityChecker/ArithmeticBalance.lean#L428)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction`
+- **Proof:** [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_finite_family_sol.py](../scripts/phase44_finite_family_sol.py)
+- **Related:** [GF-286](#gf-286)
+
+<a id="gf-311"></a>
+
+### GF-311 · Boundary wraps can defeat balanced circle models
+
+**Evidence:** Lean + written deduction
+
+For each rational 0 < κ < 1/2, SB-04 constructs a target with binary ones frequency 1/2−κ and perfectly balanced limiting dyadic model means. The positive error is below 1/(n+1), model denominators are at most 4(n+1), and the wrap frequency tends to κ. Complement-invariant data cannot choose a sign of bias.
+
+**Scope.** Paper proof deduction for the sharp family and its wrap accounting. Kernel-verified complement-bias direction obstruction is a separate implication. Boundary occupancy remains an independent input even when the model mean is exact. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`complement_bias_direction_barrier`](../NormalityChecker/ArithmeticBalance.lean#L849)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.complement_bias_direction_barrier`
+- **Proof:** [w1-balance-families-sonnet.md](../notes/phase44/w1-balance-families-sonnet.md) · [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_balance_families_sonnet.py](../scripts/phase44_balance_families_sonnet.py)
+
+<a id="gf-324"></a>
+
+### GF-324 · Variable overlap needed for near-logarithmic deadlines
+
+**Evidence:** Lean + written deduction
+
+For L+1 active consecutive records whose minima grow by at most a factor R per step, their first and last minima differ by at most a factor R^L. If M_N ≤ A N log₂ N (log₂ log₂ N)^β eventually, the liminf of Ω(N)(log A + β log(log₂ log₂ N))/log log N is at least one.
+
+**Scope.** Kernel-verified finite record bound. Paper proof deduction supplies the deadline implication using the inherited lower bound. No uniform sharp overlap schedule is asserted. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). R7 M4: one conjunct of the Lean record bound restates its hypothesis, and its repair is tracked separately without renaming the theorem. The registered claim is the geometric bound on the minima and the paper deduction. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`variable_overlap_record_bound`](../NormalityChecker/ArithmeticBalance.lean#L997)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.variable_overlap_record_bound`
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-287](#gf-287)
+
+<a id="gf-326"></a>
+
+### GF-326 · Cap-two profiles and packet popcounts allow opposite digit bias
+
+**Evidence:** Lean + written deduction
+
+The positive dyadic patterns (2,1^a,0,1^b) with a,b ≥ 1 have the same support profile and packet popcounts for a fixed a+b. Their completed one-frequency is (a+1)/(a+b+2). Swapping a and b reverses a strict bias when a ≠ b.
+
+**Scope.** Kernel-verified finite periodic counterexample. Paper proof deduction gives the carry telescope and the full extremizing family. Realizability by the native logarithm atoms is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). R7 m1: the Lean theorem certifies the n = 5 instance, and the full parametric family is Paper proof. Cross-provider AI review is not independent human peer review.
+
+- **Lean:** [`cap_two_popcounts_insufficient`](../NormalityChecker/ArithmeticBalance.lean#L987)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.cap_two_popcounts_insufficient`
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-304](#gf-304) · [GF-307](#gf-307)
+
+<a id="gf-329"></a>
+
+### GF-329 · Physical displacement and supply obstructions for the seven-unit octal packet
+
+**Evidence:** Written proof
+
+A negative mark-one packet of length parameter L at stretch k needs displacement spread at least 4k(L+3)−(3L+2), including 8k for the top triple. At stretch three, a source-disjoint packing using L ≥ 11 earns at most 7/60 per octal digit.
+
+**Scope.** Paper proof for the grid and counting obstructions. Grid sharpness leaves arithmetic realization Open. Finite certificates evaluate exact single-source thresholds. The octal credit has no proved direct transfer to the binary signed margins. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
+- **Related:** [GF-295](#gf-295)
+
+<a id="gf-339"></a>
+
+### GF-339 · Distinct reciprocal packet residues can have Weyl means tending to one
+
+**Evidence:** Written proof
+
+There are abstract admissible reciprocal packet starts with all 6t residues distinct whose Weyl mean tends to one. Pairwise distinct shadows cannot by themselves imply cancellation.
+
+**Scope.** Paper proof for the explicit counterexample orbit. The actual reciprocal start and its cancellation remain Open. Cross-provider AI review is not independent human peer review.
+
+- **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
+- **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
+- **Related:** [GF-338](#gf-338)
 
 ## Manuscripts
 
