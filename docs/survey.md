@@ -4,6 +4,16 @@ This page keeps the full survey that was the front page of the repository until 
 
 [Distribution terminology](#distribution-terminology) · [Principal theorems](#principal-theorems) · [How the results fit together](#how-the-results-fit-together) · [Classical targets status](#classical-targets-status) · [Results by topic](#results-by-topic) · [Open problems](#open-problems-and-limitations) · [Manuscripts](../README.md#research-papers) · [Research history](history.md)
 
+## Phase 43 additions
+
+The arithmetic of actual local windows advanced through numerator recurrences and Legendre approximants for ln 2 and *L*(1, χ₋₃). Growing logarithm heads and correlated four-ray examples have stronger distribution results, and positive partitions gained elementary subset-sum banks, improved deadlines and optimal two-deep-atom depth drops. These are GF-282–GF-288. [Stage 0 bank](../notes/phase43/s0-audit-banks-automata-cm-sol.md) · [Classical windows](../notes/phase43/w1-intrinsic-transfer-sol.md) · [Ray laws](../notes/phase43/w1-rays-remainders-gemini.md) · [Partitions](../notes/phase43/w1-partitions-sol.md)
+
+GF-289–GF-293 give mixed-degree algebraic word laws, the undilated theta order-two witness at 164,365, polynomial Euler zero-row restrictions, automatic and morphic discrepancies and quotient laws, and new all-radix Kempner–Mahler, Stern and Gould classifications. The written proofs use formal arithmetic ingredients where available. The theta exclusion through 10⁶ also uses an exact bounded search. [Clock and automata proofs](../notes/phase43/w1-automata-discrepancy-gemini.md) · [Theta and scaling extensions](../notes/phase43/w3-cross-track-exploitation-sol.md)
+
+GF-294–GF-298 give the 0.994137369 critical squarefree Lambert ceiling, collision-entropy and cap-*M* window transfer, seven-unit octal packet savings, two-term lacunary discrepancy gaps and increment-doubling laws. The reciprocal Fermat example is disjunctive and simply nonnormal, with an atomless limiting orbit measure. Coprime division of the increment series gives equal-weight quotient tiling. BA-136–BA-143 record the phase's eight proof and transfer limitations. [Lambert and cap-M proofs](../notes/phase43/w1-lambert-frontiers-sol.md) · [Lacunary gaps](../notes/phase43/w1-wildcard-sol.md) · [Increment recursion](../notes/phase43/w1-wildcard-sonnet.md) · [Quotient and barrier checkpoint](../notes/phase43/README.md)
+
+The 67 Lean theorems in `IntrinsicDiscovery.lean` have a statement-level evidence map. The 75-entry glossary documents the conventions and the offline arithmetic research engine (GF-299) runs exact searches and certificate replay. All permanent benchmark statuses are unchanged. [Lean source](../NormalityChecker/IntrinsicDiscovery.lean) · [Theorem map](../notes/phase43/formal-phase43.md) · [Glossary](glossary.md) · [Engine](engine/README.md)
+
 ## Current scope through Phase 33
 
 The arithmetic-digit framework studies convergence corrections, combines exact constraints and transfers information to intrinsic digit laws. The sections below preserve the worked proofs and earlier scope of the survey. Current theorem and benchmark statuses are in the linked registry. [Five-layer framework](framework.md) · [Statements and proofs](results.md) · [Fixed-roster progress](benchmarks/progress.md)

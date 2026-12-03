@@ -12,6 +12,9 @@ coordinator = "gemini-4-neon (thought_level=high)"
 model_policy = "Neon high, Claude Sonnet 5.5 high, GPT-6.2 Sol only (no Astra)"
 epistemic_note = "Cross-provider AI review is not independent human peer review."
 
+# Counts in verdicts are critical / moderate / minor. A repair does not change the original verdict.
+# Completed records cite the release-line commits. Integration and publication gates have their own status.
+
 [[assignment]]
 id = "S0-Init-Coordinator"
 wave = "Stage 0"
@@ -20,6 +23,7 @@ model = "gemini-4-neon"
 effort = "high"
 role = "coordinator"
 status = "completed"
+commit = "428e434afd86ebde95a0379ca32ba9d1f17b2fc1"
 deliverables = [
   "notes/phase43/assignment-manifest.toml",
   "notes/phase43/research-ledger.md",
@@ -34,7 +38,10 @@ campaign = "Stage 0 (§3.4, §3.6, §3.7)"
 model = "gpt-6.2-sol"
 effort = "xhigh"
 role = "audit"
-status = "planned"
+status = "completed"
+commit = "c8d554bbf852ec47eff2746eb3358bbd44440454"
+review = "R1"
+verdict = "Sound (0 critical, 0 moderate, 2 minor)"
 deliverables = [
   "notes/phase43/s0-audit-banks-automata-cm-sol.md",
   "scripts/phase43_audit_banks_automata_sol.py",
@@ -47,7 +54,11 @@ campaign = "Campaign I (Tracks A & C)"
 model = "gpt-6.2-sol"
 effort = "xhigh"
 role = "research"
-status = "planned"
+status = "completed_with_repairs"
+commit = "2705fdef70b387466f4e64d3653e4f340f3dc027"
+repair_commit = "0194e42ac3086cda2c6fb5dfd220748d2b1e0d3a"
+review = "R3"
+verdict = "Sound with repairs"
 deliverables = [
   "notes/phase43/w1-intrinsic-transfer-sol.md",
   "scripts/phase43_intrinsic_transfer_sol.py",
@@ -60,7 +71,11 @@ campaign = "Campaign I (Track B)"
 model = "gemini-4-neon"
 effort = "high"
 role = "research"
-status = "planned"
+status = "completed_with_repairs"
+commit = "15b4c6cbad1ac0898898e79fd55b52778e780377"
+repair_commit = "9c992cb444daa1a560b32ade4f2a187b4c7c5fd2"
+review = "R3"
+verdict = "Sound with repairs; G-C1 critical"
 deliverables = [
   "notes/phase43/w1-rays-remainders-gemini.md",
   "scripts/phase43_rays_remainders_gemini.py",
@@ -73,7 +88,10 @@ campaign = "Campaign II (Track D)"
 model = "gpt-6.2-sol"
 effort = "xhigh"
 role = "research"
-status = "planned"
+status = "completed"
+commit = "4ca96fecbd0c2f5290658d622ab8eaa8c21f9bdd"
+review = "R2"
+verdict = "Sound (0/0/2)"
 deliverables = [
   "notes/phase43/w1-partitions-sol.md",
   "scripts/phase43_partitions_sol.py",
@@ -86,7 +104,11 @@ campaign = "Campaign III (Tracks E & F)"
 model = "gemini-4-neon"
 effort = "high"
 role = "research"
-status = "planned"
+status = "completed_with_repairs"
+commit = "251e15dd83f72026ceed6255249987d91926b224"
+repair_commit = "3e8fde5a6abba04fdb153cbfff9fc608b53caddd"
+review = "R4"
+verdict = "Blocked / Major gap (four critical findings); repaired text awaiting re-review"
 deliverables = [
   "notes/phase43/w1-automata-discrepancy-gemini.md",
   "scripts/phase43_automata_discrepancy_gemini.py",
@@ -99,7 +121,10 @@ campaign = "Campaigns IV & V (Tracks G, H, J)"
 model = "gpt-6.2-sol"
 effort = "xhigh"
 role = "research"
-status = "planned"
+status = "completed"
+commit = "214ebf4ef91b583c674ddce2fb1ad8e9323ae683"
+review = "R2"
+verdict = "Sound (0/0/2)"
 deliverables = [
   "notes/phase43/w1-lambert-frontiers-sol.md",
   "scripts/phase43_lambert_frontiers_sol.py",
@@ -112,7 +137,10 @@ campaign = "Campaign VI (Protected Wildcard #1)"
 model = "gpt-6.2-sol"
 effort = "xhigh"
 role = "wildcard"
-status = "planned"
+status = "completed"
+commit = "57c40737da180be52a198d44ced8fbd62c281b72"
+review = "R1"
+verdict = "Sound (0/0/2)"
 deliverables = [
   "notes/phase43/w1-wildcard-sol.md",
   "scripts/phase43_wildcard_sol.py",
@@ -125,7 +153,11 @@ campaign = "Campaign VI (Protected Wildcard #2)"
 model = "claude-sonnet-5-5"
 effort = "high"
 role = "wildcard"
-status = "planned"
+status = "completed_with_repairs"
+commit = "2dacc79c700a9cdea2769062c5d8ed7215522e7d"
+repair_commit = "8574112951b6784cefe0f99d13002e2dd056e226"
+review = "R1"
+verdict = "Sound with repairs (0/2/5)"
 deliverables = [
   "notes/phase43/w1-wildcard-sonnet.md",
   "scripts/phase43_wildcard_sonnet.py",
@@ -138,7 +170,11 @@ campaign = "Campaign VII (Track T Engine Integration)"
 model = "gpt-6.2-sol"
 effort = "high"
 role = "engineering"
-status = "planned"
+status = "completed_with_repairs"
+commit = "6e733420616d7b8383b56891de77fa039e769810"
+repair_commit = "e781b02e326c9a097a9e181b0df58e2bc8c3fbee"
+review = "R2"
+verdict = "Sound with repairs (0/2/3)"
 deliverables = [
   "scripts/arithmetic_engine/",
   "docs/engine/",
@@ -152,7 +188,11 @@ campaign = "Campaign VIII (Track U Website Glossary)"
 model = "claude-sonnet-5-5"
 effort = "high"
 role = "design-engineering"
-status = "planned"
+status = "completed_with_repairs"
+commit = "5c7ba2c51f865af23b1679a6f610a56af2ed714d"
+repair_commit = "1e48fde3fcaf0122392babecf38757df93e4d698"
+review = "R5"
+verdict = "Sound with repairs (0/3/5)"
 deliverables = [
   "docs/data/glossary.toml",
   "notes/phase43/w1-glossary-audit-sonnet.md",
@@ -165,7 +205,11 @@ campaign = "Campaign IX (Papers A & B — Expanded Candidate I & Updated Candida
 model = "claude-sonnet-5-5"
 effort = "high"
 role = "manuscripts"
-status = "planned"
+status = "completed_with_repairs"
+commit = "fb6e64edbd198d4d51036e4821e731ecc1f6f4f7"
+repair_commit = "ea74ba41ee83b4b057ee0f4e8d2af34d8461f3e4"
+review = "R5"
+verdict = "Paper A: Sound with repairs (1/3/5); Paper B: Revise before release (2/1/4)"
 deliverables = [
   "papers/candidate-i-qseries-automata-v2/",
   "papers/candidate-h-positive-partitions-v2/",
@@ -178,7 +222,11 @@ campaign = "Campaign IX (Papers C & D — Automatic Discrepancies & Updated Cand
 model = "claude-sonnet-5-5"
 effort = "high"
 role = "manuscripts"
-status = "planned"
+status = "completed_with_repairs"
+commit = "2c2469ff87a2d7d0217e3702892926fa8393bdf1"
+repair_commit = "b2d263f4e54cf2f226042b1cc5181a7126dba646"
+review = "R6"
+verdict = "Papers C and D: Sound with repairs (0/1/7 and 0/1/4)"
 deliverables = [
   "papers/candidate-j-automatic-discrepancies-v1/",
   "papers/candidate-a-signed-lambert-v2/",
@@ -191,9 +239,283 @@ campaign = "Campaign IX (Paper E Sequel to VI & §P2 Assessments / Paper VII v2)
 model = "claude-sonnet-5-5"
 effort = "high"
 role = "manuscripts"
-status = "planned"
+status = "completed_with_repairs"
+commit = "975830e37804338a84bb477d5b33f8103f1050a8"
+companion_commits = ["89067437595059350bfc6711ee856058f6264ac8", "03a711d587e9f9e6cce14c6c285079fee968a13c"]
+repair_commit = "c96b3fff8cc90ffb6417c4d29de9088484f7d5ff"
+review = "R5"
+verdict = "Paper E: Revise before release (1/4/3); VII v2: Sound with repairs (0/2/1); §P2: Sound (0/0/1)"
 deliverables = [
   "papers/candidate-k-multiplicative-lambert-sequel-v1/",
   "papers/07-synthetic-expansions-v2/",
   "notes/phase43/p2-additional-manuscripts-sonnet.md",
 ]
+
+[[assignment]]
+id = "W2-Lean-Sol"
+wave = "Wave II"
+model = "gpt-6.2-sol"
+role = "formalization"
+status = "completed_with_repairs"
+review = "R7"
+verdict = "Sound with repairs (0/2/6); R7 L-M1 index refresh assigned to integration"
+notes = "R7 Hail build, audit, and kernel replay at 31a4f27. The repaired tree at 1b58ada passed the targeted Hail build, axiom audit of 3725 public declarations and module kernel replay; 67 authored theorems and 82 audit entries."
+commit = "31a4f2767b7c8040eade53259c3afad964e2b336"
+repair_commit = "a2922d00e2c2845386de416ae37a5ddb9fb1bb5e"
+deliverables = [
+  "NormalityChecker/IntrinsicDiscovery.lean",
+  "NormalityChecker.lean",
+  "Audit.lean",
+]
+
+[[assignment]]
+id = "W2-Engine-Wave2-Sol"
+wave = "Wave II"
+model = "gpt-6.2-sol"
+role = "engineering"
+status = "completed_with_repairs"
+review = "R7"
+verdict = "Sound with repairs (0/0/5)"
+notes = "25 adapters and 469 Hail tests before repair. The repaired tree passed 470 tests on Hail, including the seeded differential test. R7 E-m3 theorem-ID synchronization belongs to registry integration."
+commit = "9167542a11637358872d36f60b6ac1fb192924f0"
+repair_commit = "a2922d00e2c2845386de416ae37a5ddb9fb1bb5e"
+deliverables = [
+  "notes/phase43/w2-engine-feedback-sol.md",
+  "docs/engine/examples/phase43-discovery.json",
+  "scripts/arithmetic_engine/discovery.py",
+]
+
+[[assignment]]
+id = "W2-PubBatch-Sonnet"
+wave = "Wave II"
+model = "claude-sonnet-5-5"
+role = "publication planning"
+status = "completed"
+notes = "Six Phase 43 draft PDF packages plus the released Paper II alternative. Owner approval and external gates remain open."
+commit = "cb1e58e3e334311a4be1278f05320054a2e48a4b"
+deliverables = [
+  "notes/phase43/publication-batch.md",
+  "notes/phase43/main-release-readiness.md",
+]
+
+[[assignment]]
+id = "W3-Exploitation-Sol"
+wave = "Wave III"
+model = "gpt-6.2-sol"
+role = "research"
+status = "completed_with_repairs"
+review = "R8"
+verdict = "Sound with repairs (0/1/6)"
+notes = "R8 reconstructed all headline results and requested proof clarifications and verifier repairs."
+commit = "ce70881eae080766878c7d16eb59d45716bc0049"
+repair_commit = "8d47f042a2ea295f0048ea2e9b8966bd0a0b40c3"
+deliverables = [
+  "notes/phase43/w3-cross-track-exploitation-sol.md",
+  "scripts/phase43_exploitation_sol.py",
+]
+
+[[assignment]]
+id = "W3-Synthesis-Blueprint"
+wave = "Wave III"
+model = "claude-sonnet-5-5"
+role = "synthesis"
+status = "completed"
+notes = "Assigned to gemini-4-neon high; Claude Sonnet 5.5 high completed the note after HTTP 503 provider failover. Blueprint preceded R7/R8 and quotes the pre-repair counts."
+commit = "1b58ada4465c5e1f52621aee42fe77a656c2fc1f"
+deliverables = [
+  "notes/phase43/w3-synthesis-registry-blueprint-gemini.md",
+]
+
+[[assignment]]
+id = "W4-Registry-Portal"
+wave = "Wave IV-A"
+model = "see integration receipt"
+role = "integration"
+status = "pending_integration_receipt"
+notes = "Parallel registry, graph, benchmark metadata, theorem-index and portal integration. Record its exact release-line commit after landing."
+deliverables = [
+  "docs/registry/",
+  "docs/atlas/",
+  "docs/benchmarks/",
+  "docs/data/",
+  "docs/results/",
+]
+
+[[assignment]]
+id = "W4-Docs-Q56-Ledgers-Sol"
+wave = "Wave IV-B"
+model = "gpt-6.2-sol"
+role = "documentation"
+status = "completed"
+notes = "This delivery is identified by the commit that first records this entry."
+deliverables = [
+  "notes/phase43/README.md",
+  "notes/phase43/formal-phase43.md",
+  "notes/phase43/assignment-manifest.toml",
+  "notes/phase43/research-ledger.md",
+  "notes/phase43/opportunistic-ledger.md",
+  "README.md",
+  "docs/principal-results.md",
+  "docs/open-problems.md",
+  "docs/survey.md",
+]
+
+[[assignment]]
+id = "W4-Final-Verification"
+wave = "Wave IV"
+model = "see integration receipt"
+role = "release verification"
+status = "pending_integration_receipt"
+notes = "Record the integrated Hail and CI gates and their exact commit and tree. Publication and deployment require their own confirmed receipts."
+deliverables = [
+  "notes/phase43/verification.md",
+]
+
+[[review]]
+id = "R1"
+model = "gemini-4-neon"
+status = "completed"
+commit = "d0cc84b9a6233ed43015c8d9e9782444bb7d24d2"
+deliverable = "notes/phase43/r1-review-wildcards-s0-gemini.md"
+verdict = "Sound: Stage 0 and Wildcard 1; Sound with repairs: Wildcard 2"
+repair_commits = ["8574112951b6784cefe0f99d13002e2dd056e226"]
+
+[[review]]
+id = "R2"
+model = "gemini-4-neon"
+status = "completed"
+commit = "2f5c97e146690a241951ecb9dc50b267a3963c3b"
+deliverable = "notes/phase43/r2-review-dghjt-gemini.md"
+verdict = "Sound: D and G/H/J; Sound with repairs: T"
+repair_commits = ["e781b02e326c9a097a9e181b0df58e2bc8c3fbee"]
+
+[[review]]
+id = "R3"
+model = "claude-sonnet-5-5"
+status = "completed"
+commit = "b226a712205663948c6c5d91e2e1850eda34f31e"
+deliverable = "notes/phase43/r3-review-campaign1-sonnet.md"
+verdict = "Sound with repairs: A/C and B"
+repair_commits = ["0194e42ac3086cda2c6fb5dfd220748d2b1e0d3a", "9c992cb444daa1a560b32ade4f2a187b4c7c5fd2"]
+
+[[review]]
+id = "R4"
+model = "gpt-6.2-sol"
+status = "completed"
+commit = "3bde7c4f2ae481bd495a95e29dbc38a200a9442f"
+deliverable = "notes/phase43/r4-review-ef-sol.md"
+verdict = "Blocked / Major gap: E/F (four critical findings)"
+repair_commits = ["3e8fde5a6abba04fdb153cbfff9fc608b53caddd"]
+
+[[review]]
+id = "R5"
+model = "gemini-4-neon"
+status = "completed"
+commit = "f44846824f686652e8c23f0a13d91bb58290798c"
+deliverable = "notes/phase43/r5-review-u-p1-p3-gemini.md"
+verdict = "Sound with repairs: glossary, A and VII v2; Revise before release: B and E; Sound: §P2"
+repair_commits = ["1e48fde3fcaf0122392babecf38757df93e4d698", "ea74ba41ee83b4b057ee0f4e8d2af34d8461f3e4", "c96b3fff8cc90ffb6417c4d29de9088484f7d5ff"]
+
+[[review]]
+id = "R6"
+model = "gemini-4-neon"
+status = "completed"
+commit = "ad68ba9274ea472c8c4b59a3999b2580f8069344"
+deliverable = "notes/phase43/r6-review-papercd-gemini.md"
+verdict = "Sound with repairs: C and D"
+repair_commits = ["b2d263f4e54cf2f226042b1cc5181a7126dba646"]
+
+[[review]]
+id = "R7"
+model = "claude-sonnet-5-5"
+status = "completed"
+commit = "27aa90292271f54f788cfe0e8d0d142356e45e2f"
+deliverable = "notes/phase43/r7-review-lean-engine-sonnet.md"
+verdict = "Sound with repairs: Lean (0/2/6) and engine (0/0/5)"
+repair_commits = ["a2922d00e2c2845386de416ae37a5ddb9fb1bb5e"]
+
+[[review]]
+id = "R8"
+model = "gemini-4-neon"
+status = "completed"
+commit = "ceefcb9695a7c4c36aae5024ca7c829253149895"
+deliverable = "notes/phase43/r8-review-w3-exploitation-gemini.md"
+verdict = "Sound with repairs: exploitation (0/1/6)"
+repair_commits = ["8d47f042a2ea295f0048ea2e9b8966bd0a0b40c3"]
+
+[[repair]]
+commit = "8574112951b6784cefe0f99d13002e2dd056e226"
+review = "R1"
+model = "claude-sonnet-5-5"
+status = "completed"
+scope = "Carry-balance strong finite-state dimension proof and the (2,2) run-boundary base case."
+
+[[repair]]
+commit = "e781b02e326c9a097a9e181b0df58e2bc8c3fbee"
+review = "R2"
+model = "gpt-6.2-sol"
+status = "completed"
+scope = "Atomic snapshot destination, collision and input checks, migration and replay scope."
+
+[[repair]]
+commit = "0194e42ac3086cda2c6fb5dfd220748d2b1e0d3a"
+review = "R3"
+model = "gpt-6.2-sol"
+status = "completed"
+scope = "Correct 12-node exception classes and density, and added classical references."
+
+[[repair]]
+commit = "9c992cb444daa1a560b32ade4f2a187b4c7c5fd2"
+review = "R3"
+model = "gemini-4-neon"
+status = "completed"
+scope = "Simultaneous CRT synchronization, B0 coprimality and B1.4 scope."
+
+[[repair]]
+commit = "3e8fde5a6abba04fdb153cbfff9fc608b53caddd"
+review = "R4"
+model = "gemini-4-neon"
+status = "completed"
+scope = "Mixed-degree finite heads and cancellation, theta peeling, holonomy closure and composite-radix clocks."
+
+[[repair]]
+commit = "1e48fde3fcaf0122392babecf38757df93e4d698"
+review = "R5"
+model = "claude-sonnet-5-5"
+status = "completed"
+scope = "Glossary definitions, links and accessibility fixes."
+
+[[repair]]
+commit = "ea74ba41ee83b4b057ee0f4e8d2af34d8461f3e4"
+review = "R5"
+model = "claude-sonnet-5-5"
+status = "completed"
+scope = "Papers A and B scope and proof repairs, including the PNT-free bank."
+
+[[repair]]
+commit = "c96b3fff8cc90ffb6417c4d29de9088484f7d5ff"
+review = "R5"
+model = "claude-sonnet-5-5"
+status = "completed"
+scope = "Paper E theorem rescope, Paper VII v2 clarifications and §P2 cleanup."
+
+[[repair]]
+commit = "b2d263f4e54cf2f226042b1cc5181a7126dba646"
+review = "R6"
+model = "claude-sonnet-5-5"
+status = "completed"
+scope = "Paper C base-three prefix bounds and Paper D external-input scope."
+
+[[repair]]
+commit = "a2922d00e2c2845386de416ae37a5ddb9fb1bb5e"
+review = "R7"
+model = "gpt-6.2-sol"
+status = "completed"
+scope = "Shell statement, active-prefix nondivisibility, theta primality, exact saving and engine tests."
+
+[[repair]]
+commit = "8d47f042a2ea295f0048ea2e9b8966bd0a0b40c3"
+review = "R8"
+model = "gpt-6.2-sol"
+status = "completed"
+scope = "Three-cycle and prime graph replay, quotient surjectivity, quantifiers and sharper transition bound."
