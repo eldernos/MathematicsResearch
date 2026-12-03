@@ -6,7 +6,7 @@
 
 ## 1. The PDF
 
-`paper.pdf` was compiled **on Hail** (no WSL) from `paper.tex`, `byline.tex` and `references.bib` in a clean temporary directory `/tmp/phase43-p2-candj`, which was deleted afterwards. Tools: TinyTeX in `~/.TinyTeX/bin/x86_64-linux` (pdfTeX and BibTeX, TeX Live 2026), with `SOURCE_DATE_EPOCH=1796169600` and `TZ=UTC`.
+`paper.pdf` was compiled **on Hail** (no WSL) from `paper.tex`, `byline.tex` and `references.bib` in a clean temporary directory (`/tmp/phase43-p2-candj` for the original build; `/tmp/phase43-p2-repair-j` for the rebuild after the Phase 43 R6 repairs, `Repair-P2-PaperCD-Sonnet`), which was deleted afterwards. Tools: TinyTeX in `~/.TinyTeX/bin/x86_64-linux` (pdfTeX and BibTeX, TeX Live 2026), with `SOURCE_DATE_EPOCH=1796169600` and `TZ=UTC`.
 
 ```sh
 set -eu
@@ -32,9 +32,9 @@ Result of the committed build:
 | BibTeX warnings | none; all entries cited |
 | Overfull boxes | **0** (four overfull displays found in the first build were rewritten with `align*`) |
 | Underfull boxes | 5, cosmetic |
-| SHA-256 of the committed `paper.pdf` | `0bee78ca7d0024725ce3fe9b1eaa458353a6e497a811bde2eed6420b8ff9b14e` |
+| SHA-256 of the committed `paper.pdf` | `271636448c15b37d18199fb22d0680325d9b5a8421eb59d1ec7cd67bcd8def11` |
 
-Pages 1, 3, 9 and 16 were inspected as rendered images after the build. No lost braces, literal commands, missing symbols or clipping were seen. The remaining pages were not inspected visually. If `paper.tex` or `references.bib` change, the PDF must be rebuilt and this hash replaced.
+Pages 1, 3, 9 and 16 were inspected as rendered images after the original build, before the R6 repairs. After the repair rebuild the log was rechecked (0 undefined references or citations, no BibTeX warnings, 0 overfull boxes, 5 underfull boxes, 18 pages) but no page image was re-inspected. No lost braces, literal commands, missing symbols or clipping were seen in the inspected pages of the original build. If `paper.tex` or `references.bib` change, the PDF must be rebuilt and this hash replaced.
 
 ## 2. What is kernel-verified, and what is not
 
@@ -48,10 +48,10 @@ Run from the repository root at the pinned revision; the script needs only the P
 python3 -I -B papers/candidate-j-automatic-discrepancies-v1/independent_check.py
 ```
 
-It was run in this task **on Hail** (Python 3.14.4, from a temporary copy in `/tmp/phase43-p2-candj-chk`, deleted afterwards; about 14 s) and **on the Windows host** (about 25 s). Both runs exit with status 0 and end with:
+It was run in this task **on Hail** (Python 3.14.4, from a temporary copy in `/tmp/phase43-p2-candj-chk`, deleted afterwards; about 14 s; re-run after the R6 repair from `/tmp/phase43-p2-repair-chk`, deleted afterwards, about 14 s) and **on the Windows host** (about 25 s). Both runs exit with status 0 and end with:
 
 ```
-independent exact checks: 160329 assertions
+independent exact checks: 160360 assertions
 all independent checks passed
 ```
 

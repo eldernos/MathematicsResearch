@@ -84,7 +84,7 @@ Earlier work, all cited in the paper (details as in the v1.0 file; bibliographic
 - A probabilistic or analytic number theorist familiar with Halász-type mean-value theorems and Poisson–Dirichlet limits for multiplicative functions (Sections 4, 7, and the Granville–Soundararajan gate).
 - A researcher on digit expansions and normality of Lambert-type and Erdős–Borwein series (the line of Bailey, Borwein, Crandall and Pomerance).
 - A researcher on signed-digit and nonadjacent-form carry structure (Sections 3, 7 and 8).
-- A combinatorial or sieve-theory reader for the Stage 6 accounting and the coupled-recoding packet argument (Sections 6 and 8.1).
+- A combinatorial or sieve-theory reader for the Stage 6 accounting and the coupled-recoding packet argument (Sections 6 and 8.4).
 - A Lean/Mathlib reviewer for the statement-to-declaration correspondence, including the five new `ArithmeticOptimization` declarations (the kernel checks the declarations, not that they say what the manuscript says).
 - The authors of the public notes credited above (Mira Cult, Captain Sude, Campbell), for priority comments only, if the owner chooses to contact them.
 

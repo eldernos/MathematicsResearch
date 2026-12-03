@@ -8,7 +8,7 @@ integers, no import from the repository). The script does not read or import scr
 frequencies, extremal endpoints and closed forms are recomputed here from the definitions in the manuscript.
 
 Scope (finite statements only). The script certifies finite instances of the hypotheses and conclusions of Theorems A-E
-and of the scaling statements of Section 7. It does not verify any limit theorem, transcendence statement or statement
+and of the scaling statements of Section 6. It does not verify any limit theorem, transcendence statement or statement
 for all b, all d or all lengths; those are proved in the manuscript or labelled Open there.
 
 Method. For a binary subshift with exactly known cylinder masses mu([w]) (|w| = L0) the orbit measure is atomless and the
@@ -206,7 +206,7 @@ def check_Y():
         lo10, hi10 = Y_enclosure(b, 10)
         s = sum(F((-1) ** t, b ** n) for n, t in enumerate(tm))          # Mahler: Y_b = sum (-1)^{t_n} b^-n
         ok(abs(s - hi10) < F(1, b ** 290), "Mahler series")
-        ok(abs(F(b, b - 1) - 2 * b * val(tm, b) - hi10) < F(1, b ** 290), "affine identity (2.1)")
+        ok(abs(F(b, b - 1) - 2 * b * val(tm, b) - hi10) < F(1, b ** 290), "affine identity Y_b = b/(b-1) - 2 b tau_b")
     lo2, hi2 = Y_enclosure(2)
     ok(F(350183865439, 10 ** 12) <= lo2 and hi2 <= F(350183865440, 10 ** 12))
     lo3, hi3 = Y_enclosure(3)
@@ -272,7 +272,7 @@ def check_tm():
         lo, hi, wmax, wmin, margin = audit(tm, exact_mass(tab2), 2, b, scale=2, depth=12)
         c_lo, c_hi = (F(2, 3) * Y_lo, F(2, 3) * Y_hi) if b == 3 else (2 * Y_lo - 1, 2 * Y_hi - 1)
         ok(meets(lo, hi, c_lo, c_hi), (b, dec(lo), dec(hi)))
-    print("Reciprocal law b = 3..8 through digit gap 2: (2/3) Y_3 at b = 3 and 2 Y_b - 1 for b >= 4; fixed point D(Y_2; 2) = Y_2 is Theorem A with the digit sequence of 2*tau_2 mod 1 = tau_2: ok")
+    print("Reciprocal law b = 3..8 through digit gap 2: (2/3) Y_3 at b = 3 and 2 Y_b - 1 for b >= 4; fixed point D(Y_2; 2) = Y_2 via Y_2 = 2 - 4*tau_2 (reflected orbit of tau_2 after two shifts): ok")
 
 
 # ---------------------------------------------------------------- 3. Rudin-Shapiro (Theorem C)
@@ -306,13 +306,19 @@ def check_rs():
     ok(meets(lo, hi, claim_lo, claim_hi) and hi - lo < F(1, 10 ** 5))
     ok(margin > F(1, 1000), margin)
     print("Rudin-Shapiro: orders 1, 2, 3 exact, length 4 in {1/32, 3/32}; floor 1/(8 * 2^k) for L <= 17; F(b_010010) = 11/32; 36-cylinder audit: D in [" + dec(lo, 7) + ", " + dec(hi, 7) + "] meets (797 + rho_2)/8192 in [0.097298676285, 0.097298676286]; margin >", dec(margin, 4))
+    cum = F(0)       # universal b = 3 prefix bound for all b >= 3 (Theorem C, Step 3): sum_{i<=4} w_i 3^-i + 1/162 < F(a_w), w != 0000
+    for w in sorted(tabs[4]):
+        if w != (0, 0, 0, 0):
+            ok(sum(F(w[i], 3 ** (i + 1)) for i in range(4)) + F(1, 162) < cum, ("RS b=3 universal bound", w))
+        cum += tabs[4][w]
+    ok(cum == 1)
     for b in range(3, 8):
         lo, hi, wmax, wmin, margin = audit(big, exact_mass(tabs[4]), 4, b, depth=12)
         rho = val(big[:300], b)
         cl = F(b - 2, b - 1) + F(2, b) * rho
         ch = F(b - 2, b - 1) + F(2, b) * (rho + F(1, b ** 299))
         ok(wmax == (1, 1, 1, 1) and wmin == (0, 0, 0, 0) and meets(lo, hi, cl, ch) and hi - lo < F(4, b ** 11), (b, dec(lo), dec(hi)))
-    print("Rudin-Shapiro b = 3..7, L0 = 4 (16 cylinders): extremes at b_1111 and a_0000, D = (b-2)/(b-1) + (2/b) rho_b: ok")
+    print("Rudin-Shapiro b = 3..7, L0 = 4 (16 cylinders): extremes at b_1111 and a_0000, D = (b-2)/(b-1) + (2/b) rho_b; universal b = 3 prefix bounds (15 words): ok")
 
 
 # ---------------------------------------------------------------- 4. Paperfolding (Theorem D)
@@ -352,7 +358,7 @@ def check_pf():
     series = F(0)
     for j in range(10):
         series += F(2) ** ((4 ** j - 1) // 3) * (F(1, 2) ** (2 * 4 ** j) / (1 - F(1, 2) ** (4 ** (j + 1))) + F(1, 2) ** (4 ** j) / (1 - F(1, 2) ** (2 * 4 ** (j + 1))))
-    ok(abs(series - f_lo) < F(1, 2 ** 100), "series (4.3)")
+    ok(abs(series - f_lo) < F(1, 2 ** 100), "iterated series for P_2^(-1/3)")
     windows = {tuple(p[i:i + 40]) for i in range(len(p) - 40)}
     ok(max(windows) == tuple(bseq[:40]) and min(windows) == (0,) + tuple(p[:39]), "lexicographic extremes of the length-40 windows")
     P2 = val(p[:1 << 12], 2)
@@ -364,6 +370,16 @@ def check_pf():
     ok(meets(lo, hi, claim_lo, claim_hi) and hi - lo < F(1, 10 ** 5), (dec(lo), dec(hi)))
     ok(margin > F(1, 1000), margin)
     print("Paperfolding b = 2, L0 = 5 (18 cylinders): max at b_11100 (value P_2^(-1/3)), min at a_00100 (value P_2); D in [" + dec(lo, 7) + ", " + dec(hi, 7) + "] meets 15/16 + P_2 - P_2^(-1/3) in [0.184835452876, 0.184835452877]; margin >", dec(margin, 4))
+    cum = F(0)       # universal b = 3 prefix bounds for all b >= 3 (Theorem D, Step 4): F(a_w) and 1 - F(b_w)
+    for w in sorted(tabs[3]):
+        Fa = cum
+        cum += tabs[3][w]
+        Fb = cum
+        if w != (0, 0, 0):
+            ok(sum(F(w[i], 3 ** (i + 1)) for i in range(3)) + F(1, 54) < Fa, ("PF b=3 min bound", w))
+        if w != (1, 1, 1):
+            ok(sum(F(1 - w[i], 3 ** (i + 1)) for i in range(3)) + F(1, 486) < 1 - Fb, ("PF b=3 max bound", w))
+    ok(cum == 1)
     for b in range(3, 8):
         lo, hi, wmax, wmin, margin = audit(p, exact_mass(tabs[3]), 3, b, depth=12)
         Pb = val(p[:300], b)
@@ -371,7 +387,7 @@ def check_pf():
         cl = 1 + Pb / b - (Pm + F(1, b ** 299))
         ch = 1 + (Pb + F(1, b ** 299)) / b - Pm
         ok(wmax == (1, 1, 1) and wmin == (0, 0, 0) and meets(lo, hi, cl, ch) and hi - lo < F(4, b ** 11), (b, dec(lo), dec(hi)))
-    print("Paperfolding b = 3..7, L0 = 3 (8 cylinders): extremes at b_111 and a_000, D = 1 + P_b/b - P_b^(-1/3): ok")
+    print("Paperfolding b = 3..7, L0 = 3 (8 cylinders): extremes at b_111 and a_000, D = 1 + P_b/b - P_b^(-1/3); universal b = 3 prefix bounds (7 + 7 words): ok")
 
 
 # ---------------------------------------------------------------- 5. Fibonacci word and Sturmian words (Theorem E)
@@ -481,7 +497,7 @@ def check_pf_third():
     for n in range(1, 1001):
         R.append((2 * R[-1] + p[n - 1]) % 3)
         Sm.append(Sm[-1] + p[n - 1])
-    ok(all(R[2 * m] % 3 == (Sm[m] + 2 * (m // 2)) % 3 for m in range(1, 501)), "identity (6.1)")
+    ok(all(R[2 * m] % 3 == (Sm[m] + 2 * (m // 2)) % 3 for m in range(1, 501)), "R_{2m} = S_m + 2 floor(m/2) mod 3")
     ok(all(Sm[2 * m] == Sm[m] + m // 2 and Sm[2 * m + 1] == Sm[m] + (m + 1) // 2 for m in range(1, 500)))
     one, omega = W(1, 0), W(0, 1)
     pw = [W(1, 0), W(0, 1), W(-1, -1)]
@@ -586,7 +602,7 @@ def check_commutator():
     print("Commutator: v(2n) = F0(v(n)), v(2n+1) = F1(v(n)) for n < 2049; F0, F1 bijective, orbit strongly connected, and [F1 F0^-1, F0 F1 F0^-2](y, t, k) = (y - 2(-1)^t 1, t, k) on every state of the complete reachable orbits, sizes", sizes, "; non-unit c - 1 at (3,2), (3,14), (2,21), (5,4): ok")
 
 
-# ---------------------------------------------------------------- 6. Rational scaling (Section 7)
+# ---------------------------------------------------------------- 6. Rational scaling (Section 6)
 def is_prime(n):
     return n > 1 and all(n % q for q in range(2, isqrt(n) + 1))
 

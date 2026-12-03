@@ -85,7 +85,7 @@ Vocabulary of `papers/CANDIDATES.md`: Category 2 targeted specialist review, Cat
 
 **Classification: Category 2 now (targeted specialist review); gated Category 3 (strong candidate for a future public preprint after the gates below). Not Category 4.**
 
-Strengths: exact closed forms with a short, checkable core (a finite optimisation); every finite quantity independently recomputed with exact integer arithmetic (160,329 assertions, run on Hail and on the Windows host); the main theorem is accessible without reading prior phase notes; the audit R6 repaired the weak points, and the repairs are visible in the ledger.
+Strengths: exact closed forms with a short, checkable core (a finite optimisation); every finite quantity independently recomputed with exact integer arithmetic (160,360 assertions, run on Hail and on the Windows host); the main theorem is accessible without reading prior phase notes; the audit R6 repaired the weak points, and the repairs are visible in the ledger.
 
 Weaknesses and gates before any public preprint:
 

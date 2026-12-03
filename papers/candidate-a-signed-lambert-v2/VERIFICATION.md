@@ -9,17 +9,17 @@ Candidate: *Digit Asymmetry and Simple Nonnormality in Signed Lambert Series*, u
 | Item | Result |
 |---|---|
 | Host | `ssh hail` (Linux, TinyTeX); no WSL |
-| Directory | clean `/tmp/phase43-p2-canda`, removed after copying the PDF |
+| Directory | clean `/tmp/phase43-p2-canda` (original build) and `/tmp/phase43-p2-repair-a` (rebuild after the Phase 43 R6 repairs, `Repair-P2-PaperCD-Sonnet`), each removed after copying the PDF |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (`SOURCE_DATE_EPOCH=1796169600`, `TZ=UTC`) |
 | Pages | **19**, US letter |
 | Undefined references / citations | 0 / 0 |
 | BibTeX | 11 entries, all cited, 0 warnings |
 | Overfull boxes | 0 |
 | Underfull boxes | 1, cosmetic |
-| `paper.pdf` SHA-256 | `aa7a46eb02469d60b3284e8a9e6bd13914cdd991dcfb211266e8ab54eb0624ac` |
-| Size | 562,215 bytes |
+| `paper.pdf` SHA-256 | `56a68c74964f4a28183642f2f2019357ed517e11623fe5d08179da249e74ada9` |
+| Size | 562,991 bytes |
 
-The PDF was compiled on Hail from `paper.tex`, `byline.tex` and `references.bib` in this directory and copied back unchanged. If any of them changes, rebuild on Hail and replace the hash. The page images of selected pages were inspected after the build; no lost braces, literal commands, missing symbols or clipping were seen, and the remaining pages were not inspected visually.
+The PDF was compiled on Hail from `paper.tex`, `byline.tex` and `references.bib` in this directory and copied back unchanged. If any of them changes, rebuild on Hail and replace the hash. The page images of selected pages were inspected after the original build, before the R6 repairs; no lost braces, literal commands, missing symbols or clipping were seen there. After the repair rebuild the log was rechecked (0 undefined references or citations, no BibTeX warnings, 0 overfull boxes, 1 underfull box, 19 pages) but no page image was re-inspected.
 
 ## Statement-to-declaration map (pinned at `20df915`)
 
@@ -61,7 +61,7 @@ lake env lean --run Audit.lean      # axiom audit as in docs/verification.md
 python3 -I -B papers/candidate-a-signed-lambert-v2/checks/replay_certificates.py
 ```
 
-Result: `all replay assertions passed`, exit status 0, **on the Windows host and on Hail** (Python 3.14.4 on Hail; run from a temporary copy in `/tmp/phase43-p2-canda-chk`, deleted afterwards). **Finite certificate.** The script is a reproducibility aid; it is not a substitute for the kernel check and verifies no asymptotic claim. Part (e) compares *quoted* constants; it does not recompute the Stage 6 ceilings or the coupled saving from the underlying sieve.
+Result: `all replay assertions passed`, exit status 0, **on the Windows host and on Hail** (Python 3.14.4 on Hail; run from a temporary copy in `/tmp/phase43-p2-canda-chk`, deleted afterwards; re-run after the R6 repair from `/tmp/phase43-p2-repair-chk`, deleted afterwards). **Finite certificate.** The script is a reproducibility aid; it is not a substitute for the kernel check and verifies no asymptotic claim. Part (e) compares *quoted* constants; it does not recompute the Stage 6 ceilings or the coupled saving from the underlying sieve.
 
 The larger certificates (octal circulation with 38 states and 77 edges at 2,000,000 digits, the period-3 margin `[−0.008442473, −0.008349579]`, the enclosures at `k = 16` and `k = 15`, the Stage 6 ceilings, the coupled-recoding sieve certificates) are produced by project scripts named in the ledger and recorded in the Phase 41 and Phase 42 Hail gates (see [`notes/phase42/verification.md`](../../notes/phase42/verification.md)). **They were not re-run in this task.**
 

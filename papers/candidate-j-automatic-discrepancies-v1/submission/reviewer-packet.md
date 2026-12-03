@@ -6,15 +6,15 @@
 
 **Exact statement (Theorem B).** For digits `0 <= c_0 < c_1 <= b-1` with gap `Delta = c_1 - c_0` and `x = sum_{n>=0} c_{t_n} b^{-(n+1)}` (`t_n` the Thue–Morse sequence): `D_inf(x; b) = max(1 - Delta (1 - Y_b), (Delta/b) Y_b)`, `Y_b = prod_{j>=0} (1 - b^{-2^j})`. Hence `D_inf(tau_b; b) = Y_b`, `D_inf(Y_2; 2) = Y_2`, `D_inf(Y_3; 3) = (2/3) Y_3`, and `D_inf(Y_b; b) = 2 Y_b - 1` for `b >= 4`.
 
-**Evidence label.** Paper proof. Finite certificate for the finite parts (exact enclosures of the extremal cylinders; `independent_check.py`, 160,329 assertions). External input: Mahler 1929 (transcendence). **Not Lean-verified.** Pinned at `20df915da5b16ba7548c9eaa8d7c7234adaefd30`.
+**Evidence label.** Paper proof. Finite certificate for the finite parts (exact enclosures of the extremal cylinders; `independent_check.py`, 160,360 assertions). External input: Mahler 1929 (transcendence). **Not Lean-verified.** Pinned at `20df915da5b16ba7548c9eaa8d7c7234adaefd30`.
 
 **Proof route (shortest complete).** [paper.tex](../paper.tex), Sections 2 and 3.
 
 1. Lemma 2.1: for atomless `nu`, `D(nu) = max g - min g`, invariant under rotation and reflection.
 2. Theorem 2.2 (Theorem A): on each depth-`L0` hull the extremum of `g` is at an endpoint, by comparing with the cylinder mass floor (the last depth `m` with `t <= M_m` on the extremal branch, including ties).
 3. Lemma 3.1: the Thue–Morse floor `m(L) = 1/(3·2^k)` for `2^{k-1}+1 < L <= 2^k+1`.
-4. Lemma 3.2: the extremal words are `b_11`, `a_00` (first branch) or `b_01`, `a_10` (second branch).
-5. Theorem 3.3: the two contributions `1 - Delta (1 - Y_b)` and `(Delta/b) Y_b`; the translation `Y_b = b/(b-1) - 2b tau_b` identifies the orbit of `Y_b` with a reflected orbit of `2 tau_b` (gap `Delta = 2`).
+4. Lemma 3.2: the six lexicographic extremal rays of `X_TM`: `S(t)`, `S(tbar)`, `t`, `tbar`, `0.t`, `1.tbar`.
+5. Theorem 3.3: the two-branch selection of the extremal words (`b_11`, `a_00` in the first branch or `b_01`, `a_10` in the second) and the two contributions `1 - Delta (1 - Y_b)` and `(Delta/b) Y_b`; the translation `Y_b = b/(b-1) - 2b tau_b` identifies the orbit of `Y_b` with a reflected orbit of `2 tau_b` (gap `Delta = 2`).
 
 **Steps on which review is wanted.**
 

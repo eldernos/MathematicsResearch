@@ -10,12 +10,12 @@ Evidence labels follow `AGENTS.md`: Kernel-verified, Lean-supported paper proof,
 |---|---|---|
 | Open-stretch ceilings | `0.502700256` → **`0.502541799`** (k = 15) and `0.507045813` → **`0.506904887`** (k = 14 squarefree); both still exceed 1/2 | Thm B(c), §6 |
 | Virtual-band clamping | new lemmas (displacement; clamping preserves dyadic coins), the second kernel-verified | §6, `GF-274` |
-| Coupled recoding | new Thm D(d): saving `> 9.1243×10⁻²⁶` per octal digit (and `> 1.4×10⁻²³`, `> 5×10⁻²⁰` at stretches 2, 1); 450 × the `2.01×10⁻²⁸` matching credit of v1.0 | §8.1, `GF-274` |
-| Single-unit minimality | new Thm D(e) / Prop. (multi-block minimality, `BA-132`) | §8.2 |
+| Coupled recoding | new Thm D(d): saving `> 9.1243×10⁻²⁶` per octal digit (and `> 1.4×10⁻²³`, `> 5×10⁻²⁰` at stretches 2, 1); 450 × the `2.01×10⁻²⁸` matching credit of v1.0 | §8.4, `GF-274` |
+| Single-unit minimality | new Thm D(e) / Prop. (multi-block minimality, `BA-132`) | §8.5 |
 | Bounded Fourier criterion | new Prop. in the scope section | §10, `GF-274` |
 | Granville–Soundararajan gate | new provenance section with a use-by-use table; journal reference added (Canad. J. Math. 55 (2003) 1191–1230) | §11 |
 | Stretches 1, 2 | restated as a short paper proof | §8 |
-| Table 2 | adds stage 6 (`GF-274`: ceilings only, no threshold change) | §5 |
+| Table 2 | adds stage 6 (`GF-274`: ceilings only, no threshold change) | §1 (and §5) |
 | Bibliography | 11 entries as before; `GS1999` now an `@article` with the journal data | `references.bib` |
 | Check script | new section 7 (`GF-274`, `BA-132` finite statements) | `checks/replay_certificates.py` |
 
@@ -49,8 +49,8 @@ The v1.0 theorems A–C and the descent Table 2 stages 1–5 are unchanged. The 
 
 ## Theorem C — radix classification (GF-66, GF-188, GF-209, GF-224, GF-231)
 
-- **(a) `E_+(8)` not simply normal in base `2^ℓ`, `ℓ ≥ 4`; `ℓ = 4` total variation `> 0.009026563`.** Lean-supported paper proof; Finite certificate; External input Halász 1968 with Granville–Soundararajan 1999 Cor. 1 for the least-bit phase law. Sign-dependent prices `((2,1,2,1),(1,2,4,2), h=−1)`; mean `33/16` versus arithmetic cost `≤ 2.026393745`. Kernel: `JointArithmeticFrontiers.asymmetric_signed_normalization` (L41), `periodic_asymmetric_signed_normalization` (L87), `signed_suffix_borrow` (L102), `hexadecimal_block_costs` (L214), `hexadecimal_uniform_block_floor` (L221); `SignedBorrowClosure.naf_block_floors` (L343); `FrontierEscape.weighted_block_floors` (L1410), `weighted_block_floor_base32_opt` (L1422). Sources: [GF-231 signed Lambert](../../notes/phase40/w1-signed-lambert-astra.md) · [cross-track](../../notes/phase40/w3-cross-track-exploitation-astra.md).
-- **(b) `E_+*(8)`, `ℓ ≥ 2`; (c) `k ≥ 4`, `ℓ ≥ 2`.** Lean-supported paper proof; Finite certificate (block floors `κ(8..15)` all exceed the `0.303977546` budget; superadditivity for `ℓ ≥ 8`); External input: the `ℓ ≥ 5` cases use the least-bit phase law (Halász 1968, Granville–Soundararajan 1999 Cor. 1).
+- **(a) `E_+(8)` not simply normal in base `2^ℓ`, `ℓ ≥ 4`; `ℓ = 4` total variation `> 0.009026563`.** Lean-supported paper proof; Finite certificate; External input Halász 1968 with Granville–Soundararajan 1999 Cor. 1 for the least-bit phase law at `4 ≤ ℓ ≤ 7` only (position-weighted prices at `ℓ = 5, 6, 7` (`GF-224`), sign-dependent prices at `ℓ = 4`); for `ℓ ≥ 8` the unit-price block floors `κ(8..15)` all exceed the `0.303977546` budget and superadditivity covers larger `ℓ` (`GF-209`), with Mertens and Dirichlet only. Sign-dependent prices `((2,1,2,1),(1,2,4,2), h=−1)`; mean `33/16` versus arithmetic cost `≤ 2.026393745`. Kernel: `JointArithmeticFrontiers.asymmetric_signed_normalization` (L41), `periodic_asymmetric_signed_normalization` (L87), `signed_suffix_borrow` (L102), `hexadecimal_block_costs` (L214), `hexadecimal_uniform_block_floor` (L221); `SignedBorrowClosure.naf_block_floors` (L343); `FrontierEscape.weighted_block_floors` (L1410), `weighted_block_floor_base32_opt` (L1422). Sources: [GF-231 signed Lambert](../../notes/phase40/w1-signed-lambert-astra.md) · [cross-track](../../notes/phase40/w3-cross-track-exploitation-astra.md).
+- **(b) `E_+*(8)`, `ℓ ≥ 2`; (c) `k ≥ 4`, `ℓ ≥ 2`.** Lean-supported paper proof; Finite certificate; unit prices only (constant weight 1 on all phases; for (b) at `ℓ = 2, 3` the equality `κ(2) = κ(3) = 1/4` is broken by `m = 2^40` collision compression and Reitwiesner minimality). External inputs: Mertens, Dirichlet and Reitwiesner; **no Halász or Granville–Soundararajan input**.
 - **(d) `E_+(8)` in base 256; `E_+(2^k)` disjunctive and nonnormal in every base `2^s`, `k ≥ 3`.** **Kernel-verified**, no external input beyond Mathlib: `Base256Lambert.normalIn_of_normalIn_pow` (L17), `erdosBorweinPlusPow_not_normalIn_two_pow` (L36), `erdosBorweinPlusPow_disjunctive_nonnormal` (L41), `erdosBorweinPlus_eight_not_simplyNormal_base256` (L559). Registry entry: GF-66.
 
 ## Theorem D — barriers and certified savings (BA-108, BA-117, BA-118, BA-132, GF-252, GF-274)
@@ -96,7 +96,7 @@ The only place where the results of this paper rely on Granville–Soundararajan
 | Thm B(a,b), descent; Thm B(c), Stage 6 | no (Mertens; Poisson–Dirichlet; clamping lemma) |
 | Thm C(d) | no (kernel-verified, Mathlib only) |
 | Thm C(a), `4 ≤ ℓ ≤ 7` | **yes** (position-weighted and sign-dependent prices) |
-| Thm C(a), `ℓ ≥ 8`; (b); (c) | as recorded: the registry names Halász 1968, the project ledger names GS Cor. 1 for `ℓ ≥ 5`; no finer separation asserted |
+| Thm C(a), `ℓ ≥ 8`; (b); (c) | no: unit prices on all phases (plus `m = 2^40` compression for (b) at `ℓ = 2, 3`); Mertens, Dirichlet and Reitwiesner only |
 | Thm D(a,b,c) | **yes** (phase-uniform supply `μ_s(n)/3`) |
 | Thm D(d) coupled recoding | no for the saving; **yes** for its comparison with `0.118194622` |
 | Thm D(e), single-unit minimality | no (congruence) |
@@ -119,7 +119,7 @@ The written argument uses only the conclusion that the mean value of each of fin
 | Input | Used for | Status |
 |---|---|---|
 | Mertens estimates | arrival intensities, one-third law, Stage 6 and coupled counting | External input (classical) |
-| Halász, Acta Math. Acad. Sci. Hungar. 1968 | phase equidistribution, base-16 and `ℓ ≥ 5` | External input |
+| Halász, Acta Math. Acad. Sci. Hungar. 1968 | phase equidistribution, base-16 and `5 ≤ ℓ ≤ 7` | External input |
 | Granville–Soundararajan, Canad. J. Math. 55 (2003) 1191–1230 (arXiv math/9911246 v1), Cor. 1 | quantitative least-bit phase law (Thm C(a)–(c), Thm D(a)–(c), the comparison constant in Thm D(d)); **not** used for the `200/(411k)` companion bound, the matching count, the clamped ceilings or the collective saving | External input; arXiv text read, **journal version not read** (conditional gate) |
 | Billingsley 1972 | Poisson–Dirichlet limit | External input |
 | Reitwiesner 1960 | NAF minimality | External input (also kernel-verified in the project) |

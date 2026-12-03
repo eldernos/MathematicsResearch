@@ -238,7 +238,7 @@ assert F(507045813, 10 ** 9) - F(506904887, 10 ** 9) == F(140926, 10 ** 9)
 assert F(502541799, 10 ** 9) - F(1, 2) == F(2541799, 10 ** 9) and F(506904887, 10 ** 9) - F(1, 2) == F(6904887, 10 ** 9)
 assert F(504140030, 10 ** 9) > F(502541799, 10 ** 9) and F(507244057, 10 ** 9) > F(506904887, 10 ** 9)  # GF-231 ceilings superseded
 assert F(91243, 10 ** 30) > 450 * F(201, 10 ** 30)  # 9.1243e-26 exceeds 450 times 2.01e-28 (ratio 453.94...)
-assert F(91243, 10 ** 30) < F(118194622, 10 ** 9) / 10 ** 16  # still 16+ orders below the 0.118194622 separate-source deficit
+assert F(91243, 10 ** 30) < F(118194622, 10 ** 9) / 10 ** 24  # ~24 orders below the 0.118194622 separate-source deficit
 primes = [p for p in range(3, 98) if all(p % q for q in range(2, p))]
 d0 = F(13, 64) * (1 - F(1, 192))
 for p in primes:

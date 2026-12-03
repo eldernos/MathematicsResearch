@@ -2,7 +2,7 @@
 
 **DRAFT ONLY — NOT SUBMITTED / NOT SENT.**
 
-**What to read.** `../paper.pdf` (19 pages). Priority questions: (1) Lemma 4.1 and the five-step proof structure of Theorem A, including the interchange of limits; (2) the radix transfer in Section 7, which uses a Halász-type phase equidistribution; (3) **new in v2.0:** the Stage 6 accounting (Section 6: displacement and clamping lemmas, the Stage 6 proposition) and the coupled-recoding packet argument (Section 8.1), whose size is irrelevant to base eight but whose structure shows that separate-source pricing is not optimal; (4) Section 11, the provenance of the Granville–Soundararajan input, and whether Corollary 1 of the journal version says what the manuscript quotes; (5) whether the novelty paragraph in Section 12 matches the literature you know.
+**What to read.** `../paper.pdf` (19 pages). Priority questions: (1) Lemma 4.1 and the five-step proof structure of Theorem A, including the interchange of limits; (2) the radix transfer in Section 7, which uses a Halász-type phase equidistribution; (3) **new in v2.0:** the Stage 6 accounting (Section 6: displacement and clamping lemmas, the Stage 6 proposition) and the coupled-recoding packet argument (Section 8.4), whose size is irrelevant to base eight but whose structure shows that separate-source pricing is not optimal; (4) Section 11, the provenance of the Granville–Soundararajan input, and whether Corollary 1 of the journal version says what the manuscript quotes; (5) whether the novelty paragraph in Section 12 matches the literature you know.
 
 **Claim map.** `../LEDGER.md` maps each theorem to its proof notes, scripts and Lean declarations at research commit `20df915`, with a table of the changes from v1.0.
 

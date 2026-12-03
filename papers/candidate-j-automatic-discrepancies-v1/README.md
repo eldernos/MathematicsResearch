@@ -30,7 +30,7 @@ The proof is a **finite-depth extremal-endpoint principle** (Theorem A): for a u
 | 4 | [LEDGER.md](LEDGER.md) | claim-by-claim evidence ledger, dependency map, R6 repair table, unresolved issues |
 | 5 | [VERIFICATION.md](VERIFICATION.md) | reproduction commands, certificate runs, review status, repository gates |
 | 6 | [PRIORITY_AND_READINESS.md](PRIORITY_AND_READINESS.md) | priority assessment, plain summary, readership, unsent outreach draft, scope decision, readiness classification |
-| 7 | [independent_check.py](independent_check.py) | independent exact recomputation (160,329 assertions, standard library, no floating point) |
+| 7 | [independent_check.py](independent_check.py) | independent exact recomputation (160,360 assertions, standard library, no floating point) |
 | 8 | [byline.tex](byline.tex) | author block (owner-approved wording) |
 | 9 | [metadata.toml](metadata.toml) | manuscript metadata |
 | 10 | [submission/ALPHAXIV_SETUP.md](submission/ALPHAXIV_SETUP.md) | alphaXiv AI Track setup sheet (17 items; not submitted) |
