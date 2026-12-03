@@ -10,24 +10,29 @@ from pathlib import Path
 
 
 def audit():
+    """Check this script's syntax only. Exact floor division is allowed."""
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     allowed = {"ast", "bisect", "collections", "fractions", "functools",
                "itertools", "pathlib"}
+    banned = {"float", "complex", "math", "eval", "exec", "__import__", "pow",
+              "getattr", "setattr", "round", "Decimal", "compile", "__builtins__"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             assert all(item.name in allowed for item in node.names)
         if isinstance(node, ast.ImportFrom):
             assert node.module in allowed and not node.level
+            assert all(item.name not in banned for item in node.names)
         if isinstance(node, ast.Constant):
             assert type(node.value).__name__ not in {"float", "complex"}
         assert not isinstance(node, ast.Div)
         if isinstance(node, ast.Name):
-            assert node.id not in {"float", "complex", "math", "eval", "exec",
-                                   "__import__", "pow"}
+            assert node.id not in banned
         if isinstance(node, ast.Attribute):
-            assert node.attr not in {"float", "complex", "math", "pow", "__import__"}
+            assert node.attr not in banned
+        if isinstance(node, ast.AugAssign):
+            assert not isinstance(node.op, ast.Pow)
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
             assert isinstance(node.right, ast.Constant) and type(node.right.value) is int
             assert node.right.value >= 0
@@ -150,7 +155,7 @@ def leakage(stops, b):
 
 
 def raw_guard(width, inner, q):
-    r = 48 if inner <= 12 else 100
+    r = 48
     a = 64*r+128
     assert F(1,8) + F(2*a+5,1 << q) < 1
     k = (1 << q)//(8*r)
@@ -255,6 +260,7 @@ def ipower(base,n):
 def ordinary():
     lo,hi = pop_mean()
     assert lo*10**12//1 == 1339112146765 and up(hi,10**12) == 1339114424099
+    # Phase 39 occupancy floors in trillionths: phase40_ordinary_lambert_sol.py:31-33.
     for k,g,occ in [(2,12,930136115537),(3,10,811922370593),(4,9,709211905533)]:
         slope = F(F(occ,10**12)-F(hi,k),g-1)
         tests = [(F(9,32),min(F(1,5),slope))]
@@ -332,6 +338,8 @@ def capacity(i,h,ell):
 
 
 def sieve_degree(r):
+    # Bound exp(1) by its degree-nine sum plus a geometric tail of ratio 1/11.
+    assert exp_sum(1,9) + F(11,10*fact(10)) < F(87,32)
     for j in range(2,12*r+40,2):
         m = F(3*r,4)
         rat = F(m*m,(j+1)*(j+2))
@@ -413,6 +421,7 @@ def pair_price(x,y):
 
 
 def clamped(k):
+    # Signed upper endpoints in billionths: phase41_signed_octal_binary_astra.py:351-354.
     if k==15:
         u,right,cap,pen,baseline = 24,7,F(3,4),F(13,3),502700256
         rates = negative_rates()
@@ -455,6 +464,7 @@ def gap_certificate():
     k = lim//1
     delta = 16*order*F(fact(k),ipower(lim,k))+F(2,1 << (4*degree-2*order-2))
     guard = exp_sum(-inner,order)+delta*exp_sum(inner,order)+motion(qg)[1][b+jump-inner]
+    # phase41_cross_track_exploitation_astra.py:233-235 certifies the depth-seven terminal bound.
     both = (p*p-path_error(2*w,q)-F(2*w,1 << 60)
             -2*(motion(q)[1][b]+F(46,10**17)+guard))
     freq = F(both,2*w)
