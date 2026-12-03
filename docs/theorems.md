@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2974 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3051 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 545 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 622 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3104,6 +3104,90 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`geometric_cells_limsup`](../NormalityChecker/ResonantDensity.lean#L12) | Summing disjoint intervals from earlier scales improves the single-interval bound. |
 
 ## Signed expansions, exact discrepancy and symbolic spectra
+
+### ArithmeticBalance
+
+[`NormalityChecker/ArithmeticBalance.lean`](../NormalityChecker/ArithmeticBalance.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ArithmeticBalance.greedy_digit_step`](../NormalityChecker/ArithmeticBalance.lean#L30) [GF-300](results.md#gf-300) | The greedy digit at time `n` is the digit in position `n+1`. |
+| [`ArithmeticBalance.radix_digit_sum`](../NormalityChecker/ArithmeticBalance.lean#L39) [GF-300](results.md#gf-300) |  |
+| [`ArithmeticBalance.binary_one_freq_balance`](../NormalityChecker/ArithmeticBalance.lean#L81) [GF-300](results.md#gf-300) |  |
+| [`ArithmeticBalance.binary_simply_normal_iff_mean`](../NormalityChecker/ArithmeticBalance.lean#L131) [GF-300](results.md#gf-300) | The binary state mean characterizes simple normality and has the same lower and upper limits as the binary one-frequency. |
+| [`ArithmeticBalance.log_prefix_sum`](../NormalityChecker/ArithmeticBalance.lean#L187) [GF-301](results.md#gf-301) | Closed finite sum for the existing rational Taylor recurrence. |
+| [`ArithmeticBalance.log_tail_step`](../NormalityChecker/ArithmeticBalance.lean#L203) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_wrap_identity`](../NormalityChecker/ArithmeticBalance.lean#L217) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_wrap_iff`](../NormalityChecker/ArithmeticBalance.lean#L236) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_wrap_forces_zero`](../NormalityChecker/ArithmeticBalance.lean#L254) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_rational_carry`](../NormalityChecker/ArithmeticBalance.lean#L267) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_carry_symbols`](../NormalityChecker/ArithmeticBalance.lean#L288) [GF-301](results.md#gf-301) | Recover the positive wrap flag from a carry symbol other than one. |
+| [`ArithmeticBalance.log_carry_run_recovery`](../NormalityChecker/ArithmeticBalance.lean#L309) [GF-301](results.md#gf-301) | A finite run of carry symbols equal to one preserves the positive wrap flag, which is recovered from the terminal carry symbol. |
+| [`ArithmeticBalance.collective_carry_state`](../NormalityChecker/ArithmeticBalance.lean#L329) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.two_component_carry`](../NormalityChecker/ArithmeticBalance.lean#L340) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.collective_binary_digit_balance`](../NormalityChecker/ArithmeticBalance.lean#L345) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.reflected_carry_defect`](../NormalityChecker/ArithmeticBalance.lean#L367) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.pair_complement_block`](../NormalityChecker/ArithmeticBalance.lean#L376) [GF-307](results.md#gf-307) | In the abstract complementary-block model, the finite block value `1 + e` has one binary 1 and no carry out of the two-bit block. |
+| [`ArithmeticBalance.pair_complement_prefix`](../NormalityChecker/ArithmeticBalance.lean#L388) [GF-307](results.md#gf-307) | The first `N` complete pairs of the abstract model contain exactly `N` ones. |
+| [`ArithmeticBalance.pair_complement_simply_normal`](../NormalityChecker/ArithmeticBalance.lean#L401) [GF-307](results.md#gf-307) | Aligned complementary binary pairs force simple normality, including prefixes ending inside a pair. |
+| [`ArithmeticBalance.prime_ray_unique`](../NormalityChecker/ArithmeticBalance.lean#L442) [GF-306](results.md#gf-306) | Every positive index lies on a unique prime-power ray with prime-free seed. |
+| [`ArithmeticBalance.binary_three_free_rays`](../NormalityChecker/ArithmeticBalance.lean#L455) [GF-306](results.md#gf-306) |  |
+| [`ArithmeticBalance.ternary_odd_five_free_rays`](../NormalityChecker/ArithmeticBalance.lean#L459) [GF-306](results.md#gf-306) |  |
+| [`ArithmeticBalance.seven_ray_diagonal`](../NormalityChecker/ArithmeticBalance.lean#L470) [GF-306](results.md#gf-306) |  |
+| [`ArithmeticBalance.large_prime_seed_obstruction`](../NormalityChecker/ArithmeticBalance.lean#L477) [GF-308](results.md#gf-308) | Integer numerator test for the isolated large-prime contribution. |
+| [`ArithmeticBalance.seven_ray_pole_clearing`](../NormalityChecker/ArithmeticBalance.lean#L522) [GF-306](results.md#gf-306) | The seven-ray diagonal has no 3-pole. |
+| [`ArithmeticBalance.block_coverage`](../NormalityChecker/ArithmeticBalance.lean#L541) [GF-305](results.md#gf-305) | A disjoint bank of blocks contributes exactly the sum of its lengths. |
+| [`ArithmeticBalance.local_model_frequency_bounds`](../NormalityChecker/ArithmeticBalance.lean#L553) [GF-305](results.md#gf-305) | Model discrepancies and indicator errors spend separate budgets on the covered set. |
+| [`ArithmeticBalance.local_model_mismatch_budget`](../NormalityChecker/ArithmeticBalance.lean#L584) [GF-305](results.md#gf-305) | The indicator error is bounded by the number of positions where the tests disagree. |
+| [`ArithmeticBalance.sliding_marginal_identity`](../NormalityChecker/ArithmeticBalance.lean#L598) [GF-312](results.md#gf-312) | Sliding a shorter-word test from prefixes to suffixes changes just two starts. |
+| [`ArithmeticBalance.sliding_marginal_bound`](../NormalityChecker/ArithmeticBalance.lean#L604) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.sliding_marginal_tendsto_zero`](../NormalityChecker/ArithmeticBalance.lean#L612) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.complete_table_marginals`](../NormalityChecker/ArithmeticBalance.lean#L650) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.complete_table_unique`](../NormalityChecker/ArithmeticBalance.lean#L660) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.independent_order_extension_dimension`](../NormalityChecker/ArithmeticBalance.lean#L700) [GF-312](results.md#gf-312) | For radix `b+1`, each length-`m` interior slice has `b^2` free endpoint entries. |
+| [`ArithmeticBalance.endpoint_contrast_stability`](../NormalityChecker/ArithmeticBalance.lean#L706) [GF-312](results.md#gf-312) | Stability in the free endpoint entries of a radix-`b+1` table with fixed marginals. |
+| [`ArithmeticBalance.walsh_duality`](../NormalityChecker/ArithmeticBalance.lean#L745) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.walsh_inversion`](../NormalityChecker/ArithmeticBalance.lean#L768) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.anchored_walsh_count`](../NormalityChecker/ArithmeticBalance.lean#L785) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.anchored_walsh_reconstruction`](../NormalityChecker/ArithmeticBalance.lean#L788) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.binary_transition_correlation`](../NormalityChecker/ArithmeticBalance.lean#L804) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.binary_correlation_zero_iff`](../NormalityChecker/ArithmeticBalance.lean#L810) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.digit_contrast_zero_mean`](../NormalityChecker/ArithmeticBalance.lean#L823) [GF-314](results.md#gf-314) | A centered digit contrast has zero sum over the alphabet of radix `b+1`. |
+| [`ArithmeticBalance.zero_mean_contrast_reconstruction`](../NormalityChecker/ArithmeticBalance.lean#L828) [GF-314](results.md#gf-314) |  |
+| [`ArithmeticBalance.contrast_eliminates_marginals`](../NormalityChecker/ArithmeticBalance.lean#L842) [GF-314](results.md#gf-314) |  |
+| [`ArithmeticBalance.complement_involution_pairing`](../NormalityChecker/ArithmeticBalance.lean#L869) [GF-307](results.md#gf-307) | A permutation that pairs each value with its complement forces a mean of one half on a nonempty finite index set. |
+| [`ArithmeticBalance.complemented_digit_counts`](../NormalityChecker/ArithmeticBalance.lean#L878) [GF-304](results.md#gf-304) |  |
+| [`ArithmeticBalance.complement_bias_direction_barrier`](../NormalityChecker/ArithmeticBalance.lean#L902) [GF-311](results.md#gf-311) | An abstract bias-direction obstruction for a statistic reflected by `x ↦ 1 - x` on an admissible set. |
+| [`ArithmeticBalance.two_sided_digit_mass`](../NormalityChecker/ArithmeticBalance.lean#L910) [GF-304](results.md#gf-304) |  |
+| [`ArithmeticBalance.binary_simply_normal_of_two_mass_budgets`](../NormalityChecker/ArithmeticBalance.lean#L925) [GF-304](results.md#gf-304) |  |
+| [`ArithmeticBalance.odd_period_bias`](../NormalityChecker/ArithmeticBalance.lean#L947) [GF-309](results.md#gf-309) | An odd-length period has an integral one-count separated from half the length. |
+| [`ArithmeticBalance.cyclotomic_half_turn`](../NormalityChecker/ArithmeticBalance.lean#L997) [GF-309](results.md#gf-309) | A modular half turn pairs each greedy binary digit of `a.val / q` with its complement `h` positions later. |
+| [`ArithmeticBalance.cyclotomic_period_balance`](../NormalityChecker/ArithmeticBalance.lean#L1015) [GF-309](results.md#gf-309) | The greedy binary digits of `a.val / q` repeat after `h+h` positions, with exactly `h` ones in the initial period. |
+| [`ArithmeticBalance.four_tied_atoms_depth_drop`](../NormalityChecker/ArithmeticBalance.lean#L1040) [GF-325](results.md#gf-325) |  |
+| [`ArithmeticBalance.simultaneous_four_atom_seed_drop`](../NormalityChecker/ArithmeticBalance.lean#L1055) [GF-325](results.md#gf-325) | The two disjoint four-atom seeds in the same binary lifting class both lose one 2-adic column. |
+| [`ArithmeticBalance.cap_two_popcounts_insufficient`](../NormalityChecker/ArithmeticBalance.lean#L1077) [GF-326](results.md#gf-326) | The period-five instance of the cap-two limitation. |
+| [`ArithmeticBalance.variable_overlap_record_bound`](../NormalityChecker/ArithmeticBalance.lean#L1087) [GF-324](results.md#gf-324) | If each successive record minimum is at most `R` times its predecessor, the minimum after `L` steps is at most `R^L` times the initial one. |
+| [`ArithmeticBalance.naf_orbit_set`](../NormalityChecker/ArithmeticBalance.lean#L1110) [GF-310](results.md#gf-310) |  |
+| [`ArithmeticBalance.naf_nonadjacent`](../NormalityChecker/ArithmeticBalance.lean#L1130) [GF-310](results.md#gf-310) |  |
+| [`ArithmeticBalance.naf_digit_charges`](../NormalityChecker/ArithmeticBalance.lean#L1148) [GF-310](results.md#gf-310) |  |
+| [`ArithmeticBalance.naf_charging_bound`](../NormalityChecker/ArithmeticBalance.lean#L1177) [GF-310](results.md#gf-310) | An event charges each bit value at a distinct index in the next two positions. |
+| [`ArithmeticBalance.polynomial_phase_relation`](../NormalityChecker/ArithmeticBalance.lean#L1216) [GF-341](results.md#gf-341) | A combination of translates of `X^d` is constant exactly when its moments of orders below `d` vanish. |
+| [`ArithmeticBalance.relation_geometric_factor`](../NormalityChecker/ArithmeticBalance.lean#L1246) [GF-341](results.md#gf-341) | The discrete geometric factor of a one-relation polynomial phase vanishes at a primitive radix root exactly when its width is divisible by the radix. |
+| [`ArithmeticBalance.relation_fourier_divisibility`](../NormalityChecker/ArithmeticBalance.lean#L1262) [GF-341](results.md#gf-341) | Algebraic vanishing criterion for a finite product of geometric sums at a primitive root, multiplied by a nonzero scalar. |
+| [`ArithmeticBalance.lambert_chain_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1280) [GF-342](results.md#gf-342) |  |
+| [`ArithmeticBalance.lambert_chain_cleared_prefix`](../NormalityChecker/ArithmeticBalance.lean#L1348) [GF-342](results.md#gf-342) | The reflected integer is the rational Lambert prefix with its denominator cleared and the next term's leading digit included. |
+| [`ArithmeticBalance.lambert_chain_prefix_from_tail`](../NormalityChecker/ArithmeticBalance.lean#L1365) [GF-342](results.md#gf-342) | A tail-cell bound turns the reflected Lambert integer into the greedy prefix of the number represented by the prefix and tail. |
+| [`ArithmeticBalance.gould_height_divisibility`](../NormalityChecker/ArithmeticBalance.lean#L1384) [GF-337](results.md#gf-337) |  |
+| [`ArithmeticBalance.gould_discrepancy_cell`](../NormalityChecker/ArithmeticBalance.lean#L1399) [GF-337](results.md#gf-337) | The four fine-jump formulas lie strictly between the two coarse extrema when the grid spacing `D` is positive. |
+| [`ArithmeticBalance.multiplier_thirteen_block`](../NormalityChecker/ArithmeticBalance.lean#L1413) [GF-316](results.md#gf-316) |  |
+| [`ArithmeticBalance.multiplier_thirteen_pairs`](../NormalityChecker/ArithmeticBalance.lean#L1418) [GF-316](results.md#gf-316) |  |
+| [`ArithmeticBalance.odd_taylor_residue_update`](../NormalityChecker/ArithmeticBalance.lean#L1430) [GF-319](results.md#gf-319) | Change the common denominator from `q` to `q*s`, double the old residue, and add the cleared numerator of the entering Taylor term. |
+| [`ArithmeticBalance.taylor_transition_cylinder`](../NormalityChecker/ArithmeticBalance.lean#L1443) [GF-319](results.md#gf-319) | A real floor bound placing an approximate state in one of the two middle quarter cells. |
+| [`ArithmeticBalance.protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1456) [GF-303](results.md#gf-303) | A nonzero head on an odd-order residue orbit cannot meet its reflection. |
+| [`ArithmeticBalance.protected_grid_word_step`](../NormalityChecker/ArithmeticBalance.lean#L1473) [GF-318](results.md#gf-318) | Distinct and nonreflected grid residues give distinct and noncomplementary rational floor values under the stated approximation bound. |
+| [`ArithmeticBalance.positive_wrap_starts_separated`](../NormalityChecker/ArithmeticBalance.lean#L1546) [GF-302](results.md#gf-302) |  |
+| [`ArithmeticBalance.positive_wrap_episode_bound`](../NormalityChecker/ArithmeticBalance.lean#L1560) [GF-302](results.md#gf-302) | Finite positive-wrap episode bound with an `H`-digit guard beyond the prefix. |
+| [`ArithmeticBalance.positive_wrap_total_bound`](../NormalityChecker/ArithmeticBalance.lean#L1594) [GF-302](results.md#gf-302) | Finite bound for all positive starts through `N`, charging at most `M` early starts separately. |
 
 ### ArithmeticOptimization
 
