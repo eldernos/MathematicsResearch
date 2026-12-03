@@ -1,0 +1,658 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Near-linear positive dyadic partitions of the logarithm series},
+  pdfauthor={Christopher Anderson},pdfsubject={Subset sums of twisted reciprocals and positive partitions of the series for log 2}}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\evidence}[1]{\textup{[\emph{#1}]}}
+\newcommand{\leancommit}{b4c8865f9730b58d84492848d8964e804d87f74b}
+\newcommand{\leanl}[3]{\href{https://github.com/eldernos/MathematicsResearch/blob/\leancommit/NormalityChecker/#1.lean\#L#2}{\nolinkurl{#3}}}
+\newcommand{\repol}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\leancommit/#1}{#2}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Near-linear positive dyadic partitions\\[2pt]
+of the logarithm series\par}
+\vspace{8pt}
+\makebyline{1.0}{2 December 2026}
+\end{center}
+
+\begin{abstract}
+Put $a_n=1/(n2^n)$, so that $\sum_{n\ge1}a_n=\log 2$. We construct one
+partition of $\{1,2,\dots\}$ into finite groups such that every group sum
+$\sum_{n\in G}a_n$ is a dyadic rational and the largest index needed to close
+every group that meets $[1,N]$ is at most
+$N\exp\bigl((2\log2+o(1))\log N/\log\log N\bigr)=N^{1+o(1)}$. Every such
+partition has closing index at least $N(\log_2N-2\log_2\log_2N-O(1))$. The
+construction rests on a uniform subset-sum theorem. For every prime
+$p$, every nonzero $B\in\mathbb F_p$ and every $H$ between
+$\exp((2\log2+\varepsilon)\log p/\log\log p)$ and $p/2$, the subset sums of
+the twisted reciprocals $B^m/m$, $H\le m<2H$, fill $\mathbb F_p$. The proof
+combines Fourier inversion with a determinant argument that forces a short
+geometric progression to satisfy an integer linear recurrence, and a divisor
+count. Elementary variants give a kernel-verified closing index $16N^2$ and a
+closing index $64N^{3/2}+64N$ from the restricted-sum theorem of Dias da Silva
+and Hamidoune; any argument that uses only the number of distinct residues is
+limited to the exponent $3/2$. The same bank gives positive radix-six
+partitions of the odd-index rows of $\log3$ and $L(1,\chi_8)$. We also prove
+that no positive partition of $\sum 1/(n!\,b^n)$ exists in any radix, and that
+the odd part of the denominator of the unfinished aggregate at cutoff $N$ is
+independent of the partition and has binary length at least $(0.72-o(1))N$.
+The results concern arithmetic partitions only. They give no statement about
+the digits of $\log 2$.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+Write $a_n=1/(n2^n)$ and $\Z[1/2]$ for the dyadic rationals. A \emph{positive
+dyadic partition} is a partition $\mathcal G$ of $\N=\{1,2,\dots\}$ into finite
+sets $G$ with $\sum_{n\in G}a_n\in\Z[1/2]$. All coefficients equal one, so every
+group sum is a sum of original positive terms. For $N\ge1$ the \emph{closing
+index} is
+\[
+ M_N=\max\{\max G:\ G\in\mathcal G,\ G\cap[1,N]\ne\emptyset\}.
+\]
+Clearly $M_N\ge N$. Put $L=\log p$ and $l=\log L$ for a prime $p$.
+
+\begin{mainthm}[Near-linear partition]\label{thm:A}
+There is a positive dyadic partition of $\N$ such that for every constant
+$C>2\log2$ and all sufficiently large $N$,
+\[
+ M_N\ \le\ N\exp\!\Bigl(C\,\frac{\log N}{\log\log N}\Bigr).
+\]
+In particular $M_N=N^{1+o(1)}$, and $\limsup_{N}\,
+\log(M_N/N)\,\log\log N/\log N\le2\log2$. The partition does not depend on $C$.
+\end{mainthm}
+
+\begin{mainthm}[Uniform twisted-reciprocal bank]\label{thm:B}
+Let $C>2\log2$. For all sufficiently large primes $p$, every $B\in\F_p^\times$
+and every integer $H$ with $\exp(CL/l)\le H<p/2$, every residue of $\F_p$ is a sum
+of a subset of the $H$ residues
+\[
+ \frac{B^m}{m}\bmod p,\qquad H\le m<2H .
+\]
+(The entries are indexed by $m$; equal residues at different $m$ are different
+entries.) In particular, for each fixed $0<\alpha<1$ the interval of length
+$H=\lceil p^\alpha\rceil$ works for all large $p$, uniformly in $B$.
+\end{mainthm}
+
+\begin{mainthm}[Lower bound]\label{thm:C}
+Every positive dyadic partition satisfies
+$M_N\ge N(\log_2N-2\log_2\log_2N-O(1))$.
+\end{mainthm}
+
+Thus the closing index of the best positive dyadic partition lies between
+$N\log_2N\,(1-o(1))$ and $N^{1+o(1)}$. Whether it is $O(N\log N)$ is open; the
+exponent one is optimal, but the constant $2\log2$ is a coefficient obtained
+by this proof and is not claimed to be optimal. Theorem~\ref{thm:A} improves
+Elementary variants of the construction give two weaker bounds, both proved below, and delimit what a counting-only argument can reach:
+
+\begin{mainthm}[Quadratic and three-halves partitions]\label{thm:D}
+\emph{(a)} There is a positive dyadic partition with $M_N\le16N^2$ for all
+$N$, proved using no external input.
+\emph{(b)} Using the restricted-sum theorem of Dias da Silva and Hamidoune
+\cite{DdSH}, there is one with $M_N<64N^{3/2}+64N$ for all $N$. \emph{(c)}
+No argument whose only information about the bank is the number of distinct
+residues can use a window shorter than about $2\sqrt p$, which limits such
+arguments to the exponent $3/2$.
+\end{mainthm}
+
+Parts of the method extend to other rows. We prove the following in
+Sections~\ref{sec:other} and~\ref{sec:factorial}.
+
+\begin{mainthm}[Other rows]\label{thm:E}
+\emph{(a)} The odd-index rows $2^{1-n}/n$ (sum $\log3$) and $2^{-(n+1)/2}/n$
+(sum $L(1,\chi_8)$), $n$ odd, have positive partitions into finite groups with sums in
+$\Z[1/6]$ and closing index $N\exp((2\log2+o(1))\log N/\log\log N)$; for these
+rows every partition into finite groups whose sums lie in the localization at a finite set of primes has closing index at least
+$2N(\log_2N-2\log_2\log_2N-O(1))$. Dissections of $L(1,\chi_8)$ and
+$L(1,\chi_{-3})$, and positive dyadic Taylor representations of $\log3$ and
+$\log10$, have the same deadline.
+\emph{(b)} For $\sum_n u^n/(nb^n)$ with $1\le u<b$ and $r$ the least prime
+factor of $b$, a closing index $2r^5N^{3/2}+4r^4N$ holds conditionally on an
+explicit finite computation $F(b,u)$, which has been carried out for seven
+pairs $(b,u)$.
+\emph{(c)} For every radix $b\ge2$ there is no partition of $\N$ into finite
+groups such that each sum $\sum_{n\in G}1/(n!\,b^n)$ has denominator dividing a
+power of $b$.
+\end{mainthm}
+
+Finally we record what a partition does not change.
+
+\begin{mainthm}[Unfinished aggregate]\label{thm:F}
+For a positive dyadic partition and a cutoff $N$, let $U_N$ be the sum of $a_n$
+over $n\le N$ lying in groups whose maximum exceeds $N$. The odd part of the
+denominator of $U_N$ equals that of $\sum_{n\le N}a_n$ for \emph{every}
+positive dyadic partition. Its binary length is at least $(1/(2\ln2)-o(1))N\approx0.72N$;
+in fact the natural logarithm of the odd denominator is $N+o(N)$, that is,
+$(1/\ln 2+o(1))N$ bits. Moreover $-\log_2U_N\le(1+o(1))N/\log_2N$.
+\end{mainthm}
+
+\paragraph{Scope.} These are theorems about arithmetic partitions of a series
+and the closing index of their groups. They are not statements about the digits
+of $\log 2$: they do not prove or disprove normality, give no digit-frequency
+bound, and a large denominator of the unfinished aggregate does not bound the
+entropy or finite-state dimension of any expansion. A polynomial exponent equal
+to one does not prove a bound $O(N\log N)$. The constant $2\log 2$ in
+Theorem~\ref{thm:A} is an established upper-bound coefficient, not a proved
+optimum for the bank problem. The proof of Theorem~\ref{thm:B} has been checked
+only by AI-assisted review; independent reconstruction and human specialist
+review are outstanding (Section~\ref{sec:status}).
+
+\paragraph{Evidence labels.} Each result carries one label in the sense of the
+verification map in Section~\ref{sec:status}: \evidence{Kernel-verified} for a
+complete Lean theorem; \evidence{Lean-supported paper proof} when named steps
+are Lean declarations; \evidence{Paper proof}; \evidence{Finite certificate};
+\evidence{External input}; \evidence{Conditional}.
+
+\medskip
+\noindent\textbf{Relation to earlier work.}
+Subset sums in $\F_p$ are studied in additive combinatorics
+\cite{Erdos-Heilbronn,DdSH,Nathanson}, usually for sets with few structural
+constraints. Here the set is a specific arithmetic sequence and the interest is
+in a window of length $p^{o(1)}$, uniformly in a geometric parameter $B$.
+We have not located a statement of Theorem~\ref{thm:B} in the sources examined;
+see the discussion in Section~\ref{sec:status}.
+
+\section{Preliminaries}\label{sec:prelim}
+Throughout, $p$ is an odd prime and $v_p$ is the $p$-adic valuation on $\Q$.
+A rational is \emph{$p$-integral} if $v_p\ge0$. A positive rational is a dyadic
+rational iff it is $p$-integral for all odd $p$.
+
+\begin{lemma}[Fermat self-similarity]\label{lem:fermat}
+If $p\nmid m$ and $e\ge1$, then $p^ea_{p^em}$ is $p$-integral and
+$p^ea_{p^em}\equiv (m2^m)^{-1}\pmod p$.
+\end{lemma}
+\begin{proof}
+$p^ea_{p^em}=1/(m2^{p^em})$ and $2^{p^em}\equiv2^m\pmod p$ by Fermat's theorem.
+\end{proof}
+\noindent\evidence{Lean-supported paper proof}:
+\leanl{ArithmeticSynthesis}{78}{dyadic\_fermat\_self\_similarity}.
+
+\begin{lemma}[Units cover]\label{lem:units}
+If $x_1,\dots,x_n\in\F_p^\times$ (repetitions allowed) and $n\ge p-1$, every
+element of $\F_p$ is a subset sum.
+\end{lemma}
+\begin{proof}
+By the Cauchy--Davenport theorem \cite{Davenport},
+$|\{0,x_1\}+\dots+\{0,x_n\}|\ge\min(p,n+1)=p$.
+\end{proof}
+\noindent This is \evidence{Kernel-verified}:
+\leanl{JointArithmeticFrontiers}{921}{subset\_sums\_cover\_prime}.
+
+\begin{definition}[Bank width]\label{def:width}
+For an odd prime $p$ call $h\in[1,(p-1)/2]$ \emph{successful} if for every
+$B\in\F_p^\times$ the subset sums of $\{B^m/m: h\le m<2h\}$ fill $\F_p$. Let
+$h(p)$ be the least successful $h$, and $h(p)=p$ if there is none. Put
+$H(X)=\max(\{1\}\cup\{h(p):3\le p\le X,\ p\ \text{prime}\})$; this is
+nondecreasing.
+\end{definition}
+
+By Theorem~\ref{thm:B}, for each $C>2\log2$ we have $h(p)\le\lceil e^{CL/l}\rceil$
+for $p\ge p_0(C)$. Hence $H(X)\le\exp((C+o(1))\log X/\log\log X)$, because
+$L\mapsto e^{CL/\log L}$ is increasing for large $L$ and only finitely many
+primes are below $p_0(C)$.
+
+\section{Proof of the bank theorem}\label{sec:bank}
+\evidence{Paper proof}. This section proves Theorem~\ref{thm:B}. Fix $C>2\log2$,
+choose $\alpha$ with $\log2/C<\alpha<1/2$, and $K>1/(\alpha C)$. Let $p$ be a
+large prime, $L=\log p$, $l=\log L$, $B\in\F_p^\times$ and
+$e^{CL/l}\le H<p/2$. Set
+\[
+ r=\lceil Kl\rceil,\quad d=\lceil l^3\rceil,\quad
+ J\ \text{odd with}\ 8(d+r+1)\le J\le8(d+r+1)+2 .
+\]
+Put $x_m=B^m/m\in\F_p$ for $H\le m<2H$. All constants $c_1,c_2,\dots$ and the
+threshold for ``large'' depend only on $C$ (through $\alpha,K$).
+
+Assume, for contradiction, that some $\tau\in\F_p$ is not a subset sum.
+
+\subsection*{Step 1: a concentrated frequency}
+Let $\epsilon_m\in\{0,1\}$ be independent fair bits and $S=\sum\epsilon_mx_m$.
+For $t\in\F_p$ let $y_m(t)$ be the integer in $(-p/2,p/2)$ congruent to $tx_m$, and
+$\psi_t(s)=\exp(2\pi i\,\tilde{(ts)}/p)$ the additive character. Then
+$|\mathbb E\psi_t(S)|=\prod_m|\cos(\pi y_m(t)/p)|$. Fourier inversion gives
+\[
+ 0=\Pr[S=\tau]=\frac1p\Bigl(1+\sum_{t\ne0}\overline{\psi_t(\tau)}\,
+ \mathbb E\psi_t(S)\Bigr),
+\]
+so $\sum_{t\ne0}\prod_m|\cos(\pi y_m(t)/p)|\ge1$, and some $t\ne0$ has product at least $1/(p-1)$.
+Since $\log\cos x\le-x^2/2$ on $[-\pi/2,\pi/2]$ (the second derivative of $\log\cos$ is
+$-\sec^2\le-1$), $\ \frac{\pi^2}{2}\sum_m(y_m/p)^2\le\log(p-1)$, so with $y_m=y_m(t)$,
+\begin{equation}\label{eq:L2}
+ \sum_{m}(y_m/p)^2\le L/4 .
+\end{equation}
+Call $m$ \emph{good} if $|y_m|\le pH^{-\alpha}$. By \eqref{eq:L2} at most
+$(L/4)H^{2\alpha}$ indices are not good.
+
+\subsection*{Step 2: many good short progressions}
+For odd $k$ with $H/J\le k\le5H/(4J)$ and $0\le i\le d+r$ the index $(J+2i)k$ is odd and lies in
+$[H,2H)$, because $10(d+r)<3J$. For fixed $i$ distinct $k$ give distinct indices. Hence the
+number of odd $k$ in this range for which \emph{all} $(J+2i)k$ are good is at least
+\[
+ \frac{H}{8J}-1-(d+r+1)\frac L4H^{2\alpha}\ \ge\ \frac{H}{16J}
+\]
+for large $p$, since $H^{1-2\alpha}\ge p^{(1-2\alpha)C/l}$ exceeds any fixed power of $L$.
+Call these $k$ \emph{surviving}. (The progressions for different $k$ may overlap; they
+are witnesses of concentration, never additional summands.)
+
+\subsection*{Step 3: an integer recurrence}
+Fix a surviving $k$ and put $R=B^{2k}$. For $0\le i\le d+r$ let
+$z_i=(J+2i)\,y_{(J+2i)k}\in\Z$. Then
+\[
+ z_i\equiv(J+2i)\,t\,x_{(J+2i)k}=\frac{tB^{Jk}}{k}\,R^{\,i}\pmod p,
+\]
+so $z_i\not\equiv0$, and $|z_i|\le2JpH^{-\alpha}$. Consider the integer matrix
+$(z_{i+j})_{0\le i\le d,\ 0\le j<r}$. In any $r\times r$ minor subtract from column
+$j\ge1$ an integer representative $\rho_j$ of $R^j$ times column $0$: every
+entry of the new columns $1,\dots,r-1$ is divisible by $p$, so the determinant is divisible by
+$p^{r-1}$. By Hadamard's inequality its absolute value is at most $r!\,(2JpH^{-\alpha})^r$, and
+\[
+ \log\frac{r!\,(2JpH^{-\alpha})^r}{p^{r-1}}
+ \le L-\alpha r\log H+O(r\log(rJ))\le L\,(1-K\alpha C)+o(L)<0,
+\]
+using $\log H\ge CL/l$ and $r\ge Kl$. So every maximal minor is $0$, and there is a nonzero
+$Q\in\Q[x]$ of degree $<r$ with
+\begin{equation}\label{eq:Q}
+ \sum_jQ_jz_{i+j}=0\qquad(0\le i\le d).
+\end{equation}
+
+\subsection*{Step 4: few possible ratios}
+There are $(\lceil p^{1/d}\rceil+1)^{d+1}>p$ integer polynomials of degree $\le d$ with
+coefficients in $[0,\lceil p^{1/d}\rceil]$; two agree at $R$ modulo $p$. Their difference $P\ne0$ has
+$P(R)\equiv0\pmod p$ and height at most $\lceil p^{1/d}\rceil<p$, so its content is prime to $p$,
+and some primitive irreducible factor $f\in\Z[x]$ of $P$ satisfies $f(R)\equiv0\pmod p$;
+$f$ is nonconstant. Of the $2d+1$ points $0,\dots,2d$ at least $d+1$ are not roots of $P$, and at
+each, $|f(a)|\le|P(a)|\le(d+1)(2d)^d\lceil p^{1/d}\rceil$. Lagrange interpolation at $d+1$
+such points gives $\log\mathrm{ht}(f)\le L/d+O(d\log d)=o(L/l)$.
+
+Let $e=\deg f\le d$. For $0\le i\le d+r-e$ the integer $\sum_jf_jz_{i+j}$ is divisible by $p$
+(because $f(R)\equiv0$) and has absolute value at most $(e+1)\mathrm{ht}(f)\,2JpH^{-\alpha}<p$,
+since $\log(\mathrm{ht}(f)\,J)-\alpha\log H<0$. Hence
+\begin{equation}\label{eq:f}
+ \sum_jf_jz_{i+j}=0\qquad(0\le i\le d+r-e).
+\end{equation}
+\emph{Claim: $f\mid Q$ in $\Q[x]$.} Otherwise, as $f$ is irreducible, $Uf+VQ=1$ with
+$U,V\in\Q[x]$, $\deg U<\deg Q\le r-1$, $\deg V<e$. Regard $(z_i)$ as a sequence and $E$ as the
+shift. Then $z_0=\sum_aU_a(f(E)z)_a+\sum_bV_b(Q(E)z)_b$, where all starts used are at most
+$r-2\le d+r-e$ in \eqref{eq:f} and at most $e-1\le d$ in \eqref{eq:Q}. Each term vanishes, so $z_0=0$,
+contradicting $z_0\not\equiv0$. So $1\le\deg f<r$.
+
+Therefore $R$ is a root modulo $p$ of a nonzero (modulo $p$) integer polynomial of degree $<r$
+and height $\exp(o(L/l))$. There are $\exp(o(L/l))$ such polynomials, each with at most $r$
+roots, so the surviving $k$ produce at most $\exp(o(L/l))$ distinct values of $R=B^{2k}$.
+
+\subsection*{Step 5: counting the indices}
+For surviving $k$ let $v=Jk\,y_{Jk}$. It is a nonzero integer, $k\mid v$,
+$|v|\le Jk\,pH^{-\alpha}\le1.25\,pH^{1-\alpha}$, and
+$v\equiv tB^{Jk}\pmod p$, so $v^2\equiv t^2R^J\pmod p$. Given $R$ (and the fixed $t$), $v$ lies in
+at most two residue classes modulo $p$; there are at most $4H^{1-\alpha}$ integers of size
+$\le1.25pH^{1-\alpha}$ in each of them, as $H^{1-\alpha}\ge1$ and $p>H$. Hence $v$ takes at most
+$\exp(o(L/l))\,8H^{1-\alpha}$ values, and each value of $v$ arises from at most
+$\tau(|v|)$ values of $k$.
+
+\begin{lemma}\label{lem:tau}
+For $1\le n\le p^2$, $\ \log\tau(n)\le\dfrac{\log2\,\log n}{l-3\log l}+\dfrac{L}{l^3}\log(1+3L)$.
+\end{lemma}
+\begin{proof}
+Write $n=\prod q^{a_q}$. At most $L/l^3$ primes are below $L/l^3$ and each factor $a_q+1$ is
+at most $1+\log_2n\le1+3L$. For $q>L/l^3$ we have $\log q>l-3\log l$ and
+$a_q+1\le2^{a_q}$, while $\sum a_q\log q\le\log n$.
+\end{proof}
+
+Since $\log|v|\le L+\log H+1$, the number of surviving $k$ is at most
+\[
+ \exp\Bigl(o(L/l)+(1-\alpha)\log H+(1+o(1))\frac{\log2}{l}(L+\log H)\Bigr).
+\]
+Using $\log H\ge CL/l$ the exponent is at most
+$\log H-\bigl(\alpha-\tfrac{\log2}{C}-o(1)\bigr)\log H$, which is below
+$\log(H/16J)$ because $\alpha>\log2/C$. This contradicts Step 2, and
+Theorem~\ref{thm:B} follows. For fixed $\alpha'\in(0,1)$ the width $\lceil p^{\alpha'}\rceil$
+lies in the admissible range for large $p$. \hfill$\square$
+
+\begin{remark}\label{rem:odd}
+The same argument proves the \emph{odd bank}: for $C>2\log2$, large $p$, every
+$B\ne0$ and $e^{CL/l}\le H<p/2$, the residues $B^{(m-1)/2}/m$ with $m$ odd,
+$H\le m<2H$, have all of $\F_p$ as subset sums. Take odd $k$ and indices $(J+2i)k$ as above; the ratio is
+now $R=B^k$, $z_i\equiv tB^{(Jk-1)/2}k^{-1}R^i$, and $B\,(v/t)^2\equiv R^J$, which again leaves at
+most two classes for $v$. The bank has $\ge H/2$ entries, which changes only the constants.
+\end{remark}
+
+\section{The partition: proof of Theorem~\ref{thm:A}}\label{sec:partition}
+\evidence{Paper proof}, with \evidence{Lean-supported} algebraic ingredients
+(Lemma~\ref{lem:fermat} and Lemma~\ref{lem:descent}\,(b)).
+
+\begin{lemma}[Descent]\label{lem:descent}
+Let $X\ge1$ and let $S$ be a finite sum of terms $a_n$ in which every odd prime power
+dividing an index is at most $X$. For odd primes $p\le X$ let $D_p=\lfloor\log_pX\rfloor$.
+Suppose for every odd prime power $q=p^e\le X$ ($e\ge1$) we are given a finite set $\mathcal B_q$ of
+indices, disjoint from each other and from the indices of $S$, such that
+\begin{enumerate}
+\item[(i)] each $m\in\mathcal B_q$ has $v_p(m)=e$, every odd prime power dividing $m$ is $\le X$, and every
+odd prime $\ell\mid m$ satisfies $\ell\le p$;
+\item[(ii)] the residues $q\,a_m\bmod p$, $m\in\mathcal B_q$, have all of $\F_p$ as subset sums.
+\end{enumerate}
+Then there is a subset $\mathcal B\subseteq\bigcup_q\mathcal B_q$ such that $S+\sum_{m\in\mathcal B}a_m$ is a
+dyadic rational.
+\end{lemma}
+\begin{proof}
+Process the primes $p$ in decreasing order and, for each $p$, the depths
+$e=D_p,\dots,1$. Maintain the invariant that the current sum $S'$ is $\ell$-integral for all
+processed primes $\ell>p$ and satisfies $v_p(S')\ge-e$ before step $(p,e)$ (true initially since indices have
+prime powers $\le X$). At step $(p,e)$, $q=p^e$, the number $qS'$ is $p$-integral; by (ii) choose
+$\mathcal B'\subseteq\mathcal B_q$ with $\sum_{\mathcal B'}qa_m\equiv-qS'\pmod p$. Then
+$v_p(S'+\sum_{\mathcal B'}a_m)\ge-(e-1)$. By (i) the added terms are $\ell$-integral for $\ell>p$, and
+$v_p\ge-D_p$ at the other primes $\ell<p$ they touch, so the invariant persists. After $(p,1)$ the sum is
+$p$-integral; later steps (smaller primes) do not change this by (i). At the end $S'$ is
+$p$-integral for all odd $p\le X$, and for $p>X$ by (i). The partial denominators are
+handled by \leanl{ArithmeticSynthesis}{39}{denominator\_depth\_add\_integral}.
+\end{proof}
+
+\paragraph{Construction.} Let $h(p)$ and $H(X)$ be as in Definition~\ref{def:width}. At the cutoffs
+$X=8^i$, $i\ge0$, put $T_X=XH(X)$. Stage $X$ builds one group $G_X$:
+\begin{itemize}
+\item \emph{Seed.} $A_X$: all indices $\le X$ not used by an earlier stage.
+\item \emph{Banks.} For each odd prime power $q=p^e\le X$ a bank $\mathcal B_q\subset(T_X,4T_X]$:
+ \begin{itemize}
+ \item If $h=h(p)<p$: let $a\ge1$ be least with $Lh>T_X$ where $L=q2^a$ (so $Lh\le2T_X$; note $a\ge1$ since $qh\le XH(X)=T_X$).
+  Put $\mathcal B_q=\{Lk:\ h\le k<2h\}$. Here $q\,a_{Lk}=2^{-a}(2^{-L})^k/k$, so the residues are $2^{-a}B^k/k$
+  with $B=2^{-L}\bmod p$, and Theorem~\ref{thm:B} (via the definition of $h(p)$) shows they fill $\F_p$.
+ \item If $h(p)=p$: for each odd $k<p$, let $m_k$ be the first number $qk2^a$ exceeding $T_X$ (note $qk<qp\le XH(X)=T_X$ since
+  $H(X)\ge p$), and let $\mathcal B_q$ contain $m_k$ and $2m_k$. These are $p-1$ indices with unit residues, so
+  Lemma~\ref{lem:units} applies.
+ \end{itemize}
+\item \emph{Marker.} $m_X$, the least power of two exceeding $4T_X$.
+\end{itemize}
+Complete the seed to a dyadic sum with Lemma~\ref{lem:descent} and add the marker (a dyadic term). Let $G_X$ be seed,
+chosen helpers and marker.
+
+\paragraph{Verification.} \emph{Hypotheses of Lemma~\ref{lem:descent}.} In a bank, $k<p$ (as $2h\le p-1$ or $k<p$), so
+$v_p(m)=e$ and every other odd prime $\ell$ dividing $m$ divides $k$ and satisfies $\ell^{v_\ell(m)}\le k<p\le X$. Thus (i)
+holds, and (ii) was shown above. Different banks are disjoint: the largest odd prime of $m$ and its exponent
+recover $(p,e)$, and within a bank the quotient $k$ (or the odd part of $m_k$) separates indices.
+Banks lie in $(T_X,4T_X]$, disjoint from the seed ($\le X\le T_X$) and the marker ($>4T_X$).
+\emph{Windows.} Stage windows $(T_X,8T_X]$ for consecutive stages are disjoint as
+$T_{8X}=8XH(8X)\ge8T_X$, and a later seed contains no index of an earlier window since those indices are used.
+\emph{Partition.} Every $n$ is $\le X$ for some stage and is placed in a seed unless already used, so every positive integer lies in
+exactly one group; each group sum is dyadic.
+\emph{Deadline.} Fix $N$ and let $X$ be the first cutoff with $X\ge N$, so $X<8N$. All $n\le N$ are in groups of
+stages $\le X$, and the maximum of $G_{X'}$ is the marker $m_{X'}\le8T_{X'}$, nondecreasing in $X'$. Hence
+\[
+ M_N\le m_X\le8T_X=8XH(X)\le64N\,H(8N).
+\]
+With the bound for $H$ after Definition~\ref{def:width}, $M_N\le N\exp((C+o(1))\log N/\log\log N)$ for every
+$C>2\log 2$, which is Theorem~\ref{thm:A}. \hfill$\square$
+
+\begin{remark}
+The partition uses the least successful widths $h(p)$ and therefore does not depend on $C$. The
+quantity $h(p)$ is not asserted to be computable by a short formula; for the displayed finite stages it has been
+computed exactly (Section~\ref{sec:status}).
+\end{remark}
+
+\subsection{The last binary position}
+\evidence{Lean-supported paper proof}.
+\begin{proposition}\label{prop:binary}
+For every stage group $G=G_X$, with $m=m_X=\max G=2^s$, the reduced denominator of
+$\sum_{n\in G}a_n$ is exactly $2^{m+s}$, i.e. the exact last binary position after the binary point is $m+\log_2m$, and the numerator is odd.
+\end{proposition}
+\begin{proof}
+$n2^n$ has $2$-adic valuation $n+v_2(n)$. For $n<m$, $v_2(n)\le s-1$ and $n\le m-1$, so $n+v_2(n)<m+s$:
+the marker is the unique deepest term, and $v_2$ of the sum is $-(m+s)$. This is
+\leanl{ArithmeticSynthesis}{127}{group\_binary\_depth\_eq\_of\_unique} (and the upper bound
+\leanl{ArithmeticSynthesis}{118}{group\_binary\_depth\_le}).
+\end{proof}
+\noindent In general a dyadic group with maximum $m$ has binary depth at most $m+\lfloor\log_2m\rfloor$; the
+equality needs a unique deepest term or an explicit cancellation argument.
+
+\section{The lower bound: proof of Theorem~\ref{thm:C}}\label{sec:lower}
+\evidence{Paper proof}; \evidence{External input}: the prime number theorem with the de la Vallée Poussin error
+term and the Rosser--Schoenfeld bound $\psi(x)<1.04x$ \cite{RS}.
+
+Let $\mathcal G$ be any positive dyadic partition and $N$ large. Put $Y=\lceil N-N/\ln N\rceil$ and let $\mathcal P$ be the primes in
+$(Y,N]$; $|\mathcal P|\ge N/(2\ln^2N)$. If $M_N\ge Y^2$ we are done, so assume $M_N<Y^2$ and put $k=\lfloor M_N/Y\rfloor<Y$.
+
+Let $p\in\mathcal P$, $G\ni p$, and $S_p=\{m:\ pm\in G\}$. Then $1\in S_p$ and $pm\le M_N<p^2$ gives $m\le k<p$, so
+$p\nmid m$. Terms of $G$ with $p\nmid n$ are $p$-integral, and the group sum is, so
+$\sum_{m\in S_p}a_{pm}\cdot p\equiv0$, i.e. by Lemma~\ref{lem:fermat}
+\[
+ \sum_{m\in S_p}\frac1{m2^m}\equiv0\pmod p.
+\]
+The rational $c_S=\sum_{m\in S}1/(m2^m)\in(0,\ln 2)$ has denominator dividing $2^k\operatorname{lcm}(1..k)$, prime to $p$,
+so $p$ divides its numerator, which is less than $2^k\operatorname{lcm}(1..k)<e^{(\ln2+1.04)k}\le e^{1.74k}$. Hence it has fewer than
+$1.74k/\ln Y$ prime factors exceeding $Y$. There are exactly $2^{k-1}$ sets $S\subseteq[1,k]$ containing $1$, so
+$|\mathcal P|<2^{k-1}\cdot1.74k/\ln Y$ and $2^{k-1}k\ge c\,N/\ln N$. If $k\ge\log_2N$ we are done. Otherwise
+$\log_2k\le\log_2\log_2N$ and $\log_2\ln N=\log_2\log_2N+O(1)$ give $k\ge\log_2N-2\log_2\log_2N-O(1)$. Finally
+$M_N\ge kY$ and $Y=N(1-O(1/\ln N))$. \hfill$\square$
+
+\begin{corollary}[Accuracy]\label{cor:accuracy}
+With $U_N$ as in Theorem~\ref{thm:F}, $-\log_2U_N\le(1+o(1))N/\log_2N$ for every positive dyadic partition.
+\end{corollary}
+\begin{proof}
+Let $m=\lceil(1+\varepsilon)N/\log_2N\rceil$. By Theorem~\ref{thm:C}, $M_m>N$ for large $N$, so some group meeting $[1,m]$
+has maximum $>N$ and contains some $n\le m$; thus $U_N\ge a_n\ge a_m$ and
+$-\log_2U_N\le m+\log_2m$.
+\end{proof}
+
+\section{Quadratic and three-halves partitions; the counting barrier}\label{sec:three-halves}
+
+\paragraph{(a) The quadratic partition.} \evidence{Kernel-verified}.
+Take cutoffs $X=2^j$ and banks of $p-1$ unit-residue indices in $(X^2,4X^2]$ for each odd prime power $q=p^e\le X$: for each
+odd $k<p$ the first lift $qk2^a$ above $X^2$ and its double (note $qk<qp\le X^2$). The argument of Section~\ref{sec:partition}
+with Lemma~\ref{lem:units} gives a partition whose stage-$X$ group lies in $[1,4X^2]$ and
+which has $M_N<16N^2$ (here $X<2N$ for the first stage cutoff $X\ge N$). This is the Lean theorem
+\leanl{JointArithmeticFrontiers}{1390}{quadratic\_dyadic\_partition}, with
+helper bank \leanl{JointArithmeticFrontiers}{1021}{prime\_power\_helper\_bank}, descent
+\leanl{JointArithmeticFrontiers}{1203}{eliminate\_prime\_power\_level}, and stage completion
+\leanl{JointArithmeticFrontiers}{1280}{dyadic\_subset\_completion}. It uses no external additive-combinatorial input and
+passes the Lean kernel and axiom audit recorded in Section~\ref{sec:status}.
+
+\paragraph{(b) The $3/2$ partition.} \evidence{Paper proof}, \evidence{External input}: the theorem of Dias da Silva and Hamidoune \cite{DdSH},
+that for $A\subseteq\F_p$, $|A|=d$, $1\le s\le d$, the set of sums of $s$ distinct elements has size $\ge\min(p,s(d-s)+1)$; with $s=\lfloor d/2\rfloor$,
+$\lfloor d^2/4\rfloor\ge p-1$ implies that every residue is a subset sum of $A$.
+(The primary article has not been consulted by the author of this manuscript; the statement is taken from secondary sources and
+is listed as unverified in the ledger.)
+
+\begin{lemma}[Collision lemma]\label{lem:collision}
+Let $c,B\in\F_p^\times$, $s(k)=(ckB^k)^{-1}$, and let $W$ be $L<p$ consecutive integers none divisible by $p$.
+Then $s$ takes at least $L^2/(3L-2)>L/3$ distinct values on $W$.
+\end{lemma}
+\begin{proof}
+For $k<k'=k+h$ in $W$, $s(k)=s(k')$ iff $k(1-B^h)\equiv hB^h$. If $B^h=1$ there is no solution (as $0<h<p$); otherwise at most one
+$k$ mod $p$ works, and elements of $W$ are distinct mod $p$. So at most $L-1$ coincident pairs occur. If the value classes
+have sizes $s_i$ then $\sum\binom{s_i}2\le L-1$, so $\sum s_i^2\le3L-2$ and the number of classes is $\ge L^2/\sum s_i^2$ by Cauchy--Schwarz.
+\end{proof}
+
+With $X=4^i$ and $T_X=X(2\sqrt X+4)$, take for $q=p^e\le X$ and $y=T_X/q\ge2\sqrt X+4$ the pool
+$\{m\in(\lfloor y\rfloor,\lfloor4y\rfloor]:\ \text{odd part of }m<p\}$; then for $m=k2^j$ the residue $q\,a_{qm}\equiv(m2^m)^{-1}=(k2^jB_j^k)^{-1}$ with $B_j=2^{2^j}\bmod p$ (Lemma~\ref{lem:fermat}). For $4w<p$ ($w=\lfloor y\rfloor$) the window consists of $3w$ consecutive integers $<p$, so
+Lemma~\ref{lem:collision} gives $d>w$ distinct residues, $d\ge2\sqrt p+5$, and Dias da Silva--Hamidoune applies. For $p/4\le y<p/2$
+and $p\ge256$ use the single lift $m=2k$ and the same count; for $w\ge(p-1)/2$ the pool contains $p-1$ unit residues (each odd $u<p$ has two multiples $u2^j$ in $(w,4w]$) and
+Lemma~\ref{lem:units} applies. For the finitely many primes $p<256$ the covering is a \evidence{Finite certificate} (exact check of
+all widths $w$ in the range, for all 61 odd primes $<300$). Running the descent of Lemma~\ref{lem:descent} on windows $(T_X,4T_X]$ at cutoffs
+$X=4^i$ gives $M_N\le4T_{X}$ with $X<4N$, i.e. $M_N<64N^{3/2}+64N$.
+
+\paragraph{(c) The counting barrier.} \evidence{Paper proof}.
+\begin{proposition}\label{prop:barrier}
+Let $A=\{-m,\dots,-1,1,\dots,m\}\subset\Z$, $|A|=2m$. All subset sums of $A$ lie in an interval of $m(m+1)+1$ integers, so if
+$m(m+1)+1<p$ their residues do not cover $\F_p$. Hence an argument whose only input is the number $d$ of distinct elements of the bank
+cannot prove covering unless $d\gtrsim2\sqrt p$. Also, the restricted sums of an arithmetic progression of length $d$ form an
+arithmetic progression of length $s(d-s)+1$, so the Dias da Silva--Hamidoune bound is sharp.
+\end{proposition}
+\noindent With helper windows at height $T/p^e$, a window of $\asymp\sqrt p$ forces $T\asymp X^{3/2}$. This limits the method, not the closing index: Theorem~\ref{thm:A}
+bypasses it by using the arithmetic of $m\mapsto B^m/m$ on windows of length $p^{o(1)}$.
+Also, a pool of helper multipliers confined to $(y,v]$ with $v\le4y$ that covers every residue has $v\ge\frac43(\log_2p-1)$, since $k$ elements
+have at most $2^k$ subset sums; this bounds the reserved endpoint of such pools and is \emph{not} a lower bound for the actual closing index.
+
+\section{Other rows}\label{sec:other}
+
+\paragraph{Native radix-six rows.} \evidence{Paper proof}. Let $x_n=2^{1-n}/n$ ($n$ odd; $\sum x_n=\log3$ since
+$2\,\mathrm{atanh}(1/2)=\log3$) or $x_n=2^{-(n+1)/2}/n$ ($n$ odd; $\sum x_n=\log(1+\sqrt2)/\sqrt2=L(1,\chi_8)$).
+Call a group admissible if its sum lies in $\Z[1/6]$. Only primes $p\ge5$ create poles, and $2,3$ are free. Repeat the construction of
+Section~\ref{sec:partition} with free-prime lift $\ell=3$ (odd, so $n$ stays odd), bank indices $n=q3^ak$ with $k$ odd in $[h,2h)$, where
+$q\,x_n$ is, up to a nonzero common factor, $B^{(k-1)/2}/k$ with $B=2^{-2q3^a}$ (first row) or $B=2^{-q3^a}$ (second row). The odd bank of
+Remark~\ref{rem:odd} (with the corresponding odd-bank width in place of $h(p)$) provides $h(p)\le e^{CL/l}$ for $p\ge5$, and the remaining steps (descent, disjoint stage windows, deadline) are unchanged; no marker is needed. This gives
+closing index $N\exp((2\log2+o(1))\log N/\log\log N)$ in terms of the native odd index $N$. For the lower bound, any finite-group partition with sums in a localization at a
+finite prime set: for primes $Y<p\le N$ outside the set, the group of $p$ selects odd multiples $pm$, $m\in S\subseteq[1,k]$, and $p$
+divides the numerator of the native sum over $S$; there are at most $2^{\lceil k/2\rceil-1}$ such sets $S$ containing $1$, each with $O(k/\log Y)$ band primes
+in its numerator. Counting as in Section~\ref{sec:lower} gives $M_N\ge2N(\log_2N-2\log_2\log_2N-O(1))$.
+A finite certificate exhibits two disjoint native radix-six groups for $L(1,\chi_8)$ with $4$ and $32$ rows and largest indices $45$ and $4131$.
+A partition of the \emph{unsplit} native odd rows into dyadic groups is open.
+
+\paragraph{Dissections and representations.} \evidence{Paper proof}. (i) Splitting the native row of $L(1,\chi_8)$ at $n=j+1$ into
+$2^{-n-1}/n$ and $2^{-n-1}/(n(2n-1))$ gives a positive dyadic dissection (their sum is $2^{-n}/(2n-1)$, $\gcd(n,2n-1)=1$).
+(ii) Pairing consecutive terms of $(2/3)\sum_{k\ge0}(-1/3)^k/(2k+1)$ and splitting off $9^{-n}/n$ gives a positive ternary dissection of
+$L(1,\chi_{-3})$. (iii) $\log3=\log2+\log(3/2)$ and $\log10=3\log2+\log(5/4)$ with consecutive positive--negative Taylor pairs of the
+last logarithm kept whole, plus one or three clean copies of the positive $\log2$ stream, give positive dyadic Taylor
+representations. Each uses the clean stream of Theorem~\ref{thm:A} for its banks, with the same deadline. These dissections split atoms, so
+they are not partitions of the native series.
+
+\paragraph{General radix with numerator.} \evidence{Conditional}; \evidence{External input}: Dias da Silva--Hamidoune and Cauchy--Davenport. Let
+$b\ge2$, $1\le u<b$, $r$ the least prime factor of $b$, $P_1(r)=\lceil36r^6/(r^2-1)^2\rceil$ ($=256,411,977,1839$ for $r=2,3,5,7$), and let the
+\emph{pole primes} be the primes not dividing $bu$. Hypothesis $F(b,u)$: for every pole prime $p<P_1(r)$ and every integer $w$ with
+$\lfloor2\sqrt p\rfloor\le w\le(p-1)/r$, the pool $\{m\in(w,r^2w]:\ m=r^jk,\ r\nmid k,\ k<p\}$ with residues $u^m(mb^m)^{-1}$ has all of $\F_p$ as
+subset sums. Then, with window ratio $r^2$ and $T_X=X(2\sqrt X+4)$, the argument of (b) of Section~\ref{sec:three-halves} gives a partition of
+$\N$ into finite groups with sums in $\Z[1/b]$ and $M_N\le2r^5N^{3/2}+4r^4N$. The covering for $p\ge P_1(r)$ is analytic
+(as in (b)); $F(b,u)$ is a finite computation for each pair. It has been \evidence{Finite certificate} verified for exactly the seven pairs
+$(b,u)=(3,1),(3,2),(4,1),(5,2),(6,1),(10,3),(12,5)$, using $47{,}316$ pool checks, and is an
+unverified hypothesis for every other pair. Separately, for $(u,b,\sigma)=(3,4,5)$ the series $\sum u^n/(n^\sigma b^n)$ has no partition with sums in
+$\Z[1/b]$: the $3$-adic valuation of the $n$th term is $n-5v_3(n)$ with minimum $-2$ attained only at $n=3$.
+
+\section{No factorial partition in any radix}\label{sec:factorial}
+\evidence{Lean-supported paper proof}; \evidence{External input}: Størmer's theorem \cite{Stormer,Lehmer}.
+Fix $b\ge2$ and a finite $G\subset\N$ with $\sum_{n\in G}1/(n!\,b^n)\in\Z[1/b]$.
+
+\begin{theorem}[Top-pair lemma]\label{thm:top}
+Let $t=\max G$ and let $s$ be the second largest element ($s=0$ if $|G|=1$). \emph{(i)} Every integer in $(s,t]$ has all prime factors
+dividing $b$. \emph{(ii)} If $s=t-1\ge1$, every prime factor of $t-1$ divides $b(b+1)$. Consequently, if $t\ge2$ then $t-1$ and $t$ are composed of primes
+dividing $b(b+1)$.
+\end{theorem}
+\begin{proof}
+Let $p\nmid b$ be prime with $p\le t$ and $V=v_p(t!)\ge1$. Each term has valuation $-v_p(n!)$; let $B_p=\{n\in G:v_p(n!)=V\}\ni t$. Other
+terms have valuation $>-V$. If $B_p=\{t\}$ the sum has valuation exactly $-V<0$, a contradiction; so some $n\in G$, $n<t$ has $v_p(n!)=V$, i.e. no multiple of $p$ lies in
+$(n,t]\supseteq(s,t]$. Primes $>t$ divide no integer $\le t$. This proves (i). For (ii) let $p\mid t-1$, $p\nmid b$, $p\le t-1$. Then
+$v_p(t!)=v_p((t-1)!)$ and $B_p=\{t-1,t\}$, whose sum is $(1+tb)/(t!\,b^t)$. If $p\nmid1+tb$ the whole sum has valuation exactly $-V<0$;
+so $p\mid1+tb\equiv1+b\pmod p$. If $s<t-1$ then $t-1\in(s,t]$ and (i) applies.
+\end{proof}
+\noindent \evidence{Kernel-verified}:
+\leanl{ArithmeticSynthesis}{202}{factorial\_top\_gap\_prime\_support},
+\leanl{ArithmeticSynthesis}{217}{factorial\_penultimate\_prime\_support},
+\leanl{ArithmeticSynthesis}{245}{factorial\_consecutive\_prime\_support}.
+
+\begin{theorem}[Impossibility]\label{thm:factorial}
+For every $b\ge2$ there is no partition of $\N$ into finite groups whose sums $\sum1/(n!\,b^n)$ lie in $\Z[1/b]$. Every non-singleton group
+has top $t\le t_0(b)$, the largest $t$ with $t-1,t$ both $b(b+1)$-smooth, and every singleton $\{t\}$ has $t$ less than the least prime not dividing $b$.
+\end{theorem}
+\begin{proof}
+For $|G|\ge2$ use Theorem~\ref{thm:top} and Størmer's theorem: a finite set of primes supports only finitely many pairs of consecutive
+integers. A singleton $\{t\}$ has sum in $\Z[1/b]$ iff every prime $p\le t$ divides $b$. Thus all group tops are bounded, impossible for a partition of $\N$ into finite groups.
+\end{proof}
+\noindent For $b=2$ the bound $t_0=9$ is elementary: two consecutive $\{2,3\}$-smooth integers are $2^a,3^c$ in some order;
+$3^c=2^a-1\equiv7\pmod8$ is impossible, and $3^c=2^a+1$ with $a\ge3$ forces $(3^s-1)(3^s+1)=2^a$, hence $s=1$, giving $(8,9)$. The deduction of
+Theorem~\ref{thm:factorial} from Størmer's theorem and the singleton case is a paper proof. The statement concerns partitions with all coefficients equal to one
+of the factorial row alone; it excludes neither signed or weighted completions nor other rows. The mechanism differs from the polylogarithmic rows: for
+$\sum u^n/(n^\sigma b^n)$ the pole at $p$ has order independent of the size of $n$ and a fresh bank cancels it, whereas $v_p(n!)\approx n/(p-1)$ grows
+linearly, so \emph{every} multiple of $p$ in $(s,t]$ is an obstruction.
+
+\section{The unfinished aggregate}\label{sec:unfinished}
+\evidence{Lean-supported paper proof}; \evidence{External input}: the prime number theorem. Let $\mathcal G$ be any positive dyadic partition, $P_N=\sum_{n\le N}a_n$,
+$D_N$ the sum of $a_n$ over all groups with maximum $\le N$ (a dyadic rational) and $U_N=P_N-D_N$.
+
+\begin{theorem}[Conservation]\label{thm:conserve}
+The odd part of $\operatorname{den}U_N$ equals that of $\operatorname{den}P_N$; hence it is independent of $\mathcal G$. Moreover for any two collections of completed dyadic groups the unfinished remainders have the same odd denominator.
+\end{theorem}
+\begin{proof}
+For odd $p$, $v_p(P_N-D_N)=v_p(P_N)$ because $D_N$ is $p$-integral. (Lean:
+\leanl{ArithmeticSynthesis}{48}{unfinished\_odd\_denominator},
+\leanl{ArithmeticSynthesis}{68}{regrouping\_conserves\_odd\_denominator}.)
+\end{proof}
+
+\begin{theorem}[Size of the odd denominator]\label{thm:size}
+Let $\delta_N=\operatorname{den}_{\rm odd}(P_N)$. Then
+\emph{(a)} $\prod_{N/2<p\le N,\ p\ \text{odd}}p\ \mid\ \delta_N$, so $\log_2\delta_N\ge(1/(2\ln2)-o(1))N\approx0.7213\,N$;
+\emph{(b)} $\ln\delta_N=N+o(N)$ (natural logarithm), i.e.\ $\log_2\delta_N=(1/\ln2+o(1))N\approx1.4427\,N$.
+\end{theorem}
+\begin{proof}
+(a) For a prime $p\in(N/2,N]$ the only index $\le N$ divisible by $p$ is $p$, with $v_p(a_p)=-1$. The prime number theorem gives
+$\sum_{N/2<p\le N}\ln p=N/2+o(N)$. (b) Upper bound: $\delta_N$ divides the odd part of $\operatorname{lcm}(1..N)$, of logarithm
+$\le\psi(N)=N+o(N)$. Lower bound: for odd primes $p$ with $\lfloor N/p\rfloor=K<p$ (so $p>\sqrt N$), $pP_N\equiv\sum_{s\le K}1/(s2^{ps})\equiv P_K\pmod p$ by
+Lemma~\ref{lem:fermat}, and $P_K>0$ has denominator prime to $p$. So $p\mid\delta_N$ unless $p$ divides the numerator of $P_K$; for fixed $K$ this excludes
+finitely many primes. Applying the prime number theorem to the bands $N/(K+1)<p\le N/K$, $K\le K_0$, gives
+$\ln\delta_N\ge N\sum_{K\le K_0}(1/K-1/(K+1))-o_{K_0}(N)=N(1-1/(K_0+1))-o(N)$; let $K_0\to\infty$.
+\end{proof}
+\noindent Combining with Corollary~\ref{cor:accuracy}, this proves Theorem~\ref{thm:F}. The two bounds in Theorem~\ref{thm:size} measure the same
+quantity, the length of the odd denominator, in different units and strength; there is no conflict because $1/\ln2>0.72$. This is a statement about the
+\emph{binary length of a rational denominator} under a chronological partition. It is not a digit-entropy statement: a rational with a long denominator may have a
+simple expansion, and the result does not exclude non-chronological or non-additive schemes. Consequently no improvement of the closing index of a chronological partition can
+shrink this length, while Corollary~\ref{cor:accuracy} shows that the accuracy of the unfinished aggregate is only $O(N/\log N)$ bits.
+
+\section{Limits and open questions}\label{sec:open}
+We do not know a bound $M_N=O(N\log N)$ or even a polylogarithmic bank bound $h(p)=(\log p)^{O(1)}$; finite computation shows $h(p)$ small for small $p$ (Section~\ref{sec:status}) but this is
+only a measurement. The constant $2\log2$ is not claimed to be optimal. We do not know whether target-specific completion is cheaper than full coverage, nor an unconditional
+partition of the standalone BBP or harmonic-difference rows. Nothing here concerns the digits of $\log 2$.
+
+\section{Status of the proofs and data availability}\label{sec:status}
+\paragraph{Verification map.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.31\textwidth}p{0.2\textwidth}p{0.4\textwidth}@{}}
+\toprule
+Result & Label & Formal content\\
+\midrule
+Thm~\ref{thm:D}(a), $16N^2$ & Kernel-verified & \texttt{quadratic\_dyadic\_partition} and four helpers\\
+Thm~\ref{thm:B} (bank) & Paper proof & none; external inputs elementary (divisor bound, Fourier inversion)\\
+Thm~\ref{thm:A} (partition) & Paper proof & Fermat lemma, binary depth, depth invariance\\
+Thm~\ref{thm:C} (lower bound) & Paper proof & PNT, Rosser--Schoenfeld as inputs\\
+Thm~\ref{thm:D}(b),(c) & Paper proof; External input & Dias da Silva--Hamidoune; $p<256$ is a finite certificate\\
+Thm~\ref{thm:E}(a) & Paper proof & none\\
+Thm~\ref{thm:E}(b) & Conditional on $F(b,u)$ & seven pairs certified\\
+Thm~\ref{thm:E}(c) & Lean-supported paper proof & three prime-support lemmas; St\o rmer as input\\
+Thm~\ref{thm:F} & Lean-supported paper proof & conservation lemmas; PNT as input\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Lean declarations are pinned at \repol{NormalityChecker/JointArithmeticFrontiers.lean}{JointArithmeticFrontiers}
+and \repol{NormalityChecker/ArithmeticSynthesis.lean}{ArithmeticSynthesis} at commit
+\texttt{b4c8865}. Exact replays of the finite stages are in
+\repol{scripts/phase41\_partitions\_astra.py}{phase41\_partitions\_astra.py},
+\repol{scripts/phase41\_partitions\_sonnet.py}{phase41\_partitions\_sonnet.py} and
+\repol{scripts/phase41\_cross\_track\_exploitation\_astra.py}{phase41\_cross\_track\_exploitation\_astra.py}.
+For the stages $X=1,8,64,512$ the replay computes the exact widths $H(X)=1,7,13,15$, offers
+$0,12,152,1199$ indices, selects $0,5,50,380$ helpers, and closing indices $8,256,4096,32768$, reduced denominator exponents $11,264,4108,32783$.
+These finite measurements certify only these stages. The remaining dependencies are listed in the ledger accompanying this manuscript.
+
+\paragraph{Review status.} The quantitative bank theorem, which carries the exponent in Theorem~\ref{thm:A}, is proved here in full but has not been independently
+reconstructed or reviewed by a human specialist. The earlier proof gives the coefficient $60$ in place of $2\log2$ with the same structure.
+Priority statements are provisional: we have not located a statement of Theorem~\ref{thm:B} in the sources examined, and a failed search does not establish novelty.
+
+\section*{Use of AI tools}
+This manuscript was produced in an AI-assisted research project. Large language models proposed conjectures and proof strategies, wrote the proofs and the text,
+implemented the exact computations and Lean~4 formalizations, searched the literature and reviewed drafts across several model providers. The repository owner directed
+the project and is responsible for its release. The Lean kernel checked the declarations listed in the verification map. The written proofs, literature comparisons and priority statements have been checked only by AI
+models from different providers. They have not been checked by an independent human expert. Cross-model review is not peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

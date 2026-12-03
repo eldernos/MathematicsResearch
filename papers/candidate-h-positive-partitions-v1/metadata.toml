@@ -1,0 +1,50 @@
+id = "candidate-h-positive-partitions"
+title = "Near-linear positive dyadic partitions of the logarithm series"
+short_title = "Near-linear positive partitions of the log 2 series"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-02
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11B13"
+msc_secondary = ["11B75", "11A07", "11L40"]
+keywords = ["subset sums", "positive partition", "dyadic rationals", "logarithm series", "twisted reciprocals", "Fourier inversion"]
+registry_ids = ["GF-232", "GF-245", "GF-246", "GF-247", "GF-248"]
+barrier_ids = ["BA-109", "BA-119", "BA-120", "BA-121"]
+supersedes = ""
+research_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+lean_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+baseline_receipt = "343979cae3cd25d5fc50e4895a34ef37505b59a2"
+abstract = """
+For a_n = 1/(n 2^n), one partition of the positive integers into finite groups
+has dyadic-rational group sums and closing index at most
+N exp((2 log 2 + o(1)) log N / log log N) = N^(1+o(1)); every such partition has
+closing index at least N(log2 N - 2 log2 log2 N - O(1)). The construction rests on
+a uniform subset-sum theorem: for every prime p, every nonzero B and every H
+between exp((2 log 2 + eps) log p / log log p) and p/2, the subset sums of
+B^m/m, H <= m < 2H, fill F_p. Variants give a kernel-verified closing index
+16 N^2 and 64 N^(3/2) + 64 N via Dias da Silva-Hamidoune, native radix-six
+partitions for log 3 and L(1, chi_8), the nonexistence of positive factorial
+partitions in every radix, and a partition-independent odd denominator of the
+unfinished aggregate. No statement about the digits of log 2 is made."""
+
+[evidence]
+bank_theorem = "Paper proof"
+partition_theorem = "Paper proof"
+lower_bound = "Paper proof"
+quadratic_partition = "Kernel-verified"
+three_halves_partition = "Paper proof with External input (Dias da Silva-Hamidoune 1994) and Finite certificate"
+general_radix = "Conditional on F(b,u); Finite certificate for seven pairs"
+factorial_impossibility = "Lean-supported paper proof with External input (Stormer, Lehmer)"
+unfinished_aggregate = "Lean-supported paper proof with External input (prime number theorem)"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+priority = "PRIORITY_AND_READINESS.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "A Sonnet 5.5 agent drafted this manuscript from the Phase 41 notes, re-derived the bank proof in unified form and performed the Hail build and replay checks."
+review_status = "Independent human specialist review is outstanding. An independent AI reconstruction of the bank lemma is pending. Cross-model review is not independent human peer review."
