@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2840 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2907 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 411 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 478 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3104,6 +3104,80 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`geometric_cells_limsup`](../NormalityChecker/ResonantDensity.lean#L12) | Summing disjoint intervals from earlier scales improves the single-interval bound. |
 
 ## Signed expansions, exact discrepancy and symbolic spectra
+
+### ArithmeticOptimization
+
+[`NormalityChecker/ArithmeticOptimization.lean`](../NormalityChecker/ArithmeticOptimization.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ArithmeticOptimization.log_twenty_four_product`](../NormalityChecker/ArithmeticOptimization.lean#L65) [GF-264](results.md#gf-264) | The 24-row weighted product gives the exact logarithm identity for ln 2. |
+| [`ArithmeticOptimization.log_height_342_product`](../NormalityChecker/ArithmeticOptimization.lean#L69) [GF-264](results.md#gf-264) | The ten-row representation with coefficient height 342 has product two. |
+| [`ArithmeticOptimization.log_height_264_product`](../NormalityChecker/ArithmeticOptimization.lean#L73) [GF-264](results.md#gf-264) | The thirteen-row representation with coefficient height 264 has product two. |
+| [`ArithmeticOptimization.log_crossing_product`](../NormalityChecker/ArithmeticOptimization.lean#L79) [GF-264](results.md#gf-264) | The product for the crossing point after clearing the weight denominator. |
+| [`ArithmeticOptimization.log_twenty_four_top_moment`](../NormalityChecker/ArithmeticOptimization.lean#L83) [GF-264](results.md#gf-264) | The first moment cancels in the upper Taylor band of the 24-row identity. |
+| [`ArithmeticOptimization.log_height_342_top_moment`](../NormalityChecker/ArithmeticOptimization.lean#L87) [GF-264](results.md#gf-264) | The first moment cancels in the upper Taylor band of the height-342 identity. |
+| [`ArithmeticOptimization.log_height_264_top_moment`](../NormalityChecker/ArithmeticOptimization.lean#L91) [GF-264](results.md#gf-264) | The first moment cancels in the upper Taylor band of the height-264 identity. |
+| [`ArithmeticOptimization.log_crossing_top_moments`](../NormalityChecker/ArithmeticOptimization.lean#L95) [GF-264](results.md#gf-264) | Both moments needed to cancel the crossing point's two upper bands vanish. |
+| [`ArithmeticOptimization.log_crossing_schedule_certificate`](../NormalityChecker/ArithmeticOptimization.lean#L101) [GF-264](results.md#gf-264) | The crossing rows have power-of-two denominators and maximal clearing cost 192. |
+| [`ArithmeticOptimization.gaussian_arctan_product`](../NormalityChecker/ArithmeticOptimization.lean#L109) [GF-264](results.md#gf-264) | The Gaussian integer product underlying the arctangent addition identity. |
+| [`ArithmeticOptimization.arctan_half_addition`](../NormalityChecker/ArithmeticOptimization.lean#L114) [GF-264](results.md#gf-264) | The arctangent of one half splits into terms of smaller Taylor argument. |
+| [`ArithmeticOptimization.log_two_rational_upper`](../NormalityChecker/ArithmeticOptimization.lean#L121) [GF-264](results.md#gf-264) | A rational upper bound for the logarithm appearing in the combined rate. |
+| [`ArithmeticOptimization.log_twenty_four_rate`](../NormalityChecker/ArithmeticOptimization.lean#L128) [GF-264](results.md#gf-264) | Numerical comparisons used in the rate deduction for `logRows24`. |
+| [`ArithmeticOptimization.log_crossing_rate`](../NormalityChecker/ArithmeticOptimization.lean#L137) [GF-264](results.md#gf-264) | Numerical bound used in the rate deduction for `logRowsCrossing`. |
+| [`ArithmeticOptimization.band191_alphabet_card`](../NormalityChecker/ArithmeticOptimization.lean#L159) [GF-264](results.md#gf-264) | The full dyadic alphabet has 264 columns before any restriction on the weights. |
+| [`ArithmeticOptimization.band191_alphabet_mem`](../NormalityChecker/ArithmeticOptimization.lean#L162) [GF-264](results.md#gf-264) | Membership after taking the h-th root of the termwise precision bound. |
+| [`ArithmeticOptimization.band191_precision_iff`](../NormalityChecker/ArithmeticOptimization.lean#L191) [GF-264](results.md#gf-264) | The integer form of the original termwise precision test. |
+| [`ArithmeticOptimization.band191_alphabet_mem_iff_precision`](../NormalityChecker/ArithmeticOptimization.lean#L212) [GF-264](results.md#gf-264) | The budget-191 alphabet consists exactly of the reduced dyadic nodes at cutoffs 24 and 10 satisfying the original termwise clearing and precision tests. |
+| [`ArithmeticOptimization.band191_dual_annihilates`](../NormalityChecker/ArithmeticOptimization.lean#L332) [GF-264](results.md#gf-264) | The scaled dual vector annihilates each column of the full alphabet. |
+| [`ArithmeticOptimization.band191_dual_normalized`](../NormalityChecker/ArithmeticOptimization.lean#L350) [GF-264](results.md#gf-264) | In unscaled units the target pairing is one, with top coefficient −640/441. |
+| [`ArithmeticOptimization.band191_infeasible`](../NormalityChecker/ArithmeticOptimization.lean#L373) [GF-264](results.md#gf-264) | At precision 120 and budget 191, no rational weights on the dyadic alphabet with cutoffs 24 and 10 can satisfy the valuation equations for ln 2 and cancel the… |
+| [`ArithmeticOptimization.adelic_masking`](../NormalityChecker/ArithmeticOptimization.lean#L417) [GF-266](results.md#gf-266) | The high numerator block translates the observed prefix modulo the radix power. |
+| [`ArithmeticOptimization.adelic_masking_unique`](../NormalityChecker/ArithmeticOptimization.lean#L426) [GF-266](results.md#gf-266) | Every prescribed prefix has a unique high numerator block. |
+| [`ArithmeticOptimization.adelic_masking_tail`](../NormalityChecker/ArithmeticOptimization.lean#L441) [GF-266](results.md#gf-266) | After the masked prefix, every further radix shift has the same fractional part. |
+| [`ArithmeticOptimization.same_side_floor_disagreement`](../NormalityChecker/ArithmeticOptimization.lean#L478) [GF-266](results.md#gf-266) | Same-side floor disagreement is the difference of two strict indicators. |
+| [`ArithmeticOptimization.same_side_floor_disagreement_iff`](../NormalityChecker/ArithmeticOptimization.lean#L486) [GF-266](results.md#gf-266) | The same-side floors differ precisely on the half-open interval between the shifts. |
+| [`ArithmeticOptimization.straddling_floor_disagreement`](../NormalityChecker/ArithmeticOptimization.lean#L494) [GF-266](results.md#gf-266) | The endpoint conventions in the straddling case are strict on the left and inclusive on the right. |
+| [`ArithmeticOptimization.straddling_floor_agreement_iff`](../NormalityChecker/ArithmeticOptimization.lean#L502) [GF-266](results.md#gf-266) | The straddling floors agree precisely between the two boundary strips. |
+| [`ArithmeticOptimization.adelic_split`](../NormalityChecker/ArithmeticOptimization.lean#L510) [GF-266](results.md#gf-266) | Bézout splitting with both local numerators in their canonical ranges. |
+| [`ArithmeticOptimization.adelic_split_floor`](../NormalityChecker/ArithmeticOptimization.lean#L527) [GF-266](results.md#gf-266) | The carry into the radial integer part is accounted for exactly by the off-radix component of a Bézout split. |
+| [`ArithmeticOptimization.rational_lcm_gap`](../NormalityChecker/ArithmeticOptimization.lean#L556) [GF-266](results.md#gf-266) | Two distinct rationals have spacing at least the inverse lcm of their denominators. |
+| [`ArithmeticOptimization.two_approximant_lcm_bound`](../NormalityChecker/ArithmeticOptimization.lean#L571) [GF-266](results.md#gf-266) | At least one approximant differs from the test rational and supplies its lcm spacing, less the approximation error. |
+| [`ArithmeticOptimization.lcm_exclusion_threshold`](../NormalityChecker/ArithmeticOptimization.lean#L589) [GF-266](results.md#gf-266) | The two-approximant exclusion radius is positive exactly when both lcm tests pass. |
+| [`ArithmeticOptimization.binary_full_head_zero_valuation`](../NormalityChecker/ArithmeticOptimization.lean#L681) [GF-267](results.md#gf-267) | The normalized binary full head (K = 0, 1 ≤ S ≤ w) is a nonzero 3-adic unit for any common multiple D of the retained indices coprime to 3. |
+| [`ArithmeticOptimization.ternary_full_head_zero_valuation`](../NormalityChecker/ArithmeticOptimization.lean#L705) [GF-267](results.md#gf-267) | The normalized ternary full head (K = 0, 1 ≤ S ≤ w) is a nonzero 5-adic unit for any common multiple D of the retained indices coprime to 5. |
+| [`ArithmeticOptimization.kernel_coset_sum_zero`](../NormalityChecker/ArithmeticOptimization.lean#L732) [GF-267](results.md#gf-267) | A complete geometric sum with a nontrivial p-th root of unity vanishes. |
+| [`ArithmeticOptimization.group91_denominator_drop`](../NormalityChecker/ArithmeticOptimization.lean#L757) [GF-270](results.md#gf-270) | The sum over `group91` clears at bit 88, three bits below its maximal native depth. |
+| [`ArithmeticOptimization.group171_denominator_drop`](../NormalityChecker/ArithmeticOptimization.lean#L766) [GF-270](results.md#gf-270) | The sum over `group171` clears at bit 163, eight bits below its maximal native depth. |
+| [`ArithmeticOptimization.group715_denominator_drop`](../NormalityChecker/ArithmeticOptimization.lean#L775) [GF-270](results.md#gf-270) | The sum over `group715` clears at bit 702, thirteen bits below its maximal native depth. |
+| [`ArithmeticOptimization.two_term_dyadic_criterion`](../NormalityChecker/ArithmeticOptimization.lean#L842) [GF-270](results.md#gf-270) | Two dyadic atoms can cancel their odd denominators only if their odd parts agree and divide one plus the power of two of their depth gap. |
+| [`ArithmeticOptimization.fifteen_not_dvd_two_pow_add_one`](../NormalityChecker/ArithmeticOptimization.lean#L870) [GF-270](results.md#gf-270) | Odd part 15 fails the divisibility test for a two-term dyadic group. |
+| [`ArithmeticOptimization.seven_mod_eight_prime_not_dvd_two_pow_add_one`](../NormalityChecker/ArithmeticOptimization.lean#L881) [GF-270](results.md#gf-270) | A prime congruent to seven modulo eight obstructs the two-term dyadic criterion. |
+| [`ArithmeticOptimization.twice_factorization_le`](../NormalityChecker/ArithmeticOptimization.lean#L907) [GF-269](results.md#gf-269) | The numerator power in a polylog atom with order at most two absorbs every p-factor of the index denominator at a prime dividing the base numerator. |
+| [`ArithmeticOptimization.low_order_polylog_no_pole`](../NormalityChecker/ArithmeticOptimization.lean#L923) [GF-269](results.md#gf-269) | For polylogarithm order at most two, a prime dividing the numerator cannot contribute a pole through the index denominator. |
+| [`ArithmeticOptimization.unit_order_prime_lift`](../NormalityChecker/ArithmeticOptimization.lean#L931) [GF-269](results.md#gf-269) | If an order lifts through a step of prime size, a nontrivial power at the old order forces the new order to be exactly p times the old one. |
+| [`ArithmeticOptimization.unit_bank_generation`](../NormalityChecker/ArithmeticOptimization.lean#L950) [GF-269](results.md#gf-269) | A base of full unit order generates every unit at the given nonzero modulus. |
+| [`ArithmeticOptimization.stern_even`](../NormalityChecker/ArithmeticOptimization.lean#L1013) [GF-277](results.md#gf-277) | The even-index recurrence for Stern's diatomic sequence. |
+| [`ArithmeticOptimization.stern_odd`](../NormalityChecker/ArithmeticOptimization.lean#L1017) [GF-277](results.md#gf-277) | The odd-index recurrence adds the two neighboring Stern terms. |
+| [`ArithmeticOptimization.stern_sum_even`](../NormalityChecker/ArithmeticOptimization.lean#L1023) [GF-277](results.md#gf-277) | The even-index prefix sum satisfies the Stern height recurrence. |
+| [`ArithmeticOptimization.stern_sum_odd`](../NormalityChecker/ArithmeticOptimization.lean#L1033) [GF-277](results.md#gf-277) | The odd-index prefix sum adds one more Stern term to the even-index sum. |
+| [`ArithmeticOptimization.stern_sum_mod_four_ne_three`](../NormalityChecker/ArithmeticOptimization.lean#L1072) [GF-277](results.md#gf-277) | The fourth residue is never attained by the Stern partial sums. |
+| [`ArithmeticOptimization.stern_sum_mod_two`](../NormalityChecker/ArithmeticOptimization.lean#L1081) [GF-277](results.md#gf-277) | The next Stern term determines the parity of the current prefix sum. |
+| [`ArithmeticOptimization.stern_sum_mod_three`](../NormalityChecker/ArithmeticOptimization.lean#L1089) [GF-277](results.md#gf-277) | Reducing the two prefix-sum recurrences modulo three leaves only the current Stern term. |
+| [`ArithmeticOptimization.primitive_root_odd_base_mod_four`](../NormalityChecker/ArithmeticOptimization.lean#L1140) [GF-278](results.md#gf-278) | In an odd base the required prime denominator and the base are both three modulo four. |
+| [`ArithmeticOptimization.primitive_root_four_not_dvd_base`](../NormalityChecker/ArithmeticOptimization.lean#L1152) [GF-278](results.md#gf-278) | A base divisible by four is excluded at every positive order. |
+| [`ArithmeticOptimization.primitive_root_even_base_order_le_two`](../NormalityChecker/ArithmeticOptimization.lean#L1193) [GF-278](results.md#gf-278) | An even base has order at most two in the prime primitive-root setting. |
+| [`ArithmeticOptimization.theta_seven_forcing_period`](../NormalityChecker/ArithmeticOptimization.lean#L1241) [GF-272](results.md#gf-272) | The signed square increments repeat every six rows at denominator seven. |
+| [`ArithmeticOptimization.theta_seven_head_cycle`](../NormalityChecker/ArithmeticOptimization.lean#L1251) [GF-272](results.md#gf-272) | Seven copies of a forcing block close the head clock for every numerator and every dilation. |
+| [`ArithmeticOptimization.theta_seven_order_two_exclusion`](../NormalityChecker/ArithmeticOptimization.lean#L1275) [GF-272](results.md#gf-272) | The denominator-seven Jacobi head starts at −a before row zero. |
+| [`ArithmeticOptimization.mark_one_clamp_exact`](../NormalityChecker/ArithmeticOptimization.lean#L1302) [GF-274](results.md#gf-274) | Two displaced mark-one loads retain the inverse power at the larger distance when both marks are to the right of the cut. |
+| [`ArithmeticOptimization.mark_one_clamp_dyadic`](../NormalityChecker/ArithmeticOptimization.lean#L1322) [GF-274](results.md#gf-274) | Clamping keeps the mark-one load in the dyadic-coin alphabet. |
+| [`ArithmeticOptimization.octal_cyclic_carry`](../NormalityChecker/ArithmeticOptimization.lean#L1344) [GF-274](results.md#gf-274) | Replacing two equal-sign octal bit units by the next cyclic phase costs no more. |
+| [`ArithmeticOptimization.quaternary_cyclic_carry`](../NormalityChecker/ArithmeticOptimization.lean#L1349) [GF-274](results.md#gf-274) | Replacing two equal-sign quaternary bit units by the next cyclic phase costs no more. |
+| [`ArithmeticOptimization.carry_saving_ge_modulus`](../NormalityChecker/ArithmeticOptimization.lean#L1356) [GF-274](results.md#gf-274) | A strict saving at fixed signed residue requires a radix of at least two and saves at least one modulus. |
+| [`ArithmeticOptimization.block_count_boundary_flux`](../NormalityChecker/ArithmeticOptimization.lean#L1366) [GF-273](results.md#gf-273) | Each source contributes the change of its two endpoint indicators to the difference between actual and nominal block counts. |
+| [`ArithmeticOptimization.block_flux_power_bound`](../NormalityChecker/ArithmeticOptimization.lean#L1379) [GF-273](results.md#gf-273) | The p-th moment of a difference is bounded by the individual moments with factor 2^(p − 1). |
+| [`ArithmeticOptimization.block_count_flux_power_bound`](../NormalityChecker/ArithmeticOptimization.lean#L1393) [GF-273](results.md#gf-273) | The p-th moment of actual minus nominal counts over any finite collection of blocks is bounded by the moments of their two boundary fluxes. |
 
 ### ArithmeticSynthesis
 
