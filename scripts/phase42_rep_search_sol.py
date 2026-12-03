@@ -295,16 +295,18 @@ def exclusion():
     """A dual certificate on the full alphabet, including the peeled columns."""
     pool = dyadic_pool(24, 10, 191, 120)
     nodes, schedule = zip(*pool)
-    last_cells = tuple(form for _, _, form in band_forms(nodes, schedule, F(10)))
-    rows = valuation_matrix(nodes, F(2)) + [form + (F(0),) for form in last_cells]
+    last_cells = tuple(band_forms(nodes, schedule, F(10)))
+    assert tuple((left, right) for left, right, _ in last_cells) == ((10, 12), (12, 24))
+    rows = valuation_matrix(nodes, F(2)) + [form + (F(0),) for _, _, form in last_cells]
     dual_system = [col + (int(i == len(pool)),) for i, col in enumerate(zip(*rows))]
     dual, _, _ = affine_space(dual_system, len(rows))
     assert tuple(dot(dual, col) for col in zip(*rows)) == (0,) * len(pool) + (1,)
+    # The zero weight on (10, 12] leaves a certificate for (12, 24] alone.
+    assert dual[-2:] == (F(0), F(-640, 441))
     assert cancelled_system(24, 10, 191, 120)[1] is None
     assert cancelled_system(24, 10, 192, 120)[1] is not None
-    assert any(dual) and len(last_cells) == 2
     print("Exclusion: full columns", len(pool), "nonzero dual entries", sum(map(bool, dual)),
-          "and sharp clearing threshold 192")
+          "single-cell exclusion on (12, 24], and sharp clearing threshold 192")
 
 
 def check_relation(identity, target):
@@ -392,6 +394,7 @@ def floor_precision(error):
 
 
 def finite_data(identity, precision, shift=120):
+    """Use whole iterations to reach the nominal budget, then apply the exact shift."""
     step = (shift + precision - 1) // precision
     counts = [h * step for _, h, _ in identity]
     value = sum(a * ell(x, m) for (x, _, a), m in zip(identity, counts))
@@ -426,7 +429,8 @@ def metrics(identity, budget, rates, finite):
     lo2, hi2 = log_interval(2)
     height = tuple(1 + d + F(r, ln) for d, r, ln in zip(delta, rho, (hi2, lo2)))
     templates = frozenset(("rational-prefix", "prime-band", "local-depth", "analytic-tail"))
-    # Report rates per certified budget. For denominator costs normalize by actual slope.
+    # Metric 1 is the actual slope per budget bit. Denominator rates use the actual slope.
+    # The sample precision floor, binary depth and numerator bits are printed separately.
     return (tuple(-F(p, budget) for p in reversed(kappa)), interval_value(F(-1)), rho,
             delta, delta, combined, interval_value(coefficient_height(identity)), height,
             interval_value(len(identity)), interval_value(finite[2]), finite[3],
@@ -434,7 +438,7 @@ def metrics(identity, budget, rates, finite):
 
 
 def dominates(left, right):
-    """Compare recorded intervals by equality of records or separated endpoints."""
+    """Allow equal records and touching ordered endpoints. Require a strict gain."""
     strict = False
     for a, b in zip(left, right):
         if a == b:
@@ -551,8 +555,15 @@ def main():
         if rates is not None:
             finite = finite_data(identity, budget)
             certified[identity] = rates, budget, finite, metrics(identity, budget, rates, finite)
+    vectors = [vector for _, _, _, vector in certified.values()]
+    assert all(vector[1] == interval_value(F(-1)) and vector[3] == vector[4]
+               and vector[12] == interval_value(F(1)) for vector in vectors)
+    assert len({vector[14] for vector in vectors}) == 1
+    odd_weight_count = sum(any(a.denominator & (a.denominator - 1) for _, _, a in identity)
+                           for identity in certified)
+    assert odd_weight_count == 82
     frontier = [rows for rows, (_, _, _, vector) in certified.items()
-                if not any(dominates(other[3], vector) for other in certified.values())]
+                if not any(dominates(other, vector) for other in vectors)]
     assert len(results) == len(certified) == 346 and len(frontier) == 139
     best = min(frontier, key=lambda r: (certified[r][0][-1][1], coefficient_height(r), len(r), r))
     compact = min((r for r in frontier if r != phase41 and r != cc01),
@@ -594,8 +605,14 @@ def main():
     assert lp is not None and lp[0] == F(1, 14) and lp[2] == F(11, 7)
     assert two_group_lp(best, 2) is None
     print("Exact schedule LP optimum (short, long, unshifted depth)", lp)
-    print("Best combined identity support primes", sorted(set().union(*(set(valuations(1 + x))
-                                                                            for x, _, _ in best))))
+    best_nodes = tuple(x for x, _, _ in best)
+    rows = valuation_matrix(best_nodes, F(2))
+    assert len(rows) == len(best_nodes) == 24
+    _, basis, _ = affine_space(rows, len(best_nodes))
+    null_vector, = basis
+    assert all(null_vector)
+    primes = sorted(set().union(*(set(valuations(1 + x)) for x in best_nodes)))
+    print("Best combined identity support primes", primes, "valuation rank", len(best_nodes) - len(basis))
 
 
 if __name__ == "__main__":
