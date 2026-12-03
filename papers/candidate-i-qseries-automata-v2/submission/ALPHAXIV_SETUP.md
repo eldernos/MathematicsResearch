@@ -13,7 +13,7 @@ Release gating: [PRIORITY_AND_READINESS.md](../PRIORITY_AND_READINESS.md) classi
 
 ## 2. PDF SHA-256
 
-`9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
+`4913993ee3311e6bfcc054c180c7a50ac75040658eefbda6d8019ff3048108c6` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
 
 ## 3. Final title
 
@@ -98,7 +98,7 @@ Version 2.0, 3 December 2026, "unreleased candidate". It supersedes the version 
 ## 15. Post-submission verification checklist
 
 * [ ] The record page shows the exact title and the author block approved in section 5.
-* [ ] The downloadable PDF has SHA-256 `9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155`.
+* [ ] The downloadable PDF has SHA-256 `4913993ee3311e6bfcc054c180c7a50ac75040658eefbda6d8019ff3048108c6`.
 * [ ] The AI Track label and the disclosure text are visible and unmodified.
 * [ ] Abstract renders with no TeX artefacts; links in the PDF resolve to the pinned commit.
 * [ ] Selected license and categories match sections 6 and 11.

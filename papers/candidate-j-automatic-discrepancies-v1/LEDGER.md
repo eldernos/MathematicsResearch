@@ -1,6 +1,6 @@
 # Claim-to-source ledger — Candidate J
 
-Manuscript: [paper.tex](paper.tex) (18 pages). Pinned source revision: **`20df915da5b16ba7548c9eaa8d7c7234adaefd30`** (Phase 42 baseline; receipt commit `b25ee4f655c9362c70478028b3d3f03fd16108d6`). Registry entries: `GF-279`, `GF-280`, `GF-32` (context for Mahler's reciprocal); barrier `BA-135`. [Verification receipt](VERIFICATION.md) · [Priority and readiness](PRIORITY_AND_READINESS.md) · [Metadata](metadata.toml).
+Manuscript: [paper.tex](paper.tex) (19 pages). Pinned source revision: **`20df915da5b16ba7548c9eaa8d7c7234adaefd30`** (Phase 42 baseline; receipt commit `b25ee4f655c9362c70478028b3d3f03fd16108d6`). Registry entries: `GF-279`, `GF-280`, `GF-32` (context for Mahler's reciprocal); barrier `BA-135`. [Verification receipt](VERIFICATION.md) · [Priority and readiness](PRIORITY_AND_READINESS.md) · [Metadata](metadata.toml).
 
 **Cross-provider AI review is not independent human peer review.** No human specialist has read this manuscript. Every proof below is a written argument produced by one language model, audited by a second one (review R6, verdict *sound with repairs*), and re-derived and written up by a third. The R6 audit and this ledger are the same kind of evidence.
 
@@ -23,7 +23,7 @@ Sect. 6 valuation lemma ──> non-dyadic theorem (state space, commutator) ─
 Sect. 6 cancellation identity ──> Thm F(b); half-limit proposition ──> Thm F(b), 1/2 along 2^(2^k) - 1
 Sect. 6 eight f_1 values ──> Thm F(c);  mixed-denominator factorisation ──> Thm F(d)
 Transcendence ── External input (Mahler; Dekking; Adamczewski-Bugeaud; Ferenczi-Mauduit; Buchi-Bruyere for PF)
-Dim_FS = 0   ─── External input (Bourke-Hitchcock-Vinodchandran 2005, Thm 5.10)
+Dim_FS = 0   ─── Paper proof: direct block bet over all length-L factors (BHV 2005 is binary; cited for comparison only)
 ```
 
 ## Claim table
@@ -50,7 +50,7 @@ Dim_FS = 0   ─── External input (Bourke-Hitchcock-Vinodchandran 2005, Thm 
 | C18 | Half-limit proposition (§6): D(Y_2/(2^(2^k)−1);2) → 1/2 | Paper proof | R6 §3 found the source's containment Y_2/4 + 2^−M < x_min/2 *false* (x_min = Y_2/2); the proof is rewritten with D_k(2) = 2^(M−1) Y_2/Y_{2^M} and tail estimates | Only the limit is claimed. |
 | C19 | Thm F(c): binary digit-one frequency of τ_2/d is 3/8, 7/16, 5/16, 3/8, 5/16, 11/32, 9/32, 25/64 for d = 3, 5, 15, 17, 51, 85, 255, 257 | Paper proof; Finite certificate (finite measurement over 2^15 digits agrees within 1/500) | Exact Fermat-order joint law | The finite measurement is not the proof. |
 | C20 | Thm F(d): D(Y_b/d;b) = D(Y_b/d_F;b)/d_nf; the limit exists; inf = 0 and sup = 1 over d | Paper proof | R6 §3: existence for τ_b/d via identity (3.4) with modulus E = 2(b−1)d before dividing by 2(b−1) | The *supremum for τ_b/d* is **Open**. |
-| C21 | Thm F(d): finite-state strong dimension 0 for each x/d (x in {Y_b, τ_b}); x/d ∉ K_b | Paper proof over External input | Bourke–Hitchcock–Vinodchandran 2005, Thm 5.10; subword complexity p_{τ_2/d}(L) ≤ d·p_TM(L) (finite check L ≤ 10) | Registry barrier `BA-135`: finite-state dimension zero gives no uniform bound on the discrepancy of rational multiples. The task text referred to `BA-134`; the registry and atlas use `BA-135`, which is what this package cites. |
+| C21 | Thm F(d): finite-state strong dimension 0 for each x/d (x in {Y_b, τ_b}); x/d ∉ K_b | Paper proof | Direct finite-state block bet for the `b`-letter alphabet (Phase 44 repair; Bourke–Hitchcock–Vinodchandran 2005, Thms 5.9–5.10 are binary and cited for comparison only); subword complexity p_{τ_2/d}(L) ≤ d·p_TM(L) (finite check L ≤ 10) | Registry barrier `BA-135`: finite-state dimension zero gives no uniform bound on the discrepancy of rational multiples. The task text referred to `BA-134`; the registry and atlas use `BA-135`, which is what this package cites. |
 | C22 | Remark on X_2 (§6): Y_b has an affine relation to the orbit of 2τ_b (digit gap Δ = 2) | Paper proof | R6 §2 | Used in C8. |
 | C23 | Transcendence of D_inf values for τ_b, Y_b, ρ_b and the P_b-related constants (Fibonacci values are rational and need no such input) | External input | Mahler 1929; Dekking 1977; Ferenczi–Mauduit 1997; Adamczewski–Bugeaud 2007; Büchi–Bruyère (BHMV 1994) | The manuscript does not re-prove any of these theorems. |
 
@@ -65,13 +65,13 @@ All entries in [references.bib](references.bib) are cited. Status of the bibliog
 - **Located in Phase 43 (record, not publisher text):** Coons, *Degree-one Mahler functions: asymptotics, applications and speculations*, Bull. Aust. Math. Soc. (2020), pp. 399–409, arXiv:1511.07534. **Discrepancy:** the Phase 42 source note dates this work 2013; the published record found is 2020, and the volume number was not independently confirmed (the `.bib` entry says so). Coons is cited only as background on degree-one Mahler functions and no result depends on it. Adamczewski–Bugeaud, Ann. of Math. 165 (2007) 547–565 (arXiv math/0511674).
 - **Dekking 1992** and **Allouche–Currie–Shallit 1998** have record URLs in the `.bib`; the page ranges and volumes of the remaining entries (Mahler 1929, Dekking 1977, Allouche 1992, Allouche–Cosnard 1983, Berstel 1994, Ferenczi–Mauduit 1997, Alessandri–Berthé 1998, Bourke–Hitchcock–Vinodchandran 2005, Bruyère–Hansel–Michaux–Villemaire 1994) are as recorded in the project note or recalled by the writing agent and **have not been checked against publisher text**. This is a pre-release gate (G2 in the readiness file).
 - **Not cited because it could not be verified:** a 2011 paper by Bugeaud on the Thue–Morse–Mahler value that the source note mentions. The 2012 monograph (*Distribution Modulo One and Diophantine Approximation*, CUP) is cited instead, only as background.
-- **BHV 2005 Theorem 5.10** is the external input for finite-state strong dimension 0; it was located in Phase 42 audits (`notes/phase42/s0-audit-automata-ray-lambert-sol.md` §3 for the same theorem family) and is stated for finite alphabets; the manuscript's use for the `b`-letter alphabet was not rechecked against the publisher text.
+- **BHV 2005 Theorems 5.9–5.10** are stated for binary sequences. Since the Phase 44 repair the manuscript no longer uses them as an input: Theorem F(d) is proved by a direct finite-state block bet over all length-`L` factors of `x/d` for the `b`-letter alphabet (`2p_{x/d}(L) < b^{sL}`). BHV is cited for comparison only.
 
 ## Unresolved issues
 
 - **U1 — no human review.** All proofs have been read only by language models. The audit R6 is a different provider's review of the source note (not of this manuscript text).
 - **U2 — the manuscript text has had no independent reviewer** other than the writing agent and its own exact check script. The R6 repairs were checked against the repaired proofs by the writing agent, not by R6.
-- **U3 — external inputs.** Transcendence (Mahler, Dekking, Ferenczi–Mauduit, Adamczewski–Bugeaud, Büchi–Bruyère) and finite-state dimension (BHV 2005 Thm 5.10) are used as black boxes; the finite-alphabet normalisation of the BHV block-entropy theorem is unverified.
+- **U3 — external inputs.** Transcendence (Mahler, Dekking, Ferenczi–Mauduit, Adamczewski–Bugeaud, Büchi–Bruyère) is used as a black box. Finite-state dimension zero is no longer an external input: it is proved directly in the manuscript (BHV 2005 is binary and cited for comparison only).
 - **U4 — the largest finite checks are on moderate states.** The commutator identity is exact on complete orbits of four (b, d) pairs, not on all pairs; the general statement is a Paper proof. The pair (2,49) was dropped because its orbit has about 4.9 million states.
 - **U5 — priority.** A targeted literature check found no earlier statement; it is limited and unreviewed by a human (`PRIORITY_AND_READINESS.md`).
 - **U6 — scope decision on a sequel.** The universal existence of the limit for τ_b/d is stated as a remark only; its proof is not reproduced here. A companion sequel on rational scaling is possible (`PRIORITY_AND_READINESS.md` §5).

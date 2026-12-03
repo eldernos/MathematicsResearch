@@ -6,7 +6,7 @@
 
 ## 1. The PDF
 
-`paper.pdf` was compiled **on Hail** (no WSL) from `paper.tex`, `byline.tex` and `references.bib` in a clean temporary directory (`/tmp/phase43-p2-candj` for the original build; `/tmp/phase43-p2-repair-j` for the rebuild after the Phase 43 R6 repairs, `Repair-P2-PaperCD-Sonnet`), which was deleted afterwards. Tools: TinyTeX in `~/.TinyTeX/bin/x86_64-linux` (pdfTeX and BibTeX, TeX Live 2026), with `SOURCE_DATE_EPOCH=1796169600` and `TZ=UTC`.
+`paper.pdf` was compiled **on Hail** (no WSL) from `paper.tex`, `byline.tex` and `references.bib` in a clean temporary directory (`/tmp/phase43-p2-candj` for the original build; `/tmp/phase43-p2-repair-j` for the rebuild after the Phase 43 R6 repairs, `Repair-P2-PaperCD-Sonnet`; `/tmp/phase44-p1-repair-c` for the rebuild after the Phase 44 re-review repairs, `W2-P1-Repair-ABCD-Sonnet`), which was deleted afterwards. Tools: TinyTeX in `~/.TinyTeX/bin/x86_64-linux` (pdfTeX and BibTeX, TeX Live 2026), with `SOURCE_DATE_EPOCH=1796169600` and `TZ=UTC`.
 
 ```sh
 set -eu
@@ -27,14 +27,14 @@ Result of the committed build:
 
 | Check | Result |
 |---|---|
-| Pages | **18**, US Letter |
+| Pages | **19**, US Letter |
 | Undefined references / citations (`paper.log`) | **0 / 0** |
 | BibTeX warnings | none; all entries cited |
 | Overfull boxes | **0** (four overfull displays found in the first build were rewritten with `align*`) |
 | Underfull boxes | 5, cosmetic |
-| SHA-256 of the committed `paper.pdf` | `271636448c15b37d18199fb22d0680325d9b5a8421eb59d1ec7cd67bcd8def11` |
+| SHA-256 of the committed `paper.pdf` | `1a59a0cf905885f7068c4f77d82876f25dd325a80a39f2c2d621f09bc5107a15` (591,397 bytes; PDF copied back as `gzip -c | base64 -w0` decoded in Python, SHA-256 identical on Hail and locally; the Phase 43 hash `27163644...` is superseded) |
 
-Pages 1, 3, 9 and 16 were inspected as rendered images after the original build, before the R6 repairs. After the repair rebuild the log was rechecked (0 undefined references or citations, no BibTeX warnings, 0 overfull boxes, 5 underfull boxes, 18 pages) but no page image was re-inspected. No lost braces, literal commands, missing symbols or clipping were seen in the inspected pages of the original build. If `paper.tex` or `references.bib` change, the PDF must be rebuilt and this hash replaced.
+Pages 1, 3, 9 and 16 were inspected as rendered images after the original build, before the R6 repairs. After the Phase 44 repair rebuild (greedy Rudin–Shapiro `[BAC]` desubstitution, the paperfolding initial 2-adic comparison, a direct block-bet proof of strong dimension 0 replacing the binary-only BHV citation) the log was rechecked (0 undefined references or citations, 0 BibTeX warnings, 0 overfull boxes, 5 underfull boxes, 19 pages; `SOURCE_DATE_EPOCH=1796169600`, scratch directory deleted) and `independent_check.py` was re-run (160360 assertions passed) but no page image was re-inspected. No lost braces, literal commands, missing symbols or clipping were seen in the inspected pages of the original build. If `paper.tex` or `references.bib` change, the PDF must be rebuilt and this hash replaced.
 
 ## 2. What is kernel-verified, and what is not
 

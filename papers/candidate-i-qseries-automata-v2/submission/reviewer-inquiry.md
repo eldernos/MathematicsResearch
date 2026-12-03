@@ -12,4 +12,4 @@ Your work [paper on normality, orders of normality or digit expansions of lacuna
 
 Dear [Name],
 
-Theorem A(d) of the attached manuscript gives finite-state dimension 0 for the series above, using the block-entropy characterization (Bourke, Hitchcock, Vinodchandran) as an external input for a b-letter alphabet. Could you tell me whether that statement is correctly applied, and whether the algebraic frequency theorem has a known counterpart for automatic or Mahler-type numbers? [Owner signature]
+Theorem A(d) of the attached manuscript gives finite-state dimension 0 for the series above, via a direct finite-state gambling argument for a b-letter alphabet (the binary block-entropy theorem of Bourke, Hitchcock and Vinodchandran is cited for comparison only). Could you tell me whether that argument is correct, and whether the algebraic frequency theorem has a known counterpart for automatic or Mahler-type numbers? [Owner signature]

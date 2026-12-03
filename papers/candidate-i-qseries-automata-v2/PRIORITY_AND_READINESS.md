@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Normality of order *k* (Borel; Niven and Zuckerman 1951) | the notion of exact order | bibliographic details taken from audits; primary texts not read in this task |
 | Cyclic de Bruijn words; periodic decimals in which every *k*-block is equally frequent (de Bruijn 1946; Good 1946) | the building block of Theorem C(c); shows that **every exact finite order is realized by a rational number** | not read in this task |
-| Block-entropy characterization of finite-state dimension (Dai, Lathrop, Lutz, Mayordomo 2004; Bourke, Hitchcock, Vinodchandran 2005; Schnorr and Stimm 1972) | Theorem A(d): dimension 0 | External input; the finite-alphabet normalization is a remaining gate |
+| Block-entropy characterization of finite-state dimension (Dai, Lathrop, Lutz, Mayordomo 2004; Bourke, Hitchcock, Vinodchandran 2005; Schnorr and Stimm 1972) | Theorem A(d): dimension 0 (comparison only) | Not an input: Step 7 proves dimension 0 directly for the *b*-letter alphabet |
 | Weyl equidistribution (1916; Kuipers and Niederreiter 1974) | independent uniform phases of √*t* clocks | classical; the Euler–Maclaurin estimate used is proved in the paper |
 | Jacobi's φ; pentagonal and Rogers–Fine identities | the series themselves | classical |
 
@@ -65,7 +65,7 @@ Strengths: a clear exact algorithm with explicit algebraic outputs; a sharp, sim
 * **G1.** Human reading of the one-clock lemmas (periodicity, dominance of the next term, reading a word) and of the equidistribution step with independent uniform √*t* phases.
 * **G2.** Human audit of the multi-clock reductions: merging of bounded-distance terms, closing period *Pd*/gcd(*d*, *C*), the phase boxes and the polyhedral-volume formula. The multi-clock theorem is AI-reviewed only (R3-Sonnet).
 * **G3.** Human priority search (section 1), after which the "new" wording may need to change.
-* **G4.** Check the block-entropy theorem of Bourke, Hitchcock and Vinodchandran against the published statement for a *b*-letter alphabet, or replace the dimension claim with a direct gambler argument; verify the bibliographic details of the cited primary sources (none was read in this task).
+* **G4.** (Closed in Phase 44: Step 7 gives a direct gambler argument for the *b*-letter alphabet.) Verify the bibliographic details of the cited primary sources (none was read in this task).
 * **G5.** The CM section of the Phase 42 note (E² and E⁴ digit laws) was audited by `S0-Audit-Banks-CM-Automata-Sol` (Sound with repairs; fourth-power digit implication Conditional) but is unused here; do not add it to this paper without integrating the audit's repairs. The five-term value 5/12 + √3/72 stays in Candidate G1.
 * **G6.** Owner decisions: release label and numbering, AI-Track classification and disclosure wording ([submission/ALPHAXIV_SETUP.md](submission/ALPHAXIV_SETUP.md)), license, and whether to cite the repository note by pinned URL.
 

@@ -6,7 +6,7 @@
 
 Dear Professor ___,
 
-I would be grateful if you, or someone you would recommend, could look at one step of a 19-page manuscript on digit frequencies of the signed Lambert series `sum 1/(2^(kn)+1)`. The radix floors and barriers use a least-bit phase law: for fixed sign, odd mark and `l >= 2`, the residue modulo `l` of `k m - v_2(c(m))` is asymptotically uniform over the indices carrying that mark. The input is the multiplicative case of Corollary 1 of Granville and Soundararajan (arXiv math/9911246; Canad. J. Math. 55 (2003)), which I have read only in the arXiv text. Is that corollary the right tool, or does the qualitative Halász–Delange theorem suffice for finitely many fixed multiplicative functions? The manuscript was produced with extensive AI assistance; AI review is not peer review, and no human has checked the analytic arguments.
+I would be grateful if you, or someone you would recommend, could look at one step of a 23-page manuscript on digit frequencies of the signed Lambert series `sum 1/(2^(kn)+1)`. The radix floors and barriers use a least-bit phase law: for fixed sign, odd mark and `l >= 2`, the residue modulo `l` of `k m - v_2(c(m))` is asymptotically uniform over the indices carrying that mark. The input is the multiplicative case of Corollary 1 of Granville and Soundararajan (arXiv math/9911246; Canad. J. Math. 55 (2003)), which I have read only in the arXiv text. Is that corollary the right tool, or does the qualitative Halász–Delange theorem suffice for finitely many fixed multiplicative functions? The manuscript was produced with extensive AI assistance; AI review is not peer review, and no human has checked the analytic arguments.
 
 ## Template 2 — digit expansions and normality of Lambert-type series
 

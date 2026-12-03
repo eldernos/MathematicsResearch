@@ -10,12 +10,12 @@ Release gating: [PRIORITY_AND_READINESS.md](../PRIORITY_AND_READINESS.md) classi
 
 ## 1. Exact PDF and pinned URL
 
-* Local path: `papers/candidate-h-positive-partitions-v2/paper.pdf` (16 pages, letter).
+* Local path: `papers/candidate-h-positive-partitions-v2/paper.pdf` (17 pages, letter).
 * Pinned URL pattern (fill in after the owner merges this package): `https://github.com/eldernos/MathematicsResearch/blob/<COMMIT>/papers/candidate-h-positive-partitions-v2/paper.pdf`, where `<COMMIT>` is the 40-character hash printed by `git log -1 --format=%H -- papers/candidate-h-positive-partitions-v2/paper.pdf` on the merged history. A branch name is not a stable pin. Lean and script links inside the PDF are already pinned to `20df915da5b16ba7548c9eaa8d7c7234adaefd30`.
 
 ## 2. PDF SHA-256
 
-`a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
+`6045bf5f5569044e86f9ed9c1bbc520e56535d5271cd5a0d92b1f5e07bd22250` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
 
 ## 3. Final title
 
@@ -100,7 +100,7 @@ Version 2.0, 3 December 2026, "unreleased candidate". It supersedes the version 
 ## 15. Post-submission verification checklist
 
 * [ ] The record page shows the exact title and the author block approved in section 5.
-* [ ] The downloadable PDF has SHA-256 `a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e`.
+* [ ] The downloadable PDF has SHA-256 `6045bf5f5569044e86f9ed9c1bbc520e56535d5271cd5a0d92b1f5e07bd22250`.
 * [ ] The AI Track label and disclosure are visible and unmodified.
 * [ ] The abstract renders with no TeX artefacts; links in the PDF resolve to the pinned commit.
 * [ ] License and categories match sections 6 and 11.

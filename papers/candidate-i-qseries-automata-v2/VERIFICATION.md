@@ -17,13 +17,14 @@ All Lean links in the manuscript point at the pinned commit `20df915`. This pack
 | --- | --- |
 | File | [paper.pdf](paper.pdf) |
 | Pages | 16 (letter) |
-| SHA-256 | `9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155` |
+| SHA-256 | `4913993ee3311e6bfcc054c180c7a50ac75040658eefbda6d8019ff3048108c6` |
 | Built on | remote Linux server `hail` (SSH alias, not WSL), TinyTeX / TeX Live 2026, `SOURCE_DATE_EPOCH=1796256000` |
-| Hail working directory | `/tmp/phase43-p1-repair-i` (removed after the build) |
+| Hail working directory | `/tmp/phase44-p1-repair-a` (removed after the build; the Phase 43 build used `/tmp/phase43-p1-repair-i`) |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (all with `-interaction=nonstopmode -halt-on-error`) |
-| Copy-back check | `sha256sum` on Hail and on the local copy are identical |
+| Size | 519,983 bytes |
+| Copy-back check | PDF transferred as `gzip -c | base64 -w0` and decoded in Python; `sha256sum` on Hail and on the local copy are identical |
 
-Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text, 0 hyperref warnings; four cosmetic underfull-box notices (the Lean-link line of the evidence list and one bibliography line). The PDF was rebuilt in the Phase 43 repair pass `Repair-P1-PaperAB-Sonnet` (R5 review findings C2.1, M2.1 to M2.3, m2.1 to m2.5) and the earlier hash `1169269e...` is superseded.
+Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text, 0 hyperref warnings; four cosmetic underfull-box notices (the Lean-link line of the evidence list and one bibliography line). The PDF was rebuilt in the Phase 43 repair pass `Repair-P1-PaperAB-Sonnet` (R5 review findings C2.1, M2.1 to M2.3, m2.1 to m2.5) and the earlier hash `1169269e...` is superseded. It was rebuilt again in the Phase 44 repair pass `W2-P1-Repair-ABCD-Sonnet` (all findings of `notes/phase44/w1-p1-manuscript-rereview-sol.md` for this paper: complete cancellation of streams, head initialization and `H_pre`, a single progression convention, and a direct finite-state gambling proof of dimension 0 in place of the binary-only BHV citation); the Phase 43 hash `9d84ee5d...` (16 pages) is superseded. Same build counts as above (0 undefined, 0 BibTeX warnings, 0 overfull; four underfull). `independent_check.py` was re-run unchanged: ALL CHECKS PASSED.
 
 Rebuild:
 
