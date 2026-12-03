@@ -531,8 +531,9 @@ def increment_doubling(spec):
         else:
             bounds = None
             missing.append("digit-frequency transfer for the reciprocal Fermat identity in this radix")
-    return phase43_result(spec, "increment-doubling prefix, counter and carry balance",
-                          "summable digit corrections for the reciprocal-minus series",
+    return phase43_result(spec, "Finite certificate for the exact prefix, counter congruences and carry balance",
+                          "Finite certificate for ν_b(w_k + 1) ≤ k at 1 ≤ k ≤ frequency_terms",
+                          "Paper proof of the tail bound |δ_k| ≤ k+1 from Wave I Theorem 3(d)",
                           finite=bounds is None, missing=missing, prefix=prefix, prefix_length=length, w_k=w,
                           counter_residue=counter, counter_modulus=scale, final_digit=prefix % base,
                           carry_balance=dict(blocks=count, sum_carries=carry_sum, sum_ruler=ruler_sum,

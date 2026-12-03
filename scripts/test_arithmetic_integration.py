@@ -4,7 +4,9 @@ import ast
 from contextlib import closing
 from fractions import Fraction as F
 import json
+from math import gcd
 from pathlib import Path
+from random import Random
 import sqlite3
 import subprocess
 import sys
@@ -17,6 +19,7 @@ from arithmetic_engine.migration import migrate, rollback, schema_version
 from arithmetic_engine.search import Domain
 from arithmetic_engine.store import Store, dominates
 from arithmetic_engine.verifier import certify, encode, read, replay, source_record
+from phase43_automata_discrepancy_gemini import mixed_degree_word_law
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "docs/engine/examples"
@@ -35,8 +38,10 @@ class Phase43AdapterTests(unittest.TestCase):
 
     def test_checker_sources_have_no_float_or_complex_syntax(self):
         inexact_names = {"float", "complex"}
-        for module in ("math_adapters", "discovery", "verifier"):
-            path = ROOT / "scripts" / "arithmetic_engine" / f"{module}.py"
+        for module in ("arithmetic_engine/math_adapters", "arithmetic_engine/discovery",
+                       "arithmetic_engine/verifier", "phase43_automata_discrepancy_gemini",
+                       "phase43_intrinsic_transfer_sol", "phase43_wildcard_sonnet"):
+            path = ROOT / "scripts" / f"{module}.py"
             with self.subTest(module=module):
                 for node in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
                     if isinstance(node, ast.Constant):
@@ -233,6 +238,30 @@ class Phase43AdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integer-valued"):
             self.check("mixed-degree-word-law", dict(spec, streams=[dict(first, poly=[0, 0, "1/2"])]))
 
+    def test_mixed_degree_word_law_matches_wave_one_reference(self):
+        rng = Random(43)
+        for base in (2, 3, 5):
+            denominators = [d for d in range(1, 10, 2) if gcd(base, d) == 1]
+            for case in range(25):
+                d = rng.choice(denominators)
+                width = rng.randint(1, 3)
+                finite_head = rng.randint(-d, d)
+                streams = []
+                for _ in range(rng.randint(1, 3)):
+                    degree = rng.randint(2, 3)
+                    poly = [rng.randint(0, 3) for _ in range(degree)] + [rng.randint(1, 3)]
+                    coeff = [rng.randint(-2, 2) for _ in range(rng.randint(1, 3))]
+                    streams.append(dict(poly=poly, coeff=coeff, n0=rng.randint(0, 3)))
+                with self.subTest(base=base, d=d, case=case):
+                    r_min, probabilities = mixed_degree_word_law(streams, base, d, width, finite_head)
+                    if r_min is None:
+                        expected = {word: {1: p} for word, p in enumerate(probabilities) if p}
+                    else:
+                        expected = {word: p.terms for word, p in enumerate(probabilities) if p.terms}
+                    spec = dict(base=base, d=d, width=width, streams=streams, finite_head=finite_head)
+                    result = self.check("mixed-degree-word-law", spec)
+                    self.assertEqual((result["r_min"], result["frequencies"]), (r_min, expected))
+
     def test_theta_half_period_counts_and_cap(self):
         exact = self.check("phi-undilated-order", dict(d=164365))
         self.assertEqual((exact["radix_order"], exact["half_period"], exact["table_size"]), (4620, 2310, 10672200))
@@ -306,9 +335,12 @@ class Phase43AdapterTests(unittest.TestCase):
         self.assertIsInstance(fermat["prefix"], int)
 
     def test_legendre_positive_windows_and_distinct_words(self):
-        for target, precision, clearing, width, count in (("ln 2", 91, 3, 61, 28), ("BC-24", 136, 4, 100, 33)):
-            with self.subTest(target=target):
-                result = self.check("legendre-window", dict(target=target, n=18))
+        cases = (("ln 2", 2, 91, 3, 61, 28), ("BC-24", 2, 136, 4, 100, 33),
+                 ("ln 2", 3, 57, 0, 40, 18), ("BC-24", 3, 86, 0, 66, 21),
+                 ("ln 2", 10, 27, 3, 18, 7), ("BC-24", 10, 41, 4, 29, 9))
+        for target, base, precision, clearing, width, count in cases:
+            with self.subTest(target=target, base=base):
+                result = self.check("legendre-window", dict(target=target, n=18, base=base))
                 self.assertTrue(result["positive_post_clearing_window_certified"])
                 self.assertEqual((result["precision_floor"], result["clearing_shift"],
                                   result["word_width"], result["distinct_word_count"]),

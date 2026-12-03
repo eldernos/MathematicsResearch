@@ -218,10 +218,56 @@ theorem rearranged_shell_spacing {j : ℕ} (hj : 8 ≤ j) (i : ℕ) :
   simp only [rearrangedShell, ite_eq_right (by omega : ¬ j < 8)]
   ring
 
+/-- Matching ranks preserve the shell coefficients and the number of distinct
+positions. The signed displacement records both directions of movement. -/
 theorem shell_coefficient_multiset (j : ℕ) :
-    ((List.range (j + 1)).map fun i => (originalShell j i, shellCoefficient i)).map Prod.snd =
-    ((List.range (j + 1)).map fun i => (rearrangedShell j i, shellCoefficient i)).map Prod.snd := by
-  simp [List.map_map, Function.comp_def]
+    StrictMono (fun i : Fin (j + 1) => originalShell j i) ∧
+    StrictMono (fun i : Fin (j + 1) => rearrangedShell j i) ∧
+    (univ.image (fun i : Fin (j + 1) => originalShell j i)).card = j + 1 ∧
+    (univ.image (fun i : Fin (j + 1) => rearrangedShell j i)).card = j + 1 ∧
+    ∀ i : Fin (j + 1),
+      2 ^ j ≤ rearrangedShell j i ∧ rearrangedShell j i < 2 ^ (j + 1) ∧
+      (rearrangedShell j i, shellCoefficient i).2 = (originalShell j i, shellCoefficient i).2 ∧
+      (rearrangedShell j i : ℤ) - (originalShell j i : ℤ) =
+        if j < 8 then 0 else
+          (i.val : ℤ) * 2 ^ (j / 2) - (if i.val = 0 then 0 else 2 ^ (i.val - 1)) := by
+  have ho : StrictMono (originalShell j) := by
+    apply strictMono_nat_of_lt_succ
+    intro i
+    cases i with
+    | zero => simp [originalShell]
+    | succ i =>
+      simp only [originalShell, Nat.succ_ne_zero, ite_false, Nat.succ_sub_one,
+        Nat.add_lt_add_iff_left]
+      exact pow_lt_pow_right₀ (by decide) (Nat.lt_succ_self i)
+  have hor : StrictMono (fun i : Fin (j + 1) => originalShell j i) :=
+    fun _ _ h => ho h
+  have hr : StrictMono (fun i : Fin (j + 1) => rearrangedShell j i) := by
+    intro i k hik
+    by_cases hj : j < 8
+    · simpa only [rearrangedShell, ite_eq_left hj] using hor hik
+    · simp only [rearrangedShell, ite_eq_right hj]
+      exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right hik (by positivity)) _
+  refine ⟨hor, hr, ?_, ?_, ?_⟩
+  · simp [card_image_of_injective _ hor.injective]
+  · simp [card_image_of_injective _ hr.injective]
+  · intro i
+    have hi : i.val ≤ j := Nat.lt_succ_iff.mp i.isLt
+    by_cases hj : j < 8
+    · refine ⟨by simp [rearrangedShell, hj, originalShell], ?_, rfl, ?_⟩
+      · rw [rearrangedShell, ite_eq_left hj, originalShell, pow_succ]
+        split
+        · have hp : 0 < (2 : ℕ) ^ j := by positivity
+          omega
+        · have h := pow_lt_pow_right₀ (by decide : (1 : ℕ) < 2)
+            (show i.val - 1 < j by omega)
+          omega
+      · simp [rearrangedShell, hj]
+    · obtain ⟨hl, hu⟩ := rearranged_shell_bounds (by omega : 8 ≤ j) hi
+      have hp : 0 < (2 : ℕ) ^ (j / 2) := by positivity
+      refine ⟨hl, by omega, rfl, ?_⟩
+      simp only [rearrangedShell, ite_eq_right hj, originalShell]
+      split <;> push_cast <;> ring
 
 /-- The original shell contributes the union of the length-`L` intervals
 preceding its marks, restricted to shifts below `N`. -/
@@ -578,7 +624,8 @@ theorem euler_five_order_two_excluded (P : Polynomial (ZMod 5)) {ι : Type*}
   change ((head z : ℕ) : ZMod 5) = 0 at h
   exact Fin.ext (by simpa [Nat.mod_eq_of_lt (head z).isLt] using congrArg ZMod.val h)
 
-theorem theta_factorization : 164365 = (5 * 71 * 463 : ℕ) := by decide
+theorem theta_factorization :
+    164365 = (5 * 71 * 463 : ℕ) ∧ Nat.Prime 5 ∧ Nat.Prime 71 ∧ Nat.Prime 463 := by norm_num
 
 private theorem mod_pow_certificate (d e : ℕ) (h : (2 ^ e : ℕ) % d = 1 % d) :
     (2 : ZMod d) ^ e = 1 := by
@@ -956,9 +1003,9 @@ theorem octal_subset_cost_state (top : Fin 4) (lower : List Bool) :
 /-- A subset has a seven-unit saving exactly when it includes the phase-zero
 unit, all lower phase-two units, and all three of the top units. -/
 theorem octal_packet_saving (top : Fin 4) (lower : List Bool) (one : Bool) :
-    (3 * (top.val + (lower.filter id).length) + if one then 6 else 0) -
-      octalCost (octalSubsetMagnitude top lower + if one then 1 else 0) =
-      if one ∧ top.val = 3 ∧ lower.all id then 7 else 0 := by
+    octalCost (octalSubsetMagnitude top lower + if one then 1 else 0) +
+      (if one ∧ top.val = 3 ∧ lower.all id then 7 else 0) =
+      3 * (top.val + (lower.filter id).length) + if one then 6 else 0 := by
   obtain ⟨hc, hd⟩ := octal_subset_cost_state top lower
   cases one
   · simp [hc]
@@ -972,8 +1019,13 @@ theorem octal_packet_saving (top : Fin 4) (lower : List Bool) (one : Bool) :
 
 theorem octal_full_packet_saves_seven (L : ℕ) :
     3 * (L+3) + 6 - octalCost (octalSubsetMagnitude 3 (List.replicate L true) + 1) = 7 := by
-  simpa [List.filter_replicate, Nat.add_comm] using
-    octal_packet_saving (3 : Fin 4) (List.replicate L true) true
+  have hall : (List.replicate L true).all id = true := by
+    induction L <;> simp_all [List.replicate_succ]
+  have hcount : ((List.replicate L true).filter id).length = L := by simp
+  have h := octal_packet_saving (3 : Fin 4) (List.replicate L true) true
+  rw [hcount, hall] at h
+  change octalCost (octalSubsetMagnitude 3 (List.replicate L true) + 1) + 7 = 3 * (3 + L) + 6 at h
+  omega
 
 end OctalPacket
 
@@ -1140,8 +1192,11 @@ theorem binary_trailing_eight (k : Fin 8) :
   unfold binaryTrailing
   omega
 
-/-- Eight exact ruler terms and a uniform run-length bound give a rational
-enclosure for every later partial sum of the binary ones-frequency formula. -/
+/-- Eight exact ruler terms and `hrun` give a rational enclosure for each later
+partial sum. For `k < N`, `hrun` uses the uniform run-length bound from Wave I
+Theorem 3(d) (`notes/phase43/w1-wildcard-sonnet.md`) in the form
+`binaryTrailing k ≤ k + 1`. The unconditional enclosure for the limiting binary
+ones-frequency is a Lean-supported paper proof. -/
 theorem binary_increment_frequency_enclosure (N : ℕ) (hN : 8 ≤ N)
     (hrun : ∀ k < N, binaryTrailing k ≤ k+1) :
     let p := 1 - (∑ k ∈ range N, (binaryTrailing k : ℚ) / 2^(k+1))/2
@@ -1188,28 +1243,30 @@ theorem binary_active_prefix_zero_valuation (head D lower : ℤ) (u : ℕ)
     (hh : (head : ZMod 3) = (3 * lower : ℤ) + (D : ZMod 3) *
       ((2 : ZMod 3)⁻¹ ^ (3 ^ u : ℕ) +
         if two then (2 : ZMod 3)⁻¹ ^ (2 * 3 ^ u : ℕ) * (2 : ZMod 3)⁻¹ else 0)) :
-    padicValInt 3 head = 0 := by
-  apply head_zero_valuation
-  apply binary_active_head_unit head D hD two
-  have h₁ : ((2 : ZMod 3)⁻¹) ^ (3 ^ u : ℕ) = (2 : ZMod 3)⁻¹ := by
-    simp
-  rw [hh, h₁, ray_frobenius]
-  simp only [Int.cast_mul, show ((3 : ℤ) : ZMod 3) = 0 by decide, zero_mul, zero_add,
-    pow_succ (a := ((2 : ZMod 3)⁻¹)) 2]
+    ¬ (3 : ℤ) ∣ head ∧ padicValInt 3 head = 0 := by
+  have hunit : ¬ (3 : ℤ) ∣ head := by
+    apply binary_active_head_unit head D hD two
+    have h₁ : ((2 : ZMod 3)⁻¹) ^ (3 ^ u : ℕ) = (2 : ZMod 3)⁻¹ := by
+      simp
+    rw [hh, h₁, ray_frobenius]
+    simp only [Int.cast_mul, show ((3 : ℤ) : ZMod 3) = 0 by decide, zero_mul, zero_add,
+      pow_succ (a := ((2 : ZMod 3)⁻¹)) 2]
+  exact ⟨hunit, head_zero_valuation head hunit⟩
 
 theorem ternary_active_prefix_zero_valuation (head D lower : ℤ) (u : ℕ)
     (hD : ¬ (5 : ℤ) ∣ D) (three : Bool)
     (hh : (head : ZMod 5) = (5 * lower : ℤ) + (D : ZMod 5) * 2 *
       ((3 : ZMod 5)⁻¹ ^ (5 ^ u : ℕ) +
         if three then (3 : ZMod 5)⁻¹ ^ (3 * 5 ^ u : ℕ) * (3 : ZMod 5)⁻¹ else 0)) :
-    padicValInt 5 head = 0 := by
-  apply head_zero_valuation
-  apply ternary_active_head_unit head D hD three
-  have h₁ : ((3 : ZMod 5)⁻¹) ^ (5 ^ u : ℕ) = (3 : ZMod 5)⁻¹ := by
-    simp
-  rw [hh, h₁, ray_frobenius]
-  simp only [Int.cast_mul, show ((5 : ℤ) : ZMod 5) = 0 by decide, zero_mul, zero_add,
-    pow_succ (a := ((3 : ZMod 5)⁻¹)) 3]
+    ¬ (5 : ℤ) ∣ head ∧ padicValInt 5 head = 0 := by
+  have hunit : ¬ (5 : ℤ) ∣ head := by
+    apply ternary_active_head_unit head D hD three
+    have h₁ : ((3 : ZMod 5)⁻¹) ^ (5 ^ u : ℕ) = (3 : ZMod 5)⁻¹ := by
+      simp
+    rw [hh, h₁, ray_frobenius]
+    simp only [Int.cast_mul, show ((5 : ℤ) : ZMod 5) = 0 by decide, zero_mul, zero_add,
+      pow_succ (a := ((3 : ZMod 5)⁻¹)) 3]
+  exact ⟨hunit, head_zero_valuation head hunit⟩
 
 end ActivePrefix
 

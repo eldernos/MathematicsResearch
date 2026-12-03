@@ -76,6 +76,7 @@ import Lean.Util.CollectAxioms
 #print axioms NormalityChecker.IntrinsicDiscovery.incrementPrefix.eq_1
 #print axioms NormalityChecker.IntrinsicDiscovery.incrementPrefix.eq_2
 #print axioms NormalityChecker.IntrinsicDiscovery.minusReciprocal.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.originalShell.eq_1
 #print axioms NormalityChecker.IntrinsicDiscovery.rearrangedShell.eq_1
 #print axioms NormalityChecker.IntrinsicDiscovery.shiftedLegendre.eq_1
 #print axioms NormalityChecker.IntrinsicDiscovery.bc24Coefficient.eq_1
