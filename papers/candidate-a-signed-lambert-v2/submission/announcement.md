@@ -1,0 +1,7 @@
+# Announcement drafts (not posted)
+
+**DRAFT ONLY — NOT SUBMITTED / NOT SENT / NOT POSTED.** Owner decision.
+
+**Short post (at most 280 characters).** Draft: "Unreleased v2.0 (AI-assisted, not peer reviewed): sign pattern of E_+(2^k)=sum 1/(2^(kn)+1) forces a one-third law for binary words; simple nonnormality for k>=16; E_+(8) in bases 2^l, l>=4. New: clamped ceilings at k=15, coupled recoding. Binary k<=15 open."
+
+**Forum paragraph.** Draft: We describe version 2.0 of a manuscript on the binary and power-of-two digits of the signed Lambert series `E_+(2^k) = sum 1/(2^(kn)+1)`. The sign pattern of the expansion coefficients forces a one-third law for word frequencies (an iterated limit), explicit simple nonnormality for `k >= 16`, and a classification of `E_+(8)` in bases `2^l`, `l >= 4`. New in this version: certified ceilings at the first open stretches (`0.502541799` at `k = 15`, both still above `1/2`), a kernel-verified clamping lemma, a coupled source-disjoint recoding that shows separate-source pricing is not optimal (the saving is positive but about 24 orders of magnitude too small for base eight), a multi-block minimality theorem, and a use-by-use account of the Granville-Soundararajan input (journal text not yet read). Finite identities are checked in Lean 4; the analytic parts are written proofs reviewed only by AI models. Binary `k <= 15` and `E_+(8)` in bases 2, 4, 8 are open. We build on the public notes of Mira Cult and Captain Sude and on Erdos, Borwein and Campbell. Independent review welcome.

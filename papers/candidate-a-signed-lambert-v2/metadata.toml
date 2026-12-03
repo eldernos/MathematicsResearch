@@ -1,0 +1,57 @@
+id = "candidate-a-signed-lambert"
+title = "Digit Asymmetry and Simple Nonnormality in Signed Lambert Series"
+short_title = "Signed Lambert digit asymmetry"
+version = "2.0"
+status = "unreleased candidate"
+date = 2026-12-03
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11A63", "11N37", "11J72"]
+keywords = ["Lambert series", "simple nonnormality", "signed digits", "carries", "Erdős–Borwein constant", "Lean 4"]
+registry_ids = ["GF-66", "GF-176", "GF-188", "GF-191", "GF-209", "GF-224", "GF-231", "GF-252", "GF-274"]
+barrier_ids = ["BA-108", "BA-117", "BA-118", "BA-132"]
+# Version 2.0 supersedes the unreleased candidate v1.0 in papers/candidate-a-signed-lambert-v1/, which is left unchanged.
+supersedes = "candidate-a-signed-lambert-v1"
+# Source pin: the verified Phase 42 baseline. The Lean files cited by v1 are unchanged from b4c8865 (the only
+# NormalityChecker change between b4c8865 and 20df915 is the new file NormalityChecker/ArithmeticOptimization.lean).
+research_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+lean_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+baseline_receipt = "b25ee4f655c9362c70478028b3d3f03fd16108d6"
+abstract = """
+For E_+(2^k) = Σ 1/(2^(kn)+1), the coefficient of 2^(-km) in the expansion is positive for odd m, zero for m ≡ 2 mod 4
+and negative for 4 | m. With N → ∞ and then k → ∞, every fixed binary word has frequency tending to
+(2/3)1[w=0^L] + (1/3)1[w=1^L]. The number E_+(2^k) is not simply normal in base two for k ≥ 16 and the
+squarefree-index series for k ≥ 15; at the first open stretches the certified one-frequency ceilings are 0.502541799
+(k = 15) and 0.506904887 (k = 14, squarefree), obtained from a virtual-band clamping of displaced marks. E_+(8) is not
+simply normal in any base 2^l with l ≥ 4 (base 16 via sign-dependent carry prices) and the squarefree E_+*(8) for
+l ≥ 2. Symmetric prices, period-three asymmetric prices, all separate-source termwise prices of any period and every
+widening of a single signed unit over several radix blocks cannot decide base eight for E_+(8); a coupled, source-disjoint
+recoding does save a positive amount (more than 9.1243e-26 per octal digit, 450 times the earlier matching credit), a
+structural fact whose size is about 24 orders of magnitude below what base eight needs. Binary k ≤ 15 and E_+(8) in
+bases 2, 4, 8 are open. The Granville–Soundararajan input is classified use by use, and is conditional on a check of the
+journal text."""
+
+[evidence]
+one_third_law = "Paper proof"
+binary_thresholds = "Lean-supported paper proof; Finite certificate"
+open_stretch_ceilings = "Paper proof; Finite certificate; clamping lemma (mark_one_clamp_exact, mark_one_clamp_dyadic) kernel-verified"
+radix_classification = "Lean-supported paper proof; Finite certificate"
+base256_and_disjunctive = "Kernel-verified"
+barriers = "Paper proof; Finite certificate; Theorem D(d) source-displacement boundary-flux and matching-credit lemmas kernel-verified (no Lean formalization of the Theorem D(c) Euler tour)"
+coupled_recoding = "Paper proof; Finite certificate; carry inequalities (octal_cyclic_carry, quaternary_cyclic_carry, carry_saving_ge_modulus) kernel-verified"
+multi_block_minimality = "Lean-supported paper proof (BA-132)"
+proportion_spectrum = "Paper proof"
+external_inputs = "Mertens; Halász 1968; Granville–Soundararajan 1999 Cor. 1 (arXiv text only; journal version not read); Billingsley 1972; Reitwiesner 1960"
+gs_provenance_gate = "Open: Corollary 1 of the journal version (Canad. J. Math. 55 (2003) 1191-1230) has not been read; the dependence remains conditional on that check"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+readiness = "PRIORITY_AND_READINESS.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Version 2.0: Claude Sonnet 5.5 (Phase 43 agent W1-P2-PaperCD-Sonnet) updated the v1.0 manuscript with the Phase 42 results (GF-274 and BA-132, from the Phase 42 notes w1-lambert-astra.md and w3-cross-track-exploitation-astra.md, reviewed in R5, R7 and R8), added the Granville–Soundararajan provenance section, extended the replay script, compiled the PDF on Hail and wrote the ledger."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

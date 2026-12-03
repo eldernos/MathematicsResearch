@@ -1,0 +1,54 @@
+id = "candidate-j-automatic-discrepancies"
+title = "Exact Discrepancies of Automatic and Morphic Constants"
+short_title = "Automatic and morphic discrepancies"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-03
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11K38", "11B85", "68R15", "11J81"]
+keywords = ["discrepancy", "normal numbers", "Thue-Morse", "Rudin-Shapiro", "paperfolding", "Sturmian words", "Mahler functions", "finite-state dimension", "automatic sequences"]
+registry_ids = ["GF-279", "GF-280", "GF-32"]
+barrier_ids = ["BA-135"]
+supersedes = ""
+# Source pin: the verified Phase 42 baseline. The statements are Paper proofs; nothing here is Lean-verified.
+research_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+lean_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+baseline_receipt = "b25ee4f655c9362c70478028b3d3f03fd16108d6"
+abstract = """
+For a real number x and an integer base b >= 2 let D_inf(x; b) be the limit of the extreme interval discrepancy of the
+orbit {b^n x}. We prove a finite-depth extremal-endpoint principle: if a uniquely ergodic digit subshift has atomless
+radix image and cylinder masses mu([u]) >= b^{-(|u|-1)} beyond a fixed depth, then the maximum and minimum of the excess
+function F(t) - t over [0,1] are attained at the endpoints of finitely many cylinder hulls, so D_inf is a finite
+optimization. The principle gives exact closed forms. For the Thue-Morse constant tau_b one has
+D_inf(tau_b; b) = Y_b = prod_{j>=0} (1 - b^{-2^j}) for every b >= 2, and Mahler's reciprocal Y_b has discrepancy Y_2 at
+b = 2 (an exact fixed point), (2/3) Y_3 at b = 3 and 2 Y_b - 1 for b >= 4. The Rudin-Shapiro constant, binary normal of
+order exactly three, has D_inf(rho_2; 2) = (797 + rho_2)/8192; the regular paperfolding constant, normal of order
+exactly two, has D_inf(P_2; 2) = 15/16 + P_2 - P_2^{(-1/3)}, where P_2^{(-1/3)} is the value at the 2-adic point -1/3
+and satisfies a quartic Mahler equation. For every Sturmian constant D_inf(x_{alpha,b}; b) >= 1 - 1/b, with equality for
+the Fibonacci word constant. Dividing the Thue-Morse constants by an integer d coprime to b shows a sharp arithmetic
+dichotomy governed by whether the primes dividing d have order of b a power of two. The principal formulas and the
+endpoint principle are written proofs; finite parts are exact rational certificates replayed by an independent script.
+Transcendence of the closed forms and the zero-dimension statements use cited external theorems. Cross-provider AI
+review is not independent human peer review, and priority is provisional."""
+
+[evidence]
+endpoint_principle = "Paper proof (GF-279)"
+closed_forms = "Paper proof with Finite certificate (GF-279)"
+rational_scaling = "Paper proof with Finite certificate (GF-280); the R6 repairs replace the lifting argument and the half-limit containment"
+transcendence = "External input (Mahler 1929; Dekking 1977; Adamczewski-Bugeaud 2007; Ferenczi-Mauduit 1997)"
+dimension_zero = "External input (Bourke-Hitchcock-Vinodchandran 2005, Theorem 5.10)"
+finite_checks = "Finite certificate (independent_check.py, exact integers and Fractions only)"
+lean_declarations = "none; no statement in this paper is verified by the Lean kernel"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+priority = "PRIORITY_AND_READINESS.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Gemini 4 Neon produced the Phase 42 research note (GF-279, GF-280); GPT-6.2 Sol audited it (review R6, verdict sound with repairs); Claude Sonnet 5.5 (Phase 43 agent W1-P2-PaperCD-Sonnet) wrote this manuscript with the R6 repairs, wrote the independent exact check script, compiled the PDF on Hail and wrote the claim ledger."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

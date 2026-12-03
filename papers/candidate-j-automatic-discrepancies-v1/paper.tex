@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Exact Discrepancies of Automatic and Morphic Constants},
+  pdfauthor={Christopher Anderson},pdfsubject={Exact limiting base-b discrepancy of Thue--Morse, Rudin--Shapiro, paperfolding and Fibonacci constants}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Dinf}{D_\infty}
+\newcommand{\tmw}{\mathbf t}
+\newcommand{\evidence}[1]{\textsc{#1}}
+\newcommand{\PIN}{20df915da5b16ba7548c9eaa8d7c7234adaefd30}
+\newcommand{\proofref}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\PIN/#1}{#2}}
+\newcommand{\bydef}{:=}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact Discrepancies of Automatic\\[2pt]
+and Morphic Constants\par}
+\vspace{8pt}
+\makebyline{1.0}{3 December 2026}
+\end{center}
+
+\begin{abstract}
+For a real number $x$ and an integer base $b\ge2$ let $\Dinf(x;b)$ be the limit of the extreme interval discrepancy of the orbit $\{b^nx\}$. We prove a finite-depth extremal-endpoint principle: if a uniquely ergodic digit subshift has atomless radix image and cylinder masses $\mu([u])\ge b^{-(|u|-1)}$ beyond a fixed depth, then the maximum and minimum of the excess function $F(t)-t$ over the whole interval $[0,1]$ are attained at the endpoints of finitely many cylinder hulls, so that $\Dinf$ is a finite optimization. The principle gives exact closed forms. For the Thue--Morse constant $\tau_b$ one has $\Dinf(\tau_b;b)=Y_b=\prod_{j\ge0}(1-b^{-2^j})$ for every $b\ge2$, and Mahler's reciprocal $Y_b$ has discrepancy $Y_2$ at $b=2$ (an exact fixed point), $\tfrac23Y_3$ at $b=3$ and $2Y_b-1$ for $b\ge4$. The Rudin--Shapiro constant, which is binary normal of order exactly three, has $\Dinf(\rho_2;2)=(797+\rho_2)/8192$; the regular paperfolding constant, normal of order exactly two, has $\Dinf(P_2;2)=\tfrac{15}{16}+P_2-P_2^{(-1/3)}$, where $P_2^{(-1/3)}$ is the value at the $2$-adic point $-1/3$ and satisfies a quartic Mahler equation. For every Sturmian constant $\Dinf(x_{\alpha,b};b)\ge1-1/b$, with equality $\Dinf(\Phi_b;b)=1-1/b$ for the Fibonacci word constant. Dividing the Thue--Morse constants by an integer $d$ coprime to $b$ shows a sharp arithmetic dichotomy governed by whether the primes dividing $d$ have order of $b$ a power of two: for all other denominators $\Dinf(Y_b/d;b)=\Dinf(Y_b;b)/d$ and $\tau_2/d$, $Y_2/d$ are binary simply normal; for the Fermat-number primes the discrepancy tends to $1$ along $d=\prod_{j<k}(b^{2^j}-1)$, and $\tau_2/d$ is not simply normal for eight explicit denominators. Every constant has finite-state strong dimension zero, so no uniform bound on the discrepancy of rational multiples follows from dimension. The principal formulas and the endpoint principle are written proofs; finite parts are exact rational certificates replayed by an independent script. The transcendence of the closed forms and the zero-dimension statements use cited external theorems. Cross-provider AI review of the source note is not independent human peer review, and priority is provisional.
+\end{abstract}
+
+\section{Results and scope}\label{sec:results}
+For $x\in\R$ and an integer base $b\ge2$ let
+\[
+ D_N(x;b)=\sup_{0\le u<v\le1}\Bigl|\tfrac1N\#\{0\le n<N:\{b^nx\}\in[u,v)\}-(v-u)\Bigr|,
+\]
+and $\Dinf(x;b)=\lim_{N\to\infty}D_N(x;b)$ whenever the limit exists. This is the base-$b$ \emph{extreme} (unanchored) discrepancy of the orbit of $x$ under multiplication by $b$ modulo one. Let $t_n=s_2(n)\bmod2$ ($n\ge0$) be the Thue--Morse sequence, $\tmw=0110\,1001\cdots$, and put
+\[
+ \tau_b=\sum_{n\ge0}t_nb^{-(n+1)},\qquad Y_b=\prod_{j\ge0}\bigl(1-b^{-2^j}\bigr)=\sum_{n\ge0}(-1)^{t_n}b^{-n}.
+\]
+Then $Y_b=b/(b-1)-2b\tau_b$, and $Y_b=1/X_b$ for Mahler's binary partition series $X_b$. Let $a_n$ be the parity of the number of occurrences of the block $11$ (overlaps counted) in the binary expansion of $n$ (the Rudin--Shapiro sequence), $\rho_b=\sum_{n\ge0}a_nb^{-(n+1)}$; let $p_n$ ($n\ge1$) be the regular paperfolding sequence, $p_{2n}=p_n$, $p_{4m+1}=0$, $p_{4m+3}=1$, with $P_b=\sum_{n\ge1}p_nb^{-n}$ and the $2$-adic shift constant $P_b^{(-1/3)}=\sum_{n\ge1}(1-p_{3n-1})b^{-n}$; and let $\Phi_b=\sum_{n\ge1}s_nb^{-n}$ with $s_n=\lfloor(n+1)\phi^{-1}\rfloor-\lfloor n\phi^{-1}\rfloor$ the characteristic Fibonacci word, $\phi^{-1}=(\sqrt5-1)/2$. More generally $x_{\alpha,b}=\sum_{n\ge1}s_n(\alpha)b^{-n}$ with $s_n(\alpha)=\lfloor(n+1)\alpha\rfloor-\lfloor n\alpha\rfloor$ for irrational $\alpha\in(0,1)$.
+
+The classical facts used throughout are the following. Mahler~\cite{Mahler1929} proved that $Y_b$, hence $\tau_b$, is transcendental; Dekking~\cite{Dekking1977} gave a separate proof for $\tau_b$; Ferenczi and Mauduit~\cite{FerencziMauduit1997} proved the transcendence of Sturmian numbers, and Adamczewski and Bugeaud~\cite{AdamczewskiBugeaud2007} showed that every irrational automatic number is transcendental. Allouche and Cosnard~\cite{AlloucheCosnard1983} studied $\tmw$ and its shift in the kneading order of unimodal maps, a different notion of extremality from the lexicographic order of Section~\ref{sec:endpoint}; Berstel~\cite{Berstel1994} (see \cite{AlloucheCurrieShallit1998}) showed that $\tmw$ is the lexicographically greatest infinite overlap-free word beginning with $0$. Exact cylinder frequencies of the Thue--Morse and Fibonacci measures are due to Dekking~\cite{Dekking1992}; factor counts of paperfolding sequences to Allouche~\cite{Allouche1992}; the three-distance structure of Sturmian frequencies to Alessandri and Berth\'e~\cite{AlessandriBerthe1998}. Section~\ref{sec:attrib} lists what is and is not claimed to be new.
+
+The new statements are the following. All numerical enclosures are exact rational enclosures.
+
+\begin{mainthm}[Finite-depth extremal-endpoint principle]\label{thm:A}
+Let $(X,S,\mu)$ be a uniquely ergodic subshift over $\{0,\dots,b-1\}$ whose radix map $\pi(\omega)=\sum_{n\ge1}\omega_nb^{-n}$ is injective on $X$ and whose image measure $\nu=\pi_*\mu$ has no atoms. Suppose that for some $L_0$ and every legal word $u$ of length $L>L_0$ one has $\mu([u])\ge b^{-(L-1)}$. Put $a_w=\min\pi([w])$ and $b_w=\max\pi([w])$ for legal $w$ of length $L_0$, and $g(t)=\nu([0,t))-t$. Then $g(a_w)\le g(t)\le g(b_w)$ for all $t\in[a_w,b_w]$, and for every $x\in\pi(X)$
+\[
+ \Dinf(x;b)=\max_{|w|=L_0}g(b_w)-\min_{|w|=L_0}g(a_w),
+\]
+where $g(a_w)$ and $g(b_w)$ are computed from the exact masses $\mu([v])$ of the length-$L_0$ cylinders.
+\end{mainthm}
+
+\begin{mainthm}[Thue--Morse and Mahler's reciprocal]\label{thm:B}
+Fix $b\ge2$ and digits $0\le c_0<c_1\le b-1$ with gap $\Delta=c_1-c_0$, and put $x=\sum_{n\ge0}c_{t_n}b^{-(n+1)}$. Then
+\[
+ \Dinf(x;b)=\max\Bigl(1-\Delta(1-Y_b),\ \tfrac{\Delta}{b}Y_b\Bigr).
+\]
+Consequently $\Dinf(\tau_b;b)=Y_b$ for every $b\ge2$, and for Mahler's reciprocal
+\begin{align*}
+ \Dinf(Y_2;2)&=Y_2\in[0.350183865439,\,0.350183865440],\\
+ \Dinf(Y_3;3)&=\tfrac23Y_3\in[0.390124943776,\,0.390124943777],\\
+ \Dinf(Y_b;b)&=2Y_b-1\quad(b\ge4).
+\end{align*}
+Each of these values is transcendental by Mahler's theorem.
+\end{mainthm}
+
+\begin{mainthm}[Rudin--Shapiro]\label{thm:C}
+The number $\rho_2$ is binary normal of order exactly three: every binary word of length $1,2,3$ has limiting frequency $2^{-1},2^{-2},2^{-3}$, while the sixteen words of length four have frequencies in $\{1/32,3/32\}$. Moreover
+\[
+ \Dinf(\rho_2;2)=\frac{797+\rho_2}{8192}\in[0.097298676285,\,0.097298676286],\qquad
+ \Dinf(\rho_b;b)=\frac{b-2}{b-1}+\frac2b\rho_b\ \ (b\ge3).
+\]
+All of these values are transcendental.
+\end{mainthm}
+
+\begin{mainthm}[Regular paperfolding]\label{thm:D}
+The number $P_2$ is binary normal of order exactly two: words of length $1,2$ have frequencies $1/2,1/4$, while the eight words of length three have frequencies in $\{1/16,3/16\}$. The $2$-adic shift constant satisfies the quartic Mahler equation $f(q)=q^2/(1-q^4)+q/(1-q^8)+q^{-1}f(q^4)$, and
+\begin{align*}
+ \Dinf(P_2;2)&=\tfrac{15}{16}+P_2-P_2^{(-1/3)}\in[0.184835452876,\,0.184835452877],\\
+ \Dinf(P_b;b)&=1+\tfrac1bP_b-P_b^{(-1/3)}\quad(b\ge3).
+\end{align*}
+These values are transcendental. Moreover $P_2/3$ is binary simply normal and $\Dinf(P_2/3;2)=\tfrac13\Dinf(P_2;2)$.
+\end{mainthm}
+
+\begin{mainthm}[Sturmian and Fibonacci words]\label{thm:E}
+For every irrational $\alpha\in(0,1)$ and every $b\ge2$, $\Dinf(x_{\alpha,b};b)\ge1-1/b$, and for the Fibonacci word constant $\Dinf(\Phi_b;b)=1-1/b$ exactly, for every $b\ge2$. In base two every reduced rational $p/q\in(0,1)$ is a strict spike: the atomic limit measure of the Christoffel cycle of slope $p/q$ has discrepancy at least $2^{q-1}/(2^q-1)>1/2$, with the values $2/3$, $4/7$, $16/31$ for $1/2$, $1/3$, $2/5$.
+\end{mainthm}
+
+For the rational-scaling statements call a prime $p\nmid b$ a \emph{dyadic-order prime for $b$} if the multiplicative order of $b$ modulo $p$ is a power of two. For $b=2$ these are exactly the odd primes dividing a Fermat number $2^{2^r}+1$. Put $D_k(b)=\prod_{j=0}^{k-1}(b^{2^j}-1)$. Every integer $d\ge1$ coprime to $b$ factors uniquely as $d=d_{\mathrm F}d_{\mathrm{nf}}$, with all primes of $d_{\mathrm F}$ dyadic-order and none of $d_{\mathrm{nf}}$.
+
+\begin{mainthm}[Fermat-order dichotomy for rational multiples]\label{thm:F}
+Let $\gcd(b,d)=1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item If $d_{\mathrm F}=1$, then $\Dinf(Y_b/d;b)=\Dinf(Y_b;b)/d$ and $\Dinf(\tau_b/d;b)=Y_b/d$; in base two, $Y_2/d$ and $\tau_2/d$ are simply normal.
+\item $d\mid D_k(b)$ for some $k$ if and only if every prime factor of $d$ is dyadic-order, and then $b^{2^k-1}Y_b/d=mY_{b^{2^k}}$ with $m=D_k(b)/d$. Along $d=D_k(b)$, $\Dinf(Y_b/D_k(b);b)\to1$; for $b=2$, $\Dinf(Y_2/D_k(2);2)>1-(k+2)/2^k$, while $\Dinf(Y_2/(2^{2^k}-1);2)\to\tfrac12$.
+\item The binary digit-one frequency of $\tau_2/d$ is $3/8,\ 7/16,\ 5/16,\ 3/8,\ 5/16,\ 11/32,\ 9/32,\ 25/64$ for $d=3,5,15,17,51,85,255,257$ respectively, so $\tau_2/d$ is not simply normal there.
+\item For every $d$ coprime to $b$, $\Dinf(Y_b/d;b)=\Dinf(Y_b/d_{\mathrm F};b)/d_{\mathrm{nf}}$, the limit exists, and $\inf_d\Dinf(Y_b/d;b)=0$, $\sup_d\Dinf(Y_b/d;b)=1$. Each $x/d$ with $x\in\{Y_b,\tau_b\}$ has finite-state strong dimension zero and is not in the discrepancy kernel $K_b$.
+\end{enumerate}
+\end{mainthm}
+
+\paragraph{Evidence and scope.} Table~\ref{tab:evidence} labels each statement. A \emph{Paper proof} is a written argument in this manuscript. A \emph{Finite certificate} is an exact rational computation, replayed by the independent standard-library script \texttt{independent\_check.py} that ships with this manuscript and uses no floating-point arithmetic; it is evidence only for the finite statement it computes. An \emph{External input} is a published theorem that is cited and not reproved. \emph{Open} marks statements not decided here. No statement in this paper is verified by the Lean~4 kernel.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{4.1cm}p{4.2cm}p{5.8cm}@{}}
+\toprule
+Statement & Evidence & External input or scope \\\midrule
+Thm.~\ref{thm:A} (GF-279) & Paper proof & none; no finite computation \\
+Thm.~\ref{thm:B}, $b\ge3$ & Paper proof & transcendence: Mahler~\cite{Mahler1929} \\
+Thm.~\ref{thm:B}, $b=2$ & Paper proof; Finite certificate (12 cylinders) & same \\
+Thm.~\ref{thm:C}, \ref{thm:D} & Paper proof; Finite certificate & transcendence: \cite{AdamczewskiBugeaud2007}, \cite{BHMV1994}; $4L$ factor count: \cite{Allouche1992} (sharpness only) \\
+Thm.~\ref{thm:E} (GF-279) & Paper proof; Finite certificate & floor from \cite{AlessandriBerthe1998}; Dekking \cite{Dekking1992} \\
+Thm.~\ref{thm:F}(a)--(d) (GF-280) & Paper proof; Finite certificate & $\operatorname{Dim}_{FS}=0$: \cite{BHV2005} \\
+Sections~\ref{sec:open}, \ref{sec:attrib} & Open items; priority & provisional; no human peer review \\\bottomrule
+\end{tabular}
+\caption{Evidence labels. GF and BA numbers refer to the project's result registry and barrier atlas at commit \PIN.}\label{tab:evidence}
+\end{table}
+
+The source of the results is a Phase~42 research note and a cross-provider audit of it \cite{ProjNote,ProjR6}. This manuscript restates the results with the audit's repairs and is self-contained except for the cited inputs. Two of the audit's corrections are structural: the lifting argument for primes of non-dyadic order was replaced (Lemma~\ref{lem:valuation}), and a containment in the half-discrepancy limit that was false was replaced (Proposition~\ref{prop:half}). \textbf{Cross-provider AI review is not independent human peer review}, and no specialist has refereed these results.
+
+\section{The excess function and the endpoint principle}\label{sec:endpoint}
+For a Borel probability measure $\nu$ on $[0,1)$ without atoms put $F(t)=\nu([0,t))$ and $g(t)=F(t)-t$ for $t\in[0,1]$, so $g(0)=g(1)=0$, and let $D(\nu)=\sup_{0\le u<v\le1}|\nu([u,v))-(v-u)|$.
+
+\begin{lemma}[Limit discrepancy of atomless orbit measures]\label{lem:limit}
+If the empirical measures $\frac1N\sum_{n<N}\delta_{\{b^nx\}}$ converge weakly to an atomless $\nu$, then $\Dinf(x;b)$ exists and equals $D(\nu)=\max g-\min g$. Moreover $D(\nu)$ equals the supremum of $|\nu(I)-|I||$ over arcs $I$ of $\T=\R/\Z$, hence is invariant under rotations $t\mapsto\{t+c\}$ and the reflection $t\mapsto\{1-t\}$.
+\end{lemma}
+\begin{proof}
+Let $F_N$ be the empirical distribution function. Since $F$ is continuous, $F_N\to F$ pointwise; choose a mesh $0=t_0<\dots<t_m=1$ with $F(t_j)-F(t_{j-1})<\varepsilon/2$. As $F_N$ and $F$ are nondecreasing, $\max_j|F_N(t_j)-F(t_j)|<\varepsilon/2$ implies $\sup_t|F_N-F|<\varepsilon$; thus $\varepsilon_N=\sup_t|F_N(t)-F(t)|\to0$. For $u<v$, $|(\mu_N[u,v)-(v-u))-(g(v)-g(u))|\le2\varepsilon_N$, so $|D_N-\sup_{u<v}|g(v)-g(u)||\le2\varepsilon_N\to0$, and $\sup_{u<v}|g(v)-g(u)|=\max g-\min g$ by continuity. For arcs: a wrap-around arc $[v,1)\cup[0,u)$ has complement $J=[u,v)$ and $|\nu(I)-|I||=|\nu(J)-|J||$; rotations map half-open arcs to half-open arcs of equal length; a reflection maps $[u,v)$ to $(1-v,1-u]$, which has the same $\nu$-measure as $[1-v,1-u)$ because $\nu$ is atomless.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thm:A}]\label{thm:endpoint}
+Under the hypotheses of Theorem~\textup{\ref{thm:A}}, $g(a_w)\le g(t)\le g(b_w)$ for every legal $w$ of length $L_0$ and every $t\in[a_w,b_w]$, and $\Dinf(x;b)=\max_wg(b_w)-\min_wg(a_w)$ for every $x\in\pi(X)$.
+\end{theorem}
+\begin{proof}
+Radix evaluation is lexicographically nondecreasing: if $\omega<\eta$ first differ at index $k$ then $\pi(\eta)-\pi(\omega)\ge b^{-k}-\sum_{j>k}(b-1)b^{-j}=0$; being injective on $X$ it is strictly increasing. Each cylinder image $\pi([w])$ is compact, so the hulls $[a_w,b_w]$ for $|w|=L_0$ are pairwise disjoint and ordered like the words, and $F(a_w)=\sum_{v<w}\mu([v])$, $F(b_w)=\sum_{v\le w}\mu([v])$ because $\nu$ is atomless.
+
+Fix $w$ and $t\in(a_w,b_w]$. Choose $\alpha\in[w]$ with $\pi(\alpha)=a_w$ and put $M_k=\max\pi([\alpha_1\cdots\alpha_k])$ for $k\ge L_0$. Then $M_{L_0}=b_w\ge t$, $M_k$ is nonincreasing, and $0\le M_k-a_w\le b^{-k}$. Let $m\ge L_0$ be the largest index with $t\le M_m$ (it exists since $M_k\to a_w<t$). Then $t>M_{m+1}$, so the whole cylinder image $\pi([\alpha_1\cdots\alpha_{m+1}])$ lies in $[a_w,t)$ and $F(t)-F(a_w)\ge\mu([\alpha_1\cdots\alpha_{m+1}])\ge b^{-m}$, by the floor with $L=m+1>L_0$. Since $t-a_w\le M_m-a_w\le b^{-m}$ we get $g(t)-g(a_w)\ge0$. Symmetrically, choose $\beta\in[w]$ with $\pi(\beta)=b_w$, $m_k=\min\pi([\beta_1\cdots\beta_k])\uparrow b_w$, and for $t\in[a_w,b_w)$ let $m\ge L_0$ be maximal with $t\ge m_m$. Then $\pi([\beta_1\cdots\beta_{m+1}])\subset(t,b_w]$, so $F(b_w)-F(t)\ge b^{-m}\ge b_w-t$ (here atomlessness identifies $\nu([t,b_w))$ and $\nu((t,b_w])$), i.e.\ $g(b_w)\ge g(t)$.
+
+On every gap between consecutive hulls, and on $[0,a_{\min})$ and $(b_{\max},1]$, $F$ is constant and $g$ decreases, so $g$ has no new extrema there; $g(0)=0\ge-a_{\min}=g(a_{\min})$ and $g(1)=0\le1-b_{\max}=g(b_{\max})$. Hence $\max g=\max_wg(b_w)$ and $\min g=\min_wg(a_w)$. Finally $\pi\circ S=T_b\circ\pi$ with $T_b(y)=\{by\}$, so unique ergodicity gives weak convergence of the orbit of every point of $\pi(X)$ to $\nu$, and Lemma~\ref{lem:limit} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:floor}
+If $\mu([u])\ge c_1|u|^{-c_2}$ for constants $c_1,c_2>0$ (true for aperiodic linearly recurrent subshifts, hence for aperiodic primitive substitution subshifts and Sturmian subshifts with bounded partial quotients), then the floor of Theorem~\textup{\ref{thm:A}} holds for an explicit finite $L_0$, since $c_1L^{-c_2}\ge b^{-(L-1)}$ for all large $L$; if $L_0$ works at base $b_0$ it works at every $b\ge b_0$.
+\end{corollary}
+
+\begin{remark}\label{rem:eventual}
+Atomlessness and unique ergodicity already exclude eventually constant sequences in $X$: such a sequence would put a constant fixed point of $S$ in $X$, whose invariant Dirac measure would contradict unique ergodicity together with $\nu$ atomless. The principle needs no singularity of $\nu$, no particular complexity, and no strictness in the endpoint comparisons.
+\end{remark}
+
+\section{Thue--Morse and Mahler's reciprocal}\label{sec:tm}
+Let $\sigma(0)=01$, $\sigma(1)=10$ and $X_{\mathrm{TM}}$ the Thue--Morse subshift; it is primitive, aperiodic, uniquely ergodic, and forbids $000$ and $111$, which excludes radix-ambiguous tails and makes $\pi$ injective and $\nu_{\mathrm{TM}}$ atomless.
+
+\begin{lemma}[Cylinder frequency floor]\label{lem:tmfloor}
+Let $m(L)=\min_{u}\mu_{\mathrm{TM}}([u])$ over legal words of length $L$. Then $m(2)=m(3)=1/6$, and $m(L)=1/(3\cdot2^k)$ for $2^{k-1}+1<L\le2^k+1$, $k\ge2$. Consequently the floor of Theorem~\textup{\ref{thm:A}} holds with $L_0=5$ at $b=2$ and $L_0=2$ at every $b\ge3$.
+\end{lemma}
+\begin{proof}
+The length-two frequencies are $1/6,1/3,1/3,1/6$ for $00,01,10,11$. For $L=3$ the words $001,100,011,110$ have frequency $\mu[00]$ or $\mu[11]$, namely $1/6$, and $010$ has two alignments under $\sigma$ with preimages $00$ and $11$, giving $\tfrac12(\mu[00]+\mu[11])=1/6$. Also $m(L)$ is nonincreasing, since every legal word extends to a legal word of weakly smaller frequency.
+
+For $L\ge4$ every legal word has a unique alignment parity: a word containing $00$ or $11$ has a block boundary between the equal letters; otherwise it begins $0101$ or $1010$, and an odd alignment would force the forbidden preimage $111$ or $000$. Once the parity is fixed every full block and every boundary symbol determines its preimage letter, so $u$ has a unique preimage $v$ of length $r\le\lfloor L/2\rfloor+1$ and $\mu([u])=\tfrac12\mu([v])$. If $2^{k-1}+1<L\le2^k+1$ then $r\le2^{k-1}+1$, and by monotonicity and induction (with $m(2)=m(3)=\tfrac16$ for $k=2$), $\mu([u])\ge\tfrac12m(2^{k-1}+1)=\tfrac12\cdot\tfrac1{3\cdot2^{k-1}}=\tfrac1{3\cdot2^k}$. For sharpness, take a minimal word $v$ of length $2^{k-2}+2$ (band $k-1$; for $k=2$ take $v=001$) and let $u$ be $\sigma(v)$ with its first and last symbols removed; $|u|=2^{k-1}+2$, $u$ has odd alignment and preimage exactly $v$, so $m(2^{k-1}+2)\le\tfrac12\cdot\tfrac1{3\cdot2^{k-1}}$, and monotonicity gives equality on the whole band.
+
+For $(\star)$ at $b=2$: $L=6$ gives $\tfrac1{24}>2^{-5}$, $L=7,8,9$ give $\tfrac1{24}>2^{-(L-1)}$, and for $k\ge4$, $L\ge2^{k-1}+2$ one has $2^{L-1}\ge4\cdot2^k>3\cdot2^k$. At $b\ge3$: $\tfrac16>3^{-2}$ ($L=3$), $\tfrac1{12}>3^{-3}$ ($L=4,5$), and $3^{L-1}\ge3^{k+1}>3\cdot2^k$ for $k\ge3$.
+\end{proof}
+
+\begin{lemma}[Extremal Thue--Morse words]\label{lem:tmext}
+In the lexicographic order: \textup{(1)} $\max X_{\mathrm{TM}}=S(\tmw)=1101\,0011\cdots$ and $\min X_{\mathrm{TM}}=S(\overline{\tmw})$; \textup{(2)} $\max(X_{\mathrm{TM}}\cap[0])=\tmw$ and $\min(X_{\mathrm{TM}}\cap[1])=\overline{\tmw}$; \textup{(3)} $\max(X_{\mathrm{TM}}\cap[00])=0\cdot\tmw$ and $\min(X_{\mathrm{TM}}\cap[11])=1\cdot\overline{\tmw}$.
+\end{lemma}
+\begin{proof}
+$\sigma$ is strictly order-preserving since $01<10$. The word $M_0=\max(X_{\mathrm{TM}}\cap[0])$ begins $011$ (as $0111$ is forbidden), and the boundary between the two ones is a block boundary because no $\sigma$-block equals $11$; so $M_0=\sigma(\eta)$ with $\eta\in X_{\mathrm{TM}}\cap[0]$, and order preservation forces $\eta=M_0$, i.e.\ $\sigma(M_0)=M_0$ and $M_0=\tmw$. The global maximum begins $110$, again with a block boundary between the ones, so $M=1\cdot\sigma(\omega)$ with $\omega_0=1$; since the only block ending in $1$ is $\sigma(0)=01$, this word is legal iff $0\omega\in X_{\mathrm{TM}}\cap[0]$, and maximizing gives $0\omega=\tmw$, $M=S(\sigma(\tmw))=S(\tmw)$. Complementation gives the minima. For (3), $S(\omega)\le\tmw$ for $\omega\in X_{\mathrm{TM}}\cap[00]$, and $0\cdot\tmw\in X_{\mathrm{TM}}$ because $0\sigma^{2k+1}(0)$ is a factor of $\tmw$ for every $k$ (the word $\sigma^{2k+1}(1)$ ends in $0$ and $10$ is a factor).
+\end{proof}
+
+Put $\pi_\Delta(\omega)=\Delta\sum_{n\ge1}\omega_nb^{-n}$ and $\nu_\Delta=(\pi_\Delta)_*\mu_{\mathrm{TM}}$ with distribution function $F$.
+
+\begin{theorem}[Theorem~\ref{thm:B}, two-digit law]\label{thm:twodigit}
+For $b\ge2$, $\Delta\in\{1,\dots,b-1\}$ and $x=\sum_{n\ge0}c_{t_n}b^{-(n+1)}$ with $c_1-c_0=\Delta$: $\Dinf(x;b)=\max(1-\Delta(1-Y_b),\tfrac\Delta bY_b)$.
+\end{theorem}
+\begin{proof}
+Adding the constant $c_0/(b-1)=\sum_{n\ge1}c_0b^{-n}$ rotates the orbit, so by Lemma~\ref{lem:limit} $\Dinf(x;b)=\Dinf(\Delta\tau_b;b)$, the orbit of a point of $\pi_\Delta(X_{\mathrm{TM}})$. By Lemma~\ref{lem:tmext} and $Y_b=b/(b-1)-2b\tau_b$ the four extremal values are
+\begin{align*}
+ x_{\min}&=\tfrac{\Delta}{2(b-1)}-\tfrac\Delta2(1-Y_b), & x_{\max}&=\tfrac{\Delta}{2(b-1)}+\tfrac\Delta2(1-Y_b),\\
+ x_{0,\max}&=\tfrac{\Delta}{2(b-1)}-\tfrac{\Delta}{2b}Y_b, & x_{1,\min}&=\tfrac{\Delta}{2(b-1)}+\tfrac{\Delta}{2b}Y_b .
+\end{align*}
+Let $c=\Delta/(2(b-1))$. Bit-complementation is a symmetry of $\mu_{\mathrm{TM}}$, so $\nu_\Delta$ is symmetric under $t\mapsto2c-t$ and $F(2c-t)=1-F(t)$ on $[0,2c]$; the function $h(t)=g(t)-(\tfrac12-c)$ is odd about $c$. The exterior gaps cannot improve the range, since $g(0)=g(1)=0$ lies between $g(x_{\min})<0$ and $g(x_{\max})>0$ (indeed $\Delta(1-Y_b)=x_{\max}-x_{\min}<\Delta/(b-1)\le1$). The middle gap $(x_{0,\max},x_{1,\min})$ has $F\equiv\tfrac12$, and $h$ decreases there from $h(x_{0,\max})$ to $-h(x_{0,\max})$. Hence
+\[
+ \max g-\min g=2\max_{t\in[x_{\min},x_{0,\max}]}|h(t)|,\quad h(x_{\min})=-\tfrac12\bigl(1-\Delta(1-Y_b)\bigr),\quad h(x_{0,\max})=\tfrac{\Delta}{2b}Y_b,
+\]
+because $F(x_{\min})=0$ and $F(x_{0,\max})=\tfrac12$. Twice the larger absolute value is the right-hand side of the theorem. It remains to check, with Theorem~\ref{thm:endpoint} and Lemma~\ref{lem:tmfloor}, that no other endpoint beats these two.
+
+\emph{Case $b\ge3$ ($L_0=2$).} By the antisymmetry of $h$ it suffices to treat the cylinders $00$ (mass $\tfrac16$, $a_{00}=x_{\min}$, $b_{00}=\tfrac\Delta b\tau_b$) and $01$ (mass $\tfrac13$, $b_{01}=x_{0,\max}$). (1) Since $\tmw=0110\cdots$, $\tau_b<b^{-2}+b^{-3}+\tfrac1{b^4(b-1)}<\tfrac1{b(b-1)}$, so $x_{0,\max}-b_{00}=\Delta\tau_b\tfrac{b-1}b<\tfrac{b-1}{b^2}\le\tfrac29<\tfrac13=F(x_{0,\max})-F(b_{00})$; thus $g(b_{00})<g(x_{0,\max})$. (2) The least word in $[01]$ begins $01001$ ($01000$ is forbidden), so $a_{01}<\Delta(b^{-2}+\tfrac1{b^4(b-1)})$, while $x_{\min}$ begins $001011$ and exceeds $\Delta(b^{-3}+b^{-5})$; hence, for every $b\ge3$ and every $\Delta\le b-1$, $a_{01}-x_{\min}<\tfrac{(b-1)^2}{b^3}+\tfrac1{b^4}$. This equals $\tfrac{13}{81},\tfrac{37}{256},\tfrac{81}{625}$ at $b=3,4,5$, all below $\tfrac16$, and for $b\ge6$ it is below $\tfrac1b\le\tfrac16$ since $b^3-2b^2+b+1<b^3$. As $F(a_{01})-F(x_{\min})=\tfrac16$, $g(a_{01})>g(x_{\min})$.
+
+\emph{Case $b=2$ ($L_0=5$).} Here $\Delta=1$ and $1-(1-Y_2)=Y_2>\tfrac12Y_2$. The twelve legal words of length five are audited with exact depth-20 enclosures of $a_w$ and $b_w$ (Section~\ref{sec:cert}); every $w\ne00101$ satisfies $g(a_w)>-\tfrac12Y_2$ and every $w\ne11010$ satisfies $g(b_w)<\tfrac12Y_2$. Hence $\Dinf(\tau_2;2)=Y_2$.
+\end{proof}
+
+\begin{corollary}[Theorem~\ref{thm:B}]\label{cor:reciprocal}
+$\Dinf(\tau_b;b)=Y_b$ ($\Delta=1$: $1-(1-Y_b)=Y_b>Y_b/b$). For the reciprocal: at $b=2$, $Y_2=2-4\tau_2$, so $\{2^nY_2\}=\{1-\{2^{n+2}\tau_2\}\}$, a reflection of the orbit of $\tau_2$ after two shifts, and $\Dinf(Y_2;2)=Y_2$ is an exact fixed point of $x\mapsto\Dinf(x;2)$. At $b\ge3$, $\{b^nY_b\}=\{\tfrac1{b-1}-\{b^{n+1}(2\tau_b)\}\}$, a rotation of the reflected orbit of $2\tau_b$ after one shift, so $\Dinf(Y_b;b)=\Dinf(2\tau_b;b)=\max(2Y_b-1,\tfrac2bY_b)$ by Theorem~\ref{thm:twodigit} with $\Delta=2$. At $b=3$, $Y_3<(1-\tfrac13)(1-\tfrac19)=\tfrac{16}{27}<\tfrac34$ gives $\tfrac23Y_3>2Y_3-1$: the middle gap wins. At $b\ge4$ the series $Y_b=\sum(-1)^{t_n}b^{-n}$ begins $1-b^{-1}-b^{-2}+b^{-3}$ with remaining tail of modulus below $b^{-3}$, so $Y_b>1-\tfrac1b-\tfrac1{b^2}\ge\tfrac{11}{16}>\tfrac23\ge\tfrac b{2(b-1)}$, which is $2Y_b-1>\tfrac2bY_b$: the outer gap wins.
+\end{corollary}
+
+\begin{remark}\label{rem:reg}
+Corollary~\ref{cor:reciprocal} replaces the bounds of \cite{ProjGF32}: $[\tfrac14,\tfrac{14}{15}]$ at $b=2$, $[\tfrac29,\tfrac{23}{27}]$ at $b=3$ and $[2/b^2,1-4/(15b^2)]$ at $b\ge4$ by exact values. At $b=2$ one has $2/b^2=\tfrac12>Y_2=\Dinf(Y_2;2)$, so the lower bound $2/b^2\le D^-$ used for larger bases must not be read at $b=2$. The ordinary base-$b$ digits of $Y_b$ are $d_n=1-2t_n+bt_n-t_{n+1}$ ($n\ge1$; $d_n(Y_2)=1-t_{n+1}$), obtained from $\lfloor b^{n-1}Y_b\rfloor=T_n(b)-t_n$ with $T_n$ as in Section~\ref{sec:scaling}.
+\end{remark}
+
+\section{Rudin--Shapiro and regular paperfolding}\label{sec:rsp}
+\subsection{Rudin--Shapiro}
+Let $\sigma_{\mathrm{RS}}$ be the substitution $A\mapsto AB$, $B\mapsto AC$, $C\mapsto DB$, $D\mapsto DC$, and $\varphi(A)=\varphi(B)=0$, $\varphi(C)=\varphi(D)=1$. The Rudin--Shapiro sequence is $\varphi(\sigma_{\mathrm{RS}}^\infty(A))$. The substitution is primitive ($\sigma^3_{\mathrm{RS}}(X)$ contains every letter), the symbolic system is uniquely ergodic with letter frequencies $\tfrac14$, and its eight legal pairs $AB,AC,BA,BD,CA,CD,DB,DC$ have frequency $\tfrac18$ each. The sequence is aperiodic: $a_{2n}=a_n$ reduces an eventual period to an odd one $P$, and $a_{2n+1}\equiv a_n+(n\bmod2)$ gives $a_{2(n+P)+1}\equiv a_{2n+1}+1$, a contradiction. By minimality $X_{\mathrm{RS}}$ has no eventually constant point, so $\nu_{\mathrm{RS}}$ is atomless and $\pi$ is injective on $X_{\mathrm{RS}}$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:C}}]
+\emph{Step 1: order three and the floor.} Exact desubstitution (recorded in Section~\ref{sec:cert}) gives the frequencies $\tfrac12,\tfrac14,\tfrac18$ for lengths $1,2,3$ and $\{\tfrac1{32},\tfrac3{32}\}$ for the sixteen words of length four. Under $\sigma_{\mathrm{RS}}$ the alignment of a symbolic word is determined by its first letter ($A,D$ occur only at even positions, $B,C$ at odd positions). For $L\ge3$ a symbolic word $w$ has at least one admissible completion to full blocks, with preimage $v$ of length $m\le\lfloor L/2\rfloor+1$ contributing $\tfrac12\mu([v])$, and other completions contribute nonnegatively; so $\mu([w])\ge\tfrac12\min_{v'}\mu([v'])$. Induction from $\min_{L=2}=\tfrac18$ gives $\mu_{\mathrm{RS}}([u])\ge\tfrac1{8\cdot2^k}$ for every legal word of length $2^{k-1}+1<L\le2^k+1$. This satisfies $(\star)$ with $L_0=6$ at $b=2$ (for $L=7,8,9$, $\tfrac1{64}\ge2^{-(L-1)}$; for $k\ge4$, $2^{L-1}\ge8\cdot2^k$) and $L_0=4$ for all $b\ge3$ ($L=5$: $\tfrac1{32}>3^{-4}$; $k\ge3$: $3^{L-1}>8\cdot2^k$).
+
+\emph{Step 2: extremal words.} Under $A<B<C<D$ both $\sigma_{\mathrm{RS}}$ and $\varphi\circ\sigma_{\mathrm{RS}}$ are strictly order-preserving, and $\varphi\sigma_{\mathrm{RS}}$ maps $A,B,C,D$ bijectively onto $00<01<10<11$. The symbolic maximum starts with $D$, lies at an even boundary, and by order preservation equals $M_D=\sigma_{\mathrm{RS}}^\infty(D)$, with $\varphi(M_D)=\overline{\mathbf a}=(1-a_n)$; an odd-boundary competitor must begin $C$ and $C\cdot M_D$ is legal (iterate the legal pair $CD$ with $\sigma^{2r}(C)$ ending in $C$), and $\varphi(C\cdot M_D)=1\overline{\mathbf a}=11110110\cdots$ beats $1110\cdots$. So $\max\pi(X_{\mathrm{RS}})=\tfrac1{b-1}-\tfrac{\rho_b}b$ and, by complementation, $\min\pi(X_{\mathrm{RS}})=\tfrac{\rho_b}b$. For the cylinder $[010010]$ an odd-aligned preimage would have to begin with $B\,DB\,AC\,A$ whose desubstitution contains the forbidden pairs $CC$ and $CB$, so the alignment is even and the cylinder reduces to $[BAC]$; the greedy order-preserving argument gives
+$\max(X^{\mathrm{sym}}_{\mathrm{RS}}\cap\varphi^{-1}[010010])=S^2(\sigma_{\mathrm{RS}}^4(B\cdot M_D))=\mathtt{ACABDBDCDBABDB}\cdot M_D$, with binary coding $01001011100010\cdot\overline{\mathbf a}$. The prefix has integer value $4834$ and $\pi(\overline{\mathbf a})=1-\rho_2$, so $b_{010010}=(4835-\rho_2)/16384$.
+
+\emph{Step 3: audits and conclusion.} At $b=2$ with $L_0=6$ (thirty-six cylinders): $F(b_{010010})=\tfrac{11}{32}$, so $g(b_{010010})=\tfrac{11}{32}-\tfrac{4835-\rho_2}{16384}=\tfrac{797+\rho_2}{16384}$, and by complementation $g(a_{101101})=-\tfrac{797+\rho_2}{16384}$. An exact depth-16 enclosure audit of all thirty-six cylinders (Section~\ref{sec:cert}) shows that no other endpoint attains these values, so $\Dinf(\rho_2;2)=\tfrac{797+\rho_2}{8192}$. At $b\ge3$ with $L_0=4$ the extremes are $a_{0000}=\rho_b/b$ ($g=-\rho_b/b$) and $b_{1111}=\tfrac1{b-1}-\rho_b/b$ ($g=\tfrac{b-2}{b-1}+\rho_b/b$), whose difference is $\tfrac{b-2}{b-1}+\tfrac2b\rho_b$. For $w\ne0000$ the bound $a_w\le\sum_{i\le4}w_ib^{-i}+\tfrac1{b^4(b-1)}$ has nonnegative terms and decreases in $b\ge3$, and $\sum_{i\le4}w_i3^{-i}+\tfrac1{162}<F(a_w)$ is checked at $b=3$, so $a_w<F(a_w)$ and $g(a_w)>0>g(a_{0000})$ for every $b\ge3$; for $w\ne1111$ complementation gives $x_{\max}-b_w=a_{\bar w}-x_{\min}<a_{\bar w}$ and $1-F(b_w)=F(a_{\bar w})$, so $g(b_w)<g(b_{1111})$. Transcendence: $\rho_b$ is $2$-automatic and irrational (it is aperiodic), hence transcendental by \cite{AdamczewskiBugeaud2007}, and $\Dinf(\rho_b;b)$ is an affine function of $\rho_b$ with nonzero rational slope ($\tfrac1{8192}$ at $b=2$, $\tfrac2b$ at $b\ge3$).
+\end{proof}
+
+\subsection{Regular paperfolding}
+Group $\mathbf p=0010\,0110\cdots$ into the $2$-blocks $A=00$, $B=10$, $C=01$, $D=11$; they are generated by the primitive morphism $\sigma_{\mathrm{PF}}(A)=AB$, $\sigma_{\mathrm{PF}}(B)=CB$, $\sigma_{\mathrm{PF}}(C)=AD$, $\sigma_{\mathrm{PF}}(D)=CD$. The block system is uniquely ergodic with the eight legal pairs $AB,AD,BA,BC,CB,CD,DA,DC$ of frequency $\tfrac18$, and the binary measure is the average of the two block alignments. The sequence is aperiodic: $p_{2n}=p_n$ reduces an eventual period to an odd one, and for odd $P$ the progressions $4m+1$ and $4m+3$ meet the same residues modulo $P$ arbitrarily far out, while $p_{4m+1}=0\ne1=p_{4m+3}$. Minimality gives atomlessness and injectivity of $\pi$ as before. Extend $p$ by $p(2^vu)=\tfrac{(u\bmod4)-1}2$ for $u\in\Z_2^\times$; by compactness of $\Z_2$ the paperfolding subshift is $\{(p(n+\alpha))_{n\ge1}:\alpha\in\Z_2\}$, with a single free bit at the position $n=-\alpha$ when $-\alpha\in\Z_{\ge1}$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:D}}]
+\emph{Step 1: order two and the floor.} Desubstitution gives frequencies $\tfrac12,\tfrac14$ and $\{\tfrac1{16},\tfrac3{16}\}$ (Section~\ref{sec:cert}); note that, unlike Thue--Morse, length-four factors need not have a unique alignment parity ($0011,0110,1001,1100$ occur in both). The all-length floor is obtained by counting starting-index residues: fix $k\ge2$ and $1\le L\le2^k$. On the class $s\equiv r\pmod{2^{k+1}}$ every position $n\le L$ with $v_2(n+r)\le k-1$ has $p(n+s)$ determined, and the $L$ consecutive integers $r+1,\dots,r+L$ contain at most one multiple of $2^k$. If there is none the whole word is fixed, with mass $2^{-(k+1)}=2\cdot2^{-(k+2)}$; if there is one, $n_*$, then $p(n_*+s)$ is $0$ or $1$ with conditional probability $\tfrac12$ each (by the next binary digit of $s$ when $v_2(n_*+r)=k$, and by the odd-part symmetry of $p(m)$ otherwise), giving mass $2^{-(k+2)}$ to each completion. Hence every nonzero mass is a positive integer multiple of $2^{-(k+2)}$ and $\min\mu_{\mathrm{PF}}([u])\ge2^{-(k+2)}$ for $L\le2^k$. This gives $(\star)$ with $L_0=5$ at $b=2$ ($L=6,7,8$: $\tfrac1{32}\ge2^{-(L-1)}$) and $L_0=3$ at $b\ge3$ ($L=4$: $\tfrac1{16}>3^{-3}$). The floor is attained on $2^{k-1}<L\le2^k$; for $L\ge7$ this uses Allouche's factor count $4L$ \cite{Allouche1992} (sharpness only; the lower bound does not use it).
+
+\emph{Step 2: extremal rays.} Writing a point as $\omega_n=p(n+\alpha)$: (i) $\min X_{\mathrm{PF}}=0\cdot\mathbf p$ (parameter $\alpha=-1$, value $P_b/b$) and (ii) $\min(X_{\mathrm{PF}}\cap[001])=\mathbf p$ ($\alpha=0$, value $P_b$) follow from a greedy $2$-adic argument: if $\omega\le_{\mathrm{lex}}$ the target, the first constrained odd residues force $\alpha\equiv-1$ (resp.\ $0$) modulo $4$, and inductively modulo $2^{k+1}$, since a wrong lift places a $1$ at position $2^{k-1}+1$ (resp.\ $2^{k-1}$) where the target has $0$. (iii) $\max X_{\mathrm{PF}}=\mathbf b$ with $b_n=p(n-\tfrac13)=1-p_{3n-1}$ ($\alpha=-\tfrac13$): multiplication of the odd part by $3\equiv-1\pmod4$ exchanges the classes $1\leftrightarrow3$, so $p(n-\tfrac13)=1-p_{3n-1}$. Put $s_k=(4^k-1)/3\to-\tfrac13$ in $\Z_2$. Since $\mathbf b$ begins $111$, $\omega\ge\mathbf b$ forces $\alpha\equiv s_1\pmod4$. If $\alpha\equiv s_k\pmod{4^k}$ write $\alpha\equiv s_k+c_04^k+2c_14^k\pmod{4^{k+1}}$; at $n_1=\tfrac{2^{2k-1}+1}3$ one has $\omega_{n_1}=c_0$ while $b_{n_1}=1$, forcing $c_0=1$; the only earlier undetermined position before $n_2'=\tfrac{5\cdot4^k+1}3$ is $n_2=2\cdot4^k-s_{k+1}$, where $b_{n_2}=1$ already; at $n_2'$ one has $\omega_{n_2'}=1-c_1$ against $b_{n_2'}=1$, forcing $c_1=0$. Hence $\alpha=-\tfrac13$.
+
+\emph{Step 3: the quartic Mahler equation.} Splitting $b_n=1-p_{3n-1}$ by residue: $b_{4m+2}=1$, $b_{4m+4}=0$, $b_{8r+1}=1$, $b_{8r+5}=0$, $b_{4m+3}=b_{m+1}$. Hence $f(q)=\sum_{n\ge1}b_nq^n$ satisfies $f(q)=\frac{q^2}{1-q^4}+\frac q{1-q^8}+q^{-1}f(q^4)$ for $|q|<1$, and iterating gives
+$P_b^{(-1/3)}=\sum_{j\ge0}b^{(4^j-1)/3}\bigl(\frac{b^{-2\cdot4^j}}{1-b^{-4^{j+1}}}+\frac{b^{-4^j}}{1-b^{-2\cdot4^{j+1}}}\bigr)$.
+
+\emph{Step 4: audits.} At $b=2$ ($L_0=5$, eighteen cylinders), $b_{11100}=P_2^{(-1/3)}$ with $F=1$, so $g=1-P_2^{(-1/3)}$, and $a_{00100}=P_2$ with $F=\mu[000]=\tfrac1{16}$, so $g=\tfrac1{16}-P_2\approx-0.0957<-0.0791\approx-P_2/2=g(\min X_{\mathrm{PF}})$. An exact depth-16 enclosure audit of the eighteen cylinders shows strict separation of all other endpoints, whence $\Dinf(P_2;2)=\tfrac{15}{16}+P_2-P_2^{(-1/3)}$. At $b\ge3$ ($L_0=3$, eight cylinders) the extremes revert to $a_{000}=P_b/b$ and $b_{111}=P_b^{(-1/3)}$; for $w\ne000$ the prefix bound $a_w\le\sum_{i\le3}w_ib^{-i}+\tfrac1{b^3(b-1)}$ decreases in $b$, and for $w\ne111$ the maximum begins $11100$ so $x_{\max}-b_w\le\sum_{i\le3}(1-w_i)b^{-i}+\tfrac1{b^5(b-1)}$, also decreasing in $b$; both are certified against $F(a_w)$ and $1-F(b_w)$ at $b=3$, and $\Dinf(P_b;b)=1+\tfrac1bP_b-P_b^{(-1/3)}$.
+
+\emph{Step 5: transcendence.} Let $\delta_b=\sum c_nb^{-n}$ be the discrepancy minus its rational part, $c_n=u_n-v_n\in\{-1,0,1\}$, where $u$ has parameter $\alpha_1=0$ ($b=2$) or $\alpha_1=-1$ with first bit $0$ ($b\ge3$) and $v$ has $\alpha_2=-\tfrac13$. For $m\ge1$ the shifts $N_r^{(\epsilon)}=-m-\alpha_1+(1+2\epsilon)2^r$ give $u$ a hole at position $m$ taking the values $\epsilon\in\{0,1\}$ while all other positions stabilize, whereas $v$ has no hole since $\alpha_2-\alpha_1\notin\Z$; so the orbit closure of $\delta_b$ contains two points differing by $b^{-m}$ for every $m$. The orbit of a rational is finite, so $\delta_b$ is irrational. The coefficients $(c_n)$ are $2$-automatic by the valuation formula and closure of automatic sequences under shifts and linear subsequences; the borrow $\beta_n=\mathbf 1\{\tau_{n+1}<0\}$ of the tail is first-order definable over automatic predicates, addition and order, so by the B\"uchi--Bruy\`ere theorem \cite{BHMV1994} the canonical base-$b$ digits are $2$-automatic, and \cite{AdamczewskiBugeaud2007} gives transcendence.
+
+\emph{Step 6: the denominator $3$.} Let $R_n=\lfloor2^nP_2\rfloor\bmod3$ and $S_m=\sum_{j\le m}p_j$. Then $R_{2m}\equiv S_m+2\lfloor m/2\rfloor\pmod3$ and $S_{2m}=S_m+\lfloor m/2\rfloor$, $S_{2m+1}=S_m+\lfloor(m+1)/2\rfloor$. With $\omega=e^{2\pi i/3}$ define $\vec w_{u,j}\in\mathbb C^6$ by $(\vec w_{u,j})_r=\sum\omega^{S_m}$ over $2^ju\le m<2^j(u+1)$, $m\equiv r\pmod6$; then $\vec w_{u,j+1}=M\vec w_{u,j}$ with $M_{2r,r}\mathrel{+}=\omega^{\lfloor r/2\rfloor}$, $M_{2r+1,r}\mathrel{+}=\omega^{\lfloor(r+1)/2\rfloor}$ (indices modulo $6$). The matrix $M$ is annihilated by $(x-(1-\omega))(x-(1+\omega))(x^4-(3+\omega)x^2+3(1+\omega))$ (exact integer check in Section~\ref{sec:cert}). The first two roots have moduli $\sqrt3$ and $1$; for the quartic, $|3+\omega|^2=7$ and the discriminant $-4-7\omega$ has $|\cdot|^2=37$, and $144\cdot7<32^2$ gives $(6-\sqrt7)^2>11>\sqrt{37}$, so every root $y=x^2$ has $|y|<3$ and $|x|<\sqrt3$. Hence $\|\vec w_{u,j}\|=O(3^{j/2})$ uniformly in $u$; decomposing $[0,Q)$ into dyadic intervals gives $\sum_{m<Q,\,m\equiv r(6)}\omega^{S_m}=O(Q^{\log_2\sqrt3})=o(Q)$. For $K\ge2$ one has $R_{2^Kq}\equiv S_q+\lfloor q/2\rfloor-q\pmod3$, and for phases $0\le j\le 2^K-L-1$ the $L$-word at $2^Kq+j$ depends only on $j$ and $q\bmod6$, while $R_{2^Kq+j}\equiv2^jS_q+C_{K,j}(q\bmod6)\pmod3$; the exponential-sum bound shows $R\bmod3$ equidistributes independently of the word. Letting $K\to\infty$, $\{2^n(P_2/3)\}$ converges weakly to the $3$-fold uniform tiling of $\nu_{\mathrm{PF}}$, so $\Dinf(P_2/3;2)=\tfrac13\Dinf(P_2;2)$ by Step 4 of Theorem~\ref{thm:nondyadic} below, and $f_0(P_2/3;2)=\tfrac{1+F_{\mathrm{PF}}(1/2)}3=\tfrac12$.
+\end{proof}
+
+\begin{remark}\label{rem:nonclaims}
+The spectral radius bound $\sqrt3$ and the $O(Q^{-0.2075})$ decay of normalized character sums do \emph{not} establish a nonzero leading oscillation of digit counts of $P_2/3$ or an exact period in $\log_2N$; the observed finite swings in the one-frequency of $P_2/3$ (between about $0.44$ and $0.53$ for $N=2^{12},\dots,2^{18}$) are finite measurements only. A separate falsified guess is also recorded: the proposed $2$-adic index $-10/3$ for the Rudin--Shapiro extremizer matches the true ray $01001011100010\overline{\mathbf a}$ on only $30$ bits and first disagrees at bit $31$ (with zero-based indexing $a_{((-10/3)\bmod2^K+n)\bmod2^K}$, $K=100,102,104$), so it plays no role here.
+\end{remark}
+
+\section{Sturmian words and the Fibonacci word}\label{sec:sturm}
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:E}}, lower bound]
+For $\rho\in[0,1)$ let $s_n(\alpha,\rho)=\lfloor(n+1)\alpha+\rho\rfloor-\lfloor n\alpha+\rho\rfloor$. The partial sums are $\lfloor m\alpha+\rho\rfloor$, nondecreasing in $\rho$, so for $\rho_1<\rho_2$ the first index where they differ is the first differing bit, $0<1$: the intercept coding is lexicographically monotone \cite{Lothaire2002}. The limits $\rho\downarrow0$ and $\rho\uparrow1$ give $\min X_\alpha=0\cdot\mathbf c_\alpha$ and $\max X_\alpha=1\cdot\mathbf c_\alpha$ with $\mathbf c_\alpha=(s_n(\alpha))_{n\ge1}$. Cylinder masses are lengths of the intervals cut out of $\T$ by $\{-j\alpha\}$, $0\le j\le|u|$; irrationality gives minimality, unique ergodicity and an atomless $\nu_{\alpha,b}$, with $\pi$ injective. Then $x_{\max}-x_{\min}=\pi(1\mathbf c_\alpha)-\pi(0\mathbf c_\alpha)=\tfrac1b$, so the outer gap $[0,x_{\min})\cup(x_{\max},1]$, of total length $1-\tfrac1b$, has $\nu$-measure zero, and $\Dinf\ge g(x_{\max})-g(x_{\min})=(1-x_{\max})+x_{\min}=1-\tfrac1b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:E}}, the Fibonacci word]
+Let $F_1=F_2=1$. In $X_{\phi^{-1}}$ the word $00$ is forbidden and the cylinder masses of length $L$ are the gaps of the partition $\{0,-\phi^{-1},\dots,-L\phi^{-1}\}\bmod1$ whose minimum is $\min_{j\le L}\|j\phi^{-1}\|$. The convergent denominators of $\phi^{-1}=[0;1,1,1,\dots]$ are the Fibonacci numbers with $\|F_k\phi^{-1}\|=\phi^{-k}$, so by best approximation of the second kind \cite{AlessandriBerthe1998,Dekking1992} the minimum cylinder mass is $\phi^{-k}$ for $F_k\le L<F_{k+1}$, $k\ge2$. The floor holds with $L_0=3$ for all $b\ge2$: $L=4$: $\phi^{-4}>\tfrac18\ge b^{-3}$ (equivalent to $27>12\sqrt5$, i.e.\ $729>720$); $L=5,6,7$: $\phi^{-5}>\tfrac1{16}\ge b^{-(L-1)}$ ($40\sqrt5>89$, i.e.\ $8000>7921$); for $k\ge6$ and $L\ge F_k$, $b^{L-1}\ge2^{F_k-1}\ge2^k>\phi^k$.
+
+The four legal words of length three and their masses, in lexicographic order, are $010\,(\phi^{-4})$, $011\,(\phi^{-3})$, $101\,(\phi^{-2})$, $110\,(\phi^{-3})$, summing to $\phi^{-4}+2\phi^{-3}+\phi^{-2}=\phi^{-2}+\phi^{-1}=1$; and $x_{\min}=a_{010}$, $x_{\max}=b_{110}$. By Theorem~\ref{thm:endpoint} it suffices to show $g(a_w)\ge g(x_{\min})$ and $g(b_w)\le g(x_{\max})$ for the remaining words, which follows from six inequalities: (1) $a_{011}-x_{\min}<b^{-3}\le\tfrac18<\phi^{-4}=F(a_{011})$, since $0111$ is forbidden, $a_{011}$ begins $011010$ and $x_{\min}=0\mathbf c_{\phi^{-1}}$ begins $010110$; (2) $a_{101}-x_{\min}<\phi^{-2}=F(a_{101})$, using $a_{101}=\tfrac1b+\tfrac1bx_{\min}$ and the bounds $\tfrac{11}{32}<\phi^{-2}$ at $b=2$ and $\tfrac13<\phi^{-2}$ for $b\ge3$; (3) $a_{110}-x_{\min}<x_{\max}-x_{\min}=\tfrac1b\le\tfrac12<1-\phi^{-3}=F(a_{110})$; (4) $x_{\max}-b_{010}<\tfrac12<1-\phi^{-4}$; (5) $x_{\max}-b_{011}<\tfrac12<\phi^{-1}$; (6) $x_{\max}-b_{101}<b^{-2}-b^{-3}+b^{-5}-b^{-6}+\tfrac1{b^6(b-1)}$, which is $\tfrac5{32}<\phi^{-3}$ at $b=2$ and $<\tfrac19<\phi^{-3}$ for $b\ge3$, using that $x_{\max}$ begins $110110$ and $b_{101}\ge\pi(\mathbf c_{\phi^{-1}})$ begins $101101$. (An earlier bound in the source note for (6) equalled $\tfrac7{32}>\phi^{-3}$ at $b=2$ and was repaired by the six-symbol bound above \cite{ProjR6}.) All six strict inequalities are certified in exact $\mathbb Q(\sqrt5)$ arithmetic by the project's verifier, and independently here by enclosure (Section~\ref{sec:cert}). Therefore $\Dinf(\Phi_b;b)=g(x_{\max})-g(x_{\min})=1-\tfrac1b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:E}}, Christoffel spikes]
+Fix a reduced $p/q\in(0,1)$, $q\ge2$. For any word length $L$ the intercept partition has boundaries $\{-j\alpha\}$, $0\le j\le L$, converging as $\alpha\to p/q$ to $\{0,\tfrac1q,\dots,\tfrac{q-1}q\}$; away from this set the length-$L$ word is locally constant in $\alpha$ and on each $(\tfrac mq,\tfrac{m+1}q)$ equals the $m$th cyclic shift of the Christoffel word, so all cylinder frequencies converge to those of the uniform atomic measure $\nu_{p/q,2}$ on the periodic $q$-cycle of the base-two Christoffel word. The minimum and maximum intercept words correspond to $m=0$ and $m=q-1$; their cumulative digit sums $C_n(m)=\lfloor(np+m+\tfrac12)/q\rfloor$ satisfy $C_n(q-1)=C_n(0)+1$ for $1\le n\le q-1$ (as $q\nmid np$) and $C_q(0)=C_q(q-1)=p$, so the words differ only at positions $1$ ($+1$) and $q$ ($-1$) of each period. Their binary span is $\tfrac{2^{-1}-2^{-q}}{1-2^{-q}}=\tfrac{2^{q-1}-1}{2^q-1}$; the outer gap has $\nu_{p/q,2}$-mass zero and length $\tfrac{2^{q-1}}{2^q-1}>\tfrac12$, so $D(\nu_{p/q,2})\ge\tfrac{2^{q-1}}{2^q-1}$. The three smallest values are exactly $\tfrac23$ (orbit $\{\tfrac13,\tfrac23\}$), $\tfrac47$ (orbit $\{\tfrac17,\tfrac27,\tfrac47\}$) and $\tfrac{16}{31}$ (orbit $\{\tfrac5{31},\tfrac9{31},\tfrac{10}{31},\tfrac{18}{31},\tfrac{20}{31}\}$). Weak convergence gives lower semicontinuity: for an arc $I$ whose endpoints avoid the atoms and with $|\nu_{p/q,2}(I)-|I||>D(\nu_{p/q,2})-\varepsilon$ one has $\nu_{\alpha,2}(I)\to\nu_{p/q,2}(I)$, so $\liminf_{\alpha\to p/q}\Dinf(x_{\alpha,2};2)\ge D(\nu_{p/q,2})>\tfrac12$.
+\end{proof}
+
+\begin{remark}[A falsified plateau]\label{rem:plateau}
+Finite measurements suggested $\Dinf(x_{\alpha,2};2)=\tfrac12$ for the exploratory slopes $\phi^{-2}$, $\sqrt2-1$, $2-\sqrt2$ and $(\sqrt5-1)/4$, and hence a plateau over an interval of irrational slopes. Since reduced rationals are dense and each carries a neighborhood of irrational slopes with $\Dinf>\tfrac12$, the set $\{\alpha\notin\mathbb Q:\Dinf(x_{\alpha,2};2)=\tfrac12\}$ has empty relative interior. Its Lebesgue measure and Hausdorff dimension are not determined here (Open). Only $\alpha=\phi^{-1}$ is proved to give $\tfrac12$.
+\end{remark}
+
+\section{Rational scaling and the Fermat-order dichotomy}\label{sec:scaling}
+\subsection{Identities}
+Put $T_n(x)=\sum_{j=0}^{n-1}(-1)^{t_j}x^{n-1-j}$, so $T_n(x)\in\Z[x]$ and $T_{n+1}(x)=xT_n(x)+(-1)^{t_n}$. Grouping $j=2i,2i+1$ and using $t_{2i}=t_i$, $t_{2i+1}=1-t_i$, so $(-1)^{t_{2i}}x+(-1)^{t_{2i+1}}=(x-1)(-1)^{t_i}$, gives
+\begin{equation}\label{eq:T}
+ T_{2n}(x)=(x-1)T_n(x^2),\quad T_{2n+1}(x)=x(x-1)T_n(x^2)+(-1)^{t_n},\quad T_{2^k}(x)=D_k(x);
+\end{equation}
+grouping into $2^K$-blocks, using $t_{2^Ki+r}=t_i\oplus t_r$ ($0\le r<2^K$), gives for $0\le j<2^K$
+\begin{equation}\label{eq:Tblock}
+ T_{2^Kq+j}(x)=x^jD_K(x)T_q(x^{2^K})+(-1)^{t_q}T_j(x).
+\end{equation}
+For $n\ge1$ write $b^{n-1}Y_b=T_n(b)+Z_n(b)$ with $Z_n(b)=\sum_{k\ge0}(-1)^{t_{n+k}}b^{-(k+1)}$. The leading term $\pm b^{-1}$ strictly dominates the remaining tail (of modulus below $\tfrac1{b(b-1)}\le b^{-1}$, strictly even at $b=2$ since $\tmw$ is not eventually constant), so $\lfloor b^{n-1}Y_b\rfloor=T_n(b)-t_n$ and
+\begin{equation}\label{eq:Yd}
+ \Bigl\{b^{n-1}\tfrac{Y_b}d\Bigr\}=\frac{r_n+\{b^{n-1}Y_b\}}d,\qquad r_n=(T_n(b)-t_n)\bmod d.
+\end{equation}
+Similarly, with $S_n(b)=\lfloor b^n\tau_b\rfloor=\sum_{i<n}t_ib^{n-1-i}$ and $T_n(b)+2S_n(b)=\tfrac{b^n-1}{b-1}$,
+\begin{equation}\label{eq:taud}
+ \Bigl\{b^n\tfrac{\tau_b}d\Bigr\}=\frac{(S_n(b)\bmod d)+\{b^n\tau_b\}}d,\qquad2(b-1)S_n(b)=(b^n-1)-(b-1)T_n(b).
+\end{equation}
+
+\begin{lemma}[Dyadic-order primes and the product $D_k$]\label{lem:valuation}
+For $\gcd(b,d)=1$, $d\mid D_k(b)$ for some $k$ if and only if every prime factor of $d$ is dyadic-order. In that case $v_p(D_k(b))\ge k-r_p$ whenever $p\mid b^{2^{r_p}}-1$.
+\end{lemma}
+\begin{proof}
+Doubling the exponent need not lift valuations of an odd prime in a single factor (at $b=4$, $p=3$: $v_3(4^{2^j}-1)=1$ for all $j$), so the argument is by counting factors. If $p\mid b^{2^{r}}-1$ then $b^{2^r}-1\mid b^{2^j}-1$ for every $j\ge r$, so $p$ divides every later factor of $D_k(b)$ and $v_p(D_k(b))=\sum_{j<k}v_p(b^{2^j}-1)\ge k-r$. Taking $k=\max(\{1\}\cup\{r_p+v_p(d):p\mid d\})$ (including $p=2$ for odd $b$, where $r_2=0$) gives $d\mid D_k(b)$. Conversely a prime $p\mid D_k(b)$ divides some $b^{2^j}-1$, so $\operatorname{ord}_p(b)\mid2^j$.
+\end{proof}
+
+\subsection{Non-dyadic-order denominators}
+Let $\mathrm{Unif}$ denote the uniform measure and $T_{u,d}(z)=(u+z)/d$; for a measure $\nu$ on $[0,1)$ the \emph{$d$-fold tiling} is $\nu^{(d)}=\tfrac1d\sum_{u<d}(T_{u,d})_*\nu$.
+
+\begin{theorem}[Theorem~\ref{thm:F}(a)]\label{thm:nondyadic}
+Let $d>1$, $\gcd(b,d)=1$, and assume no prime factor of $d$ is dyadic-order for $b$. Then \textup{(1)} the orbit measures of $Y_b/d$ and of $\tau_b/d$ converge weakly to the $d$-fold tilings $\nu_{Y_b}^{(d)}$, $\nu_{\tau_b}^{(d)}$; \textup{(2)} $\Dinf(Y_b/d;b)=\Dinf(Y_b;b)/d$, $\Dinf(\tau_b/d;b)=Y_b/d$, and more generally $\Dinf(\tfrac ad\tau_b;b)=\tfrac1d\max(1-a(1-Y_b),\tfrac abY_b)$ for $1\le a\le b-1$ with $\gcd(a,d)=1$; \textup{(3)} at $b=2$, $Y_2/d$ and $\tau_2/d$ are binary simply normal.
+\end{theorem}
+\begin{proof}
+Consider the squaring orbit $b,b^2,b^4,\dots\bmod d$ in $(\Z/d)^\times$, with minimal preperiod $r$ and pure cycle $c_0=b^{2^r},c_1,\dots,c_{m-1}$, $c_{j+1}=c_j^2$ (indices mod $m$). Then $c_0^{2^m-1}\equiv1$, so $s=\operatorname{ord}_d(c_0)$ is odd, and the hypothesis is equivalent to $\gcd(c_j-1,d)=1$ for all $j$ (if $p\mid c_j-1$ then $\operatorname{ord}_p(b)\mid2^{r+j}$); in particular $d$ is odd and $s\ge3$. (An even coprime $d$ forces odd $b$ and includes the dyadic-order prime $2$; e.g.\ at $(b,d)=(3,2)$ the cycle is $(1)$ and $c_0-1=0$.) Let $V=(\Z/d)^m\times\{0,1\}\times\Z/s$ and
+$v(n)=(\vec y(n),t_n,n\bmod s)$ with $\vec y(n)=(T_n(c_0),\dots,T_n(c_{m-1}))\bmod d$. By \eqref{eq:T}, $v(2n)=F_0(v(n))$ and $v(2n+1)=F_1(v(n))$ with
+\begin{align*}
+ F_0(\vec y,t,\kappa)&=(A_0\vec y,\ t,\ 2\kappa),\\
+ F_1(\vec y,t,\kappa)&=(D_cA_0\vec y+(-1)^t\mathbf 1,\ 1-t,\ 2\kappa+1),
+\end{align*}
+where $(A_0\vec y)_j=(c_j-1)y_{j+1}$ and $D_c=\operatorname{diag}(c_j)$.
+
+\emph{Step 1 (bijectivity and power-saving mixing).} Each $c_j$, $c_j-1$ is a unit mod $d$ and $2$ a unit mod odd $s$, so $F_0,F_1$ are bijections of $V$. On the orbit $O=\langle F_0,F_1\rangle v_0$ of $v_0=(\mathbf0,0,0)$, the Schreier graph is strongly connected and $2$-regular, the Markov operator $P=\tfrac12(M_{F_0}+M_{F_1})$ is irreducible and doubly stochastic, and aperiodic because $F_0(v_0)=v_0$. So its nontrivial spectral radius is $<1$; choose $\rho\in(\max(\tfrac12,\rho_{\mathrm{nt}}),1)$. Since $v(n)=F_{b_0}\cdots F_{b_\ell}(v_0)$ for $n=\sum b_i2^i$, a dyadic interval $[u2^k,(u+1)2^k)$ gives $\sum f(v(q))=2^k(P^kf)(v(u))$, and splitting $[0,Q)$ into at most $\log_2Q+1$ dyadic intervals gives $|\tfrac1Q\sum_{q<Q}f(v(q))|=O(Q^{-\eta})\|f\|_\infty$ with $\eta=-\log_2\rho>0$, for mean-zero $f$; thus $v(q)$ equidistributes on $O$.
+
+\emph{Step 2 (universal commutator identity).} Put $H=F_1F_0^{-1}$ and $H_1=F_0HF_0^{-1}$. Then $H(\vec y,t,\kappa)=(D_c\vec y+(-1)^t\mathbf1,1-t,\kappa+1)$ and, since $A_0D_cA_0^{-1}=D_c^2$ and $A_0\mathbf1=(D_c-I)\mathbf1$, $H_1(\vec y,t,\kappa)=(D_c^2\vec y+(-1)^t(D_c-I)\mathbf1,1-t,\kappa+2)$. Computing step by step, with $\varepsilon=(-1)^t$, the group commutator is
+\begin{equation}\label{eq:commutator}
+ [H,H_1](\vec y,t,\kappa)=HH_1H^{-1}H_1^{-1}(\vec y,t,\kappa)=(\vec y-2\varepsilon\mathbf1,\ t,\ \kappa).
+\end{equation}
+(In the coordinates $z=(-1)^ty_j$, $H$ acts as $z\mapsto-c_jz-1$ and $H_1$ as $z\mapsto-c_j^2z-(c_j-1)$, and the commutator translates $z$ by $-2$; parity flips and $\kappa$-shifts cancel.) As $d$ is odd, $\langle C\rangle$ splits every nonempty fiber of $O$ over fixed $(t,\kappa)$ into orbits of size $d$ on which each coordinate $y_j$ runs through $\Z/d$ once; and $F_1$ exchanges $\{t=0\}$ and $\{t=1\}$. Hence under $\mathrm{Unif}(O)$ the coordinate $y_0=T_q(c_0)\bmod d$ is uniform on $\Z/d$ conditionally on $(t_q,q\bmod s)$.
+
+\emph{Step 3 (block isolation).} Fix $L$, a legal word $w$ of length $L$ and $u\in\Z/d$. Choose $K\ge r$ with $K\equiv r\pmod m$ and $2^K>L$, so $b^{2^K}\equiv c_0$. For $n=2^Kq+j$, $0\le j<2^K$, \eqref{eq:Tblock} gives $T_n(b)\equiv b^jD_K(b)T_q(c_0)+(-1)^{t_q}T_j(b)\pmod d$, and by \eqref{eq:taud} (with $\gcd(2(b-1),d)=1$) $S_n(b)\bmod d$ is an invertible affine function of $T_q(c_0)$ (leading coefficient a unit, since $D_K(b)$ and $b$ are units mod $d$ because $\gcd(b^{2^j}-1,d)=1$). For $0\le j\le2^K-L$ the word $t_{n..n+L-1}=t_q\oplus t_{j..j+L-1}$ depends only on $j,t_q$. By Steps 1--2 the limit over $q$ of the density of $\{r_n=u,\ t_{n..n+L-1}=w\}$ equals $\tfrac1d\cdot\tfrac12(\mathbf 1\{t_{j..j+L-1}=w\}+\mathbf1\{\bar t_{j..j+L-1}=w\})$. Discarding the final incomplete block (error $\le2^K/N$) and the $L-1$ boundary phases (error $\le(L-1)/2^K$), letting $N\to\infty$ then $K\to\infty$ along $K\equiv r\pmod m$, and using unique ergodicity, $\tfrac1N\sum_{n\le N}\mathbf1\{r_n=u,\ t_{n..n+L-1}=w\}\to\tfrac1d\mu_{\mathrm{TM}}([w])$; the same holds for $aS_n(b)\bmod d$ with $\gcd(a,d)=1$. By \eqref{eq:Yd}, \eqref{eq:taud} (the signed tail in \eqref{eq:Yd} is continuous on each first-bit cylinder, its sign being fixed there) the joint limit pushes forward to $\nu^{(d)}$, proving (1).
+
+\emph{Step 4 (tiled discrepancy).} For atomless $\nu$ the tiling has $F^{(d)}(\tfrac{u+z}d)=\tfrac{u+F(z)}d$, so $g^{(d)}(\tfrac{u+z}d)=\tfrac{g(z)}d$ and $D(\nu^{(d)})=D(\nu)/d$; (2) follows from Theorem~\ref{thm:twodigit} and Corollary~\ref{cor:reciprocal}. At $b=2$, $d=2k'+1$ is odd, $\tfrac12=\tfrac{k'+1/2}d$, and the symmetry of $\nu_{Y_2},\nu_{\tau_2}$ under $z\mapsto1-z$ gives $F(\tfrac12)=\tfrac12$ and $f_0=F^{(d)}(\tfrac12)=\tfrac{k'+1/2}{2k'+1}=\tfrac12$: (3). For $d=1$ everything reduces to Theorem~\ref{thm:twodigit}.
+\end{proof}
+
+\subsection{Dyadic-order denominators: exact product cancellation}
+\begin{theorem}[Theorem~\ref{thm:F}(b),(c)]\label{thm:cancel}
+Let $d\mid D_k(b)$, $B=b^{2^k}$, $m=D_k(b)/d$. Then
+\begin{equation}\label{eq:cancel}
+ b^{2^k-1}\frac{Y_b}d=m\,Y_B=\sum_{n\ge0}(-1)^{t_n}m\,B^{-n},
+\end{equation}
+the base-$B$ digits of $mY_B$ are $d_n=m(1-2t_n)+Bt_n-t_{n+1}\in\{0,\dots,B-1\}$ ($n\ge1$), the orbit of $Y_b/d$ has an atomless weak limit $\nu_{Y_b/d}=\tfrac1{2^k}\sum_{r<2^k}(M_{mb^r})_*\nu_{Y_B}$ with $M_c(z)=\{cz\}$, and:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item for $d=D_k(b)$ and every $1\le s<2^k$, $\Dinf(Y_b/D_k(b);b)\ge1-\tfrac s{2^k}-\tfrac{2b^{-(s+1)}}{1-b^{-2^k}}$; in particular $\Dinf(Y_2/D_k(2);2)>1-\tfrac{k+2}{2^k}$ and $\Dinf(Y_b/D_k(b);b)\to1$;
+\item the binary one-frequency of $\tau_2/d$ is as in Theorem~\textup{\ref{thm:F}(c)}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Factoring the first $k$ terms, $Y_b=\prod_{j<k}\tfrac{b^{2^j}-1}{b^{2^j}}\prod_{j\ge k}(1-b^{-2^j})=\tfrac{D_k(b)}{b^{2^k-1}}Y_B$, which gives \eqref{eq:cancel}. Since $1\le m\le D_k(b)<b^{2^k-1}=B/b<B-1$, the signed tail $mZ_n(B)$ has modulus $<\tfrac m{B-1}<1$ and sign $(-1)^{t_n}$, so $\lfloor B^{n-1}mY_B\rfloor=mT_n(B)-t_n$, and differencing gives the stated digits; each base-$B$ digit is a zero-padded $2^k$-block of base-$b$ digits. After discarding $2^k-1$ shifts the base-$b$ orbit splits into the $2^k$ phase subsequences $M_{mb^r}(\{B^nY_B\})$; $\{B^nY_B\}$ has the atomless limit $\nu_{Y_B}$ (Theorem~\ref{thm:A} in radix $B$) and each $M_{mb^r}$ is continuous and finite-to-one, so each pushforward is atomless and the average gives the weak limit and the existence of $\Dinf(Y_b/d;b)$.
+
+(i) With $m=1$, $b^{2^k-1}Y_b/D_k(b)=Y_{b^{2^k}}=\sum(-1)^{t_n}b^{-2^kn}$. Put $M=2^k$. For shifts $r=0,\dots,M-1-s$ the signs are mixed, and $\|\{b^{Mn+r}Y_{b^M}\}\|_{\R/\Z}<\sum_{i\ge1}b^{-(iM-r)}\le\tfrac{b^{-(s+1)}}{1-b^{-M}}=:\varepsilon$. As $s,k\ge1$ and $b\ge2$, $2\varepsilon\le\tfrac23<1$, so $(-\varepsilon,\varepsilon)\subset\T$ is a proper arc with limiting mass at least $\tfrac{M-s}M$; Lemma~\ref{lem:limit} gives $\ge1-\tfrac sM-2\varepsilon$. For $b=2$, $s=k$: $1-\tfrac k{2^k}-\tfrac{2^{-k}}{1-2^{-2^k}}>1-\tfrac{k+2}{2^k}$.
+
+(ii) For each listed $d\mid D_k(2)$ ($k=2$ for $3$; $k=3$ for $5,15$; $k=4$ for $17,51,85,255$; $k=5$ for $257$) one has $2^{2^k}\equiv1$ and $D_k(2)\equiv0\pmod d$. Writing $n=2^kq+j$ in \eqref{eq:Tblock}, \eqref{eq:taud}: $2S_{2^kq+j}(2)\equiv(2^j-1)-(-1)^{t_q}T_j(2)\pmod d$. So the remainder $r_n=S_n(2)\bmod d$ depends only on $j$ and the block bit $t_q$ and returns to $0$ after each $2^k$-block; every block is of one of two types ($t_q=0,1$), each of limiting frequency $\tfrac12$, so the limiting one-frequency equals the average over the first $2^{k+1}$ shifts (although the digit sequence follows $(t_q)$ and need not be periodic). The $n$th digit $\lfloor2\tfrac{r_n+\{2^n\tau_2\}}d\rfloor$ is $1$ iff $2r_n\ge d$, or $2r_n=d-1$ and $t_n=1$. Exact evaluation of this sum for the eight denominators gives the table (Section~\ref{sec:cert} replays it by independent long division as a finite measurement).
+\end{proof}
+
+\begin{proposition}[Half-discrepancy limit, Theorem~\ref{thm:F}(b)]\label{prop:half}
+$\lim_{k\to\infty}\Dinf\bigl(Y_2/(2^{2^k}-1);2\bigr)=\tfrac12$.
+\end{proposition}
+\begin{proof}
+Let $M=2^k\ge4$ and $d=2^M-1$. Since $D_{k+1}(2)=D_k(2)d$, \eqref{eq:cancel} at level $k+1$ gives $2^{2M-1}Y_2/d=D_k(2)Y_{2^{2M}}$ and the orbit measure $\nu_k=\tfrac1{2M}\sum_{r<2M}(M_{2^rD_k(2)})_*\nu_{Y_{2^{2M}}}$ is atomless, so $\Dinf=D(\nu_k)$ exists. Write $D_k(2)=2^{M-1}Y_2/Y_{2^M}$ with $1-2^{1-M}<Y_{2^M}<1$ (so $Y_{2^M}>\tfrac78$ and $0<Y_{2^M}^{-1}-1<4\cdot2^{-M}$) and $D_k(2)\le2^{M-2}$. In each $2M$-bit block write $j=2M-r\in\{1,\dots,2M\}$; the fractional part at shift $2Mn+r$ is $\{S_{n,j}\}$ with $S_{n,j}=\sum_{i\ge1}(-1)^{t_{n+i}}D_k(2)2^{-((i-1)2M+j)}$, whose sign is that of its leading term $(-1)^{t_{n+1}}$ (the tail has modulus $<2^{-(M+j+1)}<2^{-j}\le D_k(2)2^{-j}$). Split $\nu_k=\tfrac12\nu^{\mathrm{bdry}}_k+\tfrac12\nu^{\mathrm{TM}}_k$ into the phases $j>M$ and $j\le M$.
+
+\emph{Boundary half ($j>M$).} Here $0<|S_{n,j}|<\tfrac{Y_2}{4Y_{2^M}}+2^{-(2M+2)}<\tfrac12Y_2=x_{\min}$ (using $Y_{2^M}>\tfrac78$ and $Y_2>\tfrac13$; the inequality $Y_2/(4Y_{2^M})+2^{-(2M+2)}<\tfrac12Y_2$ replaces a containment of the source note that was false because $x_{\min}=\tfrac12Y_2$). Hence phases with $t_{n+1}=0$ land in $(0,x_{\min})$ and phases with $t_{n+1}=1$ in $(x_{\max},1)$: $F^{\mathrm{bdry}}_k\equiv\tfrac12$ on $[x_{\min},x_{\max}]$. For the $M-k+1$ phases $j\ge M+k$, $|S_{n,j}|<2^{M-2}2^{-(M+k)}+2^{-(2M+k+1)}<2^{-k}$, so with $g_k(t)=F_k(t)-t$: $g_k(2^{-k})\ge\tfrac{M-k+1}{4M}-2^{-k}=\tfrac14-O(\tfrac kM)$ and $g_k(1-2^{-k})\le-\tfrac14+O(\tfrac kM)$; thus $\liminf D(\nu_k)\ge\tfrac12$.
+
+\emph{Thue--Morse half ($j\le M$).} Discard $j\le k$ (mass $\tfrac k{2M}\to0$). For $k<j\le M$ put $u=M-1-j$ and compare $x_{n,j}$ on $\T$ with $y_{n,j}=\{(-1)^{t_{n+1}}2^uY_2\}$: $0<D_k(2)2^{-j}-2^uY_2=2^uY_2(Y_{2^M}^{-1}-1)<2^{M-k-2}\cdot\tfrac12\cdot4\cdot2^{-M}=2^{-(k+1)}$, so $\|x_{n,j}-y_{n,j}\|<2^{-(k+1)}+2^{-(M+k+1)}<2^{-k}$ uniformly. Averaging over $n$, with $t_{n+1}=0,1$ each of frequency $\tfrac12$, the comparison law is $\tfrac1{2(M-k)}\sum_u(\delta_{\{2^uY_2\}}+\delta_{\{-2^uY_2\}})$ over a consecutive range of exponents, which tends weakly to $\nu_{\tau_2}$ by unique ergodicity and reflection symmetry (discarding $u=-1$ of mass $\tfrac1{M-k}\to0$); atomlessness at the cut lifts this to $[0,1]$ and gives uniform convergence $F^{\mathrm{TM}}_k\to F_{\tau_2}$.
+
+\emph{Upper bound.} For $t\in[x_{\min},x_{\max}]$, $g_k(t)=\tfrac14+\tfrac12F_{\tau_2}(t)-t+o_k(1)$, and by Theorem~\ref{thm:twodigit} $F_{\tau_2}(t)-t\in[-\tfrac12Y_2,\tfrac12Y_2]=[-x_{\min},x_{\min}]$ for all $t$; therefore $F_{\tau_2}(t)-2t\le x_{\min}-x_{\min}=0$, i.e.\ $\tfrac14+\tfrac12F_{\tau_2}-t\le\tfrac14$, and $(1-t)+(F_{\tau_2}(t)-t)\ge(1-x_{\max})-x_{\min}=0$ gives $\ge-\tfrac14$. On $[0,x_{\min})$ one has $F_k\le\tfrac14+o(1)$ and $g_k\ge-t>-x_{\min}>-\tfrac14$; symmetrically on $(x_{\max},1]$. Hence $\limsup\sup g_k\le\tfrac14$, $\liminf\inf g_k\ge-\tfrac14$ and $\limsup D(\nu_k)\le\tfrac12$.
+\end{proof}
+
+\subsection{Mixed denominators, existence and the zero-dimension limitation}
+\begin{theorem}[Theorem~\ref{thm:F}(d)]\label{thm:mixed}
+Let $\gcd(b,d)=1$ and $d=d_{\mathrm F}d_{\mathrm{nf}}$. \textup{(1)} The orbit measures of $Y_b/d$ converge weakly to the atomless tiling $(\nu_{Y_b/d_{\mathrm F}})^{(d_{\mathrm{nf}})}$, so $\Dinf(Y_b/d;b)=\Dinf(Y_b/d_{\mathrm F};b)/d_{\mathrm{nf}}$. \textup{(2)} $\inf_d\Dinf(Y_b/d;b)=0$ and $\sup_d\Dinf(Y_b/d;b)=1$; also $\inf_d\Dinf(\tau_b/d;b)=0$. \textup{(3)} For $x\in\{Y_b,\tau_b\}$ and every coprime $d$, $\operatorname{Dim}_{FS}(x/d;b)=0$ and $x/d\notin K_b$.
+\end{theorem}
+\begin{proof}
+(1) Choose $k$ with $d_{\mathrm F}\mid D_k(b)$ (Lemma~\ref{lem:valuation}), $B=b^{2^k}$, $m=D_k(b)/d_{\mathrm F}$. By \eqref{eq:cancel}, $b^{2^k-1}Y_b/d_{\mathrm F}=mY_B$ and $b^{2^k-1}Y_b/d=mY_B/d_{\mathrm{nf}}$. Passing from radix $b$ to $B=b^{2^k}$ divides $\operatorname{ord}_p(b)$ by $\gcd(\operatorname{ord}_p(b),2^k)$ and preserves its odd part, so no prime of $d_{\mathrm{nf}}$ is dyadic-order for $B$ and Theorem~\ref{thm:nondyadic} in radix $B$ gives the tiling $\nu_{Y_B}^{(d_{\mathrm{nf}})}$. Every prime of $m\mid D_k(b)$ is dyadic-order for $b$, so $\gcd(mb^r,d_{\mathrm{nf}})=1$. For $c$ coprime to $d_{\mathrm{nf}}$, circle multiplication $M_c$ commutes with tiling: $M_c(T_{u,d_{\mathrm{nf}}}(z))=T_{(cu+\lfloor cz\rfloor)\bmod d_{\mathrm{nf}},d_{\mathrm{nf}}}(M_cz)$, and $u\mapsto cu+\lfloor cz\rfloor$ permutes $\Z/d_{\mathrm{nf}}$ for every $z$, so $(M_c)_*\nu^{(d_{\mathrm{nf}})}=((M_c)_*\nu)^{(d_{\mathrm{nf}})}$. Averaging over the $2^k$ phases $c=mb^r$ gives $\nu_{Y_b/d}=\bigl(\tfrac1{2^k}\sum_r(M_{mb^r})_*\nu_{Y_B}\bigr)^{(d_{\mathrm{nf}})}=(\nu_{Y_b/d_{\mathrm F}})^{(d_{\mathrm{nf}})}$, atomless because $\nu_{Y_b/d_{\mathrm F}}$ is, and Step 4 of Theorem~\ref{thm:nondyadic} gives the product formula.
+
+(2) For odd prime $q$ let $N_q=(b^q-1)/(b-1)>q$. If $q\mid N_q$ then $b\equiv1\pmod q$ and $N_q\equiv q\pmod{q^2}$, so $v_q(N_q)\le1$; hence $N_q$ has a prime divisor $p\ne q$, and $\operatorname{ord}_p(b)\in\{1,q\}$ with $1$ excluded ($b\equiv1\pmod p$ would give $N_q\equiv q\not\equiv0$), so $\operatorname{ord}_p(b)=q$ is odd and $>1$: $p$ is not dyadic-order, and there are infinitely many such primes. For $d=p^r$, Theorem~\ref{thm:nondyadic} gives $\Dinf(x/p^r;b)=\Dinf(x;b)/p^r\to0$ for $x=Y_b,\tau_b$. Along $d=D_k(b)$ Theorem~\ref{thm:cancel}(i) gives $\Dinf\to1$; since $\Dinf<1$ (Theorem~\ref{thm:twodigit}) the supremum is $1$ and is not attained. (Countably many denominators cannot fill $[0,1]$.)
+
+(3) A length-$L$ block of quotient digits of $x/d$ is determined by the corresponding block of $x$ and one of $d$ initial remainders, so $p_{x/d}(L)\le d\,p_x(L)$; the subword complexity of $\tau_b$ is $O(L)$ and that of $Y_b$ is at most $p_{\mathrm{TM}}(L+1)$, via the two-bit sliding-block coding of its digits $d_n=1-2t_n+bt_n-t_{n+1}$. So every aligned empirical $L$-block entropy of $x/d$ is at most $\log_bp_{x/d}(L)=o(L)$, and by the upper aligned entropy characterization of finite-state strong dimension \cite[Thm.~5.10]{BHV2005} (\evidence{External input}) $\operatorname{Dim}_{FS}(x/d;b)=0$. Since $\Dinf(x;b)<1$, $x\notin K_b$; as $K_b$ is a subgroup of $\R$ closed under integer multiplication \cite{ProjR6,ProjNote}, $x=d\cdot(x/d)\notin K_b$ forces $x/d\notin K_b$.
+\end{proof}
+
+\begin{remark}[Scope and limitation]\label{rem:limit}
+Theorem~\ref{thm:mixed} is a limitation result of the type recorded as BA-135: neither $\operatorname{Dim}_{FS}=0$, nor zero topological entropy, nor exclusion from $K_b$ gives any uniform lower or upper bound on $\Dinf(x/d;b)$ across the rational multiples of one automatic constant, and binary simple normality is \emph{not} preserved under division by odd $d$: it holds at every non-Fermat-order $d$ (Theorem~\ref{thm:nondyadic}(3)) and fails for $\tau_2/d$ at the eight denominators of Theorem~\ref{thm:cancel}(ii). The limit measure of $\tau_b/d$ for \emph{every} coprime $d$ exists and is atomless by an enlarged-modulus version of Theorem~\ref{thm:nondyadic}, using $E=2(b-1)d$ in \eqref{eq:taud} and a state space with $s$ the odd order of $b^{2^K}$ modulo the coprime part of $E$; this extension is a source-note statement (\evidence{Paper proof} there) not reproduced here, and is not used by the results above.
+\end{remark}
+
+\begin{remark}[The affine relation with $X_2$]\label{rem:X2}
+From \eqref{eq:cancel} and $Y_b=b/(b-1)-2b\tau_b$ one gets $2^{2^k}\tau_2/D_k(2)=2^{2^k-1}/D_k(2)-\tfrac12Y_{2^{2^k}}$, and $2^{2^k-1}/D_k(2)=X_2Y_{2^{2^k}}=X_2-O(2^{-2^k})$ in $\R$. This proximity does \emph{not} imply that the rational $2^{2^k-1}/D_k(2)$ has binary period dividing $2^k$ or agrees with $X_2$ on its first $2^k$ bits: for $k=3$, $D_3(2)=45$ and $2^8\equiv31\not\equiv1\pmod{45}$, and for $k=2$ the fraction $8/3$ begins $1010$ while $X_2=1/Y_2$ begins $1101$. The varying rational offset is why $\sup_d\Dinf(\tau_2/d;2)$ remains open, whereas $Y_2/D_k(2)$ cancels it cleanly.
+\end{remark}
+
+\section{Finite certificates and reproducibility}\label{sec:cert}
+The script \texttt{independent\_check.py} (standard library only; integers and \texttt{Fraction}; no floating-point numbers; no import of the project's own verifier) recomputes every finite quantity used above. For a binary subshift with exactly known cylinder masses it encloses $a_w$ and $b_w$ by exact rationals read off the legal words of length $D$ (outward rounding by $b^{-D}$), computes $g(a_w)$ and $g(b_w)$ from the exact cumulative masses, \emph{certifies} the cylinders attaining $\max g$ and $\min g$ (the certified maximum has lower enclosure above $0$ and above every other upper enclosure, and likewise for the minimum), and checks that the resulting width meets the claimed closed form. Table~\ref{tab:cert} lists what is checked. All items are finite statements; none proves a limit.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{3.9cm}p{9.6cm}@{}}
+\toprule
+Statement & Finite check \\\midrule
+$Y_b$, \eqref{eq:cancel} & Mahler series and $Y_b=b/(b-1)-2b\tau_b$ at $b=2..7$; branch selection for $b=3..59$; enclosures of $Y_2,\tfrac23Y_3,2Y_4-1$ at twelve digits; $b^{2^k-1}Y_b/D_k(b)=Y_{b^{2^k}}$ for $b\le6$, $k\le3$ \\
+Lemma~\ref{lem:tmfloor}, Thm.~\ref{thm:twodigit} & exact desubstitution agrees with prefix counts; $m(L)=1/(3\cdot2^k)$ for $L\le33$; $(\star)$ for $5<L\le33$ ($b=2$) and $2<L\le33$ ($b\ge3$); $b=2$: twelve cylinders, extremes at $b_{11010}$, $a_{00101}$, width in $[0.3501834,0.3501853]$; $b=3..8$, all $27$ digit gaps: extremes at $b_{11},a_{00}$ (first branch, $15$ cases) or $b_{01},a_{10}$ (second branch, $12$ cases) and the law holds \\
+Thm.~\ref{thm:C} & the coding of $\sigma_{\mathrm{RS}}^\infty(A)$ is the Rudin--Shapiro sequence; orders $1,2,3$ and $\{1/32,3/32\}$; floor $1/(8\cdot2^k)$ for $L\le17$; the word $01001011100010\overline{\mathbf a}$ occurs; $F(b_{010010})=11/32$; $b=2$: $36$ cylinders, extremes at $b_{010010}$, $a_{101101}$, width meeting $(797+\rho_2)/8192$; $b=3..7$: sixteen cylinders, extremes $b_{1111}$, $a_{0000}$ and the closed form \\
+Thm.~\ref{thm:D} & block decoding of $\mathbf p$ is $\sigma_{\mathrm{PF}}^\infty(A)$; orders $1,2$ and $\{1/16,3/16\}$; masses are multiples of $2^{-(k+2)}$ with the floor attained, $k=2..4$; factor count $4L$ for $7\le L\le16$; quartic Mahler equation and series (4.3) to $2^{-100}$; $b=2$: $18$ cylinders, extremes $b_{11100}$, $a_{00100}$, width meeting $\tfrac{15}{16}+P_2-P_2^{(-1/3)}$; $b=3..7$: eight cylinders; $R_{2m}\equiv S_m+2\lfloor m/2\rfloor$ for $m\le500$; the $6\times6$ matrix $M$ over $\Z[\omega]$ is annihilated by the stated degree-six polynomial; the integer inequalities $144\cdot7<32^2$, $11^2>37$ \\
+Thm.~\ref{thm:E} & four length-three words and counts agree with $\phi^{-4},\phi^{-3},\phi^{-2},\phi^{-3}$; $b=2..6$: extremes $b_{110}$, $a_{010}$ and width encloses $1-1/b$; Christoffel spikes: $\tfrac23,\tfrac47,\tfrac{16}{31}$ and span $\tfrac{2^{q-1}-1}{2^q-1}$, $D\ge\tfrac{2^{q-1}}{2^q-1}$ for all reduced $p/q$, $q\le14$ \\
+Section~\ref{sec:scaling} & $F_0,F_1$ bijective with strongly connected complete reachable orbits and the commutator identity \eqref{eq:commutator} on every state for $(b,d)=(2,7),(2,13),(3,7),(5,11)$ ($294,1014,294,146410$ states); $v(2n)=F_0(v(n))$, $v(2n+1)=F_1(v(n))$; non-unit $c_j-1$ at $(3,2),(3,14),(2,21),(5,4)$; classification of dyadic-order primes for $b\le7$, $p<200$; tiling commutation (exact); uniform joint law of $(S_n\bmod d,\text{next two digits})$ over $2^{17}$ steps for six non-dyadic $d$ and non-uniform for four Fermat-order $d$ (finite measurement); one-frequencies of $\tau_2/d$ for the eight $d$ within $1/500$ of the table over $2^{15}$ digits (finite measurement); $p_{\tau_2/d}(L)\le d\,p_{\mathrm{TM}}(L)$ for $L\le10$ \\\bottomrule
+\end{tabular}
+\caption{Finite checks in \texttt{independent\_check.py}. The run reports $160{,}329$ assertions and ends with ``all independent checks passed''.}\label{tab:cert}
+\end{table}
+
+\begin{remark}[Interpretation]\label{rem:interp}
+The enclosures of $\Dinf$ for the four sequences have widths between $2\times10^{-6}$ and $2\times10^{-3}$ at depth $16$--$20$; they certify the identity of the extremal cylinders and the numerical value to that accuracy, not the closed form as an exact real number. The closed form itself is supplied by the written proofs. The measurements over $2^{15}$--$2^{17}$ digits describe finite orbits and say nothing about limits beyond consistency with the proved statements.
+\end{remark}
+
+\section{Open problems and what is not claimed}\label{sec:open}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Plateau.} The Lebesgue measure and Hausdorff dimension of $\{\alpha\notin\mathbb Q:\Dinf(x_{\alpha,2};2)=\tfrac12\}$ (Remark~\ref{rem:plateau}).
+\item \textbf{Supremum for $\tau_b/d$.} Whether $\sup_d\Dinf(\tau_b/d;b)=1$ (only $\ge Y_b$ is known; Remark~\ref{rem:X2}).
+\item \textbf{Other automatic constants.} Dichotomies for $\rho_b/d$ and $P_b/d$ in general; only $d=3$, $b=2$, $P_2$ is resolved (Theorem~\ref{thm:D}). Closed forms for general dyadic-order $d_{\mathrm F}$.
+\item \textbf{Normality.} No result here decides full normality of any constant; simple normality of $Y_2,Y_3$ is from earlier work \cite{ProjGF32}, and the normality of $X_b=1/Y_b$ is not treated.
+\item \textbf{Formalization and review.} None of the statements is Lean-verified, and the sources have received only cross-provider AI review.
+\end{enumerate}
+Finite measurements of digit statistics (Section~\ref{sec:cert}) are never used as proofs.
+
+\section{Attribution, priority and review status}\label{sec:attrib}
+\emph{Prior work.} The transcendence of $Y_b$ and $\tau_b$ is Mahler's \cite{Mahler1929} and Dekking's \cite{Dekking1977}; of Sturmian numbers Ferenczi--Mauduit's \cite{FerencziMauduit1997}; of automatic numbers Adamczewski--Bugeaud's \cite{AdamczewskiBugeaud2007}. Exact frequencies of Thue--Morse and Fibonacci measures are Dekking's \cite{Dekking1992}; paperfolding factor counts Allouche's \cite{Allouche1992}; three-distance frequencies Alessandri--Berth\'e's \cite{AlessandriBerthe1998}; the substitution and automaticity background is in \cite{Queffelec2010,AlloucheShallit2003,Lothaire2002}. Extremality of $\tmw$ in the kneading order is Allouche--Cosnard's \cite{AlloucheCosnard1983} and in the lexicographic order of overlap-free words Berstel's \cite{Berstel1994,AlloucheCurrieShallit1998}; this paper's Lemma~\ref{lem:tmext} concerns the lexicographic order on the Thue--Morse \emph{subshift} and is not claimed as new beyond what those results imply. Finite-state strong dimension is from \cite{BHV2005}. Rational approximation of Thue--Morse--Mahler values and distribution modulo one are treated in \cite{Bugeaud2012}, and asymptotics of degree-one Mahler functions in \cite{Coons2020}; neither computes orbit discrepancies.
+
+\emph{What appears new.} A targeted literature check found no earlier statement of the finite-depth extremal-endpoint principle for $\Dinf$, of the exact closed forms for $\tau_b$, $Y_b$, $\rho_b$, $P_b$, $\Phi_b$, of the fixed point $\Dinf(Y_2;2)=Y_2$, or of the Fermat-order dichotomy for $Y_b/d$. \textbf{Priority is provisional.} It rests on a limited search and on no human specialist review, and the claim should be withdrawn or corrected for any earlier source.
+
+\emph{Review status.} The results come from a Phase~42 research note \cite{ProjNote}; a cross-provider AI audit \cite{ProjR6} found it sound with the repairs incorporated here. \textbf{Cross-provider AI review is not independent human peer review.} The author is not aware of any human expert who has checked the proofs. Comments and corrections are welcome at the address on the title page.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

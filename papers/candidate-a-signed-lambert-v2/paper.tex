@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Digit Asymmetry and Simple Nonnormality in Signed Lambert Series},
+  pdfauthor={Christopher Anderson},pdfsubject={Binary and power-of-two digit frequencies of signed Lambert series}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ep}{E_{+}}
+\newcommand{\Eps}{E_{+}^{*}}
+\newcommand{\evidence}[1]{\textsc{#1}}
+\newcommand{\arithref}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\PIN/NormalityChecker/ArithmeticOptimization.lean?plain=1\##1}{#2}}
+\newcommand{\PIN}{20df915da5b16ba7548c9eaa8d7c7234adaefd30}
+\newcommand{\proofref}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\PIN/#1}{#2}}
+\newcommand{\leanref}[3]{\href{https://github.com/eldernos/MathematicsResearch/blob/\PIN/NormalityChecker/#1.lean?plain=1\##2}{#3}}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Digit Asymmetry and Simple Nonnormality\\[2pt]
+in Signed Lambert Series\par}
+\vspace{8pt}
+\makebyline{2.0}{3 December 2026}
+\end{center}
+
+\begin{abstract}
+For an integer $k\ge1$ put $E_+(2^k)=\sum_{n\ge1}(2^{kn}+1)^{-1}$. When this number is expanded as $\sum_m c(m)2^{-km}$, the odd indices $m$ have $c(m)>0$, the indices $m\equiv2\pmod4$ have $c(m)=0$, and the indices divisible by $4$ have $c(m)<0$. This sign asymmetry is invisible to the unsigned Erd\H{o}s--Borwein series. Letting $N\to\infty$ and then $k\to\infty$, every fixed binary word $w$ of length $L$ has frequency tending to $\tfrac23\ind_{w=0^L}+\tfrac13\ind_{w=1^L}$, so the frequency of the digit one tends to $1/3$. The series $E_+(2^k)$ is not simply normal in base two for every $k\ge16$, and the squarefree-index series $E_+^*(2^k)$ is not for every $k\ge15$; at the first open stretches the certified ceilings on the one-frequency are $0.502541799$ ($k=15$) and $0.506904887$ ($k=14$, squarefree), obtained from a virtual-band clamping of displaced marks. The value $E_+(8)$ is not simply normal in any base $2^\ell$ with $\ell\ge4$; the base-$16$ case uses carry prices that depend on the sign of the signed digit. The squarefree value $E_+^*(8)$ is not simply normal in any base $2^\ell$ with $\ell\ge2$. Symmetric prices, period-three asymmetric prices, every family of separate-source termwise prices of any period, and every widening of a single signed unit over several radix blocks are shown unable to decide base eight for $E_+(8)$; a coupled, source-disjoint recoding of packets of negative sources does save a positive amount beyond separate-source prices, but a very small one. The finite signed-digit, carry and clamping identities are verified by the Lean~4 kernel. The asymptotic parts are written proofs using Mertens estimates, a Hal\'asz-type mean-value theorem and exact rational certificates; the one place where the Granville--Soundararajan quantitative form of Hal\'asz's theorem enters is isolated in Section~\ref{sec:gs}. Binary simple normality of $E_+(2^k)$ for $k\le15$ and of $E_+(8)$ in bases $2$, $4$ and $8$ is left open.
+\end{abstract}
+
+\section{Results and scope}
+Write $\mu$ for the M\"obius function, $\tau(m)$ for the number of divisors of $m$, $\omega(m)$ for the number of distinct prime divisors and $v_2(m)$ for the exponent of $2$ in $m$. For an integer $Q\ge2$ put
+\begin{equation}\label{eq:series}
+ E_+(Q)=\sum_{n\ge1}\frac1{Q^n+1},\qquad
+ E_+^*(Q)=\sum_{n\ge1}\frac{\mu(n)^2}{Q^n+1}.
+\end{equation}
+For $x\in[0,1)$ and a radix $b\ge2$ let $d_j(x;b)=\lfloor b^jx\rfloor-b\lfloor b^{j-1}x\rfloor$ be the $j$th digit, $j\ge1$. For a binary word $w$ of length $L$ let
+\[
+ f_w(x;N)=\frac1{N-L+1}\#\{1\le j\le N-L+1:\ d_j(x;2)\cdots d_{j+L-1}(x;2)=w\},
+\]
+and write $f_1^-(x)$ and $f_1^+(x)$ for the lower and upper limits of $N^{-1}\#\{j\le N:d_j(x;2)=1\}$, with $f_0^-=1-f_1^+$. A number is \emph{simply normal} in radix $b$ if each digit has limiting frequency $1/b$. Each of $E_+(2^k)$ and $E_+^*(2^k)$ lies in $(0,1)$.
+
+The unsigned series $E(Q)=\sum_{n\ge1}(Q^n-1)^{-1}$ was introduced by Erd\H{o}s~\cite{Erdos1948}, who proved the irrationality of $E(2)$ by producing arbitrarily long blocks of zeros in its binary expansion. Borwein~\cite{Borwein1991} treated series $\sum(q^n+r)^{-1}$. All earlier unconditional proofs of simple nonnormality that this project had obtained for $E_+(2^k)$ bound the signed-digit weight of the integer approximants. That weight is unchanged when runs of zeros and ones are interchanged, so no argument of that kind can separate the binary one-frequency from $1/2$ (Section~\ref{sec:barriers}). The results below use the actual signs.
+
+\begin{mainthm}[Iterated one-third law]\label{thm:third}
+For every $L\ge1$ and every word $w\in\{0,1\}^L$,
+\[
+ \lim_{k\to\infty}\liminf_{N\to\infty}f_w\bigl(E_+(2^k);N\bigr)
+ =\lim_{k\to\infty}\limsup_{N\to\infty}f_w\bigl(E_+(2^k);N\bigr)
+ =\tfrac23\,\ind_{w=0^L}+\tfrac13\,\ind_{w=1^L}.
+\]
+The order of limits is essential: $N\to\infty$ for each fixed $k$, then $k\to\infty$. In particular the frequency of the digit one converges to $1/3$ and every subsequential limit of the empirical symbolic measures of $E_+(2^k)$ converges weakly, as $k\to\infty$, to $\tfrac23\delta_{0^\infty}+\tfrac13\delta_{1^\infty}$.
+\end{mainthm}
+
+\begin{mainthm}[Binary thresholds]\label{thm:binary}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item For every integer $k\ge16$, $f_0^-(E_+(2^k))>1/2$, so $E_+(2^k)$ is not simply normal in base two. At $k=16$ one has $f_0^-\ge0.500169014$ and the one-frequency enclosure $[0.197430484,\,0.499830986]$. For $k\ge30$, $f_0^-\ge0.525609441$.
+\item For every integer $k\ge15$, $E_+^*(2^k)$ is not simply normal in base two. At $k=15$ the one-frequency enclosure is $[0.203417518,\,0.498229146]$. For $k\ge30$, $f_0^-\ge0.533806333$.
+\item (Open stretches) The upper binary one-frequencies satisfy $f_1^+(E_+(2^{15}))\le0.502541799$ and $f_1^+(E_+^*(2^{14}))\le0.506904887$. Both bounds exceed $1/2$, so neither stretch is decided; descent below $1/2$ would need further reductions of more than $0.002541799$ and $0.006904887$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Power-of-two radices]\label{thm:radix}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $E_+(8)$ is not simply normal in base $2^\ell$ for every $\ell\ge4$. At $\ell=4$ every prefix-limit distribution of base-$16$ digits is at total variation distance greater than $0.009026563$ from the uniform distribution.
+\item $E_+^*(8)$ is not simply normal in base $2^\ell$ for every $\ell\ge2$.
+\item For every $k\ge4$ and every $\ell\ge2$, both $E_+(2^k)$ and $E_+^*(2^k)$ are not simply normal in base $2^\ell$.
+\item $E_+(8)$ is not simply normal in base $256$, and for every $k\ge3$ and $s\ge1$ the number $E_+(2^k)$ is disjunctive and not normal in base $2^s$. These statements have complete kernel-verified proofs.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Barriers and certified savings]\label{thm:barriers}
+For ordinary $E_+(8)$:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item (Symmetric cone) Over the whole continuous cone of position-dependent prices that charge both signs equally, with zero borrow potential, the best normalized margin is strictly negative in bases $2$, $4$, $8$ and $16$.
+\item (Period three) Over all period-three sign-dependent prices with borrow potentials, the best normalized margin in base $8$ lies in $[-0.008442473,-0.008349579]$.
+\item (All periods, octal) Every lower test for base-$8$ digit blocks that charges each source separately by a price depending on its sign, its mark and its bit phase modulo any fixed period, and that holds for every digit string with uniform aligned marginal, certifies at most $98\%$ of the arithmetic budget.
+\item (Coupled recoding) Source-disjoint collective recoding of packets of negative sources of odd mark one, priced by their actual joint positions rather than separately, saves more than $9.1243\times10^{-26}$ price units per octal digit of $E_+(8)$ (more than $1.4\times10^{-23}$ and $5\times10^{-20}$ at stretches $2$ and $1$), which is $450$ times the earlier matching credit $2.01\times10^{-28}$. The result is structural: it proves that separate-source pricing is not optimal. Its size is irrelevant to base eight, because the saving needed is about $0.1182$ price units per octal digit.
+\item (Single-unit minimality) In radix $2^\ell$, $\ell\ge2$, no nonnegative integer price congruent modulo $2^\ell-1$ to the signed bit value can lower the price of a single signed unit, however many radix blocks a replacement of that unit spans. Any saving beyond the phase price vectors must come from coupling several units.
+\end{enumerate}
+At stretches $k=1,2$ a symmetric position-weighted termwise transfer cannot reach any radix $2^\ell$.
+\end{mainthm}
+
+\begin{remark}[What is not claimed]\label{rem:notclaimed}
+No statement here asserts an exact limiting digit frequency for any fixed $k$. In particular it is \emph{not} claimed that $E_+(2^k)$ has one-frequency $1/3$ for any fixed $k$: Theorem~\ref{thm:third} is an iterated limit, and for fixed $k$ the arithmetic only gives enclosures (Table~\ref{tab:thresholds}). A heuristic fixed-stretch Poisson model recorded in the project (Section~\ref{sec:scope}) is conditional on unproved hypotheses, is not used anywhere in this paper, and is not offered as a digit law. Binary simple normality of $E_+(2^k)$ for $1\le k\le15$ (including $E_+(2)$, $E_+(4)$, $E_+(8)$), of $E_+^*(2^k)$ for $k\le14$, and of $E_+(8)$ in bases $2$, $4$ and $8$ is open. Full normality of every constant mentioned is open except where Theorem~\ref{thm:radix}(d) says otherwise.
+\end{remark}
+
+\subsection*{Evidence labels}
+Each result carries one of the project's labels. \evidence{Kernel-verified}: a Lean~4 declaration states exactly the claim; \evidence{Lean-supported paper proof}: finite signed-digit, carry or rational identities used by a written argument are kernel-verified, while the passage from them to the infinite series is a written proof; \evidence{Paper proof}: written proof only; \evidence{Finite certificate}: exact integer or rational computation with outward rounding; \evidence{External input}: a published theorem used as stated. Table~\ref{tab:evidence} locates each theorem. Cross-provider AI review is not independent human peer review, and no part of this manuscript has been refereed by a human specialist.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Result & Evidence & External inputs \\
+\midrule
+Thm.~\ref{thm:third} (GF-176) & Paper proof; coefficient identities and cubic minorant kernel-verified & Mertens estimates only \\
+Thm.~\ref{thm:binary}(a,b) (GF-188, 209, 224) & Lean-supported paper proof; Finite certificate & Mertens; Poisson--Dirichlet limit \cite{Billingsley1972}; no \cite{GS1999} \\
+Thm.~\ref{thm:binary}(c) (GF-274) & Paper proof; Finite certificate; clamping lemma kernel-verified & Mertens; Poisson--Dirichlet limit \cite{Billingsley1972}; no Hal\'asz or \cite{GS1999} \\
+Thm.~\ref{thm:radix}(a) (GF-231) & Lean-supported paper proof; Finite certificate & Hal\'asz \cite{Halasz1968}, with Granville--Soundararajan \cite{GS1999}, Cor.~1, for the least-bit phase law; Mertens; Dirichlet \\
+Thm.~\ref{thm:radix}(b,c) (GF-188, 209) & Lean-supported paper proof; Finite certificate & Mertens; $\ell\ge5$ cases use the least-bit phase law (Hal\'asz \cite{Halasz1968}, \cite{GS1999} Cor.~1) \\
+Thm.~\ref{thm:radix}(d) (GF-66) & Kernel-verified & none \\
+Thm.~\ref{thm:barriers}(a,b) (BA-108, 117) & Paper proof; Finite certificate & as for Thm.~\ref{thm:radix}(a), including \cite{Halasz1968,GS1999} for the phase law \\
+Thm.~\ref{thm:barriers}(c) (BA-118) & Paper proof; Finite certificate (circulation checked in integers); no Lean formalization of the Euler tour & Hal\'asz \cite{Halasz1968} and Granville--Soundararajan \cite{GS1999}, Cor.~1, only through the phase-uniform supply \\
+Thm.~\ref{thm:barriers}(d) (GF-274, GF-252) & Paper proof; Finite certificate; carry inequalities and saving-modulus lemma kernel-verified; earlier matching credit and boundary-flux summation kernel-verified & Mertens estimates and the tagged CRT comparison; no Hal\'asz or \cite{GS1999} input in the saving itself \\
+Thm.~\ref{thm:barriers}(e) (BA-132, GF-274) & Lean-supported paper proof & none \\
+Prop.~\ref{prop:fourier} (GF-274) & Paper proof & Mertens; Poisson--Dirichlet limit; the project's constant-word theorem (no \cite{GS1999}) \\
+Thm.~\ref{thm:spectrum} (GF-191) & Paper proof; Finite certificate & Mertens in progressions; Selberg--Delange \\
+\bottomrule
+\end{tabular}
+\caption{Evidence and external inputs. GF and BA numbers identify entries of the project's result registry and barrier atlas at the pinned checkpoint. Section~\ref{sec:gs} classifies every use of \cite{GS1999}.}\label{tab:evidence}
+\end{table}
+
+\paragraph{Summary of the descent.} The binary thresholds and the radix classification were lowered in stages, recorded in Table~\ref{tab:thresholds}. The original certificate (stage 1) proves the one-third law and the threshold $k\ge78$; the later stages refine the bookkeeping of carries, marks and weights and do not change the mechanism of Section~\ref{sec:third}. This version adds stage 6, a tighter accounting of displaced marks that lowers the ceilings at the open stretches but decides none of them (Section~\ref{sec:clamp}), and the coupled-recoding and single-unit results of Theorem~\ref{thm:barriers}(d,e).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Stage & Registry & $E_+(2^k)$ binary & $E_+^*(2^k)$ binary & $E_+(8)$ radices $2^\ell$ \\
+\midrule
+1 & GF-176 & $k\ge78$ & $k\ge76$ & --- \\
+2 & GF-188 & $k\ge20$ & $k\ge19$ & $\ell\ge12$ \\
+3 & GF-209 & $k\ge17$ & $k\ge15$ & $\ell\ge8$ \\
+4 & GF-224 & $k\ge16$ & $k\ge15$ & $\ell\ge5$ \\
+5 & GF-231 & $k\ge16$ & $k\ge15$ & $\ell\ge4$ \\
+6 & GF-274 & ceilings only & ceilings only & --- \\
+\bottomrule
+\end{tabular}
+\caption{Descent of the simple-nonnormality thresholds. For $E_+^*(8)$ the radices were $\ell\ge4$ (GF-188) and $\ell\ge2$ (GF-209). The latest certified upper ceilings on the binary one-frequency at the first open stretches are $0.502541799$ for $E_+(2^{15})$ and $0.506904887$ for $E_+^*(2^{14})$ (stage 6, GF-274, superseding $0.502700256$ and $0.507045813$ of GF-252 and the earlier $0.504140030$ and $0.507244057$ of GF-231); both exceed $1/2$. Stage 6 changes no threshold.}\label{tab:thresholds}
+\end{table}
+
+\section{Exact signed coefficients}\label{sec:coeff}
+Geometric expansion of each denominator gives, for $k\ge1$,
+\begin{equation}\label{eq:coeff}
+ E_+(2^k)=\sum_{m\ge1}c(m)\,2^{-km},\qquad c(m)=\sum_{t\mid m}(-1)^{t-1},
+\end{equation}
+since $(2^{kn}+1)^{-1}=\sum_{r\ge1}(-1)^{r-1}2^{-knr}$ and the double series converges absolutely.
+
+\begin{proposition}[Signed coefficients]\label{prop:coeff}
+Write $m=2^au$ with $u$ odd. Then $c(m)=(1-a)\tau(u)$. Hence $c(m)=\tau(m)>0$ for odd $m$, $c(m)=0$ for $m\equiv2\pmod4$ and $c(m)=-(a-1)\tau(u)<0$ for $4\mid m$. Equivalently
+\[
+ c(m)=\tau(m)\,\ind_{2\nmid m}-\tau(m/4)\,\ind_{4\mid m}.
+\]
+For the squarefree series, $E_+^*(2^k)=\sum_mc^*(m)2^{-km}$ with $c^*(m)=2^{\omega(u)}$ for $a=0$, $c^*(m)=0$ for $a=1$ and $c^*(m)=-2^{\omega(u)+1}$ for $a\ge2$.
+\end{proposition}
+\begin{proof}
+The divisors of $m$ are $2^jd$ with $0\le j\le a$ and $d\mid u$. The odd ones ($j=0$) contribute $+\tau(u)$ and the even ones contribute $-a\tau(u)$. For the squarefree series $c^*(m)=\sum_{n\mid m,\ \mu(n)\ne0}(-1)^{m/n-1}$. Write $n=n_2d$ with $n_2\in\{1,2\}$ and $d\mid u$ squarefree. If $a=0$ then $n_2=1$ and every term is $+1$. If $a=1$ the terms with $n_2=1$ and $n_2=2$ cancel in pairs. If $a\ge2$ then $m/n$ is even for both $n_2$, so every term is $-1$ and there are $2\cdot2^{\omega(u)}$ of them.
+\end{proof}
+The ordinary statements are \evidence{kernel-verified}: \leanref{SignedLambertAsymmetry}{L44}{\texttt{coefficient\_\allowbreak{}valuation}}, \leanref{SignedLambertAsymmetry}{L52}{\texttt{coefficient\_\allowbreak{}decomposition}}, and the three sign lemmas \texttt{coefficient\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}odd}, \texttt{coefficient\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}mod\_\allowbreak{}four}, \texttt{coefficient\_\allowbreak{}neg\_\allowbreak{}of\_\allowbreak{}four\_\allowbreak{}dvd}. The squarefree formula is a short written proof; both formulas are replayed exactly for $m\le3000$ by the script \texttt{checks/replay\_\allowbreak{}certificates.py}.
+
+For a source index $m$ with $c(m)\ne0$ write $c(m)=s\,2^{v}U$ with $s=\pm1$, $U$ odd and positive, $v=v_2(|c(m)|)$. The source contributes $sU\,2^{-q(m)}$ with its \emph{true column} $q(m)=km-v$. Positive sources have density $1/2$ among the indices, negative sources density $1/4$, and the remaining quarter are silent. Throughout, an \emph{atom} is a pair $(sU,q)$ and $x=\sum_i s_iU_i2^{-q_i}$.
+
+\section{Carries of signed expansions}\label{sec:carry}
+The second ingredient is an exact description of how a difference of two nonnegative expansions reads out in binary.
+\begin{proposition}[Digit identity]\label{prop:digit}
+Let $p_j,m_j\in\mathbb Z_{\ge0}$ and let $P_j=\sum_{n>j}p_n2^{j-n}$, $M_j=\sum_{n>j}m_n2^{j-n}$ be convergent, so $2P_j=p_{j+1}+P_{j+1}$ and $2M_j=m_{j+1}+M_{j+1}$. For $Z=P_0-M_0\in[0,1)$ put $C_j=\lfloor P_j-M_j\rfloor$. Then $C_0=0$ and for every $j\ge1$
+\[
+ d_j(Z;2)=p_j-m_j+C_j-2C_{j-1},\qquad
+ -\lfloor M_j\rfloor-\ind_{P_j<M_j}\le C_j\le\lfloor P_j\rfloor-\ind_{P_j<M_j}.
+\]
+\end{proposition}
+\begin{proof}
+Since $2^jZ=\sum_{n\le j}(p_n-m_n)2^{j-n}+(P_j-M_j)$ and the sum is an integer $A_j$ with $A_j=2A_{j-1}+p_j-m_j$, we get $\lfloor2^jZ\rfloor=A_j+C_j$ and $d_j=\lfloor2^jZ\rfloor-2\lfloor2^{j-1}Z\rfloor=p_j-m_j+C_j-2C_{j-1}$. For the bounds on $C_j$ distinguish $P_j\ge M_j$, where $0\le P_j-M_j\le P_j$, from $P_j<M_j$, where $P_j-M_j<0$ and $P_j-M_j\ge-M_j>-\lfloor M_j\rfloor-1$.
+\end{proof}
+The identity and the floor bounds are \evidence{kernel-verified} for arbitrary real tails satisfying the recurrences: \leanref{SignedBorrowClosure}{L91}{\texttt{signed\_\allowbreak{}digit\_\allowbreak{}succ}} and \leanref{SignedBorrowClosure}{L25}{\texttt{floor\_\allowbreak{}sub\_\allowbreak{}bounds}}. Summing over a prefix gives exact lower bounds for the zero and one counts with both endpoint carries retained; with $\mathrm{pRaw}_j=p_j$, $\mathrm{mRaw}_j=m_j$ the kernel-verified \leanref{SignedBorrowClosure}{L122}{\texttt{signed\_\allowbreak{}prefix\_\allowbreak{}conservation}} reads
+{\small\begin{multline*}
+ \sum_{j<N}\ind_{P_{j+1}\ge M_{j+1}}+\sum_{j<N}d_{j+1}(M_0)-\sum_{j<N}p_{j+1}\
+ {}+2(\lfloor M_0\rfloor-\lfloor M_N\rfloor)+2(\lfloor Z\rfloor-\lfloor P_N-M_N\rfloor)\le\sum_{j<N}\bigl(1-d_{j+1}(Z)\bigr),
+\end{multline*}}
+{\small\begin{multline*}
+ \sum_{j<N}\ind_{P_{j+1}<M_{j+1}}+\sum_{j<N}d_{j+1}(P_0)-\sum_{j<N}m_{j+1}\
+ {}+2(\lfloor P_0\rfloor-\lfloor P_N\rfloor)+2(\lfloor P_N-M_N\rfloor-\lfloor Z\rfloor)\le\sum_{j<N}d_{j+1}(Z).
+\end{multline*}}
+In words: a zero is forced at each column where the positive tail dominates, a one where the negative tail dominates, and the raw unit counts are charged against them. These are the finite statements behind the one-frequency enclosures of Theorem~\ref{thm:binary}.
+
+\section{The one-third law}\label{sec:third}
+\subsection{A deterministic lemma}
+\begin{lemma}[An isolated atom forces a constant word]\label{lem:force}
+Let $x=\sum_is_iU_i2^{-q_i}$ be absolutely convergent with $s_i=\pm1$, $U_i$ odd positive integers and $q_i\ge1$ integers. Fix an atom $i_0$, an integer $L\ge1$ and $h\ge\lfloor\log_2U_{i_0}\rfloor+L$ with $j:=q_{i_0}-h\ge1$. Suppose that no other atom has $q_i\in[j,q_{i_0}]$ and that the far tail satisfies $\sum_{q_i>q_{i_0}}U_i2^{-(q_i-q_{i_0})}<\tfrac12$. Then $d_j(x;2)\cdots d_{j+L-1}(x;2)=0^L$ if $s_{i_0}=+1$ and $=1^L$ if $s_{i_0}=-1$.
+\end{lemma}
+\begin{proof}
+Multiply by $2^{j-1}$. Atoms with $q_i\le j-1$ contribute integers. By hypothesis the only remaining atoms are $i_0$ and those with $q_i>q_{i_0}$, so modulo one
+\[
+ 2^{j-1}x\equiv2^{-h-1}\bigl(s_{i_0}U_{i_0}+\delta\bigr),\qquad|\delta|<\tfrac12 .
+\]
+Since $U_{i_0}+\tfrac12<2^{\lfloor\log_2U_{i_0}\rfloor+1}$, the quantity $y=2^{-h-1}(U_{i_0}\pm\delta)$ lies in $(0,2^{-L})$, so the fractional part of $2^{j-1}x$ is $y\in[0,2^{-L})$ if $s_{i_0}=+1$ and $1-y\in(1-2^{-L},1)$ if $s_{i_0}=-1$. The first $L$ digits are $0^L$, respectively $1^L$.
+\end{proof}
+Distinct pairs $(i_0,h)$ produce distinct start positions $j$ when the isolation hypothesis is imposed on a window that also covers the shifts, so forced words never overlap in their first digit; this injectivity is what allows forced events to be counted by summing probabilities.
+
+\subsection{Why one third}
+For $m$ with $c(m)\ne0$ the column $q(m)=km-v_2(c(m))$ is, away from a bounded periodic correction in the primes $\le P$, equal to $km-\omega_{(P,z]}(m)-\omega_{>z}(m)$: each prime dividing $m$ exactly once doubles $\tau$ and moves the source one column to the left. Short-range fluctuations of $\omega$ have variance of order $\log\log m$, so after dividing by $k$ the arrival columns of positive and negative sources behave as independent point processes with intensities $\lambda_+=1/(2k)$ and $\lambda_-=1/(4k)$ per column. In a model with exactly independent Poisson arrivals, a positive source at column $q_0$ and horizon $h$ forces a zero by Lemma~\ref{lem:force} with probability about $e^{-3h/(4k)}$ (no competitor of either sign in $h$ columns), so the zero density is about
+\[
+ \sum_{h\ge1}\lambda_+e^{-3h/(4k)}\ \longrightarrow\ \frac12\cdot\frac43=\frac23,
+\]
+and the one density, from negative sources, is $\lambda_-\cdot\frac{4k}3=\frac13$. The ratio $\lambda_-/(\lambda_++\lambda_-)=1/3$ is the probability that the nearest source below a given column is negative. The theorem makes this computation rigorous in the stated order of limits.
+
+\subsection{The proof structure of Theorem~\ref{thm:third}}
+The argument has five steps. Steps (i) and (ii) are as above; the other steps are the \evidence{paper proof} of the project's \proofref{notes/phase36/w1-eplus-simple-nonnormality-gemini.md}{Phase~36 note} (the ledger lists every pinned source).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item \emph{Good sources.} Fix a prime cutoff $P$ and exponent caps $e_p$ for $p\le P$, and a cutoff $z=M^\beta$ for the middle primes. A source $m\le M$ is \emph{good} if its valuations at $p\le P$ respect the caps, $m\not\equiv2\pmod4$, it is squarefree above $P$ and the product of its prime divisors in $(P,z]$ is at most $M^\gamma$. For good $m$ one has $c(m)=U_+(m_{\le P})2^{V_0(m)+\omega_{(P,z]}(m)+\omega_{>z}(m)}$ with $V_0$ depending only on $m\bmod\prod_{p\le P}p^{e_p+1}$, so the true column is $q(m)=q_0(m)-\omega_{>z}(m)$ with the computable \emph{nominal column} $q_0(m)=km-\omega_{(P,z]}(m)-V_0(m)$.
+\item \emph{Deterministic forcing} (Lemma~\ref{lem:force}), with the omitted large primes $\omega_{>z}$ absorbed by a safe-gap parameter, and a bound on the contribution of non-good sources by the linear exception budget (the odd-part majorant $\sum_{m\le X}|U_+(m)|\le H_0X$, $H_0\le3.4636$).
+\item \emph{Local Gaussian factorial moments.} For $J\le J_{\max}$ distinct good sources at prescribed columns in a window of length $O(k)$, the number of $J$-tuples has the factorial moment of the independent model up to a factor $1+O(\eta)$, with $\eta$ arbitrarily small after fixing the parameters in the order below. The proof applies the central limit comparison for $\omega_{(P,z]}$ conditioned on the first $J$ shifts, a Cram\'er bound for the tails, and a two-sided Bonferroni sieve over the Chinese remainder theorem; the only prime estimates are the Mertens estimates $\sum_{p\le y}p^{-1}=\log\log y+B+O(1/\log y)$ and $\sum_{p\le y}(\log p)/p=\log y+O(1)$.
+\item \emph{Bonferroni inversion.} The odd-degree polynomial $B_{2r-1}(X)=\sum_{j=0}^{2r-1}\frac{(-1)^j}{j!}X^{\underline j}$ satisfies $B_{2r-1}(0)=1$ and $B_{2r-1}(n)=-\binom{n-1}{2r-1}\le0$ for $n\ge1$, so $B_{2r-1}(X)\le\ind_{X=0}$. Applying it to the number $X$ of competitors in the isolation window and using step (iii) bounds from below the number of isolated sources of each sign.
+\item \emph{Limits.} Parameters are chosen in this order, none depending on $N$: $T$ with $e^{-3T/4}$ small; $r$ with $(3T/4)^{2r+1}/(2r+1)!$ small; the sieve and prime parameters; $\Delta$; and finally $k_0(L,\varepsilon)$. For $k\ge k_0$ and $N\to\infty$,
+\[
+ \liminf_N f_{0^L}\ge\tfrac23\int_0^{3T/4}\sum_{j=0}^{2r-1}\tfrac{(-t)^j}{j!}\,dt-O(\varepsilon)\ge\tfrac23-\varepsilon,
+\]
+and the same computation with the negative class, whose density is half that of the positive class, gives $\liminf_Nf_{1^L}\ge\tfrac13-\varepsilon$. Since $\sum_wf_w=1$, the two lower bounds force $\limsup_Nf_{0^L}\le\tfrac23+\varepsilon$, $\limsup_Nf_{1^L}\le\tfrac13+\varepsilon$ and $\limsup_Nf_w\le2\varepsilon$ for every other $w$.
+\end{enumerate}
+The same method also gives the dyadic-rational spectrum: for every dyadic rational $p/2^r\in(0,1)$ there is an integer combination $\sum_jc_jE(2^{2^jk})$ whose binary one-frequency tends to $p/2^r$ as $k\to\infty$ (GF-176; iterated limit, same labels). Section~\ref{sec:spectrum} gives a statement for real proportions.
+
+\paragraph{Evidence.} Theorem~\ref{thm:third} is a \evidence{paper proof} whose only external analytic input is the pair of Mertens estimates; the Selberg-type upper sieve and the lower Bonferroni band are proved in the source note. The Lean library certifies Proposition~\ref{prop:coeff} for ordinary coefficients and the integral inequality of Section~\ref{sec:cubic}. The full chain from the coefficients to the theorem has not been formalized.
+
+\subsection{The explicit threshold \texorpdfstring{$k\ge78$}{k >= 78}}\label{sec:cubic}
+For the simple-nonnormality conclusion at a definite $k$ one replaces $B_{2r-1}$ by a low-degree minorant of $\ind_{X=0}$ and keeps explicit losses. Put $p_3(n)=(1-n)(5n-17)^2/289$. Then $p_3(0)=1$ and $p_3(n)\le0$ for all integers $n\ge1$, and
+\[
+ p_3(n)=1-n+\tfrac{120}{289}\,n(n-1)-\tfrac{25}{289}\,n(n-1)(n-2).
+\]
+With the factorial moments replaced by powers this gives the cubic $Q_3(t)=1-t+\tfrac{120}{289}t^2-\tfrac{25}{289}t^3$, and
+\[
+ \tfrac23\int_0^{191/100}Q_3(t)\,dt=\frac{3526006879}{6936000000}>\tfrac12 .
+\]
+Both the minorant property and this exact value are \evidence{kernel-verified}: \leanref{SignedLambertAsymmetry}{L102}{\texttt{p3\_\allowbreak{}minorant}} and \leanref{SignedLambertAsymmetry}{L117}{\texttt{Q3\_\allowbreak{}integral}}. The number $0.50836\ldots$ exceeds $1/2$ by $0.0083$. After subtracting the finite-$k$ losses (short gaps, far tails, omitted primes, sieve error), certified with outward-rounded rational arithmetic, the zero frequency stays above $1/2$ for all $k\ge78$ (ordinary) and $k\ge76$ (squarefree), with $f_1^+\le0.499198$ at $k=78$. This was the first unconditional proof of binary simple nonnormality for the signed series; it is a \evidence{Lean-supported paper proof} with a \evidence{Finite certificate}.
+
+\section{Descent of the binary threshold}\label{sec:descent}
+Three refinements lower $78$ to $16$. Each keeps the isolation mechanism of Lemma~\ref{lem:force} and improves the accounting of what an isolated source and its neighbours do.
+
+\emph{Carry conservation (stage 2).} Instead of discarding the digits near a competing source, Proposition~\ref{prop:digit} and its prefix form retain the positive and negative tails exactly. The one-source stick-breaking law of the omitted primes (the Poisson--Dirichlet$(1)$ limit \cite{Billingsley1972}) gives rigorous enclosures of the omitted-prime displacement, and a binary-popcount Euler product bounds the raw unit density by $C_{s_2,\mathrm{odd}}\le1.177436$. The outcome is $f_0^-\ge0.500740$ for $20\le k\le29$ and $f_0^-\ge0.525609$ for $k\ge30$, and $k\ge19$ for the squarefree series (GF-188).
+
+\emph{Marks and opponents (stage 3).} Positive sources are separated by the exact odd mark $U\in\{1,3,5\}$, whose subpopulations have exactly computable masses, and for the squarefree series by a three-tag inequality that handles two small opponents. This reaches $k\ge17$ ordinary and $k\ge15$ squarefree (GF-209).
+
+\emph{Marked three-tag selector (stage 4).} A linear penalty for the residual load, $\frac{2P}{1-A}+2z\ge1$ for $A=1/n$ and $P=\sum_{i<j}x_ix_j$ (for loads $x_i\le A$ and residual load $z$ with total at least one), and a companion bound that keeps both visible bits of the thinned negative marks $3$ and $5$, reach $k\ge16$ with margin $1.69\times10^{-4}$ in $f_0^-$ at $k=16$ (GF-224). At $k=15$ and squarefree $k=14$ the same arguments leave ceilings $0.502700256$ and $0.507045813$ on $f_1^+$ (GF-252), still above $1/2$; these are not decided. Stage 6 (Section~\ref{sec:clamp}) lowers them to $0.502541799$ and $0.506904887$, still above $1/2$.
+
+All of Section~\ref{sec:descent} has the labels of Theorem~\ref{thm:binary}: finite carry identities are \evidence{kernel-verified}; the sieve comparisons, mark masses and selector inequalities are \evidence{paper proofs}; every numerical constant is a \evidence{finite certificate} in exact rational arithmetic.
+
+\section{Virtual-band clamping at the open stretches}\label{sec:clamp}
+Stage 6 (GF-274) concerns the two first open binary stretches, $k=15$ for $E_+(2^k)$ and $k=14$ for $E_+^*(2^k)$. It sharpens the accounting of a source that the nominal comparison displaces out of the band in which its packet is recovered. It lowers the certified ceilings; it does not decide either stretch.
+
+\paragraph{Loads and a displacement lemma.} For an odd mark $n$ whose least bit lies at distance $h>0$ to the right of a cut, let $x_n(h)=(n\bmod2^h)/2^h$, clipped at the inherited cap ($3/4$ for the ordinary family, $1/2$ for the squarefree family), and $L_n=\sum_hx_n(h)$. For the squarefree companion the only mark is $n=1$, so $x_1(h)=2^{-h}$ for $h\ge1$ and $x_1(h)=0$ for $h\le0$.
+
+\begin{lemma}[Displacement]\label{lem:disp}
+For every odd $n\ge1$, $h\ge1$ and $d\ge0$, $x_n(h+d)\ge2^{-d}x_n(h)$. Consequently, if a source has actual position $q$ and virtual position $q'$ with $|q-q'|\le d$, then $\sum_j\min\bigl(x_n(q-j),x_n(q'-j)\bigr)\ge2^{-d}L_n$.
+\end{lemma}
+\begin{proof}
+Reducing modulo $2^{h+d}$ instead of $2^h$ cannot decrease the residue, so $(n\bmod2^{h+d})/2^{h+d}\ge(n\bmod2^h)/2^{h+d}$; clipping at a cap $c$ preserves the inequality because $c\ge2^{-d}c$. If $q'\ge q$ every term of the sum is at least $2^{-d}x_n(q-j)$; if $q'<q$ every term is at least $2^{-d}x_n(q'-j)$ by the same inequality with the roles exchanged. Both sums over $j$ equal $L_n$.
+\end{proof}
+
+\begin{lemma}[Clamping preserves dyadic coins]\label{lem:clamp}
+For integers $q,q',j$ let $\lambda(h)=2^{-h}$ for $h>0$ and $\lambda(h)=0$ otherwise. Then $\min(\lambda(q-j),\lambda(q'-j))=2^{j-\max(q,q')}$ if $j<\min(q,q')$ and $0$ otherwise. In particular the clamped load of a mark-one source is either $0$ or $2^{-r}$ for some $r\ge1$.
+\end{lemma}
+\begin{proof}
+For $j<\min(q,q')$ both arguments are positive and the smaller value belongs to the larger distance $\max(q,q')-j$; otherwise one of the two loads is zero.
+\end{proof}
+Both lemmas are finite statements and Lemma~\ref{lem:clamp} is \evidence{kernel-verified}: \arithref{L1302}{\texttt{mark\_\allowbreak{}one\_\allowbreak{}clamp\_\allowbreak{}exact}} and \arithref{L1322}{\texttt{mark\_\allowbreak{}one\_\allowbreak{}clamp\_\allowbreak{}dyadic}} (the latter is the dyadic-coin alphabet statement). The second matters because the sharper residual penalty $C_0=1+\sum_{h=1}^{12}(2^h-1)^{-1}+2\cdot2^{-12}<2.6070$ that the squarefree companion uses, in place of the general value $3$ for a cap of $1/2$, is valid only when every retained load is a dyadic coin. The project's first write-up of stage 6 reused that penalty without checking this hypothesis; the cross-provider review caught the omission and Lemma~\ref{lem:clamp} supplies the check.
+
+\paragraph{The comparison.} The nominal comparison fixes, for each retained source, a band of allowed relative shifts. A source whose actual omitted-prime count $W$ puts it outside that band used to receive no credit. Stage 6 assigns it the virtual shift $W'$, obtained by clamping $W$ to $[1,r_n]$ on a nominally retained site, keeps the lesser of the actual and virtual clipped loads at each cut, and by Lemma~\ref{lem:disp} recovers at least $2^{-|W-W'|}L_n$ of the load that was lost. The virtual shift is constant over the source, so the retained pair costs are bounded by the earlier monotone pair kernel evaluated at virtual positions. In the ordinary comparison the bands are $r_0=7$, in the squarefree comparison $r_0=6$, with the best choice among $r_0-2,r_0-1,r_0$ made for each mark (two of the $26$ thinned ordinary rates through mark $63$ choose $6$ and the rest choose $7$; the squarefree unit chooses $6$). A second gain comes from the shorter bands themselves: removing $(r_0-r_n)+(r_0-r_m)$ allowed shifts from the pair envelope of marks $n,m$ lowers it by at least $(r_0-r_n)\max_dk_{nm}(d)$ plus the same for $m$, where $k_{nm}(d)=\sum_hK(x_n(h),x_m(h+d))$ and $K(x,y)=\min\bigl(1,xy[(1-x)^{-1}+(1-y)^{-1}]\bigr)$. All distribution functions of the omitted-prime displacement are certified with outward rounding on a mesh of $1024$, from Billingsley's prime-factor limit \cite{Billingsley1972} and Mertens estimates. No Hal\'asz-type input and no \cite{GS1999} is involved.
+
+\begin{proposition}[Stage 6]\label{prop:stage6}
+$f_1^+(E_+(2^{15}))\le0.502541799$ and $f_1^+(E_+^*(2^{14}))\le0.506904887$.
+\end{proposition}
+This is a \evidence{paper proof} with \evidence{finite certificates}, plus the kernel-verified Lemma~\ref{lem:clamp}. The signed-floor selector turns each reduction of the companion carry debit into an equal reduction of the ceiling. The reductions relative to GF-252 are $0.000158457$ and $0.000140926$. An independent recomputation by the reviewing model, directly from the selector baselines, reproduced both baselines, both new ceilings and slightly smaller direct values, $0.502537394$ and $0.506904886$, so the stated ceilings are valid but not tight for this method. Strict descent below $1/2$ would need an upper bound on the actual integrated pair cost smaller by more than the remaining margin; the nominal pair envelope still allows a different worst relative displacement at each nominal separation.
+
+\section{Radix floors and signed prices}\label{sec:radix}
+Simple normality in base $2^\ell$ forces uniform frequency of all $\ell$-bit blocks, hence a lower bound on the number of signed units needed to represent the integer prefixes. When the arithmetic of the series gives a smaller supply of units, the number is not simply normal in that radix.
+
+\subsection{Normalization and the borrow structure}
+A \emph{signed unit} is $\pm2^t$. Give each phase $i\in\mathbb Z/\ell$ and each sign $\sigma\in\{+,-\}$ a price $\pi_\sigma(i)\ge0$ with $\pi_\sigma(i+1)\le2\pi_\sigma(i)$ cyclically (the \emph{carry inequality}).
+
+\begin{lemma}[Normalization]\label{lem:norm}
+Every finite multiset of signed units is equal in value to a set of signed units with distinct positions, at most one unit per position, and no greater total price.
+\end{lemma}
+\begin{proof}
+If two units occupy position $t$ with opposite signs, delete both. If both have sign $\sigma$, replace them by one unit $\sigma2^{t+1}$, whose price is $\pi_\sigma(t+1)\le2\pi_\sigma(t)$. The number of units decreases at each step.
+\end{proof}
+This is \evidence{kernel-verified}. The declarations are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item \leanref{JointArithmeticFrontiers}{L41}{\texttt{asymmetric\_\allowbreak{}signed\_\allowbreak{}normalization}} (arbitrary finite multisets);
+\item \leanref{JointArithmeticFrontiers}{L87}{\texttt{periodic\_\allowbreak{}asymmetric\_\allowbreak{}signed\_\allowbreak{}normalization}} (periodic prices);
+\item \texttt{periodic\_\allowbreak{}weighted\_\allowbreak{}signed\_\allowbreak{}normalization} in \texttt{FrontierEscape.lean} (equal prices for both signs).
+\end{itemize}
+
+\begin{lemma}[Borrow structure]\label{lem:borrow}
+Let $A$ be an integer with normalized signed digits $\epsilon_t\in\{-1,0,1\}$ and let $a_t$ be its binary digits (two's complement for negative $A$). Then there are $b_t\in\{0,1\}$ with $\epsilon_i=a_i+b_i-2b_{i+1}$ for all $i$.
+\end{lemma}
+\begin{proof}
+Let $S_i=\sum_{t<i}\epsilon_t2^t$ and $R_i=A\bmod2^i\in[0,2^i-1]$. Then $S_i\equiv R_i\pmod{2^i}$ and $|S_i|\le2^i-1$, so $S_i-R_i\in(-2^{i+1},2^i)$ is a multiple of $2^i$, hence $0$ or $-2^i$. Put $S_i-R_i=-b_i2^i$. Subtracting the relations for $i$ and $i+1$ gives $\epsilon_i2^i=a_i2^i+b_i2^i-b_{i+1}2^{i+1}$.
+\end{proof}
+This is \evidence{kernel-verified} (\leanref{JointArithmeticFrontiers}{L102}{\texttt{signed\_\allowbreak{}suffix\_\allowbreak{}borrow}}). The $b_i$ are the \emph{borrow states}.
+
+\subsection{Block floors}
+Fix prices $(\pi_+,\pi_-)$ of period $\ell$ and a borrow potential $h\in\mathbb Z$. For an $\ell$-bit block $a$ define its \emph{free-end cost}
+{\small\[
+ g(a)=\min\Bigl\{\sum_{i=0}^{\ell-1}\pi(\epsilon_i,i)+h\,(b_\ell-b_0)\Bigr\},\qquad \epsilon_i=a_i+b_i-2b_{i+1}\in\{-1,0,1\},
+\]}
+where $\pi(1,i)=\pi_+(i)$, $\pi(-1,i)=\pi_-(i)$ and $\pi(0,i)=0$, and the minimum is over $b_0,\dots,b_\ell\in\{0,1\}$ with both ends free. The \emph{floor} is the uniform mean $\kappa=2^{-\ell}\sum_ag(a)$. The potential terms telescope between adjacent blocks (\texttt{carry\_\allowbreak{}potential\_\allowbreak{}telescopes}), so summing $g$ over the aligned blocks of a long prefix bounds the cost of any normalized signed representation from below up to a bounded endpoint error. The minimum is computed exactly by a two-state dynamic program (\texttt{asymmetric\_\allowbreak{}carry\_\allowbreak{}minima\_\allowbreak{}exact}, \texttt{asymmetric\_\allowbreak{}free\_\allowbreak{}end\_\allowbreak{}minimum}, \evidence{kernel-verified}).
+
+\begin{proposition}[Exact kernel-verified floors]\label{prop:floors}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Unit prices (canonical nonadjacent form), mean free-end cost per bit, i.e.\ divided by $\ell$: $\kappa(2)=\kappa(3)=\tfrac14$ and $\kappa(4)=\tfrac9{32}$, from the block totals $2$, $6$, $18$ (\leanref{SignedBorrowClosure}{L343}{\texttt{naf\_\allowbreak{}block\_\allowbreak{}floors}}). The project also certifies $\kappa(12)=2579/8192$ by exhaustive enumeration, and superadditivity of $\ell\kappa(\ell)$ extends the bound $1/4$ to all $\ell\ge2$.
+\item Position-weighted symmetric floors: weights $(1,1,2,2,2)$, $(1,1,2,2,2,2)$ and $(1,1,2,2,2,2,2)$ give $19/64$, $49/160$ and $119/384$, and $(1,2,3,4,4)$ gives $33/112$ (\leanref{FrontierEscape}{L1410}{\texttt{weighted\_\allowbreak{}block\_\allowbreak{}floors}}, \leanref{FrontierEscape}{L1422}{\texttt{weighted\_\allowbreak{}block\_\allowbreak{}floor\_\allowbreak{}base32\_\allowbreak{}opt}}), each normalized by the total weight.
+\item Sign-dependent hexadecimal floor: with $\pi_+=(2,1,2,1)$, $\pi_-=(1,2,4,2)$ and $h=-1$ the free-end costs of the sixteen hexadecimal digits $0,\dots,F$ are
+\[
+ 0,2,1,3,2,4,3,2,1,3,2,4,3,2,1,0,
+\]
+with exact uniform mean $33/16$ (\leanref{JointArithmeticFrontiers}{L214}{\texttt{hexadecimal\_\allowbreak{}block\_\allowbreak{}costs}}, \leanref{JointArithmeticFrontiers}{L221}{\texttt{hexadecimal\_\allowbreak{}uniform\_\allowbreak{}block\_\allowbreak{}floor}}). Both price vectors satisfy the carry inequality.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The transfer theorem}
+\begin{proposition}[Radix transfer]\label{prop:transfer}
+Let $x=\sum_mc(m)2^{-km}\in(0,1)$ with $|c(m)|\le m+1$, and fix $\ell\ge1$, prices and a potential as above. Let $B$ be an upper bound for the limsup of the price of a minimal signed-unit representation of the active sources with column at most $N$, divided by $N/\ell$ (the \emph{arithmetic cost per block}). If $x$ is simply normal in base $2^\ell$ then $\kappa\le B$.
+\end{proposition}
+\begin{proof}
+For $N=\ell M$ the integer $A_N=\lfloor2^Nx\rfloor$ differs from $\sum_{km\le N}c(m)2^{N-km}$ by $O(N)$, since $|c(m)|\le m+1$, and an $O(N)$ integer has a signed representation with $O(\log N)$ units. The union of unit representations of the individual sources and this correction represents $A_N$. By Lemma~\ref{lem:norm} it normalizes without increasing the price, and by Lemma~\ref{lem:borrow} the price of the result is at least the sum of the free-end block costs of the $M$ aligned blocks of $A_N$, up to a bounded term from the potential. Under simple normality in base $2^\ell$ the empirical block distribution tends to uniform, so the mean block cost tends to $\kappa$.
+\end{proof}
+The transfer is \evidence{Lean-supported}: the normalization, the borrow structure, the dynamic program, the telescoping and the finite floors are kernel-verified; the passage from the integer $A_N$ to the infinite series, and the arithmetic cost $B$, are written proofs. The cost $B$ is the sum over sources, by sign and by exact odd mark $U$, of the minimal price of the signed unit expansion of $sU\,2^{-q}$ at the phase of its least bit. The one-source phase law needed here is: for every fixed sign, mark and $\ell$, the residue of $q(m)=km-v_2(c(m))\bmod\ell$ is asymptotically uniformly distributed over the indices carrying that mark. This is a theorem about the mean values of the bounded multiplicative functions $z^{v_2(\tau(n))}$ ($z^\ell=1$, $z\ne1$), twisted by Dirichlet characters, and is obtained from the quantitative Hal\'asz theorem \cite{Halasz1968,GS1999}: the primes in the identity residue class force the Hal\'asz distance to diverge, and a $d$th-power argument handles the twist by $p^{-iy}$.
+
+\subsection{Proof of Theorem~\ref{thm:radix}}
+\emph{Part (d)} is the complete kernel-verified development of \texttt{Base256Lambert.lean}, with no external input beyond Lean's Mathlib. Its declarations are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item \leanref{Base256Lambert}{L17}{\texttt{normalIn\_\allowbreak{}of\_\allowbreak{}normalIn\_\allowbreak{}pow}}: normality in base $b^r$ implies normality in base $b$;
+\item \leanref{Base256Lambert}{L36}{\texttt{erdosBorweinPlusPow\_\allowbreak{}not\_\allowbreak{}normalIn\_\allowbreak{}two\_\allowbreak{}pow}}: for $k\ge3$, $E_+(2^k)$ is not normal in base $2$, hence not in any base $2^s$;
+\item \leanref{Base256Lambert}{L41}{\texttt{erdosBorweinPlusPow\_\allowbreak{}disjunctive\_\allowbreak{}nonnormal}}: it is also disjunctive;
+\item \leanref{Base256Lambert}{L559}{\texttt{erdosBorweinPlus\_\allowbreak{}eight\_\allowbreak{}not\_\allowbreak{}simplyNormal\_\allowbreak{}base256}}: the arithmetic coefficient-mean enclosure on odd divisors with the NAF bound gives simple nonnormality of $E_+(8)$ in base $256$.
+\end{itemize}
+
+\emph{Part (c).} The signed-unit density of $E_+(2^k)$ is at most $0.939632/k\le0.234908<\tfrac14$ for $k\ge4$ and that of $E_+^*(2^k)$ is $3/(4k)\le3/16$, each below $\kappa(\ell)\ge\frac14$ for every $\ell\ge2$ (Proposition~\ref{prop:floors}(a)). Proposition~\ref{prop:transfer} applies with unit prices.
+
+\emph{Part (b).} At $k=3$ the squarefree density is exactly $1/4=\kappa(2)=\kappa(3)$, so unit prices give base $16$ and above ($\kappa(4)=9/32>1/4$). For bases $4$ and $8$ the equality is broken by compressing $m=2^{40}$ sources with the same nominal column: Paley--Zygmund and the factorial moments of Section~\ref{sec:third} give a positive density of columns carrying $m$ sources whose true columns lie in a window of length $3m/2$. The nonadjacent form of the signed sum of $m$ such units has weight strictly below $m$ (it has length at most $3m/2+\log_2m+1$, and nonadjacency forces weight at most $\lceil(3m/2+\log_2m+1)/2\rceil<m$ for $m=2^{40}$), and Reitwiesner minimality \cite{Reitwiesner1960} (kernel-verified in the project library) shows the saving survives normalization. This gives a signed density strictly below $1/4$, hence simple nonnormality in bases $4$ and $8$.
+
+\emph{Part (a).} For $\ell\ge8$ the unit-price floors $\kappa(8),\dots,\kappa(15)$ (the first is $313/1024$) all exceed an arithmetic budget lowered to $0.303977546$ by a grouped-prime NAF-weight majorant, and superadditivity covers every larger $\ell$; for $\ell=5,6,7$ the position-weighted floors $33/112$, $49/160$, $119/384$ exceed the weighted budgets $0.294317477$, $0.299789039$, $0.300487124$, with phase equidistribution from Hal\'asz. For $\ell=4$ let
+\[
+ B=\frac{\ell}{k}\sum_{\sigma}\Bigl(\sum_n\underline\mu_\sigma(n)\,\frac1\ell\sum_{i}L_{\sigma,i}(n)+R_\sigma\,\bar\pi_\sigma\Bigr),\qquad \ell=4,\ k=3,
+\]
+where $\underline\mu_\sigma(n)$ are certified lower masses of the exact odd marks $n\le729$ of sign $\sigma$ (by convolution over the odd primes through $4095$ with masses rounded down to multiples of $10^{-24}$), $L_{\sigma,i}(n)$ is the minimal price of the signed expansion of the mark at phase $i$, and the residual $R_\sigma$ (upper first moment minus the retained first-moment mass $\sum_nn\,\underline\mu_\sigma(n)$) is charged at the mean price $\bar\pi_\sigma$. A finite truncation lemma ($U\mathbf 1_{U>T}\le U^2/T$ with a certified bound $12e^{10}/T$ on the omitted first moment) justifies the residual charge. The finite certificate gives $B\le2.026393745<33/16=2.0625$. Since the free-end cost of a block takes values in $[0,4]$, any prefix-limit digit distribution $\nu$ satisfies $|\EE_\nu g-33/16|\le4\,\mathrm{TV}(\nu,U)$, and $\EE_\nu g\le B$ forces
+\[
+ \mathrm{TV}(\nu,U)\ge\frac{33/16-B}{4}\ge0.009026563 .
+\]
+Combined with Proposition~\ref{prop:transfer} this is part (a) at $\ell=4$; the larger radices are the results just quoted. $\square$
+
+The pieces of part (a) for $\ell\ge5$ and the squarefree compression in part (b) are \evidence{Lean-supported paper proofs} with \evidence{finite certificates}; the base-$16$ asymmetric transfer is also a \evidence{Lean-supported paper proof}, with the Lean content being the hexadecimal table, its mean, the dynamic program and the telescoping of the potential.
+
+\section{Barriers}\label{sec:barriers}
+\subsection{Why binary needs the signs}
+Every previous unconditional bound for $E_+(2^k)$ relied on a bound for the NAF weight $\sigma(x)$ of finite approximants. If a prefix word is replaced by its complement, normalization of $\pm$ units and the weight are unchanged, so weight alone cannot distinguish a one-frequency of $f_1$ from $1-f_1$ (the \emph{complementation barrier}). Lemma~\ref{lem:force} breaks this symmetry because positive and negative sources produce opposite constant words, so the sign asymmetry of Proposition~\ref{prop:coeff} enters through the arrival intensities.
+
+\subsection{The symmetric cone and the base-16 breakthrough}
+For equal prices on both signs and $h=0$ the normalized margin is $\kappa-A(w)$ for price vectors $w$ in the cone $w_{i+1}\le2w_i$. The exact global maximum over the continuous cone, computed from the vertices of the cells where each block minimum is attained, is
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+width $\ell$ (base $2^\ell$) & optimal $w$ & $K$ & best margin $K-A(w)$ \\
+\midrule
+1 (base 2) & $(1)$ & $0$ & $[-0.302885051,\,-0.302684949]$ \\
+2 (base 4) & $(1,1)$ & $1/4$ & $[-0.052885051,\,-0.052684949]$ \\
+3 (base 8) & $(1,2,3)$ & $1/4$ & $[-0.038662082,\,-0.038461980]$ \\
+4 (base 16) & $(1,1,2,2)$ & $7/24$ & $[-0.004126328,\,-0.003926225]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+This is Theorem~\ref{thm:barriers}(a). Hence no symmetric termwise price argument can reach bases $2$ to $16$ for $E_+(8)$. The sign-dependent prices of Proposition~\ref{prop:floors}(c) leave this cone: the positive class (odd $m$, density $1/2$) and the negative class ($4\mid m$, density $1/4$, with extra factor $2^{-a-1}$ from $v_2$) are charged differently, and the telescoping potential $h=-1$ absorbs the borrow. The resulting cost $2.026\ldots$ falls below the uniform floor $33/16$ by $0.036$, which is why base $16$ falls to this method while the symmetric cone has margin $-0.0039$ at the same radix. The width-four bound is a \evidence{paper proof} with a \evidence{finite certificate}.
+
+\subsection{Base eight}
+\emph{Period three} (Theorem~\ref{thm:barriers}(b)). Exact global optimization over all period-three price pairs and borrow potentials gives a strictly negative normalized margin in $[-0.008442473,-0.008349579]$ for $E_+(8)$ in base $8$; the optimum was confirmed in 225 random-start checks. Additive termwise period-three transfer therefore cannot settle base $8$.
+
+\emph{All periods} (Theorem~\ref{thm:barriers}(c)). Consider any nonnegative price per whole source depending on its sign, its mark and its position modulo a fixed period. At stretch three and radix $8$ the supply of the atom $b=s2^in$ at phase $i$ is $\mu_s(n)/3$ per digit; this phase-uniform supply rests on the least-bit phase law of Section~\ref{sec:radix} (Hal\'asz \cite{Halasz1968} in the quantitative form of Granville--Soundararajan \cite{GS1999}, Cor.~1, an \evidence{external input}). There is a closed carry computation with exactly uniform output digits that uses every atom type at most $0.98\,\mu_s(n)/3$ per digit. Concretely an injection edge takes the pending integer $z$ to $z+b$ and an emission edge outputs $z\bmod8$ and takes $z$ to $\lfloor z/8\rfloor$; the finite directed multigraph with $38$ states and $77$ edge multiplicities has equal in- and out-flow at every state and every state is reachable from zero, so it has a closed Euler tour. One tour emits $2{,}000{,}000$ digits, exactly $250{,}000$ of each octal digit (and the base-four analogue has $16$ states and $1{,}000{,}000$ emissions). Averaging any price system over translations by whole digits modulo its period makes each used type equally frequent at every phase, so a lower test valid for every uniform-marginal digit string is at most $98\%$ of the full termwise budget. For the explicit period-six and period-nine octal prices the minimum of the free-end statistic under the uniform marginal is $7/2$ per digit in both cases. This is a \evidence{paper proof} with \evidence{finite certificates} (the flows are checked in integers). The Euler-tour circulation itself has no Lean formalization.
+
+\emph{Earlier matching credit.} A source-disjoint matching of positive and negative sources with a guaranteed credit per pair reduces the total price by $\#\text{pairs}\times\mathrm{credit}$; this finite statement is \evidence{kernel-verified} (\leanref{ArithmeticSynthesis}{L1249}{\texttt{source\_\allowbreak{}disjoint\_\allowbreak{}matching\_\allowbreak{}bound}}). For octal prices $(1,2,4)$ and $(6,12,3)$ each matched pair earns seven units, e.g.\ the negative unit at phase one costs $5$ after recoding, so cancelling it against a positive unit of price $2$ saves $7$. A packing of long fixed-mark tuples and a suffix-sieve estimate give a saving greater than $2.01\times10^{-28}$ price units per octal digit. Sufficient for base eight would be more than $0.016884946$ matches per octal digit, that is, more than $0.118194622$ price units. The finite summation-by-parts identities for source-displacement flux that enter the endpoint-count bound of the packing step are kernel-verified (\leanref{ArithmeticSynthesis}{L1196}{\texttt{discrete\_\allowbreak{}boundary\_\allowbreak{}flux}}, \leanref{ArithmeticSynthesis}{L1214}{\texttt{source\_\allowbreak{}boundary\_\allowbreak{}flux}}).
+
+\subsection{Coupled source-disjoint recoding}\label{sec:coupled}
+Theorem~\ref{thm:barriers}(c) bounds what any test that charges each source separately can certify. It does not bound a test that prices several sources by their \emph{actual joint positions}. Such a test exists and saves a positive amount, which is the content of Theorem~\ref{thm:barriers}(d).
+
+\emph{Prices.} Let $B=2^\ell$ with $\ell\in\{2,3\}$. At internal bit phase $i$ take the positive unit price $2^i$ and the negative unit price $B-1-2^i$. Every price is congruent to the signed bit value modulo $B-1$. In octal the price vectors are $(1,2,4)$ and $(6,5,3)$, in base four $(1,2)$ and $(2,1)$; the octal vector $(6,5,3)$ gives the same optimal recoding costs as the earlier $(6,12,3)$. Both families satisfy $v_{i+1}\le2v_i$ cyclically, so replacing two equal-sign units by one unit at the next phase never raises the price. These two facts are \evidence{kernel-verified}: \arithref{L1344}{\texttt{octal\_\allowbreak{}cyclic\_\allowbreak{}carry}}, \arithref{L1349}{\texttt{quaternary\_\allowbreak{}cyclic\_\allowbreak{}carry}}, and \arithref{L1356}{\texttt{carry\_\allowbreak{}saving\_\allowbreak{}ge\_\allowbreak{}modulus}}, which says that a strict saving between prices congruent modulo $B-1$ is at least $B-1$. Hence every profitable group of units saves at least $B-1$.
+
+\emph{Sources.} The negative sources used are those with $m=2^ar$, $a\in\{2,3,5\}$, $r$ odd and squarefree with odd valuations at most one on a smooth tag through $2^{24}$; their coefficient $(1-a)\tau(r)$ is minus a power of two, so their odd mark is one. The smooth tag has density at least $d_0=\frac{13}{64}(1-\frac1{192})\prod_{3\le p\le97}(1-p^{-2})>0.164$, and is thinned to a common intensity $\lambda=vd_0/k$ for bins of width $v$ at stretch $k$.
+
+\emph{Counting.} Fix $n$ tags in a nominal bin. A configuration is \emph{saving-free} if its total price cannot be lowered; a dynamic program over multiplicities $0,\dots,3$ on segments through length ten bounds the cardinality $C_i(h)$ of a saving-free configuration in $h$ successive positions from phase $i$, and absence of a saving then forces the total physical distance from the common nominal right edge to be at least $D=\min_i\sum_{h=1}^{2n}(n-C_i(h))_+$. Because the mean omitted distance of the tags is bounded by one free large prime per tag, a positive fraction $s$ of the nominal $n$-tuples is profitable. To spend several packets per bin, the profitable tuples are ordered at random and a tuple is kept when it precedes every tuple that shares one of its sources; the kept tuples are source-disjoint even when their physical spans overlap. With $S$ profitable tuples and $H$ ordered intersecting pairs the expected retained number is at least $S^2/(S+H)$ (reciprocal-degree bound), and Cauchy--Schwarz over bins gives at least $A^2/(A+U)$ retained groups per bin, with $A=0.999\,\beta\,0.99^{\,n}\,s\,\lambda^n/n!$ and $U=1.001\sum_{t=1}^{n-1}\lambda^{n+t}/((n-t)!(t!)^2)$. Multiplying by $\ell(B-1)/v$ converts groups per bin into saved price per output digit. Independent recoding of the chosen groups followed by normalization costs no further price (Lemma~\ref{lem:norm}).
+
+\emph{Certificates.} With $(n,v,u,D)=(14,3,277,100)$ at $k=3$ the guaranteed octal saving exceeds $9.1243\times10^{-26}$ per digit; the same packets give more than $1.4\times10^{-23}$ and $5\times10^{-20}$ at $k=2,1$. In base four the parameters $(19,3,361,138)$ give more than $2.622\times10^{-37}$ and $2.813\times10^{-34}$ at $k=3,2$ and $(21,5,397,172)$ gives more than $3.2\times10^{-29}$ at $k=1$. This is a \evidence{paper proof} with \evidence{finite certificates} (both sieve exponent inequalities, the square error and the finite capacity states are checked in exact arithmetic), using Mertens estimates and the tagged Chinese-remainder comparison; the saving itself uses neither Hal\'asz's theorem nor \cite{GS1999}.
+
+\emph{Scope.} The number to remember is the structure, not the size. The saving is positive, and it is obtained from joint positions of different sources, so the separate-source barrier of Theorem~\ref{thm:barriers}(c) is not an obstruction to coupled arguments. It is about $24$ orders of magnitude below the $0.118194622$ price units per octal digit that base eight would need (that figure is the published phase-averaged budget deficit and depends on \cite{GS1999}; see Section~\ref{sec:gs}). The coupled saving therefore leaves the octal and quaternary simple-normality questions open.
+
+\subsection{Minimality of single-unit prices}\label{sec:minimal}
+\begin{proposition}[Multi-block minimality, BA-132]\label{prop:minimal}
+Let $B=2^\ell$ with $\ell\ge2$, and suppose prices are nonnegative integers congruent modulo $B-1$ to the value they represent. For a single signed unit $\pm2^i$ at phase $0\le i<\ell$, every replacement of that unit by a finite multiset of signed units, spread over any number of radix-$B$ blocks, has total price at least $2^i$ for the positive unit and at least $B-1-2^i$ for the negative unit.
+\end{proposition}
+\begin{proof}
+Shifting a unit by one block multiplies its value by $B\equiv1\pmod{B-1}$, so every replacement of equal value has total price congruent to $\pm2^i$ modulo $B-1$. This residue lies strictly between $0$ and $B-1$, and the least nonnegative integer in its class is $2^i$ respectively $B-1-2^i$. The original unit attains it.
+\end{proof}
+The finite carry content is kernel-verified (\arithref{L1344}{\texttt{octal\_\allowbreak{}cyclic\_\allowbreak{}carry}}, \arithref{L1349}{\texttt{quaternary\_\allowbreak{}cyclic\_\allowbreak{}carry}}, \arithref{L1356}{\texttt{carry\_\allowbreak{}saving\_\allowbreak{}ge\_\allowbreak{}modulus}}); the deduction above is a short \evidence{paper proof}, so the label is \evidence{Lean-supported paper proof}. It limits changes to the price \emph{vectors}: wider blocks of the same radix cannot lower any entry, and the improved bounds of the project for positive Lambert sources do not supply a joint signed-mark matching frequency. It leaves room for exactly the collective savings of Section~\ref{sec:coupled}.
+
+\subsection{Stretches one and two}
+For a position-weighted symmetric system the floor per bit satisfies $\kappa_w(\ell)\le1/3$ for every $\ell$ (take the greedy nonadjacent form of a uniformly random integer: nonzero digits satisfy $p_{i+1}=(1-p_i)/2\to1/3$). By the phase law every normalized one-source representation has cost per bit at least $3/(4k)$; this is at least $3/8>1/3$ for $k\le2$. So a symmetric weighted termwise transfer is blocked at $k=1,2$. This is a \evidence{paper proof}.
+
+\section{Marked families and the proportion spectrum}\label{sec:spectrum}
+The mechanism of Theorem~\ref{thm:third} extends to marked series and gives a unified statement.
+\begin{mainthm}[Proportion spectrum; \evidence{paper proof}, GF-191]\label{thm:spectrum}
+A marked arithmetic point-process theorem for large-stretch Lambert-type series recovers Theorem~\ref{thm:third} as a special case. Every real $\theta\in[0,1]$ (rational or irrational) is the large-stretch iterated limit $(1-\theta)\delta_{0^\infty}+\theta\delta_{(b-1)^\infty}$ of a family obtained by binary digit-reversal marks; interior-digit constant-word laws occur in every radix $b\ge3$; and there is a diagonal family $Y_{r,k_r}$ whose fixed-$r$ large-stretch limits are zero-entropy periodic mixtures converging weak-$*$, as $r\to\infty$, to the uniform Bernoulli measure of entropy $\log b$. For a cubic Dirichlet character $\chi$, the unsigned projected arrival streams obey a Poisson law with rates $\delta_+$ and $\delta_-=\tfrac23\delta_+$ and one-point sign balance.
+\end{mainthm}
+\emph{Scope.} The parameterization over arbitrary real $\theta$ asserts computability only for computable $\theta$. These are iterated limits over families, not digit distributions of one fixed number; no single member $Y_{r,k_r}$ is proved to have positive entropy. The signed cubic-character asymmetry remains open and is reduced to omitted-large-prime parity correlation. The same entry records a finite certificate that an exact $100$-column gap at columns $752805$ to $752905$ of the cubic reciprocal Lambert series $C_1(3)^3$ excludes every rational denominator up to $1.36\times10^{55}$; this is a finite statement and not an irrationality proof.
+
+\section{Scope, conditional models and open problems}\label{sec:scope}
+\paragraph{A criterion for exact fixed-stretch laws (GF-274).} Fix $k\ge1$ in either signed family, write $R_i$ for the signed integer sum of whole marks ending at column $i$, and put $U_{j,w}=2^{-w}\bigl(\sum_{h=1}^{w}2^{w-h}R_{j+h}\bmod2^w\bigr)$.
+\begin{proposition}[Bounded Fourier criterion]\label{prop:fourier}
+The completed word frequencies of $E_+(2^k)$ (respectively $E_+^*(2^k)$) converge if and only if, for every positive odd integer $t$, the complex prefix means of $\exp(2\pi\mathrm i\,tU_{j,w})$ have cluster-set diameter tending to $0$ as $w\to\infty$.
+\end{proposition}
+The circle distance between $U_{j,w}$ and $\{2^jx\}$ is at most $2^{-w}|T_{j+w}|$ with $T_j=\sum_{h\ge1}2^{-h}R_{j+h}$, and the upper prefix mismatch over any union of length-$s$ word cells is $O_k(2^{s+h-w}+h^{-1/32})$ by the project's constant-word theorem; invariant phase laws have equal Fourier coefficients at $t$ and $2t$, which restricts the test to odd $t$. This is a \evidence{paper proof} with no Hal\'asz or \cite{GS1999} input. It characterizes uniqueness of the phase law, it does not supply it: whether the arithmetic phase law is unique at any fixed stretch is \evidence{open}, and independent Poisson nominal columns occur only in the reference comparisons and give no exact fixed-stretch digit law.
+
+\paragraph{Conditional heuristic.} In the project's records a fixed-stretch Poisson model gives a predicted one-frequency of at most $0.481163$ for $1\le k\le77$, \emph{conditional} on two unproved window hypotheses ($H_{\mathrm{win}}(k)$ and $H_{\mathrm{Poi}}(k)$). It is a reference value for what a limit would be if the hypotheses held; it is not a theorem, no limit is established for any fixed $k$, and nothing in Theorems~\ref{thm:third}--\ref{thm:barriers} depends on it.
+
+\paragraph{Open problems.} (1) Binary simple normality of $E_+(2^k)$ for $k\le15$ and of $E_+^*(2^k)$ for $k\le14$; the first open ceilings are $0.502541799$ and $0.506904887$ (Proposition~\ref{prop:stage6}). (2) Simple normality of $E_+(8)$ in bases $2$, $4$ and $8$; Theorem~\ref{thm:barriers} shows that separate-source termwise pricing cannot decide base $8$ at any period, so a proof must couple sources across columns with quantitative joint-law input; Section~\ref{sec:coupled} shows that coupled recoding saves a positive amount, but about $24$ orders of magnitude too little. (3) Exact limiting frequencies for any fixed $k$, and the cubic-character seam laws. (4) Quantitative fixed-$k$ upper discrepancy bounds $D^+<1$, and lower discrepancy bounds $D^->0$ for $k\le15$, are not addressed here (for $k\ge16$, Theorem~\ref{thm:binary}(a) gives $f_0^->1/2$ and hence $D^->0$ through the interval $[0,1/2)$).
+
+\paragraph{A companion bound, not a digit result for $E_+$.} For any finite set of primes $S$ containing $2$ and $3$, with $S_pE(Q):=E(Q^p)$ and $Q=2^k$, the second backward-difference series $\prod_{p\in S}(1-S_p)^2E(2^k)$ has coefficient $\tau(m)\ind_{(m,\prod S)=1}$ and binary one-frequency at most $200/(411k)<1/2$ for every $k\ge1$ (GF-252; the rational inequality is kernel-verified as \leanref{ArithmeticSynthesis}{L1308}{\texttt{divisor\_\allowbreak{}difference\_\allowbreak{}binary\_\allowbreak{}bound}}, and the Euler-product transfer is a \evidence{paper proof} using the Chinese remainder theorem, a uniformly integrable divisor envelope and nonnegative carrying, with no Hal\'asz or Granville--Soundararajan input). This is a statement about a different series and decides nothing about $E_+(2^k)$.
+
+\section{Provenance of the Granville--Soundararajan input}\label{sec:gs}
+The only place where the results of this paper rely on \cite{GS1999} is the quantitative \emph{least-bit phase law}: for fixed sign, odd mark and $\ell\ge2$, the residue modulo $\ell$ of the true column $q(m)=km-v_2(c(m))$ is asymptotically uniformly distributed over the indices carrying that mark. The phase law is applied to $f(n)=\chi(n)z^{v_2(\tau(n))}$ for ordinary marks and $f(n)=\chi(n)z^{\omega(n)}$ for squarefree marks, with $\chi$ a Dirichlet character, $z^\ell=1$ and $z\ne1$. These functions are multiplicative and bounded by one. The input is the general multiplicative case of Corollary~1 of \cite{GS1999}: for multiplicative $f$ with $|f|\le1$, $x\ge3$, $T\ge1$ and $M=\min_{|y|\le2T}\sum_{p\le x}(1-\mathrm{Re}\,f(p)p^{-\mathrm iy})/p$,
+\[
+ \frac1x\Bigl|\sum_{n\le x}f(n)\Bigr|\ll(1+M)e^{-M}+\frac1T+\frac{\log\log x}{\log x}
+\]
+with an absolute constant. The primes in the identity residue class make $M\to\infty$ at $y=0$, and a $d$th-power argument does so for $y\ne0$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Result & Uses \cite{GS1999}? & Reason \\
+\midrule
+Thm.~\ref{thm:third}, Prop.~\ref{prop:coeff}, Section~\ref{sec:cubic} & no & Mertens estimates only \\
+Thm.~\ref{thm:binary}(a,b), Section~\ref{sec:descent} & no & Mertens; Poisson--Dirichlet limit \\
+Thm.~\ref{thm:binary}(c), Prop.~\ref{prop:stage6} & no & Mertens; Poisson--Dirichlet limit; clamping lemma \\
+Thm.~\ref{thm:radix}(d) & no & kernel-verified, Mathlib only \\
+Thm.~\ref{thm:radix}(a), $4\le\ell\le7$ & yes & position-weighted and sign-dependent prices need the phase law \\
+Thm.~\ref{thm:radix}(a), $\ell\ge8$; (b); (c) & as recorded & unit prices on the leading cases; the registry names Hal\'asz \cite{Halasz1968} and the project ledger names \cite{GS1999} for the $\ell\ge5$ cases; no finer separation is asserted \\
+Thm.~\ref{thm:barriers}(a,b,c) & yes & phase-uniform supply $\mu_s(n)/3$ of each atom type \\
+Thm.~\ref{thm:barriers}(d), Section~\ref{sec:coupled} & no (the saving); yes (its comparison with $0.118194622$) & the saving needs Mertens and the tagged CRT comparison; the published deficit uses the phase law \\
+Thm.~\ref{thm:barriers}(e), Prop.~\ref{prop:minimal} & no & congruence argument \\
+Prop.~\ref{prop:fourier}; companion $200/(411k)$ bound & no & stated in their sources \\
+Thm.~\ref{thm:spectrum} & no & Mertens in progressions; Selberg--Delange \\
+\bottomrule
+\end{tabular}
+\caption{Provenance of the Granville--Soundararajan input. ``Yes'' means that the quantitative least-bit phase law enters the proof of the stated part.}\label{tab:gs}
+\end{table}
+\paragraph{Source status.} The preprint math/9911246 has a single arXiv version, dated 12 November 1999. It was published as Canad.\ J.\ Math.\ \textbf{55} (2003), no.~6, 1191--1230 (the publication record was confirmed on 3 December 2026). The statement of Corollary~1 quoted above was read in the arXiv text; the statement, numbering and constants of the journal version were \emph{not} read, so the dependence remains conditional on that check. The registry entries for GF-224 and GF-231 name only Hal\'asz \cite{Halasz1968} for this step, while the project note for GF-252 names Corollary~1 explicitly; this paper treats the quantitative form as the input wherever the phase law is used. The written argument uses only the conclusion that the mean value of each of finitely many fixed functions $f$ tends to $0$, which is the qualitative content of the Hal\'asz--Delange theorem, and no uniformity over varying moduli. It therefore seems likely that the classical qualitative theorem would suffice, but the proof has not been rewritten with it, and no label in this paper depends on that suggestion.
+
+\section{Priority and attribution}\label{sec:priority}
+\emph{Earlier work.} Erd\H{o}s~\cite{Erdos1948} introduced $E(2)=\sum(2^n-1)^{-1}$ and proved its irrationality with long zero blocks; Borwein~\cite{Borwein1991} proved irrationality results for series $\sum(q^n+r)^{-1}$. Bailey, Borwein, Crandall and Pomerance~\cite{BBCP2004} treated bit counts of algebraic numbers, including the theta square $\theta_3(1/2)^2$ whose bit-one count is asymptotically $C_0N/\sqrt{\log N}$, and Crandall~\cite{Crandall2012} computed the googol-th bit of $E(2)$ and posed the recurrence of $11$. Campbell~\cite{Campbell2026} (unrefereed, AI-assisted by the author's account) proves that $11$ occurs infinitely often. For the unsigned $E(2)$ the public, unrefereed work of Mira Cult~\cite{MiraCult} gives positive lower density of every fixed word on windows $H\ge N^{7/12+\varepsilon}$ and Captain Sude~\cite{SudeElem} gives unconditional disjunctivity; the ordinary-series local-atom method that Section~\ref{sec:third} adapts to signs is theirs. The project's own kernel-verified results for the unsigned family, which treat $E(2^k)$ for $k\ge3$, bound the signed-digit weight and are subject to the complementation barrier of Section~\ref{sec:barriers}. Reitwiesner's nonadjacent form~\cite{Reitwiesner1960} and Hal\'asz's theorem~\cite{Halasz1968} are classical.
+
+\emph{What is ours.} In the sources examined we did not find a statement of the sign asymmetry of the coefficients as the source of a digit-frequency law, the iterated $1/3$ law, the explicit thresholds $k\ge16$ and $15$, the base-$16$ classification by sign-dependent prices, the all-period octal price barrier, the multi-block single-unit minimality or the coupled recoding saving. No search proves novelty. A human priority search and independent specialist review remain outstanding.
+
+\section*{Formal verification and data availability}
+The Lean~4 declarations cited above are at the pinned checkpoint \href{https://github.com/eldernos/MathematicsResearch/tree/\PIN}{\texttt{20df915}} and use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the verification receipt for that checkpoint (commit \texttt{b25ee4f}) records the project's eight-stage build on the build host and the continuous-integration run. The Lean files cited in Sections~\ref{sec:coeff}--\ref{sec:radix} are unchanged from the earlier checkpoint \texttt{b4c8865}; the declarations of Sections~\ref{sec:clamp} and~\ref{sec:coupled} are in \texttt{NormalityChecker/ArithmeticOptimization.lean}, added in Phase~42. The written proofs are in the project's research notes for Phases 36 to 42, pinned in the ledger; they have been reviewed by AI models only. Exact finite certificates are reproduced by the scripts named in the ledger and, for the small identities of this paper, by \texttt{checks/replay\_\allowbreak{}certificates.py}. The candidate package, its claim ledger and verification receipt are in the repository directory \texttt{papers/candidate-a-signed-lambert-v2}; it supersedes the unreleased candidate in \texttt{papers/candidate-a-signed-lambert-v1}, which is left unchanged.
+
+\section*{Use of AI tools}
+This manuscript was produced in an AI-assisted research project. Large language models proposed conjectures and proof strategies, wrote the proofs and the text, implemented the exact computations and Lean~4 formalizations, searched the literature and reviewed drafts across several model providers. The repository owner directed the project and is responsible for its release. The Lean kernel checked the declarations identified above. The written proofs and literature comparisons have received AI review only; the Phase~42 additions were reviewed by models from other providers than their authors. Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
