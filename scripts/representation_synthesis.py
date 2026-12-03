@@ -7,7 +7,7 @@ from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
 import json
-from math import factorial, gcd, isqrt, lcm, prod
+from math import comb, factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
 import re
 import sys
@@ -2101,10 +2101,10 @@ def phase40_result(status, source, **details):
     return {"status": status, "source": source, **details}
 
 
-def cutoff_bands(rows, slopes, cap):
+def cutoff_bands(rows, slopes, cap, *, target_floor=Fraction(1, 2)):
     """Enumerate right-closed cells above a certified nonzero terminal interval."""
     cutoff = 1
-    while log_tail(rows, [cutoff] * len(rows)) >= Fraction(1, 2):
+    while log_tail(rows, [cutoff] * len(rows)) >= target_floor:
         if cutoff == cap:
             raise SearchLimit("Taylor tail did not certify the terminal band within max_cutoff")
         cutoff = min(2 * cutoff, cap)
@@ -3921,12 +3921,888 @@ PHASE41_SOURCES = dict(zip(PHASE41_OPERATIONS, (
 )))
 
 
+def log_target_valuations(target):
+    if target <= 0:
+        raise ValueError("logarithm target must be positive")
+    valuations = Counter(factor(target.numerator))
+    valuations.subtract(factor(target.denominator))
+    return {p: e for p, e in valuations.items() if e}
+
+
+def log_precision_enclosure(slow):
+    """Enclose -log2(slow) for a positive rational strictly less than one."""
+    bits = slow.denominator.bit_length() - slow.numerator.bit_length()
+    if slow * (1 << bits) > 1:
+        bits -= 1
+    unit = Fraction(1, slow * (1 << bits))
+    lo, hi = log_near_one(unit, 32)
+    ln2_lo, ln2_hi = log_near_one(2, 32)
+    return bits + Fraction(lo, ln2_hi), bits + Fraction(hi, ln2_lo)
+
+
+def rational_power(value, exponent):
+    return Fraction(integer_power(value.numerator, exponent), integer_power(value.denominator, exponent))
+
+
+def log_profile_sample(rows, slopes, budget, shift):
+    steps = max(1, Fraction(shift, budget).__ceil__())
+    cuts = [h * steps for h in slopes]
+    if sum(x.denominator.bit_length() * n for (x, _), n in zip(rows, cuts)) > 100_000:
+        raise SearchLimit("log sample exceeds the prefix work bound")
+    prefix = sum(a * logarithm_prefix(x, n) for (x, a), n in zip(rows, cuts))
+    tail = log_tail(rows, cuts)
+    lo, hi = cutoff_error(rows, cuts)
+    error = min(tail, max(abs(lo), abs(hi)))
+    bits = precision_bits(error)
+    shifted = prefix * (1 << shift)
+    binary_depth = depth(shifted.denominator, 2)
+    odd = shifted.denominator >> binary_depth
+    known_primes = {p for _, a in rows for p in factor(a.denominator)}
+    known_primes.update(p for j in range(2, max(cuts) + 1) for p in factor(j))
+    period = binary_period(odd, known_primes)
+    protected = sorted(integer_power(p, e) for p in known_primes - {2} for e in range(1, depth(odd, p) + 1))
+    window = max(0, bits - shift - 3)
+    cleared = max(0, window - binary_depth)
+    cycles, leftover = divmod(cleared, period)
+    root_ceiling = 1 + isqrt(odd - 1)
+    bound = window - cleared + cycles * min(period, root_ceiling) + leftover
+    bound += 7 * (1 << shift) * error * ((1 << window) - 1)
+    return {"iterations": steps, "shift": shift, "precision_bits": bits, "odd_denominator": odd,
+            "binary_depth": binary_depth, "numerator_bits": abs(shifted.numerator).bit_length(),
+            "orbit_period": period, "protected_prime_powers": protected, "window": window,
+            "weyl_bound": min(Fraction(1), Fraction(bound, window)) if window else Fraction(1),
+            "remainder_bound": tail}
+
+
+def log_identity(spec):
+    """Verify prod(1+x)^a = target and profile integral dyadic cutoff schedules."""
+    fields(spec, "rows target budget shift", required="rows target")
+    target = rational(spec["target"])
+    target_powers = log_target_valuations(target)
+    terms = defaultdict(Fraction)
+    for row in array(spec["rows"], "log rows", 1, 64):
+        x, h, a = array(row, "log row [x, cutoff slope, weight]", 3, 3)
+        x, h, a = rational(x), integer(h, "cutoff slope", 1, 4096), rational(a)
+        if x <= -1:
+            raise ValueError("logarithm nodes require 1 + x > 0")
+        if x:
+            terms[x, h] += a
+    identity = [(x, h, a) for (x, h), a in sorted(terms.items()) if a]
+    primes, matrix = log_system([x for x, _, _ in identity], target_powers)
+    residual = {p: sum(v * a for v, (_, _, a) in zip(row, identity)) - target_powers.get(p, 0)
+                for p, row in zip(primes, matrix)}
+    mismatch = {p: v for p, v in residual.items() if v}
+    if mismatch:
+        return {"status": "rejected", "evidence": "Finite certificate", "identity": False,
+                "valuation_mismatch": mismatch}
+    result = {"status": "verified", "evidence": "Finite certificate", "identity": True}
+    if target == 1 or any(abs(x) >= 1 or x.denominator & (x.denominator - 1) for x, _, _ in identity):
+        return dict(result, rate_status="unsupported", reason="Rates require nonunit target and dyadic |x| < 1.")
+    if sum(x.denominator.bit_length() * h for x, h, _ in identity) > 100_000:
+        raise SearchLimit("log schedule exceeds the power work bound")
+    amounts = [rational_power(abs(x), h) for x, h, _ in identity]
+    slow = max(amounts)
+    dominant = [row for row, size in zip(identity, amounts) if size == slow]
+    parity = [sum(Fraction(a * x * (-1 if x > 0 and j * h % 2 else 1), h * (1 + x))
+                  for x, h, a in dominant) for j in (0, 1)]
+    depths = [(x.denominator.bit_length() - 1) * h for x, h, _ in identity]
+    clearing = max(depths)
+    endpoint = sum(Fraction(a, h) for (_, h, a), k in zip(identity, depths) if k == clearing)
+    if not all(parity) or not endpoint:
+        return dict(result, rate_status="unsupported", parity_constants=parity, depth_endpoint=endpoint,
+                    reason="A leading tail or reduced-depth endpoint cancels.")
+    lower, upper = log_precision_enclosure(slow)
+    budget = integer(spec["budget"], "nominal budget", 1, 4096) if "budget" in spec else (int(lower) or lower)
+    shift = integer(spec.get("shift", 120), "sample shift", 0, 4096)
+    if "budget" in spec and slow * (1 << budget) > 1:
+        raise ValueError("nominal budget exceeds the certified precision slope")
+    log_lo, log_hi = target_enclosure(target_powers, 32)
+    magnitude = max(log_lo, -log_hi)
+    if magnitude <= 0:
+        raise SearchLimit("could not separate the target logarithm from zero")
+    rows = [(x, a) for x, _, a in identity]
+    slopes = [h for _, h, _ in identity]
+    alpha, terminal, cells = cutoff_bands(rows, slopes, 4096, target_floor=magnitude)
+    rho = (Fraction(alpha, upper), Fraction(alpha, lower))
+    delta = tuple(max(Fraction(0), Fraction(clearing, k) - 1) for k in (upper, lower))
+    ln2 = log_near_one(2, 32)
+    combined = tuple(r + d * ln for r, d, ln in zip(rho, delta, ln2))
+    height_rate = tuple(1 + d + Fraction(r, ln) for r, d, ln in zip(rho, delta, reversed(ln2)))
+    sample = log_profile_sample(rows, slopes, budget, shift)
+    height = max(max(abs(a.numerator), a.denominator) for _, a in rows)
+    profile = {
+        "actual_precision": (Fraction(-upper, budget), Fraction(-lower, budget)),
+        "guaranteed_precision": (-1, -1), "odd_rate": rho, "clearing_rate": delta,
+        "reduced_depth_rate": delta, "combined_rate": combined,
+        "coefficient_height": (height, height), "numerator_rate": height_rate,
+        "node_count": (len(rows), len(rows)), "orbit_period": (sample["orbit_period"],) * 2,
+        "protected_prime_powers": sample["protected_prime_powers"],
+        "observation_window": (-sample["window"],) * 2, "weyl_bound": (sample["weyl_bound"],) * 2,
+        "remainder_bound": (sample["remainder_bound"],) * 2,
+        "templates": ["rational-prefix", "prime-band", "local-depth", "analytic-tail"],
+    }
+    return dict(result, rate_status="verified", rate_evidence="Paper proof",
+                external_input="Prime number theorem", nominal_budget=budget,
+                precision_slope=(lower, upper), odd_mass=alpha,
+                unshifted_depth_slope=clearing, parity_constants=parity, depth_endpoint=endpoint,
+                terminal_band=terminal, surviving_cells=[(c["lo"], c["hi"]) for c in cells if c["value"]],
+                rho=rho, delta=delta, shifted_log_denominator_rate=combined, sample=sample, profile=profile)
+
+
+def log_profile_dominates(left, right):
+    """Compare interval records in minimization orientation with two inclusion metrics."""
+    if len(left) != 15 or left.keys() != right.keys():
+        raise ValueError("Pareto comparison requires two complete 15-coordinate profiles")
+    strict = False
+    for metric, a in left.items():
+        b = right[metric]
+        if metric in {"protected_prime_powers", "templates"}:
+            a, b = set(a), set(b)
+            if not a >= b:
+                return False
+            strict |= a > b
+        elif a != b:
+            if a[1] > b[0]:
+                return False
+            strict |= a[1] < b[0]
+    return strict
+
+
+def log_pareto(spec):
+    """Compute and compare the Wave I interval profiles at a common sample shift."""
+    fields(spec, "left right", required="left right")
+    left, right = (log_identity(spec[side]) for side in ("left", "right"))
+    if "profile" not in left or "profile" not in right:
+        return {"status": "rejected", "reason": "Both inputs require verified rate profiles.",
+                "left": left, "right": right}
+    if left["sample"]["shift"] != right["sample"]["shift"]:
+        raise ValueError("Pareto samples must use the same shift")
+    a, b = left["profile"], right["profile"]
+    return {"status": "verified", "evidence": "Finite certificate", "left": left, "right": right,
+            "left_dominates": log_profile_dominates(a, b), "right_dominates": log_profile_dominates(b, a)}
+
+
+def log_dual(spec):
+    """Verify y^T M = 0, y^T b = 1 for an explicit equality system or a dyadic alphabet."""
+    if "alphabet" in spec:
+        fields(spec, "alphabet dual", required="alphabet")
+        alphabet = spec["alphabet"]
+        fields(alphabet, "slopes band_floor depth precision target", required="slopes band_floor depth precision")
+        bottom, top = sorted(integer(h, "cutoff slope", 1, 256)
+                             for h in array(alphabet["slopes"], "cutoff slopes", 2, 2))
+        floor = rational(alphabet["band_floor"])
+        if not 0 < floor <= bottom < top:
+            raise ValueError("require distinct slopes and a positive band floor at most the lower slope")
+        clearing = integer(alphabet["depth"], "clearing depth", 1, 4096)
+        precision = integer(alphabet["precision"], "precision", 1, 4096)
+        pool = []
+        for h in (bottom, top):
+            if clearing // h > 20:
+                raise SearchLimit("dual alphabet exceeds the 20-bit node denominator bound")
+            for k in range(1, clearing // h + 1):
+                for numerator in range(1, 1 << k, 2):
+                    x = Fraction(numerator, 1 << k)
+                    if rational_power(x, h) * (1 << precision) > 1:
+                        break
+                    pool.extend(((-x, h), (x, h)))
+                    if len(pool) > 1024:
+                        raise SearchLimit("dual alphabet exceeds 1024 columns")
+        target = log_target_valuations(rational(alphabet.get("target", 2)))
+        primes, matrix = log_system([x for x, _ in pool], target)
+        rhs = [target.get(p, 0) for p in primes]
+        if top // floor + bottom // floor > 4096:
+            raise SearchLimit("dual system exceeds the band enumeration bound")
+        edges = sorted({floor} | {Fraction(h, j) for h in (bottom, top)
+                                 for j in range(1, h // floor + 1)})
+        cells = list(zip(edges, edges[1:]))
+        for _, hi in cells:
+            matrix.append([logarithm_prefix(x, h // hi) for x, h in pool])
+            rhs.append(0)
+        metadata = {"columns": len(pool), "primes": primes, "cells": cells}
+    else:
+        fields(spec, "matrix rhs dual", required="matrix rhs dual")
+        matrix = [rational_vector(array(row, "matrix row", 0, 1024))
+                  for row in array(spec["matrix"], "matrix", 1, 1024)]
+        rhs = rational_vector(spec["rhs"])
+        if len(rhs) != len(matrix) or any(len(row) != len(matrix[0]) for row in matrix):
+            raise ValueError("matrix must be rectangular and rhs must have one entry per row")
+        metadata = {"columns": len(matrix[0])}
+    if "dual" in spec:
+        dual = rational_vector(spec["dual"])
+    else:
+        system = [*zip(*matrix), rhs]
+        dual = solve_columns(system, [0] * (len(system) - 1) + [1], list(range(len(rhs))))
+        if dual is None:
+            return dict(metadata, status="no_exclusion", evidence="Finite certificate")
+    if len(dual) != len(rhs):
+        raise ValueError("dual must have one entry per row")
+    product_left = [sum(a * y for a, y in zip(column, dual)) for column in zip(*matrix)]
+    product_right = sum(b * y for b, y in zip(rhs, dual))
+    verifies = not any(product_left) and product_right == 1
+    return dict(metadata, status="verified" if verifies else "rejected", evidence="Finite certificate",
+                dual=dual, transpose_product=product_left, rhs_product=product_right)
+
+
+def dyadic_packet(spec):
+    """Analyze a finite positive packet of 1/(n 2^n) terms."""
+    fields(spec, "indices", required="indices")
+    raw = spec["indices"]
+    if (not isinstance(raw, (list, tuple)) or not raw
+            or any(type(n) is not int or n < 1 for n in raw) or len(set(raw)) != len(raw)):
+        raise ValueError("packet indices must be distinct positive integers")
+    indices = sorted(raw)
+    data = [(n + depth(n, 2), n >> depth(n, 2), n) for n in indices]
+    M, E = indices[-1], max(e for e, _, _ in data)
+    odd = lcm(*(d for _, d, _ in data))
+    value = Fraction(sum((odd // d) << (E - e) for e, d, _ in data), odd << E)
+    R = depth(value.denominator, 2)
+    dyadic = value.denominator == 1 << R
+    result = {"status": "verified" if dyadic else "rejected", "evidence": "Finite certificate",
+              "dyadic": dyadic, "value": value, "M": M, "E": E, "R": R}
+    if len(data) == 2:
+        (e, d, _), (f, other, _) = data
+        gap = f - e
+        result["two_term"] = {"shared_odd_part": d if d == other else None, "exponent_gap": gap,
+                              "criterion": d == other and (pow(2, gap, d) + 1) % d == 0}
+    if dyadic:
+        deep = sorted(row for row in data if row[0] > R)
+        gaps = []
+        previous = R
+        for i, (e, _, _) in enumerate(deep[:-1]):
+            if e > previous:
+                tail = deep[i:]
+                common = lcm(*(d for _, d, _ in tail))
+                smallest = min(tail, key=lambda row: row[2])[1]
+                gaps.append({"gap": e - previous, "bound": (common // smallest).bit_length()})
+                previous = e
+        result.update(drop=M - R, depth_drop=E - R, deep_indices=[n for _, _, n in deep],
+                      deep_tail_gaps=gaps, deep_tail_bound=sum(gap["bound"] for gap in gaps))
+    return result
+
+
+def radix_order(base, modulus):
+    """Multiplicative order for a unit, with the trivial clock modulo 1."""
+    if gcd(base, modulus) != 1:
+        raise ValueError("radix and denominator must be coprime")
+    order = modulus
+    for p in factor(modulus):
+        order = order // p * (p - 1)
+    for p in factor(order):
+        while order % p == 0 and pow(base, order // p, modulus) == 1 % modulus:
+            order //= p
+    return order
+
+
+def rational_root(value):
+    """Return (squarefree integer, rational factor) for a positive square root."""
+    powers = Counter(factor(value.numerator))
+    powers.subtract(factor(value.denominator))
+    radical = prod(p for p, exponent in powers.items() if exponent % 2)
+    scale = Fraction(1)
+    for p, exponent in powers.items():
+        e = exponent // 2
+        power = integer_power(p, abs(e))
+        scale *= power if e >= 0 else Fraction(1, power)
+    return radical, scale
+
+
+def polynomial_value(coefficients, index):
+    value = 0
+    for coefficient in reversed(coefficients):
+        value = value * index + coefficient
+    return value
+
+
+def integral_exponent(value):
+    if value.denominator != 1:
+        raise ValueError("exponents must be integer-valued quadratics")
+    return value.numerator
+
+
+def eventual_sign(coefficient, start, degree):
+    """Find a start where every nonzero Newton difference has the eventual sign."""
+    def differences(index):
+        values = [coefficient(index + i) for i in range(degree + 1)]
+        jet = []
+        while values:
+            jet.append(values[0])
+            values = [b - a for a, b in zip(values, values[1:])]
+        while jet and not jet[-1]:
+            jet.pop()
+        return jet
+
+    jet = differences(start)
+    if not jet:
+        return start, 0
+    sign = 1 if jet[-1] > 0 else -1
+    step = 1
+    while any(sign * x <= 0 for x in jet):
+        start += step
+        step <<= 1
+        jet = differences(start)
+    return start, sign
+
+
+def quadratic_clock(base, d, clock, radical, streams):
+    """Merge streams in one square class before determining gaps and tail signs."""
+    lattice = lcm(*(value.denominator for speed, shift, _, _ in streams for value in (speed, shift)))
+    scale = Fraction(radical, lattice * lattice)
+    forms = [(integral_exponent(speed * lattice), integral_exponent(shift * lattice), gamma, polys)
+             for speed, shift, gamma, polys in streams]
+    period = lcm(*(step * len(polys) for step, _, _, polys in forms))
+    if period > 75_000:
+        raise SearchLimit("the merged quadratic lattice period exceeds 75000")
+    start = max(0, max(-(-shift // period) for _, shift, _, _ in forms))
+    degree = max(len(poly) - 1 for _, _, _, polys in forms for poly in polys)
+    classes = []
+    for r in range(period):
+        active = [(step, shift, gamma, polys) for step, shift, gamma, polys in forms
+                  if (r - shift) % step == 0]
+        if not active:
+            continue
+        end = max(gamma for _, _, gamma, _ in active)
+        pieces = []
+        for step, shift, gamma, polys in active:
+            index = (r - shift) // step
+            gap = integral_exponent(end - gamma)
+            if gap > 4096:
+                raise SearchLimit("coincident quadratic branches are more than 4096 places apart")
+            pieces.append((integer_power(base, gap), polys[index % len(polys)], index, period // step))
+
+        def coefficient(j, pieces=pieces):
+            return sum(weight * polynomial_value(poly, index + stride * j)
+                       for weight, poly, index, stride in pieces)
+
+        start, sign = eventual_sign(coefficient, start, degree)
+        if sign:
+            classes.append((r, end, coefficient, sign))
+    counts = [max(0, -((shift - period * start) // step)) for step, shift, _, _ in forms]
+    if sum(counts) > 75_000:
+        raise SearchLimit("the initial quadratic head exceeds 75000 terms")
+    head = 0
+    # Finite exceptions are handled by the caller. These are the initial terms
+    # of the unmodified quasi-polynomials, including negative lattice positions.
+    for (step, shift, gamma, polys), count in zip(forms, counts):
+        for n in range(count):
+            m = step * n + shift
+            exponent = integral_exponent(scale * m * m + gamma)
+            head = (head + polynomial_value(polys[n % len(polys)], n) * pow(base, -exponent, d)) % d
+    if not classes:
+        return None, head
+    # Integer polynomial coefficients repeat modulo d. For integer-valued
+    # quadratic exponents a multiple of 2*clock preserves the exponent residue.
+    span = lcm(d, 2 * clock)
+    if span * len(classes) > 75_000:
+        raise SearchLimit("the quadratic head cycle exceeds 75000 jumps")
+    events = []
+    for j in range(start, start + span):
+        for r, gamma, coefficient, sign in classes:
+            m = period * j + r
+            exponent = integral_exponent(scale * m * m + gamma)
+            events.append((m, coefficient(j) * pow(base, -exponent, d) % d, sign))
+    drift = sum(increment for _, increment, _ in events) % d
+    repeats = d // gcd(d, drift)
+    if repeats * len(events) > 75_000:
+        raise SearchLimit("closing the quadratic head drift exceeds 75000 jumps")
+    residue = 0
+    rows = Counter()
+    for _ in range(repeats):
+        for i, (m, increment, _) in enumerate(events):
+            residue = (residue + increment) % d
+            next_m, _, sign = events[(i + 1) % len(events)]
+            if i + 1 == len(events):
+                next_m += span * period
+            rows[next_m - m, residue, sign] += 1
+    return (scale, rows), head
+
+
+def multiply_radical(terms, root):
+    radical, factor_outside = root
+    result = Counter()
+    for s, coefficient in terms.items():
+        common = gcd(radical, s)
+        result[(radical // common) * (s // common)] += coefficient * common * factor_outside
+    return result
+
+
+def first_clock_volume(width_squares, winner):
+    """Integrate the probability of the earliest event in one uniform phase box."""
+    least = min(width_squares)
+    ratios = [rational_root(Fraction(least, square)) for square in width_squares]
+    polynomial = [Counter({1: Fraction(1)})]
+    for j, ratio in enumerate(ratios):
+        if j != winner:
+            polynomial.append(Counter())
+            for i in reversed(range(len(polynomial) - 1)):
+                polynomial[i + 1].subtract(multiply_radical(polynomial[i], ratio))
+    integral = Counter()
+    for degree, terms in enumerate(polynomial, 1):
+        integral.update({s: Fraction(a, degree) for s, a in terms.items()})
+    return multiply_radical(integral, ratios[winner])
+
+
+def quadratic_phase_law(base, d, modulus, stride, offset, constant, groups):
+    rotations = [pow(base, offset + stride * j, d) for j in range(radix_order(integer_power(base, stride) % d, d))]
+    tables = []
+    for scale, rows in groups:
+        length = sum(gap * count for (gap, _, _), count in rows.items())
+        tables.append([(scale * gap * gap, head, sign, Fraction(gap * count, length))
+                       for (gap, head, sign), count in rows.items()])
+    if prod(map(len, tables)) * len(rotations) > 1_000_000:
+        raise SearchLimit("the product of phase boxes and radix phases exceeds 1000000")
+    volume = cache(first_clock_volume)
+    laws = defaultdict(Counter)
+    for box in product(*tables):
+        head = (constant + sum(row[1] for row in box)) % d
+        weight = prod((row[3] for row in box), start=Fraction(1))
+        if head or not box:
+            for rotation in rotations:
+                word = modulus * (rotation * head % d) // d
+                laws[word][1] += Fraction(weight, len(rotations))
+        else:
+            width_squares = tuple(row[0] for row in box)
+            for i, (_, _, sign, _) in enumerate(box):
+                law = laws[0 if sign > 0 else modulus - 1]
+                law.update({s: weight * a for s, a in volume(width_squares, i).items()})
+    return {word: {s: a for s, a in terms.items() if a}
+            for word, terms in sorted(laws.items()) if any(terms.values())}
+
+
+def quadratic_word_law(spec):
+    """Solve words for (constant + sum c(n) b^(-Q(n)))/d, indexed from n=0.
+
+    Streams give Q as [A, B, C], coefficients as low-degree-first polynomials
+    selected by n modulo the list length, and optional [index, value] overrides.
+    The law maps word integers to coefficients of squarefree square roots.
+    """
+    fields(spec, "base d width stride offset constant streams", required="base d width streams")
+    base = integer(spec["base"], "base", 2, 256)
+    d = integer(spec["d"], "denominator", 1)
+    width = integer(spec["width"], "word width", 1, 256)
+    stride = integer(spec.get("stride", 1), "stride", 1, 4096)
+    offset = integer(spec.get("offset", 0), "offset", 0)
+    constant = rational(spec.get("constant", 0))
+    streams = []
+    clear = constant.denominator
+    for stream in array(spec["streams"], "quadratic streams", 0, 16):
+        fields(stream, "exponents coefficients exceptions", required="exponents coefficients")
+        A, B, C = map(rational, array(stream["exponents"], "quadratic coefficients", 3, 3))
+        if A <= 0:
+            raise ValueError("quadratic leading coefficient must be positive")
+        for n in range(3):
+            integral_exponent((A * n + B) * n + C)
+        polys = [rational_vector(array(poly, "coefficient polynomial", 1, 17))
+                 for poly in array(stream["coefficients"], "quasipolynomial constituents", 1, 256)]
+        exceptions = {}
+        for item in array(stream.get("exceptions", []), "finite coefficient overrides", 0, 4096):
+            index, value = array(item, "override [index, value]", 2, 2)
+            index = integer(index, "override index")
+            if index in exceptions:
+                raise ValueError("each override index must be distinct")
+            exceptions[index] = rational(value)
+        clear = lcm(clear, *(a.denominator for poly in polys for a in poly),
+                    *(a.denominator for a in exceptions.values()))
+        streams.append((A, B, C, polys, exceptions))
+    d *= clear
+    smooth = d
+    while (common := gcd(d, base)) > 1:
+        d //= common
+    smooth //= d
+    if max(d, smooth.bit_length()) > 100_000:
+        raise SearchLimit("the cleared quadratic denominator exceeds the clock bound")
+    step = integer_power(base, stride)
+    shifted = 1
+    while shifted % smooth:
+        shifted *= step
+    # Multiplication by this radix power discards a multiple of stride digits.
+    # It keeps the sampling progression and removes all radix-smooth factors.
+    multiplier = clear * (shifted // smooth)
+    head = int(constant * multiplier) % d
+    classes = defaultdict(list)
+    for A, B, C, polys, exceptions in streams:
+        scaled = [tuple(int(a * multiplier) for a in poly) for poly in polys]
+        for n, value in exceptions.items():
+            delta = int(value * multiplier) - polynomial_value(scaled[n % len(scaled)], n)
+            exponent = integral_exponent((A * n + B) * n + C)
+            head = (head + delta * pow(base, -exponent, d)) % d
+        radical, speed = rational_root(A)
+        shift = Fraction(speed * B, 2 * A)
+        gamma = C - Fraction(B * B, 4 * A)
+        classes[radical].append((speed, shift, gamma, scaled))
+    clock = radix_order(base, d)
+    groups = []
+    for radical, streams in sorted(classes.items()):
+        group, initial = quadratic_clock(base, d, clock, radical, streams)
+        head = (head + initial) % d
+        if group is not None:
+            groups.append(group)
+    modulus = integer_power(base, width)
+    law = quadratic_phase_law(base, d, modulus, stride, offset, head, groups)
+    return {"status": "verified", "evidence": "Paper proof", "frequencies": law, "square_classes": len(groups),
+            "uniform": len(law) == modulus and all(terms == {1: Fraction(1, modulus)} for terms in law.values())}
+
+
+def negative_recoding_cost(positive, negative):
+    """Return the least-price signed binary recoding of a negative magnitude."""
+    period = len(positive)
+    # At magnitude one, borrowing advances one phase at the same magnitude.
+    # A full extra cycle adds nonnegative price and can always be removed.
+    units = [min(sum(positive[(i + j) % period] for j in range(k)) + negative[(i + k) % period]
+                 for k in range(period)) for i in range(period)]
+
+    @cache
+    def cost(magnitude, phase):
+        if magnitude < 2:
+            return magnitude * units[phase]
+        following = (phase + 1) % period
+        half, odd = divmod(magnitude, 2)
+        if not odd:
+            return cost(half, following)
+        return min(negative[phase] + cost(half, following), positive[phase] + cost(half + 1, following))
+
+    return cost
+
+
+def finite_recoding(spec, positive, negative):
+    """Price candidate packets and certify a source-disjoint saving bound."""
+    positions = [integer(pos, "source position") for pos in array(spec["positions"], "sources", 1, 4096)]
+    cost = negative_recoding_cost(positive, negative)
+    period = len(negative)
+    successes = []
+    seen = set()
+    for packet in array(spec["packets"], "candidate packets", 0, 4096):
+        sources = frozenset(integer(i, "source index", 0, len(positions) - 1)
+                            for i in array(packet, "packet sources", 1, len(positions)))
+        if len(sources) != len(packet) or sources in seen:
+            raise ValueError("packets and their source indices must be distinct")
+        seen.add(sources)
+        points = [positions[i] for i in sources]
+        start = min(points)
+        if max(points) - start > 256:
+            raise SearchLimit("recoding packet span exceeds 256 bits")
+        separate = sum(negative[pos % period] for pos in points)
+        joint = cost(sum(1 << (pos - start) for pos in points), start % period)
+        if separate > joint:
+            successes.append((sources, separate - joint))
+    overlaps = 2 * sum(bool(left & right) for (left, _), (right, _) in combinations(successes, 2))
+    count = len(successes)
+    bound = Fraction(count * count, count + overlaps) if count else Fraction(0)
+    used = set()
+    chosen = []
+    for sources, saving in sorted(successes, key=lambda row: -row[1]):
+        if not used & sources:
+            chosen.append({"sources": sorted(sources), "saving": saving})
+            used.update(sources)
+    return {"successful_packets": count, "ordered_intersections": overlaps, "disjoint_count_lower_bound": bound,
+            "selected": chosen, "selected_saving": sum(row["saving"] for row in chosen),
+            "saving_lower_bound": bound * min((saving for _, saving in successes), default=0)}
+
+
+def saving_free_distance(cost, negative, count):
+    """Find the least summed distance allowed by the phase-specific capacity bounds."""
+    period = len(negative)
+    local = []
+    for phase in range(period):
+        states = {0: 0}
+        caps = [0]
+        for h in range(10):
+            i = (phase + h) % period
+            if cost(4, i) >= 4 * negative[i]:
+                raise ValueError("tagged capacity requires a profitable fourfold carry at every phase")
+            next_states = {}
+            for magnitude, cardinality in states.items():
+                for t in range(4):
+                    combined = magnitude + (t << h)
+                    if cost(combined, phase) == cost(magnitude, phase) + t * negative[i]:
+                        next_states[combined] = max(next_states.get(combined, 0), cardinality + t)
+            states = next_states
+            caps.append(max(states.values()))
+        local.append(caps)
+    capacities = [[0] for _ in negative]
+    for h in range(1, 2 * count + 1):
+        for phase, row in enumerate(capacities):
+            row.append(min(local[phase][j] + capacities[(phase + j) % period][h - j]
+                           for j in range(1, min(10, h) + 1)))
+    return min(sum(max(0, count - cap) for cap in row[1:]) for row in capacities)
+
+
+def recoding_sieve_degree(count):
+    # The positive degree-nine exponential sum plus its geometric tail is < 87/32.
+    exp_one = sum(Fraction(1, factorial(i)) for i in range(10)) + Fraction(11, 10 * factorial(10))
+    assert exp_one < Fraction(87, 32)
+    mass = Fraction(3 * count, 4)
+    term = Fraction(1)
+    for j in range(2, 12 * count + 40, 2):
+        term *= Fraction(mass * mass, j * (j - 1))
+        ratio = Fraction(mass * mass, (j + 1) * (j + 2))
+        bound = Fraction(integer_power(87, count), integer_power(32, count)) * term
+        if ratio < 1 and bound < Fraction(999, 10**6) * (1 - ratio):
+            return 2 * j + 4
+    raise SearchLimit("could not certify the tagged sieve approximation")
+
+
+def tagged_recoding(spec, positive, negative):
+    """Replay the Track F joint packet bound for the octal or quaternary law."""
+    period = len(positive)
+    radix = 1 << period
+    count = integer(spec["count"], "source count", 2, 64)
+    width = integer(spec["width"], "nominal bin width", 1, 64)
+    u = integer(spec["u"], "sieve parameter", 2)
+    stretch = integer(spec.get("stretch", 3), "stretch", 1)
+    gamma = Fraction(1, 6)
+    if (gamma + Fraction(recoding_sieve_degree(count), u) + Fraction(1, 2) >= 1
+            or 2 * gamma + Fraction(recoding_sieve_degree(2 * count), u) >= 1):
+        raise ValueError("tagged sieve exponent inequalities fail")
+    beta = 1 - Fraction(count, gamma * u)
+    ratio = Fraction(1001, 999)
+    trim_error = Fraction(1, 100_000)
+    if beta <= 0 or Fraction(count * ratio, beta * ((1 << 24) - 1)) >= trim_error:
+        raise ValueError("tagged packet trim inequality fails")
+    distance = saving_free_distance(negative_recoding_cost(positive, negative), negative, count)
+    mean = count * (1 + ratio * (log_integer(u, 32)[1] - log_near_one(2, 32)[0]))
+    offsets = Counter({0: 1})
+    for _ in range(count):
+        next_offsets = Counter()
+        for offset, ways in offsets.items():
+            for j in range(width):
+                next_offsets[offset + j] += ways
+        offsets = next_offsets
+    success = Fraction(sum(ways * max(0, 1 - trim_error - Fraction(mean, distance - offset))
+                           for offset, ways in offsets.items() if offset < distance),
+                       integer_power(width, count))
+    tag_mass = Fraction(13, 64) * Fraction(191, 192)
+    tag_mass *= prod(1 - Fraction(1, p * p) for p in range(3, 98, 2) if factor(p) == {p: 1})
+    intensity = Fraction(width * tag_mass, stretch)
+    moments = [rational_power(intensity, n) for n in range(2 * count)]
+    nominal = Fraction(moments[count], factorial(count))
+    strip = Fraction(integer_power(99, count), integer_power(100, count))
+    first = Fraction(999, 1000) * beta * strip * success * nominal
+    extra = Fraction(1001, 1000) * nominal * intensity
+    overlaps = Fraction(1001, 1000) * sum(Fraction(moments[count + j], factorial(count - j) * factorial(j)**2)
+                                         for j in range(1, count))
+    packing = Fraction(first * first, first + overlaps)
+    capped = max(Fraction(first - Fraction(extra, j + 1), comb(count + j, j)) for j in range(20))
+    return {"distance": distance, "first_moment_lower_bound": first, "ordered_overlap_upper_bound": overlaps,
+            "reciprocal_degree_bound": packing, "active_site_bound": capped,
+            "saving_lower_bound": Fraction(period * (radix - 1), width) * max(0, packing, capped)}
+
+
+def coupled_recoding(spec):
+    """Verify cyclic prices, then optionally price finite or tagged source packets."""
+    mode = spec.get("mode", "prices")
+    common = "mode positive negative"
+    if mode == "finite":
+        fields(spec, common + " positions packets", required="positive negative positions packets")
+    elif mode == "tagged":
+        fields(spec, common + " count width u stretch", required="positive negative count width u")
+    elif mode == "prices":
+        fields(spec, common, required="positive negative")
+    else:
+        raise ValueError("recoding mode must be prices, finite, or tagged")
+    positive = rational_vector(array(spec["positive"], "positive prices", 1, 16))
+    negative = rational_vector(array(spec["negative"], "negative prices", len(positive), len(positive)))
+    if min(positive + negative) < 0:
+        raise ValueError("recoding prices must be nonnegative")
+    margins = {label: [2 * v - prices[(i + 1) % len(prices)] for i, v in enumerate(prices)]
+               for label, prices in (("positive", positive), ("negative", negative))}
+    valid = cyclic_prices(positive) and cyclic_prices(negative)
+    result = {"status": "verified" if valid else "rejected", "evidence": "Finite certificate",
+              "carry_inequalities": valid, "carry_slacks": margins}
+    if valid and mode == "finite":
+        result.update(finite_recoding(spec, positive, negative))
+    if valid and mode == "tagged":
+        expected = [1 << i for i in range(len(positive))]
+        if (len(positive) not in (2, 3) or positive != expected
+                or negative != [(1 << len(positive)) - 1 - v for v in expected]):
+            raise ValueError("tagged recoding uses the Track F base-four or octal prices")
+        result.update(tagged_recoding(spec, positive, negative), bound_evidence="Paper proof",
+                      external_input="Mertens estimates and tagged CRT comparison")
+    return result
+
+
+def stern_residues(spec):
+    """Classify the residues of the Stern partial sums H(n) = sum_{j<n} s(j)."""
+    fields(spec, "modulus residue", required="modulus")
+    d = spec["modulus"]
+    if type(d) is not int or d < 1:
+        raise ValueError("modulus must be a positive integer")
+
+    def weight(r):
+        mass = Fraction(1, d)
+        if d % 4 == 0:
+            mass *= 0 if r % 4 == 3 else Fraction(4, 3)
+        elif d % 2 == 0:
+            mass *= Fraction(2 if r % 2 else 4, 3)
+        if d % 3 == 0:
+            mass *= Fraction(9, 8) if r % 3 else Fraction(3, 4)
+        return mass
+
+    result = {"status": "verified", "evidence": "Paper proof", "uniform": gcd(d, 6) == 1,
+              "mod_four_prohibition": d % 4 == 0}
+    if "residue" in spec:
+        r = integer(spec["residue"], "residue", 0, d - 1)
+        return dict(result, residue=r, frequency=weight(r))
+    return dict(result, frequencies=[weight(r) for r in range(d)])
+
+
+def mahler_heads(base, c, d, m, order):
+    """Cycle of (c^n mod order, cumulative head mod d)."""
+    exponent, head = 1 % order, 0
+    inverse = pow(base, -1, d)
+    seen = {}
+    heads = []
+    while True:
+        head = (head + m * pow(inverse, exponent, d)) % d
+        state = (exponent, head)
+        if state in seen:
+            start = seen[state]
+            return start, heads[start:]
+        if len(heads) >= 75_000:
+            raise SearchLimit("Kempner–Mahler head cycle exceeds 75000 rows")
+        seen[state] = len(heads)
+        heads.append(head)
+        exponent = exponent * c % order
+
+
+def centered_prefixes(law):
+    """Cyclic discrepancy equals 1/d plus the range of centered prefix sums."""
+    d = len(law)
+    total = Fraction(0)
+    prefixes = [total]
+    for mass in law[:-1]:
+        total += mass - Fraction(1, d)
+        prefixes.append(total)
+    return prefixes
+
+
+def envelope_breaks(lines):
+    """Return where the upper envelope of affine functions changes slope."""
+    intercepts = {}
+    for slope, intercept in lines:
+        intercepts[slope] = max(intercept, intercepts.get(slope, intercept))
+    hull = []
+    for slope, intercept in sorted(intercepts.items()):
+        start = None
+        while hull:
+            previous, height, cutoff = hull[-1]
+            start = Fraction(height - intercept, slope - previous)
+            if cutoff is None or start > cutoff:
+                break
+            hull.pop()
+        hull.append((slope, intercept, start if hull else None))
+    return [start for _, _, start in hull[1:]]
+
+
+def discrepancy_segment(left, right):
+    """Minimize cyclic discrepancy on a segment by intersecting both prefix envelopes."""
+    prefixes = centered_prefixes(left)
+    lines = [(b - a, a) for a, b in zip(prefixes, centered_prefixes(right))]
+    candidates = {Fraction(0), Fraction(1)}
+    candidates.update(t for orientation in (-1, 1)
+                      for t in envelope_breaks((orientation * m, orientation * a) for m, a in lines)
+                      if 0 < t < 1)
+    values = ([a + t * m for m, a in lines] for t in candidates)
+    return Fraction(1, len(left)) + min(max(row) - min(row) for row in values)
+
+
+def mahler_word_extrema(laws, scale, d):
+    histograms = []
+    for law in laws:
+        histogram = Counter()
+        for r, mass in enumerate(law):
+            if mass:
+                histogram[scale * r // d] += mass
+        histograms.append(histogram)
+    support = sorted(set().union(*histograms))
+    return {w: (min(law[w] for law in histograms), max(law[w] for law in histograms)) for w in support}
+
+
+def kempner_mahler(spec):
+    """Analyze m/d times the sum of b^(-c^n) for n >= 0 and coprime b,d."""
+    fields(spec, "base c d m width", required="base c d")
+    base = integer(spec["base"], "base", 2)
+    c = integer(spec["c"], "exponent radix", 2)
+    d = integer(spec["d"], "denominator", 1, 4096)
+    m = integer(spec.get("m", 1), "numerator", 1)
+    width = integer(spec.get("width", 1), "word width", 1, 256)
+    order = radix_order(base, d)
+    start, heads = mahler_heads(base, c, d, m, order)
+    prime = d > 1 and factor(d) == {d: 1}
+    primitive = prime and order == d - 1
+    zero_free = primitive and 0 not in heads
+    result = {"status": "verified", "evidence": "Paper proof", "order": order, "preperiod": start,
+              "head_cycle": heads, "prime_primitive_root": primitive}
+    if primitive:
+        result["reciprocity"] = {"base_divisibility_order": depth(d - 1, base),
+                                 "even_base_upper_bound": (2 if base % 4 == 2 else 0) if base % 2 == 0 else None,
+                                 "odd_positive_order_allowed": base % 4 == d % 4 == 3 if base % 2 else None}
+    if zero_free:
+        laws = [(Fraction(0),) + (Fraction(1, d - 1),) * (d - 1)]
+        minimum = maximum = Fraction(2, d)
+        result.update(branch="zero_free_reptend", exact_normality_order=depth(d - 1, base))
+    else:
+        if len(heads) * d > 1_000_000:
+            raise SearchLimit("Kempner–Mahler polygon exceeds 1000000 site entries")
+        orbits = {}
+        rows = []
+        for head in heads:
+            if head not in orbits:
+                orbit = {head * pow(base, j, d) % d for j in range(order)}
+                law = tuple(Fraction(int(r in orbit), len(orbit)) for r in range(d))
+                orbits.update(dict.fromkeys(orbit, law))
+            rows.append(orbits[head])
+        if all(row == rows[0] for row in rows):
+            laws = [rows[0]]
+            minimum = maximum = discrepancy_segment(laws[0], laws[0])
+        else:
+            accumulated = [Fraction(0)] * d
+            for row in reversed(rows):
+                accumulated = [c * a + (c - 1) * p for a, p in zip(accumulated, row)]
+            denominator = integer_power(c, len(rows)) - 1
+            vertex = tuple(Fraction(a, denominator) for a in accumulated)
+            initial = vertex
+            laws = []
+            for row in rows:
+                laws.append(vertex)
+                vertex = tuple(Fraction(a + (c - 1) * p, c) for a, p in zip(vertex, row))
+            assert vertex == initial
+            maximum = max(Fraction(1, d) + max(p) - min(p) for p in map(centered_prefixes, laws))
+            minimum = min(discrepancy_segment(a, b) for a, b in zip(laws, laws[1:] + laws[:1]))
+        exact_order = 0
+        scale = base
+        while scale <= d:
+            words = mahler_word_extrema(laws, scale, d)
+            if len(words) != scale or any(pair != (Fraction(1, scale),) * 2 for pair in words.values()):
+                break
+            exact_order += 1
+            scale *= base
+        result.update(branch="polygon", exact_normality_order=exact_order)
+    words = mahler_word_extrema(laws, integer_power(base, width), d)
+    return dict(result, discrepancy_minimum=minimum, discrepancy_maximum=maximum,
+                word_extrema=words, site_vertices=laws)
+
+
+PHASE42_OPERATIONS = {fn.__name__.replace("_", "-"): fn for fn in (
+    log_identity, log_pareto, log_dual, dyadic_packet, quadratic_word_law,
+    coupled_recoding, stern_residues, kempner_mahler,
+)}
+PHASE42_SOURCES = {
+    action: "notes/phase42/" + note + ".md"
+    for action, note in (
+        ("log-identity", "w1-rep-search-sol"), ("log-pareto", "w1-rep-search-sol"),
+        ("log-dual", "w1-rep-search-sol"), ("dyadic-packet", "w1-partitions-gemini"),
+        ("quadratic-word-law", "w1-automata-astra"), ("coupled-recoding", "w1-lambert-astra"),
+        ("stern-residues", "w1-wildcard-astra"), ("kempner-mahler", "w1-wildcard-sonnet"),
+    )
+}
+
+
 def audit_exact_sources():
     bindings = {
         **dict.fromkeys(("argparse", "ast", "json", "re", "sys", "tomllib"), set()),
         "collections": {"Counter", "defaultdict", "deque"}, "fractions": {"Fraction"},
         "functools": {"cache"}, "itertools": {"combinations", "product"},
-        "math": {"factorial", "gcd", "isqrt", "lcm", "prod"}, "pathlib": {"Path"},
+        "math": {"comb", "factorial", "gcd", "isqrt", "lcm", "prod"}, "pathlib": {"Path"},
         "phase40_signed_lambert_astra": {"SCALE", "costs", "fan", "mark_bounds"},
         "phase41_signed_octal_binary_astra": {"FLOWS"},
         "research_tools": {"audit_zero_float", "boundary_flux", "integer_kernel", "integer_power", "minimum_cost_flow",
@@ -3962,6 +4838,8 @@ OPERATIONS = {function.__name__: function for function in
                moments, frontier, protect, carry_dual, entropy_rank)}
 OPERATIONS.update(PHASE40_OPERATIONS)
 OPERATIONS.update(PHASE41_OPERATIONS)
+OPERATIONS.update(PHASE42_OPERATIONS)
+BOUNDED_SOURCES = PHASE40_SOURCES | PHASE41_SOURCES | PHASE42_SOURCES
 
 
 def reject_inexact(token):
@@ -4000,12 +4878,14 @@ def run(action, spec):
     try:
         result = OPERATIONS[action](arguments)
     except SearchLimit as error:
-        if action not in (PHASE40_OPERATIONS.keys() | PHASE41_OPERATIONS.keys()):
+        if action not in BOUNDED_SOURCES:
             raise
-        source = PHASE41_SOURCES[action] if action in PHASE41_OPERATIONS else PHASE40_SOURCES[action]
+        source = BOUNDED_SOURCES[action]
         if action == "partition_plan" and arguments.get("mode") == "window":
             source = CUTOFF_NOTE if arguments.get("filter") == "coprime10" else WINDOW_NOTE
         result = phase40_result("incomplete_search", source, reason=str(error))
+    if action in PHASE42_SOURCES:
+        result.setdefault("source", PHASE42_SOURCES[action])
     if formal and result["formal_series_equality"] is not True:
         result.update(status="rejected", failed_hypothesis="formal series equality is required")
     return {"schema": 1, "operation": action, "input": spec, **result}

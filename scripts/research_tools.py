@@ -724,6 +724,14 @@ def main(argv=None):
         ("reset_check", "check rational defects and cyclotomic packet resets"),
         ("partition_plan", "construct dyadic completions and protected-prime witnesses"),
         ("multi_prime", "check multi-prime resonance, ray rank and Hall constraints"),
+        ("log-identity", "verify rational log identities and enclose dyadic denominator rates"),
+        ("log-pareto", "compare exact 15-coordinate logarithm profiles"),
+        ("log-dual", "verify an exact equality-system exclusion certificate"),
+        ("dyadic-packet", "compute an ln 2 packet's reduced depth and two-term criterion"),
+        ("quadratic-word-law", "solve exact multi-clock quadratic q-series word frequencies"),
+        ("coupled-recoding", "check cyclic prices and source-disjoint packet savings"),
+        ("stern-residues", "classify Stern partial-sum residue frequencies"),
+        ("kempner-mahler", "compute polygonal word and discrepancy extrema and exact uniform order"),
     ):
         actions.add_parser(action, help=summary).add_argument("input", type=Path)
     for action in representation_synthesis.PHASE41_OPERATIONS:
@@ -777,8 +785,7 @@ def main(argv=None):
             if not isinstance(coefficients, list):
                 raise ValueError("arrivals input is a JSON array of nonnegative integers")
             result = analyze_arrivals(coefficients, args.radix, args.stretch)
-        if args.command == "synthesis" and args.action in (representation_synthesis.PHASE40_OPERATIONS.keys()
-                                                           | representation_synthesis.PHASE41_OPERATIONS.keys()):
+        if args.command == "synthesis" and args.action in representation_synthesis.BOUNDED_SOURCES:
             # Exact bounded certificates can contain numerators larger than the input parser's limit.
             limit = sys.get_int_max_str_digits()
             try:
@@ -789,8 +796,7 @@ def main(argv=None):
         else:
             print(json.dumps(result, default=str, indent=2))
     except ValueError as error:
-        if args.command == "synthesis" and args.action in (representation_synthesis.PHASE40_OPERATIONS.keys()
-                                                           | representation_synthesis.PHASE41_OPERATIONS.keys()):
+        if args.command == "synthesis" and args.action in representation_synthesis.BOUNDED_SOURCES:
             parser.error(f"{args.action}: {error}")
         parser.error(str(error))
     except (AssertionError, AttributeError, IndexError, OSError, TypeError, KeyError, ZeroDivisionError) as error:

@@ -1206,7 +1206,8 @@ class Phase40InterfaceTests(unittest.TestCase):
         self.assertFalse(any(isinstance(n, ast.Div) or (isinstance(n, ast.Constant) and type(n.value) is float)
                              or (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "float")
                              for n in ast.walk(main)))
-        self.assertEqual(len(synthesis.OPERATIONS.keys() - synthesis.PHASE41_OPERATIONS.keys()), 18)
+        later = synthesis.PHASE41_OPERATIONS.keys() | synthesis.PHASE42_OPERATIONS.keys()
+        self.assertEqual(len(synthesis.OPERATIONS.keys() - later), 18)
         with self.assertRaises(ValueError):
             request("reset_check", packets=[{"length": 1, "sum": 0.5}])
 
@@ -1629,7 +1630,275 @@ class Phase41UtilityTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 2)
             self.assertIn("non-integer JSON number", proc.stderr)
             proc = subprocess.run(command + ["--audit"], capture_output=True, text=True, encoding="utf-8", check=True)
-            self.assertEqual(json.loads(proc.stdout)["action_count"], 24)
+            self.assertEqual(json.loads(proc.stdout)["action_count"], len(synthesis.OPERATIONS))
+
+
+class Phase42UtilityTests(unittest.TestCase):
+    LOG_WITNESS = [
+        (11, -15, 2, -2798), (10, -7, 2, -2927), (11, -11, 2, 765), (8, -1, 2, 693),
+        (11, -1, 2, -1335), (10, 1, 2, -2100), (9, 1, 2, 2798), (11, 7, 2, -1335),
+        (11, 9, 2, 724), (10, 5, 2, -2093), (11, 11, 2, -2927), (7, 1, 2, -1335),
+        (16, -3, 1, 1448), (21, -59, 1, -683), (22, -37, 1, -1448), (19, -3, 1, -765),
+        (18, 1, 1, -1448), (22, 21, 1, -1417), (19, 11, 1, 1335), (17, 3, 1, 3481),
+        (17, 5, 1, 2100), (20, 41, 1, 1448), (21, 117, 1, 1448), (14, 1, 1, 2927),
+    ]
+    CC01 = {"rows": [["-1/4", 3, -2], ["1/8", 2, 1]], "target": 2}
+
+    def test_log_identity_24_node_rate_enclosure(self):
+        rows = [[Fraction(j, 1 << k), h, a] for k, j, h, a in self.LOG_WITNESS]
+        result = request("log-identity", rows=rows, target=2, budget=14)
+        self.assertTrue(result["identity"])
+        self.assertEqual(result["rate_status"], "verified")
+        self.assertEqual(result["precision_slope"], (14, 14))
+        self.assertEqual(result["rho"], (Fraction(1, 14),) * 2)
+        self.assertEqual(result["delta"], (Fraction(4, 7),) * 2)
+        low, high = result["shifted_log_denominator_rate"]
+        self.assertLess(Fraction(467512, 10**6), low)
+        self.assertLess(high, Fraction(467513, 10**6))
+        self.assertEqual(result["depth_endpoint"], -6318)
+        self.assertEqual(result["profile"]["node_count"], (24, 24))
+        self.assertEqual(result["sample"]["protected_prime_powers"], [3, 5, 7, 9])
+        self.assertEqual(result["sample"]["orbit_period"], 12)
+        self.assertEqual(result["sample"]["binary_depth"], 75)
+
+    def test_log_identity_rational_weights_and_negative_controls(self):
+        valid = request("log-identity", rows=[["1/2", 1, "1/2"], ["1/2", 1, "1/2"]], target="3/2")
+        self.assertTrue(valid["identity"])
+        invalid = request("log-identity", rows=[["1/2", 1, "1/2"]], target="3/2")
+        self.assertFalse(invalid["identity"])
+        self.assertEqual(invalid["status"], "rejected")
+        self.assertIn(3, invalid["valuation_mismatch"])
+        mixed = request("log-identity", rows=[["1/6", 1, 1], ["1/7", 1, 1], ["1/2", 1, 1]], target=2)
+        self.assertTrue(mixed["identity"])
+        self.assertEqual(mixed["rate_status"], "unsupported")
+        with self.assertRaisesRegex(ValueError, "nominal budget"):
+            synthesis.run("log-identity", dict(self.CC01, budget=7))
+        with self.assertRaisesRegex(ValueError, "positive"):
+            request("log-identity", rows=[[1, 1, 1]], target=0)
+        with self.assertRaises(ValueError):
+            request("log-identity", rows=[[-1, 1, 1]], target=2)
+
+    def test_log_pareto_uses_all_metrics_and_requires_strict_gain(self):
+        low_budget = dict(self.CC01, shift=0, budget=3)
+        high_budget = dict(self.CC01, shift=0, budget=6)
+        result = request("log-pareto", left=low_budget, right=high_budget)
+        self.assertTrue(result["left_dominates"])
+        self.assertFalse(result["right_dominates"])
+        left = result["left"]["profile"]
+        self.assertEqual(len(left), 15)
+        self.assertFalse(synthesis.log_profile_dominates(left, left))
+        self.assertFalse(synthesis.log_profile_dominates(dict(left, weyl_bound=(1, 2)), left))
+        self.assertFalse(synthesis.log_profile_dominates(dict(left, templates=[]), left))
+        self.assertTrue(synthesis.log_profile_dominates(dict(left, protected_prime_powers=[*left["protected_prime_powers"], 97]), left))
+        with self.assertRaisesRegex(ValueError, "15-coordinate"):
+            synthesis.log_profile_dominates({"odd_rate": (0, 0)}, left)
+        with self.assertRaisesRegex(ValueError, "same shift"):
+            request("log-pareto", left=low_budget, right=self.CC01)
+
+    def test_log_dual_excludes_the_full_191_alphabet(self):
+        alphabet = {"slopes": [24, 10], "band_floor": 10, "precision": 120, "depth": 191}
+        result = request("log-dual", alphabet=alphabet)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["columns"], 264)
+        self.assertEqual(result["cells"], [(10, 12), (12, 24)])
+        self.assertEqual(result["dual"][-2:], [0, Fraction(-640, 441)])
+        self.assertEqual(result["transpose_product"], [0] * 264)
+        self.assertEqual(result["rhs_product"], 1)
+        self.assertEqual(request("log-dual", alphabet=dict(alphabet, depth=192))["status"], "no_exclusion")
+        forged = result["dual"].copy()
+        forged[-1] += 1
+        self.assertEqual(request("log-dual", alphabet=alphabet, dual=forged)["status"], "rejected")
+
+    def test_explicit_log_dual_checks_both_equalities_and_shape(self):
+        system = {"matrix": [[1, 2], [1, 2]], "rhs": [1, 0]}
+        self.assertEqual(request("log-dual", **system, dual=[1, -1])["status"], "verified")
+        self.assertEqual(request("log-dual", **system, dual=[2, -2])["status"], "rejected")
+        self.assertEqual(request("log-dual", **system, dual=[1, 0])["status"], "rejected")
+        with self.assertRaisesRegex(ValueError, "rectangular"):
+            request("log-dual", matrix=[[1], [1, 2]], rhs=[1, 0], dual=[1, -1])
+
+    def test_dyadic_deep_tail_refutations(self):
+        witnesses = {
+            91: ([3, 6, 7, 9, 10, 52, 78, 90, 91], 88),
+            171: ([3, 6, 9, 15, 17, 18, 38, 51, 114, 170, 171], 163),
+            715: ([7, 11, 14, 17, 22, 26, 33, 39, 55, 71, 213, 284, 355, 426, 710, 714, 715], 702),
+        }
+        for M, (indices, R) in witnesses.items():
+            with self.subTest(M=M):
+                result = request("dyadic-packet", indices=indices)
+                self.assertEqual((result["M"], result["E"], result["R"], result["drop"]), (M, M, R, M - R))
+                self.assertEqual(result["value"], sum(Fraction(1, n << n) for n in indices))
+                self.assertLessEqual(result["depth_drop"], result["deep_tail_bound"])
+        tie = request("dyadic-packet", indices=[5, 8, 10])
+        self.assertEqual((tie["drop"], tie["depth_drop"]), (0, 1))
+
+    def test_two_term_dyadic_criterion(self):
+        for pair in ([3, 12], [1, 4]):
+            result = request("dyadic-packet", indices=pair)
+            self.assertTrue(result["two_term"]["criterion"])
+            self.assertTrue(result["dyadic"])
+        for pair in ([15, 30], [7, 14], [3, 10]):
+            result = request("dyadic-packet", indices=pair)
+            self.assertFalse(result["two_term"]["criterion"])
+            self.assertEqual(result["status"], "rejected")
+        with self.assertRaisesRegex(ValueError, "distinct positive"):
+            request("dyadic-packet", indices=[3, 3])
+
+    @staticmethod
+    def stream(A, B, C, coefficient, *, exceptions=()):
+        return {"exponents": [A, B, C], "coefficients": [[coefficient]], "exceptions": exceptions}
+
+    def test_polygonal_clocks_square_and_nonsquare(self):
+        triangular = self.stream("1/2", "1/2", 0, 1, exceptions=[[0, 0]])
+        for s, coefficient in ((3, 0), (6, 0), (11, Fraction(1, 9)), (18, Fraction(3, 16)),
+                               (27, Fraction(1, 25)), (38, Fraction(1, 9)), (5, Fraction(1, 6))):
+            with self.subTest(s=s):
+                polygon = self.stream(Fraction(s - 2, 2), Fraction(4 - s, 2), 0, -1, exceptions=[[0, 0]])
+                result = request("quadratic-word-law", base=2, d=1, width=3, streams=[triangular, polygon])
+                if s == 5:
+                    self.assertEqual(result["frequencies"], {0: {1: 1, 3: -coefficient}, 7: {3: coefficient}})
+                    self.assertEqual(result["square_classes"], 2)
+                elif coefficient:
+                    self.assertEqual(result["frequencies"], {0: {1: 1 - coefficient}, 7: {1: coefficient}})
+                    self.assertEqual(result["square_classes"], 1)
+                else:
+                    self.assertEqual(result["frequencies"], {0: {1: 1}})
+
+    def test_quadratic_clocks_three_way_radicals_and_cancellations(self):
+        streams = [self.stream(a, 0, 0, v, exceptions=[[0, 0]]) for a, v in ((1, -1), (2, 3), (3, 3))]
+        result = request("quadratic-word-law", base=2, d=3, width=3, streams=streams)
+        self.assertEqual(result["square_classes"], 3)
+        self.assertEqual(result["frequencies"][7], {1: Fraction(1, 2), 2: Fraction(-1, 8),
+                                                    3: Fraction(-1, 12), 6: Fraction(1, 36)})
+        self.assertEqual(result["frequencies"][2], {1: Fraction(1, 4)})
+        cancelled = [self.stream(1, 0, 0, 1), self.stream(1, 0, 1, -2)]
+        reduced = request("quadratic-word-law", base=2, d=3, width=2, streams=cancelled, constant=1)
+        self.assertEqual(reduced["frequencies"], {1: {1: Fraction(1, 2)}, 2: {1: Fraction(1, 2)}})
+        self.assertEqual(reduced["square_classes"], 0)
+        with self.assertRaisesRegex(ValueError, "integer-valued"):
+            request("quadratic-word-law", base=2, d=1, width=1, streams=[self.stream("1/2", 0, 0, 1)])
+
+    def test_quadratic_smooth_denominator_and_transient_signs(self):
+        kwargs = {"base": 2, "width": 3, "stride": 2, "offset": 1}
+        left = {"exponents": [1, -6, 2], "coefficients": [[-12, 1], [0]], "exceptions": [[3, "7/2"]]}
+        right = dict(left, coefficients=[[-24, 2], [0]], exceptions=[[3, 7]])
+        self.assertEqual(request("quadratic-word-law", **kwargs, d=6, streams=[left])["frequencies"],
+                         request("quadratic-word-law", **kwargs, d=3, streams=[right])["frequencies"])
+        flipped = dict(left, coefficients=[[-12, -1], [0]], exceptions=[])
+        actual = request("quadratic-word-law", base=2, d=1, width=2, streams=[flipped])
+        self.assertEqual(actual["frequencies"], {3: {1: 1}})
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            request("quadratic-word-law", **kwargs, d=6, streams=[dict(left, exceptions=[[3, 1], [3, 2]])])
+
+    def test_recoding_checks_cyclic_prices_and_source_overlap(self):
+        invalid = request("coupled-recoding", positive=[1, 2], negative=[3, 1])
+        self.assertEqual(invalid["status"], "rejected")
+        self.assertEqual(invalid["carry_slacks"]["negative"], [5, -1])
+        valid = request("coupled-recoding", positive=["1/3", "2/3"], negative=["2/3", "1/3"])
+        self.assertTrue(valid["carry_inequalities"])
+        finite = {"mode": "finite", "positive": [1, 2, 4], "negative": [6, 5, 3], "positions": [0] * 4}
+        result = request("coupled-recoding", **finite, packets=[[0, 1], [0, 2], [2, 3]])
+        self.assertEqual(result["ordered_intersections"], 4)
+        self.assertEqual(result["disjoint_count_lower_bound"], Fraction(9, 7))
+        self.assertEqual(result["saving_lower_bound"], 9)
+        self.assertEqual(result["selected_saving"], 14)
+        self.assertEqual([row["sources"] for row in result["selected"]], [[0, 1], [2, 3]])
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            request("coupled-recoding", **finite, packets=[[0, 1], [1, 0]])
+
+    def test_recoding_tagged_octal_and_base_four_savings(self):
+        for plus, minus, count, u, distance, bound in (
+                ([1, 2, 4], [6, 5, 3], 14, 277, 100, Fraction(91243, 10**30)),
+                ([1, 2], [2, 1], 19, 361, 138, Fraction(2622, 10**40))):
+            with self.subTest(plus=plus):
+                spec = {"mode": "tagged", "positive": plus, "negative": minus, "count": count,
+                        "width": 3, "u": u, "stretch": 3}
+                result = request("coupled-recoding", **spec)
+                self.assertEqual(result["distance"], distance)
+                self.assertGreater(result["saving_lower_bound"], bound)
+                with self.assertRaisesRegex(ValueError, "sieve"):
+                    synthesis.run("coupled-recoding", dict(spec, u=2))
+
+    def test_stern_residue_laws_and_literal_mod_four_prohibition(self):
+        expected = {1: [1], 3: [Fraction(1, 4), Fraction(3, 8), Fraction(3, 8)],
+                    4: [Fraction(1, 3)] * 3 + [0], 5: [Fraction(1, 5)] * 5, 7: [Fraction(1, 7)] * 7}
+        for d, law in expected.items():
+            with self.subTest(d=d):
+                result = request("stern-residues", modulus=d)
+                self.assertEqual(result["frequencies"], law)
+                self.assertEqual(result["uniform"], d not in (3, 4))
+        self.assertEqual(request("stern-residues", modulus=12, residue=7)["frequency"], 0)
+        self.assertEqual(request("stern-residues", modulus=12, residue=0)["frequency"], Fraction(1, 12))
+        self.assertTrue(request("stern-residues", modulus=10**40 + 1, residue=1)["uniform"])
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            request("stern-residues", modulus=0)
+
+    def test_kempner_mahler_zero_free_orders_and_reciprocity(self):
+        for base, c, d, order in ((2, 2, 37, 2), (3, 2, 163, 4), (3, 4, 1459, 6)):
+            with self.subTest(d=d):
+                result = request("kempner-mahler", base=base, c=c, d=d, width=order)
+                self.assertEqual(result["branch"], "zero_free_reptend")
+                self.assertEqual(result["exact_normality_order"], order)
+                self.assertEqual(result["reciprocity"]["base_divisibility_order"], order)
+                self.assertEqual(result["discrepancy_minimum"], Fraction(2, d))
+                self.assertEqual(result["discrepancy_maximum"], Fraction(2, d))
+                self.assertEqual(len(result["word_extrema"]), base**order)
+                self.assertEqual(set(result["word_extrema"].values()), {(Fraction(1, base**order),) * 2})
+                control = request("kempner-mahler", base=base, c=c, d=d, width=order + 1)
+                self.assertNotEqual(control["word_extrema"], result["word_extrema"])
+                if base == 3:
+                    self.assertEqual(len(control["word_extrema"]), d - 1)
+                else:
+                    self.assertEqual([control["word_extrema"][i][0] * 36 for i in range(8)],
+                                     [4, 5, 4, 5, 5, 4, 5, 4])
+
+    def test_kempner_mahler_oscillating_polygon_and_zero_head(self):
+        result = request("kempner-mahler", base=2, c=2, d=3, m=1, width=1)
+        self.assertEqual(result["branch"], "polygon")
+        self.assertEqual((result["discrepancy_minimum"], result["discrepancy_maximum"]),
+                         (Fraction(1, 3), Fraction(4, 7)))
+        self.assertNotEqual(result["discrepancy_maximum"], Fraction(2, 3))
+        self.assertEqual(result["word_extrema"][0], (Fraction(4, 7), Fraction(11, 14)))
+        witness = request("kempner-mahler", base=2, c=2, d=57, width=2)
+        self.assertEqual(witness["exact_normality_order"], 1)
+        self.assertEqual(witness["word_extrema"][0], (Fraction(68, 567), Fraction(166, 567)))
+        self.assertEqual(witness["word_extrema"][1], (Fraction(235, 1134), Fraction(431, 1134)))
+        self.assertEqual(witness["discrepancy_maximum"], Fraction(202, 567))
+        zero = request("kempner-mahler", base=2, c=2, d=3, m=3)
+        self.assertEqual(zero["head_cycle"], [0])
+        self.assertEqual(zero["discrepancy_minimum"], 1)
+        with self.assertRaisesRegex(ValueError, "coprime"):
+            request("kempner-mahler", base=2, c=2, d=4)
+
+    def test_phase42_cli_smoke_and_zero_float_audit(self):
+        cases = {
+            "log-identity": self.CC01,
+            "log-pareto": {"left": self.CC01, "right": self.CC01},
+            "log-dual": {"matrix": [[1], [1]], "rhs": [1, 0], "dual": [1, -1]},
+            "dyadic-packet": {"indices": [3, 12]},
+            "quadratic-word-law": {"base": 2, "d": 1, "width": 2, "streams": [self.stream(1, 0, 0, 1)]},
+            "coupled-recoding": {"positive": [1, 2], "negative": [2, 1]},
+            "stern-residues": {"modulus": 4},
+            "kempner-mahler": {"base": 2, "c": 2, "d": 37, "width": 2},
+        }
+        self.assertEqual(set(cases), set(synthesis.PHASE42_OPERATIONS))
+        self.assertEqual(synthesis.audit_exact_sources()["action_count"], 32)
+        script = Path(synthesis.__file__)
+        direct = [sys.executable, "-B", str(script)]
+        routed = [sys.executable, "-B", str(script.with_name("research_tools.py")), "synthesis"]
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "input.json"
+            for name, spec in cases.items():
+                with self.subTest(name=name):
+                    path.write_text(json.dumps(spec), encoding="utf-8")
+                    actual = subprocess.check_output(routed + [name, str(path)], text=True, encoding="utf-8")
+                    self.assertEqual(actual, subprocess.check_output(direct + [name, str(path)],
+                                                                     text=True, encoding="utf-8"))
+                    self.assertEqual(json.loads(actual)["status"], "verified")
+            path.write_text('{"modulus": 4.0}', encoding="utf-8")
+            proc = subprocess.run(routed + ["stern-residues", str(path)], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("non-integer JSON number", proc.stderr)
 
 
 if __name__ == "__main__":
