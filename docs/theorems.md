@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2907 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2974 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 478 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 545 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3527,6 +3527,80 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`InnovationInformation.stationary_binary_pair_collision_central`](../NormalityChecker/InnovationInformation.lean#L1141) [GF-112](results.md#gf-112) | The quadratic collision bound for the central range of marginals. |
 | [`InnovationInformation.collision_off_diagonal_symmetrize`](../NormalityChecker/InnovationInformation.lean#L1147) [GF-112](results.md#gf-112) | Symmetrizing the two off-diagonal masses only decreases collision energy. |
 | [`InnovationInformation.collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153) [GF-122](results.md#gf-122) | Adding an exceptional nonnegative subdistribution costs at most its mass in the square root of collision probability. |
+
+### IntrinsicDiscovery
+
+[`NormalityChecker/IntrinsicDiscovery.lean`](../NormalityChecker/IntrinsicDiscovery.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`IntrinsicDiscovery.prefix_numerator`](../NormalityChecker/IntrinsicDiscovery.lean#L50) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.prefix_counter`](../NormalityChecker/IntrinsicDiscovery.lean#L89) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.prefix_last_digit`](../NormalityChecker/IntrinsicDiscovery.lean#L100) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.prefix_floor_of_tail`](../NormalityChecker/IntrinsicDiscovery.lean#L108) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.carry_free_tail`](../NormalityChecker/IntrinsicDiscovery.lean#L118) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.first_block_carry_free`](../NormalityChecker/IntrinsicDiscovery.lean#L127) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.carry_balance`](../NormalityChecker/IntrinsicDiscovery.lean#L133) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.fermat_reciprocal_finite`](../NormalityChecker/IntrinsicDiscovery.lean#L171) [GF-298](results.md#gf-298) |  |
+| [`IntrinsicDiscovery.rearranged_shell_bounds`](../NormalityChecker/IntrinsicDiscovery.lean#L205) [GF-296](results.md#gf-296) |  |
+| [`IntrinsicDiscovery.rearranged_shell_spacing`](../NormalityChecker/IntrinsicDiscovery.lean#L216) [GF-296](results.md#gf-296) |  |
+| [`IntrinsicDiscovery.shell_coefficient_multiset`](../NormalityChecker/IntrinsicDiscovery.lean#L223) [GF-296](results.md#gf-296) | Matching ranks preserve the shell coefficients and the number of distinct positions. |
+| [`IntrinsicDiscovery.rearranged_shell_coverage_witness`](../NormalityChecker/IntrinsicDiscovery.lean#L281) [GF-296](results.md#gf-296) |  |
+| [`IntrinsicDiscovery.lacunary_coefficient_bound`](../NormalityChecker/IntrinsicDiscovery.lean#L288) [GF-296](results.md#gf-296) | The finite coefficient count is bounded by the number of permutations, each weighted by at most the product of the input coefficient bound. |
+| [`IntrinsicDiscovery.circular_arc_gap`](../NormalityChecker/IntrinsicDiscovery.lean#L304) [GF-296](results.md#gf-296) | A short circular arc meeting the left endpoint window excludes the middle of the circle. |
+| [`IntrinsicDiscovery.numerator_rescale`](../NormalityChecker/IntrinsicDiscovery.lean#L317) [GF-283](results.md#gf-283) |  |
+| [`IntrinsicDiscovery.numerator_update_mod`](../NormalityChecker/IntrinsicDiscovery.lean#L329) [GF-283](results.md#gf-283) |  |
+| [`IntrinsicDiscovery.numerator_floor_residue`](../NormalityChecker/IntrinsicDiscovery.lean#L343) [GF-283](results.md#gf-283) |  |
+| [`IntrinsicDiscovery.rational_grid_spacing`](../NormalityChecker/IntrinsicDiscovery.lean#L358) [GF-284](results.md#gf-284) |  |
+| [`IntrinsicDiscovery.post_clearing_word_distinct`](../NormalityChecker/IntrinsicDiscovery.lean#L378) [GF-284](results.md#gf-284) | A cylinder collision would violate the post-clearing grid separation, even if the two approximating phases cross a digit boundary. |
+| [`IntrinsicDiscovery.shifted_legendre_binary`](../NormalityChecker/IntrinsicDiscovery.lean#L398) [GF-284](results.md#gf-284) |  |
+| [`IntrinsicDiscovery.bc24_coefficient_odd`](../NormalityChecker/IntrinsicDiscovery.lean#L421) [GF-284](results.md#gf-284) |  |
+| [`IntrinsicDiscovery.binary_active_head_unit`](../NormalityChecker/IntrinsicDiscovery.lean#L450) [GF-285](results.md#gf-285) | The fully cleared head can have an arbitrary lower-layer multiple of three. |
+| [`IntrinsicDiscovery.ternary_active_head_unit`](../NormalityChecker/IntrinsicDiscovery.lean#L464) [GF-285](results.md#gf-285) | In the ternary case only rays 1 and 3 can reach the highest layer. |
+| [`IntrinsicDiscovery.mersenne_synchronization_compatible`](../NormalityChecker/IntrinsicDiscovery.lean#L480) [GF-286](results.md#gf-286) |  |
+| [`IntrinsicDiscovery.ternary_four_ray_pole_cancellation`](../NormalityChecker/IntrinsicDiscovery.lean#L500) [GF-286](results.md#gf-286) |  |
+| [`IntrinsicDiscovery.ternary_four_ray_short_window`](../NormalityChecker/IntrinsicDiscovery.lean#L509) [GF-286](results.md#gf-286) |  |
+| [`IntrinsicDiscovery.partition_packet_atoms`](../NormalityChecker/IntrinsicDiscovery.lean#L533) [GF-288](results.md#gf-288) |  |
+| [`IntrinsicDiscovery.partition_packet_reduced_depth`](../NormalityChecker/IntrinsicDiscovery.lean#L539) [GF-288](results.md#gf-288) |  |
+| [`IntrinsicDiscovery.partition_packet_drop`](../NormalityChecker/IntrinsicDiscovery.lean#L543) [GF-288](results.md#gf-288) |  |
+| [`IntrinsicDiscovery.cap_record_spacing`](../NormalityChecker/IntrinsicDiscovery.lean#L549) [GF-287](results.md#gf-287) | A strict overlap of K+1 consecutive record groups violates a cap of K. |
+| [`IntrinsicDiscovery.cap_step_telescoping`](../NormalityChecker/IntrinsicDiscovery.lean#L564) [GF-287](results.md#gf-287) |  |
+| [`IntrinsicDiscovery.cap_exponent_threshold`](../NormalityChecker/IntrinsicDiscovery.lean#L574) [GF-287](results.md#gf-287) |  |
+| [`IntrinsicDiscovery.euler_zero_row`](../NormalityChecker/IntrinsicDiscovery.lean#L584) [GF-290](results.md#gf-290) |  |
+| [`IntrinsicDiscovery.five_order_two_excluded`](../NormalityChecker/IntrinsicDiscovery.lean#L600) [GF-290](results.md#gf-290) |  |
+| [`IntrinsicDiscovery.euler_five_order_two_excluded`](../NormalityChecker/IntrinsicDiscovery.lean#L616) [GF-290](results.md#gf-290) |  |
+| [`IntrinsicDiscovery.theta_factorization`](../NormalityChecker/IntrinsicDiscovery.lean#L627) [GF-290](results.md#gf-290) |  |
+| [`IntrinsicDiscovery.theta_multiplicative_order`](../NormalityChecker/IntrinsicDiscovery.lean#L640) [GF-290](results.md#gf-290) |  |
+| [`IntrinsicDiscovery.theta_half_period_power`](../NormalityChecker/IntrinsicDiscovery.lean#L657) [GF-290](results.md#gf-290) |  |
+| [`IntrinsicDiscovery.gould_even_step`](../NormalityChecker/IntrinsicDiscovery.lean#L668) [GF-293](results.md#gf-293) |  |
+| [`IntrinsicDiscovery.gould_odd_step`](../NormalityChecker/IntrinsicDiscovery.lean#L675) [GF-293](results.md#gf-293) |  |
+| [`IntrinsicDiscovery.gould_commutator`](../NormalityChecker/IntrinsicDiscovery.lean#L682) [GF-293](results.md#gf-293) |  |
+| [`IntrinsicDiscovery.gould_height_is_prefix_sum`](../NormalityChecker/IntrinsicDiscovery.lean#L713) [GF-293](results.md#gf-293) |  |
+| [`IntrinsicDiscovery.gould_valuation`](../NormalityChecker/IntrinsicDiscovery.lean#L735) [GF-293](results.md#gf-293) |  |
+| [`IntrinsicDiscovery.clock_eisenstein`](../NormalityChecker/IntrinsicDiscovery.lean#L765) [GF-289](results.md#gf-289) |  |
+| [`IntrinsicDiscovery.clock_root_minpoly`](../NormalityChecker/IntrinsicDiscovery.lean#L789) [GF-289](results.md#gf-289) |  |
+| [`IntrinsicDiscovery.clock_frequency_minpoly`](../NormalityChecker/IntrinsicDiscovery.lean#L797) [GF-289](results.md#gf-289) | For the positive real root x of x^r=2, this is 1−2^−(1+1/r). |
+| [`IntrinsicDiscovery.octal_cost_residue`](../NormalityChecker/IntrinsicDiscovery.lean#L879) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.octal_cost_optimal`](../NormalityChecker/IntrinsicDiscovery.lean#L896) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.octal_append_zero`](../NormalityChecker/IntrinsicDiscovery.lean#L947) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.octal_append_four`](../NormalityChecker/IntrinsicDiscovery.lean#L960) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.octal_subset_cost_state`](../NormalityChecker/IntrinsicDiscovery.lean#L983) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.octal_packet_saving`](../NormalityChecker/IntrinsicDiscovery.lean#L1005) [GF-295](results.md#gf-295) | A subset has a seven-unit saving exactly when it includes the phase-zero unit, all lower phase-two units, and all three of the top units. |
+| [`IntrinsicDiscovery.octal_full_packet_saves_seven`](../NormalityChecker/IntrinsicDiscovery.lean#L1020) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.rudin_shapiro_constant_run_carry`](../NormalityChecker/IntrinsicDiscovery.lean#L1036) [GF-292](results.md#gf-292) | The two Rudin–Shapiro bit recurrences force the parity of any constant four-bit run to match its modulo-two scaling carry. |
+| [`IntrinsicDiscovery.rudin_shapiro_forbidden_scaled_runs`](../NormalityChecker/IntrinsicDiscovery.lean#L1072) [GF-292](results.md#gf-292) |  |
+| [`IntrinsicDiscovery.collision_slice_bound`](../NormalityChecker/IntrinsicDiscovery.lean#L1097) [GF-294](results.md#gf-294) | The square-root collision mass of translated carry slices is controlled by Cauchy–Schwarz over the retained carries and the total discarded mass. |
+| [`IntrinsicDiscovery.nonbinary_zero_bias`](../NormalityChecker/IntrinsicDiscovery.lean#L1143) [GF-298](results.md#gf-298) | The two frequency bounds follow from charging a possible loss only at multiples of the radix, or a possible gain only at even increments. |
+| [`IntrinsicDiscovery.binary_higher_clock_one_bias`](../NormalityChecker/IntrinsicDiscovery.lean#L1166) [GF-298](results.md#gf-298) |  |
+| [`IntrinsicDiscovery.binary_trailing_eight`](../NormalityChecker/IntrinsicDiscovery.lean#L1183) [GF-298](results.md#gf-298) |  |
+| [`IntrinsicDiscovery.binary_increment_frequency_enclosure`](../NormalityChecker/IntrinsicDiscovery.lean#L1200) [GF-298](results.md#gf-298) | Eight exact ruler terms and `hrun` give a rational enclosure for each later partial sum. |
+| [`IntrinsicDiscovery.binary_active_prefix_zero_valuation`](../NormalityChecker/IntrinsicDiscovery.lean#L1241) [GF-285](results.md#gf-285) | Any integer head with the expected active terms and arbitrary lower layers reduces to the two-ray calculation. |
+| [`IntrinsicDiscovery.ternary_active_prefix_zero_valuation`](../NormalityChecker/IntrinsicDiscovery.lean#L1256) [GF-285](results.md#gf-285) |  |
+| [`IntrinsicDiscovery.shell_second_order_numerators`](../NormalityChecker/IntrinsicDiscovery.lean#L1278) [GF-296](results.md#gf-296) | In the notation of the two-term expansion, only the original shell has the small-exponent overlap correction. |
+| [`IntrinsicDiscovery.increment_prefix_recursion`](../NormalityChecker/IntrinsicDiscovery.lean#L1283) [GF-297](results.md#gf-297) |  |
+| [`IntrinsicDiscovery.binary_fermat_complement_finite`](../NormalityChecker/IntrinsicDiscovery.lean#L1290) [GF-298](results.md#gf-298) | The finite reciprocal Fermat identity with the last partial-sum endpoint written separately. |
+| [`IntrinsicDiscovery.octal_digit_certificate`](../NormalityChecker/IntrinsicDiscovery.lean#L1314) [GF-295](results.md#gf-295) |  |
+| [`IntrinsicDiscovery.theta_half_period_drift`](../NormalityChecker/IntrinsicDiscovery.lean#L1336) [GF-290](results.md#gf-290) |  |
 
 ### JointArithmeticFrontiers
 
