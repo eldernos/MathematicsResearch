@@ -296,6 +296,11 @@ def verify():
         assert all(law == uniform for law in laws) == any(c % radix == 0 for c in relation)
         assert laws[0] == word_frequency(radix, degree, (0,) * length, phase)
 
+    quartic_word = (0,) * 5
+    quartic_frequency = slice_frequency(2, (1, -4, 6, -4, 1), quartic_word, 1, phase)
+    assert quartic_frequency == word_frequency(2, 4, quartic_word, phase) == (Q(1, 32), Q(0))
+    print(f"base 2, degree 4: four-dimensional polytope and slice agree at 00000 ({quartic_frequency[0]})")
+
     offsets = (0, 2, 5)
     relation = primitive_relation(offsets)
     assert relation == (3, -5, 2)

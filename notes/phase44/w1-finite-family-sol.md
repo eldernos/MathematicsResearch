@@ -25,7 +25,11 @@ For every odd prime \(p\) the ternary series partitions into odd \(p\)-free seed
 
 **Binary partition.** On the 3-free seeds take the four families \(\{1\}\), \(\{8\cdot5^a:a\ge0\}\), \(P\) from §4, and their complement. The seeds of \(P\) exceed 1 and have \(v_2(m)\le2\), whereas the second family has \(v_2(m)=3\). These facts and complementation prove exact disjoint coverage. The last family contains \(2^a\) for \(a\ge4\). Each family contains infinitely many native indices. Consequently \(\ln2=A+R_1+R_2+R_3\), with \(A=T_1\).
 
-**Lean-supported paper proof (second normal family).** The second family's terms have indices \(8\cdot3^j5^a\). Its sum is \(1/8\) times the unsigned \(\{3,5\}\)-support series in radix \(2^8\), which is normal there by LS-01. For each of the eight binary offsets, a prescribed binary word cuts out a union of cylinders in radix \(2^8\) with total length \(2^{-\ell}\) for word length \(\ell\). Average the eight offsets and apply rational scaling to get binary normality of \(R_1\). For \(R_2\) we obtain prefix resets. The distribution of \(R_2\), \(R_3\), and of the sum with both normal families remains **Open** here. [LS-01](../../docs/registry/LS.toml)
+**Lean-supported paper proof (radix \(2^8\)).** The second family's terms have indices \(8\cdot3^j5^a\). Its sum \(R_1\) is \(1/8\) times the unsigned \(\{3,5\}\)-support series in radix \(2^8\). LS-01 gives normality in that radix, and rational affine invariance gives the same conclusion for \(R_1\). [LS-01](../../docs/registry/LS.toml) · [Rational affine invariance](../../NormalityChecker/ExpansionArchitecture.lean)
+
+**External input (passage to radix 2).** Full normality in radix \(b^k\) is equivalent to full normality in radix \(b\) for any positive integer \(k\), so \(R_1\) is normal in radix 2. For the direction used here, normality in \(b^k\) supplies simple normality in each radix \(b^{kj}\). The aligned \(kj\)-digit blocks in radix \(b\) split into \(k\) blocks of length \(j\), each with a uniform law. Pillai's theorem then gives full normality in \(b\). [Maxfield's proof of Pillai's theorem](https://msp.org/pjm/1952/2-1/pjm-v2-n1-p04-p.pdf) · [Niven–Zuckerman's equivalent word-frequency criterion, 1951](https://msp.org/pjm/1951/1-1/pjm-v1-n1-p10-p.pdf)
+
+\(R_2\) is the packet family of §4, where we prove its 3-adic prefix resets. The distribution of \(R_2\), \(R_3\), and of the full sum remains **Open** here.
 
 **Ternary partition.** On the odd 5-free seeds take \(1\), the seeds \(m>1\) supported on \(\{7,11\}\), and the residual seeds in the two progression classes \(1,3\bmod4\). Unique factorization and oddness prove exact disjoint coverage. Powers of 7 give infinitely many smooth seeds, and \(13(20t+1)\), \(13(20t+3)\) for \(t\ge0\) give infinitely many residual seeds in the two classes.
 
@@ -65,7 +69,9 @@ e(u,w)+e(J(u),J(w))=1_{\{u=0\}}-1_{\{w=0\}}.
 
 Thus exact paired multisets have mean defect half the difference of their two zero-phase frequencies.
 
-**Theorem 2 (sharp asymptotic seam condition).** For \(0<\delta<1/2\), put \(g(t)=t-1/2\). Define \(g_\delta=g\) on \([\delta,1-\delta]\), set \(g_\delta(0)=g_\delta(1)=0\) and interpolate linearly on the two end intervals. The resulting circle function is continuous and odd under \(J\). Put \(h_\delta=g-g_\delta\), so
+**Theorem 2 (Conditional seam criterion).** Assume \(u_n\) is uniformly distributed and the empirical law of the output phases \(w_n=t_n(X)\) is asymptotically reflection invariant against continuous circle functions. The corresponding joint symmetry of \((u_n,w_n)\) suffices for the output symmetry.
+
+For \(0<\delta<1/2\), put \(g(t)=t-1/2\). Define \(g_\delta=g\) on \([\delta,1-\delta]\), set \(g_\delta(0)=g_\delta(1)=0\) and interpolate linearly on the two end intervals. The resulting circle function is continuous and odd under \(J\). Put \(h_\delta=g-g_\delta\), so
 
 \[
 h_\delta(t)=
@@ -76,7 +82,7 @@ h_\delta(t)=
 \end{cases}
 \]
 
-Suppose \(u_n\) is uniform and the empirical output law is asymptotically reflection invariant when tested against continuous circle functions. The corresponding joint symmetry of \((u_n,w_n)\) is sufficient. Then for **each fixed** \(\delta\), simple normality of \(X\) is equivalent to \(N^{-1}\sum_{n<N}h_\delta(w_n)\to0\).
+Under those hypotheses, for **each fixed** \(\delta\), binary simple normality of \(X\) is equivalent to \(N^{-1}\sum_{n<N}h_\delta(w_n)\to0\).
 
 *Proof.* Symmetry makes the average of the odd continuous test \(g_\delta(w_n)\) tend to zero. Uniformity gives \(\overline{u}_N\to1/2\), so \(\overline e_N-\overline{h_\delta(w)}_N\to0\). Apply Theorem 1. The correction weights arrivals from both sides of zero and counts an exact zero with weight \(-1/2\).
 
@@ -86,7 +92,7 @@ A **Conditional** sufficient hypothesis is that the unsigned upper visitation de
 
 For an irrational pair, take \(R_1=D=\sum_{k\ge1}2^{-2^k}\) and \(R_2=1-D\). Their one-frequencies are 0 and 1 by complementation. The phases of \(D\) never vanish, so \(z_n=C_n=1\) pointwise and \(X=A+1\).
 
-For a sum that is simply normal and fails full normality, split the canonical digits of \(A\) by position modulo 3 into three zero-filled series \(M_0,M_1,M_2\). Their sum is \(A\). Each has one-frequency \(1/6\) by uniformity along the corresponding progression. Each is nondyadic, hence \(-M_i\) has one-frequency \(5/6\). Take the three \(-M_i\) and the remainders \(1/7,4/21\), with periods \(001,001100\) and one-frequency \(1/3\). The sum with \(A\) is \(1/3\), with alternating digits and zero frequency of \(00\). Theorem 1 gives zero mean collective defect despite the five nonzero individual biases. This auxiliary construction uses digits of the specified core. The native families of §1 are defined entirely by index arithmetic.
+For a simply normal sum that fails full normality, take \(X=1/3\), with alternating digits and zero frequency of \(00\). Split the canonical digits of \(A\) by position modulo 3 into three zero-filled series \(M_0,M_1,M_2\). Their sum is \(A\). Each has one-frequency \(1/6\) by uniformity along the corresponding progression. Each is nondyadic, so \(-M_i\) has one-frequency \(5/6\). The three \(-M_i\) cancel \(A\) exactly. The remaining summands \(1/7,4/21\) have periods \(001,001100\) and one-frequency \(1/3\), and sum to \(X\). This cancellation illustrates zero mean collective defect despite five nonzero individual biases. This auxiliary construction uses digits of the specified core. The native families of §1 are defined entirely by index arithmetic.
 
 ## 3. Symbolic grammar for Track T5 (B5)
 
@@ -149,7 +155,7 @@ The right side is a fixed positive rational. Except for the primes dividing its 
 
 **Theorem 4 (isolated-large-prime exclusion).** Suppose an unweighted binary packet satisfies the exact diagonal identity with \(U<3L\) and contains a prime seed \(q\ge5\) at offset \(d\). With \(K=3^{d+1}-1\), necessarily \(q\le K\,K!\). The zero-offset case excludes every \(q\ge5\).
 
-*Proof.* Every normalized index divisible by \(q\) equals \(q\ell\) with \(1\le\ell\le K\), since \(U<3q3^d\). The \(\ell\) are distinct and include \(3^d\). The only other possible multiple of \(3^d\) is \(2\cdot3^d\). Put \(H=\sum_{q\ell\in E}(-1)^\ell/\ell\). Multiplying by \(3^d\) and reducing modulo 3 leaves \(-1\) or \(-1+1/2\), both units. Hence \(H\ne0\). If \(q>K\,K!\), the nonzero integer \(K!H\) has absolute value at most \(K\,K!\). Thus \(H\) is a unit at \(q\). Multiplying the whole packet identity by \(q\) and reducing would give \(H\equiv0\bmod q\), a contradiction. For \(d=0\) the only possibilities are \(H=-1,-1/2\). The estimate is uniform in the number and type of the other rays.
+*Proof.* Every normalized index divisible by \(q\) equals \(q\ell\) with \(1\le\ell\le K\), since \(U<3q3^d\). The \(\ell\) are distinct and include \(3^d\). The only other possible multiple of \(3^d\) is \(2\cdot3^d\). Put \(H=\sum_{q\ell\in E}(-1)^\ell/\ell\). Multiplying by \(3^d\) and reducing modulo 3 leaves \(-1\) or \(-1+1/2\), both units. Hence \(H\ne0\). If \(q>K\,K!\), the nonzero integer \(K!H\) has absolute value at most \(K\,K!\). Thus \(H\) is a unit at \(q\). Multiplying the whole packet identity by \(q\) and reducing would give \(H\equiv0\bmod q\), a contradiction. For \(d=0\) the only possibilities are \(H=-1,-1/2\). The estimate is uniform in the number and type of the other rays. The factorial cutoff is a coarse numerator bound, already \(322{,}560\) at \(d=1\).
 
 There is an analogous odd ternary 5-ray exclusion for normalized spread less than 5. With \(\omega\) the fourth root of unity congruent to \(3^{-1}\bmod5\), the exact diagonal identity is \(\sum_m2\omega^m/e_m=0\). The congruence \(3^{-m5^j}\equiv\omega^m\bmod5^{j+1}\) follows by taking the fifth power repeatedly of the quotient by \(\omega\), which is \(1\bmod5\). The root \(\omega\) exists by unique lifting of the root of \(x^4-1\) with initial value \(3^{-1}\bmod5\), because the derivative is a unit. For odd \(m\), \(\omega^m\) is just a signed common \(\omega\). In the isolated \(q\)-part the top denominators after dividing by \(q\) are \(5^d\) and possibly \(3\cdot5^d\), with opposite signs. The resulting top term modulo 5 is a unit since \(1\) and \(1-1/3\) are units. Remove the common \(2\omega\) and the same factorial argument gives \(q\le K\,K!\) with \(K=5^{d+1}-1\).
 

@@ -84,7 +84,11 @@ def choose_variable(items):
     return min(positive.keys() | negative.keys(), key=lambda i: (positive[i] * negative[i], i))
 
 
-def eliminate(items, variable):
+class _PivotBudgetExhausted(Exception):
+    """The current solve has no budget for another elimination step."""
+
+
+def eliminate(items, variable, *, charge_pivot=None):
     positive, negative, rest = [], [], []
     for row, weights in items:
         value = row.coefficients.get(variable, 0)
@@ -92,6 +96,8 @@ def eliminate(items, variable):
         bucket.append((row, weights))
     yield from rest
     for (upper, upper_weights), (lower, lower_weights) in product(positive, negative):
+        if charge_pivot is not None:
+            charge_pivot()
         up = -lower.coefficients[variable]
         down = upper.coefficients[variable]
         coefficients = {}
@@ -122,7 +128,7 @@ def lift_point(history):
     return point
 
 
-def feasible(rows, seed=None):
+def feasible(rows, seed=None, *, charge_pivot=None):
     """Return (rational point, None) or (None, exact Farkas weights)."""
     point = {} if seed is None else seed
     if all(row.holds(point) for row in rows):
@@ -132,15 +138,17 @@ def feasible(rows, seed=None):
     while items and dual is None:
         variable = choose_variable(items)
         history.append((variable, items))
-        items, dual = compact(eliminate(items, variable))
+        items, dual = compact(eliminate(items, variable, charge_pivot=charge_pivot))
     if dual is not None:
         return None, dual
     return lift_point(history), None
 
 
-def remove_pivots(coefficients, pivots):
+def remove_pivots(coefficients, pivots, *, charge_pivot=None):
     value = Fraction(0)
     while (index := min((i for i in coefficients if i in pivots), default=None)) is not None:
+        if charge_pivot is not None:
+            charge_pivot()
         scale = coefficients[index]
         known = pivots[index]
         add_scaled(coefficients, known.coefficients, -scale)
@@ -148,13 +156,15 @@ def remove_pivots(coefficients, pivots):
     return value
 
 
-def echelon(rows):
+def echelon(rows, *, charge_pivot=None):
     """Return normalized pivot equations in a deterministic elimination order."""
     pivots = {}
     for row in rows:
         coefficients = row.coefficients.copy()
-        rhs = row.rhs - remove_pivots(coefficients, pivots)
+        rhs = row.rhs - remove_pivots(coefficients, pivots, charge_pivot=charge_pivot)
         if coefficients:
+            if charge_pivot is not None:
+                charge_pivot()
             i = min(coefficients)
             scale = coefficients[i]
             pivots[i] = Row({j: value / scale for j, value in coefficients.items()}, rhs / scale)
@@ -194,6 +204,8 @@ class ExtensionResult:
 
     def implied_value(self, row):
         """Return the forced value of a linear expression in reduced coordinates."""
+        if self.status == "incomplete":
+            raise ValueError("the search is incomplete")
         if self.point is None:
             raise ValueError("the system is infeasible")
         coefficients = row.coefficients.copy()
@@ -280,9 +292,25 @@ class OrderExtension:
                     for w in range(self.size))
         return rows
 
-    def solve(self, *, equalities=(), inequalities=()):
+    def solve(self, *, equalities=(), inequalities=(), max_pivots=None):
+        """Solve exactly, with an optional shared budget for elimination steps."""
+        if max_pivots is not None and (type(max_pivots) is not int or max_pivots < 0):
+            raise ValueError("max_pivots must be a nonnegative integer or None")
         rows = self.inequality_system(equalities, inequalities)
-        point, dual = feasible(rows)
+
+        def charge_pivot():
+            nonlocal max_pivots
+            if max_pivots == 0:
+                raise _PivotBudgetExhausted
+            max_pivots -= 1
+
+        try:
+            return self._solve(rows, charge_pivot if max_pivots is not None else None)
+        except _PivotBudgetExhausted:
+            return ExtensionResult("incomplete", rows, None, {}, {}, ())
+
+    def _solve(self, rows, charge_pivot):
+        point, dual = feasible(rows, charge_pivot=charge_pivot)
         if point is None:
             return ExtensionResult("infeasible", rows, None, {}, {}, (), dual)
         indices = {row_key(row): i for i, row in enumerate(rows)}
@@ -294,12 +322,12 @@ class OrderExtension:
             if opposite is not None:
                 tight[index] = {opposite: Fraction(1), len(rows): Fraction(1)}
                 continue
-            other, proof = feasible([*rows, equality_query(row)], seed=point)
+            other, proof = feasible([*rows, equality_query(row)], seed=point, charge_pivot=charge_pivot)
             if proof is not None:
                 tight[index] = proof
             else:
                 point = midpoint(point, other)
-        pivots = echelon(rows[i] for i in tight)
+        pivots = echelon((rows[i] for i in tight), charge_pivot=charge_pivot)
         remaining = tuple(i for i in range(self.dimension) if i not in pivots)
         if not self.uniform_lower:
             prefix = next(i for i, v in enumerate(self.lower) if v != Fraction(1, self.lower_size))
@@ -676,6 +704,11 @@ def verify_certificates():
     strict_forcing = (lower_a, lower_b, Row({a: 1, b: 1}, 2 * u))
     forced = problem.solve(inequalities=strict_forcing)
     require(forced.status == "uniform-forced" and verify_result(problem, forced, inequalities=strict_forcing))
+    stopped = problem.solve(inequalities=strict_forcing, max_pivots=1)
+    require(stopped == ExtensionResult("incomplete", forced.rows, None, {}, {}, ()))
+    require(not verify_result(problem, stopped, inequalities=strict_forcing))
+    require(problem.solve(inequalities=strict_forcing, max_pivots=100) == forced)
+    require(problem.solve(max_pivots=0) == problem.solve())
     require(all(problem.implied_word_value(forced, w) == u for w in range(problem.size)))
     bad = dict(forced.tight[0])
     del bad[len(forced.rows)]
@@ -695,6 +728,7 @@ def verify_certificates():
     contradiction = (*exclude, lower_a)
     impossible = problem.solve(inequalities=contradiction)
     require(verify_result(problem, impossible, inequalities=contradiction) and impossible.status == "infeasible")
+    require(problem.solve(inequalities=contradiction, max_pivots=0).status == "incomplete")
     custom = OrderExtension(2, 2, lower=(1, 0))
     custom_result = custom.solve()
     require(custom_result.status == "uniform-excluded-by-lower" and verify_result(custom, custom_result))
