@@ -13,7 +13,8 @@ The script certifies, in exact integer / Fraction arithmetic only, the finite wi
                                of w_j (a b-adic residue of j + u_inf) and the first L - 1 digits of R; so every word
                                frequency is an explicit series computed from O(K + L) digits;
   Theorem 5 (polylog counts)   |occ_v(first N digits) - p(v) N| <= a_j0 + L sum_{i=j0}^{K(N)} (3 i + 7);
-  Corollary 6 (sparse support) at most a_j0 + (K + 1)(K + L) distinct L-words occur in the first a_{K+1} digits;
+  Corollary 6 (sparse support) at most s_0 + (K + 1)(K + L) distinct L-words occur in the first a_{K+1} digits
+                               (s_0 = L + 1 if j0 = 1, else at most 3 L + 2 j0 - 3);
   Corollary 7 (waiting time)   lower bound for the first prefix containing every word of length L.
 
 An embedded AST audit rejects float and complex literals, true division, math imports and float calls.
@@ -56,6 +57,25 @@ def dec(x, places):
     scaled = (x.numerator * 10 ** places) // x.denominator
     s = str(scaled).rjust(places + 1, "0")
     return sign + s[:-places] + "." + s[-places:]
+
+
+def enclose_decimal(lo, hi, places):
+    """Outward-rounded decimal enclosure of the exact interval [lo, hi]: returns (shown_lo, shown_hi, S) with
+    shown_lo = floor(lo S)/S and shown_hi = -floor(-hi S)/S, S = 10^places (scaled integers; no truncation of the upper end)."""
+    S = 10 ** places
+    lo_s = (lo.numerator * S) // lo.denominator
+    hi_s = -((-hi.numerator * S) // hi.denominator)
+    assert F(lo_s, S) <= lo <= hi <= F(hi_s, S)
+    return F(lo_s, S), F(hi_s, S), S
+
+
+def dec_scaled(x, S, places):
+    """Exact decimal rendering of x with x * S an integer (S = 10^places)."""
+    assert (x * S).denominator == 1
+    n = (x * S).numerator
+    sign = "-" if n < 0 else ""
+    t = str(abs(n)).rjust(places + 1, "0")
+    return sign + t[:-places] + "." + t[-places:]
 
 
 # ---------------------------------------------------------------------------
@@ -302,6 +322,33 @@ def local_counts(ch, L, K):
     return j0, levels
 
 
+def signed_final_counts(ch, L, K):
+    """Exact cyclic L-word counts of D_K without scaling the table at every level:
+
+        C_K = (a_K / a_j0) C_j0 + sum_{j = j0}^{K-1} (a_K / a_{j+1}) Delta(j),
+
+    where a_K / a_{j+1} = m_{j+1} ... m_{K-1} is an integer.  The initial table has at most a_j0 entries and each Delta
+    at most 2 (t_j + L) entries, so the work is one scaling of the seed table plus K sparse additions.
+    Returns (j0, counts at K)."""
+    j0 = j0_for(ch, L)
+    w = ch.w_list(j0)
+    D = digits_be(w[j0], ch.b, ch.a(j0))
+    head = D[:L - 1]
+    t_ = D + D[:L - 1]
+    aK = ch.a(K)
+    seed_w = aK // ch.a(j0)
+    out = {}
+    for i in range(len(D)):
+        key = tuple(t_[i:i + L])
+        out[key] = out.get(key, 0) + seed_w
+    for j in range(j0, K):
+        delta, _t = local_delta(ch, j, L, head)
+        wt = aK // ch.a(j + 1)
+        for k, v in delta.items():
+            out[k] = out.get(k, 0) + wt * v
+    return j0, {k: v for k, v in out.items() if v}
+
+
 def tail_tv_bound(ch, K, L):
     """Rigorous bound on sum_v |p(v) - f_K(v)| <= sum_{j >= K} 2 (j + L) / a_{j+1}, using a_{j+1} >= 2^(j+1)."""
     # sum_{j>=K} (j + L) 2^-(j+1) = (K + L + 1) 2^-K
@@ -310,10 +357,10 @@ def tail_tv_bound(ch, K, L):
 
 def word_freq_enclosure(ch, L, K):
     """dict word -> (f_K(v), per-word tail bound) and the total variation tail bound."""
-    j0, levels = local_counts(ch, L, K)
+    j0, counts = signed_final_counts(ch, L, K)
     aK = ch.a(K)
-    f = {k: F(v, aK) for k, v in levels[K].items()}
-    return f, tail_tv_bound(ch, K, L), levels, j0
+    f = {k: F(v, aK) for k, v in counts.items()}
+    return f, tail_tv_bound(ch, K, L), None, j0
 
 
 def prefix_digits(ch, N, L):
@@ -329,12 +376,18 @@ def prefix_digits(ch, N, L):
 # Corollaries 6-9: sparse support, waiting time, universal nonnormality
 # ---------------------------------------------------------------------------
 
+def seed_support_bound(ch, L, j0):
+    """s_0: bound on the number of distinct cyclic L-words of D_j0.  j0 = 1: D_1 = 0^(a_1 - 1) 1 has L + 1 windows
+    (a_1 >= L + 2); j0 >= 2: min(a_j0, 2 a_(j0-1) + L - 1) <= 3 L + 2 j0 - 3 because a_(j0-1) < L + j0."""
+    if j0 == 1:
+        return L + 1
+    return min(ch.a(j0), 2 * ch.a(j0 - 1) + L - 1)
+
+
 def support_bound(ch, L, K):
     """Upper bound on #distinct cyclic L-words of D_K: s_0 + sum_{j=j0}^{K-1} (t_j + L)."""
     j0 = j0_for(ch, L)
-    s0 = ch.a(j0)
-    if j0 >= 2:
-        s0 = min(s0, 2 * ch.a(j0 - 1) + L - 1)
+    s0 = seed_support_bound(ch, L, j0)
     return s0 + sum(trailing_run(ch, j) + L for j in range(j0, K))
 
 
@@ -346,12 +399,12 @@ def waiting_lower_bound(ch, L):
     support_bound(K + 1) >= b^L."""
     trivial = ch.b ** L + L - 1
     j0 = j0_for(ch, L)
-    if ch.a(j0) > trivial:
-        return None, trivial
+    if support_bound(ch, L, j0) >= ch.b ** L:
+        return None, trivial              # the seed bound alone already allows all words: only the trivial bound
     K = j0
     while support_bound(ch, L, K + 1) < ch.b ** L:
         K += 1
-    return K, max(trivial, ch.a(K))
+    return K, max(trivial, ch.a(K))       # first a_K digits lie in D_K, which has fewer than b^L distinct cyclic L-words
 
 
 def normality_cap(ch, L_max=400):
@@ -360,8 +413,7 @@ def normality_cap(ch, L_max=400):
     for L in range(1, L_max):
         j0 = j0_for(ch, L)
         K = L + 8
-        A = min(ch.a(j0), 2 * ch.a(j0 - 1) + L - 1) if j0 >= 2 else ch.a(j0)
-        A += (K - j0) * (K + L - 1)
+        A = seed_support_bound(ch, L, j0) + (K - j0) * (K + L - 1)
         if ch.b ** L > 2 * A and tail_tv_bound(ch, K, L) < F(1, 2):
             return L
     return None
@@ -477,6 +529,7 @@ def group_local_recursion():
                     brute[key] = brute.get(key, 0) + 1
                 assert brute == levels[K], (ch.name, L, K)
                 assert sum(levels[K].values()) == ch.a(K)
+                assert signed_final_counts(ch, L, K)[1] == levels[K], ("signed accumulation", ch.name, L, K)
                 cnt += 1
     # marginal consistency of the local counts across L (exact at every finite level)
     ch = Chain(2, 2, lambda k: 2)
@@ -533,6 +586,7 @@ def group_polylog_counts():
     Nmax = 1 << 13
     checks = 0
     worst_overall = F(0)
+    worst_ratio = (F(0), F(1))          # (dev + tail, bound) with the largest ratio, compared by cross-multiplication
     for ch in chain_bank():
         for L in (1, 2, 3):
             f, tv, _, j0 = word_freq_enclosure(ch, L, 70)
@@ -549,29 +603,47 @@ def group_polylog_counts():
                 for N in range(1, Nmax + 1):
                     occN = pre[N] if N >= L else 0
                     dev = abs(F(occN) - f[wd] * N)
-                    bd = bound(ch, L, N, j0) + tv * N
-                    assert dev <= bd, (ch.name, L, wd, N)
+                    # the true limit satisfies |p(v) - f_70(v)| <= tv, so dev + tv N bounds |occ - p N| for every p in the enclosure
+                    devt = dev + tv * N
+                    bd = bound(ch, L, N, j0)
+                    assert devt <= bd, (ch.name, L, wd, N)
                     checks += 1
-                    if dev * 1 > worst_overall:
+                    if dev > worst_overall:
                         worst_overall = dev
+                    if devt * worst_ratio[1] > worst_ratio[0] * bd:
+                        worst_ratio = (devt, bd)
+    assert worst_ratio[0] < worst_ratio[1]
+    ratio = F(worst_ratio[0].numerator * worst_ratio[1].denominator,
+              worst_ratio[0].denominator * worst_ratio[1].numerator)
     print("Theorem 5: |occ_v(first N) - p(v) N| <= a_j0 + L sum_{i=j0}^{K(N)} (3 i + 7) verified for %d (chain, word, N) "
-          "triples with N <= 2^13 (10 chains, 3 word lengths, 4 words each); largest observed deviation %s"
-          % (checks, dec(worst_overall, 3)))
+          "triples with N <= 2^13 (10 chains, 3 word lengths, 4 words each), for every p(v) in the f_70 +- tail enclosure; "
+          "largest observed deviation %s; largest measured fraction of the allowed deviation %s (finite measurement)"
+          % (checks, dec(worst_overall, 3), dec(ratio, 4)))
     # exact counting remainder for the digit 1 of the reciprocal-Fermat complement constant (2,2), N <= 2^16
     ch = Chain(2, 2, lambda k: 2)
     f, tv, _, _ = word_freq_enclosure(ch, 1, 70)
     p1 = f[(1,)]
     N2 = 1 << 16
     dig, _ = prefix_digits(ch, N2, 1)
-    ones, mx, at = 0, F(0), 0
+    ones = 0
+    top = [(F(-1), 0), (F(-1), 0)]       # largest and second-largest |ones(N) - f N|, with their indices
     for N in range(1, N2 + 1):
         ones += dig[N - 1]
         d = abs(F(ones) - p1 * N)
-        if d > mx:
-            mx, at = d, N
-    assert mx < 6 and mx <= bound(ch, 1, at, 2) + tv * at
-    print("   (2,2) ones-count remainder: max_{N<=2^16} |ones(N) - p_1 N| = %s at N = %d (theorem bound there: %d); "
-          "the Phase 43 rate O(log N / sqrt N) is far from the truth" % (dec(mx, 4), at, bound(ch, 1, at, 2)))
+        if d > top[0][0]:
+            top = [(d, N), top[0]]
+        elif d > top[1][0]:
+            top[1] = (d, N)
+    (mx, at), (mx2, at2) = top
+    assert mx < 6 and mx + tv * at <= bound(ch, 1, at, 2)
+    # certify the maximising index and the 4-digit rounding against the tail enclosure |p_1 - f_70| <= tv
+    assert mx - tv * at > mx2 + tv * at2, "maximiser not certified"
+    lo4 = ((mx - tv * at) * 10 ** 4).numerator // ((mx - tv * at) * 10 ** 4).denominator
+    hi4 = ((mx + tv * at) * 10 ** 4).numerator // ((mx + tv * at) * 10 ** 4).denominator
+    assert lo4 == hi4 == 34771, (lo4, hi4)
+    print("   (2,2) ones-count remainder: max_{N<=2^16} |ones(N) - p_1 N| = 3.4771... at N = %d (certified: 4-digit truncation %d "
+          "and unique maximiser within the tail enclosure; theorem bound there: %d); the Phase 43 rate O(log N / sqrt N) is "
+          "far from the truth" % (at, lo4, bound(ch, 1, at, 2)))
 
 
 def group_support_waiting_cap():
@@ -620,45 +692,98 @@ def group_support_waiting_cap():
                 sup = {tuple(t[i:i + L]) for i in range(len(D))}
                 assert len(sup) <= 2 * ch.a(j0 - 1) + L - 1, (ch.name, L)
                 checked += 1
-    print("   level-j0 support bound 2 a_(j0-1) + L - 1 verified at %d (chain, L) pairs" % checked)
+    ones_checked = 0
+    for ch in chain_bank():
+        for L in range(1, 40):
+            if j0_for(ch, L) == 1 and ch.a(1) <= 20000:
+                D = digits_be(ch.w_list(1)[1], ch.b, ch.a(1))
+                t = D + D[:L - 1]
+                sup = {tuple(t[i:i + L]) for i in range(len(D))}
+                assert len(sup) == L + 1 and D == [0] * (ch.a(1) - 1) + [1], (ch.name, L)
+                ones_checked += 1
+    print("   level-j0 support bound 2 a_(j0-1) + L - 1 verified at %d (chain, L) pairs; at j0 = 1 the seed has exactly "
+          "L + 1 windows (%d pairs)" % (checked, ones_checked))
+    # chain-uniform bound A <= 2 L^2 + 22 L + 50 on the level-(L+8) support bound (j0 <= L + 8, s_0 <= 3 L + 2 j0 - 3 for j0 >= 2)
+    for ch in chain_bank():
+        for L in range(1, 70):
+            j0 = j0_for(ch, L)
+            K = L + 8
+            assert j0 <= K, (ch.name, L)
+            assert j0 == 1 or ch.a(j0 - 1) < L + j0
+            assert j0 == 1 or seed_support_bound(ch, L, j0) <= 3 * L + 2 * j0 - 3
+            A = seed_support_bound(ch, L, j0) + (K - j0) * (K + L - 1)
+            assert A <= 2 * L * L + 22 * L + 50, (ch.name, L)
+    # the universal inequality b^L > 2 (2 L^2 + 22 L + 50) at the caps, and for all larger L (checked to L = 400), b = 2..10
+    caps_universal = {}
+    for b in range(2, 11):
+        L0 = next(L for L in range(1, 100) if b ** L > 2 * (2 * L * L + 22 * L + 50))
+        for L in range(L0, 401):
+            assert b ** L > 2 * (2 * L * L + 22 * L + 50)
+            assert tail_tv_bound(Chain(b, 2, lambda k: 2), L + 8, L) < F(1, 2)
+        caps_universal[b] = L0
+    assert (caps_universal[2], caps_universal[3], caps_universal[4], caps_universal[10]) == (10, 6, 5, 3)
+    print("   chain-uniform cap: b^L > 2 (2 L^2 + 22 L + 50) first holds at L = %s for b = 2..10, hence for EVERY chain R is not "
+          "L-normal in base b from those L on" % [caps_universal[b] for b in range(2, 11)])
     # no admissible chain is normal: for every b the inequality holds for large L on the whole bank
     for ch in chain_bank():
         assert normality_cap(ch) is not None
 
 
+# Independent rational enclosures of D_inf by the R5 referee (L = 120, K = 105, rounded outward at 27 places).
+R5_INTERVALS = {
+    (2, 2): ("0.211806683357029269532497753", "0.211806683357029269532497755"),
+    (3, 2): ("0.374715324615749501953192917", "0.374715324615749501953192918"),
+    (2, 3): ("0.363157361649048093979959275", "0.363157361649048093979959276"),
+    (4, 2): ("0.476795557946443100172423594", "0.476795557946443100172423595"),
+    (10, 2): ("0.684401761380444689521298087", "0.684401761380444689521298088"),
+}
+W1_GHJ_22 = ("0.211806683357029269532497", "0.211806683357029269532498")     # W1-GHJ Q41 binary certificate
+
+
 def group_discrepancy():
+    L, K, places = 120, 105, 27
     rows = []
-    for b, c, L, K in [(2, 2, 100, 80), (3, 2, 60, 80), (2, 3, 100, 80), (4, 2, 50, 80), (10, 2, 30, 80)]:
+    for b, c in [(2, 2), (3, 2), (2, 3), (4, 2), (10, 2)]:
         ch = Chain(b, c, lambda k, c=c: c)
         lo, hi, mx, mn, ns = discrepancy_interval(ch, L, K)
-        assert hi - lo < F(1, 10 ** 20)
-        rows.append((b, c, dec(lo, 21), dec(hi, 21), ns))
-    # GF-298 bounds for (2, 2) are consistent and strictly improved
-    lo22, hi22 = decimal_value(rows[0][2]), decimal_value(rows[0][3])
+        assert hi - lo < F(1, 10 ** 27)
+        slo, shi, S = enclose_decimal(lo, hi, places)         # outward rounding: floor of lo, ceiling of hi
+        assert slo <= lo <= hi <= shi
+        rows.append((b, c, dec_scaled(slo, S, places), dec_scaled(shi, S, places), ns))
+        # the independent R5 interval must meet ours; ours (an exact enclosure) must not exclude the R5 value
+        r5lo, r5hi = F(R5_INTERVALS[(b, c)][0]), F(R5_INTERVALS[(b, c)][1])
+        assert slo <= r5hi and r5lo <= shi, (b, c)
+        assert slo >= r5lo - F(1, 10 ** places) and shi <= r5hi + F(1, 10 ** places), (b, c)
+    # GF-298 and W1-GHJ comparisons for (2, 2)
+    lo22, hi22 = F(rows[0][2]), F(rows[0][3])
     assert F("0.211787") < lo22 and hi22 < F("0.211826")
+    assert F(W1_GHJ_22[0]) < lo22 and hi22 < F(W1_GHJ_22[1]), "must lie inside the W1-GHJ interval"
     for r in rows:
-        print("   D_inf(R_(%d,%d); %d) in [%s, %s]  (support %d cylinders)" % (r[0], r[1], r[0], r[2], r[3], r[4]))
+        print("   D_inf(R_(%d,%d); %d) in [%s, %s]  (support %d cylinders at L = %d, K = %d; outward-rounded)"
+              % (r[0], r[1], r[0], r[2], r[3], r[4], L, K))
     ch = Chain(2, 2, lambda k: 2)
-    lo, hi, mx, mn, _ = discrepancy_interval(ch, 100, 80)
-    L = 100
+    lo, hi, mx, mn, _ = discrepancy_interval(ch, L, K)
     Rbits = prefix_digits(ch, 4000, 0)[0]
     Rstr = "".join(map(str, Rbits))
-    assert bits_of(mn[1], L, 2) == Rstr[:L]           # the minimiser of H is R itself to 100 binary digits
+    assert bits_of(mn[1], L, 2) == Rstr[:L]           # the minimiser of H is R itself to L binary digits
     xb = bits_of(mx[1], L, 2)
     big = prefix_digits(ch, 1 << 15, L)[0]
     bigstr = "".join(map(str, big))
-    residues = set()
+    matching = set()
     for u in range(0, (1 << 15) - 2):
         seg = bigstr[u:u + L]
         n = 0
         while n < L and seg[n] == xb[n]:
             n += 1
         if n >= 90:
-            residues.add(u % 1024)
-    assert residues == {502}, residues
-    print("Discrepancy: min H attained at x = R (agreeing to 100 binary digits); max H attained at the right endpoint of a "
-          "cylinder carried by the orbit points {2^u R}, u = 502 mod 1024 (finite measurement; both identifications Open)")
-    print("   max H = %s, min H = %s (nu[0,R] - R); all five enclosures have width below 1e-20" % (dec(mx[0], 18), dec(mn[0], 18)))
+            matching.add(u)
+    cls = {u for u in range(0, (1 << 15) - 2) if u % 1024 == 502}
+    assert matching == cls, (sorted(matching)[:5], sorted(cls)[:5])
+    print("Discrepancy: min H attained at x = R (agreeing to %d binary digits); max H attained at the right endpoint of a "
+          "cylinder whose digits agree to at least 90 places with the digits of R after position u exactly for the %d starts "
+          "u < 2^15 with u = 502 mod 1024 (every start in that class matches and no other start does; finite measurement; "
+          "both identifications Open)" % (L, len(cls)))
+    print("   max H = %s, min H = %s (nu[0,R] - R); all five enclosures have width below 1e-27" % (dec(mx[0], 18), dec(mn[0], 18)))
 
 
 def group_controls():
@@ -678,6 +803,15 @@ def group_controls():
         dev = max(abs(f.get((d,), F(0)) - F(1, ch.b)) for d in range(ch.b))
         assert dev > F(1, 10 ** 4) + tv, ch.name
         smallest = dev if smallest is None or dev < smallest else smallest
+    # optional strengthening: t_i >= r confines i to one residue class mod b^r, so sum_{i <= K} t_i <= 2K
+    for ch in chain_bank():
+        Kt = 150
+        ts = [None] + [trailing_run(ch, i) for i in range(1, Kt + 1)]
+        for K in range(1, Kt + 1):
+            assert sum(ts[1:K + 1]) <= 2 * K, (ch.name, K)
+        for r in range(1, 8):
+            cls = {i % ch.b ** r for i in range(r, Kt + 1) if ts[i] >= r}
+            assert len(cls) <= 1, (ch.name, r, cls)
     # u_inf is not a rational of height below 2^1000 (finite measurement)
     ch = Chain(2, 2, lambda k: 2)
     n = 4096
@@ -689,8 +823,10 @@ def group_controls():
         r0, r1, s0, s1 = r1, r0 - q * r1, s1, s0 - q * s1
     assert abs(r1).bit_length() >= 1000 and abs(s1).bit_length() >= 1000
     print("controls: at m_1 = 50 the non-cyclic recursion error is %d against %d for the cyclic one; no bank chain has "
-          "uniform digit frequencies (smallest max deviation from 1/b is %s); u_inf mod 2^4096 has no rational "
-          "reconstruction below 2^1000 (finite measurement)" % (noncyc, cyc, dec(smallest, 6)))
+          "uniform digit frequencies (smallest max deviation from 1/b is %s); sum_{i<=K} t_i <= 2K and {i : t_i >= r} lies in "
+          "one residue class mod b^r on all ten chains for K <= 150; u_inf mod 2^4096 has no rational reconstruction with "
+          "numerator and denominator below 2^1000 (finite measurement over that range only)"
+          % (noncyc, cyc, dec(smallest, 6)))
 
 
 def main():

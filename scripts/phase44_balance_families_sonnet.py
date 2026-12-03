@@ -229,8 +229,8 @@ def check_sb03() -> None:
         if rho >= 1 - Fr(1, n + 2):
             ok("SB-03", w == 1, "forced wrap")
             wraps_sure_lo += 1
-        if rho < 1 - Fr(1, n + 1):
-            ok("SB-03", w == 0, "forced no-wrap")
+        if rho <= 1 - Fr(1, n + 1):
+            ok("SB-03", w == 0, "forced no-wrap (equality included: e_n < 1/(n+1) strictly)")
         else:
             middle += (0 if rho >= 1 - Fr(1, n + 2) else 1)
         wraps += w
@@ -343,7 +343,8 @@ def check_sb04() -> None:
         sum_eps = 0
         full = 1 << P
         for n in range(N):
-            tau = n.bit_length() + 1
+            tau = n.bit_length() + 1                      # base b = 2; tau_0 = 1 (bitlength(0) = 0)
+            ok("SB-04", 2 * (n + 1) <= (1 << tau) <= 4 * (n + 1), f"tau_n window n={n}")
             blockval = int(S[n:n + tau], 2)          # digits d_{n+1..n+tau}
             # dyadic rational model  R_n = 2^n x^{(n+tau)} - 2^-tau
             # {R_n} = ((blockval - 1) mod 2^tau) / 2^tau
@@ -374,6 +375,50 @@ def check_sb04() -> None:
 # --------------------------------------------------------------------------
 # SB-06 / SB-07  Complement involution and the cyclotomic balance criterion
 # --------------------------------------------------------------------------
+def period_word(a: int, q: int) -> list[int]:
+    """Binary period of a/q (q odd): digits d_1..d_T."""
+    T = ord_mod(2, q)
+    out, r = [], a % q
+    for _ in range(T):
+        out.append(1 if 2 * r >= q else 0)
+        r = (2 * r) % q
+    return out
+
+
+def cyc_window_counts(bits: list[int], L: int) -> dict[tuple[int, ...], int]:
+    T = len(bits)
+    cnt: dict[tuple[int, ...], int] = {}
+    for i in range(T):
+        w = tuple(bits[(i + j) % T] for j in range(L))
+        cnt[w] = cnt.get(w, 0) + 1
+    return cnt
+
+
+def check_sb07_examples() -> None:
+    # parity inequality |f - 1/2| >= 1/(2T) for odd T is attained at 1/7 ...
+    w7 = period_word(1, 7)
+    ok("SB-07", len(w7) == 3 and 2 * sum(w7) - 3 in (-1, 1) and abs(Fr(sum(w7), 3) - Fr(1, 2)) == Fr(1, 6), "1/7 attains 1/(2T)")
+    # ... but is strict for every numerator at q = 23 (two orbits of length 11, weights 4 and 7)
+    weights = set()
+    for a in range(1, 23):
+        w = period_word(a, 23)
+        weights.add(sum(w))
+        ok("SB-07", len(w) == 11 and abs(Fr(sum(w), 11) - Fr(1, 2)) > Fr(1, 22), "q=23 strict parity inequality")
+    ok("SB-07", weights == {4, 7}, "q=23 orbit weights {4,7}")
+    # self-complementarity does not imply, and does not preclude, order-two normality
+    w5 = period_word(1, 5)                       # 1/5 = 0.(0011)
+    c5 = cyc_window_counts(w5, 2)
+    ok("SB-07", w5 == [0, 0, 1, 1] and pow(2, 2, 5) == 4 and all(c5.get(w, 0) == 1 for w in ((0, 0), (0, 1), (1, 0), (1, 1))),
+       "1/5 self-complementary and order-two normal")
+    w3 = period_word(1, 3)                       # 1/3 = 0.(01)
+    c3 = cyc_window_counts(w3, 2)
+    ok("SB-07", pow(2, 1, 3) == 2 and c3.get((0, 0), 0) == 0 and c3.get((1, 1), 0) == 0 and c3[(0, 1)] == 1,
+       "1/3 self-complementary but not order-two normal")
+    # 11/63 = 0.(001011): balanced, not self-complementary
+    w63 = period_word(11, 63)
+    ok("SB-07", w63 == [0, 0, 1, 0, 1, 1] and 2 * sum(w63) == 6 and pow(2, 3, 63) != 62, "11/63 balanced without self-complementarity")
+
+
 def check_sb06_07() -> None:
     n_pairs = 0
     n_sc = 0
@@ -426,6 +471,7 @@ def check_sb06_07() -> None:
           f"balanced but not self-complementary: {n_bal_not_sc} (first: a/q,T={example_bal_not_sc}); "
           f"primes dichotomy checked: {prime_checked}")
     ok("SB-07", n_bal_not_sc >= 1, "criterion is sufficient, not necessary, for balance")
+    check_sb07_examples()
     # base b version of the complement law:  digits of 1-x are b-1-d
     for b in (3, 5, 10):
         for q in range(3, 120):
@@ -517,35 +563,88 @@ def check_sb09_periodic() -> None:
             bits = [1 if 2 * r >= M else 0 for r in rs]
             trans = sum(1 for k in range(T) if bits[k] != bits[(k + 1) % T])
             ok("SB-09", E <= trans, f"events <= transitions T={T} W={W}")
-            # (iv) involution invariance of nu away from the boundary orbit {1/3,2/3}
+            # (iii'') every event at k has exactly one 0 and one 1 at the places k+2, k+3,
+            #         and distinct events use disjoint place pairs: both density bounds at once
+            for k in range(T):
+                if ev[k]:
+                    ok("SB-09", {bits[(k + 1) % T], bits[(k + 2) % T]} == {0, 1}, "event: one 0 and one 1 at k+2, k+3")
+            pairs = [{(k + 1) % T, (k + 2) % T} for k in range(T) if ev[k]]
+            ok("SB-09", all(not (pairs[i] & pairs[j]) for i in range(len(pairs)) for j in range(i)), "event place pairs disjoint")
+            # (iv) involution invariance of nu holds for every purely periodic orbit, the alternating cycle
+            #      {1/3, 2/3} included (1/3 is not in A, 2/3 is, so both x and 1-x have T/2 events)
             Wc = M - W
             rc = [(M - r) for r in rs]
             Ec = sum(in_A(r, M) for r in rc)
-            hit = any(3 * r == M or 3 * r == 2 * M for r in rs)
-            if not hit:
-                ok("SB-10", E == Ec, "nu(x) = nu(1-x)")
+            ok("SB-10", E == Ec, f"nu(x) = nu(1-x) with no boundary skip T={T} W={W}")
             # (v) the sawtooth/value identity for the signed digits (first 8 places)
             count += 1
     CHECKS["SB-09:words"] = count
     print(f"  periodic words (T<=14) examined: {count}")
 
 
+def signed_head(x: Fr) -> tuple[int, int]:
+    """Repaired head (s_0, s_1) with s_0 + s_1/2 = floor(3x)/2 inside the alphabet {-1,0,1}."""
+    F = floor_fr(3 * x)
+    return {0: (0, 0), 1: (0, 1), 2: (1, 0)}[F]
+
+
+def in_A_fr(y: Fr) -> bool:
+    return in_A(y.numerator, y.denominator)
+
+
+def check_signed_expansion(x: Fr, N: int) -> None:
+    """x = s_0 + sum_{j>=1} s_j 2^-j with the repaired head; alphabet, non-adjacency, event rule."""
+    ys = orbit(x, 2, N)
+    y3 = orbit(3 * x, 2, N)
+    dD = digits_from_orbit(ys, 2)
+    de = digits_from_orbit(y3, 2)
+    s0, s1 = signed_head(x)
+    seq = [s0, s1] + [de[k - 1] - dD[k - 1] for k in range(1, N + 1)]      # s_0, s_1, s_2, ..., s_{N+1}
+    ok("SB-09", all(t in (-1, 0, 1) for t in seq), f"signed alphabet x={x}")
+    ok("SB-09", all(not (seq[j] and seq[j + 1]) for j in range(len(seq) - 1)), f"non-adjacent incl. head x={x}")
+    ok("SB-09", Fr(s0) + Fr(s1, 2) == Fr(floor_fr(3 * x), 2), f"head value x={x}")
+    tot = Fr(s0) + sum((Fr(seq[j], 2 ** j) for j in range(1, N + 2)), Fr(0)) + (y3[N] - ys[N]) / 2 ** (N + 1)
+    ok("SB-09", tot == x, f"x = s_0 + sum s_j 2^-j + remainder x={x}")
+    for k in range(1, N + 1):
+        ok("SB-09", (seq[k + 1] != 0) == in_A_fr(ys[k - 1]), f"s_(k+1) != 0 iff y_(k-1) in A, k={k}, x={x}")
+
+
 def check_sb09_value_identity() -> None:
     rng = Rng(909)
+    heads: set[tuple[int, int]] = set()
     for _ in range(300):
         T = 2 + rng.below(13)
         M = (1 << T) - 1
         W = 1 + rng.below(M - 1)
         x = Fr(W, M)
-        F = floor_fr(3 * x)
+        heads.add(signed_head(x))
         for N in (1, 4, 9):
-            ys = orbit(x, 2, N)
-            y3 = orbit(3 * x, 2, N)
-            dD = digits_from_orbit(ys, 2)
-            de = digits_from_orbit(y3, 2)
-            tot = Fr(F, 2) + sum((Fr(de[k - 1] - dD[k - 1], 2 ** (k + 1)) for k in range(1, N + 1)), Fr(0))
-            tot += (y3[N] - ys[N]) / 2 ** (N + 1)
-            ok("SB-09", tot == x, "x = floor(3x)/2 + sum (e_k - D_k) 2^-(k+1) + remainder")
+            check_signed_expansion(x, N)
+    # the head counterexample of the unrestricted formula: x = 4/5 has floor(3x) = 2, s_1 = 2 is out of alphabet
+    x = Fr(4, 5)
+    ok("SB-09", floor_fr(3 * x) == 2 and signed_head(x) == (1, 0), "x = 4/5 repaired head is (1, 0), not s_1 = 2")
+    ys, y3 = orbit(x, 2, 4), orbit(3 * x, 2, 4)
+    ok("SB-09", floor_fr(2 * y3[0]) - floor_fr(2 * ys[0]) == -1, "x = 4/5: s_2 = -1 != 0 (the old head conflicts)")
+    heads.add(signed_head(x))
+    ok("SB-09", heads == {(0, 0), (0, 1), (1, 0)}, "all three head cases exercised")
+    for x in (Fr(1, 6), Fr(1, 3), Fr(2, 3), Fr(5, 6), Fr(4, 5), Fr(1, 7), Fr(6, 7), Fr(1, 5), Fr(3, 5)):
+        check_signed_expansion(x, 12)
+    # pointwise reflection fails exactly at the four endpoints; all other rationals y = r/M reflect
+    bad = set()
+    for M in range(2, 181):
+        for r in range(1, M):
+            y = Fr(r, M)
+            if in_A_fr(y) != in_A_fr(1 - y):
+                bad.add(y)
+    ok("SB-09", bad == {Fr(1, 6), Fr(1, 3), Fr(2, 3), Fr(5, 6)}, "pointwise reflection fails exactly at 1/6,1/3,2/3,5/6")
+    # each failing endpoint enters the alternating cycle {1/3,2/3} within one further step
+    ok("SB-09", frac_part(2 * Fr(1, 6)) == Fr(1, 3) and frac_part(2 * Fr(5, 6)) == Fr(2, 3), "1/6 -> 1/3, 5/6 -> 2/3")
+    ok("SB-09", frac_part(2 * Fr(1, 3)) == Fr(2, 3) and frac_part(2 * Fr(2, 3)) == Fr(1, 3), "alternating cycle")
+    # the identity 1_A(y_n) = 1_[1/3,2/3)(y_{n+1}) exactly (the GF-44 middle-interval statistic)
+    for M in range(2, 121):
+        for r in range(0, M):
+            y = Fr(r, M)
+            ok("SB-09", in_A_fr(y) == (Fr(1, 3) <= frac_part(2 * y) < Fr(2, 3)), "1_A(y) = 1_[1/3,2/3)({2y})")
 
 
 def de_bruijn(L: int) -> list[int]:
@@ -612,6 +711,36 @@ def check_sb09_debruijn() -> None:
         E = sum(in_A(r, M) for r in rs)
         ones = sum(1 for r in rs if 2 * r >= M)
         ok("SB-09", ones * 2 == T and E == 2, f"(0^m1^m) m={m}")
+    # an upper bound on event density alone places no restriction on f_1: block k = 0^floor((1-p)k) 1^floor(pk)
+    # (closed up periodically), f_1 ~ p, events <= cyclic transitions <= 2K; at the endpoints use one minority digit per block
+    def cyclic_stats(bits_str: str) -> tuple[int, int, int, int]:
+        T = len(bits_str)
+        M = (1 << T) - 1
+        r = int(bits_str, 2)
+        E = ones = 0
+        for _ in range(T):
+            E += in_A(r, M)
+            ones += 1 if 2 * r >= M else 0
+            r = (2 * r) % M
+        trans = sum(1 for k in range(T) if bits_str[k] != bits_str[(k + 1) % T])
+        return T, E, ones, trans
+
+    for (pa, pc) in ((1, 3), (1, 2), (2, 3)):
+        K = 120
+        word = "".join("0" * (((pc - pa) * k) // pc) + "1" * ((pa * k) // pc) for k in range(1, K + 1))
+        T, E, ones, trans = cyclic_stats(word)
+        ok("SB-09", E <= min(ones, T - ones) and E <= trans <= 2 * K, f"run family p={pa}/{pc}")
+        ok("SB-09", 20 * E < T and abs(Fr(ones, T) - Fr(pa, pc)) < Fr(1, 10), f"run family p={pa}/{pc}: f_1 near p, event density small")
+        print(f"    run family p={pa}/{pc}: T={T} f_1={ratio_str(Fr(ones, T), 4)} events={E} (density {ratio_str(Fr(E, T), 4)}) "
+              f"transitions<={2 * K}   (FINITE MEASUREMENT ONLY)")
+    for minority, major in (("1", "0"), ("0", "1")):
+        K = 120
+        word = "".join(major * k + minority for k in range(1, K + 1))
+        T, E, ones, trans = cyclic_stats(word)
+        ok("SB-09", E <= min(ones, T - ones) and E <= trans <= 2 * K and 20 * E < T, f"endpoint run family {minority}")
+    # the alternating orbit realises the maximal event density 1/2 with f_1 = 1/2
+    T, E, ones, trans = cyclic_stats("01")
+    ok("SB-09", (T, E, ones) == (2, 1, 1), "alternating orbit: nu = f_1 = 1/2")
     # no two adjacent ones => NAF = binary => nu = f_1
     cnt = 0
     for T in range(2, 15):
@@ -651,6 +780,44 @@ def column_add(nums: list[int]) -> tuple[int, int]:
     return out, total_carry
 
 
+def is_square(n: int) -> bool:
+    r = isqrt_int(n)
+    return r * r == n
+
+
+def isqrt_int(n: int) -> int:
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) // 2)
+    while True:
+        y = (x + n // x) // 2
+        if y >= x:
+            return x
+        x = y
+
+
+def check_sb11_windows(eps: list[int]) -> None:
+    """Exact identities for the linear word of m aligned pairs (eps_i = 0 -> 01, eps_i = 1 -> 10)."""
+    m = len(eps)
+    bits = "".join("10" if e else "01" for e in eps)
+    ok("SB-11", len(bits) == 2 * m and bits.count("1") == m, "m ones in 2m digits")
+    rep = sum(1 for i in range(m - 1) if eps[i] == eps[i + 1])
+    cnt = {w: 0 for w in ("00", "01", "10", "11")}
+    internal = {w: 0 for w in cnt}
+    for i in range(2 * m - 1):
+        w = bits[i:i + 2]
+        cnt[w] += 1
+        if i % 2 == 0:
+            internal[w] += 1
+    # internal windows are the pairs themselves
+    ok("SB-11", internal["00"] == internal["11"] == 0 and internal["01"] == eps.count(0) and internal["10"] == eps.count(1),
+       "internal windows are the pairs")
+    # exact cross-pair identity: the m-1 cross windows are 00/11 at changes and 01/10 at repeats
+    ok("SB-11", cnt["00"] + cnt["11"] == m - 1 - rep, "00 + 11 windows = m - 1 - r_m (exact)")
+    ok("SB-11", abs(cnt["00"] - cnt["11"]) <= 1, "|#00 - #11| <= 1 (changes alternate in direction)")
+    ok("SB-11", cnt["01"] + cnt["10"] == m + rep, "01 + 10 windows = m + r_m (exact)")
+
+
 def check_sb11_12() -> None:
     rng = Rng(1111)
     for _ in range(300):
@@ -673,15 +840,47 @@ def check_sb11_12() -> None:
             ok("SB-11", bits[2 * i:2 * i + 2] in ("01", "10"), "pair is 01 or 10")
         # 2-block barrier: internal pair windows are 01/10
         internal = sum(1 for i in range(m) if bits[2 * i:2 * i + 2] in ("01", "10"))
-        ok("SB-11", internal == m, "internal windows 01/10 => f01+f10 >= 1/2")
-    # base 3: pairs (d, 2-d) force f_0 = f_2 but not f_1 = 1/3
-    for _ in range(50):
-        m = 6 + rng.below(30)
-        ds = []
-        for _i in range(m):
-            d = rng.below(3)
-            ds += [d, 2 - d]
-        ok("SB-11", ds.count(0) == ds.count(2), "base 3: f_0 = f_2")
+        ok("SB-11", internal == m, "internal pair windows are 01/10")
+        check_sb11_windows(eps)
+    # sparse-flip regression: flip the alternating sequence at every positive square.  Repeats (and hence
+    # non-alternations) are O(sqrt m), the sequence is not eventually alternating, yet order two is met.
+    for m in (50, 400, 3000):
+        eps = [(i % 2) ^ (1 if is_square(i) and i > 0 else 0) for i in range(1, m + 1)]
+        rep = [i for i in range(m - 1) if eps[i] == eps[i + 1]]
+        check_sb11_windows(eps)
+        sq = isqrt_int(m + 1)
+        ok("SB-11", len(rep) <= 2 * sq + 2, f"sparse flips: repeats O(sqrt m), m={m}")
+        # eps_t = (t mod 2) xor [t a square] for t = 1..m, stored at list position t-1.  A repeat at list position
+        # i means eps_(i+1) = eps_(i+2), i.e. exactly one of t = i+1, i+2 is a square: i = q-1 or i = q-2 for squares q.
+        sqs = [t * t for t in range(1, sq + 3)]
+        expected = sorted({q - d for q in sqs for d in (1, 2) if 0 <= q - d <= m - 2})
+        ok("SB-11", rep == expected, f"sparse flips: repeats sit exactly beside the squares, m={m}")
+        ok("SB-11", all((t * t - 1) in rep for t in range(2, isqrt_int(m - 1) + 1)), "repeats recur at every square (not eventually alternating)")
+        x_bits = "".join("10" if e else "01" for e in eps)
+        counts = {w: sum(1 for i in range(len(x_bits) - 1) if x_bits[i:i + 2] == w) for w in ("00", "01", "10", "11")}
+        n_win = len(x_bits) - 1
+        ok("SB-11", all(abs(4 * counts[w] - n_win) <= 4 * len(rep) + 8 for w in counts), f"sparse flips: each 2-window frequency within (repeats+2)/N of 1/4, m={m}")
+        print(f"    sparse flips m={m}: repeats={len(rep)} window counts {counts} of {n_win}   (FINITE MEASUREMENT ONLY)")
+    # a positive repeat density destroys order two: the identity forces f00 + f11 = 1 - 2*repeat density (+O(1/m))
+    rng2 = Rng(1112)
+    for _ in range(20):
+        m = 200
+        eps = [rng2.below(2) for _ in range(m)]
+        check_sb11_windows(eps)
+    # odd and non-binary bases: complement pairs (d, b-1-d) force f_a = f_{b-1-a} inside each class, but the class
+    # masses stay free, so only b = 2 (a single class) gives simple normality
+    for b in (3, 4, 5):
+        for _ in range(30):
+            m = 6 + rng.below(30)
+            ds: list[int] = []
+            for _i in range(m):
+                d = rng.below(b)
+                ds += [d, b - 1 - d]
+            for a in range(b):
+                ok("SB-11", ds.count(a) == ds.count(b - 1 - a), f"base {b}: f_a = f_(b-1-a)")
+        rep_word = [0, b - 1] * 40
+        ok("SB-11", rep_word.count(0) == rep_word.count(b - 1) == 40 and all(rep_word.count(a) == 0 for a in range(1, b - 1)),
+           f"base {b}: classes are free, (0,b-1)^40 allowed with f_1 = 0")
     ok("SB-11", [1, 1] * 5 == [1] * 10, "base 3 pair (1,1) allowed: f_1 may be 1")
     # SB-12  multi-component carry conservation / sparse-sum barrier
     for _ in range(200):
@@ -770,7 +969,7 @@ def wrap_certificate(rho: Fr, n: int) -> str:
     """Boundary-hit trichotomy for the ln2 model (uses 1/(n+2) < e_n < 1/(n+1))."""
     if rho >= 1 - Fr(1, n + 2):
         return "wrap"
-    if rho < 1 - Fr(1, n + 1):
+    if rho <= 1 - Fr(1, n + 1):
         return "no-wrap"
     return "undecided"
 
@@ -790,6 +989,9 @@ def check_engine_predicates() -> None:
             ok("ENG", 2 * ones == T, "sc class")
     ok("ENG", wrap_certificate(Fr(99, 100), 10) == "wrap", "wrap trichotomy")
     ok("ENG", wrap_certificate(Fr(1, 2), 10) == "no-wrap", "no-wrap trichotomy")
+    ok("ENG", wrap_certificate(1 - Fr(1, 11), 10) == "no-wrap", "no-wrap at equality rho = 1 - 1/(n+1)")
+    ok("ENG", wrap_certificate(1 - Fr(1, 12), 10) == "wrap", "wrap at equality rho = 1 - 1/(n+2)")
+    ok("ENG", wrap_certificate(1 - Fr(1, 11) + Fr(1, 1000), 10) == "undecided", "undecided gap")
 
 
 # --------------------------------------------------------------------------
