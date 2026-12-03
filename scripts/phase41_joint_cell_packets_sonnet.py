@@ -401,7 +401,8 @@ def cell_vectors(weights, p, b):
 
 def cutoff_extrema(rates, p):
     """rates: dict u -> Fraction rate, u in [S, pS).  f(S) = sum rates / (p-1), f(u+1) = f(u) + rate_u;
-    extrema of f(t)/t over t in [S, pS] occur at integers.  Returns (min, max, argmin, argmax)."""
+    within each cell, f(t) = f(u) + (t-u)*rate_u. The ratio f(t)/t is monotone or constant
+    there, so extrema occur at integers. Returns (min, max, argmin, argmax)."""
     S = min(rates)
     ok(sorted(rates) == list(range(S, p * S)), "cell range")
     total = sum(rates.values())
@@ -767,7 +768,7 @@ def section_C():
         cells, dj, dmi = joint_summary([{m: 1} for m in ms], p, b)
         rk = set(c[0] for c in cells.values())
         ok(rk == {expect}, "pure-ray rank is u-independent: %s vs %d (b=%d p=%d ms=%s)" % (rk, expect, b, p, ms))
-        ok(dj[0] == dj[1] == expect, "joint dimension of pure rays equals the rank")
+        ok(dj[0] == dj[1] == expect, "the cutoff rank bound is constant")
     info("pure-ray rank is cell-independent and equals rank_Q{zeta^m}: (T_1,T_2,T_3) at b=2: p=5 -> 2, p=7 -> 2; "
          "(T_1..T_5) p=11 -> 4; (T_1,T_15) p=5 -> 1 (zeta_4^15 = -zeta_4)")
     # the two Phase 40 resets as a tuple
@@ -1012,7 +1013,7 @@ def section_D():
     for L in range(1, 9):
         W = window_set([(P.numerator, P.denominator) for P in ph], L)
         ok(len(W) <= L * (L + 1) // 2 + L + 2, "complexity of {1/(2^(2l+3)-1)} at L=%d" % L)
-    info("polynomial-complexity example: Phi_l = 1/(2^(2l+3)-1): defect denominators have bit-lengths %s, yet the "
+    info("polynomial-complexity example: Phi_l = 1/(2^(2l+3)-1): innovation delta_l denominators have bit-lengths %s, and the "
          "window set has <= L(L+1)/2+L+2 words" % [bitlen(d.denominator) for d in deltas])
 
 
@@ -1390,22 +1391,24 @@ def section_G():
         ok(central_binom(n + 1) < 4 * central_binom(n), "term ratio c_{n+1}/(8 c_n) < 1/2, n=%d" % n)
     info("exact: M_n has 3n+1 bits for n <= %d; c_{n+1}(n+1) = 2(2n+1)c_n so the consecutive term ratio is < 1/2; bracket 4^(t_n-n+1) > 3(n+1), 4^(t_n-n-2) < n+1 "
          "on the sample n = 10, 20, ..., 200: t_n = n + (1/2) log2 n + O(1)" % Nm)
-    ratios = {n: Fraction(horizon[n], 3 * n) for n in (50, 100, 150, 200)}
-    ok(all(r < Fraction(2, 5) for r in ratios.values()), "efficiency (correct digits)/(bits of M_n) < 2/5")
-    info("efficiency t_n/(3n) = %s -> 1/3" % {n: str(r) for n, r in ratios.items()})
-    prev_nl, prev_foot = 0, None
+    ratios = {n: Fraction(horizon[n], 3 * n + 1) for n in (50, 100, 150, 200)}
+    ok(all(r < Fraction(2, 5) for r in ratios.values()), "logarithmic approximation efficiency < 2/5 in the sample")
+    info("logarithmic approximation efficiency t_n/(3n+1) = %s (limit 1/3)" % {n: str(r) for n, r in ratios.items()})
+    prev_nl, prev_interval = 0, None
     rows = []
     for l in range(1, 6):
         nl = 3 ** l
         Nl = sum(central_binom(n) * 8 ** (nl - n) for n in range(prev_nl + 1, nl + 1))
         El = 3 * nl
-        foot = (El - bitlen(Nl) + 1, El)
-        ov = 0 if prev_foot is None else max(0, prev_foot[1] - foot[0] + 1)
-        rows.append((l, nl, bitlen(Nl), foot, ov))
-        if prev_foot is not None:
-            ok(foot[0] <= prev_foot[1], "group footprints overlap (group %d)" % l)
-        prev_foot, prev_nl = foot, nl
-    info("groups (0,3], (3,9], ..., (3^(l-1), 3^l]: (l, n_l, bitlen N_l, footprint, overlap with previous) = %s" % rows)
+        interval = (El - bitlen(Nl) + 1, El)
+        ov = 0 if prev_interval is None else max(0, prev_interval[1] - interval[0] + 1)
+        rows.append((l, nl, bitlen(Nl), interval, ov))
+        if prev_interval is None:
+            ok(Nl == 196 and El - val(Nl, 2) == 7 and El == 9, "(0,3]: packet 196, last set bit 7, allocated endpoint 9")
+        else:
+            ok(interval[0] <= prev_interval[1], "allocated packet intervals overlap (group %d)" % l)
+        prev_interval, prev_nl = interval, nl
+    info("groups (0,3], (3,9], ..., (3^(l-1), 3^l]: (l, n_l, bitlen N_l, allocated interval, overlap with previous) = %s" % rows)
     # C-04: overflow is NOT universal: exhaustive check of every consecutive group (a, b'] with 0 <= a < b' <= 60:
     # footprint length = bitlen(N) with N = sum c_n 8^(b'-n), window length 3(b'-a)
     nonover = []

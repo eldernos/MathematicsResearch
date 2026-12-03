@@ -312,7 +312,7 @@ def dmin(L):
 
 
 def p1_threshold(r):
-    """analytic R2 threshold P1(r) = ceil(36 r^6 / (r^2-1)^2): for p >= P1(r), ((r^2-1) p / (3 r^3))^2 >= 4 p"""
+    """Cutoff P1(r) = ceil(36 r^6 / (r^2-1)^2) for the small-prime checks."""
     den = (r * r - 1) ** 2
     return (36 * r ** 6 + den - 1) // den
 
@@ -326,19 +326,18 @@ def r1_chain_ok(p, r):
     return d >= w + 1 and (d * d) // 4 >= p - 1
 
 
-def r2_analytic_ok(p, r):
-    """R2 analytic inequality ((r^2-1) p)^2 >= 36 r^6 p, i.e. L/3 >= (r^2-1)p/(3 r^3) >= 2 sqrt p  (exact integers)"""
-    return ((r * r - 1) * p) ** 2 >= 36 * r ** 6 * p
-
-
-def r2_chain_ok(p, r):
-    """R2 chain at the worst case w = ceil(p/r^2) (r^2 w >= p, r w < p-1): L = r w - floor(w/r), d = ceil(L^2/(3L-2))"""
-    w = (p + r * r - 1) // (r * r)
-    if r * w >= p - 1:
-        return True                                    # regime R3
-    L = r * w - w // r
+def r2_chain_ok(p, r, y):
+    """Check the R2 proof at the rational cutoff y, including the floors in the lifted length."""
+    L = (r * y) // 1 - y // r
+    length_bound = Fraction(r * r - 1, r) * y - 1
+    cutoff_bound = Fraction((r * r - 1) * p - r ** 3, 3 * r ** 3)
+    distinct_bound = cutoff_bound if r <= 3 else Fraction(1, 3) * length_bound
+    if (r, p) == (2, 257):
+        sufficient = distinct_bound >= 31
+    else:
+        sufficient = distinct_bound > 0 and distinct_bound ** 2 > 4 * p
     d = dmin(L)
-    return (d * d) // 4 >= p - 1
+    return L > length_bound and Fraction(L, 3) > cutoff_bound and sufficient and (d * d) // 4 >= p - 1
 
 
 def s3_pools():
@@ -360,7 +359,9 @@ def s3_pools():
     ok(P1 == {2: 256, 3: 411, 5: 977, 7: 1839}, "analytic thresholds P1(r) = ceil(36 r^6/(r^2-1)^2): %s" % P1)
     ok(all(P1[r] <= 46 * r * r for r in (3, 5, 7)) and P1[2] == 256, "P1(r) <= 46 r^2 (r >= 3), P1(2) = 256")
     for r in (2, 3, 5, 7):
-        ok(r2_analytic_ok(P1[r], r) and not r2_analytic_ok(P1[r] - 1, r), "P1(%d) is the least integer with the R2 analytic inequality" % r)
+        numerator = 36 * r ** 6
+        denominator = (r * r - 1) ** 2
+        ok((P1[r] - 1) * denominator < numerator <= P1[r] * denominator, "P1(%d) rounds the small-prime cutoff up" % r)
     arith = 0
     for r in (2, 3, 5, 7):
         for p in primes_upto(200000):
@@ -368,11 +369,11 @@ def s3_pools():
                 ok(r1_chain_ok(p, r), "R1 chain p=%d r=%d" % (p, r))
                 arith += 1
                 if p >= P1[r]:
-                    ok(r2_analytic_ok(p, r), "R2 analytic inequality p=%d r=%d" % (p, r))
-                    ok(r2_chain_ok(p, r), "R2 chain p=%d r=%d" % (p, r))
-                    arith += 2
-    print("Thm 2.1/4.1 arithmetic part: all-prime analytic argument (R1: d > w >= 2 sqrt p + 4; R2: d > (r^2-1)p/(3r^3) >= 2 sqrt p for p >= P1(r)); "
-          "exact-integer replay of both chains for r in {2,3,5,7} and all odd primes p <= 200000: %d checks" % arith)
+                    y = max(Fraction(p, r * r), 2 * isqrt(p) + 4)
+                    ok(r2_chain_ok(p, r, y), "R2 chain p=%d r=%d y=%s" % (p, r, y))
+                    arith += 1
+    print("Thm 2.1/4.1 arithmetic part: R1 checks d >= w+1; R2 checks L > (r-1/r)y-1 and the DdSH bound at y = max(p/r^2, 2 floor(sqrt p)+4). "
+          "Exact replay for r in {2,3,5,7} and odd primes p <= 200000 (R2 for p >= P1(r)): %d checks" % arith)
     print("analytic thresholds P1(r) = ceil(36 r^6/(r^2-1)^2): %s" % sorted(P1.items()))
     for r in (2, 3, 5, 7):
         key("S3_P1_r%d" % r, P1[r])
@@ -500,10 +501,14 @@ def build_stage(X, used, mode, b=2, u=1):
     D = {l: depth(X, l) for l in poles}
     Y = {l: sum(contrib(l, n, D[l], b, u) for n in A if n % l == 0) % (l ** D[l]) for l in poles}
     T = X * (2 * isqrt(X) + 4)
+    P1 = p1_threshold(r)
     helpers = []
     for p in reversed(poles):
         for e in range(D[p], 0, -1):
             q = p ** e
+            if mode == "window" and p >= P1 and r * r * T >= p * q > r * T:
+                y = Fraction(T, q)
+                ok(r2_chain_ok(p, r, y), "R2 at the actual cutoff p=%d r=%d y=%s" % (p, r, y))
             ok(Y[p] % (p ** (D[p] - e)) == 0, "digit invariant p=%d e=%d" % (p, e))
             t = (-(Y[p] // p ** (D[p] - e))) % p
             if t == 0:
@@ -638,7 +643,8 @@ def s4_constructions():
         ok(4 * T_ == 8 * Xs_ * isqrt(Xs_) + 16 * Xs_, "4T = 8 X^{3/2} + 16 X")
         ok(MN <= 64 * N or (MN - 64 * N) ** 2 < 4096 * N ** 3, "M_N < 64 N^{3/2} + 64 N, N=%d" % N)
         worst_ratio = max(worst_ratio, ((MN * 1000) // (64 * N * isqrt(N) + 64 * N), N))
-    print("every N in [1,1024]: M_N <= 4 T_{X*} and M_N < 64 N^{3/2} + 64 N in exact integers (largest M_N/(64N^{3/2}+64N) = %d/1000 at N=%d)" % worst_ratio)
+    print("every N in [1,1024]: M_N <= 4 T_{X*} and M_N < 64 N^{3/2} + 64 N in exact integers "
+          "(largest M_N/(64N(floor(sqrt(N))+1)), truncated to per mille: %d/1000 at N=%d)" % worst_ratio)
     key("S4_every_N_checked", 1024)
     Mw = {}
     for i in range(1, 6):
@@ -880,7 +886,7 @@ def s6_factorial():
     for (l, v1, sig) in [(3, 1, 2), (3, 1, 3), (5, 1, 5), (3, 2, 6), (2, 1, 2), (3, 1, 4)]:
         has = any(n * v1 - sig * vp(n, l) < 0 for n in range(1, 2000))
         ok(has == (l * v1 < sig), "pole at l | u iff l v_l(u) < sigma: l=%d v=%d sigma=%d" % (l, v1, sig))
-    print("sigma >= 2: a prime l | u, l not dividing b, has poles iff l v_l(u) < sigma; (u,b,sigma) = (3,4,5) and (3,4,4): a lone pole at n = 3 (order 2, resp. 1) cannot be cancelled by any group, so NO partition exists")
+    print("sigma >= 2: a prime l | u, l not dividing b, has poles iff l v_l(u) < sigma; (u,b,sigma) = (3,4,5) and (3,4,4): the unique deepest pole at n = 3 (order 2, resp. 1) cannot be cancelled by any group, so NO partition exists")
     # (e3) singleton factorial groups: {t} is Z[1/b]-integral iff every prime <= t divides b
     for b in (2, 3, 4, 5, 6, 7, 10, 12, 30):
         Pb = set(fac(b).keys())
@@ -904,19 +910,13 @@ def s6_factorial():
             ok((3 ** c) % 8 == 3, "3^c = 3 mod 8 for odd c")
     ok(all((2 ** a - 1) % 8 == 7 and (2 ** a + 1) % 8 == 1 for a in range(3, 60)), "2^a -1 = 7, 2^a + 1 = 1 (mod 8) for a >= 3")
     print("Fermat reduction p^e a_{p^e m} = (m b^m)^(-1) mod p for b in {3,5,6,10}: verified on a finite grid (probes of the reduction; the in-range sample 1 <= u < b is the S3/S4 list)")
-    # (g) Euler/prime-power example of Lemma 5.4: pool size for radix r=3 with window ratio r^2 and r-free parts
+    # (g) R3 lift counts at rational cutoffs for radix 3, including the boundary y = p/r.
+    r = 3
     for p in (11, 13, 17, 23):
-        r = 3
-        for y in (p, 2 * p, 5 * p):
-            cnt = 0
-            for m in range(y + 1, r * r * y + 1):
-                mm = m
-                while mm % r == 0:
-                    mm //= r
-                if mm < p:
-                    cnt += 1
-            ok(cnt >= p - 1, "radix-3 pool size >= p-1 for window ratio 9, y>=p: p=%d y=%d" % (p, y))
-    print("radix r=3: window (y,9y], y>=p contains >= p-1 integers with r-free part < p (Cauchy-Davenport regime)")
+        for y in (Fraction(p, r), Fraction(p + 1, r), p):
+            cnt = sum(1 for m in range(y // 1 + 1, (r * r * y) // 1 + 1) if rfree_part(m, r) < p)
+            ok(cnt == 2 * (p - 1 - (p - 1) // r), "R3 lift count at p=%d r=%d y=%s" % (p, r, y))
+    print("radix 3 R3: 12 exact pool counts in (y,9y] at y in {p/3, (p+1)/3, p} and p in {11,13,17,23}")
 
 
 # --------------------------------------------------------------------------------------------
