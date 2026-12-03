@@ -1,0 +1,55 @@
+id = "candidate-h-positive-partitions-v2"
+title = "Polylogarithmic Completion Bounds for Positive Arithmetic Partitions"
+short_title = "Polylogarithmic positive partitions of the log 2 series"
+version = "2.0"
+status = "unreleased candidate"
+date = 2026-12-03
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11B13"
+msc_secondary = ["11B75", "11A07", "11L40", "11N05"]
+keywords = ["subset sums", "positive partition", "dyadic rationals", "logarithm series", "twisted reciprocals", "Breuillard-Varju", "Dobrowolski", "polylogarithmic completion"]
+registry_ids = ["GF-269", "GF-232", "GF-245", "GF-246", "GF-247", "GF-248"]
+barrier_ids = ["BA-109", "BA-119", "BA-120", "BA-121"]
+# The v1 candidate directory (id candidate-h-positive-partitions) is kept unchanged as the historical record.
+supersedes = "candidate-h-positive-partitions"
+# GF-270 (packet-overlap disproof of R_G >= M_G, overlap/open-group synthesis) is deliberately scoped out of this manuscript
+# and reserved for a focused sequel; it is mentioned in one paragraph only.
+research_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+lean_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+baseline_receipt = "b25ee4f"
+abstract = """
+For a_n = 1/(n 2^n), so that sum a_n = log 2, a positive dyadic partition splits the positive integers into finite groups
+whose sums of a_n are dyadic rationals; its closing index M_N is the largest index of a group that meets [1, N]. There is
+a positive dyadic partition with M_N << N (log N)^4 (log log N)^20, and one with M_N << N (log N)^9 (log log N)^2 by a
+fully elementary argument; every positive dyadic partition has M_N >= N (log_2 N - 2 log_2 log_2 N - O(1)), and
+whether M_N = O(N log N) is open. The construction rests on a uniform bank theorem: for every large prime p, every
+nonzero B in F_p and H = ceil((log p)^4 (log log p)^20), the subset sums of B^m/m, H <= m < 2H, fill F_p. The proof
+combines Fourier inversion with a Breuillard-Varju estimate for geometric progressions of small residues and
+Dobrowolski's Mahler-measure bound; an elementary proof with two short integer recurrences gives width
+(log p)^(4S+5) (log log p)^2 for vectors (B^m/m, ..., B^m/m^S) modulo p^A and hence common partitions of finitely many
+positive rows. The same banks give polylogarithmic partitions of the native radix-six odd rows of log 3 and L(1, chi_8),
+of standalone octal and radix-thirty BBP slots, and after localizing at {2, 3} of Li_3(2/3) and Li_4(3/4). They replace
+the earlier bounds 16 N^2 (kernel-verified) and N^(1+o(1)). No positive partition of the series sum 1/(n! b^n) exists in
+any radix, and the odd part of the denominator of the unfinished aggregate does not depend on the partition. The
+Breuillard-Varju and Dobrowolski inputs were not checked against primary texts in this package. Nothing here concerns
+the digits of log 2."""
+
+[evidence]
+quadratic_partition = "Kernel-verified (NormalityChecker.JointArithmeticFrontiers.quadratic_dyadic_partition)"
+elementary_bank_partition = "Paper proof with External input (prime number theorem, Chebyshev); no Breuillard-Varju or Dobrowolski"
+principal_bound = "Paper proof with External input (Breuillard-Varju Prop. 24, Dobrowolski); primary-source reading pending audit S0-Audit-Banks-CM-Automata-Sol"
+lower_bound = "Paper proof with External input (prime number theorem, Rosser-Schoenfeld)"
+factorial_impossibility = "Lean-supported paper proof with External input (Stormer)"
+finite_checks = "Finite certificate (independent_check.py; exact integer and Fraction arithmetic, no floats)"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+priority = "PRIORITY_AND_READINESS.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Claude Sonnet 5.5 (Phase 43 agent W1-P1-PaperAB-Sonnet) drafted this manuscript from the Phase 42 note GF-269, wrote an independent stdlib-only exact computation of the finite instances, compiled the PDF on Hail and wrote the claim ledger. It did not read the Breuillard-Varju or Dobrowolski primary texts."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."
