@@ -1,6 +1,8 @@
 """Design system, page shell and inline helpers for the research site (scripts/site.py).
 
-The site is plain static HTML and one stylesheet. It uses no JavaScript, external fonts, analytics or trackers.
+The site is plain static HTML and one stylesheet. It uses no external fonts, analytics or trackers, and no
+JavaScript except the optional search script of the glossary page (glossary.js), which only adds filtering to a
+complete alphabetical glossary.
 Body text uses a system serif stack for sustained reading. Navigation, labels and tables use the system sans stack.
 Equations use native MathML. Colour is restrained: one ink-blue accent, a cool neutral surface, light and dark
 schemes from ``prefers-color-scheme``. Evidence labels are small typographic marks (a square that is filled,
@@ -158,13 +160,42 @@ ul.plain{padding-left:1.2rem}
 @media (min-width:50em){.tool dl{grid-template-columns:9.5rem minmax(0,1fr)}.tool dt{margin-top:0;padding-top:.15rem}.tool dd{margin-bottom:.45rem}}
 .tool .limits{background:var(--surface);border-radius:6px;padding:.55rem .8rem;margin:.2rem 0}
 .tool .sources{font:.9rem/1.6 var(--sans);color:var(--muted)}
+.gloss-controls{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:1.2rem 0;font:.92rem/1.5 var(--sans);max-width:none}
+.gloss-controls[hidden]{display:none}
+.gloss-row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:flex-end;margin:.3rem 0}
+.gloss-grow{flex:1 1 20rem}
+.gloss-controls label{display:block;font-weight:650;color:var(--muted);margin-bottom:.2rem}
+.gloss-controls input,.gloss-controls select,.gloss-controls button{font:1rem/1.4 var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:.4rem .6rem;min-height:2.5rem}
+.gloss-controls input{width:100%}
+.gloss-controls button{cursor:pointer;color:var(--link)}.gloss-controls button:hover{border-color:var(--accent)}
+.gloss-controls p{margin:.5rem 0 0}
+.gloss-az ul{display:flex;flex-wrap:wrap;gap:.15rem .3rem;list-style:none;margin:1rem 0;padding:0;font:600 .95rem/1 var(--sans)}
+.gloss-az li{margin:0}
+.gloss-az a,.gloss-az span{display:inline-block;min-width:2rem;padding:.5rem .35rem;text-align:center;border:1px solid var(--line);border-radius:4px;text-decoration:none}
+.gloss-az span{border-style:dashed;color:var(--muted)}
+.gloss-az a:hover{border-color:var(--accent)}
+.gloss-topics{max-width:44rem}
+.gloss-topic{font:650 1.02rem/1.4 var(--sans);margin:1.2rem 0 .1rem}
+.gloss-letter>h2{margin-top:2.4rem}
+.gloss{padding:1rem 0 .6rem;border-top:1px solid var(--line)}
+.gloss[hidden],.gloss-letter[hidden]{display:none}
+.gloss:target{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:6px;border-radius:2px}
+.gloss h3{margin:0 0 .3rem;font-size:1.2rem}
+.gloss h3 a.anchor{color:var(--fg);text-decoration:none}.gloss h3 a.anchor:visited{color:var(--fg)}.gloss h3 a.anchor:hover{text-decoration:underline}
+.gloss-tags{margin:.1rem 0 .4rem}
+.gloss-short{margin:.3rem 0;font-size:1.05rem;line-height:1.55}
+.gloss-dl{margin:.4rem 0;font-size:1rem;line-height:1.55}
+.gloss-dl dt{font:650 .85rem/1.5 var(--sans);color:var(--muted);margin-top:.7rem}
+.gloss-dl dd{margin:0}
+@media (min-width:50em){.gloss-dl{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.15rem 1.5rem}.gloss-dl dt{margin-top:0;padding-top:.2rem}.gloss-dl dd{margin-bottom:.5rem}}
+a.gl{text-decoration-style:dotted;text-decoration-color:currentColor}
 .jump{font:.9rem/1.6 var(--sans)}
 .dim{color:var(--muted)}
 footer.site{border-top:1px solid var(--line);margin-top:4rem;padding:1.4rem 0 2.5rem;color:var(--muted);font:.88rem/1.55 var(--sans)}
 footer.site p{margin:.4rem 0;max-width:52rem}
 @media (max-width:40em){table.records thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}table.records,table.records tbody{display:block}table.records tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}table.records th[scope=row],table.records td{display:block;border:0;padding:.08rem 0;white-space:normal}table.records th[scope=row]{display:inline;font:700 .95rem var(--sans)}table.records td.name{display:inline;margin-left:.5rem;font-weight:600}table.records td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}table.records td.name::before{content:""}table.records td:empty{display:none}table.records td.num{text-align:left;padding-right:0}table.records.stack th[scope=row]{display:block;margin-bottom:.15rem}}
 @media (max-width:40em){nav.primary ul{gap:0 .85rem;font-size:.85rem}nav.primary a{padding:.4rem 0}header.site .wrap{padding-top:.6rem;padding-bottom:.2rem}body{font-size:1.0625rem}h1{font-size:1.75rem}h2{font-size:1.35rem;margin-top:2.4rem}.lede{font-size:1.14rem}.layout{padding-top:1.4rem}}
-@media print{header.site nav,.skip,nav.toc{display:none}body{background:#fff;color:#000}}
+@media print{header.site nav,.skip,nav.toc,.gloss-controls,.gloss-az{display:none}body{background:#fff;color:#000}}
 """
 
 NAV = (
@@ -173,6 +204,7 @@ NAV = (
     ("Progress", "progress/index.html", "progress"),
     ("Tools", "tools/index.html", "tools"),
     ("Framework", "framework/index.html", "framework"),
+    ("Glossary", "glossary/index.html", "glossary"),
     ("Papers", "papers/index.html", "papers"),
     ("Verification", "verification/index.html", "verification"),
     ("Open problems", "open/index.html", "open"),
@@ -240,8 +272,22 @@ def result_link(rid, label=None) -> str:
     return repo_link(f"docs/results.md#{portal.anchor(rid)}", label or rid)
 
 
-def ev(status) -> str:
-    return f'<span class="ev ev-{EVIDENCE_CLASS[status]}">{esc(EVIDENCE[status])}</span>'
+def gl(slug, label, depth=0) -> str:
+    """First-use link from running text to the glossary entry ``slug`` (stable anchor #term-<slug>)."""
+    return f'<a class="gl" href="{"../" * depth}glossary/index.html#term-{esc(slug)}">{label}</a>'
+
+
+GL_LINK_RE = re.compile(r"\[\[([a-z0-9-]+)\|([^\]]+)\]\]")
+
+
+def gl_links(text: str, depth=0) -> str:
+    """Replace [[slug|label]] markers of already-escaped HTML by glossary links."""
+    return GL_LINK_RE.sub(lambda m: gl(m.group(1), m.group(2), depth), text)
+
+
+def ev(status, href=None) -> str:
+    mark = f'<span class="ev ev-{EVIDENCE_CLASS[status]}">{esc(EVIDENCE[status])}</span>'
+    return f'<a class="gl ev-link" href="{esc(href)}">{mark}</a>' if href else mark
 
 
 def ev_key(statuses=("lean", "lean+paper", "paper", "computation", "external", "conditional", "open")) -> str:
@@ -291,7 +337,7 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None, curr
 </main>
 <footer class="site"><div class="wrap">
 <p>{esc(REVIEW_STATEMENT)}</p>
-<p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. This site uses no scripts, fonts or trackers.</p>
+<p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. This site uses no external fonts or trackers, and no scripts apart from the optional search on the <a href="{up}glossary/index.html">glossary</a> page.</p>
 </div></footer>
 </body>
 </html>

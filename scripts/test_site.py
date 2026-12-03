@@ -218,7 +218,7 @@ class PageTests(unittest.TestCase):
                        "tools/index.html", "progress/index.html"):
             self.assertIn(target, index)
         for name in ("progress/index.html", "tools/index.html", "framework/index.html", "verification/index.html",
-                     "open/index.html", "papers/index.html"):
+                     "open/index.html", "papers/index.html", "glossary/index.html", "glossary.js"):
             self.assertIn(name, written)
         results = (out / "results/index.html").read_text(encoding="utf-8")
         for target in ("notes/phase33/e-star.md", "notes/phase33/cap-two.md"):
@@ -348,7 +348,7 @@ class DesignSystemTests(unittest.TestCase):
             self.assertIn(section + "index.html", self.pages)
         nav = [label for label, _, _ in research_site.site_theme.NAV]
         for rel in ("index.html", "results/index.html", "progress/index.html", "tools/index.html",
-                    "framework/index.html", "papers/index.html", "verification/index.html", "open/index.html"):
+                    "framework/index.html", "glossary/index.html", "papers/index.html", "verification/index.html", "open/index.html"):
             text = self.pages[rel]
             for label in nav:
                 self.assertIn(f">{label}</a>", text, rel)
@@ -362,7 +362,9 @@ class DesignSystemTests(unittest.TestCase):
             self.assertEqual(len(re.findall(r"<h1>", text)), 1, rel)
             self.assertEqual(len([t for t, _ in c.tags if t == "main"]), 1, rel)
             self.assertIn('class="skip"', text, rel)
-            self.assertEqual([s for s in c.scripts if s.get("type") != "application/ld+json"], [], rel)
+            scripts = [s for s in c.scripts if s.get("type") != "application/ld+json"]
+            # the only script on the whole site is the optional glossary search, which enhances a complete page
+            self.assertEqual([s.get("src") for s in scripts], ["../glossary.js"] if rel == "glossary/index.html" else [], rel)
 
     def test_links_inside_the_site_resolve(self):
         for rel, text in self.pages.items():
@@ -459,6 +461,254 @@ class DesignSystemTests(unittest.TestCase):
     def test_review_statement_on_every_page(self):
         for rel, text in self.pages.items():
             self.assertIn("cross-model review is not independent human peer review", " ".join(text.split()), rel)
+
+
+class GlossaryTests(unittest.TestCase):
+    """The glossary: one authoritative TOML source, its validation, the /glossary/ page and docs/glossary.md."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = pathlib.Path(cls.tmp.name)
+        cls.results, cls.papers = portal.load_registry()
+        cls.written = research_site.build_site(cls.papers, cls.out, BASE, results=cls.results)
+        cls.g = research_site.site_glossary
+        cls.data = cls.g.load_glossary()
+        cls.page = (cls.out / "glossary/index.html").read_text(encoding="utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def mutated(self, fn):
+        data = json.loads(json.dumps(self.data))
+        fn(data)
+        return self.g.validate_glossary(data, self.results)
+
+    # -- source and validation
+    def test_source_parses_and_is_valid(self):
+        self.assertEqual(self.g.validate_glossary(self.data, self.results), [])
+        terms = self.data["term"]
+        self.assertGreaterEqual(len(terms), 55)
+        self.assertLessEqual(len(terms), 80)
+        self.assertEqual(len({t["slug"] for t in terms}), len(terms))
+        self.assertEqual([g["key"] for g in self.data["group"]],
+                         ["representation", "grouping", "digits", "distribution", "verification"])
+        for g in self.data["group"]:
+            self.assertGreaterEqual(sum(1 for t in terms if t["group"] == g["key"]), 5, g["key"])
+        self.assertEqual({c["key"] for c in self.data["class"]},
+                         {"terminology", "notation", "convention", "standard", "workflow"})
+
+    def test_every_entry_has_the_required_elements(self):
+        for t in self.data["term"]:
+            for field in self.g.REQUIRED:
+                self.assertTrue(t.get(field), f"{t['slug']}: {field}")
+            self.assertTrue(all(len(pair) == 2 for pair in t["links"]), t["slug"])
+
+    def test_the_seven_evidence_labels_and_review_caveat_are_defined(self):
+        slugs = {t["slug"] for t in self.data["term"]}
+        for slug in ("kernel-verified", "lean-supported-paper-proof", "paper-proof", "finite-certificate",
+                     "conditional", "external-input", "open-evidence", "cross-provider-adversarial-review",
+                     "hail-verification-gate", "result-identifiers", "benchmark-constants", "benchmark-families",
+                     "barrier-identifiers", "expansion-atlas", "tpl-identifiers", "discrepancy", "translation-kernel",
+                     "normal-and-simply-normal", "disjunctive"):
+            self.assertIn(slug, slugs)
+        review = next(t for t in self.data["term"] if t["slug"] == "cross-provider-adversarial-review")
+        self.assertIn("not independent human peer review", review["short"] + review["definition"] + review["distinction"])
+
+    def test_validation_rejects_broken_sources(self):
+        def dup(d):
+            d["term"][1]["slug"] = d["term"][0]["slug"]
+
+        def bad_related(d):
+            d["term"][0]["related"] = ["no-such-term"]
+
+        def bad_id(d):
+            d["term"][0]["results"] = ["GF-9999"]
+
+        def empty(d):
+            d["term"][0]["why"] = " "
+
+        def bad_link(d):
+            d["term"][0]["links"] = [["x", "docs/no-such-file.md"]]
+
+        def bad_anchor(d):
+            d["term"][0]["links"] = [["x", "docs/results.md#no-such-anchor-xyz"]]
+
+        def bad_group(d):
+            d["term"][0]["group"] = "nowhere"
+
+        def bad_class(d):
+            d["term"][0]["class"] = "invented"
+
+        def stray_html(d):
+            d["term"][0]["short"] = "A <b>bold</b> claim"
+
+        for fn, needle in ((dup, "duplicate slug"), (bad_related, "does not exist"), (bad_id, "unknown identifier"),
+                           (empty, "missing or empty field why"), (bad_link, "does not exist"),
+                           (bad_anchor, "no anchor"), (bad_group, "unknown group"), (bad_class, "unknown class"),
+                           (stray_html, "HTML tag")):
+            with self.subTest(fn.__name__):
+                self.assertTrue(any(needle in e for e in self.mutated(fn)), fn.__name__)
+
+    def test_cross_references_resolve(self):
+        slugs = {t["slug"] for t in self.data["term"]}
+        for t in self.data["term"]:
+            self.assertTrue(set(t.get("related", [])) <= slugs, t["slug"])
+            self.assertNotIn(t["slug"], t.get("related", []))
+
+    # -- the page
+    def test_page_is_built_listed_and_in_the_sitemap(self):
+        self.assertIn("glossary/index.html", self.written)
+        self.assertIn("glossary.js", self.written)
+        self.assertIn("glossary/", research_site.SECTION_PAGES)
+        dom = xml.dom.minidom.parse(str(self.out / "sitemap.xml"))
+        locs = [n.firstChild.data for n in dom.getElementsByTagName("loc")]
+        self.assertIn(BASE + "glossary/", locs)
+        self.assertIn('<link rel="canonical" href="' + BASE + 'glossary/">', self.page)
+
+    def test_navigation_has_a_glossary_entry_on_every_page(self):
+        self.assertIn(("Glossary", "glossary/index.html", "glossary"), research_site.site_theme.NAV)
+        for p in self.out.rglob("index.html"):
+            text = p.read_text(encoding="utf-8")
+            self.assertRegex(text, r'<li><a href="(?:\.\./)*glossary/index\.html"(?: aria-current="page")?>Glossary</a></li>',
+                             p.as_posix())
+        self.assertIn('href="../glossary/index.html" aria-current="page">Glossary', self.page)
+
+    def test_term_anchors_are_unique_stable_and_complete(self):
+        ids = re.findall(r'\sid="(term-[^"]+)"', self.page)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(set(ids), {f"term-{t['slug']}" for t in self.data["term"]})
+        self.assertEqual(self.page.count('class="gloss"'), len(self.data["term"]))
+        self.assertEqual(len(re.findall(r"<details><summary>Definition, example and sources</summary>", self.page)),
+                         len(self.data["term"]))
+
+    def test_alphabetical_jump_bar_and_sections(self):
+        letters = re.findall(r'<li><a href="#letter-([a-z])" aria-label="Terms beginning with', self.page)
+        self.assertGreaterEqual(len(letters), 10)
+        self.assertEqual(letters, sorted(letters))
+        for ch in letters:
+            self.assertIn(f'id="letter-{ch}"', self.page)
+        for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            self.assertRegex(self.page, rf">{ch}</(?:a|span)>")
+        order = [self.g.plain(t) for t in re.findall(r'<h3><a class="anchor"[^>]*>(.*?)</a></h3>', self.page)]
+        self.assertEqual(order, [self.g.plain(t["term"]) for t in self.g.sorted_terms(self.data)])
+
+    def test_search_and_filter_markup_and_script(self):
+        for needle in ('id="gloss-q"', 'type="search"', 'id="gloss-group"', 'id="gloss-class"', 'id="gloss-clear"',
+                       'role="search"', 'id="gloss-count"', 'role="status"', "<noscript>",
+                       'src="../glossary.js" defer'):
+            self.assertIn(needle, self.page)
+        for control in ("gloss-q", "gloss-group", "gloss-class"):
+            self.assertIn(f'<label for="{control}">', self.page)
+        # the controls start hidden, so a reader without scripts never sees inert widgets
+        self.assertRegex(self.page, r'<form id="gloss-controls"[^>]*\shidden>')
+        for key in [g["key"] for g in self.data["group"]] + [c["key"] for c in self.data["class"]]:
+            self.assertIn(f'<option value="{key}">', self.page)
+        for t in self.data["term"]:
+            self.assertIn(f'id="term-{t["slug"]}" data-group="{t["group"]}" data-class="{t["class"]}"', self.page)
+        js = (self.out / "glossary.js").read_text(encoding="utf-8")
+        for needle in ("gloss-q", "gloss-group", "gloss-class", "data-group", "data-class", "hashchange", "'use strict'"):
+            self.assertIn(needle, js)
+        self.assertNotRegex(js, r"https?://|eval\(|document\.write|innerHTML|fetch\(|XMLHttpRequest")
+
+    def test_script_only_on_the_glossary_page(self):
+        for p in self.out.rglob("*.html"):
+            rel = p.relative_to(self.out).as_posix()
+            scripts = [s for s in parse(p.read_text(encoding="utf-8")).scripts if s.get("type") != "application/ld+json"]
+            if rel == "glossary/index.html":
+                self.assertEqual([s.get("src") for s in scripts], ["../glossary.js"])
+            else:
+                self.assertEqual(scripts, [], rel)
+
+    def test_page_is_wellformed_and_in_page_links_resolve(self):
+        c = parse(self.page)
+        self.assertEqual(c.errors, [])
+        self.assertEqual(c.stack, [])
+        ids = set(re.findall(r'\sid="([^"]+)"', self.page))
+        for frag in re.findall(r'href="#([^"]+)"', self.page):
+            self.assertIn(frag, ids)
+
+    def test_every_entry_shows_its_classification_and_sources(self):
+        labels = {c["label"] for c in self.data["class"]}
+        for art in re.findall(r'<article class="gloss".*?</article>', self.page, re.S):
+            self.assertTrue(any(f'<span class="pill">{lab}</span>' in art for lab in labels))
+            self.assertIn("<dt>Definition</dt>", art)
+            self.assertIn("<dt>Why it matters here</dt>", art)
+            self.assertIn("<dt>Distinction</dt>", art)
+            self.assertIn("<dt>Results and notes</dt>", art)
+            self.assertIn("Notes: <a ", art)
+
+    def test_first_use_links_from_other_pages_resolve(self):
+        slugs = {t["slug"] for t in self.data["term"]}
+        linking = 0
+        for p in self.out.rglob("*.html"):
+            rel = p.relative_to(self.out).as_posix()
+            if rel == "glossary/index.html":
+                continue
+            found = re.findall(r'href="((?:\.\./)*)glossary/index\.html#term-([a-z0-9-]+)"', p.read_text(encoding="utf-8"))
+            for prefix, slug in found:
+                self.assertIn(slug, slugs, rel)
+                self.assertEqual(prefix.count("../"), rel.count("/"), rel)
+            linking += bool(found)
+        self.assertGreaterEqual(linking, 6)
+
+    def test_integrity_check_reports_missing_pieces(self):
+        data = json.loads(json.dumps(self.data))
+        data["term"].append({"slug": "ghost"})
+        problems = research_site.check_glossary_output(self.out, self.written, BASE, data)
+        self.assertTrue(any("term anchors differ" in x for x in problems))
+        self.assertEqual(research_site.check_glossary_output(self.out, self.written, BASE, self.data), [])
+        self.assertTrue(research_site.check_glossary_output(self.out, self.written, "https://elsewhere.org/", self.data))
+
+    def test_build_fails_for_an_invalid_glossary(self):
+        original = self.g.load_glossary
+
+        def broken(root=None):
+            data = original(root)
+            data["term"][0]["related"] = ["no-such-term"]
+            return data
+
+        self.g.load_glossary = broken
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaises(SystemExit) as ctx:
+                    research_site.build_site(self.papers, pathlib.Path(tmp), BASE, strict=True, results=self.results)
+            self.assertIn("invalid glossary", str(ctx.exception))
+        finally:
+            self.g.load_glossary = original
+
+    # -- docs/glossary.md
+    def test_markdown_view_is_current_and_anchored(self):
+        md = self.g.glossary_markdown(self.data)
+        self.assertEqual((research_site.ROOT / self.g.GLOSSARY_MD).read_text(encoding="utf-8"), md)
+        self.assertEqual(len(re.findall(r'<a id="term-', md)), len(self.data["term"]))
+        self.assertIn("Cross-model review is not independent human peer review", md)
+        self.assertEqual(research_site.main(["glossary-doc", "--check"]), 0)
+
+    # -- accessibility
+    @staticmethod
+    def luminance(hex_color):
+        r, g, b = (int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in (r, g, b)]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    def contrast(self, a, b):
+        la, lb = sorted((self.luminance(a), self.luminance(b)), reverse=True)
+        return (la + 0.05) / (lb + 0.05)
+
+    def test_glossary_colours_meet_contrast_in_light_and_dark(self):
+        css = research_site.STYLE
+        light = dict(re.findall(r"--([a-z]+):(#[0-9a-f]{6})", css.split("@media")[0]))
+        dark_block = re.search(r"@media \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}", css).group(1)
+        dark = dict(re.findall(r"--([a-z]+):(#[0-9a-f]{6})", dark_block))
+        for scheme, v in (("light", light), ("dark", dark)):
+            for fg in ("fg", "muted", "link", "visited"):
+                for bg in ("bg", "surface"):
+                    self.assertGreaterEqual(self.contrast(v[fg], v[bg]), 4.5, f"{scheme} {fg} on {bg}")
+        for needle in (".gloss:target", ".gloss-controls", ".gloss-az", "a.gl", ".gloss-dl", ".gloss[hidden]"):
+            self.assertIn(needle, css)
+        self.assertIn("min-height:2.5rem", css)  # controls are comfortable touch targets
 
 
 class BibliographyTests(unittest.TestCase):

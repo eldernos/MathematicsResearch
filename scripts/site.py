@@ -4,10 +4,12 @@
     python3 scripts/site.py build [--out site] [--strict] [--base-url URL]
     python3 scripts/site.py bib [--check]      # write (or verify) papers/BIBLIOGRAPHY.bib
     python3 scripts/site.py tools-doc [--check]  # write (or verify) docs/tools.md from docs/data/tools.toml
+    python3 scripts/site.py glossary-doc [--check]  # write (or verify) docs/glossary.md from docs/data/glossary.toml
 
 ``build`` writes plain HTML and one stylesheet into ``site/`` (git-ignored build output): a research overview,
-a result browser and one page per current manuscript. The pages need no JavaScript, load no external fonts,
-scripts or trackers. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
+a result browser, a glossary and one page per current manuscript. The pages load no external fonts, scripts or
+trackers; the only script is the optional search of the glossary page (``glossary.js``), and the glossary works
+without it. ``docs/data/glossary.toml`` is validated on every build. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
 ``ScholarlyArticle`` JSON-LD. The manuscript data come from
 ``docs/registry/papers.toml`` and from each manuscript's ``metadata.toml`` (see scripts/portal.py). With
 ``--strict`` a missing ``metadata.toml`` or ``paper.pdf`` is an error; without it the page is built from the
@@ -37,7 +39,8 @@ import sys
 
 import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
-                        SITE_TITLE, STYLE, esc, inline, link, page, repo_link, result_link)
+                        SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
+import site_glossary
 import site_pages
 import site_theme
 
@@ -362,8 +365,12 @@ def manuscript_page(p, by_dir, base, strict):
     ver.append(f'<li>Lean sources and axiom audit at the pinned commit: '
                f'{link(f"{REPO}/tree/{portal.WAVE2_LEAN_COMMIT}", portal.WAVE2_LEAN_COMMIT[:7])} · '
                f'{link(f"{REPO}/blob/{DEFAULT_BRANCH}/docs/verification.md", "how to reproduce the build")}.</li>')
-    ver.append("<li>Evidence labels used in the manuscripts: Kernel-verified, Lean-supported paper proof, Paper proof, "
-               "Finite certificate, Conditional, External input.</li>")
+    labels = ", ".join(gl(slug_, label, 2) for slug_, label in (
+        ("kernel-verified", "Kernel-verified"), ("lean-supported-paper-proof", "Lean-supported paper proof"),
+        ("paper-proof", "Paper proof"), ("finite-certificate", "Finite certificate"),
+        ("conditional", "Conditional"), ("external-input", "External input")))
+    ver.append(f"<li>Evidence labels used in the manuscripts (defined in the {gl('kernel-verified', 'glossary', 2)}): "
+               f"{labels}.</li>")
     parts.append('<ul class="plain">' + "".join(ver) + "</ul>")
     parts.append("<h2>How to cite</h2>")
     parts.append("<p>The archived record is a preprint draft. Cite the version and the release tag.</p>")
@@ -414,6 +421,7 @@ def papers_page(papers, base):
 <h1>Papers and manuscript candidates</h1>
 <p class="lede">Ten preprint drafts hold the longer arguments. None has been peer reviewed.</p>
 <p>Each current manuscript has its own page with the abstract, a verification map that ties each theorem to its evidence label and Lean declarations, a claim-to-source ledger for priority, a citation, and a PDF whose SHA-256 digest is recorded in the repository. Earlier versions stay unchanged at their release tags.</p>
+<p class="small">Unfamiliar term? The {gl("cross-provider-adversarial-review", "glossary entry on cross-provider review", 1)} explains what the AI-model review covers and what it is not.</p>
 <p>{link(f"{REPO}/releases/tag/{portal.CANDIDATE_TAG}", "Archived manuscript release")} · {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} · {repo_link("papers/RELEASES.md", "All manuscript versions")} · {repo_link("papers/ARCHIVING.md", "Archiving and citation")}</p>
 <div class="scroll" role="region" aria-label="Manuscript table" tabindex="0">
 <table class="records"><thead><tr><th scope="col">No.</th><th scope="col">Manuscript</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Preprint server</th></tr></thead>
@@ -435,11 +443,11 @@ NOT_FOUND = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · {SITE_TITLE}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
 <body><main class="wrap"><div class="layout"><div class="content"><h1>Page not found</h1>
-<p><a href="index.html">Back to the overview</a> · <a href="results/index.html">Results</a> · <a href="tools/index.html">Tools</a> · <a href="progress/index.html">Progress</a></p>
+<p><a href="index.html">Back to the overview</a> · <a href="results/index.html">Results</a> · <a href="tools/index.html">Tools</a> · <a href="progress/index.html">Progress</a> · <a href="glossary/index.html">Glossary</a></p>
 </div></div></main></body></html>
 """
 
-SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "papers/", "verification/", "open/")
+SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "papers/", "verification/", "open/")
 
 
 def sitemap_xml(papers, base) -> str:
@@ -457,6 +465,36 @@ def sitemap_xml(papers, base) -> str:
 def robots_txt(base) -> str:
     """Only authoritative at a host root; on a project site such as this one it is advisory (see docs/site.md)."""
     return f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n"
+
+
+GLOSSARY_HREF_RE = re.compile(r'href="((?:\.\./)*)glossary/index\.html#term-([a-z0-9-]+)"')
+
+
+def check_glossary_output(out: pathlib.Path, written, base, glossary) -> list:
+    """Integrity of the built glossary: sitemap entry, one anchor per term, and every first-use link from the other
+    pages (``glossary/index.html#term-<slug>``) resolving to an existing entry."""
+    problems = []
+    slugs = {t["slug"] for t in glossary["term"]}
+    page_html = (out / "glossary/index.html").read_text(encoding="utf-8")
+    ids = re.findall(r'\bid="(term-[a-z0-9-]+)"', page_html)
+    if len(ids) != len(set(ids)):
+        problems.append("glossary page: duplicate term anchors")
+    if set(ids) != {f"term-{s}" for s in slugs}:
+        problems.append("glossary page: term anchors differ from the glossary source")
+    if f"<loc>{base}glossary/</loc>" not in (out / "sitemap.xml").read_text(encoding="utf-8"):
+        problems.append("sitemap.xml has no glossary entry")
+    if 'src="../glossary.js"' not in page_html or "glossary.js" not in written:
+        problems.append("glossary page does not load glossary.js")
+    for rel in written:
+        if not rel.endswith(".html"):
+            continue
+        for m in GLOSSARY_HREF_RE.finditer((out / rel).read_text(encoding="utf-8")):
+            depth = rel.count("/")
+            if m.group(1).count("../") != depth:
+                problems.append(f"{rel}: glossary link has the wrong relative prefix ({m.group(0)})")
+            if m.group(2) not in slugs:
+                problems.append(f"{rel}: link to unknown glossary term {m.group(2)}")
+    return problems
 
 
 def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = False, results=None):
@@ -491,6 +529,12 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("progress/index.html", site_pages.progress_page(results, base))
     write("tools/index.html", site_pages.tools_page(results, base))
     write("framework/index.html", site_pages.framework_page(results, base, figure))
+    glossary = site_glossary.load_glossary()
+    problems = site_glossary.validate_glossary(glossary, results)
+    if problems:
+        raise SystemExit("error: invalid glossary:\n  " + "\n  ".join(problems))
+    write("glossary/index.html", site_glossary.glossary_page(glossary, base))
+    write("glossary.js", site_glossary.GLOSSARY_JS)
     write("verification/index.html", site_pages.verification_page(results, base))
     write("open/index.html", site_pages.open_page(results, base))
     write("papers/index.html", papers_page(papers, base))
@@ -503,6 +547,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
             copy(f"papers/{slug(p)}/paper.pdf", pdf_path(p))
     write("sitemap.xml", sitemap_xml(papers, base))
     write("robots.txt", robots_txt(base))
+    problems = check_glossary_output(out, written, base, glossary)
+    if problems and strict:
+        raise SystemExit("error: glossary integrity check failed:\n  " + "\n  ".join(problems))
     return written
 
 
@@ -562,6 +609,28 @@ def cmd_tools_doc(args):
     return 0
 
 
+def cmd_glossary_doc(args):
+    """Write or verify docs/glossary.md, rendered from docs/data/glossary.toml."""
+    results, _ = portal.load_registry()
+    data = site_glossary.load_glossary()
+    errors = site_glossary.validate_glossary(data, results)
+    for e in errors:
+        print(f"error: {e}")
+    if errors:
+        return 1
+    text = site_glossary.glossary_markdown(data)
+    path = ROOT / site_glossary.GLOSSARY_MD
+    if args.check:
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            print(f"{site_glossary.GLOSSARY_MD} is stale. Run python3 scripts/site.py glossary-doc")
+            return 1
+        print(f"{site_glossary.GLOSSARY_MD} is current")
+        return 0
+    path.write_text(text, encoding="utf-8", newline="\n")
+    print(f"wrote {site_glossary.GLOSSARY_MD}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -574,8 +643,11 @@ def main(argv=None):
     c.add_argument("--check", action="store_true")
     t = sub.add_parser("tools-doc")
     t.add_argument("--check", action="store_true")
+    g = sub.add_parser("glossary-doc")
+    g.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    return {"build": cmd_build, "bib": cmd_bib, "tools-doc": cmd_tools_doc}[args.cmd](args)
+    return {"build": cmd_build, "bib": cmd_bib, "tools-doc": cmd_tools_doc,
+            "glossary-doc": cmd_glossary_doc}[args.cmd](args)
 
 
 if __name__ == "__main__":

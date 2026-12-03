@@ -1,6 +1,6 @@
 # Research landing site
 
-The static site is organised as eight destinations, each with one purpose. The overview tells a first-time visitor what the project studies, shows one self-contained theorem and routes to the rest. Results holds the principal theorems with notation, scope and sources, and a browser of every registered result. Progress shows the fixed benchmark. Tools explains the proof mechanisms and five runnable utilities. Framework explains how the ideas fit together. Papers lists the manuscripts, whose pages keep their abstracts, version histories, BibTeX entries, downloads and verification maps. Verification explains evidence labels and reproduction. Open problems records what is not proved. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
+The static site is organised as nine destinations, each with one purpose. The overview tells a first-time visitor what the project studies, shows one self-contained theorem and routes to the rest. Results holds the principal theorems with notation, scope and sources, and a browser of every registered result. Progress shows the fixed benchmark. Tools explains the proof mechanisms and five runnable utilities. Framework explains how the ideas fit together. Glossary defines the project's terms, notation and evidence labels, with search and filters. Papers lists the manuscripts, whose pages keep their abstracts, version histories, BibTeX entries, downloads and verification maps. Verification explains evidence labels and reproduction. Open problems records what is not proved. Unreleased sources have a separate [candidate index](../papers/CANDIDATES.md).
 
 [Research site](https://eldernos.github.io/MathematicsResearch/) · [Results](https://eldernos.github.io/MathematicsResearch/results/) · [Progress](https://eldernos.github.io/MathematicsResearch/progress/) · [Tools](https://eldernos.github.io/MathematicsResearch/tools/)
 
@@ -26,11 +26,13 @@ python3 scripts/site.py build --strict   # also fails if a manuscript lacks meta
 python3 scripts/site.py bib              # regenerates papers/BIBLIOGRAPHY.bib
 python3 scripts/site.py tools-doc        # regenerates docs/tools.md from docs/data/tools.toml
 python3 scripts/site.py tools-doc --check  # fails when docs/tools.md is stale
+python3 scripts/site.py glossary-doc     # regenerates docs/glossary.md from docs/data/glossary.toml
+python3 scripts/site.py glossary-doc --check  # validates the glossary and fails when docs/glossary.md is stale
 python3 -B scripts/test_site.py          # unit tests
 python3 -B scripts/check_live.py         # read-only check of the deployed pages, PDFs and alphaXiv records
 ```
 
-Open `site/index.html` in a browser. The pages use native MathML for displayed equations and have no JavaScript, external fonts, analytics or trackers. The layout supports narrow screens, keyboard navigation and dark colour schemes. The generator is split into `scripts/site_theme.py` (stylesheet, page shell, evidence marks), `scripts/site_pages.py` (the overview, results, progress, tools, framework, verification and open-problems pages) and `scripts/site.py` (manuscript pages, bibliography, sitemap and the build). For a local HTTP check, set `--base-url` on both the build and live-check commands to the same address.
+Open `site/index.html` in a browser. The pages use native MathML for displayed equations and load no external fonts, analytics or trackers. The only script on the whole site is `glossary.js`, loaded by the glossary page alone, which adds instant search and filters to a glossary that is complete without it. The layout supports narrow screens, keyboard navigation and dark colour schemes. The generator is split into `scripts/site_theme.py` (stylesheet, page shell, evidence marks), `scripts/site_pages.py` (the overview, results, progress, tools, framework, verification and open-problems pages), `scripts/site_glossary.py` (the glossary source, its validation, the glossary page, its script and `docs/glossary.md`) and `scripts/site.py` (manuscript pages, bibliography, sitemap and the build). For a local HTTP check, set `--base-url` on both the build and live-check commands to the same address.
 
 For a research-branch preview, pass `--source-ref` with the pushed branch or commit. This points theorem, proof and tool links to that revision. Archive downloads still use the recorded manuscript versions.
 
@@ -42,6 +44,7 @@ For a research-branch preview, pass `--source-ref` with the pushed branch or com
 | Result families, statuses and Lean counts | [Result registry](registry/) and [declaration manifests](data/) via [scripts/portal.py](../scripts/portal.py) |
 | Progress page: objectives, cohorts, the 50 constants and 27 families | [Permanent benchmark records](benchmarks/) using the portal's counting functions, never recounted by the site |
 | Tools page and [docs/tools.md](tools.md) | [data/tools.toml](data/tools.toml), checked against the registry and the repository files it cites |
+| Glossary page and [docs/glossary.md](glossary.md) | [data/glossary.toml](data/glossary.toml), checked against the registry, atlas, benchmark and graph identifiers and the repository files it cites (see [Maintaining the glossary](#maintaining-the-glossary)) |
 | Manuscript list, versions, status, supersession | [docs/registry/papers.toml](registry/papers.toml) |
 | Title, abstract, keywords, MSC2020 codes, registry identifiers | `metadata.toml` in each manuscript directory, validated by `python3 scripts/portal.py check` |
 | Paper III (version 1.1, retained) | `papers.toml`, because its archived directory is never edited |
@@ -49,6 +52,12 @@ For a research-branch preview, pass `--source-ref` with the pushed branch or com
 | Version history | the release tags `manuscripts-v1.0.0`, `manuscripts-v1.1.0` and `manuscripts-v2.0.0`; earlier PDFs stay unchanged at their tags |
 | Dates | `date` in `metadata.toml` if present, else the **UTC** date of the last commit that touched the manuscript directory (the release `manuscripts-v2.0.0` is 26 November 2026 in UTC and on alphaXiv) |
 | alphaXiv link, `sameAs` | `papers/alphaxiv-records.toml`, keyed by the manuscript's permanent id |
+
+## Maintaining the glossary
+
+[data/glossary.toml](data/glossary.toml) is the single source. Each `[[term]]` has a unique lowercase hyphenated `slug` (the stable anchor `#term-<slug>`, so never rename a published slug), a `term`, an optional `notation`, one of the five topic groups and one of the five terminology classes (project-specific terminology, project-specific notation, specialized convention, standard terminology, workflow and evidence terminology), a one-sentence `short`, a precise `definition`, `why` it matters, an optional `example`, the `distinction` that readers most often get wrong, `related` slugs, registry, atlas, benchmark or graph identifiers in `results`, and `links` as `[label, repository path]` pairs. Registry identifiers in the text are linked automatically. Only `<sub>`, `<sup>`, `*italic*` and `code` marks are allowed.
+
+A term is added only when the project introduces it, gives it a specific meaning or relies on a precise convention for it. A term that mathematicians already use is classed as standard terminology and records only the convention the project depends on. The glossary defines terms; it never changes an evidence label or a benchmark status. After editing, run `python3 scripts/site.py glossary-doc` and commit the regenerated [glossary.md](glossary.md). Every site build validates the source, and `build --strict` additionally checks the built page: one anchor per term, the sitemap entry, `glossary.js` and that every first-use link from the other pages names an existing term. First-use links in the page templates are written `[[slug|label]]` in `scripts/site_pages.py` or with the `gl()` helper of `scripts/site_theme.py`. The Pages workflow does not yet run `glossary-doc --check`, because the workflow file is outside the glossary's scope; `scripts/test_site.py` runs the same check.
 
 ## Author information
 

@@ -1,0 +1,1156 @@
+# Glossary of the research project. Authoritative source for docs/glossary.md and the /glossary/ page of the research site.
+# Rendered by scripts/site_glossary.py (python3 scripts/site.py glossary-doc; python3 scripts/site.py build).
+# Validated by `python3 scripts/site.py glossary-doc --check` and by every strict site build: unique slugs, known
+# groups and classes, non-empty required fields, existing cross-references, registry/atlas/benchmark identifiers and
+# repository links (with Markdown anchors).
+#
+# Scope. Only terminology and notation that this project coins, specializes or uses in a project-specific way, plus the
+# evidence labels, identifiers and workflow terms needed to navigate the repository. Elementary mathematics is not
+# defined here. A term marked `standard terminology` is used with its standard meaning; it is listed because the
+# project relies on a precise convention or distinction, never because the project introduced it.
+#
+# Text markup: *italic*, `code`, <sub>, <sup>. Registry identifiers (GF-232, BA-119, BC-24, BF-27, EA-01, TPL-...) are
+# linked automatically. Every statement is a navigation aid to the linked notes; the linked statement is authoritative.
+# Cross-provider AI review is not independent human peer review.
+
+[meta]
+schema_version = 1
+status_as_of = "Phase 43 Wave I"
+
+[[group]]
+key = "representation"
+label = "Representation and approximation"
+blurb = "How a number is written exactly, where its rational approximants resolve digits, and what limits the transfer."
+
+[[group]]
+key = "grouping"
+label = "Arithmetic grouping"
+blurb = "Regrouping the terms of a series into finite packets with controlled denominators."
+
+[[group]]
+key = "digits"
+label = "Digit formation"
+blurb = "How arrivals, carries and recodings turn arithmetic sources into the digits of a number."
+
+[[group]]
+key = "distribution"
+label = "Distributional theory"
+blurb = "The distribution classes, kernels, orders and constructions in which the conclusions are stated."
+
+[[group]]
+key = "verification"
+label = "Verification and navigation"
+blurb = "Evidence labels, identifier families and the review and verification workflow."
+
+[[class]]
+key = "terminology"
+label = "Project-specific terminology"
+blurb = "A name introduced or fixed by this project."
+
+[[class]]
+key = "notation"
+label = "Project-specific notation"
+blurb = "A symbol or letter convention used in the project's statements."
+
+[[class]]
+key = "convention"
+label = "Specialized project convention"
+blurb = "An existing idea used here with a specific meaning, normalization or scope."
+
+[[class]]
+key = "standard"
+label = "Standard terminology"
+blurb = "Used with its standard mathematical meaning; listed for the precise convention or distinction the project relies on."
+
+[[class]]
+key = "workflow"
+label = "Workflow and evidence terminology"
+blurb = "How results are labelled, identified, reviewed and verified."
+
+
+# ---------------------------------------------------------------------------
+# Representation and approximation
+# ---------------------------------------------------------------------------
+
+[[term]]
+slug = "arithmetic-representation"
+term = "Arithmetic representation"
+group = "representation"
+class = "convention"
+short = "An exact way of writing a number as a series, product, continued fraction or sequence of rational approximants, whose coefficients, denominators and prime divisors can be read off."
+definition = "A choice of exact arithmetic data from which the radix digits of a real number *x* are studied: the coefficients of a series, the positions at which its terms enter, and a sequence of rational approximants *S*<sub>*n*</sub> → *x* with computable tails. The project asks what the arithmetic of this data (reduced denominators, prime divisors, carries) forces on the digits of *x* itself."
+why = "Every theorem starts from a representation: Stoneham and Lambert series, Taylor and BBP-type series, continued fractions. The first layer of the five-layer framework is the choice of representation."
+example = "ln 2 = Σ<sub>*n* ≥ 1</sub> 1/(*n* 2<sup>*n*</sup>) (EA-01). Term *n* enters at binary position *n*, and the coefficient 1/*n* puts every odd prime *p* ≤ *N* into the denominator of the prefix, with depth up to ⌊log<sub>*p*</sub> *N*⌋."
+distinction = "A representation is not the digit expansion. Several representations of one number can behave very differently (different denominators, different carries), and a conclusion about the arithmetic of one representation reaches the digits of *x* only under stated hypotheses."
+related = ["arithmetic-frontier", "representation-template", "chronological-rewrite", "shifted-denominator-depth"]
+results = ["EA-01"]
+links = [["Framework: the five layers", "docs/framework.md"], ["Expansion atlas", "docs/atlas/expansions.toml"]]
+aliases = ["representation", "expansion"]
+
+[[term]]
+slug = "arithmetic-frontier"
+term = "Arithmetic frontier"
+group = "representation"
+class = "convention"
+short = "A representation together with a choice of summation stage: the sequence of rational partial sums, read at each shift, whose integer prefixes and residuals expose how digits form."
+definition = "A frontier record identifies an expansion **and its choice of summation stage**. Two stage rules for the same series can give different corrections. At shift *n*, the scaled partial sum has an integer prefix and a residual; the outstanding correction, innovation and disagreement between two approximants are read from these. Frontiers carry `CV-NN` identifiers in the convergence-frontier atlas."
+why = "Digits are decided at the frontier: this is where carries form and where two representations of one number can be compared. Word certificates, entropy transfer and constraint synthesis are all statements about frontiers."
+distinction = "The frontier is an approximation device, not a property of the number: the same number has many frontiers. A statement about one frontier (for example its transitions) says nothing about another until a transfer theorem is proved. Also called the *approximation frontier* in the older notes."
+related = ["arithmetic-representation", "native-clock-and-row", "pre-and-post-clearing-orbit", "pareto-frontier"]
+results = ["GF-87", "GF-116"]
+links = [["Convergence frontiers: definitions and observables", "docs/atlas/CONVERGENCE_SCHEMA.md"], ["Convergence-frontier records", "docs/atlas/convergence-frontiers.toml"], ["Framework: convergence dynamics", "docs/framework.md"]]
+aliases = ["approximation frontier", "frontier", "CV"]
+
+[[term]]
+slug = "native-clock-and-row"
+term = "Native clock and native row"
+group = "representation"
+class = "convention"
+short = "The summation stage, or the published coefficient row, that a representation supplies in its own natural radix, before any project modification."
+definition = "A *clock* is the stage rule that fixes which terms are summed at each shift (see arithmetic frontier). The *native* clock is the one the series itself suggests: for example one Taylor term per binary place for ln 2, or hexadecimal shifts for the BBP formula for π. A *native row* is the unmodified coefficient row of such an identity in its own period plane; new rows are obtained by exact linear combinations of native rows that cancel prime bands."
+why = "Barriers and rates are stated against the native clock and rows, and improvements are measured as departures from them. For example, the order-two π² plane combines two native rows so that the entire native top prime band is eliminated."
+distinction = "‘Native’ is a bookkeeping convention of the notes, not a defined class of numbers: it names the baseline against which a modified row or clock is compared. The same constant can have several native clocks in different radices."
+related = ["arithmetic-frontier", "prime-band-cancellation", "moment-cancellation", "representation-template"]
+results = ["GF-243", "GF-90"]
+links = [["Native BBP crossings for π", "notes/phase34/classical.md"], ["Two-band π² elimination and ten-head uniformity", "notes/phase39/README.md"]]
+aliases = ["native clock", "native row", "clock"]
+
+[[term]]
+slug = "pareto-frontier"
+term = "Pareto frontier of representations"
+group = "representation"
+class = "standard"
+short = "The set of representations of a target that no other representation beats on every recorded cost at once."
+definition = "Standard multiobjective notion, applied to searched exact identities. A representation is *dominated* if another is at least as good on every recorded metric (for example odd-denominator rate, shifted depth, coefficient height) and strictly better on one; the nondominated ones form the frontier. In the Phase 42 logarithm search, 139 of 344 outputs and two reference points are nondominated for the 15 recorded metrics."
+why = "It states precisely what ‘improved representation’ means when several costs compete, and keeps a search result from being summarized by one favourable number."
+distinction = "Pareto optimality here is relative to a finite searched alphabet and a stated metric list. Global Pareto optimality over all representations is open. This is the multiobjective notion, unrelated to the Pareto distribution."
+related = ["denominator-rate", "shifted-denominator-depth", "precision-budget"]
+results = ["GF-265", "GF-264"]
+links = [["Exact logarithm searches and the binary denominator frontier", "notes/phase42/w1-rep-search-sol.md"], ["Phase 42 questions and answers (Q5)", "notes/phase42/README.md"]]
+aliases = ["Pareto", "nondominated"]
+
+[[term]]
+slug = "precision-budget"
+term = "Precision budget"
+notation = "*P*; with clearing budget *D* and cutoff slopes (*H*, *B*)"
+group = "representation"
+class = "notation"
+short = "The number of binary places of real precision the search demands of each term, together with the clearing budget that limits how much denominator depth is allowed."
+definition = "In the dyadic logarithm searches, nodes *x* (rational arguments with 0 < |*x*| < 1) are admissible when the termwise precision constraint 2<sup>*P*</sup>|*x*|<sup>*h*</sup> ≤ 1 holds for the cutoff slopes *h* ∈ {*H*, *B*}. The clearing budget *D* bounds the depth *k h* of the binary denominators used. The radix point is moved by *P* before depths are measured (see shifted denominator depth)."
+why = "Rates are meaningful only relative to a stated precision. The exclusion of all representations at (*H*, *B*, *P*) = (24, 10, 120) with *D* ≤ 191 is a statement about exactly this box."
+distinction = "*P* is a search parameter on a finite alphabet, not a measure of how many digits of the number are known. Results at one *P* do not transfer to smaller or larger *P* unless a nesting argument is given."
+related = ["shifted-denominator-depth", "denominator-rate", "pareto-frontier", "usable-observation-window"]
+results = ["GF-264", "GF-265", "BA-126"]
+links = [["Search specifications and exclusions", "notes/phase42/w1-rep-search-sol.md"], ["Barrier atlas", "docs/atlas/barriers.toml"]]
+aliases = ["P", "clearing budget", "termwise precision"]
+
+[[term]]
+slug = "usable-observation-window"
+term = "Usable observation window"
+notation = "*W*"
+group = "representation"
+class = "terminology"
+short = "The number of consecutive digit positions at which an approximant is accurate enough to be read as a digit of the number, after allowing for the shift and a margin."
+definition = "For a rational approximant *S* at shift *n*, a position is usable when the scaled error of *S* leaves a stated margin of bits, so that *S* can be used to read that position. *W* counts such positions in a window. In the Phase 42 optimization, *W* is the number of positions starting at shift 120 with at least four bits of measured error margin, and the witness gives five positions, all before binary clearing."
+why = "A transfer from an approximant to the true digits can use only positions where the approximant resolves them. The window length is what limits the orbit arguments, and a window that ends before clearing carries little distributional information."
+distinction = "*W* is a finite measurement of one approximant at one shift. It is not an asymptotic density, and a large window does not by itself give a digit law."
+related = ["pre-and-post-clearing-orbit", "precision-budget", "arithmetic-frontier"]
+results = ["GF-266", "GF-268"]
+links = [["Track B: actual orbit comparison and the usable observation horizon", "notes/phase42/w1-intrinsic-transfer-gemini.md"], ["Search and window optimization", "notes/phase42/w1-rep-search-sol.md"]]
+aliases = ["observation horizon", "W"]
+
+[[term]]
+slug = "radix-supported-denominator-depth"
+term = "Radix-supported denominator depth"
+group = "representation"
+class = "terminology"
+short = "How deeply the reduced denominator of an approximant is divisible by primes that divide the radix."
+definition = "For a reduced rational *S* = *A*/*q* and radix *b*, write the denominator as a part supported on the primes dividing *b* times a part coprime to *b*. The first part is the *radix-supported* part: in base 2 it is the power of 2. Its exponent is the radix-supported depth, the length of the non-periodic part (preperiod) of the radix expansion of *S*; the coprime part is the odd (off-radix) denominator, which fixes the period."
+why = "The radix-supported part fixes the digits of *S* before its expansion becomes periodic, while the off-radix part sets the period and is what lets the orbit of *S* equidistribute. Trading one against the other is the basic cost accounting of the denominator-rate results."
+distinction = "A large radix depth with a small odd denominator gives a long exactly determined stretch and a short period; a large odd denominator gives a long period whose orbit can equidistribute. They are not interchangeable, and results are stated with the two measured separately."
+related = ["shifted-denominator-depth", "denominator-rate", "pre-and-post-clearing-orbit"]
+results = ["GF-60", "CC-02"]
+links = [["Denominators and their growth", "notes/denominators.md"], ["Rational-orbit method in five steps", "docs/framework.md"]]
+aliases = ["radix depth", "odd denominator"]
+
+[[term]]
+slug = "shifted-denominator-depth"
+term = "Shifted denominator depth"
+group = "representation"
+class = "terminology"
+short = "The number of surviving powers of two in a reduced denominator after the radix point has been moved by the precision budget."
+definition = "For a dyadic approximant, shift the radix point by *P* places, that is multiply by 2<sup>*P*</sup>, reduce, and count the remaining power of 2 in the denominator. This is the radix-supported depth that survives *clearing* by the precision shift. For the 24-node ln 2 identity the shifted depth slope is (22 − 14)/14 = 4/7, below the earlier 3/5."
+why = "Only the shifted depth, not the raw depth, counts against the real precision actually delivered. It enters the combined shifted denominator rate, which the 24-node identity brought below 1/2."
+distinction = "It is a depth of the approximant after shifting, not the number of digits of the number that are determined. The parity-sensitive exact depth law has exceptions, so the slope is a limsup statement."
+related = ["radix-supported-denominator-depth", "denominator-rate", "precision-budget", "pre-and-post-clearing-orbit"]
+results = ["GF-265", "BA-122"]
+links = [["Question 7: shifted binary depth below 3/5", "notes/phase42/README.md"], ["Search proof", "notes/phase42/w1-rep-search-sol.md"]]
+aliases = ["shifted depth", "shifted binary depth"]
+
+[[term]]
+slug = "denominator-rate"
+term = "Denominator rate"
+group = "representation"
+class = "convention"
+short = "The growth rate of the logarithm of the reduced denominator of a rational approximant per correct digit of precision."
+definition = "For approximants *S*<sub>*n*</sub> to *x* with real precision *P*<sub>*n*</sub> = −log<sub>*b*</sub>|*x* − *S*<sub>*n*</sub>|, the *odd-denominator rate* is the limsup of log(odd denominator)/*P*<sub>*n*</sub>, in natural logarithms per bit of real precision. The *combined shifted rate* adds the logarithmic cost of the surviving radix-supported (shifted) depth. For the 24-node ln 2 identity it is 1/14 + (4/7) ln 2, between 0.467512 and 0.467513, below the half-rate."
+why = "Rational-orbit certificates work only if the denominators are not too large for the precision they deliver. Optimality and barrier theorems for denominator rates mark the limit of that method."
+distinction = "The rate 1/2 is optimal among *finite dyadic* logarithm identities (CC-02), not among all representations. A better rate for one constant says nothing about another."
+related = ["shifted-denominator-depth", "radix-supported-denominator-depth", "pareto-frontier"]
+results = ["CC-02", "CC-43", "GF-265", "BA-122"]
+links = [["Question 8: combined shifted denominator rate below 1/2", "notes/phase42/README.md"], ["What these methods cannot reach", "docs/framework.md"]]
+aliases = ["odd-denominator rate", "denominator growth"]
+
+[[term]]
+slug = "pre-and-post-clearing-orbit"
+term = "Pre-clearing and post-clearing orbit"
+group = "representation"
+class = "terminology"
+short = "Split an approximant at the moment its radix part is cleared: before that, its digits are fixed by arithmetic congruences; after, they follow its periodic orbit."
+definition = "Write a reduced approximant as *S* = *I* + *U*/*b*<sup>*a*</sup> + *V*/*q* with *q* coprime to *b*. The orbit {*b*<sup>*j*</sup>*S*} is *pre-clearing* while *j* < *a* (the *b*-adic part is still present) and *post-clearing* for *j* ≥ *a*, when only the periodic part *V*/*q* remains. If *a* > *P* (the real precision), every length-*P* digit word is realized by some such rational with the same post-clearing orbit {*b*<sup>*j*</sup>*S*}, *j* ≥ *P*."
+why = "It explains why a short orbit of a good approximant may carry no information: when the approximant clears later than the precision, the digits it exposes are masked (see adelic masking). Positive-density post-clearing windows are the missing input for several transfers."
+distinction = "‘Post-clearing’ refers to the rational approximant, not to the digits of *x*, and the notes use ‘clearing’ for two nearby operations (removing the *b*-adic part, *j* ≥ *a*, and removing the length-*P* prefix, *j* ≥ *P*), so the cited result fixes which is meant. Statements about the orbit of *S* reach the digits of *x* only inside the window where *S* approximates *x* to the required precision."
+related = ["adelic-masking", "usable-observation-window", "shifted-denominator-depth", "arithmetic-frontier"]
+results = ["GF-266", "BA-127"]
+links = [["Question 14: the pre-clearing rational orbit problem", "notes/phase42/README.md"], ["Intrinsic transfer proofs", "notes/phase42/w1-intrinsic-transfer-gemini.md"]]
+aliases = ["pre-clearing", "post-clearing", "clearing"]
+
+[[term]]
+slug = "adelic-masking"
+term = "Adelic masking"
+group = "representation"
+class = "terminology"
+short = "The obstruction that off-radix and low radix-adic information about a rational approximant cannot exclude any short digit prefix when the approximant clears too late."
+definition = "For a reduced *S* = *A*/(*b*<sup>*a*</sup>*q*) with *a* > *P* ≥ 1, every length-*P* base-*b* word *w* is uniquely realized by a reduced rational with identical (*b*<sup>*a*</sup>*q*, *V*, *U* mod *b*<sup>*a* − *P*</sup>) and identical post-clearing orbit. The decomposition *S* = *I* + *U*/*b*<sup>*a*</sup> + *V*/*q* separates the real, *b*-adic and off-radix components."
+why = "It is the structural barrier on any argument that tries to read digits of *x* from the orbit and low *b*-adic congruences of an approximant that has not cleared yet. It tells proofs which additional information they must supply."
+distinction = "It is a barrier on a *method* (pre-clearing transfer from off-radix and low *b*-adic data alone), not a statement about the digits of any particular constant. It is bypassed by information that distinguishes the words, such as value-level coincidences or non-chronological truncations."
+related = ["pre-and-post-clearing-orbit", "chronological-rewrite", "prime-band-cancellation"]
+results = ["BA-127", "GF-266"]
+links = [["Barrier atlas", "docs/atlas/barriers.toml"], ["Intrinsic transfer proofs", "notes/phase42/w1-intrinsic-transfer-gemini.md"]]
+aliases = ["masking", "pre-clearing masking barrier"]
+
+[[term]]
+slug = "prime-band-cancellation"
+term = "Prime-band cancellation"
+group = "representation"
+class = "terminology"
+short = "Choosing exact coefficients so that every odd prime in a range of sizes drops out of the denominators of a rational prefix."
+definition = "In a Taylor-type series, a prime *p* with *p* in a band such as (12*N*, 24*N*] enters a prefix denominator through a single pole. A *native prime band* is the set of primes in a range that the unmodified (native) series admits. Exact rational identities, solved from the valuation equations Σ *a*<sub>*i*</sub> *v*<sub>*p*</sub>(*r*<sub>*i*</sub>) = *v*<sub>*p*</sub>(*T*) together with vanishing moment conditions, can cancel an entire band. The 12-node ln 2 identity cancels the whole band 12*n* < *p* ≤ 24*n*."
+why = "A cancelled band lowers the odd-denominator rate, and rate improvements measure the strength of a representation. Complete prime-band cancellation above a cutoff is the target of the Phase 42 exclusion result at (*H*, *B*, *P*) = (24, 10, 120)."
+distinction = "Cancelling a band lowers a rate; it does not prove a digit law. The surviving bands and nonuniform cutoffs still enter, and for the full logarithm the precision-compatible tail near the cutoff lacks the needed estimate."
+related = ["moment-cancellation", "protected-prime", "native-clock-and-row", "denominator-rate"]
+results = ["GF-249", "GF-250", "GF-243", "BA-126"]
+links = [["Per-node band law (Phase 40)", "notes/phase40/w1-joint-log-rays-astra.md"], ["Exact logarithm searches", "notes/phase42/w1-rep-search-sol.md"]]
+aliases = ["prime band", "band cancellation", "native prime band"]
+
+[[term]]
+slug = "moment-cancellation"
+term = "Moment cancellation"
+group = "representation"
+class = "convention"
+short = "Requiring the weighted power sums of the nodes of an identity to vanish up to a stated order, so that a group of poles cancels."
+definition = "For nodes *x*<sub>*i*</sub> with coefficients *a*<sub>*i*</sub> in the top cutoff group, cancellation of primes above a threshold *B* requires the moments Σ *a*<sub>*i*</sub> *x*<sub>*i*</sub><sup>*j*</sup> = 0 for 1 ≤ *j* ≤ *m* when *m* < *H*/*B* ≤ *m* + 1. Intersected with the valuation rows, this gives the 24-node first-moment and 13-node crossing systems."
+why = "Moment conditions are what turns a prime-band wish into a solvable linear system, and the dual of the system certifies when no representation exists in a stated box."
+distinction = "The moments here are algebraic conditions on the coefficient–node pairs, not probabilistic moments of digits. Gaussian rational moment cancellation is a distinct construction that removes arbitrarily many native bands for particular logarithms."
+related = ["prime-band-cancellation", "protected-prime", "precision-budget"]
+results = ["GF-264", "GF-243", "GF-250"]
+links = [["Question 4: prime-band and moment systems", "notes/phase42/README.md"], ["Formal Phase 39 notes", "notes/phase39/formal-phase39.md"]]
+aliases = ["moments"]
+
+[[term]]
+slug = "protected-prime"
+term = "Protected prime"
+group = "representation"
+class = "terminology"
+short = "A prime whose denominator contribution is tolerated, because it is allowed in the retained set or is guarded by a divisibility hypothesis, so that its cost is only logarithmic."
+definition = "In the Stoneham polynomial results, a prime *p* is *protected* when the hypotheses (*p* ∤ *b*, divisibility and ordering conditions on the exponents) guarantee that a prefix keeps a specific power of *p* in its reduced denominator. In the partition results, the *retained* (protected) set *S* is the finite set of primes in which the regrouped sums are allowed to have denominators; a finite protected set costs only *O*(log *N*) bits."
+why = "Protected primes are how a proof says exactly which primes it controls. Hypotheses of the form ‘for every prime *p* ∉ *S*’ are statements about unprotected primes."
+distinction = "The word is used for two related roles (surviving prime power in a polynomial prefix, and retained prime in a localized partition). The entry that applies is fixed by the result cited."
+related = ["selective-localization", "prime-band-cancellation", "positive-arithmetic-partition"]
+results = ["ST-11", "GF-10", "GF-248"]
+links = [["Protected-pole theorem", "notes/phase20/all-prime-polynomials.md"], ["Partition proofs (unfinished aggregate)", "notes/phase41/w1-partitions-sonnet.md"]]
+aliases = ["protected primes", "retained prime"]
+
+[[term]]
+slug = "representation-template"
+term = "Representation template"
+group = "representation"
+class = "terminology"
+short = "A proved pattern of the form ‘if a representation has these arithmetic features, then this distribution conclusion follows’, used to match new representations to known results."
+definition = "In the representation graph, normal, nonnormal and classification *templates* are nodes recording a pattern of arithmetic hypotheses together with the conclusion it yields. A *template match* means a given representation satisfies every hypothesis. Phase 42 transfer-theorem nodes have `TPL` identifiers with the prefix P42, such as `TPL-P42-MULTICLOCK-Q`. Edges carry the hypotheses still missing, and an edge with missing hypotheses is a route gap, not a proved step."
+why = "Templates organize the many results into reusable routes and make visible when a promising representation fails to match: for example, isolating a normal Stoneham component in a positive partition leaves a remainder that can change the sum."
+distinction = "A template is a statement about when a conclusion follows, not a certificate that it does. Failure to match is not evidence of nonnormality."
+related = ["tpl-identifiers", "chronological-rewrite", "arithmetic-representation", "selective-localization"]
+results = ["TPL-P42-MULTICLOCK-Q", "TPL-P42-EXTREMAL-ENDPOINT", "GF-271"]
+links = [["Representation graph", "notes/phase38/representation-graph.json"], ["Synthesis and benchmark audit", "notes/phase42/w2-synthesis-literature-registry-gemini.md"]]
+aliases = ["template", "template match", "template-compatibility"]
+
+[[term]]
+slug = "chronological-rewrite"
+term = "Chronological rewrite and non-chronological transformation"
+group = "representation"
+class = "terminology"
+short = "A chronological rewrite changes how a series is written but not the order in which its terms enter the prefixes; a non-chronological transformation changes the truncation or the value-level form."
+definition = "The chronological prefixes of the Taylor series for −log(1 − *t*) are Σ<sub>*n* ≤ *N*</sub> 2<sup>−*n*</sup>/*n*. A rewrite that returns the series coefficientwise has the same exponent-weight function ω(*n*) = 1/*n* and therefore the same chronological prefixes; every barrier phrased for those prefixes transfers verbatim (BA-10, BA-37, BA-52). New information requires a non-chronological truncation, a substitution, or a value-level coincidence between logarithms."
+why = "It identifies which reformulations are cosmetic for the barriers and which can in principle bypass them. Positive partitions and prime-band identities are non-chronological in this sense."
+distinction = "‘Class-R rewrite’ is the name of the invariance statement, not a method that works around the barriers. A rewrite that preserves chronological prefixes cannot, on that account alone, beat a prefix barrier."
+related = ["adelic-masking", "positive-arithmetic-partition", "prime-band-cancellation", "arithmetic-representation"]
+results = ["BA-10", "BA-37", "BA-52"]
+links = [["Barrier atlas", "docs/atlas/barriers.toml"], ["Barrier atlas format", "docs/atlas/BARRIERS_SCHEMA.md"]]
+aliases = ["Class-R rewrite", "non-chronological"]
+
+[[term]]
+slug = "rational-orbit-model"
+term = "Rational radix-orbit model"
+group = "representation"
+class = "convention"
+short = "Replace a number by the rational number given by a long prefix of its series, and read the statistics of its radix orbit off that rational."
+definition = "Multiply *x* by *b*<sup>*n*</sup> and keep only the terms whose digit position is at most *n*. The result is a rational *R*<sub>*n*</sub>, and *b*<sup>*n*</sup>*x* − *R*<sub>*n*</sub> is a small tail, so the fractional parts of *b*<sup>*n*</sup>*x* and *R*<sub>*n*</sub> are close. Along a block, *R*<sub>*n*+*i*</sub> = *b*<sup>*i*</sup>*R*<sub>*n*</sub> while no new term enters, so a large off-radix denominator makes the block nearly equidistributed."
+why = "It is the engine of the Stoneham, localized-logarithm and signed-shell results and the basis of the rational-orbit certificates."
+distinction = "A model is useful only when its denominator is at most polynomial in the block length. For almost every *x*, accurate models of that size exist on only finitely many blocks of a fixed schedule (AC-10), and classical series for ln 2 and π lie outside the hypotheses."
+related = ["denominator-rate", "pre-and-post-clearing-orbit", "arithmetic-representation"]
+results = ["AC-01", "AC-10", "ST-01"]
+links = [["The rational-orbit method in five steps", "docs/framework.md"], ["Finite-support discrepancy", "notes/finite-support-discrepancy.md"]]
+aliases = ["rational-orbit certificate", "short orbit"]
+
+# ---------------------------------------------------------------------------
+# Arithmetic grouping
+# ---------------------------------------------------------------------------
+
+[[term]]
+slug = "positive-arithmetic-partition"
+term = "Positive arithmetic partition"
+group = "grouping"
+class = "terminology"
+short = "A split of the terms of a positive series into finite groups, each with coefficient 1, so that every group sum has a denominator supported on a chosen small set of primes."
+definition = "For ln 2 = Σ *a*<sub>*n*</sub> with *a*<sub>*n*</sub> = 1/(*n* 2<sup>*n*</sup>), a *positive ℤ[1/*S*]-partition* partitions ℕ<sub>≥ 1</sub> into finite nonempty sets *G* (each index used once, with coefficient 1) so that each group sum *v*<sub>*G*</sub> = Σ<sub>*n* ∈ *G*</sub> *a*<sub>*n*</sub> lies in ℤ[1/*S*], the rationals whose reduced denominator has all prime factors in the finite set *S* ∋ 2. For *S* = {2} it is a *positive dyadic partition*: every group sum is a dyadic rational."
+why = "A partition into dyadic groups regroups the series into finished binary pieces, a non-chronological truncation. How soon each group can close is the completion deadline, and it governs which digits of ln 2 are determined by which finished pieces."
+example = "The group {3, 6, 7, 9, 10, 52, 78, 90, 91} of atoms 1/(*n* 2<sup>*n*</sup>) sums to 14143952357023061622267375/2<sup>88</sup>, a dyadic rational (GF-270)."
+distinction = "‘Positive’ means all coefficients equal 1, not a sign condition on the sums. Signed regroupings are a different problem, and they obey the same odd-denominator conservation (GF-248)."
+related = ["completion-deadline", "subset-sum-bank", "unfinished-aggregate", "open-group", "selective-localization", "chronological-rewrite"]
+results = ["GF-232", "GF-245", "GF-269", "GF-270"]
+links = [["Near-linear partitions (Phase 41 partitions)", "notes/phase41/w1-partitions-astra.md"], ["Partition conventions and notation", "notes/phase42/w1-partitions-gemini.md"], ["Positive partitions of ln 2 (Phase 42 questions C)", "notes/phase42/README.md"]]
+aliases = ["positive dyadic partition", "positive partition", "dyadic partition"]
+
+[[term]]
+slug = "completion-deadline"
+term = "Completion deadline"
+notation = "*M*<sub>*N*</sub>"
+group = "grouping"
+class = "notation"
+short = "The largest original atom index that any group touching the first *N* atoms contains. It is an index, not a count of digits."
+definition = "For a partition 𝒢, *M*<sub>*N*</sub>(𝒢) = max{max *G* : *G* ∈ 𝒢, *G* ∩ [1, *N*] ≠ ∅}, the *chronological closing deadline*. By *M*<sub>*G*</sub> = max *G* one denotes the same for a single group. Known: *M*<sub>*N*</sub> ≤ 16*N*<sup>2</sup> (kernel-verified), *M*<sub>*N*</sub> = *N*<sup>1+o(1)</sup> (GF-245), *M*<sub>*N*</sub> ≪ *N*(log *N*)<sup>4</sup>(log log *N*)<sup>20</sup> (GF-269), against the universal lower bound *M*<sub>*N*</sub> ≥ *N*(log<sub>2</sub> *N* − 2 log<sub>2</sub> log<sub>2</sub> *N* − *O*(1))."
+why = "It measures how far into the series one must look to close the groups that start inside the first *N* terms, and so how late a finished dyadic piece can be read."
+example = "Group 91 above has *M*<sub>*G*</sub> = 91 but its reduced dyadic denominator is 2<sup>88</sup> (see reduced dyadic depth)."
+distinction = "*M*<sub>*N*</sub> is the largest original atom index, **not** a reliable digit count and not a denominator size. The reduced dyadic denominator of a completed sum can be several bits shorter than its largest atom index, and the shortfall is unbounded. The notation *M*<sub>*N*</sub> is unrelated to the zero-orbit subgroup *M*<sub>*b*</sub>."
+related = ["reduced-dyadic-depth", "open-group", "subset-sum-bank", "positive-arithmetic-partition"]
+results = ["GF-232", "GF-245", "GF-269", "BA-119", "BA-130"]
+links = [["Conventions and notation of the partition proofs", "notes/phase42/w1-partitions-gemini.md"], ["Bank proof and deadline bound", "notes/phase42/w1-partitions-astra.md"]]
+aliases = ["M_N", "closing deadline", "closing index", "deadline"]
+
+[[term]]
+slug = "subset-sum-bank"
+term = "Subset-sum bank"
+group = "grouping"
+class = "terminology"
+short = "A block of later atoms whose subset sums, taken modulo a prime, hit every residue, so any pole at that prime can be cancelled by adding a bounded set of them."
+definition = "The scalar bank theorem: for all sufficiently large primes *p* and every nonzero *B* mod *p*, the subset sums of *B*<sup>*m*</sup>/*m* over *H* ≤ *m* < 2*H* cover the entire field of *p* elements, with *H* = ⌈(log *p*)<sup>4</sup>(log log *p*)<sup>20</sup>⌉ (GF-269). The earlier uniform subpower bank took *H* = ⌈*p*<sup>α</sup>⌉ for every fixed 0 < α < 1 (GF-245)."
+why = "It is the arithmetic input that lets a group be completed: choose bank atoms so that the odd prime poles of the group sum cancel. Its width controls the completion deadline."
+distinction = "‘Bank’ names the covering lemma, not a data structure or a store of digits. The scalar proofs use Breuillard–Varjú and Dobrowolski as published inputs, and the bank concerns residues, not digit statistics."
+related = ["completion-deadline", "positive-arithmetic-partition", "selective-localization", "unfinished-aggregate"]
+results = ["GF-245", "GF-269", "GF-270", "BA-119"]
+links = [["Bank proof (Phase 42)", "notes/phase42/w1-partitions-astra.md"], ["Uniform subpower bank (Phase 41)", "notes/phase41/w1-partitions-astra.md"]]
+aliases = ["bank", "bank lemma", "reservoir", "structured reservoir"]
+
+[[term]]
+slug = "unfinished-aggregate"
+term = "Unfinished aggregate"
+notation = "*U*<sub>*N*</sub>"
+group = "grouping"
+class = "terminology"
+short = "What remains of the first *N* terms after the completed dyadic groups have been removed."
+definition = "With completed groups closed at cutoff *N*, the completed prefix sum is *D*<sub>*N*</sub> = Σ<sub>*M*<sub>*G*</sub> ≤ *N*</sub> *v*<sub>*G*</sub> and the *unfinished chronological aggregate* is *U*<sub>*N*</sub> = Σ<sub>*n* ≤ *N*</sub> *a*<sub>*n*</sub> − *D*<sub>*N*</sub>. Its odd denominator equals the odd part of the denominator of the original prefix (GF-248), so its binary length is at least (0.72 − o(1))*N* bits."
+why = "The conservation of odd denominator shows that no improved deadline can make the unfinished part small in denominator. It is the barrier behind the 0.72*N* compression limit (BA-121)."
+distinction = "This is a lower bound on the bit length of a rational denominator under chronological partitions. It is **not** a lower bound on digit entropy: a large rational denominator can still carry little information."
+related = ["completion-deadline", "open-group", "protected-prime", "positive-arithmetic-partition"]
+results = ["GF-248", "BA-121"]
+links = [["Unfinished aggregate and compression barrier", "notes/phase41/w1-partitions-sonnet.md"], ["Packet proofs and conventions", "notes/phase42/w1-partitions-gemini.md"]]
+aliases = ["unfinished chronological aggregate", "U_N"]
+
+[[term]]
+slug = "open-group"
+term = "Open group"
+notation = "Ω(*N*)"
+group = "grouping"
+class = "terminology"
+short = "A group of the partition that has started by cutoff *N* but is not yet complete."
+definition = "Ω<sub>𝒢</sub>(*N*) = #{*G* ∈ 𝒢 : *u*<sub>*G*</sub> ≤ *N* < *M*<sub>*G*</sub>} with *u*<sub>*G*</sub> = min *G*, the number of open groups at cutoff *N*. A recursive-marker construction keeps Ω(*N*) ≤ 2 at the price of a deadline *N*(log *N*)<sup>8</sup>(log log *N*)<sup>40</sup>. Every partition has at least two open groups infinitely often (GF-270), and Ω(*N*) ≤ 2 forces limsup *M*<sub>*N*</sub>/[*N*(log<sub>2</sub> *N*)<sup>2</sup>] ≥ 1 (BA-130)."
+why = "The number of open groups is how much unfinished arithmetic a partition carries at a given moment. Small Ω keeps the packets nearly sequential."
+distinction = "‘Open’ here is a state of a group at a cutoff, not an unsolved problem. The problem status uses the evidence label Open."
+related = ["completed-packet", "completion-deadline", "packet-support-overlap", "unfinished-aggregate"]
+results = ["GF-270", "BA-130", "BA-131"]
+links = [["Open groups and overlap (Track C)", "notes/phase42/w1-partitions-gemini.md"], ["Squared-log floor", "notes/phase42/w3-cross-track-exploitation-astra.md"]]
+aliases = ["open groups", "Omega"]
+
+[[term]]
+slug = "completed-packet"
+term = "Completed packet"
+group = "grouping"
+class = "terminology"
+short = "A group of terms that has closed, so its sum is a finished rational, with a definite reduced denominator and a definite pattern of binary digits."
+definition = "A completed group *G* has sum *v*<sub>*G*</sub> = *A*<sub>*G*</sub>/(2<sup>*R*<sub>*G*</sub></sup>*Q*<sub>*G*</sub>) in lowest terms. When *Q*<sub>*G*</sub> = 1, its numerator has bit length *w*<sub>*G*</sub> and its binary digits occupy the digit-support interval [α<sub>*G*</sub>, *R*<sub>*G*</sub>]. In the packet constructions for resets and cyclotomic cells, a completed packet is a finished block of terms whose sum lies in *b*<sup>−*e*</sup>ℤ for some *e*, that is, a radix-terminating rational."
+why = "Completed packets are the pieces whose digits are exactly known; the information theorems for completed groups ask how much digit information such a packet can carry."
+distinction = "‘Packet’ also names the integer packets Π<sub>*l*</sub> between reset ends in the reset calculus (see reset). In both uses a packet is a block of terms that has been summed, not a block of digits."
+related = ["reduced-dyadic-depth", "packet-support-overlap", "open-group", "reset-and-reset-defect"]
+results = ["GF-270", "GF-259"]
+links = [["Completed packets, reduced denominators, overlaps", "notes/phase42/w1-partitions-gemini.md"], ["Reset and packet calculus", "notes/phase41/w1-joint-cell-packets-sonnet.md"]]
+aliases = ["completed group", "packet"]
+
+[[term]]
+slug = "reduced-dyadic-depth"
+term = "Reduced dyadic depth"
+notation = "*R*<sub>*G*</sub> versus *M*<sub>*G*</sub>"
+group = "grouping"
+class = "notation"
+short = "The exponent of 2 in the reduced denominator of a completed group sum: how deep its binary expansion actually goes, as opposed to how late its last atom is."
+definition = "*R*<sub>*G*</sub> = max(0, −*v*<sub>2</sub>(*v*<sub>*G*</sub>)); 2<sup>*R*<sub>*G*</sub></sup> is the exact reduced dyadic denominator (the preperiod length in base 2). The nominal binary depth of the atom *n* is *f*(*n*) = *n* + *v*<sub>2</sub>(*n*), and *E*<sub>*G*</sub> = max<sub>*n* ∈ *G*</sub> *f*(*n*). Phase 41 Problem 6 (*R*<sub>*G*</sub> ≥ *M*<sub>*G*</sub>) is false: (*M*<sub>*G*</sub>, *R*<sub>*G*</sub>) = (91, 88), (171, 163), (715, 702), all checked in Lean."
+why = "It separates the completion deadline (an index) from the actual denominator and digit support. Overlap and entropy statements concern *R*<sub>*G*</sub>."
+distinction = "Do not read *M*<sub>*N*</sub> or *M*<sub>*G*</sub> as a digit count. Cubic families give unbounded drops *M*<sub>*G*</sub> − *R*<sub>*G*</sub> ≥ (1/3 − ε) log<sub>2</sub> *M*<sub>*G*</sub>."
+related = ["completion-deadline", "completed-packet", "packet-support-overlap"]
+results = ["GF-270", "BA-131"]
+links = [["Question 23: digit information of completed groups", "notes/phase42/README.md"], ["Proofs and counterexamples", "notes/phase42/w1-partitions-gemini.md"]]
+aliases = ["R_G", "M_G", "denominator drop", "reduced denominator"]
+
+[[term]]
+slug = "packet-support-overlap"
+term = "Packet support and packet overlap"
+notation = "μ(*t*)"
+group = "grouping"
+class = "terminology"
+short = "Which binary columns a finished group actually occupies, and how many groups occupy the same column."
+definition = "For a completed dyadic group with odd numerator, the *actual digit-support interval* is [α<sub>*G*</sub>, *R*<sub>*G*</sub>], where α<sub>*G*</sub> = *R*<sub>*G*</sub> − *w*<sub>*G*</sub> + 1 is the first occupied binary position. The *actual reduced-support overlap multiplicity* is μ<sub>𝒢</sub>(*t*) = #{*G* ∈ 𝒢 : α<sub>*G*</sub> ≤ *t* ≤ *R*<sub>*G*</sub>} at binary column *t*. A marker construction attains maximum two open groups and maximum two overlapping completed support intervals, with carry at most one (GF-270)."
+why = "Overlap controls the carries between completed packets. Bounded overlap lets digits of the whole sum be read off packet by packet."
+distinction = "Support is the interval of columns actually carrying digits, not the index range of the atoms. A lower bound for digit overlap needs an additional depth assumption on *R*<sub>*G*</sub> (GF-270). The names ‘reduced packet support’ and ‘support envelope’ in informal discussion refer to these intervals; the notes use the terms defined here."
+related = ["completed-packet", "open-group", "reduced-dyadic-depth", "terminal-carry"]
+results = ["GF-270", "BA-131"]
+links = [["Question 22: actual packet overlaps", "notes/phase42/README.md"], ["Definitions of μ and support", "notes/phase42/w1-partitions-gemini.md"]]
+aliases = ["overlap", "digit-support interval", "support", "reduced packet support", "support envelope", "packet overlap"]
+
+[[term]]
+slug = "selective-localization"
+term = "Selective localization"
+group = "grouping"
+class = "terminology"
+short = "Allowing a few chosen primes into the denominators of the group sums and keeping the smooth atoms of those primes as singletons, so a partition exists for series that dyadic grouping cannot handle."
+definition = "Fix a finite prime set *S* containing the prime divisors of the radix. In a *selective* ℤ[1/*S*]-partition the *S*-smooth indices are reserved as singletons. For finitely many positive rows *P*<sub>*i*</sub>(*n*)(*u*/*b*)<sup>*n*</sup>/*n*<sup>*s*<sub>*i*</sub></sup>, a smooth-singleton-preserving ℤ[1/*S*]-partition exists exactly when the negative-valuation atoms at each unprotected prime *p* ∣ *u* sum to a *p*-integral rational. Localizing at {2, 3} admits Li<sub>3</sub>(2/3) and Li<sub>4</sub>(3/4) with log-power deadlines (GF-271)."
+why = "It rescues polylogarithms that no ℤ[1/*b*] partition can decompose, and isolates a Stoneham stream inside ln 2 with polylogarithmic deadline."
+distinction = "Selective retention does not create a template match for the whole ln 2 sum: whole-union preperiod, near-maximal retention period, real-error gap bounds and unprotected-prime conservation obstruct the specified single-prefix uses (BA-131)."
+related = ["protected-prime", "positive-arithmetic-partition", "subset-sum-bank", "representation-template"]
+results = ["GF-271", "BA-131"]
+links = [["Question 24: selective prime retention", "notes/phase42/README.md"], ["Packet proofs and localization", "notes/phase42/w1-partitions-gemini.md"]]
+aliases = ["selective retention", "joint localization", "localized partition"]
+
+[[term]]
+slug = "reset-and-reset-defect"
+term = "Reset and reset defect"
+group = "grouping"
+class = "terminology"
+short = "A reset is a stage at which the scaled prefix is an exact integer, so the future depends on the past only through that integer; the defect is the fractional phase left when it is not."
+definition = "For *z* = Σ *c*<sub>*n*</sub> *b*<sup>−*n*</sup> with block ends *E*<sub>*l*</sub>, the phase is Φ<sub>*l*</sub> = {*b*<sup>*E*<sub>*l*</sub></sup>*z*<sub>*E*<sub>*l*</sub></sub>} and it obeys Φ<sub>*l*</sub> = {*b*<sup>*L*<sub>*l*</sub></sup>Φ<sub>*l*−1</sub> + δ<sub>*l*</sub>}. The prefix *resets* exactly when *b*<sup>*E*<sub>*l*</sub></sup>*z*<sub>*E*<sub>*l*</sub></sub> ∈ ℤ, i.e. Φ<sub>*l*</sub> = 0. A *reset defect* is the nonzero residual phase Φ<sub>*l*</sub>. For BC-01 to BC-05 the binomial-type series have integer packets, so the reset potential vanishes identically (GF-259)."
+why = "Between resets the digits are determined by bounded packets, which gives bounds on finite-state dimension. Classifying defects says when approximate resets still compress."
+distinction = "No doubling block of a logarithmic-type tail is a positional packet reset (BA-123, Bertrand). Bounded coprime denominators of the defects do not by themselves give a finite phase set: radix-adic transients must also be bounded."
+related = ["completed-packet", "finite-state-dimension", "protected-prime"]
+results = ["GF-259", "BA-112", "BA-123", "GF-233"]
+links = [["Reset defects and natural resets", "notes/phase41/w1-joint-cell-packets-sonnet.md"], ["Phase 41 checkpoint", "notes/phase41/README.md"]]
+aliases = ["natural reset", "packet reset", "reset", "reset defect", "reset potential"]
+
+# ---------------------------------------------------------------------------
+# Digit formation
+# ---------------------------------------------------------------------------
+
+[[term]]
+slug = "raw-arrivals"
+term = "Raw arrivals"
+notation = "*A*<sub>*j*</sub>"
+group = "digits"
+class = "terminology"
+short = "The integer weights that the individual source terms of a series deposit in each radix column before any carries are resolved."
+definition = "After pulling out the radix power from each source term, a series Σ *a*(*m*)*b*<sup>−*km*</sup> becomes a sum of integers placed at radix columns. The raw arrivals of column *j* are the integer weights landing there, and the raw mass is their total. For the squarefree Lambert series *E*<sup>∗</sup>(2) = Σ 2<sup>ω(*m*) − *m*</sup>, the arrival stream is *A*<sub>*j*</sub> = #{*m* ≥ 1 : *m* − ω(*m*) = *j*}. The digits are obtained from the arrivals by the carry recurrence: raw arrivals plus incoming carry equals the digit plus *b* times the outgoing carry."
+why = "Collisions, where several sources arrive in one column, and the carries they force are what the many-source Lambert results count. The raw stream is the arithmetic source; the digits are what the carries make of it."
+example = "`python3 scripts/research_tools.py arrivals --example ordinary --length 12 --stretch 2` lists, for each column, the raw arrivals, raw mass, carry in, digit and carry out, with an exact conservation check."
+distinction = "Raw arrivals are not digits: a column with one arrival can show digit 0, and two arrivals produce a carry. A word of the arrival stream becomes a word of digits only after the carries have been accounted for (the arithmetic-source word versus true digit distinction)."
+related = ["displaced-arrival", "packed-raw-residue", "terminal-carry", "source-disjoint-matching", "lambert-stretch"]
+results = ["GF-116", "GF-136", "GF-228"]
+links = [["Arithmetic arrival and collision analyzer", "docs/tools.md"], ["Many-source collision proof", "notes/phase33/e-star.md"], ["Convergence frontiers and observables", "docs/atlas/CONVERGENCE_SCHEMA.md"]]
+aliases = ["arrivals", "arrival stream", "raw mass", "raw load", "raw arrival"]
+
+[[term]]
+slug = "displaced-arrival"
+term = "Displaced arrival"
+notation = "*C*<sub>*k*</sub>(*n*)"
+group = "digits"
+class = "terminology"
+short = "An arrival whose column is shifted from its nominal place by the radix valuation of its coefficient."
+definition = "For an arithmetic sequence *a*(*m*) = *b*<sup>*V*(*m*)</sup>*U*(*m*), with *V*(*m*) the radix valuation and *U*(*m*) the remaining unit part, the *displaced arrival sum* at column *n* is *C*<sub>*k*</sub>(*n*) = Σ<sub>*km* − *V*(*m*) = *n*</sub> *U*(*m*). The exact displaced carry-conservation identity reads *C*<sub>*k*</sub>(*n*) + *q*<sub>*n*</sub> = *d*<sub>*n*</sub> + *b* *q*<sub>*n*−1</sub>, where *d*<sub>*n*</sub> is the digit in column *n* and *q*<sub>*n*</sub> is the carry passed into column *n*."
+why = "The displacement moves sources into different columns than the weights suggest, which is the origin of source collisions in weighted and odd-index Lambert series."
+distinction = "‘Displaced’ refers to the column, not to a different number: the digit expansion is the same. A bound on displaced arrivals is a bound on the sources in a column, not on the digits in it."
+related = ["raw-arrivals", "terminal-carry", "lambert-stretch"]
+results = ["GF-01", "GF-02"]
+links = [["Displaced carry conservation (generalized Lambert)", "notes/phase25/generalized-lambert-and-eplus.md"], ["Coefficient transfer", "notes/phase20/coefficient-transfer.md"]]
+aliases = ["displaced arrivals", "displaced arrival sum", "C_k"]
+
+[[term]]
+slug = "packed-raw-residue"
+term = "Packed raw residue"
+group = "digits"
+class = "terminology"
+short = "The raw load of a block of *w* consecutive columns, reduced modulo 2<sup>*w*</sup>: what the arrivals alone say about those digits before carries from outside the block."
+definition = "With *M* = 2<sup>*w*</sup>, let *R* be the raw packed residue of a block of *w* columns modulo *M*, and *U*<sub>*j*,*w*</sub> = *R*/*M* its normalized value, the *w*-bit normalized raw residue. The mean carry is determined by it: κ − 1/2 = ((*M* − 1)/2 − E *R*)/*M* − 1/(2*M*) + *e*<sub>*w*</sub>, with 0 ≤ *e*<sub>*w*</sub> ≤ ε<sub>*w*</sub> at each common prefix cluster law. Lower finite-state dimension equals the lower entropy rate of packed raw residues."
+why = "It turns questions about carries into questions about a fixed-width residue law, and gives a growing-scale collision criterion that escapes the fixed-window dither obstruction."
+distinction = "The residue is of the *raw* sources, before carries. The growing-width laws of the actual stream are far in total variation from every independent fair-bit convolution, while any fixed-window law is matched by a zero-entropy periodic mixture."
+related = ["dither-barrier", "carry-seam", "raw-arrivals", "finite-state-dimension"]
+results = ["GF-253", "GF-273", "BA-105"]
+links = [["Critical squarefree residues (Phase 41)", "notes/phase41/w1-lambert-residues-sol.md"], ["Critical Lambert carries (Phase 42)", "notes/phase42/w1-lambert-astra.md"]]
+aliases = ["packed residue", "raw residue", "raw block law"]
+
+[[term]]
+slug = "carry-seam"
+term = "Carry seam"
+notation = "κ versus 1/2"
+group = "digits"
+class = "terminology"
+short = "The knife-edge case of the squarefree Lambert value *E*<sup>∗</sup>(2): its mean carry κ is compared with 1/2, and which side it lies on is undecided."
+definition = "For *E*<sup>∗</sup>(2) the mean raw load is exactly 1 and the mean carry κ is compared with 1/2. GF-186 isolates the exact critical *E*<sup>∗</sup>(2) carry seam as max<sub>μ ∈ *L*</sub> μ(*A* ≡ 1, *d* ≡ 0) over the limit laws μ. Every cluster value of κ lies unconditionally in [0.007085288, 0.999946185] (GF-228), and the critical sign κ − 1/2 remains undetermined (GF-273)."
+why = "Whether κ exceeds, equals or falls below 1/2 decides the binary one-frequency of *E*<sup>∗</sup>(2): it is the last obstruction to its simple normality, and the target of the all-prefix discrepancy bounds."
+distinction = "‘Seam’ is a name for the critical comparison, not a defined object of its own. The dither barrier shows that no moment, marginal or cylinder duals alone can separate κ from 1/2 in either direction."
+related = ["dither-barrier", "packed-raw-residue", "boundary-flux-transport", "terminal-carry"]
+results = ["GF-186", "GF-228", "GF-229", "GF-273", "BA-105"]
+links = [["Critical squarefree *E*∗(2) (Phase 40 checkpoint)", "notes/phase40/README.md"], ["Critical squarefree proof", "notes/phase40/w1-critical-squarefree-astra.md"], ["Question 36: the critical carry mean", "notes/phase42/README.md"]]
+aliases = ["critical carry seam", "carry mean", "κ"]
+
+[[term]]
+slug = "terminal-carry"
+term = "Terminal carry"
+group = "digits"
+class = "terminology"
+short = "The carry that the unseen tail of a series pushes into the last columns of a prefix; it disturbs only a short chain of columns."
+definition = "Only *O*(log *N*) additional source indices can move into the first *N* columns, so the terminal carry is *O*(log *N*). Adding one unit to an approximant affects only a terminal carry chain. Individual carries depend on the chosen rational stage."
+why = "It bounds how much the choice of truncation can change the digits of a prefix. This is what lets carry statistics of the rational approximant be transferred to those of the number itself."
+distinction = "The terminal chain is at the end of the prefix (just before the cutoff), unlike the interior carries that the many-source argument counts. It is a statement about a chosen stage, not about the intrinsic digits."
+related = ["raw-arrivals", "displaced-arrival", "arithmetic-frontier", "carry-seam"]
+results = ["GF-116", "GF-136"]
+links = [["Convergence frontier records", "docs/atlas/convergence-frontiers.toml"], ["Lambert intrinsic classifications", "notes/phase28/lambert-intrinsic-classifications.md"]]
+aliases = ["terminal carry chain", "carry chain"]
+
+[[term]]
+slug = "boundary-flux-transport"
+term = "Boundary-flux transport"
+group = "digits"
+class = "terminology"
+short = "Accounting for the carry that crosses each boundary between adjacent columns, so that carry totals telescope and source counts can be moved across shared boundaries."
+definition = "The carry conservation law is written as a discrete derivative, so the net flux across column boundaries telescopes (the Lean declarations `discrete_boundary_flux` and `source_boundary_flux`). *Omitted-prime* boundary-flux transport moves the physical prime-mark counts of omitted primes across shared column boundaries using the true arrival stream *A*<sub>*j*</sub>, combined with high-moment sieve trimming and multi-scale wrapping-arc amplification (GF-228)."
+why = "It improved the critical squarefree bound to *D*<sup>+</sup>(*E*<sup>∗</sup>(2); 2) ≤ 0.998422979 (Phase 40) and, with reflected-count recursion, to 0.994447110 (Phase 42), without assuming independence."
+distinction = "It is a counting-and-accounting technique for carries; it does not by itself decide the sign of κ − 1/2. The finite algebra is kernel-verified, while the sieve and amplification steps are paper proofs."
+related = ["carry-seam", "source-disjoint-matching", "terminal-carry", "signed-digit-pricing"]
+results = ["GF-228", "GF-252", "GF-253", "GF-273"]
+links = [["Boundary-flux generalization (Phase 41 checkpoint)", "notes/phase41/README.md"], ["Critical squarefree proof", "notes/phase40/w1-critical-squarefree-astra.md"]]
+aliases = ["boundary flux", "omitted-prime boundary-flux transport", "flux"]
+
+[[term]]
+slug = "dither-barrier"
+term = "Dither barrier"
+group = "digits"
+class = "terminology"
+short = "A countermodel family showing that adding independent fair-bit noise to a stationary load produces carry mean exactly 1/2, so constraints that this noisy law also satisfies cannot rule 1/2 out."
+definition = "Let (*Y*<sub>*j*</sub>) be a stationary nonnegative integer process of mean 1/2 and (*B*<sub>*j*</sub>) iid fair bits independent of it. Then *A*<sub>*j*</sub> = *B*<sub>*j*</sub> + *Y*<sub>*j*</sub> is a stationary law in the carry-recurrence class with mean raw load 1, carry mean exactly 1/2 and iid fair digits, whatever the dependence of *Y*. The finite algebra is kernel-verified (`dither_word_translation`, `dither_carry_mean`). Variance-1 iid laws realizing κ = 0.311420280, 1/2 and 0.501983918 show that no moment, marginal or cylinder dual alone separates κ from 1/2 in either direction."
+why = "It tells which proof strategies cannot work for the critical squarefree carry. Any argument must use a feature of the actual stream that dither laws lack, such as growing-width raw block laws."
+distinction = "A barrier on *methods* using only the listed observables, not a statement about *E*<sup>∗</sup>(2). The fixed-width stationary exclusion for the actual stream remains open."
+related = ["carry-seam", "packed-raw-residue", "boundary-flux-transport"]
+results = ["GF-229", "GF-253", "BA-105"]
+links = [["Dither barrier in the Phase 40 checkpoint", "notes/phase40/README.md"], ["Barrier atlas", "docs/atlas/barriers.toml"]]
+aliases = ["dither", "Dither Barrier", "BA-105"]
+
+[[term]]
+slug = "signed-digit-pricing"
+term = "Signed-digit pricing"
+group = "digits"
+class = "terminology"
+short = "Assigning a cost to each signed digit unit so that the cheapest recoding of a block gives a lower bound on the arithmetic cost any representation of the number must pay."
+definition = "For the signed Lambert value *E*<sub>+</sub>(8) = Σ 1/(8<sup>*n*</sup> + 1), separate periodic prices *p*<sub>+</sub> = (2, 1, 2, 1) and *p*<sub>−</sub> = (1, 2, 4, 2) are assigned to positive and negative signed digits. With a telescoping borrow potential, the exact uniform hexadecimal mean block cost is 33/16 = 2.0625, against certified arithmetic cost ≤ 2.026393745. A distribution with uniform digits would pay the larger cost, so *E*<sub>+</sub>(8) is simply nonnormal in base 16 and every base 2<sup>ℓ</sup>, ℓ ≥ 4 (GF-231)."
+why = "It is the mechanism that gives unconditional simple nonnormality of ordinary signed Lambert values, by comparing a lower bound on cost for uniform digits with an upper bound on the actual cost."
+distinction = "Termwise *separate-source* prices use at most 98 percent of the arithmetic budget at every period (BA-118), and no individual nonnegative integer price can drop below its least residue modulo 2<sup>ℓ</sup> − 1 even with unbounded multi-block replacements (BA-132). Pricing is a lower-bound test, not a digit law."
+related = ["coupled-recoding", "source-disjoint-matching", "boundary-flux-transport", "lambert-stretch"]
+results = ["GF-231", "BA-108", "BA-118", "BA-132"]
+links = [["Signed Lambert and asymmetric pricing (Phase 40)", "notes/phase40/w1-signed-lambert-astra.md"], ["Question 41–42: octal classification and coupled saving", "notes/phase42/README.md"]]
+aliases = ["asymmetric sign prices", "weight cone", "price budget", "pricing"]
+
+[[term]]
+slug = "coupled-recoding"
+term = "Coupled recoding"
+group = "digits"
+class = "terminology"
+short = "Recoding several signed units together, rather than one at a time, so that a saving is credited once against a budget that separate pricing would charge repeatedly."
+definition = "Source-disjoint collective recoding on smooth negative mark-one tags with common intensity λ = *v* *d*<sub>0</sub>/*k* and intersecting-pair thinning raises the certified saving beyond the separate-source budget by 450×, to more than 9.1243 × 10<sup>−26</sup> per octal digit for *E*<sub>+</sub>(8) (GF-274). The saving overcomes the pricing obstruction BA-118 but not the remaining deficit in the octal classification."
+why = "It is the first non-additive mechanism that beats the separate-source price barrier, and so shows that the obstruction is not an obstruction to the digit law itself."
+distinction = "The coupled saving is far smaller than the missing margin: octal simple normality of *E*<sub>+</sub>(8) stays undecided. Individual price minimality for arbitrarily wide recodings in its congruence class is proved (BA-132)."
+related = ["signed-digit-pricing", "source-disjoint-matching", "boundary-flux-transport"]
+results = ["GF-252", "GF-274", "BA-118", "BA-132"]
+links = [["Coupled recoding in the Phase 42 principal results", "docs/principal-results.md"], ["Pricing proof (Wave III)", "notes/phase42/w3-cross-track-exploitation-astra.md"]]
+aliases = ["coupled compression", "cross-digit matching", "collective recoding"]
+
+[[term]]
+slug = "source-disjoint-matching"
+term = "Source-disjoint matching"
+group = "digits"
+class = "terminology"
+short = "Choosing collisions or matched groups so that no source term is used in two of them, which lets each saving or each forced carry be counted once."
+definition = "In the squarefree Lambert series every large interval (*X*/2, *X*] contains at least *cX* pairwise source-disjoint pairs of indices whose arrivals 2*n* − ω(*n*) coincide, separated by at most the square root of log log *X*. For *r* ≥ 2 and every fixed stretch the same holds for disjoint *r*-tuples with common arrival (GF-116, GF-136). In the signed problem, matches between source-disjoint intersecting-tag groups are credited once against the separate-source budget (GF-252, GF-274)."
+why = "Disjointness is the hypothesis that makes counting valid: the collision cost can be summed over a positive proportion of sources without double-counting, forcing a strict deficit in the digit frequency."
+distinction = "‘Source’ means a term of the series, not a digit position. The count bounds a deficit but gives no numerical value of the deficit for *E*<sup>∗</sup>(4), and the popcount saving does not reach the simple-normality threshold of *E*(4) or *E*(2)."
+related = ["raw-arrivals", "coupled-recoding", "boundary-flux-transport", "lambert-stretch"]
+results = ["GF-116", "GF-136", "GF-252", "GF-274"]
+links = [["Many-source proof", "notes/phase33/e-star.md"], ["Flagship: many-source collisions", "docs/principal-results.md"]]
+aliases = ["source-disjoint", "source-disjoint collisions", "many-source collisions", "collisions"]
+
+[[term]]
+slug = "lambert-stretch"
+term = "Lambert value and stretch"
+notation = "*E*(*Q*), *E*<sub>+</sub>(*Q*), *E*<sup>∗</sup>(*Q*), *Q* = 2<sup>*k*</sup>"
+group = "digits"
+class = "notation"
+short = "The notation for the Lambert values Σ 1/(*Q*<sup>*n*</sup> − 1) and its signed and squarefree variants, and the exponent *k* of the radix power *Q* = 2<sup>*k*</sup>."
+definition = "For *Q* > 1 the ordinary Lambert value is *E*(*Q*) = Σ<sub>*n* ≥ 1</sub> 1/(*Q*<sup>*n*</sup> − 1). The signed variant *E*<sub>+</sub>(*Q*) has denominator *Q*<sup>*n*</sup> + 1. A *star* inserts the squarefree indicator μ(*n*)<sup>2</sup> in the numerator. The *stretch* is *k* where *Q* = 2<sup>*k*</sup>. The Erdős–Borwein constant is *E*(2)."
+why = "Most of the recent Lambert results are stated at a fixed stretch, and thresholds (for example the signed binary results starting at stretch 16 or 15) are stated in it."
+distinction = "‘Stretch’ is a bookkeeping exponent of *Q*, not a stretch of the digit expansion. Results at one stretch do not transfer to another without a stated argument."
+related = ["raw-arrivals", "displaced-arrival", "signed-digit-pricing", "source-disjoint-matching"]
+results = ["GF-116", "GF-127", "GF-134", "GF-273"]
+links = [["Lambert notation (Phase 42 questions E)", "notes/phase42/README.md"], ["Principal results: Lambert word frequencies", "docs/principal-results.md"]]
+aliases = ["E(Q)", "stretch", "squarefree Lambert", "Erdős–Borwein"]
+
+# ---------------------------------------------------------------------------
+# Distributional theory
+# ---------------------------------------------------------------------------
+
+[[term]]
+slug = "discrepancy"
+term = "Extreme interval discrepancy"
+notation = "*D*<sub>*N*</sub>(*x*; *b*), *D*<sup>+</sup>, *D*<sup>−</sup>, *D*<sub>∞</sub>"
+group = "distribution"
+class = "notation"
+short = "The largest deviation, over all intervals, between the share of the first *N* orbit points in the interval and its length. The project's measure of how far a number is from normal."
+definition = "For a real *x* and integer radix *b* ≥ 2, *D*<sub>*N*</sub>(*x*; *b*) = sup<sub>0 ≤ *u* < *v* ≤ 1</sub> |#{0 ≤ *n* < *N* : {*b*<sup>*n*</sup>*x*} ∈ [*u*, *v*)}/*N* − (*v* − *u*)|. Write *D*<sup>+</sup> = limsup and *D*<sup>−</sup> = liminf of *D*<sub>*N*</sub>; when they agree the common value is the exact asymptotic discrepancy *D*<sub>∞</sub> (written *D*<sub>∞</sub> for the upper limit in older notes). The *discrepancy gap* is 1 − *D*<sub>*N*</sub>. Always *D*<sub>*N*</sub> ≤ 1, and *x* is normal in base *b* exactly when *D*<sup>+</sup> = 0."
+why = "All quantitative statements are stated in it: exact values, strict upper bounds *D*<sup>+</sup> < 1, sharp gaps and effective rates."
+example = "For 1/3 in base 2 the orbit alternates between 1/3 and 2/3, and *D*<sub>∞</sub> = 2/3 (CC-04)."
+distinction = "This is the *extreme* discrepancy, a supremum over all half-open intervals [*u*, *v*), not the star discrepancy of intervals anchored at 0. An upper bound *D*<sup>+</sup> ≤ *c* < 1 is never a ‘percentage of normality’, and a finite-*N* value says nothing about the limit."
+related = ["normal-and-simply-normal", "translation-kernel", "coverage-and-upper-bound"]
+results = ["CC-04", "OP-05", "DS-01"]
+links = [["Definitions (research objectives)", "docs/research-objectives.md"], ["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"], ["Shared notation for the manuscripts", "papers/notation.md"]]
+aliases = ["D_N", "D+", "D-", "D_infinity", "discrepancy gap", "exact asymptotic discrepancy"]
+
+[[term]]
+slug = "coverage-and-upper-bound"
+term = "Positive uniform coverage and upper discrepancy bound"
+group = "distribution"
+class = "convention"
+short = "Two precise ways of saying a number is partly equidistributed, neither of which is normality or a ‘percentage of normality’."
+definition = "*Positive uniform coverage*: a positive share *g* of positions is certified to lie in blocks with local discrepancy at most *d*; then *D*<sup>+</sup> ≤ 1 − *g*(1 − *d*) (AC-02). Finite initial segments do not count, however many. *Upper discrepancy bound*: *D*<sup>+</sup>(*x*; *b*) ≤ *c* < 1 for an explicit constant *c*."
+why = "These are the intermediate outcomes of Objective 3 (quantify digit distributions): they rule out maximal discrepancy 1 even where normality is open, and they are what the strict-bound theorems for ln 2, *e*, π and the Lambert values aim at."
+distinction = "A bound *D*<sup>+</sup> < 1 does not imply normality (for example *E*<sub>2</sub>/3 has *D*<sub>*N*</sub> → 1/2, GF-04), and a failed sufficient certificate is not evidence of nonnormality."
+related = ["discrepancy", "translation-kernel", "normal-and-simply-normal"]
+results = ["AC-02", "GF-04", "GF-164"]
+links = [["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"], ["Strength of a conclusion", "docs/framework.md"]]
+aliases = ["positive coverage", "upper discrepancy bound", "strict upper discrepancy"]
+
+[[term]]
+slug = "normal-and-simply-normal"
+term = "Normal, *L*-normal and simply normal"
+group = "distribution"
+class = "standard"
+short = "Standard notions of equidistributed digits, kept strictly separate: all words, words up to length *L*, and single digits."
+definition = "In base *b* the number *x* is *simply normal* if every digit has limiting frequency 1/*b*; *L-normal* if every word of length *L* has limiting frequency *b*<sup>−*L*</sup>; *normal* if it is *L*-normal for every *L* ≥ 1, equivalently *D*<sub>*N*</sub> → 0. Frequencies are limiting frequencies of *overlapping* word occurrences at all start positions. Chain: normal ⇒ *L*-normal ⇒ ℓ-normal (ℓ ≤ *L*) ⇒ simply normal, and each arrow is strict."
+why = "The project's conclusions distinguish these precisely: for example, simple normality can hold while the word 00 has frequency 1/2 (Euler's product, GF-03), and one number can be simply normal and nonnormal at once."
+example = "Euler's product *E*<sub>2</sub> = ∏(1 − 2<sup>−*k*</sup>) is simply normal in base 2 while 00 has frequency 1/2."
+distinction = "Normality in base *b* is equivalent to normality in base *b*<sup>*k*</sup> (Maxfield 1953); simple normality is not (simple normality in base 2<sup>ℓ</sup> is about aligned ℓ-blocks). Between multiplicatively independent bases no general implication holds."
+related = ["disjunctive", "exact-normality-order", "overlapping-and-aligned-words", "discrepancy"]
+results = ["GF-03", "GF-04"]
+links = [["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"], ["Logical hierarchy and witnesses", "docs/research-objectives.md"]]
+aliases = ["normality", "simple normality", "simply normal", "L-normal", "absolutely normal", "simple nonnormality"]
+
+[[term]]
+slug = "disjunctive"
+term = "Disjunctive"
+group = "distribution"
+class = "standard"
+short = "Every finite word occurs at least once in the digit expansion. This is far weaker than normality."
+definition = "A number is *disjunctive* in base *b* if every finite word over the digits occurs, equivalently infinitely often. It is *disjunctively nonnormal* if it is disjunctive and not normal. Normality implies disjunctivity."
+why = "It separates ‘every word appears’ from ‘every word appears with the right frequency’. Disjunctive nonnormal constants (the multiplicative Lambert series *L*<sub>χ₄</sub> and signed *E*<sub>+</sub>(8)) are a main theme."
+example = "*L*<sub>χ₄</sub> = Σ χ<sub>4</sub>(*m*)/(2<sup>*m*</sup> − 1) is disjunctive, lies in the translation kernel *K*<sub>2</sub> (*D*<sub>*N*</sub> → 1) and its digit 1 has frequency 0 (CC-46, CC-48)."
+distinction = "Disjunctivity, membership in *K*<sub>*b*</sub> and simple normality are logically independent. Positive lower frequency for every fixed word is strictly stronger than disjunctivity yet still compatible with nonnormality."
+related = ["normal-and-simply-normal", "translation-kernel", "discrepancy"]
+results = ["CC-46", "CC-48", "GF-128"]
+links = [["Logical hierarchy and witnesses", "docs/research-objectives.md"], ["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"]]
+aliases = ["disjunctively nonnormal", "every word occurs"]
+
+[[term]]
+slug = "translation-kernel"
+term = "Numerical translation kernel"
+notation = "*K*<sub>*b*</sub>"
+group = "distribution"
+class = "notation"
+short = "The set of real numbers whose discrepancy tends to the maximum 1 in base *b*; translating by such a number does not change discrepancy asymptotically."
+definition = "*K*<sub>*b*</sub> = {*z* : *D*<sub>*N*</sub>(*z*; *b*) → 1}. Equivalently, for every *N* ≥ 1, sup<sub>*y* ∈ ℝ</sub> |*D*<sub>*N*</sub>(*y* + *z*; *b*) − *D*<sub>*N*</sub>(*y*; *b*)| = 1 − *D*<sub>*N*</sub>(*z*; *b*) (kernel-verified, OP-05), so *z* ∈ *K*<sub>*b*</sub> exactly when translation by *z* changes no discrepancy asymptotically, uniformly in the translated number. It is a subgroup. The strict tower is *K*<sub>*b*</sub> ⊊ *K*<sub>*b*<sup>*k*</sup></sub> for *k* ≥ 2, via 1/(*b*<sup>*k*</sup> − 1) (GF-23), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> (GF-29)."
+why = "Membership in *K*<sub>*b*</sub> is the strongest form of nonnormality here (Objective 2), and the kernel structure is how the project transfers results between bases and between additive combinations."
+distinction = "*x* ∉ *K*<sub>*b*</sub> is equivalent to *D*<sup>−</sup> < 1, not to *D*<sup>+</sup> < 1. Membership is independent of disjunctivity and of simple normality."
+related = ["zero-orbit-subgroup", "rauzy-deterministic-numbers", "discrepancy", "disjunctive"]
+results = ["OP-05", "GF-23", "GF-29", "GF-01"]
+links = [["Numerical translation kernel and logical hierarchy", "docs/research-objectives.md"], ["Radix-power kernel tower (GF-23)", "docs/results.md#gf-23"]]
+aliases = ["K_b", "kernel", "translation kernel", "K_{b^k}"]
+
+[[term]]
+slug = "zero-orbit-subgroup"
+term = "Zero-orbit subgroup"
+notation = "*M*<sub>*b*</sub>"
+group = "distribution"
+class = "notation"
+short = "The reals whose radix orbit stays on average close to the integers; together with the fixed points it makes up the translation kernel."
+definition = "*M*<sub>*b*</sub> = {*x* : (1/*N*) Σ<sub>*n* < *N*</sub> ‖*b*<sup>*n*</sup>*x*‖ → 0}, where ‖·‖ is the distance to the nearest integer. It is invariant under radix powers, *M*<sub>*b*</sub> = *M*<sub>*b*<sup>*k*</sup></sub>, with sharp constant (*b*<sup>*k*</sup> − 1)/(*k*(*b* − 1)) (GF-23), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> (GF-29; Lean `kernel_eq_fixedPoint_add_zeroOrbit`), where Fix<sub>*b*</sub> is the group of fixed points of *x* ↦ *b**x* mod 1."
+why = "It is how the kernel tower decomposes: the quotient *K*<sub>*b*<sup>*k*</sup></sub>/*K*<sub>*b*</sub> is cyclic, generated by 1/(*b*<sup>*k*</sup> − 1), and the zero-orbit part is the base-independent piece."
+distinction = "The letter *M* is overloaded. This is the zero-orbit subgroup of GF-23 and GF-29. In GF-198 and GF-218 *M*<sub>*b*</sub> ⊆ *D*<sub>*b*</sub> denotes a multiplier subring in the information geometry, and *M*<sub>*N*</sub> is the completion deadline. The cited result fixes the meaning."
+related = ["translation-kernel", "rauzy-deterministic-numbers", "completion-deadline"]
+results = ["GF-23", "GF-29", "GF-218"]
+links = [["Radix-power kernel tower (GF-23)", "docs/results.md#gf-23"], ["Higher-order tower (GF-29)", "docs/results.md#gf-29"]]
+aliases = ["M_b", "zero orbit", "multiplier subring"]
+
+[[term]]
+slug = "rauzy-deterministic-numbers"
+term = "Rauzy-deterministic numbers"
+notation = "*D*<sub>*b*</sub> (𝒟<sub>*b*</sub>), quotient ℝ/*D*<sub>*b*</sub>"
+group = "distribution"
+class = "notation"
+short = "The numbers of zero strong finite-state dimension: the kernel of the information pseudometric. They contain the translation kernel strictly."
+definition = "With *d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*), a translation-invariant pseudometric (see information distance), *D*<sub>*b*</sub> is its kernel, the numbers *z* with *d*<sub>*b*</sub>(*z*, 0) = 0. It is isometric under rational-affine maps and *x* ↦ *b**x*. The identification with the Rauzy-deterministic numbers rests on Bergelson–Downarowicz (Thm 3.12), an unrefereed external input. The discrepancy kernel satisfies *K*<sub>*b*</sub> ⊊ *D*<sub>*b*</sub> with an explicit modulus and no converse modulus (GF-198)."
+why = "It places the discrepancy kernel inside an information-theoretic classification, and gives a metric space ℝ/*D*<sub>*b*</sub> in which normal numbers are separated from each other by prescribed distances (GF-218)."
+distinction = "Deterministic numbers are not closed under multiplication or squaring, and irrational scaling is not well defined on ℝ/*D*<sub>*b*</sub> (witnessed by any multiplier of positive strong dimension). Completeness of (ℝ/*D*<sub>*b*</sub>, *d*<sub>*b*</sub>) is open."
+related = ["information-distance", "finite-state-dimension", "translation-kernel", "correlated-normal-heads"]
+results = ["GF-198", "GF-218"]
+links = [["Information pseudometric (Phase 38)", "notes/phase38/w1-collective-remainder-sonnet.md"], ["Phase 38 checkpoint (questions 18–24)", "notes/phase38/README.md"]]
+aliases = ["D_b", "deterministic numbers", "Rauzy", "kernel of d_b"]
+
+[[term]]
+slug = "exact-normality-order"
+term = "Exact normality order"
+group = "distribution"
+class = "convention"
+short = "The largest *k* for which every *k*-digit word has its uniform frequency, with uniformity failing at *k* + 1."
+definition = "A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for aφ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 (GF-272). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp (GF-255)."
+why = "It grades nonnormality by how many levels of the hierarchy hold, and records which denominators and constructions realize which orders (every positive integer occurs)."
+distinction = "A *k*-normal number need not be simply normal in a higher power radix, and finite-state dimension can be zero while the order is any prescribed *k* (coupled geometric clocks with a de Bruijn word)."
+related = ["normal-and-simply-normal", "overlapping-and-aligned-words", "quadratic-arithmetic-clock", "oriented-residue-automaton"]
+results = ["GF-255", "GF-272", "GF-29"]
+links = [["Quadratic-series proofs (Phase 42)", "notes/phase42/w1-automata-astra.md"], ["Question 27–29: finite normality orders", "notes/phase42/README.md"]]
+aliases = ["order of normality", "normality order", "exact order", "finite normality order"]
+
+[[term]]
+slug = "overlapping-and-aligned-words"
+term = "Overlapping and aligned words"
+group = "distribution"
+class = "convention"
+short = "Overlapping frequencies count a word at every start position; aligned frequencies count it only at starts in a fixed residue class, as in blocks of a power radix."
+definition = "The *overlapping* frequency of a word counts every position *n* at which it occurs, and is the one used for normality, order and word-frequency statements unless stated otherwise. An *aligned* frequency counts only starts on a fixed arithmetic progression (for example starts ≡ 0 mod *s*, which are the digits of base *b*<sup>*s*</sup>)."
+why = "Words in a power radix are blocks of the base radix with alignment to account for. The word-frequency theorems state which they prove, and aligned starts require extra progression tests (GF-274, GF-272)."
+distinction = "An aligned frequency need not exist when the overlapping one does, and conversely; simple normality in base 2<sup>ℓ</sup> concerns aligned ℓ-blocks. Normality (all words) in base *b* and in base *b*<sup>*ℓ*</sup> is equivalent."
+related = ["normal-and-simply-normal", "exact-normality-order"]
+results = ["GF-272", "GF-274", "CR-01"]
+links = [["Distinctions kept explicit in theorem statements", "docs/framework.md"], ["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"]]
+aliases = ["overlapping words", "aligned starts", "aligned frequency", "word frequency"]
+
+[[term]]
+slug = "finite-state-dimension"
+term = "Finite-state dimension"
+notation = "dim<sub>FS</sub>, Dim<sub>FS</sub>"
+group = "distribution"
+class = "standard"
+short = "The finite-state compressibility of a digit sequence: the lower (dim<sub>FS</sub>) and strong, or upper (Dim<sub>FS</sub>), asymptotic information rates in bits per digit, normalized to [0, 1]."
+definition = "Standard notion for infinite sequences (Dai–Lathrop–Lutz–Mayordomo), written dim<sub>FS</sub> for the lower and Dim<sub>FS</sub> for the strong (upper) dimension. A number is normal exactly when its finite-state dimension is 1. The project uses lower and strong dimensions of the digit string and of arithmetic sources, joint dimensions (dim<sub>*J*</sub>, Dim<sub>*J*</sub>) of tuples, and lower entropy rates."
+why = "It is the quantity that information-transfer theorems move between arithmetic sources and true digits (GF-110, GF-122), and the quantity that resets, packets and clocks bound."
+example = "The ternary ray pair (*T*<sub>1</sub>, *T*<sub>2</sub>) has joint dimensions (1, 1); T<sub>1</sub> + 2T<sub>2</sub> has (dim<sub>FS</sub>, Dim<sub>FS</sub>) = (1/2, 3/4) (GF-258)."
+distinction = "Positive finite-state dimension does not imply normality (an iid sequence with one-probability 1/3 has positive entropy yet biased frequency, GF-103), and dimension zero does not exclude exact order *k*. Lower dimension fails the triangle inequality, strong dimension satisfies it."
+related = ["information-distance", "rauzy-deterministic-numbers", "correlated-normal-heads", "reset-and-reset-defect"]
+results = ["GF-110", "GF-122", "GF-198", "GF-258", "GF-103"]
+links = [["Information invariance for rational stages", "notes/phase33/README.md"], ["Information pseudometric (Phase 38)", "notes/phase38/w1-collective-remainder-sonnet.md"]]
+aliases = ["dim_FS", "Dim_FS", "strong finite-state dimension", "entropy rate", "joint dimension"]
+
+[[term]]
+slug = "information-distance"
+term = "Finite-state information distance"
+notation = "*d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*)"
+group = "distribution"
+class = "terminology"
+short = "How different two numbers are in information, measured by the strong finite-state dimension of their difference."
+definition = "For any normalized symmetric subadditive cost functional Δ on an additive group, *d*(*x*, *y*) = Δ(*x* − *y*) is a translation-invariant pseudometric whose zero-distance kernel is an equivalence relation. Instantiating Δ = Dim<sub>FS</sub> gives *d*<sub>*b*</sub>. Heads of dimension 1 with tail costs of infimum 0 force full lower dimension (GF-198)."
+why = "It turns ‘*x* is a normal head plus a small remainder’ into a metric statement: dim<sub>FS</sub>(*x*) ≥ 1 − Dim<sub>FS</sub>(*x* − *y*) for a normal *y*."
+distinction = "The discrepancy pseudometric is different: *d*<sub>*b*</sub>(1/3, 0) = 0 while the discrepancy distance is 1/3 in base 2, so no converse modulus exists. The notes use ‘information pseudometric’ for the same object."
+related = ["rauzy-deterministic-numbers", "finite-state-dimension", "collective-remainder", "correlated-normal-heads"]
+results = ["GF-198", "GF-197", "GF-218"]
+links = [["Information pseudometric (Phase 38)", "notes/phase38/w1-collective-remainder-sonnet.md"], ["Phase 38 checkpoint", "notes/phase38/README.md"]]
+aliases = ["information pseudometric", "d_b", "information geometry"]
+
+[[term]]
+slug = "correlated-normal-heads"
+term = "Correlated normal heads"
+group = "distribution"
+class = "terminology"
+short = "Several numbers that are each normal but are built from shared pieces, so that their joint digit behaviour is correlated, with a computable information distance between them."
+definition = "A *normal head* is a normal number *y* approximating a target *x* with a small remainder. Correlated heads are normal numbers *y*<sub>1</sub>, …, *y*<sub>*n*</sub> built from jointly normal pieces: for jointly normal (*u*, *v*) and subsets *S*<sub>*i*</sub> of ℤ/*P*, the slice heads *y*<sub>*i*</sub> = *u* + *v*|<sub>*S*<sub>*i*</sub></sub> are normal with exact distance *d*<sub>*b*</sub>(*y*<sub>*i*</sub>, *y*<sub>*j*</sub>) = |*S*<sub>*i*</sub> Δ *S*<sub>*j*</sub>|/*P*, embedding every normalized Hamming cube in (ℝ/*D*<sub>*b*</sub>, *d*<sub>*b*</sub>) (GF-218). A tuple such as (*X* + *W*, *Y* + *W*, *X* + *Y* + *W*, *Z*) has normal marginals and joint finite-state dimensions 2 + 1/28 and 2 + 5/32 (GF-275)."
+why = "It shows how normality of individual components and of their combinations separate, and measures how much joint information correlated normal numbers carry."
+distinction = "Normal marginals do not give joint normality. Row linear independence does not imply joint uniformity, and the general entropy-rank and Hall bounds are sharp (BA-98)."
+related = ["information-distance", "rauzy-deterministic-numbers", "collective-remainder", "cyclotomic-resonance-cell"]
+results = ["GF-218", "GF-275", "GF-202", "BA-98"]
+links = [["Slice heads and the Hamming cube (Phase 39)", "notes/phase39/w1-entropy-rank-sonnet.md"], ["Ray ranks and applications (Phase 42)", "notes/phase42/w1-joint-crossapp-sol.md"]]
+aliases = ["normal heads", "slice heads", "joint heads"]
+
+[[term]]
+slug = "collective-remainder"
+term = "Collective remainder"
+group = "distribution"
+class = "terminology"
+short = "Treating the whole remainder of an expansion, the aggregate of many terms, as one object with its own discrepancy and information cost, rather than bounding it term by term."
+definition = "A remainder-budget statement bounds |*D*<sub>*N*</sub>(*x*) − *D*<sub>*N*</sub>(*y*)| ≤ Σ τ<sub>*N*</sub>(*z*<sub>*j*</sub>) + τ<sub>*N*</sub>(*R*<sub>*J*</sub>) with τ<sub>*N*</sub>(*r*) ≤ min(1, (*b*<sup>*m*−1</sup> − 1)|*r*| + (*N* − *m*)/*N*), where *R*<sub>*J*</sub> is the collective remainder after the first *J* terms (kernel-verified, GF-200). The entropy version is *H*(*y*<sup>*L*</sup>) ≤ *H*(*x*<sup>*L*</sup>) + *H*(*z*<sup>*L*</sup>) + log 2, which gives Pinsker-type total-variation and discrepancy floors (GF-197)."
+why = "It handles aggregates whose components cannot be classified individually: individually normal components can sum to a rational or a *K*<sub>2</sub> aggregate, but cancellation forces strong digit-level dependence (GF-202)."
+distinction = "The underlying additive dimension inequalities are known from the literature (Bergelson–Downarowicz; Kamae; Doty–Lutz–Nandakumar), with zero novelty claimed for them. The aggregation criteria need the iterated-limit or moving-cutoff conditions, with a sharp counterexample."
+related = ["information-distance", "correlated-normal-heads", "finite-state-dimension"]
+results = ["GF-197", "GF-198", "GF-200", "GF-202"]
+links = [["Collective remainder theory (Phase 38 questions 18–24)", "notes/phase38/README.md"], ["Entropy note", "notes/phase38/w1-collective-remainder-sonnet.md"], ["Discrepancy note", "notes/phase38/w1-discrepancy-remainder-sol.md"]]
+aliases = ["remainder budget", "remainder", "collective information"]
+
+[[term]]
+slug = "cyclotomic-resonance-cell"
+term = "Cyclotomic resonance and cells"
+group = "distribution"
+class = "terminology"
+short = "The criterion that a finite combination of Stoneham-type series is normal exactly when a cyclotomic polynomial divides none of finitely many cell polynomials."
+definition = "For an odd prime *p* ∤ *b* with multiplicative order *d* of *b* mod *p*, put *T*<sub>*m*</sub> = Σ<sub>*j* ≥ 0</sub> 1/(*m* *p*<sup>*j*</sup> *b*<sup>*m* *p*<sup>*j*</sup></sup>). For *u* in the *cell* range *S* ≤ *u* < *pS*, form *P*<sub>*u*</sub>(*X*) = Σ<sub>*m* ∈ *M*</sub> *a*<sub>*m*</sub>/(*m* *p*<sup>*j*<sub>*m*</sub>(*u*)</sup>) *X*<sup>*m*</sup>. Then *F* = Σ *a*<sub>*m*</sub>*T*<sub>*m*</sub> is normal in base *b* exactly when the *d*-th cyclotomic polynomial Φ<sub>*d*</sub> divides none of the *P*<sub>*u*</sub> (CR-01). Cancellation modulo *p*<sup>*k*</sup> is detected by a cyclotomic polynomial at a lift of 1/*b*; ranks of rationalized cyclotomic moment matrices give cell entropies (GF-275)."
+why = "It is the exact normality criterion of the cyclotomic family and the source of resonant, nonnormal limiting distributions when a cell polynomial is divisible."
+distinction = "Here ‘resonance’ means the cyclotomic divisibility condition, and ‘cell’ the index range [*S*, *pS*) at which one polynomial governs the local behaviour. The prime *p* must be odd; composite parameters and *p* = 2 are not covered."
+related = ["cellwise-annihilator-lattice", "correlated-normal-heads", "uniform-head-cutoff"]
+results = ["CR-01", "GF-258", "GF-275"]
+links = [["Cyclotomic classification (CR-01)", "docs/results.md#cr-01"], ["Cyclotomic checker", "notes/results.md#the-cyclotomic-checker"]]
+aliases = ["resonance", "cell", "cyclotomic cell", "Stoneham-type components"]
+
+[[term]]
+slug = "cellwise-annihilator-lattice"
+term = "Cellwise annihilator lattice"
+group = "distribution"
+class = "terminology"
+short = "In each cell, the lattice of integer relations among the pole coefficients of a tuple of ray sums; it determines their exact joint law."
+definition = "For a tuple of ray sums, the *integer kernel of the pole vector* in a cell is the lattice of integer combinations that annihilate the pole coefficients there. For the cell-2 ternary pair it is ℤ(1, 2), and for cells 3 to 5 it is ℤ(3, 2) (kernel-verified alongside bit<sub>*n*</sub>(*T*<sub>1</sub>) + bit<sub>*n*+1</sub>(*T*<sub>2</sub>) = 1). These lattices determine the exact binary joint law of (*T*<sub>1</sub>, *T*<sub>2</sub>), with joint dimensions (1, 1), mutual-information rate one bit and circular box discrepancy (1 + 2*w*)/24 (GF-258)."
+why = "It reduces joint dimension and joint discrepancy of arithmetic tuples to a finite lattice computation per cell, and powers the single-run dimension solver in the toolbox."
+distinction = "The pole-vector lattice describes one cell; the link from pole kernels to the Haar slice law and the identification with finite-state dimensions is a written proof. Linear independence of rows alone does not give joint uniformity."
+related = ["cyclotomic-resonance-cell", "correlated-normal-heads", "finite-state-dimension"]
+results = ["GF-258", "GF-275"]
+links = [["Joint cell packets (Phase 41)", "notes/phase41/w1-joint-cell-packets-sol.md"], ["Phase 41 checkpoint", "notes/phase41/README.md"]]
+aliases = ["annihilator lattice", "cell kernel", "pole vector"]
+
+[[term]]
+slug = "uniform-head-cutoff"
+term = "Uniform head cutoff"
+group = "distribution"
+class = "terminology"
+short = "How many terms of a series (the head) can be included while a normality estimate still holds uniformly, as a function of the number of digits *N* observed."
+definition = "A *head* is a finite partial sum, such as the first *S* rays of a logarithm. A *uniform head cutoff* is a bound on *S* in terms of *N* up to which the discrepancy estimate holds uniformly in the head. For consecutive binary and native ternary ray blocks, every fixed 0 < γ < 1 gives *D*<sub>*N*</sub> ≤ *N*<sup>−(1−γ)/2+*o*(1)</sup> for *S* ≤ γ log *N* (GF-267). For full heads the sieve period bound reaches *S* up to *c*<sub>*b*</sub> log *N* log log *N*/log log log *N*, and Fouvry's large-prime-factor theorem forces the global modulus error to diverge beyond a multiple of (log *N*)<sup>1/0.66</sup>."
+why = "It measures how close the arithmetic of finite heads gets to the intrinsic digits of the infinite series, and where the method hits a wall."
+distinction = "Uniformity in the head is a stronger statement than convergence for each fixed head. For the full ten-coordinate tuple of synchronized BBP heads, uniform-in-head convergence is impossible when forced head differences vanish exponentially (BA-116)."
+related = ["cyclotomic-resonance-cell", "correlated-normal-heads", "prime-band-cancellation"]
+results = ["GF-267", "GF-243", "BA-116", "BA-128"]
+links = [["Question 16: the growing-ray cutoff gap", "notes/phase42/README.md"], ["Intrinsic transfer proofs", "notes/phase42/w1-intrinsic-transfer-gemini.md"]]
+aliases = ["head cutoff", "ray cutoff", "full head", "growing heads"]
+
+[[term]]
+slug = "cap-two-and-cap-m"
+term = "Cap-two and cap-*M* constructions"
+group = "distribution"
+class = "terminology"
+short = "Continued fractions whose partial quotients are bounded by a cap (2 or a general *M*), used to build fields of reals with controlled digit distributions."
+definition = "The *cap-two* representation is a continued fraction with partial quotients in {1, 2}; a *cap-M* family has partial quotients bounded by *M*. A computably presented real closed field of countably infinite transcendence degree, generated by a uniformly computable algebraically independent sequence of cap-two continued fractions, has every transcendental element absolutely normal (GF-101, from Fourier decay of Baker–Banaji) and square-root joint rectangle discrepancy *O*(√((1 + log log 4*N*)/*N*)) for every eligible tuple (GF-126). Unpaired bounded continued fractions and cap-*M* Fourier decay follow from Li's Theorem 1.5 (GF-262)."
+why = "It is the second route, besides arithmetic collisions, from representation to intrinsic digit laws: through effective selection and Fourier decay instead of carries."
+distinction = "An *eligible* tuple is linearly independent over ℚ modulo the real algebraic numbers. The rate is pointwise on a fresh selection, uses published analytic inputs, and claims no numerical Fourier exponent or uniform effective onset."
+related = ["uniform-head-cutoff", "arithmetic-representation"]
+results = ["GF-94", "GF-101", "GF-126", "GF-262"]
+links = [["Cap-two proof", "notes/phase33/cap-two.md"], ["Cap-two fields", "notes/phase31/cap-two-fields.md"], ["Flagship: cap-two joint rate", "docs/principal-results.md"]]
+aliases = ["cap-two", "cap-M", "cap two", "bounded continued fractions", "real closed field"]
+
+[[term]]
+slug = "oriented-residue-automaton"
+term = "Oriented residue automaton"
+group = "distribution"
+class = "terminology"
+short = "A finite automaton on residues modulo the denominator that computes every word frequency of a quadratic-exponent *q*-series by a finite procedure."
+definition = "Let *Q*(*n*) = *A**n*<sup>2</sup> + *B**n* + *C* be integer-valued with *A* > 0, *c*(*n*) an integer-valued quasipolynomial, and *b* ≥ 2, *d* ≥ 1 coprime. Every word frequency of the base-*b* expansion of Σ *c*(*n*) *b*<sup>−*Q*(*n*)</sup>/*d* is computed by a finite procedure from an oriented residue automaton, and the series has finite-state dimension zero. If it has order of normality *k*, then *b*<sup>*k*</sup> ≤ *d* + 1; the bound is sharp, with smallest coprime denominator *b*<sup>*k*</sup> − 1 at order *k* (GF-255)."
+why = "It makes digit laws of Euler, theta and Kempner-type series decidable at each fixed order, and implements the bounded quadratic-word action of the toolbox."
+distinction = "The procedure decides frequencies at fixed order and fixed denominator, and does not classify all coefficient polynomials. The toolbox implements it with its own input restrictions."
+related = ["quadratic-arithmetic-clock", "exact-normality-order", "finite-state-dimension"]
+results = ["GF-255", "GF-272", "GF-281"]
+links = [["Quadratic-series proofs (Phase 42)", "notes/phase42/w1-automata-astra.md"], ["Question 33: a decision procedure", "notes/phase42/README.md"]]
+aliases = ["residue automaton", "q-series automaton", "oriented automaton"]
+
+[[term]]
+slug = "quadratic-arithmetic-clock"
+term = "Quadratic arithmetic clock"
+group = "distribution"
+class = "terminology"
+short = "The schedule of binary positions at which the terms of a series enter, when that schedule is a quadratic polynomial; several such clocks are combined into one number."
+definition = "An *arithmetic clock* is the sequence of exponents at which the terms of a series enter. A *quadratic clock* has exponents *Q*(*n*) = *A**n*<sup>2</sup> + *B**n* + *C*, as in ψ(*q*) = Σ *q*<sup>*n*(*n*+1)/2</sup> and φ(*q*) = 1 + 2Σ *q*<sup>*n*<sup>2</sup></sup>. Finite rational sums of unary quadratic clocks with rational quasipolynomial coefficients at 1/*b* have algebraic word frequencies in ℚ(√(*A*<sub>*i*</sub>/*A*<sub>*j*</sub>)), and independent clocks give examples of every algebraic degree 2<sup>*r*</sup> (GF-272)."
+why = "It supplies exact algebraic and sometimes irrational digit frequencies, and, combined with geometric clocks, constructions of prescribed finite order at dimension zero."
+distinction = "‘Clock’ here is the entry schedule of terms, a different use than the summation stage (native clock) of an arithmetic frontier. A single even-base full-reptend clock has order at most 2 (BA-133)."
+related = ["oriented-residue-automaton", "exact-normality-order", "native-clock-and-row"]
+results = ["GF-272", "GF-277", "GF-278", "BA-133", "BA-134"]
+links = [["Quadratic-series proofs", "notes/phase42/w1-automata-astra.md"], ["Stern and Kempner clocks (wildcard)", "notes/phase42/w1-wildcard-astra.md"]]
+aliases = ["quadratic clock", "arithmetic clock", "multi-clock", "polynomial clock"]
+
+[[term]]
+slug = "extremal-endpoint-principle"
+term = "Finite-depth extremal-endpoint principle"
+group = "distribution"
+class = "terminology"
+short = "For a self-similar digit sequence with a cylinder-mass floor, the worst interval in the discrepancy is attained at an endpoint of one of finitely many cylinders."
+definition = "For a uniquely ergodic subshift (*X*, *S*, μ) over {0, …, *b* − 1} with injective radix map π and atomless pushforward ν = π<sub>∗</sub>μ obeying μ([*u*]) ≥ *b*<sup>−(*L*−1)</sup> for all *L* > *L*<sub>0</sub> (automatic for aperiodic linearly recurrent subshifts), the function *g*(*t*) = *F*(*t*) − *t* satisfies *g*(*a*<sub>*w*</sub>) ≤ *g*(*t*) ≤ *g*(*b*<sub>*w*</sub>) on every depth-*L*<sub>0</sub> hull [*a*<sub>*w*</sub>, *b*<sub>*w*</sub>]. The extrema of the distribution function minus the identity therefore occur among the endpoints of the depth-*L*<sub>0</sub> cylinders, and *D*<sub>∞</sub>(*x*; *b*) reduces to a finite computation (GF-279)."
+why = "It gave exact native discrepancies of Thue–Morse, Rudin–Shapiro, regular paperfolding and Fibonacci words, and the exact fixed point *D*<sub>∞</sub>(*Y*<sub>2</sub>; 2) = *Y*<sub>2</sub> for Mahler's reciprocal."
+distinction = "It needs the cylinder-mass floor; the Fibonacci discrepancy equals 1 − 1/*b* in every base, while the proposed Rudin–Shapiro extremal address −10/3 fails. It is a statement about the constants of automatic and morphic words, not about the classical constants."
+related = ["discrepancy", "quadratic-arithmetic-clock", "tpl-identifiers"]
+results = ["GF-279", "GF-280", "TPL-P42-EXTREMAL-ENDPOINT", "BF-27"]
+links = [["Morphic discrepancies proof", "notes/phase42/w1-wildcard-gemini.md"], ["Question 51: unexpected combinations", "notes/phase42/README.md"]]
+aliases = ["extremal endpoint", "extremal-endpoint", "endpoint principle", "Thue–Morse discrepancy"]
+
+# ---------------------------------------------------------------------------
+# Verification and navigation
+# ---------------------------------------------------------------------------
+
+[[term]]
+slug = "kernel-verified"
+term = "Kernel-verified"
+notation = "registry status `lean`"
+group = "verification"
+class = "workflow"
+short = "The complete stated theorem is a Lean 4 declaration that passed the kernel replay and the axiom audit."
+definition = "The statement is a Lean declaration whose proof the Lean kernel replays, and the axiom audit shows that its dependencies are among `propext`, `Classical.choice` and `Quot.sound`. The registry status is `lean`."
+why = "It is the strongest label in the repository: the stated conclusion, as formalized, does not depend on a human reading of the proof."
+distinction = "The kernel checks the declaration, not whether the Lean statement says what the prose claims, not whether a related paper argument is complete, and not whether a result is new. A result that uses a published theorem as an ingredient is never labelled Kernel-verified. None of the Lean statements has been checked by an independent human expert."
+related = ["lean-supported-paper-proof", "paper-proof", "hail-verification-gate", "external-input"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"], ["What Lean verification does and does not establish", "docs/attribution.md"], ["Guide for Lean reviewers", "docs/guide-formal-review.md"], ["Axiom audit", "Audit.lean"]]
+aliases = ["lean", "kernel verified", "Lean 4", "axiom audit"]
+
+[[term]]
+slug = "lean-supported-paper-proof"
+term = "Lean-supported paper proof"
+notation = "registry status `lean+paper`"
+group = "verification"
+class = "workflow"
+short = "A written proof some of whose named steps are Lean declarations; the remaining deduction is on paper."
+definition = "The core or named steps are kernel-checked Lean declarations (listed in the registry entry), and the stated conclusion follows by a written deduction, possibly from a named external theorem recorded in the entry's `inputs`. The registry status is `lean+paper`."
+why = "It records exactly how far the formal checking reaches: finite algebraic identities, inequalities and combinatorial cores are formal while analytic or number-theoretic inputs are written."
+distinction = "The label applies to the stated result as a whole, with the Lean part and the paper part named in the entry. The arithmetic inputs of the paper part keep their own evidence labels, so it is not Kernel-verified."
+related = ["kernel-verified", "paper-proof", "external-input"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"], ["Registry format", "docs/registry/SCHEMA.md"], ["Verification guide", "docs/verification.md"]]
+aliases = ["lean+paper", "lean-paper"]
+
+[[term]]
+slug = "paper-proof"
+term = "Paper proof"
+notation = "registry status `paper`"
+group = "verification"
+class = "workflow"
+short = "A complete written proof in the repository, with no corresponding Lean theorem for the stated conclusion."
+definition = "A written argument that is complete modulo its identified external inputs. The registry status is `paper`. The proof is linked from the registry entry."
+why = "Most analytic and number-theoretic results here are paper proofs. The label tells a reader that the checking is a reading of the proof, supported by exact finite computations where they are linked."
+distinction = "Cross-provider AI review of a paper proof is not independent human peer review. Independent expert review of every written proof is outstanding, and priority statements are provisional."
+related = ["cross-provider-adversarial-review", "lean-supported-paper-proof", "finite-certificate"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"], ["How to check a theorem", "docs/guide-mathematicians.md"]]
+aliases = ["paper", "written proof"]
+
+[[term]]
+slug = "finite-certificate"
+term = "Finite certificate"
+notation = "registry status `computation`"
+group = "verification"
+class = "workflow"
+short = "An exact computation of a finite statement. It proves exactly that statement and nothing about a limit."
+definition = "An exact check (integer or rational arithmetic, interval enclosures with outward rounding) of a statement about finitely many objects or a stated finite range, with the script linked. The registry status is `computation`."
+why = "It supports numerical constants in paper proofs (enclosures, replayed examples, exhaustive searches in a stated box) and regression checks of the tools."
+distinction = "Finite digit statistics are finite measurements. No computation of finitely many digits, frequencies or discrepancies establishes or supports a limiting property, and no benchmark status changes from one. An exhaustive search is a certificate only for the box it covers."
+related = ["finite-digit-statistics", "paper-proof", "hail-verification-gate"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"], ["Verification guide", "docs/verification.md"]]
+aliases = ["computation", "exact computation", "certificate"]
+
+[[term]]
+slug = "conditional"
+term = "Conditional"
+group = "verification"
+class = "workflow"
+short = "The conclusion depends on an unproved hypothesis, which is named next to the statement."
+definition = "The result is a proved implication from a stated hypothesis that the repository does not prove. It carries no registry status in its own right: the hypothesis is recorded with the result."
+why = "It keeps a reader from mistaking a proved implication for a proved conclusion. A weakest-missing-theorem statement is typically Conditional."
+distinction = "Conditional results never change a benchmark status, and a conditional step cannot raise an unconditional label. A conditional implication in the representation graph is a route gap, not a proved step."
+related = ["open-evidence", "external-input", "representation-template"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"]]
+aliases = ["conditional theorem", "hypothesis"]
+
+[[term]]
+slug = "external-input"
+term = "External input"
+group = "verification"
+class = "workflow"
+short = "A published or released theorem cited as a black box and not proved in the repository."
+definition = "The statement itself is a theorem from a published source or a separately identified preprint. Registry results that use such a theorem as an ingredient name it in `inputs` and keep their own label, at most Lean-supported paper proof."
+why = "It separates what the project proves from what it assumes from the literature: the prime number theorem, Baker–Banaji Fourier decay, Li's estimate, Dias da Silva–Hamidoune, Bergelson–Downarowicz."
+distinction = "The label is reserved for a statement that the repository cites rather than proves. A result that merely uses an external theorem is not itself an External input, but it is never Kernel-verified. An unrefereed source is flagged as such."
+related = ["kernel-verified", "lean-supported-paper-proof", "conditional"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"], ["Registry format: inputs", "docs/registry/SCHEMA.md"]]
+aliases = ["external", "published theorem", "black box"]
+
+[[term]]
+slug = "open-evidence"
+term = "Open"
+group = "verification"
+class = "workflow"
+short = "The stated conclusion is unresolved: neither proved nor disproved here or in the literature we know of."
+definition = "The evidence label of a statement that the repository does not settle. In the benchmarks and the registry, *open* fields stay open until a registered result or a named published theorem establishes them."
+why = "Open conclusions are named next to each result that qualifies them, so progress is never overstated: normality of ln 2, π and *e* in any base is open."
+distinction = "‘Open’ is a status of a statement, not of a group, a window or a deadline (see open group). Heuristics, finite statistics and conditional theorems never close an open field."
+related = ["conditional", "finite-digit-statistics", "open-group", "control-and-unresolved-cohorts"]
+links = [["Evidence labels and rules", "docs/research-objectives.md#evidence-labels"], ["Open problems", "docs/open-problems.md"]]
+aliases = ["open problem", "unresolved"]
+
+[[term]]
+slug = "result-identifiers"
+term = "Result identifiers (GF, CC, ST, …)"
+group = "verification"
+class = "workflow"
+short = "Permanent labels of registered results. The prefix gives the family, and GF is the largest, covering arithmetic generating functions and transfer from Phase 20 onward."
+definition = "The registry in `docs/registry/*.toml` holds one `[[result]]` per statement, with identifier such as `ST-01` or `GF-232`. Prefixes: ST Stoneham, LS localized logarithms, MW weights and masks, CR cyclotomic resonance, DS discrepancy and spectra, AC rational-orbit certificates, CC classical constants, SY synthetic expansions, OP arithmetic of discrepancy, GF arithmetic generating functions and transfer. Identifiers are editorial and permanent, stay attached to a statement when its Lean declaration moves, and a withdrawn identifier is never reassigned. `docs/results.md` is generated from them."
+why = "They give every claim in the notes, papers and site a stable name and an evidence label."
+distinction = "An identifier names a statement with its scope, not a manuscript. The permanent family-to-manuscript table is in the registry format."
+related = ["barrier-identifiers", "benchmark-constants", "kernel-verified"]
+links = [["Registry format", "docs/registry/SCHEMA.md"], ["Result registry", "docs/results.md"]]
+aliases = ["GF", "registry", "CC", "ST", "LS", "MW", "CR", "DS", "AC", "SY", "OP", "result identifier"]
+
+[[term]]
+slug = "barrier-identifiers"
+term = "Barrier and barrier atlas (BA identifiers)"
+group = "verification"
+class = "workflow"
+short = "A theorem that a named method class cannot settle a named property, and the permanent record of such theorems."
+definition = "A barrier record `BA-nn` names a target property, the blocked mechanism, a statement, the conditions that bypass it, a witness or bound, and an evidence level. The atlas lists 135 records, `BA-01` to `BA-135`, in five categories. A limitation theorem names the method and the property and proves the method cannot reach the property."
+why = "Objective 4 (rigorous limitations) is carried by barriers. They also steer the work: new results are measured by which barriers they bypass."
+distinction = "A failed attempt is not a barrier. A barrier concerns a *method* and its stated observables, not the truth of the property, and it never changes a benchmark status."
+related = ["result-identifiers", "dither-barrier", "adelic-masking", "benchmark-constants"]
+results = ["BA-01", "BA-105", "BA-127"]
+links = [["Barrier atlas", "docs/atlas/barriers.toml"], ["Barrier atlas format", "docs/atlas/BARRIERS_SCHEMA.md"], ["Objective 4", "docs/research-objectives.md"]]
+aliases = ["BA", "barrier", "barrier atlas", "limitation theorem"]
+
+[[term]]
+slug = "benchmark-constants"
+term = "Benchmark constants (BC identifiers)"
+group = "verification"
+class = "workflow"
+short = "The fixed roster of 50 classical constants, BC-01 to BC-50, against which progress is measured."
+definition = "`docs/benchmarks/classical-constants.toml` lists exactly 50 prominent constants, each with a published or kernel-verified proof of irrationality. A constant is never added, removed, replaced or renumbered. Each entry records the status of full normality, simple normality, disjunctivity, discrepancy, digit frequencies and barriers, with the evidence label and supporting results. A status changes only when a registry entry or a named published theorem establishes it."
+why = "A fixed roster makes counts comparable over time, and keeps the choice of targets from drifting toward easy ones."
+distinction = "Finite computations, conditional theorems, heuristics and cross-model reviews never change a benchmark status. Statuses refer to the stated radix scope."
+related = ["benchmark-families", "control-and-unresolved-cohorts", "result-identifiers"]
+results = ["BC-24", "BC-09"]
+links = [["Benchmark format", "docs/benchmarks/SCHEMA.md"], ["Classical constants", "docs/benchmarks/classical-constants.toml"], ["Progress", "docs/benchmarks/progress.md"]]
+aliases = ["BC", "50 constants", "benchmark", "classical constants"]
+
+[[term]]
+slug = "benchmark-families"
+term = "Benchmark families (BF identifiers)"
+group = "verification"
+class = "workflow"
+short = "The permanent list of structured arithmetic families studied here and in the literature, BF-01 onward."
+definition = "`docs/benchmarks/arithmetic-families.toml` records families from Stoneham numbers and localized logarithms to Euler products, theta values, Lambert series, protected-pole algebras and BBP-type constants. Family identifiers are permanent: new families take the next free number, and a family is never deleted. Each family names its open frontier."
+why = "It organizes the series by arithmetic mechanism and records, family by family, what remains open."
+distinction = "A family is not a constant: its status concerns the family as defined, and results at a proved scope (for example a particular *m*) do not change a family entry outside it."
+related = ["benchmark-constants", "expansion-atlas", "result-identifiers"]
+results = ["BF-27", "BF-23"]
+links = [["Benchmark format", "docs/benchmarks/SCHEMA.md"], ["Arithmetic families", "docs/benchmarks/arithmetic-families.toml"]]
+aliases = ["BF", "arithmetic families", "27 families"]
+
+[[term]]
+slug = "expansion-atlas"
+term = "Expansion atlas (EA identifiers)"
+group = "verification"
+class = "workflow"
+short = "A catalogue of the representations used in the project, with their coefficients, insertion schedule, denominators, convergence and known barriers."
+definition = "`docs/atlas/expansions.toml` holds records `EA-nn` (45 records in 13 families) giving formula, target, radix compatibility, coefficient type, insertion schedule, denominator structure, convergence rate, carry properties, transfer theorems, barriers, evidence level and sources. The atlas changes no benchmark status."
+why = "It makes the arithmetic of a representation explicit so that results, barriers and benchmarks can be matched to it."
+distinction = "A record describes a representation, not a theorem about its digits. Its evidence level refers to the distributional claim recorded there, not to the identity of the series."
+related = ["arithmetic-representation", "benchmark-families", "tpl-identifiers"]
+results = ["EA-01"]
+links = [["Expansion atlas", "docs/atlas/expansions.toml"], ["Atlas format", "docs/atlas/SCHEMA.md"]]
+aliases = ["EA", "expansion", "atlas"]
+
+[[term]]
+slug = "tpl-identifiers"
+term = "Template identifiers (TPL)"
+group = "verification"
+class = "workflow"
+short = "Identifiers of the template and transfer-theorem nodes of the representation graph, such as TPL-P42-MULTICLOCK-Q."
+definition = "The representation graph records nodes (constants, expansions, transformations, remainder classes, cancellation rules, normal, nonnormal and classification templates, transfer theorems, hypotheses, barriers) and edges (reduction steps with their required and missing hypotheses). The Phase 42 nodes are `TPL-P42-MULTICLOCK-Q`, `TPL-P42-EXTREMAL-ENDPOINT` and `TPL-P42-BC24-LEGENDRE`, each tied to registry results, expansion records and benchmarks."
+why = "They let a reader follow how a result is reached from a representation, and which hypotheses are still missing."
+distinction = "TPL identifiers are graph labels, not registry results: they carry no evidence label of their own, and an edge with missing hypotheses is a route gap."
+related = ["representation-template", "expansion-atlas", "result-identifiers"]
+results = ["TPL-P42-MULTICLOCK-Q", "TPL-P42-EXTREMAL-ENDPOINT", "TPL-P42-BC24-LEGENDRE"]
+links = [["Representation graph", "notes/phase38/representation-graph.json"], ["Synthesis audit", "notes/phase42/w2-synthesis-literature-registry-gemini.md"]]
+aliases = ["TPL", "representation graph", "template node"]
+
+[[term]]
+slug = "control-and-unresolved-cohorts"
+term = "Control and initially unresolved cohorts"
+group = "verification"
+class = "workflow"
+short = "The split of the 50 constants into those settled before the project (controls, which test methods) and those open when the roster was fixed (targets, which measure progress)."
+definition = "A *control* constant had its normality or nonnormality settled in the published literature, or readable directly from an explicit lacunary expansion, before the project. An *initially unresolved* constant was open in its scope radix when the roster was fixed. The cohort of a constant is fixed when assigned and never changes, even after a target is resolved."
+why = "Progress counts are meaningful only for the unresolved targets; controls validate the methods."
+distinction = "Counts per objective overlap: one constant can be nonnormal, in *K*<sub>*b*</sub> and simply normal at once. A count is credited to a repository result only when a qualifying property has a Lean, Lean-supported or paper-proof label."
+related = ["benchmark-constants", "open-evidence"]
+links = [["Cohorts in the benchmark format", "docs/benchmarks/SCHEMA.md"], ["Progress", "docs/benchmarks/progress.md"]]
+aliases = ["cohort", "control constants", "unresolved targets"]
+
+[[term]]
+slug = "cross-provider-adversarial-review"
+term = "Cross-provider adversarial review"
+group = "verification"
+class = "workflow"
+short = "Checking of proofs, code and drafts by AI models from a different provider than the author. It is not independent human peer review."
+definition = "In each research phase, proof reconstructions (Stage 0) and reviews of tracks, manuscripts, Lean files and utilities are done by models from other providers, with the aim of finding errors. Findings are classified (Critical, Moderate, Minor), repaired and re-verified before integration. The statement ‘cross-model review is not independent human peer review’ appears on every page of the site."
+why = "It catches errors that the author model does not see, and records which findings were repaired."
+distinction = "It is not peer review: a result or manuscript is called peer reviewed only after review by a journal or by referees outside the project. Review never changes an evidence label or a benchmark status. Independent expert review of every written proof remains outstanding."
+related = ["hail-verification-gate", "paper-proof", "kernel-verified"]
+links = [["Evidence labels and rules (rule 2)", "docs/research-objectives.md#evidence-labels"], ["What verification covers", "docs/attribution.md"], ["Phase 42 verification receipt", "notes/phase42/verification.md"]]
+aliases = ["cross-model review", "adversarial review", "peer review", "AI review"]
+
+[[term]]
+slug = "hail-verification-gate"
+term = "Hail verification gate"
+group = "verification"
+class = "workflow"
+short = "The project's full verification run, executed on the dedicated Linux build and test server Hail and recorded in a phase receipt."
+definition = "Hail is the project's remote Linux build host (not WSL). The gate runs `scripts/verify.sh` (exact-arithmetic tests, `lake build`, `Audit.lean` axiom audit, the module-by-module `leanchecker` replay, theorem-index and documentation checks), the portal and site checks, exact verifiers and manuscript pin checks. The Phase 42 receipt records eight stages on commit 20df915, with matching GitHub Actions runs."
+why = "It ties the claims about Lean declarations, tests and documents to one clean checkout and one recorded command list."
+distinction = "Hail is a private host: anyone can reproduce the checks with `scripts/verify.sh` on a machine with Elan. The gate certifies that the listed checks pass on a revision. It does not certify that a statement says what its prose says, and it is not peer review."
+related = ["kernel-verified", "cross-provider-adversarial-review", "finite-certificate"]
+links = [["Phase 42 verification receipt", "notes/phase42/verification.md"], ["Verification guide", "docs/verification.md"], ["verify.sh", "scripts/verify.sh"]]
+aliases = ["Hail", "verification gate", "verify.sh", "leanchecker"]
+
+[[term]]
+slug = "finite-digit-statistics"
+term = "Finite digit statistics"
+group = "verification"
+class = "workflow"
+short = "Counts, frequencies or discrepancies of finitely many digits: finite measurements, never evidence for a limit statement."
+definition = "A computation on the first *N* digits (or on a stated finite range of shifts) reports a number about that range. In the repository, it is recorded as a Finite certificate for the finite statement only, and it never establishes or supports normality, nonnormality or a limiting frequency."
+why = "It is the guard against the most common error in this area, reading a numerical pattern as a theorem."
+distinction = "A statement that the first *N* digits are biased, for any finite *N*, is not nonnormality. An unresolved certificate region is not evidence of nonnormality either."
+related = ["finite-certificate", "open-evidence"]
+links = [["Evidence rules (rule 1)", "docs/research-objectives.md#evidence-labels"], ["Open problems", "docs/open-problems.md"]]
+aliases = ["finite measurement", "digit statistics", "empirical digits"]
