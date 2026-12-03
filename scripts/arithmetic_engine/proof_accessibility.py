@@ -1,0 +1,128 @@
+"""Proof hypotheses ordered by implication within a common objective and scope."""
+
+from fractions import Fraction
+from hashlib import sha256
+import json
+
+
+IDENTITY = "exact_classical_target_identity"
+PRECISION = "valid_actual_precision"
+WINDOW = "useful_observation_window"
+SYMMETRY = "certified_digit_state_symmetry"
+CARRY = "verified_first_order_carry_identity"
+LAW = "exact_local_digit_law"
+LOWER = "verified_lower_order_uniformity"
+PARAMETERIZED = "parameterized_uniformity_certificate"
+OBLIGATION = "remaining_arithmetic_obligation"
+OBJECTIVES = {
+    "classical_digit_observation": (IDENTITY, PRECISION, WINDOW),
+    "first_order_balance": (IDENTITY, LAW, LOWER),
+    "carry_and_state_symmetry": (IDENTITY, SYMMETRY, CARRY, LAW),
+    "finite_order_extension": (LAW, LOWER, PARAMETERIZED),
+}
+OPTIONAL = {
+    "first_order_balance": (PRECISION, WINDOW, SYMMETRY, CARRY, PARAMETERIZED),
+    "carry_and_state_symmetry": (LOWER,),
+}
+CLASSICAL_CHECKERS = {
+    "rational-log", "log-identity", "log-chamber", "gaussian-arctangent", "quadratic-l-value",
+    "bbp-polylog", "legendre-window", "ln2-transition-menu", "ln2-twelve-node-endpoint",
+}
+CONDITION_NAMES = tuple(dict.fromkeys(k for keys in OBJECTIVES.values() for k in keys))
+
+
+def profiles(adapter, spec, result):
+    verified = set(result.get("proof_conditions", []))
+    conclusions = set(result.get("supported_conclusions", []))
+    obligations = set(result.get("missing_hypotheses", []))
+    target = result.get("canonical_target", spec.get("target"))
+    if result.get("target_prime_exponents") == {"2": "1"} or target in ({"2": "1"}, "ln 2"):
+        target = "BC-09"
+    if adapter == "arithmetic-balance-certificate" and spec.get("kind") in {"ln2-taylor", "reflection-obstruction"}:
+        target = "BC-09"
+    if adapter == "finite-family-sieve":
+        target = {"binary-ln2": "BC-09", "ternary-ln2": "BC-09", "binary-ln3": "ln 3", "bc24": "BC-24",
+                  "bc26": "BC-26", "bbp-pi": "pi"}.get(spec["source"])
+    subject = None
+    if target is None:
+        # Anonymous laws and model inputs retain their own proof subjects.
+        target = adapter
+        subject = sha256(json.dumps(spec, sort_keys=True, default=str, separators=(",", ":")).encode("utf-8")).hexdigest()
+    if (adapter in CLASSICAL_CHECKERS and result.get("status") == "exact_identity_verified" and isinstance(target, str) and
+            target in {"BC-09", "BC-24", "BC-25", "BC-26", "pi", "pi/4"}):
+        verified.add(IDENTITY)
+    if IDENTITY in verified:
+        conclusions.add("exact identity with the stated target")
+    if result.get("actual_precision_bits") is not None:
+        verified.add(PRECISION)
+        conclusions.add("certified finite approximation precision")
+    if Fraction(result.get("usable_post_clearing_window", 0)) > 0:
+        verified.add(WINDOW)
+        conclusions.add("positive finite post-clearing digit window")
+    if adapter == "quadratic-digit-law" and result.get("marginals"):
+        verified.add(LAW)
+        if all(row["order"] >= 1 for row in result["marginals"]):
+            verified.add(LOWER)
+        conclusions.add("exact digit law on the specified start positions")
+    if adapter in {"rational-log", "log-identity"} and not obligations:
+        obligations.add("arithmetic law for the classical target digits")
+    evidence = result.get("mathematical_evidence", "Finite certificate")
+    radix = spec.get("b", spec.get("base"))
+    if radix is None:
+        radix = 3 if adapter == "finite-family-sieve" and spec.get("source") == "ternary-ln2" else 2
+    scope = dict(target=target, subject=subject, radix=radix,
+                 starts=result.get("clock_scope", "all starts"), stride=spec.get("stride", 1),
+                 offset=spec.get("offset", 0) if "stride" in spec else 0, proof_locator=result.get("proof_locator"),
+                 evidence=evidence, order=spec.get("order", spec.get("max_order")),
+                 finite_domain={key: spec[key] for key in ("length", "cutoff", "shift", "N", "window_cap") if key in spec})
+    result_profiles = []
+    for objective, required in OBJECTIVES.items():
+        applicable = {*required, *OPTIONAL.get(objective, ())}
+        if subject is not None:
+            applicable.discard(IDENTITY)
+        states = {key: ("not_applicable" if key not in applicable else "verified" if key in verified else "open")
+                  for key in CONDITION_NAMES}
+        states[OBLIGATION] = "open" if obligations else "not_recorded"
+        missing = [key for key in required if states.get(key) == "open"]
+        if obligations:
+            missing.append(OBLIGATION)
+        result_profiles.append(dict(objective=objective, scope=scope, hypothesis_vector=states,
+                                    missing_conditions=missing, arithmetic_obligations=sorted(obligations),
+                                    supported_conclusions=sorted(conclusions)))
+    return result_profiles
+
+
+def coordinates(profile):
+    return (
+        frozenset(key for key, value in profile["hypothesis_vector"].items() if value == "verified"),
+        frozenset(profile["missing_conditions"]), frozenset(profile["arithmetic_obligations"]),
+        frozenset(profile["supported_conclusions"]),
+    )
+
+
+def improves(a, b):
+    return a != b and a[0] >= b[0] and a[1] <= b[1] and a[2] <= b[2] and a[3] >= b[3]
+
+
+class ProofFrontier:
+    def __init__(self):
+        self.groups = {}
+
+    def add(self, identity, adapter, profile, scope_key):
+        key = coordinates(profile)
+        group = self.groups.setdefault((profile["objective"], scope_key), {})
+        if key in group:
+            row = group[key]
+            row["equivalent_candidates"] += 1
+            if identity < row["candidate"]:
+                row.update(candidate=identity, adapter=adapter)
+            return
+        if any(improves(other, key) for other in group):
+            return
+        for other in [other for other in group if improves(key, other)]:
+            del group[other]
+        group[key] = dict(profile, candidate=identity, adapter=adapter, equivalent_candidates=1)
+
+    def rows(self):
+        return [row for _, group in sorted(self.groups.items())
+                for row in sorted(group.values(), key=lambda row: row["candidate"])]

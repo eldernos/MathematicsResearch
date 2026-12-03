@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import closing
+from collections import OrderedDict
 from datetime import datetime, timezone
 from fractions import Fraction
 from http import HTTPStatus
@@ -13,14 +14,17 @@ import re
 import sqlite3
 import sys
 from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from arithmetic_engine.runtime import Registry, record_identity
+from arithmetic_engine.migration import schema_version
+from arithmetic_engine.proof_accessibility import ProofFrontier, profiles
 from arithmetic_engine.sqlite_access import connect, snapshot
 from arithmetic_engine.store import Store, job_record
-from arithmetic_engine.verifier import encode
+from arithmetic_engine.verifier import digest, encode
 
 JOINT = "asymptotic/binary-joint/total=limsup enclosure/depth=limsup enclosure/odd=limit enclosure"
 ASSETS = {"/": ("dashboard.html", "text/html"), "/dashboard.css": ("dashboard.css", "text/css"),
@@ -61,8 +65,10 @@ def segments(points):
 
 def job_info(db, path, identity):
     work = job_record(db, path, identity, incomplete_limit=RECEIPT_LIMIT + 1)
+    work["search_mode"] = work["config"].get("mode")
     del work["config"], work["source"]
     work["unique"] = db.execute("SELECT count(*) FROM job_candidates WHERE job=?", (identity,)).fetchone()[0]
+    work["incomplete_count"] = incomplete_count(db, identity)
     details = work["incomplete_evaluations"]
     legacy = work.get("legacy_deferred_evaluations", [])
     work["incomplete_evaluations_truncated"] = len(details) + len(legacy) > RECEIPT_LIMIT
@@ -72,6 +78,20 @@ def job_info(db, path, identity):
         candidate["input_exact"] = encode(candidate["input_json"])
         candidate["required_resource_exact"] = encode(candidate["required_resource_json"])
     return work
+
+
+def incomplete_count(db, identity):
+    version = schema_version(db)
+    if version < 3:
+        return 0
+    if version == 3:
+        return db.execute("SELECT COUNT(*) FROM deferred_evaluations WHERE job=?", (identity,)).fetchone()[0]
+    exact = db.execute("SELECT COUNT(*) FROM incomplete_evaluations WHERE job_id=? AND retry_status <> 'resolved'",
+                       (identity,)).fetchone()[0]
+    legacy = db.execute("""SELECT COUNT(*) FROM deferred_evaluations d WHERE d.job=? AND NOT EXISTS (
+        SELECT 1 FROM incomplete_evaluations i WHERE i.job_id=d.job AND i.work_unit_index=d.work_unit
+        AND COALESCE(i.sub_rank,'')=d.rank)""", (identity,)).fetchone()[0]
+    return exact + legacy
 
 
 def candidate(identity, specification, profile, label=None):
@@ -138,6 +158,7 @@ class Dashboard:
         self.run_state = run_state
         self.search_points = []
         self.last_row = 0
+        self.proof = ProofFrontier()
 
     def connection(self):
         db = connect(self.database, mode="ro")
@@ -151,6 +172,10 @@ class Dashboard:
         # Parse the certificates and update the projection after releasing SQLite's read lock.
         by_coordinate = {(point["x"], point["y"]): point for point in self.search_points}
         for sequence, identity, data in rows:
+            cert = json.loads(data)
+            adapter = cert["adapter"]
+            for profile in cert["result"].get("proof_accessibility") or profiles(adapter, cert["input"], cert["result"]):
+                self.proof.add(identity, adapter, profile, encode(profile["scope"]))
             point = decode_point(identity, data)
             if point is None:
                 continue
@@ -172,21 +197,26 @@ class Dashboard:
                 "has_live_analysis": True,
                 "captured_at": datetime.now(timezone.utc).isoformat(),
                 "search_frontier": len(self.search_points), "projection_catching_up": len(rows) == READ_BATCH,
+                "proof_accessibility_frontier": self.proof.rows(),
                 "segments": {"search": segments(self.search_points),
                              "combined": segments([p for p in visible.values() if p["id"] in projected])},
                 "points": [point_json(p, projected, search_projection) for p in visible.values()]}
 
-    def analysis(self):
+    def analysis(self, *, scoped=False):
         with Store(self.database, read_only=True) as store:
-            return store.query(10)
+            if not scoped:
+                return store.query(10)
+            report = store.report(self.job, 10, include_frontier=True)
+            return dict(report["analysis"], pareto_frontier=report["pareto_frontier"])
 
     def publish(self, path):
         """Publish one atomic, self-contained view of a committed checkpoint."""
         snapshot = self.snapshot()
         certificates = {}
         with closing(self.connection()) as db:
-            for point in snapshot["points"]:
-                identity = point["id"]
+            identities = {row["id"] for row in snapshot["points"]}
+            identities.update(row["candidate"] for row in snapshot["proof_accessibility_frontier"])
+            for identity in sorted(identities):
                 row = db.execute("SELECT certificate FROM candidates WHERE id=?", (identity,)).fetchone()
                 certificates[identity] = row[0]
         temporary = NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
@@ -231,6 +261,56 @@ class PublishedDashboard:
         return self.read()["certificates"].get(identity)
 
 
+class MultiDashboard:
+    """Serve only explicitly configured databases or files in a single directory."""
+
+    def __init__(self, directory=None, databases=()):
+        self.directory = directory.resolve(strict=True) if directory else None
+        if self.directory is not None and not self.directory.is_dir():
+            raise ValueError("--dir must name a directory")
+        self.databases = tuple(path.resolve(strict=True) for path in databases)
+        if any(not path.is_file() for path in self.databases):
+            raise ValueError("--dbs requires database files")
+        self.details = OrderedDict()
+
+    def paths(self):
+        if self.directory is None:
+            paths = set(self.databases)
+        else:
+            paths = {path for path in self.directory.iterdir() if not path.is_symlink() and
+                     path.suffix.lower() in {".sqlite", ".sqlite3", ".db"} and path.is_file()}
+        return {digest(str(path)): path for path in sorted(paths)}
+
+    def listing(self):
+        databases = []
+        for key, path in self.paths().items():
+            row = dict(id=key, name=path.name, path=str(path), jobs=[])
+            try:
+                with Store(path, read_only=True) as store, snapshot(store.db):
+                    for job in store.jobs():
+                        row["jobs"].append(dict(job, incomplete_count=incomplete_count(store.db, job["id"])))
+            except (OSError, ValueError, sqlite3.Error) as error:
+                row["error"] = str(error)
+            databases.append(row)
+        return {"databases": databases}
+
+    def select(self, key, job):
+        path = self.paths().get(key)
+        if path is None or not path.is_file():
+            return None
+        info = path.stat()
+        identity = (key, job, info.st_dev, info.st_ino)
+        if identity not in self.details:
+            with closing(connect(path, mode="ro")) as db:
+                if db.execute("SELECT 1 FROM jobs WHERE id=?", (job,)).fetchone() is None:
+                    return None
+            self.details[identity] = Dashboard(path, job)
+            if len(self.details) > 16:
+                self.details.popitem(last=False)
+        self.details.move_to_end(identity)
+        return self.details[identity]
+
+
 def make_handler(dashboard):
     class Handler(BaseHTTPRequestHandler):
         def respond(self, status, content_type, data, download=None):
@@ -251,21 +331,30 @@ def make_handler(dashboard):
                 self.respond(HTTPStatus.BAD_REQUEST, 'text/plain', b'Use the loopback address')
                 return
             try:
-                if self.path in ASSETS:
-                    name, content_type = ASSETS[self.path]
+                path = urlsplit(self.path).path
+                if path in ASSETS:
+                    name, content_type = ASSETS[path]
                     self.respond(HTTPStatus.OK, content_type, (HERE/name).read_bytes())
                     return
-                if self.path == "/api/frontier":
-                    self.respond(HTTPStatus.OK, "application/json",
-                                 json.dumps(dashboard.snapshot(), allow_nan=False).encode("utf-8"))
+                selected = dashboard
+                scoped = isinstance(dashboard, MultiDashboard)
+                if scoped:
+                    if path == "/api/databases":
+                        self.json_response(dashboard.listing())
+                        return
+                    route = re.fullmatch(r"/api/db/([0-9a-f]{64})/jobs/([0-9a-f]{64})(/.*)", path)
+                    selected = dashboard.select(*route.group(1, 2)) if route else None
+                    path = "/api" + route[3] if route else ""
+                if selected is not None and path == "/api/frontier":
+                    self.json_response(selected.snapshot())
                     return
-                if self.path == "/api/analysis" and isinstance(dashboard, Dashboard):
-                    self.respond(HTTPStatus.OK, "application/json", json.dumps(dashboard.analysis()).encode("utf-8"))
+                if path == "/api/analysis" and isinstance(selected, Dashboard):
+                    self.json_response(selected.analysis(scoped=scoped))
                     return
-                match = re.fullmatch(r"/api/certificate/([0-9a-f]{64})", self.path)
-                if match:
+                match = re.fullmatch(r"/api/certificate/([0-9a-f]{64})", path)
+                if match and selected is not None:
                     identity = match.group(1)
-                    certificate = dashboard.certificate(identity)
+                    certificate = selected.certificate(identity)
                     if certificate is not None:
                         self.respond(HTTPStatus.OK, "application/json", certificate.encode("utf-8"),
                                      download=f"{identity[:12]}.json")
@@ -276,6 +365,9 @@ def make_handler(dashboard):
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
+        def json_response(self, payload):
+            self.respond(HTTPStatus.OK, "application/json", json.dumps(payload, allow_nan=False).encode("utf-8"))
+
         def log_message(self, *args):
             pass
 
@@ -283,8 +375,11 @@ def make_handler(dashboard):
 
 
 def dashboard_options(parser):
-    parser.add_argument("database", type=Path)
-    parser.add_argument("job")
+    parser.add_argument("database", type=Path, nargs="?")
+    parser.add_argument("job", nargs="?")
+    monitor = parser.add_mutually_exclusive_group()
+    monitor.add_argument("--dir", type=Path, help="monitor all engine databases in this directory")
+    monitor.add_argument("--dbs", type=Path, nargs="+", help="monitor these engine databases")
     parser.add_argument("--references")
     parser.add_argument("--run-state", type=Path)
     parser.add_argument("--published-snapshot", type=Path, help="serve the coordinator's snapshot file")
@@ -294,7 +389,18 @@ def dashboard_options(parser):
 
 
 def serve_dashboard(args, registry):
-    if args.published_snapshot is not None:
+    multi = args.dir is not None or args.dbs is not None
+    monitor = {}
+    if multi:
+        if any((args.database, args.job, args.published_snapshot, args.references, args.run_state, args.recover_journal)):
+            raise ValueError("multi-database monitoring cannot be combined with single-job options")
+        dashboard = MultiDashboard(args.dir, args.dbs or ())
+        monitor = {"monitor_directory": str(dashboard.directory) if dashboard.directory else None,
+                   "monitor_databases": [str(path) for path in dashboard.databases]}
+        anchor = dashboard.directory or dashboard.databases[0]
+    elif args.database is None or args.job is None:
+        raise ValueError("supply a database and job, --dir, or --dbs")
+    elif args.published_snapshot is not None:
         dashboard = PublishedDashboard(args.published_snapshot, args.job, args.run_state)
     else:
         if not args.database.is_file():
@@ -302,8 +408,8 @@ def serve_dashboard(args, registry):
         dashboard = Dashboard(args.database, args.job, args.references, args.run_state,
                               recover_journal=args.recover_journal)
     with HTTPServer(("127.0.0.1", args.port), make_handler(dashboard)) as server:
-        record = record_identity("dashboard", args.database, args.job, bind_host="127.0.0.1",
-                                 port=server.server_port, published_snapshot=str(args.published_snapshot or ""))
+        record = record_identity("dashboard", anchor if multi else args.database, args.job, bind_host="127.0.0.1",
+                                 port=server.server_port, published_snapshot=str(args.published_snapshot or ""), **monitor)
         with registry.registered(record):
             print(f"Dashboard listening on http://127.0.0.1:{server.server_port}", flush=True)
             try:

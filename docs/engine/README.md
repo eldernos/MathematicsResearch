@@ -28,6 +28,8 @@ python scripts/arithmetic_research_engine.py verify candidate.json
 
 The report shows the checkpoint, coverage, rejection counts, unresolved candidate identities and Pareto highlights. `query` (also `analyze`) scans all stored certificates, including handoff imports. Add `--job` to rank the candidates associated with one job. Each ranking includes exact intervals and the submitted representation parameters. It distinguishes native-clock and precision-normalized rates, finite windows, asymptotic limits and certified bounds. Queue priority is descending and ties follow submission order. With no job specified, the runner processes the pending queue as it stood at invocation. Use `--max-tasks` to stop at a reproducible checkpoint in the first selected job.
 
+`report` and `query` also show the proof-accessibility frontier. Each entry gives an objective, scope, hypothesis vector, missing conditions and supported conclusions. For a classical value such as ln 2, a certified representation, a finite digit window and a carry formula can all be available while the limiting digit law remains open. The certificate identifies that outstanding obligation.
+
 ## Search domains
 
 - **Rational logarithms.** Supply a positive rational as `"ln 17/12"`, a prime-exponent object such as `{"2":"1/2","3":"-1"}`, or an array of `[argument, weight]` pairs. The empty object denotes zero. The factorizer has a trial-divisor budget. A factorization beyond that budget stops with an explicit limit.
@@ -41,6 +43,14 @@ A bounded search certifies coverage of the specified domain. Resource limits and
 
 - **Direct and grid searches.** A `verify` job supplies explicit `adapter` and `input` records. A `grid` job supplies one `adapter`, optional `fixed` fields and an `axes` object. Each axis is a list of exact values. The same grid can vary targets, coefficient vectors, schedules or clock parameters. The [mixed-clock grid](examples/mixed-clocks-v2.json) varies coprime denominators, signed periodic coefficients, finite heads and exponent degrees. `minimum_normality_order` opts into exclusions proved for the requested order. Reports count the eliminated candidates and identify the theorems used. See also the [Phase 42 frontier and exclusion fixtures](examples/phase42-frontier.json) and the [Stern clock grid](examples/stern-discovery.json).
 - **New arithmetic and law adapters.** The [adapter reference](capabilities.md) documents Gaussian and quadratic-field logs, BBP and polylogarithm representations, the eight Phase 42 replay surfaces, and which theorem hypotheses the engine can certify.
+
+## Phase 44 examples
+
+- [First-order balance](examples/phase44-first-order-balance.json) checks finite ln 2 carries, a rational modular pairing and a factorial-pair construction of exact order one.
+- [Finite-family sieve](examples/phase44-finite-family-sieve.json) allocates binary ln 2 rays, verifies a staggered reset and measures a rational collective carry witness.
+- [Order extension](examples/phase44-order-extension.json) compares stationary extensions across radices, checks periodic word counts and evaluates an algebraic polynomial phase.
+- [Broad logarithm search](examples/phase44-broad-log-search.json) searches eight-node rational supports with three cutoff groups and certifies inconsistent systems.
+- [Overnight suite](examples/phase44-overnight-suite.json) submits separate balance, order-extension, polynomial-phase and log jobs to one priority queue. See the [Ubuntu launch guide](operations.md#launch-a-suite-on-ubuntu).
 
 ## Import a sealed snapshot
 

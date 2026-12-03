@@ -14,7 +14,7 @@ from .math_adapters import Rejected, Unsupported
 from .migration import SCHEMA_VERSION, schema_version
 from .search import Domain
 from .sqlite_access import checkpoint, connect, retry, snapshot as read_transaction
-from .verifier import PHASE44_CHECKPOINT_CHECKER, SCHEMA, certify, certify_recorded, decode, digest, encode, source_record
+from .verifier import COMPATIBLE_CHECKERS, SCHEMA, certify, certify_recorded, decode, digest, encode, source_record
 
 BASELINE_CHECKER = "e102b9369c696d69904115fc5ee9c8c920a31a9964c9077bd291b85d3416f982"
 BASELINE_ADAPTERS = {"rational-log", "gaussian-arctangent", "quadratic-l-value", "quadratic-digit-law"}
@@ -83,9 +83,9 @@ def reverify(original, key, adapter, job_source, source):
             or key != digest([adapter, original["input"], checker])):
         raise ValueError("candidate ID, adapter or schema disagrees with the source row")
     legacy = checker == BASELINE_CHECKER and adapter in BASELINE_ADAPTERS
-    if not legacy and checker not in {source["checker_sha256"], PHASE44_CHECKPOINT_CHECKER}:
+    if not legacy and checker not in COMPATIBLE_CHECKERS | {source["checker_sha256"]}:
         raise Unsupported("unrecognized source checker")
-    if checker == PHASE44_CHECKPOINT_CHECKER:
+    if checker in COMPATIBLE_CHECKERS:
         expected = certify_recorded(adapter, original["input"], previous)
     else:
         expected = certify(adapter, original["input"], previous)
@@ -95,7 +95,7 @@ def reverify(original, key, adapter, job_source, source):
         raise Rejected("exact replay rejected the identity or witness")
     # Reissue using current provenance. Old claims, including old objective scores,
     # never flow into the new result or frontier.
-    if checker == PHASE44_CHECKPOINT_CHECKER:
+    if checker in COMPATIBLE_CHECKERS:
         expected = certify(adapter, original["input"], source)
     else:
         expected["source_revision"] = source
@@ -160,7 +160,7 @@ def ingest_snapshot(snapshot_path, destination, *, job_id=None, limit=10):
                     fresh, entered, evicted = destination.add_candidate(renewed)
                     counts["records_replayed"] += 1
                     category = "rebuilt_from_baseline" if legacy else (
-                        "compatible_checker_replays" if job_source["checker_sha256"] == PHASE44_CHECKPOINT_CHECKER
+                        "compatible_checker_replays" if job_source["checker_sha256"] in COMPATIBLE_CHECKERS
                         else "same_checker_replays")
                     counts[category] += 1
                     counts["new_candidates" if fresh else "duplicate_candidates"] += 1

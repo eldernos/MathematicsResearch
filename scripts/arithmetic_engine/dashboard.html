@@ -9,10 +9,18 @@
 </head>
 <body>
   <main>
+    <section id="monitor" hidden aria-labelledby="monitor-title">
+      <header class="masthead"><div><h1 id="monitor-title">Arithmetic engine monitor</h1>
+        <p>Committed job status across local databases</p></div></header>
+      <div id="database-list" role="region" aria-label="Engine databases"></div>
+      <p id="monitor-notice" role="status"></p>
+    </section>
+    <div id="job-detail">
+    <p id="monitor-back" hidden><a href="/">All monitored jobs</a></p>
     <header class="masthead">
       <div>
-        <h1>ln 2 Pareto frontier</h1>
-        <p>Binary denominator costs per bit of approximation precision</p>
+        <h1 id="job-title">ln 2 Pareto frontier</h1>
+        <p id="job-subtitle">Binary denominator costs per bit of approximation precision</p>
       </div>
       <div class="worker">
         <strong id="worker-state">Connecting</strong>
@@ -30,7 +38,7 @@
       <div><span>Search frontier points</span><strong id="frontier-count">—</strong></div>
     </section>
 
-    <section class="workspace" aria-label="Frontier and representation">
+    <section id="arithmetic-projection" class="workspace" aria-label="Frontier and representation">
       <figure class="plot">
         <div class="plot-title">
           <h2>Denominator trade-off</h2>
@@ -72,7 +80,12 @@
       <summary id="incomplete-summary">Unresolved candidate evaluations</summary>
       <ul id="incomplete-entries"></ul>
     </details>
-    <p id="objective-analysis" hidden><a href="/api/analysis">Full objective rankings and benchmark comparisons (JSON)</a></p>
+    <section id="proof-frontier" hidden aria-labelledby="proof-frontier-title">
+      <h2 id="proof-frontier-title">Proof-accessibility frontier</h2>
+      <div id="proof-entries"></div>
+    </section>
+    <p id="objective-analysis" hidden><a id="analysis-link" href="/api/analysis">Full frontiers, objective rankings and benchmark comparisons (JSON)</a></p>
+    </div>
   </main>
 </body>
 </html>

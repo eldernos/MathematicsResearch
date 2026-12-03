@@ -6,6 +6,18 @@ from itertools import combinations, product
 from math import comb, gcd, lcm, prod
 
 import representation_synthesis as toolbox
+
+from .phase44 import order_extension, polynomial_phase
+from .phase44_balance import arithmetic_balance, finite_family
+from .log_nullspace import linear_exclusion
+
+PHASE44_ADAPTERS = {
+    "order-extension-synthesis": (order_extension, "Stationary word-law implications, models and Farkas duals"),
+    "polynomial-phase-order": (polynomial_phase, "Limit laws for algebraic polynomial phases"),
+    "arithmetic-balance-certificate": (arithmetic_balance, "First-order balance and carry identities"),
+    "finite-family-sieve": (finite_family, "Native-ray partitions, staggered resets and collective carries"),
+    "log-system-exclusion": (linear_exclusion, "Inconsistent log support systems with exact row duals"),
+}
 from phase43_automata_discrepancy_gemini import (
     PureRadicalElem, classify_euler_poly_ops, rth_power_free_decomp, v_p, waiting_probabilities,
 )

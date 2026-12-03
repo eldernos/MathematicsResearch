@@ -6,10 +6,16 @@ const lens = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
 const compact = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
 const chart = $("chart");
 const toggle = $("reference-toggle");
+const params = new URLSearchParams(window.location.search);
+const database = params.get("db");
+const job = params.get("job");
+const scoped = /^[0-9a-f]{64}$/.test(database) && /^[0-9a-f]{64}$/.test(job);
+const api = scoped ? `/api/db/${database}/jobs/${job}` : "/api";
 let points = [];
 let hitTargets = [];
 let selected = null;
 let lastSignature = "";
+let proofSignature = "";
 let segments = { search: [], combined: [] };
 
 function node(tag, content, className) {
@@ -52,7 +58,7 @@ function selectPoint(id) {
   });
   details.append(terms);
   const link = node("a", "Download exact certificate");
-  link.href = "/api/certificate/" + id;
+  link.href = api + "/certificate/" + id;
   details.append(link);
   draw();
 }
@@ -183,6 +189,11 @@ function updateList() {
 
 function render(data) {
   const work = data.progress;
+  if (scoped) {
+    $("job-title").textContent = `Job ${data.job.slice(0, 12)}`;
+    $("job-subtitle").textContent = work.search_mode ? work.search_mode + " search" : "Arithmetic search";
+    $("arithmetic-projection").hidden = !data.points.length;
+  }
   $("work").textContent = number.format(work.cursor) + " / " + number.format(work.total);
   $("progress").max = work.total;
   $("progress").value = work.cursor;
@@ -240,7 +251,7 @@ function render(data) {
   const legacyFailures = work.legacy_deferred_evaluations || [];
   $("incomplete").hidden = failures.length + legacyFailures.length === 0;
   const receiptCount = failures.length + legacyFailures.length;
-  const receiptLabel = work.incomplete_evaluations_truncated ? `showing first ${receiptCount}` : receiptCount;
+  const receiptLabel = work.incomplete_evaluations_truncated ? `${work.incomplete_count}, showing first ${receiptCount}` : receiptCount;
   $("incomplete-summary").textContent = `Unresolved candidate evaluations (${receiptLabel})`;
   $("incomplete-entries").replaceChildren(...[...failures, ...legacyFailures].map(row => {
     const item = document.createElement("li");
@@ -251,14 +262,100 @@ function render(data) {
     return item;
   }));
   $("objective-analysis").hidden = !data.has_live_analysis;
+  $("analysis-link").href = api + "/analysis";
+  renderProof(data.proof_accessibility_frontier || []);
   points = data.points;
   segments = data.segments;
   updateList();
 }
 
+function renderProof(rows) {
+  $("proof-frontier").hidden = !rows.length;
+  const signature = JSON.stringify(rows);
+  if (signature === proofSignature) return;
+  proofSignature = signature;
+  const state = new Set([...$("proof-entries").querySelectorAll("details[open]")].map(item => item.dataset.key));
+  $("proof-entries").replaceChildren(...rows.map(row => {
+    const item = node("details");
+    item.dataset.key = row.objective + ":" + row.candidate;
+    item.open = state.has(item.dataset.key);
+    const title = row.objective.replaceAll("_", " ");
+    item.append(node("summary", `${title} · ${row.candidate.slice(0, 12)} · ${row.scope.evidence}`));
+    const facts = node("dl");
+    for (const [label, value] of [
+      ["Scope", JSON.stringify(row.scope)],
+      ["Verified conditions", Object.keys(row.hypothesis_vector).filter(key => row.hypothesis_vector[key] === "verified").join(", ")],
+      ["Missing conditions", row.missing_conditions.join(", ")],
+      ["Arithmetic obligations", row.arithmetic_obligations.join("; ")],
+      ["Supported conclusions", row.supported_conclusions.join("; ")],
+      ["Equivalent candidates", row.equivalent_candidates],
+    ]) {
+      if (value) facts.append(node("dt", label), node("dd", value));
+    }
+    const certificate = node("a", "Download exact certificate");
+    certificate.href = api + "/certificate/" + row.candidate;
+    item.append(facts, certificate);
+    return item;
+  }));
+}
+
+function renderMonitor(data) {
+  const list = $("database-list");
+  const active = document.activeElement?.getAttribute("href");
+  list.replaceChildren();
+  if (!data.databases.length) list.append(node("p", "No database files found."));
+  for (const database of data.databases) {
+    const section = node("section", undefined, "monitor-database");
+    const heading = node("h2", database.name);
+    heading.title = database.path;
+    section.append(heading);
+    if (database.error) section.append(node("p", database.error));
+    else if (!database.jobs.length) section.append(node("p", "No submitted jobs."));
+    for (const job of database.jobs) {
+      const row = node("div", undefined, "monitor-job");
+      const resources = job.resources || {};
+      const href = `/?db=${database.id}&job=${job.id}`;
+      const link = node("a", `Job ${job.id.slice(0, 12)}`);
+      link.href = href;
+      const status = node("span", job.status.replaceAll("_", " "));
+      status.dataset.state = job.status;
+      const progress = node("progress");
+      progress.max = job.total;
+      progress.value = job.cursor;
+      progress.setAttribute("aria-label", "Completed work units");
+      const work = node("span", `${number.format(job.cursor)} / ${number.format(job.total)} units`, "monitor-work");
+      work.append(progress);
+      const rate = job.processing_rate.rolling_units_per_second;
+      const budget = (bytes) => bytes == null ? "unrecorded" : `${lens.format(bytes / 1048576)} MiB`;
+      row.append(link, status, work, node("span", `${rate} units/s`, "monitor-rate"),
+        node("span", `${job.incomplete_count} unresolved`), node("span",
+          `Memory ${budget(resources.total_memory_bytes)} · Disk ${budget(resources.disk_budget_bytes)}`));
+      section.append(row);
+    }
+    list.append(section);
+  }
+  if (active) [...list.querySelectorAll("a")].find(link => link.getAttribute("href") === active)?.focus({preventScroll: true});
+}
+
+async function refreshMonitor(data) {
+  try {
+    if (!data) {
+      const response = await fetch("/api/databases", {cache: "no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      data = await response.json();
+    }
+    renderMonitor(data);
+    $("monitor-notice").textContent = "";
+  } catch {
+    $("monitor-notice").textContent = "The database list could not refresh.";
+  } finally {
+    window.setTimeout(refreshMonitor, 5000);
+  }
+}
+
 async function refresh() {
   try {
-    const reply = await fetch("/api/frontier", { cache: "no-store" });
+    const reply = await fetch(api + "/frontier", { cache: "no-store" });
     if (!reply.ok) throw new Error("HTTP " + reply.status);
     render(await reply.json());
   } catch {
@@ -283,5 +380,22 @@ chart.addEventListener("click", (event) => {
   if (hit) selectPoint(hit.id);
 });
 new ResizeObserver(draw).observe(chart);
-if (globalThis.frontierSnapshot) render(globalThis.frontierSnapshot);
-else refresh();
+async function start() {
+  if (globalThis.frontierSnapshot) {
+    render(globalThis.frontierSnapshot);
+  } else if (scoped) {
+    $("monitor-back").hidden = false;
+    refresh();
+  } else {
+    const reply = await fetch("/api/databases", {cache: "no-store"}).catch(() => null);
+    if (reply?.ok) {
+      $("job-detail").hidden = true;
+      $("monitor").hidden = false;
+      document.title = "Arithmetic engine monitor";
+      refreshMonitor(await reply.json());
+    } else {
+      refresh();
+    }
+  }
+}
+start();

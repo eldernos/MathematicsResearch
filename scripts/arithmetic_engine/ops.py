@@ -274,7 +274,8 @@ def export_report(databases, out, output):
                           f"- Work units: {job['cursor']} / {job['total']}",
                           f"- Evaluation: {job['evaluation_coverage']}",
                           f"- Unique certificates: {job['unique_results']}",
-                          f"- Pareto memberships: {len(job['pareto_frontier'])}"))
+                          f"- Pareto memberships: {len(job['pareto_frontier'])}",
+                          f"- Proof-accessibility frontier entries: {len(job['proof_accessibility_frontier'])}"))
             if job["detail"]:
                 lines.append(f"- Detail: {job['detail']['message']}")
             analysis = job["analysis"]

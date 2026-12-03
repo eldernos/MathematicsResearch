@@ -70,3 +70,29 @@ python3 scripts/arithmetic_research_engine.py ops export-report research.sqlite 
 Dashboards listen on `127.0.0.1`. Expand **Search resources and resume command** to inspect the checkpoint or **Unresolved candidate evaluations** to read up to 32 exact-input or legacy receipts. Use `report` or `ops export-report` for all unresolved receipts. The live dashboard links to full objective rankings on demand. The export writes `handoff.json` and `handoff.md` at new paths with coverage, resource use, unresolved candidate identities, Pareto memberships and exact objective rankings. Automated consumers can use `query` to produce the same analysis for one job or the entire database.
 
 The positive-window headline and leaders use the finite `usable_post_clearing_window` metric. Legendre `post_clearing_window_floor_lower` bounds have their own objective table.
+
+### Monitor several databases
+
+Use either a directory or an explicit list. Directory mode discovers `.sqlite`, `.sqlite3` and `.db` files directly under the directory on each refresh. An error opening one database appears alongside the others.
+
+~~~sh
+python3 scripts/arithmetic_research_engine.py dashboard --dir "$HOME/.local/share/arithmetic-engine" --port 8765
+python3 scripts/arithmetic_research_engine.py dashboard --dbs research.sqlite others.sqlite --port 8765
+~~~
+
+The monitor shows all jobs with committed progress, rolling rate, memory and disk budgets and exact unresolved-evaluation counts. Open a job to inspect resources, the arithmetic projection when available, and the proof-accessibility frontier with downloadable certificates. JSON clients can start at `/api/databases` and read `/api/db/DB_ID/jobs/JOB_ID/frontier` or `/analysis` under the same job path. Multi-database reads use SQLite read-only mode. For a remote Ubuntu host, forward `127.0.0.1:8765` over SSH and open the forwarded loopback address locally.
+
+### Launch a suite on Ubuntu
+
+The [launch helper](examples/phase44-launch.sh) submits the [overnight suite](examples/phase44-overnight-suite.json) and runs the queued jobs in priority order. A suite is a JSON object with `"mode": "suite"` and a `jobs` array of ordinary job specifications. Submission returns each job ID and its work-unit total. The helper and runner need Python 3.11 or later, Git and a local database path.
+
+~~~sh
+mkdir -p "$HOME/.local/share/arithmetic-engine"
+db="$HOME/.local/share/arithmetic-engine/overnight.sqlite"
+sh docs/engine/examples/phase44-launch.sh "$db" docs/engine/examples/phase44-overnight-suite.json \
+  --workers 2 --memory-mib 1024 --disk-mib 512 --seconds-per-batch 120
+~~~
+
+For a background coordinator managed by `ops`, first `submit` the suite and then call `ops start "$db" JOB_ID` with the selected ID and the desired resource options. `ops ps`, `ops stop --job JOB_ID` and `ops resume "$db" --job JOB_ID` operate on the resulting checkpoints. To pilot a large job, use `run "$db" --job JOB_ID --max-tasks 8` and inspect `report` before launching the remaining work.
+
+For a supervised foreground queue, install the optional [systemd user-service template](examples/arithmetic-engine@.service) in `~/.config/systemd/user/`. It uses a dedicated repository clone at `~/.local/share/arithmetic-engine/source` and reads `<instance>.json` under `~/.config/arithmetic-engine/`. Copy the suite there as `overnight.json`, then use `systemctl --user daemon-reload` and `systemctl --user start arithmetic-engine@overnight`. Read the coordinator log with `journalctl --user -u arithmetic-engine@overnight`. The service sends a graceful stop to the coordinator on `systemctl --user stop` and allows up to 90 seconds for shutdown. Run the loopback monitor separately.

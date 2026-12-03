@@ -118,6 +118,11 @@ def engine_invocation(record, argv):
                 return False
         elif entry != ENGINE.parent / "arithmetic_engine/dashboard.py":
             return False
+        if directory := record.get("monitor_directory"):
+            paths = command_values(args, "--dir")
+            return len(paths) == 1 and (cwd / paths[0]).resolve() == Path(directory)
+        if databases := record.get("monitor_databases"):
+            return [str((cwd / value).resolve()) for value in command_values(args, "--dbs")] == databases
         return len(args) >= 2 and (cwd / args[0]).resolve() == Path(record["db"]) and args[1] == record["job"]
     if kind != "search" or entry != ENGINE or len(args) < 2 or args[0] not in {"run", "retry-incomplete"}:
         return False
@@ -137,6 +142,20 @@ def engine_invocation(record, argv):
         if record.get("managed") and not found:
             return False
     return True
+
+
+def command_values(args, option):
+    values = []
+    for i, arg in enumerate(args):
+        if arg == option or arg.startswith(option + "="):
+            if "=" in arg:
+                values.append(arg.split("=", 1)[1])
+            for value in args[i+1:]:
+                if value.startswith("-"):
+                    break
+                values.append(value)
+            break
+    return values
 
 
 def record_identity(kind, path, job, run_id=None, **extra):

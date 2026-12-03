@@ -9,16 +9,22 @@ import subprocess
 
 import representation_synthesis as toolbox
 
-from .discovery import PHASE43_THEOREMS, candidate
+from .discovery import PHASE43_THEOREMS, PHASE44_ADAPTERS, candidate, order_extension
 from .math_adapters import CHECKERS, Unsupported
+from .proof_accessibility import profiles
 
 SCHEMA = 1
 PHASE44_CHECKPOINT_CHECKER = "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d"
+PHASE44_BASE_CHECKER = "fc3aeeabd834d6e01228cf8a8c54498a0f155504ee07bd0a3aafee69b4323a9e"
+COMPATIBLE_CHECKERS = {PHASE44_CHECKPOINT_CHECKER, PHASE44_BASE_CHECKER}
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER_FILES = (
     "arithmetic_engine/math_adapters.py", "arithmetic_engine/discovery.py", "arithmetic_engine/verifier.py", "representation_synthesis.py",
     "research_tools.py", "phase40_signed_lambert_astra.py", "phase41_signed_octal_binary_astra.py",
     "phase43_automata_discrepancy_gemini.py", "phase43_intrinsic_transfer_sol.py", "phase43_wildcard_sonnet.py",
+    "arithmetic_engine/phase44.py", "arithmetic_engine/phase44_balance.py", "arithmetic_engine/proof_accessibility.py",
+    "arithmetic_engine/log_nullspace.py",
+    "phase44_arithmetic_balance_sol.py", "phase44_order_extension_sol.py", "phase44_wildcard_sol.py",
 )
 
 
@@ -63,15 +69,19 @@ def source_record():
     return {"revision": revision, "dirty_scripts": dirty, "checker_sha256": fingerprint()}
 
 
-def certify(adapter, spec, source):
+def certify(adapter, spec, source, *, receipt=None):
     if not isinstance(adapter, str) or adapter not in CHECKERS:
         raise Unsupported(f"no implemented checker for {adapter}")
     toolbox.validate_exact_input(spec)
+    if receipt is not None and adapter != "order-extension-synthesis":
+        raise ValueError("solver receipt requires the order-extension adapter")
     try:
-        result = CHECKERS[adapter](spec)
+        result = order_extension(spec, receipt=receipt) if receipt is not None else CHECKERS[adapter](spec)
     except Unsupported as error:
         result = candidate(spec, str(error))
     parameters = result["parameters"]
+    if source["checker_sha256"] not in COMPATIBLE_CHECKERS:
+        result["proof_accessibility"] = profiles(adapter, parameters, result)
     return {
         "schema": SCHEMA, "id": digest([adapter, parameters, source["checker_sha256"]]), "adapter": adapter,
         "source_revision": source, "input": parameters,
@@ -80,13 +90,15 @@ def certify(adapter, spec, source):
     }
 
 
-def certify_recorded(adapter, spec, source):
+def certify_recorded(adapter, spec, source, *, receipt=None):
     checker = source["checker_sha256"]
-    if checker != PHASE44_CHECKPOINT_CHECKER and checker != fingerprint():
+    if checker not in COMPATIBLE_CHECKERS and checker != fingerprint():
         raise ValueError("certificate requires its recorded checker source")
+    if checker in COMPATIBLE_CHECKERS and adapter in PHASE44_ADAPTERS:
+        raise ValueError("adapter was unavailable in the recorded checker source")
     if checker == PHASE44_CHECKPOINT_CHECKER and adapter == "phi-undilated-order" and "max_half_period" in spec:
         raise ValueError("the recorded theta checker had a fixed half-period cap")
-    certificate = certify(adapter, spec, source)
+    certificate = certify(adapter, spec, source, receipt=receipt)
     if checker == PHASE44_CHECKPOINT_CHECKER and adapter in PHASE43_THEOREMS:
         result = certificate["result"]
         result["theorem_ids"] = []
@@ -104,7 +116,13 @@ def replay(certificate):
     toolbox.fields(source, "revision dirty_scripts checker_sha256", required="revision dirty_scripts checker_sha256")
     if not re.fullmatch(r"[0-9a-f]{40,64}", source["revision"]) or type(source["dirty_scripts"]) is not bool:
         raise ValueError("certificate requires its recorded checker source")
-    expected = certify_recorded(certificate["adapter"], certificate["input"], source)
+    receipt = None
+    if (certificate["adapter"] == "order-extension-synthesis" and isinstance(certificate["input"], dict)
+            and not {"frequencies", "rational", "period"} & certificate["input"].keys()):
+        receipt = certificate["result"]["witness"]["solver_receipt"]
+        if not isinstance(receipt, dict):
+            raise ValueError("order extension requires a solver receipt")
+    expected = certify_recorded(certificate["adapter"], certificate["input"], source, receipt=receipt)
     if encode(expected) != encode(certificate):
         raise ValueError("certificate differs from exact replay")
     return {"status": "verified", "id": expected["id"], "result_status": expected["result"]["status"]}

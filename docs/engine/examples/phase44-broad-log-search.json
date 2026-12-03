@@ -1,0 +1,14 @@
+{
+  "mode": "log",
+  "enumeration_mode": "nullspace_cached",
+  "bounds": {
+    "alphabet": {"nodes": ["1/2", "2/3", "2/5", "4/7", "2/11", "4/13", "2/17", "-17/19"]},
+    "targets": ["ln 3/2", "ln 2", "ln 23"],
+    "support": [8, 8],
+    "orders": [0],
+    "coefficients": [-2, -1, 1, 2],
+    "slopes": [1],
+    "schedule_groups": {"8": [[3, "1/2", "5/8"], [3, "3/4", "3/4"], [2, 1, 1]]},
+    "evaluation": {"b": 2, "N": 8, "shift": 2, "window_cap": 12}
+  }
+}

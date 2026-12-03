@@ -3,12 +3,13 @@
 from collections import Counter
 from fractions import Fraction
 import json
-from math import comb, prod
+from math import prod
 
 import representation_synthesis as toolbox
 
-from .search import Domain, alphabet
+from .search import Domain
 from .verifier import encode
+from .proof_accessibility import ProofFrontier, profiles
 
 
 OBJECTIVES = (
@@ -52,16 +53,8 @@ def coverage(config, cursor, total):
         add(by_schedule, family, end - start, done)
 
     if config["mode"] == "log":
-        bounds = config["bounds"]
-        nodes = len(alphabet(bounds["alphabet"]))
-        start = 0
-        for size in range(bounds["support"][0], bounds["support"][1] + 1):
-            schedules = {(Fraction(s),) * size for s in bounds.get("slopes", [1])}
-            schedules.update(tuple(map(Fraction, row)) for row in bounds.get("schedules", {}).get(str(size), ()))
-            for slopes in sorted(schedules):
-                end = start + comb(nodes, size) * len(set(bounds.get("orders", [0])))
-                segment(start, end, size, schedule_family(slopes))
-                start = end
+        for start, end, size, slopes in Domain(config).entries:
+            segment(start, end, size, schedule_family(slopes))
     elif config["mode"] == "verify":
         for start, row in enumerate(config["bounds"]):
             segment(start, start + 1, *dimensions(row["input"]))
@@ -226,12 +219,14 @@ def exact_metrics(certificate):
                         scope, "min", definition=definition)
     if result.get("simple_nonnormality_certified"):
         yield value(OBJECTIVES[6], "simple_nonnormality", "word length", 1, "certified_bound", "min")
+    # This legacy count is descriptive. Frontier comparisons use the named conditions.
     yield value(OBJECTIVES[7], "missing_hypotheses", "recorded hypothesis count", len(result.get("missing_hypotheses", [])),
                 "proof_metadata", "min", definition=f"{certificate['adapter']}/{result.get('status', 'unknown')}")
 
 
 def rankings(rows, limit):
     groups = {}
+    frontier = ProofFrontier()
     total = positive = 0
     source_counts = Counter()
     for (data,) in rows:
@@ -241,6 +236,8 @@ def rankings(rows, limit):
         positive += Fraction(result.get("usable_post_clearing_window", 0)) > 0
         revision = certificate["source_revision"]["checker_sha256"]
         source_counts[revision] += 1
+        for profile in result.get("proof_accessibility") or profiles(certificate["adapter"], spec, result):
+            frontier.add(certificate["id"], certificate["adapter"], profile, encode(profile["scope"]))
         target = target_key(spec, result)
         support, schedule = dimensions(spec)
         entry = dict(id=certificate["id"], adapter=certificate["adapter"], input=spec, target=target,
@@ -280,7 +277,7 @@ def rankings(rows, limit):
                     for group in tables[WINDOW] if group["metric"] == "usable_post_clearing_window"
                     and group["leaders"] and Fraction(group["leaders"][0]["bounds"][0]) > 0],
                 best_signed_precision_minus_clearing_margins=margins,
-                objective_rankings=tables, benchmark_comparisons=benchmarks)
+                objective_rankings=tables, benchmark_comparisons=benchmarks, proof_accessibility_frontier=frontier.rows())
 
 
 def compare_benchmarks(tables):

@@ -19,7 +19,7 @@ from .runtime import HEARTBEAT_SECONDS, Registry, StopControl, StopRequested, re
 from .search import CertificateLimit, DeferredLimit, Domain, VisitLimit
 from .sqlite_access import connect, is_busy, retry
 from .store import DiskBudget, Store, pending_receipts
-from .verifier import digest, fingerprint, read, replay, source_record
+from .verifier import PHASE44_BASE_CHECKER, digest, fingerprint, read, replay, source_record
 
 from .workers import WorkerLost, Workers, WorkerTimeout
 
@@ -50,6 +50,7 @@ def dashboard_publisher(args, identity):
 
 
 LEGACY_EXECUTION_HASHES = (
+    "435148473745618d2607f4eddb62f7e4ec1edcce095b25b577bccae9e93893dc",
     "d6e89a51b3bc1ad91d81185d7da157027429f0224e9024f44ab8c0619e5a52f7",
     "de9ddf53762b68fdea0eceb167f64cf6cb4595ca694ae1a9fcdac5fd03dcd7b4",
 )
@@ -87,7 +88,7 @@ def stopped_for(error, settings):
 def run_job(store, identity, args, *, targeted=False):
     job = store.job(identity, inspect=False)
     domain = Domain(job["config"])
-    if job["source"]["checker_sha256"] != fingerprint() or not any(
+    if job["source"]["checker_sha256"] not in {fingerprint(), PHASE44_BASE_CHECKER} or not any(
             store.job_id(domain, job["source"], revision) == identity
             for revision in (execution_hash(), *LEGACY_EXECUTION_HASHES)):
         raise ValueError("resume requires the registered search and checker source")
@@ -451,9 +452,17 @@ def main(argv=None):
             if args.action == "migrate-db":
                 output({"schema_version": schema_version(store.db)})
             elif args.action == "submit":
-                domain = Domain(read(args.config))
-                identity = store.add_job(domain, source_record(), execution_hash())
-                output({"job": identity, "work_units": domain.count, "priority": domain.priority})
+                config = read(args.config)
+                suite = isinstance(config, dict) and config.get("mode") == "suite"
+                if suite:
+                    toolbox.fields(config, "mode jobs", required="mode jobs")
+                    domains = [Domain(entry) for entry in toolbox.array(config["jobs"], "suite jobs", 1, 64)]
+                else:
+                    domains = [Domain(config)]
+                source, revision = source_record(), execution_hash()
+                submissions = [dict(job=store.add_job(domain, source, revision), work_units=domain.count,
+                                    priority=domain.priority) for domain in domains]
+                output({"jobs": submissions} if suite else submissions[0])
             elif args.action == "retry-incomplete":
                 run_job(store, args.job, args, targeted=True)
                 result = store.report(args.job, 5)
@@ -477,7 +486,8 @@ def main(argv=None):
                 limit = toolbox.integer(args.limit, "report limit", 0, 10000)
                 with store.scan_snapshot():
                     identities = [args.job] if args.job else [job["id"] for job in store.jobs()]
-                    reports = [store.report(identity, limit, include_config=args.config, include_analysis=args.action == "report")
+                    reports = [store.report(identity, limit, include_config=args.config, include_frontier=args.action == "report",
+                                            include_analysis=args.action == "report")
                                for identity in identities]
                     result = reports[0] if args.job else {"database": str(args.db.resolve()), "jobs": reports}
                     if args.action == "report":

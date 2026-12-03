@@ -10,6 +10,7 @@ import representation_synthesis as toolbox
 
 from . import math_adapters as math
 from .discovery import MAX_THETA_HALF_PERIOD, euler_parameters, mixed_degree_parameters, phi_parameters
+from .log_nullspace import chamber_schedules, exclusion_witness
 from .verifier import certify, digest, encode
 
 MAX_INDEX = 2**63 - 1
@@ -233,8 +234,10 @@ class Domain:
         self.priority = toolbox.integer(spec.get("priority", 0), "priority", -100_000)
         self.mode = spec["mode"]
         self.enumeration_mode = spec.get("enumeration_mode", "exhaustive")
-        if self.enumeration_mode not in {"exhaustive", "separated_cached"}:
-            raise ValueError("enumeration_mode requires exhaustive or separated_cached")
+        if self.enumeration_mode not in {"exhaustive", "separated_cached", "nullspace_cached"}:
+            raise ValueError("enumeration_mode requires exhaustive, separated_cached or nullspace_cached")
+        if self.enumeration_mode == "nullspace_cached" and self.mode != "log":
+            raise ValueError("nullspace_cached requires log mode")
         self.minimum_normality_order = toolbox.integer(spec.get("minimum_normality_order", 0),
                                                        "minimum normality order", 0, 12)
         self.identity_cache = {}
@@ -269,14 +272,14 @@ class Domain:
             raise ValueError("work-unit count exceeds the SQLite integer range")
 
     def prepare_log(self, bounds):
-        toolbox.fields(bounds, "alphabet targets support orders exact_order coefficients slopes schedules zero_bands evaluation",
+        toolbox.fields(bounds, "alphabet targets support orders exact_order coefficients slopes schedules zero_bands evaluation schedule_groups",
                        required="alphabet targets support coefficients")
         self.nodes = alphabet(bounds["alphabet"])
         targets = toolbox.array(bounds["targets"], "targets", 1, 64)
         canonical_targets = [math.target_record(t) for t in targets]
         self.targets = list({digest(t): t for t in canonical_targets}.values())
         lo, hi = toolbox.array(bounds["support"], "inclusive support range", 2, 2)
-        lo = toolbox.integer(lo, "minimum support", 0, min(64, len(self.nodes)))
+        lo = toolbox.integer(lo, "minimum support", int(self.enumeration_mode == "nullspace_cached"), min(64, len(self.nodes)))
         hi = toolbox.integer(hi, "maximum support", lo, min(64, len(self.nodes)))
         self.orders = sorted({toolbox.integer(order, "moment order", 0, 16)
                               for order in toolbox.array(bounds.get("orders", [0]), "orders", 1, 17)})
@@ -300,11 +303,22 @@ class Domain:
         targets = [toolbox.exponent_vector(t) for t in self.targets]
         self.primes, self.valuations = toolbox.log_system(self.nodes, set().union(*targets))
         self.target_rhs = [[t.get(p, 0) for t in targets] for p in self.primes]
+        if self.enumeration_mode == "nullspace_cached":
+            positions = {p: i for i, p in enumerate(self.primes)}
+            self.target_masks = [sum(1 << positions[p] for p in t) for t in targets]
+            self.node_masks = [sum(1 << i for i, row in enumerate(self.valuations) if row[j])
+                               for j in range(len(self.nodes))]
+        groups = bounds.get("schedule_groups", {})
+        if groups and self.enumeration_mode != "nullspace_cached":
+            raise ValueError("schedule_groups requires nullspace_cached")
+        toolbox.fields(groups, " ".join(map(str, range(lo, hi+1))), label="schedule groups")
         self.entries = []
         self.count = 0
         for size in range(lo, hi+1):
-            schedules = sorted({(s,) * size for s in self.slopes} | self.schedules.get(str(size), set()))
-            for schedule in schedules:
+            schedules = {(s,) * size for s in self.slopes} | self.schedules.get(str(size), set())
+            if str(size) in groups:
+                schedules.update(chamber_schedules(groups[str(size)], size, self.evaluation.get("N", 1), self.zero_bands, cap))
+            for schedule in sorted(schedules):
                 if any(s <= 0 for s in schedule) or any(s // t > cap for s in schedule for t in self.zero_bands):
                     raise ValueError("explicit slopes must be positive and band cutoffs within max_cutoff")
                 end = self.count + comb(len(self.nodes), size) * len(self.orders)
@@ -378,9 +392,22 @@ class Domain:
             return
         columns = combination_at(len(self.nodes), size, support_index)
         nodes = tuple(self.nodes[c] for c in columns)
+        nullspace = self.enumeration_mode == "nullspace_cached"
+        # Reserve one deterministic rank per target for its linear exclusion.
+        if nullspace:
+            mask = 0
+            for column in columns:
+                mask |= self.node_masks[column]
+            missing_primes = [bool(wanted & ~mask) for wanted in self.target_masks]
+            for i, missing in enumerate(missing_primes):
+                if missing and i+1 > after:
+                    stats["prime support exclusions"] += 1
+                    yield self.log_exclusion(i+1, i, nodes, slopes, order)
+            if all(missing_primes):
+                return
         bands = [[toolbox.logarithm_prefix(x, s // t) for x, s in zip(nodes, slopes)] + [0] * len(self.targets)
                  for t in self.zero_bands]
-        if self.enumeration_mode == "separated_cached":
+        if self.enumeration_mode != "exhaustive":
             reduced, pivots = self.cached_identity(nodes, columns, order)
             if bands:
                 reduced, pivots = toolbox.reduced_rows([*reduced, *bands], size)
@@ -391,13 +418,18 @@ class Domain:
         for _ in range(size - len(pivots)):
             spans.append(1 + len(self.grid)*spans[-1])
         spans.reverse()
-        for i in range(after // spans[0], len(self.targets)):
+        first_rank = len(self.targets) if nullspace else 0
+        for i in range(max(0, (after-first_rank) // spans[0]), len(self.targets)):
+            if nullspace and missing_primes[i]:
+                continue
             target = self.targets[i]
             k = size + i
+            root = first_rank + 1 + i*spans[0]
             if any(row[k] for row in reduced[len(pivots):]):
                 stats["inconsistent exact systems"] += 1
+                if nullspace and root > after:
+                    yield self.log_exclusion(root, i, nodes, slopes, order)
                 continue
-            root = 1 + i*spans[0]
             for rank, coefficients in bounded_solutions(
                     reduced, pivots, size, k, self.grid, stats, visit, root, after, spans):
                 if self.exact_order and not sum(x*a for x, a in zip(next_moment, coefficients)):
@@ -408,6 +440,11 @@ class Domain:
                     coefficients=list(map(str, coefficients)) or [0], slopes=list(map(str, slopes)) or [1],
                     moment=order, exact_order=self.exact_order, zero_bands=list(map(str, self.zero_bands)),
                     **self.evaluation), None
+
+    def log_exclusion(self, rank, index, nodes, slopes, order):
+        spec = dict(target=self.targets[index], nodes=list(map(str, nodes)), slopes=list(map(str, slopes)),
+                    moment=order, zero_bands=list(map(str, self.zero_bands)))
+        return rank, "log-system-exclusion", dict(spec, dual=exclusion_witness(spec)), None
 
     def digit_candidate(self, index):
         choice, right_index = divmod(index, self.right_count)

@@ -1,0 +1,9 @@
+{
+  "mode": "verify",
+  "bounds": [
+    {"adapter": "order-extension-synthesis", "label": "Binary order-three stationary countermodel", "input": {"base": 2, "order": 3, "compare_radices": [2, 3, 5, 10]}},
+    {"adapter": "order-extension-synthesis", "label": "Two independent cells force binary order three", "input": {"base": 2, "order": 3, "equalities": [{"coefficients": {"0": 1}, "rhs": "1/8"}, {"coefficients": {"2": 1}, "rhs": "1/8"}]}},
+    {"adapter": "order-extension-synthesis", "label": "The period 0011 has exact binary order two", "input": {"base": 2, "order": 3, "period": [0, 0, 1, 1]}},
+    {"adapter": "polynomial-phase-order", "label": "Algebraic linear phase with exact binary order one", "input": {"base": 2, "degree": 1, "minimal": [-1, 0, 2], "isolator": ["7/10", "3/4"], "max_order": 2}}
+  ]
+}

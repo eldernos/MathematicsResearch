@@ -157,7 +157,7 @@ def job_record(db, path, identity, *, inspect=True, include_incomplete=True, inc
 
 def receipt_details(db, version, identity, *, limit=-1):
     exact = incomplete_records(db, identity, limit=limit)
-    details = {"incomplete_evaluations": exact}
+    details = {"incomplete_evaluations": exact, "legacy_deferred_evaluations": []}
     if version >= 3:
         legacy_limit = max(0, limit - len(exact)) if limit >= 0 else -1
         details["legacy_deferred_evaluations"] = legacy_receipts(db, version, identity, limit=legacy_limit)
@@ -566,6 +566,7 @@ class Store:
                                              for scope, candidate, profile in rows]
             if include_analysis:
                 report["analysis"] = self.query(limit, identity=identity)
+                report["proof_accessibility_frontier"] = report["analysis"]["proof_accessibility_frontier"]
         return report
 
     def snapshot_report(self, identity, limit, include_config):
