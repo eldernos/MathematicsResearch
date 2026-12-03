@@ -1,0 +1,726 @@
+\documentclass[11pt]{article}
+\input{../common/preamble.tex}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{unreleased candidate}
+\renewcommand{\leancommit}{20df915da5b16ba7548c9eaa8d7c7234adaefd30}
+\hypersetup{pdftitle={Exact discrepancy laws and radix dependence in multiplicative Lambert series},
+  pdfsubject={Multiplicative Lambert series, extreme discrepancy, radix dependence, moving windows}}
+\usepackage[numbers,sort&compress]{natbib}
+
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\LL}{\log\log N}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\PaperVI}{\cite{PaperVI}}
+\newcommand{\PaperX}{\cite{PaperX}}
+\newcommand{\reg}[1]{\texttt{#1}}
+\newcommand{\rp}[2]{\href{https://github.com/eldernos/MathematicsResearch/blob/\leancommit/#1}{#2}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Exact Discrepancy Laws and Radix Dependence\\[3pt] in Multiplicative Lambert Series\par}
+\vspace{10pt}
+\makebyline{1.0 (candidate)}{3 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $c$ be a nonnegative multiplicative function with $c(p^e)\le e+1$ and $c(p)=2$ on a set of
+primes of density $\delta\in(0,1)$, $c(p)=0$ on the other primes outside a fixed modulus, and put
+$L_c(b)=\sum_{n\ge1}c(n)b^{-n}$ in radix $b\ge2$. Paper~VI showed in base two that the extreme
+discrepancy $D_N$ of $(\{2^nL_c\})_{n<N}$ satisfies $1-D_N\asymp(\log\log N)/(\log N)^{1-\delta}$.
+Here the order is replaced by an exact asymptotic law and its dependence on the radix. For a real
+nonprincipal Dirichlet character $\chi$ one has $1-D_N(L_\chi(b);b)=\sup_x|D_N(x+L_\chi(b);b)-D_N(x;b)|\sim
+\frac{C_\chi}{2\log b}\frac{\log\log N}{\sqrt{\log N}}$ if $b$ is a power of $2$, and the constant is
+multiplied by $1+\log 2$ for every other radix, so the leading constant is discontinuous across radices
+($C_\chi$ is the Landau--Wirsing support constant; for $\chi_4$ it is the Landau--Ramanujan constant, and the
+case $b=2$ is the series $(\theta_3(1/2)^2-1)/4$). The general law is
+$(\kappa+\delta\log 2\cdot\mathbf 1_{b\ne2^k})\,C_c\log\log N/(\log b\,(\log N)^{\kappa})$, $\kappa=1-\delta$, up to a
+radix-dependent threshold $\delta^*_b$ in $\delta$, beyond which only two-sided bounds are proved.
+The window gap $1-D_{N,H}$ has the same order on every window $N^a\le H\le N$ with $a>7/12$ (and $a>0.53$ with Kumchev's theorem) 
+and on almost all windows for every fixed $a>1/6$; the exact constants hold on all windows with $H\ge N\exp(-c\sqrt{\log N})$ unconditionally,
+on all windows with $a>1/2$ under GRH, and on almost all windows for every fixed $a>0$ resting on an unrefereed preprint. For nonprincipal characters of odd order, where the support has positive
+density, the Lambert series of $\Phi\circ(1*\chi)$, for every nonzero additive $\Phi$, are disjunctive in every radix, in every window $N^a\le H\le N$ with
+$a>7/12$ and in almost all windows with $a>1/6$; additivity of $\Phi$ cannot be dropped. Binary quadratic
+forms and Euler's square are treated by the same method. The finite discrepancy inequalities are verified
+in Lean~4; the analytic estimates are written proofs resting on named external theorems, which are listed
+and audited. All written proofs have been checked only by AI models.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{What Paper VI proved, and what is new here}
+
+For $x\in\R$ and an integer radix $b\ge2$ write $x_n=\{b^nx\}$ and let
+\[
+D_N(x;b)=\sup_{0\le s<t\le1}\left|\frac{\#\{0\le n<N:\ s\le x_n<t\}}{N}-(t-s)\right|
+\]
+be the extreme discrepancy of the first $N$ shifts. A number is normal in radix $b$ iff $D_N(x;b)\to0$. At the
+opposite end $D_N\to1$ defines the \emph{numerical translation kernel} $K_b$; the quantity
+$1-D_N(z;b)$ is then the \emph{deficit} of $z$. The identity of the companion Paper~X~\cite{PaperX},
+\begin{equation}\label{eq:sharp}
+\sup_{x\in\R}\bigl|D_N(x+z;b)-D_N(x;b)\bigr|=1-D_N(z;b)\qquad(N\ge1),
+\end{equation}
+attained at $x=0$ and verified in Lean, says that the deficit of $z$ is exactly the worst change of
+discrepancy under translation by $z$. Hence every asymptotic for the deficit proved below is also an exact
+statement about the worst translation.
+
+Paper VI~\cite{PaperVI} (version~1.0, alphaXiv record \reg{VI}) studies, in \emph{base two only},
+\[
+L=\sum_{n\ge1}c(n)2^{-n}=\sum_{m\ge1}\frac{(c*\mu)(m)}{2^m-1},
+\]
+for multiplicative $c\ge0$ with $c(p^e)\le e+1$, $c(p)=2$ on a prime set $S$ of density $\delta\in(0,1)$ containing a
+reduced residue class, $c(p)=0$ on the remaining primes outside a fixed modulus $q_0$, and
+$c(p_0^{2u})=2u+1$ for one $p_0\in S$ (its hypotheses (H1)--(H4)). Its principal theorem is the
+following, and \emph{nothing in the present paper restates it as new}.
+
+\begin{theorem*}[Paper VI, v1.0]
+For every fixed $a>7/12$ and binary word $w$ containing a one, $\#\{N\le n<N+H:\ x_n\in I_w\}\asymp_{w,a}H/(\log N)^{1-\delta}$ uniformly for $N^a\le H\le N$;
+the all-zero word occurs $H-\Theta(H/(\log N)^{1-\delta})$ times. Hence $L$ is disjunctive but not simply normal, and
+$1-D_N(L;2)\asymp(\log\log N)/(\log N)^{1-\delta}$.
+\end{theorem*}
+
+Paper~VI gives the \emph{order} of the deficit in base two. It leaves open the exact constant, whether the order or the
+constant depends on the radix, what happens on moving windows, and what survives when $c$ is replaced
+by a multiplicative function whose support has positive density. These are the questions answered here. Everything
+below is a new theorem relative to Paper~VI's v1.0 statements, except where a result is marked as quoted.
+
+\subsection{Setting}\label{subsec:setting}
+
+Throughout $p,q$ denote primes, $\ell_N=\log_b\log N$ and $\|y\|$ is the distance from $y$ to $\Z$. A
+\emph{prime-density class} $\mathcal C(\delta;q_0)$ is the class of functions $c:\N\to\Z_{\ge0}$ with:
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=3em]
+\item $c$ is multiplicative, $c(1)=1$, and $c(p^e)\le e+1$ for every prime power.
+\item There is a set $S$ of primes with $p\nmid q_0$ for $p\in S$, natural density $\delta\in(0,1)$ among the primes, and
+$\sum_{p\le x,\ p\in S}1/p=\delta\log\log x+M_S+o(1)$; $c(p)=2$ for $p\in S$ and $c(p)=0$ for $p\notin S$, $p\nmid q_0$.
+\end{enumerate}
+Put $\kappa=1-\delta$. By Wirsing's theorem the support counting function satisfies
+$S_c(N):=\#\{n\le N:\ c(n)>0\}\sim C_cN/(\log N)^{\kappa}$, with $C_c>0$ an explicit Euler-product constant. The
+leading example is $c_\chi=1*\chi$ for a real nonprincipal Dirichlet character $\chi$ modulo $q$: here
+$\delta=\kappa=1/2$, $c_\chi(n)=\prod_{p^e\Vert n,\ \chi(p)=1}(e+1)$ if every exponent at a prime with
+$\chi(p)=-1$ is even and $0$ otherwise, and
+$L_\chi(b):=\sum_{n\ge1}c_\chi(n)b^{-n}=\sum_{m\ge1}\chi(m)/(b^m-1)$. The support is a union of residue classes
+in the sense of Selberg--Delange, and
+\begin{equation}\label{eq:Cchi}
+C_\chi=\Bigl(\frac{L(1,\chi)}{\pi}\prod_{\chi(p)=-1}\Bigl(1-\frac1{p^2}\Bigr)^{-1}\prod_{p\mid q}\Bigl(1-\frac1p\Bigr)^{-1}\Bigr)^{1/2}.
+\end{equation}
+For $\chi=\chi_4$, $c_{\chi_4}=r_2/4$ and $C_{\chi_4}=K=0.764223653\ldots$, the Landau--Ramanujan
+constant. For radix $b$ write $b=2^sb'$ with $b'$ odd and set
+\[
+\beta_b=\frac{\log b}{\log b'}\in[1,\infty],\qquad \delta^*_b=\frac{\beta_b}{\beta_b+\log2},
+\]
+so that $\beta_b=1$ and $\delta^*_b=1/(1+\log2)=0.5906\ldots$ for odd $b$, $\delta^*_b=1$ for $b=2^k$, and
+$\delta^*_6,\delta^*_{10},\delta^*_{12}=0.7018,\,0.6736,\,0.7654$ (to four places).
+For a moving window put $D_{N,H}(x;b)=D_H(\{b^Nx\};b)$, the extreme discrepancy of the $H$ shifts
+$x_N,\dots,x_{N+H-1}$.
+
+\subsection{Main results}
+
+\begin{maintheorem}[Exact leading constant, base two, real characters]\label{thm:A}
+Let $\chi$ be a real nonprincipal Dirichlet character. Then, as $N\to\infty$,
+\[
+1-D_N(L_\chi(2);2)=\sup_x\bigl|D_N(x+L_\chi(2);2)-D_N(x;2)\bigr|\ \sim\ \frac{C_\chi}{2\log2}\ \frac{\log\log N}{\sqrt{\log N}}.
+\]
+In particular
+\[
+1-D_N\!\Bigl(\sum_{m\ge1}\frac{\chi_4(m)}{2^m-1};2\Bigr)\sim\frac{K}{2\log2}\frac{\log\log N}{\sqrt{\log N}},
+\]
+and the same asymptotic holds for $\theta_3(1/2)^2=\bigl(\sum_{j\in\Z}2^{-j^2}\bigr)^2=1+4L_{\chi_4}(2)$.
+The relative error is $O(\log\log\log N/\log\log N)$.
+\end{maintheorem}
+
+\begin{maintheorem}[Radix dependence]\label{thm:B}
+Let $c\in\mathcal C(\delta;q_0)$, $b\ge2$, $\omega=\delta\log2/\kappa$ and
+$\Phi_N=C_c\,\log\log N/(\log b\,(\log N)^{\kappa})$. Then $1-D_N(L_c(b);b)=\sup_x|D_N(x+L_c(b);b)-D_N(x;b)|$ and:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if $b$ is a power of $2$: $1-D_N\sim\kappa\,\Phi_N$ for every $\delta\in(0,1)$;
+\item if $b$ is not a power of $2$ and $\delta\le\delta^*_b$: $1-D_N\sim(\kappa+\delta\log 2)\,\Phi_N$;
+\item if $b$ is not a power of $2$ and $\delta>\delta^*_b$: unconditionally
+$\kappa\bigl(1+\omega-g_{\beta_b}(\omega)\bigr)\le\liminf(1-D_N)/\Phi_N\le\limsup(1-D_N)/\Phi_N\le\kappa+\delta\log2$,
+where $g_\beta(y)=\sum_{i\ge0}\bigl(y\gamma^i/\beta-1\bigr)_+$, $\gamma=1-1/\beta$ (for odd $b$ the lower value is $2\kappa$),
+and the upper value is the limit under the digit hypothesis $(\mathrm R_b)$ of \cref{sec:beyond}.
+\end{enumerate}
+For a real nonprincipal character ($\delta=1/2$, always $\le\delta^*_b$), the constant multiplying
+$\frac{C_\chi}{2\log b}\frac{\log\log N}{\sqrt{\log N}}$ is $1$ if $b=2^k$ and $1+\log 2$ otherwise: the leading
+constant is discontinuous across radices.
+\end{maintheorem}
+
+\begin{maintheorem}[Moving and almost-all windows]\label{thm:C}
+Let $c$ satisfy the hypotheses (H1)--(H4) of Paper~VI, with $b=2$ and $\kappa=1-\delta$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every fixed $a>7/12$, $1-D_{N,H}(L_c;2)\asymp_a(\log\log N)/(\log N)^{\kappa}$ uniformly for $N^a\le H\le N$, and
+$\sup_x|D_{N,H}(x+L_c)-D_{N,H}(x)|=1-D_{N,H}(L_c)$ for all $N\ge0$, $H\ge1$. The range extends to $a>0.53$ for the lower bound.
+\item For every fixed $1/6<a\le1$, every word $w$ containing a one, $\#_w(N,H)\asymp_{w,a}H/(\log X)^\kappa$ and the same
+two-sided order for $1-D_{N,H}$ hold for all $N\in[X,2X]$ outside an exceptional set of size $o(X)$, for each $H\in[X^a,X]$.
+\item (exact window constants) If $c=c_\chi$, then $1-D_{N,H}(L_\chi(b);b)$ has the constants of \cref{thm:B}(i),(ii)
+uniformly for $N\exp(-c_1\sqrt{\log N})\le H\le N$, and, using one published preprint, for almost all $N\in[X,2X]$
+at every fixed power $H\ge X^{a}$, $a>0$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Odd-order characters]\label{thm:D}
+Let $\chi$ be a nonprincipal Dirichlet character of order $h\ge2$, let $\Phi:\Z[\zeta_h]\to\Z$ be a nonzero additive
+map and put $a(n)=\Phi((1*\chi)(n))$. For every radix $b\ge2$ the number $F_b(a)=\sum a(n)b^{-n}$ is disjunctive
+in radix $b$, hence irrational; each word $w$ occurs at least $X\exp(-C_w\log\log X\cdot\log\log\log X)$ times
+among the first $X$ digits. The same lower bound holds in every window $[N,N+H)$ with $N^a\le H\le N$ for every fixed
+$a>7/12$, and in almost all windows for every fixed $a>1/6$. Additivity of $\Phi$ cannot be dropped:
+for $\Phi_{\rm ind}=\ind_{z\ne0}$ the number $F_b(\Phi_{\rm ind}\circ(1*\chi))$ is not disjunctive in any radix.
+\end{maintheorem}
+
+\begin{maintheorem}[Theta series and binary forms]\label{thm:E}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $1-D_N(\theta_3(1/2);2)\sim\log_2N/(2\sqrt N)$.
+\item For every positive definite integral binary quadratic form $Q$ and every radix $b$,
+$\liminf(1-D_N(\Theta_Q(1/b);b))/\Psi_N\ge1$ with $\Psi_N=C_Q\log\log N/(2\log b\sqrt{\log N})$.
+For a primitive form of fundamental discriminant $\Delta<0$ the exact constant is
+$1+\log2\cdot\mathbb E_\Delta[1-1/d]$ in radix $2^k$ and $1+\log 2$ in every other radix; it equals $1$ when
+$\mathrm{Cl}(\Delta)$ is a $2$-group and $1.362117\ldots$ for $\Delta=-23$.
+\item For Euler's square $E_b^2=(\prod_{k\ge1}(1-b^{-k}))^2$, $1-D_N\sim\frac{3C_\eta}{4\log b}\frac{\log\log N}{(\log N)^{3/4}}$
+if $b=2^k$ and $\frac{C_\eta(3+\log2)}{4\log b}\frac{\log\log N}{(\log N)^{3/4}}$ otherwise, $C_\eta=2.418529\ldots$
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{Evidence, scope and what is not claimed}\label{subsec:evidence}
+
+Each statement carries one label, following the repository's convention: \evidence{Kernel-verified} (a Lean~4 declaration),
+\evidence{Lean-supported paper proof} (a written proof whose named finite steps are Lean declarations; no analytic
+step is formalized), \evidence{Paper proof}, \evidence{External input}, \evidence{Conditional} (a proved implication whose
+hypothesis is unproved, here Dirichlet GRH or a digit hypothesis) and \evidence{Open}. Finite computations are
+finite measurements and are never used as evidence for an asymptotic constant. \Cref{tab:survey} gives the survey;
+\cref{sec:formal} audits every external theorem. The finite inequalities used (\cref{sec:toolkit}) are
+\evidence{Kernel-verified}. \Cref{thm:A,thm:B} are \evidence{Lean-supported paper proof}s. \Cref{thm:C}(i) is a
+\evidence{Lean-supported paper proof}; (ii), (iii) and \cref{thm:D} are \evidence{Paper proof}s with
+\evidence{External input}s; every statement about $a\le7/12$ for \emph{all} windows is outside the unconditional
+theory and appears only as \evidence{Conditional} (Dirichlet GRH, \cref{rem:grh}). Cross-provider AI review of the
+sources is not independent human peer review: no human specialist has read any proof in this paper.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{3.0cm}p{5.8cm}p{1.4cm}p{3.6cm}@{}}
+\toprule
+Result & Content & Registry & Evidence\\
+\midrule
+\Cref{thm:A} & exact constant $C_\chi/(2\log2)$, base 2 & GF-05 & Lean-supported paper proof\\
+\Cref{thm:B}(i),(ii) & radix $2^k$ vs others, factor $1+\log 2$; threshold $\delta^*_b$ & GF-12, GF-21 & Lean-supported paper proof\\
+\Cref{thm:B}(iii) & two-sided bounds beyond threshold; exact value under $(\mathrm R_b)$ & GF-12, GF-21 & Paper proof; Conditional\\
+\Cref{thm:C}(i),(ii) & window gap, almost-all windows & GF-48, GF-56 & Lean-supported / Paper proof\\
+\Cref{thm:C}(iii) & exact window constants & GF-56 & Paper proof; one preprint\\
+\Cref{thm:D} & odd-order characters, windows, additivity & GF-22, GF-48, GF-56 & Paper proof; External input\\
+\Cref{thm:E} & theta, binary forms, Euler's square & GF-06, GF-12, GF-21 & Paper proof; External input\\
+\Cref{prop:barrier} & zero-block barrier for odd-order characters & GF-56 & Paper proof; finite certificate\\
+\bottomrule
+\end{tabular}
+\caption{Survey of the results. Every identifier is registered in \rp{docs/registry/GF.toml}{\ttt{docs/registry/GF.toml}}.}\label{tab:survey}
+\end{table}
+
+\subsection{Relation to earlier work}\label{subsec:context}
+
+For $\theta_3(1/2)^2$ Bailey, Borwein, Crandall and Pomerance~\cite{BBCP2004} proved that the number of ones among the first
+$M$ binary digits is asymptotic to $C_0M/\sqrt{\log M}$ (their Theorem~9.4); this is the one-density statement
+behind \cref{thm:A}, but it concerns neither the discrepancy nor translation. Erd\H{o}s~\cite{Erdos1948} proved
+irrationality of series with weight $\chi_4(n)$. The multiplicative Lambert class, its disjunctivity and the planting
+of words are Paper~VI~\cite{PaperVI}; the arithmetic of the support is classical (Landau, Wirsing,
+Selberg--Delange, Shiu), and the short-interval prime inputs are published theorems (\cref{sec:formal}). Hooley
+and Matom\"aki--Radziwi\l\l~\cite{Hooley94,MR2} treat the support of $c_{\chi_4}$ in almost all short intervals; this is an
+input to \cref{thm:C}(ii),(iii), not a result of this paper. Disjunctivity of the (non-Lambert) divisor-function series, the
+Erd\H{o}s--Borwein constant, is a separate problem treated by other authors~\cite{Campbell2026,SudeDisj,SudeElem,MiraCult}
+and is not touched here (the method of \cref{sec:odd} excludes the principal character). No systematic literature
+search has been performed; \texttt{PRIORITY\_AND\_READINESS.md} records the assessment and its limits.
+
+\section{The finite toolkit}\label{sec:toolkit}
+
+Fix $b\ge2$. For $F\in\R$ put $E_N(\varepsilon)=\#\{0\le n<N:\ \|b^nF\|>\varepsilon\}$. The facts below are
+elementary; the first three are Lean declarations, cited at the source pin.
+
+\begin{lemma}[Arcs and the deficit bound]\label{lem:deficit}
+For every $F$, $N\ge1$ and $\varepsilon\ge0$, $1-D_N(F;b)\le2\varepsilon+E_N(\varepsilon)/N$.
+\end{lemma}
+\begin{proof}
+$D_N$ is the supremum over circle arcs $I$ of $\mu_N(I)-|I|$, where $\mu_N$ is the empirical law of $(\{b^nF\})_{n<N}$
+(an interval or its complement is an arc; \lean{SharpTranslation}{123}{\ttt{arc\_le}} and
+\lean{SharpTranslation}{167}{\ttt{interval\_eq\_arc\_excess}}). Take $I=\{y:\|y\|\le\varepsilon\}$,
+$|I|\le2\varepsilon$ and $\mu_N(I)=1-E_N(\varepsilon)/N$. This is
+\lean{Phase18Synthetic}{524}{\ttt{discrepancy\_deficit\_le}}.
+\end{proof}
+
+\begin{lemma}[Circle separation]\label{lem:sep}
+Let $\zeta\ge0$, $0<\Delta$ and $\zeta+\Delta<\eta\le1/2$. If at least $\Delta N$ of the shifts satisfy $\|x_n\|\le\zeta$ and at least
+$\Delta N$ satisfy $\|x_n\|\ge\eta$, then $1-D_N\ge\Delta$.
+\end{lemma}
+\begin{proof}
+For an arc $I$ put $e(I)=1-\mu_N(I)+|I|$, so that $1-D_N=\inf_Ie(I)$. If $|I|\ge\Delta$, $e(I)\ge\Delta$. If $|I|<\Delta$, then $I$ cannot
+contain a point with $\|x\|\le\zeta$ and a point with $\|x\|\ge\eta$ (their distance is at least $\eta-\zeta>\Delta>|I|$), so
+$I$ misses all near points or all far points, and $\mu_N(I)\le1-\Delta$. This is
+\lean{CoefficientTransfer}{686}{\ttt{one\_sub\_discrepancy\_ge\_of\_bulk\_and\_far}}.
+\end{proof}
+
+\begin{lemma}[Sharp translation]\label{lem:sharp}
+Identity~\eqref{eq:sharp} holds for all $b\ge2$, $z\in\R$, $N\ge1$.
+\evidence{Kernel-verified}: \lean{SharpTranslation}{386}{\ttt{sharp\_translation\_isGreatest}}; quoted from Paper~X~\cite{PaperX}.
+\end{lemma}
+
+\begin{corollary}[Windows]\label{cor:windows}
+For all $N\ge0$, $H\ge1$: $\sup_x|D_{N,H}(x+z;b)-D_{N,H}(x;b)|=1-D_{N,H}(z;b)$.
+\end{corollary}
+\begin{proof}
+$D_{N,H}(x;b)=D_H(y;b)$ with $y=\{b^Nx\}$, and $y\mapsto D_H(y;b)$ is $1$-periodic. As $x$ runs over $\R$, $y$ runs over $[0,1)$, and
+$\{b^N(x+z)\}\equiv y+\{b^Nz\}\pmod1$. Apply \cref{lem:sharp} to the real number $\{b^Nz\}$.
+\end{proof}
+
+\subsection{Displaced sources}
+
+Let $a:\N\to\Z$ with $\sum_m|a(m)|b^{-m}<\infty$ and $F=\sum_ma(m)b^{-m}$. For $a(m)\ne0$ write $a(m)=b^{V(m)}U(m)$ with
+$b\nmid U(m)$ (the decomposition is \lean{CoefficientTransfer}{543}{\ttt{radixVal}}, \lean{CoefficientTransfer}{547}{\ttt{radixUnit}}),
+let $u(m)$ be the number of base-$b$ digits of $|U(m)|$, and put $t(m)=m-V(m)$ (the \emph{arrival}) and $\tilde t(m)=t(m)-u(m)$.
+
+\begin{theorem}[Displaced reindexing]\label{thm:reindex}
+Each fibre $\{m:\ t(m)=t\}$ is finite and only finitely many $m$ have $t(m)\le0$. With $C(t)=\sum_{t(m)=t}U(m)$,
+$F=\sum_{t\in\Z}C(t)b^{-t}$ and $\{b^nF\}=\bigl\{\sum_{d\ge1}C(n+d)b^{-d}\bigr\}$ for all $n\ge0$.
+\end{theorem}
+\begin{proof}
+Since $|U|\ge1$, a fibre of size $k$ at $t$ contributes at least $kb^{-t}$ to $\sum|a(m)|b^{-m}$, which is finite; and a term with $t(m)\le0$ has
+$|a(m)|b^{-m}\ge1$. Absolute convergence permits rearrangement. At shift $n$ the terms with $t\le n$ contribute the integers
+$C(t)b^{n-t}$ (identity \lean{CoefficientTransfer}{617}{\ttt{displaced\_term\_eq}}). \qedhere
+\end{proof}
+
+Write $A(t)=\sum_{d\ge1}C(t+d)b^{-d}$, so that $x_n=\{A(n)\}$. Two consequences are used throughout.
+
+\begin{lemma}[Isolated source]\label{lem:isolated}
+Suppose $C(t)=U\ne0$, $b\nmid U$, and $C(s)=0$ for $t-R\le s<t$ and $t<s\le t+R$. Then $A(t)=b^{-R}A(t+R)$ and, for $1\le j\le R$,
+$x_{t-j}=\{b^{-j}(U+A(t))\}$. If moreover $|A(t)|\le\frac12$ and $|U|<b^u$, $|U|\ge b^{u-1}$, then for $\lambda\ge1$ with $R\ge u+\lambda-1$ and $\eta\le b^{-\lambda}/2$:
+the indices $t-j$ with $1\le j\le\lambda$ and with $u+1\le j\le u+\lambda-1$ (all $\le R$) satisfy $\|x_{t-j}\|\ge\eta$; there are at
+least $\min(u,\lambda)+\lambda-1$ of them.
+\end{lemma}
+\begin{proof}
+The first two claims are \cref{thm:reindex} with the gap hypotheses. For $1\le j$ and an integer $k$, $|b^{-j}(U+A)-k|=b^{-j}|U+A-kb^j|\ge b^{-j}(|U-kb^j|-\frac12)\ge\frac12b^{-j}$,
+because $U-kb^j$ is a nonzero integer ($b\nmid U$). For $j\ge u+1$ the nearest integer is $0$ and $\|b^{-j}(U+A)\|=b^{-j}|U+A|\ge b^{-j}(b^{u-1}-\frac12)\ge\frac12b^{-\lambda}$ when $j\le u+\lambda-1$.
+The count is \lean{RadixWidthLaw}{139}{\ttt{card\_far\_in\_gap\_ge}}, with \lean{RadixWidthLaw}{69}{\ttt{dist0\_div\_pow\_ge}} and \lean{RadixWidthLaw}{102}{\ttt{dist0\_div\_pow\_eq}}.
+\end{proof}
+
+\begin{theorem}[Displaced width inequality]\label{thm:width}
+For $N\ge1$, $L\ge0$, $\varepsilon>0$,
+\[
+E_N(\varepsilon)\le\Bigl|\bigcup_{a(m)\ne0}[\tilde t(m)-L,\,t(m)-1]\cap[0,N)\Bigr|+\frac{\widehat P(N+L)}{(b-1)\,b^L\,\varepsilon},
+\]
+where
+\[
+\widehat P(X)=\sum_{a(m)\ne0}|U(m)|\,b^{-u(m)}\min\bigl(1,b^{X-\tilde t(m)}\bigr).
+\]
+The union has size at most $W_U(N)+L(1+P(N))+\Lambda_N$, where $P(N)=\#\{m:1\le t(m)\le N\}$,
+$W_U(N)=\sum_{1\le t(m)\le N}u(m)$ and $\Lambda_N=\max_{t(m)>N}(u(m)-t(m)+N)^+$.
+Consequently $1-D_N\le2\varepsilon+\frac{W_U+L(1+P)+\Lambda_N}{N}+\frac{\widehat P(N+L)}{(b-1)b^L\varepsilon N}$
+\textup{(\lean{RadixWidthLaw}{466}{\ttt{width\_law\_upper}} for the finite inequality).}
+\end{theorem}
+\begin{proof}
+A source with $t(m)\le n$ contributes an integer to $b^nF$. If $n$ lies in no interval $[\tilde t(m)-L,t(m)-1]$, every source with $t(m)>n$ has $\tilde t(m)>n+L$,
+so contributes $|U|b^{n-t}<b^{n-\tilde t}\le b^{-L-1}$ and $\|b^nF\|\le\sum_{\tilde t(m)>n+L}|U(m)|b^{n-t(m)}$. Summing this tail over $n<N$,
+exchanging the order, and bounding the geometric sum gives $\widehat P(N+L)/((b-1)b^L)$; Markov's inequality finishes the first bound.
+Intervals of sources with $t(m)>N$ all end at $N-1$, so inside $[0,N)$ they form the longest one, of length at most $L+\Lambda_N$. The last inequality is \cref{lem:deficit}.
+\end{proof}
+
+When $a$ is nonnegative and no radix power divides any value, $V\equiv0$, $U=a$ and these statements reduce to the $\{0,1\}$-coefficient
+case of Paper~VI. The point of \cref{thm:width} is that widths enter \emph{source by source}: a large coefficient
+costs only its digit length $u(m)$, not its size.
+
+\section{The sub-threshold width law}\label{sec:width}
+
+Let $a:\N\to\Z$ have support $\mathcal A$ and write $a(n)=b^{V(n)}U(n)$ etc.\ as in \cref{sec:toolkit}. Put
+$S(N)=\#(\mathcal A\cap[1,N])$, $\rho_N=S(N)/N$, $\lambda_N=\log_b(1/\rho_N)$, $\mathsf A(X)=\sum_{n\le X}|a(n)|$ and
+$W(N)=\sum_{n\in\mathcal A,\,n\le N}u(n)$ (the total width).
+
+\begin{theorem}[Sub-threshold width law]\label{thm:width-law}
+Let $B\ge0$, $0<\kappa<1$, $\omega\ge0$ be constants and suppose:
+\begin{enumerate}[label=\textup{(W\arabic*)},start=0,leftmargin=3.2em]
+\item (density) $\rho_N=(\log N)^{-\kappa+o(1)}$ and $\rho_N\to0$;
+\item (mass) $\mathsf A(X)\le X(\log X)^B$ for large $X$, and $|a(n)|\le n^{o(1)}$;
+\item (isolation) with $H_V=\lceil(B+2)\ell_N\rceil$, $R_N=\lceil(2+\omega)\lambda_N+(B+2)\ell_N\rceil$ and $H_N=R_N+H_V$,
+$\#\{n\in\mathcal A\cap[1,N]:\ \exists\,n'\in\mathcal A,\ 0<|n'-n|\le H_N\}=o(S(N))$;
+\item (widths) $W(N)\le(\omega+o(1))S(N)\lambda_N$, and for each $\varepsilon>0$,
+$\#\{n\in\mathcal A\cap[1,N]:\ u(n)<(\omega-\varepsilon)\lambda_N\}=o(S(N))$.
+\end{enumerate}
+Then $(1+\min(\omega,1)-o(1))\rho_N\lambda_N\le1-D_N(F;b)\le(1+\omega+o(1))\rho_N\lambda_N$. In particular
+$1-D_N\sim(1+\omega)\rho_N\lambda_N$ whenever $\omega\le1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Apply \cref{thm:width} with $\varepsilon=\rho_N$ and $L=\lceil\lambda_N\rceil+2$. By (W1), $b^{V(n)}\le|a(n)|=n^{o(1)}$, so $V(n)=o(\log n)$ and
+$t(n)\ge n/2$ for large $n$. The four terms are bounded as follows.
+\emph{Arrivals:} $t(n)\le N$ forces $n\le N+\max_{m\le2N}V(m)$, so $P(N)\le S(N)+O(\log N)$.
+\emph{Widths:} $W_U(N)\le W(N)+O(\log^2N)$. \emph{Right boundary:} $\Lambda_N=O(\log N)$.
+\emph{Markov term:} since $|U|b^{-u}<1$,
+$\widehat P(N+L)\le\#\{n:\tilde t(n)\le N+L\}+\sum_{\tilde t(n)>N+L}b^{N+L-\tilde t(n)}\le S(N)(1+o(1))$,
+and $b^{-L}\le\rho_N/b^{2}$ makes this at most $(1+o(1))S(N)/(b^2(b-1))$ shifts. Hence
+$1-D_N\le2\rho_N+\frac{W(N)+S(N)\lambda_N+O(S(N))}N=(1+\omega+o(1))\rho_N\lambda_N$, using $\lambda_N\to\infty$ and (W3).
+
+\emph{Lower bound.} Fix $\varepsilon\in(0,1)$ and write $R=R_N$, $H=H_N$. Call $n\in\mathcal A\cap(2H,N]$ \emph{good} if
+(G1) $V(n)\le H_V$; (G2) no $n'\in\mathcal A$ has $0<|n'-n|\le H$; (G3) no $n'\in\mathcal A$ with $V(n')>H_V$ has $|t(n')-t(n)|\le R$;
+(G4) $|A(t(n))|\le\frac12$; (G5) $u(n)\ge(\omega-\varepsilon)\lambda_N$; (G6) $u(n)\le(\omega+\varepsilon)\lambda_N$.
+We count exclusions.
+\emph{(E1)} Since $b^V\le|a|$, Markov and (W1) give $\#\{n\le3N:V(n)>H_V\}\le b^{-H_V}\mathsf A(3N)\ll N(\log N)^{-2}=o(S(N)/\ell_N)$, because $\kappa<1$.
+\emph{(E2)} (G2) fails for $o(S(N))$ indices by (W2).
+\emph{(E3)} An exceptional $n'$ with $t(n')\le N+R$ has $n'\le3N$. If $n$ satisfies (G1) and $|t(n)-t(n')|\le R$ then $n\in[t(n')-R,t(n')+R+H_V]$, so each exceptional $n'$ spoils $O(\ell_N)$ indices; by (E1) the total is $o(S(N))$.
+\emph{(E4)} For $n$ satisfying (G1)--(G3), $t=t(n)$ is the only arrival in $[t-R,t+R]$ and $C(t)=U(n)$ (another $n'$ with $|t(n')-t|\le R$ either has $V(n')\le H_V$, whence $|n'-n|\le H$, or $V(n')>H_V$; (G2) and (G3) exclude both). By \cref{lem:isolated}, $A(t)=b^{-R}A(t+R)$, and $n\mapsto t(n)+R$ is injective on these $n$. The exact mean tail
+$\sum_{s<M}|A(s)|\le\widehat{\mathsf A}_C(M)/(b-1)$ (Paper-X-style exchange of summation) and $\widehat{\mathsf A}_C(M)\le\mathsf A(2M)+O(1)$ (for $n>2M$ one has $t(n)\ge n/2>M$ and the contribution is $\le n^{o(1)}b^{-n/2}$) give, with $M=N+R+1$ and
+$b^{-R}\le\rho_N(\log N)^{-B-2}$,
+$\#\{n:|A(t(n))|>\frac12\}\le2b^{-R}\frac{\mathsf A(3N)+O(1)}{b-1}\ll\rho_NN(\log N)^{-2}=o(S(N))$
+(\lean{RadixWidthLaw}{225}{\ttt{card\_large\_tail\_le}}). The mass $\mathsf A(N)$ may be as large as $N(\log N)^B$; the radius $R-\lambda_N\ge(B+2)\ell_N$ absorbs it.
+\emph{(E5)} (G5) fails for $o(S(N))$ indices by (W3). Together with the first-moment bound in (W3) this gives $u/\lambda_N\to\omega$ in $L^1$ on $\mathcal A\cap[1,N]$
+($\mathbb E(X-\omega)_-\to0$ and $\mathbb E(X-\omega)\le o(1)$ give $\mathbb E|X-\omega|\to0$); in particular (G6) fails for $o(S(N))$ indices.
+Thus the good set $G$ has $|G|=(1-o(1))S(N)$.
+
+\emph{Marking.} Let $\Delta^+=(1+\omega+\varepsilon)\rho_N\lambda_N$, $\zeta=\rho_N$, $\eta=2\rho_N+2\Delta^+$, $\lambda'=\lfloor\log_b(1/(2\eta))\rfloor=\lambda_N-\log_b\lambda_N-O(1)$.
+For $n\in G$ \cref{lem:isolated} marks the shifts $t-j$ with $1\le j\le\lambda'$ and $u+1\le j\le u+\lambda'-1$, all $\eta$-far; by (G6) all lie in $[t-R,t)$, since $R_N\ge(2+\omega)\lambda_N$,
+so the marked sets of distinct good sources are disjoint, and $t-j\ge n-H>0$. By (G5) their proportion is at least
+$\frac{|G|}N(\min(\max(1,(\omega-\varepsilon)\lambda_N),\lambda')+\lambda'-1)\ge(1+\min(\omega,1)-2\varepsilon-o(1))\rho_N\lambda_N=:\Delta$.
+The upper bound shows that at least $N(1-\Delta^+)\ge\Delta N$ points have $\|x_n\|\le\zeta$, and $\zeta+\Delta<\eta\le\frac12$. \Cref{lem:sep} gives $1-D_N\ge\Delta$; let $\varepsilon\to0$.
+\end{proof}
+
+\begin{remark}\label{rem:width-law}
+(1) Nothing uses $a\ge0$; \cref{lem:isolated} and \cref{lem:sep} are sign-blind and cancellation inside a fibre $C(t)$ is excluded on $G$ by (G2).
+(2) The proof charges $\lambda_N$ per \emph{source}, not per one-digit: this is the origin of the factor $\tfrac12$ in \cref{thm:A}, since
+$\lambda_N=\frac12\log_b\log N+O(1)$ when $\rho_N\asymp(\log N)^{-1/2}$.
+(3) The radius $R_N$ of Paper~VI/Phase~20 is too short in radices other than $2^k$: there $\sum_{s<N}|A(s)|\asymp N$, not $O(S(N))$. The radius $(2+\omega)\lambda_N$ absorbs this.
+(4) The lower value $1+\min(\omega,1)$ is unconditional; for $\omega>1$ the missing part is the internal structure of the digits of $U$ (\cref{sec:beyond}).
+\end{remark}
+
+\section{Real characters: proofs of Theorems \ref{thm:A} and \ref{thm:B}(i),(ii)}\label{sec:chars}
+
+Let $c\in\mathcal C(\delta;q_0)$ with support set $\mathcal A=\{c>0\}$, $S_c(N)=\#\mathcal A\cap[1,N]$ and $\ell_N=\log_b\log N$. For $n\in\mathcal A$ write
+$c(n)=2^{\omega_1(n)}M(n)$, where $\omega_1(n)$ counts the $p\in S$ with $p\,\Vert\,n$ and $M(n)=\prod c(p^e)$ over the other prime powers $p^e\Vert n$, namely those with $e\ge2$ or $p\mid q_0$.
+(On $\mathcal A$ a prime outside $S$ and not dividing $q_0$ occurs only with an exponent $e\ge2$ for which $c(p^e)>0$.)
+
+\subsection{Inputs}
+
+\begin{itemize}[leftmargin=2em]
+\item[(I1)] \evidence{External input}. Wirsing's theorem~\cite{Wirsing1961} (Selberg--Delange when $S$ is a union of residue classes~\cite{Tenenbaum}; Landau for $\chi_4$): $S_c(x)\sim C_cx/(\log x)^\kappa$ and $S_c(x)\le B_cx/(\log2x)^\kappa$ for all $x\ge1$. For $c_\chi$ the constant is~\eqref{eq:Cchi}, from $F(s)^2=\zeta(s)L(s,\chi)\prod_{\chi(p)=-1}(1-p^{-2s})^{-1}\prod_{p\mid q}(1-p^{-s})^{-1}$ for $F(s)=\sum_{n\in\mathcal A}n^{-s}$.
+\item[(I2)] \evidence{External input}. Shiu / Halberstam--Richert~\cite{Shiu1980,HalberstamRichert}: for multiplicative $g\ge0$ with $g(p^e)\le A^e$ and $g(n)\ll_\epsilon n^\epsilon$, $\sum_{n\le x}g(n)\ll\frac x{\log x}\exp\sum_{p\le x}\frac{g(p)}p$.
+\item[(I3)] \evidence{External input}. Brun's upper-bound sieve~\cite[Thm.~2.2]{HalberstamRichert}; Mertens' theorem in progressions.
+\item[(I4)] Dirichlet's hyperbola bound $\sum_{n\le x}c_\chi(n)=L(1,\chi)x+O_q(\sqrt x)$ (for the character case).
+\end{itemize}
+
+\begin{lemma}[Exact first moment]\label{lem:moment}
+$\sum_{n\le N,\ n\in\mathcal A}\log c(n)=(\delta\log2+o(1))\,S_c(N)\log\log N$.
+\end{lemma}
+\begin{proof}
+For $p\in S$ and $n=p^em$ with $p\nmid m$, $n\in\mathcal A$ iff $m\in\mathcal A$ and $c(p^e)>0$, so
+$\sum_{n\in\mathcal A,n\le N}\omega_1(n)=\sum_{p\in S}\#\{m\le N/p:\ m\in\mathcal A,\ p\nmid m\}\le\sum_{p\in S}S_c(N/p)$
+(an identity up to the condition $p\nmid m$; the exact version is \lean{RadixWidthLaw}{327}{\ttt{sum\_log\_eq\_sum\_primePow}}).
+\emph{Upper bound.} Fix $\theta\in(0,1/2)$. For $p\le N^{1-\theta}$ use (I1): with $\eta(y)=\sup_{x\ge y}|S_c(x)(\log x)^\kappa/x-C_c|\to0$,
+$\sum_{p\in S,\ p\le N^{1-\theta}}S_c(N/p)\le(C_c+\eta(N^\theta))\frac N{(\log N)^\kappa}\sum_{p\in S,\ p\le N^{1-\theta}}\frac1{p(1-\log p/\log N)^{\kappa}}$.
+Partial summation with $\sum_{p\le x,p\in S}1/p=\delta\log\log x+M_S+o(1)$ and the monotone weight $(1-\log y/\log N)^{-\kappa}\le\theta^{-\kappa}$ evaluates the sum as
+$\delta\int_{\log3/\log N}^{1-\theta}\frac{du}{u(1-u)^\kappa}+O_\theta(1)=\delta\log\log N+O_\theta(1)$.
+For $N^{1-\theta}<p\le N$, (I1) and Chebyshev (put $v=\log(N/p)$) give
+$\sum_pS_c(N/p)\ll\frac N{\log N}\int_0^{\theta\log N}(v+\log2)^{-\kappa}\,dv\ll_\delta\theta^{\delta}\,\frac N{(\log N)^{\kappa}}$ (recall $1-\kappa=\delta$). The factor $M(n)$ contributes $\sum_{p^e}\log c(p^e)S_c(N/p^e)=O(S_c(N))$, since $\sum_{p,e\ge2}\log(e+1)p^{-e}<\infty$, the primes dividing $q_0$ are finitely many, and $p^e>\sqrt N$ contributes $N^{3/4+o(1)}$. Letting $\theta\to0$, all errors are $O(S_c(N))=o(S_c(N)\log\log N)$.
+\emph{Lower bound.} \Cref{lem:conc} below shows $\log c(n)\ge(\delta\log2-\varepsilon)\log\log N$ outside $o(S_c(N))$ indices, and the sum of $\log c$ over $\mathcal A$ is nonnegative.
+\end{proof}
+
+\begin{lemma}[Concentration]\label{lem:conc}
+For each $\varepsilon>0$ there is $c(\varepsilon)>0$ with
+$\#\{n\le N,\ n\in\mathcal A:\ |\log c(n)-\delta\log2\log\log N|>\varepsilon\log\log N\}\ll_\varepsilon S_c(N)(\log N)^{-c(\varepsilon)}$.
+\end{lemma}
+\begin{proof}
+Use the multiplicative moments $g_t=\ind_{\mathcal A}c^t$ with $|t|\le1$. Their value at $p\in S$ is $2^t$ and $g_t(p^e)\le(e+1)^{|t|}\le2^e$; primes outside $S$ contribute only through $p^e$, $e\ge2$. By (I2) and (I1),
+$\sum_{n\le N}g_t(n)\ll_tN(\log N)^{\delta2^t-1}$, hence $\mathbb E[c^t\mid\mathcal A]\ll(\log N)^{\delta(2^t-1)}$.
+\emph{Upper tail:} for $0<t\le1$, $\#\{\log c>(\delta\log2+\varepsilon)LL\}\le e^{-t(\delta\log2+\varepsilon)LL}\sum g_t\ll S_c(N)(\log N)^{k(t)}$ with $k(t)=\delta(2^t-1)-t(\delta\log2+\varepsilon)$; since $k(0)=0$, $k'(0)=-\varepsilon$, a small $t>0$ gives $k(t)<0$.
+\emph{Lower tail:} $c(n)\ge2^{\omega_1(n)}$ on $\mathcal A$ (as $M\ge1$), so use $z^{\omega_1}$, $0<z<1$: $\sum_{\mathcal A,n\le N}z^{\omega_1}\ll N(\log N)^{\delta z-1}$ and $\#\{\omega_1\le(\delta-\varepsilon')LL\}\ll S_c(N)(\log N)^{h(z)}$, $h(z)=\delta(z-1)-(\delta-\varepsilon')\log z$; $h(1)=0$, $h'(1)=\varepsilon'>0$, so some $z<1$ gives $h(z)<0$.
+\end{proof}
+
+\begin{lemma}[Radix valuations]\label{lem:val}
+Put $V_b(n)=v_b(c(n))$ and $U_b=c/b^{V_b}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $b=2^k$, then $V_b=\lfloor v_2(c)/k\rfloor$, $U_b(n)\le2^{k-1}\mathrm{odd}(c(n))$, $\sum_{n\le x}\mathrm{odd}(c(n))\ll x/(\log x)^\kappa$ (I2), so $u_b$ has bounded conditional mean and $W(N)=O(S_c(N))$.
+\item If $b$ is not a power of $2$, fix an odd prime $q\mid b$. Then $V_b(n)\le v_q(c(n))$, and $q\mid e+1$ forces $e\ge q-1\ge2$ (\lean{RadixWidthLaw}{461}{\ttt{padicVal\_succ\_pos\_imp}}), so $\sum_{n\in\mathcal A,\,n\le x}v_q(c(n))\ll x/(\log x)^{\kappa}$: the displacement $V_b$ has bounded conditional mean.
+\item For every $b$, $\#\{n\le x:V_b(n)>H\}\le b^{-H}\sum_{n\le x}c(n)\ll xb^{-H}(\log x)^{\max(0,2\delta-1)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1), (3) are immediate from $b^{V_b}\le c$ and (I2). For (2), $v_q(c(p))=0$ because $c(p)\in\{0,1,2\}$, and $v_q(c(p^e))\le\log_q(e+1)$ with $v_q(c(p^e))>0$ only if $e\ge q-1$. The exact decomposition of \cref{lem:moment} with weights $v_q(e+1)$ and $e\ge q-1$ gives the sum over $p^e$ with $e\ge2$, convergent.
+\end{proof}
+
+\begin{lemma}[Pairs]\label{lem:pairs}
+Uniformly for $1\le|h|\le\sqrt x$, $\#\{n\le x:\ c(n)c(n+h)>0\}\ll x(\log\log x)^{2\kappa}/(\log x)^{2\kappa}$.
+\end{lemma}
+\begin{proof}
+Discard the $n$ with $q^2\mid n(n+h)$ for some prime $q\notin S$, $q\nmid q_0$, $q>z_0=(\log x)^2$ (at most $2x/z_0+2\sqrt x$ of them). If $c(n)c(n+h)>0$, a prime $q\notin S$, $q\nmid q_0$, $q\nmid h$ cannot divide $n(n+h)$ exactly once, so the remaining $n$ avoid the classes $0,-h$ modulo each such $q\in(z_0,\sqrt x]$. Brun's sieve in dimension $2\kappa$ and Mertens give $\ll x\prod_{z_0<q\le\sqrt x,\,q\notin S}(1-2/q)\ll x(\log z_0/\log x)^{2\kappa}$, uniformly in $h$ (primes $q\mid h$ change the product by a factor $1+o(1)$).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:B}(i),(ii) for odd $b$ and $b=2^k$, and of \cref{thm:A}]
+Apply \cref{thm:width-law} to $a=c$ with $B=\max(0,2\delta-1)$, which is the mass exponent from (I2). (W0), (W1): by (I1), and $c(n)\le\tau(n)=n^{o(1)}$; $\lambda_N=\kappa\ell_N-\log_bC_c+o(1)$.
+(W2): sum \cref{lem:pairs} over $|h|\le H_N=O(\ell_N)$ to get $O(N\ell_N(LL)^{2\kappa}/(\log N)^{2\kappa})=o(S_c(N))$. (W3): for $b=2^k$, $\omega=0$ by \cref{lem:val}(1). For $b$ not a power of $2$,
+$u(n)\in[\log_bc(n)-V_b(n),\log_bc(n)-V_b(n)+1]$; \cref{lem:moment} gives $W(N)\le S_c(N)+\frac1{\log b}\sum\log c=(\delta\log 2+o(1))S_c(N)\ell_N=(\omega+o(1))S_c\lambda_N$, with $\omega=\delta\log2/\kappa$ (since $\lambda_N=\kappa\ell_N+O(1)$),
+and the lower tail follows from \cref{lem:val}(2) ($\#\{V_b>\varepsilon\lambda_N/2\}\ll S_c(N)/\lambda_N$) and \cref{lem:conc}. If $\omega\le1$, that is $\delta\le\delta^*=1/(1+\log 2)$,
+\cref{thm:width-law} gives $1-D_N\sim(1+\omega)\rho_N\lambda_N$, and $\rho_N\lambda_N\sim\kappa\Phi_N$, so $(1+\omega)\kappa\Phi_N=(\kappa+\delta\log2)\Phi_N$. For $b=2^k$, $1-D_N\sim\kappa\Phi_N$. For $c=c_\chi$ ($\delta=\kappa=\frac12$) and $b=2$ this reads $\frac12\cdot\frac{C_\chi}{\log2}\frac{LL}{\sqrt{\log N}}$, which is \cref{thm:A}. The identity with the translation supremum is \cref{lem:sharp}.
+The statement for $\theta_3(1/2)^2$: $\theta_3(1/2)^2-1=4L_{\chi_4}(2)$, and the first $N$ shifts of $\theta_3(1/2)^2$ are $x_2,\dots,x_{N+1}$ of $L_{\chi_4}$; every interval count changes by at most $2$, so $|D_N(\theta_3(1/2)^2)-D_N(L_{\chi_4})|\le2/N$.
+The relative error $O(\log\log\log N/\log\log N)$ comes from $\lambda_N=\kappa\ell_N+O(\log_b\log\log N)$ in the marking window.
+\end{proof}
+
+\begin{remark}[Finite data are not evidence]\label{rem:finite}
+At $N=2^{18}$ the exact deficit of $L_{\chi_4}(2)$ is $0.58400$ and its ratio to the asymptotic of \cref{thm:A} is $1.483$; the ratios decrease slowly with $N$ and, since $\log\log N<2.6$ at every accessible $N$ and the proved relative error is $O(\log\log\log N/\log\log N)$, such numbers neither test nor support the constant. The same applies to every table in \cref{sec:forms}.
+\end{remark}
+
+\section{Beyond the threshold and even composite radices}\label{sec:beyond}
+
+Let $b=2^sb'$, $s\ge1$, $b'>1$ odd, so $1<\beta_b<\infty$. Write $\omega=\delta\log 2/\kappa$ and note $\omega\le\beta_b\iff\delta\le\delta^*_b$. The point of this section is that
+the powers of $2$ in $c(n)$ cannot create long runs of extremal digits in an \emph{even} radix.
+
+\begin{lemma}[2-adic run barrier]\label{lem:runbarrier}
+Let $U\ge1$, $b\nmid U$. (1) For $1\le j\le v_2(U)/s$, $\|U/b^j\|\ge b'^{-j}$. (2) If the base-$b$ digits of $U$ in positions $s_0,\dots,s_0+\ell-1$ (position $0$ the units digit) are all $0$ or all $b-1$, and $s_0+\ell\le v_2(U)/s$, then $s_0\ge1$ and $\ell<s_0/(\beta_b-1)$.
+\end{lemma}
+\begin{proof}
+Put $J=j$ in (1), $J=s_0+\ell$ in (2), and $r=U\bmod b^J$. Since $sJ\le v_2(U)$ and $2^{sJ}\mid b^J$, both $r$ and $b^J-r$ are multiples of $2^{sJ}$, and they are positive as $b\nmid U$. Hence $\min(r,b^J-r)\ge2^{sJ}$; (1) follows from $2^{sJ}/b^J=b'^{-J}$.
+For (2) with zero digits, $r<b^{s_0}$ and $2^{sJ}\le r$; with $(b-1)$-digits $b^J-r=b^{s_0}-(U\bmod b^{s_0})\le b^{s_0}$ with equality only if $b^{s_0}\mid U$, impossible for $s_0\ge1$, and for $s_0=0$ we would get $b^J-r=1<2^{sJ}$, a contradiction. So $2^{s(s_0+\ell)}<b^{s_0}$, i.e.\ $\ell s\log2<s_0\log b'$, i.e.\ $\ell<s_0/(\beta_b-1)$.
+\end{proof}
+
+\begin{lemma}[Run packing]\label{lem:packing}
+Let $\beta>1$, $\kappa_0>0$, $x>0$, and let $[s_i,s_i+\ell_i)\subset[0,x]$ be pairwise disjoint with $0<\ell_i<s_i/(\beta-1)$. Then $\sum_i(\ell_i-\kappa_0)_+\le\kappa_0\,g_\beta(x/\kappa_0)$, and the bound is sharp.
+\end{lemma}
+\begin{proof}
+Scale to $\kappa_0=1$. $g=g_\beta$ is continuous, piecewise linear, nondecreasing, $g(y)=(y/\beta-1)_++g(\gamma y)$ and $0\le g'\le\sum_i\gamma^i/\beta=1$. Induct on the number of intervals. Let $[s,s+\ell)$ have the largest left endpoint, so the others lie in $[0,s]$ and contribute at most $g(s)$. From $s+\ell\le x$ we get $\ell<(x-\ell)/(\beta-1)$, i.e.\ $\ell<x/\beta$. If $\ell\le1$ the total is $\le g(s)\le g(x)$. If $1<\ell<x/\beta$ then $\ell-1+g(x-\ell)$ is nondecreasing in $\ell$ ($g'\le1$), so the total is $\le x/\beta-1+g(\gamma x)=g(x)$. Sharpness: tops $x_i=\gamma^ix$, lengths $(1-\epsilon)x_i/\beta$ while $x_i>\beta$.
+\end{proof}
+
+\begin{theorem}[Composite even radices]\label{thm:even}
+Let $c\in\mathcal C(\delta;q_0)$ and $b=2^sb'$ as above. Then $\kappa(1+\omega-g_{\beta_b}(\omega))\le\liminf\frac{1-D_N}{\Phi_N}\le\limsup\frac{1-D_N}{\Phi_N}\le\kappa+\delta\log2$. In particular $1-D_N\sim(\kappa+\delta\log2)\Phi_N$ for $\delta\le\delta^*_b$.
+\end{theorem}
+\begin{proof}
+The upper bound is that of \cref{thm:width-law}. For the lower bound run the marking argument of \cref{thm:width-law} with the extra condition (G7): $v_2(U(n))\ge s\,u(n)$. On $\mathcal A$, $c=2^{\omega_1}M$ and $v_2(U)\ge\omega_1-sV$, $u\le(\omega_1\log2+\log M)/\log b-V+1$, so (G7) holds when $\omega_1\frac{\log b'}{\log b}\ge s(\log_bM+1)$; $M$ is tight on $\mathcal A$ and $\omega_1\ge(\delta-\eta)LL$ outside $o(S_c)$ indices (\cref{lem:conc}), so (G7) fails for $o(S_c)$ indices.
+For a good source let $\eta$ and $\lambda'=\lfloor\log_b(1/(2\eta))\rfloor$ be as there. Positions $j\le\lambda'$ and $u<j\le u+\lambda'-1$ are $\eta$-far (\cref{lem:isolated}). If an internal position $\lambda'<j\le u$ has $\|(U+A)/b^j\|<\eta$ then $\|U/b^j\|<2\eta\le b^{-\lambda'}$, so the $\lambda'$ digits of $U$ below position $j$ are all $0$ or all $b-1$; a maximal extremal run of length $\ell$ produces at most $\ell-\lambda'+1$ such $j$, and by (G7) every run lies below $v_2(U)/s$, so \cref{lem:runbarrier}(2) applies. \Cref{lem:packing} with $\kappa_0=\lambda'-1$, $x=u$ bounds the number of near internal positions by $(\lambda'-1)g_{\beta_b}(u/(\lambda'-1))$. Hence each good source marks at least
+$u+\lambda'-1-(\lambda'-1)g_{\beta_b}(u/(\lambda'-1))\ge(1+\omega-g_{\beta_b}(\omega+\varepsilon)-2\varepsilon-o(1))\lambda_N$
+far shifts (monotonicity and $1$-Lipschitz continuity of $g$, and (G5)--(G6)); the marked sets of distinct sources are disjoint, and \cref{lem:sep} finishes. Finally $g_\beta(\omega)=0$ iff $\omega\le\beta$ iff $\delta\le\delta^*_b$.
+\end{proof}
+
+\begin{proposition}[Odd radices: what is and is not known]\label{prop:odd}
+Let $b$ be odd and $\delta>\delta^*=1/(1+\log2)$ (so $\omega>1$). Then $2\kappa\le\liminf\le\limsup\le\kappa+\delta\log 2$ (in units of $\Phi_N$), by \cref{thm:width-law} ($\min(\omega,1)=1$). The upper value is the limit under the digit hypothesis
+\[
+(\mathrm R_b)\qquad\#\{m\le X:\ M\cdot2^m\in\mathcal B_\theta\}=o(\sqrt X)\quad(M\ge1,\ \theta\in(0,1)),
+\]
+where $\mathcal B_\theta$ is the set of integers having a base-$b$ run of $0$s or of $(b-1)$s of length at least $\theta\log_b$ of the integer.
+\evidence{Conditional} on $(\mathrm R_b)$ for the exact constant; the bounds are \evidence{Paper proof}.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Let $G_0$ be the good sources with $u\le(\omega+1)\lambda_N$. A source in $G_0$ has near internal positions only if $M(n)2^{\omega_1(n)}$ contains an extremal run of relative length $\ge1/\omega-\varepsilon$. $M$ is tight, and the uniform bound $\mathbb P(\omega_1=m\mid\mathcal A)\ll1/\sqrt{LL}$ (a Hardy--Ramanujan Chebyshev induction needing only the harmonic hypothesis and $S_c(N)\gg N/(\log N)^\kappa$) together with $(\mathrm R_b)$ at $X=2\delta LL$ shows that the proportion of such sources is $o(1)$. Hence $\sum_{G_0}Z_t=o(S_c\lambda_N)$ and the marking argument recovers every internal position, which gives the upper value as a lower bound.
+\end{proof}
+
+\begin{remark}[What the classical tools do not give]\label{rem:tools}
+Write $u=\lceil\log_b(M2^m)\rceil$. Linear forms in logarithms (Baker--Matveev) at the top of the expansion and Yu's $q$-adic theorem at the bottom exclude only $o(\lambda_N)$ internal positions;
+Stewart's theorem on the number of nonzero digits of $M2^m$ is compatible with a run of length $(1-\epsilon)u$ and so says nothing about run length;
+and $2^m\bmod b'^j$ has period $\gg b'^j$, far longer than the range $m\le\delta LL$ of the exponent, so exponential-sum bounds for the orbit are unavailable. For \emph{odd} $b$ we know no unconditional improvement of $2\kappa$, and we do not know any statement deciding $(\mathrm R_b)$.
+For even composite $b$ the 2-adic obstruction of \cref{lem:runbarrier} is what gives the radix-dependent threshold; this corrects the statement, sometimes made, that no known tool separates odd from even radices. In radix $2^k$, $2^m$ is a $1$ followed by zeros, which is why the width term vanishes. \evidence{Open}: the exact constant for any $b\ne2^k$ and $\delta>\delta^*_b$.
+\end{remark}
+
+\section{Moving windows and almost-all windows}\label{sec:windows}
+
+In this section $b=2$ and $c$ satisfies Paper~VI's hypotheses (H1)--(H4): in particular $S\supseteq\{p\equiv a_0\ (\mathrm{mod}\ q_0)\}$ with $\gcd(a_0,q_0)=1$ and $c(p_0^{2u})=2u+1$ for one $p_0\in S$ and all $u\ge0$.
+Put $\kappa=1-\delta$ and $\#_w(N,H)=\#\{N\le n<N+H:\ x_n\in I_w\}$. By \cref{cor:windows}, $\sup_x|D_{N,H}(x+L)-D_{N,H}(x)|=1-D_{N,H}(L)$ for every $N\ge0$, $H\ge1$; this proves the identity in \cref{thm:C}(i).
+
+\subsection{All windows with \texorpdfstring{$H\ge N^{a}$, $a>7/12$}{H at least N to the a, a above 7/12}}
+
+\begin{theorem}[Window gap]\label{thm:windowgap}
+Assume (H1)--(H4). The upper bound $1-D_{N,H}(L)\ll_a(\log\log N)/(\log N)^\kappa$ holds uniformly for $N^a\le H\le N$ for every fixed $a>0$.
+For every fixed $a>7/12$, and with Kumchev's estimate~\cite{Kumchev2002} for every fixed $a>0.53$, also $1-D_{N,H}(L)\gg_a(\log\log N)/(\log N)^\kappa$ for $N\ge N_0(a)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} The window form of the finite transfer (same proof as \cref{thm:width}, over the shifts $N\le n<N+H$) gives, for $L'\ge0$ and $\varepsilon>0$,
+$\#\{N\le n<N+H:\ \|2^nL\|>\varepsilon\}\le(L'+O(\log N))(1+S_c(N,H))+W_c(N,H)+\frac{\widehat P_{N,H}(L')}{2^{L'}\varepsilon}$, where $S_c(N,H)$ and $W_c(N,H)$ are the local support count and local width sum and
+$\widehat P_{N,H}$ is the local tail mass. Shiu's theorem~\cite{Shiu1980} bounds all three for $H\ge N^a$ with $a>0$: $S_c(N,H)\ll H/(\log N)^{\kappa}$, $\sum_{N\le n<N+H}c(n)\ll H(\log N)^{2\delta-1}$ (hence $B=\max(0,2\delta-1)$ in the mass), and the same for the widths since $u\le1+\log_2c$. Take $\varepsilon=\rho:=C/(\log N)^\kappa$ and $L'=\lceil\log_2(1/\rho)\rceil+O(\log\log\log N)$.
+
+\emph{Lower bound.} Take the word $w=1$ ($k=1$, $I_w=[\frac12,1)$) in Paper~VI's planting proposition~\cite[Prop.~planted occurrences]{PaperVI}: for every $\nu_*<a\le1$ (with $\nu_*=7/12$ by Perelli--Pintz--Salerno~\cite{PPS1985}; $\nu_*=0.53$ by Kumchev), every $C_R\ge0$ and all integers $0\le R\le C_R\log\log N$, there are $c_*>0$ and $N_0$ such that for $N\ge N_0$, $N^a\le H\le N$,
+$\#\{N\le n<N+H:\ n\ \text{is $R$-isolated for $w$}\}\ge c_*H/(\log N)^\kappa$. By Paper~VI, Lemma~\texttt{isolated}, an $R$-isolated $n$ has $x_n\in[\frac12,1)$ and $x_{n-r}=2^{-r}x_n$ for $1\le r\le R$, so $\|x_{n-r}\|\ge2^{-r-1}$.
+Distinct isolated $n<n'$ have distinct arrival positions $n+j_0\ne n'+j_0'$ (otherwise (I1) forces $j_0=j_0'$), and (I2) for $n'$ forbids the support point $n+j_0$ in $[n'+1-R,\,n'+J]$, so $n'-n>R$: the marked sets $\{n-r:1\le r\le R\}$ are pairwise disjoint.
+Put $\Delta^+=C'\log\log N/(\log N)^\kappa$ for the constant $C'$ of the upper bound, $\zeta=\rho$, $\eta=2\rho+2\Delta^+$, $\lambda'=\lfloor\log_2(1/(2\eta))\rfloor=\kappa\log_2\log N-O(\log\log\log N)\le R$ (choose $C_R>\kappa/\log2$). Marked shifts with $r\le\lambda'$ are $\eta$-far, they number at least $c_*\lambda'H/(\log N)^\kappa=:\Delta H$, $\Delta\le\Delta^+$ for $c_*\kappa/\log 2\le C'$; the upper bound shows at least $(1-\Delta^+)H$ shifts have $\|x_n\|\le\zeta$ (the proof above with $\varepsilon=\rho$ and $\widehat{\ }$ tail). \Cref{lem:sep}, applied to the $H$ shifts of the window, gives $1-D_{N,H}\ge\Delta$.
+\end{proof}
+
+\begin{remark}\label{rem:grh}\evidence{Conditional}.
+Under GRH($q_0$) (Dirichlet $L$-functions modulo $q_0$), Paper~VI's hypothesis $(\mathrm P_\nu)$ holds for every $\frac12<\nu<1$, so \cref{thm:windowgap} extends to every fixed $a>1/2$; for the growing moduli of \cref{sec:odd} one needs GRH for all of them, and Dirichlet GRH suffices. These are deductions from an unproved hypothesis; they change no unconditional statement here. A formal Lean proof of Dirichlet GRH by others (L.\ Sernau and collaborators, 2026) is recorded in the repository ledger as an external, unrefereed artifact; \emph{no result of this paper is made unconditional by it}.
+\end{remark}
+
+\subsection{Almost all windows}
+
+\begin{theorem}[Almost-all windows]\label{thm:almostall}
+Assume (H1)--(H4) and fix $1/6<a\le1$ and a binary word $w$. For all $X\ge X_0(w,a)$ and each $H\in[X^a,X]$ there is a set $\mathcal E(X,H)\subset[X,2X]$ with $|\mathcal E(X,H)|=o(X)$, the $o(1)$ uniform in $H$, such that for $N\in[X,2X]\setminus\mathcal E(X,H)$:
+\textup{(i)} $\#_w(N,H)\asymp_{w,a}H/(\log X)^\kappa$ if $w$ contains a one, and $H-\#_{0^k}(N,H)\asymp H/(\log X)^\kappa$;
+\textup{(ii)} $1-D_{N,H}(L;2)\asymp_a(\log\log X)/(\log X)^\kappa$.
+Simultaneous uniformity in $H$ is not claimed.
+\end{theorem}
+
+\begin{proof}[Proof route]
+\evidence{Paper proof} with \evidence{External input}. The only place where Paper~VI uses $a>7/12$ is Paper~VI's hypothesis $(\mathrm P_\nu)$, the lower bound $\pi(X+Y;q_0,a_0)-\pi(X;q_0,a_0)\ge c_PY/\log X$ for $Y\ge X^\nu$, needed for \emph{every} start $N$. For almost all $N$ one only needs the mean-square variance of $\psi$ in short intervals in progressions: $\sum_{X<N\le2X}|\psi(N+Y;q_0,u)-\psi(N;q_0,u)-Y/\varphi(q_0)|^2\ll XY^2(\log X)^{-A}$ for $Y\ge X^{\vartheta}$, where $\vartheta>1-2/A_*$ and $A_*$ is the exponent of a \emph{log-free} zero-density estimate $N(\sigma,T,\chi\bmod q)\ll(qT)^{A_*(1-\sigma)}$.
+This is Selberg's mean-square argument with the explicit formula, and the log-free estimate (Thorner--Zaman~\cite{TZ}, assembling Huxley and Jutila~\cite{Jutila77} with $A_*=12/5$) together with the Vinogradov--Korobov zero-free region~\cite{Khale} gives $\vartheta=1-2/A_*=1/6$ for $q_0$ fixed. Chebyshev's inequality then removes an exceptional set of $N$ of size $o(X)$ from the planting count, and the counts of bad planted pairs average over $N$ unconditionally for every $H\ge1$ (a global double count, Paper~VI's $\Sigma_1$, $\Sigma_2$ sums). The remaining steps of Paper~VI are unchanged.
+Every step is written in the pinned note \rp{notes/phase26/external-grh-and-lambert-windows.md}{\ttt{notes/phase26/external-grh-and-lambert-windows.md}} (Lemmas 3.1--3.3, Theorem G2.2A); \emph{this paper does not reprove it in full}.
+\end{proof}
+
+\begin{remark}\label{rem:preprints}
+Two later unrefereed preprints would lower $1/6$ and $7/12$ further (to $1/7$, $2/15$ and $4/7$, $17/30$) when combined with Jutila's theorem on $[\frac45,1]$. \emph{No statement of this paper depends on them}; they are recorded in the audit (\cref{sec:formal}) as unused.
+\end{remark}
+
+\subsection{Exact window constants}
+
+\begin{theorem}[Window constants]\label{thm:windowconst}
+Let $c\in\mathcal C(\delta;q_0)$, $b\ge2$, and $\omega_b=0$ if $b=2^k$, $\omega_b=\delta\log2/\kappa$ otherwise. Suppose that either $b=2^k$ or $\delta\le\delta^*$ (the odd threshold), and that the local support count satisfies $S_c(N,H)\gg_aH/(\log N)^\kappa$.
+Then for $N^a\le H\le N$,
+\[
+1-D_{N,H}(L_c(b);b)=\sup_x|D_{N,H}(x+L_c(b);b)-D_{N,H}(x;b)|=(1+\omega_b+o(1))\,\frac\kappa{\log b}\cdot\frac{S_c(N,H)}H\,\log\log N .
+\]
+If $c=c_\chi$ ($\chi$ real nonprincipal), the right-hand side has the constants of \cref{thm:B}(i),(ii) and holds
+\textup{(a)} unconditionally on all windows with $N\exp(-c_1\sqrt{\log N})\le H\le N$ (Selberg--Delange contour with the zero-free region), \textup{(b)} \evidence{Conditional} on GRH($q$) on all windows $\sqrt N\exp(C_2\log N/\log\log N)\le H\le N$, in particular for every fixed $a>1/2$, and \textup{(c)} for almost all $N\in[X,2X]$, every fixed $a>0$ and $H\in[X^a,X]$, resting on the almost-all short-interval asymptotic of Matom\"aki and Radziwi\l\l~\cite{MR2} (an \emph{unrefereed preprint}; for $\chi_{-4}$ only the order of $S_c(N,H)$ is due to Hooley~\cite{Hooley94}).
+\end{theorem}
+
+\begin{proof}[Proof route]
+\evidence{Paper proof}. The proof of \cref{thm:width-law} is local: it uses the shifts in the window only through (a) the local count $S_c(N,H)$, (b) the local first moment of the widths, (c) a local pair bound and (d) the localized mean tail, in the window form of the finite transfer stated in the proof of \cref{thm:windowgap}. For (b), (c) Shiu's theorem~\cite{Shiu1980} gives the upper bounds for $H\ge N^a$; the first moment is asymptotic $(\omega_b+o(1))S_c(N,H)\lambda$ by the localized exact decomposition of \cref{lem:moment} plus concentration (\cref{lem:conc}) applied inside the window; isolation requires $S_c(N,H)\gg H/(\log N)^\kappa$ and the pair bound of \cref{lem:pairs}, whose sieve is uniform in the interval. The hypothesis on $S_c(N,H)$ holds for all windows with $a>0.53$ (Kumchev's primes enter through Paper~VI's planting), for almost all windows with $a>1/6$ by \cref{thm:almostall}, and in the cases (a)--(c) by the cited asymptotics. The details are in the pinned note \rp{notes/phase26/external-grh-and-lambert-windows.md}{Theorem G2.3}; they are not reproduced here.
+\end{proof}
+
+\section{Odd-order characters: disjunctivity, windows and barriers}\label{sec:odd}
+
+Let $\chi$ be a Dirichlet character modulo $q$ of order $h\ge2$ and $c_\chi=1*\chi$ (complex valued if $h\ge3$). Here the support of $c_\chi$ can have positive density: for the cubic character modulo $7$ it is $0.7503\ldots$ (Paper~VI's methods, which need density $<1$ for the order of $1-D_N$, do not apply to the odd sector of this paper's Theorem~B). For a nonzero additive $\Phi:\Z[\zeta_h]\to\Z$ let $a(n)=\Phi(c_\chi(n))$, so $|a(n)|\le C_\Phi\tau(n)$.
+
+\begin{lemma}[Digit window]\label{lem:digitwindow}
+Let $x=F_b(a)$, $N\ge0$, $W\ge1$, $f\ge0$, $P=N+W+f+1$ and $T_P=\sum_{k\ge1}a(P+k)b^{-k}$. Suppose \textup{(1)} $a(N+i)=0$ for $1\le i\le W+f$; \textup{(2)} $a(P)=b^fV_1$ with $b\nmid V_1$ and $-b^{W+1}\le V_1<b^{W+1}$; \textup{(3)} $|T_P|<\frac12$. Then the digits $d_{N+1}(x)\cdots d_{N+W}(x)$ are the $W$-digit expansion of $\lfloor V_1/b\rfloor\bmod b^W$.
+\end{lemma}
+\begin{proof}
+The head $\sum_{n\le N}a(n)b^{N-n}$ is an integer. By (1),(2), $T_N=b^{-(W+f+1)}(b^fV_1+T_P)$ so $b^WT_N=(V_1+\vartheta)/b$ with $\vartheta=b^{-f}T_P$, $|\vartheta|<\frac12$. Write $V_1=b\lfloor V_1/b\rfloor+\rho$, $1\le\rho\le b-1$: then $V_1+\vartheta\in(b\lfloor V_1/b\rfloor,b\lfloor V_1/b\rfloor+b)$, so $\lfloor b^WT_N\rfloor=M_1:=\lfloor V_1/b\rfloor\in[-b^W,b^W)$. If $M_1\ge0$, $\{b^Nx\}=T_N$; otherwise $\{b^Nx\}=T_N+1$; in both cases $\lfloor b^W\{b^Nx\}\rfloor\equiv M_1\pmod{b^W}$.
+\end{proof}
+
+\begin{lemma}[Divisor sums in a progression]\label{lem:divsum}
+For integers $D\ge1$, $c$, real $X\ge1$ and $g=\gcd(c,D)$: $\sum_{m\le X,\ m\equiv c\,(D)}\tau(m)\le2\sqrt X+\frac{2X}D\tau(g)(1+\log X)$.
+\end{lemma}
+\begin{proof}
+$\tau(m)\le2\#\{d\mid m:d\le\sqrt X\}$. For fixed $d$ the conditions $m\equiv c\ (D)$, $d\mid m$ are compatible only if $\gcd(d,D)\mid g$ and then define one class modulo $dD/\gcd(d,D)$ containing at most $X\gcd(d,D)/(dD)+1$ integers $\le X$. Sum over $d\le\sqrt X$ grouped by $e=\gcd(d,D)\mid g$.
+\end{proof}
+
+\begin{theorem}[Disjunctivity in every radix]\label{thm:odd}
+\evidence{Paper proof}, with \evidence{External input} (E1) below. For every nonprincipal $\chi$ of order $h\ge2$, nonzero additive $\Phi$ and radix $b\ge2$, every base-$b$ word $w$ of length $W$ occurs in the digits of $x=F_b(\Phi\circ c_\chi)$ at least $X\exp(-C_w\log\log X\cdot\log\log\log X)$ times among positions $\le X$, for $X\ge X_w$.
+\end{theorem}
+
+\noindent\textbf{External input (E1)} (primes beyond Siegel--Walfisz; Davenport Ch.~14, 20; Montgomery--Vaughan~\S11.3). There are absolute effective constants $c_0,c_1,C>0$: for $x\ge3$ there is at most one primitive real character $\chi_1$ of conductor $q_1\le T:=\exp(c_0\sqrt{\log x})$ with a real zero in $[1-c_0/\log T,1)$ (Landau--Page); for every $q'\le T$ not divisible by $q_1$ and every $a$ prime to $q'$, $|\psi(x;q',a)-x/\varphi(q')|\le Cx\exp(-c_1\sqrt{\log x})$. Hence $\pi(Y;q',a)\ge Y/(2\varphi(q')\log Y)$ whenever $q'\le\min(Y^{1/3},e^{c_1\sqrt{\log Y}/2},T)$, $q_1\nmid q'$, $Y\ge Y_0$.
+
+\begin{proof}[Proof of \cref{thm:odd}]
+\emph{Step 0.} Choose a class $g_0$ with $\chi(g_0)$ of exact order $d\ge2$; for every prime $p\equiv g_0\ (q)$, $c_\chi(p^{d-1})=\sum_{i<d}\chi(p)^i=0$. Choose $\ell\equiv1\ (q)$ prime, so $c_\chi(\ell^e)=e+1$, and $r_0\in(\Z/q)^\times$, $A_0$ prime to $q\ell$ with $\kappa_0:=\Phi(c_\chi(A_0)(1+\chi(r_0)))\ne0$. (Take $r_0=1$ and $A_0$ a product of $j$ distinct primes $\equiv g_1$ with $\chi(g_1)=\zeta$ generating the image; then $c_\chi(A_0)(1+\chi(1))=2(1+\zeta)^j$, and since $\Q(1+\zeta)=\Q(\zeta_h)$ for $h\ge3$ the powers $(1+\zeta)^j$, $0\le j<\varphi(h)$, form a $\Q$-basis, on which a nonzero linear form cannot vanish identically; for $h=2$ take $j=0$.) Write $\kappa_0=b^f\kappa_1$ with $b\nmid\kappa_1$.
+\emph{Step 1 (the value).} Let $w$ correspond to $0\le M<b^W$, $b^e\ge|\kappa_1|$, $W'=W+e$. Among $V_1=\tau\kappa_1$, $\tau\ge1$, $\tau\equiv1\ (b)$ (a progression of difference $\le b^{e+1}$) pick one in the half-open interval of length $b^{e+1}$ equal to $[Mb^{e+1},(M+1)b^{e+1})$ if $\kappa_1>0$ and $[(Mb^e-b^{W'})b,((M+1)b^e-b^{W'})b)$ if $\kappa_1<0$; the progression starts at $\kappa_1$, $|\kappa_1|\le b^e$, and moves monotonically away from $0$ with step $\le b^{e+1}$, so it meets the interval. Then $b\nmid V_1$ and the $W'$-digit expansion of $\lfloor V_1/b\rfloor$ begins with $w$. Put $A=\ell^{\tau-1}A_0$; for every prime $u\equiv r_0\ (q)$, $u>A$: $a(Au)=\Phi(\tau c_\chi(A_0)(1+\chi(r_0)))=\tau\kappa_0=b^fV_1$.
+\emph{Step 2 (parameters).} For large $Y$ let $L$ be least with $b^L\ge5280\,C_\Phi\tau(A)\tau(q)(1+\log3AY)^2$ (so $L=2\log_b\log Y+O_w(1)$); let $J=\{-(W'+f),\dots,-1\}\cup\{1,\dots,L\}$, $s=|J|$, $P_0=L+W'+f+\lceil2s\log_2(d+1)\rceil+A_0+\ell+q$. Take the $2s$ smallest primes $\equiv g_0\ (q)$ exceeding $P_0$, split into two families $\mathcal P_1,\mathcal P_2$ of $s$ primes, assign them bijectively to offsets $j\in J$ in each family, and set $Q_\nu=\prod_{p\in\mathcal P_\nu}p^d$. Then $\log(qQ_\nu)\ll(\log\log Y)(\log\log\log Y)$, so $qQ_\nu$ is in the range of (E1).
+\emph{Step 3 (avoiding the exceptional modulus).} The conductor $q_1(Y)$ of (E1) cannot divide both $qQ_1$ and $qQ_2$ (else it divides $q\gcd(Q_1,Q_2)=q$, and the finitely many real characters of conductor dividing $q$ are not exceptional for large $Y$). Fix $\nu$ with $q_1\nmid q':=qQ_\nu$.
+\emph{Step 4 (the class).} By CRT choose $a_0\bmod q'$ with $a_0\equiv r_0\ (q)$ and $Aa_0\equiv p_j^{d-1}-j\ (p_j^d)$ for $j\in J$. For $u\equiv a_0\ (q')$ and $m_0=Au$: $v_{p_j}(m_0+j)=d-1$, hence $a(m_0+j)=0$ for $j\in J$.
+\emph{Step 5 (averaged tail).} Let $R(u)=\sum_{k\ge1}\tau(Au+L+k)b^{-k}$. Then $|T_{m_0+L}|\le C_\Phi R(u)$ and $T_{m_0}=b^{-L}T_{m_0+L}$. As $u\le Y$ runs over the class, $Au+H$ ($H=L+k$) runs injectively over a class modulo $Aq'$; $g_H=\gcd(Aa_0+H,Aq')$ has $\tau(g_H)\le\tau(A)\tau(q)(d+1)^{E(H)}$ with $E(H)=0$ for $k<K_0:=P_0-L-W'-f$ and $E(H)\le s$ always. \Cref{lem:divsum} and $(d+1)^s\le2^{k/2}$ for $k\ge K_0$ give $\sum_{u\le Y,\,u\equiv a_0\,(q')}R(u)\le7\sqrt{AY}+330\,\tau(A)\tau(q)\frac Y{q'}(1+\log3AY)$.
+\emph{Step 6 (counting).} By Markov, at most $(2C_\Phi/b^L)$ times this many $u$ have $|T_{m_0+L}|\ge b^L/2$; by the choice of $L$ and $q'\le Y^{1/3}$ this is $\le Y/(4q'\log Y)$, half the lower bound of (E1). So at least $Y/(4q'\log Y)-A-W'-f-2$ primes $u$ in the class satisfy $|T_{m_0}|<\frac12$.
+\emph{Step 7.} Put $N=Au-W'-f-1\ge1$. By Steps 1, 4 and \cref{lem:digitwindow} (with $W'$), the digits $N+1,\dots,N+W'$ begin with $w$; distinct $u$ give distinct $N\le AY$. With $Y=X/A$ the count is $\ge X/(4Aq'\log X)-O(1)\ge X\exp(-C_w\log\log X\log\log\log X)$.
+\end{proof}
+
+\begin{corollary}\label{cor:odd}
+For the cubic character modulo $7$, with $c_+=2\mathrm{Re}\,c_\chi$ and $c_-=\frac2{\sqrt3}\mathrm{Im}\,c_\chi$, the numbers $L_+(b)$, $L_-(b)$ and every $\alpha L_++\beta L_-$ ($(\alpha,\beta)\ne0$) are disjunctive, hence irrational, in every radix. Nothing follows for $D^\pm$, simple normality or membership in $K_b$: the word count is $o(X(\log X)^{-A})$ for every $A$, compatible with membership in $K_b$.
+\end{corollary}
+
+\subsection{Windows}
+
+\begin{theorem}[Moving windows]\label{thm:oddwindows}
+\evidence{Paper proof} with \evidence{External input}. In the setting of \cref{thm:odd}: for every fixed $7/12<a\le1$, $\#_w(N,H)\ge H\exp(-C_w\log\log N\log\log\log N)$ for all $N\ge N_0(w,a)$ and \emph{every} window $N^a\le H\le N$; for every fixed $1/6<a\le1$ and $H\in[X^a,X]$ the same holds for all $N\in[X,2X]$ outside a set of size $o(X)$. The constant $C_w$ can be taken any number greater than $d/\log b$.
+\end{theorem}
+\begin{proof}[Proof route]
+Rebuild every step of \cref{thm:odd} on the interval $[N,N+H)$. Step 5 uses \cref{lem:divsum} on the short interval, which needs no multiplicative-function input. Step 6 needs primes $u$ with $Au\in[N,N+H)$ in a class modulo the growing modulus $q'=N^{o(1)}$; (E1) is replaced by a short-interval estimate for $q'=X^{o(1)}$: the log-free zero density estimate of Thorner--Zaman~\cite{TZ} (with Huxley and Jutila~\cite{Jutila77} on $[\frac45,1]$), two disjoint kill families to avoid the single Landau--Page modulus (Step 3), and the Vinogradov--Korobov zero-free region~\cite{Khale} for $|t|\ge10$ give the estimate for $Y\ge X^{\vartheta}$ with $\vartheta=7/12$ (all windows) and, by mean-square variance, $\vartheta=1/6$ (almost all windows). The reduction of the zero-block length from $2\log_b\log N$ to $\log_b\log N$ (the improvement $2d/\log b\to d/\log b$) uses the universal identity $\frac1{\varphi(q)}\sum_{(r,q)=1}|1+\chi^\sigma(r)|^2=2$ for every Galois conjugate, Shiu's theorem for $|c_{\chi^\sigma}|^2$ and Chebyshev's inequality. Under Dirichlet GRH the range extends to every fixed $a>1/2$ (all windows) and to $H=X^{o(1)}$ (almost all windows): \evidence{Conditional}.
+The full proof is in the pinned notes \rp{notes/phase25/grh-lambert-windows.md}{phase~25} and \rp{notes/phase26/external-grh-and-lambert-windows.md}{phase~26}; it is not reproduced here.
+\end{proof}
+
+\subsection{Limits of the method}
+
+\begin{proposition}[Additivity cannot be dropped]\label{prop:additive}
+\evidence{Paper proof}. For every nonprincipal $\chi$ and $\Phi_{\rm ind}(z)=\ind_{z\ne0}$, the number $F_b(\Phi_{\rm ind}\circ c_\chi)$ is not disjunctive in any radix $b\ge2$. For $\chi_{-4}$ the word $1111$ never occurs in base two, and for the cubic character modulo $7$ the word $1^8$ never occurs.
+\end{proposition}
+\begin{proof}
+The coefficients are $0$ or $1$, so there are no carries and the base-$b$ digit at position $n$ is $\ind_{c_\chi(n)\ne0}\in\{0,1\}$; for $b\ge3$ the word $2$ never occurs. For $b=2$ choose a prime $p\equiv g_0\ (q)$ as in Step 0 above, so $c_\chi(n)=0$ whenever $v_p(n)=d-1$. Every block of $p^d$ consecutive integers contains one $n\equiv p^{d-1}\pmod{p^d}$, i.e.\ with $v_p(n)=d-1$; hence the word $1^{p^d}$ never occurs. For $\chi_{-4}$, $c(n)=0$ for $n\equiv3\ (4)$, so $1111$ never occurs. For the cubic character modulo $7$ the prime $p=2$ has $\chi(2)\ne1$ (since $2\notin\{1,6\}$, the kernel of the character), of order $d=3$, so $c_\chi(n)=0$ whenever $v_2(n)=2$, in particular for every $n\equiv4\pmod 8$; every block of eight consecutive integers contains such an $n$, so $1^8$ never occurs. (For comparison, the longest run of consecutive integers in the support up to $2\cdot10^5$ is $7$: \evidence{Finite certificate}, \ttt{independent\_check.py}.)
+\end{proof}
+
+\begin{proposition}[Zero-block barrier]\label{prop:barrier}
+\evidence{Paper proof}; one exact certificate. Let $\chi$ have odd order $h\ge3$, $\mathcal P'=\{p\nmid q:\chi(p)\ne1\}$, $d_p$ the order of $\chi(p)$, $P_{\mathcal P'}(2)=\sum_{p\in\mathcal P'}p^{-2}\le P(2)=\sum_pp^{-2}\in[0.452238,0.452338]<\frac12$ and $\mathcal Z_\chi(L)=\{n:\ c_\chi(n+1)=\cdots=c_\chi(n+L)=0\}$. For $L\ge L_0(\chi)$ the upper density of $\mathcal Z_\chi(L)$ is at most $\exp(-\frac{1-P_{\mathcal P'}(2)-o(1)}{2}L\log L)$, and the same bound holds on every window $H\ge N^a$, $a>1/2$ (also on prefixes) and for almost all windows. Consequently no method that detects zero blocks of length $L\ge c\log_b\log N$ can reach a count $H/(\log N)^C$ or positive lower density $c'H$ (\Cref{thm:odd} reaches $H\exp(-O(\log\log N\log\log\log N))$ with $L\asymp\log_b\log N$).
+\end{proposition}
+\begin{proof}[Proof route]
+A prime $p\in\mathcal P'$ forces $c_\chi(n)=0$ only if $v_p(n)\equiv d_p-1\pmod{d_p}$, hence $p^{d_p-1}\mid n$ and $p^2\mid n$ ($d_p\ge3$). Of $L$ consecutive integers at least $m(L)=L-\sum_{p\in\mathcal P',p\le\sqrt L}(\lfloor L/p^{d_p-1}\rfloor+1)\ge(1-P_{\mathcal P'}(2)-o(1))L>L/2$ (for $L\ge L_0(\chi)$; $L_0=20$ for the cubic character mod $7$) must be killed by distinct primes $p>\sqrt L$ dividing the integer to the power $\ge2$; summing over the choices gives the displayed bound $\binom L{m(L)}(\sum_{p>\sqrt L}p^{-2})^{m(L)}$. The window forms use Shiu's theorem. See the pinned note~\rp{notes/phase26/external-grh-and-lambert-windows.md}{Theorem G2.4B}; the value of $P(2)$ is a finite rigorous enclosure (\evidence{Finite certificate}, script \ttt{scripts/phase26\_grh\_windows.py}).
+\end{proof}
+
+\section{Theta series, binary quadratic forms and Euler's square}\label{sec:forms}
+
+\subsection{A single theta value}
+
+\begin{proposition}\label{prop:theta1}
+$1-D_N(\theta_3(1/2);2)\sim\log_2N/(2\sqrt N)$.
+\end{proposition}
+\begin{proof}
+$\theta_3(1/2)=1+2\sum_{j\ge1}2^{-j^2}\equiv\sum_{j\ge2}2^{1-j^2}\pmod 1$, so $F$ has unit coefficients at the positions $j^2-1$, $j\ge2$: $S(N)=\sqrt N+O(1)$, $V=0$, $u=1$, $\rho_N\sim N^{-1/2}$, $\lambda_N\sim\frac12\log_2N$, gaps $\ge2\sqrt n-O(1)\gg H_N=O(\log N)$, $\mathsf A(X)=O(\sqrt X)$. The proof of \cref{thm:width-law} applies verbatim: (W0), (W1) were used only to make the exclusions (E1)--(E4) negligible, which is immediate here, (W2) holds because gaps exceed $H_N$, and (W3) holds with $\omega=0$. Hence $1-D_N\sim\rho_N\lambda_N=\log_2N/(2\sqrt N)$.
+\end{proof}
+
+\subsection{Binary quadratic forms}
+
+Let $Q$ be a positive definite integral binary quadratic form, $r_Q(n)=\#\{(x,y)\in\Z^2:Q(x,y)=n\}$ and $\Theta_Q(1/b)=\sum_{(m,n)\in\Z^2}b^{-Q(m,n)}=1+\sum_{n\ge1}r_Q(n)b^{-n}$; by Bernays $S_Q(N)=\#\{n\le N:r_Q(n)>0\}\sim C_QN/\sqrt{\log N}$. Put $\Psi_N=C_Q\log\log N/(2\log b\sqrt{\log N})$.
+
+\begin{theorem}[Quadratic forms]\label{thm:forms}
+\evidence{Paper proof} with \evidence{External input}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $Q$ and every $b\ge2$: $\liminf(1-D_N(\Theta_Q(1/b);b))/\Psi_N\ge1$.
+\item If $h_0=1$ (class number one, so $\Delta$ is one of $-3,-4,-7,-8,-11,-19,-43,-67,-163$), then $r_Q=w(1*\chi_\Delta)$ with $w\in\{2,4,6\}$, and
+\[
+1-D_N(\Theta_Q(1/b);b)\sim\Psi_N\ \ (b=2^k),\qquad 1-D_N(\Theta_Q(1/b);b)\sim(1+\log2)\Psi_N\ \ (\text{other }b).
+\]
+\item For every fundamental $\Delta<0$, every class and every $b$: in radix $2^k$, $1-D_N\sim(1+\log2\cdot\mathbb E_\Delta[1-1/d])\Psi_N$, where $d=d(n)$ is the largest order of a character of the odd part of the class group not annihilated by a prime power exactly dividing $n$ and $\mathbb E_\Delta$ is its limiting law; in every radix that is not a power of $2$ the constant is $1+\log2$.
+\end{enumerate}
+The factor is $1$ when $\mathrm{Cl}(\Delta)$ is a $2$-group ($\Delta=-39,-95,-260$), and $1.362117$ ($\Delta=-23$), $1.382286$ ($-87$), $1.531999$ ($-47$), $1.588879$ ($-71$) otherwise.
+\end{theorem}
+\begin{proof}[Proof route]
+(ii): $\Theta_Q(1/b)=1+wL_{\chi_\Delta}(b)$; multiplying the coefficients by the integer $w$ changes each width $u(n)$ by $O(1)$ and the radix valuation $V_b(n)$ by a bounded amount ($w\in\{2,4,6\}$), so the proof of \cref{thm:B} applies with $c=wc_{\chi_\Delta}$, $\delta=\kappa=\frac12$, $C_Q=C_{\chi_\Delta}$. (i) and (iii) use \cref{thm:width-law} with the multiplicative structure of $r_Q$ coming from the genus and class-group characters: for almost all $n$ in the genus of $Q$ with $h_0>1$ classes per genus, $r_Q(n)=(1+o(1))w(1*\chi_\Delta)(n)/h_0$; the equidistribution of prime ideals in classes (Hecke; Chebotarev in the Hilbert class field) controls which prime powers annihilate which class characters; and in radix $2^k$ the odd part of the class group decides how often the cofactor of $r_Q(n)$ is divisible by $2$-powers invisible to the radix. The tightness of $v_q(r_Q)$ for odd $q$ (the hypothesis $(\mathrm V_q)$) is proved by an exact order-$4$ annihilation identity and a $p$-adic Strassmann argument on genus-coset sums. The complete proofs are in the pinned notes \rp{notes/phase21/euler-square-and-forms.md}{phase~21} and \rp{notes/phase22/radix-thresholds-and-class-groups.md}{phase~22}; they were not rechecked line by line in this paper (see \ttt{LEDGER.md}). The values quoted are Euler products truncated at $p\le2\cdot10^5$ with tail below $10^{-6}$: \evidence{Finite certificate}.
+\end{proof}
+
+\subsection{Euler's square}
+
+Let $E_b^2=\sum_{n\ge0}a_2(n)b^{-n}$, $E_b=\prod_{k\ge1}(1-b^{-k})$. Granting that $\eta(12\tau)^2$ is a weight-one CM Hecke eigenform whose coefficients at primes $p\equiv1\ (12)$ have absolute value $2$ and vanish at primes $p\not\equiv 1\ (12)$, $p\ge5$ (the \evidence{External input} recorded in the pinned note, not rederived here; cf.\ \cite{DiamondShurman}), the support has density $\delta=\frac14$ in the sense of \cref{subsec:setting}, with $S_\eta(N)\sim C_\eta N/(\log N)^{3/4}$,
+\[
+C_\eta=\frac{12}{\Gamma(1/4)}\Bigl(\frac{\pi^2\log(2+\sqrt3)}{54}\prod_{p\ge5,\ p\not\equiv1\,(12)}\Bigl(1-\frac1{p^2}\Bigr)^{-2}\Bigr)^{1/4}=2.418529\ldots
+\]
+and, since the coefficients are signed but \cref{thm:width-law} is sign-blind (isolated sources are two-sided separated), $1-D_N(E_b^2;b)\sim\frac{3C_\eta}{4\log b}\frac{\log\log N}{(\log N)^{3/4}}$ for $b=2^k$ and $\frac{C_\eta(3+\log2)}{4\log b}\frac{\log\log N}{(\log N)^{3/4}}$ otherwise: this is \cref{thm:B} with $\delta=\frac14\le\delta^*$ ($\delta\log 2=0.173<\kappa=\frac34$). \evidence{Paper proof} granting the eigenform input.
+
+\section{Questions}\label{sec:questions}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=3em]
+\item Decide $(\mathrm R_b)$, or any statement about base-$b$ runs of extremal digits in $M2^m$, for any odd $b$; this would settle the exact constant for $\delta>\delta^*$ (\evidence{Open}).
+\item Is $1-D_N(L_\chi(b);b)\sim\frac{C_\chi}{2\log b}(1+\log 2\ind_{b\ne2^k})\frac{\log\log N}{\sqrt{\log N}}$ with a relative error $O(1/\log\log N)$ rather than $O(\log\log\log N/\log\log N)$?
+\item Are $L_\pm(b)$ (cubic character modulo $7$) in $K_b$? Is $D^+<1$? \Cref{thm:odd} and \cref{prop:barrier} show that zero-block methods cannot decide this.
+\item Remove the preprint input of \cref{thm:windowconst}(c); lower the exponents $7/12$ and $1/6$ using only published theorems.
+\item The principal character gives $c=\tau$ and the Erd\H{o}s--Borwein constant, which is untouched by every method here.
+\end{enumerate}
+
+\section{Formal verification, external inputs and AI use}\label{sec:formal}
+
+\subsection{Lean}
+
+The Lean~4~\cite{Lean4} declarations cited above, built with Mathlib~\cite{Mathlib}, are pinned to commit \ttt{\leancommit} (Phase~42 full-gate commit, receipt \ttt{b25ee4f}). The finite statements are: \cref{lem:deficit}, \cref{lem:sep}, \cref{lem:sharp}, \cref{thm:reindex} (displaced term identity), \cref{lem:isolated} (finite far counts), the finite width inequality in \cref{thm:width}, the Markov tail in \cref{thm:width-law} (E4), the exact multiplicative first-moment decomposition in \cref{lem:moment}, and the valuation step in \cref{lem:val}(2). \emph{No asymptotic statement, no sieve or prime-number-theorem input, no concentration estimate and no theorem about any specific series is formalized.} The finite checks in the repository scripts are measurements and illustrations, not proofs of the asymptotic constants.
+
+\subsection{Audit of analytic external inputs}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{3.8cm}p{4.2cm}p{4.2cm}@{}}
+\toprule
+Input & Used in & Status\\
+\midrule
+Landau; Wirsing~\cite{Wirsing1961}; Selberg--Delange~\cite{Tenenbaum} (support asymptotic) & \cref{sec:chars}, \cref{thm:windowconst}(a) & classical, published\\
+Shiu~\cite{Shiu1980}; Halberstam--Richert~\cite{HalberstamRichert} (upper mean values) & \cref{lem:moment,lem:conc,lem:val}, \cref{thm:windowgap}, \cref{lem:val} & classical, published\\
+Brun's sieve~\cite{HalberstamRichert} & \cref{lem:pairs} & classical\\
+Dirichlet hyperbola; Mertens in progressions & \cref{sec:chars} & classical\\
+Perelli--Pintz--Salerno~\cite{PPS1985}; Kumchev~\cite{Kumchev2002} (short primes in progressions) & \cref{thm:windowgap} (via Paper VI) & published\\
+Landau--Page; PNT beyond Siegel--Walfisz (Davenport, Montgomery--Vaughan) & \cref{thm:odd} (E1) & classical, published\\
+Thorner--Zaman log-free zero density~\cite{TZ}; Huxley; Jutila~\cite{Jutila77} & \cref{thm:almostall}, \cref{thm:oddwindows} (theorem number from repository audit, not rechecked) & arXiv:2108.10878; journal record not verified here\\
+Vinogradov--Korobov zero-free region; Khale~\cite{Khale} & same & Khale: arXiv:2210.06457, journal record not verified here\\
+Hooley~\cite{Hooley94}; Matom\"aki--Radziwi\l\l~II~\cite{MR2} (almost-all short intervals) & \cref{thm:windowconst}(c) only & Hooley published; \textbf{MR II is a preprint}\\
+Bernays; genus theory; Hecke; Strassmann; Sathe--Selberg & \cref{thm:forms} & classical; invoked through the pinned notes\\
+$\eta(12\tau)^2$ is a CM eigenform & Euler's square & recorded input\\
+Dirichlet GRH & all \evidence{Conditional} statements & \textbf{unproved}\\
+Baker--Matveev; Yu; Stewart & \cref{rem:tools} only (shown insufficient) & cited, not used\\
+\bottomrule
+\end{tabular}
+\caption{External inputs. No unrefereed preprint enters any statement except \cref{thm:windowconst}(c); two further preprints are mentioned only in \cref{rem:preprints}.}
+\end{table}
+
+\subsection{Use of AI tools}
+
+This manuscript was produced in an AI-assisted research project. Large language models proposed conjectures and proof strategies, wrote the proofs and the text, implemented exact computations and Lean~4 formalizations, searched the literature and reviewed drafts across several model providers. The repository owner directed the project and is responsible for its release. The Lean kernel checked the declarations named above. The written proofs, the literature comparisons and the priority statements have been checked only by AI models from different providers; no independent human expert has read them. The proofs of \cref{thm:almostall,thm:windowconst,thm:oddwindows,thm:forms} are routes to full proofs in pinned notes and are not reproduced here. \emph{Cross-model review is not independent human peer review.}
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+\end{document}
