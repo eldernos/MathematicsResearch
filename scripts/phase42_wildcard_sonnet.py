@@ -308,6 +308,14 @@ def reptend_frequencies(b, d, L):
 # Drivers
 # ---------------------------------------------------------------------------
 
+EXACT_DISCREPANCY = {  # (b, c, d) -> (D-, D+) for m = 1, as stated in the note (Section 5)
+    (2, 2, 3): (F(1, 3), F(4, 7)),
+    (2, 2, 5): (F(1, 5), F(16, 31)),
+    (2, 2, 7): (F(2736, 16457), F(2816, 5461)),
+    (10, 2, 7): (F(1, 7), F(2816, 5461)),
+}
+
+
 def show_polygon(b, c, d, m, L):
     o, n0, cyc, nu, mu = polygon_sites(b, c, d, m)
     wnu = [words_of(b, d, L, x) for x in nu]
@@ -366,10 +374,35 @@ def run():
         dminus = min(disc_min_on_segment(d, nu[j], mu[j], c) for j in range(len(cyc)))
         print("   D+ =", dplus, " D- =", dminus)
         assert 0 < dminus <= dplus < 1
+        # exact regression values (these are the fractions stated in the note's table)
+        assert (dminus, dplus) == EXACT_DISCREPANCY[(b, c, d)], (b, c, d, dminus, dplus)
+        assert dminus >= F(1, d)  # every site measure has D >= 1/d (the full cyclic arc)
     o, n0, cyc, nu, mu, wnu, wmu, lo, hi = show_polygon(2, 2, 3, 1, 1)
     assert (lo[1], hi[1]) == (F(3, 14), F(3, 7)) and (lo[0], hi[0]) == (F(4, 7), F(11, 14))
+    # Corollary 1, branch (i): (2,2,3) has head cycle [0,1,2] containing the zero head, the
+    # digit-0 frequency oscillates, and (D-, D+) = (1/3, 4/7) rather than the branch-(ii) value 2/d.
+    assert cyc == [0, 1, 2] and lo[0] < hi[0] and not zero_free_reptend(2, 2, 3, 1)
+    assert [mu[j][0] for j in range(3)] == [F(1, 7), F(4, 7), F(2, 7)]
     o, n0, cyc, nu, mu, wnu, wmu, lo, hi = show_polygon(2, 2, 5, 1, 1)
     assert (lo[1], hi[1]) == (F(15, 62), F(15, 31))
+    o, n0, cyc, nu, mu, wnu, wmu, lo, hi = show_polygon(2, 2, 7, 1, 1)
+    assert (lo[1], hi[1]) == (F(4243, 16383), F(3391, 5461))
+    # d | m: every head is 0, so every row law is the point mass at 0 and the discrepancy is 1
+    for (bb, cc, dd, mm) in ((2, 2, 3, 3), (3, 2, 5, 10), (2, 3, 7, 14)):
+        o, n0, cyc, nu, mu = polygon_sites(bb, cc, dd, mm)
+        assert set(cyc) == {0}
+        assert all(v[0] == 1 for v in nu + mu)
+        assert discrepancy(dd, mu[0]) == 1
+    # d = 2 with odd b: o = 1; odd m gives alternating heads 0, 1 (oscillating), even m the point mass
+    o, n0, cyc, nu, mu = polygon_sites(3, 2, 2, 1)
+    assert o == 1 and set(cyc) == {0, 1} and nu[0] != nu[1]
+    o, n0, cyc, nu, mu = polygon_sites(3, 2, 2, 2)
+    assert set(cyc) == {0} and all(v[0] == 1 for v in nu + mu)
+    # branch (i) with b > d: only the d digits floor(b r / d) can occur, so most digits have
+    # frequency 0 in every row law (here 10 > 3: only the digits 0, 3, 6 occur)
+    o, n0, cyc, nu, mu = polygon_sites(10, 2, 3, 1)
+    assert 0 in cyc and len({words_of(10, 3, 1, v) for v in nu}) > 1
+    assert all(words_of(10, 3, 1, v)[w] == 0 for v in nu + mu for w in (1, 2, 4, 5, 7, 8, 9))
     # d = 1: K itself has the degenerate polygon (all mass on the word 0^L)
     o, n0, cyc, nu, mu, wnu, wmu, lo, hi = show_polygon(2, 2, 1, 1, 3)
     assert lo == hi and lo[0] == 1
@@ -384,6 +417,9 @@ def run():
     assert hi2 == (F(166, 567), F(431, 1134), F(431, 1134), F(166, 567))
     dplus57 = max(discrepancy(57, v) for v in mu)
     print("  D+ (limsup extreme discrepancy) =", dplus57)
+    assert dplus57 == F(202, 567)  # cyclic-arc maximum of Theorem 1(d), stated in the note
+    assert all(discrepancy(57, v) <= dplus57 for v in mu)
+    assert any(discrepancy(57, v) == dplus57 for v in mu)
 
     # ---- Section 4: reptend scan and quadratic-reciprocity barrier ----
     print("--- reptend scan (prime d < 1600, b primitive root, m = 1) ---")
@@ -459,6 +495,16 @@ def run():
                 hits.append((c, d))
     print("binary 3-normal quotients K_{2,c}/d with c <= 5, d < 200:", hits)
     assert hits == []
+    # d < 8 is excluded a priori by the site-support bound: a vertex measure lives on at most d
+    # sites, hence on at most d words, while all eight 3-bit words need positive mass.  Check that
+    # the scan agrees for the odd d = 1, 3, 5, 7 (and that the support bound is what fails).
+    for c in (2, 3, 4, 5):
+        for d in (1, 3, 5, 7):
+            o, n0, cyc = head_cycle(2, c, d, 1)
+            for h in set(cyc):
+                law = words_of(2, d, 3, site_law(2, d, o, h))
+                assert law != (F(1, 8),) * 8
+                assert sum(1 for x in law if x != 0) <= d < 8
     print("barrier verified on", checked, "pairs (b prim. root mod prime d, b | d-1)")
 
     # ---- Section 5: sample of exact (b, c, d) with Dim_FS = 0 and block frequencies ----
