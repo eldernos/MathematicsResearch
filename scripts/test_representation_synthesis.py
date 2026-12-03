@@ -1679,9 +1679,14 @@ class Phase42UtilityTests(unittest.TestCase):
             request("log-identity", rows=[[-1, 1, 1]], target=2)
 
     def test_log_pareto_uses_all_metrics_and_requires_strict_gain(self):
-        low_budget = dict(self.CC01, shift=0, budget=3)
-        high_budget = dict(self.CC01, shift=0, budget=6)
-        result = request("log-pareto", left=low_budget, right=high_budget)
+        taylor = {"rows": [["-1/2", 1, -1]], "target": 2, "shift": 0}
+        # The additional nodes contribute zero to log(2) because (3/4)^2 = 9/16.
+        extended = dict(taylor, rows=taylor["rows"] + [["-1/4", 1, 2], ["-7/16", 1, -1]])
+        result = request("log-pareto", left=taylor, right=extended)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["left"]["nominal_budget"], result["right"]["nominal_budget"])
+        self.assertEqual(result["left"]["profile"]["node_count"], (1, 1))
+        self.assertEqual(result["right"]["profile"]["node_count"], (3, 3))
         self.assertTrue(result["left_dominates"])
         self.assertFalse(result["right_dominates"])
         left = result["left"]["profile"]
@@ -1693,7 +1698,7 @@ class Phase42UtilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "15-coordinate"):
             synthesis.log_profile_dominates({"odd_rate": (0, 0)}, left)
         with self.assertRaisesRegex(ValueError, "same shift"):
-            request("log-pareto", left=low_budget, right=self.CC01)
+            request("log-pareto", left=taylor, right=self.CC01)
 
     def test_log_dual_excludes_the_full_191_alphabet(self):
         alphabet = {"slopes": [24, 10], "band_floor": 10, "precision": 120, "depth": 191}
@@ -1737,10 +1742,13 @@ class Phase42UtilityTests(unittest.TestCase):
             result = request("dyadic-packet", indices=pair)
             self.assertTrue(result["two_term"]["criterion"])
             self.assertTrue(result["dyadic"])
+        self.assertEqual(request("dyadic-packet", indices=[3, 12])["two_term"]["exponent_gap"], 11)
         for pair in ([15, 30], [7, 14], [3, 10]):
             result = request("dyadic-packet", indices=pair)
             self.assertFalse(result["two_term"]["criterion"])
             self.assertEqual(result["status"], "rejected")
+        self.assertEqual(request("dyadic-packet", indices=[4, 5])["two_term"],
+                         {"shared_odd_part": None, "exponent_gap": None, "criterion": False})
         with self.assertRaisesRegex(ValueError, "distinct positive"):
             request("dyadic-packet", indices=[3, 3])
 
@@ -1829,7 +1837,10 @@ class Phase42UtilityTests(unittest.TestCase):
                 self.assertEqual(result["uniform"], d not in (3, 4))
         self.assertEqual(request("stern-residues", modulus=12, residue=7)["frequency"], 0)
         self.assertEqual(request("stern-residues", modulus=12, residue=0)["frequency"], Fraction(1, 12))
-        self.assertTrue(request("stern-residues", modulus=10**40 + 1, residue=1)["uniform"])
+        large_modulus = 10**40 + 1
+        point = request("stern-residues", modulus=large_modulus, residue=1)
+        self.assertTrue(point["uniform"])
+        self.assertEqual(point["frequency"], Fraction(1, large_modulus))
         with self.assertRaisesRegex(ValueError, "positive integer"):
             request("stern-residues", modulus=0)
 
@@ -1837,6 +1848,7 @@ class Phase42UtilityTests(unittest.TestCase):
         for base, c, d, order in ((2, 2, 37, 2), (3, 2, 163, 4), (3, 4, 1459, 6)):
             with self.subTest(d=d):
                 result = request("kempner-mahler", base=base, c=c, d=d, width=order)
+                self.assertTrue(result["prime_primitive_root"])
                 self.assertEqual(result["branch"], "zero_free_reptend")
                 self.assertEqual(result["exact_normality_order"], order)
                 self.assertEqual(result["reciprocity"]["base_divisibility_order"], order)
@@ -1851,6 +1863,12 @@ class Phase42UtilityTests(unittest.TestCase):
                 else:
                     self.assertEqual([control["word_extrema"][i][0] * 36 for i in range(8)],
                                      [4, 5, 4, 5, 5, 4, 5, 4])
+        even_prime = request("kempner-mahler", base=3, c=2, d=2)
+        self.assertFalse(even_prime["prime_primitive_root"])
+        self.assertNotIn("reciprocity", even_prime)
+        self.assertEqual(even_prime["branch"], "polygon")
+        self.assertEqual((even_prime["discrepancy_minimum"], even_prime["discrepancy_maximum"]),
+                         (Fraction(1, 2), Fraction(2, 3)))
 
     def test_kempner_mahler_oscillating_polygon_and_zero_head(self):
         result = request("kempner-mahler", base=2, c=2, d=3, m=1, width=1)
@@ -1869,6 +1887,22 @@ class Phase42UtilityTests(unittest.TestCase):
         self.assertEqual(zero["discrepancy_minimum"], 1)
         with self.assertRaisesRegex(ValueError, "coprime"):
             request("kempner-mahler", base=2, c=2, d=4)
+
+    def test_phase42_resource_limits(self):
+        cases = (
+            ("dyadic-packet", {"indices": list(range(1, 4098))}, "4096 terms"),
+            ("dyadic-packet", {"indices": [100_001]}, "maximum index"),
+            ("stern-residues", {"modulus": 100_001}, "specific residue"),
+            # The head cycle has 243 rows, giving 243 * 243 * 17 bits in the budget estimate.
+            ("kempner-mahler", {"base": 242, "c": 100_000, "d": 243}, "vertex bit size"),
+        )
+        for action, spec, reason in cases:
+            with self.subTest(action=action, reason=reason):
+                with self.assertRaisesRegex(synthesis.SearchLimit, reason):
+                    synthesis.PHASE42_OPERATIONS[action](spec)
+                result = request(action, **spec)
+                self.assertEqual(result["status"], "incomplete_search")
+                self.assertIn(reason, result["reason"])
 
     def test_phase42_cli_smoke_and_zero_float_audit(self):
         cases = {

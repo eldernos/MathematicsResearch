@@ -4069,7 +4069,11 @@ def log_profile_dominates(left, right):
 
 
 def log_pareto(spec):
-    """Compute and compare the Wave I interval profiles at a common sample shift."""
+    """Compute and compare the Wave I interval profiles at a common sample shift.
+
+    Omit the nominal budget to use each schedule's canonical value.
+    Use tight budgets when explicitly setting them for a precision-rate comparison.
+    """
     fields(spec, "left right", required="left right")
     left, right = (log_identity(spec[side]) for side in ("left", "right"))
     if "profile" not in left or "profile" not in right:
@@ -4147,9 +4151,14 @@ def dyadic_packet(spec):
     """Analyze a finite positive packet of 1/(n 2^n) terms."""
     fields(spec, "indices", required="indices")
     raw = spec["indices"]
-    if (not isinstance(raw, (list, tuple)) or not raw
-            or any(type(n) is not int or n < 1 for n in raw) or len(set(raw)) != len(raw)):
+    if not isinstance(raw, (list, tuple)) or not raw:
         raise ValueError("packet indices must be distinct positive integers")
+    if len(raw) > 4096:
+        raise SearchLimit("dyadic packet exceeds 4096 terms")
+    if any(type(n) is not int or n < 1 for n in raw) or len(set(raw)) != len(raw):
+        raise ValueError("packet indices must be distinct positive integers")
+    if max(raw) > 100_000:
+        raise SearchLimit("dyadic packet maximum index exceeds 100000")
     indices = sorted(raw)
     data = [(n + depth(n, 2), n >> depth(n, 2), n) for n in indices]
     M, E = indices[-1], max(e for e, _, _ in data)
@@ -4161,9 +4170,9 @@ def dyadic_packet(spec):
               "dyadic": dyadic, "value": value, "M": M, "E": E, "R": R}
     if len(data) == 2:
         (e, d, _), (f, other, _) = data
-        gap = f - e
+        gap = f - e if d == other else None
         result["two_term"] = {"shared_odd_part": d if d == other else None, "exponent_gap": gap,
-                              "criterion": d == other and (pow(2, gap, d) + 1) % d == 0}
+                              "criterion": gap is not None and (pow(2, gap, d) + 1) % d == 0}
     if dyadic:
         deep = sorted(row for row in data if row[0] > R)
         gaps = []
@@ -4342,7 +4351,8 @@ def first_clock_volume(width_squares, winner):
 
 
 def quadratic_phase_law(base, d, modulus, stride, offset, constant, groups):
-    rotations = [pow(base, offset + stride * j, d) for j in range(radix_order(integer_power(base, stride) % d, d))]
+    order = radix_order(pow(base, stride, d), d)
+    rotations = [pow(base, offset + stride * j, d) for j in range(order)]
     tables = []
     for scale, rows in groups:
         length = sum(gap * count for (gap, _, _), count in rows.items())
@@ -4642,6 +4652,8 @@ def stern_residues(spec):
     if "residue" in spec:
         r = integer(spec["residue"], "residue", 0, d - 1)
         return dict(result, residue=r, frequency=weight(r))
+    if d > 100_000:
+        raise SearchLimit("full Stern residue table exceeds 100000 entries; pass a specific residue")
     return dict(result, frequencies=[weight(r) for r in range(d)])
 
 
@@ -4727,8 +4739,8 @@ def kempner_mahler(spec):
     width = integer(spec.get("width", 1), "word width", 1, 256)
     order = radix_order(base, d)
     start, heads = mahler_heads(base, c, d, m, order)
-    prime = d > 1 and factor(d) == {d: 1}
-    primitive = prime and order == d - 1
+    odd_prime = d >= 3 and factor(d) == {d: 1}
+    primitive = odd_prime and order == d - 1
     zero_free = primitive and 0 not in heads
     result = {"status": "verified", "evidence": "Paper proof", "order": order, "preperiod": start,
               "head_cycle": heads, "prime_primitive_root": primitive}
@@ -4755,6 +4767,9 @@ def kempner_mahler(spec):
             laws = [rows[0]]
             minimum = maximum = discrepancy_segment(laws[0], laws[0])
         else:
+            coordinate_bits = len(rows) * c.bit_length()
+            if coordinate_bits * d > 1_000_000 or coordinate_bits > 20_000:
+                raise SearchLimit("Kempner–Mahler polygon vertex bit size exceeds the exact budget")
             accumulated = [Fraction(0)] * d
             for row in reversed(rows):
                 accumulated = [c * a + (c - 1) * p for a, p in zip(accumulated, row)]
