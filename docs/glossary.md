@@ -380,7 +380,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Distinction.** ‘Seam’ is a name for the critical comparison, not a defined object of its own. The dither barrier shows that no moment, marginal or cylinder duals alone can separate κ from 1/2 in either direction.
 - **Related terms.** [Dither barrier](#term-dither-barrier) · [Packed raw residue](#term-packed-raw-residue) · [Boundary-flux transport](#term-boundary-flux-transport) · [Terminal carry](#term-terminal-carry)
 - **Results and records.** [GF-186](results.md#gf-186) · [GF-228](results.md#gf-228) · [GF-229](results.md#gf-229) · [GF-273](results.md#gf-273) · [BA-105](atlas/barriers.toml)
-- **Notes.** [Critical squarefree *E*∗(2) (Phase 40 checkpoint)](../notes/phase40/README.md) · [Critical squarefree proof](../notes/phase40/w1-critical-squarefree-astra.md) · [Question 36: the critical carry mean](../notes/phase42/README.md)
+- **Notes.** [Critical squarefree *E*<sup>∗</sup>(2) (Phase 40 checkpoint)](../notes/phase40/README.md) · [Critical squarefree proof](../notes/phase40/w1-critical-squarefree-astra.md) · [Question 36: the critical carry mean](../notes/phase42/README.md)
 
 ### <a id="term-coupled-recoding"></a>Coupled recoding
 
@@ -560,7 +560,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Specialized project convention.* The largest *k* for which every *k*-digit word has its uniform frequency, with uniformity failing at *k* + 1.
 
-- **Definition.** A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for aφ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 ([GF-272](results.md#gf-272)). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp ([GF-255](results.md#gf-255)).
+- **Definition.** A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a*φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 ([GF-272](results.md#gf-272)). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp ([GF-255](results.md#gf-255)).
 - **Why it matters here.** It grades nonnormality by how many levels of the hierarchy hold, and records which denominators and constructions realize which orders (every positive integer occurs).
 - **Distinction.** A *k*-normal number need not be simply normal in a higher power radix, and finite-state dimension can be zero while the order is any prescribed *k* (coupled geometric clocks with a de Bruijn word).
 - **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Oriented residue automaton](#term-oriented-residue-automaton)
@@ -569,7 +569,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 ### <a id="term-discrepancy"></a>Extreme interval discrepancy
 
-*Project-specific notation.* The largest deviation, over all intervals, between the share of the first *N* orbit points in the interval and its length. The project's measure of how far a number is from normal.
+*Standard terminology.* The largest deviation, over all intervals, between the share of the first *N* orbit points in the interval and its length. The project's measure of how far a number is from normal.
 
 - **Notation.** *D*<sub>*N*</sub>(*x*; *b*), *D*<sup>+</sup>, *D*<sup>−</sup>, *D*<sub>∞</sub>
 - **Definition.** For a real *x* and integer radix *b* ≥ 2, *D*<sub>*N*</sub>(*x*; *b*) = sup<sub>0 ≤ *u* < *v* ≤ 1</sub> |#{0 ≤ *n* < *N* : {*b*<sup>*n*</sup>*x*} ∈ [*u*, *v*)}/*N* − (*v* − *u*)|. Write *D*<sup>+</sup> = limsup and *D*<sup>−</sup> = liminf of *D*<sub>*N*</sub>; when they agree the common value is the exact asymptotic discrepancy *D*<sub>∞</sub> (written *D*<sub>∞</sub> for the upper limit in older notes). The *discrepancy gap* is 1 − *D*<sub>*N*</sub>. Always *D*<sub>*N*</sub> ≤ 1, and *x* is normal in base *b* exactly when *D*<sup>+</sup> = 0.
@@ -593,12 +593,12 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 ### <a id="term-finite-state-dimension"></a>Finite-state dimension
 
-*Standard terminology.* The finite-state compressibility of a digit sequence: the lower (dim<sub>FS</sub>) and strong, or upper (Dim<sub>FS</sub>), asymptotic information rates in bits per digit, normalized to [0, 1].
+*Standard terminology.* The finite-state compressibility of a digit sequence: the lower (dim<sub>FS</sub>) and strong, or upper (Dim<sub>FS</sub>), asymptotic information rates, normalized by log *b* to [0, 1] (bits per digit in base 2).
 
 - **Notation.** dim<sub>FS</sub>, Dim<sub>FS</sub>
-- **Definition.** Standard notion for infinite sequences (Dai–Lathrop–Lutz–Mayordomo), written dim<sub>FS</sub> for the lower and Dim<sub>FS</sub> for the strong (upper) dimension. A number is normal exactly when its finite-state dimension is 1. The project uses lower and strong dimensions of the digit string and of arithmetic sources, joint dimensions (dim<sub>*J*</sub>, Dim<sub>*J*</sub>) of tuples, and lower entropy rates.
+- **Definition.** Standard notion for infinite sequences (Dai–Lathrop–Lutz–Mayordomo), written dim<sub>FS</sub> for the lower and Dim<sub>FS</sub> for the strong (upper) dimension. A number is normal in base *b* exactly when its lower finite-state dimension dim<sub>FS</sub> equals 1 (strong dimension Dim<sub>FS</sub> = 1 alone does not imply normality). The project uses lower and strong dimensions of the digit string and of arithmetic sources, joint dimensions (dim<sub>*J*</sub>, Dim<sub>*J*</sub>) of tuples, and lower entropy rates.
 - **Why it matters here.** It is the quantity that information-transfer theorems move between arithmetic sources and true digits ([GF-110](results.md#gf-110), [GF-122](results.md#gf-122)), and the quantity that resets, packets and clocks bound.
-- **Example.** The ternary ray pair (*T*<sub>1</sub>, *T*<sub>2</sub>) has joint dimensions (1, 1); T<sub>1</sub> + 2T<sub>2</sub> has (dim<sub>FS</sub>, Dim<sub>FS</sub>) = (1/2, 3/4) ([GF-258](results.md#gf-258)).
+- **Example.** The ternary ray pair (*T*<sub>1</sub>, *T*<sub>2</sub>) has joint dimensions (1, 1); *T*<sub>1</sub> + 2*T*<sub>2</sub> has (dim<sub>FS</sub>, Dim<sub>FS</sub>) = (1/2, 3/4) ([GF-258](results.md#gf-258)).
 - **Distinction.** Positive finite-state dimension does not imply normality (an iid sequence with one-probability 1/3 has positive entropy yet biased frequency, [GF-103](results.md#gf-103)), and dimension zero does not exclude exact order *k*. Lower dimension fails the triangle inequality, strong dimension satisfies it.
 - **Related terms.** [Finite-state information distance](#term-information-distance) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Correlated normal heads](#term-correlated-normal-heads) · [Reset and reset defect](#term-reset-and-reset-defect)
 - **Results and records.** [GF-110](results.md#gf-110) · [GF-122](results.md#gf-122) · [GF-198](results.md#gf-198) · [GF-258](results.md#gf-258) · [GF-103](results.md#gf-103)
@@ -686,7 +686,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 ### <a id="term-rauzy-deterministic-numbers"></a>Rauzy-deterministic numbers
 
-*Project-specific notation.* The numbers of zero strong finite-state dimension: the kernel of the information pseudometric. They contain the translation kernel strictly.
+*Standard terminology.* The numbers of zero strong finite-state dimension: the kernel of the information pseudometric. They contain the translation kernel strictly.
 
 - **Notation.** *D*<sub>*b*</sub> (𝒟<sub>*b*</sub>), quotient ℝ/*D*<sub>*b*</sub>
 - **Definition.** With *d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*), a translation-invariant pseudometric (see information distance), *D*<sub>*b*</sub> is its kernel, the numbers *z* with *d*<sub>*b*</sub>(*z*, 0) = 0. It is isometric under rational-affine maps and *x* ↦ *b**x*. The identification with the Rauzy-deterministic numbers rests on Bergelson–Downarowicz (Thm 3.12), an unrefereed external input. The discrepancy kernel satisfies *K*<sub>*b*</sub> ⊊ *D*<sub>*b*</sub> with an explicit modulus and no converse modulus ([GF-198](results.md#gf-198)).
@@ -712,7 +712,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 *Project-specific notation.* The reals whose radix orbit stays on average close to the integers; together with the fixed points it makes up the translation kernel.
 
 - **Notation.** *M*<sub>*b*</sub>
-- **Definition.** *M*<sub>*b*</sub> = {*x* : (1/*N*) Σ<sub>*n* < *N*</sub> ‖*b*<sup>*n*</sup>*x*‖ → 0}, where ‖·‖ is the distance to the nearest integer. It is invariant under radix powers, *M*<sub>*b*</sub> = *M*<sub>*b*<sup>*k*</sup></sub>, with sharp constant (*b*<sup>*k*</sup> − 1)/(*k*(*b* − 1)) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29); Lean `kernel_eq_fixedPoint_add_zeroOrbit`), where Fix<sub>*b*</sub> is the group of fixed points of *x* ↦ *b**x* mod 1.
+- **Definition.** *M*<sub>*b*</sub> = {*x* : (1/*N*) Σ<sub>*n* < *N*</sub> ‖*b*<sup>*n*</sup>*x*‖ → 0}, where ‖·‖ is the distance to the nearest integer. It is invariant under radix powers, *M*<sub>*b*</sub> = *M*<sub>*b*<sup>*k*</sup></sub>, with sharp constant (*b*<sup>*k*</sup> − 1)/(*k*(*b* − 1)) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29); Lean `kernel_eq_fixedPoint_add_zeroOrbit`), where Fix<sub>*b*</sub> = {*x* ∈ ℝ : (*b* − 1)*x* ∈ ℤ} = ℤ/(*b* − 1) is the subgroup of reals fixed modulo 1 by *x* ↦ *b**x*.
 - **Why it matters here.** It is how the kernel tower decomposes: the quotient *K*<sub>*b*<sup>*k*</sup></sub>/*K*<sub>*b*</sub> is cyclic, generated by 1/(*b*<sup>*k*</sup> − 1), and the zero-orbit part is the base-independent piece.
 - **Distinction.** The letter *M* is overloaded. This is the zero-orbit subgroup of [GF-23](results.md#gf-23) and [GF-29](results.md#gf-29). In [GF-198](results.md#gf-198) and [GF-218](results.md#gf-218) *M*<sub>*b*</sub> ⊆ *D*<sub>*b*</sub> denotes a multiplier subring in the information geometry, and *M*<sub>*N*</sub> is the completion deadline. The cited result fixes the meaning.
 - **Related terms.** [Numerical translation kernel](#term-translation-kernel) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Completion deadline](#term-completion-deadline)
@@ -727,7 +727,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 *Workflow and evidence terminology.* A theorem that a named method class cannot settle a named property, and the permanent record of such theorems.
 
-- **Definition.** A barrier record `BA-nn` names a target property, the blocked mechanism, a statement, the conditions that bypass it, a witness or bound, and an evidence level. The atlas lists 135 records, `BA-01` to `BA-135`, in five categories. A limitation theorem names the method and the property and proves the method cannot reach the property.
+- **Definition.** A barrier record `BA-nn` names a target property, the blocked mechanism, a statement, the conditions that bypass it, a witness or bound, and an evidence level. The atlas is indexed from `BA-01` onward and groups its records in five categories. A limitation theorem names the method and the property and proves the method cannot reach the property.
 - **Why it matters here.** Objective 4 (rigorous limitations) is carried by barriers. They also steer the work: new results are measured by which barriers they bypass.
 - **Distinction.** A failed attempt is not a barrier. A barrier concerns a *method* and its stated observables, not the truth of the property, and it never changes a benchmark status.
 - **Related terms.** [Result identifiers (GF, CC, ST, …)](#term-result-identifiers) · [Dither barrier](#term-dither-barrier) · [Adelic masking](#term-adelic-masking) · [Benchmark constants (BC identifiers)](#term-benchmark-constants)
@@ -790,7 +790,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 *Workflow and evidence terminology.* A catalogue of the representations used in the project, with their coefficients, insertion schedule, denominators, convergence and known barriers.
 
-- **Definition.** `docs/atlas/expansions.toml` holds records `EA-nn` (45 records in 13 families) giving formula, target, radix compatibility, coefficient type, insertion schedule, denominator structure, convergence rate, carry properties, transfer theorems, barriers, evidence level and sources. The atlas changes no benchmark status.
+- **Definition.** `docs/atlas/expansions.toml` holds records `EA-nn` (records grouped in families) giving formula, target, radix compatibility, coefficient type, insertion schedule, denominator structure, convergence rate, carry properties, transfer theorems, barriers, evidence level and sources. The atlas changes no benchmark status.
 - **Why it matters here.** It makes the arithmetic of a representation explicit so that results, barriers and benchmarks can be matched to it.
 - **Distinction.** A record describes a representation, not a theorem about its digits. Its evidence level refers to the distributional claim recorded there, not to the identity of the series.
 - **Related terms.** [Arithmetic representation](#term-arithmetic-representation) · [Benchmark families (BF identifiers)](#term-benchmark-families) · [Template identifiers (TPL)](#term-tpl-identifiers)
@@ -801,6 +801,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 *Workflow and evidence terminology.* A published or released theorem cited as a black box and not proved in the repository.
 
+- **Notation.** benchmark value `external`
 - **Definition.** The statement itself is a theorem from a published source or a separately identified preprint. Registry results that use such a theorem as an ingredient name it in `inputs` and keep their own label, at most Lean-supported paper proof.
 - **Why it matters here.** It separates what the project proves from what it assumes from the literature: the prime number theorem, Baker–Banaji Fourier decay, Li's estimate, Dias da Silva–Hamidoune, Bergelson–Downarowicz.
 - **Distinction.** The label is reserved for a statement that the repository cites rather than proves. A result that merely uses an external theorem is not itself an External input, but it is never Kernel-verified. An unrefereed source is flagged as such.
@@ -864,6 +865,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 *Workflow and evidence terminology.* The stated conclusion is unresolved: neither proved nor disproved here or in the literature we know of.
 
+- **Notation.** benchmark value `open`
 - **Definition.** The evidence label of a statement that the repository does not settle. In the benchmarks and the registry, *open* fields stay open until a registered result or a named published theorem establishes them.
 - **Why it matters here.** Open conclusions are named next to each result that qualifies them, so progress is never overstated: normality of ln 2, π and *e* in any base is open.
 - **Distinction.** ‘Open’ is a status of a statement, not of a group, a window or a deadline (see open group). Heuristics, finite statistics and conditional theorems never close an open field.

@@ -39,9 +39,9 @@ Classification follows the five classes required by the brief. A term that mathe
 | Class | Entries |
 | --- | --- |
 | Project-specific terminology | 37 |
-| Project-specific notation | 8 |
+| Project-specific notation | 6 |
 | Specialized project convention | 9 |
-| Standard terminology | 4 |
+| Standard terminology | 6 |
 | Workflow and evidence terminology | 17 |
 
 ### Entry directory
@@ -75,7 +75,7 @@ Classification follows the five classes required by the brief. A term that mathe
 | Exact normality order | `exact-normality-order` | Distributional theory | Specialized project convention |
 | Expansion atlas (EA identifiers) | `expansion-atlas` | Verification and navigation | Workflow and evidence terminology |
 | External input | `external-input` | Verification and navigation | Workflow and evidence terminology |
-| Extreme interval discrepancy | `discrepancy` | Distributional theory | Project-specific notation |
+| Extreme interval discrepancy | `discrepancy` | Distributional theory | Standard terminology |
 | Finite certificate | `finite-certificate` | Verification and navigation | Workflow and evidence terminology |
 | Finite-depth extremal-endpoint principle | `extremal-endpoint-principle` | Distributional theory | Project-specific terminology |
 | Finite digit statistics | `finite-digit-statistics` | Verification and navigation | Workflow and evidence terminology |
@@ -106,7 +106,7 @@ Classification follows the five classes required by the brief. A term that mathe
 | Quadratic arithmetic clock | `quadratic-arithmetic-clock` | Distributional theory | Project-specific terminology |
 | Radix-supported denominator depth | `radix-supported-denominator-depth` | Representation and approximation | Project-specific terminology |
 | Rational radix-orbit model | `rational-orbit-model` | Representation and approximation | Specialized project convention |
-| Rauzy-deterministic numbers | `rauzy-deterministic-numbers` | Distributional theory | Project-specific notation |
+| Rauzy-deterministic numbers | `rauzy-deterministic-numbers` | Distributional theory | Standard terminology |
 | Raw arrivals | `raw-arrivals` | Digit formation | Project-specific terminology |
 | Reduced dyadic depth | `reduced-dyadic-depth` | Arithmetic grouping | Project-specific notation |
 | Representation template | `representation-template` | Representation and approximation | Project-specific terminology |
@@ -161,3 +161,14 @@ Not run: a browser rendering of the page. The search script was checked by its m
 ## Limits of this review
 
 The glossary states what the repository's own records say. Its link, anchor and identifier checks are mechanical. The mathematical wording of each definition was derived from the registry statements, the atlases and the notes cited in the entry by one AI model and has not been independently re-derived by a second model or by a human. Cross-model review is not independent human peer review. A reader who finds a definition that differs from the linked statement should treat the linked statement as authoritative and open an issue. The deployed workflow lacks a `glossary-doc --check` step (recommended addition for the integrating phase).
+
+## Repair pass (Phase 43 Wave I, R5 Campaign VIII)
+
+Repairs from `notes/phase43/r5-review-u-p1-p3-gemini.md` §1, all applied:
+
+- `discrepancy` and `rauzy-deterministic-numbers` reclassified from project-specific notation to standard terminology (class counts above updated: notation 8 to 6, standard 4 to 6).
+- `finite-state-dimension`: rates are normalized by log *b* (bits per digit only in base 2), and normality is equivalent to lower dimension dim<sub>FS</sub> = 1, not to strong dimension 1.
+- `zero-orbit-subgroup`: Fix<sub>*b*</sub> = {*x* ∈ ℝ : (*b* − 1)*x* ∈ ℤ} = ℤ/(*b* − 1).
+- Italics and superscript fixes in `exact-normality-order`, `finite-state-dimension` and the `carry-seam` link label; `notation` benchmark values added to `external-input` and `open-evidence`; mutable corpus totals (135 barrier records, 45 expansion records, 27 families) removed from the barrier atlas entry, `expansion-atlas` and the arithmetic-family benchmark aliases.
+- `GLOSSARY_JS`: `decodeURIComponent` is wrapped in `safeDecode`, and an A–Z jump link into a letter section hidden by an active filter clears the filters.
+- Wave IV sync points (m1.5) remain open by design: refresh `boundary-flux-transport` after `GF-273` is updated, mention the S0 elementary bank in `subset-sum-bank`, and add `glossary-doc --check` to `.github/workflows/pages.yml`.

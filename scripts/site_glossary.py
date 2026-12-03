@@ -399,21 +399,25 @@ GLOSSARY_JS = """\
       history.replaceState(null, '', location.pathname + (params.length ? '?' + params.join('&') : '') + location.hash);
     } catch (e) { /* history may be unavailable */ }
   }
+  function safeDecode(s) {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
   function fromQuery() {
     var m = /[?&]q=([^&]*)/.exec(location.search);
-    if (m) { q.value = decodeURIComponent(m[1].replace(/\\+/g, ' ')); }
+    if (m) { q.value = safeDecode(m[1].replace(/\\+/g, ' ')); }
     m = /[?&]topic=([^&]*)/.exec(location.search);
-    if (m) { group.value = decodeURIComponent(m[1]); }
+    if (m) { group.value = safeDecode(m[1]); }
     m = /[?&]class=([^&]*)/.exec(location.search);
-    if (m) { cls.value = decodeURIComponent(m[1]); }
+    if (m) { cls.value = safeDecode(m[1]); }
   }
   function openHash() {
-    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var id = safeDecode(location.hash.replace(/^#/, ''));
     if (!id) { return; }
     var el = document.getElementById(id);
     if (!el) { return; }
     var art = el.closest ? el.closest('.gloss') : null;
-    if (art && art.hidden) { q.value = ''; group.value = ''; cls.value = ''; apply(); }
+    var letter = el.closest ? el.closest('.gloss-letter') : null;
+    if ((art && art.hidden) || (letter && letter.hidden)) { q.value = ''; group.value = ''; cls.value = ''; apply(); }
     if (art) {
       var d = art.querySelector('details');
       if (d) { d.open = true; }
