@@ -7,17 +7,10 @@ from math import comb, gcd, lcm, prod
 
 import representation_synthesis as toolbox
 
-from .phase44 import order_extension, polynomial_phase
+from .phase44 import order_extension, polynomial_phase, result as phase44_result
 from .phase44_balance import arithmetic_balance, finite_family
+from .phase44_wave2 import divisibility_chain_reflection, gould_discrepancy, kempner_multiradix_order, taylor_transition_recurrence
 from .log_nullspace import linear_exclusion
-
-PHASE44_ADAPTERS = {
-    "order-extension-synthesis": (order_extension, "Stationary word-law implications, models and Farkas duals"),
-    "polynomial-phase-order": (polynomial_phase, "Limit laws for algebraic polynomial phases"),
-    "arithmetic-balance-certificate": (arithmetic_balance, "First-order balance and carry identities"),
-    "finite-family-sieve": (finite_family, "Native-ray partitions, staggered resets and collective carries"),
-    "log-system-exclusion": (linear_exclusion, "Inconsistent log support systems with exact row duals"),
-}
 from phase43_automata_discrepancy_gemini import (
     PureRadicalElem, classify_euler_poly_ops, rth_power_free_decomp, v_p, waiting_probabilities,
 )
@@ -418,6 +411,73 @@ def phi_undilated_order_test(spec):
                           half_period=half, half_period_drift=drift, order_ceiling=ceiling,
                           table_size=total, word_counts=tables, exact_normality_order=exact,
                           normality_order_lower=lower)
+
+
+def theta_prime_power_core(spec):
+    toolbox.fields(spec, "d max_k max_half_period", required="d")
+    d = toolbox.integer(spec["d"], "denominator", 1, 10**128)
+    max_k = toolbox.integer(spec.get("max_k", 3), "maximum tested width", 1, 12)
+    budget = toolbox.integer(spec.get("max_half_period", DEFAULT_THETA_HALF_PERIOD), "maximum half-period",
+                             1, MAX_THETA_HALF_PERIOD)
+    shift = toolbox.depth(d, 2)
+    core, retained, steps = 1, [], []
+    for p, a in sorted(toolbox.factor(d >> shift).items(), reverse=True):
+        order_p = toolbox.radix_order(2, p)
+        cap = max((toolbox.depth(q_order, p) for q_order in retained), default=0)
+        full = order_p % 2 == 1 or (p == 3 and a >= 2)
+        exponent = a if full else min(a, cap)
+        steps.append(dict(prime=p, exponent=a, prime_field_order=order_p,
+                          larger_prime_valuation=cap, full_retention=full, retained_exponent=exponent))
+        if exponent:
+            core *= p**exponent
+            retained.append(order_p)
+
+    order = toolbox.radix_order(2, core)
+    valuation = toolbox.depth(order, 2)
+    ceiling = 1 if valuation < 2 else 2 * valuation - 1
+    lower, exact_order_value = 1, 1 if ceiling == 1 else None
+    tables, half, three = {}, None, None
+    missing = []
+    conclusions = ["canonical odd prime-power core", "all-order invariance under reduction",
+                   "simple binary normality", "structural upper bound on binary normality order"]
+    if valuation >= 2:
+        half = order // 2
+        if half > budget:
+            missing.append("closed core row table exceeds the configured half-period budget")
+        else:
+            width = min(max_k, ceiling)
+            rows = Counter()
+            head = -1 % core
+            for n in range(half):
+                sign = 1 if n % 2 == 0 else -1
+                head = (head + 2 * sign * pow(2, -(n*n % order), core)) % core
+                rows[head, -sign] += 1
+            if head != -1 % core:
+                raise ArithmeticError("theta forcing drift is nonzero at the computed stable core")
+            counts = rotated_word_counts(rows, 2, core, order, width)
+            tables = word_count_marginals(counts, 2, width)
+            total = half * order
+            failed = next((k for k, bins in tables.items() if any(count * (1 << k) != total for count in bins)), None)
+            if failed == 1:
+                raise ArithmeticError("closed theta rows failed binary complement symmetry")
+            lower = failed - 1 if failed else width
+            exact_order_value = lower if failed or width == ceiling else None
+            if width >= 3:
+                three = dict(eight_A=4 * tables[2][1], eight_B=8 * tables[3][1], required=total)
+    if exact_order_value is not None:
+        conclusions.append("exact binary normality order")
+    elif not missing:
+        missing.append("wider core word table needed for an exact order decision")
+    witness = dict(binary_shift=shift, odd_core=core, reductions=steps, radix_order=order, half_period=half,
+                   two_adic_order_valuation=valuation, table_size=half * order if tables else None,
+                   word_counts=tables, order_three_test=three)
+    return phase44_result(spec, "general-discovery", witness,
+                          ["descending-prime drift reduction", "invariance of each order under odd lift"],
+                          paper=True, status="asymptotic_result_certified", scope_kind="asymptotic_limit",
+                          missing=missing, conclusions=conclusions, conditions=[
+                              "exact_local_digit_law", "verified_lower_order_uniformity"],
+                          normality_order_lower=lower, exact_normality_order=exact_order_value, order_ceiling=ceiling,
+                          inherited_evidence={"GF-272 low-order obstruction": "Paper proof"})
 
 
 def euler_parameters(spec):
@@ -916,3 +976,17 @@ def bbp_polylog(spec):
                 theorem_ids=[], verified_hypotheses=["absolutely convergent registered series and exact value identity"],
                 missing_hypotheses=["intrinsic digit law for the value"], finite_evidence="Finite certificate",
                 prefix=prefix, target_enclosure=[prefix-tail, prefix+tail], witness=proof)
+
+
+PHASE44_ADAPTERS = {
+    "order-extension-synthesis": (order_extension, "Stationary word-law implications, models and Farkas duals"),
+    "polynomial-phase-order": (polynomial_phase, "Limit laws for algebraic polynomial phases"),
+    "arithmetic-balance-certificate": (arithmetic_balance, "First-order balance and carry identities"),
+    "finite-family-sieve": (finite_family, "Native-ray partitions, staggered resets and collective carries"),
+    "log-system-exclusion": (linear_exclusion, "Inconsistent log support systems with exact row duals"),
+    "divisibility-chain-reflection": (divisibility_chain_reflection, "Lambert reflection, word laws and discrepancy bounds"),
+    "gould-discrepancy": (gould_discrepancy, "Exact Gould discrepancy at odd denominators"),
+    "kempner-multiradix-order": (kempner_multiradix_order, "Exact finite orders for single clocks in multiple radices"),
+    "theta-prime-power-core": (theta_prime_power_core, "Undilated theta core, structural order bounds and closed rows"),
+    "taylor-transition-recurrence": (taylor_transition_recurrence, "Finite binary Taylor transition certificates for ln 2"),
+}

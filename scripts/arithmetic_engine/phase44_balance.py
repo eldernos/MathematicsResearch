@@ -76,7 +76,7 @@ def arithmetic_balance(spec):
         witness = ln2_balance(number(spec, "length", 1, 512))
         conditions = ["exact_classical_target_identity", "verified_first_order_carry_identity"]
         if not witness["unresolved_times"]:
-            conditions += ["valid_actual_precision", "exact_local_digit_law"]
+            conditions += ["valid_actual_precision"]
         if any(d is not None for d in witness["digits"]):
             conditions += ["useful_observation_window"]
         claim = "finite Taylor digit and carry bounds for ln 2"
@@ -118,7 +118,7 @@ def arithmetic_balance(spec):
                 raise ValueError(f"{key} do not sum to the independently computed prefix floor")
             sides.append(dict(prefix=total, raw_weight=raw, carry_count=carries, net_weight=raw-carries))
         witness = dict(value=sides[0], complement=sides[1], ones=sides[0]["net_weight"])
-        conditions = ["verified_first_order_carry_identity", "exact_local_digit_law"]
+        conditions = ["verified_first_order_carry_identity"]
         claim = "two independent packet budgets for a binary prefix"
     elif kind == "local-model":
         exact.fields(spec, "kind value base digit length windows eta", required="value base digit length windows eta")
@@ -141,7 +141,7 @@ def arithmetic_balance(spec):
         lo, hi, count, mismatch, signed, distance = balance.check_local_witness(value, length, base, digit, windows, eta)
         witness = dict(count_bounds=[lo, hi], count=count, covered=len(covered), uncovered=length-len(covered),
                        mismatches=mismatch, signed_error=signed, total_circle_error=distance)
-        conditions = ["exact_local_digit_law", "useful_observation_window"]
+        conditions = ["useful_observation_window"]
         claim = "finite boundary-aware transfer of model digit counts"
     elif kind == "state-groups":
         exact.fields(spec, "kind value length groups", required="value length groups")
@@ -157,7 +157,6 @@ def arithmetic_balance(spec):
         bound = (sum(errors) + F(length-len(covered), 2) + abs(states[0]-states[length]))/length
         witness = dict(excess_bound=bound, centered_group_errors=errors, unmatched=length-len(covered),
                        ones=sum(digits[:length]))
-        conditions = ["exact_local_digit_law"]
         claim = "finite binary first-order bound from disjoint rational state groups"
     elif kind == "factorial-pair-family":
         exact.fields(spec, "kind", required="kind")
@@ -463,19 +462,15 @@ def finite_family(spec):
                    disjoint_effective_allocation=mode != "weighted" or not overlap,
                    families=[dict(id=label, terms=count, sum=total) for label, count, total in zip(labels, counts, totals)])
     conclusions = ["exact finite native coverage and coefficient identity"]
-    conditions = (["exact_classical_target_identity"] if spec["source"] in {
-        "binary-ln2", "ternary-ln2", "binary-ln3", "bc24", "bc26", "bbp-pi"} else [])
     obligations = ["aggregate carry/threshold balance or a summation theorem identifying the infinite aggregate law"]
     if mode != "first-match" or any(w != 1 for w in weights):
         obligations.append("quantified coverage, ownership and weight identity outside the checked cutoff")
-    if spec["source"] == "bbp-pi":
+    if spec["source"] in {"binary-ln2", "ternary-ln2", "binary-ln3", "bc24", "bc26", "bbp-pi"}:
         witness["target_identity_evidence"] = "External input"
     if "packet" in spec:
         witness["packet"] = packet_certificate(spec["packet"], axis, spec["source"])
         conclusions.append("protected-prime integrality on the checked staggered packet interval")
     if "carry" in spec:
         witness["carry"] = collective_carry(spec["carry"])
-        conclusions.append("finite collective carry telescope for the submitted rational summands")
-        conditions.append("verified_first_order_carry_identity")
     return result(spec, "finite-family", witness, conclusions, missing=obligations,
-                  conclusions=conclusions, conditions=conditions)
+                  conclusions=conclusions)

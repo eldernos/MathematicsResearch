@@ -275,7 +275,9 @@ def export_report(databases, out, output):
                           f"- Evaluation: {job['evaluation_coverage']}",
                           f"- Unique certificates: {job['unique_results']}",
                           f"- Pareto memberships: {len(job['pareto_frontier'])}",
-                          f"- Proof-accessibility frontier entries: {len(job['proof_accessibility_frontier'])}"))
+                          "- Proof-accessibility frontier entries by objective"))
+            for objective, counts in job["proof_accessibility_frontier_counts"].items():
+                lines.append(f"  - {objective.replace('_', ' ')} · {counts['shown']} shown, {counts['omitted']} omitted")
             if job["detail"]:
                 lines.append(f"- Detail: {job['detail']['message']}")
             analysis = job["analysis"]

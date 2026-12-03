@@ -6,7 +6,7 @@ from collections import OrderedDict
 from datetime import datetime, timezone
 from fractions import Fraction
 from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
@@ -14,6 +14,7 @@ import re
 import sqlite3
 import sys
 from tempfile import NamedTemporaryFile
+from threading import Lock
 from urllib.parse import urlsplit
 
 if not __package__:
@@ -32,6 +33,7 @@ ASSETS = {"/": ("dashboard.html", "text/html"), "/dashboard.css": ("dashboard.cs
 HERE = Path(__file__).resolve().parent
 READ_BATCH = 256
 RECEIPT_LIMIT = 32
+PROOF_LIMIT = 10
 
 
 def intervals(profile):
@@ -126,7 +128,7 @@ def decode_point(identity, data, label=None):
 def point_json(point, projected, search_projection):
     def display(bounds):
         lo, hi = bounds
-        return {"mid": float((lo+hi)/2), "lo": float(lo), "hi": float(hi), "exact": [str(lo), str(hi)]}
+        return {"mid": str((lo+hi)/2), "lo": str(lo), "hi": str(hi), "exact": [str(lo), str(hi)]}
 
     return dict(point, x=display(point["x"]), y=display(point["y"]),
                 projected=point["id"] in projected, search=point["id"] in search_projection)
@@ -159,6 +161,7 @@ class Dashboard:
         self.search_points = []
         self.last_row = 0
         self.proof = ProofFrontier()
+        self.projection_lock = Lock()
 
     def connection(self):
         db = connect(self.database, mode="ro")
@@ -166,6 +169,10 @@ class Dashboard:
         return db
 
     def snapshot(self):
+        with self.projection_lock:
+            return self.update_projection()
+
+    def update_projection(self):
         with closing(self.connection()) as db, snapshot(db):
             status = job_info(db, self.database, self.job)
             rows, reference_rows = read_rows(db, self.job, self.last_row, self.reference)
@@ -174,7 +181,7 @@ class Dashboard:
         for sequence, identity, data in rows:
             cert = json.loads(data)
             adapter = cert["adapter"]
-            for profile in cert["result"].get("proof_accessibility") or profiles(adapter, cert["input"], cert["result"]):
+            for profile in profiles(adapter, cert["input"], cert["result"]):
                 self.proof.add(identity, adapter, profile, encode(profile["scope"]))
             point = decode_point(identity, data)
             if point is None:
@@ -197,7 +204,7 @@ class Dashboard:
                 "has_live_analysis": True,
                 "captured_at": datetime.now(timezone.utc).isoformat(),
                 "search_frontier": len(self.search_points), "projection_catching_up": len(rows) == READ_BATCH,
-                "proof_accessibility_frontier": self.proof.rows(),
+                **self.proof.report(PROOF_LIMIT),
                 "segments": {"search": segments(self.search_points),
                              "combined": segments([p for p in visible.values() if p["id"] in projected])},
                 "points": [point_json(p, projected, search_projection) for p in visible.values()]}
@@ -272,14 +279,21 @@ class MultiDashboard:
         if any(not path.is_file() for path in self.databases):
             raise ValueError("--dbs requires database files")
         self.details = OrderedDict()
+        self.details_lock = Lock()
+        self.directory_lock = Lock()
+        self.directory_mtime = None
+        self.path_index = {digest(str(path)): path for path in sorted(set(self.databases))}
 
     def paths(self):
-        if self.directory is None:
-            paths = set(self.databases)
-        else:
-            paths = {path for path in self.directory.iterdir() if not path.is_symlink() and
-                     path.suffix.lower() in {".sqlite", ".sqlite3", ".db"} and path.is_file()}
-        return {digest(str(path)): path for path in sorted(paths)}
+        if self.directory is not None:
+            with self.directory_lock:
+                mtime = self.directory.stat().st_mtime_ns
+                if mtime != self.directory_mtime:
+                    paths = [path for path in self.directory.iterdir() if not path.is_symlink() and
+                             path.suffix.lower() in {".sqlite", ".sqlite3", ".db"} and path.is_file()]
+                    self.path_index = {digest(str(path)): path for path in sorted(paths)}
+                    self.directory_mtime = mtime
+        return self.path_index
 
     def listing(self):
         databases = []
@@ -295,20 +309,25 @@ class MultiDashboard:
         return {"databases": databases}
 
     def select(self, key, job):
-        path = self.paths().get(key)
-        if path is None or not path.is_file():
+        path = self.path_index.get(key) or self.paths().get(key)
+        if path is None or path.is_symlink() or not path.is_file():
             return None
         info = path.stat()
         identity = (key, job, info.st_dev, info.st_ino)
-        if identity not in self.details:
-            with closing(connect(path, mode="ro")) as db:
-                if db.execute("SELECT 1 FROM jobs WHERE id=?", (job,)).fetchone() is None:
-                    return None
-            self.details[identity] = Dashboard(path, job)
+        with self.details_lock:
+            selected = self.details.get(identity)
+            if selected is not None:
+                self.details.move_to_end(identity)
+                return selected
+        with closing(connect(path, mode="ro")) as db:
+            if db.execute("SELECT 1 FROM jobs WHERE id=?", (job,)).fetchone() is None:
+                return None
+        with self.details_lock:
+            selected = self.details.setdefault(identity, Dashboard(path, job))
+            self.details.move_to_end(identity)
             if len(self.details) > 16:
                 self.details.popitem(last=False)
-        self.details.move_to_end(identity)
-        return self.details[identity]
+            return selected
 
 
 def make_handler(dashboard):
@@ -407,7 +426,7 @@ def serve_dashboard(args, registry):
             raise ValueError("database does not exist")
         dashboard = Dashboard(args.database, args.job, args.references, args.run_state,
                               recover_journal=args.recover_journal)
-    with HTTPServer(("127.0.0.1", args.port), make_handler(dashboard)) as server:
+    with ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(dashboard)) as server:
         record = record_identity("dashboard", anchor if multi else args.database, args.job, bind_host="127.0.0.1",
                                  port=server.server_port, published_snapshot=str(args.published_snapshot or ""), **monitor)
         with registry.registered(record):

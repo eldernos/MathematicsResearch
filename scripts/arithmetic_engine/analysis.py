@@ -236,7 +236,7 @@ def rankings(rows, limit):
         positive += Fraction(result.get("usable_post_clearing_window", 0)) > 0
         revision = certificate["source_revision"]["checker_sha256"]
         source_counts[revision] += 1
-        for profile in result.get("proof_accessibility") or profiles(certificate["adapter"], spec, result):
+        for profile in profiles(certificate["adapter"], spec, result):
             frontier.add(certificate["id"], certificate["adapter"], profile, encode(profile["scope"]))
         target = target_key(spec, result)
         support, schedule = dimensions(spec)
@@ -277,7 +277,7 @@ def rankings(rows, limit):
                     for group in tables[WINDOW] if group["metric"] == "usable_post_clearing_window"
                     and group["leaders"] and Fraction(group["leaders"][0]["bounds"][0]) > 0],
                 best_signed_precision_minus_clearing_margins=margins,
-                objective_rankings=tables, benchmark_comparisons=benchmarks, proof_accessibility_frontier=frontier.rows())
+                objective_rankings=tables, benchmark_comparisons=benchmarks, **frontier.report(limit))
 
 
 def compare_benchmarks(tables):

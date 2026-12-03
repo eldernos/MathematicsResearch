@@ -25,6 +25,13 @@ function node(tag, content, className) {
   return element;
 }
 
+function chartNumber(value) {
+  if (typeof value === "number") return value;
+  const [numerator, denominator = "1"] = value.split("/");
+  const scale = 10n ** 18n;
+  return Number(BigInt(numerator) * scale / BigInt(denominator)) / Number(scale);
+}
+
 function precisionValue(data) {
   const [lo, hi] = data.exact;
   if (lo === hi && lo.length <= 18) return lo;
@@ -263,15 +270,20 @@ function render(data) {
   }));
   $("objective-analysis").hidden = !data.has_live_analysis;
   $("analysis-link").href = api + "/analysis";
-  renderProof(data.proof_accessibility_frontier || []);
+  renderProof(data.proof_accessibility_frontier || [], data.proof_accessibility_frontier_counts || {});
   points = data.points;
+  for (const point of points) {
+    for (const axis of [point.x, point.y]) {
+      for (const key of ["lo", "mid", "hi"]) axis[key] = chartNumber(axis[key]);
+    }
+  }
   segments = data.segments;
   updateList();
 }
 
-function renderProof(rows) {
+function renderProof(rows, counts) {
   $("proof-frontier").hidden = !rows.length;
-  const signature = JSON.stringify(rows);
+  const signature = JSON.stringify([rows, counts]);
   if (signature === proofSignature) return;
   proofSignature = signature;
   const state = new Set([...$("proof-entries").querySelectorAll("details[open]")].map(item => item.dataset.key));
@@ -297,6 +309,11 @@ function renderProof(rows) {
     item.append(facts, certificate);
     return item;
   }));
+  for (const [objective, count] of Object.entries(counts)) {
+    if (count.omitted) {
+      $("proof-entries").append(node("p", `${objective.replaceAll("_", " ")} · ${count.omitted} additional entries`));
+    }
+  }
 }
 
 function renderMonitor(data) {

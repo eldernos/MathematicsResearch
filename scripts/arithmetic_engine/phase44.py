@@ -13,9 +13,9 @@ NOTE = "notes/phase44/w1-"
 
 
 def result(spec, family, witness, verified, *, missing=(), conclusions=(), conditions=(), paper=False,
-           status="exact_identity_verified", **details):
+           status="exact_identity_verified", proof_locator=None, **details):
     return dict(parameters=spec, status=status, mathematical_evidence="Paper proof" if paper else "Finite certificate",
-                finite_evidence="Finite certificate", proof_locator=f"{NOTE}{family}-sol.md",
+                finite_evidence="Finite certificate", proof_locator=proof_locator or f"{NOTE}{family}-sol.md",
                 verified_hypotheses=list(verified), missing_hypotheses=list(missing), theorem_ids=[],
                 proof_conditions=list(conditions), supported_conclusions=list(conclusions), witness=witness, **details)
 

@@ -25,6 +25,8 @@ CHECKER_FILES = (
     "arithmetic_engine/phase44.py", "arithmetic_engine/phase44_balance.py", "arithmetic_engine/proof_accessibility.py",
     "arithmetic_engine/log_nullspace.py",
     "phase44_arithmetic_balance_sol.py", "phase44_order_extension_sol.py", "phase44_wildcard_sol.py",
+    "arithmetic_engine/phase44_wave2.py", "phase44_classical_intrinsic_sol.py",
+    "phase44_general_discovery_sol.py", "phase44_wildcard_sonnet.py",
 )
 
 
@@ -72,6 +74,8 @@ def source_record():
 def certify(adapter, spec, source, *, receipt=None):
     if not isinstance(adapter, str) or adapter not in CHECKERS:
         raise Unsupported(f"no implemented checker for {adapter}")
+    if source["checker_sha256"] in COMPATIBLE_CHECKERS and adapter in PHASE44_ADAPTERS:
+        raise ValueError("adapter was unavailable in the recorded checker source")
     toolbox.validate_exact_input(spec)
     if receipt is not None and adapter != "order-extension-synthesis":
         raise ValueError("solver receipt requires the order-extension adapter")
@@ -94,8 +98,6 @@ def certify_recorded(adapter, spec, source, *, receipt=None):
     checker = source["checker_sha256"]
     if checker not in COMPATIBLE_CHECKERS and checker != fingerprint():
         raise ValueError("certificate requires its recorded checker source")
-    if checker in COMPATIBLE_CHECKERS and adapter in PHASE44_ADAPTERS:
-        raise ValueError("adapter was unavailable in the recorded checker source")
     if checker == PHASE44_CHECKPOINT_CHECKER and adapter == "phi-undilated-order" and "max_half_period" in spec:
         raise ValueError("the recorded theta checker had a fixed half-period cap")
     certificate = certify(adapter, spec, source, receipt=receipt)
@@ -114,12 +116,19 @@ def replay(certificate):
         raise ValueError("unsupported certificate schema")
     source = certificate["source_revision"]
     toolbox.fields(source, "revision dirty_scripts checker_sha256", required="revision dirty_scripts checker_sha256")
-    if not re.fullmatch(r"[0-9a-f]{40,64}", source["revision"]) or type(source["dirty_scripts"]) is not bool:
+    revision, checker = source["revision"], source["checker_sha256"]
+    if (not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40,64}", revision)
+            or type(source["dirty_scripts"]) is not bool
+            or not isinstance(checker, str) or not re.fullmatch(r"[0-9a-f]{64}", checker)):
         raise ValueError("certificate requires its recorded checker source")
+    result = certificate["result"]
+    if not isinstance(result, dict):
+        raise ValueError("certificate result must be an object")
     receipt = None
     if (certificate["adapter"] == "order-extension-synthesis" and isinstance(certificate["input"], dict)
             and not {"frequencies", "rational", "period"} & certificate["input"].keys()):
-        receipt = certificate["result"]["witness"]["solver_receipt"]
+        witness = result.get("witness")
+        receipt = witness.get("solver_receipt") if isinstance(witness, dict) else None
         if not isinstance(receipt, dict):
             raise ValueError("order extension requires a solver receipt")
     expected = certify_recorded(certificate["adapter"], certificate["input"], source, receipt=receipt)

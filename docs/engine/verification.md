@@ -1,5 +1,7 @@
 # Engine verification
 
+Certificate replay binds the adapter and normalized input to the checker fingerprint, then recomputes the arithmetic result. The `source_revision.revision` and `dirty_scripts` fields are unauthenticated provenance. Replay checks their format.
+
 ## Phase 43 Wave I
 
 On Hail with Python 3.14.4, the full discovery suite passed 433 tests, up from the Phase 42 baseline of 401. The strict portal check passed with 461 registered results. The smoke benchmark reproduced candidate IDs, frontier rows and counters with one and two workers in seven configurations. The Phase 42 frontier configuration returned six certificates from six work units, and the Stern grid returned eight from eight. The rational-log case returned 213 distinct certificates over 340 work units. The Gaussian case returned four over 1,248 assignments.

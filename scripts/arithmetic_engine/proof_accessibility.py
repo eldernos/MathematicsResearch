@@ -29,6 +29,13 @@ CLASSICAL_CHECKERS = {
     "bbp-polylog", "legendre-window", "ln2-transition-menu", "ln2-twelve-node-endpoint",
 }
 CONDITION_NAMES = tuple(dict.fromkeys(k for keys in OBJECTIVES.values() for k in keys))
+SIEVE_TARGETS = {"binary-ln2": "BC-09", "ternary-ln2": "BC-09", "binary-ln3": "ln 3",
+                 "bc24": "BC-24", "bc26": "BC-26", "bbp-pi": "pi"}
+CARRY_CONCLUSION = "finite collective carry telescope for the submitted rational summands"
+
+
+def subject_hash(spec):
+    return sha256(json.dumps(spec, sort_keys=True, default=str, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def profiles(adapter, spec, result):
@@ -40,14 +47,25 @@ def profiles(adapter, spec, result):
         target = "BC-09"
     if adapter == "arithmetic-balance-certificate" and spec.get("kind") in {"ln2-taylor", "reflection-obstruction"}:
         target = "BC-09"
+    carry_model = None
+    identity_evidence = None
     if adapter == "finite-family-sieve":
-        target = {"binary-ln2": "BC-09", "ternary-ln2": "BC-09", "binary-ln3": "ln 3", "bc24": "BC-24",
-                  "bc26": "BC-26", "bbp-pi": "pi"}.get(spec["source"])
+        target = SIEVE_TARGETS.get(spec["source"])
+        identity_evidence = "External input" if target is not None else None
+        # Older stored results used the parent target scope for these claims.
+        verified.difference_update({IDENTITY, CARRY})
+        conclusions.discard(CARRY_CONCLUSION)
+        if "carry" in result.get("witness", {}):
+            carry_model = subject_hash(spec["carry"])
+    if adapter == "arithmetic-balance-certificate" and spec.get("kind") in {
+        "ln2-taylor", "packet-budget", "local-model", "state-groups"
+    }:
+        verified.discard(LAW)
     subject = None
     if target is None:
         # Anonymous laws and model inputs retain their own proof subjects.
         target = adapter
-        subject = sha256(json.dumps(spec, sort_keys=True, default=str, separators=(",", ":")).encode("utf-8")).hexdigest()
+        subject = subject_hash(spec)
     if (adapter in CLASSICAL_CHECKERS and result.get("status") == "exact_identity_verified" and isinstance(target, str) and
             target in {"BC-09", "BC-24", "BC-25", "BC-26", "pi", "pi/4"}):
         verified.add(IDENTITY)
@@ -69,16 +87,32 @@ def profiles(adapter, spec, result):
     evidence = result.get("mathematical_evidence", "Finite certificate")
     radix = spec.get("b", spec.get("base"))
     if radix is None:
-        radix = 3 if adapter == "finite-family-sieve" and spec.get("source") == "ternary-ln2" else 2
+        radix = {"ternary-ln2": 3, "bbp-pi": 16}.get(spec.get("source"), 2) if adapter == "finite-family-sieve" else 2
     scope = dict(target=target, subject=subject, radix=radix,
                  starts=result.get("clock_scope", "all starts"), stride=spec.get("stride", 1),
                  offset=spec.get("offset", 0) if "stride" in spec else 0, proof_locator=result.get("proof_locator"),
                  evidence=evidence, order=spec.get("order", spec.get("max_order")),
-                 finite_domain={key: spec[key] for key in ("length", "cutoff", "shift", "N", "window_cap") if key in spec})
+                 finite_domain={key: spec[key] for key in ("length", "cutoff", "shift", "start", "stop", "N", "window_cap")
+                                if key in spec})
+    if identity_evidence:
+        scope["target_identity_evidence"] = identity_evidence
+    if carry_model:
+        scope["submitted_carry_model"] = carry_model
+    result_profiles = objective_profiles(scope, verified, conclusions, obligations)
+    if carry_model:
+        carry_scope = dict(scope, target="submitted rational carry model", subject=carry_model, radix=2, order=None,
+                           finite_domain={"length": spec["carry"]["length"]})
+        carry_scope.pop("target_identity_evidence", None)
+        carry_profiles = objective_profiles(carry_scope, {CARRY}, {CARRY_CONCLUSION}, ())
+        result_profiles.extend(p for p in carry_profiles if p["objective"] == "carry_and_state_symmetry")
+    return result_profiles
+
+
+def objective_profiles(scope, verified, conclusions, obligations):
     result_profiles = []
     for objective, required in OBJECTIVES.items():
         applicable = {*required, *OPTIONAL.get(objective, ())}
-        if subject is not None:
+        if scope["subject"] is not None:
             applicable.discard(IDENTITY)
         states = {key: ("not_applicable" if key not in applicable else "verified" if key in verified else "open")
                   for key in CONDITION_NAMES}
@@ -126,3 +160,15 @@ class ProofFrontier:
     def rows(self):
         return [row for _, group in sorted(self.groups.items())
                 for row in sorted(group.values(), key=lambda row: row["candidate"])]
+
+    def report(self, limit):
+        counts = {objective: dict(shown=0, omitted=0) for objective in OBJECTIVES}
+        rows = []
+        for row in self.rows():
+            count = counts[row["objective"]]
+            if count["shown"] < limit:
+                rows.append(row)
+                count["shown"] += 1
+            else:
+                count["omitted"] += 1
+        return dict(proof_accessibility_frontier=rows, proof_accessibility_frontier_counts=counts)

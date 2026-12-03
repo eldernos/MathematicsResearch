@@ -97,8 +97,9 @@ CAPABILITIES.update({action: {"finite_arithmetic": True, "check": scope,
 CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target, "asymptotic": asymptotic}
                      for action, (_, target, asymptotic) in PHASE43_ADAPTERS.items()})
 CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target,
-                             "asymptotic": "Registered paper proof instances" if action in {
-                                 "arithmetic-balance-certificate", "polynomial-phase-order"} else None}
+                             "asymptotic": "Paper proof instances" if action in {
+                                 "arithmetic-balance-certificate", "polynomial-phase-order", "divisibility-chain-reflection",
+                                 "gould-discrepancy", "kempner-multiradix-order", "theta-prime-power-core"} else None}
                      for action, (_, target) in PHASE44_ADAPTERS.items()})
 
 

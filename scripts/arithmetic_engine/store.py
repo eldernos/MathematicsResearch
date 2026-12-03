@@ -405,7 +405,8 @@ class Store:
 
     def add_candidate(self, certificate):
         result = certificate["result"]
-        quality = max([result.get("exact_normality_order", 0), result.get("word_uniformity_order_lower", 0),
+        quality = max([result.get("exact_normality_order") or 0, result.get("word_uniformity_order_lower", 0),
+                       result.get("normality_order_lower", 0),
                        *(row["order"] for row in result.get("marginals", ()))])
         new = self.db.execute("INSERT OR IGNORE INTO candidates VALUES(?,?,?,?)",
                               (certificate["id"], certificate["adapter"], encode(certificate), quality))
@@ -567,6 +568,7 @@ class Store:
             if include_analysis:
                 report["analysis"] = self.query(limit, identity=identity)
                 report["proof_accessibility_frontier"] = report["analysis"]["proof_accessibility_frontier"]
+                report["proof_accessibility_frontier_counts"] = report["analysis"]["proof_accessibility_frontier_counts"]
         return report
 
     def snapshot_report(self, identity, limit, include_config):
@@ -596,7 +598,8 @@ class Store:
                                    **{key: result[key] for key in ("precision_bits", "finite_window", "rho",
                                                                    "limiting_discrepancy", "off_exceptional_rate_nats_per_native_index",
                                                                    "exact_normality_order", "exact_word_uniformity_order",
-                                                                   "word_uniformity_order_lower", "usable_post_clearing_window")
+                                                                   "word_uniformity_order_lower", "normality_order_lower",
+                                                                   "usable_post_clearing_window")
                                       if key in result}))
         return dict(**job, evaluation_coverage=coverage, unique_results=count, highlights=highlights,
-                    ranking="frontier memberships, maximum certified scalar order, then candidate ID")
+                    ranking="Descriptive highlights without proof ranking. Sorted by frontier memberships, recorded scalar order and candidate ID.")

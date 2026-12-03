@@ -1,11 +1,12 @@
 [Unit]
-Description=Arithmetic research engine queue %i
+Description=Arithmetic research engine suite %i for the current checker
 
 [Service]
 Type=simple
 WorkingDirectory=%h/.local/share/arithmetic-engine/source
 ExecStart=/bin/sh %h/.local/share/arithmetic-engine/source/docs/engine/examples/phase44-launch.sh %h/.local/share/arithmetic-engine/%i.sqlite %h/.config/arithmetic-engine/%i.json --workers 2 --memory-mib 1024 --disk-mib 512
 KillMode=mixed
+SuccessExitStatus=3
 TimeoutStopSec=90
 
 [Install]
