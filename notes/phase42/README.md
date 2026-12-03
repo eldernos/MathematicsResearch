@@ -20,7 +20,7 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q3. Which exact identity-discovery mechanisms were added?
 
-**Kernel-verified** · GF-264, GF-281. For positive rational nodes rᵢ = 1 + xᵢ the prime valuation equations Σ aᵢvₚ(rᵢ) = vₚ(T) certify Σ aᵢ log rᵢ = log T after clearing the weights. Singleton prime rows force zero coefficients. Exact elimination on the remaining rows, integer-box enumeration, and breakpoint tests produce replayable identities. Lean checks the four dyadic product witnesses and the Gaussian identity giving arctan(1/2) = arctan(1/3) + arctan(1/7). Search enumeration itself is a finite certificate. [Search proof](w1-rep-search-sol.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Kernel-verified** · GF-264, GF-281. For positive rational nodes rᵢ = 1 + xᵢ the prime valuation equations Σ aᵢvₚ(rᵢ) = vₚ(T) certify Σ aᵢ log rᵢ = log T after clearing the weights. Singleton prime rows force zero coefficients. Exact elimination on the remaining rows, integer-box enumeration, and breakpoint tests produce replayable identities. Lean checks the four dyadic product witnesses and the Gaussian identity giving arctan(1/2) = arctan(1/3) + arctan(1/7). Search enumeration itself is a finite certificate. [Search proof](w1-rep-search-sol.md) · [`arctan_half_addition`](../../NormalityChecker/ArithmeticOptimization.lean#L114)
 
 ### Q4. Which prime-band or moment-cancellation systems were solved?
 
@@ -40,11 +40,11 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q8. Did any representation improve the combined shifted denominator rate below $1/2$?
 
-**Lean-supported paper proof** · GF-264, GF-265. Yes. The combined shifted log-denominator rate is 1/14 + (4/7) ln 2, between 0.467512 and 0.467513. The crossing gives 1/12 + (3/5) ln 2, between 0.499221 and 0.499222. Lean checks both strict inequalities against 1/2. The analytic identification of these expressions as rates uses the tail and prime-band proofs. [Search proof](w1-rep-search-sol.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Lean-supported paper proof** · GF-264, GF-265. Yes. The combined shifted log-denominator rate is 1/14 + (4/7) ln 2, between 0.467512 and 0.467513. The crossing gives 1/12 + (3/5) ln 2, between 0.499221 and 0.499222. Lean checks both strict inequalities against 1/2. The analytic identification of these expressions as rates uses the tail and prime-band proofs. [Search proof](w1-rep-search-sol.md) · [`log_twenty_four_rate`](../../NormalityChecker/ArithmeticOptimization.lean#L128)
 
 ### Q9. Which representation classes were rigorously excluded?
 
-**Kernel-verified** · BA-126, BA-127, BA-122. At (H,B,P) = (24,10,120) no rational weights on the full 264-column D = 191 alphabet cancel (10,24] and give ln 2. The normalized dual annihilates each column. Nesting excludes smaller budgets and a witness works at 192. Separately, the fixed-support barrier BA-122 assumes vanishing shifted depth. BA-127's pure-node limsup floor rules out an all-large-index irrationality-grade estimate in its class (Paper proof). [Search proof](w1-rep-search-sol.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Kernel-verified** · BA-126, BA-127, BA-122. At (H,B,P) = (24,10,120) no rational weights on the full 264-column D = 191 alphabet cancel (10,24] and give ln 2. The normalized dual annihilates each column. Nesting excludes smaller budgets and a witness works at 192. Separately, the fixed-support barrier BA-122 assumes vanishing shifted depth. BA-127's pure-node limsup floor rules out an all-large-index irrationality-grade estimate in its class (Paper proof). [Search proof](w1-rep-search-sol.md) · [`band191_infeasible`](../../NormalityChecker/ArithmeticOptimization.lean#L373)
 
 ### Q10. Which representations now possess a genuinely useful orbit structure?
 
@@ -66,11 +66,11 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q14. Did we advance the pre-clearing rational orbit problem?
 
-**Lean-supported paper proof** · GF-266, BA-127. Write a reduced approximant as I + U/bᵃ + V/q with q coprime to b. When a > P, fixing V and the low a−P digits of U allows every length-P prefix with the same post-clearing orbit. Track B proves a split-horizon Weyl transfer up to approximately −log_b|x−S|, with bounded-shift sharpness. For the 12-node ln 2 identity reduced depth exceeds real precision on density greater than 1−2⁻⁶⁴. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Lean-supported paper proof** · GF-266, BA-127. Write a reduced approximant as I + U/bᵃ + V/q with q coprime to b. When a > P, fixing V and the low a−P digits of U allows every length-P prefix with the same post-clearing orbit. Track B proves a split-horizon Weyl transfer up to approximately −log_b|x−S|, with bounded-shift sharpness. For the 12-node ln 2 identity reduced depth exceeds real precision on density greater than 1−2⁻⁶⁴. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [`adelic_masking_unique`](../../NormalityChecker/ArithmeticOptimization.lean#L426)
 
 ### Q15. Did simultaneous representations constrain the same actual orbit in a new way?
 
-**Lean-supported paper proof** · GF-266. Two lower approximants give an exact interval visit when their shifted floors disagree. With scaled errors Rᵢ = bʲ(x−Sᵢ) satisfying 0 < R₂ < R₁ < 1 at position j, disagreement means {bʲx} ∈ [R₂,R₁). For straddling approximants with positive scaled errors R⁻+R⁺ < 1, the same test certifies [R⁻,1−R⁺) by floor agreement. For distinct approximants with errors εᵢ and denominators Qᵢ, the rational-exclusion bound against p/D is minᵢ(1/lcm(Qᵢ,D)−εᵢ). Positive-density interior visits remain open. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Lean-supported paper proof** · GF-266. Two lower approximants give an exact interval visit when their shifted floors disagree. With scaled errors Rᵢ = bʲ(x−Sᵢ) satisfying 0 < R₂ < R₁ < 1 at position j, disagreement means {bʲx} ∈ [R₂,R₁). For straddling approximants with positive scaled errors R⁻+R⁺ < 1, the same test certifies [R⁻,1−R⁺) by floor agreement. For distinct approximants with errors εᵢ and denominators Qᵢ, the rational-exclusion bound against p/D is minᵢ(1/lcm(Qᵢ,D)−εᵢ). Positive-density interior visits remain open. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [`two_approximant_lcm_bound`](../../NormalityChecker/ArithmeticOptimization.lean#L571)
 
 ### Q16. Did the growing-ray cutoff gap narrow?
 
@@ -78,7 +78,7 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q17. Did we establish a positive lower entropy or finite-state dimension?
 
-**Open** · GF-268, GF-273, GF-275. No positive lower entropy rate or finite-state dimension follows for the unresolved classical targets. The BC-24 word-count floor is linear in word length, compatible with zero entropy. At the critical Lambert value, normalized collision-entropy rates agree across the carry map, but a positive raw lower rate remains to be proved. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [Ray ranks and applications](w1-joint-crossapp-sol.md) · [Exact replay](../../scripts/phase42_joint_crossapp_sol.py)
+**Open** · GF-268, GF-273, GF-275. No positive lower entropy rate or finite-state dimension follows for the unresolved classical targets. The BC-24 word-count floor is linear in word length, compatible with zero entropy. At the critical Lambert value, both upper and lower normalized collision-entropy rates agree across the carry map, but a positive raw lower rate remains to be proved. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [Ray ranks and applications](w1-joint-crossapp-sol.md) · [Exact replay](../../scripts/phase42_joint_crossapp_sol.py)
 
 ### Q18. What is the weakest remaining missing theorem for the best classical target?
 
@@ -104,7 +104,7 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q23. Did completed groups acquire a nontrivial digit-information theorem?
 
-**Lean-supported paper proof** · GF-270. For a completed group write M_G = max G and R_G for the exponent of its reduced dyadic denominator. Phase 41 Problem 6 is disproved by (M_G,R_G) = (91,88),(171,163),(715,702), all checked in Lean. Cubic families give unbounded drops ≥ (1/3−ε)log₂ M_G for fixed small ε > 0. A nontrivial two-atom group has common odd part d and d divides 2ᴱ+1 for E the difference of the individual dyadic depths. Its numerator has popcount E/2+O(ord_d 2). General entropy bounds require information on the packet digits. [Packet proofs](w1-partitions-gemini.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Lean-supported paper proof** · GF-270. For a completed group write M_G = max G and R_G for the exponent of its reduced dyadic denominator. Phase 41 Problem 6 is disproved by (M_G,R_G) = (91,88),(171,163),(715,702), all checked in Lean. Explicitly G₉₁ = {3,6,7,9,10,52,78,90,91} has sum 14143952357023061622267375/2⁸⁸. Its odd numerator witnesses reduction directly. Cubic families give unbounded drops ≥ (1/3−ε)log₂ M_G for fixed small ε > 0. A nontrivial two-atom group has common odd part d and d divides 2ᴱ+1 for E the difference of the individual dyadic depths. Its numerator has popcount E/2+O(ord_d 2). General entropy bounds require information on the packet digits. [Packet proofs](w1-partitions-gemini.md) · [`group91_denominator_drop`](../../NormalityChecker/ArithmeticOptimization.lean#L757)
 
 ### Q24. Did selective prime retention produce a template match?
 
@@ -120,13 +120,15 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ## D. Euler, theta and automata
 
+Write $\psi(q)=\sum_{n\ge0}q^{n(n+1)/2}$, $\phi(q)=1+2\sum_{n\ge1}q^{n^2}$ and $E(q)=\prod_{n\ge1}(1-q^n)$ in this section.
+
 ### Q27. Did we obtain new exact finite normality orders in a fixed undilated family?
 
 **Lean-supported paper proof** · GF-272, BA-134. The fixed positive triangular series ψ(1/2)/d has binary one-frequency < 1/2 for every positive integer d (order zero). The signed square series φ(−1/2)/d is simply normal for every d. Its order is exactly one at prime powers, denominators of odd or twice-odd radix order after removing binary factors, and odd denominators supported on even-order primes. The exhaustive certificate extends exact order one through d = 50000. Larger mixed composites remain open. [Quadratic-series proof](w1-automata-astra.md) · [Exact replay](../../scripts/phase42_automata_astra.py)
 
 ### Q28. Did the minimum-denominator classification improve within the Jacobi theta class?
 
-**Lean-supported paper proof** · GF-272, BA-134. For aφ(−2⁻ʰ)/d the minimum odd denominators for exact orders 1,2,3,4 are 1,5,15,255. Fixing a = 1 gives 1,5,15,527. At order four h = 8 works with a = 11 and 1 respectively. Enumerating dilation modulo the radix order and numerators up to rotation rules out smaller denominators. Lean excludes d = 7 at order two. Within this signed Jacobi family only binary order one attains bᵏ = d+1. [Quadratic-series proof](w1-automata-astra.md) · [Lean statements](../../NormalityChecker/ArithmeticOptimization.lean)
+**Lean-supported paper proof** · GF-272, BA-134. For aφ(−2⁻ʰ)/d the minimum odd denominators for exact orders 1,2,3,4 are 1,5,15,255. Fixing a = 1 gives 1,5,15,527. At order four h = 8 works with a = 11 and 1 respectively. Enumerating dilation modulo the radix order and numerators up to rotation rules out smaller denominators. Lean excludes d = 7 at order two. Within this signed Jacobi family only binary order one attains bᵏ = d+1. [Quadratic-series proof](w1-automata-astra.md) · [`theta_seven_order_two_exclusion`](../../NormalityChecker/ArithmeticOptimization.lean#L1275)
 
 ### Q29. Did we establish general finite-combination word laws?
 
@@ -150,9 +152,11 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ## E. Lambert
 
+For Q > 1 the ordinary Lambert value is $E(Q)=\sum_{n\ge1}1/(Q^n-1)$. The signed variant $E_+(Q)$ has denominator $Q^n+1$. A star inserts the squarefree indicator $\mu(n)^2$ in the numerator. The stretch k means Q = 2ᵏ.
+
 ### Q34. Did critical squarefree discrepancy improve below 0.995?
 
-**Lean-supported paper proof** · GF-273. Yes. For E*(2) = Σ μ(n)²/(2ⁿ−1) the upper extreme discrepancy of the binary orbit is ≤ 0.994447110. The proof tapers the deficit at a true tail and spaces restarts. Exact rational enclosures certify the numerical margin. The bound concerns orbit discrepancy, while binary simple normality is open. [Lambert proof](w1-lambert-astra.md) · [Exact replay](../../scripts/phase42_lambert_astra.py)
+**Lean-supported paper proof** · GF-273. Yes. For E*(2) = Σ μ(n)²/(2ⁿ−1) the upper extreme discrepancy of the binary orbit is ≤ 0.994447110. The proof tapers the deficit at a true tail and spaces restarts. Exact rational enclosures certify the numerical margin. The bound concerns orbit discrepancy, while binary simple normality is open. [Lambert proof](w1-lambert-astra.md) · [Exact replay](../../scripts/phase42_lambert_astra.py) · [`block_count_flux_power_bound`](../../NormalityChecker/ArithmeticOptimization.lean#L1393)
 
 ### Q35. Did effective carry recovery improve?
 
@@ -194,7 +198,7 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q44. Did higher-dimensional correlated normal families receive exact classifications?
 
-**Paper proof** · GF-275. Yes. Rank of the rationalized cyclotomic moment matrix determines the cell entropy. A binary four-tuple (X+W,Y+W,X+Y+W,Z) of correlated prime-3 rays and a prime-5 mask has normal marginals and lower/upper joint finite-state dimensions 2+1/28 and 2+5/32 bits per position. Pairs involving Z are jointly normal. Growing full heads plus multiples of a reset stream can each have power-saving discrepancy while a positive Haar component on the joint diagonal precludes joint uniformity. [Ray ranks and applications](w1-joint-crossapp-sol.md) · [Wave III proofs](w3-cross-track-exploitation-astra.md)
+**Paper proof** · GF-275. Yes. Rank of the rationalized cyclotomic moment matrix determines the cell entropy. In base two let $T_{p,m,s}=\sum_{j\ge0}(mp^j)^{-s}2^{-mp^j}$. Take $X=T_{3,1,1}$, $Y=T_{3,2,1}$, $Z=T_{3,1,2}$ and $W=4(28T_{5,28,1}-32T_{5,32,1})$. Then (X+W,Y+W,X+Y+W,Z) has normal marginals and lower/upper joint finite-state dimensions 2+1/28 and 2+5/32 bits per position. Pairs involving Z are jointly normal. Growing full heads plus multiples of a reset stream can each have power-saving discrepancy while a positive Haar component on the joint diagonal precludes joint uniformity. [Ray ranks and applications](w1-joint-crossapp-sol.md) · [Wave III proofs](w3-cross-track-exploitation-astra.md)
 
 ### Q45. Did the collective-information framework classify a new arithmetic remainder?
 
@@ -206,11 +210,11 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q47. Did the reverse applicability sweep produce a previously unexpected theorem?
 
-**Paper proof** · GF-268, GF-271, GF-276. The reverse sweep connected a classical irrationality measure for π/(3√3) to actual run and transition bounds (Q12), localized partitions to previously obstructed polylogs (Q25), and prescribed-start reciprocal sums to all-even-moment bounds. Each conclusion is tied to its particular representation or radix. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [Ray ranks and applications](w1-joint-crossapp-sol.md) · [Synthesis and benchmark audit](w2-synthesis-literature-registry-gemini.md)
+**Paper proof** · GF-268, GF-271, GF-276. The reverse sweep connected a classical irrationality measure for π/(3√3) to actual run and transition bounds (Q12), localized partitions to previously obstructed polylogs (Q25), the first odd-band elimination for π/4 and L(1,χ₁₂) to explicit off-support costs of 1/3 and 2 ln 2/(3 ln 3) nats per correct binary digit on seam-safe subsequences, and prescribed-start reciprocal sums to all-even-moment bounds. Each conclusion is tied to its particular representation or radix. [Intrinsic transfer](w1-intrinsic-transfer-gemini.md) · [Ray ranks and applications](w1-joint-crossapp-sol.md) · [Synthesis and benchmark audit](w2-synthesis-literature-registry-gemini.md)
 
 ### Q48. Did Stoneham, reciprocal, cubic-character, cap-$M$ or other classical research advance?
 
-**Paper proof** · GF-276. For odd b, rational polynomials of exact degree 130 or 4·178481ʳ (r ≥ 0) preserve base-b normality at α(b,2). The mixed binary Stoneham product has D⁺ ≤ 4/11+2.85 × 10⁻⁴⁵. For 1/α(2,3) a single prescribed-start Weyl test on [3t,9t) suffices, with 2s-th moment O_s,h(tˢ) over starts. The cubic C₁(3)³ plateau test forces delays by residue mod 9. Positive unpaired Bernoulli continued-fraction measures give almost-sure joint normality of analytic tuples under base-group independence modulo constants. [Ray ranks and applications](w1-joint-crossapp-sol.md)
+**Paper proof** · GF-276. For odd b, rational polynomials of exact degree 130 or 4·178481ʳ (r ≥ 0) preserve base-b normality at α(b,2). The mixed binary Stoneham product has D⁺ ≤ 4/11+2.85 × 10⁻⁴⁵. For 1/α(2,3) a single prescribed-start Weyl test on [3t,9t) suffices, with 2s-th moment O_s,h(tˢ) over starts. On full-depth plateaux of C₁(3)³, qualifying cuts delay sites of residues ±3, ±2 and ±1 mod 9 by respectively 1, 2/3 and 1/3 times log₄ M, with a diverging additive margin. For a continued-fraction alphabet with at least two digits and positive unpaired Bernoulli weights, real-analytic functions yield almost-sure mixed-base joint uniformity whenever no nonzero integer combination within any equal-base group is constant. [Ray ranks and applications](w1-joint-crossapp-sol.md)
 
 ## G. Wildcard discoveries
 
@@ -220,15 +224,15 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q50. Which previously unexplored constants or families became tractable?
 
-**Paper proof** · GF-277, GF-278, GF-279, GF-280. For H(n) = Σⱼ<ₙ s(j) of Stern's sequence, the residue law is uniform exactly when gcd(d,6) = 1, with H(n) never 3 mod 4. Polynomial-gap Stern values inherit computable digit laws. Rational multiples of K(b,c) = Σₙ≥₀ b^(−cⁿ) acquire word-law polygons. Thue–Morse, its Mahler reciprocal companion, Rudin–Shapiro, regular paperfolding and the Fibonacci word acquire exact native discrepancies. [Stern proof](w1-wildcard-astra.md) · [Mahler polygons](w1-wildcard-sonnet.md) · [Morphic discrepancies](w1-wildcard-gemini.md)
+**Paper proof** · GF-277, GF-278, GF-279, GF-280. Define s(0) = 0, s(1) = 1, s(2n) = s(n) and s(2n+1) = s(n)+s(n+1). For the Stern partial sums H(n) = Σ₀≤ⱼ<ₙ s(j), the residue law is uniform exactly when gcd(d,6) = 1, with H(n) never 3 mod 4. Polynomial-gap Stern values inherit computable digit laws. Rational multiples of K(b,c) = Σₙ≥₀ b^(−cⁿ) acquire word-law polygons. Thue–Morse, its Mahler reciprocal companion, Rudin–Shapiro, regular paperfolding and the Fibonacci word acquire exact native discrepancies. [Stern proof](w1-wildcard-astra.md) · [Mahler polygons](w1-wildcard-sonnet.md) · [Morphic discrepancies](w1-wildcard-gemini.md)
 
 ### Q51. Which existing tools were combined in unexpected ways?
 
-**Paper proof** · GF-277, GF-278, GF-279. Independent polynomial clocks turn the Stern residue law into a convolution. Quadratic plus cubic clocks at denominator 3 have binary zero frequency 43/64 and discrepancy 11/32. Coupling geometric clocks with a cyclic binary de Bruijn word realizes arbitrary prescribed finite order at dimension zero. Cylinder mass floors in uniquely ergodic subshifts locate discrepancy extrema at lexicographic endpoints. [Wave III proofs](w3-cross-track-exploitation-astra.md) · [Morphic discrepancies](w1-wildcard-gemini.md)
+**Paper proof** · GF-277, GF-278, GF-279. Independent polynomial clocks turn the Stern residue law into a convolution. Quadratic plus cubic clocks at denominator 3 have binary zero frequency 43/64 and discrepancy 11/32. Coupling geometric clocks with a cyclic binary de Bruijn word realizes arbitrary prescribed finite order at dimension zero. For a uniquely ergodic subshift with injective radix map and atomless projected law, suppose every legal length-L cylinder has mass ≥ b^(1−L) for L > L₀. Then the extrema of the distribution function minus the identity occur among the endpoints of the depth-L₀ cylinders. [Wave III proofs](w3-cross-track-exploitation-astra.md) · [Morphic discrepancies](w1-wildcard-gemini.md)
 
 ### Q52. Which wildcard findings became complete theorems?
 
-**Paper proof** · GF-277–GF-280, BA-133, BA-135. The Stern all-modulus theorem has a power-saving counting error for fixed d. The Mahler polygon gives exact liminf and limsup for every word, including K(2,2)/57 with one-frequency 1/2 and oscillating 00 frequency (68/567 to 166/567). Two binary clocks realize every order k and one ternary clock has exact order 1000 at d = 6446·3¹⁰⁰⁰+1. The Fibonacci discrepancy equals 1−1/b in every base. For Y_b = 1/X_b, D∞(Y₂;2) = Y₂ and the infimum and supremum over coprime divisions of Y_b are 0 and 1 even at strong dimension zero. [Stern proof](w1-wildcard-astra.md) · [Mahler polygons](w1-wildcard-sonnet.md) · [Morphic discrepancies](w1-wildcard-gemini.md) · [Wave III proofs](w3-cross-track-exploitation-astra.md)
+**Paper proof** · GF-277–GF-280, BA-133, BA-135. The Stern all-modulus theorem has a power-saving counting error for fixed d. The Mahler polygon gives exact liminf and limsup for every word, including K(2,2)/57 with one-frequency 1/2 and oscillating 00 frequency (68/567 to 166/567). Two binary clocks realize every order k and one ternary clock has exact order 1000 at d = 6446·3¹⁰⁰⁰+1. The Fibonacci discrepancy equals 1−1/b in every base. For the reciprocal $Y_b=1/X_b=\prod_{j\ge0}(1-b^{-2^j})$, D∞(Y₂;2) = Y₂ and the infimum and supremum over coprime divisions of Y_b are 0 and 1 even at strong dimension zero. [Stern proof](w1-wildcard-astra.md) · [Mahler polygons](w1-wildcard-sonnet.md) · [Morphic discrepancies](w1-wildcard-gemini.md) · [Wave III proofs](w3-cross-track-exploitation-astra.md)
 
 ### Q53. Which merit additional research or standalone manuscript preparation?
 
@@ -236,7 +240,7 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q54. Which exploratory routes were disproved or rigorously limited?
 
-**Paper proof** · GF-277, GF-278, BA-133, BA-135. Uniform weighting of reachable Stern states gives the wrong marginal mod 3. Primitive-root reciprocity excludes order > 2 for a single even-base prime full-reptend clock. Division need not destroy frequencies (d = 37), and digit convergence need not give pair convergence (d = 57). Rational Christoffel spikes exclude an open Sturmian 1/2 plateau. Paperfolding divided by 3 converges, and the proposed Rudin–Shapiro extremal address −10/3 fails. The binary Thue–Morse one-frequency after division by 3 is 3/8. [Stern proof](w1-wildcard-astra.md) · [Mahler polygons](w1-wildcard-sonnet.md) · [Morphic discrepancies](w1-wildcard-gemini.md)
+**Paper proof** · GF-277, GF-278, BA-133, BA-135. Uniform weighting of reachable Stern states gives the wrong marginal mod 3. Primitive-root reciprocity excludes order > 2 for a single even-base prime full-reptend clock. Division need not destroy frequencies (d = 37), and digit convergence need not give pair convergence (d = 57). Rational Christoffel spikes exclude an open Sturmian 1/2 plateau. Paperfolding divided by 3 converges, and the proposed Rudin–Shapiro extremal address −10/3 fails. The binary Thue–Morse one-frequency after division by 3 is 3/8. [Stern proof](w1-wildcard-astra.md) · [Mahler polygons](w1-wildcard-sonnet.md) · [Morphic discrepancies](w1-wildcard-gemini.md) · [`primitive_root_even_base_order_le_two`](../../NormalityChecker/ArithmeticOptimization.lean#L1193)
 
 ### Q55. What should the next wildcard researchers investigate?
 
@@ -278,7 +282,7 @@ Here D_N is the supremum over intervals of the absolute difference between their
 
 ### Q64. Which Phase 41 reporting issues were corrected?
 
-**Paper proof** · BA-122, GF-245, GF-250, GF-256, EA-25. BA-122 needs fixed S and vanishing shifted depth. The twelve-node S₁₂ is fixed and its shifted depth is positive. GF-245's subpower argument uses no Weil estimate. GF-250 gives the full odd rate as a limit. Its (1/10,3/5) optimum uses clearing depth over positive real schedules and reduced depth over positive rational schedules. The six- and four-node controls are (3/20,5/8) and (5/32,3/4), and simultaneous endpoint realization assumes nonzero leading local coefficients. GF-256 distinguishes the binary one-frequency 5/12+√3/72 of the fractional part of the negative Euler derivative combination from 7/12−√3/72 for its absolute value and restricts its prime-power zero drift to E and E³ (theta at 7 has drift 4 mod 7). EA-25's old 2/b² lower bound required b ≥ 3; in binary the exact discrepancy is Y₂. Stage 0 also clarified the scope of the partition, Lambert, joint, BBP and cap-M statements listed in the ledger. [Bank and log reconstruction](s0-audit-bank-log-gemini.md) · [Synthesis and benchmark audit](w2-synthesis-literature-registry-gemini.md) · [Automata, ray and Lambert reconstruction](s0-audit-automata-ray-lambert-sol.md)
+**Paper proof** · BA-122, GF-245, GF-250, GF-256, EA-25. BA-122 needs fixed S and vanishing shifted depth. The twelve-node S₁₂ is fixed and its shifted depth is positive. GF-245's subpower argument uses no Weil estimate. GF-250 gives the full odd rate as a limit. Its (1/10,3/5) optimum uses clearing depth over positive real schedules and reduced depth over positive rational schedules. The six- and four-node controls are (3/20,5/8) and (5/32,3/4), and simultaneous endpoint realization assumes nonzero leading local coefficients. GF-256 distinguishes the binary one-frequency 5/12+√3/72 of the fractional part of the negative value Y = (DE + D(E³))(1/2)/3 from 7/12−√3/72 for its absolute value and restricts its prime-power zero drift to E and E³ (theta at 7 has drift 4 mod 7). EA-25's old 2/b² lower bound required b ≥ 3; in binary the exact discrepancy is Y₂. GF-257’s nonproduct law excludes joint uniformity even where marginal questions are open. GF-248/BA-121 bounds the bit length of an unfinished denominator, with log odd denominator = N+o(N) under the chronological hypotheses. GF-253 uses all positive m in the raw arrival row and a combined gap-family bound. GF-246 assumes the small-prime bank condition F(b,u), verified for seven pairs. GF-245 has optimal polynomial exponent one but no proven optimal subpower coefficient. GF-261 confines Padé coprimality to specified progressions and treats the Euler–Mascheroni carrier separately. GF-262 uses Li’s Theorem 1.5 with hypotheses checked against the available preprint and a non-effective rate. [Bank and log reconstruction](s0-audit-bank-log-gemini.md) · [Synthesis and benchmark audit](w2-synthesis-literature-registry-gemini.md) · [Automata, ray and Lambert reconstruction](s0-audit-automata-ray-lambert-sol.md)
 
 ### Q65. Did any Phase 42 result upgrade a benchmark status?
 

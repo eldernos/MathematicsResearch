@@ -8,7 +8,7 @@ The Phase 41 receipt is `343979c`, its tested revision `b4c8865` and its tested 
 
 | Commit | Assignment | Outcome and evidence |
 | --- | --- | --- |
-| `eb33c18` | `S0-Cleanup` | Verified the Phase 41 baseline, applied the nine scope corrections and opened the ledgers. |
+| `eb33c18` | `S0-Cleanup` | Verified the Phase 41 baseline, corrected Euler order (GF-256), nonproduct joint laws (GF-257), denominator versus entropy (GF-248/BA-121), all-integer raw arrivals (GF-253), conditional general-radix banks (GF-246), the subpower coefficient (GF-245), fixed-node optimality (GF-250), progression-restricted Padé coprimality (GF-261), and Li’s analytic input (GF-262). |
 | `d98ad65` | `W1-W-Wildcard-Astra` | Classified all Stern partial-sum residues and transferred them to polynomial-gap digit frequencies and discrepancy. [Source](w1-wildcard-astra.md) |
 | `58d9c5e` | `S0-Audit-Automata-Ray-Lambert-Sol` | Reconstructed automata, joint rays and Lambert transport. Restricted zero-drift claims and separated the two Euler frequency orientations. [Source](s0-audit-automata-ray-lambert-sol.md) |
 | `10186cd` | `W1-A-RepSearch-Sol` | Found the 24-node and 13-node logarithm frontiers, height refinements and the complete budget-191 dual exclusion. [Source](w1-rep-search-sol.md) |
@@ -53,11 +53,11 @@ The Phase 41 receipt is `343979c`, its tested revision `b4c8865` and its tested 
 | `d67e533` | `Repair-W3-Astra` | R7 repair justified the residue step and strengthened replay assertions for the Wave III proofs. [Source](w3-cross-track-exploitation-astra.md) |
 | `6aa1e8b` | `Repair-W2-Utility-Sol` | R7 repair bounded the synthesis inputs and corrected action metadata and regressions. [Source](../../scripts/representation_synthesis.py) |
 | `a8ab7d9` | `W2-Synthesis-Gemini` | Benchmarks swept across 50 constants and 27 families, five precision repairs specified, 18 results and ten barriers mapped. [Source](w2-synthesis-literature-registry-gemini.md) |
-| Wave IV | `W4-Registry-Benchmarks-Gemini` | Registry, ten barriers, benchmark annotations and generated portal assigned on the parallel integration branch. |
-| Wave IV | `W4-Docs-Q66-Ledgers-Astra` | Checkpoint answers, chronological ledgers and public surveys prepared for integration. |
+| `2fadcdf` (source) | `W4-Registry-Benchmarks-Gemini` | Delivered 18 registry entries and ten barriers, 461/461 coverage, 398 graph nodes and 504 edges, and refreshed the generated portal. |
+| `1aad83f` (source) | `W4-Docs-Q66-Ledgers-Astra` | Checkpoint answers, chronological ledgers and public surveys prepared for integration. |
 
 ## Integrated scientific scope
 
 GF-264–GF-281 span exact search, intrinsic digit laws, positive partitions, quadratic series, Lambert values, ray ranks, classical applications, three wildcard families and the permanent toolbox. BA-126–BA-135 record the ten associated restrictions. Stage 0 and the subsequent source reconstructions distinguish the elementary GF-245 upper bound, the fixed-support and vanishing-depth hypotheses of BA-122, the schedule classes in GF-250, the Euler-only drift argument of GF-256 and the radix range of EA-25. The full 50-constant and 27-family sweep produced zero benchmark status promotions. [Checkpoint](README.md) · [Synthesis and Stage 0 errata](w2-synthesis-literature-registry-gemini.md)
 
-The repaired Lean module has 67 public theorems, two more than the pre-repair inventory. R7's utility and mathematical repairs are included through `6aa1e8b`. The integrated Hail gate, regenerated declaration directory and CI outcomes belong to the subsequent receipt at `notes/phase42/verification.md`.
+The repaired Lean module has 67 public theorems, two more than the pre-repair inventory. R7's utility and mathematical repairs are included through `6aa1e8b`. On the isolated Wave IV-B snapshot, Hail ran all 401 repository unit tests successfully. The partition replay passed 20,055 exact checks. The Lambert and cross-track exploitation replays also passed, including the ternary order-1000 witness. The documentation checks found all 66 evidence-labeled answers and resolved their relative file targets. Overlaying the two disjoint Wave IV deliveries on Hail gave 401 passing tests and a passing strict portal check for 461 registered results and 326 Markdown files. The 67 warnings refer to new declarations awaiting the theorem-index refresh. The full integrated Hail gate, regenerated declaration directory and CI outcomes belong to the subsequent receipt at `notes/phase42/verification.md`.
