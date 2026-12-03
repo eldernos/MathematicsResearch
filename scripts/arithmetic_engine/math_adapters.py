@@ -111,7 +111,7 @@ def log_parameters(spec):
         moment=toolbox.integer(spec.get("moment", 0), "moment order", 0, 16), exact_order=exact_order,
         b=toolbox.integer(spec.get("b", 2), "radix", 2),
         N=toolbox.integer(spec.get("N", 1), "clock", 1),
-        max_cutoff=toolbox.integer(spec.get("max_cutoff", 512), "maximum cutoff", 1, 2048),
+        max_cutoff=toolbox.integer(spec.get("max_cutoff", 512), "maximum cutoff", 1, toolbox.LOG_IDENTITY_LIMIT),
         window_cap=toolbox.integer(spec.get("window_cap", 64), "window cap", 0, 2048),
     )
     band_points = sorted(set(toolbox.rational_vector(spec.get("zero_bands", []))))
@@ -646,11 +646,15 @@ def log_identity_check(spec):
     if wrapped["status"] != "exact_identity_verified" or sample is None:
         return wrapped
     nodes, slopes, coefficients = zip(*(row for row in spec["rows"] if toolbox.rational(row[0])))
-    evaluation = log_check(dict(target=[[spec["target"], 1]], nodes=list(nodes), slopes=list(slopes),
-                                coefficients=list(coefficients), N=sample["iterations"], shift=sample["shift"],
-                                max_cutoff=2048))
     # Keep the Phase 42 certificate and the shared engine objective definitions.
     wrapped["canonical_target"] = target_record([[spec["target"], 1]])
+    try:
+        evaluation = log_check(dict(target=[[spec["target"], 1]], nodes=list(nodes), slopes=list(slopes),
+                                    coefficients=list(coefficients), N=sample["iterations"], shift=sample["shift"],
+                                    max_cutoff=toolbox.LOG_IDENTITY_LIMIT))
+    except toolbox.SearchLimit as error:
+        wrapped["missing_hypotheses"].append(f"Supplemental engine replay (max_cutoff={toolbox.LOG_IDENTITY_LIMIT}): {error}")
+        return wrapped
     wrapped.update({key: evaluation[key] for key in (
         "profiles", "pre_clearing", "actual_precision_bits", "usable_post_clearing_window",
         "retained_prime_cancellations", "retained_off_radix_primes", "template_checks", "cells",
@@ -667,7 +671,12 @@ def log_chamber(spec):
                    for group in ("short", "long"))
     if any(not 0 < abs(x) < 1 or not a or x.denominator & (x.denominator-1) for x, a in short + long):
         raise ValueError("chamber nodes must be nonzero dyadic contractions with nonzero weights")
+    short, long = (toolbox.active_nodes(*zip(*group)) for group in (short, long))
+    if not short or not long:
+        raise Rejected("both chamber groups must retain a nonzero weight after combining duplicate nodes")
     target = toolbox.exponent_vector(spec["target"])
+    if not target:
+        raise Rejected("the chamber target logarithm must be nonzero")
     if toolbox.prime_log_vector(short + long, target) != target:
         raise Rejected("target prime-exponent equations failed")
     moments = [sum(a*x**j for x, a in long) for j in range(1, chamber+1)]
@@ -675,7 +684,13 @@ def log_chamber(spec):
         raise Rejected("the long group fails the chamber moment constraints")
     # The rational constraints guarantee at least one bit per normalized step.
     def cutoff_bound(group):
-        return max(1 / toolbox.cutoff_precision([row], [F(1)])[0][0] for row in group)
+        bounds = []
+        for x, _ in group:
+            lower = toolbox.log_precision_enclosure(abs(x))[0]
+            if lower <= 0:
+                raise toolbox.SearchLimit("contraction precision enclosure did not separate from zero")
+            bounds.append(1 / lower)
+        return max(bounds)
 
     minimum_long = cutoff_bound(long)
     short_cutoff = max(cutoff_bound(short), minimum_long / (chamber+1))

@@ -59,7 +59,8 @@ def rollback(db):
     with db:
         if schema_version(db) != SCHEMA_VERSION:
             raise ValueError("rollback requires a schema 2 database")
-        if db.execute("SELECT 1 FROM ingestion_sources LIMIT 1").fetchone():
+        if (db.execute("SELECT 1 FROM ingestion_sources LIMIT 1").fetchone()
+                or db.execute("SELECT 1 FROM ingested_candidates LIMIT 1").fetchone()):
             raise ValueError("rollback would discard provenance; restore the pre-migration backup instead")
         db.execute("DROP TABLE ingested_candidates")
         db.execute("DROP TABLE ingestion_sources")

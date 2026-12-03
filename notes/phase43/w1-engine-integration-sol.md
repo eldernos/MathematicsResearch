@@ -1,4 +1,4 @@
-# Phase 43 Wave I ? Arithmetic Research Engine
+# Phase 43 Wave I · Arithmetic Research Engine
 
 Branch `t3/arithmetic-engine-integration`, based on Phase 43 commit `428e434`. The independent engine source was recovered from committed objects at `40df7d5`. Imports and tests used isolated synthetic SQLite files. The separate live checkout and its database were outside the work.
 
@@ -8,7 +8,7 @@ Branch `t3/arithmetic-engine-integration`, based on Phase 43 commit `428e434`. T
 - **T2.** Added all eight Phase 42 adapters to certificate generation and replay. Arithmetic uses integers and fractions, and the certificate serializer rejects inexact scalar types.
 - **T3.** Added the 24-node and crossing 13-node fixtures, height-342 and height-264 variants, two-group chamber optimization, the D = 191 full-alphabet dual exclusion, exact prime-band and finite prime-depth cancellation, parity-sensitive finite endpoint estimates, and BA-127 numerator/masking checks. The frontier retains odd rate, supported depth, combined rate, actual error, post-clearing window, overhang, heights, retained-prime arithmetic and template compatibility as distinct objectives.
 - **T4.** Rational log domains accept many targets in a common system. Gaussian arctangents, right-half-plane Gaussian logs, real quadratic-field logs, and supported BBP/polylogarithm identities have exact checkers. The generic grid can vary their target and representation inputs.
-- **T5.** Evaluates multi-clock quadratic exponent sums, Euler derivatives and residue-class polynomials, Jacobi and false theta families, denominator grids, Kempner?Mahler cycles and positive Stern polynomial clocks. Covered inputs return complete results for their requested widths and sampling scope. Uncovered candidates carry an explicit missing theorem hypothesis.
+- **T5.** Evaluates multi-clock quadratic exponent sums, Euler derivatives and residue-class polynomials, Jacobi and false theta families, denominator grids, Kempner–Mahler cycles and positive Stern polynomial clocks. Covered inputs return complete results for their requested widths and sampling scope. Uncovered candidates carry an explicit missing theorem hypothesis.
 - **T6.** Added `snapshot` and `ingest-snapshot`. Import replays current certificates field by field; known historical inputs are reissued under the current checker. It records original source and config provenance, deduplicates current result IDs, recomputes frontier memberships, and returns a concise JSON handoff. Regression fixtures cover a WAL write in progress, idempotence, false objective/evidence fields, legacy reissuance and atomic abort with inconsistent source metadata.
 - **T7.** Retained deterministic work-unit indexing, bounded multiprocessing and durable checkpoints. The benchmark compares candidate IDs, frontier rows and counters at one and two workers.
 - **T8.** Added transactionally versioned schema 2, migration and rollback. Populated schema 1, failed migration, rollback with no receipts and provenance-preserving rollback refusal are tested. Original jobs resume only with their recorded checker and scheduler.
@@ -51,8 +51,8 @@ Apply these three edits in `scripts/site_pages.py`.
 +            if u.get(field) and not (ROOT / u[field]).is_file():
 +                errors.append(f"{TOOLS_TOML}: utility {u['id']} cites missing file {u[field]}")
 @@ tools_page, utility sources paragraph
--<p class="sources">{('Related results: ' + related + ' ? ') if related else ''}{repo_link(u.get('code', script), 'Script')} ? {repo_link(note, 'Usage, mathematics and caveats')}</p>
-+<p class="sources">{('Related results: ' + related + ' ? ') if related else ''}{repo_link(u.get('code', script), 'Script')} ? {repo_link(u.get('guide', note), 'Usage, mathematics and caveats')}</p>
+-<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(u.get('code', script), 'Script')} · {repo_link(note, 'Usage, mathematics and caveats')}</p>
++<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(u.get('code', script), 'Script')} · {repo_link(u.get('guide', note), 'Usage, mathematics and caveats')}</p>
 @@ tools_markdown, after the utility Script link
          out.append(f"- [Script](../{u.get('code', script)})")
 +        if u.get("guide"):

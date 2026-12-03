@@ -1,5 +1,6 @@
 """Phase 43 regression tests for exact math, migrations and isolated snapshots."""
 
+import ast
 from contextlib import closing
 from fractions import Fraction as F
 import json
@@ -31,6 +32,21 @@ class Phase43AdapterTests(unittest.TestCase):
         certificate = certify(adapter, spec, self.source)
         self.assertEqual(replay(json.loads(encode(certificate)))["status"], "verified")
         return certificate["result"]
+
+    def test_checker_sources_have_no_float_or_complex_syntax(self):
+        inexact_names = {"float", "complex"}
+        for module in ("math_adapters", "discovery", "verifier"):
+            path = ROOT / "scripts" / "arithmetic_engine" / f"{module}.py"
+            with self.subTest(module=module):
+                for node in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
+                    if isinstance(node, ast.Constant):
+                        self.assertNotIsInstance(node.value, (float, complex), f"{path}:{node.lineno}")
+                    elif isinstance(node, ast.Name):
+                        self.assertNotIn(node.id, inexact_names, f"{path}:{node.lineno}")
+                    elif isinstance(node, ast.Attribute):
+                        self.assertNotIn(node.attr, inexact_names, f"{path}:{node.lineno}")
+                    elif isinstance(node, ast.alias):
+                        self.assertFalse({node.name, node.asname} & inexact_names, f"{path}:{node.lineno}")
 
     def test_phase42_frontier_rates_chamber_and_masking(self):
         inputs = read(EXAMPLES / "phase42-frontier.json")["bounds"]
@@ -77,6 +93,46 @@ class Phase43AdapterTests(unittest.TestCase):
         self.assertTrue(prices["witness"]["carry_inequalities"])
         rejected = self.check("log-identity", dict(rows=[["1/2", 1, 1]], target=2))
         self.assertEqual(rejected["status"], "mathematical_rejection")
+
+    def test_log_identity_replays_at_the_cutoff_limit(self):
+        result = self.check("log-identity", dict(rows=[["-1/2", 4096, -1]], target=2, shift=0))
+        self.assertEqual(result["status"], "exact_identity_verified")
+        self.assertEqual(result["pre_clearing"]["unshifted_radix_depth"], 4096 + 12)
+
+        # Three terms per step at shift 1366 exceed the supplemental cutoff by two.
+        result = self.check("log-identity", dict(rows=[["-1/2", 3, -1]], target=2, shift=1366, budget=1))
+        self.assertEqual(result["status"], "exact_identity_verified")
+        self.assertEqual(result["witness"]["sample"]["iterations"], 1366)
+        self.assertTrue(any("max_cutoff=4096" in reason for reason in result["missing_hypotheses"]))
+
+    def test_log_chamber_near_unit_contractions(self):
+        x1, x2 = F(1, 2**60) - 1, F(1, 2**59) - 1
+        a1, a2 = x2, -x1  # The first long-group moment vanishes.
+        a_short = (1 + 60*a1 + 59*a2) / -60  # The combined identity is ln 2.
+        short = [[str(x1), str(a_short)]]
+        long = [[str(x1), str(a1)], [str(x2), str(a2)]]
+        result = self.check("log-chamber", dict(target="ln 2", short=short, long=long, chamber=1))
+        self.assertEqual(result["status"], "exact_identity_verified")
+        self.assertEqual(result["long_group_moments"], [0])
+        self.assertGreater(result["short_cutoff"], 2**59)
+        self.assertGreaterEqual(result["long_cutoff"], result["short_cutoff"])
+        self.assertEqual(result["clearing_depth_upper"], 60 * result["long_cutoff"])
+
+        extra = str(F(1, 2**61) - 1)
+        with_duplicates = self.check("log-chamber", dict(target="ln 2", short=short,
+                                     long=long + [[extra, 1], [extra, -1]], chamber=1))
+        for key in ("short_cutoff", "long_cutoff", "clearing_depth_upper"):
+            self.assertEqual(with_duplicates[key], result[key])
+
+    def test_log_chamber_rejects_empty_collapsed_groups_and_zero_target(self):
+        active = [["-1/2", 3], ["-3/4", -2]]
+        cancelled = [["-1/2", 1], ["-1/2", -1]]
+        for short, long in ((cancelled, active), (active, cancelled)):
+            with self.subTest(short=short), self.assertRaisesRegex(ValueError, "both chamber groups"):
+                self.check("log-chamber", dict(target="ln 2", short=short, long=long, chamber=1))
+        with self.assertRaisesRegex(ValueError, "target logarithm must be nonzero"):
+            self.check("log-chamber", dict(target={}, short=[["-1/2", -3], ["-3/4", 2]],
+                                            long=active, chamber=1))
 
     def test_phase42_distribution_laws_and_candidate(self):
         streams = [dict(exponents=[a, 0, 0], coefficients=[[v]], exceptions=[[0, 0]])
@@ -221,6 +277,18 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(schema_version(store.db), 1)
             migrate(store.db)
             self.assertEqual(store.db.execute("SELECT count(*) FROM frontier").fetchone()[0], before)
+
+    def test_rollback_preserves_orphaned_ingestion_provenance(self):
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("PRAGMA foreign_keys = OFF")
+            migrate(db)
+            row = ("missing-source", "original-id", "original-digest", "{}", "missing-candidate")
+            with db:
+                db.execute("INSERT INTO ingested_candidates VALUES (?, ?, ?, ?, ?)", row)
+            with self.assertRaisesRegex(ValueError, "discard provenance"):
+                rollback(db)
+            self.assertEqual(schema_version(db), 2)
+            self.assertEqual(db.execute("SELECT * FROM ingested_candidates").fetchone(), row)
 
     def test_stale_or_corrupt_sources_do_not_publish(self):
         self.fixture()

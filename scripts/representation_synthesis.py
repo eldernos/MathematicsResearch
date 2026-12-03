@@ -2235,6 +2235,9 @@ def cutoff_precision(rows, slopes):
     return [lower, upper], unique_slowest or cc_schedule or integral_tie
 
 
+LOG_IDENTITY_LIMIT = 4096
+
+
 def multicutoff(spec, *, keep_finite=False):
     fields(spec, "preset nodes coefficients slopes target b N shift max_cutoff")
     target = exponent_vector(spec.get("target", "ln 2"))
@@ -2263,7 +2266,7 @@ def multicutoff(spec, *, keep_finite=False):
     slopes = [s for _, _, s in active]
     base = integer(spec.get("b", 2), "radix", 2)
     n = integer(spec.get("N", 1), "N", 1)
-    cap = integer(spec.get("max_cutoff", 512), "maximum cutoff", 1, 2048)
+    cap = integer(spec.get("max_cutoff", 512), "maximum cutoff", 1, LOG_IDENTITY_LIMIT if keep_finite else 2048)
     shift = integer(spec["shift"], "shift", 0) if "shift" in spec else None
     exponents = prime_log_vector(rows, target)
     if exponents != target:
@@ -4053,7 +4056,7 @@ def log_identity(spec):
     terms = defaultdict(Fraction)
     for row in array(spec["rows"], "log rows", 1, 64):
         x, h, a = array(row, "log row [x, cutoff slope, weight]", 3, 3)
-        x, h, a = rational(x), integer(h, "cutoff slope", 1, 4096), rational(a)
+        x, h, a = rational(x), integer(h, "cutoff slope", 1, LOG_IDENTITY_LIMIT), rational(a)
         if x <= -1:
             raise ValueError("logarithm nodes require 1 + x > 0")
         if x:
@@ -4083,8 +4086,8 @@ def log_identity(spec):
         return dict(result, rate_status="unsupported", parity_constants=parity, depth_endpoint=endpoint,
                     reason="A leading tail or reduced-depth endpoint cancels.")
     lower, upper = log_precision_enclosure(slow)
-    budget = integer(spec["budget"], "nominal budget", 1, 4096) if "budget" in spec else (int(lower) or lower)
-    shift = integer(spec.get("shift", 120), "sample shift", 0, 4096)
+    budget = integer(spec["budget"], "nominal budget", 1, LOG_IDENTITY_LIMIT) if "budget" in spec else (int(lower) or lower)
+    shift = integer(spec.get("shift", 120), "sample shift", 0, LOG_IDENTITY_LIMIT)
     if "budget" in spec and slow * (1 << budget) > 1:
         raise ValueError("nominal budget exceeds the certified precision slope")
     log_lo, log_hi = target_enclosure(target_powers, 32)
@@ -4093,7 +4096,7 @@ def log_identity(spec):
         raise SearchLimit("could not separate the target logarithm from zero")
     rows = [(x, a) for x, _, a in identity]
     slopes = [h for _, h, _ in identity]
-    alpha, terminal, cells = cutoff_bands(rows, slopes, 4096, target_floor=magnitude)
+    alpha, terminal, cells = cutoff_bands(rows, slopes, LOG_IDENTITY_LIMIT, target_floor=magnitude)
     rho = (Fraction(alpha, upper), Fraction(alpha, lower))
     delta = tuple(max(Fraction(0), Fraction(clearing, k) - 1) for k in (upper, lower))
     ln2 = log_near_one(2, 32)
