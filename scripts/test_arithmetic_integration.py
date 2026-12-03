@@ -184,6 +184,165 @@ class Phase43AdapterTests(unittest.TestCase):
         self.assertTrue(dominates(profile(1, [3, 9]), profile(2, [3])))
 
 
+    def test_mixed_clock_pre_cutoff_head_survives_cancellation(self):
+        cubic = dict(poly=[0, 0, 0, 1], coeff=[1])
+        opposite = dict(cubic, coeff=[-1], n0=2)
+        square = dict(poly=[0, 0, 1], coeff=[1])
+        spec = dict(base=2, d=3, width=2, streams=[cubic, opposite, square])
+        result = self.check("mixed-degree-word-law", spec)
+        law = {1: {1: F(1, 2)}, 2: {1: F(1, 2)}}
+        self.assertEqual((result["r_min"], result["cancelled_head_mod_d"], result["frequencies"]), (2, 2, law))
+        fallback = self.check("mixed-degree-word-law", dict(spec, streams=[cubic, opposite]))
+        self.assertTrue(fallback["rational_periodic"])
+        self.assertIsNone(fallback["r_min"])
+        self.assertEqual(fallback["frequencies"], law)
+        sampled = self.check("mixed-degree-word-law", dict(spec, streams=[cubic, opposite], stride=2, offset=1))
+        self.assertEqual(sampled["frequencies"], {1: {1: F(1)}})
+        zero = self.check("mixed-degree-word-law", dict(spec, streams=[cubic, dict(opposite, n0=1)]))
+        self.assertEqual(zero["frequencies"], {0: {1: F(1)}})
+
+    def test_mixed_clock_radical_degree_is_chosen_after_cancellation(self):
+        square = dict(poly=[0, 0, 1], coeff=[1])
+        first = dict(poly=[0, 0, 0, 1], coeff=[-1])
+        second = dict(poly=[0, 0, 0, 2], coeff=[1])
+        result = self.check("mixed-degree-word-law", dict(base=2, d=1, width=1,
+                            streams=[square, dict(square, coeff=[-1]), first, second]))
+        self.assertEqual(result["r_min"], 3)
+        self.assertEqual(result["frequencies"], {0: {4: F(1, 4)}, 1: {1: F(1), 4: -F(1, 4)}})
+
+    def test_mixed_clock_subleading_split_and_rational_head_convolution(self):
+        first = dict(poly=[0, 0, 0, 1], coeff=[1])
+        second = dict(poly=[0, 1, 0, 1], coeff=[-1])
+        spec = dict(base=2, d=3, width=2, streams=[first, second])
+        split = self.check("mixed-degree-word-law", spec)
+        self.assertEqual(split["frequencies"], {w: {1: F(1, 3)} for w in (0, 1, 2)})
+        rows = [dict(poly=[0, 0, 1], coeff=[-1]), dict(poly=[0, 0, 2], coeff=[3]),
+                dict(poly=[0, 0, 0, 2], coeff=[1])]
+        mixed = self.check("mixed-degree-word-law", dict(spec, streams=rows))
+        self.assertEqual(mixed["r_min"], 2)
+        self.assertEqual(mixed["frequencies"][1], {1: F(1, 3)})
+        self.assertEqual(mixed["frequencies"][3], {1: F(1, 3), 2: -F(1, 12)})
+
+    def test_mixed_clock_alignment_and_periodic_cancellation(self):
+        first = dict(poly=[0, 0, 1], coeff=[1, 0], n0=0)
+        shifted = dict(poly=[1, 2, 1], coeff=[0, -1], n0=0)
+        spec = dict(base=2, d=3, width=2, streams=[first, shifted])
+        result = self.check("mixed-degree-word-law", spec)
+        self.assertIsNone(result["r_min"])
+        self.assertEqual(result["finite_head_mod_d"], 1)
+        with self.assertRaisesRegex(ValueError, "integer-valued"):
+            self.check("mixed-degree-word-law", dict(spec, streams=[dict(first, poly=[0, 0, "1/2"])]))
+
+    def test_theta_half_period_counts_and_cap(self):
+        exact = self.check("phi-undilated-order", dict(d=164365))
+        self.assertEqual((exact["radix_order"], exact["half_period"], exact["table_size"]), (4620, 2310, 10672200))
+        self.assertEqual(exact["half_period_drift"], 0)
+        self.assertEqual(exact["word_counts"][2], [2668050] * 4)
+        self.assertEqual(exact["word_counts"][3],
+                         [1334385, 1333665, 1334385, 1333665, 1333665, 1334385, 1333665, 1334385])
+        self.assertEqual(exact["exact_normality_order"], 2)
+        capped = self.check("phi-undilated-order", dict(d=164365, max_k=2))
+        self.assertEqual((capped["normality_order_lower"], capped["order_ceiling"]), (2, 3))
+        self.assertIsNone(capped["exact_normality_order"])
+        self.assertNotIn(3, capped["word_counts"])
+
+    def test_theta_exponent_cap_and_binary_shift(self):
+        lifted = self.check("phi-undilated-order", dict(d=4 * 25 * 164365))
+        self.assertEqual((lifted["binary_shift"], lifted["odd_core"], lifted["exact_normality_order"]), (2, 164365, 2))
+        self.assertEqual([step["prime"] for step in lifted["peeling"]], [5, 5])
+        blocked = self.check("phi-undilated-order", dict(d=71 * 463))
+        self.assertEqual(blocked["exact_normality_order"], 1)
+        drift = self.check("phi-undilated-order", dict(d=465))
+        self.assertEqual(drift["odd_core"], 155)
+        self.assertEqual(drift["peeling"], [dict(rule="half-period drift", before=465, after=155, drift=155)])
+
+    def test_euler_zero_rows_and_analytic_exclusion(self):
+        for kind in ("E", "E3"):
+            with self.subTest(kind=kind):
+                spec = dict(d=5, kind=kind)
+                exclusion = self.check("euler-poly-operator", spec)
+                self.assertEqual((exclusion["method"], exclusion["target_order_hits"]), ("analytic", 0))
+                self.assertLess(exclusion["frequency_01_upper"], F(1, 4))
+                result = self.check("euler-poly-operator", dict(spec, polynomial=[3, -7, 1, 0]))
+                self.assertGreaterEqual(result["zero_row_mass"], result["zero_row_mass_lower"])
+                self.assertLess(F(result["word_counts"][2][1], result["table_size"]), F(1, 4))
+                self.assertFalse(result["meets_target_order"])
+        even = self.check("euler-poly-operator", dict(base=3, d=4, kind="E3", polynomial=[1, -1]))
+        self.assertGreaterEqual(even["zero_row_mass"], even["zero_row_mass_lower"])
+
+    def test_euler_odd_order_and_falling_factorial_classification(self):
+        odd = self.check("euler-poly-operator", dict(d=7, kind="E3"))
+        self.assertEqual((odd["method"], odd["target_order_hits"]), ("analytic", 0))
+        self.assertIn("odd radix order", odd["order_two_obstruction"])
+        for kind, vector_count, law_count, order_one in (("E", 27, 15, 18), ("E3", 9, 3, 6)):
+            with self.subTest(kind=kind):
+                result = self.check("euler-poly-operator", dict(d=3, kind=kind))
+                self.assertEqual(result["mathematical_evidence"], "Finite certificate")
+                self.assertEqual((result["active_residue_vectors"], result["distinct_two_bit_laws"],
+                                  result["order_one_hits"], result["order_two_hits"]),
+                                 (vector_count, law_count, order_one, 0))
+
+    def test_increment_doubling_carry_counter_and_fermat_complement(self):
+        spec = dict(base=2, c=2, k=4, frequency_terms=64)
+        result = self.check("increment-doubling", spec)
+        self.assertEqual((result["w_k"], result["prefix"], result["final_digit"]), (26472, 26472, 0))
+        self.assertEqual(result["counter_residue"] % 256, 100)
+        balance = result["carry_balance"]
+        self.assertEqual((balance["sum_carries"], balance["affected_blocks"]), (1, 2))
+        lo, hi = result["p1_interval"]
+        self.assertTrue(F("0.53701074643456627") < lo <= hi < F("0.53701074643456628"))
+        self.assertTrue(result["simple_nonnormality_certified"])
+        fermat = self.check("increment-doubling", dict(spec, family="fermat"))
+        self.assertEqual((fermat["prefix"], fermat["p1_interval"]), (65535 - 26472, (1 - hi, 1 - lo)))
+        self.assertEqual(fermat["final_digit"], 1)
+
+    def test_increment_doubling_other_radices(self):
+        result = self.check("increment-doubling", dict(base=3, c=3, k=2, frequency_terms=48))
+        lo, hi = result["p1_interval"]
+        self.assertTrue(F("0.26648714045267113") < lo <= hi < F("0.26648714045267115"))
+        fermat = self.check("increment-doubling", dict(base=3, c=2, k=3, family="fermat"))
+        self.assertEqual(fermat["status"], "exact_finite_arithmetic_result")
+        self.assertIsNone(fermat["p1_interval"])
+        self.assertIsInstance(fermat["prefix"], int)
+
+    def test_legendre_positive_windows_and_distinct_words(self):
+        for target, precision, clearing, width, count in (("ln 2", 91, 3, 61, 28), ("BC-24", 136, 4, 100, 33)):
+            with self.subTest(target=target):
+                result = self.check("legendre-window", dict(target=target, n=18))
+                self.assertTrue(result["positive_post_clearing_window_certified"])
+                self.assertEqual((result["precision_floor"], result["clearing_shift"],
+                                  result["word_width"], result["distinct_word_count"]),
+                                 (precision, clearing, width, count))
+                self.assertNotIn(None, result["words_from_clearing"])
+                self.assertEqual(len(set(result["words_from_clearing"])), count)
+                self.assertEqual(result["mathematical_evidence"], "Finite certificate")
+
+    def test_ln2_transition_menu_and_repaired_endpoint_threshold(self):
+        transitions = self.check("ln2-transition-menu", {})
+        self.assertEqual(transitions["menu_hit_counts"], [56, 94, 94, 94, 94, 94, 97])
+        self.assertEqual((transitions["mixed_sign_transitions"], transitions["all_families_active_shifts"]), (8, 0))
+        self.assertEqual(len(transitions["transitions"]), 97)
+        endpoint = self.check("ln2-twelve-node-endpoint", {})
+        self.assertEqual((endpoint["threshold_offset"], endpoint["contender_index"]), (3, 1 << 68))
+        self.assertEqual((endpoint["contender_valuation_threshold"], endpoint["contender_valuation"]), (67, 68))
+        self.assertTrue(endpoint["unique_deepest_contender"])
+        self.assertEqual(endpoint["reduced_depth"], endpoint["endpoint_depth"] + 1)
+
+    def test_phase43_discovery_config_and_replay_rejects_tampering(self):
+        domain = Domain(read(EXAMPLES / "phase43-discovery.json"))
+        self.assertEqual(domain.count, 10)
+        for index in range(domain.count):
+            with self.subTest(index=index):
+                stats, [(certificate, label)] = domain.evaluate(index, self.source, 200_000, 1 << 20)
+                self.assertEqual(stats["verified"], 1)
+                self.assertIsInstance(label, str)
+                saved = json.loads(encode(certificate))
+                self.assertEqual(replay(saved)["status"], "verified")
+                saved["result"]["mathematical_evidence"] = "Kernel-verified"
+                with self.assertRaisesRegex(ValueError, "differs from exact replay"):
+                    replay(saved)
+
+
 class SnapshotTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()

@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CHECKER_FILES = (
     "arithmetic_engine/math_adapters.py", "arithmetic_engine/discovery.py", "arithmetic_engine/verifier.py", "representation_synthesis.py",
     "research_tools.py", "phase40_signed_lambert_astra.py", "phase41_signed_octal_binary_astra.py",
+    "phase43_automata_discrepancy_gemini.py", "phase43_intrinsic_transfer_sol.py", "phase43_wildcard_sonnet.py",
 )
 
 

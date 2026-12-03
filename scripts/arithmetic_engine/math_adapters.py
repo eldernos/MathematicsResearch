@@ -7,12 +7,30 @@ from math import gcd, isqrt, lcm, prod
 
 import representation_synthesis as toolbox
 
-from .discovery import PHASE42_SCOPE, bbp_polylog, candidate, phase42_result, stern_clock
+from .discovery import (
+    PHASE42_SCOPE, bbp_polylog, candidate, euler_poly_operator_classify, increment_doubling,
+    legendre_window, ln2_transition_menu, ln2_twelve_node_endpoint, mixed_degree_word_law,
+    phase42_result, phi_undilated_order_test, stern_clock,
+)
 
 LOG = "rational-log"
 DIGITS = "quadratic-digit-law"
 GAUSSIAN = "gaussian-arctangent"
 QUADRATIC = "quadratic-l-value"
+
+PHASE43_ADAPTERS = {
+    "mixed-degree-word-law": (mixed_degree_word_law, "Polynomial clocks with periodic signed coefficients",
+                              "Phase 43 E1.2 algebraic word laws"),
+    "phi-undilated-order": (phi_undilated_order_test, "Undilated phi(-1/2)/d",
+                            "Phase 43 E3 half-period peeling and binary word laws"),
+    "euler-poly-operator": (euler_poly_operator_classify, "Polynomial Euler operators on E and E^3",
+                             "Phase 43 E4 zero-row and odd-order obstructions"),
+    "increment-doubling": (increment_doubling, "Reciprocal-minus and reciprocal Fermat series",
+                           "Phase 43 increment-doubling digit-frequency series and binary complement"),
+    "legendre-window": (legendre_window, "Local post-clearing windows for ln 2 and BC-24", None),
+    "ln2-transition-menu": (ln2_transition_menu, "Seven ln 2 representations at common binary shifts", None),
+    "ln2-twelve-node-endpoint": (ln2_twelve_node_endpoint, "The corrected 12-node ln 2 depth threshold", None),
+}
 
 CAPABILITIES = {
     LOG: {
@@ -74,6 +92,8 @@ CAPABILITIES.update({action: {"finite_arithmetic": True, "check": scope,
                                              "coupled-recoding": "GF-274", "stern-residues": "GF-277",
                                              "kempner-mahler": "GF-278"}.get(action)}
                      for action, scope in PHASE42_SCOPE.items()})
+CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target, "asymptotic": asymptotic}
+                     for action, (_, target, asymptotic) in PHASE43_ADAPTERS.items()})
 
 
 class Rejected(ValueError):
@@ -771,6 +791,7 @@ def gaussian_log(spec):
 
 CHECKERS = {
     **{action: partial(phase42_result, action) for action in PHASE42_SCOPE},
+    **{action: checker for action, (checker, _, _) in PHASE43_ADAPTERS.items()},
     LOG: log_check, DIGITS: digit_check, GAUSSIAN: gaussian_check, QUADRATIC: quadratic_check,
     "log-identity": log_identity_check, "log-chamber": log_chamber, "stern-clock": stern_clock,
     "bbp-polylog": bbp_polylog, "quadratic-log": quadratic_log, "gaussian-log": gaussian_log,
