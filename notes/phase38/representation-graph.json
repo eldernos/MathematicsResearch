@@ -5659,6 +5659,217 @@
       "category": "transfer_counterexample",
       "blocked_property": "Inferring a uniform lower or upper discrepancy bound from Dim_FS = 0 and non-membership in K_b, or preserving binary simple normality under division by odd integers.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "H-OPEN-P43-LEGENDRE-COUPLING",
+      "kind": "hypothesis",
+      "label": "coupling of the Legendre-orbit or ray-head orbit to the actual ln 2 orbit within o(1) on all but o(N) of ...",
+      "status": "open",
+      "statement": "coupling of the orbit of a Legendre approximant or of a growing ray head F_S to the actual binary orbit of ln 2 on a common guarded window, within o(1) on all but o(N) of the N sampled shifts (GF-284); the omitted-ray tail 2^(v-m)/m is too large at shifts comparable to N"
+    },
+    {
+      "id": "TT-P43-LEGENDRE-WINDOW",
+      "kind": "transfer_theorem",
+      "label": "Local digit theorem from graded rational approximation: positive post-clearing slack W_post > 1.27 log_2 q_n (ln 2) forces linearly many distinct words in a moving block",
+      "registry_ids": [
+        "GF-283",
+        "GF-284"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ]
+    },
+    {
+      "id": "TT-P43-GROWING-HEAD",
+      "kind": "transfer_theorem",
+      "label": "Growing normal heads of the logarithm rays: power-saving uniformity to S ≤ c_b (log N)(log log N)^2/log log log N, smooth sub-heads and the four-ray collective-cancellation dichotomy",
+      "registry_ids": [
+        "GF-285",
+        "GF-286"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-05",
+        "BF-23"
+      ]
+    },
+    {
+      "id": "K-RECIP-FERMAT",
+      "kind": "classical_constant",
+      "label": "Reciprocal Fermat constant Σ 1/(2^(2^n) + 1) = 1 − R_(2,2) with R_(b,c) = Σ 1/(b^(c^n) − 1)",
+      "benchmarks": []
+    },
+    {
+      "id": "TT-P43-INCREMENT-DOUBLING",
+      "kind": "transfer_theorem",
+      "label": "Increment-doubling words: simple nonnormality, disjunctivity with positive word frequencies, atomless orbit measure and uniform d-fold quotient tiling of R_(b,c)",
+      "registry_ids": [
+        "GF-297",
+        "GF-298"
+      ],
+      "expansion_ids": [],
+      "benchmarks": []
+    },
+    {
+      "id": "BA-136",
+      "kind": "barrier",
+      "label": "Simultaneous common-translation masking of pre-clearing numerator and difference data for ln 2 approximants",
+      "registry_ids": [
+        "GF-283"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-42"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-136",
+      "category": "information_limitation",
+      "blocked_property": "Binary digit savings, first-harmonic cancellation or word exclusion for shifted rational approximants of ln 2 at shifts j ≥ P, deduced from the actual reduced numerators, their odd CRT coordinates, their low binary-primary bits and the common-denominator relative numerators of a family.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-137",
+      "kind": "barrier",
+      "label": "Complete-elimination barrier for iterated Cauchy–Schwarz stride differencing of full logarithm-ray heads",
+      "registry_ids": [
+        "GF-285"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-05",
+        "BF-23"
+      ],
+      "atlas_id": "BA-137",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Uniform discrepancy decay D_N(F_S; b) → 0 of the full logarithm-ray head F_S at cutoffs S growing toward S = (log N)^2, S = N^δ or the sufficient diagonal S = N.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-138",
+      "kind": "barrier",
+      "label": "Universal cap-K deadline exponent K/(K−1) and cap-2 stage width-product persistence for positive dyadic partitions of ln 2",
+      "registry_ids": [
+        "GF-287"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-138",
+      "category": "actual_restriction",
+      "blocked_property": "Closing deadline M_N of a positive ℤ[1/S]-partition of ln 2 with fixed finite retained support containing 2 and at most K simultaneously open groups (Ω(N) ≤ K eventually), compared with N log N or a single bank width.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-139",
+      "kind": "barrier",
+      "label": "Universal polynomial Euler-operator zero-row obstruction and the d = 5 analytic exclusion of binary order-two normality",
+      "registry_ids": [
+        "GF-290"
+      ],
+      "expansion_ids": [
+        "EA-18"
+      ],
+      "benchmarks": [
+        "BF-08",
+        "BF-09"
+      ],
+      "atlas_id": "BA-139",
+      "category": "actual_restriction",
+      "blocked_property": "Binary order-two normality (frequency 1/4 of the 2-bit word 01) of P(D)E(1/2)/5 and P(D)E(1/2)^3/5, and more generally order-two normality of P(D)E(1/b)/d and P(D)E(1/b)^3/d, for every nonzero integer polynomial P of any degree.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-140",
+      "kind": "barrier",
+      "label": "Arbitrarily-many-source octal recoding threshold: a full (L + 4)-source packet saves seven while every proper subset saves zero",
+      "registry_ids": [
+        "GF-295"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [
+        "BF-18",
+        "BF-26"
+      ],
+      "atlas_id": "BA-140",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Certified collective saving in octal signed-digit pricing of E_+(8) obtained from a bounded number of coupled negative sources.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-141",
+      "kind": "barrier",
+      "label": "Failure of collective low-dimensional cancellation to survive countable disjoint summation of four-ray groups and the linear odd-denominator wall on positive-density packings",
+      "registry_ids": [
+        "GF-286"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-05",
+        "BF-23"
+      ],
+      "atlas_id": "BA-141",
+      "category": "transfer_counterexample",
+      "blocked_property": "Inferring normality, nonnormality or finite-state dimension of a countable sum of phase-aligned four-ray groups of the ln 2 series from uniformly small finite-state dimension of every finite sub-sum and from vanishing 3-adic pole on every shared reset gap.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-142",
+      "kind": "barrier",
+      "label": "Dyadic shell counts and shell loads do not determine the second-order discrepancy term of powers of lacunary series",
+      "registry_ids": [
+        "GF-296"
+      ],
+      "expansion_ids": [
+        "EA-24"
+      ],
+      "benchmarks": [
+        "BF-21"
+      ],
+      "atlas_id": "BA-142",
+      "category": "information_limitation",
+      "blocked_property": "The coefficient of T^k log T in the two-term expansion 1 − D_N = (T^(k+1) − 2k T^k log T + O(T^k))/(N k! (log λ)^k log b) of the extreme discrepancy of powers of lacunary series, deduced from per-shell coefficient counts and shell loads.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-143",
+      "kind": "barrier",
+      "label": "Valuation floor of undilated theta quotients: no denominator with v_2(ord_d(2)) = 2 attains binary normality order 4, and order three requires d above 10^6",
+      "registry_ids": [
+        "GF-290"
+      ],
+      "expansion_ids": [
+        "EA-21"
+      ],
+      "benchmarks": [
+        "BF-09",
+        "BF-11"
+      ],
+      "atlas_id": "BA-143",
+      "category": "actual_restriction",
+      "blocked_property": "Exact binary normality order k ≥ 3 of the undilated Jacobi theta quotient φ(−1/2)/d for odd d.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [
@@ -14160,6 +14371,209 @@
       "evidence_level": "Paper proof",
       "description": "Full-span [0, 1] zero-dimension discrepancy limitation and failure of odd-division simple-normality invariance for Y_b/d and τ_b/d",
       "blocked_property": "Inferring a uniform lower or upper discrepancy bound from Dim_FS = 0 and non-membership in K_b, or preserving binary simple normality under division by odd integers."
+    },
+    {
+      "id": "E-0505",
+      "source": "K-LN2",
+      "target": "TT-P43-LEGENDRE-WINDOW",
+      "edge_type": "asymptotic_comparison",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-283",
+        "GF-284"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-OPEN-P43-LEGENDRE-COUPLING"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Classical Legendre approximants give W_post > 1.27 log_2 q_n and linearly many distinct post-clearing words; missing obligation: coupling of the approximant orbit to the actual ln 2 orbit on a common guarded window"
+    },
+    {
+      "id": "E-0506",
+      "source": "K-LN2",
+      "target": "TT-P43-GROWING-HEAD",
+      "edge_type": "asymptotic_comparison",
+      "property": "discrepancy_lt1",
+      "source_ids": [
+        "GF-285",
+        "GF-286"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-OPEN-RAY-TAIL"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Growing-head uniformity S ≤ c_b (log N)(log log N)^2/log log log N; missing obligation: uniform absolute-tail transfer from the finite head to the infinite ln 2 sum"
+    },
+    {
+      "id": "E-0507",
+      "source": "K-RECIP-FERMAT",
+      "target": "TT-P43-INCREMENT-DOUBLING",
+      "edge_type": "sufficient_implication",
+      "property": "simple_nonnormality",
+      "source_ids": [
+        "GF-297",
+        "GF-298"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Increment-doubling prefix and counter laws give the digit-1 frequency 0.53701074643456627... and simple nonnormality of R_(b,c) and its complement 1 − R_(2,2)"
+    },
+    {
+      "id": "E-0508",
+      "source": "K-RECIP-FERMAT",
+      "target": "TT-P43-INCREMENT-DOUBLING",
+      "edge_type": "sufficient_implication",
+      "property": "disjunctivity",
+      "source_ids": [
+        "GF-298"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Waiting-time formula c^(s + b^L − 1) gives disjunctivity, positive limiting frequency of every word and an atomless orbit measure for R_(b,c) and 1 − R_(2,2)"
+    },
+    {
+      "id": "E-0509",
+      "source": "BA-136",
+      "target": "EA-42",
+      "edge_type": "obstruction",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-283",
+        "BA-136"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Simultaneous common-translation masking of pre-clearing numerator and difference data for ln 2 approximants",
+      "blocked_property": "Binary digit savings, first-harmonic cancellation or word exclusion for shifted rational approximants of ln 2 at shifts j ≥ P, deduced from the actual reduced numerators, their odd CRT coordinates, their low binary-primary bits and the common-denominator relative numerators of a family."
+    },
+    {
+      "id": "E-0510",
+      "source": "BA-137",
+      "target": "TT-P43-GROWING-HEAD",
+      "edge_type": "obstruction",
+      "property": "discrepancy_lt1",
+      "source_ids": [
+        "GF-285",
+        "BA-137"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Complete-elimination barrier for iterated Cauchy–Schwarz stride differencing of full logarithm-ray heads",
+      "blocked_property": "Uniform discrepancy decay D_N(F_S; b) → 0 of the full logarithm-ray head F_S at cutoffs S growing toward S = (log N)^2, S = N^δ or the sufficient diagonal S = N."
+    },
+    {
+      "id": "E-0511",
+      "source": "BA-138",
+      "target": "EA-01",
+      "edge_type": "obstruction",
+      "property": "effective_rate",
+      "source_ids": [
+        "GF-287",
+        "BA-138"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Universal cap-K deadline exponent K/(K−1) and cap-2 stage width-product persistence for positive dyadic partitions of ln 2",
+      "blocked_property": "Closing deadline M_N of a positive ℤ[1/S]-partition of ln 2 with fixed finite retained support containing 2 and at most K simultaneously open groups (Ω(N) ≤ K eventually), compared with N log N or a single bank width."
+    },
+    {
+      "id": "E-0512",
+      "source": "BA-139",
+      "target": "EA-18",
+      "edge_type": "obstruction",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-290",
+        "BA-139"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Universal polynomial Euler-operator zero-row obstruction and the d = 5 analytic exclusion of binary order-two normality",
+      "blocked_property": "Binary order-two normality (frequency 1/4 of the 2-bit word 01) of P(D)E(1/2)/5 and P(D)E(1/2)^3/5, and more generally order-two normality of P(D)E(1/b)/d and P(D)E(1/b)^3/d, for every nonzero integer polynomial P of any degree."
+    },
+    {
+      "id": "E-0513",
+      "source": "BA-140",
+      "target": "EA-15",
+      "edge_type": "obstruction",
+      "property": "any",
+      "source_ids": [
+        "GF-295",
+        "BA-140"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Arbitrarily-many-source octal recoding threshold: a full (L + 4)-source packet saves seven while every proper subset saves zero",
+      "blocked_property": "Certified collective saving in octal signed-digit pricing of E_+(8) obtained from a bounded number of coupled negative sources."
+    },
+    {
+      "id": "E-0514",
+      "source": "BA-141",
+      "target": "TT-P43-GROWING-HEAD",
+      "edge_type": "obstruction",
+      "property": "exact_dimension",
+      "source_ids": [
+        "GF-286",
+        "BA-141"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Failure of collective low-dimensional cancellation to survive countable disjoint summation of four-ray groups and the linear odd-denominator wall on positive-density packings",
+      "blocked_property": "Inferring normality, nonnormality or finite-state dimension of a countable sum of phase-aligned four-ray groups of the ln 2 series from uniformly small finite-state dimension of every finite sub-sum and from vanishing 3-adic pole on every shared reset gap."
+    },
+    {
+      "id": "E-0515",
+      "source": "BA-142",
+      "target": "EA-24",
+      "edge_type": "obstruction",
+      "property": "discrepancy_lt1",
+      "source_ids": [
+        "GF-296",
+        "BA-142"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Dyadic shell counts and shell loads do not determine the second-order discrepancy term of powers of lacunary series",
+      "blocked_property": "The coefficient of T^k log T in the two-term expansion 1 − D_N = (T^(k+1) − 2k T^k log T + O(T^k))/(N k! (log λ)^k log b) of the extreme discrepancy of powers of lacunary series, deduced from per-shell coefficient counts and shell loads."
+    },
+    {
+      "id": "E-0516",
+      "source": "BA-143",
+      "target": "EA-21",
+      "edge_type": "obstruction",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-290",
+        "BA-143"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Valuation floor of undilated theta quotients: no denominator with v_2(ord_d(2)) = 2 attains binary normality order 4, and order three requires d above 10^6",
+      "blocked_property": "Exact binary normality order k ≥ 3 of the undilated Jacobi theta quotient φ(−1/2)/d for odd d."
     }
   ],
   "compositions": [

@@ -24,6 +24,8 @@ jobs:
         run: python3 -B scripts/site.py bib --check
       - name: Check the tools page is current
         run: python3 -B scripts/site.py tools-doc --check
+      - name: Check the glossary page is current
+        run: python3 -B scripts/site.py glossary-doc --check
       - name: Build the site
         run: python3 -B scripts/site.py build --strict --out site
       - name: Guard the artifact size

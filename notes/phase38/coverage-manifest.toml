@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 461
-count_representation_synthesis = 124
-count_transfer_tool = 86
-count_cancellation_rationalization = 64
-count_limitation = 67
-count_target_constant = 116
+total = 479
+count_representation_synthesis = 132
+count_transfer_tool = 90
+count_cancellation_rationalization = 65
+count_limitation = 69
+count_target_constant = 119
 count_not_presently_relevant = 4
 
 [[entry]]
@@ -2321,3 +2321,93 @@ reason = "Fermat-order rational-scaling dichotomy for Y_b/d and tau_b/d, exact m
 id = "GF-281"
 category = "representation_synthesis"
 reason = "Phase 42 exact zero-float representation-synthesis toolbox extension adding eight CLI actions (24 to 32) and regression tests"
+
+[[entry]]
+id = "GF-282"
+category = "representation_synthesis"
+reason = "Stage 0 audit: elementary PNT-free joint prime-power bank O(L^(4S+3) l^2), elementary scalar bank and N (log N)^7 (log log N)^2 deadline, Breuillard-Varju Proposition 24 citation, independent 0.994440814 certificate"
+
+[[entry]]
+id = "GF-283"
+category = "transfer_tool"
+reason = "Exact pre-clearing numerator recurrences, common-translation masking of simultaneous difference data (BA-136) and density below 10^-6 of low-depth 24-node cutoffs"
+
+[[entry]]
+id = "GF-284"
+category = "target_constant"
+reason = "Classical Legendre digit windows W_post > 1.27 log_2 q_n (ln 2) and 1.136 log_2 q_n (BC-24) in every prime-power radix, linear distinct-word counts, reciprocal Fibonacci quadratic windows, finite transition certificates"
+
+[[entry]]
+id = "GF-285"
+category = "transfer_tool"
+reason = "Growing normal heads of the logarithm rays: active-prefix zero valuation, power-saving uniformity to S near (log N)(log log N)^2/log log log N, smooth sub-heads and the stride-differencing ceiling (BA-137)"
+
+[[entry]]
+id = "GF-286"
+category = "cancellation_rationalization"
+reason = "Countable four-ray collective-cancellation dichotomy (19^a full normality versus Mersenne simple nonnormality), phase-aligned positive-density packing and native ternary four-ray family (BA-141)"
+
+[[entry]]
+id = "GF-287"
+category = "representation_synthesis"
+reason = "Sharpened dyadic ln 2 deadline N (log N)^4 (log log N)^14/(log log log N)^9, small-order and joint prime-power banks, and the cap-K Pareto schedule with necessary exponent K/(K-1) (BA-138)"
+
+[[entry]]
+id = "GF-288"
+category = "representation_synthesis"
+reason = "Sharp reduced-depth drop (1 - o(1)) log_2 M_G with 29-atom packet, positive dissections of unsplit BC-26 Taylor and mixed BBP rows, and higher polylogarithmic common groups"
+
+[[entry]]
+id = "GF-289"
+category = "representation_synthesis"
+reason = "Universal mixed-degree multi-clock algebraic digit-frequency theorem and realization of every algebraic degree D >= 2 by two clocks"
+
+[[entry]]
+id = "GF-290"
+category = "limitation"
+reason = "Minimal undilated theta order-2 denominator 164365, valuation floor and order-3 exclusion through 10^6, and universal Euler zero-row obstruction with d = 5 exclusion (BA-139, BA-143)"
+
+[[entry]]
+id = "GF-291"
+category = "transfer_tool"
+reason = "Algorithmic finite-depth endpoint criterion with exact discrepancies of Period-Doubling, Mephisto Waltz, Tribonacci and Baum-Sweet constants and Sturmian plateau separation P_2 strictly inside P_3"
+
+[[entry]]
+id = "GF-292"
+category = "transfer_tool"
+reason = "Universal fiber-holonomy equidistribution principle and odd-denominator scaling dichotomies for Rudin-Shapiro, Period-Doubling and Mephisto Waltz constants"
+
+[[entry]]
+id = "GF-293"
+category = "representation_synthesis"
+reason = "All-radix two-clock Kempner-Mahler constants of every order, prime-power lifting, signed weighted and undilated Stern clocks, and all-modulus Gould sequence classification"
+
+[[entry]]
+id = "GF-294"
+category = "target_constant"
+reason = "Critical squarefree Lambert D^+(E*(2); 2) <= 0.994137369, O(log(w+2)) raw-versus-completed collision-entropy gap and cap-M mixed-radix window laws"
+
+[[entry]]
+id = "GF-295"
+category = "limitation"
+reason = "Octal signed pricing packet of L + 4 sources saving seven while every proper subset saves zero (BA-140)"
+
+[[entry]]
+id = "GF-296"
+category = "representation_synthesis"
+reason = "Two-term lacunary-power discrepancy law and dyadic shell-rearrangement sensitivity of the second-order term (BA-142)"
+
+[[entry]]
+id = "GF-297"
+category = "representation_synthesis"
+reason = "Increment-doubling prefix recursion, counter law, carry-free tails and exact 2-adic ruler digit frequency for the sum of 1/(b^(c^n) - 1)"
+
+[[entry]]
+id = "GF-298"
+category = "target_constant"
+reason = "Reciprocal Fermat constant 1 - R_(2,2): simple nonnormality, disjunctivity with positive word frequencies, atomless measure and d-fold quotient tiling with D_inf / d"
+
+[[entry]]
+id = "GF-299"
+category = "representation_synthesis"
+reason = "Offline arithmetic research engine integration: exact adapters, certificate replay, snapshot ingestion, schema-2 migration and the Phase 43 discovery example"

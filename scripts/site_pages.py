@@ -833,8 +833,9 @@ def validate_tools(data, results):
         for rid in u.get("related", []):
             if rid not in reg:
                 errors.append(f"{TOOLS_TOML}: utility {u['id']} cites unknown result {rid}")
-        if u.get("code") and not (ROOT / u["code"]).is_file():
-            errors.append(f"{TOOLS_TOML}: utility {u['id']} cites missing file {u['code']}")
+        for field in ("code", "guide"):
+            if u.get(field) and not (ROOT / u[field]).is_file():
+                errors.append(f"{TOOLS_TOML}: utility {u['id']} cites missing file {u[field]}")
     for r in data["route"]:
         if r["mechanism"] not in ids | uids:
             errors.append(f"{TOOLS_TOML}: route cites unknown mechanism {r['mechanism']}")
@@ -890,7 +891,7 @@ def tools_page(results, base):
 <dt>Where it fails</dt><dd class="limits">{md_inline(u['fails'])}</dd>
 <dt>Example</dt><dd><span class="dim">{md_inline(u['example_input'].rstrip('.'))}.</span><br>{md_inline(u['example_result'])}</dd>
 </dl>
-<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(u.get('code', script), 'Script')} · {repo_link(note, 'Usage, mathematics and caveats')}</p>
+<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(u.get('code', script), 'Script')} · {repo_link(u.get('guide', note), 'Usage, mathematics and caveats')}</p>
 </section>""")
     route_rows = []
     for r in data["route"]:
@@ -999,6 +1000,8 @@ def tools_markdown(results):
         out.append(f"- **Where it fails.** {md_text(u['fails'])}")
         out.append(f"- **Example.** {md_text(u['example_input'].rstrip('.'))}. {md_text(u['example_result'])}")
         out.append(f"- [Script](../{u.get('code', script)})")
+        if u.get("guide"):
+            out.append(f"- [Usage, mathematics and caveats](../{u['guide']})")
         if u.get("related"):
             out.append("- **Related results.** " + " · ".join(md_text(r) for r in u["related"]))
         out.append("")

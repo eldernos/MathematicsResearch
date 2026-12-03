@@ -140,6 +140,23 @@ python3 scripts/research_tools.py synthesis templates
 - [Script](../scripts/representation_synthesis.py)
 - **Related results.** [CR-01](results.md#cr-01) · [SY-04](results.md#sy-04) · [OP-05](results.md#op-05) · [SY-15](results.md#sy-15) · [GF-198](results.md#gf-198) · [GF-199](results.md#gf-199) · [GF-200](results.md#gf-200) · [GF-203](results.md#gf-203) · [GF-206](results.md#gf-206) · [GF-207](results.md#gf-207) · [GF-213](results.md#gf-213) · [GF-214](results.md#gf-214) · [GF-216](results.md#gf-216) · [GF-217](results.md#gf-217) · [GF-222](results.md#gf-222) · [GF-224](results.md#gf-224) · [GF-227](results.md#gf-227) · [GF-231](results.md#gf-231) · [GF-232](results.md#gf-232) · [GF-233](results.md#gf-233) · [GF-235](results.md#gf-235) · [GF-236](results.md#gf-236) · [GF-240](results.md#gf-240) · [GF-244](results.md#gf-244) · [GF-245](results.md#gf-245) · [GF-249](results.md#gf-249) · [GF-252](results.md#gf-252) · [GF-254](results.md#gf-254) · [GF-258](results.md#gf-258) · [GF-263](results.md#gf-263) · [GF-264](results.md#gf-264) · [GF-265](results.md#gf-265) · [GF-266](results.md#gf-266) · [GF-267](results.md#gf-267) · [GF-269](results.md#gf-269) · [GF-270](results.md#gf-270) · [GF-272](results.md#gf-272) · [GF-273](results.md#gf-273) · [GF-274](results.md#gf-274) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [GF-281](results.md#gf-281)
 
+### Offline arithmetic research engine
+
+Which representations and digit laws can a bounded exact search certify?
+
+```sh
+python3 scripts/arithmetic_research_engine.py adapters
+```
+
+- **Input.** An exact JSON search domain, an exported certificate, or a sealed SQLite snapshot.
+- **It reports.** Exact identities, compatible Pareto frontiers, limiting laws, missing hypotheses, and checkpointed coverage.
+- **Guarantee.** Local replay recomputes integer and rational arithmetic and checks theorem hypotheses.
+- **Where it fails.** Classical constant digit laws and unsupported exceptional-prime rates remain open.
+- **Example.** Submit the Phase 42 frontier or Stern clock grid from the engine guide. Replays the D = 191 full-alphabet exclusion and finds exact Stern word laws.
+- [Script](../scripts/arithmetic_research_engine.py)
+- [Usage, mathematics and caveats](../docs/engine/README.md)
+- **Related results.** [GF-235](results.md#gf-235) · [GF-251](results.md#gf-251) · [GF-255](results.md#gf-255) · [GF-257](results.md#gf-257) · [GF-264](results.md#gf-264) · [GF-265](results.md#gf-265) · [GF-266](results.md#gf-266) · [GF-272](results.md#gf-272) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [GF-281](results.md#gf-281) · [GF-299](results.md#gf-299)
+
 ## Proof mechanisms
 
 13 mechanisms. Each states the inputs and assumptions that make its conclusion valid.

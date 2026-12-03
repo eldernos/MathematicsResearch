@@ -336,11 +336,11 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 *Project-specific terminology.* A block of later atoms whose subset sums, taken modulo a prime, hit every residue, so any pole at that prime can be cancelled by adding a bounded set of them.
 
-- **Definition.** The scalar bank theorem: for all sufficiently large primes *p* and every nonzero *B* mod *p*, the subset sums of *B*<sup>*m*</sup>/*m* over *H* ≤ *m* < 2*H* cover the entire field of *p* elements, with *H* = ⌈(log *p*)<sup>4</sup>(log log *p*)<sup>20</sup>⌉ ([GF-269](results.md#gf-269)). The earlier uniform subpower bank took *H* = ⌈*p*<sup>α</sup>⌉ for every fixed 0 < α < 1 ([GF-245](results.md#gf-245)).
+- **Definition.** The scalar bank theorem: for all sufficiently large primes *p* and every nonzero *B* mod *p*, the subset sums of *B*<sup>*m*</sup>/*m* over *H* ≤ *m* < 2*H* cover the entire field of *p* elements, with *H* = ⌈(log *p*)<sup>4</sup>(log log *p*)<sup>20</sup>⌉ ([GF-269](results.md#gf-269)). The earlier uniform subpower bank took *H* = ⌈*p*<sup>α</sup>⌉ for every fixed 0 < α < 1 ([GF-245](results.md#gf-245)). A Phase 43 elementary replacement gives the joint prime-power width ⌈*C*<sub>*S*,*A*</sub>(log *p*)<sup>4*S*+3</sup>(log log *p*)<sup>2</sup>⌉, hence the scalar width *O*((log *p*)<sup>7</sup>(log log *p*)<sup>2</sup>), with no Breuillard–Varjú, Dobrowolski or prime-number-theorem input ([GF-282](results.md#gf-282)).
 - **Why it matters here.** It is the arithmetic input that lets a group be completed: choose bank atoms so that the odd prime poles of the group sum cancel. Its width controls the completion deadline.
-- **Distinction.** ‘Bank’ names the covering lemma, not a data structure or a store of digits. The scalar proofs use Breuillard–Varjú and Dobrowolski as published inputs, and the bank concerns residues, not digit statistics.
+- **Distinction.** ‘Bank’ names the covering lemma, not a data structure or a store of digits. The analytic scalar width uses Breuillard–Varjú and Dobrowolski as published inputs (the elementary width does not), and the bank concerns residues, not digit statistics.
 - **Related terms.** [Completion deadline](#term-completion-deadline) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Selective localization](#term-selective-localization) · [Unfinished aggregate](#term-unfinished-aggregate)
-- **Results and records.** [GF-245](results.md#gf-245) · [GF-269](results.md#gf-269) · [GF-270](results.md#gf-270) · [BA-119](atlas/barriers.toml)
+- **Results and records.** [GF-245](results.md#gf-245) · [GF-269](results.md#gf-269) · [GF-270](results.md#gf-270) · [GF-282](results.md#gf-282) · [BA-119](atlas/barriers.toml)
 - **Notes.** [Bank proof (Phase 42)](../notes/phase42/w1-partitions-astra.md) · [Uniform subpower bank (Phase 41)](../notes/phase41/w1-partitions-astra.md)
 
 ### <a id="term-unfinished-aggregate"></a>Unfinished aggregate
@@ -364,10 +364,10 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 *Project-specific terminology.* Accounting for the carry that crosses each boundary between adjacent columns, so that carry totals telescope and source counts can be moved across shared boundaries.
 
 - **Definition.** The carry conservation law is written as a discrete derivative, so the net flux across column boundaries telescopes (the Lean declarations `discrete_boundary_flux` and `source_boundary_flux`). *Omitted-prime* boundary-flux transport moves the physical prime-mark counts of omitted primes across shared column boundaries using the true arrival stream *A*<sub>*j*</sub>, combined with high-moment sieve trimming and multi-scale wrapping-arc amplification ([GF-228](results.md#gf-228)).
-- **Why it matters here.** It improved the critical squarefree bound to *D*<sup>+</sup>(*E*<sup>∗</sup>(2); 2) ≤ 0.998422979 (Phase 40) and, with reflected-count recursion, to 0.994447110 (Phase 42), without assuming independence.
+- **Why it matters here.** It improved the critical squarefree bound to *D*<sup>+</sup>(*E*<sup>∗</sup>(2); 2) ≤ 0.998422979 (Phase 40) and, with reflected-count recursion, to 0.994447110 (Phase 42), to 0.994440814 on an independent replay and to 0.994137369 by directed shorter-path discrepancy transfer (Phase 43), without assuming independence.
 - **Distinction.** It is a counting-and-accounting technique for carries; it does not by itself decide the sign of κ − 1/2. The finite algebra is kernel-verified, while the sieve and amplification steps are paper proofs.
 - **Related terms.** [Carry seam](#term-carry-seam) · [Source-disjoint matching](#term-source-disjoint-matching) · [Terminal carry](#term-terminal-carry) · [Signed-digit pricing](#term-signed-digit-pricing)
-- **Results and records.** [GF-228](results.md#gf-228) · [GF-252](results.md#gf-252) · [GF-253](results.md#gf-253) · [GF-273](results.md#gf-273)
+- **Results and records.** [GF-228](results.md#gf-228) · [GF-252](results.md#gf-252) · [GF-253](results.md#gf-253) · [GF-273](results.md#gf-273) · [GF-282](results.md#gf-282) · [GF-294](results.md#gf-294)
 - **Notes.** [Boundary-flux generalization (Phase 41 checkpoint)](../notes/phase41/README.md) · [Critical squarefree proof](../notes/phase40/w1-critical-squarefree-astra.md)
 
 ### <a id="term-carry-seam"></a>Carry seam

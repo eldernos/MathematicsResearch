@@ -442,7 +442,7 @@ class DesignSystemTests(unittest.TestCase):
         results, _ = portal.load_registry()
         data = research_site.site_pages.load_tools()
         self.assertEqual(research_site.site_pages.validate_tools(data, results), [])
-        self.assertEqual(len(data["utility"]), 7)
+        self.assertEqual(len(data["utility"]), 8)
         self.assertEqual(len(data["mechanism"]), 13)
         md = research_site.site_pages.tools_markdown(results)
         self.assertEqual((research_site.ROOT / research_site.site_pages.TOOLS_MD).read_text(encoding="utf-8"), md)

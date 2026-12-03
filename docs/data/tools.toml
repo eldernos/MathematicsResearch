@@ -111,6 +111,21 @@ example_input = "`synthesis templates`, `synthesis explain K-LN2 --to T-N-CYCLOT
 example_result = "Lists all 32 canonical templates, exposes shortest open routes with missing obligations and barriers, certifies dyadic logarithm identities and combined rates (`log-identity`), 15-metric Pareto dominance (`log-pareto`), unpruned LP clearing-budget dual exclusions (`log-dual`), dyadic packet depth drops and two-term criteria (`dyadic-packet`), exact multi-clock quadratic *q*-series word frequencies in algebraic fields (`quadratic-word-law`), source-disjoint coupled signed-Lambert recoding savings (`coupled-recoding`), all-modulus Stern partial-sum residue densities (`stern-residues`), and Kempner–Mahler quotient discrepancy polygons and normality orders (`kempner-mahler`)."
 related = ["CR-01", "SY-04", "OP-05", "SY-15", "GF-198", "GF-199", "GF-200", "GF-203", "GF-206", "GF-207", "GF-213", "GF-214", "GF-216", "GF-217", "GF-222", "GF-224", "GF-227", "GF-231", "GF-232", "GF-233", "GF-235", "GF-236", "GF-240", "GF-244", "GF-245", "GF-249", "GF-252", "GF-254", "GF-258", "GF-263", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-272", "GF-273", "GF-274", "GF-277", "GF-278", "GF-281"]
 
+[[utility]]
+id = "arithmetic-research-engine"
+name = "Offline arithmetic research engine"
+question = "Which representations and digit laws can a bounded exact search certify?"
+command = "python3 scripts/arithmetic_research_engine.py adapters"
+code = "scripts/arithmetic_research_engine.py"
+guide = "docs/engine/README.md"
+input = "An exact JSON search domain, an exported certificate, or a sealed SQLite snapshot."
+reports = "Exact identities, compatible Pareto frontiers, limiting laws, missing hypotheses, and checkpointed coverage."
+guarantee = "Local replay recomputes integer and rational arithmetic and checks theorem hypotheses."
+fails = "Classical constant digit laws and unsupported exceptional-prime rates remain open."
+example_input = "Submit the Phase 42 frontier or Stern clock grid from the engine guide."
+example_result = "Replays the D = 191 full-alphabet exclusion and finds exact Stern word laws."
+related = ["GF-235", "GF-251", "GF-255", "GF-257", "GF-264", "GF-265", "GF-266", "GF-272", "GF-277", "GF-278", "GF-281", "GF-299"]
+
 # ---------------------------------------------------------------------------
 # Routing: from what a researcher has to the mechanism that may apply.
 
