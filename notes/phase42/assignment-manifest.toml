@@ -1,0 +1,28 @@
+# Phase 42 assignment manifest — Arithmetic Optimization, Intrinsic Transfer and Exploratory Discovery
+# Branch: research/phase-42-arithmetic-optimization
+# Cross-provider AI review is not independent human peer review.
+
+[meta]
+phase = 42
+branch = "research/phase-42-arithmetic-optimization"
+baseline_commit = "343979cae3cd25d5fc50e4895a34ef37505b59a2"
+baseline_full_gate_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+baseline_tree = "c507c813ace24019374a0ff49cb4bd1721d1a939"
+coordinator = "Gemini 4 Neon (antigravity, thought_level=high)"
+status = "in_progress"
+
+[[assignment]]
+id = "S0-Cleanup"
+stage = "Stage 0"
+provider = "antigravity"
+model = "gemini-4-neon"
+reasoning_effort = "high"
+status = "completed"
+deliverables = [
+  "docs/registry/GF.toml",
+  "docs/results.md",
+  "docs/atlas/barriers.toml",
+  "notes/phase42/assignment-manifest.toml",
+  "notes/phase42/research-ledger.md",
+  "notes/phase42/opportunistic-ledger.md",
+]
