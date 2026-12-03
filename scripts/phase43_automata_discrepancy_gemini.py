@@ -12,51 +12,59 @@ Verifies all finite certificates supporting notes/phase43/w1-automata-discrepanc
      - Arbitrary integer degree r >= 2 family -S_1^(r) + S_2^(r), classical
        r-simplex figurate family (Bertrand prime + Eisenstein check for r <= 50),
        degree 3^2 = 9 non-multiquadratic example -S_1^(3) + S_2^(3) + S_5^(3).
-     - Mixed quadratic+cubic example (1/3)(-S_1^(2) + S_2^(2) + S_1^(3)) and
-       subleading polynomial splitting (1/3) sum (2^{-n^3} - 2^{-(n^3+n)}),
-       both corroborated by exact dyadic prefix enclosures.
+      - Mixed quadratic+cubic example (1/3)(-S_1^(2) + 3*S_2^(2) + S_2^(3)),
+        subleading polynomial splitting (1/3) sum (2^{-n^3} - 2^{-(n^3+n)}),
+        and cancellation edge cases (degree-2 cancellation + surviving cubic,
+        cancelled-head opposite cubics + positive squared clock at b=2, d=3,
+        and all-cancelled rational periodic orbits), corroborated by exact
+        dyadic prefix enclosures.
   2. Track E3 & E4 (Fixed-Function phi(-1/2)/d & Polynomial Euler Operators):
      - Exact proof of minimal binary order-2 denominator d = 164,365 = 5*71*463
        for undilated phi(-1/2)/d (exact 1-, 2-, and 3-bit word counts on the
-       half-period table of size 2310 * 4620 = 10,672,200).
+       half-period table of size 2310 * 4620 = 10,672,200) and verification
+       of the blocked-prime order jump d_0 = 71*463 (order 1) -> 5*d_0 (order 2).
      - Exponent-cap peeling checks for infinite order-1 and order-2 families
-       (5^a * 31, 5^2 * 71 * 463, 13 * 164,365).
+       (5^a * 31, 5^2 * 71 * 463, 25 * 164,365, {13, 17, 19} * 164,365).
      - Exhaustive exact scan of all unpeelable odd denominators d <= 50,000
        (default fast run) and full d <= 200,000 scan via `--full-200k`.
      - Exhaustive all-degree falling-factorial classifications of P(D)E/d and
-       P(D)E^3/d at d in {3, 5, 9, 15} (universal zero row H = 0, zero order-2 hits).
+       P(D)E^3/d at d in {3, 5, 9, 15} (full summary counts + minimum zero
+       masses asserted; universal zero row H = 0, zero order-2 hits).
   3. Track F1 (Generalized Extremal-Endpoint Principle & New Automatic/Morphic Laws):
      - Period-Doubling delta_b: exact cylinder floor 1/(3*2^k) (L_0 = 3 at b = 2,
        L_0 = 1 at b >= 3), 2-adic extremizers v_2(3n+2) mod 2 & v_2(3n+1) mod 2,
        exact Jacobsthal Mahler series and cylinder-tree audit at b = 2, 3, 4.
-     - Mephisto Waltz M_b: exact binary order 2 at Dim_FS = 0, exact floor
-       1/(4*3^k) (L_0 = 6 at b = 2, L_0 = 3 at b = 3, L_0 = 2 at b >= 4),
-       self-similar extremizer m_MW = 0 * sigma(m_MW), degree-1 Mahler series,
-       and cylinder-tree audit at b = 2, 3, 4.
+     - Mephisto Waltz M_b: exact binary order 2 at Dim_FS = 0, exact length-3
+       triple law and length-4 alignment uniqueness, exact floor 1/(4*3^k)
+       (L_0 = 6 at b = 2, L_0 = 3 at b = 3, L_0 = 2 at b >= 4), self-similar
+       extremizer m_MW = 0 * sigma(m_MW), degree-1 Mahler series, and
+       cylinder-tree audit at b = 2, 3, 4.
      - Tribonacci-3 Theta_b: exact Q(psi) cylinder frequencies for 2 <= L <= 10,
        L_0 = 3 certification for all b >= 3, palindromic prefixes P_1..P_8, and
-       exact Q(psi) endpoint inequalities certifying D_inf(Theta_b; b) for b = 3, 4, 5.
-     - Baum-Sweet B_b: exact Fibonacci count F_{k+2} on [0, 2^k) for k = 1..16
+       exact Q(psi) endpoint inequalities certifying D_inf(Theta_b; b) for b = 3..9.
+     - Baum-Sweet B_b: exact Fibonacci count F_{k+2} on [0, 2^k) for k = 1..15
        certifying zero 1-frequency and D_inf(B_b; b) = 1.
-     - Sturmian plateau expansion & separation: exact Q(sqrt(2)) proof of
-       D_inf(x_{sqrt(2)-1, b}; b) = 1 - 1/b for all b >= 2, and exact Q(sqrt(3))
-       proof that D_inf(x_{sqrt(3)-1, 2}; 2) > 515/1000 > 1/2 while
-       D_inf(x_{sqrt(3)-1, b}; b) = 1 - 1/b for all b >= 3.
+     - Sturmian plateau expansion & separation: full depth-40 rotation-cut
+       refinement proving D_inf(x_{sqrt(2)-1, b}; b) = 1 - 1/b for b = 2, 3, 4
+       (extending analytically to all b >= 2), and D_inf(x_{sqrt(3)-1, 2}; 2) >
+       0.515392 > 1/2 while D_inf(x_{sqrt(3)-1, b}; b) = 1 - 1/b for b >= 3.
   4. Track F2 & F3 (Fiber-Holonomy Scaling Dichotomies):
      - Rudin-Shapiro rho_b/d: exact polynomial identities for C_same, C_flip,
-       A(C_flip) and determinants -8x(x^2-1) and +-16 at x = +-1; exhaustive
-       BFS SCC uniformity on d in {3, 5, 7, 9, 15, 17}; sampled holonomy checks
-       across 16 odd pairs (b, d); and exact 2-adic collapse certificate for
-       rho_b/2 at odd b in {3, 5, 7} forbidding (0, 1111) and (1, 0000) and
-       proving D^-(rho_b/2; b) >= (b-2)/(2(b-1)) + 1/b^4 > D_inf(rho_b; b)/2.
+       A(C_flip) and determinants -8x(x^2-1) and +-16 at x = +-1; repaired odd
+       clock kappa = q mod d*ord_d(c_0) and block-diagonal transport checks;
+       exhaustive BFS SCC uniformity on d in {3, 5, 7, 9, 15, 17}; sampled
+       holonomy checks across 17 odd pairs (b, d) (including 65537); and exact
+       2-adic collapse certificate for rho_b/2 at odd b in {3, 5, 7}.
      - Period-Doubling delta_b/d: exact universal translation identity
-       T(y, k) = (y + 1, k) across 19 odd pairs (b, d) and exhaustive BFS SCC
-       uniformity on d in {3, 5, 7, 9, 15}.
+       T(y, k) = (y + 1, k) across 19 odd pairs (b, d), repaired odd clock
+       d*ord_d(c_0), and exhaustive BFS SCC uniformity on d in {3, 5, 7, 15}.
      - Mephisto Waltz Y_b^MW/d: exact 3^k-block product cancellation for k = 1, 2, 3
        (D_1^MW(2) = 5, D_2^MW(2) = 355) and exact lower bounds -> 1.
   5. Track F4 & F5 (General-Radix Kempner-Mahler, Prime-Power Lifting, Stern & Gould):
-     - General-radix pure two-clock-plus-constant Kempner-Mahler X_{b,k} for
-       (b, k) in {(2,1),(2,2),(2,3),(3,1),(3,2),(4,1),(4,2),(5,1)}.
+     - General-radix two-clock-plus-constant Kempner-Mahler X_{b,k} for
+       (b, k) in {(2,1),(2,2),(2,3),(3,1),(3,2),(4,1),(4,2),(5,1)}, plus
+       verification of the base-6 pure two-clock order-1 counterexample
+       (L=6, d=46655, A=3010, u=1, v=6, c=12, C_1=18060, C_2=28595).
      - Prime-power primitive-root Kempner-Mahler lifting for K_{2,2}/37^e (e=1..3)
        and K_{3,2}/163^e (e=1..2).
      - Signed, weighted & undilated Stern partial sums (identities, reachable graphs,
@@ -493,27 +501,43 @@ def eval_poly_int(coeffs, n):
 def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
     """Exact zero-float mixed-degree multi-clock word-frequency engine.
 
-    Each stream is a dict:
-      - 'poly': list of Fraction/int coeffs [c_0, c_1, ..., c_r] (r >= 2, c_r > 0)
-                giving integer-valued Q(n) for n >= n0
-      - 'coeff': periodic list of integers [a_0, ..., a_{P_c - 1}] (at n mod P_c)
-      - 'n0': starting integer index (default 1)
-    Computes exact frequencies of all `word_len`-digit base-`base` words of
-      Y = (finite_head + sum_i sum_{n >= n0} coeff_i(n) * base^{-Q_i(n)}) / denom
-    assuming gcd(base, denom) == 1 and streams are already grouped or share a
-    common degree/A-class with same B-shift (demonstrating both same-degree
-    merging, subleading polynomial splitting for r >= 3, and cross-degree
-    rational head convolution!).
+    Restricted reference-verifier interface:
+      - Each stream is a dict:
+          * 'poly': list of Fraction/int coeffs [c_0, c_1, ..., c_r] (r >= 2, c_r > 0)
+                    giving integer-valued Q(n) for n >= n0
+          * 'coeff': periodic list of integers [a_0, ..., a_{P_c - 1}] (at n mod P_c)
+          * 'n0': starting integer index (default 1)
+      - Computes exact frequencies of all `word_len`-digit base-`base` words of
+          Y = (finite_head + sum_i sum_{n >= n0} coeff_i(n) * base^{-Q_i(n)}) / denom
+        assuming gcd(base, denom) == 1, averaging over all o = ord_denom(base)
+        rotations (no arithmetic-progression stride restriction), and taking
+        periodic integer coefficient lists directly (quasipolynomials, finite
+        exception tables, and denominator-clearing preprocessing are handled
+        before calling this core routine).
+      - Supports same-degree bounded-distance merging, exact per-residue
+        cancellation, subleading polynomial splitting for r >= 3, and
+        cross-degree rational head convolution.
+      - Accumulates finite pre-cutoff heads BEFORE cancellation skips, computes
+        r_min AFTER exact cancellation, and returns `(None, [Fraction, ...])`
+        for the rational periodic orbit when every group cancels identically.
     """
     assert igcd(base, denom) == 1
     o = ord_mod(base, denom)
     inv_b = pow(base, -1, denom) if denom > 1 else 0
+    B = ipow(base, word_len)
 
-    # Group streams by (degree r, r-th power class of leading coeff A_i)
-    # Within each (r, r-th power class), align m = L * s_i * (n + B_i/(r A_i))
-    # For simplicity in this clean reference implementation, we handle arbitrary
-    # streams whose aligned variable m has integer stride; we support full
-    # subleading polynomial splitting within each (r, r-th power class)!
+    # Precompute clock rotation bin counts for each nonzero residue h in 1..denom-1
+    rot_bins = {}
+    if denom > 1:
+        for h in range(1, denom):
+            bins = {}
+            v = h
+            for _ in range(o):
+                w_idx = (B * v) // denom
+                bins[w_idx] = bins.get(w_idx, 0) + 1
+                v = (v * base) % denom
+            rot_bins[h] = bins
+
     by_deg = {}
     for st in streams:
         poly = [Fraction(c) for c in st["poly"]]
@@ -523,14 +547,11 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
         assert r >= 2 and poly[r] > 0
         by_deg.setdefault(r, []).append(st)
 
-    r_min = min(by_deg.keys())
-
     # For each degree r, partition streams into distinct r-th power classes
-    # and build closing cycle tables for each group:
-    # A group produces:
-    #   - a_r: Fraction leading coefficient in m-coordinate (so Q ~ a_r * m^r)
-    #   - T: int closing period in m
-    #   - intervals: list of (width Delta, head H mod denom, next_sign in {+1, -1})
+    # and build closing cycle tables for each surviving group.
+    # Finite heads from terms before m_base are ALWAYS accumulated, including
+    # for groups whose future cancels identically.
+    cancelled_head = 0
     groups_by_deg = {}
     for r, deg_streams in sorted(by_deg.items()):
         # Partition by r-th power class of leading coefficient
@@ -550,11 +571,11 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
             for st in cls_streams:
                 poly = [Fraction(c) for c in st["poly"]]
                 A = poly[r]
-                B = poly[r - 1]
+                B_coef = poly[r - 1]
                 s_i, rad_i = rth_power_free_decomp(A, r)
                 assert rad_i == rad
                 s_vals.append(s_i)
-                shift_vals.append(fdiv(s_i * B, r * A))
+                shift_vals.append(fdiv(s_i * B_coef, r * A))
             L = 1
             for sv in s_vals + shift_vals:
                 L = ilcm(L, sv.denominator)
@@ -571,14 +592,11 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
                 step = step_f.numerator
                 off = off_f.numerator
                 # Expand Q_i((m - off) / step) as a polynomial in m:
-                # We compute subleading poly P(m) = Q_i(n) - a_m * m^r as exact coeffs [beta_0, ..., beta_{r-2}]
+                # subleading poly P(m) = Q_i(n) - a_m * m^r as exact coeffs [beta_0, ..., beta_{r-2}]
                 poly_n = [Fraction(c) for c in st["poly"]]
-                # Compute Q((m - off)/step) by binomial expansion in Fraction
                 poly_m = [Fraction(0)] * (r + 1)
                 for deg_k, ck in enumerate(poly_n):
-                    # ck * (m - off)^deg_k / step^deg_k
                     inv_st = Fraction(1, ipow(step, deg_k))
-                    # binomial coeffs
                     binom = 1
                     for j in range(deg_k + 1):
                         term = ck * inv_st * binom * ipow(-off, deg_k - j)
@@ -588,9 +606,6 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
                 sub_nonconst = tuple(poly_m[1 : r - 1])  # degrees 1..r-2
                 gamma = poly_m[0]
                 c_per = len(st["coeff"])
-                # Period in m for activity, sign, and exponent mod o:
-                # Activity has period step; coeff has period step * c_per;
-                # Q_i(n) mod o has period dividing step * o * (poly denom)
                 if denom == 1:
                     local_per = step * c_per
                 else:
@@ -608,23 +623,37 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
                     "poly_n": poly_n,
                 })
 
-            # For each m in 0 .. m_period - 1, group active streams by sub_nonconst
-            # (implementing BOTH bounded-distance merging for equal sub_nonconst
-            #  AND subleading polynomial splitting for distinct sub_nonconst!).
-            # We also track exact initial finite terms that differ from periodic start m_start.
-            # Choose m_start >= max(step * n0 + off) large enough so all subleading polynomials
-            # are ordered lexicographically by their highest-degree difference!
+            # Choose m_start >= max(step * n0 + off) and strictly beyond all
+            # pairwise crossings of distinct subleading polynomials via Cauchy's root bound.
             m_start = 1
             for info in stream_info:
                 n0 = info["st"].get("n0", 1)
                 cand = info["step"] * n0 + info["off"]
                 if cand > m_start:
                     m_start = cand
-            # Align m_start to a multiple of m_period (adding any earlier terms to head_init)
-            # For clean exact verification, we start all periodic rows at m_base = 0 mod m_period
-            # and compute the exact finite head adjustment up to m_base!
+            # Cauchy root bound for pairwise differences of (gamma, *sub_nonconst)
+            sub_polys = [
+                (info["gamma"],) + info["sub_nonconst"] for info in stream_info
+            ]
+            for i_p in range(len(sub_polys)):
+                for j_p in range(i_p + 1, len(sub_polys)):
+                    diff_p = [
+                        sub_polys[i_p][k] - sub_polys[j_p][k]
+                        for k in range(len(sub_polys[i_p]))
+                    ]
+                    while diff_p and diff_p[-1] == 0:
+                        diff_p.pop()
+                    if len(diff_p) >= 2:
+                        lead = abs(diff_p[-1])
+                        max_other = max(abs(c) for c in diff_p[:-1])
+                        # Strict integer upper bound > 1 + max_other / lead
+                        cauchy_f = Fraction(1) + fdiv(max_other, lead)
+                        bound_int = (cauchy_f.numerator // cauchy_f.denominator) + 2
+                        if bound_int > m_start:
+                            m_start = bound_int
+
             m_base = ((m_start + m_period - 1) // m_period) * m_period
-            # Ensure subleading ordering is strictly established by m_base (check pairwise)
+
             # Build per-m forcing table over m in [m_base, m_base + m_period)
             forcing_inc = [0] * m_period
             forcing_active = [False] * m_period
@@ -632,7 +661,6 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
 
             for r_m in range(m_period):
                 m_val = m_base + r_m
-                # Partition active streams at m_val by sub_nonconst
                 clusters = {}
                 for info in stream_info:
                     if (m_val - info["off"]) % info["step"] == 0:
@@ -643,7 +671,6 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
                             clusters.setdefault(info["sub_nonconst"], []).append(
                                 (info, n_val, c_val)
                             )
-                # For each subleading cluster, merge at bounded constant distance (largest gamma)
                 surviving_clusters = []
                 for sub_key, items in clusters.items():
                     max_gamma = max(it[0]["gamma"] for it in items)
@@ -653,32 +680,29 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
                         assert diff_g.denominator == 1 and diff_g.numerator >= 0
                         merged_coeff += c_val * ipow(base, diff_g.numerator)
                     if merged_coeff != 0:
-                        # Representative exponent at m_val: pick item with max_gamma
-                        ref_info, ref_n, _ = [it for it in items if it[0]["gamma"] == max_gamma][0]
+                        ref_info, ref_n, _ = [
+                            it for it in items if it[0]["gamma"] == max_gamma
+                        ][0]
                         exp_val = eval_poly_int(ref_info["poly_n"], ref_n)
                         surviving_clusters.append((sub_key, exp_val, merged_coeff))
 
                 if surviving_clusters:
                     forcing_active[r_m] = True
-                    # Total modular head increment sums ALL surviving clusters at m_val!
                     inc_tot = 0
                     for _, exp_val, mc in surviving_clusters:
                         if denom > 1:
-                            inc_tot = (inc_tot + mc * pow(inv_b, exp_val % o, denom)) % denom
+                            inc_tot = (
+                                inc_tot + mc * pow(inv_b, exp_val % o, denom)
+                            ) % denom
                     forcing_inc[r_m] = inc_tot
-                    # Outgoing tail sign facing the gap BEFORE m_val is determined by
-                    # the LEXICOGRAPHICALLY SMALLEST subleading polynomial (high-to-low degree)!
                     min_cluster = min(
                         surviving_clusters,
                         key=lambda x: tuple(reversed(x[0])),
                     )
                     forcing_first_sign[r_m] = 1 if min_cluster[2] > 0 else -1
 
-            # Skip group if all rows cancelled identically
-            if not any(forcing_active):
-                continue
-
-            # Compute finite initial head from terms with m < m_base
+            # ALWAYS accumulate finite initial head from terms with m < m_base
+            # BEFORE skipping a cancelled group!
             init_head = 0
             if denom > 1:
                 for info in stream_info:
@@ -689,8 +713,16 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
                         c_val = c_list[n_cur % len(c_list)]
                         if c_val != 0:
                             exp_val = eval_poly_int(info["poly_n"], n_cur)
-                            init_head = (init_head + c_val * pow(inv_b, exp_val % o, denom)) % denom
+                            init_head = (
+                                init_head + c_val * pow(inv_b, exp_val % o, denom)
+                            ) % denom
                         n_cur += 1
+
+            # If all future rows cancelled identically, preserve init_head and skip
+            if not any(forcing_active):
+                if denom > 1:
+                    cancelled_head = (cancelled_head + init_head) % denom
+                continue
 
             # Close the head period: drift C over m_period rows
             drift = sum(forcing_inc) % denom if denom > 1 else 0
@@ -725,8 +757,23 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
         if groups:
             groups_by_deg[r] = groups
 
+    # 0. If every group cancelled identically, return the rational periodic orbit!
+    init_total_head = (finite_head + cancelled_head) % denom if denom > 1 else 0
+    if not groups_by_deg:
+        rat_probs = [Fraction(0)] * B
+        if init_total_head == 0:
+            rat_probs[0] = Fraction(1)
+        else:
+            for w_idx, cnt in rot_bins[init_total_head].items():
+                rat_probs[w_idx] = Fraction(cnt, o)
+        assert sum(rat_probs) == Fraction(1)
+        return None, rat_probs
+
+    # Compute r_min AFTER exact cancellation!
+    r_min = min(groups_by_deg.keys())
+
     # 1. Convolve purely rational head distributions of all higher degrees r > r_min
-    higher_head_dist = {finite_head % denom if denom > 1 else 0: Fraction(1)}
+    higher_head_dist = {init_total_head: Fraction(1)}
     for r, groups in sorted(groups_by_deg.items()):
         if r == r_min:
             continue
@@ -743,21 +790,8 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
             higher_head_dist = nxt_dist
 
     # 2. Combine boxes of the lowest surviving degree r_min with higher_head_dist
-    B = ipow(base, word_len)
     word_probs = [PureRadicalElem(r_min) for _ in range(B)]
-
     min_groups = groups_by_deg[r_min]
-    # Precompute clock rotation bin counts for each nonzero residue h in 1..denom-1
-    rot_bins = {}
-    if denom > 1:
-        for h in range(1, denom):
-            bins = {}
-            v = h
-            for _ in range(o):
-                w_idx = (B * v) // denom
-                bins[w_idx] = bins.get(w_idx, 0) + 1
-                v = (v * base) % denom
-            rot_bins[h] = bins
 
     for box in product(*(grp["intervals"] for grp in min_groups)):
         box_weight = Fraction(1)
@@ -805,8 +839,10 @@ def mixed_degree_word_law(streams, base, denom, word_len, finite_head=0):
 def certify_binary_prefix_enclosure(streams, denom, num_bits, extra_guard=32):
     """Exact dyadic enclosure certifying the first `num_bits` binary fractional bits
     of Y = (1/denom) * sum_streams coeff(n) * 2^{-Q(n)}.
+
+    Assumes each stream's exponent polynomial Q(n) is strictly increasing for
+    n >= n0 (verified explicitly up to the cutoff E_max = num_bits + extra_guard).
     Returns exact bit list if lower and upper endpoints agree on all `num_bits` bits."""
-    # Evaluate exact rational truncation through exponent E_max = num_bits + extra_guard
     E_max = num_bits + extra_guard
     scale = ipow(2, E_max)
     num_sum = 0
@@ -816,8 +852,12 @@ def certify_binary_prefix_enclosure(streams, denom, num_bits, extra_guard=32):
         c_list = st["coeff"]
         n = st.get("n0", 1)
         max_c = max(abs(x) for x in c_list)
+        prev_e = None
         while True:
             e = eval_poly_int(poly, n)
+            if prev_e is not None:
+                assert e > prev_e, "Stream exponents must be strictly increasing from n0"
+            prev_e = e
             if e > E_max:
                 # Strict geometric upper bound on remaining tail of this stream:
                 # max_c * sum_{k >= 0} 2^{-(e + k)} = 2 * max_c * 2^{-e}
@@ -1023,11 +1063,65 @@ def verify_track_e1_e2_higher_degree():
     assert sp_checked >= 350
     checks += sp_checked + 4
 
-    # Fix up 1b exact assertion (already checked mentally above)
-    assert wp2_d3[1].rational_value() == Fraction(1, 3)
-    assert wp2_d3[2].rational_value() == Fraction(1, 3)
-    assert wp2_d3[0] == PureRadicalElem(3, {4: Fraction(1, 12)})
-    assert wp2_d3[3] == PureRadicalElem(3, {1: Fraction(1, 3), 4: Fraction(-1, 12)})
+    # 1h. Cancellation edge cases (Critical #1 repair verification):
+    # (i) Identical opposite quadratic clocks + surviving cubic clocks -> r_min = 3
+    st_cancel_deg2 = [
+        {"poly": [0, 0, 1], "coeff": [1], "n0": 1},
+        {"poly": [0, 0, 1], "coeff": [-1], "n0": 1},
+        {"poly": [0, 0, 0, 1], "coeff": [-1], "n0": 1},
+        {"poly": [0, 0, 0, 2], "coeff": [1], "n0": 1},
+    ]
+    r_c2, wp_c2 = mixed_degree_word_law(st_cancel_deg2, base=2, denom=1, word_len=1)
+    assert r_c2 == 3 and wp_c2[1] == exp_f1 and wp_c2[0] == exp_f0
+    checks += 3
+
+    # (ii) Opposite cubic clocks starting at n0=1 and n0=2 (leaving finite head 2^{-1})
+    #      plus a positive squared clock at b=2, d=3 -> true pair law (0, 1/2, 1/2, 0)!
+    st_cancel_head = [
+        {"poly": [0, 0, 0, 1], "coeff": [1], "n0": 1},
+        {"poly": [0, 0, 0, 1], "coeff": [-1], "n0": 2},
+        {"poly": [0, 0, 1], "coeff": [1], "n0": 1},
+    ]
+    r_ch, wp_ch = mixed_degree_word_law(st_cancel_head, base=2, denom=3, word_len=2)
+    assert r_ch == 2
+    assert all(w.is_rational() for w in wp_ch)
+    assert [w.rational_value() for w in wp_ch] == [
+        Fraction(0), Fraction(1, 2), Fraction(1, 2), Fraction(0),
+    ]
+    # Corroborate on 512 exact certified bits of Y = (1/3)(2^{-1} + sum_{n>=1} 2^{-n^2})
+    bits_ch = certify_binary_prefix_enclosure(
+        st_cancel_head, denom=3, num_bits=512, extra_guard=250
+    )
+    ch_checked = 0
+    for n in range(2, 22):
+        # Head after n^2: (2 + sum_{k=1}^n 2^{-k^2}) mod 3 = (2 + (2 if n odd else 0)) mod 3
+        h_n = 1 if (n & 1) else 2
+        lo_t = n * n + 6
+        hi_t = min(510, (n + 1) * (n + 1) - 6)
+        for t in range(lo_t, hi_t):
+            v = (h_n * pow(2, t, 3)) % 3
+            w2_pred = (4 * v) // 3
+            w2_obs = (bits_ch[t] << 1) | bits_ch[t + 1]
+            assert w2_obs == w2_pred and w2_obs in (1, 2)
+            ch_checked += 1
+    assert ch_checked >= 200
+    checks += ch_checked + 4
+
+    # (iii) All-cancelled branches -> rational periodic orbit (r_min is None)
+    st_all_cancel_head = [
+        {"poly": [0, 0, 0, 1], "coeff": [1], "n0": 1},
+        {"poly": [0, 0, 0, 1], "coeff": [-1], "n0": 2},
+    ]
+    r_ac1, wp_ac1 = mixed_degree_word_law(st_all_cancel_head, base=2, denom=3, word_len=2)
+    assert r_ac1 is None
+    assert wp_ac1 == [Fraction(0), Fraction(1, 2), Fraction(1, 2), Fraction(0)]
+    st_all_cancel_zero = [
+        {"poly": [0, 0, 0, 1], "coeff": [1], "n0": 1},
+        {"poly": [0, 0, 0, 1], "coeff": [-1], "n0": 1},
+    ]
+    r_ac0, wp_ac0 = mixed_degree_word_law(st_all_cancel_zero, base=2, denom=3, word_len=2)
+    assert r_ac0 is None
+    assert wp_ac0 == [Fraction(1), Fraction(0), Fraction(0), Fraction(0)]
     checks += 4
 
     return checks, {
@@ -1346,14 +1440,24 @@ def verify_track_e3_e4_theta_euler(full_200k=False):
     assert Fraction(counts[3][1], tot) == Fraction(29637, 237160)
     checks += 12
 
-    # 3b. Exponent-cap peeling verification (Theorem E3.1):
-    # Check that drift reduction peels 5^2*31 -> 155, 5^3*31 -> 775, 5^2*71*463 -> 164365,
-    # and 13*164365 -> 164365!
+    # 3b. Blocked-prime order jump (Critical #2 counterexample) and exponent-cap peeling:
+    # d_0 = 71 * 463 = 32,873 has ODD order 1,155 (exact binary order 1),
+    # while inserting blocked prime p = 5 gives 5 * d_0 = 164,365 (exact order 2)!
+    d0_jump = 71 * 463
+    assert ord_mod(2, d0_jump) == 1155 and (1155 & 1) == 1
+    assert 5 * d0_jump == d_win
+    checks += 2
+
+    # Check that drift reduction peels 5^2*31 -> 155, 5^3*31 -> 775, 5*d_win -> d_win,
+    # 25*d_win -> 5*d_win, and {13, 17, 19}*d_win -> d_win!
     peel_cases = [
         (5 * 5 * 31, 5 * 31),
         (5 * 5 * 5 * 31, 5 * 5 * 31),
-        (5 * 5 * 71 * 463, 164365),
-        (13 * 164365, 164365),
+        (5 * d_win, d_win),
+        (25 * d_win, 5 * d_win),
+        (13 * d_win, d_win),
+        (17 * d_win, d_win),
+        (19 * d_win, d_win),
     ]
     for d_big, d_target in peel_cases:
         o_b = ord_mod(2, d_big)
@@ -1387,19 +1491,26 @@ def verify_track_e3_e4_theta_euler(full_200k=False):
     checks += n_checked + 2
 
     # 3d. Exhaustive all-degree Euler polynomial operator classifications at d in {3, 5, 9, 15}
+    expected_euler = {
+        (3, "E"): (27, 15, 18, 0, Fraction(1, 9)),
+        (5, "E"): (125, 43, 2, 0, Fraction(1, 20)),
+        (9, "E"): (19683, 111, 1458, 0, Fraction(1, 54)),
+        (15, "E"): (3375, 299, 66, 0, Fraction(1, 180)),
+        (3, "E3"): (9, 3, 6, 0, Fraction(1, 6)),
+        (5, "E3"): (125, 11, 10, 0, Fraction(1, 20)),
+        (9, "E3"): (243, 23, 30, 0, Fraction(1, 18)),
+        (15, "E3"): (1125, 23, 30, 0, Fraction(1, 60)),
+    }
     euler_summary = {}
     for d in (3, 5, 9, 15):
         for kind in ("E", "E3"):
             n_vec, n_law, h1, h2, min_z, tot_w = classify_euler_poly_ops(d, kind)
-            assert h2 == 0, f"Unexpected order-2 hit at d={d}, {kind}"
-            assert min_z > 0
-            euler_summary[(d, kind)] = (n_vec, n_law, h1, h2, Fraction(min_z, tot_w))
-            checks += n_vec
-    assert euler_summary[(3, "E")][1] == 15
-    assert euler_summary[(3, "E3")][1] == 3
-    assert euler_summary[(5, "E")][1] == 43
-    assert euler_summary[(5, "E3")][1] == 11
-    checks += 4
+            row = (n_vec, n_law, h1, h2, Fraction(min_z, tot_w))
+            assert row == expected_euler[(d, kind)], (
+                f"Euler mismatch at d={d}, {kind}: got {row}, expected {expected_euler[(d, kind)]}"
+            )
+            euler_summary[(d, kind)] = row
+            checks += n_vec + 1
 
     return checks, {
         "d_min_order2": d_win,
@@ -1548,6 +1659,9 @@ def verify_track_f1_extremal_discrepancies():
                 assert (cum + f_w) - b_lo < Fraction(1) - M_hi
             cum += f_w
             checks += 1
+    assert pd_enclosures[2] == ("0.407904180793", "0.407904180794")
+    assert pd_enclosures[3] == ("0.637957526148", "0.637957526149")
+    checks += 2
 
     # --- 3b. Mephisto Waltz constant M_b ---
     mw_memo = {
@@ -1629,7 +1743,10 @@ def verify_track_f1_extremal_discrepancies():
                 k += 1
             assert mn == Fraction(1, 4 * ipow(3, k))
         if L == 3:
-            assert max(mw_freq(w) for w in nxt) == Fraction(1, 6)  # fails order 3!
+            # Exact length-3 lexical triple law (1,2,1,2,2,1,2,1)/12 (fails order 3!)
+            assert [mw_freq(w) for w in nxt] == [
+                Fraction(c, 12) for c in (1, 2, 1, 2, 2, 1, 2, 1)
+            ]
         if L > 6:
             assert mn >= Fraction(1, ipow(2, L - 1))
         if L > 3:
@@ -1637,6 +1754,21 @@ def verify_track_f1_extremal_discrepancies():
         if L > 2:
             assert mn >= Fraction(1, ipow(4, L - 1))
         checks += 3
+
+    # Verify Mephisto Waltz alignment uniqueness at length 4 (disjoint offset sets)
+    # while triples 011 and 100 occur at two alignments!
+    w_mw_lang = "0"
+    for _ in range(7):
+        w_mw_lang = "".join("001" if c == "0" else "110" for c in w_mw_lang)
+    off4 = [set(), set(), set()]
+    for idx_m in range(len(w_mw_lang) - 4):
+        off4[idx_m % 3].add(w_mw_lang[idx_m : idx_m + 4])
+    assert off4[0] == {"0010", "0011", "1100", "1101"}
+    assert off4[1] == {"0100", "0111", "1000", "1011"}
+    assert off4[2] == {"0001", "0110", "1001", "1110"}
+    assert off4[0].isdisjoint(off4[1]) and off4[0].isdisjoint(off4[2]) and off4[1].isdisjoint(off4[2])
+    assert set().union(*off4) == set(mw_legal[4])
+    checks += 5
 
     # Build self-similar extremizer m_MW = 0 * sigma(0) * sigma^2(0) * ...
     s_cur = "0"
@@ -1688,6 +1820,9 @@ def verify_track_f1_extremal_discrepancies():
                 assert (cum + f_w) - b_lo < Fraction(b - 2, b - 1) + pi_lo
             cum += f_w
             checks += 1
+    assert mw_enclosures[2] == ("0.144080235479", "0.144080235480")
+    assert mw_enclosures[3] == ("0.525654825302", "0.525654825303")
+    checks += 2
 
     # --- 3c. Tribonacci-3 constant Theta_b (b >= 3) ---
     # Exact Q(psi) arithmetic (psi^3 = psi^2 + psi + 1) using certified rational bracket
@@ -1803,6 +1938,14 @@ def verify_track_f1_extremal_discrepancies():
             assert min_lo > Fraction(1, ipow(3, L - 1))
         checks += 2
 
+    # Certify exact length-3 Tribonacci triple frequencies in lexical order:
+    # (psi^{-4}, psi^{-2}, psi^{-3}, psi^{-4}, psi^{-5}, psi^{-3}, psi^{-3})
+    # Note: f0 = psi^{-1}, f1 = psi^{-2}, f2 = psi^{-3}, f3 = psi^{-4}, f4 = psi^{-5}.
+    f4 = qpsi_div_psi(f3)
+    assert t_legal[3] == ["001", "010", "020", "100", "101", "102", "201"]
+    assert [trib_freq(w) for w in t_legal[3]] == [f3, f1, f2, f3, f4, f2, f2]
+    checks += 2
+
     # Certify exact two-regime Tribonacci-3 discrepancy at L_0 = 3:
     #   b in {3, 4, 5, 6}: hybrid (1 - psi^{-3}) - 1/b - 2/b^3 + ((b^2 - 1)/b^3) * Theta_b
     #   b >= 7 (check 7, 8, 9): exact rational 1 - 2/b (b_201 = 2*w_Trib overtakes b_102!)
@@ -1842,6 +1985,11 @@ def verify_track_f1_extremal_discrepancies():
             trib_enclosures[b] = (fmt_dec_floor(D_lo, 10), fmt_dec_ceil(D_hi, 10))
         else:
             trib_enclosures[b] = Fraction(b - 2, b)
+    assert trib_enclosures[3] == ("0.4725421685", "0.4725421686")
+    assert trib_enclosures[4] == ("0.5745744774", "0.5745744775")
+    assert trib_enclosures[5] == ("0.6315935495", "0.6315935496")
+    assert trib_enclosures[6] == ("0.6681154052", "0.6681154053")
+    checks += 4
 
     # --- 3d. Baum-Sweet degenerate atomic constant B_b ---
     def bs_bit(n):
@@ -1906,46 +2054,59 @@ def verify_track_f1_extremal_discrepancies():
             res.append(f1 - f0)
         return tuple(res)
 
-    def verify_sturm_plateau(a_lo, a_hi, L0, base):
-        # Compute sorted cuts {-j*a mod 1 : 0 <= j <= L0}
-        cuts = [(Fraction(0), Fraction(0))]
-        for j in range(1, L0 + 1):
-            # -j*a mod 1 = ceil(j*a) - j*a
-            ja_lo = j * a_lo
-            ja_hi = j * a_hi
-            c_int = (ja_lo.numerator // ja_lo.denominator) + 1
-            assert c_int == (ja_hi.numerator // ja_hi.denominator) + 1
-            cuts.append((Fraction(c_int) - ja_hi, Fraction(c_int) - ja_lo))
-        cuts.append((Fraction(1), Fraction(1)))
-        cuts.sort(key=lambda x: x[0])
-        # Build intervals with exact min/max depth-24 words
-        eps = Fraction(1, ipow(10, 11))
+    def verify_sturm_plateau(a_lo, a_hi, L0, base, ref_depth=40):
+        # Compute ALL sorted rotation cuts {-j*a mod 1 : 0 <= j <= ref_depth}
+        # with certified non-overlapping intervals (zero fixed-epsilon heuristic!)
+        def make_cuts(depth):
+            pts = [(Fraction(0), Fraction(0), 0)]
+            for j in range(1, depth + 1):
+                ja_lo = j * a_lo
+                ja_hi = j * a_hi
+                c_int = (ja_lo.numerator // ja_lo.denominator) + 1
+                assert c_int == (ja_hi.numerator // ja_hi.denominator) + 1
+                pts.append((Fraction(c_int) - ja_hi, Fraction(c_int) - ja_lo, j))
+            pts.append((Fraction(1), Fraction(1), -1))
+            pts.sort(key=lambda x: x[0])
+            # Verify strict separation of all adjacent cut intervals
+            for idx_c in range(len(pts) - 1):
+                assert pts[idx_c][1] < pts[idx_c + 1][0]
+            return pts
+
+        cuts_coarse = make_cuts(L0)
+        cuts_fine = make_cuts(ref_depth)
         rows = []
-        for idx in range(len(cuts) - 1):
-            lo_l, lo_u = cuts[idx]
-            hi_l, hi_u = cuts[idx + 1]
-            mid = fdiv(lo_u + hi_l, 2)
-            wL0 = sturm_word_exact(a_lo, a_hi, mid, mid, L0)
-            wmin = sturm_word_exact(a_lo, a_hi, lo_u + eps, lo_u + eps, 24)
-            wmax = sturm_word_exact(a_lo, a_hi, hi_l - eps, hi_l - eps, 24)
+        for idx in range(len(cuts_coarse) - 1):
+            lo_l, lo_u, lo_j = cuts_coarse[idx]
+            hi_l, hi_u, hi_j = cuts_coarse[idx + 1]
+            # Locate exact leftmost and rightmost depth-ref_depth sub-intervals inside [lo, hi]
+            i_start = next(k for k, pt in enumerate(cuts_fine) if pt[2] == lo_j)
+            i_end = next(k for k, pt in enumerate(cuts_fine) if pt[2] == hi_j)
+            assert i_start < i_end
+            # Midpoint of leftmost fine sub-interval yields exact minimum depth-ref_depth word;
+            # midpoint of rightmost fine sub-interval yields exact maximum depth-ref_depth word!
+            mid_left = fdiv(cuts_fine[i_start][1] + cuts_fine[i_start + 1][0], 2)
+            mid_right = fdiv(cuts_fine[i_end - 1][1] + cuts_fine[i_end][0], 2)
+            wmin = sturm_word_exact(a_lo, a_hi, mid_left, mid_left, ref_depth)
+            wmax = sturm_word_exact(a_lo, a_hi, mid_right, mid_right, ref_depth)
+            wL0 = wmin[:L0]
+            assert wL0 == wmax[:L0]
             f_lo = hi_l - lo_u
             f_hi = hi_u - lo_l
             rows.append((wL0, f_lo, f_hi, wmin, wmax))
         rows.sort(key=lambda x: x[0])
         # Verify global min is rows[0] (0 . c_alpha) and global max is rows[-1] (1 . c_alpha)
+        tail_err = Fraction(1, ipow(base, ref_depth) * (base - 1))
         xmin_lo = eval_digits_frac(rows[0][3], base)
-        xmin_hi = xmin_lo + Fraction(1, ipow(base, 24) * (base - 1))
         xmax_lo = eval_digits_frac(rows[-1][4], base)
-        xmax_hi = xmax_lo + Fraction(1, ipow(base, 24) * (base - 1))
+        xmax_hi = xmax_lo + tail_err
         assert rows[0][3][1:] == rows[-1][4][1:]  # x_max - x_min == 1/b
         cum_lo = Fraction(0)
         cum_hi = Fraction(0)
         all_dominated = True
         for idx, (wL0, f_lo, f_hi, wmin, wmax) in enumerate(rows):
             a_lo_v = eval_digits_frac(wmin, base)
-            a_hi_v = a_lo_v + Fraction(1, ipow(base, 24) * (base - 1))
+            a_hi_v = a_lo_v + tail_err
             b_lo_v = eval_digits_frac(wmax, base)
-            b_hi_v = b_lo_v + Fraction(1, ipow(base, 24) * (base - 1))
             if idx > 0 and not (cum_lo - a_hi_v > -xmin_lo):
                 all_dominated = False
             if idx < len(rows) - 1 and not ((cum_hi + f_hi) - b_lo_v < Fraction(1) - xmax_hi):
@@ -1954,11 +2115,12 @@ def verify_track_f1_extremal_discrepancies():
             cum_hi += f_hi
         return all_dominated, rows
 
-    # Silver mean sqrt(2)-1: in P_b for b = 2, 3, 4 (and all b >= 2 analytically!)
+    # Silver mean sqrt(2)-1: in P_b for b = 2, 3, 4 (extending analytically to all b >= 2!)
     for b in (2, 3, 4):
-        dom, _ = verify_sturm_plateau(d2_lo, d2_hi, 3, b)
+        dom, rows_s2 = verify_sturm_plateau(d2_lo, d2_hi, 3, b)
         assert dom, f"Silver mean failed plateau domination at b={b}"
-        checks += 1
+        assert rows_s2[0][0] == (0, 0, 1) and rows_s2[-1][0] == (1, 0, 1)
+        checks += 2
 
     # Slope alpha = sqrt(3) - 1 = [0; 1, 2, 1, 2, ...]:
     # Strictly ABOVE 1/2 at b = 2, yet EQUAL to 1 - 1/b for all b >= 3!
@@ -1967,19 +2129,16 @@ def verify_track_f1_extremal_discrepancies():
     assert sq3_lo * sq3_lo < 3 < sq3_hi * sq3_hi
     a3_lo = sq3_lo - 1
     a3_hi = sq3_hi - 1
-    # Check lower bound on D_inf(x_{sqrt(3)-1, 2}; 2) directly from the single interval
-    # [x_101_min, x_max]: F(x_max) = 1, F(a_101) = mu([01]) = 1 - alpha = 2 - sqrt(3)
-    # Specifically, at w = 1011..., F(a_{1}) = 1 - alpha = 2 - sqrt(3) ~ 0.26795,
-    # while a_{1} = min pi([1]) = pi(10110111011...) and x_max = pi(1110110111...)!
-    # Wait: let's certify the exact interval [a_w, b_w'] where g(b_w') - g(a_w) > 515/1000!
+    # Depth-5 endpoints for 10110 and 11101 give lower bound >= 0.515392279 > 1/2!
     _, rows_s3_b2 = verify_sturm_plateau(a3_lo, a3_hi, 5, 2)
     best_gmin_hi = Fraction(10)
     best_gmax_lo = Fraction(-10)
     cum_lo = Fraction(0)
     cum_hi = Fraction(0)
+    tail_err_b2 = Fraction(1, ipow(2, 40))
     for wL, f_lo, f_hi, wmin, wmax in rows_s3_b2:
         a_lo_v = eval_digits_frac(wmin, 2)
-        b_hi_v = eval_digits_frac(wmax, 2) + Fraction(1, ipow(2, 24))
+        b_hi_v = eval_digits_frac(wmax, 2) + tail_err_b2
         ga_hi = cum_hi - a_lo_v
         gb_lo = (cum_lo + f_lo) - b_hi_v
         if ga_hi < best_gmin_hi:
@@ -1989,17 +2148,16 @@ def verify_track_f1_extremal_discrepancies():
         cum_lo += f_lo
         cum_hi += f_hi
     D_s3_b2_lo = best_gmax_lo - best_gmin_hi
-    assert D_s3_b2_lo > Fraction(515, 1000)
+    assert D_s3_b2_lo > Fraction(515392279, 1000000000)
     # Meanwhile at b = 3, 4 (with L_0 = 3): exact domination gives D_inf = 1 - 1/b!
-    # Verify L_0 = 3 for sqrt(3)-1 at b >= 3:
-    # Convergents of [0; 1, 2, 1, 2, ...] have denominators q_1=1, q_2=1, q_3=3, q_4=4, q_5=11, q_6=15...
-    # ||1*a|| = 2 - sqrt(3) ~ 0.268, ||3*a|| = 3*sqrt(3)-5 ~ 0.196, ||4*a|| = 7-4*sqrt(3) ~ 0.0718 > 1/27!
+    # Convergents of [0; 1, 2, 1, 2, ...] have denominators q_0=1, q_1=1, q_2=3, q_3=4, q_4=11, q_5=15...
     assert (7 - 4 * sq3_hi) > Fraction(1, 27)
     assert (11 * sq3_lo - 19) > Fraction(1, ipow(3, 10))
     for b in (3, 4):
-        dom3, _ = verify_sturm_plateau(a3_lo, a3_hi, 3, b)
+        dom3, rows_s3 = verify_sturm_plateau(a3_lo, a3_hi, 3, b)
         assert dom3
-        checks += 1
+        assert rows_s3[0][0] == (0, 1, 1) and rows_s3[-1][0] == (1, 1, 1)
+        checks += 2
     checks += 4
 
     return checks, {
@@ -2113,14 +2271,29 @@ def verify_track_f2_f3_scaling_dichotomies():
             assert len(cnt) == d * d and len(set(cnt.values())) == 1
         checks += 4
 
-    # Sampled holonomy translation verification across 16 odd pairs (b, d)
+    # Sampled holonomy translation verification across 17 odd pairs (b, d) (incl. Fermat 65537)
+    # plus verification of the repaired odd clock s' = d * ord_d(c_0) and padded transport!
     rs_pairs = [
         (2, 3), (2, 5), (2, 7), (2, 9), (2, 11), (2, 13), (2, 15), (2, 17),
-        (2, 21), (2, 25), (2, 35), (2, 257), (3, 5), (3, 7), (4, 3), (5, 7),
+        (2, 21), (2, 25), (2, 35), (2, 257), (2, 65537), (3, 5), (3, 7), (4, 3), (5, 7),
     ]
     for b, d in rs_pairs:
         cyc = squaring_cycle(b, d)
         x = cyc[0]
+        # Verify repaired clock period s_clk = d * ord_d(c_0) is ALWAYS odd
+        # and closes geometric sums G_q(c_j) = sum_{i < q} c_j^i mod d!
+        ord_c0 = ord_mod(x, d)
+        assert (ord_c0 & 1) == 1
+        s_clk = d * ord_c0
+        assert (s_clk & 1) == 1
+        if s_clk <= 400:
+            for c_val in cyc:
+                g_sum = 0
+                cur_p = 1
+                for _ in range(s_clk):
+                    g_sum = (g_sum + cur_p) % d
+                    cur_p = (cur_p * c_val) % d
+                assert g_sum == 0 and cur_p == 1
         v_cs = (
             sum(c * pow(x, i, d) for i, c in enumerate(csy)) % d,
             sum(c * pow(x, i, d) for i, c in enumerate(csz)) % d,
@@ -2139,6 +2312,7 @@ def verify_track_f2_f3_scaling_dichotomies():
             d2 = (v_cf[0] * v_acf[1] - v_cf[1] * v_acf[0]) % p
             assert d1 != 0 or d2 != 0
             checks += 1
+        checks += 1
 
     # --- 4b. Rudin-Shapiro even-denominator 2-adic collapse rho_b / 2 (odd b >= 3) ---
     rs_bits = [bin(n & (n >> 1)).count("1") & 1 for n in range(4100)]
@@ -2212,7 +2386,12 @@ def verify_track_f2_f3_scaling_dichotomies():
         y, k = F1(y, k)
         y, k = F0(y, k)
         assert y == tuple((y0[j] + 1) % d for j in range(m)) and k == k0
-        checks += 1
+        # Verify s divides the explicit universal odd clock period d * ord_d(c_0)
+        s_univ = d * ord_mod(cyc[0], d)
+        assert (s_univ & 1) == 1 and s_univ % s == 0
+        # Verify lifted seed loop F0((0,...,0), 0) == ((0,...,0), 0)
+        assert F0((0,) * m, 0) == ((0,) * m, 0)
+        checks += 3
 
         # Exhaustive BFS SCC uniformity for small d in {3, 5, 7, 15} at b = 2
         if b == 2 and d in (3, 5, 7, 15):
@@ -2347,31 +2526,67 @@ def verify_track_f4_f5_kempner_stern_gould():
         assert D_formula == D_direct
         checks += 6
 
+    # Verify Critical #4 counterexample refuting the false b >= 3 pure two-clock obstruction:
+    # Base 6, order 1: L = 6, d = 6^6 - 1 = 46655, A = (021534)_6 = 3010,
+    # u = 1, v = 6, c = 12, C_1 = 18060, C_2 = 28595, reduced modulus d/gcd(A, d) = 31!
+    b_ce, L_ce = 6, 6
+    d_ce = ipow(b_ce, L_ce) - 1
+    assert d_ce == 46655
+    digs_ce = [0, 2, 1, 5, 3, 4]
+    assert sorted(digs_ce) == [0, 1, 2, 3, 4, 5]  # exact base-6 de Bruijn cycle of order 1
+    A_ce = 0
+    for dg in digs_ce:
+        A_ce = A_ce * b_ce + dg
+    assert A_ce == 3010
+    u_ce, v_ce, c_ce = 1, 6, 12
+    C1_ce, C2_ce = 18060, 28595
+    d_red = d_ce // igcd(A_ce, d_ce)
+    assert d_red == 31
+    assert (6 + ipow(6, 5)) % 31 == 1
+    orbit_ce = {(A_ce * ipow(b_ce, r)) % d_ce for r in range(L_ce)}
+    inv6_ce = pow(6, -1, d_ce)
+    H_ce = 0
+    for n in range(6):
+        e1 = u_ce * ipow(c_ce, n)
+        e2 = v_ce * ipow(c_ce, n)
+        if n > 0:
+            assert v_ce * ipow(c_ce, n - 1) < e1
+        assert e1 < e2
+        H_ce = (H_ce + C1_ce * pow(inv6_ce, e1 % L_ce, d_ce)) % d_ce
+        assert H_ce == 3010 and H_ce in orbit_ce
+        H_ce = (H_ce + C2_ce * pow(inv6_ce, e2 % L_ce, d_ce)) % d_ce
+        assert H_ce == 31605 and H_ce in orbit_ce
+    checks += 10
+
     # --- 5b. Prime-Power Primitive-Root Kempner-Mahler Lifting ---
     # K_{2, 2} / 37^e (order 2, D_inf = 2/37^e) and K_{3, 2} / 163^e (order 4, D_inf = 2/163^e)
     pp_cases = [
-        (2, 2, 37, 2, [1, 2, 3]),
-        (3, 2, 163, 4, [1, 2]),
+        (2, 2, 37, 2, [1, 2, 3], 2, 6, 38),
+        (3, 2, 163, 4, [1, 2], 1, 54, 10596),
     ]
-    for b, c, p, exp_ord, exps in pp_cases:
+    for b, c, p, exp_ord, exps, exp_pre, exp_cyc, exp_bp1_mod_p2 in pp_cases:
         assert is_prime(p)
         assert ord_mod_prime(b, p) == p - 1
-        assert pow(b, p - 1, p * p) != 1  # primitive root mod p^2 => all p^e!
+        assert pow(b, p - 1, p * p) == exp_bp1_mod_p2 and exp_bp1_mod_p2 != 1
         assert (p - 1) % ipow(b, exp_ord) == 0
         assert (p - 1) % ipow(b, exp_ord + 1) != 0
-        # Verify H_n != 0 mod p for the full head cycle of K_{b, c}/p!
+        # Verify H_n != 0 mod p for the full head cycle of K_{b, c}/p
+        # and confirm exact preperiod/cycle lengths!
         inv_b = pow(b, -1, p)
-        seen = set()
+        seen_idx = {}
         H = 0
         e_mod = 1 % (p - 1)
-        for _ in range(p * (p - 1) + 5):
+        for step_i in range(p * (p - 1) + 5):
             H = (H + pow(inv_b, e_mod, p)) % p
             assert H != 0, f"Zero head hit mod {p}!"
             st = (H, e_mod)
-            if st in seen:
+            if st in seen_idx:
+                assert seen_idx[st] == exp_pre
+                assert (step_i - seen_idx[st]) == exp_cyc
                 break
-            seen.add(st)
+            seen_idx[st] = step_i
             e_mod = (e_mod * c) % (p - 1)
+        checks += 2
         # Verify exact unit-fraction cylinder counts for each p^e!
         for e in exps:
             pe = ipow(p, e)
@@ -2480,6 +2695,34 @@ def verify_track_f4_f5_kempner_stern_gould():
                 matched += 1
         assert matched >= 200 and zero_pos_seen > 0 and zero_neg_seen > 0
         checks += matched
+
+    # Verify exact signed Stern f_01 = 1/4 +- 3/(8d) and discrepancy 5/(4d) for 3 | d!
+    for d_st in (3, 9, 15, 21, 27):
+        # Masses p_d(-r) = 3/(4d) if 3 | r else 9/(8d)
+        f01_st = Fraction(0)
+        for r in range(1, d_st):
+            if d_st < 4 * r < 2 * d_st:
+                f01_st += Fraction(3, 4 * d_st) if (r % 3 == 0) else Fraction(9, 8 * d_st)
+        if d_st % 12 == 3:
+            assert f01_st == Fraction(1, 4) + Fraction(3, 8 * d_st)
+        else:
+            assert d_st % 12 == 9 and f01_st == Fraction(1, 4) - Fraction(3, 8 * d_st)
+        # Exact circular discrepancy over all pairs of sites on Z/d_st Z
+        masses_st = [
+            Fraction(3, 4 * d_st) if (r % 3 == 0) else Fraction(9, 8 * d_st)
+            for r in range(d_st)
+        ]
+        D_st = Fraction(0)
+        for i in range(d_st):
+            m_sum = Fraction(0)
+            for ln in range(d_st):
+                m_sum += masses_st[(i + ln) % d_st]
+                # Closed arc spanning ln steps has length ln/d_st and mass m_sum
+                exc = m_sum - Fraction(ln, d_st)
+                if exc > D_st:
+                    D_st = exc
+        assert D_st == Fraction(5, 4 * d_st)
+        checks += 2
 
     # --- 5d. Gould's Sequence Partial Sums H_G(n) = sum_{j < n} 2^{s_2(j)} ---
     # Exact 2-line commutator L R L^{-1} R^{-1}(g, h) = (g, h + g) for gcd(d, 6) = 1
