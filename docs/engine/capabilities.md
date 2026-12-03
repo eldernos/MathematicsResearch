@@ -21,6 +21,8 @@ Use `adapters` to list the active checker names. In a direct or grid job, all nu
 
 ## Phase 43 discovery
 
+Phase 43 certificates identify the applicable GF entries for the word law, theta and Euler operators, increment-doubling, Legendre windows and the two logarithm replays. BA-139 is stored as a barrier for the binary Euler operator obstruction at denominator five. The theta `max_half_period` defaults to 200,000 and can be raised to 1,000,000. The Phase 44 receipt evaluates `d = 1001155` and `d = 1001755` with a cap of 250,000. [Phase 44 theta receipt](../../notes/phase44/theta-extension-receipt.json)
+
 The [example job](examples/phase43-discovery.json) runs all seven adapters through the existing `verify` job mode. Each adapter also accepts the existing `grid` mode. Submit the example and pass the returned job ID to `run` or `report`.
 
 ```sh
@@ -40,4 +42,4 @@ python -B scripts/arithmetic_research_engine.py report phase43.sqlite JOB
 
 Whole-value digit laws for the classical logarithms, π and general polylogarithms remain open. Denominator growth at unresolved exceptional primes and general staggered zero-target terminal bands still require additional estimates. BBP equality between distinct higher-order slot vectors requires a value-kernel theorem for that order. Gaussian branches outside the supported half-plane need a branch certificate. Equal-degree Stern clocks need a joint height law. General coincident, signed geometric or mixed Mahler clocks need a theorem that covers their combined residue process. Factorial, Padé, hypergeometric and arbitrary continued-fraction representation searches are outside the implemented grammars.
 
-A finite computed prefix, cost or exclusion is evidence for its stated finite claim. Asymptotic laws use the registered paper proofs and their assumptions. Cross-model review is not independent human peer review.
+A finite computed prefix, cost or exclusion is evidence for its stated finite claim. Asymptotic laws use the registered paper proofs and their assumptions. Cross-provider AI review is not independent human peer review.

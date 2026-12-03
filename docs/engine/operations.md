@@ -28,10 +28,10 @@ The usual Linux registry location is `~/.local/state/arithmetic-research-engine/
 - `interrupted` means the run stopped at or fell back to the last committed checkpoint.
 - `resource_limited` means a certificate, visit limit, worker failure, timeout, memory limit or SQLite allocation stopped the run.
 - `completed` means the whole specified domain was enumerated and the checker finished evaluating its candidates.
-- `domain_enumerated_unevaluated` means enumeration reached the end and some candidate evaluations hit a checker limit. `ops resume --retry-unevaluated` retries saved candidate positions. An intrinsic checker limit may still require narrower exact inputs or a revised checker. Legacy snapshots retain their old aggregate counts.
+- `domain_enumerated_unevaluated` means enumeration reached the end and some candidate evaluations hit a checker limit. `retry-incomplete` replays saved candidate inputs. Legacy snapshots retain their aggregate counts and, in schema 3, the saved candidate positions. `ops resume --retry-unevaluated` also handles those positions when using compatible checker sources.
 - `stale` means the coordinator identity could not be verified or its heartbeat expired. Resume atomically replaces an abandoned lease and fences the previous coordinator out of subsequent commits.
 
-A schema 1 or 2 snapshot can be read with `report`, `status`, `resources`, or a dashboard. Legacy incomplete rows map to `interrupted` with the original reason if available. Legacy complete rows are classified using their recorded coverage and evaluation counts. Use [migration and rollback](migration-and-rollback.md) for writable copies.
+A schema 1, 2, or 3 snapshot can be read with `report`, `status`, `resources`, `query`, or a dashboard. Legacy incomplete rows map to `interrupted` with the original reason if available. Legacy complete rows are classified using their recorded coverage and evaluation counts. Use [migration and rollback](migration-and-rollback.md) for writable copies.
 
 ## Budgets and automatic recovery
 
@@ -39,14 +39,28 @@ Reports show total memory, effective per-process memory, worker count, configure
 
 The coordinator and worker processes share the requested memory evenly after rounding down to whole MiB. One eighth of a process's allocation is reserved for serialized certificate output across an in-flight batch. An optional `--certificate-bytes` applies a lower exclusive ceiling. Each work unit receives an equal share of that batch allowance. A certificate overflow discards the uncommitted batch and retries its starting cursor with a smaller batch. At one unit, the coordinator commits a certificate chunk and its exact coefficient-tree rank together. On restart, the worker jumps past the committed prefix using integer subtree ranks. All committed chunks have the same mathematical witnesses, candidate IDs and frontier updates as the unconstrained search.
 
-An irreducible certificate stop reports the byte size and an increased `--certificate-bytes` value. A visit limit, timeout or SQLite allocation stop includes the relevant parameter. Use the generated `suggested_resume_command` from the report to continue from the last checkpoint. A timeout or lost worker during enumeration gets one fresh-pool retry. SQLite uses rollback journaling and reserves space for a journal and the stop receipt. OS traffic, report exports and detached logs use separate resources.
+An indivisible certificate stop records its exact input and exclusive byte requirement at the uncommitted rank. Use the generated `suggested_resume_command` to continue from the checkpoint. A timeout or lost worker during enumeration gets one fresh-pool retry. Visit, worker and SQLite limits that interrupt a whole unit leave its previous cursor intact.
+
+~~~sh
+python3 scripts/arithmetic_research_engine.py retry-incomplete research.sqlite --job JOB_ID \
+  --max-half-period 250000 --memory-mb 512 --certificate-budget-bytes 16777216
+~~~
+
+Theta evaluates up to 200,000 half-period rows by default. An exact input or an invocation can raise the cap as high as 1,000,000. The receipt records the needed and configured values. Retry updates the job's certificates, Pareto memberships and unresolved status as each receipt commits. If enumeration stopped on an indivisible certificate, a successful targeted retry makes the certificate available while the work-unit cursor stays at its prior checkpoint. Continue enumeration with `run` or `ops resume` and a sufficient budget. Use `--memory-mib` or `--memory-mb` for the total process budget in MiB. Use `--certificate-bytes` or `--certificate-budget-bytes` for the exclusive serialized output ceiling.
+
+## SQLite readers and journal modes
+
+`DELETE` is the default for a new database. A writable invocation preserves an existing journal mode unless it receives `--journal-mode delete` or `--journal-mode wal`. Prefer `DELETE` when the database is handed off as a single SQLite file after shutdown. A rollback journal is transient and a reader can briefly delay a writer's commit. `status`, `report`, `query`, the dashboard, `ops ps` and `ops export-report` use read-only connections. Reports use a read transaction so coverage and candidates come from the same committed state. Use `ARITHMETIC_SQLITE_BUSY_TIMEOUT_MS` to override the default 15,000 ms wait per lock attempt. Lock or busy errors receive up to three additional attempts with delays of 25, 50 and 100 ms. `ops ps --clean` and dashboard `--recover-journal` opt into recovery separately.
+
+WAL can let long-running read transactions coexist with commits on local storage. Choose it explicitly when querying busy jobs, and allow disk headroom for `-wal` and `-shm`. Long readers pin committed WAL frames and can make the coordinator stop at its last checkpoint when the allowance cannot fit another batch. Graceful shutdown and `snapshot` attempt a truncate checkpoint. A pinned reader can defer truncation. The `snapshot` command still produces a transaction-consistent, sealed DELETE-mode copy from committed pages, including the committed WAL frames. An immutable import refuses journal sidecars. `ops export-report` keeps the source read-only and exports logical data over a single read snapshot per input database.
 
 ## Dashboards and consolidated reports
 
 ~~~sh
 python3 scripts/arithmetic_research_engine.py dashboard research.sqlite JOB_ID --port 8765
+python3 scripts/arithmetic_research_engine.py query research.sqlite --job JOB_ID
 python3 scripts/arithmetic_research_engine.py ops dashboards
 python3 scripts/arithmetic_research_engine.py ops export-report research.sqlite others.sqlite --out handoff
 ~~~
 
-Dashboards listen on `127.0.0.1`. The listing includes each listener's PID, verified identity, port, database and job. Use `ops dashboards --clean` to drop stale local registrations. Expand **Search resources and resume command** to inspect the coordinator and its checkpoint. The export writes `handoff.json` and `handoff.md` at new paths. It includes statuses, enumeration and evaluation coverage, resources, Pareto frontier memberships and resume commands for each input database.
+Dashboards listen on `127.0.0.1`. Expand **Search resources and resume command** to inspect the checkpoint or **Unresolved candidate evaluations** to read exact inputs and resource receipts. The live dashboard links to full objective rankings on demand. The export writes `handoff.json` and `handoff.md` at new paths with coverage, resource use, unresolved candidate identities, Pareto memberships and exact objective rankings. Automated consumers can use `query` to produce the same analysis for one job or the entire database.

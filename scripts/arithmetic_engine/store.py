@@ -7,18 +7,30 @@ from pathlib import Path
 import sqlite3
 from time import time_ns
 
+from .analysis import coverage, rankings
 from .ingest import readonly
 from .migration import SCHEMA_VERSION, migrate, schema_version
 from .resources import MIB, resource_report, resume_command
 from .runtime import SECOND, assess, heartbeat_expired, stale_reason
+from .search import UNEVALUATED
+from .sqlite_access import checkpoint, connect, snapshot
 from .verifier import digest, encode
 
-UNEVALUATED = "incomplete candidate evaluation:"
 RESUMABLE = {"queued", "paused", "interrupted", "resource_limited", "stale", "domain_enumerated_unevaluated"}
 
 
 class DiskBudget(ValueError):
     """An existing database cannot fit under the configured SQLite page ceiling."""
+
+
+def incomplete_records(db, identity, *, unresolved=True):
+    if schema_version(db) < 4:
+        return []
+    condition = "AND retry_status <> 'resolved'" if unresolved else ""
+    return [dict(row, input_json=json.loads(row["input_json"]),
+                 required_resource_json=json.loads(row["required_resource_json"]))
+            for row in db.execute(f"""SELECT * FROM incomplete_evaluations WHERE job_id=? {condition}
+                ORDER BY work_unit_index, length(sub_rank), sub_rank""", (identity,))]
 
 
 def terminal_status(stats):
@@ -34,12 +46,13 @@ def runtime_identity(path, job, record):
                 managed=command.get("managed", False))
 
 
-def job_record(db, path, identity, *, inspect=True):
+def job_record(db, path, identity, *, inspect=True, include_incomplete=True):
     row = db.execute("SELECT * FROM jobs WHERE id=?", (identity,)).fetchone()
     if row is None:
         raise ValueError("unknown search job")
     job = dict(row, config=json.loads(row["config"]), source=json.loads(row["source"]), stats=json.loads(row["stats"]))
-    runtime = db.execute("SELECT * FROM job_runtime WHERE job=?", (identity,)).fetchone() if schema_version(db) == 3 else None
+    version = schema_version(db)
+    runtime = db.execute("SELECT * FROM job_runtime WHERE job=?", (identity,)).fetchone() if version >= 3 else None
     settings = {}
     job.update(sub_offset=0, sub_visits=0, stop_reason=None, coordinator_pid=None, coordinator_host=None,
                coordinator_run_id=None, coordinator_started_at=None, last_heartbeat_at=None, last_committed_at=None,
@@ -84,7 +97,17 @@ def job_record(db, path, identity, *, inspect=True):
     job["domain_enumerated"] = job["cursor"] == job["total"]
     job["evaluation_completed"] = job["domain_enumerated"] and terminal_status(job["stats"]) == "completed"
     job["resources"] = resource_report(path, settings, job["config"])
+    job["resources"]["journal_mode"] = db.execute("PRAGMA journal_mode").fetchone()[0]
+    if include_incomplete:
+        job["incomplete_evaluations"] = incomplete_records(db, identity)
+        if version >= 3:
+            captured = {(row["work_unit_index"], row["sub_rank"]) for row in job["incomplete_evaluations"]}
+            job["legacy_deferred_evaluations"] = [dict(work_unit_index=unit, sub_rank=rank, failure_reason=reason)
+                for unit, rank, reason in db.execute("SELECT work_unit,rank,outcome FROM deferred_evaluations WHERE job=?",
+                                                    (identity,)) if (unit, rank) not in captured]
     job["sub_offset_exact"] = str(job["sub_offset"])
+    job["pruned_by_theorem"] = {key.split(":", 1)[1]: value for key, value in job["stats"].items()
+                                if key.startswith("pruned_by_theorem:")}
     job["suggested_resume_command"] = (
         resume_command(path, job, retry=job["cursor"] == job["total"])
         if job["status"] in RESUMABLE else None)
@@ -123,22 +146,31 @@ def dominates(left, right):
 
 
 class Store:
-    def __init__(self, path, disk_mib=None, *, read_only=False):
+    def __init__(self, path, disk_mib=None, *, read_only=False, journal_mode=None):
         self.path = Path(path).resolve()
-        self.db = readonly(self.path) if read_only else sqlite3.connect(self.path)
+        self.db = readonly(self.path) if read_only else connect(self.path)
         self.db.row_factory = sqlite3.Row
+        self.read_only = read_only
+        self.wal_ceiling = None
         try:
             if read_only:
                 if not 1 <= schema_version(self.db) <= SCHEMA_VERSION:
                     raise ValueError("unsupported database schema")
                 return
             self.db.execute("PRAGMA foreign_keys = ON")
+            self.journal_mode = self.db.execute("PRAGMA journal_mode").fetchone()[0]
+            if journal_mode is not None:
+                if journal_mode not in {"delete", "wal"}:
+                    raise ValueError("journal mode requires delete or wal")
+                if journal_mode != self.journal_mode:
+                    if self.db.execute(f"PRAGMA journal_mode = {journal_mode}").fetchone()[0] != journal_mode:
+                        raise ValueError(f"SQLite could not switch to {journal_mode} journal mode")
+                    self.journal_mode = journal_mode
             if disk_mib is not None:
                 self.configure_disk(disk_mib)
             self.db.execute("PRAGMA temp_store = MEMORY")
-            mode = self.db.execute("PRAGMA journal_mode").fetchone()[0]
-            if mode != "delete":
-                raise ValueError("engine database must use SQLite DELETE journal mode")
+            if self.journal_mode == "wal":
+                self.db.execute("PRAGMA cache_spill = OFF")
             migrate(self.db)
         except BaseException:
             self.db.close()
@@ -150,6 +182,9 @@ class Store:
     def __exit__(self, *exc):
         self.db.close()
 
+    def checkpoint(self):
+        return checkpoint(self.db)
+
     def configure_disk(self, disk_mib, reserve=0):
         page = self.db.execute("PRAGMA page_size").fetchone()[0]
         # Reserve room for SQLite's rollback journal, headers and stop records.
@@ -159,6 +194,28 @@ class Store:
             minimum = ((used + reserve + 1) * 3 * page + MIB - 1) // MIB
             raise DiskBudget("Existing SQLite pages exceed this invocation's disk allowance.", minimum)
         self.db.execute(f"PRAGMA max_page_count = {pages}")
+        if self.journal_mode == "wal":
+            # One transaction can add at most one frame per page with spill disabled.
+            frame_bytes = pages * (page + 24) + 32
+            # The WAL index grows in 32 KiB blocks covering roughly 4,000 frames.
+            shm_bytes = (2 + disk_mib * MIB // ((page + 24) * 4_000)) * 32 * 1024
+            stop_bytes = (reserve + 2) * (page + 24)
+            self.wal_ceiling = (disk_mib, disk_mib * MIB - pages * page - frame_bytes - shm_bytes - stop_bytes)
+            self.db.execute(f"PRAGMA journal_size_limit = {max(0, self.wal_ceiling[1])}")
+
+    def begin_publish(self):
+        self.db.execute("BEGIN IMMEDIATE")
+        if self.wal_ceiling is not None:
+            budget, ceiling = self.wal_ceiling
+            wal = Path(str(self.path) + "-wal")
+            if wal.exists() and wal.stat().st_size > ceiling:
+                self.db.rollback()
+                self.checkpoint()
+                self.db.execute("BEGIN IMMEDIATE")
+                if wal.exists() and wal.stat().st_size > ceiling:
+                    self.db.rollback()
+                    raise DiskBudget("WAL frames are pinned by another connection; retry after it releases its snapshot.",
+                                     budget + 1)
 
     @staticmethod
     def job_id(domain, source, execution_hash):
@@ -166,21 +223,27 @@ class Store:
 
     def add_job(self, domain, source, execution_hash):
         identity = self.job_id(domain, source, execution_hash)
+        self.begin_publish()
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO jobs(id,config,source,priority,total) VALUES(?,?,?,?,?)",
                             (identity, encode(domain.spec), encode(source), domain.priority, domain.count))
         return identity
 
     def job(self, identity, *, inspect=True):
-        return job_record(self.db, self.path, identity, inspect=inspect)
+        if not inspect:
+            return job_record(self.db, self.path, identity, inspect=False, include_incomplete=False)
+        with snapshot(self.db):
+            return job_record(self.db, self.path, identity)
 
     def jobs(self, pending=False):
-        jobs = [self.job(row[0]) for row in self.db.execute("SELECT id FROM jobs ORDER BY priority DESC,rowid")]
+        with snapshot(self.db):
+            jobs = [job_record(self.db, self.path, row[0], include_incomplete=False)
+                    for row in self.db.execute("SELECT id FROM jobs ORDER BY priority DESC,rowid")]
         return [{key: value for key, value in job.items() if key not in {"config", "source", "stats"}}
                 for job in jobs if not pending or job["status"] in RESUMABLE]
 
     def coordinator(self, identity):
-        if schema_version(self.db) == SCHEMA_VERSION:
+        if schema_version(self.db) >= 3:
             row = self.db.execute("SELECT * FROM job_runtime WHERE job=?", (identity,)).fetchone()
             if row and row["coordinator_run_id"]:
                 return runtime_identity(self.path, identity, row)
@@ -225,6 +288,7 @@ class Store:
                     (encode({"message": reason}), identity, run_id, row["last_heartbeat_at"]))
 
     def heartbeat(self, identity, run_id, settings):
+        self.begin_publish()
         with self.db:
             changed = self.db.execute("""UPDATE job_runtime SET last_heartbeat_at=?, resources=?
                 WHERE job=? AND coordinator_run_id=? AND status='running'""",
@@ -232,11 +296,26 @@ class Store:
         if not changed:
             raise ValueError("coordinator no longer owns this job")
 
-    def stop(self, identity, run_id, status, reason, detail):
+    def stop(self, identity, run_id, status, reason, detail, *, failure=None):
+        self.db.execute("BEGIN IMMEDIATE")
         with self.db:
-            self.db.execute("""UPDATE job_runtime SET status=?, stop_reason=?, detail=?, last_heartbeat_at=?
+            changed = self.db.execute("""UPDATE job_runtime SET status=?, stop_reason=?, detail=?, last_heartbeat_at=?
                 WHERE job=? AND coordinator_run_id=? AND status='running'""",
-                (status, reason, encode(detail) if detail else None, time_ns(), identity, run_id))
+                (status, reason, encode(detail) if detail else None, time_ns(), identity, run_id)).rowcount
+            if changed and failure is not None:
+                unit, candidate = failure
+                self.record_failure(identity, unit, candidate)
+
+    def record_failure(self, identity, unit, candidate, status="pending"):
+        rank = str(candidate["rank"]) if candidate["rank"] is not None else None
+        adapter, spec = candidate["adapter"], candidate["input_json"]
+        self.db.execute("""INSERT INTO incomplete_evaluations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ON CONFLICT DO UPDATE SET failure_reason=excluded.failure_reason,
+            error_type=excluded.error_type, required_resource_json=excluded.required_resource_json,
+            retry_status=excluded.retry_status, stats_key=excluded.stats_key""",
+            (identity, unit, rank, digest([adapter, spec]), adapter, encode(spec), candidate["label"],
+             candidate["failure_reason"], candidate["error_type"], encode(candidate["required_resource_json"]),
+             time_ns(), status, candidate["stats_key"]))
 
     def update_frontier(self, certificate):
         identity, adapter = certificate["id"], certificate["adapter"]
@@ -287,7 +366,7 @@ class Store:
 
     def publish(self, identity, start, batches, *, run_id=None, previous_offset=0, next_offset=0, next_visits=0,
                 settings=None, deferred=()):
-        self.db.execute("BEGIN IMMEDIATE")
+        self.begin_publish()
         with self.db:
             job = self.job(identity, inspect=False)
             if (job["cursor"] != start or job["sub_offset"] != previous_offset
@@ -298,9 +377,16 @@ class Store:
             for counts, results in batches:
                 stats.update(counts)
                 self.add_job_results(identity, stats, results)
-            self.db.executemany("INSERT INTO deferred_evaluations VALUES(?,?,?,?)",
-                                ((identity, unit, str(rank), reason) for unit, rank, reason in deferred))
             end = start + len(batches) - bool(next_offset)
+            self.db.execute("""UPDATE incomplete_evaluations SET retry_status='resolved'
+                WHERE job_id=? AND stats_key IS NULL AND retry_status <> 'resolved'
+                AND (work_unit_index < ? OR (work_unit_index = ? AND
+                    (length(sub_rank),sub_rank) <= (?,?)))""",
+                (identity, end, end, len(str(next_offset)), str(next_offset)))
+            for unit, candidate in deferred:
+                self.record_failure(identity, unit, candidate)
+                self.db.execute("INSERT INTO deferred_evaluations VALUES(?,?,?,?)",
+                                (identity, unit, str(candidate["rank"]), candidate["stats_key"]))
             status = "complete" if end == job["total"] else "incomplete_search"
             self.db.execute("UPDATE jobs SET cursor=?, stats=?, status=?, detail=NULL WHERE id=?",
                             (end, encode(stats), status, identity))
@@ -336,27 +422,31 @@ class Store:
             yield row[0], int(row[1]), row[2]
 
     def publish_retry(self, identity, run_id, unit, rank, old_outcome, counts, results, deferred):
-        self.db.execute("BEGIN IMMEDIATE")
+        self.begin_publish()
         with self.db:
             job = self.job(identity, inspect=False)
             if job["coordinator_run_id"] != run_id or job["status"] != "running":
                 raise ValueError("coordinator no longer owns this job")
             if deferred:
-                outcome = deferred[0][1]
+                failure = deferred[0]
+                self.record_failure(identity, unit, failure, "failed")
+                outcome = failure["stats_key"]
                 if outcome != old_outcome:
                     self.db.execute("UPDATE deferred_evaluations SET outcome=? WHERE job=? AND work_unit=? AND rank=?",
                                     (outcome, identity, unit, str(rank)))
             else:
                 self.db.execute("DELETE FROM deferred_evaluations WHERE job=? AND work_unit=? AND rank=?",
                                 (identity, unit, str(rank)))
+                self.db.execute("""UPDATE incomplete_evaluations SET retry_status='resolved' WHERE job_id=?
+                    AND work_unit_index=? AND sub_rank IS ?""", (identity, unit, str(rank) if rank is not None else None))
             stats = Counter(job["stats"])
-            stats[old_outcome] -= 1
-            if not stats[old_outcome]:
-                del stats[old_outcome]
-            counts = {key: value for key, value in counts.items()
-                      if key in {"verified", "candidates with missing hypotheses"} or
-                      key.startswith((UNEVALUATED, "mathematical rejection:", "unsupported operation:", "invalid "))}
-            stats.update(counts)
+            if old_outcome is not None:
+                stats[old_outcome] -= 1
+                if not stats[old_outcome]:
+                    del stats[old_outcome]
+                stats.update({key: value for key, value in counts.items()
+                              if key in {"verified", "candidates with missing hypotheses"} or
+                              key.startswith((UNEVALUATED, "mathematical rejection:", "unsupported operation:", "invalid "))})
             self.add_job_results(identity, stats, results)
             self.db.execute("UPDATE jobs SET stats=? WHERE id=?", (encode(stats), identity))
             now = time_ns()
@@ -369,7 +459,26 @@ class Store:
             raise ValueError("unknown candidate")
         return json.loads(record[0])
 
-    def report(self, identity, limit, *, include_config=False, include_frontier=False):
+    def query(self, limit, *, identity=None):
+        with snapshot(self.db):
+            if identity is None:
+                rows = self.db.execute("SELECT certificate FROM candidates")
+                jobs = self.db.execute("SELECT id,config,cursor,total FROM jobs ORDER BY id").fetchall()
+            else:
+                rows = self.db.execute("""SELECT c.certificate FROM job_candidates j JOIN candidates c
+                    ON c.id=j.candidate WHERE j.job=?""", (identity,))
+                jobs = self.db.execute("SELECT id,config,cursor,total FROM jobs WHERE id=?", (identity,)).fetchall()
+                if not jobs:
+                    raise ValueError("unknown search job")
+            analysis = rankings(rows, limit)
+            analysis["coverage"] = {key: coverage(json.loads(config), cursor, total) for key, config, cursor, total in jobs}
+            return analysis
+
+    def report(self, identity, limit, *, include_config=False, include_frontier=False, include_analysis=True):
+        with snapshot(self.db):
+            return self.snapshot_report(identity, limit, include_config, include_frontier, include_analysis)
+
+    def snapshot_report(self, identity, limit, include_config, include_frontier, include_analysis):
         job = self.job(identity)
         if not include_config:
             del job["config"]
@@ -392,7 +501,7 @@ class Store:
             highlights.append(dict(id=certificate["id"], label=label, adapter=certificate["adapter"],
                                    target=certificate["input"].get("target"), status=result["status"],
                                    frontiers=frontiers, orders=[row["order"] for row in result.get("marginals", ())],
-                                   theorem_ids=result["theorem_ids"], missing_hypotheses=result["missing_hypotheses"],
+                                   theorem_ids=result.get("theorem_ids", []), missing_hypotheses=result.get("missing_hypotheses", []),
                                    **{key: result[key] for key in ("precision_bits", "finite_window", "rho",
                                                                    "limiting_discrepancy", "off_exceptional_rate_nats_per_native_index",
                                                                    "exact_normality_order", "exact_word_uniformity_order",
@@ -407,4 +516,6 @@ class Store:
                     FROM frontier f JOIN job_candidates j ON f.candidate=j.candidate
                     WHERE j.job=? ORDER BY f.scope,f.candidate""", (identity,))
             ]
+        if include_analysis:
+            report["analysis"] = self.query(limit, identity=identity)
         return report

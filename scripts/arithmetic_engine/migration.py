@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 TABLES = ("jobs", "candidates", "job_candidates", "frontier")
 PROVENANCE = (
     """CREATE TABLE ingestion_sources (
@@ -37,6 +37,7 @@ def migrate(db):
     with db:
         version = schema_version(db)
         sql = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+        sql, receipts = sql.split("-- Candidate receipts (schema 4).", 1)
         base, operational = sql.split("-- Operational state (schema 3). Original checkpoint rows retain their legacy shape.", 1)
         if version == 0:
             if db.execute("SELECT 1 FROM sqlite_schema WHERE type='table'").fetchone():
@@ -55,6 +56,11 @@ def migrate(db):
             for statement in operational.split(";"):
                 if statement.strip():
                     db.execute(statement)
+            version = 3
+        if version == 3:
+            for statement in receipts.split(";"):
+                if statement.strip():
+                    db.execute(statement)
             db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         elif version != SCHEMA_VERSION:
             raise ValueError("unsupported database schema")
@@ -65,9 +71,14 @@ def rollback(db, target=1):
     db.execute("BEGIN IMMEDIATE")
     with db:
         version = schema_version(db)
-        if target not in (1, 2) or not target < version <= SCHEMA_VERSION:
+        if target not in (1, 2, 3) or not target < version <= SCHEMA_VERSION:
             raise ValueError("rollback requires a newer supported database schema")
-        if version == 3:
+        if version == 4:
+            if (db.execute("SELECT 1 FROM job_runtime WHERE status='running'").fetchone()
+                    or db.execute("SELECT 1 FROM incomplete_evaluations WHERE retry_status <> 'resolved'").fetchone()):
+                raise ValueError("rollback requires stopped coordinators and resolved candidate receipts")
+            db.execute("DROP TABLE incomplete_evaluations")
+        if version >= 3 and target < 3:
             if (db.execute("SELECT 1 FROM job_runtime WHERE sub_offset <> '0' OR status='running'").fetchone()
                     or db.execute("SELECT 1 FROM deferred_evaluations LIMIT 1").fetchone()):
                 raise ValueError("rollback requires stopped coordinators, whole work-unit checkpoints, and no deferred receipts")

@@ -15,6 +15,7 @@ from uuid import uuid4
 
 from .resources import ENGINE, LIMIT_FLAGS, RUN_DEFAULTS
 from .runtime import Registry, assess
+from .sqlite_access import snapshot
 from .store import RESUMABLE, Store
 
 
@@ -64,7 +65,7 @@ def public_record(record):
 
 
 def search_record(record, *, inspect=True):
-    with Store(record["db"], read_only=True) as store:
+    with Store(record["db"], read_only=True) as store, snapshot(store.db):
         identity = store.coordinator(record["job"])
         if not identity or any(identity[key] != record.get(key) for key in identity):
             raise ValueError("registry entry does not match the job's coordinator")
@@ -174,6 +175,8 @@ def run_command(args, registry, path, job, validate_run):
             command.extend((LIMIT_FLAGS[key], str(value)))
     if args.retry_unevaluated:
         command.append("--retry-unevaluated")
+    if args.journal_mode:
+        command.extend(("--journal-mode", args.journal_mode))
     if args.quiet:
         command.append("--quiet")
     return command
@@ -190,7 +193,7 @@ def launch(args, registry, output, validate_run):
     spec = Path(args.spec_or_job)
     if spec.is_file():
         domain = Domain(read(spec))
-        with Store(path, args.disk_mib or RUN_DEFAULTS["disk_mib"]) as store:
+        with Store(path, args.disk_mib or RUN_DEFAULTS["disk_mib"], journal_mode=args.journal_mode) as store:
             identity = store.add_job(domain, source_record(), execution_hash())
             job = store.job(identity)
     else:
@@ -252,9 +255,8 @@ def resume(args, registry, output, validate_run):
 def export_report(databases, out, output):
     reports = []
     for path in databases:
-        with Store(path, read_only=True) as store:
-            store.db.execute("BEGIN")
-            reports.append(dict(database=str(path.resolve()), jobs=[
+        with Store(path, read_only=True) as store, snapshot(store.db):
+            reports.append(dict(database=str(path.resolve()), analysis=store.query(5), jobs=[
                 store.report(job["id"], 5, include_frontier=True) for job in store.jobs()]))
     base = out.with_suffix("") if out.suffix in {".json", ".md"} else out
     json_path, markdown_path = (Path(str(base) + suffix) for suffix in (".json", ".md"))
@@ -272,6 +274,14 @@ def export_report(databases, out, output):
                           f"- Pareto memberships: {len(job['pareto_frontier'])}"))
             if job["detail"]:
                 lines.append(f"- Detail: {job['detail']['message']}")
+            analysis = job["analysis"]
+            lines.extend((f"- Candidates with positive usable windows: {analysis['positive_usable_post_clearing_window_count']}",
+                          "", "#### Objective rankings and benchmark comparisons", "", "```json",
+                          json.dumps(analysis, indent=2, sort_keys=True), "```"))
+            if job["incomplete_evaluations"] or job["legacy_deferred_evaluations"]:
+                lines.extend(("", "#### Unresolved evaluations", "", "```json", json.dumps({
+                    "candidates": job["incomplete_evaluations"], "legacy_positions": job["legacy_deferred_evaluations"]},
+                    indent=2, sort_keys=True), "```"))
             lines.extend(("", "#### Resources", "", "```json",
                           json.dumps(job["resources"], indent=2, sort_keys=True), "```"))
             if job["pareto_frontier"]:

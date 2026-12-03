@@ -118,7 +118,7 @@ def engine_invocation(record, argv):
         elif entry != ENGINE.parent / "arithmetic_engine/dashboard.py":
             return False
         return len(args) >= 2 and (cwd / args[0]).resolve() == Path(record["db"]) and args[1] == record["job"]
-    if kind != "search" or entry != ENGINE or len(args) < 2 or args[0] != "run":
+    if kind != "search" or entry != ENGINE or len(args) < 2 or args[0] not in {"run", "retry-incomplete"}:
         return False
     if (cwd / args[1]).resolve() != Path(record["db"]):
         return False

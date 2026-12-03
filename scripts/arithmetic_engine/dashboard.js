@@ -236,6 +236,19 @@ function render(data) {
   }
   $("resume-command").textContent = work.suggested_resume_command || "";
   $("resume-command").hidden = !work.suggested_resume_command;
+  const failures = work.incomplete_evaluations || [];
+  const legacyFailures = work.legacy_deferred_evaluations || [];
+  $("incomplete").hidden = failures.length + legacyFailures.length === 0;
+  $("incomplete-summary").textContent = `Unresolved candidate evaluations (${failures.length + legacyFailures.length})`;
+  $("incomplete-entries").replaceChildren(...[...failures, ...legacyFailures].map(row => {
+    const item = document.createElement("li");
+    const rank = row.sub_rank == null ? "" : `, rank ${row.sub_rank}`;
+    const identity = row.input_exact ? ` ${row.adapter} ${row.input_exact}` : "";
+    const resources = row.required_resource_exact ? ` ${row.required_resource_exact}` : "";
+    item.textContent = `Work unit ${row.work_unit_index}${rank}. ${row.failure_reason}.${identity}${resources}`;
+    return item;
+  }));
+  $("objective-analysis").hidden = !data.has_live_analysis;
   points = data.points;
   segments = data.segments;
   updateList();

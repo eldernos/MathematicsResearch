@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "d": 1001155,
+      "exact_normality_order": 1,
+      "factorization": [
+        5,
+        200231
+      ],
+      "half_period": 200230,
+      "half_period_drift": 0,
+      "local_orders": [
+        4,
+        100115
+      ],
+      "order_ceiling": 3,
+      "oriented_sites": 80184105800,
+      "oriented_zero_rows": [
+        1,
+        1
+      ],
+      "radix_order": 400460,
+      "word_counts": {
+        "1": [
+          40092052900,
+          40092052900
+        ],
+        "2": [
+          20046186636,
+          20045866264,
+          20045866264,
+          20046186636
+        ],
+        "3": [
+          10023233480,
+          10022953156,
+          10022913108,
+          10022953156,
+          10022953156,
+          10022913108,
+          10022953156,
+          10023233480
+        ]
+      }
+    },
+    {
+      "d": 1001755,
+      "exact_normality_order": 1,
+      "factorization": [
+        5,
+        200351
+      ],
+      "half_period": 200350,
+      "half_period_drift": 0,
+      "local_orders": [
+        4,
+        100175
+      ],
+      "order_ceiling": 3,
+      "oriented_sites": 80280245000,
+      "oriented_zero_rows": [
+        2,
+        2
+      ],
+      "radix_order": 400700,
+      "word_counts": {
+        "1": [
+          40140122500,
+          40140122500
+        ],
+        "2": [
+          20070421884,
+          20069700616,
+          20069700616,
+          20070421884
+        ],
+        "3": [
+          10035451364,
+          10034970520,
+          10034730096,
+          10034970520,
+          10034970520,
+          10034730096,
+          10034970520,
+          10035451364
+        ]
+      }
+    }
+  ],
+  "order_evidence": "Paper proof",
+  "table_evidence": "Finite certificate",
+  "theorem_ids": [
+    "GF-290"
+  ]
+}

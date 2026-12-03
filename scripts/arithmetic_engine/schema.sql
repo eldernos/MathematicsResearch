@@ -60,3 +60,22 @@ CREATE TABLE deferred_evaluations (
     outcome TEXT NOT NULL,
     PRIMARY KEY (job, work_unit, rank)
 ) WITHOUT ROWID;
+
+-- Candidate receipts (schema 4).
+CREATE TABLE incomplete_evaluations (
+    job_id TEXT NOT NULL REFERENCES jobs(id),
+    work_unit_index INTEGER NOT NULL,
+    sub_rank TEXT,
+    candidate_key TEXT NOT NULL,
+    adapter TEXT NOT NULL,
+    input_json TEXT NOT NULL,
+    label TEXT,
+    failure_reason TEXT NOT NULL,
+    error_type TEXT NOT NULL,
+    required_resource_json TEXT NOT NULL,
+    recorded_at INTEGER NOT NULL,
+    retry_status TEXT NOT NULL CHECK (retry_status IN ('pending', 'resolved', 'failed')),
+    stats_key TEXT
+);
+CREATE UNIQUE INDEX incomplete_by_position ON incomplete_evaluations(job_id, work_unit_index, COALESCE(sub_rank, ''));
+CREATE INDEX incomplete_by_status ON incomplete_evaluations(job_id, retry_status, work_unit_index);

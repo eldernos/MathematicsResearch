@@ -6,16 +6,18 @@ import shlex
 import sys
 from types import SimpleNamespace
 
+from .discovery import MAX_THETA_HALF_PERIOD
+
 MIB = 1 << 20
 RUN_DEFAULTS = dict(workers=1, memory_mib=512, disk_mib=256, batch=16, max_tasks=None, visit_limit=200_000,
-                    seconds_per_batch=300, certificate_bytes=None)
+                    seconds_per_batch=300, certificate_bytes=None, max_half_period=None)
 LIMIT_FLAGS = {key: "--" + key.replace("_", "-") for key in RUN_DEFAULTS}
 ENGINE = Path(__file__).resolve().parent.parent / "arithmetic_research_engine.py"
 _job_handle = None
 
 
 def resource_settings(args, effective_batch=None, recoveries=0, subdivisions=0):
-    settings = {key: getattr(args, key) for key in RUN_DEFAULTS}
+    settings = {key: getattr(args, key, default) for key, default in RUN_DEFAULTS.items()}
     batch = args.batch if effective_batch is None else effective_batch
     process_bytes = memory_budget(args.memory_mib // (args.workers + 1))
     output_bytes = process_bytes // 8
@@ -40,11 +42,11 @@ def resource_report(path, settings, config):
         limits.update(bounds.get("evaluation", {}))
         limits.update({key: bounds[key] for key in ("support", "coefficient_bound", "coefficients", "orders")
                        if key in bounds})
-        limits.update({key: bounds.get("fixed", {})[key] for key in ("max_cutoff", "N", "requested_order")
+        limits.update({key: bounds.get("fixed", {})[key] for key in ("max_cutoff", "N", "requested_order", "max_half_period")
                        if key in bounds.get("fixed", {})})
         if config["mode"] == "log":
             limits.setdefault("max_cutoff", 512)
-    effective = settings or resource_settings(SimpleNamespace(**RUN_DEFAULTS))
+    effective = dict(resource_settings(SimpleNamespace(**RUN_DEFAULTS)), **settings)
     return dict(effective, settings_source="last_invocation" if settings else "defaults",
                 database_bytes=sum(sizes.values()), database_files_bytes=sizes,
                 disk_headroom_bytes=max(0, effective["disk_budget_bytes"] - sum(sizes.values())),
@@ -59,6 +61,17 @@ def resume_command(path, job, *, retry=False):
     overrides = {key: settings[key] for key in RUN_DEFAULTS if key in settings and settings[key] is not None}
     overrides.pop("max_tasks", None)
     overrides.update((job["detail"] or {}).get("resume_overrides", {}))
+    unresolved = job.get("incomplete_evaluations", ())
+    if retry and unresolved:
+        half_periods = [row["required_resource_json"].get("half_period", 0) for row in unresolved]
+        cap = max(half_periods, default=0)
+        if 0 < cap <= MAX_THETA_HALF_PERIOD:
+            args = ["python3", str(ENGINE), "retry-incomplete", str(Path(path).resolve()), "--job", job["id"],
+                    "--max-half-period", str(max(cap, overrides.get("max_half_period", 0)))]
+            for key in ("memory_mib", "disk_mib", "certificate_bytes", "seconds_per_batch"):
+                if key in overrides:
+                    args.extend((LIMIT_FLAGS[key], str(overrides[key])))
+            return shlex.join(args)
     args = ["python3", str(ENGINE), "ops", "resume", str(Path(path).resolve()), "--job", job["id"]]
     for key, value in overrides.items():
         args.extend((LIMIT_FLAGS[key], str(value)))

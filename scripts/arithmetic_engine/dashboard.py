@@ -18,7 +18,9 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from arithmetic_engine.runtime import Registry, record_identity
-from arithmetic_engine.store import job_record
+from arithmetic_engine.sqlite_access import connect, snapshot
+from arithmetic_engine.store import Store, job_record
+from arithmetic_engine.verifier import encode
 
 JOINT = "asymptotic/binary-joint/total=limsup enclosure/depth=limsup enclosure/odd=limit enclosure"
 ASSETS = {"/": ("dashboard.html", "text/html"), "/dashboard.css": ("dashboard.css", "text/css"),
@@ -60,6 +62,9 @@ def job_info(db, path, identity):
     work = job_record(db, path, identity)
     del work["config"], work["source"]
     work["unique"] = db.execute("SELECT count(*) FROM job_candidates WHERE job=?", (identity,)).fetchone()[0]
+    for candidate in work["incomplete_evaluations"]:
+        candidate["input_exact"] = encode(candidate["input_json"])
+        candidate["required_resource_exact"] = encode(candidate["required_resource_json"])
     return work
 
 
@@ -118,9 +123,10 @@ def worker_status(path, job):
 
 class Dashboard:
     def __init__(self, database, job, reference=None, run_state=None, *, recover_journal=False):
-        mode = "rw" if recover_journal else "ro"
         self.database = database.resolve()
-        self.uri = self.database.as_uri() + f"?mode={mode}"
+        if recover_journal:
+            with closing(connect(self.database, mode="rw")) as recover:
+                recover.execute("SELECT name FROM sqlite_schema LIMIT 1").fetchone()
         self.job = job
         self.reference = reference
         self.run_state = run_state
@@ -128,14 +134,12 @@ class Dashboard:
         self.last_row = 0
 
     def connection(self):
-        db = sqlite3.connect(self.uri, uri=True, timeout=0.4)
+        db = connect(self.database, mode="ro")
         db.row_factory = sqlite3.Row
-        db.execute("PRAGMA query_only=ON")
         return db
 
     def snapshot(self):
-        with closing(self.connection()) as db:
-            db.execute("BEGIN")
+        with closing(self.connection()) as db, snapshot(db):
             status = job_info(db, self.database, self.job)
             rows, reference_rows = read_rows(db, self.job, self.last_row, self.reference)
         # Parse the certificates and update the projection after releasing SQLite's read lock.
@@ -159,11 +163,16 @@ class Dashboard:
         projected = project(self.search_points + references)
         visible = {p["id"]: p for p in self.search_points + references}
         return {"job": self.job, "progress": status, "worker": worker_status(self.run_state, status),
+                "has_live_analysis": True,
                 "captured_at": datetime.now(timezone.utc).isoformat(),
                 "search_frontier": len(self.search_points), "projection_catching_up": len(rows) == READ_BATCH,
                 "segments": {"search": segments(self.search_points),
                              "combined": segments([p for p in visible.values() if p["id"] in projected])},
                 "points": [point_json(p, projected, search_projection) for p in visible.values()]}
+
+    def analysis(self):
+        with Store(self.database, read_only=True) as store:
+            return store.query(10)
 
     def publish(self, path):
         """Publish one atomic, self-contained view of a committed checkpoint."""
@@ -210,7 +219,7 @@ class PublishedDashboard:
 
     def snapshot(self):
         result = self.read()["frontier"]
-        return dict(result, worker=worker_status(self.run_state, result["progress"]))
+        return dict(result, has_live_analysis=False, worker=worker_status(self.run_state, result["progress"]))
 
     def certificate(self, identity):
         return self.read()["certificates"].get(identity)
@@ -243,6 +252,9 @@ def make_handler(dashboard):
                 if self.path == "/api/frontier":
                     self.respond(HTTPStatus.OK, "application/json",
                                  json.dumps(dashboard.snapshot(), allow_nan=False).encode("utf-8"))
+                    return
+                if self.path == "/api/analysis" and isinstance(dashboard, Dashboard):
+                    self.respond(HTTPStatus.OK, "application/json", json.dumps(dashboard.analysis()).encode("utf-8"))
                     return
                 match = re.fullmatch(r"/api/certificate/([0-9a-f]{64})", self.path)
                 if match:

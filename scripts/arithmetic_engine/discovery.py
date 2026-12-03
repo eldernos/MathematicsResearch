@@ -49,12 +49,40 @@ def exact_order(law, base, width):
     return None, width
 
 
-def phase43_result(spec, *hypotheses, finite=False, missing=(), **witness):
-    """Use the existing certificate envelope for Wave I results awaiting registry IDs."""
+PHASE43_THEOREMS = {
+    "mixed-degree-word-law": ["GF-289"],
+    "phi-undilated-order": ["GF-290"],
+    "euler-poly-operator": ["GF-290"],
+    "increment-doubling": ["GF-297", "GF-298"],
+    "legendre-window": ["GF-284"],
+    "ln2-transition-menu": ["GF-283"],
+    "ln2-twelve-node-endpoint": ["GF-283"],
+}
+MAX_THETA_HALF_PERIOD = 1_000_000
+DEFAULT_THETA_HALF_PERIOD = 200_000
+
+
+class EvaluationLimit(toolbox.SearchLimit):
+    def __init__(self, message, resources):
+        super().__init__(message, resources)
+        self.required_resources = resources
+
+    def __str__(self):
+        return self.args[0]
+
+
+def phase43_result(adapter, spec, *hypotheses, finite=False, missing=(), scope=None, **witness):
     return dict(status="exact_finite_arithmetic_result" if finite else "asymptotic_result_certified",
                 mathematical_evidence="Finite certificate" if finite else "Paper proof",
-                parameters=spec, theorem_ids=[], verified_hypotheses=list(hypotheses),
+                parameters=spec, theorem_ids=PHASE43_THEOREMS[adapter], verified_hypotheses=list(hypotheses),
+                scope_kind=scope or ("finite_measurement" if finite else "asymptotic_limit"),
                 missing_hypotheses=list(missing), **witness)
+
+
+def phase43_candidate(adapter, spec, reason):
+    record = candidate(spec, reason, scope_kind="open")
+    record["theorem_ids"] = PHASE43_THEOREMS[adapter]
+    return record
 
 
 def mixed_clock_cycle(streams, base, d, order, degree, radical):
@@ -82,8 +110,10 @@ def mixed_clock_cycle(streams, base, d, order, degree, radical):
             cutoff = max(cutoff, 2 + max(abs(x) for x in difference[:-1]) // abs(difference[-1]))
     cutoff = ((cutoff + period - 1) // period) * period
     stops = [(cutoff - offset + step - 1) // step for step, offset, *_ in rows]
-    if period * len(rows) + sum(stop - row[-1] for stop, row in zip(stops, rows)) > 200_000:
-        raise toolbox.SearchLimit("mixed-clock forcing and finite head exceed 200000 rows")
+    required = period * len(rows) + sum(stop - row[-1] for stop, row in zip(stops, rows))
+    if required > 200_000:
+        raise EvaluationLimit("mixed-clock forcing and finite head exceed 200000 rows",
+                              dict(required_rows=required, configured_max_rows=200_000))
 
     # Preserve every initial term, including those of streams which cancel for all later phases.
     head = 0
@@ -103,8 +133,10 @@ def mixed_clock_cycle(streams, base, d, order, degree, radical):
         first_sign = 0
         for _, terms in sorted(clusters.items()):
             last = max(e for e, _ in terms)
-            if (last - min(e for e, _ in terms)) * base.bit_length() > 12_000:
-                raise toolbox.SearchLimit("mixed-clock merge offsets exceed the exact coefficient budget")
+            bits = (last - min(e for e, _ in terms)) * base.bit_length()
+            if bits > 12_000:
+                raise EvaluationLimit("mixed-clock merge offsets exceed the exact coefficient budget",
+                                      dict(required_coefficient_bits=bits, configured_max_coefficient_bits=12_000))
             merged = sum(a * base**(last - e) for e, a in terms)
             if merged:
                 if not first_sign:
@@ -117,7 +149,8 @@ def mixed_clock_cycle(streams, base, d, order, degree, radical):
 
     repeats = d // gcd(d, sum(increment for _, increment, _ in active))
     if repeats * len(active) > 200_000:
-        raise toolbox.SearchLimit("mixed-clock closure exceeds 200000 active rows")
+        raise EvaluationLimit("mixed-clock closure exceeds 200000 active rows",
+                              dict(required_active_rows=repeats * len(active), configured_max_active_rows=200_000))
     intervals = Counter()
     current = 0
     for _ in range(repeats):
@@ -138,7 +171,8 @@ def mixed_degree_word_law(spec):
     offset = toolbox.integer(spec.get("offset", 0), "sampling offset")
     initial = toolbox.integer(spec.get("finite_head", 0), "cleared finite head", -10**30, 10**30)
     if gcd(base, d) != 1:
-        return candidate(spec, "clear denominators and remove radix factors before applying the mixed-clock theorem")
+        return phase43_candidate("mixed-degree-word-law", spec,
+                                 "clear denominators and remove radix factors before applying the mixed-clock theorem")
     order = toolbox.radix_order(base, d)
     scale = base**width
 
@@ -249,7 +283,7 @@ def mixed_degree_word_law(spec):
     if {radical: mass for radical, mass in total.items() if mass} != {1: F(1)} or len(law) > d + 1:
         raise ArithmeticError("mixed-clock law failed mass or support verification")
     exact, lower = exact_order(law, base, width)
-    return phase43_result(spec, "E1.2 coprime polynomial-clock phase transfer and oriented word reading",
+    return phase43_result("mixed-degree-word-law", spec, "E1.2 coprime polynomial-clock phase transfer and oriented word reading",
                           r_min=minimum, rational_periodic=minimum is None, finite_head_mod_d=initial,
                           cancelled_head_mod_d=cancelled_head,
                           frequencies=law, radix_order=order, sampled_rotations=rotations,
@@ -277,7 +311,8 @@ def rotated_word_counts(rows, base, d, order, width):
         while value not in seen:
             seen.add(value)
             if len(seen) > 2_000_000:
-                raise toolbox.SearchLimit("oriented radix orbit exceeds 2000000 residues")
+                raise EvaluationLimit("oriented radix orbit exceeds 2000000 residues",
+                                      dict(required_residues_at_least=len(seen), configured_max_residues=2_000_000))
             mass += weights[value]
             bins[scale * value // d] += 1
             value = base * value % d
@@ -298,9 +333,11 @@ def word_count_marginals(counts, base, width):
 
 
 def phi_undilated_order_test(spec):
-    toolbox.fields(spec, "d max_k", required="d")
+    toolbox.fields(spec, "d max_k max_half_period", required="d")
     d = toolbox.integer(spec["d"], "denominator", 1, 10**9)
     max_k = toolbox.integer(spec.get("max_k", 3), "maximum tested width", 1, 12)
+    max_half_period = toolbox.integer(spec.get("max_half_period", DEFAULT_THETA_HALF_PERIOD), "maximum half-period",
+                                     1, MAX_THETA_HALF_PERIOD)
     shift = toolbox.depth(d, 2)
     core = d >> shift
     reductions = []
@@ -318,13 +355,14 @@ def phi_undilated_order_test(spec):
             order = lcm(*local_orders.values())
             valuation = toolbox.depth(order, 2)
             if valuation < 2:
-                return phase43_result(spec, "GF-272 odd- and twice-odd-order obstruction after E3.1 peeling",
+                return phase43_result("phi-undilated-order", spec, "GF-272 odd- and twice-odd-order obstruction after E3.1 peeling",
                                       odd_core=core, binary_shift=shift, peeling=reductions, radix_order=order,
                                       exact_normality_order=1, normality_order_lower=1, order_ceiling=1,
                                       word_counts={}, one_bit_frequencies=[F(1, 2), F(1, 2)])
             half = order // 2
-            if half > 200_000:
-                raise toolbox.SearchLimit("theta half-period exceeds 200000 rows")
+            if half > max_half_period:
+                raise EvaluationLimit(f"theta half-period exceeds {max_half_period} rows",
+                                      dict(d=d, half_period=half, configured_max_half_period=max_half_period))
             rows = Counter()
             head = (-1) % core
             for n in range(half):
@@ -346,7 +384,7 @@ def phi_undilated_order_test(spec):
     failed = next((k for k, bins in tables.items() if any(count * (1 << k) != total for count in bins)), None)
     lower = failed - 1 if failed is not None else width
     exact = lower if failed is not None or width == ceiling else None
-    return phase43_result(spec, "E3.1 half-period forcing, drift reduction and valuation ceiling",
+    return phase43_result("phi-undilated-order", spec, "E3.1 half-period forcing, drift reduction and valuation ceiling",
                           odd_core=core, binary_shift=shift, peeling=reductions, radix_order=order,
                           half_period=half, half_period_drift=drift, order_ceiling=ceiling,
                           table_size=total, word_counts=tables, exact_normality_order=exact,
@@ -362,7 +400,7 @@ def euler_poly_operator_classify(spec):
     if kind not in ("E", "E3"):
         raise ValueError("Euler operator kind must be E or E3")
     if gcd(base, d) != 1:
-        return candidate(spec, "the Euler operator denominator must be coprime to the radix")
+        return phase43_candidate("euler-poly-operator", spec, "the Euler operator denominator must be coprime to the radix")
     order = toolbox.radix_order(base, d)
     period = 2 * lcm(d, order)
     gap_weight = 3 if kind == "E" else 1
@@ -385,7 +423,9 @@ def euler_poly_operator_classify(spec):
             raise ValueError("Euler operator polynomial must be nonzero")
         width = toolbox.integer(spec.get("width", 2), "word width", target, 256)
         if base**width > 4096 or period > 200_000:
-            raise toolbox.SearchLimit("Euler operator exceeds the word or closing-row budget")
+            raise EvaluationLimit("Euler operator exceeds the word or closing-row budget",
+                                  dict(required_words=base**width, configured_max_words=4096,
+                                       required_closing_rows=period, configured_max_closing_rows=200_000))
         sign = 1 if top > 0 else -1
         initial = polynomial[0] % d
         head = initial
@@ -415,7 +455,8 @@ def euler_poly_operator_classify(spec):
             profile["frequency_01"] = transition
         if failed is None and obstruction is not None:
             failed = 2
-        return phase43_result(spec, "E4.1 closed oriented Euler head cycle", **profile, word_counts=tables,
+        return phase43_result("euler-poly-operator", spec, "E4.1 closed oriented Euler head cycle", **profile, word_counts=tables,
+                              barrier_ids=["BA-139"] if base == 2 and d == 5 else [],
                               zero_row_mass=zero, exact_normality_order=None if failed is None else failed - 1,
                               normality_order_lower=width if failed is None else failed - 1,
                               meets_target_order=failed is None or failed > target)
@@ -423,22 +464,24 @@ def euler_poly_operator_classify(spec):
     if "width" in spec:
         raise ValueError("individual word width requires an Euler polynomial")
     if obstruction is not None and target == 2:
-        return phase43_result(spec, obstruction, **profile, method="analytic", target_order_hits=0)
+        return phase43_result("euler-poly-operator", spec, obstruction, **profile, method="analytic", target_order_hits=0,
+                              scope="certified_bound", barrier_ids=["BA-139"] if base == 2 and d == 5 else [])
     if base != 2:
-        return candidate(spec, "the implemented exhaustive falling-factorial classifier is binary")
+        return phase43_candidate("euler-poly-operator", spec, "the implemented exhaustive falling-factorial classifier is binary")
     factorial = 1
     j = 0
     choices = 1
     while factorial % d:
         choices *= d // gcd(d, factorial)
         if choices * period > 25_000_000:
-            raise toolbox.SearchLimit("Euler falling-factorial search exceeds the exact evaluation budget")
+            raise EvaluationLimit("Euler falling-factorial search exceeds the exact evaluation budget",
+                                  dict(required_evaluations_at_least=choices * period, configured_max_evaluations=25_000_000))
         j += 1
         factorial *= j
     vectors, laws, first, second, minimum_zero, checked_total = classify_euler_poly_ops(d, kind)
     if checked_total != total or F(minimum_zero, total) < zero_lower:
         raise ArithmeticError("Euler exhaustive classification failed its zero-row bound")
-    return phase43_result(spec, "E4.2 falling-factorial restriction vectors and both eventual signs", finite=True,
+    return phase43_result("euler-poly-operator", spec, "E4.2 falling-factorial restriction vectors and both eventual signs", finite=True,
                           **profile, method="exhaustive", active_residue_vectors=vectors,
                           distinct_two_bit_laws=laws, order_one_hits=first, order_two_hits=second,
                           target_order_hits=first if target == 1 else second,
@@ -487,7 +530,7 @@ def increment_doubling(spec):
             # The first omitted Fermat term is at index k+1. Include it for a tighter upper bound.
             prefix = floor(scale * (finite_sum + F(1, next_power + 1)))
             if prefix != floor(scale * (finite_sum + F(1, next_power + 1) + F(2, next_power**2 + 1))):
-                return candidate(spec, "the reciprocal Fermat enclosure must isolate the requested prefix")
+                return phase43_candidate("increment-doubling", spec, "the reciprocal Fermat enclosure must isolate the requested prefix")
         if base == 2 and prefix != scale - 1 - w:
             raise ArithmeticError("binary reciprocal Fermat complement failed")
 
@@ -531,10 +574,11 @@ def increment_doubling(spec):
         else:
             bounds = None
             missing.append("digit-frequency transfer for the reciprocal Fermat identity in this radix")
-    return phase43_result(spec, "Finite certificate for the exact prefix, counter congruences and carry balance",
+    return phase43_result("increment-doubling", spec, "Finite certificate for the exact prefix, counter congruences and carry balance",
                           "Finite certificate for ν_b(w_k + 1) ≤ k at 1 ≤ k ≤ frequency_terms",
                           "Paper proof of the tail bound |δ_k| ≤ k+1 from Wave I Theorem 3(d)",
-                          finite=bounds is None, missing=missing, prefix=prefix, prefix_length=length, w_k=w,
+                          finite=bounds is None, missing=missing, scope="certified_bound" if bounds else None,
+                          prefix=prefix, prefix_length=length, w_k=w,
                           counter_residue=counter, counter_modulus=scale, final_digit=prefix % base,
                           carry_balance=dict(blocks=count, sum_carries=carry_sum, sum_ruler=ruler_sum,
                                              affected_blocks=affected, affected_fraction_upper=min(F(1), affected_bound)),
@@ -567,7 +611,7 @@ def legendre_window(spec):
         value = bc24(n)
         lo, hi = kernel_enclosure(-3, -2, 400)
     else:
-        return candidate(spec, "a registered Legendre approximant and exact target enclosure for this value")
+        return phase43_candidate("legendre-window", spec, "a registered Legendre approximant and exact target enclosure for this value")
     epsilon = max(abs(value - lo), abs(value - hi))
     minimum_error = max(F(0), lo - value, value - hi)
     clearing, q = depth(value.denominator, base)
@@ -588,7 +632,7 @@ def legendre_window(spec):
     known = [word for word in words if word is not None]
     if len(set(known)) != len(known):
         raise ArithmeticError("Legendre window produced a collision")
-    return phase43_result(spec, "local digit separation from a graded rational approximation", finite=True,
+    return phase43_result("legendre-window", spec, "local digit separation from a graded rational approximation", finite=True,
                           missing=["global digit distribution for the target"], approximation=value,
                           target_enclosure=(lo, hi), absolute_error_interval=(minimum_error, epsilon),
                           precision_floor=precision if precision == precision_upper else None,
@@ -648,7 +692,7 @@ def ln2_transition_menu(spec):
     for left, right in zip(transitions, transitions[1:]):
         if right["shift"] == left["shift"] + 1 and right["target_floor"] - 2 * left["target_floor"] not in (0, 1):
             raise ArithmeticError("adjacent ln 2 floors fail the binary transition rule")
-    return phase43_result(spec, "seven exact log identities and signed floor projections", finite=True,
+    return phase43_result("ln2-transition-menu", spec, "seven exact log identities and signed floor projections", finite=True,
                           missing=["positive lower density of transition certificates"],
                           families=labels, menu_hit_counts=hits, transitions=transitions,
                           certified_phase_interval=(quarter, three_quarters), mixed_sign_transitions=mixed_signs,
@@ -679,7 +723,7 @@ def ln2_twelve_node_endpoint(spec):
     reduced = contender_depth if unique_deepest else None
     if n <= 64:
         reduced = v_p(log_sample(TWELVE, n)[0].denominator, 2)
-    return phase43_result(spec, "12-node layer congruences and reduced-depth comparison", finite=True,
+    return phase43_result("ln2-twelve-node-endpoint", spec, "12-node layer congruences and reduced-depth comparison", finite=True,
                           threshold_offset=threshold - 8 * gap - v_p(n, 2),
                           endpoint_index=endpoint, endpoint_depth=endpoint_depth,
                           contender_index=contender, contender_valuation=contender_valuation,

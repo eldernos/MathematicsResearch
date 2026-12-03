@@ -10,13 +10,15 @@ from time import monotonic
 
 import representation_synthesis as toolbox
 
+from .discovery import MAX_THETA_HALF_PERIOD
 from .ingest import export_snapshot, ingest_snapshot
 from .math_adapters import CAPABILITIES
 from .migration import rollback, schema_version
 from .resources import RUN_DEFAULTS, memory_limit, resource_settings
 from .runtime import HEARTBEAT_SECONDS, Registry, StopControl, StopRequested, record_identity
 from .search import CertificateLimit, DeferredLimit, Domain
-from .store import DiskBudget, Store, terminal_status
+from .sqlite_access import connect
+from .store import DiskBudget, Store, incomplete_records, terminal_status
 from .verifier import digest, fingerprint, read, replay, source_record
 
 from .workers import WorkerLost, Workers
@@ -49,6 +51,7 @@ def dashboard_publisher(args, identity):
 
 LEGACY_EXECUTION_HASHES = (
     "d6e89a51b3bc1ad91d81185d7da157027429f0224e9024f44ab8c0619e5a52f7",
+    "de9ddf53762b68fdea0eceb167f64cf6cb4595ca694ae1a9fcdac5fd03dcd7b4",
 )
 
 
@@ -81,7 +84,7 @@ def stopped_for(error, settings):
     return "worker_failure", detail
 
 
-def run_job(store, identity, args):
+def run_job(store, identity, args, *, targeted=False):
     job = store.job(identity, inspect=False)
     domain = Domain(job["config"])
     if job["source"]["checker_sha256"] != fingerprint() or not any(
@@ -90,7 +93,7 @@ def run_job(store, identity, args):
         raise ValueError("resume requires the registered search and checker source")
     publish = dashboard_publisher(args, identity) if args.publish_dashboard is not None else None
     remaining = domain.count - job["cursor"]
-    if not remaining and not (args.retry_unevaluated and terminal_status(job["stats"]) != "completed"):
+    if not targeted and not remaining and not (args.retry_unevaluated and terminal_status(job["stats"]) != "completed"):
         if publish is not None:
             publish(force=True)
         return
@@ -100,10 +103,10 @@ def run_job(store, identity, args):
     run_id = record["run_id"]
     control = StopControl(registry, run_id)
     with control.handlers():
-        run_claimed_job(store, identity, args, domain, job, record, registry, control, publish)
+        run_claimed_job(store, identity, args, domain, job, record, registry, control, publish, targeted=targeted)
 
 
-def run_claimed_job(store, identity, args, domain, job, record, registry, control, publish):
+def run_claimed_job(store, identity, args, domain, job, record, registry, control, publish, *, targeted=False):
     run_id = record["run_id"]
     prior = job["resources"]
     effective = 1 if job["sub_offset"] else args.batch
@@ -135,25 +138,43 @@ def run_claimed_job(store, identity, args, domain, job, record, registry, contro
         store.configure_disk(args.disk_mib, reserve=4)
         if publish is not None:
             publish(force=True)
-        if start == domain.count:
+        if targeted or start == domain.count:
             tried = 0
+            receipts = incomplete_records(store.db, identity)
+            positions = {(row["work_unit_index"], row["sub_rank"]) for row in receipts}
+            byte_limit = settings["certificate_output_batch_bytes"]
+            for receipt in receipts:
+                if pool is None:
+                    pool = Workers(1, domain, job["source"], args.visit_limit)
+                outcome, results, failure = pool.retry(receipt, args.seconds_per_batch, byte_limit,
+                                                       args.max_half_period, pulse)
+                counts = {outcome or failure["stats_key"]: 1} if receipt["stats_key"] else {}
+                store.publish_retry(identity, run_id, receipt["work_unit_index"], receipt["sub_rank"],
+                                    receipt["stats_key"], counts, results, [failure] if failure else [])
+                tried += 1
             for unit, rank, outcome in store.deferred(identity):
+                if (unit, str(rank)) in positions:
+                    continue
                 if pool is None:
                     pool = Workers(1, domain, job["source"], args.visit_limit)
                 counts, results, _, _, deferred = pool.batch(
-                    unit, unit + 1, args.seconds_per_batch, settings["certificate_output_batch_bytes"],
-                    (rank - 1, 0), False, pulse, only_rank=rank)[0]
+                    unit, unit + 1, args.seconds_per_batch, byte_limit,
+                    (rank - 1, 0), False, pulse, only_rank=rank, max_half_period=args.max_half_period)[0]
                 pulse()
                 store.publish_retry(identity, run_id, unit, rank, outcome, counts, results, deferred)
                 tried += 1
             current = store.job(identity, inspect=False)
-            status = terminal_status(current["stats"])
-            detail = None
-            if status == "domain_enumerated_unevaluated":
+            pending = incomplete_records(store.db, identity)
+            status = terminal_status(current["stats"]) if start == domain.count else "paused"
+            detail = {"message": "Targeted retry finished at the existing enumeration checkpoint.",
+                      "evaluations_retried": tried}
+            reason = "targeted_retry" if status == "paused" else None
+            if status == "domain_enumerated_unevaluated" or pending:
                 message = ("Recorded evaluations still reach checker limits. Use narrower exact inputs or a revised checker."
                            if tried else "The legacy checkpoint recorded evaluation counts without candidate positions.")
                 detail = {"message": message, "evaluations_retried": tried}
-            store.stop(identity, run_id, status, "candidate_evaluation_limit" if detail else None, detail)
+                reason = "candidate_evaluation_limit"
+            store.stop(identity, run_id, status, reason, detail)
             return
         for_failure_retry = False
         while start < end:
@@ -164,7 +185,7 @@ def run_claimed_job(store, identity, args, domain, job, record, registry, contro
                 if pool is None:
                     pool = Workers(args.workers, domain, job["source"], args.visit_limit)
                 chunks = pool.batch(start, stop, args.seconds_per_batch, allowance, checkpoint,
-                                    stop - start == 1, pulse)
+                                    stop - start == 1, pulse, max_half_period=args.max_half_period)
             except (CertificateLimit, DeferredLimit, WorkerLost) as error:
                 if pool is not None:
                     pool.close()
@@ -194,9 +215,9 @@ def run_claimed_job(store, identity, args, domain, job, record, registry, contro
             if not store.publish(identity, start, [(counts, results) for counts, results, _, _, _ in chunks],
                                  run_id=run_id, previous_offset=checkpoint[0], next_offset=offset,
                                  next_visits=visits, settings=settings,
-                                 deferred=((unit, rank, reason)
+                                 deferred=((unit, failure)
                                            for unit, chunk in enumerate(chunks, start)
-                                           for rank, reason in chunk[4])):
+                                           for failure in chunk[4])):
                 raise ValueError("coordinator lost ownership of its committed checkpoint")
             checkpoint = offset, visits
             if not offset:
@@ -222,7 +243,8 @@ def run_claimed_job(store, identity, args, domain, job, record, registry, contro
         reason, detail = stopped_for(error, settings)
         if isinstance(error, sqlite3.OperationalError):
             store.configure_disk(args.disk_mib)
-        store.stop(identity, run_id, "resource_limited", reason, detail)
+        failure = (error.unit, error.candidate) if isinstance(error, CertificateLimit) else None
+        store.stop(identity, run_id, "resource_limited", reason, detail, failure=failure)
     except Exception as error:
         store.stop(identity, run_id, "interrupted", "coordinator_error", {"message": str(error) or type(error).__name__})
         raise
@@ -230,6 +252,7 @@ def run_claimed_job(store, identity, args, domain, job, record, registry, contro
         if pool is not None:
             pool.close()
         registry.remove(run_id)
+        store.checkpoint()
         if publish is not None:
             publish(force=True)
 
@@ -257,10 +280,13 @@ def run_options(parser, *, overrides=False):
         "max_tasks": "pause after committing this many work units",
         "visit_limit": "coefficient tree visits per work unit",
         "seconds_per_batch": "deadline for one batch",
+        "max_half_period": "override the theta checker half-period evaluation limit",
     }
     for key, default in RUN_DEFAULTS.items():
-        parser.add_argument("--" + key.replace("_", "-"), type=int, default=None if overrides else default,
+        aliases = {"memory_mib": ["--memory-mb"], "certificate_bytes": ["--certificate-budget-bytes"]}
+        parser.add_argument("--" + key.replace("_", "-"), *aliases.get(key, []), type=int, default=None if overrides else default,
                             help=descriptions.get(key))
+    journal_option(parser)
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--retry-unevaluated", action="store_true",
                         help="retry recorded unevaluated candidates after successful domain enumeration")
@@ -273,10 +299,15 @@ def validate_run(args):
     toolbox.integer(args.batch, "batch size", 1, 256)
     toolbox.integer(args.seconds_per_batch, "batch timeout in seconds", 1, 86400)
     toolbox.integer(args.visit_limit, "coefficient tree visit limit", 1, 100_000_000)
-    for key in ("max_tasks", "certificate_bytes"):
+    for key in ("max_tasks", "certificate_bytes", "max_half_period"):
         value = getattr(args, key)
         if value is not None:
-            toolbox.integer(value, key.replace("_", " "), 1, 2**63 - 1)
+            toolbox.integer(value, key.replace("_", " "), 1,
+                            MAX_THETA_HALF_PERIOD if key == "max_half_period" else 2**63 - 1)
+
+
+def journal_option(parser):
+    parser.add_argument("--journal-mode", choices=("delete", "wal"), help="explicitly switch SQLite journaling mode")
 
 
 def main(argv=None):
@@ -288,6 +319,7 @@ def main(argv=None):
     queue.add_argument("db", type=Path)
     queue.add_argument("config", type=Path)
     queue.add_argument("--disk-mib", type=int, default=256)
+    journal_option(queue)
     run = actions.add_parser("run")
     run.add_argument("db", type=Path)
     run.add_argument("--job")
@@ -297,11 +329,26 @@ def main(argv=None):
     run.add_argument("--log-path", help=argparse.SUPPRESS)
     run.add_argument("--publish-dashboard", type=Path, help="atomically update a dashboard snapshot file")
     run.add_argument("--dashboard-references", help="reference job for the dashboard snapshot")
+    targeted = actions.add_parser("retry-incomplete", help="retry only recorded incomplete evaluations")
+    targeted.add_argument("db", type=Path)
+    targeted.add_argument("--job", required=True)
+    targeted.set_defaults(**dict(RUN_DEFAULTS, batch=1, quiet=True, retry_unevaluated=True))
+    targeted.add_argument("--max-half-period", type=int)
+    targeted.add_argument("--memory-mib", "--memory-mb", type=int)
+    targeted.add_argument("--certificate-bytes", "--certificate-budget-bytes", type=int)
+    targeted.add_argument("--disk-mib", type=int)
+    targeted.add_argument("--seconds-per-batch", type=int)
+    journal_option(targeted)
+    state_option(targeted)
     status = actions.add_parser("report", aliases=["status", "resources"])
     status.add_argument("db", type=Path)
     status.add_argument("job", nargs="?")
     status.add_argument("--limit", type=int, default=10)
     status.add_argument("--config", action="store_true", help="include the exact original domain")
+    query = actions.add_parser("query", aliases=["analyze"], help="rank every stored candidate by objective")
+    query.add_argument("db", type=Path)
+    query.add_argument("--job")
+    query.add_argument("--limit", type=int, default=10)
     jobs = actions.add_parser("jobs")
     jobs.add_argument("db", type=Path)
     export = actions.add_parser("export")
@@ -322,7 +369,8 @@ def main(argv=None):
     migration = actions.add_parser("migrate-db")
     migration.add_argument("db", type=Path)
     migration.add_argument("--rollback", action="store_true")
-    migration.add_argument("--to", type=int, choices=(1, 2), default=1, help="rollback target schema")
+    migration.add_argument("--to", type=int, choices=(1, 2, 3), default=1, help="rollback target schema")
+    journal_option(migration)
     from .ops import add_commands, dispatch
 
     add_commands(actions, state_option, run_options)
@@ -347,12 +395,15 @@ def main(argv=None):
                 raise ValueError("snapshot and destination database must be separate files")
             if not args.snapshot.is_file():
                 raise ValueError("snapshot file does not exist")
-        if args.action in {"report", "status", "resources", "export", "run", "jobs", "migrate-db"} and not args.db.is_file():
+        if args.action in {"report", "status", "resources", "export", "run", "jobs", "migrate-db", "query", "analyze",
+                           "retry-incomplete"} and not args.db.is_file():
             raise ValueError("database does not exist")
         disk = getattr(args, "disk_mib", None)
         if disk is not None:
             toolbox.integer(disk, "disk MiB", 1, 1_000_000)
-        if args.action == "run":
+        if args.action == "retry-incomplete":
+            args.publish_dashboard = args.run_id = args.log_path = None
+        if args.action in {"run", "retry-incomplete"}:
             if args.publish_dashboard is not None:
                 if args.job is None:
                     raise ValueError("--publish-dashboard requires --job")
@@ -365,14 +416,15 @@ def main(argv=None):
                 raise ValueError("a registered run ID requires a job ID")
             memory_limit(args.memory_mib // (args.workers + 1))
         if args.action == "migrate-db" and args.rollback:
-            with closing(sqlite3.connect(args.db)) as db:
+            with closing(connect(args.db, mode="rw")) as db:
                 rollback(db, args.to)
                 output({"schema_version": schema_version(db)})
             return 0
-        read_only = args.action in {"report", "status", "resources", "jobs", "export"}
-        with Store(args.db, disk if args.action != "run" else None, read_only=read_only) as store:
+        read_only = args.action in {"report", "status", "resources", "jobs", "export", "query", "analyze"}
+        with Store(args.db, disk if args.action not in {"run", "retry-incomplete"} else None, read_only=read_only,
+                   journal_mode=getattr(args, "journal_mode", None)) as store:
             if read_only:
-                store.db.execute("BEGIN")
+                store.db.execute("BEGIN DEFERRED")
             if args.action == "ingest-snapshot":
                 limit = toolbox.integer(args.limit, "handoff highlight limit", 0, 100)
                 report = ingest_snapshot(args.snapshot, store, job_id=args.job, limit=limit)
@@ -384,6 +436,12 @@ def main(argv=None):
                 domain = Domain(read(args.config))
                 identity = store.add_job(domain, source_record(), execution_hash())
                 output({"job": identity, "work_units": domain.count, "priority": domain.priority})
+            elif args.action == "retry-incomplete":
+                run_job(store, args.job, args, targeted=True)
+                result = store.report(args.job, 5)
+                output(result)
+                return 3 if result["incomplete_evaluations"] or result["legacy_deferred_evaluations"] or (
+                    result["domain_enumerated"] and not result["evaluation_completed"]) else 0
             elif args.action == "run":
                 identities = [args.job] if args.job else [job["id"] for job in store.jobs(pending=True)]
                 if not identities:
@@ -394,14 +452,21 @@ def main(argv=None):
                 reports = []
                 for identity in identities:
                     run_job(store, identity, args)
-                    reports.append(store.report(identity, 5))
+                    reports.append(store.report(identity, 5, include_analysis=False))
                 output(reports[0] if len(reports) == 1 else {"jobs": reports})
                 return 0 if all(r["evaluation_coverage"] == "domain covered" for r in reports) else 3
             elif args.action in {"report", "status", "resources"}:
                 limit = toolbox.integer(args.limit, "report limit", 0, 10000)
                 identities = [args.job] if args.job else [job["id"] for job in store.jobs()]
-                reports = [store.report(identity, limit, include_config=args.config) for identity in identities]
-                output(reports[0] if args.job else {"database": str(args.db.resolve()), "jobs": reports})
+                reports = [store.report(identity, limit, include_config=args.config, include_analysis=args.action == "report")
+                           for identity in identities]
+                result = reports[0] if args.job else {"database": str(args.db.resolve()), "jobs": reports}
+                if args.action == "report":
+                    result["database_analysis" if args.job else "analysis"] = store.query(limit)
+                output(result)
+            elif args.action in {"query", "analyze"}:
+                limit = toolbox.integer(args.limit, "query limit", 0, 10000)
+                output(store.query(limit, identity=args.job))
             elif args.action == "jobs":
                 output(store.jobs())
             else:

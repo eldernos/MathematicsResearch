@@ -41,7 +41,8 @@ class Phase43AdapterTests(unittest.TestCase):
         for module in ("arithmetic_engine/math_adapters", "arithmetic_engine/discovery",
                        "arithmetic_engine/verifier", "arithmetic_engine/search",
                        "arithmetic_engine/workers", "arithmetic_engine/store", "phase43_automata_discrepancy_gemini",
-                       "phase43_intrinsic_transfer_sol", "phase43_wildcard_sonnet"):
+                       "phase43_intrinsic_transfer_sol", "phase43_wildcard_sonnet",
+                       "arithmetic_engine/analysis", "phase44_theta_extension_sol"):
             path = ROOT / "scripts" / f"{module}.py"
             with self.subTest(module=module):
                 for node in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):

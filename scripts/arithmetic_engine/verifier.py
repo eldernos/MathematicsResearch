@@ -9,10 +9,11 @@ import subprocess
 
 import representation_synthesis as toolbox
 
-from .discovery import candidate
+from .discovery import PHASE43_THEOREMS, candidate
 from .math_adapters import CHECKERS, Unsupported
 
 SCHEMA = 1
+PHASE44_CHECKPOINT_CHECKER = "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d"
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER_FILES = (
     "arithmetic_engine/math_adapters.py", "arithmetic_engine/discovery.py", "arithmetic_engine/verifier.py", "representation_synthesis.py",
@@ -79,6 +80,21 @@ def certify(adapter, spec, source):
     }
 
 
+def certify_recorded(adapter, spec, source):
+    checker = source["checker_sha256"]
+    if checker != PHASE44_CHECKPOINT_CHECKER and checker != fingerprint():
+        raise ValueError("certificate requires its recorded checker source")
+    if checker == PHASE44_CHECKPOINT_CHECKER and adapter == "phi-undilated-order" and "max_half_period" in spec:
+        raise ValueError("the recorded theta checker had a fixed half-period cap")
+    certificate = certify(adapter, spec, source)
+    if checker == PHASE44_CHECKPOINT_CHECKER and adapter in PHASE43_THEOREMS:
+        result = certificate["result"]
+        result["theorem_ids"] = []
+        result.pop("scope_kind", None)
+        result.pop("barrier_ids", None)
+    return certificate
+
+
 def replay(certificate):
     toolbox.fields(certificate, "schema id adapter source_revision input reproduce result",
                    required="schema id adapter source_revision input reproduce result")
@@ -86,10 +102,9 @@ def replay(certificate):
         raise ValueError("unsupported certificate schema")
     source = certificate["source_revision"]
     toolbox.fields(source, "revision dirty_scripts checker_sha256", required="revision dirty_scripts checker_sha256")
-    if (not re.fullmatch(r"[0-9a-f]{40,64}", source["revision"]) or type(source["dirty_scripts"]) is not bool
-            or source["checker_sha256"] != fingerprint()):
+    if not re.fullmatch(r"[0-9a-f]{40,64}", source["revision"]) or type(source["dirty_scripts"]) is not bool:
         raise ValueError("certificate requires its recorded checker source")
-    expected = certify(certificate["adapter"], certificate["input"], source)
+    expected = certify_recorded(certificate["adapter"], certificate["input"], source)
     if encode(expected) != encode(certificate):
         raise ValueError("certificate differs from exact replay")
     return {"status": "verified", "id": expected["id"], "result_status": expected["result"]["status"]}

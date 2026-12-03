@@ -6,6 +6,8 @@ import signal
 import sys
 from time import monotonic
 
+from .search import retry_candidate
+
 
 class WorkerLost(RuntimeError):
     """A worker exited or its current batch missed the deadline."""
@@ -21,7 +23,12 @@ def serve(connection, domain, source, visits):
             except EOFError:
                 return
             try:
-                result = domain.evaluate_chunk(assignment[0], source, visits, *assignment[1:], record_deferred=True)
+                if assignment[0] == "retry":
+                    result = retry_candidate(assignment[1], source, *assignment[2:])
+                else:
+                    index, byte_limit, offset, visited, subdivide, only_rank, max_half_period = assignment
+                    result = domain.evaluate_chunk(index, source, visits, byte_limit, offset, visited, subdivide,
+                                                   only_rank, record_deferred=True, max_half_period=max_half_period)
             except Exception as error:
                 connection.send((False, error))
             else:
@@ -58,18 +65,27 @@ class Workers:
             process.close()
         self.processes.clear()
 
-    def batch(self, start, stop, seconds, byte_limit, checkpoint, subdivide, pulse, only_rank=None):
+    def retry(self, record, seconds, byte_limit, max_half_period, pulse):
+        return self.collect(iter([("retry", record, byte_limit, max_half_period)]), 1, seconds, pulse)[0]
+
+    def batch(self, start, stop, seconds, byte_limit, checkpoint, subdivide, pulse, only_rank=None,
+              max_half_period=None):
+        assignments = ((index, byte_limit, *(checkpoint if index == start else (0, 0)), subdivide,
+                        only_rank, max_half_period) for index in range(start, stop))
+        return self.collect(assignments, stop - start, seconds, pulse)
+
+    def collect(self, assignments, count, seconds, pulse):
         deadline = monotonic() + seconds
-        results = [None] * (stop - start)
-        assignments = iter(range(start, stop))
+        results = [None] * count
+        indexed = enumerate(assignments)
         active = {}
 
         def assign(connection):
-            index = next(assignments, None)
-            if index is not None:
+            assignment = next(indexed, None)
+            if assignment is not None:
+                index, payload = assignment
                 try:
-                    offset, visits = checkpoint if index == start else (0, 0)
-                    connection.send((index, byte_limit, offset, visits, subdivide, only_rank))
+                    connection.send(payload)
                 except OSError as error:
                     raise WorkerLost("worker connection closed") from error
                 active[connection] = index
@@ -93,6 +109,6 @@ class Workers:
                     raise WorkerLost("worker connection closed before delivering its result") from error
                 if not success:
                     raise payload
-                results[index-start] = payload
+                results[index] = payload
                 assign(connection)
         return results
