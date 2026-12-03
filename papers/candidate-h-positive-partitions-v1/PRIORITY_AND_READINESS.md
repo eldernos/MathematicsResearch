@@ -14,7 +14,7 @@
 
 **What is not claimed.** Nothing about the digits of `log 2` (no normality, no digit frequencies, no finite-state dimension). Exponent one does not give `N log N`. The result concerns partitions of one specific series.
 
-**What could be wrong.** The bank theorem's proof is the single new, delicate step. It was re-derived by cross-model reviewers and by the author of this manuscript but not by an independent party or a human specialist. If it failed in a quantitative step, Theorem A would fall back to the `3/2` result (which depends only on a classical theorem) or the machine-checked `16N²`.
+**What could be wrong.** The bank theorem's proof is the single new, delicate step. It was re-derived by cross-model reviewers, by one completed cross-provider AI reconstruction (`S0-Audit-Bank-Log-Gemini`, `notes/phase42/s0-audit-bank-log-gemini.md`, commit `becdbe4`, `sound with explicit minor repairs`) and by the author of this manuscript, but not by a human specialist; cross-provider AI review is not independent human peer review. If it failed in a quantitative step, Theorem A would fall back to the `3/2` result (which depends only on a classical theorem) or the machine-checked `16N²`.
 
 ## 2. Historical-priority assessment (additive combinatorics)
 
@@ -68,14 +68,16 @@ GF-204 (Phase 38: `M_N ≤ N 2^{N−1}`), GF-221 (`2^{O(N/log log N)}`), GF-232 
 | Criterion | Status |
 |---|---|
 | Complete package (paper, PDF, bib, ledger, verification record, priority file) | **Met** |
-| PDF builds on Hail with 0 undefined references/citations | **Met** (12 pages) |
+| PDF builds on Hail with 0 undefined references/citations | **Met** (13 pages) |
 | Every headline theorem has exactly one evidence label | **Met** |
 | Scope discipline (not a digit/normality theorem; exponent one ≠ `N log N`; `2 log 2` not optimal) | **Met** |
 | Kernel-verified portion limited to what Lean states | **Met** (`16N²`, prime-support and conservation lemmas) |
-| Independent reconstruction of the bank lemma | **NOT met** (pending `S0-Audit-Bank-Log-Gemini`) |
+| Cross-provider AI reconstruction of the bank lemma | **Met** (`S0-Audit-Bank-Log-Gemini`, commit `becdbe4`: `sound with explicit minor repairs`; AI review, **not** independent human peer review) |
 | Primary-source check of DdSH, Størmer/Lehmer, PNT/Rosser–Schoenfeld statements | **NOT met** (primary texts not opened) |
 | Human specialist review | **NOT met** |
 | Exhaustive prior-art search | **NOT met** |
 | `papers/manifest.toml`, tags, release artifacts | Untouched by design |
 
-**Blocking items for any external release:** (1) independent reconstruction of the bank lemma succeeds; (2) primary check of the DdSH statement; (3) at least one human read of Steps 3–5 of Section 3; (4) a fuller literature search. If (1) fails, restrict the paper to Theorems C, D, E(c) and F and the `3/2` partition (which depend only on DdSH and classical inputs) and remove Theorems A, B and E(a).
+**Baseline boundary.** `paper.tex` is intentionally pinned to the verified Phase 41 baseline `b4c8865` (so its statement that a polylogarithmic bank bound is open reflects that baseline). It deliberately excludes later Phase 42 Track C work ([`notes/phase42/w1-partitions-astra.md`](../../notes/phase42/w1-partitions-astra.md), commit `2202e53`, polylogarithmic banks), which has not been reviewed for this manuscript.
+
+**Blocking items for any external release:** (1) the bank lemma is read and confirmed by a human specialist (the cross-provider AI reconstruction of commit `becdbe4` is complete but is not a substitute); (2) primary check of the DdSH statement; (3) at least one human read of Steps 3–5 of Section 3; (4) a fuller literature search. If (1) fails (a human-found gap), restrict the paper to Theorems C, D, E(c) and F and the `3/2` partition (which depend only on DdSH and classical inputs) and remove Theorems A, B and E(a).

@@ -8,14 +8,14 @@ Only the declarations in the table below. Their exact formal statements are in L
 
 | Manuscript item | Lean declaration (file) |
 |---|---|
-| Theorem D(a), `M_N < 16 N²` (complete statement) | `quadratic_dyadic_partition`, `prime_power_helper_bank`, `subset_sums_cover_prime`, `eliminate_prime_power_level`, `dyadic_subset_completion` (`NormalityChecker/JointArithmeticFrontiers.lean`) |
+| Theorem D(a), `M_N ≤ 16 N²` (complete statement) | `quadratic_dyadic_partition`, `prime_power_helper_bank`, `subset_sums_cover_prime`, `eliminate_prime_power_level`, `dyadic_subset_completion` (`NormalityChecker/JointArithmeticFrontiers.lean`) |
 | Lemma 2.1, Lemma 4.1 (depth invariance), Prop 4.3 | `dyadic_fermat_self_similarity`, `denominator_depth_add_integral`, `group_binary_depth_le`, `group_binary_depth_eq_of_unique` (`NormalityChecker/ArithmeticSynthesis.lean`) |
 | §8 prime-support lemmas | `factorial_top_gap_prime_support`, `factorial_penultimate_prime_support`, `factorial_consecutive_prime_support` |
 | Theorem F conservation | `unfinished_odd_denominator`, `regrouping_conserves_odd_denominator` |
 
 **Not kernel-verified:** Theorem B (bank), Theorems A, C, D(b),(c), E, the PNT counts and every external input.
 
-**Provenance of the Lean verification (inherited, not re-run here).** The Phase 41 Hail gate at `b4c8865` ([notes/phase41/verification.md](../../notes/phase41/verification.md)): `bash scripts/verify.sh` exit 0 with 384 tests, `lake build` 8,868 jobs and 0 warnings, `Audit.lean` standard axioms only (`propext`, `Classical.choice`, `Quot.sound`; 0 `sorry`/`admit`; 3,526 audited declarations including all 107 `ArithmeticSynthesis` entries), full `leanchecker` replay, README theorem index of 2,840 public theorems; Stage 6 `lake env leanchecker NormalityChecker.ArithmeticSynthesis` → `LEANCHECKER_ARITHMETICSYNTHESIS=PASS`. GitHub Actions run `47002588968` (Lean verification) `success` on `b4c8865`. `git diff b4c8865 HEAD -- NormalityChecker scripts papers` is empty, so these results apply to the files used here. **I did not re-run Lean in this task.**
+**Provenance of the Lean verification (inherited, not re-run here).** The Phase 41 Hail gate at `b4c8865` ([notes/phase41/verification.md](../../notes/phase41/verification.md)): `bash scripts/verify.sh` exit 0 with 384 tests, `lake build` 8,868 jobs and 0 warnings, `Audit.lean` standard axioms only (`propext`, `Classical.choice`, `Quot.sound`; 0 `sorry`/`admit`; 3,526 audited declarations including all 107 `ArithmeticSynthesis` entries), full `leanchecker` replay, README theorem index of 2,840 public theorems; Stage 6 `lake env leanchecker NormalityChecker.ArithmeticSynthesis` → `LEANCHECKER_ARITHMETICSYNTHESIS=PASS`. GitHub Actions run `47002588968` (Lean verification) `success` on `b4c8865`. All of `NormalityChecker/` and all cited Phase 41 scripts remain byte-identical to `b4c8865` (commits after `eb33c18` add only `papers/candidate-*` and `scripts/phase42_*.py`), so these results apply to the files used here. **I did not re-run Lean in this task.**
 
 To re-run on Hail (Lean toolchain `4.36.0`):
 
@@ -93,11 +93,11 @@ bibtex paper
 pdflatex -interaction=nonstopmode -halt-on-error paper.tex
 pdflatex -interaction=nonstopmode -halt-on-error paper.tex
 grep -c undefined paper.log            # 0
-pdfinfo paper.pdf | grep Pages         # 12
-sha256sum paper.pdf                    # 41f23d6482a492b9c043d23a7969fe3d3633b428b551ad74ecfcf9fe0c5debfb
+pdfinfo paper.pdf | grep Pages         # 13
+sha256sum paper.pdf                    # 171b5aaa1678b56b2108ce9098330e48724d7f917bdf7d955f9353be2726feaa
 ```
 
-Result of the committed build: 12 pages, **0 undefined references or citations**, one BibTeX warning (`Stormer` has an issue-number but no volume, which is correct for that 1897 item), two harmless underfull-box warnings. `papers/check_release.py --require-all` and the pins checker are unaffected because the directory is not listed in `papers/manifest.toml`. The temporary directory on Hail was deleted after the PDF was copied back.
+Result of the committed build (Candidate H Phase 42 repair pass, rebuilt on Hail with TinyTeX, `pdflatex`, `bibtex`, `pdflatex` ×2): 13 pages, **0 undefined references or citations**, **0 BibTeX warnings** (the `Stormer` entry now folds `No.~2` into the journal field), 0 overfull boxes, two harmless underfull-box warnings. `papers/check_release.py --require-all` and the pins checker are unaffected because the directory is not listed in `papers/manifest.toml`. The temporary directory on Hail was deleted after the PDF was copied back.
 
 ## 4. Repository gates (Windows, this worktree)
 
@@ -113,7 +113,7 @@ Results are recorded in the commit message of this directory's commit and repeat
 
 | Theorem / item | Label | Lean | External inputs | Reproduce |
 |---|---|---|---|---|
-| B (bank) | Paper proof | — | — (Hadamard, Fourier inversion, Gauss lemma, interpolation, divisor bound proved inline) | read §3 of the paper; no replay at large `p` |
+| B (bank) | Paper proof | — | — (Leibniz determinant expansion, Fourier inversion, Gauss lemma, interpolation, divisor bound proved inline) | read §3 of the paper; no replay at large `p` |
 | A (partition, `2 log 2`) | Paper proof | Fermat, depth invariance | B | Astra script (finite stages) |
 | C (lower bound) | Paper proof | — | PNT, Rosser–Schoenfeld | Sonnet S5 (finite) |
 | D(a) `16N²` | **Kernel-verified** | `quadratic_dyadic_partition` | none | §1 above |
@@ -127,7 +127,9 @@ Results are recorded in the commit message of this directory's commit and repeat
 ## 6. Independent review status
 
 - **Cross-model reviews already on record (all by AI models; none is human peer review).** [r2-astrasol-part1-sonnet](../../notes/phase41/reviews/r2-astrasol-part1-sonnet.md): Astra Theorem 1, the `H = ⌈exp(60L/l)⌉` bookkeeping and the stage-window disjointness, no Critical finding. [r5-w3-exploitation-sonnet](../../notes/phase41/reviews/r5-w3-exploitation-sonnet.md): re-derived the `2 log 2` bank lemma (item 10), native lower bound (item 11) and dissections (item 12), no Critical finding. [r1-sonnet-tracks-sol](../../notes/phase41/reviews/r1-sonnet-tracks-sol.md) and [r1b](../../notes/phase41/reviews/r1b-sonnet-repair-verification-sol.md): the Sonnet track.
-- **Pending:** an independent proof reconstruction of the central quantitative bank lemma by `S0-Audit-Bank-Log-Gemini` (running in parallel; **not incorporated**), a primary-source check of Dias da Silva–Hamidoune, and human specialist review in additive combinatorics / exponential sums.
+- **Completed cross-provider AI reconstruction.** [s0-audit-bank-log-gemini](../../notes/phase42/s0-audit-bank-log-gemini.md) (`S0-Audit-Bank-Log-Gemini`, commit `becdbe4`) reconstructed `GF-245` from its statement and returned `sound with explicit minor repairs` (0 mathematical gaps; zero-float verifier `scripts/phase42_audit_bank_log_gemini.py`; confirmation that the bank lemma uses no Weil bound). **This is cross-provider AI review and is not independent human peer review.**
+- **Pending:** a primary-source check of Dias da Silva–Hamidoune, a fuller literature search, and human specialist review in additive combinatorics / exponential sums (including a human reading of §3 Steps 3–5).
+- **Baseline boundary.** `paper.tex` is pinned to the Phase 41 baseline `b4c8865`; later Phase 42 Track C work ([w1-partitions-astra](../../notes/phase42/w1-partitions-astra.md), commit `2202e53`, polylogarithmic banks) is excluded and unreviewed here.
 - **Author-side check.** While drafting this manuscript the bank proof was re-derived and unified (LEDGER.md §4 item 1) and no gap was found. This is not independent.
 
 Until those are complete the manuscript must not be submitted or announced.

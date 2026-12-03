@@ -109,8 +109,9 @@ $M_N\ge N(\log_2N-2\log_2\log_2N-O(1))$.
 Thus the closing index of the best positive dyadic partition lies between
 $N\log_2N\,(1-o(1))$ and $N^{1+o(1)}$. Whether it is $O(N\log N)$ is open; the
 exponent one is optimal, but the constant $2\log2$ is a coefficient obtained
-by this proof and is not claimed to be optimal. Theorem~\ref{thm:A} improves
-Elementary variants of the construction give two weaker bounds, both proved below, and delimit what a counting-only argument can reach:
+by this proof and is not claimed to be optimal. Theorem~\ref{thm:A} improves two
+weaker bounds proved below by elementary variants of the construction, which also
+delimit what a counting-only argument can reach:
 
 \begin{mainthm}[Quadratic and three-halves partitions]\label{thm:D}
 \emph{(a)} There is a positive dyadic partition with $M_N\le16N^2$ for all
@@ -161,8 +162,9 @@ entropy or finite-state dimension of any expansion. A polynomial exponent equal
 to one does not prove a bound $O(N\log N)$. The constant $2\log 2$ in
 Theorem~\ref{thm:A} is an established upper-bound coefficient, not a proved
 optimum for the bank problem. The proof of Theorem~\ref{thm:B} has been checked
-only by AI-assisted review; independent reconstruction and human specialist
-review are outstanding (Section~\ref{sec:status}).
+only by AI-assisted review, including a completed cross-provider AI reconstruction
+(Section~\ref{sec:status}); this is not independent human peer review, and human
+specialist review is outstanding.
 
 \paragraph{Evidence labels.} Each result carries one label in the sense of the
 verification map in Section~\ref{sec:status}: \evidence{Kernel-verified} for a
@@ -271,13 +273,13 @@ so $z_i\not\equiv0$, and $|z_i|\le2JpH^{-\alpha}$. Consider the integer matrix
 $(z_{i+j})_{0\le i\le d,\ 0\le j<r}$. In any $r\times r$ minor subtract from column
 $j\ge1$ an integer representative $\rho_j$ of $R^j$ times column $0$: every
 entry of the new columns $1,\dots,r-1$ is divisible by $p$, so the determinant is divisible by
-$p^{r-1}$. By Hadamard's inequality its absolute value is at most $r!\,(2JpH^{-\alpha})^r$, and
+$p^{r-1}$. By the Leibniz expansion its absolute value is at most $r!\,(2JpH^{-\alpha})^r$, and
 \[
  \log\frac{r!\,(2JpH^{-\alpha})^r}{p^{r-1}}
  \le L-\alpha r\log H+O(r\log(rJ))\le L\,(1-K\alpha C)+o(L)<0,
 \]
 using $\log H\ge CL/l$ and $r\ge Kl$. So every maximal minor is $0$, and there is a nonzero
-$Q\in\Q[x]$ of degree $<r$ with
+$Q\in\Q[x]$ of degree $<r$, and $\deg Q\ge1$ since $z_0\ne0$, with
 \begin{equation}\label{eq:Q}
  \sum_jQ_jz_{i+j}=0\qquad(0\le i\le d).
 \end{equation}
@@ -317,7 +319,7 @@ $\exp(o(L/l))\,8H^{1-\alpha}$ values, and each value of $v$ arises from at most
 $\tau(|v|)$ values of $k$.
 
 \begin{lemma}\label{lem:tau}
-For $1\le n\le p^2$, $\ \log\tau(n)\le\dfrac{\log2\,\log n}{l-3\log l}+\dfrac{L}{l^3}\log(1+3L)$.
+For $1\le n\le p^2$ (with $p$ large enough that $l>3\log l$), $\ \log\tau(n)\le\dfrac{\log2\,\log n}{l-3\log l}+\dfrac{L}{l^3}\log(1+3L)$.
 \end{lemma}
 \begin{proof}
 Write $n=\prod q^{a_q}$. At most $L/l^3$ primes are below $L/l^3$ and each factor $a_q+1$ is
@@ -367,7 +369,7 @@ processed primes $\ell>p$ and satisfies $v_p(S')\ge-e$ before step $(p,e)$ (true
 prime powers $\le X$). At step $(p,e)$, $q=p^e$, the number $qS'$ is $p$-integral; by (ii) choose
 $\mathcal B'\subseteq\mathcal B_q$ with $\sum_{\mathcal B'}qa_m\equiv-qS'\pmod p$. Then
 $v_p(S'+\sum_{\mathcal B'}a_m)\ge-(e-1)$. By (i) the added terms are $\ell$-integral for $\ell>p$, and
-$v_p\ge-D_p$ at the other primes $\ell<p$ they touch, so the invariant persists. After $(p,1)$ the sum is
+$v_\ell\ge-D_\ell$ at the other primes $\ell<p$ they touch, so the invariant persists. After $(p,1)$ the sum is
 $p$-integral; later steps (smaller primes) do not change this by (i). At the end $S'$ is
 $p$-integral for all odd $p\le X$, and for $p>X$ by (i). The partial denominators are
 handled by \leanl{ArithmeticSynthesis}{39}{denominator\_depth\_add\_integral}.
@@ -464,7 +466,7 @@ $-\log_2U_N\le m+\log_2m$.
 Take cutoffs $X=2^j$ and banks of $p-1$ unit-residue indices in $(X^2,4X^2]$ for each odd prime power $q=p^e\le X$: for each
 odd $k<p$ the first lift $qk2^a$ above $X^2$ and its double (note $qk<qp\le X^2$). The argument of Section~\ref{sec:partition}
 with Lemma~\ref{lem:units} gives a partition whose stage-$X$ group lies in $[1,4X^2]$ and
-which has $M_N<16N^2$ (here $X<2N$ for the first stage cutoff $X\ge N$). This is the Lean theorem
+which has $M_N\le16N^2$ (here $X<2N$ for the first stage cutoff $X\ge N$). This is the Lean theorem
 \leanl{JointArithmeticFrontiers}{1390}{quadratic\_dyadic\_partition}, with
 helper bank \leanl{JointArithmeticFrontiers}{1021}{prime\_power\_helper\_bank}, descent
 \leanl{JointArithmeticFrontiers}{1203}{eliminate\_prime\_power\_level}, and stage completion
@@ -489,7 +491,7 @@ have sizes $s_i$ then $\sum\binom{s_i}2\le L-1$, so $\sum s_i^2\le3L-2$ and the 
 
 With $X=4^i$ and $T_X=X(2\sqrt X+4)$, take for $q=p^e\le X$ and $y=T_X/q\ge2\sqrt X+4$ the pool
 $\{m\in(\lfloor y\rfloor,\lfloor4y\rfloor]:\ \text{odd part of }m<p\}$; then for $m=k2^j$ the residue $q\,a_{qm}\equiv(m2^m)^{-1}=(k2^jB_j^k)^{-1}$ with $B_j=2^{2^j}\bmod p$ (Lemma~\ref{lem:fermat}). For $4w<p$ ($w=\lfloor y\rfloor$) the window consists of $3w$ consecutive integers $<p$, so
-Lemma~\ref{lem:collision} gives $d>w$ distinct residues, $d\ge2\sqrt p+5$, and Dias da Silva--Hamidoune applies. For $p/4\le y<p/2$
+Lemma~\ref{lem:collision} gives $d>w$ distinct residues, $d>2\sqrt p+4$, and Dias da Silva--Hamidoune applies. For $p/4\le y<p/2$
 and $p\ge256$ use the single lift $m=2k$ and the same count; for $w\ge(p-1)/2$ the pool contains $p-1$ unit residues (each odd $u<p$ has two multiples $u2^j$ in $(w,4w]$) and
 Lemma~\ref{lem:units} applies. For the finitely many primes $p<256$ the covering is a \evidence{Finite certificate} (exact check of
 all widths $w$ in the range, for all 61 odd primes $<300$). Running the descent of Lemma~\ref{lem:descent} on windows $(T_X,4T_X]$ at cutoffs
@@ -514,7 +516,7 @@ $2\,\mathrm{atanh}(1/2)=\log3$) or $x_n=2^{-(n+1)/2}/n$ ($n$ odd; $\sum x_n=\log
 Call a group admissible if its sum lies in $\Z[1/6]$. Only primes $p\ge5$ create poles, and $2,3$ are free. Repeat the construction of
 Section~\ref{sec:partition} with free-prime lift $\ell=3$ (odd, so $n$ stays odd), bank indices $n=q3^ak$ with $k$ odd in $[h,2h)$, where
 $q\,x_n$ is, up to a nonzero common factor, $B^{(k-1)/2}/k$ with $B=2^{-2q3^a}$ (first row) or $B=2^{-q3^a}$ (second row). The odd bank of
-Remark~\ref{rem:odd} (with the corresponding odd-bank width in place of $h(p)$) provides $h(p)\le e^{CL/l}$ for $p\ge5$, and the remaining steps (descent, disjoint stage windows, deadline) are unchanged; no marker is needed. This gives
+Remark~\ref{rem:odd} (with the corresponding odd-bank width in place of $h(p)$) provides $h(p)\le e^{CL/l}$ for $p\ge5$, and for the finitely many sentinel primes ($h_{\mathrm{odd}}(p)=p$) one takes $p-1$ successive $3$-lifts $q3^a,q3^{a+1},\dots,q3^{a+p-2}$ starting just above $T_X$ (each gives a unit residue modulo $p$, so Lemma~\ref{lem:units} applies). Non-sentinel banks lie in $(T_X,6T_X]$ and all banks lie in $(T_X,C_0T_X]$ for the finite constant $C_0=\max(6,\max_{h_{\mathrm{odd}}(p)=p}3^{p-1})$ (finite by Remark~\ref{rem:odd}); taking geometric stage cutoffs with ratio $R>C_0$ (in place of $8$) keeps the stage windows disjoint, and descent and the deadline argument proceed as in Section~\ref{sec:partition}; no marker is needed. This gives
 closing index $N\exp((2\log2+o(1))\log N/\log\log N)$ in terms of the native odd index $N$. For the lower bound, any finite-group partition with sums in a localization at a
 finite prime set: for primes $Y<p\le N$ outside the set, the group of $p$ selects odd multiples $pm$, $m\in S\subseteq[1,k]$, and $p$
 divides the numerator of the native sum over $S$; there are at most $2^{\lceil k/2\rceil-1}$ such sets $S$ containing $1$, each with $O(k/\log Y)$ band primes
@@ -527,7 +529,7 @@ $2^{-n-1}/n$ and $2^{-n-1}/(n(2n-1))$ gives a positive dyadic dissection (their 
 (ii) Pairing consecutive terms of $(2/3)\sum_{k\ge0}(-1/3)^k/(2k+1)$ and splitting off $9^{-n}/n$ gives a positive ternary dissection of
 $L(1,\chi_{-3})$. (iii) $\log3=\log2+\log(3/2)$ and $\log10=3\log2+\log(5/4)$ with consecutive positive--negative Taylor pairs of the
 last logarithm kept whole, plus one or three clean copies of the positive $\log2$ stream, give positive dyadic Taylor
-representations. Each uses the clean stream of Theorem~\ref{thm:A} for its banks, with the same deadline. These dissections split atoms, so
+representations. Items (i) and (iii) use the dyadic clean stream of Theorem~\ref{thm:A} for their banks; item (ii) uses the ternary clean stream $\sum9^{-n}/n$ with free lift $\ell=3$ and sentinel prime $p=2$, with the same deadline. These dissections split atoms, so
 they are not partitions of the native series.
 
 \paragraph{General radix with numerator.} \evidence{Conditional}; \evidence{External input}: Dias da Silva--Hamidoune and Cauchy--Davenport. Let
@@ -611,7 +613,7 @@ shrink this length, while Corollary~\ref{cor:accuracy} shows that the accuracy o
 
 \section{Limits and open questions}\label{sec:open}
 We do not know a bound $M_N=O(N\log N)$ or even a polylogarithmic bank bound $h(p)=(\log p)^{O(1)}$; finite computation shows $h(p)$ small for small $p$ (Section~\ref{sec:status}) but this is
-only a measurement. The constant $2\log2$ is not claimed to be optimal. We do not know whether target-specific completion is cheaper than full coverage, nor an unconditional
+only a measurement; this statement reflects the pinned Phase~41 baseline, and later repository work on polylogarithmic banks is outside this manuscript. The constant $2\log2$ is not claimed to be optimal. We do not know whether target-specific completion is cheaper than full coverage, nor an unconditional
 partition of the standalone BBP or harmonic-difference rows. Nothing here concerns the digits of $\log 2$.
 
 \section{Status of the proofs and data availability}\label{sec:status}
@@ -643,8 +645,10 @@ For the stages $X=1,8,64,512$ the replay computes the exact widths $H(X)=1,7,13,
 $0,12,152,1199$ indices, selects $0,5,50,380$ helpers, and closing indices $8,256,4096,32768$, reduced denominator exponents $11,264,4108,32783$.
 These finite measurements certify only these stages. The remaining dependencies are listed in the ledger accompanying this manuscript.
 
-\paragraph{Review status.} The quantitative bank theorem, which carries the exponent in Theorem~\ref{thm:A}, is proved here in full but has not been independently
-reconstructed or reviewed by a human specialist. The earlier proof gives the coefficient $60$ in place of $2\log2$ with the same structure.
+\paragraph{Review status.} The quantitative bank theorem, which carries the exponent in Theorem~\ref{thm:A}, is proved here in full. It has been reconstructed
+from its statement by one cross-provider AI audit (Phase 42 Stage~0 note \texttt{S0-Audit-Bank-Log-Gemini}, repository commit \texttt{becdbe4}, verdict
+``sound with explicit minor repairs'', no mathematical gap found); cross-provider AI review is not independent human peer review, and the
+theorem has not been reviewed by a human specialist. The earlier proof gives the coefficient $60$ in place of $2\log2$ with the same structure.
 Priority statements are provisional: we have not located a statement of Theorem~\ref{thm:B} in the sources examined, and a failed search does not establish novelty.
 
 \section*{Use of AI tools}

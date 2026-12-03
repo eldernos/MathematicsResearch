@@ -5,7 +5,7 @@
 | # | File | Content |
 |---|---|---|
 | 1 | [paper.tex](paper.tex) | manuscript source |
-| 2 | [paper.pdf](paper.pdf) | compiled on Hail (`pdflatex`, `bibtex`, `pdflatex` ×2), 12 pages, 0 undefined references |
+| 2 | [paper.pdf](paper.pdf) | compiled on Hail (`pdflatex`, `bibtex`, `pdflatex` ×2), 13 pages, 0 undefined references |
 | 3 | [references.bib](references.bib) | bibliography; primary texts not opened are flagged in each entry |
 | 4 | [LEDGER.md](LEDGER.md) | claim-by-claim evidence ledger, dependency map, Lean inventory, unresolved issues |
 | 5 | [VERIFICATION.md](VERIFICATION.md) | reproduction commands, certificate runs, review status |
