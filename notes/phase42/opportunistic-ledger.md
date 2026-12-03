@@ -1,12 +1,30 @@
-# Phase 42 Opportunistic Discovery Ledger (§W6)
+# Phase 42 opportunistic discovery ledger
 
-Standing ledger of unexpected mathematical opportunities, wildcard discoveries, and cross-applications opened during Phase 42 outside the predetermined principal plan.
-**Cross-provider AI review is not independent human peer review.**
+The protected wildcard assignments began alongside the principal tracks. Each entry records a mathematical test, what failed, and what survived review. **Cross-provider AI review is not independent human peer review.** Full hashes, models and effort settings appear in the [assignment manifest](assignment-manifest.toml).
 
-## Protected Wildcard Assignments Opened in Wave I
+## Stern's sequence · GF-277
 
-- **`W1-W-Wildcard-Astra` (`gpt-6.2-astra xhigh`):** Open-ended exploratory discovery across classical $q$-series, infinite products, polynomial-exponent generating functions, arithmetic recurrences, cross-radix/joint digit laws, and fundamental limitations.
-- **`W1-W-Wildcard-Gemini` (`gemini-4-neon xhigh`):** Independent Gemini open-ended exploratory discovery connecting existing project machinery to previously unexplored arithmetic structures and distributional laws.
-- **`W1-W-Wildcard-Sonnet` (`claude-sonnet-5-5 high`):** Independent Sonnet open-ended exploratory discovery (mandated by §W1).
+Astra (`d98ad65`) lifted the binary Stern recursion to triples containing the height H(n) = Σⱼ<ₙ s(j). The stationary marginal gives a natural density with power-saving error at every fixed modulus d. It is uniform exactly when gcd(d,6) = 1. A missing residue disproves uniformity mod 4, and counting reachable vertices mod 3 gives weights (4,5,5) instead of the actual law (2,3,3)/8. This distinguishes orbit support from probability. **Paper proof.** The recursions and the mod-4 exclusion also have **Kernel-verified** statements. [Proof](w1-wildcard-astra.md) · [Exact graph and digit checks](../../scripts/phase42_wildcard_astra.py) · [Lean](../../NormalityChecker/ArithmeticOptimization.lean)
 
-*(Entries for each concrete discovery, falsified hypothesis, and escalated breakthrough will be appended as Wave I–III results arrive.)*
+R3 (`c36f081`) checked small graphs and prefix measurements. Repair `8e98761` separated those measurements from the asymptotic proof. In Wave III (`38a7e08`, repaired at `d67e533`), distinct polynomial degrees yield independent height factors. For r equal-weight binary clocks mod 3 the zero-frequency is (2+(−1/8)ʳ)/3. At r = 2 the limiting discrepancy is 11/32. **Open.** Removing the dilation by the multiplicative order of the radix requires a twisted all-modulus height law. [Review](r3-review-dghw-sonnet.md) · [Escalation](w3-cross-track-exploitation-astra.md)
+
+## Kempner–Mahler quotients · GF-278 and BA-133
+
+Sonnet (`a905a1d`) propagated head residues across geometric gaps. The empirical word laws have explicitly computable polygonal cluster sets. A zero-free primitive-root prime gives the full-reptend law of 1/d. At d = 37 this refutes universal frequency destruction by division. At d = 57 the digit frequency exists while the pair frequency oscillates. Quadratic reciprocity caps even-base order at two in the zero-free prime primitive-root construction. **Paper proof** with a **Kernel-verified** reciprocity restriction. [Proof](w1-wildcard-sonnet.md) · [Replay](../../scripts/phase42_wildcard_sonnet.py)
+
+R1a (`b600c93`) found a corollary had extended the discrepancy 2/d to a zero-hitting orbit. Repair `8ab849d` restored the zero-free hypothesis. Wave III realized every exact binary order k at dimension zero by coupling two geometric clocks to a de Bruijn cycle, computed discrepancy from two endpoints, and certified a single ternary clock of order 1000 using the prime 6446·3¹⁰⁰⁰+1. The finite prime/order witness is unconditional. Positive-density claims for an infinite prime family use GRH (**Conditional**). Single-clock binary order ≥ 3 at composite d remains **Open**. [Review](r1a-review-cgem-wson-sol.md) · [Constructions and certificate](w3-cross-track-exploitation-astra.md)
+
+## Automatic and morphic discrepancies · GF-279, GF-280 and BA-135
+
+Gemini (`b6864a5`) used a cylinder mass floor to bound the extrema of the discrepancy function by its values at finitely many endpoints. The method yields exact native discrepancies for Thue–Morse, Mahler reciprocals, Rudin–Shapiro, regular paperfolding and the Fibonacci word. In particular, the Fibonacci word has discrepancy 1−1/b. For Y_b = 1/X_b the binary value is its own discrepancy. Dividing by primes of non-dyadic radix order gives uniform tilings, whereas dyadic-order factors allow discrepancies approaching one. Coprime divisions have infimum zero and supremum one even at strong dimension zero. **Paper proof.** [Proof](w1-wildcard-gemini.md) · [Finite checks](../../scripts/phase42_wildcard_gemini.py)
+
+Three proposed extensions failed. Christoffel spikes exclude a relatively open binary Sturmian plateau. The paperfolding quotient P₂/3 does converge, with a factor-three rescaling of discrepancy. The proposed Rudin–Shapiro extremal address −10/3 fails the finite word test. R6 (`57433fa`) required the mixed-denominator argument and a proof of universal limit existence. Repair `8ca98e2` supplied the enlarged CRT state space, factorization, endpoint and transcendence arguments. **Open.** Determine the size of the Sturmian plateau and closed forms at general dyadic-order divisors. [Review](r6-review-wildcard-gemini-sol.md) · [Repaired proof and failed tests](w1-wildcard-gemini.md)
+
+## Cross-track consequences
+
+- **GF-265, GF-266.** Computing exact depth exposed a parity effect and explicit exceptions n = 2ᵏ+2 at k ≥ 46 for the 24-node logarithm. Positive overhang persists on lower density > 997/1000 even though both denominator rates improved. **Paper proof.** [Depth laws](w3-cross-track-exploitation-astra.md)
+- **GF-270, GF-271, BA-130.** The 91-, 171- and 715-index counterexamples refuted the proposed completed-depth lower bound. An infinite cubic family gives unbounded drops. Marking the next group after the previous packet ends controls digit overlap, at the expense of two bank widths. At most two open groups eventually forces a squared-log deadline on a subsequence. Selective retention isolates the Stoneham stream while preserving a polylog deadline. **Paper proof**, with **Kernel-verified** finite counterexamples. [Packets](w1-partitions-gemini.md) · [Wave III](w3-cross-track-exploitation-astra.md)
+- **GF-267, GF-275.** Combining super-logarithmic full heads with four-ray resets gives uniform marginals and a positive diagonal Haar component in every joint subsequential law. A sparse-injection normal example falsifies a denominator-size-only remainder test. **Paper proof.** [Ray laws](w1-joint-crossapp-sol.md) · [Growing heads](w3-cross-track-exploitation-astra.md)
+- **GF-274, BA-132.** Source-disjoint recoding gives an actual octal saving, while a congruence argument rules out a further price reduction from isolated units even with arbitrarily wide replacement blocks. The remaining shortfall keeps the octal classification **Open**. [Coupled recoding](w1-lambert-astra.md) · [Pricing barrier](w3-cross-track-exploitation-astra.md)
+
+R7 (`16cbe11`) reviewed the Wave III deductions and replays. The repaired work (`d67e533`) supports targeted specialist reading of the Stern, Mahler and endpoint results. The three compiled Campaign VIII manuscripts cover different subjects. [Wave III review](r7-review-w3-util-gemini.md) · [Checkpoint](README.md)
