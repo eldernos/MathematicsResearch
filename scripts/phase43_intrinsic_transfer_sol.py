@@ -219,8 +219,12 @@ def replay_depths():
         tie_classes.append(root)
     tight = F(1, 1 << 20) + F(1, 1 << 31) + F(2, (1 << 45) - 2)
     assert tie_classes == [151023, 1053818881] and tight < F(1, 1000000)
-    assert all(sum(a * pow(j, m, 8) for k, j, h, a in TWELVE if (k, h) == (8, 24)) % 8
-               in ((0, 4) if m % 2 else (4,)) for m in (1, 2))
+    deepest_rows = [(j, a) for k, j, h, a in TWELVE if (k, h) == (8, 24)]
+
+    def deepest_residue(m):
+        return sum(a * pow(j, m, 8) for j, a in deepest_rows) % 8
+
+    assert deepest_residue(1) in (0, 4) and deepest_residue(2) == 4
     for n in range(1, 65):
         value = log_sample(TWENTY_FOUR, n)[0]
         modulus = 1 << 40
@@ -234,6 +238,25 @@ def replay_depths():
         n = (1 << k) + 2
         assert 22 * (n - 2) + k - 1 > 22 * n + v2(n) - 1
     print(f"A2: v2(E(n))=15 class {rare_class} mod 8192, refined classes {tie_classes}, 64 depths, 35 large-index comparisons")
+
+    # Check the unique deepest layer using small residues and bounds on all other layers.
+    n, remainder = divmod((1 << 65) + 1, 3)
+    assert remainder == 0 and v2(n) == 0
+    endpoint = 24 * n
+    contender = endpoint - 8
+    assert contender == 1 << 68
+    assert (3 * n - 1) % (1 << 64) == 0 and (3 * n - 1) % (1 << 66) != 0
+    assert deepest_residue(endpoint) == deepest_residue(contender) == 4
+    endpoint_depth = 8 * endpoint + v2(endpoint) - v2(deepest_residue(endpoint))
+    contender_depth = 8 * contender + v2(contender) - v2(deepest_residue(contender))
+    assert endpoint_depth == 192 * n + 1 and contender_depth == 192 * n + 2
+
+    earlier_max = contender - 1
+    assert 8 * earlier_max + earlier_max.bit_length() - 1 - 2 < contender_depth
+    assert all(8 * m + v2(m) - 2 < contender_depth for m in range(contender + 1, endpoint))
+    assert all(k * h * n + (h * n).bit_length() - 1 < contender_depth
+               for k, _, h, _ in TWELVE if (k, h) != (8, 24))
+    print("A2: 12-node cutoff (2^65+1)/3 has unique deepest layer at 2^68 and depth 192*n+2")
 
 
 def projections(rows):
