@@ -2,7 +2,7 @@
 
 Let $s(0)=0$, $s(1)=1$, $s(2n)=s(n)$ and $s(2n+1)=s(n)+s(n+1)$. Write $H(n)=\sum_{j<n}s(j)$, starting at $j=0$. **The partial sums $H(n)$ are uniformly distributed modulo $d$ exactly when $\gcd(d,6)=1$.** At every modulus the departures from uniformity factor into independent corrections modulo 4 and modulo 3. In particular, $H(n)$ never equals 3 modulo 4, and each of the other three classes has density $1/3$. Theorem 1 gives every density.
 
-As a digit application, the irrational number $\frac13\sum_{n\ge1}s(n)2^{-2n^3}$ has binary zero frequency $5/8$ and limiting extreme interval discrepancy $5/12$. Corollary 3 gives both numbers for every odd denominator in the corresponding family.
+As a digit application, take $Q(n)=2n^3$, where $2=\mathrm{ord}_3 2$. The irrational number $X=\frac13\sum_{n\ge1}s(n)2^{-2n^3}$ has binary zero frequency $5/8$ and limiting extreme interval discrepancy $5/12$. Corollary 3 gives both numbers for every odd denominator in the corresponding family.
 
 ## Campaign VII, W1-W-Wildcard-Astra · §6 research header
 
@@ -19,7 +19,7 @@ As a digit application, the irrational number $\frac13\sum_{n\ge1}s(n)2^{-2n^3}$
 1. **What structure was noticed?** In the Phase 41 theta calculation the rational site is a partial sum modulo the denominator. Stern's two elementary shears give a third, summatory coordinate with a different determinant.
 2. **Which project theorem applies?** The density-one approximation by oriented rational sites in GF-255 suggests the transfer. Its periodic coefficient-state argument needs replacement. The positive Stern tail picks the right side of every site. [Phase 41 opportunity Q1](../phase41/opportunistic-ledger.md) · [Registry](../../docs/registry/GF.toml)
 3. **Why is it interesting?** An arithmetic obstruction in the partial sums survives at every multiple of 4. A different obstruction at 3 changes digit discrepancy by an exact factor $5/4$ in the binary family.
-4. **What is the literature context?** Reznick established equidistribution of the first two coordinates on primitive pairs. Heuberger, Krenn and Lipnik analyze the real growth of the Stern summatory function. The result addressed here is the natural-density law of that summatory function modulo an arbitrary integer. Historical priority of this formula has not been established. [Reznick](https://cs.uwaterloo.ca/journals/JIS/VOL11/Reznick/reznick4.html) · [Heuberger, Krenn and Lipnik, §5](https://link.springer.com/article/10.1007/s00453-022-00950-y)
+4. **What is the literature context?** Reznick established equidistribution of the first two coordinates on primitive pairs. The closest related work we identified is Northshield’s generalization of Reznick’s residue formula for Stern values to related sequences. Heuberger, Krenn and Lipnik analyze the real growth of the Stern summatory function. The result addressed here is the natural-density law of that summatory function modulo an arbitrary integer. Historical priority of this formula has not been established. [Reznick](https://cs.uwaterloo.ca/journals/JIS/VOL11/Reznick/reznick4.html) · [Northshield, *Some Generalizations of a Formula of Reznick* (2022)](https://www.mathstat.dal.ca/FQ/Papers1/60-5/northshield.pdf) · [Heuberger, Krenn and Lipnik, §5](https://link.springer.com/article/10.1007/s00453-022-00950-y)
 5. **Strongest plausible theorem?** A closed density formula for every modulus, with independence across its prime-power components and an all-prefix error saving for each fixed modulus.
 6. **Weakest useful result?** A single nonperiodic coefficient family whose modular summatory states have provable frequencies and give an exact overlapping word law after rational division.
 7. **What obstacle remained?** Uniformity of a primitive pair alone says nothing about the extra coordinate. The two-generator orbit, including its possible dependence on the same binary suffix at different primes, must be determined.
@@ -116,7 +116,7 @@ For discrepancy take the supremum of $|P_N(I)-|I||$ over half-open intervals in 
 
 ## 3. Binary discrepancy and bias
 
-**Corollary 3 (Paper proof).** Take $b=2$ and any odd $d\ge3$ in Theorem 2. For every $k\ge2$, the binary zero frequency and limiting extreme discrepancy are respectively
+**Corollary 3 (Paper proof).** Take $b=2$ and any odd $d\ge3$ in Theorem 2. For $Q(n)=(\mathrm{ord}_d 2)n^k$ with $k\ge2$, the binary zero frequency and limiting extreme discrepancy are respectively
 
 $$
 \begin{cases}
@@ -133,7 +133,9 @@ For uniform weights the arc expression in Theorem 2 is always $1/d$. If $3\mid d
 
 **Finite certificate.** The script independently forms 8,192 child triples from directly summed Stern values, then checks the full reachable graphs for $1\le d\le32$ and $d=36,45,60,72$ (211,200 states in total). For each graph it reconstructs integer stationary masses by suffix enumeration, verifies the incoming mass equation at each state, and compares each height marginal with Theorem 1. The source audits its own AST for floating-point and complex literals, true division and floating-point calls. [Exact replay script](../../scripts/phase42_wildcard_astra.py)
 
-The first failed guess was uniformity at every modulus prime to 3. The twelve-state graph modulo 4 excludes a whole height class. A second failed shortcut was to sample all reachable states uniformly even at 3. Their height counts modulo 3 are $(4,5,5)$, whereas the stationary marginal is $(2,3,3)/8$. The singular generator makes vertex counts insufficient there.
+Separately, the cross-model reviewer compared brute-force prefix counts of $H(n)$ over $2^{24}$ indices with Theorem 1 at every $d\le60$ and at $d=72,81,96,100,144,162$. The largest reported absolute frequency deviation was $1.1\times10^{-3}$. [Review, §0, check 1](r3-review-dghw-sonnet.md)
+
+The first failed guess was uniformity at every modulus prime to 3. The twelve-state graph modulo 4 excludes a whole height class. A second failed shortcut was to sample all reachable states uniformly even at 3. The replay counts reachable vertices by height modulo 3 and gives $(4,5,5)$, whereas the stationary marginal is $(2,3,3)/8$. The singular generator makes vertex counts insufficient there.
 
 For the binary cubic examples with $d=3,5,9,15$, direct long division through $Q(15)$ checks respectively 6,596, 13,344, 20,092 and 13,344 interior five-bit words. At that depth the omitted tail lies strictly below $1/d$ after scaling, by the bound in Theorem 2, so the integer division recovers the actual prefix. The limiting discrepancies from the finite site formula are respectively $5/12,1/5,5/36,1/12$. The finite comparisons check implementation and indexing. The infinite limits follow from the proofs.
 

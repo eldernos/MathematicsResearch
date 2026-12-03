@@ -6,12 +6,13 @@ from functools import cache
 from itertools import product
 from math import factorial, gcd, isqrt, lcm
 from pathlib import Path
+from sys import argv
 
 
 def audit():
     imports = {"collections": {"Counter"}, "fractions": {"Fraction"}, "functools": {"cache"},
                "itertools": {"product"}, "math": {"factorial", "gcd", "isqrt", "lcm"},
-               "pathlib": {"Path"}}
+               "pathlib": {"Path"}, "sys": {"argv"}}
     for node in ast.walk(ast.parse(Path(__file__).read_text(encoding="utf-8"))):
         if isinstance(node, ast.Constant) and type(node.value).__name__ in {"float", "complex"}:
             raise ValueError("inexact literal")
@@ -161,6 +162,17 @@ def fixed_scan():
     assert not any(undilated_pair(d) for d in range(1, 50001, 2))
     print("undilated signed theta through denominator 50000: exact order one")
     return totals
+
+
+def direct_scan():
+    """Check the original denominator at every row and clock, without descent."""
+    for d in range(1, 1001, 2):
+        rows, drift = records("phi", d)
+        closed = expanded(rows, drift, d)
+        pairs = histogram(closed, d, 2)
+        assert sum(pairs[2:]) == F(1, 2), d
+        assert not uniform(pairs), d
+    print("full lifted cycles at all odd denominators through 1000: exact order one")
 
 
 def phi_witness(d, k, allow_numerator=True):
@@ -487,6 +499,9 @@ def cluster_tests():
     tri = ((F(1, 2), F(1, 2), 0), [(1,)], {0: 0})
     hexa = ((2, -1, 0), [(-1,)], {0: 0})
     assert quadratic_word_law(2, 1, [tri, hexa], 3) == {0: {1: 1}}
+    for s, mass in ((11, F(1, 9)), (18, F(3, 16)), (27, F(1, 25)), (38, F(1, 9))):
+        polygon = ((F(s-2, 2), F(4-s, 2), 0), [(-1,)], {0: 0})
+        assert quadratic_word_law(2, 1, [tri, polygon], 3) == {0: {1: 1-mass}, 7: {1: mass}}
     penta = ((F(3, 2), F(-1, 2), 0), [(-1,)], {0: 0})
     assert quadratic_word_law(2, 1, [tri, penta], 3) == {7: {3: F(1, 6)}, 0: {1: 1, 3: F(-1, 6)}}
     # A transient sign change, a dropped identical polynomial, a finite
@@ -677,6 +692,10 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable assertions")
     audit()
+    if argv[1:] == ["--direct"]:
+        direct_scan()
+    elif argv[1:]:
+        raise SystemExit("usage: python -B scripts/phase42_automata_astra.py [--direct]")
     print("fixed undilated denominators <=255 attaining pairs", dict(fixed_scan()))
     minimum_tests()
     volume_tests()
