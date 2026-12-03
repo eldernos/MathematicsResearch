@@ -42,7 +42,8 @@ normality for quadratic-exponent $q$-series\par}
 Fix a radix $b\ge2$ and a denominator $d$ coprime to $b$. Let
 $Y=d^{-1}\sum_n c(n)\,b^{-Q(n)}$, where $Q$ is an integer-valued quadratic
 polynomial with positive leading coefficient and $c$ is an integer-valued
-quasipolynomial. Examples are rational multiples of Jacobi's
+quasipolynomial (or a finite sum of such series on interleaved progressions with a common
+leading coefficient, as in Definition~\ref{def:admissible}). Examples are rational multiples of Jacobi's
 $\varphi(-b^{-M})=1+2\sum_{n\ge1}(-1)^nb^{-Mn^2}$, of the triangular false theta series and of
 Euler's pentagonal series at $q=1/b$, and of their derivatives. We show that the frequency of every
 base-$b$ word in $Y$ exists and is computed by a finite oriented residue automaton with at most
@@ -158,7 +159,7 @@ $d=3,7,8$ and discrepancy $1/2,1/4,2/9$.
 \end{example}
 
 \begin{mainthm}[Same-argument joint laws]\label{thm:C}
-Let $Y_1,Y_2$ be admissible in the same radix $b$ with leading coefficients $A_1,A_2$ and orders $o_1,o_2$; put $O=\operatorname{lcm}(o_1,o_2)$.
+Let $Y_1,Y_2$ be admissible in the same radix $b$, each with infinitely many nonzero terms, with leading coefficients $A_1,A_2$ and orders $o_1,o_2$; put $O=\operatorname{lcm}(o_1,o_2)$.
 For each clock $u\in\Z/O$ let $\nu_i^{u}$ be the measure $\nu_i$ restricted to clocks $\equiv u\pmod{o_i}$ and renormalized.
 \begin{enumerate}
 \item[(a)] If $A_1/A_2$ is not the square of a rational number, the pair of oriented sites of $(\{b^tY_1\},\{b^tY_2\})$ has limiting law
@@ -216,7 +217,7 @@ denominator-only rescalings of a fixed, undilated triangular false theta at $q=1
 No statement concerns a benchmark constant.
 
 \section{The oriented residue automaton: proof of Theorem A}\label{sec:proofA}
-Let $\beta$ be an inverse of $b$ modulo $d$ ($\beta=0$ if $d=1$). List the \emph{jumps} $(n,h)$ in the order of their exponents
+Let $\beta$ be an inverse of $b$ modulo $d$ (when $d=1$ every head $H_{n,h}$ below is identically $0\in\Z/1\Z$ and $o=1$; a negative power $\beta^{Q}$ stands for $b^{-Q}\bmod d$). List the \emph{jumps} $(n,h)$ in the order of their exponents
 $Q_h(n)$; for $n\ge n_1$ this is lexicographic order by $(n,h)$ and the exponents increase strictly.
 The \emph{head} after jump $(n,h)$ is
 \[
@@ -231,7 +232,7 @@ There are $n_1$ and $T\ge1$ such that $(H_{n+T,h},\sigma_{n+T,h})=(H_{n,h},\sigm
 \end{lemma}
 \begin{proof}
 An integer-valued polynomial $g$ satisfies $g(m+d\,r!)\equiv g(m)\pmod d$ where $r=\deg g$ (expand in binomial coefficients
-$\binom mi$ with $i\le r$). On each residue class $n\equiv r_0\pmod p$ the function $n\mapsto f_{h,r_0}(r_0+pm)$ is
+$\binom mi$ with $i\le r$). On each residue class $n\equiv r_0\pmod p$ the function $m\mapsto f_{h,r_0}(r_0+pm)$ is
 integer-valued in $m$, and $Q_h(n)\bmod o$ is periodic in $n$ since $Q_h$ is integer-valued of degree $2$. Hence the increments
 $\tau_{n,h}=c_h(n)\beta^{Q_h(n)}\bmod d$ are periodic in $n\ge n_0$ with a common period $P$. A nonzero polynomial has finitely
 many zeros and finitely many sign changes, so for large $n$ the vanishing pattern $[c_h(n)=0]$ and the signs of $c_h(n)$ are
@@ -263,7 +264,7 @@ Let $n$ be the row of the $(j{+}1)$st nonzero jump. Each row contains at most $s
  \sum_{l\ge1}|\gamma_{j+1+l}|\,b^{-\Delta_l}\le C(1+e_{j+1})^D\sum_{l\ge1}(1+\Delta_l)^Db^{-\Delta_l}\longrightarrow0,
 \]
 because $1+e_{j+1}\asymp n^2$ is polynomial in $n$ while the sum decays like $b^{-\kappa n}$ times a polynomial. As $|\gamma_{j+1}|\ge1$, the first term dominates in sign and size,
-giving the first two assertions. For the last one, $|\gamma_{j+1}|\le C'(j+2)^{D'}$, while $b^{-K\log(j+2)}=(j+2)^{-K\log b}$ is smaller than any fixed power once $K$ is large.
+giving the first two assertions. For the last one, by the proof of Lemma~\ref{lem:period} the vanishing pattern $[c_h(n)=0]$ is eventually periodic, and since there are infinitely many nonzero terms every period contains one; hence $n_{j+1}=O(j)$, $e_{j+1}=O(j^2)$ and $|\gamma_{j+1}|\le C(1+e_{j+1})^D\le C'(j+2)^{D'}$, while $b^{-K\log(j+2)}=(j+2)^{-K\log b}$ is smaller than any fixed power once $K$ is large.
 \end{proof}
 
 \begin{lemma}[Reading a word]\label{lem:read}
@@ -310,7 +311,7 @@ within $\epsilon$ of a site, and the site masses converge. Both the excess $\mu_
 of a circular arc (the deficit is the excess of the complementary arc, which may pass through $0\equiv1$). If an arc's $\epsilon$-thickening contains a
 set of $h$ cyclically consecutive atoms, it has length $\ge(h-1)/d-2\epsilon$ and $\mu_N$-mass $\le\sum w+o(1)$; so the excess is at most the displayed
 maximum plus $2\epsilon+o(1)$. Conversely thicken an optimal block of $h$ consecutive atoms by $\epsilon$ on each side; its mass is $\ge\sum w-o(1)$ and its length is
-$(h-1)/d+2\epsilon$. Let $N\to\infty$, then $\epsilon\to0$. The case $d=1$ has the single atom $w_0=1$ and gives $1$.
+$(h-1)/d+2\epsilon$. If this thickened arc crosses $0\equiv1$, its complement in $[0,1)$ is an interval whose deficit equals the arc's excess. Let $N\to\infty$, then $\epsilon\to0$. The case $d=1$ has the single atom $w_0=1$ and gives $1$.
 \end{proof}
 
 \begin{remark}[Denominators sharing a prime with $b$]\label{rem:radix}
@@ -361,11 +362,11 @@ For $23\varphi(-2^{-8})/255$ see \cite{repo41}; its discrepancy is $46/255$ (Fin
 
 \section{Joint laws: proof of Theorem C and Example~\ref{ex:joint}}\label{sec:proofC}
 \begin{lemma}\label{lem:weyl}
-Let $\alpha_1,\alpha_2>0$ with $\alpha_1/\alpha_2\notin\Q$, let $O\ge1$ and $u\in\Z$. Then $(\alpha_1\sqrt t,\alpha_2\sqrt t)\bmod1$ for $t\le N$, $t\equiv u\pmod O$ is equidistributed in $\mathbb T^2$.
+Let $\alpha_1,\alpha_2>0$ with $\alpha_1/\alpha_2\notin\Q$, let $O\ge1$ and $0\le u<O$. Then $(\alpha_1\sqrt t,\alpha_2\sqrt t)\bmod1$ for $t\le N$, $t\equiv u\pmod O$ is equidistributed in $\mathbb T^2$.
 \end{lemma}
 \begin{proof}
 By Weyl's criterion \cite{weyl1916,kuipers1974} it suffices to show $\sum e(\lambda\sqrt t)=o(N)$ for $\lambda=m_1\alpha_1+m_2\alpha_2\ne0$, which holds for $(m_1,m_2)\ne(0,0)$ by irrationality of the ratio.
-Put $F(x)=e(\lambda\sqrt{u+Ox})$, so $|F'(x)|\ll x^{-1/2}$. First-order Euler--Maclaurin summation gives $\sum_{m\le X}F(m)=\int_0^XF+O(1+\int_0^X|F'|)=\int_0^XF+O(\sqrt X)$, and with $y=\sqrt{u+Ox}$ the integral is $\int e(\lambda y)\,(2y/O)\,dy=O(\sqrt X)$ by integration by parts.
+Put $F(x)=e(\lambda\sqrt{u+Ox})$ on $[1,X]$, where $u+Ox\ge O\ge1$, so $|F'(x)|\ll x^{-1/2}$ there with no endpoint singularity (for $u=0$ the function is not differentiable at $x=0$, and the term $m=0$ is $O(1)$ and is set aside). First-order Euler--Maclaurin summation gives $\sum_{1\le m\le X}F(m)=\int_1^XF+O(1+\int_1^X|F'|)=\int_1^XF+O(\sqrt X)$, and with $y=\sqrt{u+Ox}$ the integral is $\int e(\lambda y)\,(2y/O)\,dy=O(\sqrt X)$ by integration by parts.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:C}]

@@ -14,14 +14,15 @@ keywords = ["normal numbers", "finite orders of normality", "q-series", "theta f
 registry_ids = ["GF-254", "GF-255", "GF-256", "GF-257"]
 barrier_ids = ["BA-124"]
 supersedes = ""
-# Source pin: the verified Phase 41 baseline. The Phase 42 branch tip that holds this manuscript carries
-# the same Lean and script sources (no change under NormalityChecker/ or scripts/ since b4c8865).
+# Source pin: the verified Phase 41 baseline. All of NormalityChecker/ and every cited Phase 41 script are
+# byte-identical to b4c8865 on the Phase 42 branch (new scripts/phase42_*.py files are not cited here).
 research_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
 lean_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
 baseline_receipt = "343979cae3cd25d5fc50e4895a34ef37505b59a2"
 abstract = """
 Let Y = d^{-1} sum c(n) b^{-Q(n)} with b >= 2, d coprime to b, Q an integer-valued quadratic polynomial of positive
-leading coefficient and c an integer-valued quasipolynomial; examples are rational multiples of the dilated Jacobi function
+leading coefficient and c an integer-valued quasipolynomial (or a finite sum of such series on interleaved
+progressions with a common leading coefficient); examples are rational multiples of the dilated Jacobi function
 phi(-b^{-M}), of the triangular false theta function and of Euler's pentagonal series at q = 1/b, and their derivatives.
 The frequency of every base-b word in Y exists and is computed by a finite oriented residue automaton with at most d + 1
 output sites, and Y has finite-state dimension 0. If Y is normal of order k then b^k <= d + 1; the bound is sharp, the

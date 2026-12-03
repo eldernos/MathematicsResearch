@@ -57,6 +57,8 @@ Based on the kinds of published work the repository's audits and the agent know;
 
 ## 4. Optional outreach draft (NOT sent)
 
+The standalone drafts (abstract, summary, announcement, alphaXiv, reviewer inquiry templates and reviewer packet) are in [`submission/`](submission/) and are indexed by the package [README](README.md). All are marked not submitted / not sent / not posted.
+
 > **Subject:** Short note on exact orders of normality for quadratic-exponent q-series — request for a critical read
 >
 > Dear [Name],
@@ -90,5 +92,7 @@ Gates before any public preprint:
 * **G2.** Check the block-entropy theorem against the published statement for a `b`-letter alphabet (ledger U2), or replace the dimension claim with a direct finite-state gambler argument. Verify the volume and page details of the two finite-state-dimension citations (and Borel, Weyl, Kuipers–Niederreiter).
 * **G3.** A human priority search in the literature of automatic numbers, digit expansions of lacunary series and normality orders (section 1 above), after which the "new" claims may need to be reworded.
 * **G4.** Owner decisions: manuscript numbering, release label, whether the Euler remark stays as written.
+
+The Stage 0 reconstruction [`notes/phase42/s0-audit-automata-ray-lambert-sol.md`](../../notes/phase42/s0-audit-automata-ray-lambert-sol.md) §3 found `GF-254`, `GF-255` and `GF-257` sound and the Phase 42 cross-provider manuscript review [`r4-review-manuscripts-gemini.md`](../../notes/phase42/r4-review-manuscripts-gemini.md) §1 found the mathematical core sound; both are AI review, and neither lowers gates G1–G4. The review's two Moderate findings are repaired (see [`VERIFICATION.md`](VERIFICATION.md) §6).
 
 Not a gate but a caveat: an exact finite order of simple normality is not normality, and the paper says so; the order theorem is positive and a barrier at the same time.

@@ -37,7 +37,10 @@ for (M, a, label) in [(4, 3, "phi(-2^-4)/5"), (4, 1, "phi(-2^-4)/15")]:
     for L in (1, 2, 3, 4):
         fr, tot = word_freq(bits, L)
         mx = max(abs(float(fr.get(format(w, '0%db' % L), 0)) - 2.0 ** -L) for w in range(2 ** L))
-        zero = [format(w, '0%db' % L) for w in range(2 ** L) if format(w, '0%db' % L) not in fr or float(fr[format(w, '0%db' % L)]) < 1e-3]
+        # Edge-noise filter 5e-3 (not 1e-3): at each of the ~223 jumps 4n^2 <= 200000 of phi(-2^-4)/5 the digit
+        # window crosses a transition, so words such as 010 and 101 occur ~223/200000 ~ 1.1e-3 of the time even
+        # though their limiting frequency is 0. A filter of 1e-3 would miss them.
+        zero = [format(w, '0%db' % L) for w in range(2 ** L) if format(w, '0%db' % L) not in fr or float(fr[format(w, '0%db' % L)]) < 5e-3]
         print("  L=%d max|f-2^-L|=%.5f  near-zero words: %s" % (L, mx, zero))
 
 # ---------- 2. exact limit law via sites, joint 5/9 and 9/16 ----------

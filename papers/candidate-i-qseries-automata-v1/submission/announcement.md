@@ -1,0 +1,7 @@
+# Announcement drafts — NOT POSTED
+
+**DRAFT ONLY — NOT SUBMITTED / NOT SENT / NOT POSTED.**
+
+**Short post (at most 280 characters).** Draft: "Unreleased candidate: exact digit laws for quadratic-exponent q-series at rational points (e.g. theta(-2^-4)/5). Order-k normality forces b^k <= d+1, sharp; every finite order occurs. Proofs AI-checked only; no human review yet. Not normality."
+
+**Forum paragraph.** Draft: We describe a manuscript on the base-`b` digits of sparse quadratic-exponent `q`-series at rational arguments divided by a denominator coprime to `b`. A finite oriented residue automaton gives the frequency of every digit word, and the numbers have finite-state dimension zero. Normality of order `k` forces `b^k <= d + 1`, this is sharp at `d = b^k - 1`, and every positive integer is the exact order of a rational multiple of a dilated Jacobi theta value. Two series at the same argument have an exact joint digit law (rectangle discrepancies `9/16` and `5/9`). Existence of numbers of each finite order is classical. The manuscript is an unreleased candidate: the finite automaton statements are Lean-checked, the passage to the infinite series is a written proof that has been reviewed only by AI models, and it proves nothing about the digits of any classical constant. We would welcome comments from specialists in normal numbers, automatic sequences and finite-state dimension.
