@@ -1,0 +1,248 @@
+"""Phase 43 regression tests for exact math, migrations and isolated snapshots."""
+
+from contextlib import closing
+from fractions import Fraction as F
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from arithmetic_engine.cli import execution_hash
+from arithmetic_engine.ingest import BASELINE_CHECKER, export_snapshot, ingest_snapshot
+from arithmetic_engine.migration import migrate, rollback, schema_version
+from arithmetic_engine.search import Domain
+from arithmetic_engine.store import Store, dominates
+from arithmetic_engine.verifier import certify, encode, read, replay, source_record
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "docs/engine/examples"
+LOG = dict(target="ln 3/2", nodes=["1/2"], coefficients=[1], slopes=[1], N=7)
+
+
+class Phase43AdapterTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = source_record()
+
+    def check(self, adapter, spec):
+        certificate = certify(adapter, spec, self.source)
+        self.assertEqual(replay(json.loads(encode(certificate)))["status"], "verified")
+        return certificate["result"]
+
+    def test_phase42_frontier_rates_chamber_and_masking(self):
+        inputs = read(EXAMPLES / "phase42-frontier.json")["bounds"]
+        results = {row["label"]: self.check(row["adapter"], row["input"]) for row in inputs}
+        flagship = results["24-node flagship"]
+        crossing = results["13-node crossing"]
+        for result, rho, delta, depth in [(flagship, F(1, 14), F(4, 7), 195),
+                                          (crossing, F(1, 12), F(3, 5), 194)]:
+            self.assertEqual(result["witness"]["rho"], (rho, rho))
+            self.assertEqual(result["witness"]["delta"], (delta, delta))
+            self.assertLess(result["witness"]["shifted_log_denominator_rate"][1], F(1, 2))
+            self.assertTrue(all(result["witness"]["parity_constants"]))
+            self.assertEqual(result["pre_clearing"]["unshifted_radix_depth"], depth)
+            self.assertTrue(result["pre_clearing"]["masking_certified"])
+            self.assertEqual(result["usable_post_clearing_window"], 0)
+            cancellations = result["retained_prime_cancellations"]
+            self.assertTrue(cancellations["cancelled_prime_depths"])
+            self.assertEqual(cancellations["dyadic_depth"]["clock_parity"], 1)
+            self.assertEqual(cancellations["dyadic_depth"]["attained_depth"], depth)
+            profile = next(p for p in result["profiles"] if p["profile"].startswith("combined/"))
+            self.assertTrue({"off_radix_rate", "radix_depth_rate", "total_denominator_rate",
+                             "absolute_approximation_error", "usable_post_clearing_window",
+                             "pre_clearing_overhang", "coefficient_height", "retained_prime_powers",
+                             "template_compatibility"} <= profile["objectives"].keys())
+        even = self.check("log-identity", dict(inputs[0]["input"], shift=112))
+        depth = even["retained_prime_cancellations"]["dyadic_depth"]
+        self.assertEqual((depth["clock_parity"], depth["attained_depth"]), (0, 178))
+        for label, height in [("10-node height 342", 342), ("13-node height 264", 264)]:
+            self.assertEqual(results[label]["witness"]["profile"]["coefficient_height"], (height, height))
+        schedule = results["24-node two-group chamber 1"]
+        self.assertEqual((schedule["short_cutoff"], schedule["long_cutoff"], schedule["clearing_depth_upper"]),
+                         (F(1, 14), F(1, 7), F(11, 7)))
+        dual = results["D = 191 full-alphabet exclusion"]["witness"]
+        self.assertEqual((dual["columns"], dual["dual"][-2:]), (264, [0, F(-640, 441)]))
+
+    def test_phase42_finite_adapters_and_nonidentity(self):
+        taylor = dict(rows=[["-1/2", 1, -1]], target=2, shift=0)
+        extended = dict(taylor, rows=taylor["rows"] + [["-1/4", 1, 2], ["-7/16", 1, -1]])
+        self.assertTrue(self.check("log-pareto", dict(left=taylor, right=extended))["witness"]["left_dominates"])
+        packet = self.check("dyadic-packet", dict(indices=[15, 30]))
+        self.assertEqual(packet["witness"]["value"], sum(F(1, n << n) for n in (15, 30)))
+        self.assertFalse(packet["witness"]["dyadic"])
+        prices = self.check("coupled-recoding", dict(positive=[1, 2], negative=[2, 1]))
+        self.assertTrue(prices["witness"]["carry_inequalities"])
+        rejected = self.check("log-identity", dict(rows=[["1/2", 1, 1]], target=2))
+        self.assertEqual(rejected["status"], "mathematical_rejection")
+
+    def test_phase42_distribution_laws_and_candidate(self):
+        streams = [dict(exponents=[a, 0, 0], coefficients=[[v]], exceptions=[[0, 0]])
+                   for a, v in ((1, -1), (2, 3), (3, 3))]
+        law = self.check("quadratic-word-law", dict(base=2, d=3, width=3, streams=streams))
+        self.assertEqual(law["witness"]["frequencies"][7], {1: F(1, 2), 2: F(-1, 8), 3: F(-1, 12), 6: F(1, 36)})
+        self.assertEqual(law["clock_scope"], "all starts")
+        stern = self.check("stern-residues", dict(modulus=4))
+        self.assertEqual(stern["witness"]["frequencies"], [F(1, 3)]*3 + [0])
+        mahler = self.check("kempner-mahler", dict(base=2, c=2, d=3, width=2))
+        self.assertEqual(mahler["witness"]["discrepancy_maximum"], F(4, 7))
+        stern = self.check("stern-clock", dict(base=2, d=3, clocks=[[2, 1], [3, 1]], width=1))
+        self.assertEqual((stern["frequencies"][0], stern["discrepancy"]), (F(43, 64), F(11, 32)))
+        pending = self.check("stern-clock", dict(base=2, d=3, dilation=1, clocks=[[2, 1]]))
+        self.assertEqual(pending["status"], "candidate_missing_hypothesis")
+        self.assertIn("twisted", pending["missing_hypotheses"][0])
+        self.assertFalse(pending["theorem_ids"])
+
+    def test_multi_target_verifiers_and_grid_partition(self):
+        gaussian = self.check("gaussian-log", dict(nodes=[[1, "1/3"], [1, "1/7"]],
+                                                  coefficients=[1, 1], target=["20/21", "10/21"]))
+        self.assertEqual(gaussian["angle"]["gaussian_unit_product"], (1, 0))
+        for radicand in (2, 3, 5):
+            result = self.check("quadratic-log", dict(radicand=radicand, target=[str(1 + F(radicand, 16)), "1/2"],
+                                                     nodes=["1/4"], coefficients=[2], cutoff=2))
+            self.assertEqual(result["prefix"], [-F(radicand, 16), F(1, 2)])
+        domain = Domain(dict(mode="grid", bounds=dict(adapter="bbp-polylog", fixed=dict(family="polylog"),
+                                                      axes=dict(argument=["1/2", "2/3"], order=[2, 3],
+                                                                form=["native", "duplication"]))))
+        self.assertEqual(domain.count, 8)
+        outcomes = []
+        for index in range(domain.count):
+            _, [(certificate, _)] = domain.evaluate(index, self.source, 100, 1 << 20)
+            outcomes.append(certificate["result"]["target_enclosure"])
+        for left, right in ((outcomes[i], outcomes[i+2]) for i in (0, 1, 4, 5)):
+            self.assertLessEqual(max(left[0], right[0]), min(left[1], right[1]))
+        pi = [4, 0, 0, -2, -1, -1, 0, 0]
+        slot = [a+b for a, b in zip(pi, [-8, 8, 4, 8, 2, 2, -1, 0])]
+        result = self.check("bbp-polylog", dict(family="hexadecimal", target="pi", left=slot, right=pi))
+        self.assertEqual(result["status"], "exact_identity_verified")
+        self.assertTrue(result["witness"]["special_value_equality"])
+
+    def test_set_dominance_preserves_tradeoffs(self):
+        def profile(cost, primes):
+            return {"combined": {"direction": "min", "unit": "nats", "bounds": [cost, cost]},
+                    "primes": {"direction": "max", "unit": "powers", "members": primes}}
+        self.assertFalse(dominates(profile(1, [3]), profile(2, [3, 9])))
+        self.assertFalse(dominates(profile(2, [3, 9]), profile(1, [3])))
+        self.assertTrue(dominates(profile(1, [3, 9]), profile(2, [3])))
+
+
+class SnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        root = Path(self.folder.name)
+        self.working, self.snapshot, self.destination = (root / name for name in ("run", "snapshot", "handoff"))
+        self.source = source_record()
+
+    def fixture(self, *, legacy=False, forge=False, wal=False):
+        original = self.source if not legacy else dict(
+            revision="40df7d5b62bc0e35ad3baac6015496947431386f", dirty_scripts=False,
+            checker_sha256=BASELINE_CHECKER)
+        domain = Domain(dict(mode="verify", bounds=[dict(adapter="rational-log", input=LOG)]))
+        certificate = certify("rational-log", LOG, original)
+        with Store(self.working) as store:
+            job = store.add_job(domain, original, execution_hash())
+            if forge:
+                certificate["result"]["theorem_ids"] += ["GF-278"]
+                certificate["result"]["profiles"][0]["objectives"]["radix_depth"]["bounds"] = [0, 0]
+            store.publish(job, 0, [({}, [(certificate, "fixture")])])
+            rollback(store.db)
+        if wal:
+            with closing(sqlite3.connect(self.working)) as db:
+                db.execute("PRAGMA journal_mode=WAL")
+                # Commit an update while the writer remains connected, then leave an uncommitted change.
+                with db:
+                    db.execute("UPDATE jobs SET detail='committed'")
+                db.execute("UPDATE jobs SET detail='uncommitted'")
+                export_snapshot(self.working, self.snapshot)
+                db.rollback()
+            with closing(sqlite3.connect(self.snapshot)) as db:
+                self.assertEqual(db.execute("SELECT detail FROM jobs").fetchone()[0], "committed")
+        else:
+            export_snapshot(self.working, self.snapshot)
+        return job, certificate
+
+    def test_snapshot_cli_backup_dedup_and_provenance(self):
+        job, cert = self.fixture(wal=True)
+        before = self.snapshot.read_bytes()
+        run = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/arithmetic_research_engine.py"),
+                              "ingest-snapshot", str(self.snapshot), str(self.destination), "--job", job],
+                             check=True, capture_output=True, text=True)
+        report = json.loads(run.stdout)
+        self.assertEqual((report["counts"]["new_candidates"], report["counts"]["same_checker_replays"]), (1, 1))
+        self.assertEqual(self.snapshot.read_bytes(), before)
+        with Store(self.destination) as store:
+            repeated = ingest_snapshot(self.snapshot, store)
+            self.assertEqual(repeated["counts"]["duplicate_candidates"], 1)
+            self.assertEqual(store.db.execute("SELECT count(*) FROM ingested_candidates").fetchone()[0], 1)
+            saved = store.export(cert["id"])
+            self.assertEqual(replay(saved)["status"], "verified")
+            self.assertEqual(self.source["revision"], report["jobs"][0]["source"]["revision"])
+            self.assertEqual(store.db.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
+            with self.assertRaisesRegex(ValueError, "discard provenance"):
+                rollback(store.db)
+            self.assertEqual(schema_version(store.db), 2)
+        with self.assertRaises(FileExistsError):
+            export_snapshot(self.working, self.snapshot)
+
+    def test_same_checker_rejects_forged_assertions(self):
+        self.fixture(forge=True)
+        with Store(self.destination) as store:
+            report = ingest_snapshot(self.snapshot, store)
+            self.assertEqual(report["counts"], {"rejected": 1})
+            self.assertIn("differs from exact replay", report["highlights"][0]["reason"])
+            self.assertEqual(store.db.execute("SELECT count(*) FROM candidates").fetchone()[0], 0)
+
+    def test_legacy_reissues_from_arithmetic_and_ignores_claims(self):
+        _, old = self.fixture(legacy=True, forge=True)
+        with Store(self.destination) as store:
+            report = ingest_snapshot(self.snapshot, store)
+            self.assertEqual(report["counts"]["rebuilt_from_baseline"], 1)
+            current = report["highlights"][0]["candidate"]
+            self.assertNotEqual(current, old["id"])
+            fresh = store.export(current)
+            self.assertEqual(fresh["result"], json.loads(encode(certify("rational-log", LOG, self.source)))["result"])
+            self.assertNotIn("GF-278", fresh["result"]["theorem_ids"])
+            original = store.db.execute("SELECT original_id, original_source FROM ingested_candidates").fetchone()
+            self.assertEqual((original[0], json.loads(original[1])["checker_sha256"]), (old["id"], BASELINE_CHECKER))
+
+    def test_schema_round_trip_preserves_checkpoints_and_frontier(self):
+        job, cert = self.fixture()
+        with closing(sqlite3.connect(self.working)) as db:
+            self.assertEqual(schema_version(db), 1)
+        with Store(self.working) as store:
+            self.assertEqual(schema_version(store.db), 2)
+            self.assertEqual(store.job(job)["cursor"], 1)
+            self.assertEqual(store.export(cert["id"]), json.loads(encode(cert)))
+            before = store.db.execute("SELECT count(*) FROM frontier").fetchone()[0]
+            rollback(store.db)
+            self.assertEqual(schema_version(store.db), 1)
+            migrate(store.db)
+            self.assertEqual(store.db.execute("SELECT count(*) FROM frontier").fetchone()[0], before)
+
+    def test_stale_or_corrupt_sources_do_not_publish(self):
+        self.fixture()
+        Path(str(self.snapshot) + "-wal").touch()
+        with Store(self.destination) as store:
+            with self.assertRaisesRegex(ValueError, "sealed snapshot"):
+                ingest_snapshot(self.snapshot, store)
+            Path(str(self.snapshot) + "-wal").unlink()
+            with closing(sqlite3.connect(self.snapshot)) as db, db:
+                extra = db.execute("SELECT * FROM jobs").fetchone()
+                db.execute("INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?,?)", ("z", *extra[1:4], 2, *extra[5:]))
+            with self.assertRaisesRegex(ValueError, "total"):
+                ingest_snapshot(self.snapshot, store)
+            self.assertEqual(store.db.execute("SELECT count(*) FROM candidates").fetchone()[0], 0)
+            self.assertEqual(store.db.execute("SELECT count(*) FROM ingestion_sources").fetchone()[0], 0)
+
+    def test_failed_migration_leaves_schema_one(self):
+        self.fixture()
+        with closing(sqlite3.connect(self.working)) as db:
+            db.execute("CREATE TABLE ingested_candidates(conflict INTEGER)")
+            with self.assertRaises(sqlite3.OperationalError):
+                migrate(db)
+            self.assertEqual(schema_version(db), 1)
+            self.assertIsNone(db.execute("SELECT name FROM sqlite_schema WHERE name='ingestion_sources'").fetchone())
+            self.assertEqual(db.execute("SELECT count(*) FROM candidates").fetchone()[0], 1)

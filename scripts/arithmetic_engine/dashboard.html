@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ln 2 · Pareto frontier</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <h1>ln 2 Pareto frontier</h1>
+        <p>Binary denominator costs per bit of approximation precision</p>
+      </div>
+      <div class="worker">
+        <strong id="worker-state">Connecting</strong>
+        <span id="updated">Waiting for the database</span>
+      </div>
+    </header>
+
+    <section class="progress-strip" aria-label="Search progress">
+      <div class="progress-cell">
+        <span>Work units</span>
+        <strong id="work">—</strong>
+        <progress id="progress" max="1" value="0" aria-label="Completed work units"></progress>
+      </div>
+      <div><span>Verified certificates</span><strong id="verified">—</strong></div>
+      <div><span>Search frontier points</span><strong id="frontier-count">—</strong></div>
+    </section>
+
+    <section class="workspace" aria-label="Frontier and representation">
+      <figure class="plot">
+        <div class="plot-title">
+          <h2>Denominator trade-off</h2>
+          <label class="toggle"><input type="checkbox" id="reference-toggle" checked> Reference points</label>
+        </div>
+        <div class="axis-title">Shifted binary depth <span>· bits per precision bit</span></div>
+        <canvas id="chart" role="img" aria-label="Two-dimensional frontier of odd denominator rate and shifted binary depth. Lower values are better."></canvas>
+        <div class="axis-title x-title">Odd log-denominator rate <span>· nats per precision bit</span></div>
+        <figcaption>
+          <span><i class="key search"></i>Search frontier</span>
+          <span><i class="key reference"></i>Reference</span>
+          <span><i class="key line"></i>Combined frontier</span>
+        </figcaption>
+        <p class="plot-note">Points use certified limit or limsup enclosures. The dashed line shows the search against itself.</p>
+      </figure>
+
+      <aside class="details" aria-labelledby="selection-heading">
+        <div class="point-list-header">
+          <h2 id="selection-heading">Representations</h2>
+        </div>
+        <div id="point-list" class="point-list" aria-label="Plotted representations"></div>
+        <div id="selection" class="selection">
+          <p>Waiting for the first certified representation.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Updates every 5 seconds from committed SQLite results.</span>
+      <span id="job" class="number"></span>
+    </footer>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>

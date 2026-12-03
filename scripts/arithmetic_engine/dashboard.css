@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  --page: #edf3f3;
+  --paper: #fcfefe;
+  --ink: #192e2b;
+  --muted: #536961;
+  --line: #ced7cc;
+  --accent: #086b54;
+  --accent-light: #e4eee5;
+  --reference: #986033;
+  --focus: #006c56;
+  --warning: #873b22;
+  --numbers: "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); }
+main { max-width: 1232px; padding: 36px 30px 24px; margin: 0 auto; }
+h1, h2, p, figure { margin: 0; }
+h1 { font: 500 3rem/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+h2 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.02em; }
+button, a, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: #c7e4d4; color: var(--ink); }
+.number, .progress-strip strong, .point-values, .term-list, .metrics dd, .metric-bound { font-family: var(--numbers); font-variant-numeric: tabular-nums; }
+.masthead { display: flex; justify-content: space-between; align-items: end; gap: 18px; padding-bottom: 21px; }
+.masthead p { margin-top: 9px; color: var(--muted); font-size: .925rem; }
+.worker { flex: none; text-align: right; font-size: .85rem; }
+.worker strong { display: block; }
+.worker strong[data-state="running"] { color: var(--accent); }
+.worker strong[data-state="running"]::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .45rem; vertical-align: .055rem; }
+.worker span { color: var(--muted); display: block; margin-top: 2px; }
+.progress-strip { display: grid; grid-template-columns: 1.35fr 1fr 1fr; border-block: 1px solid var(--line); margin-bottom: 24px; }
+.progress-strip > div { display: grid; align-content: start; padding: 13px 20px 15px; gap: 3px; min-width: 0; }
+.progress-strip > div:first-child { padding-left: 0; }
+.progress-strip > div + div { border-left: 1px solid var(--line); }
+.progress-strip span { font-size: .79rem; color: var(--muted); }
+.progress-strip strong { font-size: 1.125rem; font-weight: 600; letter-spacing: -.03em; }
+progress { width: min(100%, 230px); height: 5px; margin-top: 5px; border: 0; border-radius: 1px; background: var(--line); accent-color: var(--accent); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 292px; align-items: start; gap: 18px; }
+.plot, .details { background: var(--paper); border: 1px solid var(--line); border-radius: 13px; }
+.plot { padding: 20px 21px 16px; }
+.plot-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 17px; }
+.toggle { display: inline-flex; flex: none; gap: 6px; font-size: .82rem; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--accent); }
+.axis-title { font-size: .78rem; font-weight: 680; }
+.axis-title span { color: var(--muted); font-weight: 500; }
+.x-title { text-align: center; margin: 2px 0 13px; }
+canvas { display: block; height: 340px; width: 100%; margin-top: 4px; }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding-top: 11px; border-top: 1px solid var(--line); font-size: .79rem; color: var(--muted); }
+.key { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; }
+.key.search { background: var(--accent); }
+.key.reference { border: 1.6px solid var(--reference); }
+.key.line { width: 15px; height: 2px; border-radius: 0; background: var(--accent); vertical-align: .2em; }
+.plot-note { color: var(--muted); font-size: .78rem; margin-top: 9px; }
+.point-list-header { padding: 16px 16px 12px; }
+.point-list { max-height: 205px; overflow: auto; }
+.point-list:empty { display: none; }
+.point-button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); padding: 9px 15px; cursor: pointer; font-size: .84rem; }
+.point-button:focus-visible { outline-offset: -3px; }
+.point-button:hover, .point-button[aria-pressed="true"] { background: var(--accent-light); }
+.point-button[aria-pressed="true"] { font-weight: 650; }
+.point-label { overflow-wrap: anywhere; }
+.point-values { white-space: nowrap; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.selection { padding: 14px 16px 17px; border-top: 1px solid var(--line); font-size: .86rem; }
+.selection > p { color: var(--muted); }
+.selection h3 { margin: 0 0 11px; font-size: 1rem; }
+.metrics { display: grid; gap: 6px 9px; grid-template-columns: 1fr auto; margin: 0 0 12px; }
+.metrics dt { color: var(--muted); }
+.metrics dd { margin: 0; overflow-wrap: anywhere; }
+.metric-bound { display: block; font-size: .75rem; color: var(--muted); }
+.term-list { margin: 0 0 13px; padding: 9px 10px; list-style: none; background: #edf3f0; font-size: .76rem; overflow-wrap: anywhere; }
+.term-list li + li { margin-top: 3px; }
+.selection a { color: var(--accent); text-underline-offset: .2em; font-weight: 650; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; padding-top: 14px; color: var(--muted); font-size: .77rem; }
+.notice { margin-top: 10px; color: var(--warning); font-size: .85rem; }
+@media (max-width: 880px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 246px; gap: 12px; }
+  main { padding-inline: 20px; }
+  .plot { padding-inline: 15px; }
+}
+@media (max-width: 690px) {
+  main { padding: 23px 14px 20px; }
+  h1 { font-size: 2.25rem; }
+  .masthead { align-items: start; flex-direction: column; gap: 11px; }
+  .worker { text-align: left; }
+  .worker strong, .worker span { display: inline; }
+  .worker span::before { content: " · "; }
+  .progress-strip { grid-template-columns: 1.4fr 1fr 1fr; }
+  .progress-strip > div { padding: 9px 7px; }
+  .progress-strip strong { font-size: .825rem; }
+  .progress-strip span { font-size: .75rem; line-height: 1.2; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  canvas { height: 270px; }
+  .plot { padding: 14px 11px 13px; }
+}

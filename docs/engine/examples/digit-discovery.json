@@ -1,0 +1,39 @@
+{
+  "mode": "digit",
+  "priority": 10,
+  "bounds": {
+    "radices": [
+      2
+    ],
+    "left": {
+      "family": [
+        "euler",
+        "phi"
+      ],
+      "derivative": [
+        0,
+        10,
+        26
+      ],
+      "d": [
+        5,
+        17
+      ],
+      "q_sign": [
+        -1,
+        1
+      ],
+      "dilation": [
+        4,
+        8,
+        16
+      ]
+    },
+    "evaluation": {
+      "widths": [
+        3
+      ],
+      "requested_order": 2
+    }
+  }
+}

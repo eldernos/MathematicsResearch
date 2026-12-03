@@ -4,7 +4,7 @@ import argparse
 import ast
 from collections import Counter, defaultdict, deque
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from itertools import combinations, product
 import json
 from math import comb, factorial, gcd, isqrt, lcm, prod
@@ -102,7 +102,14 @@ def array(value, label, low, high):
 
 
 def factor(n):
-    """Trial-factor exactly or report that the factor search exceeded its bound."""
+    """Return an independent mapping backed by a bounded exact factor cache."""
+    return dict(factor_items(n))
+
+
+@lru_cache(maxsize=8192)
+def factor_items(n):
+    if n < 1:
+        raise ValueError("factorization requires a positive integer")
     powers = {}
     if n % 2 == 0:
         powers[2] = (n & -n).bit_length() - 1
@@ -117,7 +124,7 @@ def factor(n):
         p += 2
     if n > 1:
         powers[n] = 1
-    return powers
+    return tuple(powers.items())
 
 
 def depth(n, prime):
@@ -1313,34 +1320,43 @@ def solve_columns(rows, rhs, columns, nonzero_row=None):
 
 
 def prime_key(key):
-    if isinstance(key, str) and re.fullmatch(r"[1-9][0-9]{0,5}", key):
-        key = int(key)
-    p = integer(key, "prime", 2)
-    if factor(p) != {p: 1}:
-        raise ValueError(f"{p} is not prime")
-    return p
+    p = rational(key)
+    if p.denominator != 1 or p < 2 or factor(p.numerator) != {p.numerator: 1}:
+        raise ValueError(f"{key} is not prime")
+    return p.numerator
 
 
 def exponent_vector(target):
-    if target == "ln 2":
-        return {2: Fraction(1)}
-    if not isinstance(target, dict):
-        raise ValueError("target must be 'ln 2' or a prime-exponent object")
-    if len(target) > 32:
-        raise ValueError("use at most 32 target primes")
-    values = {}
-    for key, value in target.items():
-        p = prime_key(key)
-        if p in values:
-            raise ValueError("target primes must be distinct")
-        values[p] = rational(value)
-    return {p: a for p, a in values.items() if a}
+    """Canonicalize a prime vector or a rational combination of rational logarithms."""
+    if isinstance(target, str) and target.startswith("ln "):
+        target = [[target[3:], 1]]
+    if isinstance(target, (list, tuple)):
+        values = defaultdict(Fraction)
+        for term in array(target, "logarithm terms", 0, 32):
+            argument, weight = map(rational, array(term, "logarithm term", 2, 2))
+            if argument <= 0:
+                raise ValueError("logarithm arguments must be positive")
+            if weight:
+                for p, e in factor_items(argument.numerator):
+                    values[p] += weight * e
+                for p, e in factor_items(argument.denominator):
+                    values[p] -= weight * e
+    else:
+        if not isinstance(target, dict) or len(target) > 32:
+            raise ValueError("use 'ln rational', a prime-exponent object or [argument, weight] pairs")
+        values = {}
+        for key, value in target.items():
+            p = prime_key(key)
+            if p in values:
+                raise ValueError("target primes must be distinct")
+            values[p] = rational(value)
+    return {p: a for p, a in sorted(values.items()) if a}
 
 
-def node_vector(values):
+def node_vector(values, limit=16):
     nodes = rational_vector(values)
-    if not 1 <= len(nodes) <= 16 or any(not 0 < abs(x) < 1 for x in nodes):
-        raise ValueError("use 1 to 16 nodes with 0 < |x| < 1")
+    if not 1 <= len(nodes) <= limit or any(not 0 < abs(x) < 1 for x in nodes):
+        raise ValueError(f"use 1 to {limit} nodes with 0 < |x| < 1")
     return nodes
 
 
@@ -1359,12 +1375,18 @@ def log_system(nodes, target):
     return primes, [[num.get(p, 0) - den.get(p, 0) for num, den in factors] for p in primes]
 
 
+def prime_log_vector(rows, target):
+    primes, matrix = log_system([x for x, _ in rows], target)
+    return {p: a for p, row in zip(primes, matrix)
+            if (a := sum(weight * value for (_, weight), value in zip(rows, row)))}
+
+
 def log_tail(rows, cutoffs):
     return sum((Fraction(abs(a) * abs(x)**(m + 1), (m + 1) * (1 - abs(x)))
                 for (x, a), m in zip(rows, cutoffs)), Fraction(0))
 
 
-@cache
+@lru_cache(maxsize=2048)
 def log_near_one(value, terms):
     """Enclose ln(value) for 1 <= value <= 2 using the positive atanh series."""
     z = Fraction(value - 1, value + 1)
@@ -1396,6 +1418,17 @@ def target_enclosure(target, terms):
     return lower, upper
 
 
+def separated_target(target):
+    if not target:
+        return Fraction(0), Fraction(0)
+    for terms in (16, 32, 64, 128, 256):
+        lower, upper = target_enclosure(target, terms)
+        if lower > 0 or upper < 0:
+            break
+    return lower, upper
+
+
+@lru_cache(maxsize=1024)
 def logarithm_prefix(x, cutoff):
     power = -x
     total = Fraction(0)
@@ -1431,7 +1464,7 @@ def zero_target_separation(rows, h):
 
 
 def band_certificate(rows, target, tolerance, cap):
-    lower, upper = target_enclosure(target, 128)
+    lower, upper = separated_target(target)
     separation = max(lower, -upper, 0)
     powers = [x for x, _ in rows]
     running = partial = Fraction(0)
@@ -1601,16 +1634,16 @@ def template_verdicts(preset, rows):
             for key, reason in zip(templates, reasons)}
 
 
-def binary_period(odd, known_primes):
+def binary_period(odd, known_primes, *, base=2):
     remaining, period = odd, 1
-    for p in sorted(known_primes - {2}):
+    for p in sorted(known_primes - factor(base).keys()):
         e = depth(remaining, p)
         if e:
             modulus = p**e
             remaining //= modulus
             local = (p - 1) * p**(e - 1)
             for q in factor(p - 1).keys() | {p}:
-                while local % q == 0 and pow(2, local // q, modulus) == 1:
+                while local % q == 0 and pow(base, local // q, modulus) == 1:
                     local //= q
             period = lcm(period, local)
     if remaining != 1:
@@ -1639,7 +1672,8 @@ def odd_log_enclosure(odd):
     return [low + e * ln2_low, high + e * ln2_high]
 
 
-def frontier_row(representation, n, shift, mode, orbit_metric):
+def frontier_row(representation, n, shift, mode, orbit_metric, target=None):
+    target = {2: Fraction(1)} if target is None else target
     if isinstance(representation, str):
         preset = label = representation
         if preset not in LOG_PRESETS:
@@ -1656,11 +1690,9 @@ def frontier_row(representation, n, shift, mode, orbit_metric):
     templates = template_verdicts(preset, rows)
     report = {"name": label, "template_compatibility": templates}
     try:
-        primes, valuations = log_system(nodes, {2: 1})
-        if any(sum(a * v for a, v in zip(weights, row)) != int(p == 2)
-               for p, row in zip(primes, valuations)):
+        if prime_log_vector(rows, target) != target:
             return dict(report, status="rejected", reason_kind="hypothesis_failed",
-                        reason="The representation fails the prime-exponent equations for ln 2.")
+                        reason="The representation fails the exact target prime-exponent equations.")
         node_scale = lcm(*(x.denominator for x in nodes))
         coefficient_scale = lcm(*(a.denominator for a in weights))
         # Cap denominator growth and JSON integer field sizes on the exact path.
@@ -1690,8 +1722,8 @@ def frontier_row(representation, n, shift, mode, orbit_metric):
         if clock > cap:
             raise SearchLimit("prefix exceeds the supported clock or denominator growth")
         cuts = cutoffs(clock)
-        value = sum(a * logarithm_prefix(x, m) for (x, a), m in zip(rows, cuts))
-        low, high = log_near_one(2, 256)
+        value = sum((a * logarithm_prefix(x, m) for (x, a), m in zip(rows, cuts)), Fraction(0))
+        low, high = target_enclosure(target, 128)
         error = min(tail(clock), max(abs(low - value), abs(high - value)))
         denominator = value.denominator
         two = depth(denominator, 2)
@@ -1699,7 +1731,7 @@ def frontier_row(representation, n, shift, mode, orbit_metric):
         period_or_support = len(rows)
         if orbit_metric == "period":
             known_primes = factor(coefficient_scale).keys() | factor(node_scale).keys()
-            known_primes.update(p for k in range(1, max(cuts) + 1) for p in factor(k))
+            known_primes.update(p for k in range(1, max(cuts, default=0) + 1) for p in factor(k))
             period_or_support = binary_period(odd, known_primes)
     except SearchLimit as error:
         return dict(report, status="unsupported", reason_kind="no_checker", reason=str(error))
@@ -1713,7 +1745,8 @@ def frontier_row(representation, n, shift, mode, orbit_metric):
 
 
 def frontier(spec):
-    fields(spec, "representations N shift mode odd_metric orbit_metric")
+    fields(spec, "representations target N shift mode odd_metric orbit_metric")
+    target = exponent_vector(spec.get("target", "ln 2"))
     n = integer(spec["N"], "N", 1, 512)
     shift = integer(spec.get("shift", n), "binary shift", 0, 512)
     mode = spec.get("mode", "cutoff")
@@ -1726,14 +1759,15 @@ def frontier(spec):
     representations = spec["representations"]
     if not isinstance(representations, (list, tuple)) or not 1 <= len(representations) <= 16:
         raise ValueError("use 1 to 16 representations")
-    rows = [frontier_row(row, n, shift, mode, orbit_metric) for row in representations]
+    rows = [frontier_row(row, n, shift, mode, orbit_metric, target) for row in representations]
     if len({row["name"] for row in rows}) != len(rows):
         raise ValueError("frontier names must be distinct")
     verified = [row for row in rows if row["status"] == "verified"]
 
     def objectives(row):
         odd = row["odd_denominator"] if odd_metric == "ln_q" else row["odd_denom_bits"]
-        return odd, row["shifted_2adic_depth"], -row["guaranteed_precision_bits"], row["period_or_support"]
+        bits = row["guaranteed_precision_bits"]
+        return odd, row["shifted_2adic_depth"], (bits is not None, -(bits or 0)), row["period_or_support"]
 
     for row in verified:
         objective = objectives(row)
@@ -2101,12 +2135,30 @@ def phase40_result(status, source, **details):
     return {"status": status, "source": source, **details}
 
 
-def cutoff_bands(rows, slopes, cap, *, target_floor=Fraction(1, 2)):
+def cutoff_bands(rows, slopes, cap, target=None, *, target_floor=Fraction(1, 2)):
     """Enumerate right-closed cells above a certified nonzero terminal interval."""
+    if not rows:
+        return Fraction(0), None, []
+    if target is None or target:
+        separation = target_floor
+        if target is not None:
+            lower, upper = separated_target(target)
+            separation = max(lower, -upper, 0)
+            if not separation:
+                raise SearchLimit("target enclosure could not separate the logarithm from zero")
+
+        def terminal_certified(cutoff):
+            return log_tail(rows, [cutoff] * len(rows)) < separation
+    elif len(set(slopes)) == 1:
+        def terminal_certified(cutoff):
+            return zero_target_separation(rows, cutoff)
+    else:
+        raise SearchLimit("zero target with staggered cutoffs has no terminal-band checker")
+
     cutoff = 1
-    while log_tail(rows, [cutoff] * len(rows)) >= target_floor:
+    while not terminal_certified(cutoff):
         if cutoff == cap:
-            raise SearchLimit("Taylor tail did not certify the terminal band within max_cutoff")
+            raise SearchLimit("the terminal band could not be certified within max_cutoff")
         cutoff = min(2 * cutoff, cap)
     terminal = Fraction(min(slopes), cutoff)
     limits = [s // terminal for s in slopes]
@@ -2137,7 +2189,7 @@ def cutoff_bands(rows, slopes, cap, *, target_floor=Fraction(1, 2)):
 
 
 def cutoff_error(rows, cutoffs):
-    """Enclose log(2) minus the prefix, using signed integral remainder bounds."""
+    """Enclose the certified target minus the prefix by signed integral remainders."""
     lower = upper = Fraction(0)
     for (x, a), cutoff in zip(rows, cutoffs):
         power = -((-x)**(cutoff + 1))
@@ -2168,18 +2220,24 @@ def cutoff_precision(rows, slopes):
     upper = min(interval[1] for interval in intervals)
     unique_slowest = sum(lo <= upper for lo, _ in intervals) == 1
     tied = [(x, a, h) for (x, a), h, (lo, hi) in zip(rows, slopes, intervals) if lo <= upper]
-    even_tie = (lower == upper and all(lo == hi == lower for lo, hi in intervals if lo <= upper)
-                and all(h.denominator == 1 and h.numerator % 2 == 0 for _, _, h in tied)
-                and sum(Fraction(a * x, h * (1 + x)) for x, a, h in tied) != 0)
+    integral_tie = (
+        all(h.denominator == 1 for _, _, h in tied)
+        and (all(h.numerator % 2 == 0 for _, _, h in tied)
+             or all(not (x.denominator & (x.denominator - 1)) for x, _, _ in tied))
+        and len({abs(x)**h.numerator for x, _, h in tied}) == 1
+        and all(sum(Fraction(a * x * (-1 if x > 0 and parity * h.numerator % 2 else 1), h * (1 + x))
+                    for x, a, h in tied) for parity in (0, 1))
+    )
     cc_nodes = {Fraction(-1, 4): -2, Fraction(1, 8): 1}
     cc_schedule = len(rows) == 2 and dict(rows) == cc_nodes and lower == upper and all(
         lo == hi == lower for lo, hi in intervals)
     # A unique slowest integral remainder dominates. The balanced CC-01 tail has nonnegative weights.
-    return [lower, upper], unique_slowest or cc_schedule or even_tie
+    return [lower, upper], unique_slowest or cc_schedule or integral_tie
 
 
-def multicutoff(spec):
-    fields(spec, "preset nodes coefficients slopes b N shift max_cutoff")
+def multicutoff(spec, *, keep_finite=False):
+    fields(spec, "preset nodes coefficients slopes target b N shift max_cutoff")
+    target = exponent_vector(spec.get("target", "ln 2"))
     presets = {
         "Astra": (("-23/2048", "29/4096", "-49/16384", "37/32768"), (-41, 24, -12, 22), (15, 14, 12, 10)),
         "CC-01": (*LOG_PRESETS["CC-01"], ("1/2", "1/3")),
@@ -2190,9 +2248,9 @@ def multicutoff(spec):
             raise ValueError("use preset Astra or CC-01 without custom nodes or coefficients")
         nodes, coefficients, default_slopes = presets[preset]
     else:
-        fields(spec, "preset nodes coefficients slopes b N shift max_cutoff", required="nodes coefficients slopes")
+        fields(spec, "preset nodes coefficients slopes target b N shift max_cutoff", required="nodes coefficients slopes")
         nodes, coefficients, default_slopes = spec["nodes"], spec["coefficients"], None
-    nodes = node_vector(nodes)
+    nodes = node_vector(nodes, 64 if keep_finite else 16)
     coefficients = rational_vector(coefficients)
     slopes = rational_vector(spec.get("slopes", default_slopes))
     if not len(nodes) == len(coefficients) == len(slopes) or any(s <= 0 for s in slopes):
@@ -2207,15 +2265,21 @@ def multicutoff(spec):
     n = integer(spec.get("N", 1), "N", 1)
     cap = integer(spec.get("max_cutoff", 512), "maximum cutoff", 1, 2048)
     shift = integer(spec["shift"], "shift", 0) if "shift" in spec else None
-    primes, matrix = log_system([x for x, _ in rows], {2: 1})
-    exponents = {p: sum(a * e for (_, a), e in zip(rows, row)) for p, row in zip(primes, matrix)}
-    if any(a != int(p == 2) for p, a in exponents.items()):
+    exponents = prime_log_vector(rows, target)
+    if exponents != target:
         return phase40_result("proven_mathematical_rejection", CUTOFF_NOTE, prime_exponents=exponents,
-                              reason="The submitted combination does not equal ln 2.")
+                              reason="The submitted combination fails the exact target prime-exponent equations.")
     cutoffs = [s * n // 1 for s in slopes]
-    if max(cutoffs) > cap:
+    if max(cutoffs, default=0) > cap:
         raise SearchLimit("finite Taylor prefix exceeds max_cutoff")
-    rho, terminal, cells = cutoff_bands(rows, slopes, cap)
+    band_reason = None
+    try:
+        rho, terminal, cells = cutoff_bands(rows, slopes, cap, target)
+    except SearchLimit as error:
+        if not keep_finite:
+            raise
+        rho, terminal, cells = None, None, []
+        band_reason = str(error)
     value = sum((a * logarithm_prefix(x, m) for (x, a), m in zip(rows, cutoffs)), Fraction(0))
     err_lo, err_hi = cutoff_error(rows, cutoffs)
     absolute_hi = max(abs(err_lo), abs(err_hi))
@@ -2236,9 +2300,12 @@ def multicutoff(spec):
     exceptional_odd_nodes = node_exceptional - {2}
     off_radix = shifted.denominator // prod(p**e for p, e in shift_depths.items())
     odd = off_radix >> depth(off_radix, 2)
-    (slope_lo, slope_hi), precision_slope_established = cutoff_precision(rows, slopes)
-    rate = [Fraction(rho, slope_hi), Fraction(rho, slope_lo)] if slope_lo > 0 else None
-    radix_slopes = {p: max(s * fs.get(p, 0) for s, fs in zip(slopes, node_factors))
+    (slope_lo, slope_hi), precision_slope_established = cutoff_precision(rows, slopes) if rows else ([0, 0], False)
+    rate = None
+    if rho is not None and slope_lo > 0:
+        rate = [Fraction(rho, slope_hi) if precision_slope_established else Fraction(0),
+                Fraction(rho, slope_lo)]
+    radix_slopes = {p: max((s * fs.get(p, 0) for s, fs in zip(slopes, node_factors)), default=0)
                     for p in radix_primes}
     endpoint_sums = {
         p: sum(Fraction(a, s) for (_, a), s, fs in zip(rows, slopes, node_factors)
@@ -2246,14 +2313,18 @@ def multicutoff(spec):
         for p, height in radix_slopes.items() if height
     }
     shifted_slope_upper = max(0, radix_slopes[2] - slope_lo) if base == 2 else None
+    depth_limsup = None
+    if base == 2 and slope_lo > 0 and precision_slope_established and all(endpoint_sums.values()):
+        depth_limsup = [max(0, Fraction(radix_slopes[2], kappa) - 1) for kappa in (slope_hi, slope_lo)]
     return phase40_result(
         "proven_exact_identity", CUTOFF_NOTE, evidence="Lean-supported paper proof", prime_exponents=exponents,
         finite_evidence="Finite certificate", rows=active, cutoffs=cutoffs, prefix=value,
-        cells=cells, terminal_nonzero_through=terminal, rho=rho,
+        cells=cells, terminal_nonzero_through=terminal, rho=rho, terminal_band_reason=band_reason,
+        full_odd_prefix_denominator=shifted.denominator >> depth(shifted.denominator, 2),
         exceptional_node_primes=sorted(node_exceptional), exceptional_coefficient_primes=sorted(coefficient_exceptional),
-        full_odd_rate_established=not exceptional_odd_nodes,
+        full_odd_rate_established=rho is not None and not exceptional_odd_nodes,
         full_odd_rate=rho if not exceptional_odd_nodes else None,
-        full_off_radix_rate_established=not node_exceptional,
+        full_off_radix_rate_established=rho is not None and not node_exceptional,
         excluded_good_primes=sorted({2} | radix_primes.keys() | node_primes | coefficient_primes),
         precision_slope_bits=[slope_lo, slope_hi], actual_precision_slope_established=precision_slope_established,
         good_rate_nats_per_bit=rate,
@@ -2263,9 +2334,9 @@ def multicutoff(spec):
                                                if base == 2 and slope_lo > 0 else None),
         radix_depth_endpoint_sums=endpoint_sums,
         precision_shifted_depth_per_bit_limsup=(
-            Fraction(shifted_slope_upper, slope_lo) if base == 2 and slope_lo == slope_hi and slope_lo > 0
-            and precision_slope_established and all(endpoint_sums.values()) else None),
-        coefficient_height=max(abs(a) for _, a in rows), coefficient_l1=sum(abs(a) for _, a in rows),
+            depth_limsup[0] if depth_limsup is not None and depth_limsup[0] == depth_limsup[1] else None),
+        precision_shifted_depth_per_bit_limsup_enclosure=depth_limsup,
+        coefficient_height=max((abs(a) for _, a in rows), default=0), coefficient_l1=sum(abs(a) for _, a in rows),
         signed_error_enclosure=[err_lo, err_hi], precision_bits=[guaranteed, max_precision],
         precision_bits_per_step=Fraction(guaranteed, n) if guaranteed is not None else None,
         shift=shift, shifted_prefix=shifted, shifted_numerator_bits=abs(shifted.numerator).bit_length(),
@@ -4816,7 +4887,7 @@ def audit_exact_sources():
     bindings = {
         **dict.fromkeys(("argparse", "ast", "json", "re", "sys", "tomllib"), set()),
         "collections": {"Counter", "defaultdict", "deque"}, "fractions": {"Fraction"},
-        "functools": {"cache"}, "itertools": {"combinations", "product"},
+        "functools": {"cache", "lru_cache"}, "itertools": {"combinations", "product"},
         "math": {"comb", "factorial", "gcd", "isqrt", "lcm", "prod"}, "pathlib": {"Path"},
         "phase40_signed_lambert_astra": {"SCALE", "costs", "fan", "mark_bounds"},
         "phase41_signed_octal_binary_astra": {"FLOWS"},

@@ -1,0 +1,39 @@
+{
+  "mode": "digit",
+  "bounds": {
+    "radices": [
+      2
+    ],
+    "left": {
+      "family": [
+        "false-triangular",
+        "euler"
+      ],
+      "d": [
+        3,
+        73
+      ],
+      "derivative": [
+        0,
+        3
+      ]
+    },
+    "right": {
+      "family": [
+        "false-pentagonal-u",
+        "phi"
+      ],
+      "d": [
+        3,
+        5
+      ]
+    },
+    "evaluation": {
+      "widths": [
+        1,
+        1
+      ],
+      "requested_order": 1
+    }
+  }
+}

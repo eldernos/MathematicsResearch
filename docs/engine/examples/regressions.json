@@ -1,0 +1,271 @@
+{
+  "mode": "verify",
+  "priority": 100,
+  "bounds": [
+    {
+      "label": "Taylor",
+      "adapter": "rational-log",
+      "input": {
+        "target": "ln 2",
+        "nodes": [
+          "-1/2"
+        ],
+        "coefficients": [
+          -1
+        ],
+        "slopes": [
+          1
+        ],
+        "N": 12,
+        "shift": 12
+      }
+    },
+    {
+      "label": "CC-01",
+      "adapter": "rational-log",
+      "input": {
+        "target": "ln 2",
+        "nodes": [
+          "-1/4",
+          "1/8"
+        ],
+        "coefficients": [
+          -2,
+          1
+        ],
+        "slopes": [
+          "1/2",
+          "1/3"
+        ],
+        "N": 12,
+        "shift": 12
+      }
+    },
+    {
+      "label": "Phase 40 four nodes",
+      "adapter": "rational-log",
+      "input": {
+        "target": "ln 2",
+        "nodes": [
+          "-23/2048",
+          "29/4096",
+          "-49/16384",
+          "37/32768"
+        ],
+        "coefficients": [
+          -41,
+          24,
+          -12,
+          22
+        ],
+        "slopes": [
+          15,
+          14,
+          12,
+          10
+        ],
+        "shift": 96
+      }
+    },
+    {
+      "label": "Phase 41 six nodes",
+      "adapter": "rational-log",
+      "input": {
+        "target": "ln 2",
+        "nodes": [
+          "-1/64",
+          "1/64",
+          "-3/128",
+          "-5/512",
+          "5/1024",
+          "37/32768"
+        ],
+        "coefficients": [
+          441,
+          318,
+          -82,
+          -159,
+          -147,
+          -72
+        ],
+        "slopes": [
+          25,
+          25,
+          25,
+          18,
+          16,
+          13
+        ],
+        "shift": 120
+      }
+    },
+    {
+      "label": "Phase 41 twelve nodes",
+      "adapter": "rational-log",
+      "input": {
+        "target": "ln 2",
+        "nodes": [
+          "-1/32",
+          "1/32",
+          "1/64",
+          "-3/128",
+          "-3/256",
+          "-1/256",
+          "5/256",
+          "1/1024",
+          "15/16384",
+          "-9/32768",
+          "31/32768",
+          "29/65536"
+        ],
+        "coefficients": [
+          -183,
+          18,
+          -180,
+          -172,
+          -18,
+          174,
+          -360,
+          174,
+          9,
+          -174,
+          180,
+          174
+        ],
+        "slopes": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          12,
+          12,
+          11,
+          12,
+          11
+        ],
+        "shift": 120
+      }
+    },
+    {
+      "label": "Machin",
+      "adapter": "gaussian-arctangent",
+      "input": {
+        "target": "pi/4",
+        "nodes": [
+          "1/5",
+          "1/239"
+        ],
+        "coefficients": [
+          4,
+          -1
+        ]
+      }
+    },
+    {
+      "label": "pi",
+      "adapter": "gaussian-arctangent",
+      "input": {
+        "target": "pi",
+        "nodes": [
+          "1/2",
+          "1/3"
+        ],
+        "coefficients": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "label": "atan(1/2)",
+      "adapter": "gaussian-arctangent",
+      "input": {
+        "target": "1/2",
+        "nodes": [
+          "1/3",
+          "1/7"
+        ],
+        "coefficients": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "label": "BC-24 bands",
+      "adapter": "quadratic-l-value",
+      "input": {
+        "target": "BC-24",
+        "form": "banded"
+      }
+    },
+    {
+      "label": "BC-25 bands",
+      "adapter": "quadratic-l-value",
+      "input": {
+        "target": "BC-25",
+        "form": "banded"
+      }
+    },
+    {
+      "label": "BC-26 native",
+      "adapter": "quadratic-l-value",
+      "input": {
+        "target": "BC-26"
+      }
+    },
+    {
+      "label": "Euler derivative",
+      "adapter": "quadratic-digit-law",
+      "input": {
+        "series": [
+          {
+            "family": "euler",
+            "derivative": 10,
+            "d": 17,
+            "dilation": 8
+          }
+        ],
+        "widths": [
+          3
+        ]
+      }
+    },
+    {
+      "label": "Jacobi phi",
+      "adapter": "quadratic-digit-law",
+      "input": {
+        "series": [
+          {
+            "family": "phi",
+            "q_sign": -1,
+            "d": 5,
+            "dilation": 4
+          }
+        ],
+        "widths": [
+          3
+        ]
+      }
+    },
+    {
+      "label": "Euler and theta joint",
+      "adapter": "quadratic-digit-law",
+      "input": {
+        "series": [
+          {
+            "family": "false-triangular",
+            "d": 3
+          },
+          {
+            "family": "false-pentagonal-u",
+            "d": 3
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "log",
+  "priority": 20,
+  "bounds": {
+    "targets": [
+      "ln 2",
+      "ln 3",
+      "ln 5",
+      "ln 7",
+      "ln 10",
+      "ln 8/9",
+      [
+        [
+          "3/2",
+          "1/2"
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      {}
+    ],
+    "alphabet": {
+      "nodes": [
+        "-2/7",
+        "1/2",
+        "1/4",
+        "-1/8",
+        "-3/4",
+        "-7/8",
+        "1/8",
+        "-1/4"
+      ],
+      "generate": {
+        "max_denominator": 8,
+        "max_numerator": 1,
+        "denominator_primes": [
+          2,
+          3
+        ]
+      }
+    },
+    "support": [
+      0,
+      2
+    ],
+    "orders": [
+      0,
+      1
+    ],
+    "coefficients": {
+      "max_numerator": 3,
+      "max_denominator": 2
+    },
+    "slopes": [
+      1
+    ],
+    "schedules": {
+      "2": [
+        [
+          "1/2",
+          "1/3"
+        ]
+      ]
+    },
+    "evaluation": {
+      "b": 2,
+      "N": 12,
+      "shift": 8
+    }
+  }
+}
