@@ -2,20 +2,24 @@
 
 Verifies all finite certificates supporting notes/phase42/w1-wildcard-gemini.md:
   1. Theorem 2: Exact base-b discrepancy of Thue-Morse tau_b, Mahler reciprocal
-     Y_b = 1/X_b (EA-25/GF-32/BF-27), and all two-digit Thue-Morse constants.
+     Y_b = 1/X_b (EA-25/GF-32), and all two-digit Thue-Morse constants.
   2. Theorem 3: Fermat-order rational-scaling dichotomy for Y_b/d and tau_b/d,
-     including the universal commutator C = [F1 F0^-1, F0 F1 F0^-2] = -2 * 1,
-     exact SCC uniformity on non-dyadic-order moduli, exact zero-carry 2^k-block
-     product cancellation, exact binary one-frequencies at Fermat-order moduli,
-     exact lower bounds D_inf(Y_2/D_k(2); 2) -> 1, and D(mu_*) = 1/2.
+     including sampled commutator verification (12 pairs) and exhaustive finite
+     SCC uniformity (4 components), repaired prime-power valuations in D_k(b),
+     exact base-B block digits of m Y_B, exact binary one-frequencies at eight
+     certified Fermat-order moduli, exact lower bounds D_inf(Y_2/D_k(2); 2) -> 1,
+     repaired half-discrepancy bounds, mixed-denominator enlarged-modulus CRT
+     checks for tau_b/d, and the reciprocal-prefix counterexamples for X_2.
   3. Theorem 4: Exact binary/base-b discrepancies and exact finite normality
      orders of the Rudin-Shapiro constant rho_b (order 3, D_inf(rho_2; 2) =
      (797 + rho_2)/8192) and regular paperfolding constant P_b (order 2,
-     D_inf(P_2; 2) = 15/16 + P_2 - P_2^(-1/3)).
+     D_inf(P_2; 2) = 15/16 + P_2 - P_2^(-1/3)), including length-4 two-parity
+     paperfolding counterexamples and direct 2^{k+1}-residue frequency counts.
   4. Theorem 5: Exact rational discrepancy D_inf(Phi_b; b) = 1 - 1/b for the
      Fibonacci word constant via exact Q(sqrt(5)) arithmetic, plus exact
-     certificates for the falsified hypotheses (Christoffel rational-limit
-     spikes and exact Z[omega] characteristic polynomial of Paperfolding mod 3).
+     certificates for all three falsified hypotheses (Christoffel rational-limit
+     spikes and universal span formula, exact Z[omega] characteristic polynomial
+     of Paperfolding mod 3, and the bit-31 refutation of -10/3 for Rudin-Shapiro).
 
 Strict arithmetic discipline: 100% exact int / fractions.Fraction arithmetic.
 Zero float/complex literals, zero `/` true division, zero `**` power operator,
@@ -126,14 +130,38 @@ def mult_order(b, d):
     return o
 
 
-def format_decimal(frac, digits=12):
-    """Format an exact Fraction to `digits` truncated decimal places using integer math."""
-    sign = "-" if frac < 0 else ""
-    x = abs(frac)
+def _format_scaled_int(scaled, digits):
+    """Format scaled / 10^digits exactly from a signed integer `scaled`."""
     scale = ipow(10, digits)
-    scaled = (x.numerator * scale) // x.denominator
+    if scaled < 0:
+        sign = "-"
+        scaled = -scaled
+    else:
+        sign = ""
     whole, rem = divmod(scaled, scale)
     return f"{sign}{whole}.{str(rem).zfill(digits)}"
+
+
+def format_decimal_floor(frac, digits=12):
+    """Exact directed floor of `frac` to `digits` decimal places (<= frac)."""
+    scale = ipow(10, digits)
+    scaled = (frac.numerator * scale) // frac.denominator
+    assert Fraction(scaled, scale) <= frac
+    return _format_scaled_int(scaled, digits)
+
+
+def format_decimal_ceil(frac, digits=12):
+    """Exact directed ceiling of `frac` to `digits` decimal places (>= frac)."""
+    scale = ipow(10, digits)
+    scaled = -((-frac.numerator * scale) // frac.denominator)
+    assert frac <= Fraction(scaled, scale)
+    return _format_scaled_int(scaled, digits)
+
+
+def format_enclosure(lo, hi, digits=12):
+    """Format an exact rational enclosure [lo, hi] with outward-directed rounding."""
+    assert lo <= hi
+    return f"[{format_decimal_floor(lo, digits)}, {format_decimal_ceil(hi, digits)}]"
 
 
 def val_base(word, b):
@@ -224,21 +252,39 @@ def verify_theorem_2():
     """Certify Theorem 2 (Thue-Morse tau_b, Y_b = 1/X_b, general (b, Delta))."""
     checks = 0
 
-    # 2a. Verify exact min frequency floor 1 / (3 * 2^k) for 2^{k-1} + 1 < L <= 2^k + 1
-    #     and verify condition (*) mu([u]) >= b^{-(L-1)} for L >= 6 (b=2) and L >= 3 (b>=3).
-    for L in range(2, 16):
+    # 2a. Verify base case L = 2 (min = 1/6) separately from the dyadic bands
+    #     2^{k-1} + 1 < L <= 2^k + 1 (k >= 1, min = 1 / (3 * 2^k)), verify the
+    #     trimming sharpness construction, and verify condition (*) mu([u]) >= b^{-(L-1)}
+    #     for L >= 6 (b = 2) and L >= 3 (b >= 3).
+    supp2_base = tm_support(2)
+    assert sum(f for _, f in supp2_base) == Fraction(1, 1)
+    assert min(f for _, f in supp2_base) == Fraction(1, 6)
+    checks += 1
+    for L in range(3, 16):
         supp = tm_support(L)
         assert sum(f for _, f in supp) == Fraction(1, 1)
         min_f = min(f for _, f in supp)
         k = 1
         while (1 << k) + 1 < L:
             k += 1
+        assert (1 << (k - 1)) + 1 < L <= (1 << k) + 1
         expected_min = Fraction(1, 3 * (1 << k))
         assert min_f == expected_min, f"TM L={L}: min_f={min_f} != {expected_min}"
         if L >= 6:
             assert min_f >= Fraction(1, ipow(2, L - 1))
-        if L >= 3:
-            assert min_f >= Fraction(1, ipow(3, L - 1))
+        assert min_f >= Fraction(1, ipow(3, L - 1))
+        checks += 1
+
+    # Sharpness construction: trimming first & last symbols of sigma(v) for a
+    # minimum-frequency word v of length 2^{k-2} + 2 gives length 2^{k-1} + 2
+    # with exact mass 1 / (3 * 2^k).
+    v_sharp = "001"
+    assert len(v_sharp) == 3 and tm_freq(v_sharp) == Fraction(1, 6)
+    for k_band in range(2, 5):
+        img = "".join("01" if ch == "0" else "10" for ch in v_sharp)
+        v_sharp = img[1:-1]
+        assert len(v_sharp) == (1 << (k_band - 1)) + 2
+        assert tm_freq(v_sharp) == Fraction(1, 3 * (1 << k_band))
         checks += 1
 
     # 2b. Verify at b=2, L_0 = 5 (all 12 words in L_5(TM)) using exact depth-20 enclosures
@@ -317,8 +363,10 @@ def verify_theorem_2():
             assert margin_a01 > 0
             checks += 2
 
-    # 2d. Verify exact identity 1 - (x_max - x_min) = 1 - Delta(1 - Y_b) and middle gap = (Delta/b) Y_b
-    #     directly via 32-digit Thue-Morse truncation at b = 2, 3, 4, 5!
+    # 2d. Consistency check between product enclosures of Y_b and 32-digit series
+    #     enclosures of b/(b-1) - 2 b tau_b (the identity itself is proved
+    #     algebraically in (2.1)), plus exact verification of the GF-32 ordinary
+    #     digit formula d_n(Y_b) = 1 - 2 t_n + b t_n - t_{n+1} (n >= 1).
     t40 = thue_morse_bits(40)
     for b in (2, 3, 4, 5):
         B32 = ipow(b, 32)
@@ -328,13 +376,28 @@ def verify_theorem_2():
         Yb_from_tau_hi = Fraction(b, b - 1) - 2 * b * tau_trunc
         Yb_from_tau_lo = Fraction(b, b - 1) - 2 * b * (tau_trunc + Fraction(1, (b - 1) * B32))
         assert Yb_from_tau_lo < Yb_hi and Yb_lo < Yb_from_tau_hi
+        # Verify exact consecutive integer-part digits d_n(Y_b) = (T_{n+1}(b) - t_{n+1}) - b(T_n(b) - t_n)
+        for n in range(1, 33):
+            tn = t40[n]
+            tn1 = t40[n + 1]
+            dn = (poly_T_eval(n + 1, b, t40) - tn1) - b * (poly_T_eval(n, b, t40) - tn)
+            expected_dn = 1 - 2 * tn + b * tn - tn1
+            assert dn == expected_dn and 0 <= dn < b
+            if b == 2:
+                assert dn == 1 - tn1
+        checks += 1
+
+    # Direct check of the three small-base bounds in Case 1 (b = 3, 4, 5)
+    for b_small, expected_num, expected_den in [(3, 13, 81), (4, 37, 256), (5, 81, 625)]:
+        val = Fraction((b_small - 1) * (b_small - 1), ipow(b_small, 3)) + Fraction(1, ipow(b_small, 4))
+        assert val == Fraction(expected_num, expected_den) < Fraction(1, 6)
         checks += 1
 
     print(
-        f"[Theorem 2] {checks} exact checks PASSED. "
-        f"Y_2 in [{format_decimal(Y2_lo)}, {format_decimal(Y2_hi)}], "
-        f"(2/3)Y_3 in [{format_decimal(Fraction(2, 3)*Y3_lo)}, {format_decimal(Fraction(2, 3)*Y3_hi)}], "
-        f"2Y_4-1 in [{format_decimal(2*Y4_lo - 1)}, {format_decimal(2*Y4_hi - 1)}]"
+        f"[Theorem 2] {checks} reported checks PASSED. "
+        f"Y_2 in {format_enclosure(Y2_lo, Y2_hi)}, "
+        f"(2/3)Y_3 in {format_enclosure(Fraction(2, 3) * Y3_lo, Fraction(2, 3) * Y3_hi)}, "
+        f"2Y_4-1 in {format_enclosure(2 * Y4_lo - 1, 2 * Y4_hi - 1)}"
     )
     return checks
 
@@ -360,7 +423,7 @@ def D_k(b, k):
 
 
 def verify_theorem_3():
-    """Certify Theorem 3 (commutator equidistribution, dyadic collapse, full-span spectrum)."""
+    """Certify Theorem 3 (commutator equidistribution, dyadic collapse, mixed denominators)."""
     checks = 0
 
     # 3a. Exact polynomial recurrence T_{2n}(x) = (x-1) T_n(x^2),
@@ -443,7 +506,7 @@ def verify_theorem_3():
 
         return cyc, m, s, F0, F1, comm
 
-    # Test commutator on 12 diverse non-dyadic-order pairs (b, d)
+    # Test commutator on 12 diverse non-dyadic-order pairs (b, d) (sampled: 30 states each)
     test_pairs = [
         (2, 7), (2, 11), (2, 13), (2, 19), (2, 23), (2, 31), (2, 49),
         (3, 7), (3, 11), (3, 13), (5, 7), (5, 11),
@@ -462,7 +525,11 @@ def verify_theorem_3():
             assert out == (expected_y, t, kap), f"Commutator failed for ({b},{d}): {out}"
             checks += 1
 
-    # Full finite SCC + bijectivity + exact uniform marginal verification on small cycle automata
+    # Confirm even coprime counterexample (3, 2): cycle is (1), so c_0 - 1 == 0 collapses residue
+    assert (3 % 2) == 1 and igcd((3 % 2) - 1, 2) == 2
+    checks += 1
+
+    # Exhaustive finite SCC + bijectivity + aperiodicity + uniform marginal verification on 4 components
     for b, d in [(2, 7), (2, 13), (3, 7), (3, 13)]:
         cyc, m, s, F0, F1, comm = build_cycle_maps(b, d)
         v0 = (tuple([0] * m), 0, 0)
@@ -496,9 +563,45 @@ def verify_theorem_3():
                     assert by_ytk[(r, t, kap)] == expected_cnt
         checks += 1
 
-    # 3c. Verify dyadic-order product cancellation b^{2^k-1} Y_b / d = m Y_{b^{2^k}}
-    #     via exact rational interval enclosures, and certify exact binary one-frequencies
-    #     f_1(tau_2 / d; 2) for Fermat-order denominators!
+    # 3c. Repaired prime-power valuation check in D_k(b), enclosure overlap consistency
+    #     for b^{2^k - 1} Y_b / d = m Y_{b^{2^k}}, exact base-B canonical block digits
+    #     d_n(m Y_B) = m(1 - 2 t_n) + B t_n - t_{n+1}, and exact binary one-frequencies
+    #     f_1(tau_2 / d; 2) over the two 2^k-block types at the 8 certified Fermat-order moduli.
+    def p_val(n, p):
+        v = 0
+        while n % p == 0:
+            n //= p
+            v += 1
+        return v
+
+    # Doubling does not lift odd-prime valuations (b=4, p=3 has v_3(4^{2^j}-1) == 1),
+    # whereas the product D_k(4) accumulates v_3(D_k(4)) >= k!
+    for j in range(6):
+        assert p_val(ipow(4, 1 << j) - 1, 3) == 1
+    for k_val in range(1, 6):
+        assert p_val(D_k(4, k_val), 3) >= k_val
+    assert D_k(4, 2) % 9 == 0
+    checks += 2
+
+    # Exact canonical base-B digit formula d_n(m Y_B) = m(1 - 2 t_n) + B t_n - t_{n+1}
+    # verified against integer-part differences (m T_{n+1}(B) - t_{n+1}) - B(m T_n(B) - t_n)
+    t25 = thue_morse_bits(25)
+    for b_blk, k_blk, d_blk in [(2, 5, 257), (2, 4, 85), (3, 3, 16), (4, 2, 9), (5, 2, 16)]:
+        Dk_val = D_k(b_blk, k_blk)
+        assert Dk_val % d_blk == 0
+        m_blk = Dk_val // d_blk
+        B_blk = ipow(b_blk, 1 << k_blk)
+        assert 1 <= m_blk < B_blk - 1
+        for n in range(1, 17):
+            tn = t25[n]
+            tn1 = t25[n + 1]
+            dn = (m_blk * poly_T_eval(n + 1, B_blk, t25) - tn1) - B_blk * (
+                m_blk * poly_T_eval(n, B_blk, t25) - tn
+            )
+            expected_dn = m_blk * (1 - 2 * tn) + B_blk * tn - tn1
+            assert dn == expected_dn and 0 <= dn < B_blk
+        checks += 1
+
     expected_f1 = [
         (3, 2, Fraction(3, 8)),
         (5, 3, Fraction(7, 16)),
@@ -515,7 +618,7 @@ def verify_theorem_3():
         m_int = Dk // d
         assert 1 <= m_int < ipow(2, (1 << k) - 1)
         assert pow(2, 1 << k, d) == 1
-        # Exact identity check via enclosures: 2^{2^k - 1} * Y_2 / d == m_int * Y_{2^{2^k}}
+        # Consistency check via rational enclosure overlap for 2^{2^k - 1} Y_2 / d = m_int Y_{2^{2^k}}
         Y2_lo, Y2_hi = enclose_Yb(2, 7)
         B_k = ipow(2, 1 << k)
         YBk_lo, YBk_hi = enclose_Yb(B_k, max(3, 7 - k))
@@ -525,43 +628,162 @@ def verify_theorem_3():
         rhs_lo = m_int * YBk_lo
         rhs_hi = m_int * YBk_hi
         assert lhs_lo < rhs_hi and rhs_lo < lhs_hi
-        # Exact finite-period one-frequency of tau_2 / d over period P = 2^{k+1}
-        P = 1 << (k + 1)
-        tP = thue_morse_bits(P)
+        # Exact long-division one-frequency over the two 2^k-block types (t_q = 0 on [0, 2^k)
+        # and t_q = 1 on [2^k, 2^{k+1})), each occurring with limiting frequency 1/2.
+        two_blocks = 1 << (k + 1)
+        tP = thue_morse_bits(two_blocks)
         r_state = 0
         ones = 0
-        for n in range(P):
+        for n in range(two_blocks):
             if 2 * r_state >= d:
                 ones += 1
             elif 2 * r_state == d - 1 and tP[n] == 1:
                 ones += 1
             r_state = (2 * r_state + tP[n]) % d
         assert r_state == 0
-        assert Fraction(ones, P) == exp_f1
+        assert Fraction(ones, two_blocks) == exp_f1
         checks += 2
 
     # 3d. Verify explicit lower bound D_inf(Y_2 / D_k(2); 2) = D_inf(Y_{2^{2^k}}; 2)
-    #     >= 1 - k/2^k - 2^{-k} / (1 - 2^{-2^k}) > 1 - (k + 2)/2^k for k = 2..8!
+    #     >= 1 - k/2^k - 2^{-k} / (1 - 2^{-2^k}) > 1 - (k + 2)/2^k for k = 2..8,
+    #     with proper arc condition 2 * eps < 1.
     for k in range(2, 9):
         M = 1 << k
         B_k = ipow(2, M)
         # Arc (-eps, eps) with eps = 2^{-(k+1)} * B_k / (B_k - 1) captures all M - k phases 0..M-1-k
         two_eps = Fraction(1, 1 << k) * Fraction(B_k, B_k - 1)
+        assert two_eps < Fraction(1, 1)
         lb = Fraction(M - k, M) - two_eps
         assert lb > Fraction(M - k - 2, M)
         checks += 1
 
-    # 3e. Verify exact bounds supporting lim_{k->infty} D_inf(Y_2/(2^{2^k}-1); 2) = 1/2:
-    #     x_min = (1/2) Y_2 < 1/4, so F_TM(t) - t <= (1/2) Y_2 = x_min gives F_TM(t) <= 2 t
-    #     and (1 - t) + (F_TM(t) - t) >= 0 on [0, 1], trapping g_k(t) within [-1/4, +1/4].
+    # 3e. Verify exact bounds supporting the repaired half-discrepancy limit
+    #     lim_{k->infty} D_inf(Y_2/(2^{2^k}-1); 2) = 1/2:
+    #     Y_2 in (1/3, 1/2), Y_{16} > 7/8, D_k(2) <= 2^{2^k - 2}, and for all k >= 2
+    #     Y_2 / (4 Y_{2^M}) + 2^{-(2M+2)} < (1/2) Y_2 = x_min.
     Y2_lo, Y2_hi = enclose_Yb(2, 7)
-    assert Y2_lo > 0 and Y2_hi < Fraction(1, 2)
-    checks += 1
+    assert Fraction(1, 3) < Y2_lo and Y2_hi < Fraction(1, 2)
+    Y16_lo, _ = enclose_Yb(16, 4)
+    assert Y16_lo > Fraction(7, 8)
+    assert Y2_hi * Fraction(1, 4) * Fraction(Y16_lo.denominator, Y16_lo.numerator) + Fraction(1, 1 << 10) < Fraction(1, 2) * Y2_lo
+    for k_d in range(1, 6):
+        assert D_k(2, k_d) <= ipow(2, (1 << k_d) - 2)
+    checks += 2
+
+    # 3f. Enlarged-modulus CRT reconstruction for tau_b / d on mixed denominators
+    #     (b, d) in {(2, 21), (3, 14), (4, 63), (5, 308)}, plus counterexamples to
+    #     the deleted reciprocal-prefix claim on 2^{2^k - 1} / D_k(2) vs X_2 = 1/Y_2.
+    def poly_T_mod(n, x, t_bits, mod):
+        acc = 0
+        xm = x % mod
+        for j in range(n):
+            acc = (acc * xm + (1 if t_bits[j] == 0 else -1)) % mod
+        return acc
+
+    def D_k_mod(b_val, k_val, mod):
+        prod = 1 % mod
+        for j in range(k_val):
+            prod = (prod * (pow(b_val, 1 << j, mod) - 1)) % mod
+        return prod
+
+    t260 = thue_morse_bits(260)
+    for b_mix, d_mix in [(2, 21), (3, 14), (4, 9), (4, 63), (5, 308)]:
+        assert igcd(b_mix, d_mix) == 1
+        E = 2 * (b_mix - 1) * d_mix
+        E_b = 2 if (b_mix % 2 == 0) else 1
+        E_cop = E // E_b
+        assert igcd(E_cop, b_mix) == 1
+        # Split E_cop = E_F * d_nf by dyadic vs non-dyadic prime orders
+        tmp = E_cop
+        E_F = 1
+        d_nf = 1
+        p = 2
+        while p * p <= tmp:
+            if tmp % p == 0:
+                pe = 1
+                while tmp % p == 0:
+                    tmp //= p
+                    pe *= p
+                ord_p = mult_order(b_mix, p)
+                if (ord_p & (ord_p - 1)) == 0:
+                    E_F *= pe
+                else:
+                    d_nf *= pe
+            p += 1
+        if tmp > 1:
+            ord_p = mult_order(b_mix, tmp)
+            if (ord_p & (ord_p - 1)) == 0:
+                E_F *= tmp
+            else:
+                d_nf *= tmp
+        assert E_F * d_nf == E_cop and igcd(E_F, d_nf) == 1
+        # Squaring orbit of b_mix mod E_cop
+        orb = []
+        seen = {}
+        cur = b_mix % E_cop
+        while cur not in seen:
+            seen[cur] = len(orb)
+            orb.append(cur)
+            cur = (cur * cur) % E_cop
+        r_E = seen[cur]
+        m_E = len(orb) - r_E
+        c0_star = orb[r_E]
+        s_E = mult_order(c0_star, E_cop)
+        assert s_E % 2 == 1
+        K = r_E
+        while D_k_mod(b_mix, K, E_F) != 0:
+            K += m_E
+        block_len = 1 << K
+        c0_nf = c0_star % d_nf
+        Dk_nf = D_k_mod(b_mix, K, d_nf)
+        inv_EF_nf = pow(E_F, -1, d_nf) if d_nf > 1 else 0
+        # Compare CRT state reconstruction against direct long division S_n(b) % d for n = 1..255
+        s_direct = 0
+        for n in range(1, 256):
+            s_direct = (s_direct * b_mix + t260[n - 1]) % d_mix
+            q, j = divmod(n, block_len)
+            tq = t260[q]
+            sgn_q = 1 if tq == 0 else -1
+            kap_q = q % s_E
+            bn_cop = (pow(b_mix, j, E_cop) * pow(c0_star, kap_q, E_cop)) % E_cop
+            Tn_EF = (sgn_q * poly_T_mod(j, b_mix, t260, E_F)) % E_F
+            if d_nf > 1:
+                y0_q = poly_T_mod(q, c0_nf, t260, d_nf)
+                Tn_nf = (pow(b_mix, j, d_nf) * Dk_nf * y0_q + sgn_q * poly_T_mod(j, b_mix, t260, d_nf)) % d_nf
+                # CRT combine Tn_EF (mod E_F) and Tn_nf (mod d_nf)
+                delta = ((Tn_nf - Tn_EF) * inv_EF_nf) % d_nf
+                Tn_cop = (Tn_EF + E_F * delta) % E_cop
+            else:
+                Tn_cop = Tn_EF
+            lhs_cop = (bn_cop - 1 - (b_mix - 1) * Tn_cop) % E_cop
+            if E_b == 2:
+                lhs_E = lhs_cop if (lhs_cop % 2 == 0) else (lhs_cop + E_cop)
+            else:
+                lhs_E = lhs_cop
+            assert lhs_E % (2 * (b_mix - 1)) == 0
+            s_crt = (lhs_E // (2 * (b_mix - 1))) % d_mix
+            assert s_crt == s_direct
+        checks += 1
+
+    # Reciprocal-prefix counterexamples (Remark after Theorem 3.3):
+    # At k = 3: D_3(2) = 45, 2^8 mod 45 = 31 != 1 (no binary period dividing 8).
+    # At k = 2: 2^3 / D_2(2) = 8/3 has 4-bit fractional prefix 1010, whereas
+    # X_2 = 1 / Y_2 has 4-bit fractional prefix 1101 (certified by inverting Y_2 enclosure).
+    assert D_k(2, 3) == 45 and (1 << 8) % 45 == 31
+    assert D_k(2, 2) == 3
+    frac_8_3 = Fraction(8, 3) - 2
+    assert (frac_8_3.numerator * 16) // frac_8_3.denominator == 10  # 1010_2
+    X2_lo = Fraction(Y2_hi.denominator, Y2_hi.numerator)
+    X2_hi = Fraction(Y2_lo.denominator, Y2_lo.numerator)
+    assert ((X2_lo - 2).numerator * 16) // (X2_lo - 2).denominator == 13  # 1101_2
+    assert ((X2_hi - 2).numerator * 16) // (X2_hi - 2).denominator == 13  # 1101_2
+    checks += 2
 
     print(
-        f"[Theorem 3] {checks} exact checks PASSED. "
-        f"Commutator verified on {len(test_pairs)} non-dyadic-order pairs & 4 complete SCCs; "
-        f"Fermat-order f_1(tau_2/d) certified for d in {{3,5,15,17,51,85,255,257}}."
+        f"[Theorem 3] {checks} reported checks PASSED. "
+        f"Commutator sampled on {len(test_pairs)} non-dyadic-order pairs & exhaustive on 4 SCCs; "
+        f"Fermat-order f_1(tau_2/d) certified for d in {{3,5,15,17,51,85,255,257}}; "
+        f"mixed-denominator CRT & X_2 counterexamples verified."
     )
     return checks
 
@@ -839,24 +1061,47 @@ def verify_theorem_4():
         cum += f6
         checks += 2
 
-    # 4d. Audit ALL 16 cylinders of L_4(RS) at b=3 (monotonicity in b proves ALL b >= 3!)
+    # 4d. Audit ALL 16 cylinders of L_4(RS) at b = 3 using complement symmetry
+    #     x_max - b_w = a_{bar_w} - x_min < a_{bar_w} and 1 - F(b_w) = F(a_{bar_w});
+    #     the prefix upper bound a_ub(w) strictly decreases with b >= 3, certifying ALL b >= 3!
     dist4_rs = rs_bin_dist(4)
     assert len(dist4_rs) == 16
+    F_left_rs4 = {}
     cum = Fraction(0, 1)
-    # At b=3, x_max <= 1/2 - 1/243 (since w_max starts 11110...)
-    xmax_rs3_ub = Fraction(1, 2) - Fraction(1, 243)
     for w4, f4 in dist4_rs:
+        F_left_rs4[w4] = cum
+        cum += f4
+    cum = Fraction(0, 1)
+    for w4, f4 in dist4_rs:
+        bar_w4 = "".join("1" if c == "0" else "0" for c in w4)
+        assert Fraction(1, 1) - (cum + f4) == F_left_rs4[bar_w4]
         a_ub = Fraction(val_base(w4, 3), 81) + Fraction(1, 162)
-        b_lb = Fraction(val_base(w4, 3), 81)
         if w4 != "0000":
             assert a_ub < cum, f"RS b>=3 min violation at {w4}"
         if w4 != "1111":
-            assert xmax_rs3_ub - b_lb < Fraction(1, 1) - (cum + f4), f"RS b>=3 max violation at {w4}"
+            bar_a_ub = Fraction(val_base(bar_w4, 3), 81) + Fraction(1, 162)
+            assert bar_a_ub < Fraction(1, 1) - (cum + f4), f"RS b>=3 max violation at {w4}"
         cum += f4
         checks += 2
 
     # --- PART B: Regular Paperfolding ---
-    # 4e. Verify exact order-2 normality in base 2 and exact frequency floor 2^{-(k+2)}
+    # 4e. Verify exact order-2 normality in base 2, length-4 two-parity counterexamples,
+    #     Allouche factor complexity 4L (7 <= L <= 12), direct 2^{k+1}-residue frequency
+    #     counting proof of the floor 2^{-(k+2)}, and condition (*) for L_0 = 5 (b=2), 3 (b>=3).
+    pf_seq = [pf_bit(n) for n in range(1, 220)]
+    for w_both in ("0011", "0110", "1001", "1100"):
+        even_seen = False
+        odd_seen = False
+        for start in range(1, 201):
+            seg = "".join(str(pf_seq[start - 1 + i]) for i in range(4))
+            if seg == w_both:
+                if start % 2 == 0:
+                    even_seen = True
+                else:
+                    odd_seen = True
+        assert even_seen and odd_seen, f"PF length-4 word {w_both} missing a parity"
+    checks += 1
+
     for L in range(1, 13):
         dist = pf_bin_dist(L)
         assert sum(f for _, f in dist) == Fraction(1, 1)
@@ -866,12 +1111,41 @@ def verify_theorem_4():
         elif L == 3:
             assert len(dist) == 8
             assert set(f for _, f in dist) == {Fraction(1, 16), Fraction(3, 16)}
+        if L >= 7:
+            assert len(dist) == 4 * L
         min_f = min(f for _, f in dist)
         if L >= 3:
             k = 2
             while (1 << k) < L:
                 k += 1
+            assert (1 << (k - 1)) < L <= (1 << k)
             assert min_f == Fraction(1, 1 << (k + 2))
+            if L <= 10:
+                # Direct 2^{k+1}-residue enumeration proving every word mass is in 2^{-(k+2)} Z_{>=1}
+                unit = Fraction(1, 1 << (k + 2))
+                res_dist = Counter()
+                for r in range(1 << (k + 1)):
+                    free_pos = None
+                    chars = []
+                    for pos in range(1, L + 1):
+                        val = pos + r
+                        if val % (1 << k) == 0:
+                            assert free_pos is None
+                            free_pos = pos - 1
+                            chars.append("?")
+                        else:
+                            chars.append(str(pf_bit(val)))
+                    if free_pos is None:
+                        res_dist["".join(chars)] += 2 * unit
+                    else:
+                        chars[free_pos] = "0"
+                        res_dist["".join(chars)] += unit
+                        chars[free_pos] = "1"
+                        res_dist["".join(chars)] += unit
+                assert sorted(res_dist.items()) == dist
+                for _, freq_val in dist:
+                    ratio = freq_val * (1 << (k + 2))
+                    assert ratio.denominator == 1 and ratio.numerator >= 1
         if L >= 6:
             assert min_f >= Fraction(1, 1 << (L - 1))
         if L >= 4:
@@ -950,25 +1224,30 @@ def verify_theorem_4():
         cum += f5
         checks += 2
 
-    # 4h. Audit ALL 8 cylinders of L_3(PF) at b=3 (monotonicity in b proves ALL b >= 3!)
+    # 4h. Audit ALL 8 cylinders of L_3(PF) at b = 3 using nonnegative-term upper envelopes
+    #     a_w <= sum_{i=1}^3 w_i b^{-i} + 1/(b^3(b-1)) and (since x_max starts 11100)
+    #     x_max - b_w <= sum_{i=1}^3 (1 - w_i) b^{-i} + 1/(b^5(b-1)), both decreasing in b >= 3!
+    assert b_max[1:6] == [1, 1, 1, 0, 0]
     dist3_pf = pf_bin_dist(3)
     assert len(dist3_pf) == 8
-    xmax_pf3_ub = Fraction(1, 3) + Fraction(1, 9) + Fraction(1, 27) + Fraction(1, 486)
     cum = Fraction(0, 1)
     for w3, f3 in dist3_pf:
         a_ub = Fraction(val_base(w3, 3), 27) + Fraction(1, 54)
-        b_lb = Fraction(val_base(w3, 3), 27)
+        env_max = Fraction(
+            sum((1 - (1 if w3[i] == "1" else 0)) * ipow(3, 2 - i) for i in range(3)),
+            27,
+        ) + Fraction(1, 486)
         if w3 != "000":
             assert a_ub < cum, f"PF b>=3 min violation at {w3}"
         if w3 != "111":
-            assert xmax_pf3_ub - b_lb < Fraction(1, 1) - (cum + f3), f"PF b>=3 max violation at {w3}"
+            assert env_max < Fraction(1, 1) - (cum + f3), f"PF b>=3 max violation at {w3}"
         cum += f3
         checks += 2
 
     print(
-        f"[Theorem 4] {checks} exact checks PASSED. "
-        f"D_inf(rho_2; 2) = (797+rho_2)/8192 in [{format_decimal(D_rs2_lo)}, {format_decimal(D_rs2_hi)}]; "
-        f"D_inf(P_2; 2) = 15/16+P_2-P_2^(-1/3) in [{format_decimal(D_pf2_lo)}, {format_decimal(D_pf2_hi)}]"
+        f"[Theorem 4] {checks} reported checks PASSED. "
+        f"D_inf(rho_2; 2) = (797+rho_2)/8192 in {format_enclosure(D_rs2_lo, D_rs2_hi)}; "
+        f"D_inf(P_2; 2) = 15/16+P_2-P_2^(-1/3) in {format_enclosure(D_pf2_lo, D_pf2_hi)}"
     )
     return checks
 
@@ -1048,11 +1327,25 @@ def verify_theorem_5_and_falsifications():
     # 5. x_max - b_{011} <= 1/2 < 1 - phi^{-2} = phi^{-1} = 1 - F_R(011)
     phi_m1 = (Fraction(-1, 2), Fraction(1, 2))
     assert q5_gt(phi_m1, (Fraction(1, 2), Fraction(0, 1)))
-    # 6. x_max - b_{101} < 3/16 (b=2) and < 1/9 (b>=3); both < phi^{-3} = 1 - F_R(101)
-    assert q5_gt(phi_m3, (Fraction(3, 16), Fraction(0, 1)))
-    checks += 7
+    # 6. x_max - b_{101} < b^{-2} - b^{-3} + b^{-5} - b^{-6} + 1/(b^6(b-1)) from 6-symbol prefixes
+    #    110110 and 101101: equals 5/32 at b = 2 and < 1/9 for b >= 3; both < phi^{-3} = 1 - F_R(101).
+    def fib_step6_ub(b_val):
+        return (
+            Fraction(1, ipow(b_val, 2))
+            - Fraction(1, ipow(b_val, 3))
+            + Fraction(1, ipow(b_val, 5))
+            - Fraction(1, ipow(b_val, 6))
+            + Fraction(1, ipow(b_val, 6) * (b_val - 1))
+        )
+
+    assert fib_step6_ub(2) == Fraction(5, 32)
+    assert fib_step6_ub(3) < Fraction(1, 9)
+    assert q5_gt(phi_m3, (Fraction(5, 32), Fraction(0, 1)))
+    assert q5_gt(phi_m3, (Fraction(1, 9), Fraction(0, 1)))
+    checks += 8
 
     # 5b. Falsified Hypothesis 1 (Sturmian plateau): certify exact Christoffel cycle discrepancies > 1/2
+    #     and the universal Christoffel span (2^{q-1} - 1)/(2^q - 1) & outer gap 2^{q-1}/(2^q - 1) > 1/2.
     def exact_cycle_discrepancy(points):
         """Exact circle discrepancy of uniform measure on finite set of Fractions in [0, 1)."""
         pts = sorted(points)
@@ -1079,18 +1372,52 @@ def verify_theorem_5_and_falsifications():
     assert d_two_fifths == Fraction(16, 31) and d_two_fifths > Fraction(1, 2)
     checks += 3
 
+    # Verify the universal Christoffel span (2^{q-1}-1)/(2^q-1) and outer gap 2^{q-1}/(2^q-1) > 1/2
+    # for every reduced slope p/q in (0, 1) with 2 <= q <= 18.
+    for q_rat in range(2, 19):
+        denom_q = (1 << q_rat) - 1
+        expected_span = Fraction((1 << (q_rat - 1)) - 1, denom_q)
+        expected_gap = Fraction(1 << (q_rat - 1), denom_q)
+        assert expected_gap > Fraction(1, 2)
+        for p_rat in range(1, q_rat):
+            if igcd(p_rat, q_rat) != 1:
+                continue
+            pts = []
+            for m_int in range(q_rat):
+                prev_c = (2 * m_int + 1) // (2 * q_rat)
+                val_w = 0
+                for n_step in range(1, q_rat + 1):
+                    cur_c = (2 * n_step * p_rat + 2 * m_int + 1) // (2 * q_rat)
+                    bit_w = cur_c - prev_c
+                    assert bit_w in (0, 1)
+                    val_w = (val_w << 1) | bit_w
+                    prev_c = cur_c
+                pts.append(Fraction(val_w, denom_q))
+            assert pts[-1] - pts[0] == expected_span
+            assert min(pts) == pts[0] and max(pts) == pts[-1]
+            assert exact_cycle_discrepancy(pts) >= expected_gap > Fraction(1, 2)
+        checks += 1
+
     # 5c. Falsified Hypothesis 2 (Paperfolding P_2 / 3):
-    #     Verify exact identity R_{2m} == S_m + 2*(m//2) (mod 3) for m = 1..500
+    #     Verify exact identities R_{2m} == S_m + 2*(m//2) (mod 3) for m = 1..500
+    #     and R_{2^K q} == S_q + (q//2) - q (mod 3) for K in {2, 3, 4}, q = 1..60.
     r = 0
+    r_pf = [0] * 1005
     s_pf = [0] * 1005
     for n in range(1, 1001):
         bit = pf_bit(n)
         s_pf[n] = s_pf[n - 1] + bit
         r = (2 * r + bit) % 3
+        r_pf[n] = r
         if n % 2 == 0:
             m = n // 2
             assert r == (s_pf[m] + 2 * (m // 2)) % 3
             checks += 1
+    for K_pf in (2, 3, 4):
+        step_K = 1 << K_pf
+        for q_pf in range(1, 61):
+            assert r_pf[step_K * q_pf] == (s_pf[q_pf] + (q_pf // 2) - q_pf) % 3
+        checks += 1
 
     # Verify exact Z[omega] characteristic polynomial of 6x6 transfer matrix M via Faddeev-LeVerrier
     def zadd(x, y):
@@ -1154,10 +1481,27 @@ def verify_theorem_5_and_falsifications():
     assert (43 - 32) * (43 - 32) > 37
     checks += 5
 
+    # 5d. Falsified Hypothesis 3 (Putative Rudin-Shapiro 2-adic index -10/3):
+    #     Under zero-based indexing a_{((-10/3) mod 2^K + n) mod 2^K} for K in {100, 102, 104}
+    #     (with offset-0 parity a_{(-10/3) mod 2^K} == 0), the shift matches the true maximizer
+    #     01001011100010 * bar(a) on bits 1..30 (indices 0..29) and first disagrees at bit 31 (index 30).
+    M_D_rs = "D"
+    for _ in range(7):
+        M_D_rs = "".join(RS_SUB[c] for c in M_D_rs)
+    true_rs_max = "01001011100010" + "".join(RS_CODE[c] for c in M_D_rs[:64])
+    for K_rs in (100, 102, 104):
+        mod_rs = 1 << K_rs
+        idx0 = (-10 * pow(3, -1, mod_rs)) % mod_rs
+        assert rs_bit(idx0) == 0
+        for n_rs in range(30):
+            assert str(rs_bit((idx0 + n_rs) % mod_rs)) == true_rs_max[n_rs]
+        assert str(rs_bit((idx0 + 30) % mod_rs)) != true_rs_max[30]
+        checks += 1
+
     print(
-        f"[Theorem 5 & Falsifications] {checks} exact checks PASSED. "
-        f"D_inf(Phi_b; b) = 1 - 1/b; Christoffel spikes = {{2/3, 4/7, 16/31}}; "
-        f"PF mod 3 spectral radius = sqrt(3) < 2."
+        f"[Theorem 5 & Falsifications] {checks} reported checks PASSED. "
+        f"D_inf(Phi_b; b) = 1 - 1/b; Christoffel spikes = {{2/3, 4/7, 16/31}} & span (q<=18); "
+        f"PF mod 3 spectral radius = sqrt(3) < 2; RS -10/3 mismatch at bit 31."
     )
     return checks
 
@@ -1170,7 +1514,7 @@ def main():
     total += verify_theorem_3()
     total += verify_theorem_4()
     total += verify_theorem_5_and_falsifications()
-    print(f"ALL PHASE 42 WILDCARD (GEMINI) EXACT CERTIFICATES PASSED ({total} checks).")
+    print(f"ALL PHASE 42 WILDCARD (GEMINI) EXACT CERTIFICATES PASSED ({total} reported checks).")
 
 
 if __name__ == "__main__":
