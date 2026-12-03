@@ -1,6 +1,91 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 43 IntrinsicDiscovery theorems.
+#print axioms NormalityChecker.IntrinsicDiscovery.prefix_numerator
+#print axioms NormalityChecker.IntrinsicDiscovery.prefix_counter
+#print axioms NormalityChecker.IntrinsicDiscovery.prefix_last_digit
+#print axioms NormalityChecker.IntrinsicDiscovery.prefix_floor_of_tail
+#print axioms NormalityChecker.IntrinsicDiscovery.carry_free_tail
+#print axioms NormalityChecker.IntrinsicDiscovery.first_block_carry_free
+#print axioms NormalityChecker.IntrinsicDiscovery.carry_balance
+#print axioms NormalityChecker.IntrinsicDiscovery.fermat_reciprocal_finite
+#print axioms NormalityChecker.IntrinsicDiscovery.rearranged_shell_bounds
+#print axioms NormalityChecker.IntrinsicDiscovery.rearranged_shell_spacing
+#print axioms NormalityChecker.IntrinsicDiscovery.shell_coefficient_multiset
+#print axioms NormalityChecker.IntrinsicDiscovery.rearranged_shell_coverage_witness
+#print axioms NormalityChecker.IntrinsicDiscovery.lacunary_coefficient_bound
+#print axioms NormalityChecker.IntrinsicDiscovery.circular_arc_gap
+#print axioms NormalityChecker.IntrinsicDiscovery.numerator_rescale
+#print axioms NormalityChecker.IntrinsicDiscovery.numerator_update_mod
+#print axioms NormalityChecker.IntrinsicDiscovery.numerator_floor_residue
+#print axioms NormalityChecker.IntrinsicDiscovery.rational_grid_spacing
+#print axioms NormalityChecker.IntrinsicDiscovery.post_clearing_word_distinct
+#print axioms NormalityChecker.IntrinsicDiscovery.shifted_legendre_binary
+#print axioms NormalityChecker.IntrinsicDiscovery.bc24_coefficient_odd
+#print axioms NormalityChecker.IntrinsicDiscovery.binary_active_head_unit
+#print axioms NormalityChecker.IntrinsicDiscovery.ternary_active_head_unit
+#print axioms NormalityChecker.IntrinsicDiscovery.mersenne_synchronization_compatible
+#print axioms NormalityChecker.IntrinsicDiscovery.ternary_four_ray_pole_cancellation
+#print axioms NormalityChecker.IntrinsicDiscovery.ternary_four_ray_short_window
+#print axioms NormalityChecker.IntrinsicDiscovery.partition_packet_atoms
+#print axioms NormalityChecker.IntrinsicDiscovery.partition_packet_reduced_depth
+#print axioms NormalityChecker.IntrinsicDiscovery.partition_packet_drop
+#print axioms NormalityChecker.IntrinsicDiscovery.cap_record_spacing
+#print axioms NormalityChecker.IntrinsicDiscovery.cap_step_telescoping
+#print axioms NormalityChecker.IntrinsicDiscovery.cap_exponent_threshold
+#print axioms NormalityChecker.IntrinsicDiscovery.euler_zero_row
+#print axioms NormalityChecker.IntrinsicDiscovery.five_order_two_excluded
+#print axioms NormalityChecker.IntrinsicDiscovery.euler_five_order_two_excluded
+#print axioms NormalityChecker.IntrinsicDiscovery.theta_factorization
+#print axioms NormalityChecker.IntrinsicDiscovery.theta_multiplicative_order
+#print axioms NormalityChecker.IntrinsicDiscovery.theta_half_period_power
+#print axioms NormalityChecker.IntrinsicDiscovery.gould_even_step
+#print axioms NormalityChecker.IntrinsicDiscovery.gould_odd_step
+#print axioms NormalityChecker.IntrinsicDiscovery.gould_commutator
+#print axioms NormalityChecker.IntrinsicDiscovery.gould_height_is_prefix_sum
+#print axioms NormalityChecker.IntrinsicDiscovery.gould_valuation
+#print axioms NormalityChecker.IntrinsicDiscovery.clock_eisenstein
+#print axioms NormalityChecker.IntrinsicDiscovery.clock_root_minpoly
+#print axioms NormalityChecker.IntrinsicDiscovery.clock_frequency_minpoly
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_cost_residue
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_cost_optimal
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_append_zero
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_append_four
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_subset_cost_state
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_packet_saving
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_full_packet_saves_seven
+#print axioms NormalityChecker.IntrinsicDiscovery.rudin_shapiro_constant_run_carry
+#print axioms NormalityChecker.IntrinsicDiscovery.rudin_shapiro_forbidden_scaled_runs
+#print axioms NormalityChecker.IntrinsicDiscovery.collision_slice_bound
+#print axioms NormalityChecker.IntrinsicDiscovery.nonbinary_zero_bias
+#print axioms NormalityChecker.IntrinsicDiscovery.binary_higher_clock_one_bias
+#print axioms NormalityChecker.IntrinsicDiscovery.binary_trailing_eight
+#print axioms NormalityChecker.IntrinsicDiscovery.binary_increment_frequency_enclosure
+#print axioms NormalityChecker.IntrinsicDiscovery.binary_active_prefix_zero_valuation
+#print axioms NormalityChecker.IntrinsicDiscovery.ternary_active_prefix_zero_valuation
+#print axioms NormalityChecker.IntrinsicDiscovery.shell_second_order_numerators
+#print axioms NormalityChecker.IntrinsicDiscovery.increment_prefix_recursion
+#print axioms NormalityChecker.IntrinsicDiscovery.binary_fermat_complement_finite
+#print axioms NormalityChecker.IntrinsicDiscovery.octal_digit_certificate
+#print axioms NormalityChecker.IntrinsicDiscovery.theta_half_period_drift
+
+-- Public equation and induction theorems generated by Lean for Phase 43.
+#print axioms NormalityChecker.IntrinsicDiscovery.blockBase.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.blockFactor.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.incrementPrefix.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.incrementPrefix.eq_2
+#print axioms NormalityChecker.IntrinsicDiscovery.minusReciprocal.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.rearrangedShell.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.shiftedLegendre.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.bc24Coefficient.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.octalCost.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.octalCost.eq_def
+#print axioms NormalityChecker.IntrinsicDiscovery.OctalEncoding.brecOn
+#print axioms NormalityChecker.IntrinsicDiscovery.octalDifference.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.octalSubsetMagnitude.eq_1
+#print axioms NormalityChecker.IntrinsicDiscovery.binaryTrailingEight.eq_1
+
 -- Phase 41 declarations are printed individually. The sweep also checks the
 -- standard-axiom allowlist for both theorems and definitions from this module.
 #print axioms NormalityChecker.ArithmeticSynthesis.denominator_depth_add_integral
