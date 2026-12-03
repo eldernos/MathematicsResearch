@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
+from importlib import metadata, util
 import json
 import os
 from pathlib import Path
@@ -88,6 +89,7 @@ class Fingerprints:
         self.toolchain_fingerprint = digest_json(self.tools)
         self.verifier_fingerprint = digest_json(self.verifiers)
         self._history = None
+        self._external_versions: dict[str, str | None] = {}
 
     def files(self, paths) -> list[list[str | None]]:
         paths = set(paths)
@@ -116,7 +118,9 @@ class Fingerprints:
             "check_id": check.id,
             "check_spec": {"kind": check.kind, "target": check.target, "command": list(check.command),
                            "environment": dict(check.env), "stdin": check.stdin,
-                           "working_directory": check.cwd, "dependencies": list(check.requires)},
+                           "working_directory": check.cwd, "dependencies": list(check.requires),
+                           "exclusive": check.exclusive, "timeout_seconds": check.timeout,
+                           "external_versions": self.external_versions(check.external_requirements)},
             "direct_sources": self.files(check.sources),
             "transitive_dependencies": self.files(set(check.inputs) - set(check.sources)),
             "toolchain": self.tools,
@@ -125,13 +129,25 @@ class Fingerprints:
             "git_history": self.history() if check.git_sensitive else None,
         }
 
+    def external_versions(self, packages) -> dict[str, str | None]:
+        for package in packages:
+            if package not in self._external_versions:
+                try:
+                    self._external_versions[package] = (
+                        metadata.version(package) if util.find_spec(package) is not None else None)
+                except metadata.PackageNotFoundError as error:
+                    raise ValueError(f"cannot determine the installed version of {package}") from error
+        return {package: self._external_versions[package] for package in packages}
+
     def unchanged(self) -> bool:
         """Check the inputs again before publishing successful receipts."""
         old_files = self.hashes.copy()
         self.hashes.clear()
         self.files(old_files)
         old_history, self._history = self._history, None
-        return self.hashes == old_files and (old_history is None or self.history() == old_history)
+        old_external, self._external_versions = self._external_versions, {}
+        return (self.hashes == old_files and (old_history is None or self.history() == old_history)
+                and self.external_versions(old_external) == old_external)
 
 
 def read_json(path: Path) -> dict | None:

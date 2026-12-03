@@ -14,14 +14,14 @@ from . import SCHEMA_VERSION
 TOOLCHAIN_FILES = ("lean-toolchain", "lake-manifest.json", "lakefile.toml")
 GLOBAL_FILES = frozenset((*TOOLCHAIN_FILES, "Audit.lean", "scripts/verify.sh",
                           "scripts/verify_tiers.py", "scripts/readme_theorems.lean",
-                          ".github/workflows/lean.yml", ".gitattributes", ".gitignore"))
-GLOBAL_PREFIXES = ("scripts/verification/",)
+                          ".gitattributes", ".gitignore"))
+GLOBAL_PREFIXES = ("scripts/verification/", ".github/workflows/")
 ARTIFACT_PATTERNS = {
     "registry": ("docs/registry/**/*.toml",),
     "atlas": ("docs/atlas/**/*",),
     "benchmarks": ("docs/benchmarks/**/*",),
     "data": ("docs/data/**/*",),
-    "documentation": ("docs/**/*", "README.md", "notes/**/*.md"),
+    "documentation": ("docs/**/*", "*.md", "LICENSES/**/*", "notes/**/*.md", ".github/**/*.md"),
     "citation": ("CITATION.cff",),
     "figures": ("assets/figures/**/*",),
     "site_inputs": ("assets/**/*", "site_templates/**/*"),
@@ -36,6 +36,7 @@ ARTIFACT_PATTERNS = {
 }
 CORE_VERIFIERS = frozenset(("scripts/phase29_constraint_synthesis.py",
                            "scripts/phase38_validate_inventory.py"))
+EXTERNAL_REQUIREMENTS = {"scripts/phase18_review_algebra.py": ("numpy",)}
 
 _NAME_PART = r"(?:«[^»\r\n]+»|[^\W\d][\w'!?]*)"
 _LEAN_TOKEN = re.compile(rf"\s+|--[^\n]*|/-|{_NAME_PART}(?:\.{_NAME_PART})*|\S")
@@ -192,6 +193,12 @@ class RepositoryGraph:
                         candidate = PurePosixPath(*base, node.value).as_posix()
                         if candidate in self._python_paths:
                             imports.add(candidate)
+                elif re.fullmatch(r"[A-Za-z_]\w*(?:\.\w+)*", node.value):
+                    # Dynamic imports and tests that locate source by module name.
+                    parts = node.value.split(".")
+                    for base in search:
+                        if "/".join((*base, *parts)) + ".py" in self._python_paths:
+                            add((*base, *parts))
         if path == "scripts/figures/build.py":
             imports.update(name for name in self._python_paths if name.startswith("scripts/figures/fig_"))
         return imports - {path}
@@ -229,9 +236,12 @@ class RepositoryGraph:
                                for path, edges in sorted(self.python.items())},
             "python_tests": sorted(self.tests),
             "phase_verifiers": sorted(self.phase_verifiers | (CORE_VERIFIERS & self.python.keys())),
+            "external_requirements": {path: list(EXTERNAL_REQUIREMENTS[path])
+                                      for path in sorted(EXTERNAL_REQUIREMENTS.keys() & self.python.keys())},
             "manuscript_verifiers": sorted(self.paper_verifiers | ({"papers/check_release.py"} & self.python.keys())),
             "artifact_groups": {name: sorted(paths) for name, paths in sorted(self.artifacts.items())},
             "global_fallback_triggers": {"files": sorted(GLOBAL_FILES), "prefixes": list(GLOBAL_PREFIXES),
-                                         "conditions": ["unmapped changed input", "missing or incompatible baseline"]},
+                                         "conditions": ["unmapped changed input",
+                                                        "missing, incompatible or expired integration baseline"]},
         }
         return {**result, "manifest_sha256": digest_json(result)}

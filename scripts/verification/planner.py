@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import PurePosixPath
 import re
 
 from .cache import Fingerprints, ReceiptStore, digest_json, git, git_commit
-from .graph import CORE_VERIFIERS, GLOBAL_FILES, GLOBAL_PREFIXES, RepositoryGraph, lean_module, paper_directory
+from .graph import (CORE_VERIFIERS, EXTERNAL_REQUIREMENTS, GLOBAL_FILES, GLOBAL_PREFIXES,
+                    RepositoryGraph, lean_module, paper_directory)
 
 
 BUILD = "lean:build"
@@ -19,23 +21,28 @@ TEMP_OUTPUT = "{verification-temp-output}"
 _UNITTEST = ("python", "-B", "-m", "unittest")
 _LEAN = ("lake", "env", "lean")
 _SAFE_MODULE = re.compile(r"[\w.'!?]+")
+_DEV_SCOPE_NOTE = ("Reverse-closure dependents are not built, replayed, or audited in dev; "
+                   "run --tier integration before merging.")
 _AXIOM_PROBE = """module
 import all {module}
 import Lean.Util.CollectAxioms
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
+  let some moduleIdx := env.getModuleIdx? `{module}
+    | throwError "could not locate the audited module in the environment"
+  let constNames := env.header.moduleData[moduleIdx.toNat]!.constNames
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   let mut count : Nat := 0
   for (name, _) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
-    if env.header.moduleNames[idx.toNat]! != `{module} then continue
+    if idx.toNat != moduleIdx.toNat then continue
     count := count + 1
     let axioms ← collectAxioms name
     let unexpected := axioms.filter fun a => !permitted.contains a
     unless unexpected.isEmpty do
       throwError "{{name}} depends on unexpected axioms {{unexpected}}"
-  logInfo m!"Verification audited {{count}} declarations."
+  logInfo m!"Verification audited {{count}} of {{constNames.size}} declarations."
 """
 
 
@@ -52,6 +59,12 @@ class Check:
     stdin: str | None = None
     cwd: str = "."
     git_sensitive: bool = False
+    external_requirements: tuple[str, ...] = ()
+    exclusive: bool = False
+
+    @property
+    def timeout(self) -> int:
+        return 900 if self.kind in {"python", "unittest"} else 3600
 
 
 @dataclass
@@ -74,6 +87,7 @@ class Plan:
     entries: dict[str, CheckPlan]
     skipped: list[dict]
     eliminated_duplicates: int
+    optional_verifiers_excluded: int = 0
     timing: dict = field(default_factory=dict)
 
     def report(self, *, dry_run: bool) -> dict:
@@ -85,6 +99,9 @@ class Plan:
                 "baseline": self.baseline, "changed_files": self.changed_files,
                 "lean_reverse_closure": self.lean_reverse_closure,
                 "eliminated_duplicates": self.eliminated_duplicates, "reused_receipts": reused,
+                "optional_verifiers_excluded": self.optional_verifiers_excluded,
+                **({"dev_scope_note": _DEV_SCOPE_NOTE}
+                   if self.effective_tier == "dev" and self.lean_reverse_closure else {}),
                 "skipped": list(self.skipped), "executed": [], "timing": self.timing.copy(),
                 **({"would_execute": [{"check_id": check_id, "kind": entry.check.kind,
                                        "command": list(entry.check.command), "requires": list(entry.check.requires),
@@ -107,14 +124,16 @@ def _changed_paths(root, base: str | None, explicit) -> list[str]:
     return sorted(result)
 
 
-def _base(graph, fingerprints, store, tier, ref):
+def _base(graph, fingerprints, store, tier, ref, max_baseline_age_days):
     root = graph.root
     reasons = []
     if ref is not None:
         commit = git_commit(root, ref)
         if not commit:
             reasons.append(f"Explicit base {ref!r} cannot be resolved to a commit")
-        return commit, {"source": "explicit", "ref": ref, "commit_sha": commit}, reasons
+        if tier == "integration" and max_baseline_age_days is not None:
+            reasons.append("The baseline age limit requires a trusted full-gate receipt instead of --base")
+        return commit, {"source": "explicit", "ref": ref, "commit_sha": commit, "trusted": False}, reasons
     trusted = store.baseline() if tier != "full" else None
     if trusted:
         commit = git_commit(root, trusted["commit_sha"])
@@ -125,12 +144,17 @@ def _base(graph, fingerprints, store, tier, ref):
             reasons.append("Trusted baseline toolchain fingerprint differs from the current toolchain")
         if trusted["verifier_fingerprint"] != fingerprints.verifier_fingerprint:
             reasons.append("Trusted baseline verifier fingerprint differs from the current verifier")
+        if tier == "integration" and max_baseline_age_days is not None:
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(trusted["timestamp_utc"])
+            if age.total_seconds() / 86400 > max_baseline_age_days:
+                reasons.append(f"Trusted baseline is older than {max_baseline_age_days} day(s)")
         if not reasons or tier == "integration":
-            return commit, {"source": "trusted", **trusted}, reasons
+            return commit, {**trusted, "source": "trusted", "trusted": not reasons}, reasons
     if tier == "integration":
         reasons.append("No trusted full-gate baseline receipt is available")
     head = git_commit(root, "HEAD")
-    return head, {"source": "HEAD" if head else "unavailable", "commit_sha": head}, reasons if tier == "integration" else []
+    return head, {"source": "HEAD" if head else "unavailable", "commit_sha": head, "trusted": False}, (
+        reasons if tier == "integration" else [])
 
 
 def _fixed_checks(graph: RepositoryGraph):
@@ -138,21 +162,22 @@ def _fixed_checks(graph: RepositoryGraph):
     all_artifacts = set().union(*config.values())
     lean = set(graph.lean_paths.values())
     paper_inputs = config["paper_support"] | config["manuscript_metadata"]
-    docs = (all_artifacts - config["script_resources"]) | lean | graph.files(".github/**/*.md")
+    docs = (all_artifacts - config["script_resources"]) | lean
     registry = config["atlas"] | config["registry"] | config["benchmarks"]
 
     def python(check_id, path, *args, inputs=(), git_sensitive=False):
         sources = (path,)
         dependencies = set(inputs) | graph.python_imports_of(sources)
         return Check(check_id, "python", path, ("python", "-B", path, *args), sources=sources,
-                     inputs=tuple(sorted(dependencies)), git_sensitive=git_sensitive)
+                     inputs=tuple(sorted(dependencies)), git_sensitive=git_sensitive,
+                     external_requirements=EXTERNAL_REQUIREMENTS.get(path, ()))
 
     def lean_script(check_id, path, kind="lean", env=()):
         inputs = graph.lean_sources({lean_module(path)})
         if check_id == INDEX:
             inputs |= docs | graph.python_imports_of({"scripts/portal.py"}) | {"scripts/portal.py"}
         return Check(check_id, kind, path, (*_LEAN, path), (BUILD,), (path,),
-                     tuple(sorted(inputs)), env)
+                     tuple(sorted(inputs)), env, exclusive=check_id == AUDIT)
 
     yield Check(STRAY, "coverage", ROOT_MODULE, sources=("NormalityChecker.lean",),
                 inputs=tuple(sorted(lean)))
@@ -172,11 +197,13 @@ def _fixed_checks(graph: RepositoryGraph):
     yield python("papers:release", "papers/check_release.py", "--require-all", "--verify-history", "--verify-pins",
                  inputs=paper_inputs, git_sensitive=True)
 
-    # Preserve the legacy shell / Check.lean / check.lean precedence.
-    paths = graph.files("papers/[0-9][0-9]-*/check.sh", "papers/[0-9][0-9]-*/Check.lean",
-                        "papers/[0-9][0-9]-*/check.lean")
+    # Use the filesystem's actual spelling before applying legacy precedence.
+    # An exact Path.glob pattern can synthesize the requested case on Windows.
+    paper_entrypoints = ("check.sh", "Check.lean", "check.lean")
+    paths = {path for path in config["numbered_papers"]
+             if path.count("/") == 2 and PurePosixPath(path).name in paper_entrypoints}
     for folder in sorted({paper_directory(path) for path in paths}):
-        entry = next(f"{folder}/{name}" for name in ("check.sh", "Check.lean", "check.lean")
+        entry = next(f"{folder}/{name}" for name in paper_entrypoints
                      if f"{folder}/{name}" in paths)
         local = {path for path in paper_inputs if path.startswith(f"{folder}/")}
         imports = graph.lean_sources({lean_module(path) for path in local if path.endswith(".lean")})
@@ -196,7 +223,7 @@ def _replay(graph, module):
         raise ValueError(f"unsupported Lean module name for replay: {module}")
     return Check(f"lean:replay:{module}", "replay", module, (*_LEAN, "--stdin"), (BUILD,),
                  (graph.lean_paths[module],), tuple(sorted(graph.lean_sources({module}))),
-                 stdin=f"import LeanChecker\n#eval replayFromImports `{module}\n")
+                 stdin=f"import LeanChecker\n#eval replayFromImports `{module}\n", exclusive=module == ROOT_MODULE)
 
 
 def _test_suite(graph, tests, full):
@@ -216,8 +243,9 @@ def _is_doc(path):
 
 
 def create_plan(graph: RepositoryGraph, fingerprints: Fingerprints, store: ReceiptStore, *, tier: str,
-                base: str | None = None, changed_files=None, no_cache=False, include_verifiers=False) -> Plan:
-    commit, baseline, reasons = _base(graph, fingerprints, store, tier, base)
+                base: str | None = None, changed_files=None, no_cache=False, include_verifiers=False,
+                require_external=False, max_baseline_age_days: int | None = None) -> Plan:
+    commit, baseline, reasons = _base(graph, fingerprints, store, tier, base, max_baseline_age_days)
     if tier == "full":
         reasons = []
     changed = set(_changed_paths(graph.root, commit, changed_files))
@@ -231,8 +259,8 @@ def create_plan(graph: RepositoryGraph, fingerprints: Fingerprints, store: Recei
     shared_data = set().union(*graph.artifacts.values()) - set(graph.python) - set(graph.lean_paths.values())
     selected_tests = {test for test in graph.tests if test in changed or graph.python_imports_of({test}) & changed}
     if changed & shared_data or any(_is_doc(path) for path in changed):
-        selected_tests |= {path for path in graph.tests if PurePosixPath(path).stem in {
-            "test_portal", "test_site", "test_benchmarks", "test_citation", "test_alphaxiv_publish"}}
+        # Tests can read registries, ledgers or papers directly without importing a helper.
+        selected_tests |= set(graph.tests)
 
     if tier != "full":
         global_edits = {path for path in changed if path in GLOBAL_FILES or path.startswith(GLOBAL_PREFIXES)}
@@ -245,8 +273,8 @@ def create_plan(graph: RepositoryGraph, fingerprints: Fingerprints, store: Recei
         executable_paths = (set(graph.lean_paths.values()) | graph.tests | graph.phase_verifiers
                             | {path for check in checks.values() for path in check.sources})
         executable_paths |= graph.python_imports_of(executable_paths)
-        covered = executable_paths | GLOBAL_FILES | {path for path in shared_data
-                                                     if PurePosixPath(path).suffix not in {".py", ".lean", ".sh"}}
+        covered = executable_paths | GLOBAL_FILES | global_edits | {
+            path for path in shared_data if PurePosixPath(path).suffix not in {".py", ".lean", ".sh"}}
         covered -= {path for path in covered if path.endswith(".toml") and path.startswith("scripts/")}
         unknown = {path for path in changed - covered if not _is_doc(path)}
         if unknown:
@@ -336,6 +364,13 @@ def create_plan(graph: RepositoryGraph, fingerprints: Fingerprints, store: Recei
                               ("lake", "build", *targets), requires=(STRAY,),
                               sources=tuple(sorted(graph.lean_sources(build_modules))))
 
+    unselected = checks.keys() - selected
+    skipped = [{"check_id": check_id, "reason": "optional exact verifier (use --include-verifiers)"
+                if check_id.startswith("python:verifier:") and effective == "full" else "no selected input affects this check"}
+               for check_id in sorted(unselected)]
+    skipped.extend({"check_id": f"python:test:{path}", "reason": "no selected input affects this test module"}
+                   for path in sorted(graph.tests - selected_tests))
+    optional_excluded = sum(check_id.startswith("python:verifier:") for check_id in unselected) if effective == "full" else 0
     entries = {}
 
     def visit(check_id):
@@ -351,6 +386,11 @@ def create_plan(graph: RepositoryGraph, fingerprints: Fingerprints, store: Recei
                                       cache_read)
 
     for check_id in sorted(selected):
+        versions = fingerprints.external_versions(checks[check_id].external_requirements)
+        if missing := [package for package, version in versions.items() if version is None]:
+            skipped.append({"check_id": check_id, "status": "skipped", "required": require_external,
+                            "reason": "missing optional external dependency: " + ", ".join(missing)})
+            continue
         visit(check_id)
     if BUILD in entries and any(not entry.receipt and BUILD in entry.check.requires for entry in entries.values()):
         # A build receipt proves a prior build succeeded. Run Lake when current
@@ -358,9 +398,5 @@ def create_plan(graph: RepositoryGraph, fingerprints: Fingerprints, store: Recei
         entries[BUILD].receipt = None
         entries[BUILD].cache_read = False
 
-    skipped = [{"check_id": check_id, "reason": "optional exact verifier (use --include-verifiers)"
-                if check_id.startswith("python:verifier:") and effective == "full" else "no selected input affects this check"}
-               for check_id in sorted(checks.keys() - selected)]
-    skipped.extend({"check_id": f"python:test:{path}", "reason": "no selected input affects this test module"}
-                   for path in sorted(graph.tests - selected_tests))
-    return Plan(tier, effective, reasons, baseline, sorted(changed), sorted(reverse), entries, skipped, duplicates)
+    return Plan(tier, effective, reasons, baseline, sorted(changed), sorted(reverse), entries, skipped, duplicates,
+                optional_verifiers_excluded=optional_excluded)

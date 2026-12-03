@@ -7,6 +7,7 @@ from contextlib import nullcontext
 from dataclasses import dataclass
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,7 @@ ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 _FORBIDDEN = re.compile(r"\b(?:sorryAx|ofReduceBool|trustCompiler)\b")
 _AXIOM_LIST = re.compile(r"^[^\r\n]*?(?P<prefix>depends on (?:unexpected )?axioms:? |: )"
                          r"\[(?P<names>[^\[\]]*)\][ \t]*$", re.MULTILINE)
+_USE_PROCESS_GROUPS = os.name == "posix"
 
 
 def validate_axiom_output(output: str, *, mode: str | None = None) -> None:
@@ -30,18 +32,25 @@ def validate_axiom_output(output: str, *, mode: str | None = None) -> None:
     private = re.search(r"^Auditing (\d+) private or internal ArithmeticOptimization declarations\.$",
                         messages, re.MULTILINE)
     swept = 0
+    parsed_dependencies = 0
     for match in _AXIOM_LIST.finditer(messages):
+        if match["prefix"].startswith("depends on "):
+            parsed_dependencies += 1
         names = {axiom.strip() for axiom in match["names"].split(",") if axiom.strip()}
         if unexpected := names - ALLOWED_AXIOMS:
             raise ValueError(f"unexpected axioms in Lean audit output: {', '.join(sorted(unexpected))}")
         if private and match.start() >= private.end() and match["prefix"] == ": ":
             swept += 1
+    if parsed_dependencies != messages.count("depends on"):
+        raise ValueError("unparsed 'depends on' line in Lean audit output")
     if mode == "axioms-full":
         expected = int(public[1]) + int(private[1]) if public and private and int(public[1]) else None
         if swept != expected:
             raise ValueError(f"full axiom audit did not report a complete sweep (expected={expected}, found={swept})")
-    if mode == "axioms-targeted" and not re.search(r"^Verification audited \d+ declarations\.$", messages, re.MULTILINE):
-        raise ValueError("targeted axiom audit did not report completion")
+    if mode == "axioms-targeted":
+        counts = re.findall(r"^Verification audited (\d+) of (\d+) declarations\.$", messages, re.MULTILINE)
+        if len(counts) != 1 or not int(counts[0][0]) or int(counts[0][0]) != int(counts[0][1]):
+            raise ValueError("targeted axiom audit did not report a complete, nonempty sweep")
 
 
 def duration(seconds: float) -> dict:
@@ -59,6 +68,26 @@ class Result:
         return duration(self.finish - self.start)
 
 
+def _run_command(command, cwd, check):
+    options = {"cwd": cwd, "env": {**os.environ, **dict(check.env)}, "encoding": "utf-8", "errors": "replace"}
+    if not _USE_PROCESS_GROUPS:
+        return subprocess.run(command, input=check.stdin, capture_output=True, timeout=check.timeout, **options)
+
+    # Lake and the manuscript scripts can launch children of their own.
+    with subprocess.Popen(command, stdin=subprocess.PIPE if check.stdin is not None else None,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
+                          **options) as process:
+        try:
+            stdout, stderr = process.communicate(check.stdin, timeout=check.timeout)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            raise
+    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+
+
 def execute_check(graph, check: Check) -> Result:
     start = perf_counter()
     output = ""
@@ -73,13 +102,16 @@ def execute_check(graph, check: Check) -> Result:
             context = tempfile.TemporaryDirectory(prefix="verification-site-") if TEMP_OUTPUT in command else nullcontext()
             with context as temporary:
                 command = [temporary if item == TEMP_OUTPUT else item for item in command]
-                result = subprocess.run(command, cwd=graph.root / check.cwd, env={**os.environ, **dict(check.env)},
-                                        input=check.stdin, capture_output=True, encoding="utf-8", errors="replace")
+                result = _run_command(command, graph.root / check.cwd, check)
                 output = result.stdout + result.stderr
                 if result.returncode:
                     raise ValueError(f"command exited with status {result.returncode}")
                 if check.kind.startswith("axioms-"):
                     validate_axiom_output(output, mode=check.kind)
+    except subprocess.TimeoutExpired as error:
+        output = "".join(part.decode("utf-8", errors="replace") if isinstance(part, bytes) else part
+                         for part in (error.stdout, error.stderr) if part)
+        return Result(start, perf_counter(), f"command timed out after {check.timeout}s", output)
     except (OSError, ValueError) as error:
         return Result(start, perf_counter(), str(error), output)
     return Result(start, perf_counter(), output=output)
@@ -89,7 +121,8 @@ def execute_plan(graph, fingerprints, store, plan, jobs: int, *, progress=None) 
     start = perf_counter()
     report = plan.report(dry_run=False)
     report["baselines_written"] = False
-    report["errors"] = []
+    report["jobs"] = jobs
+    report["errors"] = [f"{item['check_id']}: {item['reason']}" for item in plan.skipped if item.get("required")]
     initial_head = git_commit(graph.root, "HEAD")
     initial_status = git(graph.root, "status", "--porcelain=v1", "-z", "--untracked-files=all") if initial_head else None
     passed = {check_id for check_id, entry in plan.entries.items() if entry.receipt}
@@ -99,14 +132,16 @@ def execute_plan(graph, fingerprints, store, plan, jobs: int, *, progress=None) 
     running = {}
 
     def priority(check_id):
-        kind = pending[check_id].check.kind
-        return ((0 if check_id == BUILD else 1 if kind in {"coverage", "unittest", "axioms-full"}
-                 else 3 if kind == "replay" else 2), check_id)
+        check = pending[check_id].check
+        return ((0 if check.exclusive or check_id == BUILD else 1 if check.kind in {"coverage", "unittest"}
+                 else 3 if check.kind == "replay" else 2), check_id)
 
     with ThreadPoolExecutor(max_workers=jobs) as executor:
         while pending or running:
             remaining = len(pending)
-            for check_id in sorted(pending, key=priority):
+            exclusive_running = any(plan.entries[check_id].check.exclusive for check_id in running.values())
+            candidates = [] if exclusive_running else sorted(pending, key=priority)
+            for check_id in candidates:
                 entry = pending[check_id]
                 requires = set(entry.check.requires)
                 if blocked := requires & failed:
@@ -115,8 +150,12 @@ def execute_plan(graph, fingerprints, store, plan, jobs: int, *, progress=None) 
                     report["skipped"].append({"check_id": check_id, "reason": "failed prerequisite: "
                                               + ", ".join(sorted(blocked))})
                 elif requires <= passed and len(running) < jobs:
+                    if entry.check.exclusive and running:
+                        break  # Drain other work before starting an exclusive check.
                     del pending[check_id]
                     running[executor.submit(execute_check, graph, entry.check)] = check_id
+                    if entry.check.exclusive:
+                        break
             if not running and pending and len(pending) == remaining:
                 raise ValueError("verification plan has a cycle or a missing prerequisite")
             if not running:
@@ -143,7 +182,7 @@ def execute_plan(graph, fingerprints, store, plan, jobs: int, *, progress=None) 
             if not result.error:
                 entry = plan.entries[check_id]
                 store.put(check_id, entry.key, entry.payload, baseline_commit, result.timing())
-        if not failed and plan.tier == "full":
+        if not failed and not report["errors"] and plan.tier == "full":
             if (initial_head and initial_status == "" and git_commit(graph.root, "HEAD") == initial_head
                     and git(graph.root, "status", "--porcelain=v1", "-z", "--untracked-files=all") == ""):
                 tree = git(graph.root, "rev-parse", f"{initial_head}^{{tree}}").strip()

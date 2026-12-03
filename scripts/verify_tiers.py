@@ -4,20 +4,41 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
 import sys
 from time import perf_counter
 
-from verification.cache import Fingerprints, ReceiptStore, write_json
-from verification.graph import RepositoryGraph
-from verification.planner import create_plan
-from verification.runner import duration, execute_plan
+if __package__:
+    from .verification.cache import Fingerprints, ReceiptStore, write_json
+    from .verification.graph import RepositoryGraph
+    from .verification.planner import create_plan
+    from .verification.runner import duration, execute_plan
+else:
+    from verification.cache import Fingerprints, ReceiptStore, write_json
+    from verification.graph import RepositoryGraph
+    from verification.planner import create_plan
+    from verification.runner import duration, execute_plan
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_JOBS = min(4, max(1, os.cpu_count() or 1))
+
+
+def _default_jobs() -> int:
+    cpus = os.cpu_count() or 1
+    try:
+        # Linux includes reclaimable filesystem cache in MemAvailable.
+        lines = Path("/proc/meminfo").read_text(encoding="ascii").splitlines()
+        mem_kib = next(int(line.split()[1]) for line in lines if line.startswith("MemAvailable:"))
+        mem_gib = mem_kib / 2**20
+    except (OSError, ValueError, IndexError, StopIteration):
+        try:
+            mem_gib = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_AVPHYS_PAGES") / 2**30
+        except (AttributeError, OSError, ValueError):
+            mem_gib = 6  # Use one worker when the platform cannot report available memory.
+    return max(1, min(4, cpus, max(1, int(mem_gib // 6))))
 
 
 def positive_int(text: str) -> int:
@@ -42,9 +63,14 @@ def parser() -> argparse.ArgumentParser:
         sub.add_argument("--json", action="store_true", help="emit a JSON report on stdout")
         sub.add_argument("--no-cache", action="store_true", help="execute selected checks even with valid receipts")
         sub.add_argument("--include-verifiers", action="store_true", help="include optional phase arithmetic verifiers")
+        sub.add_argument("--require-external", action="store_true",
+                         help="fail if a selected verifier lacks a required external package")
+        sub.add_argument("--max-baseline-age-days", type=positive_int, metavar="N",
+                         help="require a trusted integration baseline no older than N days")
         if name == "run":
             sub.add_argument("--dry-run", action="store_true", help="plan without running checks or writing receipts")
-            sub.add_argument("--jobs", type=positive_int, default=os.environ.get("VERIFY_JOBS", DEFAULT_JOBS))
+            sub.add_argument("--jobs", type=positive_int,
+                             default=os.environ["VERIFY_JOBS"] if "VERIFY_JOBS" in os.environ else _default_jobs())
             sub.add_argument("--report-out", type=Path, help="write a JSON report, or Markdown for .md")
             sub.add_argument("--timing-out", type=Path, help="write JSON timings, or Markdown for .md")
     commands.add_parser("manifest", help="export the deterministic dependency manifest").add_argument("--out", type=Path)
@@ -53,14 +79,43 @@ def parser() -> argparse.ArgumentParser:
     return cli
 
 
+def _skipped_summary(items: list[dict]) -> list[str]:
+    counts = Counter((item["check_id"].rpartition(":")[0], item["reason"]) for item in items)
+    summary = []
+    grouped = set()
+    for item in items:
+        check_id, reason = item["check_id"], item["reason"]
+        group = check_id.rpartition(":")[0], reason
+        count = counts[group]
+        if not group[0] or count <= 10:
+            summary.append(f"`{check_id}` — {reason}")
+        elif group not in grouped:
+            grouped.add(group)
+            summary.append(f"`{group[0]}:*` ({count} checks) — {reason}")
+    return summary
+
+
 def markdown(report: dict) -> str:
     baseline = report["baseline"]
+    source = baseline["source"]
+    if source == "trusted" and not baseline["trusted"]:
+        source = "rejected receipt"
     lines = [f"# Verification ({report['tier']})", "", f"Effective tier **{report['effective_tier']}**", "",
-             f"Baseline `{baseline['commit_sha'] or 'none'}` ({baseline['source']})", "",
+             f"Baseline `{baseline['commit_sha'] or 'none'}` ({source})", "",
              f"Eliminated duplicates **{report['eliminated_duplicates']}**", "",
              f"Fallback **{'yes' if report['fallback_triggered'] else 'no'}**"]
+    if "jobs" in report:
+        lines.extend(("", f"Worker limit **{report['jobs']}**"))
     if "status" in report:
         lines.extend(("", f"Result **{report['status']}**"))
+    if report["effective_tier"] != "full" and not baseline["trusted"]:
+        comparison = baseline.get("ref") or baseline["source"]
+        lines.extend(("", "Advisory comparison without a trusted full-gate baseline receipt. "
+                           f"Omitted checks assume no relevant changes since `{comparison}`."))
+    if note := report.get("dev_scope_note"):
+        lines.extend(("", note))
+    if report["effective_tier"] == "full" and (excluded := report["optional_verifiers_excluded"]):
+        lines.extend(("", f"{excluded} optional phase verifiers excluded. Use `--include-verifiers` to request them."))
     if note := report.get("baseline_note"):
         lines.extend(("", note))
     groups = (
@@ -73,12 +128,13 @@ def markdown(report: dict) -> str:
         ("Reused receipts", [f"`{item['check_id']}` `{item['key_prefix']}` from "
                              f"`{item['baseline'] or 'none'}` at {item['timestamp_utc']}"
                              for item in report["reused_receipts"]]),
-        ("Skipped", [f"`{item['check_id']}` — {item['reason']}" for item in report["skipped"]]),
+        ("Skipped", _skipped_summary(report["skipped"])),
         ("Errors", report.get("errors", [])),
     )
     for heading, group in groups:
         if group:
-            lines.extend(("", f"## {heading} ({len(group)})", "", *(f"- {item}" for item in group)))
+            count = len(report["skipped"]) if heading == "Skipped" else len(group)
+            lines.extend(("", f"## {heading} ({count})", "", *(f"- {item}" for item in group)))
     lines.extend(("", timing_markdown(report["timing"])))
     return "\n".join(lines)
 
@@ -142,7 +198,8 @@ def main(argv=None) -> int:
         fingerprints = Fingerprints(ROOT)
         fingerprint_time = perf_counter()
         plan = create_plan(graph, fingerprints, store, tier=args.tier, base=args.base, changed_files=args.changed_files,
-                           no_cache=args.no_cache, include_verifiers=args.include_verifiers)
+                           no_cache=args.no_cache, include_verifiers=args.include_verifiers,
+                           require_external=args.require_external, max_baseline_age_days=args.max_baseline_age_days)
         plan.timing = {"dependency_graph": duration(graph_time - started),
                        "fingerprints": duration(fingerprint_time - graph_time),
                        "planning": duration(perf_counter() - fingerprint_time)}
