@@ -9,7 +9,7 @@ The database schema version is SQLite's `PRAGMA user_version`. The Python certif
 
 ## Create and import a handoff
 
-Use `snapshot` with an authorized local source or obtain a completed SQLite backup from the owner. The command copies the source through read-only SQLite online backup, converts the completed output to DELETE journal mode and publishes it atomically to a new path. After publication it attempts to truncate the source WAL if writable. A destination path must be on a filesystem that supports hard links. The reader accepts a sealed v1 through v4 backup and refuses `-wal`, `-shm` and `-journal` sidecars. Copying only the main file from an active database can omit committed WAL frames.
+Use `snapshot` with an authorized local source or obtain a completed SQLite backup from the owner. The command copies the source through read-only SQLite online backup, converts the completed output to DELETE journal mode and publishes it atomically to a new path. After publication it attempts to truncate the source WAL if writable. A destination path must be on a filesystem that supports hard links. The reader accepts a sealed v1 through v4 backup and rejects a nonempty `-wal` or any `-shm` or `-journal` sidecar. A zero-byte WAL is accepted when it is the only sidecar. Copying only the main file from an active database can omit committed WAL frames.
 
 ~~~sh
 python scripts/arithmetic_research_engine.py snapshot research.sqlite checkpoint.sqlite
@@ -23,7 +23,7 @@ Same-checker imports compare every result field against exact replay. The engine
 ## Upgrade or roll back
 
 1. Make a backup at a fresh path. Keep the original engine software if its job cursor must resume.
-2. Run `python scripts/arithmetic_research_engine.py migrate-db checkpoint.sqlite` on the working copy. Ordinary store commands also upgrade an older schema after opening that copy.
+2. Run `python scripts/arithmetic_research_engine.py migrate-db checkpoint.sqlite` on the working copy. Commands that open a writable store, including `ops resume` and the reconciliation path in `ops ps --clean`, also upgrade older schemas and print the old and new versions to stderr. Read-only inspection supports schemas 1 through 4.
 3. Stop the coordinators before downgrading. Use `migrate-db checkpoint.sqlite --rollback --to 3` after resolving any schema 4 receipts. Keep a v4 backup if resolved receipt history is needed. Downgrading further requires whole-unit checkpoints and empty legacy deferred receipts. Use `--rollback --to 2` to keep ingestion provenance.
 4. Use `--rollback --to 1` (the default rollback target) if the provenance tables are empty. The downgrade runs in one transaction. Once imports have added provenance, restore a pre-migration backup at a separate path if schema 1 is required.
 

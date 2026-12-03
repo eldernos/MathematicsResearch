@@ -239,7 +239,9 @@ function render(data) {
   const failures = work.incomplete_evaluations || [];
   const legacyFailures = work.legacy_deferred_evaluations || [];
   $("incomplete").hidden = failures.length + legacyFailures.length === 0;
-  $("incomplete-summary").textContent = `Unresolved candidate evaluations (${failures.length + legacyFailures.length})`;
+  const receiptCount = failures.length + legacyFailures.length;
+  const receiptLabel = work.incomplete_evaluations_truncated ? `showing first ${receiptCount}` : receiptCount;
+  $("incomplete-summary").textContent = `Unresolved candidate evaluations (${receiptLabel})`;
   $("incomplete-entries").replaceChildren(...[...failures, ...legacyFailures].map(row => {
     const item = document.createElement("li");
     const rank = row.sub_rank == null ? "" : `, rank ${row.sub_rank}`;

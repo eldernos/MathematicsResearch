@@ -1,10 +1,13 @@
 """SQLite checkpoints, candidate deduplication and interval Pareto screening."""
 
 from collections import Counter
+from contextlib import nullcontext
 from fractions import Fraction
+from functools import lru_cache
 import json
 from pathlib import Path
 import sqlite3
+import sys
 from time import time_ns
 
 from .analysis import coverage, rankings
@@ -23,18 +26,56 @@ class DiskBudget(ValueError):
     """An existing database cannot fit under the configured SQLite page ceiling."""
 
 
-def incomplete_records(db, identity, *, unresolved=True):
+def frontier_objectives(record):
+    return json.loads(record)["objectives"]
+
+
+def incomplete_records(db, identity, *, unresolved=True, limit=-1):
     if schema_version(db) < 4:
         return []
     condition = "AND retry_status <> 'resolved'" if unresolved else ""
-    return [dict(row, input_json=json.loads(row["input_json"]),
-                 required_resource_json=json.loads(row["required_resource_json"]))
-            for row in db.execute(f"""SELECT * FROM incomplete_evaluations WHERE job_id=? {condition}
-                ORDER BY work_unit_index, length(sub_rank), sub_rank""", (identity,))]
+    rows = db.execute(f"""SELECT * FROM incomplete_evaluations WHERE job_id=? {condition}
+        ORDER BY work_unit_index, length(sub_rank), sub_rank LIMIT ?""", (identity, limit)).fetchall()
+    return [decode_receipt(row) for row in rows]
 
 
-def terminal_status(stats):
-    return "domain_enumerated_unevaluated" if any(key.startswith(UNEVALUATED) and count
+def decode_receipt(row):
+    return dict(row, input_json=json.loads(row["input_json"]),
+                required_resource_json=json.loads(row["required_resource_json"]))
+
+
+def pending_receipts(db, identity):
+    """Page exact inputs by their unique position, releasing each read before retrying."""
+    last = (-1, "")
+    while True:
+        rows = db.execute("""SELECT * FROM incomplete_evaluations WHERE job_id=? AND retry_status <> 'resolved'
+            AND (work_unit_index, COALESCE(sub_rank,'')) > (?,?)
+            ORDER BY work_unit_index, COALESCE(sub_rank,'') LIMIT 32""", (identity, *last)).fetchall()
+        if not rows:
+            return
+        last = rows[-1]["work_unit_index"], rows[-1]["sub_rank"] or ""
+        yield from map(decode_receipt, rows)
+
+
+def legacy_receipts(db, version, identity, *, limit=-1):
+    if version < 3:
+        return []
+    omitted = """AND NOT EXISTS (SELECT 1 FROM incomplete_evaluations i WHERE i.job_id=d.job
+                    AND i.work_unit_index=d.work_unit AND COALESCE(i.sub_rank,'')=d.rank)""" if version >= 4 else ""
+    return [dict(work_unit_index=unit, sub_rank=rank, failure_reason=reason)
+            for unit, rank, reason in db.execute(f"""SELECT work_unit,rank,outcome FROM deferred_evaluations d
+                WHERE job=? {omitted} ORDER BY work_unit,rank LIMIT ?""", (identity, limit))]
+
+
+def has_pending_evaluations(db, version, identity):
+    return bool((version >= 4 and db.execute("""SELECT 1 FROM incomplete_evaluations
+        WHERE job_id=? AND retry_status <> 'resolved' LIMIT 1""", (identity,)).fetchone())
+        or (version >= 3 and db.execute(
+            "SELECT 1 FROM deferred_evaluations WHERE job=? LIMIT 1", (identity,)).fetchone()))
+
+
+def terminal_status(stats, *, pending=False):
+    return "domain_enumerated_unevaluated" if pending or any(key.startswith(UNEVALUATED) and count
                                                for key, count in stats.items()) else "completed"
 
 
@@ -46,7 +87,7 @@ def runtime_identity(path, job, record):
                 managed=command.get("managed", False))
 
 
-def job_record(db, path, identity, *, inspect=True, include_incomplete=True):
+def job_record(db, path, identity, *, inspect=True, include_incomplete=True, incomplete_limit=-1):
     row = db.execute("SELECT * FROM jobs WHERE id=?", (identity,)).fetchone()
     if row is None:
         raise ValueError("unknown search job")
@@ -59,8 +100,7 @@ def job_record(db, path, identity, *, inspect=True, include_incomplete=True):
                processing_rate=dict(committed_units_per_second="0", rolling_units_per_second="0"),
                heartbeat_age_seconds=None)
     if runtime is None:
-        if job["cursor"] == job["total"]:
-            job["status"] = terminal_status(job["stats"])
+        if job["cursor"] == job["total"] and row["status"] == "complete":
             job["detail"] = None
         elif row["status"] == "incomplete_search":
             job.update(status="interrupted", stop_reason="legacy_checkpoint",
@@ -88,30 +128,40 @@ def job_record(db, path, identity, *, inspect=True, include_incomplete=True):
             reason = stale_reason(runtime_identity(path, identity, runtime), heartbeat)
             if reason:
                 job.update(status="stale", stop_reason="stale_execution", detail={"message": reason})
+    job["domain_enumerated"] = job["cursor"] == job["total"] and not job["sub_offset"]
+    evaluated_status = terminal_status(job["stats"], pending=job["domain_enumerated"]
+                                       and has_pending_evaluations(db, version, identity))
+    if runtime is None and row["status"] == "complete" and job["domain_enumerated"]:
+        job["status"] = evaluated_status
+    job["evaluation_completed"] = job["domain_enumerated"] and evaluated_status == "completed"
     if job["status"] == "domain_enumerated_unevaluated":
         failures = {key.removeprefix(UNEVALUATED).strip(): count for key, count in job["stats"].items()
                     if key.startswith(UNEVALUATED) and count}
         job.update(stop_reason="candidate_evaluation_limit",
                    detail=dict(job["detail"] or {"message": "Domain enumeration finished with unevaluated candidates."},
                                evaluation_limits_reached=failures))
-    job["domain_enumerated"] = job["cursor"] == job["total"]
-    job["evaluation_completed"] = job["domain_enumerated"] and terminal_status(job["stats"]) == "completed"
     job["resources"] = resource_report(path, settings, job["config"])
     job["resources"]["journal_mode"] = db.execute("PRAGMA journal_mode").fetchone()[0]
     if include_incomplete:
-        job["incomplete_evaluations"] = incomplete_records(db, identity)
-        if version >= 3:
-            captured = {(row["work_unit_index"], row["sub_rank"]) for row in job["incomplete_evaluations"]}
-            job["legacy_deferred_evaluations"] = [dict(work_unit_index=unit, sub_rank=rank, failure_reason=reason)
-                for unit, rank, reason in db.execute("SELECT work_unit,rank,outcome FROM deferred_evaluations WHERE job=?",
-                                                    (identity,)) if (unit, rank) not in captured]
+        job.update(receipt_details(db, version, identity, limit=incomplete_limit))
     job["sub_offset_exact"] = str(job["sub_offset"])
     job["pruned_by_theorem"] = {key.split(":", 1)[1]: value for key, value in job["stats"].items()
                                 if key.startswith("pruned_by_theorem:")}
+    job["pruned_by_evidence"] = {key.split(":", 1)[1]: value for key, value in job["stats"].items()
+                                 if key.startswith("pruned_evidence:")}
     job["suggested_resume_command"] = (
-        resume_command(path, job, retry=job["cursor"] == job["total"])
+        resume_command(path, job, retry=job["status"] == "domain_enumerated_unevaluated")
         if job["status"] in RESUMABLE else None)
     return job
+
+
+def receipt_details(db, version, identity, *, limit=-1):
+    exact = incomplete_records(db, identity, limit=limit)
+    details = {"incomplete_evaluations": exact}
+    if version >= 3:
+        legacy_limit = max(0, limit - len(exact)) if limit >= 0 else -1
+        details["legacy_deferred_evaluations"] = legacy_receipts(db, version, identity, limit=legacy_limit)
+    return details
 
 
 def dominates(left, right):
@@ -146,12 +196,13 @@ def dominates(left, right):
 
 
 class Store:
-    def __init__(self, path, disk_mib=None, *, read_only=False, journal_mode=None):
+    def __init__(self, path, disk_mib=None, *, read_only=False, journal_mode=None, announce_upgrade=False):
         self.path = Path(path).resolve()
         self.db = readonly(self.path) if read_only else connect(self.path)
         self.db.row_factory = sqlite3.Row
         self.read_only = read_only
         self.wal_ceiling = None
+        self.frontier_objectives = lru_cache(maxsize=256)(frontier_objectives)
         try:
             if read_only:
                 if not 1 <= schema_version(self.db) <= SCHEMA_VERSION:
@@ -171,7 +222,10 @@ class Store:
             self.db.execute("PRAGMA temp_store = MEMORY")
             if self.journal_mode == "wal":
                 self.db.execute("PRAGMA cache_spill = OFF")
-            migrate(self.db)
+            upgraded_from = migrate(self.db)
+            if announce_upgrade and upgraded_from:
+                print(f"Migrated {self.path} from SQLite schema {upgraded_from} to {SCHEMA_VERSION}.",
+                      file=sys.stderr, flush=True)
         except BaseException:
             self.db.close()
             raise
@@ -184,6 +238,10 @@ class Store:
 
     def checkpoint(self):
         return checkpoint(self.db)
+
+    def scan_snapshot(self):
+        """Keep a common read snapshot for WAL reports. DELETE uses bounded pages."""
+        return snapshot(self.db) if self.db.execute("PRAGMA journal_mode").fetchone()[0] == "wal" else nullcontext()
 
     def configure_disk(self, disk_mib, reserve=0):
         page = self.db.execute("PRAGMA page_size").fetchone()[0]
@@ -302,6 +360,8 @@ class Store:
             changed = self.db.execute("""UPDATE job_runtime SET status=?, stop_reason=?, detail=?, last_heartbeat_at=?
                 WHERE job=? AND coordinator_run_id=? AND status='running'""",
                 (status, reason, encode(detail) if detail else None, time_ns(), identity, run_id)).rowcount
+            if changed and status in {"completed", "domain_enumerated_unevaluated"}:
+                self.db.execute("UPDATE jobs SET status='complete', detail=NULL WHERE id=? AND cursor=total", (identity,))
             if changed and failure is not None:
                 unit, candidate = failure
                 self.record_failure(identity, unit, candidate)
@@ -331,7 +391,7 @@ class Store:
             existing = self.db.execute("SELECT candidate,profile FROM frontier WHERE scope=?", (scope,))
             evict = []
             for candidate, record in existing:
-                other = json.loads(record)["objectives"]
+                other = self.frontier_objectives(record)
                 if dominates(other, objectives):
                     break
                 if dominates(objectives, other):
@@ -409,12 +469,14 @@ class Store:
                  encode(settings) if settings is not None else None, identity))
         return True
 
-    def deferred(self, identity):
+    def deferred(self, identity, *, legacy_only=False):
         # Keyset pagination allows each receipt to commit with a bounded working set.
         last = (-1, "")
+        omitted = """AND NOT EXISTS (SELECT 1 FROM incomplete_evaluations i WHERE i.job_id=d.job
+            AND i.work_unit_index=d.work_unit AND COALESCE(i.sub_rank,'')=d.rank)""" if legacy_only else ""
         while True:
-            row = self.db.execute("""SELECT work_unit,rank,outcome FROM deferred_evaluations
-                WHERE job=? AND (work_unit,rank) > (?,?) ORDER BY work_unit,rank LIMIT 1""",
+            row = self.db.execute(f"""SELECT work_unit,rank,outcome FROM deferred_evaluations d
+                WHERE job=? AND (work_unit,rank) > (?,?) {omitted} ORDER BY work_unit,rank LIMIT 1""",
                 (identity, *last)).fetchone()
             if row is None:
                 return
@@ -460,31 +522,59 @@ class Store:
         return json.loads(record[0])
 
     def query(self, limit, *, identity=None):
-        with snapshot(self.db):
-            if identity is None:
-                rows = self.db.execute("SELECT certificate FROM candidates")
-                jobs = self.db.execute("SELECT id,config,cursor,total FROM jobs ORDER BY id").fetchall()
-            else:
-                rows = self.db.execute("""SELECT c.certificate FROM job_candidates j JOIN candidates c
-                    ON c.id=j.candidate WHERE j.job=?""", (identity,))
-                jobs = self.db.execute("SELECT id,config,cursor,total FROM jobs WHERE id=?", (identity,)).fetchall()
-                if not jobs:
+        if identity is None:
+            table, source, key, rowid = "candidates", "FROM candidates c", "c.rowid", "c.rowid"
+            where, params = "", ()
+            initial = 0
+        else:
+            table, source = "job_candidates", "FROM job_candidates j JOIN candidates c ON c.id=j.candidate"
+            key, rowid = "j.candidate", "j.rowid"
+            where, params = "WHERE job=?", (identity,)
+            initial = ""
+        with self.scan_snapshot():
+            with snapshot(self.db):
+                jobs = self.db.execute(f"SELECT id,config,cursor,total FROM jobs {'WHERE id=?' if params else 'ORDER BY id'}",
+                                       params).fetchall()
+                if identity is not None and not jobs:
                     raise ValueError("unknown search job")
-            analysis = rankings(rows, limit)
+                # Memberships and certificates are append-only during coordination.
+                bound = self.db.execute(f"SELECT COALESCE(MAX(rowid),0) FROM {table}").fetchone()[0]
+            sql = (f"SELECT {key},c.certificate {source} {where} {'AND' if where else 'WHERE'}"
+                   f" {key}>? AND {rowid}<=? ORDER BY {key} LIMIT 512")
+            analysis = rankings(self.certificate_pages(sql, params, initial, bound), limit)
             analysis["coverage"] = {key: coverage(json.loads(config), cursor, total) for key, config, cursor, total in jobs}
             return analysis
 
-    def report(self, identity, limit, *, include_config=False, include_frontier=False, include_analysis=True):
-        with snapshot(self.db):
-            return self.snapshot_report(identity, limit, include_config, include_frontier, include_analysis)
+    def certificate_pages(self, sql, params, last, bound):
+        while True:
+            rows = self.db.execute(sql, (*params, last, bound)).fetchall()
+            if not rows:
+                return
+            last = rows[-1][0]
+            yield from ((certificate,) for _, certificate in rows)
 
-    def snapshot_report(self, identity, limit, include_config, include_frontier, include_analysis):
-        job = self.job(identity)
+    def report(self, identity, limit, *, include_config=False, include_frontier=False, include_analysis=True):
+        with self.scan_snapshot():
+            with snapshot(self.db):
+                report = self.snapshot_report(identity, limit, include_config)
+            report.update(receipt_details(self.db, schema_version(self.db), identity))
+            if include_frontier:
+                rows = self.db.execute("""SELECT f.scope,f.candidate,f.profile
+                    FROM frontier f JOIN job_candidates j ON f.candidate=j.candidate
+                    WHERE j.job=? ORDER BY f.scope,f.candidate""", (identity,)).fetchall()
+                report["pareto_frontier"] = [dict(scope=scope, candidate=candidate, profile=json.loads(profile))
+                                             for scope, candidate, profile in rows]
+            if include_analysis:
+                report["analysis"] = self.query(limit, identity=identity)
+        return report
+
+    def snapshot_report(self, identity, limit, include_config):
+        job = job_record(self.db, self.path, identity, include_incomplete=False)
         if not include_config:
             del job["config"]
-        if job["cursor"] < job["total"]:
+        if not job["domain_enumerated"]:
             coverage = "incomplete search"
-        elif terminal_status(job["stats"]) == "domain_enumerated_unevaluated":
+        elif not job["evaluation_completed"]:
             coverage = "domain covered with unevaluated candidates"
         else:
             coverage = "domain covered"
@@ -507,15 +597,5 @@ class Store:
                                                                    "exact_normality_order", "exact_word_uniformity_order",
                                                                    "word_uniformity_order_lower", "usable_post_clearing_window")
                                       if key in result}))
-        report = dict(**job, evaluation_coverage=coverage, unique_results=count, highlights=highlights,
-                      ranking="frontier memberships, maximum certified scalar order, then candidate ID")
-        if include_frontier:
-            report["pareto_frontier"] = [
-                dict(scope=scope, candidate=candidate, profile=json.loads(profile))
-                for scope, candidate, profile in self.db.execute("""SELECT f.scope,f.candidate,f.profile
-                    FROM frontier f JOIN job_candidates j ON f.candidate=j.candidate
-                    WHERE j.job=? ORDER BY f.scope,f.candidate""", (identity,))
-            ]
-        if include_analysis:
-            report["analysis"] = self.query(limit, identity=identity)
-        return report
+        return dict(**job, evaluation_coverage=coverage, unique_results=count, highlights=highlights,
+                    ranking="frontier memberships, maximum certified scalar order, then candidate ID")

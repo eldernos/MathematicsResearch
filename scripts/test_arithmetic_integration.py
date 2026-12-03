@@ -485,7 +485,7 @@ class SnapshotTests(unittest.TestCase):
 
     def test_stale_or_corrupt_sources_do_not_publish(self):
         self.fixture()
-        Path(str(self.snapshot) + "-wal").touch()
+        Path(str(self.snapshot) + "-wal").write_bytes(b"uncheckpointed WAL")
         with Store(self.destination) as store:
             with self.assertRaisesRegex(ValueError, "sealed snapshot"):
                 ingest_snapshot(self.snapshot, store)

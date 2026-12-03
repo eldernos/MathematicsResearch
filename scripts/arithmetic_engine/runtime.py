@@ -24,7 +24,8 @@ RUN_ID = re.compile(r"[0-9a-f]{32}")
 
 def process_identity(pid):
     """Return (start token, argv, cwd). Access errors leave identity unverified."""
-    if type(pid) is not int or pid <= 0:
+    maximum = 2**32 - 1 if os.name == "nt" else 2**31 - 1
+    if type(pid) is not int or not 0 < pid <= maximum:
         raise ProcessLookupError(pid)
     if sys.platform.startswith("linux"):
         base = Path(f"/proc/{pid}")
@@ -156,7 +157,7 @@ def assess(record):
         start, argv, _ = process_identity(record["pid"])
     except ProcessLookupError:
         return "gone"
-    except (OSError, ValueError):
+    except (OSError, OverflowError, ValueError):
         return "unavailable"
     if start != record["start"] or argv != record["command"]:
         return "mismatch"

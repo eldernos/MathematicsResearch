@@ -27,6 +27,7 @@ ASSETS = {"/": ("dashboard.html", "text/html"), "/dashboard.css": ("dashboard.cs
           "/dashboard.js": ("dashboard.js", "text/javascript")}
 HERE = Path(__file__).resolve().parent
 READ_BATCH = 256
+RECEIPT_LIMIT = 32
 
 
 def intervals(profile):
@@ -59,10 +60,15 @@ def segments(points):
 
 
 def job_info(db, path, identity):
-    work = job_record(db, path, identity)
+    work = job_record(db, path, identity, incomplete_limit=RECEIPT_LIMIT + 1)
     del work["config"], work["source"]
     work["unique"] = db.execute("SELECT count(*) FROM job_candidates WHERE job=?", (identity,)).fetchone()[0]
-    for candidate in work["incomplete_evaluations"]:
+    details = work["incomplete_evaluations"]
+    legacy = work.get("legacy_deferred_evaluations", [])
+    work["incomplete_evaluations_truncated"] = len(details) + len(legacy) > RECEIPT_LIMIT
+    del details[RECEIPT_LIMIT:]
+    del legacy[RECEIPT_LIMIT - len(details):]
+    for candidate in details:
         candidate["input_exact"] = encode(candidate["input_json"])
         candidate["required_resource_exact"] = encode(candidate["required_resource_json"])
     return work

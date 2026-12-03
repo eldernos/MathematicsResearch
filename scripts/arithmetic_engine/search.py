@@ -9,7 +9,7 @@ from math import comb, gcd, prod
 import representation_synthesis as toolbox
 
 from . import math_adapters as math
-from .discovery import MAX_THETA_HALF_PERIOD
+from .discovery import MAX_THETA_HALF_PERIOD, euler_parameters, mixed_degree_parameters, phi_parameters
 from .verifier import certify, digest, encode
 
 MAX_INDEX = 2**63 - 1
@@ -21,6 +21,10 @@ class CertificateLimit(toolbox.SearchLimit):
 
 class DeferredLimit(toolbox.SearchLimit):
     """Return deferred candidate records in bounded chunks."""
+
+
+class VisitLimit(toolbox.SearchLimit):
+    """The work unit exceeded its cumulative coefficient visit budget."""
 
 
 UNEVALUATED = "incomplete candidate evaluation:"
@@ -84,21 +88,25 @@ def retry_candidate(record, source, byte_limit, max_half_period):
 
 def theorem_prune(adapter, spec, order):
     """Only exclude branches with a witnessed failure of the requested property."""
-    if adapter == "phi-undilated-order" and order >= 2:
-        d = toolbox.integer(spec["d"], "denominator", 1, 10**9)
+    if order < 2:
+        return None
+    if adapter == "phi-undilated-order":
+        d, _, _ = phi_parameters(spec)
         core = d >> toolbox.depth(d, 2)
-        if order >= 3 and d <= 1_000_000:
-            return "GF-290"
         valuation = toolbox.depth(toolbox.radix_order(2, core), 2)
         if order > max(1, 2 * valuation - 1):
-            return "GF-290"
-    if adapter == "euler-poly-operator" and order >= 2 and spec.get("base", 2) == 2 and spec["d"] == 5:
-        return "GF-290", "BA-139"
-    if adapter == "mixed-degree-word-law" and order >= 2 and spec["base"] == 2 and spec["d"] > 0:
-        d = spec["d"]
-        if d % 2 and all(all(type(c) is int and c % d == 0 for c in row["coeff"]) for row in spec["streams"]):
-            if spec.get("finite_head", 0) % d == 0:
-                return "GF-289"
+            return ("GF-272" if valuation < 2 else "GF-290",), "Paper proof"
+        if order >= 3 and d <= 1_000_000:
+            return ("GF-290",), "Finite certificate"
+    elif adapter == "euler-poly-operator":
+        base, d, *_ = euler_parameters(spec)
+        if base == 2 and d == 5:
+            return ("GF-290", "BA-139"), "Paper proof"
+    elif adapter == "mixed-degree-word-law":
+        base, d, _, _, _, head, streams = mixed_degree_parameters(spec)
+        # The GF-289 algorithm gives zero mass to 01 when every modular head vanishes.
+        if base == 2 and d % 2 and head % d == 0 and all(c % d == 0 for _, coeff, _ in streams for c in coeff):
+            return ("GF-289",), "Paper proof"
     return None
 
 
@@ -439,7 +447,7 @@ class Domain:
             nonlocal visited
             visited += 1
             if visited > visit_limit:
-                raise toolbox.SearchLimit("coefficient tree visit budget exceeded for this work unit")
+                raise VisitLimit("coefficient tree visit budget exceeded for this work unit")
 
         if self.mode == "log":
             candidates = self.log_candidates(index, enumeration, visit, after)
@@ -459,15 +467,20 @@ class Domain:
                 if subdivide:
                     return stats, list(results.values()), committed_rank, committed_visits, deferred
                 raise DeferredLimit("candidate evaluation receipts require a smaller batch")
-            pruning = theorem_prune(adapter, spec, self.minimum_normality_order) if self.minimum_normality_order else None
+            evaluated = spec
+            if adapter == "phi-undilated-order" and max_half_period is not None:
+                evaluated = dict(spec, max_half_period=max_half_period)
+            try:
+                pruning = theorem_prune(adapter, evaluated, self.minimum_normality_order)
+            except ValueError:
+                # Route malformed grid inputs through the checker for their validation outcome.
+                pruning = None
             if pruning:
                 outcome = "pruned_by_theorem"
-                ids = (pruning,) if isinstance(pruning, str) else pruning
+                ids, evidence = pruning
                 stats.update(f"pruned_by_theorem:{key}" for key in ids)
+                stats[f"pruned_evidence:{evidence}"] += 1
             else:
-                evaluated = spec
-                if adapter == "phi-undilated-order" and max_half_period is not None:
-                    evaluated = dict(spec, max_half_period=max_half_period)
                 outcome, certificate, error = evaluate_candidate(self.mode, adapter, evaluated, source)
                 if error is not None and record_deferred:
                     deferred.append(failure_record(rank, adapter, spec, label, error))

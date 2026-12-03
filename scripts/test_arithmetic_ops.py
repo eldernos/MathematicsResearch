@@ -9,15 +9,19 @@ import subprocess
 import sys
 import tempfile
 from time import time_ns
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 from urllib.request import urlopen
 
-from arithmetic_engine.cli import LEGACY_EXECUTION_HASHES
+from arithmetic_engine.cli import LEGACY_EXECUTION_HASHES, stopped_for
 from arithmetic_engine.migration import SCHEMA_VERSION, rollback, schema_version
+from arithmetic_engine.ops import stop_jobs
 from arithmetic_engine.runtime import Registry, SECOND, assess, process_identity
-from arithmetic_engine.search import Domain
+from arithmetic_engine.search import Domain, VisitLimit
 from arithmetic_engine.store import Store
 from arithmetic_engine.verifier import certify, encode, read, replay, source_record
+from arithmetic_engine.workers import WorkerLost, WorkerTimeout
 
 CLI = Path(__file__).with_name("arithmetic_research_engine.py").resolve()
 LOG = dict(mode="log", bounds=dict(
@@ -102,6 +106,61 @@ class ResourceRecoveryTests(unittest.TestCase):
         self.assertEqual(result["stats"]["generated"], 4)
         self.exact_receipt(db, job)
 
+    def test_batch_ramps_up_after_resuming_an_oversize_unit(self):
+        large = dict(adapter="euler-poly-operator", input=dict(d=5, kind="E", polynomial=[1], width=12))
+        small = [dict(adapter="phi-undilated-order", input=dict(d=2**n)) for n in range(1, 30)]
+        spec = dict(mode="verify", bounds=[large, *small])
+        source = source_record()
+        sizes = [len(encode(certify(row["adapter"], row["input"], source)).encode("utf-8")) for row in spec["bounds"]]
+        budget = sizes[0] + 1
+        self.assertGreater(budget // 4, max(sizes[1:]))
+        reference, reference_job, _ = self.submit("ramp-reference", spec)
+        self.invoke("run", reference, "--quiet")
+        db, job, _ = self.submit("ramp", spec)
+        paused = self.invoke("run", db, "--quiet", "--batch", 4, "--max-tasks", 4,
+                             "--certificate-bytes", budget, code=3)
+        self.assertEqual(paused["resources"]["effective_batch_size"], 1)
+        self.assertEqual(paused["resources"]["adaptive_recovery_count"], 2)
+        paused_copy = self.directory / "ramp-new-budget.sqlite"
+        from arithmetic_engine.ingest import export_snapshot
+
+        export_snapshot(db, paused_copy)
+        larger = self.invoke("ops", "resume", paused_copy, "--job", job, "--quiet", "--max-tasks", 1,
+                             "--certificate-bytes", budget * 2, code=3)
+        self.assertEqual(larger["resources"]["effective_batch_size"], 4)
+        report = self.invoke("ops", "resume", db, "--job", job, "--quiet")
+        self.assertEqual(report["resources"]["effective_batch_size"], 4)
+        self.assertEqual(self.exact_receipt(reference, reference_job), self.exact_receipt(db, job))
+
+    def test_fully_enumerated_stranded_jobs_heal_through_resume_and_run(self):
+        for command, stranded, pending in (
+            ("resume-one", "interrupted", False),
+            ("resume-all", "running", False),
+            ("run", "paused", True),
+            ("resume-all", "legacy", True),
+        ):
+            with self.subTest(command=command, stranded=stranded):
+                name = f"stranded-{stranded}"
+                db, job, _ = self.submit(name, dict(mode="verify", bounds=[GAUSSIAN_LIMIT if pending else SMALL]))
+                result = self.invoke("run", db, "--quiet", code=3 if pending else 0)
+                with Store(db) as store, store.db:
+                    if stranded == "legacy":
+                        store.db.execute("DELETE FROM job_runtime WHERE job=?", (job,))
+                        store.db.execute("UPDATE jobs SET status='incomplete_search' WHERE id=?", (job,))
+                    else:
+                        store.db.execute("UPDATE job_runtime SET status=?, coordinator_pid=?, coordinator_started_at=? WHERE job=?",
+                                         (stranded, 2**30, "expired", job))
+                args = {"resume-one": ("ops", "resume", db, "--job", job),
+                        "resume-all": ("ops", "resume", db, "--all-incomplete"),
+                        "run": ("run", db, "--job", job)}[command]
+                healed = self.invoke(*args, "--quiet", code=3 if pending else 0)
+                self.assertEqual(healed["status"], "domain_enumerated_unevaluated" if pending else "completed")
+                self.assertEqual((healed["stats"], healed["cursor"]), (result["stats"], result["total"]))
+                self.assertEqual(healed["incomplete_evaluations"], result["incomplete_evaluations"])
+                with Store(db, read_only=True) as store:
+                    self.assertEqual(store.db.execute("SELECT status FROM job_runtime WHERE job=?", (job,)).fetchone()[0],
+                                     healed["status"])
+
     def test_single_work_unit_subdivision_interrupt_and_resume(self):
         budget = self.certificate_budget()
         reference, reference_job, _ = self.submit("single-reference")
@@ -181,10 +240,53 @@ class ResourceRecoveryTests(unittest.TestCase):
             self.assertEqual(db.read_bytes(), before)
             if version == 2:
                 self.assertEqual(self.invoke("migrate-db", db, "--rollback", "--to", 1)["schema_version"], 1)
-        self.assertEqual(self.invoke("ops", "resume", db, "--job", job, "--quiet")["status"], "completed")
+        resumed = subprocess.run(self.command("ops", "resume", db, "--job", job, "--quiet"),
+                                 capture_output=True, text=True, encoding="utf-8", timeout=45, env=self.env)
+        self.assertEqual(resumed.returncode, 0, resumed.stderr)
+        self.assertEqual(json.loads(resumed.stdout)["status"], "completed")
+        self.assertIn("from SQLite schema 1 to 4", resumed.stderr)
         with Store(db, read_only=True) as store:
             self.assertEqual(schema_version(store.db), SCHEMA_VERSION)
             self.assertEqual(store.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_all_resume_retains_completed_reports_after_later_error(self):
+        db, first, _ = self.submit("resume-output", dict(mode="verify", priority=1, bounds=[SMALL]))
+        with Store(db) as store:
+            second = store.add_job(Domain(dict(mode="verify", bounds=[GAUSSIAN_LIMIT])),
+                                   source_record(), "incompatible execution hash")
+        result = subprocess.run(self.command("ops", "resume", db, "--all-incomplete", "--quiet"),
+                                capture_output=True, text=True, encoding="utf-8", timeout=45, env=self.env)
+        self.assertEqual(result.returncode, 2)
+        report = json.loads(result.stdout)
+        self.assertEqual((report["failed_job"], report["returncode"]), (second, 2))
+        self.assertEqual([(job["id"], job["status"]) for job in report["jobs"]], [(first, "completed")])
+
+    def test_stop_all_continues_after_out_of_range_pid(self):
+        invalid = dict(kind="search", db=str(self.directory / "fixture.sqlite"), job="invalid", pid=10**30,
+                       host=gethostname(), start="token", run_id="a"*32)
+        valid = dict(invalid, job="following", pid=os.getpid(), run_id="b"*32)
+        self.assertEqual(assess(invalid), "gone")
+        registry = SimpleNamespace(records=lambda kind: [invalid, valid])
+        from arithmetic_engine.ops import request_stop
+
+        def request(registry, record, seconds):
+            if record == invalid:
+                return request_stop(registry, record, seconds)
+            return {"job": record["job"], "status": "interrupted"}
+
+        reports = []
+        with patch("arithmetic_engine.ops.request_stop", request):
+            code = stop_jobs(SimpleNamespace(wait=1, all=True), registry, reports.append)
+        self.assertEqual(code, 3)
+        first, second = reports[0]["jobs"]
+        self.assertIn("refused to signal", first["error"])
+        self.assertEqual(second["job"], "following")
+
+    def test_resource_stop_classification_uses_exception_type(self):
+        settings = dict(visit_limit=10, seconds_per_batch=10, memory_mib=128)
+        self.assertEqual(stopped_for(VisitLimit("changed wording"), settings)[0], "coefficient_visit_budget")
+        self.assertEqual(stopped_for(WorkerTimeout("changed wording"), settings)[0], "batch_timeout")
+        self.assertEqual(stopped_for(WorkerLost("timed out"), settings)[0], "worker_failure")
 
     def test_stale_dead_pid_can_be_cleaned_and_resumed(self):
         db, job, _ = self.submit("stale")
@@ -193,10 +295,18 @@ class ResourceRecoveryTests(unittest.TestCase):
         record = dict(pid=process.pid, start="expired", command=[], cwd=str(self.directory), kind="search",
                       db=str(db), job=job, run_id="c"*32, host=gethostname(), managed=True)
         with Store(db) as store:
+            rollback(store.db, 3)
             store.claim(job, record, {})
         self.registry.save(record)
         self.assertEqual(assess(record), "gone")
-        listed = self.invoke("ops", "ps", "--clean")
+        self.assertEqual(self.invoke("ops", "ps")[0]["status"], "stale")
+        with Store(db, read_only=True) as store:
+            self.assertEqual(schema_version(store.db), 3)
+        cleaned = subprocess.run(self.command("ops", "ps", "--clean"), capture_output=True, text=True,
+                                 encoding="utf-8", timeout=45, env=self.env)
+        self.assertEqual(cleaned.returncode, 0, cleaned.stderr)
+        self.assertIn("from SQLite schema 3 to 4", cleaned.stderr)
+        listed = json.loads(cleaned.stdout)
         self.assertEqual((listed[0]["status"], listed[0]["stop_reason"]), ("stale", "stale_execution"))
         self.assertEqual(self.invoke("ops", "ps"), [])
         with Store(db, read_only=True) as store:

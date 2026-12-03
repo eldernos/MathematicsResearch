@@ -273,6 +273,7 @@ def rankings(rows, limit):
         for table in group:
             table["leaders"] = table["leaders"][:limit]
     return dict(candidates_scanned=total, checker_revision_counts=dict(source_counts),
+                positive_usable_post_clearing_window_scope="Finite usable_post_clearing_window measurements",
                 positive_usable_post_clearing_window_count=positive,
                 positive_usable_post_clearing_window_leaders=[
                     {**group, "leaders": [row for row in group["leaders"] if Fraction(row["bounds"][0]) > 0][:limit]}

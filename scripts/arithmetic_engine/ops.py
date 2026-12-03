@@ -91,7 +91,7 @@ def list_processes(registry, kind, clean):
             if clean and identity in {"gone", "mismatch"}:
                 try:
                     if row["stop_reason"] in {"stale_execution", "journal_recovery_required"}:
-                        with Store(record["db"]) as store:
+                        with Store(record["db"], announce_upgrade=True) as store:
                             if store.coordinator(record["job"]) == {
                                     key: record.get(key) for key in
                                     ("kind", "db", "job", "pid", "host", "run_id", "start", "command", "cwd", "managed")}:
@@ -118,7 +118,7 @@ def request_stop(registry, record, seconds):
     if sys.platform.startswith("linux") and hasattr(os, "pidfd_open") and hasattr(signal, "pidfd_send_signal"):
         try:
             descriptor = os.pidfd_open(record["pid"])
-        except (OSError, TypeError) as error:
+        except (OSError, OverflowError, TypeError, ValueError) as error:
             raise ValueError("refused to signal a process without a usable process handle") from error
         try:
             verify()
@@ -155,7 +155,7 @@ def stop_jobs(args, registry, output):
     for record in selected:
         try:
             reports.append(request_stop(registry, record, args.wait))
-        except (ValueError, OSError, sqlite3.Error) as error:
+        except (ValueError, OSError, OverflowError, sqlite3.Error) as error:
             failed = True
             reports.append(dict(public_record(record), error=str(error)))
     output({"jobs": reports})
@@ -193,7 +193,8 @@ def launch(args, registry, output, validate_run):
     spec = Path(args.spec_or_job)
     if spec.is_file():
         domain = Domain(read(spec))
-        with Store(path, args.disk_mib or RUN_DEFAULTS["disk_mib"], journal_mode=args.journal_mode) as store:
+        with Store(path, args.disk_mib or RUN_DEFAULTS["disk_mib"], journal_mode=args.journal_mode,
+                   announce_upgrade=True) as store:
             identity = store.add_job(domain, source_record(), execution_hash())
             job = store.job(identity)
     else:
@@ -231,7 +232,7 @@ def resume(args, registry, output, validate_run):
     path = args.db.resolve(strict=True)
     # Opening the writable database lets SQLite finish rollback of a dead writer.
     # Its job lease is still checked atomically by the newly launched coordinator.
-    with Store(path) as store:
+    with Store(path, announce_upgrade=True) as store:
         jobs = ([store.job(args.job)] if args.job else
                 [job for job in store.jobs(pending=True)
                  if args.retry_unevaluated or job["status"] != "domain_enumerated_unevaluated"])
@@ -246,6 +247,8 @@ def resume(args, registry, output, validate_run):
         result = subprocess.run(run_command(args, registry, path, job, validate_run), stdout=subprocess.PIPE,
                                 text=True, encoding="utf-8", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         if result.returncode not in (0, 3):
+            if reports:
+                output({"jobs": reports, "failed_job": job["id"], "returncode": result.returncode})
             return result.returncode
         reports.append(json.loads(result.stdout))
     output(reports[0] if len(reports) == 1 else {"jobs": reports})
@@ -255,7 +258,7 @@ def resume(args, registry, output, validate_run):
 def export_report(databases, out, output):
     reports = []
     for path in databases:
-        with Store(path, read_only=True) as store, snapshot(store.db):
+        with Store(path, read_only=True) as store, store.scan_snapshot():
             reports.append(dict(database=str(path.resolve()), analysis=store.query(5), jobs=[
                 store.report(job["id"], 5, include_frontier=True) for job in store.jobs()]))
     base = out.with_suffix("") if out.suffix in {".json", ".md"} else out
@@ -275,7 +278,8 @@ def export_report(databases, out, output):
             if job["detail"]:
                 lines.append(f"- Detail: {job['detail']['message']}")
             analysis = job["analysis"]
-            lines.extend((f"- Candidates with positive usable windows: {analysis['positive_usable_post_clearing_window_count']}",
+            lines.extend((f"- Candidates with a positive finite usable post-clearing window: "
+                          f"{analysis['positive_usable_post_clearing_window_count']}",
                           "", "#### Objective rankings and benchmark comparisons", "", "```json",
                           json.dumps(analysis, indent=2, sort_keys=True), "```"))
             if job["incomplete_evaluations"] or job["legacy_deferred_evaluations"]:

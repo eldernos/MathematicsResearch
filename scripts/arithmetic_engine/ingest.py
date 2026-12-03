@@ -23,7 +23,12 @@ BASELINE_ADAPTERS = {"rational-log", "gaussian-arctangent", "quadratic-l-value",
 def readonly(path, *, sealed=False):
     path = Path(path).resolve(strict=True)
     if sealed:
-        if Path(str(path) + "-wal").exists():
+        wal = Path(str(path) + "-wal")
+        try:
+            wal_size = wal.stat().st_size
+        except FileNotFoundError:
+            wal_size = 0
+        if wal_size:
             raise ValueError("ingest requires a sealed snapshot without SQLite journal sidecars; use snapshot to capture the WAL")
         if any(Path(str(path) + suffix).exists() for suffix in ("-journal", "-shm")):
             raise ValueError("ingest requires a sealed snapshot without SQLite journal sidecars")

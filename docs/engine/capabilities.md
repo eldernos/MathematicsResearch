@@ -23,6 +23,8 @@ Use `adapters` to list the active checker names. In a direct or grid job, all nu
 
 Phase 43 certificates identify the applicable GF entries for the word law, theta and Euler operators, increment-doubling, Legendre windows and the two logarithm replays. BA-139 is stored as a barrier for the binary Euler operator obstruction at denominator five. The theta `max_half_period` defaults to 200,000 and can be raised to 1,000,000. The Phase 44 receipt evaluates `d = 1001155` and `d = 1001755` with a cap of 250,000. [Phase 44 theta receipt](../../notes/phase44/theta-extension-receipt.json)
 
+GF-272 supplies the theta odd- and twice-odd-order obstruction and the Euler odd-radix-order and falling-factorial classifications. GF-290 supplies theta half-period forcing and drift reduction, the finite-certificate denominator scan through one million, and Euler zero-row closure and the denominator-five bound. The binary mixed-degree zero-head prune is an exact corollary of the GF-289 algorithm. The registry entry covers the general mixed-degree word law. [GF-272](../results.md#gf-272) · [GF-289](../results.md#gf-289) · [GF-290](../results.md#gf-290)
+
 The [example job](examples/phase43-discovery.json) runs all seven adapters through the existing `verify` job mode. Each adapter also accepts the existing `grid` mode. Submit the example and pass the returned job ID to `run` or `report`.
 
 ```sh

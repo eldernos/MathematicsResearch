@@ -36,6 +36,9 @@ def migrate(db):
     db.execute("BEGIN IMMEDIATE")
     with db:
         version = schema_version(db)
+        original = version
+        if version == SCHEMA_VERSION:
+            return None
         sql = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
         sql, receipts = sql.split("-- Candidate receipts (schema 4).", 1)
         base, operational = sql.split("-- Operational state (schema 3). Original checkpoint rows retain their legacy shape.", 1)
@@ -64,6 +67,7 @@ def migrate(db):
             db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         elif version != SCHEMA_VERSION:
             raise ValueError("unsupported database schema")
+    return original
 
 
 def rollback(db, target=1):

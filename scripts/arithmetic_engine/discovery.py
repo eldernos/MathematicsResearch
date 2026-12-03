@@ -52,7 +52,7 @@ def exact_order(law, base, width):
 PHASE43_THEOREMS = {
     "mixed-degree-word-law": ["GF-289"],
     "phi-undilated-order": ["GF-290"],
-    "euler-poly-operator": ["GF-290"],
+    "euler-poly-operator": ["GF-272"],
     "increment-doubling": ["GF-297", "GF-298"],
     "legendre-window": ["GF-284"],
     "ln2-transition-menu": ["GF-283"],
@@ -71,10 +71,11 @@ class EvaluationLimit(toolbox.SearchLimit):
         return self.args[0]
 
 
-def phase43_result(adapter, spec, *hypotheses, finite=False, missing=(), scope=None, **witness):
+def phase43_result(adapter, spec, *hypotheses, finite=False, missing=(), scope=None, theorems=None, **witness):
     return dict(status="exact_finite_arithmetic_result" if finite else "asymptotic_result_certified",
                 mathematical_evidence="Finite certificate" if finite else "Paper proof",
-                parameters=spec, theorem_ids=PHASE43_THEOREMS[adapter], verified_hypotheses=list(hypotheses),
+                parameters=spec, theorem_ids=list(PHASE43_THEOREMS[adapter] if theorems is None else theorems),
+                verified_hypotheses=list(hypotheses),
                 scope_kind=scope or ("finite_measurement" if finite else "asymptotic_limit"),
                 missing_hypotheses=list(missing), **witness)
 
@@ -162,7 +163,7 @@ def mixed_clock_cycle(streams, base, d, order, degree, radical):
     return head, (leading, repeats * period, intervals)
 
 
-def mixed_degree_word_law(spec):
+def mixed_degree_parameters(spec):
     toolbox.fields(spec, "base d width streams finite_head stride offset", required="base d width streams")
     base = toolbox.integer(spec["base"], "base", 2, 64)
     d = toolbox.integer(spec["d"], "denominator", 1, 4096)
@@ -170,13 +171,7 @@ def mixed_degree_word_law(spec):
     stride = toolbox.integer(spec.get("stride", 1), "sampling stride", 1)
     offset = toolbox.integer(spec.get("offset", 0), "sampling offset")
     initial = toolbox.integer(spec.get("finite_head", 0), "cleared finite head", -10**30, 10**30)
-    if gcd(base, d) != 1:
-        return phase43_candidate("mixed-degree-word-law", spec,
-                                 "clear denominators and remove radix factors before applying the mixed-clock theorem")
-    order = toolbox.radix_order(base, d)
-    scale = base**width
-
-    classes = defaultdict(list)
+    streams = []
     for row in toolbox.array(spec["streams"], "mixed-clock streams", 1, 8):
         toolbox.fields(row, "poly coeff n0", required="poly coeff")
         poly = toolbox.rational_vector(toolbox.array(row["poly"], "exponent coefficients", 3, 13))
@@ -184,14 +179,27 @@ def mixed_degree_word_law(spec):
             poly.pop()
         if len(poly) < 3 or poly[-1] <= 0:
             raise ValueError("mixed clock needs degree at least two and a positive leading coefficient")
-        if any(max(abs(c.numerator), c.denominator) > 100_000 for c in poly):
-            raise toolbox.SearchLimit("mixed-clock exponent coefficients exceed the exact factorization budget")
         start = toolbox.integer(row.get("n0", 1), "initial index")
         coefficients = [toolbox.integer(c, "periodic coefficient", -10**9, 10**9)
                         for c in toolbox.array(row["coeff"], "periodic coefficients", 1, 256)]
         # Integral values at degree + 1 consecutive indices give integral Newton differences.
         if any(toolbox.polynomial_value(poly, n).denominator != 1 for n in range(start, start + len(poly))):
             raise ValueError("mixed clock exponents must be integer-valued")
+        streams.append((poly, coefficients, start))
+    return base, d, width, stride, offset, initial, streams
+
+
+def mixed_degree_word_law(spec):
+    base, d, width, stride, offset, initial, streams = mixed_degree_parameters(spec)
+    if gcd(base, d) != 1:
+        return phase43_candidate("mixed-degree-word-law", spec,
+                                 "clear denominators and remove radix factors before applying the mixed-clock theorem")
+    order = toolbox.radix_order(base, d)
+    scale = base**width
+    classes = defaultdict(list)
+    for poly, coefficients, start in streams:
+        if any(max(abs(c.numerator), c.denominator) > 100_000 for c in poly):
+            raise toolbox.SearchLimit("mixed-clock exponent coefficients exceed the exact factorization budget")
         degree = len(poly) - 1
         _, radical = rth_power_free_decomp(poly[-1], degree)
         classes[degree, radical].append((poly, coefficients, start))
@@ -332,12 +340,17 @@ def word_count_marginals(counts, base, width):
     return tables
 
 
-def phi_undilated_order_test(spec):
+def phi_parameters(spec):
     toolbox.fields(spec, "d max_k max_half_period", required="d")
     d = toolbox.integer(spec["d"], "denominator", 1, 10**9)
     max_k = toolbox.integer(spec.get("max_k", 3), "maximum tested width", 1, 12)
     max_half_period = toolbox.integer(spec.get("max_half_period", DEFAULT_THETA_HALF_PERIOD), "maximum half-period",
                                      1, MAX_THETA_HALF_PERIOD)
+    return d, max_k, max_half_period
+
+
+def phi_undilated_order_test(spec):
+    d, max_k, max_half_period = phi_parameters(spec)
     shift = toolbox.depth(d, 2)
     core = d >> shift
     reductions = []
@@ -355,7 +368,11 @@ def phi_undilated_order_test(spec):
             order = lcm(*local_orders.values())
             valuation = toolbox.depth(order, 2)
             if valuation < 2:
+                theorems = ["GF-272"]
+                if any(row["rule"] == "half-period drift" for row in reductions):
+                    theorems.append("GF-290")
                 return phase43_result("phi-undilated-order", spec, "GF-272 odd- and twice-odd-order obstruction after E3.1 peeling",
+                                      theorems=theorems,
                                       odd_core=core, binary_shift=shift, peeling=reductions, radix_order=order,
                                       exact_normality_order=1, normality_order_lower=1, order_ceiling=1,
                                       word_counts={}, one_bit_frequencies=[F(1, 2), F(1, 2)])
@@ -391,7 +408,7 @@ def phi_undilated_order_test(spec):
                           normality_order_lower=lower)
 
 
-def euler_poly_operator_classify(spec):
+def euler_parameters(spec):
     toolbox.fields(spec, "base d kind polynomial width target_order", required="d kind")
     base = toolbox.integer(spec.get("base", 2), "base", 2, 64)
     d = toolbox.integer(spec["d"], "denominator", 3, 4096)
@@ -399,6 +416,20 @@ def euler_poly_operator_classify(spec):
     target = toolbox.integer(spec.get("target_order", 2), "target order", 1, 2)
     if kind not in ("E", "E3"):
         raise ValueError("Euler operator kind must be E or E3")
+    polynomial = width = None
+    if "polynomial" in spec:
+        polynomial = [toolbox.integer(c, "Euler polynomial coefficient", -10**30, 10**30)
+                      for c in toolbox.array(spec["polynomial"], "Euler polynomial", 1, 128)]
+        if not any(polynomial):
+            raise ValueError("Euler operator polynomial must be nonzero")
+        width = toolbox.integer(spec.get("width", 2), "word width", target, 256)
+    elif "width" in spec:
+        raise ValueError("individual word width requires an Euler polynomial")
+    return base, d, kind, target, polynomial, width
+
+
+def euler_poly_operator_classify(spec):
+    base, d, kind, target, polynomial, width = euler_parameters(spec)
     if gcd(base, d) != 1:
         return phase43_candidate("euler-poly-operator", spec, "the Euler operator denominator must be coprime to the radix")
     order = toolbox.radix_order(base, d)
@@ -415,13 +446,8 @@ def euler_poly_operator_classify(spec):
         obstruction = "E4.2 odd radix order prevents uniform division into four bins"
     profile["order_two_obstruction"] = obstruction
 
-    if "polynomial" in spec:
-        polynomial = [toolbox.integer(c, "Euler polynomial coefficient", -10**30, 10**30)
-                      for c in toolbox.array(spec["polynomial"], "Euler polynomial", 1, 128)]
-        top = next((c for c in reversed(polynomial) if c), 0)
-        if top == 0:
-            raise ValueError("Euler operator polynomial must be nonzero")
-        width = toolbox.integer(spec.get("width", 2), "word width", target, 256)
+    if polynomial is not None:
+        top = next(c for c in reversed(polynomial) if c)
         if base**width > 4096 or period > 200_000:
             raise EvaluationLimit("Euler operator exceeds the word or closing-row budget",
                                   dict(required_words=base**width, configured_max_words=4096,
@@ -456,15 +482,15 @@ def euler_poly_operator_classify(spec):
         if failed is None and obstruction is not None:
             failed = 2
         return phase43_result("euler-poly-operator", spec, "E4.1 closed oriented Euler head cycle", **profile, word_counts=tables,
+                              theorems=["GF-272", "GF-290"],
                               barrier_ids=["BA-139"] if base == 2 and d == 5 else [],
                               zero_row_mass=zero, exact_normality_order=None if failed is None else failed - 1,
                               normality_order_lower=width if failed is None else failed - 1,
                               meets_target_order=failed is None or failed > target)
 
-    if "width" in spec:
-        raise ValueError("individual word width requires an Euler polynomial")
     if obstruction is not None and target == 2:
         return phase43_result("euler-poly-operator", spec, obstruction, **profile, method="analytic", target_order_hits=0,
+                              theorems=["GF-290"] if d == 5 else ["GF-272"],
                               scope="certified_bound", barrier_ids=["BA-139"] if base == 2 and d == 5 else [])
     if base != 2:
         return phase43_candidate("euler-poly-operator", spec, "the implemented exhaustive falling-factorial classifier is binary")

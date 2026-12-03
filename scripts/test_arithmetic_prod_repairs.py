@@ -1,32 +1,37 @@
 """Phase 44 production regressions using private fixture databases."""
 
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing, nullcontext
 from fractions import Fraction
 import json
 from math import gcd
 import os
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from threading import Barrier
+from threading import Barrier, Event
 import tomllib
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import representation_synthesis as toolbox
 
-from arithmetic_engine.analysis import OBJECTIVES
-from arithmetic_engine.cli import execution_hash
+from arithmetic_engine.analysis import OBJECTIVES, rankings
+from arithmetic_engine.cli import execution_hash, output, run_job
 from arithmetic_engine.dashboard import Dashboard
 from arithmetic_engine.ingest import export_snapshot, ingest_snapshot, readonly
 from arithmetic_engine.migration import rollback, schema_version
+from arithmetic_engine.resources import RUN_DEFAULTS
+from arithmetic_engine.runtime import StopControl
 from arithmetic_engine.search import Domain
 from arithmetic_engine.sqlite_access import snapshot
 from arithmetic_engine.store import Store, incomplete_records
 from arithmetic_engine.verifier import PHASE44_CHECKPOINT_CHECKER, certify, digest, encode, read, replay, source_record
+from arithmetic_engine.workers import Workers
 from phase44_theta_extension_sol import RECEIPT, receipt
 
 
@@ -137,6 +142,192 @@ class ProductionRepairs(unittest.TestCase):
         with Store(self.db) as store:
             self.assertEqual(store.journal_mode, "delete")
 
+    def test_coordinator_retries_publish_past_500_ms_busy_attempts(self):
+        deferred = dict(adapter="gaussian-arctangent", input=dict(target="pi/4", nodes=["1/2"], coefficients=[4097]))
+        domain = Domain(dict(mode="verify", bounds=[theta(3), deferred]))
+        job = self.submit(domain)
+        settings = dict(RUN_DEFAULTS, state_dir=self.directory / "state", publish_dashboard=None,
+                        run_id=None, log_path=None, retry_unevaluated=False, quiet=True)
+        evaluated, locked, timed_out = Event(), Event(), Event()
+        computes = []
+        batch = Workers.batch
+
+        def hold_reader(*args, **kwargs):
+            result = batch(*args, **kwargs)
+            computes.append(1)
+            evaluated.set()
+            if not locked.wait(10):
+                raise AssertionError("reader did not acquire its snapshot")
+            return result
+
+        def writer():
+            with Store(self.db) as store:
+                commits = 0
+
+                def trace(sql):
+                    nonlocal commits
+                    if evaluated.is_set() and sql == "COMMIT":
+                        commits += 1
+                        if commits == 5:
+                            timed_out.set()
+
+                store.db.set_trace_callback(trace)
+                run_job(store, job, SimpleNamespace(**settings))
+                return store.report(job, 0)
+
+        with (patch.dict(os.environ, ARITHMETIC_SQLITE_BUSY_TIMEOUT_MS="500"),
+              patch.object(Workers, "batch", hold_reader),
+              patch.object(StopControl, "handlers", return_value=nullcontext())):
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(writer)
+                with Store(self.db, read_only=True) as reader, snapshot(reader.db):
+                    self.assertTrue(evaluated.wait(10))
+                    self.assertEqual(reader.db.execute("SELECT cursor FROM jobs").fetchone()[0], 0)
+                    locked.set()
+                    self.assertTrue(timed_out.wait(10))
+                result = future.result(timeout=15)
+        self.assertEqual(result["status"], "domain_enumerated_unevaluated")
+        self.assertEqual((result["cursor"], result["stats"]["generated"], result["unique_results"]), (2, 2, 1))
+        saved, = result["incomplete_evaluations"]
+        self.assertEqual(saved["input_json"], deferred["input"])
+        self.assertEqual(computes, [1])
+
+    def test_delete_query_report_and_export_release_lock_before_ranking(self):
+        from arithmetic_engine.ops import export_report
+
+        for action in ("query", "report", "export"):
+            with self.subTest(action=action), patch.dict(os.environ, ARITHMETIC_SQLITE_BUSY_TIMEOUT_MS="0"):
+                path = self.directory / f"{action}.sqlite"
+                domain = Domain(dict(mode="verify", bounds=[theta(3), theta(7)]))
+                job = self.submit(domain, path=path)
+                with Store(path) as writer, Store(path, read_only=True) as reader:
+                    witness = certify(THETA, {"d": 3}, self.source)
+                    initial = [(dict(witness, id=f"{i:064x}"), None) for i in range(513)]
+                    writer.publish(job, 0, [({}, initial)])
+                    observed = []
+
+                    def rank_and_publish(rows, limit):
+                        def candidates():
+                            rows_iter = iter(rows)
+                            yield next(rows_iter)
+                            if not observed:
+                                self.assertTrue(writer.publish(job, 1, [domain.evaluate(1, self.source, 1, 1 << 20)]))
+                            yield from rows_iter
+                        result = rankings(candidates(), limit)
+                        observed.append(result["candidates_scanned"])
+                        return result
+
+                    with patch("arithmetic_engine.store.rankings", rank_and_publish):
+                        if action == "query":
+                            reader.query(1, identity=job)
+                        elif action == "report":
+                            reader.report(job, 1)
+                        else:
+                            export_report([path], self.directory / "export",
+                                          lambda value, path=None: output(value, path) if path else None)
+                    self.assertEqual(observed[0], len(initial))
+                    self.assertEqual(writer.job(job)["cursor"], 2)
+
+    def test_theorem_attributions_follow_checker_and_prune_branches(self):
+        euler = "euler-poly-operator"
+        for adapter, spec, ids in (
+            (THETA, {"d": 3}, ["GF-272"]),
+            (THETA, {"d": 164365}, ["GF-290"]),
+            (euler, {"d": 7, "kind": "E"}, ["GF-272"]),
+            (euler, {"d": 3, "kind": "E"}, ["GF-272"]),
+            (euler, {"d": 5, "kind": "E"}, ["GF-290"]),
+            (euler, {"d": 5, "kind": "E", "polynomial": [1]}, ["GF-272", "GF-290"]),
+        ):
+            with self.subTest(adapter=adapter, spec=spec):
+                self.assertEqual(certify(adapter, spec, self.source)["result"]["theorem_ids"], ids)
+        for d, order, theorem, evidence in (
+            (3, 2, "GF-272", "Paper proof"),
+            (164365, 3, "GF-290", "Finite certificate"),
+            (164365, 4, "GF-290", "Paper proof"),
+        ):
+            domain = Domain(dict(mode="grid", minimum_normality_order=order,
+                                 bounds=dict(adapter=THETA, axes={"d": [d]})))
+            stats, _ = domain.evaluate(0, self.source, 1, 1 << 20)
+            self.assertEqual(stats[f"pruned_by_theorem:{theorem}"], 1)
+            self.assertEqual(stats[f"pruned_evidence:{evidence}"], 1)
+
+    def test_grid_validation_occurs_before_pruning(self):
+        for adapter, fixed, axes, expected in (
+            (THETA, {"d": 3}, {"max_k": [0, 2]}, "maximum tested width"),
+            ("euler-poly-operator", {"kind": "E"}, {"base": [2]}, "missing"),
+            ("euler-poly-operator", {"kind": "E", "d": 5}, {"polynomial": [[0], [1]]}, "must be nonzero"),
+            ("mixed-degree-word-law", {"base": 2, "d": 3, "width": 2},
+             {"streams": [[{"poly": [1, 1, 0], "coeff": [3]}], [{"poly": [0, 0, 1], "coeff": [3]}]]}, "degree"),
+        ):
+            with self.subTest(adapter=adapter, axes=axes):
+                domain = Domain(dict(mode="grid", minimum_normality_order=2,
+                                     bounds=dict(adapter=adapter, fixed=fixed, axes=axes)))
+                job = self.submit(domain)
+                report = self.cli("run", self.db, "--job", job, "--quiet")
+                errors = [key for key in report["stats"] if key.startswith("invalid grid parameters:")]
+                self.assertEqual(len(errors), 1)
+                self.assertIn(expected, errors[0])
+                self.assertEqual(report["stats"].get("pruned_by_theorem", 0), domain.count - 1)
+
+    def test_sealed_ingest_accepts_empty_wal_only(self):
+        domain = Domain(dict(mode="verify", bounds=[theta(3)]))
+        self.submit(domain)
+        sealed = self.directory / "sealed.sqlite"
+        export_snapshot(self.db, sealed)
+        wal = Path(str(sealed) + "-wal")
+        wal.touch()
+        with Store(self.directory / "import.sqlite") as destination:
+            self.assertEqual(ingest_snapshot(sealed, destination)["counts"].get("rejected", 0), 0)
+        for suffix in ("-shm", "-journal"):
+            sidecar = Path(str(sealed) + suffix)
+            sidecar.touch()
+            with self.assertRaisesRegex(ValueError, "journal sidecars"):
+                readonly(sealed, sealed=True)
+            sidecar.unlink()
+        wal.write_bytes(b"frames")
+        with self.assertRaisesRegex(ValueError, "capture the WAL"):
+            readonly(sealed, sealed=True)
+
+    def test_dashboard_caps_receipts_and_retry_walks_all_pages(self):
+        count = 35
+        row = dict(adapter="gaussian-arctangent", input=dict(target="pi/4", nodes=["1/2"], coefficients=[4097]))
+        domain = Domain(dict(mode="verify", bounds=[row]*count))
+        job = self.submit(domain)
+        with Store(self.db) as store:
+            chunks = [domain.evaluate_chunk(i, self.source, 1, 1 << 20, record_deferred=True)
+                      for i in range(count)]
+            store.publish(job, 0, [chunk[:2] for chunk in chunks],
+                          deferred=[(i, chunk[4][0]) for i, chunk in enumerate(chunks)])
+            with store.db:
+                store.db.execute("DELETE FROM incomplete_evaluations WHERE work_unit_index=?", (count - 1,))
+        progress = Dashboard(self.db, job).snapshot()["progress"]
+        self.assertEqual(len(progress["incomplete_evaluations"]), 32)
+        self.assertTrue(progress["incomplete_evaluations_truncated"])
+        self.assertEqual(progress["legacy_deferred_evaluations"], [])
+        retried = self.cli("retry-incomplete", self.db, "--job", job, code=3)
+        self.assertEqual(retried["detail"]["evaluations_retried"], count)
+        self.assertEqual(len(retried["incomplete_evaluations"]), count)
+        self.assertEqual(retried["stats"]["generated"], count)
+        self.assertFalse(retried["legacy_deferred_evaluations"])
+
+    def test_frontier_reuses_decoded_profiles_and_keeps_exact_memberships(self):
+        def certificate(identity, x, y):
+            objectives = {key: dict(unit="bits", direction="max", bounds=[str(value)]*2)
+                          for key, value in (("x", x), ("y", y))}
+            profile = dict(profile="fixture", evidence="Finite certificate", normalization="fixture",
+                           objectives=objectives)
+            return dict(id=identity, adapter=THETA, input={}, source_revision=self.source,
+                        result=dict(profiles=[profile]))
+
+        with Store(self.db) as store, store.db:
+            store.add_candidate(certificate("a", 1, 4))
+            store.add_candidate(certificate("b", 2, 3))
+            store.add_candidate(certificate("c", 3, 2))
+            self.assertGreater(store.frontier_objectives.cache_info().hits, 0)
+            store.add_candidate(certificate("d", 4, 3))
+            self.assertEqual([row[0] for row in store.db.execute("SELECT candidate FROM frontier ORDER BY candidate")],
+                             ["a", "d"])
+
     def test_targeted_theta_retry_keeps_original_enumeration_and_evaluations(self):
         specimens = [theta(5), theta(1_001_155), theta(3), theta(1_001_755)]
         job = self.submit(Domain(dict(mode="verify", bounds=specimens)))
@@ -196,15 +387,22 @@ class ProductionRepairs(unittest.TestCase):
 
     def test_phase43_adapters_use_exact_registered_ids(self):
         expected = {
-            "mixed-degree-word-law": ["GF-289"], THETA: ["GF-290"], "euler-poly-operator": ["GF-290"],
+            "mixed-degree-word-law": ["GF-289"], THETA: ["GF-290"],
             "increment-doubling": ["GF-297", "GF-298"], "legendre-window": ["GF-284"],
             "ln2-transition-menu": ["GF-283"], "ln2-twelve-node-endpoint": ["GF-283"],
         }
         registry = tomllib.loads((ROOT / "docs/registry/GF.toml").read_text(encoding="utf-8"))
         registered = {entry["id"] for entry in registry["result"]}
+        engine_sources = (ROOT / "scripts/arithmetic_engine").glob("*.py")
+        emitted = {identifier for path in engine_sources
+                   for identifier in re.findall(r"\bGF-\d+\b", path.read_text(encoding="utf-8"))}
+        self.assertEqual(emitted - registered, set())
         for row in read(EXAMPLES / "phase43-discovery.json")["bounds"]:
             result = certify(row["adapter"], row["input"], self.source)["result"]
-            self.assertEqual(result["theorem_ids"], expected[row["adapter"]])
+            ids = expected.get(row["adapter"])
+            if row["adapter"] == "euler-poly-operator":
+                ids = ["GF-272", "GF-290"] if "polynomial" in row["input"] else ["GF-290"]
+            self.assertEqual(result["theorem_ids"], ids)
             self.assertTrue(set(result["theorem_ids"]) <= registered)
             self.assertTrue(result["verified_hypotheses"])
             self.assertIn("scope_kind", result)
@@ -221,6 +419,7 @@ class ProductionRepairs(unittest.TestCase):
         report = self.cli("run", self.db, "--job", job, "--quiet", "--workers", 2)
         self.assertEqual(report["cursor"], domain.count)
         self.assertEqual(report["pruned_by_theorem"], {"GF-289": len(denoms)})
+        self.assertEqual(report["pruned_by_evidence"], {"Paper proof": len(denoms)})
         self.assertGreater(report["unique_results"], 0)
         with Store(self.db) as store:
             covered = store.query(1, identity=job)["coverage"][job]
@@ -317,6 +516,22 @@ class ProductionRepairs(unittest.TestCase):
         self.assertEqual(analysis["coverage"][job]["by_support_size"]["1"]["completed"], 103)
         self.assertEqual(analysis["coverage"][job]["by_schedule_family"]["common-cutoff"]["remaining"], 0)
 
+    def test_positive_window_count_excludes_certified_legendre_floor(self):
+        row = dict(adapter="legendre-window", input=dict(target="ln 2", n=18))
+        domain = Domain(dict(mode="verify", bounds=[row]))
+        job = self.submit(domain)
+        self.cli("run", self.db, "--job", job, "--quiet")
+        report = self.cli("report", self.db, job)
+        analysis = report["analysis"]
+        self.assertEqual(analysis["positive_usable_post_clearing_window_scope"],
+                         "Finite usable_post_clearing_window measurements")
+        self.assertEqual(analysis["positive_usable_post_clearing_window_count"], 0)
+        self.assertEqual(analysis["positive_usable_post_clearing_window_leaders"], [])
+        floor, = [group for groups in analysis["objective_rankings"].values() for group in groups
+                  if group["metric"] == "post_clearing_window_floor_lower"]
+        self.assertEqual(floor["scope_kind"], "certified_bound")
+        self.assertGreater(Fraction(floor["leaders"][0]["bounds"][0]), 0)
+
     def test_schema_three_snapshot_replays_and_reissues_pinned_checker(self):
         domain = Domain(dict(mode="verify", bounds=[theta(5)]))
         original = dict(self.source, checker_sha256=PHASE44_CHECKPOINT_CHECKER)
@@ -336,7 +551,7 @@ class ProductionRepairs(unittest.TestCase):
         with Store(self.directory / "reissued.sqlite") as destination:
             result = ingest_snapshot(sealed, destination)
             self.assertEqual(result["counts"]["compatible_checker_replays"], 1)
-            self.assertEqual(result["highlights"][0]["theorem_ids"], ["GF-290"])
+            self.assertEqual(result["highlights"][0]["theorem_ids"], ["GF-272"])
         certificate["result"]["exact_normality_order"] = 7
         with self.assertRaisesRegex(ValueError, "differs from exact replay"):
             replay(certificate)

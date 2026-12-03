@@ -14,13 +14,15 @@ def is_busy(error):
     return any(word in str(error).lower() for word in ("locked", "busy"))
 
 
-def retry(operation, *args, **kwargs):
-    for attempt in range(4):
+def retry(operation, *args, attempts=4, on_busy=None, **kwargs):
+    for attempt in range(attempts):
         try:
             return operation(*args, **kwargs)
         except sqlite3.OperationalError as error:
-            if not is_busy(error) or attempt == 3:
+            if not is_busy(error) or attempt == attempts - 1:
                 raise
+            if on_busy is not None:
+                on_busy()
             Event().wait((25 << attempt) / 1000)
 
 

@@ -10,7 +10,11 @@ from .search import retry_candidate
 
 
 class WorkerLost(RuntimeError):
-    """A worker exited or its current batch missed the deadline."""
+    """A worker exited before delivering its result."""
+
+
+class WorkerTimeout(WorkerLost):
+    """A worker batch exceeded its deadline."""
 
 
 def serve(connection, domain, source, visits):
@@ -97,7 +101,7 @@ class Workers:
             pulse()
             remaining = deadline - monotonic()
             if remaining <= 0:
-                raise WorkerLost('worker batch timed out')
+                raise WorkerTimeout("worker batch timed out")
             ready = wait([*active, *sentinels], timeout=min(remaining, 1))
             for connection in ready:
                 if connection not in active:
