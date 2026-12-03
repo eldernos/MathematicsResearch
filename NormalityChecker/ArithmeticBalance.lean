@@ -4,9 +4,15 @@ public import NormalityChecker.IntrinsicDiscovery
 
 /-! # Arithmetic balance
 
-Exact digit, carry, and finite distribution identities from Phase 44.
-The Taylor and periodic certificates concern their specified orbits and
-windows. The finite distribution formulas apply to arbitrary tables.
+Exact finite identities, inequalities, and reductions from Phase 44, including
+specializations and corollaries. The Taylor and periodic certificates concern
+their stated orbits and windows. The finite distribution formulas apply to
+arbitrary tables.
+
+The general limit criteria are kernel-verified as stated. Asymptotic and
+infinite conclusions in Tracks A–H that use these results remain
+`Lean-supported paper proof` where the paper supplies the remaining steps.
+Other Track A–H paper claims retain their own evidence status.
 -/
 
 @[expose] public section
@@ -120,22 +126,55 @@ private theorem binary_simply_normal_iff_one (x : ℝ) :
     · exact h0
     · exact h
 
+/-- The binary state mean characterizes simple normality and has the same
+lower and upper limits as the binary one-frequency. -/
 theorem binary_simply_normal_iff_mean (x : ℝ) :
-    SimplyNormalIn 2 x ↔
-      Tendsto (fun N : ℕ => (∑ n ∈ range N, shift 2 x n) / N) atTop (𝓝 (1 / 2)) := by
-  rw [binary_simply_normal_iff_one]
-  constructor
-  · intro h
-    convert h.sub (tendsto_binary_boundary x) using 1
-    · ext N
-      rw [binary_one_freq_balance]
-      ring
-    · simp
-  · intro h
-    convert h.add (tendsto_binary_boundary x) using 1
-    · ext N
-      exact binary_one_freq_balance x N
-    · simp
+    let mean (N : ℕ) := (∑ n ∈ range N, shift 2 x n) / N
+    (SimplyNormalIn 2 x ↔ Tendsto mean atTop (𝓝 (1 / 2))) ∧
+      liminf (digitFreq 2 x 1) atTop = liminf mean atTop ∧
+      limsup (digitFreq 2 x 1) atTop = limsup mean atTop := by
+  dsimp only
+  let mean (N : ℕ) := (∑ n ∈ range N, shift 2 x n) / N
+  let boundary (N : ℕ) := (shift 2 x 0 - shift 2 x N) / N
+  change (SimplyNormalIn 2 x ↔ Tendsto mean atTop (𝓝 (1 / 2))) ∧
+    liminf (digitFreq 2 x 1) atTop = liminf mean atTop ∧
+    limsup (digitFreq 2 x 1) atTop = limsup mean atTop
+  have hboundary : Tendsto boundary atTop (𝓝 0) := tendsto_binary_boundary x
+  have hfreq : mean + boundary = digitFreq 2 x 1 :=
+    funext fun N => (binary_one_freq_balance x N).symm
+  have hmean : digitFreq 2 x 1 - boundary = mean := by rw [← hfreq, add_sub_cancel_right]
+  have hlo : IsBoundedUnder (· ≥ ·) atTop mean :=
+    isBoundedUnder_of_eventually_ge (Eventually.of_forall fun N =>
+      div_nonneg (sum_nonneg fun n _ => Int.fract_nonneg _) (Nat.cast_nonneg N))
+  have hhi : IsBoundedUnder (· ≤ ·) atTop mean := by
+    apply isBoundedUnder_of_eventually_le (a := 1)
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with N hN
+    apply (div_le_one (by exact_mod_cast hN)).2
+    calc
+      ∑ n ∈ range N, shift 2 x n ≤ ∑ _n ∈ range N, (1 : ℝ) :=
+        sum_le_sum fun _ _ => (Int.fract_lt_one _).le
+      _ = N := by simp
+  have hbLo := hboundary.isBoundedUnder_ge
+  have hbHi := hboundary.isBoundedUnder_le
+  refine ⟨?_, ?_, ?_⟩
+  · rw [binary_simply_normal_iff_one]
+    constructor
+    · intro h
+      rw [← hmean]
+      simpa only [Pi.sub_def, sub_zero] using h.sub hboundary
+    · intro h
+      rw [← hfreq]
+      simpa only [Pi.add_def, add_zero] using h.add hboundary
+  · have lower := le_liminf_add hlo hhi hbLo hbHi.isCobounded_ge
+    have upper := liminf_add_le hbLo hbHi hlo hhi.isCobounded_ge
+    rw [hfreq, hboundary.liminf_eq, add_zero] at lower
+    rw [add_comm boundary mean, hfreq, hboundary.limsup_eq, zero_add] at upper
+    exact le_antisymm upper lower
+  · have lower := le_limsup_add hhi hlo.isCobounded_le hbHi hbLo
+    have upper := limsup_add_le hlo hhi hbLo.isCobounded_le hbHi
+    rw [hfreq, hboundary.liminf_eq, add_zero] at lower
+    rw [hfreq, hboundary.limsup_eq, add_zero] at upper
+    exact le_antisymm upper lower
 
 end DigitMeans
 
@@ -244,6 +283,8 @@ theorem log_rational_carry (n : ℕ) :
     linarith
   exact_mod_cast hh
 
+/-- Recover the positive wrap flag from a carry symbol other than one.
+A carry symbol of one leaves the flag unchanged. -/
 theorem log_carry_symbols {n : ℕ} (hn : 0 < n) :
     (logRationalCarry n = 1 → logWrap n = logWrap (n+1)) ∧
       (logRationalCarry n ≠ 1 → logWrap n = logRationalCarry n / 2) := by
@@ -263,6 +304,8 @@ theorem log_carry_symbols {n : ℕ} (hn : 0 < n) :
     simp [h0, h1, hd] at h ⊢
     omega
 
+/-- A finite run of carry symbols equal to one preserves the positive wrap
+flag, which is recovered from the terminal carry symbol. -/
 theorem log_carry_run_recovery {n L : ℕ} (hn : 0 < n)
     (hrun : ∀ j < L, logRationalCarry (n+j) = 1) (hend : logRationalCarry (n+L) ≠ 1) :
     logWrap n = logRationalCarry (n+L) / 2 := by
@@ -327,16 +370,21 @@ theorem reflected_carry_defect (u w : ℝ) :
   rw [fract_neg_with_boundary, fract_neg_with_boundary]
   ring
 
-/-- In a base-four block with low bit `e`, adding the block of `1/3`
-creates exactly `e` binary carries and leaves one binary 1. -/
+/-- In the abstract complementary-block model, the finite block value `1 + e`
+has one binary 1 and no carry out of the two-bit block. Identifying these
+blocks with the real factorial or square series is a paper step in Track A. -/
 theorem pair_complement_block (e : Fin 2) :
     (1 + e.val) / 2 + (1 + e.val) % 2 = 1 ∧
       (1 + e.val) / 2 = e.val ∧ (1 + e.val) / 4 = 0 := by
   decide +revert
 
+/-- The abstract sequence formed by adjoining each given bit to its complement. -/
 def pairBit (e : ℕ → Fin 2) (n : ℕ) : ℕ :=
   if n % 2 = 0 then (e (n/2)).val else 1 - (e (n/2)).val
 
+/-- The first `N` complete pairs of the abstract model contain exactly `N`
+ones. Applying this balance law to a real series requires identifying its
+greedy digits with the model. -/
 theorem pair_complement_prefix (e : ℕ → Fin 2) (N : ℕ) :
     ∑ n ∈ range (2*N), pairBit e n = N := by
   induction N with
@@ -348,7 +396,8 @@ theorem pair_complement_prefix (e : ℕ → Fin 2) (N : ℕ) :
     omega
 
 /-- Aligned complementary binary pairs force simple normality, including
-prefixes ending inside a pair. -/
+prefixes ending inside a pair. The hypothesis concerns the actual greedy digits
+of `x` and must be established separately for a specific real series. -/
 theorem pair_complement_simply_normal (x : ℝ)
     (hp : ∀ n, wordAt 2 1 x (2*n) + wordAt 2 1 x (2*n+1) = 1) :
     SimplyNormalIn 2 x := by
@@ -498,7 +547,9 @@ theorem block_coverage {ι : Type*} [DecidableEq ι] (blocks : Finset ι)
   rw [card_biUnion hdis]
   simp
 
-/-- Model discrepancies and indicator errors spend separate budgets on the covered set. -/
+/-- Model discrepancies and indicator errors spend separate budgets on the
+covered set. The finite inequality uses `b` only to set the target count
+`covered.card / b`, so it also holds at `b = 0` with the usual Lean division. -/
 theorem local_model_frequency_bounds {b N : ℕ} (hN : 0 < N)
     {covered : Finset ℕ} (hcovered : covered ⊆ range N)
     (actual model : ℕ → Prop) {B E : ℝ}
@@ -528,21 +579,16 @@ theorem local_model_frequency_bounds {b N : ℕ} (hN : 0 < N)
   · linarith [(abs_le.mp hB).1, (abs_le.mp hE).1, hrest.1]
   · linarith [(abs_le.mp hB).2, (abs_le.mp hE).2, hrest.2]
 
-theorem local_model_mismatch_budget (S : Finset ℕ) (actual model : ℕ → Prop)
-    [DecidablePred fun n => actual n ≠ model n] :
+open Classical in
+/-- The indicator error is bounded by the number of positions where the tests disagree. -/
+theorem local_model_mismatch_budget (S : Finset ℕ) (actual model : ℕ → Prop) :
     |∑ n ∈ S, (flag (actual n) - flag (model n))| ≤
-      ((S.filter fun n => actual n ≠ model n).card : ℝ) := by
-  classical
+      ((S.filter fun n => ¬ (actual n ↔ model n)).card : ℝ) := by
   refine (abs_sum_le_sum_abs _ _).trans ?_
   rw [card_filter, Nat.cast_sum]
   apply sum_le_sum
   intro n _
-  by_cases h : actual n = model n
-  · simp [h]
-  · have ha := flag_bounds (actual n)
-    have hm := flag_bounds (model n)
-    simpa [h] using (abs_le.mpr ⟨by linarith, by linarith⟩ :
-      |flag (actual n) - flag (model n)| ≤ 1)
+  by_cases ha : actual n <;> by_cases hm : model n <;> norm_num [flag, ha, hm]
 
 end LocalModels
 
@@ -574,7 +620,8 @@ theorem sliding_marginal_tendsto_zero (test : ℕ → Prop) :
 
 variable {b : ℕ}
 
-/-- A zero-margin residual on each interior slice. -/
+/-- The zero-margin residual on an interior slice of a table of radix `b`.
+In the order-extension formulas below this definition is used at radix `b+1`. -/
 noncomputable def centerTable (P : Fin b → Fin b → ℚ) (a c : Fin b) : ℚ :=
   P a c - (∑ j, P a j) / b - (∑ i, P i c) / b + (∑ i, ∑ j, P i j) / (b : ℚ)^2
 
@@ -649,12 +696,13 @@ noncomputable def marginCoordinates (b m : ℕ) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+/-- For radix `b+1`, each length-`m` interior slice has `b^2` free endpoint entries. -/
 theorem independent_order_extension_dimension (b m : ℕ) :
     Module.finrank ℚ (zeroMargins b m) = (b+1)^m * b^2 := by
   rw [(marginCoordinates b m).finrank_eq, Module.finrank_fintype_fun_eq_card]
   simp [pow_two]
 
-/-- Stability in the free endpoint entries, on the affine space of fixed marginals. -/
+/-- Stability in the free endpoint entries of a radix-`b+1` table with fixed marginals. -/
 theorem endpoint_contrast_stability {P : Fin (b+1) → Fin (b+1) → ℚ} {E : ℚ} (hb : 0 < b) (hE : 0 ≤ E)
     (h : ∀ i j : Fin b, |centerTable P i.succ j.succ| ≤ E) (a c : Fin (b+1)) :
     |centerTable P a c| ≤ (b : ℚ)^2 * E := by
@@ -771,6 +819,7 @@ section Contrasts
 /-- A rational centered digit indicator, with counting measure on the alphabet. -/
 def digitContrast {b : ℕ} (i a : Fin b) : ℚ := (if a = i then 1 else 0) - 1/(b : ℚ)
 
+/-- A centered digit contrast has zero sum over the alphabet of radix `b+1`. -/
 theorem digit_contrast_zero_mean {b : ℕ} (i : Fin (b+1)) :
     ∑ a, digitContrast i a = 0 := by
   classical
@@ -815,6 +864,8 @@ end Contrasts
 
 section Symmetry
 
+/-- A permutation that pairs each value with its complement forces a mean of
+one half on a nonempty finite index set. -/
 theorem complement_involution_pairing {ι : Type*} [Fintype ι] (e : Equiv.Perm ι)
     (u : ι → ℝ) (h : ∀ i, u (e i) = 1 - u i) :
     2 * ∑ i, u i = Fintype.card ι := by
@@ -846,6 +897,8 @@ theorem complemented_digit_counts (x : ℝ) (N : ℕ)
       ring
     _ = _ := by simp
 
+/-- An abstract bias-direction obstruction for a statistic reflected by
+`x ↦ 1 - x` on an admissible set. -/
 theorem complement_bias_direction_barrier (F : ℝ → ℝ) (ok : ℝ → Prop)
     (hF : ∀ x, F (1-x) = 1 - F x) (hok : ∀ x, ok x → ok (1-x)) {g : ℝ}
     (hupper : ∀ x, ok x → F x ≤ g) {x : ℝ} (hx : ok x) :
@@ -913,10 +966,39 @@ theorem odd_period_bias {T : ℕ} (hT : Odd T) (ones : ℕ) :
 
 def residueBit {q : ℕ} (r : ZMod q) : ℕ := if q ≤ 2*r.val then 1 else 0
 
+private theorem residue_shift {q : ℕ} [NeZero q] (a : ZMod q) (j : ℕ) :
+    shift 2 ((a.val : ℝ) / q) j = (((2 : ZMod q)^j * a).val : ℝ) / q := by
+  rw [shift, ← mul_div_assoc, ← Nat.cast_pow, ← Nat.cast_mul,
+    Int.fract_div_natCast_eq_div_natCast_mod, ← ZMod.val_natCast]
+  simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, ZMod.natCast_zmod_val]
+
+private theorem residue_digit {q : ℕ} [NeZero q] (a : ZMod q) (j : ℕ) :
+    wordAt 2 1 ((a.val : ℝ) / q) j = residueBit ((2 : ZMod q)^j * a) := by
+  let r := (2 : ZMod q)^j * a
+  rw [wordAt, pow_one, residue_shift]
+  change ⌊2 * ((r.val : ℝ) / q)⌋₊ = residueBit r
+  have hq : (0 : ℝ) < q := by exact_mod_cast NeZero.pos q
+  have hr : (r.val : ℝ) < q := by exact_mod_cast r.val_lt
+  have hlo : 0 ≤ 2 * ((r.val : ℝ) / q) := by positivity
+  have hhi : 2 * ((r.val : ℝ) / q) < 2 := by linarith [(div_lt_one hq).2 hr]
+  unfold residueBit
+  split_ifs with h
+  · apply (Nat.floor_eq_iff hlo).2
+    refine ⟨?_, by rwa [Nat.cast_one, one_add_one_eq_two]⟩
+    rw [Nat.cast_one, ← mul_div_assoc, le_div_iff₀ hq, one_mul]
+    exact_mod_cast h
+  · apply (Nat.floor_eq_iff hlo).2
+    refine ⟨by simpa using hlo, ?_⟩
+    rw [Nat.cast_zero, zero_add, ← mul_div_assoc, div_lt_iff₀ hq, one_mul]
+    exact_mod_cast Nat.lt_of_not_ge h
+
+/-- A modular half turn pairs each greedy binary digit of `a.val / q` with
+its complement `h` positions later. -/
 theorem cyclotomic_half_turn {q : ℕ} [NeZero q] (hodd : Odd q) (h : ℕ)
     (a : ZMod q) (hpow : (2 : ZMod q)^h = -1)
     (hn : ∀ j, (2 : ZMod q)^j * a ≠ 0) (j : ℕ) :
-    residueBit ((2 : ZMod q)^j*a) + residueBit ((2 : ZMod q)^(j+h)*a) = 1 := by
+    wordAt 2 1 ((a.val : ℝ) / q) j + wordAt 2 1 ((a.val : ℝ) / q) (j+h) = 1 := by
+  rw [residue_digit, residue_digit]
   let r := (2 : ZMod q)^j * a
   let : NeZero r := ⟨hn j⟩
   have hr : r.val < q := r.val_lt
@@ -928,16 +1010,23 @@ theorem cyclotomic_half_turn {q : ℕ} [NeZero q] (hodd : Odd q) (h : ℕ)
   obtain ⟨k,hk⟩ := hodd
   split_ifs <;> omega
 
+/-- The greedy binary digits of `a.val / q` repeat after `h+h` positions,
+with exactly `h` ones in the initial period. -/
 theorem cyclotomic_period_balance {q : ℕ} [NeZero q] (hodd : Odd q) (h : ℕ)
     (a : ZMod q) (hpow : (2 : ZMod q)^h = -1)
     (hn : ∀ j, (2 : ZMod q)^j * a ≠ 0) :
-    ∑ j ∈ range (h+h), residueBit ((2 : ZMod q)^j*a) = h := by
-  rw [sum_range_add, ← sum_add_distrib]
-  have hp : ∀ j, residueBit ((2 : ZMod q)^j*a) + residueBit ((2 : ZMod q)^(h+j)*a) = 1 := by
-    intro j
-    rw [add_comm h j]
-    exact cyclotomic_half_turn hodd h a hpow hn j
-  simp [hp]
+    (∑ j ∈ range (h+h), wordAt 2 1 ((a.val : ℝ) / q) j) = h ∧
+      ∀ j, wordAt 2 1 ((a.val : ℝ) / q) (j+(h+h)) = wordAt 2 1 ((a.val : ℝ) / q) j := by
+  have hp := cyclotomic_half_turn hodd h a hpow hn
+  constructor
+  · rw [sum_range_add, ← sum_add_distrib]
+    simp only [add_comm h, hp]
+    simp
+  · intro j
+    have hfirst := hp j
+    have hsecond := hp (j+h)
+    rw [Nat.add_assoc] at hsecond
+    omega
 
 end PeriodicModels
 
@@ -982,8 +1071,9 @@ theorem simultaneous_four_atom_seed_drop :
 
 def periodicPopcount (n w : ℕ) : ℕ := (Nat.digits 2 (w % (2^n-1))).sum
 
-/-- The two raw rows use the same spans and packet weights. Their periodic carries
-produce one-counts on opposite sides of half the period. -/
+/-- The period-five instance of the cap-two limitation. The two raw rows have
+equal spans and packet weights, but periodic carrying puts their one-counts
+on opposite sides of half the period. -/
 theorem cap_two_popcounts_insufficient :
     (Nat.digits 2 27).sum = 4 ∧ (Nat.digits 2 29).sum = 4 ∧
     (Nat.digits 2 16).sum = 1 ∧
@@ -992,27 +1082,16 @@ theorem cap_two_popcounts_insufficient :
     2 * periodicPopcount 5 (27+16) < 5 ∧ 5 < 2 * periodicPopcount 5 (29+16) := by
   decide +kernel
 
-/-- If consecutive record minima grow by at most a factor `R`, spanning
-a larger factor than `R^L` at a common active cutoff needs more than `L` groups. -/
-theorem variable_overlap_record_bound (start stop : ℕ → ℕ) (i L N R : ℕ)
-    (hstep : ∀ j < L, start (i+j+1) ≤ R * start (i+j))
-    (hactive : ∀ j ≤ L, start (i+j) ≤ N ∧ N < stop (i+j)) :
-    start (i+L) ≤ R^L * start i ∧
-      ((Ico i (i+L+1)).filter fun j => start j ≤ N ∧ N < stop j).card = L+1 := by
-  constructor
-  · induction L with
-    | zero => simp
-    | succ L ih =>
-      have ht := ih (fun j hj => hstep j (by omega)) (fun j hj => hactive j (by omega))
-      exact (hstep L (by omega)).trans (by rw [_root_.pow_succ', mul_assoc]; gcongr)
-  · have he : (Ico i (i+L+1)).filter (fun j => start j ≤ N ∧ N < stop j) = Ico i (i+L+1) := by
-      apply filter_eq_self.mpr
-      intro j hj
-      have hm := mem_Ico.mp hj
-      rw [← Nat.add_sub_of_le hm.1]
-      exact hactive (j-i) (by omega)
-    rw [he, Nat.card_Ico]
-    omega
+/-- If each successive record minimum is at most `R` times its predecessor,
+the minimum after `L` steps is at most `R^L` times the initial one. -/
+theorem variable_overlap_record_bound (start : ℕ → ℕ) (i L R : ℕ)
+    (hstep : ∀ j < L, start (i+j+1) ≤ R * start (i+j)) :
+    start (i+L) ≤ R^L * start i := by
+  induction L with
+  | zero => simp
+  | succ L ih =>
+    have ht := ih (fun j hj => hstep j (by omega))
+    exact (hstep L (by omega)).trans (by rw [_root_.pow_succ', mul_assoc]; gcongr)
 
 end PartitionBanks
 
@@ -1093,10 +1172,9 @@ theorem naf_digit_charges (x : ℝ) {n : ℕ} (h : nafRegion (shift 2 x n)) :
     · exact hz
     · exact (hlt.not_ge ((binary_digit_one_iff x (n+2)).1 ho)).elim
 
+open Classical in
 /-- An event charges each bit value at a distinct index in the next two positions. -/
-theorem naf_charging_bound (x : ℝ) (d : Fin 2) (N : ℕ)
-    [DecidablePred fun n => nafRegion (shift 2 x n)]
-    [DecidablePred fun n => wordAt 2 1 x n = d.val] :
+theorem naf_charging_bound (x : ℝ) (d : Fin 2) (N : ℕ) :
     ((range N).filter fun n => nafRegion (shift 2 x n)).card ≤
       ((range (N+2)).filter fun n => wordAt 2 1 x n = d.val).card := by
   classical
@@ -1178,8 +1256,9 @@ theorem relation_geometric_factor {K : Type*} [Field K] {b : ℕ} {z : K}
     rw [(hz.pow_eq_one_iff_dvd a).mpr ha, sub_self] at h
     exact (mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr hn)
 
-/-- Discrete factors of arbitrary finite support, after removing the nonzero
-continuous Fourier factor. -/
+/-- Algebraic vanishing criterion for a finite product of geometric sums at a
+primitive root, multiplied by a nonzero scalar. It supplies the discrete factor
+step of the paper's Fourier argument. -/
 theorem relation_fourier_divisibility {K : Type*} [Field K] {b : ℕ} {z c : K}
     (hz : IsPrimitiveRoot z b) (hb : 1 < b) (hc : c ≠ 0)
     {ι : Type*} (I : Finset ι) (width : ι → ℕ) :
@@ -1314,8 +1393,9 @@ theorem gould_height_divisibility {j e : ℕ} (hj : j ≠ 0) :
   rw [Nat.pow_dvd_iff_le_multiplicity (by decide : 3 ≠ 1) hpos,
     Nat.pow_dvd_iff_le_multiplicity (by decide : 2 ≠ 1) hj, he]
 
-/-- The two fine jumps in each Gould coarse cell lie strictly between the
-coarse right and left extrema. `D` is the coarse grid spacing. -/
+/-- The four fine-jump formulas lie strictly between the two coarse extrema
+when the grid spacing `D` is positive. Track G identifies these formulas
+with the Gould discrepancy law. -/
 theorem gould_discrepancy_cell {D : ℚ} (hD : 0 < D) (left : ℚ) :
     let right := left - D/2
     let values := [left - D/3, left - D/3 + D/4, left - 2*D/3 + D/4,
@@ -1344,8 +1424,9 @@ end ExactLaws
 
 section ClassicalCertificates
 
-/-- Change the odd common denominator from `q` to `q*s`, double the old
-residue, and add the cleared numerator of the entering Taylor term. -/
+/-- Change the common denominator from `q` to `q*s`, double the old residue,
+and add the cleared numerator of the entering Taylor term. The update is
+valid for arbitrary integer `q` and `s`. -/
 theorem odd_taylor_residue_update (q s old r term : ℤ)
     (hr : old ≡ r [ZMOD q]) :
     (2*s*old + term) % (q*s) = (2*s*r + term) % (q*s) := by
@@ -1357,6 +1438,8 @@ theorem odd_taylor_residue_update (q s old r term : ℤ)
     _ = 2*s*(r-old) := by ring
     _ = _ := by rw [hv]; ring
 
+/-- A real floor bound placing an approximate state in one of the two middle
+quarter cells. Applying it to greedy words requires a separate orbit identity. -/
 theorem taylor_transition_cylinder {x y ε : ℝ} (h : |x-y| ≤ ε)
     (hlo : 1/4 + ε ≤ y) (hhi : y < 3/4 - ε) :
     (1 : ℤ) ≤ ⌊4*x⌋ ∧ ⌊4*x⌋ ≤ 2 := by
@@ -1368,7 +1451,8 @@ theorem taylor_transition_cylinder {x y ε : ℝ} (h : |x-y| ≤ ε)
   · have ht : ⌊4*x⌋ < (3 : ℤ) := Int.floor_lt.mpr (by norm_num; linarith [hx.2])
     omega
 
-/-- A nonzero head on an odd-order residue orbit cannot meet its reflection. -/
+/-- A nonzero head on an odd-order residue orbit cannot meet its reflection.
+Track D supplies the odd-order criterion for the specified primes. -/
 theorem protected_prime_excludes_reflection {p : ℕ} [Fact p.Prime]
     (g A : ZMod p) (hA : A ≠ 0) (hp : (1 : ZMod p) ≠ -1)
     (horder : Odd (orderOf g)) (i j : ℕ) :
@@ -1383,6 +1467,9 @@ theorem protected_prime_excludes_reflection {p : ℕ} [Fact p.Prime]
     pow_orderOf_eq_one, one_pow, neg_one_mul] at hh
   exact hp hh
 
+/-- Distinct and nonreflected grid residues give distinct and noncomplementary
+rational floor values under the stated approximation bound. Their identification
+with particular greedy words is a separate step. -/
 theorem protected_grid_word_step {q u v : ℤ} (hq : 1 < q)
     (hd : ¬ u ≡ v [ZMOD q]) (hc : ¬ u ≡ -v [ZMOD q]) {x y ε δ : ℚ}
     (hx : |x-u/(q : ℚ)| ≤ ε) (hy : |y-v/(q : ℚ)| ≤ δ)
@@ -1468,9 +1555,9 @@ theorem positive_wrap_starts_separated {M H n m : ℕ} (hn : M ≤ n)
     exact hsecond.2.1)
   rcases hsecond.2.2 with he | he <;> have := hfirst.1 <;> omega
 
-/-- Finite episode bound with an `H`-digit guard beyond the prefix. -/
-theorem positive_wrap_episode_bound (M N H : ℕ) (hH : 2^H ≤ M+1)
-    [DecidablePred positiveWrapStart] :
+open Classical in
+/-- Finite positive-wrap episode bound with an `H`-digit guard beyond the prefix. -/
+theorem positive_wrap_episode_bound (M N H : ℕ) (hH : 2^H ≤ M+1) :
     H * ((Ico M (N+1)).filter positiveWrapStart).card ≤ N+H := by
   let S := (Ico M (N+1)).filter positiveWrapStart
   have hi (n : ℕ) (hn : n ∈ S) : M ≤ n ∧ n ≤ N ∧ positiveWrapStart n := by
@@ -1500,10 +1587,11 @@ theorem positive_wrap_episode_bound (M N H : ℕ) (hH : 2^H ≤ M+1)
     block_coverage S id (fun _ => H) hdis] at hb
   simpa [S, mul_comm] using hb
 
-/-- Count all positive starts through `N`, allowing the first `M`
-starts to contribute without a digit charge. -/
-theorem positive_wrap_total_bound (M N H : ℕ) (hH : 2^H ≤ M+2)
-    [DecidablePred positiveWrapStart] :
+open Classical in
+/-- Finite bound for all positive starts through `N`, charging at most `M`
+early starts separately. Track A derives the asymptotic positive-start estimate
+from the finite inequality. -/
+theorem positive_wrap_total_bound (M N H : ℕ) (hH : 2^H ≤ M+2) :
     H * ((Ico 1 (N+1)).filter positiveWrapStart).card ≤ H*M + N+H := by
   let early := (Ico 1 (M+1)).filter positiveWrapStart
   let late := (Ico (M+1) (N+1)).filter positiveWrapStart
