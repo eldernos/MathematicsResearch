@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 2840 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 350 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 411 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3104,6 +3104,74 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`geometric_cells_limsup`](../NormalityChecker/ResonantDensity.lean#L12) | Summing disjoint intervals from earlier scales improves the single-interval bound. |
 
 ## Signed expansions, exact discrepancy and symbolic spectra
+
+### ArithmeticSynthesis
+
+[`NormalityChecker/ArithmeticSynthesis.lean`](../NormalityChecker/ArithmeticSynthesis.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ArithmeticSynthesis.denominator_depth_add_integral`](../NormalityChecker/ArithmeticSynthesis.lean#L39) [GF-245](results.md#gf-245) [GF-248](results.md#gf-248) | Adding a rational integral at p preserves the reduced denominator depth at p. |
+| [`ArithmeticSynthesis.unfinished_odd_denominator`](../NormalityChecker/ArithmeticSynthesis.lean#L48) [GF-248](results.md#gf-248) | Subtracting any finite collection of completed dyadic groups preserves the whole odd part of the reduced prefix denominator. |
+| [`ArithmeticSynthesis.regrouping_conserves_odd_denominator`](../NormalityChecker/ArithmeticSynthesis.lean#L68) [GF-248](results.md#gf-248) | Regrouping completed dyadic sums on either side leaves the same odd denominator. |
+| [`ArithmeticSynthesis.dyadic_fermat_self_similarity`](../NormalityChecker/ArithmeticSynthesis.lean#L78) [GF-245](results.md#gf-245) | At an odd prime the scaled Taylor atom at pᵉm has the same residue as the unscaled atom at its prime-free index. |
+| [`ArithmeticSynthesis.group_binary_depth_le`](../NormalityChecker/ArithmeticSynthesis.lean#L118) [GF-245](results.md#gf-245) | The last reduced binary position of a dyadic group is at most its maximal native depth n + v₂(n). |
+| [`ArithmeticSynthesis.group_binary_depth_eq_of_unique`](../NormalityChecker/ArithmeticSynthesis.lean#L127) [GF-245](results.md#gf-245) | A unique deepest atom forces exactly that 2-depth, whether or not the sum has any odd denominator factors. |
+| [`ArithmeticSynthesis.factorial_top_gap_prime_support`](../NormalityChecker/ArithmeticSynthesis.lean#L202) [GF-247](results.md#gf-247) | If a radix-integral factorial group has top t, a prime outside the radix cannot divide any integer between the penultimate selected index and t. |
+| [`ArithmeticSynthesis.factorial_penultimate_prime_support`](../NormalityChecker/ArithmeticSynthesis.lean#L217) [GF-247](results.md#gf-247) | A prime dividing the penultimate native index can survive in the top two cofactors only through 1+b. |
+| [`ArithmeticSynthesis.factorial_consecutive_prime_support`](../NormalityChecker/ArithmeticSynthesis.lean#L245) [GF-247](results.md#gf-247) | For a b-integral group whose top index is t+1≥2, all prime factors of the consecutive integers t and t+1 divide b(b+1). |
+| [`ArithmeticSynthesis.word_count_le_states`](../NormalityChecker/ArithmeticSynthesis.lean#L267) [GF-254](results.md#gf-254) | Each length-k word of positive weight requires a distinct emitting state. |
+| [`ArithmeticSynthesis.pure_residue_word_ceiling`](../NormalityChecker/ArithmeticSynthesis.lean#L280) [GF-254](results.md#gf-254) | An unoriented d-state graph, including a pure residue cycle, needs d states to emit d different positive-mass words. |
+| [`ArithmeticSynthesis.oriented_residue_word_ceiling`](../NormalityChecker/ArithmeticSynthesis.lean#L287) [GF-254](results.md#gf-254) | The oriented grid has d+1 sites, because residue zero can approach either endpoint. |
+| [`ArithmeticSynthesis.sharp_oriented_word_uniformity`](../NormalityChecker/ArithmeticSynthesis.lean#L317) [GF-254](results.md#gf-254) | The sharp grid d=b^k-1 realizes order k with equal site weights. |
+| [`ArithmeticSynthesis.sharp_head_cycle`](../NormalityChecker/ArithmeticSynthesis.lean#L326) [GF-254](results.md#gf-254) | The normalized heads begin with −d and then d unit increments. |
+| [`ArithmeticSynthesis.theta_five_residues`](../NormalityChecker/ArithmeticSynthesis.lean#L348) [GF-254](results.md#gf-254) | The two alternating square heads give the same doubling orbit at d=5. |
+| [`ArithmeticSynthesis.theta_five_pairs`](../NormalityChecker/ArithmeticSynthesis.lean#L354) [GF-254](results.md#gf-254) | Each binary pair occurs once per four clock states of the theta orbit. |
+| [`ArithmeticSynthesis.theta_five_triples`](../NormalityChecker/ArithmeticSynthesis.lean#L360) [GF-254](results.md#gf-254) | The exact triple counts omit 000, 010, 101 and 111. |
+| [`ArithmeticSynthesis.theta_five_interval_discrepancy`](../NormalityChecker/ArithmeticSynthesis.lean#L373) [GF-254](results.md#gf-254) | The oriented-grid interval discrepancy is 8/20 = 2/5, attained by the closed interval spanning the four sites. |
+| [`ArithmeticSynthesis.euler_seventeen_head_weights`](../NormalityChecker/ArithmeticSynthesis.lean#L399) [GF-254](results.md#gf-254) | The head cycle closes after 34 pentagonal indices (68 exponents). |
+| [`ArithmeticSynthesis.euler_seventeen_pairs`](../NormalityChecker/ArithmeticSynthesis.lean#L409) [GF-254](results.md#gf-254) | Eight overlapping binary clocks give 204 hits in each pair bin out of 816. |
+| [`ArithmeticSynthesis.euler_seventeen_triples`](../NormalityChecker/ArithmeticSynthesis.lean#L415) [GF-254](results.md#gf-254) | The exact overlapping triple frequencies have denominator 204. |
+| [`ArithmeticSynthesis.euler_seventeen_aligned_quaternary`](../NormalityChecker/ArithmeticSynthesis.lean#L422) [GF-254](results.md#gf-254) | Four aligned base-four clocks give masses (29,22,22,29)/102. |
+| [`ArithmeticSynthesis.euler_seventeen_parameters`](../NormalityChecker/ArithmeticSynthesis.lean#L428) [GF-254](results.md#gf-254) | All permitted derivative orders and exponent stretches give the same head increments at modulus 17, including at nonunit exponents. |
+| [`ArithmeticSynthesis.triangular_pentagonal_heads`](../NormalityChecker/ArithmeticSynthesis.lean#L463) [GF-254](results.md#gf-254) | The triangular and Rogers–Fine recurrences close after twelve rows. |
+| [`ArithmeticSynthesis.triangular_pentagonal_joint_pairs`](../NormalityChecker/ArithmeticSynthesis.lean#L475) [GF-254](results.md#gf-254) | The clock-conditioned outer products give the binary joint masses (2,3,1,2)/8 with common grid weight 96. |
+| [`ArithmeticSynthesis.triangular_pentagonal_rectangle_discrepancy`](../NormalityChecker/ArithmeticSynthesis.lean#L492) [GF-254](results.md#gf-254) | The limiting rectangle formula on the oriented grid gives 486/864 = 9/16, attained by the deficit at the open unit square. |
+| [`ArithmeticSynthesis.pair_annihilator_cell_two`](../NormalityChecker/ArithmeticSynthesis.lean#L509) [GF-258](results.md#gf-258) | The primitive integer lattice generator in cell 2 is (1,2). |
+| [`ArithmeticSynthesis.pair_annihilator_cells_three_to_five`](../NormalityChecker/ArithmeticSynthesis.lean#L522) [GF-258](results.md#gf-258) | The primitive integer lattice generator in each of cells 3, 4 and 5 is (3,2). |
+| [`ArithmeticSynthesis.triple_cell_poles`](../NormalityChecker/ArithmeticSynthesis.lean#L538) [GF-258](results.md#gf-258) | The triple has successive pole values 2/35, 1/42 and 0 across its shell. |
+| [`ArithmeticSynthesis.cell_two_integral_packet`](../NormalityChecker/ArithmeticSynthesis.lean#L569) [GF-258](results.md#gf-258) | The two same-row atoms form an integer at the cell-2 entrance scale. |
+| [`ArithmeticSynthesis.cell_two_integral_prefix`](../NormalityChecker/ArithmeticSynthesis.lean#L578) [GF-258](results.md#gf-258) | Every prefix through the cell-2 entrance remains integral after shifting its combined two-ray sum anywhere deeper into the binary expansion. |
+| [`ArithmeticSynthesis.ternary_ray_tail_bound`](../NormalityChecker/ArithmeticSynthesis.lean#L763) [GF-258](results.md#gf-258) | In a gap, the positive tail is at most 2/3 of the distance between consecutive points of the shifted prefix grid. |
+| [`ArithmeticSynthesis.cell_two_ray_binary_digit_identity`](../NormalityChecker/ArithmeticSynthesis.lean#L789) [GF-258](results.md#gf-258) | The full rays T₁ and T₂ have complementary adjacent binary bits in cell 2, after its entrance. |
+| [`ArithmeticSynthesis.shifted_ray_packet_zero`](../NormalityChecker/ArithmeticSynthesis.lean#L804) [GF-258](results.md#gf-258) | At a J2 packet endpoint the scaled packet equals 3⁻⁽ⁱ⁺¹⁾, so the integer packet vanishes even though the fractional defect is positive. |
+| [`ArithmeticSynthesis.shifted_ray_atom_identity`](../NormalityChecker/ArithmeticSynthesis.lean#L819) [GF-258](results.md#gf-258) | Multiplication by 2/3 moves the i-th nonconstant T₁ term to the packet at 3^i-1. |
+| [`ArithmeticSynthesis.single_run_mass_extrema`](../NormalityChecker/ArithmeticSynthesis.lean#L845) [GF-258](results.md#gf-258) | The minimum and maximum occur at the start and end of the resonant run throughout the entire geometric shell. |
+| [`ArithmeticSynthesis.single_run_dimension_theta`](../NormalityChecker/ArithmeticSynthesis.lean#L899) [GF-258](results.md#gf-258) | The map θ(d)=d/(1-d) scales by p from the lower to the upper dimension for a single resonant run. |
+| [`ArithmeticSynthesis.first_pair_dimensions`](../NormalityChecker/ArithmeticSynthesis.lean#L911) [GF-258](results.md#gf-258) | The fixed-cell dimension formula for the run [2,3) yields (1/2,3/4). |
+| [`ArithmeticSynthesis.second_pair_dimensions`](../NormalityChecker/ArithmeticSynthesis.lean#L916) [GF-258](results.md#gf-258) | The fixed-cell dimension formula for the run [3,6) yields (1/4,1/2). |
+| [`ArithmeticSynthesis.triple_dimensions`](../NormalityChecker/ArithmeticSynthesis.lean#L921) [GF-258](results.md#gf-258) | The fixed-cell dimension formula for the run [84,105) yields (7/10,7/8). |
+| [`ArithmeticSynthesis.twelve_node_dyadic_product`](../NormalityChecker/ArithmeticSynthesis.lean#L943) [GF-249](results.md#gf-249) | The exact twelve-node rational product is 2. |
+| [`ArithmeticSynthesis.twelve_node_log_identity`](../NormalityChecker/ArithmeticSynthesis.lean#L951) [GF-249](results.md#gf-249) | Taking the real logarithm of the exact rational product gives log 2. |
+| [`ArithmeticSynthesis.twelve_node_first_moments`](../NormalityChecker/ArithmeticSynthesis.lean#L960) [GF-249](results.md#gf-249) | The seven longest first moments cancel exactly. |
+| [`ArithmeticSynthesis.twelve_node_cancelled_band`](../NormalityChecker/ArithmeticSynthesis.lean#L969) [GF-249](results.md#gf-249) | The reduced Taylor sum on 12n < p ≤ 24n is exactly zero before modular reduction. |
+| [`ArithmeticSynthesis.twelve_node_prime_band_cancellation`](../NormalityChecker/ArithmeticSynthesis.lean#L992) [GF-249](results.md#gf-249) | On the cancelled band every odd prime p is absent from the full reduced prefix denominator. |
+| [`ArithmeticSynthesis.twelve_node_short_band_tail`](../NormalityChecker/ArithmeticSynthesis.lean#L1026) [GF-249](results.md#gf-249) | These are exactly the integer cutoffs allowed by precision 10. |
+| [`ArithmeticSynthesis.twelve_node_short_band_positive`](../NormalityChecker/ArithmeticSynthesis.lean#L1053) [GF-249](results.md#gf-249) | Every band meeting the twelve minimal cutoffs has a positive real Taylor value. |
+| [`ArithmeticSynthesis.shallow_longest_tie_nonzero`](../NormalityChecker/ArithmeticSynthesis.lean#L1088) [GF-249](results.md#gf-249) | The shallow nodes cannot cancel on a nonempty longest tie. |
+| [`ArithmeticSynthesis.twelve_node_zero_tie_depth_lower`](../NormalityChecker/ArithmeticSynthesis.lean#L1122) [GF-249](results.md#gf-249) | If a nonempty longest tie has zero first moment and length at least 1/5, its maximal binary clearing slope is at least 8/5. |
+| [`ArithmeticSynthesis.twelve_node_schedule_certificate`](../NormalityChecker/ArithmeticSynthesis.lean#L1148) [GF-249](results.md#gf-249) | The maximal depth per step is 192, with a nonzero sum of endpoint coefficients at that depth. |
+| [`ArithmeticSynthesis.twelve_node_normalized_rates`](../NormalityChecker/ArithmeticSynthesis.lean#L1159) [GF-249](results.md#gf-249) | Normalize the largest cutoff below the longest band and the maximal nominal depth by the precision slope 120 from `twelve_node_schedule_certificate`. |
+| [`ArithmeticSynthesis.packed_carry_decomposition`](../NormalityChecker/ArithmeticSynthesis.lean#L1174) [GF-253](results.md#gf-253) | The packed carry splits into the raw quotient and the correction from the packed residue plus the incoming carry. |
+| [`ArithmeticSynthesis.packed_carry_threshold`](../NormalityChecker/ArithmeticSynthesis.lean#L1183) [GF-253](results.md#gf-253) | The phase-boundary carry survives exactly when the incoming carry reaches the distance from the residue to the next multiple. |
+| [`ArithmeticSynthesis.discrete_boundary_flux`](../NormalityChecker/ArithmeticSynthesis.lean#L1196) [GF-252](results.md#gf-252) | Discrete summation by parts with the final flux retained explicitly. |
+| [`ArithmeticSynthesis.source_boundary_flux`](../NormalityChecker/ArithmeticSynthesis.lean#L1214) [GF-252](results.md#gf-252) | For finitely many signed sources, the change in weighted columns is the flux paired with the discrete derivative of the profile. |
+| [`ArithmeticSynthesis.source_disjoint_matching_bound`](../NormalityChecker/ArithmeticSynthesis.lean#L1249) [GF-252](results.md#gf-252) | Each pair in a source-disjoint matching can spend its guaranteed credit once. |
+| [`ArithmeticSynthesis.divisor_count_second_difference`](../NormalityChecker/ArithmeticSynthesis.lean#L1264) [GF-252](results.md#gf-252) | The second backward difference of the local divisor-count factor is supported just at valuation zero. |
+| [`ArithmeticSynthesis.divisor_difference_local_product`](../NormalityChecker/ArithmeticSynthesis.lean#L1270) [GF-252](results.md#gf-252) | Taking a second backward difference at each chosen prime replaces its local divisor-count factor by the corresponding coprimality test. |
+| [`ArithmeticSynthesis.finite_euler_product_bound`](../NormalityChecker/ArithmeticSynthesis.lean#L1284) [GF-252](results.md#gf-252) | A finite product of nonnegative local excess factors is at most the reciprocal of one minus the sum of the excesses. |
+| [`ArithmeticSynthesis.divisor_difference_binary_bound`](../NormalityChecker/ArithmeticSynthesis.lean#L1308) [GF-252](results.md#gf-252) | The paper's local excess bound `(9 / 4) * (7 / 50)` and support density bound `1 / 3` give a unit budget strictly below binary uniformity. |
+| [`ArithmeticSynthesis.divisor_difference_finite_product_binary_bound`](../NormalityChecker/ArithmeticSynthesis.lean#L1319) [GF-252](results.md#gf-252) | Apply the binary budget to a finite product whose total excess satisfies the paper's majorant. |
 
 ### CarryClosure
 
