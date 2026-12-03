@@ -61,12 +61,15 @@ def logMoment {n : ℕ} (rows : Fin n → LogRow) (h j : ℕ) : ℚ :=
   ∑ i, if (rows i).cutoff = h then (rows i).weight * (rows i).argument ^ j else 0
 
 set_option maxRecDepth 8192 in
+/-- The 24-row weighted product gives the exact logarithm identity for ln 2. -/
 theorem log_twenty_four_product : logProduct logRows24 = 2 := by
   decide +kernel
 
+/-- The ten-row representation with coefficient height 342 has product two. -/
 theorem log_height_342_product : logProduct logRows342 = 2 := by
   decide +kernel
 
+/-- The thirteen-row representation with coefficient height 264 has product two. -/
 theorem log_height_264_product : logProduct logRows264 = 2 := by
   decide +kernel
 
@@ -76,12 +79,15 @@ set_option maxHeartbeats 1000000 in
 theorem log_crossing_product : logProduct logRowsCrossing = 2 ^ (16 : ℕ) := by
   decide +kernel
 
+/-- The first moment cancels in the upper Taylor band of the 24-row identity. -/
 theorem log_twenty_four_top_moment : logMoment logRows24 2 1 = 0 := by
   decide +kernel
 
+/-- The first moment cancels in the upper Taylor band of the height-342 identity. -/
 theorem log_height_342_top_moment : logMoment logRows342 2 1 = 0 := by
   decide +kernel
 
+/-- The first moment cancels in the upper Taylor band of the height-264 identity. -/
 theorem log_height_264_top_moment : logMoment logRows264 2 1 = 0 := by
   decide +kernel
 
@@ -90,31 +96,44 @@ theorem log_crossing_top_moments :
     logMoment logRowsCrossing 24 1 = 0 ∧ logMoment logRowsCrossing 24 2 = 0 := by
   decide +kernel
 
-/-- The crossing witness meets precision 120 at clearing budget 192. -/
+/-- The crossing rows have power-of-two denominators and maximal clearing cost 192.
+The termwise precision bound is attained at the row with argument −1/4096 and cutoff 10. -/
 theorem log_crossing_schedule_certificate :
     (∀ i, (2 : ℚ) ^ (120 : ℕ) * |(logRowsCrossing i).argument| ^ (logRowsCrossing i).cutoff ≤ 1) ∧
-      univ.sup (fun i => (logRowsCrossing i).cutoff * Nat.log 2 (logRowsCrossing i).argument.den) =
-        192 := by
+      univ.sup (fun i => (logRowsCrossing i).cutoff * Nat.log 2 (logRowsCrossing i).argument.den) = 192 ∧
+      (∀ i, 2 ^ Nat.log 2 (logRowsCrossing i).argument.den = (logRowsCrossing i).argument.den) ∧
+      (∃ i, (2 : ℚ) ^ (120 : ℕ) * |(logRowsCrossing i).argument| ^ (logRowsCrossing i).cutoff = 1) := by
   decide +kernel
 
+/-- The Gaussian integer product underlying the arctangent addition identity. -/
 theorem gaussian_arctan_product :
     (3 + Complex.I) * (7 + Complex.I) = 10 * (2 + Complex.I) := by
   apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]
 
+/-- The arctangent of one half splits into terms of smaller Taylor argument. -/
 theorem arctan_half_addition :
     Real.arctan (1/2) = Real.arctan (1/3) + Real.arctan (1/7) := by
   rw [Real.arctan_add (by norm_num : (1/3 : ℝ) * (1/7) < 1)]
   congr 1
   norm_num
 
+/-- A rational upper bound for the logarithm appearing in the combined rate. -/
 theorem log_two_rational_upper : Real.log 2 < 693148 / 1000000 := by
   linarith [Real.log_two_lt_d9]
 
+/-- Numerical comparisons used in the rate deduction for `logRows24`. The paper proof
+gives precision slope 14, odd-denominator mass 1, and unshifted reduced binary depth
+limsup 22, so the shifted coordinates are 1/14 and (22 − 14)/14 = 4/7. The odd-mass
+deduction uses the prime number theorem. -/
 theorem log_twenty_four_rate :
     (1/14 : ℝ) + (4/7) * Real.log 2 < 1/2 ∧
       (1/14 : ℚ) < 1/10 ∧ (4/7 : ℚ) < 3/5 := by
   exact ⟨by linarith [log_two_rational_upper], by norm_num, by norm_num⟩
 
+/-- Numerical bound used in the rate deduction for `logRowsCrossing`. The paper proof
+uses precision slope 120, odd-denominator mass 10, and termwise clearing slope 192,
+yielding shifted coordinates 10/120 and (192 − 120)/120. It uses the prime number
+theorem for the odd mass. -/
 theorem log_crossing_rate : (1/12 : ℝ) + (3/5) * Real.log 2 < 1/2 := by
   linarith [log_two_rational_upper]
 
@@ -136,6 +155,7 @@ def band191List : List BandNode :=
 /-- The unpruned dyadic alphabet at precision 120 and clearing budget 191. -/
 def band191Alphabet : Finset BandNode := band191List.toFinset
 
+/-- The full dyadic alphabet has 264 columns before any restriction on the weights. -/
 theorem band191_alphabet_card : band191Alphabet.card = 264 := by decide +kernel
 
 /-- Membership after taking the h-th root of the termwise precision bound. -/
@@ -186,6 +206,20 @@ theorem band191_precision_iff {h k j : ℕ} (hh : h = 24 ∨ h = 10) (hj : 0 < j
     rw [show (2 : ℕ) ^ k = 2 ^ (120 / h) * 2 ^ (k - 120 / h) by
       rw [← pow_add, Nat.add_sub_of_le hk]]
     exact Nat.mul_le_mul_left _ hj'
+
+/-- The budget-191 alphabet consists exactly of the reduced dyadic nodes at cutoffs
+24 and 10 satisfying the original termwise clearing and precision tests. -/
+theorem band191_alphabet_mem_iff_precision (h k : ℕ) (j : ℤ) :
+    (h, k, j) ∈ band191Alphabet ↔
+      (h = 24 ∨ h = 10) ∧ k * h ≤ 191 ∧ j.natAbs % 2 = 1 ∧
+        2 ^ (120 : ℕ) * j.natAbs ^ h ≤ (2 ^ k) ^ h := by
+  rw [band191_alphabet_mem]
+  constructor
+  · rintro ⟨hh, hk, hmin, hj, hmax⟩
+    exact ⟨hh, hk, hj, (band191_precision_iff hh (by omega)).mpr ⟨hmin, hmax⟩⟩
+  · rintro ⟨hh, hk, hj, hp⟩
+    obtain ⟨hmin, hmax⟩ := (band191_precision_iff hh (by omega)).mp hp
+    exact ⟨hh, hk, hmin, hj, hmax⟩
 
 def band191Numerator (node : BandNode) : ℕ :=
   ((2 : ℤ) ^ node.2.1 + node.2.2).toNat
@@ -330,8 +364,12 @@ theorem band191_dual_normalized (node : BandNode) (hn : node ∈ band191Alphabet
   · rw [hs, band191_dual_target]
     norm_num
 
-/-- No rational weight vector can satisfy the valuation equations for ln 2
-and cancel the top band at clearing budget 191. -/
+/-- At precision 120 and budget 191, no rational weights on the dyadic alphabet with
+cutoffs 24 and 10 can satisfy the valuation equations for ln 2 and cancel the first
+moment on (12, 24]. The (10, 12] row has dual weight zero. The valuation equations
+are indexed by all naturals because both sides vanish off the primes. Exclusion at
+smaller budgets follows by alphabet inclusion in the paper proof. The crossing
+table supplies the separate finite certificate at budget 192. -/
 theorem band191_infeasible (a : BandNode → ℚ)
     (hv : ∀ p : ℕ, ∑ node ∈ band191Alphabet, a node * band191Valuation p node =
       if p = 2 then 1 else 0)
@@ -444,6 +482,7 @@ theorem same_side_floor_disagreement (x R₁ R₂ : ℝ)
   rw [floor_sub_unit x R₂ h₀ (h₂.trans h₁), floor_sub_unit x R₁ (h₀.trans h₂) h₁]
   ring
 
+/-- The same-side floors differ precisely on the half-open interval between the shifts. -/
 theorem same_side_floor_disagreement_iff (x R₁ R₂ : ℝ)
     (h₀ : 0 ≤ R₂) (h₂ : R₂ ≤ R₁) (h₁ : R₁ ≤ 1) :
     ⌊x - R₂⌋ - ⌊x - R₁⌋ = 1 ↔ R₂ ≤ Int.fract x ∧ Int.fract x < R₁ := by
@@ -459,6 +498,7 @@ theorem straddling_floor_disagreement (x lower upper : ℝ)
   rw [floor_add_unit x upper hu (by linarith), floor_sub_unit x lower hl (by linarith)]
   ring
 
+/-- The straddling floors agree precisely between the two boundary strips. -/
 theorem straddling_floor_agreement_iff (x lower upper : ℝ)
     (hl : 0 ≤ lower) (hu : 0 ≤ upper) (h : lower + upper ≤ 1) :
     ⌊x + upper⌋ = ⌊x - lower⌋ ↔ lower ≤ Int.fract x ∧ Int.fract x < 1 - upper := by
@@ -545,6 +585,7 @@ theorem two_approximant_lcm_bound {Q₁ Q₂ D : ℕ} (h₁ : 0 < Q₁) (h₂ : 
     rw [abs_sub_comm ((a₁ : ℝ) / Q₁) x] at ht
     linarith
 
+/-- The two-approximant exclusion radius is positive exactly when both lcm tests pass. -/
 theorem lcm_exclusion_threshold {Q₁ Q₂ D : ℕ} (h₁ : 0 < Q₁) (h₂ : 0 < Q₂)
     (hD : 0 < D) (ε₁ ε₂ : ℝ) :
     0 < min (1 / (Q₁.lcm D : ℝ) - ε₁) (1 / (Q₂.lcm D : ℝ) - ε₂) ↔
@@ -630,13 +671,19 @@ private theorem leading_digit_bounds {p w : ℕ} (hp : 1 < p) (hw : w ≠ 0) :
   · rw [Nat.div_lt_iff_lt_mul hpos, ← pow_succ']
     exact Nat.lt_pow_succ_log_self hp w
 
-/-- Every binary full-head cell has zero 3-valuation after normalization. -/
+private theorem head_unit_valuation {p : ℕ} {head : ℤ} (h : ¬ (p : ℤ) ∣ head) :
+    ¬ (p : ℤ) ∣ head ∧ head ≠ 0 ∧ head.natAbs.factorization p = 0 :=
+  ⟨h, fun he => h (he ▸ dvd_zero _),
+    Nat.factorization_eq_zero_of_not_dvd (by simpa only [← Int.natCast_dvd] using h)⟩
+
+/-- The normalized binary full head (K = 0, 1 ≤ S ≤ w) is a nonzero 3-adic unit
+for any common multiple D of the retained indices coprime to 3. -/
 theorem binary_full_head_zero_valuation {S w D : ℕ} (hS : 1 ≤ S) (hw : S ≤ w)
     (hD : ¬ 3 ∣ D) (hdiv : ∀ m ∈ (Icc 1 S).filter (fun m => ¬ 3 ∣ m), m ∣ D) :
-    (normalizedHead 3 w D ((Icc 1 S).filter (fun m => ¬ 3 ∣ m))
-      (fun m => (-1) ^ m)).natAbs.factorization 3 = 0 := by
-  apply Nat.factorization_eq_zero_of_not_dvd
-  rw [← Int.natCast_dvd, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    let head := normalizedHead 3 w D ((Icc 1 S).filter (fun m => ¬ 3 ∣ m)) (fun m => (-1) ^ m)
+    ¬ (3 : ℤ) ∣ head ∧ head ≠ 0 ∧ head.natAbs.factorization 3 = 0 := by
+  apply head_unit_valuation
+  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
   have hw₀ : w ≠ 0 := by omega
   rw [normalized_head_cast _ _ hD hdiv
     (fun m hm => (mem_Icc.mp (mem_filter.mp hm).1).1)
@@ -653,14 +700,16 @@ theorem binary_full_head_zero_valuation {S w D : ℕ} (hS : 1 ≤ S) (hw : S ≤
   exact binary_full_head_residue_unit _ ((ZMod.natCast_eq_zero_iff D 3).not.mpr hD)
     (r := r) (le_min hS hr₀) ((min_le_right _ _).trans_lt hr₁)
 
-/-- Every ternary full-head cell has zero 5-valuation after normalization. -/
+/-- The normalized ternary full head (K = 0, 1 ≤ S ≤ w) is a nonzero 5-adic unit
+for any common multiple D of the retained indices coprime to 5. -/
 theorem ternary_full_head_zero_valuation {S w D : ℕ} (hS : 1 ≤ S) (hw : S ≤ w)
     (hD : ¬ 5 ∣ D)
     (hdiv : ∀ m ∈ (Icc 1 S).filter (fun m => m % 2 = 1 ∧ ¬ 5 ∣ m), m ∣ D) :
-    (normalizedHead 5 w D ((Icc 1 S).filter (fun m => m % 2 = 1 ∧ ¬ 5 ∣ m))
-      (fun m => 2 * (-1) ^ ((m - 1) / 2))).natAbs.factorization 5 = 0 := by
-  apply Nat.factorization_eq_zero_of_not_dvd
-  rw [← Int.natCast_dvd, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    let head := normalizedHead 5 w D ((Icc 1 S).filter (fun m => m % 2 = 1 ∧ ¬ 5 ∣ m))
+      (fun m => 2 * (-1) ^ ((m - 1) / 2))
+    ¬ (5 : ℤ) ∣ head ∧ head ≠ 0 ∧ head.natAbs.factorization 5 = 0 := by
+  apply head_unit_valuation
+  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
   have hw₀ : w ≠ 0 := by omega
   rw [normalized_head_cast _ _ hD hdiv
     (fun m hm => (mem_Icc.mp (mem_filter.mp hm).1).1)
@@ -677,8 +726,9 @@ theorem ternary_full_head_zero_valuation {S w D : ℕ} (hS : 1 ≤ S) (hw : S �
   exact ternary_full_head_residue_unit _ ((ZMod.natCast_eq_zero_iff D 5).not.mpr hD)
     (r := r) (le_min hS hr₀) ((min_le_right _ _).trans_lt hr₁)
 
-/-- A unit-frequency coset sum over the order-p kernel is a complete
-geometric sum with nontrivial ratio. -/
+/-- A complete geometric sum with a nontrivial p-th root of unity vanishes.
+In the paper's kernel argument the primitive additive frequency supplies the
+nontrivial ratio ζ. -/
 theorem kernel_coset_sum_zero {K : Type*} [Field K] (p : ℕ) (a ζ : K)
     (hζ : ζ ^ p = 1) (hne : ζ ≠ 1) :
     ∑ w ∈ range p, a * ζ ^ w = 0 := by
@@ -693,31 +743,42 @@ section DyadicGroups
 
 open JointArithmeticFrontiers
 
+/-- The nine logarithm indices of the group with maximum index 91. -/
 def group91 : Finset ℕ := {3, 6, 7, 9, 10, 52, 78, 90, 91}
 
+/-- The logarithm indices of the group with maximum index 171. -/
 def group171 : Finset ℕ := {3, 6, 9, 15, 17, 18, 38, 51, 114, 170, 171}
 
+/-- The logarithm indices of the group with maximum index 715. -/
 def group715 : Finset ℕ := {7, 11, 14, 17, 22, 26, 33, 39, 55, 71, 213, 284, 355, 426, 710, 714, 715}
 
-/-- The nine-term group refutes the lower bound of its maximum index on
-the reduced binary denominator position. -/
+/-- The sum over `group91` clears at bit 88, three bits below its maximal native depth.
+The paper separately treats embedding this group in a positive dyadic partition. -/
 theorem group91_denominator_drop :
-    (∑ n ∈ group91, dyadicLogTerm n) = (0xbb31931931931e1de1def : ℚ) / 2 ^ (88 : ℕ) ∧
-      (∑ n ∈ group91, dyadicLogTerm n).den = 2 ^ 88 ∧ group91.sup id = 91 ∧ 88 < 91 := by
+    let total := ∑ n ∈ group91, dyadicLogTerm n
+    let depth := group91.sup (fun n => n + n.factorization 2)
+    total = (0xbb31931931931e1de1def : ℚ) / 2 ^ (88 : ℕ) ∧
+      total.den = 2 ^ 88 ∧ group91.sup id = 91 ∧ depth = 91 ∧
+      depth - Nat.log 2 total.den = 3 := by
   decide +kernel
 
+/-- The sum over `group171` clears at bit 163, eight bits below its maximal native depth. -/
 theorem group171_denominator_drop :
-    (∑ n ∈ group171, dyadicLogTerm n) = (0x5b1ddb8631b31f6bc598af23e986bc9d2ce508f7 : ℚ) / 2 ^ (163 : ℕ) ∧
-      (∑ n ∈ group171, dyadicLogTerm n).den = 2 ^ 163 ∧ group171.sup id = 171 ∧
-      171 - 163 = (8 : ℕ) := by
+    let total := ∑ n ∈ group171, dyadicLogTerm n
+    let depth := group171.sup (fun n => n + n.factorization 2)
+    total = (0x5b1ddb8631b31f6bc598af23e986bc9d2ce508f7 : ℚ) / 2 ^ (163 : ℕ) ∧
+      total.den = 2 ^ 163 ∧ group171.sup id = 171 ∧ depth = 171 ∧
+      depth - Nat.log 2 total.den = 8 := by
   decide +kernel
 
+/-- The sum over `group715` clears at bit 702, thirteen bits below its maximal native depth. -/
 theorem group715_denominator_drop :
-    (∑ n ∈ group715, dyadicLogTerm n) =
+    let total := ∑ n ∈ group715, dyadicLogTerm n
+    let depth := group715.sup (fun n => n + n.factorization 2)
+    total =
       (0x13178a65ce51655c49e16d538cdbca35570978893026430ac8300a3c552df6d7a34fac0e7f336aeea5d08ba821b47fa9148a264b47a59577e7240e074385ab7be6b1b63f32341dc315a1dbff03ddf67e217c8e8522168d : ℚ) /
-        2 ^ (702 : ℕ) ∧
-      (∑ n ∈ group715, dyadicLogTerm n).den = 2 ^ 702 ∧ group715.sup id = 715 ∧
-      715 - 702 = (13 : ℕ) := by
+        2 ^ (702 : ℕ) ∧ total.den = 2 ^ 702 ∧ group715.sup id = 715 ∧ depth = 715 ∧
+      depth - Nat.log 2 total.den = 13 := by
   decide +kernel
 
 /-- A rational lies on some binary grid exactly when it is dyadic. -/
@@ -805,6 +866,7 @@ theorem two_term_dyadic_criterion {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
     refine (two_grid_terms_criterion hdb hda hcb hca h).trans ?_
     constructor <;> rintro ⟨he, hd⟩ <;> exact ⟨he.symm, by simpa [he] using hd⟩
 
+/-- Odd part 15 fails the divisibility test for a two-term dyadic group. -/
 theorem fifteen_not_dvd_two_pow_add_one (E : ℕ) : ¬ 15 ∣ 2 ^ E + 1 := by
   intro h
   have hval : (2 : ZMod 15) ^ E + 1 = 0 := by
@@ -815,6 +877,7 @@ theorem fifteen_not_dvd_two_pow_add_one (E : ℕ) : ¬ 15 ∣ 2 ^ E + 1 := by
   have ht : ∀ i : Fin 4, (2 : ZMod 15) ^ i.val + 1 ≠ 0 := by decide +kernel
   exact ht ⟨E % 4, Nat.mod_lt _ (by decide)⟩ hval
 
+/-- A prime congruent to seven modulo eight obstructs the two-term dyadic criterion. -/
 theorem seven_mod_eight_prime_not_dvd_two_pow_add_one {p : ℕ} [Fact p.Prime]
     (hp : p % 8 = 7) (E : ℕ) : ¬ p ∣ 2 ^ E + 1 := by
   have hp₂ : p ≠ 2 := by omega
@@ -855,6 +918,8 @@ theorem twice_factorization_le {n p : ℕ} (hn : n ≠ 0) (hp : p.Prime) :
   exact (hpow _).trans ((Nat.pow_le_pow_left hp.two_le _).trans
     (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) (Nat.ordProj_dvd n p)))
 
+/-- For polylogarithm order at most two, a prime dividing the numerator cannot
+contribute a pole through the index denominator. -/
 theorem low_order_polylog_no_pole {n p s u : ℕ} (hn : n ≠ 0) (hp : p.Prime)
     (hs : s ≤ 2) (hu : p ∣ u) :
     p ^ (s * n.factorization p) ∣ u ^ n := by
@@ -879,8 +944,9 @@ theorem unit_order_prime_lift {G H : Type*} [Group G] [Group H] [Finite G] [Fini
   rw [hs, Nat.mul_div_cancel_left _ ht] at he
   rw [hs, he, mul_comm]
 
-/-- A base of full unit order generates every unit at the current modulus.
-This is the cyclic-group step after lifting the order. -/
+/-- A base of full unit order generates every unit at the given nonzero modulus.
+The paper's prime-power construction combines this step with `unit_order_prime_lift`
+to establish the full-order hypothesis at each modulus. -/
 theorem unit_bank_generation {q : ℕ} [NeZero q] (g : (ZMod q)ˣ)
     (h : orderOf g = Nat.card ((ZMod q)ˣ)) :
     ∀ u : (ZMod q)ˣ, ∃ i : ℤ, g ^ i = u := by
@@ -943,14 +1009,17 @@ private theorem sternPair_snd (n : ℕ) : (sternPair n).2 = stern (n + 1) := by
       rw [sternPair_odd, show 2 * k + 1 + 1 = 2 * (k + 1) by omega]
       simpa [stern, sternPair_even] using h
 
+/-- The even-index recurrence for Stern's diatomic sequence. -/
 theorem stern_even (n : ℕ) : stern (2 * n) = stern n := by
   simp [stern, sternPair_even]
 
+/-- The odd-index recurrence adds the two neighboring Stern terms. -/
 theorem stern_odd (n : ℕ) : stern (2 * n + 1) = stern n + stern (n + 1) := by
   change (sternPair (2 * n + 1)).1 = _
   rw [sternPair_odd, sternPair_snd]
   rfl
 
+/-- The even-index prefix sum satisfies the Stern height recurrence. -/
 theorem stern_sum_even (n : ℕ) : sternSum (2 * n) = 3 * sternSum n + stern n := by
   induction n with
   | zero => simp [sternSum, stern_zero]
@@ -960,6 +1029,7 @@ theorem stern_sum_even (n : ℕ) : sternSum (2 * n) = 3 * sternSum n + stern n :
       sum_range_succ (n := 2 * n), sum_range_succ (n := n), ih, stern_even, stern_odd]
     omega
 
+/-- The odd-index prefix sum adds one more Stern term to the even-index sum. -/
 theorem stern_sum_odd (n : ℕ) : sternSum (2 * n + 1) = 3 * sternSum n + 2 * stern n := by
   rw [sternSum, sum_range_succ, ← sternSum, stern_sum_even, stern_even]
   omega
@@ -1007,6 +1077,7 @@ theorem stern_sum_mod_four_ne_three (n : ℕ) : sternSum n % 4 ≠ 3 := by
   rw [← ZMod.natCast_mod, he]
   rfl
 
+/-- The next Stern term determines the parity of the current prefix sum. -/
 theorem stern_sum_mod_two (n : ℕ) : sternSum n % 2 = (stern (n + 1) + 1) % 2 := by
   have h : ∀ a b h : ZMod 4, sternState4 a b h → h.val % 2 = (b.val + 1) % 2 := by
     decide +kernel
@@ -1014,6 +1085,7 @@ theorem stern_sum_mod_two (n : ℕ) : sternSum n % 2 = (stern (n + 1) + 1) % 2 :
   simp only [ZMod.val_natCast] at he
   omega
 
+/-- Reducing the two prefix-sum recurrences modulo three leaves only the current Stern term. -/
 theorem stern_sum_mod_three (n : ℕ) :
     sternSum (2 * n) % 3 = stern n % 3 ∧
       sternSum (2 * n + 1) % 3 = (2 * stern n) % 3 := by
@@ -1160,19 +1232,12 @@ private theorem uniform_four_bins_dvd {α : Type*} [Fintype α] (word : α → F
     simpa using (Finset.sum_card_fiberwise_eq_card_filter (univ : Finset α) univ word)
   exact ⟨c, by simpa [hc] using hsum.symm⟩
 
-/-- A closed six-row forcing block repeated seven times, with three radix
-rotations per row, cannot produce uniform pairs at denominator seven. -/
-theorem theta_seven_order_two_exclusion (word : Fin 42 × Fin 3 → Fin 4) :
-    ¬ ∃ c : ℕ, ∀ i, (univ.filter fun j => word j = i).card = c := by
-  intro h
-  have hfour := uniform_four_bins_dvd word h
-  norm_num at hfour
-
 /-- Signed Jacobi square increments at denominator seven, including the
 numerator multiplier and arbitrary dilation. -/
 def thetaSevenIncrement (a : ZMod 7) (h n : ℕ) : ZMod 7 :=
   a * 2 * (-1) ^ n * ((2 : ZMod 7) ^ (h * n ^ 2))⁻¹
 
+/-- The signed square increments repeat every six rows at denominator seven. -/
 theorem theta_seven_forcing_period (a : ZMod 7) (h : ℕ) :
     Function.Periodic (thetaSevenIncrement a h) 6 := by
   intro n
@@ -1201,6 +1266,27 @@ theorem theta_seven_head_cycle (a : ZMod 7) (h n : ℕ) :
   have he := hs 7
   simp only [show (↑(7 : ℕ) : ZMod 7) = 0 by decide, zero_mul] at he
   rw [he, add_zero]
+
+/-- The denominator-seven Jacobi head starts at −a before row zero. It closes
+after 42 rows and three doubling phases. Its 126 sites cannot have equal counts
+for the four pair labels, even when the label uses the sign of the next term
+to distinguish the two sides of zero. The paper supplies the transfer from
+this equally weighted clock table to limiting digit frequencies. -/
+theorem theta_seven_order_two_exclusion (a : ZMod 7) (h : ℕ)
+    (label : ZMod 7 → Bool → Fin 4) :
+    let site := fun (n t : ℕ) => (2 : ZMod 7) ^ t *
+      (-a + ∑ j ∈ range (n + 1), thetaSevenIncrement a h j)
+    (∀ n t, site (n + 42) (t + 3) = site n t) ∧
+      ¬ ∃ c : ℕ, ∀ i, (univ.filter fun j : Fin 42 × Fin 3 =>
+        label (site j.1 j.2) (j.1.val % 2 == 0) = i).card = c := by
+  dsimp only
+  constructor
+  · intro n t
+    rw [show n + 42 + 1 = n + 1 + 42 by omega, theta_seven_head_cycle, pow_add,
+      show (2 : ZMod 7) ^ 3 = 1 by decide, mul_one]
+  · intro hcounts
+    have hfour := uniform_four_bins_dvd _ hcounts
+    norm_num at hfour
 
 end Automata
 
@@ -1244,27 +1330,36 @@ theorem mark_one_clamp_dyadic (q q' j : ℤ) :
     omega
   · exact Or.inl rfl
 
-/-- The signed price vectors used by the octal and quaternary recodings. -/
+/-- In octal recoding the positive bit price is 2^i and the negative bit price
+is its complement modulo 7. -/
 def octalPrice (negative : Bool) : Fin 3 → ℕ :=
-  if negative then ![6, 5, 3] else ![1, 2, 4]
+  fun i => if negative then 7 - 2 ^ i.val else 2 ^ i.val
 
+/-- In quaternary recoding the positive bit price is 2^i and the negative bit price
+is its complement modulo 3. -/
 def quaternaryPrice (negative : Bool) : Fin 2 → ℕ :=
-  if negative then ![2, 1] else ![1, 2]
+  fun i => if negative then 3 - 2 ^ i.val else 2 ^ i.val
 
+/-- Replacing two equal-sign octal bit units by the next cyclic phase costs no more. -/
 theorem octal_cyclic_carry :
     ∀ (negative : Bool) (i : Fin 3), octalPrice negative (i + 1) ≤ 2 * octalPrice negative i := by
   decide +kernel
 
+/-- Replacing two equal-sign quaternary bit units by the next cyclic phase costs no more. -/
 theorem quaternary_cyclic_carry :
     ∀ (negative : Bool) (i : Fin 2),
       quaternaryPrice negative (i + 1) ≤ 2 * quaternaryPrice negative i := by
   decide +kernel
 
-/-- A strict saving at fixed signed residue is at least one modulus. -/
+/-- A strict saving at fixed signed residue requires a radix of at least two
+and saves at least one modulus. -/
 theorem carry_saving_ge_modulus {B old new : ℕ}
-    (h : old ≡ new [MOD B - 1]) (hlt : new < old) : B - 1 ≤ old - new := by
+    (h : old ≡ new [MOD B - 1]) (hlt : new < old) : 2 ≤ B ∧ B - 1 ≤ old - new := by
   have hd : B - 1 ∣ old - new := Nat.modEq_iff_dvd' hlt.le |>.mp h.symm
-  exact Nat.le_of_dvd (Nat.sub_pos_of_lt hlt) hd
+  refine ⟨?_, Nat.le_of_dvd (Nat.sub_pos_of_lt hlt) hd⟩
+  by_contra! hB
+  rw [show B - 1 = 0 by omega, zero_dvd_iff] at hd
+  omega
 
 /-- Each source contributes the change of its two endpoint indicators to
 the difference between actual and nominal block counts. -/
@@ -1279,30 +1374,38 @@ theorem block_count_boundary_flux {ι : Type*} (S : Finset ι) (u v : ι → ℤ
   intro i _
   split_ifs <;> omega
 
-/-- The p-th moment of the endpoint difference is controlled by the two
-boundary-flux moments. -/
+/-- The p-th moment of a difference is bounded by the individual moments with
+factor 2^(p − 1). -/
 theorem block_flux_power_bound {ι : Type*} (S : Finset ι) (F G : ι → ℝ) (p : ℕ) :
     ∑ i ∈ S, |F i - G i| ^ p ≤
-      2 ^ p * (∑ i ∈ S, (|F i| ^ p + |G i| ^ p)) := by
+      2 ^ (p - 1) * (∑ i ∈ S, (|F i| ^ p + |G i| ^ p)) := by
   rw [mul_sum]
   apply sum_le_sum
   intro i _
-  let M := max |F i| |G i|
-  have h : |F i - G i| ≤ 2 * M := by
-    have ht := abs_sub_le (F i) 0 (G i)
-    simp only [sub_zero, zero_sub, abs_neg] at ht
-    linarith [le_max_left |F i| |G i|, le_max_right |F i| |G i|]
+  have h : |F i - G i| ≤ |F i| + |G i| := by
+    simpa using abs_sub_le (F i) 0 (G i)
   calc
-    _ ≤ (2 * M) ^ p := pow_le_pow_left₀ (abs_nonneg _) h _
-    _ ≤ _ := by
-      rw [mul_pow]
-      gcongr
-      unfold M
-      rcases le_total |F i| |G i| with hh | hh
-      · rw [max_eq_right hh]
-        exact le_add_of_nonneg_left (by positivity)
-      · rw [max_eq_left hh]
-        exact le_add_of_nonneg_right (by positivity)
+    _ ≤ (|F i| + |G i|) ^ p := pow_le_pow_left₀ (abs_nonneg _) h _
+    _ ≤ _ := add_pow_le (abs_nonneg _) (abs_nonneg _) p
+
+/-- The p-th moment of actual minus nominal counts over any finite collection of
+blocks is bounded by the moments of their two boundary fluxes. -/
+theorem block_count_flux_power_bound {ι κ : Type*} (S : Finset ι) (blocks : Finset κ)
+    (u v : ι → ℤ) (a b : κ → ℤ) (hab : ∀ j ∈ blocks, a j ≤ b j) (p : ℕ) :
+    let count := fun (f : ι → ℤ) (j : κ) =>
+      ∑ i ∈ S, if a j < f i ∧ f i ≤ b j then (1 : ℤ) else 0
+    let flux := fun t : ℤ =>
+      ∑ i ∈ S, ((if v i ≤ t then (1 : ℤ) else 0) - if u i ≤ t then 1 else 0)
+    ∑ j ∈ blocks, |((count v j - count u j : ℤ) : ℝ)| ^ p ≤
+      2 ^ (p - 1) * (∑ j ∈ blocks, (|(flux (b j) : ℝ)| ^ p + |(flux (a j) : ℝ)| ^ p)) := by
+  intro count flux
+  calc
+    _ = ∑ j ∈ blocks, |(flux (b j) : ℝ) - (flux (a j) : ℝ)| ^ p := by
+      apply sum_congr rfl
+      intro j hj
+      rw [show count v j - count u j = flux (b j) - flux (a j) from
+        block_count_boundary_flux S u v _ _ (hab j hj), Int.cast_sub]
+    _ ≤ _ := block_flux_power_bound blocks _ _ p
 
 end Carry
 
