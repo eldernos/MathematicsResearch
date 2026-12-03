@@ -81,4 +81,4 @@ python papers/check_release.py --require-all # Verified source companions and SH
 git diff --check                             # clean
 ```
 
-The 15 released manuscripts in `papers/manifest.toml` are unaffected: no file in that manifest, no archived directory, no release tag and no `main` ref was touched, and `papers/manifest.toml` was not edited. The portal check linked `LEDGER.md` to the other files of this package; it was re-run after all files existed (see the commit message for the final result).
+The 15 released manuscripts in `papers/manifest.toml` are unaffected: no file in that manifest, no archived directory, no release tag and no `main` ref was touched, and `papers/manifest.toml` was not edited. The portal check linked `LEDGER.md` to the other files of this package; it was re-run after all files existed: `Portal verified: 443 registered results, 303 Markdown files, links, anchors, identifiers, topics and figures.` (no missing-path warning), `check_release.py --require-all` again verified 15 manuscripts, and `git diff --check` on the staged files was clean.
