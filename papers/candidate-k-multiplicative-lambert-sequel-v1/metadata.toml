@@ -10,7 +10,7 @@ contact = "https://github.com/eldernos/MathematicsResearch/issues"
 license = "CC-BY-4.0"
 msc_primary = "11K16"
 msc_secondary = ["11N37", "11N25", "11E25", "11A63", "11B85"]
-keywords = ["normal numbers", "extreme discrepancy", "multiplicative Lambert series", "radix dependence", "real Dirichlet characters", "short intervals", "disjunctive numbers", "theta series", "binary quadratic forms"]
+keywords = ["normal numbers", "extreme discrepancy", "multiplicative Lambert series", "radix dependence", "real Dirichlet characters", "short intervals", "disjunctive numbers", "theta series", "Euler's square"]
 registry_ids = ["GF-05", "GF-06", "GF-12", "GF-21", "GF-22", "GF-48", "GF-56"]
 barrier_ids = []
 # Sequel to Paper VI (06-multiplicative-lambert, alphaXiv record VI). Standalone: it does not replace or revise Paper VI.
@@ -27,22 +27,25 @@ that the extreme discrepancy D_N of ({2^n L_c}) satisfies 1 - D_N of order (log 
 replaced by an exact asymptotic law and its dependence on the radix. For a real nonprincipal Dirichlet character chi,
 1 - D_N(L_chi(b); b) = sup_x |D_N(x + L_chi(b); b) - D_N(x; b)| ~ (C_chi / (2 log b)) (log log N)/sqrt(log N) if b is a
 power of 2, and the constant is multiplied by 1 + log 2 for every other radix, so the leading constant is discontinuous
-across radices (C_chi is the Landau-Wirsing support constant; for chi_4 it is the Landau-Ramanujan constant). The general law
+across radices (C_chi is the Landau-Wirsing support constant; for chi_{-4} it is the Landau-Ramanujan constant). The general law
 is (kappa + delta log 2 * 1_{b not a power of 2}) C_c log log N / (log b (log N)^kappa), kappa = 1 - delta, up to a
-radix-dependent threshold delta*_b beyond which only two-sided bounds are proved. Window versions hold on moving windows
-[N, N+H) and almost all windows; Lambert series of Phi(1*chi) for odd-order characters are disjunctive in every radix and in
-windows; binary quadratic forms and Euler's square are treated by the same method. The finite discrepancy inequalities are
-verified in Lean 4; the analytic estimates are written proofs resting on named external theorems, which are listed and
-audited."""
+radix-dependent threshold delta*_b beyond which only two-sided bounds are proved. The window gap has the same order on every
+window N^a <= H <= N with a > 7/12 (a > 0.53 with Kumchev's theorem). For every nonprincipal Dirichlet character chi and every
+nonzero additive Phi, the Lambert series of Phi(1*chi) are disjunctive in every radix, and additivity of Phi cannot be dropped.
+The deficits of theta_3(1/2) and, granting the CM-eigenform property of eta(12 tau)^2, of Euler's square follow by the same
+method. Almost-all-window statements, exact window constants, odd-order windows, a zero-block barrier and binary quadratic
+forms are recorded only as companion statements with proof routes; they are not results of this paper. The finite
+discrepancy inequalities are verified in Lean 4; the analytic estimates are written proofs resting on named external
+theorems, which are listed and audited. All written proofs have been checked only by AI models."""
 
 [evidence]
 finite_inequalities = "Kernel-verified (NormalityChecker/SharpTranslation.lean, CoefficientTransfer.lean, RadixWidthLaw.lean, Phase18Synthetic.lean)"
 theorems_A_B = "Lean-supported paper proof (GF-05, GF-12, GF-21)"
-theorem_C_i = "Lean-supported paper proof (GF-48)"
-theorem_C_ii_iii = "Paper proof with External input (GF-56); route-only in this manuscript"
-theorem_D = "Paper proof with External input (GF-22, GF-48, GF-56); route-only for windows"
-theorem_E = "Paper proof with External input (GF-06); route-only"
-conditional = "Dirichlet GRH extensions; digit hypothesis (R_b) for odd radices beyond the threshold"
+theorem_C = "Lean-supported paper proof with External input (GF-48): window gap on all windows, a > 7/12"
+theorem_D = "Paper proof with External input (GF-22): disjunctivity in every radix; additivity necessary (full proofs in the paper)"
+theorem_E = "Paper proof with External input (GF-06): theta value; Euler's square granting the eta(12 tau)^2 CM-eigenform input"
+companion_statements = "Route-only (not claimed as results): almost-all windows, exact window constants, odd-order windows, zero-block barrier, binary quadratic forms (GF-56 and the pinned Phase 21-22, 25-26 notes)"
+conditional = "Dirichlet GRH extension of the window range (remark); digit hypothesis (R_b) for odd radices beyond the threshold (sketch in a remark)"
 finite_checks = "Finite certificate (independent_check.py): exact identities on finite ranges only"
 claim_map = "LEDGER.md"
 verification = "VERIFICATION.md"

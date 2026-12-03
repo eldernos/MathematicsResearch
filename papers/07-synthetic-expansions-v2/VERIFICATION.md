@@ -80,15 +80,13 @@ This draft did not rerun `lake build` and adds no Lean declaration.
 **Registry correspondence.**
 
 - Theorems A–C, E and Sections 2–8 carry the v1.0 identifiers [SY-01](../../docs/results.md#sy-01), [SY-02](../../docs/results.md#sy-02), [SY-03](../../docs/results.md#sy-03), SY-06, SY-07, SY-11, SY-13, SY-16, SY-19, [OP-08](../../docs/results.md#op-08), [OP-09](../../docs/results.md#op-09) and [OP-14](../../docs/results.md#op-14).
-- [GF-11](../../docs/results.md#gf-11) is Theorem 7.19. [GF-14](../../docs/results.md#gf-14) covers Proposition 7.17, Lemma 7.16, Theorems 7.18 and 7.20, Proposition 9.1 and Lemma 9.2. [GF-25](../../docs/results.md#gf-25) covers Lemma 2.7, Corollary 2.8 and Theorem 7.21. [GF-24](../../docs/results.md#gf-24) covers 9.3–9.10.
-- The Phase 23 material (Lemma 7.23, Theorem 7.24, Theorems 9.11–9.13, Propositions 9.14, 9.16–9.18, Lemma 9.15) comes from [`notes/phase23/nonlinear-multivariate-and-denser-mu.md`](../../notes/phase23/nonlinear-multivariate-and-denser-mu.md), which has **no registry entry yet**.
+- [GF-11](../../docs/results.md#gf-11) is Theorem 7.19. [GF-14](../../docs/results.md#gf-14) covers Proposition 7.17, Lemma 7.16, Theorems 7.18 and 7.20, Proposition 9.1 and Lemma 9.2. [GF-25](../../docs/results.md#gf-25) covers Lemma 2.7, Corollary 2.8 and Theorem 7.21. [GF-24](../../docs/results.md#gf-24) covers 9.3–9.10. ([GF-10](../../docs/results.md#gf-10) and [GF-15](../../docs/results.md#gf-15), all-prime polynomial normality, moved to Paper XII with the split and are not registry identifiers of this paper.)
+- The Phase 23 material (Lemma 7.23, Theorem 7.24, Theorems 9.11–9.13, Propositions 9.14, 9.16–9.18, Lemma 9.15) comes from [`notes/phase23/nonlinear-multivariate-and-denser-mu.md`](../../notes/phase23/nonlinear-multivariate-and-denser-mu.md) and is registered as [GF-33](../../docs/results.md#gf-33): the irrationality of $C_s(2)^2$ with the innovation and packet-barrier laws, and the full-range multivariate effective rate for $d\ge r+1$. The all-prime $\mu=2$ constructions that GF-33 also lists belong to Paper XII and are not used here. [GF-25](../../docs/results.md#gf-25) and GF-33 are therefore shared with Paper XII.
 
-**Untracked or uncommitted files.**
+**Tracked files (resolved on 3 December 2026).**
 
-- `NormalityChecker/Phase22Cores.lean` is now tracked (commit `8ca4309`). The manuscript still does not link it, so Lemma 9.7 and Proposition 9.4 keep the label *Paper proof*.
-- `scripts/phase23_nonlinear_short_orbits.py` is untracked.
-- `scripts/phase22_short_orbits.py` has its Audit 2 repair (`even_support_orders()`) as an uncommitted working-tree change; that check concerns Paper XII.
-- Both scripts must be committed before release.
+- `NormalityChecker/Phase22Cores.lean` is tracked (commit `8ca4309`). The manuscript still does not link it, so Lemma 9.7 and Proposition 9.4 keep the label *Paper proof*.
+- `scripts/phase23_nonlinear_short_orbits.py` and `scripts/phase22_short_orbits.py` (including its Audit 2 repair `even_support_orders()`, which concerns Paper XII) are both tracked and committed. Nothing in this package depends on an untracked or uncommitted file.
 
 ## Sources and model reviews
 
@@ -148,7 +146,7 @@ Every `\leanP`, `\leanR` and `\lean` annotation in `paper.tex` (31 in all) was r
   - **Zero** occurrences remain of the 18 labels removed with the split: `sec:allprime`, `eq:gridcount`, `lem:poledom`, `thm:allprime`, `thm:protected`, `lem:Ax`, `cor:dense`, `rem:algebras`, `thm:hybrid`, `lem:truncation`, `eq:separation`, `prop:ratioone`, `thm:geometric`, `thm:stoneham`, `rem:quasipoly`, `thm:F`, `thm:G`, `lem:largestprime`.
   - Every control sequence used is standard LaTeX/AMS or is defined in `../common/preamble.tex` or the paper preamble.
 - **Done on 3 December 2026:** the typesetting receipt below; the Lean pin check; the rerun of the five finite-check scripts. The two scripts `scripts/phase22_short_orbits.py` and `scripts/phase23_nonlinear_short_orbits.py` are tracked in the repository.
-- **Still pending before release:** an independent human read (no human specialist has read any proof); the `python3 scripts/portal.py check` and `papers/check_release.py` gates after the owner's manifest and registry updates; the primary-source checks listed under "Outstanding checks" in [LEDGER.md](LEDGER.md).
+- **Still pending before release:** an independent human read (no human specialist has read any proof); the `python3 scripts/portal.py check` and `papers/check_release.py --require-all` gates, which **already pass** on the current candidate state (3 December 2026; this package is not in the manifest and the registry is untouched) and need to be rerun only after the owner's manifest and registry updates; the primary-source checks listed under "Outstanding checks" in [LEDGER.md](LEDGER.md).
 
 The 26 November scratch build (48 pages, TinyTeX) predated the split and the Phase 23 additions; the receipt below supersedes it.
 

@@ -12,7 +12,8 @@ msc_primary = "11K16"
 msc_secondary = ["11K38", "11L07", "11J81", "37A44", "11A63"]
 keywords = ["normal numbers", "extreme discrepancy", "radix expansions", "Stoneham numbers", "Korobov numbers", "polynomial images", "joint normality", "invariant measures", "irrationality", "Lean 4 formalization"]
 supersedes = "papers/07-synthetic-expansions"   # version 1.0, released in manuscripts-v2.0.0 and archived unchanged
-registry_ids = ["SY-01", "SY-02", "SY-03", "SY-06", "SY-07", "SY-11", "SY-13", "SY-16", "SY-19", "OP-08", "OP-09", "OP-14", "GF-10", "GF-11", "GF-14", "GF-15", "GF-24", "GF-25", "GF-33"]
+registry_ids = ["SY-01", "SY-02", "SY-03", "SY-06", "SY-07", "SY-11", "SY-13", "SY-16", "SY-19", "OP-08", "OP-09", "OP-14", "GF-11", "GF-14", "GF-24", "GF-25", "GF-33"]
+# GF-10 and GF-15 (all-prime polynomial normality) moved to Paper XII in the 27 November split and are deliberately absent. GF-25 and GF-33 are shared with Paper XII: this paper uses only the short-orbit, irrationality-of-C_s(2)^2 and multivariate-rate halves, while the all-prime constructions of GF-25 and GF-33 belong to Paper XII.
 # Three Lean pins (see paper.tex and VERIFICATION.md); all 31 pinned lines resolve (checked 3 December 2026).
 lean_commit = "e4809cf561573aef588e6ffc491a35cdb79fd9ec"
 lean_commit_phase19 = "c2c9da683666b3b9368e5d4b5cb858caccf528f5"

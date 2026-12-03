@@ -1,12 +1,12 @@
 # Verification and reproduction — Candidate K (Paper E)
 
-**Status on 3 December 2026.** Unreleased candidate for independent mathematical review. Source revision pinned to the Phase 42 full-gate commit `20df915da5b16ba7548c9eaa8d7c7234adaefd30` (receipt `b25ee4f`). `git diff 20df915 428e434 -- NormalityChecker` is empty, so the Lean sources on the Phase 43 baseline `428e434` are byte-identical to the pin.
+**Status on 3 December 2026 (after the Phase 43 Campaign IX repair pass `Repair-P3-PaperE-VIIv2-Sonnet`, which answered the R5 cross-provider review `notes/phase43/r5-review-u-p1-p3-gemini.md`).** Unreleased candidate for independent mathematical review. In the repair the front-page theorems were rescoped to the fully proved results (Theorems A–E); the route-only results are now *companion statements* in §9 of the manuscript. Source revision pinned to the Phase 42 full-gate commit `20df915da5b16ba7548c9eaa8d7c7234adaefd30` (receipt `b25ee4f`). `git diff 20df915 428e434 -- NormalityChecker` is empty, so the Lean sources on the Phase 43 baseline `428e434` are byte-identical to the pin.
 
 **Cross-provider AI review is not independent human peer review.** Everything in this file was produced and checked by language models. No human specialist has reviewed the manuscript.
 
 ## 1. The PDF
 
-`paper.pdf` was compiled **on Hail** (ssh alias `hail`, no WSL) from `paper.tex`, `byline.tex`, `references.bib` and `../common/preamble.tex` in a clean temporary directory `/tmp/phase43-p3-e` (deleted after the copy-back):
+`paper.pdf` was compiled **on Hail** (ssh alias `hail`, no WSL) from `paper.tex`, `byline.tex`, `references.bib` and `../common/preamble.tex` in a clean temporary directory `/tmp/phase43-p3-repair` on Hail (`e/` for the paper, `common/` for the preamble; deleted after the copy-back):
 
 ```sh
 export PATH="$(echo ~/.TinyTeX/bin/*):$PATH" SOURCE_DATE_EPOCH=1795547923 FORCE_SOURCE_DATE=1 TZ=UTC
@@ -21,15 +21,15 @@ grep -c Overfull paper.log
 
 | Check | Result |
 |---|---|
-| Pages | **20** (US Letter) |
+| Pages | **21** (US Letter) |
 | Undefined references / citations | **0 / 0**; no `??` in the extracted text |
-| BibTeX warnings | **0** (22 entries) |
+| BibTeX warnings | **0** (22 entries; `Hooley94` and `TZ` are now `@article` records, `Khale` carries the author's first name) |
 | Overfull boxes | **0** |
 | Underfull boxes | 26, cosmetic |
 | LaTeX warnings of any kind in `paper.log` | **0** |
-| SHA-256 of the committed `paper.pdf` | `b114876c2945cdecb6ed10f6c8bfd5433b866821fe920ab2f90938a197cb4e65` (identical on Hail and after `scp` to the worktree) |
+| SHA-256 of the committed `paper.pdf` | `2df4a26811d4b86b0330191381d91e3cf9b5959393c0a462017de9d05ab5048e` (identical on Hail and after `scp` to the worktree) |
 
-The build used a fixed `SOURCE_DATE_EPOCH` (the PDF creation date reported by `pdfinfo` is that fixed value). The PDF was not rebuilt twice to compare hashes, so **byte-for-byte reproducibility is not claimed**. Text, theorem numbering and references are reproducible.
+The R5 repair also removed all bare `LL` tokens (now `\LL`), the empty `\widehat{\ }` accent (now `\widehat P_{N,H}`) and the undefined `Z_t` (now `Z_n`, defined in `rem:Rb`), and unified the nonprincipal character mod 4 as `χ_{-4}`. `pdftotext` shows no `??` and no bare `LL`. The build used a fixed `SOURCE_DATE_EPOCH` (the PDF creation date reported by `pdfinfo` is that fixed value). The PDF was not rebuilt twice to compare hashes, so **byte-for-byte reproducibility is not claimed**. Text, theorem numbering and references are reproducible.
 
 ## 2. Mechanical checks
 
@@ -61,11 +61,11 @@ Only the 15 declarations in the directory of [`LEDGER.md`](LEDGER.md) §3 are ci
 
 ## 4. External-input audit
 
-The table in §10 of the manuscript lists each analytic input and its status. In summary: classical and published (Landau, Wirsing, Selberg–Delange, Shiu, Brun, Perelli–Pintz–Salerno, Kumchev, Landau–Page, Bernays); audit-recorded with **bibliographic details and theorem numbers not rechecked** (Thorner–Zaman, Huxley, Jutila, Khale, Hooley); **one unrefereed preprint** (Matomäki–Radziwiłł II, used only in `thm:windowconst`(c)); **unproved** (Dirichlet GRH; digit hypothesis `(R_b)`); recorded input not rederived (`η(12τ)²` as a weight-one CM eigenform). Two further preprints (Chen–Gupta–Li, one other) are mentioned only in a remark and **no statement depends on them**.
+The table in §11 of the manuscript lists each analytic input and its status. In summary: classical and published (Landau, Wirsing, Selberg–Delange, Shiu, Brun, Perelli–Pintz–Salerno, Kumchev, Landau–Page, Bernays); used only by companion statements, with titles, authors and journal data checked in the repair pass against the arXiv listings (Thorner–Zaman, arXiv:2108.10878, Math. Z. 306 (2024), Paper No. 54; Khale, arXiv:2210.06457, no journal record) and the MathDoc record (Hooley, J. Reine Angew. Math. 452 (1994), 79–110) but with **theorem numbers not rechecked**, and Huxley and Jutila **not rechecked**; **one unrefereed preprint** (Matomäki–Radziwiłł II, used only in the companion statement `comp:windowconst`(c), hence by no theorem); **unproved** (Dirichlet GRH; digit hypothesis `(R_b)`); recorded input not rederived (`η(12τ)²` as a weight-one CM eigenform). Two further preprints (Chen–Gupta–Li, one other) are mentioned only in a remark and **no statement depends on them**.
 
 ## 5. Known limitations
 
-1. Route-only theorems: `thm:almostall`, `thm:windowconst`, `thm:oddwindows`, `prop:barrier`, `thm:forms`.
+1. Route-only *companion statements* (not claimed as results; no theorem uses them): `comp:almostall`, `comp:windowconst`, `comp:oddwindows`, `comp:barrier`, `comp:forms`. Theorem E(ii) rests on the recorded `η(12τ)²` input.
 2. The proof of `thm:odd` is compressed and should be reread line by line; the Galois-basis argument for `κ₀ ≠ 0` and the choice of `V₁` for `κ₁ < 0` are the likeliest places for an error.
 3. The Lean pin check verifies that a declaration of that name stands at that line, **not** that the paper's informal statement matches the declaration's statement; this correspondence was checked by reading the declarations during drafting only.
 4. No independent human check of any kind.
