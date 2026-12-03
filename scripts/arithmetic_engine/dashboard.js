@@ -194,10 +194,48 @@ function render(data) {
   $("updated").textContent = "Snapshot " + captured.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"});
   $("job").textContent = "Job " + data.job.slice(0, 12);
   const notice = $('notice');
-  const reason = (data.worker.state === 'stopped' && work.detail) ||
+  const reason = (typeof work.detail === 'string' ? work.detail : work.detail?.message) ||
     (data.projection_catching_up ? "Catching up on stored certificates. The chart will fill in as it refreshes." : null);
   notice.textContent = reason || '';
   notice.hidden = !reason;
+  const resources = work.resources;
+  const timestamp = value => value == null ? null : new Date(Math.floor(value / 1000000)).toLocaleString();
+  $("operations").hidden = !resources && !work.suggested_resume_command;
+  $("resources").replaceChildren();
+  if (resources) {
+    const batch = resources.configured_batch_size == null ? null :
+      resources.effective_batch_size + " effective / " + resources.configured_batch_size + " configured";
+    for (const [label, value] of [
+      ["Status", work.status?.replaceAll("_", " ")],
+      ["Coordinator PID and host", work.coordinator_pid && work.coordinator_pid + " · " + work.coordinator_host],
+      ["Coordinator run", work.coordinator_run_id],
+      ["Coordinator process start token", work.coordinator_started_at],
+      ["Heartbeat age (seconds)", work.heartbeat_age_seconds],
+      ["Last heartbeat", timestamp(work.last_heartbeat_at)],
+      ["Last commit", timestamp(work.last_committed_at)],
+      ["Committed units per second", work.processing_rate?.committed_units_per_second],
+      ["Rolling units per second", work.processing_rate?.rolling_units_per_second],
+      ["Stop reason", work.stop_reason?.replaceAll("_", " ")],
+      ["Current work unit rank", work.sub_offset ? work.sub_offset_exact : null],
+      ["Workers", resources.workers], ["Batch size", batch],
+      ["Batch reductions", resources.adaptive_recovery_count], ["Subdivision commits", resources.subdivision_count],
+      ["Total memory (bytes)", resources.total_memory_bytes], ["Per-process memory (bytes)", resources.per_process_memory_bytes],
+      ["Per-unit certificate allowance (bytes)", resources.certificate_output_unit_bytes],
+      ["Database and sidecars (bytes)", resources.database_bytes],
+      ["Main database (bytes)", resources.database_files_bytes?.main],
+      ["WAL (bytes)", resources.database_files_bytes?.wal], ["SHM (bytes)", resources.database_files_bytes?.shm],
+      ["Disk budget (bytes)", resources.disk_budget_bytes], ["Disk headroom (bytes)", resources.disk_headroom_bytes],
+      ["Candidate evaluation limits", JSON.stringify(resources.candidate_evaluation_limits)]
+    ]) {
+      if (value == null) continue;
+      const term = document.createElement("dt"), description = document.createElement("dd");
+      term.textContent = label;
+      description.textContent = typeof value === "number" ? number.format(value) : value;
+      $("resources").append(term, description);
+    }
+  }
+  $("resume-command").textContent = work.suggested_resume_command || "";
+  $("resume-command").hidden = !work.suggested_resume_command;
   points = data.points;
   segments = data.segments;
   updateList();

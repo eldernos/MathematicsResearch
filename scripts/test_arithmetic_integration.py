@@ -15,7 +15,7 @@ import unittest
 
 from arithmetic_engine.cli import execution_hash
 from arithmetic_engine.ingest import BASELINE_CHECKER, export_snapshot, ingest_snapshot
-from arithmetic_engine.migration import migrate, rollback, schema_version
+from arithmetic_engine.migration import SCHEMA_VERSION, migrate, rollback, schema_version
 from arithmetic_engine.search import Domain
 from arithmetic_engine.store import Store, dominates
 from arithmetic_engine.verifier import certify, encode, read, replay, source_record
@@ -39,7 +39,8 @@ class Phase43AdapterTests(unittest.TestCase):
     def test_checker_sources_have_no_float_or_complex_syntax(self):
         inexact_names = {"float", "complex"}
         for module in ("arithmetic_engine/math_adapters", "arithmetic_engine/discovery",
-                       "arithmetic_engine/verifier", "phase43_automata_discrepancy_gemini",
+                       "arithmetic_engine/verifier", "arithmetic_engine/search",
+                       "arithmetic_engine/workers", "arithmetic_engine/store", "phase43_automata_discrepancy_gemini",
                        "phase43_intrinsic_transfer_sol", "phase43_wildcard_sonnet"):
             path = ROOT / "scripts" / f"{module}.py"
             with self.subTest(module=module):
@@ -430,7 +431,7 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(store.db.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
             with self.assertRaisesRegex(ValueError, "discard provenance"):
                 rollback(store.db)
-            self.assertEqual(schema_version(store.db), 2)
+            self.assertEqual(schema_version(store.db), SCHEMA_VERSION)
         with self.assertRaises(FileExistsError):
             export_snapshot(self.working, self.snapshot)
 
@@ -460,7 +461,7 @@ class SnapshotTests(unittest.TestCase):
         with closing(sqlite3.connect(self.working)) as db:
             self.assertEqual(schema_version(db), 1)
         with Store(self.working) as store:
-            self.assertEqual(schema_version(store.db), 2)
+            self.assertEqual(schema_version(store.db), SCHEMA_VERSION)
             self.assertEqual(store.job(job)["cursor"], 1)
             self.assertEqual(store.export(cert["id"]), json.loads(encode(cert)))
             before = store.db.execute("SELECT count(*) FROM frontier").fetchone()[0]
@@ -478,7 +479,7 @@ class SnapshotTests(unittest.TestCase):
                 db.execute("INSERT INTO ingested_candidates VALUES (?, ?, ?, ?, ?)", row)
             with self.assertRaisesRegex(ValueError, "discard provenance"):
                 rollback(db)
-            self.assertEqual(schema_version(db), 2)
+            self.assertEqual(schema_version(db), SCHEMA_VERSION)
             self.assertEqual(db.execute("SELECT * FROM ingested_candidates").fetchone(), row)
 
     def test_stale_or_corrupt_sources_do_not_publish(self):

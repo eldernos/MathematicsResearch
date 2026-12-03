@@ -1,19 +1,89 @@
 """Per-process address-space or committed-memory limits for local runs."""
 
 import os
+from pathlib import Path
+import shlex
 import sys
+from types import SimpleNamespace
 
+MIB = 1 << 20
+RUN_DEFAULTS = dict(workers=1, memory_mib=512, disk_mib=256, batch=16, max_tasks=None, visit_limit=200_000,
+                    seconds_per_batch=300, certificate_bytes=None)
+LIMIT_FLAGS = {key: "--" + key.replace("_", "-") for key in RUN_DEFAULTS}
+ENGINE = Path(__file__).resolve().parent.parent / "arithmetic_research_engine.py"
 _job_handle = None
 
 
-def memory_limit(mib):
-    limit = mib << 20
+def resource_settings(args, effective_batch=None, recoveries=0, subdivisions=0):
+    settings = {key: getattr(args, key) for key in RUN_DEFAULTS}
+    batch = args.batch if effective_batch is None else effective_batch
+    process_bytes = memory_budget(args.memory_mib // (args.workers + 1))
+    output_bytes = process_bytes // 8
+    if args.certificate_bytes is not None:
+        output_bytes = min(output_bytes, args.certificate_bytes)
+    return dict(settings, configured_batch_size=args.batch, effective_batch_size=batch,
+                total_memory_bytes=args.memory_mib * MIB, per_process_memory_bytes=process_bytes,
+                certificate_output_batch_bytes=output_bytes, certificate_output_unit_bytes=output_bytes // batch,
+                adaptive_recovery_count=recoveries, subdivision_count=subdivisions, disk_budget_bytes=args.disk_mib * MIB)
+
+
+def resource_report(path, settings, config):
+    sizes = {}
+    for name, suffix in (("main", ""), ("wal", "-wal"), ("shm", "-shm"), ("journal", "-journal")):
+        try:
+            sizes[name] = Path(str(path) + suffix).stat().st_size
+        except FileNotFoundError:
+            sizes[name] = 0
+    bounds = config["bounds"]
+    limits = {}
+    if isinstance(bounds, dict):
+        limits.update(bounds.get("evaluation", {}))
+        limits.update({key: bounds[key] for key in ("support", "coefficient_bound", "coefficients", "orders")
+                       if key in bounds})
+        limits.update({key: bounds.get("fixed", {})[key] for key in ("max_cutoff", "N", "requested_order")
+                       if key in bounds.get("fixed", {})})
+        if config["mode"] == "log":
+            limits.setdefault("max_cutoff", 512)
+    effective = settings or resource_settings(SimpleNamespace(**RUN_DEFAULTS))
+    return dict(effective, settings_source="last_invocation" if settings else "defaults",
+                database_bytes=sum(sizes.values()), database_files_bytes=sizes,
+                disk_headroom_bytes=max(0, effective["disk_budget_bytes"] - sum(sizes.values())),
+                candidate_evaluation_limits=dict(domain=limits, invocation_work_units=effective["max_tasks"],
+                                                 coefficient_tree_visits=effective["visit_limit"],
+                                                 certificate_bytes=effective["certificate_output_unit_bytes"],
+                                                 maximum_candidate_count=None, maximum_certificate_count=None))
+
+
+def resume_command(path, job, *, retry=False):
+    settings = job["resources"]
+    overrides = {key: settings[key] for key in RUN_DEFAULTS if key in settings and settings[key] is not None}
+    overrides.pop("max_tasks", None)
+    overrides.update((job["detail"] or {}).get("resume_overrides", {}))
+    args = ["python3", str(ENGINE), "ops", "resume", str(Path(path).resolve()), "--job", job["id"]]
+    for key, value in overrides.items():
+        args.extend((LIMIT_FLAGS[key], str(value)))
+    if retry:
+        args.append("--retry-unevaluated")
+    return shlex.join(args)
+
+
+def memory_budget(mib):
+    limit = mib * MIB
     if sys.platform.startswith("linux"):
         import resource
 
         _, hard = resource.getrlimit(resource.RLIMIT_AS)
         if hard != resource.RLIM_INFINITY:
             limit = min(limit, hard)
+    return limit
+
+
+def memory_limit(mib):
+    limit = memory_budget(mib)
+    if sys.platform.startswith("linux"):
+        import resource
+
+        _, hard = resource.getrlimit(resource.RLIMIT_AS)
         resource.setrlimit(resource.RLIMIT_AS, (limit, hard))
     elif os.name == "nt":
         windows_process_limit(limit)

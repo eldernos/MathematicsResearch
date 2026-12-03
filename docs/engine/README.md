@@ -54,9 +54,18 @@ An import reconstructs each certificate from its exact inputs. It records the or
 
 ## Deployment and recovery
 
-Use a dedicated local machine for sustained searches. Start with two workers, 512 MiB total runner memory and a 128 MiB SQLite budget. Run one coordinator per local database for predictable resource use. Worker count sets compute parallelism. The memory budget is divided across the coordinator and workers and enforced using Linux address-space limits or Windows Job Object process-memory limits. Leave operating-system overhead outside the budget. The SQLite page cap reserves space for one rollback journal. Exports and external logs use separate disk space.
+Use a dedicated local machine for sustained searches. Start with two workers, 512 MiB total runner memory and a 128 MiB SQLite budget. Run one coordinator per local database for predictable resource use. [Operations](operations.md) covers background jobs, dashboard listeners, status and resource reports, graceful stops, and migration of old checkpoints.
 
-Each committed batch advances the cursor together with its candidates and frontier updates. An interrupt or exhausted budget leaves the last committed batch available. Rerun the same database and job with the recorded source to resume. A timed-out batch gets one fresh-pool retry. Exit code 3 indicates a resumable stop or a covered domain with candidate evaluations that reached a checker limit. Exit code 130 indicates an interrupt. Increase `--visit-limit` or `--seconds-per-batch`, decrease `--batch`, or allocate more memory or disk when the reported limit warrants it. Checker-intrinsic limits require a narrower domain or a revised checker. Export and verify stored certificates from the same checker version. If the checker or search implementation changes, submit to register a new job and retain the older database or its certificates.
+~~~sh
+python3 scripts/arithmetic_research_engine.py ops start research.sqlite docs/engine/examples/ln2-grind.json \
+  --workers 2 --memory-mib 512 --disk-mib 128
+python3 scripts/arithmetic_research_engine.py ops ps
+python3 scripts/arithmetic_research_engine.py status research.sqlite JOB_ID
+python3 scripts/arithmetic_research_engine.py ops stop --job JOB_ID
+python3 scripts/arithmetic_research_engine.py ops resume research.sqlite --job JOB_ID
+~~~
+
+Each transaction commits certificates and frontier updates with the corresponding work-unit cursor or coefficient rank. An exhausted certificate allowance reduces the batch and then checkpoints a single unit in bounded chunks. An indivisible certificate larger than the allowance produces a `resource_limited` report with the byte count and a resume command. Exit code 3 indicates a paused or resource-limited job or a fully enumerated domain with unevaluated candidates. Exit code 130 indicates an interrupt.
 
 Hail is appropriate for a short isolated smoke test with one worker, low scheduling priority and explicit memory and disk caps. Sustained deployment on Hail should be scheduled around Lean, with an assigned CPU or cgroup and its own data directory. The engine runs from the Python sources and a separate SQLite database. For example, in an isolated Hail checkout with an assigned CPU:
 
@@ -73,7 +82,7 @@ The dashboard reads committed certificates and plots the two binary denominator 
 
 ~~~sh
 python scripts/arithmetic_research_engine.py submit research.sqlite docs/engine/examples/ln2-grind.json
-python scripts/arithmetic_engine/dashboard.py research.sqlite JOB_ID
+python scripts/arithmetic_research_engine.py dashboard research.sqlite JOB_ID
 ~~~
 
 Open [the dashboard](http://127.0.0.1:8765/) while the search runs in another terminal. Add --references SEED_JOB_ID for a separate job with the five ln 2 regression fixtures. The browser refreshes every five seconds. For an owner-controlled database, pass `--recover-journal` so SQLite can recover an interrupted transaction even when the engine is stopped. The dashboard still runs query-only SQL. The dashboard reads SQLite in short batches and releases the read lock before processing the certificates. After startup, it may take several refreshes to display every certificate already in the database.
@@ -82,7 +91,7 @@ For a multi-worker run, serve the coordinator's published snapshot. The browser 
 
 ~~~sh
 python scripts/arithmetic_research_engine.py run research.sqlite --job JOB_ID --workers 4 --publish-dashboard frontier.live.json
-python scripts/arithmetic_engine/dashboard.py research.sqlite JOB_ID --published-snapshot frontier.live.json
+python scripts/arithmetic_research_engine.py dashboard research.sqlite JOB_ID --published-snapshot frontier.live.json
 ~~~
 
 If the database and dashboard are on Hail, bind the dashboard there to loopback and forward the same port from the local machine.

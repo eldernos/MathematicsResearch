@@ -14,6 +14,12 @@ import sqlite3
 import sys
 from tempfile import NamedTemporaryFile
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from arithmetic_engine.runtime import Registry, record_identity
+from arithmetic_engine.store import job_record
+
 JOINT = "asymptotic/binary-joint/total=limsup enclosure/depth=limsup enclosure/odd=limit enclosure"
 ASSETS = {"/": ("dashboard.html", "text/html"), "/dashboard.css": ("dashboard.css", "text/css"),
           "/dashboard.js": ("dashboard.js", "text/javascript")}
@@ -50,11 +56,9 @@ def segments(points):
             if a["x"][1] <= b["x"][0] and a["y"][0] >= b["y"][1]]
 
 
-def job_info(db, identity):
-    row = db.execute("SELECT cursor,total,status,detail,stats FROM jobs WHERE id=?", (identity,)).fetchone()
-    if row is None:
-        raise ValueError("search job does not exist")
-    work = dict(row, stats=json.loads(row["stats"]))
+def job_info(db, path, identity):
+    work = job_record(db, path, identity)
+    del work["config"], work["source"]
     work["unique"] = db.execute("SELECT count(*) FROM job_candidates WHERE job=?", (identity,)).fetchone()[0]
     return work
 
@@ -98,6 +102,8 @@ def point_json(point, projected, search_projection):
 
 
 def worker_status(path, job):
+    if job["status"] not in {"incomplete_search", "complete"} and (path is None or job.get("coordinator_run_id")):
+        return {"state": job["status"], "label": job["status"].replace("_", " ").capitalize()}
     if path is None:
         return {"state": "checkpoint", "label": "Database checkpoint"}
     started = path / "started.utc"
@@ -105,19 +111,16 @@ def worker_status(path, job):
     state = {"started": started.read_text(encoding="ascii").strip() if started.is_file() else None}
     if exit_file.is_file():
         code = exit_file.read_text(encoding="ascii").strip()
-        return dict(state, state="stopped", label="Search finished" if job["status"] == "complete" else "Worker stopped",
+        return dict(state, state="stopped", label="Search finished" if job["status"] in {"complete", "completed"} else "Worker stopped",
                     exit_code=code)
-    try:
-        os.kill(int((path / "run.pid").read_text(encoding="ascii")), 0)
-    except (OSError, ValueError):
-        return dict(state, state="stopped", label="Worker offline")
-    return dict(state, state="running", label="Worker running")
+    return dict(state, state="unverified", label="Legacy execution identity unavailable")
 
 
 class Dashboard:
     def __init__(self, database, job, reference=None, run_state=None, *, recover_journal=False):
         mode = "rw" if recover_journal else "ro"
-        self.uri = database.resolve().as_uri() + f"?mode={mode}"
+        self.database = database.resolve()
+        self.uri = self.database.as_uri() + f"?mode={mode}"
         self.job = job
         self.reference = reference
         self.run_state = run_state
@@ -133,7 +136,7 @@ class Dashboard:
     def snapshot(self):
         with closing(self.connection()) as db:
             db.execute("BEGIN")
-            status = job_info(db, self.job)
+            status = job_info(db, self.database, self.job)
             rows, reference_rows = read_rows(db, self.job, self.last_row, self.reference)
         # Parse the certificates and update the projection after releasing SQLite's read lock.
         by_coordinate = {(point["x"], point["y"]): point for point in self.search_points}
@@ -261,9 +264,7 @@ def make_handler(dashboard):
     return Handler
 
 
-def main():
-    sys.set_int_max_str_digits(0)
-    parser = argparse.ArgumentParser(description=__doc__)
+def dashboard_options(parser):
     parser.add_argument("database", type=Path)
     parser.add_argument("job")
     parser.add_argument("--references")
@@ -272,20 +273,38 @@ def main():
     parser.add_argument("--recover-journal", action="store_true",
                         help="permit SQLite to roll back an interrupted write while queries remain read-only")
     parser.add_argument("--port", type=int, default=8765)
-    args = parser.parse_args()
+
+
+def serve_dashboard(args, registry):
     if args.published_snapshot is not None:
         dashboard = PublishedDashboard(args.published_snapshot, args.job, args.run_state)
     else:
         if not args.database.is_file():
-            parser.error("database does not exist")
+            raise ValueError("database does not exist")
         dashboard = Dashboard(args.database, args.job, args.references, args.run_state,
                               recover_journal=args.recover_journal)
     with HTTPServer(("127.0.0.1", args.port), make_handler(dashboard)) as server:
-        print(f"Dashboard listening on http://127.0.0.1:{server.server_port}", flush=True)
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
+        record = record_identity("dashboard", args.database, args.job, bind_host="127.0.0.1",
+                                 port=server.server_port, published_snapshot=str(args.published_snapshot or ""))
+        with registry.registered(record):
+            print(f"Dashboard listening on http://127.0.0.1:{server.server_port}", flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+    return 0
+
+
+def main():
+    sys.set_int_max_str_digits(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    dashboard_options(parser)
+    parser.add_argument("--state-dir", type=Path)
+    args = parser.parse_args()
+    try:
+        return serve_dashboard(args, Registry(args.state_dir))
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

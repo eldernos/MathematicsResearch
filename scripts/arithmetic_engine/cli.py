@@ -13,9 +13,10 @@ import representation_synthesis as toolbox
 from .ingest import export_snapshot, ingest_snapshot
 from .math_adapters import CAPABILITIES
 from .migration import rollback, schema_version
-from .resources import memory_limit
-from .search import Domain
-from .store import Store
+from .resources import RUN_DEFAULTS, memory_limit, resource_settings
+from .runtime import HEARTBEAT_SECONDS, Registry, StopControl, StopRequested, record_identity
+from .search import CertificateLimit, DeferredLimit, Domain
+from .store import DiskBudget, Store, terminal_status
 from .verifier import digest, fingerprint, read, replay, source_record
 
 from .workers import WorkerLost, Workers
@@ -46,64 +47,189 @@ def dashboard_publisher(args, identity):
     return publish
 
 
+LEGACY_EXECUTION_HASHES = (
+    "d6e89a51b3bc1ad91d81185d7da157027429f0224e9024f44ab8c0619e5a52f7",
+)
+
+
+def stopped_for(error, settings):
+    detail = {"message": str(error) or type(error).__name__}
+    if isinstance(error, CertificateLimit):
+        _, size, budget = error.args
+        # One eighth of the process budget is available to serialized output.
+        memory = ((8 * (size + 1) + (1 << 20) - 1) >> 20) * (settings["workers"] + 1)
+        detail.update(message=f"One indivisible certificate requires {size} bytes, with an exclusive budget of {budget}.",
+                      certificate_bytes=size, byte_budget=budget,
+                      resume_overrides=dict(certificate_bytes=size + 1, batch=1,
+                                            memory_mib=max(settings["memory_mib"], memory)))
+        return "certificate_output_budget", detail
+    if isinstance(error, MemoryError):
+        detail["resume_overrides"] = {"memory_mib": min(1_000_000, settings["memory_mib"] * 2)}
+        return "memory_budget", detail
+    if isinstance(error, (DiskBudget, sqlite3.OperationalError)):
+        minimum = error.args[1] if isinstance(error, DiskBudget) else 0
+        detail.update(message=str(error.args[0]), minimum_disk_mib=minimum,
+                      resume_overrides={"disk_mib": min(1_000_000, max(minimum, settings["disk_mib"] * 2))})
+        return "disk_budget", detail
+    if "visit budget" in str(error):
+        detail["resume_overrides"] = {"visit_limit": min(100_000_000, settings["visit_limit"] * 2)}
+        return "coefficient_visit_budget", detail
+    if "timed out" in str(error):
+        detail["resume_overrides"] = {"seconds_per_batch": min(86400, settings["seconds_per_batch"] * 2)}
+        return "batch_timeout", detail
+    detail["resume_overrides"] = {"batch": 1, "memory_mib": min(1_000_000, settings["memory_mib"] * 2)}
+    return "worker_failure", detail
+
+
 def run_job(store, identity, args):
-    job = store.job(identity)
+    job = store.job(identity, inspect=False)
     domain = Domain(job["config"])
-    if job["source"]["checker_sha256"] != fingerprint() or store.job_id(
-            domain, job["source"], execution_hash()) != identity:
+    if job["source"]["checker_sha256"] != fingerprint() or not any(
+            store.job_id(domain, job["source"], revision) == identity
+            for revision in (execution_hash(), *LEGACY_EXECUTION_HASHES)):
         raise ValueError("resume requires the registered search and checker source")
     publish = dashboard_publisher(args, identity) if args.publish_dashboard is not None else None
     remaining = domain.count - job["cursor"]
-    if not remaining:
+    if not remaining and not (args.retry_unevaluated and terminal_status(job["stats"]) != "completed"):
         if publish is not None:
             publish(force=True)
         return
-    cap = min(remaining, args.max_tasks) if args.max_tasks is not None else remaining
-    end = job["cursor"] + cap
-    # Leave room for the parent, pickled batches, and Python's exact integers.
-    max_bytes = (args.memory_mib << 20) // ((args.workers + 1) * 8 * args.batch)
-    init = (domain, job["source"], args.visit_limit, max_bytes)
+
+    registry = Registry(args.state_dir)
+    record = record_identity("search", store.path, identity, args.run_id, log=args.log_path)
+    run_id = record["run_id"]
+    control = StopControl(registry, run_id)
+    with control.handlers():
+        run_claimed_job(store, identity, args, domain, job, record, registry, control, publish)
+
+
+def run_claimed_job(store, identity, args, domain, job, record, registry, control, publish):
+    run_id = record["run_id"]
+    prior = job["resources"]
+    effective = 1 if job["sub_offset"] else args.batch
+    if prior.get("configured_batch_size") == args.batch and prior.get("certificate_bytes") == args.certificate_bytes:
+        effective = min(effective, prior["effective_batch_size"])
+    recoveries = prior.get("adaptive_recovery_count", 0)
+    subdivisions = prior.get("subdivision_count", 0)
+    settings = resource_settings(args, effective, recoveries, subdivisions)
+    job = store.claim(identity, record, settings)
+    start = job["cursor"]
+    cap = min(domain.count - start, args.max_tasks) if args.max_tasks is not None else domain.count - start
+    end = start + cap
+    checkpoint = job["sub_offset"], job["sub_visits"]
+    if checkpoint[0] and effective != 1:
+        effective = 1
+        settings = resource_settings(args, effective, recoveries, subdivisions)
+    next_heartbeat = 0
     pool = None
+
+    def pulse(force=False):
+        nonlocal next_heartbeat
+        control.check()
+        if force or monotonic() >= next_heartbeat:
+            store.heartbeat(identity, run_id, settings)
+            next_heartbeat = monotonic() + HEARTBEAT_SECONDS
+
     try:
+        registry.save(record)
+        store.configure_disk(args.disk_mib, reserve=4)
         if publish is not None:
             publish(force=True)
-        start = job["cursor"]
+        if start == domain.count:
+            tried = 0
+            for unit, rank, outcome in store.deferred(identity):
+                if pool is None:
+                    pool = Workers(1, domain, job["source"], args.visit_limit)
+                counts, results, _, _, deferred = pool.batch(
+                    unit, unit + 1, args.seconds_per_batch, settings["certificate_output_batch_bytes"],
+                    (rank - 1, 0), False, pulse, only_rank=rank)[0]
+                pulse()
+                store.publish_retry(identity, run_id, unit, rank, outcome, counts, results, deferred)
+                tried += 1
+            current = store.job(identity, inspect=False)
+            status = terminal_status(current["stats"])
+            detail = None
+            if status == "domain_enumerated_unevaluated":
+                message = ("Recorded evaluations still reach checker limits. Use narrower exact inputs or a revised checker."
+                           if tried else "The legacy checkpoint recorded evaluation counts without candidate positions.")
+                detail = {"message": message, "evaluations_retried": tried}
+            store.stop(identity, run_id, status, "candidate_evaluation_limit" if detail else None, detail)
+            return
+        for_failure_retry = False
         while start < end:
-            stop = min(start + args.batch, end)
-            for attempt in range(2):
-                try:
-                    if pool is None:
-                        pool = Workers(args.workers, *init)
-                    batches = pool.batch(start, stop, args.seconds_per_batch)
-                    break
-                except WorkerLost as error:
+            pulse()
+            stop = min(start + effective, end)
+            allowance = settings["certificate_output_batch_bytes"] // (stop - start)
+            try:
+                if pool is None:
+                    pool = Workers(args.workers, domain, job["source"], args.visit_limit)
+                chunks = pool.batch(start, stop, args.seconds_per_batch, allowance, checkpoint,
+                                    stop - start == 1, pulse)
+            except (CertificateLimit, DeferredLimit, WorkerLost) as error:
+                if pool is not None:
                     pool.close()
                     pool = None
-                    if attempt:
-                        raise toolbox.SearchLimit(f"{error} after one retry") from None
+                if isinstance(error, (CertificateLimit, DeferredLimit)):
+                    if stop - start == 1:
+                        raise
+                    effective = max(1, (stop - start) // 2)
+                    recoveries += 1
+                    settings = resource_settings(args, effective, recoveries, subdivisions)
+                    pulse(force=True)
+                elif for_failure_retry:
+                    raise toolbox.SearchLimit(f"{error} after one retry") from None
+                else:
+                    for_failure_retry = True
                     if not args.quiet:
-                        print(f"{identity[:12]} retrying uncommitted batch after {error}", file=sys.stderr, flush=True)
-            if store.publish(identity, start, batches):
+                        print(f"{identity[:12]} retrying uncommitted batch after {error}",
+                              file=sys.stderr, flush=True)
+                continue
+            for_failure_retry = False
+            _, _, offset, visits, _ = chunks[-1]
+            if offset:
+                effective = 1
+                subdivisions += 1
+                settings = resource_settings(args, effective, recoveries, subdivisions)
+            pulse()
+            if not store.publish(identity, start, [(counts, results) for counts, results, _, _, _ in chunks],
+                                 run_id=run_id, previous_offset=checkpoint[0], next_offset=offset,
+                                 next_visits=visits, settings=settings,
+                                 deferred=((unit, rank, reason)
+                                           for unit, chunk in enumerate(chunks, start)
+                                           for rank, reason in chunk[4])):
+                raise ValueError("coordinator lost ownership of its committed checkpoint")
+            checkpoint = offset, visits
+            if not offset:
                 start = stop
-            else:
-                start = store.job(identity)["cursor"]
             if publish is not None:
                 publish()
             if not args.quiet:
-                print(f"{identity[:12]} {start}/{domain.count} work units committed", file=sys.stderr, flush=True)
+                progress = f"{start}/{domain.count} work units committed"
+                if offset:
+                    progress += f", rank {offset} in the next unit"
+                print(f"{identity[:12]} {progress}", file=sys.stderr, flush=True)
         if end < domain.count:
-            store.set_incomplete(identity, "invocation work-unit limit reached")
-    except KeyboardInterrupt:
-        store.set_incomplete(identity, "interrupted, committed work preserved")
+            store.stop(identity, run_id, "paused", "invocation_work_unit_limit",
+                       {"message": "Invocation work-unit limit reached.", "max_tasks": args.max_tasks})
+    except KeyboardInterrupt as error:
+        reason = str(error) if isinstance(error, StopRequested) else "sigint"
+        store.stop(identity, run_id, "interrupted", reason, {"message": "Interrupted at a committed checkpoint."})
         raise
-    except (toolbox.SearchLimit, MemoryError, sqlite3.OperationalError) as error:
+    except (toolbox.SearchLimit, WorkerLost, MemoryError, DiskBudget, sqlite3.OperationalError) as error:
         if isinstance(error, sqlite3.OperationalError) and getattr(error, "sqlite_errorcode", None) != sqlite3.SQLITE_FULL:
+            store.stop(identity, run_id, "interrupted", "sqlite_error", {"message": str(error)})
             raise
-        reason = str(error) or type(error).__name__
-        store.set_incomplete(identity, reason)
+        reason, detail = stopped_for(error, settings)
+        if isinstance(error, sqlite3.OperationalError):
+            store.configure_disk(args.disk_mib)
+        store.stop(identity, run_id, "resource_limited", reason, detail)
+    except Exception as error:
+        store.stop(identity, run_id, "interrupted", "coordinator_error", {"message": str(error) or type(error).__name__})
+        raise
     finally:
         if pool is not None:
             pool.close()
+        registry.remove(run_id)
         if publish is not None:
             publish(force=True)
 
@@ -115,6 +241,42 @@ def output(value, path=None):
     else:
         with open(path, "x", encoding="utf-8") as file:
             file.write(data)
+
+
+def state_option(parser):
+    parser.add_argument("--state-dir", type=Path, default=argparse.SUPPRESS,
+                        help="per-user coordinator and dashboard registry")
+
+
+def run_options(parser, *, overrides=False):
+    descriptions = {
+        "memory_mib": "total coordinator and worker budget in MiB",
+        "disk_mib": "SQLite database and journal budget in MiB",
+        "batch": "maximum work units per batch",
+        "certificate_bytes": "exclusive serialized certificate-byte ceiling per batch",
+        "max_tasks": "pause after committing this many work units",
+        "visit_limit": "coefficient tree visits per work unit",
+        "seconds_per_batch": "deadline for one batch",
+    }
+    for key, default in RUN_DEFAULTS.items():
+        parser.add_argument("--" + key.replace("_", "-"), type=int, default=None if overrides else default,
+                            help=descriptions.get(key))
+    parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--retry-unevaluated", action="store_true",
+                        help="retry recorded unevaluated candidates after successful domain enumeration")
+
+
+def validate_run(args):
+    workers = toolbox.integer(args.workers, "workers", 1, 64)
+    toolbox.integer(args.memory_mib, "memory MiB", 64 * (workers + 1), 1_000_000)
+    toolbox.integer(args.disk_mib, "disk MiB", 1, 1_000_000)
+    toolbox.integer(args.batch, "batch size", 1, 256)
+    toolbox.integer(args.seconds_per_batch, "batch timeout in seconds", 1, 86400)
+    toolbox.integer(args.visit_limit, "coefficient tree visit limit", 1, 100_000_000)
+    for key in ("max_tasks", "certificate_bytes"):
+        value = getattr(args, key)
+        if value is not None:
+            toolbox.integer(value, key.replace("_", " "), 1, 2**63 - 1)
 
 
 def main(argv=None):
@@ -129,19 +291,15 @@ def main(argv=None):
     run = actions.add_parser("run")
     run.add_argument("db", type=Path)
     run.add_argument("--job")
-    run.add_argument("--workers", type=int, default=1)
-    run.add_argument("--memory-mib", type=int, default=512, help="total parent and worker budget")
-    run.add_argument("--disk-mib", type=int, default=256, help="SQLite DB and journal budget")
-    run.add_argument("--batch", type=int, default=16)
-    run.add_argument("--max-tasks", type=int, help="stop after this many work units in the selected job")
-    run.add_argument("--visit-limit", type=int, default=200_000)
-    run.add_argument("--seconds-per-batch", type=int, default=300)
-    run.add_argument("--quiet", action="store_true")
+    run_options(run)
+    state_option(run)
+    run.add_argument("--run-id", help=argparse.SUPPRESS)
+    run.add_argument("--log-path", help=argparse.SUPPRESS)
     run.add_argument("--publish-dashboard", type=Path, help="atomically update a dashboard snapshot file")
     run.add_argument("--dashboard-references", help="reference job for the dashboard snapshot")
-    status = actions.add_parser("report")
+    status = actions.add_parser("report", aliases=["status", "resources"])
     status.add_argument("db", type=Path)
-    status.add_argument("job")
+    status.add_argument("job", nargs="?")
     status.add_argument("--limit", type=int, default=10)
     status.add_argument("--config", action="store_true", help="include the exact original domain")
     jobs = actions.add_parser("jobs")
@@ -164,8 +322,15 @@ def main(argv=None):
     migration = actions.add_parser("migrate-db")
     migration.add_argument("db", type=Path)
     migration.add_argument("--rollback", action="store_true")
+    migration.add_argument("--to", type=int, choices=(1, 2), default=1, help="rollback target schema")
+    from .ops import add_commands, dispatch
+
+    add_commands(actions, state_option, run_options)
     args = parser.parse_args(argv)
+    args.state_dir = getattr(args, "state_dir", None)
     try:
+        if args.action in {"ops", "dashboard"}:
+            return dispatch(args, output, validate_run)
         if args.action == "adapters":
             output(CAPABILITIES)
             return 0
@@ -182,7 +347,7 @@ def main(argv=None):
                 raise ValueError("snapshot and destination database must be separate files")
             if not args.snapshot.is_file():
                 raise ValueError("snapshot file does not exist")
-        if args.action in {"report", "export", "run", "jobs", "migrate-db"} and not args.db.is_file():
+        if args.action in {"report", "status", "resources", "export", "run", "jobs", "migrate-db"} and not args.db.is_file():
             raise ValueError("database does not exist")
         disk = getattr(args, "disk_mib", None)
         if disk is not None:
@@ -191,24 +356,23 @@ def main(argv=None):
             if args.publish_dashboard is not None:
                 if args.job is None:
                     raise ValueError("--publish-dashboard requires --job")
-                if args.publish_dashboard.resolve() in {
-                    args.db.resolve(), Path(str(args.db.resolve()) + "-journal")
-                } or (args.publish_dashboard.exists() and args.publish_dashboard.samefile(args.db)):
+                sidecars = {Path(str(args.db.resolve()) + suffix) for suffix in ("", "-journal", "-wal", "-shm")}
+                if (args.publish_dashboard.resolve() in sidecars or
+                        args.publish_dashboard.exists() and args.publish_dashboard.samefile(args.db)):
                     raise ValueError("publish the dashboard to a separate file from the database")
-            workers = toolbox.integer(args.workers, "workers", 1, 64)
-            toolbox.integer(args.memory_mib, "memory MiB", 64 * (workers + 1), 1_000_000)
-            toolbox.integer(args.batch, "batch size", 1, 256)
-            toolbox.integer(args.seconds_per_batch, "batch timeout in seconds", 1, 86400)
-            toolbox.integer(args.visit_limit, "coefficient tree visit limit", 1, 100_000_000)
-            if args.max_tasks is not None:
-                toolbox.integer(args.max_tasks, "invocation work-unit limit", 1, 2**63 - 1)
-            memory_limit(args.memory_mib // (workers + 1))
+            validate_run(args)
+            if args.run_id and not args.job:
+                raise ValueError("a registered run ID requires a job ID")
+            memory_limit(args.memory_mib // (args.workers + 1))
         if args.action == "migrate-db" and args.rollback:
             with closing(sqlite3.connect(args.db)) as db:
-                rollback(db)
+                rollback(db, args.to)
                 output({"schema_version": schema_version(db)})
             return 0
-        with Store(args.db, disk) as store:
+        read_only = args.action in {"report", "status", "resources", "jobs", "export"}
+        with Store(args.db, disk if args.action != "run" else None, read_only=read_only) as store:
+            if read_only:
+                store.db.execute("BEGIN")
             if args.action == "ingest-snapshot":
                 limit = toolbox.integer(args.limit, "handoff highlight limit", 0, 100)
                 report = ingest_snapshot(args.snapshot, store, job_id=args.job, limit=limit)
@@ -233,9 +397,11 @@ def main(argv=None):
                     reports.append(store.report(identity, 5))
                 output(reports[0] if len(reports) == 1 else {"jobs": reports})
                 return 0 if all(r["evaluation_coverage"] == "domain covered" for r in reports) else 3
-            elif args.action == "report":
+            elif args.action in {"report", "status", "resources"}:
                 limit = toolbox.integer(args.limit, "report limit", 0, 10000)
-                output(store.report(args.job, limit, include_config=args.config))
+                identities = [args.job] if args.job else [job["id"] for job in store.jobs()]
+                reports = [store.report(identity, limit, include_config=args.config) for identity in identities]
+                output(reports[0] if args.job else {"database": str(args.db.resolve()), "jobs": reports})
             elif args.action == "jobs":
                 output(store.jobs())
             else:

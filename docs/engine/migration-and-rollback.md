@@ -3,11 +3,12 @@
 The database schema version is SQLite's `PRAGMA user_version`. The Python certificate format version is independent of the database schema version.
 
 - **Version 1** stores the original jobs, candidates, job memberships and frontier profiles.
-- **Version 2** adds `ingestion_sources` and `ingested_candidates`. It preserves original checkpoint rows, certificate JSON and frontier entries. A new database initializes directly to version 2.
+- **Version 2** adds `ingestion_sources` and `ingested_candidates`. It preserves original checkpoint rows, certificate JSON and frontier entries.
+- **Version 3** adds `job_runtime` and `deferred_evaluations`. They store coordinator leases, exact sub-unit checkpoints and locations of unevaluated candidates. A new database initializes to version 3. Read-only commands derive current statuses when older snapshots lack runtime rows.
 
 ## Create and import a handoff
 
-Use `snapshot` with an authorized local source or obtain a completed SQLite backup from the owner. The command opens the source read-only, uses `sqlite3.Connection.backup()`, converts the completed output to DELETE journal mode and publishes the backup atomically to a new path. A destination path must be on a filesystem that supports hard links. The reader can import a V1 or V2 sealed snapshot with no journal sidecars. Supply a completed backup from a separate location. A manually copied database file from an active process may omit committed WAL transactions or include an incomplete rollback journal.
+Use `snapshot` with an authorized local source or obtain a completed SQLite backup from the owner. The command opens the source read-only, uses `sqlite3.Connection.backup()`, converts the completed output to DELETE journal mode and publishes the backup atomically to a new path. A destination path must be on a filesystem that supports hard links. The reader can import a V1, V2 or V3 sealed snapshot with no journal sidecars. Supply a completed backup from a separate location. A manually copied database file from an active process may omit committed WAL transactions or include an incomplete rollback journal.
 
 ~~~sh
 python scripts/arithmetic_research_engine.py snapshot research.sqlite checkpoint.sqlite
@@ -22,7 +23,7 @@ Same-checker imports compare every result, including objective bounds, theorem h
 
 1. Make a backup at a fresh path. Keep the original engine software if its job cursor must resume.
 2. Run `python scripts/arithmetic_research_engine.py migrate-db checkpoint.sqlite` on the working copy. Ordinary store commands also upgrade an older schema after opening that copy.
-3. Run `python scripts/arithmetic_research_engine.py migrate-db checkpoint.sqlite --rollback` if the added provenance tables are empty. SQLite drops those tables and resets the version in one transaction. Results and search tables remain available.
-4. Once imports have added provenance, keep that database and restore the pre-migration backup at a separate path if schema 1 is required.
+3. Stop the coordinators and finish partial work units before downgrading. Schema 3 refuses downgrade while deferred receipts, active execution records, or partial ranks are present. Use `migrate-db checkpoint.sqlite --rollback --to 2` to keep ingestion provenance. Schema 2 retains whole-unit cursors and readable stop summaries.
+4. Use `--rollback --to 1` (the default rollback target) if the provenance tables are empty. The downgrade runs in one transaction. Once imports have added provenance, restore a pre-migration backup at a separate path if schema 1 is required.
 
-A schema migration alone does not translate old execution fingerprints or certify old arithmetic. Run pending work with its recorded checker and scheduler, or submit its bounds to the new checker as a new job. A worker interruption preserves the last committed cursor. An interrupted import rolls back the incoming transaction.
+The Phase 43 scheduler fingerprint shipped with the Phase 44 baseline can resume under schema 3 when the exact checker fingerprint still matches. Its work-unit ordering is identical. Other execution or checker fingerprints require the recorded sources, or a new job submitted under the current checker. A worker interruption preserves the last committed cursor. An interrupted import rolls back the incoming transaction.

@@ -29,3 +29,34 @@ CREATE TABLE IF NOT EXISTS frontier (
     profile TEXT NOT NULL,
     PRIMARY KEY (scope, candidate)
 );
+
+-- Operational state (schema 3). Original checkpoint rows retain their legacy shape.
+CREATE TABLE job_runtime (
+    job TEXT PRIMARY KEY REFERENCES jobs(id),
+    status TEXT NOT NULL DEFAULT 'queued' CHECK (status IN (
+        'queued', 'running', 'paused', 'interrupted', 'resource_limited', 'completed',
+        'domain_enumerated_unevaluated', 'stale'
+    )),
+    sub_offset TEXT NOT NULL DEFAULT '0',
+    sub_visits INTEGER NOT NULL DEFAULT 0,
+    stop_reason TEXT,
+    detail TEXT,
+    resources TEXT NOT NULL DEFAULT '{}',
+    coordinator_pid INTEGER,
+    coordinator_host TEXT,
+    coordinator_run_id TEXT,
+    coordinator_started_at TEXT,
+    process_command TEXT,
+    run_started_ns INTEGER,
+    run_started_cursor INTEGER,
+    last_heartbeat_at INTEGER,
+    last_committed_at INTEGER,
+    rate_samples TEXT NOT NULL DEFAULT '[]'
+);
+CREATE TABLE deferred_evaluations (
+    job TEXT NOT NULL REFERENCES jobs(id),
+    work_unit INTEGER NOT NULL,
+    rank TEXT NOT NULL,
+    outcome TEXT NOT NULL,
+    PRIMARY KEY (job, work_unit, rank)
+) WITHOUT ROWID;

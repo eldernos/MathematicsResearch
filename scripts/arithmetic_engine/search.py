@@ -14,6 +14,14 @@ from .verifier import certify, digest, encode
 MAX_INDEX = 2**63 - 1
 
 
+class CertificateLimit(toolbox.SearchLimit):
+    """A certificate would exhaust the current output allowance."""
+
+
+class DeferredLimit(toolbox.SearchLimit):
+    """Return deferred candidate records in bounded chunks."""
+
+
 def object_grid(axes):
     if not isinstance(axes, dict):
         raise ValueError("grid axes must be an object")
@@ -90,7 +98,7 @@ def coefficient_grid(spec):
     return sorted(values)
 
 
-def bounded_solutions(matrix, pivots, columns, rhs_index, grid, stats, visit):
+def bounded_solutions(matrix, pivots, columns, rhs_index, grid, stats, visit, root, after, spans):
     """Enumerate free variables and prune branches with infeasible pivot intervals."""
     rows = matrix[:len(pivots)]
     free = sorted(set(range(columns)) - set(pivots))
@@ -103,25 +111,31 @@ def bounded_solutions(matrix, pivots, columns, rhs_index, grid, stats, visit):
     vector = [F(0)] * columns
     grid_set = set(grid)
 
-    def recurse(k, rhs):
-        visit()
-        for value, offsets in zip(rhs, end):
-            lo, hi = offsets[k]
-            if bisect_left(grid, value + lo) == bisect_right(grid, value + hi):
-                stats["pruned coefficient subtrees"] += 1
-                return
+    def recurse(k, rhs, rank):
+        if rank + spans[k] - 1 <= after:
+            return
+        if rank > after:
+            visit()
+            for value, offsets in zip(rhs, end):
+                lo, hi = offsets[k]
+                if bisect_left(grid, value + lo) == bisect_right(grid, value + hi):
+                    stats["pruned coefficient subtrees"] += 1
+                    return
         if k == len(free):
             if all(value in grid_set for value in rhs):
                 for i, value in zip(pivots, rhs):
                     vector[i] = value
-                yield tuple(vector)
+                yield rank, tuple(vector)
             return
         j = free[k]
-        for value in grid:
+        span = spans[k+1]
+        first = max(0, (after - rank) // span)
+        for i in range(first, len(grid)):
+            value = grid[i]
             vector[j] = value
-            yield from recurse(k+1, [v - row[j]*value for v, row in zip(rhs, rows)])
+            yield from recurse(k+1, [v - row[j]*value for v, row in zip(rhs, rows)], rank + 1 + i*span)
 
-    yield from recurse(0, [row[rhs_index] for row in rows])
+    yield from recurse(0, [row[rhs_index] for row in rows], root)
 
 
 class Domain:
@@ -239,7 +253,7 @@ class Domain:
             self.starts.append(self.starts[-1] + comb(len(self.nodes), k) * (2*self.weight)**k)
         self.count = self.starts[-1] * len(self.targets)
 
-    def log_candidates(self, index, stats, visit):
+    def log_candidates(self, index, stats, visit, after):
         start, _, size, slopes = self.entries[bisect_right(self.starts, index) - 1]
         support_index, order_index = divmod(index - start, len(self.orders))
         order = self.orders[order_index]
@@ -256,16 +270,23 @@ class Domain:
                       for t in self.zero_bands)
         reduced, pivots = toolbox.reduced_rows(matrix, size)
         next_moment = [x**(order+1) for x in nodes]
-        for i, target in enumerate(self.targets):
+        spans = [1]
+        for _ in range(size - len(pivots)):
+            spans.append(1 + len(self.grid)*spans[-1])
+        spans.reverse()
+        for i in range(after // spans[0], len(self.targets)):
+            target = self.targets[i]
             k = size + i
             if any(row[k] for row in reduced[len(pivots):]):
                 stats["inconsistent exact systems"] += 1
                 continue
-            for coefficients in bounded_solutions(reduced, pivots, size, k, self.grid, stats, visit):
+            root = 1 + i*spans[0]
+            for rank, coefficients in bounded_solutions(
+                    reduced, pivots, size, k, self.grid, stats, visit, root, after, spans):
                 if self.exact_order and not sum(x*a for x, a in zip(next_moment, coefficients)):
                     stats["higher moment vanishes"] += 1
                     continue
-                yield math.LOG, dict(
+                yield rank, math.LOG, dict(
                     target=target, nodes=list(map(str, nodes)) or ["-1/2"],
                     coefficients=list(map(str, coefficients)) or [0], slopes=list(map(str, slopes)) or [1],
                     moment=order, exact_order=self.exact_order, zero_bands=list(map(str, self.zero_bands)),
@@ -294,8 +315,16 @@ class Domain:
                                     coefficients=coefficients), None
 
     def evaluate(self, index, source, visit_limit, byte_limit):
-        stats, results = Counter(), {}
-        consumed = visited = 0
+        stats, results, _, _, _ = self.evaluate_chunk(index, source, visit_limit, byte_limit)
+        return stats, results
+
+    def evaluate_chunk(self, index, source, visit_limit, byte_limit, after=0, visited=0, subdivide=False,
+                       only_rank=None, record_deferred=False):
+        """Return a prefix ending at an exact preorder rank, or the entire remaining unit."""
+        stats, enumeration, results = Counter(), Counter(), {}
+        consumed = 0
+        deferred = []
+        committed_rank, committed_visits = after, visited
 
         def visit():
             nonlocal visited
@@ -304,46 +333,64 @@ class Domain:
                 raise toolbox.SearchLimit("coefficient tree visit budget exceeded for this work unit")
 
         if self.mode == "log":
-            candidates = self.log_candidates(index, stats, visit)
+            candidates = self.log_candidates(index, enumeration, visit, after)
         elif self.mode == "digit":
-            candidates = (self.digit_candidate(index),)
+            candidates = ((1, *self.digit_candidate(index)),)
         elif self.mode == "gaussian":
-            candidates = (self.gaussian_candidate(index),)
+            candidates = ((1, *self.gaussian_candidate(index)),)
         elif self.mode == "grid":
-            candidates = ((self.adapter, dict(self.fixed, **grid_item(self.axes, index)), None),)
+            candidates = ((1, self.adapter, dict(self.fixed, **grid_item(self.axes, index)), None),)
         else:
             row = self.presets[index]
-            candidates = ((row["adapter"], row["input"], row.get("label")),)
-        for adapter, spec, label in candidates:
-            stats["generated"] += 1
+            candidates = ((1, row["adapter"], row["input"], row.get("label")),)
+        for rank, adapter, spec, label in candidates:
+            if only_rank is not None and rank != only_rank:
+                raise ValueError("recorded evaluation rank no longer identifies a candidate")
+            if record_deferred and len(deferred) >= 256:
+                if subdivide:
+                    return stats, list(results.values()), committed_rank, committed_visits, deferred
+                raise DeferredLimit("candidate evaluation receipts require a smaller batch")
             try:
                 if self.mode == "gaussian" and not gaussian_prefilter(spec):
                     raise math.Rejected("modular Gaussian product obstruction")
                 certificate = certify(adapter, spec, source)
-                if certificate["result"]["status"] == "mathematical_rejection":
-                    stats["mathematical rejection: exact checker witness"] += 1
-                    continue
             except math.Rejected as error:
-                stats[f"mathematical rejection: {error}"] += 1
+                outcome = f"mathematical rejection: {error}"
             except math.Unsupported as error:
-                stats[f"unsupported operation: {error}"] += 1
+                outcome = f"unsupported operation: {error}"
             except toolbox.SearchLimit as error:
-                stats[f"incomplete candidate evaluation: {error}"] += 1
+                outcome = f"incomplete candidate evaluation: {error}"
+                if record_deferred:
+                    deferred.append((rank, outcome))
             except ValueError as error:
                 if self.mode not in {"digit", "grid"}:
                     raise
-                stats[f"invalid {self.mode} parameters: {error}"] += 1
+                outcome = f"invalid {self.mode} parameters: {error}"
             else:
-                size = len(encode(certificate).encode("utf-8"))
-                consumed += size
-                if consumed > byte_limit:
-                    raise toolbox.SearchLimit("certificate output exceeds this work unit's byte budget")
-                results[certificate["id"]] = (certificate, label)
-                if certificate["result"]["status"] == "candidate_missing_hypothesis":
-                    stats["candidates with missing hypotheses"] += 1
+                status = certificate["result"]["status"]
+                if status == "mathematical_rejection":
+                    outcome = "mathematical rejection: exact checker witness"
                 else:
-                    stats["verified"] += 1
-        return stats, list(results.values())
+                    size = len(encode(certificate).encode("utf-8"))
+                    if consumed + size >= byte_limit:
+                        if subdivide and committed_rank > after:
+                            return stats, list(results.values()), committed_rank, committed_visits, deferred
+                        raise CertificateLimit("certificate output exceeds this work unit's byte budget",
+                                               size, byte_limit)
+                    consumed += size
+                    results[certificate["id"]] = (certificate, label)
+                    outcome = "candidates with missing hypotheses" if status == "candidate_missing_hypothesis" else "verified"
+            stats.update(enumeration)
+            enumeration.clear()
+            stats["generated"] += 1
+            stats[outcome] += 1
+            committed_rank, committed_visits = rank, visited
+            if only_rank is not None:
+                return stats, list(results.values()), 0, 0, deferred
+        if only_rank is not None:
+            raise ValueError("recorded evaluation rank is outside its work unit")
+        stats.update(enumeration)
+        return stats, list(results.values()), 0, 0, deferred
 
 
 def gaussian_prefilter(spec):

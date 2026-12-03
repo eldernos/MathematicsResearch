@@ -14,7 +14,7 @@ Certificates include canonical input, exact results, relevant arithmetic witness
 
 ## Persistence and objective definitions
 
-The [SQL schema](../../scripts/arithmetic_engine/schema.sql) stores jobs, certificates, job memberships and frontier memberships. Work units are indexed by combinations or by mixed-radix parameter grids and only a bounded batch is in flight. The coordinator publishes each batch in a single transaction after checking its starting cursor. Repeated worker results and repeated candidates share a canonical ID. A process failure leaves only completed transactions durable. The progress report distinguishes a stopped cursor from a fully visited domain with checker-limited evaluations.
+The [SQL schema](../../scripts/arithmetic_engine/schema.sql) stores jobs, certificates, job memberships and frontier memberships. Work units are indexed by combinations or by mixed-radix parameter grids and only a bounded batch is in flight. The coordinator publishes each batch or coefficient chunk in a single transaction after checking its lease, starting cursor and sub-unit rank. Repeated candidates share a canonical ID. A process failure leaves only completed transactions durable. The progress report distinguishes a stopped cursor from a fully visited domain with checker-limited evaluations.
 
 Finite profiles are scoped by target, radix, shift and window cap. Their dimensions include off-radix and total shifted denominator logs in nats, supported denominator depth in radix digits, absolute error, matched digits after shifting, numerator and coefficient heights, scheduled support size, off-radix prime count and rational orbit period. The matched-window objective certifies the common radix prefix for every number in the target interval and the rational approximant. It is a conservative window measurement. Prime sets and depths remain available as certificate data. Template tests are recorded as hypothesis checks.
 
@@ -34,6 +34,6 @@ A snapshot import uses a separate atomic write transaction. The original job con
 
 ## Source compatibility
 
-The Phase 43 integration retains the exact checker inputs from engine commit `40df7d5` and incorporates the 32-action Phase 42 synthesis toolbox. Readable control or worker state is distinct from resumable state. Resume requires the original checker and execution fingerprints, including the numbering of the work domain. To move results between versions, use sealed snapshots and certified reissuance. [Migration and rollback](migration-and-rollback.md)
+The Phase 43 integration retains the exact checker inputs from engine commit `40df7d5` and incorporates the 32-action Phase 42 synthesis toolbox. Resume requires the recorded checker and a compatible execution fingerprint for the numbered work domain. To move results between checker versions, use sealed snapshots and certified reissuance. [Migration and rollback](migration-and-rollback.md)
 
 Open problems and additional grammars are documented in the [adapter reference](capabilities.md).

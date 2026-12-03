@@ -85,7 +85,7 @@ def ingest_snapshot(snapshot_path, destination, *, job_id=None, limit=10):
     source = source_record()
     with closing(readonly(snapshot_path, sealed=True)) as snapshot:
         version = schema_version(snapshot)
-        if version not in (1, SCHEMA_VERSION):
+        if not 1 <= version <= SCHEMA_VERSION:
             raise ValueError("unsupported snapshot schema")
         if snapshot.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
             raise ValueError("snapshot failed SQLite integrity checks")
