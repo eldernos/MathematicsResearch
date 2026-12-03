@@ -1,0 +1,46 @@
+id = "candidate-a-signed-lambert"
+title = "Digit Asymmetry and Simple Nonnormality in Signed Lambert Series"
+short_title = "Signed Lambert digit asymmetry"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-02
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11A63", "11N37", "11J72"]
+keywords = ["Lambert series", "simple nonnormality", "signed digits", "carries", "Erdős–Borwein constant"]
+registry_ids = ["GF-66", "GF-176", "GF-188", "GF-191", "GF-209", "GF-224", "GF-231", "GF-252", "BA-108", "BA-117", "BA-118"]
+supersedes = ""
+research_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+lean_commit = "b4c8865f9730b58d84492848d8964e804d87f74b"
+verification_receipt_commit = "343979cae3cd25d5fc50e4895a34ef37505b59a2"
+abstract = """
+For E_+(2^k) = Σ 1/(2^(kn)+1), the coefficient of 2^(-km) in the expansion is
+positive for odd m, zero for m ≡ 2 mod 4 and negative for 4 | m. With N → ∞ and
+then k → ∞, every fixed binary word has frequency tending to (2/3)1[w=0^L] +
+(1/3)1[w=1^L]. The number E_+(2^k) is not simply normal in base two for k ≥ 16
+and the squarefree-index series for k ≥ 15. E_+(8) is not simply normal in any
+base 2^l with l ≥ 4 (base 16 via sign-dependent carry prices) and the
+squarefree E_+*(8) for l ≥ 2. Symmetric prices, period-three asymmetric prices
+and all separate-source termwise prices of any period cannot decide base eight
+for E_+(8). Binary k ≤ 15 and E_+(8) in bases 2, 4, 8 are open."""
+
+[evidence]
+one_third_law = "Paper proof"
+binary_thresholds = "Lean-supported paper proof; Finite certificate"
+radix_classification = "Lean-supported paper proof; Finite certificate"
+base256_and_disjunctive = "Kernel-verified"
+barriers = "Paper proof; Finite certificate; boundary-flux and matching lemmas kernel-verified"
+proportion_spectrum = "Paper proof"
+external_inputs = "Mertens; Halász 1968; Granville–Soundararajan 1999 Cor. 1; Poisson–Dirichlet limit"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+readiness = "PRIORITY_AND_READINESS.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Claude Sonnet 5.5 assembled this manuscript from the Phase 36 to Phase 41 proofs and the pinned Lean declarations and performed the Hail build and citation checks (Phase 42, W1-P3)."
+review_status = "Independent human specialist review is outstanding. Cross-model review is not independent human peer review."
