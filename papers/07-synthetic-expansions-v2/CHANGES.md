@@ -157,4 +157,13 @@ The labels of the removed statements (`sec:allprime`, `eq:gridcount`, `lem:poled
 
 ### Editorial
 
-The byline date is now 27 November 2026. The release steps listed above are unchanged and are owner steps: `paper.pdf`, `metadata.toml`, `submission/`, and the manifest and registry entries. **PDF compilation with `pdflatex`/`bibtex` is pending.** The tools are installed neither locally nor on `hail`, so the current draft has only passed the structural check recorded in [VERIFICATION.md](VERIFICATION.md).
+The byline date is now 3 December 2026 (it was 27 November 2026 in the previous draft). The release steps listed above are unchanged and are owner steps: the manifest and registry entries, and the release tag.
+
+### Completion on 3 December 2026 (Phase 43, agent W1-P3-PaperE-P2-Sonnet)
+
+- **Typeset.** `paper.pdf` was compiled on `hail`: 48 pages, 0 undefined references or citations, 0 BibTeX warnings, 0 overfull boxes; SHA-256 `309dddb605ff766a941a75f7fc5b9061ea4971e3405737467512c21077684f4f`. The statement of 27 November that the tools are unavailable on `hail` was wrong for non-interactive `ssh`: TinyTeX is installed under `~/.TinyTeX/bin/*` and must be put on `PATH` explicitly.
+- **Polish.** Stale comment at line 13 of `paper.tex` (it named the dropped module `ProtectedPole`) now names only `PowerSumPeeling`; the byline date is updated. No mathematical statement, label or number was changed.
+- **Bibliography.** DEKKM (IMRN 2023, no. 12, pp. 10313–10349) and Ghidelli (J. London Math. Soc. 102 (2020), no. 1, pp. 43–68) now carry Crossref volume, issue and page data.
+- **Verification.** 31 / 31 Lean pins resolve; the five finite-check scripts were rerun (exit 0); see [VERIFICATION.md](VERIFICATION.md).
+- **Package.** Added `metadata.toml`, `PRIORITY_AND_READINESS.md` and `submission/` (drafts marked NOT SUBMITTED; `submission/ALPHAXIV_SETUP.md` configures a **new version** of the existing alphaXiv record VII, never a duplicate).
+- **Not done.** No independent human read; the primary-source literature checks of items 3–6 of the LEDGER's outstanding list; the Manai (arXiv:2508.09319) comparison remains with [Paper XII](../12-all-prime-normality-exponents/).

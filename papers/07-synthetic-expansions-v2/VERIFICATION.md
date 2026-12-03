@@ -6,7 +6,7 @@ This file maps every numbered statement of version 2.0 to one evidence label: **
 
 Version 1.0 is archived unchanged in [`papers/07-synthetic-expansions/`](../07-synthetic-expansions/), with its own [verification map](../07-synthetic-expansions/VERIFICATION.md). The changes are listed in [CHANGES.md](CHANGES.md) and the literature comparison is in [LEDGER.md](LEDGER.md).
 
-**Split (27 November 2026).** The former §9 (all-prime polynomial normality and irrationality exponents) is now the companion candidate draft [Paper XII](../12-all-prime-normality-exponents/), whose own [verification map](../12-all-prime-normality-exponents/VERIFICATION.md) covers it. The boundary section is now §9, the questions §10, formal verification §11 and the AI disclosure §12. **PDF compilation with `pdflatex` and `bibtex` is pending before release.** Neither tool is installed on the local Windows host or on the Linux build server `hail`, so the current draft has not been typeset. The statement numbers below come from a structural count of `paper.tex`.
+**Split (27 November 2026).** The former §9 (all-prime polynomial normality and irrationality exponents) is now the companion candidate draft [Paper XII](../12-all-prime-normality-exponents/), whose own [verification map](../12-all-prime-normality-exponents/VERIFICATION.md) covers it. The boundary section is now §9, the questions §10, formal verification §11 and the AI disclosure §12. **Typeset (3 December 2026).** The draft was compiled on the Linux build server `hail` (TinyTeX under `~/.TinyTeX`; see "Typesetting receipt" below): 48 pages, 0 undefined references or citations, 0 BibTeX warnings, 0 overfull boxes. The statement numbers below come from a structural count of `paper.tex` and agree with the typeset numbering.
 
 ## Pinned commits
 
@@ -119,7 +119,25 @@ From the repository root, native Windows Python 3.13 with bytecode disabled:
 | `python -B scripts/phase23_nonlinear_short_orbits.py` | 0 | about 1 s; "All exact checks passed."; every number quoted in Remark 9.19 and above matches the output |
 | `python -B scripts/phase22_short_orbits.py` | 0 | "All Phase 22 C3-C4 checks passed." |
 
-The checks of 26 November 2026 (`phase20_normality.py`, `phase21_nonlinear.py`, `phase22_nonlinear_boundary.py`, all exit 0) were not rerun. The supplementary check for Proposition 7.17 ($4\le H\le12$) stands as recorded in the previous version of this file.
+The checks of 26 November 2026 (`phase20_normality.py`, `phase21_nonlinear.py`, `phase22_nonlinear_boundary.py`, all exit 0) were not rerun on 27 November. The supplementary check for Proposition 7.17 ($4\le H\le12$) stands as recorded in the previous version of this file.
+
+### Rerun on 3 December 2026 (Phase 43, agent W1-P3-PaperE-P2-Sonnet)
+
+Native Windows Python, from the repository root of the Phase 43 branch at `428e434`, bytecode disabled. Each script was run once and the exit code recorded; output was not diffed against earlier runs beyond the printed "passed" lines.
+
+| Command | Exit | Final line |
+| --- | --- | --- |
+| `python -B scripts/phase22_short_orbits.py` | 0 | "All Phase 22 C3-C4 checks passed." (about 12 s) |
+| `python -B scripts/phase22_nonlinear_boundary.py` | 0 | "All Phase 22 Track C checks passed in 9.4 s." |
+| `python -B scripts/phase23_nonlinear_short_orbits.py` | 0 | "All exact checks passed." (about 1.6 s) |
+| `python -B scripts/phase19_grids.py` | 0 | certified $D_N<1/8$ lines for the three tested $N$ |
+| `python -B scripts/phase20_normality.py` | 0 | "phase20 checks passed" (about 2 min 23 s) |
+
+These are finite certificates and exact identities on finite ranges; they are not evidence for any asymptotic statement.
+
+### Lean pins
+
+Every `\leanP`, `\leanR` and `\lean` annotation in `paper.tex` (31 in all) was resolved against the pinned commits by `git show <commit>:NormalityChecker/<File>.lean`: the cited line contains the named declaration in **31 / 31** cases. This checks that a declaration of that name stands at that line, not that the informal statement matches the formal one. `lake build`, `Audit.lean` and `leanchecker` were not rerun for this candidate; `NormalityChecker/` is unchanged between the Phase 42 full-gate commit `20df915` and the Phase 43 baseline `428e434`.
 
 ## Manuscript checks run for this draft
 
@@ -129,9 +147,22 @@ The checks of 26 November 2026 (`phase20_normality.py`, `phase21_nonlinear.py`, 
   - Every one of the 36 `\cite` keys is in `references.bib`. All 36 entries are cited, and there are no duplicate keys.
   - **Zero** occurrences remain of the 18 labels removed with the split: `sec:allprime`, `eq:gridcount`, `lem:poledom`, `thm:allprime`, `thm:protected`, `lem:Ax`, `cor:dense`, `rem:algebras`, `thm:hybrid`, `lem:truncation`, `eq:separation`, `prop:ratioone`, `thm:geometric`, `thm:stoneham`, `rem:quasipoly`, `thm:F`, `thm:G`, `lem:largestprime`.
   - Every control sequence used is standard LaTeX/AMS or is defined in `../common/preamble.tex` or the paper preamble.
-- **Pending before release:**
-  - three `pdflatex` passes and `bibtex`, with inspection of numbering, overfull boxes and the new statements;
-  - `python3 scripts/portal.py check` after any registry update;
-  - committing the two scripts.
+- **Done on 3 December 2026:** the typesetting receipt below; the Lean pin check; the rerun of the five finite-check scripts. The two scripts `scripts/phase22_short_orbits.py` and `scripts/phase23_nonlinear_short_orbits.py` are tracked in the repository.
+- **Still pending before release:** an independent human read (no human specialist has read any proof); the `python3 scripts/portal.py check` and `papers/check_release.py` gates after the owner's manifest and registry updates; the primary-source checks listed under "Outstanding checks" in [LEDGER.md](LEDGER.md).
 
-  The 26 November scratch build (48 pages, TinyTeX) predates the split and the Phase 23 additions, and does not describe this draft.
+The 26 November scratch build (48 pages, TinyTeX) predated the split and the Phase 23 additions; the receipt below supersedes it.
+
+### Typesetting receipt (3 December 2026)
+
+`paper.pdf` was compiled on `hail` (no WSL) from `paper.tex`, `references.bib` and `../common/` in a clean directory `/tmp/phase43-p3-vii` (deleted after the copy-back), with `pdflatex`, `bibtex`, `pdflatex`, `pdflatex`, `SOURCE_DATE_EPOCH=1795547923` and `TZ=UTC`.
+
+| Check | Result |
+|---|---|
+| Pages | **48** (US Letter) |
+| Undefined references / citations | **0 / 0**; no `??` in the extracted text |
+| BibTeX warnings | **0** (36 entries; the DEKKM and Ghidelli entries now carry Crossref volume, issue and pages) |
+| Overfull boxes | **0** |
+| Underfull boxes | 3, cosmetic |
+| SHA-256 of the committed `paper.pdf` | `309dddb605ff766a941a75f7fc5b9061ea4971e3405737467512c21077684f4f` (identical on `hail` and after `scp`) |
+
+The PDF was not rebuilt twice to compare hashes, so byte-for-byte reproducibility is not claimed. The only edits to `paper.tex` since the 27 November draft are the removal of the stale `ProtectedPole` comment (line 13) and the byline date (3 December 2026); the bibliography gained Crossref volume, issue and page data.
