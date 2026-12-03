@@ -70,12 +70,51 @@ def last_event(seed, prime, cut):
     return seed
 
 
+def prime_five_moment(cut):
+    return Fraction(28, last_event(28, 5, cut)) - Fraction(32, last_event(32, 5, cut))
+
+
+def check_joint_mask_flow():
+    first_exponent, last_exponent = 8, 25
+    first_cut, stop = 32, 5 ** (last_exponent + 1)
+    events = {first_cut, stop}
+    for seed in (28, 32):
+        event = seed
+        while event < stop:
+            if event >= first_cut:
+                events.add(event)
+            event *= 5
+    cuts = sorted(events)
+    intervals = [(left, right) for left, right in zip(cuts, cuts[1:])
+                 if prime_five_moment(left)]
+    assert intervals == [(28 * 5 ** j, 32 * 5 ** j) for j in range(1, last_exponent - 1)]
+
+    # Restore the geometric past of the first complete shell [125, 625).
+    shell_mass = sum(right - left for left, right in intervals if 125 <= left < 625)
+    earlier_mass = Fraction(shell_mass, 5 - 1)
+    for exponent in range(first_exponent, last_exponent + 1):
+        start, end = 5 ** exponent, 5 ** (exponent + 1)
+        # Between these cuts the prefix mass is affine, so its ratio to the
+        # cutoff is monotone (or constant).
+        vertices = [start, *(cut for cut in cuts if start < cut < end), end]
+        finite, periodic = [], []
+        for cut in vertices:
+            mass = sum(max(0, min(cut, right) - left) for left, right in intervals)
+            finite.append(Fraction(mass, cut))
+            periodic.append((mass + earlier_mass) * Fraction(1, cut))
+        scale = 5 ** (exponent - 2)
+        assert (min(finite), max(finite)) == (
+            Fraction(scale - 5, 28 * scale), Fraction(5 * scale - 5, 32 * scale))
+        assert (min(periodic), max(periodic)) == (Fraction(1, 28), Fraction(5, 32))
+    shells = last_exponent - first_exponent + 1
+    print(f"Joint mask flow: {shells} shells, exact limiting endpoints 1/28 and 5/32")
+
+
 def check_joint_cells():
     cases = 0
     for u, v in product(range(2, 6), range(32, 160)):
         c1, c2 = (last_event(m, 3, u) for m in (1, 2))
-        c28, c32 = (last_event(m, 5, v) for m in (28, 32))
-        extra = Fraction(28, c28) - Fraction(32, c32)
+        extra = prime_five_moment(v)
         first, second = Fraction(-1, c1), Fraction(1, c2)
         rows = ((first, second, first + second, 0),
                 (0, 0, 0, Fraction(-1, c1)),
@@ -89,10 +128,8 @@ def check_joint_cells():
                     assert matrix_rank(projected) == bool(subset) + bool(fourth) + (
                         bool(extra) * (len(subset) >= 2))
                     cases += 1
-    # The fifth-prime hole uses the shell [25,125) at the previous scale.
-    assert (Fraction(4, 4 * 28), Fraction(5 * 4, 4 * 32)) == (
-        Fraction(1, 28), Fraction(5, 32))
     print(f"Joint cells: {cases} projected rank checks")
+    check_joint_mask_flow()
 
 
 def reciprocal_quadruple(n):
@@ -107,8 +144,10 @@ def check_resets():
         seeds = reciprocal_quadruple(n)
         assert len(set(seeds)) == 4 and all(m % 3 == 1 for m in seeds)
         assert tuple(m % 2 for m in seeds) == (0, 0, 1, 1)
-        terms = [Fraction((-1) ** m, m) for m in sorted(seeds)]
-        assert sum(terms) == 0 and all(sum(terms[:j]) for j in range(1, 4))
+        terms = [Fraction((-1) ** m, m) for m in seeds]
+        assert sum(terms) == 0
+        assert all(sum(subset) for size in range(1, len(terms))
+                   for subset in combinations(terms, size))
         common = 1
         for m in seeds:
             common = common * m // gcd(common, m)
@@ -298,18 +337,114 @@ def check_reciprocal_prefixes():
     print("Reciprocal: four exact full-packet starts and shift error enclosures")
 
 
-def check_cube_and_cap():
+def check_cube():
     unit_minima = dict.fromkeys(range(9), 4)
     for residues in product(range(3), repeat=3):
         m = sum(r ** 3 for r in residues) % 9
         unit_minima[m] = min(unit_minima[m], sum(r != 0 for r in residues))
     assert tuple(unit_minima.values()) == (0, 1, 2, 3, 4, 4, 3, 2, 1)
-    # At s=1 this is the uniform pressure increment before taking its logarithm.
-    for m in range(3, 10):
-        for size in range(2, m):
-            gap = Fraction(1, 4 * size * (m + 1) ** 2)
-            assert (1 + gap) * size == size + Fraction(1, 4 * (m + 1) ** 2)
-    print("Cube: nine residue floors. Cap alphabets: 28 pressure increments.")
+    print("Cube: nine residue floors")
+
+
+def integer_sqrt(value):
+    """Floor square root by integer Newton iteration."""
+    upper = 1 << ((value.bit_length() + 1) // 2)
+    while upper:
+        root = (upper + value // upper) // 2
+        if root >= upper:
+            return upper
+        upper = root
+    return 0
+
+
+def dyadic_weight_bounds(base, numerator, exponent_bits, unit):
+    """Enclose unit * base ** (numerator / 2 ** exponent_bits) by integers."""
+    lower = base.numerator * unit // base.denominator
+    upper = lower + 1
+    lo, hi = unit, unit
+    for bit in range(exponent_bits - 1, -1, -1):
+        lower = integer_sqrt(lower * unit)
+        upper = integer_sqrt(upper * unit) + 1
+        if numerator & (1 << bit):
+            lo = lo * lower // unit
+            hi = (hi * upper + unit - 1) // unit
+    return lo, hi
+
+
+def check_cap_dimensions():
+    """Use the signs of transfer pressure to certify nested dimension gaps."""
+    # One invariant interval works for every alphabet contained in {1, ..., 6}.
+    max_cap, grid_size, exponent_bits = 6, 128, 8
+    unit, exponent_denominator = 1 << 48, 1 << exponent_bits
+    left, right = Fraction(1, max_cap + 1), Fraction(max_cap + 1, max_cap + 2)
+    step = (right - left) * Fraction(1, grid_size)
+    digits = range(1, max_cap + 1)
+    branches = {}
+    for a in digits:
+        branches[a] = []
+        for j in range(grid_size + 1):
+            x = left + j * step
+            image = Fraction(1, a + x)
+            position = (image - left) * Fraction(1, step)
+            assert 0 <= position <= grid_size
+            floor = position.numerator // position.denominator
+            ceiling = -(-position.numerator // position.denominator)
+            branches[a].append((floor, ceiling, image ** 2))
+
+    @cache
+    def transfer_weights(exponent, a):
+        return [(i, j, *dyadic_weight_bounds(base, exponent, exponent_bits, unit))
+                for i, j, base in branches[a]]
+
+    def dimension_bracket(alphabet):
+        if len(alphabet) == 1:
+            return Fraction(0), Fraction(0)
+
+        @cache
+        def pressure_sign(exponent):
+            rows = list(zip(*(transfer_weights(exponent, a) for a in alphabet)))
+            lower = upper = [unit] * (grid_size + 1)
+            for _ in range(96):
+                # Exact iterates are decreasing in x: every word contributes
+                # (c*x+d)^(-2s) with c,d positive. Use the right image grid
+                # point for a lower bound and the left point for an upper one.
+                lower = [sum(lo * lower[j] for _, j, lo, _ in row) // unit
+                         for row in rows]
+                upper = [(sum(hi * upper[i] for i, _, _, hi in row) + unit - 1) // unit
+                         for row in rows]
+                if lower[-1] > unit:
+                    return 1
+                if upper[0] < unit:
+                    return -1
+            return 0
+
+        bounds = []
+        for sign, known, other in ((1, 0, exponent_denominator), (-1, exponent_denominator, 0)):
+            while abs(known - other) > 1:
+                middle = (known + other) // 2
+                if pressure_sign(middle) == sign:
+                    known = middle
+                else:
+                    other = middle
+            bounds.append(Fraction(known, exponent_denominator))
+        return tuple(bounds)
+
+    brackets = {alphabet: dimension_bracket(alphabet)
+                for size in digits for alphabet in combinations(digits, size)}
+    cases = 0
+    for b, (lower_b, _) in brackets.items():
+        for size in range(1, len(b)):
+            for a in combinations(b, size):
+                gap = lower_b - brackets[a][1]
+                assert gap > 0, (a, b, brackets[a], brackets[b])
+                for cap in range(max(b), max_cap + 1):
+                    factor = 1 + Fraction(len(b) - size, 4 * size * (cap + 1) ** 2)
+                    # Compare the published logarithmic bound by exponentiating
+                    # both sides and clearing the rational gap's denominator.
+                    assert (cap + 1) ** (2 * gap.numerator) >= factor ** gap.denominator
+                    cases += 1
+    assert cases == 846
+    print(f"Cap alphabets: {cases} dimension gaps certified with rational transfer bounds")
 
 
 def dyadic_mass_functions(degree, modulus):
@@ -433,7 +568,8 @@ if __name__ == "__main__":
     check_resets()
     check_quadratic_rows()
     check_pade()
-    check_cube_and_cap()
+    check_cube()
+    check_cap_dimensions()
     check_reciprocal_prefixes()
     check_comparable_shells()
     check_dyadic_mass()
