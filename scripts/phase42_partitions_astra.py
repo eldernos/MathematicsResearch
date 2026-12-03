@@ -9,7 +9,7 @@ def audit():
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant):
             assert type(node.value).__name__ not in {"float", "complex"}
-        assert not isinstance(node, ast.Div)
+        assert not isinstance(node, (ast.Div, ast.Pow))
         if isinstance(node, ast.Import):
             assert all(item.name == "ast" for item in node.names)
         if isinstance(node, ast.ImportFrom):
@@ -20,6 +20,12 @@ def audit():
         if isinstance(node, ast.Attribute):
             assert node.attr not in {"float", "complex", "__truediv__", "__float__"}
     print("AST audit passed (integer and Fraction arithmetic)")
+
+
+def ipow(base, exponent):
+    if type(exponent) is not int or exponent < 0:
+        raise ValueError("ordinary powers require a nonnegative integer exponent")
+    return pow(base, exponent)
 
 
 def primes(limit):
@@ -99,7 +105,7 @@ def joint_banks():
         for b in (1, 2):
             residues = [tuple(pow(b, m, q) * pow(m, -s, q) % q
                               for s, q in enumerate(moduli, 1)) for m in indices]
-            assert vectors_and_witness(zip(indices, residues), moduli) == p ** 3
+            assert vectors_and_witness(zip(indices, residues), moduli) == ipow(p, 3)
     print("4 full joint banks in Z/p x Z/p^2, p=43,47 and B=1,2")
 
 
@@ -112,7 +118,7 @@ def exceptional_bank():
     for i in range(2):
         for t in range(modulus - 1):
             a = 4 + i + 4 * t
-            n = q * 3 ** a
+            n = q * ipow(3, a)
             values = tuple(pow(3, -n, modulus) * pow(n // q, -j, modulus) % modulus
                            for j in (1, 2))
             entries.append((n, values))
@@ -143,12 +149,12 @@ def paired_poles():
     for c, w in ((Fraction(1, 2), Fraction(1, 4)), (Fraction(2, 3), Fraction(1, 3))):
         def signed(n):
             sign = 1 if n % 4 == 1 else -1
-            return sign * w ** ((n - 1) // 2) * Fraction(1, n)
+            return sign * ipow(w, (n - 1) // 2) * Fraction(1, n)
 
         for p in primes(97):
             if p < 11:
                 continue
-            common = c * (1 if p % 4 == 1 else -1) * w ** ((p - 1) // 2)
+            common = c * (1 if p % 4 == 1 else -1) * ipow(w, (p - 1) // 2)
             for mask in range(8):
                 multipliers = [1] + [3 + 2*i for i in range(3) if mask & (1 << i)]
                 starts = [1] + [4 * ((p*m - 1) // 4) + 1 for m in multipliers]
@@ -219,7 +225,7 @@ def finite_groups(name, radix, stride, slot, ratio, orders, cutoffs):
         return n if stride == 1 else (n - slot) // stride
 
     def row(n, s):
-        return ratio ** exponent(n) * Fraction(1, n ** s)
+        return ipow(ratio, exponent(n)) * Fraction(1, ipow(n, s))
 
     used = set()
     stages = []
@@ -232,9 +238,9 @@ def finite_groups(name, radix, stride, slot, ratio, orders, cutoffs):
             q = p
             while q * p <= cutoff:
                 q *= p
-            moduli = tuple(p ** s for s in orders)
+            moduli = tuple(ipow(p, s) for s in orders)
             while q > 1:
-                target = tuple(-project(v * q ** s, m) % m
+                target = tuple(-project(v * ipow(q, s), m) % m
                                for v, s, m in zip(masses, orders, moduli))
                 if any(target):
                     def candidates():
@@ -263,7 +269,7 @@ def finite_groups(name, radix, stride, slot, ratio, orders, cutoffs):
                     masses = [v + sum((row(n, s) for n in helpers), Fraction())
                               for v, s in zip(masses, orders)]
                 for v, s in zip(masses, orders):
-                    assert ((q // p) ** s * v).denominator % p
+                    assert (ipow(q // p, s) * v).denominator % p
                 q //= p
         assert group and not used.intersection(group)
         assert all(supported(v, radix) for v in masses)
