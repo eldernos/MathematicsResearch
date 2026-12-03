@@ -1,6 +1,110 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 44 ArithmeticBalance theorems and generated equations.
+#print axioms NormalityChecker.ArithmeticBalance.anchored_walsh_count
+#print axioms NormalityChecker.ArithmeticBalance.anchored_walsh_reconstruction
+#print axioms NormalityChecker.ArithmeticBalance.anchoredWalsh.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.binary_correlation_zero_iff
+#print axioms NormalityChecker.ArithmeticBalance.binary_one_freq_balance
+#print axioms NormalityChecker.ArithmeticBalance.binary_simply_normal_iff_mean
+#print axioms NormalityChecker.ArithmeticBalance.binary_simply_normal_of_two_mass_budgets
+#print axioms NormalityChecker.ArithmeticBalance.binary_three_free_rays
+#print axioms NormalityChecker.ArithmeticBalance.binary_transition_correlation
+#print axioms NormalityChecker.ArithmeticBalance.bitSign.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.block_coverage
+#print axioms NormalityChecker.ArithmeticBalance.cap_two_popcounts_insufficient
+#print axioms NormalityChecker.ArithmeticBalance.centerTable.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.chainDivisorCount.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.chainNumerator.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.collective_binary_digit_balance
+#print axioms NormalityChecker.ArithmeticBalance.collective_carry_state
+#print axioms NormalityChecker.ArithmeticBalance.collectiveCarry.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.complement_bias_direction_barrier
+#print axioms NormalityChecker.ArithmeticBalance.complement_involution_pairing
+#print axioms NormalityChecker.ArithmeticBalance.complemented_digit_counts
+#print axioms NormalityChecker.ArithmeticBalance.complete_table_marginals
+#print axioms NormalityChecker.ArithmeticBalance.complete_table_unique
+#print axioms NormalityChecker.ArithmeticBalance.completedDepthPacket.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.completeTable.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.contrast_eliminates_marginals
+#print axioms NormalityChecker.ArithmeticBalance.cyclicPairCount.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.cyclotomic_half_turn
+#print axioms NormalityChecker.ArithmeticBalance.cyclotomic_period_balance
+#print axioms NormalityChecker.ArithmeticBalance.digit_contrast_zero_mean
+#print axioms NormalityChecker.ArithmeticBalance.digitContrast.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.endpoint_contrast_stability
+#print axioms NormalityChecker.ArithmeticBalance.flag.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.four_tied_atoms_depth_drop
+#print axioms NormalityChecker.ArithmeticBalance.gould_discrepancy_cell
+#print axioms NormalityChecker.ArithmeticBalance.gould_height_divisibility
+#print axioms NormalityChecker.ArithmeticBalance.greedy_digit_step
+#print axioms NormalityChecker.ArithmeticBalance.independent_order_extension_dimension
+#print axioms NormalityChecker.ArithmeticBalance.inputDepth.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.lambert_chain_cleared_prefix
+#print axioms NormalityChecker.ArithmeticBalance.lambert_chain_prefix_from_tail
+#print axioms NormalityChecker.ArithmeticBalance.lambert_chain_reflection
+#print axioms NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction
+#print axioms NormalityChecker.ArithmeticBalance.local_model_frequency_bounds
+#print axioms NormalityChecker.ArithmeticBalance.local_model_mismatch_budget
+#print axioms NormalityChecker.ArithmeticBalance.log_carry_run_recovery
+#print axioms NormalityChecker.ArithmeticBalance.log_carry_symbols
+#print axioms NormalityChecker.ArithmeticBalance.log_prefix_sum
+#print axioms NormalityChecker.ArithmeticBalance.log_rational_carry
+#print axioms NormalityChecker.ArithmeticBalance.log_tail_step
+#print axioms NormalityChecker.ArithmeticBalance.log_wrap_forces_zero
+#print axioms NormalityChecker.ArithmeticBalance.log_wrap_identity
+#print axioms NormalityChecker.ArithmeticBalance.log_wrap_iff
+#print axioms NormalityChecker.ArithmeticBalance.logRationalCarry.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.logTail.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.logWrap.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.marginCoordinates.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.multiplier_thirteen_block
+#print axioms NormalityChecker.ArithmeticBalance.multiplier_thirteen_pairs
+#print axioms NormalityChecker.ArithmeticBalance.naf_charging_bound
+#print axioms NormalityChecker.ArithmeticBalance.naf_digit_charges
+#print axioms NormalityChecker.ArithmeticBalance.naf_nonadjacent
+#print axioms NormalityChecker.ArithmeticBalance.naf_orbit_set
+#print axioms NormalityChecker.ArithmeticBalance.nafRegion.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.odd_period_bias
+#print axioms NormalityChecker.ArithmeticBalance.odd_taylor_residue_update
+#print axioms NormalityChecker.ArithmeticBalance.orderStepBlock.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.pair_complement_block
+#print axioms NormalityChecker.ArithmeticBalance.pair_complement_prefix
+#print axioms NormalityChecker.ArithmeticBalance.pair_complement_simply_normal
+#print axioms NormalityChecker.ArithmeticBalance.pairBit.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.periodicPopcount.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.polynomial_phase_relation
+#print axioms NormalityChecker.ArithmeticBalance.positive_wrap_episode_bound
+#print axioms NormalityChecker.ArithmeticBalance.positive_wrap_starts_separated
+#print axioms NormalityChecker.ArithmeticBalance.positive_wrap_total_bound
+#print axioms NormalityChecker.ArithmeticBalance.positiveWrapStart.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.prime_ray_unique
+#print axioms NormalityChecker.ArithmeticBalance.protected_grid_word_step
+#print axioms NormalityChecker.ArithmeticBalance.protected_prime_excludes_reflection
+#print axioms NormalityChecker.ArithmeticBalance.radix_digit_sum
+#print axioms NormalityChecker.ArithmeticBalance.reflected_carry_defect
+#print axioms NormalityChecker.ArithmeticBalance.relation_fourier_divisibility
+#print axioms NormalityChecker.ArithmeticBalance.relation_geometric_factor
+#print axioms NormalityChecker.ArithmeticBalance.residueBit.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.seven_ray_diagonal
+#print axioms NormalityChecker.ArithmeticBalance.seven_ray_pole_clearing
+#print axioms NormalityChecker.ArithmeticBalance.sevenRayIndices.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.simultaneous_four_atom_seed_drop
+#print axioms NormalityChecker.ArithmeticBalance.sliding_marginal_bound
+#print axioms NormalityChecker.ArithmeticBalance.sliding_marginal_identity
+#print axioms NormalityChecker.ArithmeticBalance.sliding_marginal_tendsto_zero
+#print axioms NormalityChecker.ArithmeticBalance.taylor_transition_cylinder
+#print axioms NormalityChecker.ArithmeticBalance.ternary_odd_five_free_rays
+#print axioms NormalityChecker.ArithmeticBalance.two_component_carry
+#print axioms NormalityChecker.ArithmeticBalance.two_sided_digit_mass
+#print axioms NormalityChecker.ArithmeticBalance.variable_overlap_record_bound
+#print axioms NormalityChecker.ArithmeticBalance.walsh.eq_1
+#print axioms NormalityChecker.ArithmeticBalance.walsh_duality
+#print axioms NormalityChecker.ArithmeticBalance.walsh_inversion
+#print axioms NormalityChecker.ArithmeticBalance.zero_mean_contrast_reconstruction
+#print axioms NormalityChecker.ArithmeticBalance.zeroMargins.eq_1
+
 -- Phase 43 IntrinsicDiscovery theorems.
 #print axioms NormalityChecker.IntrinsicDiscovery.prefix_numerator
 #print axioms NormalityChecker.IntrinsicDiscovery.prefix_counter
@@ -1616,12 +1720,13 @@ run_cmd do
   let listed := Std.HashSet.ofList results
   for (name, info) in env.constants.toList do
     if listed.contains name then continue
-    let some idx := env.getModuleIdxFor? name | continue
-    let origin := env.header.moduleNames[idx.toNat]!
-    let optimization := origin == `NormalityChecker.ArithmeticOptimization
+    let origin := (env.getModuleIdxFor? name).map fun idx => env.header.moduleNames[idx.toNat]!
+    let optimization := origin == some `NormalityChecker.ArithmeticOptimization
     let includeDecl := match info with
-      | .thmInfo _ => `NormalityChecker |>.isPrefixOf origin
-      | .defnInfo _ => optimization || origin == `NormalityChecker.ArithmeticSynthesis
+      | .thmInfo _ =>
+        (`NormalityChecker.ArithmeticBalance |>.isPrefixOf name) ||
+          origin.any (`NormalityChecker |>.isPrefixOf ·)
+      | .defnInfo _ => optimization || origin == some `NormalityChecker.ArithmeticSynthesis
       | _ => false
     if !includeDecl then continue
     if isPrivateName name || name.isInternal then

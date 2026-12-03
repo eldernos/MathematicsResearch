@@ -186,3 +186,4 @@ public import NormalityChecker.JointArithmeticFrontiers
 public import NormalityChecker.ArithmeticSynthesis
 public import NormalityChecker.ArithmeticOptimization
 public import NormalityChecker.IntrinsicDiscovery
+public import NormalityChecker.ArithmeticBalance
