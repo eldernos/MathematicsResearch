@@ -41,7 +41,7 @@ normal numbers; finite orders of normality; q-series; theta functions; algebraic
 
 ## 8. AI Track classification
 
-**Proposed classification: AI Track.** As read from the official alphaXiv submission policy page in this task (the owner should re-read it on the day of submission and correct this section if the policy has changed), alphaXiv distinguishes human-written submissions from an AI Track. It does not provide a structured five-part contribution form. The manuscript was drafted, its proofs and computations written, and its Lean statements produced by AI models under the owner's direction, so claiming a human-written classification would not be honest. The owner remains responsible for the submission.
+**Proposed classification: AI Track.** As read from the official alphaXiv submission policy page in this task (the owner should re-read it on the day of submission and correct this section if the policy has changed), alphaXiv distinguishes human-written submissions from an AI Track. The documented publish operation does require a structured `ai_disclosure`: a rating of `ai`, `mixed` or `human` for each of idea, literature, experiments, analysis and writing, and up to ten tool records (see `papers/submission/POLICIES.md`). An earlier draft of this sheet said that no structured five-part form exists; that contradicted the policy summary and was corrected in Phase 44 (section 18). The manuscript was drafted, its proofs and computations written, and its Lean statements produced by AI models under the owner's direction, so claiming a human-written classification would not be honest. The owner remains responsible for the submission.
 
 ## 9. AI contribution disclosure (five-part, owner-approvable text)
 
@@ -61,6 +61,7 @@ The following is honest descriptive text for the disclosure field or the paper c
 
 * CC BY 4.0 (the value recorded in `metadata.toml`; permits reuse with attribution).
 * CC BY-SA 4.0.
+* CC BY-NC-SA 4.0.
 * CC BY-NC-ND 4.0 or the alphaXiv default non-exclusive license, if the owner prefers to restrict reuse.
 * CC0 only if the owner wants no attribution requirement.
 
@@ -111,3 +112,23 @@ See [announcement.md](announcement.md) (NOT SENT). Post only after the record is
 ## 17. Specialist summary
 
 See [summary.md](summary.md). It is written for a reader in metric number theory or automata theory and states exactly what is kernel-verified and what is a written proof.
+
+## 18. Phase 44 reconciliation addendum (Candidate I v2; no submission, no owner decision made)
+
+Added by the Phase 44 publication reconciler (`W1-P-Publication-Glossary-Sonnet`) to bring this sheet in line with the 17-item sheet of Candidate L and with [`papers/submission/POLICIES.md`](../../submission/POLICIES.md). Nothing was uploaded, entered in a form, sent or recorded, and `papers/manifest.toml` and `papers/alphaxiv-records.toml` were not edited. The corrections in section 8 and in the licence list of section 11 are the only edits to the earlier text. Cross-provider AI review is not independent human peer review.
+
+**Structured AI disclosure (proposal; the owner confirms every rating and tool from the development record).** Sections 8 and 9 hold the descriptive text. The publish operation needs one rating per stage:
+
+| Stage | Proposed rating | Basis |
+|---|---|---|
+| Idea | `ai` or `mixed` (owner decides; the owner set the research questions, the models proposed the conjectures, the multi-clock algorithm and the theorem) | Section 9. The policy summary says owner direction alone does not establish mixed authorship; whether to apply one rule to all papers is an owner decision (`notes/phase43/publication-batch.md`, section 5). |
+| Literature | `ai` | Section 9: models searched and summarized; no systematic human search. |
+| Experiments | `ai` | Section 9: all exact computations and Lean declarations were written by models. |
+| Analysis | `ai` | Section 9: proofs were written by models and reviewed only by models. |
+| Writing | `ai` | Section 9: manuscript, ledger and setup text were written by models. |
+
+Tool records (at most ten): the models named in this package's `LEDGER.md` and source notes, plus Claude Sonnet 5.5 (Claude Code, run inside T3 Code) as the Phase 43 writer of this package. The owner completes harness, model and contribution per model from the ledger. The Lean 4 kernel is not an AI tool.
+
+**Placeholders that remain.** The `<COMMIT>` occurrences (sections 1 and 12) cannot be filled until the package is merged. After the merge, `git log -1 --format=%H -- papers/candidate-i-qseries-automata-v2/paper.pdf` gives the pin for the PDF and `git rev-parse origin/main` the pin for the other files. Never link to a branch name or to `main`.
+
+**Route.** `scripts/alphaxiv_publish.py` does not accept a `candidate-*` directory, so the manual web-form route in section 14 is the route. After alphaXiv accepts the paper, the owner adds the record to `papers/alphaxiv-records.toml` in a separate change. A candidate receives a permanent Roman-numeral identifier only when the owner assigns one at release time; see `notes/phase44/w1-publication-glossary-sonnet.md`.

@@ -485,12 +485,27 @@ class GlossaryTests(unittest.TestCase):
         fn(data)
         return self.g.validate_glossary(data, self.results)
 
+    def test_phase44_terms_separate_project_specific_from_established(self):
+        """Each Phase 44 entry says which part is project-specific and which is established mathematics."""
+        by_slug = {t["slug"]: t for t in self.data["term"]}
+        slugs = ["arithmetic-balance", "normality-through-order-k", "exact-normality-order", "conditional-word-balance",
+                 "order-extension-constraints", "proof-accessibility-frontier", "finite-family-arithmetic-decomposition",
+                 "complement-involution", "collective-carry-balance", "verification-dependency-closure",
+                 "increment-doubling-word"]
+        for slug in slugs:
+            self.assertIn(slug, by_slug)
+            text = by_slug[slug]["definition"] + " " + by_slug[slug]["distinction"]
+            self.assertIn("Project-specific", text, slug)
+            self.assertIn("stablished", text, slug)
+            self.assertIn(f'id="term-{slug}"', self.page, slug)
+
     # -- source and validation
     def test_source_parses_and_is_valid(self):
         self.assertEqual(self.g.validate_glossary(self.data, self.results), [])
         terms = self.data["term"]
         self.assertGreaterEqual(len(terms), 55)
-        self.assertLessEqual(len(terms), 80)
+        self.assertLessEqual(len(terms), 90)
+        self.assertEqual(len(terms), 85)  # Phase 44: 75 entries plus ten (nine new Campaign XII P5 terms and increment-doubling-word)
         self.assertEqual(len({t["slug"] for t in terms}), len(terms))
         self.assertEqual([g["key"] for g in self.data["group"]],
                          ["representation", "grouping", "digits", "distribution", "verification"])

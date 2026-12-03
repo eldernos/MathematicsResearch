@@ -21,7 +21,7 @@
 | 3 | Title | *Exact Discrepancy Laws and Radix Dependence in Multiplicative Lambert Series* (identical in `paper.pdf`, `metadata.toml`, this file). | ☐ |
 | 4 | Abstract | Plain-text abstract in [`abstract.txt`](abstract.txt) (no TeX macros; matches the PDF abstract in content). | ☐ |
 | 5 | Authors and byline | Christopher Anderson, Independent Researcher. No ORCID, affiliation or contact details beyond the repository issue tracker, because none were approved. AI models are **not** listed as authors; their role is in item 9. | ☐ |
-| 6 | Subject category | `math.NT` (primary). MSC 11K16 primary; 11N37, 11N25, 11E25, 11A63, 11B85 secondary. | ☐ |
+| 6 | Subject category | `math.NT` (primary). MSC 11K16 primary; 11N37, 11N25, 11E25, 11A63, 11B85 secondary. Keywords (from `metadata.toml`): normal numbers; extreme discrepancy; multiplicative Lambert series; radix dependence; real Dirichlet characters; short intervals; disjunctive numbers; theta series; Euler's square. | ☐ |
 | 7 | Licence | CC BY 4.0 (`papers/LICENSE.md`). **Irrevocable** once posted. | ☐ |
 | 8 | PDF intake | `papers/candidate-k-multiplicative-lambert-sequel-v1/paper.pdf`: 21 pages, SHA-256 `2df4a26811d4b86b0330191381d91e3cf9b5959393c0a462017de9d05ab5048e`, far below the 50 MB limit, Hail-compiled, searchable text, 0 undefined references. Re-verify the hash immediately before upload. | ☐ |
 | 9 | AI Track disclosure (five stages) | See the table below. | ☐ |

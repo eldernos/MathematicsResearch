@@ -15,7 +15,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 43 Wave I"
+status_as_of = "Phase 44 Wave I"
 
 [[group]]
 key = "representation"
@@ -742,10 +742,10 @@ term = "Exact normality order"
 group = "distribution"
 class = "convention"
 short = "The largest *k* for which every *k*-digit word has its uniform frequency, with uniformity failing at *k* + 1."
-definition = "A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a*φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 (GF-272). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp (GF-255)."
+definition = "**Established:** *k*-normality (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>). **Project-specific:** the name *exact order* and its use as a graded invariant. A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a*φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 (GF-272). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp (GF-255)."
 why = "It grades nonnormality by how many levels of the hierarchy hold, and records which denominators and constructions realize which orders (every positive integer occurs)."
 distinction = "A *k*-normal number need not be simply normal in a higher power radix, and finite-state dimension can be zero while the order is any prescribed *k* (coupled geometric clocks with a de Bruijn word)."
-related = ["normal-and-simply-normal", "overlapping-and-aligned-words", "quadratic-arithmetic-clock", "oriented-residue-automaton"]
+related = ["normal-and-simply-normal", "normality-through-order-k", "order-extension-constraints", "overlapping-and-aligned-words", "quadratic-arithmetic-clock", "oriented-residue-automaton"]
 results = ["GF-255", "GF-272", "GF-29"]
 links = [["Quadratic-series proofs (Phase 42)", "notes/phase42/w1-automata-astra.md"], ["Question 27–29: finite normality orders", "notes/phase42/README.md"]]
 aliases = ["order of normality", "normality order", "exact order", "finite normality order"]
@@ -1156,3 +1156,157 @@ distinction = "A statement that the first *N* digits are biased, for any finite 
 related = ["finite-certificate", "open-evidence"]
 links = [["Evidence rules (rule 1)", "docs/research-objectives.md#evidence-labels"], ["Open problems", "docs/open-problems.md"]]
 aliases = ["finite measurement", "digit statistics", "empirical digits"]
+
+
+# ---------------------------------------------------------------------------
+# Phase 44 additions (Campaign XII, Track P5). Each entry separates the part that is project-specific (a name, a bookkeeping
+# convention, a reporting category) from the part that is established mathematics. The entries define terms; the Phase 44
+# research results that use them are registered separately, and no entry here states or changes an evidence label.
+# ---------------------------------------------------------------------------
+
+[[term]]
+slug = "arithmetic-balance"
+term = "Arithmetic balance"
+group = "digits"
+class = "terminology"
+short = "The conservation bookkeeping between the raw integers that a representation deposits in radix columns, the carries that cross column boundaries, and the digits that result."
+definition = "**Project-specific:** the name, and its use as an organizing principle of Phase 44. **Established:** the positional-notation recurrence behind it. If column *m* receives the raw integer *a*<sub>*m*</sub> and the carry *κ*<sub>*m*+1</sub> from the column below, then *a*<sub>*m*</sub> + *κ*<sub>*m*+1</sub> = *b* *κ*<sub>*m*</sub> + *D*<sub>*m*</sub> with digit 0 ≤ *D*<sub>*m*</sub> < *b*. Summing over a block gives Σ *D*<sub>*m*</sub> = Σ *a*<sub>*m*</sub> − (*b* − 1) Σ *κ*<sub>*m*</sub>, up to the carries at the two ends of the block. The balance is the statement that raw mass is neither created nor lost: it becomes digit mass or is paid to carries at the rate *b* − 1. The Phase 44 question is how far bounds on the raw side (arrival counts, divisibility structure, denominators) force statements on the digit side."
+why = "Carry and digit statements in the earlier phases were proved case by case. Naming the balance lets a result say which side it controls: the arrivals, the carries, or the digits that follow from both."
+example = "For the reciprocal Fermat constants every column of Σ 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1) receives the raw integer *ν*(*m*), the number of *n* ≥ 1 with *c*<sup>*n*</sup> | *m* (GF-297). The collective carry balance (below) is the balance read over a block."
+distinction = "The identity is elementary and holds for every representation. What is not automatic is a *bound* on the carry mass, and a bound on the carry mass is not a statement about any digit frequency until a transfer theorem is proved. The word ‘balance’ here is bookkeeping, not a claim that digits are balanced (equidistributed)."
+related = ["raw-arrivals", "carry-seam", "boundary-flux-transport", "collective-carry-balance", "conditional-word-balance"]
+results = ["GF-116", "GF-297"]
+links = [["Carry conservation and the raw arrival stream", "docs/tools.md"], ["Increment-doubling proofs (carry balance)", "notes/phase43/w1-wildcard-sonnet.md"], ["Phase 44 research ledger", "notes/phase44/research-ledger.md"]]
+aliases = ["carry balance identity", "digit-mass balance", "mass balance"]
+
+[[term]]
+slug = "normality-through-order-k"
+term = "Normality through order *k*"
+notation = "*k*-normal"
+group = "distribution"
+class = "standard"
+short = "Every word of length *k* has its uniform limiting frequency *b*<sup>−*k*</sup>, so (with overlapping counts) every shorter word does too."
+definition = "**Established:** a real number is normal to order *k* (*k*-normal) in base *b* when each of the *b*<sup>*k*</sup> words of length *k* has limiting frequency *b*<sup>−*k*</sup>. With overlapping occurrences this already forces uniform frequencies for all shorter lengths, so ‘through order *k*’ and ‘of order *k*’ describe the same property. **Project-specific:** only the phrase ‘through order *k*’, used to stress that the whole range of lengths 1, …, *k* is covered, and its pairing with exact order (the largest such *k*) in the reports. Normality is *k*-normality for every *k*."
+why = "Phase 44 organizes finite-order results by *k*, so the tables must say whether a condition is for one length or for the whole initial range."
+example = "Simple normality is the case *k* = 1. A number with digit frequencies 1/2, 1/2 but frequency 1/2 for the word 00 is 1-normal and not 2-normal, as in Euler's product (GF-03)."
+distinction = "The notion is standard (Niven–Zuckerman; Besicovitch). With *aligned* blocks in the power radix *b*<sup>*k*</sup> it is a different property: *k*-normality in base *b* is not simple normality in base *b*<sup>*k*</sup>. Passing from order *k* to order *k* + 1 is not automatic: finite-state dimension can be zero while the order is any prescribed *k*."
+related = ["normal-and-simply-normal", "exact-normality-order", "overlapping-and-aligned-words", "order-extension-constraints"]
+results = ["GF-03", "GF-272"]
+links = [["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"], ["Logical hierarchy and witnesses", "docs/research-objectives.md"]]
+aliases = ["k-normal", "normal to order k", "normal of order k", "order-k normality"]
+
+[[term]]
+slug = "conditional-word-balance"
+term = "Conditional word balance"
+group = "distribution"
+class = "terminology"
+short = "Balance of the next digit given the word just read: the conditional frequencies *f*(*ua*)/*f*(*u*) of the digits *a* after a word *u*, compared with 1/*b*."
+definition = "**Project-specific:** the name. **Established:** the frequencies it uses. For a word *u* with positive limiting frequency *f*(*u*), the conditional frequency of the digit *a* after *u* is *f*(*ua*)/*f*(*u*). Since Σ<sub>*a*</sub> *f*(*ua*) = *f*(*u*) these form a probability vector. The number is *conditionally balanced at u* when every entry is 1/*b*. Balance at every word of length at most *k* − 1 is exactly *k*-normality; the conditional form records *where*, at which word *u*, a failure of order *k* sits."
+why = "Failures of normality are reported as a list of conditional vectors, which shows whether a bias is carried by one prefix, as a carry or a counter forces, or is spread over all prefixes."
+example = "For the reciprocal Fermat constant 1 − *R*<sub>2,2</sub> the conditional vector at the empty word is (0.5370…, 0.4629…) up to the order of the two digits, so balance already fails at length 0 (GF-298). Two-block tables of finite data in the notes are finite measurements only."
+distinction = "A conditional frequency exists only when *f*(*u*) > 0 and the limits exist; a word that never occurs has no conditional vector. Balance at some words does not give balance at others, and conditional balance at every word is normality, not a weaker notion."
+related = ["normal-and-simply-normal", "normality-through-order-k", "overlapping-and-aligned-words", "arithmetic-balance"]
+results = ["GF-298", "GF-297"]
+links = [["Frequencies of all words in increment-doubling expansions", "notes/phase43/w1-wildcard-sonnet.md"], ["Distribution terminology (survey)", "docs/survey.md#distribution-terminology"]]
+aliases = ["next-digit balance", "conditional digit frequency", "word balance"]
+
+[[term]]
+slug = "order-extension-constraints"
+term = "Order-extension constraints"
+group = "distribution"
+class = "terminology"
+short = "Necessary conditions on denominators, periods or parameters that a number of exact normality order *k* must meet to be normal to a higher order, or to have exactly order *k*."
+definition = "**Project-specific:** the name, and the practice of recording such conditions as a list. **Established:** the notion of order, and every congruence or counting argument used. An order-extension constraint is a condition proved to be necessary for exact order *k* in a stated family. Examples: for quadratic-exponent *q*-series with denominator *d*, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, which is sharp (GF-255); the minimum odd denominators for exact orders 1, 2, 3, 4 of *a*φ(−2<sup>−*h*</sup>)/*d* are 1, 5, 15, 255 (GF-272); for the theta quotient, an order-three denominator, if one exists, exceeds 10<sup>6</sup> (GF-290)."
+why = "Constraints turn the question ‘which families reach order *k*’ into finite arithmetic checks on denominators and orders of 2, and they are what a search engine can enumerate and exclude with certificates."
+distinction = "A constraint is necessary, not sufficient: meeting every known constraint does not give order *k*. An exclusion through a finite range is a finite certificate for that range; it does not exclude larger denominators. Where the Phase 44 notes list constraints, the evidence label of each is its own."
+related = ["exact-normality-order", "normality-through-order-k", "oriented-residue-automaton", "quadratic-arithmetic-clock"]
+results = ["GF-255", "GF-272", "GF-289", "GF-290", "BA-139"]
+links = [["Order-three obstruction for the theta quotient", "notes/phase43/w3-cross-track-exploitation-sol.md"], ["Question 27–29: finite normality orders", "notes/phase42/README.md"], ["Phase 44 research ledger", "notes/phase44/research-ledger.md"]]
+aliases = ["order extension", "order obstruction", "order constraints", "higher-order constraints"]
+
+[[term]]
+slug = "proof-accessibility-frontier"
+term = "Proof-accessibility frontier"
+group = "verification"
+class = "terminology"
+short = "The edge, for a stated resource limit, between the inputs whose exact certificates the engine can produce and replay and those it cannot yet reach."
+definition = "**Project-specific:** the name and the report category. **Established:** the Pareto notion of a frontier and the finite certificate itself. For a search or an exclusion, the *accessible* set is the set of inputs whose exact certificate is produced, committed and replayed within stated limits (a half-period cap, a coefficient rank, a per-unit byte budget). The frontier records the largest accessible input and the first inputs that stopped for a resource reason, together with the limit that stopped them. A job whose domain is enumerated but with unevaluated candidates is reported as such, not as complete."
+why = "It separates a mathematical statement from the cost of certifying it, so that a table of leaders states its input, unit, normalization and scope."
+example = "The theta denominators 1,001,155 and 1,001,755 exceeded the 200,000-row half-period cap; at the retried cap of 250,000 both are evaluated, with exact order 1 (GF-290)."
+distinction = "A point beyond the frontier is unresolved, not false and not excluded; resource exhaustion is never evidence for or against a conjecture. The frontier moves with the resource limits and is a property of the checker and the hardware budget, not of the mathematical object."
+related = ["pareto-frontier", "finite-certificate", "verification-dependency-closure", "hail-verification-gate", "open-evidence"]
+results = ["GF-290", "GF-299"]
+links = [["Engine guide", "docs/engine/README.md"], ["Engine capabilities", "docs/engine/capabilities.md"], ["Resource limits and checkpoints", "notes/phase44/engine-resource-ops.md"], ["Computational research handoff", "notes/phase44/computational-research-handoff.md"]]
+aliases = ["proof accessibility", "accessibility frontier", "certificate frontier", "domain enumerated unevaluated"]
+
+[[term]]
+slug = "finite-family-arithmetic-decomposition"
+term = "Finite-family arithmetic decomposition"
+group = "grouping"
+class = "terminology"
+short = "Writing a quantity as a finite combination of members of a named family of arithmetic pieces, so that facts proved for the family combine with explicit integer coefficients."
+definition = "**Project-specific:** the name and the emphasis on a *finite*, explicitly indexed family. **Established:** the algebra of the identities. A decomposition is *x* = Σ<sub>*i* ∈ *I*</sub> *c*<sub>*i*</sub> *y*<sub>*i*</sub> with *I* finite, rational *c*<sub>*i*</sub> and each *y*<sub>*i*</sub> from a fixed family whose denominators, prime support and digit behaviour are already known. The family is chosen so that the combination is exact and its denominator is controlled, not merely approximate."
+why = "Results proved one member at a time (a normality order, a frequency, a discrepancy) reach the combination only through the exact coefficients, and the finite index set keeps the denominator bounded."
+example = "The reciprocal Fermat partial sums satisfy Σ<sub>*n*=0</sub><sup>*J*−1</sup> 1/(2<sup>2<sup>*n*</sup></sup> + 1) = 1 − *R*<sub>*J*−1</sub> − 2/(2<sup>2<sup>*J*</sup></sup> − 1), a finite decomposition into reciprocals of the form 1/(*N* − 1), with *R*<sub>*J*−1</sub> the partial sum of Σ 1/(2<sup>2<sup>*n*</sup></sup> − 1) (kernel-verified, GF-298)."
+distinction = "Not the infinite regrouping of a series into packets (see positive arithmetic partition), which has its own deadline and overlap discipline. A decomposition into pieces that each have a stated law does not give the law of the sum: carries and cancellation between pieces must be controlled."
+related = ["positive-arithmetic-partition", "completed-packet", "correlated-normal-heads", "complement-involution"]
+results = ["GF-298"]
+links = [["Fermat reciprocal identity (finite)", "notes/phase43/w1-wildcard-sonnet.md"], ["Phase 43 positive arithmetic partitions", "notes/phase43/README.md"]]
+aliases = ["finite family decomposition", "finite decomposition", "family decomposition"]
+
+[[term]]
+slug = "complement-involution"
+term = "Complement involution"
+notation = "*x* ↦ 1 − *x*"
+group = "digits"
+class = "convention"
+short = "The map *x* ↦ 1 − *x*, which replaces every digit *d* by *b* − 1 − *d*, used to transfer a result about a constant to its complement."
+definition = "**Established:** the map *x* ↦ 1 − *x* on the unit interval is an involution, and for a number whose base-*b* expansion is unique, 1 − Σ *d*<sub>*i*</sub>*b*<sup>−*i*</sup> = Σ (*b* − 1 − *d*<sub>*i*</sub>)*b*<sup>−*i*</sup>. **Project-specific:** the name, and the use of its consequences as a bookkeeping rule: digit frequencies satisfy *p*<sub>*j*</sub> ↔ *p*<sub>*b*−1−*j*</sub>, a word *v* is replaced by its digitwise complement, the limiting orbit measure is reflected, and the extreme discrepancy is unchanged."
+why = "It lets one proof serve both a constant and its complement. The reciprocal Fermat constant is the complement of Σ 1/(2<sup>2<sup>*n*</sup></sup> − 1), so its ones-frequency is 1 − 0.53701074643456627… = 0.46298925356543372…"
+example = "In base 2, 1 − *R*<sub>2,2</sub> = Σ<sub>*n* ≥ 0</sub> 1/(2<sup>2<sup>*n*</sup></sup> + 1) has the bitwise complement of the digits of *R*<sub>2,2</sub> (GF-298)."
+distinction = "The complement is not the Thue–Morse step: increment-doubling words replace the complement by an *increment*, and their digits are not complement-symmetric (the digit-1 frequency is 0.537…, not 1/2). The involution is not defined digitwise at *b*-adic rationals, which have two expansions; the constants here are irrational."
+related = ["increment-doubling-word", "normal-and-simply-normal", "discrepancy", "finite-family-arithmetic-decomposition"]
+results = ["GF-298", "GF-297"]
+links = [["Fermat-reciprocal dual (Proposition 6)", "notes/phase43/w1-wildcard-sonnet.md"], ["Quotients and the reflected measure", "notes/phase43/w3-cross-track-exploitation-sol.md"]]
+aliases = ["digit complement", "complement", "1 - x", "bitwise complement"]
+
+[[term]]
+slug = "collective-carry-balance"
+term = "Collective carry balance"
+group = "digits"
+class = "terminology"
+short = "A bound on the carries of a whole block taken together, from the raw load alone: (*B*/2 − 1) Σ *κ*<sub>*m*</sub> ≤ Σ *ν*(*m*), instead of a bound at each column."
+definition = "**Project-specific:** the name. **Established:** the carry recurrence it uses. Let the raw integer of block *m* be *a*<sub>*m*</sub> = *w* + *ν*(*m*) with 0 ≤ *w* ≤ *B*/2 and *ν*(*m*) ≥ 0, and let the carries *κ*<sub>*m*</sub> ≥ 0 (zero at both ends) satisfy *a*<sub>*m*</sub> + *κ*<sub>*m*+1</sub> = *D*<sub>*m*</sub> + *B* *κ*<sub>*m*</sub> with digit 0 ≤ *D*<sub>*m*</sub> < *B*. A carry out of block *m* needs (*B*/2) *κ*<sub>*m*</sub> ≤ *ν*(*m*) + *κ*<sub>*m*+1</sub>, and summing over the blocks gives (*B*/2 − 1) Σ *κ*<sub>*m*</sub> ≤ Σ *ν*(*m*). Carries therefore occupy a fraction *O*(1/*B*) of the blocks, uniformly in the number of blocks."
+why = "It is the step that shows aligned blocks of increment-doubling words equal *w* + *ν*(*m*) except on a vanishing fraction, which bounds the block entropy and gives finite-state dimension zero (GF-298)."
+distinction = "A collective bound does not locate the carries, and it gives no bound for a block whose own raw load is large; the hypothesis *w* ≤ *B*/2 is essential. The inequality is kernel-verified for the integer recursion as stated (the Lean lemma `carry_balance`); the use in the dimension argument is a paper proof."
+related = ["arithmetic-balance", "raw-arrivals", "terminal-carry", "finite-state-dimension", "increment-doubling-word"]
+results = ["GF-297", "GF-298"]
+links = [["Carry balance in the Lean module", "NormalityChecker/IntrinsicDiscovery.lean"], ["Theorem 5(d): dimension zero with exact carry control", "notes/phase43/w1-wildcard-sonnet.md"]]
+aliases = ["carry balance", "aggregate carry bound", "block carry balance"]
+
+[[term]]
+slug = "verification-dependency-closure"
+term = "Verification dependency closure"
+group = "verification"
+class = "workflow"
+short = "The set of checks that a change forces to be run again, found by following the dependency graph of the repository from the changed files."
+definition = "**Project-specific:** the name and the tiered use. **Established:** the closure of a directed graph under reachability. The planner reads Lean import headers, Python imports and literal module names, registries, benchmarks, documents, manuscript sources and test fixtures, and from the files that changed it selects the checks that read them or read anything that reads them. The *dev* tier runs the changed modules and their direct prerequisites, the *integration* tier adds the reverse-import closure and the necessary upstream replays, and the *full* tier ignores receipts. Inputs the graph cannot map select the full tier."
+why = "A change to one Lean module or one registry entry should not need a full gate, and it must never skip a check that depends on it. The closure makes this precise and conservative."
+distinction = "The closure decides *which* checks run, not what they certify. A cached receipt is a local claim about a prior successful run with the same inputs, and it is not a release gate: the full run with receipts disabled is. It is not peer review, and AI review of the checker is not independent human review."
+related = ["hail-verification-gate", "kernel-verified", "finite-certificate", "proof-accessibility-frontier"]
+links = [["Verification tiers", "docs/verification.md#verification-tiers"], ["Dependency-aware verification (Phase 44)", "notes/phase44/dependency-aware-verification.md"], ["Verifier", "scripts/verify_tiers.py"]]
+aliases = ["dependency closure", "dependency-aware verification", "verification tiers", "reverse-import closure"]
+
+[[term]]
+slug = "increment-doubling-word"
+term = "Increment-doubling word"
+group = "digits"
+class = "terminology"
+short = "The base-*b* prefixes of Σ 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1), built by repeating the previous prefix *c* − 1 times and appending that prefix plus one."
+definition = "**Project-specific:** the name. **Established:** the series and the prefix integers. For *b*, *c* ≥ 2 the first *c*<sup>*k*</sup> digits of *R*<sub>*b*,*c*</sub> = Σ<sub>*n* ≥ 1</sub> 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1) spell an integer *w*<sub>*k*</sub> with *w*<sub>1</sub> = 1 and *w*<sub>*k*+1</sub> = (1 + *B*<sub>*k*</sub> + ⋯ + *B*<sub>*k*</sub><sup>*c*−1</sup>) *w*<sub>*k*</sub> + 1, *B*<sub>*k*</sub> = *b*<sup>*c*<sup>*k*</sup></sup>. At (*b*, *c*) = (2, 2) the prefixes are 01, 0110, 01100111, 0110011101101000. The low digits of *w*<sub>*k*</sub> count the level *k*, and the digit-1 frequency of *R*<sub>2,2</sub> is 0.53701074643456627…"
+why = "The recursion reduces every digit statement of the family to integers, and the carry structure is a counter, which gives exact word frequencies, nonnormality with an explicit gap and the discrepancy bounds."
+distinction = "It is the Thue–Morse recursion with complement replaced by increment, but it is not an automatic word and not Thue–Morse: its prefixes are not complement-symmetric. The paper-level statements are Paper proofs with kernel-verified ingredients; the finite-state dimension statement uses an external theorem."
+related = ["complement-involution", "collective-carry-balance", "arithmetic-balance", "arithmetic-representation", "finite-state-dimension"]
+results = ["GF-297", "GF-298"]
+links = [["Increment-doubling proofs", "notes/phase43/w1-wildcard-sonnet.md"], ["Quotients, measures and discrepancy", "notes/phase43/w3-cross-track-exploitation-sol.md"], ["Candidate manuscript (reciprocal Fermat)", "papers/candidate-l-reciprocal-fermat-v1/README.md"]]
+aliases = ["increment-doubling", "reciprocal Fermat word", "ruler-with-carries word"]
