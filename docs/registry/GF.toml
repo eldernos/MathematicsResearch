@@ -3563,11 +3563,11 @@ lean = [
   "NormalityChecker.ArithmeticSynthesis.group_binary_depth_eq_of_unique",
   "NormalityChecker.ArithmeticSynthesis.denominator_depth_add_integral",
 ]
-proof = ["notes/phase41/w1-partitions-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md", "notes/phase41/reviews/r2-astrasol-part1-sonnet.md", "notes/phase41/reviews/r5-w3-exploitation-sonnet.md"]
-inputs = ["Prime number theorem with de la Vallée Poussin error term.", "Weil-type and Fourier-inversion estimates for the bank lemma as written in the cited note; polynomial-factorization and divisor-counting bounds (standard)."]
+proof = ["notes/phase41/w1-partitions-astra.md", "notes/phase41/w3-cross-track-exploitation-astra.md", "notes/phase41/reviews/r2-astrasol-part1-sonnet.md", "notes/phase41/reviews/r5-w3-exploitation-sonnet.md", "notes/phase42/s0-audit-bank-log-gemini.md"]
+inputs = ["Prime number theorem with de la Vallée Poussin error term (used for the lower bound only; the subpower bank lemma and global partition upper bound are 100% elementary via finite-field Fourier inversion, integer Hankel minor divisibility, Lagrange factor-height interpolation, and elementary divisor-counting bounds)."]
 computation = ["scripts/phase41_partitions_astra.py", "scripts/phase41_cross_track_exploitation_astra.py"]
 supersedes = ["GF-232"]
-related = ["GF-232", "GF-221", "GF-246", "GF-247", "GF-248", "GF-251"]
+related = ["GF-232", "GF-221", "GF-246", "GF-247", "GF-248", "GF-251", "GF-269", "GF-270"]
 
 [[result]]
 id = "GF-246"
@@ -3659,15 +3659,15 @@ title = "Twelve-node ln 2 prime-band cancellation: full odd rate 1/10 and shifte
 topic = "classical"
 status = "paper"
 statement = """
-For the twelve-node identity of GF-249 the surviving length is 12 at slope 120, so the full odd log-denominator per precision bit has limsup rate 1/10 and the shifted binary denominator depth has limsup 3/5; on the fixed twelve nodes the exact schedule optimum is lexicographic (1/10, 3/5), against 3/20 and 5/8 for the six-node and four-node benchmarks. A mixed example with exceptional prime 3 has rate below 5/32. For the unsplit six-node sum no odd prime gives ray-constant chronological weights (W(7p) = 574 · 3^p). On uncovered windows an integer test (BA-111 test) gives lower frequency d₋ > 2/5, and over consecutive blocks the discrepancy obeys the explicit uniform bound D_N ≤ 100 p² (T+1)(J+2)³ p^(−J/16). Simultaneous local slopes at one prefix are governed by the same band equations.
+For the twelve-node identity of GF-249 the surviving length is 12 at slope 120, so the full odd log-denominator per precision bit has limit rate 1/10 and the shifted binary denominator depth has limsup 3/5; on the fixed twelve nodes the exact schedule optimum is lexicographic (1/10, 3/5) in (full odd rate, shifted clearing depth) over all positive real schedules and in (full odd rate, shifted reduced depth) over all positive rational schedules, strictly improving both the Phase 41 six-node benchmark (3/20, 5/8) and the Phase 40 four-node benchmark (5/32, 3/4) (1/10 < 3/20 < 5/32 and 3/5 < 5/8 < 3/4). A mixed example with exceptional prime 3 has rate below 5/32. For the unsplit six-node sum no odd prime gives ray-constant chronological weights (W(7p) = 574 · 3^p). On uncovered windows an integer test (BA-111 test) gives lower frequency d₋ > 2/5, and over consecutive blocks the discrepancy obeys the explicit uniform bound D_N ≤ 100 p² (T+1)(J+2)³ p^(−J/16). Simultaneous local slopes at one prefix are realized along n_j = C (∏ l)^j under the G4 endpoint condition C_l = Σ_{−h_i v_l(x_i) = K_l} a_i/h_i ≠ 0.
 """
 scope = """
 Paper proof with External input (prime number theorem); finite node tables and exact schedules are Finite certificates replayed in scripts/phase41_log_frontiers_rays_astra.py; the kernel-checked finite core is GF-249. Optimality is lexicographic for the specified fixed twelve nodes and scheduling problem only; global Pareto optimality over all identities is Open. Note that the combined shifted log-denominator rate is 1/10 + (3/5) ln 2 ≈ 0.515888, slightly above CC-01’s combined rate 1/2 despite the much smaller odd-denominator component, motivating multiobjective Pareto optimization. The rates are limsup statements about denominators, not digit frequencies, and no benchmark status changes. The d₋ > 2/5 statement is a lower frequency for the integer test on uncovered windows, not a discrepancy for ln 2. Cross-provider AI review is not independent human peer review.
 """
-proof = ["notes/phase41/w1-log-frontiers-rays-astra.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md"]
+proof = ["notes/phase41/w1-log-frontiers-rays-astra.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md", "notes/phase42/s0-audit-bank-log-gemini.md"]
 inputs = ["Prime number theorem; Taylor remainder estimates for log(1 + x)."]
 computation = ["scripts/phase41_log_frontiers_rays_astra.py"]
-related = ["GF-249", "GF-235", "GF-236", "GF-232", "GF-251"]
+related = ["GF-249", "GF-235", "GF-236", "GF-232", "GF-251", "GF-264", "GF-265", "GF-266", "GF-267"]
 
 [[result]]
 id = "GF-251"
@@ -3782,18 +3782,18 @@ related = ["GF-254", "GF-256", "GF-257", "GF-238"]
 
 [[result]]
 id = "GF-256"
-title = "Exact word laws for Euler-derivative series P(D)F(1/b)/d at every odd d, the irrational one-frequency 5/12 + √3/72, the even-order family and a terminating finite-normality decision test"
+title = "Exact word laws for Euler-derivative series P(D)F(1/b)/d at every coprime d, the irrational one-frequencies 5/12 + √3/72 and 7/12 − √3/72, a binary simply normal family that fails order two and a terminating finite-normality decision test"
 topic = "classical"
 status = "paper"
 statement = """
-For F equal to Euler's function E, E³ or θ₃, a polynomial P and every denominator d coprime to the construction radix b (in particular every odd denominator in binary), the base-b word law of P(D)F(1/b)/d (with D = q d/dq) is exact and computable after radix-primary removal, because off-radix local factors have zero drift. The family D^j E³(1/2)/(3e), where e is odd and ord_e 2 is odd, is binary simply normal yet fails overlapping order-two normality. The real number (DE + D(E³))(1/2)/3 has a single binary one-frequency equal to the irrational number 5/12 + √3/72. At the denominator 17, exponents j ≡ 10 mod 16 and k ≡ 0 mod 8 give D^j E(2^(−k))/17 the exact order-two law with 3-bit masses (28, 23, 28, 23, 23, 28, 23, 28)/204. Square and hexagonal lattice theta series obey exact laws of the same type. A finite terminating test decides finite normality for the K2 family. Gap repulsion is required for the two-prime test.
+For F equal to Euler's function E, E³ or θ₃, a polynomial P and every denominator d coprime to the construction radix b (in particular every odd denominator in binary), the base-b word law of P(D)F(1/b)/d (with D = q d/dq) is exact and computable after radix-primary removal: for E and E³ at odd prime-power factors the half-period involution yields zero drift, whereas unary θ₃ (for example θ₃(1/2)/7, whose three-index forcing-period drift is 4 mod 7) and even coprime denominators close via the general forcing-period drift-copy automaton. The family D^j E³(1/2)/(3e), where e is odd and ord_e 2 is odd, is binary simply normal yet fails overlapping order-two normality. For the negative real number Y = (DE + D(E³))(1/2)/3, the fractional part {Y} has binary one-frequency 5/12 + √3/72 and the magnitude |Y| has binary one-frequency 7/12 − √3/72. At the denominator 17, exponents j ≡ 10 mod 16 and k ≡ 0 mod 8 give D^j E(2^(−k))/17 the exact order-two law with 3-bit masses (28, 23, 28, 23, 23, 28, 23, 28)/204. Square and hexagonal lattice theta series obey exact laws of the same type. A finite terminating test decides finite normality for the K2 family. Gap repulsion is required for the two-prime test.
 """
 scope = """
-Paper proof; the finite denominator-17 law is also kernel-checked in GF-254. The exact word law is for the stated rational points and polynomial operators; no claim is made at general q or for general P beyond the stated families. The irrational frequency 5/12 + √3/72 is an exact frequency for one binary digit, not a statement about full normality. The K2 decision test decides finite normality only. No pure Euler derivative is order-two normal at a primitive-root prime (BA-125). Cross-provider AI review is not independent human peer review.
+Paper proof; the finite denominator-17 law is also kernel-checked in GF-254. The exact word law is for the stated rational points and polynomial operators; no claim is made at general q or for general P beyond the stated families. The irrational frequencies 5/12 + √3/72 (for {Y}) and 7/12 − √3/72 (for |Y|) are exact single-digit frequencies of one negative real number, not statements about full normality. The K2 decision test decides finite normality only. No pure Euler derivative is order-two normal at a primitive-root prime (BA-125). Cross-provider AI review is not independent human peer review.
 """
-proof = ["notes/phase41/w1-euler-automata-astra.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md"]
+proof = ["notes/phase41/w1-euler-automata-astra.md", "notes/phase41/reviews/r3a-ghijkl-sonnet.md", "notes/phase42/s0-audit-automata-ray-lambert-sol.md", "notes/phase42/p2-candidate-g-outline-sonnet.md"]
 computation = ["scripts/phase41_euler_automata_astra.py"]
-related = ["GF-238", "GF-254", "GF-255", "GF-257"]
+related = ["GF-238", "GF-254", "GF-255", "GF-257", "GF-272"]
 
 [[result]]
 id = "GF-257"
@@ -3920,3 +3920,428 @@ Finite certificate only: the entry records that the scripts run and reproduce th
 proof = ["notes/phase41/w2-utility-sol.md", "notes/phase41/reviews/r4-w2-lean-utility-sonnet.md"]
 computation = ["scripts/representation_synthesis.py"]
 related = ["GF-213", "GF-227", "GF-244"]
+
+[[result]]
+id = "GF-264"
+title = "Kernel-verified Phase 42 logarithm identities, combined rates below 1/2, Gaussian arctan(1/2) witness and unpruned D = 191 clearing-budget dual exclusion"
+topic = "classical"
+status = "lean"
+statement = """
+In NormalityChecker.ArithmeticOptimization, twenty-one finite algebraic and rational-certificate theorems are kernel-verified: exact dyadic-rational products equal to 2 (or 2^16 for the scaled 13-node crossing) and vanishing top-band moments for the 24-node ln 2 identity (log_twenty_four_product, log_twenty_four_top_moment), the height-342 and height-264 refinements at rate (1/10, 3/5) (log_height_342_product, log_height_342_top_moment, log_height_264_product, log_height_264_top_moment), and the 13-node crossing identity at (1/12, 3/5) (log_crossing_product, log_crossing_top_moments, log_crossing_schedule_certificate, verifying power-of-two denominators, clearing cost 192, and attained precision 120); numerical real-number comparisons used in the rate deduction certifying 1/14 + (4/7) ln 2 < 1/2 (log_twenty_four_rate) and 1/12 + (3/5) ln 2 < 1/2 (log_crossing_rate, using log_two_rational_upper); the exact Gaussian integer product (3 + i)(7 + i) = 10(2 + i) and arctan(1/2) = arctan(1/3) + arctan(1/7) (gaussian_arctan_product, arctan_half_addition); and the complete unpruned 264-column linear dual certificate proving that in the (H, B, P) = (24, 10, 120) two-group dyadic ln 2 search space no rational weight vector of any support size or coefficient height achieves top-band cancellation on (12, 24] with clearing budget D = 191 (band191_alphabet_card, band191_alphabet_mem, band191_precision_iff, band191_alphabet_mem_iff_precision, band191_dual_annihilates, band191_dual_normalized, band191_infeasible).
+"""
+scope = """
+Kernel-verified in Lean 4 (NormalityChecker/ArithmeticOptimization.lean, audited in root Audit.lean against propext, Classical.choice and Quot.sound only; reviewed and repaired per R8-Lean-Sonnet, notes/phase42/r8-review-lean-sonnet.md). Covers strictly the finite rational identities, moment equalities, numerical real-number rate inequalities (log_twenty_four_rate and log_crossing_rate are detached numerical inequalities used in GF-265's paper deduction), and finite-alphabet LP infeasibility at D = 191 (monotonicity to smaller budgets is Paper proof by alphabet inclusion; sharpness at D = 192 is a Finite certificate and asymptotic prime-band limits and the Pareto frontier live in GF-265). Establishes no digit law or benchmark status change for ln 2 or arctan(1/2). Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.log_twenty_four_product",
+  "NormalityChecker.ArithmeticOptimization.log_height_342_product",
+  "NormalityChecker.ArithmeticOptimization.log_height_264_product",
+  "NormalityChecker.ArithmeticOptimization.log_crossing_product",
+  "NormalityChecker.ArithmeticOptimization.log_twenty_four_top_moment",
+  "NormalityChecker.ArithmeticOptimization.log_height_342_top_moment",
+  "NormalityChecker.ArithmeticOptimization.log_height_264_top_moment",
+  "NormalityChecker.ArithmeticOptimization.log_crossing_top_moments",
+  "NormalityChecker.ArithmeticOptimization.log_crossing_schedule_certificate",
+  "NormalityChecker.ArithmeticOptimization.gaussian_arctan_product",
+  "NormalityChecker.ArithmeticOptimization.arctan_half_addition",
+  "NormalityChecker.ArithmeticOptimization.log_two_rational_upper",
+  "NormalityChecker.ArithmeticOptimization.log_twenty_four_rate",
+  "NormalityChecker.ArithmeticOptimization.log_crossing_rate",
+  "NormalityChecker.ArithmeticOptimization.band191_alphabet_card",
+  "NormalityChecker.ArithmeticOptimization.band191_alphabet_mem",
+  "NormalityChecker.ArithmeticOptimization.band191_precision_iff",
+  "NormalityChecker.ArithmeticOptimization.band191_alphabet_mem_iff_precision",
+  "NormalityChecker.ArithmeticOptimization.band191_dual_annihilates",
+  "NormalityChecker.ArithmeticOptimization.band191_dual_normalized",
+  "NormalityChecker.ArithmeticOptimization.band191_infeasible",
+]
+proof = ["notes/phase42/w1-rep-search-sol.md", "notes/phase42/r2-review-ac-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+computation = ["scripts/phase42_rep_search_sol.py", "scripts/phase42_review_ac_gemini.py"]
+related = ["GF-249", "GF-250", "GF-265", "CC-01", "CC-02"]
+
+[[result]]
+id = "GF-265"
+title = "Twenty-four-node ln 2 identity beating CC-01's combined rate (ρ = 1/14, δ = 4/7), 15-metric Pareto frontier, sharp D = 191 floor and parity-sensitive binary depth laws"
+topic = "classical"
+status = "paper"
+statement = """
+An exact 24-node dyadic logarithm identity for ln 2 achieves asymptotic precision slope κ = 14 bits per iteration, full odd-denominator limit rate ρ = 1/14, shifted binary reduced-depth limsup δ = 4/7, and combined shifted log-denominator rate 1/14 + (4/7) ln 2 ∈ (0.467512, 0.467513) < 1/2, strictly improving Phase 41's 12-node identity (GF-250: ρ = 1/10, δ = 3/5, combined ≈ 0.515888) in both coordinates and beating CC-01's combined rate 1/2 (using |j_i| > 1 and positive clearing delay δ = 4/7, outside CC-02's δ = 0 class). A 13-node crossing identity achieves (ρ, δ) = (1/12, 3/5) with combined rate ∈ (0.499221, 0.499222) < 1/2; 10-node (height 342) and 13-node (height 264) identities lower the coefficient height at (1/10, 3/5) below 360. The two-group chamber LP gives closed-form schedule optima (B_∗, H_∗) = (max(C, A/(m+1)), max(A, m B_∗)); in the (24, 10, 120) space the minimum clearing budget for complete cancellation above 10 is exactly 192 (dual exclusion at D = 191, BA-126). Across 346 searched candidates, 139 form the exact 15-metric Pareto frontier. Moreover, Wave III proves parity-sensitive reduced binary depth laws: for the 24-node family, a_n = 22n + v_2(n) − 1 for all even 16 ≤ n ≤ 2^40 and on upper-exception density ≤ 2^{−45}/(1 − 2^{−44}), with positive overhang a_n > P_n on lower density > 997/1000 and explicit counterexample a_n = 22(n − 2) + k − 1 at n = 2^k + 2 (k ≥ 46); for the 13-node crossing, a_n = 192n + v_2(n) + 2 for 16 ≤ n ≤ 2^61 and off upper density ≤ 2^{−64}/(1 − 2^{−64}).
+"""
+scope = """
+Paper proof with External input (prime number theorem for odd-denominator asymptotics) and Finite certificates for the 346-candidate frontier and 44-argument ln 2/ln 3/ln 10 searches (1425/1133/629 identities); the finite rational identities, moments, numerical combined-rate inequalities and D = 191 dual certificate are kernel-verified in GF-264. Wave I Track A was reviewed and repaired per R2-Gemini; Wave III's parity-sensitive depth laws (w3-cross-track-exploitation-astra.md §1) were reviewed and repaired per R7-Wave23-Gemini (commit d67e533). Global Pareto optimality and all digit/normality laws for ln 2 remain Open. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-rep-search-sol.md", "notes/phase42/r2-review-ac-gemini.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md"]
+inputs = ["Prime number theorem for prime-band odd-denominator asymptotics."]
+computation = ["scripts/phase42_rep_search_sol.py", "scripts/phase42_review_ac_gemini.py", "scripts/phase42_exploitation_astra.py"]
+supersedes = ["GF-250"]
+related = ["GF-249", "GF-250", "GF-264", "GF-266", "CC-01", "CC-02"]
+
+[[result]]
+id = "GF-266"
+title = "Split-horizon orbit transfer, pre-clearing adelic masking barrier, universal pure-series node-depth floor and cross-representation floor-disagreement certifiers"
+topic = "classical"
+status = "paper"
+statement = """
+For any rational approximant S = A/(b^a q) (gcd(b, q) = gcd(A, bq) = 1) to x with precision P_real = −log_b |x − S|: (1) Split-horizon Weyl and discrepancy transfer bounds give Δ_{N,h}(x, S) < (2/((b − 1)N)) b^{−(K_0 − N)} for N ≤ K_0 = ⌊P_real − log_b(π|h|)⌋ (minimizing split L_∗ = min(N, max(0, ⌊log_b(1/c)⌋ + 1))), |D_N(x) − D_N(S)| ≤ (N − K)/N + 2 b^{−g}, and a converse sharp up to a bounded shift at K = max(0, ⌈P_real⌉ + 1) realizing both K_b nondisjunctive and base-b normal targets. (2) Exact adelic decomposition S = I + U/b^a + V/q yields zero-carry pre-clearing digits and real-vs-b-adic reversal duality; whenever a > P, every base-b prefix w ∈ {0,…,b − 1}^P is uniquely realized at identical (b^a q, V, U mod b^{a−P}) and identical post-clearing orbit (Pre-Clearing Adelic Masking Barrier, BA-127). (3) For Phase 41's 12-node ln 2 identity, a_n = 192n + v_2(n) + 1 holds identically for 1 ≤ n ≤ 6,148,914,691,236,517,205 and a_n > P_real(S_n) holds on exact asymptotic density > 1 − 2^{−64}; universally, every fixed pure dyadic logarithm identity (and every multi-prime identity under GF-250 §G4's C_ℓ ≠ 0) obeys limsup log_2 Q_n / P_n ≥ 1 + ρ_good / ln 2 > 1, excluding all-large-index irrationality-grade bounds. (4) Exact cross-representation certifiers characterize χ_j = 1 ⇔ {b^j x} ∈ [R_j^{(2)}, R_j^{(1)}) (same-sign) and ψ_j = 0 ⇔ {b^j x} ∈ [R_j^−, 1 − R_j^+) (straddling), and two-approximant rational exclusion yields |x − p/D| ≥ min_i (1/lcm(Q_i, D) − ε_i), positive iff lcm(Q_i, D) ε_i < 1 (strictly weaker than the product criterion Q_i D ε_i < 1).
+"""
+scope = """
+Paper proof (reviewed and repaired per R1b-TrackB-Sol); twelve core algebraic and finite inequalities (adelic masking, uniqueness, tail preservation, adelic split and floor, same-side and straddling floor-disagreement equivalences, rational lcm gap, two-approximant lcm bound and exclusion threshold) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External input: prime number theorem for the good-prime mass ρ_good > 0 in the node-depth conservation floor. Finite certificates in scripts/phase42_intrinsic_transfer_gemini.py and scripts/phase42_exploitation_astra.py (where adding Track A's 24-node row expands certified ln 2 transition shifts on 16 ≤ j ≤ 360 from 84 to 86, reviewed and repaired per R7-Wave23-Gemini) prove only their finite instances. Establishes no positive transition density, D^+ < 1, or normality for ln 2. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.adelic_masking",
+  "NormalityChecker.ArithmeticOptimization.adelic_masking_unique",
+  "NormalityChecker.ArithmeticOptimization.adelic_masking_tail",
+  "NormalityChecker.ArithmeticOptimization.same_side_floor_disagreement",
+  "NormalityChecker.ArithmeticOptimization.same_side_floor_disagreement_iff",
+  "NormalityChecker.ArithmeticOptimization.straddling_floor_disagreement",
+  "NormalityChecker.ArithmeticOptimization.straddling_floor_agreement_iff",
+  "NormalityChecker.ArithmeticOptimization.adelic_split",
+  "NormalityChecker.ArithmeticOptimization.adelic_split_floor",
+  "NormalityChecker.ArithmeticOptimization.rational_lcm_gap",
+  "NormalityChecker.ArithmeticOptimization.two_approximant_lcm_bound",
+  "NormalityChecker.ArithmeticOptimization.lcm_exclusion_threshold",
+]
+proof = ["notes/phase42/w1-intrinsic-transfer-gemini.md", "notes/phase42/r1b-review-trackb-sol.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = ["Prime number theorem for good-prime band mass ρ_good > 0 in Theorem B2.4."]
+computation = ["scripts/phase42_intrinsic_transfer_gemini.py", "scripts/phase42_exploitation_astra.py"]
+related = ["GF-249", "GF-250", "GF-265", "GF-267", "GF-268", "CC-50"]
+
+[[result]]
+id = "GF-267"
+title = "Sixteenfold widening and super-logarithmic full-head breakthrough for consecutive logarithm-ray normality, exact zero-valuation theorem and Fouvry global-modulus cutoff wall"
+topic = "localized"
+status = "paper"
+statement = """
+For the binary (b = 2, p = 3, c = 1) and native ternary (b = 3, p = 5, c = 2) consecutive logarithm-ray blocks F on (K, S] with nonempty retained ray set M: (1) Replacing Phase 41's degree-2 norm by a degree-1 integer norm, proving exact complete-period order-p kernel-subgroup vanishing (eliminating the X-dependent term in the Gauss-sum bound), and bounding log T ≤ (1/2 + o(1)) S widens uniform consecutive-block normality from S ≤ γ log N (γ < 1/16, GF-250) sixteenfold to every 0 < γ < 1 with D_N(F; b) ≤ N^{−(1−γ)/2 + o(1)} (PNT only, zero sieve), slashing the certified all-N D_N < 1/100 onsets on (12, 16] from J = 1024 to J = 33 (binary, N ≥ 16 · 3^{33}) and J = 21 (ternary, N ≥ 16 · 5^{21}). (2) For full heads F_S (K = 0), every cell w ∈ {S, …, pS − 1} satisfies v_p(Z_w) = 0 and A(0, S) = 0 identically (sharp: A(1, 4) = 1 binary, A(1, 7) = 1 ternary); pairing this with the Selberg-sieve Carmichael bound log T(S) ≤ log λ(L_S) ≪ S log log S / log S breaks O(log N) to uniform normality across 1 ≤ S ≤ c_b (log N log log N) / log log log N (and D_N(F_{⌊γ log N⌋}; b) ≤ N^{−1/2 + o(1)} for every fixed γ > 0). (3) Conversely, Fouvry (1985) forces log T(S) ≥ c_1 S^{0.66}, so the global-modulus completion upper-bound term T(S)/√N diverges whenever S ≥ C_0 (log N)^{1/0.66} (BA-128).
+"""
+scope = """
+Paper proof (reviewed and repaired per R1b-TrackB-Sol); three algebraic cores (binary_full_head_zero_valuation and ternary_full_head_zero_valuation — strengthened per R8-Lean-Sonnet to certify ¬ (p : ℤ) ∣ head ∧ head ≠ 0 ∧ head.natAbs.factorization p = 0 — together with the abstract geometric-sum lemma kernel_coset_sum_zero) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External inputs: Erdős–Turán inequality (Montgomery Ch. 16 Thm 16.3) and PNT for the 16× widening (γ < 1); uniform Selberg upper-bound sieve (Halberstam–Richert / Ford–Luca–Pomerance) for the super-logarithmic full-head range; Fouvry (1985) for the lower bound on log T(S). Finite certificate in scripts/phase42_intrinsic_transfer_gemini.py verifies 4,920 full-head cells, 106 blocks and both slashed onsets. Reaching the sufficient diagonal S = N for ln 2 remains Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.binary_full_head_zero_valuation",
+  "NormalityChecker.ArithmeticOptimization.ternary_full_head_zero_valuation",
+  "NormalityChecker.ArithmeticOptimization.kernel_coset_sum_zero",
+]
+proof = ["notes/phase42/w1-intrinsic-transfer-gemini.md", "notes/phase42/r1b-review-trackb-sol.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "Erdős–Turán inequality (Montgomery, Ten Lectures on the Interface Between Analytic Number Theory and Harmonic Analysis, Ch. 16 Thm 16.3).",
+  "Prime number theorem (PNT).",
+  "Uniform Selberg upper-bound sieve (Halberstam–Richert / Ford–Luca–Pomerance §5, super-logarithmic full-head range only).",
+  "É. Fouvry, Théorème de Brun–Titchmarsh; application au théorème de Fermat, Invent. Math. 79 (1985), 383–407 (global-modulus order lower bound only).",
+]
+computation = ["scripts/phase42_intrinsic_transfer_gemini.py"]
+supersedes = ["GF-250"]
+related = ["GF-236", "GF-250", "GF-266", "GF-275", "CR-07"]
+
+[[result]]
+id = "GF-268"
+title = "Unconditional intrinsic base-b digit, periodic-block, transition and complexity laws for BC-24 (L(1, χ₋₃)) via symmetric shifted-Legendre forms"
+topic = "classical"
+status = "paper"
+statement = """
+For BC-24 (x = L(1, χ₋₃) = π/(3√3) = (1/2) ∫_0^1 ds/(1 − s + s²)), dividing the shifted Legendre polynomial R_{2n}(s) = P_{2n}(2s − 1) by 1 − s + s² yields linear forms I_n = 2 A_n x − B_n with A_n odd, Q_n(s) ∈ 2 ℤ[s], unshifted binary depth a_n ≤ ⌊log_2(2n − 1)⌋ = O(log n), exact self-contained Laplace integrals giving strict monotonicity S_n = B_n/(2 A_n) ↑ x and A_n B_{n+1} − A_{n+1} B_n ≠ 0, binary post-clearing window W_post(S_n) > 1.136 log_2 q_n eventually, and a self-contained PNT derivation of the Alladi–Robinson irrationality bound μ(L(1, χ₋₃)) ≤ 1 + (ln(2 + √3) + 1)/(ln(2 + √3) − 1) < 8.31. Consequently, in every integer radix b ≥ 2 and for all sufficiently large u, L, N: (1) every period-d base-b block starting at u has length L < 7.31 u + 8.31 d (constant runs < 7.31 u + O_b(1)); (2) digit transitions satisfy T(N) ≥ 0.4722 ln N − O_b(1) (≥ 0.3273 log_2 N − O_b(1)), forcing 1 − D_N(x; b) ≥ (0.236 ln N − O_b(1))/N; and (3) the first L + ⌊L/7.31⌋ base-b digits contain > 0.1367 L pairwise distinct length-L words. Accepting Hata (1993, Thm 1.2: μ(π/√3) < 4.602) sharpens these immediately to L < 3.603 u + 4.603 d, T(N) ≥ 0.6549 ln N − O_b(1), and > 0.2775 L distinct L-words.
+"""
+scope = """
+Paper proof (reviewed and repaired per R1b-TrackB-Sol) with External input (prime number theorem for L_{2n−1}; Hata 1993 only for the sharper parenthetical constants). No priority is claimed for the irrationality exponent μ < 8.31 (explicitly attributed to Alladi–Robinson, cited in Hata 1993), and historical priority for the resulting digit inequalities is unestablished. Finite certificate in scripts/phase42_intrinsic_transfer_gemini.py replays exact degree-2n forms through n = 16. Because O(log N) transition bounds have zero asymptotic density, they establish no D^+ < 1, nontrivial digit-frequency bound or normality; BC-24's benchmark distributional statuses remain Open. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-intrinsic-transfer-gemini.md", "notes/phase42/r1b-review-trackb-sol.md"]
+inputs = [
+  "Prime number theorem (PNT) for ln lcm(1, …, 2n − 1) = (2 + o(1)) n.",
+  "K. Alladi and M. L. Robinson (1980) / M. Hata, Rational approximations to π and some other numbers, Acta Arith. 63 (1993), 335–349, Theorem 1.2 (for attribution of μ < 8.31 and optional sharper constants from μ < 4.602).",
+]
+computation = ["scripts/phase42_intrinsic_transfer_gemini.py"]
+related = ["GF-245", "GF-251", "GF-266", "CC-05", "CC-50"]
+
+[[result]]
+id = "GF-269"
+title = "Uniform polylogarithmic scalar and elementary joint prime-power subset-sum banks, global ln 2 deadline M_N ≪ N (log N)^4 (log log N)^20, standalone native slot partitions and doubled-log BC-13/BC-24 floor"
+topic = "classical"
+status = "paper"
+statement = """
+(1) Scalar polylogarithmic bank: for every sufficiently large prime p (L = log p, l = log L), H = ⌈L^4 l^{20}⌉, and every B ∈ 𝔽_p^×, subset sums of {B^m/m : H ≤ m < 2H} cover all of 𝔽_p; for each fixed d ≥ 1, coprime a, and p ≥ p_0(d), width ⌈L^5 l^{20}⌉ covers 𝔽_p on m ≡ a mod d. (2) Purely elementary joint prime-power bank: for fixed S, A ≥ 1, Q = p^A, H = ⌈L^{4S+5} l^2⌉, large p, and any unit B mod Q, the indexed vectors (B^m/m, …, B^m/m^S) (H ≤ m < 2H) cover all of (ℤ/Q)^S simultaneously using one common subset (independent of Breuillard–Varjú and Dobrowolski, using two short ±1 recurrences and primorial extrapolation to zero). (3) Global deadlines: the positive integers admit a single positive dyadic partition of ln 2 = Σ 1/(n 2^n) with closing deadline M_N ≪ N (log N)^4 (log log N)^{20} (superseding GF-245's subpower bound); simultaneously, finitely many polynomial-weighted positive rows P_i(n) ρ^n / n^{s_i} (1 ≤ s_i ≤ S, ρ = u/b) admit a common ℤ[1/b]-partition iff the finite numerator-prime pole tests pass, with M_N ≪ N (log N)^{4S+5} (log log N)^2 (and N (log N)^4 (log log N)^{20} at S = 1). (4) Standalone native slots: when primes dividing b coprime to d generate (ℤ/d)^×, v^{−(n−a)/d}/n has a standalone ℤ[1/b]-partition with M_N ≪ N (log N)^5 (log log N)^{20}, strengthening native radix-6 partitions for BC-10 and BC-25 and giving standalone dyadic octal BBP slots and radix-30 classical hex BBP slots. (5) Necessary floor (BA-129): any positive fixed-support partition keeping adjacent BC-13 Gregory pairs or BC-24 alternating pairs whole obeys M_N ≥ 2N(log_2 N − 2 log_2 log_2 N − O(1)).
+"""
+scope = """
+Paper proof (reviewed and repaired per R2-Gemini); four algebraic ingredients (twice_factorization_le, low_order_polylog_no_pole, unit_order_prime_lift, unit_bank_generation) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External inputs: Breuillard–Varjú (2019, Prop. 24), Dobrowolski (1979) and PNT for Theorem 1 (scalar polylog bank); PNT (and Chebyshev) only for Theorem 2 (elementary joint bank) and the BC-13/BC-24 lower bound. Finite certificate in scripts/phase42_partitions_astra.py replays 21,908 scalar bases (p ≤ 503), mod-p^2/vector banks, shifted exceptional banks and finite partitions. A matching O(N log N) deadline, unsplit dyadic BC-10/BC-25 partitions, a common 4-slot hex BBP partition, and all digit laws remain Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.twice_factorization_le",
+  "NormalityChecker.ArithmeticOptimization.low_order_polylog_no_pole",
+  "NormalityChecker.ArithmeticOptimization.unit_order_prime_lift",
+  "NormalityChecker.ArithmeticOptimization.unit_bank_generation",
+]
+proof = ["notes/phase42/w1-partitions-astra.md", "notes/phase42/r2-review-ac-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "E. Breuillard and P. P. Varjú, On the dimension of Bernoulli convolutions, Acta Math. 223 (2019), §5.2 Proposition 24 (scalar polylogarithmic bank Theorem 1 only).",
+  "E. Dobrowolski, On a question of Lehmer and the number of irreducible factors of a polynomial, Acta Arith. 34 (1979), 391–401 (scalar polylogarithmic bank Theorem 1 only).",
+  "Prime number theorem (with de la Vallée Poussin error term for the BC-13/BC-24 lower bound).",
+]
+computation = ["scripts/phase42_partitions_astra.py", "scripts/phase42_review_ac_gemini.py"]
+supersedes = ["GF-245"]
+related = ["GF-245", "GF-246", "GF-248", "GF-270", "GF-271"]
+
+[[result]]
+id = "GF-270"
+title = "Disproof of R_G ≥ M_G, two-term dyadic group classification, sharp overlap/open-group polylog synthesis (μ = Ω = 2, C_t ≤ 1), universal Ω ≤ 2 squared-log floor and partition trade-offs"
+topic = "classical"
+status = "paper"
+statement = """
+For positive dyadic (and fixed-S) partitions of ln 2 = Σ 1/(n 2^n): (1) Stretched-exponential independent bank: combining a 3-line Blaschke proof of Landau–Mignotte with Rankin short divisors yields uniform banks H = ⌈exp(C L^{2/3} l^{1/3})⌉ (C > 4.440019 Chebyshev, C > 3.613560 PNT). (2) Preimage tower & disproof of Phase 41 Open Problem 6: f(n) = n + v_2(n) has recursive tie tower |f^{−1}(E)| ≤ log^∗(E) + O(1) and disjoint-progression image density δ ∈ (0.65882, 0.65883); the deep-tail drop satisfies E_G − R_G ≤ Σ(1 + ⌊log_2(D_i/odd(m_i))⌋) ≤ C(k, 2) log_2 M_G + k − 1 (exact at k = 2). The conjecture R_G ≥ M_G is FALSE: verified dyadic groups G_91 (M = 91, R = 88), G_171 (M = 171, R = 163, sharp drop 8 = ⌊log_2 171⌋ + 1), G_715 (M = 715, R = 702, k = 3 drop 13 > 10), and an infinite cubic family achieve M_G − R_G ≥ (1/3 − δ) log_2 M_G → ∞. (3) Two-term classification: {d_1 2^{a_1}, d_2 2^{a_2}} (not both powers of 2) is dyadic iff d_1 = d_2 = d and d ∣ 2^E + 1, excluding every prime p ≡ 7 mod 8 and every multiple of 15. (4) Overlap/open-group dichotomy & squared-log floor: universally limsup Ω(N) ≥ 2 (and limsup μ(t) ≥ 2 under R_G ≥ (1 + ε) M_G / log_2 M_G), while any partition with Ω(N) ≤ 2 eventually obeys limsup M_N / (N (log_2 N)^2) ≥ 1 (BA-130); simultaneously, recursive marker cutoffs X_{k+1} = R_{G_k} + 1 attain max μ = max Ω = 2 and binary carries C_t ∈ {0, 1} everywhere with polylogarithmic deadline M_N ≪ N (log N)^8 (log log N)^{40} (using GF-269's bank, or stretched-exponential using (1)). (5) Overlapping-packet transfer gives Dim_FS ≤ min(1, K γ), while quantitative trade-offs couple M_N, |G|, Ω, μ, deep-tail size, and accuracy (BA-131), and z_sq = Σ (2^{k^2} − 1)^{−1} (log_2 den_odd ≫ M^{3/2}, Dim_FS = 0) vs T_1^{(3)} (O(log M), Dim_FS = 1) strictly decouples denominator bit length from Dim_FS.
+"""
+scope = """
+Paper proof (Wave I Track C Dual reviewed and repaired per R1a-Sol; Wave III §2 Ω ≤ 2 squared-log lower bound and polylog N (log N)^8 (log log N)^{40} synthesis reviewed and repaired per R7-Wave23-Gemini). Six core finite/algebraic results (group91_denominator_drop, group171_denominator_drop, group715_denominator_drop — strengthened per R8-Lean-Sonnet to verify maximal native depth n + v_2(n) explicitly — plus two_term_dyadic_criterion, fifteen_not_dvd_two_pow_add_one, seven_mod_eight_prime_not_dvd_two_pow_add_one) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External inputs: PNT, Chebyshev, Rosser–Schoenfeld, Bourke–Hitchcock–Vinodchandran (2005), Doty–Lutz–Nandakumar (2007), Stoneham/CR-01, and (for the polylog marker deadline only) Breuillard–Varjú/Dobrowolski via GF-269. Finite certificate: 20,055 exact checks in scripts/phase42_partitions_gemini.py. Superlogarithmic drops R_G = o(M_G / log M_G), unrestricted limsup μ ≥ 2, packet complexity γ < 1/2, and all digit laws for ln 2 remain Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.group91_denominator_drop",
+  "NormalityChecker.ArithmeticOptimization.group171_denominator_drop",
+  "NormalityChecker.ArithmeticOptimization.group715_denominator_drop",
+  "NormalityChecker.ArithmeticOptimization.two_term_dyadic_criterion",
+  "NormalityChecker.ArithmeticOptimization.fifteen_not_dvd_two_pow_add_one",
+  "NormalityChecker.ArithmeticOptimization.seven_mod_eight_prime_not_dvd_two_pow_add_one",
+]
+proof = ["notes/phase42/w1-partitions-gemini.md", "notes/phase42/r1a-review-cgem-wson-sol.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "Prime number theorem (with de la Vallée Poussin error term), Chebyshev prime bound and Rosser–Schoenfeld ψ(k) < 1.04 k.",
+  "C. Bourke, J. M. Hitchcock and N. V. Vinodchandran, Entropy rates and finite-state dimension, Theoret. Comput. Sci. 349 (2005), 392–406.",
+  "D. Doty, J. H. Lutz and S. Nandakumar, Finite-state dimension and real arithmetic, Inform. and Comput. 205 (2007), 1640–1651.",
+  "Breuillard–Varjú (2019) and Dobrowolski (1979) (via GF-269 for the polylogarithmic N (log N)^8 (log log N)^{40} marker deadline only).",
+]
+computation = ["scripts/phase42_partitions_gemini.py", "scripts/phase42_exploitation_astra.py"]
+related = ["GF-245", "GF-246", "GF-248", "GF-259", "GF-269", "GF-271"]
+
+[[result]]
+id = "GF-271"
+title = "Selective ℤ[1/S] partitions: polylogarithmic Stoneham isolation, unconditional rescue of Li₃(2/3) and Li₄(3/4), and four scoped template-match obstructions"
+topic = "classical"
+status = "paper"
+statement = """
+For any fixed finite prime set S containing the prime divisors of radix b: (1) Logarithmic density of {2, p}-smooth multipliers reduces the universal-bank prefactor from 64 N H(8N) to (4 + ε) N H((2 + ε) N), and reserving all S-smooth indices as singletons isolates the Stoneham stream T_1^{(p)} inside a positive ℤ[1/{2, p}]-partition of ln 2 with polylogarithmic deadline M_N ≪ N (log N)^4 (log log N)^{20} (Wave III §2 using GF-269; stretched-exponential in Track C Dual). (2) Selective joint localization rescues ℤ[1/b]-impossible polylogarithms unconditionally: for finitely many positive rows P_i(n)(u/b)^n / n^{s_i} (s_i ≤ s), a smooth-singleton-preserving ℤ[1/S]-partition exists iff the negative-valuation atoms at each unprotected p ∣ u sum to a p-integral rational, achieving polylogarithmic deadline M_N ≪ N (log N)^{4s+5} (log log N)^2 (and elementary O(N^{s+2}) via (s + 1)-prime-product banks). In particular, ℤ[1/6] rescues both Li_3(2/3) (exponent 17; finite 4-term witness {5, 10, 30, 90} of denominator 3^{96}) and Li_4(3/4) (exponent 21). (3) Fixed-S invariance preserves M_N ≥ N(log_2 N − 2 log_2 log_2 N − O_S(1)), and four scoped obstructions (BA-131) block naive single-approximant real-error transfer from ℤ[1/{2, p}]-partitions into CR-01, OP-09, GF-177 and AC-01: whole-union preperiod inversion R_F > t_max, near-maximal retention period overflow P_F ≫ t_max, Marcovecchio's μ(ln 2) < 3.57455391 exclusion of diverging gaps and p ≥ 5 full cells under real-error bounds, and unprotected-prime conservation / scoped AC-03 overlap rigidity.
+"""
+scope = """
+Paper proof (Wave I Track C Dual reviewed and repaired per R1a-Sol; Wave III §2 polylogarithmic joint-localization upgrade reviewed and repaired per R7-Wave23-Gemini). External inputs: Kronecker/Dirichlet approximation, PNT, Rosser–Schoenfeld, Marcovecchio (2009, Acta Arith. 139, Thm 1.1), and (for the s = 1 polylog deadline) Breuillard–Varjú/Dobrowolski via GF-269. Finite certificates in scripts/phase42_partitions_gemini.py (S4, S5) and scripts/phase42_exploitation_astra.py verify the smooth ratios, 5-ring greedy comparisons, Li_3(2/3) and Li_4(3/4) rescues and finite obstruction replays. Circle-distance models, general mean-error AC-01 models, disjoint/short overlaps, and unrestricted transfer remain Open. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-partitions-gemini.md", "notes/phase42/r1a-review-cgem-wson-sol.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md"]
+inputs = [
+  "Prime number theorem (with de la Vallée Poussin error term) and Rosser–Schoenfeld.",
+  "R. Marcovecchio, The Rhin–Viola method for log 2, Acta Arith. 139 (2009), 147–184, Theorem 1.1.",
+  "Breuillard–Varjú (2019) and Dobrowolski (1979) (for the s = 1 polylogarithmic Stoneham-isolating deadline via GF-269 only).",
+]
+computation = ["scripts/phase42_partitions_gemini.py", "scripts/phase42_exploitation_astra.py"]
+related = ["GF-245", "GF-246", "GF-248", "GF-269", "GF-270", "CR-01", "AC-03", "OP-09", "CC-50"]
+
+[[result]]
+id = "GF-272"
+title = "Universal multi-clock quadratic q-series algebraic word-frequency algorithm, dense degree-2^r frequency spectrum, fixed-argument theta exclusions and exhaustive polynomial Euler-operator decisions"
+topic = "discrepancy"
+status = "paper"
+statement = """
+(1) Universal multi-clock algorithm: for every finite rational combination Y of integer-valued unary quadratic-exponent series Q_i(n) = A_i n² + B_i n + C_i (A_i > 0) with rational quasipolynomial coefficients evaluated at 1/b, every overlapping or arithmetic-progression word frequency exists and is finitely computable by exact field arithmetic in K = ℚ(√(A_i/A_j)) via bounded-distance square-class merging and polyhedral waiting-time volumes; every nonconstant word has rational frequency, and order-by-order normality is decidable (≤ d + 1 positive-frequency words per length at coprime d). (2) Dense unbounded-degree algebraic spectrum: −S_1 + S_2 + S_3 at q = 1/2 has exact quartic one-frequency W = 1 − √2/4 − √3/6 + √6/18; −S_1 + Σ_{j=1}^r S_{p_j} realizes exact algebraic degree 2^r for every r ≥ 1; and −S_m + S_n realizes a dense subset of [0, 1] in every native radix, alongside exact polygonal partial-theta differences (1/(2√(s − 2)) for nonsquare s − 2, explicit rational δ/k for s − 2 = k²). (3) Fixed-argument theta obstructions (BA-134) & sharp dilated minima: ψ(1/2)/d has exact binary order 0 for every d ≥ 1; φ(−1/2)/d is simply normal for all d and has exact order 1 at every prime power, every odd-order or twice-odd-order denominator, every odd denominator supported on even-order primes, and exhaustively all d ≤ 50,000; d = 7 admits no order-2 binary Jacobi law for any numerator or dilation; in a φ(−2^{−h})/d the minimal odd denominators for orders 1, 2, 3, 4 are 1, 5, 15, 255 (free a) and 1, 5, 15, 527 (a = 1), and the support bound b^k ≤ d + 1 (BA-124) is attained solely at binary order 1. (4) Falling-factorial enumeration decides every nonzero integer polynomial Euler operator P(D) at fixed coprime d over all degrees, excluding all integer P at d = 3 for both E and E³ and giving explicit laws at d = 7, 9, 25. (5) Using external CM inputs, odd parts of [q^n] E(q)² are tight in relative density while E(q)⁴ obeys log odd(a_4(n))/log n → 1/2 and v_2(a_4(n))/log n → 0.
+"""
+scope = """
+Paper proof (§§1–4 and §6 reviewed and repaired per R3-Sonnet; §5 CM coefficient analysis explicitly unaudited by R3-Sonnet and uses Serre 1985 / Phase 23–41 CM inputs as External inputs, leaving E² and E⁴ digit laws Open). Three finite Jacobi clock theorems at denominator 7 (theta_seven_forcing_period, theta_seven_head_cycle, and theta_seven_order_two_exclusion — restated per R8-Lean-Sonnet directly over thetaSevenIncrement to verify both 42 × 3 closure and exclusion of uniform 4-bin labelings on the 126 oriented sites; transfer to limiting digit frequencies is Paper proof) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). Finite certificates in scripts/phase42_automata_astra.py verify the d ≤ 50,000 undilated scan, order-4 minima 255/527, polyhedral volumes, d = 3 operator exclusion and 4,096 certified digits of 3Y. Existential higher orders for fixed undilated φ(−1/2)/d at composite denominators outside the excluded classes remain Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.theta_seven_order_two_exclusion",
+  "NormalityChecker.ArithmeticOptimization.theta_seven_forcing_period",
+  "NormalityChecker.ArithmeticOptimization.theta_seven_head_cycle",
+]
+proof = ["notes/phase42/w1-automata-astra.md", "notes/phase42/r3-review-dghw-sonnet.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "Classical Jacobi theta, pentagonal and cube identities (DLMF 20.2.i, 27.14.ii).",
+  "J.-P. Serre (1985) and Phase 23/41 CM support and gap bounds (used in §5 coefficient analysis only; independent of §§1–4 and §6).",
+]
+computation = ["scripts/phase42_automata_astra.py"]
+related = ["GF-238", "GF-254", "GF-255", "GF-256", "GF-257"]
+
+[[result]]
+id = "GF-273"
+title = "Critical squarefree Lambert D^+(E∗(2); 2) ≤ 0.994447110, width-22,000 carry recovery, collision-entropy equality and ordinary E(4)/E(8)/E(16) high-plateau stationary exclusion"
+topic = "discrepancy"
+status = "paper"
+statement = """
+(1) Tapered-deficit sparse-restart trials on E∗(2) = Σ μ(n)²/(2^n − 1) sharpen extreme discrepancy below 0.995 to D^+(E∗(2); 2) ≤ 0.994447110 (superseding GF-253's 0.996864033), slash carry-recovery width to W = 22,000 with upper mean error ≤ 0.001609059 (and ≤ 0.000642566 at W = 36,000), and narrow the combined 1 0^g 1 gap family to 1 ≤ g < 432 with lower frequency ≥ 7.803 × 10^{−12}. (2) Discrete L^p boundary-flux bounds give E_N |S_w − w|^p = O_p(L_N^{p/2}) (L_N = 1 + log log(3N)), strengthening growing-window total-variation separation from independent fair-bit convolutions to 1 − O_p((L_N/w)^{p/(2p+2)}) (every exponent < 1/2) and forcing mutual information I(B; Y) ≫ ⌊w/(K L_N)⌋ for dependent fair-bit decompositions; exact reflected-midpoint residue moments characterize the critical carry sign κ − 1/2. (3) Polynomial-order stationary carry tails Pr(C ≥ K) = O_s(K^{−s}) prove exact equality of upper and lower normalized collision-entropy rates between raw packed residues R and completed binary digits D without any carry-sign assumption. (4) Sharpened Euler-model popcount enclosures 1.339112146765 ≤ C ≤ 1.339114424099 yield D^+(E(4); 2) ≤ 0.873994035096, D^+(E(8); 2) ≤ 0.815649731172, and D^+(E(16); 2) ≤ 0.797087751103; moreover, for k ∈ {2, 3, 4} and every h, L ≥ 2, liminf Pr_N(min_{0 ≤ t < L} B_{j+t} ≥ h) > 0, excluding every stationary prefix cluster law forbidding any finite rectangular plateau (including all bounded-height or bounded-double-run raw laws).
+"""
+scope = """
+Paper proof (reviewed and repaired per R5-Lambert-Gemini) with Finite certificates for all directed rational recursions and Euler popcount convolutions in scripts/phase42_lambert_astra.py; three discrete boundary-flux inequalities (block_count_boundary_flux, block_flux_power_bound with sharp factor 2^(p−1), and their composed block-count moment bound block_count_flux_power_bound) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External inputs: Billingsley's prime-factor limit and Mertens' estimates (no Granville–Soundararajan input is used). Individual word lower frequencies for 11, 101, 1001, the critical carry sign κ vs 1/2, positive critical entropy rate, E(4) carry sign, and binary simple nonnormality of E∗(2) and E(4) remain Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.block_count_boundary_flux",
+  "NormalityChecker.ArithmeticOptimization.block_flux_power_bound",
+  "NormalityChecker.ArithmeticOptimization.block_count_flux_power_bound",
+]
+proof = ["notes/phase42/w1-lambert-astra.md", "notes/phase42/r5-review-lambert-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "P. Billingsley (1972) one-source prime-factor stick-breaking limit and F. Mertens (1874) reciprocal-prime estimates.",
+]
+computation = ["scripts/phase42_lambert_astra.py", "scripts/phase42_review_lambert_gemini.py"]
+supersedes = ["GF-253", "GF-230"]
+related = ["GF-228", "GF-229", "GF-230", "GF-253", "GF-274"]
+
+[[result]]
+id = "GF-274"
+title = "Signed Lambert virtual-band mark clamping, 450× stronger coupled source-disjoint octal recoding, fixed-stretch Fourier convergence criterion and multi-block pricing minimality"
+topic = "discrepancy"
+status = "paper"
+statement = """
+(1) Virtual-band clamping of displaced whole marks (preserving the dyadic-coin load class for the squarefree companion and shaving relative-shift pair-envelope endpoints) sharpens the binary upper one-frequencies to f_1^+(E_+(2^{15})) ≤ 0.502541799 and f_1^+(E_+∗(2^{14})) ≤ 0.506904887 (superseding GF-231's 0.504140030 and 0.507244057). (2) Source-disjoint collective recoding on smooth negative mark-one tags with common intensity λ = v d_0 / k and intersecting-pair thinning raises the certified collective saving beyond separate-source prices (BA-118) by 450× to > 9.1243 × 10^{−26} per octal digit for E_+(8) (with > 1.4 × 10^{−23} at k = 2, > 5 × 10^{−20} at k = 1, and quaternary savings > 2.622 × 10^{−37}, 2.813 × 10^{−34}, 3.2 × 10^{−29} at k = 3, 2, 1). (3) For every fixed stretch k ≥ 1 in either signed family, completed word frequencies converge iff for every positive odd integer t the complex prefix means of exp(2πi t U_{j,w}) have cluster-set diameter tending to 0 as w → ∞. (4) Multi-block pricing minimality (BA-132): in radix B = 2^ℓ (ℓ ≥ 2), no nonnegative integer single-unit price congruent to its signed bit value mod (B − 1) can beat 2^i (positive) or B − 1 − 2^i (negative), even over arbitrarily wide multi-block replacements.
+"""
+scope = """
+Paper proof (Wave I Track F reviewed and repaired per R5-Lambert-Gemini; Wave III §5 multi-block pricing minimality reviewed and repaired per R7-Wave23-Gemini). Five finite algebraic/pricing theorems (mark_one_clamp_exact, mark_one_clamp_dyadic, octal_cyclic_carry, quaternary_cyclic_carry, carry_saving_ge_modulus) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External inputs: Billingsley's prime-factor limit and Mertens' estimates; Granville–Soundararajan (1999, Cor. 1) enters only via GF-252's comparative published octal deficit 0.118194622, not in the new clamped ceilings or collective savings. Strict binary descent below 1/2 at stretches 15/14 and octal/quaternary simple nonnormality of E_+(8) remain Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.mark_one_clamp_exact",
+  "NormalityChecker.ArithmeticOptimization.mark_one_clamp_dyadic",
+  "NormalityChecker.ArithmeticOptimization.octal_cyclic_carry",
+  "NormalityChecker.ArithmeticOptimization.quaternary_cyclic_carry",
+  "NormalityChecker.ArithmeticOptimization.carry_saving_ge_modulus",
+]
+proof = ["notes/phase42/w1-lambert-astra.md", "notes/phase42/r5-review-lambert-gemini.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "P. Billingsley (1972) and F. Mertens (1874) prime-factor and reciprocal-prime estimates.",
+  "A. Granville and K. Soundararajan (1999, arXiv:math/9911246, Cor. 1, via GF-252 for the comparative octal phase-averaged budget 0.118194622 only).",
+]
+computation = ["scripts/phase42_lambert_astra.py", "scripts/phase42_review_lambert_gemini.py", "scripts/phase42_exploitation_astra.py"]
+supersedes = ["GF-231", "GF-252"]
+related = ["GF-231", "GF-252", "GF-273"]
+
+[[result]]
+id = "GF-275"
+title = "Correlated ray-tuple matroid ranks, mixed-order four-tuple joint dimension (2 + 1/28, 2 + 5/32), four-ray positive resets, super-log growing-head diagonal Haar mass and sparse-injection normal counterexample"
+topic = "resonance"
+status = "paper"
+statement = """
+(1) Rationalizing cyclotomic cell-moment rows of finite ray lists gives an effective Hall/matroid criterion dim_ℚ Σ_{i ∈ J} B_u V_i ≥ |J| for simultaneous generic independence across cells and an exact rational-polytope algorithm certifying two-prime entropy extrema. (2) The binary mixed-order four-tuple (X + W, Y + W, X + Y + W, Z) (from T_{3,1,1}, T_{3,2,1}, T_{3,1,2} and a prime-5 mask W) has normal marginals, jointly normal pairs involving Z, and exact joint finite-state dimension pair (dim_J, Dim_J) = (2 + 1/28, 2 + 5/32) bits per binary position. (3) Four-ray unweighted positive sub-sums U_n of the ln 2 Taylor series (seeds (q + d)/2 for complementary divisor pairs of q = uvwz) achieve exact integer-packet resets and exact dimension pair (Δ/(2 m_−), 3Δ/(2 m_+)) → (0, 0). Moreover, Wave III shows that for fixed r ≥ 2 and super-logarithmic growing full heads F_S (M ≤ S ≤ c log N log log N / log log log N), every marginal of (F_S, F_S + 3QU, …, F_S + 3(r − 1)QU) has power-saving discrepancy O(N^{−η}) (N^{−1/2+o(1)} at S ≤ γ log N), while every subsequential joint limit restricts on the main diagonal to exactly λ times uniform 1D Haar measure with sharp mass range λ ∈ [1 − 3Δ/(2M), 1 − Δ/(2m)] and strictly positive uniform box discrepancy. (4) A growing-grid transfer yields Dim_FS(R) ≤ 1 − d(1 − α), yet the explicit sparse-injection series R = Σ_{k ≥ 1} 3^{−k} 2^{−2^{2^k}} has denominator n^{o(1)} and O(log log N) injections while remaining binary normal.
+"""
+scope = """
+Paper proof (Wave I Track G reviewed and repaired per R3-Sonnet; Wave III §3 super-logarithmic growing-head diagonal Haar mass reviewed and repaired per R7-Wave23-Gemini). External inputs: Bourke–Hitchcock–Vinodchandran (2005) aligned block-entropy characterization, Mahler (1933) via GF-258 for higher-order ray independence, and (for Wave III §3) Track B4's Selberg sieve, Mertens and Erdős–Turán inputs. Finite certificates in scripts/phase42_joint_crossapp_sol.py and scripts/phase42_exploitation_astra.py verify 8,192 cell projections, prime-5 masks and 32 four-ray groups. Effective joint cell reachability for ≥ 3 primes and a strong-dimension bound < 1 for the full classical ln 2 remainder remain Open. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-joint-crossapp-sol.md", "notes/phase42/r3-review-dghw-sonnet.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md"]
+inputs = [
+  "C. Bourke, J. M. Hitchcock and N. V. Vinodchandran (2005, Theoret. Comput. Sci. 349) aligned block-entropy characterization.",
+  "K. Mahler (1933, J. Reine Angew. Math. 169, via GF-258) p-adic Hermite–Lindemann theorem for higher-order ray independence.",
+  "Uniform Selberg upper-bound sieve, Mertens estimates and Erdős–Turán inequality (for Wave III §3 growing-head diagonal mass via GF-267).",
+]
+computation = ["scripts/phase42_joint_crossapp_sol.py", "scripts/phase42_exploitation_astra.py"]
+related = ["GF-199", "GF-233", "GF-258", "GF-267"]
+
+[[result]]
+id = "GF-276"
+title = "Classical per-correct-digit denominator costs (BC-23, BC-26, e-Padé, BBP, BC-42/44), Stoneham degree 130 / 4·178481^r and 15-order slack cut for α(2,3)α(2,5), 1/α(2,3) moments, cubic residue gate and cap-M dimension comparison"
+topic = "classical"
+status = "paper"
+statement = """
+(1) Classical digit-normalized costs along seam-safe subsequences: first odd-band elimination for BC-23 (π/4) and BC-26 (L(1, χ_{12})) yields full binary costs ln 42 + 1/3 and 2 ln 2 (ln 2 + (1/2) ln 3 + ln 5 + 1/3) / ln 3 nats per correct binary digit (away from fixed primes: 1/3 and 2 ln 2 / (3 ln 3)); BC-16..18 diagonal Padé denominators are coprime to b exactly on CRT classes S_{x,p} (plus n mod 3 ∈ {0, 2} for e² at even b) with uniform cost log b and seam-safe cost (log b)/2 per digit; normalized costs are established for BC-10/11 (1 and ln 2 / ln(3/2)), BC-12/22 (odd costs 4/5, 6, 3), BC-13 (full 1 + ln 2), BC-42 (≥ (3 log b / π² + o(1)) N), and BC-44 ([(log b)/3 − o(1), (log b)/2 + o(1)]). (2) Stoneham frontiers: every rational polynomial of exact degree 130 or 4 · 178481^r (r ≥ 0) is normal at α(b, 2) for every odd b ≥ 3 (with weighted base-p cyclic descent explanation); comparable-shell 6,175-shape lifting slashes the mixed-product slack by 15 orders of magnitude to D^+(α(2, 3) α(2, 5); 2) ≤ 4/11 + 2.85 × 10^{−45} (superseding GF-241); binary normality of 1/α(2, 3) reduces to a single prescribed-start Weyl test on [3t, 9t) whose 2s-th moment over uniform starts is O_{s,h}(t^s) (exceptional proportion O(t^{−s})). (3) Cubic Lambert gate: on full-depth plateaus of C_1(3)³, qualifying cuts must delay supported sites of residues ±3, ±2, ±1 mod 9 by log_4 M, (2/3) log_4 M, (1/3) log_4 M + ω(1). (4) Cap-M continued fractions: nested alphabets ∅ ≠ A ⊊ B ⊆ {1, …, M} obey d_B − d_A ≥ log(1 + k ρ / (4|A|)) / (2 log(M + 1)) (ρ = (M + 1)^{−2}, k = |B ∖ A|), and under any unpaired positive Bernoulli measure real-analytic tuples (f_i) with base-group linear independence modulo constants are almost surely mixed-radix jointly normal.
+"""
+scope = """
+Paper proof (reviewed and repaired per R3-Sonnet) with Finite certificates in scripts/phase42_joint_crossapp_sol.py (288 polar congruences, 2,310 Padé reductions, 331-cell degree-130 partition, 27,100-row mod-178481 automaton, 6,175 lifted mixed-product shapes / 175,492 ternary pairs, 846 cap-M dimension gaps). External inputs: PNT, Lindemann, Apéry, Adegoke (arXiv:1603.05810), Borwein–Bradley, Ghidelli (2019, context), and Li (2022, arXiv:1811.06484 v2, Thm 1.5, non-effective, for mixed-radix almost-sure joint normality via GF-262). Degree 256 / general 2^r, zero-slack D^+ ≤ 4/11, prescribed-start exclusion for 1/α(2, 3), irrationality of C_1(3)³, and all classical-constant normality questions remain Open. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-joint-crossapp-sol.md", "notes/phase42/r3-review-dghw-sonnet.md"]
+inputs = [
+  "Prime number theorem; Lindemann (1882) and Apéry (1978) irrationality; K. Adegoke (arXiv:1603.05810) and Borwein–Bradley BBP identities.",
+  "J. Li, Fourier decay, renewal theorem and spectral gaps for random walks on split semisimple Lie groups, arXiv:1811.06484 v2, Theorem 1.5 (non-effective, via GF-262, for mixed-radix almost-sure joint normality only).",
+]
+computation = ["scripts/phase42_joint_crossapp_sol.py"]
+supersedes = ["GF-241"]
+related = ["GF-241", "GF-260", "GF-261", "GF-262", "ST-35"]
+
+[[result]]
+id = "GF-277"
+title = "All-modulus density classification of Stern partial sums H(n) mod d and single- and multi-clock polynomial-gap Stern digit and discrepancy laws"
+topic = "discrepancy"
+status = "paper"
+statement = """
+For Stern's diatomic sequence s(0) = 0, s(1) = 1, s(2n) = s(n), s(2n + 1) = s(n) + s(n + 1) and partial sums H(n) = Σ_{j < n} s(j): (1) For every modulus d ≥ 1 and residue r, the natural density of H(n) ≡ r mod d exists with power-saving error O_d(N^{1 − η_d}) and equals p_d(r) = A_d(r) B_d(r) / d, where A_d = 1 for odd d, (4/3, 2/3) on (even, odd) r for d ≡ 2 mod 4, and (4/3, 4/3, 4/3, 0) on (0, 1, 2, 3) mod 4 for 4 ∣ d (literally excluding H(n) ≡ 3 mod 4), while B_d = 1 for 3 ∤ d and (3/4, 9/8) on (3 ∣ r, 3 ∤ r) for 3 ∣ d; in particular H(n) is uniformly distributed mod d iff gcd(d, 6) = 1. (2) For coprime b, d ≥ 2, o = ord_d b, and k ≥ 2, X = d^{−1} Σ_{n ≥ 1} s(n) b^{−o n^k} is irrational with exact computable overlapping word frequencies and limiting extreme discrepancy; at b = 2 and odd d ≥ 3, binary zero frequency and discrepancy are (1/2 + 1/(2d), 1/d) for 3 ∤ d and (1/2 + 3/(8d), 5/(4d)) for 3 ∣ d (giving (5/8, 5/12) at d = 3). (3) Wave III multi-clock independence: for distinct degrees 2 ≤ k_1 < … < k_r and positive integers a_i, d^{−1} Σ_i a_i Σ_{n ≥ 1} s(n) b^{−o n^{k_i}} has site law b^J Σ_i a_i H_i mod d with independent H_i ~ p_d and uniform J mod o; at b = 2, d = 3, a_i = 1, zero frequency is (2 + (−1/8)^r)/3 and discrepancy is (1 + 2 · 8^{−r})/3, giving exact binary zero frequency 43/64 and limiting discrepancy 11/32 for quadratic plus cubic Stern clocks.
+"""
+scope = """
+Paper proof (Wave I Wildcard Astra reviewed and repaired per R3-Sonnet; Wave III §4 multi-clock independence reviewed and repaired per R7-Wave23-Gemini). Seven Stern recurrence and mod-2, mod-3, mod-4 algebraic theorems (stern_even, stern_odd, stern_sum_even, stern_sum_odd, stern_sum_mod_four_ne_three, stern_sum_mod_two, stern_sum_mod_three) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). Finite certificates in scripts/phase42_wildcard_astra.py (211,200 reachable graph states through d = 72; interior long-division checks for d = 3, 5, 9, 15) and scripts/phase42_exploitation_astra.py (1,370 guarded 5-bit words for quadratic+cubic) corroborate the predictions. Undilated exponents n^k without the factor o remain Open. Priority of the all-modulus density formula relative to Reznick (2008) / Northshield (2022) is provisional pending human review. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.stern_even",
+  "NormalityChecker.ArithmeticOptimization.stern_odd",
+  "NormalityChecker.ArithmeticOptimization.stern_sum_even",
+  "NormalityChecker.ArithmeticOptimization.stern_sum_odd",
+  "NormalityChecker.ArithmeticOptimization.stern_sum_mod_four_ne_three",
+  "NormalityChecker.ArithmeticOptimization.stern_sum_mod_two",
+  "NormalityChecker.ArithmeticOptimization.stern_sum_mod_three",
+]
+proof = ["notes/phase42/w1-wildcard-astra.md", "notes/phase42/r3-review-dghw-sonnet.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+computation = ["scripts/phase42_wildcard_astra.py", "scripts/phase42_exploitation_astra.py"]
+related = ["GF-255", "GF-272"]
+
+[[result]]
+id = "GF-278"
+title = "Kempner–Mahler quotients: word-frequency polygon theorem, prime zero-avoidance dichotomy, quadratic-reciprocity barrier, denominator-57 separation, ternary order 1,000 and two-clock arbitrary binary orders"
+topic = "discrepancy"
+status = "paper"
+statement = """
+For K_{b,c} = Σ_{n ≥ 0} b^{−c^n} (b, c ≥ 2) and reduced m K_{b,c} / d (gcd(b, d) = 1): (1) Polygon theorem: the cluster set of empirical length-L word laws is an explicit closed polygon Γ with vertices μ_{j+1} = μ_j / c + (1 − 1/c) ν_j, giving exact liminf/limsup word frequencies, exact (D^−, D^+), and Dim_FS = 0 for every d ≥ 1. (2) Prime primitive-root zero-avoidance dichotomy: when d is an odd prime with b primitive mod d and d ∤ m, either the head cycle hits 0 (oscillating digit-0 frequency and polygon extrema 1/d ≤ D^− ≤ D^+ < 1) or avoids 0 (all block frequencies exist and equal those of the full-reptend cycle of 1/d, exact discrepancy 2/d, and exact normality order κ = max{k : b^k ∣ d − 1}; e.g. K_{2,2}/37 has exact binary order 2 and discrepancy 2/37, K_{3,2}/163 ternary order 4, K_{3,4}/1459 ternary order 6). (3) Quadratic-reciprocity barrier (BA-133): b primitive mod prime d with b^k ∣ d − 1 forces b ≡ d ≡ 3 mod 4 for odd b and b ≡ 2 mod 4 with k ≤ 2 for even b. (4) Invariant separation: K_{2,2}/57 is binary simply normal (digit frequency exactly 1/2) while 2-bit frequencies oscillate (word 00 has liminf 68/567, limsup 166/567; D^+ = 202/567). (5) Wave III escalations: for any prime d with 3 primitive mod d and 9 ∣ d − 1, an explicit clock c = 1 + 5(d − 1)/6 yields a three-head zero-free cycle of exact ternary order v_3(d − 1) and discrepancy 2/d, certifying unconditionally exact ternary order 1,000 at d = 6446 · 3^{1000} + 1 (and GRH positive prime density δ_k via Moree 2008); two geometric binary clocks (L = 2^k, d = 2^L − 1, c = 2L) realize every exact binary order k ≥ 1 at Dim_FS = 0 with O(log N) word-count error and exact two-endpoint de Bruijn discrepancy D_∞ = (1 + x_{L−1} − x_0)/L ∈ ((2 − 2/L)/L, 2/L).
+"""
+scope = """
+Paper proof (Wave I Wildcard Sonnet reviewed and repaired per R1a-Sol; Wave III §4 ternary order 1,000, GRH density, two-clock arbitrary binary orders and de Bruijn endpoint discrepancy reviewed and repaired per R7-Wave23-Gemini, commit d67e533). The three arithmetic lemmas of the quadratic-reciprocity barrier (primitive_root_odd_base_mod_four, primitive_root_four_not_dvd_base, primitive_root_even_base_order_le_two) are kernel-verified in NormalityChecker/ArithmeticOptimization.lean (audited in root Audit.lean; reviewed and repaired per R8-Lean-Sonnet). External inputs: Bourke–Hitchcock–Vinodchandran (2005) for Dim_FS = 0; quadratic reciprocity; Moree (2008, Hooley–Lenstra) strictly for the Conditional (GRH) prime-density remark. Finite certificates in scripts/phase42_wildcard_sonnet.py and scripts/phase42_exploitation_astra.py verify digit-level matches, 2,982 reciprocity checks (d < 20,000), K_2/57, d = 6446 · 3^{1000} + 1 primality/primitivity, and binary orders 1–8. Unconditional unboundedness of single-clock prime ternary orders remains Open. Cross-provider AI review is not independent human peer review.
+"""
+lean = [
+  "NormalityChecker.ArithmeticOptimization.primitive_root_odd_base_mod_four",
+  "NormalityChecker.ArithmeticOptimization.primitive_root_four_not_dvd_base",
+  "NormalityChecker.ArithmeticOptimization.primitive_root_even_base_order_le_two",
+]
+proof = ["notes/phase42/w1-wildcard-sonnet.md", "notes/phase42/r1a-review-cgem-wson-sol.md", "notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/r7-review-w3-util-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+inputs = [
+  "C. Bourke, J. M. Hitchcock and N. V. Vinodchandran (2005, Theoret. Comput. Sci. 349) aligned block-entropy characterization of Dim_FS.",
+  "Quadratic reciprocity for the Jacobi symbol.",
+  "P. Moree, On primes in arithmetic progression having a prescribed primitive root II, MPIM preprint 2008-111, Theorems 1–2 (strictly for the Conditional GRH density δ_k only).",
+]
+computation = ["scripts/phase42_wildcard_sonnet.py", "scripts/phase42_exploitation_astra.py"]
+related = ["GF-01", "GF-02", "GF-37", "GF-255", "GF-272"]
+
+[[result]]
+id = "GF-279"
+title = "Finite-Depth Extremal-Endpoint Principle and exact base-b discrepancies of Thue–Morse, Mahler's reciprocal Y_b (three-regime fixed point D_∞(Y_2; 2) = Y_2), Rudin–Shapiro, Paperfolding and Fibonacci constants"
+topic = "discrepancy"
+status = "paper"
+statement = """
+(1) Finite-Depth Extremal-Endpoint Principle: for any uniquely ergodic subshift (X, S, μ) over {0, …, b − 1} with injective radix map π and atomless pushforward ν = π_∗ μ obeying the cylinder mass floor μ([u]) ≥ b^{−(L−1)} for all L > L_0 (automatic for aperiodic linearly recurrent subshifts), g(t) = F(t) − t satisfies g(a_w) ≤ g(t) ≤ g(b_w) on every depth-L_0 hull [a_w, b_w], collapsing D_∞(x; b) to the finite endpoint maximum max g(b_w) − min g(a_w). (2) Two-digit Thue–Morse & Mahler reciprocal Y_b = 1/X_b (EA-25, sharpening GF-32): for digit gap Δ ∈ {1, …, b − 1}, D_∞(x_{b, c_0, c_1}; b) = max(1 − Δ(1 − Y_b), (Δ/b) Y_b); hence D_∞(τ_b; b) = Y_b for every b ≥ 2, and Mahler's reciprocal obeys the exact three-regime transcendental phase transition D_∞(Y_2; 2) = Y_2 ∈ [0.350183865439, 0.350183865440] (self-referential fixed point), D_∞(Y_3; 3) = (2/3) Y_3 ∈ [0.390124943776, 0.390124943777], and D_∞(Y_b; b) = 2 Y_b − 1 for all b ≥ 4. (3) Rudin–Shapiro ρ_b: exact binary normality order 3 at Dim_FS = 0, and transcendental D_∞(ρ_2; 2) = (797 + ρ_2)/8192 ∈ [0.097298676285, 0.097298676286], D_∞(ρ_b; b) = (b − 2)/(b − 1) + (2/b) ρ_b for b ≥ 3. (4) Regular Paperfolding P_b: exact binary order 2 at Dim_FS = 0, and transcendental D_∞(P_2; 2) = 15/16 + P_2 − P_2^{(−1/3)} ∈ [0.184835452876, 0.184835452877], D_∞(P_b; b) = 1 + (1/b) P_b − P_b^{(−1/3)} for b ≥ 3 (where P_b^{(−1/3)} satisfies a quartic Mahler equation), while P_2/3 is proved binary simply normal with D_∞(P_2/3; 2) = D_∞(P_2; 2)/3 via exact ℤ[ω] transfer-matrix spectral radius √3 < 2. (5) Fibonacci word constant Φ_b: universally D_∞(x_{α, b}; b) ≥ 1 − 1/b for every Sturmian constant, attained with exact rational equality D_∞(Φ_b; b) = 1 − 1/b for all b ≥ 2; conversely, every reduced rational p/q ∈ (0, 1) is a strict Christoffel spike D ≥ 2^{q−1}/(2^q − 1) > 1/2, proving the binary Sturmian 1/2-plateau has empty relative interior.
+"""
+scope = """
+Paper proof (reviewed and repaired per R6-Sol, commit 8ca98e2) with Finite certificates (1,864 exact zero-float checks in scripts/phase42_wildcard_gemini.py auditing b = 2, 3 finite-depth cylinder trees, ℤ[ω] Faddeev–LeVerrier factorization, Christoffel spikes q ≤ 18 and bit-31 refutation of −10/3). All five main discrepancy formulas are self-contained without external inputs; External inputs enter only for transcendence commentary (Mahler 1929, Dekking 1977, Ferenczi–Mauduit 1997, Adamczewski–Bugeaud 2007 + Büchi–Bruyère / Allouche–Shallit 2003 §14.4), Dim_FS = 0 (Bourke–Hitchcock–Vinodchandran 2005 Thm 5.10), and sharpness of the paperfolding floor at L ≥ 7 (Allouche 1992). Measure/dimension of the Sturmian plateau and normality of X_b = 1/Y_b remain Open. Priority is provisional pending human specialist literature review. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-wildcard-gemini.md", "notes/phase42/r6-review-wildcard-gemini-sol.md"]
+inputs = [
+  "K. Mahler (1929, Math. Ann. 101), F. M. Dekking (1977), S. Ferenczi and C. Mauduit (1997), and B. Adamczewski and Y. Bugeaud (2007, Ann. of Math. 165, Thms 1.1 & 1.3; with Büchi–Bruyère in Allouche–Shallit 2003 §14.4) (transcendence commentary only).",
+  "C. Bourke, J. M. Hitchcock and N. V. Vinodchandran (2005, Theoret. Comput. Sci. 349, Thm 5.10) (finite-state strong dimension Dim_FS = 0).",
+  "J.-P. Allouche (1992, Thm 1) (sharpness of paperfolding cylinder floor at L ≥ 7 only).",
+]
+computation = ["scripts/phase42_wildcard_gemini.py"]
+supersedes = ["GF-32"]
+related = ["GF-29", "GF-32", "GF-37", "GF-280"]
+
+[[result]]
+id = "GF-280"
+title = "Fermat-order rational-scaling dichotomy for Y_b/d and τ_b/d, exact mixed-denominator factorization, universal atomless limit existence and full-span [0, 1] zero-dimension limitation"
+topic = "discrepancy"
+status = "paper"
+statement = """
+Fix integer radix b ≥ 2 and factor every integer d ≥ 1 coprime to b uniquely as d = d_F d_nf, where every prime of d_F has dyadic multiplicative order ord_p(b) = 2^r (for b = 2, Fermat-number primes) and no prime of d_nf has dyadic order. (1) Non-dyadic-order commutator equidistribution: when d_F = 1, the digit-append bijections (F_0, F_1) on the pure squaring cycle obey the universal group commutator [F_1 F_0^{−1}, F_0 F_1 F_0^{−2}](y, t, κ) = (y − 2(−1)^t 1, t, κ), forcing power-saving convergence to exact d-fold uniform tilings, D_∞(Y_b/d; b) = D_∞(Y_b; b)/d, D_∞(τ_b/d; b) = Y_b/d, and unconditional binary simple normality of both Y_2/d and τ_2/d. (2) Dyadic-order exact product cancellation: d_F ∣ D_k(b) = ∏_{j=0}^{k−1} (b^{2^j} − 1) for large k gives b^{2^k−1} Y_b / d_F = m Y_{b^{2^k}}, driving D_∞(Y_b / D_k(b); b) → 1 (with D_∞(Y_2 / D_k(2); 2) > 1 − (k + 2)/2^k) and lim_{k → ∞} D_∞(Y_2 / (2^{2^k} − 1); 2) = 1/2; exact block long division certifies binary simple nonnormality of τ_2/d at d ∈ {3, 5, 15, 17, 51, 85, 255, 257} (f_1 = 3/8, 7/16, 5/16, 3/8, 5/16, 11/32, 9/32, 25/64). (3) Mixed-denominator factorization & universal limit existence: for every d = d_F d_nf coprime to b, D_∞(Y_b / (d_F d_nf); b) = D_∞(Y_b / d_F; b) / d_nf identically, and an enlarged-modulus CRT state space proves atomless weak limit existence of D_∞(τ_b/d; b) for every coprime d. (4) Full-span zero-dimension limitation (BA-135): every Y_b/d and τ_b/d has Dim_FS = 0 and lies outside K_b, yet inf_{gcd(d,b)=1} D_∞(Y_b/d; b) = 0 and sup_{gcd(d,b)=1} D_∞(Y_b/d; b) = 1 (and inf D_∞(τ_b/d; b) = 0).
+"""
+scope = """
+Paper proof (reviewed and repaired per R6-Sol, commit 8ca98e2) with Finite certificates in scripts/phase42_wildcard_gemini.py (944 checks in verify_theorem_3 covering sampled commutators, 4 exhaustive Schreier graphs, eight Fermat-order one-frequencies, mixed-denominator CRT reconstructions and X_2 counterexamples). External input: Bourke–Hitchcock–Vinodchandran (2005, Thm 5.10) for Dim_FS = 0. Whether sup_{gcd(d,b)=1} D_∞(τ_b/d; b) = 1, closed forms for general d_F, and general rational-scaling dichotomies for ρ_b/d and P_b/d remain Open. Priority is provisional pending human specialist literature review. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w1-wildcard-gemini.md", "notes/phase42/r6-review-wildcard-gemini-sol.md"]
+inputs = [
+  "C. Bourke, J. M. Hitchcock and N. V. Vinodchandran (2005, Theoret. Comput. Sci. 349, Thm 5.10) for finite-state strong dimension Dim_FS = 0.",
+]
+computation = ["scripts/phase42_wildcard_gemini.py"]
+related = ["GF-32", "GF-37", "GF-279"]
+
+[[result]]
+id = "GF-281"
+title = "Phase 42 exact-arithmetic synthesis toolbox extension: log-identity, log-pareto, log-dual, dyadic-packet, quadratic-word-law, coupled-recoding, stern-residues and kempner-mahler actions"
+topic = "certificates"
+status = "computation"
+statement = """
+The exact-arithmetic representation-synthesis toolbox (GF-213, GF-227, GF-244, GF-263) is extended from 24 to 32 CLI actions in scripts/representation_synthesis.py and scripts/research_tools.py by folding eight Phase 42 exact engines: log-identity, log-pareto, log-dual, dyadic-packet, quadratic-word-law, coupled-recoding, stern-residues and kempner-mahler, verified by expanded unit and regression tests in scripts/test_representation_synthesis.py.
+"""
+scope = """
+Finite certificate only (commit 4505dde, reviewed per R7-Wave23-Gemini and repaired at commit 6aa1e8b with SearchLimit caps, metadata/scope fixes, modular power reduction, and regression tests; 401 repository unit tests total): records that the eight new CLI actions execute in exact integer/rational arithmetic without floating-point comparisons and pass their regression suite on finite inputs. Establishes no asymptotic theorem and changes no benchmark status. Cross-provider AI review is not independent human peer review.
+"""
+proof = ["notes/phase42/w2-synthesis-literature-registry-gemini.md", "notes/phase42/r7-review-w3-util-gemini.md"]
+computation = ["scripts/representation_synthesis.py", "scripts/research_tools.py", "scripts/test_representation_synthesis.py"]
+related = ["GF-213", "GF-227", "GF-244", "GF-263", "GF-264", "GF-265", "GF-270", "GF-272", "GF-274", "GF-277", "GF-278"]

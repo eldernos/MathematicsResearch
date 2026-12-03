@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 41"
+status_as_of = "Phase 42"
 category_count = 5
-record_count = 125
+record_count = 135
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -1973,19 +1973,19 @@ sources = ["notes/phase41/w1-partitions-sonnet.md", "notes/phase41/w1-joint-cell
 
 [[barrier]]
 id = "BA-122"
-name = "Fixed-S growing-order search barrier: logarithmic denominators of growing searches over a fixed prime set are at least half the precision"
+name = "Fixed-S vanishing-shifted-depth barrier: fixed-S dyadic logarithm identities with vanishing shifted binary depth have odd rate at least 1/2"
 category = "proof_mechanism_limitation"
 registry_ids = ["GF-250"]
 expansion_ids = []
 benchmarks = ["BC-09"]
-target_property = "Prime-band cancellation rates below 1/2 for logarithm identities found by searching over a fixed finite prime set S with growing order."
-blocked_mechanism = "Exhaustive fixed-S multiplicative-relation search with a growing number of nodes."
-statement = "For fixed-S searches of growing order, a Matveev-type linear-forms-in-logarithms lower bound gives liminf log q_P / P ≥ 1/2, and the bound is sharp via the CC-01 identities. Hence rates below 1/2 require either a growing prime set or a non-multiplicative mechanism, as in the twelve-node identity with rate 1/10."
-witness_or_bound = "Matveev lower bound for linear forms in logarithms against the fixed prime set; sharpness via CC-01 (W1-GH-Astra G5)."
-bypass_conditions = "Growing prime sets, non-fixed-S identities such as the twelve-node tables of GF-249, or effective Baker-type bounds with better constants for the actual nodes."
+target_property = "Prime-band odd-denominator rates below 1/2 simultaneously with vanishing shifted binary depth (max k_i M_i ≤ (1 + o(1)) P or δ_m → 0) over a fixed finite prime set S."
+blocked_mechanism = "Fixed-S dyadic multiplicative-relation searches with vanishing shifted binary depth (clearing budget max k_i M_i ≤ (1 + o(1)) P and o(P) coefficient log-height, or sequences of fixed linear schedules with reduced shifted depth δ_m → 0)."
+statement = "For dyadic logarithm identities over a fixed finite prime set S with vanishing shifted binary depth—either growing-parameter families with termwise budgets min M_i log₂(1/|x_i|) ≥ (1 − o(1)) P, max k_i M_i ≤ (1 + o(1)) P and uniform coefficient log-height o(P), or sequences of fixed linear schedules with actual reduced shifted binary depth δ_m → 0 (sending n → ∞ first)—Matveev's linear-forms bound and E40-3 (Zsigmondy) force liminf log q_P / P ≥ 1/2, sharp via CC-01. Without the vanishing-shifted-depth hypothesis, fixed-S identities readily beat 1/2 (e.g., S = {3, 5} attains odd rate 1/3 at δ > 0.29, and the twelve-node identity of GF-249 over fixed S₁₂ = {3, 5, 11, 13, 17, 23, 29, 31, 41, 47} attains odd rate 1/10 at δ = 3/5)."
+witness_or_bound = "Matveev lower bound for linear forms in logarithms plus E40-3 (Zsigmondy) against the fixed prime set S under vanishing shifted binary depth; sharpness via CC-01; fixed-S counterexamples without vanishing depth at S = {3, 5} (rate 1/3) and S₁₂ (rate 1/10, GF-249)."
+bypass_conditions = "Allowing positive shifted binary depth δ > 0 (as in the S = {3, 5} identity at rate 1/3, the twelve-node fixed-S₁₂ identity of GF-249 at rate 1/10, δ = 3/5, and the 24-node identity of GF-265 at rate 1/14, δ = 4/7), growing the prime support S = S(P), or achieving non-clearing reduced-depth cancellation along a single uncontrolled diagonal sequence with changing coefficients."
 evidence_level = "Paper proof"
-lean_scope = "none (Paper proof with External input: Matveev linear forms in logarithms)"
-sources = ["notes/phase41/w1-log-frontiers-rays-astra.md", "scripts/phase41_log_frontiers_rays_astra.py"]
+lean_scope = "none (Paper proof with External inputs: Matveev linear forms in logarithms, Zsigmondy's theorem via E40-3, and prime number theorem)"
+sources = ["notes/phase41/w1-log-frontiers-rays-astra.md", "scripts/phase41_log_frontiers_rays_astra.py", "notes/phase42/s0-audit-bank-log-gemini.md"]
 
 [[barrier]]
 id = "BA-123"
@@ -2034,3 +2034,163 @@ bypass_conditions = "Sums of derivatives (the 17-family and DE + D(E³) of GF-25
 evidence_level = "Paper proof"
 lean_scope = "none (Paper proof)"
 sources = ["notes/phase41/w1-euler-automata-astra.md", "scripts/phase41_euler_automata_astra.py"]
+
+[[barrier]]
+id = "BA-126"
+name = "Clearing-budget floor at D = 191 for (24, 10, 120) two-group dyadic ln 2 searches"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-264", "GF-265"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Complete prime-band cancellation above cutoff 10 at termwise precision budget P = 120 with termwise clearing budget D ≤ 191 in the (H, B, P) = (24, 10, 120) dyadic ln 2 space."
+blocked_mechanism = "Two-group dyadic logarithm identities with termwise contraction 2^120 |x|^h ≤ 1 and termwise clearing kh ≤ 191, across arbitrary support size and rational coefficient height."
+statement = "In the full unpruned 264-column dyadic alphabet for (H, B, P) = (24, 10, 120) and clearing budget D ≤ 191, an exact rational dual vector y satisfies y^T M = 0 and y^T b = 1 (with dual weights 0 and −640/441 on the (10, 12] and (12, 24] band rows), unconditionally ruling out any rational weight vector of any support size or height achieving top-band cancellation on (12, 24]. The floor is sharp: D = 192 admits the 13-node crossing identity at (1/12, 3/5)."
+witness_or_bound = "Exact 264-column rational dual certificate (259 nonzero entries) kernel-verified in band191_infeasible; sharp witness at D = 192 (log_crossing_product)."
+bypass_conditions = "Raising clearing budget to D ≥ 192 (attained at 13 nodes), changing the cutoff-group ratios (as in the 24-node (2, 1) identity at D = 22, P = 14 with combined rate < 1/2), or cancelling lower bands without zeroing (12, 24]."
+evidence_level = "Kernel-verified"
+lean_scope = "NormalityChecker.ArithmeticOptimization.band191_alphabet_card, band191_alphabet_mem, band191_precision_iff, band191_alphabet_mem_iff_precision, band191_dual_annihilates, band191_dual_normalized and band191_infeasible are kernel-verified and audited in root Audit.lean (reviewed and repaired per R8-Lean-Sonnet; monotonicity to smaller budgets is Paper proof by alphabet inclusion and sharpness at D = 192 is a Finite certificate; cross-provider AI review is not independent human peer review)."
+sources = ["notes/phase42/w1-rep-search-sol.md", "NormalityChecker/ArithmeticOptimization.lean", "scripts/phase42_rep_search_sol.py", "notes/phase42/r8-review-lean-sonnet.md"]
+
+[[barrier]]
+id = "BA-127"
+name = "Pre-clearing adelic masking barrier and universal pure-series node-depth conservation floor"
+category = "information_limitation"
+registry_ids = ["GF-266"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Extracting base-b real digit or discrepancy bounds for ln 2 from off-radix denominator arithmetic (q, V/q, ord_q(b), prime-band congruences) and low b-adic congruences when unshifted radix depth a exceeds precision P, or obtaining all-large-index irrationality-grade approximants from fixed logarithm series."
+blocked_mechanism = "Pre-clearing rational-orbit transfer (a > P) using off-radix orbit and low b-adic data alone, and fixed-schedule pure rational-node logarithm series seeking log_2 Q_n < (1 − δ) P_n for all large n."
+statement = "Whenever a reduced rational S = A/(b^a q) satisfies a > P ≥ 1, every length-P base-b digit word w is uniquely realized by a reduced rational with identical (b^a q, V, U mod b^{a−P}) and identical post-clearing orbit {b^j S} (j ≥ P), so off-radix orbit data and low b-adic congruences cannot exclude any length-P prefix. Moreover, every fixed dyadic logarithm series (and every multi-prime rational-node series under GF-250 §G4's C_ℓ ≠ 0) satisfies limsup log_2 Q_n / P_n ≥ 1 + ρ_good / ln 2 > 1, ruling out all-large-index irrationality-grade bounds (for Phase 41's 12-node identity, a_n > P_n holds across 1 ≤ n ≤ 6,148,914,691,236,517,205 and on exact density > 1 − 2^{−64}; for Phase 42's 24-node identity, on density > 997/1000)."
+witness_or_bound = "Exact bijection U_hi ↔ w on {0, …, b^P − 1} (adelic_masking, adelic_masking_unique, adelic_masking_tail); 12-node uniform overhang ≥ 70 bits through n = 6,148,914,691,236,517,205; universal limsup ≥ 1 + ρ_good / ln 2 > 1."
+bypass_conditions = "Irrationality-grade Padé/Rukhadze–Hata or Legendre approximants with post-clearing window W_post > log_2 q_n (as in GF-268 for BC-24), positive-density floor-disagreement hits (Theorem B3.2), or controlling coupled pre-clearing (U_n, V_n) using real-enclosure equations."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ArithmeticOptimization.adelic_masking, adelic_masking_unique, adelic_masking_tail, adelic_split and adelic_split_floor are kernel-verified and audited in root Audit.lean (reviewed and repaired per R8-Lean-Sonnet); the 12-node density > 1 − 2^{−64} overhang and PNT-based limsup node-depth conservation floor are Paper proof (cross-provider AI review is not independent human peer review)."
+sources = ["notes/phase42/w1-intrinsic-transfer-gemini.md", "notes/phase42/r1b-review-trackb-sol.md", "NormalityChecker/ArithmeticOptimization.lean", "notes/phase42/r8-review-lean-sonnet.md"]
+
+[[barrier]]
+id = "BA-128"
+name = "Fouvry global-modulus ray-cutoff wall: T(S)/√N diverges for S ≥ C_0 (log N)^{1/0.66}"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-267"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-05", "BF-23"]
+target_property = "Proving uniform discrepancy decay D_N(F_S; b) → 0 for full logarithm-ray heads F_S at cutoff S growing toward the sufficient diagonal S = N (or S = N − o(N)) via global-modulus splitting modulo T(S) = ord_C(b)."
+blocked_mechanism = "Splitting exponential sums of full logarithm-ray heads F_S into T(S) residue classes modulo the global coprime period T(S) = ord_C(b) and applying the triangle inequality per class."
+statement = "For full logarithm-ray heads F_S in binary (b = 2, p = 3) and native ternary (b = 3, p = 5), Fouvry's lower bound on primes q ≤ S with P^+(q − 1) > q^{0.668} forces log T(S) ≥ c_1 S^{0.66} for all sufficiently large S. Consequently, for sufficiently large C_0 > 0, the global-modulus completion upper-bound term T(S)/√N in Theorem B4.1(4) diverges whenever S ≥ C_0 (log N)^{1/0.66} (1/0.66 = 50/33 ≈ 1.5152), confining the global-modulus method to [c_b log N log log N / log log log N, C_0 (log N)^{1/0.66}] far below S = N."
+witness_or_bound = "log T(S) ≥ c_1 S^{0.66} from Fouvry (1985), yielding T(S)/√N → ∞ for S ≥ C_0 (log N)^{50/33}."
+bypass_conditions = "Per-cell reduced moduli, occupied-class counting/lengths, or direct joint exponential-sum cancellation saving T(S) across residue classes modulo C rather than applying the triangle inequality class by class."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof using External input: É. Fouvry, Invent. Math. 79 (1985), 383–407)"
+sources = ["notes/phase42/w1-intrinsic-transfer-gemini.md", "notes/phase42/r1b-review-trackb-sol.md", "É. Fouvry, Invent. Math. 79 (1985), 383–407"]
+
+[[barrier]]
+id = "BA-129"
+name = "Doubled-log partition deadline floor for unsplit native BC-13 and BC-24 pairs"
+category = "actual_restriction"
+registry_ids = ["GF-269"]
+expansion_ids = ["EA-03"]
+benchmarks = ["BC-13", "BC-24"]
+target_property = "Chronological closing index M_N of any positive fixed-support partition keeping adjacent Gregory pairs (BC-13, arctan(1/2)) or alternating pairs (BC-24, L(1, χ₋₃)) whole."
+blocked_mechanism = "Positive finite-group partitioning of unsplit adjacent pairs of BC-13 or BC-24 into ℤ[1/S] for any fixed finite prime set S."
+statement = "For any fixed finite prime set S, if a positive ℤ[1/S]-partition of the unsplit adjacent Gregory pairs of BC-13 (arctan(1/2)) or the unsplit adjacent alternating pairs of BC-24 (L(1, χ₋₃)) exists, its closing deadline satisfies M_N ≥ 2N(log_2 N − 2 log_2 log_2 N − O(1)) (on both the odd-denominator clock 4j + 3 and the consecutive pair clock)."
+witness_or_bound = "Signed odd-multiplier counting over primes p ∈ (N − N/log N, N − 2] with mandatory term 1 strictly dominating tail ≤ 1/2 (checked across primes 11 ≤ p ≤ 97 in scripts/phase42_partitions_astra.py)."
+bypass_conditions = "Splitting original pairs into dissected pieces entering different groups (as in the positive ternary dissection of BC-24 in GF-245/GF-270), signed/weighted combinations, or growing prime support S(N)."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External input: prime number theorem with de la Vallée Poussin error term)"
+sources = ["notes/phase42/w1-partitions-astra.md", "notes/phase42/r2-review-ac-gemini.md", "scripts/phase42_partitions_astra.py"]
+
+[[barrier]]
+id = "BA-130"
+name = "Universal squared-logarithmic deadline floor under at most two open groups (Ω(N) ≤ 2)"
+category = "actual_restriction"
+registry_ids = ["GF-270"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Achieving an O(N log N) or single-bank-width closing deadline M_N simultaneously with bounded open-group count Ω(N) ≤ 2 for a positive ℤ[1/S]-partition of ln 2."
+blocked_mechanism = "Low-overlap chronological positive partitions of ln 2 maintaining at most two simultaneously open groups (Ω(N) ≤ 2 eventually)."
+statement = "For any fixed finite prime set S ∋ 2 and any positive ℤ[1/S]-partition of ln 2 = Σ 1/(n 2^n) satisfying Ω(N) ≤ 2 eventually, record-group composition forces limsup_{N → ∞} M_N / (N (log_2 N)²) ≥ 1. In addition, the prescribed recursive-marker construction X_{k+1} = R_{G_k} + 1 necessarily spends two bank widths M_N ≍ N H(N)² along the subsequence N = X_i + 1, yielding M_N ≪ N (log N)^8 (log log N)^{40} from GF-269's bank."
+witness_or_bound = "Record-group composition m_{i+1} ≥ f(m_i − 1) on f(t) = t(log_2 t − 2 log_2 log_2 t − O(1)) forced by u_{i+2} ≥ m_i when Ω ≤ 2."
+bypass_conditions = "Allowing unbounded open groups Ω(N) → ∞ (as in GF-269's single-width M_N ≪ N (log N)^4 (log log N)^{20} construction), or finding an O(log p) scalar bank width (which would match N (log N)² up to constants at Ω = 2)."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof using External input: PNT via the unrestricted N log_2 N lower bound; reviewed and repaired per R7-Wave23-Gemini; cross-provider AI review is not independent human peer review)"
+sources = ["notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/w1-partitions-gemini.md", "notes/phase42/r7-review-w3-util-gemini.md"]
+
+[[barrier]]
+id = "BA-131"
+name = "Partition resource trade-off floors and scoped selective-ℤ[1/{2,p}] real-error template obstructions"
+category = "information_limitation"
+registry_ids = ["GF-270", "GF-271"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09", "BF-23"]
+target_property = "Simultaneously keeping group sizes small with subpower deadlines, bounding overlap with small groups, achieving large 2-adic depth drops with few deep atoms, or transferring selective ℤ[1/{2,p}]-partition unions directly into CR-01/OP-09/GF-177/AC-01 via single-approximant real-error bounds."
+blocked_mechanism = "Small-group or bounded-overlap positive partitions of ln 2, and single-approximant real-error / aligned-overlap transfer from selective ℤ[1/{2,p}]-partitions."
+statement = "In any positive ℤ[1/S]-partition of ln 2 (fixed finite S ∋ 2): (1) bounded group size |G| ≤ r forces M_N ≫_r N^{1+1/r} (ln N)^{−1/r} (and M_N = N^{1+o(1)} forces K_N → ∞); (2) Ω(N) · max_{open} |G| ≥ (1/2 − o(1)) N/ln N and (under R_G ≥ 3 M_G / log_2 M_G) μ(t_N) K_N ≥ (1/2 − o(1)) N/ln N; (3) achieving depth drop E_G − R_G ≥ Δ requires deep-tail size |G_deep| ≥ √(2Δ / log_2 M_G) − O(1); (4) closing [1, N] inside [1, N] via growing S(N) requires |S(N)| ≥ (1 − o(1)) π(N); and (5) for selective ℤ[1/{2,p}]-partitions, four scoped obstructions block single-approximant real-error transfer: whole-union preperiod inversion R_F > t_max (under R_F ≥ (1 + ε) M_F / log_2 M_F), near-maximal period overflow P_F ≫ t_max, Marcovecchio's μ(ln 2) < 3.57455391 exclusion of diverging gaps and p ≥ 5 full cells under |ln 2 − W_F| < 2^{−(t+T)}, and unprotected-prime conservation / scoped AC-03 constant-denominator rigidity on polynomial-length overlaps."
+witness_or_bound = "Size-restricted subset counting, top-band pigeonhole, deep-tail inequality (Theorem 2.2(a)), and exact 5-ring finite certificates (S5–S6 in scripts/phase42_partitions_gemini.py)."
+bypass_conditions = "Circle-distance models allowing integer wrap-around, general mean-error AC-01 models, disjoint blocks or short overlaps evading AC-03, superlinear 2-adic collapse R_F = o(M_F / log M_F) (requiring Ω(√(M_F / log M_F)) deep-tail atoms), or non-partition mechanisms."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External inputs: PNT, Rosser–Schoenfeld, and R. Marcovecchio, Acta Arith. 139 (2009), Thm 1.1; finite checks in scripts/phase42_partitions_gemini.py)"
+sources = ["notes/phase42/w1-partitions-gemini.md", "notes/phase42/r1a-review-cgem-wson-sol.md", "scripts/phase42_partitions_gemini.py"]
+
+[[barrier]]
+id = "BA-132"
+name = "Multi-block single-unit Lambert pricing minimality obstruction in power-of-two radices"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-274"]
+expansion_ids = ["EA-15"]
+benchmarks = ["BF-18", "BF-26"]
+target_property = "Lowering any entry of the single-unit signed phase price vectors (1, 2, 4), (6, 5, 3) (octal) or (1, 2), (2, 1) (quaternary) by expanding single signed units across wider multi-block replacement spans."
+blocked_mechanism = "Single-unit signed recoding over arbitrarily many radix-B (B = 2^ℓ, ℓ ≥ 2) digit blocks within the modulo-(B − 1) additive price-conservation accounting of Track F."
+statement = "In every power-of-two radix B = 2^ℓ (ℓ ≥ 2), any nonnegative integer price assigned to a single signed unit at internal bit phase 0 ≤ i < ℓ that is congruent to its signed value modulo B − 1 is at least 2^i (positive unit) or B − 1 − 2^i (negative unit), even allowing replacement over arbitrarily many radix-B blocks, because shifting by one block multiplies the value by B ≡ 1 mod (B − 1). Hence wider multi-block single-unit replacements cannot bypass BA-118; any saving strictly requires collective multi-unit coupling."
+witness_or_bound = "Exact congruence preservation under B ≡ 1 mod (B − 1) and minimal positive residue classes 2^i, B − 1 − 2^i ∈ (0, B − 1) (checked across 108 phase/sign prices)."
+bypass_conditions = "Collective multi-unit recoding on simultaneous negative/positive sources (as in GF-274's coupled source-disjoint saving > 9.1243 × 10^{−26} per octal digit) or non-modular pricing accounting."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ArithmeticOptimization.octal_cyclic_carry, quaternary_cyclic_carry and carry_saving_ge_modulus are kernel-verified and audited in root Audit.lean (reviewed and repaired per R8-Lean-Sonnet); the multi-block minimality deduction is Paper proof (reviewed per R7-Wave23-Gemini; cross-provider AI review is not independent human peer review)."
+sources = ["notes/phase42/w3-cross-track-exploitation-astra.md", "notes/phase42/w1-lambert-astra.md", "NormalityChecker/ArithmeticOptimization.lean", "notes/phase42/r7-review-w3-util-gemini.md", "notes/phase42/r8-review-lean-sonnet.md"]
+
+[[barrier]]
+id = "BA-133"
+name = "Single-clock Kempner–Mahler quadratic-reciprocity barrier: even-base full-reptend prime normality order is at most 2"
+category = "actual_restriction"
+registry_ids = ["GF-278"]
+expansion_ids = ["EA-24"]
+benchmarks = ["BC-45", "BF-21"]
+target_property = "Exact base-b normality order k of single-clock Kempner–Mahler rational quotients m K_{b,c} / d at an odd prime denominator d with b a primitive root modulo d."
+blocked_mechanism = "Zero-free full-reptend prime quotients m (Σ b^{−c^n}) / d where exact normality order equals max{k : b^k ∣ d − 1}."
+statement = "If d is an odd prime, b ≥ 2 is a primitive root modulo d, and b^k ∣ d − 1 for some k ≥ 1, then quadratic reciprocity forces: (a) b ≡ d ≡ 3 (mod 4) when b is odd; and (b) b ≡ 2 (mod 4) and k ≤ 2 when b is even (in particular, for b = 2, max{k : 2^k ∣ d − 1} ≤ 2, with value 2 iff d ≡ 5 mod 8). Thus in the zero-free full-reptend prime regime, bases divisible by 4 and odd bases ≡ 1 (mod 4) never attain even simple normality, and binary order is capped at 2."
+witness_or_bound = "Jacobi symbol (b/d) = −1 vs b^k ∣ d − 1 (kernel-verified in primitive_root_*; verified exhaustively over 2,982 pairs for d < 20,000, 2 ≤ b ≤ 60)."
+bypass_conditions = "Two geometric clocks (GF-278 / W3 §4 realizes every binary order k ≥ 1 via binary de Bruijn cycles on d = 2^{2^k} − 1), odd bases b ≡ 3 mod 4 (where ternary order 1,000 is unconditionally certified at d = 6446 · 3^{1000} + 1), or composite denominators with multiple orbits (open for single-clock binary order ≥ 3)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ArithmeticOptimization.primitive_root_odd_base_mod_four, primitive_root_four_not_dvd_base and primitive_root_even_base_order_le_two are kernel-verified and audited in root Audit.lean (reviewed and repaired per R8-Lean-Sonnet); the zero-avoidance transfer to m K_{b,c}/d is Paper proof (cross-provider AI review is not independent human peer review)."
+sources = ["notes/phase42/w1-wildcard-sonnet.md", "notes/phase42/r1a-review-cgem-wson-sol.md", "NormalityChecker/ArithmeticOptimization.lean", "notes/phase42/r8-review-lean-sonnet.md"]
+
+[[barrier]]
+id = "BA-134"
+name = "Fixed-argument theta order-zero / order-one obstructions and d = 3, d = 7 finite-normality exclusions"
+category = "actual_restriction"
+registry_ids = ["GF-272"]
+expansion_ids = ["EA-21"]
+benchmarks = ["BF-09", "BF-11"]
+target_property = "Simple normality of ψ(1/2)/d, binary order-two normality of fixed undilated φ(−1/2)/d, order-two binary normality of a φ(−2^{−h})/7, and order-two binary normality of P(D)E(1/2)/3 or P(D)E³(1/2)/3."
+blocked_mechanism = "Fixed-argument quadratic q-series quotients and arbitrary integer polynomial Euler operators at low denominators."
+statement = "In binary: (1) ψ(1/2)/d has 1-frequency strictly below 1/2 (exact order 0) for every positive integer d (reflection pairs nonzero heads while zero heads face a positive tail); (2) φ(−1/2)/d has exact order 1 at every prime power, every denominator of odd or twice-odd binary order, every odd denominator supported on even-order primes (via Gauss-sum drift peeling), and exhaustively all d ≤ 50,000; (3) denominator 7 admits no order-two binary Jacobi law a φ(−2^{−h})/7 for any numerator or dilation (odd-order clock obstruction, kernel-verified); and (4) exhaustive falling-factorial enumeration rules out binary order-two normality for P(D)E(1/2)/3 and P(D)E³(1/2)/3 over every nonzero integer polynomial P of any degree."
+witness_or_bound = "Reflection symmetry on ψ(1/2)/d, quadratic Gauss-sum drift valuation v_p(C_j) = j, missing-factor-of-two transition parity, kernel-verified theta_seven_order_two_exclusion, and exhaustive 27-table × 2-sign scan at d = 3."
+bypass_conditions = "Variable dilation h with larger denominators (minimal odd denominators 5, 15, 255 for orders 2, 3, 4 in a φ(−2^{−h})/d, or 527 for a = 1), or untested composite denominators > 50,000 combining a peeling-blocked even-order prime chain terminated by an odd-order prime."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ArithmeticOptimization.theta_seven_order_two_exclusion, theta_seven_forcing_period and theta_seven_head_cycle are kernel-verified and audited in root Audit.lean (reviewed and repaired per R8-Lean-Sonnet, binding directly to thetaSevenIncrement); the transfer to limiting digit frequencies, infinite-class ψ/φ obstructions and d = 3 operator exclusion are Paper proof with Finite certificates (cross-provider AI review is not independent human peer review)."
+sources = ["notes/phase42/w1-automata-astra.md", "notes/phase42/r3-review-dghw-sonnet.md", "NormalityChecker/ArithmeticOptimization.lean", "notes/phase42/r8-review-lean-sonnet.md"]
+
+[[barrier]]
+id = "BA-135"
+name = "Full-span [0, 1] zero-dimension discrepancy limitation and failure of odd-division simple-normality invariance for Y_b/d and τ_b/d"
+category = "transfer_counterexample"
+registry_ids = ["GF-280"]
+expansion_ids = ["EA-25"]
+benchmarks = ["BF-27"]
+target_property = "Inferring a uniform lower or upper discrepancy bound from Dim_FS = 0 and non-membership in K_b, or preserving binary simple normality under division by odd integers."
+blocked_mechanism = "Transferring finite-state strong dimension Dim_FS = 0 (zero topological entropy) or x ∉ K_b into a uniform discrepancy bound on rational multiples x/d, and assuming odd integer division preserves binary simple normality."
+statement = "Across positive coprime rational divisions Y_b/d of the single automatic constant Y_b = 1/X_b (EA-25), every quotient satisfies Dim_FS(Y_b/d; b) = 0 and Y_b/d ∉ K_b, yet inf_{gcd(d,b)=1} D_∞(Y_b/d; b) = 0 (along powers of any non-dyadic-order prime) and sup_{gcd(d,b)=1} D_∞(Y_b/d; b) = 1 (along d = D_k(b) = ∏_{j<k}(b^{2^j} − 1)). Moreover, binary simple normality is not invariant under odd integer division: τ_2/d is binary simply normal for every odd d divisible by no Fermat-number prime, yet fails binary simple normality at the eight certified Fermat-order denominators d ∈ {3, 5, 15, 17, 51, 85, 255, 257}."
+witness_or_bound = "D_∞(Y_b/p^r; b) = D_∞(Y_b; b)/p^r → 0 (non-dyadic-order prime p), D_∞(Y_2/D_k(2); 2) > 1 − (k + 2)/2^k → 1, and f_1(τ_2/3; 2) = 3/8 ≠ 1/2 (944 exact checks in scripts/phase42_wildcard_gemini.py)."
+bypass_conditions = "Restricting divisors d to non-dyadic-order integers (which gives exact uniform tiling D_∞(x/d; b) = D_∞(x; b)/d and preserves binary simple normality of Y_2/d and τ_2/d) or requiring positive finite-state dimension / normality rather than Dim_FS = 0."
+evidence_level = "Paper proof"
+lean_scope = "none (Paper proof with External input: Bourke–Hitchcock–Vinodchandran 2005 Thm 5.10 for Dim_FS = 0, and Finite certificates in scripts/phase42_wildcard_gemini.py)"
+sources = ["notes/phase42/w1-wildcard-gemini.md", "notes/phase42/r6-review-wildcard-gemini-sol.md", "scripts/phase42_wildcard_gemini.py"]

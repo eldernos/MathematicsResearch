@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 443
-count_representation_synthesis = 115
-count_transfer_tool = 84
-count_cancellation_rationalization = 63
-count_limitation = 65
-count_target_constant = 112
+total = 461
+count_representation_synthesis = 124
+count_transfer_tool = 86
+count_cancellation_rationalization = 64
+count_limitation = 67
+count_target_constant = 116
 count_not_presently_relevant = 4
 
 [[entry]]
@@ -2231,3 +2231,93 @@ reason = "Unpaired bounded continued-fraction and cap-M direction-uniform Fourie
 id = "GF-263"
 category = "representation_synthesis"
 reason = "Phase 41 exact zero-float synthesis toolbox extension adding six CLI actions and positive/countermodel regression suite"
+
+[[entry]]
+id = "GF-264"
+category = "representation_synthesis"
+reason = "Kernel-verified Phase 42 finite certificates: 24-node and 13-node ln 2 identities with combined rate < 1/2, Gaussian arctan(1/2), and unpruned D = 191 dual exclusion"
+
+[[entry]]
+id = "GF-265"
+category = "cancellation_rationalization"
+reason = "Twenty-four-node ln 2 identity beating CC-01 combined rate (1/14, 4/7; 0.467513 < 1/2), 15-metric Pareto frontier, sharp D = 191 floor (BA-126), and parity-sensitive binary depth laws"
+
+[[entry]]
+id = "GF-266"
+category = "limitation"
+reason = "Split-horizon orbit transfer, pre-clearing adelic masking barrier and universal pure-series node-depth floor (BA-127), 12-node overhang, and cross-representation floor-disagreement certifiers"
+
+[[entry]]
+id = "GF-267"
+category = "transfer_tool"
+reason = "Sixteenfold logarithm-ray cutoff widening (gamma < 1), exact full-head zero valuation A(0, S) = 0, super-logarithmic full-head uniformity, and Fouvry global-modulus wall (BA-128)"
+
+[[entry]]
+id = "GF-268"
+category = "target_constant"
+reason = "Self-contained symmetric shifted-Legendre forms and unconditional intrinsic base-b run, periodic-block, transition, and word-complexity laws for BC-24 (L(1, chi_{-3}))"
+
+[[entry]]
+id = "GF-269"
+category = "representation_synthesis"
+reason = "Uniform polylogarithmic scalar and elementary joint prime-power banks yielding ln 2 deadline N (log N)^4 (log log N)^20, standalone native slots, and BC-13/BC-24 floor (BA-129)"
+
+[[entry]]
+id = "GF-270"
+category = "representation_synthesis"
+reason = "Disproof of R_G >= M_G (G_91, G_171, G_715, cubic family), two-term classification, sharp mu = Omega = 2 polylog synthesis, universal Omega <= 2 squared-log floor (BA-130), and trade-offs"
+
+[[entry]]
+id = "GF-271"
+category = "representation_synthesis"
+reason = "Selective Z[1/S] partitions: polylog Stoneham isolation, unconditional Z[1/6] rescue of Li_3(2/3) and Li_4(3/4), and four scoped template-match obstructions (BA-131)"
+
+[[entry]]
+id = "GF-272"
+category = "representation_synthesis"
+reason = "Universal multi-clock quadratic q-series algebraic word-frequency algorithm, dense degree-2^r spectrum, fixed theta exclusions (BA-134), dilated minima 255/527, and Euler operator decision"
+
+[[entry]]
+id = "GF-273"
+category = "target_constant"
+reason = "Critical squarefree Lambert D^+(E*(2); 2) <= 0.994447110, width-22,000 carry recovery, collision-entropy equality, and ordinary E(4)/E(8)/E(16) high-plateau stationary exclusion"
+
+[[entry]]
+id = "GF-274"
+category = "target_constant"
+reason = "Signed Lambert virtual-band mark clamping for E_+(2^15)/E_+*(2^14), 450x stronger coupled octal recoding beyond BA-118, fixed-stretch Fourier criterion, and multi-block pricing floor (BA-132)"
+
+[[entry]]
+id = "GF-275"
+category = "representation_synthesis"
+reason = "Correlated ray-tuple matroid ranks, mixed-order 4-tuple dimension (2+1/28, 2+5/32), 4-ray positive resets, super-log growing-head diagonal Haar mass, and n^{o(1)} normal counterexample"
+
+[[entry]]
+id = "GF-276"
+category = "target_constant"
+reason = "Classical per-digit costs (BC-23, BC-26, e-Pade, BBP, BC-42/44), Stoneham degree 130 / 4*178481^r and 15-order alpha(2,3)alpha(2,5) slack cut, 1/alpha(2,3) moments, cubic gate, and cap-M laws"
+
+[[entry]]
+id = "GF-277"
+category = "representation_synthesis"
+reason = "All-modulus density classification of Stern partial sums H(n) mod d (uniform iff gcd(d, 6) = 1, H(n) != 3 mod 4) and single- and multi-clock polynomial-gap Stern digit/discrepancy laws"
+
+[[entry]]
+id = "GF-278"
+category = "representation_synthesis"
+reason = "Kempner-Mahler quotient polygon theorem, zero-avoidance dichotomy, quadratic-reciprocity barrier (BA-133), K_2/57 separation, ternary order 1,000, and two-clock arbitrary binary orders"
+
+[[entry]]
+id = "GF-279"
+category = "transfer_tool"
+reason = "Finite-Depth Extremal-Endpoint Principle yielding exact base-b discrepancies of Thue-Morse, three-regime Y_b (D_inf(Y_2; 2) = Y_2), Rudin-Shapiro, Paperfolding, and rational Fibonacci 1 - 1/b"
+
+[[entry]]
+id = "GF-280"
+category = "limitation"
+reason = "Fermat-order rational-scaling dichotomy for Y_b/d and tau_b/d, exact mixed-denominator factorization, universal limit existence, and full-span [0, 1] zero-dimension limitation (BA-135)"
+
+[[entry]]
+id = "GF-281"
+category = "representation_synthesis"
+reason = "Phase 42 exact zero-float representation-synthesis toolbox extension adding eight CLI actions (24 to 32) and regression tests"

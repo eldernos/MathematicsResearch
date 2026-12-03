@@ -5315,7 +5315,7 @@
     {
       "id": "BA-122",
       "kind": "barrier",
-      "label": "Fixed-S growing-order search barrier: logarithmic denominators of growing searches over a fixed prime set are at least half the precision",
+      "label": "Fixed-S vanishing-shifted-depth barrier: fixed-S dyadic logarithm identities with vanishing shifted binary depth have odd rate at least 1/2",
       "registry_ids": [
         "GF-250"
       ],
@@ -5325,7 +5325,7 @@
       ],
       "atlas_id": "BA-122",
       "category": "proof_mechanism_limitation",
-      "blocked_property": "Prime-band cancellation rates below 1/2 for logarithm identities found by searching over a fixed finite prime set S with growing order.",
+      "blocked_property": "Prime-band odd-denominator rates below 1/2 simultaneously with vanishing shifted binary depth (max k_i M_i ≤ (1 + o(1)) P or δ_m → 0) over a fixed finite prime set S.",
       "evidence_level": "Paper proof"
     },
     {
@@ -5379,6 +5379,285 @@
       "atlas_id": "BA-125",
       "category": "actual_restriction",
       "blocked_property": "Order-two normality of a pure Euler-derivative series D^j E(1/2)/p at an odd prime denominator p.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TRANS-P42-POLYLOG-BANK",
+      "kind": "transformation",
+      "label": "Uniform polylogarithmic scalar (L^4 l^20) and elementary joint prime-power (L^{4S+5} l^2) subset-sum banks",
+      "registry_ids": [
+        "GF-269",
+        "GF-270",
+        "GF-271"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-03"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BC-10",
+        "BC-11",
+        "BC-24",
+        "BC-25",
+        "BF-23",
+        "BF-24"
+      ]
+    },
+    {
+      "id": "TRANS-P42-RAY-SUPERLOG",
+      "kind": "transfer_theorem",
+      "label": "Super-logarithmic full-head logarithm-ray uniformity (A(0, S) = 0, S ≤ c_b log N log log N / log log log N) and diagonal Haar mass",
+      "registry_ids": [
+        "GF-267",
+        "GF-275"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-05",
+        "BF-23"
+      ]
+    },
+    {
+      "id": "TPL-P42-MULTICLOCK-Q",
+      "kind": "transfer_theorem",
+      "label": "Multi-clock quadratic q-series algebraic word-frequency law in Q(sqrt(A_i/A_j)) and Stern / Kempner–Mahler quotient templates",
+      "registry_ids": [
+        "GF-272",
+        "GF-277",
+        "GF-278"
+      ],
+      "expansion_ids": [
+        "EA-21",
+        "EA-24"
+      ],
+      "benchmarks": [
+        "BC-45",
+        "BF-09",
+        "BF-11",
+        "BF-21"
+      ]
+    },
+    {
+      "id": "TPL-P42-EXTREMAL-ENDPOINT",
+      "kind": "transfer_theorem",
+      "label": "Finite-Depth Extremal-Endpoint Principle and Fermat-order commutator/mixed-denominator scaling dichotomy for automatic/morphic constants",
+      "registry_ids": [
+        "GF-279",
+        "GF-280"
+      ],
+      "expansion_ids": [
+        "EA-25"
+      ],
+      "benchmarks": [
+        "BF-27"
+      ]
+    },
+    {
+      "id": "TPL-P42-BC24-LEGENDRE",
+      "kind": "transformation",
+      "label": "Symmetric shifted-Legendre Laplace forms for BC-24 (W_post > 1.136 log_2 q_n, unconditional base-b run/transition/complexity laws)",
+      "registry_ids": [
+        "GF-268"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-24"
+      ]
+    },
+    {
+      "id": "BA-126",
+      "kind": "barrier",
+      "label": "Clearing-budget floor at D = 191 for (24, 10, 120) two-group dyadic ln 2 searches",
+      "registry_ids": [
+        "GF-264",
+        "GF-265"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-126",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Complete prime-band cancellation above cutoff 10 at termwise precision budget P = 120 with termwise clearing budget D ≤ 191 in the (H, B, P) = (24, 10, 120) dyadic ln 2 space.",
+      "evidence_level": "Kernel-verified"
+    },
+    {
+      "id": "BA-127",
+      "kind": "barrier",
+      "label": "Pre-clearing adelic masking barrier and universal pure-series node-depth conservation floor",
+      "registry_ids": [
+        "GF-266"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-127",
+      "category": "information_limitation",
+      "blocked_property": "Extracting base-b real digit or discrepancy bounds for ln 2 from off-radix denominator arithmetic (q, V/q, ord_q(b), prime-band congruences) and low b-adic congruences when unshifted radix depth a exceeds precision P, or obtaining all-large-index irrationality-grade approximants from fixed logarithm series.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-128",
+      "kind": "barrier",
+      "label": "Fouvry global-modulus ray-cutoff wall: T(S)/√N diverges for S ≥ C_0 (log N)^{1/0.66}",
+      "registry_ids": [
+        "GF-267"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-05",
+        "BF-23"
+      ],
+      "atlas_id": "BA-128",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Proving uniform discrepancy decay D_N(F_S; b) → 0 for full logarithm-ray heads F_S at cutoff S growing toward the sufficient diagonal S = N (or S = N − o(N)) via global-modulus splitting modulo T(S) = ord_C(b).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-129",
+      "kind": "barrier",
+      "label": "Doubled-log partition deadline floor for unsplit native BC-13 and BC-24 pairs",
+      "registry_ids": [
+        "GF-269"
+      ],
+      "expansion_ids": [
+        "EA-03"
+      ],
+      "benchmarks": [
+        "BC-13",
+        "BC-24"
+      ],
+      "atlas_id": "BA-129",
+      "category": "actual_restriction",
+      "blocked_property": "Chronological closing index M_N of any positive fixed-support partition keeping adjacent Gregory pairs (BC-13, arctan(1/2)) or alternating pairs (BC-24, L(1, χ₋₃)) whole.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-130",
+      "kind": "barrier",
+      "label": "Universal squared-logarithmic deadline floor under at most two open groups (Ω(N) ≤ 2)",
+      "registry_ids": [
+        "GF-270"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-130",
+      "category": "actual_restriction",
+      "blocked_property": "Achieving an O(N log N) or single-bank-width closing deadline M_N simultaneously with bounded open-group count Ω(N) ≤ 2 for a positive ℤ[1/S]-partition of ln 2.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-131",
+      "kind": "barrier",
+      "label": "Partition resource trade-off floors and scoped selective-ℤ[1/{2,p}] real-error template obstructions",
+      "registry_ids": [
+        "GF-270",
+        "GF-271"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-131",
+      "category": "information_limitation",
+      "blocked_property": "Simultaneously keeping group sizes small with subpower deadlines, bounding overlap with small groups, achieving large 2-adic depth drops with few deep atoms, or transferring selective ℤ[1/{2,p}]-partition unions directly into CR-01/OP-09/GF-177/AC-01 via single-approximant real-error bounds.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-132",
+      "kind": "barrier",
+      "label": "Multi-block single-unit Lambert pricing minimality obstruction in power-of-two radices",
+      "registry_ids": [
+        "GF-274"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [
+        "BF-18",
+        "BF-26"
+      ],
+      "atlas_id": "BA-132",
+      "category": "proof_mechanism_limitation",
+      "blocked_property": "Lowering any entry of the single-unit signed phase price vectors (1, 2, 4), (6, 5, 3) (octal) or (1, 2), (2, 1) (quaternary) by expanding single signed units across wider multi-block replacement spans.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-133",
+      "kind": "barrier",
+      "label": "Single-clock Kempner–Mahler quadratic-reciprocity barrier: even-base full-reptend prime normality order is at most 2",
+      "registry_ids": [
+        "GF-278"
+      ],
+      "expansion_ids": [
+        "EA-24"
+      ],
+      "benchmarks": [
+        "BC-45",
+        "BF-21"
+      ],
+      "atlas_id": "BA-133",
+      "category": "actual_restriction",
+      "blocked_property": "Exact base-b normality order k of single-clock Kempner–Mahler rational quotients m K_{b,c} / d at an odd prime denominator d with b a primitive root modulo d.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-134",
+      "kind": "barrier",
+      "label": "Fixed-argument theta order-zero / order-one obstructions and d = 3, d = 7 finite-normality exclusions",
+      "registry_ids": [
+        "GF-272"
+      ],
+      "expansion_ids": [
+        "EA-21"
+      ],
+      "benchmarks": [
+        "BF-09",
+        "BF-11"
+      ],
+      "atlas_id": "BA-134",
+      "category": "actual_restriction",
+      "blocked_property": "Simple normality of ψ(1/2)/d, binary order-two normality of fixed undilated φ(−1/2)/d, order-two binary normality of a φ(−2^{−h})/7, and order-two binary normality of P(D)E(1/2)/3 or P(D)E³(1/2)/3.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-135",
+      "kind": "barrier",
+      "label": "Full-span [0, 1] zero-dimension discrepancy limitation and failure of odd-division simple-normality invariance for Y_b/d and τ_b/d",
+      "registry_ids": [
+        "GF-280"
+      ],
+      "expansion_ids": [
+        "EA-25"
+      ],
+      "benchmarks": [
+        "BF-27"
+      ],
+      "atlas_id": "BA-135",
+      "category": "transfer_counterexample",
+      "blocked_property": "Inferring a uniform lower or upper discrepancy bound from Dim_FS = 0 and non-membership in K_b, or preserving binary simple normality under division by odd integers.",
       "evidence_level": "Paper proof"
     }
   ],
@@ -13581,6 +13860,306 @@
       "evidence_level": "Paper proof",
       "description": "Cube-shell regrouping retains signed parity: cubic-character isolation limitation",
       "blocked_property": "Removing the sign-parity obstruction of the cubic-character Lambert marked diagonal by regrouping into cube-free shells."
+    },
+    {
+      "id": "E-0487",
+      "source": "K-LN2",
+      "target": "TRANS-P42-POLYLOG-BANK",
+      "edge_type": "asymptotic_comparison",
+      "property": "denominator_rate",
+      "source_ids": [
+        "GF-269",
+        "GF-270"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Positive dyadic partition deadline slashed to polylogarithmic M_N ≪ N (log N)^4 (log log N)^20 (GF-269) and mu = Omega = 2 at N (log N)^8 (log log N)^40 (GF-270)"
+    },
+    {
+      "id": "E-0488",
+      "source": "K-LN2",
+      "target": "TRANS-P42-RAY-SUPERLOG",
+      "edge_type": "asymptotic_comparison",
+      "property": "discrepancy_lt1",
+      "source_ids": [
+        "GF-267",
+        "GF-275"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-OPEN-RAY-TAIL"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Super-logarithmic full-head uniformity S ≤ c_b (log N log log N)/log log log N; missing obligation: save global period T(S) across residue classes mod C to reach S = N − o(N)"
+    },
+    {
+      "id": "E-0489",
+      "source": "EA-01",
+      "target": "K-LN2",
+      "edge_type": "asymptotic_comparison",
+      "property": "denominator_rate",
+      "source_ids": [
+        "GF-264",
+        "GF-265"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "24-node dyadic ln 2 identity achieves (rho, delta) = (1/14, 4/7) with combined shifted log-denominator rate 1/14 + (4/7) ln 2 < 1/2"
+    },
+    {
+      "id": "E-0490",
+      "source": "EA-25",
+      "target": "TPL-P42-EXTREMAL-ENDPOINT",
+      "edge_type": "sufficient_implication",
+      "property": "discrepancy_lt1",
+      "source_ids": [
+        "GF-279",
+        "GF-280"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Finite-Depth Extremal-Endpoint Principle gives exact three-regime transcendental D_inf(Y_b; b) and Fermat-order scaling factorization D_inf(Y_b/(d_F d_nf); b) = D_inf(Y_b/d_F; b)/d_nf"
+    },
+    {
+      "id": "E-0491",
+      "source": "EA-24",
+      "target": "TPL-P42-MULTICLOCK-Q",
+      "edge_type": "sufficient_implication",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-278"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Kempner–Mahler rational quotient polygon theorem, prime zero-avoidance dichotomy, unconditional ternary order 1,000, and two-clock arbitrary binary orders"
+    },
+    {
+      "id": "E-0492",
+      "source": "EA-21",
+      "target": "TPL-P42-MULTICLOCK-Q",
+      "edge_type": "sufficient_implication",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-272"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Universal multi-clock quadratic q-series algebraic word-frequency algorithm in Q(sqrt(A_i/A_j)) and exhaustive Euler-operator decision procedure"
+    },
+    {
+      "id": "E-0493",
+      "source": "K-EP8",
+      "target": "EA-15",
+      "edge_type": "asymptotic_comparison",
+      "property": "simple_nonnormality",
+      "source_ids": [
+        "GF-274"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-OPEN-EP8-MARGINAL"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Source-disjoint coupled octal recoding raises saving 450x to > 9.1243e-26 per octal digit; missing obligation: raise saving past published budget 0.118194622"
+    },
+    {
+      "id": "E-0494",
+      "source": "K-E4",
+      "target": "EA-15",
+      "edge_type": "asymptotic_comparison",
+      "property": "discrepancy_lt1",
+      "source_ids": [
+        "GF-273"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Sharpened Euler-model popcount ceilings for E(4)/E(8)/E(16) and high-plateau stationary exclusion alongside D^+(E*(2); 2) ≤ 0.994447110"
+    },
+    {
+      "id": "E-0495",
+      "source": "BA-126",
+      "target": "EA-01",
+      "edge_type": "obstruction",
+      "property": "denominator_rate",
+      "source_ids": [
+        "GF-264",
+        "GF-265",
+        "BA-126"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Kernel-verified",
+      "description": "Clearing-budget floor at D = 191 for (24, 10, 120) two-group dyadic ln 2 searches",
+      "blocked_property": "Complete prime-band cancellation above cutoff 10 at termwise precision budget P = 120 with termwise clearing budget D ≤ 191 in the (H, B, P) = (24, 10, 120) dyadic ln 2 space."
+    },
+    {
+      "id": "E-0496",
+      "source": "BA-127",
+      "target": "K-LN2",
+      "edge_type": "obstruction",
+      "property": "any",
+      "source_ids": [
+        "GF-266",
+        "BA-127"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Pre-clearing adelic masking barrier and universal pure-series node-depth conservation floor",
+      "blocked_property": "Extracting base-b real digit or discrepancy bounds for ln 2 from off-radix denominator arithmetic (q, V/q, ord_q(b), prime-band congruences) and low b-adic congruences when unshifted radix depth a exceeds precision P, or obtaining all-large-index irrationality-grade approximants from fixed logarithm series."
+    },
+    {
+      "id": "E-0497",
+      "source": "BA-128",
+      "target": "TRANS-P42-RAY-SUPERLOG",
+      "edge_type": "obstruction",
+      "property": "normality",
+      "source_ids": [
+        "GF-267",
+        "BA-128"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Fouvry global-modulus ray-cutoff wall: T(S)/√N diverges for S ≥ C_0 (log N)^{1/0.66}",
+      "blocked_property": "Proving uniform discrepancy decay D_N(F_S; b) → 0 for full logarithm-ray heads F_S at cutoff S growing toward the sufficient diagonal S = N (or S = N − o(N)) via global-modulus splitting modulo T(S) = ord_C(b)."
+    },
+    {
+      "id": "E-0498",
+      "source": "BA-129",
+      "target": "EA-03",
+      "edge_type": "obstruction",
+      "property": "denominator_rate",
+      "source_ids": [
+        "GF-269",
+        "BA-129"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Doubled-log partition deadline floor for unsplit native BC-13 and BC-24 pairs",
+      "blocked_property": "Chronological closing index M_N of any positive fixed-support partition keeping adjacent Gregory pairs (BC-13, arctan(1/2)) or alternating pairs (BC-24, L(1, χ₋₃)) whole."
+    },
+    {
+      "id": "E-0499",
+      "source": "BA-130",
+      "target": "TRANS-P42-POLYLOG-BANK",
+      "edge_type": "obstruction",
+      "property": "denominator_rate",
+      "source_ids": [
+        "GF-270",
+        "BA-130"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Universal squared-logarithmic deadline floor under at most two open groups (Ω(N) ≤ 2)",
+      "blocked_property": "Achieving an O(N log N) or single-bank-width closing deadline M_N simultaneously with bounded open-group count Ω(N) ≤ 2 for a positive ℤ[1/S]-partition of ln 2."
+    },
+    {
+      "id": "E-0500",
+      "source": "BA-131",
+      "target": "K-LN2",
+      "edge_type": "obstruction",
+      "property": "any",
+      "source_ids": [
+        "GF-270",
+        "GF-271",
+        "BA-131"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Partition resource trade-off floors and scoped selective-ℤ[1/{2,p}] real-error template obstructions",
+      "blocked_property": "Simultaneously keeping group sizes small with subpower deadlines, bounding overlap with small groups, achieving large 2-adic depth drops with few deep atoms, or transferring selective ℤ[1/{2,p}]-partition unions directly into CR-01/OP-09/GF-177/AC-01 via single-approximant real-error bounds."
+    },
+    {
+      "id": "E-0501",
+      "source": "BA-132",
+      "target": "K-EP8",
+      "edge_type": "obstruction",
+      "property": "simple_nonnormality",
+      "source_ids": [
+        "GF-274",
+        "BA-132"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Multi-block single-unit Lambert pricing minimality obstruction in power-of-two radices",
+      "blocked_property": "Lowering any entry of the single-unit signed phase price vectors (1, 2, 4), (6, 5, 3) (octal) or (1, 2), (2, 1) (quaternary) by expanding single signed units across wider multi-block replacement spans."
+    },
+    {
+      "id": "E-0502",
+      "source": "BA-133",
+      "target": "EA-24",
+      "edge_type": "obstruction",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-278",
+        "BA-133"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Single-clock Kempner–Mahler quadratic-reciprocity barrier: even-base full-reptend prime normality order is at most 2",
+      "blocked_property": "Exact base-b normality order k of single-clock Kempner–Mahler rational quotients m K_{b,c} / d at an odd prime denominator d with b a primitive root modulo d."
+    },
+    {
+      "id": "E-0503",
+      "source": "BA-134",
+      "target": "EA-21",
+      "edge_type": "obstruction",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-272",
+        "BA-134"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Lean-supported paper proof",
+      "description": "Fixed-argument theta order-zero / order-one obstructions and d = 3, d = 7 finite-normality exclusions",
+      "blocked_property": "Simple normality of ψ(1/2)/d, binary order-two normality of fixed undilated φ(−1/2)/d, order-two binary normality of a φ(−2^{−h})/7, and order-two binary normality of P(D)E(1/2)/3 or P(D)E³(1/2)/3."
+    },
+    {
+      "id": "E-0504",
+      "source": "BA-135",
+      "target": "EA-25",
+      "edge_type": "obstruction",
+      "property": "any",
+      "source_ids": [
+        "GF-280",
+        "BA-135"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Full-span [0, 1] zero-dimension discrepancy limitation and failure of odd-division simple-normality invariance for Y_b/d and τ_b/d",
+      "blocked_property": "Inferring a uniform lower or upper discrepancy bound from Dim_FS = 0 and non-membership in K_b, or preserving binary simple normality under division by odd integers."
     }
   ],
   "compositions": [

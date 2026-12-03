@@ -586,9 +586,9 @@ denominator_structure = "R5_integer_only: coefficients ±1, a 2-automatic sequen
 convergence_rate = "super_geometric: the product truncated after J factors is exact below position 2^J"
 carry_properties = "bounded: Y_b + b/(b − 1) has base-b digits 2·[s_2(m) even] for b ≥ 3"
 equivalence_class = ["regrouping:EA-38"]
-transfer_theorems = ["GF-32"]
+transfer_theorems = ["GF-32", "GF-279", "GF-280"]
 barriers = ["A4.2: the Thue–Morse product vanishes at every 2^k-th root of unity, so the unit circle is a natural boundary"]
-distribution = "Y_b ∉ K_b and Y_b is nonnormal, with 2/b² ≤ D⁻ ≤ D⁺ ≤ 1 − 4/(15b²) (GF-32). For b ≥ 3, Theorem A5.7 sharpens the upper bound to D⁺ ≤ max(1 − min(1/2, γ_b), β_2 − α_1), for example D⁺(Y_3; 3) ≤ 23/27. Scope of the benchmark pointer: BF-27 records the m-ary analogues Y_{b,m} (m ≥ 3), reached from this binary case by the tower transfer of GF-37; the binary case m = 2 itself is GF-32."
+distribution = "Y_b ∉ K_b and Y_b is nonnormal, with GF-32 giving D⁻(Y_2; 2) ≥ 1/4 at b = 2 and 2/b² ≤ D⁻ ≤ D⁺ ≤ 1 − 4/(15b²) for b ≥ 3 (note 2/b² = 1/2 fails at b = 2). Phase 42 (GF-279) collapses all brackets to exact transcendental limits across every base b ≥ 2: D_∞(Y_2; 2) = Y_2 ∈ [0.350183865439, 0.350183865440], D_∞(Y_3; 3) = (2/3) Y_3 ∈ [0.390124943776, 0.390124943777], and D_∞(Y_b; b) = 2 Y_b − 1 for b ≥ 4; GF-280 establishes the complete Fermat-order scaling dichotomy and mixed-denominator factorization D_∞(Y_b/(d_F d_nf); b) = D_∞(Y_b/d_F; b)/d_nf (inf = 0, sup = 1 at Dim_FS = 0, BA-135). Scope of the benchmark pointer: BF-27 records the m-ary analogues Y_{b,m} (m ≥ 3), reached from this binary case by the tower transfer of GF-37; the binary case m = 2 itself is GF-32/GF-279/GF-280."
 evidence_level = "Paper proof"
 sources = ["A. Thue, Skr. Vid. Kristiania (1912)", "M. Morse, Trans. Amer. Math. Soc. 22 (1921) 84–100", "K. Mahler, Math. Ann. 101 (1929) 342–366"]
 reproduction = "python -B scripts/phase27_expansion_atlas.py runs check thue_morse_product: the truncated product equals the signed Thue–Morse polynomial below 2^12"
