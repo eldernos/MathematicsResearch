@@ -79,7 +79,7 @@
   year = {2019},
   pages = {195--249},
   doi = {10.4310/ACTA.2019.v223.n2.a1},
-  note = {Section 5.2, Proposition 24. Primary text not consulted for this package; the specialization used is quoted from the Phase 42 repository note and a cross-provider AI review of it. Primary-source reading pending audit S0-Audit-Banks-CM-Automata-Sol.}
+  note = {Section 5.2, Proposition 24, pp.\ 220--221. Verified against the journal text, in the scalar specialization used here, by the Phase 43 AI audit S0-Audit-Banks-CM-Automata-Sol (cross-checked by R1-Gemini); not independent human verification. The Bernoulli-convolution paper of the same authors (Ann.\ Probab., arXiv:1610.09154) is a different paper.}
 }
 
 @article{Dob,
@@ -90,7 +90,7 @@
   number = {4},
   year = {1979},
   pages = {391--401},
-  note = {Lower bound $\log M(\alpha) \gg (\log\log D/\log D)^3$ for a nonzero algebraic integer of degree $D$ that is not a root of unity. Primary text not consulted for this package. Primary-source reading pending audit S0-Audit-Banks-CM-Automata-Sol.}
+  note = {Theorem 1 and the remark on p.\ 392: $M(\alpha)>1+\frac1{1200}(\log\log D/\log D)^3$ for a nonzero algebraic integer of degree $D\ge3$ that is not a root of unity. Verified against the original scan by the Phase 43 AI audit S0-Audit-Banks-CM-Automata-Sol (cross-checked by R1-Gemini); not independent human verification.}
 }
 
 @misc{repo42,
@@ -99,4 +99,33 @@
   howpublished = {Repository note \texttt{notes/phase42/w1-partitions-astra.md}, \url{https://github.com/eldernos/MathematicsResearch/blob/20df915da5b16ba7548c9eaa8d7c7234adaefd30/notes/phase42/w1-partitions-astra.md}},
   year         = {2026},
   note         = {Pinned to commit 20df915da5b16ba7548c9eaa8d7c7234adaefd30. AI-assisted research note, registry entries GF-269 and GF-270; reviewed by cross-provider AI models only; not peer reviewed.}
+}
+
+@misc{repo43audit,
+  author       = {Anderson, Christopher},
+  title        = {Phase 43 audit of the bank, quadratic-transfer, CM and Lambert inputs (\texttt{S0-Audit-Banks-CM-Automata-Sol})},
+  howpublished = {Repository note \texttt{notes/phase43/s0-audit-banks-automata-cm-sol.md}, \url{https://github.com/eldernos/MathematicsResearch/blob/c8d554bbf852ec47eff2746eb3358bbd44440454/notes/phase43/s0-audit-banks-automata-cm-sol.md}},
+  year         = {2026},
+  note         = {Pinned to commit c8d554bbf852ec47eff2746eb3358bbd44440454; cross-checked by a second AI model (\texttt{R1-Gemini}, commit d0cc84b9a6233ed43015c8d9e9782444bb7d24d2). AI-assisted audit; not peer reviewed.}
+}
+
+@article{Kron,
+  author = {Kronecker, Leopold},
+  title = {Zwei {S}\"atze \"uber {G}leichungen mit ganzzahligen {C}oefficienten},
+  journal = {J. Reine Angew. Math.},
+  volume = {53},
+  year = {1857},
+  pages = {173--175},
+  note = {Cited for the theorem that a monic integer polynomial all of whose roots are nonzero and lie in the closed unit disc has only roots of unity as roots; primary text not consulted}
+}
+
+@article{Selberg,
+  author = {Selberg, Atle},
+  title = {An elementary proof of the prime-number theorem},
+  journal = {Ann. of Math. (2)},
+  volume = {50},
+  year = {1949},
+  pages = {305--313},
+  doi = {10.2307/1969455},
+  note = {Cited for the fixed-ratio count $\pi(vx)-\pi(x)\sim(v-1)x/\log x$; primary text not consulted for this package}
 }

@@ -1,6 +1,6 @@
 # Exact Algebraic Digit Frequencies and Finite Orders of Normality in Quadratic-Exponent q-Series
 
-**Status: unreleased candidate (version 2.0, 3 December 2026). Not submitted anywhere.** The compiled manuscript is [paper.pdf](paper.pdf) (15 pages, source [paper.tex](paper.tex)). This directory supersedes, but does not alter, the version 1 candidate [candidate-i-qseries-automata-v1](../candidate-i-qseries-automata-v1/).
+**Status: unreleased candidate (version 2.0, 3 December 2026). Not submitted anywhere.** The compiled manuscript is [paper.pdf](paper.pdf) (16 pages, source [paper.tex](paper.tex)). This directory supersedes, but does not alter, the version 1 candidate [candidate-i-qseries-automata-v1](../candidate-i-qseries-automata-v1/).
 
 *Review status.* Every proof here has been reviewed only by AI models. Cross-provider AI review is not independent human peer review, and no human specialist has read this paper.
 

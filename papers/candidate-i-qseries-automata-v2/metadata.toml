@@ -12,7 +12,7 @@ msc_primary = "11K16"
 msc_secondary = ["11A63", "11B85", "68Q45", "05A05"]
 keywords = ["normal numbers", "finite orders of normality", "q-series", "theta functions", "algebraic digit frequencies", "residue automata", "finite-state dimension", "joint digit laws"]
 registry_ids = ["GF-272", "GF-254", "GF-255", "GF-256", "GF-257"]
-barrier_ids = ["BA-124"]
+barrier_ids = ["BA-124", "BA-134"]
 # The v1 candidate directory (id candidate-i-qseries-automata) is kept unchanged as the historical record.
 supersedes = "candidate-i-qseries-automata"
 # Source pin: the Phase 42 refreshed Lean theorem index commit; baseline receipt is the Phase 42 W4 Hail/CI receipt.
@@ -32,8 +32,8 @@ irrational of unbounded degree: for -S_1 + S_2 + S_3 with S_a = sum 2^{-a n^2} t
 attainable frequencies are dense in [0,1]. If Y is normal of order k then b^k <= d + 1, sharp: the least denominator at
 order k is b^k - 1, every k is the exact order of a rational multiple of phi(-b^{-b^k}), the binary Jacobi family has
 least denominators 1, 5, 15, 255 (527 with numerator 1) for orders 1 to 4, and denominator 7 never gives order 2.
-psi(1/2)/d has exact order 0 for all d and phi(-1/2)/d is simply normal for all d. Two series at one argument have an
-exact joint law (rectangle discrepancies 9/16 and 5/9). The finite automaton and denominator-seven statements are
+psi(1/2)/d has exact order 0 for all d and phi(-1/2)/d is simply normal for all d. Two admissible series at one argument
+(nonsquare leading-coefficient ratio, or identical exponent polynomials) have an exact joint law (rectangle discrepancies 9/16 and 5/9). The finite automaton and denominator-seven statements are
 kernel-verified; the series-level proofs are written proofs with AI review only."""
 
 [evidence]

@@ -16,14 +16,14 @@ All Lean links in the manuscript point at the pinned commit `20df915`. This pack
 | Item | Value |
 | --- | --- |
 | File | [paper.pdf](paper.pdf) |
-| Pages | 15 (letter) |
-| SHA-256 | `1169269efb81b64677b99706f7d9b24f8249cc77f088dd0c6d5ec2c0d7c6551a` |
+| Pages | 16 (letter) |
+| SHA-256 | `9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155` |
 | Built on | remote Linux server `hail` (SSH alias, not WSL), TinyTeX / TeX Live 2026, `SOURCE_DATE_EPOCH=1796256000` |
-| Hail working directory | `/tmp/phase43-p1-candi` (removed after the build) |
+| Hail working directory | `/tmp/phase43-p1-repair-i` (removed after the build) |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (all with `-interaction=nonstopmode -halt-on-error`) |
 | Copy-back check | `sha256sum` on Hail and on the local copy are identical |
 
-Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text; two cosmetic underfull-box notices.
+Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text, 0 hyperref warnings; four cosmetic underfull-box notices (the Lean-link line of the evidence list and one bibliography line). The PDF was rebuilt in the Phase 43 repair pass `Repair-P1-PaperAB-Sonnet` (R5 review findings C2.1, M2.1 to M2.3, m2.1 to m2.5) and the earlier hash `1169269e...` is superseded.
 
 Rebuild:
 

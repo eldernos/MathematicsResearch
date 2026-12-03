@@ -299,8 +299,39 @@ def main():
     s = sum(x4(n) for n in (1, 2, 3, 4))
     assert s.denominator == 2 ** 16 * 3, s.denominator
     print("   Li_4(3/4): the only 3-adic pole for n <= 255 is n = %d; {1,2,3,4} sums to denominator 2^16 * 3" % neg[0])
-    assert 4 * 3 + 5 == 17 and 4 * 4 + 5 == 21
-    print("   exponents 4s+5: s = 3 gives 17, s = 4 gives 21")
+    assert 4 * 3 + 3 == 15 and 4 * 4 + 3 == 19
+    print("   exponents 4s+3 (elementary joint bank of Theorem C): s = 3 gives 15, s = 4 gives 19")
+
+    print("[6] elementary joint bank (Theorem C): Chebyshev-type bound and explicit sufficient widths")
+    primes = primes_upto(3000)
+    prod = 1
+    pi_idx = 0
+    for x in range(1, 3001):
+        while pi_idx < len(primes) and primes[pi_idx] <= x:
+            prod *= primes[pi_idx]
+            pi_idx += 1
+        assert prod < 4 ** x, x
+    print("   Lemma 4.1 upper bound: the product of all primes <= x is < 4^x for every 1 <= x <= 3000")
+    for S, A in ((1, 1), (2, 1), (1, 2)):
+        row = []
+        for bp in (256, 512, 1024):
+            r = 2 * S * A * bp + 2
+            J = 2 ** 20 * r * r
+            assert J % (8 * r) == 0
+            M0 = J // 2 + 1
+            found = None
+            for k in range(1, 400):
+                H = 2 ** k
+                X_ok = H >= J * 2 ** 20 and H > 32 * 34 * J * J and 2 * H < 2 ** (bp - 1)
+                lhs = 4 * S * A * bp * (34 * J) ** (2 * S) * J * H.bit_length() * 8 * (8 * M0).bit_length()
+                if X_ok and lhs <= H:
+                    found = k
+                    break
+            assert found is not None
+            row.append((bp, found))
+        print("   S=%d, A=%d: least k with H = 2^k satisfying all four sufficient inequalities, for bit lengths 256/512/1024: %s" % (S, A, row))
+    assert 210 + 1 + 1 < 2 ** 17
+    print("   final contradiction 2^17 r > 300 r log 2 + log r + r/2 holds (log 2 < 7/10, log r < r)")
     print("ALL CHECKS PASSED")
 
 

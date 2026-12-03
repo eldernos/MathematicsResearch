@@ -3,7 +3,7 @@
 **NOT SUBMITTED / NOT SENT. Cross-provider AI review is not independent human peer review.**
 
 ## Contents to send (if the owner decides to)
-* `paper.pdf` (SHA-256 `1169269efb81b64677b99706f7d9b24f8249cc77f088dd0c6d5ec2c0d7c6551a`), `LEDGER.md`, `VERIFICATION.md`, `independent_check.py`.
+* `paper.pdf` (SHA-256 `9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155`), `LEDGER.md`, `VERIFICATION.md`, `independent_check.py`.
 * Pinned source: repository commit `20df915da5b16ba7548c9eaa8d7c7234adaefd30`.
 
 ## What is formally verified (Lean 4 kernel, pinned commit)

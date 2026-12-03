@@ -8,12 +8,12 @@ Release gating: [PRIORITY_AND_READINESS.md](../PRIORITY_AND_READINESS.md) classi
 
 ## 1. Exact PDF and pinned URL
 
-* Local path: `papers/candidate-i-qseries-automata-v2/paper.pdf` (15 pages, letter).
+* Local path: `papers/candidate-i-qseries-automata-v2/paper.pdf` (16 pages, letter).
 * Pinned URL pattern (fill in after the owner merges this package): `https://github.com/eldernos/MathematicsResearch/blob/<COMMIT>/papers/candidate-i-qseries-automata-v2/paper.pdf`, where `<COMMIT>` is the 40-character hash printed by `git log -1 --format=%H -- papers/candidate-i-qseries-automata-v2/paper.pdf` on the merged history. The branch name is not a stable pin. Lean and script links inside the PDF are already pinned to `20df915da5b16ba7548c9eaa8d7c7234adaefd30`.
 
 ## 2. PDF SHA-256
 
-`1169269efb81b64677b99706f7d9b24f8249cc77f088dd0c6d5ec2c0d7c6551a` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
+`9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
 
 ## 3. Final title
 
@@ -97,7 +97,7 @@ Version 2.0, 3 December 2026, "unreleased candidate". It supersedes the version 
 ## 15. Post-submission verification checklist
 
 * [ ] The record page shows the exact title and the author block approved in section 5.
-* [ ] The downloadable PDF has SHA-256 `1169269efb81b64677b99706f7d9b24f8249cc77f088dd0c6d5ec2c0d7c6551a`.
+* [ ] The downloadable PDF has SHA-256 `9d84ee5d2cfdacfa1a59a3e93faf019c647d28045ec465653b24373010959155`.
 * [ ] The AI Track label and the disclosure text are visible and unmodified.
 * [ ] Abstract renders with no TeX artefacts; links in the PDF resolve to the pinned commit.
 * [ ] Selected license and categories match sections 6 and 11.

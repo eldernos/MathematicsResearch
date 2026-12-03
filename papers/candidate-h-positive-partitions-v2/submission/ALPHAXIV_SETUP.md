@@ -4,18 +4,18 @@
 >
 > **Cross-provider AI review is not independent human peer review.** No human specialist has reviewed this paper. Do not describe it as peer reviewed.
 >
-> **Extra gate for this paper.** The principal bound N(log N)^4(log log N)^20 relies on Breuillard–Varjú Proposition 24 and Dobrowolski's bound, whose primary texts were **not read** for this package. The audit `S0-Audit-Banks-CM-Automata-Sol` (Wave II/III merge) is pending. Do not post the principal bound as established before that audit is merged, or post it with this caveat visible. The elementary bound N(log N)^9(log log N)^2 does not depend on those inputs.
+> **Note on the external inputs.** The principal bound N(log N)^4(log log N)^20 relies on Breuillard–Varjú Proposition 24 and Dobrowolski's bound. The Phase 43 audit `S0-Audit-Banks-CM-Automata-Sol` (`c8d554b`, cross-checked by `R1-Gemini`) verified both against the primary texts, so the earlier "unread sources" caveat is lifted; that verification is by AI models and is not human peer review, and the post should say so. The elementary bound N(log N)^7(log log N)^2 depends on neither input nor on the prime number theorem. The several-row, slot and localization statements are cited extensions with outline-only proofs in this manuscript; do not describe them as proved by the paper.
 
 Release gating: [PRIORITY_AND_READINESS.md](../PRIORITY_AND_READINESS.md) classifies this package Category 3 (gated). Gates G1 to G6 there should be weighed before any public posting.
 
 ## 1. Exact PDF and pinned URL
 
-* Local path: `papers/candidate-h-positive-partitions-v2/paper.pdf` (13 pages, letter).
+* Local path: `papers/candidate-h-positive-partitions-v2/paper.pdf` (16 pages, letter).
 * Pinned URL pattern (fill in after the owner merges this package): `https://github.com/eldernos/MathematicsResearch/blob/<COMMIT>/papers/candidate-h-positive-partitions-v2/paper.pdf`, where `<COMMIT>` is the 40-character hash printed by `git log -1 --format=%H -- papers/candidate-h-positive-partitions-v2/paper.pdf` on the merged history. A branch name is not a stable pin. Lean and script links inside the PDF are already pinned to `20df915da5b16ba7548c9eaa8d7c7234adaefd30`.
 
 ## 2. PDF SHA-256
 
-`da31d26423d18d02f258652c2f39dd402a754f498d229e4464a6df5124e3c697` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
+`a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e` (verified identical on Hail and locally; see [VERIFICATION.md](../VERIFICATION.md)). Re-check with `sha256sum paper.pdf` before uploading.
 
 ## 3. Final title
 
@@ -50,7 +50,7 @@ subset sums; positive partition; dyadic rationals; logarithm series; twisted rec
 Honest descriptive text for the disclosure field or a comment. Edit freely; do not strengthen it.
 
 * **Idea.** The research question (positive dyadic partitions of the log 2 series, with the closing index as the measure) and the project direction were set by the repository owner. The polylogarithmic bank, the elementary joint bank and the application results were proposed by AI models in earlier project phases.
-* **Literature.** AI models searched and summarized the literature. No systematic human search was performed. The primary texts of Breuillard–Varjú and Dobrowolski, and of the classical sources cited, were not read in producing this package; a reviewer model reports having checked the Breuillard–Varjú statement, which is unverified here.
+* **Literature.** AI models searched and summarized the literature. No systematic human search was performed. The primary texts of Breuillard–Varjú and Dobrowolski were checked by the separate Phase 43 AI audit `S0-Audit-Banks-CM-Automata-Sol` (an AI reading, not human verification); the classical sources cited (Davenport, Erdős–Heilbronn, Størmer, Kronecker, Selberg and others) were not read in producing this package.
 * **Experiments.** All exact computations (least universal bank widths for primes up to 503, descent replays, factorial subset searches, pole valuations) were implemented by AI models in Python and the Lean 4 declarations by AI models. Finite computations are finite measurements of their instances.
 * **Analysis.** The proofs were written by AI models. The 16N^2 partition, the Fermat and depth lemmas and the factorial prime-support lemmas were checked by the Lean kernel. The bank theorems, the polylogarithmic construction and the lower bound are written proofs reviewed only by AI models from other providers. No human expert has checked them.
 * **Writing.** The manuscript, ledger and this setup text were written by AI models (Claude Sonnet 5.5 for this package) from the repository notes and the earlier candidate. The owner has not rewritten the manuscript.
@@ -84,7 +84,7 @@ Version 2.0, 3 December 2026, "unreleased candidate". It supersedes the version 
 ## 14. Step-by-step manual alphaXiv web-form instructions
 
 1. Re-read the alphaXiv submission policy and the AI Track requirements on the site and compare with sections 8 and 9.
-2. Confirm that the audit `S0-Audit-Banks-CM-Automata-Sol` has been merged and that its verdict on Breuillard–Varjú Proposition 24 and Dobrowolski supports the manuscript (or revise the paper first). Confirm that gates G2 to G6 in `PRIORITY_AND_READINESS.md` have been weighed.
+2. Confirm that the audit `S0-Audit-Banks-CM-Automata-Sol` (`c8d554b`) is in the history the owner controls and that its verdict on Breuillard–Varjú Proposition 24 and Dobrowolski still supports the manuscript. Confirm that gates G2 to G6 in `PRIORITY_AND_READINESS.md` have been weighed.
 3. Merge this package into the history the owner controls and compute the pinned commit URL (section 1). Recompute the PDF SHA-256 and compare with section 2.
 4. Sign in to alphaXiv with the owner's own account.
 5. Open the submission page and choose the AI Track if that is still the correct classification.
@@ -99,11 +99,11 @@ Version 2.0, 3 December 2026, "unreleased candidate". It supersedes the version 
 ## 15. Post-submission verification checklist
 
 * [ ] The record page shows the exact title and the author block approved in section 5.
-* [ ] The downloadable PDF has SHA-256 `da31d26423d18d02f258652c2f39dd402a754f498d229e4464a6df5124e3c697`.
+* [ ] The downloadable PDF has SHA-256 `a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e`.
 * [ ] The AI Track label and disclosure are visible and unmodified.
 * [ ] The abstract renders with no TeX artefacts; links in the PDF resolve to the pinned commit.
 * [ ] License and categories match sections 6 and 11.
-* [ ] The caveat about the unaudited Breuillard–Varjú and Dobrowolski inputs (if the audit is not yet merged) and the statement that AI review is not peer review are visible.
+* [ ] The statement that the Breuillard–Varjú and Dobrowolski inputs were verified only by AI audit, the note that the extensions are cited with outline-only proofs, and the statement that AI review is not peer review are visible.
 * [ ] The owner has recorded the alphaXiv URL and date in the repository.
 
 ## 16. Optional short announcement

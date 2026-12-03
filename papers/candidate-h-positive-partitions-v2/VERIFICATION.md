@@ -16,14 +16,14 @@ All Lean links in the manuscript point at the pinned commit `20df915`. This pack
 | Item | Value |
 | --- | --- |
 | File | [paper.pdf](paper.pdf) |
-| Pages | 13 (letter) |
-| SHA-256 | `da31d26423d18d02f258652c2f39dd402a754f498d229e4464a6df5124e3c697` |
+| Pages | 16 (letter) |
+| SHA-256 | `a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e` |
 | Built on | remote Linux server `hail` (SSH alias, not WSL), TinyTeX / TeX Live 2026, `SOURCE_DATE_EPOCH=1796256000` |
-| Hail working directory | `/tmp/phase43-p1-candh` (removed after the build) |
+| Hail working directory | `/tmp/phase43-p1-repair-h` (removed after the build) |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (all with `-interaction=nonstopmode -halt-on-error`) |
 | Copy-back check | `sha256sum` on Hail and on the local copy are identical |
 
-Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text; six cosmetic underfull-box notices (table cells and one Lean link). An earlier build had one overfull box (a directory name in running text); it was fixed before the recorded build.
+Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text; eight cosmetic underfull-box notices (table cells, Lean links and one bibliography line). The PDF was rebuilt in the Phase 43 repair pass `Repair-P1-PaperAB-Sonnet` (R5 review findings C3.1, C3.2, M3.1, m3.1 to m3.4) and the earlier hash `da31d264...` is superseded.
 
 Rebuild:
 
@@ -50,11 +50,11 @@ The hash is reproducible on the same TeX Live release; a different distribution 
 * The descent lemma replayed at *X* = 4, 8, 16: groups of 5, 11, 23 indices closing at 48, 160, 576, with dyadic sum (reduced denominators 2⁵², 2¹⁶⁵, 2⁵⁸²) verified by exact arithmetic.
 * Fermat self-similarity for *p* ≤ 13, *e* ≤ 2; conservation of the odd denominator at *N* = 160; every odd prime in (*N*/2, *N*] divides the denominator of the partial sum for *N* = 50, 100, 150, 200.
 * Factorial rows: all 65,535 subsets of {1..16} for *b* = 2 (groups of size ≥ 2 with sum in ℤ[1/2] have top ≤ 4; admissible singletons {1}, {2}); the largest *t* ≤ 20,000 with *t*−1 and *t* both *b*(*b*+1)-smooth is 9, 9, 81, 64 for *b* = 2, 3, 5, 6.
-* Selective localization: valuations of Li₃(2/3) and Li₄(3/4) for *n* ≤ 255; pole sum of Li₃(2/3) not 2-integral; the group {5, 10, 30, 90} of Li₃(2/3) has reduced denominator 3⁹⁶ in ℤ[1/6]; {1, 2, 3, 4} of Li₄(3/4) has denominator 2¹⁶·3; exponents 4*s*+5 = 17, 21.
+* Selective localization: valuations of Li₃(2/3) and Li₄(3/4) for *n* ≤ 255; pole sum of Li₃(2/3) not 2-integral; the group {5, 10, 30, 90} of Li₃(2/3) has reduced denominator 3⁹⁶ in ℤ[1/6]; {1, 2, 3, 4} of Li₄(3/4) has denominator 2¹⁶·3; exponents 4*s*+3 = 15, 19 (the cited extension with the elementary bank of Theorem C).
 
 Result: `ALL CHECKS PASSED`.
 
-These are finite measurements. They certify the stated instances and do not establish any asymptotic theorem or the Breuillard–Varjú and Dobrowolski inputs.
+These are finite measurements. They certify the stated instances and do not establish any asymptotic theorem or the Breuillard–Varjú and Dobrowolski inputs. Section [6] also checks, exactly, that the product of all primes ≤ *x* is below 4^*x* for every *x* ≤ 3000 and records the least power of two *H* = 2^*k* satisfying the four sufficient inequalities of the elementary joint bank (Section 4 of the manuscript) for bit lengths 256, 512, 1024 and (*S*, *A*) ∈ {(1,1), (2,1), (1,2)}.
 
 ### Repository verifier
 
@@ -67,6 +67,6 @@ Run before commit (results in the commit report): `python -B scripts/portal.py c
 ## What this record does not establish
 
 * Cross-provider AI review is not independent human peer review. Every proof has had AI review only.
-* **Breuillard–Varjú Proposition 24 and Dobrowolski were not read in this package.** The principal bound is effectively conditional on their correct statement until the audit `S0-Audit-Banks-CM-Automata-Sol` is merged.
-* The residue-class and (*S*, *A*) bank proofs are described rather than reproduced in the manuscript.
+* **Breuillard–Varjú Proposition 24 and Dobrowolski** were verified against the primary texts by the Phase 43 audit `S0-Audit-Banks-CM-Automata-Sol` (`c8d554b`, cross-checked by `R1-Gemini`, `d0cc84b`). That is an AI audit, not independent human verification.
+* The fixed-stride (residue-class) scalar bank, the general (*S*, *A*) elementary bank and the elementary Chebyshev-type bounds are proved in full in the manuscript. The several-row, slot, localization and doubled-logarithm statements (Cited extension E and the doubled-log paragraph) are **not** proved there: they are cited from the Phase 42 note with outlines only.
 * Readiness and gates: [PRIORITY_AND_READINESS.md](PRIORITY_AND_READINESS.md).

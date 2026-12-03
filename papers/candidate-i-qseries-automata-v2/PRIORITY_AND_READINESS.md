@@ -66,7 +66,7 @@ Strengths: a clear exact algorithm with explicit algebraic outputs; a sharp, sim
 * **G2.** Human audit of the multi-clock reductions: merging of bounded-distance terms, closing period *Pd*/gcd(*d*, *C*), the phase boxes and the polyhedral-volume formula. The multi-clock theorem is AI-reviewed only (R3-Sonnet).
 * **G3.** Human priority search (section 1), after which the "new" wording may need to change.
 * **G4.** Check the block-entropy theorem of Bourke, Hitchcock and Vinodchandran against the published statement for a *b*-letter alphabet, or replace the dimension claim with a direct gambler argument; verify the bibliographic details of the cited primary sources (none was read in this task).
-* **G5.** The CM section of the Phase 42 note (E² and E⁴ digit laws) is unaudited and unused here; do not add it to this paper without an audit. The five-term value 5/12 + √3/72 stays in Candidate G1.
+* **G5.** The CM section of the Phase 42 note (E² and E⁴ digit laws) was audited by `S0-Audit-Banks-CM-Automata-Sol` (Sound with repairs; fourth-power digit implication Conditional) but is unused here; do not add it to this paper without integrating the audit's repairs. The five-term value 5/12 + √3/72 stays in Candidate G1.
 * **G6.** Owner decisions: release label and numbering, AI-Track classification and disclosure wording ([submission/ALPHAXIV_SETUP.md](submission/ALPHAXIV_SETUP.md)), license, and whether to cite the repository note by pinned URL.
 
 Not a gate but a caveat: exact finite order is not normality; the paper says so, and the order theorem is simultaneously a positive result and a barrier.
