@@ -8,8 +8,9 @@
 
 ``build`` writes plain HTML and one stylesheet into ``site/`` (git-ignored build output): a research overview,
 a result browser, a glossary and one page per current manuscript. The pages load no external fonts, scripts or
-trackers; the only script is the optional search of the glossary page (``glossary.js``), and the glossary works
-without it. ``docs/data/glossary.toml`` is validated on every build. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
+trackers; the only scripts are the optional search of the glossary page (``glossary.js``) and the optional filters of the
+open-problems page (``open-problems.js``), and both pages work without them. The external open-problems registry
+(``docs/benchmarks/open-problems.toml``) is validated on every build. ``docs/data/glossary.toml`` is validated on every build. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
 ``ScholarlyArticle`` JSON-LD. The manuscript data come from
 ``docs/registry/papers.toml`` and from each manuscript's ``metadata.toml`` (see scripts/portal.py). With
 ``--strict`` a missing ``metadata.toml`` or ``paper.pdf`` is an error; without it the page is built from the
@@ -37,10 +38,12 @@ import shutil
 import subprocess
 import sys
 
+import open_problems
 import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
                         SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
 import site_glossary
+import site_open_problems
 import site_pages
 import site_theme
 
@@ -447,7 +450,8 @@ NOT_FOUND = f"""<!doctype html>
 </div></div></main></body></html>
 """
 
-SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "papers/", "verification/", "open/")
+SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "papers/", "verification/", "open/",
+                 "open-problems/")
 
 
 def sitemap_xml(papers, base) -> str:
@@ -537,6 +541,17 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("glossary.js", site_glossary.GLOSSARY_JS)
     write("verification/index.html", site_pages.verification_page(results, base))
     write("open/index.html", site_pages.open_page(results, base))
+    op_data = open_problems.load(portal.ROOT)
+    problems = open_problems.validate(op_data, open_problems.load_context(
+        portal.ROOT, {r["id"]: r["status"] for r in results}))
+    if problems:
+        raise SystemExit("error: invalid open-problems registry:\n  " + "\n  ".join(problems))
+    op_html = site_open_problems.open_problems_page(base, op_data, papers)
+    leaks = open_problems.private_leaks(op_html) + open_problems.private_leaks(site_open_problems.OPEN_PROBLEMS_JS)
+    if leaks:
+        raise SystemExit(f"error: private path, host or address in the open-problems page: {leaks}")
+    write("open-problems/index.html", op_html)
+    write("open-problems.js", site_open_problems.OPEN_PROBLEMS_JS)
     write("papers/index.html", papers_page(papers, base))
     for p in (q for q in papers if q["current"]):
         write(f"papers/{slug(p)}/index.html", manuscript_page(p, by_dir, base, strict))

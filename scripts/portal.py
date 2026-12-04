@@ -1305,6 +1305,14 @@ def check_benchmarks(ids, errors, c_data=None, f_data=None):
     validate_list(families, BENCH_F_FIELDS, BENCH_F_ENUM, "BF", BENCH_F_SCOPES, False, BENCH_F_FILE)
 
 
+def check_open_problems(ids, errors):
+    """Validate docs/benchmarks/open-problems.toml (the external open-problems registry) against the roster,
+    the result registry, the barrier atlas and the manuscript index. Format: docs/benchmarks/OP-SCHEMA.md."""
+    import open_problems  # imported here: scripts/open_problems.py reads only repository files and never imports portal
+
+    open_problems.check_into(errors, {rid: r["status"] for rid, r in ids.items()}, ROOT)
+
+
 # ---------------------------------------------------------------------------
 # build
 
@@ -1659,6 +1667,7 @@ def cmd_check(args):
             errors.append(f"{path} is stale. Run python3 scripts/portal.py build")
     ids = check_registry(errors, warnings)
     check_benchmarks(ids, errors)
+    check_open_problems(ids, errors)
     check_id_mentions(ids, errors)
     check_topics(errors)
     check_papers(ids, errors, warnings, args.strict)

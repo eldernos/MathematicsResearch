@@ -348,6 +348,7 @@ EXPLORE = (
     ("Papers", "papers/index.html", "Preprints, release history and candidates"),
     ("Verification", "verification/index.html", "Evidence labels, Lean and how to reproduce the checks"),
     ("Open problems", "open/index.html", "What is not proved, limitations and collaboration"),
+    ("Problem registry", "open-problems/index.html", "Named external open problems, with their status kept apart from our results"),
 )
 
 
@@ -419,7 +420,7 @@ def index_page(papers, base, results, figure, revision=""):
 <li>A positive information rate for the actual factorial source of <i>e</i>.</li>
 <li>Independent expert review of every written proof.</li>
 </ul>
-<p><a href="open/index.html">Open problems, limitations and collaboration</a></p>
+<p><a href="open/index.html">Open problems, limitations and collaboration</a> · <a href="open-problems/index.html">Registry of named external problems</a></p>
 
 <h2 id="manuscripts">Papers and tools</h2>
 <p>Ten preprint drafts hold the longer arguments, each with a verification map. {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} are listed separately. <a href="papers/index.html">All papers</a>. The <a href="tools/index.html">tools page</a> explains the reusable proof mechanisms and five runnable utilities, and where each one stops.</p>
