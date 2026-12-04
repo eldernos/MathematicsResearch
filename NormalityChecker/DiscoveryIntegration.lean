@@ -174,6 +174,8 @@ private theorem log2_step (j : ℕ) (hj : 0 < j) :
       (Nat.log2_eq_iff (by omega)).mpr ⟨by omega, by omega⟩
     rw [hnext, ite_eq_right (show j+1 ≠ 2^k by omega), add_zero]
 
+/-- From a positive shift to the next, the cutoff increases by one except when the
+new shift is a power of two, at which point the cutoff stays fixed. -/
 theorem odd_cutoff_step (j : ℕ) (hj : 0 < j) :
     oddCutoff (j + 1) = oddCutoff j + if j + 1 = 2^(j+1).log2 then 0 else 1 := by
   have hl := log2_step j hj
@@ -276,6 +278,8 @@ theorem odd_cutoff_repeated_iff (m : ℕ) :
     rw [ite_eq_left ((is_dyadic_iff _).mpr ⟨k,hstep⟩), add_zero] at hs
     exact ⟨i,i+1,by omega,by omega,hs.symm.trans he,he⟩
 
+/-- Every cutoff occurs at most twice on positive shifts. Among three increasing
+positive shifts, the first has a strictly smaller cutoff than the last. -/
 theorem odd_cutoff_fibre_at_most_two {i j k : ℕ} (hi : 0 < i) (hij : i < j) (hjk : j < k) :
     oddCutoff i < oddCutoff k :=
   (oddCutoff_strict_two i hi).trans_le (oddCutoff_mono (by omega))
@@ -298,6 +302,8 @@ Its parity is one exactly for a binary transition. -/
 noncomputable def binaryTransitionIndex (x : ℝ) (j : ℕ) : ℤ :=
   (⌊(2 : ℝ)^(j+2) * x⌋ + 1) / 2
 
+/-- The binary digits in the length-two window at shift `j` differ exactly when
+`binaryTransitionIndex x j` is odd. -/
 theorem binary_transition_iff_odd_index (x : ℝ) (j : ℕ) :
     (wordAt 2 2 x j = 1 ∨ wordAt 2 2 x j = 2) ↔ binaryTransitionIndex x j % 2 = 1 := by
   have h := guarded_word_interval 2 2 (by decide) x ((2:ℝ)^j*x) 0 0 0 le_rfl le_rfl j
@@ -414,6 +420,8 @@ theorem collective_threshold (b : ℕ) (A R : ℝ) (n : ℕ) :
     push_cast
     ring
 
+/-- The digit-sum difference between `A + R` and `A` over the window of length `N`
+at shift `h` is `b - 1` times the sum of their shift differences, plus the endpoint correction. -/
 theorem collective_digit_transfer (b : ℕ) (A R : ℝ) (h N : ℕ) :
     let e := fun n => shift b (A+R) n - shift b A n
     ∑ n ∈ range N, ((wordAt b 1 (A+R) (h+n) : ℝ) - wordAt b 1 A (h+n)) =
@@ -422,6 +430,8 @@ theorem collective_digit_transfer (b : ℕ) (A R : ℝ) (h N : ℕ) :
   rw [sum_sub_distrib, sum_sub_distrib, radix_digit_sum, radix_digit_sum]
   ring
 
+/-- The radix shift of the sum of `A` and the `Y i` is the fractional part
+of the sum of their individual shifts. -/
 theorem finite_collective_carry {ι : Type*} [Fintype ι] (b : ℕ) (A : ℝ)
     (Y : ι → ℝ) (n : ℕ) :
     let v := ∑ i, shift b (Y i) n
@@ -576,6 +586,8 @@ theorem ternary_lift_digit {q : ℤ} (hq : 0 < q) (old : ℤ) (j : ℤ) :
     ((old + j*q*old) / q) % 3 = (old / q + j*old) % 3 := by
   rw [show old + j*q*old = old + (j*old)*q by ring, Int.add_mul_ediv_right _ _ hq.ne']
 
+/-- If `old` is a unit modulo three, then for positive `q` at least one of the
+three lifts `old + j*q*old` has integer quotient by `q` congruent to two modulo three. -/
 theorem ternary_three_lifts_excluded (old : ℤ) {q : ℤ} (hq : 0 < q)
     (hu : old % 3 ≠ 0) :
     ∃ j : Fin 3, ((old + (j.val : ℤ)*q*old) / q) % 3 = 2 := by
@@ -602,8 +614,11 @@ open ArithmeticBalance (anchoredWalsh bitSign walsh)
 open HigherOrderTower (OrderNormal cyclicCount sparseQuadPerturb)
 open RadixPowerTower (zeroOrbitSubgroup zeroOrbitSubgroup_pow_eq)
 
-/-- With both margins fixed, the free endpoint cells are a complete test.
-The dimension is the number of independent scalar conditions. -/
+/-- Abstract linear-algebra interface for rational endpoint arrays with zero row
+and column sums. All entries vanish exactly when the cells with both endpoints
+nonzero vanish. The largest digit is `b`, so the radix is `b + 1`.
+The dimension `(b+1)^m * b^2` of the zero-margin space is recorded separately
+from the test on `H`. The instantiation with `wordFreq` is unformalized here. -/
 theorem endpoint_order_extension (b m : ℕ)
     (H : (Fin m → Fin (b+1)) → Fin (b+1) → Fin (b+1) → ℚ)
     (hrow : ∀ u a, ∑ c, H u a c = 0) (hcol : ∀ u c, ∑ a, H u a c = 0) :
@@ -621,8 +636,8 @@ theorem endpoint_order_extension (b m : ℕ)
   have ht : H u = fun _ _ => 0 := he.symm.trans (by rw [hfree, hz])
   exact congrFun (congrFun ht a) c
 
-/-- Under the order-k marginals, exactly the anchored Walsh tests
-are needed in the binary order extension. -/
+/-- For binary endpoint arrays with zero row and column sums, vanishing of all
+entries is equivalent to vanishing of all anchored Walsh coefficients. -/
 theorem walsh_order_extension {m : ℕ}
     (H : (Fin m → Fin 2) → Fin 2 → Fin 2 → ℚ)
     (hrow : ∀ u a, ∑ c, H u a c = 0) (hcol : ∀ u c, ∑ a, H u a c = 0) :
@@ -652,8 +667,9 @@ private theorem multiplier_template_order {L r : ℕ} (hL : 1 ≤ L)
       exact hlim v⟩
 
 set_option maxRecDepth 4096 in
-/-- The two templates are exact cyclic certificates. Their quadratically spaced
-perturbations fit in base 2^16 without a carry, including after scaling. -/
+/-- The irrational `X` and its multiple `5 * X` have exact binary orders two
+and three, respectively, by cyclic counts and the zero-orbit subgroup.
+The final inequalities bound `1499 + 1` and `5 * (1499 + 1)` by `2^16`. -/
 theorem binary_multiplier_five_witness :
     let u := sparseQuadPerturb (2^16)
     let X : ℝ := 1499/(2^16-1) + u
@@ -709,6 +725,8 @@ theorem reciprocal_prefix_step {d : ℕ → ℕ} (k A r : ℕ)
   field_simp
   ring
 
+/-- For an exponential clock of base `g + 1`, the next Stoneham denominator
+is the current one multiplied by `c * b^(s*g*(g+1)^k)`. -/
 theorem stoneham_den_step (b c s g k : ℕ) :
     stonehamDen b c s (g+1) (k+1) =
       (c * b^(s*g*(g+1)^k)) * stonehamDen b c s (g+1) k := by
@@ -749,8 +767,9 @@ theorem cross_radix_word_carry (B m n A d : ℕ) (hB : 0 < B) (hd : 0 < d) (x T 
     linarith
   rw [hcast, Int.floor_add_intCast, add_comm]
 
-/-- After cancellation of the factor 3^k, the base-three head of the
-binary Stoneham constant has denominator 2^(3^k), even if the tail carries. -/
+/-- Ternary shift identity for a head of the Stoneham form with parameters
+`(b, c, s, g) = (2, 3, 1, 3)`. When `n ≥ k`, the factor `3^k` cancels
+from the head denominator and the fractional part includes the scaled tail. -/
 theorem stoneham_23_ternary_split (x : ℝ) (k n A : ℕ) (hkn : k ≤ n)
     (P : ℝ) (hP : P = (A:ℝ)/((3:ℝ)^k * 2^(3^k : ℕ))) :
     shift 3 x n = Int.fract
@@ -830,6 +849,8 @@ theorem mixed_radix_carry (B : ℕ) (P P' T T' g : ℝ) (a : ℤ)
 noncomputable def factorialHead (N : ℕ) : ℝ :=
   (N.factorial : ℝ) * ∑ j ∈ range (N-1), 1 / (((j+2).factorial : ℝ)-1)
 
+/-- The next scaled factorial head is `N + 1` times the current head plus
+the integral and fractional parts of the entering scaled term. -/
 theorem factorial_head_step (N : ℕ) (hN : 2 ≤ N) :
     factorialHead (N+1) = (N+1:ℕ)*factorialHead N + 1 +
       1 / (((N+1).factorial : ℝ)-1) := by
@@ -848,6 +869,9 @@ theorem factorial_head_step (N : ℕ) (hN : 2 ≤ N) :
   push_cast
   ring
 
+/-- The factorial mixed-radix digit of any real `x` splits into a term from
+the scaled heads and carry corrections from the remainders. For the Erdős #68
+series, those remainders are its scaled tails. -/
 theorem factorial_digit_carry (x : ℝ) (N : ℕ) (hN : 2 ≤ N) :
     let P := factorialHead N
     let Q := factorialHead (N+1)
@@ -1082,6 +1106,7 @@ theorem quadratic_phase_difference (a b c x : ℝ) :
   dsimp
   ring
 
+/-- The third unit forward difference of a cubic is six times its cubic coefficient. -/
 theorem cubic_phase_difference (a b c d x : ℝ) :
     let P := fun t : ℝ => a*t^3+b*t^2+c*t+d
     P (x+3) - 3*P (x+2) + 3*P (x+1) - P x = 6*a := by
@@ -1101,6 +1126,8 @@ theorem quadratic_relation_visible_iff (b : ℕ) (hb : 2 ≤ b) :
     have := Nat.le_of_dvd hp hi
     omega
 
+/-- For radix at least two, the primitive cubic relation is visible precisely
+when the radix differs from three, by divisibility of its coefficient magnitudes. -/
 theorem cubic_relation_visible_iff (b : ℕ) (hb : 2 ≤ b) :
     (∀ i : Fin 4, ¬ b ∣ (![1,3,3,1] : Fin 4 → ℕ) i) ↔ b ≠ 3 := by
   constructor
@@ -1116,7 +1143,9 @@ theorem cubic_relation_visible_iff (b : ℕ) (hb : 2 ≤ b) :
     fin_cases i <;> exact absurd hi (by decide)
 
 /-- At width five the visible ternary cubic relations are integer
-multiples of the relation supported on offsets 0, 1, 3, and 4. -/
+multiples of the relation supported on offsets 0, 1, 3, and 4.
+The moment equations force `3 ∣ h₂`, so the second disjunct of `hv`
+is impossible and visibility forces `h₂ = 0`. -/
 theorem ternary_cubic_visible_relation (h₀ h₁ h₂ h₃ h₄ : ℤ)
     (m₀ : h₀+h₁+h₂+h₃+h₄ = 0)
     (m₁ : h₁+2*h₂+3*h₃+4*h₄ = 0)
@@ -1128,11 +1157,16 @@ theorem ternary_cubic_visible_relation (h₀ h₁ h₂ h₃ h₄ : ℤ)
   have hz : h₂ = 0 := hv.resolve_right (not_not_intro hm)
   exact ⟨h₄, by omega, by omega, hz, by omega, rfl⟩
 
-/-- The piecewise polynomial from the binary quadratic slice law. -/
+/-- Defines a piecewise quadratic by exact closed-form expressions. The companion
+paper proof identifies it with the rescaled width-four binary quadratic slice
+excess `4 * (P(0000) - 1/16)` after the digit relabeling
+(`Lean-supported paper proof`). -/
 noncomputable def quadraticFourExcess (τ : ℝ) : ℝ :=
   if τ ≤ 1/3 then 1/12-τ^2 else if τ ≤ 2/3 then 2*τ^2-2*τ+5/12
     else 1/12-(1-τ)^2
 
+/-- Characterizes the roots of `quadraticFourExcess` over all reals. For phases
+in `[0, 1)`, take only the roots in that interval. -/
 theorem binary_quadratic_exceptional_phases {τ : ℝ} :
     quadraticFourExcess τ = 0 ↔ τ^2 = 1/12 ∨ (1-τ)^2 = 1/12 := by
   have hl : τ^2 = 1/12 → τ < 1/3 := by
@@ -1171,15 +1205,20 @@ theorem binary_quadratic_exceptional_phases {τ : ℝ} :
         · linarith [hl hz]
         · linarith
 
-/-- At the small exceptional phase, the width-five marginal has a
-nonzero excess. Reflection gives the corresponding large-phase test. -/
+/-- Verifies the exact closed-form inequality `3*τ^2 - 2*τ + 1/4 ≠ 0`
+when `τ^2 = 1/12`. The companion paper proof identifies the polynomial
+with the rescaled excess of the width-five marginal at the smaller exceptional
+phase (`Lean-supported paper proof`). -/
 theorem binary_quadratic_five_obstruction {τ : ℝ} (hτ : τ^2 = 1/12) :
     3*τ^2-2*τ+1/4 ≠ 0 := by
   intro h
   have ht : τ = 1/4 := by nlinarith
   norm_num [ht] at hτ
 
-/-- The explicit ternary cubic chamber value at the algebraic witness. -/
+/-- Verifies that the exact expression `(67 - 162*δ + 108*δ^2)/1944`
+differs from `1/3^5` when `δ^2 = 1/2`. The companion paper proof identifies
+this expression with the ternary cubic chamber value at the algebraic witness
+(`Lean-supported paper proof`). -/
 theorem ternary_cubic_chamber_obstruction {δ : ℝ} (hδ : δ^2 = 1/2) :
     (67-162*δ+108*δ^2)/1944 ≠ 1/(3:ℝ)^5 := by
   intro h
@@ -1495,8 +1534,8 @@ end ExactLift
 
 section StonehamNumerators
 
-/-- After k terms (k positive), the binary Stoneham numerator is a unit
-at both protecting primes. -/
+/-- For the Stoneham parameters `(b, c, s, g) = (2, 3, 1, 3)`, the head
+after `k > 0` terms has a numerator congruent to one modulo eight and modulo three. -/
 theorem stoneham_23_prefix_numerator (k : ℕ) (hk : 0 < k) :
     ∃ A : ℕ, A % 8 = 1 ∧ A % 3 = 1 ∧
       (∑ j ∈ range k, 1/(stonehamDen 2 3 1 3 (j+1) : ℝ)) =
@@ -1529,8 +1568,10 @@ end StonehamNumerators
 
 section OrderLimits
 
-/-- Vanishing row and column errors and the free endpoint errors
-suffice for entrywise convergence, without assuming a longer-word law. -/
+/-- Abstract limit interface for a sequence of real endpoint arrays. If the
+row sums, column sums and cells with both endpoints nonzero tend to zero,
+then all entries tend to zero. The largest digit is `b`, so the radix
+is `b + 1`. The instantiation with `wordFreq` is unformalized here. -/
 theorem endpoint_order_extension_limit (b : ℕ)
     (H : ℕ → Fin (b+1) → Fin (b+1) → ℝ)
     (hrow : ∀ a, Tendsto (fun n => ∑ c, H n a c) atTop (𝓝 0))
@@ -1583,8 +1624,8 @@ end LambertCounter
 
 section StonehamApplication
 
-/-- The special numerator theorem applies directly to the real
-Stoneham constant defined in the repository. -/
+/-- Applies the special numerator theorem and ternary shift identity to
+`StonehamStatements.stoneham 2 3` with parameters `(b, c, s, g) = (2, 3, 1, 3)`. -/
 theorem stoneham_23_actual_ternary_split (k n : ℕ) (hk : 0 < k) (hkn : k ≤ n) :
     let P := ∑ j ∈ range k, 1/(stonehamDen 2 3 1 3 (j+1) : ℝ)
     let X := StonehamStatements.stoneham 2 3
@@ -1824,7 +1865,9 @@ private theorem chainLambert_le_half (b : ℕ) (hb : 2 ≤ b) (a : ℕ → ℕ)
   nlinarith [sq_nonneg (B-4)]
 
 /-- The mean digit proves simple nonnormality at radix at least three
-and for binary chains with initial period at least three. -/
+and for binary chains with initial period at least three. The Lean chain
+starts at `a 0`, corresponding to `a₁` in the paper. This Lean theorem makes
+no claim for the binary case `(b, a 0) = (2, 2)`. -/
 theorem lambert_chain_simply_nonnormal_of_radix_or_initial_period (b : ℕ) (hb : 2 ≤ b)
     (a : ℕ → ℕ) (ha : StrictMono a) (h0 : 2 ≤ a 0) (hd : ∀ j, a j ∣ a (j+1))
     (hlarge : 3 ≤ b ∨ 3 ≤ a 0) :
