@@ -1,14 +1,21 @@
 """Exact finite checks for the Phase 45 Markov and Bernoulli digit laws."""
 
+import ast
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import accumulate
 from math import lcm
+from pathlib import Path
+
+
+def require(condition, message="Exact replay check failed."):
+    if not condition:
+        raise AssertionError(message)
 
 
 def law(base, memory, rows, stationary, depth):
     """Cylinder masses in lexicographic order for depth at least memory."""
-    assert depth >= memory
+    require(depth >= memory)
     masses = list(stationary)
     for _ in range(memory, depth):
         masses = [mass * p for i, mass in enumerate(masses)
@@ -27,12 +34,12 @@ def graph_floor(base, rows):
         for state, target, factor in edges:
             revised[target] = min(revised[target], potential[state] * factor)
         potential = revised
-    assert all(potential[target] <= potential[state] * factor for state, target, factor in edges)
+    require(all(potential[target] <= potential[state] * factor for state, target, factor in edges))
     deterministic = {s: target for s, target, factor in edges if factor == base}
     for state in deterministic:
         seen = set()
         while state in deterministic:
-            assert state not in seen
+            require(state not in seen)
             seen.add(state)
             state = deterministic[state]
     return min(potential)
@@ -49,7 +56,7 @@ def support_endpoint(base, rows, state, largest):
         value += place * digit
         state = (base * state + digit) % len(rows)
     old_value, old_place = seen[state]
-    return old_value + (value - old_value) / (1 - place / old_place)
+    return old_value + Q(value - old_value, 1 - Q(place, old_place))
 
 
 def policy_values(graph, policy):
@@ -67,8 +74,8 @@ def policy_values(graph, policy):
                 reward, discount, _ = graph[member][policy[member]]
                 total += weight * reward
                 weight *= discount
-            assert weight < 1
-            values[node] = total / (1 - weight)
+            require(weight < 1)
+            values[node] = Q(total, 1 - weight)
         for member in reversed(path):
             if member not in values:
                 reward, discount, successor = graph[member][policy[member]]
@@ -81,7 +88,7 @@ def extremum(base, memory, rows, stationary, largest):
     cutoff = graph_floor(base, rows) * Q(1, base)
     choose = max if largest else min
     graph = {}
-    pending = [(state, scale / mass) for state, mass in enumerate(stationary) if mass]
+    pending = [(state, Q(scale, mass)) for state, mass in enumerate(stationary) if mass]
     while pending:
         node = pending.pop()
         if node in graph:
@@ -95,7 +102,7 @@ def extremum(base, memory, rows, stationary, largest):
         for digit, (p, lower) in enumerate(zip(rows[state], accumulate(rows[state], initial=Q(0)))):
             reward = lower - slope * Q(digit, base)
             if p:
-                successor = (base * state + digit) % len(rows), slope / (base * p)
+                successor = (base * state + digit) % len(rows), Q(slope, base * p)
                 pending.append(successor)
             else:
                 successor = None
@@ -121,7 +128,7 @@ def extremum(base, memory, rows, stationary, largest):
     for state, (mass, lower) in enumerate(zip(stationary, accumulate(stationary, initial=Q(0)))):
         intercept = lower - state * scale
         if mass:
-            outcomes.append(intercept + mass * values[(state, scale / mass)])
+            outcomes.append(intercept + mass * values[(state, Q(scale, mass))])
         else:
             outcomes.append(intercept - int(not largest) * scale)
     return choose(outcomes)
@@ -135,7 +142,7 @@ def conditional_cdf(base, rows, state, x):
         node = state, x
         if node in seen:
             old_value, old_weight = seen[node]
-            return old_value + (value - old_value) / (1 - weight / old_weight)
+            return old_value + Q(value - old_value, 1 - Q(weight, old_weight))
         seen[node] = value, weight
         digit = (base * x) // 1
         value += weight * sum(rows[state][:digit])
@@ -156,10 +163,10 @@ def stationary_cdf_error(base, rows, stationary, x):
 def check_stationarity(base, rows, stationary):
     incoming = [Q(0)] * len(rows)
     for state, row in enumerate(rows):
-        assert sum(row) == 1 and min(row) >= 0
+        require(sum(row) == 1 and min(row) >= 0)
         for digit, p in enumerate(row):
             incoming[(base * state + digit) % len(rows)] += stationary[state] * p
-    assert sum(stationary) == 1 and incoming == stationary
+    require(sum(stationary) == 1 and incoming == stationary)
 
 
 def grid_cdf(masses):
@@ -169,8 +176,8 @@ def grid_cdf(masses):
 def check_grid_extrema(cdf, low, high):
     size = len(cdf) - 1
     values = [mass - Q(i, size) for i, mass in enumerate(cdf)]
-    assert min(values) - Q(1, size) <= low <= min(values)
-    assert max(values) <= high <= max(values) + Q(1, size)
+    require(min(values) - Q(1, size) <= low <= min(values))
+    require(max(values) <= high <= max(values) + Q(1, size))
 
 
 def check_euler_stage(base, depth, masses):
@@ -183,7 +190,7 @@ def check_euler_stage(base, depth, masses):
     for word, mass in enumerate(masses):
         count = (1 << depth) * vertices * base * common * (
             (1 - uniform_mix) * mass + uniform_mix * Q(1, len(masses)))
-        assert count.denominator == 1 and count > 0
+        require(count.denominator == 1 and count > 0)
         expected[word] = int(count)
         edges[word // base].extend([word] * int(count))
     stack, reversed_edges = [(0, None)], []
@@ -203,7 +210,7 @@ def check_euler_stage(base, depth, masses):
         for offset in range(depth):
             word = base * word + digits[(start + offset) % len(digits)]
         observed[word] += 1
-    assert observed == expected
+    require(observed == expected)
 
 
 def check_markov_examples():
@@ -216,7 +223,7 @@ def check_markov_examples():
             rows[digit * (count // base)] = tuple(Q(int(d == emitted)) for d in range(base))
         stationary = [Q(1, count)] * count
         check_stationarity(base, rows, stationary)
-        assert law(base, memory, rows, stationary, memory + 1)[0] == 0
+        require(law(base, memory, rows, stationary, memory + 1)[0] == 0)
         high = (1 - Q(2, base ** 2)) * Q(1, count)
         last = base - 1
         low_state = 0 if base == 2 else last * (count // base)
@@ -224,25 +231,25 @@ def check_markov_examples():
         low = -(last + least_tail) * Q(1, base * count)
         hi_x = (Q(count, base) + Q(2, base ** 2)) * Q(1, count)
         lo_x = (low_state + (last + least_tail) * Q(1, base)) * Q(1, count)
-        assert stationary_cdf_error(base, rows, stationary, hi_x) == high
-        assert stationary_cdf_error(base, rows, stationary, lo_x) == low
-        assert extremum(base, memory, rows, stationary, True) == high
-        assert extremum(base, memory, rows, stationary, False) == low
+        require(stationary_cdf_error(base, rows, stationary, hi_x) == high)
+        require(stationary_cdf_error(base, rows, stationary, lo_x) == low)
+        require(extremum(base, memory, rows, stationary, True) == high)
+        require(extremum(base, memory, rows, stationary, False) == low)
         check_grid_extrema(grid_cdf(law(base, memory, rows, stationary, memory + 3)), low, high)
         if (base, memory) == (2, 2):
-            assert high - low == Q(15, 56)
+            require(high - low == Q(15, 56))
             check_euler_stage(base, 3, law(base, memory, rows, stationary, 3))
         print(f"base {base}, order {memory}: discrepancy {high - low}")
 
     rows = [(Q(0), Q(1)), (Q(1, 3), Q(2, 3)), (Q(1), Q(0)), (Q(1, 2), Q(1, 2))]
     stationary = [Q(weight, 13) for weight in (3, 3, 3, 4)]
     check_stationarity(2, rows, stationary)
-    assert graph_floor(2, rows) == Q(2, 3)
+    require(graph_floor(2, rows) == Q(2, 3))
     low = extremum(2, 2, rows, stationary, False)
     high = extremum(2, 2, rows, stationary, True)
-    assert low == stationary_cdf_error(2, rows, stationary, Q(1, 7)) == -Q(1, 7)
-    assert high == stationary_cdf_error(2, rows, stationary, Q(5, 8)) == Q(7, 104)
-    assert high - low == Q(153, 728)
+    require(low == stationary_cdf_error(2, rows, stationary, Q(1, 7)) == -Q(1, 7))
+    require(high == stationary_cdf_error(2, rows, stationary, Q(5, 8)) == Q(7, 104))
+    require(high - low == Q(153, 728))
     check_grid_extrema(grid_cdf(law(2, 2, rows, stationary, 11)), low, high)
     print(f"subcritical edge 01 to 10: extrema {low} and {high}, discrepancy {high - low}")
 
@@ -257,7 +264,7 @@ def bernoulli_prefix(p, depth, slope=Q(1)):
         if digit:
             lower += mass * p
         mass *= probabilities[digit]
-        slope /= 2 * probabilities[digit]
+        slope = Q(slope, 2 * probabilities[digit])
     return digits, lower, mass, slope
 
 
@@ -273,34 +280,44 @@ def check_bernoulli():
             values = [mass - slope * Q(i, size) for i, mass in enumerate(cdf)]
             branch_maxima = max(values[:size // 2 + 1]), max(values[size // 2:])
             preferred = int(slope < threshold)
-            assert branch_maxima[preferred] > branch_maxima[1 - preferred] + slope * Q(1, size)
+            require(branch_maxima[preferred] > branch_maxima[1 - preferred] + slope * Q(1, size))
         for tail in (Q(0), Q(1, 8), Q(2, 3), Q(1)):
             left, right = (1 + tail) * Q(1, 4), (2 + tail) * Q(1, 4)
             cdf_left = conditional_cdf(2, [(p, q)], 0, left)
             cdf_right = conditional_cdf(2, [(p, q)], 0, right)
-            assert cdf_right - cdf_left == threshold * (right - left)
+            require(cdf_right - cdf_left == threshold * (right - left))
 
         digits, lower, mass, slope = bernoulli_prefix(p, 100)
         index = 0
         for digit in digits:
             index = 2 * index + digit
         prefix_x = Q(index, 2 ** len(digits))
-        assert conditional_cdf(2, [(p, q)], 0, prefix_x) == lower
-        assert mass * slope == Q(1, 2 ** len(digits))
-        assert threshold * Q(1, 2) / p < slope < threshold * Q(1, 2) / q
+        require(conditional_cdf(2, [(p, q)], 0, prefix_x) == lower)
+        require(mass * slope == Q(1, 2 ** len(digits)))
+        require(Q(threshold, 2 * p) < slope < Q(threshold, 2 * q))
         width = Q(1, 2 ** len(digits))
         hi = lower + mass - prefix_x
         lo = max(lower - prefix_x, hi - width)
         grid_high = max(value - Q(i, size) for i, value in enumerate(cdf))
-        assert grid_high <= hi and lo <= grid_high + Q(1, size)
+        require(grid_high <= hi and lo <= grid_high + Q(1, size))
         places = 10 ** 12
         left = (lo * places) // 1
         right = -((-hi * places) // 1)
-        assert right == left + 1
+        require(right == left + 1)
         print(f"binary Bernoulli p={p}: discrepancy in [{left}/{places}, {right}/{places}]")
 
 
+def audit_arithmetic():
+    for node in ast.walk(ast.parse(Path(__file__).read_text(encoding="utf-8"))):
+        require(not isinstance(node, ast.Div), "Use explicit Fraction division.")
+        if isinstance(node, ast.Constant):
+            require(isinstance(node.value, (int, str, type(None))), "Inexact literal.")
+        if isinstance(node, ast.Name):
+            require(node.id not in {"float", "complex", "eval", "exec"}, "Inexact operation.")
+
+
 if __name__ == "__main__":
+    audit_arithmetic()
     check_markov_examples()
     check_bernoulli()
     print("Phase 45 wildcard finite checks passed.")

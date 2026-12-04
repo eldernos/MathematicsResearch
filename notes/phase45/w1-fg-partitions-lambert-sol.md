@@ -1,6 +1,8 @@
 # Phase 45 · Arithmetic partitions and first-order Lambert laws
 
-The elementary twisted bank now has maximum cofactor \(O((\log p)^6\log\log p)\), and its disjoint allocation yields a positive dyadic partition of the native log-two atoms with deadline \(O(N(\log N)^6(\log\log N)^4)\). Factorial clocks yield a carry-isolated irrational family of perturbed factorial reciprocals and a separate Liouville family with computable frequencies of every fixed base-\(b\) word. For the ordinary Lambert value \(E(4)\), combining two inherited arithmetic inputs gives a small strict improvement in the binary bounds. For the critical squarefree and signed values, the results are exact reductions and limitations on specified observables. The critical carry sign and the first open signed stretches remain open.
+The single-colour elementary twisted bank has maximum cofactor \(O((\log p)^6\log\log p)\). The partition schedule uses \(C=2+\operatorname{bitlen}(r)=\Theta(\log\log p)\) colours, where \(r=2\operatorname{bitlen}(p)+2\). The resulting cofactor scale is \(O((\log p)^6(\log\log p)^4)\), yielding a positive dyadic partition of the native log-two atoms with asymptotic deadline \(O(N(\log N)^6(\log\log N)^4)\). The explicit stage ratio is \(R=2^{2^{255}}\), with primes below \(2^{255}\) treated as exceptional. Set \(B_N=\operatorname{bitlen}(RN)\) and \(s_N=\operatorname{bitlen}(B_N)\). The explicit deadline bound is \(R^2N\) until \(2^{59}B_N^6s_N^4>R\), when the ordinary-bank term takes over. This saves one power of \(\log\log N\) within the elementary family at the cost of a larger stage ratio than GF-323 requires. The analytic GF-287 deadline remains the best overall.
+
+Factorial clocks yield a carry-isolated irrational family of perturbed factorial reciprocals and a separate Liouville family with computable frequencies of every fixed base-\(b\) word. For the ordinary Lambert value \(E(4)\), combining two inherited arithmetic inputs gives a small strict improvement in the binary bounds. For the critical squarefree and signed values, the results are exact reductions and limitations on specified observables. The critical carry sign and the first open signed stretches remain open.
 
 Cross-provider AI review is not independent human peer review. The infinite deductions below are **Paper proof** or **Conditional** as marked. The [standalone replay](../../scripts/phase45_fg_partitions_lambert_sol.py) supplies a **Finite certificate** for its explicit inequalities and finite instances. The foundations are [GF-287 and GF-323–331](../../docs/registry/GF.toml), the [Phase 44 proof](../phase44/w1-partitions-lambert-sol.md), and the candidate manuscripts on [positive partitions](../../papers/candidate-h-positive-partitions-v2/paper.tex) and [signed Lambert values](../../papers/candidate-a-signed-lambert-v2/paper.tex).
 
@@ -31,7 +33,7 @@ The nonzero integers \(kZ_k\) lie in a single residue class and in \((-Xp\delta,
 
 For the explicit parameters let \(s=\operatorname{bitlen}(b)\). Then \(r\le3b,\ C\le4s,\ l\le57+9s\le16s\) for \(s\ge9\). Also \(\log_2(rX)\le58+10s\le b-2\) by \(b\ge2^{s-1}\), so \(rX<p\). The size requirement holds since \(2^{36}\cdot9\cdot16<2^{50}\). The other inequalities follow from \(b\ge256\) and the displayed \(X\). ∎
 
-With \(C=1\) the maximum \(rX\) is smaller than the GF-323 upper scale by a factor of order \(\log\log p\). The result uses the broad array \((X/32,rX]\). Joint encoding saves the logarithm previously spent on controlling shifts individually. The \(C^3\) cost comes from a \(1/C\) share of the prime arrays and a \(1/C^2\) energy tolerance to keep the divisor count below that share.
+The broad array \((X/32,rX]\) has maximum cofactor \(rX=O(C^3(\log p)^6\log\log p)\). With \(C=1\) this is smaller than the single-colour GF-323 upper scale by a factor of order \(\log\log p\). Joint encoding saves the logarithm previously spent on controlling shifts individually. The \(C^3\) cost comes from a \(1/C\) share of the prime arrays and a \(1/C^2\) energy tolerance to keep the divisor count below that share.
 
 ## F2 · Disjoint scheduling and the local information bottleneck
 
@@ -41,7 +43,7 @@ With \(C=1\) the maximum \(rX\) is smaller than the GF-323 upper scale by a fact
  M_N \le RN\max\{R,\,2^{59}B_N^6s_N^4\}.
 \]
 
-Here \(M_N\) is the largest index in a group meeting \([1,N]\).
+Here \(M_N\) is the largest index in a group meeting \([1,N]\). GF-323 uses an exceptional-prime cutoff of \(2^{85}\) and gives a sufficient stage ratio above \(2^{2^{85}}\). [GF-323 deadline and cutoff](../phase44/w1-partitions-lambert-sol.md)
 
 *Proof.* Use cutoffs \(T_i=R^i\) and seed stage \(i\ge0\) with every unused index through \(T_i\). Process odd primes in decreasing order, and at each prime descend from the largest present primary power to \(p\). All such powers \(q=p^e\) are at most \(T_i\). At an ordinary prime \(p\ge P\), take \(F=q2^v\) with the least \(v\ge0\) such that \(F>T_i\). Then \(F\le2T_i\). Set \(C=2+\operatorname{bitlen}(r)\) and use the color \(i\bmod C\) from Theorem 2. Helper indices \(Fm\) have largest odd prime \(p\), with valuation \(e\), since \(m<p\). Multiplication of a helper atom by \(q\) gives \(2^{-v}(2^{-F})^m/m\) modulo \(p\). Full coverage cancels the current residue of the scaled group and lowers its pole depth by one. Other prime powers in offered indices divide \(m<p\le T_i\). These facts give the descent invariant even when the helper creates new lower-prime poles.
 
@@ -145,7 +147,8 @@ At level zero \(0<\mathcal T_jF<2\), so \(c_j=1\). At level two \(c_j=0\). At le
 
 \[
  0.023688991226154\le f_1^-\le f_1^+\le0.669557212045131,
- \qquad D^+\le0.873994035095498 .
+ \qquad D^+\le\frac{40323763451149019791161558151}{46137344000000000000000000000}
+ \le0.8739940350954971 .
 \]
 
 The arithmetic inputs used here are the inherited width-12 occupancy lower bound \(O=0.930136115537\), the upper raw mean \(\rho=1.339114424099/2\), and the Phase 40 immediate and strict carry credits \(I=0.000000000004369287\), \(\Delta=0.000000000000195778464\). All are in the binary clock. [Euler mean and occupancy](../phase42/w1-lambert-astra.md#4-ordinary-raw-cost-discrepancy-and-high-plateaux-e3e4) · [Carry credits](../phase40/w1-ordinary-lambert-sol.md#13-exact-packing-constants)
@@ -158,7 +161,7 @@ If there is no \(h\)-chain the arc excludes at least \(1/h\). For \(r\ge2\) ther
 
 An arc shorter than \(9/32\) has gap at least \(\ell+\min(1/5,s)\). A wrapping arc has one side shorter than \(1/4\) and loses the transition on that side. A nonwrapping arc loses \(1/5\) if it has no five-chain. If it has a five-chain, the first hit is within \(\ell/15\) of the center integer. An arc crossing \(1/2\) would then need length at least \(1/2-\ell/15\), which is impossible for \(\ell<9/32\). Thus all hits have the same leading digit and the arc excludes at least probability \(s\) of the other digit.
 
-For each \((r,h)\) take the smaller of the radial rate and the applicable no-chain exclusion (the larger of the two latter bounds for \(r\ge2\)). At each length take the strongest eligible test. The minimum gap \(\ell+\text{exclusion}\) occurs at zero or a test expiration because the bounds have slope one in between. Arc complements give the other discrepancy direction. The exact replay checks all these rational endpoints, including strict expiration at equality. This combines the existing strict credit with the tighter mean enclosure. Its improvement in \(D^+\) is below \(10^{-12}\); it establishes no carry sign or base-4 uniformity. [Inherited arc geometry](../phase40/w1-ordinary-lambert-sol.md#21-stationary-transfer)
+For each \((r,h)\) take the smaller of the radial rate and the applicable no-chain exclusion (the larger of the two latter bounds for \(r\ge2\)). At each length take the strongest eligible test. The minimum gap \(\ell+\text{exclusion}\) occurs at zero or a test expiration because the bounds have slope one in between. Arc complements give the other discrepancy direction. The exact replay checks all these rational endpoints, including strict expiration at equality, and gives the minimum gap \((1-2^{-38})/32+4s\). With the same tests and mean enclosure, including the strict credit increases the minimum gap by exactly \(4\Delta/11\), about \(7.1\cdot10^{-14}\). The displayed bound rounds the exact discrepancy upper bound upward. [Inherited arc geometry](../phase40/w1-ordinary-lambert-sol.md#21-stationary-transfer)
 
 ## G3 · A scalar test and what spectral magnitude cannot certify
 
@@ -211,4 +214,4 @@ Write \(R_w\) and \(D_w\) for the raw and completed packed residues, with \(D_w\
 - Extend the finite flux telescopes in [ArithmeticBalance](../../NormalityChecker/ArithmeticBalance.lean) with the explicit terminal term, the two bounded-displacement models, and the exact sawtooth prefix identity. The signed phase certificate uses outward rational intervals and needs no trigonometric evaluation.
 - Formalize the packet binary popcount and the two-slice shift bound in Theorem 13 and Barrier 14. The de Bruijn cycle samples verify selected finite sizes; the Euler construction supplies the general existence proof.
 
-Run the [verifier](../../scripts/phase45_fg_partitions_lambert_sol.py) with Python 3. The finite replay checks bank inequalities blockwise, sign-code and subset-sum examples, a disjoint small-prime prefix partition, the factorial constructions and carry identities, the ordinary discrepancy computation with its quoted inputs, and finite signed and collision certificates. It cannot certify the asymptotic arithmetic inputs by finite sampling. No new Lean declaration or benchmark change is claimed.
+Run the [verifier](../../scripts/phase45_fg_partitions_lambert_sol.py) with Python 3. The finite replay checks the bank inequalities for block endpoints with \(9\le\operatorname{bitlen}(b)\le256\), including the first ordinary bit length \(b=256\), and compares exponents at the exceptional cutoff. The descent replay uses primes below 64 and cutoffs at most 64. The replay also checks the factorial constructions, the ordinary discrepancy bound with its quoted inputs, and finite instances of the flux identities and collision bounds in Lemma 8 and Barrier 14. The arbitrary-size bank inequalities, disjoint schedule and infinite flux and collision arguments use the paper proofs above.

@@ -10,12 +10,17 @@ from math import factorial
 from pathlib import Path
 
 
+def require(condition, message="Exact replay check failed."):
+    if not condition:
+        raise AssertionError(message)
+
+
 def floor(value):
     return value.numerator // value.denominator
 
 
 def v_p(n, p):
-    assert n > 0 and p > 1
+    require(n > 0 and p > 1)
     count = 0
     while n % p == 0:
         n //= p
@@ -42,35 +47,42 @@ def subset_witnesses(values, p):
 
 
 def check_bank():
-    assert 16 * 17**16 < 2**8 * 15**16
-    assert 2**36 * 9 * 16 < 2**50
-    assert 2 * 3 * 4**3 * 2**50 < 2**59
-    assert 4 * 20 * 2**10 < 2**18
-    assert F(2, 3) * (2**20 - 2) - (2**10 + 1) > 2**19
+    require(16 * 17**16 < 2**8 * 15**16)
+    require(2**36 * 9 * 16 < 2**50)
+    require(2 * 3 * 4**3 * 2**50 < 2**59)
+    require(4 * 20 * 2**10 < 2**18)
+    require(F(2, 3) * (2**20 - 2) - (2**10 + 1) > 2**19)
+    exceptional_cutoff = 1 << 255
+    require((exceptional_cutoff - 1).bit_length() == 255)
+    require(exceptional_cutoff.bit_length() == 256)
+    # R=2**exceptional_cutoff. Compare exponents without constructing R.
+    first_deadline_bits = exceptional_cutoff + 1  # bitlen(R*1)
+    ordinary_factor = 2**59 * first_deadline_bits**6 * first_deadline_bits.bit_length()**4
+    require(ordinary_factor.bit_length() <= exceptional_cutoff)  # R dominates at N=1.
     # Check the monotone bounds blockwise in bit length, without forming 2**b.
     for s in range(9, 257):
-        assert 57 + 9 * s <= 16 * s
-        assert 58 + 10 * s <= (1 << (s - 1)) - 2
+        require(57 + 9 * s <= 16 * s)
+        require(58 + 10 * s <= (1 << (s - 1)) - 2)
         for b in (1 << (s - 1), (1 << s) - 1):
             r = 2 * b + 2
             for colors in (1, 2 + r.bit_length()):
                 x = (1 << 50) * b**5 * colors**3 * s
-                assert x >= max(2**20, 512 * b * colors)
-                assert x > 32 * r and (r * x).bit_length() < b
-                assert x >= 2**36 * b**3 * colors**3 * r**2 * x.bit_length()
+                require(x >= max(2**20, 512 * b * colors))
+                require(x > 32 * r and (r * x).bit_length() < b)
+                require(x >= 2**36 * b**3 * colors**3 * r**2 * x.bit_length())
                 delta = F(1, 1024 * b * colors)
                 mean_energy = F(8 * colors * r**2 * b * x.bit_length(), x)
-                assert mean_energy <= delta**2 * F(1, 8192)
+                require(mean_energy <= delta**2 * F(1, 8192))
                 divisor_count = (2 * x * delta + 1) * 4 * b
-                assert divisor_count <= F(x, 64 * colors)
-                assert r < 1 << (2 + r.bit_length())
+                require(divisor_count <= F(x, 64 * colors))
+                require(r < 1 << (2 + r.bit_length()))
 
     # Replay the collision map and trimmed congruence on small fields.
     for p in (3, 5, 7, 11):
         r = 2 * p.bit_length() + 2
         delta = F(1, 4)
         z = [F(0)] + [F(j, 1024 * r**2) for j in range(1, r + 1)]
-        assert sum(value**2 for value in z) <= delta**2 * F(1, 4096)
+        require(sum(value**2 for value in z) <= delta**2 * F(1, 4096))
         for ratio in range(1, p):
             powers = [pow(ratio, j, p) for j in range(r + 1)]
             seen = {}
@@ -88,27 +100,27 @@ def check_bank():
                     difference = tuple((a - b) // 2 for a, b in zip(signs, seen[key]))
                     shift = next(i for i, coefficient in enumerate(difference) if coefficient)
                     witness = difference[shift:]
-                    assert abs(sum(c * value for c, value in zip(witness, z))) < delta * F(1, 2)
+                    require(abs(sum(c * value for c, value in zip(witness, z))) < delta * F(1, 2))
                 seen[key] = signs
-            assert 2 * good >= 1 << (r + 1)
-            assert witness is not None
-            assert sum(c * y for c, y in zip(witness, powers)) % p == 0
+            require(2 * good >= 1 << (r + 1))
+            require(witness is not None)
+            require(sum(c * y for c, y in zip(witness, powers)) % p == 0)
             k, t = p + 1, p - 1
             normalized = [t * pow(k, -1, p) * y % p for y in powers]
             extrapolate = -witness[0] * sum(c * y for c, y in zip(witness[1:], normalized[1:]))
-            assert k * extrapolate % p == t
+            require(k * extrapolate % p == t)
 
-    assert [floor(x + F(1, 2)) for x in (F(-3, 2), F(-1, 2), F(1, 2), F(3, 2))] == [-1, 0, 1, 2]
+    require([floor(x + F(1, 2)) for x in (F(-3, 2), F(-1, 2), F(1, 2), F(3, 2))] == [-1, 0, 1, 2])
     # Illustrative finite banks at smaller parameters than the sufficient theorem.
     for p in (101, 127, 211):
         entries = [k * j for k in (7, 11, 13) for j in range(1, 7)]
-        assert len(entries) == len(set(entries)) and max(entries) < p
+        require(len(entries) == len(set(entries)) and max(entries) < p)
         for twist in range(1, p):
             values = [pow(twist, m, p) * pow(m, -1, p) % p for m in entries]
             witnesses = subset_witnesses(values, p)
-            assert len(witnesses) == p
-            assert all(sum(values[i] for i in mask) % p == target
-                       for target, mask in witnesses.items())
+            require(len(witnesses) == p)
+            require(all(sum(values[i] for i in mask) % p == target
+                       for target, mask in witnesses.items()))
     print("Bank constants, trimmed relations, and finite coverage passed.")
 
 
@@ -116,7 +128,7 @@ def scaled_residue(indices, p, depth, modulus):
     residue = 0
     for n in indices:
         valuation = v_p(n, p)
-        assert valuation <= depth
+        require(valuation <= depth)
         unit = (n // p**valuation) * pow(2, n, modulus) % modulus
         residue += p**(depth - valuation) * pow(unit, -1, modulus)
     return residue % modulus
@@ -124,13 +136,13 @@ def scaled_residue(indices, p, depth, modulus):
 
 def check_deadline():
     p_cutoff = 1 << 255
-    assert len(subset_witnesses([pow(2, j, 127) for j in range(7)], 127)) == 127
+    require(len(subset_witnesses([pow(2, j, 127) for j in range(7)], 127)) == 127)
     for p in (3, 5, 7, 31, 127, p_cutoff - 1):
         # Check disjoint lift ranges in the exponent, with no materialization of R.
         for first_lift in (1, 2, 9):
-            assert first_lift + p - 2 < first_lift + p_cutoff
+            require(first_lift + p - 2 < first_lift + p_cutoff)
         b = p.bit_length()
-        assert p <= 1 << b and 1 << (b - 1) < p
+        require(p <= 1 << b and 1 << (b - 1) < p)
 
     # Check the ordinary-label uniqueness with distinct primes and colored stages.
     cofactors = primes(89)[8:]
@@ -141,7 +153,7 @@ def check_deadline():
             for j in range(1, r + 1):
                 # Quotient labels suffice for this collision check.
                 helper = p**depth * (1 << (stage + 1)) * k * j
-                assert helper not in helper_indices
+                require(helper not in helper_indices)
                 helper_indices.add(helper)
 
     # Replay descent using small cutoffs and enough extra lifts to separate banks.
@@ -164,28 +176,28 @@ def check_deadline():
                 common_depth = max(depth, max((v_p(n, p) for n in stage), default=0))
                 scale = p**(common_depth - depth)
                 field_value = scaled_residue(stage, p, common_depth, p * scale)
-                assert field_value % scale == 0
+                require(field_value % scale == 0)
                 lift = max((cutoff // q).bit_length(), next_lift[p, q])
                 next_lift[p, q] = lift + p - 1
                 helpers = [q << e for e in range(lift, lift + p - 1)]
-                assert min(helpers) > cutoff and not offered.intersection(helpers)
-                assert max(helpers) <= (2 * cutoff) << (lift + p - 2)
+                require(min(helpers) > cutoff and not offered.intersection(helpers))
+                require(max(helpers) <= (2 * cutoff) << (lift + p - 2))
                 offered.update(helpers)
                 values = [scaled_residue([n], p, depth, p) for n in helpers]
                 witnesses = subset_witnesses(values, p)
-                assert len(witnesses) == p
+                require(len(witnesses) == p)
                 target = -(field_value // scale) % p
                 stage.update(helpers[i] for i in witnesses[target])
-                assert scaled_residue(stage, p, common_depth, p * scale) == 0
+                require(scaled_residue(stage, p, common_depth, p * scale) == 0)
         for p in sample_primes:
             depth = max((v_p(n, p) for n in stage), default=0)
             if depth:
-                assert scaled_residue(stage, p, depth, p**depth) == 0
-        assert not used.intersection(stage)
+                require(scaled_residue(stage, p, depth, p**depth) == 0)
+        require(not used.intersection(stage))
         used.update(stage)
         closing.update({n: max(stage) for n in stage})
-        assert all(n in used for n in range(1, cutoff + 1))
-    assert max(closing[n] for n in range(1, 65)) == max(used)
+        require(all(n in used for n in range(1, cutoff + 1)))
+    require(max(closing[n] for n in range(1, 65)) == max(used))
     print("Disjoint banks and prime-power deadline descent passed through 64.")
 
 
@@ -194,7 +206,7 @@ def digits_of(n, base, width):
     for _ in range(width):
         n, digit = divmod(n, base)
         digits.append(digit)
-    assert n == 0
+    require(n == 0)
     return tuple(reversed(digits))
 
 
@@ -229,42 +241,42 @@ def check_factorials():
         for n in range(3, 7):
             t, t_next = factorial(n), factorial(n + 1)
             scale = base**t
-            assert partial == F(numerator, scale - 1) < F(1, 16)
-            assert numerator + 1 < scale - 1
+            require(partial == F(numerator, scale - 1) < F(1, 16))
+            require(numerator + 1 < scale - 1)
             repeated = tuple(digits_of(numerator, base, t)) * (n + 1)
             geometric = (base**t_next - 1) // (scale - 1)
             new_numerator = 1 + numerator * geometric
             updated = digits_of(new_numerator, base, t_next)
             changed = [i for i, (a, b) in enumerate(zip(repeated, updated)) if a != b]
             trailing = v_p(numerator + 1, base)
-            assert changed == list(range(t_next - trailing - 1, t_next))
+            require(changed == list(range(t_next - trailing - 1, t_next)))
             if n >= 4:
-                assert trailing + 1 <= factorial(n - 1)
+                require(trailing + 1 <= factorial(n - 1))
             if base == 2:
-                assert updated.count(1) - repeated.count(1) == 1 - trailing
+                require(updated.count(1) - repeated.count(1) == 1 - trailing)
             # Check the stable rational prefix and strict Liouville tail estimate.
             new_term = F(1, base**t_next - 1)
-            assert 0 < new_term < F(4, base**t_next)
-            assert prefix_value(partial, scale) == prefix_value(partial + new_term, scale)
+            require(0 < new_term < F(4, base**t_next))
+            require(prefix_value(partial, scale) == prefix_value(partial + new_term, scale))
             partial += new_term
             numerator = new_numerator
 
     limiting_partial = F(1, 6) + sum(F(1 - v_p(n - 1, 2), factorial(n + 1))
                                      for n in range(3, 64))
     tail = F(10, factorial(65)) + F(1, 2048)
-    assert F(173, 1000) < limiting_partial - tail
-    assert limiting_partial + tail < F(175, 1000)
+    require(F(173, 1000) < limiting_partial - tail)
+    require(limiting_partial + tail < F(175, 1000))
     for n in range(4, 100):
-        assert F(factorial(n - 1), factorial(n + 1)) == F(1, n) - F(1, n + 1)
+        require(F(factorial(n - 1), factorial(n + 1)) == F(1, n) - F(1, n + 1))
 
     # The first full shifted cluster and a small exact absorption instance.
     first = tuple(factorial(n) - 1 for n in range(3, 7))
-    assert first == (5, 23, 119, 719)
+    require(first == (5, 23, 119, 719))
     cluster_product = 5 * 23 * 119 * 719
     first_absorption = 6 + cluster_product
     next_cluster = 9 * first_absorption
-    assert all(cluster_product % d == 0 for d in first)
-    assert cluster_product <= first_absorption < next_cluster
+    require(all(cluster_product % d == 0 for d in first))
+    require(cluster_product <= first_absorption < next_cluster)
     partial = F(0)
     previous = None
     for n in range(2, 33):
@@ -272,24 +284,24 @@ def check_factorials():
         if n >= 23:
             scale = factorial(n)
             scaled = scale * partial
-            assert scaled.denominator == 1
+            require(scaled.denominator == 1)
             tail = scale * sum(F(1, factorial(m)) for m in range(n + 1, n + 12))
-            assert 0 < tail < F(2, n) < 1
+            require(0 < tail < F(2, n) < 1)
             if previous is not None:
-                assert scaled - n * previous == 1
+                require(scaled - n * previous == 1)
             previous = scaled
-    assert [n for n in range(2, 5) if (factorial(n) - 1) % 5 == 0] == [3]
+    require([n for n in range(2, 5) if (factorial(n) - 1) % 5 == 0] == [3])
     for p in primes(61)[2:]:
-        assert (factorial(p - 2) - 1) % p == 0
+        require((factorial(p - 2) - 1) % p == 0)
     for n in range(2, 100):
         difference = F(1, factorial(n) - 1) - F(1, factorial(n) + 1)
         next_difference = F(2, factorial(n + 1)**2 - 1)
-        assert difference == F(2, factorial(n)**2 - 1)
-        assert next_difference <= difference * F(1, (n + 1)**2) <= difference * F(1, 9)
+        require(difference == F(2, factorial(n)**2 - 1))
+        require(next_difference <= difference * F(1, (n + 1)**2) <= difference * F(1, 9))
     prefix_index, prefix_sum = 1, F(0)
     for coefficients in ((-1, 1), (-1, 0, 2), (0, 1), (-5, 6), (1, -3, 1)):
         prefix_index, prefix_sum = extend_factorial_diagonal(prefix_index, prefix_sum, coefficients)
-    assert 0 < prefix_sum < 2
+    require(0 < prefix_sum < 2)
     print("Factorial period, binary frequency and shifted factorial certificates passed.")
 
 
@@ -328,7 +340,7 @@ def lambert_coefficients(divisors, omega, squarefree, signed, starred):
             expected = 1 << omega[n]
         else:
             expected = divisors[n]
-        assert convolution[n] == expected and abs(expected) <= n
+        require(convolution[n] == expected and abs(expected) <= n)
     return convolution
 
 
@@ -356,7 +368,7 @@ def convolution_bracket(stretch, coefficients, cutoff, signed):
 
 def floor_at_cut(bracket, cut):
     lower, upper = (prefix_value(endpoint, 1 << cut) for endpoint in bracket)
-    assert lower == upper, ("ambiguous cut", cut)
+    require(lower == upper, (("ambiguous cut", cut)))
     return lower
 
 
@@ -386,29 +398,29 @@ def check_actual_flux(divisors, omega, squarefree):
                     units.append((true, source))
         for j in range(1, size):
             flux[j] = flux[j - 1] + delta[j]
-            assert arrivals[j] == nominal[j] + flux[j] - flux[j - 1]
+            require(arrivals[j] == nominal[j] + flux[j] - flux[j - 1])
         interval = direct_bracket(stretch, -1, starred, squarefree, 640)
         carries = {}
         for cut in range(257):
-            assert flux[cut] == sum(a <= cut < u for a, u in units)
+            require(flux[cut] == sum(a <= cut < u for a, u in units))
             if starred:
-                assert flux[cut] == sum(m - omega[m] <= cut for m in
-                                        range(cut + 1, min(limit, 2 * cut + 2) + 1))
-                assert flux[cut] <= (2 * cut + 2).bit_length()
+                require(flux[cut] == sum(m - omega[m] <= cut for m in
+                                        range(cut + 1, min(limit, 2 * cut + 2) + 1)))
+                require(flux[cut] <= (2 * cut + 2).bit_length())
             else:
                 baseline = F(1, 3) if cut % 2 == 0 else F(2, 3)
                 steady = [int(j % 2 == 0) for j in range(cut + 13)]
-                assert finite_tail(steady, cut, 12) + baseline * F(1, 2**12) == baseline
+                require(finite_tail(steady, cut, 12) + baseline * F(1, 2**12) == baseline)
             for width in (1, 7, 24):
                 flux_term = finite_tail(flux, cut, width) - flux[cut]
                 terminal = F(flux[cut + width], 1 << width)
-                assert finite_tail(arrivals, cut, width) == (
+                require(finite_tail(arrivals, cut, width) == (
                     finite_tail(nominal, cut, width) + F(1, 2) * (flux_term + terminal)
-                )
+                ))
                 if starred:
                     bound = (2 * (cut + width) + 2).bit_length()
                     omitted = finite_tail(flux, cut + width, size - cut - width - 1)
-                    assert 0 <= omitted <= bound + 2
+                    require(0 <= omitted <= bound + 2)
             finite_integer = sum(1 << (cut - a) for a, _ in units if a <= cut)
             carries[cut] = floor_at_cut(interval, cut) - finite_integer
             y = finite_tail(arrivals, cut, size - cut - 1)
@@ -417,14 +429,14 @@ def check_actual_flux(divisors, omega, squarefree):
                 F(limit + 1, 1 << (stretch * limit)) * F(1, (1 << stretch) - 1)
                 + F(1, (1 << (stretch * limit)) * ((1 << stretch) - 1)**2)
             )
-            assert floor(y) <= carries[cut] <= floor(y + tail)
+            require(floor(y) <= carries[cut] <= floor(y + tail))
             if cut:
                 digit = floor_at_cut(interval, cut) & 1
-                assert digit == arrivals[cut] + carries[cut] - 2 * carries[cut - 1]
-        assert sum(carries[j] for j in range(256)) == (
+                require(digit == arrivals[cut] + carries[cut] - 2 * carries[cut - 1])
+        require(sum(carries[j] for j in range(256)) == (
             sum(arrivals[1:257]) + carries[256] - carries[0]
             - (floor_at_cut(interval, 256) % (1 << 256)).bit_count()
-        )
+        ))
     print("Genuine E*(2) and E(4) flux, carry and digit folds passed through cut 256.")
 
 
@@ -447,36 +459,36 @@ def check_signed_stretches(divisors, omega, squarefree):
             convolution = convolution_bracket(stretch, coefficients, 64, True)
             low = max(direct[0], convolution[0])
             high = min(direct[1], convolution[1])
-            assert low <= high
+            require(low <= high)
             for width in (64, 128, 384, 512):
                 digits = []
                 phase_low = []
                 phase_high = []
                 for j in range(width + 1):
                     left = floor_at_cut(direct, j)
-                    assert left == floor_at_cut(convolution, j)
+                    require(left == floor_at_cut(convolution, j))
                     phase_low.append((1 << j) * low - left)
                     phase_high.append((1 << j) * high - left)
-                    assert 0 <= phase_low[-1] <= phase_high[-1] < 1
+                    require(0 <= phase_low[-1] <= phase_high[-1] < 1)
                     if j:
                         digits.append(left & 1)
-                        assert digits[-1] == 2 * phase_low[-2] - phase_low[-1]
-                        assert digits[-1] == 2 * phase_high[-2] - phase_high[-1]
+                        require(digits[-1] == 2 * phase_low[-2] - phase_low[-1])
+                        require(digits[-1] == 2 * phase_high[-2] - phase_high[-1])
                 for phase in (phase_low, phase_high):
-                    assert sum(digits) == sum(phase[:-1]) + phase[0] - phase[-1]
-                assert max(b - a for a, b in zip(phase_low, phase_high)) < F(1, 1 << 64)
+                    require(sum(digits) == sum(phase[:-1]) + phase[0] - phase[-1])
+                require(max(b - a for a, b in zip(phase_low, phase_high)) < F(1, 1 << 64))
             counts.append((stretch, "squarefree" if starred else "ordinary", sum(digits)))
-    assert [count for _, _, count in counts] == [139, 132, 132, 126, 139, 133]
-    assert [((1 << j) % 7) for j in range(3)] == [1, 2, 4]
-    assert F(sum((1 << j) % 7 for j in range(3)), 21) == F(1, 3)
-    assert F(sum((6 << j) % 7 for j in range(3)), 21) == F(2, 3)
-    assert F(1, 4 * 14 * 4) < F(6904887, 10**9)
-    assert F(1, 4 * 15 * 7) < F(2541799, 10**9) < F(1, 4 * 15 * 6)
+    require([count for _, _, count in counts] == [139, 132, 132, 126, 139, 133])
+    require([((1 << j) % 7) for j in range(3)] == [1, 2, 4])
+    require(F(sum((1 << j) % 7 for j in range(3)), 21) == F(1, 3))
+    require(F(sum((6 << j) % 7 for j in range(3)), 21) == F(2, 3))
+    require(F(1, 4 * 14 * 4) < F(6904887, 10**9))
+    require(F(1, 4 * 15 * 7) < F(2541799, 10**9) < F(1, 4 * 15 * 6))
     for length in range(65):
         units = [1] + [4 * 8**i for i in range(length)] + [4 * 8**length] * 3
-        assert len(units) == length + 4 and sum(units).bit_count() == length + 3
-        assert minimum_signed_weight(sum(units)) == length + 3
-        assert (units[-1] + units[-2]).bit_count() == 1
+        require(len(units) == length + 4 and sum(units).bit_count() == length + 3)
+        require(minimum_signed_weight(sum(units)) == length + 3)
+        require((units[-1] + units[-2]).bit_count() == 1)
         groups = (tuple(units), (1, 1, 16), (2, 2))
         total_carries = 0
         individual_carries = 0
@@ -485,7 +497,7 @@ def check_signed_stretches(divisors, omega, squarefree):
             total_carries += sum(tails) // (1 << exponent)
             individual_carries += sum(t // (1 << exponent) for t in tails)
         credit = sum(len(group) - sum(group).bit_count() for group in groups)
-        assert total_carries >= individual_carries == credit
+        require(total_carries >= individual_carries == credit)
     print("Signed binary phase certificates at 512 digits (finite counts):", counts)
 
 
@@ -495,25 +507,39 @@ def check_ordinary_bound():
     strict_credit = F(195778464, 10**21)
     immediate_credit = F(4369287, 10**18)
     slope = (occupancy - mass + strict_credit) * F(1, 11)
-    assert F(23688991226154, 10**15) <= slope
-    assert mass - immediate_credit <= F(669557212045131, 10**15)
-    tests = [(F(9, 32), min(F(1, 5), slope))]
+    require(F(23688991226154, 10**15) <= slope)
+    require(mass - immediate_credit <= F(669557212045131, 10**15))
+    thresholds = []
     for r in range(1, 9):
         for h in range(2, 65):
             threshold = (1 - F(1, 1 << (h - 1))) * F(1, 1 << (r + 1))
             no_chain = F(1, h)
             if r > 1:
                 no_chain = max(no_chain, min(F(1, 5), F(r, h + r - 1)))
-                assert threshold * F(16, 15) < F(1, 1 << r)
-            tests.append((threshold, min(no_chain, (r + 1) * slope)))
-    # Sweep expirations in descending order. A test expiring at that edge is absent.
-    higher = F(0)
-    gap = F(1)
-    for threshold in sorted({length for length, _ in tests}, reverse=True):
-        gap = min(gap, threshold + higher)
-        higher = max(higher, *(exclusion for length, exclusion in tests if length == threshold))
-    gap = min(gap, higher)
-    assert 1 - gap <= F(873994035095498, 10**15) < F(873994035096, 10**12)
+                require(threshold * F(16, 15) < F(1, 1 << r))
+            thresholds.append((threshold, no_chain, r + 1))
+    thresholds.append((F(9, 32), F(1, 5), 1))
+
+    def minimum_gap(rate):
+        tests = {}
+        for threshold, no_chain, radial_factor in thresholds:
+            exclusion = min(no_chain, radial_factor * rate)
+            tests[threshold] = max(tests.get(threshold, 0), exclusion)
+        # Sweep expirations in descending order. A test expiring at that edge is absent.
+        higher = F(0)
+        gap = F(1)
+        for threshold in sorted(tests, reverse=True):
+            gap = min(gap, threshold + higher)
+            higher = max(higher, tests[threshold])
+        return min(gap, higher)
+
+    gap = minimum_gap(slope)
+    require(gap == F(2**38 - 1, 2**43) + 4 * slope)
+    uncredited_gap = minimum_gap((occupancy - mass) * F(1, 11))
+    require(gap - uncredited_gap == strict_credit * F(4, 11))
+    exact_bound = F(40323763451149019791161558151, 46137344000000000000000000000)
+    require(1 - gap == exact_bound)
+    require(exact_bound <= F(8739940350954971, 10**16) < 1 - uncredited_gap)
     print("Ordinary E(4) rational first-order and discrepancy bounds passed.")
 
 
@@ -548,15 +574,15 @@ def check_flux_barrier():
                     displacement[(j + 2) % period] = 2
             arrivals = Counter((m - d) % period for m, d in enumerate(displacement))
             raw = [1 + flux[j] - flux[j - 1] for j in range(period)]
-            assert raw == [arrivals[j] for j in range(period)]
-            assert sum(periodic_carry(flux, j) for j in range(period)) == right + a + 2
+            require(raw == [arrivals[j] for j in range(period)])
+            require(sum(periodic_carry(flux, j) for j in range(period)) == right + a + 2)
             laws.append(periodic_words(tuple(zip(displacement, flux, raw)), width))
             increment_laws.append([
                 Counter(flux[(j + h) % period] - flux[j] for j in range(period))
                 for h in range(period)
             ])
-        assert laws[0] == laws[1]
-        assert increment_laws[0] == increment_laws[1]
+        require(laws[0] == laws[1])
+        require(increment_laws[0] == increment_laws[1])
     print("Opposite carry signs with matching joint flux and block-sum data passed.")
 
 
@@ -583,7 +609,7 @@ def packed_residues(flux):
         raw = 2 * raw + 1 + b - a
         digit = 2 * digit + a
     modulus = 1 << (len(flux) - 1)
-    assert digit == (raw + 1 - flux[-1]) % modulus
+    require(digit == (raw + 1 - flux[-1]) % modulus)
     return raw % modulus, digit
 
 
@@ -609,13 +635,13 @@ def check_polynomial_flux():
                 inversions = sum(assignment[i] > assignment[j] for j in range(number_of_sites)
                                  for i in range(j))
                 determinant += -term if inversions % 2 else term
-            assert determinant == predicted and determinant % p != 0
+            require(determinant == predicted and determinant % p != 0)
             coefficients = tuple(product(range(p), repeat=number_of_sites))
             evaluations = Counter(tuple(polynomial_value(c, x) % p for x in sites)
                                   for c in coefficients)
-            assert len(evaluations) == p**number_of_sites and set(evaluations.values()) == {1}
+            require(len(evaluations) == p**number_of_sites and set(evaluations.values()) == {1})
             shifted = {tuple(polynomial_value(c, x + 1) % p for x in sites) for c in coefficients}
-            assert shifted == set(evaluations)
+            require(shifted == set(evaluations))
 
 
 def check_collision_barrier():
@@ -623,8 +649,8 @@ def check_collision_barrier():
     for width in range(1, 8):
         order = width + 2
         cycle = de_bruijn(order)
-        assert len(cycle) == 1 << order
-        assert periodic_words(cycle, order) == Counter(product((0, 1), repeat=order))
+        require(len(cycle) == 1 << order)
+        require(periodic_words(cycle, order) == Counter(product((0, 1), repeat=order)))
         for w in (width, order, order + 3):
             for samples in (periodic_words(cycle, w + 1), Counter(product((0, 1), repeat=w + 1))):
                 residues = Counter()
@@ -634,22 +660,22 @@ def check_collision_barrier():
                     residues[residue] += count
                     digits[digit] += count
                 jr, jd = collision(residues), collision(digits)
-                assert jr <= 2 * jd and jd <= 2 * jr
+                require(jr <= 2 * jd and jd <= 2 * jr)
                 if sum(samples.values()) == 1 << (w + 1) and len(samples) == 1 << (w + 1):
-                    assert jr == jd == F(1, 1 << w)
+                    require(jr == jd == F(1, 1 << w))
                 else:
-                    assert jd >= F(1, 1 << order)
+                    require(jd >= F(1, 1 << order))
     print("Polynomial flux evaluations and de Bruijn and fair-bit collision slices passed.")
 
 
 def audit_arithmetic():
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     for node in ast.walk(tree):
-        assert not isinstance(node, ast.Div), "True division is forbidden."
+        require(not isinstance(node, ast.Div), "True division is forbidden.")
         if isinstance(node, ast.Constant):
-            assert isinstance(node.value, (int, str, type(None))), "Inexact literal."
+            require(isinstance(node.value, (int, str, type(None))), "Inexact literal.")
         if isinstance(node, ast.Name):
-            assert node.id not in {"float", "complex", "eval", "exec"}, "Inexact operation."
+            require(node.id not in {"float", "complex", "eval", "exec"}, "Inexact operation.")
 
 
 def main():

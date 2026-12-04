@@ -9,6 +9,11 @@ from math import comb, factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
 
 
+def require(condition, message="Exact replay check failed."):
+    if not condition:
+        raise AssertionError(message)
+
+
 def sign(n):
     return 1 if n % 2 == 0 else -1
 
@@ -116,7 +121,7 @@ def polynomial_order_table():
             for k in range(d + 1):
                 lhs = sum(comb(t, j) * sum(sign(j-i) * comb(j, i) * i**k
                                            for i in range(j+1)) for j in range(d+1))
-                assert lhs == t**k
+                require(lhs == t**k)
     return rows
 
 
@@ -187,14 +192,14 @@ def rational_coefficient_phase():
         const = Fraction((n+1)**2-n*n,4) % 1
         two_steps = Fraction((n+2)**2-n*n,4) % 1
         rows.append(const)
-        assert two_steps == 0
-    assert (rows[1]-rows[0]) % 1 == Fraction(1,2)
+        require(two_steps == 0)
+    require((rows[1]-rows[0]) % 1 == Fraction(1,2))
     for j in range(41):
         alpha = Fraction(j,41)
         distances = [min(t % 1, -t % 1) for t in (alpha+rows[0],alpha+rows[1])]
-        assert sum(distances) == Fraction(1,2)
+        require(sum(distances) == Fraction(1,2))
         two_steps = min(2*alpha % 1,-2*alpha % 1)
-        assert two_steps != Fraction(1,4)
+        require(two_steps != Fraction(1,4))
 
 
 def prime_factors(n):
@@ -210,7 +215,7 @@ def prime_factors(n):
 
 
 def order(b, p):
-    assert prime_factors(p) == [p]
+    require(prime_factors(p) == [p])
     exponent = p - 1
     for q in prime_factors(exponent):
         while exponent % q == 0 and pow(b, exponent // q, p) == 1:
@@ -232,18 +237,18 @@ def orbit_histogram(b, d, rotations, heads, width):
                 marked.add(x)
                 orbit.append(x)
                 x = b * x % d
-            assert x == h and rotations % len(orbit) == 0
+            require(x == h and rotations % len(orbit) == 0)
             weight = sum(heads.get((y, True), 0) + heads.get((y, False), 0) for y in orbit)
             for y in orbit:
                 counts[scale * y // d] += weight * (rotations // len(orbit))
-    assert sum(counts) == rotations * sum(heads.values())
+    require(sum(counts) == rotations * sum(heads.values()))
     return tuple(counts)
 
 
 def theta(d, prime_powers):
     o = lcm(*(order(2, p) * p**(a - 1) for p, a in prime_powers))
-    assert pow(2, o, d) == 1 and all(pow(2, o // p, d) != 1 for p in prime_factors(o))
-    assert o % 4 == 0
+    require(pow(2, o, d) == 1 and all(pow(2, o // p, d) != 1 for p in prime_factors(o)))
+    require(o % 4 == 0)
     period = o // 2
     inv = pow(2, -1, d)
     powers = [1]
@@ -257,19 +262,19 @@ def theta(d, prime_powers):
         heads[(h, n % 2 == 1)] += 1
         if n < period // 2:
             half[(h, n % 2 == 1)] += 1
-    assert h == d - 1
+    require(h == d - 1)
     full = orbit_histogram(2, d, o, heads, 3)
     half_hist = orbit_histogram(2, d, o, half, 3)
-    assert full == full[::-1]
-    assert full[2] + full[3] == 2 * (half_hist[2] + half_hist[3])
-    assert full[1] == half_hist[1] + half_hist[6]
+    require(full == full[::-1])
+    require(full[2] + full[3] == 2 * (half_hist[2] + half_hist[3]))
+    require(full[1] == half_hist[1] + half_hist[6])
     return o, full
 
 
 def theta_family():
     primes = (31, 71, 127, 122921)
-    assert prod(primes) == 2**35-1
-    assert tuple(order(2, p) for p in primes) == (5, 35, 7, 35)
+    require(prod(primes) == 2**35-1)
+    require(tuple(order(2, p) for p in primes) == (5, 35, 7, 35))
     excess = []
     for size in range(1, len(primes)+1):
         for factors in combinations(primes, size):
@@ -277,9 +282,9 @@ def theta_family():
                 continue
             o, hist = theta(5*prod(factors), ((5,1),) + tuple((p,1) for p in factors))
             excess.append(hist[2] + hist[3] - o*o//8)
-    assert (len(excess), min(excess), max(excess)) == (14, -262, -10)
+    require((len(excess), min(excess), max(excess)) == (14, -262, -10))
     o, hist = theta(164365, ((5,1),(71,1),(463,1)))
-    assert o == 4620 and hist[2]+hist[3] == o*o//8 and hist[1] == 1333665
+    require(o == 4620 and hist[2]+hist[3] == o*o//8 and hist[1] == 1333665)
 
 
 def euler_cube(a, b):
@@ -291,7 +296,7 @@ def euler_cube(a, b):
         residue = (a, b)[t % 3]
         head = (head + sign(n) * (2*n + 1) * residue * pow(2, -t, 3)) % 3
         period.append((head, n % 2 == 1))
-    assert head == 0
+    require(head == 0)
     return orbit_histogram(2, 3, 2, Counter(period), 2)
 
 
@@ -310,8 +315,8 @@ def euler_modular_powers():
                                   if j*step <= n) % p for n in range(limit+1)]
                 truncations.append(coeffs)
             for a,coeffs in enumerate(truncations):
-                assert coeffs == [truncations[0][n//(p**a)] if n % p**a == 0 else 0
-                                  for n in range(limit+1)]
+                require(coeffs == [truncations[0][n//(p**a)] if n % p**a == 0 else 0
+                                  for n in range(limit+1)])
 
 
 def kempner_rows(b, c, d, stride, radix_order, width):
@@ -339,11 +344,11 @@ def collapsed_recurrences():
                 stern[(4 + 2*r)*x % p] += 1
         for x in range(1,p):
             gould[2*r*x % p] += 1
-    assert tuple(stern[i] for i in range(p)) == (8,10,10,10,10)
-    assert tuple(gould[i] for i in range(p)) == (4,1,1,1,1)
+    require(tuple(stern[i] for i in range(p)) == (8,10,10,10,10))
+    require(tuple(gould[i] for i in range(p)) == (4,1,1,1,1))
     for counts, expected in ((stern,Fraction(7,30)),(gould,Fraction(1,2))):
         low, high = discrepancy_grid(p, 1, counts)
-        assert high-low+Fraction(1,p) == expected
+        require(high-low+Fraction(1,p) == expected)
 
 
 def mixed_clock_range():
@@ -355,13 +360,13 @@ def mixed_clock_range():
             for i in range(1,d):
                 before = z+(i-1)*m-Fraction(i,d)
                 deviations.extend((before, before+m))
-            assert max(deviations)-min(deviations) == m
+            require(max(deviations)-min(deviations) == m)
     # Each row addresses a distinct rotation coordinate until the next order.
     for k in range(1,13):
-        assert all(len({i % k for i in range(s,s+k)}) == k for s in range(2*k))
+        require(all(len({i % k for i in range(s,s+k)}) == k for s in range(2*k)))
         slopes = [Fraction(i+1,4*3*k) for i in range(k)]
         equality = Fraction(1)-Fraction(3,2*k)*sum(slopes)
-        assert equality > Fraction(3,4)
+        require(equality > Fraction(3,4))
 
 
 def reflect_low(b, a, length):
@@ -388,10 +393,10 @@ def chain_data(b, chain, width, level):
         while counter % b == 0:
             t += 1
             counter //= b
-        assert t <= j
+        require(t <= j)
         length = width + t
         low = (j + u) % b**length
-        assert low + 1 < b**length
+        require(low + 1 < b**length)
         edits[j] = (digits(low,b,length)+head, digits(low+1,b,length)+head)
     return a, seed, block+head, edits
 
@@ -406,13 +411,13 @@ def chain_counts(b, chain, width, level, starts=None):
         old, new = edits[j]
         counts.subtract(windows(old, b, width))
         counts.update(windows(new, b, width))
-        assert all(count >= 0 for count in counts.values())
+        require(all(count >= 0 for count in counts.values()))
         counts = +counts
-        assert counts.total() == a[j+1]
+        require(counts.total() == a[j+1])
         all_counts[j+1] = counts
     if starts is None:
         return counts
-    assert 0 <= starts <= a[level]
+    require(0 <= starts <= a[level])
     prefix = Counter()
     for j in range(level-1,seed-1,-1):
         old, new = edits[j]
@@ -424,7 +429,7 @@ def chain_counts(b, chain, width, level, starts=None):
         copies, starts = divmod(starts,a[j])
         prefix.update({w:c*copies for w,c in all_counts[j].items()})
     prefix.update(windows(block[:starts+width-1], b, width))
-    assert all(count >= 0 for count in prefix.values())
+    require(all(count >= 0 for count in prefix.values()))
     return +prefix
 
 
@@ -445,21 +450,21 @@ def chain_replay():
                      (4, lambda j: factorial(j+1))):
         level = 5
         a = [chain(j) for j in range(1, level+2)]
-        assert all(v % u == 0 and v >= 2*u for u,v in zip(a, a[1:]))
+        require(all(v % u == 0 and v >= 2*u for u,v in zip(a, a[1:])))
         for j in range(1, level+1):
             power = b**a[j-1]
             w = reflected_prefix(b, a[:j])
-            assert w == j + reflect_low(b, a[:j], a[j-1])
+            require(w == j + reflect_low(b, a[:j], a[j-1]))
             prefix = sum((Fraction(1, b**h-1) for h in a[:j+1]), Fraction(0))
             tail = Fraction(4, b**(2*a[j]))
-            assert int(prefix*power) == int((prefix+tail)*power) == w
+            require(int(prefix*power) == int((prefix+tail)*power) == w)
         for width in (1, 2, 3):
             block = digits(reflected_prefix(b, a[:level]), b, a[level-1])
             circular = block + block[:width-1]
-            assert chain_counts(b, chain, width, level) == windows(circular, b, width)
+            require(chain_counts(b, chain, width, level) == windows(circular, b, width))
             for starts in (0,1,13,a[level-2],a[level-1]-1,a[level-1]):
                 actual = windows(circular[:starts+width-1], b, width)
-                assert chain_counts(b, chain, width, level, starts) == actual
+                require(chain_counts(b, chain, width, level, starts) == actual)
         # The weighted period, reflected low columns, and each mean layer.
         for polynomial in (lambda k: k*k-k+1, lambda k: 3-k*k):
             for level in range(1,5):
@@ -473,9 +478,9 @@ def chain_replay():
                     polynomial(sum(h % step == 0 for step in layers))*b**h
                     for h in range(1,period)
                 )
-                assert num == low
+                require(num == low)
                 for step in layers:
-                    assert sum(Fraction(b**(step-r),b**step-1) for r in range(1,step+1)) == Fraction(1,b-1)
+                    require(sum(Fraction(b**(step-r),b**step-1) for r in range(1,step+1)) == Fraction(1,b-1))
 
 
 def fermat_replay():
@@ -485,17 +490,17 @@ def fermat_replay():
     rmin, rmax = discrepancy_grid(2, width, counts)
     complement = Counter({2**width-1-w: c for w, c in counts.items()})
     fmin, fmax = discrepancy_grid(2, width, complement)
-    assert (fmin, fmax) == (-rmax, -rmin)
+    require((fmin, fmax) == (-rmax, -rmin))
     error = Fraction(level + width + 1, 2**level)
     d = fmax - fmin
-    assert Fraction("0.211806683357029269532497753") <= d - error
-    assert d + error + Fraction(2, 2**width) <= Fraction("0.211806683357029269532497755")
+    require(Fraction("0.211806683357029269532497753") <= d - error)
+    require(d + error + Fraction(2, 2**width) <= Fraction("0.211806683357029269532497755"))
     for actual, lower, upper in (
         (fmin,"-0.077727606073857491","-0.077727606073857489"),
         (fmax,"0.134079077283171778","0.134079077283171780"),
     ):
-        assert Fraction(lower) < actual-error-Fraction(1,2**width)
-        assert actual+error+Fraction(1,2**width) < Fraction(upper)
+        require(Fraction(lower) < actual-error-Fraction(1,2**width))
+        require(actual+error+Fraction(1,2**width) < Fraction(upper))
 
     cap = 512
     u = reflect_low(2, tuple(2**j for j in range(1, cap.bit_length() + 1)), cap)
@@ -503,14 +508,14 @@ def fermat_replay():
     for r in range(1, 8):
         period = 2**r
         first = (-u - 1) % period + 1
-        assert first >= r
+        require(first >= r)
         correction += Fraction(2**(period-first), 2**period-1)
     literal = sum((Fraction(((k+u) & -(k+u)).bit_length()-1, 2**k)
                    for k in range(1, 129)), Fraction(0))
-    assert correction - Fraction(1, 2**127) <= literal <= correction + Fraction(1, 2**7)
+    require(correction - Fraction(1, 2**127) <= literal <= correction + Fraction(1, 2**7))
     f1 = Fraction(chain_counts(2, chain, 1, level)[0], 2**level)
-    assert Fraction("0.462989253565433725275763") < f1 - error
-    assert f1 + error < Fraction("0.462989253565433725275764")
+    require(Fraction("0.462989253565433725275763") < f1 - error)
+    require(f1 + error < Fraction("0.462989253565433725275764"))
     return fmin, fmax
 
 
@@ -529,13 +534,48 @@ def stoneham_mass(d, cut):
                for i in range(int(cut)+1))
 
 
+@cache
+def binomial_row_mod(degree, prime):
+    # Expand (1+z)^degree modulo prime using its base-prime digits.
+    # Only these exponents can survive when selecting the zero deficits.
+    row = [(0, 1)]
+    place = 1
+    while degree:
+        degree, digit = divmod(degree, prime)
+        row = [(exponent + i * place, coefficient * comb(digit, i) % prime)
+               for i in range(digit + 1) for exponent, coefficient in row]
+        place *= prime
+    return tuple(row)
+
+
+@cache
+def stoneham_mass_mod(degree, cut, prime):
+    if degree == 0:
+        return int(cut >= 0)
+    if cut <= 0:
+        return 0
+    if cut >= degree:
+        return sign(degree) % prime
+
+    # Evaluate the zero-deficit recurrence at the original degree and cut.
+    # Sparse binomial rows and modular powers keep even p^3-degree cases small.
+    total = 0
+    for zeros, coefficient in binomial_row_mod(degree, prime):
+        if zeros > cut:
+            break
+        remaining = degree - zeros
+        child = stoneham_mass_mod(remaining, 2 * (cut - zeros), prime)
+        total += coefficient * pow(2, remaining, prime) * child
+    return total % prime
+
+
 def stoneham_orbit(d, p):
     first = ((d, 1, 1),)
     pending = [first]
     seen = {first}
     while pending:
         row = pending.pop()
-        assert sum(c * stoneham_mass(e, Fraction(n)) for e,n,c in row) % p
+        require(sum(c * stoneham_mass(e, Fraction(n)) for e,n,c in row) % p)
         for bit in (0,1):
             new = Counter()
             for e,n,c in row:
@@ -560,8 +600,8 @@ def cubic_subgroup(p):
     o = order(2,p)
     group = {pow(2,j,p) for j in range(o)}
     choices = group | {0}
-    assert all((-8+48*(1-c)) % p for c in choices)
-    assert all((32-24*b+48*b*b*(1-c)) % p for b,c in product(group, choices))
+    require(all((-8+48*(1-c)) % p for c in choices))
+    require(all((32-24*b+48*b*b*(1-c)) % p for b,c in product(group, choices)))
     for n in range(128,256):
         cut = Fraction(n,128)
         y = 2*(cut-1)
@@ -575,14 +615,36 @@ def cubic_subgroup(p):
                 y *= 2
                 factor *= 2
             simple = 32-24*factor+12*factor**2*stoneham_mass(2,y)
-        assert stoneham_mass(3,cut) == simple and simple % p
+        require(stoneham_mass(3,cut) == simple and simple % p)
     return o
+
+
+def stoneham_retention_replay():
+    cuts = tuple(Fraction(n, 128) for n in (128, 129, 144, 160, 191, 192, 193, 224, 255))
+    # Calibrate the modular recurrence against integer evaluation on small degrees.
+    for prime, seed in ((3, 2), (5, 3), (31, 3)):
+        degree = seed * prime
+        for cut in cuts:
+            direct = stoneham_mass_mod(degree, cut, prime)
+            require(direct == stoneham_mass(degree, cut) % prime)
+            require(direct == stoneham_mass(seed, cut * Fraction(1, prime)) % prime)
+
+    families = (1103, 2089, 178481)
+    require(tuple(cubic_subgroup(p) for p in families) == (29,29,23))
+    for prime in families:
+        for r in (1, 2, 3):
+            power = prime**r
+            for cut in cuts:
+                direct = stoneham_mass_mod(3 * power, cut, prime)
+                reduced = stoneham_mass(3, cut * Fraction(1, power)) % prime
+                require(direct == reduced != 0, ((prime, r, cut, direct, reduced)))
+    print(f"Stoneham retention verified at {len(cuts)} cuts per family for r=1,2,3")
 
 
 def audit():
     for node in ast.walk(ast.parse(Path(__file__).read_text(encoding="utf-8"))):
-        assert not (isinstance(node, ast.Constant) and isinstance(node.value, (float, complex)))
-        assert not isinstance(node, ast.Div)
+        require(not (isinstance(node, ast.Constant) and isinstance(node.value, (float, complex))))
+        require(not isinstance(node, ast.Div))
 
 
 def main():
@@ -595,35 +657,31 @@ def main():
         ["7+", "8+", "7+", "8+", 7, 6, 6, 6, 7, 6, 6],
         [7, "8+", 7, 8, 7, 10, 7, 7, 7, 7, 7],
     ]
-    assert polynomial_order_table() == expected_orders
-    assert quadratic_pieces((2,3)) == [
+    require(polynomial_order_table() == expected_orders)
+    require(quadratic_pieces((2,3)) == [
         (0,Fraction(1,3),-1,0,Fraction(1,12)),
         (Fraction(1,3),Fraction(2,3),2,-2,Fraction(5,12)),
         (Fraction(2,3),1,-1,2,Fraction(-11,12)),
-    ]
-    assert quadratic_pieces((3,4))[1] == (Fraction(1,6),Fraction(1,2),3,-2,Fraction(1,4))
-    assert Fraction(1,6)**2 < Fraction(1,12) < Fraction(1,3)**2
-    assert Fraction(1,4)**2 != Fraction(1,12)
+    ])
+    require(quadratic_pieces((3,4))[1] == (Fraction(1,6),Fraction(1,2),3,-2,Fraction(1,4)))
+    require(Fraction(1,6)**2 < Fraction(1,12) < Fraction(1,3)**2)
+    require(Fraction(1,4)**2 != Fraction(1,12))
     rational_coefficient_phase()
     print("Polynomial-phase classification and binary quadratic exceptions verified", flush=True)
     mixed_clock_range()
     theta_family()
     for a,b in product(range(3), repeat=2):
-        assert euler_cube(a,b) == ((12,30,30,0) if a else (36,0,0,36))
+        require(euler_cube(a,b) == ((12,30,30,0) if a else (36,0,0,36)))
     euler_modular_powers()
     rows = kempner_rows(3,8,974,2,486,1)
-    assert len(set(rows)) == 4 and all(sum(row) == 243 for row in rows)
-    assert any(row[0] == 23 for row in rows)
+    require(len(set(rows)) == 4 and all(sum(row) == 243 for row in rows))
+    require(any(row[0] == 23 for row in rows))
     collapsed_recurrences()
     chain_replay()
     fermat_replay()
     print("Theta, Euler, recurrence, chain and Fermat certificates verified", flush=True)
-    for p, e in ((3, 2), (31, 3)):
-        for cut in (Fraction(1), Fraction(9,8), Fraction(3,2), Fraction(31,16)):
-            assert (stoneham_mass(e*p, cut) - stoneham_mass(e, cut*Fraction(1,p))) % p == 0
-    assert stoneham_orbit(3,31) == 64
-    assert tuple(cubic_subgroup(p) for p in (1103,2089,178481)) == (29,29,23)
-    print("Stoneham cubic mass identities and subgroup certificates verified", flush=True)
+    require(stoneham_orbit(3,31) == 64)
+    stoneham_retention_replay()
 
 
 if __name__ == "__main__":
