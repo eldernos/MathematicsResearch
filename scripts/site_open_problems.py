@@ -71,6 +71,12 @@ def note_label(path: str) -> str:
     return path.rsplit("/", 1)[-1]
 
 
+def search_text(e) -> str:
+    """The one search record of a problem. The overview row and the card carry the same text, so a filter shows the same
+    problems in both views (the tracker identifiers are searchable, e.g. #68)."""
+    return " ".join([e["id"], e["title"], e["statement"], " ".join(e["tracker_ids"])]).lower()
+
+
 def card(e, current_slugs) -> str:
     slug_status = open_problems.STATUS_SLUG[e["project_status"]]
     rows = [("Statement", f"<p>{linkify(e['statement'])}</p>")]
@@ -108,7 +114,7 @@ def card(e, current_slugs) -> str:
         rows.append(("Related records", "".join(f'<p class="small"><strong>{k}:</strong> {v}</p>' for k, v in related)))
     rows.append(("Checked", f'<p class="small">{esc(e["status_checked"])}</p>'))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
-    search = " ".join([e["id"], e["title"], e["statement"], " ".join(e["tracker_ids"])]).lower()
+    search = search_text(e)
     return (f'<article class="tool op" id="{anchor(e["id"])}" aria-labelledby="{anchor(e["id"])}-t" '
             f'data-status="{slug_status}" data-domain="{esc(e["domain"])}" data-search="{esc(search)}">'
             f'<h3 id="{anchor(e["id"])}-t">{esc(e["id"])} · {esc(e["title"])}</h3>'
@@ -124,7 +130,7 @@ def overview_table(problems) -> str:
     for e in problems:
         rows.append(
             f'<tr class="op-row" data-for="{anchor(e["id"])}" data-status="{open_problems.STATUS_SLUG[e["project_status"]]}" '
-            f'data-domain="{esc(e["domain"])}" data-search="{esc(" ".join([e["id"], e["title"], e["statement"]]).lower())}">'
+            f'data-domain="{esc(e["domain"])}" data-search="{esc(search_text(e))}">'
             f'<th scope="row">{esc(e["id"])}</th>'
             f'<td class="name" data-label=""><a href="#{anchor(e["id"])}">{esc(e["title"])}</a></td>'
             f'<td data-label="Project status">{status_pill(e["project_status"])}</td>'
@@ -147,8 +153,8 @@ def controls(problems) -> str:
     n = len(problems)
     return f"""<form id="op-controls" class="gloss-controls" role="search" aria-label="Filter the open problems" onsubmit="return false" hidden>
 <div class="gloss-row">
-<div class="gloss-grow"><label for="op-q">Search titles and statements</label>
-<input id="op-q" type="search" autocomplete="off" spellcheck="false" placeholder="Stoneham, Erdős, normal, e"></div>
+<div class="gloss-grow"><label for="op-q">Search titles, statements and tracker numbers</label>
+<input id="op-q" type="search" autocomplete="off" spellcheck="false" placeholder="Stoneham, Erdős, #68, normal"></div>
 </div>
 <div class="gloss-row">
 <div><label for="op-status">Project status</label><select id="op-status"><option value="">All statuses</option>{status_opts}</select></div>

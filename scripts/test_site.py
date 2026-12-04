@@ -1,12 +1,16 @@
 """Unit tests for the research landing site generator (scripts/site.py)."""
 
 import hashlib
+import html
 import importlib.util
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 import urllib.parse
 import xml.dom.minidom
@@ -833,7 +837,32 @@ class OpenProblemsPageTests(unittest.TestCase):
         self.assertIn("https://www.erdosproblems.com/68", self.page)
         self.assertIn("https://arxiv.org/abs/2406.17593", self.page)
 
+    # Prohibited forms, written out here on purpose: these literals do not import the production patterns, so an omission
+    # in open_problems.PRIVATE_PATTERNS cannot repeat itself in this test.
+    FORBIDDEN_LITERALS = ("/home/", "NormalitySearch", ".sqlite", "127.0.0.1", "0.0.0.0", "localhost", "[::1]",
+                          "C:/", "C:\\Users", "c:\\users", "MathematicsResearch-arithmetic-engine", "engine dump",
+                          "engine_dump", "engine-dump", "run_id", "job_id", "certificate_id", "worker_id")
+    FORBIDDEN_REGEXES = (re.compile(r"(?<![0-9.])8764(?![0-9])"), re.compile(r"\bhail\b", re.I),
+                         re.compile(r"\bssh\s+\S+@"), re.compile(r"\bscp\s+\S+@"),
+                         re.compile(r'"engine"\s*:'), re.compile(r"&quot;engine&quot;\s*:"))
+
+    def assertPublic(self, rel, text):
+        low = text.lower()
+        for lit in self.FORBIDDEN_LITERALS:
+            self.assertNotIn(lit.lower(), low, f"{rel}: {lit!r}")
+        for rx in self.FORBIDDEN_REGEXES:
+            self.assertIsNone(rx.search(text), f"{rel}: {rx.pattern} matches {rx.search(text) and rx.search(text).group(0)!r}")
+
     def test_no_private_paths_hosts_databases_or_loopback_in_the_site(self):
+        for rel, text in self.texts.items():
+            if rel in ("open-problems/index.html", "open-problems.js"):
+                self.assertPublic(rel, text)
+            else:
+                # Other pages may use the public terms "Hail verification gate" and plain words such as run_id in prose;
+                # they must still carry no private path, loopback address, database file or build-host address.
+                low = text.lower()
+                for lit in ("/home/", "normalitysearch", ".sqlite", "127.0.0.1", "localhost", "[::1]", "c:/", "c:\\users"):
+                    self.assertNotIn(lit, low, f"{rel}: {lit!r}")
         for rel, text in self.texts.items():
             for pat in open_problems.PRIVATE_PATTERNS:
                 if pat.pattern == r"\bhail\b" and rel not in ("open-problems/index.html", "open-problems.js"):
@@ -843,6 +872,108 @@ class OpenProblemsPageTests(unittest.TestCase):
     def test_the_registry_source_has_no_private_references(self):
         raw = (research_site.ROOT / open_problems.FILE).read_text(encoding="utf-8")
         self.assertEqual(open_problems.private_leaks(raw), [])
+        self.assertPublic(open_problems.FILE, raw)  # includes [meta].status_as_of
+
+    def test_the_scanner_and_the_literal_list_agree_on_the_reported_leaks(self):
+        samples = ("port 8764", "http://[::1]:8080/", "/home/user", '{"run_id": "x"}', "engine dump", "127.0.0.1", "localhost")
+        for sample in samples:
+            self.assertTrue(open_problems.private_leaks(sample), sample)
+            with self.assertRaises(AssertionError, msg=sample):
+                self.assertPublic("sample", sample)
+
+    def test_the_build_rejects_a_private_marker_in_the_metadata(self):
+        for marker in ("Phase 45 on port 8764", "Phase 45 under /home/x", 'Phase 45 {"run_id": "r"}'):
+            bad = open_problems.load()
+            bad["meta"]["status_as_of"] = marker
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(open_problems, "load", return_value=bad):
+                with self.assertRaises(SystemExit) as cm:
+                    research_site.build_site(self.papers, pathlib.Path(d), BASE)
+            self.assertIn("meta.status_as_of", str(cm.exception), marker)
+
+    def attrs(self, tag_pattern):
+        out = []
+        for m in re.finditer(tag_pattern, self.page):
+            out.append({k: html.unescape(v) for k, v in re.findall(r'([a-z-]+)="([^"]*)"', m.group(0))})
+        return out
+
+    @staticmethod
+    def fold(s):
+        s = unicodedata.normalize("NFD", s.lower())
+        return "".join(c for c in s if not unicodedata.combining(c))
+
+    def test_overview_rows_and_cards_share_one_search_index(self):
+        cards = self.attrs(r"<article [^>]*>")
+        rows = self.attrs(r"<tr class=\"op-row\"[^>]*>")
+        self.assertEqual(len(cards), len(self.data["problem"]))
+        self.assertEqual(len(rows), len(cards))
+        for card, row in zip(cards, rows):
+            self.assertEqual(card["id"], row["data-for"])
+            self.assertEqual(card["data-search"], row["data-search"], card["id"])
+            self.assertEqual(card["data-status"], row["data-status"])
+            self.assertEqual(card["data-domain"], row["data-domain"])
+        for e in self.data["problem"]:
+            for t in e["tracker_ids"]:
+                self.assertIn(t.lower(), next(c for c in cards if c["id"] == e["id"].lower())["data-search"])
+
+    def test_tracker_number_search_matches_the_same_problems_in_rows_and_cards(self):
+        cards = self.attrs(r"<article [^>]*>")
+        rows = self.attrs(r"<tr class=\"op-row\"[^>]*>")
+        for query, expected in (("#68", {"eop-03"}), ("#264", {"eop-04"}), ("#406", {"eop-05"})):
+            tokens = self.fold(query).split()
+            in_cards = {c["id"] for c in cards if all(t in self.fold(c["data-search"]) for t in tokens)}
+            in_rows = {r["data-for"] for r in rows if all(t in self.fold(r["data-search"]) for t in tokens)}
+            self.assertEqual(in_cards, in_rows, query)
+            self.assertTrue(expected <= in_cards, (query, in_cards))
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_generated_script_shows_the_same_count_in_rows_and_cards_for_a_tracker_search(self):
+        cards = self.attrs(r"<article [^>]*>")
+        rows = self.attrs(r"<tr class=\"op-row\"[^>]*>")
+        harness = r"""
+const fs = require('fs');
+const input = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+function El(attrs) { this.attrs = attrs || {}; this.hidden = false; this.value = ''; this.textContent = ''; }
+El.prototype.getAttribute = function (k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; };
+El.prototype.addEventListener = function () {};
+El.prototype.focus = function () {};
+El.prototype.closest = function () { return null; };
+const els = {};
+['op-controls', 'op-q', 'op-status', 'op-domain', 'op-clear', 'op-count'].forEach(function (id) { els[id] = new El({}); });
+els['op-controls'].hidden = true;
+const cards = input.cards.map(function (a) { return new El(a); });
+const rows = input.rows.map(function (a) { return new El(a); });
+global.document = {
+  getElementById: function (id) { return els[id] || null; },
+  querySelectorAll: function (sel) { return sel === 'article.op' ? cards : (sel === 'tr.op-row' ? rows : []); }
+};
+global.location = { search: input.search, hash: '', pathname: '/open-problems/' };
+global.history = { replaceState: function () {} };
+global.window = { addEventListener: function () {} };
+eval(fs.readFileSync(input.js, 'utf8'));
+console.log(JSON.stringify({
+  cards: cards.filter(function (c) { return !c.hidden; }).map(function (c) { return c.attrs.id; }),
+  rows: rows.filter(function (r) { return !r.hidden; }).map(function (r) { return r.attrs['data-for']; }),
+  count: els['op-count'].textContent, formShown: !els['op-controls'].hidden
+}));
+"""
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "h.js").write_text(harness, encoding="utf-8")
+            (d / "op.js").write_text(self.js, encoding="utf-8")
+            for query, expected in (("%2368", ["eop-03"]), ("%23264", ["eop-04"]), ("stoneham", None)):
+                (d / "in.json").write_text(json.dumps({"cards": cards, "rows": rows, "search": "?q=" + query,
+                                                       "js": str(d / "op.js")}), encoding="utf-8")
+                out = subprocess.run(["node", str(d / "h.js"), str(d / "in.json")], capture_output=True, text=True,
+                                     encoding="utf-8", timeout=60)
+                self.assertEqual(out.returncode, 0, out.stderr)
+                result = json.loads(out.stdout)
+                self.assertTrue(result["formShown"])
+                self.assertEqual(sorted(result["cards"]), sorted(result["rows"]), query)
+                self.assertTrue(result["cards"], query)
+                if expected:
+                    self.assertEqual(result["cards"], expected, query)
+                n = len(result["cards"])
+                self.assertEqual(result["count"], f"Showing {n} of {len(cards)} problems." if n != len(cards) else f"{n} problems.")
 
     def test_benchmark_rosters_are_unchanged_in_size(self):
         c_data, f_data = portal.load_benchmarks()

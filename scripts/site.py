@@ -541,8 +541,13 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("glossary.js", site_glossary.GLOSSARY_JS)
     write("verification/index.html", site_pages.verification_page(results, base))
     write("open/index.html", site_pages.open_page(results, base))
-    op_data = open_problems.load(portal.ROOT)
-    problems = open_problems.validate(op_data, open_problems.load_context(
+    op_errors: list[str] = []
+    op_data = None
+    try:
+        op_data = open_problems.load(portal.ROOT)
+    except (OSError, UnicodeDecodeError, ValueError) as exc:  # missing file or malformed TOML (TOMLDecodeError is a ValueError)
+        op_errors.append(f"{open_problems.FILE}: cannot be read ({exc})")
+    problems = op_errors or open_problems.validate(op_data, open_problems.load_context(
         portal.ROOT, {r["id"]: r["status"] for r in results}))
     if problems:
         raise SystemExit("error: invalid open-problems registry:\n  " + "\n  ".join(problems))

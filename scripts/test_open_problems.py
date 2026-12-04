@@ -137,7 +137,7 @@ class RuleTests(unittest.TestCase):
         self.assertRejects(lambda e, d: e.update(barrier_ids=["BA-999"]), "unknown barrier BA-999")
         self.assertRejects(lambda e, d: e.update(manuscripts=["99-nothing"]), "does not exist")
         self.assertRejects(lambda e, d: e.update(notes=["notes/none.md"]), "does not exist")
-        self.assertRejects(lambda e, d: e.update(notes=["../README.md"]), "does not exist")
+        self.assertRejects(lambda e, d: e.update(notes=["../README.md"]), "is not a public path")
         self.assertRejects(lambda e, d: e.update(open_part="see BC-99 and GF-9999"), "unknown inline")
 
     def test_manuscript_must_be_in_the_manifest_or_candidates(self):
@@ -213,6 +213,222 @@ class RuleTests(unittest.TestCase):
     def test_required_text_is_nonempty(self):
         for k in op.REQUIRED_NONEMPTY:
             self.assertRejects(lambda e, d, k=k: e.update({k: " "}), f"empty {k}")
+
+
+def entry(data, eid):
+    return next(e for e in data["problem"] if e["id"] == eid)
+
+
+class PrivacyHardeningTests(unittest.TestCase):
+    """The scanner catches the forms the R4 review found passing, and the metadata is scanned too."""
+
+    LEAKS = ("listening on port 8764", "see http://[::1]/x and [::1]", "/home/", "under /home/someone/x",
+             '{"run_id": "r-17", "engine": "x"}', '{ "engine": "prod" }', '"job_id": "j"',
+             "&quot;certificate_id&quot;: 5", "engine dump", "C:/Users/x", "127.0.0.1", "localhost", "Hail")
+    CLEAN = ("Bailey and Crandall 2002 prove normality", "ones frequency 0.8764 here", "x/home/y is a repository path",
+             "year 18764", "the engine of the proof", "the run of zeros", "arXiv:2406.17593")
+
+    def test_scanner_catches_each_reported_form(self):
+        for text in self.LEAKS:
+            self.assertTrue(op.private_leaks(text), text)
+        for text in self.CLEAN:  # a segment named home after another segment is not the bare /home/ prefix
+            self.assertEqual(op.private_leaks(text), [], text)
+
+    def test_every_reported_form_is_rejected_in_registry_text(self):
+        for text in self.LEAKS:
+            errs = errors_for(lambda e, d, text=text: e.update(internal_progress=f"see {text} here"))
+            self.assertTrue(any("private path, host or address" in x for x in errs), (text, errs))
+
+    def test_metadata_status_as_of_is_scanned(self):
+        for text in ("Phase 45 on port 8764", "see /home/x", "Phase 45 [::1]", 'Phase 45 {"run_id": "r"}', "Phase `45`"):
+            def f(_, d, text=text):
+                d["meta"]["status_as_of"] = text
+            errs = errors_for(f)
+            self.assertTrue(any("meta.status_as_of" in x for x in errs), (text, errs))
+
+
+class StatusGateTests(unittest.TestCase):
+    """Unsupported status upgrades are rejected with a descriptive error (R4 review, schema gate)."""
+
+    def check(self, eid, mutate, fragment):
+        data = copy.deepcopy(DATA)
+        mutate(entry(data, eid))
+        errs = op.validate(data, CTX)
+        self.assertTrue(any(fragment in x for x in errs), (eid, fragment, errs))
+
+    def test_analogue_cannot_become_a_written_resolution_with_the_same_label(self):
+        # EOP-07 keeps its Paper proof label, its registered GF results and an empty open_part.
+        self.check("EOP-07", lambda e: e.update(project_status="Resolved in written proof", open_part=""),
+                   "requires a nonempty resolved_part")
+        self.check("EOP-07", lambda e: e.update(project_status="Resolved in written proof", open_part="",
+                                                resolved_part="Every irrational algebraic number is normal."),
+                   "must cite a linked registry result")
+
+    def test_finite_certificate_alone_is_not_a_partial_resolution(self):
+        self.check("EOP-09", lambda e: e.update(project_status="Partially resolved",
+                                                resolved_part="Three finite BBP-Machin crossings (GF-130)."),
+                   "must cite a linked registry result")
+
+    def test_a_bare_year_does_not_stand_in_for_a_registered_result(self):
+        self.check("EOP-05", lambda e: e.update(project_status="Partially resolved", resolved_part="Decided in 2022.",
+                                                status_basis="Settled in 2022."),
+                   "a bare year")
+        self.check("EOP-05", lambda e: e.update(project_status="Resolved in written proof", open_part="",
+                                                resolved_part="Decided in 2022.", status_basis="Settled in 2022."),
+                   "a bare year")
+
+    def test_external_input_alone_does_not_give_a_formal_resolution(self):
+        self.check("EOP-05", lambda e: e.update(project_status="Resolved with formal proof", open_part="",
+                                                internal_evidence="External input",
+                                                resolved_part="Lagarias 2009 proves it."),
+                   "External input alone does not establish it")
+        self.check("EOP-05", lambda e: e.update(project_status="Resolved with formal proof", open_part="",
+                                                internal_evidence="External input"),
+                   "requires internal_evidence in Kernel-verified")
+
+    def test_a_conditional_entry_decides_nothing(self):
+        self.check("EOP-08", lambda e: e.update(project_status="Conditional", internal_evidence="Conditional",
+                                                status_basis="If Hypothesis A holds, ln 2 is normal.",
+                                                resolved_part="Bailey and Crandall 2001 prove it."),
+                   "Conditional has an empty resolved_part")
+
+    def test_a_partial_resolution_may_cite_a_named_source_or_a_registered_result(self):
+        data = copy.deepcopy(DATA)
+        self.assertEqual(op.validate(data, CTX), [])
+        # EOP-04 names Kovač and Tao 2025; EOP-12 cites GF-298 and GF-342, whose labels are proof level.
+        self.assertTrue(op.attributes_source(entry(data, "EOP-04")["resolved_part"], entry(data, "EOP-04")["sources"]))
+        self.assertFalse(op.attributes_source("Decided in 2025.", entry(data, "EOP-04")["sources"]))
+        self.assertFalse(op.attributes_source("Kovač decided it.", entry(data, "EOP-04")["sources"]))
+        self.check("EOP-12", lambda e: e.update(internal_evidence="Finite certificate",
+                                                resolved_part="GF-343 encloses the discrepancy."),
+                   "must cite a linked registry result")
+
+
+class DefensiveTypeTests(unittest.TestCase):
+    """Malformed values give validation errors, never TypeError, ValueError or AttributeError."""
+
+    def run_mutation(self, mutate):
+        data = copy.deepcopy(DATA)
+        mutate(data)
+        return op.validate(data, CTX)
+
+    def test_list_valued_identifier(self):
+        errs = self.run_mutation(lambda d: d["problem"][0].update(id=["EOP-01"]))
+        self.assertTrue(any("id must be a string" in x for x in errs), errs)
+
+    def test_malformed_url_port_and_nonstring_urls(self):
+        for bad in ("https://arxiv.org:99999999/abs/1", "https://arxiv.org:abc/abs/1", "https://[arxiv.org/abs/1"):
+            errs = self.run_mutation(lambda d, bad=bad: entry(d, "EOP-03").update(links=[{"label": "x", "url": bad}]))
+            self.assertTrue(any("link" in x for x in errs), (bad, errs))
+        for bad in (5, None, ["https://arxiv.org"], {"a": 1}):
+            errs = self.run_mutation(lambda d, bad=bad: entry(d, "EOP-03").update(links=[{"label": "x", "url": bad}]))
+            self.assertTrue(any("label and url" in x for x in errs), (bad, errs))
+        errs = self.run_mutation(lambda d: entry(d, "EOP-03").update(
+            tracker_ids=[5], links=[{"label": "x", "url": 7}]))
+        self.assertTrue(any("tracker_ids must be a list of strings" in x for x in errs), errs)
+
+    def test_top_level_and_entry_shapes(self):
+        self.assertTrue(op.validate([], CTX))
+        self.assertTrue(op.validate({"meta": DATA["meta"], "problem": "x"}, CTX))
+        self.assertTrue(op.validate({"meta": 5, "problem": [5]}, CTX))
+        errs = self.run_mutation(lambda d: d["problem"].__setitem__(0, 5))
+        self.assertTrue(any("is not a table" in x for x in errs), errs)
+
+    def test_portal_check_requires_the_registry_file_and_well_formed_toml(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            errors = []
+            op.check_into(errors, {}, root)
+            self.assertTrue(any("missing" in x and "required" in x for x in errors), errors)
+            (root / op.FILE).parent.mkdir(parents=True)
+            (root / op.FILE).write_text("[meta\nbroken", encoding="utf-8")
+            errors = []
+            op.check_into(errors, {}, root)
+            self.assertTrue(any("cannot be read as TOML" in x for x in errors), errors)
+            (root / op.FILE).write_bytes(b"\xff\xfe\x00bad")
+            errors = []
+            op.check_into(errors, {}, root)
+            self.assertTrue(any("cannot be read as TOML" in x for x in errors), errors)
+
+
+class ProvenanceLinkTests(unittest.TestCase):
+    """Links are parsed, not matched as strings; the Sude pins are an explicit allowlist."""
+
+    def rejects(self, eid, url, fragment="link"):
+        data = copy.deepcopy(DATA)
+        entry(data, eid)["links"] = [{"label": "x", "url": url}]
+        errs = op.validate(data, CTX)
+        self.assertTrue(any(fragment in x for x in errs), (url, errs))
+
+    def test_tracker_link_must_be_the_tracker_page(self):
+        for url in ("https://github.com/eldernos/MathematicsResearch/blob/main/erdosproblems.com/68",
+                    "https://doi.org/erdosproblems.com/68", "https://www.erdosproblems.com/68/extra",
+                    "https://www.erdosproblems.com/latex/68", "https://www.erdosproblems.com/69",
+                    "https://www.erdosproblems.com/68?x=1", "https://www.erdosproblems.com:8443/68"):
+            self.rejects("EOP-03", url)
+        data = copy.deepcopy(DATA)
+        entry(data, "EOP-03")["links"] = [{"label": "x", "url": "https://github.com/eldernos/MathematicsResearch/68"}]
+        errs = op.validate(data, CTX)
+        self.assertTrue(any("needs a matching erdosproblems.com link" in x for x in errs), errs)
+        entry(data, "EOP-03")["links"] = [{"label": "x", "url": "https://erdosproblems.com/68/"}]
+        self.assertEqual(op.validate(data, CTX), [])
+
+    def test_formal_conjectures_number_must_match_the_tracker_id(self):
+        data = copy.deepcopy(DATA)
+        entry(data, "EOP-03")["formal_conjectures"] = "FormalConjectures/ErdosProblems/264.lean"
+        self.assertTrue(any("does not match tracker_ids" in x for x in op.validate(data, CTX)))
+        for url in ("https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/264.lean",
+                    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/680.lean"):
+            self.rejects("EOP-03", url, "does not match the entry's tracker identifiers")
+        data = copy.deepcopy(DATA)
+        entry(data, "EOP-03")["links"].append({"label": "x", "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/68.lean"})
+        self.assertEqual(op.validate(data, CTX), [])
+
+    def test_github_repository_segments_are_exact(self):
+        for url in ("https://github.com/eldernos/MathematicsResearchEvil/blob/main/x",
+                    "https://github.com/google-deepmind/formal-conjectures-fork/blob/main/x",
+                    "https://github.com/eldernos", "https://github.com/someone/else",
+                    "https://github.com/eldernos/mathematicsresearch/blob/main/x",
+                    "https://github.com/eldernos/MathematicsResearch/../../x"):
+            self.rejects("EOP-03", url)
+        for url in ("https://github.com/eldernos/MathematicsResearch/blob/main/README.md",
+                    "https://github.com/google-deepmind/formal-conjectures"):
+            data = copy.deepcopy(DATA)
+            entry(data, "EOP-03")["links"].append({"label": "x", "url": url})
+            self.assertEqual(op.validate(data, CTX), [], url)
+
+    def test_pinned_sude_allowlist_is_exact(self):
+        pins = sorted(op.GITHUB_PINNED_PATHS)
+        self.assertEqual(len(pins), 2)
+        self.assertTrue(all(p.startswith("/CaptainSude/reciprocal-Fermat-constant-Nonnormal/") for p in pins))
+        for p in pins:
+            data = copy.deepcopy(DATA)
+            entry(data, "EOP-12")["links"].append({"label": "x", "url": "https://github.com" + p + "/"})
+            self.assertEqual(op.validate(data, CTX), [], p)
+        for url in ("https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal",
+                    "https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal/tree/main",
+                    "https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal/releases/tag/v1.0.1",
+                    "https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal-evil/releases/tag/v1.0.0",
+                    "https://github.com/CaptainSude/other/releases/tag/v1.0.0"):
+            self.rejects("EOP-12", url, "outside the permitted repositories")
+        self.assertTrue(any("CaptainSude" in lk["url"] for lk in entry(DATA, "EOP-12")["links"]))
+
+    def test_doi_and_arxiv_paths(self):
+        self.rejects("EOP-03", "https://doi.org/", "path")
+        self.rejects("EOP-03", "https://doi.org/not-a-doi/x", "not a DOI path")
+        self.rejects("EOP-03", "https://arxiv.org/list/math/new", "not an arXiv")
+
+    def test_notes_are_tracked_public_proof_material(self):
+        for path in ("scripts/open_problems.py", ".github/workflows/pages.yml", "README.md", "notes/../README.md",
+                     "notes/.hidden.md", "notes\\x.md", "/notes/x.md", "notes/phase45/", "notes/none.md"):
+            errs = errors_for(lambda e, d, path=path: e.update(notes=[path]))
+            self.assertTrue(any(f"note {path}" in x or "note " in x for x in errs), (path, errs))
+        # an existing, public-looking file that git does not track is refused when git is available
+        ctx = dict(CTX, tracked={"notes/other.md"})
+        data = copy.deepcopy(DATA)
+        errs = op.validate(data, ctx)
+        self.assertTrue(any("is not tracked by git" in x for x in errs), errs)
 
 
 class DocumentationTests(unittest.TestCase):
