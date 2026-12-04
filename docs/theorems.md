@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3051 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3112 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 622 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 683 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3513,6 +3513,74 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`CoupledInnovationCertificate.mean_one_eq_digitFreq`](../NormalityChecker/CoupledInnovationCertificate.lean#L237) | The empirical one-digit frequency in the same convention. |
 | [`CoupledInnovationCertificate.binary_frequencies_of_coupled_innovations`](../NormalityChecker/CoupledInnovationCertificate.lean#L243) | The coupled frequency theorem for the binary expansion of a real number. |
 | [`CoupledInnovationCertificate.frequencies_of_calibrated_frontiers`](../NormalityChecker/CoupledInnovationCertificate.lean#L264) [GF-87](results.md#gf-87) | For calibrated frontiers of the same real number, admissibility follows from the analytic bounds. |
+
+### DiscoveryIntegration
+
+[`NormalityChecker/DiscoveryIntegration.lean`](../NormalityChecker/DiscoveryIntegration.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`DiscoveryIntegration.floor_with_tail`](../NormalityChecker/DiscoveryIntegration.lean#L26) [GF-347](results.md#gf-347) | The integer carry measures the difference of the two integer parts. |
+| [`DiscoveryIntegration.forced_digit_sum`](../NormalityChecker/DiscoveryIntegration.lean#L45) [GF-349](results.md#gf-349) | Exact digit sum of a forced radix expansion. |
+| [`DiscoveryIntegration.positive_wrap_duration_from_exit`](../NormalityChecker/DiscoveryIntegration.lean#L81) [GF-347](results.md#gf-347) | The exit carry recovers the total positive occupancy of a complete marked episode. |
+| [`DiscoveryIntegration.wrap_run_lower_bound`](../NormalityChecker/DiscoveryIntegration.lean#L101) [GF-348](results.md#gf-348) | A run with remaining length greater than H is marked when the exit phase is below one and the tail is at least the inverse of b^(H+1). |
+| [`DiscoveryIntegration.guarded_word_interval`](../NormalityChecker/DiscoveryIntegration.lean#L127) [GF-351](results.md#gf-351) | The full range of lifted floor values gives the possible word residues, including enclosures that cross an integer. |
+| [`DiscoveryIntegration.odd_cutoff_step`](../NormalityChecker/DiscoveryIntegration.lean#L179) [GF-351](results.md#gf-351) | From a positive shift to the next, the cutoff increases by one except when the new shift is a power of two, at which point the cutoff stays fixed. |
+| [`DiscoveryIntegration.odd_cutoff_surjective_positive`](../NormalityChecker/DiscoveryIntegration.lean#L220) [GF-351](results.md#gf-351) | A positive schedule value is attained; from index one any two indices separated by at least two give distinct values. |
+| [`DiscoveryIntegration.odd_cutoff_repeated_iff`](../NormalityChecker/DiscoveryIntegration.lean#L249) [GF-351](results.md#gf-351) | The positive fibre has a repeated value exactly at a dyadic seam. |
+| [`DiscoveryIntegration.odd_cutoff_fibre_at_most_two`](../NormalityChecker/DiscoveryIntegration.lean#L283) [GF-351](results.md#gf-351) | Every cutoff occurs at most twice on positive shifts. |
+| [`DiscoveryIntegration.odd_residue_update`](../NormalityChecker/DiscoveryIntegration.lean#L288) [GF-351](results.md#gf-351) | Common-denominator residue update, including a pause with entering numerator zero. |
+| [`DiscoveryIntegration.binary_transition_iff_odd_index`](../NormalityChecker/DiscoveryIntegration.lean#L307) [GF-360](results.md#gf-360) | The binary digits in the length-two window at shift `j` differ exactly when `binaryTransitionIndex x j` is odd. |
+| [`DiscoveryIntegration.narrow_enclosure_unique_transition`](../NormalityChecker/DiscoveryIntegration.lean#L339) [GF-360](results.md#gf-360) | A single enclosure of width below the finest boundary spacing can leave at most one transition ambiguous. |
+| [`DiscoveryIntegration.collective_threshold`](../NormalityChecker/DiscoveryIntegration.lean#L402) [GF-353](results.md#gf-353) | The phase defect of adding a remainder, expressed using its aggregate fractional phase and the final threshold carry. |
+| [`DiscoveryIntegration.collective_digit_transfer`](../NormalityChecker/DiscoveryIntegration.lean#L425) [GF-353](results.md#gf-353) | The digit-sum difference between `A + R` and `A` over the window of length `N` at shift `h` is `b - 1` times the sum of their shift differences, plus the… |
+| [`DiscoveryIntegration.finite_collective_carry`](../NormalityChecker/DiscoveryIntegration.lean#L435) [GF-353](results.md#gf-353) | The radix shift of the sum of `A` and the `Y i` is the fractional part of the sum of their individual shifts. |
+| [`DiscoveryIntegration.countable_collective_carry`](../NormalityChecker/DiscoveryIntegration.lean#L472) [GF-353](results.md#gf-353) | At each fixed shift only finitely many summands have a nonzero signed integer part. |
+| [`DiscoveryIntegration.binary_collective_balance_iff`](../NormalityChecker/DiscoveryIntegration.lean#L511) [GF-353](results.md#gf-353) | The finite and countable carry identities both feed this binary criterion by substitution of their respective phase defects. |
+| [`DiscoveryIntegration.weighted_reset_conservation`](../NormalityChecker/DiscoveryIntegration.lean#L529) | Redistributing each native coefficient among finitely many packets preserves the total weight of any linear evaluation of those packets. |
+| [`DiscoveryIntegration.finite_certificate_excludes`](../NormalityChecker/DiscoveryIntegration.lean#L542) | A complete finite enumeration with a sound rejection test gives an exact exclusion for every object represented in the enumeration. |
+| [`DiscoveryIntegration.protected_residue_exclusion`](../NormalityChecker/DiscoveryIntegration.lean#L556) | A unique surviving summand modulo a protecting prime prevents vanishing of the cleared numerator. |
+| [`DiscoveryIntegration.ternary_lift_multiplier`](../NormalityChecker/DiscoveryIntegration.lean#L564) [GF-370](results.md#gf-370) | The exponent-spacing lift for the ternary suffix test in Erdős #406. |
+| [`DiscoveryIntegration.ternary_lift_digit`](../NormalityChecker/DiscoveryIntegration.lean#L585) [GF-370](results.md#gf-370) | In a ternary lift the next digit is an affine permutation of the three choices whenever the low residue is a unit. |
+| [`DiscoveryIntegration.ternary_three_lifts_excluded`](../NormalityChecker/DiscoveryIntegration.lean#L591) [GF-370](results.md#gf-370) | If `old` is a unit modulo three, then for positive `q` at least one of the three lifts `old + j*q*old` has integer quotient by `q` congruent to two modulo… |
+| [`DiscoveryIntegration.endpoint_order_extension`](../NormalityChecker/DiscoveryIntegration.lean#L622) [GF-357](results.md#gf-357) | Abstract linear-algebra interface for rational endpoint arrays with zero row and column sums. |
+| [`DiscoveryIntegration.walsh_order_extension`](../NormalityChecker/DiscoveryIntegration.lean#L641) [GF-357](results.md#gf-357) | For binary endpoint arrays with zero row and column sums, vanishing of all entries is equivalent to vanishing of all anchored Walsh coefficients. |
+| [`DiscoveryIntegration.binary_multiplier_five_witness`](../NormalityChecker/DiscoveryIntegration.lean#L673) [GF-358](results.md#gf-358) | The irrational `X` and its multiple `5 * X` have exact binary orders two and three, respectively, by cyclic counts and the zero-orbit subgroup. |
+| [`DiscoveryIntegration.reciprocal_prefix_step`](../NormalityChecker/DiscoveryIntegration.lean#L719) [GF-363](results.md#gf-363) | Exact prefix recurrence for any divisibility chain of denominators. |
+| [`DiscoveryIntegration.stoneham_den_step`](../NormalityChecker/DiscoveryIntegration.lean#L730) [GF-363](results.md#gf-363) | For an exponential clock of base `g + 1`, the next Stoneham denominator is the current one multiplied by `c * b^(s*g*(g+1)^k)`. |
+| [`DiscoveryIntegration.cross_radix_clearance`](../NormalityChecker/DiscoveryIntegration.lean#L740) [GF-363](results.md#gf-363) | The ordinary reduction formula after multiplying a reduced rational prefix by a radix power. |
+| [`DiscoveryIntegration.cross_radix_word_carry`](../NormalityChecker/DiscoveryIntegration.lean#L750) [GF-363](results.md#gf-363) | Every radix admits the same numerator, tail, and word carry split. |
+| [`DiscoveryIntegration.stoneham_23_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L773) [GF-363](results.md#gf-363) | Ternary shift identity for a head of the Stoneham form with parameters `(b, c, s, g) = (2, 3, 1, 3)`. |
+| [`DiscoveryIntegration.geometric_tail_window`](../NormalityChecker/DiscoveryIntegration.lean#L798) | A decreasing ratio bound gives an upper enclosure for every shifted tail, without any divisibility assumption on the observation radix. |
+| [`DiscoveryIntegration.factorial_reciprocal_correction`](../NormalityChecker/DiscoveryIntegration.lean#L823) [GF-366](results.md#gf-366) | The exact correction in the reciprocal factorial denominator. |
+| [`DiscoveryIntegration.mixed_radix_carry`](../NormalityChecker/DiscoveryIntegration.lean#L834) [GF-366](results.md#gf-366) | Mixed-radix carry recurrence for a forced prefix with integral and fractional entering parts. |
+| [`DiscoveryIntegration.factorial_head_step`](../NormalityChecker/DiscoveryIntegration.lean#L854) [GF-366](results.md#gf-366) | The next scaled factorial head is `N + 1` times the current head plus the integral and fractional parts of the entering scaled term. |
+| [`DiscoveryIntegration.factorial_digit_carry`](../NormalityChecker/DiscoveryIntegration.lean#L875) [GF-366](results.md#gf-366) | The factorial mixed-radix digit of any real `x` splits into a term from the scaled heads and carry corrections from the remainders. |
+| [`DiscoveryIntegration.factorial_carry_corridor`](../NormalityChecker/DiscoveryIntegration.lean#L894) [GF-366](results.md#gf-366) | Carry decisions from a one-sided factorial-tail enclosure. |
+| [`DiscoveryIntegration.lambert_chain_greedy_prefix`](../NormalityChecker/DiscoveryIntegration.lean#L979) [GF-384](results.md#gf-384) | Every reflected integer is the actual greedy prefix of the real Lambert series. |
+| [`DiscoveryIntegration.lambert_chain_zero_carry_reflection`](../NormalityChecker/DiscoveryIntegration.lean#L1067) [GF-384](results.md#gf-384) | The full reflected prefix identity, with the uncarried divisor counts in increasing powers of the radix. |
+| [`DiscoveryIntegration.lambert_chain_digit_recursion`](../NormalityChecker/DiscoveryIntegration.lean#L1075) [GF-384](results.md#gf-384) [GF-385](results.md#gf-385) | The next packed word is the old word repeated m times and incremented once. |
+| [`DiscoveryIntegration.quadratic_phase_difference`](../NormalityChecker/DiscoveryIntegration.lean#L1103) [GF-379](results.md#gf-379) | The first three finite differences remove the lower-degree coefficients. |
+| [`DiscoveryIntegration.cubic_phase_difference`](../NormalityChecker/DiscoveryIntegration.lean#L1110) [GF-379](results.md#gf-379) | The third unit forward difference of a cubic is six times its cubic coefficient. |
+| [`DiscoveryIntegration.quadratic_relation_visible_iff`](../NormalityChecker/DiscoveryIntegration.lean#L1117) [GF-379](results.md#gf-379) | The primitive quadratic relation is invisible precisely in radix two. |
+| [`DiscoveryIntegration.cubic_relation_visible_iff`](../NormalityChecker/DiscoveryIntegration.lean#L1131) [GF-379](results.md#gf-379) | For radix at least two, the primitive cubic relation is visible precisely when the radix differs from three, by divisibility of its coefficient magnitudes. |
+| [`DiscoveryIntegration.ternary_cubic_visible_relation`](../NormalityChecker/DiscoveryIntegration.lean#L1149) [GF-379](results.md#gf-379) | At width five the visible ternary cubic relations are integer multiples of the relation supported on offsets 0, 1, 3, and 4. |
+| [`DiscoveryIntegration.binary_quadratic_exceptional_phases`](../NormalityChecker/DiscoveryIntegration.lean#L1170) [GF-379](results.md#gf-379) | Characterizes the roots of `quadraticFourExcess` over all reals. |
+| [`DiscoveryIntegration.binary_quadratic_five_obstruction`](../NormalityChecker/DiscoveryIntegration.lean#L1212) [GF-379](results.md#gf-379) | Verifies the exact closed-form inequality `3*τ^2 - 2*τ + 1/4 ≠ 0` when `τ^2 = 1/12`. |
+| [`DiscoveryIntegration.ternary_cubic_chamber_obstruction`](../NormalityChecker/DiscoveryIntegration.lean#L1222) [GF-379](results.md#gf-379) | Verifies that the exact expression `(67 - 162*δ + 108*δ^2)/1944` differs from `1/3^5` when `δ^2 = 1/2`. |
+| [`DiscoveryIntegration.rational_cycle_value`](../NormalityChecker/DiscoveryIntegration.lean#L1233) [GF-389](results.md#gf-389) | A discounted affine cycle has an exact rational value. |
+| [`DiscoveryIntegration.finite_markov_optimum_unique`](../NormalityChecker/DiscoveryIntegration.lean#L1275) [GF-389](results.md#gf-389) | Bellman replay for a finite graph of Markov states and slopes. |
+| [`DiscoveryIntegration.rational_discrepancy_from_extrema`](../NormalityChecker/DiscoveryIntegration.lean#L1299) [GF-389](results.md#gf-389) | Rational certified minimum and maximum of F(x)-x give the exact extreme discrepancy of the distribution function F. |
+| [`DiscoveryIntegration.factorial_tail_budget`](../NormalityChecker/DiscoveryIntegration.lean#L1328) [GF-366](results.md#gf-366) | The error between the two factorial tails is bounded by a geometric series with squared ratio. |
+| [`DiscoveryIntegration.guarded_word_weight_sum`](../NormalityChecker/DiscoveryIntegration.lean#L1421) [GF-351](results.md#gf-351) | Weighted counts transfer by summing the extrema over each enclosure. |
+| [`DiscoveryIntegration.narrow_enclosure_transition_count`](../NormalityChecker/DiscoveryIntegration.lean#L1442) [GF-360](results.md#gf-360) | Count certified transitions from a single narrow enclosure. |
+| [`DiscoveryIntegration.erdos406_ternary_lag`](../NormalityChecker/DiscoveryIntegration.lean#L1493) [GF-370](results.md#gf-370) | Among three exponents separated by the ternary lifting period, one has next ternary digit two. |
+| [`DiscoveryIntegration.stoneham_23_prefix_numerator`](../NormalityChecker/DiscoveryIntegration.lean#L1539) [GF-363](results.md#gf-363) | For the Stoneham parameters `(b, c, s, g) = (2, 3, 1, 3)`, the head after `k > 0` terms has a numerator congruent to one modulo eight and modulo three. |
+| [`DiscoveryIntegration.endpoint_order_extension_limit`](../NormalityChecker/DiscoveryIntegration.lean#L1575) [GF-357](results.md#gf-357) | Abstract limit interface for a sequence of real endpoint arrays. |
+| [`DiscoveryIntegration.lambert_chain_low_counter`](../NormalityChecker/DiscoveryIntegration.lean#L1602) [GF-384](results.md#gf-384) | The lowest a(0) digits of each Lambert prefix are the level counter modulo b^(a(0)). |
+| [`DiscoveryIntegration.stoneham_23_actual_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L1629) [GF-363](results.md#gf-363) | Applies the special numerator theorem and ternary shift identity to `StonehamStatements.stoneham 2 3` with parameters `(b, c, s, g) = (2, 3, 1, 3)`. |
+| [`DiscoveryIntegration.finite_markov_policy_rational`](../NormalityChecker/DiscoveryIntegration.lean#L1646) [GF-389](results.md#gf-389) | A finite rational affine policy with strict loss or rank descent along every edge has rational values. |
+| [`DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period`](../NormalityChecker/DiscoveryIntegration.lean#L1871) [GF-384](results.md#gf-384) | The mean digit proves simple nonnormality at radix at least three and for binary chains with initial period at least three. |
 
 ### FrontierEscape
 
