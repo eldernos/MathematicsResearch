@@ -18,13 +18,13 @@
 
 * The incomplete-cycle constants were derived afresh (the note's 2*K_u*(2 + log *Q*)² and *d*² are replaced by the sharper form above); the bound holds for any window length and starting shift. This answers R8-m6.
 * The two-pair test of Theorem E is exactly *D_N* ≤ 1 − min{1/30, *e*⁰_N, *e*¹_N}; the converse is proved directly.
-* The replay script has non-vacuous checks and negative controls (R8-M1, R8-M2): the Gauss-sum equality case is attained, the Theorem A inequality is checked non-trivially at *Q* = 3¹³, and a control shows an additive-only bound fails.
+* The replay script has non-vacuous checks and controls (R8-M1, R8-M2, R7-N4): the Gauss-sum bound is a numerical enclosure check whose equality case is attained to within the fixed-point tolerance, the Theorem A inequality is checked non-trivially at *Q* = 3¹³ with exact factor enclosures, and a unit-orbit control over 1,300,000 complete cycles rejects deletion of the full-cycle term.
 
 ## Readiness (honest)
 
 * **Maturity.** Self-contained proofs. One model family wrote the Phase 45 notes and another reviewed them (R8); this manuscript was then rewritten and re-derived by the writing agent. No second-model review of this exposition. No human has read it.
 * **Specialist readiness.** Needs a reader in exponential sums over multiplicative subgroups and one in normal numbers and Stoneham constants. The Subspace Theorem input needs an expert check of the *p*-adic statement used.
-* **Remaining gaps.** (1) pre-clearing gaps (even *D*⁻ > 0 is open); (2) normality in any radix; (3) ternary pair positivity; (4) radices with *u* ≥ *g*² or λ ≥ *g*θ, for example α_{2,3} in radix 10; (5) literature search; (6) no Lean proof of these theorems (Phase 46 W1-L1 is formalising GF-365 separately).
+* **Remaining gaps.** (1) pre-clearing gaps (even *D*⁻ > 0 is open); (2) normality in the radices of Theorem D (λ > θ; normality when λ = θ is a consequence of Theorem C); (3) ternary pair positivity; (4) radices with *u* ≥ *g*² or λ ≥ *g*θ, for example α_{2,3} in radix 10; (5) literature search; (6) only partial Lean coverage (`discrepancy_and_interval_frequencies`, `classical`, `stoneham_23`, `stoneham_35_radix6`, and the `T ≤ P` incomplete-sum bound); the valuation-threshold specialization, all-prefix rate, quantitative window estimate and ternary stitching are Paper proofs.
 * **Venue.** After human review, a number-theory or uniform-distribution venue (for instance *Acta Arithmetica*, *Uniform Distribution Theory* or *Experimental Mathematics*, given the Stoneham lineage). The Phase 46 review order for the candidate batch is recorded in [`papers/CANDIDATES.md`](../CANDIDATES.md).
 
 ## Human gate

@@ -32,8 +32,8 @@ the prime-power bound is attained at d = p in every odd prime radix, and degrees
 Euler-Frobenius polynomials at the threshold. For degree one the order is exactly 1. For binary quadratics the order is 3
 except when {4 alpha} is 1/sqrt(12) or 1 - 1/sqrt(12), where it is 4 although a visible relation exists. For every real
 cubic with irrational leading coefficient X_3(P) has order exactly 4, with an explicit witness
-F_5(00000) = (121 - 162 delta)/1944 < 3^(-5) at delta = 1/sqrt 2. For algebraic delta the order and every word frequency are
-computed by a terminating exact algorithm, and a cutoff depending only on (b, d) shows that the orders are finite: no X_b(P)
+F_5(00000) = (121 - 162 delta)/1944 < 3^(-5) at delta = 1/sqrt 2. For algebraic delta, given its minimal polynomial and a rational isolating interval, a terminating exact
+algorithm computes the chamber polynomial of every word frequency and the exact order, and a cutoff depending only on (b, d) shows that the orders are finite: no X_b(P)
 is fully normal, or even disjunctive. A grid enclosure G_L <= D_inf <= G_L + 2 b^(-L) bounds the limiting discrepancy. The
 families are well studied as bracket words, where existence of word frequencies and non-disjunctivity are already known in
 greater generality, so the contribution is the explicit low-dimensional law, the divisibility criterion and the exact order;

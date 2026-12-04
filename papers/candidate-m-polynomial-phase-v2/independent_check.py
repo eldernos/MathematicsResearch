@@ -904,7 +904,9 @@ def check_offsets_and_relations():
                 same = [v for v in T if v != t and (v - t) % p == 0]
                 others = [v for v in T if v != t and (v - t) % p != 0]
                 ok(len(same) == s and all(vp(t - v, p) == 1 for v in same), "same-class differences have valuation exactly 1")
-                ok(all(vp(t - v, p) == 0 for v in others), "other differences are units")
+                # helper consistency check, not an independent one: `others` was selected by a nonzero residue modulo p,
+                # so a zero valuation is expected; the independent content is the total valuation exactly s below
+                ok(all(vp(t - v, p) == 0 for v in others), "helper consistency: differences with nonzero residue mod p are units")
                 ok(sum(vp(t - v, p) for v in T if v != t) == s, "denominator valuation exactly s")
             c = primitive_relation(T)
             ok(all(x % p != 0 for x in c), "every entry of the primitive relation is prime to p (p=%d s=%d)" % (p, s))
@@ -1080,7 +1082,7 @@ def check_nonvanishing_at_primitive_roots():
                 # a polynomial vanishes at a primitive p-th root of unity iff its folded coefficients are all equal
                 ok(len(set(f)) > 1, "E_d(zeta_p, v) != 0 for p=%d s=%d v=%s" % (p, s, v))
                 n += 1
-    # control for the radix-2 phenomenon: E_j(-1, 1/2) = 0 for odd j
+    # control for the radix-2 phenomenon: for odd degree j the radix-2 comparison E_j(-1, v) vanishes at the phase v = 1/2
     for j in (3, 5, 7, 9):
         E = ef_recursion(j, Fraction(1, 2))
         ok(sum(x * (-1) ** i for i, x in enumerate(E)) == 0, "control: E_%d(-1, 1/2) = 0" % j)
@@ -1156,7 +1158,7 @@ def main():
     n = check_sturm_real_rootedness()
     print("   %d exact Sturm counts: E_j(., v) has j distinct negative roots" % n)
     n = check_nonvanishing_at_primitive_roots()
-    print("   %d evaluations: E_d(zeta_p, v) != 0 for every family with p <= 13 (control p = 2 vanishes)" % n)
+    print("   %d evaluations: E_d(zeta_p, v) != 0 for every family with p <= 13 (radix-2 control: E_j(-1, 1/2) = 0 for odd j, so the radix-2 comparison vanishes for odd degrees at phase 1/2)" % n)
     n = check_slice_failure_at_threshold()
     print("   %d slice masses: the window T is not uniform for (p, s) = (3, 1), (5, 1)" % n)
     print("independent exact checks: %d assertions" % COUNT[0])

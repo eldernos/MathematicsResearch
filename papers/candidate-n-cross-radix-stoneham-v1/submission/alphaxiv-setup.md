@@ -8,7 +8,7 @@
 * **Authors:** Christopher Anderson (Independent Researcher)
 * **Primary subject (suggested):** math.NT (Number Theory); cross-list math.DS is optional. Subject class: MSC 11K16 (primary), 11L07, 11K38, 11A07.
 * **Licence (as in `metadata.toml`):** CC-BY-4.0
-* **PDF:** `papers/candidate-n-cross-radix-stoneham-v1/paper.pdf`, 12 pages, SHA-256 `5a21411ed6599f290be50e161ee4372ca3ae9d698c32c331c8e0c766955a0a27` (recompute before any upload)
+* **PDF:** `papers/candidate-n-cross-radix-stoneham-v1/paper.pdf`, 13 pages, SHA-256 `f08dba572e750ecce496af0a025756c2b15c70e7ab4e05563ffd59c43c007999` (recompute before any upload)
 * **Abstract:** paste the plain text of [`abstract.txt`](abstract.txt) (everything after the title line).
 
 ## AI disclosure (structured text)

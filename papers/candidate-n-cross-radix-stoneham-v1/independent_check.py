@@ -11,12 +11,14 @@ Predicates use the function ok(), not assert, so `python -O` runs exactly the sa
 Run:  python -I -B independent_check.py          (about 20-60 seconds)
       python -I -B -O independent_check.py       (identical output)
 
-What the checks are, and what they are not.  Items 1-3 test the algebraic and analytic steps of the incomplete-cycle
-estimate on small moduli.  Item 4 tests the final inequality on one large modulus where its right side is below the
-window length.  Items 5-8 replay the Stoneham window construction on exact rationals.  Items 9-10 re-derive the
-parameter conditions and the Bailey-Borwein list.  Item 11 replays the ternary stitching of the ternary section; its
-digit counts are finite measurements.  None of this proves an infinite statement: the limit theorems are proved in
-the manuscript.
+What the checks are, and what they are not.  Items 1-2 test the algebraic steps of the incomplete-cycle estimate on small
+moduli.  Item 3 is a NUMERICAL enclosure check of the Gauss-sum bound in 60-digit fixed point (a stated relative tolerance,
+not an exact algebraic identity).  Item 4 tests the final inequality at one large modulus: an exact enclosure of every factor
+of its right side, sampled interval counts, and an exact unit-orbit control with many complete cycles that cannot pass if
+the full-cycle term is deleted.  Items 5-7 replay the Stoneham window construction on exact rationals.  Item 8 re-derives the
+parameter conditions, the explicit decimals and the Bailey-Borwein list.  Item 9 replays the ternary stitching of the ternary
+section; its digit counts are finite measurements.  None of this proves an infinite statement: the limit theorems are proved
+in the manuscript.
 """
 
 import ast
@@ -272,7 +274,10 @@ def root_table(N):
 
 
 def check_gauss_bound():
-    """|G_chi(h)|^2 <= Q gcd(h,Q) for every character chi of <B> and every h, with G_chi(h) = sum_v chi(v) e(h v / Q)."""
+    """Numerical enclosure check of |G_chi(h)|^2 <= Q gcd(h,Q) for every character chi of <B> and every h, where
+    G_chi(h) = sum_v chi(v) e(h v / Q).  The roots of unity are 60-digit fixed-point integers, so each test carries the
+    relative tolerance 10^-24; it is NOT an exact algebraic equality, and a ratio that rounds to 1000 per mille means
+    'equal to within the tolerance', not 'equal'.  The exact proof of the bound is Lemma 2.3 of the manuscript."""
     slack = SCALE * SCALE // 10 ** 24
     worst = 0
     n = 0
@@ -305,17 +310,35 @@ def check_gauss_bound():
 
 # ---------------------------------------------------------------- 4. final inequality at one large modulus
 
+def exp_lower(n):
+    """Exact rational lower bound for e^n (n a nonnegative integer): a partial sum of the positive Taylor series."""
+    total, term = Fraction(0), Fraction(1)
+    for j in range(1, 80):
+        total += term
+        term = term * n * Fraction(1, j)
+    return total
+
+
 def check_large_scale():
     u, B, k = 3, 2, 13
     Q = u ** k
     t, d = kernel_modulus(u, B)
-    # K_3 < 5/2 because 5/2 (1 - 3^(-1/2)) >= 1  <=>  3 sqrt3 >= 5  <=>  27 >= 25
-    ok(27 >= 25, "K_3 < 5/2")
+    # Exact enclosure of each factor of the right side  d M / Q + K_u sqrt(Q) (1 + log Q)^2  of inequality (A):
+    #   K_3 <= 5/2  <=>  5 (1 - 3^(-1/2)) >= 2  <=>  3 sqrt3 >= 5  <=>  3^3 >= 5^2
+    ok(u ** 3 >= 5 ** 2, "K_3 <= 5/2")
     sq = isqrt(Q) + 1
-    L = 1 + (7 * Q.bit_length() + 9) // 10          # 1 + log Q <= 1 + (7/10) bits, since log 2 < 7/10
+    ok(sq * sq > Q, "sq >= sqrt(Q)")
+    L = 1 + (7 * Q.bit_length() + 9) // 10          # an integer meant to satisfy L >= 1 + log Q
+    ok(exp_lower(L - 1) >= Q, "L >= 1 + log Q, because exp(L - 1) >= Q (exact Taylor lower bound for exp)")
+    sqrt_part = ceil_div(5 * sq * L * L, 2)         # >= K_3 sqrt(Q) (1 + log Q)^2
+
+    def rhs_upper(M):
+        """Rounded-up upper enclosure of the right side of (A) for the window length M."""
+        return sqrt_part + ceil_div(d * M, Q)
+
     M = 900000
-    additive = ceil_div(5 * sq * L * L, 2) + ceil_div(d * M, Q)
-    ok(additive < M, "the right-hand side of (1) is below the window length at this scale")
+    additive = rhs_upper(M)
+    ok(additive < M, "the right-hand side of (A) is below the window length at this scale")
     for a in (0, 500000):
         pts = []
         v = pow(B, a, Q)
@@ -335,10 +358,21 @@ def check_large_scale():
             cnt = bisect_left(pts, hi) - bisect_left(pts, lo)
             err = abs(cnt * Q - M * (hi - lo))      # = Q * |count - M |I||
             worst = max(worst, err // Q)
-            ok(err <= additive * Q, "inequality (1) at Q = 3^13, a = %d" % a)
-    # negative control: the degenerate orbit B = 1 (every point equal to 1) must violate the same bound on [0, 2/Q)
+            ok(err <= additive * Q, "inequality (A) at Q = 3^13, a = %d" % a)
+    # Unit-orbit control with many complete cycles.  Every point of the orbit of 2 is a unit modulo 3^13, so the interval
+    # I = [0, 1/Q), which contains only the residue 0, has zero visits in every window of m complete periods.  The exact
+    # error is M |I| = M / Q (no point is enumerated).  With m = 1,300,000 the error M/Q exceeds the sqrt-term alone, so the
+    # full-cycle term d M / Q of (A) is what keeps the inequality true: deleting it makes this test fail.
+    P = len(orbit(B, Q))
+    ok(P * 3 == 2 * Q, "the orbit of 2 modulo 3^13 has period 2 * 3^12 = 2Q/3")
+    M_cyc = 1300000 * P
+    ok(M_cyc > sqrt_part * Q, "the exact error M/Q of the unit-orbit control exceeds the sqrt-term of (A)")
+    ok(M_cyc <= rhs_upper(M_cyc) * Q, "inequality (A) holds with its full-cycle term for the unit-orbit control")
+    # Constant-orbit control B = 1 (outside Theorem A: B = 1 is not covered): every point equals 1, so [0, 2/Q) has all
+    # M points while M|I| = 2M/Q.  This only shows that the sampled test is not vacuous at this scale; it is not an
+    # additive-term control.
     ctrl_err = (M * Q - M * 2) // Q
-    ok(ctrl_err > additive, "negative control: a constant orbit violates the bound, so the test can fail")
+    ok(ctrl_err > additive, "constant-orbit control (outside Theorem A) exceeds the bound, so the sampled test can fail")
     return additive, M, worst
 
 
@@ -534,7 +568,8 @@ def check_parameters():
         ok((5 < 2 ** (2 * p)) == (p >= 2), "5 < 2^{2p} exactly for p >= 2")
     # (5/4) log_6 2 < 1/2 and (3/2) log_6 2 < 3/5 both reduce to 2^5 < 6^2
     ok(2 ** 5 < 6 ** 2, "2^5 < 6^2")
-    ok(2 ** 5 < 6 ** 2 and Fraction(3, 2) * Fraction(2, 5) == Fraction(3, 5), "(3/2)(2/5) = 3/5")
+    ok(Fraction(5, 4) * Fraction(2, 5) == Fraction(1, 2) and Fraction(3, 2) * Fraction(2, 5) == Fraction(3, 5),
+       "(5/4)(2/5) = 1/2 and (3/2)(2/5) = 3/5, the thresholds equivalent to log_6 2 < 2/5")
     # decimal values of the explicit bounds (c/(c-1)) log_B r, certified from both sides in parts per 10^4
     certified = {}
     for (b, c, r, p, lo4, hi4) in ((2, 3, 5, 2, 8058, 8059), (2, 3, 5, 3, 6544, 6545), (2, 3, 5, 4, 5509, 5510),
@@ -544,6 +579,13 @@ def check_parameters():
         ok(r ** (c * 10 ** 4) > B ** ((c - 1) * lo4) and r ** (c * 10 ** 4) < B ** ((c - 1) * hi4),
            "certified decimal for B=%d" % B)
         certified[B] = (lo4, hi4)
+    # error exponents of the last two table rows (rounded down in the manuscript):
+    #   eta = 1 - (1/2) log_3 5 in (0.267, 0.268)  <=>  log_3 5 in (1.464, 1.466)  <=>  3^1464 < 5^1000 < 3^1466
+    ok(3 ** 1464 < 5 ** 1000 < 3 ** 1466, "eta of the clock (3,5,3,1) lies in (0.267, 0.268)")
+    #   eta = min(log_4 5, 1 - (1/2) log_4 5) = 1 - (1/2) log_4 5 in (0.419, 0.420)  <=>  log_4 5 in (1.160, 1.162)
+    ok(4 ** 1160 < 5 ** 1000 < 4 ** 1162, "eta of the clock (3,10,4,1) lies in (0.419, 0.420)")
+    # in both rows the minimum defining eta is the second term, because 1 - x/2 < x  <=>  x > 2/3  <=>  5^3 > 3^2 (resp. 4^2)
+    ok(5 ** 3 > 3 ** 2 and 5 ** 3 > 4 ** 2, "log_g 5 > 2/3 for g = 3, 4, so eta = 1 - (1/2) log_g 5")
     # Bailey-Borwein Example 1: the nonnormal bases for alpha_{2,3} up to 240 (their list), reproduced from Theorem 2
     bb = set()
     for B in range(2, 241):
@@ -596,7 +638,7 @@ def check_ternary():
         Pk, Pk1, PK = prefix(2, 3, 3, 1, k), prefix(2, 3, 3, 1, k + 1), prefix(2, 3, 3, 1, k + 3)
         # numerator of P_k is 1 mod 8 and 1 mod 3
         ok(Pk.numerator % 8 == 1 and Pk.numerator % 3 == 1, "reduced numerator of P_k is 1 mod 8 and mod 3")
-        ok((Pk.denominator, Pk.numerator) == (d(k), Pk.numerator) and gcd(Pk.numerator, Pk.denominator) == 1, "P_k reduced")
+        ok(Pk.denominator == d(k) and gcd(Pk.numerator, Pk.denominator) == 1, "P_k is in lowest terms with denominator d_k")
         sh = Pk1 * 3 ** m
         den = sh.denominator
         ok(den & (den - 1) == 0 and den.bit_length() - 1 <= 3 ** (k + 1), "denominator of 3^m P_{k+1} divides 2^{3^{k+1}} (m = r_{k+1})")
@@ -644,12 +686,12 @@ def main():
     print("   %d (u, B, k) cases, %d interval counts, negative control (smaller d fails) confirmed" % (nc, ni))
     print("2. orbit sizes |h<B>| >= phi(Q/g0) P / phi(Q) and phi(Q)/phi(Q/g0) <= g0")
     print("   %d (Q, B, h) cases" % check_orbit_sizes())
-    print("3. Gauss sums |G_chi(h)|^2 <= Q gcd(h,Q) in 60-digit fixed point, with the Parseval identity as an engine test")
+    print("3. numerical enclosure of the Gauss-sum bound |G_chi(h)|^2 <= Q gcd(h,Q) in 60-digit fixed point (tolerance 10^-24; Parseval as an engine test)")
     n3, worst = check_gauss_bound()
-    print("   %d sums; largest |G|^2 / (Q g0) is %d per mille" % (n3, worst))
-    print("4. inequality (1) at Q = 3^13 where the right side is below the window length")
+    print("   %d sums; largest |G|^2 / (Q g0) is %d per mille (numerical, to within the stated tolerance)" % (n3, worst))
+    print("4. inequality (A) at Q = 3^13 where the right side is below the window length; exact enclosure of its factors; unit-orbit control with complete cycles")
     add, M, w = check_large_scale()
-    print("   right side %d < M = %d; largest observed absolute error %d" % (add, M, w))
+    print("   right side %d < M = %d; largest observed absolute error %d; 1,300,000-cycle control passes only with the full-cycle term" % (add, M, w))
     print("5. windows, clearance, minimality and tail bound for 7 clocks")
     print("   %d nonempty windows checked" % check_windows())
     print("6. orbit points = rational orbit + tail in (0, 1/Q]; boundary-arc perturbation lemma")

@@ -22,18 +22,18 @@ The proof has two halves. Below the threshold, a relation of length at most *d* 
 
 Version 1's results are unchanged: the limit law as a finite union of polytopes, the divisibility criterion at *d* + 1 offsets, the prime-power bound, the binary quadratic exceptional phases, order 4 for every real cubic in base 3, the exact algorithm and cutoff, and the discrepancy enclosure.
 
-**Scope.** Only the coding *n* ↦ ⌊*b* {*P*(*n*)}⌋ with irrational leading coefficient is treated. The family is well studied as bracket words, where existence of word frequencies and non-disjunctivity are prior art in greater generality; priority for the criteria and exact orders is provisional. Theorem H concerns a constructed family and no classical constant; no benchmark status changes. The exact order for degrees *ps* with *s* + 1 ∤ *p* − 1, for degrees that are not multiples of *p*, and for composite radices is open.
+**Scope.** Only the coding *n* ↦ ⌊*b* {*P*(*n*)}⌋ with irrational leading coefficient is treated. The family is well studied as bracket words, where existence of word frequencies and non-disjunctivity are prior art in greater generality; priority for the criteria and exact orders is provisional. Theorem H concerns a constructed family and no classical constant; no benchmark status changes. The exact order is open only in the cases not already determined by the criterion at *d* + 1 offsets (exact order *d* when *b* ∤ C(*d*, *i*) for all 0 < *i* < *d*), by Theorems C, G and H, or by the chamber classification of the unpublished predecessor note; examples are (*p*, *s*) = (5, 2) (degree 10) and the binary quartic.
 
 ## Evidence
 
-Theorem H is a **Paper proof**; no Lean theorem proves it (the moment and valuation lemmas are finite integer statements that could be formalised separately). Its finite components (offsets, valuations, critical relation, support count, Euler–Frobenius series identity with a mutation control, exact Sturm counts, nonvanishing at primitive roots, slice masses) are replayed as **Finite certificates** on the 14 pairs (*p*, *s*) with *p* ≤ 13; many exact assertions do not prove an infinite theorem. See [VERIFICATION.md](VERIFICATION.md) and [PRIORITY_AND_READINESS.md](PRIORITY_AND_READINESS.md).
+Theorem H is a **Paper proof**; no Lean theorem proves it (the moment and valuation lemmas are finite integer statements that could be formalised separately). The Lean declaration `polynomial_phase_relation` is the moment identity only; Vandermonde rank and Weyl equidistribution have separate written arguments. The exact algorithm of Theorem E computes the chamber polynomial of each word frequency (frequencies are globally piecewise polynomial in δ) from the minimal polynomial and a rational isolating interval. Its finite components (offsets, valuations, critical relation, support count, Euler–Frobenius series identity with a mutation control, exact Sturm counts, nonvanishing at primitive roots, slice masses) are replayed as **Finite certificates** on the 14 pairs (*p*, *s*) with *p* ≤ 13; many exact assertions do not prove an infinite theorem. See [VERIFICATION.md](VERIFICATION.md) and [PRIORITY_AND_READINESS.md](PRIORITY_AND_READINESS.md).
 
 ## Files
 
 | # | File | Content |
 |---|---|---|
 | 1 | [paper.tex](paper.tex) | manuscript source |
-| 2 | [paper.pdf](paper.pdf) | compiled on Hail; 17 pages; 559,789 bytes; SHA-256 `06841126cd105b7301467ed02286e9458637097a779ea1a2d6616a514c480446` |
+| 2 | [paper.pdf](paper.pdf) | compiled on Hail; 17 pages; 558,425 bytes; SHA-256 `458e248470c1cd31ab08724b00174a3d334d60acdfcdcfd8c1a3773dbf1930b5` |
 | 3 | [references.bib](references.bib) | bibliography; unread or unverified items are flagged |
 | 4 | [independent_check.py](independent_check.py) | exact recomputation (83,886 assertions plus 1,600,000 certified digits; sections 1–9 as in v1, section 10 new; standard library, no floating point) |
 | 5 | [VERIFICATION.md](VERIFICATION.md), [PRIORITY_AND_READINESS.md](PRIORITY_AND_READINESS.md) | records, priority and readiness |
@@ -45,3 +45,7 @@ Theorem H is a **Paper proof**; no Lean theorem proves it (the moment and valuat
 python3 -I -B papers/candidate-m-polynomial-phase-v2/independent_check.py      # about 10 s
 python3 -I -B -O papers/candidate-m-polynomial-phase-v2/independent_check.py   # identical checks
 ```
+
+## Provenance (operational)
+
+Registry `GF-341`, `GF-380`. Predecessor notes cited in the manuscript as unpublished: `notes/phase45/w1-hj-phases-chains-sol.md` (binary quadratic classification, chamber classification) and `notes/phase45/w3-escalation-named-targets-sol.md` (Theorem 8, source of Theorem H); reviews R6 and R8 of Phase 45; repair review R7 of Phase 46 (`notes/phase46/r7-review-p1-manuscripts-sol.md`) and the repair record `notes/phase46/w1-p1-manuscripts-sonnet.md`. Research and Lean pin `e8edd3af5343aea4d64a42fa4b1488ecc7d960f3`. These are internal, AI-written and not independent human peer review.
