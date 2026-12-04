@@ -1,6 +1,6 @@
 # Phase 45 Campaign I · Wrap duration and odd-denominator logarithm states
 
-Let $R_n=\sum_{a=1}^n2^{n-a}/a$, $r_n=\{R_n\}$, and $q_n=\lfloor 2r_n+1/(n+1)\rfloor$. Mark time $n\ge1$ when $r_n>1-1/(n+1)$. Each maximal marked interval is entirely a positive or entirely a negative Taylor-wrap episode. Its last carry $q_n$ identifies the sign, so the entire duration can be counted from rational states. For the actual $\ln2$, the number of unwrapped positions through $N$ is at least $(1/(2\ln2\,\ln K)-o(1))(\ln N)^2$, with $K=3.376664$ from the Phase 36 dyadic approximation bound. The coefficient is sharp under the corresponding run-end bound alone.
+Let $R_n=\sum_{a=1}^n2^{n-a}/a$, $r_n=\{R_n\}$, and $q_n=\lfloor 2r_n+1/(n+1)\rfloor$. Mark time $n\ge1$ when $r_n>1-1/(n+1)$. Each maximal marked interval is entirely a positive or entirely a negative Taylor-wrap episode. Its last carry $q_n$ identifies the sign, so the entire duration can be counted from rational states. For the actual $\ln2$, the number of unwrapped positions through $N$ is at least $(1/(2\ln2\,\ln K)-o(1))(\ln N)^2$. The coefficient is approximately $0.5928$ with $K=3.376664$, using the repository's GF-182 and its prime number theorem input. Applying Marcovecchio's published irrationality exponent to dyadic approximants alone gives approximately $0.5663$ with limiting $K=3.57455391$. The formula is sharp under the corresponding run-end bound alone.
 
 The odd-denominator recurrence gives exact digit guards and a prime-power formula for survival or cancellation of its largest local pole. The protected primes alone leave a full cylinder choice. On an interval of linearly many shifts, the same protected residues and the same updates can coexist with every binary word of that length if the remaining components of the initial residue are free.
 
@@ -19,7 +19,7 @@ Write $x=\ln2$, $u_n=\{2^nx\}$, $d_{n+1}=\lfloor2u_n\rfloor$ and $\delta_n=1/(n+
 
 Their recurrences are $t_{n+1}=2t_n-\delta_n$ and $v_{n+1}=2v_n-1/((n+1)(n+2))$. Put $c_n^+=\lfloor r_n+t_n\rfloor$, $c_n^-=\lfloor\{S_n\}+v_n\rfloor$ and $z_n=[r_n>1-\delta_n]$, where brackets denote an indicator. The two corrected states are $u_n=r_n+t_n-c_n^+$ and $1-u_n=\{S_n\}+v_n-c_n^-$, using irrationality. The flags are 0 or 1 and satisfy $c_n^+=[u_n<t_n]$, $c_n^-=[1-u_n<v_n]$. Since $\{S_n\}=1-\delta_n+z_n-r_n$, adding the corrected states gives $z_n=c_n^++c_n^-$, including the strict boundary convention at $r_n=1-\delta_n$.
 
-**Theorem 1.1 (Sign and duration).** The sign is constant on every run of marks $z_n=1$. A maximal marked interval ending at $e$ is positive if $q_e=2$ and negative if $q_e=1$.
+**Theorem 1.1 (Sign and duration).** The sign is constant on every run of marks $z_n=1$. Every carry before the last mark of a maximal marked interval is 1 for either sign. The last carry alone identifies the sign. An interval whose last mark is $e$ is positive if $q_e=2$ and negative if $q_e=1$.
 
 **Proof.** A positive wrap forces $d_{n+1}=0$. It gives $u_{n+1}<2t_n$, and $2t_n+v_{n+1}=\delta_n+\delta_{n+1}<1$ for $n\ge1$, excluding a negative wrap there. A negative wrap forces $d_{n+1}=1$. It gives $1-u_{n+1}<2v_n$, and $2v_n+t_{n+1}=\delta_n<1$, excluding a positive wrap there. Taking differences of integer parts gives
 
@@ -27,7 +27,7 @@ Their recurrences are $t_{n+1}=2t_n-\delta_n$ and $v_{n+1}=2v_n-1/((n+1)(n+2))$.
 q_n=d_{n+1}+2c_n^+-c_{n+1}^+.
 ```
 
-At the exit this is 2 for a positive episode and 1 for a negative episode. An infinite marked episode would be a constant digit tail, excluded by irrationality. Thus looking ahead to the end of the last episode recovers exact occupancy in a finite prefix. Without that lookahead the unknown portion is bounded by the terminal marked run length. During persistence of a positive wrap, the gap $1-r_n$ evolves by doubling and subtracting $\delta_n$, so $t_n-(1-r_n)$ doubles exactly. □
+While an episode persists, the identity gives 1 for a positive episode and 1 for a negative episode. At the exit it gives 2 for a positive episode and 1 for a negative episode. An infinite marked episode would be a constant digit tail, excluded by irrationality. Thus looking ahead to the end of the last episode recovers exact occupancy in a finite prefix. Without that lookahead the unknown portion is bounded by the terminal marked run length. During persistence of a positive wrap, the gap $1-r_n$ evolves by doubling and subtracting $\delta_n$, so $t_n-(1-r_n)$ doubles exactly. □
 
 **Corollary 1.2 (Two exact digit counts).** At times $1\le n\le N$, let $W_N^\pm=\sum c_n^\pm$, $B_d(N)=\#\{n:z_n=0,q_n=d\}$ for $d=0,1$, and $J_N=\#\{n:c_n^+=0,c_{n+1}^+=1\}$. The digit counts are
 
@@ -54,7 +54,7 @@ For either sign the sum of the lower expressions differs from the total duration
 
 **Barrier 2.2 (Start bounds allow maximal wrap density).** Keep the two tails and change the initial heads to $R'_0=x'-x,\ S'_0=x-x'$, so $R'_n=2^nx'-t_n$ and $S'_n=2^n(1-x')-v_n$. All wrap tests and cost inequalities persist. For $0\le\alpha\le1$, concatenate the $k$-th zero and one runs with lengths $1+\lfloor\alpha k^2\rfloor$ and $1+\lfloor(1-\alpha)k^2\rfloor$. The zero fraction tends to $\alpha$ by summing the complete pairs and allowing $O(k^2)$ error out of $\Theta(k^3)$ positions for the last incomplete pair. At most $O(k\log k)$ positions are unwrapped by Theorem 2.1. Thus positive and negative wrap densities tend to $\alpha$ and $1-\alpha$ with sublinear starts. Maximal positive duration and positive duration under simple normality are both possible with this forcing.
 
-In the other direction, concatenate $(0^k1^k)^{2^{k^2}}$ for $k=1,2,\ldots$. Stage $k$ begins after $2^{(k-1)^2}$ positions. The remaining length is at most $k$, so the endpoint distance is at least $2^{-k-1}$ and both wraps are eventually absent. The incomplete pair has imbalance at most $k$, giving simple normality. The transition count is $o(N)$ since eventually all runs exceed any fixed length. For each fixed $g$, all but $o(N)$ sampled states begin with $g$ identical digits, so $D^+=1$. These examples change the initial heads. Any prescribed finite prefix can also be programmed using a dyadic translation of $x$, which keeps the modified initial heads rational.
+In the other direction, concatenate $(0^k1^k)^{2^{k^2}}$ for $k=1,2,\ldots$. The number of positions before stage $k$ is $\sum_{i<k}2i\,2^{i^2}$, asymptotic to $2(k-1)2^{(k-1)^2}$. The remaining length is at most $k$, so the endpoint distance is at least $2^{-k-1}$ and both wraps are eventually absent. The incomplete pair has imbalance at most $k$, giving simple normality. The transition count is $o(N)$ since eventually all runs exceed any fixed length. For each fixed $g$, all but $o(N)$ sampled states begin with $g$ identical digits, so $D^+=1$. These examples change the initial heads. Any prescribed finite prefix can also be programmed using a dyadic translation of $x$, which keeps the modified initial heads rational.
 
 ## 3. A quantitative duration bound for the actual logarithm (A1, A5)
 
@@ -71,7 +71,9 @@ The coefficient is sharp under the stated run-end bound alone.
 
 For sharpness choose zero runs starting at $a_i$ and ending at $e_i=\lfloor K a_i\rfloor$, separated by singleton ones, with $a_1$ large. Then $a_{i+1}=K a_i+O(1)$ gives $\ln a_i=i\ln K+O(1)$, by summing the exponentially decreasing logarithmic increment errors. Each completed zero run has $\log_2 e_i+O(1)$ unwrapped positions by Theorem 2.1. The singleton ones contribute $O(\log N)$ altogether and the final clipped run contributes $O(\log N)$ since its end is $O(N)$. Summing gives equality in the limiting coefficient. □
 
-**Application to $\ln2$ (Paper proof using a prior bound).** The Phase 36 estimate with multiplier 1 gives $\|2^a\ln2\|>2^{-(K-1)a}$ eventually for $K=3.376664$. A constant run of length $l$ beginning at time $a$ gives $\|2^a\ln2\|\le2^{-l}$, so its endpoint is at most $Ka+O(1)$. Phase 36 uses the prime number theorem as **External input**. Independently Marcovecchio's published irrationality-exponent bound gives the same run endpoint conclusion with $K=3.57455391$, using dyadic approximants with denominator dividing $2^a$. [Phase 36 approximation theorem](../phase36/w1-log2-analytic-sol.md#1-two-opposite-rational-approximants-at-one-prime) · [Marcovecchio, Theorem 1.1](https://www.impan.pl/shop/publication/transaction/download/product/82234#page=1)
+**Application to $\ln2$ (Paper proof using prior bounds).** A constant run of length $l$ beginning at time $a$ gives $\|2^a\ln2\|\le2^{-l}$. The Phase 36 estimate GF-182 at multiplier 1 gives $\|2^a\ln2\|>2^{-(K-1)a}$ eventually for $K=3.376664$, so the run ends by $Ka+O(1)$ and the coefficient is approximately $0.5928$. This route uses the repository's GF-182 with the prime number theorem as **External input**. [Phase 36 approximation theorem](../phase36/w1-log2-analytic-sol.md#1-two-opposite-rational-approximants-at-one-prime)
+
+The published fallback uses Marcovecchio's bound $\mu(\ln2)<3.57455391$ as **External input**. For a nearest dyadic approximant $p/2^a$ the reduced denominator is at most $2^a$ and tends to infinity. The exponent bound therefore gives $\|2^a\ln2\|>2^{-(K-1)a}$ eventually with $K=3.57455391+\epsilon$ for each $\epsilon>0$. Letting $\epsilon\downarrow0$ in Theorem 3.1 gives the coefficient of approximately $0.5663$ with limiting $K=3.57455391$. [Marcovecchio, Theorem 1.1](https://www.impan.pl/shop/publication/transaction/download/product/82234#page=1)
 
 If $T(N)$ counts transitions at shifts 1 through $N$, iterating the run-end inequality gives $T(N)\ge\ln N/\ln K-O(1)$. Both digits occur at least $\lfloor(T(N)-1)/2\rfloor$ times within the sampled prefix, by alternating transition orientations and omitting the final pair if it leaves the prefix. These lower count bounds have ratios to $N$ tending to zero.
 
@@ -87,7 +89,7 @@ If $T(N)$ counts transitions at shifts 1 through $N$, iterating the run-end ineq
 \end{aligned}
 ```
 
-Substitute $r_n=q_n-\delta_n+r_{n+1}-r_n$ and sum by parts. The potential term has absolute value bounded by $|a_1|+|a_N|+\sum_{n=2}^N|a_n-a_{n-1}|$. For unit weights the harmonic correction is $O(\log N)$. For the opposite head $q_n^-=\lfloor2\{S_n\}+1/((n+1)(n+2))\rfloor$, adding the two digit identities gives $q_n+q_n^-=1+2z_n-z_{n+1}$. The opposite corrected states sum to $1-\delta_n$, so this cancellation leaves their difference to be estimated.
+Substitute $r_n=q_n-\delta_n+r_{n+1}-r_n$ and sum by parts. The potential term has absolute value bounded by $|a_1|+|a_N|+\sum_{n=2}^N|a_n-a_{n-1}|$. For unit weights the harmonic correction is $O(\log N)$. For the opposite head $q_n^-=\lfloor2\{S_n\}+1/((n+1)(n+2))\rfloor$, adding the two digit identities gives $q_n+q_n^-=1+2z_n-z_{n+1}$. The corrected head phases $r_n-c_n^+$ and $\{S_n\}-c_n^-$ sum to $1-\delta_n$. Their difference is $2(r_n-c_n^+)-1+\delta_n$, so requiring its sum through $N$ to be $o(N)$ is equivalent to the corrected mean criterion below.
 
 **Conditional (necessary and sufficient signed estimate).** Write $M_N=\sum_{n=1}^N r_n$. Simple normality is equivalent to each of $(M_N-W_N^+)/N\to1/2$ and
 
@@ -123,7 +125,7 @@ C_{j+1}\equiv 2\frac{L_{m'}}{L_m}C_j+
 
 Evaluate the entering term only when $m'=m+1$. For every included term $j-a\ge k\ge v_2(a)$, so clearing the common denominator proves the update. Here $m'-m$ is 0 or 1, with a pause when $j+1$ is a power of 2, and $C_2=0,\ L_1=1$. Adding the exact terms with $m<a\le j$ to $C_j/L_m$ before taking the fractional part gives $r_j$.
 
-**Theorem 5.2 (Guarded digit-interval and mass transfer).** Suppose a head phase $\rho$ and rational tail bounds $u\le E\le v$ satisfy $\{b^j x\}=\{\rho+E\}$ with $b\ge2$. For word length $l\ge1$, put $P=\lfloor b^l(\rho+u)\rfloor,\ Q=\lfloor b^l(\rho+v)\rfloor$. The actual $l$-digit word, read as an integer, belongs to the residues of $P,\ldots,Q$ modulo $b^l$ by monotonicity of the floor. For any set of words the number of shifts where all candidates belong to the set is a lower bound on its count. The number of shifts with at least one candidate in the set is an upper bound. The same argument with the minimum and maximum of any digit weight over the candidates bounds its total mass. This uses the full candidate range even when the real interval crosses the integer seam.
+**Theorem 5.2 (Guarded digit-interval and mass transfer).** Suppose a head phase $\rho$ and rational tail bounds $E_-\le E\le E_+$ satisfy $\{b^j x\}=\{\rho+E\}$ with $b\ge2$. For word length $l\ge1$, put $P=\lfloor b^l(\rho+E_-)\rfloor,\ Q=\lfloor b^l(\rho+E_+)\rfloor$. The actual $l$-digit word, read as an integer, belongs to the residues of $P,\ldots,Q$ modulo $b^l$ by monotonicity of the floor. For any set of words the number of shifts where all candidates belong to the set is a lower bound on its count. The number of shifts with at least one candidate in the set is an upper bound. The same argument with the minimum and maximum of any digit weight over the candidates bounds its total mass. This uses the full candidate range even when the real interval crosses the integer seam.
 
 For the binary schedule the tail is $E=2^k\sum_{t\ge0}2^{-t-1}/(m+1+t)$. Let $M_0=1$ and $M_h=\sum_{i<h}\binom hi M_i$ for $h\ge1$. These are the moments of $2^{-t-1}$, by conditioning on $t=0$ or $t\ge1$ and shifting $t-1$ in the second case. The finite geometric identity gives the two enclosure endpoints
 
@@ -178,32 +180,32 @@ In particular all zeros and all ones are compatible with these local data. The o
 
 Set $d_r=r/\prod_{p\mid b}p^{v_p(r)}$ and $L_m=\operatorname{lcm}_{r\le m}d_r$, taking $L_0=1$. For $r\le m$ we have $e_p(j-r)\ge v_p(r)$, so the cleared multiplier $b^{j-r}/(r/d_r)$ is integral. The scaled head has denominator dividing $L_m$. Each $\kappa_b$ increases by at most one per step, so $m$ stays put or increases by one. The update of Theorem 5.1 holds with old-residue multiplier $bL_{m'}/L_m$ and entering term $a_{m'}(b^{j+1-m'}/(m'/d_{m'}))(L_{m'}/d_{m'})$ when $m'=m+1$. For $p\nmid b$, the pole formula of Theorem 5.5 becomes $b^{j-p^a}\sum_{h\le K_p}a_{hp^a}b^{-(h-1)}/h\bmod p$, by the same Fermat reduction.
 
-**Theorem 6.2 (Logarithm guards in the four radices).** For $x=\ln(v/u)$, take $1\le u<v<2b$ and $a_r=(b-u)^r-(b-v)^r$. The series follows by subtracting the Taylor series of $-\ln(1-z)$ evaluated at $z=(b-u)/b$ and $z=(b-v)/b$. For $\ln2,\ln3,\ln(3/2)$, respectively, one choice of $(v,u)$ is
+**Theorem 6.2 (Logarithm guards in the four radices).** For $x=\ln(B/A)$, take $1\le A<B<2b$ and $a_r=(b-A)^r-(b-B)^r$. The series follows by subtracting the Taylor series of $-\ln(1-z)$ evaluated at $z=(b-A)/b$ and $z=(b-B)/b$. For $\ln2,\ln3,\ln(3/2)$, respectively, one choice of $(B,A)$ is
 
 - In radix 3, use $(4,2),(3,1),(3,2)$.
 - In radix 5, use $(6,3),(6,2),(6,4)$.
 - In radix 6, use $(6,3),(6,2),(6,4)$.
 - In radix 10, use $(10,5),(12,4),(12,8)$.
 
-The ternary $\ln2$ row has $a_r=2$ at odd $r$ and 0 at even $r$. For $\ln(1+1/k)$ use $(v,u)=(k+1,k)$ whenever $k+1<2b$. For larger $k$ take $b^s$ with $k+1<2b^s$ and convert each certified $b^s$-digit into its $s$ base-$b$ digits with leading zeros retained.
+The ternary $\ln2$ row has $a_r=2$ at odd $r$ and 0 at even $r$. For $\ln(1+1/k)$ use $(B,A)=(k+1,k)$ whenever $k+1<2b$. For larger $k$ take $b^s$ with $k+1<2b^s$ and convert each certified $b^s$-digit into its $s$ base-$b$ digits with leading zeros retained.
 
-For each $\sigma=b-u$ or $b-v$, the absolute remainder after $M\ge m$ terms is bounded by
+For each $\sigma=b-A$ or $b-B$, the absolute remainder after $M\ge m$ terms is bounded by
 
 ```math
 \frac{|\sigma|^{M+1}}{(M+1)b^M(b-|\sigma|)}.
 ```
 
-Replace $1/r$ by $1/(M+1)$ and sum the geometric tail. Append the exact scaled terms between $m+1$ and $M$ to $C_j/L_m$, then apply Theorem 5.2 with the sum of the remainder bounds multiplied by $b^j$ as a symmetric radius. For fixed $j,l$ the guard eventually selects the unique word. Indeed $\ln(v/u)$ is irrational: if it were $A/B>0$ with positive integers $A,B$, $e^A=(v/u)^B$ would be rational. The polynomial $P_k(t)=t^k(A-t)^k/k!$ has integral derivatives of every order at 0 and $A$, by its coefficients and reflection. Repeated integration by parts gives $\int_0^A e^tP_k(t)\,dt$ as an integer plus an integer times $e^A$. Multiplication by a fixed denominator of $e^A$ would give a positive integer tending to zero, since the integral is bounded by $A e^A A^{2k}/k!$. So the phase is off the word boundaries, and the shrinking guard terminates.
+Replace $1/r$ by $1/(M+1)$ and sum the geometric tail. Append the exact scaled terms between $m+1$ and $M$ to $C_j/L_m$, then apply Theorem 5.2 with the sum of the remainder bounds multiplied by $b^j$ as a symmetric radius. For fixed $j,l$ the guard eventually selects the unique word. Indeed $\ln(B/A)$ is irrational: if it were $D/E>0$ with positive integers $D,E$, $e^D=(B/A)^E$ would be rational. The polynomial $P_k(t)=t^k(D-t)^k/k!$ has integral derivatives of every order at 0 and $D$, by its coefficients and reflection. Repeated integration by parts gives $\int_0^D e^tP_k(t)\,dt$ as an integer plus an integer times $e^D$. Multiplication by a fixed denominator of $e^D$ would give a positive integer tending to zero, since the integral is bounded by $D e^D D^{2k}/k!$. So the phase is off the word boundaries, and the shrinking guard terminates.
 
 For $|\sigma|=1$ also use a fixed-order signed guard. Put $z=\sigma/b$ and $M_i(z)=\sum_{t\ge0}t^i z^t$ with $t^0=1$. Then $M_0(z)=1/(1-z)$, and shifting $t$ gives $(1-z)M_i(z)=z\sum_{h<i}\binom ih M_h(z)$ for $i\ge1$. A finite geometric expansion gives the scaled center $b^{j-m-1}\sigma^{m+1}\sum_{i<h}(-1)^iM_i(z)/(m+1)^{i+1}$ and a symmetric radius $b^{j-m-1}M_h(|z|)/(m+1)^{h+1}$. Subtract the centers and add the radii for a logarithm difference. In ternary $\ln2$, the width is $O_h(j^{-h})$ since $3^{\kappa_3(j)}\le j$. For $|\sigma|>1$ the crude tail bound can grow at the clearing cutoff. The extended-tail guards still work and may require linearly many corrections. These recurrence results give no limiting digit law in the four radices.
 
 ## 7. Finite evidence and Lean targets (B4)
 
-**Finite certificate.** The [standalone verifier](../../scripts/phase45_ab_wrap_recurrence_sol.py) uses integers and fractions. It independently encloses reference digits using the positive series $2\sum_{i\ge0}z^{2i+1}/(2i+1)$, where $z=(v-u)/(v+u)$ for $\ln(v/u)$. The reference digits then check the native wrap and conservation identities and the moving-interval guards.
+**Finite certificate.** The [standalone verifier](../../scripts/phase45_ab_wrap_recurrence_sol.py) uses integers and fractions. It independently encloses reference digits using the positive series $2\sum_{i\ge0}z^{2i+1}/(2i+1)$, where $z=(B-A)/(B+A)$ for $\ln(B/A)$. The reference digits then check the native wrap and conservation identities and the moving-interval guards.
 
 - At native shifts 1–8,192 there were 4,033 ones, 4,207 transitions, and five positive wrap episodes of lengths $1,1,1,2,3$. There were zero negative episodes in this prefix. The floors of one million times the raw and corrected means were 492,309 and 491,333.
 - At odd-recurrence shifts 2–8,192 there were 4,206 reference transitions. The orders 1, 2 and 3 certified 4,199, 4,204 and 4,205 respectively. At order 3 the certified counts for single digits were 4,157 zeros and 4,031 ones. The remainder consists of uncertified positions.
-- In each of the four radices the three logarithms were checked through shifts 2–96 with exact two-digit enclosures. The barrier replay preserves nine protected primes while checking five different 32-bit words. Translated binary prefixes separately exercise each wrap sign.
+- In each of the four radices the three logarithms were checked through shifts 2–96 with exact two-digit enclosures. At the barrier replay's starting shift 128, the cutoff is 121, so $H=\lfloor121/3\rfloor=40$. The replay preserves eight protected primes through shift 168 for five different 40-bit words. Translated binary prefixes check Theorem 2.1 for complete and clipped zero-runs and one-runs, including negative wraps.
 
 **Lean 4 candidates for Phase 45 §6 priorities 1–3.**
 

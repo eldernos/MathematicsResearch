@@ -136,14 +136,16 @@ def native_components(base, prime, factor, spacing):
             for k in powers(5, CUTOFF // (8 * j))
         )
         check(by_owner[1] == smooth, "dilated binary smooth support")
-        single = {2 * j for j in powers(3, CUTOFF // 2)}
+        seed_two = {2 * j for j in powers(3, CUTOFF // 2)}
+        seed_four = {4 * j for j in powers(3, CUTOFF // 4)}
         dilated = {
             16 * j * k
             for j in powers(3, CUTOFF // 16)
             for k in powers(2, CUTOFF // (16 * j))
         }
-        check(single.isdisjoint(dilated) and (single | dilated) <= direct[3],
-              "binary smooth subseries of the complement")
+        support = seed_two | seed_four | dilated
+        check(len(support) == len(seed_two) + len(seed_four) + len(dilated) and support <= direct[3],
+              "disjoint binary normal subseries of the complement")
     else:
         smooth = sum(
             terms[i] for i in terms if strip(strip(strip(i, 5), 7), 11) == 1
@@ -203,15 +205,55 @@ def signed_sum(base, packet):
     return sum((w * Q(sign(i, base), i) for i, w in packet), Q(0))
 
 
-def native_weights(base, seed, companion, w_seed, w_companion, prime):
-    packet = ((seed, w_seed), (companion, w_companion))
+def native_weights(base, prime, packet, residual):
     check(signed_sum(base, packet) == 0, "weighted signed sum")
-    check(seed < prime * companion and companion < prime * seed, "weighted reset spread")
-    for m, weight in packet:
-        for j in range(3):
-            term = atom(base, 1 if base == 2 else 2, m * prime**j)
-            check(term * weight + term * (1 - weight) == term, "native coefficient recovery")
+    seeds = {m for m, _ in packet}
+    check(max(seeds) < prime * min(seeds), "weighted reset spread")
+    check(all(weight.denominator % prime for _, weight in packet), "axis-integral packet weights")
+    factor = 1 if base == 2 else 2
+    native = {m * prime**j: atom(base, factor, m * prime**j) for m in seeds for j in range(3)}
+    allocated = Counter()
+    for tags in (packet, residual):
+        check(len({m for m, _ in tags}) == len(tags), "duplicate seed within a tag")
+        for m, weight in tags:
+            check(0 < weight <= 1, "native tag weights must be positive and at most one")
+            for j in range(3):
+                index = m * prime**j
+                allocated[index] += weight * atom(base, factor, index)
+    check(allocated == native, "packet and residual tags must conserve each native atom")
     check_reset(base, prime, packet, range(4))
+
+
+def check_large_prime_threshold():
+    # This Mersenne prime exceeds the factorial bound even at axis 5, offset 2.
+    exponent = 1279
+    q = (1 << exponent) - 1
+    lucas_lehmer = 4
+    for _ in range(exponent - 2):
+        lucas_lehmer = (lucas_lehmer * lucas_lehmer - 2) % q
+    check(is_prime(exponent) and lucas_lehmer == 0, "threshold replay modulus must be prime")
+
+    B, W = 2, 2
+    for base, axis, multiplier in ((2, 3, 2), (3, 5, 3)):
+        for offset in range(3):
+            K = axis ** (offset + 1) - 1
+            clearing = B * factorial(K)
+            bound = W * K * clearing
+            check(q > max(B, K, bound), "Barrier 8 catalogue threshold")
+            top = q * axis**offset
+            for companion_weight, cancels in ((Q(multiplier, B), True), (Q(1, B), False)):
+                packet = ((top, Q(1, B)), (multiplier * top, companion_weight), (top + 2, Q(1)))
+                check(len({strip(index, axis) for index, _ in packet}) == len(packet)
+                      and max(index for index, _ in packet) < axis * top, "threshold packet spread and seeds")
+                check(all(B % w.denominator == 0 and abs(w) <= W for _, w in packet),
+                      "bounded catalogue weights")
+                local = sum(w * Q(sign(i, base), i // q) for i, w in packet if i % q == 0)
+                cleared = clearing * local
+                check(cleared.denominator == 1 and abs(cleared) <= bound, "cleared local sum")
+                scaled = q * signed_sum(base, packet)
+                residue = scaled.numerator * pow(scaled.denominator, -1, q) % q
+                check(residue * clearing % q == cleared.numerator % q, "isolation of the q-part")
+                check((residue == 0) == (local == 0) == cancels, "bounded catalogue obstruction")
 
 
 def check_packets():
@@ -237,8 +279,11 @@ def check_packets():
     for base, prime, multiplier in ((2, 3, 2), (3, 5, 3)):
         seed = 11
         companion = multiplier * seed
-        native_weights(base, seed, companion, Q(1), Q(multiplier), prime)
-        native_weights(base, seed, companion, Q(1, multiplier), Q(1), prime)
+        unscaled = ((seed, Q(1)), (companion, Q(multiplier)))
+        check(signed_sum(base, unscaled) == 0, "unscaled companion cancellation")
+        check_reset(base, prime, unscaled, range(4))
+        native_weights(base, prime, ((seed, Q(1, multiplier)), (companion, Q(1))),
+                       ((seed, Q(multiplier - 1, multiplier)),))
         for offset in (0, 1, 2):
             cap = prime ** (offset + 1) - 1
             clearing = factorial(cap)
@@ -266,7 +311,8 @@ def check_packets():
         check(companion not in used and companion % 3 and companion % 2 == 0,
               "binary companion is not disjoint and 3-free")
         used.add(companion)
-        native_weights(2, q, companion, Q(1), Q(companion, q), 3)
+        native_weights(2, 3, ((q, Q(1)), (companion, Q(companion, q))),
+                       ((companion, Q(q - companion, q)),))
     used.clear()
     ternary_primes = [q for q in range(1009, 1300) if is_prime(q)][:24]
     check(len(ternary_primes) == 24, "ternary replay range has too few primes")
@@ -277,7 +323,15 @@ def check_packets():
         )
         check(not is_prime(companion), "ternary companion must be composite")
         used.add(companion)
-        native_weights(3, q, companion, Q(1), Q(companion, q), 5)
+        native_weights(3, 5, ((q, Q(1)), (companion, Q(companion, q))),
+                       ((companion, Q(q - companion, q)),))
+
+    # The startup is 3-integral, but the first completed diagonal need not be.
+    startup = atom(2, 1, 5)
+    check(startup.denominator % 3 != 0 and (startup + atom(2, 1, 15)).denominator % 3 == 0,
+          "Theorem 7 window counterexample without the reset hypothesis")
+    check_reset(2, 3, ((15, Q(1)),), range(3), expected_integral=False)
+    check_large_prime_threshold()
 
     for sieve in (Q(0), Q(1, 7), Q(1)):
         packet = ((11, sieve), (10, Q(10, 11) * sieve))
