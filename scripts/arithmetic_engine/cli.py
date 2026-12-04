@@ -19,7 +19,7 @@ from .runtime import HEARTBEAT_SECONDS, Registry, StopControl, StopRequested, re
 from .search import CertificateLimit, DeferredLimit, Domain, VisitLimit
 from .sqlite_access import connect, is_busy, retry
 from .store import DiskBudget, Store, pending_receipts
-from .verifier import PHASE44_BASE_CHECKER, digest, fingerprint, read, replay, source_record
+from .verifier import COMPATIBLE_CHECKERS, PHASE44_BASE_CHECKER, digest, fingerprint, read, replay, source_record
 
 from .workers import WorkerLost, Workers, WorkerTimeout
 
@@ -410,7 +410,14 @@ def main(argv=None):
             output(CAPABILITIES)
             return 0
         if args.action == "verify":
-            output(replay(read(args.certificate)))
+            certificate = read(args.certificate)
+            result = replay(certificate)
+            source = certificate["source_revision"]
+            recorded = source["checker_sha256"]
+            compatible = recorded in COMPATIBLE_CHECKERS
+            current = fingerprint() if compatible else recorded
+            output(dict(result, checker_sha256=current, recorded_checker_sha256=recorded,
+                        source_revision=source, compatible=compatible))
             return 0
         if args.action == "snapshot":
             export_snapshot(args.source, args.output)

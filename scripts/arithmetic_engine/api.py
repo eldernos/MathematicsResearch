@@ -9,11 +9,15 @@ from pathlib import Path
 import re
 import socket
 import sqlite3
+from threading import BoundedSemaphore
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from .catalogue import Catalogue, Conflict, Unavailable, markdown
+from .catalogue import Catalogue, Conflict, IDENTITY_PREFIX, InvalidProblem, UnknownCertificate, Unavailable, markdown
 from .config import Config, api_address, bind_address, inside
-from .requests_queue import MAX_REQUEST_BYTES, RequestQueue
+from .requests_queue import MAX_REQUEST_BYTES, QueueFull, RequestQueue, request_schema
+
+MAX_CLIENT_RESPONSE_BYTES = 32 * 1024 * 1024
+MAX_API_THREADS = 16
 
 
 class APIError(ValueError):
@@ -32,23 +36,32 @@ class ResearchAPI:
         self.catalogue = Catalogue(config)
         self.requests = RequestQueue(config)
         self.config = config
+        self.slots = BoundedSemaphore(MAX_API_THREADS)
 
     def handle(self, method, path, options, body=None):
         if path == "/api/v1/requests":
             if not self.config.allow_requests:
                 raise APIError(403, "request queue requires explicit permission")
-            no_parameters(options)
-            if method == "GET":
-                return 200, self.requests.list()
-            if method == "POST":
-                result = self.requests.submit(body)
-                return (200 if result["duplicate"] else 201), result
+            try:
+                if method == "GET":
+                    return 200, self.requests.list(options)
+                if method == "POST":
+                    no_parameters(options)
+                    result = self.requests.submit(body)
+                    return (200 if result["duplicate"] else 201), result
+            except QueueFull as error:
+                raise APIError(507, str(error)) from error
+            except ValueError as error:
+                raise APIError(400, str(error)) from error
         if method != "GET":
             raise APIError(405, "method not allowed")
         if path == "/api/v1/health":
             no_parameters(options)
             return 200, {"status": "ok", "api_version": 1, "source_read_only": True,
                          "requests_enabled": self.config.allow_requests}
+        if path == "/api/v1/requests/schema":
+            no_parameters(options)
+            return 200, request_schema()
         if path == "/api/v1/databases":
             no_parameters(options)
             return 200, self.catalogue.databases()
@@ -61,7 +74,7 @@ class ResearchAPI:
             return 200, self.catalogue.problems()
         if path == "/api/v1/jobs":
             return 200, self.catalogue.jobs(options)
-        card = re.fullmatch(r"/api/v1/certificates/([0-9a-f]{64})(/export)?", path)
+        card = re.fullmatch(rf"/api/v1/certificates/({IDENTITY_PREFIX.pattern})(/export)?", path)
         if card:
             no_parameters(options)
             if card[2]:
@@ -93,6 +106,8 @@ def check_host(handler, host):
     except ValueError:
         raise APIError(400, "invalid Host header") from None
     hosts = {str(host)}
+    if host.is_unspecified:
+        hosts.add(handler.connection.getsockname()[0])
     if host.is_loopback:
         hosts.add("localhost")
     if authority.hostname not in hosts or authority.port not in {None, handler.server.server_port}:
@@ -113,6 +128,8 @@ def post_body(handler):
     length = int(lengths[0])
     if length > MAX_REQUEST_BYTES:
         raise APIError(413, "request body exceeds 65536 bytes")
+    # The dashboard shares this route and can use a handler without a default timeout.
+    handler.connection.settimeout(10)
     body = handler.rfile.read(length)
     if len(body) != length:
         raise APIError(400, "incomplete request body")
@@ -133,6 +150,9 @@ def respond(handler, status, payload):
 
 def handle_http(handler, api, host):
     try:
+        if not api.slots.acquire(blocking=False):
+            respond(handler, 503, {"error": "research API is at capacity"})
+            return
         try:
             check_host(handler, host)
             path, options = request_target(handler.path)
@@ -145,21 +165,29 @@ def handle_http(handler, api, host):
             respond(handler, error.status, {"error": str(error)})
         except Conflict as error:
             respond(handler, 409, {"error": str(error)})
-        except KeyError:
+        except UnknownCertificate:
             respond(handler, 404, {"error": "unknown certificate"})
+        except InvalidProblem as error:
+            respond(handler, 400, {"error": str(error)})
         except PermissionError:
             respond(handler, 403, {"error": "operational state access denied"})
         except TimeoutError:
             respond(handler, 408, {"error": "request timed out"})
         except (Unavailable, OSError, sqlite3.Error):
             respond(handler, 503, {"error": "database or operational state temporarily unavailable"})
+        except KeyError:
+            respond(handler, 500, {"error": "unexpected catalogue state"})
         except (ValueError, TypeError, RecursionError):
             respond(handler, 400, {"error": "invalid request parameters or body"})
+        finally:
+            api.slots.release()
     except (BrokenPipeError, ConnectionResetError, TimeoutError):
         pass
 
 
 def create_server(config, host="127.0.0.1", port=8764, *, allow_non_loopback=False):
+    if not 0 <= port <= 65535:
+        raise ValueError("port must be between 0 and 65535")
     address = bind_address(host, allow_non_loopback=allow_non_loopback)
     if config.allow_requests and not address.is_loopback:
         raise ValueError("request queues require a loopback listener")
@@ -178,6 +206,23 @@ def create_server(config, host="127.0.0.1", port=8764, *, allow_non_loopback=Fal
 
     class Server(ThreadingHTTPServer):
         address_family = socket.AF_INET6 if address.version == 6 else socket.AF_INET
+        slots = BoundedSemaphore(MAX_API_THREADS)
+
+        def process_request(self, request, client_address):
+            if not self.slots.acquire(blocking=False):
+                self.shutdown_request(request)
+                return
+            try:
+                super().process_request(request, client_address)
+            except BaseException:
+                self.slots.release()
+                raise
+
+        def process_request_thread(self, request, client_address):
+            try:
+                super().process_request_thread(request, client_address)
+            finally:
+                self.slots.release()
 
     return Server((str(address), port), Handler)
 
@@ -191,7 +236,10 @@ def request_api(config, method, path, options, body):
         with closing(transport(address.hostname, address.port, timeout=60)) as conn:
             conn.request(method, target, body=body, headers=headers)
             with conn.getresponse() as result:
-                data = json.load(result)
+                body = result.read(MAX_CLIENT_RESPONSE_BYTES + 1)
+                if len(body) > MAX_CLIENT_RESPONSE_BYTES:
+                    raise ValueError("API response exceeds 32 MiB, narrow the query")
+                data = json.loads(body)
                 if result.status >= 300:
                     raise APIError(result.status, f"HTTP {result.status}: {data.get('error', result.reason)}")
                 return data
@@ -229,6 +277,8 @@ def add_shared_options(actions, query, export, jobs):
     shared["frontiers"].add_argument("--limit", type=int)
     jobs.add_argument("--limit", type=int)
     shared["request-submit"].add_argument("request_file", type=Path)
+    shared["request-list"].add_argument("--limit", type=int)
+    shared["request-list"].add_argument("--offset", type=int)
     shared["api-serve"].add_argument("--host", default="127.0.0.1")
     shared["api-serve"].add_argument("--port", type=int, default=8764)
     shared["api-serve"].add_argument("--allow-non-loopback", action="store_true")
@@ -262,7 +312,7 @@ def run_shared(args, output):
             raise ValueError("write exports outside the permanent data directory")
     if "{id}" in path:
         identity = args.identity if args.action == "card" else str(args.db)
-        if not re.fullmatch(r"[0-9a-f]{64}", identity):
+        if not IDENTITY_PREFIX.fullmatch(identity):
             raise ValueError("invalid certificate identifier")
         path = path.format(id=identity)
     keys = {
@@ -270,6 +320,7 @@ def run_shared(args, output):
                   "max_denom", "normality_order", "offset", "cursor", "sort", "limit"),
         "frontiers": ("objective", "limit"),
         "jobs": ("limit",),
+        "request-list": ("limit", "offset"),
     }
     options = {key: getattr(args, key) for key in keys.get(args.action, ()) if getattr(args, key) is not None}
     if args.action == "query" and args.job is not None:

@@ -1,11 +1,13 @@
 """Phase 45 regression tests for the shared query and request interfaces."""
 
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from copy import deepcopy
 from dataclasses import replace
 from fractions import Fraction
 from http.client import HTTPConnection
 import json
+import os
 from pathlib import Path
 from shutil import copyfile
 import sqlite3
@@ -21,9 +23,12 @@ from arithmetic_engine.api import ResearchAPI, create_server
 from arithmetic_engine.catalogue import Catalogue, Conflict, exact, signature
 from arithmetic_engine.config import Config, bind_address
 from arithmetic_engine.dashboard import ThreadingHTTPServer, make_handler
+from arithmetic_engine.discovery import PHASE44_ADAPTERS, PHASE45_ADAPTERS
 from arithmetic_engine.migration import migrate
-from arithmetic_engine.requests_queue import MAX_CANDIDATES, MAX_WALL_SECONDS, RequestQueue
-from arithmetic_engine.verifier import ROOT, certify, digest, encode, fingerprint, replay
+from arithmetic_engine.phase45_suites import seeds
+from arithmetic_engine.requests_queue import ALLOWED_ADAPTERS, MAX_CANDIDATES, MAX_WALL_SECONDS, RequestQueue
+from arithmetic_engine.search import UNEVALUATED
+from arithmetic_engine.verifier import PHASE44_BASE_CHECKER, ROOT, certify, digest, encode, fingerprint, replay
 
 CLI = ROOT / "scripts/arithmetic_research_engine.py"
 SPEC = {"target": "ln 2", "nodes": ["-1/2"], "coefficients": [-1], "slopes": [1], "N": 4}
@@ -194,6 +199,43 @@ class SharedResearchTests(unittest.TestCase):
             self.assertEqual(self.http(server, base + "?normality_order%3E=2")[0], 200)
         self.assertEqual(self.catalogue.query({})["total"], 1)
 
+    def test_negative_explicit_margin_and_conservative_fallback(self):
+        path = self.create_database()
+        explicit = self.synthetic("-1")
+        fallback = self.synthetic(None)
+        for certificate in (explicit, fallback):
+            certificate["result"].update(finite_window=3, actual_precision_bits=[1, 4],
+                                         pre_clearing={"unshifted_radix_depth": 3})
+        self.store(path, explicit, fallback)
+        self.assertEqual(self.catalogue.card(explicit["id"])["exact_bounds"]["margin"], "-1")
+        self.assertEqual(self.catalogue.card(fallback["id"])["exact_bounds"]["margin"], "-2")
+        self.assertEqual(self.catalogue.query({"min_margin": "0"})["total"], 0)
+        self.assertEqual(self.catalogue.query({"min_margin": "-1"})["total"], 1)
+
+    def test_certified_limiting_law_and_external_problem_registry(self):
+        path = self.create_database()
+        law = certify("quadratic-digit-law", {"series": [{"family": "psi", "d": 3}]}, self.source)
+        stoneham = certify("phase45-stoneham", {"b": 2, "c": 3, "B": 3, "level": 1, "width": 2}, self.source)
+        unknown = self.synthetic("0", status="future_checker_status")
+        self.store(path, law, stoneham, unknown)
+        self.assertEqual(law["result"]["status"], "exact_limiting_law")
+        self.assertEqual(self.catalogue.card(law["id"])["missing_hypotheses"], [])
+        self.assertEqual(self.catalogue.query({"status": "certified", "theorem_family": "quadratic-digit-law"})["total"], 1)
+        self.assertEqual(self.catalogue.query({"status": "unclassified"})["total"], 1)
+        with self.listener() as server:
+            status, problems = self.http(server, "/api/v1/problems")
+            self.assertEqual(status, 200)
+            self.assertEqual([row["id"] for row in problems["open_problem_registry"]], [f"EOP-{i:02}" for i in range(1, 13)])
+            eop = next(row for row in problems["open_problem"] if row["id"] == "EOP-01")
+            self.assertEqual(eop["missing_hypothesis_counts"], dict.fromkeys(stoneham["result"]["missing_hypotheses"], 1))
+            base = "/api/v1/certificates?open_problem="
+            status, page = self.http(server, base + "EOP-01")
+            self.assertEqual(status, 200)
+            self.assertEqual([row["certificate_id"] for row in page["certificates"]], [stoneham["id"]])
+            self.assertEqual(self.catalogue.card(stoneham["id"])["links"]["open_problems"][0]["id"], "EOP-01")
+            for invalid in ("EOP-999", "other"):
+                self.assertEqual(self.http(server, base + invalid)[0], 400)
+
     def test_index_reuses_unchanged_databases_without_writes(self):
         first = self.create_database("older.sqlite", 1)
         second = self.create_database("newer.sqlite3")
@@ -229,6 +271,35 @@ class SharedResearchTests(unittest.TestCase):
         self.assertEqual(self.catalogue.query({})["total"], 1)
         with patch.object(self.catalogue, "index_database", side_effect=AssertionError("in-memory index missed")):
             self.assertEqual(self.catalogue.query({})["total"], 1)
+
+    def test_disk_cache_cannot_invent_replay_receipts(self):
+        path = self.create_database()
+        self.store(path, self.certificate)
+        self.catalogue.query({})
+        cache = self.catalogue.cache_path(path)
+        original = json.loads(cache.read_text(encoding="utf-8"))
+        for change in ("replay", "missing_field"):
+            envelope = deepcopy(original)
+            indexed = envelope["index"]
+            if change == "replay":
+                indexed["rows"][0]["replay_verified"] = True
+            else:
+                del indexed["rows"][0]["target_constants"]
+            envelope["sha256"] = digest(indexed)
+            cache.write_text(encode(envelope), encoding="utf-8")
+            with self.listener() as server:
+                status, results = self.http(server, "/api/v1/certificates?replay_verified=true")
+                self.assertEqual(status, 200)
+                self.assertEqual(results["total"], 0)
+                self.assertEqual(self.http(server, "/api/v1/certificates?target_constant=BC-09")[1]["total"], 1)
+
+    def test_hard_linked_source_is_unavailable(self):
+        path = self.create_database()
+        try:
+            os.link(path, self.root / "link.sqlite")
+        except OSError as error:
+            self.skipTest(f"hard links unavailable: {error}")
+        self.assertEqual(self.catalogue.databases()["databases"][0]["status"], "unavailable")
 
     def test_wal_capture_and_wal_free_mode_leave_source_untouched(self):
         path = self.create_database()
@@ -296,16 +367,48 @@ class SharedResearchTests(unittest.TestCase):
             status, bundle = self.http(server, prefix + "/export")
             self.assertEqual(status, 200)
             self.assertEqual(bundle, self.certificate)
-            self.cli("export", identity, "--api-url", url, "--output", output)
+            self.cli("export", identity[:8], "--api-url", url, "--output", output)
             result = json.loads(self.cli("verify", output))
             self.assertEqual(result["status"], "verified")
             self.assertEqual(result["id"], self.certificate["id"])
+            self.assertEqual(result["checker_sha256"], self.source["checker_sha256"])
+            self.assertEqual(result["recorded_checker_sha256"], self.source["checker_sha256"])
+            self.assertEqual(result["source_revision"], self.source)
+            self.assertFalse(result["compatible"])
         error = self.cli("export", identity, "--local", "--data-dir", self.data,
                          "--output", self.data / "export.json", expected=2)
         self.assertIn("outside the permanent data directory", error)
         bundle["result"]["status"] = "tampered"
         with self.assertRaisesRegex(ValueError, "differs"):
             replay(bundle)
+
+    def test_compatible_replay_reports_both_checker_hashes(self):
+        source = dict(self.source, checker_sha256=PHASE44_BASE_CHECKER)
+        path = self.root / "older.json"
+        path.write_text(encode(certify("rational-log", SPEC, source)), encoding="utf-8")
+        verified = json.loads(self.cli("verify", path))
+        self.assertEqual(verified["recorded_checker_sha256"], PHASE44_BASE_CHECKER)
+        self.assertEqual(verified["checker_sha256"], self.source["checker_sha256"])
+        self.assertEqual(verified["source_revision"], source)
+        self.assertTrue(verified["compatible"])
+
+    def test_unique_hex_prefixes_and_ambiguity(self):
+        path = self.create_database()
+        self.store(path, self.certificate)
+        identity = self.catalogue.query({})["certificates"][0]["id"]
+        self.assertEqual(self.catalogue.card(identity[:8])["id"], identity)
+        self.assertEqual(json.loads(self.cli("card", identity[:8], "--local", "--data-dir", self.data))["id"], identity)
+        self.assertEqual(self.catalogue.export(self.certificate["id"][:8]), self.certificate)
+        with self.assertRaisesRegex(ValueError, "invalid certificate identifier"):
+            self.catalogue.card(identity[:7])
+        self.store(self.create_database("copy.sqlite"), self.certificate)
+        with self.listener() as server:
+            base = "/api/v1/certificates/" + self.certificate["id"][:8]
+            for suffix in ("", "/export"):
+                status, response = self.http(server, base + suffix)
+                self.assertEqual(status, 409)
+                self.assertIn("ambiguous certificate prefix", response["error"])
+            self.assertEqual(self.http(server, "/api/v1/certificates/" + "0" * 64)[0], 404)
 
     def test_provenance_unfinished_evaluations_and_compatible_frontier(self):
         path = self.create_database()
@@ -341,11 +444,48 @@ class SharedResearchTests(unittest.TestCase):
         front = self.catalogue.frontiers({"objective": "first_order_balance"})["proof_accessibility_frontier"]
         self.assertEqual(len(front), 2)
         self.assertEqual(len({row["comparison_group"] for row in front}), 2)
-        self.assertEqual(self.catalogue.problems()["open_problem"][0]["id"], "OP-11")
+        self.assertIn("OP-11", {row["id"] for row in self.catalogue.problems()["open_problem"]})
         docs = self.root / "docs/benchmarks"
         docs.mkdir(parents=True)
         (docs / "open-problems.toml").write_text('[[problem]]\nid = "OP-99"\ntitle = "An open test problem"\n', encoding="utf-8")
         self.assertEqual(Catalogue(self.config, root=self.root).problems()["open_problem_registry"][0]["id"], "OP-99")
+
+    def test_orphan_jobs_and_aggregate_only_reasons(self):
+        path = self.create_database()
+        reason = f"{UNEVALUATED} period too long"
+        with closing(sqlite3.connect(path)) as db, db:
+            db.execute("INSERT INTO jobs (id,config,source,priority,total,cursor,status,stats) VALUES (?,?,?,?,?,?,?,?)",
+                       ("legacy", "{}", encode(self.source), 0, 5, 5, "complete", encode({reason: 3})))
+            db.execute("INSERT INTO deferred_evaluations VALUES (?,?,?,?)", ("legacy", 0, "0", reason))
+            db.execute("INSERT INTO incomplete_evaluations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       ("orphan", 0, "1", "key", "phi-undilated-order", '{"d":101}', None, "period too long",
+                        "EvaluationLimit", "{}", 1, "pending", reason))
+        with self.listener() as server:
+            status, payload = self.http(server, "/api/v1/jobs?limit=1")
+            self.assertEqual(status, 200)
+            jobs = {row["id"]: row for row in payload["jobs"]}
+        legacy, orphan = jobs["legacy"], jobs["orphan"]
+        self.assertEqual(legacy["status"], "domain_enumerated_unevaluated")
+        self.assertEqual(legacy["incomplete_evaluation_count"], 3)
+        self.assertTrue(orphan["job_row_missing"])
+        self.assertFalse(orphan["evaluation_completed"])
+        self.assertEqual(orphan["incomplete_evaluations"][0]["d"], 101)
+        for job in jobs.values():
+            self.assertEqual(sum(job["incomplete_evaluation_counts"].values()), job["incomplete_evaluation_count"])
+
+    def test_frontier_reports_profile_failures_and_recorded_replay(self):
+        path = self.create_database()
+        malformed = self.synthetic("1", missing_hypotheses=[{}])
+        with closing(sqlite3.connect(path)) as db, db:
+            self.add(db, malformed)
+            self.add(db, self.certificate)
+            db.execute("INSERT INTO ingested_candidates VALUES (?,?,?,?,?)",
+                       ("origin", "old-id", "original-hash", encode(self.source), self.certificate["id"]))
+        result = self.catalogue.frontiers({"objective": "first_order_balance"})
+        self.assertEqual(result["skipped_certificate_count"], 1)
+        rows = result["proof_accessibility_frontier"]
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["replay_verified"])
 
     def test_queue_bounds_deduplication_and_browser_rejection(self):
         enabled = replace(self.config, allow_requests=True)
@@ -370,6 +510,74 @@ class SharedResearchTests(unittest.TestCase):
         self.assertEqual(list(self.data.iterdir()), [])
         with self.assertRaises(PermissionError):
             RequestQueue(self.config).list()
+
+    def test_queue_count_limit_pagination_and_concurrent_submissions(self):
+        enabled = replace(self.config, allow_requests=True)
+        path = "/api/v1/requests"
+        request = dict(adapter="rational-log", max_candidates=1, max_wall_seconds=30)
+        with self.listener(enabled) as server, patch("arithmetic_engine.requests_queue.MAX_QUEUE_REQUESTS", 2):
+            def submit(cutoff):
+                return self.http(server, path, "POST", dict(request, inputs=[dict(SPEC, N=cutoff)]))
+
+            with ThreadPoolExecutor(max_workers=6) as workers:
+                replies = list(workers.map(submit, range(1, 7)))
+            self.assertEqual(sorted(status for status, _ in replies), [201, 201, 507, 507, 507, 507], replies)
+            accepted = sorted(payload["id"] for status, payload in replies if status == 201)
+            duplicate_cutoff = next(i for i, (status, _) in enumerate(replies, 1) if status == 201)
+            self.assertEqual(submit(duplicate_cutoff)[0], 200)
+            _, first = self.http(server, path + "?limit=1")
+            self.assertEqual(first["total"], 2)
+            self.assertEqual(first["next_offset"], 1)
+            _, second = self.http(server, path + "?limit=1&offset=1")
+            self.assertIsNone(second["next_offset"])
+            self.assertEqual([page["requests"][0]["id"] for page in (first, second)], accepted)
+            for query in ("limit=0", "limit=51", "offset=-1", "offset=3"):
+                self.assertEqual(self.http(server, path + "?" + query)[0], 400)
+
+    def test_queue_byte_limit_and_unreadable_receipts(self):
+        enabled = replace(self.config, allow_requests=True)
+        queue = RequestQueue(enabled)
+        input_data = dict(SPEC, target="a" * 600)
+        request = dict(adapter="rational-log", inputs=[input_data], max_candidates=1, max_wall_seconds=30)
+        with self.listener(enabled) as server, patch("arithmetic_engine.requests_queue.MAX_QUEUE_BYTES", 1000):
+            path = "/api/v1/requests"
+            status, first = self.http(server, path, "POST", request)
+            self.assertEqual(status, 201)
+            status, error = self.http(server, path, "POST", dict(request, max_wall_seconds=31))
+            self.assertEqual(status, 507)
+            self.assertIn("byte limit", error["error"])
+            bad_file = queue.directory() / ("0" * 64 + ".json")
+            bad_dir = queue.directory() / ("1" * 64 + ".json")
+            bad_file.touch()
+            bad_dir.mkdir()
+            status, page = self.http(server, path + "?limit=3")
+            self.assertEqual(status, 200)
+            self.assertEqual([record["id"] for record in page["requests"]], [first["id"]])
+            self.assertEqual(page["unreadable_receipt_ids"], [bad_file.stem, bad_dir.stem])
+
+    def test_phase44_and_phase45_adapters_and_structural_validation(self):
+        self.assertLessEqual(PHASE44_ADAPTERS.keys() | PHASE45_ADAPTERS.keys(), ALLOWED_ADAPTERS)
+        enabled = replace(self.config, allow_requests=True)
+        inputs = {row["adapter"]: row["input"] for row in seeds()}
+        inputs.update({"polynomial-phase-order": dict(base=2, degree=2, minimal=[-1, 0, 2],
+                                                      isolator=["1/2", "1"], max_order=2),
+                       "order-extension-synthesis": dict(base=2, order=2, period=[0, 1]),
+                       "arithmetic-balance-certificate": dict(kind="modular-reflection", numerator=1, modulus=7)})
+        with self.listener(enabled) as server:
+            path = "/api/v1/requests"
+            status, schema = self.http(server, path + "/schema")
+            self.assertEqual(status, 200)
+            self.assertEqual(set(schema["adapters"]), ALLOWED_ADAPTERS)
+            for adapter, spec in inputs.items():
+                request = dict(adapter=adapter, inputs=[spec], max_candidates=1, max_wall_seconds=30)
+                with self.subTest(adapter=adapter):
+                    self.assertEqual(self.http(server, path, "POST", request)[0], 201)
+            status, error = self.http(server, path, "POST", dict(request, adapter="arbitrary"))
+            self.assertEqual(status, 400)
+            self.assertIn("outside the allowlist", error["error"])
+            status, error = self.http(server, path, "POST", dict(request, inputs=[{"d": 101}]))
+            self.assertEqual(status, 400)
+            self.assertIn("unsupported fields", error["error"])
 
     def test_repo_local_skill_discovery_files_are_identical(self):
         locations = [ROOT / path / "skills/arithmetic-research-engine/SKILL.md" for path in (".agents", ".claude")]

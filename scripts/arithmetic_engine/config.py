@@ -36,8 +36,16 @@ def plain_file(path):
 
 def state_subdirectory(config, name):
     path = config.state_dir / name
-    if path.resolve() != path or inside(path, config.data_dir):
-        raise ValueError("operational storage must be a separate directory free of links")
+    message = "operational storage must be a separate directory free of links"
+    if inside(path, config.data_dir):
+        raise ValueError(message)
+    for directory in (*reversed(path.parents), path):
+        try:
+            info = directory.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError(message)
     return path
 
 

@@ -23,20 +23,27 @@ from .verifier import ROOT, SCHEMA, decode, digest, encode
 DATABASE_SUFFIXES = {".sqlite", ".sqlite3", ".db"}
 SIDECARS = ("", "-wal", "-journal", "-shm")
 IDENTITY = re.compile(r"[0-9a-f]{64}")
+IDENTITY_PREFIX = re.compile(r"[0-9a-f]{8,64}")
+PROBLEM_ID = re.compile(r"E?OP-[0-9]+")
 RATIONAL = re.compile(r"[+-]?[0-9]{1,256}(?:/[0-9]{1,256}|\.[0-9]{1,256})?")
 STATUSES = {
     "exact_identity_verified": "certified",
     "exact_finite_arithmetic_result": "certified",
     "asymptotic_result_certified": "certified",
+    "exact_limiting_law": "certified",
     "candidate_missing_hypothesis": "incomplete",
     "unsupported_operation": "incomplete",
     "mathematical_rejection": "obstructed",
 }
+PUBLIC_STATUSES = set(STATUSES.values()) | {"failed", "unclassified"}
 FILTERS = {"target_constant", "theorem_family", "open_problem", "status", "replay_verified", "min_margin",
            "max_denom", "normality_order", "min_normality_order", "normality_order>", "sort", "limit", "offset", "cursor"}
 SORTS = {"id", "margin", "denom", "normality_order"}
 METRIC_FIELDS = ("margin", "denominator", "normality_order")
-INDEX_VERSION = 1
+INDEX_ROW_FIELDS = {*METRIC_FIELDS, "id", "database", "certificate_id", "adapter", "target_constants",
+                    "theorem_ids", "open_problem_ids", "status", "engine_status", "evidence",
+                    "replay_verified", "replay_available", "missing_hypotheses"}
+INDEX_VERSION = 2
 REPLAY_COMMAND = "python scripts/arithmetic_research_engine.py verify CERTIFICATE.json"
 BAD_ROW = (ValueError, TypeError, KeyError, AttributeError, ZeroDivisionError, RecursionError)
 
@@ -47,6 +54,14 @@ class Unavailable(ValueError):
 
 class Conflict(ValueError):
     """The requested identifier or cursor requires a more specific selection."""
+
+
+class UnknownCertificate(KeyError):
+    """No catalogue or verifier identifier matched."""
+
+
+class InvalidProblem(ValueError):
+    """The selector is malformed or unknown."""
 
 
 def exact(value):
@@ -94,6 +109,8 @@ def signature(path):
     for suffix in SIDECARS:
         try:
             info = plain_file(sidecar(path, suffix))
+            if info.st_nlink != 1:
+                raise ValueError("hard-linked sources are excluded from the catalogue")
         except FileNotFoundError:
             if not suffix:
                 raise
@@ -162,19 +179,20 @@ def json_cell(value, *, default=None):
 
 @lru_cache(maxsize=8)
 def benchmark_documents(root):
-    def records(name, *keys):
+    def records(path, *keys):
         try:
-            with (root / "docs/benchmarks" / name).open("rb") as handle:
+            with (root / "docs" / path).open("rb") as handle:
                 data = tomllib.load(handle)
         except (OSError, ValueError):
             return []
         return [row for key in keys for row in array(data.get(key)) if isinstance(row, dict)]
 
-    constants = {row["id"]: row for row in records("classical-constants.toml", "constant")
+    constants = {row["id"]: row for row in records("benchmarks/classical-constants.toml", "constant")
                  if re.fullmatch(r"BC-[0-9]+", str(row.get("id")))}
-    problems = {row["id"]: row for row in records("open-problems.toml", "problem", "open_problem", "problems")
-                if re.fullmatch(r"OP-[0-9]+", str(row.get("id")))}
-    return constants, problems
+    problems = {row["id"]: row for row in records("benchmarks/open-problems.toml", "problem", "open_problem", "problems")
+                if PROBLEM_ID.fullmatch(str(row.get("id")))}
+    legacy = {row["id"] for row in records("registry/OP.toml", "result") if PROBLEM_ID.fullmatch(str(row.get("id")))}
+    return constants, problems, legacy
 
 
 def constant_name(value):
@@ -193,13 +211,13 @@ def result_metrics(certificate):
     if denominator is None and ("prefix" in result and result["prefix"] is not None):
         denominator = exact_bound(result["prefix"]).denominator
     explicit_margin = result.get("margin")
-    margins = [] if explicit_margin is None else [exact_bound(explicit_margin)]
+    margins = []
     explicit_order = result.get("normality_order")
     orders = [] if explicit_order is None else [natural(explicit_order, "word order", 0, 2**63 - 1)]
     for objective, metric, _, _, _, _, _, bounds, _ in exact_metrics(certificate):
         if bounds[0] is None:
             continue
-        if objective == MARGIN:
+        if objective == MARGIN and explicit_margin is None:
             # Certificate arithmetic can exceed the query input length cap.
             margins.append(exact_bound(bounds[0]))
         if metric in {"exact_normality_order", "exact_word_uniformity_order",
@@ -209,7 +227,8 @@ def result_metrics(certificate):
         denominator = exact_bound(denominator)
         if denominator.denominator != 1 or denominator < 1:
             raise ValueError("invalid recorded denominator")
-    return dict(margin=str(max(margins)) if margins else None,
+    margin = exact_bound(explicit_margin) if explicit_margin is not None else min(margins, default=None)
+    return dict(margin=str(margin) if margin is not None else None,
                 denominator=str(denominator) if denominator is not None else None,
                 normality_order=max(orders) if orders else None)
 
@@ -221,11 +240,11 @@ def exact_bound(value):
 
 
 def normalized_status(value, result):
-    if isinstance(value, str) and value in {"certified", "incomplete", "obstructed", "failed"}:
+    if isinstance(value, str) and value in PUBLIC_STATUSES:
         return value
     if result.get("scope_kind") in {"obstruction", "barrier"}:
         return "obstructed"
-    return STATUSES.get(value, "incomplete")
+    return STATUSES.get(value, "unclassified") if isinstance(value, str) else "unclassified"
 
 
 def summary(database, key, adapter, spec, result, *, receipt=False, replay_verified=False, replay_export=False):
@@ -238,11 +257,14 @@ def summary(database, key, adapter, spec, result, *, receipt=False, replay_verif
         "database": database, "certificate_id": None if receipt else key, "adapter": adapter,
         "target_constants": names(target, result.get("target_constant"), spec.get("target_constant"), *profile_targets),
         "theorem_ids": names(*array(result.get("theorem_ids")), result.get("theorem_family")),
-        "open_problem_ids": names(*array(result.get("open_problem_ids")), *array(result.get("open_problems")),
-                                  result.get("open_problem"), spec.get("open_problem")),
+        "open_problem_ids": sorted({key.upper() for key in names(
+            *array(result.get("open_problem_ids")), *array(result.get("open_problems")),
+            *array(spec.get("open_problem_ids")), result.get("open_problem"), spec.get("open_problem"))
+            if PROBLEM_ID.fullmatch(key.upper())}),
         "status": normalized_status(engine_status, result), "engine_status": engine_status,
         "evidence": result.get("mathematical_evidence", result.get("evidence", "Open")),
         "replay_verified": replay_verified, "replay_available": replay_export,
+        "missing_hypotheses": result.get("missing_hypotheses"),
     }
 
 
@@ -260,9 +282,20 @@ def receipt_key(row):
 
 
 def evaluation(row):
-    return {"job_id": row["job_id"], "work_unit_index": row["work_unit_index"], "sub_rank": row["sub_rank"],
-            "retry_status": row["retry_status"], "reason": row["failure_reason"],
-            "error_type": row.get("error_type"), "required_resources": json_cell(row.get("required_resource_json"))}
+    value = {"job_id": row["job_id"], "work_unit_index": row["work_unit_index"], "sub_rank": row["sub_rank"],
+             "retry_status": row["retry_status"], "reason": row["failure_reason"], "stats_key": row.get("stats_key"),
+             "error_type": row.get("error_type"), "required_resources": json_cell(row.get("required_resource_json"))}
+    spec = json_cell(row.get("input_json"))
+    if isinstance(spec, dict) and "d" in spec:
+        value["d"] = spec["d"]
+    return value
+
+
+def recorded_replays(db):
+    result = {row["candidate"] for row in optional_rows(db, "ingested_candidates", {"candidate"})}
+    if "replay_verified" in table_columns(db, "candidates"):
+        result.update(row["id"] for row in db.execute("SELECT id FROM main.candidates WHERE replay_verified = 1"))
+    return result
 
 
 @contextmanager
@@ -280,7 +313,7 @@ def atomic_index(path):
 class Catalogue:
     def __init__(self, config, root=ROOT):
         self.config = config
-        self.constants, self.problem_registry = benchmark_documents(root)
+        self.constants, self.problem_registry, self.legacy_problem_ids = benchmark_documents(root)
         self.constants_by_name = {constant_name(row["name"]): key for key, row in self.constants.items()
                                   if isinstance(row.get("name"), str)}
         self.index = {}
@@ -304,13 +337,29 @@ class Catalogue:
             location = self.cache_path(path)
             plain_file(location)
             with location.open(encoding="utf-8") as handle:
-                old = json.load(handle)
+                envelope = decode(handle.read())
+            old = envelope["index"]
             if (old["index_version"] == INDEX_VERSION and old["file_signature"] == version
                     and isinstance(old["rows"], list)
+                    and all(isinstance(row, dict) and INDEX_ROW_FIELDS <= row.keys()
+                            and type(row["replay_verified"]) is bool for row in old["rows"])
                     and all(type(old[key]) is int for key in
-                            ("schema_version", "candidate_count", "incomplete_count", "unreadable_count"))):
+                            ("schema_version", "candidate_count", "incomplete_count", "unreadable_count"))
+                    and envelope["sha256"] == digest(old)):
+                if len({row["id"] for row in old["rows"]}) != len(old["rows"]):
+                    return None
+                positive = [row for row in old["rows"] if row["replay_verified"]]
+                if positive:
+                    # A checksum detects damage. Only the source can corroborate a positive replay flag.
+                    database = digest(path.name)
+                    with read_source(path, version) as db:
+                        verified = recorded_replays(db)
+                    if any(row["certificate_id"] not in verified or row["database"] != database
+                           or row["id"] != digest([database, "certificate", row["certificate_id"]])
+                           for row in positive):
+                        return None
                 return old
-        except (OSError, ValueError, TypeError, KeyError, RecursionError):
+        except (OSError, sqlite3.Error, *BAD_ROW):
             pass
         return None
 
@@ -319,7 +368,7 @@ class Catalogue:
             location = self.cache_path(path)
             location.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             with atomic_index(location) as handle:
-                json.dump(data, handle, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+                handle.write(encode({"index": data, "sha256": digest(data)}))
         except (OSError, ValueError):
             # Read-only state directories can still use the in-process cache.
             pass
@@ -330,12 +379,12 @@ class Catalogue:
         with read_source(path, version) as db:
             if not {"id", "adapter", "certificate"} <= table_columns(db, "candidates"):
                 raise Unavailable("unrecognized arithmetic schema")
-            recorded_replays = {row["candidate"] for row in optional_rows(db, "ingested_candidates", {"candidate"})}
+            replays = recorded_replays(db)
             for record in db.execute("SELECT * FROM main.candidates"):
                 try:
                     cert = certificate_row(record)
                     item = summary(database, cert["id"], cert["adapter"], cert["input"], cert["result"],
-                                   replay_verified=cert["id"] in recorded_replays or dict(record).get("replay_verified") == 1,
+                                   replay_verified=cert["id"] in replays,
                                    replay_export=type(cert.get("schema")) is int and cert["schema"] == SCHEMA)
                 except BAD_ROW:
                     unreadable += 1
@@ -393,8 +442,8 @@ class Catalogue:
 
     @staticmethod
     def generation(index):
-        return digest([[path.name, data["file_signature"], data["candidate_count"],
-                        data["incomplete_count"]] for path, data in index.items()])
+        return digest([INDEX_VERSION, [[path.name, data["file_signature"], data["candidate_count"],
+                                       data["incomplete_count"]] for path, data in index.items()]])
 
     def databases(self):
         state, databases, _ = self.snapshot()
@@ -416,8 +465,10 @@ class Catalogue:
         for key in ("target_constant", "theorem_family", "open_problem", "status"):
             if key in options:
                 filters[key] = text_filter(options.pop(key))
-        if filters.get("status") not in {None, "certified", "incomplete", "obstructed", "failed"}:
+        if "status" in filters and filters["status"] not in PUBLIC_STATUSES:
             raise ValueError("unknown certificate status")
+        if "open_problem" in filters and not PROBLEM_ID.fullmatch(filters["open_problem"].upper()):
+            raise InvalidProblem("open_problem must be an EOP- or OP- identifier")
         if "replay_verified" in options:
             filters["replay_verified"] = boolean(options.pop("replay_verified"))
         if "min_margin" in options:
@@ -432,6 +483,13 @@ class Catalogue:
         if options:
             filters["normality_order"] = natural(next(iter(options.values())), "normality order", 0, 2**31 - 1)
         state, databases, index = self.snapshot()
+        problem = filters.get("open_problem")
+        if problem:
+            problem_id = problem.upper()
+            known = problem_id in self.problem_registry or problem_id in self.legacy_problem_ids
+            if not known and not any(problem_id in row["open_problem_ids"]
+                                     for data in index.values() for row in data["rows"]):
+                raise InvalidProblem("unknown open-problem identifier")
         generation = digest([self.generation(index), filters, order])
         if cursor is not None:
             match = re.fullmatch(r"([0-9a-f]{64})\.([0-9]{1,16})", cursor)
@@ -486,24 +544,27 @@ class Catalogue:
                          for key in row["theorem_ids"] if re.fullmatch(r"(?:GF|BA|CC)-[0-9]+", key)],
             "open_problems": [{"id": key, "href": "docs/benchmarks/open-problems.toml"
                               if key in self.problem_registry else "docs/registry/OP.toml"}
-                             for key in row["open_problem_ids"] if re.fullmatch(r"OP-[0-9]+", key)],
+                             for key in row["open_problem_ids"]],
         }
 
     def lookup(self, identity):
-        if not isinstance(identity, str) or not IDENTITY.fullmatch(identity):
+        if not isinstance(identity, str) or not IDENTITY_PREFIX.fullmatch(identity):
             raise ValueError("invalid certificate identifier")
+        full = len(identity) == 64
         _, _, index = self.snapshot()
         matches = []
         for path, indexed in index.items():
             for row in indexed["rows"]:
                 if row["id"] == identity:
                     return path, indexed["file_signature"], row
-                if row["certificate_id"] == identity:
+                if row["id"].startswith(identity) or (row["certificate_id"] or "").startswith(identity):
                     matches.append((path, indexed["file_signature"], row))
         if len(matches) > 1:
-            raise Conflict("certificate occurs in several databases, use its catalogue ID")
+            message = ("certificate occurs in several databases, use its catalogue ID" if full else
+                       "ambiguous certificate prefix, use more digits or the full catalogue ID")
+            raise Conflict(message)
         if not matches:
-            raise KeyError("unknown certificate")
+            raise UnknownCertificate("unknown certificate")
         return matches[0]
 
     def record(self, identity):
@@ -541,9 +602,13 @@ class Catalogue:
         row, certificate, origins = self.record(identity)
         spec, result = certificate["input"], certificate["result"]
         links = self.links(row)
+        order = row["normality_order"]
         return dict(
             row, formula=formula(spec, result, row, links), parameters=spec,
-            exact_bounds={key: row[key] for key in METRIC_FIELDS}, result=result,
+            exact_bounds={key: row[key] for key in METRIC_FIELDS},
+            normality_order_is_lower_bound=order is not None and order not in (
+                result.get("exact_normality_order"), result.get("exact_word_uniformity_order")),
+            result=result,
             verified_hypotheses=array(result.get("verified_hypotheses")),
             missing_hypotheses=result.get("missing_hypotheses"),
             incomplete_evaluation_reasons=names(row.get("evaluation", {}).get("reason"), result.get("incomplete_reason"),
@@ -565,7 +630,9 @@ class Catalogue:
             generation = self.generation(index)
             if self.frontier_cache is None or self.frontier_cache[0] != generation:
                 frontier = ProofFrontier()
+                skipped = 0
                 for path, indexed in index.items():
+                    replayed = {row["certificate_id"] for row in indexed["rows"] if row["replay_verified"]}
                     with read_source(path, indexed["file_signature"]) as db:
                         for record in db.execute("SELECT id, adapter, certificate FROM main.candidates"):
                             try:
@@ -577,15 +644,17 @@ class Catalogue:
                                 checker = (cert.get("source_revision") or {}).get("checker_sha256") or identity
                                 model = {key: spec[key] for key in ("kind", "source", "family", "mode", "model")
                                          if key in spec}
-                                for profile in result.get("proof_accessibility") or profiles(adapter, spec, result):
+                                for profile in profiles(adapter, spec, result):
                                     if profile["objective"] in OBJECTIVES:
                                         key = encode([adapter, checker, model, profile["scope"]])
                                         frontier.add(identity, adapter, dict(profile, comparison_group=digest(key),
-                                                                            checker_sha256=checker, model=model), key)
+                                                                            checker_sha256=checker, model=model,
+                                                                            replay_verified=cert["id"] in replayed), key)
                             except BAD_ROW:
-                                continue
-                self.frontier_cache = generation, frontier
+                                skipped += 1
+                self.frontier_cache = generation, frontier, skipped
             bounded = self.frontier_cache[1].report(limit)
+            bounded["skipped_certificate_count"] = self.frontier_cache[2]
         if objective is not None:
             bounded["proof_accessibility_frontier"] = [row for row in bounded["proof_accessibility_frontier"]
                                                        if row["objective"] == objective]
@@ -596,8 +665,12 @@ class Catalogue:
     def problems(self):
         state, databases, index = self.snapshot()
         groups = {name: defaultdict(Counter) for name in ("target_constant", "theorem_family", "open_problem")}
+        hypotheses = {name: defaultdict(Counter) for name in groups}
+        missing = Counter()
         for data in index.values():
             for row in data["rows"]:
+                reasons = names(*array(row["missing_hypotheses"]))
+                missing.update(reasons)
                 fields = {
                     "target_constant": {self.constant_id(key) for key in row["target_constants"]},
                     "theorem_family": set(row["theorem_ids"]) | {row["adapter"]},
@@ -606,12 +679,16 @@ class Catalogue:
                 for field, values in fields.items():
                     for value in values:
                         groups[field][value][row["status"]] += 1
+                        hypotheses[field][value].update(reasons)
         groups["open_problem"].update({key: groups["open_problem"].get(key, Counter())
                                        for key in self.problem_registry})
         return dict(
-            {field: [{"id": value, "counts": dict(counts)} for value, counts in sorted(items.items())]
+            {field: [{"id": value, "counts": dict(counts),
+                      "missing_hypothesis_counts": dict(hypotheses[field][value])}
+                     for value, counts in sorted(items.items())]
              for field, items in groups.items()},
-            open_problem_registry=list(self.problem_registry.values()), data_root_status=state,
+            open_problem_registry=list(self.problem_registry.values()), missing_hypothesis_counts=dict(missing),
+            data_root_status=state,
             unavailable_databases=[item["id"] for item in databases if item["status"] != "available"],
         )
 
@@ -630,32 +707,41 @@ class Catalogue:
                 runtime = {row["job"]: dict(row) for row in optional_rows(db, "job_runtime", {"job", "status"})}
                 positions = {tuple(receipt_key(row)) for row in optional_rows(
                     db, "incomplete_evaluations", {"job_id", "work_unit_index", "sub_rank"})}
+                supporting_jobs = {job for job, _, _ in positions}
                 legacy = defaultdict(list)
                 for row in optional_rows(db, "deferred_evaluations", {"job", "work_unit", "rank", "outcome"}):
-                    if (row["job"], row["work_unit"], row["rank"]) not in positions:
+                    if (row["job"], row["work_unit"], row["rank"] or "") not in positions:
                         legacy[row["job"]].append(dict(work_unit_index=row["work_unit"], sub_rank=row["rank"],
                                                       reason=row["outcome"]))
-                for raw in optional_rows(db, "jobs", {"id", "status"}):
-                    row = dict(raw)
-                    job = row["id"]
+                recorded_jobs = {row["id"]: dict(row) for row in optional_rows(db, "jobs", {"id", "status"})}
+                for job in recorded_jobs.keys() | runtime.keys() | supporting_jobs | legacy.keys():
+                    row = recorded_jobs.get(job, {})
                     execution = runtime.get(job, {})
                     stats = json_cell(row.get("stats"), default={})
-                    incomplete_stats = {key.removeprefix(UNEVALUATED).strip(): count for key, count in stats.items()
-                                        if key.startswith(UNEVALUATED) and count} if isinstance(stats, dict) else {}
+                    incomplete_stats = Counter({key.removeprefix(UNEVALUATED).strip(): count
+                                                for key, count in stats.items()
+                                                if key.startswith(UNEVALUATED) and type(count) is int and count > 0}
+                                               if isinstance(stats, dict) else {})
                     receipts = sorted(evaluations[job], key=lambda entry: (entry["work_unit_index"], entry["sub_rank"] or ""))
                     historical = sorted(legacy[job], key=lambda entry: (entry["work_unit_index"], entry["sub_rank"] or ""))
+                    # The persisted stats and deferred rows often count the same evaluations.
+                    counted = Counter(entry["stats_key"].removeprefix(UNEVALUATED).strip()
+                                      for entry in receipts if entry["stats_key"])
+                    counted.update(entry["reason"].removeprefix(UNEVALUATED).strip() for entry in historical)
+                    incomplete_stats |= counted
+                    incomplete_stats.update(entry["reason"] for entry in receipts if not entry["stats_key"])
                     enumerated = (row.get("total") is not None and row.get("cursor") == row["total"]
                                   and execution.get("sub_offset") in (None, 0, "0"))
-                    status = execution.get("status", row["status"])
-                    if enumerated and (receipts or historical or incomplete_stats) and status in {"complete", "completed"}:
+                    status = execution.get("status", row.get("status", "unknown"))
+                    if enumerated and incomplete_stats and status in {"complete", "completed"}:
                         status = "domain_enumerated_unevaluated"
                     jobs.append(dict(
-                        id=job, database=digest(path.name), status=status,
+                        id=job, database=digest(path.name), status=status, job_row_missing=job not in recorded_jobs,
                         cursor=row.get("cursor"), total=row.get("total"), domain_enumerated=enumerated,
                         evaluation_completed=enumerated and status in {"complete", "completed"},
                         source_revision=json_cell(row.get("source")), stop_reason=execution.get("stop_reason"),
                         detail=json_cell(execution.get("detail", row.get("detail"))), incomplete_evaluation_counts=incomplete_stats,
-                        incomplete_evaluation_count=len(receipts), incomplete_evaluations=receipts[:limit],
+                        incomplete_evaluation_count=sum(incomplete_stats.values()), incomplete_evaluations=receipts[:limit],
                         legacy_deferred_evaluation_count=len(historical), legacy_deferred_evaluations=historical[:limit],
                     ))
         return dict(jobs=sorted(jobs, key=lambda row: (row["database"], row["id"])), data_root_status=state,
@@ -695,7 +781,7 @@ def markdown(card):
         "Status": {key: card[key] for key in ("adapter", "status", "engine_status", "evidence")},
         "Formula": card["formula"],
         "Exact parameters": card["parameters"],
-        "Exact bounds": card["exact_bounds"],
+        "Exact bounds": dict(card["exact_bounds"], normality_order_is_lower_bound=card["normality_order_is_lower_bound"]),
         "Verified hypotheses": card["verified_hypotheses"],
         "Missing hypotheses": card["missing_hypotheses"],
         "Incomplete evaluation reasons": card["incomplete_evaluation_reasons"],
