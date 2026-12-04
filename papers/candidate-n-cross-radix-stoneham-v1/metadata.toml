@@ -1,0 +1,39 @@
+id = "candidate-n-cross-radix-stoneham"
+title = "Positive Word Frequencies and Discrepancy Bounds for Stoneham Numbers in Cross-Radix Expansions"
+short_title = "Cross-radix Stoneham discrepancy"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-04
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11L07", "11K38", "11A07"]
+keywords = ["Stoneham numbers", "normal numbers", "cross-radix expansions", "incomplete exponential sums", "extreme discrepancy", "word frequencies", "multiplicative orbits", "Subspace Theorem"]
+registry_ids = ["GF-364", "GF-365"]
+barrier_ids = []
+supersedes = ""
+research_commit = "e8edd3af5343aea4d64a42fa4b1488ecc7d960f3"
+lean_commit = "e8edd3af5343aea4d64a42fa4b1488ecc7d960f3"
+abstract = """
+For coprime integers b, c >= 2 the Stoneham number is alpha_{b,c} = sum_{k>=1} c^(-k) b^(-c^k); it is b-normal, and Bailey and Borwein showed that it is not B-normal for the radices B = b^p c^q r that c divides and that satisfy c^(q/p) r^(1/p) < b^(c-1). We treat the opposite situation, radices B in which some prime divisor of c is absent. Let u > 1 be the part of c supported on primes outside B. We prove an exponential-sum estimate for an arbitrary window of consecutive terms of a multiplicative orbit modulo u^k, with error O(M/Q + sqrt(Q) (1 + log Q)^2) for a window of length M and Q = u^k, and with all constants explicit. From it we derive: on a sequence of explicit shift windows the radix-B orbit of a generalized Stoneham number sum_k c^(-k) b^(-s g^k) is uniformly distributed on every segment longer than u^(k/2) (1+k)^2; for every prefix length N the extreme discrepancy satisfies D_N <= 1 - rho + O(N^(-eta) (1 + log N)^2) with explicit rho, eta > 0; and every fixed word of length L has lower limiting frequency at least rho B^(-L). For alpha_{2,3} in the radices B = 5 * 2^p (p >= 2) this gives D+ <= (3/2) log_B 5 < 1, and for alpha_{3,5} in radix 6 it gives D+ <= (5/4) log_6 2 < 1/2. None of these radices satisfies the divisibility hypothesis of Bailey and Borwein. The estimates leave the shifts before the prefix denominators are cleared of radix-supported primes uncontrolled, so normality in these radices stays open. We also record a ternary stitching theorem for alpha_{2,3} that reduces strict ternary discrepancy to two counts of digit pairs; it rests on the Subspace Theorem as an external input. The limit theorems are written proofs; supporting finite computations are exact and are labelled as such. Cross-provider AI review is not independent human peer review."""
+
+[evidence]
+incomplete_cycle_estimate = "Paper proof (Theorem A, self-contained, explicit constants dM/Q + K_u sqrt(Q) (1 + log Q)^2); the kernel, coset and Gauss-sum steps are replayed as Finite certificate on 18 and 8 moduli"
+local_windows_and_discrepancy = "Paper proof (Theorems B, C); clearance, minimality, tail bound and orbit-point identity are Finite certificate on 37 windows of 7 clocks"
+classical_families = "Paper proof from Theorem C; arithmetic inequalities are Finite certificate and exact (alpha_{2,3} in B = 5 * 2^p, p >= 2; alpha_{3,5} in B = 6)"
+ternary_stitching = "Paper proof with External input (Subspace Theorem, registry ST-10, pure-power separation); the two-pair test is a Paper proof; positivity of both pair counts is Open"
+relation_to_bailey_borwein = "Theorem 2 of Bailey-Borwein 2012 needs c | B (u = 1). The regimes are disjoint; B = 6, c = 4 has c not dividing B but u = 1 and is not covered here"
+scope = "Neither B-normality nor simple B-normality is proved in any radix; the shifts between the windows (pre-clearing gaps) remain uncontrolled; the 3-normality of alpha_{2,3} stays open"
+priority = "Provisional. Stoneham 1973, Bailey-Crandall 2002, Bailey-Borwein 2012 and the standard power-generator character-sum method are prior; the new content is the window identification and the resulting bounds; no MathSciNet or zbMATH search"
+lean_declarations = "none for these theorems; the repository has auxiliary interfaces in DiscoveryIntegration.lean; this package ran no lake build; W1-L1 of Phase 46 is formalising GF-365 separately"
+finite_checks = "Finite certificate (independent_check.py, exact integers and Fractions plus 60-digit fixed point for the Gauss-sum item, 314,635 assertions, zero floats, identical under python -O)"
+open = "pre-clearing gaps; normality; radices with u >= g^2 or lambda >= g theta (for alpha_{2,3} the radix 10); ternary pair positivity"
+verification = "VERIFICATION.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "The Phase 45 notes (GF-364, GF-365) were written by GPT-6.2 Sol and reviewed by Claude Sonnet 5.5 (R8). Claude Sonnet 5.5 (Phase 46 agent W1-P1-StonehamManuscript-Sonnet) rewrote the proofs with sharper constants, wrote this manuscript and the exact check script, and compiled the PDF on Hail."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

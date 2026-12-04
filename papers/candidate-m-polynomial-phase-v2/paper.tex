@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Exact Finite Orders of Normality in Polynomial-Phase Digit Sequences},
+  pdfauthor={Christopher Anderson},pdfsubject={Digit laws of polynomial phases, exact normality order, divisibility criterion for joint uniformity, exact orders in odd prime radix, ternary cubics}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\evidence}[1]{{\upshape\textsc{#1}}}
+\newcommand{\PIN}{e8edd3af5343aea4d64a42fa4b1488ecc7d960f3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\fr}[1]{\{#1\}}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact Finite Orders of Normality\\[2pt]
+in Polynomial-Phase Digit Sequences\par}
+\vspace{4pt}
+{\large Limit laws, a divisibility criterion for joint uniformity, exact orders $(3p-1)/2$ in every odd prime radix, ternary cubics and a terminating algorithm\par}
+\vspace{8pt}
+\makebyline{2.0}{4 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $P$ be a real polynomial of degree $d\ge1$ with irrational leading coefficient $\alpha$, let $b\ge2$, and let $X_b(P)=\sum_{n\ge0}b^{-n-1}\lfloor b\{P(n)\}\rfloor$. We call $X_b(P)$ \emph{$k$-normal} if every word of length $k$ has limiting frequency $b^{-k}$, and its \emph{order} is the largest such $k$. Every word frequency exists and depends only on $b$, $d$ and $\delta=\{d!\alpha\}$, as the volume of an explicit finite union of polytopes. Any $d$ digits at distinct offsets are jointly uniform, so the order is at least $d$. For $d+1$ offsets, the digits are jointly uniform if and only if the base $b$ divides a coefficient of the primitive integer relation satisfied by their evaluations on polynomials of degree $<d$; for consecutive offsets the criterion is $b\mid\binom di$ for some $0<i<d$. For a prime $p$ and $d=p^a$ the order in radix $p$ is at least $d+\lfloor d/2\rfloor$, which is not sharp in general. New in this version: for every odd prime $p$ and every $s\ge1$ with $s+1\mid p-1$, a polynomial of degree $d=ps$ with irrational leading coefficient has radix-$p$ order exactly $d+\frac{d+1}{s+1}-1$; for $s=1$ the order of every degree-$p$ phase is exactly $(3p-1)/2$, so the prime-power bound is attained at $d=p$ in every odd prime radix, and degrees $15$ and $14$ in radices $5$ and $7$ both have order $18$. The proof compares the support of a relation modulo $p$ with the factorisation $(X^p-1)^s$ below the threshold and uses the Euler--Frobenius polynomials at the threshold. For degree one the order is exactly $1$. For binary quadratics the order is $3$ except when $\{4\alpha\}\in\{1/\sqrt{12},\,1-1/\sqrt{12}\}$, where it is $4$ although a visible relation exists. For every real cubic with irrational leading coefficient $X_3(P)$ has order exactly $4$, with an explicit witness $F_5(00000)=(121-162\delta)/1944<3^{-5}$ at $\delta=1/\sqrt2$. For algebraic $\delta$, the order and every word frequency are computed by a terminating exact algorithm, and a cutoff depending only on $(b,d)$ shows that the orders are finite: no $X_b(P)$ is fully normal, or even disjunctive. A grid enclosure $G_L\le D_\infty\le G_L+2b^{-L}$ bounds the limiting discrepancy. The families are well studied as bracket words, where existence of word frequencies and non-disjunctivity are already known in greater generality, so the contribution is the explicit low-dimensional law, the divisibility criterion and the exact order; priority is provisional. Integer ingredients are kernel-verified in Lean~4; the limit theorems are written proofs; the numerical rows are finite exact certificates. Cross-provider AI review is not independent human peer review.
+\end{abstract}
+
+\section{Results and scope}\label{sec:results}
+Throughout, $b\ge2$ is an integer base, $P\in\R[x]$ has degree $d\ge1$ and leading coefficient $\alpha\notin\Q$, $\fr t$ is the fractional part, $\e(t)=\exp(2\pi it)$ and $\T=\R/\Z$. Put
+\[
+ X_b(P)=\sum_{n\ge0}b^{-n-1}\,\lfloor b\{P(n)\}\rfloor,\qquad \delta=\{d!\,\alpha\}\in(0,1).
+\]
+The digit sequence is $u_n=\lfloor b\{P(n)\}\rfloor$. A word $w=(w_0,\dots,w_{L-1})$ has \emph{limiting frequency} $F_L(w)=\lim_N N^{-1}\#\{n<N:u_{n+j}=w_j,\ 0\le j<L\}$ when the limit exists. The number is \emph{$k$-normal} if $F_k(w)=b^{-k}$ for all words of length $k$; since a uniform law at length $k+1$ marginalises to a uniform law at length $k$, the set of such $k$ is an initial segment, and its supremum is the \emph{order} (possibly $0$ or $\infty$). Full normality of $X_b(P)$ in the sense of the digit expansion is the case of infinite order; it is a statement about the digit string of one real number, namely every $k$ at once. Evidence labels used below are \evidence{Kernel-verified}, \evidence{Paper proof}, \evidence{Finite certificate}, \evidence{External input} and \evidence{Open}.
+
+\begin{mainthm}[Limit law]\label{thm:A}
+\evidence{Paper proof.} Every word frequency of $X_b(P)$ exists. For consecutive starts, $F_L(w)$ is the Lebesgue volume of the set $\{x\in[0,1]^d:\{A_j\!\cdot x+B_j\delta\}\in[w_j/b,(w_j+1)/b),\ 0\le j<L\}$ for explicit integer rows $A_j$ and integers $B_j$ (formula~\eqref{eq:poly}); this set is a finite union of polytopes, one for each lift of the fractional parts. It depends only on $(b,d,\delta)$, not on the lower coefficients of $P$. Any $m\le d$ digits at distinct offsets are jointly uniform; in particular the order is at least $d$.
+\end{mainthm}
+
+\begin{mainthm}[Divisibility criterion at $d+1$ offsets]\label{thm:B}
+\evidence{Paper proof;} the finite-difference relation and the factor step are \evidence{kernel-verified}. Let $t_0<\dots<t_d$ be nonnegative integers and $c\in\Z^{d+1}$ the primitive vector with $\sum_ic_it_i^k=0$ for $0\le k<d$ (unique up to sign). The digits at $n+t_0,\dots,n+t_d$ are jointly uniform if and only if $b\mid c_i$ for some $i$. For consecutive offsets $0,\dots,d$ the criterion is $b\mid\binom di$ for some $0<i<d$. In particular every binary quadratic has uniform triples at \emph{all} distinct offsets.
+\end{mainthm}
+
+\begin{mainthm}[Prime powers]\label{thm:C}
+\evidence{Paper proof.} If $b=p$ is prime and $d=p^a$ with $a\ge1$, then $X_p(P)$ is $k$-normal for every $k\le d+\lfloor d/2\rfloor$. The bound is attained for $d=p$ at every irrational leading coefficient in every odd prime radix $p$ (Theorem~\ref{thm:H}; for $(p,d)=(3,3)$ this is the cubic of Theorem~\ref{thm:D}), and for $(p,d)=(2,2)$ at every irrational leading coefficient except the exceptional phases of Theorem~\ref{thm:G} (where the order is $4$). It is not sharp in general: for $(p,d)=(2,4)$ the order is at least $7$.
+\end{mainthm}
+
+\begin{mainthm}[Degree one and ternary cubics]\label{thm:D}
+\evidence{Paper proof.} For $d=1$ the order is exactly $1$ for every $b\ge2$. For every real cubic $P$ with irrational leading coefficient, $X_3(P)$ has order exactly $4$. At $\delta=1/\sqrt2$ the word $00000$ has $F_5(00000)=(121-162\delta)/1944=0.0033172\ldots<3^{-5}=0.0041152\ldots$ (\evidence{finite certificate} for the arithmetic).
+\end{mainthm}
+
+\begin{mainthm}[Finiteness and algorithm]\label{thm:E}
+\evidence{Paper proof;} arithmetic instances are \evidence{finite certificates}. Let $M(L)=L+b(2^d-1)L^d$ and let $L_0(b,d)$ be the first power of two with $b^{L}>\sum_{k=0}^d\binom{M(L)}{k}+dL$. Then for every $L\ge L_0$ some word of length $L$ never occurs, so $X_b(P)$ is never fully normal, indeed never disjunctive. If $\delta$ is algebraic with a rational isolating interval, every word frequency (a polynomial in $\delta$) and the exact order are computed by finite rational arithmetic and polynomial reduction.
+\end{mainthm}
+
+\begin{mainthm}[Discrepancy enclosure]\label{thm:F}
+\evidence{Paper proof.} For a grid level $L$ let $G_L$ be the range of $k\mapsto(\text{cumulative limiting mass of the first }k\text{ words})-k/b^L$, $0\le k\le b^L$. The limiting extreme discrepancy $D_\infty$ exists and $G_L\le D_\infty\le G_L+2b^{-L}$. At $\delta=1/\sqrt2$: $G_2=3/2-2\delta$ for $(b,d)=(2,1)$, $G_3=0$ for $(2,2)$, and $(162\delta-113)/1944\le D_\infty\le2/81$ for the cubic witness of Theorem~\ref{thm:D}.
+\end{mainthm}
+
+\begin{mainthm}[Binary quadratic phases]\label{thm:G}
+\evidence{Paper proof} with a \evidence{finite certificate} for the chamber computation. Let $b=d=2$ and $\tau=\{4\alpha\}=\{2\delta\}$. All eight triples at distinct offsets are fair, and the length-$4$ law is uniform if and only if $F_4(0000)=1/16$. With
+\[
+ E(\tau)=\begin{cases}\tfrac1{12}-\tau^2,&0\le\tau\le\tfrac13,\\[2pt]2\tau^2-2\tau+\tfrac5{12},&\tfrac13\le\tau\le\tfrac23,\\[2pt]-\tau^2+2\tau-\tfrac{11}{12},&\tfrac23\le\tau\le1,\end{cases}\qquad F_4(0000)=\frac1{16}+\frac{E(\tau)}4 ,
+\]
+$E$ vanishes exactly at $\tau=1/\sqrt{12}$ and $\tau=1-1/\sqrt{12}$. The order of $X_2(P)$ is exactly $3$ except at these two phases, where it is exactly $4$: the length-$4$ law is uniform although $(-1,3,-3,1)$ is a visible relation, and the length-$5$ law fails at offsets $0,1,3,4$.
+\end{mainthm}
+
+\begin{mainthm}[Exact orders in an odd prime radix]\label{thm:H}
+\evidence{Paper proof} (registry entry GF-380); the arithmetic, the valuations, the relation on the critical offsets and the Euler--Frobenius identities are replayed as \evidence{finite certificates}. Let $p$ be an odd prime, let $s\ge1$ be an integer with $s+1\mid p-1$, and put $d=ps$ and
+\[
+ r=\frac{d+1}{s+1}=p-\frac{p-1}{s+1},\qquad\text{an integer with }1\le r\le p .
+\]
+If $P$ is a real polynomial of degree $d$ with irrational leading coefficient, then the order of $X_p(P)$ is exactly
+\begin{equation}\label{eq:order}
+ d+r-1=d+\frac{d+1}{s+1}-1 .
+\end{equation}
+The digits are jointly uniform on every window of length at most $d+r-1$, and not on the window of length $d+r$: the digits at the $d+1$ offsets $T=\{ip+j:\ 0\le i\le s,\ 0\le j<r\}$ are not jointly uniform.
+\end{mainthm}
+\noindent For $s=1$ (degree $p$) the order is $(3p-1)/2$, which is the lower bound $d+\lfloor d/2\rfloor$ of Theorem~\ref{thm:C}; so that bound is exact for $d=p$ in every odd prime radix, and $(p,s)=(3,1)$ is the cubic of Theorem~\ref{thm:D}. Further instances: $(p,s)=(5,1)$ has degree $5$ and order $7$; $(7,1)$ has degree $7$ and order $10$; $(5,3)$ has degree $15$ and order $18$; $(7,2)$ has degree $14$ and order $18$. For $p=2$ the hypothesis forces $s=0$, and the binary quadratics are governed by Theorem~\ref{thm:G}, where exceptional phases occur. The theorem is a statement about a constructed family of numbers, not about any classical constant.
+
+\paragraph{Scope.} The first-digit phase is $\fr{P(n)}$, so only the coding $n\mapsto\lfloor b\{P(n)\}\rfloor$ of one phase per integer is treated. The theorems are for irrational leading coefficient. A rational leading coefficient does \emph{not} make the digit sequence periodic: for $Q(n)=n^2/4+\alpha n$ with $\alpha$ irrational, $\{Q(2m+r)\}$ is the rotation of $\T$ by $2\alpha$ started at $r\alpha+r^2/4$, and the same holds along every arithmetic progression of even difference, so a period $T$ of the digits would make them constant along $n\equiv r\pmod{2T}$, against equidistribution. The digit sequence is periodic when every nonconstant coefficient is rational; in general it is the highest irrational coefficient and the residue classes modulo a common denominator of the higher rational terms that govern the laws (Theorem~1.1 of the Phase~45 note~\cite{repohj}, where the example above has binary order exactly $2$). The cubic $P(n)=n^3$ has all digits zero, so the irrationality of the leading coefficient cannot be dropped from Theorem~\ref{thm:D}. The exact algorithm is stated for algebraic $\delta$; the criterion, the prime-power bound and the cubic classification hold for every irrational $\delta$. The statements do not say that any \emph{classical} constant is normal or not; the object is a sequence of explicitly coded numbers, in the spirit of bracket words. The assistant-written notes behind this manuscript are listed in Section~\ref{sec:evidence}.
+
+\section{Equidistribution and the limit law}\label{sec:law}
+\begin{lemma}[Weyl averages]\label{lem:weyl}
+If $R$ is a real polynomial of degree $\ge1$ with irrational leading coefficient, then $N^{-1}\sum_{0\le n<N}\e(R(n))\to0$.
+\end{lemma}
+\begin{proof}
+Degree one is a geometric sum. For higher degree put $z_n=\e(R(n))$ and compare $N^{-1}\sum z_n$ with $N^{-1}\sum_n H^{-1}\sum_{j<H}z_{n+j}$; they differ by at most $2H/N$. By Cauchy--Schwarz the squared modulus of the second average is at most $N^{-1}\sum_n|H^{-1}\sum_jz_{n+j}|^2$. Expanding, the diagonal terms contribute $1/H$ and the others are averages of $\e(R(n+j)-R(n+k))$ for fixed $j\ne k$. Each $R(n+j)-R(n+k)$ has degree $d-1$ and leading coefficient $(j-k)d\,\alpha_R$, irrational. By induction these averages tend to zero, so $\limsup|N^{-1}\sum z_n|^2\le1/H$ for every $H$.
+\end{proof}
+
+Let $t_0<\dots<t_{m-1}$ be nonnegative integers. For $h\in\Z^m$ put $M_k(h)=\sum_ih_it_i^k$. If $k<d$ is the first index with $M_k\ne0$, expansion in powers of $n$ gives $\sum_ih_iP(n+t_i)=\alpha\binom dkM_kn^{d-k}+\text{lower terms}$, whose exponentials average to zero by Lemma~\ref{lem:weyl}. If $M_k(h)=0$ for all $k<d$ the combination is the constant $\alpha M_d(h)$. For $m\le d$ the first $m$ moments determine $h$ by the Vandermonde matrix, so $(\fr{P(n+t_i)})_i$ has joint limiting law uniform on $\T^m$; this is the second claim of Theorem~\ref{thm:A}, given the passage from characters to digit boxes below. (This statement is \evidence{kernel-verified} in its polynomial form: Lean's \texttt{polynomial\_phase\_relation} proves that $\sum_ic_i(X+s_i)^d$ is the constant $\sum_ic_is_i^d$ exactly when the moments of order $<d$ vanish, Section~\ref{sec:lean}.)
+
+\paragraph{From characters to digit boxes.} Let $K_M(t)=M^{-1}|\sum_{k<M}\e(kt)|^2\ge0$. These Fej\'er kernels integrate to one and their mass off any neighbourhood of $0$ tends to zero, so convolution with products of them approximates a continuous torus function uniformly. Thus limits of character averages give limits of averages of continuous functions. An indicator of a digit box is squeezed between continuous functions differing near its faces; if the limiting coordinate marginals are uniform the faces have zero limiting mass, so the box average converges. For any probability with uniform marginals the integral of a product of the univariate $K_M$-smoothed indicators differs from the box integral by at most the sum of the univariate $L^1$ errors, by telescoping.
+
+\paragraph{Consecutive blocks.} Let $x_i=\fr{P(n+i)}$ for $0\le i<d$. Define integers
+\[
+ A_{ji}=\sum_{k=i}^{d-1}(-1)^{k-i}\binom jk\binom ki\ \ (0\le i<d),\qquad B_j=\binom jd,\qquad \binom jk=0\ (k>j).
+\]
+Newton's formula $P(n+j)=\sum_{k=0}^d\binom jk\Delta^kP(n)$ holds since $\Delta\binom jk=\binom j{k-1}$; the differences $\Delta^kP(n)=\sum_i(-1)^{k-i}\binom ki P(n+i)$ are alternating sums of the first $d$ values for $k<d$, and $\Delta^dP(n)=d!\,\alpha$. Reducing modulo one commutes with integer combinations, so
+\[
+ \fr{P(n+j)}=\fr{A_j\cdot x+B_j\delta},\qquad A_j=(A_{j0},\dots,A_{j,d-1}).
+\]
+For $j<d$ the row $A_j$ is the coordinate row and $B_j=0$; applying the same formula to a constant polynomial shows $\sum_iA_{ji}=1$. The first $d$ phases are equidistributed in $[0,1]^d$ by the above, and each digit condition is cut out by hyperplanes with nonzero normal, so the boundary is null. Hence
+\begin{equation}\label{eq:poly}
+ F_L(w)=\mathrm{vol}\{x\in[0,1]^d:\ \{A_j\cdot x+B_j\delta\}\in[\tfrac{w_j}b,\tfrac{w_j+1}b),\ 0\le j<L\},
+\end{equation}
+for every $L$, with the right side depending on $(b,d,\delta)$ only. This proves Theorem~\ref{thm:A}. For $L\le d$ the right side is $b^{-L}$.
+
+\paragraph{Example: $d=2$.} Then $A_j=(1-j,\ j)$ and $B_j=\binom j2$, matching $P(n+j)=(1-j)P(n)+jP(n+1)+\binom j2\Delta^2P$. The polytope in the unit square is cut by the strips $\{(1-j)x_0+jx_1+\binom j2\delta\}\in[w_j/b,(w_j+1)/b)$.
+
+\section{One relation: the divisibility criterion}\label{sec:one}
+Fix $m=d+1$ offsets $t_0<\dots<t_d$. Let $c\in\Z^{d+1}$ be the primitive vector with $c_d>0$ and $\sum_ic_it_i^k=0$ ($k<d$). Its entries are the Lagrange weights $1/\prod_{j\ne i}(t_i-t_j)$ cleared of denominators and divided by their gcd; they are all nonzero and $\sum_ic_it_i^d\ne0$. Every integer vector with vanishing moments of order $<d$ is a multiple of $c$, because the moment matrix has rank $d$ and $c$ is primitive.
+
+By Section~\ref{sec:law}, the limiting law of $y=(\fr{P(n+t_i)})_i$ on $\T^{d+1}$ is uniform on the slice $c\cdot y=s$, where $s=\alpha\sum_ic_it_i^d\pmod1$ is irrational. (Character integrals vanish off $\Z c$ and equal $\e(ks)$ at $kc$; completing $c$ to a unimodular matrix identifies the slice with the torus of the remaining coordinates.) Each coordinate marginal is uniform since $c$ has at least two nonzero entries.
+
+\begin{proposition}[Slice mass]\label{prop:slice}
+Let $a_i=|c_i|$ for $i=0,\dots,d$ and $C_-=\sum_{c_i<0}c_i$, and let $f_a$ be the density of $U_0+\dots+U_d$ with independent $U_i$ uniform on $[0,a_i]$. For a digit vector $w\in\{0,\dots,b-1\}^{d+1}$ the limiting frequency of $w$ at these offsets is
+\begin{equation}\label{eq:slice}
+ b^{-d}\sum_{\ell\in\Z}f_a\bigl(bs-c\cdot w-C_-+b\ell\bigr),
+\end{equation}
+and for $r=d+1$ widths
+\begin{equation}\label{eq:dens}
+ f_a(x)=\frac1{(r-1)!\,\prod_ia_i}\sum_{E\subseteq\{0,\dots,d\}}(-1)^{|E|}\Bigl(x-\sum_{i\in E}a_i\Bigr)_+^{r-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Under the uniform measure on the torus, condition on the digit box of $w$ and write $y_i=(w_i+U_i)/b$ with independent uniform $U_i\in[0,1]$, reflecting $U_i$ when $c_i<0$. Then $b\,c\cdot y=c\cdot w+C_-+V$ with $V=\sum_ia_iU_i'$ of density $f_a$, so the conditional density of $c\cdot y\bmod1$ at $s$ is $b\sum_\ell f_a(bs-c\cdot w-C_-+b\ell)$ and the box has probability $b^{-d-1}$. Since $c\cdot y$ has density $1$ on $\T$, the product is the right side of \eqref{eq:slice}, the mass of the box inside the slice $\{c\cdot y=s\}$, for almost every $s$. Uniform measure on the torus is the integral over $s$ of the slice measures, so \eqref{eq:slice} holds for almost every $s$. Translating $s$ moves the slice by a multiple of an integer vector $v$ with $c\cdot v=1$ and the box boundary is slice-null for every $s$, so the slice mass is continuous in $s$; the right side is continuous since at least two uniforms are convolved. Hence \eqref{eq:slice} holds for every $s$. For \eqref{eq:dens}: the volume of the unbounded orthant cut at coordinate sum $x$ is $x_+^r/r!$, inclusion--exclusion over the upper faces of the box gives the volume up to sum $x$, divide by the box volume and differentiate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Write $bs-C_-=q+u$ with $q\in\Z$ and $u\in(0,1)$; $u$ is irrational. The values $c\cdot w$ range over all residues mod $b$ by primitivity. A uniform variable on $[0,a_i]$ is an independent discrete uniform on $\{0,\dots,a_i-1\}$ plus a uniform on $[0,1]$. Hence the list of masses \eqref{eq:slice} indexed by the residue of $c\cdot w$ is, up to cyclic translation, the circular convolution on $\Z/b$ of the law of the sum of the discrete uniforms with the list $g(r)=\sum_\ell f_{\mathbf 1}(r+u+b\ell)$, $r\in\Z/b$, where $f_{\mathbf1}$ is the density of a sum of $d+1$ uniforms on $[0,1]$.
+
+\emph{If $b\mid a_i$ for some $i$:} the discrete uniform on $\{0,\dots,a_i-1\}$ is uniform mod $b$, so the convolution is uniform and all $b^{d+1}$ masses are equal.
+
+\emph{If $b\nmid a_i$ for all $i$:} we show the Fourier coefficient of the list at $\zeta=\e(1/b)$ is nonzero, so the list is not constant. It is $\prod_i\bigl(a_i^{-1}\sum_{k<a_i}\zeta^k\bigr)\cdot\sum_{k=0}^{d}f_{\mathbf1}(k+u)\zeta^k$. The first factor is nonzero as $\zeta$ is a primitive $b$th root and $b\nmid a_i$ (kernel-verified, Lean \texttt{relation\_geometric\_factor}, \texttt{relation\_fourier\_divisibility}). For the second, set $n=d$ and let $E_n(z,u)=n!\sum_{k=0}^nf_{\mathbf1}(k+u)z^k$ (here $f_{\mathbf1}$ is the density of $n+1$ unit uniforms). By \eqref{eq:dens} with all $a_i=1$, as power series,
+\[
+ E_n(z,u)=(1-z)^{n+1}\sum_{k\ge0}(k+u)^nz^k,\qquad E_0=1,\qquad E_{n+1}=[u+(n+1-u)z]E_n+z(1-z)\partial_zE_n.
+\]
+(The recurrence is the derivative of the series identity. In detail, put $F_j(z)=\sum_{k\ge0}(k+u)^jz^k$, so that $zF_j'=\sum_kk(k+u)^jz^k=F_{j+1}-uF_j$ and $E_j=(1-z)^{j+1}F_j$. Then $(1-z)^{j+1}F_j'=E_j'+(j+1)E_j/(1-z)$, and
+\[
+ E_{j+1}=(1-z)^{j+2}\bigl(zF_j'+uF_j\bigr)=z(1-z)E_j'+(j+1)z\,E_j+u(1-z)E_j=[u+(j+1-u)z]E_j+z(1-z)E_j' .
+\]
+The package checker compares this recursion with the defining series coefficient by coefficient, exactly, for $26$ values of $j$ and six rational $u$, and shows that a sign error in the derivative term is detected, Section~\ref{sec:evidence}.) For $0<u<1$ the constant and leading coefficients are positive by induction. At a root $z_0$ of $E_n$, $E_{n+1}(z_0)=z_0(1-z_0)E_n'(z_0)$. Suppose $E_n$ ($n\ge1$) has $n$ distinct negative roots. Then $E_n'$ alternates in sign across them, so $E_{n+1}$ takes alternating signs at them; its sign at the largest root is opposite to its sign at $0$ and its sign at the smallest root is $(-1)^n$, opposite to the sign at $-\infty$. This gives a root in each of the $n-1$ gaps and one at each end, in total $n+1$ distinct negative roots, the degree. The base $E_1=u+(1-u)z$ has one negative root. Hence for $b\ge3$ the non-real $\zeta$ is not a root of $E_n(\cdot,u)$.
+
+For $b=2$ ($\zeta=-1$) a separate argument is needed since $-1$ lies on the negative axis. Put $H_m(u)=\sum_{k=0}^{m-1}(-1)^kf^{(m)}_{\mathbf1}(k+u)$, with $f^{(m)}_{\mathbf1}$ the density of $m$ unit uniforms. Reflection about $m/2$ gives $H_m(1-u)=(-1)^{m-1}H_m(u)$. For $m\ge2$ continuity and zero endpoint values of the density give $H_m(1)=-H_m(0)$ by reindexing. Differentiating a convolution with the uniform density gives $H_m'=2H_{m-1}$ on $(0,1)$ (the derivative of $f^{(m)}(x)$ is $f^{(m-1)}(x)-f^{(m-1)}(x-1)$, whose alternating sum telescopes). Starting from $H_1=1$ on $(0,1)$, induction shows: $H_m$ is strictly monotone with a unique zero at $u=1/2$ when $m$ is even; for odd $m\ge3$ the endpoint values are zero and $H_m'$ has opposite strict signs on the two halves, so $H_m$ has one strict sign on $(0,1)$. Thus $H_m(u)\ne0$ for irrational $u$, in particular for the $u$ above.
+
+Hence the list of masses is not constant, and the digits are not jointly uniform. For consecutive offsets $c_i=(-1)^{d-i}\binom di$ and the end coefficients are $\pm1$, which gives the stated binomial form. For $d=2$ and any three distinct offsets the moment of order $0$ gives $c_0+c_1+c_2=0$ with all entries nonzero; three odd integers cannot sum to $0$, so some entry is even and every binary quadratic has uniform triples at all distinct offsets.
+\end{proof}
+
+\paragraph{The test as a table.} The criterion says: at length $d+1$ the sequence is uniform iff $b$ divides some $\binom di$, $0<i<d$. Table~\ref{tab:cons} lists the answer for $2\le b\le12$ and $1\le d\le10$, recomputed by exact integer arithmetic (\evidence{finite certificate}). For a prime $b=p$ the dots in a row are exactly the $d$ with $d+1=ap^k$, $1\le a<p$, $k\ge0$ (Lucas' theorem); for example the dots in row $3$ are $d=1,2,5,8$ and in row $2$ are $d=2^k-1$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r|cccccccccc}
+$b\backslash d$&1&2&3&4&5&6&7&8&9&10\\\hline
+2&$\cdot$&U&$\cdot$&U&U&U&$\cdot$&U&U&U\\
+3&$\cdot$&$\cdot$&U&U&$\cdot$&U&U&$\cdot$&U&U\\
+4&$\cdot$&$\cdot$&$\cdot$&U&$\cdot$&U&$\cdot$&U&U&U\\
+5&$\cdot$&$\cdot$&$\cdot$&$\cdot$&U&U&U&U&$\cdot$&U\\
+6&$\cdot$&$\cdot$&$\cdot$&U&$\cdot$&U&$\cdot$&$\cdot$&U&U\\
+7&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&U&U&U&U\\
+8&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&U&$\cdot$&U\\
+9&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&U&U\\
+10&$\cdot$&$\cdot$&$\cdot$&$\cdot$&U&U&$\cdot$&U&$\cdot$&U\\
+11&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$\\
+12&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&$\cdot$&U&U
+\end{tabular}
+\caption{\textsf{U}: $b\mid\binom di$ for some $0<i<d$, so the digit block of length $d+1$ is jointly uniform; $\cdot$: not uniform at length $d+1$ (then the order is exactly $d$). Computed by exact integer arithmetic by \texttt{independent\_check.py}.}\label{tab:cons}
+\end{table}
+
+\begin{remark}
+In the table, a dot means that the exact order is $d$ (uniform at length $d$, non-uniform at length $d+1$). A U only says the order is at least $d+1$; the exact order requires the longer analysis of Sections~\ref{sec:more} and \ref{sec:alg}. For $b=11$ and $d\le10$ every entry is a dot because $11\nmid\binom di$ for $d<11$.
+\end{remark}
+
+\section{More than one relation}\label{sec:more}
+For consecutive starts and length $L$, a character $\e(\sum_jh_jt_j)$ of the length-$L$ window has a nonvanishing limiting mean exactly when its frequency vector $h\in\Z^L$ has all moments of order $<d$ zero. In terms of $H(Z)=\sum_{j<L}h_jZ^j$ this says that $(Z-1)^d$ divides $H$, since the first $d$ derivatives of $H$ at $1$ are the moments in the falling-factorial basis. Call $h\ne0$ \emph{invisible} to digit boxes if some nonzero $h_j$ is divisible by $b$. At an invisible frequency the Fourier coefficient of every digit box vanishes, since $\int_{w/b}^{(w+1)/b}\e(h_jt)\,dt=0$ when $b\mid h_j\ne0$. Using the product approximations of Section~\ref{sec:law} (which involve finitely many frequencies with the same zero pattern) we obtain:
+
+\begin{proposition}\label{prop:invisible}
+If every nonzero relation $h$ of length $L$ (that is, $(Z-1)^d\mid H$) is invisible, then the length-$L$ digit law is uniform. A visible relation does not by itself force nonuniformity.
+\end{proposition}
+\begin{proof}
+All limiting character integrals of the window other than at relations vanish and relations that are invisible kill every box coefficient. More generally two probabilities with uniform marginals and equal character integrals on the non-invisible frequencies induce the same digit law; the product approximations have the same coefficient zeros and finitely many frequencies, and the $L^1$ limit gives equality. The last sentence is the content of the slice formula: a visible relation whose slice law gives equal masses is possible, and does occur: at the exceptional phases of Theorem~\ref{thm:G} the relation $(-1,3,-3,1)=(Z-1)^3$ is visible in radix two and the length-$4$ law is nevertheless uniform. This is why Theorem~\ref{thm:B} is an if-and-only-if only at $d+1$ offsets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $b=p$ prime, $d=p^a$ and $L=d+1+r$ with $r\ge0$ and $2(r+1)\le d$. Every relation has the form $H=(Z-1)^dQ$ with $Q\in\Z[Z]$ of degree $\le r$ (monic division). Modulo $p$, $(Z-1)^{p^a}\equiv Z^d-1$, so $H\bmod p=(Z^d-1)Q$. If $H\ne0$ were a visible relation, every nonzero coefficient would be prime to $p$, so the support of $H$ would equal that of $(Z^d-1)Q\bmod p$, contained in $\{0,\dots,r\}\cup\{d,\dots,d+r\}$, at most $2(r+1)\le d$ entries. A nonzero polynomial with at most $d$ monomials cannot vanish to order $d$ at $1$, since its coefficients on the support would solve the Vandermonde system for the first $d$ moments and hence vanish. So every nonzero relation is invisible, and Proposition~\ref{prop:invisible} gives uniformity at length $L=d+1+r$. Taking $r=\lfloor d/2\rfloor-1$ gives $L=d+\lfloor d/2\rfloor$. Examples: $(p,d)=(2,4)$ gives $6$, $(3,9)$ gives $13$.
+
+Non-sharpness for $(p,d)=(2,4)$, $L=7$: write $H=(Z-1)^4(A+BZ+CZ^2)$ with integers $A,B,C$. Expanding, the coefficients are $H_0=A$, $H_1=B-4A$, $H_2=C-4B+6A$, $H_3=-4C+6B-4A$, $H_4=A-4B+6C$, $H_5=B-4C$, $H_6=C$. A visible relation has all nonzero coefficients odd. $H_3$ is always even, so $H_3=0$, i.e.\ $3B=2(A+C)$, so $B$ is even. Then $H_1,H_5$ are even, so both vanish: $B=4A=4C$. With $3B=2(A+C)=B$ this gives $B=0$ and $A=C=0$. Every nonzero relation is invisible, so the order is at least $7$. (A bounded search of the lengths-$8$ relations finds a visible one, $-7(1-Z)^3(1-Z^4)$, which is $(Z-1)^4Q$ with $\deg Q=3$ and all coefficients odd; this does not decide the exact order.) Attainment: $(2,2)$ has order exactly $3$ and $(3,3)$ has order exactly $4$ (Section~\ref{sec:cubic}, Table~\ref{tab:rows}); in every odd prime radix $p$ the degree $d=p$ attains the bound (Theorem~\ref{thm:H}).
+\end{proof}
+
+\subsection{Binary quadratics: the exceptional phases}\label{sec:quad}
+\begin{proof}[Proof of Theorem~\ref{thm:G}]
+Triples at distinct offsets are fair by Theorem~\ref{thm:B} (for $d=2$ and $b=2$ the three entries of the primitive relation sum to zero), and single digits and pairs are uniform by Theorem~\ref{thm:A}. Write $r_j=(-1)^{u_{n+j}}$. Expanding the indicator of a word of four digits at offsets $t_0<\dots<t_3$ in the signs $r_{t_i}$, every subset of at most three of them has limiting mean zero, so the law is $2^{-4}\bigl(1+\rho(-1)^{w_0+\dots+w_3}\bigr)$ with $\rho=\lim\mathbb E\,r_{t_0}\dots r_{t_3}$. It is uniform if and only if $\rho=0$, that is if and only if $F(0000)=1/16$; the same holds at any four offsets.
+
+\emph{Consecutive offsets.} Take $x=(u,v)/2$ with $u,v\in[0,1)$, so the first two digits vanish. With $A_2=(-1,2)$, $B_2=1$, $A_3=(-2,3)$, $B_3=3$ the remaining digits vanish iff $-u+2v+2\delta\in\bigcup_m[2m,2m+1)$ and $-2u+3v+6\delta\in\bigcup_m[2m,2m+1)$. The set is a finite union over the integer lifts of convex polygons bounded by lines whose coefficients in $(u,v)$ are fixed integers and whose constant terms are affine in $\delta$. Between two consecutive values of $\delta$ at which three of the bounding lines (including the four sides of the square) are concurrent, no vertex of any polygon enters or leaves it and no two vertices exchange order; each vertex is an affine function of $\delta$ and the shoelace area is a quadratic polynomial in $\delta$. The concurrency values are rational, are found by enumerating the triples of lines, and are $\delta\in\{\tfrac16,\tfrac13,\tfrac12,\tfrac23,\tfrac56\}$ in $(0,1)$. A quadratic polynomial is determined by its values at the two endpoints and the midpoint, and area is continuous in $\delta$, so exact evaluation there identifies it on each interval. The result (the \evidence{finite certificate} of the package checker) is the three-piece formula for $F_4(0000)$ in terms of $\tau=\{2\delta\}$, written as $\frac1{16}+\frac14E(\tau)$; the pieces change at $\tau=\frac13,\frac23$, that is at $\delta=\frac16,\frac13,\frac23,\frac56$, and at $\delta=\frac12$, where $\tau$ wraps. It depends on $\delta$ only through $\tau$ because the substitution $\delta\mapsto\delta+\tfrac12$ complements the last two digits and, by the sign expansion above, $F(0000)=F(0011)$.
+
+\emph{Zeros.} On $[0,\tfrac13]$, $E=\tfrac1{12}-\tau^2$ vanishes only at $1/\sqrt{12}\in[0,\tfrac13]$. On $[\tfrac23,1]$, $E=-(1-\tau)^2+\tfrac1{12}$ vanishes only at $1-1/\sqrt{12}$. On $[\tfrac13,\tfrac23]$, $E=2(\tau-\tfrac12)^2-\tfrac1{12}\le-\tfrac1{36}<0$. Hence the length-$4$ law is uniform exactly at the two exceptional values, and for every other $\delta$ the order is $3$, by Theorems~\ref{thm:A} and~\ref{thm:C}.
+
+\emph{Length five at the exceptional phases.} The marginal at offsets $0,1,3,4$ (rows $A_3,B_3=3$ and $A_4=(-3,4),B_4=6$) is again determined by the mass of $0000$; the same chamber argument gives, for $\tau\in[\tfrac16,\tfrac12]$ (that is $\delta\in[\tfrac1{12},\tfrac14]$), $F(0000)=\frac1{16}+\frac14(3\tau^2-2\tau+\tfrac14)$. At $\tau=1/\sqrt{12}$ one has $3\tau^2=\frac14$, so the bracket is $\frac12-2\tau\ne0$, and the marginal, hence the length-$5$ law, is not uniform. At $\tau=1-1/\sqrt{12}$ replace $\alpha$ by $-\alpha$: this sends $\tau$ to $1-\tau$ and complements all digits, because $\lfloor2\{-y\}\rfloor=1-\lfloor2\{y\}\rfloor$ unless $2\{y\}$ is an integer, which happens for at most $d=2$ values of $n$ (Section~\ref{sec:alg}); complementing preserves uniformity. So the order is exactly $4$ at both phases. The relation $(-1,3,-3,1)=(Z-1)^3$ is visible in radix two since every entry is odd.
+\end{proof}
+
+\subsection{Degree one and exact order one}\label{sec:deg1}
+\begin{proof}[Proof of the first claim of Theorem~\ref{thm:D}]
+For $d=1$, $F_2(i,j)=|I_i\cap(I_j-\delta)|$ with $I_i=[i/b,(i+1)/b)$ and $\delta\notin\Q$. The order is at least $1$ by Theorem~\ref{thm:A}. If all $b^2$ pair masses were $b^{-2}$, then each row $i$ would have $b$ nonzero entries. But $I_i$ has length $1/b$ and is met by at most two of the arcs $I_j-\delta$, so $b\le2$. For $b=2$ and $i=j=0$ the overlap is $1/2-\delta$ for $\delta<1/2$ and $\delta-1/2$ for $\delta>1/2$, which equals $1/4$ only for $\delta\in\{1/4,3/4\}$. So the pair law is never uniform and the order is exactly $1$.
+\end{proof}
+
+\subsection{Real cubics with irrational leading coefficient in base 3}\label{sec:cubic}
+\begin{proof}[Proof of the second claim of Theorem~\ref{thm:D}]
+Let $P$ be a real cubic with irrational leading coefficient. Order $\ge4$ is Theorem~\ref{thm:C} with $(p,d)=(3,3)$. At length $5$ every relation has the form $H=(Z-1)^3(a+b_1Z)$ with coefficients $(-a,\ 3a-b_1,\ -3a+3b_1,\ a-3b_1,\ b_1)$; its middle coefficient is $3(b_1-a)$. If $a\ne b_1$ this coefficient is a nonzero multiple of $3$, so the relation is invisible. If $a=b_1$ the relation is $a\,c$ with
+\[
+ c=(-1,2,0,-2,1),
+\]
+the sum of two adjacent third differences. For this $c$ the phase relation is $c\cdot y=12\alpha\equiv2\delta\pmod1$. By Proposition~\ref{prop:invisible} (matching character integrals on every non-invisible frequency) the length-$5$ digit law equals the law in which the digit at offset $2$ is independent uniform and the other four digits have the slice law \eqref{eq:slice} for the primitive relation $(-1,2,-2,1)$ with $s=2\delta$. All four coefficients are units mod $3$. The proof of Theorem~\ref{thm:B}, applied to this four-coordinate slice with the irrational parameter $2\delta$, shows that this law is not uniform. So length $5$ is never uniform and the order is exactly $4$.
+
+\emph{Witness.} Take $\delta=1/\sqrt2$, $P(n)=\delta n^3/6$, so $d!\alpha=\delta$. For $w=00000$ put $v=6\delta-3\in(1,2)$. The widths in \eqref{eq:slice} are $(1,2,2,1)$, $C_-=-3$, $c\cdot w=0$, and the two contributing lifts are $v$ and $v+3$, where $f_a(v+3)=f_a(3-v)$ by reflection of the support $[0,6]$. For $t\in(1,2)$, \eqref{eq:dens} gives $f_a(t)=(t^3-2(t-1)^3)/24$. Hence
+\begin{equation}\label{eq:wit}
+ F_5(00000)=\frac13\cdot\frac1{27}\bigl(f_a(v)+f_a(v+3)\bigr)=\frac{13-9v+3v^2}{1944}=\frac{67-162\delta+108\delta^2}{1944}=\frac{121-162\delta}{1944},
+\end{equation}
+the last step using $\delta^2=1/2$. Since $162^2/2=13122>12769=113^2$ we have $\delta>113/162$, so $F_5(00000)<(121-113)/1944=1/243$, and $3^{-5}-F_5(00000)=(162\delta-113)/1944=0.00079799\ldots>0$.
+\end{proof}
+
+\begin{remark}
+The factor $\frac13$ in \eqref{eq:wit} is the mass of the independent offset-$2$ digit being $0$. The identity $f_a(v)+f_a(v+3)=(13-9v+3v^2)/24$ follows by expanding the cubic expressions. The check script confirms $F_5=(13-9v+3v^2)/1944$ by exact evaluation of \eqref{eq:slice} at $99$ rational values of $\delta$ with $v\in(1,2)$ (in $[0.6978,0.7305]$), the reduction at $\delta^2=1/2$ by a one-line identity, and $F_5<3^{-5}$ at $\delta=1/\sqrt2$ by an exact rational enclosure of $\delta$.
+\end{remark}
+
+\subsection{Degrees \texorpdfstring{$ps$}{ps} in an odd prime radix (Theorem~\ref{thm:H})}\label{sec:ps}
+Throughout this subsection $p$ is an odd prime, $s\ge1$ with $s+1\mid p-1$, $d=ps$ and $r=(d+1)/(s+1)$. Since $d+1=p(s+1)-(p-1)$, the number $r$ is an integer exactly when $s+1\mid p-1$, and then $r=p-(p-1)/(s+1)$; in particular $s\le p-2<p$ and $1\le r\le p$. A \emph{relation of length $L$} is a nonzero $h\in\Z^L$ whose polynomial $H(X)=\sum_{j<L}h_jX^j$ is divisible by $(X-1)^d$ in $\Z[X]$ (equivalently, whose moments of order $<d$ vanish, Section~\ref{sec:more}); since $(X-1)^d$ is monic, $H=(X-1)^dG$ with $G\in\Z[X]$ of degree at most $L-1-d$. A relation is \emph{visible} to radix $p$ digit boxes if none of its nonzero entries is divisible by $p$, and \emph{invisible} otherwise.
+
+\begin{lemma}[Sparsity]\label{lem:sparse}
+A nonzero polynomial $H\in\Z[X]$ divisible by $(X-1)^d$ has at least $d+1$ nonzero coefficients.
+\end{lemma}
+\begin{proof}
+Let $S$ be the support of $H$ and suppose $|S|\le d$. The moments $\sum_{t\in S}h_tt^k$ vanish for $0\le k<d$, in particular for $0\le k<|S|$, and the Vandermonde matrix of the distinct nodes $t\in S$ is invertible, so $h=0$.
+\end{proof}
+
+\begin{lemma}[Reduction modulo $p$]\label{lem:frob}
+Let $G\in\Z[X]$ have degree less than $p$ and put $H=(X-1)^{ps}G$. The number of coefficients of $H$ not divisible by $p$ is $(s+1)$ times the number of coefficients of $G$ not divisible by $p$.
+\end{lemma}
+\begin{proof}
+Modulo $p$, $(X-1)^p\equiv X^p-1$, so $H\equiv(X^p-1)^sG=\sum_{i=0}^s(-1)^{s-i}\binom si X^{pi}G$. Because $s<p$, every $\binom si$ is a unit modulo $p$. The summands $X^{pi}G$ occupy the disjoint exponent ranges $[pi,pi+p-1]$ since $\deg G\le p-1$, so there is no cancellation, and each contributes as many nonzero residues as $G$ has.
+\end{proof}
+
+\begin{proposition}[Uniformity up to length $d+r-1$]\label{prop:below}
+Every relation of length $L\le d+r-1$ is invisible. Hence, by Proposition~\ref{prop:invisible}, the digit law of $X_p(P)$ on every window of length $L\le d+r-1$ is uniform.
+\end{proposition}
+\begin{proof}
+Let $H=(X-1)^dG\ne0$ be a relation of length $L\le d+r-1$, so $\deg G\le L-1-d\le r-2<p$ and $G$ has at most $L-d\le r-1$ coefficients. If $H$ were visible, all its nonzero coefficients would stay nonzero modulo $p$, so by Lemma~\ref{lem:sparse} it would have at least $d+1$ of them. By Lemma~\ref{lem:frob} the number of nonzero residues of $H$ is at most $(s+1)(r-1)=d+1-(s+1)<d+1$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}[The critical relation]\label{lem:critical}
+Let $T=\{ip+j:0\le i\le s,\ 0\le j<r\}$. Then $|T|=d+1$, $\max T=d+r-1$, and the primitive integer vector $c=(c_t)_{t\in T}$ with $\sum_tc_tt^k=0$ for $0\le k<d$ has every entry prime to $p$; moreover $\sum_tc_tt^d\ne0$.
+\end{lemma}
+\begin{proof}
+There are $(s+1)r=d+1$ pairs $(i,j)$, and $ip+j$ determines them since $r\le p$; the largest is $sp+r-1=d+r-1$. By Lagrange interpolation, the vectors with vanishing moments of order $<d$ on $d+1$ distinct nodes are the multiples of $w_t=\prod_{v\in T\setminus\{t\}}(t-v)^{-1}$ (the moment matrix has rank $d$), and $\sum_tw_tt^d=1\ne0$. Fix $t=ip+j$ and another node $v=i'p+j'$. If $j'\ne j$ then $0<|t-v|$ is congruent to $j-j'\not\equiv0\pmod p$ because $|j-j'|<r\le p$: a unit. If $j'=j$ then $t-v=(i-i')p$ with $0<|i-i'|\le s<p$: valuation exactly $1$, and there are exactly $s$ such nodes $v$. So every $w_t$ has $p$-adic valuation exactly $-s$. Scaling $w$ to a primitive integer vector multiplies all entries by the same rational, so all $c_t$ have the same $p$-adic valuation, and since the entries have greatest common divisor $1$ that valuation is $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}]
+\emph{Uniform through length $d+r-1$:} Proposition~\ref{prop:below}.
+
+\emph{Not uniform at length $d+r$:} The offsets $T$ are $d+1$ distinct nonnegative integers inside $\{0,\dots,d+r-1\}$. By Lemma~\ref{lem:critical}, the primitive relation $c$ at these offsets has no entry divisible by $p$, so by Theorem~\ref{thm:B} (the case $b=p\ge3$, where the non-real root of unity $\zeta=\e(1/p)$ is not a root of the Euler--Frobenius polynomial $E_d(\cdot,u)$ for the irrational $u\in(0,1)$ of that proof) the digits at the offsets $n+t$, $t\in T$, are not jointly uniform. A uniform law on a window of length $d+r$ has uniform marginals on every subset of its positions; therefore the window of length $d+r$ is not uniform. Together with the first part the order is exactly $d+r-1$.
+\end{proof}
+
+\begin{remark}[Where the threshold comes from]\label{rem:threshold}
+At length $d+r$ the polynomial $H_T=\sum_{t\in T}c_tX^t$ has degree $d+r-1$, is divisible by $(X-1)^d$ with cofactor of degree exactly $r-1$, and has $(s+1)r=d+1$ nonzero coefficients, all units modulo $p$: a visible relation exists, and its slice law is not uniform because $p$ divides none of $c_t$. Below the threshold the count of Lemma~\ref{lem:frob} is one short of the $d+1$ nonzero coefficients that Lemma~\ref{lem:sparse} requires; at the threshold it is exactly $d+1$, and the support $T$ is the support of $(X^p-1)^sG$ for a $G$ of degree $r-1$ with every coefficient a unit. For $(p,s)=(3,1)$ this is $c=(-1,2,-2,1)$ on $T=\{0,1,3,4\}$, the relation of Section~\ref{sec:cubic}; for $(5,1)$, $T=\{0,1,2,5,6,7\}$.
+\end{remark}
+
+\begin{remark}[A one-sided extension, not part of Theorem~\ref{thm:H}]\label{rem:onesided}
+Lemmas~\ref{lem:sparse} and~\ref{lem:frob} use only $s<p$, so the argument of Proposition~\ref{prop:below} shows, for every prime $p$, every $1\le s\le p-1$ and $d=ps$, that every relation of length $L\le d+\lfloor d/(s+1)\rfloor$ is invisible and hence that the radix-$p$ digit law is uniform on those windows. This is only a lower bound on the order when $s+1\nmid p-1$ (the number $r$ is then not an integer, and the critical offsets $T$ are not available), and sharpness is not claimed. For $s=1$ it restates the bound of Theorem~\ref{thm:C}.
+\end{remark}
+
+\begin{remark}[Cofactor family]\label{rem:cofactor}
+The invisibility statement is for all nonzero cofactors $G$, an infinite family. The package checker verifies it as a finite measurement: exhaustively over $G$ with coefficients in a box where the work is small, and over pseudorandom cofactors with coefficients in $[-30,30]$ together with all monomials where it is not, for all $14$ pairs $(p,s)$ with $p\le13$; every instance matches the exact count of Lemma~\ref{lem:frob}. That finite replay does not prove the infinite statement; the proof is the argument above.
+\end{remark}
+
+\section{Exact algorithm and a finiteness cutoff}\label{sec:alg}
+\begin{proof}[Proof of Theorem~\ref{thm:E}, the cutoff]
+Fix $L$ and a real parameter $t$. The cube $[0,1]^d$ is cut by the hyperplanes $A_j\cdot x+B_jt=k/b$. Since $j<L$ and $\sum_i|A_{ji}|\le\sum_{k<d}2^k\binom jk\le(2^d-1)L^{d-1}$, each offset $j$ meets at most $b(2^d-1)L^{d-1}+1$ of them, so in all at most $M(L)=L+b(2^d-1)L^d$ hyperplanes. The number of regions they cut out is at most $\sum_{k\le d}\binom{M}{k}$, by Pascal's recursion (a new hyperplane splits at most as many regions as it carries). Each region carries at most one word and every positive-frequency word has a region, by \eqref{eq:poly}.
+
+Words that occur but have frequency zero come from starts near the boundary. If $P(n+j)\in b^{-1}\Z$ for some $0\le j<L$ or the first $d$ phases lie on a cube face, the position is exceptional. There are at most $d$ indices $n$ with $P(n)\in\Q$ (interpolation at $d+1$ distinct integers would make all coefficients rational, but $\alpha\notin\Q$), so at most $dL$ starts can add words from the boundaries. Consequently the number of words of length $L$ occurring at all is at most $\sum_{k\le d}\binom Mk+dL$. For $L\le d$ the hyperplane count also gives the uniform cutoff since $M\ge bL$ and $\binom ML\ge b^L$. If $b^L$ exceeds this bound some word never occurs. Doubling $L$ terminates since the right side is polynomial in $L$. So $X_b(P)$ is non-disjunctive and the orders are finite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}, the algorithm]
+The input is $b,d$ and the minimal polynomial of $\delta$ (irreducible, degree $\ge2$) with a rational isolating interval in $[0,1]$. For each word $w$ of length $L>d$:
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item In the cube, use one closed strip $k_j+w_j/b\le A_j\cdot x+B_jt\le k_j+(w_j+1)/b$ for each $j$ with $t$ a real parameter, and enumerate the integer lifts $k_j$ in the universal range $\sum_i\min(0,A_{ji})\le k_j<B_j+\sum_i\max(0,A_{ji})$ (and $k_j=0$ for $j<d$). Distinct lifted polytopes overlap only on null faces.
+\item For each lift enumerate all choices of $d$ linearly independent bounding hyperplanes, and solve each system over $\Q$ twice (constant and linear right-hand side) to obtain affine candidate vertices $v(t)$. A candidate is a vertex at $\delta$ if and only if every affine slack is nonnegative. Every vertex arises, since tight normals at an extreme point span $\R^d$; conversely any feasible solution of $d$ independent tight equations is extreme.
+\item Decide each slack sign by comparing $\delta$ with the rational zero of the slack, by bisection on the isolating interval, which terminates since $\delta$ is a simple irrational root. A common rational interval around $\delta$ on which the vertex list and tight incidences are unchanged results.
+\item The polytope is lower-dimensional if the vertex list is empty or some defining hyperplane contains all vertices. Otherwise choose a vertex, triangulate each facet not containing it by the same rule and cone to it. The cones have disjoint interiors and cover the polytope up to null sets. The same decomposition works on the whole common interval, each oriented simplex determinant is a rational polynomial in $t$ of degree $\le d$ and has constant sign on the interval, so the volume is a rational polynomial of degree $\le d$ determined by $d+1$ rational evaluations.
+\item Sum the lift polynomials and reduce modulo the minimal polynomial. Since the minimal polynomial is irreducible, the frequency equals $b^{-L}$ exactly if the remainders are equal. For order, test lengths $L=d+1,d+2,\dots$ and stop at the first word with unequal frequency; marginalisation shows the first failed length determines the exact order. The cutoff $L_0$ bounds the search.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Chamber classification beyond algebraic phase]
+The Phase~45 note~\cite{repohj} (Theorem~1.1) obtains a symbolic classification of the exact order with rational walls and polynomial zero tests: between consecutive rational walls every class mass is a rational polynomial of degree at most $d$ in $\delta$, and the order sets are finite unions of rational-wall intervals and algebraic points. Since a nonzero rational polynomial cannot vanish at a transcendental $\delta$, this also covers transcendental phases. The terminating algorithm above keeps the stated scope of algebraic $\delta$ with a rational isolating interval.
+\end{remark}
+
+\paragraph{Finite certificates.} With $\delta=1/\sqrt2$ and $P(n)=\delta n^d/d!$ the following rows were recomputed by the check script (Table~\ref{tab:rows}), each by exact rational arithmetic. The all-zero word is the first witness in lexicographic order at the failed length; the cutoff is $L_0(b,d)$ from Theorem~\ref{thm:E}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{ccccll}
+$b$&$d$&order&failed length&$F$ at $\delta=1/\sqrt2$&cutoff $L_0$\\\hline
+2&1&1&2&$F_2(00)=\delta-\tfrac12=0.20710678\ldots$ (vs $0.25$)&8\\
+3&2&2&3&$F_3(000)=\tfrac\delta2-\tfrac{23}{72}=0.03410895\ldots$ (vs $0.03703704$)&16\\
+2&2&3&4&$F_4(0000)=\tfrac{13}6-3\delta=0.04534632\ldots$ (vs $0.0625$)&32\\
+3&3&4&5&$F_5(00000)=\tfrac{121-162\delta}{1944}=0.00331723\ldots$ (vs $0.00411523$)&64\\
+\end{tabular}
+\caption{Exact certificate rows. The values are the reductions at $\delta^2=\tfrac12$ of polynomials in $\delta$ valid on a chamber containing $1/\sqrt2$: for $(2,2)$, $F_4(0000)=\tfrac76-3\delta+2\delta^2$; for $(3,2)$, $F_3(000)=-\tfrac7{36}+\tfrac\delta2-\tfrac{\delta^2}4$; for $(3,3)$, $F_5(00000)=\tfrac{67-162\delta+108\delta^2}{1944}$. The reduced linear forms hold \emph{only} at $\delta=1/\sqrt2$. The quadratic for $F_4(0000)$ is the middle piece of Theorem~\ref{thm:G}, $\delta\in[\frac23,\frac56]$; for $F_3(000)$ the area has breakpoints $\delta=\frac13,\frac23$ and the quadratic holds on $[\frac23,1]$. In both cases the polynomial is identified by exact area evaluation at the endpoints and the midpoint of each chamber between located breakpoints (proof of Theorem~\ref{thm:G}); the cubic row is derived in Section~\ref{sec:cubic}.}\label{tab:rows}
+\end{table}
+
+\paragraph{Additional checks.} For the binary quartic, $F_5(00000)=1/32$ is an immediate consequence of Theorem~\ref{thm:C} (the law is uniform through length $6$); the Phase~44 verifier also reaches it through a four-dimensional polytope computation, which the Phase~45 review R6 replayed. The package checker does not implement the polytope algorithm in dimension $\ge4$. The binary quadratic has all eight binary triples at frequency exactly $1/8$ for every $\delta$ in the chambers tested (nine rational values), as Theorem~\ref{thm:B} predicts. The ternary quadratic's slice formula \eqref{eq:slice} agrees with the exactly computed polygon area for all $27$ words at nine rational $\delta$; this is a consistency check of the formula, while the chamber identities of the table rows are proved by the located-breakpoint argument above. Table~\ref{tab:meas} reports finite orbits; they are finite measurements and prove nothing about the limit.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llll}
+$(b,d)$&quantity&limit (exact, at $\delta=1/\sqrt2$)&measured, $n<4\cdot10^5$\\\hline
+$(2,1)$&$F_2(00)$&$0.2071068$&$0.2071055$\\
+$(3,2)$&$F_3(000)$&$0.0341089$&$0.0344701$\\
+$(2,2)$&$F_4(0000)$&$0.0453463$&$0.0455703$\\
+$(3,3)$&$F_5(00000)$&$0.0033172$&$0.0032250$
+\end{tabular}
+\caption{Finite measurements from integer arithmetic on $\lfloor10^{40}/\sqrt2\rfloor$. The orbit is deterministic, so no sampling-error model is applied; the differences are of order $10^{-3}$ and are not interpreted statistically. For all $1{,}600{,}000$ observations the digit was certified by an integer floor test at two consecutive scaled rational bounds for $1/\sqrt2$, which proves that the sample digits are those of the phase at $\delta=1/\sqrt2$ and makes no asymptotic inference. These numbers are \evidence{finite measurements}, never evidence for the stated limits.}\label{tab:meas}
+\end{table}
+
+\section{Discrepancy}\label{sec:disc}
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Fix $L$. By the existence of the cylinder limits \eqref{eq:poly}, the grid discrepancies (range of the cumulative grid mass minus the grid position of the first $N$ orbit points) converge to $G_L$. For the unrestricted extreme discrepancy over all intervals, round endpoints outward to bound positive deviations and inward to bound negative ones; each rounding changes an interval by at most one grid cell on each end, i.e.\ $b^{-L}$. If the inward interval is empty, the interval length is $\le2b^{-L}$. So $\limsup$ and $\liminf$ of the discrepancy differ by at most $2b^{-L}$ for each $L$, hence agree, and $G_L\le D_\infty\le G_L+2b^{-L}$. For algebraic $\delta$ the signs of the differences of limiting masses are decided exactly by rational interval evaluation with a polynomial zero test, giving enclosures of any width.
+
+Instances. $(b,d)=(2,1)$: for $\delta\in(\frac12,\frac34]$ the pair masses are $(\delta-\frac12,\,1-\delta,\,1-\delta,\,\delta-\frac12)$ for $00,01,10,11$, the cumulative minus grid sequence is $0,\ \delta-\frac34,\ 0,\ \frac34-\delta,\ 0$ and $G_2=\tfrac32-2\delta=0.0857864\ldots$ at $\delta=1/\sqrt2$. $(2,2)$: uniform at length $3$, so $G_3=0$ and $D_\infty\le2/8$. $(3,3)$: uniform at length $4$ gives $G_4=0$ and $D_\infty\le2/81$; the word $00000$ at level $5$ gives $G_5\ge3^{-5}-F_5(00000)=(162\delta-113)/1944=0.00079799\ldots$. Thus $0.00079\ldots\le D_\infty\le0.0246913\ldots$, strictly positive.
+\end{proof}
+
+\section{Lean 4 correspondence}\label{sec:lean}
+The module \texttt{NormalityChecker/ArithmeticBalance.lean} of the repository contains three declarations used here. They are statements over $\Z$ and finite sums; the limit theory is not formalised.
+\begin{description}[leftmargin=0pt,itemsep=2pt]
+\item[\texttt{polynomial\_phase\_relation}] For a finite family of integer weights $c_i$ and shifts $s_i$, $\sum_ic_i(X+s_i)^d=C\bigl(\sum_ic_is_i^d\bigr)$ in $\Z[X]$ if and only if $\sum_ic_is_i^r=0$ for all $r<d$. This is the finite-difference relation of Section~\ref{sec:law} and the rank statement of Section~\ref{sec:one}.
+\item[\texttt{relation\_geometric\_factor}] In a field with a primitive $b$th root of unity $z$, $\sum_{j<a}z^j=0$ if and only if $b\mid a$.
+\item[\texttt{relation\_fourier\_divisibility}] For $c\ne0$, $c\prod_{i\in I}\sum_{j<w_i}z^j=0$ if and only if $b\mid w_i$ for some $i\in I$; this is the discrete-factor step of the proof of Theorem~\ref{thm:B}.
+\end{description}
+Review R7 of Phase~44 found each statement true, nonvacuous and axiom-clean (standard axioms). \evidence{Kernel-verified} covers exactly these stated hypotheses and conclusions. Not formalised: Weyl equidistribution, the passage to digit boxes, the slice formula, the Euler--Frobenius root argument, the polytope algorithm, the cutoff, the discrepancy statement and, in particular, Theorem~\ref{thm:H} (the moment and valuation lemmas of Section~\ref{sec:ps} are finite integer statements that could be formalised separately from Weyl equidistribution and the slice argument; a formalisation target is recorded in the repository, no theorem proves it); these are written proofs.
+
+\section{Priority and literature}\label{sec:priority}
+Priority is provisional. No MathSciNet or zbMATH search has been made. The items below are leads from the Phase~44 notes and the Phase~45 review R6; theorem numbers for the bracket-word literature are as recorded by R6, which read it, and the writing agent has not read those papers in detail.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Weyl's 1916 equidistribution theorem is the classical input; Lemma~\ref{lem:weyl} is a self-contained proof of the needed special case \cite{weyl1916}.
+\item The family itself has precedent, and the precedent is broader than a complexity bound. Adamczewski and Konieczny, \emph{Bracket words}~\cite{ak2023}, study letter-to-letter codings of generalised polynomials. Their Theorem~A gives polynomial subword complexity, and Proposition~12.3 treats the exact decimal monomial coding and gives a degree-dependent lower bound. Their Theorem~7.1 gives the existence of word frequencies uniformly in the starting position, by Bergelson--Leibman~\cite{bl2007}, Theorem~B. Hence both the non-disjunctivity of every $X_b(P)$ and the existence of all word frequencies (Theorem~\ref{thm:A}, first sentence) are prior, in greater generality; Theorem~\ref{thm:E} specialises the obstruction to an explicit cutoff usable as an algorithmic stopping rule, and Section~\ref{sec:law} proves the existence of the frequencies directly with an explicit polytope law. The relevant comparisons for this manuscript are the explicit low-dimensional law, the digit-uniformity criteria and the exact order. Their undecidability results concern general generalised-polynomial maps, a larger class than the one treated here.
+\item The spline formula \eqref{eq:dens} and the real-rootedness of the Euler--Frobenius polynomials are classical; Janson's Appendix gives the recurrence and attributes the root property to Frobenius \cite{janson2013} (arXiv identifier and title confirmed by search; the appendix not reread).
+\item In degree one the digit law is the rotation coding by a half-open arc; the Sturmian literature (Morse--Hedlund) gives classical comparisons \cite{morsehedlund1940}. The coding here has a fixed cut at $0$ and arcs of length $1/b$; I have not worked out the comparison with Sturmian codings.
+\item Hofer and Ramar\'e, \emph{Discrepancy estimates for some linear generalized monomials}~\cite{hr2016}, and Mukhopadhyay, Ramar\'e and Viswanadham, \emph{Discrepancy estimates for generalized polynomials}~\cite{mrv2018}, estimate discrepancies of generalised-polynomial phases with a further multiplier, and Madritsch and Tichy, \emph{On finite pseudorandom binary sequences: generalized polynomials}~\cite{mt2025}, treat well-distribution measures of pseudorandom binary codings. These are different quantities from the shift-orbit discrepancy of the radix real $X_b(P)$ assembled in Theorem~\ref{thm:F}. Davenport--Erd\H os use equidistribution for concatenated polynomial values \cite{de1952}; concatenation gives blocks of growing length, whereas here one digit is read per input.
+\item Internal predecessor. The Phase~45 note~\cite{repohj} (unpublished, same program, not independent) already contains the binary quadratic classification of Theorem~\ref{thm:G} (its Theorem~1.3), the coefficient criterion with rational higher terms and symbolic chambers (Theorem~1.1) and the arithmetic tests of Lemma~1.2; Theorem~\ref{thm:G} here is a restatement with the chamber computation replayed by the package checker.
+\item Version~2 adds Theorem~\ref{thm:H} (registry entry GF-380). It was first written in the Phase~45 note \texttt{notes/phase45/w3-escalation-named-targets-sol.md} (Theorem~8, same program, not independent) and reviewed by one model of another family in the Phase~45 review R8, which re-derived the algebra, confirmed the Euler--Frobenius root claim by exact Sturm counts and compared the thresholds with fixed-point simulations for $p=3$ and $p=5$. The writing agent has re-proved the argument here, with the support count of Lemma~\ref{lem:frob} and the critical relation of Lemma~\ref{lem:critical} stated as separate lemmas. I have not found the order $(3p-1)/2$ or the family $ps$ in the bracket-word literature consulted, but that literature was not searched exhaustively, and Theorem~\ref{thm:H} may be known to specialists in some form.
+\end{itemize}
+The underlying family and the tools are prior art. The statements submitted for priority review are the if-and-only-if divisibility criterion at $d+1$ offsets, its prime-power extension with the non-sharpness remark, the exact orders for binary quadratics and for real cubics in base $3$ with irrational leading coefficient, the exact orders of Theorem~\ref{thm:H} in odd prime radices, and the terminating exact algorithm for the order at algebraic phase with the cutoff. Specialists in bracket words may well know some of these; I do not claim otherwise.
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \evidence{Open.} Is the order of $X_p(P)$ for $d=p^a$ equal to $d+\lfloor d/2\rfloor$ exactly for $a\ge2$, or is the bound always strict beyond $d=p$? Theorem~\ref{thm:H} settles $a=1$ for odd $p$ (the bound is attained) and, more generally, degrees $ps$ with $s+1\mid p-1$. For $(2,4)$ the order lies in $[7,\ldots]$, with the bounded search finding no visible relation until length $8$.
+\item \evidence{Open.} The exact order for degrees $ps$ with $s+1\nmid p-1$ (the first cases are $(p,s)=(5,2)$, degree $10$, and $(7,3)$, degree $21$), for degrees that are not multiples of $p$, and for $p=2$ beyond the quadratics of Theorem~\ref{thm:G}. Remark~\ref{rem:onesided} gives only a lower bound.
+\item \evidence{Open.} Which $(b,d)$ give exact order $d$ for \emph{composite} $b$ and $d$ not covered by Theorem~\ref{thm:B}? The table shows the first-length test only.
+\item \evidence{Open.} A priori bound on the order in terms of $(b,d)$ better than the cutoff $L_0$ (which is exponentially larger than every order known).
+\item \evidence{Open.} Non-algebraic $\delta$: the finite algorithm of Theorem~\ref{thm:E} is stated for algebraic $\delta$ with a rational isolating interval. The chamber classification of~\cite{repohj} (Theorem~1.1) covers transcendental phases as a written proof that is not reproduced here.
+\item \evidence{Open.} The exact value of $D_\infty$ and its dependence on $\delta$ for the families above, beyond the grid enclosures.
+\end{enumerate}
+
+\section{Evidence, reproducibility and disclosure}\label{sec:evidence}
+\paragraph{Version~2.} Version~1 of this manuscript (the package \texttt{candidate-m-polynomial-phase-v1}, which this revision leaves unchanged) did not contain Theorem~\ref{thm:H}, Section~\ref{sec:ps} or the derivation of the Euler--Frobenius recursion; these are new, together with the updated abstract, Theorem~\ref{thm:C}, the open questions and the new checks of Section~10 of \texttt{independent\_check.py}. Sections~1--9 of the checker are those of version~1. The new checks are, for the $14$ pairs $(p,s)$ with $p\le13$ and $s+1\mid p-1$ (and the arithmetic for all odd primes below $60$): the integrality of $r$ if and only if $s+1\mid p-1$; the offsets $T$, every $p$-adic valuation of the denominators equal to exactly $s$, the primitive relation with all entries prime to $p$, and $H_T=(X-1)^dG$ by exact synthetic division with $\deg G=r-1$; invisibility of all sampled or exhaustively enumerated cofactors below the threshold, with the exact support count of Lemma~\ref{lem:frob}; the recursion for $E_j$ against the defining series $(1-z)^{j+1}\sum(k+v)^jz^k$, coefficient by coefficient for $j\le25$, with a sign-mutation control; exact Sturm counts ($j$ distinct negative roots) for $j\le16$ and several $v$; the nonvanishing of $E_d(\zeta_p,v)$ for every family with $p\le13$, with a radix-$2$ control; and the slice masses of Proposition~\ref{prop:slice} on $T$ for $(p,s)=(3,1)$ and $(5,1)$ (not constant, total mass one, dependent only on the residue of $c\cdot w$). Together with the version~1 checks the script has $83{,}886$ exact assertions. They verify the finite algebra and exhibit the statements on instances; they do not prove the infinite theorem. This manuscript is a self-contained exposition of registry entries GF-341 and GF-380 of the repository state \texttt{\PIN}. The source results (note \texttt{notes/phase44/w1-wildcard-sol.md}) were produced by language models and reviewed by other language models (Phase~44 reviews R3 and R7; this exposition was revised after the Phase~45 review R6). The present exposition re-derived the statements and recomputed every table independently from the definitions with \texttt{independent\_check.py} (exact integers and rationals only; the finite-measurement section uses integer arithmetic on a truncated square root and is labelled as such). It does not import the project's verifier. The checks confirmed the exact values in Tables~\ref{tab:cons}--\ref{tab:rows}; they also showed that the displayed linear forms for $F_3,F_4$ hold only after reduction at $\delta^2=1/2$, which Table~\ref{tab:rows} says explicitly. The chamber identities are located by enumerating concurrent bounding lines and replayed on every chamber; the rational-leading-coefficient example of Section~\ref{sec:results} is replayed at $399$ rational shifts.
+\paragraph{Scope of the evidence.} Lean verifies three integer statements. Every limit statement, Theorem~\ref{thm:H}, the polytope algorithm, the cutoff and the discrepancy enclosure are written proofs. The finite rows are certificates for the arithmetic. No finite digit statistic is evidence for a limit. Not reproduced by the check script: the full polytope algorithm in dimension $\ge4$; the value $F_5(00000)=1/32$ follows from Theorem~\ref{thm:C}.
+\paragraph{Disclosure.} The writing and checking were done by language models; version~2 was written by Claude Sonnet~5.5 in Phase~46 from the Phase~45 note (GPT-6.2 Sol) and the review R8 (Claude Sonnet~5.5). Cross-provider AI review is not independent human peer review; no human specialist has reviewed this manuscript.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
