@@ -6,6 +6,11 @@ let tooltipNumber = 0;
 const line = (x1, y1, x2, y2, style = "axis") => svg("line", {x1, y1, x2, y2, class: style});
 const text = (x, y, value, anchor = "start") => svg("text", {x, y, "text-anchor": anchor}, String(value));
 const rect = (x, y, width, height, style = "series") => svg("rect", {x, y, width, height, class: style});
+const clipped = (value, limit) => {
+  const label = String(value);
+  return label.length > limit ? label.slice(0, limit - 1) + "…" : label;
+};
+const missingMarks = " Rows without a numeric position have no plot mark. See the data table for exact values.";
 
 function csvValue(value) {
   const raw = (Array.isArray(value) ? value.join(" / ") : String(value ?? ""));
@@ -87,9 +92,11 @@ function interactive(plot, marks, figure) {
 
 export function bars(title, entries, {note, reference, valueLabel = "Count"} = {}) {
   const displayed = entries.slice(0, 24);
-  const points = displayed.map(row => plotNumber(row.value) ?? 0);
-  const min = Math.min(0, ...points);
-  const max = Math.max(0, ...points, plotNumber(reference) ?? 0);
+  const points = displayed.map(row => plotNumber(row.value));
+  const numeric = points.filter(value => value !== null);
+  const referencePoint = plotNumber(reference);
+  const min = Math.min(0, ...numeric, referencePoint ?? 0);
+  const max = Math.max(0, ...numeric, referencePoint ?? 0);
   const x = value => 148 + (value - min) / (max - min || 1) * 335;
   const height = displayed.length * 30 + 22;
   const chart = svg("svg", {viewBox: "0 0 610 " + height, role: "group", "aria-label": title}, [
@@ -97,20 +104,21 @@ export function bars(title, entries, {note, reference, valueLabel = "Count"} = {
   ]);
   const marks = displayed.map((entry, index) => {
     const y = index * 30 + 8;
-    const end = x(points[index]);
+    const end = points[index] === null ? null : x(points[index]);
     const group = svg("g", {class: entry.action ? "plot-mark" : "plot-value"}, [
-      text(4, y + 15, String(entry.label).slice(0, 21)),
-      rect(Math.min(x(0), end), y, Math.max(1, Math.abs(end - x(0))), 19),
-      text(497, y + 15, String(entry.value).length > 15 ? String(entry.value).slice(0, 12) + "…" : entry.value),
+      text(4, y + 15, clipped(entry.label, 21)),
+      end === null ? [] : rect(Math.min(x(0), end), y, Math.max(1, Math.abs(end - x(0))), 19),
+      text(497, y + 15, end === null ? "See data table" : clipped(entry.value, 15)),
     ]);
     chart.append(group);
     return {node: group, label: entry.label + " · " + entry.value, action: entry.action};
   });
-  if (reference != null) chart.append(line(x(plotNumber(reference) ?? 0), 5, x(plotNumber(reference) ?? 0), height - 10, "ref-line"));
+  if (referencePoint !== null) chart.append(line(x(referencePoint), 5, x(referencePoint), height - 10, "ref-line"));
   const rows = entries.map(row => [row.href ? row.href : row.label, exact(row.value)]);
   const more = entries.length > displayed.length ? " Showing " + displayed.length + " of " + entries.length + " marks." : "";
   const figure = frame(chart, title, ["Group", valueLabel], rows, entries.map(row => [row.label, row.value]),
-    (note ?? "") + (reference == null ? "" : " Uniform reference " + reference + ".") + more);
+    (note ?? "") + (reference == null ? "" : " Uniform reference " + reference + ".") + more +
+    (numeric.length === points.length ? "" : missingMarks));
   interactive(chart, marks, figure);
   return figure;
 }
@@ -120,9 +128,9 @@ export function requirements(title, entries, note) {
   const chart = svg("svg", {viewBox: "0 0 610 " + height, role: "group", "aria-label": title}, svg("title", {}, title));
   entries.forEach(([label, status], index) => {
     const y = index * 41 + 6;
-    chart.append(rect(3, y, 250, 33, "series-open"), text(12, y + 21, label.length > 32 ? label.slice(0, 29) + "…" : label),
+    chart.append(rect(3, y, 250, 33, "series-open"), text(12, y + 21, clipped(label, 32)),
       line(255, y + 16, 301, y + 16), rect(302, y, 302, 33, "series-open"),
-      text(311, y + 21, String(status).slice(0, 42)));
+      text(311, y + 21, clipped(status, 42)));
   });
   return frame(chart, title, ["Condition", "Recorded state"], entries.map(([label, status]) => [label, status]), entries, note);
 }
@@ -160,16 +168,23 @@ export function discrepancy(lanes) {
     const chart = svg("svg", {viewBox: "0 0 610 " + (35 + rows.length * 35), role: "group", "aria-label": title}, [
       svg("title", {}, title), line(90, 21, 595, 21), text(90, 16, "0", "middle"), text(595, 16, "1", "middle"),
     ]);
-    const x = value => 90 + (plotNumber(value) ?? 0) * 505;
+    const x = value => 90 + value * 505;
+    let missing = false;
     rows.forEach((row, i) => {
       const y = 36 + i * 35;
       const [lo, hi] = row.bounds;
-      chart.append(text(4, y + 4, row.label.slice(0, 10)));
-      if (hi !== null && lo !== null && lo !== hi) chart.append(line(x(lo), y, x(hi), y, "plot-line"));
-      chart.append(svg("circle", {cx: x(lo ?? hi), cy: y, r: 4, class: "series"}));
+      const [lower, upper] = plotBounds(row.bounds);
+      chart.append(text(4, y + 4, clipped(row.label, 10)));
+      if ((lo != null && lower === null) || (hi != null && upper === null) || (lower === null && upper === null)) {
+        missing = true;
+        chart.append(text(90, y + 4, "See data table"));
+        return;
+      }
+      if (lower !== null && upper !== null && lower !== upper) chart.append(line(x(lower), y, x(upper), y, "plot-line"));
+      chart.append(svg("circle", {cx: x(lower ?? upper), cy: y, r: 4, class: "series"}));
     });
     return frame(chart, title, ["Record", "Exact discrepancy"], rows.map(row => [row.label, enclosure(row.bounds)]),
-      rows.map(row => [row.label, row.bounds]), note);
+      rows.map(row => [row.label, row.bounds]), (note ?? "") + (missing ? missingMarks : ""));
   });
 }
 
@@ -264,22 +279,29 @@ export function stacked(title, rows, labels, note) {
   const height = 35 * rows.length + 18;
   const chart = svg("svg", {viewBox: "0 0 610 " + height, role: "group", "aria-label": title}, svg("title", {}, title));
   const classes = ["series", "series-open", "series-alt", "ref-band"];
-  const max = Math.max(1, ...rows.map(row => row.values.reduce((sum, value) => sum + (plotNumber(value) ?? 0), 0)));
+  const stacks = rows.map(row => row.values.map(plotNumber));
+  const complete = stacks.filter(stack => !stack.includes(null));
+  const max = Math.max(1, ...complete.map(stack => stack.reduce((sum, value) => sum + value, 0)));
   const marks = rows.map(({label, values}, index) => {
     const y = index * 35 + 8;
     let start = 142;
-    const group = svg("g", {}, text(4, y + 15, label.slice(0, 19)));
-    values.forEach((value, i) => {
-      const width = (plotNumber(value) ?? 0) / max * 380;
-      if (width > 0) group.append(rect(start, y, width, 20, classes[i % classes.length]));
-      start += width;
-    });
-    group.append(text(535, y + 15, values.join(" / ").slice(0, 13)));
+    const group = svg("g", {}, text(4, y + 15, clipped(label, 19)));
+    const stack = stacks[index];
+    if (stack.includes(null)) {
+      group.append(text(start, y + 15, "See data table"));
+    } else {
+      stack.forEach((value, i) => {
+        const width = value / max * 380;
+        if (width > 0) group.append(rect(start, y, width, 20, classes[i % classes.length]));
+        start += width;
+      });
+      group.append(text(535, y + 15, clipped(values.join(" / "), 13)));
+    }
     chart.append(group);
     return {node: group, label: label + " · " + values.map((value, i) => labels[i] + " " + value).join(" · ")};
   });
   const figure = frame(chart, title, ["Group", ...labels], rows.map(row => [row.label, ...row.values.map(value => exact(value))]),
-    rows.map(row => [row.label, ...row.values]), note);
+    rows.map(row => [row.label, ...row.values]), (note ?? "") + (complete.length === rows.length ? "" : missingMarks));
   interactive(chart, marks, figure);
   return figure;
 }

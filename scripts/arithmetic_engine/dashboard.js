@@ -19,7 +19,7 @@ const headers = [...document.querySelectorAll("#sections a")];
 
 let service, canReadQueue = false;
 let current, activeRequest, activeDrawer, latest, lastKey, pendingDrawer, returnFocus, drawerInitialHash, live;
-let timer, retries = 0, timestamp, stale, errorStrip, closingSheet = false;
+let timer, countdownTimer, countdown, retries = 0, timestamp, stale, errorStrip, closingSheet = false;
 const scroll = new Map();
 const skips = ["open", "width", "lcursor", "lsnapshot", "word", "frequency"];
 
@@ -54,7 +54,7 @@ narrow.addEventListener("change", () => { if (pendingDrawer) placeDrawer(pending
 sheet.addEventListener("cancel", event => { event.preventDefault(); closeDrawer(); });
 sheet.addEventListener("close", () => { if (!closingSheet && pendingDrawer && narrow.matches) closeDrawer(); });
 document.addEventListener("visibilitychange", () => {
-  clearTimeout(timer);
+  stopTimers();
   if (document.visibilityState === "visible" && live) refresh();
   if (document.hidden && activeRequest?.polling) activeRequest.controller.abort();
 });
@@ -163,29 +163,46 @@ function setConnection(label, tone = "") {
 }
 
 function showStale(result, error) {
-  const seconds = error?.retryAfter ? Math.max(1, Number(error.retryAfter)) : [1.5, 3, 6, 12, 30][Math.min(retries, 4)];
+  const delay = api.retryDelay(error?.retryAfter, retries);
   const label = timestamp ? "Stale · captured " + timestamp : "Partial connection";
   const affected = result?.data?.sources?.filter(source => source.status !== "available") ?? [];
   stale = true;
   setConnection(label, "warning");
-  errorStrip.replaceChildren(banner([node("p", label +
-    (affected.length ? " · " + affected.map(row => row.name + " (" + row.status + ")").join(", ") : "") +
-    " · Retrying in " + seconds + " s."), button("Retry now", refresh)], "warning"));
+  countdown = node("span", null, {role: "timer", "aria-live": "off"});
+  errorStrip.replaceChildren(banner([node("p", [label +
+    (affected.length ? " · " + affected.map(row => row.name + " (" + row.status + ")").join(", ") : ""),
+    " · ", countdown]), button("Retry now", refresh)], "warning"));
   retries++;
-  schedule(seconds * 1000);
+  schedule(delay);
+  const deadline = performance.now() + delay;
+  const tick = () => {
+    const remaining = Math.max(0, deadline - performance.now());
+    countdown.textContent = remaining ? "Retrying in " + Math.ceil(remaining / 1000) + " s." : "Retrying…";
+    if (remaining > 0 && !document.hidden) countdownTimer = setTimeout(tick, remaining % 1000 || 1000);
+  };
+  tick();
+}
+
+function stopTimers() {
+  clearTimeout(timer);
+  clearTimeout(countdownTimer);
 }
 
 function schedule(delay) {
-  clearTimeout(timer);
+  stopTimers();
   if (live && !document.hidden) timer = setTimeout(refresh, delay);
 }
 
 async function refresh() {
   if (!current || document.hidden || activeRequest) return;
+  stopTimers();
+  if (countdown) countdown.textContent = "Retrying…";
   const request = {controller: new AbortController(), polling: true};
   activeRequest = request;
   const target = current;
   try {
+    await connect(request.controller.signal);
+    if (request.controller.signal.aborted) return;
     const result = await load(target, request.controller.signal);
     if (request.controller.signal.aborted || rootKey(target) !== lastKey) return;
     const affected = result.data?.sources?.some(source => source.status !== "available");
@@ -212,6 +229,7 @@ async function refresh() {
     stale = false;
     retries = 0;
     errorStrip.replaceChildren();
+    countdown = null;
     timestamp = new Date().toLocaleTimeString();
     setConnection("Live");
     live = result.poll;
@@ -221,6 +239,19 @@ async function refresh() {
   } finally {
     if (activeRequest === request) activeRequest = null;
   }
+}
+
+async function connect(signal) {
+  if (service) return;
+  const [detected, health] = await Promise.all([serviceMode(signal),
+    globalThis.frontierSnapshot ? null : api.health(signal).catch(error => {
+      if (error.name === "AbortError") throw error;
+      return null;
+    })]);
+  if (signal.aborted) return;
+  service = detected;
+  canReadQueue = Boolean(health?.requests_enabled);
+  modeChip.textContent = canReadQueue ? "Local request queue enabled" : "Read-only";
 }
 
 async function navigate() {
@@ -236,7 +267,8 @@ async function navigate() {
     updateDrawer();
     return;
   }
-  clearTimeout(timer);
+  stopTimers();
+  countdown = null;
   activeRequest?.controller.abort();
   activeDrawer?.abort();
   hideDrawer(false);
@@ -263,20 +295,11 @@ async function navigate() {
   activeRequest = request;
   const signal = controller.signal;
   try {
-    if (!service) {
-      const [detected, health] = await Promise.all([serviceMode(signal),
-        globalThis.frontierSnapshot ? null : api.health(signal).catch(error => {
-          if (error.name === "AbortError") throw error;
-          return null;
-        })]);
-      if (signal.aborted) return;
-      service = detected;
-      canReadQueue = Boolean(health?.requests_enabled);
-      modeChip.textContent = canReadQueue ? "Local request queue enabled" : "Read-only";
-      if (service.mode === "single-job" && !location.hash) {
-        location.replace(location.pathname + address("jobs", ["single"]));
-        return;
-      }
+    await connect(signal);
+    if (signal.aborted) return;
+    if (service.mode === "single-job" && !location.hash) {
+      location.replace(location.pathname + address("jobs", ["single"]));
+      return;
     }
     const result = await load(next, signal);
     if (signal.aborted) return;

@@ -14,12 +14,12 @@ from .phase44 import number
 
 
 def result(parameters, witness, verified, conclusions, *, missing=(), theorems=(),
-           problems=(), paper=False, note, **fields):
+           problems=(), paper=False, evidence=None, note, **fields):
     return dict(parameters=parameters, witness=witness, verified_hypotheses=verified,
                 supported_conclusions=conclusions, missing_hypotheses=list(missing),
                 theorem_ids=list(theorems), open_problem_ids=list(problems),
                 proof_locator=f"notes/phase45/{note}.md",
-                mathematical_evidence="Paper proof" if paper else "Finite certificate",
+                mathematical_evidence=evidence or ("Paper proof" if paper else "Finite certificate"),
                 status="asymptotic_result_certified" if paper else "exact_finite_arithmetic_result", **fields)
 
 
@@ -85,7 +85,9 @@ def polynomial_order(spec):
     period = lcm(*(a.denominator for a in coeffs[degree + 1:]))
     if period > 256:
         raise exact.SearchLimit("phase progression period exceeds 256")
-    tail = [F(0)] * (degree + 1) + coeffs[degree + 1:]
+    # Below degree d the Newton residual vanishes. At degree d the rational
+    # part contributes binom(j,d) d! c_d, independently of the progression.
+    tail = [F(0)] * degree + coeffs[degree:]
     periodic = [] if phase else [floor(base * (geometry.evaluate(coeffs, n) % 1)) for n in range(period)]
     recoded = bool(periodic) and all(d == base - 1 for d in periodic)
     if recoded:
@@ -180,6 +182,9 @@ def lambert_chain(spec):
         raise ArithmeticError("cyclic word mass disagrees with period")
     grid = high - low
     enclosure = [max(F(0), grid - eta), min(F(1), grid + eta + F(2, cells))]
+    discrepancy = "equal extreme discrepancy limits"
+    if 0 < enclosure[0] and enclosure[1] < 1:
+        discrepancy += " strictly between zero and one"
     return result(dict(base=base, chain=chain, tail_multiplier=tail, width=width, starts=starts),
                   dict(reflection_blocks=blocks, prefix_word_counts=words(digits, base, width, starts),
                        cyclic_word_counts=counts, period_length=length,
@@ -188,10 +193,12 @@ def lambert_chain(spec):
                        digit_frequency_centers=[F(digit_counts.get(d, 0), length) for d in range(base)],
                        digit_frequency_error=digit_eta, digit_frequency_series=digit_law, grid_discrepancy=grid,
                        extreme_discrepancy=dict(liminf=enclosure, limsup=enclosure, common_limit=True)),
-                  ["strict divisibility with a declared geometric continuation", "reflection and cyclic edit tail bound"],
-                  ["exact prefix counts and convergent frequency series with rational error bounds",
-                   "equal extreme discrepancy limits strictly between zero and one"],
-                  theorems=["GF-342", "GF-343"], paper=True, note="w1-hj-phases-chains-sol")
+                  ["strict divisibility of the supplied finite chain", "finite reflection and cyclic edit checks"],
+                  ["exact prefix and cyclic word counts"],
+                  assumed_hypotheses=[f"each subsequent period is {tail} times the preceding period"],
+                  conditional_conclusions=["convergent frequency series with rational error bounds", discrepancy],
+                  asymptotic_status="Conditional on the declared geometric continuation",
+                  theorems=["GF-342", "GF-343"], evidence="Conditional", note="w1-hj-phases-chains-sol")
 
 
 def exact_digits(value, base, length):

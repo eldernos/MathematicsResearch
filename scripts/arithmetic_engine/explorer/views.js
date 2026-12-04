@@ -340,8 +340,9 @@ export function jobView(route, data) {
     "Not recorded in schema " + job.schema : unavailable);
   if (active === "unresolved") {
     const page = job.receipts;
-    const quoted = "'" + database.replaceAll("'", "'\\''") + "'";
-    const retry = "python scripts/arithmetic_research_engine.py retry-incomplete " + quoted + " --job " + job.id;
+    const posixPath = "'" + database.replaceAll("'", "'\\''") + "'";
+    const powershellPath = "'" + database.replaceAll(/['‘’]/g, quote => quote + quote) + "'";
+    const retry = " scripts/arithmetic_research_engine.py retry-incomplete --job " + job.id + " -- ";
     content = page?.total ? [
       table("Unresolved evaluations · " + page.total, ["Work unit", "Rank", "Adapter", "Reason", "Error",
         "Retry status", "Exact input", "Exact required resource", "Recorded time"],
@@ -351,8 +352,11 @@ export function jobView(route, data) {
         row.input_exact == null ? unreleased : exact(row.input_exact, true),
         row.resource_exact == null ? unreleased : exact(row.resource_exact, true), row.recorded_at ?? unreleased])),
       pager(route, page),
-      node("h2", "Retry command"), node("pre", retry), copy("Copy retry command", retry),
-      node("p", "Run the command from the directory containing the database. The Explorer displays it for copying."),
+      identity(job.id) ? [node("h2", "Retry commands"),
+        node("p", "Run from the repository root. If the database is stored elsewhere, edit its path in the command."),
+        ...[["POSIX shell", "python3" + retry + posixPath], ["PowerShell", "python" + retry + powershellPath]]
+          .map(([shell, command]) => [node("h3", shell), node("pre", command), copy("Copy " + shell + " command", command)]),
+      ] : null,
     ] : empty("No unresolved evaluation receipts are recorded for this job.");
   }
   return [
@@ -403,6 +407,8 @@ export function frontiersView(route, data) {
         change(route, {boxes: route.params.get("boxes") === "1" ? null : "1"})),
     ], {class: "actions"}),
     node("p", "Each panel has its own axes. Its passport records the target, radix, metrics, units, scope, definition, model and evidence."),
+    data.ambiguous_metric_records ? banner("Conflicting recorded measurements prevented plotting some axes for " +
+      data.ambiguous_metric_records + " records. Inspect their certificate cards for the recorded values.", "warning") : null,
     data.passports.length > data.panels.length && !selected ? banner(
       "Showing " + data.panels.length + " of " + data.passports.length + " passports. Choose a passport to inspect it.") : null,
     data.panels.length ? data.panels.map(panel => {
@@ -586,8 +592,14 @@ export function cardView(route, card, law, signal) {
     requirements.length ? disclosure("Supported conclusions and remaining arithmetic obligations", requirements.map(profile =>
       pairList([[human(profile.objective), list(profile.supported_conclusions ?? [])],
         ["Remaining arithmetic obligations", tree(profile.arithmetic_obligations)]]))) : null,
+    result.conditional_conclusions?.length ? pairList([
+      ["Finite conclusions", tree(result.supported_conclusions, stored)],
+      ["Conditional conclusions", tree(result.conditional_conclusions, stored)],
+    ]) : null,
     node("h3", "Hypotheses"),
-    pairList([["Recorded as verified", tree(card.verified_hypotheses, stored)], ["Missing hypotheses", tree(card.missing_hypotheses, stored)],
+    pairList([["Recorded as verified", tree(card.verified_hypotheses, stored)],
+      ...(result.assumed_hypotheses?.length ? [["Assumed hypotheses", tree(result.assumed_hypotheses, stored)]] : []),
+      ["Missing hypotheses", tree(card.missing_hypotheses, stored)],
       ["Incomplete evaluation reasons", tree(card.incomplete_evaluation_reasons, stored)]]),
     requirements.map(profile => disclosure("Requirements · " + human(profile.objective),
       charts.requirements("Proof obligations · " + human(profile.objective),
@@ -604,8 +616,8 @@ export function cardView(route, card, law, signal) {
       ["Stored SHA-256", card.sha256 ? exact(card.sha256, true) : stored], ["Ingestion origins", tree(card.ingestion_origins, stored)],
       ["Original receipt", tree(row.evaluation, stored)]]),
     disclosure("All recorded result fields", tree(result, stored)),
-    node("h3", "Independent replay"),
-    node("p", "The Explorer does not run replays. Download the certificate and run the command locally."),
+    node("h3", "Certificate replay"),
+    node("p", "Download the certificate and run the command locally to reproduce the recorded computation with the recorded checker source."),
     card.replay.command ? [node("pre", card.replay.command), copy("Copy replay command", card.replay.command)] : node("p", stored),
     node("div", [exportButton, copy("Copy link", new URL(detailHref, location.href).href)], {class: "actions"}),
   ];

@@ -20,10 +20,11 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlencode
 
+from arithmetic_engine.analysis import OBJECTIVES
 from arithmetic_engine.api import ResearchAPI
 from arithmetic_engine.config import Config, bind_address
 from arithmetic_engine.dashboard import ASSETS, CSP, MultiDashboard, ThreadingHTTPServer, make_handler
-from arithmetic_engine.explorer.projection import ExplorerData
+from arithmetic_engine.explorer.projection import ExplorerData, frontier_axes
 from arithmetic_engine.migration import migrate, rollback
 from arithmetic_engine.verifier import ROOT, certify, digest, encode, fingerprint
 
@@ -310,6 +311,25 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(len(set(by_model.values())), 2)
         self.assertEqual(len(outcomes), 3)
 
+    def test_frontier_metric_collisions(self):
+        metric = dict(name="total_denominator_rate", objective=OBJECTIVES[2], unit="nats",
+                      evidence="Paper proof", definition="shared", scope="asymptotic_limsup",
+                      direction="min", bounds=["1/3", "1/2"])
+        distinct = dict(metric, unit="bits")
+        collision = dict(metric, bounds=["1/2", "2/3"])
+        off_radix = dict(metric, name="off_radix_rate")
+        depth = dict(metric, name="radix_depth_rate")
+        finite_off, finite_depth = (dict(axis, scope="finite_measurement", evidence="Finite certificate")
+                                    for axis in (off_radix, depth))
+        axes, ambiguous = frontier_axes([metric, dict(metric), distinct, off_radix, depth, finite_off, finite_depth])
+        self.assertFalse(ambiguous)
+        self.assertCountEqual(axes, [("interval", metric, None), ("interval", distinct, None),
+                                     ("pareto", off_radix, depth), ("pareto", finite_off, finite_depth)])
+        axes, ambiguous = frontier_axes([metric, collision, distinct, off_radix, depth,
+                                         dict(off_radix, bounds=collision["bounds"])])
+        self.assertTrue(ambiguous)
+        self.assertEqual(axes, [("interval", distinct, None)])
+
     def test_03_exact_order_and_law_oracle(self):
         exact = self.query(tab="exact", exact_order_ge=2)["page"]["rows"]
         expected = {row["id"] for row in self.fixtures["laws"] if row["result"].get("exact_normality_order", -1) >= 2}
@@ -378,7 +398,7 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(len(data["constants"]), 50)
         self.assertGreater(len(data["families"]), 0)
 
-    def test_07_byte_identical_export_and_independent_replay(self):
+    def test_07_byte_identical_export_and_cli_replay(self):
         cert = self.fixtures["authentic"]
         path = "/api/v1/certificates/" + cert["id"]
         card = self.api(path)
@@ -496,6 +516,215 @@ class ExplorerTests(unittest.TestCase):
                 with self.subTest(fg=fg, bg=bg, theme=theme[:45]):
                     lo, hi = sorted([colors[fg], colors[bg]])
                     self.assertGreaterEqual((hi + 0.05) / (lo + 0.05), minimum)
+
+    @unittest.skipUnless(shutil.which("node"), "Node is unavailable")
+    def test_hostile_data_in_real_renderers_and_dashboard_retry(self):
+        identity = self.fixtures["logs"][1]["id"]
+        databases = self.api(EXTRA + "/jobs", {"adapter": "theta"})
+        theta = databases["page"]["rows"][0]
+        job_route = f"/jobs/{theta['database']}/{theta['id']}"
+        card = self.api("/api/v1/certificates/" + identity)
+        card.update(self.api(EXTRA + "/cards/" + identity), verification="not_replayed",
+                    identifiers=[*card["theorem_ids"], CANARY])
+        overview = self.api(EXTRA + "/overview")
+        locked_db = self.config.data_dir / "locked.sqlite"
+        with closing(sqlite3.connect(locked_db)) as conn:
+            conn.execute("BEGIN EXCLUSIVE")
+            locked = self.api(EXTRA + "/overview")
+        fixture = dict(canary=CANARY, card=card, overview=overview, locked=locked, job_route=job_route,
+                       jobs=databases, job=self.api(EXTRA + job_route, {"tab": "unresolved"}),
+                       certificates=self.query(gf="GF-265"), laws=self.query(tab="exact", exact_order_ge=2),
+                       frontiers=self.api(EXTRA + "/frontiers", {"target": "BC-09"}),
+                       problems=self.api(EXTRA + "/problems"))
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "package.json").write_text('{"type":"module"}', encoding="utf-8")
+            (root / "fixture.json").write_text(json.dumps(fixture), encoding="utf-8")
+            shutil.copytree(HERE / "explorer", root / "explorer", ignore=shutil.ignore_patterns("*.py", "__pycache__"))
+            shutil.copyfile(HERE / "dashboard.js", root / "dashboard.js")
+            test = root / "test.mjs"
+            test.write_text(r"""
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {route} from "./explorer/router.js";
+import {retryDelay} from "./explorer/api.js";
+import {node} from "./explorer/format.js";
+import * as charts from "./explorer/charts.js";
+import * as views from "./explorer/views.js";
+
+const fixture = JSON.parse(readFileSync(new URL("fixture.json", import.meta.url), "utf8"));
+const hostile = fixture.canary;
+const requests = [];
+function network(kind, value) {
+  requests.push([kind, value]);
+  throw new Error("Unexpected network access");
+}
+globalThis.fetch = url => network("fetch", url);
+for (const name of ["XMLHttpRequest", "WebSocket", "EventSource", "Image"]) {
+  globalThis[name] = class { constructor(url) { network(name, url); } };
+}
+Object.defineProperty(globalThis, "navigator", {value: {sendBeacon: url => network("beacon", url)}});
+globalThis.canary = 0;
+
+// Model text nodes and attributes separately. Reject parsing sinks and any
+// attempt to construct executable markup or resource-loading elements.
+class DOMNode extends EventTarget {
+  constructor(name, text = "") {
+    super();
+    assert.doesNotMatch(name, /^(?:script|img|image|iframe|object|embed|link|style|foreignObject)$/i);
+    this.localName = name;
+    this.text = text;
+    this.children = [];
+    this.attrs = new Map();
+    this.dataset = {};
+  }
+  append(...children) { this.children.push(...children.map(child => child instanceof DOMNode ? child : new DOMNode("#text", child))); }
+  replaceChildren(...children) { this.children = []; this.text = ""; this.append(...children); }
+  insertBefore(child, before) { this.children.splice(this.children.indexOf(before), 0, child); }
+  setAttribute(key, value) {
+    assert.doesNotMatch(key, /^(?:on|src|xlink:href)/i);
+    this.attrs.set(key, String(value));
+  }
+  getAttribute(key) { return this.attrs.get(key); }
+  get id() { return this.getAttribute("id"); }
+  get textContent() { return this.text + this.children.map(child => child.textContent).join(""); }
+  set textContent(value) { this.replaceChildren(String(value)); }
+  set href(value) { assert.doesNotMatch(value, /^javascript:/i); this.setAttribute("href", value); }
+  set src(value) { network("resource", value); }
+  set innerHTML(value) { assert.fail("HTML sink used: " + value); }
+  set outerHTML(value) { assert.fail("HTML sink used: " + value); }
+  insertAdjacentHTML() { assert.fail("HTML sink used"); }
+  *walk() { yield this; for (const child of this.children) yield* child.walk(); }
+  querySelectorAll(selector) {
+    const attribute = /^\[([\w-]+)="([^"]+)"\]$/.exec(selector);
+    return [...this.walk()].slice(1).filter(item => attribute ? item.getAttribute(attribute[1]) === attribute[2] :
+      selector.startsWith("#") ? item.id === selector.slice(1) : item.localName === selector);
+  }
+  querySelector(selector) { return this.querySelectorAll(selector)[0]; }
+  closest(selector) { return this.id === selector.slice(1) ? this : null; }
+  focus() { document.activeElement = this; }
+}
+globalThis.Node = DOMNode;
+globalThis.SVGElement = class extends DOMNode {};
+globalThis.document = Object.assign(new EventTarget(), {
+  createElement: tag => new DOMNode(tag), createElementNS: (_, tag) => new SVGElement(tag),
+  createTextNode: text => new DOMNode("#text", text), write() { assert.fail("HTML sink used"); },
+});
+globalThis.location = new URL("http://127.0.0.1/#/overview");
+
+const routeFor = path => route("#" + path);
+fixture.certificates.sources[0].name = hostile;
+fixture.certificates.sources[0].reason = hostile;
+fixture.certificates.sources[0].status = "unavailable";
+fixture.card.database_name = hostile;
+fixture.card.result.theorem_ids.push(hostile);
+fixture.job.database_name = "proof's " + hostile;
+const input = {label: hostile, value: "1e-3"};
+const bars = charts.bars(hostile, [input, {label: "Known zero", value: "0"}]);
+const [discrepancy] = charts.discrepancy([{title: hostile, rows: [{label: hostile, bounds: ["0", "1e-3"]}]}]);
+const stacked = charts.stacked(hostile, [{label: hostile, values: ["1e-3", "9"]},
+  {label: hostile, values: ["12345678901234", "123456789012345"]}], ["Recorded", "Remaining"]);
+assert.equal(bars.querySelectorAll("rect").length, 1);
+assert.equal(discrepancy.querySelectorAll("circle").length, 0);
+assert.equal(stacked.querySelectorAll("rect").length, 2);
+for (const chart of [bars, discrepancy, stacked]) {
+  assert.match(chart.querySelector("svg").textContent, /…/);
+  assert.match(chart.querySelector("svg").textContent, /See data table/);
+  assert.match(chart.querySelector("table").textContent, /1e-3/);
+}
+assert(stacked.querySelectorAll("text").some(item => item.textContent === "123456789012…"));
+bars.querySelector("g").dispatchEvent(new Event("pointerenter"));
+assert(bars.querySelector('[role="tooltip"]').textContent.includes(hostile));
+
+const list = node("div", views.certificateView(routeFor("/certificates"), fixture.certificates));
+const job = node("div", views.jobView(routeFor(fixture.job_route + "?tab=unresolved"), fixture.job));
+const card = node("div", views.cardView(routeFor("/certificates"), {...fixture.card, row: fixture.card}, null));
+for (const view of [list, job, card, bars, discrepancy, stacked]) {
+  const literal = [...view.walk()].filter(item => item.localName === "#text");
+  for (const fragment of ["<img src=x onerror=", '"><script>globalThis.canary=1</script>']) {
+    assert(literal.some(item => item.textContent.includes(fragment)), fragment);
+  }
+}
+assert(job.querySelectorAll("pre").some(item => item.textContent.includes("proof'\\''s")));
+assert(job.querySelectorAll("pre").some(item => item.textContent.includes("proof''s")));
+fixture.problems.problems.find(row => row.id === "EOP-900").links = [
+  {label: hostile, url: "javascript:globalThis.canary=1"},
+];
+const problem = node("div", views.problemsView(routeFor("/problems/EOP-900"), fixture.problems));
+assert.equal([...problem.walk()].find(item => item.textContent === hostile && item.localName === "span").getAttribute("href"), undefined);
+const rendered = node("div", [list, card, job, bars, discrepancy, stacked,
+  views.overviewView(routeFor("/overview"), {data: fixture.overview}),
+  views.jobsView(routeFor("/jobs"), fixture.jobs, false),
+  views.certificateView(routeFor("/laws"), fixture.laws),
+  views.frontiersView(routeFor("/frontiers"), fixture.frontiers),
+  problem]);
+assert.doesNotMatch(rendered.textContent, /\b(?:score|percent proved|almost|close to proof)\b/i);
+assert.equal(globalThis.canary, 0);
+assert.deepEqual(requests, []);
+
+// Use the production dashboard with a fake clock and recorded loopback
+// responses. The locked response is captured from a real SQLite lock.
+const shell = node("div", ["main", "workspace", "connection", "mode", "drawer", "sheet", "help-dialog", "help",
+  "theme", "skip", "status"].map(id => node("div", null, {id})));
+document.getElementById = id => shell.querySelector("#" + id);
+document.querySelectorAll = () => [];
+document.documentElement = node("html");
+globalThis.window = new EventTarget();
+globalThis.history = {};
+globalThis.matchMedia = () => Object.assign(new EventTarget(), {matches: false});
+let now = 0, serial = 0, payload = fixture.locked;
+const pending = new Map(), attempts = [];
+globalThis.performance = {now: () => now};
+globalThis.setTimeout = (fn, delay) => { pending.set(++serial, [now + delay, fn]); return serial; };
+globalThis.clearTimeout = id => { pending.delete(id); };
+globalThis.fetch = async path => {
+  switch (path) {
+    case "/api/explorer-mode": return Response.json({mode: "multi"});
+    case "/api/v1/health": return Response.json({requests_enabled: false});
+    case "/api/v1/frontiers": return Response.json({});
+    case "/api/v1/explorer/overview": attempts.push(now); return Response.json(payload);
+    default: return network("fetch", path);
+  }
+};
+const settle = () => new Promise(resolve => setImmediate(resolve));
+async function advance(target) {
+  for (;;) {
+    const next = [...pending].sort((a, b) => a[1][0] - b[1][0])[0];
+    if (!next || next[1][0] > target) break;
+    const [id, [at, run]] = next;
+    pending.delete(id);
+    now = at;
+    run();
+    await settle();
+  }
+  now = target;
+}
+const epoch = Date.UTC(2026, 0, 1);
+assert.equal(retryDelay("2", 3, epoch), 2000);
+assert.equal(retryDelay(new Date(epoch + 5000).toUTCString(), 0, epoch), 5000);
+assert.equal(retryDelay("invalid date", 2, epoch), 6000);
+await import("./dashboard.js");
+await settle();
+const main = document.getElementById("main");
+const countdown = () => main.querySelector('[role="timer"]')?.textContent;
+assert.match(main.textContent, /locked\.sqlite.*locked/i);
+assert.match(main.textContent, /Latest committed certificates/);
+assert.equal(countdown(), "Retrying in 2 s.");
+await advance(500);
+assert.equal(countdown(), "Retrying in 1 s.");
+await advance(4500);
+assert.deepEqual(attempts, [0, 1500, 4500]);
+assert.equal(countdown(), "Retrying in 6 s.");
+payload = fixture.overview;
+await advance(10500);
+assert.deepEqual(attempts, [0, 1500, 4500, 10500]);
+assert.equal(document.getElementById("connection").textContent, "Live");
+assert.equal(countdown(), undefined);
+assert.equal(document.getElementById("status").textContent, "Reconnected");
+assert.deepEqual(requests, []);
+""", encoding="utf-8")
+            result = subprocess.run(["node", str(test)], capture_output=True, text=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "Node is unavailable")
     def test_pure_javascript_modules(self):

@@ -12,6 +12,14 @@ export class RequestError extends Error {
   }
 }
 
+export function retryDelay(header, retries, now = Date.now()) {
+  const value = header?.trim() ?? "";
+  const delay = /^\d+$/.test(value) ? Number(value) * 1000 :
+    /^[A-Za-z]/.test(value) ? Date.parse(value) - now : NaN;
+  if (Number.isFinite(delay)) return Math.min(2**31 - 1, Math.max(1000, delay));
+  return [1500, 3000, 6000, 12000, 30000][Math.min(retries, 4)];
+}
+
 async function get(path, signal, params, headers = {}) {
   const query = params?.toString();
   const response = await fetch(path + (query ? "?" + query : ""), {signal, headers});

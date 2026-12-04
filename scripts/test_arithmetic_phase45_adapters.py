@@ -4,7 +4,7 @@ import ast
 from contextlib import closing
 from copy import deepcopy
 from fractions import Fraction as F
-from math import factorial, floor
+from math import factorial, floor, isqrt
 from pathlib import Path
 import sqlite3
 import sys
@@ -99,6 +99,30 @@ class Phase45Adapters(unittest.TestCase):
         self.assertTrue(recoded["witness"]["greedy_recoding"])
         self.assertEqual(recoded["witness"]["contrast"]["frequency"], 1)
 
+    def test_polynomial_mixed_leading_coefficient(self):
+        spec = dict(base=2, coefficients=[0, 0, "1/3"], irrational=[2, 2, 4], max_order=4)
+        certificate = certify("phase45-polynomial-order", spec, self.source)
+        result = certificate["result"]
+        self.assertEqual(result["exact_normality_order"], 3)
+        self.assertEqual(result["witness"]["uniform_widths"], [1, 2, 3])
+        contrast = result["witness"]["contrast"]
+        self.assertEqual((contrast["width"], contrast["word"]), (4, 0))
+        # Theorem 1.3, with even floor(4α) and τ = sqrt(2) - 2/3 in (2/3, 1).
+        self.assertEqual(contrast["frequency_in_root_basis"], (F(-10, 9), F(10, 3)))
+        self.assertEqual(replay(decode(encode(certificate)))["status"], "verified")
+
+        scale = 2**64
+        root = isqrt(2 * scale**2)
+        denominator = 12 * scale
+        sample, count, word = 100_000, 0, 0
+        for n in range(sample + 3):
+            lower = 2 * n**2 * (4 * scale + 3 * root)
+            self.assertEqual(lower // denominator, (lower + 6 * n**2) // denominator)
+            word = (2 * word + lower // denominator % 2) % 16
+            count += n >= 3 and word == 0
+        expected = F(-10, 9) + F(5 * root, 6 * scale)
+        self.assertLess(abs(F(count, sample) - expected), F(1, 250))
+
     def test_chain_matches_literal_prefix_and_grid(self):
         spec = CASES["phase45-lambert-chain"]
         result = self.check("lambert-chain")["witness"]
@@ -121,6 +145,27 @@ class Phase45Adapters(unittest.TestCase):
         enclosure = result["extreme_discrepancy"]
         self.assertEqual(enclosure["liminf"], enclosure["limsup"])
         self.assertLess(enclosure["limsup"][1], 1)
+
+    def test_chain_discrepancy_requires_strict_enclosure(self):
+        for spec, expected in (
+            (dict(base=2, chain=[8], width=2), [F(0), F(1)]),
+            (dict(base=2, chain=[2, 4, 8], width=2), [F(0), F(1)]),
+            (dict(base=10, chain=[3, 6, 12], width=1, tail_multiplier=2), [F(13, 60), F(1)]),
+        ):
+            with self.subTest(spec=spec):
+                result = self.check("lambert-chain", spec)
+                limits = result["witness"]["extreme_discrepancy"]
+                self.assertEqual(limits, dict(liminf=expected, limsup=expected, common_limit=True))
+                self.assertEqual(result["mathematical_evidence"], "Conditional")
+                self.assertEqual(result["supported_conclusions"], ["exact prefix and cyclic word counts"])
+                self.assertEqual(result["conditional_conclusions"][-1], "equal extreme discrepancy limits")
+                self.assertEqual(result["assumed_hypotheses"], ["each subsequent period is 2 times the preceding period"])
+                self.assertFalse(any("continuation" in text for text in result["verified_hypotheses"]))
+        result = self.check("lambert-chain", dict(CASES["phase45-lambert-chain"], tail_multiplier=4))
+        lower, upper = result["witness"]["extreme_discrepancy"]["liminf"]
+        self.assertTrue(0 < lower <= upper < 1)
+        self.assertEqual(result["conditional_conclusions"][-1],
+                         "equal extreme discrepancy limits strictly between zero and one")
 
     def test_balance_finite_counts_and_guards(self):
         witness = self.check("arithmetic-balance")["witness"]

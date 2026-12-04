@@ -547,31 +547,48 @@ def reference_comparisons(targets, metrics):
 
 
 def frontier_axes(metrics):
-    by_definition = defaultdict(dict)
+    groups = defaultdict(lambda: defaultdict(list))
     for m in metrics:
-        by_definition[m["definition"]][m["name"]] = m
-    for group in by_definition.values():
-        if {"off_radix_rate", "radix_depth_rate"} <= group.keys():
-            yield "pareto", group["off_radix_rate"], group["radix_depth_rate"]
-        if {"precision_bits", "radix_depth"} <= group.keys():
-            x, y = group["radix_depth"], group["precision_bits"]
-            if x["unit"] == y["unit"]:
-                yield "precision", x, y
-        for m in group.values():
-            if m["objective"] in {*OBJECTIVES[:4], "signed_precision_minus_clearing_margin"}:
-                if m["name"] not in {"off_radix_rate", "radix_depth_rate", "precision_bits", "radix_depth"}:
-                    yield "interval", m, None
+        axes = groups[m["definition"], m["scope"], m["evidence"]]
+        versions = axes[m["name"], m["unit"], m["direction"]]
+        if m not in versions:
+            versions.append(m)
+    pairs = [("pareto", "off_radix_rate", "radix_depth_rate"), ("precision", "radix_depth", "precision_bits")]
+    paired_names = {name for _, x, y in pairs for name in (x, y)}
+    result, ambiguous = [], False
+    for group in groups.values():
+        paired = defaultdict(list)
+        intervals = []
+        for (name, _, _), versions in group.items():
+            if name in paired_names:
+                paired[name].extend(versions)
+            elif any(m["objective"] in {*OBJECTIVES[:4], "signed_precision_minus_clearing_margin"} for m in versions):
+                if len(versions) == 1:
+                    intervals.append(("interval", versions[0], None))
+                else:
+                    ambiguous = True
+        for kind, x_name, y_name in pairs:
+            if not paired[x_name] or not paired[y_name]:
+                continue
+            if len(paired[x_name]) != 1 or len(paired[y_name]) != 1:
+                ambiguous = True
+                continue
+            x, y = paired[x_name][0], paired[y_name][0]
+            if kind != "precision" or x["unit"] == y["unit"]:
+                result.append((kind, x, y))
+        result.extend(intervals)
+    return result, ambiguous
 
 
 def frontiers(rows, params):
     # Import the existing exact projection after dashboard initialization.
     from ..dashboard import project, segments
 
-    groups = {}
+    groups, ambiguous_records = {}, 0
     for row in rows:
-        for kind, x, y in frontier_axes(row.get("metrics", [])):
-            if y and (x["scope"], x["evidence"]) != (y["scope"], y["evidence"]):
-                continue
+        axes, ambiguous = frontier_axes(row.get("metrics", []))
+        ambiguous_records += ambiguous
+        for kind, x, y in axes:
             if kind == "pareto" and (x["direction"], y["direction"]) != ("min", "min"):
                 continue
             passport = dict(target=row.get("target"), radix=row.get("radix"), adapter=row["adapter"],
@@ -612,7 +629,7 @@ def frontiers(rows, params):
         panels.append(group)
         if len(panels) == 12:
             break
-    return dict(passports=catalogue, panels=panels)
+    return dict(passports=catalogue, panels=panels, ambiguous_metric_records=ambiguous_records)
 
 
 def handle_get(handler, explorer, host):
