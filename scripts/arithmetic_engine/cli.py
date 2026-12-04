@@ -378,6 +378,9 @@ def main(argv=None):
     export.add_argument("output", type=Path, nargs="?")
     verify = actions.add_parser("verify")
     verify.add_argument("certificate", type=Path)
+    scratch = actions.add_parser("scratch-run", help="evaluate a bounded occurrence manifest in a fresh scratch database")
+    scratch.add_argument("manifest", type=Path)
+    scratch.add_argument("--scratch-dir", type=Path)
     snapshot = actions.add_parser("snapshot")
     snapshot.add_argument("source", type=Path)
     snapshot.add_argument("output", type=Path)
@@ -394,6 +397,7 @@ def main(argv=None):
     journal_option(migration)
     from .ops import add_commands, dispatch
     from .api import add_shared_options, run_shared, shared_command
+    from .catalogue import RESEARCH_FILTERS
 
     add_commands(actions, state_option, run_options)
     add_shared_options(actions, query, export, jobs)
@@ -402,6 +406,8 @@ def main(argv=None):
     try:
         if shared_command(args):
             return run_shared(args, output)
+        if args.action in {"query", "analyze"} and any(getattr(args, key) is not None for key in RESEARCH_FILTERS):
+            raise ValueError("research-objective filters require the catalogue query without a legacy database argument")
         if args.action == "analyze" and args.db is None:
             raise ValueError("analyze requires a database")
         if args.action in {"ops", "dashboard"}:
@@ -409,6 +415,12 @@ def main(argv=None):
         if args.action == "adapters":
             output(CAPABILITIES)
             return 0
+        if args.action == "scratch-run":
+            from .scratch import manifest_body, scratch_run
+
+            receipt = scratch_run(manifest_body(args.manifest), args.scratch_dir)
+            output(receipt)
+            return 0 if receipt["status"] == "completed" else 3
         if args.action == "verify":
             certificate = read(args.certificate)
             result = replay(certificate)

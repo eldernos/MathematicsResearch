@@ -12,7 +12,8 @@ import sqlite3
 from threading import BoundedSemaphore
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from .catalogue import Catalogue, Conflict, IDENTITY_PREFIX, InvalidProblem, UnknownCertificate, Unavailable, markdown
+from .catalogue import (Catalogue, Conflict, IDENTITY_PREFIX, InvalidProblem, RESEARCH_FILTERS,
+                        UnknownCertificate, Unavailable, markdown)
 from .config import Config, api_address, bind_address, inside
 from .requests_queue import MAX_REQUEST_BYTES, QueueFull, RequestQueue, request_schema
 
@@ -273,7 +274,10 @@ def add_shared_options(actions, query, export, jobs):
     shared["card"].add_argument("identity")
     shared["card"].add_argument("--format", choices=("json", "markdown"), default="json")
     export.add_argument("--output", "-o", type=Path, dest="catalogue_output")
-    shared["frontiers"].add_argument("--objective")
+    for command in (query, shared["frontiers"]):
+        for key in RESEARCH_FILTERS:
+            command.add_argument("--" + key.replace("_", "-"))
+    shared["frontiers"].add_argument("--open-problem")
     shared["frontiers"].add_argument("--limit", type=int)
     jobs.add_argument("--limit", type=int)
     shared["request-submit"].add_argument("request_file", type=Path)
@@ -317,8 +321,8 @@ def run_shared(args, output):
         path = path.format(id=identity)
     keys = {
         "query": ("target_constant", "theorem_family", "open_problem", "status", "replay_verified", "min_margin",
-                  "max_denom", "normality_order", "offset", "cursor", "sort", "limit"),
-        "frontiers": ("objective", "limit"),
+                  "max_denom", "normality_order", "offset", "cursor", "sort", "limit", *RESEARCH_FILTERS),
+        "frontiers": ("open_problem", "limit", *RESEARCH_FILTERS),
         "jobs": ("limit",),
         "request-list": ("limit", "offset"),
     }

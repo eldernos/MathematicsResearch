@@ -4,6 +4,8 @@ from fractions import Fraction
 from hashlib import sha256
 import json
 
+from .phase46_occurrence import OBJECTIVES as RESEARCH_OBJECTIVES
+
 
 IDENTITY = "exact_classical_target_identity"
 PRECISION = "valid_actual_precision"
@@ -29,6 +31,7 @@ CLASSICAL_CHECKERS = {
     "bbp-polylog", "legendre-window", "ln2-transition-menu", "ln2-twelve-node-endpoint",
 }
 CONDITION_NAMES = tuple(dict.fromkeys(k for keys in OBJECTIVES.values() for k in keys))
+ALL_OBJECTIVES = set(OBJECTIVES) | RESEARCH_OBJECTIVES
 SIEVE_TARGETS = {"binary-ln2": "BC-09", "ternary-ln2": "BC-09", "binary-ln3": "ln 3",
                  "bc24": "BC-24", "bc26": "BC-26", "bbp-pi": "pi"}
 CARRY_CONCLUSION = "finite collective carry telescope for the submitted rational summands"
@@ -39,6 +42,8 @@ def subject_hash(spec):
 
 
 def profiles(adapter, spec, result):
+    if "occurrence" in result:
+        return occurrence_profiles(adapter, spec, result)
     verified = set(result.get("proof_conditions", []))
     conclusions = set(result.get("supported_conclusions", []))
     obligations = set(result.get("missing_hypotheses", []))
@@ -108,6 +113,40 @@ def profiles(adapter, spec, result):
     return result_profiles
 
 
+def occurrence_profiles(adapter, spec, result):
+    record = result["occurrence"]
+    evidence = result["mathematical_evidence"]
+    obligations = result["missing_hypotheses"]
+    if evidence == "Finite certificate":
+        stage = "finite"
+        condition = "asymptotic_argument"
+        domain = {key: spec[key] for key in ("start", "stop", "prefix") if key in spec}
+    elif evidence == "Conditional":
+        stage = "conditional"
+        condition = OBLIGATION
+        domain = None
+    else:
+        stage = "paper"
+        condition = None
+        domain = None
+    word = record["target_word"]
+    coverage = record["coverage"]
+    scope = dict(target=result.get("canonical_target", adapter), subject=subject_hash(spec),
+                 radix=record["radix"], target_word=None if word is None else list(word),
+                 target_digit=word[0] if word is not None and len(word) == 1 else None,
+                 stride=spec.get("stride", 1), offset=spec.get("phase", 0) if adapter == "phase46-digit-word-hit" else 0,
+                 open_problem_ids=[spec["open_problem"]] if "open_problem" in spec else [],
+                 coverage=str(coverage) if coverage is not None else None,
+                 coverage_scope=stage if coverage is not None else None,
+                 evidence=evidence, proof_locator=result["proof_locator"], finite_domain=domain,
+                 conclusion_scope=stage)
+    return [dict(objective=objective, scope=scope,
+                 hypothesis_vector={"exact_predicate": "verified", **({condition: "open"} if condition else {})},
+                 missing_conditions=[condition] if condition else [],
+                 arithmetic_obligations=obligations, supported_conclusions=result["supported_conclusions"])
+            for objective in record["objectives"] if objective in RESEARCH_OBJECTIVES]
+
+
 def objective_profiles(scope, verified, conclusions, obligations):
     result_profiles = []
     for objective, required in OBJECTIVES.items():
@@ -161,10 +200,13 @@ class ProofFrontier:
         return [row for _, group in sorted(self.groups.items())
                 for row in sorted(group.values(), key=lambda row: row["candidate"])]
 
-    def report(self, limit):
-        counts = {objective: dict(shown=0, omitted=0) for objective in OBJECTIVES}
+    def report(self, limit, *, objective=None, matches=None):
+        objectives = (objective,) if objective else sorted(set(OBJECTIVES) | {key for key, _ in self.groups})
+        counts = {name: dict(shown=0, omitted=0) for name in objectives}
         rows = []
         for row in self.rows():
+            if row["objective"] not in counts or matches is not None and not matches(row):
+                continue
             count = counts[row["objective"]]
             if count["shown"] < limit:
                 rows.append(row)

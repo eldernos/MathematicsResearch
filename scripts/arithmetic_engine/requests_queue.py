@@ -11,6 +11,7 @@ from representation_synthesis import fields
 
 from .catalogue import natural
 from .config import plain_file, state_subdirectory
+from .phase46_occurrence import COMMON, INPUT_FIELDS as OCCURRENCE_INPUT_FIELDS
 from .verifier import decode, digest, encode
 
 MAX_CANDIDATES = 256
@@ -54,6 +55,8 @@ INPUT_FIELDS = {
     "phase45-factorial": ("start terms count schedule", "terms"),
     "phase45-log-nullspace": (
         "nodes target moment slopes zero_bands free_values min_active height visits cutoff", "nodes target"),
+    **{adapter: (allowed + " " + COMMON, required)
+       for adapter, (allowed, required) in OCCURRENCE_INPUT_FIELDS.items()},
 }
 ALLOWED_ADAPTERS = frozenset(INPUT_FIELDS)
 

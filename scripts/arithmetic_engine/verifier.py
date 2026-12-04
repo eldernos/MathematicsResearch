@@ -9,14 +9,16 @@ import subprocess
 
 import representation_synthesis as toolbox
 
-from .discovery import PHASE43_THEOREMS, PHASE44_ADAPTERS, PHASE45_ADAPTERS, candidate, order_extension
+from .discovery import PHASE43_THEOREMS, PHASE44_ADAPTERS, PHASE45_ADAPTERS, PHASE46_ADAPTERS, candidate, order_extension
 from .math_adapters import CHECKERS, Unsupported
 from .proof_accessibility import profiles
 
 SCHEMA = 1
 PHASE44_CHECKPOINT_CHECKER = "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d"
 PHASE44_BASE_CHECKER = "fc3aeeabd834d6e01228cf8a8c54498a0f155504ee07bd0a3aafee69b4323a9e"
-COMPATIBLE_CHECKERS = {PHASE44_CHECKPOINT_CHECKER, PHASE44_BASE_CHECKER}
+PHASE45_CHECKER = "a2d906edcd09bfd3dea56e305feb5490620bd5578410b34596bafe717e6f8b4d"
+PRE_PROFILE_CHECKERS = {PHASE44_CHECKPOINT_CHECKER, PHASE44_BASE_CHECKER}
+COMPATIBLE_CHECKERS = PRE_PROFILE_CHECKERS | {PHASE45_CHECKER}
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER_FILES = (
     "arithmetic_engine/math_adapters.py", "arithmetic_engine/discovery.py", "arithmetic_engine/verifier.py", "representation_synthesis.py",
@@ -28,6 +30,8 @@ CHECKER_FILES = (
     "arithmetic_engine/phase44_wave2.py", "phase44_classical_intrinsic_sol.py",
     "phase44_general_discovery_sol.py", "phase44_wildcard_sonnet.py",
     "arithmetic_engine/phase45_adapters.py", "phase45_ab_wrap_recurrence_sol.py",
+    "arithmetic_engine/phase46_occurrence.py", "phase46_a_digit_recurrence_sol.py",
+    "phase46_de_log_order_sol.py", "phase46_wildcard_sol.py",
 )
 
 
@@ -75,7 +79,9 @@ def source_record():
 def certify(adapter, spec, source, *, receipt=None):
     if not isinstance(adapter, str) or adapter not in CHECKERS:
         raise Unsupported(f"no implemented checker for {adapter}")
-    if source["checker_sha256"] in COMPATIBLE_CHECKERS and (adapter in PHASE44_ADAPTERS or adapter in PHASE45_ADAPTERS):
+    checker = source["checker_sha256"]
+    if ((checker in PRE_PROFILE_CHECKERS and (adapter in PHASE44_ADAPTERS or adapter in PHASE45_ADAPTERS))
+            or (checker in COMPATIBLE_CHECKERS and adapter in PHASE46_ADAPTERS)):
         raise ValueError("adapter was unavailable in the recorded checker source")
     toolbox.validate_exact_input(spec)
     if receipt is not None and adapter != "order-extension-synthesis":
@@ -85,7 +91,7 @@ def certify(adapter, spec, source, *, receipt=None):
     except Unsupported as error:
         result = candidate(spec, str(error))
     parameters = result["parameters"]
-    if source["checker_sha256"] not in COMPATIBLE_CHECKERS:
+    if checker not in PRE_PROFILE_CHECKERS:
         result["proof_accessibility"] = profiles(adapter, parameters, result)
     return {
         "schema": SCHEMA, "id": digest([adapter, parameters, source["checker_sha256"]]), "adapter": adapter,

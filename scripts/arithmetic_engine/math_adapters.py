@@ -10,7 +10,8 @@ import representation_synthesis as toolbox
 from .log_nullspace import target_enclosure
 
 from .discovery import (
-    PHASE42_SCOPE, PHASE44_ADAPTERS, PHASE45_ADAPTERS, bbp_polylog, candidate, euler_poly_operator_classify, increment_doubling,
+    PHASE42_SCOPE, PHASE44_ADAPTERS, PHASE45_ADAPTERS, PHASE46_ADAPTERS, bbp_polylog, candidate,
+    euler_poly_operator_classify, increment_doubling,
     legendre_window, ln2_transition_menu, ln2_twelve_node_endpoint, mixed_degree_word_law,
     phase42_result, phi_undilated_order_test, stern_clock,
 )
@@ -106,6 +107,9 @@ CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target,
                                  "phase45-polynomial-order", "phase45-lambert-chain", "phase45-stoneham",
                                  "phase45-factorial"} else None}
                      for action, (_, target) in PHASE45_ADAPTERS.items()})
+CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target,
+                             "asymptotic": "Paper proof or Conditional where specified"}
+                     for action, (_, target) in PHASE46_ADAPTERS.items()})
 
 
 class Rejected(ValueError):
@@ -806,6 +810,7 @@ CHECKERS = {
     **{action: checker for action, (checker, _, _) in PHASE43_ADAPTERS.items()},
     **{action: checker for action, (checker, _) in PHASE44_ADAPTERS.items()},
     **{action: checker for action, (checker, _) in PHASE45_ADAPTERS.items()},
+    **{action: checker for action, (checker, _) in PHASE46_ADAPTERS.items()},
     LOG: log_check, DIGITS: digit_check, GAUSSIAN: gaussian_check, QUADRATIC: quadratic_check,
     "log-identity": log_identity_check, "log-chamber": log_chamber, "stern-clock": stern_clock,
     "bbp-polylog": bbp_polylog, "quadratic-log": quadratic_log, "gaussian-log": gaussian_log,

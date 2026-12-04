@@ -16,7 +16,7 @@ import unicodedata
 
 from .analysis import MARGIN, exact_metrics, target_key
 from .config import boolean, inside, plain_file, state_subdirectory
-from .proof_accessibility import OBJECTIVES, ProofFrontier, profiles
+from .proof_accessibility import ALL_OBJECTIVES, ProofFrontier, profiles
 from .search import UNEVALUATED
 from .verifier import ROOT, SCHEMA, decode, digest, encode
 
@@ -36,14 +36,16 @@ STATUSES = {
     "mathematical_rejection": "obstructed",
 }
 PUBLIC_STATUSES = set(STATUSES.values()) | {"failed", "unclassified"}
+RESEARCH_FILTERS = ("objective", "radix", "target_digit", "target_word", "min_coverage")
 FILTERS = {"target_constant", "theorem_family", "open_problem", "status", "replay_verified", "min_margin",
-           "max_denom", "normality_order", "min_normality_order", "normality_order>", "sort", "limit", "offset", "cursor"}
+           "max_denom", "normality_order", "min_normality_order", "normality_order>", "sort", "limit", "offset", "cursor",
+           *RESEARCH_FILTERS}
 SORTS = {"id", "margin", "denom", "normality_order"}
 METRIC_FIELDS = ("margin", "denominator", "normality_order")
 INDEX_ROW_FIELDS = {*METRIC_FIELDS, "id", "database", "certificate_id", "adapter", "target_constants",
                     "theorem_ids", "open_problem_ids", "status", "engine_status", "evidence",
-                    "replay_verified", "replay_available", "missing_hypotheses"}
-INDEX_VERSION = 2
+                    "replay_verified", "replay_available", "missing_hypotheses", "research_scope"}
+INDEX_VERSION = 3
 REPLAY_COMMAND = "python scripts/arithmetic_research_engine.py verify CERTIFICATE.json"
 BAD_ROW = (ValueError, TypeError, KeyError, AttributeError, ZeroDivisionError, RecursionError)
 
@@ -81,6 +83,50 @@ def natural(value, name, minimum, maximum):
     if type(value) is not int or not minimum <= value <= maximum:
         raise ValueError(f"{name} must be an integer between {minimum} and {maximum}")
     return value
+
+
+def parse_word(value):
+    if isinstance(value, str):
+        if re.fullmatch(r"[0-9a-zA-Z]{1,32}", value):
+            return [int(d, 36) for d in value]
+        if re.fullmatch(r"[0-9]{1,2}(?:,[0-9]{1,2}){1,31}", value):
+            value = value.split(",")
+    if not isinstance(value, (list, tuple)) or not 1 <= len(value) <= 32:
+        raise ValueError("target_word must be a word of 1 to 32 radix digits")
+    return [natural(d, "word digit", 0, 35) for d in value]
+
+
+def research_filters(options):
+    filters = {}
+    for key in RESEARCH_FILTERS:
+        if key not in options:
+            continue
+        value = options.pop(key)
+        if key == "objective":
+            if not isinstance(value, str) or value not in ALL_OBJECTIVES:
+                raise ValueError("unknown proof-accessibility objective")
+        elif key == "min_coverage":
+            value = value if isinstance(value, Fraction) else exact(value)
+            if not 0 <= value <= 1:
+                raise ValueError("min_coverage must lie in [0, 1]")
+            value = str(value)
+        elif key == "target_word":
+            value = parse_word(value)
+        else:
+            value = natural(value, key, 2 if key == "radix" else 0, 2**31 - 1 if key == "radix" else 35)
+        filters[key] = value
+    if "radix" in filters:
+        radix = filters["radix"]
+        if filters.get("target_digit", 0) >= radix or any(d >= radix for d in filters.get("target_word", [])):
+            raise ValueError("target digits must be below radix")
+    return filters
+
+
+def matches_research(scope, filters):
+    return (("objective" not in filters or filters["objective"] in scope.get("objectives", []))
+            and all(scope.get(key) == filters[key] for key in ("radix", "target_word", "target_digit") if key in filters)
+            and ("min_coverage" not in filters or scope.get("coverage") is not None
+                 and exact(scope["coverage"]) >= exact(filters["min_coverage"])))
 
 
 def text_filter(value):
@@ -249,8 +295,13 @@ def normalized_status(value, result):
 
 def summary(database, key, adapter, spec, result, *, receipt=False, replay_verified=False, replay_export=False):
     target = target_key(spec, result)
-    profile_targets = [profile.get("scope", {}).get("target") for profile in array(result.get("proof_accessibility"))
-                       if isinstance(profile, dict)]
+    proof_profiles = [p for p in array(result.get("proof_accessibility")) if isinstance(p, dict)]
+    profile_targets = [profile.get("scope", {}).get("target") for profile in proof_profiles]
+    occurrence = result.get("occurrence", {})
+    word = occurrence.get("target_word")
+    coverage = occurrence.get("coverage")
+    evidence = result.get("mathematical_evidence", result.get("evidence", "Open"))
+    stage = {"Finite certificate": "finite", "Conditional": "conditional", "Paper proof": "paper"}.get(evidence) if occurrence else None
     engine_status = result.get("status")
     return {
         "id": digest([database, "receipt" if receipt else "certificate", key]),
@@ -262,9 +313,14 @@ def summary(database, key, adapter, spec, result, *, receipt=False, replay_verif
             *array(spec.get("open_problem_ids")), result.get("open_problem"), spec.get("open_problem"))
             if PROBLEM_ID.fullmatch(key.upper())}),
         "status": normalized_status(engine_status, result), "engine_status": engine_status,
-        "evidence": result.get("mathematical_evidence", result.get("evidence", "Open")),
+        "evidence": evidence,
         "replay_verified": replay_verified, "replay_available": replay_export,
         "missing_hypotheses": result.get("missing_hypotheses"),
+        "research_scope": dict(radix=occurrence.get("radix", spec.get("base", spec.get("b"))),
+                               target_word=word, target_digit=word[0] if word and len(word) == 1 else None,
+                               coverage=coverage, coverage_scope=stage if coverage is not None else None,
+                               conclusion_scope=stage,
+                               objectives=occurrence.get("objectives", [p.get("objective") for p in proof_profiles])),
     }
 
 
@@ -461,7 +517,7 @@ class Catalogue:
         order = options.pop("sort", "id")
         if order.lstrip("-") not in SORTS or order.startswith("--"):
             raise ValueError("unknown certificate sort")
-        filters = {}
+        filters = research_filters(options)
         for key in ("target_constant", "theorem_family", "open_problem", "status"):
             if key in options:
                 filters[key] = text_filter(options.pop(key))
@@ -514,6 +570,8 @@ class Catalogue:
                     data_root_status=state, unavailable_databases=[db["id"] for db in databases if db["status"] != "available"])
 
     def matches(self, row, filters):
+        if not matches_research(row["research_scope"], filters):
+            return False
         if "target_constant" in filters:
             target = self.constant_id(filters["target_constant"])
             if all(self.constant_id(value) != target for value in row["target_constants"]):
@@ -619,20 +677,25 @@ class Catalogue:
         )
 
     def frontiers(self, parameters):
-        if parameters.keys() - {"objective", "limit"}:
+        options = dict(parameters)
+        filters = research_filters(options)
+        if options.keys() - {"open_problem", "limit"}:
             raise ValueError("unknown frontier filter")
-        objective = parameters.get("objective")
-        if objective is not None and objective not in OBJECTIVES:
-            raise ValueError("unknown proof-accessibility objective")
-        limit = natural(parameters.get("limit", 50), "limit", 1, 200)
+        problem = text_filter(options["open_problem"]).upper() if "open_problem" in options else None
+        if problem is not None and not PROBLEM_ID.fullmatch(problem):
+            raise InvalidProblem("open_problem must be an EOP- or OP- identifier")
+        limit = natural(options.get("limit", 50), "limit", 1, 200)
         with self.lock:
             _, databases, index = self.snapshot()
+            if (problem is not None and problem not in self.problem_registry and problem not in self.legacy_problem_ids
+                    and not any(problem in row["open_problem_ids"] for data in index.values() for row in data["rows"])):
+                raise InvalidProblem("unknown open-problem identifier")
             generation = self.generation(index)
             if self.frontier_cache is None or self.frontier_cache[0] != generation:
                 frontier = ProofFrontier()
                 skipped = 0
                 for path, indexed in index.items():
-                    replayed = {row["certificate_id"] for row in indexed["rows"] if row["replay_verified"]}
+                    summaries = {row["certificate_id"]: row for row in indexed["rows"] if row["certificate_id"]}
                     with read_source(path, indexed["file_signature"]) as db:
                         for record in db.execute("SELECT id, adapter, certificate FROM main.candidates"):
                             try:
@@ -644,22 +707,23 @@ class Catalogue:
                                 checker = (cert.get("source_revision") or {}).get("checker_sha256") or identity
                                 model = {key: spec[key] for key in ("kind", "source", "family", "mode", "model")
                                          if key in spec}
+                                indexed_row = summaries.get(cert["id"], {})
+                                problems = indexed_row.get("open_problem_ids", [])
                                 for profile in profiles(adapter, spec, result):
-                                    if profile["objective"] in OBJECTIVES:
-                                        key = encode([adapter, checker, model, profile["scope"]])
+                                    if profile["objective"] in ALL_OBJECTIVES:
+                                        key = encode([adapter, checker, model, profile["scope"], problems])
                                         frontier.add(identity, adapter, dict(profile, comparison_group=digest(key),
                                                                             checker_sha256=checker, model=model,
-                                                                            replay_verified=cert["id"] in replayed), key)
+                                                                            open_problem_ids=problems,
+                                                                            replay_verified=indexed_row.get("replay_verified", False)), key)
                             except BAD_ROW:
                                 skipped += 1
                 self.frontier_cache = generation, frontier, skipped
-            bounded = self.frontier_cache[1].report(limit)
+            objective = filters.pop("objective", None)
+            bounded = self.frontier_cache[1].report(
+                limit, objective=objective, matches=lambda row: (
+                    (problem is None or problem in row["open_problem_ids"]) and matches_research(row["scope"], filters)))
             bounded["skipped_certificate_count"] = self.frontier_cache[2]
-        if objective is not None:
-            bounded["proof_accessibility_frontier"] = [row for row in bounded["proof_accessibility_frontier"]
-                                                       if row["objective"] == objective]
-            counts = bounded["proof_accessibility_frontier_counts"]
-            bounded["proof_accessibility_frontier_counts"] = {objective: counts[objective]}
         return dict(bounded, unavailable_databases=[db["id"] for db in databases if db["status"] != "available"])
 
     def problems(self):
