@@ -1,0 +1,48 @@
+schema_version = 1
+phase = 45
+title = "Phase 45 — Arithmetic Discovery Integration and Named-Problem Resolution"
+branch = "research/phase-45-discovery-integration"
+baseline_receipt_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+baseline_full_gate_commit = "1dc85b9bc6ee29385079a2bc30b5fb887809d164"
+baseline_full_gate_tree = "e99bcbe4880cd248a7910a3760a4cafa99df6b83"
+baseline_main_commit = "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+baseline_ci_lean_run = "47232228515"
+baseline_ci_manuscript_run = "47232025641"
+coordinator = "gemini-4-neon (thought_level=high)"
+model_policy = "GPT-6.2 Sol (xhigh principal math/Lean/audits, high engineering/repairs; NO Astra) and Claude Sonnet 5.5 (high ONLY); zero Gemini subagents"
+epistemic_note = "Cross-provider AI review is not independent human peer review."
+
+[baseline_inventory]
+results = 526
+barriers = 159
+public_lean_theorems = 3051
+audited_public_declarations = 3827
+audited_private_internal_declarations = 191
+graph_nodes = 477
+graph_edges = 542
+classical_benchmarks = 50
+arithmetic_family_benchmarks = 27
+open_problems_registry = 0
+engine_capabilities = 35
+engine_replayable_checkers = 34
+hail_python_tests_passed = 558
+hail_verify_checks_passed = 340
+glossary_entries = 85
+compiled_candidate_packages = 7
+archived_manuscripts = 15
+
+[[assignment]]
+id = "S0-Init-Coordinator"
+wave = "Stage 0"
+campaign = "Stage 0 (§2)"
+model = "gemini-4-neon"
+harness = "antigravity"
+effort = "high"
+role = "coordinator"
+status = "completed"
+deliverables = [
+  "notes/phase45/assignment-manifest.toml",
+  "notes/phase45/research-ledger.md",
+  "notes/phase45/opportunistic-ledger.md",
+]
+notes = "Verified Phase 44 full-gate baseline (1dc85b9 / tree e99bcbe / receipt fe02fa5f, CI 47232228515 & 47232025641) and main (9a22456). Created research/phase-45-discovery-integration and initialized Phase 45 manifest and ledgers."
