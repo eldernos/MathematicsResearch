@@ -6098,8 +6098,8 @@
       "registry_ids": [
         "GF-322"
       ],
-      "statement": "For any binary orbit, D⁺ < 1 holds exactly when the lower transition density is positive, equivalently when the lower mean of the distance to the nearest integer is positive. The same positivity can be tested through guarded rational windows of comparable successive lengths and negligible clearing.",
-      "evidence_level": "Paper proof"
+      "statement": "For every real x, strict binary upper discrepancy D⁺ < 1 is equivalent to positive lower density of overlapping digit changes. It is also equivalent to a positive lower mean of the distance of the doubling phases to the nearest integer. Guarded rational windows of comparable successive lengths with negligible clearing give the stated positivity test.",
+      "evidence_level": "Lean-supported paper proof"
     },
     {
       "id": "TT-P44-323",
@@ -6765,7 +6765,8 @@
       "registry_ids": [
         "GF-364"
       ],
-      "statement": "Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior. Strict upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive, with D⁺ at most one minus the minimum of 1/30 and these two lower frequencies."
+      "statement": "Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior and limiting discrepancy extrema. For every real x, strict ternary upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive. Its D⁺ is at most one minus the minimum of 1/30 and those two lower frequencies.",
+      "evidence_level": "Lean-supported paper proof"
     },
     {
       "id": "TT-P45-365",
@@ -6774,7 +6775,8 @@
       "registry_ids": [
         "GF-365"
       ],
-      "statement": "For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ."
+      "statement": "For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ.",
+      "evidence_level": "Lean-supported paper proof"
     },
     {
       "id": "TT-P45-366",
@@ -6945,7 +6947,8 @@
       "registry_ids": [
         "GF-384"
       ],
-      "statement": "For strictly increasing a with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁, the real Lambert sum Σⱼ≥0 1/(b^aⱼ−1) has the kernel greedy-prefix, zero-carry reflection and digit-recursion identities in radix b ≥ 2. The sum fails simple normality if b ≥ 3 or a₀ ≥ 3."
+      "statement": "Let b ≥ 2 and let a be strictly increasing with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁. The real sum Σⱼ≥0 1/(b^(aⱼ)−1) has the greedy-prefix, zero-carry reflection, digit-recursion and low-counter identities, and is simply nonnormal in radix b. In binary with a₀ = 2 its ones frequency through a_(4+4m) is at least 1/2+37/(225a₄) for every m ≥ 0.",
+      "evidence_level": "Kernel-verified"
     },
     {
       "id": "TT-P45-385",
@@ -6954,7 +6957,8 @@
       "registry_ids": [
         "GF-385"
       ],
-      "statement": "For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact computable word frequencies and fails simple normality in the defining radix. The ordinary reciprocal chain limit is atomless, has convergent positive extreme discrepancy strictly below one, and has exact arbitrary-prefix counts and O_L(log N) word-count error. The orbit-law and discrepancy convergence also extend to the stated nonconstant integral polynomial weights on the ruler function."
+      "statement": "For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact limiting word-frequency formulas and fails simple normality in the defining radix. The formulas compute the frequencies relative to an oracle for the chain and give ordinary computability when the chain is computable. The ordinary reciprocal chain limit is atomless, has convergent extreme discrepancy strictly between zero and one, and has exact arbitrary-prefix counts with O_L(log N) word-count error for each fixed chain. The orbit-law and discrepancy convergence extend to the stated nonconstant integral polynomial weights on the ruler function.",
+      "evidence_level": "Lean-supported paper proof"
     },
     {
       "id": "TT-P45-386",
@@ -7552,10 +7556,1120 @@
       "id": "H-P45-CHAIN-BINARY-TWO",
       "kind": "hypothesis",
       "status": "established",
-      "label": "Written digit bias in the binary first-period-two chain",
-      "statement": "Candidate L v2 proves the additional binary a₁ = 2 case with the one-frequency at least 1/2+37/(225a₅).",
+      "label": "Kernel-verified binary first-period-two bias",
+      "statement": "Lean proves that in binary with a₀ = 2 the ones frequency through a_(4+4m) is at least 1/2+37/(225a₄) for every m ≥ 0.",
       "registry_ids": [
-        "GF-385"
+        "GF-384"
+      ],
+      "expansion_ids": [],
+      "benchmarks": []
+    },
+    {
+      "id": "TT-P46-402",
+      "kind": "transfer_theorem",
+      "label": "Restricted approximation forces more than squared-log unwrapped shifts",
+      "registry_ids": [
+        "GF-402"
+      ],
+      "benchmarks": [],
+      "statement": "Assume that for every ε > 0, the distance from 2ⁿ ln 2 to the nearest integer is greater than 2^(−εn) for all sufficiently large n. For the GF-348 two-tail wrap count U_N through N, U_N/(ln N)² tends to infinity.",
+      "evidence_level": "Conditional"
+    },
+    {
+      "id": "TT-P46-403",
+      "kind": "transfer_theorem",
+      "label": "Rational return predicates for prescribed words",
+      "registry_ids": [
+        "GF-403"
+      ],
+      "benchmarks": [],
+      "statement": "A rational enclosure classifies each proposed radix-b word start as hit, missed or unresolved at the boundary by the scaled integer floor range. For an irrational real with arbitrarily fine accessible rational enclosures, recurrence of a specified word on a specified phase is equivalent to certified hits at arbitrarily late starts. Signed rational residue guards give sufficient returns and controlled gaps between certified depths permit count interpolation.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-404",
+      "kind": "transfer_theorem",
+      "label": "Word counts from disjoint certified windows",
+      "registry_ids": [
+        "GF-404"
+      ],
+      "benchmarks": [],
+      "statement": "Counts of fully contained word starts in disjoint windows sum to a global lower bound. One such hit per window in an infinite disjoint family forces divergent word counts. Local frequency at least p, lower coverage at least ρ and a normalized boundary loss tending to zero imply lower word frequency at least ρp.",
+      "evidence_level": "Kernel-verified"
+    },
+    {
+      "id": "TT-P46-405",
+      "kind": "transfer_theorem",
+      "label": "Rational stationary certificates for digit lower frequency",
+      "registry_ids": [
+        "GF-405"
+      ],
+      "benchmarks": [],
+      "statement": "A rational pointwise certificate with nonnegative inequality multipliers and a telescoping coboundary forces its positive rational digit lower bound for stationary laws satisfying the rows. If the same rows hold asymptotically on an actual greedy orbit, the corresponding digit liminf satisfies the bound. There are exactly (b−1)ᵏ words of length k over b digits avoiding a given digit.",
+      "evidence_level": "Kernel-verified"
+    },
+    {
+      "id": "TT-P46-406",
+      "kind": "transfer_theorem",
+      "label": "Sharp rational duals for recurrence, digit mass and carry laws",
+      "registry_ids": [
+        "GF-406"
+      ],
+      "benchmarks": [],
+      "statement": "Given the stated stationary rows, rational duals give sharp lower bounds 1/8 for each binary staying pair, 1/12, 1/3 and 1/12 for the three ternary digits, and 1/5 for the output-one mass of the specified binary carry polytope. If the avoiding graph of a word family has only simple cyclic components, finite irrationality exponent forces a logarithmic lower count for the union, including binary 00 or 11 in π, e and ln 2.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-407",
+      "kind": "transfer_theorem",
+      "label": "Sharp mixed and extreme word counts for Euler cubes",
+      "registry_ids": [
+        "GF-407"
+      ],
+      "benchmarks": [
+        "BC-30"
+      ],
+      "statement": "For E_b = ∏ₙ≥1(1−b^(−n)), a nonextreme length-L word of E_b³ has (b^(−L)/r)√(2N) log_b √(2N)+O(√N) starts below N in each fixed residue class modulo r. In radix B = bʳ put F(N) = √(2rN) log_b √(2rN)/r. Each nonextreme width-w word has count B^(−w)F(N)+O(√N), and each constant extreme word has N/2−(1/2−B^(−w))F(N)+O(√N).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-408",
+      "kind": "transfer_theorem",
+      "label": "Euler product digit counts in every power of three",
+      "registry_ids": [
+        "GF-408"
+      ],
+      "benchmarks": [
+        "BC-28"
+      ],
+      "statement": "For BC-28, E₃ in radix 3ʳ, each nonextreme digit d has count (M_d/r)√(rN/6)+O_r(1), where M_d counts the two marker and two cut events across one period of r block indices. Positive M_d gives sharp gap order √N, and M_d = 0 gives at most finitely many initial hits. Each extreme digit has count N/2+O_r(√N).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-409",
+      "kind": "transfer_theorem",
+      "label": "Sharp prefixes of moments forcing a prescribed digit",
+      "registry_ids": [
+        "GF-409"
+      ],
+      "benchmarks": [],
+      "statement": "The minimum mass of a specified digit among laws matching the first k uniform digit-power moments equals the optimal rational polynomial minorant value. The first forcing orders are 2 in radix 3, 2 for endpoints and 3 for interior digits in radix 4, and 4, 6, 8, 8, 9 by distance from the edge in radix 10. Below the threshold a rational zero-mass law realizes the moments.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-410",
+      "kind": "transfer_theorem",
+      "label": "Affine missing-digit intersections and doubling in every base",
+      "registry_ids": [
+        "GF-410"
+      ],
+      "benchmarks": [],
+      "statement": "For a radix-b single-digit omission set and positive integer m with rational shift r, the reachable residual graph with arrows t ↦ bt−e+ma classifies strict and eventual affine intersections. Branching cyclic components characterize irrational points and give dimension log_b λ, with λ the largest reachable cyclic spectral radius. With doubling, irrational simultaneous omission is impossible exactly for every ternary digit and the two interior quaternary digits.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-411",
+      "kind": "transfer_theorem",
+      "label": "Exact finite carry-graph exclusion censuses",
+      "registry_ids": [
+        "GF-411"
+      ],
+      "benchmarks": [],
+      "statement": "Exact finite graphs classify the stated ternary and quaternary cases for 2 ≤ m ≤ 30, the binary same-pair exclusions at m = 3, the stated decimal cases for 2 ≤ m ≤ 8, and the 56 strict real middle-third intersections with 1 ≤ m ≤ 8 and shifts −1/2, −1/3, −1/4, 0, 1/4, 1/3, 1/2.",
+      "evidence_level": "Finite certificate"
+    },
+    {
+      "id": "TT-P46-412",
+      "kind": "transfer_theorem",
+      "label": "Digit-change transfer under localized carries",
+      "registry_ids": [
+        "GF-412"
+      ],
+      "benchmarks": [],
+      "statement": "A change at one digit can affect at most L length-L word starts. Carry absorbers protect entire word windows, and the clipped-run bound controls how a sparse addend can change a normal core. The sharp changed-position costs to kill a digit in a normal radix-b stream for b ≥ 3, or binary 00 or 11 in a normal binary stream, are 1/b and 1/6 respectively.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-413",
+      "kind": "transfer_theorem",
+      "label": "Quantitative transfer from guarded rational orbit windows",
+      "registry_ids": [
+        "GF-413"
+      ],
+      "benchmarks": [],
+      "statement": "Clipped disjoint windows transfer word counts after exact seam and directional carry charges. For a fixed prime support coprime to radix B, a consecutive length-M segment of multiplication by B modulo Q has uniform interval-count error O(M/Q+√Q(1+log Q)²), uniformly in the prime-power exponents and starting unit. The general completion theorem separates cycle bias from incomplete-cycle error and treats exceptional factors on time progressions.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-414",
+      "kind": "transfer_theorem",
+      "label": "Exact pre-clearing Stoneham residues and aggregate digit tests",
+      "registry_ids": [
+        "GF-414"
+      ],
+      "benchmarks": [
+        "BC-49"
+      ],
+      "statement": "For α(2,3) in radices 20 and 40 and α(3,5) in radix 6 the kth pre-clearing gap has exact greedy word counts from the rational section for each fixed width and all sufficiently large k. At shift n its denominator is cᵏb^(max(cᵏ−pn,0)) for B = bᵖr. The transient CRT law and clipped gap counts give a necessary and sufficient uniform gap-prefix digit test for simple normality and upper bounds for nonconstant words. Both simple normality and full normality are equivalent to the respective uniform gap-prefix tests at each fixed digit or each fixed word.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-415",
+      "kind": "transfer_theorem",
+      "label": "Joint Stoneham word laws on synchronous cleared windows",
+      "registry_ids": [
+        "GF-415"
+      ],
+      "benchmarks": [
+        "BC-49"
+      ],
+      "statement": "For coprime b,c,q ≥ 2 in the sense that gcd(b,q) = gcd(bq,c) = 1, and distinct B_i = qb^(p_i) with increasing positive p_i, the common same-level cleared windows have positive lower density exactly when the largest B_i is less than b^(cp₁). Simultaneous phases are product uniform on the common windows of positive limiting length, including clipped prefixes and the stated mixed-level intersections. Write A = 1/p₁, θ = log_(B_r)b and C = cθ. The exact same-level lower and upper densities are max(C−A,0)/((c−1)A) and max(C−A,0)/((c−1)θ).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-416",
+      "kind": "transfer_theorem",
+      "label": "Ternary Stoneham pair recurrence from shift separation",
+      "registry_ids": [
+        "GF-416"
+      ],
+      "benchmarks": [
+        "BC-49"
+      ],
+      "statement": "In the actual and stitched ternary α(2,3), every pair family whose avoidance graph has only simple cyclic strongly connected components has count divided by ln N tending to infinity. Every fixed relative window then contains an unbounded number of hits. This includes both GF-364 pair-defect families and the digit changes, and gives N(1−D_N)/ln N tending to infinity for the actual ternary orbit.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-417",
+      "kind": "transfer_theorem",
+      "label": "Logarithmic word-count transfer for the ternary Stoneham stitch",
+      "registry_ids": [
+        "GF-417"
+      ],
+      "benchmarks": [
+        "BC-49"
+      ],
+      "statement": "For each fixed ternary word other than 0ᴸ and 2ᴸ, the actual and stitched α(2,3) prefix counts differ by O_L(1+ln N). For the two extreme words the differences are respectively +Z(N) and −Z(N) to the same precision, where Z(N) counts clipped switched suffix sites from 2 to 0.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-418",
+      "kind": "transfer_theorem",
+      "label": "Pre-clearing Stoneham digit changes in macroscopic subwindows",
+      "registry_ids": [
+        "GF-418"
+      ],
+      "benchmarks": [
+        "BC-49"
+      ],
+      "statement": "In each pre-clearing gap for (b,c,B) = (2,3,20), (2,3,40) or (3,5,6), the number of changing pairs fully contained in any subinterval of length at least δcᵏ tends uniformly to infinity for fixed δ > 0. The same holds for pair families whose avoiding graph has only simple cyclic components.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-419",
+      "kind": "transfer_theorem",
+      "label": "Corrected binary logarithm means and simultaneous radix boxes",
+      "registry_ids": [
+        "GF-419"
+      ],
+      "benchmarks": [],
+      "statement": "The unnormalized corrected binary wrap sum equals the popcount of the indicated N-bit prefix plus u_(N+1)−u₁ minus the sum of the N positive tails. The endpoint term has absolute value at most one and the total tail is O(log N). A common scaled rational box for ln 2 gives both its binary and ternary prefix floor ranges by integer division. An interior union of width-w cylinders has at most w ambiguous starts under the stated box width, and binary transitions have at most one.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-420",
+      "kind": "transfer_theorem",
+      "label": "Bounded-denominator logarithm reset packets and signed seams",
+      "registry_ids": [
+        "GF-420"
+      ],
+      "benchmarks": [],
+      "statement": "Native binary and ternary logarithms admit fixed rational weights on packet tags, with explicit positive coefficient coverage and whole-layer primary-prime reset intervals. The binary construction with clock 1105 gives simultaneous resets at 5, 13 and 17. Exact digit-sum and word seams express the arithmetic effect of adding the complement.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-421",
+      "kind": "transfer_theorem",
+      "label": "Seven certificate tests and their required depth coverage",
+      "registry_ids": [
+        "GF-421"
+      ],
+      "benchmarks": [],
+      "statement": "Guarded certificates supply distinct tests for infinite occurrence, positive lower count, positive lower frequency, strict upper discrepancy, first-order normality, higher-order normality and nonnormality. The stated interpolation bounds distinguish arbitrarily late hits, eventual coverage, bounded depth ratios, depth ratios tending to one and unbounded excursion depths.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-422",
+      "kind": "transfer_theorem",
+      "label": "Arithmetic lifts of finite order and an explicit integer family",
+      "registry_ids": [
+        "GF-422"
+      ],
+      "benchmarks": [],
+      "statement": "For every b ≥ 2 and 1 ≤ k < K, rational-affine and rational-polynomial maps of the stated kind lift exact order k to K on constructed irrational inputs. Cyclic congruences modulo bᴸ−1 test integer multipliers at fixed templates. In binary, an explicit integer multiplier lifts order one to K for every K ≥ 2 using length L = 3·2ᴷ.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-423",
+      "kind": "transfer_theorem",
+      "label": "Higher-order rational corridors for factorial denominators",
+      "registry_ids": [
+        "GF-423"
+      ],
+      "benchmarks": [],
+      "statement": "For Erdős #68, higher-order expansion in reciprocal factorial powers extends the rational lattice corridor at a fixed shifted head. Rationality forces eventual successful admissible cuts, and nested successful cuts with the stated vanishing radii and lattice spacing imply rationality. Wilson's theorem gives simultaneous unique protected primes within literal blocks.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-424",
+      "kind": "transfer_theorem",
+      "label": "Recovering bounded factorial shifts from the sum",
+      "registry_ids": [
+        "GF-424"
+      ],
+      "benchmarks": [],
+      "statement": "For bounded admissible integer shifts s_n, the real ∑ₙ≥2 1/(n!+s_n) is computable exactly when the shifts are computable. With the bound and a sufficiently long finite prefix, the real uniformly computes the remaining shifts. A noncomputable shift sequence therefore gives a transcendental sum.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-425",
+      "kind": "transfer_theorem",
+      "label": "Transcendence for strict Lambert chains and sparse supports",
+      "registry_ids": [
+        "GF-425"
+      ],
+      "benchmarks": [],
+      "statement": "For increasing exponents aₖ and D_K = lcm of b^(aₖ)−1 through K, the Lambert sum is transcendental if b^(a_K₊₁) exceeds D_K^(2+η) infinitely often for some η > 0. Every strict divisibility-chain value is transcendental, including eventually ratio-two chains.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-426",
+      "kind": "transfer_theorem",
+      "label": "Limit laws for reciprocal-summable Lambert supports",
+      "registry_ids": [
+        "GF-426"
+      ],
+      "benchmarks": [],
+      "statement": "For positive exponents A with ∑(1/a) finite, the reciprocal Lambert orbit converges weakly to a nonuniform law obtained from Haar measure on the inverse limit of the exponent periods. If liminf m_Kσ_K = 0, where m_K = ⌈log_b D_K⌉ and σ_K is the reciprocal mass beyond K, the law is atomless and cylinder limits and a discrepancy in (0,1) follow.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-427",
+      "kind": "transfer_theorem",
+      "label": "Short gaps and suffix arithmetic for ternary powers of two",
+      "registry_ids": [
+        "GF-427"
+      ],
+      "benchmarks": [],
+      "statement": "Every admissible exponent in Erdős #406 is even. A gap of two requires the lower power to have no adjacent ternary ones and the higher power to have even-length runs of ones. A gap of four is impossible for positive integers: the nonzero 3-adic multiplier-16 language begins with zeros and 110, followed by a concatenation of 10 and 110. At every fixed ternary suffix depth k, each allowed suffix with units digit 1 occurs on a full exponent residue class modulo 2·3^(k−1).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-428",
+      "kind": "transfer_theorem",
+      "label": "Mahler's Cantor question is ternary digit recurrence",
+      "registry_ids": [
+        "GF-428"
+      ],
+      "benchmarks": [],
+      "statement": "The absence of irrational algebraic numbers in the middle-thirds Cantor set is equivalent to infinite occurrence of each of the three ternary digits in every irrational algebraic real. The equivalence holds at each fixed algebraic degree at least two.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-429",
+      "kind": "transfer_theorem",
+      "label": "An elementary dyadic partition with an improved index deadline",
+      "registry_ids": [
+        "GF-429"
+      ],
+      "benchmarks": [],
+      "statement": "The positive integers can be partitioned into finite groups with dyadic sums of 1/(n2ⁿ) and maximal index M_N = O(N(log N)⁶(log log N)²) over groups meeting [1,N]. With P = 2²⁵⁵, R = 2ᴾ, B = bitlen(RN) and s = bitlen(B), the proof gives M_N ≤ RN max(R,2⁵⁵B⁶s²).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-430",
+      "kind": "transfer_theorem",
+      "label": "Ordered Lambert carry statistics and signed octal recoding",
+      "registry_ids": [
+        "GF-430"
+      ],
+      "benchmarks": [],
+      "statement": "Digit and carry means of the squarefree binary Lambert sum are linked by exact conservation, and ordered residue blocks give finite lower and upper estimates for the carry mean with a tail allowance. For the ordinary signed octal packet problem the stated individual sources admit exact signed recodings of lower listed price. A phase-two triple of distinct negative mark-one ordinary octal sources at one exponent needs an index at least 2⁵⁴/9. The recoding of −3 as 1−4 saves seven units on the stated infinite source family.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-431",
+      "kind": "transfer_theorem",
+      "label": "Finite-order tests and exact chamber laws for polynomial phases",
+      "registry_ids": [
+        "GF-431"
+      ],
+      "benchmarks": [],
+      "statement": "The residue multiplicity test gives uniformity through width 14 for the stated irrational-leading degree-nine ternary polynomial phases, and a width-20 marginal fails uniformity. Joint digit laws for the stated algebraic coefficients reduce to rational torus slices, and a one-parameter family has computable piecewise-polynomial cell frequencies.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-432",
+      "kind": "transfer_theorem",
+      "label": "Signed periodic Lambert limits and sharp binary period-two frequencies",
+      "registry_ids": [
+        "GF-432"
+      ],
+      "benchmarks": [],
+      "statement": "For signed integer layers c_j at periods a_j with ∑|c_j|/a_j finite, the weighted reciprocal Lambert orbit converges weakly to the stated Haar phase law. For binary strict chains with first period 2, the limiting one-frequency is strictly between 1/2 and 5/8. These are the exact infimum and supremum and neither is attained.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-433",
+      "kind": "transfer_theorem",
+      "label": "Exact binary theta order for stable cores of bounded order",
+      "registry_ids": [
+        "GF-433"
+      ],
+      "benchmarks": [],
+      "statement": "For the fixed undilated φ(−1/2), among GF-333 stable cores with multiplicative order of 2 dividing 180 or 84 the unique exact-order-two core is 90,040,545. Every other core in the two enumerated families has exact order one. Adjoining powers of two preserves the order.",
+      "evidence_level": "Finite certificate"
+    },
+    {
+      "id": "TT-P46-434",
+      "kind": "transfer_theorem",
+      "label": "Rational Markov discrepancy with subunit edge multipliers",
+      "registry_ids": [
+        "GF-434"
+      ],
+      "benchmarks": [],
+      "statement": "For a finite rational digit system with vanishing maximal cylinder mass and interior support, suppose every positive radix-scaled edge weight is an integral power of one rational q > 1 and the two extremal greedy paths have cycle products at least one. A finite rational policy computes the CDF deviation range and rational extremizers.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-435",
+      "kind": "transfer_theorem",
+      "label": "An exact octal Markov discrepancy of 23/56",
+      "registry_ids": [
+        "GF-435"
+      ],
+      "benchmarks": [],
+      "statement": "For octal Bernoulli digit weights (0,8,1,1,4,0,2,0)/16, the maximum of F(x)−x is 15/56 at 13/56 and the minimum is −1/7 at 1/7. Its CDF deviation range is 23/56.",
+      "evidence_level": "Finite certificate"
+    },
+    {
+      "id": "TT-P46-436",
+      "kind": "transfer_theorem",
+      "label": "Joint uniformity for mixed clocks on cap-two support",
+      "registry_ids": [
+        "GF-436"
+      ],
+      "benchmarks": [],
+      "statement": "For the GF-262 positive Bernoulli continued-fraction measure on digits 1 and 2, real analytic images linearly independent modulo constants have joint uniformity under radices with nondecreasing clocks of bounded multiplicity and at least linear growth. Each fixed nonzero normalized Weyl sum is almost surely O(N^(−1/2+ε)) for every ε > 0.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-437",
+      "kind": "transfer_theorem",
+      "label": "Sharp multiplier threshold for maximal discrepancy",
+      "registry_ids": [
+        "GF-437"
+      ],
+      "benchmarks": [],
+      "statement": "The least positive integer multiplier that can send an L-normal real to K_b is bᴸ−1. For any multiplier, split the fixed-phase preimage grid into cycles and solve the stated rational packing problem to obtain sharp small-radius concentration caps and an exact feasibility criterion for D⁺ = 1. At the least multiplier every maximizing subsequence forces the split-grid symbolic law and discrepancy of the source tending to 2/bᴸ.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-438",
+      "kind": "transfer_theorem",
+      "label": "Borel completeness of discrepancy thresholds in every radix",
+      "registry_ids": [
+        "GF-438"
+      ],
+      "benchmarks": [],
+      "statement": "On digit space and the canonical real interval, D⁺ < θ is Σ⁰₂-complete for 0 < θ ≤ 1 and D⁻ > θ is Σ⁰₂-complete for 0 ≤ θ < 1, with Π⁰₂-complete complements. Convergence to θ is Π⁰₃-complete for every θ ∈ [0,1], as is existence of a limit. The weak and equality limsup tests are Π⁰₃-complete for θ < 1 and their liminf counterparts for θ > 0.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-439",
+      "kind": "transfer_theorem",
+      "label": "Discrepancy limits on total digit-program indices",
+      "registry_ids": [
+        "GF-439"
+      ],
+      "benchmarks": [],
+      "statement": "In every radix and at every rational θ ∈ [0,1], convergence to θ has a Π⁰₃ trace and no Σ⁰₃ separator on valid total digit codes. For rational ρ ∈ [0,1), D⁺ is not uniformly limit-computable on {ρ,1}. For rational ρ ∈ (0,1), D⁻ is not uniformly limit-computable on {0,ρ}.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-440",
+      "kind": "transfer_theorem",
+      "label": "Zero-density modular Euler coefficients and a digit law",
+      "registry_ids": [
+        "GF-440"
+      ],
+      "benchmarks": [],
+      "statement": "For any prime p, nonnegative r,s and u,v ∈ {1,3}, the least-residue coefficients of E(q)^(upʳ+vpˢ) modulo p have zero-density nonzero support. Read directly as radix-p digits, these residues give limiting frequency one for each fixed all-zero word.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P46-441",
+      "kind": "transfer_theorem",
+      "label": "Fixed-support and bounded-period consequences of restricted exponent one",
+      "registry_ids": [
+        "GF-441"
+      ],
+      "benchmarks": [],
+      "statement": "Restricted exponent one in every fixed radix is equivalent to eventual approximation lower bounds q^(−1−ε) on every fixed finite prime support for all ε > 0. In a given radix, with the fixed cofactor estimates where needed, these bounds force every fixed bounded-period run to have length o of its start and give superlogarithmically many digit changes at all prefixes. Under the radix-b exponent-one premise, an error bound b^(−(1+ε)m) preserves the greedy depth-m prefix at every sufficiently large m.",
+      "evidence_level": "Conditional"
+    },
+    {
+      "id": "K-P46-EULER-E3",
+      "kind": "classical_constant",
+      "label": "Euler's product E₃",
+      "benchmarks": [
+        "BC-28"
+      ]
+    },
+    {
+      "id": "BA-185",
+      "kind": "barrier",
+      "label": "Soft digit statistics permit a missing symbol",
+      "registry_ids": [
+        "GF-403",
+        "GF-410"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-01",
+        "BC-08",
+        "BC-09",
+        "BC-16"
+      ],
+      "atlas_id": "BA-185",
+      "category": "information_limitation",
+      "target_property": "Recurrence of an individually specified digit or staying pair.",
+      "statement": "Every finite prefix admits transcendental extensions both with eventual omission and with recurrence of every word. A typical point of a missing-digit subshift can have maximal complexity there and finite irrationality exponent.",
+      "witness_or_bound": "Two allowed symbols give continuum many avoiding extensions. The exponent-two strengthening uses the named extremality theorem.",
+      "bypass_conditions": "Supply an estimate about the specified arithmetic orbit or digit.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-186",
+      "kind": "barrier",
+      "label": "Sum and difference sets fill the missing-digit hulls",
+      "registry_ids": [
+        "GF-410"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-186",
+      "category": "information_limitation",
+      "target_property": "Exclude simultaneous digit avoidance from additive set membership.",
+      "statement": "For every single omitted digit in base b ≥ 3 the sum and difference of its missing-digit Cantor set fill their convex hulls.",
+      "witness_or_bound": "For allowed minimum u and maximum v of the real Cantor set, the intervals are [2u,2v] and [u−v,v−u].",
+      "bypass_conditions": "Test the actual intersection fiber with the affine carry graph.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-187",
+      "kind": "barrier",
+      "label": "Remainder support density does not bound digit destruction",
+      "registry_ids": [
+        "GF-412"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-187",
+      "category": "transfer_counterexample",
+      "target_property": "Transfer digit recurrence from a core to its sum with a sparse addend.",
+      "statement": "A normal decimal core can lose all threes with support density 19/200, less than 1/10. A nonnormal core with positive lower nine-frequency can lose all nines with a zero-density addend.",
+      "witness_or_bound": "Use aligned 33 + 07 = 40, or insert one carry at the end of each run in 0 followed by 9ⁱ 0 1ⁱ for i ≥ 1.",
+      "bypass_conditions": "Use changed-position bounds or the localized carry and absorber assumptions.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-188",
+      "kind": "barrier",
+      "label": "Normal summands can have an arbitrary fractional sum",
+      "registry_ids": [
+        "GF-412",
+        "GF-413",
+        "GF-420"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-188",
+      "category": "transfer_counterexample",
+      "target_property": "Distribution of a sum of arithmetic or arbitrary digit streams.",
+      "statement": "For every real y, some pair of absolutely normal reals has sum congruent to y modulo one.",
+      "witness_or_bound": "Choose A in the intersection of the two full-measure normality sets for A and {y−A}.",
+      "bypass_conditions": "Prove joint laws, signed carry control or an exact merged approximation on the specified windows.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-189",
+      "kind": "barrier",
+      "label": "Short prefixes of uniform moments leave a digit absent",
+      "registry_ids": [
+        "GF-409"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-189",
+      "category": "information_limitation",
+      "target_property": "Positive lower frequency of a prescribed digit.",
+      "statement": "For k below the first forcing index, some rational digit law matches the first k uniform moments and omits the digit.",
+      "witness_or_bound": "For decimal digit 5 a rational witness matches the first eight moments. The separate powers 2 to 9 give a positive dual bound of 1/100.",
+      "bypass_conditions": "Use a certificate for the available moment rows. Prefix thresholds apply to prefixes only.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-190",
+      "kind": "barrier",
+      "label": "Complete rational cycles leave shorter visits undetermined",
+      "registry_ids": [
+        "GF-413",
+        "GF-414"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-49",
+        "BF-01"
+      ],
+      "atlas_id": "BA-190",
+      "category": "information_limitation",
+      "target_property": "A uniform hit or lower count on prescribed incomplete cyclic intervals.",
+      "statement": "With only the complete grid and its unordered hits specified, a shorter segment can avoid the target whenever its complement has enough residues.",
+      "witness_or_bound": "A full cycle with m hits gives at least m⌊M/P⌋ hits over M consecutive shifts of a known period P. Below one period this bound may vanish.",
+      "bypass_conditions": "Prove a cyclic hit-gap bound or an ordered incomplete-cycle estimate.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-191",
+      "kind": "barrier",
+      "label": "Cleared Stoneham phases forget the transient gap coordinate",
+      "registry_ids": [
+        "GF-414",
+        "GF-418"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-49",
+        "BF-01"
+      ],
+      "atlas_id": "BA-191",
+      "category": "information_limitation",
+      "target_property": "Uniform aggregate pre-clearing word or digit counts.",
+      "statement": "Different unit numerators with the same residual coordinate have identical entire cleared orbits and different possible transient words. An arbitrary fixed-width word or a macroscopic constant run can occur in the alternate transient data at an interior gap shift.",
+      "witness_or_bound": "The grid spacing of the unused coordinate is at most rad(b)/bᵉ with e = cᵏ−pn, exponentially small deep in the gap.",
+      "bypass_conditions": "Use the actual one-layer numerator and prove the clipped gap harmonic cancellation or uniform prefix count.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-192",
+      "kind": "barrier",
+      "label": "ST-10 separation alone permits permanent single-digit omission",
+      "registry_ids": [
+        "GF-364",
+        "GF-416",
+        "GF-417"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-49"
+      ],
+      "atlas_id": "BA-192",
+      "category": "information_limitation",
+      "target_property": "All specified ternary digits or pairs recurring, or strict ternary upper discrepancy.",
+      "statement": "Branching avoidance languages support irrationals satisfying the stated ST-10 separation family and avoiding the associated pairs. This includes omission of a ternary digit. Both defect counts growing superlogarithmically also permit lower density zero as a counting condition.",
+      "witness_or_bound": "Use a Perron Markov law on a branching component, with the cylinder decay and Borel–Cantelli bound. Square-index starts demonstrate the counting gap.",
+      "bypass_conditions": "Obtain ordered dyadic-segment estimates for the actual number and linear counts for both pair defects when targeting strict discrepancy.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-193",
+      "kind": "barrier",
+      "label": "Factorial block protection is weaker than corridor exclusion",
+      "registry_ids": [
+        "GF-423"
+      ],
+      "expansion_ids": [
+        "EA-02"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-193",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Exclude rationality for the literal reciprocal factorial-minus-one sum.",
+      "statement": "Block-level valuation protection need not be global. Even global residue information modulo P excludes no class when the scaled positive corridor has width larger than P.",
+      "witness_or_bound": "For the common denominator D and corridor width R, every residue class has a positive representative in (0,DR) when DR > P.",
+      "bypass_conditions": "Control competing global valuations and force a least positive residue at least DR at infinitely many cuts.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-194",
+      "kind": "barrier",
+      "label": "Bounded nonzero factorial shifts defeat termwise absorption",
+      "registry_ids": [
+        "GF-398",
+        "GF-424"
+      ],
+      "expansion_ids": [
+        "EA-02"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-194",
+      "category": "actual_restriction",
+      "target_property": "Use a termwise absorbing factorial cut for bounded nonzero shifts.",
+      "statement": "For fixed |s_N| ≤ C with s_N ≠ 0 and sufficiently large N, the part of N!+s_N supported on primes up through N divides |s_N|. The denominator has a prime factor larger than N and cannot divide N!.",
+      "witness_or_bound": "Small-prime valuations agree with those of s_N, and primes C < p ≤ N divide N! but not N!+s_N.",
+      "bypass_conditions": "Study reduced denominators of sums with cancellations, or allow zero shifts on the required cut schedule.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-195",
+      "kind": "barrier",
+      "label": "Fixed ternary suffixes and arbitrary dyadic residues coexist",
+      "registry_ids": [
+        "GF-427"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-195",
+      "category": "information_limitation",
+      "target_property": "Finiteness of exponents in Erdős #406.",
+      "statement": "Every admissible suffix with units digit one occurs along a full power-of-two exponent class at its depth. Every finite admissible ternary suffix is also extendible to a positive integer in any prescribed class modulo 2ʳ for r ≥ 3.",
+      "witness_or_bound": "At most eight isolated additional ternary ones suffice and can be placed arbitrarily high, preserving nonadjacency when present.",
+      "bypass_conditions": "Use growing depth with global constraints from equality to the power of two.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-196",
+      "kind": "barrier",
+      "label": "Reused one-colour helper banks collide across stages",
+      "registry_ids": [
+        "GF-429"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-196",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Disjoint full helper banks for the constructive dyadic partition.",
+      "statement": "At one ordinary prime-power label, stages at distance h sharing a bank prime have overlapping full offers exactly when 2^(hP) ≤ r. A cyclic rotation of C nonempty colours makes the full banks disjoint exactly when CP > ⌊log₂ r⌋.",
+      "witness_or_bound": "At consecutive stages, the duplicate helper has indices F_i k R and F_(i+1)k as soon as r ≥ R = 2ᴾ.",
+      "bypass_conditions": "Rotate the balanced bank colours or change the offer schedule.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-197",
+      "kind": "barrier",
+      "label": "All-radix strict discrepancy gaps require the second Borel level",
+      "registry_ids": [
+        "GF-438"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-197",
+      "category": "information_limitation",
+      "target_property": "Recognition of a nontrivial strict upper or lower discrepancy gap.",
+      "statement": "D⁺ < θ for 0 < θ ≤ 1 and D⁻ > θ for 0 ≤ θ < 1 are Σ⁰₂-complete in every radix.",
+      "witness_or_bound": "Continuous finite-firing reductions give the claimed completeness, extending the binary scope of BA-181.",
+      "bypass_conditions": "Restrict the domain or use the corresponding second-level Borel class.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-198",
+      "kind": "barrier",
+      "label": "Every discrepancy limit level requires the third Borel level",
+      "registry_ids": [
+        "GF-438",
+        "GF-439"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-198",
+      "category": "information_limitation",
+      "target_property": "Lower-complexity recognition of convergence to a prescribed discrepancy.",
+      "statement": "Convergence to every θ in [0,1] and existence of the discrepancy limit are Π⁰₃-complete in every radix. The corresponding rational-limit predicates on total digit codes have no Σ⁰₃ separator.",
+      "witness_or_bound": "Row-finiteness reductions yield separated excursion levels. Normality and maximal discrepancy are the endpoint convergence cases.",
+      "bypass_conditions": "Restrict the input class or use stronger descriptive or oracle information.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-199",
+      "kind": "barrier",
+      "label": "Two-value discrepancy promises prevent limit computation in every radix",
+      "registry_ids": [
+        "GF-439"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-199",
+      "category": "information_limitation",
+      "target_property": "Uniform limit approximation of D⁺ or D⁻ on valid total digit programs.",
+      "statement": "In every base, uniform limit approximation fails for D⁺ on {ρ,1}, rational ρ ∈ [0,1), and for D⁻ on {0,ρ}, rational ρ ∈ (0,1).",
+      "witness_or_bound": "Threshold separation would make the finite-enumeration predicate decidable in the limit.",
+      "bypass_conditions": "Use stronger effective information or restrict the promise to a suitable subfamily.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-200",
+      "kind": "barrier",
+      "label": "Multipliers below bᴸ−1 cannot reach maximal discrepancy",
+      "registry_ids": [
+        "GF-437"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-200",
+      "category": "actual_restriction",
+      "target_property": "Map an L-normal real into K_b by integer multiplication.",
+      "statement": "For 1 ≤ m < bᴸ−1 the split-grid caps force a uniform upper discrepancy bound strictly below one over L-normal inputs.",
+      "witness_or_bound": "After removing the radix-supported factor the grid size d is below bᴸ−1 and its largest packing cap is (d+1)/bᴸ.",
+      "bypass_conditions": "Use a multiplier passing the exact grid-feasibility test. The minimum is bᴸ−1.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-201",
+      "kind": "barrier",
+      "label": "Exponent-one run bounds permit maximal upper discrepancy",
+      "registry_ids": [
+        "GF-401",
+        "GF-402",
+        "GF-441"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-201",
+      "category": "information_limitation",
+      "target_property": "Infer positive transition or unwrapped density from the dyadic restricted exponent.",
+      "statement": "A binary irrational with run blocks 0^(k²)1^(k²) has dyadic restricted exponent one, maximal upper discrepancy and sublinear unwrapped mass in the stated endpoint model.",
+      "witness_or_bound": "Runs have length O(k²) at start Θ(k³), and all but O(log k) sites per run are wrapped at the model scales.",
+      "bypass_conditions": "Prove linear-scale digit or tail-dependent recurrence for the actual orbit.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-202",
+      "kind": "barrier",
+      "label": "Positive logarithm cutoffs need almost full seed depth",
+      "registry_ids": [
+        "GF-419",
+        "GF-420"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-202",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Small absolute scaled error near prefix depth N.",
+      "statement": "The first omitted admissible seed is within a bounded distance of cutoff S and already contributes a scaled term of order b^(N−S)/S.",
+      "witness_or_bound": "Small absolute scaled error in this model needs S ≥ N−O(log N).",
+      "bypass_conditions": "Prove a modular omitted-phase estimate or use a different representation.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-203",
+      "kind": "barrier",
+      "label": "Guarded post-clearing windows permit very few transitions",
+      "registry_ids": [
+        "GF-403",
+        "GF-421"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-203",
+      "category": "information_limitation",
+      "target_property": "A growing transition count inside a certified window.",
+      "statement": "There are certified windows of length proportional to an unbounded period with a bounded transition count even without the complementary orbit phase.",
+      "witness_or_bound": "Use 1/(2ʳ−1) for odd r and its word 0^(r−1)1. Small irrational perturbations preserve the window.",
+      "bypass_conditions": "Prove an arithmetic visit bound for the actual numerator and window.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-204",
+      "kind": "barrier",
+      "label": "Exact chain frequencies may be noncomputable",
+      "registry_ids": [
+        "GF-385",
+        "GF-432"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-204",
+      "category": "information_limitation",
+      "target_property": "Compute limiting strict-chain word frequencies without effective chain input.",
+      "statement": "Some binary strict divisibility chains have noncomputable one-frequency, despite the exact identities and uniform layer error modulus.",
+      "witness_or_bound": "Start with 3,6 and branch at successive even stages by doubling or quadrupling, then take the stated large padding layer. Frequency intervals for the two branches are disjoint, giving uncountably many values.",
+      "bypass_conditions": "Supply effective access to the chain for the uniform relative algorithm.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-205",
+      "kind": "barrier",
+      "label": "Affine strict exclusion may permit eventual simultaneous avoidance",
+      "registry_ids": [
+        "GF-410",
+        "GF-411"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-205",
+      "category": "transfer_counterexample",
+      "target_property": "Transfer strict Cantor intersection exclusion to eventual tails.",
+      "statement": "The middle-third intersection with real shift 1/3 is rational-only, yet the eventual avoidance set has full Cantor dimension because the phase reaches zero.",
+      "witness_or_bound": "For m = 1 and r = 1/3 the forward phase is zero after one step.",
+      "bypass_conditions": "Use every reachable rational shift phase with the appropriate fractional-part carry.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-206",
+      "kind": "barrier",
+      "label": "Cap-two field normality leaves Mahler's algebraic intersection",
+      "registry_ids": [
+        "GF-101",
+        "GF-428"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-01",
+        "BF-22"
+      ],
+      "atlas_id": "BA-206",
+      "category": "equivalence_reformulation",
+      "target_property": "Exclude all irrational algebraic points of the middle-thirds Cantor set.",
+      "statement": "The GF-101 field F satisfies F ∩ C = ℝ_alg ∩ C. Thus showing that F ∩ C contains only rational points is equivalent to Mahler's original question.",
+      "witness_or_bound": "Every real closed subfield of ℝ contains ℝ_alg, and absolutely normal elements have ternary digit one.",
+      "bypass_conditions": "Prove an algebraic digit-occurrence or separation statement for the right-hand intersection.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-207",
+      "kind": "barrier",
+      "label": "Single-axis logarithm reset packets retain off-axis poles",
+      "registry_ids": [
+        "GF-397",
+        "GF-420"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-207",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Control the complete rational aggregate using reset-packet coverage.",
+      "statement": "The explicit packet resets control their designated primes, while an off-axis prime seed can give a pole at startup.",
+      "witness_or_bound": "A prime seed m introduces its own m-pole before further terms can cancel it.",
+      "bypass_conditions": "Supply off-axis cancellation and actual signed phase seam or joint bounds.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-208",
+      "kind": "barrier",
+      "label": "Finite enclosures leave extreme word boundaries shared",
+      "registry_ids": [
+        "GF-403",
+        "GF-419"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-208",
+      "category": "information_limitation",
+      "target_property": "Automatically certify every start from an arbitrarily narrow common enclosure.",
+      "statement": "An extreme cylinder boundary can be shared at all prefix shifts and cause an unbounded ambiguity count.",
+      "witness_or_bound": "A binary rational enclosure about zero of width below 2^(−N−1) can leave all N starts of 00 ambiguous.",
+      "bypass_conditions": "Split at the shared boundary or prove a signed error margin.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-209",
+      "kind": "barrier",
+      "label": "Larger multipliers need not pass the concentration test",
+      "registry_ids": [
+        "GF-437"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-209",
+      "category": "actual_restriction",
+      "target_property": "Infer membership of a multiplied L-normal input in K_b from multiplier size alone.",
+      "statement": "In binary at L = 3 the exact grid caps at multipliers 11 and 13 are 3/4 and 7/8, while 7 and 17 pass the test.",
+      "witness_or_bound": "The primitive-root prime case has one nonzero grid cycle, fixing its common per-state weight.",
+      "bypass_conditions": "Check the exact rational grid packing for the chosen multiplier.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-210",
+      "kind": "barrier",
+      "label": "Aligned power-radix absence leaves other phases unrestricted",
+      "registry_ids": [
+        "GF-403",
+        "GF-412"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-210",
+      "category": "transfer_counterexample",
+      "target_property": "Infer overlapping recurrence or absence from one alignment.",
+      "statement": "An aligned bᵏ digit only tracks starts in one residue class modulo k. The full overlapping word law needs the sum over all k offsets.",
+      "witness_or_bound": "A width-L source word at offset j can meet ⌈(j+L)/k⌉ grouped digits, which can exceed two.",
+      "bypass_conditions": "Use the full phase decomposition and the appropriate bounded prefix end loss.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-211",
+      "kind": "barrier",
+      "label": "Exact bounded-order source marginals omit multiplier carry information",
+      "registry_ids": [
+        "GF-422"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-211",
+      "category": "information_limitation",
+      "target_property": "Certify a proposed higher exact order after applying an integer or affine multiplier.",
+      "statement": "The image extension equations involve source words jointly with their carry paths and any rational forcing phase. Source marginals alone leave those joint weights unspecified.",
+      "witness_or_bound": "The image digit is m d_(n+1)+c_(n+1)−bc_n with carry c_n from the fractional orbit. The endpoint constraints have (b−1)²b^(j−2) independent rows at extension j.",
+      "bypass_conditions": "Establish the joint projections used by the image endpoint equations.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-212",
+      "kind": "barrier",
+      "label": "Fixed protected poles leave the location of a late cylinder free",
+      "registry_ids": [
+        "GF-403"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-08",
+        "BC-09",
+        "BC-16"
+      ],
+      "atlas_id": "BA-212",
+      "category": "information_limitation",
+      "target_property": "Exclude omission using only pole location or numerator-unit protection.",
+      "statement": "Every open interval contains such protected rationals for all sufficiently large denominator exponents. A nonzero determinant only controls separation between rival rationals.",
+      "witness_or_bound": "Numerators in a fixed nonzero class modulo p give spacing p^(1−h) at denominator pʰ.",
+      "bypass_conditions": "Prove a feasible-prefix bound or an actual interval location or orbit estimate.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-213",
+      "kind": "barrier",
+      "label": "Linear lower count permits unbounded waiting gaps",
+      "registry_ids": [
+        "GF-403",
+        "GF-421"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "atlas_id": "BA-213",
+      "category": "information_limitation",
+      "target_property": "Syndetic occurrence of a chosen digit or word.",
+      "statement": "An eventual linear lower prefix count for a digit can hold while its waiting gaps grow without bound.",
+      "witness_or_bound": "Insert zero runs of length k between one runs of length k². The ones have density one and unbounded gaps.",
+      "bypass_conditions": "Bound counts uniformly on moving windows at fixed length when claiming syndeticity.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-214",
+      "kind": "barrier",
+      "label": "The prescribed octal triple requires a large source index",
+      "registry_ids": [
+        "GF-295",
+        "GF-430"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-39",
+        "BF-26"
+      ],
+      "atlas_id": "BA-214",
+      "category": "actual_restriction",
+      "target_property": "Realize the complete GF-295 phase-two packet on actual nearby octal sources.",
+      "statement": "A phase-two triple of distinct negative mark-one sources at a common exponent needs an index at least 2⁵⁴/9 for the ordinary signed series. The squarefree analogue needs at least 4 times the product of the first 25 odd primes.",
+      "witness_or_bound": "Successive valuations are at least twelve apart, and the largest is at least 26. The squarefree cutoff is 465724728716994721800126633761014726140.",
+      "bypass_conditions": "Prove actual correlations of consecutive source valuations above the cutoff.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-215",
+      "kind": "barrier",
+      "label": "Restricted exponent one excludes better-than-inverse smooth approximants",
+      "registry_ids": [
+        "GF-441"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-08",
+        "BC-09"
+      ],
+      "atlas_id": "BA-215",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Construct arbitrarily precise rational models with excess precision over denominator size.",
+      "statement": "If the fixed-support exponent-one bound holds for x, every infinite sequence with q tending to infinity and error at most q^(−1−δ), δ > 0, eventually uses a prime beyond each fixed bound.",
+      "witness_or_bound": "For fixed-support error b^(−M), the admissible depth is at most (1+o(1))log_b q along such a sequence.",
+      "bypass_conditions": "Vary the prime support or use the permitted precision regime. The named-constant hypothesis stays Conditional.",
+      "evidence_level": "Conditional"
+    },
+    {
+      "id": "H-P46-HEXAGON-LN2",
+      "kind": "hypothesis",
+      "status": "open",
+      "label": "Verify the binary restricted exponent-one bound for ln 2 independently of the cited external preprint.",
+      "statement": "Verify the binary restricted exponent-one bound for ln 2 independently of the cited external preprint.",
+      "registry_ids": [
+        "GF-402",
+        "GF-441"
+      ],
+      "expansion_ids": [],
+      "benchmarks": []
+    },
+    {
+      "id": "H-P46-LATE-RETURNS",
+      "kind": "hypothesis",
+      "status": "open",
+      "label": "Prove the target-specific arbitrarily late guarded return in the prescribed radix, word and phase for the chosen named constant.",
+      "statement": "Prove the target-specific arbitrarily late guarded return in the prescribed radix, word and phase for the chosen named constant.",
+      "registry_ids": [
+        "GF-403",
+        "GF-421"
+      ],
+      "expansion_ids": [],
+      "benchmarks": []
+    },
+    {
+      "id": "H-P46-GAP-DIGITS",
+      "kind": "hypothesis",
+      "status": "open",
+      "label": "Prove the normalized maximal clipped-gap one-digit imbalance tends to zero in the specified observation radix.",
+      "statement": "Prove the normalized maximal clipped-gap one-digit imbalance tends to zero in the specified observation radix.",
+      "registry_ids": [
+        "GF-414",
+        "GF-418"
+      ],
+      "expansion_ids": [],
+      "benchmarks": []
+    },
+    {
+      "id": "H-P46-GAP-WORDS",
+      "kind": "hypothesis",
+      "status": "open",
+      "label": "Prove the normalized maximal clipped-gap imbalance tends to zero at every fixed word width in the specified observation radix.",
+      "statement": "Prove the normalized maximal clipped-gap imbalance tends to zero at every fixed word width in the specified observation radix.",
+      "registry_ids": [
+        "GF-414",
+        "GF-418"
       ],
       "expansion_ids": [],
       "benchmarks": []
@@ -16870,7 +17984,7 @@
       "required_hypotheses": [],
       "missing_hypotheses": [],
       "status": "established",
-      "evidence_level": "Paper proof",
+      "evidence_level": "Lean-supported paper proof",
       "description": "For the radices 5·2ᵖ with p ≥ 2, the theorem gives a strict upper bound with a power-saving error."
     },
     {
@@ -16929,16 +18043,13 @@
       "edge_type": "sufficient_implication",
       "property": "simple_nonnormality",
       "source_ids": [
-        "GF-384",
-        "GF-385"
+        "GF-384"
       ],
-      "required_hypotheses": [
-        "H-P45-CHAIN-BINARY-TWO"
-      ],
+      "required_hypotheses": [],
       "missing_hypotheses": [],
       "status": "established",
-      "evidence_level": "Lean-supported paper proof",
-      "description": "The kernel covers the other cases and the binary first-period-two case uses a written deduction."
+      "evidence_level": "Kernel-verified",
+      "description": "Lean proves simple nonnormality for every strict chain with first period at least two, including the binary first-period-two case."
     },
     {
       "id": "E-0558",
@@ -17481,6 +18592,746 @@
       "evidence_level": "Paper proof",
       "description": "Radix shifts preserve finite digit order",
       "blocked_property": "Increasing a finite exact digit order by an arithmetic map."
+    },
+    {
+      "id": "E-0590",
+      "source": "BA-185",
+      "target": "TT-P46-403",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-403",
+        "GF-410",
+        "BA-185"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Soft digit statistics permit a missing symbol",
+      "blocked_property": "Recurrence of an individually specified digit or staying pair."
+    },
+    {
+      "id": "E-0591",
+      "source": "BA-186",
+      "target": "TT-P46-410",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-410",
+        "BA-186"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Sum and difference sets fill the missing-digit hulls",
+      "blocked_property": "Exclude simultaneous digit avoidance from additive set membership."
+    },
+    {
+      "id": "E-0592",
+      "source": "BA-187",
+      "target": "TT-P46-412",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-412",
+        "BA-187"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Remainder support density does not bound digit destruction",
+      "blocked_property": "Transfer digit recurrence from a core to its sum with a sparse addend."
+    },
+    {
+      "id": "E-0593",
+      "source": "BA-188",
+      "target": "TT-P46-413",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-412",
+        "GF-413",
+        "GF-420",
+        "BA-188"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Normal summands can have an arbitrary fractional sum",
+      "blocked_property": "Distribution of a sum of arithmetic or arbitrary digit streams."
+    },
+    {
+      "id": "E-0594",
+      "source": "BA-189",
+      "target": "TT-P46-409",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-409",
+        "BA-189"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Short prefixes of uniform moments leave a digit absent",
+      "blocked_property": "Positive lower frequency of a prescribed digit."
+    },
+    {
+      "id": "E-0595",
+      "source": "BA-190",
+      "target": "TT-P46-413",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-413",
+        "GF-414",
+        "BA-190"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Complete rational cycles leave shorter visits undetermined",
+      "blocked_property": "A uniform hit or lower count on prescribed incomplete cyclic intervals."
+    },
+    {
+      "id": "E-0596",
+      "source": "BA-191",
+      "target": "TT-P46-414",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-414",
+        "GF-418",
+        "BA-191"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Cleared Stoneham phases forget the transient gap coordinate",
+      "blocked_property": "Uniform aggregate pre-clearing word or digit counts."
+    },
+    {
+      "id": "E-0597",
+      "source": "BA-192",
+      "target": "TT-P46-416",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-364",
+        "GF-416",
+        "GF-417",
+        "BA-192"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "ST-10 separation alone permits permanent single-digit omission",
+      "blocked_property": "All specified ternary digits or pairs recurring, or strict ternary upper discrepancy."
+    },
+    {
+      "id": "E-0598",
+      "source": "BA-193",
+      "target": "TT-P46-423",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-423",
+        "BA-193"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Factorial block protection is weaker than corridor exclusion",
+      "blocked_property": "Exclude rationality for the literal reciprocal factorial-minus-one sum."
+    },
+    {
+      "id": "E-0599",
+      "source": "BA-194",
+      "target": "TT-P46-424",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-398",
+        "GF-424",
+        "BA-194"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Bounded nonzero factorial shifts defeat termwise absorption",
+      "blocked_property": "Use a termwise absorbing factorial cut for bounded nonzero shifts."
+    },
+    {
+      "id": "E-0600",
+      "source": "BA-195",
+      "target": "TT-P46-427",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-427",
+        "BA-195"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Fixed ternary suffixes and arbitrary dyadic residues coexist",
+      "blocked_property": "Finiteness of exponents in Erdős #406."
+    },
+    {
+      "id": "E-0601",
+      "source": "BA-196",
+      "target": "TT-P46-429",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-429",
+        "BA-196"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Reused one-colour helper banks collide across stages",
+      "blocked_property": "Disjoint full helper banks for the constructive dyadic partition."
+    },
+    {
+      "id": "E-0602",
+      "source": "BA-197",
+      "target": "TT-P46-438",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-438",
+        "BA-197"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "All-radix strict discrepancy gaps require the second Borel level",
+      "blocked_property": "Recognition of a nontrivial strict upper or lower discrepancy gap."
+    },
+    {
+      "id": "E-0603",
+      "source": "BA-198",
+      "target": "TT-P46-438",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-438",
+        "GF-439",
+        "BA-198"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Every discrepancy limit level requires the third Borel level",
+      "blocked_property": "Lower-complexity recognition of convergence to a prescribed discrepancy."
+    },
+    {
+      "id": "E-0604",
+      "source": "BA-199",
+      "target": "TT-P46-439",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-439",
+        "BA-199"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Two-value discrepancy promises prevent limit computation in every radix",
+      "blocked_property": "Uniform limit approximation of D⁺ or D⁻ on valid total digit programs."
+    },
+    {
+      "id": "E-0605",
+      "source": "BA-200",
+      "target": "TT-P46-437",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-437",
+        "BA-200"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Multipliers below bᴸ−1 cannot reach maximal discrepancy",
+      "blocked_property": "Map an L-normal real into K_b by integer multiplication."
+    },
+    {
+      "id": "E-0606",
+      "source": "BA-201",
+      "target": "TT-P46-441",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-401",
+        "GF-402",
+        "GF-441",
+        "BA-201"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Exponent-one run bounds permit maximal upper discrepancy",
+      "blocked_property": "Infer positive transition or unwrapped density from the dyadic restricted exponent."
+    },
+    {
+      "id": "E-0607",
+      "source": "BA-202",
+      "target": "TT-P46-419",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-419",
+        "GF-420",
+        "BA-202"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Positive logarithm cutoffs need almost full seed depth",
+      "blocked_property": "Small absolute scaled error near prefix depth N."
+    },
+    {
+      "id": "E-0608",
+      "source": "BA-203",
+      "target": "TT-P46-421",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-403",
+        "GF-421",
+        "BA-203"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Guarded post-clearing windows permit very few transitions",
+      "blocked_property": "A growing transition count inside a certified window."
+    },
+    {
+      "id": "E-0609",
+      "source": "BA-204",
+      "target": "TT-P45-385",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-385",
+        "GF-432",
+        "BA-204"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Exact chain frequencies may be noncomputable",
+      "blocked_property": "Compute limiting strict-chain word frequencies without effective chain input."
+    },
+    {
+      "id": "E-0610",
+      "source": "BA-205",
+      "target": "TT-P46-410",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-410",
+        "GF-411",
+        "BA-205"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Affine strict exclusion may permit eventual simultaneous avoidance",
+      "blocked_property": "Transfer strict Cantor intersection exclusion to eventual tails."
+    },
+    {
+      "id": "E-0611",
+      "source": "BA-206",
+      "target": "TT-P46-428",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-101",
+        "GF-428",
+        "BA-206"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Cap-two field normality leaves Mahler's algebraic intersection",
+      "blocked_property": "Exclude all irrational algebraic points of the middle-thirds Cantor set."
+    },
+    {
+      "id": "E-0612",
+      "source": "BA-207",
+      "target": "TT-P46-420",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-397",
+        "GF-420",
+        "BA-207"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Single-axis logarithm reset packets retain off-axis poles",
+      "blocked_property": "Control the complete rational aggregate using reset-packet coverage."
+    },
+    {
+      "id": "E-0613",
+      "source": "BA-208",
+      "target": "TT-P46-403",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-403",
+        "GF-419",
+        "BA-208"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Finite enclosures leave extreme word boundaries shared",
+      "blocked_property": "Automatically certify every start from an arbitrarily narrow common enclosure."
+    },
+    {
+      "id": "E-0614",
+      "source": "BA-209",
+      "target": "TT-P46-437",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-437",
+        "BA-209"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Larger multipliers need not pass the concentration test",
+      "blocked_property": "Infer membership of a multiplied L-normal input in K_b from multiplier size alone."
+    },
+    {
+      "id": "E-0615",
+      "source": "BA-210",
+      "target": "TT-P46-412",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-403",
+        "GF-412",
+        "BA-210"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Aligned power-radix absence leaves other phases unrestricted",
+      "blocked_property": "Infer overlapping recurrence or absence from one alignment."
+    },
+    {
+      "id": "E-0616",
+      "source": "BA-211",
+      "target": "TT-P46-422",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-422",
+        "BA-211"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Exact bounded-order source marginals omit multiplier carry information",
+      "blocked_property": "Certify a proposed higher exact order after applying an integer or affine multiplier."
+    },
+    {
+      "id": "E-0617",
+      "source": "BA-212",
+      "target": "TT-P46-403",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-403",
+        "BA-212"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Fixed protected poles leave the location of a late cylinder free",
+      "blocked_property": "Exclude omission using only pole location or numerator-unit protection."
+    },
+    {
+      "id": "E-0618",
+      "source": "BA-213",
+      "target": "TT-P46-421",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-403",
+        "GF-421",
+        "BA-213"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "Linear lower count permits unbounded waiting gaps",
+      "blocked_property": "Syndetic occurrence of a chosen digit or word."
+    },
+    {
+      "id": "E-0619",
+      "source": "BA-214",
+      "target": "TT-P46-430",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-295",
+        "GF-430",
+        "BA-214"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Paper proof",
+      "description": "The prescribed octal triple requires a large source index",
+      "blocked_property": "Realize the complete GF-295 phase-two packet on actual nearby octal sources."
+    },
+    {
+      "id": "E-0620",
+      "source": "BA-215",
+      "target": "TT-P46-441",
+      "property": "any",
+      "edge_type": "obstruction",
+      "source_ids": [
+        "GF-441",
+        "BA-215"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Conditional",
+      "description": "Restricted exponent one excludes better-than-inverse smooth approximants",
+      "blocked_property": "Construct arbitrarily precise rational models with excess precision over denominator size."
+    },
+    {
+      "id": "E-0621",
+      "source": "K-LN2",
+      "target": "TT-P46-402",
+      "edge_type": "conditional_implication",
+      "property": "effective_rate",
+      "source_ids": [
+        "GF-402"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-P46-HEXAGON-LN2"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "All-prefix unwrapped mass above the squared-logarithmic scale."
+    },
+    {
+      "id": "E-0622",
+      "source": "K-LN2",
+      "target": "TT-P46-403",
+      "edge_type": "conditional_implication",
+      "property": "any",
+      "source_ids": [
+        "GF-403"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-P46-LATE-RETURNS"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Recurrence by certified late returns for the specified logarithm word."
+    },
+    {
+      "id": "E-0623",
+      "source": "K-PI",
+      "target": "TT-P46-403",
+      "edge_type": "conditional_implication",
+      "property": "any",
+      "source_ids": [
+        "GF-403"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-P46-LATE-RETURNS"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Recurrence by certified late returns for the specified π word."
+    },
+    {
+      "id": "E-0624",
+      "source": "K-E",
+      "target": "TT-P46-403",
+      "edge_type": "conditional_implication",
+      "property": "any",
+      "source_ids": [
+        "GF-403"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-P46-LATE-RETURNS"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Recurrence by certified late returns for the specified e word."
+    },
+    {
+      "id": "E-0625",
+      "source": "EA-33",
+      "target": "TT-P46-416",
+      "edge_type": "sufficient_implication",
+      "property": "effective_rate",
+      "source_ids": [
+        "GF-416"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Superlogarithmic ternary counts for the proved pair families."
+    },
+    {
+      "id": "E-0626",
+      "source": "EA-33",
+      "target": "TT-P46-415",
+      "edge_type": "sufficient_implication",
+      "property": "joint_uniformity",
+      "source_ids": [
+        "GF-415"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Product uniformity on positive-length synchronous cleared windows."
+    },
+    {
+      "id": "E-0627",
+      "source": "EA-33",
+      "target": "TT-P46-414",
+      "edge_type": "conditional_implication",
+      "property": "normality",
+      "source_ids": [
+        "GF-414"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-P46-GAP-WORDS"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Normality at radix 20 or 40 requires the corresponding uniform clipped-gap word test."
+    },
+    {
+      "id": "E-0628",
+      "source": "EA-33",
+      "target": "TT-P46-414",
+      "edge_type": "conditional_implication",
+      "property": "simple_normality",
+      "source_ids": [
+        "GF-414"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [
+        "H-P46-GAP-DIGITS"
+      ],
+      "status": "route_gap",
+      "evidence_level": "Open",
+      "description": "Simple normality at radix 20 or 40 requires the corresponding uniform clipped-gap digit test."
+    },
+    {
+      "id": "E-0629",
+      "source": "K-EULER-CUBE",
+      "target": "TT-P46-407",
+      "edge_type": "sufficient_implication",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-407"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Mixed and extreme word laws for BC-30 and its aligned power radices."
+    },
+    {
+      "id": "E-0630",
+      "source": "K-P46-EULER-E3",
+      "target": "TT-P46-408",
+      "edge_type": "sufficient_implication",
+      "property": "word_frequency",
+      "source_ids": [
+        "GF-408"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Digit and gap laws for BC-28 in all ternary power radices."
+    },
+    {
+      "id": "E-0631",
+      "source": "EA-33",
+      "target": "TT-P46-417",
+      "edge_type": "sufficient_implication",
+      "property": "effective_rate",
+      "source_ids": [
+        "GF-417"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Logarithmic stitch errors and the signed extreme-word adjustment."
+    },
+    {
+      "id": "E-0632",
+      "source": "EA-33",
+      "target": "TT-P46-418",
+      "edge_type": "sufficient_implication",
+      "property": "effective_rate",
+      "source_ids": [
+        "GF-418"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Paper proof",
+      "description": "Unbounded changing-pair counts on macroscopic pre-clearing subwindows at radix 20 or 40."
     }
   ],
   "compositions": [

@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 581
-count_representation_synthesis = 162
-count_transfer_tool = 115
-count_cancellation_rationalization = 70
-count_limitation = 88
-count_target_constant = 141
+total = 621
+count_representation_synthesis = 170
+count_transfer_tool = 130
+count_cancellation_rationalization = 72
+count_limitation = 93
+count_target_constant = 151
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -2525,7 +2525,7 @@ reason = "D: Hybrid full and smooth growing logarithm heads. For the binary and 
 [[entry]]
 id = "GF-322"
 category = "target_constant"
-reason = "D: Strict binary upper discrepancy is equivalent to positive lower transition density. For any binary orbit, D⁺ < 1 holds exactly when the lower transition density is positive, equivalently when the lower mean of the distance to the nearest integer is positive. The same positivity can be tested through guarded rational windows of comparable successive lengths and negligible clearing."
+reason = "Strict binary upper discrepancy is equivalent to positive lower transition density. For every real x, strict binary upper discrepancy D⁺ < 1 is equivalent to positive lower density of overlapping digit changes. It is also equivalent to a positive lower mean of the distance of the doubling phases to the nearest integer. Guarded rational windows of comparable successive lengths with negligible clearing give the stated positivity test. Lean verifies the transition equivalence in both orientations; the nearest-integer and guarded-window equivalences are written deductions."
 
 [[entry]]
 id = "GF-323"
@@ -2735,12 +2735,12 @@ reason = "Exact ternary carry formula for the binary Stoneham number. At k ≥ 1
 [[entry]]
 id = "GF-364"
 category = "target_constant"
-reason = "Density-one ternary Stoneham reproduction and a two-pair test. Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior. Strict upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive, with D⁺ at most one minus the minimum of 1/30 and these two lower frequencies."
+reason = "Density-one ternary Stoneham reproduction and a two-pair test. Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior and limiting discrepancy extrema. For every real x, strict ternary upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive. Its D⁺ is at most one minus the minimum of 1/30 and those two lower frequencies. Lean verifies the exact ternary split, the general Hamming and pair theorems and the symbolic-stream transfer; the Stoneham-specific density-zero mismatch is a written deduction using ST-10."
 
 [[entry]]
 id = "GF-365"
 category = "target_constant"
-reason = "Power-saving discrepancy in cross-radix Stoneham windows. For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ."
+reason = "Power-saving discrepancy in cross-radix Stoneham windows. For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ. Lean proves the qualitative cleared-window interval theorem and the classical limsup discrepancy and lower word bounds; the all-prefix power saving and quantitative completion are written deductions."
 
 [[entry]]
 id = "GF-366"
@@ -2835,12 +2835,12 @@ reason = "Euler cube quotient orders and an Euler-square discrepancy rate. For t
 [[entry]]
 id = "GF-384"
 category = "representation_synthesis"
-reason = "Greedy Lambert reflection and kernel-verified simple nonnormality. For strictly increasing a with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁, the real Lambert sum Σⱼ≥0 1/(b^aⱼ−1) has the kernel greedy-prefix, zero-carry reflection and digit-recursion identities in radix b ≥ 2. The sum fails simple normality if b ≥ 3 or a₀ ≥ 3."
+reason = "Greedy Lambert reflection and kernel-verified simple nonnormality. Let b ≥ 2 and let a be strictly increasing with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁. The real sum Σⱼ≥0 1/(b^(aⱼ)−1) has the greedy-prefix, zero-carry reflection, digit-recursion and low-counter identities, and is simply nonnormal in radix b. In binary with a₀ = 2 its ones frequency through a_(4+4m) is at least 1/2+37/(225a₄) for every m ≥ 0. Lean verifies simple nonnormality for every strict chain, including the binary first-period-two case, with the indexed one-frequency prefix bound."
 
 [[entry]]
 id = "GF-385"
 category = "representation_synthesis"
-reason = "Strict-chain Lambert word laws and simple nonnormality in every radix. For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact computable word frequencies and fails simple normality in the defining radix. The ordinary reciprocal chain limit is atomless, has convergent positive extreme discrepancy strictly below one, and has exact arbitrary-prefix counts and O_L(log N) word-count error. The orbit-law and discrepancy convergence also extend to the stated nonconstant integral polynomial weights on the ruler function."
+reason = "Strict-chain Lambert word laws and simple nonnormality in every radix. For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact limiting word-frequency formulas and fails simple normality in the defining radix. The formulas compute the frequencies relative to an oracle for the chain and give ordinary computability when the chain is computable. The ordinary reciprocal chain limit is atomless, has convergent extreme discrepancy strictly between zero and one, and has exact arbitrary-prefix counts with O_L(log N) word-count error for each fixed chain. The orbit-law and discrepancy convergence extend to the stated nonconstant integral polynomial weights on the ruler function. The limiting word laws, discrepancy and arbitrary-prefix counts are written deductions from the GF-384 kernel identities."
 
 [[entry]]
 id = "GF-386"
@@ -2921,3 +2921,203 @@ reason = "Transfer mixing does not resolve a prescribed cylinder before its dept
 id = "GF-401"
 category = "limitation"
 reason = "Run-length constraints force only logarithmic transition order. If successive transition positions obey pᵢ₊₁ ≤ νpᵢ+C with ν > 1, then T(N) ≥ log_ν N−O(1). The word with ones only at powers of three satisfies such a bound with ν = 3, has Θ(log N) transitions and has maximal binary upper discrepancy."
+
+[[entry]]
+id = "GF-402"
+category = "transfer_tool"
+reason = "Restricted approximation forces more than squared-log unwrapped shifts. Assume that for every ε > 0, the distance from 2ⁿ ln 2 to the nearest integer is greater than 2^(−εn) for all sufficiently large n. For the GF-348 two-tail wrap count U_N through N, U_N/(ln N)² tends to infinity."
+
+[[entry]]
+id = "GF-403"
+category = "transfer_tool"
+reason = "Rational return predicates for prescribed words. A rational enclosure classifies each proposed radix-b word start as hit, missed or unresolved at the boundary by the scaled integer floor range. For an irrational real with arbitrarily fine accessible rational enclosures, recurrence of a specified word on a specified phase is equivalent to certified hits at arbitrarily late starts. Signed rational residue guards give sufficient returns and controlled gaps between certified depths permit count interpolation."
+
+[[entry]]
+id = "GF-404"
+category = "transfer_tool"
+reason = "Word counts from disjoint certified windows. Counts of fully contained word starts in disjoint windows sum to a global lower bound. One such hit per window in an infinite disjoint family forces divergent word counts. Local frequency at least p, lower coverage at least ρ and a normalized boundary loss tending to zero imply lower word frequency at least ρp."
+
+[[entry]]
+id = "GF-405"
+category = "transfer_tool"
+reason = "Rational stationary certificates for digit lower frequency. A rational pointwise certificate with nonnegative inequality multipliers and a telescoping coboundary forces its positive rational digit lower bound for stationary laws satisfying the rows. If the same rows hold asymptotically on an actual greedy orbit, the corresponding digit liminf satisfies the bound. There are exactly (b−1)ᵏ words of length k over b digits avoiding a given digit."
+
+[[entry]]
+id = "GF-406"
+category = "transfer_tool"
+reason = "Sharp rational duals for recurrence, digit mass and carry laws. Given the stated stationary rows, rational duals give sharp lower bounds 1/8 for each binary staying pair, 1/12, 1/3 and 1/12 for the three ternary digits, and 1/5 for the output-one mass of the specified binary carry polytope. If the avoiding graph of a word family has only simple cyclic components, finite irrationality exponent forces a logarithmic lower count for the union, including binary 00 or 11 in π, e and ln 2."
+
+[[entry]]
+id = "GF-407"
+category = "target_constant"
+reason = "Sharp mixed and extreme word counts for Euler cubes. For E_b = ∏ₙ≥1(1−b^(−n)), a nonextreme length-L word of E_b³ has (b^(−L)/r)√(2N) log_b √(2N)+O(√N) starts below N in each fixed residue class modulo r. In radix B = bʳ put F(N) = √(2rN) log_b √(2rN)/r. Each nonextreme width-w word has count B^(−w)F(N)+O(√N), and each constant extreme word has N/2−(1/2−B^(−w))F(N)+O(√N)."
+
+[[entry]]
+id = "GF-408"
+category = "target_constant"
+reason = "Euler product digit counts in every power of three. For BC-28, E₃ in radix 3ʳ, each nonextreme digit d has count (M_d/r)√(rN/6)+O_r(1), where M_d counts the two marker and two cut events across one period of r block indices. Positive M_d gives sharp gap order √N, and M_d = 0 gives at most finitely many initial hits. Each extreme digit has count N/2+O_r(√N)."
+
+[[entry]]
+id = "GF-409"
+category = "transfer_tool"
+reason = "Sharp prefixes of moments forcing a prescribed digit. The minimum mass of a specified digit among laws matching the first k uniform digit-power moments equals the optimal rational polynomial minorant value. The first forcing orders are 2 in radix 3, 2 for endpoints and 3 for interior digits in radix 4, and 4, 6, 8, 8, 9 by distance from the edge in radix 10. Below the threshold a rational zero-mass law realizes the moments."
+
+[[entry]]
+id = "GF-410"
+category = "limitation"
+reason = "Affine missing-digit intersections and doubling in every base. For a radix-b single-digit omission set and positive integer m with rational shift r, the reachable residual graph with arrows t ↦ bt−e+ma classifies strict and eventual affine intersections. Branching cyclic components characterize irrational points and give dimension log_b λ, with λ the largest reachable cyclic spectral radius. With doubling, irrational simultaneous omission is impossible exactly for every ternary digit and the two interior quaternary digits."
+
+[[entry]]
+id = "GF-411"
+category = "limitation"
+reason = "Exact finite carry-graph exclusion censuses. Exact finite graphs classify the stated ternary and quaternary cases for 2 ≤ m ≤ 30, the binary same-pair exclusions at m = 3, the stated decimal cases for 2 ≤ m ≤ 8, and the 56 strict real middle-third intersections with 1 ≤ m ≤ 8 and shifts −1/2, −1/3, −1/4, 0, 1/4, 1/3, 1/2."
+
+[[entry]]
+id = "GF-412"
+category = "transfer_tool"
+reason = "Digit-change transfer under localized carries. A change at one digit can affect at most L length-L word starts. Carry absorbers protect entire word windows, and the clipped-run bound controls how a sparse addend can change a normal core. The sharp changed-position costs to kill a digit in a normal radix-b stream for b ≥ 3, or binary 00 or 11 in a normal binary stream, are 1/b and 1/6 respectively."
+
+[[entry]]
+id = "GF-413"
+category = "transfer_tool"
+reason = "Quantitative transfer from guarded rational orbit windows. Clipped disjoint windows transfer word counts after exact seam and directional carry charges. For a fixed prime support coprime to radix B, a consecutive length-M segment of multiplication by B modulo Q has uniform interval-count error O(M/Q+√Q(1+log Q)²), uniformly in the prime-power exponents and starting unit. The general completion theorem separates cycle bias from incomplete-cycle error and treats exceptional factors on time progressions."
+
+[[entry]]
+id = "GF-414"
+category = "target_constant"
+reason = "Exact pre-clearing Stoneham residues and aggregate digit tests. For α(2,3) in radices 20 and 40 and α(3,5) in radix 6 the kth pre-clearing gap has exact greedy word counts from the rational section for each fixed width and all sufficiently large k. At shift n its denominator is cᵏb^(max(cᵏ−pn,0)) for B = bᵖr. The transient CRT law and clipped gap counts give a necessary and sufficient uniform gap-prefix digit test for simple normality and upper bounds for nonconstant words. Both simple normality and full normality are equivalent to the respective uniform gap-prefix tests at each fixed digit or each fixed word."
+
+[[entry]]
+id = "GF-415"
+category = "target_constant"
+reason = "Joint Stoneham word laws on synchronous cleared windows. For coprime b,c,q ≥ 2 in the sense that gcd(b,q) = gcd(bq,c) = 1, and distinct B_i = qb^(p_i) with increasing positive p_i, the common same-level cleared windows have positive lower density exactly when the largest B_i is less than b^(cp₁). Simultaneous phases are product uniform on the common windows of positive limiting length, including clipped prefixes and the stated mixed-level intersections. Write A = 1/p₁, θ = log_(B_r)b and C = cθ. The exact same-level lower and upper densities are max(C−A,0)/((c−1)A) and max(C−A,0)/((c−1)θ)."
+
+[[entry]]
+id = "GF-416"
+category = "target_constant"
+reason = "Ternary Stoneham pair recurrence from shift separation. In the actual and stitched ternary α(2,3), every pair family whose avoidance graph has only simple cyclic strongly connected components has count divided by ln N tending to infinity. Every fixed relative window then contains an unbounded number of hits. This includes both GF-364 pair-defect families and the digit changes, and gives N(1−D_N)/ln N tending to infinity for the actual ternary orbit."
+
+[[entry]]
+id = "GF-417"
+category = "transfer_tool"
+reason = "Logarithmic word-count transfer for the ternary Stoneham stitch. For each fixed ternary word other than 0ᴸ and 2ᴸ, the actual and stitched α(2,3) prefix counts differ by O_L(1+ln N). For the two extreme words the differences are respectively +Z(N) and −Z(N) to the same precision, where Z(N) counts clipped switched suffix sites from 2 to 0."
+
+[[entry]]
+id = "GF-418"
+category = "target_constant"
+reason = "Pre-clearing Stoneham digit changes in macroscopic subwindows. In each pre-clearing gap for (b,c,B) = (2,3,20), (2,3,40) or (3,5,6), the number of changing pairs fully contained in any subinterval of length at least δcᵏ tends uniformly to infinity for fixed δ > 0. The same holds for pair families whose avoiding graph has only simple cyclic components."
+
+[[entry]]
+id = "GF-419"
+category = "transfer_tool"
+reason = "Corrected binary logarithm means and simultaneous radix boxes. The unnormalized corrected binary wrap sum equals the popcount of the indicated N-bit prefix plus u_(N+1)−u₁ minus the sum of the N positive tails. The endpoint term has absolute value at most one and the total tail is O(log N). A common scaled rational box for ln 2 gives both its binary and ternary prefix floor ranges by integer division. An interior union of width-w cylinders has at most w ambiguous starts under the stated box width, and binary transitions have at most one."
+
+[[entry]]
+id = "GF-420"
+category = "representation_synthesis"
+reason = "Bounded-denominator logarithm reset packets and signed seams. Native binary and ternary logarithms admit fixed rational weights on packet tags, with explicit positive coefficient coverage and whole-layer primary-prime reset intervals. The binary construction with clock 1105 gives simultaneous resets at 5, 13 and 17. Exact digit-sum and word seams express the arithmetic effect of adding the complement."
+
+[[entry]]
+id = "GF-421"
+category = "transfer_tool"
+reason = "Seven certificate tests and their required depth coverage. Guarded certificates supply distinct tests for infinite occurrence, positive lower count, positive lower frequency, strict upper discrepancy, first-order normality, higher-order normality and nonnormality. The stated interpolation bounds distinguish arbitrarily late hits, eventual coverage, bounded depth ratios, depth ratios tending to one and unbounded excursion depths."
+
+[[entry]]
+id = "GF-422"
+category = "representation_synthesis"
+reason = "Arithmetic lifts of finite order and an explicit integer family. For every b ≥ 2 and 1 ≤ k < K, rational-affine and rational-polynomial maps of the stated kind lift exact order k to K on constructed irrational inputs. Cyclic congruences modulo bᴸ−1 test integer multipliers at fixed templates. In binary, an explicit integer multiplier lifts order one to K for every K ≥ 2 using length L = 3·2ᴷ."
+
+[[entry]]
+id = "GF-423"
+category = "cancellation_rationalization"
+reason = "Higher-order rational corridors for factorial denominators. For Erdős #68, higher-order expansion in reciprocal factorial powers extends the rational lattice corridor at a fixed shifted head. Rationality forces eventual successful admissible cuts, and nested successful cuts with the stated vanishing radii and lattice spacing imply rationality. Wilson's theorem gives simultaneous unique protected primes within literal blocks."
+
+[[entry]]
+id = "GF-424"
+category = "representation_synthesis"
+reason = "Recovering bounded factorial shifts from the sum. For bounded admissible integer shifts s_n, the real ∑ₙ≥2 1/(n!+s_n) is computable exactly when the shifts are computable. With the bound and a sufficiently long finite prefix, the real uniformly computes the remaining shifts. A noncomputable shift sequence therefore gives a transcendental sum."
+
+[[entry]]
+id = "GF-425"
+category = "target_constant"
+reason = "Transcendence for strict Lambert chains and sparse supports. For increasing exponents aₖ and D_K = lcm of b^(aₖ)−1 through K, the Lambert sum is transcendental if b^(a_K₊₁) exceeds D_K^(2+η) infinitely often for some η > 0. Every strict divisibility-chain value is transcendental, including eventually ratio-two chains."
+
+[[entry]]
+id = "GF-426"
+category = "representation_synthesis"
+reason = "Limit laws for reciprocal-summable Lambert supports. For positive exponents A with ∑(1/a) finite, the reciprocal Lambert orbit converges weakly to a nonuniform law obtained from Haar measure on the inverse limit of the exponent periods. If liminf m_Kσ_K = 0, where m_K = ⌈log_b D_K⌉ and σ_K is the reciprocal mass beyond K, the law is atomless and cylinder limits and a discrepancy in (0,1) follow."
+
+[[entry]]
+id = "GF-427"
+category = "target_constant"
+reason = "Short gaps and suffix arithmetic for ternary powers of two. Every admissible exponent in Erdős #406 is even. A gap of two requires the lower power to have no adjacent ternary ones and the higher power to have even-length runs of ones. A gap of four is impossible for positive integers: the nonzero 3-adic multiplier-16 language begins with zeros and 110, followed by a concatenation of 10 and 110. At every fixed ternary suffix depth k, each allowed suffix with units digit 1 occurs on a full exponent residue class modulo 2·3^(k−1)."
+
+[[entry]]
+id = "GF-428"
+category = "transfer_tool"
+reason = "Mahler's Cantor question is ternary digit recurrence. The absence of irrational algebraic numbers in the middle-thirds Cantor set is equivalent to infinite occurrence of each of the three ternary digits in every irrational algebraic real. The equivalence holds at each fixed algebraic degree at least two."
+
+[[entry]]
+id = "GF-429"
+category = "cancellation_rationalization"
+reason = "An elementary dyadic partition with an improved index deadline. The positive integers can be partitioned into finite groups with dyadic sums of 1/(n2ⁿ) and maximal index M_N = O(N(log N)⁶(log log N)²) over groups meeting [1,N]. With P = 2²⁵⁵, R = 2ᴾ, B = bitlen(RN) and s = bitlen(B), the proof gives M_N ≤ RN max(R,2⁵⁵B⁶s²)."
+
+[[entry]]
+id = "GF-430"
+category = "transfer_tool"
+reason = "Ordered Lambert carry statistics and signed octal recoding. Digit and carry means of the squarefree binary Lambert sum are linked by exact conservation, and ordered residue blocks give finite lower and upper estimates for the carry mean with a tail allowance. For the ordinary signed octal packet problem the stated individual sources admit exact signed recodings of lower listed price. A phase-two triple of distinct negative mark-one ordinary octal sources at one exponent needs an index at least 2⁵⁴/9. The recoding of −3 as 1−4 saves seven units on the stated infinite source family."
+
+[[entry]]
+id = "GF-431"
+category = "representation_synthesis"
+reason = "Finite-order tests and exact chamber laws for polynomial phases. The residue multiplicity test gives uniformity through width 14 for the stated irrational-leading degree-nine ternary polynomial phases, and a width-20 marginal fails uniformity. Joint digit laws for the stated algebraic coefficients reduce to rational torus slices, and a one-parameter family has computable piecewise-polynomial cell frequencies."
+
+[[entry]]
+id = "GF-432"
+category = "representation_synthesis"
+reason = "Signed periodic Lambert limits and sharp binary period-two frequencies. For signed integer layers c_j at periods a_j with ∑|c_j|/a_j finite, the weighted reciprocal Lambert orbit converges weakly to the stated Haar phase law. For binary strict chains with first period 2, the limiting one-frequency is strictly between 1/2 and 5/8. These are the exact infimum and supremum and neither is attained."
+
+[[entry]]
+id = "GF-433"
+category = "target_constant"
+reason = "Exact binary theta order for stable cores of bounded order. For the fixed undilated φ(−1/2), among GF-333 stable cores with multiplicative order of 2 dividing 180 or 84 the unique exact-order-two core is 90,040,545. Every other core in the two enumerated families has exact order one. Adjoining powers of two preserves the order."
+
+[[entry]]
+id = "GF-434"
+category = "representation_synthesis"
+reason = "Rational Markov discrepancy with subunit edge multipliers. For a finite rational digit system with vanishing maximal cylinder mass and interior support, suppose every positive radix-scaled edge weight is an integral power of one rational q > 1 and the two extremal greedy paths have cycle products at least one. A finite rational policy computes the CDF deviation range and rational extremizers."
+
+[[entry]]
+id = "GF-435"
+category = "target_constant"
+reason = "An exact octal Markov discrepancy of 23/56. For octal Bernoulli digit weights (0,8,1,1,4,0,2,0)/16, the maximum of F(x)−x is 15/56 at 13/56 and the minimum is −1/7 at 1/7. Its CDF deviation range is 23/56."
+
+[[entry]]
+id = "GF-436"
+category = "transfer_tool"
+reason = "Joint uniformity for mixed clocks on cap-two support. For the GF-262 positive Bernoulli continued-fraction measure on digits 1 and 2, real analytic images linearly independent modulo constants have joint uniformity under radices with nondecreasing clocks of bounded multiplicity and at least linear growth. Each fixed nonzero normalized Weyl sum is almost surely O(N^(−1/2+ε)) for every ε > 0."
+
+[[entry]]
+id = "GF-437"
+category = "limitation"
+reason = "Sharp multiplier threshold for maximal discrepancy. The least positive integer multiplier that can send an L-normal real to K_b is bᴸ−1. For any multiplier, split the fixed-phase preimage grid into cycles and solve the stated rational packing problem to obtain sharp small-radius concentration caps and an exact feasibility criterion for D⁺ = 1. At the least multiplier every maximizing subsequence forces the split-grid symbolic law and discrepancy of the source tending to 2/bᴸ."
+
+[[entry]]
+id = "GF-438"
+category = "limitation"
+reason = "Borel completeness of discrepancy thresholds in every radix. On digit space and the canonical real interval, D⁺ < θ is Σ⁰₂-complete for 0 < θ ≤ 1 and D⁻ > θ is Σ⁰₂-complete for 0 ≤ θ < 1, with Π⁰₂-complete complements. Convergence to θ is Π⁰₃-complete for every θ ∈ [0,1], as is existence of a limit. The weak and equality limsup tests are Π⁰₃-complete for θ < 1 and their liminf counterparts for θ > 0."
+
+[[entry]]
+id = "GF-439"
+category = "limitation"
+reason = "Discrepancy limits on total digit-program indices. In every radix and at every rational θ ∈ [0,1], convergence to θ has a Π⁰₃ trace and no Σ⁰₃ separator on valid total digit codes. For rational ρ ∈ [0,1), D⁺ is not uniformly limit-computable on {ρ,1}. For rational ρ ∈ (0,1), D⁻ is not uniformly limit-computable on {0,ρ}."
+
+[[entry]]
+id = "GF-440"
+category = "representation_synthesis"
+reason = "Zero-density modular Euler coefficients and a digit law. For any prime p, nonnegative r,s and u,v ∈ {1,3}, the least-residue coefficients of E(q)^(upʳ+vpˢ) modulo p have zero-density nonzero support. Read directly as radix-p digits, these residues give limiting frequency one for each fixed all-zero word."
+
+[[entry]]
+id = "GF-441"
+category = "transfer_tool"
+reason = "Fixed-support and bounded-period consequences of restricted exponent one. Restricted exponent one in every fixed radix is equivalent to eventual approximation lower bounds q^(−1−ε) on every fixed finite prime support for all ε > 0. In a given radix, with the fixed cofactor estimates where needed, these bounds force every fixed bounded-period run to have length o of its start and give superlogarithmically many digit changes at all prefixes. Under the radix-b exponent-one premise, an error bound b^(−(1+ε)m) preserves the greedy depth-m prefix at every sufficiently large m."

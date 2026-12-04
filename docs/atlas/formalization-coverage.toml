@@ -1,4 +1,4 @@
-# Formalization at the Phase 46 Track L1 checkpoint.
+# Formalization at the Phase 46 Wave IV integration checkpoint.
 # Headlines are the registered statements. Declarations may prove a proper part of a headline.
 # A finite certificate without an instance-specific Lean proof counts as unformalized.
 # Empty dependency lists mean no separate external analytic theorem was identified for the listed claim.
@@ -21,14 +21,15 @@ remaining_obligations = ["Formalize the uniform binary trailing-run bound and it
 
 [[result]]
 id = "GF-322"
-headline_statement = "For any binary orbit, D⁺ < 1 holds exactly when the lower transition density is positive, equivalently when the lower mean of the distance to the nearest integer is positive. The same positivity can be tested through guarded rational windows of comparable successive lengths and negligible clearing."
+headline_statement = "For every real x, strict binary upper discrepancy D⁺ < 1 is equivalent to positive lower density of overlapping digit changes. It is also equivalent to a positive lower mean of the distance of the doubling phases to the nearest integer. Guarded rational windows of comparable successive lengths with negligible clearing give the stated positivity test."
 coverage_status = "partial"
 lean_declarations = [
+  "NormalityChecker.DigitRecurrenceConsolidation.binary_positive_lower_transition_iff_strict_upper_discrepancy",
   "NormalityChecker.discrepancy_lt_one_iff_transitions",
 ]
-missing_infinite_deductions = ["Transfer equivalent positivity to the lower mean distance to integers and to guarded rational windows in the stated generality."]
+missing_infinite_deductions = ["Formalize the lower mean distance equivalence and the guarded rational window criterion."]
 external_analytic_dependencies = []
-remaining_obligations = ["The classical logarithm residue-density estimate is a separate open input."]
+remaining_obligations = ["The actual logarithm odd-residue density estimate is a separate open input."]
 
 [[result]]
 id = "GF-341"
@@ -263,39 +264,59 @@ remaining_obligations = []
 
 [[result]]
 id = "GF-364"
-headline_statement = "Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior. Strict upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive, with D⁺ at most one minus the minimum of 1/30 and these two lower frequencies."
+headline_statement = "Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior and limiting discrepancy extrema. For every real x, strict ternary upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive. Its D⁺ is at most one minus the minimum of 1/30 and those two lower frequencies."
 coverage_status = "partial"
 lean_declarations = [
+  "NormalityChecker.DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_iff_pairs",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternary_discrepancy_le_pair_rates",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternary_upper_discrepancy_le_pair_liminfs",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_of_pairs",
+  "NormalityChecker.DigitRecurrenceConsolidation.wordFreq_sub_tendsto_zero_of_hamming",
+  "NormalityChecker.DigitRecurrenceConsolidation.discrepancy_sub_tendsto_zero_of_hamming",
+  "NormalityChecker.DigitRecurrenceConsolidation.hamming_preserves_limits",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternary_stream_hamming_preserves_limits",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternary_stream_strict_upper_discrepancy_of_pairs",
+  "NormalityChecker.DigitRecurrenceConsolidation.hammingRate",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternaryOuterPairRate",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternaryMiddlePairRate",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternaryStreamValue",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternaryStreamHammingRate",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternaryStreamWordRate",
+  "NormalityChecker.DigitRecurrenceConsolidation.ternaryStreamPairRate",
   "NormalityChecker.DiscoveryIntegration.stoneham_23_actual_ternary_split",
 ]
-missing_infinite_deductions = ["Prove the density-zero Hamming bound and the two-pair characterization of strict upper discrepancy."]
-external_analytic_dependencies = ["Schmidt-Schlickewei Subspace Theorem via ST-10 for ternary pure-power separation."]
-remaining_obligations = ["Connect the pure-power separation hypothesis to stitched blocks and the actual greedy ternary pair counts."]
+missing_infinite_deductions = ["Formalize the Stoneham-specific density-zero stitch mismatch from exact carry and ST-10 separation, then instantiate the general Hamming and pair bridges."]
+external_analytic_dependencies = ["Schmidt–Schlickewei Subspace Theorem via ST-10 for ternary pure-power separation."]
+remaining_obligations = ["Prove positive lower densities of both defect families for the actual ternary orbit if targeting strict upper discrepancy."]
 
 [[result]]
 id = "GF-365"
 headline_statement = "For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ."
 coverage_status = "partial"
 lean_declarations = [
+  "NormalityChecker.CrossRadixStoneham.classical_of_coprime_divisor",
+  "NormalityChecker.CrossRadixStoneham.classical",
+  "NormalityChecker.CrossRadixStoneham.stoneham_23",
+  "NormalityChecker.CrossRadixStoneham.stoneham_35_radix6",
+  "NormalityChecker.CrossRadixStoneham.discrepancy_and_interval_frequencies",
+  "NormalityChecker.CrossRadixStoneham.geometric_uniform_component",
+  "NormalityChecker.CrossRadixStoneham.window_interval_estimate",
+  "NormalityChecker.CrossRadixStoneham.reduced_prefix",
+  "NormalityChecker.CrossRadixStoneham.tail_bound",
+  "NormalityChecker.CrossRadixStoneham.shifted_prefix_den",
+  "NormalityChecker.CrossRadixStoneham.residual_factor",
+  "NormalityChecker.CrossRadixStoneham.series_classical",
   "NormalityChecker.CrossRadixStoneham.twisted_cycle_energy_bound",
   "NormalityChecker.CrossRadixStoneham.twisted_cycle_unit_bound",
   "NormalityChecker.CrossRadixStoneham.twisted_cycle_reduced_bound",
   "NormalityChecker.CrossRadixStoneham.incomplete_exponential_sum_bound",
-  "NormalityChecker.CrossRadixStoneham.reduced_prefix",
-  "NormalityChecker.CrossRadixStoneham.tail_bound",
-  "NormalityChecker.CrossRadixStoneham.shifted_prefix_den",
-  "NormalityChecker.CrossRadixStoneham.window_interval_estimate",
-  "NormalityChecker.CrossRadixStoneham.geometric_uniform_component",
-  "NormalityChecker.CrossRadixStoneham.discrepancy_and_interval_frequencies",
-  "NormalityChecker.CrossRadixStoneham.classical",
-  "NormalityChecker.CrossRadixStoneham.residual_factor",
-  "NormalityChecker.CrossRadixStoneham.classical_of_coprime_divisor",
-  "NormalityChecker.CrossRadixStoneham.stoneham_23",
-  "NormalityChecker.CrossRadixStoneham.stoneham_35_radix6",
+  "NormalityChecker.CrossRadixStoneham.series",
+  "NormalityChecker.CrossRadixStoneham.rationalPrefix",
+  "NormalityChecker.CrossRadixStoneham.classicalDefect",
 ]
-missing_infinite_deductions = ["Prove the quantitative all-prefix error O(N^(-eta) (1+log N)^2), the shorter-segment rate, and the exact valuation-threshold specialization for the general clock statement."]
+missing_infinite_deductions = ["Formalize the quantitative all-prefix error, incomplete interval-count rate, general exact valuation threshold and the quantitative upper word-frequency specialization."]
 external_analytic_dependencies = []
-remaining_obligations = ["Prove the cycle-grid bias, the Fourier estimate for interval indicators with the weighted divisor-harmonic sum, and the matched endpoint perturbation rate. Lean proves the full-cycle twisted bound, time Fourier completion for shorter exponential sums, and the classical limsup and positive greedy word bounds."]
+remaining_obligations = ["Formalize cycle-grid bias, weighted divisor-harmonic interval completion and matched endpoint perturbation. The kernel time-Fourier theorem is an exponential-sum bound."]
 
 [[result]]
 id = "GF-366"
@@ -484,9 +505,11 @@ remaining_obligations = ["Prove the Euler-cube quotient orders and transfer all 
 
 [[result]]
 id = "GF-384"
-headline_statement = "For strictly increasing a with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁, the real Lambert sum Σⱼ≥0 1/(b^aⱼ−1) has the kernel greedy-prefix, zero-carry reflection and digit-recursion identities in radix b ≥ 2. The sum fails simple normality if b ≥ 3 or a₀ ≥ 3."
+headline_statement = "Let b ≥ 2 and let a be strictly increasing with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁. The real sum Σⱼ≥0 1/(b^(aⱼ)−1) has the greedy-prefix, zero-carry reflection, digit-recursion and low-counter identities, and is simply nonnormal in radix b. In binary with a₀ = 2 its ones frequency through a_(4+4m) is at least 1/2+37/(225a₄) for every m ≥ 0."
 coverage_status = "complete"
 lean_declarations = [
+  "NormalityChecker.DigitRecurrenceConsolidation.lambert_chain_simply_nonnormal",
+  "NormalityChecker.DigitRecurrenceConsolidation.binary_lambert_initial_two_prefix_bias",
   "NormalityChecker.DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period",
   "NormalityChecker.DiscoveryIntegration.lambert_chain_greedy_prefix",
   "NormalityChecker.DiscoveryIntegration.lambert_chain_zero_carry_reflection",
@@ -499,16 +522,16 @@ remaining_obligations = []
 
 [[result]]
 id = "GF-385"
-headline_statement = "For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact computable word frequencies and fails simple normality in the defining radix. The ordinary reciprocal chain limit is atomless, has convergent positive extreme discrepancy strictly below one, and has exact arbitrary-prefix counts and O_L(log N) word-count error. The orbit-law and discrepancy convergence also extend to the stated nonconstant integral polynomial weights on the ruler function."
+headline_statement = "For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact limiting word-frequency formulas and fails simple normality in the defining radix. The formulas compute the frequencies relative to an oracle for the chain and give ordinary computability when the chain is computable. The ordinary reciprocal chain limit is atomless, has convergent extreme discrepancy strictly between zero and one, and has exact arbitrary-prefix counts with O_L(log N) word-count error for each fixed chain. The orbit-law and discrepancy convergence extend to the stated nonconstant integral polynomial weights on the ruler function."
 coverage_status = "partial"
 lean_declarations = [
   "NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion",
   "NormalityChecker.DiscoveryIntegration.lambert_chain_greedy_prefix",
   "NormalityChecker.DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period",
 ]
-missing_infinite_deductions = ["Prove strict-chain limiting word laws and discrepancy convergence, including simple nonnormality in binary with initial period two."]
+missing_infinite_deductions = ["Formalize the strict-chain limiting word laws, effective chain-relative error control, arbitrary-prefix counts and the ordinary and polynomial-weight discrepancy convergence."]
 external_analytic_dependencies = []
-remaining_obligations = ["Formalize the increment and truncation estimates connecting the reflection to limiting orbit statistics."]
+remaining_obligations = ["Formalize the increment and truncation estimates connecting reflection to limiting orbit statistics."]
 
 [[result]]
 id = "GF-386"
@@ -660,6 +683,377 @@ lean_declarations = []
 missing_infinite_deductions = ["Derive the logarithmic transition rate and construct the sharp example."]
 external_analytic_dependencies = []
 remaining_obligations = ["Verify the run restrictions on the example and the separate marked-start construction."]
+
+[[result]]
+id = "GF-402"
+headline_statement = "Assume that for every ε > 0, the distance from 2ⁿ ln 2 to the nearest integer is greater than 2^(−εn) for all sufficiently large n. For the GF-348 two-tail wrap count U_N through N, U_N/(ln N)² tends to infinity."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Krisman's logarithm restricted-denominator preprint, as audited in S0"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-403"
+headline_statement = "A rational enclosure classifies each proposed radix-b word start as hit, missed or unresolved at the boundary by the scaled integer floor range. For an irrational real with arbitrarily fine accessible rational enclosures, recurrence of a specified word on a specified phase is equivalent to certified hits at arbitrarily late starts. Signed rational residue guards give sufficient returns and controlled gaps between certified depths permit count interpolation."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-404"
+headline_statement = "Counts of fully contained word starts in disjoint windows sum to a global lower bound. One such hit per window in an infinite disjoint family forces divergent word counts. Local frequency at least p, lower coverage at least ρ and a normalized boundary loss tending to zero imply lower word frequency at least ρp."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.DigitRecurrenceConsolidation.wordFreq_liminf_ge_of_partial_coverage",
+  "NormalityChecker.DigitRecurrenceConsolidation.wordFreq_ge_coverage_sub_boundary",
+  "NormalityChecker.DigitRecurrenceConsolidation.wordCount_tendsto_atTop_of_windows",
+  "NormalityChecker.DigitRecurrenceConsolidation.wordCount_ge_sum_windows",
+  "NormalityChecker.DigitRecurrenceConsolidation.startsInside",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-405"
+headline_statement = "A rational pointwise certificate with nonnegative inequality multipliers and a telescoping coboundary forces its positive rational digit lower bound for stationary laws satisfying the rows. If the same rows hold asymptotically on an actual greedy orbit, the corresponding digit liminf satisfies the bound. There are exactly (b−1)ᵏ words of length k over b digits avoiding a given digit."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.DigitRecurrenceConsolidation.digitFreq_liminf_of_certificate",
+  "NormalityChecker.DigitRecurrenceConsolidation.stationary_digit_lower_of_certificate",
+  "NormalityChecker.DigitRecurrenceConsolidation.card_words_avoiding_digit",
+  "NormalityChecker.DigitRecurrenceConsolidation.checkDigitLowerCertificate",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-406"
+headline_statement = "Given the stated stationary rows, rational duals give sharp lower bounds 1/8 for each binary staying pair, 1/12, 1/3 and 1/12 for the three ternary digits, and 1/5 for the output-one mass of the specified binary carry polytope. If the avoiding graph of a word family has only simple cyclic components, finite irrationality exponent forces a logarithmic lower count for the union, including binary 00 or 11 in π, e and ln 2."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Published finite irrationality measures for π, e and ln 2", "Bugeaud–Evertse algebraic digit-change theorem"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-407"
+headline_statement = "For E_b = ∏ₙ≥1(1−b^(−n)), a nonextreme length-L word of E_b³ has (b^(−L)/r)√(2N) log_b √(2N)+O(√N) starts below N in each fixed residue class modulo r. In radix B = bʳ put F(N) = √(2rN) log_b √(2rN)/r. Each nonextreme width-w word has count B^(−w)F(N)+O(√N), and each constant extreme word has N/2−(1/2−B^(−w))F(N)+O(√N)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Jacobi triangular expansion"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-408"
+headline_statement = "For BC-28, E₃ in radix 3ʳ, each nonextreme digit d has count (M_d/r)√(rN/6)+O_r(1), where M_d counts the two marker and two cut events across one period of r block indices. Positive M_d gives sharp gap order √N, and M_d = 0 gives at most finitely many initial hits. Each extreme digit has count N/2+O_r(√N)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-409"
+headline_statement = "The minimum mass of a specified digit among laws matching the first k uniform digit-power moments equals the optimal rational polynomial minorant value. The first forcing orders are 2 in radix 3, 2 for endpoints and 3 for interior digits in radix 4, and 4, 6, 8, 8, 9 by distance from the edge in radix 10. Below the threshold a rational zero-mass law realizes the moments."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-410"
+headline_statement = "For a radix-b single-digit omission set and positive integer m with rational shift r, the reachable residual graph with arrows t ↦ bt−e+ma classifies strict and eventual affine intersections. Branching cyclic components characterize irrational points and give dimension log_b λ, with λ the largest reachable cyclic spectral radius. With doubling, irrational simultaneous omission is impossible exactly for every ternary digit and the two interior quaternary digits."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-411"
+headline_statement = "Exact finite graphs classify the stated ternary and quaternary cases for 2 ≤ m ≤ 30, the binary same-pair exclusions at m = 3, the stated decimal cases for 2 ≤ m ≤ 8, and the 56 strict real middle-third intersections with 1 ≤ m ≤ 8 and shifts −1/2, −1/3, −1/4, 0, 1/4, 1/3, 1/2."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = ["Formalize the exact finite certificate and its stated scope."]
+
+[[result]]
+id = "GF-412"
+headline_statement = "A change at one digit can affect at most L length-L word starts. Carry absorbers protect entire word windows, and the clipped-run bound controls how a sparse addend can change a normal core. The sharp changed-position costs to kill a digit in a normal radix-b stream for b ≥ 3, or binary 00 or 11 in a normal binary stream, are 1/b and 1/6 respectively."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-413"
+headline_statement = "Clipped disjoint windows transfer word counts after exact seam and directional carry charges. For a fixed prime support coprime to radix B, a consecutive length-M segment of multiplication by B modulo Q has uniform interval-count error O(M/Q+√Q(1+log Q)²), uniformly in the prime-power exponents and starting unit. The general completion theorem separates cycle bias from incomplete-cycle error and treats exceptional factors on time progressions."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-414"
+headline_statement = "For α(2,3) in radices 20 and 40 and α(3,5) in radix 6 the kth pre-clearing gap has exact greedy word counts from the rational section for each fixed width and all sufficiently large k. At shift n its denominator is cᵏb^(max(cᵏ−pn,0)) for B = bᵖr. The transient CRT law and clipped gap counts give a necessary and sufficient uniform gap-prefix digit test for simple normality and upper bounds for nonconstant words. Both simple normality and full normality are equivalent to the respective uniform gap-prefix tests at each fixed digit or each fixed word."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-415"
+headline_statement = "For coprime b,c,q ≥ 2 in the sense that gcd(b,q) = gcd(bq,c) = 1, and distinct B_i = qb^(p_i) with increasing positive p_i, the common same-level cleared windows have positive lower density exactly when the largest B_i is less than b^(cp₁). Simultaneous phases are product uniform on the common windows of positive limiting length, including clipped prefixes and the stated mixed-level intersections. Write A = 1/p₁, θ = log_(B_r)b and C = cθ. The exact same-level lower and upper densities are max(C−A,0)/((c−1)A) and max(C−A,0)/((c−1)θ)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-416"
+headline_statement = "In the actual and stitched ternary α(2,3), every pair family whose avoidance graph has only simple cyclic strongly connected components has count divided by ln N tending to infinity. Every fixed relative window then contains an unbounded number of hits. This includes both GF-364 pair-defect families and the digit changes, and gives N(1−D_N)/ln N tending to infinity for the actual ternary orbit."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Schmidt–Schlickewei Subspace Theorem via ST-10"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-417"
+headline_statement = "For each fixed ternary word other than 0ᴸ and 2ᴸ, the actual and stitched α(2,3) prefix counts differ by O_L(1+ln N). For the two extreme words the differences are respectively +Z(N) and −Z(N) to the same precision, where Z(N) counts clipped switched suffix sites from 2 to 0."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-418"
+headline_statement = "In each pre-clearing gap for (b,c,B) = (2,3,20), (2,3,40) or (3,5,6), the number of changing pairs fully contained in any subinterval of length at least δcᵏ tends uniformly to infinity for fixed δ > 0. The same holds for pair families whose avoiding graph has only simple cyclic components."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-419"
+headline_statement = "The unnormalized corrected binary wrap sum equals the popcount of the indicated N-bit prefix plus u_(N+1)−u₁ minus the sum of the N positive tails. The endpoint term has absolute value at most one and the total tail is O(log N). A common scaled rational box for ln 2 gives both its binary and ternary prefix floor ranges by integer division. An interior union of width-w cylinders has at most w ambiguous starts under the stated box width, and binary transitions have at most one."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-420"
+headline_statement = "Native binary and ternary logarithms admit fixed rational weights on packet tags, with explicit positive coefficient coverage and whole-layer primary-prime reset intervals. The binary construction with clock 1105 gives simultaneous resets at 5, 13 and 17. Exact digit-sum and word seams express the arithmetic effect of adding the complement."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-421"
+headline_statement = "Guarded certificates supply distinct tests for infinite occurrence, positive lower count, positive lower frequency, strict upper discrepancy, first-order normality, higher-order normality and nonnormality. The stated interpolation bounds distinguish arbitrarily late hits, eventual coverage, bounded depth ratios, depth ratios tending to one and unbounded excursion depths."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-422"
+headline_statement = "For every b ≥ 2 and 1 ≤ k < K, rational-affine and rational-polynomial maps of the stated kind lift exact order k to K on constructed irrational inputs. Cyclic congruences modulo bᴸ−1 test integer multipliers at fixed templates. In binary, an explicit integer multiplier lifts order one to K for every K ≥ 2 using length L = 3·2ᴷ."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-423"
+headline_statement = "For Erdős #68, higher-order expansion in reciprocal factorial powers extends the rational lattice corridor at a fixed shifted head. Rationality forces eventual successful admissible cuts, and nested successful cuts with the stated vanishing radii and lattice spacing imply rationality. Wilson's theorem gives simultaneous unique protected primes within literal blocks."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Maynard bounded prime clusters"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-424"
+headline_statement = "For bounded admissible integer shifts s_n, the real ∑ₙ≥2 1/(n!+s_n) is computable exactly when the shifts are computable. With the bound and a sufficiently long finite prefix, the real uniformly computes the remaining shifts. A noncomputable shift sequence therefore gives a transcendental sum."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-425"
+headline_statement = "For increasing exponents aₖ and D_K = lcm of b^(aₖ)−1 through K, the Lambert sum is transcendental if b^(a_K₊₁) exceeds D_K^(2+η) infinitely often for some η > 0. Every strict divisibility-chain value is transcendental, including eventually ratio-two chains."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Roth's theorem", "Mahler's specialization theorem"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-426"
+headline_statement = "For positive exponents A with ∑(1/a) finite, the reciprocal Lambert orbit converges weakly to a nonuniform law obtained from Haar measure on the inverse limit of the exponent periods. If liminf m_Kσ_K = 0, where m_K = ⌈log_b D_K⌉ and σ_K is the reciprocal mass beyond K, the law is atomless and cylinder limits and a discrepancy in (0,1) follow."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-427"
+headline_statement = "Every admissible exponent in Erdős #406 is even. A gap of two requires the lower power to have no adjacent ternary ones and the higher power to have even-length runs of ones. A gap of four is impossible for positive integers: the nonzero 3-adic multiplier-16 language begins with zeros and 110, followed by a concatenation of 10 and 110. At every fixed ternary suffix depth k, each allowed suffix with units digit 1 occurs on a full exponent residue class modulo 2·3^(k−1)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Abram–Lagarias 3-adic Cantor intersection for multiplier 16"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-428"
+headline_statement = "The absence of irrational algebraic numbers in the middle-thirds Cantor set is equivalent to infinite occurrence of each of the three ternary digits in every irrational algebraic real. The equivalence holds at each fixed algebraic degree at least two."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-429"
+headline_statement = "The positive integers can be partitioned into finite groups with dyadic sums of 1/(n2ⁿ) and maximal index M_N = O(N(log N)⁶(log log N)²) over groups meeting [1,N]. With P = 2²⁵⁵, R = 2ᴾ, B = bitlen(RN) and s = bitlen(B), the proof gives M_N ≤ RN max(R,2⁵⁵B⁶s²)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-430"
+headline_statement = "Digit and carry means of the squarefree binary Lambert sum are linked by exact conservation, and ordered residue blocks give finite lower and upper estimates for the carry mean with a tail allowance. For the ordinary signed octal packet problem the stated individual sources admit exact signed recodings of lower listed price. A phase-two triple of distinct negative mark-one ordinary octal sources at one exponent needs an index at least 2⁵⁴/9. The recoding of −3 as 1−4 saves seven units on the stated infinite source family."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-431"
+headline_statement = "The residue multiplicity test gives uniformity through width 14 for the stated irrational-leading degree-nine ternary polynomial phases, and a width-20 marginal fails uniformity. Joint digit laws for the stated algebraic coefficients reduce to rational torus slices, and a one-parameter family has computable piecewise-polynomial cell frequencies."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-432"
+headline_statement = "For signed integer layers c_j at periods a_j with ∑|c_j|/a_j finite, the weighted reciprocal Lambert orbit converges weakly to the stated Haar phase law. For binary strict chains with first period 2, the limiting one-frequency is strictly between 1/2 and 5/8. These are the exact infimum and supremum and neither is attained."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-433"
+headline_statement = "For the fixed undilated φ(−1/2), among GF-333 stable cores with multiplicative order of 2 dividing 180 or 84 the unique exact-order-two core is 90,040,545. Every other core in the two enumerated families has exact order one. Adjoining powers of two preserves the order."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = ["Formalize the exact finite certificate and its stated scope."]
+
+[[result]]
+id = "GF-434"
+headline_statement = "For a finite rational digit system with vanishing maximal cylinder mass and interior support, suppose every positive radix-scaled edge weight is an integral power of one rational q > 1 and the two extremal greedy paths have cycle products at least one. A finite rational policy computes the CDF deviation range and rational extremizers."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-435"
+headline_statement = "For octal Bernoulli digit weights (0,8,1,1,4,0,2,0)/16, the maximum of F(x)−x is 15/56 at 13/56 and the minimum is −1/7 at 1/7. Its CDF deviation range is 23/56."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = ["Formalize the exact finite certificate and its stated scope."]
+
+[[result]]
+id = "GF-436"
+headline_statement = "For the GF-262 positive Bernoulli continued-fraction measure on digits 1 and 2, real analytic images linearly independent modulo constants have joint uniformity under radices with nondecreasing clocks of bounded multiplicity and at least linear growth. Each fixed nonzero normalized Weyl sum is almost surely O(N^(−1/2+ε)) for every ε > 0."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-437"
+headline_statement = "The least positive integer multiplier that can send an L-normal real to K_b is bᴸ−1. For any multiplier, split the fixed-phase preimage grid into cycles and solve the stated rational packing problem to obtain sharp small-radius concentration caps and an exact feasibility criterion for D⁺ = 1. At the least multiplier every maximizing subsequence forces the split-grid symbolic law and discrepancy of the source tending to 2/bᴸ."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-438"
+headline_statement = "On digit space and the canonical real interval, D⁺ < θ is Σ⁰₂-complete for 0 < θ ≤ 1 and D⁻ > θ is Σ⁰₂-complete for 0 ≤ θ < 1, with Π⁰₂-complete complements. Convergence to θ is Π⁰₃-complete for every θ ∈ [0,1], as is existence of a limit. The weak and equality limsup tests are Π⁰₃-complete for θ < 1 and their liminf counterparts for θ > 0."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Kechris finite-support and row-finiteness complete sets", "Ki–Linton density-zero completeness for the earlier normality context"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-439"
+headline_statement = "In every radix and at every rational θ ∈ [0,1], convergence to θ has a Π⁰₃ trace and no Σ⁰₃ separator on valid total digit codes. For rational ρ ∈ [0,1), D⁺ is not uniformly limit-computable on {ρ,1}. For rational ρ ∈ (0,1), D⁻ is not uniformly limit-computable on {0,ρ}."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Limit lemma and completeness of finite and coinfinite enumeration index sets"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-440"
+headline_statement = "For any prime p, nonnegative r,s and u,v ∈ {1,3}, the least-residue coefficients of E(q)^(upʳ+vpˢ) modulo p have zero-density nonzero support. Read directly as radix-p digits, these residues give limiting frequency one for each fixed all-zero word."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Euler's pentagonal theorem", "Jacobi's triangular identity", "Dirichlet's reciprocal-prime theorem in reduced classes"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-441"
+headline_statement = "Restricted exponent one in every fixed radix is equivalent to eventual approximation lower bounds q^(−1−ε) on every fixed finite prime support for all ε > 0. In a given radix, with the fixed cofactor estimates where needed, these bounds force every fixed bounded-period run to have length o of its start and give superlogarithmically many digit changes at all prefixes. Under the radix-b exponent-one premise, an error bound b^(−(1+ε)m) preserves the greedy depth-m prefix at every sufficiently large m."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the headline theorem at the stated hypotheses."]
+external_analytic_dependencies = ["Yu's π restricted-denominator preprint and Krisman's logarithm restricted-denominator preprint, as audited in S0"]
+remaining_obligations = []
 
 [[result]]
 id = "ST-01"

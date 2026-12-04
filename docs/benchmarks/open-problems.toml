@@ -35,10 +35,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-49"]
 bf_ids = ["BF-01", "BF-02"]
-registry_ids = ["ST-08", "ST-10", "GF-363", "GF-364"]
-barrier_ids = ["BA-41", "BA-168"]
+registry_ids = ["ST-08", "ST-10", "GF-363", "GF-364", "GF-416", "GF-417"]
+barrier_ids = ["BA-41", "BA-168", "BA-192"]
 manuscripts = ["01-stoneham-polynomials-v2"]
-notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md"]
+notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase46/w1-bc-stoneham-transfer-sol.md", "notes/phase46/w3-escalation-sol.md"]
 
 [[problem]]
 id = "EOP-02"
@@ -64,10 +64,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-49", "BC-50"]
 bf_ids = ["BF-01", "BF-02", "BF-03"]
-registry_ids = ["ST-08", "ST-10", "ST-11", "ST-13", "ST-17", "GF-365", "GF-388", "GF-396"]
-barrier_ids = ["BA-41", "BA-49", "BA-169"]
+registry_ids = ["ST-08", "ST-10", "ST-11", "ST-13", "ST-17", "GF-365", "GF-388", "GF-396", "GF-413", "GF-414", "GF-415", "GF-418"]
+barrier_ids = ["BA-41", "BA-49", "BA-169", "BA-190", "BA-191"]
 manuscripts = ["01-stoneham-polynomials-v2", "08-stoneham-product-orbits"]
-notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md"]
+notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-bc-stoneham-transfer-sol.md", "notes/phase46/w3-escalation-sol.md", "notes/phase46/w1-l1-lean-stoneham-sol.md"]
 
 [[problem]]
 id = "EOP-03"
@@ -93,10 +93,10 @@ formal_conjectures = "FormalConjectures/ErdosProblems/68.lean"
 status_checked = "2026-12-04, via arXiv listings and a Formal Conjectures mirror; erdosproblems.com page not read directly"
 bc_ids = ["BC-16"]
 bf_ids = []
-registry_ids = ["GF-247", "GF-366", "GF-367", "GF-368", "GF-374", "GF-398"]
-barrier_ids = ["BA-120", "BA-170", "BA-171"]
+registry_ids = ["GF-247", "GF-366", "GF-367", "GF-368", "GF-374", "GF-398", "GF-423"]
+barrier_ids = ["BA-120", "BA-170", "BA-171", "BA-193"]
 manuscripts = []
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
 
 [[problem]]
 id = "EOP-04"
@@ -123,10 +123,10 @@ formal_conjectures = "FormalConjectures/ErdosProblems/264.lean"
 status_checked = "2026-12-04, wording aligned with the tracker quantifier and Erdos264.IsIrrationalitySequence as recorded in W1-O1 Section 4 and the Phase 45 R4 review; erdosproblems.com page not read directly by this project"
 bc_ids = []
 bf_ids = []
-registry_ids = ["GF-247", "GF-366", "GF-367", "GF-368", "GF-369", "GF-398"]
-barrier_ids = ["BA-120", "BA-172"]
+registry_ids = ["GF-247", "GF-366", "GF-367", "GF-368", "GF-369", "GF-398", "GF-424"]
+barrier_ids = ["BA-120", "BA-172", "BA-194"]
 manuscripts = []
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
 
 [[problem]]
 id = "EOP-05"
@@ -160,10 +160,10 @@ formal_conjectures = "FormalConjectures/ErdosProblems/406.lean"
 status_checked = "2026-12-04, via arXiv listings, a problem-page mirror and the Phase 45 R4 review; erdosproblems.com page not read directly"
 bc_ids = []
 bf_ids = []
-registry_ids = ["GF-370", "GF-371"]
-barrier_ids = ["BA-173"]
+registry_ids = ["GF-370", "GF-371", "GF-427"]
+barrier_ids = ["BA-173", "BA-195"]
 manuscripts = []
-notes = ["notes/phase45/w1-o1-open-problems-sol.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
 
 [[problem]]
 id = "EOP-06"
@@ -221,10 +221,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-01", "BC-02", "BC-03", "BC-04", "BC-05"]
 bf_ids = ["BF-22"]
-registry_ids = ["GF-101", "GF-94", "GF-73", "GF-379", "GF-380"]
-barrier_ids = ["BA-48", "BA-36"]
+registry_ids = ["GF-101", "GF-94", "GF-73", "GF-379", "GF-380", "GF-428"]
+barrier_ids = ["BA-48", "BA-36", "BA-206"]
 manuscripts = ["16-computable-badly-approx-normality-v2", "candidate-m-polynomial-phase-v1"]
-notes = ["notes/phase31/cap-two-fields.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "papers/candidate-m-polynomial-phase-v1/README.md"]
+notes = ["notes/phase31/cap-two-fields.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "papers/candidate-m-polynomial-phase-v1/README.md", "notes/phase46/w1-o-external-problems-sol.md"]
 
 [[problem]]
 id = "EOP-08"
@@ -249,10 +249,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, repository benchmark records and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
-registry_ids = ["GF-216", "CC-45", "GF-347", "GF-348", "GF-349", "GF-350", "GF-351", "GF-352", "GF-353", "GF-354", "GF-355", "GF-356", "GF-357", "GF-397", "GF-399", "GF-400", "GF-401"]
-barrier_ids = ["BA-03", "BA-26", "BA-160", "BA-161", "BA-162", "BA-163", "BA-164", "BA-165", "BA-166", "BA-167"]
+registry_ids = ["GF-216", "CC-45", "GF-347", "GF-348", "GF-349", "GF-350", "GF-351", "GF-352", "GF-353", "GF-354", "GF-355", "GF-356", "GF-357", "GF-397", "GF-399", "GF-400", "GF-401", "GF-402", "GF-403", "GF-406", "GF-419", "GF-420", "GF-421", "GF-429", "GF-441"]
+barrier_ids = ["BA-03", "BA-26", "BA-160", "BA-161", "BA-162", "BA-163", "BA-164", "BA-165", "BA-166", "BA-167", "BA-185", "BA-196", "BA-201", "BA-202", "BA-203", "BA-207", "BA-208", "BA-212", "BA-215"]
 manuscripts = ["05-classical-denominators-v2"]
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-ab-wrap-recurrence-sol.md", "notes/phase45/w1-abc-alternative-sonnet.md", "notes/phase45/w1-c-collective-carry-sol.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-ab-wrap-recurrence-sol.md", "notes/phase45/w1-abc-alternative-sonnet.md", "notes/phase45/w1-c-collective-carry-sol.md", "notes/phase46/s0-hexagon-preprints-audit-sol.md", "notes/phase46/w1-a-digit-recurrence-sol.md", "notes/phase46/w1-de-log-order-sol.md", "notes/phase46/w1-fg-partitions-lambert-general-sol.md"]
 
 [[problem]]
 id = "EOP-09"
@@ -279,10 +279,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, repository benchmark records and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-23", "BF-24"]
-registry_ids = ["GF-130", "GF-360", "GF-361", "GF-362"]
-barrier_ids = ["BA-88", "BA-123", "BA-167"]
+registry_ids = ["GF-130", "GF-360", "GF-361", "GF-362", "GF-403", "GF-406", "GF-421", "GF-441"]
+barrier_ids = ["BA-88", "BA-123", "BA-167", "BA-185", "BA-203", "BA-208", "BA-212", "BA-215"]
 manuscripts = ["05-classical-denominators-v2"]
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-de-order-classical-sol.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-de-order-classical-sol.md", "notes/phase46/w1-a-digit-recurrence-sol.md", "notes/phase46/s0-hexagon-preprints-audit-sol.md"]
 
 [[problem]]
 id = "EOP-10"
@@ -308,10 +308,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, repository benchmark records and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-16", "BC-17", "BC-18"]
 bf_ids = []
-registry_ids = ["GF-110", "GF-121", "GF-360", "GF-362", "GF-366", "GF-369"]
-barrier_ids = ["BA-56", "BA-61", "BA-87", "BA-172"]
+registry_ids = ["GF-110", "GF-121", "GF-360", "GF-362", "GF-366", "GF-369", "GF-403", "GF-406", "GF-421"]
+barrier_ids = ["BA-56", "BA-61", "BA-87", "BA-172", "BA-185", "BA-203", "BA-208", "BA-212"]
 manuscripts = ["05-classical-denominators-v2"]
-notes = ["notes/phase32/factorial-information.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-de-order-classical-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md"]
+notes = ["notes/phase32/factorial-information.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-de-order-classical-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase46/w1-a-digit-recurrence-sol.md", "notes/phase46/w1-de-log-order-sol.md"]
 
 [[problem]]
 id = "EOP-11"
@@ -340,10 +340,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, via arXiv listings and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-01", "BC-04"]
 bf_ids = ["BF-22", "BF-25"]
-registry_ids = ["GF-46", "GF-101", "GF-126", "GF-262"]
+registry_ids = ["GF-46", "GF-101", "GF-126", "GF-262", "GF-436"]
 barrier_ids = ["BA-17", "BA-32"]
 manuscripts = ["16-computable-badly-approx-normality-v2"]
-notes = ["notes/phase31/cap-two-fields.md", "notes/phase25/nonlinear-and-badly-approx.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md"]
+notes = ["notes/phase31/cap-two-fields.md", "notes/phase25/nonlinear-and-badly-approx.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md", "notes/phase46/w1-fg-partitions-lambert-general-sol.md"]
 
 [[problem]]
 id = "EOP-12"
@@ -371,10 +371,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, repository registry, the pinned Sude release as compared in W1-HJ and the Phase 45 R4 review; the external Lean package was not rerun by this project"
 bc_ids = []
 bf_ids = ["BF-15", "BF-27"]
-registry_ids = ["GF-298", "GF-342", "GF-343", "GF-373", "GF-384", "GF-385", "GF-387"]
-barrier_ids = ["BA-152"]
+registry_ids = ["GF-298", "GF-342", "GF-343", "GF-373", "GF-384", "GF-385", "GF-387", "GF-426", "GF-432"]
+barrier_ids = ["BA-152", "BA-204"]
 manuscripts = ["candidate-l-reciprocal-fermat-v1", "candidate-l-divisibility-chain-v2"]
-notes = ["notes/phase44/w1-wildcard-sonnet.md", "notes/phase43/w1-wildcard-sonnet.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase45/w1-o1-open-problems-sol.md", "papers/candidate-l-divisibility-chain-v2/README.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md"]
+notes = ["notes/phase44/w1-wildcard-sonnet.md", "notes/phase43/w1-wildcard-sonnet.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase45/w1-o1-open-problems-sol.md", "papers/candidate-l-divisibility-chain-v2/README.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md", "notes/phase46/s0-audit-phase45-sol.md", "notes/phase46/w1-fg-partitions-lambert-general-sol.md", "notes/phase46/w1-l2-lean-consolidation-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
 
 [[problem]]
 id = "EOP-13"
@@ -401,10 +401,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, web search of the publisher record and bibliographic listings, and the Phase 46 R2 review, which located the question in Section 2, pages 102–103 of the note. An earlier scan read in Phase 46 was partly garbled, so the formulation above is the standard statement of the question and not a quotation"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
-registry_ids = []
-barrier_ids = []
+registry_ids = ["GF-410", "GF-428"]
+barrier_ids = ["BA-186", "BA-205", "BA-206"]
 manuscripts = []
-notes = ["notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md"]
+notes = ["notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md", "notes/phase46/w3-escalation-sol.md"]
 
 [[problem]]
 id = "EOP-14"
@@ -432,10 +432,10 @@ formal_conjectures = ""
 status_checked = "2026-12-04, literature search, the Phase 45 R4 review of the related entry EOP-07 and the Phase 46 R2 review, which read the 1950 note at pages 591–593; the other primary papers were not re-read in this phase"
 bc_ids = ["BC-01", "BC-02", "BC-03", "BC-04", "BC-05"]
 bf_ids = ["BF-22"]
-registry_ids = ["GF-94", "GF-101"]
-barrier_ids = ["BA-36", "BA-48"]
+registry_ids = ["GF-94", "GF-101", "GF-428"]
+barrier_ids = ["BA-36", "BA-48", "BA-185", "BA-206"]
 manuscripts = []
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-a-alternative-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md"]
 
 [[problem]]
 id = "EOP-15"
@@ -467,7 +467,7 @@ formal_conjectures = "FormalConjectures/ErdosProblems/257.lean"
 status_checked = "2026-12-04, the Phase 46 R2 review of the live tracker page, the Formal Conjectures source, the Erdős 1948 and Mathematics Student texts, the Borwein 1991 and 1992 papers and Tao and Teräväinen version 2, with the Borwein titles and page ranges and the Tao and Teräväinen version and Theorem 1.3 rechecked in the repair pass; the attribution of the problem to Erdős and Graham follows the Kovač–Tao discussion"
 bc_ids = ["BC-37"]
 bf_ids = ["BF-15", "BF-18"]
-registry_ids = ["GF-342", "GF-384", "GF-385"]
-barrier_ids = []
+registry_ids = ["GF-342", "GF-384", "GF-385", "GF-425", "GF-426"]
+barrier_ids = ["BA-204"]
 manuscripts = ["candidate-l-divisibility-chain-v2"]
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md", "notes/phase46/s0-audit-phase45-sol.md"]

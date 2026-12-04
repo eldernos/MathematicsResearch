@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 45"
+status_as_of = "Phase 46"
 category_count = 5
-record_count = 184
+record_count = 215
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -2978,3 +2978,499 @@ bypass_conditions = "Use an operation with a different image law and prove carry
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only)"
 sources = ["notes/phase45/w1-de-order-classical-sol.md","notes/phase45/r1-review-abcde-sonnet.md"]
+
+[[barrier]]
+id = "BA-185"
+name = "Soft digit statistics permit a missing symbol"
+category = "information_limitation"
+registry_ids = ["GF-403","GF-410"]
+expansion_ids = []
+benchmarks = ["BC-01","BC-08","BC-09","BC-16"]
+target_property = "Recurrence of an individually specified digit or staying pair."
+blocked_mechanism = "Transcendence, finite prefix observations, an unrestricted irrationality exponent, or large complexity within a subalphabet."
+statement = "Every finite prefix admits transcendental extensions both with eventual omission and with recurrence of every word. A typical point of a missing-digit subshift can have maximal complexity there and finite irrationality exponent."
+witness_or_bound = "Two allowed symbols give continuum many avoiding extensions. The exponent-two strengthening uses the named extremality theorem."
+bypass_conditions = "Supply an estimate about the specified arithmetic orbit or digit."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r4-review-aalt-sol.md"]
+
+[[barrier]]
+id = "BA-186"
+name = "Sum and difference sets fill the missing-digit hulls"
+category = "information_limitation"
+registry_ids = ["GF-410"]
+expansion_ids = []
+benchmarks = []
+target_property = "Exclude simultaneous digit avoidance from additive set membership."
+blocked_mechanism = "Checking a shift in K_d−K_d or a value in K_d+K_d."
+statement = "For every single omitted digit in base b ≥ 3 the sum and difference of its missing-digit Cantor set fill their convex hulls."
+witness_or_bound = "For allowed minimum u and maximum v of the real Cantor set, the intervals are [2u,2v] and [u−v,v−u]."
+bypass_conditions = "Test the actual intersection fiber with the affine carry graph."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/w3-escalation-sol.md"]
+
+[[barrier]]
+id = "BA-187"
+name = "Remainder support density does not bound digit destruction"
+category = "transfer_counterexample"
+registry_ids = ["GF-412"]
+expansion_ids = []
+benchmarks = []
+target_property = "Transfer digit recurrence from a core to its sum with a sparse addend."
+blocked_mechanism = "Substituting the support density of the addend for changed-position density or dropping run control."
+statement = "A normal decimal core can lose all threes with support density 19/200, less than 1/10. A nonnormal core with positive lower nine-frequency can lose all nines with a zero-density addend."
+witness_or_bound = "Use aligned 33 + 07 = 40, or insert one carry at the end of each run in 0 followed by 9ⁱ 0 1ⁱ for i ≥ 1."
+bypass_conditions = "Use changed-position bounds or the localized carry and absorber assumptions."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r4-review-aalt-sol.md"]
+
+[[barrier]]
+id = "BA-188"
+name = "Normal summands can have an arbitrary fractional sum"
+category = "transfer_counterexample"
+registry_ids = ["GF-412","GF-413","GF-420"]
+expansion_ids = []
+benchmarks = []
+target_property = "Distribution of a sum of arithmetic or arbitrary digit streams."
+blocked_mechanism = "Marginal normality or uniform marginal cylinder frequencies."
+statement = "For every real y, some pair of absolutely normal reals has sum congruent to y modulo one."
+witness_or_bound = "Choose A in the intersection of the two full-measure normality sets for A and {y−A}."
+bypass_conditions = "Prove joint laws, signed carry control or an exact merged approximation on the specified windows."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/w1-de-log-order-sol.md"]
+
+[[barrier]]
+id = "BA-189"
+name = "Short prefixes of uniform moments leave a digit absent"
+category = "information_limitation"
+registry_ids = ["GF-409"]
+expansion_ids = []
+benchmarks = []
+target_property = "Positive lower frequency of a prescribed digit."
+blocked_mechanism = "Matching fewer than the sharp prefix of uniform digit-power moments."
+statement = "For k below the first forcing index, some rational digit law matches the first k uniform moments and omits the digit."
+witness_or_bound = "For decimal digit 5 a rational witness matches the first eight moments. The separate powers 2 to 9 give a positive dual bound of 1/100."
+bypass_conditions = "Use a certificate for the available moment rows. Prefix thresholds apply to prefixes only."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r4-review-aalt-sol.md"]
+
+[[barrier]]
+id = "BA-190"
+name = "Complete rational cycles leave shorter visits undetermined"
+category = "information_limitation"
+registry_ids = ["GF-413","GF-414"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BC-49","BF-01"]
+target_property = "A uniform hit or lower count on prescribed incomplete cyclic intervals."
+blocked_mechanism = "Complete-cycle grids, symmetry, and unordered membership data."
+statement = "With only the complete grid and its unordered hits specified, a shorter segment can avoid the target whenever its complement has enough residues."
+witness_or_bound = "A full cycle with m hits gives at least m⌊M/P⌋ hits over M consecutive shifts of a known period P. Below one period this bound may vanish."
+bypass_conditions = "Prove a cyclic hit-gap bound or an ordered incomplete-cycle estimate."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-191"
+name = "Cleared Stoneham phases forget the transient gap coordinate"
+category = "information_limitation"
+registry_ids = ["GF-414","GF-418"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BC-49","BF-01"]
+target_property = "Uniform aggregate pre-clearing word or digit counts."
+blocked_mechanism = "Inference from a cleared residual orbit alone."
+statement = "Different unit numerators with the same residual coordinate have identical entire cleared orbits and different possible transient words. An arbitrary fixed-width word or a macroscopic constant run can occur in the alternate transient data at an interior gap shift."
+witness_or_bound = "The grid spacing of the unused coordinate is at most rad(b)/bᵉ with e = cᵏ−pn, exponentially small deep in the gap."
+bypass_conditions = "Use the actual one-layer numerator and prove the clipped gap harmonic cancellation or uniform prefix count."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+
+[[barrier]]
+id = "BA-192"
+name = "ST-10 separation alone permits permanent single-digit omission"
+category = "information_limitation"
+registry_ids = ["GF-364","GF-416","GF-417"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BC-49"]
+target_property = "All specified ternary digits or pairs recurring, or strict ternary upper discrepancy."
+blocked_mechanism = "ST-10 shift separation, superlinear word complexity, and superlogarithmic aggregate defects on their own."
+statement = "Branching avoidance languages support irrationals satisfying the stated ST-10 separation family and avoiding the associated pairs. This includes omission of a ternary digit. Both defect counts growing superlogarithmically also permit lower density zero as a counting condition."
+witness_or_bound = "Use a Perron Markov law on a branching component, with the cylinder decay and Borel–Cantelli bound. Square-index starts demonstrate the counting gap."
+bypass_conditions = "Obtain ordered dyadic-segment estimates for the actual number and linear counts for both pair defects when targeting strict discrepancy."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+
+[[barrier]]
+id = "BA-193"
+name = "Factorial block protection is weaker than corridor exclusion"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-423"]
+expansion_ids = ["EA-02"]
+benchmarks = []
+target_property = "Exclude rationality for the literal reciprocal factorial-minus-one sum."
+blocked_mechanism = "Using uniquely protected primes of a finite block without controlling the rest of the corridor."
+statement = "Block-level valuation protection need not be global. Even global residue information modulo P excludes no class when the scaled positive corridor has width larger than P."
+witness_or_bound = "For the common denominator D and corridor width R, every residue class has a positive representative in (0,DR) when DR > P."
+bypass_conditions = "Control competing global valuations and force a least positive residue at least DR at infinitely many cuts."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+
+[[barrier]]
+id = "BA-194"
+name = "Bounded nonzero factorial shifts defeat termwise absorption"
+category = "actual_restriction"
+registry_ids = ["GF-398","GF-424"]
+expansion_ids = ["EA-02"]
+benchmarks = []
+target_property = "Use a termwise absorbing factorial cut for bounded nonzero shifts."
+blocked_mechanism = "Divisibility of each shifted denominator by the unshifted factorial at the cut."
+statement = "For fixed |s_N| ≤ C with s_N ≠ 0 and sufficiently large N, the part of N!+s_N supported on primes up through N divides |s_N|. The denominator has a prime factor larger than N and cannot divide N!."
+witness_or_bound = "Small-prime valuations agree with those of s_N, and primes C < p ≤ N divide N! but not N!+s_N."
+bypass_conditions = "Study reduced denominators of sums with cancellations, or allow zero shifts on the required cut schedule."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+
+[[barrier]]
+id = "BA-195"
+name = "Fixed ternary suffixes and arbitrary dyadic residues coexist"
+category = "information_limitation"
+registry_ids = ["GF-427"]
+expansion_ids = []
+benchmarks = []
+target_property = "Finiteness of exponents in Erdős #406."
+blocked_mechanism = "Combining any fixed ternary suffix with a fixed dyadic congruence on a candidate integer."
+statement = "Every admissible suffix with units digit one occurs along a full power-of-two exponent class at its depth. Every finite admissible ternary suffix is also extendible to a positive integer in any prescribed class modulo 2ʳ for r ≥ 3."
+witness_or_bound = "At most eight isolated additional ternary ones suffice and can be placed arbitrarily high, preserving nonadjacency when present."
+bypass_conditions = "Use growing depth with global constraints from equality to the power of two."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+
+[[barrier]]
+id = "BA-196"
+name = "Reused one-colour helper banks collide across stages"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-429"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Disjoint full helper banks for the constructive dyadic partition."
+blocked_mechanism = "Reusing a single colour in the stated fixed-stage-ratio full-bank schedule."
+statement = "At one ordinary prime-power label, stages at distance h sharing a bank prime have overlapping full offers exactly when 2^(hP) ≤ r. A cyclic rotation of C nonempty colours makes the full banks disjoint exactly when CP > ⌊log₂ r⌋."
+witness_or_bound = "At consecutive stages, the duplicate helper has indices F_i k R and F_(i+1)k as soon as r ≥ R = 2ᴾ."
+bypass_conditions = "Rotate the balanced bank colours or change the offer schedule."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+
+[[barrier]]
+id = "BA-197"
+name = "All-radix strict discrepancy gaps require the second Borel level"
+category = "information_limitation"
+registry_ids = ["GF-438"]
+expansion_ids = []
+benchmarks = []
+target_property = "Recognition of a nontrivial strict upper or lower discrepancy gap."
+blocked_mechanism = "A Π⁰₂ recognition rule on digit space or the canonical real interval."
+statement = "D⁺ < θ for 0 < θ ≤ 1 and D⁻ > θ for 0 ≤ θ < 1 are Σ⁰₂-complete in every radix."
+witness_or_bound = "Continuous finite-firing reductions give the claimed completeness, extending the binary scope of BA-181."
+bypass_conditions = "Restrict the domain or use the corresponding second-level Borel class."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-wildcard-sonnet.md","notes/phase46/r2-review-p2-w2-sol.md"]
+
+[[barrier]]
+id = "BA-198"
+name = "Every discrepancy limit level requires the third Borel level"
+category = "information_limitation"
+registry_ids = ["GF-438","GF-439"]
+expansion_ids = []
+benchmarks = []
+target_property = "Lower-complexity recognition of convergence to a prescribed discrepancy."
+blocked_mechanism = "Σ⁰₃ recognition on arbitrary digit streams or canonical reals."
+statement = "Convergence to every θ in [0,1] and existence of the discrepancy limit are Π⁰₃-complete in every radix. The corresponding rational-limit predicates on total digit codes have no Σ⁰₃ separator."
+witness_or_bound = "Row-finiteness reductions yield separated excursion levels. Normality and maximal discrepancy are the endpoint convergence cases."
+bypass_conditions = "Restrict the input class or use stronger descriptive or oracle information."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-wildcard-sonnet.md","notes/phase46/r2-review-p2-w2-sol.md"]
+
+[[barrier]]
+id = "BA-199"
+name = "Two-value discrepancy promises prevent limit computation in every radix"
+category = "information_limitation"
+registry_ids = ["GF-439"]
+expansion_ids = []
+benchmarks = []
+target_property = "Uniform limit approximation of D⁺ or D⁻ on valid total digit programs."
+blocked_mechanism = "Computable approximants with fixed two-value promises."
+statement = "In every base, uniform limit approximation fails for D⁺ on {ρ,1}, rational ρ ∈ [0,1), and for D⁻ on {0,ρ}, rational ρ ∈ (0,1)."
+witness_or_bound = "Threshold separation would make the finite-enumeration predicate decidable in the limit."
+bypass_conditions = "Use stronger effective information or restrict the promise to a suitable subfamily."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-wildcard-sonnet.md","notes/phase46/r2-review-p2-w2-sol.md"]
+
+[[barrier]]
+id = "BA-200"
+name = "Multipliers below bᴸ−1 cannot reach maximal discrepancy"
+category = "actual_restriction"
+registry_ids = ["GF-437"]
+expansion_ids = []
+benchmarks = []
+target_property = "Map an L-normal real into K_b by integer multiplication."
+blocked_mechanism = "Concentration on the fixed-point preimage grid for a subthreshold multiplier."
+statement = "For 1 ≤ m < bᴸ−1 the split-grid caps force a uniform upper discrepancy bound strictly below one over L-normal inputs."
+witness_or_bound = "After removing the radix-supported factor the grid size d is below bᴸ−1 and its largest packing cap is (d+1)/bᴸ."
+bypass_conditions = "Use a multiplier passing the exact grid-feasibility test. The minimum is bᴸ−1."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-wildcard-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-201"
+name = "Exponent-one run bounds permit maximal upper discrepancy"
+category = "information_limitation"
+registry_ids = ["GF-401","GF-402","GF-441"]
+expansion_ids = []
+benchmarks = []
+target_property = "Infer positive transition or unwrapped density from the dyadic restricted exponent."
+blocked_mechanism = "Using the restricted exponent-one conclusion alone."
+statement = "A binary irrational with run blocks 0^(k²)1^(k²) has dyadic restricted exponent one, maximal upper discrepancy and sublinear unwrapped mass in the stated endpoint model."
+witness_or_bound = "Runs have length O(k²) at start Θ(k³), and all but O(log k) sites per run are wrapped at the model scales."
+bypass_conditions = "Prove linear-scale digit or tail-dependent recurrence for the actual orbit."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/s0-hexagon-preprints-audit-sol.md"]
+
+[[barrier]]
+id = "BA-202"
+name = "Positive logarithm cutoffs need almost full seed depth"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-419","GF-420"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Small absolute scaled error near prefix depth N."
+blocked_mechanism = "A positive complete seed cutoff of polylogarithmic size."
+statement = "The first omitted admissible seed is within a bounded distance of cutoff S and already contributes a scaled term of order b^(N−S)/S."
+witness_or_bound = "Small absolute scaled error in this model needs S ≥ N−O(log N)."
+bypass_conditions = "Prove a modular omitted-phase estimate or use a different representation."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-203"
+name = "Guarded post-clearing windows permit very few transitions"
+category = "information_limitation"
+registry_ids = ["GF-403","GF-421"]
+expansion_ids = []
+benchmarks = []
+target_property = "A growing transition count inside a certified window."
+blocked_mechanism = "A long guarded window, odd denominator and absence of half-turn symmetry."
+statement = "There are certified windows of length proportional to an unbounded period with a bounded transition count even without the complementary orbit phase."
+witness_or_bound = "Use 1/(2ʳ−1) for odd r and its word 0^(r−1)1. Small irrational perturbations preserve the window."
+bypass_conditions = "Prove an arithmetic visit bound for the actual numerator and window."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-204"
+name = "Exact chain frequencies may be noncomputable"
+category = "information_limitation"
+registry_ids = ["GF-385","GF-432"]
+expansion_ids = []
+benchmarks = []
+target_property = "Compute limiting strict-chain word frequencies without effective chain input."
+blocked_mechanism = "Treating the existence of an exact convergent formula as an unconditional computability statement."
+statement = "Some binary strict divisibility chains have noncomputable one-frequency, despite the exact identities and uniform layer error modulus."
+witness_or_bound = "Start with 3,6 and branch at successive even stages by doubling or quadrupling, then take the stated large padding layer. Frequency intervals for the two branches are disjoint, giving uncountably many values."
+bypass_conditions = "Supply effective access to the chain for the uniform relative algorithm."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/s0-audit-phase45-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+
+[[barrier]]
+id = "BA-205"
+name = "Affine strict exclusion may permit eventual simultaneous avoidance"
+category = "transfer_counterexample"
+registry_ids = ["GF-410","GF-411"]
+expansion_ids = []
+benchmarks = []
+target_property = "Transfer strict Cantor intersection exclusion to eventual tails."
+blocked_mechanism = "Using the strict initial phase graph only."
+statement = "The middle-third intersection with real shift 1/3 is rational-only, yet the eventual avoidance set has full Cantor dimension because the phase reaches zero."
+witness_or_bound = "For m = 1 and r = 1/3 the forward phase is zero after one step."
+bypass_conditions = "Use every reachable rational shift phase with the appropriate fractional-part carry."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r4-review-aalt-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+
+[[barrier]]
+id = "BA-206"
+name = "Cap-two field normality leaves Mahler's algebraic intersection"
+category = "equivalence_reformulation"
+registry_ids = ["GF-101","GF-428"]
+expansion_ids = []
+benchmarks = ["BC-01","BF-22"]
+target_property = "Exclude all irrational algebraic points of the middle-thirds Cantor set."
+blocked_mechanism = "Using absolute normality of the transcendental elements in the GF-101 real closed field."
+statement = "The GF-101 field F satisfies F ∩ C = ℝ_alg ∩ C. Thus showing that F ∩ C contains only rational points is equivalent to Mahler's original question."
+witness_or_bound = "Every real closed subfield of ℝ contains ℝ_alg, and absolutely normal elements have ternary digit one."
+bypass_conditions = "Prove an algebraic digit-occurrence or separation statement for the right-hand intersection."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/w1-p1-manuscripts-sonnet.md","notes/phase46/r7-review-p1-manuscripts-sol.md"]
+
+[[barrier]]
+id = "BA-207"
+name = "Single-axis logarithm reset packets retain off-axis poles"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-397","GF-420"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Control the complete rational aggregate using reset-packet coverage."
+blocked_mechanism = "Using weighted coefficient tags as uniform all-prime denominator or phase control."
+statement = "The explicit packet resets control their designated primes, while an off-axis prime seed can give a pole at startup."
+witness_or_bound = "A prime seed m introduces its own m-pole before further terms can cancel it."
+bypass_conditions = "Supply off-axis cancellation and actual signed phase seam or joint bounds."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-208"
+name = "Finite enclosures leave extreme word boundaries shared"
+category = "information_limitation"
+registry_ids = ["GF-403","GF-419"]
+expansion_ids = []
+benchmarks = []
+target_property = "Automatically certify every start from an arbitrarily narrow common enclosure."
+blocked_mechanism = "Applying a bounded interior-boundary ambiguity rule to an extreme word."
+statement = "An extreme cylinder boundary can be shared at all prefix shifts and cause an unbounded ambiguity count."
+witness_or_bound = "A binary rational enclosure about zero of width below 2^(−N−1) can leave all N starts of 00 ambiguous."
+bypass_conditions = "Split at the shared boundary or prove a signed error margin."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w1-de-log-order-sol.md"]
+
+[[barrier]]
+id = "BA-209"
+name = "Larger multipliers need not pass the concentration test"
+category = "actual_restriction"
+registry_ids = ["GF-437"]
+expansion_ids = []
+benchmarks = []
+target_property = "Infer membership of a multiplied L-normal input in K_b from multiplier size alone."
+blocked_mechanism = "Treating the sharp minimum as an upper-tail classification of all multipliers."
+statement = "In binary at L = 3 the exact grid caps at multipliers 11 and 13 are 3/4 and 7/8, while 7 and 17 pass the test."
+witness_or_bound = "The primitive-root prime case has one nonzero grid cycle, fixing its common per-state weight."
+bypass_conditions = "Check the exact rational grid packing for the chosen multiplier."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-wildcard-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-210"
+name = "Aligned power-radix absence leaves other phases unrestricted"
+category = "transfer_counterexample"
+registry_ids = ["GF-403","GF-412"]
+expansion_ids = []
+benchmarks = []
+target_property = "Infer overlapping recurrence or absence from one alignment."
+blocked_mechanism = "Identifying a power-radix digit with occurrences on all source phases."
+statement = "An aligned bᵏ digit only tracks starts in one residue class modulo k. The full overlapping word law needs the sum over all k offsets."
+witness_or_bound = "A width-L source word at offset j can meet ⌈(j+L)/k⌉ grouped digits, which can exceed two."
+bypass_conditions = "Use the full phase decomposition and the appropriate bounded prefix end loss."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r4-review-aalt-sol.md"]
+
+[[barrier]]
+id = "BA-211"
+name = "Exact bounded-order source marginals omit multiplier carry information"
+category = "information_limitation"
+registry_ids = ["GF-422"]
+expansion_ids = []
+benchmarks = []
+target_property = "Certify a proposed higher exact order after applying an integer or affine multiplier."
+blocked_mechanism = "Using only the available low-order word marginals of the input."
+statement = "The image extension equations involve source words jointly with their carry paths and any rational forcing phase. Source marginals alone leave those joint weights unspecified."
+witness_or_bound = "The image digit is m d_(n+1)+c_(n+1)−bc_n with carry c_n from the fractional orbit. The endpoint constraints have (b−1)²b^(j−2) independent rows at extension j."
+bypass_conditions = "Establish the joint projections used by the image endpoint equations."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/w3-escalation-sol.md"]
+
+[[barrier]]
+id = "BA-212"
+name = "Fixed protected poles leave the location of a late cylinder free"
+category = "information_limitation"
+registry_ids = ["GF-403"]
+expansion_ids = []
+benchmarks = ["BC-08","BC-09","BC-16"]
+target_property = "Exclude omission using only pole location or numerator-unit protection."
+blocked_mechanism = "Fixed congruence on numerators of prime-power rational models and raw determinant spacing."
+statement = "Every open interval contains such protected rationals for all sufficiently large denominator exponents. A nonzero determinant only controls separation between rival rationals."
+witness_or_bound = "Numerators in a fixed nonzero class modulo p give spacing p^(1−h) at denominator pʰ."
+bypass_conditions = "Prove a feasible-prefix bound or an actual interval location or orbit estimate."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+
+[[barrier]]
+id = "BA-213"
+name = "Linear lower count permits unbounded waiting gaps"
+category = "information_limitation"
+registry_ids = ["GF-403","GF-421"]
+expansion_ids = []
+benchmarks = []
+target_property = "Syndetic occurrence of a chosen digit or word."
+blocked_mechanism = "Replacing a uniform moving-window estimate by a linear prefix count."
+statement = "An eventual linear lower prefix count for a digit can hold while its waiting gaps grow without bound."
+witness_or_bound = "Insert zero runs of length k between one runs of length k². The ones have density one and unbounded gaps."
+bypass_conditions = "Bound counts uniformly on moving windows at fixed length when claiming syndeticity."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-a-digit-recurrence-sol.md"]
+
+[[barrier]]
+id = "BA-214"
+name = "The prescribed octal triple requires a large source index"
+category = "actual_restriction"
+registry_ids = ["GF-295","GF-430"]
+expansion_ids = []
+benchmarks = ["BC-39","BF-26"]
+target_property = "Realize the complete GF-295 phase-two packet on actual nearby octal sources."
+blocked_mechanism = "Deriving a full multi-source packet from available isolated savings."
+statement = "A phase-two triple of distinct negative mark-one sources at a common exponent needs an index at least 2⁵⁴/9 for the ordinary signed series. The squarefree analogue needs at least 4 times the product of the first 25 odd primes."
+witness_or_bound = "Successive valuations are at least twelve apart, and the largest is at least 26. The squarefree cutoff is 465724728716994721800126633761014726140."
+bypass_conditions = "Prove actual correlations of consecutive source valuations above the cutoff."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+
+[[barrier]]
+id = "BA-215"
+name = "Restricted exponent one excludes better-than-inverse smooth approximants"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-441"]
+expansion_ids = []
+benchmarks = ["BC-08","BC-09"]
+target_property = "Construct arbitrarily precise rational models with excess precision over denominator size."
+blocked_mechanism = "Any fixed finite prime support for denominators under the stated restricted approximation hypothesis."
+statement = "If the fixed-support exponent-one bound holds for x, every infinite sequence with q tending to infinity and error at most q^(−1−δ), δ > 0, eventually uses a prime beyond each fixed bound."
+witness_or_bound = "For fixed-support error b^(−M), the admissible depth is at most (1+o(1))log_b q along such a sequence."
+bypass_conditions = "Vary the prime support or use the permitted precision regime. The named-constant hypothesis stays Conditional."
+evidence_level = "Conditional"
+lean_scope = "none (written implication under the stated hypothesis)"
+sources = ["notes/phase46/s0-hexagon-preprints-audit-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]

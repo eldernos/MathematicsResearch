@@ -94,8 +94,8 @@ class RegistryTests(unittest.TestCase):
     def test_evidence_of_selected_rows(self):
         self.assertEqual(find(DATA, "ln 2", 2, "every digit")["evidence"], "Kernel-verified")
         self.assertEqual(find(DATA, "α₂,₃", 20)["evidence"], "Paper proof")
-        self.assertEqual(find(DATA, "α₂,₃", 40)["registry_ids"], ["GF-365"])
-        self.assertEqual(find(DATA, "α₃,₅", 6)["registry_ids"], ["GF-365"])
+        self.assertEqual(find(DATA, "α₂,₃", 40)["registry_ids"], ["GF-365", "GF-414", "GF-415", "GF-418"])
+        self.assertEqual(find(DATA, "α₃,₅", 6)["registry_ids"], ["GF-365", "GF-414", "GF-418"])
         self.assertEqual(find(DATA, "α₂,₃", 6, "0")["registry_ids"], ["GF-396"])
         self.assertEqual(find(DATA, "Erdős–Borwein constant E(2)", 2)["evidence"], "Lean-supported paper proof")
         self.assertEqual(find(DATA, "α₂,₃", 3)["evidence"], "Open")
@@ -274,9 +274,16 @@ class RuleTests(unittest.TestCase):
         self.assertRejects(lambda e, d: e.update(strength_class="open"), "strength_class open requires", j)
 
     def test_evidence_is_no_stronger_than_its_source(self):
-        j = self.idx("α₂,₃", 20)  # GF-365 is a paper result
+        j = self.idx("α₂,₃", 20)  # GF-365 is Lean-supported (lean+paper); GF-414, GF-415 and GF-418 are paper results
         self.assertRejects(lambda e, d: e.update(evidence="Kernel-verified"), "stronger than every linked", j)
-        self.assertRejects(lambda e, d: e.update(evidence="Lean-supported paper proof"), "stronger than every linked", j)
+
+        def paper_only(e, d, evidence):
+            e.update(registry_ids=["GF-414", "GF-415", "GF-418"],
+                     source="GF-414, a written proof of pre-clearing Stoneham residues and aggregate digit tests",
+                     evidence=evidence)
+        self.assertEqual(errors_for(lambda e, d: paper_only(e, d, "Paper proof"), j), [])
+        self.assertRejects(lambda e, d: paper_only(e, d, "Lean-supported paper proof"), "stronger than every linked", j)
+        self.assertRejects(lambda e, d: paper_only(e, d, "Kernel-verified"), "stronger than every linked", j)
         self.assertRejects(lambda e, d: e.update(evidence="External input"), "repository row carries", j)
         self.assertRejects(lambda e, d: e.update(registry_ids=[]), "links at least one registered result", j)
         self.assertRejects(lambda e, d: e.update(source="a paper"), "names a linked registered result", j)

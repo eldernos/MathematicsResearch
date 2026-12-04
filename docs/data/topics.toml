@@ -48,6 +48,7 @@ modules = [
   "StonehamPolynomialPrefix", "StonehamSquare", "StonehamJoint", "StonehamStatements", "StonehamOrbit", "StonehamOrder",
   "StonehamComponents", "ProductThreeFive", "ProductThreeFivePrefix", "ProductThreeFiveWindows", "PolynomialInsertions",
   "Insertion", "CellModel", "CellLimits",
+  "CrossRadixStoneham",
 ]
 
 [localized]
@@ -95,6 +96,7 @@ title = "Rational-orbit certificates"
 modules = [
   "ArithmeticCertificate", "ApproximateDiscrepancy", "SmoothOrbit", "SmoothCertificates", "OrbitSum", "CertificateBlocks",
   "CapTwoJointWeyl", "ModularHyperbolaBijection", "WeightedBlocks", "DiscrepancyChecker", "ExactProfile", "CellProfile", "JointFiveThirteen",
+  "DigitRecurrenceConsolidation",
 ]
 
 [coverage]

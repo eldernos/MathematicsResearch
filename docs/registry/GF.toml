@@ -5013,12 +5013,13 @@ related = ["GF-285"]
 id = "GF-322"
 title = "Strict binary upper discrepancy is equivalent to positive lower transition density"
 topic = "classical"
-status = "paper"
-statement = "For any binary orbit, D⁺ < 1 holds exactly when the lower transition density is positive, equivalently when the lower mean of the distance to the nearest integer is positive. The same positivity can be tested through guarded rational windows of comparable successive lengths and negligible clearing."
-scope = "Paper proof of the criterion. Its logarithm instance reduces to one explicit odd-residue interval-count theorem. That density estimate and the corresponding named-constant discrepancy conclusions are Open. Cross-provider AI review is not independent human peer review."
-proof = ["notes/phase44/w1-classical-intrinsic-sol.md", "notes/phase44/r4-review-defghj-sonnet.md"]
+status = "lean+paper"
+statement = "For every real x, strict binary upper discrepancy D⁺ < 1 is equivalent to positive lower density of overlapping digit changes. It is also equivalent to a positive lower mean of the distance of the doubling phases to the nearest integer. Guarded rational windows of comparable successive lengths with negligible clearing give the stated positivity test."
+scope = "Lean-supported paper proof. Lean verifies the transition equivalence, with the new declaration using the reverse orientation of the existing theorem. The nearest-integer and guarded-window equivalences are written deductions. The explicit logarithm odd-residue density estimate and resulting named-constant discrepancy bounds remain Open."
+lean = ["NormalityChecker.DigitRecurrenceConsolidation.binary_positive_lower_transition_iff_strict_upper_discrepancy","NormalityChecker.discrepancy_lt_one_iff_transitions"]
+proof = ["notes/phase44/w1-classical-intrinsic-sol.md", "notes/phase44/r4-review-defghj-sonnet.md", "NormalityChecker/DigitRecurrenceConsolidation.lean#L172", "notes/phase46/w1-l2-lean-consolidation-sol.md", "notes/phase46/r5-review-lean-sonnet.md"]
 computation = ["scripts/phase44_classical_intrinsic_sol.py"]
-related = ["GF-284", "GF-319", "GF-320"]
+related = ["GF-284", "GF-319", "GF-320", "GF-419", "GF-421"]
 
 [[result]]
 id = "GF-323"
@@ -5495,24 +5496,26 @@ related = ["ST-10","GF-351"]
 id = "GF-364"
 title = "Density-one ternary Stoneham reproduction and a two-pair test"
 topic = "stoneham"
-status = "paper"
-statement = "Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior. Strict upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive, with D⁺ at most one minus the minimum of 1/30 and these two lower frequencies."
-scope = "Paper proof. The pure-power separation of ST-10 uses the Subspace Theorem. Positivity of both lower frequencies for the actual ternary expansion remains Open."
-proof = ["notes/phase45/w3-escalation-named-targets-sol.md","notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r8-review-w3-escalation-sonnet.md"]
+status = "lean+paper"
+statement = "Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior and limiting discrepancy extrema. For every real x, strict ternary upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive. Its D⁺ is at most one minus the minimum of 1/30 and those two lower frequencies."
+scope = "Lean-supported paper proof. The kernel verifies the exact ternary split, the general real Hamming and pair theorems, and the symbolic-stream transfer with its stated hypotheses. The Stoneham-specific density-zero mismatch uses the written stitch deduction and the ST-10 pure-power separation via the Schmidt–Schlickewei Subspace Theorem as External input. Positivity of both lower defect densities for the actual ternary orbit remains Open."
+lean = ["NormalityChecker.DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_iff_pairs","NormalityChecker.DigitRecurrenceConsolidation.ternary_discrepancy_le_pair_rates","NormalityChecker.DigitRecurrenceConsolidation.ternary_upper_discrepancy_le_pair_liminfs","NormalityChecker.DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_of_pairs","NormalityChecker.DigitRecurrenceConsolidation.wordFreq_sub_tendsto_zero_of_hamming","NormalityChecker.DigitRecurrenceConsolidation.discrepancy_sub_tendsto_zero_of_hamming","NormalityChecker.DigitRecurrenceConsolidation.hamming_preserves_limits","NormalityChecker.DigitRecurrenceConsolidation.ternary_stream_hamming_preserves_limits","NormalityChecker.DigitRecurrenceConsolidation.ternary_stream_strict_upper_discrepancy_of_pairs","NormalityChecker.DiscoveryIntegration.stoneham_23_actual_ternary_split"]
+proof = ["notes/phase45/w3-escalation-named-targets-sol.md","notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r8-review-w3-escalation-sonnet.md","NormalityChecker/DigitRecurrenceConsolidation.lean#L1062","notes/phase46/w1-l2-lean-consolidation-sol.md","notes/phase46/r5-review-lean-sonnet.md","papers/candidate-n-cross-radix-stoneham-v1/paper.tex"]
 inputs = ["Schmidt–Schlickewei Subspace Theorem via ST-10"]
 computation = ["scripts/phase45_w3_escalation_sol.py"]
-related = ["ST-10","GF-363"]
+related = ["ST-10","GF-363","GF-416","GF-417"]
 
 [[result]]
 id = "GF-365"
 title = "Power-saving discrepancy in cross-radix Stoneham windows"
 topic = "stoneham"
-status = "paper"
+status = "lean+paper"
 statement = "For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ."
-scope = "Paper proof. The kernel geometric tail bound and GF-363 give auxiliary floor and clearance tools. The paper's incomplete-cycle estimate is the core of the power saving. The listed radices lack the parameter divisibility required in Bailey–Borwein Theorem 2."
-proof = ["notes/phase45/w3-escalation-named-targets-sol.md","notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r8-review-w3-escalation-sonnet.md","notes/phase45/r9-review-lean-sonnet.md","NormalityChecker/DiscoveryIntegration.lean"]
+scope = "Lean-supported paper proof. Lean proves the qualitative cleared-window interval theorem with a supplied clearance threshold, and the classical limsup discrepancy and positive lower greedy word bounds. The classical kernel theorem permits any divisor u > 1 of c coprime to B = bᵖr, with r > 0 and r < b^(p(c−1)). It includes both named instances. Written deductions supply the all-prefix power saving, quantitative interval completion and cycle-grid bias, the general valuation-threshold specialization and the upper word-frequency coefficient. The separate time-Fourier exponential-sum bound supplies only part of the paper completion argument."
+lean = ["NormalityChecker.CrossRadixStoneham.classical_of_coprime_divisor","NormalityChecker.CrossRadixStoneham.classical","NormalityChecker.CrossRadixStoneham.stoneham_23","NormalityChecker.CrossRadixStoneham.stoneham_35_radix6","NormalityChecker.CrossRadixStoneham.discrepancy_and_interval_frequencies","NormalityChecker.CrossRadixStoneham.geometric_uniform_component","NormalityChecker.CrossRadixStoneham.window_interval_estimate","NormalityChecker.CrossRadixStoneham.reduced_prefix","NormalityChecker.CrossRadixStoneham.tail_bound","NormalityChecker.CrossRadixStoneham.shifted_prefix_den","NormalityChecker.CrossRadixStoneham.residual_factor","NormalityChecker.CrossRadixStoneham.series_classical","NormalityChecker.CrossRadixStoneham.twisted_cycle_energy_bound","NormalityChecker.CrossRadixStoneham.twisted_cycle_unit_bound","NormalityChecker.CrossRadixStoneham.twisted_cycle_reduced_bound","NormalityChecker.CrossRadixStoneham.incomplete_exponential_sum_bound"]
+proof = ["notes/phase45/w3-escalation-named-targets-sol.md","notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r8-review-w3-escalation-sonnet.md","notes/phase45/r9-review-lean-sonnet.md","NormalityChecker/DiscoveryIntegration.lean","NormalityChecker/CrossRadixStoneham.lean","notes/phase46/w1-l1-lean-stoneham-sol.md","notes/phase46/r5-review-lean-sonnet.md","papers/candidate-n-cross-radix-stoneham-v1/paper.tex"]
 computation = ["scripts/phase45_w3_escalation_sol.py"]
-related = ["GF-363","ST-08","ST-11"]
+related = ["GF-363","ST-08","ST-11","GF-413","GF-414","GF-415"]
 
 [[result]]
 id = "GF-366"
@@ -5719,22 +5722,22 @@ id = "GF-384"
 title = "Greedy Lambert reflection and kernel-verified simple nonnormality"
 topic = "discrepancy"
 status = "lean"
-statement = "For strictly increasing a with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁, the real Lambert sum Σⱼ≥0 1/(b^aⱼ−1) has the kernel greedy-prefix, zero-carry reflection and digit-recursion identities in radix b ≥ 2. The sum fails simple normality if b ≥ 3 or a₀ ≥ 3."
-scope = "Kernel-verified. The source is indexed from zero. The binary a₀ = 2 case is covered by the separate Candidate L v2 written deduction in GF-385."
-lean = ["NormalityChecker.DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period","NormalityChecker.DiscoveryIntegration.lambert_chain_greedy_prefix","NormalityChecker.DiscoveryIntegration.lambert_chain_zero_carry_reflection","NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion","NormalityChecker.DiscoveryIntegration.lambert_chain_low_counter"]
-proof = ["notes/phase45/w1-hj-phases-chains-sol.md","notes/phase45/w1-p-manuscripts-priority-sonnet.md","notes/phase45/r6-review-p-manuscripts-sol.md","notes/phase45/r9-review-lean-sonnet.md","papers/candidate-l-divisibility-chain-v2/paper.tex","NormalityChecker/DiscoveryIntegration.lean"]
+statement = "Let b ≥ 2 and let a be strictly increasing with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁. The real sum Σⱼ≥0 1/(b^(aⱼ)−1) has the greedy-prefix, zero-carry reflection, digit-recursion and low-counter identities, and is simply nonnormal in radix b. In binary with a₀ = 2 its ones frequency through a_(4+4m) is at least 1/2+37/(225a₄) for every m ≥ 0."
+scope = "Kernel-verified. The source indexes periods from zero. The kernel establishes simple nonnormality for every chain in the statement, including the binary initial-period-two case. GF-385 supplies limiting word laws and discrepancy by written deduction."
+lean = ["NormalityChecker.DigitRecurrenceConsolidation.lambert_chain_simply_nonnormal","NormalityChecker.DigitRecurrenceConsolidation.binary_lambert_initial_two_prefix_bias","NormalityChecker.DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period","NormalityChecker.DiscoveryIntegration.lambert_chain_greedy_prefix","NormalityChecker.DiscoveryIntegration.lambert_chain_zero_carry_reflection","NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion","NormalityChecker.DiscoveryIntegration.lambert_chain_low_counter"]
+proof = ["notes/phase45/w1-hj-phases-chains-sol.md","notes/phase45/w1-p-manuscripts-priority-sonnet.md","notes/phase45/r6-review-p-manuscripts-sol.md","notes/phase45/r9-review-lean-sonnet.md","papers/candidate-l-divisibility-chain-v2/paper.tex","NormalityChecker/DiscoveryIntegration.lean","NormalityChecker/DigitRecurrenceConsolidation.lean#L581","notes/phase46/w1-l2-lean-consolidation-sol.md","notes/phase46/r5-review-lean-sonnet.md"]
 computation = ["scripts/phase45_hj_phases_chains_sol.py"]
-related = ["GF-342"]
+related = ["GF-342","GF-385","GF-432"]
 
 [[result]]
 id = "GF-385"
 title = "Strict-chain Lambert word laws and simple nonnormality in every radix"
 topic = "discrepancy"
 status = "lean+paper"
-statement = "For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact computable word frequencies and fails simple normality in the defining radix. The ordinary reciprocal chain limit is atomless, has convergent positive extreme discrepancy strictly below one, and has exact arbitrary-prefix counts and O_L(log N) word-count error. The orbit-law and discrepancy convergence also extend to the stated nonconstant integral polynomial weights on the ruler function."
-scope = "Lean-supported paper proof. The deduction uses GF-384 finite reflection and digit identities, including a written binary a₁ = 2 bias proof. The reflected geometric case overlaps Sude's 2026 release, whose external Lean package was not replayed here. Use GF-387 for the finite numerical enclosure."
+statement = "For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact limiting word-frequency formulas and fails simple normality in the defining radix. The formulas compute the frequencies relative to an oracle for the chain and give ordinary computability when the chain is computable. The ordinary reciprocal chain limit is atomless, has convergent extreme discrepancy strictly between zero and one, and has exact arbitrary-prefix counts with O_L(log N) word-count error for each fixed chain. The orbit-law and discrepancy convergence extend to the stated nonconstant integral polynomial weights on the ruler function."
+scope = "Lean-supported paper proof. The written limit deduction uses the GF-384 greedy-prefix and digit-recursion identities. GF-384 contains the kernel theorem lambert_chain_simply_nonnormal, including the binary first-period-two case, and the kernel bias bound. Some noneffective chains have noncomputable frequencies. The reflected geometric case overlaps Sude's 2026 release, whose external Lean package was not replayed here. GF-387 gives the finite numerical enclosure."
 lean = ["NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion"]
-proof = ["notes/phase45/w1-hj-phases-chains-sol.md","notes/phase45/w1-p-manuscripts-priority-sonnet.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r6-review-p-manuscripts-sol.md","notes/phase45/r9-review-lean-sonnet.md","papers/candidate-l-divisibility-chain-v2/paper.tex","NormalityChecker/DiscoveryIntegration.lean"]
+proof = ["notes/phase45/w1-hj-phases-chains-sol.md","notes/phase45/w1-p-manuscripts-priority-sonnet.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r6-review-p-manuscripts-sol.md","notes/phase45/r9-review-lean-sonnet.md","papers/candidate-l-divisibility-chain-v2/paper.tex","NormalityChecker/DiscoveryIntegration.lean","notes/phase46/s0-audit-phase45-sol.md","notes/phase46/r3-review-fgos0-sonnet.md","notes/phase46/r5-review-lean-sonnet.md","NormalityChecker/DigitRecurrenceConsolidation.lean#L581"]
 inputs = ["Golomb (1963) for the Fermat–Lambert transform"]
 computation = ["scripts/phase45_hj_phases_chains_sol.py"]
 related = ["GF-342","GF-384","GF-387"]
@@ -5916,3 +5919,453 @@ scope = "Paper proof. The example establishes sharp order. It obeys the stated d
 proof = ["notes/phase45/w1-abc-alternative-sonnet.md","notes/phase45/w1-ab-wrap-recurrence-sol.md","notes/phase45/r5-review-abc-w2-sol.md"]
 computation = ["scripts/phase45_abc_alternative_sonnet.py"]
 related = ["GF-322","GF-348","GF-350"]
+
+[[result]]
+id = "GF-402"
+title = "Restricted approximation forces more than squared-log unwrapped shifts"
+topic = "classical"
+status = "paper"
+statement = "Assume that for every ε > 0, the distance from 2ⁿ ln 2 to the nearest integer is greater than 2^(−εn) for all sufficiently large n. For the GF-348 two-tail wrap count U_N through N, U_N/(ln N)² tends to infinity."
+scope = "Conditional. The hypothesis for ln 2 is external preprint input if adopted. The slab argument applies to the actual binary logarithm tails and gives an all-prefix conclusion. The digit-change implication also applies conditionally to π under the corresponding binary hypothesis."
+proof = ["notes/phase46/s0-hexagon-preprints-audit-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+inputs = ["Krisman's logarithm restricted-denominator preprint, as audited in S0"]
+computation = ["scripts/phase46_s0_hexagon_audit_sol.py"]
+related = ["GF-348","GF-401"]
+
+[[result]]
+id = "GF-403"
+title = "Rational return predicates for prescribed words"
+topic = "certificates"
+status = "paper"
+statement = "A rational enclosure classifies each proposed radix-b word start as hit, missed or unresolved at the boundary by the scaled integer floor range. For an irrational real with arbitrarily fine accessible rational enclosures, recurrence of a specified word on a specified phase is equivalent to certified hits at arbitrarily late starts. Signed rational residue guards give sufficient returns and controlled gaps between certified depths permit count interpolation."
+scope = "The π, e and ln 2 adapters provide finite predicates. A universal late-return schedule for an individual open digit or pair remains open. The theorem also gives the exact eventual missing-digit Cantor test and finite-width ambiguity bounds for nonextreme words."
+proof = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w2-t234-occurrence-adapters-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md","notes/phase46/r6-review-t234-sonnet.md"]
+computation = ["scripts/phase46_a_digit_recurrence_sol.py"]
+related = ["GF-322"]
+
+[[result]]
+id = "GF-404"
+title = "Word counts from disjoint certified windows"
+topic = "coverage"
+status = "lean"
+statement = "Counts of fully contained word starts in disjoint windows sum to a global lower bound. One such hit per window in an infinite disjoint family forces divergent word counts. Local frequency at least p, lower coverage at least ρ and a normalized boundary loss tending to zero imply lower word frequency at least ρp."
+scope = "Uses supplied windows and local bounds. At most L−1 boundary starts are charged to each window for a word of length L."
+lean = ["NormalityChecker.DigitRecurrenceConsolidation.wordFreq_liminf_ge_of_partial_coverage","NormalityChecker.DigitRecurrenceConsolidation.wordFreq_ge_coverage_sub_boundary","NormalityChecker.DigitRecurrenceConsolidation.wordCount_tendsto_atTop_of_windows","NormalityChecker.DigitRecurrenceConsolidation.wordCount_ge_sum_windows"]
+proof = ["notes/phase46/w1-l2-lean-consolidation-sol.md","notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/r5-review-lean-sonnet.md","NormalityChecker/DigitRecurrenceConsolidation.lean"]
+related = ["GF-403"]
+
+[[result]]
+id = "GF-405"
+title = "Rational stationary certificates for digit lower frequency"
+topic = "certificates"
+status = "lean"
+statement = "A rational pointwise certificate with nonnegative inequality multipliers and a telescoping coboundary forces its positive rational digit lower bound for stationary laws satisfying the rows. If the same rows hold asymptotically on an actual greedy orbit, the corresponding digit liminf satisfies the bound. There are exactly (b−1)ᵏ words of length k over b digits avoiding a given digit."
+scope = "Kernel theorem with explicit certificate and row hypotheses. The elementary avoiding-word cardinality supplies no digit-frequency estimate for a classical target."
+lean = ["NormalityChecker.DigitRecurrenceConsolidation.digitFreq_liminf_of_certificate","NormalityChecker.DigitRecurrenceConsolidation.stationary_digit_lower_of_certificate","NormalityChecker.DigitRecurrenceConsolidation.card_words_avoiding_digit"]
+proof = ["notes/phase46/w1-l2-lean-consolidation-sol.md","notes/phase46/r5-review-lean-sonnet.md","NormalityChecker/DigitRecurrenceConsolidation.lean"]
+related = ["GF-406","GF-409"]
+
+[[result]]
+id = "GF-406"
+title = "Sharp rational duals for recurrence, digit mass and carry laws"
+topic = "certificates"
+status = "paper"
+statement = "Given the stated stationary rows, rational duals give sharp lower bounds 1/8 for each binary staying pair, 1/12, 1/3 and 1/12 for the three ternary digits, and 1/5 for the output-one mass of the specified binary carry polytope. If the avoiding graph of a word family has only simple cyclic components, finite irrationality exponent forces a logarithmic lower count for the union, including binary 00 or 11 in π, e and ln 2."
+scope = "The LP rows must be proved for the actual target. The union bound uses the cited finite irrationality measures and does not select a single staying pair or a phase. The algebraic enhancement uses the Bugeaud–Evertse digit-change bound on a fixed multiple."
+proof = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+inputs = ["Published finite irrationality measures for π, e and ln 2","Bugeaud–Evertse algebraic digit-change theorem"]
+computation = ["scripts/phase46_a_digit_recurrence_sol.py","scripts/phase46_a_alternative_sonnet.py"]
+related = ["GF-403","GF-405","GF-409"]
+
+[[result]]
+id = "GF-407"
+title = "Sharp mixed and extreme word counts for Euler cubes"
+topic = "classical"
+status = "paper"
+statement = "For E_b = ∏ₙ≥1(1−b^(−n)), a nonextreme length-L word of E_b³ has (b^(−L)/r)√(2N) log_b √(2N)+O(√N) starts below N in each fixed residue class modulo r. In radix B = bʳ put F(N) = √(2rN) log_b √(2rN)/r. Each nonextreme width-w word has count B^(−w)F(N)+O(√N), and each constant extreme word has N/2−(1/2−B^(−w))F(N)+O(√N)."
+scope = "Mixed-word maximum gaps have sharp order √N. The limsup of the next gap divided by √n for either constant extreme word starting at n is √(2/r). Includes BC-30 and its aligned power radices. GF-04 retains the earlier limiting law."
+proof = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md","notes/phase46/r8-review-w3-sonnet.md"]
+inputs = ["Jacobi triangular expansion"]
+computation = ["scripts/phase46_a_digit_recurrence_sol.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-04"]
+
+[[result]]
+id = "GF-408"
+title = "Euler product digit counts in every power of three"
+topic = "classical"
+status = "paper"
+statement = "For BC-28, E₃ in radix 3ʳ, each nonextreme digit d has count (M_d/r)√(rN/6)+O_r(1), where M_d counts the two marker and two cut events across one period of r block indices. Positive M_d gives sharp gap order √N, and M_d = 0 gives at most finitely many initial hits. Each extreme digit has count N/2+O_r(√N)."
+scope = "In radix 9 the digits 1, 2, 3, 5, 6 and 7 each have √(N/3)/2+O(1) hits. In radix 27 the codes 1, 2, 3, 8, 9, 17, 18, 23, 24 and 25 recur at √(N/2)/3+O(1), code 15 occurs once, and all other nonextreme codes are absent. Rare recurring radix-27 codes have next-gap ratio tending to 6√2 when divided by √n."
+proof = ["notes/phase46/w1-a-digit-recurrence-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_a_digit_recurrence_sol.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-03"]
+
+[[result]]
+id = "GF-409"
+title = "Sharp prefixes of moments forcing a prescribed digit"
+topic = "certificates"
+status = "paper"
+statement = "The minimum mass of a specified digit among laws matching the first k uniform digit-power moments equals the optimal rational polynomial minorant value. The first forcing orders are 2 in radix 3, 2 for endpoints and 3 for interior digits in radix 4, and 4, 6, 8, 8, 9 by distance from the edge in radix 10. Below the threshold a rational zero-mass law realizes the moments."
+scope = "Thresholds concern the ordered prefix of moments. For decimal digit 5 the powers 2 through 9 already force mass at least 1/100. The sharp finite values and witnesses are certified by exact primal and dual replay."
+proof = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r4-review-aalt-sol.md"]
+computation = ["scripts/phase46_a_alternative_sonnet.py"]
+related = ["GF-405","GF-406"]
+
+[[result]]
+id = "GF-410"
+title = "Affine missing-digit intersections and doubling in every base"
+topic = "counterexamples"
+status = "paper"
+statement = "For a radix-b single-digit omission set and positive integer m with rational shift r, the reachable residual graph with arrows t ↦ bt−e+ma classifies strict and eventual affine intersections. Branching cyclic components characterize irrational points and give dimension log_b λ, with λ the largest reachable cyclic spectral radius. With doubling, irrational simultaneous omission is impossible exactly for every ternary digit and the two interior quaternary digits."
+scope = "Use all forward phases of r in the eventual graph. The real middle-third translation formula uses the largest period-zero fraction of balanced ternary r/2. The carry graph also distinguishes empty, finite and countably infinite intersections and gives the rational-only conclusions for the cited affine pairs."
+proof = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r4-review-aalt-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_a_alternative_sonnet.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-411","GF-428"]
+
+[[result]]
+id = "GF-411"
+title = "Exact finite carry-graph exclusion censuses"
+topic = "counterexamples"
+status = "computation"
+statement = "Exact finite graphs classify the stated ternary and quaternary cases for 2 ≤ m ≤ 30, the binary same-pair exclusions at m = 3, the stated decimal cases for 2 ≤ m ≤ 8, and the 56 strict real middle-third intersections with 1 ≤ m ≤ 8 and shifts −1/2, −1/3, −1/4, 0, 1/4, 1/3, 1/2."
+scope = "The 56-case grid concerns strict real intersections. Read eventual conclusions from their forward-phase graphs. Named-constant consequences can concern pairs of affine images, with individual recurrence still open."
+proof = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r4-review-aalt-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_a_alternative_sonnet.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-410"]
+
+[[result]]
+id = "GF-412"
+title = "Digit-change transfer under localized carries"
+topic = "coverage"
+status = "paper"
+statement = "A change at one digit can affect at most L length-L word starts. Carry absorbers protect entire word windows, and the clipped-run bound controls how a sparse addend can change a normal core. The sharp changed-position costs to kill a digit in a normal radix-b stream for b ≥ 3, or binary 00 or 11 in a normal binary stream, are 1/b and 1/6 respectively."
+scope = "Use the clipped right-end convention in the carry bound. The thresholds are Hamming costs. Power-radix word decomposition uses the full span across aligned blocks and keeps phases separate."
+proof = ["notes/phase46/w1-a-alternative-sonnet.md","notes/phase46/r4-review-aalt-sol.md"]
+computation = ["scripts/phase46_a_alternative_sonnet.py"]
+related = ["GF-364","GF-404"]
+
+[[result]]
+id = "GF-413"
+title = "Quantitative transfer from guarded rational orbit windows"
+topic = "stoneham"
+status = "paper"
+statement = "Clipped disjoint windows transfer word counts after exact seam and directional carry charges. For a fixed prime support coprime to radix B, a consecutive length-M segment of multiplication by B modulo Q has uniform interval-count error O(M/Q+√Q(1+log Q)²), uniformly in the prime-power exponents and starting unit. The general completion theorem separates cycle bias from incomplete-cycle error and treats exceptional factors on time progressions."
+scope = "Covers the quantitative completion input behind GF-365 and its stated variable-modulus extensions. Corrections for sums require joint, stratified or merged phase control. Complete-cycle geometry alone gives no ordered short-window law."
+proof = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+computation = ["scripts/phase46_bc_stoneham_transfer_sol.py"]
+related = ["GF-365","GF-404"]
+
+[[result]]
+id = "GF-414"
+title = "Exact pre-clearing Stoneham residues and aggregate digit tests"
+topic = "stoneham"
+status = "paper"
+statement = "For α(2,3) in radices 20 and 40 and α(3,5) in radix 6 the kth pre-clearing gap has exact greedy word counts from the rational section for each fixed width and all sufficiently large k. At shift n its denominator is cᵏb^(max(cᵏ−pn,0)) for B = bᵖr. The transient CRT law and clipped gap counts give a necessary and sufficient uniform gap-prefix digit test for simple normality and upper bounds for nonconstant words. Both simple normality and full normality are equivalent to the respective uniform gap-prefix tests at each fixed digit or each fixed word."
+scope = "The gap test is the normalized vanishing of the maximal one-digit imbalance over prefixes of each gap. The digit-mass telescope and residual cycles do not by themselves establish that test."
+proof = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_bc_stoneham_transfer_sol.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-365","GF-413","GF-418"]
+
+[[result]]
+id = "GF-415"
+title = "Joint Stoneham word laws on synchronous cleared windows"
+topic = "stoneham"
+status = "paper"
+statement = "For coprime b,c,q ≥ 2 in the sense that gcd(b,q) = gcd(bq,c) = 1, and distinct B_i = qb^(p_i) with increasing positive p_i, the common same-level cleared windows have positive lower density exactly when the largest B_i is less than b^(cp₁). Simultaneous phases are product uniform on the common windows of positive limiting length, including clipped prefixes and the stated mixed-level intersections. Write A = 1/p₁, θ = log_(B_r)b and C = cθ. The exact same-level lower and upper densities are max(C−A,0)/((c−1)A) and max(C−A,0)/((c−1)θ)."
+scope = "Full-prefix joint word counts are bounded below by selected coverage times product cylinder mass up to o(N). Includes (20,40), (40,80,160), and the mixed-level (20,160) example for α(2,3). The full synchronous orbit has additional shifts."
+proof = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_bc_stoneham_transfer_sol.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-365","GF-413","GF-414"]
+
+[[result]]
+id = "GF-416"
+title = "Ternary Stoneham pair recurrence from shift separation"
+topic = "stoneham"
+status = "paper"
+statement = "In the actual and stitched ternary α(2,3), every pair family whose avoidance graph has only simple cyclic strongly connected components has count divided by ln N tending to infinity. Every fixed relative window then contains an unbounded number of hits. This includes both GF-364 pair-defect families and the digit changes, and gives N(1−D_N)/ln N tending to infinity for the actual ternary orbit."
+scope = "The graph condition is sharp for inference from the ST-10 shift-separation family alone. Six three-pair sets and twelve four-pair sets of changing pairs are forced, and at least two ordered changing pairs recur, while recurrence of each specified digit and the two positive lower defect densities are open."
+proof = ["notes/phase46/w1-bc-stoneham-transfer-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+inputs = ["Schmidt–Schlickewei Subspace Theorem via ST-10"]
+computation = ["scripts/phase46_bc_stoneham_transfer_sol.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["ST-10","GF-364","GF-417"]
+
+[[result]]
+id = "GF-417"
+title = "Logarithmic word-count transfer for the ternary Stoneham stitch"
+topic = "stoneham"
+status = "paper"
+statement = "For each fixed ternary word other than 0ᴸ and 2ᴸ, the actual and stitched α(2,3) prefix counts differ by O_L(1+ln N). For the two extreme words the differences are respectively +Z(N) and −Z(N) to the same precision, where Z(N) counts clipped switched suffix sites from 2 to 0."
+scope = "Transfers superlogarithmic counts for digit 1 and seven specified pairs. The signed suffix term is required for 0, 2, 00 and 22. The logarithmic error may absorb an unbounded count of logarithmic or smaller order."
+proof = ["notes/phase46/w3-escalation-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-363","GF-364","GF-416"]
+
+[[result]]
+id = "GF-418"
+title = "Pre-clearing Stoneham digit changes in macroscopic subwindows"
+topic = "stoneham"
+status = "paper"
+statement = "In each pre-clearing gap for (b,c,B) = (2,3,20), (2,3,40) or (3,5,6), the number of changing pairs fully contained in any subinterval of length at least δcᵏ tends uniformly to infinity for fixed δ > 0. The same holds for pair families whose avoiding graph has only simple cyclic components."
+scope = "Uses the actual one-layer quotient to exclude macroscopic bounded-period segments. Uniform harmonic cancellation and the simple-normality gap test remain open."
+proof = ["notes/phase46/w3-escalation-sol.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-414","GF-415"]
+
+[[result]]
+id = "GF-419"
+title = "Corrected binary logarithm means and simultaneous radix boxes"
+topic = "classical"
+status = "paper"
+statement = "The unnormalized corrected binary wrap sum equals the popcount of the indicated N-bit prefix plus u_(N+1)−u₁ minus the sum of the N positive tails. The endpoint term has absolute value at most one and the total tail is O(log N). A common scaled rational box for ln 2 gives both its binary and ternary prefix floor ranges by integer division. An interior union of width-w cylinders has at most w ambiguous starts under the stated box width, and binary transitions have at most one."
+scope = "The normalized corrected mean at ln 2 is open. Near agreement of box endpoints alone can leave a long increment carry in the popcount."
+proof = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+computation = ["scripts/phase46_de_log_order_sol.py"]
+related = ["GF-322","GF-348","GF-402","GF-403"]
+
+[[result]]
+id = "GF-420"
+title = "Bounded-denominator logarithm reset packets and signed seams"
+topic = "classical"
+status = "paper"
+statement = "Native binary and ternary logarithms admit fixed rational weights on packet tags, with explicit positive coefficient coverage and whole-layer primary-prime reset intervals. The binary construction with clock 1105 gives simultaneous resets at 5, 13 and 17. Exact digit-sum and word seams express the arithmetic effect of adding the complement."
+scope = "The binary and ternary one-axis weights are 2/3 and 3/5 on the corresponding companion rays. Packet coverage leaves off-axis poles and signed joint seams to be controlled on the actual orbit."
+proof = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+computation = ["scripts/phase46_de_log_order_sol.py"]
+related = ["GF-353","GF-354","GF-355","GF-356","GF-397"]
+
+[[result]]
+id = "GF-421"
+title = "Seven certificate tests and their required depth coverage"
+topic = "certificates"
+status = "paper"
+statement = "Guarded certificates supply distinct tests for infinite occurrence, positive lower count, positive lower frequency, strict upper discrepancy, first-order normality, higher-order normality and nonnormality. The stated interpolation bounds distinguish arbitrarily late hits, eventual coverage, bounded depth ratios, depth ratios tending to one and unbounded excursion depths."
+scope = "Use the exact seven-row catalog. The paper separates finite prefix readout and infinite coverage for each test and gives directional errors and boundary conventions for the classical adapters."
+proof = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/w2-t234-occurrence-adapters-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md","notes/phase46/r6-review-t234-sonnet.md"]
+computation = ["scripts/phase46_de_log_order_sol.py"]
+related = ["GF-403","GF-404","GF-419"]
+
+[[result]]
+id = "GF-422"
+title = "Arithmetic lifts of finite order and an explicit integer family"
+topic = "discrepancy"
+status = "paper"
+statement = "For every b ≥ 2 and 1 ≤ k < K, rational-affine and rational-polynomial maps of the stated kind lift exact order k to K on constructed irrational inputs. Cyclic congruences modulo bᴸ−1 test integer multipliers at fixed templates. In binary, an explicit integer multiplier lifts order one to K for every K ≥ 2 using length L = 3·2ᴷ."
+scope = "The binary source code is (2ᴸ−1)/3+1 and the destination repeats an order-K de Bruijn cycle three times. A sparse perturbation preserves each template law with O(log N) changes of fixed-word counts. Image extension at order j uses (b−1)²b^(j−2) independent endpoint constraints."
+proof = ["notes/phase46/w1-de-log-order-sol.md","notes/phase46/w3-escalation-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md","notes/phase46/r8-review-w3-sonnet.md"]
+computation = ["scripts/phase46_de_log_order_sol.py","scripts/phase46_w3_escalation_sol.py"]
+related = ["GF-358","GF-359"]
+
+[[result]]
+id = "GF-423"
+title = "Higher-order rational corridors for factorial denominators"
+topic = "classical"
+status = "paper"
+statement = "For Erdős #68, higher-order expansion in reciprocal factorial powers extends the rational lattice corridor at a fixed shifted head. Rationality forces eventual successful admissible cuts, and nested successful cuts with the stated vanishing radii and lattice spacing imply rationality. Wilson's theorem gives simultaneous unique protected primes within literal blocks."
+scope = "A bounded-length block with any fixed number of protected primes occurs infinitely often using Maynard. The new fixed-head corridor and local primes leave the all-minus-one infinite failure schedule open."
+proof = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+inputs = ["Maynard bounded prime clusters"]
+computation = ["scripts/phase46_o_external_problems_sol.py"]
+related = ["GF-366","GF-367","GF-398"]
+
+[[result]]
+id = "GF-424"
+title = "Recovering bounded factorial shifts from the sum"
+topic = "classical"
+status = "paper"
+statement = "For bounded admissible integer shifts s_n, the real ∑ₙ≥2 1/(n!+s_n) is computable exactly when the shifts are computable. With the bound and a sufficiently long finite prefix, the real uniformly computes the remaining shifts. A noncomputable shift sequence therefore gives a transcendental sum."
+scope = "For eventually nonzero shifts the termwise factorial absorption cut is impossible at every sufficiently large index. The universal factorial branch of Erdős #264 remains open."
+proof = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_o_external_problems_sol.py"]
+related = ["GF-369","GF-398"]
+
+[[result]]
+id = "GF-425"
+title = "Transcendence for strict Lambert chains and sparse supports"
+topic = "classical"
+status = "paper"
+statement = "For increasing exponents aₖ and D_K = lcm of b^(aₖ)−1 through K, the Lambert sum is transcendental if b^(a_K₊₁) exceeds D_K^(2+η) infinitely often for some η > 0. Every strict divisibility-chain value is transcendental, including eventually ratio-two chains."
+scope = "Uses Roth for the large-gap case and Mahler's method for the eventual ratio-two case. The arbitrary infinite-support question Erdős #257 remains open."
+proof = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+inputs = ["Roth's theorem","Mahler's specialization theorem"]
+computation = ["scripts/phase46_o_external_problems_sol.py"]
+related = ["GF-342","GF-385","GF-426"]
+
+[[result]]
+id = "GF-426"
+title = "Limit laws for reciprocal-summable Lambert supports"
+topic = "discrepancy"
+status = "paper"
+statement = "For positive exponents A with ∑(1/a) finite, the reciprocal Lambert orbit converges weakly to a nonuniform law obtained from Haar measure on the inverse limit of the exponent periods. If liminf m_Kσ_K = 0, where m_K = ⌈log_b D_K⌉ and σ_K is the reciprocal mass beyond K, the law is atomless and cylinder limits and a discrepancy in (0,1) follow."
+scope = "The cut bounds give effective approximation when cut searches and vanishing error bounds are effective. The note constructs non-chain transcendental examples with binary digit bias. The unweighted general support may be nonnormal without a proved digit bias."
+proof = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_o_external_problems_sol.py"]
+related = ["GF-385","GF-425"]
+
+[[result]]
+id = "GF-427"
+title = "Short gaps and suffix arithmetic for ternary powers of two"
+topic = "classical"
+status = "paper"
+statement = "Every admissible exponent in Erdős #406 is even. A gap of two requires the lower power to have no adjacent ternary ones and the higher power to have even-length runs of ones. A gap of four is impossible for positive integers: the nonzero 3-adic multiplier-16 language begins with zeros and 110, followed by a concatenation of 10 and 110. At every fixed ternary suffix depth k, each allowed suffix with units digit 1 occurs on a full exponent residue class modulo 2·3^(k−1)."
+scope = "The carry cycle has an infinite 3-adic realization. Fixed suffix depth permits infinitely many exponent representatives. The positive exponent finiteness question remains open."
+proof = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+inputs = ["Abram–Lagarias 3-adic Cantor intersection for multiplier 16"]
+computation = ["scripts/phase46_o_external_problems_sol.py"]
+related = ["GF-370","GF-371"]
+
+[[result]]
+id = "GF-428"
+title = "Mahler's Cantor question is ternary digit recurrence"
+topic = "classical"
+status = "paper"
+statement = "The absence of irrational algebraic numbers in the middle-thirds Cantor set is equivalent to infinite occurrence of each of the three ternary digits in every irrational algebraic real. The equivalence holds at each fixed algebraic degree at least two."
+scope = "Affine digit maps preserve the algebraic degree. The universal recurrence and Mahler questions remain open. Positive frequency and repetition of longer words are separate statements."
+proof = ["notes/phase46/w1-o-external-problems-sol.md","notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_o_external_problems_sol.py"]
+related = ["GF-94","GF-101","GF-410"]
+
+[[result]]
+id = "GF-429"
+title = "An elementary dyadic partition with an improved index deadline"
+topic = "classical"
+status = "paper"
+statement = "The positive integers can be partitioned into finite groups with dyadic sums of 1/(n2ⁿ) and maximal index M_N = O(N(log N)⁶(log log N)²) over groups meeting [1,N]. With P = 2²⁵⁵, R = 2ᴾ, B = bitlen(RN) and s = bitlen(B), the proof gives M_N ≤ RN max(R,2⁵⁵B⁶s²)."
+scope = "The finite exhaustive bank construction is elementary. GF-287 supplies a better analytic asymptotic deadline."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-287"]
+
+[[result]]
+id = "GF-430"
+title = "Ordered Lambert carry statistics and signed octal recoding"
+topic = "classical"
+status = "paper"
+statement = "Digit and carry means of the squarefree binary Lambert sum are linked by exact conservation, and ordered residue blocks give finite lower and upper estimates for the carry mean with a tail allowance. For the ordinary signed octal packet problem the stated individual sources admit exact signed recodings of lower listed price. A phase-two triple of distinct negative mark-one ordinary octal sources at one exponent needs an index at least 2⁵⁴/9. The recoding of −3 as 1−4 saves seven units on the stated infinite source family."
+scope = "The simple-normality test for the binary sum remains conditional on the actual ordered residue statistic. Octal recoding preserves the sum and allows no automatic net saving beyond an already optimized individual-source price."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-209","GF-252","GF-295"]
+
+[[result]]
+id = "GF-431"
+title = "Finite-order tests and exact chamber laws for polynomial phases"
+topic = "discrepancy"
+status = "paper"
+statement = "The residue multiplicity test gives uniformity through width 14 for the stated irrational-leading degree-nine ternary polynomial phases, and a width-20 marginal fails uniformity. Joint digit laws for the stated algebraic coefficients reduce to rational torus slices, and a one-parameter family has computable piecewise-polynomial cell frequencies."
+scope = "Widths 15 through 19 are unresolved in the stated degree-nine case. Candidate M v2 provides the algorithm and its exact hypotheses. Chamber boundaries with constant phases use the greedy convention."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/w1-p1-manuscripts-sonnet.md","notes/phase46/r7-review-p1-manuscripts-sol.md","papers/candidate-m-polynomial-phase-v2/paper.tex"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-341","GF-380"]
+
+[[result]]
+id = "GF-432"
+title = "Signed periodic Lambert limits and sharp binary period-two frequencies"
+topic = "discrepancy"
+status = "paper"
+statement = "For signed integer layers c_j at periods a_j with ∑|c_j|/a_j finite, the weighted reciprocal Lambert orbit converges weakly to the stated Haar phase law. For binary strict chains with first period 2, the limiting one-frequency is strictly between 1/2 and 5/8. These are the exact infimum and supremum and neither is attained."
+scope = "The manuscript and Lean give the positive lower prefix bias. The limiting enclosure, endpoint sharpness and computable chains with Liouville one-frequency are written deductions. The algebraic type of the geometric-chain frequency remains open."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/w1-l2-lean-consolidation-sol.md","notes/phase46/r3-review-fgos0-sonnet.md","papers/candidate-l-divisibility-chain-v2/paper.tex"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-384","GF-385"]
+
+[[result]]
+id = "GF-433"
+title = "Exact binary theta order for stable cores of bounded order"
+topic = "classical"
+status = "computation"
+statement = "For the fixed undilated φ(−1/2), among GF-333 stable cores with multiplicative order of 2 dividing 180 or 84 the unique exact-order-two core is 90,040,545. Every other core in the two enumerated families has exact order one. Adjoining powers of two preserves the order."
+scope = "The finite certificate classifies the reduced candidate families via GF-333 transfer and exact oriented row counts. It gives no classification for arbitrary stable cores."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-333","GF-382"]
+
+[[result]]
+id = "GF-434"
+title = "Rational Markov discrepancy with subunit edge multipliers"
+topic = "discrepancy"
+status = "paper"
+statement = "For a finite rational digit system with vanishing maximal cylinder mass and interior support, suppose every positive radix-scaled edge weight is an integral power of one rational q > 1 and the two extremal greedy paths have cycle products at least one. A finite rational policy computes the CDF deviation range and rational extremizers."
+scope = "Subunit interior edge multipliers are permitted. Rational initial splits between digit cells are covered. The proof gives grid enclosures without the cycle assumptions under continuous CDFs."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-389","GF-390","GF-435"]
+
+[[result]]
+id = "GF-435"
+title = "An exact octal Markov discrepancy of 23/56"
+topic = "discrepancy"
+status = "computation"
+statement = "For octal Bernoulli digit weights (0,8,1,1,4,0,2,0)/16, the maximum of F(x)−x is 15/56 at 13/56 and the minimum is −1/7 at 1/7. Its CDF deviation range is 23/56."
+scope = "Exact finite policy with subunit multipliers 1/2 on digits 2 and 3. The range gives the limiting discrepancy for realizations of that law."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-434"]
+
+[[result]]
+id = "GF-436"
+title = "Joint uniformity for mixed clocks on cap-two support"
+topic = "classical"
+status = "paper"
+statement = "For the GF-262 positive Bernoulli continued-fraction measure on digits 1 and 2, real analytic images linearly independent modulo constants have joint uniformity under radices with nondecreasing clocks of bounded multiplicity and at least linear growth. Each fixed nonzero normalized Weyl sum is almost surely O(N^(−1/2+ε)) for every ε > 0."
+scope = "The measure and independence hypotheses are essential to the stated scope. This is an almost-everywhere theorem on the specified support."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+related = ["GF-262"]
+
+[[result]]
+id = "GF-437"
+title = "Sharp multiplier threshold for maximal discrepancy"
+topic = "discrepancy"
+status = "paper"
+statement = "The least positive integer multiplier that can send an L-normal real to K_b is bᴸ−1. For any multiplier, split the fixed-phase preimage grid into cycles and solve the stated rational packing problem to obtain sharp small-radius concentration caps and an exact feasibility criterion for D⁺ = 1. At the least multiplier every maximizing subsequence forces the split-grid symbolic law and discrepancy of the source tending to 2/bᴸ."
+scope = "The minimum is attained by a computable disjunctive source of exact order L. First strip the multiplier's radix-prime part. Feasibility at larger multipliers is nonmonotone, with binary width-three caps 3/4 and 7/8 at 11 and 13."
+proof = ["notes/phase46/w1-wildcard-sol.md","notes/phase46/r1-review-abcdew1-sonnet.md"]
+computation = ["scripts/phase46_wildcard_sol.py"]
+related = ["GF-358","GF-359"]
+
+[[result]]
+id = "GF-438"
+title = "Borel completeness of discrepancy thresholds in every radix"
+topic = "counterexamples"
+status = "paper"
+statement = "On digit space and the canonical real interval, D⁺ < θ is Σ⁰₂-complete for 0 < θ ≤ 1 and D⁻ > θ is Σ⁰₂-complete for 0 ≤ θ < 1, with Π⁰₂-complete complements. Convergence to θ is Π⁰₃-complete for every θ ∈ [0,1], as is existence of a limit. The weak and equality limsup tests are Π⁰₃-complete for θ < 1 and their liminf counterparts for θ > 0."
+scope = "D⁺ = 1 and D⁻ = 0 are the Π⁰₂ equality endpoints. The opposite trivial tests are empty or full as appropriate. Both functions have exact Baire class two. Completeness uses the source class stated in W1-W2."
+proof = ["notes/phase46/w1-wildcard-sonnet.md","notes/phase46/r2-review-p2-w2-sol.md"]
+inputs = ["Kechris finite-support and row-finiteness complete sets","Ki–Linton density-zero completeness for the earlier normality context"]
+computation = ["scripts/phase46_wildcard_sonnet.py"]
+related = ["GF-391","GF-392"]
+
+[[result]]
+id = "GF-439"
+title = "Discrepancy limits on total digit-program indices"
+topic = "counterexamples"
+status = "paper"
+statement = "In every radix and at every rational θ ∈ [0,1], convergence to θ has a Π⁰₃ trace and no Σ⁰₃ separator on valid total digit codes. For rational ρ ∈ [0,1), D⁺ is not uniformly limit-computable on {ρ,1}. For rational ρ ∈ (0,1), D⁻ is not uniformly limit-computable on {0,ρ}."
+scope = "The reductions output valid total programs. Arbitrary real thresholds are covered by the topological result GF-438. The effective claim is restricted to rational parameters in the stated ranges."
+proof = ["notes/phase46/w1-wildcard-sonnet.md","notes/phase46/r2-review-p2-w2-sol.md"]
+inputs = ["Limit lemma and completeness of finite and coinfinite enumeration index sets"]
+computation = ["scripts/phase46_wildcard_sonnet.py"]
+related = ["GF-392","GF-438"]
+
+[[result]]
+id = "GF-440"
+title = "Zero-density modular Euler coefficients and a digit law"
+topic = "classical"
+status = "paper"
+statement = "For any prime p, nonnegative r,s and u,v ∈ {1,3}, the least-residue coefficients of E(q)^(upʳ+vpˢ) modulo p have zero-density nonzero support. Read directly as radix-p digits, these residues give limiting frequency one for each fixed all-zero word."
+scope = "The formula concerns least-residue coefficients of a formal product. Real digits of the evaluated product require separate carry analysis."
+proof = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+inputs = ["Euler's pentagonal theorem","Jacobi's triangular identity","Dirichlet's reciprocal-prime theorem in reduced classes"]
+computation = ["scripts/phase46_fg_partitions_lambert_general_sol.py"]
+related = ["GF-03","GF-04","GF-334"]
+
+[[result]]
+id = "GF-441"
+title = "Fixed-support and bounded-period consequences of restricted exponent one"
+topic = "certificates"
+status = "paper"
+statement = "Restricted exponent one in every fixed radix is equivalent to eventual approximation lower bounds q^(−1−ε) on every fixed finite prime support for all ε > 0. In a given radix, with the fixed cofactor estimates where needed, these bounds force every fixed bounded-period run to have length o of its start and give superlogarithmically many digit changes at all prefixes. Under the radix-b exponent-one premise, an error bound b^(−(1+ε)m) preserves the greedy depth-m prefix at every sufficiently large m."
+scope = "Conditional. The fixed-period step needs the corresponding fixed multiplier or prime-support estimate when its denominator has an extra cofactor. Keep the proposed arithmetic hypotheses for π and the listed logarithms as external preprint input."
+proof = ["notes/phase46/s0-hexagon-preprints-audit-sol.md","notes/phase46/w1-de-log-order-sol.md","notes/phase46/r3-review-fgos0-sonnet.md"]
+inputs = ["Yu's π restricted-denominator preprint and Krisman's logarithm restricted-denominator preprint, as audited in S0"]
+computation = ["scripts/phase46_s0_hexagon_audit_sol.py"]
+related = ["GF-401","GF-402","GF-406"]
