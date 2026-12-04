@@ -12,9 +12,12 @@ What is checked (all in base 2, all with exact arithmetic):
   R1  Sigma^0_2 reduction for  D^+ < 1  (zero blocks vs (01)^infinity);
   R2  Sigma^0_2 reduction for  D^- > 0  (de Bruijn blocks vs (01)^infinity);
   R3  Pi^0_3 reduction for  K_2  (filler/burst stages indexed by a diagonal enumeration);
-  E   the index-set reductions: Fin from W_e, and the 'm-th complement element' rows for Cof.
-Truncated orbit points a_n/2^s are rigorous 2^(-s)-enclosures of the true orbit points, so by L2
-the exact discrepancy of the truncated point set encloses the true D_N within 2^(1-s).
+  E   finite toy instances of the index-set maps: Fin from W_e, and the 'm-th complement element' rows for Cof.
+The S-bit digit truncation a_n/2^S of an orbit point y_n satisfies 0 <= y_n - a_n/2^S <= 2^(-S) (equality to
+floor(2^S y_n) can fail on all-ones tails, which is irrelevant here), so by L2 the exact discrepancy dd of the
+truncated point set gives the enclosure [dd - 2^(1-S), dd + 2^(1-S)] of the true D_N.  Every certified inequality
+below is stated for the enclosure endpoint on the safe side (lo for lower bounds, hi for upper bounds), without
+relaxation by the enclosure width.
 """
 import ast
 import sys
@@ -38,8 +41,14 @@ def audit_source():
             names = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) else [])
             if any(n and n.split(".")[0] == "math" for n in names):
                 raise SystemExit("math import found")
-        if isinstance(node, ast.Pow):
-            pass  # exponent bases are ints/Fractions with nonnegative exponents only (checked in code)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            e = node.right
+            if (isinstance(e, ast.UnaryOp) and isinstance(e.op, ast.USub)) or \
+                    (isinstance(e, ast.Constant) and isinstance(e.value, int) and e.value < 0):
+                raise SystemExit("negative literal exponent found")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "check":
+            if len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) and node.args[1].value is True:
+                raise SystemExit("literal-true check found")
     return True
 
 
@@ -113,7 +122,7 @@ def lemma_formula_vs_brute():
     for trial in range(60):
         m = 2 + rng.nxt(6)
         n = 1 + rng.nxt(6)
-        pts = [Fraction(rng.nxt(m), m) for _ in range(n)]  # ties allowed, points in [0,1)
+        pts = [Fraction(rng.nxt(m + 1), m) for _ in range(n)]  # ties allowed, points in [0,1] (1 allowed)
         # exact formula with s large enough that pts are exact: use s with 2^s multiple of m? use
         # denominators m*2^t: scale by L = m * 2^10 to avoid truncation issues
         s = 12
@@ -122,11 +131,25 @@ def lemma_formula_vs_brute():
         D_brute = disc_brute(pts, m)
         check("L1 formula>=brute (trial %d)" % trial, D_formula >= D_brute)
         check("L1 formula<=brute+1/(2m) (trial %d)" % trial, D_formula <= D_brute + Fraction(1, 2 * m))
+    # the optimized O(N log N) routine disc_scaled equals the quadratic rational reference exactly
+    # (dyadic points a_i/2^s in [0,1), ties allowed; the routine is the one used by every certificate below)
+    for trial in range(80):
+        sbits = 3 + rng.nxt(4)
+        n = 1 + rng.nxt(9)
+        a = [rng.nxt(1 << sbits) for _ in range(n)]
+        check("L1 optimized routine == quadratic reference (trial %d, s=%d, n=%d)" % (trial, sbits, n),
+              disc_scaled(a, sbits) == disc_fraction([Fraction(x, 1 << sbits) for x in a]))
     return True
 
 
 def disc_fraction(pts):
-    """Same extremal formula on Fractions (used only for small sets)."""
+    """Quadratic rational reference for the extremal formula (small sets).
+
+    Positive excess: a consecutive group y_i..y_j of the sorted points against the interval [y_i, y_j + eps),
+    candidate (j-i+1)/n - (y_j - y_i); ties can only make the true count larger, so no candidate exceeds the
+    supremum.  Deficit: the open gap (y_i, y_j) between two points or the sentinels y_0 = 0, y_{n+1} = 1,
+    candidate (y_j - y_i) - (j-i-1)/n.  If a group contains points at 1, its candidate is bounded by the deficit
+    on the complementary initial interval [0, y_i), so the formula never exceeds the supremum (endpoint repair)."""
     n = len(pts)
     y = [Fraction(0)] + sorted(pts) + [Fraction(1)]
     best = Fraction(0)
@@ -211,6 +234,42 @@ def lemma_de_bruijn():
     return True
 
 
+def lemma_all_ones_continuation():
+    """Lemma 3 half-open cell counts fail for a continuation of all 1s; the bound survives by Lemma 1."""
+    r = 2
+    w = de_bruijn(r)
+    check("L3 order-2 word is 0011", w == [0, 0, 1, 1])
+    block = w + w[: r - 1]                      # 00110, then 1^infinity
+    # exact orbit points y_P..y_{P+3} of 0 0 1 1 0 1 1 1 ...: 7/32, 7/16, 7/8, 3/4
+    pts = [Fraction(7, 32), Fraction(7, 16), Fraction(7, 8), Fraction(3, 4)]
+    digs = block + [1] * 40
+    for u in range(4):
+        v = 0
+        for i in range(40):
+            v = (v << 1) | digs[u + i]
+        # truncation to 40 bits of an all-ones tail sits exactly one unit below the true value
+        check("L3 all-ones tail: orbit point %d is the dyadic rational %s" % (u, pts[u]),
+              Fraction(v + 1, 1 << 40) == pts[u])
+    cells = [sum(1 for y in pts if Fraction(c, 4) <= y < Fraction(c + 1, 4)) for c in range(4)]
+    check("L3 all-ones continuation: level-2 half-open cell counts are %s, not (1,1,1,1)" % cells, cells == [1, 1, 0, 2])
+    check("L3 all-ones continuation: D <= 2^(1-r) = 1/2 still holds (exact points; limit of continuations with zeros)",
+          disc_fraction(pts) <= Fraction(1, 2))
+    # continuations 1^M 0 1^infinity (infinitely many zeros) restore one point per cell, within 2^-M of the limit
+    for M in (6, 10):
+        digs2 = block + [1] * M + [0] + [1] * 40
+        a = []
+        for u in range(4):
+            v = 0
+            for i in range(40):
+                v = (v << 1) | digs2[u + i]
+            a.append(v)
+        d = disc_scaled(a, 40)
+        cells2 = [sum(1 for x in a if (c << 38) <= x < ((c + 1) << 38)) for c in range(4)]
+        check("L3 continuation 1^%d 0 1^inf: one point per level-2 cell and D <= 1/2" % M,
+              cells2 == [1, 1, 1, 1] and d <= Fraction(1, 2))
+    return True
+
+
 def lemma_period_two():
     # orbit {1/3, 2/3}: 1/3 = 0.0101..., 2/3 = 0.1010...  with s-bit truncations
     third = sum(1 << (S - 2 * k) for k in range(1, S // 2 + 1))  # 0.0101... truncated (floor of 2^S/3)
@@ -286,14 +345,26 @@ def check_R1():
     d0, _ = build_R1([0] * 700)
     for N in (200, 401, 800, 1201):
         lo, hi = enclose(d0, N)
-        check("R1 Fin: |D_N - 2/3| <= 1/N at N=%d" % N, abs(lo - Fraction(2, 3)) <= Fraction(1, N) + Fraction(2, 1 << S) and abs(hi - Fraction(2, 3)) <= Fraction(1, N) + Fraction(2, 1 << S))
+        check("R1 Fin: certified |D_N - 2/3| <= 1/N at N=%d (enclosure inside the target)" % N,
+              Fraction(2, 3) - Fraction(1, N) <= lo and hi <= Fraction(2, 3) + Fraction(1, N))
     # finitely many ones: D_N -> 2/3 as well (prefix change <= s/N)
     z2 = [0, 1, 0, 1] + [0] * 4000
     d2, Ls2 = build_R1(z2)
     s_pref = Ls2[4]
     for N in (3000, 5000):
         lo, hi = enclose(d2, N)
-        check("R1 Fin with prefix of length %d: |D_N-2/3|<=(s+1)/N at N=%d" % (s_pref, N), abs(lo - Fraction(2, 3)) <= Fraction(s_pref + 1, N) + Fraction(2, 1 << S))
+        check("R1 Fin with prefix of length %d: certified |D_N-2/3|<=(s+1)/N at N=%d (enclosure inside the target)" % (s_pref, N),
+              Fraction(2, 3) - Fraction(s_pref + 1, N) <= lo and hi <= Fraction(2, 3) + Fraction(s_pref + 1, N))
+    # threshold remark: a periodic de Bruijn tail of order r (period 2^r) gives limsup D_N <= 2^(1-r), so
+    # {D^+ < c} is Sigma^0_2-hard for every c in (0,1]; certified at finite N for r = 3, 4, 5
+    for r in (3, 4, 5):
+        w = de_bruijn(r)
+        prefix = [0, 1, 1, 0, 1]
+        dd = prefix + w * ((1500 + S + 8) // len(w) + 2)   # w^infinity, truncated far past the largest N
+        for N in (700, 1500):
+            lo, hi = enclose(dd, N)
+            bound = Fraction(2, 1 << r) + Fraction(len(prefix) + (1 << r), N)
+            check("R1 de Bruijn tail r=%d, N=%d: certified D_N <= 2^(1-r) + (s + 2^r)/N" % (r, N), hi <= bound)
     return True
 
 
@@ -328,11 +399,12 @@ def check_R2():
         N = L + q * (1 << r)
         lo, hi = enclose(d, N)
         bound = Fraction(1, k + 1) + Fraction(2, 1 << r)
-        check("R2 k=%d: D_N <= 1/(k+1) + 2^(1-r)  (N=%d, r=%d)" % (k, N, r), hi <= bound + Fraction(2, 1 << S))
+        check("R2 k=%d: certified D_N <= 1/(k+1) + 2^(1-r) (upper enclosure endpoint, no slack; N=%d, r=%d)" % (k, N, r), hi <= bound)
         check("R2 k=%d: q 2^r >= k L" % k, q * (1 << r) >= k * L)
     d0, _, _ = build_R2([0] * 700)
     lo, hi = enclose(d0, 1000)
-    check("R2 Fin: D_N near 2/3", abs(lo - Fraction(2, 3)) <= Fraction(1, 1000) + Fraction(2, 1 << S))
+    check("R2 Fin: certified |D_N - 2/3| <= 1/1000 at N=1000 (enclosure inside the target)",
+          Fraction(2, 3) - Fraction(1, 1000) <= lo and hi <= Fraction(2, 3) + Fraction(1, 1000))
     return True
 
 
@@ -355,10 +427,10 @@ def check_unpair():
         m, n = unpair(t)
         check("unpair range t=%d" % t, m >= 1 and n >= 1)
         seen.add((m, n))
-    check("unpair injective on 2000", len(seen) == 2000)
+    check("unpair injective on stages 1..2000 (finite instance)", len(seen) == 2000)
     # surjective onto the first 40 diagonals
     need = {(m, dgl - m) for dgl in range(2, 40) for m in range(1, dgl)}
-    check("unpair hits every pair on 38 diagonals", need <= seen)
+    check("unpair hits every pair on the first 38 diagonals (finite instance)", need <= seen)
     return True
 
 
@@ -389,10 +461,10 @@ def build_R3(zfun, T):
 
 
 def check_R3():
-    # z: row 1 fires at stages t in {5, 6}; row 2 fires at stage 7; everything else 0.
+    # z(m, n) = 1 exactly at (1,3), (2,2), (1,4), which are the diagonal stages t = 4, 5, 7
+    # (unpair(4) = (1,3), unpair(5) = (2,2), unpair(7) = (1,4)): rows 1, 2, 1; everything else 0.
     fire = {(1, 3), (2, 2), (1, 4)}
-    # figure out which t these pairs have
-    t_of = {unpair(t): t for t in range(1, 9)}
+    check("R3 firing pairs sit at stages 4, 5, 7", [t for t in range(1, 8) if unpair(t) in fire] == [4, 5, 7])
     zfun = lambda m, n: 1 if (m, n) in fire else 0
     T = 7
     d, Ls, info = build_R3(zfun, T)
@@ -405,9 +477,8 @@ def check_R3():
         N = P
         lo, hi = enclose(d, N)
         bad = bad_count(d, N, t)
-        dtrunc = disc_scaled(orbit_points(d, N), S)
-        check("R3 t=%d filler end: D_N >= 1 - bad/N - 2^-t  (bad=%d, N=%d)" % (t, bad, N),
-              dtrunc >= 1 - Fraction(bad, N) - Fraction(1, 1 << t))
+        check("R3 t=%d filler end: certified D_N >= 1 - bad/N - 2^-t (lower enclosure endpoint; bad=%d, N=%d)" % (t, bad, N),
+              lo >= 1 - Fraction(bad, N) - Fraction(1, 1 << t))
         if t in info:
             P2, q, r, mm, blen = info[t]
             check("R3 t=%d P recorded" % t, P2 == P)
@@ -417,11 +488,12 @@ def check_R3():
             check("R3 t=%d burst fraction >= 2^-(m+1)" % t, frac >= Fraction(1, 1 << (mm + 1)))
             lo, hi = enclose(d, Nb)
             bound = 1 - Fraction(1, 1 << (mm + 2))
-            if r >= 2:
-                check("R3 t=%d row %d: D_N <= 1 - 2^-(m+2) at burst end (N=%d, r=%d, D<=%s)" % (t, mm, Nb, r, str(hi)[:12]),
-                      hi <= bound)
-            check("R3 t=%d chain bound D <= 1 - frac (1 - 2^(1-r))" % t,
-                  hi <= 1 - frac * (1 - Fraction(2, 1 << r)) + Fraction(2, 1 << S))
+            up3 = -((-hi.numerator * 1000) // hi.denominator)   # upper endpoint rounded up to 3 decimals
+            check("R3 t=%d row %d: certified D_N <= 1 - 2^-(m+2) at burst end (N=%d, r=%d; upper endpoint %d.%03d, bound %s)"
+                  % (t, mm, Nb, r, up3 // 1000, up3 % 1000, bound),
+                  hi <= bound)
+            check("R3 t=%d chain bound D <= 1 - frac (1 - 2^(1-r)) (upper endpoint, no slack)" % t,
+                  hi <= 1 - frac * (1 - Fraction(2, 1 << r)))
     return True
 
 
@@ -472,18 +544,18 @@ def cof_rows(kind, rows, horizon):
 
 def check_index_sets():
     zf = fin_reduction_row("finite", 60)
-    check("E Fin: W finite -> finitely many 1s (last change early)", sum(zf) == 3 and max(i for i, v in enumerate(zf) if v) <= 10)
+    check("E Fin (toy finite instance): W finite -> finitely many 1s (last change early)", sum(zf) == 3 and max(i for i, v in enumerate(zf) if v) <= 10)
     zi = fin_reduction_row("evens", 60)
-    check("E Fin: W infinite -> ones at every stage (horizon 60)", all(v == 1 for v in zi))
+    check("E Fin (toy finite instance): W infinite -> ones at every stage (horizon 60)", all(v == 1 for v in zi))
     rows = cof_rows("evens", 5, 60)
     for m, row in rows.items():
         stable = max((i for i, v in enumerate(row) if v), default=-1)
-        check("E Cof: coinfinite W, row %d stabilizes (last change %d < 60)" % (m, stable), stable < 60 // 2 + 2 * m)
+        check("E Cof (toy finite instance): coinfinite W, row %d stabilizes (last change %d < 60)" % (m, stable), stable < 60 // 2 + 2 * m)
     rows_c = cof_rows("cofinite", 5, 60)
     for m in (1, 2, 3):
-        check("E Cof: cofinite W, row %d (complement {0,1,2}) stabilizes" % m, max((i for i, v in enumerate(rows_c[m]) if v), default=-1) < 5)
+        check("E Cof (toy finite instance): cofinite W, row %d (complement {0,1,2}) stabilizes" % m, max((i for i, v in enumerate(rows_c[m]) if v), default=-1) < 5)
     for m in (4, 5):
-        check("E Cof: cofinite W, row %d never stabilizes (ones at every stage)" % m, all(v == 1 for v in rows_c[m][3:]))
+        check("E Cof (toy finite instance): cofinite W, row %d never stabilizes (ones at every stage)" % m, all(v == 1 for v in rows_c[m][3:]))
     return True
 
 
@@ -493,6 +565,7 @@ def main():
     lemma_formula_vs_brute()
     lemma_lipschitz()
     lemma_de_bruijn()
+    lemma_all_ones_continuation()
     lemma_period_two()
     check_unpair()
     check_R1()

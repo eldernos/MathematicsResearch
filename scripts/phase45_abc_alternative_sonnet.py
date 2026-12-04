@@ -8,12 +8,51 @@ computation; none of them is a proof about the infinite expansions.  The
 infinite statements are Paper proofs in the note.  Cross-provider AI review is
 not independent human peer review.
 
+An embedded AST audit (``audit_source``) rejects float/complex literals, true
+division, float/complex names, math imports, negative literal exponents and
+literal-true ``check`` conditions.
+
 Exit status 0 iff every check passes.
 """
+import ast
 from fractions import Fraction as Fr
 import sys
 
 CHECKS = []
+
+
+def audit_source():
+    """Self-audit: no float arithmetic, no vacuous literal-true check."""
+    with open(__file__, encoding="utf-8") as fh:
+        tree = ast.parse(fh.read())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and type(node.value).__name__ in ("float", "complex"):
+            raise SystemExit("float/complex literal found")
+        if isinstance(node, ast.Div):
+            raise SystemExit("true division found")
+        if isinstance(node, ast.Name) and node.id in ("float", "complex"):
+            raise SystemExit("float call found")
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) else [])
+            if any(n and n.split(".")[0] == "math" for n in names):
+                raise SystemExit("math import found")
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            e = node.right
+            if (isinstance(e, ast.UnaryOp) and isinstance(e.op, ast.USub)) or                     (isinstance(e, ast.Constant) and isinstance(e.value, int) and e.value < 0):
+                raise SystemExit("negative literal exponent found")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "check":
+            if node.args and isinstance(node.args[0], ast.Constant) and node.args[0].value is True:
+                raise SystemExit("literal-true check found")
+    return True
+
+
+def comb(n, k):
+    """exact integer binomial coefficient"""
+    k = min(k, n - k)
+    out = 1
+    for i in range(1, k + 1):
+        out = out * (n - k + i) // i
+    return out
 
 
 def check(ok, label):
@@ -103,14 +142,26 @@ def analyze(ser, N, pad=40, indep=None):
                 FS=FS, r=r, c=c, lo=lo, hi=hi)
 
 
-def u_less_t_equiv(an, n):
-    """c_n >= 1  iff  u_n < t_n  (exact, using the certified enclosure)."""
-    b = an['b']
-    Nd = an['Nd']
-    # u_n = {b^n X}: digits n+1.. ; compare with t_n = b^n X - S_n using lo
-    un = an['lo'] * b ** n - an['floors'][n]
-    tn = an['lo'] * b ** n - an['S'][n]
-    return (un < tn) == (an['c'][n] >= 1)
+def threshold_independent(an, ser, n, J=70):
+    """Decide  u_n < t_n  from quantities independent of the carry c_n.
+
+    u_n is enclosed by the certified digits d_{n+1}, ..., d_{Nd} (floor digits, so
+    u_n lies in [u_lo, u_lo + b^-(Nd-n))); t_n by the tail enclosure of the series.
+    Returns True/False if the comparison is decided, raises otherwise."""
+    b, digs, Nd = an['b'], an['digs'], an['Nd']
+    if an['r'][n] == 0:
+        # u_n - t_n = r_n - c_n = -c_n, so the two quantities are equal when c_n = 0; the
+        # comparison is then an exact tie (u_n < t_n is false) and cannot be enclosed.
+        assert an['c'][n] == 0, "r_n = 0 forces a tie"
+        return False
+    u_lo = sum(Fr(digs[n + i - 1], b ** i) for i in range(1, Nd - n + 1))
+    u_hi = u_lo + Fr(1, b ** (Nd - n))
+    t_lo, t_hi = ser.tail(n, J)
+    if u_hi < t_lo:
+        return True
+    if u_lo >= t_hi:
+        return False
+    raise AssertionError("threshold comparison undecided at n=%d" % n)
 
 
 # ---------------------------------------------------------------------------
@@ -136,10 +187,10 @@ def section1():
     two = Series("ln2", 2, one, one)
     an = analyze(two, 300, indep=120)
     D, M, W, A = digit_identity(an, "ln2 base 2", one)
-    check(A == sum(Fr(1, m) for m in range(1, 301)), "A_N is the harmonic number H_N for ln 2")
+    ok = True
     for n in range(1, 301):
-        assert u_less_t_equiv(an, n)
-    check(True, "c_n>=1 iff u_n<t_n (n<=300, ln2)")
+        ok = ok and (threshold_independent(an, two, n) == (an['c'][n] >= 1))
+    check(ok, "Lemma 2.1: c_n>=1 iff u_n<t_n, u_n from certified digits, t_n from the tail enclosure (n<=300, ln2; the single exact tie r_1=0 is excluded)")
     check(all(x in (0, 1) for x in an['c'][1:]), "carries c_n in {0,1} (ln2)")
 
     # complementary series 1 - ln 2 = sum 2^{-m}/(m(m+1))
@@ -148,6 +199,10 @@ def section1():
     ac = analyze(cs, 300, indep=120)
     digit_identity(ac, "1-ln2 base 2", comp)
     N = 300
+    ok = True
+    for n in range(1, 301):
+        ok = ok and (threshold_independent(ac, cs, n) == (ac['c'][n] >= 1))
+    check(ok, "Lemma 2.1: c_n>=1 iff u_n<v_n, u_n from certified digits, v_n from the tail enclosure (n<=300, 1-ln2)")
     check(all(an['digs'][k] + ac['digs'][k] == 1 for k in range(N + 40)),
           "digits of 1-ln2 are the complements of those of ln2 (340 digits)")
     check(an['lo'] + ac['lo'] <= 1 <= an['hi'] + ac['hi'],
@@ -176,7 +231,17 @@ def section1():
     rl = H - 2 * X_hi + 2 * tNl
     rh = H - 2 * X_lo + 2 * tNh
     check(rl <= lhs_hi and lhs_lo <= rh and (rh - rl) < Fr(1, 2 ** 100),
-          "sum_{n<=60} t_n = H_N - 2 ln2 + 2 t_N (interval check, width < 2^-100)")
+          "sum_{n<=60} t_n vs H_N - 2 ln2 + 2 t_N: enclosures overlap (consistency with the true ln2, width < 2^-100; not an equality proof)")
+    # exact identities for the tails truncated at the absolute index Mtr (pure rational arithmetic)
+    Mtr = 200
+    def tt(n):
+        return sum(Fr(1, (2 ** j) * (n + j)) for j in range(1, Mtr - n + 1))
+    Xtr = sum(Fr(1, (2 ** m) * m) for m in range(1, Mtr + 1))
+    Hs = [Fr(0)]
+    for m in range(1, Nt + 1):
+        Hs.append(Hs[-1] + Fr(1, m))
+    check(sum(tt(n) for n in range(1, Nt + 1)) == Hs[Nt] - 2 * Xtr + 2 * tt(Nt),
+          "exact: sum_{n<=60} t_n^(M) = H_N - 2 X^(M) + 2 t_N^(M) for the tails truncated at M=200 (Fractions, equality)")
     # shadowing recursion t_{n+1} = 2 t_n - 1/(n+1)
     ok = True
     for n in range(1, 40):
@@ -184,7 +249,11 @@ def section1():
         a2, b2 = two.tail(n + 1, 120)
         lo_, hi_ = 2 * a1 - Fr(1, n + 1), 2 * b1 - Fr(1, n + 1)
         ok = ok and (lo_ <= b2 and a2 <= hi_)
-    check(ok, "t_{n+1} = 2 t_n - 1/(n+1) (pseudo-orbit recursion, n<40)")
+    check(ok, "t_{n+1} vs 2 t_n - 1/(n+1): enclosures overlap (n<40; consistency only)")
+    check(all(tt(n + 1) == 2 * tt(n) - Fr(1, n + 1) for n in range(1, 120)),
+          "exact: t_{n+1}^(M) = 2 t_n^(M) - 1/(n+1) for the tails truncated at M=200 (Fractions, equality, n<120)")
+    ok = all(two.tail(n, 140)[0] > two.tail(n + 1, 140)[1] for n in range(1, 80)) and         all(cs.tail(n, 140)[0] > cs.tail(n + 1, 140)[1] for n in range(1, 80))
+    check(ok, "termwise decreasing tails: t_n > t_{n+1} and v_n > v_{n+1} (certified enclosures, n<80)")
     # Jensen tail bounds 1/(n+2) < t_n < 1/(n+1)
     ok = True
     for n in range(1, 80):
@@ -260,12 +329,15 @@ def run_formula(an, Pminus, Pplus, label, N):
         lower = max(0, L - clog2(Pminus(e - 1)) + 1)
         upper = max(0, L - flog2(Pplus(a)) + 1)
         ok = ok and lower <= lam <= upper
+        # the weaker printed inequalities, in integers:  L - log2 P^-(e-1) <= lam  and
+        # lam <= max(0, L - log2 P^+(p) + 2)
+        ok = ok and 2 ** (L - lam) <= Pminus(e - 1) and (lam == 0 or 2 ** (L - lam + 2) >= Pplus(a))
         # episode is an initial segment of the run
         seq = [c[n] for n in range(a, e)]
         ok = ok and seq == sorted(seq, reverse=True)
         tot_runs += 1
         longrun += 1 if lam > 0 else 0
-    check(ok, "per-run wrap formula and initial-segment property (%s, %d complete runs, %d with a wrap)"
+    check(ok, "Thm 2.4 clamped run counts (L-ceil(log2 P^-(e-1))+1)^+ <= lam <= (L-floor(log2 P^+(p))+1)^+, weak printed bounds, initial segment (%s, %d complete runs, %d with a wrap)"
           % (label, tot_runs, longrun))
 
 
@@ -295,7 +367,9 @@ def section2(an, ac):
 # ---------------------------------------------------------------------------
 def section3():
     print("== Section 3: hypothesis (Z) ==")
-    # (Z) => transitions: (1-eps_k) N <= k (T + k)  for any digit word -- exact check on words
+    # non-constant k-blocks are covered by transition shifts: N - B_k(N) <= (k-1) T(N+k-2)
+    # word[i] = d_{i+1}; block n is word[n:n+k]; transition shift j has word[j] != word[j+1];
+    # a non-constant block n contains a transition shift j in [n, n+k-2], and each j lies in <= k-1 blocks.
     def lcg(s):
         return (s * 6364136223846793005 + 1442695040888963407) % (1 << 64)
     s = 12345
@@ -308,10 +382,9 @@ def section3():
         N = 500
         for k in (2, 3, 5, 8):
             const_blocks = sum(1 for n in range(N) if len(set(word[n:n + k])) == 1)
-            trans = sum(1 for n in range(N + k) if word[n] != word[n + 1]) if N + k + 1 <= len(word) else None
-            if trans is not None:
-                ok = ok and (N - const_blocks) <= k * trans
-    check(ok, "non-constant k-blocks are covered by transitions: (N - #const) <= k * #transitions (random words)")
+            trans = sum(1 for j in range(N + k - 2) if word[j] != word[j + 1])
+            ok = ok and (N - const_blocks) <= (k - 1) * trans
+    check(ok, "non-constant k-blocks are covered by transition shifts: N - #const <= (k-1) * T(N+k-2), k in {2,3,5,8} (40 random words)")
 
     # (Z) does not imply simple normality: periodic word 001...
     w = [0, 0, 1] * 400
@@ -335,7 +408,18 @@ def section3():
     # atom-at-zero criterion on a word: fraction of positions starting a constant k-block
     frac = lambda k: Fr(sum(1 for n in range(len(word) - k) if len(set(word[n:n + k])) == 1), len(word) - k)
     check(frac(8) > Fr(1, 2) and frac(40) > Fr(1, 3),
-          "witness word: positive density of long constant blocks (mass escaping to {0,1})")
+          "witness word: most starts begin a long constant block (finite measurement of Z_k = 1)")
+    # exact counting behind Z_k = 1: only O(k sqrt N) starts are non-constant
+    Nw = len(word)
+    isq = 1
+    while (isq + 1) * (isq + 1) <= Nw:
+        isq += 1
+    trans_w = sum(1 for j in range(Nw - 1) if word[j] != word[j + 1])
+    ok = trans_w <= 2 * isq + 4
+    for k in (8, 40):
+        nonconst = sum(1 for n in range(Nw - k) if len(set(word[n:n + k])) > 1)
+        ok = ok and nonconst <= (k - 1) * trans_w
+    check(ok, "witness word: #transitions <= 2 sqrt(N) + 4 and #non-constant k-blocks <= (k-1)*#transitions (N=20000)")
 
 
 def max_run(w):
@@ -430,12 +514,12 @@ def section4(an):
         for h in range(Q):
             total = total + S[h]
         check(total.is_rational(Fr(Q * a[0])),
-              "DFT inversion: sum_h S_h = 2^l * #{zero %d-blocks} = %d (exact, N=%d)" % (ell, Q * a[0], N))
+              "DFT inversion at w=0: sum_h S_h = 2^l * #{zero %d-blocks} = %d (exact in Z[zeta], N=%d windows)" % (ell, Q * a[0], N))
         par = Cyc(Q)
         for h in range(Q):
             par = par + S[h] * S[h].conj()
         check(par.is_rational(Fr(Q * sum(x * x for x in a))),
-              "Parseval: sum_h |S_h|^2 = 2^l sum_w a_w^2 = %d (exact, l=%d)" % (Q * sum(x * x for x in a), ell))
+              "DFT Parseval: sum_h |S_h|^2 = 2^l sum_w a_w^2 = %d (exact in Z[zeta], l=%d)" % (Q * sum(x * x for x in a), ell))
     # Fejer kernel identity in Q(zeta_16)
     Q = 16
     ok = True
@@ -469,25 +553,59 @@ def section4(an):
             rhs += wgt * g[o]
         ok = ok and lhs == rhs
     check(ok, "doubling-invariance collapses Fejer weights onto odd frequencies (H in {5,16,33,64,100})")
-    # Exact closure of Weyl differencing: u_{n+k}-u_n = (2^k-1)u_n mod 1
-    lo = an['lo']
+    # Doubling relation and the 2-adic regrouping (Prop 4.3) on exact rational doubling orbits.
+    # u_n = a_n/m with a_{n+1} = 2 a_n mod m; S_h(J) is the element sum_{n in J} x^{h a_n} of the group ring Z[x]/(x^m-1).
+    def group_S(h, window, orbit, m):
+        v = [Fr(0)] * m
+        for n in window:
+            v[(h * orbit[n]) % m] += 1
+        return v
+
+    def regroup_identity(orbit, m, H, I0, I1):
+        I = range(I0, I1)
+        lhs = [Fr(0)] * m
+        for h in range(1, H):
+            wgt = Fr(H - h, H)
+            for i, x in enumerate(group_S(h, I, orbit, m)):
+                lhs[i] += wgt * x
+        rhs = [Fr(0)] * m
+        for o in range(1, H, 2):
+            j, h = 0, o
+            while h < H:
+                wgt = Fr(H - h, H)
+                for i, x in enumerate(group_S(o, range(I0 + j, I1 + j), orbit, m)):
+                    rhs[i] += wgt * x
+                j += 1
+                h *= 2
+        return lhs == rhs
+
     ok = True
-    for n in range(0, 40):
-        un = (lo * 2 ** n) - flr(lo * 2 ** n)
-        for k in range(1, 9):
-            unk = (lo * 2 ** (n + k)) - flr(lo * 2 ** (n + k))
-            diff = (unk - un) - (2 ** k - 1) * un
-            ok = ok and diff.denominator == 1
-    check(ok, "u_{n+k} - u_n - (2^k - 1) u_n is an integer (differencing maps frequency h to h(2^k-1))")
+    for m, a0 in ((101, 1), (127, 5)):
+        orbit = [a0 % m]
+        for _ in range(400):
+            orbit.append((2 * orbit[-1]) % m)
+        for H in (9, 16, 33):
+            ok = ok and regroup_identity(orbit, m, H, 3, 60)
+        # S_{2h}(I) = S_h(I+1) in the group ring
+        ok = ok and all(group_S(2 * h, range(3, 60), orbit, m) == group_S(h, range(4, 61), orbit, m) for h in range(1, 20))
+    check(ok, "Prop 4.3: sum_{1<=h<H}(1-h/H) S_h(I) = sum_{o odd} sum_j (1-2^j o/H) S_o(I+j) in Z[x]/(x^m-1) on doubling orbits (m=101,127; H=9,16,33)")
+    # control: the identity fails for a non-doubling sequence, so the test is not vacuous
+    ctrl = [(3 ** n) % 101 for n in range(400)]
+    check(not regroup_identity(ctrl, 101, 9, 3, 60),
+          "control: the same regrouping identity fails for the tripling orbit 3^n mod 101 (the doubling relation is used)")
+    # the fixed orbit u_n = 0 satisfies u_{n+1} = 2 u_n yet |S_h| = |I|: no saving follows from the doubling relation alone
+    zero_orbit = [0] * 400
+    check(all(group_S(h, range(5, 105), zero_orbit, 101)[0] == 100 for h in range(1, 30)),
+          "u_n = 0 satisfies u_{n+1} = 2 u_n mod 1 and has S_h(I) = |I| for every h: doubling alone gives no cancellation")
     # vdC cannot improve a uniform saving:  eps^2 + (1-eps)(eps+1/H) = (1+(H-1)eps)/H >= eps^2
     ok = True
-    for H in range(2, 60):
+    for H in range(1, 60):
         for i in range(0, 21):
             e = Fr(i, 20)
             lhs = (1 + (H - 1) * e) * Fr(1, H)
             rhs = e * e + (1 - e) * (e + Fr(1, H))
-            ok = ok and lhs == rhs and lhs >= e * e
-    check(ok, "vdC output bound squared (1+(H-1)e)/H = e^2 + (1-e)(e+1/H) >= e^2: no uniform improvement (H<60, e=i/20)")
+            ok = ok and lhs == rhs and lhs >= e * e and lhs == e + (1 - e) * Fr(1, H)
+    check(ok, "algebraic identity (1+(H-1)e)/H = e + (1-e)/H = e^2 + (1-e)(e+1/H) >= e^2 in exact rationals (1<=H<60, e=i/20)")
     # sum_{k=1}^{H-1}(1-k/H) = (H-1)/2
     check(all(sum(Fr(H - k, H) for k in range(1, H)) == Fr(H - 1, 2) for H in range(1, 80)),
           "sum_{k<H} (1-k/H) = (H-1)/2 (H<80)")
@@ -515,7 +633,7 @@ def section5():
           "r + v_2(r) <= j for every r <= m(j) = j - floor(log2 j) (j<3000): all Taylor terms entering the schedule are odd-denominator")
     # number of 'pure doubling' steps up to J is floor(log2 J)
     check(sum(1 for j in range(1, J + 1) if m[j + 1] == m[j]) == flog2(J + 1) ,
-          "pure doubling steps (no new Taylor term) up to 2^18: exactly floor(log2(J+1)) of them")
+          "pure doubling steps j -> j+1 (m(j+1) = m(j), i.e. j+1 a power of 2, source j = 2^k - 1) with j <= 2^18: exactly floor(log2(J+1)) of them")
 
 
 # ---------------------------------------------------------------------------
@@ -529,15 +647,18 @@ def section6():
     w = [1 if k in ones else 0 for k in range(1, N + 60 + 1)]  # digits d_1..d_{N+60}
     # run-length bound  L <= (nu-1) a with nu = 3
     pts = sorted(ones)
-    ok = all(pts[i + 1] - pts[i] - 1 <= 2 * pts[i] for i in range(len(pts) - 1))
-    check(ok, "lacunary word with ones at 3^k: every zero run has length L <= (nu-1)a, nu=3")
+    ok = all(pts[i + 1] - pts[i] - 1 < 2 * pts[i] for i in range(len(pts) - 1))
+    check(ok, "lacunary word with ones at 3^k: every zero run has length L < (nu-1)a, nu=3 (K+1 consecutive runs)")
     # wrap-block density and transitions
     tr = sum(1 for n in range(N) if w[n] != w[n + 1])
     big = sum(1 for n in range(1, N + 1) if all(w[n + t] == 0 for t in range(flog2(n) + 2) if n + t < len(w)))
-    check(tr <= 2 * (K + 1) and big * 10 >= N * 6,
-          "witness: N=3^10: %d transitions (density -> 0) while %d of %d shifts start a zero block of length log2 n+2"
-          % (tr, big, N))
-    check(Fr(2 * (K + 1), N) < Fr(1, 1000), "witness: transition density < 1/1000, so D^+ = 1 for the witness class")
+    bad = N - big
+    ub = sum(flog2(3 ** k) + 2 for k in range(1, K + 1))
+    lb = K * (K + 1) // 2
+    check(tr <= 2 * K + 2 and lb <= bad <= ub,
+          "witness: N=3^10: %d transitions <= 2K+2; %d bad shifts (no zero block of length floor(log2 n)+2) with K(K+1)/2 = %d <= bad <= sum_k (floor(log2 3^k)+2) = %d, i.e. Theta((log N)^2), good fraction %s"
+          % (tr, bad, lb, ub, Fr(big, N)))
+    check(Fr(2 * (K + 1), N) < Fr(1, 1000), "witness: transition density < 1/1000 at N=3^10 (finite illustration; the limit statement is the run argument in the note)")
     # Phase-44 style transition test is strictly stronger than run-length bound:
     # growth ratio 3 means total ones up to N is O(log N)
     # BV non-mixing at the cylinder scale: L^n(2^N 1_cell) = 2^{N-n} 1_{T^n cell}
@@ -555,7 +676,7 @@ def section6():
         sup_dev = max(abs(x - 1) for x in g)
         ok = ok and sup_dev == (2 ** (Ncell - n) - 1)
     check(ok and all(x == 1 for x in g),
-          "transfer operator: L^n(2^N 1_cell) = 2^{N-n} 1_cell' exactly, sup|L^n f - 1| = 2^{N-n}-1; uniform only at n = N (N=7)")
+          "transfer operator: L^n(2^N 1_cell) = 2^{N-n} 1_cell' exactly, sup|L^n f - 1| = max(2^{N-n}-1, 1) = 2^{N-n}-1 for n<N, 0 at n = N (N=7)")
     # Lasota-Yorke: Var(Lf) <= Var(f)/2 on step functions
     def var(v):
         return sum(abs(v[i + 1] - v[i]) for i in range(len(v) - 1))
@@ -570,12 +691,11 @@ def section6():
         Lv = [(v[j] + v[j + half]) * Fr(1, 2) for j in range(half)]
         # total variation of the L f on [0,1] including the cell-boundary jumps equals var of Lv
         ok = ok and var(Lv) <= var(v) * Fr(1, 2)
-    check(ok, "Lasota-Yorke: Var(Lf) <= Var(f)/2 on 60 random 64-cell step functions")
+    check(ok, "Lasota-Yorke: Var(Lf) <= Var(f)/2 on 60 random 64-cell step functions (finite instances)")
     # large deviation count: number of N-words with D far from N/2 is exponentially small but nonzero
-    from math import comb
     Nw = 64
     bad = sum(comb(Nw, k) for k in range(Nw + 1) if abs(2 * k - Nw) >= 24)
-    check(Fr(bad, 2 ** Nw) < Fr(1, 100) and bad > 0, "counting: P(|2D-N| >= 24) < 1/100 for N=64 yet nonzero (soft methods cannot select x)")
+    check(Fr(bad, 2 ** Nw) < Fr(1, 100) and bad > 0, "exact binomial tail at N=64: 0 < P(|2D-N| >= 24) < 1/100 (counting only; it identifies nothing about the prefix of ln 2)")
 
 
 # ---------------------------------------------------------------------------
@@ -668,8 +788,19 @@ def ledger(total, pieces, N, label):
     rhs = (b - 1) * (-K - W + sum(Wp)) + b * (total['c'][N] - sum(p['c'][N] for p in pieces)) + b * kN
     check(lhs == rhs, "collective ledger (%s, N=%d): D(X)-sum D(X_i) = (b-1)(-K_N - W + sum W_i) + b(c_N - sum c_i^N) + b kappa_N" % (label, N))
     check(all(0 <= k <= len(pieces) - 1 for k in kap), "kappa_n = floor(sum_i r_n^(i)) = floor(S_n) - sum floor(S_n^(i)) in [0, s] (%s)" % label)
-    check(sum(total['S'][n] - sum(p['S'][n] for p in pieces) for n in range(1, N + 1)) == 0,
-          "S_n = sum_i S_n^(i) exactly (%s)" % label)
+    check(all(total['S'][n] == sum(p['S'][n] for p in pieces) for n in range(1, N + 1)),
+          "S_n = sum_i S_n^(i) exactly for every n<=N (%s)" % label)
+    # carries of the sum of the true fractional parts:  C_n = floor(sum_i u_n^(i)),  u_n = sum_i u_n^(i) - C_n
+    b_ = total['b']
+    Cn = []
+    for n in range(1, N + 1):
+        ui = [p['lo'] * b_ ** n - p['floors'][n] for p in pieces]
+        Cn.append(flr(sum(ui)))
+    check(all(Cn[n - 1] == kap[n - 1] + total['c'][n] - sum(p['c'][n] for p in pieces) and 0 <= Cn[n - 1] <= len(pieces) - 1
+              for n in range(1, N + 1)),
+          "C_n = floor(sum_i u_n^(i)) (certified fractional parts) equals kappa_n + c_n - sum_i c_n^(i) and lies in [0, s] (%s)" % label)
+    check(lhs == -(b - 1) * sum(Cn) + b * Cn[-1],
+          "ledger in carry form: D(X) - sum D(X_i) = -(b-1) sum_{n<=N} C_n + b C_N (%s, N=%d)" % (label, N))
     return D, Dp, K, W, Wp
 
 
@@ -710,8 +841,6 @@ def section7():
     u1a = lambda m: Fr(2, m) if is_pow5(m) else Fr(0)
     u1 = analyze(Series("U1", 3, u1a, two_over), 120, indep=40)
     digit_identity(u1, "U_1 = 2/3 + 2 alpha(3,5)", u1a)
-    # U_1 first ternary digits: 2 then rare digits; certifies 'Stoneham-like' sparsity of forcing
-    check(all(u1['c'][n] in (0, 1, 2) for n in range(1, 121)), "U_1 carries are small integers (n<=120)")
     print("    [finite measurement only] ternary N=%d: D=%d, K_N=%d, W=%d, W_i=%s" % (N, Dt, Kt, Wt, Wtp))
 
 
@@ -735,15 +864,18 @@ def section7b():
     check(ok, "U_1: denominator 5^(j-1); r_n + r_{n+h} = 1 with h = 2*5^(j-2); gap sums are exactly gap/2 (j = 2,3,4)")
     ok = all(sum(r[1:5 ** j]) == Fr(5 ** j - 5, 2) for j in (1, 2, 3, 4))
     check(ok, "U_1: M_{5^j - 1} = (5^j - 5)/2 exactly (j = 1..4)")
-    check(all(c[n] == 0 for n in range(1, N + 1)), "U_1: no wraps at all (c_n = 0 for n <= 624), as the tail estimate t_n < 2.01*3^(n-5^j)/5^j < 5^-(j-1) predicts")
+    check(all(c[n] == 0 for n in range(1, N + 1)), "U_1: no wraps at all (c_n = 0 for n <= 624; certified floors, independent of the tail bound)")
     ok = True
     for n in range(1, N + 1):
         j = 1
         while 5 ** j <= n:
             j += 1
-        tl, th = u1['ser'].tail(n, 5 ** j - n + 3)
-        ok = ok and th < Fr(201, 100) * Fr(1, 3 ** (5 ** j - n)) * Fr(1, 5 ** j) * 2 and th < Fr(1, 5 ** (j - 1))
-    check(ok, "U_1: tail bound t_n < 2.01*3^{n-5^j}/5^j and t_n < 5^{-(j-1)} for all n <= 624 (certified enclosure)")
+        tl, th = u1['ser'].tail(n, 5 ** j - n + 8)
+        first = Fr(2, 5 ** j) * Fr(1, 3 ** (5 ** j - n))        # first omitted term 2*3^{n-5^j}/5^j
+        ok = ok and tl >= first and th < Fr(201, 100) * Fr(1, 3 ** (5 ** j - n)) * Fr(1, 5 ** j)             and th < Fr(67, 100) * Fr(1, 5 ** j) and th < Fr(1, 5 ** (j - 1))
+    check(ok, "U_1: certified enclosure (8 places past the first omitted term): first term <= t_n < (201/100) 3^{n-5^j}/5^j <= (67/100)/5^j < 5^{-(j-1)} for every n <= 624")
+    check(Fr(2) < Fr(201, 100) * (1 - Fr(1, 5 * 3 ** 20)),
+          "U_1: 2/(1 - 3^-20/5) < 201/100, i.e. 2 < (201/100)(1 - 3^-20/5) (ratio bound of the geometric tail)")
     for j in (1, 2, 3, 4):
         Nj = 5 ** j - 1
         Dj = sum(u1['digs'][:Nj])
@@ -765,8 +897,9 @@ def section6b(an):
         if max(sums) - min(sums) >= 2:
             found = (ell, min(sums), max(sums))
             break
-    check(found is not None and found[0] <= 8,
-          "ln 2 prefix is not a balanced word: factors of length %s have %s and %s ones" % (found[0], found[1], found[2]))
+    check(found == (2, 0, 2) and "".join(map(str, digs[:8])) == "10110001"
+          and any(digs[i] == digs[i + 1] == 0 for i in range(299)) and any(digs[i] == digs[i + 1] == 1 for i in range(299)),
+          "ln 2 prefix is not a balanced word: the length-2 factors 00 and 11 both occur (0 and 2 ones; first digits 10110001)")
 
 
 # ---------------------------------------------------------------------------
@@ -788,18 +921,19 @@ def section8(an):
     # runs up to position N+1: number of maximal runs = transitions + 1
     nruns = 1 + T
     check(nruns == len([1 for k in range(N + 1) if k == 0 or digs[k] != digs[k - 1]]),
-          "number of maximal runs in the first N+1 digits equals transitions + 1")
-    print("    [finite measurement only] ln2: %d transitions among 300 shifts, mean run length %s"
-          % (T, Fr(N + 1, nruns)))
+          "R_{N+1} = 1 + T(N): runs in the first N+1 = 301 digits (counted by run starts) = 1 + transitions among shifts 0..N-1")
+    print("    [finite measurement only] ln2: %d transitions among shifts 0..299, %d runs in the first 301 digits, mean run length %s"
+          % (T, nruns, Fr(N + 1, nruns)))
     # (Z)-type lower bound for transitions on the actual prefix (finite measurement of the inequality)
     for k in (3, 5, 8):
         const_blocks = sum(1 for n in range(N) if len(set(digs[n:n + k])) == 1)
-        Tk = sum(1 for n in range(N + k - 1) if digs[n] != digs[n + 1])
-        check(N - const_blocks <= k * Tk,
-              "ln2 prefix: N - #const %d-blocks = %d <= %d * transitions = %d" % (k, N - const_blocks, k, k * Tk))
+        Tk = sum(1 for n in range(N + k - 2) if digs[n] != digs[n + 1])
+        check(N - const_blocks <= (k - 1) * Tk,
+              "ln2 prefix: N - #const %d-blocks = %d <= (k-1) * T(N+k-2) = %d * %d" % (k, N - const_blocks, k - 1, Tk))
 
 
 def main():
+    audit_source()
     an, ac, two, cs = section1()
     section2(an, ac)
     section3()
