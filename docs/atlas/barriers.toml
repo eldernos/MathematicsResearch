@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 44"
+status_as_of = "Phase 45"
 category_count = 5
-record_count = 159
+record_count = 184
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -2335,9 +2335,9 @@ blocked_mechanism = "Pairing the scaled rational Taylor heads at n and n+h with 
 statement = "A prime p in (n/2,n] with p > 4+5·2^h survives in the denominator of the sum. Thus no such pair has integral sum."
 witness_or_bound = "The excluded offsets eventually include every h ≥ 1 with 4+5·2^h ≤ n/2."
 bypass_conditions = "Use other approximants, approximate pairings with guards, or digit-only reflection."
-evidence_level = "Lean-supported paper proof"
-lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.protected_prime_excludes_reflection. Cross-provider AI review is not independent human peer review."
-sources = ["notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/w1-classical-intrinsic-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/w1-classical-intrinsic-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "notes/phase45/s0-audit-phase44-sol.md"]
 
 [[barrier]]
 id = "BA-145"
@@ -2381,11 +2381,11 @@ benchmarks = ["BC-09", "BF-23"]
 target_property = "Covering all native seeds by exact unweighted pole resets."
 blocked_mechanism = "A fixed layer-offset cap and normalized spread below the prime-axis radix factor."
 statement = "A binary packet with a prime seed q at offset d requires q ≤ K·K!, K=3^(d+1)−1. The analogous odd ternary packet uses K=5^(d+1)−1."
-witness_or_bound = "The q-part after clearing has nonzero highest local pole. With zero binary offset every q ≥ 5 is excluded."
+witness_or_bound = "The 3-local pole inside the binary q-part proves nonvanishing. With zero binary offset every q ≥ 5 is excluded."
 bypass_conditions = "Use weights or permit unbounded offsets or changed spread."
 evidence_level = "Lean-supported paper proof"
-lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction. Cross-provider AI review is not independent human peer review."
-sources = ["notes/phase44/w1-finite-family-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean"]
+lean_scope = "NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction gives nondivisibility for a supplied nonzero factorial-cleared sum. The q-local reduction and 3-local nonvanishing are written deductions."
+sources = ["notes/phase44/w1-finite-family-sol.md", "notes/phase44/r3-review-abc-w1-sonnet.md", "NormalityChecker/ArithmeticBalance.lean", "notes/phase45/s0-audit-phase44-sol.md"]
 
 [[barrier]]
 id = "BA-148"
@@ -2578,3 +2578,403 @@ bypass_conditions = "Include a complement-sensitive observable or conclude a bia
 evidence_level = "Kernel-verified"
 lean_scope = "Kernel-verified ingredient NormalityChecker.ArithmeticBalance.complement_bias_direction_barrier. Cross-provider AI review is not independent human peer review."
 sources = ["notes/phase44/w1-balance-families-sonnet.md", "notes/phase44/w1-arithmetic-balance-sol.md", "notes/phase44/r5-review-sonnet-tracks-sol.md", "NormalityChecker/ArithmeticBalance.lean"]
+
+[[barrier]]
+id = "BA-160"
+name = "Protected odd residues leave all short cylinders available"
+category = "information_limitation"
+registry_ids = ["GF-352"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Forcing digits from protected Taylor residues."
+blocked_mechanism = "Observing only primes protected throughout the next H shifts at large cutoff m."
+statement = "All binary words of length H = ⌊m/3⌋ can occur among translated states with identical protected residues and forcing."
+witness_or_bound = "The odd lcm of indices through ⌊m/2⌋ exceeds 2ᴴ and is prime to every protected prime."
+bypass_conditions = "Couple the protected residues to the complementary numerator factors."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-ab-wrap-recurrence-sol.md","notes/phase45/r1-review-abcde-sonnet.md"]
+
+[[barrier]]
+id = "BA-161"
+name = "Common-bound Weyl differencing has no automatic gain"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-399"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "A smaller Weyl mean from a uniform correlation bound."
+blocked_mechanism = "Absolute-value van der Corput on doubling with one shared correlation bound."
+statement = "The lag k correlation is a shortened Weyl sum at h(2ᵏ−1), up to conjugation. Substituting a common ε returns the squared bound ε+(1−ε)/H ≥ ε²."
+witness_or_bound = "The origin is fixed and the k = 1 correlation returns the original frequency."
+bypass_conditions = "Use arithmetic cancellation, signed correlations or nonuniform correlation bounds."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-abc-alternative-sonnet.md","notes/phase45/r5-review-abc-w2-sol.md"]
+
+[[barrier]]
+id = "BA-162"
+name = "Binary transfer mixing has a cylinder-depth obstruction"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-400"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Uniform mixing of initial data localized to a prescribed digit cylinder."
+blocked_mechanism = "Periodic bounded-variation transfer bounds applied at times below cylinder depth."
+statement = "The binary transfer operator halves variation, but after n < N steps the depth-N cylinder density has essential maximum deviation 2^(N−n)−1."
+witness_or_bound = "A uniform density on any one depth-N dyadic cylinder; it becomes uniform after N steps."
+bypass_conditions = "Use an arithmetic estimate identifying the target cylinder or initial information at a coarser scale."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-abc-alternative-sonnet.md","notes/phase45/r5-review-abc-w2-sol.md"]
+
+[[barrier]]
+id = "BA-163"
+name = "Irrationality-style run bounds allow logarithmically many transitions"
+category = "information_limitation"
+registry_ids = ["GF-401","GF-348"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Positive lower binary transition density from a run-end bound."
+blocked_mechanism = "Use of pᵢ₊₁ ≤ νpᵢ+C alone."
+statement = "The recurrence yields T(N) ≥ log_ν N−O(1), and logarithmic order is sharp in the class of words satisfying such a bound."
+witness_or_bound = "Ones at powers of three give 2 log₃ N+O(1) transitions and D⁺ = 1."
+bypass_conditions = "Supply arithmetic control beyond dyadic run lengths."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-abc-alternative-sonnet.md","notes/phase45/w1-ab-wrap-recurrence-sol.md","notes/phase45/r5-review-abc-w2-sol.md"]
+
+[[barrier]]
+id = "BA-164"
+name = "Sparse wrap starts permit macroscopic total duration"
+category = "information_limitation"
+registry_ids = ["GF-348","GF-401"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Vanishing wrap duration from sparse starts."
+blocked_mechanism = "Counting the beginnings of wrap episodes."
+statement = "In the changed-initial-state run model, sparse starts coexist with a positive limiting wrapped proportion on the indicated prefixes."
+witness_or_bound = "Alternating long runs can leave wrapped duration of order N. The exact native logarithm is a separate orbit."
+bypass_conditions = "Bound the lengths or the excess of long runs, or recover exit marks and sum the lengths."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-ab-wrap-recurrence-sol.md","notes/phase45/s0-audit-phase44-sol.md"]
+
+[[barrier]]
+id = "BA-165"
+name = "Bounded prime-ray weights impose exact coverage ceilings"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-355","GF-354"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Full prime-ray coverage by bounded-catalogue exact resets."
+blocked_mechanism = "Nonnegative conserving packets with fixed denominator and weight bounds and zero offset at the large prime seed."
+statement = "The local q-residue must vanish rationally once q exceeds the explicit catalogue threshold. The maximum covered fraction is 1/2 on the binary 3-axis, 1/3 on the odd ternary 5-axis and 1/5 on the odd ternary 7-axis."
+witness_or_bound = "At zero offset the companions are respectively 2q, 3q, and 3q with 5q."
+bypass_conditions = "Permit seed-dependent denominators, altered spreads or different offsets."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-c-collective-carry-sol.md","notes/phase45/r1-review-abcde-sonnet.md"]
+
+[[barrier]]
+id = "BA-166"
+name = "Absolute convergence and normal finite heads do not transfer normality"
+category = "transfer_counterexample"
+registry_ids = ["GF-353"]
+expansion_ids = []
+benchmarks = []
+target_property = "Normality of a countable sum from normality of every finite head."
+blocked_mechanism = "Pointwise convergence of finite heads with no uniform scaled-tail control."
+statement = "Positive absolutely summable components can have normal nonempty finite heads while their full sum is a given positive terminating number. For infinitely many negative components the ordinary fractional lifts even diverge at every fixed shift."
+witness_or_bound = "Choose successively normal heads strictly increasing to the prescribed endpoint. The signed lift restores convergence at fixed shifts."
+bypass_conditions = "Supply a moving-head uniform window bound and the required signed seam estimates."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-c-collective-carry-sol.md","notes/phase45/r1-review-abcde-sonnet.md"]
+
+[[barrier]]
+id = "BA-167"
+name = "Rational reflection exclusion allows sparse local transitions"
+category = "information_limitation"
+registry_ids = ["GF-362"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "A high transition count inside a long certified rational-approximation window."
+blocked_mechanism = "Using high precision and an odd no-reflection period alone."
+statement = "Arbitrarily long protected local windows may contain only boundedly many transitions even with arbitrarily small approximation error."
+witness_or_bound = "For odd r the periodic word of 1/(2ʳ−1) is 0^(r−1)1. Its first ⌈Cr⌉ digits have O_C(1) transitions; a suitable irrational perturbation shares that prefix."
+bypass_conditions = "Use information on the arrangement of orbit points within each window."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-de-order-classical-sol.md","notes/phase45/r1-review-abcde-sonnet.md"]
+
+[[barrier]]
+id = "BA-168"
+name = "Complete dyadic grids do not control short ternary Stoneham blocks"
+category = "information_limitation"
+registry_ids = ["GF-363","GF-364"]
+expansion_ids = ["EA-33"]
+benchmarks = []
+target_property = "Ternary normality or strict discrepancy via complete-cycle averages."
+blocked_mechanism = "Transfer from a complete enumeration to a prescribed exponentially shorter orbit segment without ordering estimates."
+statement = "The full cycle modulo 2ᵐ has length 2^(m−2) and consists of the classes 1 and 3 modulo 8. The conventional block has length 2m for the relevant m."
+witness_or_bound = "Ignoring order, the same complete grid contains 2m points entirely in any fixed nonempty interval once m is large."
+bypass_conditions = "Estimate the prescribed-start incomplete orbit or the two defect-pair lower densities."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/w3-escalation-named-targets-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md","notes/phase45/r8-review-w3-escalation-sonnet.md"]
+
+[[barrier]]
+id = "BA-169"
+name = "Full Stoneham clearance has a valuation deadline"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-396"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BF-02"]
+target_property = "Long small-phase windows from fully clearing a Stoneham prefix."
+blocked_mechanism = "Full radix clearance before the next Stoneham term becomes visible."
+statement = "If λ > gθ, the exact clearing time exceeds the next tail onset by a positive multiple of gᵏ."
+witness_or_bound = "The competing leading scales are λgᵏ and gθgᵏ."
+bypass_conditions = "Retain a nontrivial prime-to-radix denominator or find estimates on other windows."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-170"
+name = "A fixed factorial pole cannot be replenished"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-374"]
+expansion_ids = ["EA-02"]
+benchmarks = []
+target_property = "A positive dyadic grouping of the native reciprocal factorial-minus-one atoms."
+blocked_mechanism = "Finite packet cancellation at a fixed odd prime."
+statement = "Every p-active index has n < p. A nonintegral full p-active subsum prevents a partition into p-integral finite packets."
+witness_or_bound = "For p = 5 the only active atom is 1/(3!−1) = 1/5."
+bypass_conditions = "Use a different representation or a method that does not require termwise finite resetting."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-fg-partitions-lambert-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-171"
+name = "The factorial lattice does not absorb raw positive geometric rows"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-374","GF-366"]
+expansion_ids = ["EA-02"]
+benchmarks = []
+target_property = "Irrationality by a positive omitted tail smaller than one factorial lattice unit."
+blocked_mechanism = "Truncating the geometric expansion of 1/(n!−1) only where denominators divide N!."
+statement = "Even the maximal such truncation leaves a residual tail whose product with N! tends to infinity."
+witness_or_bound = "After any fixed deletion of rows, the first omitted term in a remaining fixed row n₀ costs at least N!/(n₀!)^(N+1) lattice units."
+bypass_conditions = "Recombine the rows or bound the tail modulo one."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-172"
+name = "Bounded factorial perturbations cannot fill an interval"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-369"]
+expansion_ids = ["EA-02"]
+benchmarks = []
+target_property = "Finding a rational perturbation from a positive-length interval of attainable values."
+blocked_mechanism = "An interval-filling argument on bounded shifts about n!."
+statement = "Each bounded-shift value set has Hausdorff dimension zero and eventual fixed-prefix tail injectivity."
+witness_or_bound = "There are at most (2C+1)ᴺ prefixes and correction-tail diameter O_C(((N+1)!)⁻²)."
+bypass_conditions = "Use arithmetic existence beyond interval filling. Value-set dimension does not decide rational membership."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-173"
+name = "Fixed ternary suffix depth leaves infinitely many powers of two"
+category = "information_limitation"
+registry_ids = ["GF-370","GF-371"]
+expansion_ids = []
+benchmarks = []
+target_property = "Finiteness of the ternary 0–1 powers of two."
+blocked_mechanism = "Excluding exponents using only a fixed depth of ternary suffix digits."
+statement = "For depth k there are precisely 2^(k−1) survivor classes modulo 2·3^(k−1), each with infinitely many exponents."
+witness_or_bound = "Each valid class has two valid lifts in the next ternary place."
+bypass_conditions = "Increase the depth with the exponent or prove an independent whole-word bound."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-o1-open-problems-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-174"
+name = "A uniform partition label needs logarithmically many helpers"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-372"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "A short positive dyadic packet deadline using separate uniform bank labels."
+blocked_mechanism = "Representing every residue at prime p by subsets of distinct helpers in (T,Y]."
+statement = "At least ⌈log₂ p⌉ helpers are needed, so Y ≥ p(⌊T/p⌋+⌈log₂ p⌉)."
+witness_or_bound = "A bank with m helpers has at most 2ᵐ subsets. Powers of two show sharp cardinality for abstract entries."
+bypass_conditions = "Exploit prescribed rather than uniform residues or combine labels."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-fg-partitions-lambert-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-175"
+name = "Short flux profiles do not determine the carry sign"
+category = "information_limitation"
+registry_ids = ["GF-375"]
+expansion_ids = ["EA-15","EA-17"]
+benchmarks = ["BF-18"]
+target_property = "Determining the sign of binary digit bias from local transport."
+blocked_mechanism = "Fixed-width flux and displacement laws together with every unweighted block-sum law."
+statement = "Positive displacement-at-most-two periodic rows with identical stated observations have opposite completed biases."
+witness_or_bound = "The two carry means are 7/8 and 1/8."
+bypass_conditions = "Use ordered weighted tails and control their seam crossing."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-fg-partitions-lambert-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-176"
+name = "Phase-blind Fourier vectors cannot certify binary bias direction"
+category = "information_limitation"
+registry_ids = ["GF-377"]
+expansion_ids = ["EA-15","EA-16"]
+benchmarks = ["BF-18","BF-26"]
+target_property = "The sign of a digit-frequency bias."
+blocked_mechanism = "Knowing every Fourier modulus and real part but no orientation-sensitive quantity."
+statement = "Reflection preserves all these data while interchanging the one-mean with its complement."
+witness_or_bound = "The periodic rational orbits 1/7 and 6/7 have one-means 1/3 and 2/3."
+bypass_conditions = "Include imaginary coefficients, a signed phase average or other orientation-sensitive information."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-fg-partitions-lambert-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-177"
+name = "Full seven-unit signed recoding has a binary source budget"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-377"]
+expansion_ids = ["EA-15","EA-16"]
+benchmarks = ["BF-18","BF-26"]
+target_property = "Closing the known signed Lambert one-frequency margins by full-packet credit."
+blocked_mechanism = "Source-disjoint use of the full seven-unit octal packet."
+statement = "The optimal binary magnitude credit per packet is one. The available credit per binary column at stretch k is at most 1/(4k(L+4)) for full packets of length parameter at least L."
+witness_or_bound = "The budget falls below the squarefree-14 margin and the ordinary-15 margin for L ≥ 3."
+bypass_conditions = "Use other packings or a sign-sensitive digit transfer with stronger arithmetic input."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-fg-partitions-lambert-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-178"
+name = "Finite transport probes do not determine collision-entropy rate"
+category = "information_limitation"
+registry_ids = ["GF-378"]
+expansion_ids = ["EA-15","EA-17"]
+benchmarks = ["BF-18"]
+target_property = "Identifying the packed raw collision-entropy rate."
+blocked_mechanism = "All fixed-cardinality transport observations up to W and all unweighted block-sum laws."
+statement = "For each W these observations agree on two stationary displacement-at-most-one laws of collision rates zero and one."
+witness_or_bound = "The paper compares a repeated de Bruijn cycle with an independent process via a two-slice transport construction."
+bypass_conditions = "Use packed laws at unbounded widths or a structural relation specific to the target."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-fg-partitions-lambert-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-179"
+name = "Theta stable cores in the divisor family exclude order two"
+category = "actual_restriction"
+registry_ids = ["GF-382"]
+expansion_ids = ["EA-21"]
+benchmarks = ["BF-11"]
+target_property = "Binary order two or higher for undilated theta quotients in the specified divisor family."
+blocked_mechanism = "Stable cores of 5m with m dividing 2³⁵−1, and radix-power lifts of their denominators."
+statement = "Every eligible quotient has exact order one; admissible contributing-orbit valuations can also exclude order three beyond the direct count test."
+witness_or_bound = "Fourteen non-peeling core tables give negative 01 excess between −262 and −10. Peeling and tiling supply the extension."
+bypass_conditions = "Search outside these stable cores for a new exact order-two or order-three core."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-hj-phases-chains-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-180"
+name = "Rational endpoints can miss the Bernoulli discrepancy maximum"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-390"]
+expansion_ids = []
+benchmarks = []
+target_property = "Attainment of exact limiting discrepancy over rational endpoints."
+blocked_mechanism = "Finite search over rational endpoints under a rational word law."
+statement = "For a rational binary Bernoulli weight p strictly between 1/2 and 1, every attaining interval uses the unique irrational maximizing point."
+witness_or_bound = "The slope rotation supplies maximizing digits and a 2⁻ᵐ enclosure, while the rational unit-product obstruction precludes periodic maximizing digits."
+bypass_conditions = "Use the digit recursion for approximation or allow irrational endpoints."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-wildcard-sol.md","notes/phase45/r2-review-ofghjw1-sonnet.md"]
+
+[[barrier]]
+id = "BA-181"
+name = "Strict discrepancy gaps are Borel-complete at the second level"
+category = "information_limitation"
+registry_ids = ["GF-391"]
+expansion_ids = []
+benchmarks = []
+target_property = "A simpler topological recognition rule for strict discrepancy gaps."
+blocked_mechanism = "A Gδ rule on arbitrary binary digit sequences."
+statement = "The sets D⁺ < 1 and D⁻ > 0 are Σ⁰₂-complete and therefore fail to be Π⁰₂."
+witness_or_bound = "The computable reductions compare the eventual-periodic discrepancy 2/3 with endpoint values 1 or 0."
+bypass_conditions = "Restrict the input class or use the stated higher Borel level."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-wildcard-sonnet.md","notes/phase45/r5-review-abc-w2-sol.md"]
+
+[[barrier]]
+id = "BA-182"
+name = "The binary discrepancy kernel is complete at the third level"
+category = "information_limitation"
+registry_ids = ["GF-391","GF-392"]
+expansion_ids = []
+benchmarks = []
+target_property = "Low-complexity recognition of the binary translation kernel."
+blocked_mechanism = "Σ⁰₃ recognition, including a Σ⁰₃ separator on valid program codes."
+statement = "K₂ is Π⁰₃-complete on binary digit space, and no Σ⁰₃ separator decides K₂ on the stated total-program promise."
+witness_or_bound = "A computable row-finiteness reduction gives a deficit at least 2^(−m−2) if row m has infinitely many ones."
+bypass_conditions = "Restrict the class of input programs or use stronger oracle information."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-wildcard-sonnet.md","notes/phase45/r5-review-abc-w2-sol.md"]
+
+[[barrier]]
+id = "BA-183"
+name = "Two-value discrepancy promises still prevent limit computation"
+category = "information_limitation"
+registry_ids = ["GF-392"]
+expansion_ids = []
+benchmarks = []
+target_property = "Uniform approximation in the limit of an asymptotic discrepancy."
+blocked_mechanism = "A computable sequence of approximants on all valid programs satisfying a fixed two-value promise."
+statement = "Neither D⁺ on {2/3,1} nor D⁻ on {0,2/3} is uniformly limit-computable."
+witness_or_bound = "Threshold at 5/6 or 1/3 and apply the limit lemma to the total reduction from the Σ⁰₂-complete finite-enumeration predicate."
+bypass_conditions = "Restrict input to a family with additional effective discrepancy information."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-wildcard-sonnet.md","notes/phase45/r5-review-abc-w2-sol.md"]
+
+[[barrier]]
+id = "BA-184"
+name = "Radix shifts preserve finite digit order"
+category = "transfer_counterexample"
+registry_ids = ["GF-359","GF-358"]
+expansion_ids = []
+benchmarks = []
+target_property = "Increasing a finite exact digit order by an arithmetic map."
+blocked_mechanism = "Integer translation or multiplication by a nonnegative integral power of the observation radix."
+statement = "Integer translation preserves the fractional orbit and a radix power only deletes a finite starting segment. Both preserve exact finite order."
+witness_or_bound = "The genuine multiplier-five witness gives a different operation that can raise exact order."
+bypass_conditions = "Use an operation with a different image law and prove carry control there."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase45/w1-de-order-classical-sol.md","notes/phase45/r1-review-abcde-sonnet.md"]

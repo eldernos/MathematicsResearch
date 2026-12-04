@@ -61,6 +61,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-125](#gf-125) | Growing-harmonic resonance of the binary Stoneham reciprocal | Written proof |  |
 | [GF-241](#gf-241) | Parameter-two Stoneham polynomial normality at degree 129 and mixed-prime product bound D⁺(α(2, 3) α(2, 5); 2) ≤ 4/11 + 285/10^32 | Written proof |  |
 | [GF-260](#gf-260) | Stoneham polynomial images: three infinite families of degrees 3·2731^r, 4·43691^r and 4·262657^r, the mixed-product cluster set [0, D⁺] with D⁻ = 0 and a third-order residue obstruction | Written proof |  |
+| [GF-356](#gf-356) | Exact ternary zero-wrap reflection for a Stoneham core | Written proof |  |
+| [GF-363](#gf-363) | Exact ternary carry formula for the binary Stoneham number | Lean |  |
+| [GF-364](#gf-364) | Density-one ternary Stoneham reproduction and a two-pair test | Written proof |  |
+| [GF-365](#gf-365) | Power-saving discrepancy in cross-radix Stoneham windows | Written proof |  |
+| [GF-388](#gf-388) | Three infinite families of dyadic Stoneham retention degrees | Written proof |  |
+| [GF-395](#gf-395) | Walsh cancellation for Stoneham and stationary exact-order models | Written proof |  |
+| [GF-396](#gf-396) | Full-clearance Stoneham zero windows with discrepancy lower bounds | Written proof |  |
 | [LS-01](#ls-01) ★ | Unsigned finite-support dichotomy | Lean | II |
 | [LS-02](#ls-02) ★ | Exact discrepancy from persistent cancellation at every order | Lean | II |
 | [LS-03](#ls-03) ★ | Persistent failed regions are null | Lean | II |
@@ -104,6 +111,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-275](#gf-275) | Correlated ray-tuple matroid ranks, mixed-order four-tuple joint dimension (2 + 1/28, 2 + 5/32), four-ray positive resets, super-log growing-head diagonal Haar mass and sparse-injection normal counterexample | Written proof |  |
 | [GF-285](#gf-285) | Growing normal heads of the logarithm rays: active-prefix zero valuation, iterated stride differencing, power-saving uniformity up to S ≈ (log N)(log log N)^2/log log log N and smooth sub-heads bypassing the global-modulus wall BA-128 | Written proof |  |
 | [GF-286](#gf-286) | Countable four-ray collective-cancellation dichotomy (full normality for 19^a scalings versus simple nonnormality for synchronized Mersenne scalings), phase-aligned positive-density packing and the native ternary four-ray family | Written proof |  |
+| [GF-354](#gf-354) | Weighted finite-ray reset classification | Written proof |  |
+| [GF-355](#gf-355) | Large-prime interference and rough-seed window budgets | Written proof |  |
+| [GF-372](#gf-372) | Elementary colored partition banks and positive dyadic deadlines | Written proof |  |
+| [GF-397](#gf-397) | Native logarithm rays and nonnormal fixed reset packets | Written proof |  |
 | [DS-01](#ds-01) ★ | Exact discrepancy of signed Stoneham expansions | Lean | III |
 | [DS-02](#ds-02) ★ | Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13 | Lean | III |
 | [DS-03](#ds-03) ★ | Rational translation multiplies the discrepancy by that of the rational orbit | Lean | III |
@@ -134,7 +145,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-02](#gf-02) | Sharp linear-mass rate, displaced-source width transfer and isolated-source constants | Written proof |  |
 | [GF-19](#gf-19) ★ | Universal simple-nonnormality dichotomy in K_b and signed coefficient digit-frequency transfer | Lean + written deduction |  |
 | [GF-23](#gf-23) ★ | Complete radix-power kernel tower K_{b^k}/K_b and simple-normality characterization | Lean + written deduction |  |
-| [GF-29](#gf-29) ★ | Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} \ K_b | Lean + written deduction |  |
+| [GF-29](#gf-29) ★ | Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} ∖ K_b | Lean + written deduction |  |
 | [GF-37](#gf-37) ★ | Complete cluster set of Mahler reciprocals Y_{b,m}, Euler's square E_2² lower binary digit frequency 1/26, Conjecture 5.5 obstructions, and sharp multi-radix kernel tower | Lean + written deduction |  |
 | [GF-43](#gf-43) ★ | Euler's square E_2² lower binary frequency 1/(3π) > 1/10, theta cube/fourth-power NAF growth barriers, and CM higher-weight prime subseries | Written proof |  |
 | [GF-49](#gf-49) ★ | Orbit Toeplitz Gram determinants: kernel-verified sharp bounds, outer-function uniformity transfer, optimal Lebesgue rate a_*, non-effectivity, and separation-cost barrier | Lean + written deduction |  |
@@ -220,6 +231,22 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-341](#gf-341) | Exact digit laws of polynomial phases and ternary cubic order four | Lean + written deduction |  |
 | [GF-342](#gf-342) | Divisibility-chain Lambert reflection, sparse word laws and nonnormality | Lean + written deduction |  |
 | [GF-343](#gf-343) | Outward exact discrepancies for divisibility-chain Lambert examples | Exact computation |  |
+| [GF-350](#gf-350) | Constant-block escape and the Wiener–Fejér atom test | Written proof |  |
+| [GF-357](#gf-357) | Minimal endpoint obligations for extending a digit law | Lean + written deduction |  |
+| [GF-358](#gf-358) | Irrational binary order lift by multiplication by five | Lean |  |
+| [GF-359](#gf-359) | Sparse periodic templates give nonlinear exact-order lifts | Written proof |  |
+| [GF-373](#gf-373) | Factorial Lambert periods have computable word frequencies | Written proof |  |
+| [GF-376](#gf-376) | Sharper strict upper discrepancy for ordinary E(4) | Written proof |  |
+| [GF-379](#gf-379) | Polynomial-phase orders in quadratic and ternary cubic cases | Lean + written deduction |  |
+| [GF-380](#gf-380) | Exact prime-radix orders for an infinite polynomial degree family | Written proof |  |
+| [GF-381](#gf-381) | Rational discrepancy for oriented mixed-clock laws | Written proof |  |
+| [GF-383](#gf-383) | Euler cube quotient orders and an Euler-square discrepancy rate | Written proof |  |
+| [GF-384](#gf-384) | Greedy Lambert reflection and kernel-verified simple nonnormality | Lean |  |
+| [GF-385](#gf-385) | Strict-chain Lambert word laws and simple nonnormality in every radix | Lean + written deduction |  |
+| [GF-386](#gf-386) | Collapsed Stern and Gould clocks and aligned Kempner limit segments | Written proof |  |
+| [GF-389](#gf-389) | Finite-cycle rational Markov discrepancy and exact-order disjunctivity | Lean + written deduction |  |
+| [GF-390](#gf-390) | Irrational Bernoulli discrepancy maximizers and effective enclosures | Written proof |  |
+| [GF-391](#gf-391) | Borel completeness of binary discrepancy classes | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -274,6 +301,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-344](#gf-344) | Offline proof-accessibility frontiers, exact adapters and resource recovery | Exact computation |  |
 | [GF-345](#gf-345) | Exact undilated theta tables at 1001155 and 1001755 | Exact computation |  |
 | [GF-346](#gf-346) | Dependency-aware verification and Hail execution receipts | Exact computation |  |
+| [GF-349](#gf-349) | Exact digit sums for radix forcings | Lean |  |
+| [GF-353](#gf-353) | Finite and countable collective carry transfer | Lean + written deduction |  |
+| [GF-360](#gf-360) | Narrow binary enclosures lose at most one transition | Lean |  |
+| [GF-371](#gf-371) | Exhaustive ternary exclusion through exponent one hundred thousand | Exact computation |  |
+| [GF-387](#gf-387) | Outward 27-digit reciprocal Fermat discrepancy replay | Exact computation |  |
+| [GF-393](#gf-393) | Replayable arithmetic discovery interfaces and bounded adapters | Exact computation |  |
+| [GF-394](#gf-394) | Production theta census at a fixed half-period cap | Exact computation |  |
 | [AC-02](#ac-02) ★ | Partial coverage bounds the discrepancy | Lean | IV |
 | [AC-03](#ac-03) ★ | Rigidity of overlapping smooth rational models | Lean | IV |
 | [AC-07](#ac-07) | Discrepancy bounds from certified paths between prefix endpoints | Lean | IV |
@@ -498,6 +532,18 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-322](#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Written proof |  |
 | [GF-323](#gf-323) | Elementary sixth-power subset-sum banks and positive partition deadlines | Written proof |  |
 | [GF-327](#gf-327) | Selective unsplit localization and the BC-26 radix distinction | Written proof |  |
+| [GF-347](#gf-347) | Exit carries recover signed logarithm wrap durations | Lean + written deduction |  |
+| [GF-348](#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Lean + written deduction |  |
+| [GF-351](#gf-351) | Odd-denominator Taylor recurrence and guarded digit words | Lean + written deduction |  |
+| [GF-361](#gf-361) | Joint Machin and BBP certificate for 23 binary places of π | Exact computation |  |
+| [GF-362](#gf-362) | Protected approximation windows and rational mean transfer | Written proof |  |
+| [GF-366](#gf-366) | One-sided factorial carry corridor for Erdős problem 68 | Lean + written deduction |  |
+| [GF-367](#gf-367) | Adjustable factorial lookahead characterizes rationality | Written proof |  |
+| [GF-368](#gf-368) | Full-support factorial sums with computable independent signs | Written proof |  |
+| [GF-369](#gf-369) | Signed factorial perturbation decoding and separation | Written proof |  |
+| [GF-370](#gf-370) | Ternary lifting and lag constraints for powers of two | Lean + written deduction |  |
+| [GF-382](#gf-382) | Theta order-one exclusion for a family of stable cores | Written proof |  |
+| [GF-398](#gf-398) | Absorbing cuts for positively perturbed factorial sums | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -529,13 +575,22 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-247](#gf-247) | Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) | Written proof |  |
 | [GF-252](#gf-252) | All-period octal separate-source price obstruction: any universal separate-source lower test uses at most 98 percent of the arithmetic budget; pair matching saves more than 2.01 × 10⁻²⁸ per octal digit | Written proof |  |
 | [GF-302](#gf-302) | Separation and abundance bounds for positive Taylor-wrap starts | Lean |  |
-| [GF-303](#gf-303) | Protected primes exclude short-offset Taylor reflection | Lean + written deduction |  |
+| [GF-303](#gf-303) | Protected primes exclude short-offset Taylor reflection | Written proof |  |
 | [GF-308](#gf-308) | A bounded-offset prime-seed obstruction for unweighted packets | Lean + written deduction |  |
 | [GF-311](#gf-311) | Boundary wraps can defeat balanced circle models | Lean + written deduction |  |
 | [GF-324](#gf-324) | Variable overlap needed for near-logarithmic deadlines | Lean + written deduction |  |
 | [GF-326](#gf-326) | Cap-two profiles and packet popcounts allow opposite digit bias | Lean + written deduction |  |
 | [GF-329](#gf-329) | Physical displacement and supply obstructions for the seven-unit octal packet | Written proof |  |
 | [GF-339](#gf-339) | Distinct reciprocal packet residues can have Weyl means tending to one | Written proof |  |
+| [GF-352](#gf-352) | Protected odd residues permit every short cylinder | Written proof |  |
+| [GF-374](#gf-374) | A fixed-pole and lattice-truncation obstruction for problem 68 | Written proof |  |
+| [GF-375](#gf-375) | Ordered flux in completed binary Lambert carries | Written proof |  |
+| [GF-377](#gf-377) | Signed scalar recoding and phase-blind spectral obstruction | Written proof |  |
+| [GF-378](#gf-378) | Identical local transport data at collision rates zero and one | Written proof |  |
+| [GF-392](#gf-392) | Effective limits of discrepancy on valid digit-program indices | Written proof |  |
+| [GF-399](#gf-399) | Common-bound Weyl differencing cannot improve its supplied saving | Written proof |  |
+| [GF-400](#gf-400) | Transfer mixing does not resolve a prescribed cylinder before its depth | Written proof |  |
+| [GF-401](#gf-401) | Run-length constraints force only logarithmic transition order | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -1514,6 +1569,108 @@ Three infinite families of Stoneham polynomial degrees are covered: 3·2731^r, 4
 - **Computation:** [phase41_stoneham_classical_sol.py](../scripts/phase41_stoneham_classical_sol.py)
 - **Related:** [ST-31](#st-31) · [ST-32](#st-32) · [ST-35](#st-35) · [GF-241](#gf-241) · [GF-226](#gf-226)
 
+<a id="gf-356"></a>
+
+### GF-356 · Exact ternary zero-wrap reflection for a Stoneham core
+
+**Evidence:** Written proof
+
+The ternary native ray U₁ = 2/3 + 2α(3,5) has an exact rational reflection pairing and zero wrap at every positive shift. Its accumulated digit mass is N+O(1) along the complete-gap endpoints 5ʲ−1. Inherited Stoneham and affine results give full normality in radix 3.
+
+**Scope.** Paper proof. The exact reflection and vanishing wrap concern the isolated ray. Other native rays in the full logarithm carry their own collective seam obligations.
+
+- **Proof:** [w1-c-collective-carry-sol.md](../notes/phase45/w1-c-collective-carry-sol.md) · [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **External inputs:** Stoneham normality and rational-affine invariance
+- **Computation:** [phase45_abc_alternative_sonnet.py](../scripts/phase45_abc_alternative_sonnet.py)
+- **Related:** [GF-306](#gf-306) · [GF-353](#gf-353)
+
+<a id="gf-363"></a>
+
+### GF-363 · Exact ternary carry formula for the binary Stoneham number
+
+**Evidence:** Lean
+
+At k ≥ 1 the reduced numerator of the kth α(2,3) prefix is 1 modulo 8 and modulo 3. For n ≥ k the radix-3 phase splits into the residue of the shifted numerator over 2^(3ᵏ) and the positively scaled tail, with the exact ternary word carry given by a floor difference.
+
+**Scope.** Kernel-verified for the specialized actual Stoneham split and the general prefix, clearance and floor interfaces. The formula supplies a tail input for finite certificates.
+
+- **Lean:** [`stoneham_23_actual_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L1629) · [`stoneham_23_prefix_numerator`](../NormalityChecker/DiscoveryIntegration.lean#L1539) · [`stoneham_23_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L773) · [`reciprocal_prefix_step`](../NormalityChecker/DiscoveryIntegration.lean#L719) · [`stoneham_den_step`](../NormalityChecker/DiscoveryIntegration.lean#L730) · [`cross_radix_clearance`](../NormalityChecker/DiscoveryIntegration.lean#L740) · [`cross_radix_word_carry`](../NormalityChecker/DiscoveryIntegration.lean#L750)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.stoneham_23_actual_ternary_split`, `NormalityChecker.DiscoveryIntegration.stoneham_23_prefix_numerator`, `NormalityChecker.DiscoveryIntegration.stoneham_23_ternary_split`, `NormalityChecker.DiscoveryIntegration.reciprocal_prefix_step`, `NormalityChecker.DiscoveryIntegration.stoneham_den_step`, `NormalityChecker.DiscoveryIntegration.cross_radix_clearance`, `NormalityChecker.DiscoveryIntegration.cross_radix_word_carry`
+- **Proof:** [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+- **Related:** [ST-10](#st-10) · [GF-351](#gf-351)
+
+<a id="gf-364"></a>
+
+### GF-364 · Density-one ternary Stoneham reproduction and a two-pair test
+
+**Evidence:** Written proof
+
+Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior. Strict upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive, with D⁺ at most one minus the minimum of 1/30 and these two lower frequencies.
+
+**Scope.** Paper proof. The pure-power separation of ST-10 uses the Subspace Theorem. Positivity of both lower frequencies for the actual ternary expansion remains Open.
+
+- **Proof:** [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md)
+- **External inputs:** Schmidt–Schlickewei Subspace Theorem via ST-10
+- **Computation:** [phase45_w3_escalation_sol.py](../scripts/phase45_w3_escalation_sol.py)
+- **Related:** [ST-10](#st-10) · [GF-363](#gf-363)
+
+<a id="gf-365"></a>
+
+### GF-365 · Power-saving discrepancy in cross-radix Stoneham windows
+
+**Evidence:** Written proof
+
+For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ.
+
+**Scope.** Paper proof. The kernel geometric tail bound and GF-363 give auxiliary floor and clearance tools. The paper's incomplete-cycle estimate is the core of the power saving. The listed radices lack the parameter divisibility required in Bailey–Borwein Theorem 2.
+
+- **Proof:** [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_w3_escalation_sol.py](../scripts/phase45_w3_escalation_sol.py)
+- **Related:** [GF-363](#gf-363) · [ST-08](#st-08) · [ST-11](#st-11)
+
+<a id="gf-388"></a>
+
+### GF-388 · Three infinite families of dyadic Stoneham retention degrees
+
+**Evidence:** Written proof
+
+For every odd radix b ≥ 3, every r ≥ 0 and p in {1103,2089,178481}, rational polynomials of degree 3pʳ evaluated at α(b,2) are normal in radix b. For G = ⟨2⟩ in the units modulo p, the two structural tests are nonvanishing of −8+48(1−C) and 32−24B+48B²(1−C) modulo p for B in G and C in G ∪ {0}.
+
+**Scope.** Paper proof. The new cycle congruence and uniform valuation loss are written, with finite subgroup orders 29, 29 and 23. The inherited kernel transfer is NormalityChecker.StonehamPolynomial.rational_sum_normal_of_retention. All-degree retention remains Open.
+
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [StonehamPolynomialRetention.lean](../NormalityChecker/StonehamPolynomialRetention.lean)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-338](#gf-338)
+
+<a id="gf-395"></a>
+
+### GF-395 · Walsh cancellation for Stoneham and stationary exact-order models
+
+**Evidence:** Written proof
+
+For the binary Stoneham α(2,3), each nonempty fixed width-w Walsh sum through N is O_w(N^(15/16)), with exact odd-mask cancellation on complete rational periods. Reflection, increment clocks and polynomial phases give explicit cancellations and remaining endpoint obstructions.
+
+**Scope.** Paper proof. The width is fixed. Cancellation beyond the proven arithmetic hypotheses remains an open obligation.
+
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-313](#gf-313) · [GF-357](#gf-357) · [ST-08](#st-08)
+
+<a id="gf-396"></a>
+
+### GF-396 · Full-clearance Stoneham zero windows with discrepancy lower bounds
+
+**Evidence:** Written proof
+
+In the Stoneham-type setting of W1-O1, when every prime of bc divides B and λ < gθ, the lower and upper 0ᴸ frequencies are at least ρ and σ for every fixed L, where ρ = (gθ−λ)/((g−1)λ) and σ = (gθ−λ)/((g−1)θ). Hence D⁻ ≥ ρ, D⁺ ≥ σ and simple nonnormality follows if σ > 1/B.
+
+**Scope.** Paper proof. For the coprime classical case the full-clearance catalogue is Bailey–Borwein Theorem 2 closed under positive radix powers. The generalized clocks can be nonclassical or noncoprime. Strict inequality λ > gθ removes the long fully cleared windows.
+
+- **Proof:** [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+- **Related:** [ST-08](#st-08) · [GF-363](#gf-363) · [GF-365](#gf-365)
+
 ## Localized logarithms and polylogarithms
 
 <a id="ls-01"></a>
@@ -2397,6 +2554,62 @@ Let b = 2, p = 3 (binary) or b = 3, p = 5 (native ternary), M a set of native se
 - **Computation:** [phase43_rays_remainders_gemini.py](../scripts/phase43_rays_remainders_gemini.py)
 - **Related:** [AC-04](#ac-04) · [GF-199](#gf-199) · [GF-258](#gf-258) · [GF-267](#gf-267) · [GF-275](#gf-275) · [GF-285](#gf-285)
 
+<a id="gf-354"></a>
+
+### GF-354 · Weighted finite-ray reset classification
+
+**Evidence:** Written proof
+
+For a normalized weighted packet on axis h and each prime r dividing h, r-integrality of a completed diagonal k is tested by the r-adic cyclotomic sum of weighted reciprocal coefficients. With r-integral weights the cutoff is valuation at least k vᵣ(h). Arbitrary rational weights require the stated finite startup tests in addition to the vanishing sums. Positive conserving packets cover all binary prime rays q ≥ 5 and all sufficiently large ternary prime rays in the specified spreads.
+
+**Scope.** Paper proof. The axis h is coprime to b, has odd prime factors and each local order dᵣ divides h−1. Includes composite-axis and ternary axis-seven tests, and weighted tag conservation. The Lean finite accounting lemma is an auxiliary conservation identity. It carries no claim about the r-adic reduction.
+
+- **Proof:** [w1-c-collective-carry-sol.md](../notes/phase45/w1-c-collective-carry-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md)
+- **Computation:** [phase45_c_collective_carry_sol.py](../scripts/phase45_c_collective_carry_sol.py)
+- **Related:** [GF-308](#gf-308)
+
+<a id="gf-355"></a>
+
+### GF-355 · Large-prime interference and rough-seed window budgets
+
+**Evidence:** Written proof
+
+For normalized spread ratio below the axis prime, q-integral weights and q > p^(d+1)−1, exact reset imposes the local q-residue cancellation at a prime seed q of offset d. Bounded denominator and weight catalogues give exact local constraints, with sharp zero-offset coverage ceilings 1/2 on the binary 3-axis, 1/3 on the ternary 5-axis and 1/5 on the ternary 7-axis. Rough-seed families admit explicit arrival, clearance and tail-window bounds, including the binary residual arrival profile.
+
+**Scope.** Paper proof. A bound on arrival or scaled-tail size leaves rational head height and the signed integer-seam term as separate arithmetic obligations. The positive packets in GF-354 use weights whose denominators can contain q.
+
+- **Proof:** [w1-c-collective-carry-sol.md](../notes/phase45/w1-c-collective-carry-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **Computation:** [phase45_c_collective_carry_sol.py](../scripts/phase45_c_collective_carry_sol.py)
+- **Related:** [GF-308](#gf-308) · [GF-354](#gf-354)
+
+<a id="gf-372"></a>
+
+### GF-372 · Elementary colored partition banks and positive dyadic deadlines
+
+**Evidence:** Written proof
+
+For the original positive atoms 1/(n2ⁿ), jointly quantized colored subset-sum banks reduce the maximum helper cofactor to O((log p)⁶ log log p). There is one partition of all native atoms into finite dyadic groups whose groups meeting the first N close by O(N(log N)⁶(log log N)⁴).
+
+**Scope.** Paper proof. Colored scheduling and exceptional banks cover all native atoms exactly once. Uniform separate-label banks still need ⌈log₂ p⌉ distinct multiples of p for full residue coverage.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-323](#gf-323) · [GF-324](#gf-324)
+
+<a id="gf-397"></a>
+
+### GF-397 · Native logarithm rays and nonnormal fixed reset packets
+
+**Evidence:** Written proof
+
+Primary-prime stripping gives exact common-cutoff native logarithm partitions in radices 2 and 3. Every single ray is normal in its defining radix. The ternary smooth remainder on the stated seeds has D⁺ ≤ 5/6. In contrast, each fixed-scale positive reset packet with the specified exact reset and whole-layer gap is nonnormal.
+
+**Scope.** Paper proof. Includes the binary seven-ray example, three disjoint normal residual subseries and the exact Möbius change of Taylor coordinates. The full moving partition retains the signed carry and uniform-tail obligations.
+
+- **Proof:** [w1-c-collective-carry-sol.md](../notes/phase45/w1-c-collective-carry-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **Computation:** [phase45_c_collective_carry_sol.py](../scripts/phase45_c_collective_carry_sol.py)
+- **Related:** [GF-306](#gf-306) · [GF-353](#gf-353) · [GF-354](#gf-354) · [GF-356](#gf-356)
+
 ## Exact discrepancy and symbolic spectra
 
 <a id="ds-01"></a>
@@ -2891,7 +3104,7 @@ For every integer radix b ≥ 2, whenever 1 − D_N(x; b) < 1/(2b − 1) (N ≥ 
 
 **Evidence:** Lean + written deduction
 
-For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_b ⊊ K_{b^k} (for k ≥ 2) is kernel-verified via x = 1/(b^k − 1); (2) the zero-orbit subgroup M_b = {x : (1/N) Σ_{n < N} ‖b^n x‖ → 0} is invariant under radix powers, M_b = M_{b^k}, with sharp constant (b^k − 1)/(k(b − 1)); (3) the quotient group is exactly K_{b^k}/K_b ≅ ℤ/((b^k − 1)/(b − 1))ℤ, generated by 1/(b^k − 1) (with K_b = M_b + Fix_b and M_b ∩ Fix_{b^k} = ℤ); (4) every coset representative r/(b^k − 1) has exact base-b periodic discrepancy 1/d + max z_i − min z_i where d is its orbit length; (5) the difference K_{b^k} \ K_b contains a base-b simply normal number if and only if b ∣ k.
+For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_b ⊊ K_{b^k} (for k ≥ 2) is kernel-verified via x = 1/(b^k − 1); (2) the zero-orbit subgroup M_b = {x : (1/N) Σ_{n < N} ‖b^n x‖ → 0} is invariant under radix powers, M_b = M_{b^k}, with sharp constant (b^k − 1)/(k(b − 1)); (3) the quotient group is exactly K_{b^k}/K_b ≅ ℤ/((b^k − 1)/(b − 1))ℤ, generated by 1/(b^k − 1) (with K_b = M_b + Fix_b and M_b ∩ Fix_{b^k} = ℤ); (4) every coset representative r/(b^k − 1) has exact base-b periodic discrepancy 1/d + max z_i − min z_i where d is its orbit length; (5) the difference K_{b^k} ∖ K_b contains a base-b simply normal number if and only if b ∣ k.
 
 **Scope.** Lean (RadixPowerTower.lean, 38 public theorems) verifies the strict kernel inclusion K_b ⊊ K_{b^k} (strict_kernel_inclusion, inv_pow_sub_one_mem_pow_kernel, inv_pow_sub_one_not_mem_kernel), the exact invariance of the zero-orbit subgroup M_b = M_{b^k} with sharp constant (zeroOrbitSubgroup_pow_eq, circMean_le_circMean_pow_general), the fixed-point quotient isomorphism Fix_{b^k}/Fix_b ≅ ZMod ((b^k − 1)/(b − 1)) (fixedPoint_quotient_equiv_gen, fixedPoint_quotient_card), and the trivial intersection Fix_{b^k} ∩ M_b = ℤ (fixedPointSubgroup_inter_zeroOrbitSubgroup). The full kernel decomposition K_b = M_b + Fix_b (combining GF-19 localization with circular-mean convergence), exact periodic discrepancy formula, and the b ∣ k simple-normality characterization are written proofs checked by 273,017 exact checks and an independent cross-provider review (all findings repaired and post-repair accepted; not human peer review).
 
@@ -2904,13 +3117,13 @@ For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_
 
 <a id="gf-29"></a>
 
-### GF-29 · Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} \ K_b
+### GF-29 · Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} ∖ K_b
 
 **Evidence:** Lean + written deduction
 
-(1) For Euler's square E_2² = ∏_{k ≥ 1} (1 − 2^{−k})², its binary digit imbalance equals the signed average of the preceding coefficient gaps up to o(1), carry flips have negligible total gap weight, and both binary digits 0 and 1 have unconditional explicit lower asymptotic frequency at least 1/40000 (while base-2 simple normality remains open). (2) For every integer radix b ≥ 2, k ≥ 2, and order L ≥ 1, the kernel difference K_{b^k} \ K_b contains a base-b L-normal real number — and an irrational real of exact normality order L — if and only if b^L ∣ k; across all base-b L-normal reals, the limiting extreme discrepancy satisfies the universal upper bound D^+(x; b) ≤ 2/b^L with exact attainable limiting spectrum [0, 2/b^L] (and (0, 2/b^L] for exact order L).
+(1) For Euler's square E_2² = ∏_{k ≥ 1} (1 − 2^{−k})², its binary digit imbalance equals the signed average of the preceding coefficient gaps up to o(1), carry flips have negligible total gap weight, and both binary digits 0 and 1 have unconditional explicit lower asymptotic frequency at least 1/40000 (while base-2 simple normality remains open). (2) For every integer radix b ≥ 2, k ≥ 2, and order L ≥ 1, the kernel difference K_{b^k} ∖ K_b contains a base-b L-normal real number — and an irrational real of exact normality order L — if and only if b^L ∣ k; across all base-b L-normal reals, the limiting extreme discrepancy satisfies the universal upper bound D^+(x; b) ≤ 2/b^L with exact attainable limiting spectrum [0, 2/b^L] (and (0, 2/b^L] for exact order L).
 
-**Scope.** Lean (HigherOrderTower.lean, 24 exported theorems, built and replayed on Hail) verifies the kernel decomposition K_b = Fix_b + M_b (kernel_eq_fixedPoint_add_zeroOrbit), de Bruijn Eulerian circuit existence and balanced blocks (exists_euler_circuit, exists_balanced_block), the exact tower equivalences for L-normality and exact-order-L irrational witnesses in K_{b^k} \ K_b iff b^L ∣ k (tower_iff, tower_irrational_exact_iff, all_kernel_pow_iff, including the alternating-runs witness altRuns_orderNormal_one for b = 2, L = 1), and the universal discrepancy upper bound D^+(x; b) ≤ 2/b^L (eventually_radixDiscrepancy_le_of_orderNormal, limsup_radixDiscrepancy_le_of_orderNormal). The E_2² preceding-gap imbalance identity, 1/40000 lower digit-frequency bound, and exact finite/limiting discrepancy spectra on K_{b^k} \ K_b are written proofs audited with 0 Critical and 0 Major findings in notes/phase23/reviews/track-a12-review.md (not human peer review) and checked by scripts/phase23_euler_tower.py. Binary simple normality and disjunctivity of E_2² remain open.
+**Scope.** Lean (HigherOrderTower.lean, 24 exported theorems, built and replayed on Hail) verifies the kernel decomposition K_b = Fix_b + M_b (kernel_eq_fixedPoint_add_zeroOrbit), de Bruijn Eulerian circuit existence and balanced blocks (exists_euler_circuit, exists_balanced_block), the exact tower equivalences for L-normality and exact-order-L irrational witnesses in K_{b^k} ∖ K_b iff b^L ∣ k (tower_iff, tower_irrational_exact_iff, all_kernel_pow_iff, including the alternating-runs witness altRuns_orderNormal_one for b = 2, L = 1), and the universal discrepancy upper bound D^+(x; b) ≤ 2/b^L (eventually_radixDiscrepancy_le_of_orderNormal, limsup_radixDiscrepancy_le_of_orderNormal). The E_2² preceding-gap imbalance identity, 1/40000 lower digit-frequency bound, and exact finite/limiting discrepancy spectra on K_{b^k} ∖ K_b are written proofs audited with 0 Critical and 0 Major findings in notes/phase23/reviews/track-a12-review.md (not human peer review) and checked by scripts/phase23_euler_tower.py. Binary simple normality and disjunctivity of E_2² remain open.
 
 - **Lean:** [`kernel_eq_fixedPoint_add_zeroOrbit`](../NormalityChecker/HigherOrderTower.lean#L522) · [`wordFreq_tower_limit`](../NormalityChecker/HigherOrderTower.lean#L715) · [`exists_euler_circuit`](../NormalityChecker/HigherOrderTower.lean#L1122) · [`exists_balanced_block`](../NormalityChecker/HigherOrderTower.lean#L1378) · [`tower_iff`](../NormalityChecker/HigherOrderTower.lean#L2228) · [`tower_irrational_exact_iff`](../NormalityChecker/HigherOrderTower.lean#L2065) · [`all_kernel_pow_iff`](../NormalityChecker/HigherOrderTower.lean#L2779) · [`limsup_radixDiscrepancy_le_of_orderNormal`](../NormalityChecker/HigherOrderTower.lean#L2983)
 - **Fully qualified:** `NormalityChecker.HigherOrderTower.kernel_eq_fixedPoint_add_zeroOrbit`, `NormalityChecker.HigherOrderTower.wordFreq_tower_limit`, `NormalityChecker.HigherOrderTower.exists_euler_circuit`, `NormalityChecker.HigherOrderTower.exists_balanced_block`, `NormalityChecker.HigherOrderTower.tower_iff`, `NormalityChecker.HigherOrderTower.tower_irrational_exact_iff`, `NormalityChecker.HigherOrderTower.all_kernel_pow_iff`, `NormalityChecker.HigherOrderTower.limsup_radixDiscrepancy_le_of_orderNormal`
@@ -3947,13 +4160,13 @@ With the repaired signed head, the nonzero signed digits are controlled by the h
 
 **Evidence:** Lean + written deduction
 
-The two sliding lower marginals differ by at most an endpoint term. With fixed compatible lower marginals the next-order affine dimension is b^(k−2)(b−1)^2 for k ≥ 2. The nonlast endpoint cells reconstruct the entire table, with explicit error amplification.
+The two sliding lower marginals differ by at most an endpoint term. For k ≥ 2 and fixed compatible lower marginals the signed affine extension space has dimension b^(k−2)(b−1)^2. At uniform lower marginals the nonnegative probability polytope has the same dimension. Degenerate lower laws can yield smaller dimension. The nonlast endpoint cells reconstruct the entire table with explicit error amplification.
 
-**Scope.** Kernel-verified finite identities, unique zero-marginal completion, dimension count and stability. Paper proof deduction identifies the stationary-law extension space and its feasible probability polytope. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+**Scope.** Lean-supported paper proof. Lean verifies the finite identities, unique zero-marginal completion, dimension count and stability. The deduction identifies the signed stationary-law extension space and the nonnegative polytope at uniform lower marginals. A binary marginal concentrated at zero has only the extension supported on 00.
 
 - **Lean:** [`sliding_marginal_identity`](../NormalityChecker/ArithmeticBalance.lean#L598) · [`sliding_marginal_bound`](../NormalityChecker/ArithmeticBalance.lean#L604) · [`sliding_marginal_tendsto_zero`](../NormalityChecker/ArithmeticBalance.lean#L612) · [`complete_table_marginals`](../NormalityChecker/ArithmeticBalance.lean#L650) · [`complete_table_unique`](../NormalityChecker/ArithmeticBalance.lean#L660) · [`independent_order_extension_dimension`](../NormalityChecker/ArithmeticBalance.lean#L700) · [`endpoint_contrast_stability`](../NormalityChecker/ArithmeticBalance.lean#L706)
 - **Fully qualified:** `NormalityChecker.ArithmeticBalance.sliding_marginal_identity`, `NormalityChecker.ArithmeticBalance.sliding_marginal_bound`, `NormalityChecker.ArithmeticBalance.sliding_marginal_tendsto_zero`, `NormalityChecker.ArithmeticBalance.complete_table_marginals`, `NormalityChecker.ArithmeticBalance.complete_table_unique`, `NormalityChecker.ArithmeticBalance.independent_order_extension_dimension`, `NormalityChecker.ArithmeticBalance.endpoint_contrast_stability`
-- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Proof:** [w1-order-extension-sol.md](../notes/phase44/w1-order-extension-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean) · [s0-audit-phase44-sol.md](../notes/phase45/s0-audit-phase44-sol.md)
 - **Computation:** [phase44_order_extension_sol.py](../scripts/phase44_order_extension_sol.py)
 
 <a id="gf-313"></a>
@@ -4248,6 +4461,243 @@ At word depth 120 and correction cutoff 105, the finite rational enclosure of D_
 - **Proof:** [w1-wildcard-sonnet.md](../notes/phase44/w1-wildcard-sonnet.md) · [r5-review-sonnet-tracks-sol.md](../notes/phase44/r5-review-sonnet-tracks-sol.md)
 - **Computation:** [phase44_wildcard_sonnet.py](../scripts/phase44_wildcard_sonnet.py)
 - **Related:** [GF-298](#gf-298) · [GF-335](#gf-335) · [GF-342](#gf-342)
+
+<a id="gf-350"></a>
+
+### GF-350 · Constant-block escape and the Wiener–Fejér atom test
+
+**Evidence:** Written proof
+
+In base 2, (Z) requires the upper frequencies of constant k-blocks to tend to zero as k grows. It is equivalent to zero mass at 0 for every empirical orbit limit measure and to vanishing normalized Fejér projection at 0 for each such measure. Doubling invariance groups the Fourier weights by odd part.
+
+**Scope.** Paper proof. For upper constant-block frequency Zₖ < 1 the discrepancy bound is 1−min(1/4,(1−Zₖ)/(2(k−1))). For the two native logarithmic tails, or the stated dominated native pieces, (Z) would give o(N) wrap duration for each sign. For ln 2 it would identify the corresponding lower and upper digit and rational-head means. Establishing (Z) and balance for ln 2 remains Open. The test uses the stated order of limits.
+
+- **Proof:** [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **Computation:** [phase45_abc_alternative_sonnet.py](../scripts/phase45_abc_alternative_sonnet.py)
+- **Related:** [GF-322](#gf-322) · [GF-347](#gf-347)
+
+<a id="gf-357"></a>
+
+### GF-357 · Minimal endpoint obligations for extending a digit law
+
+**Evidence:** Lean + written deduction
+
+Given order k, testing (b−1)² endpoint cells for each middle word of length k−1 is sufficient and linearly minimal for order k+1. In binary the tests may instead be the Walsh masks containing both endpoints. The written proof includes explicit boundary errors and finite-law realizations.
+
+**Scope.** Lean-supported paper proof. R9 M1. Kernel-verified ingredients are abstract zero-margin completion, limit and Walsh equivalence for supplied arrays. The deduction instantiates them on empirical word-frequency defects, proves the linear minimality claim and uses the paper radix b where the Lean alphabet is Fin (b+1).
+
+- **Lean:** [`endpoint_order_extension`](../NormalityChecker/DiscoveryIntegration.lean#L622) · [`walsh_order_extension`](../NormalityChecker/DiscoveryIntegration.lean#L641) · [`endpoint_order_extension_limit`](../NormalityChecker/DiscoveryIntegration.lean#L1575)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.endpoint_order_extension`, `NormalityChecker.DiscoveryIntegration.walsh_order_extension`, `NormalityChecker.DiscoveryIntegration.endpoint_order_extension_limit`
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-312](#gf-312) · [GF-313](#gf-313) · [GF-314](#gf-314)
+
+<a id="gf-358"></a>
+
+### GF-358 · Irrational binary order lift by multiplication by five
+
+**Evidence:** Lean
+
+There is an irrational real X of exact binary normality order two such that 5X has exact order three. The rational templates have numerators 1499 and 7495 over 2¹⁶−1, and the perturbation lies in the radix zero-orbit subgroup.
+
+**Scope.** Kernel-verified for the actual real greedy word frequencies. The source fails order three and the image fails order four.
+
+- **Lean:** [`binary_multiplier_five_witness`](../NormalityChecker/DiscoveryIntegration.lean#L673)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.binary_multiplier_five_witness`
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-316](#gf-316) · [GF-357](#gf-357)
+
+<a id="gf-359"></a>
+
+### GF-359 · Sparse periodic templates give nonlinear exact-order lifts
+
+**Evidence:** Written proof
+
+Cyclic source and target templates of exact orders k and k+1 lift through sparse radix perturbations. Given suitable rational-affine template data, integer polynomials of every degree d ≥ 2 give irrational witnesses. Rational polynomial maps with suitable template constants cover every radix and source order.
+
+**Scope.** Paper proof. Uses the coefficientwise no-carry or zero-density carry guards in W1-DE. Includes the obstruction that an integer translation or multiplication by a radix power preserves order.
+
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-317](#gf-317) · [GF-358](#gf-358)
+
+<a id="gf-373"></a>
+
+### GF-373 · Factorial Lambert periods have computable word frequencies
+
+**Evidence:** Written proof
+
+For b ≥ 2 the factorial-period Lambert sum Σₙ≥3 1/(b^(n!)−1) is Liouville transcendental and has computable limiting frequencies for all fixed words. Integer prefix blocks evolve by repeated copies of the preceding block with one terminal digit update and a computable error. In binary the ones frequency is strictly between 173/1000 and 175/1000.
+
+**Scope.** Paper proof. This factorial-period Lambert sum and the reciprocal factorial denominators of Erdős problems 68 and 264 are separate series.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-342](#gf-342) · [GF-385](#gf-385)
+
+<a id="gf-376"></a>
+
+### GF-376 · Sharper strict upper discrepancy for ordinary E(4)
+
+**Evidence:** Written proof
+
+In binary the ordinary Lambert value E(4) has D⁺ ≤ 40323763451149019791161558151/46137344000000000000000000000 ≤ 0.8739940350954971. Its lower and upper asymptotic one-frequencies lie between 0.023688991226154 and 0.669557212045131.
+
+**Scope.** Paper proof. The finite rational arc sweep uses inherited raw occupancy, mean, and immediate and strict carry credits. Holding the arc tests fixed, the strict credit improves the gap by exactly 4Δ/11, approximately 7.1·10⁻¹⁴.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-328](#gf-328)
+
+<a id="gf-379"></a>
+
+### GF-379 · Polynomial-phase orders in quadratic and ternary cubic cases
+
+**Evidence:** Lean + written deduction
+
+For a binary phase quadratic with irrational leading coefficient α and τ = {4α}, the exact order is four at τ = 1/√12 and 1−1/√12, and three otherwise. Ternary cubics with irrational leading coefficient have exact order four. Rational higher coefficients can be handled by a finite progression mixture over the highest irrational degree. Interleaved rationally independent rotations also realize every fixed exact order.
+
+**Scope.** Lean-supported paper proof. R9 M2. Lean proves algebraic visibility, closed polynomial identities and nonvanishing. Identification of those expressions with cylinder volumes and the digit-law and exact-order deductions are Paper proof. The binary phase parameter is restricted to [0,1). The ternary cubic conclusion has predecessor GF-341.
+
+- **Lean:** [`quadratic_phase_difference`](../NormalityChecker/DiscoveryIntegration.lean#L1103) · [`cubic_phase_difference`](../NormalityChecker/DiscoveryIntegration.lean#L1110) · [`quadratic_relation_visible_iff`](../NormalityChecker/DiscoveryIntegration.lean#L1117) · [`cubic_relation_visible_iff`](../NormalityChecker/DiscoveryIntegration.lean#L1131) · [`ternary_cubic_visible_relation`](../NormalityChecker/DiscoveryIntegration.lean#L1149) · [`binary_quadratic_exceptional_phases`](../NormalityChecker/DiscoveryIntegration.lean#L1170) · [`binary_quadratic_five_obstruction`](../NormalityChecker/DiscoveryIntegration.lean#L1212) · [`ternary_cubic_chamber_obstruction`](../NormalityChecker/DiscoveryIntegration.lean#L1222)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.quadratic_phase_difference`, `NormalityChecker.DiscoveryIntegration.cubic_phase_difference`, `NormalityChecker.DiscoveryIntegration.quadratic_relation_visible_iff`, `NormalityChecker.DiscoveryIntegration.cubic_relation_visible_iff`, `NormalityChecker.DiscoveryIntegration.ternary_cubic_visible_relation`, `NormalityChecker.DiscoveryIntegration.binary_quadratic_exceptional_phases`, `NormalityChecker.DiscoveryIntegration.binary_quadratic_five_obstruction`, `NormalityChecker.DiscoveryIntegration.ternary_cubic_chamber_obstruction`
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [w1-p-manuscripts-priority-sonnet.md](../notes/phase45/w1-p-manuscripts-priority-sonnet.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r6-review-p-manuscripts-sol.md](../notes/phase45/r6-review-p-manuscripts-sol.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [paper.tex](../papers/candidate-m-polynomial-phase-v1/paper.tex) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-341](#gf-341)
+
+<a id="gf-380"></a>
+
+### GF-380 · Exact prime-radix orders for an infinite polynomial degree family
+
+**Evidence:** Written proof
+
+For odd prime p and s ≥ 1 with s+1 dividing p−1, a degree d = ps phase with irrational leading coefficient has exact radix-p order d+(d+1)/(s+1)−1. In particular degree p has exact order (3p−1)/2.
+
+**Scope.** Paper proof. The first visible primitive relation and preceding invisibility prove both sides. The case p = 3 and s = 1 recovers ternary cubic order four. The general family is separate from the finite algebraic Lean interfaces.
+
+- **Proof:** [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md)
+- **Computation:** [phase45_w3_escalation_sol.py](../scripts/phase45_w3_escalation_sol.py)
+- **Related:** [GF-341](#gf-341) · [GF-379](#gf-379)
+
+<a id="gf-381"></a>
+
+### GF-381 · Rational discrepancy for oriented mixed-clock laws
+
+**Evidence:** Written proof
+
+For the mixed-clock laws with rational site masses, even when the zero-site split is algebraic and irrational, the full discrepancy limit is the rational spread of the one-sided CDF grid deviations. Shifting the signed deviations by the split changes neither their spread nor the limit.
+
+**Scope.** Paper proof. The conclusion concerns the GF-289 and GF-332 site model. The one-sided bounds account for exact atom positions and the two boundary orientations.
+
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-289](#gf-289) · [GF-332](#gf-332)
+
+<a id="gf-383"></a>
+
+### GF-383 · Euler cube quotient orders and an Euler-square discrepancy rate
+
+**Evidence:** Written proof
+
+For the binary denominator-three Euler cube with a nonzero integer polynomial differential operator P of positive leading coefficient, the two-word law is (1/2,0,0,1/2) when 3 divides P(0), and (1/6,5/12,5/12,0) otherwise. For the actual binary Euler square, 1−D_N = O(log log N/(log N)^(3/4)).
+
+**Scope.** Paper proof. Includes the characteristic-p power identity for coefficient-reduced Euler products, which is distinct from completed actual digits. First-order balance of the actual Euler square remains Open.
+
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-334](#gf-334)
+
+<a id="gf-384"></a>
+
+### GF-384 · Greedy Lambert reflection and kernel-verified simple nonnormality
+
+**Evidence:** Lean
+
+For strictly increasing a with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁, the real Lambert sum Σⱼ≥0 1/(b^aⱼ−1) has the kernel greedy-prefix, zero-carry reflection and digit-recursion identities in radix b ≥ 2. The sum fails simple normality if b ≥ 3 or a₀ ≥ 3.
+
+**Scope.** Kernel-verified. The source is indexed from zero. The binary a₀ = 2 case is covered by the separate Candidate L v2 written deduction in GF-385.
+
+- **Lean:** [`lambert_chain_simply_nonnormal_of_radix_or_initial_period`](../NormalityChecker/DiscoveryIntegration.lean#L1871) · [`lambert_chain_greedy_prefix`](../NormalityChecker/DiscoveryIntegration.lean#L979) · [`lambert_chain_zero_carry_reflection`](../NormalityChecker/DiscoveryIntegration.lean#L1067) · [`lambert_chain_digit_recursion`](../NormalityChecker/DiscoveryIntegration.lean#L1075) · [`lambert_chain_low_counter`](../NormalityChecker/DiscoveryIntegration.lean#L1602)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period`, `NormalityChecker.DiscoveryIntegration.lambert_chain_greedy_prefix`, `NormalityChecker.DiscoveryIntegration.lambert_chain_zero_carry_reflection`, `NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion`, `NormalityChecker.DiscoveryIntegration.lambert_chain_low_counter`
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [w1-p-manuscripts-priority-sonnet.md](../notes/phase45/w1-p-manuscripts-priority-sonnet.md) · [r6-review-p-manuscripts-sol.md](../notes/phase45/r6-review-p-manuscripts-sol.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [paper.tex](../papers/candidate-l-divisibility-chain-v2/paper.tex) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-342](#gf-342)
+
+<a id="gf-385"></a>
+
+### GF-385 · Strict-chain Lambert word laws and simple nonnormality in every radix
+
+**Evidence:** Lean + written deduction
+
+For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact computable word frequencies and fails simple normality in the defining radix. The ordinary reciprocal chain limit is atomless, has convergent positive extreme discrepancy strictly below one, and has exact arbitrary-prefix counts and O_L(log N) word-count error. The orbit-law and discrepancy convergence also extend to the stated nonconstant integral polynomial weights on the ruler function.
+
+**Scope.** Lean-supported paper proof. The deduction uses GF-384 finite reflection and digit identities, including a written binary a₁ = 2 bias proof. The reflected geometric case overlaps Sude's 2026 release, whose external Lean package was not replayed here. Use GF-387 for the finite numerical enclosure.
+
+- **Lean:** [`lambert_chain_digit_recursion`](../NormalityChecker/DiscoveryIntegration.lean#L1075)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion`
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [w1-p-manuscripts-priority-sonnet.md](../notes/phase45/w1-p-manuscripts-priority-sonnet.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r6-review-p-manuscripts-sol.md](../notes/phase45/r6-review-p-manuscripts-sol.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [paper.tex](../papers/candidate-l-divisibility-chain-v2/paper.tex) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **External inputs:** Golomb (1963) for the Fermat–Lambert transform
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-342](#gf-342) · [GF-384](#gf-384) · [GF-387](#gf-387)
+
+<a id="gf-386"></a>
+
+### GF-386 · Collapsed Stern and Gould clocks and aligned Kempner limit segments
+
+**Evidence:** Written proof
+
+In the specified base-four modulus-five clock with parity weights, Stern and Gould have limiting discrepancies 7/30 and 1/2. For geometric Kempner clocks in aligned power radices the exact cluster measures are the line segments between consecutive vectors on the eventual finite state cycle.
+
+**Scope.** Paper proof. The finite orbit is computed with the stated denominator coprimality and positive zero orientation. The two examples only constrain their specified weights and radix.
+
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-336](#gf-336) · [GF-337](#gf-337)
+
+<a id="gf-389"></a>
+
+### GF-389 · Finite-cycle rational Markov discrepancy and exact-order disjunctivity
+
+**Evidence:** Lean + written deduction
+
+For a stationary rational finite-state radix-b Markov law, assume each positive cycle has product of edge multipliers b·p at least one and contains an edge of probability p < 1. A finite Bellman certificate then gives rational limiting extreme discrepancy and rational extremizing endpoints. In every radix b ≥ 2 and at each k ≥ 2 there is a computable disjunctive real of exact order k with discrepancy b^(−k)(1−2/b²+(b−1+r)/b), where r = 1/(2^(k+1)−1) if b = 2 and r = (b−1)/(bᵏ−1) otherwise. In particular order two gives 15/56 in binary and 55/324 in ternary.
+
+**Scope.** Lean-supported paper proof. The deduction reduces the Markov CDF optimization to finitely many slopes and supplies the explicit realizations. The kernel proves Bellman uniqueness and rationality interfaces for the finite system.
+
+- **Lean:** [`finite_markov_policy_rational`](../NormalityChecker/DiscoveryIntegration.lean#L1646) · [`finite_markov_optimum_unique`](../NormalityChecker/DiscoveryIntegration.lean#L1275) · [`rational_cycle_value`](../NormalityChecker/DiscoveryIntegration.lean#L1233) · [`rational_discrepancy_from_extrema`](../NormalityChecker/DiscoveryIntegration.lean#L1299)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.finite_markov_policy_rational`, `NormalityChecker.DiscoveryIntegration.finite_markov_optimum_unique`, `NormalityChecker.DiscoveryIntegration.rational_cycle_value`, `NormalityChecker.DiscoveryIntegration.rational_discrepancy_from_extrema`
+- **Proof:** [w1-wildcard-sol.md](../notes/phase45/w1-wildcard-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_wildcard_sol.py](../scripts/phase45_wildcard_sol.py)
+
+<a id="gf-390"></a>
+
+### GF-390 · Irrational Bernoulli discrepancy maximizers and effective enclosures
+
+**Evidence:** Written proof
+
+For rational binary Bernoulli zero-weight 1/2 < p < 1, the unique maximizer of F(x)−x is irrational. It is generated by the slope threshold 4p(1−p). After m maximizing digits, the limiting discrepancy has a rational enclosure of width at most 2⁻ᵐ. Every attaining interval uses an irrational endpoint.
+
+**Scope.** Paper proof. The rational-grid replay checks selected Bernoulli weights. The theorem concerns exact attainment and still gives effective approximation.
+
+- **Proof:** [w1-wildcard-sol.md](../notes/phase45/w1-wildcard-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_wildcard_sol.py](../scripts/phase45_wildcard_sol.py)
+- **Related:** [GF-389](#gf-389)
+
+<a id="gf-391"></a>
+
+### GF-391 · Borel completeness of binary discrepancy classes
+
+**Evidence:** Written proof
+
+On binary digit space {D⁺ < 1} and {D⁻ > 0} are Σ⁰₂-complete, and K₂ = {D_N → 1} is Π⁰₃-complete under continuous reductions. Computable reductions admit non-eventually-constant outputs. Every strict threshold {D⁺ < c} for 0 < c ≤ 1 is Σ⁰₂-hard.
+
+**Scope.** Paper proof. Kechris supplies the complete source sets. The K₂ level also follows from the Ki–Linton density-zero theorem and the binary transition criterion. The explicit reduction gives quantitative deficits.
+
+- **Proof:** [w1-wildcard-sonnet.md](../notes/phase45/w1-wildcard-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **External inputs:** Kechris, Classical Descriptive Set Theory, Section 23.A (1995) Ki–Linton, Normal numbers and subsets of N with given densities (1994)
+- **Computation:** [phase45_wildcard_sonnet.py](../scripts/phase45_wildcard_sonnet.py)
+- **Related:** [GF-322](#gf-322)
 
 ## Rational-orbit certificates
 
@@ -5106,6 +5556,110 @@ The verifier inventories reverse Lean and script dependencies, reuses trusted re
 - **Proof:** [dependency-aware-verification.md](../notes/phase44/dependency-aware-verification.md) · [r1-review-infra-sonnet.md](../notes/phase44/r1-review-infra-sonnet.md)
 - **Computation:** [verify.sh](../scripts/verify.sh)
 - **Related:** [GF-299](#gf-299)
+
+<a id="gf-349"></a>
+
+### GF-349 · Exact digit sums for radix forcings
+
+**Evidence:** Lean
+
+Let 0 ≤ x < 1, s₀ = 0, sₙ₊₁ = b sₙ + gₙ₊₁ and bⁿx = sₙ + tₙ. Set rₙ = {sₙ} and cₙ = ⌊rₙ+tₙ⌋. The first N digits have total mass (b−1) Σ₁≤n≤N(rₙ−cₙ) + Σ₁≤n≤N gₙ + b(c_N−r_N).
+
+**Scope.** Kernel-verified for the hypotheses and indices of forced_digit_sum. A digit interpretation uses integer radix b ≥ 2. Signed forcing is permitted by the real-valued interface.
+
+- **Lean:** [`forced_digit_sum`](../NormalityChecker/DiscoveryIntegration.lean#L45)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.forced_digit_sum`
+- **Proof:** [w1-ab-wrap-recurrence-sol.md](../notes/phase45/w1-ab-wrap-recurrence-sol.md) · [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_ab_wrap_recurrence_sol.py](../scripts/phase45_ab_wrap_recurrence_sol.py)
+- **Related:** [GF-300](#gf-300)
+
+<a id="gf-353"></a>
+
+### GF-353 · Finite and countable collective carry transfer
+
+**Evidence:** Lean + written deduction
+
+Collective floor carries transfer digits and digit mass on shifted windows. For absolutely summable signed components the sum of their signed fractional lifts is absolutely convergent at every fixed shift. If the scaled truncation error has size at most δ except on a fraction f of a window, the discrepancy error is at most 2δ+f and the mean phase error after signed seam correction is at most δ+f.
+
+**Scope.** Lean-supported paper proof. The kernel proves the finite and countable carry identities, including the binary balance interface. The deduction supplies word transfers and uniform-window truncation budgets. For arbitrary positive normal heads, absolute convergence alone still permits a terminating total.
+
+- **Lean:** [`collective_threshold`](../NormalityChecker/DiscoveryIntegration.lean#L402) · [`collective_digit_transfer`](../NormalityChecker/DiscoveryIntegration.lean#L425) · [`finite_collective_carry`](../NormalityChecker/DiscoveryIntegration.lean#L435) · [`countable_collective_carry`](../NormalityChecker/DiscoveryIntegration.lean#L472) · [`binary_collective_balance_iff`](../NormalityChecker/DiscoveryIntegration.lean#L511)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.collective_threshold`, `NormalityChecker.DiscoveryIntegration.collective_digit_transfer`, `NormalityChecker.DiscoveryIntegration.finite_collective_carry`, `NormalityChecker.DiscoveryIntegration.countable_collective_carry`, `NormalityChecker.DiscoveryIntegration.binary_collective_balance_iff`
+- **Proof:** [w1-c-collective-carry-sol.md](../notes/phase45/w1-c-collective-carry-sol.md) · [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_c_collective_carry_sol.py](../scripts/phase45_c_collective_carry_sol.py)
+- **Related:** [GF-307](#gf-307)
+
+<a id="gf-360"></a>
+
+### GF-360 · Narrow binary enclosures lose at most one transition
+
+**Evidence:** Lean
+
+A closed enclosure of width less than 2^(−a−N−1) for x leaves at most one ambiguous binary transition among shifts a through a+N−1. The true count differs from the outward-floor certified count by at most one.
+
+**Scope.** Kernel-verified for the enclosure, grid-index parity and counting statements. The sharpness example and the classical schedules in W1-DE are written deductions.
+
+- **Lean:** [`narrow_enclosure_transition_count`](../NormalityChecker/DiscoveryIntegration.lean#L1442) · [`narrow_enclosure_unique_transition`](../NormalityChecker/DiscoveryIntegration.lean#L339) · [`binary_transition_iff_odd_index`](../NormalityChecker/DiscoveryIntegration.lean#L307)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.narrow_enclosure_transition_count`, `NormalityChecker.DiscoveryIntegration.narrow_enclosure_unique_transition`, `NormalityChecker.DiscoveryIntegration.binary_transition_iff_odd_index`
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-322](#gf-322) · [GF-351](#gf-351)
+
+<a id="gf-371"></a>
+
+### GF-371 · Exhaustive ternary exclusion through exponent one hundred thousand
+
+**Evidence:** Exact computation
+
+For 0 ≤ n ≤ 100000, exactly n in {0,2,8} have no digit 2 in the ternary expansion of 2ⁿ. Depth eleven leaves 1024 residue classes modulo 118098 before full-integer testing.
+
+**Scope.** Finite certificate. An unsieved check through 4096 calibrates the lifting enumeration. The Lean finite-filter implication is an auxiliary lemma. The enumeration and its endpoints are supplied by the Python replay.
+
+- **Proof:** [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md)
+- **Computation:** [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+- **Related:** [GF-370](#gf-370)
+
+<a id="gf-387"></a>
+
+### GF-387 · Outward 27-digit reciprocal Fermat discrepancy replay
+
+**Evidence:** Exact computation
+
+The common limit D⁻ = D⁺ for the binary reciprocal Fermat constant lies in [0.211806683357029269532497753, 0.211806683357029269532497755]. Exact arithmetic evaluates the residue and prefix enclosure for the corresponding reflected chain.
+
+**Scope.** Finite certificate for the enclosure. Convergence and reflection follow from the written deduction in GF-385 and the prior GF-298 and GF-343 results. This is an independent replay of the existing enclosure, with exact extremizers still Open.
+
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [w1-p-manuscripts-priority-sonnet.md](../notes/phase45/w1-p-manuscripts-priority-sonnet.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r6-review-p-manuscripts-sol.md](../notes/phase45/r6-review-p-manuscripts-sol.md) · [paper.tex](../papers/candidate-l-divisibility-chain-v2/paper.tex)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-298](#gf-298) · [GF-343](#gf-343) · [GF-385](#gf-385)
+
+<a id="gf-393"></a>
+
+### GF-393 · Replayable arithmetic discovery interfaces and bounded adapters
+
+**Evidence:** Exact computation
+
+The shared skill, catalogue and API, Explorer, bounded proof-driven adapters and read-only agent workflow were exercised by the documented finite fixtures. Replay binds checker and input provenance, with unavailable or unevaluated states represented explicitly.
+
+**Scope.** Finite certificate for the recorded replay, regression and UI checks. The Explorer, public Open Problems page and private engine serve different data scopes. Remaining browser performance and screen-reader checks are recorded in the implementation note.
+
+- **Proof:** [w1-t-engine-skill-api-sol.md](../notes/phase45/w1-t-engine-skill-api-sol.md) · [w1-u-explorer-design-sonnet.md](../notes/phase45/w1-u-explorer-design-sonnet.md) · [w2-u-explorer-impl-sol.md](../notes/phase45/w2-u-explorer-impl-sol.md) · [w2-s-search-adapters-sol.md](../notes/phase45/w2-s-search-adapters-sol.md) · [w2-t6-agent-workflow-demo-sonnet.md](../notes/phase45/w2-t6-agent-workflow-demo-sonnet.md) · [w1-o2-op-registry-site-sonnet.md](../notes/phase45/w1-o2-op-registry-site-sonnet.md) · [r3-review-t-skill-api-sonnet.md](../notes/phase45/r3-review-t-skill-api-sonnet.md) · [r4-review-o2-site-sol.md](../notes/phase45/r4-review-o2-site-sol.md) · [r7-review-us-sonnet.md](../notes/phase45/r7-review-us-sonnet.md)
+- **Computation:** [test_arithmetic_phase45_adapters.py](../scripts/test_arithmetic_phase45_adapters.py) · [phase45_t6_workflow_demo_sonnet.py](../scripts/phase45_t6_workflow_demo_sonnet.py)
+- **Related:** [GF-344](#gf-344) · [GF-346](#gf-346)
+
+<a id="gf-394"></a>
+
+### GF-394 · Production theta census at a fixed half-period cap
+
+**Evidence:** Exact computation
+
+The 2048 odd inputs from 1000001 through 1004095 were enumerated. At half-period cap 200000, 2046 recorded exact tables have order one via the cited transfer, and d = 1001155 and 1001755 were unevaluated in that production census.
+
+**Scope.** Finite certificate for that production snapshot. GF-345 records a targeted higher-cap retry for precisely those two inputs. The census alone leaves both inputs unresolved, and the retry supplies no wider exhaustive bound.
+
+- **Proof:** [w2-t6-agent-workflow-demo-sonnet.md](../notes/phase45/w2-t6-agent-workflow-demo-sonnet.md) · [r7-review-us-sonnet.md](../notes/phase45/r7-review-us-sonnet.md)
+- **Computation:** [phase45_t6_workflow_demo_sonnet.py](../scripts/phase45_t6_workflow_demo_sonnet.py)
+- **Related:** [GF-345](#gf-345) · [GF-382](#gf-382) · [GF-393](#gf-393)
 
 ## Complementary coverage and rigidity
 
@@ -8728,8 +9282,8 @@ For ln 2 and L(1, χ₋₃), the prime-index Legendre quotients have a protected
 
 **Scope.** Kernel-verified one-step residue and word-grid arithmetic. Paper proof uses the Legendre congruences, protected orders and approximation slopes. These are moving windows. Whole-orbit transition density is Open. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
 
-- **Lean:** [`protected_grid_word_step`](../NormalityChecker/ArithmeticBalance.lean#L1473)
-- **Fully qualified:** `NormalityChecker.ArithmeticBalance.protected_grid_word_step`
+- **Lean:** [`protected_grid_word_step`](../NormalityChecker/ArithmeticBalance.lean#L1473) · [`protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1456)
+- **Fully qualified:** `NormalityChecker.ArithmeticBalance.protected_grid_word_step`, `NormalityChecker.ArithmeticBalance.protected_prime_excludes_reflection`
 - **Proof:** [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
 - **External inputs:** Prime number theorem in arithmetic progressions for the specified prime class
 - **Computation:** [phase44_classical_intrinsic_sol.py](../scripts/phase44_classical_intrinsic_sol.py)
@@ -8823,6 +9377,185 @@ An original clean helper row u b^(−dn)/n with the specified units permits whol
 - **Proof:** [w1-partitions-lambert-sol.md](../notes/phase44/w1-partitions-lambert-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md) · [s0-audit-phase43-sol.md](../notes/phase44/s0-audit-phase43-sol.md) · [w1-partitions-sol.md](../notes/phase43/w1-partitions-sol.md) · [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md)
 - **Computation:** [phase44_partitions_lambert_sol.py](../scripts/phase44_partitions_lambert_sol.py)
 - **Related:** [GF-288](#gf-288) · [GF-323](#gf-323)
+
+<a id="gf-347"></a>
+
+### GF-347 · Exit carries recover signed logarithm wrap durations
+
+**Evidence:** Lean + written deduction
+
+Mark the native binary Taylor state rₙ when rₙ > 1−1/(n+1). Each maximal marked interval has one wrap sign. The last rational carry is 2 for a positive interval and 1 for a negative interval. Summing the lengths gives both durations and the exact signed-wrap digit counts.
+
+**Scope.** Lean-supported paper proof. The kernel recovers the positive duration from a supplied first nonneutral carry at n > 0 and gives the floor identity. The written deduction proves the signed marked-episode classification and handles terminal lookahead.
+
+- **Lean:** [`floor_with_tail`](../NormalityChecker/DiscoveryIntegration.lean#L26) · [`positive_wrap_duration_from_exit`](../NormalityChecker/DiscoveryIntegration.lean#L81)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.floor_with_tail`, `NormalityChecker.DiscoveryIntegration.positive_wrap_duration_from_exit`
+- **Proof:** [w1-ab-wrap-recurrence-sol.md](../notes/phase45/w1-ab-wrap-recurrence-sol.md) · [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_ab_wrap_recurrence_sol.py](../scripts/phase45_ab_wrap_recurrence_sol.py)
+- **Related:** [GF-301](#gf-301) · [GF-302](#gf-302)
+
+<a id="gf-348"></a>
+
+### GF-348 · Squared-logarithmic unwrapped mass for the binary logarithm
+
+**Evidence:** Lean + written deduction
+
+If every sufficiently late constant run starting at a ends by Ka+O(1), K > 1, the two logarithmic tails leave at least (1/(2 ln 2 ln K)−o(1))(ln N)² unwrapped shifts through N. For ln 2 this gives approximately 0.5928 using K = 3.376664, or approximately 0.5663 with the published limiting K = 3.57455391.
+
+**Scope.** Lean-supported paper proof. The kernel gives a finite clipped run lower bound. The deduction sums clipped runs and proves sharpness within the run-end model. The stronger coefficient uses GF-182 and its prime number theorem input. The published fallback follows from Marcovecchio's irrationality exponent. The bound concerns a count of unwrapped shifts.
+
+- **Lean:** [`wrap_run_lower_bound`](../NormalityChecker/DiscoveryIntegration.lean#L101)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.wrap_run_lower_bound`
+- **Proof:** [w1-ab-wrap-recurrence-sol.md](../notes/phase45/w1-ab-wrap-recurrence-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **External inputs:** Marcovecchio, Theorem 1.1 (2009) Prime number theorem, as used in GF-182
+- **Computation:** [phase45_ab_wrap_recurrence_sol.py](../scripts/phase45_ab_wrap_recurrence_sol.py)
+- **Related:** [GF-182](#gf-182) · [GF-302](#gf-302)
+
+<a id="gf-351"></a>
+
+### GF-351 · Odd-denominator Taylor recurrence and guarded digit words
+
+**Evidence:** Lean + written deduction
+
+The positive cutoff j−⌊log₂ j⌋ visits every positive integer once or twice, repeating precisely at 2ᵏ−k for k > 0. Odd-lcm numerator states update by doubling and adding the entering atom on the enlarged denominator. Outward floors give word and weighted-count guards, including order-three tail-moment enclosures and integer-seam crossings. Prime-power poles follow the exact reduced residue sum described in Theorem 5.5 of W1-AB.
+
+**Scope.** Lean-supported paper proof. Lean verifies the cutoff schedule, abstract residue update and interval and weight-sum rules. The deduction identifies the native Taylor state and proves the moment bounds and interior-boundary sparsity. The four-radix comparisons use their own prime-to-radix clearance.
+
+- **Lean:** [`odd_cutoff_step`](../NormalityChecker/DiscoveryIntegration.lean#L179) · [`odd_cutoff_surjective_positive`](../NormalityChecker/DiscoveryIntegration.lean#L220) · [`odd_cutoff_repeated_iff`](../NormalityChecker/DiscoveryIntegration.lean#L249) · [`odd_cutoff_fibre_at_most_two`](../NormalityChecker/DiscoveryIntegration.lean#L283) · [`odd_residue_update`](../NormalityChecker/DiscoveryIntegration.lean#L288) · [`guarded_word_interval`](../NormalityChecker/DiscoveryIntegration.lean#L127) · [`guarded_word_weight_sum`](../NormalityChecker/DiscoveryIntegration.lean#L1421)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.odd_cutoff_step`, `NormalityChecker.DiscoveryIntegration.odd_cutoff_surjective_positive`, `NormalityChecker.DiscoveryIntegration.odd_cutoff_repeated_iff`, `NormalityChecker.DiscoveryIntegration.odd_cutoff_fibre_at_most_two`, `NormalityChecker.DiscoveryIntegration.odd_residue_update`, `NormalityChecker.DiscoveryIntegration.guarded_word_interval`, `NormalityChecker.DiscoveryIntegration.guarded_word_weight_sum`
+- **Proof:** [w1-ab-wrap-recurrence-sol.md](../notes/phase45/w1-ab-wrap-recurrence-sol.md) · [w2-s-search-adapters-sol.md](../notes/phase45/w2-s-search-adapters-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_ab_wrap_recurrence_sol.py](../scripts/phase45_ab_wrap_recurrence_sol.py)
+- **Related:** [GF-319](#gf-319) · [GF-322](#gf-322)
+
+<a id="gf-361"></a>
+
+### GF-361 · Joint Machin and BBP certificate for 23 binary places of π
+
+**Evidence:** Exact computation
+
+At four terms in both constructions, the intersection of the outward Machin and BBP rational boxes certifies 23 binary fractional places of π. Each individual box fails to certify 19 places at that truncation.
+
+**Scope.** Finite certificate for the indicated enclosures and depths, using the signed Machin and positive BBP tails. The eventual containment result is a separate written argument.
+
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **External inputs:** Machin's formula and the Bailey–Borwein–Plouffe formula for π
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-130](#gf-130) · [GF-360](#gf-360)
+
+<a id="gf-362"></a>
+
+### GF-362 · Protected approximation windows and rational mean transfer
+
+**Evidence:** Written proof
+
+Reduced rational sections give guarded digit windows after radix clearing, with zero and reflection exclusions under explicit rational-grid hypotheses. Two exact boxes can be intersected before testing digits. For increasing, comparable prefix lengths and a vanishing scaled enclosure width, a positive lower rational mean distance to integers is equivalent to strict binary upper discrepancy.
+
+**Scope.** Paper proof. Includes the Padé and Euler continued-fraction center identity, the Machin–BBP containment schedule and the protected classical examples. Guarded local windows alone permit O(1) transitions over length proportional to the odd period.
+
+- **Proof:** [w1-de-order-classical-sol.md](../notes/phase45/w1-de-order-classical-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **Computation:** [phase45_de_order_classical_sol.py](../scripts/phase45_de_order_classical_sol.py)
+- **Related:** [GF-318](#gf-318) · [GF-320](#gf-320) · [GF-322](#gf-322) · [GF-360](#gf-360) · [GF-361](#gf-361)
+
+<a id="gf-366"></a>
+
+### GF-366 · One-sided factorial carry corridor for Erdős problem 68
+
+**Evidence:** Lean + written deduction
+
+For q_N = N!, S_N = Σ₂≤n≤N 1/(n!−1), a_N = {q_N S_N}, scaled shifted tail T_N and scaled unshifted tail E_N, one has 0 < E_N < T_N < 1 and T_N−E_N ≤ 2/(q_N((N+1)²−1)). Rationality is equivalent to eventual a_N+T_N = 1 and to eventual membership in the one-sided corridor 0 < 1−a_N−E_N ≤ 2/(q_N((N+1)²−1)). The same corridor on a schedule with limiting upper consecutive ratio below two suffices.
+
+**Scope.** Lean-supported paper proof. Lean checks the tail budget, mixed-radix digit carry and finite corridor ingredients. The deduction supplies the factorial lattice and eventual and sparse propagation arguments. Cook's eventual successor criterion overlaps. The fixed all-minus-one sum remains Open.
+
+- **Lean:** [`factorial_tail_budget`](../NormalityChecker/DiscoveryIntegration.lean#L1328) · [`factorial_reciprocal_correction`](../NormalityChecker/DiscoveryIntegration.lean#L823) · [`mixed_radix_carry`](../NormalityChecker/DiscoveryIntegration.lean#L834) · [`factorial_head_step`](../NormalityChecker/DiscoveryIntegration.lean#L854) · [`factorial_digit_carry`](../NormalityChecker/DiscoveryIntegration.lean#L875) · [`factorial_carry_corridor`](../NormalityChecker/DiscoveryIntegration.lean#L894)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.factorial_tail_budget`, `NormalityChecker.DiscoveryIntegration.factorial_reciprocal_correction`, `NormalityChecker.DiscoveryIntegration.mixed_radix_carry`, `NormalityChecker.DiscoveryIntegration.factorial_head_step`, `NormalityChecker.DiscoveryIntegration.factorial_digit_carry`, `NormalityChecker.DiscoveryIntegration.factorial_carry_corridor`
+- **Proof:** [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+- **Related:** [GF-247](#gf-247)
+
+<a id="gf-367"></a>
+
+### GF-367 · Adjustable factorial lookahead characterizes rationality
+
+**Evidence:** Written proof
+
+For |bₙ| ≤ C, form S_H = Σ₂≤n≤H 1/(n!+bₙ), Y_H = S_H+Σ_H<n≤3H 1/n!, R_H = (2C+1)/((H!)²((H+1)²−1)), and Z_N = ⌊N! S_N⌋+1. For any κ ≥ 1 on an increasing schedule with limsup Nᵢ₊₁/Nᵢ < 2κ, rationality is equivalent to eventual |Y_H−Z_N/N!| ≤ R_H at H = ⌈κN⌉. An arbitrary schedule works with Hᵢ ≥ Nᵢ and 4 Nᵢ₊₁! R_Hᵢ < 1.
+
+**Scope.** Paper proof. Admissible initial denominators are nonzero, and the tests use N > 2 and N! ≥ 2C. Consecutive successful tests identify the same lattice point when 2 M! (R_H+R_J) < 1. No infinite failure schedule is supplied for the literal problem 68.
+
+- **Proof:** [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md)
+- **Computation:** [phase45_w3_escalation_sol.py](../scripts/phase45_w3_escalation_sol.py)
+- **Related:** [GF-366](#gf-366)
+
+<a id="gf-368"></a>
+
+### GF-368 · Full-support factorial sums with computable independent signs
+
+**Evidence:** Written proof
+
+There are computable, algebraically independent sums Σₙ≥2 1/(n!+bᵢ,ₙ), with each bᵢ,ₙ in {−1,1}, equal to −1 away from nⱼ = 2^(2^(j−1)) and any prescribed finite prefixes for finitely many rows. Distinct constructed values have Liouville differences and the transcendental examples are dense in the sign-family value set.
+
+**Scope.** Paper proof. The same avoidance construction with shifts from {0,−1} gives a transcendental sum with perturbed indices of lower density zero and upper density one and factorial digit 1 of upper frequency one. Earlier W1-FG gives an effective everywhere-shifted example and irrationality by absorbing cuts. The universal factorial perturbation question remains Open.
+
+- **Proof:** [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md)
+- **Computation:** [phase45_w3_escalation_sol.py](../scripts/phase45_w3_escalation_sol.py) · [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-367](#gf-367) · [GF-369](#gf-369)
+
+<a id="gf-369"></a>
+
+### GF-369 · Signed factorial perturbation decoding and separation
+
+**Evidence:** Written proof
+
+For bounded integer shifts, rounding −(n!)² times the signed reciprocal-correction tail determines the next shift once n is sufficiently large. First disagreement gives separation at least 2/(9(n!)²) for large n. The value set at each fixed bound has Hausdorff dimension zero. Infinite disagreements on the specified sparse schedules give Liouville differences.
+
+**Scope.** Paper proof. Valid shifts have nonzero denominators. Separation is eventual for a fixed initial prefix. The conclusion leaves the existence of even one rational admissible factorial perturbation Open.
+
+- **Proof:** [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+- **Related:** [GF-247](#gf-247) · [GF-368](#gf-368)
+
+<a id="gf-370"></a>
+
+### GF-370 · Ternary lifting and lag constraints for powers of two
+
+**Evidence:** Lean + written deduction
+
+For every k ≥ 0, among n, n+2·3ᵏ and n+4·3ᵏ one power of two has digit 2 at ternary place k+1, counting the units place as zero. If 2ⁿ uses only 0 and 1, then 2^(n+2) does so exactly when the ternary word of 2ⁿ has no adjacent ones.
+
+**Scope.** Lean-supported paper proof. Lean verifies the multiplier congruence, the three candidate digits and the unconditional lag exclusion. The deduction supplies the whole-word lag-two criterion. The global finiteness question remains Open.
+
+- **Lean:** [`erdos406_ternary_lag`](../NormalityChecker/DiscoveryIntegration.lean#L1493) · [`ternary_lift_multiplier`](../NormalityChecker/DiscoveryIntegration.lean#L564) · [`ternary_lift_digit`](../NormalityChecker/DiscoveryIntegration.lean#L585) · [`ternary_three_lifts_excluded`](../NormalityChecker/DiscoveryIntegration.lean#L591)
+- **Fully qualified:** `NormalityChecker.DiscoveryIntegration.erdos406_ternary_lag`, `NormalityChecker.DiscoveryIntegration.ternary_lift_multiplier`, `NormalityChecker.DiscoveryIntegration.ternary_lift_digit`, `NormalityChecker.DiscoveryIntegration.ternary_three_lifts_excluded`
+- **Proof:** [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r9-review-lean-sonnet.md](../notes/phase45/r9-review-lean-sonnet.md) · [DiscoveryIntegration.lean](../NormalityChecker/DiscoveryIntegration.lean)
+- **Computation:** [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+
+<a id="gf-382"></a>
+
+### GF-382 · Theta order-one exclusion for a family of stable cores
+
+**Evidence:** Written proof
+
+For the fixed undilated θ series φ(−1/2), every denominator whose GF-333 stable core is that of 5m for m dividing 2³⁵−1 gives exact binary order one. Adjoining arbitrary powers of two preserves the result. A repetition valuation test also excludes order three when the count is forced to have valuation above the uniform target.
+
+**Scope.** Paper proof. Fourteen non-peeling core tables supply finite exact inputs, with 01 excess from −262 through −10. The GF-333 tiling theorem extends the exclusion beyond those tables.
+
+- **Proof:** [w1-hj-phases-chains-sol.md](../notes/phase45/w1-hj-phases-chains-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_hj_phases_chains_sol.py](../scripts/phase45_hj_phases_chains_sol.py)
+- **Related:** [GF-333](#gf-333) · [GF-345](#gf-345)
+
+<a id="gf-398"></a>
+
+### GF-398 · Absorbing cuts for positively perturbed factorial sums
+
+**Evidence:** Written proof
+
+If dₙ ≥ n!/2 and all d₂ through d_N divide N! at arbitrarily large N, then Σₙ≥2 1/dₙ is irrational. A computable factorial-minus-indicator example with perturbation set of upper natural density one meets this condition and has factorial-digit one frequency tending to one along selected prefixes.
+
+**Scope.** Paper proof. The uniform every-index shift in Erdős problem 68 has no termwise absorbing cut at N ≥ 3. The transcendental variant with arbitrarily sparse and dense perturbed prefixes is in GF-368.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [w3-escalation-named-targets-sol.md](../notes/phase45/w3-escalation-named-targets-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md) · [r8-review-w3-escalation-sonnet.md](../notes/phase45/r8-review-w3-escalation-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-366](#gf-366) · [GF-368](#gf-368) · [GF-374](#gf-374)
 
 ## Counterexamples and impossibility results
 
@@ -9110,7 +9843,7 @@ For any dense integer series F_b(a), carry-window transfer reduces D_N(F_b(a)) t
 
 For every radix b ≥ 2 and k ≥ 1, the discrepancy deficit satisfies the sharp inequality 1 − D_N(x; b^k) ≤ k (1 − D_{kN}(x; b)), which implies the kernel inclusion K_b ⊆ K_{b^k}. For every k ≥ 2 this inclusion is strict, K_b ⊊ K_{b^k}: x = 1/(b^k − 1) satisfies D_N(x; b^k) = 1 (hence x ∈ K_{b^k}) while its base-b orbit cycles over k distinct points (hence x ∉ K_b). On divisor sums of periodic weights, complementary congruence coverage forces support density at least 1/(2k) whenever a combination has nonzero weight on a full complementary cover, structurally blocking additive K_b-cancellation routes to the Erdős–Borwein constant E, E_odd, and odd-order character sums. Combining these with Phase 20–21 results maps exact transfer barriers for E, ln 2, π, e, √2, φ and L(1, χ): no new unconditional distributional property is established here for any of these classical constants (for E, Mira Cult's pinned external positive-word-density deduction at commit 1498319 would imply D^+(E; 2) < 1 if its analytic inputs are independently verified; no independent proof is claimed here).
 
-**Scope.** Lean (ClassicalBarriers.lean) verifies the complementary-cover support lower bound (complementary_cover, supportCount_complementary_sum_ge), the sharp radix-power deficit inequality and forward kernel inclusion K_b ⊆ K_{b^k} (one_sub_radixDiscrepancy_pow_le, tendsto_radixDiscrepancy_pow_one), and the anti-multiplicative / multi-stratum divisor identities (sum_pow_eq_zero_of_eq_neg_one, dirichletOneConv_eq_zero_of_antiMul, dirichletOneConv_strata). The strictness witness 1/(b^k − 1) ∈ K_{b^k} \ K_b, exact D_{2m}(1/(b+1); b) evaluation, and classical barrier synthesis are written proofs verified by exact checks and an independent cross-provider review (all findings repaired and post-repair accepted; not human peer review; an earlier Phase 21 consolidation error misstated K_b = K_{b^k} in summary prose and has been corrected to K_b ⊊ K_{b^k}).
+**Scope.** Lean (ClassicalBarriers.lean) verifies the complementary-cover support lower bound (complementary_cover, supportCount_complementary_sum_ge), the sharp radix-power deficit inequality and forward kernel inclusion K_b ⊆ K_{b^k} (one_sub_radixDiscrepancy_pow_le, tendsto_radixDiscrepancy_pow_one), and the anti-multiplicative / multi-stratum divisor identities (sum_pow_eq_zero_of_eq_neg_one, dirichletOneConv_eq_zero_of_antiMul, dirichletOneConv_strata). The strictness witness 1/(b^k − 1) ∈ K_{b^k} ∖ K_b, exact D_{2m}(1/(b+1); b) evaluation, and classical barrier synthesis are written proofs verified by exact checks and an independent cross-provider review (all findings repaired and post-repair accepted; not human peer review; an earlier Phase 21 consolidation error misstated K_b = K_{b^k} in summary prose and has been corrected to K_b ⊊ K_{b^k}).
 
 - **Lean:** [`complementary_cover`](../NormalityChecker/ClassicalBarriers.lean#L58) · [`supportCount_complementary_sum_ge`](../NormalityChecker/ClassicalBarriers.lean#L72) · [`one_sub_radixDiscrepancy_pow_le`](../NormalityChecker/ClassicalBarriers.lean#L141) · [`tendsto_radixDiscrepancy_pow_one`](../NormalityChecker/ClassicalBarriers.lean#L256) · [`dirichletOneConv_eq_zero_of_antiMul`](../NormalityChecker/ClassicalBarriers.lean#L318) · [`dirichletOneConv_strata`](../NormalityChecker/ClassicalBarriers.lean#L400)
 - **Fully qualified:** `NormalityChecker.ClassicalBarriers.complementary_cover`, `NormalityChecker.ClassicalBarriers.supportCount_complementary_sum_ge`, `NormalityChecker.ClassicalBarriers.one_sub_radixDiscrepancy_pow_le`, `NormalityChecker.ClassicalBarriers.tendsto_radixDiscrepancy_pow_one`, `NormalityChecker.ClassicalBarriers.dirichletOneConv_eq_zero_of_antiMul`, `NormalityChecker.ClassicalBarriers.dirichletOneConv_strata`
@@ -9348,15 +10081,13 @@ If 2^H ≤ M + 1, positive wrap starts from M onward are separated by at least H
 
 ### GF-303 · Protected primes exclude short-offset Taylor reflection
 
-**Evidence:** Lean + written deduction
+**Evidence:** Written proof
 
 Choose a prime p in (n/2,n] with p > 4 + 5·2^h. The two scaled Taylor heads at n and n+h have a protected p-pole in their sum. Bertrand's postulate gives simultaneous exclusion for all h ≥ 1 with 4 + 5·2^h ≤ n/2 eventually.
 
-**Scope.** Kernel-verified protected-prime modular contradiction. Paper proof identifies the uncancelled Taylor terms. Approximate pairing and digit-only pairing remain possible. Finite certificate covers the Padé and Pell half-turn examples and their guarded prefixes. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+**Scope.** Paper proof for the scaled Taylor congruence and its nonvanishing. The protected odd-order reflection lemma applies to the D1 rational orbit in GF-318. Approximate and digit-only pairings remain open under this obstruction. The Padé and Pell examples and their guarded prefixes are finite certificates.
 
-- **Lean:** [`protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1456)
-- **Fully qualified:** `NormalityChecker.ArithmeticBalance.protected_prime_excludes_reflection`
-- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Proof:** [w1-arithmetic-balance-sol.md](../notes/phase44/w1-arithmetic-balance-sol.md) · [w1-classical-intrinsic-sol.md](../notes/phase44/w1-classical-intrinsic-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [s0-audit-phase44-sol.md](../notes/phase45/s0-audit-phase44-sol.md)
 - **External inputs:** Bertrand's postulate
 - **Computation:** [phase44_arithmetic_balance_sol.py](../scripts/phase44_arithmetic_balance_sol.py)
 
@@ -9366,13 +10097,13 @@ Choose a prime p in (n/2,n] with p > 4 + 5·2^h. The two scaled Taylor heads at 
 
 **Evidence:** Lean + written deduction
 
-A fixed layer-offset cap and normalized spread strictly below three exclude all sufficiently large prime seeds from exact unweighted binary logarithm reset packets. The highest local pole in the q-part cannot cancel.
+A fixed layer-offset cap and normalized spread strictly below three exclude all sufficiently large prime seeds q from exact unweighted binary logarithm reset packets. A pole at 3 inside the q-part proves that this subsum is nonzero.
 
-**Scope.** Kernel-verified rational-denominator obstruction with the stated unique-divisibility hypothesis. Paper proof deduction gives the explicit cutoff and the geometric reduction. Weighted and wider-offset schemes are outside these hypotheses. R7 found each Lean statement true, nonvacuous and standard-axiom clean. Kernel-verified covers the stated Lean hypotheses only, and every asymptotic or infinite step is a written proof (R7 M3). Cross-provider AI review is not independent human peer review.
+**Scope.** Lean-supported paper proof. Kernel-verified nondivisibility of a nonzero factorial-cleared alternating sum on [1,K] at q > K K!, including composite q. The written deduction gives the geometric reduction, 3-local nonvanishing and q-local prime-seed obstruction. Weighted and wider-offset schemes lie outside these hypotheses.
 
 - **Lean:** [`large_prime_seed_obstruction`](../NormalityChecker/ArithmeticBalance.lean#L477)
 - **Fully qualified:** `NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction`
-- **Proof:** [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean)
+- **Proof:** [w1-finite-family-sol.md](../notes/phase44/w1-finite-family-sol.md) · [r3-review-abc-w1-sonnet.md](../notes/phase44/r3-review-abc-w1-sonnet.md) · [r7-review-lean-sonnet.md](../notes/phase44/r7-review-lean-sonnet.md) · [ArithmeticBalance.lean](../NormalityChecker/ArithmeticBalance.lean) · [s0-audit-phase44-sol.md](../notes/phase45/s0-audit-phase44-sol.md)
 - **Computation:** [phase44_finite_family_sol.py](../scripts/phase44_finite_family_sol.py)
 - **Related:** [GF-286](#gf-286)
 
@@ -9450,6 +10181,133 @@ There are abstract admissible reciprocal packet starts with all 6t residues dist
 - **Proof:** [w1-general-discovery-sol.md](../notes/phase44/w1-general-discovery-sol.md) · [r4-review-defghj-sonnet.md](../notes/phase44/r4-review-defghj-sonnet.md)
 - **Computation:** [phase44_general_discovery_sol.py](../scripts/phase44_general_discovery_sol.py)
 - **Related:** [GF-338](#gf-338)
+
+<a id="gf-352"></a>
+
+### GF-352 · Protected odd residues permit every short cylinder
+
+**Evidence:** Written proof
+
+For the binary Taylor odd-state update at large cutoff m, all primes remaining protected through H = ⌊m/3⌋ shifts can retain their prescribed residues while the starting state realizes any binary word of length H. The generic Lean residue exclusion is an auxiliary identity; the same-state realization is written only.
+
+**Scope.** Paper proof. It uses the complementary odd-lcm grid of size greater than 2ᴴ and retains the same inhomogeneous recurrence and tail corrections. The translated states vary the numerator away from the protected factors.
+
+- **Proof:** [w1-ab-wrap-recurrence-sol.md](../notes/phase45/w1-ab-wrap-recurrence-sol.md) · [r1-review-abcde-sonnet.md](../notes/phase45/r1-review-abcde-sonnet.md)
+- **Computation:** [phase45_ab_wrap_recurrence_sol.py](../scripts/phase45_ab_wrap_recurrence_sol.py)
+- **Related:** [GF-303](#gf-303) · [GF-318](#gf-318) · [GF-351](#gf-351)
+
+<a id="gf-374"></a>
+
+### GF-374 · A fixed-pole and lattice-truncation obstruction for problem 68
+
+**Evidence:** Written proof
+
+For n!−1, a prime p has active terms only at n < p. At p = 5 only n = 3 contributes, so the native positive atoms cannot be partitioned into finite dyadic packets. In the positive geometric expansion of the same reciprocals, even retaining every term whose denominator divides N! leaves a tail that diverges in factorial lattice units.
+
+**Scope.** Paper proof. Wilson's theorem supplies activation at n = p−2 for p ≥ 5. The lattice obstruction persists after deletion of any fixed number of initial rows. Recombined tails and irrationality via other mechanisms remain open.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [w1-o1-open-problems-sol.md](../notes/phase45/w1-o1-open-problems-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py) · [phase45_o1_open_problems_sol.py](../scripts/phase45_o1_open_problems_sol.py)
+- **Related:** [GF-366](#gf-366) · [GF-372](#gf-372)
+
+<a id="gf-375"></a>
+
+### GF-375 · Ordered flux in completed binary Lambert carries
+
+**Evidence:** Written proof
+
+Exact weighted boundary flux gives the true floor carries for the stated ordinary and squarefree Lambert sources. For each finite short-window width W there are positive bounded-displacement periodic constructions with matching flux, raw and displacement window laws and all unweighted block-sum laws, but carry means 7/8 and 1/8.
+
+**Scope.** Paper proof. The witness separates a signed carry decision from the specified profile and transport data. The actual critical squarefree one-frequency remains Open.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-328](#gf-328) · [GF-326](#gf-326)
+
+<a id="gf-377"></a>
+
+### GF-377 · Signed scalar recoding and phase-blind spectral obstruction
+
+**Evidence:** Written proof
+
+The mean of the binary phase gives digit balance by telescoping, and the sawtooth Fejér projection gives the same test for stationary cluster laws without an atom at zero. Reflected periodic orbits of 1/7 and 6/7 agree in every Fourier modulus and real part, yet their one-means are 1/3 and 2/3. The seven-unit negative octal packet has the stated binary popcount and source-density budget. At stretch k and length parameter at least L the source-disjoint full-packet binary credit is at most 1/(4k(L+4)) per column.
+
+**Scope.** Paper proof. The Fourier obstruction applies to phase-blind observables. The signed recoding bounds keep the actual phase mean and distinguish a binary source-budget estimate from an asymptotic digit law.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-329](#gf-329) · [GF-330](#gf-330)
+
+<a id="gf-378"></a>
+
+### GF-378 · Identical local transport data at collision rates zero and one
+
+**Evidence:** Written proof
+
+For each W ≥ 1, two stationary binary transport laws have the same transport, flux and raw joint laws on any set of at most W columns and the same unweighted sum law at every width. Their packed raw collision-entropy rates are zero and one.
+
+**Scope.** Paper proof. The positive displacement cap is one. The two laws separate finite-dimensional data from unbounded-width packed collision behavior.
+
+- **Proof:** [w1-fg-partitions-lambert-sol.md](../notes/phase45/w1-fg-partitions-lambert-sol.md) · [r2-review-ofghjw1-sonnet.md](../notes/phase45/r2-review-ofghjw1-sonnet.md)
+- **Computation:** [phase45_fg_partitions_lambert_sol.py](../scripts/phase45_fg_partitions_lambert_sol.py)
+- **Related:** [GF-331](#gf-331)
+
+<a id="gf-392"></a>
+
+### GF-392 · Effective limits of discrepancy on valid digit-program indices
+
+**Evidence:** Written proof
+
+On the promise of total binary-output programs, the strict-gap predicates are Σ⁰₂-complete and K₂ is Π⁰₃-complete, with no Σ⁰₃ separator for K₂. No uniform limit computation of D⁺ works on values {2/3,1}, and none of D⁻ works on {0,2/3}.
+
+**Scope.** Paper proof. Totality is a promise. The ordinary strict-gap index sets are Π⁰₂-hard, and the ordinary K₂ index set is Π⁰₃-complete. This concerns uniform procedures across valid programs.
+
+- **Proof:** [w1-wildcard-sonnet.md](../notes/phase45/w1-wildcard-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **External inputs:** Shoenfield limit lemma
+- **Computation:** [phase45_wildcard_sonnet.py](../scripts/phase45_wildcard_sonnet.py)
+- **Related:** [GF-391](#gf-391)
+
+<a id="gf-399"></a>
+
+### GF-399 · Common-bound Weyl differencing cannot improve its supplied saving
+
+**Evidence:** Written proof
+
+For a doubling orbit and lag k, the correlation at frequency h is the shortened Weyl sum at h(2ᵏ−1), up to conjugation. The absolute-value van der Corput substitution of one shared bound ε yields a limiting squared bound ε+(1−ε)/H ≥ ε². The doubling relation itself admits the fixed orbit at zero.
+
+**Scope.** Paper proof. The obstruction concerns that specific common-bound substitution and the use of doubling alone. Signed, unequal or independent arithmetic bounds have separate scope.
+
+- **Proof:** [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **Computation:** [phase45_abc_alternative_sonnet.py](../scripts/phase45_abc_alternative_sonnet.py)
+- **Related:** [GF-350](#gf-350)
+
+<a id="gf-400"></a>
+
+### GF-400 · Transfer mixing does not resolve a prescribed cylinder before its depth
+
+**Evidence:** Written proof
+
+The binary Perron–Frobenius operator halves periodic variation. A uniform density on one depth-N cylinder nevertheless has height 2^(N−n) on its image after n < N steps, giving exact essential sup-norm error 2^(N−n)−1. It becomes uniform at n = N.
+
+**Scope.** Paper proof. This sharp family constrains uniform pre-depth L∞ transfer from these starting densities. Lebesgue counting of typical prefixes supplies no identification of the prefix of ln 2.
+
+- **Proof:** [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **Computation:** [phase45_abc_alternative_sonnet.py](../scripts/phase45_abc_alternative_sonnet.py)
+- **Related:** [GF-350](#gf-350)
+
+<a id="gf-401"></a>
+
+### GF-401 · Run-length constraints force only logarithmic transition order
+
+**Evidence:** Written proof
+
+If successive transition positions obey pᵢ₊₁ ≤ νpᵢ+C with ν > 1, then T(N) ≥ log_ν N−O(1). The word with ones only at powers of three satisfies such a bound with ν = 3, has Θ(log N) transitions and has maximal binary upper discrepancy.
+
+**Scope.** Paper proof. The example establishes sharp order. It obeys the stated dyadic run constraint, and the proof asserts no nondyadic irrationality-exponent bound for it. Start-count information alone also permits order-N wrap duration in the separate Track A model.
+
+- **Proof:** [w1-abc-alternative-sonnet.md](../notes/phase45/w1-abc-alternative-sonnet.md) · [w1-ab-wrap-recurrence-sol.md](../notes/phase45/w1-ab-wrap-recurrence-sol.md) · [r5-review-abc-w2-sol.md](../notes/phase45/r5-review-abc-w2-sol.md)
+- **Computation:** [phase45_abc_alternative_sonnet.py](../scripts/phase45_abc_alternative_sonnet.py)
+- **Related:** [GF-322](#gf-322) · [GF-348](#gf-348) · [GF-350](#gf-350)
 
 ## Manuscripts
 

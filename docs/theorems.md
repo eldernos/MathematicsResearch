@@ -3183,7 +3183,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ArithmeticBalance.multiplier_thirteen_pairs`](../NormalityChecker/ArithmeticBalance.lean#L1418) [GF-316](results.md#gf-316) |  |
 | [`ArithmeticBalance.odd_taylor_residue_update`](../NormalityChecker/ArithmeticBalance.lean#L1430) [GF-319](results.md#gf-319) | Change the common denominator from `q` to `q*s`, double the old residue, and add the cleared numerator of the entering Taylor term. |
 | [`ArithmeticBalance.taylor_transition_cylinder`](../NormalityChecker/ArithmeticBalance.lean#L1443) [GF-319](results.md#gf-319) | A real floor bound placing an approximate state in one of the two middle quarter cells. |
-| [`ArithmeticBalance.protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1456) [GF-303](results.md#gf-303) | A nonzero head on an odd-order residue orbit cannot meet its reflection. |
+| [`ArithmeticBalance.protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1456) [GF-318](results.md#gf-318) | A nonzero head on an odd-order residue orbit cannot meet its reflection. |
 | [`ArithmeticBalance.protected_grid_word_step`](../NormalityChecker/ArithmeticBalance.lean#L1473) [GF-318](results.md#gf-318) | Distinct and nonreflected grid residues give distinct and noncomplementary rational floor values under the stated approximation bound. |
 | [`ArithmeticBalance.positive_wrap_starts_separated`](../NormalityChecker/ArithmeticBalance.lean#L1546) [GF-302](results.md#gf-302) |  |
 | [`ArithmeticBalance.positive_wrap_episode_bound`](../NormalityChecker/ArithmeticBalance.lean#L1560) [GF-302](results.md#gf-302) | Finite positive-wrap episode bound with an `H`-digit guard beyond the prefix. |

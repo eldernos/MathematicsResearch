@@ -7,13 +7,13 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 526
-count_representation_synthesis = 146
-count_transfer_tool = 104
-count_cancellation_rationalization = 68
-count_limitation = 77
-count_target_constant = 127
-count_not_presently_relevant = 4
+total = 581
+count_representation_synthesis = 162
+count_transfer_tool = 115
+count_cancellation_rationalization = 70
+count_limitation = 88
+count_target_constant = 141
+count_not_presently_relevant = 5
 
 [[entry]]
 id = "AC-01"
@@ -2646,3 +2646,278 @@ reason = "X: Exact undilated theta tables at 1001155 and 1001755. Exact half-per
 id = "GF-346"
 category = "representation_synthesis"
 reason = "V: Dependency-aware verification and Hail execution receipts. The verifier inventories reverse Lean and script dependencies, reuses trusted receipts under conservative keys, and exposes dev, integration and full tiers. The documented Hail trials report exact executed and reused check counts and Linux process-group timeout cleanup."
+
+[[entry]]
+id = "GF-347"
+category = "transfer_tool"
+reason = "Exit carries recover signed logarithm wrap durations. Mark the native binary Taylor state rₙ when rₙ > 1−1/(n+1). Each maximal marked interval has one wrap sign. The last rational carry is 2 for a positive interval and 1 for a negative interval. Summing the lengths gives both durations and the exact signed-wrap digit counts."
+
+[[entry]]
+id = "GF-348"
+category = "target_constant"
+reason = "Squared-logarithmic unwrapped mass for the binary logarithm. If every sufficiently late constant run starting at a ends by Ka+O(1), K > 1, the two logarithmic tails leave at least (1/(2 ln 2 ln K)−o(1))(ln N)² unwrapped shifts through N. For ln 2 this gives approximately 0.5928 using K = 3.376664, or approximately 0.5663 with the published limiting K = 3.57455391."
+
+[[entry]]
+id = "GF-349"
+category = "transfer_tool"
+reason = "Exact digit sums for radix forcings. A floor correction and telescoping give the complete finite digit mass."
+
+[[entry]]
+id = "GF-350"
+category = "transfer_tool"
+reason = "Constant-block escape and the Wiener–Fejér atom test. In base 2, (Z) requires the upper frequencies of constant k-blocks to tend to zero as k grows. It is equivalent to zero mass at 0 for every empirical orbit limit measure and to vanishing normalized Fejér projection at 0 for each such measure. Doubling invariance groups the Fourier weights by odd part."
+
+[[entry]]
+id = "GF-351"
+category = "transfer_tool"
+reason = "Odd-denominator Taylor recurrence and guarded digit words. The positive cutoff j−⌊log₂ j⌋ visits every positive integer once or twice, repeating precisely at 2ᵏ−k for k > 0. Odd-lcm numerator states update by doubling and adding the entering atom on the enlarged denominator. Outward floors give word and weighted-count guards, including order-three tail-moment enclosures and integer-seam crossings. Prime-power poles follow the exact reduced residue sum described in Theorem 5.5 of W1-AB."
+
+[[entry]]
+id = "GF-352"
+category = "limitation"
+reason = "Protected odd residues permit every short cylinder. For the binary Taylor odd-state update at large cutoff m, all primes remaining protected through H = ⌊m/3⌋ shifts can retain their prescribed residues while the starting state realizes any binary word of length H. The generic Lean residue exclusion is an auxiliary identity; the same-state realization is written only."
+
+[[entry]]
+id = "GF-353"
+category = "transfer_tool"
+reason = "Finite and countable collective carry transfer. Collective floor carries transfer digits and digit mass on shifted windows. For absolutely summable signed components the sum of their signed fractional lifts is absolutely convergent at every fixed shift. If the scaled truncation error has size at most δ except on a fraction f of a window, the discrepancy error is at most 2δ+f and the mean phase error after signed seam correction is at most δ+f."
+
+[[entry]]
+id = "GF-354"
+category = "cancellation_rationalization"
+reason = "Weighted finite-ray reset classification. For a normalized weighted packet on axis h and each prime r dividing h, r-integrality of a completed diagonal k is tested by the r-adic cyclotomic sum of weighted reciprocal coefficients. With r-integral weights the cutoff is valuation at least k vᵣ(h). Arbitrary rational weights require the stated finite startup tests in addition to the vanishing sums. Positive conserving packets cover all binary prime rays q ≥ 5 and all sufficiently large ternary prime rays in the specified spreads."
+
+[[entry]]
+id = "GF-355"
+category = "cancellation_rationalization"
+reason = "Large-prime interference and rough-seed window budgets. For normalized spread ratio below the axis prime, q-integral weights and q > p^(d+1)−1, exact reset imposes the local q-residue cancellation at a prime seed q of offset d. Bounded denominator and weight catalogues give exact local constraints, with sharp zero-offset coverage ceilings 1/2 on the binary 3-axis, 1/3 on the ternary 5-axis and 1/5 on the ternary 7-axis. Rough-seed families admit explicit arrival, clearance and tail-window bounds, including the binary residual arrival profile."
+
+[[entry]]
+id = "GF-356"
+category = "representation_synthesis"
+reason = "Exact ternary zero-wrap reflection for a Stoneham core. The ternary native ray U₁ = 2/3 + 2α(3,5) has an exact rational reflection pairing and zero wrap at every positive shift. Its accumulated digit mass is N+O(1) along the complete-gap endpoints 5ʲ−1. Inherited Stoneham and affine results give full normality in radix 3."
+
+[[entry]]
+id = "GF-357"
+category = "transfer_tool"
+reason = "Minimal endpoint obligations for extending a digit law. Given order k, testing (b−1)² endpoint cells for each middle word of length k−1 is sufficient and linearly minimal for order k+1. In binary the tests may instead be the Walsh masks containing both endpoints. The written proof includes explicit boundary errors and finite-law realizations."
+
+[[entry]]
+id = "GF-358"
+category = "representation_synthesis"
+reason = "Irrational binary order lift by multiplication by five. There is an irrational real X of exact binary normality order two such that 5X has exact order three. The rational templates have numerators 1499 and 7495 over 2¹⁶−1, and the perturbation lies in the radix zero-orbit subgroup."
+
+[[entry]]
+id = "GF-359"
+category = "representation_synthesis"
+reason = "Sparse periodic templates give nonlinear exact-order lifts. Cyclic source and target templates of exact orders k and k+1 lift through sparse radix perturbations. Given suitable rational-affine template data, integer polynomials of every degree d ≥ 2 give irrational witnesses. Rational polynomial maps with suitable template constants cover every radix and source order."
+
+[[entry]]
+id = "GF-360"
+category = "transfer_tool"
+reason = "Narrow binary enclosures lose at most one transition. A closed enclosure of width less than 2^(−a−N−1) for x leaves at most one ambiguous binary transition among shifts a through a+N−1. The true count differs from the outward-floor certified count by at most one."
+
+[[entry]]
+id = "GF-361"
+category = "target_constant"
+reason = "Joint Machin and BBP certificate for 23 binary places of π. At four terms in both constructions, the intersection of the outward Machin and BBP rational boxes certifies 23 binary fractional places of π. Each individual box fails to certify 19 places at that truncation."
+
+[[entry]]
+id = "GF-362"
+category = "transfer_tool"
+reason = "Protected approximation windows and rational mean transfer. Reduced rational sections give guarded digit windows after radix clearing, with zero and reflection exclusions under explicit rational-grid hypotheses. Two exact boxes can be intersected before testing digits. For increasing, comparable prefix lengths and a vanishing scaled enclosure width, a positive lower rational mean distance to integers is equivalent to strict binary upper discrepancy."
+
+[[entry]]
+id = "GF-363"
+category = "transfer_tool"
+reason = "Exact ternary carry formula for the binary Stoneham number. At k ≥ 1 the reduced numerator of the kth α(2,3) prefix is 1 modulo 8 and modulo 3. For n ≥ k the radix-3 phase splits into the residue of the shifted numerator over 2^(3ᵏ) and the positively scaled tail, with the exact ternary word carry given by a floor difference."
+
+[[entry]]
+id = "GF-364"
+category = "target_constant"
+reason = "Density-one ternary Stoneham reproduction and a two-pair test. Stitch the ternary digits of the kth rational α(2,3) section on positions ⌊log₃ dₖ⌋+1 through ⌊log₃ dₖ₊₁⌋. The stitched sequence differs in o(N) digits through N and has the same fixed-word frequency behavior. Strict upper discrepancy holds exactly when the lower frequencies of pairs outside {00,22} and outside {11} are both positive, with D⁺ at most one minus the minimum of 1/30 and these two lower frequencies."
+
+[[entry]]
+id = "GF-365"
+category = "target_constant"
+reason = "Power-saving discrepancy in cross-radix Stoneham windows. For X = Σₖ≥1 1/(cᵏ b^(s gᵏ)), let λ = s maxₚ vₚ(b)/vₚ(B) over p dividing b, θ = s log_B b, and u be the part of c supported outside B. For coprime b and c, b,c,g ≥ 2, s ≥ 1 and every prime of b dividing B, 1 < u < g² and λ < gθ give D_N ≤ 1−ρ+O(N^(−η)(1+log N)²), where ρ = (gθ−λ)/((g−1)λ) and η = min(log_g u, 1−log_g u/2). For α(3,5) at B = 6, D⁺ ≤ (5/4)log₆2 < 1/2. For α(2,3) at B = 5·2ᵖ, p ≥ 2, D⁺ ≤ (3/2)log_B 5 < 1. Both have η = 1/2. Each radix-B word of length L has lower frequency at least ρ/Bᴸ and upper frequency at least (λρ/θ)/Bᴸ."
+
+[[entry]]
+id = "GF-366"
+category = "target_constant"
+reason = "One-sided factorial carry corridor for Erdős problem 68. Exact shifted and unshifted factorial tails constrain carry decisions and characterize rationality."
+
+[[entry]]
+id = "GF-367"
+category = "target_constant"
+reason = "Adjustable factorial lookahead characterizes rationality. For |bₙ| ≤ C, form S_H = Σ₂≤n≤H 1/(n!+bₙ), Y_H = S_H+Σ_H<n≤3H 1/n!, R_H = (2C+1)/((H!)²((H+1)²−1)), and Z_N = ⌊N! S_N⌋+1. For any κ ≥ 1 on an increasing schedule with limsup Nᵢ₊₁/Nᵢ < 2κ, rationality is equivalent to eventual |Y_H−Z_N/N!| ≤ R_H at H = ⌈κN⌉. An arbitrary schedule works with Hᵢ ≥ Nᵢ and 4 Nᵢ₊₁! R_Hᵢ < 1."
+
+[[entry]]
+id = "GF-368"
+category = "representation_synthesis"
+reason = "Full-support factorial sums with computable independent signs. There are computable, algebraically independent sums Σₙ≥2 1/(n!+bᵢ,ₙ), with each bᵢ,ₙ in {−1,1}, equal to −1 away from nⱼ = 2^(2^(j−1)) and any prescribed finite prefixes for finitely many rows. Distinct constructed values have Liouville differences and the transcendental examples are dense in the sign-family value set."
+
+[[entry]]
+id = "GF-369"
+category = "transfer_tool"
+reason = "Signed factorial perturbation decoding and separation. For bounded integer shifts, rounding −(n!)² times the signed reciprocal-correction tail determines the next shift once n is sufficiently large. First disagreement gives separation at least 2/(9(n!)²) for large n. The value set at each fixed bound has Hausdorff dimension zero. Infinite disagreements on the specified sparse schedules give Liouville differences."
+
+[[entry]]
+id = "GF-370"
+category = "target_constant"
+reason = "Ternary lifting and lag constraints for powers of two. For every k ≥ 0, among n, n+2·3ᵏ and n+4·3ᵏ one power of two has digit 2 at ternary place k+1, counting the units place as zero. If 2ⁿ uses only 0 and 1, then 2^(n+2) does so exactly when the ternary word of 2ⁿ has no adjacent ones."
+
+[[entry]]
+id = "GF-371"
+category = "target_constant"
+reason = "Exhaustive ternary exclusion through exponent one hundred thousand. For 0 ≤ n ≤ 100000, exactly n in {0,2,8} have no digit 2 in the ternary expansion of 2ⁿ. Depth eleven leaves 1024 residue classes modulo 118098 before full-integer testing."
+
+[[entry]]
+id = "GF-372"
+category = "representation_synthesis"
+reason = "Elementary colored partition banks and positive dyadic deadlines. For the original positive atoms 1/(n2ⁿ), jointly quantized colored subset-sum banks reduce the maximum helper cofactor to O((log p)⁶ log log p). There is one partition of all native atoms into finite dyadic groups whose groups meeting the first N close by O(N(log N)⁶(log log N)⁴)."
+
+[[entry]]
+id = "GF-373"
+category = "representation_synthesis"
+reason = "Factorial Lambert periods have computable word frequencies. For b ≥ 2 the factorial-period Lambert sum Σₙ≥3 1/(b^(n!)−1) is Liouville transcendental and has computable limiting frequencies for all fixed words. Integer prefix blocks evolve by repeated copies of the preceding block with one terminal digit update and a computable error. In binary the ones frequency is strictly between 173/1000 and 175/1000."
+
+[[entry]]
+id = "GF-374"
+category = "limitation"
+reason = "A fixed-pole and lattice-truncation obstruction for problem 68. For n!−1, a prime p has active terms only at n < p. At p = 5 only n = 3 contributes, so the native positive atoms cannot be partitioned into finite dyadic packets. In the positive geometric expansion of the same reciprocals, even retaining every term whose denominator divides N! leaves a tail that diverges in factorial lattice units."
+
+[[entry]]
+id = "GF-375"
+category = "limitation"
+reason = "Ordered flux in completed binary Lambert carries. Exact weighted boundary flux gives the true floor carries for the stated ordinary and squarefree Lambert sources. For each finite short-window width W there are positive bounded-displacement periodic constructions with matching flux, raw and displacement window laws and all unweighted block-sum laws, but carry means 7/8 and 1/8."
+
+[[entry]]
+id = "GF-376"
+category = "target_constant"
+reason = "Sharper strict upper discrepancy for ordinary E(4). In binary the ordinary Lambert value E(4) has D⁺ ≤ 40323763451149019791161558151/46137344000000000000000000000 ≤ 0.8739940350954971. Its lower and upper asymptotic one-frequencies lie between 0.023688991226154 and 0.669557212045131."
+
+[[entry]]
+id = "GF-377"
+category = "limitation"
+reason = "Signed scalar recoding and phase-blind spectral obstruction. The mean of the binary phase gives digit balance by telescoping, and the sawtooth Fejér projection gives the same test for stationary cluster laws without an atom at zero. Reflected periodic orbits of 1/7 and 6/7 agree in every Fourier modulus and real part, yet their one-means are 1/3 and 2/3. The seven-unit negative octal packet has the stated binary popcount and source-density budget. At stretch k and length parameter at least L the source-disjoint full-packet binary credit is at most 1/(4k(L+4)) per column."
+
+[[entry]]
+id = "GF-378"
+category = "limitation"
+reason = "Identical local transport data at collision rates zero and one. For each W ≥ 1, two stationary binary transport laws have the same transport, flux and raw joint laws on any set of at most W columns and the same unweighted sum law at every width. Their packed raw collision-entropy rates are zero and one."
+
+[[entry]]
+id = "GF-379"
+category = "representation_synthesis"
+reason = "Polynomial-phase orders in quadratic and ternary cubic cases. For a binary phase quadratic with irrational leading coefficient α and τ = {4α}, the exact order is four at τ = 1/√12 and 1−1/√12, and three otherwise. Ternary cubics with irrational leading coefficient have exact order four. Rational higher coefficients can be handled by a finite progression mixture over the highest irrational degree. Interleaved rationally independent rotations also realize every fixed exact order."
+
+[[entry]]
+id = "GF-380"
+category = "representation_synthesis"
+reason = "Exact prime-radix orders for an infinite polynomial degree family. For odd prime p and s ≥ 1 with s+1 dividing p−1, a degree d = ps phase with irrational leading coefficient has exact radix-p order d+(d+1)/(s+1)−1. In particular degree p has exact order (3p−1)/2."
+
+[[entry]]
+id = "GF-381"
+category = "representation_synthesis"
+reason = "Rational discrepancy for oriented mixed-clock laws. For the mixed-clock laws with rational site masses, even when the zero-site split is algebraic and irrational, the full discrepancy limit is the rational spread of the one-sided CDF grid deviations. Shifting the signed deviations by the split changes neither their spread nor the limit."
+
+[[entry]]
+id = "GF-382"
+category = "target_constant"
+reason = "Theta order-one exclusion for a family of stable cores. For the fixed undilated θ series φ(−1/2), every denominator whose GF-333 stable core is that of 5m for m dividing 2³⁵−1 gives exact binary order one. Adjoining arbitrary powers of two preserves the result. A repetition valuation test also excludes order three when the count is forced to have valuation above the uniform target."
+
+[[entry]]
+id = "GF-383"
+category = "target_constant"
+reason = "Euler cube quotient orders and an Euler-square discrepancy rate. For the binary denominator-three Euler cube with a nonzero integer polynomial differential operator P of positive leading coefficient, the two-word law is (1/2,0,0,1/2) when 3 divides P(0), and (1/6,5/12,5/12,0) otherwise. For the actual binary Euler square, 1−D_N = O(log log N/(log N)^(3/4))."
+
+[[entry]]
+id = "GF-384"
+category = "representation_synthesis"
+reason = "Greedy Lambert reflection and kernel-verified simple nonnormality. For strictly increasing a with a₀ ≥ 2 and aⱼ dividing aⱼ₊₁, the real Lambert sum Σⱼ≥0 1/(b^aⱼ−1) has the kernel greedy-prefix, zero-carry reflection and digit-recursion identities in radix b ≥ 2. The sum fails simple normality if b ≥ 3 or a₀ ≥ 3."
+
+[[entry]]
+id = "GF-385"
+category = "representation_synthesis"
+reason = "Strict-chain Lambert word laws and simple nonnormality in every radix. For b ≥ 2 and every strict divisibility chain beginning at a₁ ≥ 2, the reciprocal Lambert sum has exact computable word frequencies and fails simple normality in the defining radix. The ordinary reciprocal chain limit is atomless, has convergent positive extreme discrepancy strictly below one, and has exact arbitrary-prefix counts and O_L(log N) word-count error. The orbit-law and discrepancy convergence also extend to the stated nonconstant integral polynomial weights on the ruler function."
+
+[[entry]]
+id = "GF-386"
+category = "representation_synthesis"
+reason = "Collapsed Stern and Gould clocks and aligned Kempner limit segments. In the specified base-four modulus-five clock with parity weights, Stern and Gould have limiting discrepancies 7/30 and 1/2. For geometric Kempner clocks in aligned power radices the exact cluster measures are the line segments between consecutive vectors on the eventual finite state cycle."
+
+[[entry]]
+id = "GF-387"
+category = "target_constant"
+reason = "Outward 27-digit reciprocal Fermat discrepancy replay. The common limit D⁻ = D⁺ for the binary reciprocal Fermat constant lies in [0.211806683357029269532497753, 0.211806683357029269532497755]. Exact arithmetic evaluates the residue and prefix enclosure for the corresponding reflected chain."
+
+[[entry]]
+id = "GF-388"
+category = "representation_synthesis"
+reason = "Three infinite families of dyadic Stoneham retention degrees. For every odd radix b ≥ 3, every r ≥ 0 and p in {1103,2089,178481}, rational polynomials of degree 3pʳ evaluated at α(b,2) are normal in radix b. Two cyclic subgroup conditions characterize the required cubic mass nonvanishing throughout the dyadic octave."
+
+[[entry]]
+id = "GF-389"
+category = "representation_synthesis"
+reason = "Finite-cycle rational Markov discrepancy and exact-order disjunctivity. For a rational finite-state radix Markov law whose positive probabilities are at least 1/b and with no deterministic cycle in the positive-probability graph, a finite Bellman certificate gives rational limiting extreme discrepancy. In every radix b ≥ 2 and at each k ≥ 2 there is a computable disjunctive real of exact order k with such a rational discrepancy."
+
+[[entry]]
+id = "GF-390"
+category = "limitation"
+reason = "Irrational Bernoulli discrepancy maximizers and effective enclosures. For rational binary Bernoulli zero-weight 1/2 < p < 1, the unique maximizer of F(x)−x is irrational. It is generated by the slope threshold 4p(1−p). After m maximizing digits, the limiting discrepancy has a rational enclosure of width at most 2⁻ᵐ. Every attaining interval uses an irrational endpoint."
+
+[[entry]]
+id = "GF-391"
+category = "limitation"
+reason = "Borel completeness of binary discrepancy classes. On binary digit space {D⁺ < 1} and {D⁻ > 0} are Σ⁰₂-complete, and K₂ = {D_N → 1} is Π⁰₃-complete under continuous reductions. Computable reductions admit non-eventually-constant outputs. Every strict threshold {D⁺ < c} for 0 < c ≤ 1 is Σ⁰₂-hard."
+
+[[entry]]
+id = "GF-392"
+category = "limitation"
+reason = "Effective limits of discrepancy on valid digit-program indices. On the promise of total binary-output programs, the strict-gap predicates are Σ⁰₂-complete and K₂ is Π⁰₃-complete, with no Σ⁰₃ separator for K₂. No uniform limit computation of D⁺ works on values {2/3,1}, and none of D⁻ works on {0,2/3}."
+
+[[entry]]
+id = "GF-393"
+category = "not_presently_relevant"
+reason = "Replayable arithmetic discovery interfaces and bounded adapters. The shared skill, catalogue and API, Explorer, bounded proof-driven adapters and read-only agent workflow were exercised by the documented finite fixtures. Replay binds checker and input provenance, with unavailable or unevaluated states represented explicitly."
+
+[[entry]]
+id = "GF-394"
+category = "target_constant"
+reason = "Production theta census at a fixed half-period cap. The 2048 odd inputs from 1000001 through 1004095 were enumerated. At half-period cap 200000, 2046 recorded exact tables have order one via the cited transfer, and d = 1001155 and 1001755 were unevaluated in that production census."
+
+[[entry]]
+id = "GF-395"
+category = "transfer_tool"
+reason = "Walsh cancellation for Stoneham and stationary exact-order models. For the binary Stoneham α(2,3), each nonempty fixed width-w Walsh sum through N is O_w(N^(15/16)), with exact odd-mask cancellation on complete rational periods. Reflection, increment clocks and polynomial phases give explicit cancellations and remaining endpoint obstructions."
+
+[[entry]]
+id = "GF-396"
+category = "target_constant"
+reason = "Full-clearance Stoneham zero windows with discrepancy lower bounds. In the Stoneham-type setting of W1-O1, when every prime of bc divides B and λ < gθ, the lower and upper 0ᴸ frequencies are at least ρ and σ for every fixed L, where ρ = (gθ−λ)/((g−1)λ) and σ = (gθ−λ)/((g−1)θ). Hence D⁻ ≥ ρ, D⁺ ≥ σ and simple nonnormality follows if σ > 1/B."
+
+[[entry]]
+id = "GF-397"
+category = "representation_synthesis"
+reason = "Native logarithm rays and nonnormal fixed reset packets. Primary-prime stripping gives exact common-cutoff native logarithm partitions in radices 2 and 3. Every single ray is normal in its defining radix. The ternary smooth remainder on the stated seeds has D⁺ ≤ 5/6. In contrast, each fixed-scale positive reset packet with the specified exact reset and whole-layer gap is nonnormal."
+
+[[entry]]
+id = "GF-398"
+category = "representation_synthesis"
+reason = "Absorbing cuts for positively perturbed factorial sums. If dₙ ≥ n!/2 and all d₂ through d_N divide N! at arbitrarily large N, then Σₙ≥2 1/dₙ is irrational. A computable factorial-minus-indicator example with perturbation set of upper natural density one meets this condition and has factorial-digit one frequency tending to one along selected prefixes."
+
+[[entry]]
+id = "GF-399"
+category = "limitation"
+reason = "Common-bound Weyl differencing cannot improve its supplied saving. For a doubling orbit and lag k, the correlation at frequency h is the shortened Weyl sum at h(2ᵏ−1), up to conjugation. The absolute-value van der Corput substitution of one shared bound ε yields a limiting squared bound ε+(1−ε)/H ≥ ε². The doubling relation itself admits the fixed orbit at zero."
+
+[[entry]]
+id = "GF-400"
+category = "limitation"
+reason = "Transfer mixing does not resolve a prescribed cylinder before its depth. The binary Perron–Frobenius operator halves periodic variation. A uniform density on one depth-N cylinder nevertheless has height 2^(N−n) on its image after n < N steps, giving exact essential sup-norm error 2^(N−n)−1. It becomes uniform at n = N."
+
+[[entry]]
+id = "GF-401"
+category = "limitation"
+reason = "Run-length constraints force only logarithmic transition order. If successive transition positions obey pᵢ₊₁ ≤ νpᵢ+C with ν > 1, then T(N) ≥ log_ν N−O(1). The word with ones only at powers of three satisfies such a bound with ν = 3, has Θ(log N) transitions and has maximal binary upper discrepancy."
