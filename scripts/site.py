@@ -38,11 +38,13 @@ import shutil
 import subprocess
 import sys
 
+import occurrence_benchmarks
 import open_problems
 import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
                         SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
 import site_glossary
+import site_occurrence
 import site_open_problems
 import site_pages
 import site_theme
@@ -501,6 +503,19 @@ def check_glossary_output(out: pathlib.Path, written, base, glossary) -> list:
     return problems
 
 
+def load_occurrence(results):
+    """The validated occurrence benchmark registry. An invalid or missing registry stops the build."""
+    try:
+        data = occurrence_benchmarks.load(portal.ROOT)
+    except (OSError, UnicodeDecodeError, ValueError) as exc:  # missing file or malformed TOML
+        raise SystemExit(f"error: {occurrence_benchmarks.FILE}: cannot be read ({exc})")
+    problems = occurrence_benchmarks.validate(data, occurrence_benchmarks.load_context(
+        portal.ROOT, {r["id"]: r["status"] for r in results}))
+    if problems:
+        raise SystemExit("error: invalid occurrence benchmark registry:\n  " + "\n  ".join(problems))
+    return data
+
+
 def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = False, results=None):
     if results is None:
         results, _ = portal.load_registry()
@@ -530,7 +545,8 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
         copy(figure[mode], portal.ROOT / figure[mode])
     write("index.html", index_page(papers, base, results, figure))
     write("results/index.html", site_pages.results_page(results, base))
-    write("progress/index.html", site_pages.progress_page(results, base))
+    occurrence = load_occurrence(results)
+    write("progress/index.html", site_pages.progress_page(results, base, occurrence))
     write("tools/index.html", site_pages.tools_page(results, base))
     write("framework/index.html", site_pages.framework_page(results, base, figure))
     glossary = site_glossary.load_glossary()
@@ -551,8 +567,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
         portal.ROOT, {r["id"]: r["status"] for r in results}))
     if problems:
         raise SystemExit("error: invalid open-problems registry:\n  " + "\n  ".join(problems))
-    op_html = site_open_problems.open_problems_page(base, op_data, papers)
+    op_html = site_open_problems.open_problems_page(base, op_data, papers, occurrence)
     leaks = open_problems.private_leaks(op_html) + open_problems.private_leaks(site_open_problems.OPEN_PROBLEMS_JS)
+    leaks += open_problems.private_leaks(site_occurrence.section_html(occurrence))
     if leaks:
         raise SystemExit(f"error: private path, host or address in the open-problems page: {leaks}")
     write("open-problems/index.html", op_html)

@@ -6,7 +6,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 45"
+status_as_of = "Phase 46"
 id_prefix = "EOP"
 
 [[problem]]
@@ -375,3 +375,98 @@ registry_ids = ["GF-298", "GF-342", "GF-343", "GF-373", "GF-384", "GF-385", "GF-
 barrier_ids = ["BA-152"]
 manuscripts = ["candidate-l-reciprocal-fermat-v1", "candidate-l-divisibility-chain-v2"]
 notes = ["notes/phase44/w1-wildcard-sonnet.md", "notes/phase43/w1-wildcard-sonnet.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase45/w1-o1-open-problems-sol.md", "papers/candidate-l-divisibility-chain-v2/README.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md"]
+
+[[problem]]
+id = "EOP-13"
+title = "Mahler's question on algebraic numbers in the middle-thirds Cantor set"
+domain = "digit_occurrence"
+statement = "Let C be the middle-thirds Cantor set, the set of real numbers in [0, 1] that have a base-3 expansion using only the digits 0 and 2. Does C contain an irrational algebraic number? Equivalently: is there an irrational algebraic real number whose base-3 expansion uses only the digits 0 and 2?"
+tracker_status = "Posed as a question by Mahler in Some suggestions for further research (1984). No answer is known to this project. The question concerns algebraic numbers in a fractal set and is kept distinct from the normality and transcendence problems for named constants."
+project_status = "Open"
+status_basis = "Mahler 1984 asks the question. Adamczewski and Bugeaud 2007 prove that the expansion of an irrational algebraic number in any integer base is not automatic, which excludes the automatic elements of C but not every expansion with digits in the set 0 and 2. No theorem in the literature found in Phase 46 decides the question in either direction."
+resolved_part = ""
+open_part = "Existence or nonexistence of an irrational algebraic number in C."
+internal_progress = "An elementary reduction, written in the Phase 46 W1-P2 note and not registered as a result: an irrational algebraic number with only finitely many digits 1 in its base-3 expansion gives, after removing a finite ternary prefix and rescaling by a power of 3, an irrational algebraic number in C, and conversely every irrational algebraic element of C has no digit 1. So Mahler's question is the single-digit case of EOP-14 for the digit 1 in base 3. No registered result decides it. BC-01 is a specific algebraic candidate and BF-22 collects the algebraic irrationals of the benchmark. The Phase 45 results for numbers algebraic over a transcendental field do not apply, because every number algebraic over the rationals lies in the starting field."
+internal_evidence = "Open"
+sources = [
+  "K. Mahler, Some suggestions for further research, Bulletin of the Australian Mathematical Society 29 (1984), 101–108",
+  "B. Adamczewski and Y. Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases, Annals of Mathematics 165 (2007), 547–565",
+]
+links = [
+  { label = "Mahler 1984, DOI", url = "https://doi.org/10.1017/S0004972700021316" },
+  { label = "Adamczewski–Bugeaud 2007, DOI", url = "https://doi.org/10.4007/annals.2007.165.547" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, web search of the publisher record and bibliographic listings; the scan of Mahler's text found was partly garbled and was not read in full, so the formulation above is the standard statement of his question and not a quotation"
+bc_ids = ["BC-01"]
+bf_ids = ["BF-22"]
+registry_ids = []
+barrier_ids = []
+manuscripts = []
+notes = ["notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md"]
+
+[[problem]]
+id = "EOP-14"
+title = "Weak Borel digit-occurrence problem for algebraic irrationals"
+domain = "digit_occurrence"
+statement = "Let b ≥ 3 be an integer base and α an irrational real algebraic number. Does every digit 0, 1, …, b − 1 occur infinitely often in the base-b expansion of α? In particular, does each of the digits 0, 1 and 2 occur infinitely often in the ternary expansion of the square root of 2?"
+tracker_status = "Not a named tracker entry. It is the weakest nontrivial consequence of Borel's conjecture that every irrational algebraic number is normal (EOP-07). It is open for every single digit of every specific irrational algebraic number in every base b ≥ 3, as far as this project knows."
+project_status = "Open"
+status_basis = "Borel 1950 and Adamczewski and Bugeaud 2007 concern the full normality problem and the complexity of algebraic expansions; neither decides whether a prescribed digit of a base b ≥ 3 occurs infinitely often. What is elementary is only that at least two distinct digits occur infinitely often in the expansion of any irrational number, and that for b = 2 both digits do. Neither fact decides the problem for b ≥ 3, and the binary case is excluded from the statement for that reason."
+resolved_part = ""
+open_part = "Infinite occurrence of every digit, or of any single prescribed digit, in the base-b expansion of any irrational algebraic number when b ≥ 3, including the square root of 2 in base 3. A counterexample would be an irrational algebraic number whose expansion in some base b ≥ 3 omits a digit from some point on. With EOP-13 this case is the missing-digit case for the digit 1 in base 3."
+internal_progress = "No registered result decides any case. The occurrence benchmark registry records the square root of 2 in bases 2, 3 and 10 with their exact scopes: the binary row rests on irrationality and on Bailey, Borwein, Crandall and Pomerance 2004, and the ternary and decimal rows are open. GF-101 and GF-94 concern numbers algebraic over a transcendental field and do not apply to numbers algebraic over the rationals. BA-36 and BA-48 record barriers for the normality problem of EOP-07. The distinction from EOP-07 is strict: the present problem asks for no frequency at all."
+internal_evidence = "Open"
+sources = [
+  "É. Borel, Sur les chiffres décimaux de la racine carrée de 2 et divers problèmes de probabilités en chaîne, Comptes Rendus de l'Académie des Sciences 230 (1950), 591–593",
+  "B. Adamczewski and Y. Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases, Annals of Mathematics 165 (2007), 547–565",
+  "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518",
+]
+links = [
+  { label = "Adamczewski–Bugeaud 2007, DOI", url = "https://doi.org/10.4007/annals.2007.165.547" },
+  { label = "Bailey–Borwein–Crandall–Pomerance 2004, DOI", url = "https://doi.org/10.5802/jtnb.457" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, literature search and the Phase 45 R4 review of the related entry EOP-07; primary papers not re-read in this phase"
+bc_ids = ["BC-01", "BC-02", "BC-03", "BC-04", "BC-05"]
+bf_ids = ["BF-22"]
+registry_ids = ["GF-94", "GF-101"]
+barrier_ids = ["BA-36", "BA-48"]
+manuscripts = []
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md"]
+
+[[problem]]
+id = "EOP-15"
+title = "Irrationality of the sum of 1/(2^n − 1) over an infinite set of exponents"
+domain = "irrationality"
+statement = "Let A be an infinite set of positive integers. Is the sum over n in A of 1/(2^n − 1) irrational?"
+tracker_status = "Listed as Erdős Problems #257 for every infinite set A, with a Formal Conjectures statement. The tracker page was not read directly in Phase 46, only a mirror and a search listing, and the general case was not reported as resolved there. A mirror records that Erdős proved irrationality when A is the set of all positive integers, and for pairwise coprime A with convergent sum of 1/n; this project did not verify the second statement in a primary source."
+project_status = "Partially resolved"
+status_basis = "Erdős 1948 proves irrationality for A equal to the set of all positive integers, where the sum is the Lambert series of the divisor function. The prime-support case, which the tracker lists separately as #69, is recorded in the Phase 45 W1-O1 audit as a theorem of a 2025 unrefereed preprint of Tao and Teräväinen. Borwein 1991 and 1992 treat related series with perturbed denominators over all n; they were not re-read in Phase 46 and no claim is made that they settle any proper infinite set. The repository proves irrationality only for the divisibility-chain subfamily, in a written proof from the GF-342 denominator identity. The general infinite-set question is undecided in every source examined."
+resolved_part = "Erdős 1948: irrationality of the sum when A is the set of all positive integers. In the repository record, W1-O1 Section 6 gives a written proof of irrationality when A is a strict divisibility chain a_1 < a_2 < … with a_1 ≥ 2 and a_(j+1)/a_j an integer at least 2, using the denominator identity of GF-342. The prime case of a 2025 Tao and Teräväinen preprint is external input, unrefereed, and is not credited to the repository."
+open_part = "Irrationality for an arbitrary infinite set A, in particular for sparse sets without divisibility structure and for restricted supports beyond what the cited sources prove. The divisibility-chain proof and the digit laws of GF-384 and GF-385 do not extend to other sets."
+internal_progress = "GF-342 gives the reflected prefix and the denominator structure of divisibility-chain Lambert sums, with exact word frequencies in the defining radix. GF-384 and GF-385 give kernel-verified and written simple-nonnormality and word-law results for strict chains, with radix 2 as a special case of b ≥ 2. The irrationality of the chain sums follows from the integrality of the scaled partial sums and a tail bound, a Paper proof with no first-in-literature claim, because chains lie in the reciprocal-summable sparse setting. BC-37 is the case of A equal to all positive integers. W1-O1 Section 6 distinguishes the subclass from the factorial denominators of EOP-03 and EOP-04."
+internal_evidence = "Paper proof"
+sources = [
+  "P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66",
+  "P. Erdős and R. L. Graham, Old and new problems and results in combinatorial number theory, Monographies de L'Enseignement Mathématique 28 (1980)",
+  "P. B. Borwein, On the irrationality of the sum of 1/(q^n + r_n), Journal of Number Theory 37 (1991), 253–259",
+  "P. B. Borwein, On the irrationality of certain series, Mathematical Proceedings of the Cambridge Philosophical Society 112 (1992), 141–146",
+  "T. Tao and J. Teräväinen, preprint arXiv:2512.01739 (2025), Theorem 1.3 as recorded in the Phase 45 W1-O1 audit; unrefereed",
+]
+links = [
+  { label = "Erdős Problems, problem 257", url = "https://www.erdosproblems.com/257" },
+  { label = "Formal Conjectures statement for problem 257", url = "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/257.lean" },
+  { label = "Tao–Teräväinen, arXiv:2512.01739", url = "https://arxiv.org/abs/2512.01739" },
+]
+tracker_ids = ["Erdős Problems #257"]
+formal_conjectures = "FormalConjectures/ErdosProblems/257.lean"
+status_checked = "2026-12-04, web search of a mirror of the tracker and of citing papers, and the Phase 45 W1-O1 audit; the tracker page, the Erdős and Erdős–Graham texts and the Borwein papers were not read in this phase, and the attribution of the problem to Erdős and Graham follows the Kovač–Tao discussion"
+bc_ids = ["BC-37"]
+bf_ids = ["BF-15", "BF-18"]
+registry_ids = ["GF-342", "GF-384", "GF-385"]
+barrier_ids = []
+manuscripts = ["candidate-l-divisibility-chain-v2"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md"]

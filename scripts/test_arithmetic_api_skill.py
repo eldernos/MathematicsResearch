@@ -225,7 +225,7 @@ class SharedResearchTests(unittest.TestCase):
         with self.listener() as server:
             status, problems = self.http(server, "/api/v1/problems")
             self.assertEqual(status, 200)
-            self.assertEqual([row["id"] for row in problems["open_problem_registry"]], [f"EOP-{i:02}" for i in range(1, 13)])
+            self.assertEqual([row["id"] for row in problems["open_problem_registry"]], [f"EOP-{i:02}" for i in range(1, 16)])
             eop = next(row for row in problems["open_problem"] if row["id"] == "EOP-01")
             self.assertEqual(eop["missing_hypothesis_counts"], dict.fromkeys(stoneham["result"]["missing_hypotheses"], 1))
             base = "/api/v1/certificates?open_problem="

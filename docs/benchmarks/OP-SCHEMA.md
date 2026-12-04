@@ -27,7 +27,7 @@ Every entry has exactly these keys. Text fields are plain Unicode prose: no back
 | --- | --- | --- |
 | `id` | string | `EOP-NN`, consecutive from `EOP-01`. |
 | `title` | string | A short, unique name of the problem. |
-| `domain` | string | One of `classical_constants`, `stoneham`, `lambert`, `irrationality`, `power_digits`, `continued_fractions`. |
+| `domain` | string | One of `classical_constants`, `stoneham`, `lambert`, `irrationality`, `power_digits`, `continued_fractions`, `digit_occurrence`. |
 | `statement` | string | The exact mathematical question in plain prose, with every object defined. |
 | `tracker_status` | string | What the tracker or the primary source says about the status, in its own terms. |
 | `project_status` | string | One of the six values above. |

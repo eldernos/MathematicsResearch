@@ -1,0 +1,599 @@
+# Occurrence benchmark registry (OB-01, OB-02, ...). Format and checks: docs/benchmarks/OCCURRENCE-SCHEMA.md.
+# Validated by scripts/occurrence_benchmarks.py (run by scripts/portal.py check) and summarized at /progress/ and /open-problems/.
+# Companion to the fixed benchmark: it never edits the 50-constant roster (BC-01 to BC-50) or the 27 arithmetic families
+# (BF-01 to BF-27) and links to them read-only. Identifiers are permanent. A status changes only when a registered result
+# or a named published theorem warrants it, never because of a finite digit computation, a conditional theorem, a heuristic
+# or a cross-model review. Cross-provider AI review is not independent human peer review.
+
+[meta]
+schema_version = 1
+status_as_of = "Phase 46"
+id_prefix = "OB"
+
+[[occurrence]]
+id = "OB-01"
+constant = "√2"
+bc_ids = ["BC-01"]
+bf_ids = ["BF-22"]
+eop_ids = ["EOP-07", "EOP-14"]
+registry_ids = []
+radix = 2
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Power: at least c·N^(1/2) occurrences of the digit 1 among the first N binary digits, for a constant c > 0 (Bailey, Borwein, Crandall and Pomerance 2004). The same bound for the digit 0 follows by applying it to 2 − √2, whose binary expansion is the complement."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "literature"
+source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518"
+evidence = "External input"
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound is the published input. Positive lower frequency is the open Borel-type question."
+
+[[occurrence]]
+id = "OB-02"
+constant = "√2"
+bc_ids = ["BC-01"]
+bf_ids = ["BF-22"]
+eop_ids = ["EOP-07", "EOP-13", "EOP-14"]
+registry_ids = []
+radix = 3
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see the weak Borel problem EOP-14 and, for the digit 1, Mahler's question EOP-13"
+evidence = "Open"
+notes = "This is the central weak Borel case. A digit that occurs only finitely often would place an irrational algebraic number in a shifted and rescaled Cantor set."
+
+[[occurrence]]
+id = "OB-03"
+constant = "√2"
+bc_ids = ["BC-01"]
+bf_ids = ["BF-22"]
+eop_ids = ["EOP-07", "EOP-14"]
+registry_ids = []
+radix = 10
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; Borel 1950 asked about the decimal digits of √2"
+evidence = "Open"
+notes = "Borel's 1950 question concerns the decimal digits of the square root of 2. No prescribed decimal digit is known to occur infinitely often."
+
+[[occurrence]]
+id = "OB-04"
+constant = "√2"
+bc_ids = ["BC-01"]
+bf_ids = ["BF-22"]
+eop_ids = ["EOP-07"]
+registry_ids = []
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open. No lower bound on the number of occurrences of a prescribed word is known beyond what irrationality gives."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "open"
+source = "No theorem known; Adamczewski and Bugeaud 2007 exclude only automatic expansions"
+evidence = "Open"
+notes = "Disjunctivity of the binary expansion of √2 is open, and so is every stronger recurrence statement."
+
+[[occurrence]]
+id = "OB-05"
+constant = "π"
+bc_ids = ["BC-08"]
+bf_ids = ["BF-24"]
+eop_ids = ["EOP-09"]
+registry_ids = []
+radix = 2
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from a finite irrationality exponent of π (Zeilberger and Zudilin 2020)."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "literature"
+source = "D. Zeilberger and W. Zudilin, The irrationality measure of π is at most 7.103205334137…, Moscow Journal of Combinatorics and Number Theory 9 (2020), 407–419"
+evidence = "External input"
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count is the published input, not a repository result. Positive lower frequency of a binary digit of π is open."
+
+[[occurrence]]
+id = "OB-06"
+constant = "π"
+bc_ids = ["BC-08"]
+bf_ids = ["BF-24"]
+eop_ids = ["EOP-09"]
+registry_ids = []
+radix = 3
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-09"
+evidence = "Open"
+notes = "No prescribed digit of π is known to occur infinitely often in base 3."
+
+[[occurrence]]
+id = "OB-07"
+constant = "π"
+bc_ids = ["BC-08"]
+bf_ids = ["BF-24"]
+eop_ids = ["EOP-09"]
+registry_ids = []
+radix = 4
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-09"
+evidence = "Open"
+notes = "No prescribed digit of π is known to occur infinitely often in base 4."
+
+[[occurrence]]
+id = "OB-08"
+constant = "π"
+bc_ids = ["BC-08"]
+bf_ids = ["BF-24"]
+eop_ids = ["EOP-09"]
+registry_ids = []
+radix = 10
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-09"
+evidence = "Open"
+notes = "No prescribed digit of π is known to occur infinitely often in base 10."
+
+[[occurrence]]
+id = "OB-09"
+constant = "π"
+bc_ids = ["BC-08"]
+bf_ids = ["BF-24"]
+eop_ids = ["EOP-09"]
+registry_ids = []
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open. No lower bound on the number of occurrences of a prescribed word is known beyond what irrationality gives."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "open"
+source = "No theorem known; see EOP-09"
+evidence = "Open"
+notes = "Disjunctivity of the binary expansion of π is open."
+
+[[occurrence]]
+id = "OB-10"
+constant = "ln 2"
+bc_ids = ["BC-09"]
+bf_ids = ["BF-23"]
+eop_ids = ["EOP-08"]
+registry_ids = ["CC-05"]
+radix = 2
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Logarithmic: among the first N positions there are at least ⌊log₃₄ N⌋ − K binary digit transitions of ln 2, for an integer K (CC-05). Transitions alternate between 0 to 1 and 1 to 0, so each binary digit occurs at least (⌊log₃₄ N⌋ − K − 1)/2 times."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open: CC-05 puts a transition in every sufficiently late window [n, 34n), which is a geometric gap bound for transitions and not for a prescribed digit."
+alignment_scope = "individual-digit"
+strength_class = "repository"
+source = "CC-05, a kernel-verified logarithmic transition count for ln 2"
+evidence = "Kernel-verified"
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The registered result is the logarithmic count, which is a count and not a positive lower frequency."
+
+[[occurrence]]
+id = "OB-11"
+constant = "ln 2"
+bc_ids = ["BC-09"]
+bf_ids = ["BF-23"]
+eop_ids = ["EOP-08"]
+registry_ids = []
+radix = 3
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-08"
+evidence = "Open"
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 3. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer."
+
+[[occurrence]]
+id = "OB-12"
+constant = "ln 2"
+bc_ids = ["BC-09"]
+bf_ids = ["BF-23"]
+eop_ids = ["EOP-08"]
+registry_ids = []
+radix = 4
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-08"
+evidence = "Open"
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer."
+
+[[occurrence]]
+id = "OB-13"
+constant = "ln 2"
+bc_ids = ["BC-09"]
+bf_ids = ["BF-23"]
+eop_ids = ["EOP-08"]
+registry_ids = []
+radix = 10
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-08"
+evidence = "Open"
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 10. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer."
+
+[[occurrence]]
+id = "OB-14"
+constant = "ln 2"
+bc_ids = ["BC-09"]
+bf_ids = ["BF-23"]
+eop_ids = ["EOP-08"]
+registry_ids = []
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open. No lower bound on the number of occurrences of a prescribed word is known beyond what irrationality gives."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "open"
+source = "No theorem known; see EOP-08"
+evidence = "Open"
+notes = "Disjunctivity of the binary expansion of ln 2 is open."
+
+[[occurrence]]
+id = "OB-15"
+constant = "e"
+bc_ids = ["BC-16"]
+bf_ids = []
+eop_ids = ["EOP-10"]
+registry_ids = []
+radix = 2
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e, which the continued fraction of e (Euler 1744) gives."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "literature"
+source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137"
+evidence = "External input"
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count is the published input, not a repository result."
+
+[[occurrence]]
+id = "OB-16"
+constant = "e"
+bc_ids = ["BC-16"]
+bf_ids = []
+eop_ids = ["EOP-10"]
+registry_ids = []
+radix = 3
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-10"
+evidence = "Open"
+notes = "No prescribed digit of e is known to occur infinitely often in base 3."
+
+[[occurrence]]
+id = "OB-17"
+constant = "e"
+bc_ids = ["BC-16"]
+bf_ids = []
+eop_ids = ["EOP-10"]
+registry_ids = []
+radix = 4
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-10"
+evidence = "Open"
+notes = "No prescribed digit of e is known to occur infinitely often in base 4."
+
+[[occurrence]]
+id = "OB-18"
+constant = "e"
+bc_ids = ["BC-16"]
+bf_ids = []
+eop_ids = ["EOP-10"]
+registry_ids = []
+radix = 10
+target_kind = "every_digit"
+target = "every digit"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "open"
+source = "No theorem known; see EOP-10"
+evidence = "Open"
+notes = "No prescribed digit of e is known to occur infinitely often in base 10."
+
+[[occurrence]]
+id = "OB-19"
+constant = "e"
+bc_ids = ["BC-16"]
+bf_ids = []
+eop_ids = ["EOP-10"]
+registry_ids = []
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open. No lower bound on the number of occurrences of a prescribed word is known beyond what irrationality gives."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "open"
+source = "No theorem known; see EOP-10"
+evidence = "Open"
+notes = "Disjunctivity of the binary expansion of e is open."
+
+[[occurrence]]
+id = "OB-20"
+constant = "α₂,₃"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-01", "EOP-02"]
+registry_ids = ["ST-01", "ST-08", "ST-11"]
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: every word of length L occurs with limiting frequency 2^(−L), so the number of occurrences among the first N digits is asymptotic to N·2^(−L)."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Proved"
+gap_bounds = "Open. Normality gives no gap bound by itself."
+alignment_scope = "overlapping"
+strength_class = "repository"
+source = "ST-01, ST-08 and ST-11 (kernel-verified normality in the construction radix); Stoneham 1973 and Bailey and Crandall 2002"
+evidence = "Kernel-verified"
+notes = "Control constant of the fixed roster: normality in base 2 was known before this project."
+
+[[occurrence]]
+id = "OB-21"
+constant = "α₂,₃"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-01"]
+registry_ids = ["ST-10", "GF-363", "GF-364"]
+radix = 3
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for the occurrence of a prescribed word. ST-10 proves that the number of distinct ternary words of each length grows faster than linearly in the length, which counts distinct words and not occurrences."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "open"
+source = "No theorem known; Bailey and Borwein 2012, Example 1, ask for ternary normality"
+evidence = "Open"
+notes = "Ternary normality of the binary Stoneham number is the open problem EOP-01. GF-364 reduces strict upper discrepancy to two pair-frequency lower bounds, which are open."
+
+[[occurrence]]
+id = "OB-22"
+constant = "α₂,₃"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-02"]
+registry_ids = ["GF-396"]
+radix = 6
+target_kind = "digit"
+target = "0"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: the lower frequency of every word 0^L, hence of the digit 0, is at least ρ = (3θ − 1)/2 with θ = log₆ 2, which is at least 0.0802 (GF-396)."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "individual-digit"
+strength_class = "repository"
+source = "GF-396, a written proof for full-clearance Stoneham zero windows"
+evidence = "Paper proof"
+notes = "The upper frequency of the digit 0 is at least about 0.2075, above 1/6, so the base-6 expansion is not simply normal, in agreement with Bailey and Borwein 2012. Whether the frequency of the digit 0 exists is open."
+
+[[occurrence]]
+id = "OB-23"
+constant = "α₂,₃"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-02"]
+registry_ids = []
+radix = 6
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Open"
+strongest_lower_count = "Open for every word other than the zero words 0^L. The base-6 expansion is known to be nonnormal, which excludes the uniform frequency 6^(−L) for the word 0^L but does not decide the occurrence of other words."
+positive_lower_frequency = "Open"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "open"
+source = "No theorem known for the other words; Bailey and Borwein 2012 prove nonnormality in base 6"
+evidence = "Open"
+notes = "The row for the digit 0 records the one proved positive lower frequency in this radix."
+
+[[occurrence]]
+id = "OB-24"
+constant = "α₂,₃"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-02"]
+registry_ids = ["GF-365"]
+radix = 20
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: each word of length L has lower frequency at least ρ·20^(−L), for a constant ρ > 0 given by (gθ − λ)/((g − 1)λ) with g = 3 (GF-365 at B = 5·2^p, p = 2)."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "repository"
+source = "GF-365, a written proof of power-saving discrepancy in cross-radix Stoneham windows"
+evidence = "Paper proof"
+notes = "GF-365 also gives the strict upper discrepancy D⁺ ≤ (3/2)·log_B 5 < 1 in this radix. Normality in this radix is open."
+
+[[occurrence]]
+id = "OB-25"
+constant = "α₂,₃"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-02"]
+registry_ids = ["GF-365"]
+radix = 40
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: each word of length L has lower frequency at least ρ·40^(−L), for a constant ρ > 0 given by (gθ − λ)/((g − 1)λ) with g = 3 (GF-365 at B = 5·2^p, p = 3)."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "repository"
+source = "GF-365, a written proof of power-saving discrepancy in cross-radix Stoneham windows"
+evidence = "Paper proof"
+notes = "GF-365 also gives the strict upper discrepancy D⁺ ≤ (3/2)·log_B 5 < 1 in this radix. Normality in this radix is open."
+
+[[occurrence]]
+id = "OB-26"
+constant = "α₃,₅"
+bc_ids = []
+bf_ids = ["BF-01"]
+eop_ids = ["EOP-02"]
+registry_ids = ["GF-365"]
+radix = 6
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: each base-6 word of length L has lower frequency at least ρ·6^(−L), for a constant ρ > 0 given by (gθ − λ)/((g − 1)λ) with g = 5 (GF-365)."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Open"
+gap_bounds = "Open"
+alignment_scope = "overlapping"
+strength_class = "repository"
+source = "GF-365, a written proof of power-saving discrepancy in cross-radix Stoneham windows"
+evidence = "Paper proof"
+notes = "GF-365 also gives the strict upper discrepancy D⁺ ≤ (5/4)·log₆ 2 < 1/2 for α₃,₅ in base 6. Normality in base 6 is open."
+
+[[occurrence]]
+id = "OB-27"
+constant = "Erdős–Borwein constant E(2)"
+bc_ids = ["BC-37"]
+bf_ids = ["BF-18"]
+eop_ids = ["EOP-06", "EOP-15"]
+registry_ids = ["GF-134"]
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: every fixed word has positive lower frequency in radix 2 (GF-134). A separate 2026 external Lean release proves infinite occurrence of each word with a much weaker count."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Open"
+gap_bounds = "Windows: complete occurrences of every fixed word in every moving window of length H with N^α ≤ H ≤ N for fixed 7/12 < α ≤ 1 (GF-134). Bounded gaps are open."
+alignment_scope = "overlapping"
+strength_class = "repository"
+source = "GF-134 (a Lean-supported paper proof) and Captain Sude 2026, an external release not rerun here"
+evidence = "Lean-supported paper proof"
+notes = "Binary normality and the exact digit frequency of E(2) are open (EOP-06). The external release is External input and is not counted as a repository result."
+
+[[occurrence]]
+id = "OB-28"
+constant = "Reciprocal Fermat constant F"
+bc_ids = []
+bf_ids = ["BF-15", "BF-27"]
+eop_ids = ["EOP-12"]
+registry_ids = ["GF-298", "GF-342"]
+radix = 2
+target_kind = "every_word"
+target = "every finite word"
+known_infinite_occurrence = "Proved"
+strongest_lower_count = "Linear: every finite word has a positive limiting frequency (GF-298). The ones frequency of F is approximately 0.46298925356543373, so F is simply nonnormal."
+positive_lower_frequency = "Proved"
+exact_limiting_frequency = "Proved"
+gap_bounds = "Geometric: after any position N a given word of length L occurs by a position at most a constant depending on L times N + L (GF-298 level counter). Bounded gaps are not claimed."
+alignment_scope = "overlapping"
+strength_class = "repository"
+source = "GF-298, a written proof, with Golomb 1963 for the arithmetic of F and the Sude release v1.0.0 as external input"
+evidence = "Paper proof"
+notes = "The exact limiting word laws are those of the reflected Fermat orbit. The frequencies are not uniform, so this row records exact nonuniform laws and not normality."

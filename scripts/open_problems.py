@@ -88,6 +88,7 @@ DOMAINS = {
     "irrationality": "Irrationality and Ahmes series",
     "power_digits": "Digits of integer powers",
     "continued_fractions": "Continued fractions and bounded type",
+    "digit_occurrence": "Digit occurrence and Cantor sets",
 }
 FIELDS = (
     "id", "title", "domain", "statement", "tracker_status", "project_status", "status_basis", "resolved_part",

@@ -1313,6 +1313,14 @@ def check_open_problems(ids, errors):
     open_problems.check_into(errors, {rid: r["status"] for rid, r in ids.items()}, ROOT)
 
 
+def check_occurrence_benchmarks(ids, errors):
+    """Validate docs/benchmarks/occurrence-benchmarks.toml (the occurrence benchmark registry) against the roster, the
+    families, the open-problems registry and the result registry. Format: docs/benchmarks/OCCURRENCE-SCHEMA.md."""
+    import occurrence_benchmarks  # imported here: it reads only repository files and never imports portal
+
+    occurrence_benchmarks.check_into(errors, {rid: r["status"] for rid, r in ids.items()}, ROOT)
+
+
 # ---------------------------------------------------------------------------
 # build
 
@@ -1668,6 +1676,7 @@ def cmd_check(args):
     ids = check_registry(errors, warnings)
     check_benchmarks(ids, errors)
     check_open_problems(ids, errors)
+    check_occurrence_benchmarks(ids, errors)
     check_id_mentions(ids, errors)
     check_topics(errors)
     check_papers(ids, errors, warnings, args.strict)

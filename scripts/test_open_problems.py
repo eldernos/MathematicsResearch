@@ -25,7 +25,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_initial_portfolio_is_complete_and_consecutive(self):
         problems = DATA["problem"]
-        self.assertGreaterEqual(len(problems), 12)
+        self.assertGreaterEqual(len(problems), 15)
         self.assertEqual([e["id"] for e in problems], [f"EOP-{i:02d}" for i in range(1, len(problems) + 1)])
         text = " ".join(e["title"] + " " + e["statement"] + " " + " ".join(e["tracker_ids"]) for e in problems)
         for needle in ("Stoneham", "Erdős Problems #68", "Erdős Problems #264", "Erdős Problems #406", "Erdős–Borwein",
@@ -456,6 +456,70 @@ class DocumentationTests(unittest.TestCase):
         for m in portal.ID_RE.finditer(text):
             self.assertIn(m.group(0), reg)
         self.assertIsNone(re.search(r"(?<![A-Z])OP-\d", text.replace("`OP`", "")))
+
+
+class Phase46ExpansionTests(unittest.TestCase):
+    """EOP-13 to EOP-15 (Phase 46): Mahler's Cantor-set question, the weak Borel occurrence problem, Erdős #257."""
+
+    def by_id(self, eid):
+        return next(e for e in DATA["problem"] if e["id"] == eid)
+
+    def test_original_twelve_entries_are_retained_and_three_added(self):
+        ids = [e["id"] for e in DATA["problem"]]
+        self.assertEqual(ids, [f"EOP-{i:02d}" for i in range(1, 16)])
+        self.assertEqual(len(DATA["problem"]), 15)
+
+    def test_mahler_cantor_set_entry(self):
+        e = self.by_id("EOP-13")
+        self.assertIn("Cantor", e["title"])
+        self.assertEqual(e["project_status"], "Open")
+        self.assertTrue(any("Mahler" in s and "1984" in s and "Bulletin of the Australian Mathematical Society 29" in s
+                            for s in e["sources"]))
+        self.assertIn("irrational algebraic", e["statement"])
+        self.assertEqual(e["domain"], "digit_occurrence")
+        # Kept distinct from transcendental constants: no roster constant other than the algebraic candidate is linked.
+        self.assertEqual(e["bc_ids"], ["BC-01"])
+        self.assertEqual(e["resolved_part"], "")
+
+    def test_weak_borel_entry_is_distinct_from_full_normality(self):
+        e = self.by_id("EOP-14")
+        self.assertEqual(e["project_status"], "Open")
+        self.assertIn("b ≥ 3", e["statement"])
+        self.assertIn("EOP-07", e["tracker_status"])
+        self.assertIn("asks for no frequency", e["internal_progress"])
+        self.assertTrue(any("Borel" in s and "1950" in s for s in e["sources"]))
+        self.assertTrue(any("Adamczewski" in s and "2007" in s for s in e["sources"]))
+        self.assertEqual(e["resolved_part"], "")
+
+    def test_erdos_257_entry(self):
+        e = self.by_id("EOP-15")
+        self.assertEqual(e["tracker_ids"], ["Erdős Problems #257"])
+        self.assertIn("https://www.erdosproblems.com/257", [lk["url"] for lk in e["links"]])
+        self.assertEqual(e["formal_conjectures"], "FormalConjectures/ErdosProblems/257.lean")
+        self.assertEqual(e["project_status"], "Partially resolved")
+        for rid in ("GF-342", "GF-384", "GF-385"):
+            self.assertIn(rid, e["registry_ids"])
+        self.assertTrue(any("Erdős" in s and "1948" in s for s in e["sources"]))
+        self.assertTrue(any("Borwein" in s and "1991" in s for s in e["sources"]))
+        self.assertTrue(any("Borwein" in s and "1992" in s for s in e["sources"]))
+        self.assertTrue(any("Erdős and R. L. Graham" in s and "1980" in s for s in e["sources"]))
+        self.assertIn("not credited to the repository", e["resolved_part"])
+
+    def test_general_question_is_not_claimed_resolved(self):
+        e = self.by_id("EOP-15")
+        self.assertTrue(e["open_part"].startswith("Irrationality for an arbitrary infinite set"))
+        self.assertNotIn("Resolved", e["project_status"])
+
+    def test_new_entries_are_public(self):
+        for eid in ("EOP-13", "EOP-14", "EOP-15"):
+            e = self.by_id(eid)
+            for k in ("statement", "tracker_status", "status_basis", "internal_progress", "status_checked"):
+                self.assertEqual(op.private_leaks(e[k]), [], (eid, k))
+                self.assertIsNone(op.BAD_CHAR_RE.search(e[k]), (eid, k))
+
+    def test_new_domain_is_listed(self):
+        self.assertIn("digit_occurrence", op.DOMAINS)
+        self.assertEqual(op.summary(DATA)["by_domain"]["digit_occurrence"], 2)
 
 
 if __name__ == "__main__":

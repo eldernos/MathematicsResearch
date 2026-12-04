@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import open_problems
 import portal
+import site_occurrence
 from site_theme import REPO, SITE_TITLE, ev, ev_key, esc, link, page, repo_link, result_link, SOURCE_REF
 
 EVIDENCE_KEY = {
@@ -166,14 +167,17 @@ def controls(problems) -> str:
 <noscript><p class="small">Filters need JavaScript. The overview table and every problem card below work without it.</p></noscript>"""
 
 
-def open_problems_page(base: str, problems_data: dict, papers=()) -> str:
+def open_problems_page(base: str, problems_data: dict, papers=(), occurrence=None) -> str:
     problems = problems_data["problem"]
     meta = problems_data["meta"]
     counts = open_problems.summary(problems_data)["by_status"]
     current_slugs = {portal.dir_name(p["dir"]) for p in papers if p.get("current")}
     n_open = counts["Open"]
     cards = "".join(card(e, current_slugs) for e in problems)
-    toc = [("how", "How to read the registry"), ("problems", "The problems"), ("rules", "Status rules and sources")]
+    toc = [("how", "How to read the registry"), ("problems", "The problems"),
+           *([("occurrence", "Occurrence benchmarks")] if occurrence else []), ("rules", "Status rules and sources")]
+    occurrence_html = (f'''<h2 id="occurrence">Occurrence benchmarks</h2>
+{site_occurrence.pointer_html(occurrence)}''' if occurrence else "")
     body = f"""
 <h1>{esc(PAGE_TITLE)}</h1>
 <p class="lede">Named problems that are documented outside this repository, with the status of each one kept apart from what this repository has proved.</p>
@@ -191,6 +195,8 @@ def open_problems_page(base: str, problems_data: dict, papers=()) -> str:
 {controls(problems)}
 {overview_table(problems)}
 {cards}
+
+{occurrence_html}
 
 <h2 id="rules">Status rules and sources</h2>
 <p>The source hierarchy is fixed. A card first names primary published sources, each with a year, then the external tracker identifier and its status in the tracker's own terms, then the exact statement, and only then this repository's results. A formal-statement reference points into the <a href="{FORMAL_CONJECTURES_REPO}">Formal Conjectures</a> library when an entry there exists. Where the tracker page itself was not read, the card says so.</p>

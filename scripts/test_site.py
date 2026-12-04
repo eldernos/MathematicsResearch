@@ -508,13 +508,40 @@ class GlossaryTests(unittest.TestCase):
             self.assertIn("stablished", text, slug)
             self.assertIn(f'id="term-{slug}"', self.page, slug)
 
+    def test_phase46_occurrence_terms_are_defined_and_cross_linked(self):
+        """The nine Phase 46 P2 terms: eight new entries and the existing disjunctive entry, enriched and not duplicated."""
+        by_slug = {t["slug"]: t for t in self.data["term"]}
+        project_specific = {"uniform-component-coverage", "formal-proof-coverage"}
+        new = ["full-alphabet-recurrence", "word-recurrence", "lower-and-upper-word-frequency", "quantitative-occurrence",
+               "syndetic-occurrence", "missing-digit-and-forbidden-word-sets", "uniform-component-coverage",
+               "formal-proof-coverage"]
+        for slug in new:
+            self.assertIn(slug, by_slug)
+            self.assertIn(f'id="term-{slug}"', self.page, slug)
+        for slug in project_specific:
+            text = by_slug[slug]["definition"] + " " + by_slug[slug]["distinction"]
+            self.assertIn("Project-specific", text, slug)
+            self.assertIn("stablished", text, slug)
+        self.assertEqual([t["slug"] for t in self.data["term"]].count("disjunctive"), 1)
+        for slug in ("word-recurrence", "full-alphabet-recurrence", "syndetic-occurrence",
+                     "missing-digit-and-forbidden-word-sets"):
+            self.assertIn(slug, by_slug["disjunctive"]["related"])
+        for slug, t in by_slug.items():
+            for r in t.get("related", []):
+                self.assertIn(r, by_slug, f"{slug} -> {r}")
+        text = " ".join(t["definition"] + t["distinction"] for t in self.data["term"] if t["slug"] in new)
+        self.assertIn("not independent human", by_slug["formal-proof-coverage"]["distinction"])
+        self.assertNotIn("\\", text)
+
     # -- source and validation
     def test_source_parses_and_is_valid(self):
         self.assertEqual(self.g.validate_glossary(self.data, self.results), [])
         terms = self.data["term"]
         self.assertGreaterEqual(len(terms), 55)
-        self.assertLessEqual(len(terms), 90)
-        self.assertEqual(len(terms), 85)  # Phase 44: 75 entries plus ten (nine new Campaign XII P5 terms and increment-doubling-word)
+        self.assertLessEqual(len(terms), 100)
+        # Phase 44: 75 entries plus ten (nine new Campaign XII P5 terms and increment-doubling-word); Phase 46 adds eight
+        # occurrence terms (the ninth, disjunctivity, was already present and is enriched, not duplicated).
+        self.assertEqual(len(terms), 93)
         self.assertEqual(len({t["slug"] for t in terms}), len(terms))
         self.assertEqual([g["key"] for g in self.data["group"]],
                          ["representation", "grouping", "digits", "distribution", "verification"])
@@ -868,6 +895,46 @@ class OpenProblemsPageTests(unittest.TestCase):
                 if pat.pattern == r"\bhail\b" and rel not in ("open-problems/index.html", "open-problems.js"):
                     continue  # the glossary defines the public term "Hail verification gate"; the registry never names the host
                 self.assertIsNone(pat.search(text), f"{rel}: {pat.pattern} matches {pat.search(text) and pat.search(text).group(0)!r}")
+
+    def test_occurrence_benchmark_section_is_public_and_accessible(self):
+        import occurrence_benchmarks
+        data = occurrence_benchmarks.load()
+        progress = self.texts["progress/index.html"]
+        self.assertIn('<h2 id="occurrence">Occurrence benchmarks</h2>', progress)
+        self.assertIn('<h2 id="occurrence">Occurrence benchmarks</h2>', self.page)
+        self.assertIn(f'The occurrence benchmark records {len(data["occurrence"])} rows', progress)
+        self.assertIn('role="region" aria-label="Occurrence benchmark rows" tabindex="0"', progress)
+        for e in data["occurrence"]:
+            self.assertIn(f'id="{e["id"].lower()}"', progress)
+            self.assertIn(f'<th scope="row">{e["id"]}</th>', progress)
+        # every status is also written as text, and the evidence labels are the site's own
+        for word in ("Proved", "Open"):
+            self.assertIn(f">{word}</td>", progress)
+        for label in ("Kernel-verified", "Paper proof", "External input"):
+            self.assertIn(label, progress)
+        self.assertIn("never overwrites a stronger normality or discrepancy classification", progress)
+        self.assertIn("not independent human peer review", progress)
+        self.assertIn('<a href="../progress/index.html#occurrence">', self.page)
+        c = parse(progress)
+        self.assertEqual(c.errors, [])
+        self.assertEqual(c.stack, [])
+        ids = set(re.findall(r'\sid="([^"]+)"', progress))
+        for frag in re.findall(r'href="#([^"]+)"', progress):
+            self.assertIn(frag, ids, frag)
+        self.assertEqual(len(ids), len(re.findall(r'\sid="([^"]+)"', progress)))
+        # strict public/private separation of the new surfaces and of their source
+        self.assertPublic("progress/index.html", progress)
+        raw = (research_site.ROOT / occurrence_benchmarks.FILE).read_text(encoding="utf-8")
+        self.assertPublic(occurrence_benchmarks.FILE, raw)
+        schema = (research_site.ROOT / occurrence_benchmarks.SCHEMA_FILE).read_text(encoding="utf-8")
+        self.assertPublic(occurrence_benchmarks.SCHEMA_FILE, schema)
+
+    def test_new_external_problems_are_rendered(self):
+        for eid in ("EOP-13", "EOP-14", "EOP-15"):
+            self.assertIn(f'id="{eid.lower()}"', self.page)
+        self.assertIn("https://www.erdosproblems.com/257", self.page)
+        self.assertIn("Digit occurrence and Cantor sets", self.page)
+        self.assertIn('<option value="digit_occurrence">Digit occurrence and Cantor sets</option>', self.page)
 
     def test_the_registry_source_has_no_private_references(self):
         raw = (research_site.ROOT / open_problems.FILE).read_text(encoding="utf-8")

@@ -2,6 +2,10 @@
 
 This page lists what the repository has **not** proved, with the strongest partial results and where they stop. A result that bounds discrepancy, certifies part of an orbit or checks a finite range is listed with its exact scope.
 
+## Phase 46 additions to the external registry
+
+The [external registry](benchmarks/open-problems.toml) now has fifteen entries. EOP-13 records Mahler's question on irrational algebraic numbers in the middle-thirds Cantor set, EOP-14 the weak Borel problem on infinite occurrence of every digit for irrational algebraic numbers in a base b ≥ 3, and EOP-15 Erdős Problems #257 on the sum of 1/(2ⁿ − 1) over an infinite set of exponents. All three are kept apart from the transcendence and normality problems for named constants. EOP-13 and EOP-14 are open. EOP-15 is partially resolved by Erdős's 1948 theorem for all positive integers, with the divisibility-chain subclass proved in the repository, and the general infinite-set question is open. The separate [occurrence benchmark registry](benchmarks/occurrence-benchmarks.toml) records, for a constant, a radix and a target, infinite occurrence, the strongest lower count, positive lower frequency, an exact limiting frequency and gap bounds, without changing the fixed roster. Its [format](benchmarks/OCCURRENCE-SCHEMA.md) states the checks. Cross-provider AI review is not independent human peer review.
+
 ## Phase 45 open problems and proved limitations
 
 The [EOP-01–EOP-12 registry](benchmarks/open-problems.toml) gives the original propositions, source basis, published and internal evidence, and remaining parts. No problem moved to a resolved status. The [Phase 45 checkpoint](../notes/phase45/README.md) records all results and limitations. Cross-provider AI review is not independent human peer review.
