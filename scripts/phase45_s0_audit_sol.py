@@ -689,9 +689,11 @@ def assigned_values(path):
 def audit_engine():
     discovery = assigned_values('scripts/arithmetic_engine/discovery.py')
     adapters = assigned_values('scripts/arithmetic_engine/math_adapters.py')
+    phase45 = assigned_values('scripts/arithmetic_engine/phase45_adapters.py')
     scopes = {name: {ast.literal_eval(key) for key in values.keys} for name, values in (
         ('PHASE42_SCOPE', discovery['PHASE42_SCOPE']), ('PHASE43_ADAPTERS', adapters['PHASE43_ADAPTERS']),
-        ('PHASE44_ADAPTERS', discovery['PHASE44_ADAPTERS']))}
+        ('PHASE44_ADAPTERS', discovery['PHASE44_ADAPTERS']),
+        ('PHASE45_ADAPTERS', phase45['PHASE45_ADAPTERS']))}
     names = set()
     for key, value in zip(adapters['CHECKERS'].keys, adapters['CHECKERS'].values):
         if key is None:
@@ -701,8 +703,12 @@ def audit_engine():
             names.add(ast.literal_eval(adapters[key.id] if isinstance(key, ast.Name) else key))
     capability_keys = {ast.literal_eval(adapters[key.id] if isinstance(key, ast.Name) else key)
                        for key in adapters['CAPABILITIES'].keys} | set.union(*scopes.values())
-    assert len(names) == 34 and capability_keys - names == {'approximation-family'}
-    assert len(capability_keys) == 35 and names <= capability_keys
+    phase44_names = names - scopes['PHASE45_ADAPTERS']
+    phase44_caps = capability_keys - scopes['PHASE45_ADAPTERS']
+    assert len(phase44_names) == 34 and phase44_caps - phase44_names == {'approximation-family'}
+    assert len(phase44_caps) == 35 and phase44_names <= phase44_caps
+    assert len(scopes['PHASE45_ADAPTERS']) == 6 and len(names) == 40 and len(capability_keys) == 41
+    assert capability_keys - names == {'approximation-family'} and names <= capability_keys
     def reject_inexact(token):
         raise ValueError(f'inexact scalar in receipt: {token}')
     receipt = json.loads(read('notes/phase44/theta-extension-receipt.json'),
