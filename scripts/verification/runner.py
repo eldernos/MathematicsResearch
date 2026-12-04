@@ -31,6 +31,11 @@ def validate_axiom_output(output: str, *, mode: str | None = None) -> None:
     public = re.search(r"^Auditing (\d+) public declarations\.$", messages, re.MULTILINE)
     private = re.search(r"^Auditing (\d+) private or internal ArithmeticOptimization declarations\.$",
                         messages, re.MULTILINE)
+    extra_private = re.findall(
+        r"^[A-Za-z0-9_]+ has \d+ public declarations and (\d+) private or internal declarations\.$",
+        messages,
+        re.MULTILINE,
+    )
     swept = 0
     parsed_dependencies = 0
     for match in _AXIOM_LIST.finditer(messages):
@@ -44,7 +49,11 @@ def validate_axiom_output(output: str, *, mode: str | None = None) -> None:
     if parsed_dependencies != messages.count("depends on"):
         raise ValueError("unparsed 'depends on' line in Lean audit output")
     if mode == "axioms-full":
-        expected = int(public[1]) + int(private[1]) if public and private and int(public[1]) else None
+        expected = (
+            int(public[1]) + int(private[1]) + sum(int(count) for count in extra_private)
+            if public and private and int(public[1])
+            else None
+        )
         if swept != expected:
             raise ValueError(f"full axiom audit did not report a complete sweep (expected={expected}, found={swept})")
     if mode == "axioms-targeted":
