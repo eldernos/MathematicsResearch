@@ -109,7 +109,7 @@ import phase44_wildcard_sonnet as reflection
 from research_tools import audit_zero_float
 from arithmetic_engine.cli import execution_hash
 from arithmetic_engine.dashboard import MultiDashboard, dashboard_options, make_handler, serve_dashboard
-from arithmetic_engine.discovery import PHASE44_ADAPTERS
+from arithmetic_engine.discovery import PHASE44_ADAPTERS, PHASE45_ADAPTERS
 from arithmetic_engine.log_nullspace import chamber_schedules
 from arithmetic_engine.math_adapters import CAPABILITIES, CHECKERS
 from arithmetic_engine.phase44 import polynomial_phase
@@ -159,6 +159,7 @@ class Phase44Tests(unittest.TestCase):
             "phase44_balance": {"arithmetic_balance", "finite_family"}, "log_nullspace": {"linear_exclusion"},
             "phase44_wave2": {"divisibility_chain_reflection", "gould_discrepancy", "kempner_multiradix_order",
                               "taylor_transition_recurrence"},
+            "phase45_adapters": {"PHASE45_ADAPTERS"},
             "phase43_automata_discrepancy_gemini": {"PureRadicalElem", "classify_euler_poly_ops",
                                                   "rth_power_free_decomp", "v_p", "waiting_probabilities"},
             "phase43_intrinsic_transfer_sol": {"FAMILIES", "SLOPES", "TWELVE", "bc24", "depth", "floor",
@@ -537,7 +538,8 @@ class Phase44Tests(unittest.TestCase):
             self.certificate(adapter, dict(start=10, stop=9))
 
     def test_wave2_receipts_reject_changed_witnesses(self):
-        self.assertEqual((len(CAPABILITIES), len(CHECKERS)), (35, 34))
+        self.assertEqual((len(CAPABILITIES.keys() - PHASE45_ADAPTERS.keys()),
+                          len(CHECKERS.keys() - PHASE45_ADAPTERS.keys())), (35, 34))
         self.assertEqual(set(CAPABILITIES) - set(CHECKERS), {"approximation-family"})
         for adapter, spec in WAVE2.items():
             with self.subTest(adapter=adapter):

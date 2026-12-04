@@ -1,4 +1,4 @@
-"""Exact adapters for the Phase 42 and 43 distribution theorems."""
+"""Exact adapters for arithmetic discovery and distribution theorems."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction as F
@@ -10,6 +10,7 @@ import representation_synthesis as toolbox
 from .phase44 import order_extension, polynomial_phase, result as phase44_result
 from .phase44_balance import arithmetic_balance, finite_family
 from .phase44_wave2 import divisibility_chain_reflection, gould_discrepancy, kempner_multiradix_order, taylor_transition_recurrence
+from .phase45_adapters import PHASE45_ADAPTERS
 from .log_nullspace import linear_exclusion
 from phase43_automata_discrepancy_gemini import (
     PureRadicalElem, classify_euler_poly_ops, rth_power_free_decomp, v_p, waiting_probabilities,

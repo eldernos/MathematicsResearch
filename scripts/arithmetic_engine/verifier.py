@@ -9,7 +9,7 @@ import subprocess
 
 import representation_synthesis as toolbox
 
-from .discovery import PHASE43_THEOREMS, PHASE44_ADAPTERS, candidate, order_extension
+from .discovery import PHASE43_THEOREMS, PHASE44_ADAPTERS, PHASE45_ADAPTERS, candidate, order_extension
 from .math_adapters import CHECKERS, Unsupported
 from .proof_accessibility import profiles
 
@@ -27,6 +27,7 @@ CHECKER_FILES = (
     "phase44_arithmetic_balance_sol.py", "phase44_order_extension_sol.py", "phase44_wildcard_sol.py",
     "arithmetic_engine/phase44_wave2.py", "phase44_classical_intrinsic_sol.py",
     "phase44_general_discovery_sol.py", "phase44_wildcard_sonnet.py",
+    "arithmetic_engine/phase45_adapters.py", "phase45_ab_wrap_recurrence_sol.py",
 )
 
 
@@ -74,7 +75,7 @@ def source_record():
 def certify(adapter, spec, source, *, receipt=None):
     if not isinstance(adapter, str) or adapter not in CHECKERS:
         raise Unsupported(f"no implemented checker for {adapter}")
-    if source["checker_sha256"] in COMPATIBLE_CHECKERS and adapter in PHASE44_ADAPTERS:
+    if source["checker_sha256"] in COMPATIBLE_CHECKERS and (adapter in PHASE44_ADAPTERS or adapter in PHASE45_ADAPTERS):
         raise ValueError("adapter was unavailable in the recorded checker source")
     toolbox.validate_exact_input(spec)
     if receipt is not None and adapter != "order-extension-synthesis":
