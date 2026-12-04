@@ -116,12 +116,12 @@ def replay_logarithm():
           "wrap durations", tuple(sum(pair[i] for pair in flags[:size]) for i in (0, 1)))
 
     for exponent in range(1, 6):
-        # Integer-scale models of the geometric-slab bound after removing at most
-        # one initial partial slab. These controls illustrate dependence on K.
+        # Algebraic illustration of the slab sum for dyadic multipliers.
+        # Theorem 1's asymptotic coefficient follows from the paper proof.
         multiplier = 1 << exponent
         lengths = [max(0, ((multiplier**i + 1).bit_length() - 1) - 1)
                    for i in range(1, 16)]
-        require(sum(lengths) == 120 * exponent - 15, "clipped dyadic slab count")
+        require(sum(lengths) == 120 * exponent - 15, "clipped dyadic slab sum identity")
     for degree in range(1, 51):
         coefficient = sum(F(2**n * (-1)**(degree - n) * comb(degree - 1, n - 1), n)
                           for n in range(1, degree + 1))

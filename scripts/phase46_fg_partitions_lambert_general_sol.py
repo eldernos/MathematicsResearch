@@ -29,18 +29,35 @@ def check_banks():
         require(2**43 * b**5 > 24 * 2 * b, "color union bound")
     require(2 * 3 * 4 * 2**50 <= 2**55, "deadline constant")
 
+    # Replay the sharp collision threshold at a small stage exponent.
+    stage_exponent, bank_prime = 8, 257
+    for r in (255, 256):
+        earlier = {bank_prime * j for j in range(1, r + 1)}
+        later = {index << stage_exponent for index in earlier}
+        require(earlier & later == ({bank_prime << stage_exponent} if r == 256 else set()),
+                "one-color stage collision threshold")
+        colors = 2 + r.bit_length()
+        require(earlier.isdisjoint(index << (colors * stage_exponent) for index in earlier),
+                "same-color stage separation")
+
 
 def check_binary_chains():
-    for ratios in product((2, 3, 4), repeat=5):
+    for initial_ratios in product((2, 3, 4), repeat=5):
         period = 2
         prefix = 1
         ones = Fraction(1, 2)
         partial = Fraction(1, 3)
-        for level, ratio in enumerate(ratios, 1):
+        for level, ratio in enumerate((*initial_ratios, 2, 2), 1):
             trailing = valuation(prefix + 1, 2)
             require(trailing <= level and prefix % 4 == level % 4, "run bound")
             if level == 3:
                 require(trailing == 3, "third increment loss")
+            if level % 2 == 0:
+                require(trailing == 0, "even-level increment gain")
+            if level % 4 == 1:
+                require(trailing == 1, "zero increment at levels 1 mod 4")
+            if level == 7:
+                require(2 <= trailing <= 7, "first loss covered by the later loss budget")
             radix = 2**period
             prefix = prefix * ((radix**ratio - 1) // (radix - 1)) + 1
             period *= ratio
@@ -285,7 +302,13 @@ def check_octal():
     require(all((a - 1)**2 <= Fraction(9, 16) * 2**a for a in range(2, 12)),
             "divisor bound initial segment")
     require(Fraction(12, 11)**2 < 2, "divisor bound decreasing tail")
-    require(2**52 <= Fraction(9, 4) * Fraction(2**54, 9), "triple collision lower bound")
+    minimum_valuation = 2 + 2 * (3 * 4)
+    odd_primes = [n for n in range(3, 102, 2)
+                  if all(n % d for d in range(3, isqrt(n) + 1, 2))]
+    require(len(odd_primes) == minimum_valuation - 1, "odd-prime count at the valuation cutoff")
+    minimum_source = 4 * prod(odd_primes)
+    require(minimum_source == 465724728716994721800126633761014726140
+            and 9 * minimum_source > 2**54, "squarefree prime-product lower bound")
 
 
 def main():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite replay for the Phase 46 Hexagon audit."""
+"""Replay bounded arithmetic checks for the Hexagon audit's conditional deductions."""
 
 from fractions import Fraction
 from math import gcd

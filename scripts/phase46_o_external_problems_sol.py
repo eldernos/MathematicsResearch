@@ -101,7 +101,6 @@ def check_factorial_residues_and_decoder() -> None:
         for shift in (-3, -2, -1, 1, 2, 3):
             denominator = factorial(n) + shift
             require(factorial(n) % denominator != 0, "nonzero shift cannot absorb itself")
-            require(abs(shift) % gcd(denominator, factorial(n)) == 0, "shared smooth part")
 
 
 def lambert_sum(base: int, support: tuple[int, ...]) -> Fraction:

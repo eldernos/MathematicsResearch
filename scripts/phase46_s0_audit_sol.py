@@ -498,8 +498,14 @@ def check_chains():
             old = (w, digits, t)
         if base == 2 and initial == 2:
             require(corrections[0] == 0 and corrections[1] == corrections[3] == 1
-                    and -2 <= corrections[2] <= -1,
+                    and corrections[2] == -2,
                     "GF-385 initial period two bias")
+            require(all(edit == 1 - (level % 2) for level, edit in enumerate(corrections, 1)
+                        if level % 4 != 3), "GF-385 parity of one edits")
+            require(-6 <= corrections[6] < 0, "GF-385 level-seven loss")
+            later_loss = sum(F(max(-edit, 0), periods[level])
+                             for level, edit in enumerate(corrections, 1) if level >= 7)
+            require(later_loss <= F(188, 225 * periods[4]), "GF-385 later loss budget")
             estimate = F(digits.count(1), periods[-1])
             k = len(periods)
             radius = F(k+1, periods[-1])

@@ -342,6 +342,24 @@ def verify_pentagonal_grouping():
     counted = {p for p in range(5, len(ternary), 2) if ternary[p - 1:p + 1] not in ("00", "22")}
     require(counted == set(markers), "all exceptions counted in completed pairs")
 
+    digits = 800
+    cutoff = digits + 100
+    head = 3**cutoff
+    for n in range(1, cutoff + 1):
+        left, right = n * (3 * n - 1) // 2, n * (3 * n + 1) // 2
+        if left > cutoff:
+            break
+        head += (-1)**n * 3**(cutoff - left)
+        if right <= cutoff:
+            head += (-1)**n * 3**(cutoff - right)
+    # The omitted coefficients have absolute value at most one, so the tail
+    # scaled by 3**cutoff has absolute value at most 1/2.
+    scale = 3**(cutoff - digits)
+    lower, upper = (head - 1) // scale, (head + 1) // scale
+    require(lower == upper, "E_3 pentagonal tail certifies the digit prefix")
+    require(len(ternary) >= digits and lower == int(ternary[:digits], 3),
+            "E_3 pentagonal series agrees with the GF-03 blocks")
+
 
 def main():
     verify_intervals()

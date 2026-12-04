@@ -105,7 +105,7 @@ The same duals work with finite residual bounds. If $\lvert (Af_N-u)_i\rvert\le\
 
 ## A5. Information thresholds and phases
 
-Write $H$ for Shannon entropy using natural logarithms and $h_2(t)=-t\log t-(1-t)\log(1-t)$. Use the aligned fixed-block-entropy characterization of lower finite-state dimension, $\dim_{\rm FS}(x;b)=\inf_m\liminf_k H(p_{m,k})/(m\log b)$, with $p_{m,k}$ the empirical distribution of the first $k$ aligned length-$m$ blocks. The overlapping characterization gives the same dimension, and implies invariant dimension under a fixed digit shift. [Bourke–Hitchcock–Vinodchandran](https://www.eecs.uwyo.edu/~jhitchco/papers/erfsd.pdf) · [Kozachinskiy–Shen](https://kozmath.github.io/papers/1701.09060.pdf)
+Write $H$ for Shannon entropy using natural logarithms and $h_2(t)=-t\log t-(1-t)\log(1-t)$. **External input.** The aligned fixed-block-entropy characterization of lower finite-state dimension gives $\dim_{\rm FS}(x;b)=\inf_m\liminf_k H(p_{m,k})/(m\log b)$, with $p_{m,k}$ the empirical distribution of the first $k$ aligned length-$m$ blocks. The overlapping characterization gives the same dimension and implies invariance under a fixed digit shift. [Bourke–Hitchcock–Vinodchandran](https://www.eecs.uwyo.edu/~jhitchco/papers/erfsd.pdf) · [Kozachinskiy–Shen](https://kozmath.github.io/papers/1701.09060.pdf)
 
 **Theorem 10 (Paper proof).** Put $\delta=\liminf_N C_w(N)/N$. Let $a_m$ be the number of length-$m$ strings avoiding $w$ internally, with $m\ge L$. Along a subsequence attaining $\delta$, the fraction of bad aligned $m$-blocks is at most $m\delta+o(1)$, since each bad block uses at least one distinct start. For $0<a_m<b^m$ this yields the finite-block upper bound
 
@@ -191,7 +191,7 @@ All endpoints and coefficients below are reduced fraction strings or integers. A
 }
 ```
 
-**Finite certificate.** The exact Python replay checks the box predicates and directional guards, endpoint multiplicity bound, finite avoidance search, all dual coordinates and their sharp primal witnesses, the signed cube floor identity, the phase-cell residue counts, finite alternation transfer and the ternary pentagonal block grouping. Each of the twelve classical windows for $\pi,e,\ln 2$ at starts 256 through 319 certifies all binary pairs or all base-3, base-4 or base-10 digits as appropriate. For example, the certified binary pair histograms in code order are $(22,15,14,13)$, $(13,16,15,20)$ and $(16,14,15,19)$, respectively. These are finite counts for actual enclosures, with no model frequencies inferred from them. [Verifier](../../scripts/phase46_a_digit_recurrence_sol.py)
+**Finite certificate.** The exact Python replay checks the box predicates and directional guards, endpoint multiplicity bound, finite avoidance search, all dual coordinates and their sharp primal witnesses, the signed cube floor identity, the phase-cell residue counts, finite alternation transfer and the ternary pentagonal block grouping. It certifies the first 800 ternary digits of $E_3$ from the pentagonal series and compares them with the GF-03 blocks. Each of the twelve classical windows for $\pi,e,\ln 2$ at starts 256 through 319 certifies all binary pairs or all base-3, base-4 or base-10 digits as appropriate. For example, the certified binary pair histograms in code order are $(22,15,14,13)$, $(13,16,15,20)$ and $(16,14,15,19)$, respectively. These are finite counts for actual enclosures, with no model frequencies inferred from them. [Verifier](../../scripts/phase46_a_digit_recurrence_sol.py)
 
 ## L4. Lean targets and conclusion scope
 

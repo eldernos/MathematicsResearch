@@ -165,6 +165,7 @@ def verify_periods(periods, base, length):
 
 
 def check_thin_grids():
+    """Replay thin-grid certificates in radices 2 through 5."""
     instances = 0
     for base, length in [(2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (4, 2), (5, 2)]:
         size = base**length

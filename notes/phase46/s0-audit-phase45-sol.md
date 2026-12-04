@@ -116,8 +116,8 @@ For valid total digit codes, finite rational approximations to *Dₙ* with known
 
 1. Change GF-385's “exact computable word frequencies” to “exact word-frequency formulas, uniformly approximable given effective access to the chain.” Apply the same qualification to any survey or theorem wording that implies ordinary computability for every strict chain. Retain the mathematical formula and simple-nonnormality scope as written. [GF-385 record](../../docs/registry/GF.toml#L5730)
 2. To delimit GF-389's model, specify “with states given by the last *k* digits” in the short registry statement. The optimization in the proof begins with the uniquely identified state in each length-*k* cell. [GF-389 record](../../docs/registry/GF.toml#L5776)
+3. Retain the repaired finite scope for GF-365 and the Euler–Frobenius coefficient comparison for GF-380. The two R8 findings require no further proof repair. GF-364, GF-366 and GF-367 leave the specified named-problem conclusions open. [Wave III proof and replay scope](../phase45/w3-escalation-named-targets-sol.md)
 
 ## Replay receipt
 
 The standalone script passed all nine entries with both `python scripts/phase46_s0_audit_sol.py` and `python -O scripts/phase46_s0_audit_sol.py`. An instrumented run checked the types of every division and power result and rejected inexact literals. The strict portal check passed with `PYTHONUTF8=1`. A direct link and anchor check also passed for this note, which sits outside the portal's default Markdown scan. The replay uses bounded instances for each family. The arguments above establish the limiting claims.
-3. Retain the repaired finite scope for GF-365 and the Euler–Frobenius coefficient comparison for GF-380. The two R8 findings require no further proof repair. GF-364, GF-366 and GF-367 leave the specified named-problem conclusions open. [Wave III proof and replay scope](../phase45/w3-escalation-named-targets-sol.md)

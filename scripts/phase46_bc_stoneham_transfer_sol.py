@@ -139,6 +139,31 @@ def check_joint_completion():
             require(len(zero) == h // len(orbit(2, t)), "joint critical proportion")
 
 
+def check_joint_window():
+    level = 8
+    q = 3**level
+    start = (q + 1) // 2
+    stop = start + 256
+    num, _ = stoneham_prefix(2, 3, level)
+    next_num, next_den = stoneham_prefix(2, 3, level + 1)
+    bases = (20, 40)
+    require(all(2 * q * base**stop < next_den for base in bases), "joint window tail guard")
+
+    model = Counter()
+    # Once the dyadic factor clears, the only remaining denominator is q.
+    cleared_num = num * pow(2, -q, q) % q
+    residues = [cleared_num * pow(base, start, q) % q for base in bases]
+    for _ in range(start, stop):
+        model[tuple(base * residue // q for base, residue in zip(bases, residues))] += 1
+        residues = [base * residue % q for base, residue in zip(bases, residues)]
+    direct = Counter(tuple(word_at(next_num, next_den, base, shift, 1) for base in bases)
+                     for shift in range(start, stop))
+    require(model == direct, "joint window histogram from two exact digit extractions")
+    require(Counter(model.values()) == {1: 194, 2: 28, 3: 2}, "joint window occupancies")
+    print(f"Bases 20 and 40, k={level}, joint shifts [{start}, {stop}): "
+          "194 cells hit once, 28 twice, 2 three times")
+
+
 def check_ternary():
     peak = 0
     for k in range(2, 8):
@@ -215,6 +240,7 @@ def check_transfer():
                 + sum(actual[s:s + 2] == word for s in exterior), "seam identity")
         require(len(interior) == sum(max(0, min(cutoff, hi - len(word) + 1) - lo)
                                      for lo, hi in windows), "clipped interior count")
+    # Literal hypotheses for the window and gap estimates in the paper.
     require(40 < 2**6 and 20 < 2**6 and 6 < 3**5, "positive window lengths")
     require(2**3 < 20 and 2**3 < 40 and 3 < 6, "positive gap lengths")
     require(5 < 2**4 and 5 < 2**6 and 2 < 3**4, "gap guard slopes")
@@ -234,11 +260,17 @@ def main():
     check_transfer()
     check_orbits()
     check_joint_completion()
+    check_joint_window()
     check_classical_sections()
     peak = check_ternary()
-    for b, c, p, r, last in ((2, 3, 2, 5, 8), (2, 3, 3, 5, 8), (3, 5, 1, 2, 5)):
+    for b, c, p, r, last, expected_gap in (
+        (2, 3, 2, 5, 8, (1522, 3281)),
+        (2, 3, 3, 5, 8, (1236, 2187)),
+        (3, 5, 1, 2, 5, (1921, 3125)),
+    ):
         for k in range(3, last + 1):
             row = check_gap(b, c, p, r, k)
+        require(row[:2] == expected_gap, "printed pre-clearing gap endpoints")
         print(f"B={b**p * r}, k={last}, gap [{row[0]}, {row[1]}), one-digit counts={row[2]}")
     print(f"GF-364 finite carry replay on levels 2..7, maximum changed digits={peak}")
     print("Phase 46 transfer finite certificates verified.")
