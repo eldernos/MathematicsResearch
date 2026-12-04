@@ -510,6 +510,26 @@ class Phase46ExpansionTests(unittest.TestCase):
         self.assertTrue(e["open_part"].startswith("Irrationality for an arbitrary infinite set"))
         self.assertNotIn("Resolved", e["project_status"])
 
+    def test_r2_repairs_of_the_three_entries(self):
+        e13, e14, e15 = self.by_id("EOP-13"), self.by_id("EOP-14"), self.by_id("EOP-15")
+        # EOP-13: both directions of the reduction, the rational endpoints and the opposite polarity with EOP-14
+        self.assertIn("Conversely", e13["internal_progress"])
+        self.assertIn("1/3 = 0.1", e13["internal_progress"])
+        self.assertIn("opposite polarity", e13["internal_progress"])
+        self.assertIn("pages 102–103", e13["tracker_status"])
+        # EOP-14: a weak consequence, and the 1950 note is historical context
+        self.assertIn("weak consequence", e14["tracker_status"])
+        self.assertNotIn("weakest nontrivial", e14["tracker_status"])
+        self.assertIn("historical context", e14["status_basis"])
+        # EOP-15: proper-support cases at their own levels, and the corrected Borwein 1991 title
+        self.assertTrue(any("On the irrationality of Σ(1/(q^n + r))" in s for s in e15["sources"]))
+        self.assertFalse(any("r_n" in s for s in e15["sources"]))
+        self.assertIn("version 2", e15["resolved_part"])
+        self.assertIn("prime-power modification is left to the reader", e15["resolved_part"])
+        self.assertIn("pairwise coprime", e15["resolved_part"])
+        self.assertIn("arXiv:2512.01739v2", " ".join(lk["url"].replace("https://arxiv.org/abs/2512.01739v2", "arXiv:2512.01739v2") for lk in e15["links"]))
+        self.assertIn("not credited to the repository", e15["resolved_part"])
+
     def test_new_entries_are_public(self):
         for eid in ("EOP-13", "EOP-14", "EOP-15"):
             e = self.by_id(eid)

@@ -4,6 +4,17 @@ Agent: `W1-P2-BenchmarksGlossarySite-Sonnet` (`claude-sonnet-5-5 high`). Campaig
 
 Cross-provider AI review is not independent human peer review. This note records what was added and how it was checked. It proves no theorem and changes no evidence label of any registered result.
 
+## Repair log (Phase 46 R2, findings P2-1 to P2-8)
+
+The deliverables were repaired against `notes/phase46/r2-review-p2-w2-sol.md`. Cross-provider AI review is not independent human peer review, and no benchmark status and no evidence label of a registered result changed. `BC-01` to `BC-50` and `BF-01` to `BF-27` are untouched.
+
+- **P2-1 gap column.** `gap_bounds` now records the proved waiting times: an *o*(*N*) wait for the rows with a positive limiting frequency (`OB-20`, `OB-28`), an *O*(*N*) wait for the rows with a positive lower frequency (`OB-22`, `OB-24` to `OB-26`), a Ridout waiting time for `OB-01`, an exponent-bound waiting time *C*·*N* for `OB-05` and `OB-15`, the adjacent-digit consequence of the `CC-05` transition window for `OB-10`, and the sublinear moving-window gap of `GF-134` for `OB-27`. Every disjunctive row records unbounded gaps for every word (`OB-20`, `OB-24` to `OB-28`). The schema and the glossary distinguish *bounded gaps* from bounds that grow with the start position.
+- **P2-2 strongest count.** The proved baselines stay. The superlogarithmic digit counts that the Phase 46 S0.3 audit deduces for π and ln 2 from the unrefereed restricted-denominator preprints are recorded as Conditional and are not a status; for ln 2 the Marcovecchio irrationality measure sharpens the window ratio on paper.
+- **P2-3 and P2-8 Erdős #257, Mahler and Borel.** `EOP-15` attributes the full-support case (Erdős 1948, page 63), the pairwise coprime reciprocal-summable case (Erdős, Mathematics Student, page 222, removal of coprimality stated without details), the prime case (Tao and Teräväinen version 2, Theorem 1.3, prime powers left to the reader) and the proper-support cases from Borwein 1991 and 1992 (arithmetic progressions), each at its own level, and corrects the Borwein 1991 title to *On the irrationality of Σ(1/(q^n + r))*. `EOP-13` gives both directions of the reduction, the rational endpoints and the opposite polarity with `EOP-14`. `EOP-14` says "a weak consequence" and cites the 1950 note, pages 591–593, as historical context. Citation checks in the repair pass: the Tao and Teräväinen version and Theorem 1.3 were read; the Borwein titles and page ranges, the Zeilberger–Zudilin and Euler records and the Mahler pages follow the R2 review and a bibliographic search. The Erdős Mathematics Student volume, title and the live tracker page could not be fetched in the repair pass (the tracker refuses automated requests), so those two rest on the R2 review.
+- **P2-4 strict build.** `scripts/site.py` scans every generated text surface (pages, scripts, sitemap) for private markers with the open-problems scanner, after HTML and URL decoding, and the glossary source, its generated page and `docs/glossary.md` are scanned as well. The only exception is the entry of the Hail verification gate and the public phrases "Hail verification gate" and "Hail execution receipts"; the glossary search placeholder no longer names the host. The scanner recognizes a fixed set of patterns and is not a general guarantee. `scripts/test_site.py` has an independent regression class (`GlossaryPrivacyTests`) with markers written out as literals.
+- **P2-5, P2-6 glossary and schema.** The affine maps of `OB-02` are given (the digit 1 directly, 2*y* for the digit 2, 2*y* − 1 for the digit 0). The glossary entries on word recurrence, syndetic occurrence, missing-digit sets, disjunctivity, the translation kernel, full-alphabet recurrence and formal proof coverage state their implications precisely, and the schema no longer calls the five fields a strictly increasing ladder.
+- **P2-7 validator.** A fixed word is checked symbol by symbol against the radix, and a prescribed digit or word is limited to radices of at most 36 (larger radices use an `every_digit` or `every_word` target). The proof-to-row implications and citations were reviewed mathematically in this pass.
+
 ## What changed
 
 | Area | Files |
@@ -48,7 +59,7 @@ Honesty rules that the tests enforce:
 - **`EOP-14`, weak Borel occurrence problem.** Sources: Borel 1950, Adamczewski and Bugeaud 2007, Bailey, Borwein, Crandall and Pomerance 2004. Status Open. The statement is for b ≥ 3, so the binary facts that follow from irrationality are not claimed. It asks for no frequency, which separates it from `EOP-07` (full normality).
 - **`EOP-15`, Erdős Problems #257.** Tracker page and Formal Conjectures file linked. Status Partially resolved, with the decided part named by source: Erdős 1948 for the set of all positive integers, and the divisibility-chain subclass proved in the repository from the `GF-342` denominator identity (Paper proof, W1-O1 Section 6, no first-in-literature claim). The prime-support case is credited to a 2025 unrefereed Tao–Teräväinen preprint as recorded in W1-O1, and is External input, not a repository result. Borwein 1991 and 1992 and Erdős–Graham 1980 are cited as sources that were not re-read. The general infinite-set question stays in `open_part`.
 
-What was not verified: the `erdosproblems.com/257` page itself (only a mirror and citing papers were read), the Erdős 1948, Erdős–Graham and both Borwein texts, the Mahler text, and the Formal Conjectures file contents. Each entry's `status_checked` says this. The Borwein page ranges and the Zeilberger–Zudilin and Euler references in the occurrence registry come from memory and a search listing and should be checked against the journals before any external citation.
+What was not verified in the original pass (see the repair log above for the repair pass): the `erdosproblems.com/257` page itself (only a mirror and citing papers were read), the Erdős 1948, Erdős–Graham and both Borwein texts, the Mahler text, and the Formal Conjectures file contents. Each entry's `status_checked` says this. The Borwein page ranges and the Zeilberger–Zudilin and Euler references in the occurrence registry come from memory and a search listing and should be checked against the journals before any external citation.
 
 ## P2: the nine glossary terms
 
@@ -78,11 +89,11 @@ Public/private receipts: the registry, the schema, the rendered progress and reg
 
 | Command | Result |
 | --- | --- |
-| `python -m unittest discover -s scripts -p "test_occurrence_benchmarks.py"` | 31 tests, OK |
-| `python -m unittest discover -s scripts -p "test_open_problems.py"` | 57 tests, OK |
-| `python -m unittest discover -s scripts -p "test_site.py"` | 72 tests, OK |
+| `python -m unittest discover -s scripts -p "test_occurrence_benchmarks.py"` | 34 tests, OK (31 before the repair) |
+| `python -m unittest discover -s scripts -p "test_open_problems.py"` | 58 tests, OK (57 before the repair) |
+| `python -m unittest discover -s scripts -p "test_site.py"` | 78 tests, OK (72 before the repair) |
 | `python -m unittest discover -s scripts -p "test_arithmetic_api_skill.py"` | 23 tests, OK, 15 `EOP` rows load |
-| `python scripts/portal.py check --strict` | verified, 581 results |
+| `python scripts/portal.py check --strict` | on this Windows checkout the only errors are the stale figure data `assets/figures/data/proof-dependency-map.json`, which a clean checkout of the parent commit reports identically, and which the Hail run did not report; every other check passes (581 results before the repair) |
 | `python scripts/site.py build --strict --out <temp>` | built, temp directory removed |
 | `python scripts/site.py glossary-doc --check` | current |
 

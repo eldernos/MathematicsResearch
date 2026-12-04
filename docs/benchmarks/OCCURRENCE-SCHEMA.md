@@ -18,9 +18,9 @@ A row answers five questions about one triple (constant, radix, target). Each is
 | `strongest_lower_count` | plain prose | The best proved lower bound on the number of occurrences among the first *N* digits, or `Open`. |
 | `positive_lower_frequency` | `Proved`, `Open`, `Disproved` | Is the lower frequency of the target positive? |
 | `exact_limiting_frequency` | `Proved`, `Open`, `Nonexistent` | Does the limiting frequency exist with a determined value? `Nonexistent` records a proved nonexistence. |
-| `gap_bounds` | plain prose | The best proved bound on the gaps between occurrences, or `Open`. |
+| `gap_bounds` | plain prose | The best proved waiting time or bound on the gaps between occurrences, or `Open`. A bound that grows with the start position is not bounded gaps. |
 
-A positive lower frequency implies infinite occurrence, and the validator enforces that. A positive lower frequency does not bound the gaps, and a proved limiting frequency need not be positive. Infinite occurrence of a binary digit of any irrational number is elementary: an expansion with finitely many ones or finitely many zeros is rational. A row never presents such a fact as a result about a constant. Where the only proved input is irrationality, the row says so in `notes`.
+The five answers are not a strictly increasing ladder. A positive lower frequency implies infinite occurrence, and the validator enforces that. Infinite occurrence does not give a positive lower frequency. A proved limiting frequency can be zero, and a positive lower frequency need not give convergence. A positive lower frequency does not bound the gaps by itself, but it does give a waiting time that grows with the start position: if the count of occurrences with starts below *M* is at least *cM* for all large *M* and some *c* > 0, then choosing *M* > *N*/*c* forces an occurrence after start *N*, and for a word one adds its length for a complete occurrence. A count *pM* + *o*(*M*) with *p* > 0 gives an occurrence in every window from *N* to ⌊(1 + ε)*N*⌋ for each ε > 0, that is, an *o*(*N*) waiting time. These are waiting times, and the `gap_bounds` field keeps them apart from *bounded gaps* (syndetic occurrence), which means one constant bounds every gap. In every disjunctive expansion and for each nonempty word, arbitrarily long runs of a symbol different from the first letter of the word contain no start of the word, so no word has bounded gaps. Infinite occurrence of a binary digit of any irrational number is elementary: an expansion with finitely many ones or finitely many zeros is rational. A row never presents such a fact as a result about a constant. Where the only proved input is irrationality, the row says so in `notes`.
 
 ## Fields
 
@@ -49,7 +49,7 @@ Every row has exactly these keys. Text fields are plain Unicode prose: no backsl
 
 1. The `[meta]` table has `schema_version = 1`, a `status_as_of` string and `id_prefix = "OB"`. Each row has exactly the fields above, with the right types.
 2. Identifiers are consecutive. The triple (constant, radix, target) is unique.
-3. Every status field, `alignment_scope`, `strength_class`, `target_kind` and `evidence` comes from its fixed vocabulary, and a digit target is a single digit below the radix.
+3. Every status field, `alignment_scope`, `strength_class`, `target_kind` and `evidence` comes from its fixed vocabulary, and a prescribed digit or word is written with one character per digit (0 to 9 and A to Z), so its radix is at most 36, and every symbol of it is a digit below the radix. A larger radix uses an `every_digit` or `every_word` target.
 4. No string, including those of the `[meta]` table, contains a character from the forbidden set, an unknown inline identifier, or a private path, host, address or database, using the scanner of the [open-problems registry](OP-SCHEMA.md). The scanner is a safety net, and the content itself must be public sourced material.
 5. Every `bc_ids`, `bf_ids`, `eop_ids` and `registry_ids` entry resolves.
 6. A proved positive lower frequency proves infinite occurrence. Disproved infinite occurrence disproves a positive lower frequency.

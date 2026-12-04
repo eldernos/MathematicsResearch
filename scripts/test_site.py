@@ -1056,6 +1056,90 @@ console.log(JSON.stringify({
         self.assertIn("invalid open-problems registry", str(cm.exception))
 
 
+class GlossaryPrivacyTests(unittest.TestCase):
+    """R2 P2-4: a synthetic private marker in the glossary (or in any generated public surface) is rejected by the strict
+    build, by the source validator and by the generated Markdown. The markers below are written out here on purpose: this
+    test does not import the production patterns, so an omission there cannot repeat itself in the test."""
+
+    MARKERS = ("/home/someone/NormalitySearch/run.sqlite", "results.db", "port 8764", "http://127.0.0.1:8080/",
+               "http://localhost/x", "C:/Users/someone/data", "ssh me@host", '{"run_id": "r1"}', "engine dump",
+               "MathematicsResearch-arithmetic-engine")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.results, cls.papers = portal.load_registry()
+        cls.g = research_site.site_glossary
+
+    def with_marker(self, field, marker, slug="word-recurrence"):
+        data = cls_data = self.g.load_glossary()
+        term = next(t for t in cls_data["term"] if t["slug"] == slug)
+        term[field] = term[field] + " " + marker
+        return data
+
+    def build(self, data):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(self.g, "load_glossary", return_value=data):
+            research_site.build_site(self.papers, pathlib.Path(d), BASE, strict=True, results=self.results)
+
+    def test_the_strict_build_rejects_a_marker_in_every_glossary_text_field(self):
+        for field in ("definition", "why", "distinction", "short"):
+            for marker in self.MARKERS:
+                with self.assertRaises(SystemExit, msg=(field, marker)) as cm:
+                    self.build(self.with_marker(field, marker))
+                self.assertIn("glossary", str(cm.exception).lower(), (field, marker))
+
+    def test_a_marker_in_a_link_label_an_alias_or_the_metadata_is_rejected(self):
+        data = self.g.load_glossary()
+        data["term"][0]["aliases"] = list(data["term"][0].get("aliases", [])) + ["/home/x/NormalitySearch"]
+        self.assertTrue(any("private path" in e for e in self.g.validate_glossary(data, self.results)))
+        data = self.g.load_glossary()
+        data["term"][0]["links"] = [["label /home/x/y", data["term"][0]["links"][0][1]]] + data["term"][0]["links"][1:]
+        self.assertTrue(any("private path" in e for e in self.g.validate_glossary(data, self.results)))
+        data = self.g.load_glossary()
+        data["meta"]["status_as_of"] = "Phase 46 on port 8764"
+        self.assertTrue(any("meta.status_as_of" in e for e in self.g.validate_glossary(data, self.results)))
+
+    def test_encoded_markers_are_found_in_the_rendered_page_and_in_the_markdown(self):
+        for sample in ("%2Fhome%2Fx%2FNormalitySearch", "&#47;home&#47;x", "&quot;run_id&quot;: 3", "run.sqlite"):
+            self.assertTrue(self.g.public_leaks(sample), sample)
+            self.assertTrue(self.g.rendered_page_leaks("<p>" + sample + "</p>"), sample)
+            self.assertTrue(self.g.markdown_leaks("text " + sample), sample)
+
+    def test_the_generated_markdown_command_rejects_a_marker(self):
+        data = self.with_marker("definition", "see /home/someone/NormalitySearch/x.sqlite")
+        with mock.patch.object(self.g, "load_glossary", return_value=data), mock.patch.object(
+                self.g, "validate_glossary", return_value=[]):
+            self.assertEqual(research_site.main(["glossary-doc", "--check"]), 1)
+        # and the validator rejects the same source
+        self.assertTrue(self.g.validate_glossary(data, self.results))
+
+    def test_the_host_name_is_allowed_only_in_its_own_entry_and_as_the_public_term(self):
+        # the public term and the entry of the verification gate are accepted
+        data = self.g.load_glossary()
+        self.assertEqual(self.g.validate_glossary(data, self.results), [])
+        self.build(data)
+        # a bare host reference in any other entry is rejected
+        bare = self.with_marker("distinction", "Runs on the host Hail today.")
+        self.assertTrue(any("'Hail'" in e or "'hail'" in e.lower() for e in self.g.validate_glossary(bare, self.results)))
+        with self.assertRaises(SystemExit):
+            self.build(bare)
+        # the public name of the gate is not a marker anywhere
+        ok = self.with_marker("distinction", "See the Hail verification gate.")
+        self.assertEqual(self.g.validate_glossary(ok, self.results), [])
+
+    def test_the_build_scans_every_generated_text_surface(self):
+        # a marker injected into any other generated page, script or sitemap is caught by the whole-site scan
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d)
+            written = research_site.build_site(self.papers, out, BASE, strict=True, results=self.results)
+            self.assertEqual(research_site.public_site_leaks(out, written), [])
+            for rel in ("index.html", "progress/index.html", "style.css", "glossary.js", "sitemap.xml", "robots.txt"):
+                path = out / rel
+                original = path.read_text(encoding="utf-8")
+                path.write_text(original + "\n/home/someone/NormalitySearch/x.sqlite\n", encoding="utf-8", newline="\n")
+                self.assertTrue(research_site.public_site_leaks(out, written), rel)
+                path.write_text(original, encoding="utf-8", newline="\n")
+
+
 class BibliographyTests(unittest.TestCase):
     def test_bibliography_complete(self):
         _, papers = portal.load_registry()

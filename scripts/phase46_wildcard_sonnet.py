@@ -20,8 +20,17 @@ reductions of the note:
   RU  the raising reduction  (zero bursts)  at its firing stages, in several bases/thresholds;
   RD  the lowering reduction (de Bruijn bursts) likewise, including theta = 1 (the kernel K_b);
   RS  the Sigma^0_2 reductions with beta_rho tails, in several bases;
-  RL  b-adic rationals: both expansions have D_N -> 1 (real-line saturation);
-  AT  the atlas ledger (which reduction proves which class for which threshold range).
+  RL  b-adic rationals: both expansions have D_N -> 1 (real-line saturation; truncation of the alternative expansion);
+  RI  the real-line image claim: the Sigma^0_2 maps never output an eventually (b-1) sequence, including the all-one
+      input, whose output is 0^infinity (so the images are NOT contained in the set C0 of sequences with infinitely many
+      nonzero digits, but their canonical real values reproduce them);
+  AT  the atlas ledger: for every threshold of a grid (endpoints included) each set is empty, everything, a
+      Pi^0_2 endpoint or complete, tested semantically on a grid of pairs (D+, D-), and complete only inside the
+      range of a reduction.
+
+The final count is the number of finite checks that were executed. They are not logically independent: several
+(the atlas ledger, the enclosure of the alternative expansion) are bookkeeping, and none tests the topology or the
+infinite alternative tail.
 
 The S-digit truncation a_n / b^S of an orbit point y_n satisfies 0 <= y_n - a_n / b^S <= b^(-S).  Every
 lemma is a statement about arbitrary multisets in [0,1], so it applies verbatim to the exact truncated
@@ -739,48 +748,118 @@ def check_real_line():
                 require(lo >= Fraction(N - e, N) - Fraction(2, one), "RL b=%d x=%d/%d^%d canonical tail 0^inf: D_N >= (N-e)/N" % (b, kk, b, e))
                 dd = d_trunc(alt, N, b)
                 require(dd >= 1 - Fraction(1, one) - Fraction(e, N), "RL b=%d x=%d/%d^%d alternative tail (b-1)^inf: D_N >= 1 - e/N" % (b, kk, b, e))
-                lo2, hi2 = enclose(alt, N, b)
-                require(hi2 >= 1 - Fraction(e, N), "RL b=%d: enclosure of D_N for the alternative expansion reaches 1 - e/N" % b)
+                # The check above certifies the truncation of the alternative orbit to S digits, with the exact tail
+                # (b-1)^infinity replaced by its S-digit truncation; it does not certify the infinite tail itself.
             del tail_ones
 
 
+# --------------------------------------------------------------------------- RI : images of the Sigma^0_2 maps
+def check_real_images():
+    """The Sigma^0_2 reductions never output a sequence with an eventual (b-1)^infinity tail, so the canonical real
+    value of the image reproduces the output.  The zero-burst map is NOT into C0: its all-one input gives 0^infinity."""
+    for b in (2, 3, 4, 5):
+        for kind in ("zero", "db"):
+            rho = Fraction(1, 3) if kind == "zero" else Fraction(2, 3)
+            for z in ([1] * 7 if kind == "zero" else [1] * 5, [0] + [1] * 6, [1, 0, 1, 0, 1, 0], [0, 0, 1, 1, 0, 1]):
+                d, Ls, info, beta, pos = build_sigma(b, rho, z, kind)
+                out = d[: Ls[len(z)]]           # the stage digits only: the artificial background suffix is dropped
+                label = "RI b=%d %s z=%s" % (b, kind, "".join(str(x) for x in z))
+                require(len(out) == Ls[len(z)], label + ": stage lengths add up")
+                for k, (L, blen, r, q) in info.items():
+                    block = out[L: L + blen]
+                    require(len(block) == blen and 0 in block and b - 1 != 0,
+                            label + ": the burst of stage %d contains a digit different from b-1" % k)
+                if all(x == 1 for x in z) and kind == "zero":
+                    require(all(x == 0 for x in out), label + ": the all-one input outputs only zeros (0^infinity)")
+                    require(not any(x != 0 for x in out), label + ": so the image is not in C0")
+                    # lengths follow L_k = (k+1) L_(k-1) + 2k: 2, 10, 46, 238, 1438, 10078, 80638
+                    lengths = [0]
+                    for k in range(1, len(z) + 1):
+                        lengths.append((k + 1) * lengths[-1] + 2 * k)
+                    require(lengths == Ls, label + ": L_k = (k+1) L_(k-1) + 2k")
+                    require(disc_int([0] * 50, b ** trunc_depth(b)) == 1, label + ": 0^N has D_N = 1")
+    d, Ls, info, beta, pos = build_sigma(2, Fraction(1, 3), [1] * 7, "zero")
+    require(Ls[7] == 80638 and set(d[: Ls[7]]) == {0}, "RI seven-stage all-one input: 80638 zero digits")
+
+
 # --------------------------------------------------------------------------- AT : atlas ledger
-def atlas_rows():
-    """(set, class, theta-range predicate, reduction label) -- the claims of Theorem 1 (Cantor space, every b >= 2)."""
-    lo0 = lambda t: 0 <= t < 1
-    hi0 = lambda t: 0 < t <= 1
-    return [
-        ("{D+ < t}", "Sigma02", lambda t: 0 < t <= 1, "RS-zero (tail beta_rho, rho < t)"),
-        ("{D- > t}", "Sigma02", lambda t: 0 <= t < 1, "RS-db (tail beta_rho, rho > t)"),
-        ("{D+ <= t}", "Pi03", lo0, "RU"),
-        ("{D- >= t}", "Pi03", hi0, "RD"),
-        ("{D_N -> t}", "Pi03", lambda t: 0 <= t <= 1, "RU or RD"),
-        ("{D+ = t}", "Pi03", lo0, "RU"),
-        ("{D- = t}", "Pi03", hi0, "RD"),
-        ("{lim D_N exists}", "Pi03", lambda t: True, "RU or RD"),
-    ]
+GRID = [Fraction(i, 4) for i in range(5)]
+PAIRS = [(p, m) for p in GRID for m in GRID if m <= p]      # (D+, D-) with 0 <= D- <= D+ <= 1
+
+
+def set_predicate(name, t):
+    """The set as a predicate of the pair (D+, D-); the lim-exists set has no threshold."""
+    return {
+        "D+<t": lambda p, m: p < t,
+        "D->t": lambda p, m: m > t,
+        "D+>=t": lambda p, m: p >= t,
+        "D-<=t": lambda p, m: m <= t,
+        "D+<=t": lambda p, m: p <= t,
+        "D->=t": lambda p, m: m >= t,
+        "D+=t": lambda p, m: p == t,
+        "D-=t": lambda p, m: m == t,
+        "DN->t": lambda p, m: p == t and m == t,
+        "lim": lambda p, m: p == m,
+    }[name]
+
+
+# (set, class when complete, reduction that proves hardness, closed/open range of t of that reduction)
+RANGE = {
+    "RS-zero": lambda t: 0 < t <= 1,       # tail rho = t/2 < t, burst gives D+ = 1
+    "RS-db": lambda t: 0 <= t < 1,         # tail rho = (1+t)/2 > t, burst gives D- = 0
+    "RU": lambda t: 0 <= t < 1,
+    "RD": lambda t: 0 < t <= 1,
+}
+LEDGER = {
+    "D+<t": ("Sigma02", ("RS-zero",)), "D->t": ("Sigma02", ("RS-db",)),
+    "D+>=t": ("Pi02", ("RS-zero",)), "D-<=t": ("Pi02", ("RS-db",)),
+    "D+<=t": ("Pi03", ("RU",)), "D->=t": ("Pi03", ("RD",)),
+    "D+=t": ("Pi03", ("RU",)), "D-=t": ("Pi03", ("RD",)),
+    "DN->t": ("Pi03", ("RU", "RD")),
+}
+# The Pi^0_2 endpoints: {D+ = 1} = {D+ >= 1} and {D- = 0} = {D- <= 0}.
+
+
+def status(name, t):
+    """Semantic status of a set at threshold t on the grid of pairs: 'empty', 'everything' or 'nontrivial'."""
+    pred = set_predicate(name, t)
+    hits = [pred(p, m) for (p, m) in PAIRS]
+    if not any(hits):
+        return "empty"
+    if all(hits):
+        return "everything"
+    return "nontrivial"
 
 
 def check_atlas():
-    thetas = [Fraction(i, 12) for i in range(13)] + [Fraction(1, 7), Fraction(6, 7), Fraction(1, 1000), Fraction(999, 1000)]
-    rows = atlas_rows()
-    for t in thetas:
-        up = 0 <= t < 1
-        down = 0 < t <= 1
-        require(up or down, "AT theta=%s: at least one Pi03 reduction (RU or RD) applies" % t)
-        require((t < 1) == up and (t > 0) == down, "AT theta=%s: RU range [0,1), RD range (0,1]" % t)
-        for (name, cls, pred, red) in rows:
-            if name == "{D_N -> t}":
-                require(pred(t), "AT %s theta=%s covered" % (name, t))
-        # Sigma^0_2 reductions need a tail value strictly on the right side of t
+    # Every set at every threshold of the grid, endpoints included, is empty, everything or nontrivial; it is claimed
+    # complete only when it is nontrivial and some reduction whose range contains t proves it.
+    for t in GRID:
+        for name, (cls, reds) in LEDGER.items():
+            st = status(name, t)
+            proved = any(RANGE[r](t) for r in reds)
+            if cls == "Pi03" and name in ("D+=t", "D-=t") and ((name == "D+=t" and t == 1) or (name == "D-=t" and t == 0)):
+                # the equality at the extreme is the Pi02 set {D+ >= 1}, resp. {D- <= 0}, not a Pi03-complete set
+                st2 = status("D+>=t" if name == "D+=t" else "D-<=t", t)
+                require(st == st2 == "nontrivial", "AT %s at the extreme t=%s is the nontrivial Pi02 set" % (name, t))
+                require(any(RANGE[r](t) for r in LEDGER["D+>=t" if name == "D+=t" else "D-<=t"][1]),
+                        "AT %s at t=%s is Pi02-complete by an RS reduction" % (name, t))
+                continue
+            if proved:
+                require(st == "nontrivial", "AT %s at t=%s: a complete set is nontrivial (status %s)" % (name, t, st))
+            else:
+                require(st in ("empty", "everything"), "AT %s at t=%s: outside every reduction range the set is trivial (%s)" % (name, t, st))
+        # the convergence set is nontrivial for every t in [0, 1] and the existence set needs no threshold
+        require(status("DN->t", t) == "nontrivial", "AT {D_N -> %s} is nontrivial" % t)
+        require(RANGE["RU"](t) or RANGE["RD"](t), "AT {D_N -> %s} is covered by RU or RD" % t)
+    require(status("lim", Fraction(0)) == "nontrivial" and RANGE["RU"](Fraction(1, 2)),
+            "AT {lim D_N exists} uses RU at the threshold 1/2")
+    # Sigma^0_2 tail thresholds strictly on the required side
+    for t in GRID:
         if 0 < t <= 1:
-            rho = t * Fraction(1, 2)
-            require(0 < rho < t, "AT {D+ < %s}: tail threshold rho = t/2 works" % t)
+            require(0 < t * Fraction(1, 2) < t, "AT {D+ < %s}: tail threshold rho = t/2 works" % t)
         if 0 <= t < 1:
-            rho = (1 + t) * Fraction(1, 2)
-            require(t < rho < 1, "AT {D- > %s}: tail threshold rho = (1+t)/2 works" % t)
-    # Pi^0_2 exceptions: the sets {D+ = 1} and {D- = 0} are Pi02-complete (not Pi03-complete)
-    require(not (0 <= Fraction(1) < 1) and not (0 < Fraction(0) <= 1), "AT {D+ = 1} and {D- = 0} are outside the Pi03 ranges (they are Pi02)")
+            require(t < (1 + t) * Fraction(1, 2) < 1, "AT {D- > %s}: tail threshold rho = (1+t)/2 works" % t)
 
 
 # --------------------------------------------------------------------------- main
@@ -796,6 +875,7 @@ def main():
     reds = check_reductions()
     check_sigma()
     check_real_line()
+    check_real_images()
     check_atlas()
     print("-- beta_theta(b) chain envelopes at the largest N (decimal truncation):")
     for tag, (N, dd, upper, lower) in summary:
@@ -805,7 +885,7 @@ def main():
         for (t, m, N, dP, dN, chain, pred) in rows:
             print("   %-12s t=%d m=%d N=%-7d D_P=%s D_N=%s chain=%s ideal=%s" %
                   (key, t, m, N, dec(dP), dec(dN), dec(max(chain, Fraction(0))), dec(pred)))
-    print("phase46_wildcard_sonnet: %d exact checks passed (zero floats, no assert statements)" % len(CHECKS))
+    print("phase46_wildcard_sonnet: %d finite checks passed, not logically independent (zero floats, no assert statements)" % len(CHECKS))
     return 0
 
 

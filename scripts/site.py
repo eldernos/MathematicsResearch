@@ -503,6 +503,31 @@ def check_glossary_output(out: pathlib.Path, written, base, glossary) -> list:
     return problems
 
 
+SCANNED_SUFFIXES = (".html", ".js", ".css", ".xml", ".txt", ".json", ".webmanifest", ".svg")
+STRICT_PAGES = ("open-problems/index.html", "open-problems.js")
+
+
+def public_site_leaks(out: pathlib.Path, written) -> list:
+    """Private markers in every generated text surface of the site, found by the scanner of the open-problems registry.
+
+    The problem registry page and script never name the build host. The glossary page may name it only in the entry of the
+    Hail verification gate, and every other surface may use only the public name of that term. The scanner recognizes a
+    fixed set of patterns: it is a safety net and not a guarantee about arbitrary private hostnames, ports or paths."""
+    leaks = []
+    for rel in written:
+        if not rel.endswith(SCANNED_SUFFIXES):
+            continue
+        text = (out / rel).read_text(encoding="utf-8")
+        if rel in STRICT_PAGES:
+            found = open_problems.private_leaks(text)
+        elif rel == "glossary/index.html":
+            found = site_glossary.rendered_page_leaks(text)
+        else:
+            found = site_glossary.public_leaks(text)
+        leaks += [f"{rel}: {m}" for m in found]
+    return leaks
+
+
 def load_occurrence(results):
     """The validated occurrence benchmark registry. An invalid or missing registry stops the build."""
     try:
@@ -584,6 +609,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
             copy(f"papers/{slug(p)}/paper.pdf", pdf_path(p))
     write("sitemap.xml", sitemap_xml(papers, base))
     write("robots.txt", robots_txt(base))
+    leaks = public_site_leaks(out, written)
+    if leaks:
+        raise SystemExit(f"error: private path, host or address in the generated public site: {leaks}")
     problems = check_glossary_output(out, written, base, glossary)
     if problems and strict:
         raise SystemExit("error: glossary integrity check failed:\n  " + "\n  ".join(problems))
@@ -656,6 +684,10 @@ def cmd_glossary_doc(args):
     if errors:
         return 1
     text = site_glossary.glossary_markdown(data)
+    leaks = site_glossary.markdown_leaks(text)
+    if leaks:
+        print(f"error: private path, host or address in the generated glossary: {leaks}")
+        return 1
     path = ROOT / site_glossary.GLOSSARY_MD
     if args.check:
         if not path.exists() or path.read_text(encoding="utf-8") != text:

@@ -100,6 +100,19 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(find(DATA, "Erdős–Borwein constant E(2)", 2)["evidence"], "Lean-supported paper proof")
         self.assertEqual(find(DATA, "α₂,₃", 3)["evidence"], "Open")
 
+    def test_proved_gap_consequences_are_recorded(self):
+        # P2-1: a positive lower frequency or an exponent bound already gives a waiting time, and a disjunctive expansion
+        # has no bounded gaps. The gap column must not say plain Open for these rows.
+        for rid in ("OB-01", "OB-05", "OB-10", "OB-15", "OB-20", "OB-22", "OB-24", "OB-25", "OB-26", "OB-27", "OB-28"):
+            gap = row(DATA, rid)["gap_bounds"]
+            self.assertNotEqual(gap.strip(), "Open", rid)
+            self.assertTrue(any(w in gap for w in ("waiting", "windows", "Geometric")), rid)
+        for rid in ("OB-20", "OB-24", "OB-25", "OB-26", "OB-27", "OB-28"):
+            self.assertRegex(row(DATA, rid)["gap_bounds"], r"[Uu]nbounded gaps|has unbounded gaps", rid)
+        # bounded gaps (syndetic occurrence) are never claimed for a positive waiting-time bound
+        for e in DATA["occurrence"]:
+            self.assertNotIn("bounded gaps are proved", e["gap_bounds"].lower(), e["id"])
+
     def test_summary_and_markdown_helpers(self):
         s = ob.summary(DATA)
         self.assertEqual(s["total"], len(DATA["occurrence"]))
@@ -182,6 +195,24 @@ class RuleTests(unittest.TestCase):
         self.assertRejects(lambda e, d: e.update(alignment_scope="overlapping"), "individual-digit", i)
         j = self.idx("α₂,₃", 20)
         self.assertRejects(lambda e, d: e.update(alignment_scope="individual-digit"), "word target", j)
+
+    def test_every_symbol_of_a_fixed_word_is_below_the_radix(self):
+        # a binary word 29 is alphanumeric but not a word over {0, 1}; the check applies to every symbol
+        k = self.idx("α₂,₃", 2)
+        self.assertRejects(lambda e, d: e.update(target_kind="word", target="29"), "not below the radix 2", k)
+        self.assertRejects(lambda e, d: e.update(target_kind="word", target="0102"), "symbol 2", k)
+        self.assertEqual([x for x in errors_for(lambda e, d: e.update(target_kind="word", target="0110"), k)
+                          if "not below the radix" in x], [])
+        # base 16 words may use A to F, but not G
+        self.assertRejects(lambda e, d: e.update(radix=16, target_kind="word", target="AG"), "symbol G", k)
+        self.assertEqual([x for x in errors_for(lambda e, d: e.update(radix=16, target_kind="word", target="AF"), k)
+                          if "not below the radix" in x], [])
+
+    def test_radix_above_36_has_no_one_character_digit_target(self):
+        k = self.idx("α₂,₃", 40)
+        self.assertRejects(lambda e, d: e.update(target_kind="word", target="01"), "radix of at most 36", k)
+        self.assertRejects(lambda e, d: e.update(target_kind="digit", target="1", alignment_scope="individual-digit"),
+                           "radix of at most 36", k)
 
     def test_schema_hygiene_forbids_markup_in_every_string(self):
         for bad in ("\\alpha", "$x$", "a*b", "`code`", "a | b"):

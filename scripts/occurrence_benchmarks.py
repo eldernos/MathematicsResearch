@@ -191,10 +191,17 @@ def validate(data: dict, ctx: dict | None = None) -> list[str]:
         if e["target_kind"] in ("digit", "word"):
             if not re.fullmatch(r"[0-9A-Za-z]+", e["target"]):
                 errors.append(f"{where}: a prescribed digit or word target is a string of digits over the alphabet")
+            elif e["radix"] > 36:
+                errors.append(f"{where}: a prescribed digit or word needs a radix of at most 36 "
+                              "(one character per digit); a larger radix uses an every_digit or every_word target")
             elif e["target_kind"] == "digit" and len(e["target"]) != 1:
                 errors.append(f"{where}: a digit target is a single character")
-            elif e["target_kind"] == "digit" and int(e["target"], 36) >= e["radix"]:
-                errors.append(f"{where}: the target digit {e['target']} is not below the radix {e['radix']}")
+            else:
+                # Every encoded symbol of a digit or a word must be a digit below the radix.
+                for ch in e["target"]:
+                    if int(ch, 36) >= e["radix"]:
+                        errors.append(f"{where}: the symbol {ch} of the target {e['target']} is not below the radix {e['radix']}")
+                        break
         key = (e["constant"], e["radix"], e["target"])
         if key in seen_keys:
             errors.append(f"{where}: duplicate (constant, radix, target) {key}")
