@@ -1793,10 +1793,16 @@ run_cmd do
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]
   let mut discoveryPublic := 0
+  let mut internalCrossRadix := #[]
+  let mut crossRadixPublic := 0
+  let mut internalConsolidation := #[]
+  let mut consolidationPublic := 0
   let listed := Std.HashSet.ofList results
   for (name, info) in env.constants.toList do
     let origin := (env.getModuleIdxFor? name).map fun idx => env.header.moduleNames[idx.toNat]!
     let discovery := origin == some `NormalityChecker.DiscoveryIntegration
+    let crossRadix := origin == some `NormalityChecker.CrossRadixStoneham
+    let consolidation := origin == some `NormalityChecker.DigitRecurrenceConsolidation
     if discovery then
       if (name.toString.splitOn ".").contains "brecOn" then
         throwError "Unexpected generated DiscoveryIntegration declaration {name}"
@@ -1804,13 +1810,27 @@ run_cmd do
         internalDiscovery := internalDiscovery.push name
       else if (`NormalityChecker.DiscoveryIntegration).isPrefixOf name then
         discoveryPublic := discoveryPublic + 1
+    if crossRadix then
+      if (name.toString.splitOn ".").contains "brecOn" then
+        throwError "Unexpected generated CrossRadixStoneham declaration {name}"
+      if isPrivateName name || name.isInternal then
+        internalCrossRadix := internalCrossRadix.push name
+      else if (`NormalityChecker.CrossRadixStoneham).isPrefixOf name then
+        crossRadixPublic := crossRadixPublic + 1
+    if consolidation then
+      if (name.toString.splitOn ".").contains "brecOn" then
+        throwError "Unexpected generated DigitRecurrenceConsolidation declaration {name}"
+      if isPrivateName name || name.isInternal then
+        internalConsolidation := internalConsolidation.push name
+      else if (`NormalityChecker.DigitRecurrenceConsolidation).isPrefixOf name then
+        consolidationPublic := consolidationPublic + 1
     if listed.contains name then continue
     let optimization := origin == some `NormalityChecker.ArithmeticOptimization
     let includeDecl := match info with
       | .thmInfo _ =>
         (`NormalityChecker.ArithmeticBalance |>.isPrefixOf name) ||
           origin.any (`NormalityChecker |>.isPrefixOf ·)
-      | .defnInfo _ => discovery || optimization || origin == some `NormalityChecker.ArithmeticSynthesis
+      | .defnInfo _ => discovery || crossRadix || consolidation || optimization || origin == some `NormalityChecker.ArithmeticSynthesis
       | _ => false
     if !includeDecl then continue
     if isPrivateName name || name.isInternal then
@@ -1821,7 +1841,11 @@ run_cmd do
   logInfo m!"Auditing {internalOptimization.size} private or internal ArithmeticOptimization declarations."
   logInfo m!"DiscoveryIntegration has {discoveryPublic} public declarations and {internalDiscovery.size} private or internal declarations."
   logInfo m!"DiscoveryIntegration generated brecOn declarations: 0"
-  for decl in audited ++ internalOptimization ++ internalDiscovery do
+  logInfo m!"CrossRadixStoneham has {crossRadixPublic} public declarations and {internalCrossRadix.size} private or internal declarations."
+  logInfo m!"CrossRadixStoneham generated brecOn declarations: 0"
+  logInfo m!"DigitRecurrenceConsolidation has {consolidationPublic} public declarations and {internalConsolidation.size} private or internal declarations."
+  logInfo m!"DigitRecurrenceConsolidation generated brecOn declarations: 0"
+  for decl in audited ++ internalOptimization ++ internalDiscovery ++ internalCrossRadix ++ internalConsolidation do
     let axioms ← collectAxioms decl
     let unexpected := axioms.filter fun a => !permitted.contains a
     unless unexpected.isEmpty do
