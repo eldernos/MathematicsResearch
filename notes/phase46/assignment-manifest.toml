@@ -1,0 +1,48 @@
+schema_version = 1
+phase = 46
+title = "Phase 46 — Digit Recurrence, Partial Distribution and Formal Consolidation"
+branch = "research/phase-46-digit-recurrence"
+baseline_full_gate_commit = "ea9b65c28188f397d4d607edb091113d2d3dc371"
+baseline_full_gate_tree = "0ebf86d823899c61404d834ece36b7e3a5965775"
+baseline_verifier_census_commit = "13fc265561ddca26ca7b49b2916406dfe832cc16"
+baseline_receipt_commit = "ea21382f7f3ed61f2ece213874ba5a7ee8687b8d"
+baseline_receipt_tree = "73b61ee178013db488aa31ad114d01c0acb3ea18"
+baseline_main_commit = "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+baseline_ci_lean_runs = ["47302794916", "47304377473", "47307162366"]
+baseline_ci_manuscript_run = "47301141233"
+coordinator = "gemini-4-neon (thought_level=high)"
+model_policy = "GPT-6.2 Sol (xhigh principal math/formalization/audits, high engineering/deployment/repairs; NO Astra) and Claude Sonnet 5.5 (high ONLY for independent math, reviews, manuscripts, design); zero Gemini subagents"
+epistemic_note = "Cross-provider AI review is not independent human peer review."
+
+[baseline_inventory]
+results = 581
+general_result_range = "GF-01..GF-401"
+barriers = 184
+indexed_public_lean_theorems = 3112
+audited_public_declarations = 3899
+audited_private_internal_declarations = 352
+graph_nodes = 562
+graph_edges = 589
+engine_capabilities = 41
+replayable_checkers = 40
+python_tests_total = 675
+python_tests_skipped = 3
+external_open_problems = 12
+classical_benchmarks = 50
+arithmetic_family_benchmarks = 27
+
+[[assignment]]
+id = "S0-Init-Coordinator"
+wave = "Stage 0"
+campaign = "Stage 0 (S0.1)"
+model = "gemini-4-neon"
+harness = "antigravity"
+effort = "high"
+role = "coordinator"
+status = "completed"
+deliverables = [
+  "notes/phase46/assignment-manifest.toml",
+  "notes/phase46/research-ledger.md",
+  "notes/phase46/opportunistic-ledger.md",
+]
+notes = "Verified Phase 45 commits/trees (ea9b65c/0ebf86d8, 13fc265, ea21382/73b61ee1), CI correspondence (47302794916, 47301141233, 47304377473, 47307162366 all success), unchanged main (9a22456), and exact causes of the 3 skipped Hail Python tests. Created research/phase-46-digit-recurrence."
