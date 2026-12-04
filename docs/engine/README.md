@@ -125,4 +125,4 @@ python -m unittest discover -s scripts -p 'test_arithmetic_engine.py'
 
 Run Linux checks on Hail from Windows, as specified by the repository build policy. The benchmark uses fresh databases, measures execution including worker startup and storage, and asserts that candidate IDs, frontier entries and counters match across worker counts. The profile runs only the mathematical work units.
 
-[Architecture, schema and adapter guide](architecture.md) · [Performance and verification receipt](verification.md)
+[Architecture, schema and adapter guide](architecture.md) · [Performance and verification receipt](verification.md) · [Arithmetic Research Explorer specification](explorer-ui-spec.md)

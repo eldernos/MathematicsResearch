@@ -1,4 +1,4 @@
-"""Serve a read-only, loopback view of the ln 2 binary Pareto frontier."""
+"""Serve the loopback Arithmetic Research Explorer and legacy JSON views."""
 
 import argparse
 from contextlib import closing
@@ -22,8 +22,9 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from arithmetic_engine.runtime import Registry, record_identity
-from arithmetic_engine.api import ResearchAPI, handle_http
+from arithmetic_engine.api import APIError, ResearchAPI, check_host, handle_http
 from arithmetic_engine.config import Config
+from arithmetic_engine.explorer.projection import ExplorerData, handle_get
 from arithmetic_engine.migration import schema_version
 from arithmetic_engine.proof_accessibility import ProofFrontier, profiles
 from arithmetic_engine.sqlite_access import connect, snapshot
@@ -31,8 +32,22 @@ from arithmetic_engine.store import Store, job_record
 from arithmetic_engine.verifier import digest, encode
 
 JOINT = "asymptotic/binary-joint/total=limsup enclosure/depth=limsup enclosure/odd=limit enclosure"
-ASSETS = {"/": ("dashboard.html", "text/html"), "/dashboard.css": ("dashboard.css", "text/css"),
-          "/dashboard.js": ("dashboard.js", "text/javascript")}
+ASSETS = (
+    ("/", "dashboard.html", "text/html"),
+    ("/dashboard.css", "dashboard.css", "text/css"),
+    ("/dashboard.js", "dashboard.js", "text/javascript"),
+    ("/explorer/api.js", "explorer/api.js", "text/javascript"),
+    ("/explorer/router.js", "explorer/router.js", "text/javascript"),
+    ("/explorer/exact.js", "explorer/exact.js", "text/javascript"),
+    ("/explorer/format.js", "explorer/format.js", "text/javascript"),
+    ("/explorer/svg.js", "explorer/svg.js", "text/javascript"),
+    ("/explorer/charts.js", "explorer/charts.js", "text/javascript"),
+    ("/explorer/views.js", "explorer/views.js", "text/javascript"),
+    ("/explorer/theme-init.js", "explorer/theme-init.js", "text/javascript"),
+)
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; "
+       "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+LOOPBACK = IPv4Address("127.0.0.1")
 HERE = Path(__file__).resolve().parent
 READ_BATCH = 256
 RECEIPT_LIMIT = 32
@@ -334,35 +349,51 @@ class MultiDashboard:
 
 
 def make_handler(dashboard, research_api=None):
+    explorer = ExplorerData(research_api.catalogue) if research_api is not None else None
+    assets = {route: (name, content_type) for route, name, content_type in ASSETS}
+
     class Handler(BaseHTTPRequestHandler):
-        def respond(self, status, content_type, data, download=None):
+        def end_headers(self):
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            super().end_headers()
+
+        def respond(self, status, content_type, data, download=None, retry_after=None):
             self.send_response(status)
             self.send_header("Content-Type", f"{content_type}; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", CSP)
+            if retry_after is not None:
+                self.send_header("Retry-After", str(retry_after))
             if download:
                 self.send_header("Content-Disposition", f'attachment; filename="{download}"')
             self.end_headers()
             self.wfile.write(data)
 
         def do_GET(self):
-            if research_api is not None and self.path.startswith("/api/v1/"):
-                handle_http(self, research_api, IPv4Address("127.0.0.1"))
-                return
-            host = self.headers.get('Host', '').split(':', 1)[0]
-            if host not in {'127.0.0.1', 'localhost'}:
-                self.respond(HTTPStatus.BAD_REQUEST, 'text/plain', b'Use the loopback address')
-                return
             try:
+                check_host(self, LOOPBACK)
                 path = urlsplit(self.path).path
-                if path in ASSETS:
-                    name, content_type = ASSETS[path]
+                if (path.startswith("/api/v1/explorer/") or
+                        self.headers.get("Accept") == "application/octet-stream" and
+                        re.fullmatch(r"/api/v1/certificates/[0-9a-f]{64}/export", path)):
+                    handle_get(self, explorer, LOOPBACK)
+                    return
+                if research_api is not None and path.startswith("/api/v1/"):
+                    handle_http(self, research_api, LOOPBACK)
+                    return
+                if path in assets:
+                    name, content_type = assets[path]
                     self.respond(HTTPStatus.OK, content_type, (HERE/name).read_bytes())
                     return
                 selected = dashboard
                 scoped = isinstance(dashboard, MultiDashboard)
+                if path == "/api/explorer-mode":
+                    self.json_response({"mode": "multi" if scoped else "single-job",
+                                        "published": isinstance(dashboard, PublishedDashboard)})
+                    return
                 if scoped:
                     if path == "/api/databases":
                         self.json_response(dashboard.listing())
@@ -385,17 +416,20 @@ def make_handler(dashboard, research_api=None):
                                      download=f"{identity[:12]}.json")
                         return
                 self.respond(HTTPStatus.NOT_FOUND, "text/plain", b"Not found")
+            except APIError as error:
+                self.json_response({"error": str(error)}, status=error.status)
             except (sqlite3.Error, ValueError, FileNotFoundError):
                 self.respond(HTTPStatus.SERVICE_UNAVAILABLE, "text/plain", b"Database snapshot temporarily unavailable")
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
-        def json_response(self, payload):
-            self.respond(HTTPStatus.OK, "application/json", json.dumps(payload, allow_nan=False).encode("utf-8"))
+        def json_response(self, payload, status=HTTPStatus.OK, retry_after=None):
+            self.respond(status, "application/json", json.dumps(payload, allow_nan=False).encode("utf-8"),
+                         retry_after=retry_after)
 
         def do_POST(self):
             if research_api is not None and self.path.startswith("/api/v1/"):
-                handle_http(self, research_api, IPv4Address("127.0.0.1"))
+                handle_http(self, research_api, LOOPBACK)
             else:
                 self.send_error(HTTPStatus.NOT_IMPLEMENTED, "Unsupported method ('POST')")
 
@@ -442,7 +476,8 @@ def serve_dashboard(args, registry):
             raise ValueError("database does not exist")
         dashboard = Dashboard(args.database, args.job, args.references, args.run_state,
                               recover_journal=args.recover_journal)
-    research = ResearchAPI(Config.load(data_dir=getattr(args, "data_dir", None),
+    data_dir = getattr(args, "data_dir", None) or args.dir
+    research = ResearchAPI(Config.load(data_dir=data_dir,
                                        state_dir=getattr(args, "state_dir", None),
                                        config_file=getattr(args, "config_file", None),
                                        allow_requests=getattr(args, "allow_requests", None)))
