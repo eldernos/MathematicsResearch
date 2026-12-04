@@ -25,25 +25,75 @@
 | External Open Problems (`EOP-01`–`EOP-12`) | 12 |
 | Permanent classical / arithmetic-family benchmarks | 50 `BC` / 27 `BF` |
 
-## Campaign Progress Log
+## Chronological record
 
-### Stage 0 — Baseline, Reconstruction & Urgent External Preprint Audit (S0.1–S0.3)
-- `[completed]` `S0.1` Baseline commits, trees, CI runs (`47302794916`, `47301141233`, `47304377473`, `47307162366`), unchanged `main`, and Hail environment verified.
-- `[queued]` `S0-Audit-Phase45-Sol` (`gpt-6.2-sol xhigh`): Independent mathematical reconstruction of `GF-348`, `GF-350`, `GF-353`–`355`, `GF-364`, `GF-365`, `GF-366`–`367`, `GF-379`–`380`, `GF-384`–`385`, `GF-389`–`392` and R8 repair audit (`S0.2`).
-- `[queued]` `S0-Hexagon-Audit-Sol` (`gpt-6.2-sol xhigh`): Urgent primary-source & formal-dependency audit of Yin-Kai Yu (`hexagonmath.org/2612.00356v3`) and Shawn Krisman (`hexagonmath.org/2612.00426v1`) and immediate deduction check (`U_N/(log N)^2 -> infinity`, `S0.3`).
+### Stage 0 and initial Explorer deployment
 
-### Campaign XI (Track T0 — Owner-Authorized Live Hail Explorer Deployment)
-- `[queued]` `W1-T0-DeployExplorer-Sol` (`gpt-6.2-sol high`): Install clean Explorer checkout on Hail pinned to `ea21382`, configure `$HOME/.config/arithmetic-research-engine/config.toml` against read-only `/home/eldernos/NormalitySearch`, deploy durable `systemd --user` service on `127.0.0.1:8764`, configure agent access (Codex + Claude), run full production smoke test (`T0.7`), and record deployment receipt (`T0.8`).
+- **S0.1** (`e8edd3a`). Phase 45 trees, CI and three skip causes checked. [assignment-manifest.toml](assignment-manifest.toml)
+- **S0.2** (`8fe4967`, `e3f0cd6`). Nine Phase 45 families reconstructed and R3 repair reconciled. [s0-audit-phase45-sol.md](s0-audit-phase45-sol.md)
+- **S0.3** (`7086298`, `e3f0cd6`). Version and dependency audit, conditional GF-402 and GF-441. [s0-hexagon-preprints-audit-sol.md](s0-hexagon-preprints-audit-sol.md)
+- **T0** (`7ad2758`, `61ac9b1`). Read-only production smoke passed at ea21382. [t0-hail-deployment-receipt.md](t0-hail-deployment-receipt.md)
 
-### Campaigns I–X & XII — Wave I Parallel Tracks
-- `[queued]` `W1-A-DigitRecurrence-Sol` (`gpt-6.2-sol xhigh`): Campaign I Track A (`A1`–`A6`) classical digit recurrence, sparse interval-hitting, missing-digit exclusion, stationary LP lower frequencies, information thresholds, quantitative counts.
-- `[queued]` `W1-A-Alternative-Sonnet` (`claude-sonnet-5-5 high`): Substantively independent mathematical attack on Campaign I & Campaign II (missing-digit exclusion, Cantor sets, symbolic/LP certificates, partial-coverage transfer).
-- `[queued]` `W1-BC-StonehamTransfer-Sol` (`gpt-6.2-sol xhigh`): Campaign II Track B (`B1`–`B4`) + Campaign III Track C (`C1`–`C3`) — general `GF-365` transfer theorem, generalized incomplete-cycle estimates, pre-clearing gaps on `α_{2,3}` (bases `20, 40`) & `α_{3,5}` (base `6`), ternary `α_{2,3}` two-pair criterion (`GF-364`).
-- `[queued]` `W1-DE-LogOrder-Sol` (`gpt-6.2-sol xhigh`): Campaign IV Track D (`D1`–`D5`) + Campaign V Track E (`E1`–`E2`) — wrap-duration escape, rational-state mean, weighted finite-family decomposition, order-extension ladder, weakest sufficient hypothesis search.
-- `[queued]` `W1-O-ExternalProblems-Sol` (`gpt-6.2-sol xhigh`): Campaign VI Track O (`O1`–`O5`) — Erdős `#68`, literal `#264`, `#257` & divisibility-chain subclasses, structural `#406`, Mahler Cantor-set / weak Borel occurrence questions.
-- `[queued]` `W1-FG-PartitionsLambertGeneral-Sol` (`gpt-6.2-sol xhigh`): Campaign VII Track F (`F1`–`F5`) + Campaign VIII Track G (`G1`–`G5`) — elementary partitions, `E(2)`/`E^*(2)`/`E(4)`/signed Lambert, polynomial phases, divisibility chains, mixed clocks/theta/Euler, Markov/Bernoulli discrepancy.
-- `[queued]` `W1-W1-Wildcard-Sol` (`gpt-6.2-sol xhigh`) & `W1-W2-Wildcard-Sonnet` (`claude-sonnet-5-5 high`): Campaign IX Protected Wildcards (~12%).
-- `[queued]` `W1-L1-LeanStoneham-Sol` (`gpt-6.2-sol xhigh`): Campaign X Track L Priority 1 — Complete Lean 4 formalization of **`GF-365`** (finite character sum, incomplete-cycle bound, window coverage, final cross-radix Stoneham discrepancy & positive lower word frequencies!) + machine-readable formalization coverage map (`L1`).
-- `[queued]` `W1-L2-LeanConsolidation-Sol` (`gpt-6.2-sol xhigh`): Campaign X Track L Priorities 2–7 — Complete Lean 4 formalization of `GF-384`–`385` (including binary initial-period-2 `a_0 = 2`!), `GF-322` (binary transition/discrepancy equivalence), general partial-coverage/infinite-occurrence transfer theorems, `GF-364` two-pair criterion, and stationary occurrence/certificate bridges (`L4`).
-- `[queued]` `W1-P1-StonehamManuscript-Sonnet` (`claude-sonnet-5-5 high`): Campaign III `C4` + Campaign XII Track P — Standalone specialist manuscript **Positive Word Frequencies and Discrepancy Bounds for Stoneham Numbers in Cross-Radix Expansions** (`papers/candidate-n-cross-radix-stoneham-v1/`), Candidate M v2 (`GF-380`), complexity manuscript assessment, `GF-101` priority continuation.
-- `[queued]` `W1-P2-BenchmarksGlossarySite-Sonnet` (`claude-sonnet-5-5 high`): Campaign XII `P1`–`P2` + Campaign VI `EOP` expansion — Occurrence benchmark schema expansion (without mutating `BC-01..50` / `BF-01..27` roster IDs!), 9 new glossary definitions, expanded `EOP` catalogue (Mahler, weak Borel, Erdős `#257`), and public website polish with strict private/public separation.
+### Wave I · mathematical, formal and publication campaigns
+
+- **A** (`ba055f6`, `e3f0cd6`). Guarded returns, stationary duals, Euler counts. [w1-a-digit-recurrence-sol.md](w1-a-digit-recurrence-sol.md)
+- **A-Alt** (`db10f6c`, `3a94830`). Affine Cantor graphs, moment forcing, local carries. [w1-a-alternative-sonnet.md](w1-a-alternative-sonnet.md)
+- **BC** (`3759991`, `e3f0cd6`). Cycle completion, exact residues and ternary pair estimates. [w1-bc-stoneham-transfer-sol.md](w1-bc-stoneham-transfer-sol.md)
+- **DE** (`78a9a6b`, `e3f0cd6`). Corrected mean, reset packets and exact order tests. [w1-de-log-order-sol.md](w1-de-log-order-sol.md)
+- **O** (`9152c5e`, `e3f0cd6`). Erdős corridors and shift recovery, Mahler equivalence, sparse supports. [w1-o-external-problems-sol.md](w1-o-external-problems-sol.md)
+- **FG** (`28de00f`, `e3f0cd6`). Rotating banks, Lambert frequency and carry laws, phases, mixed clocks, Markov and theta. [w1-fg-partitions-lambert-general-sol.md](w1-fg-partitions-lambert-general-sol.md)
+- **W1** (`c9f6a30`, `e3f0cd6`). Sharp integer multiplier threshold and rational packing. [w1-wildcard-sol.md](w1-wildcard-sol.md)
+- **W2** (`74dcac1`, `74ee4a5`). Borel and effective discrepancy atlas. [w1-wildcard-sonnet.md](w1-wildcard-sonnet.md)
+- **L1** (`19f7040`, `14c0f50`, `c9c1e80`). Classical strict discrepancy, word liminfs and supporting Fourier bound. [w1-l1-lean-stoneham-sol.md](w1-l1-lean-stoneham-sol.md)
+- **L2** (`af232b8`, `14c0f50`, `c9c1e80`). Full strict-chain theorem and general window, LP, pair and Hamming bridges. [w1-l2-lean-consolidation-sol.md](w1-l2-lean-consolidation-sol.md)
+- **P1** (`41527a7`, `e9bb4bd`). Candidate N, M v2, complexity assessment and GF-101 priority continuation. [w1-p1-manuscripts-sonnet.md](w1-p1-manuscripts-sonnet.md)
+- **P2** (`e425ba4`, `74ee4a5`). 28 occurrence rows, three external questions, nine glossary entries and public-site checks. [w1-p2-benchmarks-glossary-site-sonnet.md](w1-p2-benchmarks-glossary-site-sonnet.md)
+
+### Wave II · live replay, adversarial review and five repairs
+
+- **T1** (`b8830da`). Claude Agent harness query and exact replay, owner interactive trust pending. [w2-t1-live-explorer-sonnet.md](w2-t1-live-explorer-sonnet.md)
+- **T2** (`ce51f38`, `6bfa398`). Five exact checker families with finite and asymptotic scopes separated. [w2-t234-occurrence-adapters-sol.md](w2-t234-occurrence-adapters-sol.md)
+- **T3** (`ce51f38`, `6bfa398`). Exact objective filters and claimed versus computed coverage. [phase46-occurrence-search.md](../../docs/engine/phase46-occurrence-search.md)
+- **T4** (`ce51f38`, `6bfa398`). Digest-pinned isolated replay and retryable claims. [scratch.py](../../scripts/arithmetic_engine/scratch.py)
+- **R1** (`1aa2f00`). Mathematical reconstruction and finite verifier replay, repaired at e3f0cd6. [r1-review-abcdew1-sonnet.md](r1-review-abcdew1-sonnet.md)
+- **R2** (`7d6a451`). Occurrence, privacy, threshold and verifier review, repaired at 74ee4a5. [r2-review-p2-w2-sol.md](r2-review-p2-w2-sol.md)
+- **R3** (`cec3d99`). Proof and scope audit, e3f0cd6 repairs and W4-B closure of public wording M-1. [r3-review-fgos0-sonnet.md](r3-review-fgos0-sonnet.md)
+- **R4** (`aae7c2d`). Carry, symbolic, moment and transfer audit, repaired at 3a94830. [r4-review-aalt-sol.md](r4-review-aalt-sol.md)
+- **R5** (`c9c1e80`). Hail build, axiom audit and two leanchecker passes, coverage alignment assigned to Wave IV. [r5-review-lean-sonnet.md](r5-review-lean-sonnet.md)
+- **R6** (`3c4e276`). Exactness, scope and scratch-isolation audit, repaired at 6bfa398. [r6-review-t234-sonnet.md](r6-review-t234-sonnet.md)
+- **R7** (`79faeff`). Both manuscript reconstructions, source and PDF review, repaired at e9bb4bd. [r7-review-p1-manuscripts-sol.md](r7-review-p1-manuscripts-sol.md)
+- **R1-R3-repair** (`e3f0cd6`). Proof-scope and verifier corrections to Wave I and Stage 0. [r1-review-abcdew1-sonnet.md](r1-review-abcdew1-sonnet.md)
+- **R2-repair** (`74ee4a5`). Registry, gap, privacy and atlas corrections. [w1-p2-benchmarks-glossary-site-sonnet.md](w1-p2-benchmarks-glossary-site-sonnet.md)
+- **R4-repair** (`3a94830`). Corrected carries, phases and verifier controls. [w1-a-alternative-sonnet.md](w1-a-alternative-sonnet.md)
+- **R6-repair** (`6bfa398`). Finite-scope filters, explicit coverage source and scratch retry/claim lifecycle. [w2-t234-occurrence-adapters-sol.md](w2-t234-occurrence-adapters-sol.md)
+- **R7-repair** (`e9bb4bd`). Revised statements, references, exact checkers, rebuilt PDFs and priority notes. [w1-p1-manuscripts-sonnet.md](w1-p1-manuscripts-sonnet.md)
+
+### Wave III · escalation and review
+
+- **W3** (`c00f9a7`). Multi-radix Stoneham, ternary recurrence, carry graphs, binary lifts and Euler power radices. [w3-escalation-sol.md](w3-escalation-sol.md)
+- **R8** (`5991ec2`). All four fronts accepted, zero Critical and Moderate findings, six Minor. [r8-review-w3-sonnet.md](r8-review-w3-sonnet.md)
+- **R8-repair** (`43f6584`). Six Minor fixes with matching ordinary and optimized verifier output. [w3-escalation-sol.md](w3-escalation-sol.md)
+
+### Wave IV · integration
+
+- **W4-0** (`87929b7`). Permanent registry, barriers, coverage and integration boundaries. [w4-synthesis-registry-blueprint-sol.md](w4-synthesis-registry-blueprint-sol.md)
+- **W4-A** (`77d105a`). Registry, atlas and inventory sources delivered on the sibling branch. Combined regeneration and release verification remain pending. [w4-synthesis-registry-blueprint-sol.md](w4-synthesis-registry-blueprint-sol.md)
+- **W4-B**. The commit containing this manifest is the W4-B prose delivery; final release receipt follows combined Hail and CI gates. [README.md](README.md)
+
+## Mathematical results by campaign
+
+- **I · Classical recurrence.** Paper proof GF-403, GF-406–GF-410 and GF-412 give exact guarded predicates, sharp conditional duals, Euler counts, affine omission tests and carry costs. GF-404 and GF-405 kernel-verify the transfers under their hypotheses. GF-411 is a finite census. BA-185–BA-189, BA-203, BA-205, BA-208, BA-210, BA-212 and BA-213 record target and scope barriers. [Track A](w1-a-digit-recurrence-sol.md) · [Alternative](w1-a-alternative-sonnet.md)
+- **II–III · Partial and Stoneham transfer.** Paper proof GF-413–GF-418 gives incomplete-cycle estimates, exact gap models, product-uniform cleared windows, superlogarithmic ternary pair-family counts, signed count transfer and macroscopic gap changes. GF-364 and GF-365 are Lean-supported paper proofs. BA-190–BA-192 isolate the ordered gap and actual ternary estimates. [Track BC](w1-bc-stoneham-transfer-sol.md) · [Wave III](w3-escalation-sol.md)
+- **IV–V · Logarithms and order.** Paper proof GF-419–GF-422 gives corrected wrap and seam identities, reset geometry, certificate depth requirements and an integer lift from exact binary order one to any prescribed finite order. GF-402 and GF-441 are Conditional with External input. BA-201–BA-203, BA-207–BA-208, BA-211–BA-212 and BA-215 specify the missing orbit and cofactor control. [Track DE](w1-de-log-order-sol.md) · [Preprint audit](s0-hexagon-preprints-audit-sol.md)
+- **VI · Named problems.** Paper proof GF-423–GF-428 supplies higher corridors, shift reconstruction, strict-chain transcendence and summable-support laws, powers-of-two restrictions and Mahler's equivalence. BA-193–BA-195 and BA-206 give exact remaining obligations. EOP-01–EOP-15 retain their original resolution statuses. [Track O](w1-o-external-problems-sol.md) · [Registry](../../docs/benchmarks/open-problems.toml)
+- **VII–VIII · Partitions and intrinsic laws.** GF-429–GF-432, GF-434, GF-436 and GF-440 are Paper proofs. GF-433 and GF-435 are Finite certificates at their stated parameters. GF-385's word-frequency computation is chain-relative, with BA-204 exhibiting noneffective chains. BA-196 and BA-214 track bank reuse and the octal triple threshold. [Track FG](w1-fg-partitions-lambert-general-sol.md)
+- **IX · Protected discovery.** GF-437–GF-439 are Paper proofs. BA-197–BA-200 and BA-209 record threshold, descriptive and effective barriers. Wave III integrates carry graph and order-lift discoveries without changing the benchmark classifications. [Wildcard ledger](opportunistic-ledger.md)
+- **X · Lean.** GF-384, GF-404 and GF-405 have complete kernel coverage. GF-322, GF-364, GF-365 and GF-385 are partial at the registry headline scope. Both modules passed targeted Hail build, full axiom sweep and module leanchecker at R5. [Formal map](formal-phase46.md) · [R5](r5-review-lean-sonnet.md)
+- **XI · Explorer.** The read-only Hail service at `ea21382` exposed five databases. T1 replayed live evidence from the Claude Agent harness, while the owner's interactive workspace trust remained pending. T2–T4 are independently integrated on the research branch as finite replay and proof-accessibility tools. R6 records Windows and Hail tests at its reviewed pin, and the repair separates finite objective labels, exact coverage sources and retry lifecycle. [Deployment](t0-hail-deployment-receipt.md) · [Live replay](w2-t1-live-explorer-sonnet.md) · [Adapters](w2-t234-occurrence-adapters-sol.md) · [R6](r6-review-t234-sonnet.md)
+- **XII · Publication and navigation.** Candidate N and Candidate M v2 were packaged, reviewed and repaired. R7's reconstruction and finite receipts have manuscript-specific scope. P2's occurrence schema, glossary and external problem additions were audited and repaired. Human specialist and priority gates remain open. [Manuscripts](w1-p1-manuscripts-sonnet.md) · [R7](r7-review-p1-manuscripts-sol.md) · [P2](w1-p2-benchmarks-glossary-site-sonnet.md) · [R2](r2-review-p2-w2-sol.md)
+
+## Integration and verification state
+
+The [Wave IV blueprint](w4-synthesis-registry-blueprint-sol.md) assigns GF-402–GF-441 and BA-185–BA-215. Its combined target is 621 result inventory rows, 215 barriers, 638 graph nodes, 632 graph edges and 104 coverage records. The existing BC-01–BC-50 and BF-01–BF-27 statuses have no upgrades. OB-01–OB-28 track weaker recurrence properties.
+
+These counts describe the intended combined registry, with the R5 kernel audit and R1–R8 receipts scoped to their recorded revisions. The combined generator, Hail release verification and corresponding GitHub Actions CI are integration work. The final verification receipt will record their actual commit, tree, outcomes, reused evidence and skips.

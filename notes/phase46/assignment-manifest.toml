@@ -31,18 +31,504 @@ external_open_problems = 12
 classical_benchmarks = 50
 arithmetic_family_benchmarks = 27
 
+[integration_checkpoint]
+base = "87929b7"
+general_result_range = "GF-402..GF-441"
+barrier_range = "BA-185..BA-215"
+occurrence_range = "OB-01..OB-28"
+external_problem_range = "EOP-01..EOP-15"
+release_gate = "pending combined Hail gate and GitHub Actions CI"
+
 [[assignment]]
-id = "S0-Init-Coordinator"
+id = "S0.1"
 wave = "Stage 0"
-campaign = "Stage 0 (S0.1)"
+campaign = "baseline & coordination"
 model = "gemini-4-neon"
 harness = "antigravity"
 effort = "high"
 role = "coordinator"
 status = "completed"
-deliverables = [
-  "notes/phase46/assignment-manifest.toml",
-  "notes/phase46/research-ledger.md",
-  "notes/phase46/opportunistic-ledger.md",
-]
-notes = "Verified Phase 45 commits/trees (ea9b65c/0ebf86d8, 13fc265, ea21382/73b61ee1), CI correspondence (47302794916, 47301141233, 47304377473, 47307162366 all success), unchanged main (9a22456), and exact causes of the 3 skipped Hail Python tests. Created research/phase-46-digit-recurrence."
+commits = ["e8edd3a"]
+deliverables = ["notes/phase46/assignment-manifest.toml"]
+notes = "Phase 45 trees, CI and three skip causes checked"
+
+[[assignment]]
+id = "S0.2"
+wave = "Stage 0"
+campaign = "baseline reconstruction"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["8fe4967", "e3f0cd6"]
+deliverables = ["notes/phase46/s0-audit-phase45-sol.md"]
+notes = "Nine Phase 45 families reconstructed and R3 repair reconciled"
+
+[[assignment]]
+id = "S0.3"
+wave = "Stage 0"
+campaign = "external preprints"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["7086298", "e3f0cd6"]
+deliverables = ["notes/phase46/s0-hexagon-preprints-audit-sol.md"]
+notes = "Version and dependency audit, conditional GF-402 and GF-441"
+
+[[assignment]]
+id = "T0"
+wave = "Campaign XI"
+campaign = "live deployment"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "operations"
+status = "completed"
+commits = ["7ad2758", "61ac9b1"]
+deliverables = ["notes/phase46/t0-hail-deployment-receipt.md", "docs/engine/hail-deployment.md"]
+notes = "Read-only production smoke passed at ea21382"
+
+[[assignment]]
+id = "T1"
+wave = "Campaign XI / Wave II"
+campaign = "live research usage"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "replay"
+status = "completed"
+commits = ["b8830da"]
+deliverables = ["notes/phase46/w2-t1-live-explorer-sonnet.md"]
+notes = "Claude Agent harness query and exact replay, owner interactive trust pending"
+
+[[assignment]]
+id = "T2"
+wave = "Campaign XI / Wave II"
+campaign = "occurrence adapters"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "engineering"
+status = "completed"
+commits = ["ce51f38", "6bfa398"]
+deliverables = ["notes/phase46/w2-t234-occurrence-adapters-sol.md", "scripts/arithmetic_engine/phase46_occurrence.py"]
+notes = "Five exact checker families with finite and asymptotic scopes separated"
+
+[[assignment]]
+id = "T3"
+wave = "Campaign XI / Wave II"
+campaign = "proof-accessibility filters"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "engineering"
+status = "completed"
+commits = ["ce51f38", "6bfa398"]
+deliverables = ["docs/engine/phase46-occurrence-search.md"]
+notes = "Exact objective filters and claimed versus computed coverage"
+
+[[assignment]]
+id = "T4"
+wave = "Campaign XI / Wave II"
+campaign = "bounded scratch search"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "engineering"
+status = "completed"
+commits = ["ce51f38", "6bfa398"]
+deliverables = ["scripts/arithmetic_engine/scratch.py"]
+notes = "Digest-pinned isolated replay and retryable claims"
+
+[[assignment]]
+id = "A"
+wave = "Wave I"
+campaign = "I · classical recurrence"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["ba055f6", "e3f0cd6"]
+deliverables = ["notes/phase46/w1-a-digit-recurrence-sol.md", "scripts/phase46_a_digit_recurrence_sol.py"]
+notes = "Guarded returns, stationary duals, Euler counts"
+
+[[assignment]]
+id = "A-Alt"
+wave = "Wave I"
+campaign = "I–II · alternative recurrence"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "mathematics"
+status = "completed"
+commits = ["db10f6c", "3a94830"]
+deliverables = ["notes/phase46/w1-a-alternative-sonnet.md", "scripts/phase46_a_alternative_sonnet.py"]
+notes = "Affine Cantor graphs, moment forcing, local carries"
+
+[[assignment]]
+id = "BC"
+wave = "Wave I"
+campaign = "II–III · Stoneham transfer"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["3759991", "e3f0cd6"]
+deliverables = ["notes/phase46/w1-bc-stoneham-transfer-sol.md", "scripts/phase46_bc_stoneham_transfer_sol.py"]
+notes = "Cycle completion, exact residues and ternary pair estimates"
+
+[[assignment]]
+id = "DE"
+wave = "Wave I"
+campaign = "IV–V · logarithms and order"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["78a9a6b", "e3f0cd6"]
+deliverables = ["notes/phase46/w1-de-log-order-sol.md", "scripts/phase46_de_log_order_sol.py"]
+notes = "Corrected mean, reset packets and exact order tests"
+
+[[assignment]]
+id = "O"
+wave = "Wave I"
+campaign = "VI · external problems"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["9152c5e", "e3f0cd6"]
+deliverables = ["notes/phase46/w1-o-external-problems-sol.md", "scripts/phase46_o_external_problems_sol.py"]
+notes = "Erdős corridors and shift recovery, Mahler equivalence, sparse supports"
+
+[[assignment]]
+id = "FG"
+wave = "Wave I"
+campaign = "VII–VIII · partitions and digit laws"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["28de00f", "e3f0cd6"]
+deliverables = ["notes/phase46/w1-fg-partitions-lambert-general-sol.md", "scripts/phase46_fg_partitions_lambert_general_sol.py"]
+notes = "Rotating banks, Lambert frequency and carry laws, phases, mixed clocks, Markov and theta"
+
+[[assignment]]
+id = "W1"
+wave = "Wave I"
+campaign = "IX · protected wildcard"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["c9f6a30", "e3f0cd6"]
+deliverables = ["notes/phase46/w1-wildcard-sol.md", "scripts/phase46_wildcard_sol.py"]
+notes = "Sharp integer multiplier threshold and rational packing"
+
+[[assignment]]
+id = "W2"
+wave = "Wave I"
+campaign = "IX · protected wildcard"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "mathematics"
+status = "completed"
+commits = ["74dcac1", "74ee4a5"]
+deliverables = ["notes/phase46/w1-wildcard-sonnet.md", "scripts/phase46_wildcard_sonnet.py"]
+notes = "Borel and effective discrepancy atlas"
+
+[[assignment]]
+id = "L1"
+wave = "Wave I"
+campaign = "X · Stoneham formalization"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "Lean"
+status = "completed"
+commits = ["19f7040", "14c0f50", "c9c1e80"]
+deliverables = ["notes/phase46/w1-l1-lean-stoneham-sol.md", "NormalityChecker/CrossRadixStoneham.lean"]
+notes = "Classical strict discrepancy, word liminfs and supporting Fourier bound"
+
+[[assignment]]
+id = "L2"
+wave = "Wave I"
+campaign = "X · recurrence formalization"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "Lean"
+status = "completed"
+commits = ["af232b8", "14c0f50", "c9c1e80"]
+deliverables = ["notes/phase46/w1-l2-lean-consolidation-sol.md", "NormalityChecker/DigitRecurrenceConsolidation.lean"]
+notes = "Full strict-chain theorem and general window, LP, pair and Hamming bridges"
+
+[[assignment]]
+id = "P1"
+wave = "Wave I"
+campaign = "III/C4 and XII/P3 · manuscripts"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "manuscripts"
+status = "completed"
+commits = ["41527a7", "e9bb4bd"]
+deliverables = ["notes/phase46/w1-p1-manuscripts-sonnet.md", "papers/candidate-n-cross-radix-stoneham-v1/paper.tex", "papers/candidate-m-polynomial-phase-v2/paper.tex"]
+notes = "Candidate N, M v2, complexity assessment and GF-101 priority continuation"
+
+[[assignment]]
+id = "P2"
+wave = "Wave I"
+campaign = "VI and XII/P1–P2 · benchmarks and site"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "documentation"
+status = "completed"
+commits = ["e425ba4", "74ee4a5"]
+deliverables = ["notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "docs/benchmarks/occurrence-benchmarks.toml", "docs/benchmarks/open-problems.toml", "docs/glossary.md"]
+notes = "28 occurrence rows, three external questions, nine glossary entries and public-site checks"
+
+[[assignment]]
+id = "R1"
+wave = "Wave II"
+campaign = "A, BC, DE and W1"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "review"
+status = "completed"
+commits = ["1aa2f00"]
+deliverables = ["notes/phase46/r1-review-abcdew1-sonnet.md"]
+notes = "Mathematical reconstruction and finite verifier replay, repaired at e3f0cd6"
+
+[[assignment]]
+id = "R2"
+wave = "Wave II"
+campaign = "P2 and W2"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "review"
+status = "completed"
+commits = ["7d6a451"]
+deliverables = ["notes/phase46/r2-review-p2-w2-sol.md"]
+notes = "Occurrence, privacy, threshold and verifier review, repaired at 74ee4a5"
+
+[[assignment]]
+id = "R3"
+wave = "Wave II"
+campaign = "FG, O, S0.2 and S0.3"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "review"
+status = "completed"
+commits = ["cec3d99"]
+deliverables = ["notes/phase46/r3-review-fgos0-sonnet.md"]
+notes = "Proof and scope audit, e3f0cd6 repairs and W4-B closure of public wording M-1"
+
+[[assignment]]
+id = "R4"
+wave = "Wave II"
+campaign = "A-Alt"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "review"
+status = "completed"
+commits = ["aae7c2d"]
+deliverables = ["notes/phase46/r4-review-aalt-sol.md"]
+notes = "Carry, symbolic, moment and transfer audit, repaired at 3a94830"
+
+[[assignment]]
+id = "R5"
+wave = "Wave II"
+campaign = "X/L5 · L1 and L2"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "review"
+status = "completed"
+commits = ["c9c1e80"]
+deliverables = ["notes/phase46/r5-review-lean-sonnet.md"]
+notes = "Hail build, axiom audit and two leanchecker passes, coverage alignment assigned to Wave IV"
+
+[[assignment]]
+id = "R6"
+wave = "Wave II"
+campaign = "T2–T4"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "review"
+status = "completed"
+commits = ["3c4e276"]
+deliverables = ["notes/phase46/r6-review-t234-sonnet.md"]
+notes = "Exactness, scope and scratch-isolation audit, repaired at 6bfa398"
+
+[[assignment]]
+id = "R7"
+wave = "Wave II"
+campaign = "P1 manuscripts"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "review"
+status = "completed"
+commits = ["79faeff"]
+deliverables = ["notes/phase46/r7-review-p1-manuscripts-sol.md"]
+notes = "Both manuscript reconstructions, source and PDF review, repaired at e9bb4bd"
+
+[[assignment]]
+id = "R1-R3-repair"
+wave = "Wave II"
+campaign = "R1 and R3"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "repair"
+status = "completed"
+commits = ["e3f0cd6"]
+deliverables = ["notes/phase46/r1-review-abcdew1-sonnet.md", "notes/phase46/r3-review-fgos0-sonnet.md"]
+notes = "Proof-scope and verifier corrections to Wave I and Stage 0"
+
+[[assignment]]
+id = "R2-repair"
+wave = "Wave II"
+campaign = "P2 and W2"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "repair"
+status = "completed"
+commits = ["74ee4a5"]
+deliverables = ["notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-wildcard-sonnet.md"]
+notes = "Registry, gap, privacy and atlas corrections"
+
+[[assignment]]
+id = "R4-repair"
+wave = "Wave II"
+campaign = "A-Alt"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "repair"
+status = "completed"
+commits = ["3a94830"]
+deliverables = ["notes/phase46/w1-a-alternative-sonnet.md", "scripts/phase46_a_alternative_sonnet.py"]
+notes = "Corrected carries, phases and verifier controls"
+
+[[assignment]]
+id = "R6-repair"
+wave = "Wave II"
+campaign = "T2–T4"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "repair"
+status = "completed"
+commits = ["6bfa398"]
+deliverables = ["notes/phase46/w2-t234-occurrence-adapters-sol.md", "scripts/test_arithmetic_phase46_occurrence.py"]
+notes = "Finite-scope filters, explicit coverage source and scratch retry/claim lifecycle"
+
+[[assignment]]
+id = "R7-repair"
+wave = "Wave II"
+campaign = "P1 manuscripts"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "repair"
+status = "completed"
+commits = ["e9bb4bd"]
+deliverables = ["notes/phase46/w1-p1-manuscripts-sonnet.md", "papers/CANDIDATES.md"]
+notes = "Revised statements, references, exact checkers, rebuilt PDFs and priority notes"
+
+[[assignment]]
+id = "W3"
+wave = "Wave III"
+campaign = "I–V and IX · escalations"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematics"
+status = "completed"
+commits = ["c00f9a7"]
+deliverables = ["notes/phase46/w3-escalation-sol.md", "scripts/phase46_w3_escalation_sol.py"]
+notes = "Multi-radix Stoneham, ternary recurrence, carry graphs, binary lifts and Euler power radices"
+
+[[assignment]]
+id = "R8"
+wave = "Wave III"
+campaign = "W3"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "review"
+status = "completed"
+commits = ["5991ec2"]
+deliverables = ["notes/phase46/r8-review-w3-sonnet.md"]
+notes = "All four fronts accepted, zero Critical and Moderate findings, six Minor"
+
+[[assignment]]
+id = "R8-repair"
+wave = "Wave III"
+campaign = "W3"
+model = "gemini-4-neon"
+harness = "antigravity"
+effort = "high"
+role = "repair"
+status = "completed"
+commits = ["43f6584"]
+deliverables = ["notes/phase46/w3-escalation-sol.md", "scripts/phase46_w3_escalation_sol.py"]
+notes = "Six Minor fixes with matching ordinary and optimized verifier output"
+
+[[assignment]]
+id = "W4-0"
+wave = "Wave IV"
+campaign = "integration design"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "synthesis"
+status = "completed"
+commits = ["87929b7"]
+deliverables = ["notes/phase46/w4-synthesis-registry-blueprint-sol.md"]
+notes = "Permanent registry, barriers, coverage and integration boundaries"
+
+[[assignment]]
+id = "W4-A"
+wave = "Wave IV"
+campaign = "registry, atlas and inventory"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "integration"
+status = "completed"
+commits = ["77d105a"]
+deliverables = ["notes/phase46/w4-synthesis-registry-blueprint-sol.md", "docs/registry/GF.toml", "docs/atlas/barriers.toml", "docs/atlas/formalization-coverage.toml"]
+notes = "Registry, atlas and inventory sources delivered on sibling branch; combined regeneration and release verification pending"
+
+[[assignment]]
+id = "W4-B"
+wave = "Wave IV"
+campaign = "checkpoint and survey prose"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "integration"
+status = "completed"
+commits = []
+deliverables = ["notes/phase46/README.md", "notes/phase46/formal-phase46.md", "notes/phase46/assignment-manifest.toml", "notes/phase46/research-ledger.md", "notes/phase46/opportunistic-ledger.md", "README.md", "docs/principal-results.md", "docs/open-problems.md", "docs/survey.md"]
+notes = "The commit containing this manifest is the W4-B prose delivery; final release receipt follows combined Hail and CI gates"
