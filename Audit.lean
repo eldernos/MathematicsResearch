@@ -1,6 +1,80 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 45 DiscoveryIntegration declarations and generated equations.
+#print axioms NormalityChecker.DiscoveryIntegration.binaryTransitionIndex
+#print axioms NormalityChecker.DiscoveryIntegration.binary_collective_balance_iff
+#print axioms NormalityChecker.DiscoveryIntegration.binary_multiplier_five_witness
+#print axioms NormalityChecker.DiscoveryIntegration.binary_quadratic_exceptional_phases
+#print axioms NormalityChecker.DiscoveryIntegration.binary_quadratic_five_obstruction
+#print axioms NormalityChecker.DiscoveryIntegration.binary_transition_iff_odd_index
+#print axioms NormalityChecker.DiscoveryIntegration.chainLambert
+#print axioms NormalityChecker.DiscoveryIntegration.chainLambert.eq_1
+#print axioms NormalityChecker.DiscoveryIntegration.collective_digit_transfer
+#print axioms NormalityChecker.DiscoveryIntegration.collective_threshold
+#print axioms NormalityChecker.DiscoveryIntegration.countable_collective_carry
+#print axioms NormalityChecker.DiscoveryIntegration.cross_radix_clearance
+#print axioms NormalityChecker.DiscoveryIntegration.cross_radix_word_carry
+#print axioms NormalityChecker.DiscoveryIntegration.cubic_phase_difference
+#print axioms NormalityChecker.DiscoveryIntegration.cubic_relation_visible_iff
+#print axioms NormalityChecker.DiscoveryIntegration.endpoint_order_extension
+#print axioms NormalityChecker.DiscoveryIntegration.endpoint_order_extension_limit
+#print axioms NormalityChecker.DiscoveryIntegration.erdos406_ternary_lag
+#print axioms NormalityChecker.DiscoveryIntegration.factorialHead
+#print axioms NormalityChecker.DiscoveryIntegration.factorial_carry_corridor
+#print axioms NormalityChecker.DiscoveryIntegration.factorial_digit_carry
+#print axioms NormalityChecker.DiscoveryIntegration.factorial_head_step
+#print axioms NormalityChecker.DiscoveryIntegration.factorial_reciprocal_correction
+#print axioms NormalityChecker.DiscoveryIntegration.factorial_tail_budget
+#print axioms NormalityChecker.DiscoveryIntegration.finite_certificate_excludes
+#print axioms NormalityChecker.DiscoveryIntegration.finite_collective_carry
+#print axioms NormalityChecker.DiscoveryIntegration.finite_markov_optimum_unique
+#print axioms NormalityChecker.DiscoveryIntegration.finite_markov_policy_rational
+#print axioms NormalityChecker.DiscoveryIntegration.floor_with_tail
+#print axioms NormalityChecker.DiscoveryIntegration.forced_digit_sum
+#print axioms NormalityChecker.DiscoveryIntegration.geometric_tail_window
+#print axioms NormalityChecker.DiscoveryIntegration.guarded_word_interval
+#print axioms NormalityChecker.DiscoveryIntegration.guarded_word_weight_sum
+#print axioms NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion
+#print axioms NormalityChecker.DiscoveryIntegration.lambert_chain_greedy_prefix
+#print axioms NormalityChecker.DiscoveryIntegration.lambert_chain_low_counter
+#print axioms NormalityChecker.DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period
+#print axioms NormalityChecker.DiscoveryIntegration.lambert_chain_zero_carry_reflection
+#print axioms NormalityChecker.DiscoveryIntegration.mixed_radix_carry
+#print axioms NormalityChecker.DiscoveryIntegration.narrow_enclosure_transition_count
+#print axioms NormalityChecker.DiscoveryIntegration.narrow_enclosure_unique_transition
+#print axioms NormalityChecker.DiscoveryIntegration.oddCutoff
+#print axioms NormalityChecker.DiscoveryIntegration.oddCutoff.eq_1
+#print axioms NormalityChecker.DiscoveryIntegration.odd_cutoff_fibre_at_most_two
+#print axioms NormalityChecker.DiscoveryIntegration.odd_cutoff_repeated_iff
+#print axioms NormalityChecker.DiscoveryIntegration.odd_cutoff_step
+#print axioms NormalityChecker.DiscoveryIntegration.odd_cutoff_surjective_positive
+#print axioms NormalityChecker.DiscoveryIntegration.odd_residue_update
+#print axioms NormalityChecker.DiscoveryIntegration.positive_wrap_duration_from_exit
+#print axioms NormalityChecker.DiscoveryIntegration.protected_residue_exclusion
+#print axioms NormalityChecker.DiscoveryIntegration.quadraticFourExcess
+#print axioms NormalityChecker.DiscoveryIntegration.quadratic_phase_difference
+#print axioms NormalityChecker.DiscoveryIntegration.quadratic_relation_visible_iff
+#print axioms NormalityChecker.DiscoveryIntegration.rational_cycle_value
+#print axioms NormalityChecker.DiscoveryIntegration.rational_discrepancy_from_extrema
+#print axioms NormalityChecker.DiscoveryIntegration.reciprocal_prefix_step
+#print axioms NormalityChecker.DiscoveryIntegration.signedPhase
+#print axioms NormalityChecker.DiscoveryIntegration.signedPhase.eq_1
+#print axioms NormalityChecker.DiscoveryIntegration.stonehamDen
+#print axioms NormalityChecker.DiscoveryIntegration.stonehamDen.eq_1
+#print axioms NormalityChecker.DiscoveryIntegration.stoneham_23_actual_ternary_split
+#print axioms NormalityChecker.DiscoveryIntegration.stoneham_23_prefix_numerator
+#print axioms NormalityChecker.DiscoveryIntegration.stoneham_23_ternary_split
+#print axioms NormalityChecker.DiscoveryIntegration.stoneham_den_step
+#print axioms NormalityChecker.DiscoveryIntegration.ternary_cubic_chamber_obstruction
+#print axioms NormalityChecker.DiscoveryIntegration.ternary_cubic_visible_relation
+#print axioms NormalityChecker.DiscoveryIntegration.ternary_lift_digit
+#print axioms NormalityChecker.DiscoveryIntegration.ternary_lift_multiplier
+#print axioms NormalityChecker.DiscoveryIntegration.ternary_three_lifts_excluded
+#print axioms NormalityChecker.DiscoveryIntegration.walsh_order_extension
+#print axioms NormalityChecker.DiscoveryIntegration.weighted_reset_conservation
+#print axioms NormalityChecker.DiscoveryIntegration.wrap_run_lower_bound
+
 -- Phase 44 ArithmeticBalance theorems and generated equations.
 #print axioms NormalityChecker.ArithmeticBalance.anchored_walsh_count
 #print axioms NormalityChecker.ArithmeticBalance.anchored_walsh_reconstruction
@@ -1717,16 +1791,26 @@ run_cmd do
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]
+  let mut internalDiscovery := #[]
+  let mut discoveryPublic := 0
   let listed := Std.HashSet.ofList results
   for (name, info) in env.constants.toList do
-    if listed.contains name then continue
     let origin := (env.getModuleIdxFor? name).map fun idx => env.header.moduleNames[idx.toNat]!
+    let discovery := origin == some `NormalityChecker.DiscoveryIntegration
+    if discovery then
+      if (name.toString.splitOn ".").contains "brecOn" then
+        throwError "Unexpected generated DiscoveryIntegration declaration {name}"
+      if isPrivateName name || name.isInternal then
+        internalDiscovery := internalDiscovery.push name
+      else if (`NormalityChecker.DiscoveryIntegration).isPrefixOf name then
+        discoveryPublic := discoveryPublic + 1
+    if listed.contains name then continue
     let optimization := origin == some `NormalityChecker.ArithmeticOptimization
     let includeDecl := match info with
       | .thmInfo _ =>
         (`NormalityChecker.ArithmeticBalance |>.isPrefixOf name) ||
           origin.any (`NormalityChecker |>.isPrefixOf ·)
-      | .defnInfo _ => optimization || origin == some `NormalityChecker.ArithmeticSynthesis
+      | .defnInfo _ => discovery || optimization || origin == some `NormalityChecker.ArithmeticSynthesis
       | _ => false
     if !includeDecl then continue
     if isPrivateName name || name.isInternal then
@@ -1735,7 +1819,9 @@ run_cmd do
       audited := audited.push name
   logInfo m!"Auditing {audited.size} public declarations."
   logInfo m!"Auditing {internalOptimization.size} private or internal ArithmeticOptimization declarations."
-  for decl in audited ++ internalOptimization do
+  logInfo m!"DiscoveryIntegration has {discoveryPublic} public declarations and {internalDiscovery.size} private or internal declarations."
+  logInfo m!"DiscoveryIntegration generated brecOn declarations: 0"
+  for decl in audited ++ internalOptimization ++ internalDiscovery do
     let axioms ← collectAxioms decl
     let unexpected := axioms.filter fun a => !permitted.contains a
     unless unexpected.isEmpty do
