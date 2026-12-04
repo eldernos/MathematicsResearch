@@ -381,6 +381,8 @@ def main(argv=None):
     scratch = actions.add_parser("scratch-run", help="evaluate a bounded occurrence manifest in a fresh scratch database")
     scratch.add_argument("manifest", type=Path)
     scratch.add_argument("--scratch-dir", type=Path)
+    claims = actions.add_parser("scratch-claims", help="list or remove claims from the local scratch registry")
+    claims.add_argument("maintenance", choices=("list", "prune-failed", "clear-scratch-claims"))
     snapshot = actions.add_parser("snapshot")
     snapshot.add_argument("source", type=Path)
     snapshot.add_argument("output", type=Path)
@@ -421,6 +423,11 @@ def main(argv=None):
             receipt = scratch_run(manifest_body(args.manifest), args.scratch_dir)
             output(receipt)
             return 0 if receipt["status"] == "completed" else 3
+        if args.action == "scratch-claims":
+            from .scratch import scratch_claims
+
+            output(scratch_claims(args.maintenance))
+            return 0
         if args.action == "verify":
             certificate = read(args.certificate)
             result = replay(certificate)

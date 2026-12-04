@@ -22,10 +22,15 @@ INPUT_FIELDS = {
                            "base multiplier"),
     "phase46-missing-digit-model": ("base word period alphabet block_length", "base word period"),
 }
-OBJECTIVES = frozenset({
+FINITE_PROFILES = {
+    "phase46-digit-word-hit": ("finite_occurrence", "finite_lower_count"),
+    "phase46-coverage-transfer": ("finite_occurrence", "finite_lower_count", "finite_lower_frequency"),
+}
+FINITE_OBJECTIVES = frozenset(objective for objectives in FINITE_PROFILES.values() for objective in objectives)
+OBJECTIVES = FINITE_OBJECTIVES | {
     "infinite_occurrence", "lower_count", "positive_lower_frequency", "strict_discrepancy",
     "first_order_normality", "higher_order_normality", "nonnormality",
-})
+}
 NOTES = "notes/phase46/"
 RECURRENCE = NOTES + "w1-a-digit-recurrence-sol.md"
 TRANSFER = NOTES + "w1-bc-stoneham-transfer-sol.md"
@@ -93,7 +98,7 @@ def finite_hits(spec, base, word, stride, phase):
     witness = dict(start=start, stop=stop, stride=stride, phase=phase, starts=rows,
                    count_lower=lower, count_upper=upper)
     return result(spec, base, RECURRENCE + "#a2-exact-sparse-hitting-and-reproduction", witness,
-                  ("infinite_occurrence", "lower_count"), word=word,
+                  FINITE_PROFILES["phase46-digit-word-hit"], word=word,
                   conclusions=("finite count bounds for any real in the submitted enclosure",))
 
 
@@ -188,13 +193,14 @@ def stationary_lp(spec):
             "dual does not bound every objective coordinate")
     margin = dot(dual, [rhs for _, rhs in constraints])
     require(margin > 0, "dual does not separate the zero-frequency face")
-    conditional = bool(extra_equalities or inequalities)
-    missing = [f"all actual cluster points satisfy the submitted additional rows ({justification(spec)})"] if conditional else []
+    # Without additional rows a stationary constant sequence avoiding the word
+    # is feasible, so no valid dual can reach this positive-margin branch.
+    missing = [f"all actual cluster points satisfy the submitted additional rows ({justification(spec)})"]
     witness = dict(variables=size, automatic_equalities=len(equalities) - len(extra_equalities),
                    lower_frequency=margin, feasible_objective=dot(objective, primal))
     return result(spec, base, RECURRENCE + "#a4-stationary-polytopes-and-rational-dual-proofs", witness,
                   ("positive_lower_frequency", "lower_count", "infinite_occurrence"), word=word, margin=margin,
-                  evidence="Conditional" if conditional else "Paper proof", missing=missing,
+                  evidence="Conditional", missing=missing,
                   conclusions=("positive lower frequency under the stationary constraints",))
 
 
@@ -235,9 +241,10 @@ def coverage_transfer(spec):
                    count_lower=guaranteed, count_upper=prefix - ruled_out, finite_coverage=Fraction(usable, prefix))
     proof = TRANSFER + "#1-transfer-on-clipped-windows-b1"
     if not {"coverage", "model_frequency", "justification"} & spec.keys():
-        return result(spec, base, proof, witness, ("lower_count", "positive_lower_frequency"),
+        witness["finite_lower_frequency"] = Fraction(guaranteed, prefix)
+        return result(spec, base, proof, witness, FINITE_PROFILES["phase46-coverage-transfer"],
                       word=word, coverage=Fraction(usable, prefix),
-                      conclusions=("finite count bounds for completions of the certified digits",))
+                      conclusions=("finite count and frequency bounds for completions of the certified digits",))
     require("coverage" in spec, "conditional transfer requires coverage")
     rho = unit(spec["coverage"])
     frequency = unit(spec.get("model_frequency", Fraction(1, base**width)))

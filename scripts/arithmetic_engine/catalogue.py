@@ -16,7 +16,7 @@ import unicodedata
 
 from .analysis import MARGIN, exact_metrics, target_key
 from .config import boolean, inside, plain_file, state_subdirectory
-from .proof_accessibility import ALL_OBJECTIVES, ProofFrontier, profiles
+from .proof_accessibility import ALL_OBJECTIVES, OCCURRENCE_STAGES, ProofFrontier, occurrence_scope, profiles
 from .search import UNEVALUATED
 from .verifier import ROOT, SCHEMA, decode, digest, encode
 
@@ -36,7 +36,8 @@ STATUSES = {
     "mathematical_rejection": "obstructed",
 }
 PUBLIC_STATUSES = set(STATUSES.values()) | {"failed", "unclassified"}
-RESEARCH_FILTERS = ("objective", "radix", "target_digit", "target_word", "min_coverage")
+SCOPE_FILTERS = ("conclusion_scope", "coverage_scope")
+RESEARCH_FILTERS = ("objective", "radix", "target_digit", "target_word", "min_coverage", *SCOPE_FILTERS)
 FILTERS = {"target_constant", "theorem_family", "open_problem", "status", "replay_verified", "min_margin",
            "max_denom", "normality_order", "min_normality_order", "normality_order>", "sort", "limit", "offset", "cursor",
            *RESEARCH_FILTERS}
@@ -45,7 +46,7 @@ METRIC_FIELDS = ("margin", "denominator", "normality_order")
 INDEX_ROW_FIELDS = {*METRIC_FIELDS, "id", "database", "certificate_id", "adapter", "target_constants",
                     "theorem_ids", "open_problem_ids", "status", "engine_status", "evidence",
                     "replay_verified", "replay_available", "missing_hypotheses", "research_scope"}
-INDEX_VERSION = 3
+INDEX_VERSION = 4
 REPLAY_COMMAND = "python scripts/arithmetic_research_engine.py verify CERTIFICATE.json"
 BAD_ROW = (ValueError, TypeError, KeyError, AttributeError, ZeroDivisionError, RecursionError)
 
@@ -112,6 +113,9 @@ def research_filters(options):
             value = str(value)
         elif key == "target_word":
             value = parse_word(value)
+        elif key in SCOPE_FILTERS:
+            if value not in OCCURRENCE_STAGES.values():
+                raise ValueError(f"{key} must be finite, conditional or paper")
         else:
             value = natural(value, key, 2 if key == "radix" else 0, 2**31 - 1 if key == "radix" else 35)
         filters[key] = value
@@ -123,10 +127,13 @@ def research_filters(options):
 
 
 def matches_research(scope, filters):
+    coverage_key = "coverage" if "coverage_scope" in filters else "finite_coverage"
+    coverage = scope.get(coverage_key)
     return (("objective" not in filters or filters["objective"] in scope.get("objectives", []))
-            and all(scope.get(key) == filters[key] for key in ("radix", "target_word", "target_digit") if key in filters)
-            and ("min_coverage" not in filters or scope.get("coverage") is not None
-                 and exact(scope["coverage"]) >= exact(filters["min_coverage"])))
+            and all(scope.get(key) == filters[key]
+                    for key in ("radix", "target_word", "target_digit", *SCOPE_FILTERS) if key in filters)
+            and ("min_coverage" not in filters or coverage is not None
+                 and exact(coverage) >= exact(filters["min_coverage"])))
 
 
 def text_filter(value):
@@ -297,11 +304,11 @@ def summary(database, key, adapter, spec, result, *, receipt=False, replay_verif
     target = target_key(spec, result)
     proof_profiles = [p for p in array(result.get("proof_accessibility")) if isinstance(p, dict)]
     profile_targets = [profile.get("scope", {}).get("target") for profile in proof_profiles]
-    occurrence = result.get("occurrence", {})
-    word = occurrence.get("target_word")
-    coverage = occurrence.get("coverage")
     evidence = result.get("mathematical_evidence", result.get("evidence", "Open"))
-    stage = {"Finite certificate": "finite", "Conditional": "conditional", "Paper proof": "paper"}.get(evidence) if occurrence else None
+    research = (occurrence_scope(adapter, result) if "occurrence" in result else
+                dict(radix=spec.get("base", spec.get("b")), target_word=None, target_digit=None,
+                     coverage=None, finite_coverage=None, coverage_scope=None, conclusion_scope=None, scope_kind=None,
+                     objectives=[p.get("objective") for p in proof_profiles]))
     engine_status = result.get("status")
     return {
         "id": digest([database, "receipt" if receipt else "certificate", key]),
@@ -316,11 +323,7 @@ def summary(database, key, adapter, spec, result, *, receipt=False, replay_verif
         "evidence": evidence,
         "replay_verified": replay_verified, "replay_available": replay_export,
         "missing_hypotheses": result.get("missing_hypotheses"),
-        "research_scope": dict(radix=occurrence.get("radix", spec.get("base", spec.get("b"))),
-                               target_word=word, target_digit=word[0] if word and len(word) == 1 else None,
-                               coverage=coverage, coverage_scope=stage if coverage is not None else None,
-                               conclusion_scope=stage,
-                               objectives=occurrence.get("objectives", [p.get("objective") for p in proof_profiles])),
+        "research_scope": research,
     }
 
 

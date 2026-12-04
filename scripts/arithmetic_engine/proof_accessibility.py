@@ -32,6 +32,8 @@ CLASSICAL_CHECKERS = {
 }
 CONDITION_NAMES = tuple(dict.fromkeys(k for keys in OBJECTIVES.values() for k in keys))
 ALL_OBJECTIVES = set(OBJECTIVES) | RESEARCH_OBJECTIVES
+OCCURRENCE_STAGES = {"Finite certificate": "finite", "Conditional": "conditional", "Paper proof": "paper"}
+REAL_TARGET = "arithmetic_transfer_to_target_real"
 SIEVE_TARGETS = {"binary-ln2": "BC-09", "ternary-ln2": "BC-09", "binary-ln3": "ln 3",
                  "bc24": "BC-24", "bc26": "BC-26", "bbp-pi": "pi"}
 CARRY_CONCLUSION = "finite collective carry telescope for the submitted rational summands"
@@ -113,38 +115,60 @@ def profiles(adapter, spec, result):
     return result_profiles
 
 
-def occurrence_profiles(adapter, spec, result):
+def occurrence_scope(adapter, result):
     record = result["occurrence"]
-    evidence = result["mathematical_evidence"]
-    obligations = result["missing_hypotheses"]
-    if evidence == "Finite certificate":
-        stage = "finite"
-        condition = "asymptotic_argument"
-        domain = {key: spec[key] for key in ("start", "stop", "prefix") if key in spec}
-    elif evidence == "Conditional":
-        stage = "conditional"
-        condition = OBLIGATION
-        domain = None
-    else:
-        stage = "paper"
-        condition = None
-        domain = None
+    stage = OCCURRENCE_STAGES[result["mathematical_evidence"]]
+    witness = result["witness"]
+    kind = "real_number_family"
+    objectives = record["objectives"]
+    if stage == "finite":
+        kind = "finite_window"
+        # Older finite receipts used asymptotic objective names.
+        if "lower_count" in objectives:
+            objectives = ["finite_occurrence", "finite_lower_count"] + (
+                ["finite_lower_frequency"] if adapter == "phase46-coverage-transfer" else [])
+    elif adapter == "phase46-missing-digit-model":
+        kind = "subshift_model"
+    elif adapter == "phase46-order-lift" and "source_order" in witness:
+        kind = "rational_period"
     word = record["target_word"]
     coverage = record["coverage"]
+    finite_coverage = witness.get("finite_coverage")
+    return dict(radix=record["radix"], target_word=None if word is None else list(word),
+                target_digit=word[0] if word is not None and len(word) == 1 else None,
+                coverage=str(coverage) if coverage is not None else None,
+                finite_coverage=str(finite_coverage) if finite_coverage is not None else None,
+                coverage_scope=stage if coverage is not None else None,
+                conclusion_scope=stage, scope_kind=kind, objectives=objectives)
+
+
+def occurrence_profiles(adapter, spec, result):
+    research = occurrence_scope(adapter, result)
+    objectives = research.pop("objectives")
+    stage = research["conclusion_scope"]
+    domain = None
+    conditions = []
+    obligations = list(result["missing_hypotheses"])
+    if stage == "finite":
+        domain = {key: result["witness"][key] for key in ("start", "stop", "prefix") if key in result["witness"]}
+    elif stage == "conditional":
+        conditions.append(OBLIGATION)
+    if research["scope_kind"] == "rational_period":
+        conditions.append(REAL_TARGET)
+        obligations.append("prove the required limiting word frequencies for the intended real via its arithmetic expansion")
+    elif research["scope_kind"] == "subshift_model":
+        conditions.append(REAL_TARGET)
+        obligations.append("prove that the intended real's canonical expansion belongs to the submitted subshift")
     scope = dict(target=result.get("canonical_target", adapter), subject=subject_hash(spec),
-                 radix=record["radix"], target_word=None if word is None else list(word),
-                 target_digit=word[0] if word is not None and len(word) == 1 else None,
                  stride=spec.get("stride", 1), offset=spec.get("phase", 0) if adapter == "phase46-digit-word-hit" else 0,
                  open_problem_ids=[spec["open_problem"]] if "open_problem" in spec else [],
-                 coverage=str(coverage) if coverage is not None else None,
-                 coverage_scope=stage if coverage is not None else None,
-                 evidence=evidence, proof_locator=result["proof_locator"], finite_domain=domain,
-                 conclusion_scope=stage)
+                 evidence=result["mathematical_evidence"], proof_locator=result["proof_locator"], finite_domain=domain,
+                 **research)
     return [dict(objective=objective, scope=scope,
-                 hypothesis_vector={"exact_predicate": "verified", **({condition: "open"} if condition else {})},
-                 missing_conditions=[condition] if condition else [],
+                 hypothesis_vector={"exact_predicate": "verified", **dict.fromkeys(conditions, "open")},
+                 missing_conditions=conditions,
                  arithmetic_obligations=obligations, supported_conclusions=result["supported_conclusions"])
-            for objective in record["objectives"] if objective in RESEARCH_OBJECTIVES]
+            for objective in objectives if objective in RESEARCH_OBJECTIVES]
 
 
 def objective_profiles(scope, verified, conclusions, obligations):

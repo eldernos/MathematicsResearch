@@ -274,9 +274,14 @@ def add_shared_options(actions, query, export, jobs):
     shared["card"].add_argument("identity")
     shared["card"].add_argument("--format", choices=("json", "markdown"), default="json")
     export.add_argument("--output", "-o", type=Path, dest="catalogue_output")
+    research_help = {
+        "conclusion_scope": "select the scope of the mathematical conclusion (finite, conditional, paper)",
+        "coverage_scope": "select the scope of recorded coverage (finite, conditional, paper)",
+        "min_coverage": "exact minimum computed finite coverage, or recorded coverage in an explicit coverage scope",
+    }
     for command in (query, shared["frontiers"]):
         for key in RESEARCH_FILTERS:
-            command.add_argument("--" + key.replace("_", "-"))
+            command.add_argument("--" + key.replace("_", "-"), help=research_help.get(key))
     shared["frontiers"].add_argument("--open-problem")
     shared["frontiers"].add_argument("--limit", type=int)
     jobs.add_argument("--limit", type=int)

@@ -10,13 +10,13 @@ Phase 46 adds five replayable checkers. Every word is an array of integers in di
 
 The finite receipt gives the forced hits, forced misses, unresolved starts and count bounds over every real in the submitted box. When the finest scaled interval contains at most 4096 possible integers, the checker uses their shared carries to compute exact count extrema. Linking a box to a named real requires an enclosure proof.
 
-Replace `box`, `start` and `stop` with `cube_offset` to check the Euler product cube schedule in the stated radix. The checker solves the signed coefficient congruence for a fixed offset. A successful receipt gives starting levels in an arithmetic progression and a triangular start rule. The paper argument supplies the uniform tail guard and the all-prefix lower count from that schedule. If the selected offset has no qualifying alignment class, the receipt records the missing return condition. [Digit recurrence and Euler cube proof](../../notes/phase46/w1-a-digit-recurrence-sol.md)
+Replace `box`, `start` and `stop` with `cube_offset` to check the Euler product cube schedule in the stated radix. The checker solves the signed coefficient congruence for a fixed offset. A successful receipt gives starting levels in an arithmetic progression and a triangular start rule. The exact floor identity supplies the all-prefix lower count for every word, including the constant words made entirely of 0 or *b* − 1. Theorem 11 excludes those two words from its sharp asymptotic formula because constant runs can supply additional hits. If the selected offset has no qualifying alignment class, the receipt records the missing return condition. [Digit recurrence and Euler cube proof](../../notes/phase46/w1-a-digit-recurrence-sol.md)
 
 ### Stationary lower-frequency duals
 
 `phase46-stationary-lp` accepts `base`, `word`, `width`, `alpha`, `beta` and `primal`. Variables are the length-`width` words in radix-code order, with at most 256 variables. The objective sums masses of variables whose prefix is `word`. The equality rows start with total mass 1, followed for widths greater than one by one outgoing-minus-incoming row for each length-`width - 1` word, in radix-code order. Keep the redundant flow rows in the submitted `alpha`.
 
-Append optional `equalities` and `inequalities` as arrays of `[row, rhs]` pairs. Inequalities have orientation *row · f* ≥ *rhs*. If additional rows are supplied, `justification` must identify the arithmetic claim or proof locator that would place every actual cluster point in the polytope. The checker verifies feasible primal masses, nonnegative inequality prices, each dual coordinate inequality and a strictly positive rational margin. The margin separates the zero-frequency face. The receipt is conditional on the additional rows for the actual orbit. [Stationary polytopes and rational dual proofs](../../notes/phase46/w1-a-digit-recurrence-sol.md#a4-stationary-polytopes-and-rational-dual-proofs)
+Append `equalities` and `inequalities` as arrays of `[row, rhs]` pairs. Inequalities have orientation *row · f* ≥ *rhs*. With only the automatic rows, a stationary measure supported on a constant sequence avoiding the word has objective zero. A positive margin therefore requires additional rows. Use `justification` to identify the arithmetic claim or proof locator that would place every actual cluster point in the polytope. The checker verifies feasible primal masses, nonnegative inequality prices, each dual coordinate inequality and a strictly positive rational margin. The receipt is conditional on the additional rows for the actual orbit. [Stationary polytopes and rational dual proofs](../../notes/phase46/w1-a-digit-recurrence-sol.md#a4-stationary-polytopes-and-rational-dual-proofs)
 
 ### Partial coverage and seams
 
@@ -42,10 +42,15 @@ Use the same selectors on `frontiers` and on the catalogue form of `query`. The 
 python scripts/arithmetic_research_engine.py frontiers --local --radix 3 \
   --target-digit 1 --objective infinite_occurrence --open-problem EOP-14
 python scripts/arithmetic_research_engine.py query --local --radix 3 \
-  --target-word 012 --objective positive_lower_frequency --min-coverage 2/3
+  --target-word 012 --objective finite_lower_frequency --conclusion-scope finite \
+  --coverage-scope finite --min-coverage 3/5
 ```
 
-`target_digit` matches single-digit objectives and uses a decimal digit value (0 through 35). `target_word` matches the entire word and accepts compact radix symbols or comma-separated decimal digit values. The seven research objectives are `infinite_occurrence`, `lower_count`, `positive_lower_frequency`, `strict_discrepancy`, `first_order_normality`, `higher_order_normality` and `nonnormality`. Existing proof-accessibility objectives remain available. `min_coverage` is an inclusive exact threshold in [0, 1]. The coverage scope identifies a finite window or a conditional asymptotic premise. A frontier match identifies progress relevant to an objective. Read the evidence and open conditions to determine what the receipt establishes.
+`target_digit` matches single-digit objectives and uses a decimal digit value (0 through 35). `target_word` matches the entire word and accepts compact radix symbols or comma-separated decimal digit values. The finite objectives are `finite_occurrence`, `finite_lower_count` and `finite_lower_frequency`. The last is the guaranteed count divided by the number of prefix starts. The asymptotic research objectives are `infinite_occurrence`, `lower_count`, `positive_lower_frequency`, `strict_discrepancy`, `first_order_normality`, `higher_order_normality` and `nonnormality`. Existing proof-accessibility objectives remain available.
+
+`conclusion_scope` selects `finite`, `conditional` or `paper` results. `coverage_scope` selects the same labels on recorded coverage where available. Phase 46 provides `finite` coverage from measured windows and `conditional` coverage from a submitted all-prefix premise. `min_coverage` applies an inclusive exact threshold in [0, 1] to computed `finite_coverage` by default. With an explicit `coverage_scope`, it applies to the `coverage` recorded for that scope. A conditional transfer row can show both values, including an asserted coverage of 1 alongside measured coverage of 0.
+
+`scope_kind` identifies the mathematical subject as `finite_window`, `real_number_family`, `rational_period` or `subshift_model`. Order-lift results establish exact orders for the submitted rational periods. Applying those frequency conclusions to a named real requires an arithmetic proof of the requisite limiting frequencies. A forbidden-word model applies to a named real once its canonical expansion is proved to belong to the subshift. The profiles record those open conditions beside the conclusions they support.
 
 ## Running a bounded scratch manifest
 
@@ -54,7 +59,7 @@ Run `python scripts/arithmetic_research_engine.py scratch-run MANIFEST.json`. Se
 ```json
 {
   "schema": 1,
-  "objective": "lower_count",
+  "objective": "finite_lower_count",
   "search_domain": {
     "adapter": "phase46-digit-word-hit",
     "inputs": [
@@ -71,6 +76,8 @@ Run `python scripts/arithmetic_research_engine.py scratch-run MANIFEST.json`. Se
 }
 ```
 
-The manifest is bounded to 64 KiB, 256 submitted candidates, 300 wall seconds and at most 2 MiB of accepted certificate JSON. A single worker independently replays each accepted certificate. An optional exact minimum may select `count_lower`, `lower_frequency`, `conditional_lower_frequency`, `finite_coverage`, `destination_order` or `discrepancy_lower`. Certificate output is published on completed runs. A timeout or certificate budget failure is recorded in the scratch database receipt.
+The manifest is bounded to 64 KiB, 256 submitted candidates, 300 worker wall seconds and at most 2 MiB of accepted certificate JSON. A manifest with `Finite certificate` evidence must choose a finite objective. An optional exact minimum may select `count_lower`, `lower_frequency`, `conditional_lower_frequency`, `finite_coverage`, `finite_lower_frequency`, `destination_order` or `discrepancy_lower`. The parent checks each certificate ID, re-executes the checker and byte-verifies the certificate before publishing any batch. A timeout, certificate budget failure or rejected worker response is recorded in the scratch database receipt.
 
-Each run uses a fresh SQLite database and certificate files under the scratch root. The default root is `phase46-scratch-v1/runs` under the configured operational state directory. `--scratch-dir` selects another root outside permanent storage. The command rejects the configured production root (including `ARITHMETIC_ENGINE_DATA_DIR`), its descendants and linked scratch paths. An OS lock permits one run per operational state. A persistent claim rejects the same checker, objective, adapter, candidate set and acceptance criteria across scratch roots in that state. The claim remains after interruptions. The scratch database and exports are available at the paths returned in the receipt. Use the regular `verify` command to replay any exported certificate.
+Each attempt uses a fresh SQLite database under the scratch root. The default root is `phase46-scratch-v1/runs` under the configured operational state directory. `--scratch-dir` selects another root outside permanent storage. The command rejects the configured production root (including `ARITHMETIC_ENGINE_DATA_DIR`), its descendants and linked scratch paths. An OS lock serializes runs and claim maintenance for that operational state. A claim blocks the same checker, objective, adapter, candidate set and acceptance criteria across scratch roots once its completed receipt is stored. An unfinished, failed or over-budget attempt may be retried with the same or a larger budget. Its previous receipt remains at the path it returned. Use the regular `verify` command to replay any exported certificate.
+
+Run `python scripts/arithmetic_research_engine.py scratch-claims list` to inspect the local registry, which holds up to 1024 claims. Use `scratch-claims prune-failed` to remove unfinished claims or `scratch-claims clear-scratch-claims` to also forget completed claims and permit resubmission. Maintenance removes only claim metadata in `phase46-scratch-v1/claims`. It preserves scratch databases and certificate files.
