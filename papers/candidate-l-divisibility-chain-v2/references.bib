@@ -5,7 +5,8 @@
   volume  = {15},
   year    = {1963},
   pages   = {475--478},
-  note    = {Bibliographic data as printed in the MathWorld reference list (read on 4 December 2026); the article itself was not read. Cited for the irrationality of the reciprocal Fermat constant and of the generalizations $\sum 1/(b^{2^n}\pm1)$; this manuscript reproves irrationality of every divisibility-chain number by the disjunctive schedule.}
+  doi     = {10.4153/CJM-1963-051-0},
+  note    = {Bibliographic data as printed in the MathWorld reference list and the DOI of the Phase 45 notes. The article was not read by the writing agent; the description of its contents in Section~\ref{sec:priority} (radix-general Fermat complement, Lambert ruler coefficients, borrowing-free construction of long zero runs, irrationality) is taken from the Phase 45 note and its review R6, which read it.}
 }
 
 @article{duverney2001,
@@ -16,7 +17,8 @@
   number  = {2},
   year    = {2001},
   pages   = {193--207},
-  note    = {Bibliographic data as printed in the MathWorld reference list; not read. Cited for the transcendence of the reciprocal Fermat constant (Mahler's method).}
+  doi     = {10.1017/S0305004100004783},
+  note    = {Bibliographic data as printed in the MathWorld reference list; the attribution (transcendence of the reciprocal Fermat constant by Mahler's method) was confirmed against the primary source by review R6 of Phase 45. Not read by the writing agent.}
 }
 
 @article{coons2013,
@@ -27,16 +29,18 @@
   number  = {1},
   year    = {2013},
   pages   = {39--65},
-  note    = {Bibliographic data as printed in the MathWorld reference list; not read. Cited for the irrationality exponent $2$ of the reciprocal Fermat constant.}
+  note    = {arXiv:1112.5072. Bibliographic data as printed in the MathWorld reference list; the attribution (irrationality exponent $2$ of the reciprocal Fermat constant) was confirmed against the primary source by review R6 of Phase 45. Not read by the writing agent.}
 }
 
 @article{kempner1916,
   author  = {Kempner, Aubrey J.},
-  title   = {Über {T}ranszendenz von {R}eihen und {Z}ahlen},
-  journal = {Mathematische Annalen},
-  volume  = {76},
+  title   = {On Transcendental Numbers},
+  journal = {Transactions of the American Mathematical Society},
+  volume  = {17},
   year    = {1916},
-  note    = {Title, volume and pages not verified. A web search on 4 December 2026 returned survey text describing Kempner's 1916 proof of the transcendence of $\sum 2^{-2^n}$ as the first; the original was not read. Cited only as historical background for lacunary series of the shape $\sum b^{-c^n}$.}
+  pages   = {476--482},
+  doi     = {10.2307/1988833},
+  note    = {Title, journal, volume and pages as given by review R6 of Phase 45 (replacing an earlier entry that named a different title and journal); the paper was not read by the writing agent. Cited for the transcendence of $\sum 2^{-2^n}$, the first such result for a lacunary series.}
 }
 
 @article{mahler1929,
@@ -52,8 +56,8 @@
 @misc{sude2026,
   author       = {Sude, Captain},
   title        = {Binary words in the reciprocal {F}ermat constant ({R}elease v1.0.0 of the repository \emph{reciprocal-Fermat-constant-Nonnormal}, 8 September 2026)},
-  howpublished = {GitHub release \url{https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal/releases/tag/v1.0.0}; PDF \texttt{fermat-reciprocal-disjunctivity.pdf}},
-  note         = {The PDF (four pages) was read in full on 4 December 2026 through a text extraction. The Lean archive \texttt{fermat-lean-complete.zip} listed in the repository was \emph{not} opened, so the extent of the Lean verification is not assessed here. Unreviewed by independent specialists as of the MathWorld note of 9 September 2026.}
+  howpublished = {GitHub release \url{https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal/releases/tag/v1.0.0}, commit \texttt{334679abee4f13d0b9e3761e221fc0df60b3fd62}; PDF \texttt{fermat-reciprocal-disjunctivity.pdf}},
+  note         = {The PDF (four pages) was read in full on 4 December 2026 through a text extraction. The Lean source archive \texttt{fermat-lean-complete.zip} was not opened by the writing agent; the statements of its named declarations (exact suffix, polynomial and Fermat theorems, a lag-$16$ obstruction) were inspected in the Phase 45 note and its review R6, and no kernel replay of the external package has been made. Unreviewed by independent specialists as of the MathWorld note of 9 September 2026.}
 }
 
 @misc{sude2026b,
@@ -118,4 +122,11 @@
   title        = {Phase 44 research notes on divisibility-chain Lambert numbers (registry entries {GF-342} and {GF-343}), with the Phase 43 notes for {GF-297} and {GF-298}},
   howpublished = {Repository notes \texttt{notes/phase44/w1-wildcard-sonnet.md} and \texttt{notes/phase43/w1-wildcard-sonnet.md}, with Lean module \texttt{NormalityChecker/ArithmeticBalance.lean}, \url{https://github.com/eldernos/MathematicsResearch}},
   note         = {Source notes of this manuscript, written by language models and reviewed only by other language models (Phase 44 reviews R5 and R7).}
+}
+
+@misc{repohj,
+  author       = {Anderson, Christopher},
+  title        = {Phase 45 research note: polynomial-phase orders and digit laws for divisibility chains (tracks H and J)},
+  howpublished = {Repository note \texttt{notes/phase45/w1-hj-phases-chains-sol.md}, \url{https://github.com/eldernos/MathematicsResearch}},
+  note         = {Written by a language model and reviewed only by other language models (Phase 45 review R6). Unpublished internal predecessor, from the same program as this manuscript; Section~\ref{sec:internal} records what it proves.}
 }

@@ -18,6 +18,7 @@ from fractions import Fraction
 from itertools import product
 
 COUNT = [0]
+CERTIFIED = [0]  # digits of the finite-measurement streams certified by consecutive scaled bounds (not counted as assertions)
 
 
 def audit_source(path):
@@ -417,15 +418,99 @@ def freq_d2(b, word, delta):
     return total
 
 
-def fit_quadratic(fn, pts):
-    """Lagrange coefficients (c0, c1, c2) of the quadratic through three rational points; the fit is validated by
-    the caller at further points of the same chamber."""
-    (x0, x1, x2) = pts
-    y0, y1, y2 = fn(x0), fn(x1), fn(x2)
-    c2 = qd(qd(y2 - y1, x2 - x1) - qd(y1 - y0, x1 - x0), x2 - x0)
-    c1 = qd(y1 - y0, x1 - x0) - c2 * (x0 + x1)
-    c0 = y0 - c1 * x0 - c2 * x0 * x0
-    return c0, c1, c2
+def solve3(rows):
+    """Solve three linear equations a1 x + a2 y + a3 t = r exactly; returns None if singular."""
+    (a1, a2, a3, r1), (b1, b2, b3, r2), (c1, c2, c3, r3) = rows
+    det = a1 * (b2 * c3 - b3 * c2) - a2 * (b1 * c3 - b3 * c1) + a3 * (b1 * c2 - b2 * c1)
+    if det == 0:
+        return None
+    dx = r1 * (b2 * c3 - b3 * c2) - a2 * (r2 * c3 - b3 * r3) + a3 * (r2 * c2 - b2 * r3)
+    dy = a1 * (r2 * c3 - b3 * r3) - r1 * (b1 * c3 - b3 * c1) + a3 * (b1 * r3 - r2 * c1)
+    dt = a1 * (b2 * r3 - r2 * c2) - a2 * (b1 * r3 - r2 * c1) + r1 * (b1 * c2 - b2 * c1)
+    return qd(dx, det), qd(dy, det), qd(dt, det)
+
+
+def breakpoints_d2(b, word, offsets):
+    """All delta in (0, 1) at which three of the bounding lines of the polygons defining the frequency of `word` at the
+    given offsets (the first two offsets are the coordinate rows, so offsets = (0, 1) + further offsets) are concurrent.
+    Between consecutive values the vertices of every lifted polygon are affine in delta (no vertex enters or leaves
+    the polygon and no two vertices exchange order), so the sum of the areas is a quadratic polynomial in delta there."""
+    rows = [newton_row(2, j) for j in offsets[2:]]
+    lines = []
+    for lo_hi in (word[0], word[0] + 1):
+        lines.append((Fraction(1), Fraction(0), Fraction(0), Fraction(lo_hi, b)))
+    for lo_hi in (word[1], word[1] + 1):
+        lines.append((Fraction(0), Fraction(1), Fraction(0), Fraction(lo_hi, b)))
+    for (A, B), w in zip(rows, word[2:]):
+        for kk in range(-6, 10):
+            for off in (w, w + 1):
+                lines.append((Fraction(A[0]), Fraction(A[1]), Fraction(B), kk + Fraction(off, b)))
+    pts = set()
+    n = len(lines)
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                sol = solve3([lines[i], lines[j], lines[k]])
+                if sol is not None and 0 < sol[2] < 1:
+                    pts.add(sol[2])
+    return sorted(pts)
+
+
+def freq_offsets_d2(b, word, offsets, delta):
+    """Exact frequency of `word` at the offsets (0, 1, ...) for d = 2, by exact polygon clipping."""
+    box = [(Fraction(word[0], b), Fraction(word[1], b)),
+           (Fraction(word[0] + 1, b), Fraction(word[1], b)),
+           (Fraction(word[0] + 1, b), Fraction(word[1] + 1, b)),
+           (Fraction(word[0], b), Fraction(word[1] + 1, b))]
+    rows = [newton_row(2, j) for j in offsets[2:]]
+    ranges = []
+    for (A, B), w in zip(rows, word[2:]):
+        vals = [A[0] * x + A[1] * y + B * delta for (x, y) in box]
+        ranges.append(range(int(min(vals) // 1) - 1 - w, int(max(vals) // 1) + 2))
+    total = Fraction(0)
+    for ks in product(*ranges):
+        poly = box
+        for (A, B), w, kk in zip(rows, word[2:], ks):
+            poly = clip(poly, (A[0], A[1]), kk + Fraction(w, b) - B * delta, True)
+            if poly:
+                poly = clip(poly, (A[0], A[1]), kk + Fraction(w + 1, b) - B * delta, False)
+            if not poly:
+                break
+        total += area(poly)
+    return total
+
+
+def verify_pieces(b, word, offsets, claimed, lo, hi, extra_cuts=()):
+    """On every interval between consecutive breakpoints (and extra cut points) inside [lo, hi], the exact frequency
+    agrees with the claimed quadratic piece at the two endpoints and the midpoint; since both are quadratic on the
+    interval this proves equality there.  Returns the number of intervals."""
+    cuts = sorted(set([lo, hi] + [x for x in breakpoints_d2(b, word, offsets) if lo < x < hi]
+                      + [x for x in extra_cuts if lo < x < hi]))
+    for u, v in zip(cuts, cuts[1:]):
+        for t in (u, (u + v) * Fraction(1, 2), v, (2 * u + v) * Fraction(1, 3)):  # the fourth point guards against a missed breakpoint
+            ok(freq_offsets_d2(b, word, offsets, t) == claimed(t),
+               "piece check b=%d word=%s offsets=%s on [%s, %s] at %s" % (b, word, offsets, u, v, t))
+    return len(cuts) - 1
+
+
+def excess_binary_0000(tau):
+    """H/J / R6 piecewise excess of the mass of 0000 over 1/16 (times four) for the binary quadratic, tau = {2 delta}."""
+    if tau <= Fraction(1, 3):
+        return Fraction(1, 12) - tau * tau
+    if tau <= Fraction(2, 3):
+        return 2 * tau * tau - 2 * tau + Fraction(5, 12)
+    return -tau * tau + 2 * tau - Fraction(11, 12)
+
+
+def claimed_0000(delta):
+    tau = (2 * delta) % 1
+    return Fraction(1, 16) + excess_binary_0000(tau) * Fraction(1, 4)
+
+
+def claimed_marginal_0134(delta):
+    """mass of 0000 at offsets 0,1,3,4 for 2 delta = tau in [1/6, 1/2] (delta in [1/12, 1/4])."""
+    tau = 2 * delta
+    return Fraction(1, 16) + (3 * tau * tau - 2 * tau + Fraction(1, 4)) * Fraction(1, 4)
 
 
 def reduce_half(c):
@@ -452,20 +537,67 @@ def check_polygon_frequencies():
         ok(sum(freq_d2(3, w, delta) for w in product(range(3), repeat=3)) == 1, "ternary quadratic mass")
         for w in product(range(2), repeat=3):
             ok(slice_mass([1, -2, 1], delta, 2, list(w)) == Fraction(1, 8), "slice mass uniform when b | a_i")
-    # F_4(0000) in base 2 is a quadratic polynomial in delta on the chamber; at delta = 1/sqrt 2 it reduces to 13/6 - 3 delta
+    # F_4(0000), base 2: exact piece-by-piece identification on (0, 1), chamber walls included as cuts
     f4 = lambda t: freq_d2(2, (0, 0, 0, 0), t)
-    q4 = fit_quadratic(f4, chamber)
-    for t in extra:
-        ok(f4(t) == q4[0] + q4[1] * t + q4[2] * t * t, "F_4(0000) quadratic on the chamber, delta=%s" % t)
-    ok(reduce_half(q4) == (Fraction(13, 6), Fraction(-3)), "F_4(0000) = 13/6 - 3 delta at delta = 1/sqrt 2 (reduced %s)" % (reduce_half(q4),))
-    ok(Fraction(13, 6) - 3 * Fraction(7071, 10000) != f4(Fraction(7071, 10000)), "the reduced form is valid only at delta = 1/sqrt 2")
-    # F_3(000) in base 3 likewise
-    f3 = lambda t: freq_d2(3, (0, 0, 0), t)
-    q3 = fit_quadratic(f3, chamber)
-    for t in extra:
-        ok(f3(t) == q3[0] + q3[1] * t + q3[2] * t * t, "F_3(000) quadratic on the chamber, delta=%s" % t)
-    ok(reduce_half(q3) == (Fraction(-23, 72), Fraction(1, 2)), "F_3(000) = delta/2 - 23/72 at delta = 1/sqrt 2 (reduced %s)" % (reduce_half(q3),))
-    return q4, q3
+    walls = [Fraction(1, 6), Fraction(1, 3), Fraction(1, 2), Fraction(2, 3), Fraction(5, 6)]
+    n4 = verify_pieces(2, (0, 0, 0, 0), (0, 1, 2, 3), claimed_0000, Fraction(0), Fraction(1), walls)
+    # in the central chamber delta in [2/3, 5/6] the claimed form is the quadratic 7/6 - 3 delta + 2 delta^2
+    for t in (Fraction(2, 3), Fraction(3, 4), Fraction(5, 6)):
+        ok(claimed_0000(t) == Fraction(7, 6) - 3 * t + 2 * t * t, "F_4(0000) = 7/6 - 3 delta + 2 delta^2 on [2/3, 5/6]")
+    chamber_pt = Fraction(7071, 10000)
+    ok(Fraction(2, 3) <= chamber_pt <= Fraction(5, 6), "delta = 1/sqrt 2 lies in the central chamber")
+    ok(f4(chamber_pt) == Fraction(7, 6) - 3 * chamber_pt + 2 * chamber_pt ** 2, "F_4(0000) at 7071/10000")
+    q4 = (Fraction(7, 6), Fraction(-3), Fraction(2))
+    ok(reduce_half(q4) == (Fraction(13, 6), Fraction(-3)), "F_4(0000) = 13/6 - 3 delta at delta = 1/sqrt 2")
+    ok(Fraction(13, 6) - 3 * chamber_pt != f4(chamber_pt), "the reduced form is valid only at delta = 1/sqrt 2")
+    # F_3(000), base 3: the piece containing 1/sqrt 2 (enclosed by two consecutive breakpoints) is -7/36 + delta/2 - delta^2/4
+    S = 10 ** 40
+    d_lo = Fraction(isqrt(S * S // 2), S)
+    d_hi = d_lo + Fraction(1, S)
+    bp3 = [Fraction(0)] + breakpoints_d2(3, (0, 0, 0), (0, 1, 2)) + [Fraction(1)]
+    below = [x for x in bp3 if x <= d_lo]
+    above = [x for x in bp3 if x >= d_hi]
+    ok(len(below) + len(above) == len(bp3), "1/sqrt 2 is not a breakpoint")
+    lo3, hi3 = max(below), min(above)
+    q3 = lambda t: Fraction(-7, 36) + qd(t, 2) - qd(t * t, 4)
+    ok(lo3 < d_lo and d_hi < hi3, "chamber of F_3(000) around 1/sqrt 2: [%s, %s]" % (lo3, hi3))
+    for t in (lo3, (lo3 + hi3) * Fraction(1, 2), hi3):
+        ok(freq_d2(3, (0, 0, 0), t) == q3(t), "F_3(000) = -7/36 + delta/2 - delta^2/4 on its chamber")
+    ok(reduce_half((Fraction(-7, 36), Fraction(1, 2), Fraction(-1, 4))) == (Fraction(-23, 72), Fraction(1, 2)), "reduction -23/72 + delta/2")
+    # offsets (0, 1, 3, 4) in base 2: the marginal used for the exceptional phases, on delta in [1/12, 1/4]
+    n5 = verify_pieces(2, (0, 0, 0, 0), (0, 1, 3, 4), claimed_marginal_0134, Fraction(1, 12), Fraction(1, 4))
+    # exceptional phases: tau* = 1/sqrt 12 and 1 - 1/sqrt 12 are the only zeros of the excess
+    ok(excess_binary_0000(Fraction(1, 3)) == Fraction(-1, 36) and excess_binary_0000(Fraction(2, 3)) == Fraction(-1, 36), "excess at the walls")
+    ok(all(2 * (t - Fraction(1, 2)) ** 2 - Fraction(1, 12) < 0 for t in [Fraction(1, 3) + Fraction(k, 60) for k in range(0, 21)]), "middle chamber has no zero")
+    ok(excess_binary_0000(Fraction(1, 2)) == Fraction(-1, 12), "minimum in the middle chamber")
+    # tau*^2 = 1/12: enclosure by rationals, and the marginal excess 1/2 - 2 tau* is nonzero
+    t_lo = Fraction(isqrt(S * S // 12), S)
+    t_hi = t_lo + Fraction(1, S)
+    ok(t_lo * t_lo < Fraction(1, 12) < t_hi * t_hi, "tau* enclosure")
+    ok(3 * t_lo * t_lo - 2 * t_lo + Fraction(1, 4) > 0 or 3 * t_hi * t_hi - 2 * t_hi + Fraction(1, 4) < 0, "marginal excess at tau* is nonzero")
+    ok(2 * t_lo - Fraction(1, 2) > Fraction(1, 20), "2 tau* - 1/2 > 1/20, so the rescaled excess 1/2 - 2 tau* is nonzero")
+    ok(3 * t_lo * t_lo - 2 * t_lo + Fraction(1, 4) == Fraction(1, 4) - 2 * t_lo + Fraction(1, 4) + 3 * (t_lo * t_lo - Fraction(1, 12)), "marginal excess is 1/2 - 2 tau + 3(tau^2 - 1/12)")
+    ok(Fraction(1, 6) < t_lo and t_hi < Fraction(1, 2), "tau* lies in the range [1/6, 1/2] of the marginal formula")
+    # visible relation (-1, 3, -3, 1) at length 4 in radix 2
+    ok(visible([-1, 3, -3, 1], 2) and [-1, 3, -3, 1] == zm1_pow(3), "(-1,3,-3,1) = (Z-1)^3 is visible in radix 2")
+    return (n4, n5, len(bp3))
+
+
+def check_rational_leading_counterexample():
+    """Q(n) = n^2/4 + alpha n (rational leading coefficient, irrational alpha): along n = 2m + r the phase is an irrational
+    rotation by 2 alpha, and the pair law at offsets (0,1) averages to 1/4 for every alpha, at offsets (0,2) it is
+    |1/2 - {2 alpha}|, which is 1/4 only for {2 alpha} in {1/4, 3/4}."""
+    for k in range(1, 400):
+        s_ = Fraction(k, 400)
+        # offsets (0, 1): the shift alpha + 1/4 (n even) and alpha + 3/4 (n odd), mass of 00 is |1/2 - {s}|
+        m1 = abs(Fraction(1, 2) - (s_ % 1))
+        m2 = abs(Fraction(1, 2) - ((s_ + Fraction(1, 2)) % 1))
+        ok((m1 + m2) * Fraction(1, 2) == Fraction(1, 4), "pair 00 at offsets (0,1) averages to 1/4, shift %s" % s_)
+    for t in (Fraction(1, 4), Fraction(3, 4)):
+        ok(abs(Fraction(1, 2) - t) == Fraction(1, 4), "offset-2 mass is 1/4 exactly at {2 alpha} = 1/4, 3/4")
+    S = 10 ** 40
+    c_lo = Fraction(isqrt(2 * S * S), S)  # sqrt 2 from below
+    ok(abs(Fraction(1, 2) - (c_lo - 1)) < Fraction(1, 10) and abs(Fraction(1, 2) - (c_lo - 1)) != Fraction(1, 4), "alpha = 1/sqrt 2: {2 alpha} = {sqrt 2} gives mass 0.0858 != 1/4")
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -629,13 +761,20 @@ def check_grid_discrepancy():
 # 9. finite measurements (labelled): exact integer arithmetic on a truncated square root
 # ----------------------------------------------------------------------------------------------------------------
 def digits_stream(b, d, N, S):
-    """Digits floor(b {P(n)}), n < N, for P(n) = delta n^d / d! with delta = sqrt(2)/2, scaled by S (a power of ten)."""
+    """Digits floor(b {P(n)}), n < N, for P(n) = delta n^d / d! with delta = 1/sqrt 2.  Exact integer arithmetic with
+    the scaled lower bound dS/S of delta; the digit is certified for every delta in [dS/S, (dS+1)/S] (which contains
+    1/sqrt 2) when floor(b P(n)) takes the same integer value at both ends (P is monotone in delta)."""
     dS = isqrt(S * S // 2)
     df = fact(d)
     out = []
     for n in range(N):
-        v = (dS * n ** d // df) % S
-        out.append(b * v // S)
+        q_lo = b * dS * n ** d // (df * S)
+        q_hi = b * (dS + 1) * n ** d // (df * S)
+        if q_lo != q_hi:
+            print("FAIL: digit %d of the (b=%d, d=%d) stream is not certified" % (n, b, d))
+            sys.exit(1)
+        CERTIFIED[0] += 1
+        out.append(q_lo % b)
     return out
 
 
@@ -693,8 +832,9 @@ def main():
     print("4. slice density (3), slice mass (2) and the witness (4)")
     check_slice_and_witness()
     print("5. exact word frequencies by polygon clipping (d = 2)")
-    q4, q3 = check_polygon_frequencies()
-    print("   F_4(0000), base 2: quadratic coefficients in delta = %s; F_3(000), base 3: %s" % (q4, q3))
+    n4, n5, nb3 = check_polygon_frequencies()
+    print("   chamber replay: %d intervals for F_4(0000) on (0,1), %d for the (0,1,3,4) marginal, %d breakpoints for F_3(000)" % (n4, n5, nb3))
+    check_rational_leading_counterexample()
     print("6. Euler-Frobenius recurrence and nonvanishing at roots of unity")
     check_euler_frobenius()
     print("7. cutoff (5) and degree one")
@@ -704,6 +844,7 @@ def main():
     print("9. finite measurements (not evidence for any limit)")
     f = check_finite_measurements()
     print("   measured (units of 1e-7): " + ", ".join(str((x.numerator * 10 ** 7) // x.denominator) for x in f))
+    print("   %d stream digits certified by consecutive scaled bounds for 1/sqrt 2" % CERTIFIED[0])
     print("independent exact checks: %d assertions" % COUNT[0])
     print("all independent checks passed")
 

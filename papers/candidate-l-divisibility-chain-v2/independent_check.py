@@ -5,7 +5,7 @@ complex literals, true division, the math module and dynamic execution.  It impo
 the project's verifiers (scripts/phase44_wildcard_sonnet.py, scripts/phase43_*): every quantity is recomputed from the
 definitions in the manuscript.
 
-Run:  python -I -B independent_check.py          (about one to two minutes)
+Run:  python -I -B independent_check.py          (about one minute)
 
 Every statement checked here is a finite exact computation.  Digit counts of finite prefixes are finite measurements and
 are never evidence for a limit; the limits are proved in the manuscript.
@@ -343,11 +343,14 @@ def check_counts_real():
             testwords = words + ([absent] if absent is not None else [])
             a_j0 = a(j0)
             bounds = {}
+            refined = {}
             for N in range(1, len(digs) + 1):
                 Kn = 0
                 while a(Kn + 1) <= N:
                     Kn += 1
                 bounds[N] = a_j0 if Kn < j0 else a_j0 + L * sum(3 * i + 7 for i in range(j0, Kn + 1))
+                # Proposition (logarithmic remainder): a_{j0} + (5L+6) K_N + 2L + 4
+                refined[N] = a_j0 if Kn < j0 else a_j0 + (5 * L + 6) * Kn + 2 * L + 4
             for v in testwords:
                 cum = [0] * (len(digs) + 1)
                 for i in range(len(digs) + 1):
@@ -361,6 +364,7 @@ def check_counts_real():
                     bound = bounds[N]
                     dev = abs(cum[N] - f * N) + tau * N
                     ok(dev <= bound, "count bound %s b=%d L=%d v=%s N=%d" % (name, b, L, v, N))
+                    ok(dev <= refined[N], "logarithmic count bound %s b=%d L=%d v=%s N=%d" % (name, b, L, v, N))
                     inst += 1
     return inst
 
@@ -375,18 +379,27 @@ def cartesian(b, L):
 # ----------------------------------------------------------------------------------------------------------------
 # 5. digit laws, p_1, Fermat complement
 # ----------------------------------------------------------------------------------------------------------------
+def level_te_all(a, b, K):
+    """(k, t_k, e_k) for 1 <= k <= K from the b-adic Lambert value u_infty: t_k = max{t : b^t | k + 1 + u_infty} and
+    e_k the digit of w_k just above the trailing run (w_k = k + u_infty modulo b^(k+4))."""
+    U = sum(nu(a, i) * b ** i for i in range(1, K + 4))
+    out = []
+    for k in range(1, K + 1):
+        u = U % (b ** (k + 4))
+        X = k + u
+        t = 0
+        while (X + 1) % (b ** (t + 1)) == 0:
+            t += 1
+        out.append((k, t, (X // (b ** t)) % b))
+    return out
+
+
 def digit_law(a, b, K):
     """Enclosure of the digit frequencies from Corollary (digit recursion), K terms and tail (K+3)/2^(K+1)."""
     p = [Fraction(0)] * b
     p[0] += Fraction(a(1) - 1, a(1))
     p[1] += Fraction(1, a(1))
-    for k in range(1, K + 1):
-        u = uinf_residue(a, b, k + 4)
-        X = k + u
-        t = 0
-        while (X + 1) % (b ** (t + 1)) == 0:
-            t += 1
-        e = (X // (b ** t)) % b
+    for k, t, e in level_te_all(a, b, K):
         ok(e < b - 1, "e_k < b-1")
         for j in range(b):
             dl = t * ((1 if j == 0 else 0) - (1 if j == b - 1 else 0)) - (1 if j == e else 0) + (1 if j == e + 1 else 0)
@@ -436,7 +449,6 @@ def check_digit_laws():
             ok(pp[1] + tl <= Fraction(3, 8), "p_1 <= 3/8 (c=%d)" % c)
     # complement: binary digits of 1 - R_{2,2}
     w = level_values(a, 2, 10)
-    ok(sum(Fraction(1, 2 ** (2 ** k) - 1) for k in range(1, 12)) + Fraction(1, 2 ** (2 ** 12)) > 0, "series positive")
     n = 2 ** 9
     Rtr = sum(Fraction(1, 2 ** (2 ** k) - 1) for k in range(1, 12))
     Frm = sum(Fraction(1, 2 ** (2 ** k) + 1) for k in range(0, 12))
@@ -594,6 +606,80 @@ def ceil_dec(x, n):
     return s[:-n] + "." + s[-n:]
 
 
+# ----------------------------------------------------------------------------------------------------------------
+# 9. simple nonnormality of every chain (Corollary on simple nonnormality) and the finite ones-count remainder
+# ----------------------------------------------------------------------------------------------------------------
+def check_simple_nonnormality():
+    """Level-by-level facts behind the corollary and enclosure of the bias, over a bank of 729 chains x bases:
+    first multiplier a_1 in {2,3,4}, multipliers m_1..m_4 in {2,3,4}, m_k = 2 afterwards, bases b = 2, 3, 4."""
+    inst = 0
+    K = 40
+    for a1 in (2, 3, 4):
+        for code in cartesian(3, 4):
+            ms = tuple(c + 2 for c in code)
+            a = make_chain(a1, lambda k, ms=ms: ms[k - 1] if k <= 4 else 2)
+            for b in (2, 3, 4):
+                for k, t, e in level_te_all(a, b, K):
+                    ok(t <= k, "t_k <= k")
+                    if t == 0:
+                        ok(e == k % b, "last digit of w_k is k mod b when t_k = 0")
+                    if b >= 3:
+                        # delta_0(k) = t_k - [e_k = 0] is negative only at multiples of b, where it equals -1
+                        d0 = t - (1 if e == 0 else 0)
+                        ok(d0 >= 0 or (d0 == -1 and k % b == 0), "delta_0 loss only at multiples of b")
+                    elif a1 >= 3:
+                        ok((k % 2 == 1 and t >= 1) or (k % 2 == 0 and t == 0), "binary, a_1 >= 3: parity of k")
+                    else:
+                        r = k % 4
+                        ok((r == 1 and t == 1) or (r in (0, 2) and t == 0) or (r == 3 and 2 <= t <= k), "binary, a_1 = 2: k mod 4")
+                    inst += 1
+                p, tl = digit_law(a, b, K)
+                if b >= 3:
+                    lower = 1 - Fraction(2 ** b, (2 ** b - 1) * a1)
+                    ok(lower >= Fraction(3, 7) and p[0] + tl >= lower, "p_0 >= 1 - 2^b/((2^b-1) a_1)")
+                    ok(p[0] - tl > Fraction(1, b), "p_0 > 1/b certified")
+                elif a1 >= 3:
+                    ok(p[1] + tl <= Fraction(4, 3 * a1) <= Fraction(4, 9), "p_1 <= 4/(3 a_1)")
+                    ok(p[1] + tl < Fraction(1, 2), "p_1 < 1/2 certified")
+                else:
+                    ok(p[1] + tl >= Fraction(1, 2) + Fraction(37, 225 * a(5)), "p_1 >= 1/2 + 37/(225 a_5)")
+                    ok(p[1] - tl > Fraction(1, 2), "p_1 > 1/2 certified")
+                inst += 1
+    # the series used in the binary a_1 = 2 argument: sum_m (6+4m)/2^(3+4m) = 188/225
+    ok(sum(Fraction(6 + 4 * m, 2 ** (3 + 4 * m)) for m in range(0, 200)) < Fraction(188, 225)
+       and Fraction(188, 225) - sum(Fraction(6 + 4 * m, 2 ** (3 + 4 * m)) for m in range(0, 200)) < Fraction(1, 2 ** 150), "188/225")
+    ok(Fraction(1, 2) - Fraction(1, 2) + 1 - Fraction(188, 225) == Fraction(37, 225), "1 - 188/225 = 37/225")
+    return inst
+
+
+def check_ones_remainder():
+    """(2,2): the exact one-count remainder |ones(N) - p_1 N| for N <= 2^16, and the proof bounds at N = 29045 and 2^16."""
+    a = CHAINS["2^n"]
+    w = level_values(a, 2, 16)
+    D = digits_of(w[16], 2, a(16))
+    p, tl = digit_law(a, 2, 120)
+    lo, hi = p[1] - tl, p[1] + tl
+    mid = (lo + hi) * Fraction(1, 2)
+    ones = 0
+    best, arg = Fraction(0), 0
+    for N in range(1, len(D) + 1):
+        ones += D[N - 1]
+        dev = abs(ones - mid * N)
+        if dev > best:
+            best, arg = dev, N
+    ok(arg == 29045, "argmax of the ones-count remainder is N = 29045 (got %d)" % arg)
+    ok(best + (hi - lo) * len(D) < Fraction(34772, 10000) and best - (hi - lo) * len(D) > Fraction(34771, 10000), "3.4771 < max < 3.4772")
+    # proof bounds for L = 1, j0 = 2, a_{j0} = 4: a_{j0} + sum_{i=2}^{K} (3i+7); refined: a_{j0} + 11 K + 6
+    ok(j0_of(a, 1) == 2 and a(2) == 4, "j0 = 2 for (2,2), L = 1")
+    for N, K, first, coarse, ref in ((29045, 14, 407, None, 164), (65536, 16, 514, 1087, 186)):
+        ok(a(K) <= N < a(K + 1), "K_N")
+        ok(4 + sum(3 * i + 7 for i in range(2, K + 1)) == first, "elementary bound at N=%d" % N)
+        if coarse is not None:
+            ok(4 + 3 * (16 + 3) ** 2 == coarse, "displayed coarse bound at N = 2^16")
+        ok(4 + 11 * K + 2 + 4 == ref, "refined bound at N=%d" % N)
+        ok(best <= ref, "the measured remainder is below the proof bound")
+
+
 def main():
     audit_source(__file__)
     print("1. prefix law, reflection identity, counter law, run bound (10 chains x 6 bases)")
@@ -619,6 +705,10 @@ def main():
     print("   %d schedule instances" % n)
     print("8. discrepancy enclosures (L = 120, K = 105) against the manuscript table")
     check_discrepancy()
+    print("9. simple nonnormality of every chain (729 chains x 3 bases) and the finite ones-count remainder")
+    n = check_simple_nonnormality()
+    print("   %d (chain, base, level) and (chain, base) instances" % n)
+    check_ones_remainder()
     print("independent exact checks: %d assertions" % COUNT[0])
     print("all independent checks passed")
 
