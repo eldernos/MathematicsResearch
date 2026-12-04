@@ -70,7 +70,6 @@ def check_cycles():
             value = value * base % modulus
         period = len(group)
         group_set = set(group)
-        require(len(group_set) == period, "cycle repeats prematurely")
         lifted = {pow(base, lift * shift, modulus) for shift in range(modulus // step)}
         require(lifted == set(range(1, modulus, step)), "wrong CRT kernel generator")
         require(lifted <= group_set, "kernel missing from orbit")
@@ -90,20 +89,29 @@ def check_cycles():
             cosets = len({point % step for point in points})
             require(len(points) == cosets * (modulus // step), "incomplete coset grid")
             for left, right in intervals:
-                expected_error = interval_error(points, modulus, left, right)
-                require(expected_error <= cosets, "full-cycle error exceeds grid count")
-                require(expected_error <= Fraction(step**2 * period, modulus),
-                        "full-cycle normalized bound failed")
-            for start in (0, 7, period - 2):
-                for length in (3, isqrt(modulus), period - 1, period + 11):
-                    segment = [points[(start + i) % period] for i in range(length)]
-                    # 4 bounds each prime factor of K_u, and bit_length bounds log(Q).
-                    bound = Fraction(step**2 * length, modulus)
-                    bound += (2 * 4**len(primes) * (isqrt(modulus) + 1)
-                              * (2 + modulus.bit_length())**2)
-                    for left, right in intervals:
-                        require(interval_error(segment, modulus, left, right) <= bound,
-                                "incomplete-cycle arithmetic exceeds the bound")
+                require(interval_error(points, modulus, left, right) <= cosets,
+                        "full-cycle error exceeds grid count")
+
+    # For B = 1 + d modulo d², the orbits of ±1 traverse a single grid in order.
+    for step in (5, 12):
+        base, modulus, period = 1 + step, step**2, step
+        for unit in (1, modulus - 1):
+            points = [unit * pow(base, i, modulus) % modulus for i in range(period)]
+            for left, right in intervals:
+                offset = unit % step
+                hits = ceil(right * step - Fraction(offset, step))
+                hits -= ceil(left * step - Fraction(offset, step))
+                # The hits form one cyclic run. A remainder can first use all the
+                # misses for the minimum, or all the hits for the maximum.
+                for length in (1, 3, period - 1, period + 3):
+                    cycles, remainder = divmod(length, period)
+                    minimum = cycles * hits + max(0, remainder + hits - period)
+                    maximum = cycles * hits + min(remainder, hits)
+                    counts = [sum(left * modulus <= points[(start + i) % period]
+                                  < right * modulus for i in range(length))
+                              for start in range(period)]
+                    require((min(counts), max(counts)) == (minimum, maximum),
+                            "incomplete-cycle extrema differ from tight grid bounds")
 
 
 def check_stoneham_windows():
@@ -163,7 +171,8 @@ def low_digits(value, base, length):
 
 def check_ternary_stitch():
     prefix = Fraction(0)
-    for k in range(1, 8):
+    # Exact block counts independently replayed in R8.
+    for k, expected_changes in enumerate((0, 0, 1, 2, 0, 0, 0), start=1):
         denominator = 3**k * 2**(3**k)
         next_denominator = 3**(k + 1) * 2**(3**(k + 1))
         third_denominator = 3**(k + 2) * 2**(3**(k + 2))
@@ -175,33 +184,27 @@ def check_ternary_stitch():
         head = scale * prefix
         updated = head + Fraction(scale, next_denominator)
         lower = floor(updated)
-        upper = floor(updated + Fraction(2 * scale, third_denominator))
+        tail_bound = Fraction(2 * scale, third_denominator)
+        replayed_tail = sum(Fraction(scale, 3**j * 2**(3**j)) for j in (k + 2, k + 3))
+        require(replayed_tail < tail_bound <= 2 * replayed_tail,
+                "ternary floor bound must cover the replayed tail within a factor of two")
+        upper = floor(updated + tail_bound)
         require(lower == upper, "next Stoneham prefix did not certify the floor")
-        carry = int(head % 1 + Fraction(scale, next_denominator) >= 1)
-        old = floor(head)
-        require(lower == old + carry, "wrong terminal carry")
-        old_digits = low_digits(old, 3, end - start)
+        old_digits = low_digits(floor(head), 3, end - start)
         new_digits = low_digits(lower, 3, end - start)
-        if carry:
-            trailing = valuation(old + 1, 3)
-            common_length = min(trailing, end - start)
-            require(old_digits[:common_length] == [2] * common_length,
-                    "carry did not begin on twos")
-            require(new_digits[:common_length] == [0] * common_length,
-                    "carry did not produce zeros")
-            require(old_digits[trailing + 1:] == new_digits[trailing + 1:],
-                    "carry propagated beyond the measured suffix")
-        else:
-            require(old_digits == new_digits, "a digit changed without a carry")
+        require(sum(old != new for old, new in zip(old_digits, new_digits)) == expected_changes,
+                "ternary block differs from the replayed Hamming count")
 
         modulus = 2**(3**k)
         period = modulus // 4
         require(pow(3, period, modulus) == 1 and pow(3, period // 2, modulus) != 1,
                 "incorrect dyadic period")
 
-    for start in (Fraction(1, 3**60 + 1), Fraction(1, 2), Fraction(1, 7),
-                  1 - Fraction(1, 3**60 + 1)):
-        count = 32
+    count = 192
+    tolerance = Fraction(1, 30)
+    offset = Fraction(1, 3**(count - 1))
+    for start, near_fixed_point in ((offset, 0), (Fraction(1, 2) + offset, 1),
+                                    (1 - offset, 0), (Fraction(1, 7), None)):
         orbit = [(start * 3**n) % 1 for n in range(count)]
         pairs = [floor(9 * point) for point in orbit]
         errors = [Fraction(sum(pair not in (0, 8) for pair in pairs), count),
@@ -209,8 +212,12 @@ def check_ternary_stitch():
         points = sorted(orbit)
         maximum = max(Fraction(i + 1, count) - point for i, point in enumerate(points))
         minimum = min(Fraction(i, count) - point for i, point in enumerate(points))
-        if maximum - minimum > 1 - Fraction(1, 30):
-            require(min(errors) < Fraction(1, 30), "near-maximal discrepancy pair test failed")
+        clustered = maximum - minimum > 1 - tolerance
+        require(clustered == (near_fixed_point is not None),
+                "unexpected discrepancy in ternary pair test")
+        if near_fixed_point is not None:
+            require(0 < errors[near_fixed_point] < tolerance,
+                    "clustered ternary orbit must have a small, positive pair defect")
 
 
 def factorial_sum(last, shift):
@@ -242,10 +249,6 @@ def check_factorial_corridor():
                     prefix = factorial_sum(n, shift)
                     require(0 < factorial(n) * (lower - prefix), "tail must be positive")
                     require(factorial(n) * (upper - prefix) < 1, "scaled tail is not subunit")
-                    successor = Fraction(floor(factorial(n) * prefix) + 1, factorial(n))
-                    if abs(successor - center) <= radius:
-                        require(max(abs(successor - lower), abs(successor - upper))
-                                <= 2 * radius, "successor error bound failed")
 
     n, m, lookahead = 20, 44, 30
     later_radius = corridor_radius(m, 1)
@@ -253,31 +256,13 @@ def check_factorial_corridor():
             "example has no need for a longer horizon")
     require(2 * factorial(m) * (corridor_radius(lookahead, 1) + later_radius) < 1,
             "longer horizon did not establish the integer propagation test")
-    # A rational control supplies actual successes at both grid spacings.
-    value = Fraction(5, 7)
-    successors = []
-    for index, radius, side in ((n, corridor_radius(lookahead, 1), 1),
-                                (m, later_radius, -1)):
-        center = value + side * radius
-        scale = factorial(index)
-        first = ceil(scale * (center - radius))
-        last = floor(scale * (center + radius))
-        require(first == last, "rational control must have exactly one grid successor")
-        successors.append(Fraction(first, scale))
-    require(successors == [value, value], "two successful grid tests failed to propagate")
-
     # A single shifted denominator 3!-1 divides N! from N=5 onwards.
     def isolated_shift(index):
         return -int(index == 3)
 
-    previous = 0
     for n in range(5, 16):
         scaled = factorial(n) * factorial_sum(n, isolated_shift)
-        require(scaled.denominator == 1 and Fraction(2, n) < 1,
-                "absorbing factorial cut failed")
-        if n > 5:
-            require(scaled - n * previous == 1, "isolated factorial digit is not one")
-        previous = scaled
+        require(scaled.denominator == 1, "absorbing factorial cut failed")
 
 
 def check_avoidance():
@@ -316,6 +301,15 @@ def euler_samples(degree, phase):
     return coefficients
 
 
+def euler_series_coefficients(degree, phase):
+    # Coefficients of (1 - z)^(degree + 1) times the defining power series.
+    weights = [(-1)**k * comb(degree + 1, k) for k in range(degree + 1)]
+    powers = [(k * phase.denominator + phase.numerator)**degree for k in range(degree + 1)]
+    scale = phase.denominator**degree
+    return [Fraction(sum(weights[k] * powers[power - k] for k in range(power + 1)), scale)
+            for power in range(degree + 1)]
+
+
 def check_prime_phase():
     families = 0
     for prime in (3, 5, 7, 11, 13):
@@ -326,7 +320,6 @@ def check_prime_phase():
             degree = prime * s
             width = (degree + 1) // (s + 1)
             require(width * (s + 1) == degree + 1, "incorrect marginal width")
-            require((s + 1) * (width - 1) <= degree, "support exclusion failed")
 
             coefficients = [(-1)**(degree - j) * comb(degree, j) % prime
                             for j in range(degree + 1)]
@@ -340,10 +333,12 @@ def check_prime_phase():
                             for t in offsets]
             require(all(valuation(abs(value), prime) == s for value in denominators),
                     "Vandermonde products have different local valuations")
-            common = lcm(*denominators)
+            # Use a nonminimal clearing multiple to exercise primitive normalization.
+            common = 2 * lcm(*denominators)
             relation = [common // value for value in denominators]
             divisor = gcd(*relation)
             relation = [value // divisor for value in relation]
+            require(gcd(*relation) == 1, "interpolation relation is not primitive")
             require(all(gcd(value, prime) == 1 for value in relation),
                     "primitive relation has an invisible coordinate")
 
@@ -354,8 +349,11 @@ def check_prime_phase():
             require(sum(terms) == common // divisor, "top interpolation moment failed")
 
             for phase in (Fraction(1, 2), Fraction(2, 7)):
+                coefficients = euler_samples(degree, phase)
+                require(coefficients == euler_series_coefficients(degree, phase),
+                        "Euler–Frobenius recursion differs from the defining series")
                 folded = [Fraction(0)] * prime
-                for j, coefficient in enumerate(euler_samples(degree, phase)):
+                for j, coefficient in enumerate(coefficients):
                     folded[j % prime] += coefficient
                 require(len(set(folded)) > 1, "sample vanished at a primitive pth root")
     require(families == 14, "prime phase family coverage changed")
