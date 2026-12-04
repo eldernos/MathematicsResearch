@@ -2,17 +2,17 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3112 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3147 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1005 declarations
-- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
+- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 683 declarations
-- [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
+- [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
 
@@ -173,7 +173,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`transition_near_interior`](../NormalityChecker/BinaryDiscrepancy.lean#L177) | If a shift is outside the two constant-word cylinders of length k+2, one of its next k+1 positions is a transition. |
 | [`count_within_steps`](../NormalityChecker/BinaryDiscrepancy.lean#L195) | Counting positions that can reach a marked position within k further steps. |
 | [`interior_frequency_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L218) |  |
-| [`discrepancy_lt_one_iff_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L229) [CC-04](results.md#cc-04) | Positive lower transition density is exactly the condition that the upper limiting discrepancy is strictly below one. |
+| [`discrepancy_lt_one_iff_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L229) [CC-04](results.md#cc-04) [GF-322](results.md#gf-322) | Positive lower transition density is exactly the condition that the upper limiting discrepancy is strictly below one. |
 | [`anchored_difference`](../NormalityChecker/BinaryDiscrepancy.lean#L266) |  |
 | [`normal_iff_discrepancy_zero`](../NormalityChecker/BinaryDiscrepancy.lean#L280) |  |
 | [`radix_short_arc_lift_bound`](../NormalityChecker/BinaryDiscrepancy.lean#L340) [GF-118](results.md#gf-118) | In a sufficiently short interval of lifts, a consecutive radix orbit follows the same integer branch throughout. |
@@ -1452,6 +1452,29 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`StonehamPolynomial.composite_polynomial_normal`](../NormalityChecker/CompositePolynomial.lean#L53) | Every nonconstant rational polynomial of the positive-index series is normal when one prime divisor of the parameter has eventually constant radix powers at… |
 | [`StonehamPolynomial.unit_limit_polynomial_normal`](../NormalityChecker/CompositePolynomial.lean#L59) |  |
 | [`StonehamPolynomial.even_polynomial_normal`](../NormalityChecker/CompositePolynomial.lean#L63) [ST-11](results.md#st-11) |  |
+
+### CrossRadixStoneham
+
+[`NormalityChecker/CrossRadixStoneham.lean`](../NormalityChecker/CrossRadixStoneham.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CrossRadixStoneham.twisted_cycle_energy_bound`](../NormalityChecker/CrossRadixStoneham.lean#L88) [GF-365](results.md#gf-365) | The squared magnitude of a time-twisted full-cycle sum is bounded by its additive Fourier energy divided by the size of the frequency orbit. |
+| [`CrossRadixStoneham.twisted_cycle_unit_bound`](../NormalityChecker/CrossRadixStoneham.lean#L102) [GF-365](results.md#gf-365) | The square-root bound for a time-twisted cycle at a unit additive frequency. |
+| [`CrossRadixStoneham.twisted_cycle_reduced_bound`](../NormalityChecker/CrossRadixStoneham.lean#L163) [GF-365](results.md#gf-365) | The paper's full-cycle character-sum bound at an additive frequency whose reduced modulus is `q`: the original modulus is `q*d` and the frequency is `d*A`,… |
+| [`CrossRadixStoneham.incomplete_exponential_sum_bound`](../NormalityChecker/CrossRadixStoneham.lean#L263) [GF-365](results.md#gf-365) | Time Fourier completion for any segment up to a full cycle. |
+| [`CrossRadixStoneham.series_classical`](../NormalityChecker/CrossRadixStoneham.lean#L324) [GF-365](results.md#gf-365) |  |
+| [`CrossRadixStoneham.reduced_prefix`](../NormalityChecker/CrossRadixStoneham.lean#L331) [GF-365](results.md#gf-365) | Every nonempty prefix has the full last-term denominator. |
+| [`CrossRadixStoneham.tail_bound`](../NormalityChecker/CrossRadixStoneham.lean#L378) [GF-365](results.md#gf-365) | The remaining series is nonnegative and at most twice its first term. |
+| [`CrossRadixStoneham.shifted_prefix_den`](../NormalityChecker/CrossRadixStoneham.lean#L406) [GF-365](results.md#gf-365) | When the radix power clears the supported factor, the shifted rational prefix has denominator exactly the residual modulus. |
+| [`CrossRadixStoneham.window_interval_estimate`](../NormalityChecker/CrossRadixStoneham.lean#L430) [GF-365](results.md#gf-365) | Uniform error on every contiguous piece of a valuation window. |
+| [`CrossRadixStoneham.geometric_uniform_component`](../NormalityChecker/CrossRadixStoneham.lean#L658) [GF-365](results.md#gf-365) | Uniformly distributed windows give a lower contribution to every interval and an upper bound on discrepancy through every sufficiently large prefix. |
+| [`CrossRadixStoneham.discrepancy_and_interval_frequencies`](../NormalityChecker/CrossRadixStoneham.lean#L736) [GF-365](results.md#gf-365) | Qualitative discrepancy and both frequency bounds under an eventual clearance threshold, with no restriction on the ratio of clock and modulus. |
+| [`CrossRadixStoneham.classical`](../NormalityChecker/CrossRadixStoneham.lean#L795) [GF-365](results.md#gf-365) | Exact all-prefix limsup discrepancy and positive lower greedy word frequencies for the classical series in `B = b^p*r`. |
+| [`CrossRadixStoneham.residual_factor`](../NormalityChecker/CrossRadixStoneham.lean#L860) [GF-365](results.md#gf-365) | A coprime divisor of the denominator parameter is contained in its full component away from the observation radix. |
+| [`CrossRadixStoneham.classical_of_coprime_divisor`](../NormalityChecker/CrossRadixStoneham.lean#L897) [GF-365](results.md#gf-365) | The classical bound requires only one nontrivial divisor of `c` coprime to the observation radix. |
+| [`CrossRadixStoneham.stoneham_23`](../NormalityChecker/CrossRadixStoneham.lean#L916) [GF-365](results.md#gf-365) | The binary Stoneham number in every observation radix `5*2^p` with `p≥2`. |
+| [`CrossRadixStoneham.stoneham_35_radix6`](../NormalityChecker/CrossRadixStoneham.lean#L930) [GF-365](results.md#gf-365) | The ternary Stoneham number with parameter five in radix six. |
 
 ### DyadicMassCells
 
@@ -3578,7 +3601,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`DiscoveryIntegration.stoneham_23_prefix_numerator`](../NormalityChecker/DiscoveryIntegration.lean#L1539) [GF-363](results.md#gf-363) | For the Stoneham parameters `(b, c, s, g) = (2, 3, 1, 3)`, the head after `k > 0` terms has a numerator congruent to one modulo eight and modulo three. |
 | [`DiscoveryIntegration.endpoint_order_extension_limit`](../NormalityChecker/DiscoveryIntegration.lean#L1575) [GF-357](results.md#gf-357) | Abstract limit interface for a sequence of real endpoint arrays. |
 | [`DiscoveryIntegration.lambert_chain_low_counter`](../NormalityChecker/DiscoveryIntegration.lean#L1602) [GF-384](results.md#gf-384) | The lowest a(0) digits of each Lambert prefix are the level counter modulo b^(a(0)). |
-| [`DiscoveryIntegration.stoneham_23_actual_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L1629) [GF-363](results.md#gf-363) | Applies the special numerator theorem and ternary shift identity to `StonehamStatements.stoneham 2 3` with parameters `(b, c, s, g) = (2, 3, 1, 3)`. |
+| [`DiscoveryIntegration.stoneham_23_actual_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L1629) [GF-363](results.md#gf-363) [GF-364](results.md#gf-364) | Applies the special numerator theorem and ternary shift identity to `StonehamStatements.stoneham 2 3` with parameters `(b, c, s, g) = (2, 3, 1, 3)`. |
 | [`DiscoveryIntegration.finite_markov_policy_rational`](../NormalityChecker/DiscoveryIntegration.lean#L1646) [GF-389](results.md#gf-389) | A finite rational affine policy with strict loss or rank descent along every edge has rational values. |
 | [`DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period`](../NormalityChecker/DiscoveryIntegration.lean#L1871) [GF-384](results.md#gf-384) | The mean digit proves simple nonnormality at radix at least three and for binary chains with initial period at least three. |
 
@@ -4020,6 +4043,32 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`split_blocks`](../NormalityChecker/CertificateBlocks.lean#L30) |  |
 | [`prefix_block_bound`](../NormalityChecker/CertificateBlocks.lean#L37) | Full blocks suffice. |
 | [`normal_of_sparse_blocks`](../NormalityChecker/CertificateBlocks.lean#L66) | A geometric cell contains `L^k` full blocks of length `B^k`. |
+
+### DigitRecurrenceConsolidation
+
+[`NormalityChecker/DigitRecurrenceConsolidation.lean`](../NormalityChecker/DigitRecurrenceConsolidation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`DigitRecurrenceConsolidation.wordCount_ge_sum_windows`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L56) [GF-404](results.md#gf-404) | The sum of certified hits in disjoint windows gives a lower bound on the global count. |
+| [`DigitRecurrenceConsolidation.wordCount_tendsto_atTop_of_windows`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L79) [GF-404](results.md#gf-404) | Every certified sequence of disjoint windows with one contained hit per window yields divergence of the cumulative count, independently of coverage. |
+| [`DigitRecurrenceConsolidation.wordFreq_ge_coverage_sub_boundary`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L119) [GF-404](results.md#gf-404) | Partial coverage with a uniform local lower frequency. |
+| [`DigitRecurrenceConsolidation.wordFreq_liminf_ge_of_partial_coverage`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L145) [GF-404](results.md#gf-404) | A positive lower coverage and a uniform lower local frequency transfer to the global lower frequency if the normalized boundary loss tends to zero. |
+| [`DigitRecurrenceConsolidation.binary_positive_lower_transition_iff_strict_upper_discrepancy`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L172) [GF-322](results.md#gf-322) | GF-322, with the repository's overlapping-start convention. |
+| [`DigitRecurrenceConsolidation.card_words_avoiding_digit`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L178) [GF-405](results.md#gf-405) | The complete set of length-k words over Fin b that avoid d has (b−1)^k elements. |
+| [`DigitRecurrenceConsolidation.stationary_digit_lower_of_certificate`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L213) [GF-405](results.md#gf-405) | A successfully checked witness bounds the digit marginal of every feasible real stationary distribution. |
+| [`DigitRecurrenceConsolidation.digitFreq_liminf_of_certificate`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L236) [GF-405](results.md#gf-405) | Certified lower bounds on finitely many empirical word observables transfer to a digit's lower frequency. |
+| [`DigitRecurrenceConsolidation.binary_lambert_initial_two_prefix_bias`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L428) [GF-384](results.md#gf-384) | Candidate L v2's binary bias bound at cofinal greedy cutoffs. |
+| [`DigitRecurrenceConsolidation.lambert_chain_simply_nonnormal`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L581) [GF-384](results.md#gf-384) | Every strict divisibility-chain Lambert constant is simply nonnormal in its defining radix. |
+| [`DigitRecurrenceConsolidation.wordFreq_sub_tendsto_zero_of_hamming`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L680) [GF-364](results.md#gf-364) | Density-zero digit edits preserve every fixed-word frequency up to an error tending to zero. |
+| [`DigitRecurrenceConsolidation.discrepancy_sub_tendsto_zero_of_hamming`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L747) [GF-364](results.md#gf-364) | Density-zero Hamming changes preserve finite discrepancy asymptotically. |
+| [`DigitRecurrenceConsolidation.hamming_preserves_limits`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L809) [GF-364](results.md#gf-364) | In particular, density-zero Hamming stitching in base three preserves both limiting discrepancies and the upper and lower frequencies of every word. |
+| [`DigitRecurrenceConsolidation.ternary_discrepancy_le_pair_rates`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L840) [GF-364](results.md#gf-364) | Finite ternary pair test, with the same numerical cutoff as GF-364. |
+| [`DigitRecurrenceConsolidation.ternary_upper_discrepancy_le_pair_liminfs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L861) [GF-364](results.md#gf-364) | Quantitative sufficient direction of the ternary two-pair criterion. |
+| [`DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_of_pairs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L882) [GF-364](results.md#gf-364) | Positive lower frequencies for both classes of ternary pairs guarantee strict upper interval discrepancy. |
+| [`DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_iff_pairs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L1062) [GF-364](results.md#gf-364) | A ternary real has strict upper discrepancy exactly when both classes of nonconstant-center pairs have positive lower frequency. |
+| [`DigitRecurrenceConsolidation.ternary_stream_hamming_preserves_limits`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L1206) [GF-364](results.md#gf-364) | Density-zero changes to arbitrary symbolic ternary streams preserve their upper and lower discrepancies and every upper and lower word frequency. |
+| [`DigitRecurrenceConsolidation.ternary_stream_strict_upper_discrepancy_of_pairs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L1283) [GF-364](results.md#gf-364) | The positive lower pair frequencies can be supplied directly on a symbolic ternary stream. |
 
 ### DiscrepancyChecker
 
