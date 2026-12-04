@@ -1,0 +1,17 @@
+Arithmetic Reflection and Exact Digit Laws in Divisibility-Chain Lambert Series
+
+A divisibility chain is an integer sequence 2 <= a_1 | a_2 | ... with a_(n+1)/a_n >= 2. For a base b >= 2 let
+R = sum 1/(b^(a_n) - 1) = sum nu(u) b^(-u), nu(u) = #{n : a_n | u}. The first a_k base-b digits of R spell an integer w_k,
+and the prefix of length a_(k+1) is the prefix of length a_k repeated m_k - 1 times followed by that prefix plus one. We
+prove the reflection identity w_k = k + sum_{1<=i<a_k} nu(i) b^i: the digits of the Lambert series at x = 1/b are governed
+by its own value at the dual point x = b in Z_b. From it we derive the counter law, the bound t_k <= k on trailing runs of
+the top digit, and a carry-free block structure of every prefix. For every word of length L the limiting frequency is an
+explicit series read from O(k+L) digits of the b-adic Lambert value, with l^1 tail 2(K+L+1)2^(-K); counting errors are
+O_L(log^2 N). At most O(K^2) words of length L occur in the first a_(K+1) digits, so R is never normal in its defining base
+(explicit order caps), the limit measure is carried by a set of Hausdorff dimension zero, every word has positive
+frequency, and the limit measure is ergodic, of full support and atomless, so the extreme discrepancy exists for every
+chain. For a_n = 2^n, b = 2 the ones-frequency is 0.53701074643456627..., that of the reciprocal Fermat constant is
+0.46298925356543372..., and the discrepancy is 0.2118066833570292695324977... (exact enclosure). We compare with the
+literature and with the public announcement of Sude (8 September 2026), which overlaps the geometric case. Written proofs
+with kernel-verified integer ingredients and exact finite certificates; cross-provider AI review is not independent human
+peer review, and priority is provisional.

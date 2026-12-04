@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Arithmetic Reflection and Exact Digit Laws in Divisibility-Chain Lambert Series},
+  pdfauthor={Christopher Anderson},pdfsubject={Reflection identity, exact word frequencies, polylogarithmic counts and nonnormality for Lambert-type sums over divisibility chains}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Dinf}{D_\infty}
+\newcommand{\evidence}[1]{\textsc{#1}}
+\newcommand{\PIN}{fe02fa5f5837fac2fb73bfb2631565d0c3b98145}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Rch}{R_{b,(a)}}
+\newcommand{\Rbc}{R_{b,c}}
+\newcommand{\Rtt}{R_{2,2}}
+\newcommand{\Ferm}{\mathfrak F}
+\newcommand{\cocc}{\mathrm{cocc}}
+\newcommand{\occ}{\mathrm{occ}}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Arithmetic Reflection and Exact Digit Laws\\[2pt]
+in Divisibility-Chain Lambert Series\par}
+\vspace{4pt}
+{\large Prefix reflection, exact word frequencies, polylogarithmic counts, sparse limit measures and the reciprocal Fermat constant\par}
+\vspace{8pt}
+\makebyline{2.0}{4 December 2026}
+\end{center}
+
+\begin{abstract}
+A \emph{divisibility chain} is an integer sequence $2\le a_1\mid a_2\mid\cdots$ with $a_{n+1}/a_n\ge2$. For a base $b\ge2$ let $R=\sum_{n\ge1}1/(b^{a_n}-1)=\sum_{u\ge1}\nu(u)b^{-u}$, where $\nu(u)=\#\{n:a_n\mid u\}$. The first $a_k$ base-$b$ digits of $R$ spell an integer $w_k$, and the prefix of length $a_{k+1}$ is the prefix of length $a_k$ repeated $m_k-1$ times followed by that prefix plus one, $m_k=a_{k+1}/a_k$. We prove the \emph{reflection identity} $w_k=k+\sum_{1\le i<a_k}\nu(i)b^i$: the digits of the Lambert series $\sum x^{a_n}/(1-x^{a_n})$ at $x=1/b$ are governed by its own value at the dual point $x=b$ in $\Z_b$. From it we derive the counter law, the bound $t_k\le k$ on trailing runs of the top digit, and a carry-free block structure of every prefix. For every word of length $L$ the limiting frequency is an explicit series whose terms are read from $O(k+L)$ digits of the $b$-adic Lambert value, with $\ell^1$ tail $2(K+L+1)2^{-K}$; counting errors are $O_L(\log^2N)$. At most $O(K^2)$ words of length $L$ occur in the first $a_{K+1}$ digits, so $R$ is never normal in its defining base (explicit order caps $L\ge10$ for $b=2$), the limit measure is carried by a set of Hausdorff dimension zero, and every word nevertheless has positive frequency; the limit measure is ergodic, of full support and atomless, so the extreme discrepancy $\Dinf$ exists for every chain. For $a_n=2^n$, $b=2$, the ones-frequency is $0.53701074643456627\ldots$, that of the reciprocal Fermat constant $\sum1/(2^{2^n}+1)=1-R$ is $0.46298925356543372\ldots$, and $\Dinf=0.2118066833570292695324977\ldots$ (exact enclosure). We compare the results with the Lambert-series literature and with the public announcement of Sude (8~September 2026) on the same constant, with which part of the geometric case overlaps. The theorems are written proofs; integer ingredients are kernel-verified in Lean~4 and the finite parts are exact certificates. Cross-provider AI review is not independent human peer review, and priority is provisional.
+\end{abstract}
+
+\section{Results and scope}\label{sec:results}
+A \emph{chain} is a sequence of integers $2\le a_1\mid a_2\mid a_3\mid\cdots$ with multipliers $m_n=a_{n+1}/a_n\ge2$; thus $a_n\ge2^n$. Examples: $a_n=c^n$, $a_n=(n+1)!$, $a_n=2\cdot3^{n-1}$, primorials. Fix a base $b\ge2$ and put
+\[
+ \Rch=\sum_{n\ge1}\frac1{b^{a_n}-1}=\sum_{u\ge1}\nu(u)\,b^{-u},\qquad \nu(u)=\#\{n\ge1:a_n\mid u\},
+\]
+the second form by expanding each term as a geometric series. Write $B_k=b^{a_k}$, $\Phi_k=1+B_k+\dots+B_k^{m_k-1}$, and define integers by $w_1=1$, $w_{k+1}=\Phi_kw_k+1$. Digit strings are written with leading zeros, most significant digit first; $D_k$ is the string of exactly $a_k$ base-$b$ digits of $w_k$. Let $t_k$ be the length of the trailing run of the digit $b-1$ in $D_k$ and $e_k$ the digit just above it. For a word $v$ of length $L$ and a string $s$, $\occ_v(s)$ counts the positions at which $v$ occurs in $s$ and $\cocc_v(s)$ the occurrences in the cyclic string $s$. A \emph{limiting frequency} of $v$ is the limit of $N^{-1}\occ_v(\text{first }N\text{ digits})$. The special case $a_n=c^n$ is written $\Rbc$; it contains the reciprocal Fermat constant $\Ferm=\sum_{n\ge0}1/(2^{2^n}+1)=1-R_{2,2}=0.59606\ldots$. A number is \emph{$L$-normal} in base $b$ if every word of length $L$ has limiting frequency $b^{-L}$.
+
+\begin{mainthm}[Prefix law and reflection identity]\label{thm:A}
+For every chain, every $b\ge2$ and every $k\ge1$: (a) $\lfloor B_k\Rch\rfloor=w_k$, $w_k+1\le B_k/b$, and $D_{k+1}=D_k^{\,m_k-1}(D_k+1)$ as strings; (b) \emph{(reflection)} $w_k=k+\sum_{i=1}^{a_k-1}\nu(i)\,b^{\,i}$ as an identity of integers. Consequently $w_k-k\to u_\infty:=\sum_{i\ge1}\nu(i)b^i=\sum_{n\ge1}\dfrac{b^{a_n}}{1-b^{a_n}}\in\Z_b$, the Lambert series evaluated $b$-adically at $x=b$, whereas $\Rch$ is the same series at $x=1/b$ in $\R$.
+\end{mainthm}
+
+\begin{mainthm}[Counter law, runs and carry-free blocks]\label{thm:B}
+(a) $w_k\equiv w_{k_0}+(k-k_0)\pmod{B_{k_0}}$ for $1\le k_0\le k$. (b) $t_k\le k$, and $t_k=\max\{t\le a_k:\ b^t\mid k+1+u_\infty\}$; for $a_n=2^n$, $b=2$ this is $t_k=\nu_2(k+101)$ for $3\le k\le154$. (c) If $J\ge0$ and $w_k+J<B_k$ (in particular if $J\le B_k/2$), then $D_{k+J}$ is the concatenation of the $M=a_{k+J}/a_k$ strings of $w_k+\gamma(m)$, $m=1,\dots,M$, with $\gamma(m)=\#\{1\le n\le J:a_{k+n}/a_k\mid m\}$; no carry crosses a block boundary.
+\end{mainthm}
+
+\begin{mainthm}[Exact word frequencies and counts]\label{thm:C}
+Let $L\ge1$ and let $j_0$ be the least $j$ with $a_j\ge L+j+1$. Every word $v$ of length $L$ has a limiting frequency $p(v)$, and
+\[
+ p(v)=\frac{\cocc_v(D_{j_0})}{a_{j_0}}+\sum_{j\ge j_0}\frac{\Delta_v(j)}{a_{j+1}},\qquad \sum_v|\Delta_v(j)|\le2(t_j+L),
+\]
+where $\Delta_v(j)$ is computed from the last $t_j+L$ digits of $D_j$ and $D_j+1$ (determined by $j+1+u_\infty$ modulo $b^{t_j+L}$) and the first $L-1$ digits of $\Rch$. With $f_K(v)=\cocc_v(D_K)/a_K$, $\sum_v|p(v)-f_K(v)|\le2(K+L+1)2^{-K}$. For every $N\ge1$,
+\[
+ \bigl|\occ_v(\text{first }N\text{ digits})-p(v)N\bigr|\le a_{j_0}+3L(\log_2N+3)^2 .
+\]
+\end{mainthm}
+
+\begin{mainthm}[Sparsity, waiting times and nonnormality]\label{thm:D}
+For $K\ge j_0$ at most $s_0+(K-j_0)(K-1+L)$ words of length $L$ occur in $D_K$, with $s_0\le3L+2j_0$ ($s_0=L+1$ if $j_0=1$). Hence, for \emph{every} chain: (a) the least $N$ at which all $b^L$ words of length $L$ have appeared in the first $N$ digits is at least $2^{\Omega(b^{L/2})}$; (b) $\Rch$ is not $L$-normal in base $b$ once $b^L>2(2L^2+22L+50)$, i.e.\ for $L\ge10$ if $b=2$, $L\ge6$ if $b=3$, $L\ge5$ if $b=4$, $L\ge3$ if $b=10$, and so is not normal in base $b$; (c) the limit measure of the orbit $\{b^n\Rch\}$ is carried by a Borel set of Hausdorff dimension $0$.
+\end{mainthm}
+
+\begin{mainthm}[Disjunctivity, positive frequencies, ergodicity and discrepancy]\label{thm:E}
+For every chain and base: every finite word occurs, indeed at every scheduled level, and has positive limiting frequency; $\Rch$ is irrational; the limit measure $\nu$ of $\{b^n\Rch\}$ is ergodic for $x\mapsto bx\bmod1$, of full support and atomless; and the extreme discrepancy $D_N$ of $\{b^n\Rch\}_{n<N}$ converges to $\Dinf=\max G-\min G$, $G(x)=\nu([0,x))-x$, with $0<\Dinf<1$. The depth-$L$, level-$K$ grid computation gives the enclosure $d-2\tau\le\Dinf\le d+2\tau+2b^{-L}$ with $\tau=2(K+L+1)2^{-K}$.
+\end{mainthm}
+
+\begin{mainthm}[Geometric chains and the reciprocal Fermat constant]\label{thm:F}
+Let $a_n=c^n$. The digit frequencies are $p_j=\frac{c-1}{c}[j=0]+\frac1c[j=1]+\sum_{k\ge1}\delta_j(k)c^{-(k+1)}$ with $\delta_j(k)=t_k([j=0]-[j=b-1])-[j=e_k]+[j=e_k+1]$. For $(b,c)=(2,2)$: $p_1=1-\frac12\sum_{k\ge1}t_k2^{-k}=0.53701074643456627\ldots$, $R_{2,2}$ is simply nonnormal, $\Ferm=1-R_{2,2}$ has the bitwise complementary expansion, ones-frequency $0.46298925356543372\ldots$ and the same $\Dinf$, and
+\[
+ \Dinf(R_{2,2};2)\in[0.211806683357029269532497753,\;0.211806683357029269532497755].
+\]
+Enclosures for $(b,c)=(3,2),(2,3),(4,2),(10,2)$ are in Table~\ref{tab:disc}.
+\end{mainthm}
+
+\noindent\textbf{Evidence and scope.} Labels are the repository's (\evidence{Paper proof}, \evidence{Lean-supported paper proof}, \evidence{Finite certificate}, \evidence{External input}, \evidence{Open}). \emph{Kernel-verified} below names only the stated Lean hypotheses (Section~\ref{sec:lean}).
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.77\textwidth}@{}}
+\toprule
+Statement & Evidence\\
+\midrule
+Theorem A & \evidence{Lean-supported paper proof}. The integer reflection identity and the cleared-prefix identity are kernel-verified (\texttt{lambert\_chain\_reflection}, \texttt{lambert\_chain\_cleared\_prefix}); the floor step is kernel-verified \emph{given} the strict tail enclosure (\texttt{lambert\_chain\_prefix\_from\_tail}, stated over $\mathbb Q$); the enclosure for the actual real series is a written proof. \evidence{Finite certificate}: 232 levels of ten chains.\\
+Theorem B & \evidence{Paper proof}; \evidence{Finite certificate} for the run bound and for $t_k$ computed both from digits and from $u_\infty$.\\
+Theorem C & \evidence{Paper proof}; \evidence{Finite certificate}: the cyclic step against brute force (269 triples), seven tabulated digit laws, and $933{,}888$ (chain, word, $N$) instances of the count bound (finite measurements, not evidence for the limit).\\
+Theorem D & \evidence{Paper proof}; numerical caps are \evidence{Finite certificate}.\\
+Theorem E & \evidence{Paper proof} (positivity, ergodicity and atomlessness extend the geometric-case arguments of the earlier package~\cite{repo44} to every chain); enclosures are \evidence{Finite certificate}.\\
+Theorem F & \evidence{Paper proof}; frequency enclosure and the five $\Dinf$ enclosures are \evidence{Finite certificate} (exact arithmetic, outward rounding).\\
+Open & see Section~\ref{sec:open}. No closed form for $p_1$ or $\Dinf$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Nothing here decides normality of a constant in the project's benchmark roster; $\Rch$ is not one of its fifty constants, and finite digit statistics are finite measurements only. Section~\ref{sec:priority} records the overlap with earlier and contemporaneous work.
+
+\section{The prefix law and the reflection identity}\label{sec:prefix}
+Throughout, $P_k=\sum_{n<k}(b^{a_n}-1)^{-1}$ and $Q_k=\sum_{n\ge k}(b^{a_n}-1)^{-1}$.
+
+\begin{lemma}[Elementary bounds]\label{lem:bounds}
+(i) Consecutive terms of the series for $\Rch$ decrease by a factor at least $3$; hence $\Rch<0.4040$ for $b=2$ and $\Rch\le2/(b^2-1)$ for $b\ge3$. (ii) $\Rch<1/b$. (iii) For $k\ge2$, $\Rch+B_k^{-1}<1/b$. (iv) For $B\ge4$, $\sum_{j\ge1}(j+1)B^{-j}=(2B-1)/(B-1)^2\le7/9$.
+\end{lemma}
+\begin{proof}
+(i) With $B'\ge B^2$ the ratio of consecutive terms is $(B-1)/(B'-1)\le1/(B+1)\le1/3$. For $b=2$, $\Rch\le R_{2,2}=\frac13+\frac1{15}+\frac1{255}+\cdots<0.4040$. For $b\ge3$ the first term is $\le1/(b^2-1)$ and the ratio gives $\Rch\le\frac32\cdot\frac1{b^2-1}\le2/(b^2-1)$. (ii) $b=2$: from (i). $b\ge3$: $2/(b^2-1)<1/b$. (iii) For $b=2$: $0.4040+\frac1{16}<\frac12$, since $B_k\ge2^{a_2}\ge16$. For $b\ge3$: $2/(b^2-1)\le\frac3{4b}$ (equivalent to $3b^2-8b-3\ge0$) and $B_k^{-1}\le b^{-4}<\frac1{4b}$. (iv) The function $(2B-1)/(B-1)^2$ decreases and equals $7/9$ at $B=4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(a)]
+For $n\le k$, $a_n\mid a_k$, so $b^{a_n}-1$ divides $B_k-1$ and $a'_k=(B_k-1)P_k$ is an integer. Expanding each term of $Q_k$ in powers of $B_k^{-1}$ gives $Q_k=\sum_{m\ge1}\gamma_k(m)B_k^{-m}$ with $\gamma_k(m)=\#\{n\ge k:a_n/a_k\mid m\}$. Here $\gamma_k(1)=1$ because $m_k\ge2$, and $\gamma_k(m)\le1+\log_2m\le m$ because $a_n/a_k\ge2^{n-k}$. Since $B_kP_k=a'_k+P_k$,
+\[
+ B_k\Rch=a'_k+1+(P_k+E_k),\qquad E_k=\sum_{m\ge2}\gamma_k(m)B_k^{1-m}\le\sum_{j\ge1}(j+1)B_k^{-j}=\frac{2B_k-1}{(B_k-1)^2}.
+\]
+For $k=1$: $P_1=0$ and $B_1\ge4$ give $E_1\le7/9<1$. For $k\ge2$: $B_k\ge16$ gives $E_k\le31/225$ and $P_k\le\Rch<0.41$, so $0\le P_k+E_k<0.55$. Hence $\lfloor B_k\Rch\rfloor=a'_k+1=:w_k$ and $w_1=1$. With $P_{k+1}=P_k+(B_k-1)^{-1}$ and $B_{k+1}=B_k^{m_k}$,
+\[
+ a'_{k+1}=(B_k^{m_k}-1)P_k+\frac{B_k^{m_k}-1}{B_k-1}=\Phi_k\bigl((B_k-1)P_k+1\bigr)=\Phi_k(a'_k+1),
+\]
+so $w_{k+1}=\Phi_kw_k+1$. By Lemma~\ref{lem:bounds}(ii) the first digit is $0$ and $w_k+1\le B_k/b$ (strictly less, except for $(b,a_1,k)=(2,2,1)$, where $w_1+1=2=B_1/2$); for $k\ge2$ strictness follows from Lemma~\ref{lem:bounds}(iii) since $w_k+1\le B_k(\Rch+B_k^{-1})<B_k/b$. Finally $\Phi_kw_k+1=w_k(B_k^{m_k-1}+\dots+B_k)+(w_k+1)$ with all coefficients below $B_k$: the concatenation $D_k^{m_k-1}(D_k+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(b)]
+By part (a), $w_k=1+(B_k-1)P_k$. For $n<k$, $a_n\mid a_k$ and $(B_k-1)/(b^{a_n}-1)=\sum_{s=0}^{a_k/a_n-1}b^{a_ns}$. Hence
+\[
+ w_k=1+\sum_{i=0}^{a_k-1}\#\{n<k:a_n\mid i\}\,b^i .
+\]
+The coefficient of $b^0$ is $k-1$. For $1\le i<a_k$ no $n\ge k$ has $a_n\mid i$ (as $a_n\ge a_k>i$), so the coefficient is $\nu(i)$. The congruence $u_\infty\equiv w_k-k\pmod{B_k}$ follows because the terms $i\ge a_k$ of $u_\infty$ are divisible by $B_k$. Finally $\sum_{i\ge1}\nu(i)b^i=\sum_n\sum_{s\ge1}b^{a_ns}=\sum_nb^{a_n}/(1-b^{a_n})$ in $\Z_b$, since $b^{a_n}\to0$ $b$-adically.
+\end{proof}
+
+\begin{remark}[The duality]
+The reflection identity says that the integer spelled by the first $a_k$ digits of $\Rch$ is the \emph{reversed} column sequence $\nu(1),\nu(2),\dots$ (the digits of $\Rch$) read as a $b$-adic number, plus the level counter $k$. The Phase 43 notes~\cite{repo44} expressed the same $b$-adic number as the non-closed sum $\sum_k(\Phi_k-1)w_k$ for $a_n=c^n$; the reflection identity identifies it with a Lambert value at the dual point $x=b$. The identity itself is elementary, and I do not claim it is unknown: Section~\ref{sec:priority} records that its truncation modulo $b^h$ for $b=c=2$ is the displayed formula (1) of Sude~\cite{sude2026}.
+\end{remark}
+
+\section{The counter law, run bound and carry-free blocks}\label{sec:counter}
+Write $\rho(s)$ for the longest run of the digit $b-1$ in a string $s$, and $U_k=\sum_{1\le i<a_k}\nu(i)b^i$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(a),(b)]
+(a) $w_{j+1}-w_j-1=(\Phi_j-1)w_j$ is divisible by $B_j$ and $B_{k_0}\mid B_j$ for $j\ge k_0$; sum over $j=k_0,\dots,k-1$.
+
+(b) \emph{Leading digits.} For $k\ge2$ both $D_k$ and $D_k+1$ begin with $0$, by Theorem~\ref{thm:A}(a); for $k=1$ also, unless $(b,a_1)=(2,2)$. \emph{Increment step.} Adding $1$ to $s=\sigma\,e\,(b-1)^t$ with $e\le b-2$ gives $\sigma(e+1)0^t$. The run is destroyed, and the digit $e\mapsto e+1$ can extend at most one run of $\sigma$ by one, so $\rho(s+1)\le\rho(s)+1$. \emph{Block step.} If $D_k,D_k+1$ both begin with $0$, no run of $b-1$ crosses a block boundary of $D_k^{m_k-1}(D_k+1)$, so $\rho(D_{k+1})=\max(\rho(D_k),\rho(D_k+1))\le\rho(D_k)+1$. $D_1=0^{a_1-1}1$ has $\rho\le1$; in the exceptional case $(2,2)$, $D_2=(01)^{m_1-1}10$ has $\rho=2$ and the induction starts at $k=2$. Hence $\rho(D_k)\le k$ and $t_k\le k$.
+
+For the formula: $D_k$ is not all $(b-1)$s and $w_k+1<B_k$, so $w_k+1$ ends in exactly $t_k$ zeros followed by the nonzero digit $e_k+1$; that is, $b^t\mid w_k+1$ for $t\le t_k$ and not for $t=t_k+1\le a_k$. By Theorem~\ref{thm:A}(b), $w_k+1\equiv k+1+U_k\equiv k+1+u_\infty\pmod{b^{n}}$ for every $n\le a_k$, which gives $t_k=\max\{t\le a_k:b^t\mid k+1+u_\infty\}$. For $(2,2)$: $u_\infty\equiv4+2\cdot16+64=100\pmod{256}$, so $k+1+u_\infty\equiv k+101$; for $3\le k\le154$, $k+101\in[104,255]$ is not divisible by $256$ and $t_k=\nu_2(k+101)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(c)]
+Induction on $J$; $J=0$ is trivial. Let $D_{k+J}$ be the concatenation of strings of $w_k+\gamma_J(m)$, $1\le m\le M$, $M=a_{k+J}/a_k$, with $\gamma_J(m)=\#\{1\le n\le J:a_{k+n}/a_k\mid m\}$, and suppose $w_k+J+1<B_k$. By Theorem~\ref{thm:A}(a), $D_{k+J+1}=D_{k+J}^{\,m_{k+J}-1}(D_{k+J}+1)$. A copy of $D_{k+J}$ placed as the $t$-th copy ($0\le t<m_{k+J}$) puts the block $m'$ at index $m=tM+m'$. For $n\le J$ the number $a_{k+n}/a_k$ divides $M$, so it divides $m$ iff it divides $m'$; and $a_{k+J+1}/a_k=Mm_{k+J}$ does not divide $m<Mm_{k+J}$ unless $m=Mm_{k+J}$. The final $+1$ is added only to the last block of the last copy, which is the index $m=Mm_{k+J}$, where $\gamma_{J+1}(m)=\gamma_J(M)+1$. So the blocks are those of $w_k+\gamma_{J+1}(m)$, all digits below $B_k$ because $\gamma\le J+1$. For $J\le B_k/2$: $w_k+J\le B_k/b+J-1<B_k$.
+\end{proof}
+
+\begin{remark}[What a carry is here]
+Adding $1$ to $w_k$ carries only through the trailing run of $b-1$'s, of length $t_k\le k\ll a_k$, and the block structure shows that, as long as the largest increment $J$ stays below $B_k-w_k$, the carries of the whole prefix are confined to these short runs. For levels $J\gg B_k$ the increments overflow a block: for $(2,2)$, $k=1$, the true aligned $2$-blocks of $D_4$ are $1,2,1,3,1,2,2,0$, not $w_1+\gamma(m)=1,2,1,3,1,2,1,4$, since $w_1+\gamma(8)=1+3=4=B_1$. This is why Theorem~\ref{thm:B}(c) carries the hypothesis $w_k+J<B_k$.
+\end{remark}
+
+\section{The cyclic step and exact word frequencies}\label{sec:freq}
+Fix a word $v$ of length $L\ge1$ and let $j_0$ be the least $j$ with $a_j\ge L+j+1$. Then $a_j\ge L+j+1$ for all $j\ge j_0$, since $a_{j+1}\ge2a_j$, and by minimality $a_{j_0-1}<L+j_0$ if $j_0\ge2$. Since $2^{j_0-1}\le a_{j_0-1}$, $j_0\le L+8$. Let $H$ be the first $L-1$ digits of $\Rch$.
+
+\begin{lemma}[Cyclic step]\label{lem:A}
+For $j\ge j_0$ let $x$ be the last $t_j+L$ digits of $D_j$, $x'$ the last $t_j+L$ digits of $D_j+1$, and $N_{\rm old}(v),N_{\rm new}(v)$ the numbers of windows equal to $v$ in $xH$ and $x'H$ (each has exactly $t_j+L$ windows). Then $\cocc_v(D_{j+1})=m_j\cocc_v(D_j)+\Delta_v(j)$ with $\Delta_v(j)=N_{\rm new}(v)-N_{\rm old}(v)$ and $\sum_v|\Delta_v(j)|\le2(t_j+L)$.
+\end{lemma}
+\begin{proof}
+The cyclic string $[D_j]^{m_j}$ has $\cocc_v=m_j\cocc_v(D_j)$ since $L\le a_j$. By Theorem~\ref{thm:A}(a) $D_{j+1}$ differs from it exactly in the last $t_j+1$ positions (the trailing $(b-1)$'s become $0$, $e_j\mapsto e_j+1$). A cyclic window meets these positions iff it starts in a range of $(t_j+1)+(L-1)=t_j+L$ consecutive starts; these windows read the last $t_j+L$ digits of the last block followed cyclically by the first $L-1$ digits of the first block, which is $H$ because the first block is the prefix $D_j$ of $\Rch$. Here $t_j+L\le j+L\le a_j-1$. Each changed window removes one word and adds one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}, frequencies]
+Put $f_j(v)=\cocc_v(D_j)/a_j$. Lemma~\ref{lem:A} gives $f_{j+1}(v)-f_j(v)=\Delta_v(j)/a_{j+1}$ and $|\Delta_v(j)|\le t_j+L\le L(j+1)$. As $a_{j+1}\ge2^{j+1}$ the series converges, and its sum $p(v)=\lim_Kf_K(v)$ is the displayed series. Telescoping, $\sum_v|p(v)-f_K(v)|\le\sum_{j\ge K}2(j+L)2^{-j-1}=2(K+L+1)2^{-K}$, using $\sum_{s\ge0}(K+L+s)2^{-s-1}=K+L+1$. Theorem~\ref{thm:B}(b) shows that $\Delta_v(j)$ depends only on $H$ and on $j+1+u_\infty\bmod b^{t_j+L}$, that is on $O(j+L)$ digits of $u_\infty$ (note $t_j$ itself is read from the same residue).
+\end{proof}
+
+Section~\ref{sec:counts} shows that $p(v)$ is also the limiting frequency of $v$ in the digits of $\Rch$ along every $N$.
+
+\begin{corollary}[Digit frequencies; Theorem~\ref{thm:F}]\label{cor:digits}
+For $L=1$ the recursion starts at $j=1$: $N_j(D_{k+1})=m_kN_j(D_k)+\delta_j(k)$ with $\delta_j(k)=t_k([j=0]-[j=b-1])-[j=e_k]+[j=e_k+1]$ and $N_0(D_1)=a_1-1$, $N_1(D_1)=1$, so $p_j=\frac{a_1-1}{a_1}[j=0]+\frac{[j=1]}{a_1}+\sum_{k\ge1}\delta_j(k)/a_{k+1}$ and $|\delta_j(k)|\le k+1$. For $b=2$, $\delta_1(k)=1-t_k$, so $p_1=\frac1{a_1}+\sum_{k\ge1}\frac{1-t_k}{a_{k+1}}$; for $a_n=2^n$ this is $1-\frac12\sum_kt_k2^{-k}$.
+\end{corollary}
+
+\section{Polylogarithmic counts}\label{sec:counts}
+\begin{lemma}\label{lem:B}
+For $i\ge j_0$: $a_{i+1}|f_i(v)-p(v)|\le L(2i+4)$.
+\end{lemma}
+\begin{proof}
+$|f_i-p|\le\sum_{j\ge i}|\Delta_v(j)|/a_{j+1}\le L\sum_{j\ge i}(j+1)/a_{j+1}$. Multiply by $a_{i+1}$ and use $a_{i+1}/a_{j+1}\le2^{-(j-i)}$: the sum is at most $L\sum_{s\ge0}(i+s+1)2^{-s}=L(2i+4)$.
+\end{proof}
+
+\begin{lemma}[Prefix decomposition]\label{lem:C}
+Let $i\ge j_0$, $0\le r<a_{i+1}$ and $r=na_i+r'$ with $0\le n<m_i$, $0\le r'<a_i$. Then
+$\bigl|\occ_v(\mathrm{prefix}_r)-n\cocc_v(D_i)-\occ_v(\mathrm{prefix}_{r'})\bigr|\le L(i+3)$.
+\end{lemma}
+\begin{proof}
+$\mathrm{prefix}_r$ is a prefix of $D_{i+1}=D_i^{m_i-1}(D_i+1)$, hence equals $D_i^n s$ with $s$ the first $r'$ digits of the $(n+1)$-st block, which is $D_i$ or $D_i+1$. (i) The linear count in $D_i^n$ is $n\cocc_v(D_i)$ minus the number $X\le L-1$ of matching cyclic windows starting in the last $L-1$ positions of the last block. (ii) At most $L-1$ windows start in $D_i^n$ and end in $s$. (iii) If the block is $D_i$, $s=\mathrm{prefix}_{r'}$; if it is $D_i+1$, $s$ differs from $\mathrm{prefix}_{r'}$ in at most the $t_i+1$ modified positions, affecting at most $t_i+L$ windows. The total error is at most $2(L-1)+t_i+L\le L(i+3)$ by $t_i\le i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}, counts]
+Let $K=\max\{i:a_i\le N\}$ ($K\le\log_2N$ since $a_K\ge2^K$). If $K<j_0$ then $N<a_{j_0}$ and both $\occ_v$ and $p(v)N$ lie in $[0,N]$, so the difference is below $a_{j_0}$. Otherwise write $N=\sum_{i=j_0}^Kn_ia_i+r_0$, $0\le n_i<m_i$, $0\le r_0<a_{j_0}$, by applying Lemma~\ref{lem:C} at levels $K,K-1,\dots,j_0$. Then
+\[
+ \occ_v(\mathrm{prefix}_N)-pN=\sum_{i=j_0}^Kn_i\bigl(\cocc_v(D_i)-pa_i\bigr)+\bigl[\occ_v(\mathrm{prefix}_{r_0})-pr_0\bigr]+\theta,\quad|\theta|\le\sum_{i=j_0}^KL(i+3).
+\]
+Since $n_ia_i<a_{i+1}$, Lemma~\ref{lem:B} bounds each summand by $L(2i+4)$, and the bracket is below $r_0<a_{j_0}$. The total is at most $a_{j_0}+L\sum_{i\le K}(3i+7)\le a_{j_0}+3L(\log_2N+3)^2$.
+\end{proof}
+
+\begin{remark}
+The count is for prefixes (windows starting at digit $1$). Theorem~\ref{thm:C} therefore says $\occ_v=p(v)N+O_L(\log^2N)$. A bounded remainder is \evidence{Open}. For $(2,2)$ the exact one-count remainder $|\mathrm{ones}(N)-p_1N|$ never exceeds $3.4771$ for $N\le2^{16}$ (a finite measurement; the theorem gives $407$). By the same argument, since $\sum_{i\le K}t_i\le2K$ (the condition $t_i\ge r$ confines $i$ to one residue class modulo $b^r$), the bound improves to $a_{j_0}+O_L(\log N)$.
+\end{remark}
+
+\section{Sparse support, nonnormality and the carrier of the limit measure}\label{sec:support}
+Let $\mathcal S_K(L)$ be the set of words of length $L$ occurring in the cyclic string $D_K$.
+
+\begin{corollary}[Support]\label{cor:support}
+For $K\ge j_0$: $|\mathcal S_K(L)|\le s_0+\sum_{j=j_0}^{K-1}(t_j+L)\le s_0+(K-j_0)(K-1+L)$, with $s_0=L+1$ if $j_0=1$ and $s_0\le\min(a_{j_0},2a_{j_0-1}+L-1)\le3L+2j_0-3$ if $j_0\ge2$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:A} unchanged windows occur in $D_j$, so $\mathcal S_{j+1}\subseteq\mathcal S_j\cup\{\text{the }t_j+L\text{ new windows}\}$. Seed, $j_0=1$: $D_1=0^{a_1-1}1$ with $a_1\ge L+2$ has the all-zero word and the $L$ words containing the single $1$. Seed, $j_0\ge2$: write $a'=a_{j_0-1}$, $D_{j_0}=(D')^{m-1}(D'+1)$. Windows lying in the periodic part $(D')^{m-1}$ take at most $a'$ values; the others start in a range of $a'+L-1$ positions. By minimality $a'<L+j_0$.
+\end{proof}
+
+\begin{corollary}[Waiting time]\label{cor:wait}
+Let $T_L$ be the least $N$ at which all $b^L$ words of length $L$ occur in the first $N$ digits ($T_L<\infty$ by Theorem~\ref{thm:E}). Then $T_L\ge b^L+L-1$, and $T_L\ge a_{K^*}$ for the least $K^*$ with $s_0+\sum_{j=j_0}^{K^*}(t_j+L)\ge b^L$ (when $s_0<b^L$). Since $s_0=O(L)$ and $j_0\le L+8$, $K^*=\Omega(b^{L/2})$ and $T_L\ge2^{\Omega(b^{L/2})}$.
+\end{corollary}
+\noindent For $(2,2)$ and $L=1,\dots,4$: $T_L=2,5,16,2048$; at $L=5$, exactly $31$ of the $32$ words occur in the first $2^{21}$ digits (finite measurements).
+
+\begin{corollary}[Nonnormality in the defining base]\label{cor:nonnormal}
+Let $K=L+8$ and $A=s_0+(K-j_0)(K+L-1)$. Then $A\le2L^2+22L+50$ for every chain, and if $b^L>2A$ then $\Rch$ is not $L$-normal in base $b$. Consequently $\Rch$ is not normal in base $b$.
+\end{corollary}
+\begin{proof}
+Suppose $p(v)=b^{-L}$ for all $v$. By Theorem~\ref{thm:C} with $K=L+8$, $\sum_{v\in\mathcal S_K}p(v)\ge1-2(2L+9)2^{-L-8}\ge\frac12$, since $f_K$ has total mass $1$ and is supported on $\mathcal S_K$; but this sum is $|\mathcal S_K|b^{-L}\le Ab^{-L}$, so $b^L\le2A$. For the uniform bound: if $j_0=1$, $A=L+1+(L+7)(2L+7)=2L^2+22L+50$; if $j_0\ge2$, $A\le3L+2j_0-3+(L+8-j_0)(2L+7)$ decreases in $j_0$ and is at most $2L^2+22L+43$ at $j_0=2$. Failure of $L$-normality excludes all higher orders by marginalization. The inequality $b^L>2(2L^2+22L+50)$ first holds at $L=10,6,5,\ldots,4,3$ for $b=2,3,4,\ldots,10$ (e.g.\ $2^{10}=1024>940$ and $2^9=512<820$).
+\end{proof}
+\noindent The statement concerns $\Rch$ in base $b$ only; it says nothing about the digits of the same real number in another radix.
+
+\begin{corollary}[Carrier of dimension zero]\label{cor:dim}
+The limit measure $\nu$ of $\{b^n\Rch\}$ (Section~\ref{sec:measure}) is carried by a Borel set of Hausdorff dimension $0$.
+\end{corollary}
+\begin{proof}
+Let $E_L$ be the union of the closed $b$-adic intervals $I_v$ for $v\in\mathcal S_{L+8}(L)$: at most $A_L\le2L^2+22L+50$ intervals of length $b^{-L}$. By Theorem~\ref{thm:C}, $\nu([0,1]\setminus E_L)\le2(2L+9)2^{-L-8}$, summable in $L$, so by Borel--Cantelli $\nu$-almost every point lies in $G=\bigcup_{L_0}\bigcap_{L\ge L_0}E_L$. For each $L_0$ and $s>0$, $\bigcap_{L\ge L_0}E_L$ is covered, for every $L\ge L_0$, by $A_L$ intervals of length $b^{-L}$, and $A_Lb^{-Ls}\to0$; so $\mathcal H^s=0$ and $\dim_HG=0$.
+\end{proof}
+
+\section{Disjunctivity, the limit measure and the discrepancy}\label{sec:measure}
+\begin{proposition}[Schedule]\label{prop:schedule}
+Let $u$ be a word of length $L$ with value $a$, and $s\ge1$ with $a_s\ge L$. For $k\ge s$ the prefix of length $a_k$ ends with $u$ iff $k\equiv s+(a-w_s)\pmod{b^L}$, i.e.\ $k=s+((a-w_s)\bmod b^L)+jb^L$ with $j\ge0$. Hence every word occurs, at the end of infinitely many levels $k$, and $\Rch$ is irrational.
+\end{proposition}
+\begin{proof}
+$b^L\mid B_s\mid B_k$, so $w_k\bmod b^L=(w_s+k-s)\bmod b^L$ by Theorem~\ref{thm:B}(a). A sequence containing every word of every length is not eventually periodic.
+\end{proof}
+
+\begin{proposition}[Positive frequencies]\label{prop:positive}
+Every word $u$ has $p(u)>0$.
+\end{proposition}
+\begin{proof}
+Let $L=|u|$. By Proposition~\ref{prop:schedule} $u$ ends some $D_s$ (with $a_s\ge L$), hence occurs in $D_J$ at start $r=a_s-L$ for every $J\ge s$, since $D_s$ is a prefix of $D_J$. Fix $J\ge\max(s+1,j_0)$ so large that, with $K_1=J+\lfloor B_J/2\rfloor$, $(K_1+L+1)2^{-K_1}<1/(4a_J)$; this is possible because $B_J\ge2^{a_J}\ge2^{2^J}$. By Theorem~\ref{thm:B}(c) applied with $\lfloor B_J/2\rfloor$ levels above $J$, $D_{K_1}$ is a concatenation of $M=a_{K_1}/a_J$ blocks $w_J+\gamma(m)$, and $\gamma(m)=0$ iff $m_J\nmid m$ (every $a_{J+n}/a_J$ is a multiple of $m_J$, and $m_J=a_{J+1}/a_J$ is itself one). At least $M(1-1/m_J)\ge M/2$ blocks equal $D_J$ exactly, and each contains $u$ at start $r$ inside the block. Hence $f_{K_1}(u)\ge1/(2a_J)$. By Theorem~\ref{thm:C} and the one-sided estimate $f_{j+1}\ge f_j-(t_j+L)/a_{j+1}$ (Lemma~\ref{lem:A}: $\Delta_v\ge-N_{\rm old}$), $p(u)\ge f_{K_1}(u)-(K_1+L+1)2^{-K_1}>1/(4a_J)>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+\emph{The measure.} By Theorem~\ref{thm:C} all word frequencies $p(v)$ exist and are consistent under deleting the first or last letter, so they are the cylinder masses of a shift-invariant measure $\mu$ on $\{0,\dots,b-1\}^{\N}$; the empirical measures of the shifts of the digit sequence converge weakly to $\mu$, and $\nu=\pi_*\mu$ for the continuous map $\pi(\omega)=\sum\omega_nb^{-n}$ is the weak limit of the orbit measures of $\{b^n\Rch\}$. \emph{Full support} is Proposition~\ref{prop:positive}. \emph{Ergodicity.} Let $\Z_{(a)}=\varprojlim\Z/a_k\Z$ with Haar measure and the odometer $z\mapsto z+1$, which is uniquely ergodic; label $z$ at level $j$ by $\ell_j(z)=D_j(z\bmod a_j)$. Levels $j,j+1$ disagree at $z$ only if $z\bmod a_{j+1}\ge a_{j+1}-1-t_j$, of probability $(1+t_j)/a_{j+1}\le(j+1)2^{-j-1}$, summable; by Borel--Cantelli $\ell_j(z)$ is eventually constant, with limit $y(z)$, for almost every $z$ simultaneously for all translates. The map $\Psi(z)=(y(z+n))_{n\ge0}$ is equivariant and $\Psi_*(\text{Haar})$ is ergodic. For a word $u$, the probability that $\ell_k(z+i)=u_i$ for $i<L$ is the cyclic frequency $f_k(u)\to p(u)$, so $\Psi_*(\text{Haar})=\mu$ and $\mu$ is ergodic; $\nu$ is then ergodic for $x\mapsto bx$. \emph{Atomlessness.} If $\nu\{y\}>0$, invariance gives $\nu\{Ty\}\ge\nu\{y\}$ for $T(x)=bx\bmod1$, so the orbit is finite, hence periodic; by ergodicity a periodic orbit $O$ with $\nu(O)>0$ has $\nu(O)=1$. But $\pi[u]\subset I_u$ gives $p(u)\le\nu(I_u)$, and at most $2|O|$ of the $b^L$ closed intervals $I_u$ meet $O$; for $b^L>2|O|$ some $I_u$ has $\nu(I_u)=0<p(u)$, a contradiction. \emph{Discrepancy.} The distribution function $F$ of the atomless $\nu$ is continuous, so the empirical distribution functions of $\{b^n\Rch\}$ converge to $F$ uniformly (P\'olya~\cite{polya1920}; see \cite{kuipers1974} for background), and $D_N\to\Dinf=\sup_{u<v}|G(v)-G(u)|=\max G-\min G$. Since $\nu$ is atomless, $\nu(I_v)=p(v)$ for every word $v$. If $\Dinf=0$ then $\nu$ would be Lebesgue measure and every $p(v)=b^{-L}$, contradicting Corollary~\ref{cor:nonnormal}; so $\Dinf>0$. $\Dinf<1$ by atomlessness and compactness. \emph{Enclosure.} Let $F_K$ be the distribution function of $f_K$ on the grid nodes $kb^{-L}$ and $H_K=F_K-x$. $F_K$ is flat between support cylinders, so $H_K$ decreases on every flat stretch and $\max/\min$ over \emph{all} nodes are attained at the at most $2|\mathcal S|+2$ endpoints of support cylinders. By Theorem~\ref{thm:C}, $|F-F_K|\le\tau=2(K+L+1)2^{-K}$ at every node, and $F$ is monotone, so $\max G\le\max_{\rm nodes}H_K+\tau+b^{-L}$ and $\min G\ge\min_{\rm nodes}H_K-\tau-b^{-L}$, which gives $d-2\tau\le\Dinf\le d+2\tau+2b^{-L}$ with $d=\max H_K-\min H_K$.
+\end{proof}
+
+\section{The geometric case and the reciprocal Fermat constant}\label{sec:geometric}
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+The digit series is Corollary~\ref{cor:digits} with $a_1=c$, $a_{k+1}=c^{k+1}$. For $b=c=2$, $e_k<b-1$ forces $e_k=0$ and $\delta_1(k)=1-t_k$, so $p_1=1-\frac12\sum_kt_k2^{-k}$. By Theorem~\ref{thm:B} the counter law with $k_0=8$ gives $w_k+1\equiv w_8+1+k-8\pmod{2^{256}}$, hence $t_k$ for $8\le k\le240$ ($t_k\le k$, and $2^{256}>2^{t_k}$), the levels $k<8$ are computed directly, and the tail is below $\sum_{k>240}(k+1)2^{-k-1}<2^{-232}$: an exact rational enclosure of width below $2^{-230}$ around $0.5370107464345662747\ldots$.
+
+\emph{Simple nonnormality.} For $b\ge3$, $\delta_0(k)=t_k-[e_k=0]$; if $t_k\ge1$ it is $\ge0$; if $t_k=0$, $e_k$ is the last digit of $w_k$, which is $k\bmod b$ by Theorem~\ref{thm:B}(a) with $k_0=1$ ($w_1\equiv1\bmod b$ since $a_1\ge1$), so $\delta_0(k)=-1$ only when $b\mid k$. Hence $p_0\ge\frac{c-1}{c}-\frac1{c(c^b-1)}\ge\frac37>\frac1b$. For $b=2$, $c\ge3$: $\delta_1(k)=1-t_k\le0$ for odd $k$ (the last bit is $1$, $t_k\ge1$) and $\delta_1(k)=1$ for even $k$; so $p_1\le\frac1c+\frac1{c(c^2-1)}\le\frac38<\frac12$. For $(2,2)$: $t_1,t_2,t_3=1,0,3$; for $4\le k\le15$ the counter law mod $2^{16}$ from $w_4=26472$ gives $t_k=\nu_2(26469+k)$, so $(t_4,\dots,t_{15})=(0,1,0,2,0,1,0,4,0,1,0,2)$ and $S_{15}=\sum_{k\le15}t_k2^{-k}=0.92596\ldots$; with $\sum_{k\ge16}k2^{-k}<0.00052$, $S\in(0.92596,0.92649)$ and $p_1=1-S/2\in(0.5367,0.5371)$.
+
+\emph{The Fermat complement.} With $N=2^{2^n}$, $\frac1{N+1}=\frac1{N-1}-\frac2{N^2-1}$; summing over $n<J$ gives $\sum_{n<J}\frac1{2^{2^n}+1}=1-\sum_{n=1}^{J-1}\frac1{2^{2^n}-1}-\frac2{2^{2^J}-1}$, hence $\Ferm=1-R_{2,2}$ (the finite form is the kernel-verified \texttt{fermat\_reciprocal\_finite} of the earlier module). By Theorem~\ref{thm:B}(a) the digit at position $2^k$ of $R_{2,2}$ is $k\bmod2$, so the expansion has infinitely many $0$s and $1$s, is unique, and $1-\sum d_i2^{-i}=\sum(1-d_i)2^{-i}$ is the bitwise complement. Word frequencies of $\Ferm$ are those of the complemented words, the limit measure is reflected, and $\Dinf$ is unchanged.
+
+\emph{Discrepancy enclosures.} By Theorem~\ref{thm:E} (atomlessness for every chain). Table~\ref{tab:disc} is the enclosure $[d-2\tau,d+2\tau+2b^{-L}]$ at $L=120$, $K=105$, with exact rational arithmetic and the displayed ends rounded \emph{outward} to $27$ decimals (floor of the lower end, ceiling of the upper end).
+\end{proof}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+$(b,\ a_n)$ & depth $L,K$ & support words & $\Dinf\in$\\
+\midrule
+$(2,\ 2^n)$ & 120, 105 & 11518 & $[0.211806683357029269532497753,\ 0.211806683357029269532497755]$\\
+$(3,\ 2^n)$ & 120, 105 & 11662 & $[0.374715324615749501953192917,\ 0.374715324615749501953192918]$\\
+$(2,\ 3^n)$ & 120, 105 & 11815 & $[0.363157361649048093979959275,\ 0.363157361649048093979959276]$\\
+$(4,\ 2^n)$ & 120, 105 & 11707 & $[0.476795557946443100172423594,\ 0.476795557946443100172423595]$\\
+$(10,\ 2^n)$ & 120, 105 & 11810 & $[0.684401761380444689521298087,\ 0.684401761380444689521298088]$\\
+\bottomrule
+\end{tabular}
+\caption{Outward-rounded enclosures of $\Dinf$ (\evidence{Finite certificate}). The first row also holds for $\Ferm=1-R_{2,2}$. The enclosures come from the Phase 44 notes~\cite{repo44} after the R5 outward-rounding repair; the independent script of this package recomputes all five rows from the definitions, with the same outward rounding.}\label{tab:disc}
+\end{table}
+
+\begin{remark}[Digit laws beyond the geometric chain]
+The same Corollary~\ref{cor:digits} gives, for $b=2$: $a_n=3^n$, $p_1=0.362195145178252471\ldots$; $a_n=(n+1)!$, $p_1=0.5264112117742901\ldots$; $a_1=2$, $m_1=50$, $m_k=2$ ($k\ge2$), $p_1=0.5014706646794106\ldots$ (the deviation from $\frac12$ is about $0.0735/m_1$). These are \evidence{Finite certificates}; no chain in the tested bank is simply normal, the smallest certified deviation being $1.47\cdot10^{-3}$. Whether some chain is exactly simply normal in base $2$ is \evidence{Open}.
+\end{remark}
+
+\section{Correspondence with the Lean module}\label{sec:lean}
+The module \texttt{NormalityChecker/ArithmeticBalance.lean} (registry \texttt{GF-342}) contains the following, with levels indexed from $0$ (Lean level $k$ is level $k+1$ here, so $\texttt{a}\,k=a_{k+1}$).
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}@{}}
+\toprule
+Declaration & What it states\\
+\midrule
+\texttt{chainNumerator}, \texttt{chainDivisorCount} & $1+\sum_{j<k}\sum_{i<\texttt{a}k}[\texttt{a}j\mid i]b^i$ and $\#\{j\le i:\texttt{a}j\mid i\}$ (equal to $\nu(i)$ for $i\ge1$ in the range used).\\
+\texttt{lambert\_chain\_reflection} & For strictly increasing \texttt{a} with $0<\texttt{a}\,0$: \texttt{chainNumerator b a k = k+1 + $\sum_{i\in[1,\texttt{a}k)}$ chainDivisorCount a i * b\^{}i}. This is Theorem~\ref{thm:A}(b), as an integer identity; no divisibility hypothesis is needed because the divisibility enters through the indicator.\\
+\texttt{lambert\_chain\_cleared\_prefix} & If $\texttt{a}j\mid\texttt{a}k$ for $j<k$, then \texttt{chainNumerator} $=1+(b^{\texttt{a}k}-1)\sum_{j<k}1/(b^{\texttt{a}j}-1)$ in $\mathbb Q$ (the formula $w_k=1+(B_k-1)P_k$).\\
+\texttt{lambert\_chain\_prefix\_from\_tail} & For $x\in\mathbb Q$ and the tail cell $T=b^{\texttt{a}k}x-(b^{\texttt{a}k}-1)\sum_{j<k}\frac1{b^{\texttt{a}j}-1}-1$ satisfying $0\le T<1$: $\lfloor b^{\texttt{a}k}x\rfloor$ equals the reflected expression. The hypothesis is the strict tail enclosure of Theorem~\ref{thm:A}(a).\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the only Lean declarations used. Their hypotheses are over $\N$ and $\mathbb Q$: the application to the real number $\Rch$ repeats the same algebra over $\R$ and supplies the tail enclosure of Theorem~\ref{thm:A}(a) by the written proof of Section~\ref{sec:prefix}. The counter law, the run bound, the cyclic step, the counting theorem, the support bound and the measure-theoretic statements are \emph{not} formalized. The cross-provider review R7 found each of these three statements true, nonvacuous and free of non-standard axioms; Kernel-verified covers the stated Lean hypotheses only. This package ran no \texttt{lake build} and added no declaration. For $a_n=c^n$ the module \texttt{NormalityChecker/IntrinsicDiscovery.lean} (registry \texttt{GF-297}, \texttt{GF-298}) contains the prefix recursion, the counter congruence, the carry-balance lemma and the finite Fermat identity.
+
+\section{Priority and literature}\label{sec:priority}
+\textbf{Scope of this section.} The audit rests on sources read on 4 December 2026: the PDF of Sude's four-page paper (Section~\ref{sec:sude}), the MathWorld page on the reciprocal Fermat constant, and the project's earlier literature notes; the classical papers cited were \emph{not} read and their citations are flagged in the bibliography. No MathSciNet or zbMATH search was possible. Everything below is provisional. It is an AI-assisted comparison and not a human literature review.
+
+\subsection{Classical background}
+\emph{Kempner} (1916) proved the transcendence of $\sum2^{-2^n}$, the first such result for a lacunary series; \emph{Mahler} (late 1920s) introduced the method for values of functions satisfying $f(z^d)=\ldots f(z)$. The Lambert-type series here, $L(z)=\sum z^{a_n}/(1-z^{a_n})$ for $a_n=c^n$, satisfies $L(z)-L(z^c)=z^c/(1-z^c)$, so it falls under that method; for $c=2$, $z=\frac12$ the transcendence of the reciprocal Fermat constant is due to \emph{Duverney} (2001)~\cite{duverney2001}. \emph{Golomb} (1963)~\cite{golomb1963} proved irrationality of $\sum1/(b^{2^n}\pm1)$, and \emph{Coons} (2013)~\cite{coons2013} that the irrationality exponent of the reciprocal Fermat constant is $2$. I found no statement in these sources about digit frequencies or normality, but did not read them. Their results and ours are independent in the sense that neither implies the other: transcendence does not decide normality, and nonnormality here does not imply irrationality exponents. We prove irrationality of every chain number (Proposition~\ref{prop:schedule}); that is new only in the generality of arbitrary chains. Kempner's number $\sum b^{-c^n}$ has long runs of zeros and is trivially nonnormal; the digits of $\Rch$ are not sparse.
+
+\subsection{Sude's announcement (8 September 2026)}\label{sec:sude}
+The PDF \texttt{fermat-reciprocal-disjunctivity.pdf} of the release v1.0.0~\cite{sude2026} states, for $F=\sum_{j\ge0}1/(2^{2^j}+1)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Theorem 1.} $F$ is binary disjunctive; with $A_h=\sum_{t=1}^{h-1}\nu_2(t)2^t$ the block of $h$ digits ending at position $2^k$ has value $(-1-k-A_h)\bmod2^h$; every finite binary word has positive lower frequency and $F$ is not normal in base $2$.
+\item \textbf{Theorem 2.} For integers $b,c\ge2$ and a nonconstant $P\in\Z[X]$, $x=\sum_{n\ge1}P(\nu_c(n))b^{-n}$ is base-$b$ disjunctive, every word has positive lower frequency, and $x$ is not normal in base $b$. Corollary 3: $1,\sum\nu_c(n)^rb^{-n}$ ($r\ge1$) are $\Q$-linearly independent; the generalized Fermat sums $\sum1/(b^{2^j}+1)$ are likewise disjunctive and nonnormal.
+\end{itemize}
+The proof of Theorem 1 uses the geometric-sum calculation $\lfloor 2^MV\rfloor=J_k$ for $V=1-F$, $M=2^k$, and $J_k\equiv k+A_h\pmod{2^h}$. This \emph{is} the specialization of our Theorem~\ref{thm:A}(b) and Theorem~\ref{thm:B}(a) to $b=c=2$, read modulo $2^h$: our $w_k\equiv k+\sum_{1\le i<h}\nu(i)b^i\pmod{b^h}$ for $h\le a_k$. The mechanism, the identity and the disjunctive schedule of Proposition~\ref{prop:schedule} are the same. For the $P(X)=X$ case of Theorem 2 (that is, $\Rbc$) the qualitative conclusions disjunctive, positive lower frequency, nonnormal in base $b$ coincide with ours.
+
+\textbf{What is not new here, therefore.} Disjunctivity, positive lower frequency and nonnormality of $F$ and of $\Rbc$; the prefix-residue formula modulo $b^h$. Their earlier public date (8 September 2026; the Phase 43 notes of this project were committed on 3 December 2026) means I make \emph{no priority claim} for these statements. The project's literature note, committed before the Phase 43 notes, recorded the announcement without examining it; I have now read the PDF but not the Lean archive, so I make no statement about the extent of its Lean verification.
+
+\textbf{What the paper does not contain, to the extent of the PDF.} (i) General divisibility chains $a_n$, which include $(n+1)!$, $2\cdot3^{n-1}$ and primorials, and the global form $w_k=k+\sum_{1\le i<a_k}\nu(i)b^i$ with the identification of $u_\infty$ as a $b$-adic Lambert value (their congruence is modulo $b^h$ with $h\le M$); (ii) the \emph{existence} of the limiting frequency of every word and its exact series (Sude proves positive \emph{lower} frequencies); (iii) the remainder estimate $O_L(\log^2N)$ and the tail $2(K+L+1)2^{-K}$; (iv) the values $p_1=0.5370\ldots$ and $0.4629\ldots$ and simple nonnormality with explicit digit frequencies; (v) sparse support, the doubly exponential waiting time and explicit normality-order caps ($L\ge10$ for $b=2$), where their nonnormality proof is a soft ergodic-average contradiction $\limsup\frac1N\sum\|(b^L-1)b^nx\|\le\frac{2B_K}{b-1}$ vs.\ $\frac14$; (vi) ergodicity, full support, atomlessness, dimension zero of the carrier and the discrepancy $\Dinf$.
+
+\textbf{What our results do not contain.} The general polynomial weights $P(\nu_c(n))$ of Sude's Theorem 2; Corollary 3 on linear independence; the generalization to $P$ is not covered by the reflection identity, which is specific to the weight $\nu$. A reader should treat Sude's Theorem 2 as strictly more general in that direction.
+
+\subsection{Other precedents and neighbours}
+Bounded or polylogarithmic counting remainders for Toeplitz-type and odometer-coded sequences, including the ruler sequence, are standard (Jacobs--Keane~\cite{jacobskeane1969}; Cassaigne--Karh\"umaki~\cite{cassaigne1997} for subword complexity of Toeplitz words); Theorem~\ref{thm:C} is a self-contained proof for the carry-twisted case, and I have not checked whether it follows from a general theorem on generalized Toeplitz or odometer-coded sequences. That the finite-state dimension of $\Rbc$ is zero follows from Bourke--Hitchcock--Vinodchandran~\cite{bourke2005} and is proved in the earlier package; the sparsity of Corollary~\ref{cor:support} is a stronger structural statement and the present manuscript does not depend on the cited theorem. Sude's later repository on $\sum(b^{m^r}-1)^{-1}$~\cite{sude2026b} concerns a different exponent set (not a divisibility chain) and was not opened.
+
+\subsection{Claims made and not made}
+\emph{Claimed as new, provisionally:} the general reflection identity and its $b$-adic duality for every divisibility chain; the carry-free block theorem with its overflow caveat; existence and exact series of all word frequencies for every chain, with the tail $2(K+L+1)2^{-K}$ and counts $O_L(\log^2N)$; the sparse support and explicit nonnormality caps valid for all chains; ergodicity, atomlessness and $\Dinf$ for all chains; the numerical values of Theorem~\ref{thm:F}. \emph{Not claimed:} any priority for the qualitative nonnormality or disjunctivity of $F$ or $\Rbc$; any statement about quotients $\Rbc/d$ (treated in the earlier package and not reproduced); any closed form; any statement about the Lean archive of~\cite{sude2026}; any claim of peer review.
+
+\section{Finite certificates, falsified expectations, open problems}\label{sec:open}
+The script \texttt{independent\_check.py} uses only integers and \texttt{Fraction}, audits its own source (no float literals, no true division, no \texttt{math}), imports no project module and recomputes from the definitions: the prefix law and reflection identity for ten chains and six bases; the counter law and the run bound; $t_k$ from digits and from $u_\infty$ (including $\nu_2(k+101)$); the block identity, with the overflow control; the cyclic step against brute-force window counts; the digit-law recursion; the counting inequality for every $N\le2^{12}$ on several chains; the support bound; the constants $A\le2L^2+22L+50$ and the caps $10,6,5,3$; the schedule; and the depth-$(L,K)=(120,105)$ enclosures of $\Dinf$ of Table~\ref{tab:disc}, all five rows, together with their support sizes.
+
+\noindent\textbf{Falsified expectations.} (a) Counting errors are \emph{not} of order $\sqrt N$: they are polylogarithmic. (b) The frequency series does \emph{not} need prefixes of length $2^K$: $O(K+L)$ digits of $u_\infty$ suffice, apart from the seed. (c) No closed form of $p_1(2,2)$ was found: $u_\infty$ has no rational reconstruction with numerator and denominator below $2^{1000}$ (a finite range of candidates only). (d) For $a=(1,2,4,\ldots)$ the hypothesis $a_1\ge2$ fails: $\lfloor2R\rfloor=2\ne w_1=1$. (e) A first version of the seed bound $3a_{j_0-1}$ was false at the $(n+1)!$ chain with $L=13$ and was repaired to $2a_{j_0-1}+L-1$ before this note was written. (f) The linear (not cyclic) count recursion has per-level error of order $m_j$.
+
+\noindent\textbf{Open.} (1) A closed form or irrationality of $p_1(2,2)$ and of $\Dinf$; the minimum of $G(x)=\nu[0,x)-x$ for $(2,2)$ lies at $x=R$ itself to $120$ binary digits, a finite measurement with no proof. (2) The sharp counting remainder ($O(\log N)$, $O(1)$ or neither). (3) The exact waiting-time exponent (between $2^{\Omega(b^{L/2})}$ and $c^{\,s+b^L-1}$ in the geometric case). (4) Windows starting anywhere (needs the overflow cases of the block identity for large multipliers) and unique ergodicity. (5) The exact normality order of $\Rch$ (Theorem~\ref{thm:D} gives at most $9$ for $b=2$; the data suggest $1$ or $2$) and whether some chain is simply normal. (6) Generalization of the reflection identity to polynomial weights $P(\nu)$ as in Sude's Theorem 2. (7) Quotients by $d$ sharing a prime with $b$.
+
+\subsection*{Attribution and AI disclosure}
+This manuscript was produced in an AI-assisted research project. Large language models proposed the conjectures and proof strategies, wrote the proofs and text, implemented the exact computations, searched the literature and reviewed drafts across several model providers. The repository owner directed the project and is responsible for its release. The source notes (registry \texttt{GF-297}, \texttt{GF-298}, \texttt{GF-342}, \texttt{GF-343}) were written by Claude Sonnet 5.5 and reviewed by other models; this version was assembled and checked by Claude Sonnet 5.5 (Phase 45 agent W1-P-Manuscripts-Priority-Sonnet). Integer ingredients are kernel-verified in the project's Lean library; everything else has been checked only by AI models. \emph{Cross-provider AI review is not independent human peer review}, and no human mathematician has read a proof here.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

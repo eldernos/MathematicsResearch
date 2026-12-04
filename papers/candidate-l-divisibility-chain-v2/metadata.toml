@@ -1,0 +1,51 @@
+id = "candidate-l-divisibility-chain"
+title = "Arithmetic Reflection and Exact Digit Laws in Divisibility-Chain Lambert Series"
+short_title = "Divisibility-chain Lambert series"
+version = "2.0"
+status = "unreleased candidate"
+date = 2026-12-04
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11K38", "11A63", "11J72", "28D05"]
+keywords = ["Lambert series", "divisibility chain", "reciprocal Fermat constant", "normal numbers", "digit frequencies", "reflection identity", "b-adic Lambert value", "sparse limit measure", "extreme discrepancy"]
+registry_ids = ["GF-297", "GF-298", "GF-342", "GF-343"]
+barrier_ids = []
+# v2 generalises and supersedes the content of candidate-l-reciprocal-fermat-v1 as a candidate; v1 is kept intact and is not modified.
+supersedes = "candidate-l-reciprocal-fermat"
+research_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+lean_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+abstract = """
+A divisibility chain is an integer sequence 2 <= a_1 | a_2 | ... with a_(n+1)/a_n >= 2. For a base b >= 2 let
+R = sum 1/(b^(a_n) - 1) = sum nu(u) b^(-u), nu(u) = #{n : a_n | u}. The first a_k base-b digits of R spell an integer w_k,
+and the prefix of length a_(k+1) is the prefix of length a_k repeated m_k - 1 times followed by that prefix plus one. We
+prove the reflection identity w_k = k + sum_{1<=i<a_k} nu(i) b^i: the digits of the Lambert series at x = 1/b are governed
+by its own value at the dual point x = b in Z_b. From it we derive the counter law, the bound t_k <= k on trailing runs of
+the top digit, and a carry-free block structure of every prefix. For every word of length L the limiting frequency is an
+explicit series read from O(k+L) digits of the b-adic Lambert value, with l^1 tail 2(K+L+1)2^(-K); counting errors are
+O_L(log^2 N). At most O(K^2) words of length L occur in the first a_(K+1) digits, so R is never normal in its defining base
+(explicit order caps), the limit measure is carried by a set of Hausdorff dimension zero, every word has positive
+frequency, and the limit measure is ergodic, of full support and atomless, so the extreme discrepancy exists for every
+chain. For a_n = 2^n, b = 2 the ones-frequency is 0.53701074643456627..., that of the reciprocal Fermat constant is
+0.46298925356543372..., and the discrepancy is 0.2118066833570292695324977... (exact enclosure). We compare with the
+literature and with the public announcement of Sude (8 September 2026), which overlaps the geometric case. Written proofs
+with kernel-verified integer ingredients and exact finite certificates; cross-provider AI review is not independent human
+peer review, and priority is provisional."""
+
+[evidence]
+reflection_and_counter_laws = "Kernel-verified finite reflection (GF-342) and prefix identity given its tail enclosure; the infinite-series enclosure, recurrence, counter law and run bound are Paper proof"
+block_structure_and_laws = "Paper proof; Finite certificate (independent_check.py, exact integers and Fractions, 450,102 assertions)"
+nonnormality_caps = "Paper proof; universal order caps and waiting times are Finite certificate"
+discrepancy = "Paper proof for existence; the five 27-digit enclosures are Finite certificate"
+priority = "Provisional. Sude 2026 (read, PDF only) covers the b = c = 2 qualitative statements; classical literature not read; no MathSciNet or zbMATH search"
+lean_declarations = "NormalityChecker/ArithmeticBalance.lean: lambert_chain_reflection, lambert_chain_cleared_prefix, lambert_chain_prefix_from_tail (R7: true, nonvacuous, standard-axiom clean); this package ran no lake build"
+open = "closed form of D_inf and p_1; polynomial weights P(nu(n)) of Sude's Theorem 2 for general chains; exact exponent of the waiting-time bound"
+verification = "VERIFICATION.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Phase 44 notes (GF-342, GF-343) were written by Claude Sonnet 5.5 and reviewed by other models (R5, R7). Claude Sonnet 5.5 (Phase 45 agent W1-P-Manuscripts-Priority-Sonnet) wrote this manuscript, a new exact check script and the Sude comparison, and compiled the PDF on Hail."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."
