@@ -283,11 +283,16 @@ def ternary_recurrence():
         right = (2, 0, 2) + (0,) * trail
         require(encode(right, 3) == encode(left, 3) + 1, 'long carry witness')
         for begin in range(len(left)):
+            clipped_switched = min(trail, len(left) - begin)
             for length in (1, 2, 3):
                 words_at = lambda stream: Counter(stream[i:i + length] for i in range(begin, len(stream) - length + 1))
                 x, y = words_at(left), words_at(right)
                 require(sum(abs(x[w] - y[w]) for w in (x.keys() | y.keys()) - {(0,) * length, (2,) * length})
                         <= 4 * length, 'clipped long carry comparison')
+                for extreme, direction in ((0, 1), (2, -1)):
+                    word = (extreme,) * length
+                    require(abs(y[word] - x[word] - direction * clipped_switched) <= 4 * length,
+                            'clipped signed extreme carry correction')
     print('Ternary: 512 pair languages and exact dyadic stitch and carry comparisons')
 
 
@@ -370,6 +375,14 @@ def carry_classification():
     for m, row in enumerate(rows, 1):
         observed = ''.join(graph_kind(affine_graph(3, m, 1, r)) for r in shifts)
         require(observed == row, f'strict real Cantor table for m={m}')
+    # Eventual forward-orbit check at r = 1/3 (forward phases {1/3, 0}, integer offsets in [-m, 1]).
+    for m in range(1, 9):
+        phases = (Fraction(1, 3), Fraction(0))
+        eventual_pos = any(
+            graph_kind(affine_graph(3, m, 1, phase - j)) == 'P'
+            for phase in phases for j in range(-1, m + 1)
+        )
+        require(eventual_pos == (m in (1, 3, 4, 7)), f'eventual forward-orbit Cantor check for m={m}, r=1/3')
     for den in range(2, 23):
         for num in range(den + 1):
             r = Fraction(num, den)
@@ -553,6 +566,11 @@ def euler_powers():
                 for offset in range(2 * r):
                     start = 2 * offset if offset % 2 == 0 else -(2 * offset + 1)
                     signed_step = step if offset % 2 == 0 else -step
+                    for j in range(1, 5):
+                        n_val = offset + 2 * r * j
+                        if 12 <= n_val <= 96:
+                            actual_eff = 2 * n_val if n_val % 2 == 0 else -(2 * n_val + 1)
+                            require(actual_eff == start + signed_step * j, 'cube progression step matches actual effective coefficient')
                     counts = Counter(((start + signed_step * j) % precision) // base**h
                                      for j in range(precision // g))
                     require(len(counts) == base**width and set(counts.values()) == {base**h // g},
@@ -562,12 +580,26 @@ def euler_powers():
 
 def exact_source():
     tree = ast.parse(Path(__file__).read_text(encoding='utf-8'))
+    forbidden_imports = {'math', 'cmath', 'numpy', 'scipy', 'decimal'}
+    exact_math_names = {'gcd', 'lcm', 'isqrt', 'comb', 'perm', 'factorial', 'prod'}
     for node in ast.walk(tree):
         require(not isinstance(node, (ast.Assert, ast.Div)), 'assert or true division')
+        if isinstance(node, ast.Import):
+            require(all(alias.name.split('.')[0] not in forbidden_imports for alias in node.names), 'inexact module import')
+        if isinstance(node, ast.ImportFrom) and node.module:
+            root = node.module.split('.')[0]
+            if root == 'math':
+                require(all(alias.name in exact_math_names for alias in node.names), 'inexact math import')
+            else:
+                require(root not in forbidden_imports, 'inexact from-import')
         if isinstance(node, ast.Constant):
             require(not isinstance(node.value, (float, complex)), 'inexact literal')
         if isinstance(node, ast.Name):
             require(node.id != '__debug__', 'debug-dependent branch')
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            require(node.func.id not in {'float', 'complex'}, 'float or complex constructor call')
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            require(not (isinstance(node.right, ast.UnaryOp) and isinstance(node.right.op, ast.USub)), 'negative power')
 
 
 def main():
