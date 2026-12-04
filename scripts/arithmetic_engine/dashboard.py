@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from fractions import Fraction
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import IPv4Address
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,8 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from arithmetic_engine.runtime import Registry, record_identity
+from arithmetic_engine.api import ResearchAPI, handle_http
+from arithmetic_engine.config import Config
 from arithmetic_engine.migration import schema_version
 from arithmetic_engine.proof_accessibility import ProofFrontier, profiles
 from arithmetic_engine.sqlite_access import connect, snapshot
@@ -330,7 +333,7 @@ class MultiDashboard:
             return selected
 
 
-def make_handler(dashboard):
+def make_handler(dashboard, research_api=None):
     class Handler(BaseHTTPRequestHandler):
         def respond(self, status, content_type, data, download=None):
             self.send_response(status)
@@ -345,6 +348,9 @@ def make_handler(dashboard):
             self.wfile.write(data)
 
         def do_GET(self):
+            if research_api is not None and self.path.startswith("/api/v1/"):
+                handle_http(self, research_api, IPv4Address("127.0.0.1"))
+                return
             host = self.headers.get('Host', '').split(':', 1)[0]
             if host not in {'127.0.0.1', 'localhost'}:
                 self.respond(HTTPStatus.BAD_REQUEST, 'text/plain', b'Use the loopback address')
@@ -387,6 +393,12 @@ def make_handler(dashboard):
         def json_response(self, payload):
             self.respond(HTTPStatus.OK, "application/json", json.dumps(payload, allow_nan=False).encode("utf-8"))
 
+        def do_POST(self):
+            if research_api is not None and self.path.startswith("/api/v1/"):
+                handle_http(self, research_api, IPv4Address("127.0.0.1"))
+            else:
+                self.send_error(HTTPStatus.NOT_IMPLEMENTED, "Unsupported method ('POST')")
+
         def log_message(self, *args):
             pass
 
@@ -405,6 +417,10 @@ def dashboard_options(parser):
     parser.add_argument("--recover-journal", action="store_true",
                         help="permit SQLite to roll back an interrupted write while queries remain read-only")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--data-dir", type=Path, help="permanent data directory for /api/v1")
+    parser.add_argument("--config-file", type=Path, help="configuration for /api/v1")
+    parser.add_argument("--allow-requests", action=argparse.BooleanOptionalAction, default=None,
+                        help="enable the bounded /api/v1 request queue")
 
 
 def serve_dashboard(args, registry):
@@ -426,7 +442,11 @@ def serve_dashboard(args, registry):
             raise ValueError("database does not exist")
         dashboard = Dashboard(args.database, args.job, args.references, args.run_state,
                               recover_journal=args.recover_journal)
-    with ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(dashboard)) as server:
+    research = ResearchAPI(Config.load(data_dir=getattr(args, "data_dir", None),
+                                       state_dir=getattr(args, "state_dir", None),
+                                       config_file=getattr(args, "config_file", None),
+                                       allow_requests=getattr(args, "allow_requests", None)))
+    with ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(dashboard, research)) as server:
         record = record_identity("dashboard", anchor if multi else args.database, args.job, bind_host="127.0.0.1",
                                  port=server.server_port, published_snapshot=str(args.published_snapshot or ""), **monitor)
         with registry.registered(record):

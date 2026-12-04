@@ -367,15 +367,15 @@ def main(argv=None):
     status.add_argument("--limit", type=int, default=10)
     status.add_argument("--config", action="store_true", help="include the exact original domain")
     query = actions.add_parser("query", aliases=["analyze"], help="rank every stored candidate by objective")
-    query.add_argument("db", type=Path)
+    query.add_argument("db", type=Path, nargs="?")
     query.add_argument("--job")
-    query.add_argument("--limit", type=int, default=10)
+    query.add_argument("--limit", type=int)
     jobs = actions.add_parser("jobs")
-    jobs.add_argument("db", type=Path)
+    jobs.add_argument("db", type=Path, nargs="?")
     export = actions.add_parser("export")
-    export.add_argument("db", type=Path)
-    export.add_argument("candidate")
-    export.add_argument("output", type=Path)
+    export.add_argument("db", type=Path, nargs="?")
+    export.add_argument("candidate", nargs="?")
+    export.add_argument("output", type=Path, nargs="?")
     verify = actions.add_parser("verify")
     verify.add_argument("certificate", type=Path)
     snapshot = actions.add_parser("snapshot")
@@ -393,11 +393,17 @@ def main(argv=None):
     migration.add_argument("--to", type=int, choices=(1, 2, 3), default=1, help="rollback target schema")
     journal_option(migration)
     from .ops import add_commands, dispatch
+    from .api import add_shared_options, run_shared, shared_command
 
     add_commands(actions, state_option, run_options)
+    add_shared_options(actions, query, export, jobs)
     args = parser.parse_args(argv)
     args.state_dir = getattr(args, "state_dir", None)
     try:
+        if shared_command(args):
+            return run_shared(args, output)
+        if args.action == "analyze" and args.db is None:
+            raise ValueError("analyze requires a database")
         if args.action in {"ops", "dashboard"}:
             return dispatch(args, output, validate_run)
         if args.action == "adapters":
@@ -494,7 +500,7 @@ def main(argv=None):
                         result["database_analysis" if args.job else "analysis"] = store.query(limit)
                 output(result)
             elif args.action in {"query", "analyze"}:
-                limit = toolbox.integer(args.limit, "query limit", 0, 10000)
+                limit = toolbox.integer(10 if args.limit is None else args.limit, "query limit", 0, 10000)
                 output(store.query(limit, identity=args.job))
             elif args.action == "jobs":
                 output(store.jobs())
