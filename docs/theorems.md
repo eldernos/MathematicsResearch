@@ -2,16 +2,16 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3171 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3234 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
-- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1029 declarations
+- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 683 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 733 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -469,30 +469,36 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`EulerCubeCoverage.eulerCube2_tail_bound`](../NormalityChecker/EulerCubeCoverage.lean#L82) | The scaled alternating tail has the sign of its first term and smaller magnitude. |
-| [`EulerCubeCoverage.eulerCube2_window_code`](../NormalityChecker/EulerCubeCoverage.lean#L216) | Exact code of every window lying within a single block. |
-| [`EulerCubeCoverage.wordCode_eq_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L258) | `wordCode x (n + L) L` coincides with `SimpleNormalityKernel.wordAt 2 L x n`. |
-| [`EulerCubeCoverage.eulerCube2_mem_Ico`](../NormalityChecker/EulerCubeCoverage.lean#L275) | Jacobi's binary triangular series `eulerCubeSum 2` lies strictly in `(0, 1 / 8)`. |
-| [`EulerCubeCoverage.eulerCube2_digit_one`](../NormalityChecker/EulerCubeCoverage.lean#L286) | The first binary digit of the triangular series is zero. |
-| [`EulerCubeCoverage.eulerCube2_digit`](../NormalityChecker/EulerCubeCoverage.lean#L299) | Digit `J ≥ 2` is the bit at offset `triNum n - J` of the signed block coefficient in a triangular block `n` containing `J` (uniquely determined by… |
-| [`EulerCubeCoverage.coversAllWords_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L321) [GF-442](results.md#gf-442) | Equivalence between `CoversAllWords` and zero-based start coverage via `SimpleNormalityKernel.wordAt`. |
-| [`EulerCubeCoverage.eulerCube2_full_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L478) | Every length-`L` word occurs by `triNum (2 ^ L - 10) - 2` for `L ≥ 8`. |
-| [`EulerCubeCoverage.eulerCube2_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L641) | Every word of length at least five occurs by the sharp triangular upper threshold. |
-| [`EulerCubeCoverage.eulerCube2_hardWord_interior`](../NormalityChecker/EulerCubeCoverage.lean#L689) | At block indices at most `2 ^ L`, the hard word has exactly one interior hit. |
-| [`EulerCubeCoverage.eulerCube2_hardWord_seam`](../NormalityChecker/EulerCubeCoverage.lean#L884) | At length at least six, a seam hit of the hard word consists of the last zero of an even block followed by the first `L - 1` digits of the next, odd block. |
-| [`EulerCubeCoverage.eulerCube2_typeA_iff_seam`](../NormalityChecker/EulerCubeCoverage.lean#L946) | Type A holds exactly when the hard word occurs across a triangular block boundary. |
-| [`EulerCubeCoverage.eulerCube2_typeA_exclusion`](../NormalityChecker/EulerCubeCoverage.lean#L972) | At most one of the hard words with suffix lengths 2 and 3 has a seam occurrence. |
-| [`EulerCubeCoverage.eulerCube2_hardWord_first`](../NormalityChecker/EulerCubeCoverage.lean#L1005) [GF-442](results.md#gf-442) | In the absence of a type A seam, the unique small-index interior hit is the first hit among all word positions. |
-| [`EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1044) [GF-442](results.md#gf-442) | The exact upper threshold fails one digit earlier when width `L` has no type A seam for the hard word with two terminal ones. |
-| [`EulerCubeCoverage.eulerCube2_coverage_lower`](../NormalityChecker/EulerCubeCoverage.lean#L1072) | Full coverage of words of length `L ≥ 5` requires at least `triNum (2 ^ L - 18) - 2` digits. |
-| [`EulerCubeCoverage.eulerCube2_coverage_exact_small`](../NormalityChecker/EulerCubeCoverage.lean#L1170) [GF-442](results.md#gf-442) | The exact covering thresholds for widths one through seven are `6, 8, 24, 43, 251, 1483, 7019`, respectively. |
-| [`EulerCubeCoverage.eulerCube2_covers_iff`](../NormalityChecker/EulerCubeCoverage.lean#L1205) | A width is fully covered exactly when it is at most the maximum fully covered width. |
-| [`EulerCubeCoverage.eulerCube2_coverage_threshold`](../NormalityChecker/EulerCubeCoverage.lean#L1212) [GF-442](results.md#gf-442) | Explicit triangular threshold sandwich for widths of at least five (`eulerCubeSum 2`). |
-| [`EulerCubeCoverage.eulerCube2_coverage_log2_bracket`](../NormalityChecker/EulerCubeCoverage.lean#L1241) [GF-442](results.md#gf-442) | If `m` is the last triangular index with `triNum m ≤ N + 2`, then the fully covered width lies between `log₂(m + 10)` and `log₂(m + 18)`, rounded down. |
-| [`EulerCubeCoverage.eulerCube2_coverage_sharp_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1294) [GF-442](results.md#gf-442) | The explicit logarithmic bounds from the triangular threshold estimates, valid for every prefix of at least 251 digits. |
-| [`EulerCubeCoverage.eulerCube2_coverage_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1361) | Uniform logarithmic bounds valid at every prefix length `N` (informative for `N ≥ 1`; at `N = 0`, `eulerCubeCoverage 0 = 0` and Lean's `Real.logb 2 0 = 0`). |
-| [`EulerCubeCoverage.eulerCube2_coverage_bounded_error`](../NormalityChecker/EulerCubeCoverage.lean#L1394) | The fully covered width differs from half the base-two logarithm by at most four. |
-| [`EulerCubeCoverage.eulerCube2_coverage_rate`](../NormalityChecker/EulerCubeCoverage.lean#L1400) [GF-442](results.md#gf-442) | The asymptotic growth rate of the largest fully covered width is one half. |
+| [`EulerCubeCoverage.eulerCube2_tail_bound`](../NormalityChecker/EulerCubeCoverage.lean#L84) | The scaled alternating tail has the sign of its first term and smaller magnitude. |
+| [`EulerCubeCoverage.eulerCube2_window_code`](../NormalityChecker/EulerCubeCoverage.lean#L218) | Exact code of every window lying within a single block. |
+| [`EulerCubeCoverage.wordCode_eq_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L260) | `wordCode x (n + L) L` coincides with `SimpleNormalityKernel.wordAt 2 L x n`. |
+| [`EulerCubeCoverage.eulerCube2_mem_Ico`](../NormalityChecker/EulerCubeCoverage.lean#L277) | Jacobi's binary triangular series `eulerCubeSum 2` lies strictly in `(0, 1 / 8)`. |
+| [`EulerCubeCoverage.eulerCube2_digit_one`](../NormalityChecker/EulerCubeCoverage.lean#L288) | The first binary digit of the triangular series is zero. |
+| [`EulerCubeCoverage.eulerCube2_digit`](../NormalityChecker/EulerCubeCoverage.lean#L301) | Digit `J ≥ 2` is the bit at offset `triNum n - J` of the signed block coefficient in a triangular block `n` containing `J` (uniquely determined by… |
+| [`EulerCubeCoverage.coversAllWords_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L323) [GF-442](results.md#gf-442) | Equivalence between `CoversAllWords` and zero-based start coverage via `SimpleNormalityKernel.wordAt`. |
+| [`EulerCubeCoverage.eulerCube2_full_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L658) | Every length-`L` word occurs by `triNum (2 ^ L - 10) - 2` for `L ≥ 8`. |
+| [`EulerCubeCoverage.eulerCube2_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L700) | Every word of length at least five occurs by the sharp triangular upper threshold. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_interior`](../NormalityChecker/EulerCubeCoverage.lean#L748) | At block indices at most `2 ^ L`, the hard word has exactly one interior hit. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_seam`](../NormalityChecker/EulerCubeCoverage.lean#L943) | At length at least six, a seam hit of the hard word consists of the last zero of an even block followed by the first `L - 1` digits of the next, odd block. |
+| [`EulerCubeCoverage.eulerCube2_typeA_iff_seam`](../NormalityChecker/EulerCubeCoverage.lean#L1005) | Type A holds exactly when the hard word occurs across a triangular block boundary. |
+| [`EulerCubeCoverage.eulerCube2_coverage_upper_of_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1030) [GF-442](results.md#gf-442) | At a type-A width `L ≥ 8`, all words of `eulerCubeSum 2` occur by `triNum (2 ^ L - 18) - 2`. |
+| [`EulerCubeCoverage.eulerCube2_typeA_exclusion`](../NormalityChecker/EulerCubeCoverage.lean#L1057) | At most one of the hard words with suffix lengths 2 and 3 has a seam occurrence. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_first`](../NormalityChecker/EulerCubeCoverage.lean#L1090) [GF-442](results.md#gf-442) | In the absence of a type A seam, the unique small-index interior hit is the first hit among all word positions. |
+| [`EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1129) [GF-442](results.md#gf-442) | The exact upper threshold fails one digit earlier when width `L` has no type A seam for the hard word with two terminal ones. |
+| [`EulerCubeCoverage.eulerCube2_coverage_lower`](../NormalityChecker/EulerCubeCoverage.lean#L1157) | Full coverage of words of length `L ≥ 5` requires at least `triNum (2 ^ L - 18) - 2` digits. |
+| [`EulerCubeCoverage.no_typeA_five_to_seven`](../NormalityChecker/EulerCubeCoverage.lean#L1243) | The widths five, six, and seven have no type-A seam for the hard word with two terminal ones. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact_small`](../NormalityChecker/EulerCubeCoverage.lean#L1250) [GF-442](results.md#gf-442) | The exact covering thresholds for widths one through seven are `6, 8, 24, 43, 251, 1483, 7019`, respectively. |
+| [`EulerCubeCoverage.eulerCube2_covers_iff`](../NormalityChecker/EulerCubeCoverage.lean#L1285) | A width is fully covered exactly when it is at most the maximum fully covered width. |
+| [`EulerCubeCoverage.eulerCube2_coverage_threshold`](../NormalityChecker/EulerCubeCoverage.lean#L1292) [GF-442](results.md#gf-442) | Explicit triangular threshold sandwich for widths of at least five (`eulerCubeSum 2`). |
+| [`EulerCubeCoverage.eulerCube2_exact_missing_word`](../NormalityChecker/EulerCubeCoverage.lean#L1338) [GF-442](results.md#gf-442) | One digit before full coverage, the indicated word is still missing from `eulerCubeSum 2`. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact`](../NormalityChecker/EulerCubeCoverage.lean#L1369) [GF-442](results.md#gf-442) | For every width `L ≥ 5`, all binary words occur in the first `N` digits of `eulerCubeSum 2` exactly when `N` reaches the exact coverage threshold. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L1388) [GF-442](results.md#gf-442) | Exact coverage stated with the zero-based word positions of `wordAt`. |
+| [`EulerCubeCoverage.eulerCube2_exact_controls`](../NormalityChecker/EulerCubeCoverage.lean#L1395) [GF-442](results.md#gf-442) | Kernel reduction checks the exact deadline and last word at widths five, eight, ten, and fifteen. |
+| [`EulerCubeCoverage.eulerCube2_coverage_log2_bracket`](../NormalityChecker/EulerCubeCoverage.lean#L1423) [GF-442](results.md#gf-442) | If `m` is the last triangular index with `triNum m ≤ N + 2`, then the fully covered width lies between `log₂(m + 10)` and `log₂(m + 18)`, rounded down. |
+| [`EulerCubeCoverage.eulerCube2_coverage_sharp_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1476) [GF-442](results.md#gf-442) | The explicit logarithmic bounds from the triangular threshold estimates, valid for every prefix of at least 251 digits. |
+| [`EulerCubeCoverage.eulerCube2_coverage_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1543) | Uniform logarithmic bounds valid at every prefix length `N` (informative for `N ≥ 1`; at `N = 0`, `eulerCubeCoverage 0 = 0` and Lean's `Real.logb 2 0 = 0`). |
+| [`EulerCubeCoverage.eulerCube2_coverage_bounded_error`](../NormalityChecker/EulerCubeCoverage.lean#L1576) | The fully covered width differs from half the base-two logarithm by at most four. |
+| [`EulerCubeCoverage.eulerCube2_coverage_rate`](../NormalityChecker/EulerCubeCoverage.lean#L1582) [GF-442](results.md#gf-442) | The asymptotic growth rate of the largest fully covered width is one half. |
 
 ### EulerPentagonal
 
@@ -704,6 +710,20 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`IntervalFourier.interval_count_bound`](../NormalityChecker/IntervalFourier.lean#L166) | Interval-count error from finitely many Fourier sums. |
+
+### JacobiTripleProduct
+
+[`NormalityChecker/JacobiTripleProduct.lean`](../NormalityChecker/JacobiTripleProduct.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`JacobiTripleProduct.jacobi_triple_product`](../NormalityChecker/JacobiTripleProduct.lean#L2441) [GF-450](results.md#gf-450) | Jacobi's bilateral triple product for a real nome and a nonzero Laurent variable. |
+| [`JacobiTripleProduct.jacobi_cube_identity`](../NormalityChecker/JacobiTripleProduct.lean#L2452) [GF-450](results.md#gf-450) | Jacobi's cube identity, indexed by the triangular numbers. |
+| [`JacobiTripleProduct.euler_pentagonal_theorem`](../NormalityChecker/JacobiTripleProduct.lean#L2468) [GF-450](results.md#gf-450) | Euler's pentagonal number theorem for a real nome: `∏_{n ≥ 1} (1 - qⁿ) = 1 + ∑_{j ≥ 1} (-1)^j (q^{j(3j-1)/2} + q^{j(3j+1)/2})`. |
+| [`JacobiTripleProduct.eulerProduct_eq_eulerPentagonalSum`](../NormalityChecker/JacobiTripleProduct.lean#L2514) [GF-450](results.md#gf-450) | Identification with the signed coefficient series used by the discrepancy theorem. |
+| [`JacobiTripleProduct.eulerProduct_cube_eq_eulerCubeSum`](../NormalityChecker/JacobiTripleProduct.lean#L2521) [GF-450](results.md#gf-450) | Identification with the triangular coefficient series used for binary word coverage. |
+| [`JacobiTripleProduct.eulerProduct_cubed_factors_eq_eulerCubeSum`](../NormalityChecker/JacobiTripleProduct.lean#L2537) [GF-450](results.md#gf-450) | Equivalent product of cubed factors. |
+| [`JacobiTripleProduct.eulerCube2_product_coverage_exact`](../NormalityChecker/JacobiTripleProduct.lean#L2544) [GF-442](results.md#gf-442) [GF-450](results.md#gf-450) | Exact binary word coverage of the cube of Euler's product. |
 
 ### JointWeyl
 
@@ -3856,6 +3876,63 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`JointArithmeticFrontiers.eliminate_prime_power_level`](../NormalityChecker/JointArithmeticFrontiers.lean#L1203) [GF-232](results.md#gf-232) | One bank of distinct helpers removes one denominator level at p. |
 | [`JointArithmeticFrontiers.dyadic_subset_completion`](../NormalityChecker/JointArithmeticFrontiers.lean#L1280) [GF-232](results.md#gf-232) | Every subset of [1,X] can be completed by distinct unused positive terms in (X²,4X²], with a power-of-two reduced denominator for its sum. |
 | [`JointArithmeticFrontiers.quadratic_dyadic_partition`](../NormalityChecker/JointArithmeticFrontiers.lean#L1390) [GF-232](results.md#gf-232) | There is one partition of the positive indices into finite dyadic-sum blocks. |
+
+### LambertDivisibilitySpectrum
+
+[`NormalityChecker/LambertDivisibilitySpectrum.lean`](../NormalityChecker/LambertDivisibilitySpectrum.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertDivisibilitySpectrum.chainDenom_one`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L50) | The first denominator of the one-based chain is two. |
+| [`LambertDivisibilitySpectrum.chainDenom_step`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L53) | The one-based denominator recursion. |
+| [`LambertDivisibilitySpectrum.chainDenom_growth`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L58) | Each step of a valid chain at least doubles its denominator. |
+| [`LambertDivisibilitySpectrum.pow_le_chainDenom`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L69) | The one-based lower bound `2^k ≤ a_k`. |
+| [`LambertDivisibilitySpectrum.chainDenom_strictMono`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L78) | A valid chain is strictly increasing, including its auxiliary value. |
+| [`LambertDivisibilitySpectrum.prefixWord_one`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L125) | The first prefix word has value one. |
+| [`LambertDivisibilitySpectrum.prefixWord_step`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L128) | The exact one-based prefix recursion. |
+| [`LambertDivisibilitySpectrum.prefixWord_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L160) | Every incremented prefix word fits in its binary window. |
+| [`LambertDivisibilitySpectrum.prefixWord_ruler`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L210) | The ruler is given by a finite modular prefix sum at any precision supplied by `a_k`. |
+| [`LambertDivisibilitySpectrum.trailingOnes_le`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L355) | The valuation is at most the one-based word index. |
+| [`LambertDivisibilitySpectrum.trailingOnes_even`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L391) | At every even index the valuation vanishes. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod4_one`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L399) | Indices congruent to one modulo four have valuation one. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod8_seven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L408) | Indices congruent to seven modulo eight have valuation two. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod16_three`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L415) | Indices congruent to three modulo sixteen have valuation three. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod16_eleven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L422) | Indices congruent to eleven modulo sixteen have valuation at least four. |
+| [`LambertDivisibilitySpectrum.trailingOnes_eleven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L429) | The two possible valuations at index eleven. |
+| [`LambertDivisibilitySpectrum.trailingOnes_ruler`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L462) [GF-449](results.md#gf-449) | At any finite ruler precision past index `k`, the exact valuation is unchanged. |
+| [`LambertDivisibilitySpectrum.omegaPrefix_mod16`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L471) | The finite ruler sum is four modulo sixteen at every cutoff at or after index two. |
+| [`LambertDivisibilitySpectrum.blockCarry_odd`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L482) | Odd blocks have carry one. |
+| [`LambertDivisibilitySpectrum.blockCarry_mod4_zero`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L488) | Blocks indexed by a multiple of four have carry two, including block zero. |
+| [`LambertDivisibilitySpectrum.blockCarry_even`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L494) | Even blocks have carry at least two. |
+| [`LambertDivisibilitySpectrum.blockCarry_pos`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L503) | Every block has positive carry. |
+| [`LambertDivisibilitySpectrum.blockCarry_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L540) [GF-449](results.md#gf-449) | At each positive block the carry is already fixed before its first multiplier. |
+| [`LambertDivisibilitySpectrum.blockCarry_pair_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L548) [GF-449](results.md#gf-449) | The even carry in each pair of blocks is fixed before the odd block begins. |
+| [`LambertDivisibilitySpectrum.freqTerm_summable`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L610) | The frequency correction series is absolutely summable. |
+| [`LambertDivisibilitySpectrum.blockTail_recursion`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L685) | The four-step recursion for the scaled remainder. |
+| [`LambertDivisibilitySpectrum.lambertFreq_prefix`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L706) | The initial three summands give the stated relation between the frequency and `U₄`. |
+| [`LambertDivisibilitySpectrum.blockTail_upper`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L743) | Every positive block has the same strict multiplier-dependent upper enclosure. |
+| [`LambertDivisibilitySpectrum.blockTail_twelve_lower`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L829) [GF-452](results.md#gf-452) | The first odd block after index eight has normalized remainder strictly greater than one. |
+| [`LambertDivisibilitySpectrum.blockTail_twelve_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L836) [GF-452](results.md#gf-452) | The remainder `U₁₂` is positive and strictly below five eighths. |
+| [`LambertDivisibilitySpectrum.blockTail_eight_lower`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L846) [GF-452](results.md#gf-452) | The normalized remainder at index eight is strictly greater than three quarters. |
+| [`LambertDivisibilitySpectrum.blockTail_four_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L870) [GF-452](results.md#gf-452) | The sharp two-sided enclosure for the first block. |
+| [`LambertDivisibilitySpectrum.lambertFreq_mem_Ioo`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L896) | A valid series frequency lies strictly between one half and five eighths. |
+| [`LambertDivisibilitySpectrum.irrational_two_block_cover`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1139) [GF-449](results.md#gf-449) | Two consecutive blocks of carries one and `c ≥ 2` cover the universal irrational interval. |
+| [`LambertDivisibilitySpectrum.irrational_mem_lambertSpectrum`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1331) [GF-449](results.md#gf-449) | Every irrational point strictly between one half and five eighths is a series frequency. |
+| [`LambertDivisibilitySpectrum.adaptive_fixed_map`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1368) | An arithmetic fixed point, with the adaptive last multiplier `B*c - A`. |
+| [`LambertDivisibilitySpectrum.adaptive_fixed_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1392) [GF-451](results.md#gf-451) | Every admissible initial triple can enter a universal arithmetic fixed point. |
+| [`LambertDivisibilitySpectrum.d23_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1410) [GF-449](results.md#gf-449) | The D2.3 family has unit fixed residuals with composite predecessor of the denominator. |
+| [`LambertDivisibilitySpectrum.three_fifths_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1420) [GF-449](results.md#gf-449) | The D2.3 control frequency three fifths. |
+| [`LambertDivisibilitySpectrum.ten_seventeenths_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1426) [GF-451](results.md#gf-451) | Residual nine seventeenths, initial triple `(2,2,5)`, and blocks `(2,4,4,17*c-9)`. |
+| [`LambertDivisibilitySpectrum.odd_denominator_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1433) [GF-451](results.md#gf-451) | Universal fixed points with odd denominator `2*n+1` and initial triple `(2,2,5)`. |
+| [`LambertDivisibilitySpectrum.even_denominator_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1445) [GF-451](results.md#gf-451) | Universal fixed points with even denominator `7*(6*n+1)^2+1` and initial triple `(2,2,5)`. |
+| [`LambertDivisibilitySpectrum.nine_sixteenths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1596) [GF-449](results.md#gf-449) | The rational frequency nine sixteenths is excluded. |
+| [`LambertDivisibilitySpectrum.seven_twelfths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1601) [GF-449](results.md#gf-449) | The rational frequency seven twelfths is excluded. |
+| [`LambertDivisibilitySpectrum.nineteen_thirty_seconds_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1606) [GF-449](results.md#gf-449) | The rational frequency nineteen thirty-seconds is excluded. |
+| [`LambertDivisibilitySpectrum.thirteen_twenty_fourths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1611) [GF-449](results.md#gf-449) [GF-452](results.md#gf-452) | The rational frequency thirteen twenty-fourths is excluded. |
+| [`LambertDivisibilitySpectrum.twenty_nine_forty_eighths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1616) [GF-449](results.md#gf-449) [GF-452](results.md#gf-452) | The rational frequency twenty-nine forty-eighths is excluded. |
+| [`LambertDivisibilitySpectrum.blockTail_denominator_descent`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1621) [GF-451](results.md#gf-451) | A rational block tail has a rational successor whose reduced denominator divides its own. |
+| [`LambertDivisibilitySpectrum.universal_fixed_iff`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1648) [GF-451](results.md#gf-451) | On reduced fractions with room for the adaptive multiplier, a fixed block for every carry exists exactly when the composite-factor equation holds. |
+| [`LambertDivisibilitySpectrum.universal_fixed_divisibility_iff`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1704) [GF-451](results.md#gf-451) | The universal fixed-point criterion in terms of divisibility of the reduced denominator's predecessor and the reduced numerator. |
 
 ### MarkedListCapacity
 
