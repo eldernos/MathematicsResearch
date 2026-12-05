@@ -2,11 +2,11 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3147 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3171 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
-- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1005 declarations
+- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1029 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
@@ -462,6 +462,37 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`normal_of_dominated_perturbation`](../NormalityChecker/DominatedPerturbation.lean#L16) | Outside a sparse insertion schedule, two prefixes follow the radix orbit. |
+
+### EulerCubeCoverage
+
+[`NormalityChecker/EulerCubeCoverage.lean`](../NormalityChecker/EulerCubeCoverage.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`EulerCubeCoverage.eulerCube2_tail_bound`](../NormalityChecker/EulerCubeCoverage.lean#L82) | The scaled alternating tail has the sign of its first term and smaller magnitude. |
+| [`EulerCubeCoverage.eulerCube2_window_code`](../NormalityChecker/EulerCubeCoverage.lean#L216) | Exact code of every window lying within a single block. |
+| [`EulerCubeCoverage.wordCode_eq_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L258) | `wordCode x (n + L) L` coincides with `SimpleNormalityKernel.wordAt 2 L x n`. |
+| [`EulerCubeCoverage.eulerCube2_mem_Ico`](../NormalityChecker/EulerCubeCoverage.lean#L275) | Jacobi's binary triangular series `eulerCubeSum 2` lies strictly in `(0, 1 / 8)`. |
+| [`EulerCubeCoverage.eulerCube2_digit_one`](../NormalityChecker/EulerCubeCoverage.lean#L286) | The first binary digit of the triangular series is zero. |
+| [`EulerCubeCoverage.eulerCube2_digit`](../NormalityChecker/EulerCubeCoverage.lean#L299) | Digit `J ≥ 2` is the bit at offset `triNum n - J` of the signed block coefficient in a triangular block `n` containing `J` (uniquely determined by… |
+| [`EulerCubeCoverage.coversAllWords_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L321) [GF-442](results.md#gf-442) | Equivalence between `CoversAllWords` and zero-based start coverage via `SimpleNormalityKernel.wordAt`. |
+| [`EulerCubeCoverage.eulerCube2_full_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L478) | Every length-`L` word occurs by `triNum (2 ^ L - 10) - 2` for `L ≥ 8`. |
+| [`EulerCubeCoverage.eulerCube2_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L641) | Every word of length at least five occurs by the sharp triangular upper threshold. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_interior`](../NormalityChecker/EulerCubeCoverage.lean#L689) | At block indices at most `2 ^ L`, the hard word has exactly one interior hit. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_seam`](../NormalityChecker/EulerCubeCoverage.lean#L884) | At length at least six, a seam hit of the hard word consists of the last zero of an even block followed by the first `L - 1` digits of the next, odd block. |
+| [`EulerCubeCoverage.eulerCube2_typeA_iff_seam`](../NormalityChecker/EulerCubeCoverage.lean#L946) | Type A holds exactly when the hard word occurs across a triangular block boundary. |
+| [`EulerCubeCoverage.eulerCube2_typeA_exclusion`](../NormalityChecker/EulerCubeCoverage.lean#L972) | At most one of the hard words with suffix lengths 2 and 3 has a seam occurrence. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_first`](../NormalityChecker/EulerCubeCoverage.lean#L1005) [GF-442](results.md#gf-442) | In the absence of a type A seam, the unique small-index interior hit is the first hit among all word positions. |
+| [`EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1044) [GF-442](results.md#gf-442) | The exact upper threshold fails one digit earlier when width `L` has no type A seam for the hard word with two terminal ones. |
+| [`EulerCubeCoverage.eulerCube2_coverage_lower`](../NormalityChecker/EulerCubeCoverage.lean#L1072) | Full coverage of words of length `L ≥ 5` requires at least `triNum (2 ^ L - 18) - 2` digits. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact_small`](../NormalityChecker/EulerCubeCoverage.lean#L1170) [GF-442](results.md#gf-442) | The exact covering thresholds for widths one through seven are `6, 8, 24, 43, 251, 1483, 7019`, respectively. |
+| [`EulerCubeCoverage.eulerCube2_covers_iff`](../NormalityChecker/EulerCubeCoverage.lean#L1205) | A width is fully covered exactly when it is at most the maximum fully covered width. |
+| [`EulerCubeCoverage.eulerCube2_coverage_threshold`](../NormalityChecker/EulerCubeCoverage.lean#L1212) [GF-442](results.md#gf-442) | Explicit triangular threshold sandwich for widths of at least five (`eulerCubeSum 2`). |
+| [`EulerCubeCoverage.eulerCube2_coverage_log2_bracket`](../NormalityChecker/EulerCubeCoverage.lean#L1241) [GF-442](results.md#gf-442) | If `m` is the last triangular index with `triNum m ≤ N + 2`, then the fully covered width lies between `log₂(m + 10)` and `log₂(m + 18)`, rounded down. |
+| [`EulerCubeCoverage.eulerCube2_coverage_sharp_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1294) [GF-442](results.md#gf-442) | The explicit logarithmic bounds from the triangular threshold estimates, valid for every prefix of at least 251 digits. |
+| [`EulerCubeCoverage.eulerCube2_coverage_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1361) | Uniform logarithmic bounds valid at every prefix length `N` (informative for `N ≥ 1`; at `N = 0`, `eulerCubeCoverage 0 = 0` and Lean's `Real.logb 2 0 = 0`). |
+| [`EulerCubeCoverage.eulerCube2_coverage_bounded_error`](../NormalityChecker/EulerCubeCoverage.lean#L1394) | The fully covered width differs from half the base-two logarithm by at most four. |
+| [`EulerCubeCoverage.eulerCube2_coverage_rate`](../NormalityChecker/EulerCubeCoverage.lean#L1400) [GF-442](results.md#gf-442) | The asymptotic growth rate of the largest fully covered width is one half. |
 
 ### EulerPentagonal
 
