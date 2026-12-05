@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 621
-count_representation_synthesis = 170
-count_transfer_tool = 130
+total = 629
+count_representation_synthesis = 171
+count_transfer_tool = 131
 count_cancellation_rationalization = 72
-count_limitation = 93
-count_target_constant = 151
+count_limitation = 94
+count_target_constant = 156
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3121,3 +3121,43 @@ reason = "Zero-density modular Euler coefficients and a digit law. For any prime
 id = "GF-441"
 category = "transfer_tool"
 reason = "Fixed-support and bounded-period consequences of restricted exponent one. Restricted exponent one in every fixed radix is equivalent to eventual approximation lower bounds q^(−1−ε) on every fixed finite prime support for all ε > 0. In a given radix, with the fixed cofactor estimates where needed, these bounds force every fixed bounded-period run to have length o of its start and give superlogarithmically many digit changes at all prefixes. Under the radix-b exponent-one premise, an error bound b^(−(1+ε)m) preserves the greedy depth-m prefix at every sufficiently large m."
+
+[[entry]]
+id = "GF-442"
+category = "target_constant"
+reason = "Target BC-30 (Euler's cube E_2³ / eulerCubeSum 2): kernel-verified sharp binary word-coverage threshold T_{2^L−18}−2 ≤ N_min(L) ≤ T_{2^L−10}−2, exact small thresholds 1..7, explicit bounds −1/2 < U(N)−(1/2)log₂N ≤ 1/2+18/√N, and U(N)/log₂N → 1/2."
+
+[[entry]]
+id = "GF-443"
+category = "target_constant"
+reason = "Target BC-30 / Euler's cube E_b³ across all radices b ≥ 2, strides r ≥ 1, and phases a: explicit O(1) word-coverage bounds, sharp ternary parity limits 9/32 and 81/200, and sharp binary stride thresholds (1/2)r²4^L for r = 2,4."
+
+[[entry]]
+id = "GF-444"
+category = "target_constant"
+reason = "Targets α_{3,5} (base 6) and α_{2,3} (bases 20, 40): 3-D and 2-D Subspace Theorem exclusion of macroscopic repeated factors in pre-clearing gaps, giving R_max = o(c^k), repetition exponent → 1, and exclusion of linear-complexity factors (BA-218)."
+
+[[entry]]
+id = "GF-445"
+category = "target_constant"
+reason = "Target α_{3,5} in base 6: exact gap dictionary ξ_k ≡ (2^q−ρ_k)q⁻¹ (mod 6^{g_k}), cross-level quintic map, fixed-mesh reduction, and elementary logarithmic terminal digit-change bound."
+
+[[entry]]
+id = "GF-446"
+category = "limitation"
+reason = "Base-6 Stoneham gap matched free-skeleton bijection, binary de Bruijn within-gap O(log q) non-repetition models omitting digit pairs, fixed-suffix lift threshold, and six-bin CRT carry counterexample (BA-216, BA-217)."
+
+[[entry]]
+id = "GF-447"
+category = "target_constant"
+reason = "Target BC-09 (ln 2 in base 4): exact Taylor and Legendre residue equivalences for base-4 zero recurrence, Legendre 2-adic valuation and linear grid-guard depth, Marcovecchio guard transfer on m = ⌈3n/2⌉, and elementary μ=2, μ₂=1 avoiding countermodel (BA-219)."
+
+[[entry]]
+id = "GF-448"
+category = "transfer_tool"
+reason = "Modulo-t residue-class Bernoulli floor and discrepancy preservation via Lebesgue decomposition and Riemann–Lebesgue, applied via GF-365 and GF-181 to y = α_{3,5}/7 + ∑ 6⁻ʲ! in radix 6."
+
+[[entry]]
+id = "GF-449"
+category = "representation_synthesis"
+reason = "GF-432 binary divisibility-chain Lambert spectrum: 2-adic ruler law t_k = v₂(k+1+Ω(m)), full irrational surjectivity (1/2,5/8) \\ ℚ ⊆ S ⊊ (1/2,5/8), infinite rational fixed-point family, and exact rational exclusions 9/16, 7/12, 19/32."

@@ -190,3 +190,4 @@ public import NormalityChecker.ArithmeticBalance
 public import NormalityChecker.DiscoveryIntegration
 public import NormalityChecker.CrossRadixStoneham
 public import NormalityChecker.DigitRecurrenceConsolidation
+public import NormalityChecker.EulerCubeCoverage

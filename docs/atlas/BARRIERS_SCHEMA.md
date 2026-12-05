@@ -32,7 +32,7 @@ The file begins with a `[meta]` table with exactly these keys.
 | Key | Type | Values | Meaning |
 | --- | --- | --- | --- |
 | `schema_version` | `int` | `1` | Version of this format. |
-| `status_as_of` | `string` | `Phase 46` | The research phase whose barrier theorems the records reflect. |
+| `status_as_of` | `string` | `Phase 47` | The research phase whose barrier theorems the records reflect. |
 | `category_count` | `int` | `5` | Number of values of the `category` enum below. |
 | `record_count` | `int` | — | Number of `[[barrier]]` tables in `barriers.toml`. |
 

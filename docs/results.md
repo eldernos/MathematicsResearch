@@ -74,6 +74,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-416](#gf-416) | Ternary Stoneham pair recurrence from shift separation | Written proof |  |
 | [GF-417](#gf-417) | Logarithmic word-count transfer for the ternary Stoneham stitch | Written proof |  |
 | [GF-418](#gf-418) | Pre-clearing Stoneham digit changes in macroscopic subwindows | Written proof |  |
+| [GF-444](#gf-444) | No macroscopic repeated factor in cross-radix Stoneham pre-clearing gaps | Written proof |  |
+| [GF-445](#gf-445) | Exact base-six gap dictionary, cross-level quintic map and terminal digit changes for α₃,₅ | Written proof |  |
 | [LS-01](#ls-01) ★ | Unsigned finite-support dichotomy | Lean | II |
 | [LS-02](#ls-02) ★ | Exact discrepancy from persistent cancellation at every order | Lean | II |
 | [LS-03](#ls-03) ★ | Persistent failed regions are null | Lean | II |
@@ -260,6 +262,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-434](#gf-434) | Rational Markov discrepancy with subunit edge multipliers | Written proof |  |
 | [GF-435](#gf-435) | An exact octal Markov discrepancy of 23/56 | Exact computation |  |
 | [GF-437](#gf-437) | Sharp multiplier threshold for maximal discrepancy | Written proof |  |
+| [GF-449](#gf-449) ★ | 2-adic ruler law, full irrational surjectivity and rational exclusions for GF-432 Lambert frequencies | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -333,6 +336,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [SY-20](#sy-20) | A certified upper discrepancy for the binary cubic example squared | Written proof | VII |
 | [GF-404](#gf-404) | Word counts from disjoint certified windows | Lean |  |
 | [GF-412](#gf-412) | Digit-change transfer under localized carries | Written proof |  |
+| [GF-448](#gf-448) | Residue-class Bernoulli floor preservation and radix-six transfer for α₃,₅/7 + ∑ 6⁻ʲ! | Lean + written deduction |  |
 | [CC-01](#cc-01) ★ | Half-rate denominators for binary shifts of ln 2 | Lean | V |
 | [CC-02](#cc-02) ★ | The rate 1/2 is optimal among finite dyadic logarithm identities | Lean + written deduction | V |
 | [CC-03](#cc-03) | Exact prime cancellation in the standard series for ln 2 | Lean | V |
@@ -580,6 +584,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-433](#gf-433) | Exact binary theta order for stable cores of bounded order | Exact computation |  |
 | [GF-436](#gf-436) | Joint uniformity for mixed clocks on cap-two support | Written proof |  |
 | [GF-440](#gf-440) | Zero-density modular Euler coefficients and a digit law | Written proof |  |
+| [GF-442](#gf-442) ★ | Sharp binary word-coverage threshold for Euler's cube | Lean + written deduction |  |
+| [GF-443](#gf-443) | All-radix and fixed-phase word coverage for Euler's cube | Written proof |  |
+| [GF-447](#gf-447) | Base-four zero residue equivalences, Legendre guard depth and avoiding countermodel for ln 2 | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -631,6 +638,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-411](#gf-411) | Exact finite carry-graph exclusion censuses | Exact computation |  |
 | [GF-438](#gf-438) | Borel completeness of discrepancy thresholds in every radix | Written proof |  |
 | [GF-439](#gf-439) | Discrepancy limits on total digit-program indices | Written proof |  |
+| [GF-446](#gf-446) | Matched free-skeleton and logarithmic non-repetition obstructions for the base-six Stoneham gap | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -1799,6 +1807,35 @@ In each pre-clearing gap for (b,c,B) = (2,3,20), (2,3,40) or (3,5,6), the number
 - **Proof:** [w3-escalation-sol.md](../notes/phase46/w3-escalation-sol.md) · [r8-review-w3-sonnet.md](../notes/phase46/r8-review-w3-sonnet.md)
 - **Computation:** [phase46_w3_escalation_sol.py](../scripts/phase46_w3_escalation_sol.py)
 - **Related:** [GF-414](#gf-414) · [GF-415](#gf-415)
+
+<a id="gf-444"></a>
+
+### GF-444 · No macroscopic repeated factor in cross-radix Stoneham pre-clearing gaps
+
+**Evidence:** Written proof
+
+For (*b*,*c*,*B*) ∈ {(3,5,6),(2,3,20),(2,3,40)} with Λ<sub>*B*</sub> = *c* log<sub>*B*</sub>*b*, *m* = *c*<sup>*k*</sup>, and pre-clearing gap [*s*<sub>*k*</sub>,*a*<sub>*k*</sub>) of α<sub>*b*,*c*</sub> in base *B*, for every η > 0 and all sufficiently large *k* there is no repeated digit factor (*n*,*d*,ℓ) with *s*<sub>*k*</sub> ≤ *n* < *a*<sub>*k*</sub>, *d* ≥ 1, ℓ ≥ η*m*, and *n*+*d* ≤ (Λ<sub>*B*</sub> − η)*m*. In particular, the longest within-gap repeat satisfies *R*<sub>max</sub>(*k*) = *o*(*c*<sup>*k*</sup>), the macroscopic repetition exponent tends to 1, every gap window has maximal factor complexity at macroscopic scales θ*c*<sup>*k*</sup>, and no macroscopic gap factor occurs in any infinite word of linear factor complexity.
+
+**Scope.** Paper proof using Schlickewei's *p*-adic Subspace Theorem in dimensions 3 and 2 as external input; the threshold *k*₀(η) is ineffective. Extends GF-418 (bounded periods) and W1-A2 Theorem 3.1 (2-D repetition bound *L* < 2*d* + η*q*) to arbitrary repeated factors, including repeats whose second occurrence enters the following cleared window. Does not establish digit frequencies or *D*⁻ > 0.
+
+- **Proof:** [w2-a-stoneham-escalation-opus.md](../notes/phase47/w2-a-stoneham-escalation-opus.md) · [w1-a2-stoneham-analytic-sonnet.md](../notes/phase47/w1-a2-stoneham-analytic-sonnet.md) · [r3a-review-w2a-astra.md](../notes/phase47/r3a-review-w2a-astra.md)
+- **External inputs:** Schlickewei's p-adic Subspace Theorem (dimensions 3 and 2; Adamczewski–Bugeaud 2007, Theorem E)
+- **Computation:** [phase47_w2_a_stoneham_opus.py](../scripts/phase47_w2_a_stoneham_opus.py) · [phase47_a2_stoneham_analytic_sonnet.py](../scripts/phase47_a2_stoneham_analytic_sonnet.py)
+- **Related:** [GF-365](#gf-365) · [GF-414](#gf-414) · [GF-418](#gf-418) · [GF-445](#gf-445) · [GF-446](#gf-446)
+
+<a id="gf-445"></a>
+
+### GF-445 · Exact base-six gap dictionary, cross-level quintic map and terminal digit changes for α₃,₅
+
+**Evidence:** Written proof
+
+For α<sub>3,5</sub> in base 6 at level *k* ≥ 2 with *q* = 5<sup>*k*</sup> and gap length *g*<sub>*k*</sub> = *q* − *s*<sub>*k*</sub>, the truncation numerator satisfies *A*<sub>*k*</sub> ≡ (5<sup>*k*</sup> − 1)/4 (mod 5<sup>*k*</sup>) and *A*<sub>*k*</sub> ≡ 1 (mod 3<sup>4*q*/5</sup>), and the entire length-*g*<sub>*k*</sub> gap digit string equals the low *g*<sub>*k*</sub> base-6 digits of ⌊2<sup>*q*</sup>*A*<sub>*k*</sub>/*q*⌋, equivalently ξ<sub>*k*</sub> ≡ (2<sup>*q*</sup> − ρ<sub>*k*</sub>)*q*<sup>−1</sup> (mod 6<sup>*g*<sub>*k*</sub></sup>) with ρ<sub>*k*</sub> ≡ −2<sup>*q*−2</sup> (mod *q*). Across levels, ρ<sub>*k*+1</sub> ≡ ρ<sub>*k*</sub> (mod *q*) and ξ<sub>*k*+1</sub> ≡ ((qξ<sub>*k*</sub> + ρ<sub>*k*</sub>)⁵ − ρ<sub>*k*+1</sub>)(5*q*)<sup>−1</sup> (mod 6<sup>*g*<sub>*k*</sub></sup>). Elementarily (without the Subspace Theorem), any terminal gap suffix of length *M* ending at clearance contains at least ⌈log₃(1 + 2*M*/(3*k*))⌉ − 1 digit changes (sharpened to ⌈log(1 + *M*/log₃*q*)/log(1/(1 − log₆3))⌉ − 1), and a finite mesh reduces the GF-414 moving-prefix simple-normality test to fixed rational cutoffs.
+
+**Scope.** Elementary paper proofs verified by exact integer replays through *k* = 7 (*q* = 78,125). The cross-level quintic is constant mod 2<sup>*g*<sub>*k*</sub></sup> on the matched dyadic fibre and a 3-adic isometry on the unit locus, but does not factor through single-digit histograms. Simple normality of α<sub>3,5</sub> in base 6 remains open.
+
+- **Proof:** [w1-a1-stoneham-residues-sol.md](../notes/phase47/w1-a1-stoneham-residues-sol.md) · [w1-a2-stoneham-analytic-sonnet.md](../notes/phase47/w1-a2-stoneham-analytic-sonnet.md) · [w2-a-stoneham-escalation-opus.md](../notes/phase47/w2-a-stoneham-escalation-opus.md) · [r1-review-a1b-sonnet.md](../notes/phase47/r1-review-a1b-sonnet.md) · [r2-review-a2d-sol.md](../notes/phase47/r2-review-a2d-sol.md) · [r3a-review-w2a-astra.md](../notes/phase47/r3a-review-w2a-astra.md)
+- **Computation:** [phase47_a1_stoneham_residues_sol.py](../scripts/phase47_a1_stoneham_residues_sol.py) · [phase47_a2_stoneham_analytic_sonnet.py](../scripts/phase47_a2_stoneham_analytic_sonnet.py) · [phase47_w2_a_stoneham_opus.py](../scripts/phase47_w2_a_stoneham_opus.py)
+- **Related:** [GF-365](#gf-365) · [GF-414](#gf-414) · [GF-418](#gf-418) · [GF-444](#gf-444) · [GF-446](#gf-446)
 
 ## Localized logarithms and polylogarithms
 
@@ -4926,6 +4963,20 @@ The least positive integer multiplier that can send an L-normal real to K_b is b
 - **Computation:** [phase46_wildcard_sol.py](../scripts/phase46_wildcard_sol.py)
 - **Related:** [GF-358](#gf-358) · [GF-359](#gf-359)
 
+<a id="gf-449"></a>
+
+### GF-449 · 2-adic ruler law, full irrational surjectivity and rational exclusions for GF-432 Lambert frequencies
+
+**Evidence:** Written proof
+
+For binary strict divisibility-chain Lambert sums *x*(**m**) = ∑<sub>*k*≥1</sub>(2<sup>*a*<sub>*k*</sub></sup> − 1)<sup>−1</sup> with *a*₁ = 2 and *a*<sub>*k*+1</sub> = *m*<sub>*k*</sub>*a*<sub>*k*</sub> (*m*<sub>*k*</sub> ≥ 2) from GF-432, the 2-adic integer Ω(**m**) = ∑<sub>*j*≥1</sub>*w*<sub>*j*</sub>∑<sub>*i*=1</sub><sup>*m*<sub>*j*</sub>−1</sup>2<sup>*ia*<sub>*j*</sub></sup> ≡ 4 (mod 16) determines every trailing 1-run length by *t*<sub>*k*</sub>(**m**) = *v*₂(*k* + 1 + Ω(**m**)) with strict lookahead causality. The attained limiting binary 1-frequency set *S* ⊂ (1/2,5/8) satisfies (1/2,5/8) \ ℚ ⊆ *S* ⊊ (1/2,5/8): every irrational in (1/2,5/8) is attained (constructively for computable irrationals such as φ<sup>−1</sup> and 1/√3), giving full Lebesgue measure 1/8 and density in [1/2,5/8]. Moreover, *S* contains the infinite explicit rational family 1/2 + 1/(2*p*₀) − (2*p*+1)/(2*p*₀*m*₃(*p*+1)) over all composite *p*₀,*p* ≥ 4 and *m*₃ ≥ 2, while strictly excluding the three interior rationals 9/16, 7/12, and 19/32.
+
+**Scope.** Paper proof with exact integer and quadratic-field replay. Complete classification of all excluded rationals in ((1/2,5/8) ∩ ℚ) \ *S* remains open; the negative control at *r* = 550 (*U*<sub>2200</sub> < −3/128 on the all-2 chain) shows *U*<sub>4*r*</sub> > 0 does not hold uniformly in *r*.
+
+- **Proof:** [w1-d-transfer-wildcard-neon.md](../notes/phase47/w1-d-transfer-wildcard-neon.md) · [r2-review-a2d-sol.md](../notes/phase47/r2-review-a2d-sol.md)
+- **Computation:** [phase47_d_transfer_wildcard_neon.py](../scripts/phase47_d_transfer_wildcard_neon.py)
+- **Related:** [GF-385](#gf-385) · [GF-432](#gf-432)
+
 ## Rational-orbit certificates
 
 <a id="ac-01"></a>
@@ -6081,6 +6132,22 @@ A change at one digit can affect at most L length-L word starts. Carry absorbers
 - **Proof:** [w1-a-alternative-sonnet.md](../notes/phase46/w1-a-alternative-sonnet.md) · [r4-review-aalt-sol.md](../notes/phase46/r4-review-aalt-sol.md)
 - **Computation:** [phase46_a_alternative_sonnet.py](../scripts/phase46_a_alternative_sonnet.py)
 - **Related:** [GF-364](#gf-364) · [GF-404](#gf-404)
+
+<a id="gf-448"></a>
+
+### GF-448 · Residue-class Bernoulli floor preservation and radix-six transfer for α₃,₅/7 + ∑ 6⁻ʲ!
+
+**Evidence:** Lean + written deduction
+
+For every integer radix *b* ≥ 2, real *x*, modulus *t* ≥ 1, residue class 0 ≤ *a* < *t*, and growing contiguous window family, the set of absolutely continuous masses of weak-* cluster points of the sampled orbit along *n* ≡ *a* (mod *t*) equals the full-orbit set {ac(μ) : μ ∈ *C*(*x*;*b*)}. Consequently, any uniform word-frequency lower bound ρ*b*<sup>−*L*</sup> and upper-cluster mass σ transfer losslessly to every residue class *n* ≡ *a* (mod *t*), with *D*<sup>+</sup><sub>*t*,*a*</sub>(*x*;*b*) ≤ 1 − ρ and *D*<sup>−</sup><sub>*t*,*a*</sub>(*x*;*b*) ≤ 1 − σ. Combining GF-365 (`stoneham_35_radix6`) and GF-181 with this theorem yields, for *y* = α<sub>3,5</sub>/7 + ∑<sub>*j*≥2</sub> 6<sup>−*j*!</sup> in radix 6 and every *t* ≥ 1, 0 ≤ *a* < *t*, *L* ≥ 1, and word *w*, liminf *f*<sub>*w*,*t*,*a*</sub>(*N*;*y*,6) ≥ ρ/6<sup>*L*</sup>, limsup *f*<sub>*w*,*t*,*a*</sub>(*N*;*y*,6) ≥ σ/6<sup>*L*</sup>, *D*<sup>+</sup><sub>*t*,*a*</sub>(*y*;6) ≤ (5/4)log₆2 < 1/2, and *D*<sup>−</sup><sub>*t*,*a*</sub>(*y*;6) ≤ (1/4)log₃2 < 1/6, where ρ = 1 − (5/4)log₆2 and σ = 1 − (1/4)log₃2.
+
+**Scope.** The general residue-class AC-mass invariance theorem is an elementary paper proof via Lebesgue decomposition and Riemann–Lebesgue; the application to *y* combines it with kernel-verified GF-365 (`stoneham_35_radix6` and the simultaneous uniform-in-intervals estimate of `geometric_uniform_component`) and prior project paper proof GF-181. Simple normality itself does not transfer modulo *t*, as shown by 373/9331 = 0.012345̄₆.
+
+- **Lean:** [`stoneham_35_radix6`](../NormalityChecker/CrossRadixStoneham.lean#L930)
+- **Fully qualified:** `NormalityChecker.CrossRadixStoneham.stoneham_35_radix6`
+- **Proof:** [w1-d-transfer-wildcard-neon.md](../notes/phase47/w1-d-transfer-wildcard-neon.md) · [r2-review-a2d-sol.md](../notes/phase47/r2-review-a2d-sol.md)
+- **Computation:** [phase47_d_transfer_wildcard_neon.py](../scripts/phase47_d_transfer_wildcard_neon.py)
+- **Related:** [GF-181](#gf-181) · [GF-365](#gf-365)
 
 ## Classical constant arithmetic
 
@@ -10118,6 +10185,53 @@ For any prime p, nonnegative r,s and u,v ∈ {1,3}, the least-residue coefficien
 - **Computation:** [phase46_fg_partitions_lambert_general_sol.py](../scripts/phase46_fg_partitions_lambert_general_sol.py)
 - **Related:** [GF-03](#gf-03) · [GF-04](#gf-04) · [GF-334](#gf-334)
 
+<a id="gf-442"></a>
+
+### GF-442 · Sharp binary word-coverage threshold for Euler's cube
+
+**Evidence:** Lean + written deduction
+
+Let *U*(*N*) be the largest length *L* such that every binary word of length *L* occurs fully inside the first *N* fractional binary digits of Jacobi's triangular series *S* = ∑<sub>*n*≥0</sub> (−1)<sup>*n*</sup>(2*n*+1)2<sup>−*T*<sub>*n*</sub></sup> (*T*<sub>*n*</sub> = *n*(*n*+1)/2), and let *N*<sub>min</sub>(*L*) be the least *N* with *U*(*N*) ≥ *L*. For every *L* ≥ 5, *T*<sub>2<sup>*L*</sup>−18</sub> − 2 ≤ *N*<sub>min</sub>(*L*) ≤ *T*<sub>2<sup>*L*</sup>−10</sub> − 2, with exact equality *N*<sub>min</sub>(*L*) = *T*<sub>2<sup>*L*</sup>−10</sub> − 2 for every *L* ≥ 6 outside the type-A seam-exceptional lengths (whose counting proportion oscillates between 1/8 and 1/5), and exact values 6, 8, 24, 43, 251, 1483, 7019 for *L* = 1,…,7. For every *N* ≥ 251, with *m* = max{*n* : *T*<sub>*n*</sub> ≤ *N*+2}, ⌊log₂(*m*+10)⌋ ≤ *U*(*N*) ≤ ⌊log₂(*m*+18)⌋ and (1/2)log₂*N* − 1/2 < *U*(*N*) ≤ (1/2)log₂*N* + 1/2 + 18/√*N*. Consequently *U*(*N*)/log₂*N* → 1/2, with limsup(*U*(*N*) − (1/2)log₂*N*) = 1/2 and liminf = −1/2. Via Jacobi's triple-product identity, the same bounds hold for *E*₂³ = ∏<sub>*n*≥1</sub>(1 − 2<sup>−*n*</sup>)³.
+
+**Scope.** All 24 declarations in `NormalityChecker.EulerCubeCoverage` are kernel-verified for Jacobi's triangular series `eulerCubeSum 2` (standard axioms only), including the triangular threshold sandwich, exact small thresholds for *L* = 1..7, type-A seam characterization, explicit bounds for *N* ≥ 251, and *U*(*N*)/log₂*N* → 1/2. Identification of `eulerCubeSum 2` with *E*₂³ uses Jacobi's identity as named external input; attainment of the ±1/2 oscillation limits and the type-A density limits (1/8 and 1/5) are paper proofs.
+
+- **Lean:** [`eulerCube2_coverage_threshold`](../NormalityChecker/EulerCubeCoverage.lean#L1212) · [`eulerCube2_coverage_sharp_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1294) · [`eulerCube2_coverage_rate`](../NormalityChecker/EulerCubeCoverage.lean#L1400) · [`eulerCube2_coverage_log2_bracket`](../NormalityChecker/EulerCubeCoverage.lean#L1241) · [`eulerCube2_coverage_lower_of_not_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1044) · [`eulerCube2_coverage_exact_small`](../NormalityChecker/EulerCubeCoverage.lean#L1170) · [`eulerCube2_hardWord_first`](../NormalityChecker/EulerCubeCoverage.lean#L1005) · [`coversAllWords_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L321)
+- **Fully qualified:** `NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_threshold`, `NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_sharp_bounds`, `NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_rate`, `NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_log2_bracket`, `NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA`, `NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_exact_small`, `NormalityChecker.EulerCubeCoverage.eulerCube2_hardWord_first`, `NormalityChecker.EulerCubeCoverage.coversAllWords_iff_wordAt`
+- **Proof:** [w1-c-euler-cube-coverage-sonnet.md](../notes/phase47/w1-c-euler-cube-coverage-sonnet.md) · [w2-c-euler-general-audit-sol.md](../notes/phase47/w2-c-euler-general-audit-sol.md) · [r4-review-lean-sonnet.md](../notes/phase47/r4-review-lean-sonnet.md)
+- **External inputs:** Jacobi's triple-product identity for E_2³ (DLMF 20.5)
+- **Computation:** [phase47_c_euler_cube_coverage_sonnet.py](../scripts/phase47_c_euler_cube_coverage_sonnet.py) · [phase47_w2_c_euler_general_sol.py](../scripts/phase47_w2_c_euler_general_sol.py)
+- **Related:** [GF-04](#gf-04) · [GF-407](#gf-407) · [GF-443](#gf-443)
+
+<a id="gf-443"></a>
+
+### GF-443 · All-radix and fixed-phase word coverage for Euler's cube
+
+**Evidence:** Written proof
+
+For every integer radix *b* ≥ 2, stride *r* ≥ 1, and starting phase 0 ≤ *a* < *r*, the largest word length *U*<sub>*b*,*r*,*a*</sub>(*N*) fully covered on starts *j* ≡ *a* (mod *r*) within the first *N* base-*b* digits of *E*<sub>*b*</sub>³ satisfies (1/2)log<sub>*b*</sub>*N* − log<sub>*b*</sub>*C*<sub>*b*,*r*</sub> − 1 ≤ *U*<sub>*b*,*r*,*a*</sub>(*N*) ≤ (1/2)log<sub>*b*</sub>*N* + (1/2)log<sub>*b*</sub>(1/*c*<sub>*b*</sub>) for every *N* ≥ 1, with explicit constants *C*<sub>*b*,*r*</sub> and *c*<sub>*b*</sub> (*c*₂ = 1/8, *c*<sub>*b*</sub> = *b*<sup>−5</sup> for *b* ≥ 3), and grouped base-*b*<sup>*r*</sup> coverage satisfies *U*<sup>(*b*<sup>*r*</sup>)</sup>(*N*′) = ⌊*U*<sub>*b*,*r*,0</sub>(*rN*′)/*r*⌋. In base 3 the normalized threshold *N*<sub>min</sub><sup>(3)</sup>(*L*)/3<sup>2*L*</sup> has sharp parity limits 9/32 for even *L* and 81/200 for odd *L*. In base 2 at strides *r* ∈ {2,4}, *N*<sub>min</sub><sup>(2,*r*,*a*)</sup>(*L*) = (1/2)*r*²4<sup>*L*</sup> + *O*<sub>*r*</sub>(*L*²2<sup>*L*</sup>) uniformly across all phases *a*.
+
+**Scope.** Paper proof using Jacobi's identity as external input. The general constants hold for all *N* ≥ 1; the sharp ternary parity limits and binary stride constants hold asymptotically for sufficiently large *L*.
+
+- **Proof:** [w2-c-euler-general-audit-sol.md](../notes/phase47/w2-c-euler-general-audit-sol.md) · [r3b-review-w2c-sonnet.md](../notes/phase47/r3b-review-w2c-sonnet.md)
+- **External inputs:** Jacobi's triple-product identity for E_b³ (DLMF 20.5)
+- **Computation:** [phase47_w2_c_euler_general_sol.py](../scripts/phase47_w2_c_euler_general_sol.py)
+- **Related:** [GF-04](#gf-04) · [GF-407](#gf-407) · [GF-442](#gf-442)
+
+<a id="gf-447"></a>
+
+### GF-447 · Base-four zero residue equivalences, Legendre guard depth and avoiding countermodel for ln 2
+
+**Evidence:** Written proof
+
+Infinite occurrence of base-4 digit 0 in ln 2 (binary 00 at even starts) is equivalent to unbounded visits of the binary Taylor residue {*R*<sub>2*n*</sub>} to [1/32,1/4), to {*R*<sub>2*n*</sub>} ≤ 1/4 infinitely often, to liminf {*R*<sub>2*n*</sub>} < 1/3, and to the same visits by the Legendre residue {4<sup>*n*</sup>*V*<sub>*n*</sub>/*U*<sub>*n*</sub>}. For the Legendre approximants *V*<sub>*m*</sub>/*U*<sub>*m*</sub>, ν₂(*U*<sub>*m*</sub>) = 0, ν₂(*V*<sub>*m*</sub>) = 1 − ⌊log₂*m*⌋, the reduced denominator 2-valuation is max(0,⌊log₂*m*⌋ − 1), the uniform 1/12-grid guard reaches linear depth *m* log₄(5/4) − *O*(log *m*), and under Marcovecchio's irrationality exponent bound the schedule *m* = ⌈3*n*/2⌉ transfers membership in the level-one Cantor gap union *G* = [0,1/3) ∪ [1/2,7/12) ∪ [3/4,5/6) for all large *n*. Conversely, an elementary transcendental model matches any finite set of exact enclosures, has unrestricted irrationality exponent 2, restricted dyadic exponent 1, and matched tail-size and two-box width schedules, yet permanently omits base-4 digit 0.
+
+**Scope.** Paper proof; the *m* = ⌈3*n*/2⌉ guard transfer uses Marcovecchio's published bound μ(ln 2) < 3.57455391 as external input. Base-4 digit recurrence of ln 2 (OB-12) remains open.
+
+- **Proof:** [w1-b-log2-base4-sol.md](../notes/phase47/w1-b-log2-base4-sol.md) · [r1-review-a1b-sonnet.md](../notes/phase47/r1-review-a1b-sonnet.md)
+- **External inputs:** Marcovecchio (2009), irrationality measure bound μ(ln 2) < 3.57455391 (for the m = ⌈3n/2⌉ guard transfer)
+- **Computation:** [phase47_b_log2_base4_sol.py](../scripts/phase47_b_log2_base4_sol.py)
+- **Related:** [GF-87](#gf-87) · [GF-182](#gf-182) · [GF-403](#gf-403) · [GF-404](#gf-404) · [GF-419](#gf-419) · [GF-420](#gf-420)
+
 ## Counterexamples and impossibility results
 
 <a id="ls-08"></a>
@@ -10927,6 +11041,20 @@ In every radix and at every rational θ ∈ [0,1], convergence to θ has a Π⁰
 - **External inputs:** Limit lemma and completeness of finite and coinfinite enumeration index sets
 - **Computation:** [phase46_wildcard_sonnet.py](../scripts/phase46_wildcard_sonnet.py)
 - **Related:** [GF-392](#gf-392) · [GF-438](#gf-438)
+
+<a id="gf-446"></a>
+
+### GF-446 · Matched free-skeleton and logarithmic non-repetition obstructions for the base-six Stoneham gap
+
+**Evidence:** Written proof
+
+For *k* ≥ 2 and 0 ≤ *r*₀ ≤ *g*<sub>*k*</sub>, the 3<sup>*g*<sub>*k*</sub>−*r*₀</sup> level-*k* rational models *A*′<sub>*z*</sub> = *A*<sub>*k*</sub> + 5<sup>*k*</sup>3<sup>*r*₀</sup>*z* match the entire cleared orbit, the last *r*₀ gap digits, *A*<sub>*k*</sub> mod 5<sup>*k*</sup>3<sup>*r*₀</sup>, the 2-adic parity law ξ′ ≡ ξ<sub>*k*</sub> (mod 2<sup>*g*<sub>*k*</sub></sup>), and the digit-mass telescoping identity while realizing every digit skeleton (*c*<sub>*j*</sub>) ∈ {0,1,2}<sup>*g*<sub>*k*</sub>−*r*₀</sup> (*d*<sub>*j*</sub> = *p*<sub>*j*</sub> + 2*c*<sub>*j*</sub>) bijectively. Using binary de Bruijn skeletons produces matched models that omit {4,5}, {0,1}, or {2,3} on the free region [*s*<sub>*k*</sub>,*q*−*r*₀) while satisfying within-gap *R*<sub>max</sub> ≤ ⌈log₂*g*<sub>*k*</sub>⌉ + *r*₀ − 1 = *O*(log *q*) when *r*₀ = *O*(*k*). Similarly, fixed-suffix lifts realize every initial word of width *L* iff 6<sup>*L*</sup> ≤ 3<sup>*e*−*a*</sup>, and uniform 6×6 leading-bin CRT tables admit biased circle-sum digit masses (1/4 vs 1/12).
+
+**Scope.** Level-wise paper barriers. The de Bruijn models obstruct deriving free-region digit positivity or uniform gap frequencies from the matched residue data together with within-gap non-repetition *R*<sub>max</sub> = *O*(log *q*); matching the full cross-clearance repeat exclusion of GF-444 simultaneously remains open. Not a counterexample to base-6 normality of α<sub>3,5</sub>.
+
+- **Proof:** [w1-a1-stoneham-residues-sol.md](../notes/phase47/w1-a1-stoneham-residues-sol.md) · [w1-a2-stoneham-analytic-sonnet.md](../notes/phase47/w1-a2-stoneham-analytic-sonnet.md) · [w2-a-stoneham-escalation-opus.md](../notes/phase47/w2-a-stoneham-escalation-opus.md) · [r1-review-a1b-sonnet.md](../notes/phase47/r1-review-a1b-sonnet.md) · [r2-review-a2d-sol.md](../notes/phase47/r2-review-a2d-sol.md) · [r3a-review-w2a-astra.md](../notes/phase47/r3a-review-w2a-astra.md)
+- **Computation:** [phase47_a1_stoneham_residues_sol.py](../scripts/phase47_a1_stoneham_residues_sol.py) · [phase47_a2_stoneham_analytic_sonnet.py](../scripts/phase47_a2_stoneham_analytic_sonnet.py) · [phase47_w2_a_stoneham_opus.py](../scripts/phase47_w2_a_stoneham_opus.py)
+- **Related:** [GF-414](#gf-414) · [GF-418](#gf-418) · [GF-444](#gf-444) · [GF-445](#gf-445)
 
 ## Manuscripts
 

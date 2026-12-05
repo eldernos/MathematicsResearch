@@ -181,7 +181,7 @@ Every result family has a place in the [curated result index](docs/results.md), 
 | **Classical constant arithmetic** | [50](docs/results.md#cc-01) (CC-01 to CC-50) | 17 | 15 | 16 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
 | **Synthetic expansions and translations** | [24](docs/results.md#sy-01) (SY-01 to SY-24) | 7 | 0 | 17 | 0 | VI, VII, X | [survey](docs/survey.md#iv-designing-the-distribution-through-rational-insertions) |
 | **Arithmetic of discrepancy and unrestricted prime support** | [22](docs/results.md#op-01) (OP-01 to OP-22) | 2 | 1 | 19 | 0 | VII, X | [survey](docs/survey.md#v-arithmetic-operations-and-all-prime-support) |
-| **Arithmetic generating functions and transfer** | [441](docs/results.md#gf-01) (GF-01 to GF-441) | 30 | 115 | 278 | 18 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
+| **Arithmetic generating functions and transfer** | [449](docs/results.md#gf-01) (GF-01 to GF-449) | 30 | 117 | 284 | 18 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
 <!-- END FAMILIES -->
 
 ## Classical targets status

@@ -1056,6 +1056,89 @@ external_analytic_dependencies = ["Yu's π restricted-denominator preprint and K
 remaining_obligations = []
 
 [[result]]
+id = "GF-442"
+headline_statement = "Sharp binary word-coverage threshold for Jacobi's triangular series eulerCubeSum 2 (and E_2³ via Jacobi's identity): T_{2^L−18}−2 ≤ N_min(L) ≤ T_{2^L−10}−2 for L ≥ 5, exact equality outside type-A lengths, exact thresholds 6,8,24,43,251,1483,7019 for L = 1..7, explicit bounds −1/2 < U(N)−(1/2)log₂N ≤ 1/2+18/√N for N ≥ 251, and U(N)/log₂N → 1/2."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_threshold",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_sharp_bounds",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_rate",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_log2_bracket",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_exact_small",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_hardWord_first",
+  "NormalityChecker.EulerCubeCoverage.coversAllWords_iff_wordAt",
+]
+missing_infinite_deductions = ["Formalize ±1/2 limsup/liminf attainment and type-A density limits (1/8 and 1/5)."]
+external_analytic_dependencies = ["Jacobi's triple-product identity for E_2³ (DLMF 20.5)"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-443"
+headline_statement = "Effective word-coverage bounds U_{b,r,a}(N) = (1/2)log_b N + O_{b,r}(1) for E_b³ across every radix b ≥ 2, stride r ≥ 1, and phase a, with sharp ternary parity limits 9/32 (even L) and 81/200 (odd L) and sharp binary stride thresholds (1/2)r²4^L for r ∈ {2,4}."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize general-radix block formula, stride covering bounds, ternary parity limits, and binary stride thresholds."]
+external_analytic_dependencies = ["Jacobi's triple-product identity for E_b³ (DLMF 20.5)"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-444"
+headline_statement = "For α_{3,5} in base 6 and α_{2,3} in bases 20 and 40, no macroscopic digit factor of length ≥ η c^k starting in the pre-clearing gap repeats anywhere up to (Λ_B − η)c^k; hence R_max(k) = o(c^k), repetition exponent → 1, and macroscopic linear-complexity factors are excluded."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize Lemma 1.1, the 3-D plane identity, and conditional reduction from Schlickewei's p-adic Subspace Theorem."]
+external_analytic_dependencies = ["Schlickewei's p-adic Subspace Theorem (dimensions 3 and 2; Adamczewski–Bugeaud 2007, Theorem E)"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-445"
+headline_statement = "Exact base-six gap dictionary ξ_k ≡ (2^q − ρ_k)q⁻¹ (mod 6^{g_k}) with A_k ≡ (5^k−1)/4 (mod 5^k), cross-level quintic map ξ_{k+1} ≡ ((qξ_k+ρ_k)⁵−ρ_{k+1})(5q)⁻¹ (mod 6^{g_k}), finite-mesh cutoff reduction, and elementary terminal digit-change bound C(q−M,q) ≥ ⌈log₃(1+2M/(3k))⌉ − 1 for α_{3,5}."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the 5-adic LTE identity, gap dictionary congruence, cross-level quintic, and elementary terminal run bound."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-446"
+headline_statement = "Matched level-k models A'_z = A_k + 5^k 3^{r_0} z realize all 3^{g−r_0} digit skeletons bijectively; binary de Bruijn skeletons satisfy within-gap R_max = O(log q) while omitting {4,5}, {0,1}, or {2,3}; fixed-suffix lift threshold 6^L ≤ 3^{e−a} and six-bin CRT carry counterexample."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the CRT free-skeleton bijection and de Bruijn within-gap repeat upper bound."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-447"
+headline_statement = "Exact Taylor and Legendre residue equivalences ({R_{2n}} ∈ [1/32,1/4)) for base-4 zero recurrence in ln 2, exact Legendre 2-adic valuation and linear grid-guard depth (with Marcovecchio transfer on m = ⌈3n/2⌉), and an elementary transcendental avoiding countermodel with μ(y) = 2 and μ₂(y) = 1."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the Cantor-gap equivalences, Legendre convolution 2-adic valuation, and measure-deletion countermodel."]
+external_analytic_dependencies = ["Marcovecchio (2009), irrationality measure bound μ(ln 2) < 3.57455391 (for the m = ⌈3n/2⌉ guard transfer)"]
+remaining_obligations = []
+
+[[result]]
+id = "GF-448"
+headline_statement = "Exact invariance of the cluster AC-mass spectrum on fixed residue classes n ≡ a (mod t), transferring uniform word floors ρ b⁻ᴸ and discrepancy bounds D⁺_{t,a} ≤ 1−ρ, D⁻_{t,a} ≤ 1−σ losslessly; applied via GF-365 and GF-181 to y = α_{3,5}/7 + ∑ 6⁻ʲ! in radix 6."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.CrossRadixStoneham.stoneham_35_radix6",
+]
+missing_infinite_deductions = ["Formalize the residue-class Lebesgue-decomposition transfer and GF-181 rational-affine/factorial transfer in Lean."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-449"
+headline_statement = "Exact 2-adic ruler law t_k = v₂(k+1+Ω(m)) (Ω ≡ 4 mod 16), full irrational surjectivity (1/2,5/8) \\ ℚ ⊆ S ⊊ (1/2,5/8), infinite rational fixed-point family, and exact rational exclusions {9/16, 7/12, 19/32} ∩ S = ∅ for GF-432 divisibility-chain Lambert frequencies."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the 2-adic ruler law, two-block covering lemma, rational fixed-point identity, and U_4 enclosure exclusions."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

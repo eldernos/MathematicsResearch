@@ -1,6 +1,32 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 47 EulerCubeCoverage declarations.
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_tail_bound
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_window_code
+#print axioms NormalityChecker.EulerCubeCoverage.wordCode_eq_wordAt
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_mem_Ico
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_digit_one
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_digit
+#print axioms NormalityChecker.EulerCubeCoverage.coversAllWords_iff_wordAt
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_full_coverage_upper
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_upper
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_hardWord_interior
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_hardWord_seam
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_typeA_iff_seam
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_typeA_exclusion
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_hardWord_first
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_lower
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_exact_small
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_covers_iff
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_threshold
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_log2_bracket
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_sharp_bounds
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_bounds
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_bounded_error
+#print axioms NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_rate
+
 -- Phase 45 DiscoveryIntegration declarations and generated equations.
 #print axioms NormalityChecker.DiscoveryIntegration.binaryTransitionIndex
 #print axioms NormalityChecker.DiscoveryIntegration.binary_collective_balance_iff

@@ -1474,7 +1474,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`CrossRadixStoneham.residual_factor`](../NormalityChecker/CrossRadixStoneham.lean#L860) [GF-365](results.md#gf-365) | A coprime divisor of the denominator parameter is contained in its full component away from the observation radix. |
 | [`CrossRadixStoneham.classical_of_coprime_divisor`](../NormalityChecker/CrossRadixStoneham.lean#L897) [GF-365](results.md#gf-365) | The classical bound requires only one nontrivial divisor of `c` coprime to the observation radix. |
 | [`CrossRadixStoneham.stoneham_23`](../NormalityChecker/CrossRadixStoneham.lean#L916) [GF-365](results.md#gf-365) | The binary Stoneham number in every observation radix `5*2^p` with `p≥2`. |
-| [`CrossRadixStoneham.stoneham_35_radix6`](../NormalityChecker/CrossRadixStoneham.lean#L930) [GF-365](results.md#gf-365) | The ternary Stoneham number with parameter five in radix six. |
+| [`CrossRadixStoneham.stoneham_35_radix6`](../NormalityChecker/CrossRadixStoneham.lean#L930) [GF-365](results.md#gf-365) [GF-448](results.md#gf-448) | The ternary Stoneham number with parameter five in radix six. |
 
 ### DyadicMassCells
 

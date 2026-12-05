@@ -8673,6 +8673,92 @@
       ],
       "expansion_ids": [],
       "benchmarks": []
+    },
+    {
+      "id": "BA-216",
+      "kind": "barrier",
+      "label": "Power-error incomplete sums and differencing fail in the Stoneham pre-clearing gap",
+      "registry_ids": [
+        "GF-445",
+        "GF-446"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BF-01"
+      ],
+      "atlas_id": "BA-216",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Non-trivial cancellation of exponential sums on the base-six pre-clearing gap of α₃,₅.",
+      "statement": "On any gap window I = [n₁,n₂) of length M ≤ e₁ = q − n₁, the effective modulus is Q = q·3^(e₁), so M ≤ log₃ Q and every power-error bound ≥ cQ^κ is vacuous for e₁ ≥ C_κ. Positive-shift differencing multiplies the frequency by 6ᵐ − 1 (a 3-adic unit), preserving the 3^(e₁) modulus component when 3 ∤ h. Square-root completion can access the residue of A_k mod 3ʳ only up to depth r_* = 2 log₃ g + O(log log q) = O(k).",
+      "witness_or_bound": "3^M > M² for all M ≥ 1 defeats κ = 1/2 across the entire gap e ≥ 1; numerator 1 gives Re Σ_{n<M} e(6ⁿ/Q) ≥ M/2 for M ≤ log₆ Q − 3.",
+      "bypass_conditions": "Exploit the exact numerator structure A_k ≡ 1 (mod 3^(4q/5)) directly on the base-6 digit string of ⌊2^q/q⌋ rather than generic modulus-power exponential-sum bounds.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-217",
+      "kind": "barrier",
+      "label": "Matched free-skeleton models with logarithmic within-gap repeats omit digit pairs",
+      "registry_ids": [
+        "GF-444",
+        "GF-446"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BF-01"
+      ],
+      "atlas_id": "BA-217",
+      "category": "information_limitation",
+      "target_property": "Free-region digit positivity or uniform gap frequencies for α₃,₅ in base 6.",
+      "statement": "For k ≥ 2 and 0 ≤ r₀ < g_k, the matched family A'_z = A_k + 5^k·3^(r₀)z realizes every skeleton (c_j) ∈ {0,1,2}^(g_k−r₀) bijectively. Choosing binary de Bruijn skeletons yields matched models omitting {4,5}, {0,1}, or {2,3} on the free region [s_k,q−r₀) while satisfying within-gap R_max ≤ ⌈log₂ g_k⌉ + r₀ − 1 = O(log q) for r₀ = O(k). Separately, uniform 6×6 leading-bin CRT tables admit biased circle-sum digit masses.",
+      "witness_or_bound": "Exact bijection on 3^(g_k−r₀) models; binary de Bruijn skeletons DB01/DB12/DB02 achieve within-gap R_max ≤ 14 at k = 7 (g = 30,216, r₀ = 10) while omitting two digits; six-bin counterexample has digit-0 mass 1/4 and digit-1 mass 1/12.",
+      "bypass_conditions": "Use full-depth 3-adic numerator structure A_k ≡ 1 (mod 3^e) or cross-clearance coupling beyond within-gap non-repetition and O(k)-depth residue data.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-218",
+      "kind": "barrier",
+      "label": "Fixed-ε Subspace upper-envelope bounds stop at linear repeat scale in the Stoneham gap",
+      "registry_ids": [
+        "GF-444"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BF-01"
+      ],
+      "atlas_id": "BA-218",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Sublinear repeat-length bounds R_max(k) = o(q) with explicit rate (such as O(q/log q)) in the base-six Stoneham gap.",
+      "statement": "Every admissible primitive vector x' = x/G satisfies H(x') ≥ 2^(n/2) (and raw height H(x) ≥ 2^(s_k) > 6^(0.23q)), so comparing the sufficient upper envelope q·6^(−ℓ) against H(x')^(−ε) for any fixed ε > 0 forces ℓ ≫ εq.",
+      "witness_or_bound": "Primitive height lower bound H(x') ≥ max(3^e, 2^n/G) ≥ 2^(n/2) (using G | L₁ ≠ 0 and |L₁| ≤ 3^e/2).",
+      "bypass_conditions": "Either vary ε → 0 with quantitative control of the exceptional-plane coefficients |a| (not supplied by subspace-count bounds alone) or use arithmetic cancellations beyond the generic envelope.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-219",
+      "kind": "barrier",
+      "label": "Exponent two, restricted dyadic exponent one and matched enclosure widths permit base-four zero omission",
+      "registry_ids": [
+        "GF-447"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-219",
+      "category": "information_limitation",
+      "target_property": "Infinite recurrence of base-four digit 0 (aligned binary 00) in ln 2.",
+      "statement": "Given any finite collection of strict rational enclosures of ln 2, there is an explicitly prescribed transcendental real y in their intersection with μ(y) = 2, ‖2^k y‖ ≥ 1/8 eventually (hence μ₂(y) = 1), and rational approximants matching the exact Taylor/complementary tail sizes and simultaneous two-box widths, whose base-four expansion permanently omits digit 0 after the initial prefix.",
+      "witness_or_bound": "Measure-deletion compact set inside the base-4 {1,2}-Cantor set C removes total fair-measure at most 1/4 + 1/8 < 1 while deleting all q^(−2−1/k) rational balls and all algebraic numbers; binary pairs 01,10 prevent runs longer than 2.",
+      "bypass_conditions": "Prove a location inequality for the fixed rational centers of ln 2 itself, such as unbounded visits of {R_{2n}} or {4^n V_n/U_n} to [1/32,1/4).",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [
