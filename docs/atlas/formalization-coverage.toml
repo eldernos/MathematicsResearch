@@ -1318,6 +1318,77 @@ external_analytic_dependencies = []
 remaining_obligations = ["Determine the exact leading constant in log_c T_{b,c}(L) / b^L."]
 
 [[result]]
+id = "GF-461"
+headline_statement = "Sharp square-root binary digit counts liminf C_e(N)/√N ≥ √(2H) > √2 and limsup ≥ √(8/π) for both binary digits of every real quadratic algebraic integer (including √2 and φ), general doubling-cycle bounds √(κ(q)H), and ternary obstructions."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ClassicalDigitBounds.sqrt_two_binary_zeros_of_dyadic",
+  "NormalityChecker.ClassicalDigitBounds.golden_ratio_binary_zeros_of_dyadic",
+  "NormalityChecker.ClassicalDigitBounds.quadratic_binaryOnes_of_Ridout",
+  "NormalityChecker.ClassicalDigitBounds.ridoutGap_of_dyadic",
+  "NormalityChecker.ClassicalDigitBounds.binaryPairs_pi_over_four",
+  "NormalityChecker.ClassicalDigitBounds.binaryOnes_sqrt_eight_pi_of_pairs",
+  "NormalityChecker.ClassicalDigitBounds.binaryOnes_sqrt_two_of_pairs",
+  "NormalityChecker.ClassicalDigitBounds.quadraticTail_eq_carry",
+  "NormalityChecker.ClassicalDigitBounds.quadraticCarry_parity",
+]
+missing_infinite_deductions = ["Formalize the Fourier-differentiation sharpening √(2H) > √2, the general primitive leading-coefficient doubling-cycle bound √(κ(q)H), the local carry-2 ceiling, and the ternary 02-cycle modular obstruction."]
+external_analytic_dependencies = ["Ridout (1957) restricted-denominator theorem for algebraic irrationals", "Bugeaud–Evertse (2009) digit-change lower bound (for C_{00}+C_{11} only)"]
+remaining_obligations = ["Prove super-√N binary digit counts or positive lower frequency for √2 and φ (OB-01), and prove infinite recurrence of ternary digit 1 (OB-02 / EOP-13)."]
+
+[[result]]
+id = "GF-462"
+headline_statement = "Exact sharp orbit-collapsed low-frequency Fourier digit-occurrence thresholds across bases 3, 4 and 10 (√5 − 2, 2472/15445 ≤ τ_all*(4) ≤ 413/2500, 1/4, √2 − 1, 22/1113), universal frequency-necessity barrier, and nonnormal Stoneham-hybrid separation."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ClassicalDigitBounds.quaternary_zero_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.quaternary_three_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.quaternary_all_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.quaternary_all_of_limsup_one_twenty_fifth",
+  "NormalityChecker.ClassicalDigitBounds.ternary_zero_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.ternary_one_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.ternary_two_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.ternary_all_of_limsup",
+  "NormalityChecker.ClassicalDigitBounds.ternary_tenth_avoids_one",
+  "NormalityChecker.ClassicalDigitBounds.ternary_tenth_fourier",
+  "NormalityChecker.ClassicalDigitBounds.avoiding_fixed_grid",
+  "NormalityChecker.ClassicalDigitBounds.static_digit_zero_obstruction",
+  "NormalityChecker.ClassicalDigitBounds.quaternaryAvoidingAverage_fourier_norm",
+  "NormalityChecker.ClassicalDigitBounds.ternaryAvoidingAverage_fourier",
+  "NormalityChecker.ClassicalDigitBounds.frequently_wordAt_of_positive_liminf",
+]
+missing_infinite_deductions = ["Formalize the single greedy irrational avoiding-orbit realizations for √5 − 2 and √2 − 1, the 81-vertex De Bruijn coboundary bound 2472/15445 ≤ τ_all*(4) ≤ 413/2500, the base-10 threshold 22/1113, and the nonnormal Stoneham-hybrid separation."]
+external_analytic_dependencies = []
+remaining_obligations = ["Verify a low-frequency Fourier threshold strictly below the sharp minimax ceiling on a classical constant such as ln 2, π, e, √2 or φ."]
+
+[[result]]
+id = "GF-463"
+headline_statement = "Anchored Taylor–Legendre cross numerator, sharp crossover depth m_*(k) = ⌈s_k ± ε⌉, explicit rational-phase Fourier transfer error, and sharp log(4/3) entropy budget & binary-normal countermodels for ln 2 = α_{2,3} + R."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the signed Taylor–Legendre cross numerator, Laplace crossover-depth asymptotic, explicit rational-phase Fourier transfer error, entropy budget h(ρ) + h(κ) ≥ log 4, and zero-avoiding countermodels."]
+external_analytic_dependencies = []
+remaining_obligations = ["Prove D_{2n}/32 ≤ A_{2n} mod D_{2n} < D_{2n}/4 infinitely often, or limsup max_{1≤h≤3} |F_h^{rat}(N)| < √5 − 2, or h(ρ) < log(4/3) for R = ln 2 − α_{2,3} (OB-12)."]
+
+[[result]]
+id = "GF-464"
+headline_statement = "All-N binary transition bound T_e(N) ≥ ⌊log₂ N⌋ from GF-183, exact diagonal Padé residue reduction λ(e) = 1 − liminf (log₂ |ρ_N|)/N, and bounded-type/base-4 sharpness barriers for e."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the all-N transition window deduction from GF-183, the Padé residue modular identity and λ(e) reduction, and the folding-constant witness R with T_R(N) = ⌊log₂ N⌋."]
+external_analytic_dependencies = []
+remaining_obligations = ["Prove liminf (log₂ |ρ_N|)/N > 0 for superlogarithmic binary transitions of e, or prove infinite recurrence of any prescribed base-4 digit of e (OB-17)."]
+
+[[result]]
+id = "GF-465"
+headline_statement = "Exact iff BBP hexadecimal window barrier (L(n) ~ 6n/log 16), odd-denominator BBP+Machin gauge persistence ℤ_{(2)}, and Lindemann Chudnovsky rigidity for π."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the exact two-sided BBP tail defect polynomials, iff window characterization 16^L < E_n(u_{n+L} − ℓ_{n+L}), BBP+Machin gauge group ℤ_{(2)}, and Chudnovsky reciprocal rigidity."]
+external_analytic_dependencies = ["Prime number theorem in arithmetic progressions mod 4 (asymptotic length)", "Nair's lcm lower bound (explicit linear length)", "Lindemann's transcendence theorem for π (Chudnovsky rigidity)"]
+remaining_obligations = ["Prove infinitely many hits of {10^n π} ∈ [r_B, r_A) on the GF-104 ordered band for decimal 7s (OB-08), or locate the BBP numerator H_n modulo E_n for hexadecimal digits."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

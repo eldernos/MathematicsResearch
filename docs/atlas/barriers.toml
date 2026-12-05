@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 49"
+status_as_of = "Phase 50"
 category_count = 5
-record_count = 225
+record_count = 230
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -3634,3 +3634,83 @@ bypass_conditions = "For finiteness: prove a uniform upper bound on v_2(q) or a 
 evidence_level = "Lean-supported paper proof"
 lean_scope = "Uses kernel-verified actualLambertSpectrum_eq_lambertSpectrum, blockCarry_causal, blockCarry_odd, and irrational_mem_lambertSpectrum (NormalityChecker.LambertActualDigits and NormalityChecker.LambertDivisibilitySpectrum); odd-denominator attainment, bounded-v_2 finiteness, and all-k stratum finiteness are paper proofs."
 sources = ["notes/phase49/w1-c-bounded-depth-referee-sonnet.md","notes/phase49/r-c-bounded-depth-review-astra.md","notes/phase49/w2-c-lambert-global-sol.md","notes/phase49/r-c-global-review-sonnet.md","scripts/phase49_c_bounded_depth_sonnet.py","scripts/phase49_c_lambert_global_sol.py"]
+
+[[barrier]]
+id = "BA-226"
+name = "Universal frequency-necessity barrier and sharp orbit-collapsed Fourier omission ceilings in bases 3, 4 and b"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-462"]
+expansion_ids = ["EA-01","EA-04"]
+benchmarks = ["BC-08","BC-09","BC-16","BC-01","BC-04"]
+target_property = "Forcing positive lower frequency (or infinite occurrence) of a prescribed radix-b digit via uniform low-frequency exponential-sum bounds max_{h ∈ H} |F_h(N; x)| < τ."
+blocked_mechanism = "Low-frequency Fourier criteria omitting frequency b − 1 (or any nonempty proper subset of {1, …, b − 1} at b = 3, 4), and uniform bounds on {1, …, b − 1} at or above the sharp minimax omission ceilings."
+statement = "For every integer base b ≥ 3, omitting frequency b − 1 drops the digit-0 threshold to zero: τ*(b, 0; {1, …, b − 2}) = 0 (at b = 3, 4 every nonempty proper subset of {1, …, b − 1} yields threshold 0). Even with all frequencies {1, …, b − 1}, explicit digit-avoiding orbits attain exact ceilings: τ*(4, 0; {1, 2, 3}) = √5 − 2, τ_all*(4; {1, 2, 3}) ≤ 413/2500, τ*(3, 1; {1, 2}) = τ_all*(3; {1, 2}) = 1/4 (attained by 1/10), and τ*(3, 0; {1, 2}) = √2 − 1. Moreover, a nonnormal Stoneham-hybrid orbit achieves lim_N max_{1≤h≤3} |F_h(N)| = 0 while remaining nonnormal."
+witness_or_bound = "Exact fixed-grid zero-Fourier static witness in every base b ≥ 3; period-4 rational 1/10 with |F_1| = |F_2| → 1/4 omitting ternary 1; irrational zero-avoiding orbits at √5 − 2 (base 4) and √2 − 1 (base 3); period-4 witness at 413/2500 for base-4 middle digits."
+bypass_conditions = "Supply exponential-sum cancellation simultaneously across ALL frequencies h ∈ {1, …, b − 1} strictly below the sharp minimax ceiling (e.g., < √5 − 2 for base-4 digit 0, < 1/4 for ternary digit 1), or use signed/higher-frequency/non-Fourier arithmetic location data."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker.ClassicalDigitBounds kernel-verifies avoiding_fixed_grid, static_digit_zero_obstruction, ternary_tenth_avoids_one, ternary_tenth_fourier, and the invariant dual averages attaining √5 − 2 and √2 − 1; single greedy avoiding-orbit realizations, the 413/2500 upper bound and the Stoneham-hybrid separation are paper proofs."
+sources = ["notes/phase50/w1-a1-log2-numerator-sol.md","notes/phase50/r-a1-log2-numerator-review-sonnet.md","notes/phase50/w1-e-discovery-transfer-neon.md","notes/phase50/r-e-fourier-review-astra.md","notes/phase50/w2-lean-classical-bounds-sol.md","notes/phase50/r2-lean-review-opus.md","NormalityChecker/ClassicalDigitBounds.lean","scripts/phase50_e_discovery_transfer_neon.py"]
+
+[[barrier]]
+id = "BA-227"
+name = "Translation neutrality and sharp log(4/3) entropy barrier for ln 2 = α₂,₃ + R normal-plus-remainder decompositions"
+category = "information_limitation"
+registry_ids = ["GF-463"]
+expansion_ids = ["EA-01","EA-33"]
+benchmarks = ["BC-09","BC-49"]
+target_property = "Proving infinite recurrence of base-4 digit 0 in ln 2 (OB-12) from a decomposition ln 2 = S + R with S = α₂,₃ base-4 normal."
+blocked_mechanism = "Marginal base-4 normality of S combined with marginal entropy h(ρ) ≥ log(4/3) or marginal base-2 normality of R alone, without joint orbit control between S and R."
+statement = "For any base-4 normal S and any real X = S + R, joint limit measures (ρ, κ) of R and X obey h(ρ) + h(κ) ≥ log 4, forcing base-4 digit 0 in X when h(ρ) < log(4/3), but this threshold is sharp up to ε: for every ε > 0 there is a zero-avoiding y_L with R' = y_L − S having base-4 orbit entropy at most log(4/3) + ε, and explicit and generic binary-normal zero-avoiding countermodels R' = y − S exist. Because S is fixed, rewriting ln 2 = S + R is a translation and yields no digit constraint on ln 2 unless R's base-4 orbit is strictly bounded below log(4/3) entropy (or carries nontrivial joint information with S)."
+witness_or_bound = "Exact entropy threshold log(4/3) ≈ 0.28768, approached to within ε by block-coded zero-avoiding y_L; binary-normal countermodels R' = y − α₂,₃ avoiding base-4 digit 0 in S + R' (95,639 exact checks)."
+bypass_conditions = "Prove either h(ρ) < log(4/3) (or digit bias ≥ 19/20) for the actual base-4 orbit of R = ln 2 − α₂,₃, or establish a nontrivial joint distribution law for ({4^n α₂,₃}, {4^n R})."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase50/w1-a2-log2-decomp-opus.md","notes/phase50/r-a2d-log2-e-review-astra.md","scripts/phase50_a2_log2_decomp_opus.py"]
+
+[[barrier]]
+id = "BA-228"
+name = "Exact iff BBP hexadecimal window barrier and odd-denominator BBP+Machin gauge persistence for π"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-465"]
+expansion_ids = ["EA-04","EA-08","EA-44"]
+benchmarks = ["BC-08","BF-24"]
+target_property = "Proving infinite recurrence of decimal 7s (OB-08) or prescribed hexadecimal digits of π from the BBP and even-Machin head recurrences, denominator lattices and tail windows."
+blocked_mechanism = "BBP exact lattice-window chains on windows of length ≤ L(n), unbounded BBP chains, and simultaneous BBP + even-Machin additive lattice chains."
+statement = "Every real y admits an exact BBP lattice-window chain on [n, n + L] if and only if 16^L < E_n (u_{n+L} − ℓ_{n+L}), with asymptotic length L(n) = (6 + o(1))n / log 16 ≈ 2.164 n (external input: PNT mod 4) and explicit linear length via Nair's bound. Unbounded BBP chains from stage n exist iff y ∈ π + 16^(−n) E_n^(−1)ℤ (union π + ℚ), and pairing BBP with the even-Machin chain leaves the odd-denominator gauge group ℤ_(2) and the full hexadecimal digit-relevant quotient ℚ/ℤ[1/2] intact. Pairing with the reciprocal Chudnovsky chain is rigid via Lindemann's theorem over ℚ(√10005), but its irrational prefactor √10005 excludes a rational-head digit recurrence."
+witness_or_bound = "Exact universal window lengths L(n) = 28, 61, 128, 202, 270, 413, 860, 1285 at n = 16, 32, 64, 96, 128, 200, 400, 600; explicit failing reals y* at L(n) + 1; 286 replayed gauge-shifted chains and 462 translated decimal pairs."
+bypass_conditions = "Supply non-gauge-invariant numerator location modulo E_n for hexadecimal digits, or prove infinitely many hits of {10^n π} ∈ [r_B, r_A) on the GF-104 ordered decimal band."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; asymptotic length uses PNT mod 4, explicit linear length uses Nair's bound, and Chudnovsky rigidity uses Lindemann's theorem as external inputs)"
+sources = ["notes/phase50/w1-c-pi-numerators-sonnet.md","notes/phase50/r-c-pi-review-astra.md","scripts/phase50_c_pi_numerators_sonnet.py"]
+
+[[barrier]]
+id = "BA-229"
+name = "Bounded-type and pure-dyadic optimality of T(N) ≥ ⌊log₂ N⌋ and base-4 transition decoupling for e"
+category = "information_limitation"
+registry_ids = ["GF-464"]
+expansion_ids = ["EA-02","EA-28","EA-30"]
+benchmarks = ["BC-16"]
+target_property = "Proving superlogarithmic binary digit transitions (beyond OB-15) or infinite recurrence of a prescribed base-4 digit (OB-17) for e from bounded-type/pure-dyadic approximation or binary transition rates alone."
+blocked_mechanism = "Pure-dyadic irrationality bounds of GF-183 shape, bounded-type continued-fraction properties, and arbitrary binary transition growth rates (even linear or λ = 0) without base-4 phase alignment."
+statement = "The explicit folding constant R = 2 Σ_{j≥0} (−1)^(j+1) 2^(−2^j) has all continued-fraction partial quotients in {1, 2} (hence irrationality exponent 2 and strictly bounded partial quotients, stronger than e), satisfies the pure-dyadic GF-183 bound, and attains T_R(N) = ⌊log₂ N⌋ identically for every N ≥ 1, proving the all-N logarithmic transition bound for e is sharp within this information class. Furthermore, 2R omits base-4 digits 1 and 2, and shifts of the Kempner number K (as well as linear-transition and λ = 0 models) omit any prescribed base-4 digit."
+witness_or_bound = "Exact identity T_R(N) = ⌊log₂ N⌋ for all N ≥ 1 with partial quotients in {1, 2}; base-4 avoidance witnesses 2R (omits {1, 2}) and K, K/2, 1 − K, 1 − K/2 (each omitting a base-4 digit)."
+bypass_conditions = "For superlogarithmic binary transitions of e, prove liminf (log₂ |ρ_N|)/N > 0 for the diagonal Padé residue ρ_N mod D_k (equivalently λ(e) < 1); for base-4 digits of e, supply aligned base-4 phase control beyond binary transition counts."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase50/w1-d-e-factorial-pade-opus.md","notes/phase50/r-a2d-log2-e-review-astra.md","scripts/phase50_d_e_factorial_pade_opus.py"]
+
+[[barrier]]
+id = "BA-230"
+name = "Local carry-2 binary convolution ceiling and all-modulus ternary 02-cycle modular obstruction for real quadratic irrationals"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-461"]
+expansion_ids = ["EA-10","EA-12","EA-27"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving super-square-root binary digit counts (beyond √N) via local quadratic carry-2 inequalities, or ruling out eventual omission of ternary digit 1 in √2 and φ (OB-02) via finite-modulus congruences."
+blocked_mechanism = "Local carry-2 convolution inequalities for binary digits of quadratic algebraic integers, and finite-modulus congruence exclusions of {0, 2}-only ternary tails."
+statement = "For binary quadratic squaring convolutions, any purely local carry-2 inequality cannot exceed the √N scale because sparse digit supports match the local carry floor; pushing the liminf constant strictly past √2 to √(2H) requires global interval pair-sum Fourier differentiation coupled with Ridout's o(N) gap control, while super-√N counts remain blocked. For ternary digit 1 of √2 and φ, the all-modulus 02-cycle obstruction shows that every finite modulus admits {0, 2}-digit solutions to the quadratic congruence, while periodic {0, 2}-approximation windows satisfy the explicit bound 3^t < (c + 2) 3^n (3^p − 1)^2."
+witness_or_bound = "Explicit carry-2 matching sparse supports on binary quadratic convolutions; all-modulus ternary 02-cycle solutions and period-p bound 3^t < (c + 2) 3^n (3^p − 1)^2."
+bypass_conditions = "For binary digits beyond √N, introduce higher-order/global structure beyond quadratic binary squaring convolutions; for ternary digit 1 (OB-02 / EOP-13), supply an archimedean or global Diophantine exclusion of middle-thirds Cantor tails beyond finite-modulus congruences."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the √2 and √(8/π) quadratic binary-zero implication from Ridout is kernel-verified in NormalityChecker.ClassicalDigitBounds, while these two ceilings are paper proofs)"
+sources = ["notes/phase50/w1-b-quadratics-astra.md","notes/phase50/r-b-quadratics-review-sonnet.md","notes/phase50/w2-b-quadratics-general-astra.md","notes/phase50/r2-b-quadratics-general-review-opus.md","scripts/phase50_b_quadratics_astra.py","scripts/phase50_b2_quadratics_general_astra.py"]

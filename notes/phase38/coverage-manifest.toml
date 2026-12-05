@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 640
+total = 645
 count_representation_synthesis = 178
-count_transfer_tool = 131
+count_transfer_tool = 132
 count_cancellation_rationalization = 72
-count_limitation = 96
-count_target_constant = 158
+count_limitation = 97
+count_target_constant = 161
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3216,3 +3216,28 @@ reason = "Target BF-01 (α₃,₅ in base 6): unconditional syndetic base-6 digi
 id = "GF-460"
 category = "target_constant"
 reason = "Reciprocal Fermat constant and geometric divisibility-chain Lambert sums: exact word first-occurrence endpoint formula, log_c T_{b,c}(L) = Θ_{b,c}(b^L) waiting-time exponent, and 8-bit last binary word 10100000 at digit 2^251."
+
+[[entry]]
+id = "GF-461"
+category = "target_constant"
+reason = "Targets BC-01, BC-04, BF-22 (√2, φ and all real quadratic irrationals): sharp square-root binary digit counts liminf ≥ √(2H) > √2 and limsup ≥ √(8/π) for both digits (Lean-verified √2 and √(8/π) from Ridout in ClassicalDigitBounds), general doubling-cycle bounds √(κ(q)H), and ternary obstructions (BA-230)."
+
+[[entry]]
+id = "GF-462"
+category = "transfer_tool"
+reason = "Exact sharp orbit-collapsed low-frequency Fourier digit-occurrence criteria across bases 3, 4 and 10 (√5 − 2, 2472/15445 ≤ τ_all*(4) ≤ 413/2500, 1/4, √2 − 1, 22/1113), universal frequency-necessity barrier (BA-226), and Lean 4 formalization in ClassicalDigitBounds."
+
+[[entry]]
+id = "GF-463"
+category = "target_constant"
+reason = "Target BC-09 (ln 2, base 4): anchored Taylor–Legendre cross numerator, sharp crossover depth m_*(k), explicit rational-phase Fourier transfer error, and sharp log(4/3) entropy budget & countermodels for ln 2 = α_{2,3} + R (BA-227)."
+
+[[entry]]
+id = "GF-464"
+category = "target_constant"
+reason = "Target BC-16 (e): exact all-N binary transition bound T_e(N) ≥ ⌊log₂ N⌋ from GF-183, diagonal Padé residue reduction λ(e) = 1 − liminf (log₂ |ρ_N|)/N, and bounded-type/base-4 sharpness barriers (BA-229)."
+
+[[entry]]
+id = "GF-465"
+category = "limitation"
+reason = "Target BC-08 (π): exact iff BBP hexadecimal window barrier (L(n) ~ 6n/log 16), odd-denominator BBP+Machin gauge persistence ℤ_{(2)}, and Lindemann Chudnovsky rigidity (BA-228)."

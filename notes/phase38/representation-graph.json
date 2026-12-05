@@ -8886,6 +8886,127 @@
       "witness_or_bound": "Effective budget-1 classification |E^(1)| = 71 (a priori q ≤ 564,480, sharp max q = 36,864); 118 certified exclusions through budget 3 with profile 12/59/31/16 and max denominator 5,308,416; zero odd-denominator exclusions.",
       "bypass_conditions": "For finiteness: prove a uniform upper bound on v_2(q) or a uniform viability budget for all surviving rational states. For infinitude: construct an infinite family of dead rational states with both v_2(q) → ∞ and certificate depth → ∞.",
       "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-226",
+      "kind": "barrier",
+      "label": "Universal frequency-necessity barrier and sharp orbit-collapsed Fourier omission ceilings in bases 3, 4 and b",
+      "registry_ids": [
+        "GF-462"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-04"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BC-09",
+        "BC-16",
+        "BC-01",
+        "BC-04"
+      ],
+      "atlas_id": "BA-226",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Forcing positive lower frequency of a prescribed radix-b digit via uniform low-frequency exponential-sum bounds max_{h ∈ H} |F_h(N; x)| < τ.",
+      "statement": "For every b ≥ 3, τ*(b, 0; {1, …, b − 2}) = 0 (at b = 3, 4 every nonempty proper subset of {1, …, b − 1} yields threshold 0). Even with all frequencies {1, …, b − 1}, explicit digit-avoiding orbits attain τ*(4, 0) = √5 − 2, τ_all*(4) ≤ 413/2500, τ*(3, 1) = τ_all*(3) = 1/4 (attained by 1/10), and τ*(3, 0) = √2 − 1.",
+      "witness_or_bound": "Exact fixed-grid static witness in every base b ≥ 3; 1/10 omitting ternary 1 at 1/4; irrational zero-avoiding orbits at √5 − 2 (base 4) and √2 − 1 (base 3); period-4 witness at 413/2500.",
+      "bypass_conditions": "Supply cancellation across all h ∈ {1, …, b − 1} strictly below the sharp minimax ceiling, or use signed/higher-frequency/non-Fourier arithmetic location data.",
+      "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-227",
+      "kind": "barrier",
+      "label": "Translation neutrality and sharp log(4/3) entropy barrier for ln 2 = α₂,₃ + R normal-plus-remainder decompositions",
+      "registry_ids": [
+        "GF-463"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BC-49"
+      ],
+      "atlas_id": "BA-227",
+      "category": "information_limitation",
+      "target_property": "Proving infinite recurrence of base-4 digit 0 in ln 2 (OB-12) from ln 2 = S + R with S = α₂,₃ base-4 normal.",
+      "statement": "Joint limit measures (ρ, κ) of R and X = S + R obey h(ρ) + h(κ) ≥ log 4, forcing base-4 digit 0 when h(ρ) < log(4/3), but this threshold is sharp up to ε via block-coded zero-avoiders and binary-normal countermodels R' = y − S.",
+      "witness_or_bound": "Sharp entropy threshold log(4/3) approached within ε; binary-normal zero-avoiding countermodels R' = y − α₂,₃.",
+      "bypass_conditions": "Prove h(ρ) < log(4/3) (or digit bias ≥ 19/20) for R = ln 2 − α₂,₃, or establish a nontrivial joint distribution law for ({4^n α₂,₃}, {4^n R}).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-228",
+      "kind": "barrier",
+      "label": "Exact iff BBP hexadecimal window barrier and odd-denominator BBP+Machin gauge persistence for π",
+      "registry_ids": [
+        "GF-465"
+      ],
+      "expansion_ids": [
+        "EA-04",
+        "EA-08",
+        "EA-44"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BF-24"
+      ],
+      "atlas_id": "BA-228",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving infinite recurrence of decimal 7s (OB-08) or prescribed hexadecimal digits of π from BBP and even-Machin head recurrences, denominator lattices and tail windows.",
+      "statement": "Every real y admits an exact BBP lattice-window chain on [n, n + L] iff 16^L < E_n (u_{n+L} − ℓ_{n+L}) (L(n) ~ 6n / log 16 ≈ 2.164 n), unbounded BBP chains exist iff y ∈ π + 16^(−n) E_n^(−1)ℤ (union π + ℚ), and BBP + Machin preserves the odd-denominator gauge ℤ_(2) and hexadecimal quotient ℚ/ℤ[1/2].",
+      "witness_or_bound": "Exact L(n) = 28..1285 at n = 16..600; explicit failing reals at L(n) + 1; 286 gauge-shifted chains and 462 translated decimal pairs.",
+      "bypass_conditions": "Supply non-gauge-invariant numerator location modulo E_n for hexadecimal digits, or prove infinitely many hits of {10^n π} ∈ [r_B, r_A) on the GF-104 ordered band.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-229",
+      "kind": "barrier",
+      "label": "Bounded-type and pure-dyadic optimality of T(N) ≥ ⌊log₂ N⌋ and base-4 transition decoupling for e",
+      "registry_ids": [
+        "GF-464"
+      ],
+      "expansion_ids": [
+        "EA-02",
+        "EA-28",
+        "EA-30"
+      ],
+      "benchmarks": [
+        "BC-16"
+      ],
+      "atlas_id": "BA-229",
+      "category": "information_limitation",
+      "target_property": "Proving superlogarithmic binary digit transitions or infinite recurrence of a prescribed base-4 digit for e from bounded-type/pure-dyadic approximation or binary transition rates alone.",
+      "statement": "The folding constant R = 2 Σ (−1)^(j+1) 2^(−2^j) has all partial quotients in {1, 2}, obeys the pure-dyadic GF-183 bound, and attains T_R(N) = ⌊log₂ N⌋ identically; 2R and shifts of the Kempner number K omit prescribed base-4 digits.",
+      "witness_or_bound": "Exact T_R(N) = ⌊log₂ N⌋ for all N ≥ 1; base-4 avoidance witnesses 2R and K, K/2, 1 − K, 1 − K/2.",
+      "bypass_conditions": "Prove liminf (log₂ |ρ_N|)/N > 0 for the diagonal Padé residue ρ_N mod D_k (λ(e) < 1), or supply aligned base-4 phase control.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-230",
+      "kind": "barrier",
+      "label": "Local carry-2 binary convolution ceiling and all-modulus ternary 02-cycle modular obstruction for real quadratic irrationals",
+      "registry_ids": [
+        "GF-461"
+      ],
+      "expansion_ids": [
+        "EA-10",
+        "EA-12",
+        "EA-27"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-230",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving super-square-root binary digit counts via local quadratic carry-2 inequalities, or ruling out eventual omission of ternary digit 1 in √2 and φ (OB-02) via finite-modulus congruences.",
+      "statement": "Local carry-2 inequalities on binary quadratic squaring convolutions stop at √N, and finite-modulus congruences admit {0, 2}-cycle solutions at every modulus for ternary digit 1 of √2 and φ alongside the period-p bound 3^t < (c + 2) 3^n (3^p − 1)^2.",
+      "witness_or_bound": "Sparse binary supports matching the local carry-2 floor; all-modulus ternary 02-cycle solutions and period-p bound 3^t < (c + 2) 3^n (3^p − 1)^2.",
+      "bypass_conditions": "Introduce higher-order/global structure beyond quadratic binary squaring convolutions, or an archimedean/global Diophantine exclusion of middle-thirds Cantor tails beyond finite-modulus congruences.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

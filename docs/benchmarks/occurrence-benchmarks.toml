@@ -7,7 +7,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 46"
+status_as_of = "Phase 50"
 id_prefix = "OB"
 
 [[occurrence]]
@@ -16,20 +16,20 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-14"]
-registry_ids = []
+registry_ids = ["GF-461"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Power: at least c·N^(1/2) occurrences of the digit 1 among the first N binary digits, for a constant c > 0 (Bailey, Borwein, Crandall and Pomerance 2004). The same bound for the digit 0 follows by applying it to 2 − √2, whose binary expansion is the complement."
+strongest_lower_count = "Power: Bailey, Borwein, Crandall and Pomerance (2004) proved at least c·N^(1/2) occurrences of each binary digit; using Ridout (1957) as external input, Vandehey (2017) reached liminf C_1(N)/√N ≥ √2, and GF-461 proves liminf C_e(N)/√N ≥ √(2H) ≈ 1.42774 > √2 (with H = 1 + 1/(4π(π + 1))) and limsup C_e(N)/√N ≥ √(8/π) ≈ 1.59577 for both binary digits e ∈ {0, 1} of every real quadratic algebraic integer (with the implication from Ridout to √2 and √(8/π) kernel-verified for binary zeros of √2 and φ in ClassicalDigitBounds)."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Sublinear waiting time, by Ridout's restricted-denominator theorem (Ridout 1957): for every ε > 0 and all sufficiently large N, each binary digit occurs between positions N + 1 and (1 + ε)N + 1, because a run of one digit of length H after position N would give a rational with denominator dividing 2^N within 2^(−N−H) of the number. Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
 strength_class = "literature"
-source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518; for the waiting time, D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131"
+source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518; D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131; sharpened constants in GF-461"
 evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound is the published input for the count, and Ridout's theorem is the published input for the waiting time. Positive lower frequency is the open Borel-type question."
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound and Ridout's waiting time are published external inputs; GF-461 kernel-verifies the implication from Ridout to √2 and √(8/π) on binary zeros of √2 and φ and proves √(2H) > √2 on paper (priority relative to Dubickas 2019, which was not directly fetched during review, remains undetermined). Positive lower frequency is the open Borel-type question."
 
 [[occurrence]]
 id = "OB-02"
@@ -37,7 +37,7 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-13", "EOP-14"]
-registry_ids = ["GF-410", "GF-428"]
+registry_ids = ["GF-410", "GF-428", "GF-461"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -163,7 +163,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-409"]
+registry_ids = ["GF-403", "GF-409", "GF-465"]
 radix = 10
 target_kind = "every_digit"
 target = "every digit"
@@ -247,7 +247,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-410", "GF-412"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -310,20 +310,20 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = []
+registry_ids = ["GF-183", "GF-464"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e, which the continued fraction of e (Euler 1744) gives."
+strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e (Euler 1744). From the dyadic bound GF-183, GF-464 extracts the explicit all-N lower bound T_e(N) ≥ ⌊log₂ N⌋ for every N ≥ 1 and proves it is sharp for bounded-type and pure-dyadic approximation classes."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
-gap_bounds = "Linear waiting time: the irrationality exponent of e is 2, so for every C > 2 and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of e. Whether a single digit has bounded gaps is open."
+gap_bounds = "Linear waiting time: the irrationality exponent of e is 2, so for every C > 2 and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of e. GF-464 proves binary digits N + 1 through 2N + 2 are never all equal for any N ≥ 0. Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
 strength_class = "literature"
-source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137, written in 1737"
+source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137, written in 1737; explicit all-N form in GF-464"
 evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input, not a repository result. The continued fraction of e has partial quotients bounded linearly in the index and convergent denominators that grow at least as fast as Fibonacci numbers, which gives the exponent 2."
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input; GF-464 sharpens the explicit all-N constant to ⌊log₂ N⌋ from GF-183, reduces superlogarithmic transitions to the diagonal Padé residue exponent λ(e), and establishes bounded-type sharpness via BA-229."
 
 [[occurrence]]
 id = "OB-16"
@@ -352,7 +352,7 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = ["GF-403", "GF-410", "GF-412"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-464"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"

@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3275 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3351 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 627 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4573,6 +4573,89 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ChebyshevPoleApproximation.rounding_integral_error`](../NormalityChecker/ChebyshevPoleApproximation.lean#L94) [CC-44](results.md#cc-44) | Rounding error bound on `[0, 1]`: if `\|Q k - R k\| ≤ 1/2` for all `k < D`, then `\|∑_{k < D} Q k / (k + 1) - ∑_{k < D} R k / (k + 1)\| ≤ (1/2) ∑_{k < D} 1 / (k +… |
 | [`ChebyshevPoleApproximation.chebyshev_pole_master_error`](../NormalityChecker/ChebyshevPoleApproximation.lean#L115) [CC-44](results.md#cc-44) | Master error bound for the single-pole (`1/(1+x)`) rounded Chebyshev-pole approximant: given the exact pole identity `2^e ln 2 + ∫_0^1 R_D = (2^e / T(-1))… |
 | [`ChebyshevPoleApproximation.integral_inv_one_add_eq_log_two`](../NormalityChecker/ChebyshevPoleApproximation.lean#L137) [CC-44](results.md#cc-44) | Exact integral of `1/(1+x)` over `[0, 1]` equals `Real.log 2`. |
+
+### ClassicalDigitBounds
+
+[`NormalityChecker/ClassicalDigitBounds.lean`](../NormalityChecker/ClassicalDigitBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ClassicalDigitBounds.quaternaryOuter_factor`](../NormalityChecker/ClassicalDigitBounds.lean#L79) |  |
+| [`ClassicalDigitBounds.quaternaryOuter_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L93) | On the fundamental phase interval, the polynomial can be positive only below one third. |
+| [`ClassicalDigitBounds.ternaryOuter_factor`](../NormalityChecker/ClassicalDigitBounds.lean#L112) |  |
+| [`ClassicalDigitBounds.ternaryOuter_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L130) |  |
+| [`ClassicalDigitBounds.digitFourier_eq_raw`](../NormalityChecker/ClassicalDigitBounds.lean#L147) |  |
+| [`ClassicalDigitBounds.norm_digitFourier_le_one`](../NormalityChecker/ClassicalDigitBounds.lean#L151) |  |
+| [`ClassicalDigitBounds.digitFourier_radix_shift`](../NormalityChecker/ClassicalDigitBounds.lean#L157) |  |
+| [`ClassicalDigitBounds.digit_interval`](../NormalityChecker/ClassicalDigitBounds.lean#L170) | Membership in the greedy half-open digit interval in scaled coordinates. |
+| [`ClassicalDigitBounds.zero_in_lookahead`](../NormalityChecker/ClassicalDigitBounds.lean#L177) | A phase below the truncated repeating-one expansion has a zero in the next digits. |
+| [`ClassicalDigitBounds.outer_average_le_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L301) | Finite orbit-to-digit transfer. |
+| [`ClassicalDigitBounds.quaternaryOuter_average`](../NormalityChecker/ClassicalDigitBounds.lean#L418) | A uniform prefix bound for the base-four outer polynomial. |
+| [`ClassicalDigitBounds.ternaryOuter_average`](../NormalityChecker/ClassicalDigitBounds.lean#L466) | A uniform prefix bound for the ternary outer polynomial. |
+| [`ClassicalDigitBounds.quaternary_zero_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L512) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ternary_zero_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L530) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.binaryCoefficient_bounds`](../NormalityChecker/ClassicalDigitBounds.lean#L554) |  |
+| [`ClassicalDigitBounds.binaryCoefficient_hasSum`](../NormalityChecker/ClassicalDigitBounds.lean#L573) |  |
+| [`ClassicalDigitBounds.quadraticCarry_parity`](../NormalityChecker/ClassicalDigitBounds.lean#L643) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.quadraticTail_hasSum`](../NormalityChecker/ClassicalDigitBounds.lean#L653) |  |
+| [`ClassicalDigitBounds.quadraticTail_eq_carry`](../NormalityChecker/ClassicalDigitBounds.lean#L691) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.sum_quadraticCarry`](../NormalityChecker/ClassicalDigitBounds.lean#L698) | Exact signed summation. |
+| [`ClassicalDigitBounds.quadraticCarry_ge_two_of_even`](../NormalityChecker/ClassicalDigitBounds.lean#L711) |  |
+| [`ClassicalDigitBounds.right_endpoint_grid_fourier_zero`](../NormalityChecker/ClassicalDigitBounds.lean#L723) | A complete residue grid with the zero residue represented by its right endpoint. |
+| [`ClassicalDigitBounds.avoiding_fixed_grid`](../NormalityChecker/ClassicalDigitBounds.lean#L750) [GF-462](results.md#gf-462) | Each representative of the uniform fixed grid lies in the closed zero-avoiding region. |
+| [`ClassicalDigitBounds.static_digit_obstruction`](../NormalityChecker/ClassicalDigitBounds.lean#L802) | A trigonometric minorant of degree at most b−1 outside the open digit interval has nonpositive constant term. |
+| [`ClassicalDigitBounds.static_digit_zero_obstruction`](../NormalityChecker/ClassicalDigitBounds.lean#L816) [GF-462](results.md#gf-462) | The static minorant obstruction for the zero cylinder. |
+| [`ClassicalDigitBounds.ternaryMiddle_factor`](../NormalityChecker/ClassicalDigitBounds.lean#L872) |  |
+| [`ClassicalDigitBounds.middleR_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L980) |  |
+| [`ClassicalDigitBounds.ternaryMiddle_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L988) |  |
+| [`ClassicalDigitBounds.ternary_one_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L1040) | Finite signed ternary digit-one criterion, retaining the telescoping endpoint error. |
+| [`ClassicalDigitBounds.ternary_one_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1080) [GF-462](results.md#gf-462) | A strict signed Fourier margin gives a positive lower frequency of ternary digit one. |
+| [`ClassicalDigitBounds.digitFourier_neg`](../NormalityChecker/ClassicalDigitBounds.lean#L1110) |  |
+| [`ClassicalDigitBounds.lowFourier_neg`](../NormalityChecker/ClassicalDigitBounds.lean#L1115) |  |
+| [`ClassicalDigitBounds.wordAt_neg_add`](../NormalityChecker/ClassicalDigitBounds.lean#L1119) | A nonintegral scaled phase reflects its greedy digit across the radix midpoint. |
+| [`ClassicalDigitBounds.quaternary_three_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1202) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ternary_two_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1210) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ternary_all_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1220) [GF-462](results.md#gf-462) | The strict unsigned ternary criterion for all three greedy digits. |
+| [`ClassicalDigitBounds.quadraticCarry_positive_of_gap`](../NormalityChecker/ClassicalDigitBounds.lean#L1286) | The pair from the preceding one and a witness one makes the integer carry positive through the initial portion of a zero gap. |
+| [`ClassicalDigitBounds.quaternary_all_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L1500) | The joint base-four prefix bound, using cancellation between modes one and four. |
+| [`ClassicalDigitBounds.quaternary_all_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1561) [GF-462](results.md#gf-462) | Every greedy base-four digit has positive lower frequency under the 5/48 bound. |
+| [`ClassicalDigitBounds.quaternary_all_of_limsup_one_twenty_fifth`](../NormalityChecker/ClassicalDigitBounds.lean#L1578) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.binaryPairs_eq_triangle`](../NormalityChecker/ClassicalDigitBounds.lean#L1599) |  |
+| [`ClassicalDigitBounds.binaryPairs_le_ones_sq`](../NormalityChecker/ClassicalDigitBounds.lean#L1623) |  |
+| [`ClassicalDigitBounds.binaryOnes_sqrt_two_of_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L1637) [GF-461](results.md#gf-461) | On the square-root scale, every constant smaller than √2 holds eventually. |
+| [`ClassicalDigitBounds.sum_quadraticCarry_eq_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L1658) | Signed carry summation with all endpoint terms displayed. |
+| [`ClassicalDigitBounds.binary_complement_of_irrational`](../NormalityChecker/ClassicalDigitBounds.lean#L1664) | On irrational inputs, complementing the binary expansion exchanges the two greedy digits. |
+| [`ClassicalDigitBounds.sqrt_two_complement`](../NormalityChecker/ClassicalDigitBounds.lean#L1686) |  |
+| [`ClassicalDigitBounds.golden_ratio_complement`](../NormalityChecker/ClassicalDigitBounds.lean#L1695) |  |
+| [`ClassicalDigitBounds.sum_positiveCarry_le_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L1808) | The exact cutoff upper bound for the positive parts of the carries. |
+| [`ClassicalDigitBounds.ternary_tenth_avoids_one`](../NormalityChecker/ClassicalDigitBounds.lean#L1952) [GF-462](results.md#gf-462) | The actual greedy ternary orbit of 1/10 omits digit one. |
+| [`ClassicalDigitBounds.ternary_tenth_fourier`](../NormalityChecker/ClassicalDigitBounds.lean#L1972) [GF-462](results.md#gf-462) | The exact two moments of the period-four avoiding orbit, along all prefix lengths. |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_weights`](../NormalityChecker/ClassicalDigitBounds.lean#L2015) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_invariant`](../NormalityChecker/ClassicalDigitBounds.lean#L2025) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_centered`](../NormalityChecker/ClassicalDigitBounds.lean#L2051) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_fourier_norm`](../NormalityChecker/ClassicalDigitBounds.lean#L2118) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_supported`](../NormalityChecker/ClassicalDigitBounds.lean#L2135) |  |
+| [`ClassicalDigitBounds.squareCoefficient_diagonal`](../NormalityChecker/ClassicalDigitBounds.lean#L2143) | Splitting off the diagonal leaves exactly twice the sum of one orientation. |
+| [`ClassicalDigitBounds.squareCoefficient_even_of_no_diagonal`](../NormalityChecker/ClassicalDigitBounds.lean#L2206) | The diagonal is the only possible odd contribution to a square coefficient. |
+| [`ClassicalDigitBounds.quadraticCarry_gap_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2220) | Each sufficiently long zero gap has a carry-positive initial segment of relative length at least 1-ε, conditional on the dyadic gap input. |
+| [`ClassicalDigitBounds.binaryPairs_pi_over_four`](../NormalityChecker/ClassicalDigitBounds.lean#L2347) [GF-461](results.md#gf-461) | A uniform square-root envelope for one counts bounds the ordered convolution by a quarter-disk area. |
+| [`ClassicalDigitBounds.binaryOnes_sqrt_eight_pi_of_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L2446) [GF-461](results.md#gf-461) | Every coefficient below √(8/π) is attained on arbitrarily long prefixes, provided the normalized ordered-pair counts have lower limit at least two. |
+| [`ClassicalDigitBounds.failedCarry_coverage`](../NormalityChecker/ClassicalDigitBounds.lean#L2514) | Long gaps are covered by witnesses, and short gaps cost at most D cuts per one. |
+| [`ClassicalDigitBounds.binaryPairs_lower_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2683) | Quantitative conditional ordered-pair bound, with the prefix and cutoff costs displayed. |
+| [`ClassicalDigitBounds.binaryPairs_eventually_two_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2776) | Conditional parity doubling along all prefixes. |
+| [`ClassicalDigitBounds.quadratic_binaryOnes_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2835) [GF-461](results.md#gf-461) | The two square-root frequency bounds for the binary ones of a monic quadratic root. |
+| [`ClassicalDigitBounds.binaryOnes_complement_eq_zero_count`](../NormalityChecker/ClassicalDigitBounds.lean#L2848) | The one count in the quadratic complement is the repository's greedy zero count. |
+| [`ClassicalDigitBounds.sqrt_two_binary_zeros_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2865) | The dyadic input for the complement of √2 gives both zero-count constants. |
+| [`ClassicalDigitBounds.golden_ratio_binary_zeros_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2881) | The dyadic input for the complement of the golden ratio gives both zero-count constants. |
+| [`ClassicalDigitBounds.ternaryAvoidingAverage_weights`](../NormalityChecker/ClassicalDigitBounds.lean#L2898) |  |
+| [`ClassicalDigitBounds.ternaryAvoidingAverage_invariant`](../NormalityChecker/ClassicalDigitBounds.lean#L2907) |  |
+| [`ClassicalDigitBounds.ternaryAvoidingAverage_fourier`](../NormalityChecker/ClassicalDigitBounds.lean#L2926) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ridoutGap_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3010) [GF-461](results.md#gf-461) | The only use of the dyadic approximation input is to find early witness ones in long gaps. |
+| [`ClassicalDigitBounds.quaternary_zero_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L3066) | All-prefix base-four inequality at every positive boundary allowance. |
+| [`ClassicalDigitBounds.ternary_zero_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L3078) | All-prefix ternary inequality at every positive boundary allowance. |
+| [`ClassicalDigitBounds.sqrt_two_binary_zeros_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3089) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.golden_ratio_binary_zeros_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3097) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.frequently_wordAt_of_positive_liminf`](../NormalityChecker/ClassicalDigitBounds.lean#L3107) [GF-462](results.md#gf-462) | Every positive lower frequency gives arbitrarily late occurrences. |
 
 ### CorrectedNumeratorIncidence
 

@@ -195,3 +195,4 @@ public import NormalityChecker.JacobiTripleProduct
 public import NormalityChecker.LambertDivisibilitySpectrum
 public import NormalityChecker.LambertActualDigits
 public import NormalityChecker.LambertPairSeparation
+public import NormalityChecker.ClassicalDigitBounds
