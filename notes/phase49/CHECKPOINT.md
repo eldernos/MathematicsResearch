@@ -2,7 +2,8 @@
 
 - **Branch:** `research/phase-49-infinite-digit-laws`
 - **Base commit:** `c7fb5f90ad43ece1266f7df5e93fadca1cc603a8` (receipt-only successor to Phase 48 verified research commit `fe205b578969a0dc7b1fb1749f0754317263a1cc`, tree `fba9ff921218bd6fe7e841218d24588076d982de`)
-- **Status:** Integrated locally; syncing to Hail for Lean theorem-index refresh, portal/figure rebuild, and full `scripts/verify.sh` release gate
+- **Verified Phase 49 Research Commit:** `33879f457b5e74ea0b0a9353c6af036456321409` (tree `ca45816bbc7e994b3ea30112519c96f24268b2cc`)
+- **Status:** COMPLETE AND VERIFIED ON HAIL (`notes/phase49/verification.md` recorded as receipt-only successor)
 
 ## Completed & Cross-Provider Audited Lanes
 
