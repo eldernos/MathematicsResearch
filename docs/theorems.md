@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3234 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3275 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 733 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
@@ -3877,6 +3877,33 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`JointArithmeticFrontiers.dyadic_subset_completion`](../NormalityChecker/JointArithmeticFrontiers.lean#L1280) [GF-232](results.md#gf-232) | Every subset of [1,X] can be completed by distinct unused positive terms in (X²,4X²], with a power-of-two reduced denominator for its sum. |
 | [`JointArithmeticFrontiers.quadratic_dyadic_partition`](../NormalityChecker/JointArithmeticFrontiers.lean#L1390) [GF-232](results.md#gf-232) | There is one partition of the positive indices into finite dyadic-sum blocks. |
 
+### LambertActualDigits
+
+[`NormalityChecker/LambertActualDigits.lean`](../NormalityChecker/LambertActualDigits.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertActualDigits.lambertReal_summable`](../NormalityChecker/LambertActualDigits.lean#L95) [GF-455](results.md#gf-455) | The series defining the real Lambert sum is summable. |
+| [`LambertActualDigits.lambertReal_pos_lt_one`](../NormalityChecker/LambertActualDigits.lean#L105) [GF-455](results.md#gf-455) | The Lambert sum lies strictly between zero and one. |
+| [`LambertActualDigits.lambertReal_floor_prefix`](../NormalityChecker/LambertActualDigits.lean#L175) [GF-455](results.md#gf-455) | At every positive chain level the canonical binary prefix is exactly the prescribed word. |
+| [`LambertActualDigits.irrational_lambertReal`](../NormalityChecker/LambertActualDigits.lean#L203) [GF-455](results.md#gf-455) | The approximants with odd denominator prove irrationality of every valid Lambert sum. |
+| [`LambertActualDigits.actual_eq_model`](../NormalityChecker/LambertActualDigits.lean#L285) [GF-455](results.md#gf-455) | Within the first period, the periodic model agrees with the canonical digits. |
+| [`LambertActualDigits.modelBit_period_edits_le`](../NormalityChecker/LambertActualDigits.lean#L501) [GF-455](results.md#gf-455) | At most `i + 1` positions change over one period of the level-`i + 1` model. |
+| [`LambertActualDigits.modelFreq_step_bound`](../NormalityChecker/LambertActualDigits.lean#L581) [GF-455](results.md#gf-455) | Successive periodic frequencies differ by a summable bound, uniformly in the prefix length. |
+| [`LambertActualDigits.actualBit_model_edits_le`](../NormalityChecker/LambertActualDigits.lean#L709) [GF-455](results.md#gf-455) | The tail of the periodic edit costs bounds the error for every actual prefix length. |
+| [`LambertActualDigits.actualFreq_model_error`](../NormalityChecker/LambertActualDigits.lean#L726) [GF-455](results.md#gf-455) | The same uniform bound controls the error in the frequency of ones. |
+| [`LambertActualDigits.actualPairFreq_model_error`](../NormalityChecker/LambertActualDigits.lean#L759) [GF-455](results.md#gf-455) | For every prefix length, the tail edit budget controls the error in cyclic `11` counts. |
+| [`LambertActualDigits.tendsto_lambertReal_digitFreq`](../NormalityChecker/LambertActualDigits.lean#L811) [GF-455](results.md#gf-455) | The canonical binary one-frequency converges through all natural prefix lengths. |
+| [`LambertActualDigits.actualLambertSpectrum_eq_lambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L846) [GF-455](results.md#gf-455) [GF-458](results.md#gf-458) | The actual spectrum agrees with the series spectrum in both directions. |
+| [`LambertActualDigits.irrational_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L855) [GF-455](results.md#gf-455) | Every irrational value in the open spectrum interval is an actual frequency. |
+| [`LambertActualDigits.ten_seventeenths_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L861) [GF-455](results.md#gf-455) | The value ten seventeenths is an actual frequency. |
+| [`LambertActualDigits.three_fifths_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L866) [GF-455](results.md#gf-455) | The value three fifths is an actual frequency. |
+| [`LambertActualDigits.thirteen_twenty_fourths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L871) [GF-455](results.md#gf-455) | Thirteen twenty-fourths is excluded from the actual spectrum. |
+| [`LambertActualDigits.nine_sixteenths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L877) [GF-455](results.md#gf-455) | Nine sixteenths is excluded from the actual spectrum. |
+| [`LambertActualDigits.seven_twelfths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L882) [GF-455](results.md#gf-455) | Seven twelfths is excluded from the actual spectrum. |
+| [`LambertActualDigits.nineteen_thirty_seconds_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L887) [GF-455](results.md#gf-455) | Nineteen thirty-seconds is excluded from the actual spectrum. |
+| [`LambertActualDigits.twenty_nine_forty_eighths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L893) [GF-455](results.md#gf-455) | Twenty-nine forty-eighths is excluded from the actual spectrum. |
+
 ### LambertDivisibilitySpectrum
 
 [`NormalityChecker/LambertDivisibilitySpectrum.lean`](../NormalityChecker/LambertDivisibilitySpectrum.lean)
@@ -3901,11 +3928,11 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertDivisibilitySpectrum.trailingOnes_eleven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L429) | The two possible valuations at index eleven. |
 | [`LambertDivisibilitySpectrum.trailingOnes_ruler`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L462) [GF-449](results.md#gf-449) | At any finite ruler precision past index `k`, the exact valuation is unchanged. |
 | [`LambertDivisibilitySpectrum.omegaPrefix_mod16`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L471) | The finite ruler sum is four modulo sixteen at every cutoff at or after index two. |
-| [`LambertDivisibilitySpectrum.blockCarry_odd`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L482) | Odd blocks have carry one. |
+| [`LambertDivisibilitySpectrum.blockCarry_odd`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L482) [GF-458](results.md#gf-458) | Odd blocks have carry one. |
 | [`LambertDivisibilitySpectrum.blockCarry_mod4_zero`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L488) | Blocks indexed by a multiple of four have carry two, including block zero. |
 | [`LambertDivisibilitySpectrum.blockCarry_even`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L494) | Even blocks have carry at least two. |
 | [`LambertDivisibilitySpectrum.blockCarry_pos`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L503) | Every block has positive carry. |
-| [`LambertDivisibilitySpectrum.blockCarry_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L540) [GF-449](results.md#gf-449) | At each positive block the carry is already fixed before its first multiplier. |
+| [`LambertDivisibilitySpectrum.blockCarry_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L540) [GF-449](results.md#gf-449) [GF-458](results.md#gf-458) | At each positive block the carry is already fixed before its first multiplier. |
 | [`LambertDivisibilitySpectrum.blockCarry_pair_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L548) [GF-449](results.md#gf-449) | The even carry in each pair of blocks is fixed before the odd block begins. |
 | [`LambertDivisibilitySpectrum.freqTerm_summable`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L610) | The frequency correction series is absolutely summable. |
 | [`LambertDivisibilitySpectrum.blockTail_recursion`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L685) | The four-step recursion for the scaled remainder. |
@@ -3917,7 +3944,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertDivisibilitySpectrum.blockTail_four_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L870) [GF-452](results.md#gf-452) | The sharp two-sided enclosure for the first block. |
 | [`LambertDivisibilitySpectrum.lambertFreq_mem_Ioo`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L896) | A valid series frequency lies strictly between one half and five eighths. |
 | [`LambertDivisibilitySpectrum.irrational_two_block_cover`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1139) [GF-449](results.md#gf-449) | Two consecutive blocks of carries one and `c ≥ 2` cover the universal irrational interval. |
-| [`LambertDivisibilitySpectrum.irrational_mem_lambertSpectrum`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1331) [GF-449](results.md#gf-449) | Every irrational point strictly between one half and five eighths is a series frequency. |
+| [`LambertDivisibilitySpectrum.irrational_mem_lambertSpectrum`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1331) [GF-449](results.md#gf-449) [GF-458](results.md#gf-458) | Every irrational point strictly between one half and five eighths is a series frequency. |
 | [`LambertDivisibilitySpectrum.adaptive_fixed_map`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1368) | An arithmetic fixed point, with the adaptive last multiplier `B*c - A`. |
 | [`LambertDivisibilitySpectrum.adaptive_fixed_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1392) [GF-451](results.md#gf-451) | Every admissible initial triple can enter a universal arithmetic fixed point. |
 | [`LambertDivisibilitySpectrum.d23_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1410) [GF-449](results.md#gf-449) | The D2.3 family has unit fixed residuals with composite predecessor of the denominator. |
@@ -3933,6 +3960,34 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LambertDivisibilitySpectrum.blockTail_denominator_descent`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1621) [GF-451](results.md#gf-451) | A rational block tail has a rational successor whose reduced denominator divides its own. |
 | [`LambertDivisibilitySpectrum.universal_fixed_iff`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1648) [GF-451](results.md#gf-451) | On reduced fractions with room for the adaptive multiplier, a fixed block for every carry exists exactly when the composite-factor equation holds. |
 | [`LambertDivisibilitySpectrum.universal_fixed_divisibility_iff`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1704) [GF-451](results.md#gf-451) | The universal fixed-point criterion in terms of divisibility of the reduced denominator's predecessor and the reduced numerator. |
+
+### LambertPairSeparation
+
+[`NormalityChecker/LambertPairSeparation.lean`](../NormalityChecker/LambertPairSeparation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertPairSeparation.cyclicPairCount_step_add`](../NormalityChecker/LambertPairSeparation.lean#L144) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | The next cyclic count plus the pairs erased by the carry equals the repeated count plus the left-neighbor bit. |
+| [`LambertPairSeparation.cyclicPairCount_step`](../NormalityChecker/LambertPairSeparation.lean#L199) [GF-456](results.md#gf-456) | Repetition multiplies the cyclic count. |
+| [`LambertPairSeparation.tendsto_cyclicPairFreq`](../NormalityChecker/LambertPairSeparation.lean#L297) [GF-456](results.md#gf-456) | The cyclic period means converge for every valid chain. |
+| [`LambertPairSeparation.lambertPairFreq_tail_bound`](../NormalityChecker/LambertPairSeparation.lean#L314) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | The exact carry bounds the remaining change by the level index divided by its denominator. |
+| [`LambertPairSeparation.tendsto_lambertReal_pairFreq`](../NormalityChecker/LambertPairSeparation.lean#L371) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | The actual canonical binary 11-frequency converges through all natural prefix lengths. |
+| [`LambertPairSeparation.tendsto_lambertReal_pairPrefixFreq`](../NormalityChecker/LambertPairSeparation.lean#L407) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | Restricting to pairs wholly contained in the prefix gives the same limit. |
+| [`LambertPairSeparation.chainA_valid`](../NormalityChecker/LambertPairSeparation.lean#L494) [GF-456](results.md#gf-456) |  |
+| [`LambertPairSeparation.chainB_valid`](../NormalityChecker/LambertPairSeparation.lean#L496) [GF-456](results.md#gf-456) |  |
+| [`LambertPairSeparation.chains_stem`](../NormalityChecker/LambertPairSeparation.lean#L504) [GF-456](results.md#gf-456) | Both explicit chains start with the multipliers (2, 2, 5). |
+| [`LambertPairSeparation.chainA_block`](../NormalityChecker/LambertPairSeparation.lean#L510) [GF-456](results.md#gf-456) | The adaptive block rule for chain A with the carry from its own level word. |
+| [`LambertPairSeparation.chainB_first_block`](../NormalityChecker/LambertPairSeparation.lean#L520) [GF-456](results.md#gf-456) | The exceptional first block of chain B. |
+| [`LambertPairSeparation.chainB_block`](../NormalityChecker/LambertPairSeparation.lean#L528) [GF-456](results.md#gf-456) | The adaptive rule for all subsequent blocks of chain B. |
+| [`LambertPairSeparation.tendsto_chainA_oneFreq`](../NormalityChecker/LambertPairSeparation.lean#L594) [GF-456](results.md#gf-456) | The actual binary one-frequency of chain A converges through every prefix length. |
+| [`LambertPairSeparation.tendsto_chainB_oneFreq`](../NormalityChecker/LambertPairSeparation.lean#L601) [GF-456](results.md#gf-456) | The actual binary one-frequency of chain B converges through every prefix length. |
+| [`LambertPairSeparation.chainA_level11`](../NormalityChecker/LambertPairSeparation.lean#L723) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain A at level 11. |
+| [`LambertPairSeparation.chainB_level11`](../NormalityChecker/LambertPairSeparation.lean#L727) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain B at level 11. |
+| [`LambertPairSeparation.chainA_level12`](../NormalityChecker/LambertPairSeparation.lean#L731) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain A at level 12. |
+| [`LambertPairSeparation.chainB_level12`](../NormalityChecker/LambertPairSeparation.lean#L735) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain B at level 12. |
+| [`LambertPairSeparation.pairFreq_separation_strong`](../NormalityChecker/LambertPairSeparation.lean#L739) [GF-456](results.md#gf-456) | Stronger rational endpoints for the two distinct limiting pair frequencies. |
+| [`LambertPairSeparation.chain_pair_separation`](../NormalityChecker/LambertPairSeparation.lean#L749) [GF-456](results.md#gf-456) | Both explicit real sums have one-frequency 10/17. |
+| [`LambertPairSeparation.exists_lambert_pair_separation`](../NormalityChecker/LambertPairSeparation.lean#L765) [GF-456](results.md#gf-456) | Two valid real Lambert chains with identical limiting canonical one-frequency and strictly separated limiting canonical overlapping pair frequencies. |
 
 ### MarkedListCapacity
 
