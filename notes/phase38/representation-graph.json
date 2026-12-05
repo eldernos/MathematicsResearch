@@ -8759,6 +8759,90 @@
       "witness_or_bound": "Measure-deletion compact set inside the base-4 {1,2}-Cantor set C removes total fair-measure at most 1/4 + 1/8 < 1 while deleting all q^(−2−1/k) rational balls and all algebraic numbers; binary pairs 01,10 prevent runs longer than 2.",
       "bypass_conditions": "Prove a location inequality for the fixed rational centers of ln 2 itself, such as unbounded visits of {R_{2n}} or {4^n V_n/U_n} to [1/32,1/4).",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-220",
+      "kind": "barrier",
+      "label": "Cross-clearance non-repetition and shallow matched residues permit digit-pair omission in the Stoneham gap",
+      "registry_ids": [
+        "GF-444",
+        "GF-446",
+        "GF-453"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BF-01"
+      ],
+      "atlas_id": "BA-220",
+      "category": "information_limitation",
+      "target_property": "Positive frequency for a prescribed base-six digit on the free pre-clearing gap of α₃,₅.",
+      "statement": "For each omitted pair {0,1}, {2,3}, or {4,5} and any freeze depth 1 ≤ r_k = o(q), deterministic level translates x'_k = α₃,₅ + z_k/3^(q−r_k) (chosen before η) omit the pair on [s_k, q − r_k), match A_k mod q·3^(r_k) and the entire orbit from q − r_k onward (while altering prefix digits before s_k), and satisfy the full GF-444 cross-clearance repeat exclusion elementarily once h = ⌈log₂(q^4)⌉ ≤ ηq/2 and 3^(r_k)(q + 2/5) < 6^(ηq/2). A zero-depth variant omits the pair on all of [s_k, q), and splicing yields a single real preserving [0, s_k) with the same eventual exclusion.",
+      "witness_or_bound": "Descending-exposure probability ≤ 2^(−h) for overlapping copies; exact all-start scan maxima through 5q are (5,5,4), (8,8,8), (9,9,9) at k = 3, 4, 5 (versus 237-digit crossing repeat on Phase 47 DB02 at k = 3).",
+      "bypass_conditions": "Enforce consecutive-level arithmetic compatibility (the exact numerator recurrence across adjacent levels or the GF-445 quintic with unchanged next g_k-digit suffix, which forces z_k = 0).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-221",
+      "kind": "barrier",
+      "label": "Taylor recurrence, lcm denominator lattice and tail windows are satisfied on linear windows by every real and gauge-invariant under ln 2 + Q",
+      "registry_ids": [
+        "GF-447",
+        "GF-454"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "atlas_id": "BA-221",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Infinitely many visits of {R_{2n}} to [1/32, 1/4) (infinite recurrence of base-four digit 0 in ln 2).",
+      "statement": "Every real y (including the BA-219 avoiding countermodel) admits lattice heads satisfying the exact recurrence and both tail windows across any window of length L with 2^(L+1)(n+L+3)^4 ≤ 3·lcm(1..n), hence linear length L = n − 4⌈log₂(2n+3)⌉ for n ≥ 24 via Nair's bound. Unbounded admissible chains are invariant under shifts R_k + 2^(k−n)ρ (ρ ∈ D_n^(−1)ℤ), corresponding to rational translates y = ln 2 + 2^(−n)ρ, which shift {R_k} by a permanently nonzero eventually periodic offset whenever the odd part of denom(ρ) exceeds 1.",
+      "witness_or_bound": "Exact certified window lengths L = 2, 24, 42, 62, 99 at n = 16, 32, 48, 64, 96 across 7 periodic avoiders (791 location checks); 654 phase-class flips versus 1,276 unchanged under gauge shifts.",
+      "bypass_conditions": "Use non-gauge-invariant information pinning the specific numerator of R_{2n} modulo its denominator lcm(1..2n) (for instance a quantitative location bound for ‖2^k · 3 ln 2‖ at the aligned scale).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-222",
+      "kind": "barrier",
+      "label": "Depth-one, first-block 24-divisor and positivity-horizon ceilings for GF-432 Lambert rational exclusions",
+      "registry_ids": [
+        "GF-449",
+        "GF-452"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-222",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving infinitude of excluded rationals in ((1/2, 5/8) ∩ ℚ) \\ S via shallow enclosures, pure stabilized-denominator divisibility, or positive-only global graphs.",
+      "statement": "The depth-1 U_4 enclosure alone excludes exactly 3 rationals (9/16, 7/12, 19/32); first-block D_1 | 24 exclusion forces q ≤ 1872 and yields exactly 12 rationals (all dividing 192); an integer N has every divisor excluded as a stabilized denominator D_* iff N | 24; same-high-interval solo-branch contractions inside (7/12, 5/8) are impossible; and universal positivity U_{4r} > 0 fails sharply at r* = 426 (with attained rational frequencies reaching negative residuals such as U_{1704} = −9/80).",
+      "witness_or_bound": "Exact depth-1 count 3; exact first-block D_1 | 24 bound q ≤ 1872 and count 12; sharp negative witness (5,2,2,...) giving U_{1704} < −11/128 at r* = 426 and attained rational witness giving U_{1704} = −9/80.",
+      "bypass_conditions": "Either construct an explicit infinite family of dead deeper states (with proof of death) or prove a uniform viability budget K plus Lemma S (singular-point finiteness) for finiteness.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-223",
+      "kind": "barrier",
+      "label": "State-merging counterexample for equal (r, a_{4r}, U_{4r}) tuples in GF-432 Lambert trees",
+      "registry_ids": [
+        "GF-452"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-223",
+      "category": "transfer_counterexample",
+      "target_property": "Merging GF-432 rational search states solely by depth r, denominator a_{4r}, and block residual U_{4r}.",
+      "statement": "Two prefixes reaching the exact same depth r, chain denominator a_{4r}, and block residual U_{4r} can induce different future 2-adic ruler carries c_{r'}, causing one prefix to have zero infinite continuations while the other realizes the target frequency.",
+      "witness_or_bound": "At f = 1097/2016, prefixes (2,3,3,2,2,2,2) and (3,2,3,2,2,2,2) share (r = 2, a_8 = 576, U_4 = 33/56, U_8 = 3/7), yet the first has c_2 = 3 (dead: 3/7 ∈ (5/12, 7/16) forbidden) while the second has c_2 = 4 and continues via (2,2,3,2) to universal fixed point U_{12} = 2/7.",
+      "bypass_conditions": "Retain the exact sufficient state tuple Σ_{r,R} = (r, U_{4r}, min(a_{4r}, 4R+4), w_{4r} mod 2^(4R+4)) (or the full (a_{4r}, w_{4r}) for infinite continuations).",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

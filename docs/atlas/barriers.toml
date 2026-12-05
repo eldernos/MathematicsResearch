@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 47"
+status_as_of = "Phase 48"
 category_count = 5
-record_count = 219
+record_count = 223
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -3538,3 +3538,67 @@ bypass_conditions = "Prove a location inequality for the fixed rational centers 
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only)"
 sources = ["notes/phase47/w1-b-log2-base4-sol.md","notes/phase47/r1-review-a1b-sonnet.md"]
+
+[[barrier]]
+id = "BA-220"
+name = "Cross-clearance non-repetition and shallow matched residues permit digit-pair omission in the Stoneham gap"
+category = "information_limitation"
+registry_ids = ["GF-444","GF-446","GF-453"]
+expansion_ids = ["EA-33"]
+benchmarks = ["BF-01"]
+target_property = "Positive frequency for a prescribed base-six digit on the free pre-clearing gap of α₃,₅."
+blocked_mechanism = "Level-wise inference combining shallow matched numerator congruences mod q·3^r, true orbit agreement from q − r onward, the 2-adic parity rule, and the full cross-clearance GF-444 no-macroscopic-repeat conclusion."
+statement = "For each omitted pair {0,1}, {2,3}, or {4,5} and any freeze depth 1 ≤ r_k = o(q), deterministic level translates x'_k = α₃,₅ + z_k/3^(q−r_k) (chosen before η) omit the pair on [s_k, q − r_k), match A_k mod q·3^(r_k) and the entire orbit from q − r_k onward (while altering prefix digits before s_k), and satisfy the full GF-444 cross-clearance repeat exclusion elementarily once h = ⌈log₂(q^4)⌉ ≤ ηq/2 and 3^(r_k)(q + 2/5) < 6^(ηq/2). A zero-depth variant omits the pair on all of [s_k, q), and splicing yields a single real preserving [0, s_k) with the same eventual exclusion."
+witness_or_bound = "Descending-exposure probability ≤ 2^(−h) for overlapping copies; exact all-start scan maxima through 5q are (5,5,4), (8,8,8), (9,9,9) at k = 3, 4, 5 (versus 237-digit crossing repeat on Phase 47 DB02 at k = 3)."
+bypass_conditions = "Enforce consecutive-level arithmetic compatibility (the exact numerator recurrence across adjacent levels or the GF-445 quintic with unchanged next g_k-digit suffix, which forces z_k = 0)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase48/w1-c-stoneham-crossing-astra.md","notes/phase48/r-c-review-stoneham-opus.md","scripts/phase48_c_stoneham_crossing_astra.py"]
+
+[[barrier]]
+id = "BA-221"
+name = "Taylor recurrence, lcm denominator lattice and tail windows are satisfied on linear windows by every real and gauge-invariant under ln 2 + Q"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-447","GF-454"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-09"]
+target_property = "Infinitely many visits of {R_{2n}} to [1/32, 1/4) (infinite recurrence of base-four digit 0 in ln 2)."
+blocked_mechanism = "Proofs using only the exact Taylor head recurrence R_{k+1} = 2R_k + 1/(k+1), membership R_k ∈ lcm(1..k)^(−1)ℤ, and the intersected Taylor/complementary tail windows W_k."
+statement = "Every real y (including the BA-219 avoiding countermodel) admits lattice heads satisfying the exact recurrence and both tail windows across any window of length L with 2^(L+1)(n+L+3)^4 ≤ 3·lcm(1..n), hence linear length L = n − 4⌈log₂(2n+3)⌉ for n ≥ 24 via Nair's bound. Unbounded admissible chains are invariant under shifts R_k + 2^(k−n)ρ (ρ ∈ D_n^(−1)ℤ), corresponding to rational translates y = ln 2 + 2^(−n)ρ, which shift {R_k} by a permanently nonzero eventually periodic offset whenever the odd part of denom(ρ) exceeds 1."
+witness_or_bound = "Exact certified window lengths L = 2, 24, 42, 62, 99 at n = 16, 32, 48, 64, 96 across 7 periodic avoiders (791 location checks); 654 phase-class flips versus 1,276 unchanged under gauge shifts."
+bypass_conditions = "Use non-gauge-invariant information pinning the specific numerator of R_{2n} modulo its denominator lcm(1..2n) (for instance a quantitative location bound for ‖2^k · 3 ln 2‖ at the aligned scale)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only; linear length uses Nair's lcm(1..n) >= 2^n as external input)"
+sources = ["notes/phase48/w1-d-log2-location-sonnet.md","notes/phase48/r-d-review-log2-astra.md","scripts/phase48_d_log2_location_sonnet.py"]
+
+[[barrier]]
+id = "BA-222"
+name = "Depth-one, first-block 24-divisor and positivity-horizon ceilings for GF-432 Lambert rational exclusions"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-449","GF-452"]
+expansion_ids = ["EA-15"]
+benchmarks = []
+target_property = "Proving infinitude of excluded rationals in ((1/2, 5/8) ∩ ℚ) \\ S via shallow enclosures, pure stabilized-denominator divisibility, or positive-only global graphs."
+blocked_mechanism = "First-block U_4 enclosures alone, first-block denom(U_4) | 24 pruning, pure divisor-of-N stabilized-denominator exclusions, same-high-interval solo-branch loops in (7/12, 5/8), and positive-only global search beyond r = 425."
+statement = "The depth-1 U_4 enclosure alone excludes exactly 3 rationals (9/16, 7/12, 19/32); first-block D_1 | 24 exclusion forces q ≤ 1872 and yields exactly 12 rationals (all dividing 192); an integer N has every divisor excluded as a stabilized denominator D_* iff N | 24; same-high-interval solo-branch contractions inside (7/12, 5/8) are impossible; and universal positivity U_{4r} > 0 fails sharply at r* = 426 (with attained rational frequencies reaching negative residuals such as U_{1704} = −9/80)."
+witness_or_bound = "Exact depth-1 count 3; exact first-block D_1 | 24 bound q ≤ 1872 and count 12; sharp negative witness (5,2,2,...) giving U_{1704} < −11/128 at r* = 426 and attained rational witness giving U_{1704} = −9/80."
+bypass_conditions = "Either construct an explicit infinite family of dead deeper states (with proof of death) or prove a uniform viability budget K plus Lemma S (singular-point finiteness) for finiteness."
+evidence_level = "Paper proof"
+lean_scope = "NormalityChecker.LambertDivisibilitySpectrum verifies the U_4, U_8, U_{12} enclosures and exclusions 9/16, 7/12, 19/32, 13/24, 29/48 for lambertFreq; the sharp horizon r* = 426, 24-divisor completeness and q ≤ 1872 first-block barrier are paper proofs."
+sources = ["notes/phase48/w1-b1-lambert-exclusions-opus.md","notes/phase48/w1-b3-lambert-landscape-neon.md","notes/phase48/w2-b-lambert-deep-sonnet.md","notes/phase48/r-b-review-lambert-astra.md","notes/phase48/r-b-inf-review-astra.md"]
+
+[[barrier]]
+id = "BA-223"
+name = "State-merging counterexample for equal (r, a_{4r}, U_{4r}) tuples in GF-432 Lambert trees"
+category = "transfer_counterexample"
+registry_ids = ["GF-452"]
+expansion_ids = ["EA-15"]
+benchmarks = []
+target_property = "Merging GF-432 rational search states solely by depth r, denominator a_{4r}, and block residual U_{4r}."
+blocked_mechanism = "History-free state deduplication ignoring the 2-adic prefix residue w_{4r} mod 2^(4R+4)."
+statement = "Two prefixes reaching the exact same depth r, chain denominator a_{4r}, and block residual U_{4r} can induce different future 2-adic ruler carries c_{r'}, causing one prefix to have zero infinite continuations while the other realizes the target frequency."
+witness_or_bound = "At f = 1097/2016, prefixes (2,3,3,2,2,2,2) and (3,2,3,2,2,2,2) share (r = 2, a_8 = 576, U_4 = 33/56, U_8 = 3/7), yet the first has c_2 = 3 (dead: 3/7 ∈ (5/12, 7/16) forbidden) while the second has c_2 = 4 and continues via (2,2,3,2) to universal fixed point U_{12} = 2/7."
+bypass_conditions = "Retain the exact sufficient state tuple Σ_{r,R} = (r, U_{4r}, min(a_{4r}, 4R+4), w_{4r} mod 2^(4R+4)) (or the full (a_{4r}, w_{4r}) for infinite continuations)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase48/w1-b3-lambert-landscape-neon.md","notes/phase48/r-b-review-lambert-astra.md","scripts/phase48_b3_lambert_landscape_neon.py"]

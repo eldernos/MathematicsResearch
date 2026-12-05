@@ -128,8 +128,8 @@ noncomputable def pentCoeff (m : ℕ) : ℤ :=
     else if h : ∃ k ≥ 1, pentMinus k = m ∨ pentPlus k = m then (-1 : ℤ) ^ h.choose
     else 0
 
-/-- The pentagonal series `1 + ∑_{k ≥ 1} (-1)^k (b^(-k(3k-1)/2) + b^(-k(3k+1)/2))`; equal to
-`E_b = ∏ (1 - b^(-k))` by Euler's pentagonal number theorem, which is not formalized here. -/
+/-- The pentagonal series `1 + ∑_{k ≥ 1} (-1)^k (b^(-k(3k-1)/2) + b^(-k(3k+1)/2))`; proved equal to
+`E_b = ∏ (1 - b^(-k))` in `NormalityChecker.JacobiTripleProduct.eulerProduct_eq_eulerPentagonalSum`. -/
 noncomputable def eulerPentagonalSum (b : ℕ) : ℝ := coeffSeries b pentCoeff
 
 theorem pentCoeff_zero : pentCoeff 0 = 1 := by
@@ -350,8 +350,8 @@ noncomputable def jacobiCubeCoeff (m : ℕ) : ℤ :=
   by classical
   exact if h : ∃ k : ℕ, triNum k = m then (-1 : ℤ) ^ h.choose * (2 * (h.choose : ℤ) + 1) else 0
 
-/-- Jacobi's triangular series `∑_{k ≥ 0} (-1)^k (2k + 1) b^(-k(k+1)/2)`; equal to `E_b³` by
-Jacobi's identity, which is not formalized here. -/
+/-- Jacobi's triangular series `∑_{k ≥ 0} (-1)^k (2k + 1) b^(-k(k+1)/2)`; proved equal to `E_b³` in
+`NormalityChecker.JacobiTripleProduct.eulerProduct_cube_eq_eulerCubeSum`. -/
 noncomputable def eulerCubeSum (b : ℕ) : ℝ := coeffSeries b jacobiCubeCoeff
 
 theorem triNum_index_bound {k M : ℕ} (hm : triNum k ≤ M) : k ≤ Nat.sqrt (2 * M) := by

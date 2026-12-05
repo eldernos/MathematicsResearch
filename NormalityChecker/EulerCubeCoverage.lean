@@ -7,9 +7,11 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! Binary word coverage of Jacobi's triangular series `eulerCubeSum 2`.
-All theorems in this file are kernel-verified statements about the series `eulerCubeSum 2`;
-identification with the cube of Euler's product `E_2³ = ∏_{m ≥ 1} (1 - 2⁻ᵐ)³` uses Jacobi's
-triple-product identity as a named external input (not formalized here, as in `EulerPentagonal`). -/
+
+All theorems in this file are kernel-verified for the series `eulerCubeSum 2`.
+The equality with `E_2³ = (∏_{m ≥ 1} (1 - 2⁻ᵐ))³` and the transferred exact coverage
+theorem `eulerCube2_product_coverage_exact` are kernel-verified in
+`NormalityChecker.JacobiTripleProduct`. -/
 
 @[expose] public section
 
@@ -431,7 +433,7 @@ private theorem pad_power {a : ℕ} (ha : 4 ≤ a) : 2 * a + 7 ≤ 2 ^ a := by
 private theorem padded_block {L t : ℕ} (hL : 8 ≤ L) (ht : 2 * t ≤ L + 1) :
     let g := L / 2 - 1
     let i := (t + 1) * 2 ^ g - 1
-    L + (g + 2) ≤ 2 * i ∧ 2 * i + 1 + 11 ≤ 2 ^ L ∧ (i : ℤ) / 2 ^ g = t := by
+    L + (g + 2) ≤ 2 * i ∧ 2 * i + 1 + 19 ≤ 2 ^ L ∧ (i : ℤ) / 2 ^ g = t := by
   dsimp only
   let a := L / 2
   let g := a - 1
@@ -452,12 +454,22 @@ private theorem padded_block {L t : ℕ} (hL : 8 ≤ L) (ht : 2 * t ≤ L + 1) :
   have hprod : P ≤ (t + 1) * P := by
     simpa only [one_mul] using Nat.mul_le_mul_right P (show 1 ≤ t + 1 by omega)
   have hprodPos : 1 ≤ (t + 1) * P := by exact (by positivity : 0 < P).trans_le hprod
-  have hcap : 2 * ((t + 1) * P) + 12 ≤ (2 * P) * (2 * P) := by
-    have h1 : (2 * P) * (t + 1 + 1) ≤ (2 * P) * (2 * P) :=
-      Nat.mul_le_mul_left _ (by omega)
-    nlinarith
+  have hcap : 2 * ((t + 1) * P) + 18 ≤ 2 ^ L := by
+    by_cases h8 : L = 8
+    · calc
+        _ ≤ 2 * (L + 3) * (L + 1) + 19 := by
+          subst L
+          norm_num [P, g, a] at ht ⊢
+          omega
+        _ ≤ 2 ^ L := by subst L; decide
+    · have hmul : (t + 1) * P ≤ P * P := Nat.mul_le_mul_right _ (by omega)
+      have hsq : 3 * P ≤ P * P := by
+        simpa only [Nat.mul_comm 3 P] using Nat.mul_le_mul_left P (show 3 ≤ P by omega)
+      calc
+        _ ≤ (2 * P) * (2 * P) := by nlinarith
+        _ ≤ 2 ^ L := hP2
   change L + (g + 2) ≤ 2 * ((t + 1) * P - 1) ∧
-    2 * ((t + 1) * P - 1) + 1 + 11 ≤ 2 ^ L ∧
+    2 * ((t + 1) * P - 1) + 1 + 19 ≤ 2 ^ L ∧
     (↑((t + 1) * P - 1) : ℤ) / (2 : ℤ) ^ g = t
   refine ⟨by dsimp [g]; omega, by omega, ?_⟩
   have hZ : (2 : ℤ) ^ g = (P : ℤ) := by simp [P]
@@ -474,9 +486,69 @@ private theorem modulus_value_sub {v L : ℕ} (hv : v < 2 ^ L) :
     ((v : ℤ) - 2 ^ L) % 2 ^ L = v := by
   rw [Int.sub_emod_right, modulus_value hv]
 
-/-- Every length-`L` word occurs by `triNum (2 ^ L - 10) - 2` for `L ≥ 8`. -/
-theorem eulerCube2_full_coverage_upper (L : ℕ) (hL : 8 ≤ L) :
-    CoversAllWords (triNum (2 ^ L - 10) - 2) L := by
+-- A block one index before the deadline leaves at least two digits to spare.
+private theorem coverage_block_margin {M cut n : ℕ} (hcut : 2 * cut + 2 ≤ M)
+    (hn : n + 2 * cut + 1 ≤ M) : triNum n ≤ triNum (M - 2 * cut) - 2 := by
+  have ht := tri_step (M - (2 * cut + 1))
+  rw [show M - (2 * cut + 1) + 1 = M - 2 * cut by omega] at ht
+  have hm := triNum_strictMono.monotone (show n ≤ M - (2 * cut + 1) by omega)
+  omega
+
+-- The seams at offsets 3 and 7 consist of a power-of-two suffix and initial ones.
+private theorem seam_suffix_ones (L s : ℕ) (hL : 8 ≤ L) (hs : s = 2 ∨ s = 3) :
+    let Q := 2 ^ (L - s - 2)
+    L ≤ triNum Q + s ∧ triNum Q + s ≤ triNum (Q + 1) ∧
+      wordCode (eulerCubeSum 2) (triNum Q + s) L = 2 ^ (L - 1) + (2 ^ s - 1) := by
+  let k := L - s - 2
+  let Q := (2 : ℕ) ^ k
+  change L ≤ triNum Q + s ∧ triNum Q + s ≤ triNum (Q + 1) ∧ _
+  have hk : L = k + s + 2 := by dsimp [k]; omega
+  have hk3 : 3 ≤ k := by omega
+  have hQ8 : 8 ≤ Q := Nat.pow_le_pow_right (by decide : 0 < 2) hk3
+  have hQfit : L - s ≤ Q := by
+    by_cases hk4 : 4 ≤ k
+    · have hQ := four_mul_le_pow hk4
+      change 4 * k ≤ Q at hQ
+      omega
+    · have hk' : k = 3 := by omega
+      omega
+  have hQeven : Q % 2 = 0 := by
+    dsimp [Q]
+    rw [show k = k - 1 + 1 by omega, pow_succ]
+    omega
+  have hlo := block_end_window Q (L - s) (by omega) hQfit
+  have hmod : (2 : ℤ) ^ (L - s) = 4 * (Q : ℤ) := by
+    rw [show L - s = k + 2 by omega, pow_add]
+    norm_num [Q, mul_comm]
+  have hrem : (2 * (Q : ℤ)) % 2 ^ (L - s) = 2 * (Q : ℤ) := by
+    rw [hmod]
+    exact Int.emod_eq_of_lt (by positivity) (by omega)
+  rw [block_even hQeven, hrem] at hlo
+  have hpow : 2 * (Q + 1) + 1 ≤ 2 ^ (Q + 1 - s) := by
+    have hbound := four_mul_le_pow (a := Q + 1 - s) (by omega)
+    omega
+  have hhi := odd_start_ones (n := Q + 1) (s := s) (by omega) (by omega) (by omega) hpow
+  rw [Nat.add_sub_cancel] at hhi
+  have he := floor_window_split (eulerCubeSum 2) (triNum Q) (L - s) s
+  rw [hlo, hhi, Nat.sub_add_cancel (by omega : s ≤ L)] at he
+  have hhalf : (2 : ℤ) ^ (L - 1) = 2 ^ s * (2 * (Q : ℤ)) := by
+    rw [show L - 1 = s + (k + 1) by omega, pow_add, pow_succ]
+    simp [Q, mul_comm]
+  have hones : 1 ≤ (2 : ℕ) ^ s := Nat.succ_le_of_lt (by positivity)
+  have hcode : (2 : ℤ) ^ s * (2 * (Q : ℤ)) + (2 ^ s - 1) =
+      ((2 ^ (L - 1) + (2 ^ s - 1) : ℕ) : ℤ) := by
+    rw [Nat.cast_add, Nat.cast_sub hones]
+    push_cast
+    rw [hhalf]
+  refine ⟨by have := tri_ge Q; omega, by rw [tri_step]; omega, ?_⟩
+  rw [wordCode, he, hcode, Int.toNat_natCast]
+
+-- Both bounds use the same regular blocks. The wider central interval needs one extra seam
+-- supplied by the type-A hypothesis and one from the odd block after `2 ^ (L - 5)`.
+private theorem coverage_upper_with_cut (L cut : ℕ) (hL : 8 ≤ L) (hcut : cut = 5 ∨ cut = 9)
+    (hseam : cut = 9 → ∃ J, L ≤ J ∧ J ≤ triNum (2 ^ L - 18) - 2 ∧
+      wordCode (eulerCubeSum 2) J L = 2 ^ (L - 1) - 5) :
+    CoversAllWords (triNum (2 ^ L - 2 * cut) - 2) L := by
   intro v hv
   let k := L - 4
   let P := (2 : ℕ) ^ k
@@ -488,26 +560,27 @@ theorem eulerCube2_full_coverage_upper (L : ℕ) (hL : 8 ≤ L) :
     change (2 : ℕ) ^ L = 16 * 2 ^ k
     rw [hk, pow_add]
     ring
-  have hMargin : ∀ {n}, n + 11 ≤ M → triNum n ≤ triNum (M - 10) - 2 := by
-    intro n hn
-    have ht := tri_step (M - 11)
-    rw [show M - 11 + 1 = M - 10 by omega] at ht
-    have hm := triNum_strictMono.monotone (show n ≤ M - 11 by omega)
-    omega
+  have hhalf : (2 : ℕ) ^ (L - 1) = 8 * P := by
+    rw [show L - 1 = k + 3 by omega, pow_add]
+    change P * 8 = 8 * P
+    exact Nat.mul_comm _ _
+  have hMargin : ∀ {n}, n + 2 * cut + 1 ≤ M → triNum n ≤ triNum (M - 2 * cut) - 2 :=
+    fun hn => coverage_block_margin (by omega) hn
   have interior (n h : ℕ) (hn : L + h ≤ n)
-      (hcap : n + 11 ≤ M ∨ n = M - 10 ∧ h = 2)
+      (hcap : n + 2 * cut + 1 ≤ M ∨ n ≤ M - 2 * cut ∧ h = 2)
       (hw : (blockCoeff n / (2 ^ h : ℤ)) % (2 ^ L : ℤ) = v) :
-      ∃ J, L ≤ J ∧ J ≤ triNum (M - 10) - 2 ∧ wordCode (eulerCubeSum 2) J L = v := by
+      ∃ J, L ≤ J ∧ J ≤ triNum (M - 2 * cut) - 2 ∧ wordCode (eulerCubeSum 2) J L = v := by
     refine ⟨triNum n - h, ?_, ?_, ?_⟩
     · have := tri_ge n
       omega
-    · rcases hcap with h | ⟨rfl, rfl⟩
+    · rcases hcap with h | ⟨hc, rfl⟩
       · exact (Nat.sub_le _ _).trans (hMargin h)
-      · exact le_rfl
+      · exact Nat.sub_le_sub_right (triNum_strictMono.monotone hc) _
     · rw [wordCode, eulerCube2_window_code n L h (by omega) (by omega), hw, Int.toNat_natCast]
   have hv' : v < M := hv
   by_cases hvsmall : 2 * v < L + 2
   · obtain ⟨hfit, hcap, hq⟩ := padded_block hL (t := v) (by omega)
+    have hcap' : 2 * ((v + 1) * 2 ^ (L / 2 - 1) - 1) + 1 + 19 ≤ M := hcap
     apply interior _ _ hfit (Or.inl (by omega))
     rw [block_even_div, hq, modulus_value hv]
   let t := M - 1 - v
@@ -517,13 +590,14 @@ theorem eulerCube2_full_coverage_upper (L : ℕ) (hL : 8 ≤ L) :
   by_cases hvlarge : 2 * t + 1 < L + 2
   · obtain ⟨hfit, hcap, hq⟩ := padded_block hL (t := t) (by omega)
     let i := (t + 1) * 2 ^ (L / 2 - 1) - 1
-    apply interior (2 * i + 1) (L / 2 - 1 + 2) (Nat.le_succ_of_le hfit) (Or.inl hcap)
+    have hcap' : 2 * i + 1 + 19 ≤ M := hcap
+    apply interior (2 * i + 1) (L / 2 - 1 + 2) (Nat.le_succ_of_le hfit) (Or.inl (by omega))
     rw [block_odd_div, hq, show -(t : ℤ) - 1 = v - 2 ^ L by omega, modulus_value_sub hv]
-  by_cases hvlow : v + 5 ≤ 8 * P
-  · refine interior (2 * v) 2 (by omega) (by omega) ?_
+  by_cases hvlow : v + cut ≤ 8 * P
+  · refine interior (2 * v) 2 (by omega) (Or.inr ⟨by omega, rfl⟩) ?_
     have hq : blockCoeff (2 * v) / (2 : ℤ) ^ 2 = v := by simpa using block_even_div v 0
     rw [hq, modulus_value hv]
-  by_cases hvhigh : 8 * P + 5 ≤ v
+  by_cases hvhigh : 8 * P + cut ≤ v
   · refine interior (2 * t + 1) 2 (by omega) (Or.inl (by omega)) ?_
     have hq : blockCoeff (2 * t + 1) / (2 : ℤ) ^ 2 = -(t : ℤ) - 1 := by
       simpa using block_odd_div t 0
@@ -532,17 +606,18 @@ theorem eulerCube2_full_coverage_upper (L : ℕ) (hL : 8 ≤ L) :
   · refine interior v 1 (by omega) (Or.inl (by omega)) ?_
     rw [block_even hveven, show (2 : ℤ) ^ 1 = 2 by decide,
       show (2 * (v : ℤ)) / 2 = v by omega, modulus_value hv]
-  have hcases : v = 8 * P - 3 ∨ v = 8 * P + 1 ∨ v = 8 * P - 1 ∨ v = 8 * P + 3 := by
+  by_cases hvone : v % 4 = 1
+  · have hn : 2 * (t / 2) = t := by omega
+    refine interior (t / 2) 0 (by omega) (Or.inl (by omega)) ?_
+    rw [block_odd (by omega), pow_zero, Int.ediv_one]
+    have hnZ : 2 * (↑(t / 2) : ℤ) = t := by exact_mod_cast hn
+    rw [show -(2 * (↑(t / 2) : ℤ) + 1) = (v : ℤ) - 2 ^ L by omega, modulus_value_sub hv]
+  have hcases : v = 8 * P - 5 ∨ v = 8 * P - 1 ∨ v = 8 * P + 3 ∨ v = 8 * P + 7 := by
+    clear hseam
     omega
   rcases hcases with h | h | h | h
-  · refine interior (4 * P + 1) 0 (by omega) (Or.inl (by omega)) ?_
-    rw [block_odd (by omega), pow_zero, Int.ediv_one]
-    have hMZ : (2 : ℤ) ^ L = 16 * (P : ℤ) := by exact_mod_cast hM
-    rw [show -(2 * (↑(4 * P + 1) : ℤ) + 1) = (v : ℤ) - 2 ^ L by omega, modulus_value_sub hv]
-  · refine interior (4 * P - 1) 0 (by omega) (Or.inl (by omega)) ?_
-    rw [block_odd (by omega), pow_zero, Int.ediv_one]
-    have hMZ : (2 : ℤ) ^ L = 16 * (P : ℤ) := by exact_mod_cast hM
-    rw [show -(2 * (↑(4 * P - 1) : ℤ) + 1) = (v : ℤ) - 2 ^ L by omega, modulus_value_sub hv]
+  · have hcut9 : cut = 9 := by clear hseam; omega
+    simpa [hcut9, hhalf, h, M] using hseam hcut9
   · -- The last digit of even block `2L` followed by `L - 1` initial ones.
     have hlo := block_end_window (2 * L) 1 (by omega) (by omega)
     rw [block_even (by omega), show (2 : ℤ) ^ 1 = 2 by decide] at hlo
@@ -563,43 +638,27 @@ theorem eulerCube2_full_coverage_upper (L : ℕ) (hL : 8 ≤ L) :
         (hMargin (by omega))
     · have he := floor_window_split (eulerCubeSum 2) (triNum (2 * L)) 1 (L - 1)
       rw [pow_one, hlo, hhi, mul_zero, zero_add, show 1 + (L - 1) = L by omega] at he
-      have hp : (2 : ℤ) ^ (L - 1) = 8 * (P : ℤ) := by
-        rw [show L - 1 = k + 3 by omega, pow_add]
-        norm_num [P, mul_comm]
+      have hp : (2 : ℤ) ^ (L - 1) = 8 * (P : ℤ) := by exact_mod_cast hhalf
       have hvZ : (v : ℤ) = 8 * (P : ℤ) - 1 := by omega
       rw [wordCode, he, hp, ← hvZ, Int.toNat_natCast]
-  · -- A suffix from even block `P` followed by two initial ones.
-    have hlo := block_end_window P (L - 2) (by omega) (by omega)
-    rw [block_even (show P % 2 = 0 by
-      dsimp [P]
-      rw [show k = k - 1 + 1 by omega, pow_succ]
-      omega)] at hlo
-    have hp : (2 : ℤ) ^ (L - 2) = 4 * (P : ℤ) := by
-      rw [show L - 2 = k + 2 by omega, pow_add]
-      norm_num [P, mul_comm]
-    have hlo' : (2 * (P : ℤ)) % 2 ^ (L - 2) = 2 * (P : ℤ) := by
-      rw [hp]
-      exact Int.emod_eq_of_lt (by positivity) (by omega)
-    rw [hlo'] at hlo
-    have hsmall := four_mul_le_pow (a := P - 1) (by omega)
-    have hpow : 2 * (P + 1) + 1 ≤ 2 ^ (P + 1 - 2) := by
-      rw [show P + 1 - 2 = P - 1 by omega]
-      omega
-    have hhi := odd_start_ones (n := P + 1) (s := 2)
-      (by omega) (by omega) (by
-        dsimp [P]
-        rw [show k = k - 1 + 1 by omega, pow_succ]
-        omega) hpow
-    rw [Nat.add_sub_cancel] at hhi
-    have hj := tri_step P
-    refine ⟨triNum P + 2, ?_, ?_, ?_⟩
-    · have := tri_ge P
-      omega
-    · exact (show triNum P + 2 ≤ triNum (P + 1) by omega).trans (hMargin (by omega))
-    · have he := floor_window_split (eulerCubeSum 2) (triNum P) (L - 2) 2
-      rw [hlo, hhi, Nat.sub_add_cancel (by omega : 2 ≤ L)] at he
-      have hev : (2 : ℤ) ^ 2 * (2 * (P : ℤ)) + (2 ^ 2 - 1) = v := by omega
-      rw [wordCode, he, hev, Int.toNat_natCast]
+  · obtain ⟨hj, hjn, hw⟩ := seam_suffix_ones L 2 hL (Or.inl rfl)
+    change triNum P + 2 ≤ triNum (P + 1) at hjn
+    refine ⟨_, hj, hjn.trans (hMargin (by omega)), ?_⟩
+    simpa [hhalf, h] using hw
+  · let Q := (2 : ℕ) ^ (L - 5)
+    have hQ : P = 2 * Q := by
+      change (2 : ℕ) ^ k = 2 * 2 ^ (L - 5)
+      rw [show k = L - 5 + 1 by omega, pow_succ']
+    obtain ⟨hj, hjn, hw⟩ := seam_suffix_ones L 3 hL (Or.inr rfl)
+    change triNum Q + 3 ≤ triNum (Q + 1) at hjn
+    refine ⟨_, hj, hjn.trans (hMargin (by omega)), ?_⟩
+    simpa [hhalf, h] using hw
+
+/-- Every length-`L` word occurs by `triNum (2 ^ L - 10) - 2` for `L ≥ 8`. -/
+theorem eulerCube2_full_coverage_upper (L : ℕ) (hL : 8 ≤ L) :
+    CoversAllWords (triNum (2 ^ L - 10) - 2) L :=
+  coverage_upper_with_cut L 5 hL (Or.inl rfl) (by omega)
+
 
 -- Witness positions ordered by word code. Each entry is checked against the exact integer
 -- floor at the relevant block end.
@@ -958,6 +1017,32 @@ theorem eulerCube2_typeA_iff_seam (L r : ℕ) (hL : 6 ≤ L) (hr : r = 2 ∨ r =
     obtain ⟨ho, rfl, hq⟩ := (eulerCube2_hardWord_seam L r n s hL hr hs hsn hsL hJ).mp hw
     exact ⟨n, ho, hsn, hq⟩
 
+private theorem typeA_two_witness_bound {L n : ℕ} (hL : 5 ≤ L)
+    (hn : L - 1 ≤ n) (hq : 2 * n / 2 ^ (n - (L - 1)) = 4) : n ≤ 2 * L - 2 := by
+  by_contra h
+  have hp := four_mul_le_pow (a := n - (L - 1)) (by omega)
+  have hmul : 4 * 2 ^ (n - (L - 1)) ≤ 2 * n :=
+    (Nat.le_div_iff_mul_le (by positivity)).mp hq.ge
+  omega
+
+/-- At a type-A width `L ≥ 8`, all words of `eulerCubeSum 2` occur by
+`triNum (2 ^ L - 18) - 2`. -/
+theorem eulerCube2_coverage_upper_of_typeA (L : ℕ) (hL : 8 ≤ L) (ht : typeA L 2) :
+    CoversAllWords (triNum (2 ^ L - 18) - 2) L := by
+  apply coverage_upper_with_cut L 9 hL (Or.inr rfl)
+  intro _
+  obtain ⟨n, s, hs, hsn, hsL, hJ, hw⟩ :=
+    (eulerCube2_typeA_iff_seam L 2 (by omega) (Or.inl rfl)).mp ht
+  obtain ⟨_, rfl, hq⟩ :=
+    (eulerCube2_hardWord_seam L 2 n s (by omega) (Or.inl rfl) hs hsn hsL hJ).mp hw
+  have hn := typeA_two_witness_bound (by omega : 5 ≤ L) hsn (by simpa using hq)
+  have hM := four_mul_le_pow (a := L) (by omega)
+  have hstep := tri_step (n - 1)
+  rw [show n - 1 + 1 = n by omega] at hstep
+  refine ⟨_, hJ, (show triNum (n - 1) + (L - 1) ≤ triNum n by omega).trans ?_, ?_⟩
+  · exact coverage_block_margin (cut := 9) (by omega) (by omega)
+  · simpa [hardWord, Nat.sub_sub] using hw
+
 private theorem seam_quotient_antitone {L : ℕ} (hL : 2 ≤ L) :
     Antitone (fun j : ℕ => 2 * (L - 1 + j) / 2 ^ j) := by
   apply antitone_nat_of_succ_le
@@ -1154,15 +1239,10 @@ private theorem very_small_omit_verified (L : ℕ) (hL : 1 ≤ L) (hL' : L ≤ 5
         smallWidthLast L := by
   interval_cases L <;> decide +kernel
 
-private theorem no_typeA_six_seven (L : ℕ) (hL : 6 ≤ L) (hL' : L ≤ 7) : ¬ typeA L 2 := by
+/-- The widths five, six, and seven have no type-A seam for the hard word with two terminal ones. -/
+theorem no_typeA_five_to_seven (L : ℕ) (hL : 5 ≤ L) (hL' : L ≤ 7) : ¬ typeA L 2 := by
   rintro ⟨n, ho, hLn, hq⟩
-  have hn : n < 12 := by
-    by_contra h
-    have hpow := four_mul_le_pow (a := n - (L - 1)) (by omega)
-    have hlt : 2 * n < 4 * (2 : ℕ) ^ (n - (L - 1)) := by omega
-    have := (Nat.div_lt_iff_lt_mul (by positivity)).mpr hlt
-    rw [hq] at this
-    omega
+  have hn := typeA_two_witness_bound hL hLn (by simpa using hq)
   interval_cases L <;> interval_cases n <;> norm_num at *
 
 /-- The exact covering thresholds for widths one through seven are
@@ -1183,7 +1263,7 @@ theorem eulerCube2_coverage_exact_small (N L : ℕ) (hL : 1 ≤ L) (hL' : L ≤ 
     · have he : smallWidthThreshold L = triNum (2 ^ L - 10) - 2 := by
         interval_cases L <;> rfl
       exact eulerCube2_coverage_lower_of_not_typeA L (by omega)
-        (no_typeA_six_seven L (by omega) hL') (coverage_mono (by omega) hc)
+        (no_typeA_five_to_seven L (by omega) hL') (coverage_mono (by omega) hc)
   · intro hN
     by_cases h5 : 5 ≤ L
     · have he : smallWidthThreshold L = triNum (2 ^ L - 10) - 2 := by
@@ -1216,6 +1296,108 @@ theorem eulerCube2_coverage_threshold (N L : ℕ) (hL : 5 ≤ L) :
   intro hc
   by_contra h
   exact eulerCube2_coverage_lower L hL (coverage_mono (by omega) hc)
+
+/-- Bounded type-A witness search for the exact coverage formulas. -/
+instance exactCoverageTypeADecidable (L : ℕ) : Decidable (6 ≤ L ∧ typeA L 2) :=
+  if hL : 6 ≤ L then
+    decidable_of_iff
+      (∃ n : Fin (2 * L - 1), n.val % 2 = 1 ∧ L - 1 ≤ n.val ∧
+        2 * n.val / 2 ^ (n.val - (L - 1)) = 4) (by
+      constructor
+      · rintro ⟨n, ho, hn, hq⟩
+        exact ⟨hL, n.val, ho, hn, hq⟩
+      · rintro ⟨_, n, ho, hn, hq⟩
+        have hbound := typeA_two_witness_bound (by omega : 5 ≤ L) hn (by simpa using hq)
+        exact ⟨⟨n, by omega⟩, ho, hn, hq⟩)
+  else isFalse (fun h => hL h.1)
+
+/-- The exact full-coverage deadline in `eulerCubeSum 2` for widths `L ≥ 5`.
+Values for `L < 5` carry no meaning; use `smallWidthThreshold` there (for example
+`exactCoverageThreshold 4 = 19` while the true threshold is `43`). -/
+def exactCoverageThreshold (L : ℕ) : ℕ :=
+  if 6 ≤ L ∧ typeA L 2 then triNum (2 ^ L - 18) - 2 else triNum (2 ^ L - 10) - 2
+
+/-- For widths `L ≥ 5`, the word code still absent from the first `exactCoverageThreshold L - 1`
+digits of `eulerCubeSum 2` (see `eulerCube2_exact_missing_word`; together with
+`eulerCube2_coverage_exact`, its first occurrence is at `exactCoverageThreshold L`).
+Values for `L < 5` carry no meaning. -/
+def exactHardWord (L : ℕ) : ℕ :=
+  if 6 ≤ L ∧ typeA L 2 then 2 ^ (L - 1) - 9 else 2 ^ (L - 1) - 5
+
+private theorem hardWord_omitted_before_first {L r : ℕ} (hL : 6 ≤ L) (hr : r = 2 ∨ r = 3)
+    (hA : ¬ typeA L r) :
+    hardWord L r < 2 ^ L ∧ ∀ j, L ≤ j → j ≤ triNum (2 * hardWord L r) - 2 - 1 →
+      wordCode (eulerCubeSum 2) j L ≠ hardWord L r := by
+  obtain ⟨hM, hP, _, _, hv, _⟩ := hardWord_data hL hr
+  refine ⟨by omega, ?_⟩
+  intro j hj hj' hw
+  have hfirst := (eulerCube2_hardWord_first L r hL hr hA).2.2 j hj hw
+  omega
+
+/-- One digit before full coverage, the indicated word is still missing from `eulerCubeSum 2`. -/
+theorem eulerCube2_exact_missing_word (L : ℕ) (hL : 5 ≤ L) :
+    exactHardWord L < 2 ^ L ∧ ∀ j, L ≤ j → j ≤ exactCoverageThreshold L - 1 →
+      wordCode (eulerCubeSum 2) j L ≠ exactHardWord L := by
+  by_cases h6 : 6 ≤ L
+  · by_cases hA : typeA L 2
+    · have h3 := (eulerCube2_typeA_exclusion L h6).resolve_left (not_not_intro hA)
+      have hr : 3 = 2 ∨ 3 = 3 := Or.inr rfl
+      obtain ⟨hM, _, _, _, hv, _⟩ := hardWord_data h6 hr
+      have hn : 2 * hardWord L 3 = 2 ^ L - 18 := by omega
+      have hw : hardWord L 3 = 2 ^ (L - 1) - 9 := by norm_num [hardWord, Nat.sub_sub]
+      have h := And.intro h6 hA
+      rw [exactHardWord, ite_eq_left h, exactCoverageThreshold, ite_eq_left h, ← hn, ← hw]
+      exact hardWord_omitted_before_first h6 hr h3
+    · have hr : 2 = 2 ∨ 2 = 3 := Or.inl rfl
+      obtain ⟨hM, _, _, _, hv, _⟩ := hardWord_data h6 hr
+      have hn : 2 * hardWord L 2 = 2 ^ L - 10 := by omega
+      have hw : hardWord L 2 = 2 ^ (L - 1) - 5 := by norm_num [hardWord, Nat.sub_sub]
+      have h : ¬ (6 ≤ L ∧ typeA L 2) := fun ha => hA ha.2
+      rw [exactHardWord, ite_eq_right h, exactCoverageThreshold, ite_eq_right h, ← hn, ← hw]
+      exact hardWord_omitted_before_first h6 hr hA
+  · obtain rfl : L = 5 := by omega
+    have ht : exactCoverageThreshold 5 = 251 := by decide
+    have hw : exactHardWord 5 = 11 := by decide
+    rw [ht, hw]
+    refine ⟨by decide, ?_⟩
+    intro j hj hj'
+    rw [wordCode_from_end (n := 22) (by decide) (show j ≤ 253 by omega)]
+    exact very_small_omit_verified 5 (by decide) (by decide) ⟨j, show j < 251 by omega⟩ hj
+
+/-- For every width `L ≥ 5`, all binary words occur in the first `N` digits of
+`eulerCubeSum 2` exactly when `N` reaches the exact coverage threshold. -/
+theorem eulerCube2_coverage_exact (N L : ℕ) (hL : 5 ≤ L) :
+    CoversAllWords N L ↔ exactCoverageThreshold L ≤ N := by
+  constructor
+  · intro hc
+    by_contra hN
+    obtain ⟨hw, hmissing⟩ := eulerCube2_exact_missing_word L hL
+    obtain ⟨j, hj, hjN, hjw⟩ := hc _ hw
+    exact hmissing j hj (by omega) hjw
+  · intro hN
+    apply coverage_mono hN
+    unfold exactCoverageThreshold
+    split_ifs with h
+    · have h8 : 8 ≤ L := by
+        by_contra h8
+        exact no_typeA_five_to_seven L hL (by omega) h.2
+      exact eulerCube2_coverage_upper_of_typeA L h8 h.2
+    · exact eulerCube2_coverage_upper L hL
+
+/-- Exact coverage stated with the zero-based word positions of `wordAt`. -/
+theorem eulerCube2_coverage_exact_iff_wordAt (N L : ℕ) (hL : 5 ≤ L) :
+    (∀ w < 2 ^ L, ∃ n, n + L ≤ N ∧ SimpleNormalityKernel.wordAt 2 L (eulerCubeSum 2) n = w) ↔
+      exactCoverageThreshold L ≤ N :=
+  (coversAllWords_iff_wordAt N L).symm.trans (eulerCube2_coverage_exact N L hL)
+
+/-- Kernel reduction checks the exact deadline and last word at widths five, eight, ten,
+and fifteen. -/
+theorem eulerCube2_exact_controls :
+    (exactCoverageThreshold 5 = 251 ∧ exactHardWord 5 = 11) ∧
+    (exactCoverageThreshold 8 = 28439 ∧ exactHardWord 8 = 119) ∧
+    (exactCoverageThreshold 10 = 514603 ∧ exactHardWord 10 = 507) ∧
+    (exactCoverageThreshold 15 = 536297623 ∧ exactHardWord 15 = 16375) := by
+  decide +kernel
 
 private theorem cover_upper_lt_pow (L : ℕ) (hL : 5 ≤ L) :
     triNum (2 ^ L - 10) - 2 < 2 ^ (2 * L - 1) := by

@@ -1057,9 +1057,15 @@ remaining_obligations = []
 
 [[result]]
 id = "GF-442"
-headline_statement = "Sharp binary word-coverage threshold for Jacobi's triangular series eulerCubeSum 2 (and E_2³ via Jacobi's identity): T_{2^L−18}−2 ≤ N_min(L) ≤ T_{2^L−10}−2 for L ≥ 5, exact equality outside type-A lengths, exact thresholds 6,8,24,43,251,1483,7019 for L = 1..7, explicit bounds −1/2 < U(N)−(1/2)log₂N ≤ 1/2+18/√N for N ≥ 251, and U(N)/log₂N → 1/2."
+headline_statement = "Exact binary word-coverage classification for Euler's cube E_2³ = (∏ (1 − 2⁻ⁿ))³: for every L ≥ 5 and N, every length-L binary word occurs in the first N digits iff N ≥ T_{2^L−18}−2 when L ≥ 6 and typeA L 2 holds and iff N ≥ T_{2^L−10}−2 otherwise, with explicit missing word at threshold − 1, controls at L = 5, 8, 10, 15, explicit bounds −1/2 < U(N)−(1/2)log₂N ≤ 1/2+18/√N for N ≥ 251, and U(N)/log₂N → 1/2."
 coverage_status = "partial"
 lean_declarations = [
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_exact",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_exact_iff_wordAt",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_exact_missing_word",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_upper_of_typeA",
+  "NormalityChecker.EulerCubeCoverage.eulerCube2_exact_controls",
+  "NormalityChecker.JacobiTripleProduct.eulerCube2_product_coverage_exact",
   "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_threshold",
   "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_sharp_bounds",
   "NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_rate",
@@ -1070,7 +1076,7 @@ lean_declarations = [
   "NormalityChecker.EulerCubeCoverage.coversAllWords_iff_wordAt",
 ]
 missing_infinite_deductions = ["Formalize ±1/2 limsup/liminf attainment and type-A density limits (1/8 and 1/5)."]
-external_analytic_dependencies = ["Jacobi's triple-product identity for E_2³ (DLMF 20.5)"]
+external_analytic_dependencies = []
 remaining_obligations = []
 
 [[result]]
@@ -1131,11 +1137,92 @@ remaining_obligations = []
 
 [[result]]
 id = "GF-449"
-headline_statement = "Exact 2-adic ruler law t_k = v₂(k+1+Ω(m)) (Ω ≡ 4 mod 16), full irrational surjectivity (1/2,5/8) \\ ℚ ⊆ S ⊊ (1/2,5/8), infinite rational fixed-point family, and exact rational exclusions {9/16, 7/12, 19/32} ∩ S = ∅ for GF-432 divisibility-chain Lambert frequencies."
+headline_statement = "Exact 2-adic ruler law t_k = v₂(k+1+Ω(m)) (Ω ≡ 4 mod 16), full irrational surjectivity (1/2,5/8) \\ ℚ ⊆ S ⊊ (1/2,5/8), infinite rational fixed-point family, and exact rational exclusions {9/16, 7/12, 19/32, 13/24, 29/48} ∩ S = ∅ for GF-432 divisibility-chain Lambert frequencies."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.LambertDivisibilitySpectrum.trailingOnes_ruler",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockCarry_causal",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockCarry_pair_causal",
+  "NormalityChecker.LambertDivisibilitySpectrum.irrational_two_block_cover",
+  "NormalityChecker.LambertDivisibilitySpectrum.irrational_mem_lambertSpectrum",
+  "NormalityChecker.LambertDivisibilitySpectrum.d23_family_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.three_fifths_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.nine_sixteenths_not_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.seven_twelfths_not_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.nineteen_thirty_seconds_not_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.thirteen_twenty_fourths_not_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.twenty_nine_forty_eighths_not_mem",
+]
+missing_infinite_deductions = ["Formalize the GF-432 Theorem 9 bridge from lambertFreq m to the limiting binary 1-frequency of x(m), computability for computable irrationals, Lebesgue measure 1/8, and density."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-450"
+headline_statement = "Kernel-verified Jacobi triple product, Jacobi cube identity, and Euler pentagonal number theorem for real |q| < 1 and every integer radix b ≥ 2, bridging eulerPentagonalSum and eulerCubeSum directly to Euler products."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.JacobiTripleProduct.jacobi_triple_product",
+  "NormalityChecker.JacobiTripleProduct.euler_pentagonal_theorem",
+  "NormalityChecker.JacobiTripleProduct.jacobi_cube_identity",
+  "NormalityChecker.JacobiTripleProduct.eulerProduct_eq_eulerPentagonalSum",
+  "NormalityChecker.JacobiTripleProduct.eulerProduct_cube_eq_eulerCubeSum",
+  "NormalityChecker.JacobiTripleProduct.eulerProduct_cubed_factors_eq_eulerCubeSum",
+  "NormalityChecker.JacobiTripleProduct.eulerCube2_product_coverage_exact",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-451"
+headline_statement = "Universal adaptive fixed-point iff characterization (p | B − 1 composite, A | B + (B−1)/p), 10/17 ∈ S, four new infinite rational families beyond D2.3, and stabilized-denominator descent for GF-432 Lambert frequencies."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.LambertDivisibilitySpectrum.universal_fixed_iff",
+  "NormalityChecker.LambertDivisibilitySpectrum.universal_fixed_divisibility_iff",
+  "NormalityChecker.LambertDivisibilitySpectrum.adaptive_fixed_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.ten_seventeenths_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.odd_denominator_family_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.even_denominator_family_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockTail_denominator_descent",
+]
+missing_infinite_deductions = ["Formalize the GF-432 Theorem 9 binary-frequency bridge, two-block adaptive cycles, one-block 8B → B stems, and general periodic/aperiodic schedules."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-452"
+headline_statement = "Exact global positivity horizon r* = 426, Negative-Escape Lemma, 24-Divisor Completeness, exact iff boundary dichotomies, q ≤ 1872 first-block barrier (12 rationals), Sufficient State Theorem, zero-undecided partition through q ≤ 2400, and 95 certified exclusions for GF-432 Lambert frequencies."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.LambertDivisibilitySpectrum.blockTail_four_bounds",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockTail_eight_lower",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockTail_twelve_lower",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockTail_twelve_bounds",
+  "NormalityChecker.LambertDivisibilitySpectrum.thirteen_twenty_fourths_not_mem",
+  "NormalityChecker.LambertDivisibilitySpectrum.twenty_nine_forty_eighths_not_mem",
+]
+missing_infinite_deductions = ["Formalize the closed-form Y ruler law, 10-residue mod 2^16 positivity horizon r* = 426, Negative-Escape Lemma, 24-Divisor Completeness, and q ≤ 1872 first-block barrier."]
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-453"
+headline_statement = "Elementary and effective cross-clearance matched-model limitation for α_{3,5} in base 6 matching the full GF-444 repeat exclusion (positive and zero depth, single-real digit splice), plus consecutive-level intersection rigidity and quintic z_k = 0 forcing."
 coverage_status = "unformalized"
 lean_declarations = []
-missing_infinite_deductions = ["Formalize the 2-adic ruler law, two-block covering lemma, rational fixed-point identity, and U_4 enclosure exclusions."]
+missing_infinite_deductions = ["Formalize the descending-exposure union bound, elementary 3^(-e) separation, consecutive-level rigidity, and single-real digit splice."]
 external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-454"
+headline_statement = "Recurrence linear window barrier (L = n − 4⌈log₂(2n+3)⌉ for n ≥ 24 via Nair's bound) and rational-translate gauge invariance on ln 2 + Q for base-4 digit zero in ln 2."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the convexity margin lemma, linear window admissibility theorem, and rational-translate gauge invariance."]
+external_analytic_dependencies = ["Nair (1982), lcm(1,...,n) >= 2^n for n >= 7 (for the explicit linear window length)"]
 remaining_obligations = []
 
 [[result]]

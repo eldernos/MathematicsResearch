@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 629
-count_representation_synthesis = 171
+total = 634
+count_representation_synthesis = 174
 count_transfer_tool = 131
 count_cancellation_rationalization = 72
-count_limitation = 94
+count_limitation = 96
 count_target_constant = 156
 count_not_presently_relevant = 5
 
@@ -3160,4 +3160,29 @@ reason = "Modulo-t residue-class Bernoulli floor and discrepancy preservation vi
 [[entry]]
 id = "GF-449"
 category = "representation_synthesis"
-reason = "GF-432 binary divisibility-chain Lambert spectrum: 2-adic ruler law t_k = v₂(k+1+Ω(m)), full irrational surjectivity (1/2,5/8) \\ ℚ ⊆ S ⊊ (1/2,5/8), infinite rational fixed-point family, and exact rational exclusions 9/16, 7/12, 19/32."
+reason = "GF-432 binary divisibility-chain Lambert spectrum: kernel-verified 2-adic ruler law, full irrational surjectivity (1/2,5/8) \\ ℚ ⊆ S ⊊ (1/2,5/8), infinite rational fixed-point family, and exact rational exclusions 9/16, 7/12, 19/32, 13/24, 29/48."
+
+[[entry]]
+id = "GF-450"
+category = "representation_synthesis"
+reason = "Kernel-verified Jacobi triple product, Jacobi cube identity and Euler pentagonal number theorem for all real |q| < 1 and radices b ≥ 2, bridging eulerPentagonalSum and eulerCubeSum directly to Euler products without external inputs."
+
+[[entry]]
+id = "GF-451"
+category = "representation_synthesis"
+reason = "GF-432 Lambert spectrum constructive classification: kernel-verified universal adaptive fixed-point iff criterion, 10/17 ∈ S, four new infinite rational families beyond D2.3, and stabilized-denominator descent."
+
+[[entry]]
+id = "GF-452"
+category = "representation_synthesis"
+reason = "GF-432 Lambert spectrum exclusion structure: exact positivity horizon r* = 426, Negative-Escape Lemma, 24-Divisor Completeness, exact iff boundary dichotomies, q ≤ 1872 first-block barrier, Sufficient State Theorem, 95 certified exclusions and zero-undecided partitions through q ≤ 2400 (BA-222, BA-223)."
+
+[[entry]]
+id = "GF-453"
+category = "limitation"
+reason = "Elementary and effective cross-clearance matched-model limitation for α₃,₅ in base 6 matching the full GF-444 repeat exclusion (positive and zero freeze depth, single-real digit splice), contrasted with consecutive-level intersection rigidity and quintic forcing (BA-220)."
+
+[[entry]]
+id = "GF-454"
+category = "limitation"
+reason = "Taylor recurrence linear window barrier (L = n − 4⌈log₂(2n+3)⌉ for n ≥ 24 via Nair's bound) and rational-translate gauge invariance on ln 2 + Q for base-4 digit zero in ln 2 (BA-221)."

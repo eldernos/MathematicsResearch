@@ -191,3 +191,5 @@ public import NormalityChecker.DiscoveryIntegration
 public import NormalityChecker.CrossRadixStoneham
 public import NormalityChecker.DigitRecurrenceConsolidation
 public import NormalityChecker.EulerCubeCoverage
+public import NormalityChecker.JacobiTripleProduct
+public import NormalityChecker.LambertDivisibilitySpectrum

@@ -9,7 +9,7 @@ modules = [
   "NormalReciprocalCore", "SimpleNormalityKernel", "RadixPowerTower", "Phase22Cores",
   "HigherOrderTower", "Phase23Cores", "DigitMassTransfer", "Phase24Cores", "NafGeometricTransfer",
   "ToeplitzDeterminants", "ExpansionArchitecture",
-  "EulerPentagonal", "EulerCubeCoverage", "CharacterLambertTransfer", "AntisymmetricLambert",
+  "EulerPentagonal", "EulerCubeCoverage", "JacobiTripleProduct", "CharacterLambertTransfer", "AntisymmetricLambert",
   "ClassicalBarriers", "ProtectedPole", "PowerSumPeeling",
   "DiscrepancyGeometry", "SurvivingGrid", "PrimePowerGrid", "AdditionSpectrum",
   "SharpTranslation", "Phase18Synthetic", "PositiveSummation", "RetirementDenominator",
@@ -88,7 +88,7 @@ modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
   "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "SignedBorrowClosure", "RepresentationSynthesis", "FrontierEscape", "JointArithmeticFrontiers", "ArithmeticSynthesis", "ArithmeticOptimization", "ConvergenceRuns",
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
-  "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration",
+  "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum",
 ]
 
 [certificates]
