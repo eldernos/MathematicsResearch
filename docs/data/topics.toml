@@ -88,7 +88,7 @@ modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
   "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "SignedBorrowClosure", "RepresentationSynthesis", "FrontierEscape", "JointArithmeticFrontiers", "ArithmeticSynthesis", "ArithmeticOptimization", "ConvergenceRuns",
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
-  "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum",
+  "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum", "LambertActualDigits", "LambertPairSeparation",
 ]
 
 [certificates]

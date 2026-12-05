@@ -8843,6 +8843,49 @@
       "witness_or_bound": "At f = 1097/2016, prefixes (2,3,3,2,2,2,2) and (3,2,3,2,2,2,2) share (r = 2, a_8 = 576, U_4 = 33/56, U_8 = 3/7), yet the first has c_2 = 3 (dead: 3/7 ∈ (5/12, 7/16) forbidden) while the second has c_2 = 4 and continues via (2,2,3,2) to universal fixed point U_{12} = 2/7.",
       "bypass_conditions": "Retain the exact sufficient state tuple Σ_{r,R} = (r, U_{4r}, min(a_{4r}, 4R+4), w_{4r} mod 2^(4R+4)) (or the full (a_{4r}, w_{4r}) for infinite continuations).",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-224",
+      "kind": "barrier",
+      "label": "Two-gap quintic skeleton-shift and linear-shift difference-congruence obstructions for base-six Stoneham gaps",
+      "registry_ids": [
+        "GF-445",
+        "GF-453",
+        "GF-459"
+      ],
+      "expansion_ids": [
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BF-01"
+      ],
+      "atlas_id": "BA-224",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Forcing a prescribed base-six digit pair {0,1}, {2,3}, or {4,5} to occur in at least one of two consecutive pre-clearing gaps of α₃,₅, or deducing bulk gap density limsup C_k/g_k > 0 from fixed-depth terminal shift congruences.",
+      "statement": "By the Triangular Skeleton-Shift Lemma on the unit locus, depth-1 two-gap omitting unit quintic pairs exist for every k ≥ 2 and every digit pair P. Separately, the single-step linear-shift difference congruence 5w_1 ≡ w_0 − a + C_{m,k} (mod 6^m) alone admits at least 2^m omitting solutions for every k, m, a, P, while fixed-depth models cap C_k(P) ≤ r_0.",
+      "witness_or_bound": "Exact ≥ 2^m omitting solutions to the difference congruence; explicit two-row witness (k = 3, m = 5, z_3 = 3, z_4 = 42, e_3 = 4416, e_4 = 7104 mod 7776); 8,748 exhaustive k = 2 unit skeleton-shift checks.",
+      "bypass_conditions": "Chain more than two consecutive linear-shift edges (as in GF-459's syndetic theorems), or introduce a growing-depth / bulk-window arithmetic mechanism controlling digits across the interior of [s_k, q_k).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-225",
+      "kind": "barrier",
+      "label": "Non-uniformity of fixed-depth and fixed-2-adic-valuation finiteness for excluded rational Lambert frequencies",
+      "registry_ids": [
+        "GF-452",
+        "GF-458"
+      ],
+      "expansion_ids": [
+        "EA-15"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-225",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Deciding whether E = ((1/2, 5/8) ∩ ℚ) \\ S is finite or infinite via fixed-depth exclusion certificates or bounded-2-adic-valuation families.",
+      "statement": "Every fixed-depth positive-state and signed exclusion stratum E^(k) is finite for all k ≥ 0, and for every fixed e ≥ 0 only finitely many rationals a/q ∈ E satisfy v_2(q) ≤ e (with zero odd-denominator exclusions). Any infinitude proof must use both unbounded certificate depth and unbounded v_2(q), while finiteness requires a uniform bound on v_2(q).",
+      "witness_or_bound": "Effective budget-1 classification |E^(1)| = 71 (a priori q ≤ 564,480, sharp max q = 36,864); 118 certified exclusions through budget 3 with profile 12/59/31/16 and max denominator 5,308,416; zero odd-denominator exclusions.",
+      "bypass_conditions": "For finiteness: prove a uniform upper bound on v_2(q) or a uniform viability budget for all surviving rational states. For infinitude: construct an infinite family of dead rational states with both v_2(q) → ∞ and certificate depth → ∞.",
+      "evidence_level": "Lean-supported paper proof"
     }
   ],
   "edges": [

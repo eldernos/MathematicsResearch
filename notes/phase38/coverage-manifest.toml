@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 634
-count_representation_synthesis = 174
+total = 640
+count_representation_synthesis = 178
 count_transfer_tool = 131
 count_cancellation_rationalization = 72
 count_limitation = 96
-count_target_constant = 156
+count_target_constant = 158
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3186,3 +3186,33 @@ reason = "Elementary and effective cross-clearance matched-model limitation for 
 id = "GF-454"
 category = "limitation"
 reason = "Taylor recurrence linear window barrier (L = n − 4⌈log₂(2n+3)⌉ for n ≥ 24 via Nair's bound) and rational-translate gauge invariance on ln 2 + Q for base-4 digit zero in ln 2 (BA-221)."
+
+[[entry]]
+id = "GF-455"
+category = "representation_synthesis"
+reason = "Kernel-verified all-prefix canonical binary digit bridge, irrationality, and bidirectional spectrum equality for binary divisibility-chain Lambert sums (NormalityChecker.LambertActualDigits)."
+
+[[entry]]
+id = "GF-456"
+category = "representation_synthesis"
+reason = "Kernel-verified exact cyclic carry recurrence, all-prefix 11-frequency convergence, and strict separation p₁₁(x_A) < 3337/10240 < 163/500 < 47/144 < p₁₁(x_B) at identical binary 1-frequency 10/17 (NormalityChecker.LambertPairSeparation)."
+
+[[entry]]
+id = "GF-457"
+category = "representation_synthesis"
+reason = "Cantor-set (continuum) limiting binary 11-frequency fibres at 10/17, across infinite rational families, and outside a measure < 7.442×10⁻⁸ outer cover of irrationals in (1/2, 5/8), plus exact 2-adic carry-divergence law."
+
+[[entry]]
+id = "GF-458"
+category = "representation_synthesis"
+reason = "Global structure of excluded rational Lambert frequencies: all odd denominators in (1/2, 5/8) attained, effective bounded-v₂ finiteness, all-depth stratum finiteness, exact 71-rational E^(1) classification, and 118 certified exclusions (BA-225)."
+
+[[entry]]
+id = "GF-459"
+category = "target_constant"
+reason = "Target BF-01 (α₃,₅ in base 6): unconditional syndetic base-6 digit and digit-pair occurrence on actual pre-clearing gaps via consecutive-numerator linear shifts mod 6^m, plus two-gap obstructions (BA-224)."
+
+[[entry]]
+id = "GF-460"
+category = "target_constant"
+reason = "Reciprocal Fermat constant and geometric divisibility-chain Lambert sums: exact word first-occurrence endpoint formula, log_c T_{b,c}(L) = Θ_{b,c}(b^L) waiting-time exponent, and 8-bit last binary word 10100000 at digit 2^251."

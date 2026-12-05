@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Exact Binary Word Coverage of the Cube of Euler's Product},
+  pdfauthor={Christopher Anderson},pdfsubject={Euler product, Jacobi cube identity, binary digits, word coverage, disjunctive numbers}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{leanstmt}[proposition]{Lean statements}
+\newcommand{\evidence}[1]{{\upshape\textsc{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Nmin}{N_{\min}}
+\newcommand{\codeL}{\operatorname{c}_L}
+\newcommand{\lean}[1]{{\upshape\path{#1}}}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact Binary Word Coverage\\[2pt]
+of the Cube of Euler's Product\par}
+\vspace{4pt}
+{\large The least prefix of $\bigl(\prod_{n\ge1}(1-2^{-n})\bigr)^3$ that contains every binary word of length $L$\par}
+\vspace{8pt}
+\makebyline{1.0}{5 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $X=\bigl(\prod_{n\ge1}(1-2^{-n})\bigr)^3=0.0240845\ldots$, the cube of Euler's product at the nome $\tfrac12$. For every length $L\ge5$ we determine exactly the least number $\Nmin(L)$ such that every binary word of length $L$ occurs inside the first $\Nmin(L)$ binary digits of $X$. With $T_n=n(n+1)/2$, $\Nmin(L)=T_{2^L-10}-2$ for all lengths except an explicit set of \emph{exceptional} lengths $L=8,15,17,30,32,34,36,61,63,\dots$ (of lower density $1/8$ and upper density $1/5$ in the integers), for which $\Nmin(L)=T_{2^L-18}-2$. In each case exactly one word is the last to appear, and it is written down. For $L=8$ the threshold is $28{,}439$: all $256$ bytes occur among the first $28{,}439$ digits, and the byte $01110111$ is absent from the first $28{,}438$ digits and first completes at digit $28{,}439$. The proof reads the binary expansion of $X$ off Jacobi's identity $\bigl(\prod(1-q^n)\bigr)^3=\sum_{m\ge0}(-1)^m(2m+1)q^{T_m}$: after the first digit the expansion is the concatenation of blocks of lengths $2,3,4,\dots$, block $n$ being the $n$-bit two's complement of $2n$ ($n$ even) or of $-(2n+1)$ ($n$ odd). Consequently the largest covered length is $\tfrac12\log_2N+O(1)$ with oscillation limits exactly $\pm\tfrac12$. The theorem for the actual infinite product, the exact thresholds and the missing-word statement are kernel-verified in Lean~4 (standard axioms only) at the pinned research commit; the hand proof given here, including the uniqueness of the last word and the explicit description of the exceptional lengths, is a separate exposition and is labelled as a paper proof. Statements about oscillation, discrepancy, simple normality and digit frequencies carry their own evidence labels, stated explicitly. Independent human specialist review is outstanding; cross-provider AI review is not independent human peer review.
+\end{abstract}
+
+\section{Results and scope}\label{sec:results}
+\paragraph{Notation.} Put $T_n=n(n+1)/2$, $E=\prod_{n\ge1}(1-2^{-n})$ and
+\[
+ X=E^3=\Bigl(\prod_{n\ge1}\bigl(1-2^{-n}\bigr)\Bigr)^{3}.
+\]
+Write $X=\sum_{j\ge1}d_j2^{-j}$ with binary digits $d_j\in\{0,1\}$ (that is, $d_j=\lfloor2^jX\rfloor\bmod2$). A binary word $w=w_1\cdots w_L$ is identified with the integer $\sum_i w_i2^{L-i}\in[0,2^L)$. The word $w$ \emph{ends at} $J\ge L$ if $d_{J-L+1}\cdots d_J=w$, and \emph{occurs in the first $N$ digits} if it ends at some $J\le N$. For $J\ge L$ the integer value of the word ending at $J$ is
+\[
+ \codeL(J)=\lfloor 2^JX\rfloor \bmod 2^L .
+\]
+Let $\Nmin(L)$ be the least $N$ such that every word of length $L$ occurs in the first $N$ digits. Evidence labels used throughout are \evidence{Kernel-verified}, \evidence{Paper proof}, \evidence{Finite certificate}, \evidence{External input} and \evidence{Open}; a Lean declaration is cited only for what its statement says.
+
+\paragraph{Exceptional lengths.} Call an integer $L\ge6$ \emph{exceptional} if there is an odd integer $n\ge L-1$ with
+\begin{equation}\label{eq:typeA}
+ \Bigl\lfloor\frac{2n}{2^{\,n-(L-1)}}\Bigr\rfloor=4 .
+\end{equation}
+(The repository calls such an $L$ \emph{type~A}.) Writing $e=n-(L-1)$ and $j=e+1$, condition \eqref{eq:typeA} says $2^{j}\le n<5\cdot2^{j-2}$ and $L=n-j+2$. Hence \emph{$L$ is exceptional if and only if $L=n-j+2$ for some $j\ge3$ and some odd $n$ with $2^j<n<5\cdot2^{j-2}$.} For each $j$ this gives $2^{j-3}$ lengths, namely every second integer from $2^j+3-j$ to $5\cdot2^{j-2}+1-j$:
+\[
+ 8;\quad 15,17;\quad 30,32,34,36;\quad 61,63,\dots,75;\quad 124,126,\dots,154;\quad 251,253,\dots,313;\ \dots
+\]
+In particular no $L$ with $5\le L\le7$ is exceptional (Proposition~\ref{prop:typeA}). Counting these lengths up to $2^j$ and up to $5\cdot2^{j-2}$ shows that their lower density in the integers is $1/8$ and their upper density is $1/5$, so no asymptotic density exists (\evidence{Paper proof}, from the parametrization; recorded in GF-442 and not reproduced here).
+
+\begin{mainthm}[Exact coverage threshold]\label{thm:A}
+Let $L\ge5$ and $N\ge1$. Every binary word of length $L$ occurs in the first $N$ binary digits of $X=\bigl(\prod_{n\ge1}(1-2^{-n})\bigr)^3$ if and only if $N\ge\Nmin(L)$, where
+\[
+ \Nmin(L)=\begin{cases}
+ T_{2^L-18}-2=\tfrac12\bigl(4^{L}-35\cdot2^{L}+302\bigr), & L\text{ exceptional},\\[3pt]
+ T_{2^L-10}-2=\tfrac12\bigl(4^{L}-19\cdot2^{L}+86\bigr), & L\text{ not exceptional}.
+ \end{cases}
+\]
+Moreover, with $W(L)=2^{L-1}-9$ for exceptional $L$ and $W(L)=2^{L-1}-5$ otherwise, the word $W(L)$ does not occur in the first $\Nmin(L)-1$ digits of $X$, and it is the only word with this property: it first ends at digit $\Nmin(L)$.
+\end{mainthm}
+
+The values for $L=5,\dots,18$ are in Table~\ref{tab:thr}. The least prefix covering all words of length $L$ is therefore about $2^{2L-1}$, the \emph{square} of the number $2^L$ of words (halved), where a sequence of independent fair bits would be expected to need only about $L\,2^L\ln2$ digits (a coupon-collector heuristic, not a theorem).
+
+\noindent\textit{Evidence for Theorem~\ref{thm:A}.} The two thresholds and the absence of $W(L)$ are \evidence{Kernel-verified} (Section~\ref{sec:formal}) and have the hand proof of Sections~\ref{sec:digits}--\ref{sec:proofA}; the uniqueness of the last word is a \evidence{Paper proof} for $L\ge8$ and a \evidence{Finite certificate} for $L=5,6,7$, and is not a Lean declaration.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrc}
+\toprule
+$L$ & $\Nmin(L)$ & $W(L)$ & binary & exceptional\\\midrule
+5 & 251 & 11 & \texttt{01011} & no\\
+6 & 1,483 & 27 & \texttt{011011} & no\\
+7 & 7,019 & 59 & \texttt{0111011} & no\\
+\textbf{8} & \textbf{28,439} & \textbf{119} & \texttt{\textbf{01110111}} & \textbf{yes}\\
+9 & 126,251 & 251 & \texttt{011111011} & no\\
+10 & 514,603 & 507 & \texttt{0111111011} & no\\
+11 & 2,077,739 & 1,019 & \texttt{01111111011} & no\\
+12 & 8,349,739 & 2,043 & \texttt{011111111011} & no\\
+13 & 33,476,651 & 4,091 & & no\\
+14 & 134,062,123 & 8,187 & & no\\
+15 & 536,297,623 & 16,375 & & yes\\
+16 & 2,146,861,099 & 32,763 & & no\\
+17 & 8,587,640,983 & 65,527 & & yes\\
+18 & 34,357,248,043 & 131,067 & & no\\\bottomrule
+\end{tabular}
+\caption{Exact thresholds and last-appearing words (Theorem~\ref{thm:A}). Every entry is a value of the closed form; $L\le12$ are also found by brute force in \texttt{independent\_check.py} from $8{,}822{,}099$ digits derived by exact bracketing alone (\evidence{Finite certificate}).}\label{tab:thr}
+\end{table}
+
+\paragraph{The case $L=8$.} The exceptional length $8$ is the first one. All $256$ binary words of length $8$ occur among the first $28{,}439$ digits of $X$ and not among the first $28{,}438$: the byte $01110111$ (the integer $119=2^7-9$) first ends at digit $28{,}439=T_{238}-2$. It is read inside block $238$ of the digit string (Section~\ref{sec:digits}): that block is $229$ zeros followed by $111011100$, the $9$-bit binary form of $2\cdot238=476$, and the byte is the zero preceding the nine bits followed by the first seven of them, stopping two digits before the block's end. At a non-exceptional length the last word would be $2^{7}-5=01111011$; but at $L=8$ that word already occurs at digit $43$, across the boundary of blocks $8$ and $9$ (block $8$ ends in $0$, block $9=111101101$ begins $1111011$), and this early seam occurrence is what makes $L=8$ exceptional.
+
+\paragraph{Why the threshold is quadratic in $2^L$.} After the first digit, the expansion of $X$ is a concatenation of blocks $B_2,B_3,B_4,\dots$ with $|B_n|=n$, and $B_n$ is the $n$-bit two's complement of $A_n=2n$ ($n$ even) or $A_n=-(2n+1)$ ($n$ odd) (Theorem~\ref{thm:block}). A window of length $L$ lying inside block $n$ reads $\lfloor A_n/2^h\rfloor \bmod 2^L$, where $h$ is the distance to the end of the block, and these values are essentially $\lfloor 2n/2^h\rfloor$ or its complement: to produce the word $v$ one needs $n\approx2v$ or $n\approx 2^{h-1}v$ (Lemma~\ref{lem:interior}). So the words near $2^{L-1}$ with last two digits $11$ are produced only by blocks of index $\approx2^L$, that is, after $\approx T_{2^L}$ digits; the sole obstruction to doing better is the possibility of reading a word across the boundary between two blocks, and this is analysed completely in Section~\ref{sec:lower}.
+
+\begin{corollary}[Consequences]\label{cor:B}
+Let $U(N)$ be the largest $L$ such that every word of length $L$ occurs in the first $N$ digits of $X$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item (\evidence{Paper proof}, from Theorem~\ref{thm:A}) For every $L\ge5$, $\Nmin(L)<2^{2L-1}$ and $\Nmin(L)=2^{2L-1}\bigl(1-O(2^{-L})\bigr)$; hence $U(N)=\tfrac12\log_2N+O(1)$.
+\item (\evidence{Kernel-verified} for the series, hence for $X$ by the identification of Section~\ref{sec:formal}; Lean \lean{eulerCube2_coverage_sharp_bounds} and, for the ratio limit, \lean{eulerCube2_coverage_rate}) For every $N\ge251$, $\tfrac12\log_2N-\tfrac12<U(N)\le\tfrac12\log_2N+\tfrac12+18/\sqrt N$. In particular $U(N)/\log_2N\to\tfrac12$.
+\item (\evidence{Paper proof}, elementary from Theorem~\ref{thm:A}; not a Lean declaration) $\limsup_N\bigl(U(N)-\tfrac12\log_2N\bigr)=\tfrac12$ and $\liminf_N\bigl(U(N)-\tfrac12\log_2N\bigr)=-\tfrac12$. The value $\tfrac12$ is attained infinitely often (at $N=2^{2L-1}$, $L\ge5$; for example $U(512)=5$), whereas, for $N\ge251$, the value $-\tfrac12$ is never attained, by the strict lower bound in~(ii).
+\item (\evidence{Kernel-verified}, from the exact thresholds for $L\ge5$ and the small thresholds $6,8,24,43$ for $L=1,\dots,4$, Lean \lean{eulerCube2_coverage_exact_small}) Every finite binary word occurs in the binary expansion of $X$. (\evidence{Paper proof}, deduced from this coverage by the argument of Section~\ref{sec:proofA}) Hence every word occurs infinitely often, $X$ is \emph{disjunctive}, and in particular irrational.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Scope.} The theorem concerns the single number $X$ in base $2$. Coverage is not a frequency statement: GF-04 and GF-20 (\evidence{Paper proof}, registry) show that the words $0^L$ and $1^L$ each have limiting frequency $\tfrac12$ in the expansion, so every mixed word, although it occurs, has frequency $0$; $X$ is simply normal in base $2$ but not normal. Let $D_N$ denote the extreme discrepancy over intervals of the orbit points $\{2^jX\}$, $0\le j<N$ (the registry convention). Then $D_N\to1$, so $D^+=1$ (\evidence{Kernel-verified} for the series, Lean \lean{eulerCube_discrepancy_tendsto_one}, and for $X$ by the product identification of Section~\ref{sec:formal}; the precise rate $1-D_N=\sqrt2\log_2N/\sqrt N+O(1/\sqrt N)$ is a \evidence{Paper proof} of GF-04). All of these digit statements concern the expansion in base $2$. This paper proves nothing new about other radices, Euler's square, rational multiples $(a/d)X$ with $d\ge2$ (GF-16, GF-20; hypotheses in Section~\ref{sec:prior}), or words read only at positions in a fixed residue class; for the coverage of such restricted words, Euler cubes in other radices, and the registered bounds that exist, see Section~\ref{sec:prior} and Section~\ref{sec:open}.
+
+\section{Jacobi's cube identity}\label{sec:jacobi}
+Throughout this section $0<Q<1$, and $q=Q^2$.
+\begin{theorem}[Jacobi's triple product; Jacobi 1829]\label{thm:jtp}
+For every real $z\ne0$,
+\[
+ \Phi(z):=\prod_{n\ge1}(1-Q^{2n})(1+zQ^{2n-1})(1+z^{-1}Q^{2n-1})=\sum_{k\in\Z}Q^{k^2}z^k=:\Theta(z).
+\]
+\end{theorem}
+\noindent This is classical; proofs are in Jacobi~\cite{jacobi1829}, Andrews~\cite{andrews1965} (via two identities of Euler) and \cite{andrews1976}. It is \evidence{Kernel-verified} in Lean as \lean{NormalityChecker.JacobiTripleProduct.jacobi_triple_product} (Section~\ref{sec:formal}); its formal proof follows Chan~\cite{chan2011} (through the upstream formalization \cite{huang2026}): a finite $q$-binomial identity, $\prod_{k=1}^{n}(1+zQ^{2k-1})(1+z^{-1}Q^{2k-1})=\sum_{|j|\le n}\genfrac{[}{]}{0pt}{}{2n}{n+j}_{Q^2}Q^{j^2}z^j$, in which the Gaussian binomial coefficients tend to $1/\prod_{m\ge1}(1-Q^{2m})$ as $n\to\infty$, together with dominated convergence. We do not reprove it here. Both sides are finite for all $z\ne0$: $\sum_n Q^{2n-1}<\infty$ and $\sum_kQ^{k^2}|z|^k<\infty$, uniformly for $z$ in compact subsets of $\R\setminus\{0\}$.
+
+\begin{theorem}[Jacobi's identity for the cube of the Euler function]\label{thm:cube}
+For $0<q<1$,
+\[
+ \Bigl(\prod_{n\ge1}(1-q^n)\Bigr)^{3}=\sum_{m\ge0}(-1)^m(2m+1)\,q^{T_m},\qquad T_m=\tfrac{m(m+1)}2 .
+\]
+\end{theorem}
+\begin{proof}
+Put $Q=\sqrt q$ and $E(q)=\prod_{n\ge1}(1-q^n)$. For $z<0$ write $\Phi(z)=(1+Q/z)\,\Psi(z)$ with
+\[
+ \Psi(z)=\prod_{n\ge1}(1-Q^{2n})\prod_{n\ge1}(1+zQ^{2n-1})\prod_{n\ge2}(1+z^{-1}Q^{2n-1}),
+\]
+which is continuous on $z<0$ (locally uniform convergence of the products). The factor $1+Q/z$ vanishes at $z=-Q$, so $\Phi(-Q)=0$ and, as $z\to-Q$,
+\[
+ \frac{\Phi(z)-\Phi(-Q)}{z+Q}=\frac{\Psi(z)}{z}\longrightarrow-\frac{\Psi(-Q)}{Q}.
+\]
+Hence $\Phi'(-Q)$ exists and equals $-\Psi(-Q)/Q$. At $z=-Q$ the three products of $\Psi$ become $\prod(1-Q^{2n})$, $\prod_{n\ge1}(1-Q^{2n})$ and $\prod_{n\ge2}(1-Q^{2n-2})=\prod_{m\ge1}(1-Q^{2m})$, so $\Psi(-Q)=E(q)^3$ and
+\[
+ \Phi'(-Q)=-\frac{E(q)^3}{Q}.
+\]
+On the other side, $\Theta(z)=\sum_kQ^{k^2}z^k$ converges together with its termwise derivative locally uniformly on $\R\setminus\{0\}$, so
+\[
+ \Theta'(-Q)=\sum_{k\in\Z}kQ^{k^2}(-Q)^{k-1}=\sum_{k\in\Z}(-1)^{k-1}k\,Q^{k^2+k-1}.
+\]
+The terms $k=m\ge0$ and $k=-m-1$ have the same exponent $m^2+m-1=2T_m-1$; their coefficients are $(-1)^{m-1}m=(-1)^{m+1}m$ and $(-1)^{-m-2}(-m-1)=(-1)^{m+1}(m+1)$, which add to $(-1)^{m+1}(2m+1)$. So (absolute convergence permits the pairing)
+\[
+ \Theta'(-Q)=-\frac1Q\sum_{m\ge0}(-1)^m(2m+1)q^{T_m}.
+\]
+By Theorem~\ref{thm:jtp}, $\Phi=\Theta$, so $\Phi'(-Q)=\Theta'(-Q)$, which is the claimed identity.
+\end{proof}
+This is the route of the formal proof (differentiation of the triple product at the simple zero $z=-Q$ of the factor $1+Q/z$); it is \evidence{Kernel-verified} as \lean{jacobi_cube_identity} for every real $q$ with $|q|<1$, and its radix-$b$ specialization $q=1/b$ as \lean{eulerProduct_cube_eq_eulerCubeSum}.
+
+\begin{corollary}\label{cor:X}
+$X=\bigl(\prod_{n\ge1}(1-2^{-n})\bigr)^3=\sum_{m\ge0}(-1)^m(2m+1)\,2^{-T_m}=1-\tfrac32+\tfrac58-\tfrac7{64}+\tfrac9{1024}-\cdots$.
+\end{corollary}
+\noindent The exact rational brackets of Section~2 of \lean{independent_check.py} confirm that the two expressions agree to $380$ binary digits, and Section~1 confirms Theorem~\ref{thm:cube} through $q^{1000}$ (\evidence{Finite certificate}; these do not prove the identity).
+
+\section{The binary digits of \texorpdfstring{$X$}{X}}\label{sec:digits}
+For $n\ge2$ put
+\[
+ A_n=\begin{cases}2n,&n\text{ even},\\-(2n+1),&n\text{ odd},\end{cases}\qquad B_n=A_n\bmod2^n\in[0,2^n),
+\]
+and let $B_n$ also denote its $n$-digit binary string (with leading zeros). Corollary~\ref{cor:X} lets us treat $X$ as the series; $F_n=\lfloor2^{T_n}X\rfloor$ is the integer whose binary digits are $d_1\cdots d_{T_n}$.
+
+\begin{theorem}[Block theorem]\label{thm:block}
+$X\in(0,\tfrac18)$, so $d_1=d_2=d_3=0$, and for every $n\ge2$
+\[
+ F_n=I_n+A_n,\qquad I_n\equiv0\pmod{2^n}.
+\]
+Consequently the digits $d_{T_{n-1}+1}\cdots d_{T_n}$ form the string $B_n$ (for $n\ge2$), and the digit string of $X$ is the concatenation $0\,B_2B_3B_4\cdots$:
+\[
+ 0\;00\;001\;1000\;10101\;001100\;1110001\;\cdots=0000011000101010011001110001\cdots
+\]
+For $n\ge3$ one has $2n<2^n$, so $B_n=2n$ for even $n$ and $B_n=2^n-2n-1$ for odd $n$.
+\end{theorem}
+\begin{proof}
+Write $2^{T_n}X=I_n+(-1)^n(2n+1)+\tau_n$ with
+\[
+ I_n=\sum_{m<n}(-1)^m(2m+1)\,2^{T_n-T_m}\in\Z,\qquad \tau_n=\sum_{m>n}(-1)^m(2m+1)\,2^{T_n-T_m}.
+\]
+Every exponent $T_n-T_m$ with $m<n$ is at least $T_n-T_{n-1}=n$, so $2^n\mid I_n$. The terms of $\tau_n$ alternate in sign, the first has sign $(-1)^{n+1}$ and size $(2n+3)2^{-(n+1)}$, and the sizes decrease strictly because the ratio of consecutive sizes is $\frac{2m+3}{2m+1}2^{-(m+1)}<1$ for $m\ge1$. Hence $\tau_n$ has the sign $(-1)^{n+1}$ and $0<|\tau_n|<(2n+3)2^{-(n+1)}<1$ for $n\ge2$ (at $n=2$ the bound is $7/8$). For even $n$, $2^{T_n}X=I_n+2n+(1+\tau_n)$ with $1+\tau_n\in(0,1)$; for odd $n$, $2^{T_n}X=I_n-(2n+1)+\tau_n$ with $\tau_n\in(0,1)$. In both cases $F_n=I_n+A_n$.
+
+Next, $\lfloor2^ny\rfloor=2^n\lfloor y\rfloor+\lfloor 2^n\{y\}\rfloor$ with $y=2^{T_{n-1}}X$ shows that $F_n=2^nF_{n-1}+(F_n\bmod2^n)$ and that $d_{T_{n-1}+1}\cdots d_{T_n}$ is the $n$-digit binary form of $F_n\bmod 2^n=A_n\bmod2^n=B_n$. For $n=2$: $I_2=2^{3}-3\cdot2^{2}=-4$, so $F_2=\lfloor8X\rfloor=I_2+4=0$; hence $X<\tfrac18$ and $d_1d_2d_3=000$. For $n=3$: $I_3=2^6-3\cdot2^5+5\cdot2^3=8$, so $F_3=\lfloor64X\rfloor=8-7=1$ and $X>0$. The displayed digits are $B_2=00$, $B_3=001$, $B_4=1000$, $B_5=10101$, $B_6=001100$, $B_7=1110001$. Finally $2n<2^n$ for $n\ge3$.
+\end{proof}
+The first $8{,}822{,}099$ digits obtained from alternating partial-sum brackets alone coincide with this concatenation (\lean{independent_check.py}, Section~3; \evidence{Finite certificate}).
+
+\paragraph{Shape of blocks.} Let $\ell_n$ be the bit length of $2n$ ($\ell_n=\lfloor\log_2n\rfloor+2$). For $n\ge3$: $B_n=0^{\,n-\ell_n}\,\mathrm{bin}(2n)$ for even $n$, and $B_n=1^{\,n-\ell_n}\,\overline{\mathrm{bin}(2n)}$ for odd $n$ (bar: bitwise complement, so this part begins with $0$ and ends with $1$). We need only the boundary behaviour:
+
+\begin{lemma}[Boundaries]\label{lem:bdry}
+Let $n\ge7$. (a) If $n$ is even, $B_n$ begins with $00$ and $B_{n-1}$ ends with $01$. (b) If $n$ is odd, $B_n$ begins with $11$ and $B_{n-1}$ ends with $00$. Moreover $B_n$ is even for even $n$ (its last digit is $0$).
+\end{lemma}
+\begin{proof}
+For even $n\ge6$, $B_n=2n<2^{n-2}$, so its top two bits vanish. For odd $n\ge7$, $2n+1\le2^{n-2}$ gives $B_n=2^n-(2n+1)\ge2^n-2^{n-2}$, so the top two bits are $11$. Next $B_{n-1}\equiv A_{n-1}\pmod4$. If $n-1$ is even, $A_{n-1}=2(n-1)\equiv0\pmod4$. If $n-1$ is odd, $A_{n-1}=-(2n-1)$ with $n$ even, so $2n-1\equiv3$ and $A_{n-1}\equiv1\pmod4$. The last digit of $B_n$ is the parity of $A_n$.
+\end{proof}
+
+\section{Windows}\label{sec:windows}
+Fix $L\ge2$ and $M=2^L$. Let $J\ge L$ lie in block $n$, that is $T_{n-1}<J\le T_n$, and put $h=T_n-J$ (the number of digits of the block after the window's last digit). The window is \emph{interior} if it lies entirely in block $n$, i.e.\ $h+L\le n$; otherwise it \emph{straddles} the boundary $T_{n-1}$, and then $s=J-T_{n-1}\in[1,L-1]$ of its digits belong to block $n$.
+
+\begin{lemma}[Interior windows]\label{lem:interior}
+Let $n\ge2$ and $h+L\le n$, and put $q=\lfloor2n/2^h\rfloor$. The window ending at $J=T_n-h$ has value
+\[
+ \codeL(J)=\begin{cases}q\bmod M,&n\text{ even},\\ M-1-(q\bmod M),&n\text{ odd}.\end{cases}
+\]
+In particular: $h=0$ gives $q=2n$; $h=1$ gives $q=n$; $h=2$ gives $q=\lfloor n/2\rfloor$; and for $g\ge0$ and $n\in\{2i,2i+1\}$, $h=g+2$ gives $q=\lfloor i/2^g\rfloor$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:block} the window is the digit block of $B_n=A_n\bmod 2^n$ between positions $n-h-L+1$ and $n-h$, whose value is $\lfloor B_n/2^h\rfloor\bmod2^L=\lfloor A_n/2^h\rfloor\bmod 2^L$ (since $2^{h+L}\mid2^n$). For even $n$, $\lfloor A_n/2^h\rfloor=q$. For odd $n$, $\lfloor-(2n+1)/2^h\rfloor=-\lceil(2n+1)/2^h\rceil=-1-q$, using $\lceil(x+1)/y\rceil=\lfloor x/y\rfloor+1$ for integers $x\ge0,y\ge1$, and $(-1-q)\bmod M=M-1-(q\bmod M)$. The special values: $\lfloor2n/2^{g+2}\rfloor=\lfloor n/2^{g+1}\rfloor=\lfloor i/2^g\rfloor$ for $n=2i$ or $2i+1$.
+\end{proof}
+
+\begin{lemma}[Straddling windows]\label{lem:seam}
+Let $n\ge3$ and $1\le s\le L-1$ with $s\le n$ and $L-s\le n-1$, and put $J=T_{n-1}+s$. The window ending at $J$ consists of the last $L-s$ digits of $B_{n-1}$ followed by the first $s$ digits of $B_n$. If $n$ is odd,
+\[
+ \codeL(J)=\bigl(A_{n-1}\bmod2^{L-s}\bigr)\,2^s+\Bigl(2^s-1-\Bigl\lfloor\frac{2n}{2^{\,n-s}}\Bigr\rfloor\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The first assertion is Theorem~\ref{thm:block}. The first $s$ digits of $B_n=2^n-2n-1$ ($n$ odd, $n\ge3$) have the value $\lfloor B_n/2^{n-s}\rfloor=2^s-\lceil(2n+1)/2^{n-s}\rceil=2^s-1-\lfloor2n/2^{n-s}\rfloor$.
+\end{proof}
+Note that $\lfloor2n/2^{n-s}\rfloor=0$ exactly when $2n+1\le2^{n-s}$, in which case the first $s$ digits of $B_n$ are all~$1$.
+
+\section{The upper bound: every word occurs by the threshold}\label{sec:upper}
+Put $M=2^L$, $H=M/2$, $\tau=\lceil(L+2)/2\rceil$, $\sigma=\lceil(L+1)/2\rceil$, and let $g$ be the least integer with $2^g\ge L+4$. For a \emph{cut} $c\in\{5,9\}$ let $D_c=T_{M-2c}-2$.
+
+\begin{proposition}[Hit table]\label{prop:upper}
+Let $L\ge8$, and if $c=9$ assume that $L$ is exceptional with witness $n_A$ (so $n_A\le2L-2$, Proposition~\ref{prop:typeA}). Then every word $v\in[0,M)$ ends at some $J$ with $L\le J\le D_c$, and $J<D_c$ unless $v=H-c$. An explicit $J$ is given by the following table ($d=v-H$, $t=M-1-v$, $i=(v+1)2^g-1$ or $(t+1)2^g-1$ as indicated).
+\end{proposition}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Range of $v$ & Window & Why it reads $v$\\\midrule
+R0: $0\le v<\tau$ & $n=2((v+1)2^g-1)$, $h=g+2$ & Lemma~\ref{lem:interior}: $q=\lfloor i/2^g\rfloor=v$, $n$ even\\
+R1: $\tau\le v\le H-c$ & $n=2v$, $h=2$ & $q=\lfloor n/2\rfloor=v$\\
+R3: $H+c\le v\le M-1-\sigma$ & $n=2t+1$, $h=2$ & $q=t$, odd $n$: value $M-1-t=v$\\
+R4: $M-1-\sigma<v<M$ & $n=2((t+1)2^g-1)+1$, $h=g+2$ & $q=t$, odd $n$\\\midrule
+\multicolumn{3}{l}{Central words $H-c<v<H+c$, $|d|\le c-1$:}\\
+C1: $d$ even & $n=H+d$, $h=1$ & $q=n=v$, even $n$\\
+C2: $d\equiv1\ (4)$ & $n=\tfrac H2-\tfrac{d+1}2$, $h=0$ & $n$ odd; $q=2n=H-d-1$, value $M-1-q=H+d$\\
+C3: $d=-1$ & straddle: $n=2L+1$, $s=L-1$ & Lemma~\ref{lem:seam}\\
+C4: $d=3$ & straddle: $n=2^{L-4}+1$, $s=2$ & Lemma~\ref{lem:seam}\\
+C5: $d=7$ ($c=9$) & straddle: $n=2^{L-5}+1$, $s=3$ & Lemma~\ref{lem:seam}\\
+C6: $d=-5$ ($c=9$) & straddle: $n=n_A$, $s=L-1$ & Lemma~\ref{lem:seam}, exceptionality\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+\emph{Coverage of the ranges.} For $c=5$ the central offsets are $d\in[-4,4]$: even $d$ (C1), $d\equiv1\pmod4$ ($d=-3,1$, C2) and $d\equiv3\pmod4$ ($d=-1,3$, C3, C4). For $c=9$, $d\in[-8,8]$: even $d$, $d\equiv1$ ($-7,-3,1,5$) and $d\equiv3$ ($-5,-1,3,7$: C6, C3, C4, C5). R1 and R3 are non-empty and leave only $v<\tau$ and $v>M-1-\sigma$ (R0, R4).
+
+\emph{Fit and end of the interior windows.} R0: $n=2((v+1)2^g-1)\ge2^{g+1}-2\ge2L+6\ge L+g+2$ since $2^g\ge L+4$ and $g\le L+2$; and $n<2\tau2^g\le(L+3)2^g<2(L+3)(L+4)$ because $2^g<2(L+4)$; this is at most $M-2c-1$ for $L\ge9$ because $2(L+3)(L+4)+19\le2^L$ for $L\ge9$ (true at $L=9$: $331\le512$, and the left side less than doubles). For $L=8$: $g=4$, $\tau=5$, $n\le158\le237$. R4: the same estimates with $\sigma\le\tau$ ($n\le2\sigma2^g-1$). R1: $n=2v\ge2\tau\ge L+2$ and $n\le M-2c$, so $J=T_n-2\le D_c$, with equality only for $v=H-c$. R3: $n=2t+1\ge2\sigma+1\ge L+2$ and $n\le M-2c-1$ because $t\le H-c-1$. C1: $n=H+d\ge H-8$ is large and $\le M-2c-1$; $h+L=L+1\le n$. C2: $n=H/2-(d+1)/2$ with $(d+1)/2\in\{-3,-1,1,3\}$ (the offsets are $d\in\{-3,1\}$ for $c=5$ and $d\in\{-7,-3,1,5\}$ for $c=9$), so $H/2-3\le n\le H/2+3$; this gives $L\le n\le M-2c-1$ for $L\ge8$ (as $2^{L-2}-3\ge L$), and $n$ is odd because $H/2=2^{L-2}$ is even and $(d+1)/2$ is odd for $d\equiv1\pmod4$. For every interior route with $n\le M-2c-1$ we have $J\le T_n\le T_{M-2c-1}=T_{M-2c}-(M-2c)<D_c$, as $M-2c\ge238>2$.
+
+\emph{Straddling routes.} C3: $s=L-1$, $n=2L+1$ (so $L-s=1\le n-1$ and $s\le n$), $A_{2L}=4L$ is even so $A_{2L}\bmod2=0$, and $2n=4L+2<2^{n-s}=2^{L+2}$ gives $\lfloor2n/2^{n-s}\rfloor=0$; Lemma~\ref{lem:seam} gives $\codeL=0\cdot2^{L-1}+(2^{L-1}-1)=H-1$. C4, C5: for $s\in\{2,3\}$ take $n=2^{L-s-2}+1$ (odd, $\ge L-s+1$), so $n-1=2^{L-s-2}$, $A_{n-1}=2^{L-s-1}$, and $A_{n-1}\bmod2^{L-s}=2^{L-s-1}$. With $m=2^{L-s-2}$ one has $2n+1=2m+3\le2^{m+1-s}=2^{n-s}$ (for $s=2$: $2m+3\le2^{m-1}$ with $m\ge16$; for $s=3$: $2m+3\le2^{m-2}$ with $m\ge8$), so the first $s$ digits of $B_n$ are $1^s$, and also $L-s\le n-1=m$ ($m\ge L-s$ holds for $L\ge8$). Lemma~\ref{lem:seam} gives $\codeL=2^{L-s-1}2^s+2^s-1=H+2^s-1$, i.e.\ $d=3$ for $s=2$ and $d=7$ for $s=3$. (For $L=7$ the case $s=3$ fails: $m=4$, $11>2^{2}$; this is why C5 needs $L\ge8$.) C6: exceptionality gives odd $n=n_A\ge L-1$ with $\lfloor2n/2^{n-L+1}\rfloor=4$; with $s=L-1\le n$, $L-s=1\le n-1$, $A_{n-1}$ even, Lemma~\ref{lem:seam} gives $\codeL=0+(2^{L-1}-1-4)=H-5$. The ends are $J=T_{n-1}+s\le T_n$ with $n\le\max(2L+1,2^{L-4}+1,n_A)\le M-2c-1$ for $L\ge8$ (as $2^{L-4}+1\le M-19$), hence $J<D_c$.
+
+The table has been replayed on every word of every length $8\le L\le16$ for both cuts where admissible, and at all boundaries and strides for $17\le L\le100$ (\lean{independent_check.py}, Section~5; \evidence{Finite certificate}, including the strictness $J<D_c$ for $v\ne H-c$).
+\end{proof}
+For $L=5,6,7$ the same conclusion with $c=5$, namely that all words of length $L$ end at some $J\le T_{2^L-10}-2=251,\,1483,\,7019$, is checked by direct enumeration of the first $7019$ digits (\evidence{Finite certificate}; also \evidence{Kernel-verified} in Lean, \lean{eulerCube2_coverage_upper} for $5\le L\le7$ through \lean{small_cover_verified}).
+
+\section{The lower bound and the exceptional lengths}\label{sec:lower}
+For $L\ge6$ and $r\in\{2,3\}$ let
+\[
+ w_{L,r}=0\,1^{L-2-r}\,0\,1^{r},\qquad v_{L,r}=2^{L-1}-2^r-1,\qquad n_r=2v_{L,r}=2^L-2^{r+1}-2 .
+\]
+(Thus $w_{L,2}=2^{L-1}-5$ and $w_{L,3}=2^{L-1}-9$.) The word has no factor $00$, begins with $0$, and ends with $11$.
+
+\begin{proposition}[Where $w_{L,r}$ occurs]\label{prop:occ}
+Let $L\ge6$, $r\in\{2,3\}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item (Interior) $w_{L,r}$ occurs inside block $n_r$ ending at $J=T_{n_r}-2$ (window $(n,h)=(n_r,2)$), and every other interior occurrence ends at some $J>T_{n_r}$.
+\item (Early) $w_{L,r}$ ends at no $J\le28$.
+\item (Straddling) If $w_{L,r}$ ends at some $J>28$ and the window is not interior, then $L-s=1$, the block $n$ containing $J$ is odd, $n\ge L-1$ and $\lfloor2n/2^{n-(L-1)}\rfloor=2^r$. Conversely such an $n$ gives an occurrence ending at $T_{n-1}+L-1$.
+\end{enumerate}
+Say that $(L,r)$ is \emph{seamed} if some odd $n\ge L-1$ satisfies $\lfloor2n/2^{n-L+1}\rfloor=2^r$; thus $L$ is exceptional iff $(L,2)$ is seamed. Consequently, if $(L,r)$ is not seamed, the first occurrence of $w_{L,r}$ ends exactly at $T_{n_r}-2$.
+\end{proposition}
+\begin{proof}
+(a) Let $v=v_{L,r}$, odd, with $v\equiv3\pmod4$ and $v<H$, and note $4v>M$ since $v\ge H-9$ and $M\ge64$. By Lemma~\ref{lem:interior} an interior occurrence at $(n,h)$ needs, for $n$ even, $q\equiv v\pmod M$, and for $n$ odd, $M-1-(q\bmod M)=v$, i.e.\ $q\equiv H+2^r\pmod M$; here $q=\lfloor2n/2^h\rfloor\ge0$, so $q\ge v$, resp.\ $q\ge H+2^r$. \emph{$n$ even}: $q$ is odd, so $h\ge2$ ($h=0,1$ give $q=2n,n$, both even); $h=2$ gives $q=n/2$ and $n=2q\ge2v=n_r$, with equality iff $q=v$ (the next admissible $q$ is $v+M$); $h\ge3$ gives $n\ge4q\ge4v>M>n_r$. \emph{$n$ odd}: $q$ is even; $h=1$ gives $q=n$ odd, impossible; $h=0$ gives $n=q/2\equiv H/2+2^{r-1}\pmod H$, which is even ($L\ge3$, $r\ge2$), contradicting $n$ odd; $h=2$ gives $q=(n-1)/2$, so $n=2q+1\ge M+2^{r+1}+1>n_r$; $h\ge3$ gives $n\ge4q>M$. If $n>n_r$ the window ends at $J\ge T_{n-1}+L>T_{n_r}$. The pair $(n_r,2)$ is admissible because $2+L\le n_r$.
+
+(b) The first $28$ digits are $0000011000101010011001110001$. The windows of length $\ge6$ in them that contain no $00$ are $010101$, $101010$ and $0101010$ (inspection; the script lists all windows). None contains $11$, while $w_{L,r}$ ends in $11$.
+
+(c) Let $J>28=T_7$ lie in block $n\ge8$ and let the window be non-interior, so it contains the last $L-s\ge1$ digits before the boundary $T_{n-1}$ and the first $s\ge1$ digits of $B_n$. If $n$ is even, Lemma~\ref{lem:bdry}(a): for $s\ge2$ the window contains $00$ (the start of $B_n$), impossible; for $s=1$ it ends in $1\,0$ (last digit of $B_{n-1}$ is $1$, first of $B_n$ is $0$), but $w_{L,r}$ ends in $11$. So $n$ is odd, $n\ge9$. By Lemma~\ref{lem:bdry}(b) the digits just before the boundary are $00$, so $L-s\ge2$ is impossible; hence $L-s=1$, $s=L-1\le n$. By Lemma~\ref{lem:seam} (with $A_{n-1}$ even) the value is $2^{L-1}-1-\lfloor2n/2^{n-L+1}\rfloor$, which equals $v_{L,r}=2^{L-1}-2^r-1$ iff $\lfloor2n/2^{n-L+1}\rfloor=2^r$. The converse is the same computation.
+
+The last sentence: by (b) and (c) every occurrence is interior (with $J>28$), and by (a) the earliest of these ends at $T_{n_r}-2$.
+\end{proof}
+
+\begin{proposition}[Exceptional lengths]\label{prop:typeA}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $L\ge6$ is exceptional (that is, \eqref{eq:typeA} has an odd solution $n\ge L-1$) iff $L=n-j+2$ for some $j\ge3$ and odd $n$ with $2^j<n<5\cdot2^{j-2}$. Every exceptional $L$ satisfies $L\ge8$, and the witness satisfies $n\le2L-2$. $L=8$ is exceptional with witness $n=9$.
+\item For $L\ge6$ the pairs $(L,2)$ and $(L,3)$ are not both seamed; that is, no $L\ge6$ admits both an odd $n\ge L-1$ with $\lfloor2n/2^{n-L+1}\rfloor=4$ and an odd $n\ge L-1$ with $\lfloor2n/2^{n-L+1}\rfloor=8$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) With $e=n-L+1\ge0$, $\lfloor2n/2^{e}\rfloor=4$ iff $4\cdot2^e\le2n<5\cdot2^e$ iff $2^{e+1}\le n<5\cdot2^{e-1}$; put $j=e+1$ and $L=n-e+1=n-j+2$. An odd $n$ cannot equal $2^j$ ($j\ge1$), and for $j\le2$ the interval $[2^j,5\cdot2^{j-2})$ contains only $n=2,4$, which are even; so $j\ge3$, $n\ge2^j+1\ge9$, and $L=n-j+2\ge2^j+3-j\ge8$. Also $2L-2-n=n-2j+2\ge2^j-2j+2>0$. For $j=3$ the only odd $n$ is $9$.
+
+(b) For $n\ge L-1$ put $q(n)=\lfloor2n/2^{n-L+1}\rfloor$. Then $q(n+1)=\lfloor(2n+2)/2^{n-L+2}\rfloor\le\lfloor4n/2^{n-L+2}\rfloor=q(n)$, so $q$ is non-increasing. Suppose odd $n_2,n_3\ge L-1$ with $q(n_2)=4$, $q(n_3)=8$. If $n_2\le n_3$ then $q(n_3)\le q(n_2)=4<8$, contradiction; so $n_3<n_2$ and, both being odd, $n_3+2\le n_2$. With $e=n_3-L+1$ we have $2n_3<9\cdot2^e$, so $2(n_3+2)<9\cdot2^e+4\le13\cdot2^e<4\cdot2^{e+2}$, i.e.\ $q(n_3+2)=\lfloor2(n_3+2)/2^{e+2}\rfloor<4$. Then $4=q(n_2)\le q(n_3+2)<4$, contradiction.
+\end{proof}
+Thus $L=5,6,7$ are not exceptional, and the exceptional lengths below $100$ are
+\[
+ 8,\ 15,\ 17,\ 30,\ 32,\ 34,\ 36,\ 61,\ 63,\ \dots,\ 75
+\]
+(replayed by exhaustive search in the script with the independent bound $n\le60L$ for $L\le300$, and the exclusion for all $L\le4000$).
+
+\section{Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:B}}\label{sec:proofA}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Coverage is monotone in $N$, so it suffices to show that all words occur in the first $\Nmin(L)$ digits and that $W(L)$ is the unique word first ending at $\Nmin(L)$. The closed forms follow from $T_{M-10}-2=\tfrac12(M^2-19M+86)$ and $T_{M-18}-2=\tfrac12(M^2-35M+302)$.
+
+\emph{$L\ge8$ not exceptional.} Proposition~\ref{prop:upper} with $c=5$: every word ends at some $J\le T_{M-10}-2$, and all words except $v=H-5=W(L)$ end at some $J<T_{M-10}-2$. Since $(L,2)$ is not seamed, Proposition~\ref{prop:occ} says that $w_{L,2}$ (value $H-5$) first ends exactly at $T_{n_2}-2=T_{M-10}-2$. So the word $H-5$ is absent from the first $T_{M-10}-3$ digits and is the only word whose first occurrence is at $T_{M-10}-2$.
+
+\emph{$L$ exceptional.} Proposition~\ref{prop:typeA}(b) shows that $(L,3)$ is not seamed, so by Proposition~\ref{prop:occ} the word $w_{L,3}$ (value $H-9$) first ends at $T_{n_3}-2=T_{M-18}-2$. Proposition~\ref{prop:upper} with $c=9$ shows that every word ends at some $J\le T_{M-18}-2$, strictly before unless $v=H-9$. Hence $\Nmin(L)=T_{M-18}-2$ with unique last word $H-9$.
+
+\emph{$L=6,7$} are not exceptional (Proposition~\ref{prop:typeA}); the lower bound is Proposition~\ref{prop:occ} as above, and the covering of all words by $T_{M-10}-2=1483,7019$ is the finite enumeration noted after Proposition~\ref{prop:upper}; its uniqueness of the last word is read off the same enumeration. \emph{$L=5$}: the thresholds, the absence of the word $01011$ from the first $250$ digits and the coverage of all $32$ words by digit $251$ are likewise finite computations ($T_{22}-2=251$). In Lean these finite steps are \texttt{decide +kernel} computations.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+(i) For $L\ge5$, $\Nmin(L)\le\tfrac12(4^L-19\cdot2^L+86)<2^{2L-1}$, and $\Nmin(L)\ge\tfrac12(4^L-35\cdot2^L+302)$. Taking $\log_2$ gives $\log_2\Nmin(L)=2L-1+O(2^{-L})$; since $U$ is non-decreasing, $U(N)=L$ for $\Nmin(L)\le N<\Nmin(L+1)$, which gives $U(N)=\tfrac12\log_2N+O(1)$.
+
+(ii) and (iv) are Lean statements (\lean{eulerCube2_coverage_sharp_bounds}, \lean{eulerCube2_coverage_exact_small}, \lean{eulerCube2_coverage_threshold}); (iv) also follows from Theorem~\ref{thm:A}: every word of length $L\ge5$ occurs, and a word of length $L\le4$ is a prefix of a word of length $5$ occurring at an end $J\ge5$. An eventually periodic sequence has only $O(1)$ distinct factors of each length, whereas all $2^L$ words of length $L$ occur in $X$; so the expansion is not eventually periodic and $X$ is irrational. (Each word $w$ occurs infinitely often, since $0^kw$ occurs for every $k$.)
+
+(iii) Since $\tfrac12\log_2N$ is increasing, $U(N)-\tfrac12\log_2N$ is largest on each interval at $N=\Nmin(L)$ and smallest at $N=\Nmin(L+1)-1$. At $N=\Nmin(L)<2^{2L-1}$ the value is $L-\tfrac12\log_2N=\tfrac12+\tfrac12\log_2(2^{2L-1}/N)$, which exceeds $\tfrac12$ and tends to $\tfrac12$ as $L\to\infty$. At $N=\Nmin(L+1)-1<2^{2L+1}$ it is $L-\tfrac12\log_2N=-\tfrac12+\tfrac12\log_2(2^{2L+1}/N)$, which exceeds $-\tfrac12$ and tends to $-\tfrac12$. Hence $\limsup=\tfrac12$ and $\liminf=-\tfrac12$. Comparing the endpoints of each plateau of $U$ says nothing about equality at intermediate integers, so attainment is decided separately. For $L\ge5$ one has $\Nmin(L)<2^{2L-1}<\Nmin(L+1)$ (the right inequality because $\Nmin(L+1)\ge\tfrac12(4^{L+1}-35\cdot2^{L+1}+302)>2^{2L-1}$ for $L\ge5$), so $U(2^{2L-1})=L$ and $U(N)-\tfrac12\log_2N=\tfrac12$ exactly at $N=2^{2L-1}$; for instance $U(512)=5$ since $251\le512<1483$. Thus the upper value $\tfrac12$ is attained infinitely often (the values at the left endpoints $N=\Nmin(L)$ are larger, but tend to $\tfrac12$). The lower value $-\tfrac12$ is not attained for $N\ge251$, by the strict inequality of~(ii); for small $N$ the quantity can equal or fall below $-\tfrac12$ (with $U=0$ before the words of length one are covered, $U(2)-\tfrac12\log_22=-\tfrac12$).
+\end{proof}
+
+\section{Relation to prior work}\label{sec:prior}
+\paragraph{Classical.} Jacobi's identity for $(\prod(1-q^n))^3$ and the triple product are in Jacobi's \emph{Fundamenta nova}~\cite{jacobi1829}; Andrews' short proof of the triple product is~\cite{andrews1965}, and the general theory is in~\cite{andrews1976}. These are not new, and the present paper uses them only to identify $X$ with Jacobi's triangular series. The Euler pentagonal theorem is not needed for the cube.
+
+\paragraph{Digit structure of lacunary series.} Erdős~\cite{erdos1948} proved that $\sum_{n\ge1}1/(2^n-1)$ is irrational by producing arbitrarily long blocks of zeros, separated by non-zero digits, in its binary expansion (as reported in the secondary literature; we did not re-read the original). The digit structure of $X$ is of the same flavour but much more rigid: after the first digit, a concatenation of explicit blocks. That structure is not new to the project. Phase~20 (GF-04, Theorem~7(a), \evidence{Paper proof}) already gives, for every radix $b\ge2$ and $j\ge2$, the zero-padded $2j$-digit block of $4j$ followed by the $(2j+1)$-digit block of $b^{2j+1}-4j-3$; at $b=2$ these are exactly the blocks $B_n$ of Theorem~\ref{thm:block} for $n\ge4$. Phase~46 (Theorem~11 of the digit-recurrence note) writes down the signed coefficient and the interior quotient used in Lemma~\ref{lem:interior}. We re-derive the block structure from $n=2$ on, with the zero-padding and borrow made explicit, so that the exposition depends on the classical triple product (quoted, Section~\ref{sec:jacobi}) and finite base cases only. The present contribution is the exact first-occurrence (coverage) threshold, the identification of the last word, the exceptional lengths and the formal statement for the product. We know of no earlier statement of an exact coverage threshold for $X$; this statement of non-existence is confined to the coverage result and to the sources actually searched (Section~\ref{sec:evidence}), and is provisional.
+
+\paragraph{Complexity of expansions.} Bugeaud's monograph~\cite{bugeaud2012} surveys normality, distribution modulo one and the complexity function; Adamczewski and Bugeaud~\cite{ab2007} prove that the expansion in an integer base of an irrational algebraic number has factor complexity $p(n)$ with $p(n)/n\to\infty$ (their Theorem~1), and Bailey, Borwein, Crandall and Pomerance~\cite{bbcp2004} give, for a real algebraic number of degree $D>1$, a lower bound for the number of $1$-bits among its first $N$ binary digits, valid for all sufficiently large $N$. Corollary~\ref{cor:B}(iv) shows that $X$ has the maximal complexity $p(L)=2^L$ for every $L$; this does not contradict those theorems, since it is consistent with $X$ being transcendental. Indeed the transcendence of this very $X$ already follows from Nesterenko's theorem on the algebraic independence of values of Ramanujan's $P,Q,R$ at $q=\tfrac12$~\cite{nesterenko1996}, as recorded in Phase~20 (Section~4 of the note on Euler's product; we did not re-derive it and do not use it). The complexity theorems themselves give no such implication here. Beyond that this paper claims only irrationality, which it proves. The quantity $U(N)$ studied here is finer than $p(L)$ for the whole expansion: it records for each prefix the largest length at which the prefix is still \emph{complete}.
+
+\paragraph{Repository results.} (GF-04, \evidence{Paper proof} with Lean support) For every radix $b\ge2$, $E_b^3\in K_b$ (i.e.\ the discrepancy $D_N\to1$), $E_b^3$ is base-$b$ disjunctive, and $0^L$ and $(b-1)^L$ each have frequency $\tfrac12$. Here the disjunctivity of $X=E_2^3$ is recovered in Corollary~\ref{cor:B}(iv) with a \evidence{Kernel-verified} proof and, for the first time, with explicit thresholds: how long a prefix must be. (GF-16, \evidence{Paper proof} with Lean support) For every radix $b\ge2$ and every reduced fraction $a/d$ with $d\ge2$ \emph{and $\gcd(d,b)=1$}, the discrepancies $D_N((a/d)E_b^3;b)$ converge to an exact rational limit in $[1/d,1)$. The coprimality is essential: for $b=d=2$ and $a=1$ the doubling orbit of $X/2$ is the orbit of $X$ shifted by one place, so removing and adding one sample changes the normalized extreme discrepancy by at most $1/N$, and $D_N(X/2;2)\to1$, outside $[1/d,1)=[1/2,1)$. (GF-20, \evidence{Paper proof}) For reduced $a/d$ with $\gcd(a,d)=\gcd(2,d)=1$, $d\ge2$, the number $(a/d)E_2^3$ is simply normal in base $2$ whenever the multiplicative order of $2$ modulo $d$ is odd. (GF-443, \evidence{Paper proof}, with Jacobi's identity as \evidence{External input}) For every radix $b\ge2$, every stride $r\ge1$ and every starting phase $0\le a<r$, the largest width $U_{b,r,a}(N)$ fully covered on starts $j\equiv a\pmod r$ within the first $N$ base-$b$ digits of $E_b^3$ satisfies, for every $N\ge1$, $\tfrac12\log_bN-\log_bC_{b,r}-1\le U_{b,r,a}(N)\le\tfrac12\log_bN+\tfrac12\log_b(1/c_b)$ with explicit constants ($c_2=1/8$ and $c_b=b^{-5}$ for $b\ge3$); in base $3$ the normalized thresholds $N^{(3)}_{\min}(L)/3^{2L}$ have the sharp limits $9/32$ (even $L$) and $81/200$ (odd $L$); and in base $2$ at strides $r\in\{2,4\}$ the threshold is $\tfrac12r^24^L+O_r(L^22^L)$ uniformly in the phase (the last two statements hold for sufficiently large $L$). The unrestricted binary case $b=2$, $r=1$ of GF-443 is the order of magnitude of Corollary~\ref{cor:B}; Theorem~\ref{thm:A} sharpens it to an exact value. None of GF-16 and GF-20 is a statement about coverage, and Theorem~\ref{thm:A} says nothing about $(a/d)X$ with $d\ge2$.
+
+\paragraph{Credits.} The digit structure comes from earlier phases of the project: Phase~20 (GF-04) for the even and odd blocks, and Phase~46 for the signed window formula and the interior quotient. Phase~47 (registry GF-442) supplied the coverage analysis: the hit table, the necessity argument for $L\ge16$, the seam analysis and finite certificates for $5\le L\le18$, which gave the bounds $T_{2^L-18}-2\le\Nmin(L)\le T_{2^L-10}-2$ and the exceptionality criterion (the model attributions in the repository record are Claude Sonnet 5.5 for the hit table and necessity argument, and GPT-6.2 Sol for the multi-boundary seam repair that lowered the proof threshold to $L\ge6$). Phase~48 closed the exact statement: Claude Sonnet 5.5 found five repairs to the upper-bound proof (central window to $|d|\le8$, the $d\in\{-7,5\}$ block, the $d=7$ seam, the witness bound $n\le2L-2$, validity for every exceptional length); GPT-6.2 Sol wrote \texttt{EulerCubeCoverage.lean}; GPT-6.2 Astra adapted the Jacobi formalization; Claude Opus 5.5 reviewed both Lean modules. The internal proof of the triple product and cube identity adapts Chapters 2--4 of the Lean~4 formalization \lean{xiangyazi24/invitation-to-qseries-lean}~\cite{huang2026} (Copyright \copyright\ 2026 Xiang Huang, Apache License~2.0, at the pinned revision cited there; the upstream README credits the Formally Correct project for the formalization), which follows Chan~\cite{chan2011}; the local port and the real-variable and radix-$b$ wrappers are contributions of the MathematicsResearch repository, and the pentagonal theorem comes from Mathlib~\cite{mathlib2020}. (The registry entry GF-449 concerns Lambert-series frequencies and is not used here.)
+
+\section{Evidence, formal verification and reproducibility}\label{sec:evidence}
+\subsection{Formal verification}\label{sec:formal}
+The statements below were checked in Lean~4 with Mathlib~\cite{demoura2021,mathlib2020}, at the research commit \lean{fe205b578969a0dc7b1fb1749f0754317263a1cc} (tree \texttt{fba9ff92\dots}; the Phase~48 Hail release gate for that commit passed \texttt{lake build}, \texttt{Audit.lean}, and \texttt{leanchecker} replays of both modules). Each depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. This package ran no \texttt{lake build}; the receipts are those of Phase~48.
+
+\begin{leanstmt}[\evidence{Kernel-verified}]\label{thm:lean}\raggedright
+In the module \lean{NormalityChecker.EulerCubeCoverage}, where \texttt{eulerCubeSum 2} denotes the series $\sum_{k\ge0}(-1)^k(2k+1)2^{-T_k}$ and \texttt{exactCoverageThreshold}$(L)$ is $T_{2^L-18}-2$ if $6\le L$ and \texttt{typeA}$(L,2)$ holds, and $T_{2^L-10}-2$ otherwise; here \texttt{typeA}$(L,r)$ is the statement $\exists n$ odd with $L-1\le n$ and $\lfloor2n/2^{n-(L-1)}\rfloor=2^r$ (natural-number division, i.e.\ \eqref{eq:typeA} for $r=2$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \lean{eulerCube2_coverage_exact}: for $5\le L$ and all $N$, every word of length $L$ ends at some $J\le N$ if and only if \texttt{exactCoverageThreshold}$(L)\le N$;
+\item \lean{eulerCube2_coverage_exact_iff_wordAt}: the same statement with the word read by \lean{SimpleNormalityKernel.wordAt} at the $0$-based start $n$ with $n+L\le N$;
+\item \lean{eulerCube2_exact_missing_word}: for $5\le L$, the word \texttt{exactHardWord}$(L)=2^{L-1}-9$ (exceptional) resp.\ $2^{L-1}-5$ is below $2^L$ and differs from the word ending at every $j$ with $L\le j\le\texttt{exactCoverageThreshold}(L)-1$;
+\item \raggedright \lean{eulerCube2_coverage_upper_of_typeA}, \lean{no_typeA_five_to_seven} (not \texttt{typeA}$(L,2)$ for $5\le L\le7$), \lean{eulerCube2_typeA_exclusion}, \lean{eulerCube2_hardWord_first}, and \lean{eulerCube2_exact_controls}: the pairs $(\Nmin,W)=(251,11),(28439,119),(514603,507),(536297623,16375)$ for $L=5,8,10,15$, by \texttt{decide +kernel};
+\item \raggedright \lean{eulerCube2_coverage_sharp_bounds}, \lean{eulerCube2_coverage_log2_bracket}, \lean{eulerCube2_coverage_rate}, \lean{eulerCube2_coverage_exact_small} (thresholds $6,8,24,43,251,1483,7019$ for $L=1,\dots,7$).
+\end{itemize}
+In the module \lean{NormalityChecker.JacobiTripleProduct}:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \lean{jacobi_triple_product}, \lean{jacobi_cube_identity} (for real $|q|<1$: $\bigl(\prod_{n\ge0}(1-q^{n+1})\bigr)^3=\sum_{k\ge0}(-1)^k(2k+1)q^{T_k}$, as \texttt{tprod}/\texttt{tsum}), and \lean{euler_pentagonal_theorem};
+\item \lean{eulerProduct_cube_eq_eulerCubeSum} (every radix $b\ge2$: $\bigl(\prod_{n\ge0}(1-b^{-(n+1)})\bigr)^3=\texttt{eulerCubeSum }b$) and \lean{eulerProduct_cubed_factors_eq_eulerCubeSum};
+\item \lean{eulerCube2_product_coverage_exact} (the headline statement): for $5\le L$ and all $N$, every word $w<2^L$ is read by \texttt{wordAt 2 L} at some start $n$ with $n+L\le N$ in the \emph{actual infinite product} $X=\bigl(\prod_{j\ge0}(1-(2^{-1})^{j+1})\bigr)^3$ if and only if \texttt{exactCoverageThreshold}$(L)\le N$.
+\end{itemize}
+\end{leanstmt}
+\noindent The last statement is the coverage equivalence of Theorem~\ref{thm:A} for the product (its conclusion contains no hard-word term; the missing-word statement is \lean{eulerCube2_exact_missing_word} for the series, transferred by the identification), with the series replaced by the product through \lean{eulerProduct_cube_eq_eulerCubeSum}; its proof rewrites the product to the series and closes by the series statement \lean{eulerCube2_coverage_exact_iff_wordAt}. The cross-provider review of the two modules found no Critical or Major defects (notes \lean{r-a-review-euler-opus.md}, \lean{r-jacobi-review-opus.md}); in particular \texttt{tprod}/\texttt{tsum} defaults are not used, and the real triple-product statements follow from complex ones by injectivity. \textbf{Cross-provider AI review is not independent human peer review.} Lean's \texttt{wordAt} reads digits $n+1,\dots,n+L$ with $0$-based start $n$, which corresponds to the end position $J=n+L$ of this paper.
+
+\paragraph{Relation between the hand proof and Lean.} The proofs in Sections~\ref{sec:jacobi}--\ref{sec:proofA} are written independently of the formal ones and follow their architecture (Lean's block lemma is \lean{eulerCube2_window_code}, hit table \lean{coverage_upper_with_cut}, necessity \lean{eulerCube2_hardWord_interior}, \lean{eulerCube2_hardWord_seam}, exclusion \lean{eulerCube2_typeA_exclusion}); the equivalence of the two has not been checked mechanically. Where this paper's argument is shorter (for instance the parametrization of exceptional lengths in Proposition~\ref{prop:typeA}, and the explicit uniqueness of the last word) it is a \evidence{Paper proof} and not a Lean declaration. Uniqueness of the last word is not stated in Lean (the declaration \lean{eulerCube2_exact_missing_word} is the absence of one word); in this paper it follows from the strict inequality in Proposition~\ref{prop:upper} for $L\ge8$ and from the finite enumeration for $L\le7$.
+
+\subsection{Evidence by statement}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{5.9cm}}
+\toprule
+Statement & Label & Where\\\midrule
+Theorem~\ref{thm:A}, thresholds and absence of $W(L)$ & \evidence{Kernel-verified} (Lean statements) and \evidence{Paper proof} (hand proof) & Section~\ref{sec:formal}; Sections~\ref{sec:digits}--\ref{sec:proofA}; $L\le12$ also \evidence{Finite certificate}\\
+Uniqueness of the last word $W(L)$ & \evidence{Paper proof} ($L\ge8$), \evidence{Finite certificate} ($L=5,6,7$ and all $L\le12$) & not a Lean declaration\\
+Product identification, $X=E^3$, and coverage for the actual product & \evidence{Kernel-verified} & \lean{eulerProduct_cube_eq_eulerCubeSum}; \lean{eulerCube2_product_coverage_exact}\\
+Cor.~\ref{cor:B}(ii) and coverage of every word in (iv) & \evidence{Kernel-verified} & \lean{eulerCube2_coverage_sharp_bounds}, \lean{eulerCube2_coverage_rate}, \lean{eulerCube2_coverage_exact_small} for the series; transfer by the identification above\\
+Cor.~\ref{cor:B}(iv): infinitely many occurrences, disjunctive, irrational & \evidence{Paper proof} (deduced from the coverage) & Section~\ref{sec:proofA}; no declaration for the bridge\\
+Cor.~\ref{cor:B}(i), (iii) (oscillation limits $\pm\tfrac12$; $\tfrac12$ attained at $N=2^{2L-1}$) & \evidence{Paper proof} (elementary consequence of Theorem~\ref{thm:A}) & not a Lean declaration; \lean{eulerCube2_coverage_sharp_bounds} gives the strict lower bound for $N\ge251$\\
+Frequencies $f_{0^L}=f_{1^L}=\tfrac12$, mixed words of frequency $0$, simple normality in base $2$, rate in $1-D_N$ (digits in base $2$) & \evidence{Paper proof} (GF-04, GF-20) & \lean{notes/phase20/euler-product.md}\\
+$D_N(X;2)\to1$, $D^+=1$ ($D_N$ the extreme interval discrepancy of $\{2^jX\}$, $0\le j<N$) & \evidence{Kernel-verified} for the series (\lean{eulerCube_discrepancy_tendsto_one}) & transfers to the product by \lean{eulerProduct_cube_eq_eulerCubeSum}\\
+Lower density $1/8$ and upper density $1/5$ of exceptional lengths & \evidence{Paper proof} (GF-442; not reproduced) & \lean{notes/phase47/w2-c-euler-general-audit-sol.md}\\
+Effective coverage bounds for every radix, stride and phase; ternary parity limits $9/32$, $81/200$; binary strides $2,4$ (GF-443) & \evidence{Paper proof}, Jacobi's identity as \evidence{External input} (not reproduced) & \lean{notes/phase47/w2-c-euler-general-audit-sol.md}\\
+Exact thresholds for $b\ge3$ and for restricted phases; quaternary limit; sharp constants in other cases & \evidence{Open}; the quaternary limit is a finite measurement only (Phase~47) & not claimed here\\
+Heuristic for independent bits & not a theorem & Section~\ref{sec:results}\\\bottomrule
+\end{tabular}
+\end{center}
+Finite digit statistics are finite measurements. They support, and do not prove, the infinite theorem.
+
+\subsection{Reproducibility}
+The script \lean{independent_check.py} (standard library only; exact integers and \texttt{Fraction}; no floating point, no \texttt{assert}, no project import; it audits its own source) replays: Jacobi's cube identity and the pentagonal theorem coefficient by coefficient through $q^{1000}$ ($45$ triangular terms); exact two-sided brackets of the cubed product and of the series, with the same $380$ binary digits; the digits of $X$ from alternating partial-sum brackets only ($8{,}822{,}099$ digits), the block theorem on them, brute-force $\Nmin(L)$ and the unique last word for $L=1,\dots,12$; the exceptional lengths and closed forms; the hit table ($273{,}116$ word--cut checks in all: exhaustive over the $163{,}840$ admissible word--cut pairs for $8\le L\le16$, plus boundaries and strides up to $L=100$) and the seam and size inequalities; interior-uniqueness for $6\le L\le13$; the block-boundary lemma for $6\le n<3000$; the first $28$ digits; and a carry-omission negative control (first wrong digit $3$, $141$ wrong digits among the first $40{,}000$). It produces identical output under \texttt{python -I -B} and \texttt{python -I -B -O}. See \texttt{VERIFICATION.md}.
+
+\subsection{Priority and readiness}
+Provisional. Only a limited, non-systematic literature search was possible (see \lean{PRIORITY_AND_READINESS.md}); no MathSciNet or zbMATH search has been made, and no human mathematician has reviewed this manuscript. The hand proofs of Sections~\ref{sec:jacobi}--\ref{sec:lower} were written by one model. A cross-provider AI review of the first draft (R-E, 5 December 2026, a different model family) found no Critical and four Major defects, all repaired in this version; that review is not independent human peer review and a second AI review of this repaired version has not been made.
+
+\paragraph{AI disclosure.} This manuscript was produced in an AI-assisted research project. Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers; this draft was written by Claude Sonnet 5.5. The author directed the project and is responsible for the content. Independent human specialist review is outstanding; cross-provider AI review is not independent human peer review.
+
+\section{Open questions}\label{sec:open}
+\begin{question}\label{q:radix}
+What are the exact coverage thresholds $N^{(b)}_{\min}(L)$ for the cube $E_b^3$ in radix $b\ge3$, for every $L$? GF-443 (\evidence{Paper proof}) already gives effective two-sided bounds of order $b^{2L}$ for every radix, and in base $3$ the sharp parity limits $9/32$ and $81/200$ of $N^{(3)}_{\min}(L)/3^{2L}$; what remains open is the exact value for each $L$ and, for example, a proof of the limit that Phase~47 measured for $b=4$ (tending to $\tfrac12$; a finite measurement only).
+\end{question}
+\begin{question}\label{q:square}
+Euler's square $E_2^2$ and its coefficients ($\eta(12\tau)^2$): is it disjunctive? Is there any coverage statement? (GF-04: open.)
+\end{question}
+\begin{question}\label{q:phase}
+For words read only at starts $j\equiv a\pmod r$, GF-443 (\evidence{Paper proof}) proves two-sided bounds in every radix, stride and phase, hence for fixed $r$ a loss of $O_r(1)$ in covered width relative to Theorem~\ref{thm:A}, and the sharp binary asymptotics $\tfrac12r^24^L+O_r(L^22^L)$ uniformly in the phase for $r\in\{2,4\}$. Open are the \emph{exact} thresholds for restricted phases, the sharp constants for strides other than $2$ and $4$, and a remainder that is uniform in $r$.
+\end{question}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

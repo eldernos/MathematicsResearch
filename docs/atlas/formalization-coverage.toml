@@ -1226,6 +1226,98 @@ external_analytic_dependencies = ["Nair (1982), lcm(1,...,n) >= 2^n for n >= 7 (
 remaining_obligations = []
 
 [[result]]
+id = "GF-455"
+headline_statement = "Kernel-verified all-prefix canonical binary digit bridge, irrationality, and bidirectional spectrum equality for binary divisibility-chain Lambert sums."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.LambertActualDigits.lambertReal_summable",
+  "NormalityChecker.LambertActualDigits.lambertReal_pos_lt_one",
+  "NormalityChecker.LambertActualDigits.lambertReal_floor_prefix",
+  "NormalityChecker.LambertActualDigits.irrational_lambertReal",
+  "NormalityChecker.LambertActualDigits.tendsto_lambertReal_digitFreq",
+  "NormalityChecker.LambertActualDigits.actualLambertSpectrum_eq_lambertSpectrum",
+  "NormalityChecker.LambertActualDigits.irrational_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.ten_seventeenths_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.three_fifths_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.thirteen_twenty_fourths_not_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.nine_sixteenths_not_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.seven_twelfths_not_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.nineteen_thirty_seconds_not_mem_actualLambertSpectrum",
+  "NormalityChecker.LambertActualDigits.twenty_nine_forty_eighths_not_mem_actualLambertSpectrum",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-456"
+headline_statement = "Kernel-verified exact cyclic carry recurrence, all-prefix 11-frequency convergence, and strict separation p₁₁(x_A) < 3337/10240 < 163/500 < 47/144 < p₁₁(x_B) at identical binary 1-frequency 10/17."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.LambertPairSeparation.cyclicPairCount_step_add",
+  "NormalityChecker.LambertPairSeparation.cyclicPairCount_step",
+  "NormalityChecker.LambertPairSeparation.tendsto_cyclicPairFreq",
+  "NormalityChecker.LambertPairSeparation.lambertPairFreq_tail_bound",
+  "NormalityChecker.LambertPairSeparation.tendsto_lambertReal_pairFreq",
+  "NormalityChecker.LambertPairSeparation.tendsto_lambertReal_pairPrefixFreq",
+  "NormalityChecker.LambertPairSeparation.tendsto_chainA_oneFreq",
+  "NormalityChecker.LambertPairSeparation.tendsto_chainB_oneFreq",
+  "NormalityChecker.LambertPairSeparation.chainA_level11",
+  "NormalityChecker.LambertPairSeparation.chainB_level11",
+  "NormalityChecker.LambertPairSeparation.pairFreq_separation_strong",
+  "NormalityChecker.LambertPairSeparation.chain_pair_separation",
+  "NormalityChecker.LambertPairSeparation.exists_lambert_pair_separation",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-457"
+headline_statement = "Cantor-set (2^ℵ₀) limiting binary 11-frequency fibres at 10/17, across infinite rational families, and for every irrational in (1/2, 5/8) outside an explicit 176-interval open outer cover of total measure < 7.442 × 10⁻⁸."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.LambertPairSeparation.cyclicPairCount_step_add",
+  "NormalityChecker.LambertPairSeparation.lambertPairFreq_tail_bound",
+  "NormalityChecker.LambertPairSeparation.tendsto_lambertReal_pairFreq",
+]
+missing_infinite_deductions = ["Formalize the 2-adic carry-divergence law c_r = 1 + v_2(r + θ), the Cantor-tree separation bounds at 10/17 and across infinite rational families, and the 176-interval irrational cycle certificate."]
+external_analytic_dependencies = []
+remaining_obligations = ["Close the residual exceptional cover W via an escape lemma for irrational targets."]
+
+[[result]]
+id = "GF-458"
+headline_statement = "Global structure of excluded rational Lambert frequencies: all odd denominators in (1/2, 5/8) attained, effective bounded-v₂ finiteness, all-depth stratum finiteness, exact 71-rational E^(1) classification, and 118 certified exclusions."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.LambertActualDigits.actualLambertSpectrum_eq_lambertSpectrum",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockCarry_causal",
+  "NormalityChecker.LambertDivisibilitySpectrum.blockCarry_odd",
+  "NormalityChecker.LambertDivisibilitySpectrum.irrational_mem_lambertSpectrum",
+]
+missing_infinite_deductions = ["Formalize odd-denominator attainment, bounded-v₂ effective finiteness, König signed-certificate finiteness, all-depth stratum finiteness, and the 55-state E^(1) classification."]
+external_analytic_dependencies = []
+remaining_obligations = ["Determine whether E = ((1/2, 5/8) ∩ Q) \\ S is finite or infinite (equivalently whether v₂(q) is bounded on E)."]
+
+[[result]]
+id = "GF-459"
+headline_statement = "Unconditional syndetic base-6 digit and digit-pair occurrence on actual pre-clearing gaps of α_{3,5} via consecutive-numerator linear shifts, plus two-gap obstructions."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the consecutive-gap linear-shift recurrence mod 6^m, least-period LTE proof P(m) = 2·3^(m−3), progressive-lifting finite-state reachability certificates, and two-gap skeleton/difference obstructions."]
+external_analytic_dependencies = []
+remaining_obligations = ["Prove bulk gap density limsup C_k/g_k > 0 or base-6 simple normality of α_{3,5}."]
+
+[[result]]
+id = "GF-460"
+headline_statement = "Exact word first-occurrence formula and log_c T_{b,c}(L) = Θ_{b,c}(b^L) waiting-time exponent for geometric divisibility-chain Lambert sums and the reciprocal Fermat constant (8-bit last word 10100000 at digit 2^251)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the aligned-block fixed-prefix margin M − P ≥ L + 2, exact first-occurrence endpoint formula, and non-crossing block lower bound log_c T_{b,c}(L) ≥ b^L/64 − O(1)."]
+external_analytic_dependencies = []
+remaining_obligations = ["Determine the exact leading constant in log_c T_{b,c}(L) / b^L."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"
