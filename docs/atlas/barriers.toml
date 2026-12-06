@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 52"
+status_as_of = "Phase 53"
 category_count = 5
-record_count = 241
+record_count = 246
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -3890,3 +3890,83 @@ bypass_conditions = "Break pairwise coprime independence across moduli (e.g., ov
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay)"
 sources = ["notes/phase52/w1-w1-wildcard-sonnet.md","notes/phase52/r1-w1-wildcard-review-sol.md","scripts/phase52_w1_wildcard_sonnet.py"]
+
+[[barrier]]
+id = "BA-242"
+name = "Fixed-modulus solubility of 73 D_k + D_{k−1} = 2^{n+1} and logarithmic-defect binary transition barrier for e"
+category = "information_limitation"
+registry_ids = ["GF-482"]
+expansion_ids = ["EA-02"]
+benchmarks = ["BC-16"]
+target_property = "Excluding 73/2 as a subsequential limit of 2^n ‖2^n e‖ via fixed congruences, or raising the leading coefficient of binary digit transitions T_e(N) above log₂ N via pointwise polynomial lower bounds on C_n = 2^n ‖2^n e‖."
+blocked_mechanism = "Fixed-modulus congruences modulo 2^M m (m odd) on F_{73,1}(k) = 2^{n+1}; pointwise polynomial lower bounds C_n ≫ n^A combined with the single-run inequality; and naive factorial-grid separation against S_j = Σ_{i ≤ j} 1/i!."
+statement = "Because 73 D_2 + D_1 = 512 = 2^9 holds on the even Padé branch, for every fixed modulus 2^M m (m odd) the congruence 73 D_k + D_{k−1} ≡ 2^{n+1} (mod 2^M m) admits solutions at arbitrarily large k and n (using the 2-adic root class for 2^M and k ≡ 2 mod m·oddpart((m−1)!) for m). Separately, even a pointwise polynomial bound C_n ≫ n^A (fixed A > 0) gives only an O(log n) additive run defect: alternating runs with n_{i+1} = 2 n_i − ⌈B log₂ n_i⌉ (B > A) satisfy C_n ≫ n^A while retaining T(N) = log₂ N + O(1)."
+witness_or_bound = "Exact lift of k = 2, N = 9 modulo every 2^M m; explicit alternating-run witness n_{i+1} = 2 n_i − ⌈B log₂ n_i⌉ with summable block losses log₂(2 n_i / n_{i+1}) = O(log n_i / n_i)."
+bypass_conditions = "Supply a new varying-modulus reciprocity obstruction or ordinary-size bound on the 2-adic root z_{73,1} for 73 D_k + D_{k−1} = 2^{n+1}, and a uniform linear-plus-log 2-adic valuation bound v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) (or proportional run-length loss per bounded block of starts) for T_e(N)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the 2-adic distance formulas and 9/2, 15/2, ternary [n+1,2n] positive theorems are kernel-verified in NormalityChecker.ComplementaryRadixBounds)"
+sources = ["notes/phase53/w1-e-limit-transitions-astra.md","notes/phase53/r1-e-review-opus.md","scripts/phase53_e_limit_transitions_astra.py"]
+
+[[barrier]]
+id = "BA-243"
+name = "Full-denominator translated-cylinder obstruction, Rényi α > 1 and Dim_FS = 1/2 open endpoints, and shared-window √Q single-difference barrier for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-485"]
+expansion_ids = ["EA-01","EA-33"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving OB-12 or a third recurrent base-4 digit of ln 2 from full reduced denominators and exact head differences, from closed Rényi α > 1 or Dim_FS(R;4) ≤ 1/2 remainder bounds, or from single-difference cancellation on shared (α_{2,3}, α_{2,5}) windows."
+blocked_mechanism = "Full reduced denominators and pairwise head differences of the 5-head packet {L_q, L_{3q}, A_q, A_{2q−1}, G_q} (and 12-node T_t) with fresh-prime band lifts; closed Rényi α > 1 and closed Dim_FS ≤ 1/2 tests on R = ln 2 − α_{2,3}; positive Taylor subsums with head ≤ 40; and first-order p-adic linearization on shared 3^m × 5^ℓ windows."
+statement = "On arbitrarily late two-prime bands I_p ∪ I_r, rational translations Δ = P j / M (M squarefree on (q/10, q]) preserve all exact tails, pairwise head differences, Taylor recurrence, fresh-prime b² lifts, v_3(Z_q + 2) = m + 1, and all five reduced denominators while realizing any prescribed base-4 digit string (leaving zero protected shifts for any chosen alphabet; and with y = 2/5 giving lim Q_B(1) = 13/50). On the information side, among Rényi orders α ≥ 1 only Shannon α = 1 has a closed zero-avoidance endpoint (R_0 attains log(4/3) at α = ∞ and avoiding joint-law mixtures attain it for all α ∈ (1, ∞]), and for all six two-digit pairs explicit finite-lookahead transducers attain Dim_FS(R;4) = 1/2 (due to Fourier zeros of κ_A); positive Taylor subsums with head ≤ 40 stay 2-digit on positions 25–900 for all six pairs (and zero-free for 3 rays). Finally, shared (α_{2,3}, α_{2,5}) windows satisfy N ≤ √(5Q/3), blocking single-difference cancellation (bypassed in GF-485 via two multiplicative differences for N/Q^{1/3} → ∞)."
+witness_or_bound = "ln M = (9/10)q + o(q) > (231/200)q ln 2; R_0 = Σ [s_i = 0] 4^(−i) attaining h_∞ = log(4/3); 6 explicit pair transducers with Dim_FS = 1/2; 7 exact Taylor-subsum witnesses on positions 25–900; N ≤ √(5Q/3) on shared 3^m × 5^ℓ windows."
+bypass_conditions = "Pin the anchored non-3 numerator residues at primes dividing M (where translation shifts [ℓ L_q]_ℓ) and prove an anchored phase location bound specifically at the designated twist τ = 1; the shared-window √Q single-difference barrier is bypassed by two multiplicative differences in GF-485."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase53/w1-l1-log2-engine-sol.md","notes/phase53/w1-l2-log2-info-opus.md","notes/phase53/w2-ex-log-3node-carry-astra.md","notes/phase53/r1-l1piq-review-opus.md","notes/phase53/r1-l2-review-astra.md","notes/phase53/r2-ex-log-review-opus.md"]
+
+[[barrier]]
+id = "BA-244"
+name = "Combined-numerator BBP grid mixing, BBP translation equivariance versus π² digit-blindness, and direct-versus-descent pair-discrepancy loss"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-484"]
+expansion_ids = ["EA-05"]
+benchmarks = ["BC-08","BF-24"]
+target_property = "Forcing a prescribed or third recurrent base-4 digit of π via partial combined BBP numerator congruences, BBP+π² translate separation, or radix descent from base b^k to base b."
+blocked_mechanism = "Prescribing the combined BBP numerator modulo M | E_n^* with unfixed cofactor q = E_n^*/M > 1; separating π from its translates π + k/m via BBP rows or π² enclosures; and descending base-b^k discrepancy or pair constants to base b."
+statement = "If q = E_n^*/M > 1 is unfixed in the combined BBP numerator, every odd q ≥ 5 grid contains both hits and misses for every single-digit mask A_d, every odd q ≥ 7 grid mixes every pair-exit mask (with exact realization of all length-L hex words iff q ≥ 16^L), and even q = 15 with x = 0 shows row-level pair-exit mixing fails to force a third digit in one translate. BBP rows are translation-equivariant (adding (16^n k mod m)/m with identical tail), whereas π² enclosures separate π from π + k/m (forcing square-origin denominator ≥ c_m 2^{s/2}) without yielding digit recurrence. Finally, radix descent from base b^k to base b is sharp along actual orbits with factor C_{b,k} = (b^k − 1)/(k(b − 1)) (losing 5/2 from base 16 to 4, moving the threshold from 1/3 to 2/15), and descending the sharp base-b^k pair constant gives 1 − 1/(k(b^k + 1)) > b/(b + 1) for every b, k ≥ 2 (while direct base-b reading of the fine shift 1/(b^k + 1) also exceeds b/(b + 1) for all k ≥ k_0(b))."
+witness_or_bound = "Exact small-grid mixing thresholds q = 5 (A_d) and q = 7 (pair exits); m = 15, x = 0 rational counterexample; descent loss 1 − 1/(k(b^k+1)) > b/(b+1) and crossing table k_0(b) = 5,4,4,4,5,5,6,6,7 (2 ≤ b ≤ 10); explicit Champernowne two-digit witness attaining D(x; 4^h) → 1/3."
+bypass_conditions = "Control the actual unshifted combined BBP numerator phase of π infinitely often (for example proving D^−(π; 16) < 1/3 directly without descent), and use direct base-b coboundaries with shift 1/(b + 1) rather than fine-shift descent."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the Lean radix-descent theorem itself is audited in DigitMassTransfer.radixDiscrepancy_descent)"
+sources = ["notes/phase53/w1-pi-radix-bbp-astra.md","notes/phase53/w2-ex-pi-radix-opus.md","notes/phase53/r1-l1piq-review-opus.md","notes/phase53/r2-ex-pirad-review-sol.md"]
+
+[[barrier]]
+id = "BA-245"
+name = "Finite-basis hidden-mass Fourier obstruction and generic alternating-sign logarithmic repeat barrier for ternary √2 and φ"
+category = "information_limitation"
+registry_ids = ["GF-486"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Transferring the infinite-support Λ(N) ≫ N^{3/5−δ} saturation lower bound to finite near-extremal additive 2-bases, or forcing ternary digit 1 in √2 or φ via balanced-sign alternation repeat ceilings."
+blocked_mechanism = "Radial L^1/L^2 Fourier transfer ‖F^2‖_1 for finite sets A_n ⊂ [0, n]; triple-coupling (φ, φ + 1/2, √5) and Theorem Z on signed copies; and inferring super-logarithmic signed repeats from balanced-sign alternation."
+statement = "Although true self-convolution saturation forces Λ(N) = Σ_{j ≤ N} |r_j − 2| ≫ N^{3/5−δ} infinitely often for infinite supports (refuting BA-237's synthetic pulse model), for finite sets A_n ⊂ [0, n] the polynomial square F^2 places pair mass of order n beyond n where ‖R‖_1 ≤ ‖R‖_2 ≪ n^{3/4} exceeds S(n) ≍ √n, preventing the radial Fourier transfer from yielding any lower bound above the Ω(√n) parity bound. On the ternary side, although quadratic norms and the p-adic Subspace Theorem exclude every signed/Gray repeat of length ≥ δ(n + p) (excluding W1-Q's exponential-complexity model at shifted cuts (62, 64) with length 129 > 125), the triple (φ, φ + 1/2, √5) shares an even denominator q = 3^n(3^p − σ) supplying no independent approximation, Theorem Z gives only zero-run bookkeeping, and almost every i.i.d. alternating-sign ternary-1 avoider x_w satisfies LCE(n, n + p) < 3 bitlength(n + p) eventually, surviving every sublinear repeat ceiling."
+witness_or_bound = "Finite hidden-mass bound ‖R‖_2 ≪ n^{3/4} vs S(n) ≍ √n; even denominator 2 | 3^n(3^p − σ); Borel–Cantelli sum Σ_{s ≥ 2} (s − 1)/s^3 < ∞ giving LCE < 3 bitlength(n + p) a.s. for alternating avoiders."
+bypass_conditions = "Control finite-basis squared error directly on [0, n] without radial infinite-series energy, and use arithmetic structure of √2 or φ beyond sublinear repeat-length exclusions and superlinear word complexity to attack OB-02."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase53/w1-q-sqrt2-phi-sol.md","notes/phase53/w2-ex-q-conv-ternary-sonnet.md","notes/phase53/r1-l1piq-review-opus.md","notes/phase53/r2-ex-q-review-astra.md"]
+
+[[barrier]]
+id = "BA-246"
+name = "All-rational D⁺(x* + r; b) = 1 dichotomy against inf_{r ∈ ℚ} D⁻(x + r; b) = 0"
+category = "transfer_counterexample"
+registry_ids = ["GF-483"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Upgrading the universal Weyl–Parseval–LeVeque rational-coset theorem inf_{r ∈ ℚ} D⁻(x + r; b) = 0 (and sharp pair bound min(D⁻(x; b), D⁻(x + 1/(b+1); b)) ≤ b/(b+1)) from lower discrepancy D⁻ to upper discrepancy D⁺ across rational translates."
+blocked_mechanism = "Replacing D⁻ by D⁺ in rational-translate discrepancy averages for arbitrary irrational inputs x."
+statement = "While every real x and base b ≥ 2 satisfy (1/m) Σ_{k=0}^{m−1} D⁻(x + k/m; b)^3 ≤ Φ_b(m) and hence inf_{r ∈ ℚ} D⁻(x + r; b) = 0 (with sharp universal pair constant b/(b + 1) kernel-verified in Lean 4), for every base b ≥ 2 there exists an explicit irrational x* ∈ ℝ such that D⁺(x* + r; b) = 1 holds simultaneously for every rational translate r ∈ ℚ."
+witness_or_bound = "Explicit super-exponentially growing block irrational x* cycling over all rational period denominators so every r ∈ ℚ experiences full-length constant-digit plateaus infinitely often (extending BA-240 from {0, 1/3} to all of ℚ)."
+bypass_conditions = "Impose a limsup-stability / single-limit-measure hypothesis or prove a direct arithmetic upper discrepancy bound on a specific target constant."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the complementary D⁻ sharp pair bound b/(b+1) is kernel-verified in NormalityChecker.ComplementaryRadixBounds.universal_pair_liminf_discrepancy_le)"
+sources = ["notes/phase53/w1-w-wildcard-neon.md","notes/phase53/r1-pubw-review-sol.md","scripts/phase53_w_wildcard_neon.py"]

@@ -1,0 +1,48 @@
+# Research coordination and multi-wave protocol
+
+This document records the durable coordination architecture used across Phases 50–53 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
+
+## 1. Multi-wave execution model
+
+Every research phase runs on a dedicated phase branch created from the latest verified phase receipt commit (leaving `main` untouched unless a merge is explicitly requested) and executes four waves:
+
+1. **Wave I — Independent Discovery.** Partition the target constants and mathematical tracks into disjoint lanes with disjoint owned note and script files (`notes/phaseNN/*.md`, `scripts/phaseNN_*.py`). Keep genuinely distinct approaches to the same open target (for example, Route A rational-head arithmetic vs. Route B information/carry/decomposition methods on ln 2) independent during Wave I so neither team anchors the other. Reserve at least one **protected independent wildcard lane** free to pursue high-leverage universal laws, obstructions, or cross-radix identities outside the main track list.
+2. **Wave II — Cross-Track Exchanges & Wave I Cross-Provider Review.**
+   - Pair Wave I outputs across complementary tracks on **the same index or arithmetic object** (e.g., 3-node logarithm heads with carry/two-clock criteria; BBP/π² enclosures with sharp translate discrepancy and coboundaries; true binary self-convolution tails with convolution duals and balanced-ternary Gray windows). The explicit goal is producing theorems or sharp separations that neither Wave I lane had on its own.
+   - Independently audit **every** Wave I lane across providers (OpenAI-family reviewer for Anthropic-family author and vice versa; independent provider for Neon wildcard). Every reviewer must re-derive the core mathematical steps, independently replay the exact verifier script in both `-I -B` and `-I -B -O` modes, run an independent AST audit, and issue a structured verdict (`Accept`, `Accept with minor fixes`, `Revise`, `Reject`) with `Critical`/`Major`/`Minor`/`Nit` classifications. Repair all Critical/Major/Minor findings before integration.
+3. **Wave III — Cross-Provider Review of Exchanges, Lean 4 Formalization, Manuscript Readiness & Continuity.**
+   - Cross-provider audit every Wave II exchange and repair all findings.
+   - Formalize the strongest **zero-external-input** (or cleanly parameterized) phase breakthroughs in Lean 4 on the remote Linux build server `hail` (`~/phase38-full-gate`, never WSL), requiring `lake build` with zero warnings, standalone `lake env leanchecker`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), zero forbidden tokens, and explicit **non-vacuity** verification of every theorem hypothesis.
+   - Cross-provider read-only audit of the new Lean module on Hail (`R3-Lean-*`), verifying mathematical faithfulness, non-vacuity, and absence of shortcuts.
+   - Maintain internal manuscript candidates only when convention, strictness, compactness, and literature priority checks pass (`papers/candidate-*`); never touch `papers/manifest.toml`, `papers/SHA256SUMS`, or archived manuscripts without explicit release approval, and never submit externally or contact authors.
+   - Update [`docs/research-frontier.md`](research-frontier.md) with the post-phase frontier.
+4. **Wave IV — Repository Integration, Full Hail Release Gate, Receipt Commit & Push.**
+   - Wire new Lean modules into `NormalityChecker.lean`, `Audit.lean`, and `docs/data/topics.toml`.
+   - Register principal results in `docs/registry/GF.toml`, permanent limitations in `docs/atlas/barriers.toml` (updating `docs/atlas/BARRIERS_SCHEMA.md` and `docs/atlas/formalization-coverage.toml`), inventory updates in `notes/phase38/coverage-manifest.toml`, `notes/phase38/representation-graph.json`, and `scripts/phase38_validate_inventory.py`, occurrence-benchmark notes in `docs/benchmarks/occurrence-benchmarks.toml` (never altering `BC-01`–`BC-50` or `BF-01`–`BF-27` without a registered/published theorem), and the prose survey in `README.md`.
+   - Bundle the research commit to Hail (`~/phase38-full-gate`), refresh generated declarations/figures/portal (`NORMALITY_UPDATE_THEOREM_INDEX=1 lake env lean scripts/readme_theorems.lean`, `python3 scripts/figures/build.py`, `python3 scripts/portal.py build`), pull generated artifacts back, amend the research commit, re-bundle to Hail, and run the **full Hail release gate**: `VERIFY_JOBS=6 bash scripts/verify.sh`, standalone `leanchecker`, dual-mode (`-I -B` and `-I -B -O`) Python replay of every phase verifier, `portal.py check --strict`, `occurrence_benchmarks.py check`, `phase29_constraint_synthesis.py`, `phase38_validate_inventory.py`, and `papers/check_release.py`.
+   - Commit a receipt-only successor commit (`notes/phaseNN/verification.md` + final `notes/phaseNN/CHECKPOINT.md`) and push the phase branch to `origin`.
+
+## 2. Evidence discipline and verification rules
+
+- **Strict label separation:** Every theorem or observation carries exactly one repository evidence label: `Kernel-verified`, `Lean-supported paper proof`, `Paper proof`, `Finite certificate`, `Conditional`, `External input`, or `Open` ([`docs/research-objectives.md`](research-objectives.md)).
+- **Zero-float exact replay standard:** Every computational certificate script (`scripts/phaseNN_*.py`) uses standard-library exact `int`/`Fraction` arithmetic only, rejects `float`/`complex` literals and constructors, `ast.Div`, and `assert` via an embedded AST check, and must produce exit code `0`, empty stderr, and byte-identical stdout under `python3 -I -B` and `python3 -I -B -O`. Both Windows CRLF and Linux LF stdout digests are distinguished explicitly whenever text-mode output differs by line ending.
+- **No AI peer-review conflation:** Cross-provider AI review is an internal error-catching discipline and is **never** independent human peer review.
+- **No finite-measurement inflation:** Finite digit statistics, window counts, and empirical collision measurements are recorded strictly as finite measurements and never alter a permanent benchmark status.
+
+## 3. Shared Arithmetic Search Engine catalogue (Hail)
+
+- The five read-only SQLite databases on Hail (`~/phase38-full-gate`: `ln2-grind.sqlite`, `log-multi.sqlite`, `mixed-clocks.sqlite`, `smoke.sqlite`, `theta-order3.sqlite`; 61,065 records total) are queried exclusively via `scripts/arithmetic_research_engine.py` in read-only `--local` mode (see [`.agents/skills/arithmetic-research-engine/SKILL.md`](../.agents/skills/arithmetic-research-engine/SKILL.md)).
+- Any cited catalogue card must record its full 64-hex ID, source revision, `dirty_scripts` flag, recorded vs. replay checker SHA-256, `compatibility` gate status, exact finite scope, and explicit missing hypotheses. No bounded search request is run without explicit authorization.
+
+## 4. Continuing owners and review pairings
+
+| Track / Asset | Continuing research owner role | Cross-provider reviewer pairing |
+| --- | --- | --- |
+| Classical `ln 2` rational heads & Hail Engine catalogue | Route A owner (`Sol` / `Astra`) | Anthropic (`Opus` / `Sonnet`) |
+| Classical `ln 2` information theory, carry & decompositions | Route B owner (`Opus`) | OpenAI (`Astra` / `Sol`) |
+| Classical `π` BBP / `π²` & radix reduction | Radix/BBP owner (`Astra`) | Anthropic (`Opus`) |
+| Classical `√2`, `φ` true convolution & balanced-ternary | Quadratic owner (`Sol` / `Sonnet`) | Cross-provider (`Opus` / `Astra`) |
+| Classical `e` Padé 2-adic/3-adic & reciprocity sieves | Euler owner (`Astra`) | Anthropic (`Opus`) |
+| Universal complementary-radix wildcard & coboundaries | Protected wildcard owner (`Neon` / `self`) | OpenAI (`Sol`) / Anthropic (`Opus`) |
+| Lean 4 formalization (`NormalityChecker/*.lean`) | Lean formalizer (`Sol`) | Read-only Hail auditor (`Opus`) |
+| Internal manuscripts & literature priority audits | Publication auditor (`Sonnet`) | OpenAI (`Sol`) + mandatory human specialist gates |

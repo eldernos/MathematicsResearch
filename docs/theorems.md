@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3431 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3455 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 707 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 731 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4689,6 +4689,37 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ClassicalDigitObstructions.atomic_midpoint_dominating_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L2911) [GF-474](results.md#gf-474) | The seven-row dual handles the exact midpoint grid with an added positive error measure. |
 | [`ClassicalDigitObstructions.finite_additive_two_basis_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L3040) [GF-474](results.md#gf-474) | An unrestricted finite additive two-basis satisfies the explicit `50/111` bound. |
 | [`ClassicalDigitObstructions.finite_additive_two_basis_coefficient_lt`](../NormalityChecker/ClassicalDigitObstructions.lean#L3112) [GF-474](results.md#gf-474) | The leading coefficient of the finite additive basis bound is below `0.4585`. |
+
+### ComplementaryRadixBounds
+
+[`NormalityChecker/ComplementaryRadixBounds.lean`](../NormalityChecker/ComplementaryRadixBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ComplementaryRadixBounds.run_top_le_shifted_zero`](../NormalityChecker/ComplementaryRadixBounds.lean#L116) [GF-483](results.md#gf-483) | Each completed top-digit run charges a distinct zero of the positive translate. |
+| [`ComplementaryRadixBounds.run_zero_le_shifted_top`](../NormalityChecker/ComplementaryRadixBounds.lean#L185) [GF-483](results.md#gf-483) | Each completed zero run charges a distinct top digit of the negative translate. |
+| [`ComplementaryRadixBounds.binary_order3_exclusion_fifth`](../NormalityChecker/ComplementaryRadixBounds.lean#L362) [GF-483](results.md#gf-483) | Every constant three-bit word in a nonzero fifth translate charges both source digits. |
+| [`ComplementaryRadixBounds.binary_triple_A1_coboundary`](../NormalityChecker/ComplementaryRadixBounds.lean#L511) [GF-483](results.md#gf-483) | The absolute single-bit contrasts of the three third translates have total at most `1 + 2/N`. |
+| [`ComplementaryRadixBounds.pade_ratio_distance_two_even`](../NormalityChecker/ComplementaryRadixBounds.lean#L773) [GF-482](results.md#gf-482) | Exact 2-adic distance between Padé ratios at distinct positive even indices. |
+| [`ComplementaryRadixBounds.pade_ratio_distance_two_odd`](../NormalityChecker/ComplementaryRadixBounds.lean#L787) [GF-482](results.md#gf-482) | Exact 2-adic distance on each odd index class modulo four. |
+| [`ComplementaryRadixBounds.pade_valuation_two_minus_seven`](../NormalityChecker/ComplementaryRadixBounds.lean#L801) [GF-482](results.md#gf-482) | The first product-seven difference has its 2-adic root at index two. |
+| [`ComplementaryRadixBounds.pade_valuation_two_seven_minus`](../NormalityChecker/ComplementaryRadixBounds.lean#L810) [GF-482](results.md#gf-482) | The reciprocal product-seven form has its 2-adic root at index minus two. |
+| [`ComplementaryRadixBounds.pade_odd_coordinates_signed_congruence`](../NormalityChecker/ComplementaryRadixBounds.lean#L908) [GF-482](results.md#gf-482) | The signed product of the odd Padé coordinates is `-1` modulo eight. |
+| [`ComplementaryRadixBounds.pade_valuation_two_product_three_or_five_lt_three`](../NormalityChecker/ComplementaryRadixBounds.lean#L917) [GF-482](results.md#gf-482) | Product-three and product-five forms have 2-adic valuation below three. |
+| [`ComplementaryRadixBounds.pade_dyadic_odd_product_exclusion`](../NormalityChecker/ComplementaryRadixBounds.lean#L1031) [GF-482](results.md#gf-482) | Large dyadic coordinates have absolute product at least nine, with signed positive product at least fifteen. |
+| [`ComplementaryRadixBounds.pade_dyadic_odd_product_large_index`](../NormalityChecker/ComplementaryRadixBounds.lean#L1086) [GF-482](results.md#gf-482) | Any dyadic form at a sufficiently large Padé index has absolute odd-coordinate product at least nine, independently of its exponent. |
+| [`ComplementaryRadixBounds.euler_dyadic_floor_nine_halves`](../NormalityChecker/ComplementaryRadixBounds.lean#L1255) [GF-482](results.md#gf-482) | The eventual scaled dyadic distance of Euler's number has lower limit at least nine halves. |
+| [`ComplementaryRadixBounds.euler_dyadic_floor_fifteen_halves_pos`](../NormalityChecker/ComplementaryRadixBounds.lean#L1275) [GF-482](results.md#gf-482) | The eventual signed scaled dyadic error for every integer below the scaled Euler value. |
+| [`ComplementaryRadixBounds.pade_valuation_three_add`](../NormalityChecker/ComplementaryRadixBounds.lean#L1473) [GF-482](results.md#gf-482) | Exact 3-adic valuation of the sum of consecutive Padé denominators. |
+| [`ComplementaryRadixBounds.pade_valuation_three_sub`](../NormalityChecker/ComplementaryRadixBounds.lean#L1485) [GF-482](results.md#gf-482) | Exact 3-adic valuation of the difference, including infinity at index one. |
+| [`ComplementaryRadixBounds.euler_bounded_scaled_exp_gap`](../NormalityChecker/ComplementaryRadixBounds.lean#L1777) [GF-482](results.md#gf-482) | Two bounded dyadic solutions with the same coordinates and index class have an exponential gap. |
+| [`ComplementaryRadixBounds.euler_smooth23_floor_five_halves`](../NormalityChecker/ComplementaryRadixBounds.lean#L2089) [GF-482](results.md#gf-482) | Along denominators `s * 2^u * 3^v`, the eventual scaled distance of Euler's number has lower limit at least five halves for every fixed positive cofactor `s`. |
+| [`ComplementaryRadixBounds.euler_ternary_window_has_transition`](../NormalityChecker/ComplementaryRadixBounds.lean#L2215) [GF-482](results.md#gf-482) | Every sufficiently late ternary window at positions `n + 1` through `2*n` contains a transition. |
+| [`ComplementaryRadixBounds.euler_ternary_transition_count`](../NormalityChecker/ComplementaryRadixBounds.lean#L2251) [GF-482](results.md#gf-482) | At least `Nat.log 2 N - C` transitions occur inside the first `N` ternary digits. |
+| [`ComplementaryRadixBounds.universal_pair_discrepancy_sharp`](../NormalityChecker/ComplementaryRadixBounds.lean#L2359) [GF-483](results.md#gf-483) | The given rational witness and its complementary translate both attain the sharp value at every positive even prefix length. |
+| [`ComplementaryRadixBounds.universal_pair_discrepancy_le_of_three_le`](../NormalityChecker/ComplementaryRadixBounds.lean#L2551) [GF-483](results.md#gf-483) | The complementary pair bound in bases at least three. |
+| [`ComplementaryRadixBounds.universal_pair_discrepancy_le`](../NormalityChecker/ComplementaryRadixBounds.lean#L2840) [GF-483](results.md#gf-483) | A base-`b` complementary pair has finite-prefix discrepancy at most `b/(b+1) + 1/N` in at least one coordinate. |
+| [`ComplementaryRadixBounds.universal_pair_liminf_discrepancy_le`](../NormalityChecker/ComplementaryRadixBounds.lean#L2856) [GF-483](results.md#gf-483) | The lower limiting discrepancy of at least one member of a complementary pair is at most `b/(b+1)`. |
 
 ### CorrectedNumeratorIncidence
 

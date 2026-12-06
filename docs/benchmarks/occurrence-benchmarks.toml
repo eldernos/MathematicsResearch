@@ -7,7 +7,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 52"
+status_as_of = "Phase 53"
 id_prefix = "OB"
 
 [[occurrence]]
@@ -16,7 +16,7 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-14"]
-registry_ids = ["GF-461", "GF-466", "GF-474", "GF-479"]
+registry_ids = ["GF-461", "GF-466", "GF-474", "GF-479", "GF-486"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
@@ -37,7 +37,7 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-13", "EOP-14"]
-registry_ids = ["GF-410", "GF-428", "GF-461", "GF-467", "GF-470", "GF-473", "GF-478", "GF-480"]
+registry_ids = ["GF-410", "GF-428", "GF-461", "GF-467", "GF-470", "GF-473", "GF-478", "GF-480", "GF-484", "GF-486"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -121,7 +121,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-410"]
+registry_ids = ["GF-403", "GF-410", "GF-484"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -142,7 +142,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-410", "GF-412"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-484"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -247,7 +247,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477", "GF-483", "GF-485"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -310,20 +310,20 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = ["GF-183", "GF-464", "GF-469", "GF-476"]
+registry_ids = ["GF-183", "GF-464", "GF-469", "GF-476", "GF-482"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e (Euler 1744). From the dyadic bound GF-183, GF-464 extracts the explicit all-N lower bound T_e(N) ≥ ⌊log₂ N⌋ for every N ≥ 1; GF-469 kernel-verifies that the only power-of-two convergent denominators of e are {1, 4, 32} and deduces the sharp all-N dyadic constant min_{N≥1} 2^N ‖2^N e‖ = 32(87 − 32e) uniquely at N = 5; and GF-476 kernel-verifies liminf_{n→∞} 2^n ‖2^n e‖ ≥ 3/2 and eventual run cap H_n ≤ n − 1 in Lean 4, plus consecutive run spacing L ≤ d + 1 after near-maximal runs on paper (excluding BA-229 and all fixed right shifts)."
+strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e (Euler 1744). From the dyadic bound GF-183, GF-464 extracts the explicit all-N lower bound T_e(N) ≥ ⌊log₂ N⌋ for every N ≥ 1; GF-469 kernel-verifies that the only power-of-two convergent denominators of e are {1, 4, 32}; GF-476 kernel-verifies liminf 2^n ‖2^n e‖ ≥ 3/2 and eventual H_n ≤ n − 1; and GF-482 raises the dyadic floor to liminf 2^n ‖2^n e‖ ≥ 73/2 on paper (≥ 79/2 off n ≡ 8 mod 5544 and on rounding-down shifts, with finite certificate) while kernel-verifying ≥ 9/2 (and ≥ 15/2 on rounding-down shifts) in NormalityChecker.ComplementaryRadixBounds, proving at most O_U(1 + log-star N) bounded-distance shifts through N."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
-gap_bounds = "Linear waiting time: the irrationality exponent of e is 2, so for every C > 2 and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of e. GF-464 proves binary digits N + 1 through 2N + 2 are never all equal for any N ≥ 0, GF-469 sharpens this to positions N + 1 through 2N + 1 for every N ≥ 1 except N = 5, and GF-476 kernel-verifies in Lean 4 that positions N + 1 through 2N are eventually never all equal (H_N ≤ N − 1) and proves on paper that near-maximal runs of length N − d (0 ≤ d ≤ (1/2 − ε) log₂ N) are immediately followed by runs of length at most d + 1. Whether a single digit has bounded gaps is open."
+gap_bounds = "Linear waiting time: the irrationality exponent of e is 2, so for every C > 2 and all large N each binary digit occurs between positions N + 1 and C·N. GF-464 proves binary digits N + 1 through 2N + 2 are never all equal for any N ≥ 0, GF-469 sharpens this to positions N + 1 through 2N + 1 for every N ≥ 1 except N = 5, GF-476 kernel-verifies eventual H_N ≤ N − 1, and GF-482 sharpens the eventual binary run cap to H_N ≤ N − 6 on paper (with constrained successor lengths) while kernel-verifying the 9/2 and 15/2 dyadic floors in Lean 4. Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
 strength_class = "literature"
-source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137, written in 1737; explicit all-N form, {1, 4, 32} classification, and kernel-verified liminf ≥ 3/2 in GF-464, GF-469 and GF-476"
+source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137, written in 1737; explicit all-N form, {1, 4, 32} classification, and dyadic floors 3/2, 9/2, 15/2 (Lean) and 73/2, 79/2 (paper) in GF-464, GF-469, GF-476 and GF-482"
 evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input; GF-464 sharpens the explicit all-N constant to ⌊log₂ N⌋ from GF-183 and reduces superlogarithmic transitions to the diagonal Padé residue exponent λ(e), GF-469 kernel-verifies {1, 4, 32}, and GF-476 kernel-verifies liminf 2^n ‖2^n e‖ ≥ 3/2 and eventual H_n < n in NormalityChecker.ClassicalDigitObstructions while proving consecutive run spacing L ≤ d + 1 on paper."
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and linear waiting time are the published input; GF-464 sharpens the explicit all-N constant to ⌊log₂ N⌋, GF-469 kernel-verifies {1, 4, 32}, GF-476 kernel-verifies 3/2, and GF-482 kernel-verifies 9/2 and 15/2 in NormalityChecker.ComplementaryRadixBounds while proving 73/2 (79/2 off 8 mod 5544) and O_U(1 + log-star N) shift sparsity on paper."
 
 [[occurrence]]
 id = "OB-16"
@@ -331,20 +331,20 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = ["GF-403", "GF-410"]
+registry_ids = ["GF-403", "GF-410", "GF-482", "GF-484"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Open"
-strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality. GF-482 kernel-verifies in Lean 4 (zero external inputs) that every sufficiently late ternary digit window [n + 1, 2n] of e contains a digit transition, giving at least ⌊log₂ N⌋ − C ternary transitions among the first N ternary digits."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Open"
 alignment_scope = "individual-digit"
 strength_class = "open"
-source = "No theorem known; see EOP-10"
+source = "No theorem known for a prescribed ternary digit (see EOP-10); ternary transition window [n + 1, 2n] kernel-verified in GF-482"
 evidence = "Open"
-notes = "No prescribed digit of e is known to occur infinitely often in base 3."
+notes = "No prescribed digit of e is known to occur infinitely often in base 3. GF-482 kernel-verifies in NormalityChecker.ComplementaryRadixBounds that liminf q‖qe‖ ≥ 5/2 over {2, 3}-smooth multiples q = s·2^u·3^v, forcing a ternary digit transition in every sufficiently late window [n + 1, 2n] and at least ⌊log₂ N⌋ − C transitions in the first N ternary digits, without identifying a third recurrent ternary digit."
 
 [[occurrence]]
 id = "OB-17"

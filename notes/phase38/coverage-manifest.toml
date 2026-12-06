@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 661
-count_representation_synthesis = 180
-count_transfer_tool = 136
+total = 667
+count_representation_synthesis = 181
+count_transfer_tool = 137
 count_cancellation_rationalization = 72
-count_limitation = 99
-count_target_constant = 169
+count_limitation = 100
+count_target_constant = 172
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3321,3 +3321,33 @@ reason = "Targets BC-01, BC-04: sixth-band balanced-ternary alternation, two-of-
 id = "GF-481"
 category = "representation_synthesis"
 reason = "Universal adjacent-bit repulsion for nonempty pairwise coprime digit sieves (BA-241) and the simply normal 111-free Fermat-free binary constant ξ_F with exact pair frequency 1 − 2 τ_TM and discrepancy enclosure."
+
+[[entry]]
+id = "GF-482"
+category = "target_constant"
+reason = "Target BC-16 (e): dyadic floor liminf 2ⁿ‖2ⁿe‖ ≥ 73/2 (≥ 79/2 off 8 mod 5544; kernel-verified ≥ 9/2, 15/2 in ComplementaryRadixBounds), O_U(1 + log* N) shift sparsity, and kernel-verified ternary [n+1, 2n] transitions (BA-242)."
+
+[[entry]]
+id = "GF-483"
+category = "transfer_tool"
+reason = "Kernel-verified sharp universal all-base pair discrepancy b/(b+1) and exact all-base Run-to-Zero law (ComplementaryRadixBounds), Weyl–Parseval–LeVeque cubic inequality (min binary prime 11, BA-246), and m ∈ {3, 5} signed coboundaries and order-3 exclusion."
+
+[[entry]]
+id = "GF-484"
+category = "target_constant"
+reason = "Target BC-08 (π) & BF-01: exact sharp minimum translate moduli (7, 13, 7; irrational 5, 7, 4), moving-origin π/π² exclusion to 2^(8s/45) and 2^(4s/15), sharp radix descent, sharp D⁻(π; 16) < 1/3 threshold (BA-244), and aligned base-36 Stoneham law."
+
+[[entry]]
+id = "GF-485"
+category = "target_constant"
+reason = "Target BC-09 (ln 2): three-node numerator (< 1/115), two-difference N/Q^(1/3) joint Stoneham clock, 3-torus all-six-pair prime-twist theorem, min-entropy/Rényi dichotomy, exact carry-DP bias (> 4/5, > 3/4), and open Dim_FS < 1/2 threshold (BA-243)."
+
+[[entry]]
+id = "GF-486"
+category = "limitation"
+reason = "Targets BC-01, BC-04: true self-convolution Abel rigidity and N^(3/5−δ) saturation tail refuting BA-237, quadratic complementary/Gray-copy ceilings (Subspace Theorem L < δ(n+p)), finite-basis hidden-mass obstruction, and generic alternating-sign survival (BA-245)."
+
+[[entry]]
+id = "GF-487"
+category = "representation_synthesis"
+reason = "Convention, exact small-k (k ≤ 12), and literature priority audit for unrestricted nonnegative additive 2-bases and h-bases (Candidate Q v1 standalone internal draft)."

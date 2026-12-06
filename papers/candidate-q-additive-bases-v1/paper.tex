@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\hypersetup{pdftitle={Sector-Splitting Convolution Bounds and Range Bounds for Unrestricted Additive h-Bases},
+  pdfauthor={Christopher Anderson},
+  pdfsubject={finite additive bases, postage stamp problem, convolution powers, Fourier duality, Lean 4}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{question}[proposition]{Question}
+\newcommand{\evidence}[1]{{\upshape\textsc{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{{\upshape\path{#1}}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sector-Splitting Convolution Bounds and Range Bounds\\[2pt]
+for Unrestricted Additive $h$-Bases\par}
+\vspace{4pt}
+{\large Kernel-verified finite $2$-basis inequalities and rational Fourier sector certificates\par}
+\vspace{8pt}
+\makebyline{1.0}{6 December 2026}
+\end{center}
+
+\begin{abstract}
+For an integer $h\ge 2$ and $k\ge 1$, let $n_h(k)$ denote the largest integer $n\ge 0$ for which there exists a set $A\subset\Z_{\ge 0}$ of cardinality $k$ (including $0$) such that the $h$-fold sumset $hA$ covers $\{0,1,\dots,n\}$ (\emph{unrestricted nonnegative additive $h$-bases}). We prove two theorems via Fourier sector-splitting bounds on the continuous convolution constant $\beta_D=\inf_{\mu\in\mc_D}\mu([0,1])^D$, where $\mc_D$ consists of positive Borel measures on $[0,1]$ whose $D$-fold convolution dominates Lebesgue measure on $[0,1]$. First, for every finite $2$-basis $A\subset\Z_{\ge 0}$ of size $k$ covering $\{0,\dots,n\}$, we give a self-contained, zero-external-input, Lean~4 kernel-verified inequality
+\[
+ n+1 < \frac{50}{111}(k^2+4k),
+\]
+implying $\limsup_{k\to\infty} n_2(k)/k^2 \le 50/111 < 0.45046$. Second, via an octant-split rational Fourier certificate (replayed with exact integer arithmetic), we prove $\beta_2>2297/2000$, $\beta_3>57/50$, $\beta_4>229/200$, and $\inf_{D\ge 4}\beta_D>1121/1000$, yielding the strict asymptotic range bounds
+\[
+ \limsup_{k\to\infty}\frac{n_2(k)}{k^2} < \frac{1000}{2297} < 0.43536,\qquad
+ \limsup_{k\to\infty}\frac{n_h(k)}{k^h} < \frac{1}{h!\,B_h}
+\]
+with $(B_3,B_4,B_{h\ge 5})=(57/50,\,229/200,\,1121/1000)$. Equivalently, the minimum cardinality $k_2(n)$ of an unrestricted nonnegative $2$-basis for $[0,n]$ satisfies $\liminf_{n\to\infty} k_2(n)^2/n > 2297/1000$ (kernel-verified: $\ge 111/50=2.22$). These bounds concern unrestricted nonnegative bases only and do not improve the sharper restricted-basis constant $0.41983$ ($A\subseteq[0,n/2]$). Within our verified secondary-source coverage (quoting Yu (2015) $0.4585$ and $\epsilon_h$ via Kohonen (2017) and Faust--Tait (2025)), both $50/111$ and $1000/2297$ lie below the quoted unrestricted benchmarks; primary-text access to Yu (2015) and MathSciNet/zbMATH searches remain outstanding pre-release gates, and no human specialist has reviewed this draft.
+\end{abstract}
+
+\section{Introduction and main theorems}\label{sec:intro}
+
+\paragraph{Conventions.}
+Fix an integer $h\ge 2$. A finite set $A\subset\Z_{\ge 0}$ is an \emph{unrestricted nonnegative additive $h$-basis} for $[0,n]=\{0,1,\dots,n\}$ if every integer $j\in\{0,\dots,n\}$ can be written as $j=a_1+\dots+a_h$ with $a_1,\dots,a_h\in A$ (repetitions allowed). Since covering $0$ forces $0\in A$, representations with \emph{at most} $h$ summands and \emph{exactly} $h$ summands coincide. Throughout this draft, $k=|A|$ counts $0$, and
+\[
+ n_h(k)=\max\bigl\{n\ge 0:\ \exists A\subset\Z_{\ge 0},\ |A|=k,\ [0,n]\subseteq hA\bigr\},
+ \qquad
+ k_h(n)=\min\bigl\{k\ge 1:\ n_h(k)\ge n\bigr\}.
+\]
+In the postage-stamp convention, where $s=k-1$ counts positive denominations, the exact relation $k=s+1$ shifts only lower-order terms ($k^2+4k=s^2+6s+5$) and leaves $\limsup_{k\to\infty} n_h(k)/k^h$ unchanged. Because $n_h$ is nondecreasing, $\limsup n_h(k)/k^h\le\tau$ is equivalent to $\liminf k_h(n)^h/n\ge 1/\tau$.
+
+\paragraph{Evidence discipline.}
+We distinguish \evidence{Kernel-verified} (checked by the Lean~4 kernel and standalone \texttt{leanchecker} with standard axioms only), \evidence{Paper proof}, \evidence{Finite certificate} (exact zero-float integer/rational replay), \evidence{External input} (quoted published or secondary constants), and \evidence{Open}. Cross-provider AI review is not independent human peer review.
+
+\begin{mainthm}[Unrestricted additive $2$-bases]\label{thm:A}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item (\evidence{Kernel-verified}, zero external input; Lean \lean{finite_additive_two_basis_111}) For every finite set $A\subset\Z_{\ge 0}$ of cardinality $k$ and every integer $n\ge 0$ such that $\{0,\dots,n\}\subseteq A+A$,
+\[
+ n+1 < \frac{50}{111}(k^2+4k).
+\]
+Consequently (\evidence{Paper proof} corollary), $\limsup_{k\to\infty} n_2(k)/k^2 \le 50/111 = 0.450450\ldots$ and $\liminf_{n\to\infty} k_2(n)^2/n \ge 111/50 = 2.22$.
+\item (\evidence{Paper proof} with \evidence{Finite certificate}) Let $\beta_2$ be the quadratic convolution constant of Section~\ref{sec:beta}. Then $\beta_2 > 2297/2000$ and
+\[
+ \limsup_{k\to\infty}\frac{n_2(k)}{k^2} \le \frac{1}{2\beta_2} < \frac{1000}{2297} = 0.435350\ldots,
+ \qquad
+ \liminf_{n\to\infty}\frac{k_2(n)^2}{n} \ge 2\beta_2 > \frac{2297}{1000} = 2.297.
+\]
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Unrestricted additive $h$-bases for $h\ge 3$]\label{thm:B}
+(\evidence{Paper proof} with \evidence{Finite certificate}) For every integer $h\ge 3$,
+\[
+ \limsup_{k\to\infty}\frac{n_h(k)}{k^h} \le \frac{1}{h!\,\beta_h} < \frac{1}{h!\,B_h},
+ \qquad
+ \liminf_{n\to\infty}\frac{k_h(n)^h}{n} \ge h!\,\beta_h > h!\,B_h,
+\]
+where $B_3=57/50$, $B_4=229/200$, and $B_h=1121/1000$ for all $h\ge 5$. In particular,
+\[
+ \limsup_{k\to\infty}\frac{n_3(k)}{k^3}<\frac{25}{171},\qquad
+ \limsup_{k\to\infty}\frac{n_4(k)}{k^4}<\frac{25}{687},\qquad
+ \limsup_{k\to\infty}\frac{n_5(k)}{k^5}<\frac{25}{3363}.
+\]
+\end{mainthm}
+
+\paragraph{Scope exclusion (restricted bases).}
+A $2$-basis is \emph{restricted} if $A\subseteq[0,n/2]$ \cite{KKR2018}. Restricted bases form a strict subfamily on which Yu (2009, Theorem~1.2, as quoted in \cite{KKR2018}) established the sharper upper constant $0.41983$ (reciprocal $2.3819$). Theorems~\ref{thm:A}--\ref{thm:B} apply to unrestricted nonnegative bases $A\subseteq[0,n]$ and make no improvement claim for restricted bases or for difference bases ($A-A\supseteq[0,n]$).
+
+\section{Literature, conventions and priority caveats}\label{sec:lit}
+
+The problem of bounding $n_h(k)$ originates with Rohrbach~\cite{Rohrbach1937}, followed by Moser~\cite{Moser1960}, Klotz~\cite{Klotz1969}, Mrose~\cite{Mrose1979} (lower construction $\liminf n_2/k^2\ge 2/7$), G\"unt\"urk--Nathanson~\cite{GunturkNathanson2006} ($0.4789$), Yu~\cite{Yu2009} ($0.46972$), Habsieger~\cite{Habsieger2014} ($0.46906$), Yu~\cite{Yu2015} ($0.4585$), and Kohonen~\cite{Kohonen2017} (lower bound $85/294>0.2891$). An unpublished master's thesis of Alzahrani~\cite{Alzahrani2016} states $0.45504$, with an audited gap in passing from a discrete grid maximum to a continuous bound; both $50/111$ and $1000/2297$ lie below $0.45504$ regardless.
+
+For $h\ge 2$, Yu~\cite{Yu2015} is quoted in \cite{Kohonen2017} (for $h=2$: $\limsup n_2(k)/k^2\le 0.4585$, equivalently $\liminf k_2(n)^2/n\ge 2.1810$) and in \cite[Theorem~1.2]{FaustTait2025} (v1; note that v2 of \cite{FaustTait2025} was withdrawn due to a proof gap in their own lower bound, leaving the quotation of Yu unchanged): $c_h\ge h!/(1-\epsilon_h)$ with $\epsilon_2=0.0830$, $\epsilon_3=0.0724$, $\epsilon_5=0.0789$, $\epsilon_7=0.0806$, $\epsilon_9=0.0813$, $\epsilon_h=0.0830$ for even $h$, and $\epsilon_h\le 0.0830$ for all $h$.
+
+\begin{remark}[Mandatory priority caveats]\label{rem:caveats}
+All comparisons with Yu~\cite{Yu2015} in this draft are \evidence{External input} subject to four explicit limitations:
+(i)~the full text and abstract of Yu~(2015), Yu~(2009), Habsieger~(2014), and the older primary papers were not accessed (publisher access restrictions);
+(ii)~MathSciNet and zbMATH were not searched;
+(iii)~the nonnegative-set convention for Yu~(2015) at $h=2$ is taken from Kohonen~\cite{Kohonen2017};
+(iv)~the $h\ge 3$ constants $\epsilon_h$ are quoted from Faust--Tait~\cite{FaustTait2025} v1, whose ambient group is $\Z$, so the nonnegative-set comparison for $h\ge 3$ is inferred.
+\end{remark}
+
+\section{The convolution constants $\beta_D$}\label{sec:beta}
+
+Let $\sigma$ denote Lebesgue measure restricted to $[0,1]$. For $D\ge 2$, let $\mc_D$ be the set of finite positive Borel measures $\mu$ supported on $[0,1]$ such that the $D$-fold convolution satisfies $\mu^{*D}(B)\ge\sigma(B)$ for every Borel set $B\subseteq[0,1]$. Define
+\[
+ \beta_D=\inf_{\mu\in\mc_D}\mu([0,1])^D.
+\]
+The Abel density $\mu_{\mathrm{Ab}}(\dd t)=t^{1/D-1}\dd t/\Gamma(1/D)$ on $(0,1]$ satisfies $\mu_{\mathrm{Ab}}^{*D}\ge\sigma$ on $[0,1]$ by the beta integral, giving the upper bound $\beta_D\le\Gamma(1+1/D)^{-D}$ (in particular $\beta_2\le 4/\pi=1.273239\ldots$). By Banach--Alaoglu/Prokhorov weak compactness on $[0,1]$, product weak convergence of $\mu_n^{\otimes D}$ (via Stone--Weierstrass on products of continuous functions), and closedness of $\mu^{*D}\ge\sigma$ against nonnegative continuous tests, the infimum $\beta_D$ is attained by a minimizer $\mu_*\in\mc_D$ (\evidence{Paper proof}).
+
+\section{The Fourier sector-splitting dual}\label{sec:dual}
+
+Let $\mu\in\mc_D$ satisfy $\mu([0,1])^D=1+\delta$ with $0\le\delta\le d$, and write $\nu=\mu^{*D}=\sigma+\rho$, where $\rho\ge 0$ is a finite positive Borel measure on $[0,D]$ of total mass $\rho(\R)=\delta$. For any finite signed Borel measure $\lambda$ on $\R$, write $\widehat\lambda(f)=\int e^{i\pi ft}\dd\lambda(t)$. For an integer $1\le k\le D/2$, put $q=2k/D\in(0,1]$ and $\eta=\mu^{*k}$, with reflection $\widetilde\eta(B)=\eta(-B)$. Then $\eta*\widetilde\eta$ is a positive measure supported on $[-k,k]$ satisfying
+\[
+ \int\cos(\pi ft)\dd(\eta*\widetilde\eta)(t)=|\widehat\nu(f)|^q,\qquad (\eta*\widetilde\eta)(\R)=(1+\delta)^q.
+\]
+Take an even cosine polynomial $W(t)=a+\sum_f p_f\cos(\pi ft)-\sum_f w_f\cos(\pi ft)$ with $a\ge 0$, $p_f,w_f\ge 0$, and $W(t)\ge 0$ on $[-k,k]$ (frequencies may be quarter-integers when $k=1$, and integers reduce global nonnegativity to $[0,1]$). Integrating $W$ against $\eta*\widetilde\eta$ gives $0\le a(1+\delta)^q+\sum_f p_f|\widehat\nu(f)|^q-\sum_f w_f|\widehat\nu(f)|^q$.
+
+We split the argument of $\widehat\nu(f)=\widehat\rho(f)$ at selected nonzero even frequencies $f$ (where $\widehat\sigma(f)=0$) into angular sectors centered at $\theta$ of half-width $\alpha$. Inside such a sector, $z=\widehat\rho(f)$ satisfies
+\begin{equation}\label{eq:sector}
+ |z|\le\sec(\alpha)\Re(e^{-i\theta}z),\qquad
+ \Re\bigl(e^{-i(\theta\pm(\pi/2-\alpha))}z\bigr)\ge 0,
+\end{equation}
+and for any pivot $x_0>0$, concavity of $x\mapsto x^q$ gives the upper tangent
+\begin{equation}\label{eq:tangent}
+ |z|^q\le (1-q)x_0^q + qx_0^{q-1}\sec(\alpha)\Re(e^{-i\theta}z),
+\end{equation}
+alongside the trivial cap $|z|^q\le d^q$. At a non-even frequency, write $\widehat\sigma(f)=s e^{i\phi}$ ($s>0$). Since $r=|\widehat\nu(f)|\in[\max(0,s-d),s+d]$, a negative term uses a concave chord $r^q\ge A+b\Re(e^{-i\psi}\widehat\nu(f))$ ($b\ge 0$, any phase $\psi$), while a positive term uses the tangent of $v^{q/2}$ at $s^2$ ($u=e^{-i\phi}\widehat\rho(f)$, $|u|\le d$):
+\begin{equation}\label{eq:noneven}
+ |s+u|^q\le s^q + \frac{q}{2}s^{q-2}d^2 + qs^{q-1}\Re u.
+\end{equation}
+Substituting \eqref{eq:sector}--\eqref{eq:noneven} and adding nonnegative multiples of the half-plane inequalities in \eqref{eq:sector} yields a single linear inequality in $\rho$:
+\begin{equation}\label{eq:master}
+ 0 \le \int W\dd(\eta*\widetilde\eta) \le a(1+d)^q + J + \int V(t)\dd\rho(t) \le a(1+d)^q + J + d\max\!\bigl(0,\,\sup V\bigr),
+\end{equation}
+where $V$ is an explicit trigonometric polynomial on $[0,D]$ (or $[0,2]$ for integer frequencies) and $J$ collects the constant and $\sigma$-integral terms. Whenever the right-hand side of \eqref{eq:master} is strictly negative on every leaf of a complete sector tree covering all combinations of phases at the split frequencies, $\delta\le d$ is impossible, proving $\beta_D>1+d$ (using compactness of $\mc_D$ for strictness).
+
+\begin{proposition}[Certified convolution bounds]\label{prop:certs}
+(\evidence{Paper proof} with \evidence{Finite certificate}; compact $111/100$ finite atomic form \evidence{Kernel-verified})
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Compact quadratic ($d=11/100$, $k=1$):} 7 quadrant-split rows on even modes $f\in\{2,4\}$ with weights in $\frac{1}{1000}\Z$ give upper enclosure $\le -2108\cdot 10^{-6}$ in \eqref{eq:master}, proving $\beta_2>111/100$.
+\item \emph{Octant quadratic ($d=297/2000$, $k=1$):} 85 octant-split rows to depth $4$ using quarter harmonics up to frequency $14$ give upper enclosure $\le -1302\cdot 10^{-6}$, proving $\beta_2>2297/2000$.
+\item \emph{Cubic ($d=7/50$, $k=1$):} 22 octant-split rows give $\le -4191\cdot 10^{-6}$, proving $\beta_3>57/50$.
+\item \emph{Quartic ($d=29/200$, $k=1$):} 29 octant-split rows give $\le -4798\cdot 10^{-6}$, proving $\beta_4>229/200$.
+\item \emph{Uniform $D\ge 5$ ($d=121/1000$):} 22 quintic rows ($\le -5434\cdot 10^{-6}$) plus 6 cap-only integer-frequency rows covering all 90 exponent cells $q=2k/D\in[102/512,192/512]$ ($\le -7185\cdot 10^{-6}$, with $k=\lfloor(D+2)/6\rfloor$ for $D\ge 6$, $k=1$ at $D=10$) prove $\inf_{D\ge 5}\beta_D>1121/1000$ by continuity of the finitely many row bounds in $d$.
+\end{enumerate}
+\end{proposition}
+
+\section{Finite-basis transfer}\label{sec:transfer}
+
+\begin{proof}[Proof of Theorems~\ref{thm:A} and \ref{thm:B}]
+Let $A\subset\Z_{\ge 0}$ have cardinality $k$ and cover $[0,n]$. By nonnegativity, $A'=A\cap[0,n]$ still covers $[0,n]$ with $k'=|A'|\le k$. Set $N=n+1$, and for $0\le j<N$ let $r_j$ be the number of ordered $h$-tuples $(a_1,\dots,a_h)\in(A')^h$ with $a_1+\dots+a_h=j$.
+
+\emph{Step 1 (collision accounting).} Every $j\in[0,N-1]$ having a representation by $h$ \emph{distinct} elements of $A'$ satisfies $r_j\ge h!$. Any $j$ lacking such a representation uses a tuple with at least one equal pair of coordinates; the total number of such exceptional $j$ is therefore at most $\binom{h}{2}(k')^{h-1}$ (for $h=2$, the exact diagonal set $2\cdot A'$ has size $k'$, giving $r_j+\mathbf{1}_{j\in 2\cdot A'}\ge 2$ for every $0\le j<N$).
+
+\emph{Step 2 (atomic measure).} Define $\mu_N$ on $[0,1]$ by placing mass $(h!N)^{-1/h}$ at each point $(a+\frac{1}{2h})/N$ for $a\in A'$. Then $\mu_N([0,1])^h=(k')^h/(h!N)$, and $\mu_N^{*h}$ places mass $r_j/(h!N)$ at each midpoint $(j+\tfrac12)/N$. Let $\sigma_N$ be the uniform probability measure on the $N$ midpoints $\{(j+\tfrac12)/N:0\le j<N\}$, and let $E_N$ add mass $1/N$ at each exceptional $j$ (for $h=2$, mass $1/(2N)$ on $2\cdot A'\cap[0,N-1]$). Then
+\[
+ \mu_N^{*h} + E_N \ge \sigma_N,\qquad
+ E_N(\R) \le \frac{\binom{h}{2}(k')^{h-1}}{N} \quad\text{(and $E_N(\R)\le \frac{k'}{2N}$ for $h=2$).}
+\]
+
+\emph{Step 3 (weak limit for Theorems~\ref{thm:A}(ii) and \ref{thm:B}).} Let $\tau=\limsup_{k\to\infty} n_h(k)/k^h$. If $\tau=0$ the bounds hold trivially. Otherwise choose a subsequence with $n_h(k)/k^h\to\tau>0$. Then $E_N(\R)=O_h(1/k)\to 0$ and $\mu_N([0,1])^h\le k^h/(h!N)\to 1/(h!\tau)$ is bounded. Extracting a weak limit $\mu$ on $[0,1]$ via Prokhorov's theorem, product weak convergence gives $\mu_N^{*h}\Rightarrow\mu^{*h}$, while Riemann midpoint sums give $\sigma_N\Rightarrow\sigma$. Testing against continuous $\varphi\ge 0$ yields $\mu^{*h}\ge\sigma$, so $\mu\in\mc_D$ and $\beta_h\le\mu([0,1])^h\le 1/(h!\tau)$. Proposition~\ref{prop:certs} then yields $\tau\le 1/(h!\beta_h)<1/(h!B_h)$.
+
+\emph{Step 4 (finite $4k$ inequality for Theorem~\ref{thm:A}(i)).} For $h=2$ and $N\ge 7$, evaluating the 7-row compact certificate of Proposition~\ref{prop:certs}(i) directly on the atomic midpoint inequality $\mu_N^{*2}+E_N\ge\sigma_N$ (incorporating the midpoint Fourier error $O(1/N^2)$ and the diagonal mass $e=E_N(\R)\le k'/(2N)$) yields $111/100 < m^2+4e \le (k'^2+4k')/(2N)$ (Lean \lean{atomic_midpoint_dominating_111}), whence $N<\frac{50}{111}(k^2+4k)$. For $1\le N\le 6$, direct small-case verification ($k'=1\Rightarrow N\le 1<5\cdot\frac{50}{111}$; $k'=2\Rightarrow N\le 3<12\cdot\frac{50}{111}$; $k'\ge 3\Rightarrow N\le 6<21\cdot\frac{50}{111}$) completes the all-$k$ proof (Lean \lean{finite_additive_two_basis_111}).
+\end{proof}
+
+\section{Numerical comparison with quoted benchmarks}\label{sec:compare}
+
+Table~\ref{tab:compare} compares our bounds $1/(h!B_h)$ against the secondary-source quotations of Yu~\cite{Yu2015} ($0.4585$ for $h=2$ via \cite{Kohonen2017}; $(1-\epsilon_h)/h!$ for $h=3,\dots,10$ via \cite{FaustTait2025} v1). Beating $0.4585$ at $h=2$ requires $\beta_2>1/(2\cdot 0.4585)=1.090512\ldots$; both $111/100$ (Lean) and $2297/2000$ clear this threshold, whereas the earlier degree-$11$ certificate $10899/10000$ ($0.45876$) did not. For $h\ge 5$, the relative margin over the quoted $(1-\epsilon_h)/h!$ shrinks to $2.7$--$3.2\%$ and rests on the caveats in Remark~\ref{rem:caveats}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$h$ & $B_h$ & $1/B_h$ (in units of $1/h!$) & Quoted Yu $(1-\epsilon_h)$ & Ratio (ours / Yu) & $B_h$ needed \\
+\midrule
+$2$ (Lean) & $111/100$ & $0.900901$ & $0.917000$ & $0.982444$ & $1.090513$ \\
+$2$ (Octant) & $2297/2000$ & $0.870701$ & $0.917000$ & $0.949510$ & $1.090513$ \\
+$3$ & $57/50$ & $0.877193$ & $0.927600$ & $0.945658$ & $1.078050$ \\
+$4$ & $229/200$ & $0.873362$ & $0.917000$ & $0.952412$ & $1.090513$ \\
+$5$ & $1121/1000$ & $0.892061$ & $0.921100$ & $0.968473$ & $1.085658$ \\
+$6,8,10$ & $1121/1000$ & $0.892061$ & $0.917000$ & $0.972803$ & $1.090513$ \\
+$7$ & $1121/1000$ & $0.892061$ & $0.919400$ & $0.970263$ & $1.087665$ \\
+$9$ & $1121/1000$ & $0.892061$ & $0.918700$ & $0.971003$ & $1.088494$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison against quoted unrestricted benchmarks (all Yu constants are \evidence{External input}; exact checks in \texttt{scripts/phase53\_pub\_additive\_bases\_sonnet.py}).}\label{tab:compare}
+\end{table}
+
+\section{Limitations and open questions}\label{sec:open}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Sharpness of the linear $4k$ term:} Exact enumeration for $1\le k\le 12$ gives $n_2(k)=0,2,4,8,12,16,20,26,32,40,46,54$. A positive linear term is strictly necessary ($n+1<ck^2$ fails for $k\le 6$), and pigeonhole $n+1\le k(k+1)/2$ already implies $n+1<\frac{50}{111}(k^2+4k)$ for all $k\le 26$. Determining the sharp linear constant is \evidence{Open}.
+\item \emph{Exact values of $\beta_D$:} Whether $\beta_2=4/\pi$ (optimality of the Abel density over all $\mu\in\mc_2$) and what the exact ceiling of the Fourier sector dual is remain \evidence{Open}.
+\item \emph{Lower bounds:} This paper supplies no improvement on Kohonen's lower bound $\liminf n_2(k)/k^2\ge 85/294$ \cite{Kohonen2017}.
+\end{enumerate}
+
+\section{Formalization and verification map}\label{sec:verify}
+
+Table~\ref{tab:verify} records the exact evidence level of each component. The Lean~4 theorems live in \lean{NormalityChecker/ClassicalDigitObstructions.lean} and are checked by \texttt{lake build} and standalone \texttt{leanchecker} with zero warnings and standard axioms only. The exact rational Fourier certificates are replayed by \lean{scripts/phase52_w2_ex_q_sol.py} and the convention/small-$k$/comparison checks by \lean{scripts/phase53_pub_additive_bases_sonnet.py} (both zero-float, standard-library-only scripts).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim & Evidence label & Source artifact \\
+\midrule
+$n+1<\frac{50}{111}(k^2+4k)$, all $k$; $\frac{50}{111}<0.4585$ & \evidence{Kernel-verified} & \lean{finite_additive_two_basis_111} \\
+$\beta_2>111/100$ (atomic $N\ge 7$ midpoint form) & \evidence{Kernel-verified} & \lean{atomic_midpoint_dominating_111} \\
+$\limsup n_2/k^2\le 50/111$ & \evidence{Paper proof} & Corollary of Theorem~\ref{thm:A}(i) \\
+$\beta_2>2297/2000$, $\beta_3>57/50$, $\beta_4>229/200$, $\inf_{D\ge 4}\beta_D>1121/1000$ & \evidence{Paper proof} + \evidence{Finite certificate} & \lean{scripts/phase52_w2_ex_q_sol.py} \\
+Strict $\limsup n_h/k^h<1/(h!B_h)$ (weak-limit transfer) & \evidence{Paper proof} & Section~\ref{sec:transfer} \\
+Exact $n_2(k)$ ($k\le 12$), conventions, Yu comparison table & \evidence{Finite certificate} & \lean{scripts/phase53_pub_additive_bases_sonnet.py} \\
+Yu~(2015) $0.4585$ and $\epsilon_h$ & \evidence{External input} & Quoted via \cite{Kohonen2017,FaustTait2025} \\
+\bottomrule
+\end{tabular}
+\caption{Verification and evidence map for Candidate~Q v1.}\label{tab:verify}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

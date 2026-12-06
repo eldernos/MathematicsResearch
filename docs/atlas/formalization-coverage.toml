@@ -1592,6 +1592,86 @@ external_analytic_dependencies = []
 remaining_obligations = ["Characterize minimal adjacent-bit contrast defects for dependent-modulus digit sieves."]
 
 [[result]]
+id = "GF-482"
+headline_statement = "Euler's dyadic floor liminf 2^n ‖2^n e‖ ≥ 73/2 (≥ 79/2 off n ≡ 8 mod 5544; kernel-verified ≥ 9/2 and ≥ 15/2 on rounding-down shifts), O_U(1 + log* N) shift sparsity (kernel-verified exponential gap), and kernel-verified ternary [n+1, 2n] transitions for e."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ComplementaryRadixBounds.pade_ratio_distance_two_even",
+  "NormalityChecker.ComplementaryRadixBounds.pade_ratio_distance_two_odd",
+  "NormalityChecker.ComplementaryRadixBounds.pade_valuation_two_minus_seven",
+  "NormalityChecker.ComplementaryRadixBounds.pade_valuation_two_seven_minus",
+  "NormalityChecker.ComplementaryRadixBounds.pade_odd_coordinates_signed_congruence",
+  "NormalityChecker.ComplementaryRadixBounds.pade_valuation_two_product_three_or_five_lt_three",
+  "NormalityChecker.ComplementaryRadixBounds.pade_dyadic_odd_product_exclusion",
+  "NormalityChecker.ComplementaryRadixBounds.pade_dyadic_odd_product_large_index",
+  "NormalityChecker.ComplementaryRadixBounds.euler_dyadic_floor_nine_halves",
+  "NormalityChecker.ComplementaryRadixBounds.euler_dyadic_floor_fifteen_halves_pos",
+  "NormalityChecker.ComplementaryRadixBounds.pade_valuation_three_add",
+  "NormalityChecker.ComplementaryRadixBounds.pade_valuation_three_sub",
+  "NormalityChecker.ComplementaryRadixBounds.euler_bounded_scaled_exp_gap",
+  "NormalityChecker.ComplementaryRadixBounds.euler_smooth23_floor_five_halves",
+  "NormalityChecker.ComplementaryRadixBounds.euler_ternary_window_has_transition",
+  "NormalityChecker.ComplementaryRadixBounds.euler_ternary_transition_count",
+]
+missing_infinite_deductions = ["Formalize the 56-branch varying-modulus Jacobi reciprocity sieve (73/2 and 79/2) and the full iterated-logarithm cardinality theorem O_U(1 + log* N)."]
+external_analytic_dependencies = ["Jacobi quadratic reciprocity and supplementary laws (for the paper 73/2 and 79/2 sieve only; zero external inputs for all 16 kernel-verified declarations)."]
+remaining_obligations = ["Exclude infinitely many solutions of 73 D_k + D_{k-1} = 2^{n+1} and establish a proportional binary run-length defect or prescribed ternary/base-4 digit recurrence for e."]
+
+[[result]]
+id = "GF-483"
+headline_statement = "Sharp universal all-base pair discrepancy sup_x min(D^-(x; b), D^-(x + 1/(b+1); b)) = b/(b+1) (kernel-verified), exact all-base Run-to-Zero law (kernel-verified), Weyl–Parseval–LeVeque cubic inequality (min binary prime 11, all-rational D^+ = 1 dichotomy), and m ∈ {3, 5} signed coboundaries and order-3 exclusion (kernel-verified)."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ComplementaryRadixBounds.run_top_le_shifted_zero",
+  "NormalityChecker.ComplementaryRadixBounds.run_zero_le_shifted_top",
+  "NormalityChecker.ComplementaryRadixBounds.binary_order3_exclusion_fifth",
+  "NormalityChecker.ComplementaryRadixBounds.binary_triple_A1_coboundary",
+  "NormalityChecker.ComplementaryRadixBounds.universal_pair_discrepancy_sharp",
+  "NormalityChecker.ComplementaryRadixBounds.universal_pair_discrepancy_le_of_three_le",
+  "NormalityChecker.ComplementaryRadixBounds.universal_pair_discrepancy_le",
+  "NormalityChecker.ComplementaryRadixBounds.universal_pair_liminf_discrepancy_le",
+]
+missing_infinite_deductions = ["Formalize odd-N sharpness at 1/(b^2 - 1), the Weyl–Parseval–LeVeque cubic inequality, the all-rational D^+ = 1 dichotomy, and the 40/80-state m = 5 A_1/A_2 coboundaries."]
+external_analytic_dependencies = []
+remaining_obligations = ["Determine the exact minimum odd prime p for base-3 discrepancy D^-(x + k/p; 3) < 1/3 (narrowed to {7, 17, 19, 23, 29}) and the exact decay rate of m-shift |A_2| contrast."]
+
+[[result]]
+id = "GF-484"
+headline_statement = "Exact sharp minimum translate moduli (m = 7, 13, 7 all reals; 5, 7, 4 irrationals), moving-origin π/π² exclusion to 2^(8s/45) and 2^(4s/15), sharp radix-descent constant along actual orbits, sharp D^-(π; 16) < 1/3 third-digit threshold, and aligned base-36 Stoneham law."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the combinatorial grid-window lemma and Markov translate-automaton exclusions, the Chebyshev-moment π² enclosure and moving-origin exclusion, orbit-level sharpness of radixDiscrepancy_descent, and the sharp D^-(x; 16) < 1/3 theorem."]
+external_analytic_dependencies = ["Zeilberger–Zudilin (2020), μ(π) ≤ 7.103205334137", "Bailey–Borwein–Plouffe (1997) hexadecimal formula for π"]
+remaining_obligations = ["Identify which translate π + k/7 carries three base-4 digits or prove D^-(π; 16) < 1/3 for π itself."]
+
+[[result]]
+id = "GF-485"
+headline_statement = "Three-node ln 2 numerator (< 1/115), two-difference N/Q^(1/3) joint Stoneham clock (O(Q^(-1/96))), 3-torus all-six-pair prime-twist theorem, min-entropy/Rényi dichotomy, exact carry-DP bias thresholds (> 4/5, > 3/4), and open Dim_FS < 1/2 third-digit threshold."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the three-node valuation/error bounds, the two-difference N/Q^(1/3) clock bound, 3-torus prime-twist convergence, word capacity and exact carry-DP bias thresholds."]
+external_analytic_dependencies = ["Prime number theorem (DLMF §25.16)", "Bailey–Crandall (2002) Corollary 4.9(i) and Pillai/Maxfield base-power normality", "Hermite's transcendence of e"]
+remaining_obligations = ["Prove an anchored phase location bound at the designated twist τ = 1 for ln 2 to settle OB-12 or a third recurrent base-4 digit."]
+
+[[result]]
+id = "GF-486"
+headline_statement = "True self-convolution Abel rigidity and N^(3/5-δ) saturation tail refuting BA-237, and quadratic complementary/Gray-copy ceilings (Subspace Theorem L < δ(n+p)) for √2 and φ."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize Titchmarsh-based Abel rigidity, difference-set and reflection-fiber tail divergence to N^(3/5-δ), and the quadratic complementary/Gray-copy ceilings."]
+external_analytic_dependencies = ["Titchmarsh convolution support theorem (Hörmander Thm. 4.2)", "Schlickewei's p-adic Subspace Theorem (Evertse Thm. 1.1 / Adamczewski–Bugeaud Thm. E)"]
+remaining_obligations = ["Close the open saturation defect window N^(3/5-δ) ≪ Λ(N) ≪ N via the true quadratic polynomial norm, and bridge logarithmic-to-linear ternary repeats for OB-02."]
+
+[[result]]
+id = "GF-487"
+headline_statement = "Convention, exact small-k enumeration (k ≤ 12), and literature priority audit for unrestricted nonnegative additive 2-bases and h-bases (Candidate Q v1 internal draft)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the weak-limit transfer for strict limsup n_2(k)/k^2 < 1000/2297 and h >= 3 bases if desired beyond the already kernel-verified finite_additive_two_basis_111."]
+external_analytic_dependencies = ["Yu (2015) quoted via Kohonen (2017) and Faust–Tait (2025) v1"]
+remaining_obligations = ["Obtain primary-text access to Yu (2015), run MathSciNet/zbMATH citation searches, and obtain independent human specialist review before any external release."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

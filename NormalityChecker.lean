@@ -198,3 +198,4 @@ public import NormalityChecker.LambertPairSeparation
 public import NormalityChecker.ClassicalDigitBounds
 public import NormalityChecker.GlobalArithmeticBounds
 public import NormalityChecker.ClassicalDigitObstructions
+public import NormalityChecker.ComplementaryRadixBounds
