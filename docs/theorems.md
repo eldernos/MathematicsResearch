@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3351 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3405 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 627 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 681 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4845,6 +4845,67 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`GaussianLogarithmRelations.gaussian_re_frobenius`](../NormalityChecker/GaussianLogarithmRelations.lean#L85) [CC-23](results.md#cc-23) | The real residue is invariant for both odd prime classes modulo four. |
 | [`GaussianLogarithmRelations.small_primitive_factors`](../NormalityChecker/GaussianLogarithmRelations.lean#L111) [CC-23](results.md#cc-23) | Both norm factors have a primitive prime in every exceptional case with odd n ≥ 7 and φ(n) < 16. |
 | [`GaussianLogarithmRelations.norm_valuation_system`](../NormalityChecker/GaussianLogarithmRelations.lean#L122) [CC-23](results.md#cc-23) | Solve the four prime-valuation equations of the surviving norm factors. |
+
+### GlobalArithmeticBounds
+
+[`NormalityChecker/GlobalArithmeticBounds.lean`](../NormalityChecker/GlobalArithmeticBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`GlobalArithmeticBounds.digit_partition_at`](../NormalityChecker/GlobalArithmeticBounds.lean#L155) [GF-470](results.md#gf-470) | At each position the translated digits and the reflected multiple supply exactly one copy of each digit. |
+| [`GlobalArithmeticBounds.digit_partition_count`](../NormalityChecker/GlobalArithmeticBounds.lean#L185) [GF-470](results.md#gf-470) | Exact prefix conservation for the additive–multiplicative digit tuple, including terminating expansions. |
+| [`GlobalArithmeticBounds.sum_digitPartitionCount`](../NormalityChecker/GlobalArithmeticBounds.lean#L204) [GF-470](results.md#gf-470) |  |
+| [`GlobalArithmeticBounds.exists_digitPartitionCount_ge_mean`](../NormalityChecker/GlobalArithmeticBounds.lean#L217) [GF-470](results.md#gf-470) | At each prefix some entry has at least its share of the total count. |
+| [`GlobalArithmeticBounds.exists_digitPartitionCount_limsup_ge`](../NormalityChecker/GlobalArithmeticBounds.lean#L230) [GF-470](results.md#gf-470) | Some fixed entry of the tuple has upper frequency at least the reciprocal of the base. |
+| [`GlobalArithmeticBounds.quadraticCosineTest_nonneg`](../NormalityChecker/GlobalArithmeticBounds.lean#L743) [GF-466](results.md#gf-466) | Exact positivity of the cosine test on the entire real line. |
+| [`GlobalArithmeticBounds.quadraticSineTest_abs_le`](../NormalityChecker/GlobalArithmeticBounds.lean#L776) [GF-466](results.md#gf-466) | The exact global cap on the odd sine harmonics. |
+| [`GlobalArithmeticBounds.quadraticFourier_rational_gain`](../NormalityChecker/GlobalArithmeticBounds.lean#L786) [GF-466](results.md#gf-466) | The rational bound on the dual objective uses Mathlib's twenty-decimal bound on π. |
+| [`GlobalArithmeticBounds.atomic_fourier_sum_difference`](../NormalityChecker/GlobalArithmeticBounds.lean#L825) [GF-466](results.md#gf-466) | Sum and difference Fourier coupling for finite real-weighted atomic measures. |
+| [`GlobalArithmeticBounds.atomic_quadratic_dual`](../NormalityChecker/GlobalArithmeticBounds.lean#L922) [GF-466](results.md#gf-466) | The degree-eleven dual inequality for finite atoms, using a uniform bound on the five nonconstant even Fourier modes. |
+| [`GlobalArithmeticBounds.quadratic_threshold_gt_previous`](../NormalityChecker/GlobalArithmeticBounds.lean#L956) [GF-466](results.md#gf-466) | The new monic squared threshold exceeds the Phase 50 squared threshold. |
+| [`GlobalArithmeticBounds.pade_polynomial_mod8192`](../NormalityChecker/GlobalArithmeticBounds.lean#L989) [GF-469](results.md#gf-469) | The thirteen-term odd-parameter Padé certificate holds at every integer input. |
+| [`GlobalArithmeticBounds.padeDenominator_pos`](../NormalityChecker/GlobalArithmeticBounds.lean#L1002) |  |
+| [`GlobalArithmeticBounds.padeDenominator_odd`](../NormalityChecker/GlobalArithmeticBounds.lean#L1011) |  |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_gt_dyadicBound`](../NormalityChecker/GlobalArithmeticBounds.lean#L1047) | Each later interleaved even denominator exceeds the upper bound for its dyadic part used in the valuation argument. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_initial`](../NormalityChecker/GlobalArithmeticBounds.lean#L1066) |  |
+| [`GlobalArithmeticBounds.padeDenominator_eq_signed_sum`](../NormalityChecker/GlobalArithmeticBounds.lean#L1133) | Finite reversed Padé expansion, linked to the defining denominator recurrence. |
+| [`GlobalArithmeticBounds.padeDenominator_adjacent`](../NormalityChecker/GlobalArithmeticBounds.lean#L1242) | The two adjacent reversed Padé expansions, with the central symmetric factors extracted. |
+| [`GlobalArithmeticBounds.padeEvenTerm_dvd_eight_pow`](../NormalityChecker/GlobalArithmeticBounds.lean#L1281) | Every two consecutive factors after the first contribute a factor of eight. |
+| [`GlobalArithmeticBounds.padeNormalized_prefix_valuation`](../NormalityChecker/GlobalArithmeticBounds.lean#L1336) | The polynomial certificate fixes the valuation of the normalized thirteen-term prefix. |
+| [`GlobalArithmeticBounds.padeNormalized_valuation`](../NormalityChecker/GlobalArithmeticBounds.lean#L1380) | Every extension of the normalized finite prefix has exact valuation two. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_valuation_even`](../NormalityChecker/GlobalArithmeticBounds.lean#L1447) [GF-469](results.md#gf-469) | Exact dyadic valuation of the even-indexed interleaved denominators. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_valuation_odd`](../NormalityChecker/GlobalArithmeticBounds.lean#L1610) [GF-469](results.md#gf-469) | Exact dyadic valuation of the odd-indexed interleaved denominators. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_power_two_iff`](../NormalityChecker/GlobalArithmeticBounds.lean#L1637) [GF-469](results.md#gf-469) | For the interleaved even denominators the only powers of two are 4 and 32. |
+| [`GlobalArithmeticBounds.euler_convergent_dyadic_values`](../NormalityChecker/GlobalArithmeticBounds.lean#L1684) [GF-469](results.md#gf-469) | Values of dyadic denominators in a sequence with Euler's continued-fraction denominator columns. |
+| [`GlobalArithmeticBounds.eulerConvergentDenominator_columns`](../NormalityChecker/GlobalArithmeticBounds.lean#L1810) [GF-469](results.md#gf-469) | The Padé columns come from the convergent denominator recurrence. |
+| [`GlobalArithmeticBounds.eulerConvergentDenominator_power_two_iff`](../NormalityChecker/GlobalArithmeticBounds.lean#L1819) [GF-469](results.md#gf-469) | The only powers of two attained in the continued-fraction denominator recurrence with Euler's coefficients are 1, 4 and 32. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_complement`](../NormalityChecker/GlobalArithmeticBounds.lean#L1875) [GF-466](results.md#gf-466) | Exact difference between the carries for y and its complement 1-y. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_modEq`](../NormalityChecker/GlobalArithmeticBounds.lean#L1887) | A carry with neither a one nor an occupied diagonal doubles modulo 2A. |
+| [`GlobalArithmeticBounds.doublingMinimumWeight_le`](../NormalityChecker/GlobalArithmeticBounds.lean#L1924) |  |
+| [`GlobalArithmeticBounds.doublingKappa_one`](../NormalityChecker/GlobalArithmeticBounds.lean#L1928) [GF-466](results.md#gf-466) |  |
+| [`GlobalArithmeticBounds.doublingKappa_nine`](../NormalityChecker/GlobalArithmeticBounds.lean#L1932) [GF-466](results.md#gf-466) |  |
+| [`GlobalArithmeticBounds.doublingCycle_lower`](../NormalityChecker/GlobalArithmeticBounds.lean#L1937) | Positive lifts of one doubling orbit dominate the mean cycle weight over a full block. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_hasSum`](../NormalityChecker/GlobalArithmeticBounds.lean#L2000) | The integer carry is exactly the signed weighted tail for a quadratic root. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_positive_of_gap`](../NormalityChecker/GlobalArithmeticBounds.lean#L2056) | In a zero gap, an occupied ordered pair before the gap end makes the carry positive. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_gap_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L2113) | Ridout's dyadic approximation hypothesis supplies a positive initial segment in every sufficiently long gap, with an arbitrary relative loss. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_good_block`](../NormalityChecker/GlobalArithmeticBounds.lean#L2146) | Once a run has furnished the dyadic factor, a full block of consecutive good cuts supplies the minimum weight of a doubling cycle. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_interval_lower`](../NormalityChecker/GlobalArithmeticBounds.lean#L2239) | Quantitative cycle lower bound on an arbitrary interval, charging each bad cut for the windows of consecutive good cuts that it can spoil. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_interval_upper`](../NormalityChecker/GlobalArithmeticBounds.lean#L2413) | Uniform upper estimate for the sum of positive carries in an interval. |
+| [`GlobalArithmeticBounds.badQuadraticCut_coverage`](../NormalityChecker/GlobalArithmeticBounds.lean#L2626) | Along sparse binary prefixes, the bad cuts have arbitrarily small relative weight. |
+| [`GlobalArithmeticBounds.binaryPairs_interval_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L2709) [GF-466](results.md#gf-466) | A uniform interval-convolution estimate. |
+| [`GlobalArithmeticBounds.quadraticSineTest_integral`](../NormalityChecker/GlobalArithmeticBounds.lean#L3074) | The integral used by the integer-harmonic dual. |
+| [`GlobalArithmeticBounds.doublingKappa_pos`](../NormalityChecker/GlobalArithmeticBounds.lean#L3245) |  |
+| [`GlobalArithmeticBounds.binaryOnes_eventually_strict_of_interval`](../NormalityChecker/GlobalArithmeticBounds.lean#L3253) | Finite Fourier transfer from uniform interval-convolution lower bounds to a strict square-root lower bound on the number of ones. |
+| [`GlobalArithmeticBounds.ridoutDyadic_add_int`](../NormalityChecker/GlobalArithmeticBounds.lean#L3335) | Dyadic approximation hypotheses are invariant under integer translations. |
+| [`GlobalArithmeticBounds.ridoutDyadic_neg`](../NormalityChecker/GlobalArithmeticBounds.lean#L3359) | Dyadic approximation hypotheses are invariant under reflection through zero. |
+| [`GlobalArithmeticBounds.quadratic_binaryOnes_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3398) | The strict Fourier lower bound for the greedy ones of a fractional quadratic root. |
+| [`GlobalArithmeticBounds.quadratic_binary_digits_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3411) [GF-466](results.md#gf-466) | The strict lower bound holds for each of the two canonical binary digits of an irrational root of an integral quadratic with leading coefficient 2^r q. |
+| [`GlobalArithmeticBounds.sqrt_two_binary_digits_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3467) [GF-466](results.md#gf-466) | Both greedy binary digits of √2 satisfy the strict monic bound under Ridout. |
+| [`GlobalArithmeticBounds.golden_ratio_binary_digits_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3476) [GF-466](results.md#gf-466) | Both greedy binary digits of the golden ratio satisfy the strict monic bound under Ridout. |
+| [`GlobalArithmeticBounds.doublingRepresentative_totient_period`](../NormalityChecker/GlobalArithmeticBounds.lean#L3493) | On an odd modulus, a totient-length walk repeats the underlying doubling cycle. |
+| [`GlobalArithmeticBounds.doublingMinimumWeight_attained`](../NormalityChecker/GlobalArithmeticBounds.lean#L3504) | The minimum defining κ is attained by a residue of the doubling permutation. |
+| [`GlobalArithmeticBounds.binaryPairs_interval_eventually_of_sparse`](../NormalityChecker/GlobalArithmeticBounds.lean#L3534) | The interval loss is uniformly little-o on any sequence of sparse scales. |
+| [`GlobalArithmeticBounds.quadratic_threshold_comparison`](../NormalityChecker/GlobalArithmeticBounds.lean#L3557) [GF-466](results.md#gf-466) | The new monic threshold exceeds the previous Fourier threshold, which exceeds √2. |
 
 ### GoldenCongruence
 

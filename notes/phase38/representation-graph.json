@@ -9007,6 +9007,146 @@
       "witness_or_bound": "Sparse binary supports matching the local carry-2 floor; all-modulus ternary 02-cycle solutions and period-p bound 3^t < (c + 2) 3^n (3^p − 1)^2.",
       "bypass_conditions": "Introduce higher-order/global structure beyond quadratic binary squaring convolutions, or an archimedean/global Diophantine exclusion of middle-thirds Cantor tails beyond finite-modulus congruences.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-231",
+      "kind": "barrier",
+      "label": "Ordinary zero-carry signed transition barrier for monic quadratics and D ≥ 3 positive Sonine-inverse obstruction",
+      "registry_ids": [
+        "GF-467"
+      ],
+      "expansion_ids": [
+        "EA-10",
+        "EA-12",
+        "EA-27"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BC-05",
+        "BC-06",
+        "BC-07",
+        "BF-22"
+      ],
+      "atlas_id": "BA-231",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving √N binary digit-transition lower bounds for monic quadratics (√2, φ) via pointwise nonvanishing signed carries, or proving exact Abel optimality β_D = Γ(1+1/D)^(−D) for general decreasing densities in degree D ≥ 3 via positive local Sonine inverses.",
+      "statement": "In the signed run-end binary expansion of √2 and φ, genuine zero signed carries occur at ordinary transition columns (U_17 = 0 for √2 and U_5 = 0 for φ), refuting pointwise nonvanishing, while Gauss's lemma excludes any multiple of a monic polynomial from Kaneko's unit-residue hypothesis. Separately, for every degree D ≥ 3, the factorization μ^(∗D) − μ₀^(∗D) = (μ − μ₀) ∗ H admits an admissible atom-free decreasing density μ = μ₀ + c dt (and ε-compressed perturbations arbitrarily close to the Abel mass) whose necessary positivity ratio H_c(1/4)/H_c(3/4) → (1/3)^(D−1) < 1/4 violates H_c(h)/H_c(1−h) ≥ h, proving no positive local Sonine inverse K exists.",
+      "witness_or_bound": "Exact ordinary zero carries U_17 = 0 (√2) and U_5 = 0 (φ); D ≥ 3 ratio limit (1/3)^(D−1) ≤ 1/9 < 1/4 for μ = μ₀ + c dt and ε-compressed witnesses of excess mass c ε^(1/D).",
+      "bypass_conditions": "For monic quadratic binary transitions: establish average (rather than pointwise) nonvanishing of signed carries or a non-carry transition mechanism. For exact β_D optimality in D ≥ 3: bypass positive local convolution inverses (for instance via signed kernels or global variational methods).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-232",
+      "kind": "barrier",
+      "label": "Ostrowski finite-state window-relaxation barrier and interval-domination avoiders for ternary digit 1 of φ and √2",
+      "registry_ids": [
+        "GF-473"
+      ],
+      "expansion_ids": [
+        "EA-10",
+        "EA-27"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-232",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Forcing ternary digit 1 (OB-02 / EOP-13) in φ or √2 from tested finite-state Ostrowski window relaxations or from simultaneous interval ordered-pair domination alone.",
+      "statement": "On the tested finite-state window and residue-product relaxations of the Ostrowski/Zeckendorf base-3 automata for φ and √2, surviving avoiding cycles show that local window transitions alone cannot rule out {0, 2}-only walks (and binary positions 2 and 53 of φ share identical Ostrowski window pairs while producing opposite digits, refuting parity-free K = 3 sliding-block readout). Furthermore, any non-eventually-periodic concatenation of ternary blocks 02 and 20 omits digit 1 yet satisfies V_2(v) − V_2(u) ≥ κ(v − u) − O_κ(1) for every fixed κ > 0 in all three departure orientations.",
+      "witness_or_bound": "Binary positions n = 2 vs n = 53 of φ; surviving avoiding cycles in tested Ostrowski window-product graphs (129 exact checks); explicit aperiodic {02, 20}* ternary words beating every fixed κ > 0.",
+      "bypass_conditions": "Prove a consistent-orbit estimate along the true power orbit 3^n — such as infinitely many Zeckendorf low-end prefixes 101 in 3^n, or unbounded positive values of N − 4 L_1(N) + 3 L_2(N) in the harmonic inequality 8 C_1(N; φ) ≥ N − 4 L_1(N) + 3 L_2(N) + cos(2π Φ_0) − cos(2π Φ_N).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-233",
+      "kind": "barrier",
+      "label": "Fresh-prime cofactor grid projection, designated-twist averaging gap, and arbitrary finite-differencing barrier for ln 2",
+      "registry_ids": [
+        "GF-471"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-233",
+      "category": "information_limitation",
+      "target_property": "Proving infinite recurrence of base-4 digit 0 (OB-12) or ternary digits (OB-11) in ln 2 from fresh-prime p² congruences, prime-twist L² Fourier averaging, or arbitrary fixed-lag finite differencing.",
+      "statement": "Although the fresh-prime p² congruence rejects every fixed nonzero BA-221 rational translate of ln 2, its solutions modulo P² (P = Π_{k/2 < p ≤ k} p) project onto the real additive grid {A_k/D_k + j/M} (M = D_k/P), which meets both [1/32, 1/4) and [1/3, 2/3] for all large k. On prime blocks I_p, averaging over twists t ∈ ℤ/p makes the signed Phase 50 statistic positive for 1 − o(1) of twists, yet adversarial cofactor phases and BA-221-window proxies saturate Re Z_1(1) ≤ −1/2 + O(1/p) at the designated twist t = 1. Moreover, every fixed-lag linear combination Σ c_j R_{2(n+j)} collapses to C R_{2n} + O(1/n) with C = Σ c_j 4^j, yielding no independent phase or degree reduction.",
+      "witness_or_bound": "Exact cofactor-grid projection onto 1/M (verified on 117 tested grids); adversarial alignment e(h U_n^(p)) = e(−h t_0 a_n/p) and O((log_4 p)/2) initial segment with a_n/p ≤ 2/√p; exact differencing identity Σ c_j R_{2(n+j)} = C R_{2n} + Σ c_j (4^j t_{2n} − t_{2(n+j)}).",
+      "bypass_conditions": "Prove a positive signed margin specifically at the actual twist t = 1 on an unbounded sequence of full prime blocks (or on actual prefixes) using pole-free cofactor U_n^(p) arithmetic, or locate A_{2n} mod D_{2n} directly in [D_{2n}/32, D_{2n}/4) infinitely often.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-234",
+      "kind": "barrier",
+      "label": "Lower-dimension endpoint failure, certified Taylor-subsum barrier (n₀ = 40), and GF-285 growing-head depth barrier for ln 2 = α₂,₃ + R",
+      "registry_ids": [
+        "GF-471"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BC-49"
+      ],
+      "atlas_id": "BA-234",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving infinite recurrence of base-4 digit 0 in ln 2 (OB-12) via lower finite-state dimension dim_FS(R; 4), Taylor-subsum sumsets, or GF-285 growing normal heads.",
+      "statement": "While the closed upper-dimension endpoint Dim_FS(R; b) ≤ log_b(b/(b − 1)) forces positive lower frequency of every base-b digit in S + R (S normal), the corresponding lower-dimension endpoint dim_FS(R; 4) = log_4(4/3) fails via an explicit base-4 zero-avoiding counterexample. For the Taylor-subsum decomposition of R, exact Newhouse/Astels gap-lemma intervals certify at head n₀ = 40 (J = 24) that the positive subsum set covers the avoiding interval without yielding a digit-0 obstruction (while the naive scale-linking rule fails at n₀ = 79). Finally, GF-285 growing-head normality operates at polylogarithmic stride scales and implies no upper-dimension bound on the fixed remainder R.",
+      "witness_or_bound": "Explicit zero-avoider attaining dim_FS(R; 4) = log_4(4/3); certified n₀ = 40, J = 24 Newhouse/Astels gap-lemma cover (210,935 exact checks); counterexample to naive scale linking at n₀ = 79.",
+      "bypass_conditions": "Establish the upper finite-state dimension bound Dim_FS(R; 4) ≤ log_4(4/3) (or cleared-window conditional entropy criterion C1 across growing windows), or prove a genuine joint orbit-law bound for ({4^n α_{2,3}}, {4^n R}).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-235",
+      "kind": "barrier",
+      "label": "Positive-conjugate gap-absorption failure in quadratic Pisot base φ² versus negative-conjugate base φ",
+      "registry_ids": [
+        "GF-472"
+      ],
+      "expansion_ids": [
+        "EA-27"
+      ],
+      "benchmarks": [
+        "BC-04",
+        "BC-42"
+      ],
+      "atlas_id": "BA-235",
+      "category": "transfer_counterexample",
+      "target_property": "Extending the quadratic Pisot β-expansion zero-density and nonnormality theorem for reciprocal Fibonacci/Lucas sums from negative-conjugate bases α_P to positive-conjugate bases such as φ².",
+      "statement": "Whereas every quadratic Pisot unit α_P (x² − P x − 1 = 0, conjugate −α_P^(−1) < 0) induces exact alternating-sign absorption forcing digit-0 frequency 1 and nonnormality in base α_P for Landau's Σ 1/F_{2n−1}, Σ 1/L_{2n}, and Σ 1/(φ^n + φ^(−n)), passing to the positive-conjugate Pisot base β = φ² (x² − 3x + 1 = 0, conjugate φ^(−2) > 0) destroys the alternating gap-absorption mechanism and prevents transferring the nonnormality proof directly to integer powers of α_P with positive conjugate.",
+      "witness_or_bound": "Exact sign comparison between α_P (conjugate −α_P^(−1) < 0, verified across 228,100 exact checks) and β = φ² (conjugate +φ^(−2) > 0).",
+      "bypass_conditions": "Develop a carry-propagation analysis for positive-conjugate Pisot bases (or a base-change transfer from base α_P to integer bases for BC-42, which remains completely open).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-236",
+      "kind": "barrier",
+      "label": "Uniform-in-radix logarithmic discrepancy floor for Cahen's constant in every Sylvester radix",
+      "registry_ids": [
+        "GF-472"
+      ],
+      "expansion_ids": [
+        "EA-29"
+      ],
+      "benchmarks": [
+        "BC-44"
+      ],
+      "atlas_id": "BA-236",
+      "category": "actual_restriction",
+      "target_property": "Rapid or uniform-in-radix equidistribution of the base-s_k digits of Cahen's constant C across Sylvester radices b = s_k (k ≥ 3).",
+      "statement": "For Cahen's constant C = Σ_{j≥0} (−1)^j / (s_j − 1) (BC-44) expanded in any Sylvester radix b = s_k (k ≥ 3), the digits obey d_m(C; s_k) = A'_k + (−1)^k e_m with |e_m| ≤ 3(7/4)^m across at least log_{7/4}((4b − 7)/84) − 1 consecutive positions. Consequently, at prefix length N_k ~ log s_k / (2 log(7/4)), the star discrepancy obeys D_{N_k}(C; s_k) ≥ 1 − 11/√s_k → 1 as k → ∞, pinning an exponentially growing initial segment tightly around the single digit A'_k.",
+      "witness_or_bound": "Exact error bound |e_m| ≤ 3(7/4)^m and discrepancy floor D_{N_k}(C; s_k) ≥ 1 − 11/√s_k (verified across 5,924 exact integer checks).",
+      "bypass_conditions": "Analyze prefix lengths well beyond N_k ~ log s_k / (2 log(7/4)) where the (7/4)^m perturbation wraps modulo s_k (or fixed-radix expansions independent of s_k, where normality of BC-44 remains open).",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

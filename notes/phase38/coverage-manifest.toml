@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 645
-count_representation_synthesis = 178
-count_transfer_tool = 132
+total = 653
+count_representation_synthesis = 179
+count_transfer_tool = 134
 count_cancellation_rationalization = 72
-count_limitation = 97
-count_target_constant = 161
+count_limitation = 98
+count_target_constant = 165
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3241,3 +3241,43 @@ reason = "Target BC-16 (e): exact all-N binary transition bound T_e(N) ≥ ⌊lo
 id = "GF-465"
 category = "limitation"
 reason = "Target BC-08 (π): exact iff BBP hexadecimal window barrier (L(n) ~ 6n/log 16), odd-denominator BBP+Machin gauge persistence ℤ_{(2)}, and Lindemann Chudnovsky rigidity (BA-228)."
+
+[[entry]]
+id = "GF-466"
+category = "target_constant"
+reason = "Targets BC-01, BC-04, BF-22 (√2, φ and all real quadratic irrationals): strict binary digit liminf > 1.48572 (paper) and > 1.476415 (kernel-verified in GlobalArithmeticBounds under RidoutDyadic), exact Sonine optimality β₂ = 4/π for nonincreasing densities, and cross-scale rigidity."
+
+[[entry]]
+id = "GF-467"
+category = "target_constant"
+reason = "Targets BC-05, BC-06, BC-07, BF-22 (∛2, plastic constant, √2+√3, 1/√5 and all degree-D algebraic integers): universal interval convolution theorem modulo A·D!, uniform β_D > 223/200 (> 1.49195 cubic, > 1.91255 quartic), base-b departures, and D ≥ 3 Sonine obstruction (BA-231)."
+
+[[entry]]
+id = "GF-468"
+category = "target_constant"
+reason = "Target BF-01 (α₃,₅ and α₂,₃ in base 6): unconditional growing-depth base-6 word normality on the last ⌊log₃ k⌋ (resp. ⌊log₂ k⌋) digits of actual pre-clearing gaps with zero named external theorems."
+
+[[entry]]
+id = "GF-469"
+category = "target_constant"
+reason = "Targets BC-16, BC-08, BC-24, BC-33: exact 2-adic valuation of Euler's even convergent denominators of e (only powers of two are 1, 4, 32 — kernel-verified in GlobalArithmeticBounds), sharp dyadic constant 32(87 − 32e), rigid π/π² interval test, and Θ₃(1/2) growing-word density."
+
+[[entry]]
+id = "GF-470"
+category = "transfer_tool"
+reason = "Universal exact additive–multiplicative digit-partition identity F2.1 (kernel-verified in GlobalArithmeticBounds for all reals), linear-state Farey carry automata breaking GF-410 across bases 4, 5, 10, two-variable ternary locks, and nonlinear algebraic-unit exclusions."
+
+[[entry]]
+id = "GF-471"
+category = "limitation"
+reason = "Target BC-09 (ln 2): fresh-prime p² translation detection, prime-twist L² Fourier averaging, closed-endpoint Dim_FS theorem, lower-dimension failure, and certified n₀ = 40 Taylor-subsum barrier (BA-233, BA-234)."
+
+[[entry]]
+id = "GF-472"
+category = "representation_synthesis"
+reason = "Targets BC-42, BC-44: quadratic Pisot β-expansion gap-absorption nonnormality for reciprocal Fibonacci/Lucas/Pell sums (BA-235), and Sylvester-radix exact digit law & uniform discrepancy floor for Cahen's constant (BA-236)."
+
+[[entry]]
+id = "GF-473"
+category = "transfer_tool"
+reason = "Targets BC-01, BC-04: complete Ostrowski/Zeckendorf base-b digit automata for φ and √2, carry formula J_n, harmonic ternary-1 orbit inequality, and finite-state window-relaxation barrier (BA-232)."
