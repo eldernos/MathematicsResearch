@@ -9147,6 +9147,115 @@
       "witness_or_bound": "Exact error bound |e_m| ≤ 3(7/4)^m and discrepancy floor D_{N_k}(C; s_k) ≥ 1 − 11/√s_k (verified across 5,924 exact integer checks).",
       "bypass_conditions": "Analyze prefix lengths well beyond N_k ~ log s_k / (2 log(7/4)) where the (7/4)^m perturbation wraps modulo s_k (or fixed-radix expansions independent of s_k, where normality of BC-44 remains open).",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-237",
+      "kind": "barrier",
+      "label": "Quadratic saturation linked-recurrence pulse barrier and bounded-Fourier tail blindness",
+      "registry_ids": [
+        "GF-479"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-237",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving strict limsup C_e(N; α)/√N > √(8/π) for binary quadratic algebraic integers by refuting saturation at Λ = √(8/π) via affine linked recurrences or bounded Fourier tests.",
+      "statement": "Although saturation at Λ = √(8/π) forces unbounded genuine overlap multiplicities carrying linear L² tail energy (≥ 2 and carry ≥ 2/9 for every fixed R ≥ 2), an explicit global synthetic pulse relaxation realizes the exact initial carry, every affine linked recurrence across all scales, diagonal parity, pair caps, V(N) = 2N + O(√N), and O(√N) absolute deviation while carrying linear L² tail energy ≥ 16 (and ≥ 4 for carries), and every bounded test function sees o(1) first-moment error.",
+      "witness_or_bound": "Global synthetic pulse model with 1024 blocks per annulus [4^j, 2·4^j] (peak 2^(j−1) − 2, L² tail liminf ≥ 16, carry L² liminf ≥ 4).",
+      "bypass_conditions": "Control high-multiplicity columns r_k > R of the true quadratic convolution using the true-product prefix norm identity T_{2k} = −Q_k − B q_k − 2 X_k.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-238",
+      "kind": "barrier",
+      "label": "Joint Taylor-band and Stoneham-clock designated-twist obstruction and internal-prime transfer barrier for ln 2",
+      "registry_ids": [
+        "GF-477"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-238",
+      "category": "information_limitation",
+      "target_property": "Proving OB-12 (infinitely many base-4 zeros of ln 2) from overlapping prime-band Taylor congruences coupled with the exact Stoneham core α_{2,3}, or by direct fixed-prime-power W1-DE transfer.",
+      "statement": "On arbitrarily large common Taylor–Stoneham windows B = J_m ∩ I_p with N/(√(3^m) log 3^m) → ∞, 1 − o(1) of prime twists pass Q_B(τ) < 1/12, yet explicit band proxies (2/5 with Q_B(1) ≥ 1/4, irrational {1,2}-avoider with Q_B(1) ≥ 1/6, and local exact-tail variants) preserve the exact Stoneham core, Taylor recurrence, tail bounds, and all lifts in [p, r] with zero protected shifts at τ = 1; a 6-omission positive Taylor subsum preserves 61², 67² lifts with zero protected shifts on both m = 3 overlaps; and internal primes 2n + 1 obstruct direct fixed-prime-power W1-DE transfer.",
+      "witness_or_bound": "Band lattice spacing γ = Q_S/D_s < m_− + m_+; 2/5 proxy Q_B(1) ≥ 1/4; 6-omission subsum T = {42,43,48,56,59,60}; prime 41 witness at (m, p) = (3, 37).",
+      "bypass_conditions": "Anchor the recurrence (or impose all fresh lifts on (s/2, K]) and prove a quantitative bound specifically at the designated twist τ = 1 for the anchored numerator.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-239",
+      "kind": "barrier",
+      "label": "Universal rational-affine linear-functional monicity collapse extending BA-231",
+      "registry_ids": [
+        "GF-478"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-239",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving single-constant Ω(√N) binary transitions T_2(N; α) for a monic algebraic integer α via Kaneko / GF-467 Case 2 unit congruences on a rational-affine image z = (r α + s)/q.",
+      "statement": "Under either periodic-vanishing hypothesis (on {s/q} for pure translates or on all k/q for general quotients), every integer-coefficient linear digit functional w_i(z) = Σ c_j d_{i+j}(z) + c_* produces y(z) ∈ ℤ[α], forcing a monic minimal polynomial and blocking Kaneko unit congruences by Gauss's lemma.",
+      "witness_or_bound": "Exact cancellation q | P(b) or P(b)(s/q) + c_*/(b − 1) ∈ ℤ across 214 checks on BC-01–BC-07.",
+      "bypass_conditions": "Use average nonvanishing of signed carries on α itself, a nonlinear digit functional, or a coupled tuple via GF-470 F2.2.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-240",
+      "kind": "barrier",
+      "label": "Simultaneous D⁺ = 1 pair-discrepancy oscillation countermodel for (x, x + 1/3)",
+      "registry_ids": [
+        "GF-478"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BF-22"
+      ],
+      "atlas_id": "BA-240",
+      "category": "transfer_counterexample",
+      "target_property": "Upgrading min(D⁻(x; 2), D⁻(x + 1/3; 2)) ≤ 3/4 to min(D⁺(x; 2), D⁺(x + 1/3; 2)) < 1 or to coordinatewise liminf transition Pareto bounds.",
+      "statement": "An explicit alternating-block irrational x built from 0^(L_{2m−1}) and (10)^(L_{2m}/2) with L_{k+1}/L_k → ∞ has coordinatewise lower transition densities (0, 0) and attains D⁺(x; 2) = D⁺(x + 1/3; 2) = 1 simultaneously despite obeying min(D_N(x; 2), D_N(x + 1/3; 2)) ≤ 3/4 + 2/(3N) at every N.",
+      "witness_or_bound": "Explicit alternating-block irrational x attaining separate liminfs (0, 0) and D⁺(x; 2) = D⁺(x + 1/3; 2) = 1.",
+      "bypass_conditions": "Impose a transition-stability hypothesis (existence of lim_N T_2(N; x)/N immediately forces min(D⁺(x; 2), D⁺(x + 1/3; 2)) ≤ 3/4).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-241",
+      "kind": "barrier",
+      "label": "Universal adjacent-bit repulsion blocking 2-normality across all nonempty pairwise coprime digit sieves",
+      "registry_ids": [
+        "GF-481"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-241",
+      "category": "actual_restriction",
+      "target_property": "Achieving binary 2-normality inside any nonempty pairwise coprime digit-sieve or sign-sieve construction at density 1/2.",
+      "statement": "For every nonempty pairwise coprime set S ⊂ ℤ_{≥2} with Σ 1/b < ∞, every density-1/2 coprime digit-sieve (or sign-sieve) binary sequence satisfies Γ = Π_{b ∈ S} (1 − (b − 1)^(−2)) − 1 < 0, blocking 2-normality universally across the family.",
+      "witness_or_bound": "Exact product Γ = Π_{b ∈ S} (1 − (b − 1)^(−2)) − 1 < 0; Fermat-free ξ_F attains Γ = 3 − 8 τ_TM ≈ −0.299632 and omits 111.",
+      "bypass_conditions": "Break pairwise coprime independence across moduli or use non-sieve constructions.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

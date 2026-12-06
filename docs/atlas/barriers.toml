@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 51"
+status_as_of = "Phase 52"
 category_count = 5
-record_count = 236
+record_count = 241
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -3810,3 +3810,83 @@ bypass_conditions = "Analyze prefix lengths well beyond N_k ~ log s_k / (2 log(7
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay)"
 sources = ["notes/phase51/w1-w2-wildcard-sonnet.md","notes/phase51/r1-bc2w-anthropic-review-astra.md","scripts/phase51_w2_wildcard_sonnet.py"]
+
+[[barrier]]
+id = "BA-237"
+name = "Quadratic saturation linked-recurrence pulse barrier and bounded-Fourier tail blindness"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-479"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving strict limsup C_e(N; α)/√N > √(8/π) for binary quadratic algebraic integers by refuting saturation at Λ = √(8/π) via affine linked recurrences or bounded Fourier tests."
+blocked_mechanism = "Affine linked carry recurrences (including k ↦ 2k and exact initial carries, pair caps, diagonal parity, and O(√N) absolute error) and tests of (r_j − 2) against bounded functions or sector Fourier projections."
+statement = "Although saturation at Λ = √(8/π) forces unbounded genuine overlap multiplicities carrying linear L² tail energy (limsup N^(−1) Σ_{r_j > R} (r_j − 2)² ≥ 2 and carry energy ≥ 2/9 for every fixed R ≥ 2), an explicit global synthetic pulse relaxation realizes the exact initial carry, every affine linked recurrence across all scales, diagonal parity, pair caps, V(N) = 2N + O(√N), and O(√N) absolute deviation while carrying linear L² tail energy ≥ 16 (and ≥ 4 for carries). Moreover, every bounded test function g sees |(2N)^(−1) Σ (r_j − 2) g(j/N)| = o(1), and the diagonal additive-energy lower bound cancels at the saturation scale."
+witness_or_bound = "Global synthetic pulse model with 1024 blocks per annulus [4^j, 2·4^j] (peak 2^(j−1) − 2, L² tail liminf ≥ 16, carry L² liminf ≥ 4, verified through 16,384 linked recurrences); single-column perturbation +2⌊√N⌋ changing bounded tests by O(N^(−1/2)) while adding squared error 4."
+bypass_conditions = "Control high-multiplicity columns r_k > R of the true quadratic convolution — e.g., prove lim_{R→∞} limsup_{N→∞} N^(−1) Σ_{k ≤ N, r_k > R} (r_k − 2)² = 0 — using the true-product prefix norm identity T_{2k} = −Q_k − B q_k − 2 X_k rather than affine recurrence relaxations."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase52/w1-q1-quadratic-rigidity-sol.md","notes/phase52/w2-ex-q-sectors-degree-d-sol.md","notes/phase52/r1-q1l1de-review-opus.md","notes/phase52/r2-ex-q-log-review-opus.md","scripts/phase52_q1_quadratic_rigidity_sol.py"]
+
+[[barrier]]
+id = "BA-238"
+name = "Joint Taylor-band and Stoneham-clock designated-twist obstruction and internal-prime transfer barrier for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-477"]
+expansion_ids = ["EA-01","EA-33"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving OB-12 (infinitely many base-4 zeros of ln 2) from overlapping prime-band Taylor congruences coupled with the exact Stoneham core α_{2,3}, or by direct fixed-prime-power W1-DE transfer."
+blocked_mechanism = "Prime-band fresh lifts on [p, q] (q ≤ 11p/10) coupled with the exact Taylor recurrence, BA-221 tail windows, and exact Stoneham clock α_{2,3}; twist-averaged two-digit collision bounds; and direct fixed-prime-power character representations of the anchored cofactor."
+statement = "On arbitrarily large common Taylor–Stoneham windows B = J_m ∩ I_p with N/(√(3^m) log 3^m) → ∞, 1 − o(1) of prime twists x_τ = ln 2 + (τ − 1)/(p 2^p) pass Q_B(τ) < 1/12, yet explicit band proxies (2/5 with Q_B(1) ≥ 1/4 and |F(1,1)|² ≥ N²/2; irrational {1,2}-avoider with Q_B(1) ≥ 1/6; and local exact-tail variants) simultaneously preserve the exact Stoneham core, Taylor recurrence, tail bounds, and all lifts in [p, r] while having zero protected shifts at τ = 1. A 6-omission positive cofinite Taylor subsum preserves the head through 40, exact tails for k ≥ 60, and 61², 67² lifts with zero protected shifts on both m = 3 overlaps. Finally, every internal prime 2n + 1 enters H_{2n+2} − 4 H_{2n} = 2/(2n + 1) + 1/(2n + 2) with residue 2, obstructing a direct fixed-prime-power W1-DE representation."
+witness_or_bound = "Exact lattice spacing γ = Q_S/D_s < m_− + m_+ on [p, r] (r ≤ 11p/10); 2/5 proxy Q_B(1) ≥ 1/4 and irrational proxy Q_B(1) ≥ 1/6; 6-omission subsum T = {42,43,48,56,59,60} (numerator 41·61·67·59617, digits 123132112); internal prime 41 witness at (m, p) = (3, 37)."
+bypass_conditions = "Anchor the recurrence to H_0 = 0 (or impose all fresh lifts on (s/2, K], which forces δ = 0) and prove a quantitative bound specifically at the designated twist τ = 1 (such as Q_B(1) < 1/12 or positive signed margin J_J(1,1) > 0) for the anchored numerator."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the L=2 carry-overlap equivalence itself is kernel-verified in NormalityChecker.ClassicalDigitObstructions)"
+sources = ["notes/phase52/w1-l1-log2-taylor-sol.md","notes/phase52/w1-l2-log2-carry2-opus.md","notes/phase52/w2-ex-log-same-shifts-astra.md","notes/phase52/r1-q1l1de-review-opus.md","notes/phase52/r1-tl2w2-review-astra.md","notes/phase52/r2-ex-q-log-review-opus.md","scripts/phase52_l1_log2_taylor_sol.py","scripts/phase52_l2_log2_carry2_opus.py","scripts/phase52_w2_ex_log_astra.py"]
+
+[[barrier]]
+id = "BA-239"
+name = "Universal rational-affine linear-functional monicity collapse extending BA-231"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-478"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving single-constant Ω(√N) binary transitions T_2(N; α) for a monic algebraic integer α (such as √2 or φ) by transferring Kaneko / GF-467 Case 2 unit congruences through a rational-affine image z = (r α + s)/q."
+blocked_mechanism = "Integer-coefficient linear digit functionals w_i(z) = Σ_{j=0}^L c_j d_{i+j}(z) + c_* applied to a rational-affine image z = (r α + s)/q (gcd(q, b) = 1) under either periodic-vanishing hypothesis on {s/q} (pure translate) or on all k/q (general quotient)."
+statement = "Let α be any real algebraic integer of degree D ≥ 2, b ≥ 2 any base, z = (r α + s)/q (gcd(q, b) = 1), and w_i(z) = Σ_{j=0}^L c_j d_{i+j}(z) + c_* with P(t) = Σ c_j t^j ∈ ℤ[t] and y(z) = Σ_{i ≥ 1} w_i(z) b^(−i). If either (1) r = q and w_i vanishes identically on the periodic base-b expansion of {s/q}, or (2) w_i vanishes on k/q for every 0 ≤ k < q, then y(z) collapses into ℤ[α] (an algebraic integer with monic minimal polynomial). By Gauss's lemma, no nonzero integer polynomial multiple of its minimal polynomial can satisfy Kaneko's / GF-467 Case 2 unit-congruence hypothesis."
+witness_or_bound = "Exact cancellation q | P(b) or P(b)(s/q) + c_*/(b − 1) ∈ ℤ across 214 polynomial/periodic-orbit checks on BC-01–BC-07 (e.g., z = α + 1/3 with a_i + a_{i+1} − 1 gives P(2) = 3; z = α/3 with a_{i+2} − a_i gives P(2) = 3)."
+bypass_conditions = "Either prove average (non-pointwise) nonvanishing of signed carries on α itself, use a genuinely nonlinear digit functional / non-Kaneko mechanism, or charge w_i(α/q) to a coupled tuple containing α via GF-470 F2.2 (as in GF-478 Theorem 4)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase52/w1-w2-wildcard-neon.md","notes/phase52/r1-tl2w2-review-astra.md","scripts/phase52_w2_wildcard_neon.py"]
+
+[[barrier]]
+id = "BA-240"
+name = "Simultaneous D⁺ = 1 pair-discrepancy oscillation countermodel for (x, x + 1/3)"
+category = "transfer_counterexample"
+registry_ids = ["GF-478"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BF-22"]
+target_property = "Upgrading the universal all-N pair discrepancy bound min(D_N(x; 2), D_N(x + 1/3; 2)) ≤ 3/4 + 2/(3N) (and min(D⁻(x; 2), D⁻(x + 1/3; 2)) ≤ 3/4) to min(D⁺(x; 2), D⁺(x + 1/3; 2)) < 1 or to coordinatewise liminf transition Pareto bounds."
+blocked_mechanism = "Replacing D⁻ by D⁺ (or simultaneous accumulation points by separate coordinatewise liminfs) in the universal pairwise binary transition and discrepancy bounds for (x, x + 1/3)."
+statement = "Although every real x obeys 2 T_2(N + 1; x) + T_2(N + 1; x + 1/3) ≥ N − 1 (kernel-verified in Lean 4) and min(D_N(x; 2), D_N(x + 1/3; 2)) ≤ 3/4 + 2/(3N) at every N ≥ 1, an explicit irrational x built from alternating even-length blocks 0^(L_{2m−1}) and (10)^(L_{2m}/2) with L_{k+1}/L_k → ∞ has coordinatewise lower transition densities (0, 0) and attains D⁺(x; 2) = D⁺(x + 1/3; 2) = 1 simultaneously."
+witness_or_bound = "Explicit alternating-block irrational x (certified prefix N = 336: T_x/N = 65/336, T_y/N = 271/336; N = 1359: T_x/N = 1088/1359, T_y/N = 271/1359), attaining separate liminfs (0, 0) and D⁺(x; 2) = D⁺(x + 1/3; 2) = 1."
+bypass_conditions = "Impose a transition-stability hypothesis (existence of lim_N T_2(N; x)/N immediately forces min(D⁺(x; 2), D⁺(x + 1/3; 2)) ≤ 3/4) or control oscillation between long 0/1 runs and long 01-alternating runs."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the underlying 24-state transition coboundary is kernel-verified in NormalityChecker.ClassicalDigitObstructions.binary_pair_transition_coboundary)"
+sources = ["notes/phase52/w1-w2-wildcard-neon.md","notes/phase52/r1-tl2w2-review-astra.md","scripts/phase52_w2_wildcard_neon.py"]
+
+[[barrier]]
+id = "BA-241"
+name = "Universal adjacent-bit repulsion blocking 2-normality across all nonempty pairwise coprime digit sieves"
+category = "actual_restriction"
+registry_ids = ["GF-481"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Achieving binary 2-normality (adjacent pair frequency 1/4, zero adjacent contrast) inside any nonempty pairwise coprime digit-sieve or sign-sieve construction at density 1/2."
+blocked_mechanism = "Pairwise coprime residue-sieve constructions of simply normal binary numbers (including the Fermat-free constant ξ_F and greedy prime sieves)."
+statement = "For every nonempty pairwise coprime set S ⊂ ℤ_{≥2} with Σ_{b ∈ S} 1/b < ∞, every density-1/2 coprime digit-sieve (or sign-sieve) binary sequence satisfies the exact limiting adjacent-bit contrast Γ = Π_{b ∈ S} (1 − (b − 1)^(−2)) − 1 < 0, strictly excluding adjacent pair frequency 1/4 and therefore blocking 2-normality universally across the entire family. Greedy prime sieves approach Γ = 0 arbitrarily closely without attaining it."
+witness_or_bound = "Exact Euler-type product Γ = Π_{b ∈ S} (1 − (b − 1)^(−2)) − 1 < 0; for the Fermat-free constant ξ_F, Γ = 3 − 8 τ_TM ≈ −0.299632, 111 is completely absent, and D_∞(ξ_F; 2) ∈ [0.270952247, 0.270982765] (5,151 exact checks)."
+bypass_conditions = "Break pairwise coprime independence across moduli (e.g., overlapping prime-power or dependent-residue rules, or non-sieve Stoneham/Champernowne constructions) to achieve zero adjacent-bit contrast."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase52/w1-w1-wildcard-sonnet.md","notes/phase52/r1-w1-wildcard-review-sol.md","scripts/phase52_w1_wildcard_sonnet.py"]

@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 653
-count_representation_synthesis = 179
-count_transfer_tool = 134
+total = 661
+count_representation_synthesis = 180
+count_transfer_tool = 136
 count_cancellation_rationalization = 72
-count_limitation = 98
-count_target_constant = 165
+count_limitation = 99
+count_target_constant = 169
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3281,3 +3281,43 @@ reason = "Targets BC-42, BC-44: quadratic Pisot β-expansion gap-absorption nonn
 id = "GF-473"
 category = "transfer_tool"
 reason = "Targets BC-01, BC-04: complete Ostrowski/Zeckendorf base-b digit automata for φ and √2, carry formula J_n, harmonic ternary-1 orbit inequality, and finite-state window-relaxation barrier (BA-232)."
+
+[[entry]]
+id = "GF-474"
+category = "target_constant"
+reason = "Targets BC-01–BC-07, BF-22: sector-splitting convolution bounds β₂ > 2297/2000, β₃ > 57/50, β₄ > 229/200, inf_{D≥4} β_D > 1121/1000, unrestricted additive h-bases (< 1000/2297; kernel-verified finite < 50/111 beating Yu 2015), and upgraded binary digit counts (> 1.515585 quadratic, > 1.506637 cubic, > 1.925292 quartic; kernel-verified > 1.489966 in ClassicalDigitObstructions)."
+
+[[entry]]
+id = "GF-475"
+category = "target_constant"
+reason = "Target BF-01 (α₃,₅ and α₂,₃ in base 6): unconditional superlogarithmic incomplete-period base-6 word normality at terminal depth M_k ≍ log k log log k with zero named external theorems."
+
+[[entry]]
+id = "GF-476"
+category = "target_constant"
+reason = "Targets BC-16, BC-08: kernel-verified dyadic approximation floor liminf 2ⁿ‖2ⁿe‖ ≥ 3/2 and eventual binary run cap H_n < n for e (ClassicalDigitObstructions), consecutive run spacing L ≤ d + 1, and moving-origin joint BBP/π² exclusion up to height 2^(s/13) for π."
+
+[[entry]]
+id = "GF-477"
+category = "target_constant"
+reason = "Target BC-09 (ln 2): kernel-verified base-4 L-digit carry-overlap equivalence (ClassicalDigitObstructions), overlapping prime-block lattice rigidity, density-1 prime-twist collision theorem Q_B(τ) < 1/12 on common Taylor–Stoneham windows, and joint designated-twist obstruction (BA-238)."
+
+[[entry]]
+id = "GF-478"
+category = "transfer_tool"
+reason = "Kernel-verified universal coprime-m overlapping word-partition identities and 24-state binary transition coboundary (ClassicalDigitObstructions), Walsh–Kubert classification, universal pair lower discrepancy ≤ 1 − 1/b² (BA-240), rational-affine monicity barrier (BA-239), and Ω(N^(1/D)) upgrades across BC-01–BC-07."
+
+[[entry]]
+id = "GF-479"
+category = "limitation"
+reason = "Targets BC-01, BC-04: quadratic saturation L² high-multiplicity tail concentration (≥ 2, carry ≥ 2/9, L¹ tail ≥ √π/2), linked-cut prefix-norm identity, and synthetic pulse barrier (BA-237)."
+
+[[entry]]
+id = "GF-480"
+category = "transfer_tool"
+reason = "Targets BC-01, BC-04: sixth-band balanced-ternary alternation, two-of-three ternary-1 dichotomy, exact Zeckendorf descent under tripling, and BA-232 cycle-shadowing bounds for φ and √2."
+
+[[entry]]
+id = "GF-481"
+category = "representation_synthesis"
+reason = "Universal adjacent-bit repulsion for nonempty pairwise coprime digit sieves (BA-241) and the simply normal 111-free Fermat-free binary constant ξ_F with exact pair frequency 1 − 2 τ_TM and discrepancy enclosure."

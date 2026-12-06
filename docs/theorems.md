@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3405 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3431 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 681 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 707 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4656,6 +4656,39 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ClassicalDigitBounds.sqrt_two_binary_zeros_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3089) [GF-461](results.md#gf-461) |  |
 | [`ClassicalDigitBounds.golden_ratio_binary_zeros_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3097) [GF-461](results.md#gf-461) |  |
 | [`ClassicalDigitBounds.frequently_wordAt_of_positive_liminf`](../NormalityChecker/ClassicalDigitBounds.lean#L3107) [GF-462](results.md#gf-462) | Every positive lower frequency gives arbitrarily late occurrences. |
+
+### ClassicalDigitObstructions
+
+[`NormalityChecker/ClassicalDigitObstructions.lean`](../NormalityChecker/ClassicalDigitObstructions.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ClassicalDigitObstructions.pade_determinant`](../NormalityChecker/ClassicalDigitObstructions.lean#L36) [GF-476](results.md#gf-476) | The adjacent Padé columns have alternating determinant of magnitude two. |
+| [`ClassicalDigitObstructions.pade_error_lt`](../NormalityChecker/ClassicalDigitObstructions.lean#L193) [GF-476](results.md#gf-476) | Strict Padé error bound from the opposite signs of consecutive integral remainders. |
+| [`ClassicalDigitObstructions.pade_odd_half_integer`](../NormalityChecker/ClassicalDigitObstructions.lean#L310) [GF-476](results.md#gf-476) | Integer coordinates of a good even-denominator approximation in the adjacent Padé columns. |
+| [`ClassicalDigitObstructions.euler_dyadic_liminf_ge_three_halves`](../NormalityChecker/ClassicalDigitObstructions.lean#L633) [GF-476](results.md#gf-476) | The lower limit of the scaled dyadic distance to Euler's number is at least three halves. |
+| [`ClassicalDigitObstructions.base4DecrementAugmented_card`](../NormalityChecker/ClassicalDigitObstructions.lean#L768) [GF-477](results.md#gf-477) | Freeing the last digit of a zero-free prefix gives the exact augmented cardinality. |
+| [`ClassicalDigitObstructions.base4DecrementAugmented_card_two`](../NormalityChecker/ClassicalDigitObstructions.lean#L790) [GF-477](results.md#gf-477) | The augmented set occupies twelve of the sixteen two-digit codes. |
+| [`ClassicalDigitObstructions.base4_carry_overlap`](../NormalityChecker/ClassicalDigitObstructions.lean#L824) [GF-477](results.md#gf-477) | A residue outside the augmented set forces a zero for either incoming carry. |
+| [`ClassicalDigitObstructions.base4_protected_shift_forces_zero`](../NormalityChecker/ClassicalDigitObstructions.lean#L838) [GF-477](results.md#gf-477) | If the sum of the two-digit base-4 words lies below four modulo 16, then the sum carries a base-4 zero at shift `k` or `k + 1`. |
+| [`ClassicalDigitObstructions.base4_zero_run_end_is_protected`](../NormalityChecker/ClassicalDigitObstructions.lean#L851) [GF-477](results.md#gf-477) | A zero followed by a nonzero digit detects a protected shift in the summands. |
+| [`ClassicalDigitObstructions.euler_binary_run_eventually_lt_index`](../NormalityChecker/ClassicalDigitObstructions.lean#L890) [GF-476](results.md#gf-476) | A run of length at least the shift index is impossible at every sufficiently late shift. |
+| [`ClassicalDigitObstructions.base4_frequently_protected_iff_zero`](../NormalityChecker/ClassicalDigitObstructions.lean#L957) [GF-477](results.md#gf-477) | For irrational sums, infinitely many protected shifts and infinitely many zeros are equivalent. |
+| [`ClassicalDigitObstructions.binary_pair_transition_coboundary`](../NormalityChecker/ClassicalDigitObstructions.lean#L1071) [GF-478](results.md#gf-478) | The two directed transition bounds and their sum, with one unit of endpoint loss per direction. |
+| [`ClassicalDigitObstructions.coprime_overlapping_word_partition`](../NormalityChecker/ClassicalDigitObstructions.lean#L1261) [GF-478](results.md#gf-478) | Exact prefix conservation for overlapping words across every coprime translate grid. |
+| [`ClassicalDigitObstructions.overlapping_word_partition_plus_one`](../NormalityChecker/ClassicalDigitObstructions.lean#L1288) [GF-478](results.md#gf-478) | For one extra translate past a full word grid, the excess is the same word in the multiple. |
+| [`ClassicalDigitObstructions.overlapping_word_partition_translate_lower`](../NormalityChecker/ClassicalDigitObstructions.lean#L1321) [GF-478](results.md#gf-478) | The plus-one translate grid alone supplies at least one hit per start on average. |
+| [`ClassicalDigitObstructions.overlapping_word_partition_minus_one`](../NormalityChecker/ClassicalDigitObstructions.lean#L1329) [GF-478](results.md#gf-478) | Removing one translate from a full word grid leaves the complementary word as the correction. |
+| [`ClassicalDigitObstructions.binary_transition_conservation`](../NormalityChecker/ClassicalDigitObstructions.lean#L1388) [GF-478](results.md#gf-478) | Binary transition conservation for the two residue classes of odd translate counts. |
+| [`ClassicalDigitObstructions.quadratic_binary_threshold_comparison`](../NormalityChecker/ClassicalDigitObstructions.lean#L1425) [GF-474](results.md#gf-474) | Comparison of the Phase 51, Candidate P, and Phase 52 monic digit thresholds. |
+| [`ClassicalDigitObstructions.atomic_approx_dominating_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L2511) [GF-474](results.md#gf-474) | The compact seven-row quadratic dual excludes squared mass at most `111/100` for any nonnegative atomic measure on `[0, 1]` whose convolution dominates… |
+| [`ClassicalDigitObstructions.binaryOnes_eventually_strict_111_of_interval`](../NormalityChecker/ClassicalDigitObstructions.lean#L2585) [GF-474](results.md#gf-474) | Quantitative finite transfer from interval convolution bounds to the strengthened bit-count threshold. |
+| [`ClassicalDigitObstructions.quadratic_binary_digits_strict_111_of_dyadic`](../NormalityChecker/ClassicalDigitObstructions.lean#L2654) [GF-474](results.md#gf-474) | The strict lower bound holds for each of the two canonical binary digits of an irrational root of an integral quadratic with leading coefficient 2^r q. |
+| [`ClassicalDigitObstructions.sqrt_two_binary_digits_strict_111_of_dyadic`](../NormalityChecker/ClassicalDigitObstructions.lean#L2710) [GF-474](results.md#gf-474) | Both greedy binary digits of √2 satisfy the strict monic bound under Ridout. |
+| [`ClassicalDigitObstructions.golden_ratio_binary_digits_strict_111_of_dyadic`](../NormalityChecker/ClassicalDigitObstructions.lean#L2719) [GF-474](results.md#gf-474) | Both greedy binary digits of the golden ratio satisfy the strict monic bound under Ridout. |
+| [`ClassicalDigitObstructions.atomic_midpoint_dominating_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L2911) [GF-474](results.md#gf-474) | The seven-row dual handles the exact midpoint grid with an added positive error measure. |
+| [`ClassicalDigitObstructions.finite_additive_two_basis_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L3040) [GF-474](results.md#gf-474) | An unrestricted finite additive two-basis satisfies the explicit `50/111` bound. |
+| [`ClassicalDigitObstructions.finite_additive_two_basis_coefficient_lt`](../NormalityChecker/ClassicalDigitObstructions.lean#L3112) [GF-474](results.md#gf-474) | The leading coefficient of the finite additive basis bound is below `0.4585`. |
 
 ### CorrectedNumeratorIncidence
 

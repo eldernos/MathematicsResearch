@@ -197,3 +197,4 @@ public import NormalityChecker.LambertActualDigits
 public import NormalityChecker.LambertPairSeparation
 public import NormalityChecker.ClassicalDigitBounds
 public import NormalityChecker.GlobalArithmeticBounds
+public import NormalityChecker.ClassicalDigitObstructions

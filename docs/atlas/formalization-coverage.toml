@@ -1490,6 +1490,108 @@ external_analytic_dependencies = ["Barnoff–Bright–Shallit (arXiv:2405.02727,
 remaining_obligations = ["Prove unbounded positive values of N − 4 L_1(N) + 3 L_2(N) or infinitely many Zeckendorf low-end prefixes 101 along the true orbit 3^n (OB-02)."]
 
 [[result]]
+id = "GF-474"
+headline_statement = "Sector-splitting convolution bounds β₂ > 2297/2000, β₃ > 57/50, β₄ > 229/200, inf_{D≥4} β_D > 1121/1000, unrestricted additive h-bases (< 1000/2297 on paper; kernel-verified finite n + 1 < (50/111)(k² + 4k) beating Yu 2015's 0.4585 in Lean 4), and upgraded binary digit bounds for quadratic (> 1.515585; > 1.489966 in Lean under RidoutDyadic), cubic (> 1.506637), and quartic (> 1.925292) algebraic integers."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ClassicalDigitObstructions.atomic_approx_dominating_111",
+  "NormalityChecker.ClassicalDigitObstructions.atomic_midpoint_dominating_111",
+  "NormalityChecker.ClassicalDigitObstructions.finite_additive_two_basis_111",
+  "NormalityChecker.ClassicalDigitObstructions.finite_additive_two_basis_coefficient_lt",
+  "NormalityChecker.ClassicalDigitObstructions.binaryOnes_eventually_strict_111_of_interval",
+  "NormalityChecker.ClassicalDigitObstructions.quadratic_binary_digits_strict_111_of_dyadic",
+  "NormalityChecker.ClassicalDigitObstructions.sqrt_two_binary_digits_strict_111_of_dyadic",
+  "NormalityChecker.ClassicalDigitObstructions.golden_ratio_binary_digits_strict_111_of_dyadic",
+  "NormalityChecker.ClassicalDigitObstructions.quadratic_binary_threshold_comparison",
+]
+missing_infinite_deductions = ["Formalize the 85-sector 2297/2000 certificate, higher-degree β₃/β₄/uniform β_D certificates, general h-basis weak-limit transfer, and nonmonotone Abel optimality in Lean 4."]
+external_analytic_dependencies = ["Ridout (1957) restricted-denominator theorem (for algebraic binary digit counts; not used for β_D or additive h-bases)"]
+remaining_obligations = ["Determine exact β_D (whether β₂ = 4/π), approach or cross 0.430 for additive 2-bases, and prove positive lower binary digit frequency for algebraic irrationals."]
+
+[[result]]
+id = "GF-475"
+headline_statement = "Unconditional superlogarithmic incomplete-period base-six word normality at terminal depth M_k ≍ log k log log k on actual pre-clearing gaps of α₃,₅ and α₂,₃ with zero named external theorems."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the multiplicative p-adic Taylor expansion, uniform-in-d compactness/Strassmann nondegeneracy on (x d/dx)^d F, and growing-order iterated van der Corput differencing."]
+external_analytic_dependencies = []
+remaining_obligations = ["Extend base-6 word normality beyond log k log log k to bulk pre-clearing gap length ≍ b^k and settle base-6 simple normality of α₃,₅ and α₂,₃."]
+
+[[result]]
+id = "GF-476"
+headline_statement = "Kernel-verified dyadic approximation floor liminf 2ⁿ‖2ⁿe‖ ≥ 3/2 and eventual binary run cap H_n < n for e, consecutive run spacing L ≤ d + 1 excluding BA-229 and all fixed shifts, and moving-origin joint BBP/π² exclusion up to height 2^(s/13) for π."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ClassicalDigitObstructions.pade_determinant",
+  "NormalityChecker.ClassicalDigitObstructions.pade_error_lt",
+  "NormalityChecker.ClassicalDigitObstructions.pade_odd_half_integer",
+  "NormalityChecker.ClassicalDigitObstructions.euler_dyadic_liminf_ge_three_halves",
+  "NormalityChecker.ClassicalDigitObstructions.euler_binary_run_eventually_lt_index",
+]
+missing_infinite_deductions = ["Formalize the consecutive run spacing L ≤ d + 1, exact dyadic-block transition identity for e, and moving-origin joint BBP/π² exclusion for π."]
+external_analytic_dependencies = ["Zeilberger–Zudilin (2020), μ(π) < 8 (for the moving-origin π theorem only)"]
+remaining_obligations = ["Prove proportional-scale run deficits or superlogarithmic binary transitions for e (OB-15), and force decimal digit 7 in π (OB-08)."]
+
+[[result]]
+id = "GF-477"
+headline_statement = "Kernel-verified base-4 L-digit carry-overlap equivalence (|W_L ∪ (W_L − 1)| = 4·3^(L−1), OB-12 equivalence for irrational sums), overlapping prime-block lattice rigidity, and density-1 prime-twist collision theorem Q_B(τ) < 1/12 on common Taylor–Stoneham windows for ln 2."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ClassicalDigitObstructions.base4DecrementAugmented_card",
+  "NormalityChecker.ClassicalDigitObstructions.base4DecrementAugmented_card_two",
+  "NormalityChecker.ClassicalDigitObstructions.base4_carry_overlap",
+  "NormalityChecker.ClassicalDigitObstructions.base4_protected_shift_forces_zero",
+  "NormalityChecker.ClassicalDigitObstructions.base4_zero_run_end_is_protected",
+  "NormalityChecker.ClassicalDigitObstructions.base4_frequently_protected_iff_zero",
+]
+missing_infinite_deductions = ["Formalize the overlapping prime-block lattice criterion, incomplete-period √q log q core bound, density-1 prime-twist theorem, and band-proxy/Taylor-subsum barriers."]
+external_analytic_dependencies = ["Prime number theorem ψ(z) = z + o(z), θ(z) = z + o(z) (NIST DLMF §25.16(i))"]
+remaining_obligations = ["Select the designated twist τ = 1 (prove Q_B(1) < 1/12 or positive anchored signed margin on unbounded common windows) to settle OB-12."]
+
+[[result]]
+id = "GF-478"
+headline_statement = "Kernel-verified universal coprime-m overlapping word-partition identities and 24-state binary pair transition coboundary, cyclic-jump Walsh–Kubert classification, universal pair lower discrepancy ≤ 1 − 1/b², rational-affine monicity barrier (BA-239), and power-law Ω(N^(1/D)) upgrades across BC-01–BC-07."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.ClassicalDigitObstructions.coprime_overlapping_word_partition",
+  "NormalityChecker.ClassicalDigitObstructions.overlapping_word_partition_plus_one",
+  "NormalityChecker.ClassicalDigitObstructions.overlapping_word_partition_translate_lower",
+  "NormalityChecker.ClassicalDigitObstructions.overlapping_word_partition_minus_one",
+  "NormalityChecker.ClassicalDigitObstructions.binary_transition_conservation",
+  "NormalityChecker.ClassicalDigitObstructions.binary_pair_transition_coboundary",
+]
+missing_infinite_deductions = ["Formalize the L ≥ 3 cyclic-jump Walsh–Kubert converse, circular-displacement pair discrepancy ≤ 1 − 1/b², alternating-block D⁺ = 1 countermodel, monicity barrier, and GF-467×GF-470 power-law upgrades."]
+external_analytic_dependencies = ["Ridout (1957) restricted-denominator theorem (via GF-467, for Theorem 4 algebraic upgrades only)"]
+remaining_obligations = ["Break tuple symmetry to isolate single-constant ternary 1 / base-4 0 / decimal 7 or monic T_2(N; √2) = Ω(√N) counts."]
+
+[[result]]
+id = "GF-479"
+headline_statement = "Quadratic saturation L² high-multiplicity tail concentration (≥ 2, carry ≥ 2/9, pair-cap L¹ tail ≥ √π/2), linked-cut prefix-norm identity T_{2k} = −Q_k − B q_k − 2 X_k, and synthetic pulse barrier (BA-237)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the linked-cut prefix-norm identity, Parseval/Abel L² tail concentration under saturation, and the global synthetic pulse relaxation."]
+external_analytic_dependencies = []
+remaining_obligations = ["Use the true quadratic convolution to rule out high-multiplicity L² tail concentration and prove strict limsup C_e(N; α)/√N > √(8/π)."]
+
+[[result]]
+id = "GF-480"
+headline_statement = "Sixth-band balanced-ternary alternation, two-of-three ternary-1 dichotomy, exact Zeckendorf lowest-index descent under tripling, and BA-232 cycle-shadowing bounds for φ and √2."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize Theorems G, T, Z, and S for ternary expansions and Ostrowski/Zeckendorf tripling."]
+external_analytic_dependencies = ["Ridout (1957)", "Adamczewski–Bugeaud (2007) Theorem 1", "Bugeaud–Evertse (2008) Theorem 3.1"]
+remaining_obligations = ["Exclude arbitrary aperiodic surviving walks in the Ostrowski relaxation to force infinitely many ternary 1s in φ or √2 (OB-02 / EOP-13)."]
+
+[[result]]
+id = "GF-481"
+headline_statement = "Universal adjacent-bit repulsion Γ = Π(1 − (b−1)^(−2)) − 1 < 0 across all nonempty pairwise coprime digit sieves (BA-241) and the simply normal 111-free Fermat-free binary constant ξ_F with exact pair frequency 1 − 2 τ_TM and discrepancy enclosure [0.270952247, 0.270982765]."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the coprime-sieve product repulsion formula, Fermat-free simple normality with 2 log₂ N error, exact pair frequency 1 − 2 τ_TM, and discrepancy enclosure."]
+external_analytic_dependencies = []
+remaining_obligations = ["Characterize minimal adjacent-bit contrast defects for dependent-modulus digit sieves."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

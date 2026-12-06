@@ -7,7 +7,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 51"
+status_as_of = "Phase 52"
 id_prefix = "OB"
 
 [[occurrence]]
@@ -16,20 +16,20 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-14"]
-registry_ids = ["GF-461", "GF-466"]
+registry_ids = ["GF-461", "GF-466", "GF-474", "GF-479"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Power: Bailey, Borwein, Crandall and Pomerance (2004) proved at least c·N^(1/2) occurrences of each binary digit; using Ridout (1957) as external input, Vandehey (2017/2018) reached liminf C_1(N)/√N ≥ √2 and Dubickas (2019, AADM 13) proved limsup C_1(N)/√N ≥ √(8/π) for ones of √d. GF-461 raised liminf to √(2H) ≈ 1.42774 for both binary digits of every real quadratic algebraic integer; GF-466 strictly improves this via sum–difference Fourier coupling to liminf C_e(N)/√N > √(220738/100000) > 1.485725 on paper (and eventually C_e(N)/√N > √(21798/10000) = 1.476414…, hence liminf ≥ √(21798/10000) > 1.476414, kernel-verified in Lean 4 under RidoutDyadic in NormalityChecker.GlobalArithmeticBounds for both binary digits e ∈ {0, 1} of √2 and φ)."
+strongest_lower_count = "Power: Bailey, Borwein, Crandall and Pomerance (2004) proved at least c·N^(1/2) occurrences of each binary digit; using Ridout (1957) as external input, Vandehey (2017/2018) reached liminf C_1(N)/√N ≥ √2 and Dubickas (2019, AADM 13) proved limsup C_1(N)/√N ≥ √(8/π) for ones of √d. GF-461 raised liminf to √(2H) ≈ 1.42774 and GF-466 reached > 1.485725 on paper (1.476414 in Lean). GF-474 strictly improves this via sector-splitting Fourier certificates to liminf C_e(N)/√N > √(2297/1000) > 1.515585 on paper (and eventually C_e(N)/√N > √(222/100) = 1.489966…, hence liminf ≥ √(222/100) > 1.489966, kernel-verified in Lean 4 under RidoutDyadic in NormalityChecker.ClassicalDigitObstructions for both binary digits e ∈ {0, 1} of √2 and φ)."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Sublinear waiting time, by Ridout's restricted-denominator theorem (Ridout 1957): for every ε > 0 and all sufficiently large N, each binary digit occurs between positions N + 1 and (1 + ε)N + 1, because a run of one digit of length H after position N would give a rational with denominator dividing 2^N within 2^(−N−H) of the number. Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
 strength_class = "literature"
-source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518; D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131; A. Dubickas, AADM 13 (2019), 346–360; sharpened constants in GF-461 and GF-466"
+source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518; D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131; A. Dubickas, AADM 13 (2019), 346–360; sharpened constants in GF-461, GF-466 and GF-474"
 evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound and Ridout's waiting time are published external inputs; GF-466 kernel-verifies the implication from RidoutDyadic to eventually C_e(N)/√N > √(21798/10000) = 1.476414… (hence liminf ≥ √(21798/10000) > 1.476414) for both binary digits of √2 and φ in GlobalArithmeticBounds and proves liminf > 1.485725 on paper. Positive lower frequency is the open Borel-type question."
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound and Ridout's waiting time are published external inputs; GF-474 kernel-verifies the implication from RidoutDyadic to eventually C_e(N)/√N > √(222/100) = 1.489966… for both binary digits of √2 and φ in ClassicalDigitObstructions and proves liminf > 1.515585 on paper (and > 1.506637 for cubics, > 1.925292 for quartics). Positive lower frequency is the open Borel-type question."
 
 [[occurrence]]
 id = "OB-02"
@@ -37,7 +37,7 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-13", "EOP-14"]
-registry_ids = ["GF-410", "GF-428", "GF-461", "GF-467", "GF-470", "GF-473"]
+registry_ids = ["GF-410", "GF-428", "GF-461", "GF-467", "GF-470", "GF-473", "GF-478", "GF-480"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -163,7 +163,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-409", "GF-465", "GF-469", "GF-470"]
+registry_ids = ["GF-403", "GF-409", "GF-465", "GF-469", "GF-470", "GF-476"]
 radix = 10
 target_kind = "every_digit"
 target = "every digit"
@@ -247,7 +247,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -310,20 +310,20 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = ["GF-183", "GF-464", "GF-469"]
+registry_ids = ["GF-183", "GF-464", "GF-469", "GF-476"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e (Euler 1744). From the dyadic bound GF-183, GF-464 extracts the explicit all-N lower bound T_e(N) ≥ ⌊log₂ N⌋ for every N ≥ 1 and proves it is sharp for bounded-type and pure-dyadic approximation classes; GF-469 kernel-verifies that the only power-of-two convergent denominators of e are {1, 4, 32} and deduces the sharp all-N dyadic constant min_{N≥1} 2^N ‖2^N e‖ = 32(87 − 32e) uniquely at N = 5."
+strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from the irrationality exponent 2 of e (Euler 1744). From the dyadic bound GF-183, GF-464 extracts the explicit all-N lower bound T_e(N) ≥ ⌊log₂ N⌋ for every N ≥ 1; GF-469 kernel-verifies that the only power-of-two convergent denominators of e are {1, 4, 32} and deduces the sharp all-N dyadic constant min_{N≥1} 2^N ‖2^N e‖ = 32(87 − 32e) uniquely at N = 5; and GF-476 kernel-verifies liminf_{n→∞} 2^n ‖2^n e‖ ≥ 3/2 and eventual run cap H_n ≤ n − 1 in Lean 4, plus consecutive run spacing L ≤ d + 1 after near-maximal runs on paper (excluding BA-229 and all fixed right shifts)."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
-gap_bounds = "Linear waiting time: the irrationality exponent of e is 2, so for every C > 2 and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of e. GF-464 proves binary digits N + 1 through 2N + 2 are never all equal for any N ≥ 0, and GF-469 sharpens this to positions N + 1 through 2N + 1 for every N ≥ 1 except N = 5 (where positions 6 through 11 are all equal). Whether a single digit has bounded gaps is open."
+gap_bounds = "Linear waiting time: the irrationality exponent of e is 2, so for every C > 2 and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of e. GF-464 proves binary digits N + 1 through 2N + 2 are never all equal for any N ≥ 0, GF-469 sharpens this to positions N + 1 through 2N + 1 for every N ≥ 1 except N = 5, and GF-476 kernel-verifies in Lean 4 that positions N + 1 through 2N are eventually never all equal (H_N ≤ N − 1) and proves on paper that near-maximal runs of length N − d (0 ≤ d ≤ (1/2 − ε) log₂ N) are immediately followed by runs of length at most d + 1. Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
 strength_class = "literature"
-source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137, written in 1737; explicit all-N form and exact {1, 4, 32} classification in GF-464 and GF-469"
+source = "L. Euler, De fractionibus continuis dissertatio, Commentarii academiae scientiarum Petropolitanae 9 (1744), 98–137, written in 1737; explicit all-N form, {1, 4, 32} classification, and kernel-verified liminf ≥ 3/2 in GF-464, GF-469 and GF-476"
 evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input; GF-464 sharpens the explicit all-N constant to ⌊log₂ N⌋ from GF-183 and reduces superlogarithmic transitions to the diagonal Padé residue exponent λ(e), while GF-469 kernel-verifies the exact 2-adic valuations of Euler's even convergent denominators and classifies {1, 4, 32} as the only power-of-two denominators, proving GF-464's window is sharp at N = 5."
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input; GF-464 sharpens the explicit all-N constant to ⌊log₂ N⌋ from GF-183 and reduces superlogarithmic transitions to the diagonal Padé residue exponent λ(e), GF-469 kernel-verifies {1, 4, 32}, and GF-476 kernel-verifies liminf 2^n ‖2^n e‖ ≥ 3/2 and eventual H_n < n in NormalityChecker.ClassicalDigitObstructions while proving consecutive run spacing L ≤ d + 1 on paper."
 
 [[occurrence]]
 id = "OB-16"
