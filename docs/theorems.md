@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3468 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3490 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 744 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 766 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5463,6 +5463,35 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase54ArithmeticCertificates.euler_ternary_upper_floor_seven_halves`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L960) [GF-489](results.md#gf-489) | For sufficiently late powers of three, every integer above the scaled Euler value has positive scaled error exceeding `7 / 2 - ε`. |
 | [`Phase54ArithmeticCertificates.euler_ternary_two_run_le_sub_two`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L1030) [GF-489](results.md#gf-489) | A ternary run of twos beginning at position `n + 1` eventually has length at most `n - 2`. |
 | [`Phase54ArithmeticCertificates.euler_ternary_round_up_dist_floor_seven_halves`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L1062) [GF-489](results.md#gf-489) | The signed floor also bounds the distance to the nearest integer whenever the upper integer is nearest. |
+
+### Phase55ClassicalRecurrence
+
+[`NormalityChecker/Phase55ClassicalRecurrence.lean`](../NormalityChecker/Phase55ClassicalRecurrence.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase55ClassicalRecurrence.sampleDisc_add_laggedDisplacementAvg_le`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L88) [GF-495](results.md#gf-495) | Finite displacement plus interval discrepancy is at most one. |
+| [`Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_displacement`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L100) [GF-495](results.md#gf-495) | Displacement of a radix orbit bounds its finite interval discrepancy. |
+| [`Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_natMul_displacement`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L107) [GF-495](results.md#gf-495) | A displacement lower bound at a positive integer multiple gives a bound at the original point. |
+| [`Phase55ClassicalRecurrence.radixDiscrepancy_displacement_sharp`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L122) [GF-495](results.md#gf-495) | The finite bound is attained by the ternary orbit of `1/4` at cutoff three and lag one. |
+| [`Phase55ClassicalRecurrence.ternary_run_frequency_deviation_ge`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L176) [GF-494](results.md#gf-494) | A constant run of relative length `r` forces one of the two prefix frequencies to deviate from `1/3` by at least `2*r/(3*(2+r))`. |
+| [`Phase55ClassicalRecurrence.ternary_run_frequency_deviation_eq_at_one`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L191) [GF-494](results.md#gf-494) | Equality at run ratio one is attainable by real prefix frequencies. |
+| [`Phase55ClassicalRecurrence.ternary_run_frequency_deviation_limsup`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L224) [GF-494](results.md#gf-494) | Runs of a fixed ternary digit with length asymptotic to their start force limsup frequency deviation at least `2/9`. |
+| [`Phase55ClassicalRecurrence.not_simplyNormalIn_of_ternary_runs`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L260) [GF-494](results.md#gf-494) | A sequence of asymptotically equal start and run lengths prevents ternary simple normality whenever the repeated symbol is a fixed ternary digit. |
+| [`Phase55ClassicalRecurrence.euler_ternary_two_run_successor_le_sixteen`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L547) [GF-494](results.md#gf-494) | At the upper Padé run boundary for twos, the following three ternary digits form a word of code at most sixteen. |
+| [`Phase55ClassicalRecurrence.exists_mul_word_recurrent_farey`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L593) [GF-497](results.md#gf-497) | The Farey recurrence bound is `b*b^L-1` in bases at least three and `ceil(16*b^L/7)-1` in base two. |
+| [`Phase55ClassicalRecurrence.exists_mul_all_digits_recurrent`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L720) [GF-497](results.md#gf-497) | The same positive multiple has every digit recurrent. |
+| [`Phase55ClassicalRecurrence.binaryOnes_eventually_strict_23_20_of_interval_of_atomic`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L770) [GF-496](results.md#gf-496) | Quantitative finite transfer from interval convolution bounds to the 23/20 bit-count threshold, assuming the real atomic exclusion. |
+| [`Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_of_midpoint`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L828) [GF-496](results.md#gf-496) | Transfer of the exact 23/20 midpoint exclusion to a finite additive two-basis. |
+| [`Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_coefficient`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L900) [GF-496](results.md#gf-496) |  |
+| [`Phase55ClassicalRecurrence.sqrt_two_binary_digits_strict_23_20_of_dyadic_of_atomic`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L973) [GF-496](results.md#gf-496) | Both greedy binary digits of √2 satisfy the strict monic bound assuming dyadic Ridout and the real atomic exclusion. |
+| [`Phase55ClassicalRecurrence.golden_ratio_binary_digits_strict_23_20_of_dyadic_of_atomic`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L982) [GF-496](results.md#gf-496) | Both greedy binary digits of the golden ratio satisfy the strict monic bound assuming dyadic Ridout and the real atomic exclusion. |
+| [`Phase55ClassicalRecurrence.sqrt_twenty_three_tenths_gt_decimal`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L998) [GF-496](results.md#gf-496) | Exact rational comparison for the decimal lower endpoint of the target coefficient. |
+| [`Phase55ClassicalRecurrence.compact_mesh_certificate_23_20`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2242) [GF-496](results.md#gf-496) | At every sample of every compact row, the two integer wave values satisfy the stored bounds. |
+| [`Phase55ClassicalRecurrence.compactCosInt_first_quadrant`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2442) [GF-496](results.md#gf-496) | The stored first-quadrant cosine values enclose the exact real cosine to within one unit of the mesh scale. |
+| [`Phase55ClassicalRecurrence.compactCosInt_spec`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2463) [GF-496](results.md#gf-496) | The packed cosine lookup has uniform error at every integer mesh angle. |
+| [`Phase55ClassicalRecurrence.compact_real_mesh_bounds_23_20`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2704) [GF-496](results.md#gf-496) | The real difference and rounded residual wave sums obey the compact mesh bounds, including interpolation between the sampled points. |
+| [`Phase55ClassicalRecurrence.atomic_approx_dominating_23_20_of_row`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2735) [GF-496](results.md#gf-496) | The contradiction step for a real Fourier row. |
 
 ### PositivePowerRadix
 

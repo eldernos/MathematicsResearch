@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 673
+total = 679
 count_representation_synthesis = 182
-count_transfer_tool = 138
+count_transfer_tool = 140
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 176
+count_target_constant = 180
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3381,3 +3381,33 @@ reason = "Universal all-base pair constant 1/2 (1/m for m shifts), single cross-
 id = "GF-493"
 category = "representation_synthesis"
 reason = "Durable Hail arithmetic certificate search runs (8 completed & sealed SQLite/JSON batches including β₂ > 11631/10000 and Euler (31, −9) closure) plus standalone versioned Candidate Q/P v2 internal manuscripts."
+
+[[entry]]
+id = "GF-494"
+category = "target_constant"
+reason = "Targets BC-16 (e): all-three-alphabet ternary H ≤ n − 13 two-sided sieve, complete closures of ternary (1, 13) (endpoint floor 8, 0-run successors {212,220,221}) and dyadic (7, −41) + signed products through +343 (global dyadic floor 321/2, rounding-down 351/2, ternary middle floor 35/2 with sole 222 successor), Lean 4 2/9 deviation and 2-run successor code ≤ 16, and BA-252."
+
+[[entry]]
+id = "GF-495"
+category = "target_constant"
+reason = "Targets BC-08 (π): Lean 4 kernel-verified sharp finite displacement lemma A_{N,h} ≤ 1 − D_N and return-to-x multiplier transfer, new (log N)²/N asymptotic hexadecimal discrepancy bound for π (1/(log 16 · log(711/100))), cofactor-cancelling BBP lags 5 and 11, and BA-253."
+
+[[entry]]
+id = "GF-496"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and additive h-bases: strict β₂ > 585561/500000 (435-leaf certificate giving 250000/585561 and √585561/500), upgraded h ≥ 3 bases (289/250, 117107/100000, 227/200), Lean 4 24-row 23/20 real wave bounds, two-cut norm identity, density-one empty reflected fiber, balanced-ternary 1-equivalence, Candidate Q/P v3 internal drafts, and BA-256."
+
+[[entry]]
+id = "GF-497"
+category = "transfer_tool"
+reason = "Lean 4 kernel-verified all-base Farey word-recurrence theorem (m ≤ bQ − 1 for b ≥ 3, ⌈16Q/7⌉ − 1 for b = 2), full-alphabet multiple recurrence in every base, sharp asymptotic M_opt(b, L) ~ b^{L+1} (non-prime-power b), and Mahler / Berend–Boshernitzan / Vandehey / Alzahrani priority audit."
+
+[[entry]]
+id = "GF-498"
+category = "target_constant"
+reason = "Targets BC-09 (ln 2): absolute Legendre numerator congruences N_{q−1} ≡ N_{2q} ≡ 0 (mod 9), exact paired signed-lag and three-fixed-point criterion for D⁻(ln 2; 4) < 1, shift-2n Taylor interval (1 − 3c/16), transcendental μ = (3+√5)/2 normal-remainder barrier, and BA-254."
+
+[[entry]]
+id = "GF-499"
+category = "transfer_tool"
+reason = "Base-3 additive dichotomy ((x, x+1/5, x+2/5) and sharp p = 7 prefix minimax 1/8, 1/18 vs reversed-quantifier 0), universal all-weights quadratic Fourier obstruction μ** on BA-251, exact C_17^(A₂) = 1/2, universal L¹ pair contrast (r ∈ {1/15, 7/15}), order-2 nonnormal E(2^k)+j/7 (k ≥ 18), minimal base-4 pair (x, x+1/9), and BA-255."

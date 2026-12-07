@@ -1,6 +1,6 @@
 # Research coordination and multi-wave protocol
 
-This document records the durable coordination architecture used across Phases 50–54 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
+This document records the durable coordination architecture used across Phases 50–55 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
 
 ## 1. Multi-wave execution model
 
@@ -9,7 +9,7 @@ Every research phase runs on a dedicated phase branch created from the latest ve
 1. **Wave I — Independent Discovery.** Partition the target constants and mathematical tracks into disjoint lanes with disjoint owned note and script files (`notes/phaseNN/*.md`, `scripts/phaseNN_*.py`). Keep genuinely distinct approaches to the same open target (for example, Route A rational-head arithmetic vs. Route B information/carry/decomposition methods on ln 2) independent during Wave I so neither team anchors the other. Reserve at least one **protected independent wildcard lane** free to pursue high-leverage universal laws, obstructions, or cross-radix identities outside the main track list.
 2. **Wave II — Cross-Track Exchanges & Wave I Cross-Provider Review.**
    - Pair Wave I outputs across complementary tracks on **the same index or arithmetic object** (e.g., 3-node logarithm heads with carry/two-clock criteria; BBP/π² enclosures with sharp translate discrepancy and coboundaries; true binary self-convolution tails with convolution duals and balanced-ternary Gray windows). The explicit goal is producing theorems or sharp separations that neither Wave I lane had on its own.
-   - Independently audit **every** Wave I lane across providers (OpenAI-family reviewer for Anthropic-family author and vice versa; independent provider for Neon wildcard). Every reviewer must re-derive the core mathematical steps, independently replay the exact verifier script in both `-I -B` and `-I -B -O` modes, run an independent AST audit, and issue a structured verdict (`Accept`, `Accept with minor fixes`, `Revise`, `Reject`) with `Critical`/`Major`/`Minor`/`Nit` classifications. Repair all Critical/Major/Minor findings before integration.
+   - Independently audit **every** Wave I lane across providers (e.g., xAI `Grok 4.7` reviewer for OpenAI `Sol`/`Astra` authors, OpenAI reviewer for `Neon` wildcard). Every reviewer must re-derive the core mathematical steps, independently replay the exact verifier script in both `-I -B` and `-I -B -O` modes, run an independent AST audit, and issue a structured verdict (`Accept`, `Accept with minor fixes`, `Revise`, `Reject`) with `Critical`/`Major`/`Minor`/`Nit` classifications. Repair all Critical/Major/Minor findings before integration.
 3. **Wave III — Cross-Provider Review of Exchanges, Lean 4 Formalization, Manuscript Readiness & Continuity.**
    - Cross-provider audit every Wave II exchange and repair all findings.
    - Formalize the strongest **zero-external-input** (or cleanly parameterized) phase breakthroughs in Lean 4 on the remote Linux build server `hail` (`~/phase38-full-gate`, never WSL), requiring `lake build` with zero warnings, standalone `lake env leanchecker`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), zero forbidden tokens, and explicit **non-vacuity** verification of every theorem hypothesis.
@@ -33,17 +33,17 @@ Every research phase runs on a dedicated phase branch created from the latest ve
 
 - The five read-only SQLite databases on Hail (`~/phase38-full-gate` / `$HOME/NormalitySearch`: `ln2-grind.sqlite`, `log-multi.sqlite`, `mixed-clocks.sqlite`, `smoke.sqlite`, `theta-order3.sqlite`; 61,065 records total) are queried exclusively via `scripts/arithmetic_research_engine.py` in read-only `--local` mode (see [`.agents/skills/arithmetic-research-engine/SKILL.md`](../.agents/skills/arithmetic-research-engine/SKILL.md)) and are never modified in place.
 - Any cited catalogue card must record its full 64-hex ID, source revision, `dirty_scripts` flag, recorded vs. replay checker SHA-256, `compatibility` gate status, exact finite scope, and explicit missing hypotheses.
-- Starting in Phase 54, bounded novel certificate searches run under a dedicated **Hail Search Engine Owner** in isolated per-phase workspaces (`$HOME/NormalityRuns/phaseNN/{manifests,jobs,receipts,snapshots}`), using explicit CPU/memory/disk/SQLite caps, atomic SQLite/JSON checkpoints (`scripts/phase54_checkpoints.py`), detached heartbeat/liveness monitoring, independent zero-float replay verification, and a live ledger (`notes/phaseNN/search-runs.md`). Phase 54 also integrated the `paired-log` scorer (`scripts/arithmetic_engine/paired_log.py`, `cli.py`) into the shared engine CLI with full resume/export/replay tests.
+- Starting in Phase 54 and expanded to multi-wave search-to-proof operation in Phase 55, bounded novel certificate searches run under a dedicated **Hail Search Engine Owner** in isolated per-phase workspaces (`$HOME/NormalityRuns/phaseNN/{manifests,jobs,receipts,snapshots}`), using explicit CPU/memory/disk/SQLite caps, atomic SQLite/JSON checkpoints (`scripts/phase54_checkpoints.py`), detached heartbeat/liveness monitoring, independent zero-float replay verification, and a live ledger (`notes/phaseNN/search-runs.md`). Phase 54 integrated the `paired-log` scorer (`scripts/arithmetic_engine/paired_log.py`, `cli.py`) into the shared engine CLI with full resume/export/replay tests; Phase 55 ran Wave I and Wave II multi-stage searches closing both open Euler branches (`(1, 13)` and `(7, -41)`) and certifying $\beta_2 > 585561/500000$, sealing all runs cleanly at phase delivery.
 
 ## 4. Continuing owners and review pairings
 
 | Track / Asset | Continuing research owner role | Cross-provider reviewer pairing |
 | --- | --- | --- |
-| Classical `ln 2` paired representations & `paired-log` scorer | Paired-log owner (`Opus` / `Neon`) | OpenAI (`Astra` / `Sol`) |
-| Classical `π` linked BBP / `π²` & universal `(x, 9x)` | Radix/BBP owner (`Astra`) | Cross-provider (`Opus` / `Neon`) |
-| Classical `√2`, `φ` Jensen-shell `β_h` & saturation | Quadratic/bases owner (`Sol` / `Astra`) | Cross-provider (`Opus` / `Neon`) |
-| Classical `e` moving-modulus Jacobi reciprocity (dyadic & ternary) | Euler owner (`Astra` / `Sol`) | Cross-provider (`Opus` / `Neon`) |
+| Classical `ln 2` paired representations & `paired-log` scorer | Paired-log owner (`Sol` / `Astra`) | Cross-provider (`Grok 4.7`) |
+| Classical `π` linked BBP / `π²` & discrepancy | Radix/BBP owner (`Astra`) | Cross-provider (`Grok 4.7`) |
+| Classical `√2`, `φ` Jensen-shell `β_h` & saturation | Quadratic/bases owner (`Sol` / `Astra`) | Cross-provider (`Grok 4.7`) |
+| Classical `e` moving-modulus Jacobi reciprocity (dyadic & ternary) | Euler owner (`Astra` / `Sol`) | Cross-provider (`Grok 4.7`) |
 | Universal complementary-radix wildcard & minimax coboundaries | Protected wildcard owner (`Neon` / `self`) | OpenAI (`Sol` / `Astra`) |
-| Hail Search Engine operations & durable certificate runs | Hail engine owner (`Sol`) | Cross-provider (`Sonnet` / `Neon`) |
-| Lean 4 formalization (`NormalityChecker/*.lean`) | Lean formalizer (`Sol`) | Read-only Hail auditor (`Neon` / `Opus`) |
-| Internal manuscripts & literature priority audits | Manuscript owner (`Astra` / `Sonnet`) | Cross-provider + mandatory human specialist gates |
+| Hail Search Engine operations & durable certificate runs | Hail engine owner (`Sol`) | Cross-provider (`Grok 4.7`) |
+| Lean 4 formalization (`NormalityChecker/*.lean`) | Lean formalizer (`Sol`) | Read-only Hail auditor (`Grok 4.7`) |
+| Internal manuscripts & literature priority audits | Manuscript owner (`Astra`) | Cross-provider + mandatory human specialist gates |

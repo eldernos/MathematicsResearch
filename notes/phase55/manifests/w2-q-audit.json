@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "claim_id": "P55-Q-Jensen-Shell-W2",
+  "repository": {
+    "commit": "9407400e45ae9e3b33778b608d69cd4a0f5775ef",
+    "dirty": true
+  },
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "6",
+    "prlimit",
+    "--as=2147483648",
+    "--",
+    "python3",
+    "-I",
+    "-B",
+    "/home/eldernos/NormalityRuns/phase55/manifests/w2-code/phase55_hail_q_w2.py",
+    "--checkout",
+    "/home/eldernos/NormalityRuns/phase55/src-9407400e",
+    "replay",
+    "/home/eldernos/NormalityRuns/phase55/receipts/w2-q-bridge-tight.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      }
+    ],
+    "hardware": "Hail AMD Ryzen 7 7730U, logical CPU 6"
+  },
+  "mathematics": {
+    "assertion_tested": "Every leaf in the exact angular partition has a strictly negative rational Jensen-shell upper bound at d=85561/500000.",
+    "coefficient_domain": "Integer trigonometric enclosures and rational weights and bounds",
+    "conventions": "Nonnegative convolution degree two, power one, total padding 1+d",
+    "inputs": [
+      "Sealed cursor 3 of the Wave II quadratic search",
+      "435-leaf cover from the partially repaired 1.1715 stage"
+    ],
+    "bounds": {
+      "d": "85561/500000",
+      "depth": 8,
+      "angular_cells": 281474976710656,
+      "H": 32,
+      "mesh_per_unit": 3072
+    },
+    "non_claims": [
+      "The bounded discovery does not establish optimality of the threshold."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-07T20:12:09Z",
+    "runtime_seconds": 58,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": null,
+      "max_cores": 1,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "notes/phase55/manifests/w2-q-best-replay.jsonl",
+      "sha256": "b9f5f67b45ccd90b4e2b30f79bc749b4d9d8f78e92ed38b4aacd7730580c0ae4",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    "Exact replay uses the pinned Phase 54 rational checker",
+    "Full partition and strictly negative upper bounds",
+    "Zero floating-point JSON numbers",
+    "Standard and optimized mode produced identical output and empty stderr",
+    "All pinned inputs passed the after-run SHA-256 check"
+  ],
+  "result": "435 leaves cover all 64^8 cells. The largest rational upper bound is strictly negative even though its ceiling in millionths is 0. B=585561/500000.",
+  "residual_risks": [
+    "The analytic implication uses the Phase 54 paper proof; the binary-digit application also uses Ridout."
+  ],
+  "declared_results": [
+    "notes/phase55/manifests/w2-q-best-replay.jsonl"
+  ],
+  "input_artifacts": [
+    {
+      "path": "notes/phase55/manifests/w2-q-best.json",
+      "sha256": "993430be3a374541ee26db740d4f3c7465ea4dba8a34f8cf1c82c3c78523b577",
+      "sha256_after": "993430be3a374541ee26db740d4f3c7465ea4dba8a34f8cf1c82c3c78523b577"
+    },
+    {
+      "path": "scripts/phase55_hail_q_w2.py",
+      "sha256": "7ab3e14987d235b5abea6c4ad05abd5056291fdd81a56b63527395c8748f8c80",
+      "sha256_after": "7ab3e14987d235b5abea6c4ad05abd5056291fdd81a56b63527395c8748f8c80"
+    },
+    {
+      "path": "scripts/phase55_hail_q_worker.py",
+      "sha256": "caada8fa855e8fa74ffd3e5a9684386cf8d00c3a5d975762ddd2c066e9dfce13",
+      "sha256_after": "caada8fa855e8fa74ffd3e5a9684386cf8d00c3a5d975762ddd2c066e9dfce13"
+    },
+    {
+      "path": "scripts/phase55_hail_common.py",
+      "sha256": "b7d04db544c53c52e0899e93f55ebc00bd990a2486309bafe3db386eab33bb28",
+      "sha256_after": "b7d04db544c53c52e0899e93f55ebc00bd990a2486309bafe3db386eab33bb28"
+    },
+    {
+      "path": "notes/phase55/manifests/q-near-frontier.json",
+      "sha256": "b83cd70c212664535bb344e522081ae73705523d7a7fbcf6f299f144bf2682db",
+      "sha256_after": "b83cd70c212664535bb344e522081ae73705523d7a7fbcf6f299f144bf2682db"
+    },
+    {
+      "path": "scripts/phase54_w2_ex_q_astra.py",
+      "sha256": "d7648ac5598dfaef82cb72d28167a75b45aceb244c049b8e47f236560751ed35",
+      "sha256_after": "d7648ac5598dfaef82cb72d28167a75b45aceb244c049b8e47f236560751ed35"
+    },
+    {
+      "path": "scripts/arithmetic_engine/phase54_checkpoints.py",
+      "sha256": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b",
+      "sha256_after": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b"
+    },
+    {
+      "path": "notes/phase54/manifests/q-jensen-shell-hail-spec.json",
+      "sha256": "4d2321d8225e9caa1de2f16379d9c0dd1365c557328c522a3d174e737ae90ff6",
+      "sha256_after": "4d2321d8225e9caa1de2f16379d9c0dd1365c557328c522a3d174e737ae90ff6"
+    }
+  ],
+  "optimized_replay": {
+    "pid": 1525408,
+    "started_at": "2026-12-07T20:13:07Z",
+    "runtime_seconds": 36,
+    "flags": [
+      "-I",
+      "-B",
+      "-O"
+    ],
+    "exit_status": 0,
+    "stdout_sha256": "b9f5f67b45ccd90b4e2b30f79bc749b4d9d8f78e92ed38b4aacd7730580c0ae4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "standard_replay": {
+    "pid": 1524991,
+    "stdout_sha256": "b9f5f67b45ccd90b4e2b30f79bc749b4d9d8f78e92ed38b4aacd7730580c0ae4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_snapshot": {
+    "cursor": 3,
+    "integrity": "ok",
+    "bytes": 544768,
+    "sha256": "9bdba66506dde8e63c123965e2fccc676137887bda1e5e11fdb5256618871704"
+  }
+}

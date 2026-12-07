@@ -1,0 +1,12 @@
+{
+  "dictionary": "phase55-jensen-w2-v1",
+  "stages": [
+    {"d":"171/1000","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":600,"split_options":8},
+    {"d":"1709/10000","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":240,"split_options":8},
+    {"d":"343/2000","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":700,"split_options":6},
+    {"d":"43/250","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":700,"split_options":6},
+    {"d":"69/400","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":700,"split_options":5},
+    {"d":"173/1000","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":700,"split_options":4},
+    {"d":"7/40","shells":32,"discovery_mesh":384,"replay_mesh":3072,"frequency_limit":96,"max_depth":8,"lp_limit":800,"split_options":3}
+  ]
+}

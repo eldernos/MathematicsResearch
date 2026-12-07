@@ -1,0 +1,104 @@
+{
+  "checkout": "src-9407400e",
+  "commit": "9407400e45ae9e3b33778b608d69cd4a0f5775ef",
+  "packets": {
+    "euler-open-branches-final": {
+      "empty_stderr": true,
+      "identical_stdout": true,
+      "mode_audits": {
+        "normal": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/euler-open-branches-final-normal/manifest.json",
+          "runtime_seconds": 73.39178,
+          "sha256": "5ce165baaae90f3c2e7550eeeb06579250605152b56c597629da91a1935b29d5"
+        },
+        "optimized": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/euler-open-branches-final-optimized/manifest.json",
+          "runtime_seconds": 66.51933,
+          "sha256": "18538790a085f9c7b34f4b96c9f0b7ded092a10e35e5a28057f54fea540da41f"
+        }
+      },
+      "packet_sha256": "fb450d01ad6c1c0f3bbd4d0e45c3e764f5ca23954e789bba2fa586dd3d0e5ba9",
+      "replay_stdout_sha256": "d1145a1b3dadb49485d2171670b5a6696f80b51ad291dd64f31fead768f4c0cf",
+      "sqlite_snapshot": {
+        "bytes": 917504,
+        "cursor": 5,
+        "integrity": "ok",
+        "sha256": "0d4a16ba28ec6b325464b9672e2216b83ff5f16fe57ae9b2c3e4cc3361e75e8d"
+      }
+    },
+    "q-jensen-shell-final": {
+      "empty_stderr": true,
+      "identical_stdout": true,
+      "mode_audits": {
+        "normal": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/q-jensen-shell-final-normal/manifest.json",
+          "runtime_seconds": 92.304968,
+          "sha256": "c0475e2e681601f5e56d6fd88d3d03e9ab4495b7bc309458c06831934f865252"
+        },
+        "optimized": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/q-jensen-shell-final-optimized/manifest.json",
+          "runtime_seconds": 102.884228,
+          "sha256": "41492a0bf079022fd4a052fa7587b77a4221a074255c6d683d498722d4d90434"
+        }
+      },
+      "packet_sha256": "53e1f703ad215a2fa91988245638f9e4abde071b3aa810edfc539481b8d8a896",
+      "replay_stdout_sha256": "c253899f57078d46e37034584dd82040a2b4835341d92e731d746d73dd8f2bca",
+      "sqlite_snapshot": {
+        "bytes": 1003520,
+        "cursor": 5,
+        "integrity": "ok",
+        "sha256": "6e0aa2ef194e312e1b7a8ee84355fa20010e5f7c44a8e859b3dec8814bd2faed"
+      }
+    },
+    "q-jensen-shell-repair-final": {
+      "empty_stderr": true,
+      "identical_stdout": true,
+      "mode_audits": {
+        "normal": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/q-jensen-shell-repair-final-normal/manifest.json",
+          "runtime_seconds": 74.28198,
+          "sha256": "3d3f22708a02e8ce4169bc44b323532a6684206dc91a1f50ec975bc144db1902"
+        },
+        "optimized": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/q-jensen-shell-repair-final-optimized/manifest.json",
+          "runtime_seconds": 73.88026,
+          "sha256": "9cddde53634d14eeb6456d7fc3155134d852c45ecd63db5de3087f1bf111c359"
+        }
+      },
+      "packet_sha256": "2dd9dc18bbd7adbc248da1ccc4e2d059020ece958147366073f9b3c4f63393da",
+      "replay_stdout_sha256": "af4bb59c5590fc665d4081f4a3f5b59da2067d1fe9c2fb030995226f823a3064",
+      "sqlite_snapshot": {
+        "bytes": 462848,
+        "cursor": 3,
+        "integrity": "ok",
+        "sha256": "ed8f649eb9be61810962e0028f1014b1b3e11e8451558a15351be51613b613ec"
+      }
+    },
+    "q-near-frontier": {
+      "empty_stderr": true,
+      "identical_stdout": true,
+      "mode_audits": {
+        "normal": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/q-near-frontier-normal/manifest.json",
+          "runtime_seconds": 28.53163,
+          "sha256": "623cf426439a7ba8f89ca4d3743b01614c5792abc0094153a7324c5eefeb2147"
+        },
+        "optimized": {
+          "exit_status": 0,
+          "manifest": "receipts/audit-runs/q-near-frontier-optimized/manifest.json",
+          "runtime_seconds": 33.296526,
+          "sha256": "66835a02b6f56b6ced897f27666e02ffabb5cd5d27fd8d1678ebc6a09b953e48"
+        }
+      },
+      "packet_sha256": "b83cd70c212664535bb344e522081ae73705523d7a7fbcf6f299f144bf2682db",
+      "replay_stdout_sha256": "965f8d2ac705716a135b88a5129f382dba71075be47658a88e147a38f67c2879"
+    }
+  }
+}

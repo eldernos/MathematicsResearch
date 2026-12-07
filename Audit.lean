@@ -1,6 +1,31 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 55 Phase55ClassicalRecurrence headline declarations.
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.laggedDisplacementAvg
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.sampleDisc_add_laggedDisplacementAvg_le
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_displacement
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_natMul_displacement
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.radixDiscrepancy_displacement_sharp
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_ge
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_eq_at_one
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_limsup
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.not_simplyNormalIn_of_ternary_runs
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.euler_ternary_two_run_successor_le_sixteen
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.exists_mul_word_recurrent_farey
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.exists_mul_all_digits_recurrent
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.binaryOnes_eventually_strict_23_20_of_interval_of_atomic
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_of_midpoint
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_coefficient
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.sqrt_two_binary_digits_strict_23_20_of_dyadic_of_atomic
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.golden_ratio_binary_digits_strict_23_20_of_dyadic_of_atomic
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.sqrt_twenty_three_tenths_gt_decimal
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.compact_mesh_certificate_23_20
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.compactCosInt_first_quadrant
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.compactCosInt_spec
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.compact_real_mesh_bounds_23_20
+#print axioms NormalityChecker.Phase55ClassicalRecurrence.atomic_approx_dominating_23_20_of_row
+
 -- Phase 54 Phase54ArithmeticCertificates headline declarations.
 #print axioms NormalityChecker.Phase54ArithmeticCertificates.atomic_approx_dominating_1118609
 #print axioms NormalityChecker.Phase54ArithmeticCertificates.binaryOnes_eventually_strict_1118609_of_interval
@@ -2064,7 +2089,8 @@ run_cmd do
     ``NormalityChecker.StonehamPolynomial.polynomial_statement_checked,
     ``NormalityChecker.StonehamPolynomial.joint_statement_checked,
     ``NormalityChecker.Phase54ArithmeticCertificates.Base4DigitRecurrent,
-    ``NormalityChecker.Phase54ArithmeticCertificates.HasThreeBase4RecurrentDigits]
+    ``NormalityChecker.Phase54ArithmeticCertificates.HasThreeBase4RecurrentDigits,
+    ``NormalityChecker.Phase55ClassicalRecurrence.laggedDisplacementAvg]
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]

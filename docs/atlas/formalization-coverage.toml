@@ -1742,6 +1742,86 @@ external_analytic_dependencies = []
 remaining_obligations = ["Execute optional continuing search batches (7/40, 9/50 and Euler (7, -41) / ternary (1, 13)) and complete human pre-release specialist checks before any external submission."]
 
 [[result]]
+id = "GF-494"
+headline_statement = "Euler's e: all-three-alphabet ternary H ≤ n − 13 two-sided sieve, global dyadic floor 321/2 (351/2 rounding-down), ternary endpoint floor 8 and middle floor 35/2, and Lean 4 2/9 deviation and 2-run successor code bound."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_ge",
+  "NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_eq_at_one",
+  "NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_limsup",
+  "NormalityChecker.Phase55ClassicalRecurrence.not_simplyNormalIn_of_ternary_runs",
+  "NormalityChecker.Phase55ClassicalRecurrence.euler_ternary_two_run_successor_le_sixteen",
+]
+missing_infinite_deductions = ["Formalize the 34-row depth-9 (and 96,538-row) two-sided ternary H <= n - 13 sieve and the moving-modulus Jacobi reciprocity closures for ternary 8, 35/2 and dyadic 321/2, 351/2."]
+external_analytic_dependencies = ["Quadratic reciprocity and Jacobi supplementary laws (for the moving-modulus Padé closures; zero external inputs in Lean 4)"]
+remaining_obligations = ["Attack the next surviving dyadic branch -321 (3, 107) and develop a non-fixed-deficit invariant beyond BA-252 for OB-16."]
+
+[[result]]
+id = "GF-495"
+headline_statement = "Kernel-verified sharp finite displacement discrepancy inequality A_{N,h}(y) ≤ 1 − D_N(y; b) and return-to-x scaling, and (log N)²/N asymptotic hexadecimal discrepancy lower bound for π."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase55ClassicalRecurrence.sampleDisc_add_laggedDisplacementAvg_le",
+  "NormalityChecker.Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_displacement",
+  "NormalityChecker.Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_natMul_displacement",
+  "NormalityChecker.Phase55ClassicalRecurrence.radixDiscrepancy_displacement_sharp",
+]
+missing_infinite_deductions = ["Formalize the disjoint-block (log N)^2/N discrepancy transfer from irrationality measure and the uniform 1/(40N) BBP rational-head approximation."]
+external_analytic_dependencies = ["Zeilberger–Zudilin (2020) irrationality measure of π < 711/100 and BBP series (for the π asymptotic bound only; zero external inputs in Lean 4)"]
+remaining_obligations = ["Prove positive prefix density of separated true BBP rational head differences R_N* to overcome BA-253."]
+
+[[result]]
+id = "GF-496"
+headline_statement = "Strict β₂ > 585561/500000 (435-leaf certificate), upgraded h ≥ 3 bases (β₃ > 289/250, β₄ > 117107/100000, inf_{h≥5} β_h ≥ 227/200), Lean 4 24-row 23/20 real wave bounds, two-cut quadratic norm identity, density-one empty reflected fiber, and balanced-ternary 1-equivalence."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase55ClassicalRecurrence.binaryOnes_eventually_strict_23_20_of_interval_of_atomic",
+  "NormalityChecker.Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_of_midpoint",
+  "NormalityChecker.Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_coefficient",
+  "NormalityChecker.Phase55ClassicalRecurrence.sqrt_two_binary_digits_strict_23_20_of_dyadic_of_atomic",
+  "NormalityChecker.Phase55ClassicalRecurrence.golden_ratio_binary_digits_strict_23_20_of_dyadic_of_atomic",
+  "NormalityChecker.Phase55ClassicalRecurrence.sqrt_twenty_three_tenths_gt_decimal",
+  "NormalityChecker.Phase55ClassicalRecurrence.compact_mesh_certificate_23_20",
+  "NormalityChecker.Phase55ClassicalRecurrence.compactCosInt_first_quadrant",
+  "NormalityChecker.Phase55ClassicalRecurrence.compactCosInt_spec",
+  "NormalityChecker.Phase55ClassicalRecurrence.compact_real_mesh_bounds_23_20",
+  "NormalityChecker.Phase55ClassicalRecurrence.atomic_approx_dominating_23_20_of_row",
+]
+missing_infinite_deductions = ["Discharge the remaining AtomicMidpointExclusion23_20 and AtomicApproxExclusion23_20 row-selection bridge in Lean 4, and formalize the 435-leaf 585561/500000 certificate, higher-order h-bases, two-cut norm identity, empty reflected fiber, and balanced-ternary equivalence."]
+external_analytic_dependencies = ["Ridout (1957) restricted-denominator theorem (for binary digit counts of √2 and φ only; zero external inputs for additive h-bases)"]
+remaining_obligations = ["Close the 23/20 Lean row-selection bridge and exploit discrete true-support constraints beyond BA-256's measure-level 4/π cap."]
+
+[[result]]
+id = "GF-497"
+headline_statement = "Kernel-verified all-base Farey word-recurrence theorem (m ≤ bQ − 1 for b ≥ 3, ⌈16Q/7⌉ − 1 for b = 2), full-alphabet multiple recurrence in every base, sharp asymptotic M_opt(b, L) ~ b^{L+1}, and Mahler / Berend–Boshernitzan / Vandehey / Alzahrani priority audit."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase55ClassicalRecurrence.exists_mul_word_recurrent_farey",
+  "NormalityChecker.Phase55ClassicalRecurrence.exists_mul_all_digits_recurrent",
+]
+missing_infinite_deductions = ["Formalize the quantitative irrationality-measure gap bounds over the Farey multiplier family."]
+external_analytic_dependencies = ["Mahler (1973) and Berend–Boshernitzan (1994) Theorem 3.2 (external literature priority and matching non-prime-power lower bound only; zero external inputs in Lean 4)"]
+remaining_obligations = ["Obtain primary human specialist review on Candidate P/Q v3 priority tables."]
+
+[[result]]
+id = "GF-498"
+headline_statement = "Absolute Legendre numerator congruences N_{q−1} ≡ N_{2q} ≡ 0 (mod 9) for ln 2, exact paired signed-lag and three-fixed-point criterion for D⁻(ln 2; 4) < 1, shift-2n Taylor interval (1 − 3c/16), and transcendental μ = (3+√5)/2 normal-remainder barrier."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the uniform mod-9 absolute Legendre numerator congruences, the paired signed-lag equivalence for D^-(ln 2; 4) < 1, and the transcendental normal-remainder control."]
+external_analytic_dependencies = []
+remaining_obligations = ["Establish positive limsup of the paired signed-lag score specifically for the literal initialized sequences of ln 2 beyond BA-254."]
+
+[[result]]
+id = "GF-499"
+headline_statement = "Base-3 additive dichotomy ((x, x+1/5, x+2/5) and sharp p = 7 prefix minimax 1/8, 1/18), universal all-weights quadratic Fourier obstruction μ** on BA-251, exact C_17^(A₂) = 1/2, universal L¹ pair contrast (r ∈ {1/15, 7/15}), order-2 nonnormal E(2^k)+j/7 (k ≥ 18), and minimal base-4 pair (x, x+1/9)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the 2-potential proof of C_17^(A_2) = 1/2, the 4-potential L^1 pair contrast law at 1/15, the 108-state base-4 (x, x+1/9) automaton, and the 60-state base-3 (x, x+1/5, x+2/5) automaton."]
+external_analytic_dependencies = ["Marcovecchio (2009), Zeilberger–Zudilin (2020), Euler (1744), Roth (1955) (classical irrationality-exponent specializations only; zero external inputs for core theorems)"]
+remaining_obligations = ["Pursue the joint 1-block convexity reduction on a remote search host to resolve the minimum base-3 sub-1/3 discrepancy prime in {17, 19, 23, 29} beyond BA-255."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

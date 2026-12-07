@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\hypersetup{pdftitle={Sector-Splitting Convolution Bounds and Range Bounds for Unrestricted Additive h-Bases},
+  pdfauthor={Christopher Anderson},
+  pdfsubject={finite additive bases, postage stamp problem, convolution powers, Fourier duality, Lean 4}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{question}[proposition]{Question}
+\newcommand{\evidence}[1]{{\upshape\textsc{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{{\upshape\path{#1}}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Sector-Splitting Convolution Bounds and Range Bounds\\[2pt]
+for Unrestricted Additive $h$-Bases\par}
+\vspace{4pt}
+{\large Finite $2$-basis inequalities and joint sum--difference certificates\par}
+\vspace{8pt}
+\makebyline{3.0}{7 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $n_h(k)$ be the largest endpoint of an integer interval $[0,n]$ covered by sums of $h$ elements of a $k$-element set of nonnegative integers. Repetitions are allowed and $k$ includes zero. We obtain
+\[
+ \limsup_{k\to\infty}\frac{n_2(k)}{k^2}<\frac{250000}{585561}\simeq0.426941.
+\]
+The proof passes from ordered representations to convolution domination of the unit interval. An exact cover by 435 angular boxes excludes squared mass at most $585561/500000$. For $h=3,4$ we obtain strict upper coefficients $125/867$ and $25000/702642$. At each fixed $h\ge5$ the coefficient is strictly below $200/(227\,h!)$. A separate Lean theorem gives the finite inequality $n+1<(500000/1118609)(k^2+4k)$ for every $2$-basis. All of these bounds use elementary Fourier estimates or finite arithmetic and require no Diophantine approximation input.
+\end{abstract}
+
+\section{Introduction and main theorems}\label{sec:intro}
+
+\paragraph{Conventions.}
+Fix an integer $h\ge 2$. A finite set $A\subset\Z_{\ge 0}$ is an \emph{unrestricted nonnegative additive $h$-basis} for $[0,n]=\{0,1,\dots,n\}$ if every integer $j\in\{0,\dots,n\}$ can be written as $j=a_1+\dots+a_h$ with $a_1,\dots,a_h\in A$ (repetitions allowed). Since covering $0$ forces $0\in A$, representations with \emph{at most} $h$ summands and \emph{exactly} $h$ summands coincide. Throughout this draft, $k=|A|$ counts $0$, and
+\[
+ n_h(k)=\max\bigl\{n\ge 0:\ \exists A\subset\Z_{\ge 0},\ |A|=k,\ [0,n]\subseteq hA\bigr\},
+ \qquad
+ k_h(n)=\min\bigl\{k\ge 1:\ n_h(k)\ge n\bigr\}.
+\]
+In the postage-stamp convention, where $s=k-1$ counts positive denominations, the exact relation $k=s+1$ shifts only lower-order terms ($k^2+4k=s^2+6s+5$) and leaves $\limsup_{k\to\infty} n_h(k)/k^h$ unchanged. For $\tau>0$, the definition of $k_h$ and monotonicity show that $\limsup n_h(k)/k^h\le\tau$ is equivalent to $\liminf k_h(n)^h/n\ge 1/\tau$.
+
+\paragraph{Evidence discipline.}
+We distinguish \evidence{Kernel-verified} (checked by the Lean~4 kernel and standalone \texttt{leanchecker} with standard axioms only), \evidence{Lean-supported paper proof} (an analytic deduction from a formal result), \evidence{Paper proof}, \evidence{Finite certificate} (exact zero-float integer/rational replay), \evidence{External input} (quoted published or secondary constants), and \evidence{Open}. Cross-provider AI review is not independent human peer review.
+
+\begin{mainthm}[Unrestricted additive $2$-bases]\label{thm:A}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item (\evidence{Kernel-verified}, zero external input.) Every finite $A\subset\Z_{\ge0}$ of cardinality $k$ with $[0,n]\subseteq A+A$ satisfies
+\[
+ n+1<\frac{500000}{1118609}(k^2+4k),\qquad
+ \frac{500000}{1118609}<\frac{447}{1000}.
+\]
+The \evidence{Paper proof} corollaries are $\limsup_{k\to\infty}n_2(k)/k^2\le500000/1118609$ and $\liminf_{n\to\infty}k_2(n)^2/n\ge1118609/500000$.
+\item (\evidence{Paper proof} with \evidence{Finite certificate}.) The least squared mass $\beta_2$ of a positive measure on $[0,1]$ whose convolution square dominates Lebesgue measure there satisfies $\beta_2>585561/500000$. Hence
+\[
+ \limsup_{k\to\infty}\frac{n_2(k)}{k^2}\le\frac1{2\beta_2}<\frac{250000}{585561},
+ \qquad
+ \liminf_{n\to\infty}\frac{k_2(n)^2}{n}\ge2\beta_2>\frac{585561}{250000}.
+\]
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Unrestricted additive $h$-bases for $h\ge 3$]\label{thm:B}
+(\evidence{Paper proof} with \evidence{Finite certificate}) For every integer $h\ge 3$,
+\[
+ \limsup_{k\to\infty}\frac{n_h(k)}{k^h} \le \frac{1}{h!\,\beta_h} < \frac{1}{h!\,B_h},
+ \qquad
+ \liminf_{n\to\infty}\frac{k_h(n)^h}{n} \ge h!\,\beta_h > h!\,B_h,
+\]
+where $B_3=289/250$, $B_4=117107/100000$, and $B_h=227/200$ for $h\ge5$. The upper coefficients for $h=3,4$ are thus strictly below $125/867$ and $25000/702642$, respectively. For each fixed $h\ge5$ the upper coefficient is strictly below $200/(227\,h!)$.
+
+\end{mainthm}
+
+\paragraph{Scope exclusion (restricted bases).}
+A $2$-basis is \emph{restricted} if $A\subseteq[0,n/2]$ \cite{KKR2018}. Restricted bases form a strict subfamily on which Yu (2009, Theorem~1.2, as quoted in \cite{KKR2018}) established the sharper upper constant $0.41983$ (reciprocal $2.3819$). Theorems~\ref{thm:A}--\ref{thm:B} apply to unrestricted nonnegative bases $A\subseteq[0,n]$ and make no improvement claim for restricted bases or for difference bases ($A-A\supseteq[0,n]$).
+
+\section{Literature, conventions and priority caveats}\label{sec:lit}
+
+The problem of bounding $n_h(k)$ originates with Rohrbach~\cite{Rohrbach1937}, followed by Moser~\cite{Moser1960}, Klotz~\cite{Klotz1969}, Mrose~\cite{Mrose1979} (lower construction $\liminf n_2/k^2\ge 2/7$), G\"unt\"urk--Nathanson~\cite{GunturkNathanson2006} ($0.4789$), Yu~\cite{Yu2009} ($0.46972$), Habsieger~\cite{Habsieger2014} ($0.46906$), Yu~\cite{Yu2015} ($0.4585$), and Kohonen~\cite{Kohonen2017} (lower bound $85/294>0.2891$). Alzahrani's thesis \cite{Alzahrani2016} states $0.45504$ for the unrestricted upper bound. Section~6 ends at $0.4550452314$. There is also a larger discrepancy within the calculation. For the displayed polynomial $H(t)=\sum_r b_{2r+1}\sin((2r+1)\pi t)$ its integral on $[0,1]$ equals $B/2$, using the thesis's definition of $B$. Thus $\max H\ge0.3206010398$, whereas the final substitution uses $0.0910416766417302$. Refining the mesh cannot lower its limiting maximum below the integral. We treat $0.45504$ as a thesis claim with an unresolved numerical step.
+
+Kohonen \cite[\S1]{Kohonen2017} explicitly counts the necessary zero, quotes Yu's unrestricted upper bound $0.4585$, and constructs the lower coefficient $85/294$. Yu's indexed abstract specifies a set of integers in $[0,N]$ covering $[0,N]$ by $h$ summands. We verified the numerical attribution in Kohonen. Yu's full numerical derivation and its rounding remain to be checked in the original article. Faust--Tait \cite[Theorem~1.2, v1]{FaustTait2025} also quote higher-order constants from Yu. Their manuscript was withdrawn over a gap in their own lower bound. Our higher-order estimates follow from the convolution argument below.
+
+The coefficient $250000/585561$ is smaller than both unrestricted figures. The restricted upper coefficient $0.41983$ applies on the smaller domain described above. Historical priority remains \evidence{Open}.
+
+\section{The convolution constants}\label{sec:beta}
+
+Let $\sigma$ denote Lebesgue measure restricted to $[0,1]$. For $D\ge 2$, let $\mc_D$ be the set of finite positive Borel measures $\mu$ supported on $[0,1]$ such that the $D$-fold convolution satisfies $\mu^{*D}(B)\ge\sigma(B)$ for every Borel set $B\subseteq[0,1]$. Define
+\[
+ \beta_D=\inf_{\mu\in\mc_D}\mu([0,1])^D.
+\]
+The Abel density $\mu_{\mathrm{Ab}}(\dd t)=t^{1/D-1}\dd t/\Gamma(1/D)$ on $(0,1]$ satisfies $\mu_{\mathrm{Ab}}^{*D}\ge\sigma$ on $[0,1]$ by the beta integral, giving the upper bound $\beta_D\le\Gamma(1+1/D)^{-D}$ (in particular $\beta_2\le 4/\pi=1.273239\ldots$). By Banach--Alaoglu/Prokhorov weak compactness on $[0,1]$, product weak convergence of $\mu_n^{\otimes D}$ (via Stone--Weierstrass on products of continuous functions), and closedness of $\mu^{*D}\ge\sigma$ against nonnegative continuous tests, the infimum $\beta_D$ is attained by a minimizer $\mu_*\in\mc_D$ (\evidence{Paper proof}).
+
+\section{Jensen's inequality and the joint shell bound}\label{sec:dual}
+Suppose a feasible measure has mass power at most $B=1+d$, with $d>0$. Rescale it upwards to mass $M=B^{1/h}$. Then $\nu=\mu^{*h}=\sigma+\rho$ with $\rho\ge0$ of mass $d$. Use the convention $\widehat\nu(f)=\int e^{i\pi ft}\dd\nu(t)$. At a frequency with $z=\widehat\sigma(f)\ne0$, set $s=|z|$. Apply the triangle inequality to the average of $z+d e^{i\pi ft}$ against $\rho/d$. This gives the pointwise Jensen majorant
+\begin{equation}\label{eq:jensen}
+ |\widehat\nu(f)|\le s+\int g_f(t)\dd\rho(t),\qquad
+ g_f(t)=\frac{|z+d e^{i\pi ft}|-s}{d}.
+\end{equation}
+For $0<q\le1$, the tangent of $v^q$ at $s$ therefore gives
+$|\widehat\nu(f)|^q\le s^q+qs^{q-1}\int g_f\dd\rho$.
+A lower estimate uses a chord of $v^q$ on $[\max(0,s-d),s+d]$ and a rotated lower projection for the modulus. At a nonzero even frequency $\widehat\sigma(f)=0$. On a sector $|\arg\widehat\rho(f)-\theta|\le\alpha<\pi/2$ one can bound the modulus by either $d$ or $\sec(\alpha)\Re(e^{-i\theta}\widehat\rho(f))$. The sector also gives two nonnegative boundary projections.
+
+For $1\le k\le h/2$, put $q=2k/h$, $\lambda=M^{2k-h}$, and $\eta=\mu^{*k}$. In the product of $h$ copies of $[0,1]$, let $t$ be the sum of all coordinates and $u$ the sum of the first $k$ minus the sum of the next $k$. Then $|u|\le\min(k,t,h-t)$, the last bound following by replacing each $x_i$ by $1-x_i$. Reflection of $\eta$ is denoted by $\widetilde\eta$. Integrating an even cosine polynomial $w$ in $u$ gives, after division by $M^{h-2k}$, an integral against $\eta*\widetilde\eta$. Its cosine moments are $|\widehat\nu(f)|^q$.
+
+For $k=1$ take $H$ shells and $a_j\ge\sup_{0\le u\le j/H}(-w(u))$. Set $a(t)=a_j$ when $\min(1,t,h-t)$ falls in shell $j$, starting with $0$ in the first shell. At internal endpoints the larger adjacent bound is valid. These signed bounds give $w(u)+a(t)\ge0$ and $\int a\dd\sigma=H^{-1}\sum_j a_j$. If the frequency estimates give $\int w\dd(\eta*\widetilde\eta)\le J+\int V\dd\rho$, the joint sum--difference shell inequality is
+\begin{equation}\label{eq:shell}
+\begin{aligned}
+ 0&\le\int w\dd(\eta*\widetilde\eta)+\lambda\int a\dd\nu\\
+  &\le J+\frac{\lambda}{H}\sum_{j=1}^H a_j
+       +d\max\bigl(0,\sup_{0\le t\le h}\{V(t)+\lambda a(t)\}\bigr).
+\end{aligned}
+\end{equation}
+For the uniform family at larger $k$, $w$ has integer frequencies and period two. Use the same nested shells on $t\le1$ since $|u|\le t$, and the global bound $a_H$ for $t>1$. The residual can use $a_H\ge a_j$ everywhere while the Lebesgue contribution keeps its shell average.
+
+\begin{proposition}[Certified mass thresholds]\label{prop:certs}
+With \evidence{Paper proof} and \evidence{Finite certificate},
+\[
+ \beta_2>\frac{585561}{500000},\quad
+ \beta_3>\frac{289}{250},\quad
+ \beta_4\ge\beta_2>\frac{117107}{100000},\quad
+ \inf_{h\ge5}\beta_h\ge\frac{227}{200}.
+\]
+Each individual $\beta_h$ with $h\ge5$ strictly exceeds $227/200$.
+\end{proposition}
+\begin{proof}
+For $h=2$ the angular boxes specify closed sectors for the Fourier coefficients at the consecutive even frequencies, in units of $\pi/32$. Each coordinate has 64 elementary arcs. A box may leave later coordinates unrestricted. The 435 boxes cover the interiors of all $64^8$ elementary product cells exactly once. Boundaries belong to their closed sectors, and an argument may be assigned arbitrarily at a zero coefficient. In each box positive integral weights combine the frequency estimates in \eqref{eq:shell}, using $H=32$ shells and mesh spacing $1/3072$. To enclose between mesh nodes one bounds the second derivative of each exponential. For the norm in \eqref{eq:jensen}, interpolate the complex exponential first, take the norm using convexity, and add the interpolation allowance. Integer square roots enclose the endpoint norms even when their argument vanishes.
+
+At $d=85561/500000$ the exact maximum over all 435 upper bounds occurs at row~374 (numbering from zero) and lies strictly between $-10^{-6}$ and zero. Its ceiling in millionths is zero. The sign test uses the exact rational number, so \eqref{eq:shell} excludes every box. A separate seven-coordinate cover uses 409 retained boxes and two children bisecting the first arc of the surviving box. At $d=17107/100000$ all 411 rows pass, with worst ceiling $-12$ millionths. Both exclusions give strict bounds on $\beta_2$ because a minimizer exists.
+
+For $h=3$ take $k=1$, $q=2/3$. At $d=39/250$ the 64 rows on the $1/1024$ mesh with 32 shells have worst ceiling $-5$ millionths. If $h=r\ell$ with $\ell\ge2$, restricting $\mu^{*r}$ to $[0,1]$ preserves its $\ell$-fold convolution on $[0,1]$ by nonnegativity of the summands. The restricted mass to power $\ell$ is at most $\mu([0,1])^h$, so $\beta_h\ge\beta_\ell$. In particular the quartic claim follows even from the 411-row bound. Using all 435 rows improves its range coefficient further to $500000/(24\cdot585561)$.
+
+For $5\le h<29$ it remains, by the divisor inequality, to treat $5,7,11,13,17,19,23$. At $d=27/200$ all seven checks pass on the $1/512$ mesh with 16 shells. The largest ceiling is $-467$ millionths at $h=23$. At $h=29$ choose $k=1$ and for $h\ge30$ choose $k=\lfloor h/30\rfloor$. Then $1/30\le q=2k/h\le2/29$. One six-term integer-frequency row applies on all 292 intervals $[j/8192,(j+1)/8192]$, $273\le j<565$, covering this range. The cap on a modulus at most one uses the lower exponent, the lower chord uses the upper exponent, and the shell average retains the sign of each bound when enclosing $\lambda=(1+d)^{q-1}$. Periodicity gives the global difference bound even for $k>1$. The worst ceiling is $-11$ millionths at mesh $1/1024$ with 32 shells. Attainment yields strictness for each $h$. Taking an infimum gives the stated weak uniform inequality.
+\end{proof}
+
+\section{Finite-basis transfer}\label{sec:transfer}
+
+\begin{proof}[Proof of Theorems~\ref{thm:A} and \ref{thm:B}]
+Let $A\subset\Z_{\ge 0}$ have cardinality $k$ and cover $[0,n]$. By nonnegativity, $A'=A\cap[0,n]$ still covers $[0,n]$ with $k'=|A'|\le k$. Set $N=n+1$, and for $0\le j<N$ let $r_j$ be the number of ordered $h$-tuples $(a_1,\dots,a_h)\in(A')^h$ with $a_1+\dots+a_h=j$.
+
+\emph{Step 1 (collision accounting).} Every $j\in[0,N-1]$ having a representation by $h$ \emph{distinct} elements of $A'$ satisfies $r_j\ge h!$. Any $j$ lacking such a representation uses a tuple with at least one equal pair of coordinates; the total number of such exceptional $j$ is therefore at most $\binom{h}{2}(k')^{h-1}$ (for $h=2$, the exact diagonal set $2\cdot A'$ has size $k'$, giving $r_j+\mathbf{1}_{j\in 2\cdot A'}\ge 2$ for every $0\le j<N$).
+
+\emph{Step 2 (atomic measure).} Define $\mu_N$ on $[0,1]$ by placing mass $(h!N)^{-1/h}$ at each point $(a+\frac{1}{2h})/N$ for $a\in A'$. Then $\mu_N([0,1])^h=(k')^h/(h!N)$, and $\mu_N^{*h}$ places mass $r_j/(h!N)$ at each midpoint $(j+\tfrac12)/N$. Let $\sigma_N$ be the uniform probability measure on the $N$ midpoints $\{(j+\tfrac12)/N:0\le j<N\}$, and let $E_N$ add mass $1/N$ at the midpoint of each exceptional $j$ (for $h=2$, mass $1/(2N)$ on $2\cdot A'\cap[0,N-1]$). Then
+\[
+ \mu_N^{*h} + E_N \ge \sigma_N,\qquad
+ E_N(\R) \le \frac{\binom{h}{2}(k')^{h-1}}{N} \quad\text{(and $E_N(\R)\le \frac{k'}{2N}$ for $h=2$).}
+\]
+
+\emph{Step 3 (weak limit for Theorems~\ref{thm:A}(ii) and \ref{thm:B}).} Let $\tau=\limsup_{k\to\infty} n_h(k)/k^h$. The count of unordered $h$-sums gives $n_h(k)+1\le\binom{k+h-1}{h}$, so $\tau$ is finite. If $\tau=0$ the bounds hold trivially. Otherwise choose a subsequence with $n_h(k)/k^h\to\tau>0$. Then $E_N(\R)=O_h(1/k)\to 0$ and $\mu_N([0,1])^h\le k^h/(h!N)\to 1/(h!\tau)$ is bounded. Extracting a weak limit $\mu$ on $[0,1]$ via Prokhorov's theorem, product weak convergence gives $\mu_N^{*h}\Rightarrow\mu^{*h}$, while Riemann midpoint sums give $\sigma_N\Rightarrow\sigma$. Testing against continuous $\varphi\ge 0$ yields $\mu^{*h}\ge\sigma$, so $\mu\in\mc_h$ and $\beta_h\le\mu([0,1])^h\le 1/(h!\tau)$. Proposition~\ref{prop:certs} then yields $\tau\le 1/(h!\beta_h)<1/(h!B_h)$.
+
+\emph{Step 4 (finite inequality).} For $h=2$ and $N\ge7$, the A16 midpoint theorem applied to Step~2 gives
+\[
+ \frac{1118609}{1000000}<\mu_N([0,1])^2+4E_N(\R)
+       \le\frac{(k')^2+4k'}{2N}.
+\]
+For $N\le6$, if $k'=1$ then $N=1$, if $k'=2$ then $N\le3$, and otherwise $(k')^2+4k'\ge21$. Substitution proves the same range inequality in each case. Dividing by $k^2$ and taking a limit superior gives Theorem~\ref{thm:A}(i).
+\end{proof}
+
+\section{Formal statements and exact replay}\label{sec:verify}
+The following declarations are in \lean{NormalityChecker.Phase54ArithmeticCertificates}. All four are \evidence{Kernel-verified} with zero external input.
+\begin{itemize}[leftmargin=1.4em]
+\item \lean{atomic_approx_dominating_1118609} gives squared mass $>1118609/1000000$ for positive finite atoms on $[0,1]$ whose convolution square dominates the uniform integral to error $10^{-6}$ on nonnegative continuous tests bounded by $10^9$ with Lipschitz constant at most $10^9$.
+\item \lean{atomic_midpoint_dominating_1118609} allows a positive finite atomic error of mass $e$ on $[0,2]$ for the uniform $N$-midpoint measure, $N\ge7$. The lower bound applies to squared mass plus $4e$.
+\item \lean{finite_additive_two_basis_1118609} proves the all-$k$ inequality. The rational comparison with $447/1000$ is \lean{finite_additive_two_basis_1118609_coefficient}.
+\end{itemize}
+For the corresponding continuous mass bound, take an attained minimizer and move each point to a grid point at distance at most $\delta$. The mass $M$ stays fixed, and on the stated tests the change of the convolution integral is at most $2\cdot10^9 M^2\delta$. Choosing this below $10^{-6}$ makes the atomic theorem applicable. Thus $\beta_2>1118609/1000000$ by a \evidence{Lean-supported paper proof}. The A16 proof checks 16 quadrant prefixes on four modes. The Hail build, standalone kernel check and axiom audit are recorded in \lean{notes/phase54/w3-lean-formalization-sol.md}.
+
+\paragraph{A compact atomic certificate.}
+At squared mass $B=23/20$, 24 rows with 428 nonzero terms cover $64^4$ elementary angular cells, with multiplicity from one to four. Under the A16 approximate-domination hypothesis put $\epsilon=10^{-6}$, $\rho=\mu*\mu-\sigma$ and $d'=B-1+\epsilon$. Testing with $1-\cos(\omega t-\theta)$ gives $|\widehat\rho|\le d'$. At a nonzero uniform mode $z=s e^{i\theta}$ the elementary inequality $(|z+r|-u)^2\ge0$ with $r=\widehat\rho$, $u>0$, gives
+\[
+ |z+r|\le\frac{s^2+(d')^2+u^2}{2u}+\frac{s}{u}\Re(e^{-i\theta}r).
+\]
+For each selected row let $w$ be its difference polynomial and let $J,V$ be its scalar and residual Fourier upper bounds. The table supplies $A\ge\sup(-w)$ and $U\ge\sup V$ on the difference and sum domains, respectively. With $b=\max(0,A+U)$, the nonnegative test $b-A-V$, extended constantly outside $[0,2]$, meets the A16 size and Lipschitz bounds. Since $\int w\,d(\mu*\widetilde\mu)\le J+\int V\,d\rho$, adding the nonnegative spatial bound gives
+\[
+ 0\le J+A+d'b+\epsilon.
+\]
+Indeed $\int(A+V)\,d\rho\le b\,\rho(\R)+\epsilon$ and $\rho(\R)\le d'$. Each of the 24 rows makes the displayed upper bound negative. The least favorable row slack is $-198276553/3276800000$. The mass threshold corresponds to the limiting coefficient $1/(2B)=10/23$. The compact table and its finite mesh checks are a \evidence{Finite certificate}. Formalizing the analytic implication under approximate domination is a Wave~III target. The all-$k$ Lean theorem cited above uses A16.
+
+\paragraph{Reproduction.}
+The 435-leaf packet is \lean{notes/phase55/manifests/w2-q-best.json}. From the repository root, the command below replays all row bounds and checks the transfers. The next command replays the 411-leaf refinement, cubic and uniform tests, and compact atomic table.
+\begin{verbatim}
+python3 -I -B scripts/phase55_hail_q_w2.py replay \
+  notes/phase55/manifests/w2-q-best.json
+python3 -I -B scripts/phase55_w2_ex_q_astra.py
+\end{verbatim}
+The receipts, SHA-256 digests and prior verification of A16 are identified in the accompanying \texttt{README.md}.
+
+\section{Open questions and review}
+The exact value of $\beta_2$ and the optimal linear correction to the finite bound remain \evidence{Open}. Exact enumeration through $k=12$ gives $n_2(k)=0,2,4,8,12,16,20,26,32,40,46,54$, starting at $k=1$.
+
+This standalone internal draft is unregistered and has never been submitted externally. Human specialist review of the Fourier estimates, uniform exponent interval and midpoint transfer, and citation-forward searches in MathSciNet and zbMATH, remain outstanding. Cross-provider AI review is not independent human peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

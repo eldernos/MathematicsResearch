@@ -200,3 +200,4 @@ public import NormalityChecker.GlobalArithmeticBounds
 public import NormalityChecker.ClassicalDigitObstructions
 public import NormalityChecker.ComplementaryRadixBounds
 public import NormalityChecker.Phase54ArithmeticCertificates
+public import NormalityChecker.Phase55ClassicalRecurrence

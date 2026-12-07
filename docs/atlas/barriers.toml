@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 54"
+status_as_of = "Phase 55"
 category_count = 5
-record_count = 251
+record_count = 256
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -3998,7 +3998,7 @@ target_property = "Proving a uniform 2-adic valuation bound v_2(F_{a,b}(k)) ≤ 
 blocked_mechanism = "Sub-quadratic logarithmic height exponent B < 2 in uniform 2-adic Padé valuation bounds on primitive odd pairs (a, b), and bounded-anchor moving-modulus Jacobi sieving on (7, −41) and ternary (1, 13)."
 statement = "Even restricted to primitive odd pairs (a, b), any uniform valuation bound v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) holding for all k ≥ 1 forces B ≥ 2 (witnessed by infinite families of primitive odd pairs matching Padé coordinates to 2-adic order 2 log₂(|a| + |b|)). Separately, after joint moving-modulus Jacobi anchors eliminate 73 D_k + D_{k−1} = 2^{n+1} and (31, −9) to reach dyadic floor 287/2 and ternary floors 13/2 and 29/2, the dyadic branch (7, −41) (narrowed in exponent classes) and ternary branch (1, 13) remain open within the Phase 54 moving-modulus search bounds."
 witness_or_bound = "Exact primitive odd-pair valuation family forcing B ≥ 2; narrowed surviving exponent classes for dyadic (7, −41) and ternary (1, 13) recorded in euler-w2-hail-batch.json."
-bypass_conditions = "Either work with B ≥ 2 (which still suffices for superlogarithmic transition upgrades only if paired with proportional block-length loss beyond BA-242) or design higher-order / non-Jacobi reciprocity obstructions for (7, −41) and ternary (1, 13)."
+bypass_conditions = "Bypassed for both open Phase 54 branches in GF-494 (46-stage closure of dyadic (7, −41) and complete 9,761,706-class closure of ternary (1, 13), raising the global dyadic floor to 321/2, rounding-down floor to 351/2, ternary endpoint floor to 8, and middle floor to 35/2; the next dyadic survivor is −321 row (3, 107) on N ≡ 7 mod 110880); the uniform 2-adic valuation lower barrier B ≥ 2 still stands."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay; the ternary 7/2 upper floor and H ≤ n − 2 for 2s are kernel-verified in NormalityChecker.Phase54ArithmeticCertificates)"
 sources = ["notes/phase54/w1-e-euler-astra.md","notes/phase54/w2-ex-e-recip-sol.md","notes/phase54/r1-e-review-opus.md","notes/phase54/r2-ex-e-review-neon.md"]
@@ -4046,7 +4046,87 @@ target_property = "Forcing min_k D⁻(x + k/p; 3) < 1/2 at base-3 prime p = 7 or
 blocked_mechanism = "Base-3 rational-coset discrepancy forcing at p = 7 and pure L²-energy / Parseval averaging over 9-orbit T_3-invariant distributions."
 statement = "In base 3, the rational witness x = 1/4 proves p = 7 does not force min_{0 ≤ k < 7} D⁻(x + k/7; 3) < 1/2, narrowing the exact smallest odd prime coprime to 3 with sub-1/2 forcing to {17, 19, 23, 29}. Moreover, a 9-orbit T_3-invariant L²-energy barrier shows that quadratic energy averaging alone cannot separate sub-1/2 forcing across those candidate primes without finer orbit-structure or higher-moment information."
 witness_or_bound = "Exact witness x = 1/4 ruling out base-3 p = 7; 9-orbit T_3-invariant L²-energy construction verified in phase54_w1_w_neon.py (56,646 exact checks)."
-bypass_conditions = "Resolve the remaining candidate set {17, 19, 23, 29} using direct base-3 Markov automaton / Bellman–Ford potentials or higher-moment inequalities beyond 9-orbit L² energy."
+bypass_conditions = "Strengthened in GF-499 (BA-255): μ** blocks every nonzero nonnegative single-measure quadratic Fourier form on 1 ≤ h ≤ p − 1 and 12ℰ at p ∈ {17, 19, 23}, so resolving {17, 19, 23, 29} requires genuine joint multi-translate coupling (such as the 1-block convexity reduction) or direct Markov/Bellman–Ford potentials."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay)"
 sources = ["notes/phase54/w1-w-wildcard-neon.md","notes/phase54/r1-w-review-sol.md","scripts/phase54_w1_w_neon.py"]
+
+[[barrier]]
+id = "BA-252"
+name = "Short-run and sparse aperiodic two-symbol ternary controls and the 7/8 missing-zero obstacle for e"
+category = "information_limitation"
+registry_ids = ["GF-494"]
+expansion_ids = ["EA-02"]
+benchmarks = ["BC-16"]
+target_property = "Ruling out an eventual two-symbol ternary alphabet for e (OB-16) from fixed-deficit Padé run caps alone, or obtaining a pure logarithmic run deficit under missing digit 0."
+blocked_mechanism = "Near-maximal and fixed-deficit signed Padé run exclusions (including H ≤ n − 13) and middle-residue congruences on {1, 2}."
+statement = "Although GF-494 proves that under any eventual two-symbol ternary alphabet for e every sufficiently late run at n + 1 obeys H ≤ n − 13 (with logarithmic deficits for 1-runs under {0, 1} and one fixed endpoint under {0, 2}), all three two-symbol ternary alphabets admit explicit aperiodic short-run (uv/vu at power-of-2 blocks, max run length 2) and sparse near-maximal-run (n_j = 3^j, scaled errors ≥ n²/24) controls on which every fixed-deficit constraint is eventually vacuous. Moreover, because 7/8 = 0.overline(21)_3 stays inside {1, 2}, the middle-residue congruence yields no pure logarithmic run deficit when digit 0 disappears."
+witness_or_bound = "Explicit uv/vu short-run (run ≤ 2) and n_j = 3^j sparse (errors ≥ n²/24) aperiodic controls on {0,1}, {0,2}, {1,2}; 7/8 = 0.overline(21)_3 coincidence."
+bypass_conditions = "Couple actual ternary digit starts of e across genuinely shorter runs (growing Padé height 3^{n−H}) or introduce a non-run global arithmetic invariant of e."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the 2/9 boundary-run deviation bound and 2-run successor code ≤ 16 are kernel-verified in NormalityChecker.Phase55ClassicalRecurrence)"
+sources = ["notes/phase55/w1-e-euler-sol.md","notes/phase55/w2-ex-e-exchange-astra.md","notes/phase55/r1-e-review-grok.md","notes/phase55/r2-ex-e-review-grok.md"]
+
+[[barrier]]
+id = "BA-253"
+name = "Sparse μ ≤ 3 quaternary perturbation (zero binary 1-frequency for x and x², D_N → 1) and true-label j = 0 square collapse for π"
+category = "information_limitation"
+registry_ids = ["GF-495"]
+expansion_ids = ["EA-05"]
+benchmarks = ["BC-08","BF-24"]
+target_property = "Proving D⁻(π; 16) < 1 or a third recurrent base-4 digit of π from irrationality measures, finite linear/square enclosures, fresh-prime BBP residues, or true-label j = 0 square differences."
+blocked_mechanism = "Fixed-lag irrationality-measure excursion counts, finite lists of strict linear and square BBP enclosures, fresh-prime 1 mod 8 pole projections, and label-zero square differencing."
+statement = "Every neighborhood of π contains a sparse irrational x = r + Σ_{k ≥ k_0} 16^{−2^k} satisfying μ(x) ≤ 3, zero binary 1-frequency for both x and x², Ω(log N) lag-separated excursions of size 1/17, O(log N) total displacement, and D_N(x; 16) → 1 (passing any finite list of strict linear and square enclosures, and after a 3-power head shift preserving all fresh-prime 1 mod 8 pole projections). Moreover, the label-zero square difference K²q((x + t)² − x²) vanishes identically at t = 0."
+witness_or_bound = "x = r + Σ 16^{−2^k} with μ(x) ≤ 3, O(log t) and O(log² t) binary ones in x and x², D_N(x; 16) → 1; explicit ∑ b^{−3^k} attaining the exact (log N)²/N coefficient at μ = 3."
+bypass_conditions = "Prove positive prefix density of separated true rational BBP head differences R_N* = max_h R_{N,h} (shown necessary and sufficient for D⁻(π; 16) < 1 in GF-495) using actual macro-location control of the designated real numerator."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the sharp displacement lemma A_{N,h} ≤ 1 − D_N and multiplier transfer are kernel-verified in NormalityChecker.Phase55ClassicalRecurrence)"
+sources = ["notes/phase55/w1-pi-discrepancy-astra.md","notes/phase55/w2-ex-pi-bbp-exchange-astra.md","notes/phase55/r1-pib-review-grok.md","notes/phase55/r2-ex-pi-review-grok.md"]
+
+[[barrier]]
+id = "BA-254"
+name = "Transcendental disjunctive μ = (3+√5)/2 normal-remainder control and mod-9-adjusted j = 6 / ab002c1f witnesses for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-498"]
+expansion_ids = ["EA-01","EA-33"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving D⁻(ln 2; 4) < 1 or OB-12 from paired mod-9 numerator congruences, finite prefix certificates, disjunctivity, irrationality measure, or normal-core Stoneham splitting ln 2 = S + R."
+blocked_mechanism = "Denominator- and mod-9-preserving rational translations without literal seeds N_0 = A_0 = 0, and normal-core decompositions S + R without an arithmetic lower bound on D⁺(R; 4)."
+statement = "Dyadic adjustment Δ − 35/32 on j = 6 and integer adjustment +3 on ab002c1f… restore N_{q−1} ≡ N_{2q} ≡ 0 (mod 9) while preserving both denominators, both Stoneham clocks, and all avoiding/disjoint window properties (confirming literal seeds N_0 = A_0 = 0 are indispensable). Independently, an explicit transcendental number y matches any prescribed prefix, is disjunctive, has irrationality exponent exactly (3 + √5)/2, satisfies D_N(y; 4) → 1, and has a base-4 normal remainder y − S' against every base-4 normal core S' (showing joint normality of two Stoneham clocks alone cannot locate the phase of ln 2)."
+witness_or_bound = "Adjusted Δ − 35/32 (j = 6) and +3 (ab002c1f…); explicit transcendental y with μ(y) = (3 + √5)/2, D_N(y; 4) → 1, and D_N(y − S'; 4) → 0 for every base-4 normal core S'."
+bypass_conditions = "Prove positive limsup of the paired signed-lag score max_h R_{N,h} (or positive upper density in the shift-2n Taylor numerator interval) specifically for the literal initialized sequences of ln 2."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase55/w1-log-numerators-sol.md","notes/phase55/w1-log-remainder-astra.md","notes/phase55/w2-ex-log-exchange-sol.md","notes/phase55/r1-loga-review-grok.md","notes/phase55/r1-logb-review-grok.md","notes/phase55/r2-ex-log-review-grok.md"]
+
+[[barrier]]
+id = "BA-255"
+name = "Base-3 arity-2 carry-free obstruction, reversed-quantifier collapse to 0 at every prime p ≠ 3, and universal all-weights quadratic Fourier obstruction μ** at p ∈ {17, 19, 23}"
+category = "actual_restriction"
+registry_ids = ["GF-499"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Forcing full base-3 alphabet recurrence on an additive pair (x, x + r), forcing positive max_k min_d f_d⁻(x + k/p; 3) at any prime p ≠ 3, or proving D⁻(x + k/p; 3) < 1/3 at p ∈ {17, 19, 23} from any single-measure quadratic Fourier form."
+blocked_mechanism = "Arity-2 base-3 additive shifts, placing max_k outside liminf_N in rational-coset digit-density forcing, and every nonzero nonnegative single-measure quadratic Fourier inequality Σ_{h=1}^{p−1} w_h |μ̂(h)|² (plus 12ℰ(μ))."
+statement = "For every real shift r ∈ ℝ, carry-free base-3 difference sets yield 2^{ℵ₀} irrationals x with both x and x + r omitting a base-3 digit. At every prime p ≠ 3, block-oscillating irrationals built from templates a_i = {1/2 − i/p} force max_{k<p} min_d f_d⁻(x + k/p; 3) = 0 (whereas reversing to liminf_N max_k min_d gives sharp 1/8 at p = 7). Finally, an explicit 12-orbit, 42-point T_3-invariant measure μ** has D(μ**) = 83159/242000 > 1/3, 12ℰ(μ**) = 41814431/858000000 < 21/361, and max_{1 ≤ h ≤ 22} |μ̂**(h)|² < 51/1000 < 1/18, refuting every nonzero nonnegative single-measure quadratic Fourier inequality on 1 ≤ h ≤ p − 1 at all three open primes p ∈ {17, 19, 23}."
+witness_or_bound = "Carry-free {1,2}−{0,1} and {0,2}−{0,2} sets; templates a_i = {1/2 − i/p} (margin 1/(6p)); 12-orbit 42-point measure μ** with max_{1≤h≤22} |μ̂**(h)|² < 51/1000."
+bypass_conditions = "Use arity ≥ 3 in base 3 ((x, x+1/5, x+2/5)), keep max_k inside liminf_N (or work on convergent-frequency orbits), and replace single-measure quadratic Fourier weights with joint multi-translate coupling such as the 1-block convexity reduction."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 134,126 exact zero-float checks in scripts/phase55_w1_w_neon.py)"
+sources = ["notes/phase55/w1-w-wildcard-neon.md","notes/phase55/r1-w-review-sol.md","scripts/phase55_w1_w_neon.py"]
+
+[[barrier]]
+id = "BA-256"
+name = "Finite-dictionary Jensen-shell LP ceiling toward 7/40 = 1.175 and measure-level β₂ ≤ 4/π cap for quadratic binary digits"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-496"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Certifying β₂ > 7/40 = 1.175 with the Phase 55 32-shell F ≤ 96 LP dictionary, or exceeding √(8/π) ≈ 1.59577 for liminf C_e(N; √2)/√N via measure-level convolution bounds."
+blocked_mechanism = "Bounded-LP reweighting/splitting of the 435-leaf cover at H = 32, F_max = 96, and any measure-relaxation certificate of β₂."
+statement = "While 435 leaves certify β₂ > 585561/500000 = 1.171122 over 64⁸ cells, bounded LP searches at 1.172, 1.1725, 1.173, and 7/40 = 1.175 fail to close the cover within the 600–800 LP per-stage budget (stage 7 at 7/40 leaves 192 nonnegative leaves with worst ceiling +7032 millionths and 85 nonnegative sampled objectives). Fundamentally, the truncated Abel measure caps every measure-level lower bound at β₂ ≤ 4/π, capping the Ridout transfer at √(8/π) ≈ 1.59577."
+witness_or_bound = "Final w2-q stage 7 at d = 7/40: 192 failing leaves, worst +7032 millionths; truncated Abel measure β₂ ≤ 4/π."
+bypass_conditions = "Expand the dual dictionary / shell depth for β₂ toward 1.175–1.18, and exploit genuine discrete-support constraints (such as GF-496's two-cut norm identity and density-one empty reflected fiber) to surpass the measure-level √(8/π) ceiling."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof and finite search barrier; the 24-row 23/20 real wave bounds are kernel-verified in NormalityChecker.Phase55ClassicalRecurrence)"
+sources = ["notes/phase55/w2-hail-engine-sol.md","notes/phase55/w2-ex-q-conv-exchange-astra.md","notes/phase55/search-runs.md","notes/phase55/r2-hail-review-grok.md","notes/phase55/r2-ex-q-review-grok.md"]
