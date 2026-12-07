@@ -1,6 +1,6 @@
 # Research coordination and multi-wave protocol
 
-This document records the durable coordination architecture used across Phases 50–53 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
+This document records the durable coordination architecture used across Phases 50–54 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
 
 ## 1. Multi-wave execution model
 
@@ -29,20 +29,21 @@ Every research phase runs on a dedicated phase branch created from the latest ve
 - **No AI peer-review conflation:** Cross-provider AI review is an internal error-catching discipline and is **never** independent human peer review.
 - **No finite-measurement inflation:** Finite digit statistics, window counts, and empirical collision measurements are recorded strictly as finite measurements and never alter a permanent benchmark status.
 
-## 3. Shared Arithmetic Search Engine catalogue (Hail)
+## 3. Shared Arithmetic Search Engine catalogue and durable Hail search runs
 
-- The five read-only SQLite databases on Hail (`~/phase38-full-gate`: `ln2-grind.sqlite`, `log-multi.sqlite`, `mixed-clocks.sqlite`, `smoke.sqlite`, `theta-order3.sqlite`; 61,065 records total) are queried exclusively via `scripts/arithmetic_research_engine.py` in read-only `--local` mode (see [`.agents/skills/arithmetic-research-engine/SKILL.md`](../.agents/skills/arithmetic-research-engine/SKILL.md)).
-- Any cited catalogue card must record its full 64-hex ID, source revision, `dirty_scripts` flag, recorded vs. replay checker SHA-256, `compatibility` gate status, exact finite scope, and explicit missing hypotheses. No bounded search request is run without explicit authorization.
+- The five read-only SQLite databases on Hail (`~/phase38-full-gate` / `$HOME/NormalitySearch`: `ln2-grind.sqlite`, `log-multi.sqlite`, `mixed-clocks.sqlite`, `smoke.sqlite`, `theta-order3.sqlite`; 61,065 records total) are queried exclusively via `scripts/arithmetic_research_engine.py` in read-only `--local` mode (see [`.agents/skills/arithmetic-research-engine/SKILL.md`](../.agents/skills/arithmetic-research-engine/SKILL.md)) and are never modified in place.
+- Any cited catalogue card must record its full 64-hex ID, source revision, `dirty_scripts` flag, recorded vs. replay checker SHA-256, `compatibility` gate status, exact finite scope, and explicit missing hypotheses.
+- Starting in Phase 54, bounded novel certificate searches run under a dedicated **Hail Search Engine Owner** in isolated per-phase workspaces (`$HOME/NormalityRuns/phaseNN/{manifests,jobs,receipts,snapshots}`), using explicit CPU/memory/disk/SQLite caps, atomic SQLite/JSON checkpoints (`scripts/phase54_checkpoints.py`), detached heartbeat/liveness monitoring, independent zero-float replay verification, and a live ledger (`notes/phaseNN/search-runs.md`). Phase 54 also integrated the `paired-log` scorer (`scripts/arithmetic_engine/paired_log.py`, `cli.py`) into the shared engine CLI with full resume/export/replay tests.
 
 ## 4. Continuing owners and review pairings
 
 | Track / Asset | Continuing research owner role | Cross-provider reviewer pairing |
 | --- | --- | --- |
-| Classical `ln 2` rational heads & Hail Engine catalogue | Route A owner (`Sol` / `Astra`) | Anthropic (`Opus` / `Sonnet`) |
-| Classical `ln 2` information theory, carry & decompositions | Route B owner (`Opus`) | OpenAI (`Astra` / `Sol`) |
-| Classical `π` BBP / `π²` & radix reduction | Radix/BBP owner (`Astra`) | Anthropic (`Opus`) |
-| Classical `√2`, `φ` true convolution & balanced-ternary | Quadratic owner (`Sol` / `Sonnet`) | Cross-provider (`Opus` / `Astra`) |
-| Classical `e` Padé 2-adic/3-adic & reciprocity sieves | Euler owner (`Astra`) | Anthropic (`Opus`) |
-| Universal complementary-radix wildcard & coboundaries | Protected wildcard owner (`Neon` / `self`) | OpenAI (`Sol`) / Anthropic (`Opus`) |
-| Lean 4 formalization (`NormalityChecker/*.lean`) | Lean formalizer (`Sol`) | Read-only Hail auditor (`Opus`) |
-| Internal manuscripts & literature priority audits | Publication auditor (`Sonnet`) | OpenAI (`Sol`) + mandatory human specialist gates |
+| Classical `ln 2` paired representations & `paired-log` scorer | Paired-log owner (`Opus` / `Neon`) | OpenAI (`Astra` / `Sol`) |
+| Classical `π` linked BBP / `π²` & universal `(x, 9x)` | Radix/BBP owner (`Astra`) | Cross-provider (`Opus` / `Neon`) |
+| Classical `√2`, `φ` Jensen-shell `β_h` & saturation | Quadratic/bases owner (`Sol` / `Astra`) | Cross-provider (`Opus` / `Neon`) |
+| Classical `e` moving-modulus Jacobi reciprocity (dyadic & ternary) | Euler owner (`Astra` / `Sol`) | Cross-provider (`Opus` / `Neon`) |
+| Universal complementary-radix wildcard & minimax coboundaries | Protected wildcard owner (`Neon` / `self`) | OpenAI (`Sol` / `Astra`) |
+| Hail Search Engine operations & durable certificate runs | Hail engine owner (`Sol`) | Cross-provider (`Sonnet` / `Neon`) |
+| Lean 4 formalization (`NormalityChecker/*.lean`) | Lean formalizer (`Sol`) | Read-only Hail auditor (`Neon` / `Opus`) |
+| Internal manuscripts & literature priority audits | Manuscript owner (`Astra` / `Sonnet`) | Cross-provider + mandatory human specialist gates |

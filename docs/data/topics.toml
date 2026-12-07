@@ -120,5 +120,5 @@ modules = [
   "DiagonalStep", "ShadowCancellations", "ShadowDenominator", "ShadowGrowth", "TypicalShadow", "WindowShadow",
   "NumeratorEscape", "AggregateGaps", "DyadicEscape", "FirstFrequency", "FixedGap", "GrowingLags", "SparseTransitions",
   "TrigonometricMoments", "ChebyshevModels", "BBPShadow", "BBPDenominator", "GoldenOrbit", "GoldenDigits",
-  "GoldenCongruence", "FactorialNumerators", "ClassicalDigitBounds", "GlobalArithmeticBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds",
+  "GoldenCongruence", "FactorialNumerators", "ClassicalDigitBounds", "GlobalArithmeticBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds", "Phase54ArithmeticCertificates",
 ]

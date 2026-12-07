@@ -9364,6 +9364,114 @@
       "witness_or_bound": "Explicit super-exponentially growing block irrational x* cycling over all rational denominators.",
       "bypass_conditions": "Impose limsup stability or prove a direct arithmetic upper discrepancy bound on a specific constant.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-247",
+      "kind": "barrier",
+      "label": "1/256 angular mesh and quadrant-selector ceiling versus multi-row Jensen-shell certificates for β₂",
+      "registry_ids": [
+        "GF-488"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-247",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Certifying β₂ ≥ 2283/2000 or closing the gap to 1.25–1.28 inside the existing 1/256 mesh and quadrant-selector Lean template.",
+      "statement": "Sixteen rows on the existing 1/256 mesh reach 1118609/1000000 in Lean 4, while reaching 2283/2000 or 117/100 requires five structural extensions (finer meshes, pointwise Jensen, joint sum–difference shells, expanded rows, multi-cell selectors).",
+      "witness_or_bound": "A16 reaches 1118609/1000000 on 1/256 mesh; 18-row 2283/2000 needs 5 Lean extensions; 406-row 117/100 needs 64^7 cells.",
+      "bypass_conditions": "Formalize finer angular meshes, pointwise Jensen, and joint sum–difference shells in Lean 4, and add non-Fourier structure beyond √N.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-248",
+      "kind": "barrier",
+      "label": "Uniform 2-adic Padé valuation lower barrier B ≥ 2 and open branches (7, −41) and ternary (1, 13) for e",
+      "registry_ids": [
+        "GF-489"
+      ],
+      "expansion_ids": [
+        "EA-02"
+      ],
+      "benchmarks": [
+        "BC-16"
+      ],
+      "atlas_id": "BA-248",
+      "category": "actual_restriction",
+      "target_property": "Proving v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) with B < 2, or closing dyadic (7, −41) and ternary (1, 13) for e.",
+      "statement": "Even on primitive odd pairs (a, b), any uniform valuation bound requires B ≥ 2; after eliminating 73 D_k + D_{k−1} = 2^{n+1} and (31, −9) to reach 287/2 (and ternary 13/2, 29/2), dyadic (7, −41) and ternary (1, 13) remain open.",
+      "witness_or_bound": "Primitive odd-pair valuation family forcing B ≥ 2; surviving exponent classes for (7, −41) and ternary (1, 13) in euler-w2-hail-batch.json.",
+      "bypass_conditions": "Work with B ≥ 2 plus proportional block-length loss, or design higher-order / non-Jacobi reciprocity obstructions for (7, −41) and ternary (1, 13).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-249",
+      "kind": "barrier",
+      "label": "Sharp prime-cofactor three-survivor BBP barrier and single-constant (x, 9x) disjunction gap for π",
+      "registry_ids": [
+        "GF-490"
+      ],
+      "expansion_ids": [
+        "EA-05"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BF-24"
+      ],
+      "atlas_id": "BA-249",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Forcing all four base-4 digits in linked BBP rows at prime cofactors, or isolating π alone from the universal (π, 9π) three-recurrent-digit disjunction.",
+      "statement": "A three-survivor linked-BBP residue pattern persists for cofactor q iff q is prime; pure base-4 multiplier-carry disjunctions cannot isolate π from 9π without constant-specific phase selection.",
+      "witness_or_bound": "Exact if-and-only-if prime-cofactor characterization; minimal base-4 multiplier m = 9 with single-coordinate two-digit witnesses.",
+      "bypass_conditions": "Use composite-cofactor or unprojected BBP phase control and inject arithmetic structure separating π from 9π.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-250",
+      "kind": "barrier",
+      "label": "Failure of denominator-preserving translation invariance (Prop. 5′ / ab002c1f proxy), fifth-order Bonferroni unanchored barrier, and j = 6 joint zero-free witness for ln 2",
+      "registry_ids": [
+        "GF-491"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-250",
+      "category": "information_limitation",
+      "target_property": "Proving base-4 third-digit recurrence or OB-12 for ln 2 from denominator-preserving translations, unanchored (L_q, S_{q−1}) steering, or unanchored two-clock carry DP.",
+      "statement": "Denominator-preserving translations change word counts and sets (q = 27: 11 → 8; ab002c1f… preserves count 28 with disjoint words); unanchored lifting hits a 5th-order Bonferroni barrier at q = 243 and an explicit j = 6 unanchored witness gives two joint zero-free windows.",
+      "witness_or_bound": "q = 27 translation (11 → 8); ab002c1f… disjoint 28-word proxy; 5th-order Bonferroni barrier at q = 243; j = 6 unanchored joint zero-free witness.",
+      "bypass_conditions": "Anchor the non-3 numerator phase of ln 2 specifically and pair Theorem A with an effective phase-localization theorem for (L_q, S_{q−1}).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-251",
+      "kind": "barrier",
+      "label": "Base-3 p = 7 non-forcing witness (x = 1/4) and 9-orbit T_3-invariant L²-energy barrier",
+      "registry_ids": [
+        "GF-492"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-251",
+      "category": "actual_restriction",
+      "target_property": "Forcing min_k D⁻(x + k/p; 3) < 1/2 at base-3 prime p = 7 or via 9-orbit T_3-invariant L²-energy averaging.",
+      "statement": "In base 3, x = 1/4 rules out p = 7 (narrowing the smallest sub-1/2 forcing prime to {17, 19, 23, 29}), and a 9-orbit T_3-invariant L²-energy barrier blocks pure quadratic Parseval separation.",
+      "witness_or_bound": "Exact witness x = 1/4 for p = 7; 9-orbit T_3-invariant L²-energy barrier verified across 56,646 checks.",
+      "bypass_conditions": "Resolve {17, 19, 23, 29} via direct base-3 Markov automaton potentials or higher-moment inequalities beyond L² energy.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

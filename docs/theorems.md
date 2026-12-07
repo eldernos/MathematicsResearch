@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3455 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3468 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 731 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 744 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5443,6 +5443,26 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`PellOstrowski.pell_doubling_max_dwell_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1595) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 max dwell bound:** for any `k = k_Pell(M) ≥ 2`, the doubling orbit can remain at `k` for at most `3` consecutive steps (i.e. |
 | [`PellOstrowski.pell_doubling_unbounded_jump_from_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1685) [GF-68](results.md#gf-68) | **Unbounded upward jumps exclusively from `k_Pell = 1`:** for every `k' ≥ 1`, there exists `M > 0` with `k_Pell(M) = 1` and `k_Pell(2M) = k'`. |
 | [`PellOstrowski.pell_orbit_jump_sixty_four`](../NormalityChecker/PellOstrowskiOrbit.lean#L1792) [GF-68](results.md#gf-68) | Concrete doubling jump directly on the `2^n` orbit: `2^6 = 64 = P₁ + P₃ + 2 P₅` (`k_Pell = 1`) jumps to `2^7 = 128 = 2 P₅ + P₆` (`k_Pell = 5`). |
+
+### Phase54ArithmeticCertificates
+
+[`NormalityChecker/Phase54ArithmeticCertificates.lean`](../NormalityChecker/Phase54ArithmeticCertificates.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase54ArithmeticCertificates.atomic_approx_dominating_1118609`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L370) [GF-488](results.md#gf-488) | The A16 quadratic dual excludes squared mass at most `1118609/1000000` for any nonnegative atomic measure on `[0, 1]` whose convolution dominates uniform… |
+| [`Phase54ArithmeticCertificates.binaryOnes_eventually_strict_1118609_of_interval`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L444) [GF-488](results.md#gf-488) | Quantitative finite transfer from interval convolution bounds to the strengthened bit-count threshold. |
+| [`Phase54ArithmeticCertificates.atomic_midpoint_dominating_1118609`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L553) [GF-488](results.md#gf-488) | The A16 dual handles the exact midpoint grid with an added positive error measure. |
+| [`Phase54ArithmeticCertificates.finite_additive_two_basis_1118609`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L606) [GF-488](results.md#gf-488) | An unrestricted finite additive two-basis satisfies the explicit `500000/1118609` bound. |
+| [`Phase54ArithmeticCertificates.finite_additive_two_basis_1118609_coefficient`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L677) [GF-488](results.md#gf-488) |  |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L817) [GF-490](results.md#gf-490) | For each irrational real input, one of the two indicated quaternary expansions has three distinct recurrent digits. |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_e_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L877) [GF-490](results.md#gf-490) | The Padé irrationality argument supplies an unconditional input for Euler's number. |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L898) [GF-490](results.md#gf-490) |  |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_sqrt_two_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L902) [GF-490](results.md#gf-490) |  |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_golden_ratio_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L906) [GF-490](results.md#gf-490) |  |
+| [`Phase54ArithmeticCertificates.euler_ternary_upper_floor_seven_halves`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L960) [GF-489](results.md#gf-489) | For sufficiently late powers of three, every integer above the scaled Euler value has positive scaled error exceeding `7 / 2 - ε`. |
+| [`Phase54ArithmeticCertificates.euler_ternary_two_run_le_sub_two`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L1030) [GF-489](results.md#gf-489) | A ternary run of twos beginning at position `n + 1` eventually has length at most `n - 2`. |
+| [`Phase54ArithmeticCertificates.euler_ternary_round_up_dist_floor_seven_halves`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L1062) [GF-489](results.md#gf-489) | The signed floor also bounds the distance to the nearest integer whenever the upper integer is nearest. |
 
 ### PositivePowerRadix
 

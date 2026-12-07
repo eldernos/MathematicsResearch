@@ -1672,6 +1672,76 @@ external_analytic_dependencies = ["Yu (2015) quoted via Kohonen (2017) and Faust
 remaining_obligations = ["Obtain primary-text access to Yu (2015), run MathSciNet/zbMATH citation searches, and obtain independent human specialist review before any external release."]
 
 [[result]]
+id = "GF-488"
+headline_statement = "Strict β₂ > 117/100 (406-row Jensen-shell certificate), A16 Lean 4 finite 2-basis bound 500000/1118609, higher-order h-basis bounds (β₃ > 231/200, β₄ > 117/100, inf_{h≥5} β_h ≥ 5667/5000), and exact N^(3/5) binary saturation endpoint."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase54ArithmeticCertificates.atomic_approx_dominating_1118609",
+  "NormalityChecker.Phase54ArithmeticCertificates.binaryOnes_eventually_strict_1118609_of_interval",
+  "NormalityChecker.Phase54ArithmeticCertificates.atomic_midpoint_dominating_1118609",
+  "NormalityChecker.Phase54ArithmeticCertificates.finite_additive_two_basis_1118609",
+  "NormalityChecker.Phase54ArithmeticCertificates.finite_additive_two_basis_1118609_coefficient",
+]
+missing_infinite_deductions = ["Formalize the 406-row 64^7-cell pointwise Jensen + joint sum–difference shell certificate for β₂ > 117/100, the h >= 3 additive basis certificates, and the exact N^(3/5) binary saturation endpoint."]
+external_analytic_dependencies = ["Ridout (1957) restricted-denominator theorem (for binary digit counts of √2 and φ only; zero external inputs for the finite 2-basis bound)"]
+remaining_obligations = ["Formalize finer angular meshes and pointwise Jensen + joint shell coupling in Lean 4 if closing the gap from 1118609/1000000 to 117/100."]
+
+[[result]]
+id = "GF-489"
+headline_statement = "Solution of 73 D_k + D_{k−1} = 2^{n+1} and dyadic floor 287/2 for e, ternary floors 13/2 and 29/2 with run caps H ≤ n − 2 (H ≤ n − 3 for 2s), Lean 4 ternary 7/2 upper floor, and multi-base floors."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_upper_floor_seven_halves",
+  "NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_two_run_le_sub_two",
+  "NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_round_up_dist_floor_seven_halves",
+]
+missing_infinite_deductions = ["Formalize the moving-modulus Jacobi reciprocity sieve excluding 73 D_k + D_{k-1} = 2^{n+1} and (31, -9) for the 287/2 dyadic floor and the 13/2, 29/2 ternary floors and successor constraints."]
+external_analytic_dependencies = ["Quadratic reciprocity and Jacobi supplementary laws (for the moving-modulus Padé sieve; zero external inputs in the Lean 4 ternary 7/2 theorems)"]
+remaining_obligations = ["Resolve the open dyadic branch (7, -41) and ternary branch (1, 13), and formalize moving-modulus Jacobi reciprocity certificates in Lean 4."]
+
+[[result]]
+id = "GF-490"
+headline_statement = "Kernel-verified universal base-4 (x, 9x) three-recurrent-digit disjunction (for e, π, √2, φ), minimal multipliers in bases 4–12, Zeilberger–Zudilin logarithmic π/(9π) count, and linked BBP + π² cofactor theorems."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_or_nine_mul",
+  "NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_e_or_nine_mul",
+  "NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul",
+  "NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_sqrt_two_or_nine_mul",
+  "NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_golden_ratio_or_nine_mul",
+]
+missing_infinite_deductions = ["Formalize the quantitative finite-window logarithmic bound for (π, 9π), minimality of multipliers across bases 4–12, the linked BBP cofactor thresholds (11 and 23), the prime-cofactor three-survivor characterization, and the 6-vertex (x, 9x) transition polygon."]
+external_analytic_dependencies = ["Zeilberger–Zudilin (2020) irrationality measure of π (for the quantitative π/(9π) logarithmic bound only; zero external inputs in Lean 4)"]
+remaining_obligations = ["Inject constant-specific arithmetic to separate π, e, √2, φ individually from their 9x multiples."]
+
+[[result]]
+id = "GF-491"
+headline_statement = "Universal base-3 triple (x, 4x, 7x) three-digit recurrence, Marcovecchio logarithmic bounds for ln 2, anchored (L_q, S_{q−1}) Theorem A steering exclusion through q = 243, linear O(D) joint-word collapse, and paired-log engine scorer."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the universal base-3 triple (x, 4x, 7x) automaton disjunction, the Christoffel 3-adic valuation proof for S_{q+1}, and Theorem A anchored steering exclusion for (L_q, S_{q-1})."]
+external_analytic_dependencies = ["Marcovecchio (2009) irrationality measure of ln 2 (quantitative counts only)", "Shen Theorem 2 (central Delannoy 3-adic valuation formula)"]
+remaining_obligations = ["Pin the non-3 numerator phase of ln 2 to bypass BA-250's unanchored Bonferroni and j = 6 barriers."]
+
+[[result]]
+id = "GF-492"
+headline_statement = "Universal all-base pair constant 1/2 (1/m for m shifts), cross-radix shift 1/19, K_b-isometry and rational-division transfers, pinned β_{b,k}, exact m ∈ {5,7,9,11} A₁/A₂ minimax constants, and base-3 p = 7 exclusion."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the 6-line circular-arc universal pair constant 1/2 (building on sampleDisc_paired), the 1/m m-shift floor, the cross-radix 1/19 bound, the exact m ∈ {5,7,9,11} A₁/A₂ minimax potentials, and the base-3 p = 7 witness x = 1/4."]
+external_analytic_dependencies = []
+remaining_obligations = ["Resolve the exact smallest base-3 sub-1/2 forcing prime among {17, 19, 23, 29} beyond BA-251's 9-orbit L² barrier."]
+
+[[result]]
+id = "GF-493"
+headline_statement = "Durable arithmetic certificate search engine runs (8 sealed batches including β₂ > 11631/10000 and Euler (31, −9) closure) and versioned Candidate Q/P v2 internal manuscripts."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Operational certificate search engine batches and standalone internal v2 manuscripts; the kernel-verified Lean targets extracted from them are covered under GF-488, GF-489, and GF-490."]
+external_analytic_dependencies = []
+remaining_obligations = ["Execute optional continuing search batches (7/40, 9/50 and Euler (7, -41) / ternary (1, 13)) and complete human pre-release specialist checks before any external submission."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

@@ -1,0 +1,201 @@
+{
+  "batch": "P54-E-MovingMod",
+  "phase": 54,
+  "status": "prepared",
+  "owner": "W1-Hail",
+  "base_git": "7e0812e972c416fdc47b9e98d7b6292c8d66d113",
+  "verifier": "scripts/phase54_w1_e_astra.py",
+  "verifier_sha256": "4b562bde7a5e6fccd4526834d9ff96b962aac95c5dcd397e9f46eb709887f8ee",
+  "conventions": {
+    "D0": 1,
+    "D1": 1,
+    "D_minus_1": -1,
+    "F": "a*D[k]+b*D[k-1]",
+    "target": "F=2^N",
+    "N": "n+1",
+    "reflection": "D[-j-1]=-D[j]",
+    "anchor": "r, t=v2(k-r), positive w=(k-r)/2^t, G=(-1)^(k-r)*F(r)"
+  },
+  "completed": {
+    "closed_through_product": 277,
+    "enumerated_through_product": 289,
+    "admissible_branch_count": 272,
+    "stages": 351
+  },
+  "branches": [
+    {
+      "a": 31,
+      "b": -9,
+      "k_mod": [
+        1382,
+        4096
+      ],
+      "N_mod": [
+        5,
+        110880
+      ],
+      "seed": {
+        "k": -2,
+        "N": 5,
+        "kind": "reflected"
+      },
+      "anchor_indices": [
+        -8,
+        -7,
+        -3,
+        3,
+        7,
+        8,
+        9,
+        11
+      ],
+      "prime_power_refinements": [
+        107,
+        191,
+        211,
+        1069,
+        7793
+      ],
+      "priority_factors": [
+        16362139,
+        40575739,
+        5276707
+      ]
+    },
+    {
+      "a": 7,
+      "b": -41,
+      "k_mod": [
+        3076,
+        4096
+      ],
+      "N_mod": [
+        12,
+        110880
+      ],
+      "seed": {
+        "k": 4,
+        "N": 12,
+        "kind": "positive"
+      },
+      "anchor_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        -5,
+        -6,
+        -8
+      ],
+      "prime_power_refinements": [
+        7,
+        19,
+        61,
+        467,
+        6113
+      ],
+      "priority_factors": [
+        28189921,
+        231431,
+        367321,
+        676279
+      ]
+    }
+  ],
+  "pipeline": [
+    "At each anchor factor the signed square class of G. Verify each retained prime and each prime-square recurrence cycle.",
+    "For the seed exponent, stream direct two-step recurrence mod p (or mod p^2) and keep the full projection of indices. Join all moving-symbol constraints on the same prime residue.",
+    "If the seed projection is impossible, factor ord_p(2). Lift exponents one prime power at a time from the known class, enumerating all lifts. Seek auxiliary fixed-prime images to exclude every nonsurviving lift.",
+    "Return a literal tuple per stage (base period, input classes, new period, primes, anchors, prime-power refinements, survivors), signed factors, and a reproducible receipt. Keep a nonempty output explicitly partial."
+  ],
+  "bounds": {
+    "absolute_anchor_max": 20,
+    "trial_anchor_prime_max": 50000000,
+    "fixed_sieve_prime_max": 1000000,
+    "prime_power_cycle_max": 50000000,
+    "unfactored_cofactor": "defer row",
+    "optional_next_products": [
+      295,
+      297
+    ]
+  },
+  "mandatory_controls": [
+    {
+      "a": 73,
+      "b": 1,
+      "k": 2,
+      "N": 9,
+      "F": 512
+    },
+    {
+      "barrier": "BA-242",
+      "fixed_modulus_examples": [
+        [
+          10,
+          9
+        ],
+        [
+          12,
+          35
+        ],
+        [
+          14,
+          77
+        ]
+      ],
+      "criterion": "late congruence solutions at every fixed 2^M*m remain compatible with the small seed"
+    },
+    {
+      "a": 73,
+      "b": 1,
+      "N_mod": [
+        9,
+        238392
+      ],
+      "anchors": [
+        -2,
+        3
+      ],
+      "late_survivors": []
+    },
+    {
+      "a": 7,
+      "b": 15,
+      "k": 2,
+      "N": 6,
+      "F": 64
+    },
+    {
+      "a": 7,
+      "b": 15,
+      "r": 7,
+      "p": 39360773,
+      "target_mod_p": 64,
+      "k_residues": [
+        2,
+        28584002
+      ],
+      "legendre_k_minus_r": [
+        -1,
+        -1
+      ],
+      "required": 1
+    },
+    {
+      "a": 31,
+      "b": -9,
+      "k": -2,
+      "N": 5,
+      "F": 32
+    },
+    {
+      "a": 7,
+      "b": -41,
+      "k": 4,
+      "N": 12,
+      "F": 4096
+    }
+  ],
+  "scope": "Wave II search request only. No Hail execution is represented by this file."
+}

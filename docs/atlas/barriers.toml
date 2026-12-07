@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 53"
+status_as_of = "Phase 54"
 category_count = 5
-record_count = 246
+record_count = 251
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -3902,7 +3902,7 @@ target_property = "Excluding 73/2 as a subsequential limit of 2^n ‖2^n e‖ vi
 blocked_mechanism = "Fixed-modulus congruences modulo 2^M m (m odd) on F_{73,1}(k) = 2^{n+1}; pointwise polynomial lower bounds C_n ≫ n^A combined with the single-run inequality; and naive factorial-grid separation against S_j = Σ_{i ≤ j} 1/i!."
 statement = "Because 73 D_2 + D_1 = 512 = 2^9 holds on the even Padé branch, for every fixed modulus 2^M m (m odd) the congruence 73 D_k + D_{k−1} ≡ 2^{n+1} (mod 2^M m) admits solutions at arbitrarily large k and n (using the 2-adic root class for 2^M and k ≡ 2 mod m·oddpart((m−1)!) for m). Separately, even a pointwise polynomial bound C_n ≫ n^A (fixed A > 0) gives only an O(log n) additive run defect: alternating runs with n_{i+1} = 2 n_i − ⌈B log₂ n_i⌉ (B > A) satisfy C_n ≫ n^A while retaining T(N) = log₂ N + O(1)."
 witness_or_bound = "Exact lift of k = 2, N = 9 modulo every 2^M m; explicit alternating-run witness n_{i+1} = 2 n_i − ⌈B log₂ n_i⌉ with summable block losses log₂(2 n_i / n_{i+1}) = O(log n_i / n_i)."
-bypass_conditions = "Supply a new varying-modulus reciprocity obstruction or ordinary-size bound on the 2-adic root z_{73,1} for 73 D_k + D_{k−1} = 2^{n+1}, and a uniform linear-plus-log 2-adic valuation bound v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) (or proportional run-length loss per bounded block of starts) for T_e(N)."
+bypass_conditions = "Bypassed for 73 D_k + D_{k−1} = 2^{n+1} in GF-489 via joint moving-modulus Jacobi reciprocity anchors at r = −2, 3 (leaving only k = 2, n = 8, and pushing the dyadic floor to 287/2 with only (7, −41) open through |ab| = 289); for T_e(N), bypassing the logarithmic-defect barrier still requires a uniform linear-plus-log 2-adic valuation bound v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) (with B ≥ 2 forced by BA-248) or proportional run-length loss per bounded block of starts."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay; the 2-adic distance formulas and 9/2, 15/2, ternary [n+1,2n] positive theorems are kernel-verified in NormalityChecker.ComplementaryRadixBounds)"
 sources = ["notes/phase53/w1-e-limit-transitions-astra.md","notes/phase53/r1-e-review-opus.md","scripts/phase53_e_limit_transitions_astra.py"]
@@ -3970,3 +3970,83 @@ bypass_conditions = "Impose a limsup-stability / single-limit-measure hypothesis
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay; the complementary D⁻ sharp pair bound b/(b+1) is kernel-verified in NormalityChecker.ComplementaryRadixBounds.universal_pair_liminf_discrepancy_le)"
 sources = ["notes/phase53/w1-w-wildcard-neon.md","notes/phase53/r1-pubw-review-sol.md","scripts/phase53_w_wildcard_neon.py"]
+
+[[barrier]]
+id = "BA-247"
+name = "1/256 angular mesh and quadrant-selector ceiling versus multi-row Jensen-shell certificates for β₂"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-488"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Certifying β₂ ≥ 2283/2000 (or approaching 1.25 / 1.28) inside the existing Lean 4 1/256 angular-mesh and original quadrant-selector framework without structural extensions."
+blocked_mechanism = "Drop-in reuse of ClassicalDigitObstructions's 1/256 angular mesh, single-quadrant selector, and unweighted Fourier certificate template."
+statement = "While 16 rows on the existing 1/256 angular mesh and original quadrant selector kernel-verify β₂ > 1118609/1000000 (GF-488), reaching the 18-row 2283/2000 (or 229/200 on 1/512) and 406-row 117/100 bounds requires five structural extensions beyond drop-in reuse: finer angular meshes (1/512 and 64⁷ cells), pointwise Jensen inequalities, joint sum–difference shell coupling, expanded row budgets, and multi-cell branch selectors. Moreover, finite-row shell certificates still leave an open gap to the conjectured/restricted-basis barrier regime near β₂ ≈ 1.25–1.28 and do not establish positive lower binary digit frequency for √2 or φ."
+witness_or_bound = "Lean A16 reaches 1118609/1000000 on 1/256 mesh; 18-row 2283/2000 requires 5 structural Lean extensions (R1-Q-Opus MJ-1); 406-row 117/100 requires 64⁷ cells and pointwise Jensen + joint shells."
+bypass_conditions = "Formalize finer angular meshes, pointwise Jensen, and joint sum–difference shells in Lean 4 to narrow the Lean-to-paper gap, and introduce non-Fourier arithmetic structure to push binary digit counts of √2 and φ beyond √N."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof and architectural barrier; the A16 1118609/1000000 positive theorem is kernel-verified in NormalityChecker.Phase54ArithmeticCertificates)"
+sources = ["notes/phase54/w1-q-quadratic-sol.md","notes/phase54/w2-ex-q-conv-astra.md","notes/phase54/r1-q-review-opus.md","notes/phase54/r2-ex-q-review-neon.md"]
+
+[[barrier]]
+id = "BA-248"
+name = "Uniform 2-adic Padé valuation lower barrier B ≥ 2 and open branches (7, −41) and ternary (1, 13) for e"
+category = "actual_restriction"
+registry_ids = ["GF-489"]
+expansion_ids = ["EA-02"]
+benchmarks = ["BC-16"]
+target_property = "Proving a uniform 2-adic valuation bound v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) with B < 2, or closing the remaining dyadic branch (7, −41) and ternary branch (1, 13) for e."
+blocked_mechanism = "Sub-quadratic logarithmic height exponent B < 2 in uniform 2-adic Padé valuation bounds on primitive odd pairs (a, b), and bounded-anchor moving-modulus Jacobi sieving on (7, −41) and ternary (1, 13)."
+statement = "Even restricted to primitive odd pairs (a, b), any uniform valuation bound v_2(F_{a,b}(k)) ≤ A k + B log₂(2 + |a| + |b|) holding for all k ≥ 1 forces B ≥ 2 (witnessed by infinite families of primitive odd pairs matching Padé coordinates to 2-adic order 2 log₂(|a| + |b|)). Separately, after joint moving-modulus Jacobi anchors eliminate 73 D_k + D_{k−1} = 2^{n+1} and (31, −9) to reach dyadic floor 287/2 and ternary floors 13/2 and 29/2, the dyadic branch (7, −41) (narrowed in exponent classes) and ternary branch (1, 13) remain open within the Phase 54 moving-modulus search bounds."
+witness_or_bound = "Exact primitive odd-pair valuation family forcing B ≥ 2; narrowed surviving exponent classes for dyadic (7, −41) and ternary (1, 13) recorded in euler-w2-hail-batch.json."
+bypass_conditions = "Either work with B ≥ 2 (which still suffices for superlogarithmic transition upgrades only if paired with proportional block-length loss beyond BA-242) or design higher-order / non-Jacobi reciprocity obstructions for (7, −41) and ternary (1, 13)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the ternary 7/2 upper floor and H ≤ n − 2 for 2s are kernel-verified in NormalityChecker.Phase54ArithmeticCertificates)"
+sources = ["notes/phase54/w1-e-euler-astra.md","notes/phase54/w2-ex-e-recip-sol.md","notes/phase54/r1-e-review-opus.md","notes/phase54/r2-ex-e-review-neon.md"]
+
+[[barrier]]
+id = "BA-249"
+name = "Sharp prime-cofactor three-survivor BBP barrier and single-constant (x, 9x) disjunction gap for π"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-490"]
+expansion_ids = ["EA-05"]
+benchmarks = ["BC-08","BF-24"]
+target_property = "Forcing all four base-4 digits in linked BBP rows at prime cofactors, or isolating π alone from the universal base-4 (π, 9π) three-recurrent-digit disjunction."
+blocked_mechanism = "Projected linked-BBP row tests at prime cofactors q, and multiplier-disjunction automata (x, 9x) without constant-specific phase selection."
+statement = "In the projected linked-BBP row test, a three-survivor residue pattern persists for cofactor q if and only if q is prime (blocking four-digit forcing at prime cofactors such as q = 11 where only 3 base-4 digits are forced in 4 rows, whereas composite/higher cofactors like q = 23 force all 4 in 14 rows). Likewise, while NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul unconditionally proves that at least one of π and 9π has three recurrent base-4 digits, pure base-4 multiplier-carry disjunctions cannot separate π from 9π because an irrational x with only two recurrent base-4 digits exists whenever 9x carries the third digit."
+witness_or_bound = "Exact if-and-only-if prime-cofactor characterization; minimal base-4 multiplier m = 9 with explicit two-digit irrational counterexamples for all m < 9 and single-coordinate two-digit witnesses for (x, 9x)."
+bypass_conditions = "Combine linked BBP rows with composite-cofactor or unprojected phase control, and inject arithmetic structure distinguishing π from 9π to attack OB-07 directly."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the positive universal (x, 9x) disjunction and its π, e, √2, φ instances are kernel-verified in NormalityChecker.Phase54ArithmeticCertificates)"
+sources = ["notes/phase54/w1-pi-linked-bbp-astra.md","notes/phase54/r1-pi-review-opus.md","scripts/phase54_w1_pi_astra.py"]
+
+[[barrier]]
+id = "BA-250"
+name = "Failure of denominator-preserving translation invariance (Prop. 5′ / ab002c1f proxy), fifth-order Bonferroni unanchored barrier, and j = 6 joint zero-free witness for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-491"]
+expansion_ids = ["EA-01","EA-33"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving base-4 third-digit recurrence or OB-12 for ln 2 from denominator-preserving translations, unanchored (L_q, S_{q−1}) steering, or unanchored two-clock Stoneham carry windows."
+blocked_mechanism = "Unanchored denominator-preserving rational translations of (L_q, S_{q−1}), word-count-only proxies without anchored phase pinning, and unanchored two-clock Stoneham carry DP."
+statement = "Denominator-preserving translations do not preserve distinct-word counts or word sets: at q = 27 a denominator-preserving translation drops distinct words from 11 to 8, and the exact proxy ab002c1f… preserves count 28 while producing a completely disjoint word set (refuting the initial Proposition 5 and recorded as Proposition 5′). While anchored (L_q, S_{q−1}) excludes all 6 two-digit base-4 alphabets through q = 243 across all 125,250,125 phase classes (Theorem A), unanchored lifting hits a fifth-order Bonferroni barrier at q = 243, and an explicit j = 6 unanchored witness preserves both denominators while producing two joint zero-free windows."
+witness_or_bound = "q = 27 translation dropping distinct words 11 → 8; ab002c1f… disjoint 28-word proxy; 5th-order Bonferroni bound at q = 243; explicit j = 6 unanchored denominator-preserving joint zero-free witness."
+bypass_conditions = "Anchor the non-3 numerator phase of ln 2 specifically (not merely its denominator class or unanchored word count) and combine Theorem A with an effective phase-localization theorem for (L_q, S_{q−1})."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the paired-log engine scorer rejects ab002c1f… in scripts/arithmetic_engine/paired_log.py)"
+sources = ["notes/phase54/w1-log-paired-opus.md","notes/phase54/w2-ex-log-carry-opus.md","notes/phase54/r1-log-review-astra.md","notes/phase54/r2-ex-log-review-astra.md"]
+
+[[barrier]]
+id = "BA-251"
+name = "Base-3 p = 7 non-forcing witness (x = 1/4) and 9-orbit T_3-invariant L²-energy barrier"
+category = "actual_restriction"
+registry_ids = ["GF-492"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Forcing min_k D⁻(x + k/p; 3) < 1/2 at base-3 prime p = 7 or via T_3-invariant L²-energy averaging over small prime cosets."
+blocked_mechanism = "Base-3 rational-coset discrepancy forcing at p = 7 and pure L²-energy / Parseval averaging over 9-orbit T_3-invariant distributions."
+statement = "In base 3, the rational witness x = 1/4 proves p = 7 does not force min_{0 ≤ k < 7} D⁻(x + k/7; 3) < 1/2, narrowing the exact smallest odd prime coprime to 3 with sub-1/2 forcing to {17, 19, 23, 29}. Moreover, a 9-orbit T_3-invariant L²-energy barrier shows that quadratic energy averaging alone cannot separate sub-1/2 forcing across those candidate primes without finer orbit-structure or higher-moment information."
+witness_or_bound = "Exact witness x = 1/4 ruling out base-3 p = 7; 9-orbit T_3-invariant L²-energy construction verified in phase54_w1_w_neon.py (56,646 exact checks)."
+bypass_conditions = "Resolve the remaining candidate set {17, 19, 23, 29} using direct base-3 Markov automaton / Bellman–Ford potentials or higher-moment inequalities beyond 9-orbit L² energy."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase54/w1-w-wildcard-neon.md","notes/phase54/r1-w-review-sol.md","scripts/phase54_w1_w_neon.py"]

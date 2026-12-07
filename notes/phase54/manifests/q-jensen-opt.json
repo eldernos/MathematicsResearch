@@ -1,0 +1,104 @@
+{
+  "job": "P54-Q-Jensen-Opt",
+  "sqlite_mib": 48,
+  "stages": [
+    {
+      "d": "163/1000",
+      "shells": 8,
+      "grid": 1024,
+      "mode": "baseline"
+    },
+    {
+      "d": "83/500",
+      "shells": 8,
+      "grid": 1024,
+      "mode": "maximal",
+      "frequency": 72,
+      "angle_step": 4,
+      "split_rows": 5
+    },
+    {
+      "d": "83/500",
+      "shells": 12,
+      "grid": 1536,
+      "mode": "maximal",
+      "frequency": 80,
+      "angle_step": 3,
+      "split_rows": 10
+    },
+    {
+      "d": "17/100",
+      "shells": 16,
+      "grid": 1024,
+      "mode": "maximal",
+      "frequency": 80,
+      "angle_step": 4,
+      "split_rows": 10
+    },
+    {
+      "d": "17/100",
+      "shells": 12,
+      "grid": 1536,
+      "mode": "maximal",
+      "frequency": 88,
+      "angle_step": 3,
+      "split_rows": 12
+    },
+    {
+      "d": "7/40",
+      "shells": 16,
+      "grid": 1024,
+      "mode": "maximal",
+      "frequency": 88,
+      "angle_step": 4,
+      "split_rows": 12
+    },
+    {
+      "d": "283/2000",
+      "shells": 1,
+      "grid": 1024,
+      "mode": "compact",
+      "frequency": 48,
+      "angle_step": 4,
+      "split_rows": 0,
+      "quanta": 1000
+    },
+    {
+      "d": "7/40",
+      "shells": 12,
+      "grid": 3072,
+      "mode": "maximal",
+      "frequency": 96,
+      "angle_step": 3,
+      "split_rows": 16
+    },
+    {
+      "d": "22/125",
+      "shells": 16,
+      "grid": 3072,
+      "mode": "maximal",
+      "frequency": 104,
+      "angle_step": 4,
+      "split_rows": 18
+    },
+    {
+      "d": "71/400",
+      "shells": 16,
+      "grid": 3072,
+      "mode": "maximal",
+      "frequency": 112,
+      "angle_step": 3,
+      "split_rows": 20
+    },
+    {
+      "d": "283/2000",
+      "shells": 1,
+      "grid": 1536,
+      "mode": "compact",
+      "frequency": 48,
+      "angle_step": 2,
+      "split_rows": 0,
+      "quanta": 1000
+    }
+  ]
+}

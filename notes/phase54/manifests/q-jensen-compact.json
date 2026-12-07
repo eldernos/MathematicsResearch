@@ -1,0 +1,36 @@
+{
+  "job": "P54-Q-Jensen-Opt",
+  "sqlite_mib": 8,
+  "stages": [
+    {
+      "d": "283/2000",
+      "shells": 1,
+      "grid": 1024,
+      "mode": "compact",
+      "frequency": 48,
+      "angle_step": 4,
+      "split_rows": 0,
+      "quanta": 1000
+    },
+    {
+      "d": "71/500",
+      "shells": 1,
+      "grid": 1536,
+      "mode": "compact",
+      "frequency": 48,
+      "angle_step": 4,
+      "split_rows": 0,
+      "quanta": 1000
+    },
+    {
+      "d": "143/1000",
+      "shells": 1,
+      "grid": 1536,
+      "mode": "compact",
+      "frequency": 48,
+      "angle_step": 2,
+      "split_rows": 0,
+      "quanta": 1000
+    }
+  ]
+}

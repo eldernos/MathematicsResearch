@@ -1,6 +1,23 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 54 Phase54ArithmeticCertificates headline declarations.
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.atomic_approx_dominating_1118609
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.binaryOnes_eventually_strict_1118609_of_interval
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.atomic_midpoint_dominating_1118609
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.finite_additive_two_basis_1118609
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.finite_additive_two_basis_1118609_coefficient
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.Base4DigitRecurrent
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.HasThreeBase4RecurrentDigits
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_or_nine_mul
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_e_or_nine_mul
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_sqrt_two_or_nine_mul
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_golden_ratio_or_nine_mul
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_upper_floor_seven_halves
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_two_run_le_sub_two
+#print axioms NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_round_up_dist_floor_seven_halves
+
 -- Phase 53 ComplementaryRadixBounds headline declarations.
 #print axioms NormalityChecker.ComplementaryRadixBounds.completedRuns
 #print axioms NormalityChecker.ComplementaryRadixBounds.run_top_le_shifted_zero
@@ -2045,7 +2062,9 @@ run_cmd do
     ``NormalityChecker.LocalizedSupport.Unsigned.difference_bare,
     ``NormalityChecker.StonehamPolynomial.joint_uniform_powers,
     ``NormalityChecker.StonehamPolynomial.polynomial_statement_checked,
-    ``NormalityChecker.StonehamPolynomial.joint_statement_checked]
+    ``NormalityChecker.StonehamPolynomial.joint_statement_checked,
+    ``NormalityChecker.Phase54ArithmeticCertificates.Base4DigitRecurrent,
+    ``NormalityChecker.Phase54ArithmeticCertificates.HasThreeBase4RecurrentDigits]
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]

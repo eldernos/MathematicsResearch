@@ -1,0 +1,52 @@
+{
+  "batch": "P54-E-W2-Reciprocity",
+  "phase": 54,
+  "owner": "W2-Hail",
+  "status": "prepared",
+  "base_git": "7e0812e972c416fdc47b9e98d7b6292c8d66d113",
+  "verifier": "scripts/phase54_w2_ex_e_sol.py",
+  "verifier_sha256": "c2e58fb83424f97bb212a37d26d97c03a3b701b8c680de534ddf91822130be6f",
+  "scope": "Deferred large-prime search. This file records no Hail execution.",
+  "dyadic": {
+    "equation": "7*D[k]-41*D[k-1]=2^N",
+    "index_class": [3076, 4096],
+    "exponent_class": [12, 591988320],
+    "already_excluded_exponent_class": [12, 16688103973722720],
+    "small_positive_solutions_through_k_25": [[2, 3], [4, 12]],
+    "anchor_limit": 25,
+    "priority": [
+      {
+        "anchor": 9,
+        "signed_anchor_prime_support": [2, 3, 173, 59308553],
+        "prime": 59308553,
+        "order_of_2": 14827138,
+        "new_exponent_lift_factors": [173, 42853],
+        "instruction": "First project the full even-index column for 2^12 and check the moving symbol before investing in the exponent lifts. If the seed projection contradicts the symbol, cover every lift of the known exponent class using fixed images or moving joins."
+      },
+      {
+        "anchor": 7,
+        "prime": 28189921,
+        "order_of_2": 3523740,
+        "square_exponent_lift_factor": 28189921,
+        "prime_projection_at_seed": [4, 76822],
+        "square_projection_at_seed": [4],
+        "candidate_auxiliary_primes": [620178263, 845697631, 1014837157, 1353116209, 1691395261, 2029674313, 3157271153],
+        "instruction": "Reuse the quadratic interpolation modulo p^2 and stream exponent filters. Validate listed moduli and orders before use. The seed-class exclusion alone leaves all other exponent lifts unclassified."
+      }
+    ],
+    "after_closure": {
+      "next_products": [295, 297, 303],
+      "instruction": "Re-enumerate ordered primitive factors, both signs, and all three 2-adic branches before quoting a global floor. Check even-numerator reduction."
+    }
+  },
+  "ternary_followup": {
+    "endpoint_priority_pair": [1, 13],
+    "seed": {"k": 3, "n": 4, "coefficient": 2},
+    "anchors_at_seed": [
+      {"r": 4, "prime_support": [2, 13, 37]},
+      {"r": -9, "prime_support": [2, 3, 13, 17, 409, 255209]}
+    ],
+    "instruction": "Test the two-anchor join modulo 13 beginning with the seed exponent and the leaf k=3 mod 1728. A cover must include every compatible exponent and the other signed endpoint branches."
+  },
+  "return": "Return literal witness stages with complete input and output exponent domains, verified local periods, positive moving denominators, and exact replay hashes. Keep nonempty outputs open."
+}

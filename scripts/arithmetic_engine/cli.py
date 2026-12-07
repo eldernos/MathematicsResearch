@@ -403,9 +403,13 @@ def main(argv=None):
 
     add_commands(actions, state_option, run_options)
     add_shared_options(actions, query, export, jobs)
+    from . import paired_log
+    paired_log.add_cli(actions.add_parser("paired-log", help="test finite common-translation countermodels"))
     args = parser.parse_args(argv)
     args.state_dir = getattr(args, "state_dir", None)
     try:
+        if args.action == "paired-log":
+            return paired_log.dispatch(args, output)
         if shared_command(args):
             return run_shared(args, output)
         if args.action in {"query", "analyze"} and any(getattr(args, key) is not None for key in RESEARCH_FILTERS):

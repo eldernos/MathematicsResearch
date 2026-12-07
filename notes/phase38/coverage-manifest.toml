@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 667
-count_representation_synthesis = 181
-count_transfer_tool = 137
+total = 673
+count_representation_synthesis = 182
+count_transfer_tool = 138
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 172
+count_target_constant = 176
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3351,3 +3351,33 @@ reason = "Targets BC-01, BC-04: true self-convolution Abel rigidity and N^(3/5�
 id = "GF-487"
 category = "representation_synthesis"
 reason = "Convention, exact small-k (k ≤ 12), and literature priority audit for unrestricted nonnegative additive 2-bases and h-bases (Candidate Q v1 standalone internal draft)."
+
+[[entry]]
+id = "GF-488"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and additive h-bases: strict β₂ > 117/100 (406-row Jensen-shell certificate giving limsup n₂(k)/k² < 50/117 and liminf C_e(N)/√N > √(117/50)), Lean 4 kernel-verified A16 bound 1118609/1000000 (500000/1118609), higher-order h-basis bounds, exact N^(3/5) saturation endpoint, and BA-247."
+
+[[entry]]
+id = "GF-489"
+category = "target_constant"
+reason = "Targets BC-16 (e): moving-modulus Jacobi reciprocity solves 73 D_k + D_{k−1} = 2^(n+1) and excludes (31, −9) raising the dyadic floor to 287/2 (H ≤ n − 8), raises ternary floors to 13/2 and 29/2 (H ≤ n − 2 for 0/1, H ≤ n − 3 for 2, forced 3-digit successors), kernel-verifies ternary 7/2 and H ≤ n − 2 for 2s in Lean 4, proves multi-base floors (5, 6, 10), and establishes BA-248."
+
+[[entry]]
+id = "GF-490"
+category = "target_constant"
+reason = "Targets BC-08 (π) and classical constants: Lean 4 kernel-verifies universal base-4 (x, 9x) three-recurrent-digit disjunction for e, π, √2, φ; establishes minimal multipliers in bases 4–12, Zeilberger–Zudilin logarithmic π/(9π) count, linked BBP cofactor thresholds (11 and 23), exact 6-vertex (x, 9x) transition polygon, and BA-249."
+
+[[entry]]
+id = "GF-491"
+category = "target_constant"
+reason = "Targets BC-09 (ln 2): universal base-3 triple (x, 4x, 7x) three-digit recurrence, Marcovecchio logarithmic bounds for ln 2, anchored (L_q, S_{q−1}) Theorem A steering exclusion through q = 243, linear O(D) joint-word collapse, paired-log engine scorer integration, and BA-250."
+
+[[entry]]
+id = "GF-492"
+category = "transfer_tool"
+reason = "Universal all-base pair constant 1/2 (1/m for m shifts), single cross-radix shift 1/19, K_b-isometry and rational-division transfers, pinned β_{b,k}, exact m ∈ {5,7,9,11} A₁/A₂ minimax constants, base-3 p = 7 exclusion, and BA-251."
+
+[[entry]]
+id = "GF-493"
+category = "representation_synthesis"
+reason = "Durable Hail arithmetic certificate search runs (8 completed & sealed SQLite/JSON batches including β₂ > 11631/10000 and Euler (31, −9) closure) plus standalone versioned Candidate Q/P v2 internal manuscripts."
