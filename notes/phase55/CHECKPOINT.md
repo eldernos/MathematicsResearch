@@ -4,7 +4,8 @@
 - **Base receipt SHA:** `9407400e45ae9e3b33778b608d69cd4a0f5775ef` (`origin/research/phase-54-arithmetic-certificate-search`)
 - **Base verified math SHA:** `963f0f3592bd89d76ec3077549c71da071d96572` (tree `b88848bc56dd059f4a014a296d26f09ed021c05f`)
 - **Main branch (untouched):** `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`
-- **Current wave:** Waves I–III 100% complete & cross-provider audited (13/13 reviews `Accept` after Wave I repairs; 0 open findings); Wave IV repository integration complete; running Hail index/portal regeneration and full release gate.
+- **Verified research commit SHA:** `6feb54b15bc84bd15a0b4faca36d0ae255abe6eb` (tree `55f533c64cd5e9c3b0dc9d0a72fb25b12782eb3f`)
+- **Current wave:** **COMPLETE & VERIFIED** — Waves I–IV 100% complete; full Hail release gate passed (`verify.sh` `362/362` PASS in `1,043 s`, standalone `leanchecker` exit `0` in `143 s`, all 15 dual-mode Python/Hail replays byte-identical exit `0`, `paired-log` control exact match, all strict validators passed, `ACTIVE_PHASE55_HAIL_JOBS=0`, `FINAL_PORCELAIN=0`). See [`notes/phase55/verification.md`](verification.md).
 
 ## Completed & Audited Ledger
 
