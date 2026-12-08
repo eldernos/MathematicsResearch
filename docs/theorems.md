@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3490 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3526 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 766 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 802 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5492,6 +5492,56 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase55ClassicalRecurrence.compactCosInt_spec`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2463) [GF-496](results.md#gf-496) | The packed cosine lookup has uniform error at every integer mesh angle. |
 | [`Phase55ClassicalRecurrence.compact_real_mesh_bounds_23_20`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2704) [GF-496](results.md#gf-496) | The real difference and rounded residual wave sums obey the compact mesh bounds, including interpolation between the sampled points. |
 | [`Phase55ClassicalRecurrence.atomic_approx_dominating_23_20_of_row`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2735) [GF-496](results.md#gf-496) | The contradiction step for a real Fourier row. |
+
+### Phase56ClassicalRecurrence
+
+[`NormalityChecker/Phase56ClassicalRecurrence.lean`](../NormalityChecker/Phase56ClassicalRecurrence.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase56ClassicalRecurrence.ternaryDoubleCarry_bounds`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L42) [GF-502](results.md#gf-502) | Each doubling carry is a bit, including the carry into the integer part. |
+| [`Phase56ClassicalRecurrence.ternary_carry_endpoint`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L104) [GF-502](results.md#gf-502) | The companion ones split into the two orientations, whose difference telescopes. |
+| [`Phase56ClassicalRecurrence.ternary_carry_suffix`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L130) [GF-502](results.md#gf-502) | The doubling carry identity on the suffix from position `K` through position `N - 1`. |
+| [`Phase56ClassicalRecurrence.ternary_digit_of_companion_one`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L142) [GF-502](results.md#gf-502) | A companion one selects an outer digit by the parity of its occurrence number. |
+| [`Phase56ClassicalRecurrence.ternary_flipCount_le_wordCount`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L153) [GF-502](results.md#gf-502) | Each orientation of a doubling flip requires its corresponding outer digit. |
+| [`Phase56ClassicalRecurrence.ternary_min_outer_count`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L162) [GF-502](results.md#gf-502) | Half the number of companion ones, rounded down, bounds both outer counts from below. |
+| [`Phase56ClassicalRecurrence.ternary_outer_recurrence_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L213) [GF-502](results.md#gf-502) | Both outer digits recur exactly when the doubled number has a recurrent middle digit. |
+| [`Phase56ClassicalRecurrence.ternary_full_alphabet_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L231) [GF-502](results.md#gf-502) | All three digits recur if and only if the middle digit recurs in both `x` and `2*x`. |
+| [`Phase56ClassicalRecurrence.ternary_full_alphabet_goldenRatio_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L247) [GF-502](results.md#gf-502) | The companion middle digit for the golden ratio can be read in `√5`. |
+| [`Phase56ClassicalRecurrence.ternary_full_alphabet_sqrt_two_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L255) [GF-502](results.md#gf-502) | The companion middle digit for `√2` can be read in `√8`. |
+| [`Phase56ClassicalRecurrence.ternaryDoubleCarry_goldenRatio_zero`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L269) [GF-502](results.md#gf-502) | The first companion one selects digit 2 of the golden ratio. |
+| [`Phase56ClassicalRecurrence.ternaryDoubleCarry_sqrt_two_zero`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L281) [GF-502](results.md#gf-502) | The first companion one selects digit 0 of the square root of two. |
+| [`Phase56ClassicalRecurrence.wordAt_base_mul`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L742) [GF-505](results.md#gf-505) | A base factor in the multiplier advances the word by one place. |
+| [`Phase56ClassicalRecurrence.exists_mul_word_recurrent_farey_sharp`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L827) [GF-505](results.md#gf-505) | In every base a multiplier at most `b * b^L - b - 1` gives the prescribed recurrent word. |
+| [`Phase56ClassicalRecurrence.radix_gap_mass_of_wait`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L917) [GF-501](results.md#gf-501) | Disjoint blocks ending at displacement hits give a lower bound on discrepancy gap mass. |
+| [`Phase56ClassicalRecurrence.eventually_radix_gap_of_wait`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L1089) [GF-501](results.md#gf-501) | Every coefficient strictly below the squared-logarithmic threshold holds eventually. |
+| [`Phase56ClassicalRecurrence.tendsto_radix_gap_of_all_waits`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L1181) [GF-501](results.md#gf-501) | Arbitrarily small excess waiting slopes force the normalized gap mass to diverge. |
+
+### Phase56Quadratic2320
+
+[`NormalityChecker/Phase56Quadratic2320.lean`](../NormalityChecker/Phase56Quadratic2320.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase56Quadratic2320.compact_selector_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L179) [GF-500](results.md#gf-500) | Every vector of Fourier columns has a row, including zero columns and arc endpoints. |
+| [`Phase56Quadratic2320.differenceColumn`](../NormalityChecker/Phase56Quadratic2320.lean#L257) [GF-500](results.md#gf-500) | The cosine integral of the difference measure is the modulus of the sum column. |
+| [`Phase56Quadratic2320.midpoint_column_alias`](../NormalityChecker/Phase56Quadratic2320.lean#L330) [GF-500](results.md#gf-500) | At frequency `32 * N` the midpoint cosine column aliases to minus one. |
+| [`Phase56Quadratic2320.midpoint_integer_cos_zero`](../NormalityChecker/Phase56Quadratic2320.lean#L342) [GF-500](results.md#gf-500) | Nonaliased positive integer harmonics vanish on the midpoint grid. |
+| [`Phase56Quadratic2320.midpoint_cosine_reference_compare`](../NormalityChecker/Phase56Quadratic2320.lean#L377) [GF-500](results.md#gf-500) | Nonaliased midpoint moments differ from interval moments by a positive sinc factor. |
+| [`Phase56Quadratic2320.approximate_column_norm`](../NormalityChecker/Phase56Quadratic2320.lean#L477) [GF-500](results.md#gf-500) | The signed Lebesgue residual has its Fourier norm bounded by its mass plus the test error. |
+| [`Phase56Quadratic2320.midpoint_column_norm`](../NormalityChecker/Phase56Quadratic2320.lean#L493) [GF-500](results.md#gf-500) | The midpoint norm pays at most twice the positive error mass. |
+| [`Phase56Quadratic2320.compact_residual_coefficient_error`](../NormalityChecker/Phase56Quadratic2320.lean#L547) [GF-500](results.md#gf-500) | The sum of signed coefficient rounding errors controls every value of the real test. |
+| [`Phase56Quadratic2320.compact_residual_upper_of_reserve`](../NormalityChecker/Phase56Quadratic2320.lean#L554) [GF-500](results.md#gf-500) | The reserve in the real mesh majorizes a carrier with the stated coefficient error. |
+| [`Phase56Quadratic2320.signed_interval_residual_carrier`](../NormalityChecker/Phase56Quadratic2320.lean#L593) [GF-500](results.md#gf-500) | The unrounded residual carrier evaluates to the projected signed interval moments. |
+| [`Phase56Quadratic2320.signed_midpoint_residual_carrier`](../NormalityChecker/Phase56Quadratic2320.lean#L620) [GF-500](results.md#gf-500) | The unrounded residual carrier evaluates to the projected signed midpoint moments. |
+| [`Phase56Quadratic2320.atomic_approx_dominating_23_20_of_reserved_row`](../NormalityChecker/Phase56Quadratic2320.lean#L706) [GF-500](results.md#gf-500) | Transfer from a signed Fourier inequality and an audited sum of coefficient errors. |
+| [`Phase56Quadratic2320.compact_midpoint_error_cost_of_reserve`](../NormalityChecker/Phase56Quadratic2320.lean#L817) [GF-500](results.md#gf-500) | The negative residual mesh supplies the midpoint error budget in all 24 rows. |
+| [`Phase56Quadratic2320.atomic_midpoint_dominating_23_20_of_reserved_row`](../NormalityChecker/Phase56Quadratic2320.lean#L846) [GF-500](results.md#gf-500) | Exact midpoint transfer with a separate budget for the positive error measure. |
+| [`Phase56Quadratic2320.atomicApproxExclusion23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2184) [GF-500](results.md#gf-500) | Approximate interval domination by the atomic self-convolution forces squared mass above 23/20. |
+| [`Phase56Quadratic2320.atomicMidpointExclusion23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2207) [GF-500](results.md#gf-500) | Exact midpoint domination forces the squared-mass and error budget above 23/20. |
+| [`Phase56Quadratic2320.finite_additive_two_basis_23_20_unconditional`](../NormalityChecker/Phase56Quadratic2320.lean#L2232) [GF-500](results.md#gf-500) | The finite two-basis bound needs only the covering hypothesis. |
+| [`Phase56Quadratic2320.sqrt_two_binary_digits_strict_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2238) [GF-500](results.md#gf-500) | Either greedy binary digit of √2 satisfies the strict bound given dyadic Ridout. |
+| [`Phase56Quadratic2320.golden_ratio_binary_digits_strict_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2244) [GF-500](results.md#gf-500) | Either greedy binary digit of the golden ratio satisfies the strict bound given dyadic Ridout. |
 
 ### PositivePowerRadix
 

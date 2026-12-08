@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 55"
+status_as_of = "Phase 56"
 category_count = 5
-record_count = 256
+record_count = 261
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4110,7 +4110,7 @@ target_property = "Forcing full base-3 alphabet recurrence on an additive pair (
 blocked_mechanism = "Arity-2 base-3 additive shifts, placing max_k outside liminf_N in rational-coset digit-density forcing, and every nonzero nonnegative single-measure quadratic Fourier inequality Σ_{h=1}^{p−1} w_h |μ̂(h)|² (plus 12ℰ(μ))."
 statement = "For every real shift r ∈ ℝ, carry-free base-3 difference sets yield 2^{ℵ₀} irrationals x with both x and x + r omitting a base-3 digit. At every prime p ≠ 3, block-oscillating irrationals built from templates a_i = {1/2 − i/p} force max_{k<p} min_d f_d⁻(x + k/p; 3) = 0 (whereas reversing to liminf_N max_k min_d gives sharp 1/8 at p = 7). Finally, an explicit 12-orbit, 42-point T_3-invariant measure μ** has D(μ**) = 83159/242000 > 1/3, 12ℰ(μ**) = 41814431/858000000 < 21/361, and max_{1 ≤ h ≤ 22} |μ̂**(h)|² < 51/1000 < 1/18, refuting every nonzero nonnegative single-measure quadratic Fourier inequality on 1 ≤ h ≤ p − 1 at all three open primes p ∈ {17, 19, 23}."
 witness_or_bound = "Carry-free {1,2}−{0,1} and {0,2}−{0,2} sets; templates a_i = {1/2 − i/p} (margin 1/(6p)); 12-orbit 42-point measure μ** with max_{1≤h≤22} |μ̂**(h)|² < 51/1000."
-bypass_conditions = "Use arity ≥ 3 in base 3 ((x, x+1/5, x+2/5)), keep max_k inside liminf_N (or work on convergent-frequency orbits), and replace single-measure quadratic Fourier weights with joint multi-translate coupling such as the 1-block convexity reduction."
+bypass_conditions = "Use arity ≥ 3 in base 3 ((x, x+1/5, x+2/5)), keep max_k inside liminf_N (or work on convergent-frequency orbits), and replace single-measure quadratic Fourier weights with joint multi-translate coupling (note GF-505 / BA-261 further refutes the uniform 1-block average criterion at p = 23 while keeping p ∈ {17, 19} and non-uniform 1-block criteria open)."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with 134,126 exact zero-float checks in scripts/phase55_w1_w_neon.py)"
 sources = ["notes/phase55/w1-w-wildcard-neon.md","notes/phase55/r1-w-review-sol.md","scripts/phase55_w1_w_neon.py"]
@@ -4126,7 +4126,87 @@ target_property = "Certifying β₂ > 7/40 = 1.175 with the Phase 55 32-shell F 
 blocked_mechanism = "Bounded-LP reweighting/splitting of the 435-leaf cover at H = 32, F_max = 96, and any measure-relaxation certificate of β₂."
 statement = "While 435 leaves certify β₂ > 585561/500000 = 1.171122 over 64⁸ cells, bounded LP searches at 1.172, 1.1725, 1.173, and 7/40 = 1.175 fail to close the cover within the 600–800 LP per-stage budget (stage 7 at 7/40 leaves 192 nonnegative leaves with worst ceiling +7032 millionths and 85 nonnegative sampled objectives). Fundamentally, the truncated Abel measure caps every measure-level lower bound at β₂ ≤ 4/π, capping the Ridout transfer at √(8/π) ≈ 1.59577."
 witness_or_bound = "Final w2-q stage 7 at d = 7/40: 192 failing leaves, worst +7032 millionths; truncated Abel measure β₂ ≤ 4/π."
-bypass_conditions = "Expand the dual dictionary / shell depth for β₂ toward 1.175–1.18, and exploit genuine discrete-support constraints (such as GF-496's two-cut norm identity and density-one empty reflected fiber) to surpass the measure-level √(8/π) ceiling."
+bypass_conditions = "Expand the dual dictionary / shell depth for β₂ toward 1.175–1.18 (GF-500 / BA-257 further rules out degree-≤ 11 minus-sign 4-copy polynomial duals and identifies degree 12 as the minimal separating moment degree), and exploit genuine discrete-support constraints (GF-500 proves the unconditional N^{1/10} one-count overshoot over √(8N/π) and isolates a 9/100 distinct-deficient-column threshold for liminf)."
 evidence_level = "Paper proof"
-lean_scope = "none (paper proof and finite search barrier; the 24-row 23/20 real wave bounds are kernel-verified in NormalityChecker.Phase55ClassicalRecurrence)"
+lean_scope = "none (paper proof and finite search barrier; the unconditional 23/20 additive 2-basis and √(23/10) quadratic binary bounds are kernel-verified in NormalityChecker.Phase56Quadratic2320)"
 sources = ["notes/phase55/w2-hail-engine-sol.md","notes/phase55/w2-ex-q-conv-exchange-astra.md","notes/phase55/search-runs.md","notes/phase55/r2-hail-review-grok.md","notes/phase55/r2-ex-q-review-grok.md"]
+
+[[barrier]]
+id = "BA-257"
+name = "Degree-11 minus-sign 4-copy polynomial dual obstruction (mass 17238/15625) and recurring shared-defect column obstruction under binary saturation"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-500"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Certifying β₂ > 1.118609 / 1.15 / 1.171122 via a degree-≤ 11 minus-sign 4-copy polynomial dual, or surpassing the N^{3/5} defect exponent and √(8/π) liminf from cut-density of deficient columns alone."
+blocked_mechanism = "Corrected minus-sign 4-copy polynomial duals F_sym − h(x,y)^T G h(z,w) ≥ 0 (G ⪰ 0) of degree ≤ 11 in each sum variable, and counting cuts with a deficient mixed column without charging column multiplicity."
+statement = "An exact positive moment witness of total mass 17238/15625 matches a convolution square through degree 11 and blocks every corrected minus-sign 4-copy polynomial dual of degree ≤ 11 at 1.118609, 1.15, and 1.171122 (degree 12 is minimal via T_6^2). On the discrete side, under binary saturation Λ(N) = o(N), a density-one set of starting cuts shares the same first deficient column across arbitrarily long fixed runs (and a finite support repeats the same first empty column at linearly many cuts, while an unrestricted Abel control achieves Λ(N)/N → 4), so cut density alone cannot upgrade the N^{3/5} defect exponent or push liminf above √(8/π)."
+witness_or_bound = "3-atom residual witness of mass 17238/15625 (positive Schur pivots through degree 11; ⌊10^8 ℓ(T_6^2)⌋ = −865878106 at degree 12); finite t+1 recurring-column construction and Abel Λ(N)/N → 4 control."
+bypass_conditions = "Move to degree ≥ 12 Bernstein/moment-box or hybrid non-polynomial duals for β₂, and prove a positive lower interval density (≥ 9/100) of distinct deficient columns r_n ≤ 1 to push liminf C_e(N)/√N strictly above √(8/π)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; unconditional 23/20 additive 2-basis and √(23/10) binary bounds are kernel-verified in NormalityChecker.Phase56Quadratic2320)"
+sources = ["notes/phase56/w1-quad-discrete-dual-sol.md","notes/phase56/w2-ex-quad-rescaling-astra.md","notes/phase56/r1-quadformal-review-grok.md","notes/phase56/r2-ex-quad-review-grok.md"]
+
+[[barrier]]
+id = "BA-258"
+name = "Explicit 28·2^k two-symbol ternary control surviving local balanced congruences and both two-cut square-residue arcs for φ and √2"
+category = "information_limitation"
+registry_ids = ["GF-502"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving OB-02 (recurrence of a named ternary digit in φ, √5, √2, or √8) solely from local balanced-ternary congruences and two-cut square-residue arc exclusions without global Ridout/waiting-time coupling."
+blocked_mechanism = "Simultaneous enforcement of local balanced-ternary congruence (Q_j − 1) mod 3^{g+1} = 3^g and the Phase 56 two-cut square-residue forbidden arcs on outer-only ternary trees."
+statement = "Although GF-502 proves two-cut square-residue exclusions of ≥ 38, 63, 80, 15 nine-trit suffixes per core for φ, √2, √5, √8 (and coupled branching caps 939, 960 from depth 18, ruling out the Phase 52 alternating control at n = 24), an explicit outer-only sequence with 2s at positions 28·2^k satisfies both the local balanced-ternary congruences and the golden/√2 square-residue arcs at infinitely many eligible cuts from n = 14 (its exponential gaps violate Ridout's sublinear waiting bound for the genuine roots)."
+witness_or_bound = "Outer-only ternary sequence with 2s at 28·2^k passing all local balanced congruences and both residue arcs at infinitely many cuts (verified in phase56_w2_ex_ternary_q_sol.py)."
+bypass_conditions = "Prove infinitely many actual forbidden-arc visits on the genuine quadratic orbit (combining Ridout's sublinear gap bound with the prefix-dependent square residue), or equivalently infinitely many Phase 55 high norm flags for each root."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay; the exact carry-alternation identity and full-alphabet doubling equivalences are kernel-verified in NormalityChecker.Phase56ClassicalRecurrence)"
+sources = ["notes/phase56/w1-ternary-quadratics-astra.md","notes/phase56/w2-ex-ternary-norm-carry-sol.md","notes/phase56/r1-ternq-review-grok.md","notes/phase56/r2-ex-ternq-review-grok.md"]
+
+[[barrier]]
+id = "BA-259"
+name = "Guarded critical ternary spike series x_* = Σ 3^{−(2^j+8j+24)} matching Euler's second-order discrepancy and all Wave I mixed-block caps"
+category = "information_limitation"
+registry_ids = ["GF-503"]
+expansion_ids = ["EA-02"]
+benchmarks = ["BC-16"]
+target_property = "Raising Euler's leading discrepancy coefficient N(1 − D_N(e; 3))/(log N)^2 strictly above 1/(log 3 · log 2) via Davis's continued-fraction bound, finite lag menus, or fixed-period mixed-block run exclusions."
+blocked_mechanism = "Davis's Theorem 1 (log log q)/(q log q) continued-fraction factor, bounded multi-lag displacement menus, and fixed-period mixed-block / interrupted period-2 run exclusions."
+statement = "For e in every base b ≥ 2, Davis's continued-fraction factor changes rounded hit-block packing by at most O_b(log N), and adding finitely many lags advances first hits by at most max lag. Moreover, the explicit digit-2-free ternary series x_* = Σ 3^{−(2^j+8j+24)} has μ(x_*) = 2 (Zhang Thm 1), passes every Wave I mixed-block cap (periods 2, 3, 4 and interrupted period 2) and all fixed-cofactor floors (a·3^p‖a·3^p x_*‖ → ∞), and attains both leading coefficients (X^2 − 2X log X)/(log 3 · log 2) + O(X)."
+witness_or_bound = "Guarded ternary spike series ν_j = 2^j + 8j + 24 (verified in phase56_w2_ex_disc_euler_sol.py)."
+bypass_conditions = "Prove a sublogarithmic count o(log Y) of shifts p ≤ Y where (b − 1)b^p‖(b − 1)b^p e‖ < (b − 1) b s b^{δ p} for some δ > 0 (which raises the leading coefficient to 1/(log b · log(2 − δ)))."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase56/w1-euler-shortruns-astra.md","notes/phase56/w2-ex-disc-euler-sol.md","notes/phase56/r1-euler-review-grok.md","notes/phase56/r2-ex-disc-euler-review-grok.md"]
+
+[[barrier]]
+id = "BA-260"
+name = "Packet-dependent zero-hit ln 2 translate passing all fresh prime tests and shared exponential BBP/Euler/Bellard cofactor collapse for π"
+category = "information_limitation"
+registry_ids = ["GF-504"]
+expansion_ids = ["EA-05","EA-33"]
+benchmarks = ["BC-08","BC-09","BF-23","BF-24"]
+target_property = "Proving D⁻(ln 2; 4) < 1 from fresh-prime Taylor congruences on a single ternary level, or proving D⁻(π; 16) < 1 from projected BBP/Euler/Bellard lag displacements without controlling unresolved shared cofactors."
+blocked_mechanism = "Level-local fresh-prime Taylor numerator tests for ln 2, and finite-lag projected BBP/Euler/Bellard rational-head displacements for π."
+statement = "While GF-504's absolute Taylor congruence rejects every fixed nonzero rational translate of ln 2 at all but finitely many primes, on each sufficiently late ternary level a packet-dependent translate passes every fresh prime test while having zero raw and zero corrected fourth-label hits throughout a proportional window. For π, the BBP, Euler, and Bellard coefficient lattices share an exponentially large denominator factor (every prime power p^v ≤ 4000, p ≥ 11 has valuation −v across all three), so a single unresolved shift makes every lag displacement exponentially small throughout a window of length ⌊c n⌋ + 1 for any fixed 0 < c < 1/4."
+witness_or_bound = "20-prime packet translate on ln 2 starts 122..183 with 0 fourth-label hits; 249-bit shared cofactor Q_192 and 741 pairs on π rows 192..230 inside 2^{−24} (verified in phase56_w2_ex_log_pi_astra.py)."
+bypass_conditions = "Control the literal-seed missing numerator inequality (Lemma 2 of W2-Ex-LogPi) across growing scales for ln 2, or prove positive-density global real-carry separation across the unresolved shared denominator factor for π."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact finite replay)"
+sources = ["notes/phase56/w1-log-pi-paired-sol.md","notes/phase56/w2-ex-log-pi-cofactors-astra.md","notes/phase56/r1-logpi-review-grok.md","notes/phase56/r2-ex-log-pi-review-grok.md"]
+
+[[barrier]]
+id = "BA-261"
+name = "Universal all-base Ping-Pong Farey Bridge lower bound M_opt(b, L) ~ b^{L+1}, alignment separation M_opt(4, 1) = 6 > 3 = M_opt(2, 2), and exact p = 23 uniform 1-block average refutation"
+category = "actual_restriction"
+registry_ids = ["GF-505"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Reducing the all-base word-recurrence multiplier cap M_opt(b, L) below (1 − ε)b^{L+1} in any prime or prime-power base, promoting unaligned base-b word recurrence to base-b^k digits without alignment, or proving base-3 D⁻ < 1/3 at p = 23 via the uniform 1-block average discrepancy criterion."
+blocked_mechanism = "Sub-b^{L+1} fixed-multiplier word-recurrence caps in prime/prime-power bases, unaligned-to-aligned radix promotion, and the uniform 1-block average discrepancy functional sup_u (1/23) Σ_k D(σ_k(u)) < 1/3 at p = 23."
+statement = "An explicit symmetric two-orbit Ping-Pong Farey Bridge horseshoe built from odd primes p_1 | (b^2 + 1), p_2 | (b^4 + 1) and Hensel lifts produces 2^{ℵ₀} irrationals whose multiples m·x omit 0^L for all 1 ≤ m ≤ (1 − ε)b^{L+1} − O_ε(1), proving M_opt(b, L) ~ b^{L+1} for every base b ≥ 2 (matching GF-505's kernel-verified upper bound b^{L+1} − b − 1) while M_opt(4, 1) = 6 > 3 = M_opt(2, 2) separates aligned from unaligned recurrence. Separately, at base-3 prime p = 23 (T = 11), the exact rational witness u_0 = 9/1150 has mean block discrepancy (1/23) Σ D(σ_k(u_0)) = 10437/29095 > 1/3 (while min_k D(σ_k(u_0)) = 1432/6325 < 1/3), refuting the uniform 1-block average discrepancy criterion at p = 23."
+witness_or_bound = "Ping-Pong horseshoe pairs (3,5), (27,29), (59,61), (1019,1021) reaching 1.9902·2^L; M_opt(4,1) = 6 > 3 = M_opt(2,2); u_0 = 9/1150 with avg 10437/29095 > 1/3 (131,901 exact checks in phase56_w1_w_neon.py)."
+bypass_conditions = "Restrict to specific word classes (e.g., 0^{L-1}1 has cap M_opt(2, L − 1, 0^{L-1}) ~ 2^L), prove explicit phase alignment for base-b^k promotion, and use weighted/non-uniform 1-block or multi-block coupling (or focus on open p ∈ {17, 19}) for base-3 discrepancy forcing."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 131,901 exact checks; the matching upper bound m ≤ b·b^L − b − 1 is kernel-verified in NormalityChecker.Phase56ClassicalRecurrence)"
+sources = ["notes/phase56/w1-w-wildcard-neon.md","notes/phase56/r1-w-review-sol.md","notes/phase56/r1-w-recheck-sol.md","scripts/phase56_w1_w_neon.py"]

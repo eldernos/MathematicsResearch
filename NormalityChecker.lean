@@ -201,3 +201,5 @@ public import NormalityChecker.ClassicalDigitObstructions
 public import NormalityChecker.ComplementaryRadixBounds
 public import NormalityChecker.Phase54ArithmeticCertificates
 public import NormalityChecker.Phase55ClassicalRecurrence
+public import NormalityChecker.Phase56Quadratic2320
+public import NormalityChecker.Phase56ClassicalRecurrence

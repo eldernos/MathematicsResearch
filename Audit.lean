@@ -1,6 +1,48 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 56 Phase56Quadratic2320 headline declarations.
+#print axioms NormalityChecker.Phase56Quadratic2320.compact_selector_23_20
+#print axioms NormalityChecker.Phase56Quadratic2320.differenceColumn
+#print axioms NormalityChecker.Phase56Quadratic2320.midpoint_column_alias
+#print axioms NormalityChecker.Phase56Quadratic2320.midpoint_integer_cos_zero
+#print axioms NormalityChecker.Phase56Quadratic2320.midpoint_cosine_reference_compare
+#print axioms NormalityChecker.Phase56Quadratic2320.approximate_column_norm
+#print axioms NormalityChecker.Phase56Quadratic2320.midpoint_column_norm
+#print axioms NormalityChecker.Phase56Quadratic2320.compact_residual_coefficient_error
+#print axioms NormalityChecker.Phase56Quadratic2320.compact_residual_upper_of_reserve
+#print axioms NormalityChecker.Phase56Quadratic2320.signed_interval_residual_carrier
+#print axioms NormalityChecker.Phase56Quadratic2320.signed_midpoint_residual_carrier
+#print axioms NormalityChecker.Phase56Quadratic2320.atomic_approx_dominating_23_20_of_reserved_row
+#print axioms NormalityChecker.Phase56Quadratic2320.compact_midpoint_error_cost_of_reserve
+#print axioms NormalityChecker.Phase56Quadratic2320.atomic_midpoint_dominating_23_20_of_reserved_row
+#print axioms NormalityChecker.Phase56Quadratic2320.atomicApproxExclusion23_20
+#print axioms NormalityChecker.Phase56Quadratic2320.atomicMidpointExclusion23_20
+#print axioms NormalityChecker.Phase56Quadratic2320.finite_additive_two_basis_23_20_unconditional
+#print axioms NormalityChecker.Phase56Quadratic2320.sqrt_two_binary_digits_strict_23_20
+#print axioms NormalityChecker.Phase56Quadratic2320.golden_ratio_binary_digits_strict_23_20
+
+-- Phase 56 Phase56ClassicalRecurrence headline declarations.
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.TernaryRecurs
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.RadixHitWait
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_bounds
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_carry_endpoint
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_carry_suffix
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_digit_of_companion_one
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_flipCount_le_wordCount
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_min_outer_count
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_outer_recurrence_iff
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_full_alphabet_iff
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_full_alphabet_goldenRatio_iff
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternary_full_alphabet_sqrt_two_iff
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_goldenRatio_zero
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_sqrt_two_zero
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.wordAt_base_mul
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.exists_mul_word_recurrent_farey_sharp
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.radix_gap_mass_of_wait
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.eventually_radix_gap_of_wait
+#print axioms NormalityChecker.Phase56ClassicalRecurrence.tendsto_radix_gap_of_all_waits
+
 -- Phase 55 Phase55ClassicalRecurrence headline declarations.
 #print axioms NormalityChecker.Phase55ClassicalRecurrence.laggedDisplacementAvg
 #print axioms NormalityChecker.Phase55ClassicalRecurrence.sampleDisc_add_laggedDisplacementAvg_le
@@ -2090,7 +2132,9 @@ run_cmd do
     ``NormalityChecker.StonehamPolynomial.joint_statement_checked,
     ``NormalityChecker.Phase54ArithmeticCertificates.Base4DigitRecurrent,
     ``NormalityChecker.Phase54ArithmeticCertificates.HasThreeBase4RecurrentDigits,
-    ``NormalityChecker.Phase55ClassicalRecurrence.laggedDisplacementAvg]
+    ``NormalityChecker.Phase55ClassicalRecurrence.laggedDisplacementAvg,
+    ``NormalityChecker.Phase56ClassicalRecurrence.TernaryRecurs,
+    ``NormalityChecker.Phase56ClassicalRecurrence.RadixHitWait]
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]

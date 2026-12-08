@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 679
+total = 685
 count_representation_synthesis = 182
-count_transfer_tool = 140
+count_transfer_tool = 141
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 180
+count_target_constant = 185
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3411,3 +3411,33 @@ reason = "Targets BC-09 (ln 2): absolute Legendre numerator congruences N_{q−1
 id = "GF-499"
 category = "transfer_tool"
 reason = "Base-3 additive dichotomy ((x, x+1/5, x+2/5) and sharp p = 7 prefix minimax 1/8, 1/18 vs reversed-quantifier 0), universal all-weights quadratic Fourier obstruction μ** on BA-251, exact C_17^(A₂) = 1/2, universal L¹ pair contrast (r ∈ {1/15, 7/15}), order-2 nonnormal E(2^k)+j/7 (k ≥ 18), minimal base-4 pair (x, x+1/9), and BA-255."
+
+[[entry]]
+id = "GF-500"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and additive 2-bases: unconditional Lean 4 kernel-verified 23/20 additive 2-basis and √(23/10) binary digit bounds in Phase56Quadratic2320, unconditional N^{1/10} binary 1-count overshoot above √(8N/π) for √2 and φ, degree-11 4-copy dual obstruction and degree-12 separator (BA-257), and Candidate Q/P v4 internal drafts."
+
+[[entry]]
+id = "GF-501"
+category = "target_constant"
+reason = "Targets BC-01, BC-04, BC-08, BC-09, BC-16: Lean 4 kernel-verified discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π."
+
+[[entry]]
+id = "GF-502"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 (OB-02): Lean 4 kernel-verified ternary carry-alternation identity and full-alphabet doubling equivalence for (φ, √5) and (√2, √8), Ridout finite-miss high norm-flag bound, four-root two-cut square-residue and coupled-carry exclusions, and 28·2^k control (BA-258)."
+
+[[entry]]
+id = "GF-503"
+category = "target_constant"
+reason = "Targets BC-16 (e): dyadic floor promotion to 353/2 (359/2 rounding-down via −321 closure), interrupted period-2 resumption separation from short-run controls, period-2/3/4 mixed-block caps, scaled ternary floors (7/2, 7/2, 4, 16, 53/2), second-order all-base discrepancy law, and guarded spike control (BA-259)."
+
+[[entry]]
+id = "GF-504"
+category = "target_constant"
+reason = "Targets BC-08 (π) and BC-09 (ln 2): composite-J Lambert S₁/S₃ known-answer cofactor control, absolute ln 2 Taylor congruence rejecting every fixed nonzero rational translate vs. packet-dependent zero-hit translate, shared exponential BBP/Euler/Bellard cofactor collapse for π (BA-260), and sharp cross-radix return."
+
+[[entry]]
+id = "GF-505"
+category = "transfer_tool"
+reason = "Lean 4 kernel-verified sharp all-base Farey word recurrence (M_opt(b, L) ≤ b^{L+1} − b − 1 < b^{L+1} for every b ≥ 2), universal Ping-Pong Farey Bridge asymptotic M_opt(b, L) ~ b^{L+1} across all bases including primes, exact binary catalog (M_opt(2, 6) = 89, code-0 through L = 8), sharp discrete T-point LeVeque–Jensen bound (p = 29 → D⁻ < 331/1000, p = 23 average refutation), and BA-261."

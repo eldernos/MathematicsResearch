@@ -1822,6 +1822,100 @@ external_analytic_dependencies = ["Marcovecchio (2009), Zeilberger–Zudilin (20
 remaining_obligations = ["Pursue the joint 1-block convexity reduction on a remote search host to resolve the minimum base-3 sub-1/3 discrepancy prime in {17, 19, 23, 29} beyond BA-255."]
 
 [[result]]
+id = "GF-500"
+headline_statement = "Unconditional Lean 4 kernel-verified 23/20 additive 2-basis (n + 1 < (10/23)(k² + 4k)) and √(23/10) quadratic binary digit bounds for √2 and φ, unconditional N^{1/10} binary 1-count overshoot above √(8N/π), degree-11 4-copy dual obstruction and degree-12 separator, and Candidate Q/P v4 internal drafts."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase56Quadratic2320.compact_selector_23_20",
+  "NormalityChecker.Phase56Quadratic2320.differenceColumn",
+  "NormalityChecker.Phase56Quadratic2320.midpoint_column_alias",
+  "NormalityChecker.Phase56Quadratic2320.midpoint_integer_cos_zero",
+  "NormalityChecker.Phase56Quadratic2320.midpoint_cosine_reference_compare",
+  "NormalityChecker.Phase56Quadratic2320.approximate_column_norm",
+  "NormalityChecker.Phase56Quadratic2320.midpoint_column_norm",
+  "NormalityChecker.Phase56Quadratic2320.compact_residual_coefficient_error",
+  "NormalityChecker.Phase56Quadratic2320.compact_residual_upper_of_reserve",
+  "NormalityChecker.Phase56Quadratic2320.signed_interval_residual_carrier",
+  "NormalityChecker.Phase56Quadratic2320.signed_midpoint_residual_carrier",
+  "NormalityChecker.Phase56Quadratic2320.atomic_approx_dominating_23_20_of_reserved_row",
+  "NormalityChecker.Phase56Quadratic2320.compact_midpoint_error_cost_of_reserve",
+  "NormalityChecker.Phase56Quadratic2320.atomic_midpoint_dominating_23_20_of_reserved_row",
+  "NormalityChecker.Phase56Quadratic2320.atomicApproxExclusion23_20",
+  "NormalityChecker.Phase56Quadratic2320.atomicMidpointExclusion23_20",
+  "NormalityChecker.Phase56Quadratic2320.finite_additive_two_basis_23_20_unconditional",
+  "NormalityChecker.Phase56Quadratic2320.sqrt_two_binary_digits_strict_23_20",
+  "NormalityChecker.Phase56Quadratic2320.golden_ratio_binary_digits_strict_23_20",
+]
+missing_infinite_deductions = ["Formalize the unconditional N^{1/10} binary 1-count overshoot above √(8N/π) and the degree-11 4-copy dual obstruction / degree-12 Taylor separator."]
+external_analytic_dependencies = ["D. Ridout (1957) via RidoutDyadic (only for binary digit counts of √2 and φ; zero external inputs for finite_additive_two_basis_23_20_unconditional and the N^{1/10} overshoot)"]
+remaining_obligations = ["Prove positive lower density (≥ 9/100) of distinct deficient columns r_n ≤ 1 to lift liminf strictly above √(8/π), and obtain independent human peer review of Candidate Q/P v4."]
+
+[[result]]
+id = "GF-501"
+headline_statement = "Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time hypotheses, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) explicit rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase56ClassicalRecurrence.radix_gap_mass_of_wait",
+  "NormalityChecker.Phase56ClassicalRecurrence.eventually_radix_gap_of_wait",
+  "NormalityChecker.Phase56ClassicalRecurrence.tendsto_radix_gap_of_all_waits",
+]
+missing_infinite_deductions = ["Formalize the K-step distinct-approximant counting integral linking Bugeaud–Evertse Corollary 5.2 to the (log N)^{5/2}/√(log log N) discrepancy lower bound."]
+external_analytic_dependencies = ["Ridout (1957), Bugeaud–Evertse (2009) Cor. 5.2, Euler (1744), Marcovecchio (2009), Zeilberger–Zudilin (2020) p. 13 (zero external inputs in Lean 4)"]
+remaining_obligations = ["Establish a fixed discrepancy margin D^-(x; b) < 1 for any individual classical constant."]
+
+[[result]]
+id = "GF-502"
+headline_statement = "Ternary quadratics (φ, √5, √2, √8): kernel-verified exact carry-alternation identity and full-alphabet doubling equivalence, Ridout finite-miss high norm-flag bound, and four-root two-cut square-residue and coupled-carry exclusions."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_bounds",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_carry_endpoint",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_carry_suffix",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_digit_of_companion_one",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_flipCount_le_wordCount",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_min_outer_count",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_outer_recurrence_iff",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_full_alphabet_iff",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_full_alphabet_goldenRatio_iff",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternary_full_alphabet_sqrt_two_iff",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_goldenRatio_zero",
+  "NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_sqrt_two_zero",
+]
+missing_infinite_deductions = ["Formalize the four-root normalized norm-flag dyadic miss bound and two-cut square-residue exclusions."]
+external_analytic_dependencies = ["Ridout (1957) / Bennett–Bugeaud (2012) eq. (1.2) (for miss finiteness only; zero external inputs in Lean 4)"]
+remaining_obligations = ["Prove infinitely many forbidden-arc visits or high norm flags on the genuine ternary orbit of φ, √5, √2, or √8 beyond BA-258 (OB-02 open)."]
+
+[[result]]
+id = "GF-503"
+headline_statement = "Euler's e: dyadic floors 353/2 (359/2 rounding-down via −321 closure), interrupted period-2 resumption separation from short-run controls, period-2/3/4 mixed-block caps, scaled ternary floors (7/2, 7/2, 4, 16, 53/2), and second-order all-base discrepancy law."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the moving-modulus reciprocity closure of −321, the interrupted period-2 and period-2/3/4 mixed-block sieves, and the second-order (X^2 − 2X log X)/(log b log 2) packing theorem."]
+external_analytic_dependencies = ["Quadratic reciprocity (for 353/2 and 359/2 closures) and Davis (1978) Theorem 1 (for continued-fraction hitting-time refinement)"]
+remaining_obligations = ["Establish a sublogarithmic count of extreme shifted hits beyond BA-259 or an arithmetic trigger resolving OB-16."]
+
+[[result]]
+id = "GF-504"
+headline_statement = "Paired literal representations for ln 2 and π: composite-J Lambert S₁/S₃ cofactor control, absolute ln 2 Taylor congruence rejecting every fixed nonzero rational translate vs. packet-dependent zero-hit translate, and shared exponential BBP/Euler/Bellard cofactor collapse for π."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the composite-J Lambert cancellation law, the absolute Taylor prime veto on fixed rational translates of ln 2, and the shared exponential valuation theorem for BBP/Euler/Bellard."]
+external_analytic_dependencies = []
+remaining_obligations = ["Establish positive-density separation on the literal trajectories of ln 2 and π beyond BA-260."]
+
+[[result]]
+id = "GF-505"
+headline_statement = "Kernel-verified sharp all-base Farey word recurrence (M_opt(b, L) ≤ b^{L+1} − b − 1 < b^{L+1} for every b ≥ 2), universal Ping-Pong Farey Bridge asymptotic M_opt(b, L) ~ b^{L+1} across all bases including primes, exact binary catalog (M_opt(2, 6) = 89, code-0 through L = 8), and sharp discrete T-point LeVeque–Jensen inequality."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase56ClassicalRecurrence.wordAt_base_mul",
+  "NormalityChecker.Phase56ClassicalRecurrence.exists_mul_word_recurrent_farey_sharp",
+]
+missing_infinite_deductions = ["Formalize the Ping-Pong Farey Bridge horseshoe proof of M_opt(b, L) ~ b^{L+1} and the sharp discrete T-point LeVeque–Jensen inequality ψ_T(d)."]
+external_analytic_dependencies = ["Mahler (1973), Berend–Boshernitzan (1994) Thms 1.1 & 3.1–3.3, Bugeaud (2012) Thms 8.11 & 8.13 (literature comparisons only; zero external inputs in Lean 4)"]
+remaining_obligations = ["Resolve the smallest base-3 sub-1/3 discrepancy prime in {17, 19, 23} beyond BA-255 and BA-261."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"
