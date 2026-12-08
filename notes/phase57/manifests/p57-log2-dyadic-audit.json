@@ -1,0 +1,199 @@
+{
+  "checks": [
+    "Independent atanh and sparse Stoneham intervals",
+    "dyadic active terms checked against the full Taylor CRT lift",
+    "Phase 56 known answer B2187",
+    "BA-260 fresh anchor, lattice and label checks",
+    "strict source AST audit",
+    "competing writer rejected before database creation",
+    "database integrity and row hashes",
+    "byte-identical isolated replays",
+    "stored stage stream matched optimized offline stage regeneration"
+  ],
+  "claim_id": "p57-log2-dyadic",
+  "command": "ssh hail; cd ~/NormalityRuns/phase57; nice -n 10 taskset -c 7 prlimit --as=1073741824 --fsize=134217728 --cpu=145 -- timeout --kill-after=5s 150s python3 -I -B manifests/phase57_hail_worker.py p57-log2-dyadic run jobs/p57-log2-dyadic --stages 5; repeat without --stages to resume",
+  "declared_results": [
+    "notes/phase57/manifests/p57-log2-dyadic-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail, AMD Ryzen 7 7730U, 16 logical CPUs, Linux x86-64",
+    "software": [
+      {
+        "name": "Linux",
+        "version": "7.0.0-43-generic"
+      },
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "hail": {
+    "active_search_workers_at_close": 0,
+    "paused": {
+      "cursor": 5,
+      "total": 8
+    },
+    "row_stream_comparison": {
+      "sha256": "2f6cbcbee7cc43d56f5690c501110f43719732464e0d7de969a516dfe689de4a",
+      "stage": "B243"
+    },
+    "snapshot": {
+      "bytes": 13586432,
+      "integrity": "ok",
+      "mode": "0o444",
+      "path": "~/NormalityRuns/phase57/snapshots/p57-log2-dyadic.sqlite",
+      "sha256": "84eac29ba694b804a28b8654199136c88be7df573c56218173f1474b3cf2f6f7"
+    },
+    "timings": {
+      "first": {
+        "affinity_cpu": 7,
+        "elapsed_ns": 880812809,
+        "ended_epoch_ns": 1796724329561250257,
+        "exit_status": 0,
+        "max_rss_kib": 25764,
+        "started_epoch_ns": 1796724328680437448,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8170ee0f2cbe8177028225f160ae45e72d640ee3ccf29ad1a87b722fc68a43a2"
+      },
+      "lock": {
+        "affinity_cpu": 7,
+        "elapsed_ns": 261665260,
+        "ended_epoch_ns": 1796724328671873391,
+        "exit_status": 1,
+        "max_rss_kib": 33912,
+        "started_epoch_ns": 1796724328410208131,
+        "stderr_sha256": "f5172d4d69061894a901b5c07d370a3ed67fd7a8587e52aa667ade8b2935319d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "optimized": {
+        "affinity_cpu": 7,
+        "elapsed_ns": 3731592923,
+        "ended_epoch_ns": 1796724342508572736,
+        "exit_status": 0,
+        "max_rss_kib": 154220,
+        "started_epoch_ns": 1796724338776979813,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5c9476991fa8de1ce0f7d4450e143c0755be480311f95f02e7f0a95c87971fd5"
+      },
+      "plain": {
+        "affinity_cpu": 7,
+        "elapsed_ns": 3121709216,
+        "ended_epoch_ns": 1796724338772471101,
+        "exit_status": 0,
+        "max_rss_kib": 153848,
+        "started_epoch_ns": 1796724335650761885,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5c9476991fa8de1ce0f7d4450e143c0755be480311f95f02e7f0a95c87971fd5"
+      },
+      "resume": {
+        "affinity_cpu": 7,
+        "elapsed_ns": 4645983935,
+        "ended_epoch_ns": 1796724334386840861,
+        "exit_status": 0,
+        "max_rss_kib": 158044,
+        "started_epoch_ns": 1796724329740856926,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8801826cb420a5e19701cc20a2798273de6d9b5f756a7db39e04cde050f8b505"
+      }
+    }
+  },
+  "input_artifacts": [
+    {
+      "path": "scripts/phase57_hail_log.py",
+      "sha256": "2ddd28449f8dc87ac3f2ea2c831ce1c478de8f640ccefe907f91856e2d2e5bbf",
+      "sha256_after": "2ddd28449f8dc87ac3f2ea2c831ce1c478de8f640ccefe907f91856e2d2e5bbf"
+    },
+    {
+      "path": "scripts/phase57_hail_ternary.py",
+      "sha256": "a07e980be7e1387a76d84d5b25d2484d27a348d72e9065b8e5b539cb303bba2c",
+      "sha256_after": "a07e980be7e1387a76d84d5b25d2484d27a348d72e9065b8e5b539cb303bba2c"
+    },
+    {
+      "path": "scripts/phase57_hail_worker.py",
+      "sha256": "9abd906f3a3b6205df337d66d43a3548e47f7995d04d1584951fcc8a7ae61d4a",
+      "sha256_after": "9abd906f3a3b6205df337d66d43a3548e47f7995d04d1584951fcc8a7ae61d4a"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Census the active dyadic terms, CRT lift, fourth-label hits and signed boundary clearance on each named packet, including BA-260 controls on their stated subwindows.",
+    "bounds": {
+      "clearance_report_grid_bits": 40,
+      "control_last_offset": "floor(first_start/2)",
+      "control_packets": [
+        243,
+        729,
+        2187
+      ],
+      "even_binary_cut_limits": [
+        2,
+        6560
+      ],
+      "independent_precision_bits": 6752,
+      "packets": [
+        1,
+        3,
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187
+      ],
+      "tail_lookahead_cap": 96
+    },
+    "coefficient_domain": "integers and exact rational intervals",
+    "conventions": "Each row begins at binary shift i=2n. The single class is i mod 4 = 2 with exactly one nonzero dyadic summand. Genuine boundary distances use an outward rational interval.",
+    "inputs": [
+      "phase57_hail_log.py",
+      "phase57_hail_ternary.py",
+      "phase57_hail_worker.py"
+    ],
+    "non_claims": [
+      "No positive limiting hit proportion or discrepancy gap follows from fixed packets.",
+      "The translated controls use fresh anchors on proportional subwindows. Literal initial data impose additional conditions."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase57/manifests/p57-log2-dyadic-results.json",
+      "sha256": "5b8463cd3d5889a19407d6be40a598133ac0d5173ba7c2715541c9a918f3db6e"
+    }
+  ],
+  "randomness": {
+    "used": false
+  },
+  "repository": {
+    "branch": "research/phase-57-classical-digit-distribution",
+    "commit": "4b81542ecccd4a93427e3f1e45fbecca6b431c0b",
+    "dirty": true
+  },
+  "residual_risks": [
+    "No positive limiting hit proportion or discrepancy gap follows from fixed packets.",
+    "The translated controls use fresh anchors on proportional subwindows. Literal initial data impose additional conditions."
+  ],
+  "result": "All 3,280 even rows resolved. There are 846 raw and 845 restored hits. Three translated scopes have zero raw and restored hits.",
+  "run": {
+    "exact_compute_elapsed_ns": 5526796744,
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": 145,
+      "max_cores": 1,
+      "max_file_bytes": 134217728,
+      "max_threads": 1,
+      "memory_bytes": 1073741824,
+      "nice": 10,
+      "sqlite_bytes": 67108864,
+      "wall_seconds": 150
+    },
+    "runtime_seconds": 6,
+    "started_at": "2026-12-08T10:05:28Z",
+    "status": "completed"
+  },
+  "schema_version": 2
+}

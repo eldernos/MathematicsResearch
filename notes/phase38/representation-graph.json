@@ -9691,6 +9691,117 @@
       "witness_or_bound": "Ping-Pong horseshoe pairs (3,5), (27,29), (59,61), (1019,1021) reaching 1.9902·2^L; M_opt(4,1) = 6 > 3 = M_opt(2,2); u_0 = 9/1150 with avg 10437/29095 > 1/3 (131,901 exact checks in phase56_w1_w_neon.py).",
       "bypass_conditions": "Restrict to specific word classes (e.g., 0^{L-1}1 has cap M_opt(2, L − 1, 0^{L-1}) ~ 2^L), prove explicit phase alignment for base-b^k promotion, and use weighted/non-uniform 1-block or multi-block coupling (or focus on open p ∈ {17, 19}) for base-3 discrepancy forcing.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-262",
+      "kind": "barrier",
+      "label": "Bounded-gap linear-count aperiodic ternary controls surviving depth-≥ 20 residue/carry sieves, raw √8 two-trit overlap, and zero-hit coordinator diagonal pattern",
+      "registry_ids": [
+        "GF-507"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-262",
+      "category": "information_limitation",
+      "target_property": "Proving OB-02 (ternary 1 recurrence in √5, φ, √2, or √8) from uncoupled late-cut square-residue bands, companion carry, Ridout gap bounds, and √N outer-digit counts alone, or from the sparse isolated-diagonal square-residue pattern.",
+      "statement": "For each of √5, φ, √2, √8 and every genuine prefix at depth ≥ 20, an explicit aperiodic outer-only control (after a 4-trit bridge) simultaneously satisfies the W1-A1 square-residue and companion-carry sieve with bounded balanced gaps (stronger than Ridout's o(i)) and linear ordinary outer-digit counts. For raw √8, the three outer cylinders 00, 02, 20 already cover the unit circle under v ↦ Dv − v²/h mod 1 for h ≥ 81, preventing any raw two-trit exclusion without the companion carry lift. Across 2,743 genuine zero-next-trit cuts in the census, the isolated-diagonal pattern (W_{m+1}=0, W_{m+2}=4, tail ≤ 1/180) occurs 0 times (all 48 uncoupled depth-16 trees retain survivors). Finally, while synchronized period-8 integral carry collapses branching from a genuine prefix to the unique true continuation (at most 1), reflected carries congruent to 0 (mod 8) can literally equal 0 rather than 8, creating a local zero-carry loss on sparse scales unless Ridout is applied.",
+      "witness_or_bound": "Four depth-≥ 20 bounded-gap linear-count aperiodic controls (`phase57_w1_a1_ternary_sol.py`); raw √8 cylinder overlaps exceeding 1/81; 0/2,743 diagonal-pattern hits in `p57-ternary-conv-results.json`; zero-carry reflected classes mod 8 (`phase57_w2_ex_quad_ab_astra.py`).",
+      "bypass_conditions": "Prove that the unique genuine continuation selected by the synchronized period-8 carry equation enters a forbidden middle-third interval (such as [4/81, 1/2] for √5) or triggers a carry-proof word (`102`/`120` in 2x, `111` in 8x) arbitrarily late.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-263",
+      "kind": "barrier",
+      "label": "BA-260 dyadic-law survival with 1/12 off-diagonal equidistribution, four-companion shared-grid zero-hit ln 2 translates, and approximate interformula near-match tolerance",
+      "registry_ids": [
+        "GF-508",
+        "GF-509"
+      ],
+      "expansion_ids": [
+        "EA-05",
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BC-09",
+        "BF-23",
+        "BF-24"
+      ],
+      "atlas_id": "BA-263",
+      "category": "information_limitation",
+      "target_property": "Proving positive upper density of genuine fourth-label hits (D⁻(ln 2; 4) < 1) from fresh Taylor prime anchors, the single-term dyadic row law, or a fixed finite menu of companion Machin/atanh lattices, or certifying π/ln 2 origin uniqueness from approximate interformula agreement.",
+      "statement": "Under fresh anchors and the entire single-term dyadic law (density δ > 239/2040), BA-260 translates realize all twelve off-diagonal (d(-G_i), b_n) digit pairs with equal asymptotic frequency 1/12 and zero diagonal mass (zero corrected hits) on proportional subwindows. While the four fixed companion lattices reject the published q = 243 BA-260 translate at row 1, an explicit translate on their shared rough grid passes all four companion lattice tests and all fresh Taylor anchors with zero corrected hits across 31 and 62 consecutive starts, extending to proportional subwindows of every sufficiently late ternary packet. Even against the adaptive coprime arctangent/atanh head F(P, t), relaxing exact signed equality to an approximate tolerance admits nonzero classes at error 1/(QD) and explicit cubic near-matches within 16^s q/(2(2q+1)^3) across a packet.",
+      "witness_or_bound": "12 off-diagonal pair counts 1100–1176 on 13,836 single-term rows at B_59049 (`phase57_w1_c1_log2_astra.py`); 31- and 62-start shared-grid zero-hit translates passing all 4 companion lattices (`phase57_w1_c2_log2_sol.py`); sharp tolerance 1 + 2⌊QDε⌋ (`phase57_w1_d2_pi_cofactors_astra.py`).",
+      "bypass_conditions": "Pair exact unwrapped numerator recovery (GF-508/GF-509) with a global distributional estimate showing positive-density diagonal visits on literal ln 2 or positive mean lag-h separation on unbounded prefixes of π.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-264",
+      "kind": "barrier",
+      "label": "Six guarded multi-start Euler controls passing doubled-prefix Padé congruences, alternating hits, and two-column continued-fraction reconstruction",
+      "registry_ids": [
+        "GF-510"
+      ],
+      "expansion_ids": [
+        "EA-02"
+      ],
+      "benchmarks": [
+        "BC-16"
+      ],
+      "atlas_id": "BA-264",
+      "category": "information_limitation",
+      "target_property": "Proving a subunit exceptional greedy-start share θ < 1 (raising Euler's leading discrepancy coefficient strictly above 1/(log b · log 2)) solely from doubled-prefix Padé congruences, alternating lag-1 hits, and abstract two-column continued-fraction reconstruction.",
+      "statement": "While GF-510 proves a Padé mod-6 ternary digit obstruction at position 2n for maximal 1-runs with 3^{2(n−H)} = o(n/log n) and bounds primitive ordinary continued-fraction row multiplicity by ≤ 3 across adjacent greedy chains in bases divisible by 2 or 3, BA-259 retains exceptional share → 1 even with exact two-column cofactor reconstruction, and six explicit guarded multi-start controls pass the full doubled-prefix congruence, alternating hits, two strict δ = 1/2 exceptions, and two-column reconstruction on their own continued fractions (adding 6–8 packing rows per tested edge).",
+      "witness_or_bound": "Six guarded controls adding 6, 7, 7, 8, 7, 7 packing rows per edge (`phase57_w2_ex_euler_disc_sol.py`); BA-259 share → 1 (`phase57_w1_d1_euler_astra.py`).",
+      "bypass_conditions": "Prove a frequency bound on literal Euler convergent-denominator matches restricting the exceptional greedy-start share to some θ < 1 (yielding leading coefficient 1/(log b · ((1 − θ) log(2 − δ) + θ log 2))).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-265",
+      "kind": "barrier",
+      "label": "Pure m = 1 aligned-word offset obstruction, universal carry-channel escape intersection, base-4 unbounded-horizon endpoints, and super-Farey evasion on BA-258's ξ",
+      "registry_ids": [
+        "GF-511"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04"
+      ],
+      "atlas_id": "BA-265",
+      "category": "transfer_counterexample",
+      "target_property": "Deducing a prescribed aligned base-b^k digit or native base-3 digit of x solely by combining GF-505's universal Farey multiplier recurrence with aligned-digit transfer or uncoupled local quadratic tests.",
+      "statement": "Even at m = 1, explicit 2^{ℵ₀} irrationals achieve strictly positive limiting frequency for every unaligned length-k base-b word while emitting zero occurrences of any prescribed aligned base-b^k digit u. For every base b ≥ 2, omitted digit d, and word w of length L, the reduced Farey range R_b(M_opt(b, L, w)) always meets the carry-escape set E_{b, d}(w) (so no carry-proof set P_{b, d}(w) can cover the entire reduced initial range, even though every finite reduced set admits a simultaneously carry-proof word such as 0211 on {1, 2, 4}). In base 4, aligned 11_4 and 22_4 in 3x (and 023, 111, 223, 311 in 6x) are carry-proof for K_4(0) yet have unbounded first-occurrence horizon via the endpoints 11/24 = 0.13(1)_4 and 43/48 = 0.32(1)_4. Finally, BA-258's outer-only control ξ = Σ 2·3^{−28·2^k} achieves a super-Farey recurrence bound 1 ≤ m(w) ≤ 3^L − 1 (nearly 3× tighter than GF-505) for every ternary word w while dodging every dyadic trigger forcing native 1.",
+      "witness_or_bound": "3-block base-4 templates omitting each u ∈ {00, 01, 10, 11}; 39/39 base-3 escape intersections; 6 base-4 unbounded-horizon words; super-Farey m(w) ≤ 3^L − 1 on ξ (`phase57_w1_w_neon.py`, 184,385 exact checks).",
+      "bypass_conditions": "Show that the genuine quadratic orbit of √2 or φ hits a carry-proof cylinder (`102`/`120` in 2x, `11` in 4x, or `111` in 8x) infinitely often, or couple Ridout's sublinear gaps with the global quadratic norm identity to rule out sparse escape multipliers.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-266",
+      "kind": "barrier",
+      "label": "Asymptotic fixed-weight, fixed-block (11B), aligned/translated-orbit Cesàro, and q ≥ −5 power-mean refutation at base-3 prime p = 23 beyond BA-261, plus zero flip-density caveat at D⁻ = 1/4",
+      "registry_ids": [
+        "GF-511"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-266",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving min_{0 ≤ k < 23} D⁻(x + k/23; 3) < 1/3 via any fixed-weight mean, fixed-block (11B) statistic, aligned/translated-orbit Cesàro or bounded-coboundary average, or fixed-weight power mean q ≥ −5, or inferring positive upper flip/doubled-1 density from D⁻(y; 3) < 1/2.",
+      "statement": "Across all 7,703 period-11 rationals a/(3^{11} − 1) ∈ [0, 1/23], exactly 7,700 have asymptotic arithmetic mean > 1/3 (peaking at x_* = 113/177146 with 353135/974303), and at x_{**} = 662/88573 the −5-power mean satisfies Σ_{k=0}^{22} D_k^{−5} < 23·3^5 = 5589 (M_{−5} ≈ 0.335449 > 1/3, while M_{−6} < 1/3 identically across all 7,703 rationals). By cyclic shift averaging and run-length-scaled block concatenation with an all-prefix coupling bound, every fixed weight w ∈ Δ_{22} and q ≥ −5 fails uniformly in B ≥ 1 on both x_{**} + j/23 and 2^{ℵ₀} irrationals (including Cesàro averages of M_{w,q} along aligned period-11 starts or individual translated orbits plus bounded coboundaries; reapplying k/23 at successive base-orbit starts with non-uniform weights, data-dependent weights, and indicator statistics lie outside this obstruction). Across all 7,703 period-11 rationals, max d_{(6)} = 323651/974303 < 1/3 < 332032/974303 = max d_{(7)}. Separately, concatenating (01)^s(21)^s gives D⁻(y; 3) = 1/4 < 1/2 while carry flips and digit 1 in 2y have upper density 0.",
+      "witness_or_bound": "x_* = 113/177146 (353135/974303), x_{**} = 662/88573 (M_{−5} > 1/3, min = 23869/88573 < 1/3), ord_6 = 323651/974303 < 1/3 < 332032/974303 = ord_7; (01)^s(21)^s control (`phase57_w1_w_neon.py`, 184,385 exact checks).",
+      "bypass_conditions": "At p = 23, use a criterion outside the obstructed class (such as data-dependent weights, nonlinear joint criteria isolating the bottom ≤ 7 translates, or power-mean exponents q ≤ −6); alternatively certify the open 1-block uniform average at p ∈ {17, 19}.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

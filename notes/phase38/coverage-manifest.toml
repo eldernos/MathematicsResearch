@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 685
+total = 691
 count_representation_synthesis = 182
-count_transfer_tool = 141
+count_transfer_tool = 142
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 185
+count_target_constant = 190
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3441,3 +3441,33 @@ reason = "Targets BC-08 (π) and BC-09 (ln 2): composite-J Lambert S₁/S₃ kno
 id = "GF-505"
 category = "transfer_tool"
 reason = "Lean 4 kernel-verified sharp all-base Farey word recurrence (M_opt(b, L) ≤ b^{L+1} − b − 1 < b^{L+1} for every b ≥ 2), universal Ping-Pong Farey Bridge asymptotic M_opt(b, L) ~ b^{L+1} across all bases including primes, exact binary catalog (M_opt(2, 6) = 89, code-0 through L = 8), sharp discrete T-point LeVeque–Jensen bound (p = 29 → D⁻ < 331/1000, p = 23 average refutation), and BA-261."
+
+[[entry]]
+id = "GF-506"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and quadratic irrationals: universal monic and dyadic-leading binary N^{1/10} overshoot (K₀ > 1/480), Lean 4 kernel-verified binary √(8/π) and base-4 (√(8/π) + 17/200)/√2 parity bounds (Phase57QuadraticFamily, 37 theorems), strict base-2^k leading improvements (2√(8/(7π)) base-4, 2√(12/(13π)) base-8, all k ≥ 2), and Candidate P v5 draft."
+
+[[entry]]
+id = "GF-507"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 (OB-02): Lean 4 kernel-verified every-cut [4/81, 1/2] √5 square-residue theorem, synchronized two-trit cap 2 and period-8 integral carry uniqueness, base-9 pair-count (27/34, 6/5, 3/2) and mod-3 anti-concentration, depth-≥ 20 sieve caps with bounded-gap controls (BA-262), and 8,180-cut Hail census."
+
+[[entry]]
+id = "GF-508"
+category = "target_constant"
+reason = "Targets BC-09 (ln 2): exact single-term dyadic row density δ > 239/2040, companion-lattice and adaptive coprime-head F_log unwrapped numerator recovery, exclusion of BA-260 and shared-grid translates (BA-263), and 3,280-row Hail dyadic certificate."
+
+[[entry]]
+id = "GF-509"
+category = "target_constant"
+reason = "Targets BC-08 (π): coprime-denominator rational arctangent head F(P, t) rejecting every nonzero BA-260 shift, fixed-series ≤ √n shift-class bound, single-slot BBP prime band 3n < p ≤ 4n with overlapping-lag criterion, and exact D₁₉₂(π; 16) ∈ (65397732, 65397733)·10⁻⁹."
+
+[[entry]]
+id = "GF-510"
+category = "target_constant"
+reason = "Targets BC-16 (e): Padé mod-6 doubled-shift ternary digit obstruction at position 2n, continued-fraction multiplicity cap ≤ 3 across adjacent greedy chains in bases divisible by 2 or 3, sharp conditional weighted discrepancy coefficient, and guarded multi-start controls (BA-264)."
+
+[[entry]]
+id = "GF-511"
+category = "transfer_tool"
+reason = "Lean 4 kernel-verified all-power-of-2 ternary carry-proof dichotomy (102/120 in 2x, 1^{2^{k−1}} in 2^k x for k ≥ 3, minimal 111 in 8x) and D⁻ < 1/2 carry-state/flip recurrence (Phase57TernaryCarry, 24 theorems), offset/carry-channel escape barriers (BA-265), scoped p = 23 fixed-weight/q ≥ −5 refutation (BA-266), sharp block-first ψ_T bounds at p ∈ {17, 19, 23, 29}, and Candidate R v1 Farey draft."

@@ -203,3 +203,5 @@ public import NormalityChecker.Phase54ArithmeticCertificates
 public import NormalityChecker.Phase55ClassicalRecurrence
 public import NormalityChecker.Phase56Quadratic2320
 public import NormalityChecker.Phase56ClassicalRecurrence
+public import NormalityChecker.Phase57QuadraticFamily
+public import NormalityChecker.Phase57TernaryCarry

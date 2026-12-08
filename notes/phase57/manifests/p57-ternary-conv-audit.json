@@ -1,0 +1,233 @@
+{
+  "checks": [
+    "Full square reconstruction from the convolution",
+    "floor and centered norm companion checks",
+    "genuine pass and diagnostic fail cuts",
+    "sparse and isolated-diagonal controls",
+    "exhaustive per-level tree census",
+    "strict source AST audit",
+    "competing writer rejected before database creation",
+    "database integrity and row hashes",
+    "byte-identical isolated replays",
+    "stored stage stream matched optimized offline stage regeneration"
+  ],
+  "claim_id": "p57-ternary-conv",
+  "command": "ssh hail; cd ~/NormalityRuns/phase57; nice -n 10 taskset -c 6 prlimit --as=1073741824 --fsize=134217728 --cpu=145 -- timeout --kill-after=5s 150s python3 -I -B manifests/phase57_hail_worker.py p57-ternary-conv run jobs/p57-ternary-conv --stages 4; repeat without --stages to resume",
+  "declared_results": [
+    "notes/phase57/manifests/p57-ternary-conv-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail, AMD Ryzen 7 7730U, 16 logical CPUs, Linux x86-64",
+    "software": [
+      {
+        "name": "Linux",
+        "version": "7.0.0-43-generic"
+      },
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "hail": {
+    "active_search_workers_at_close": 0,
+    "paused": {
+      "cursor": 4,
+      "total": 9
+    },
+    "row_stream_comparison": {
+      "sha256": "34fcc725fba0328ce36fc4989c47648a193884cf6ff7d2ac9f5b17d30ab1fbee",
+      "stage": "sqrt2"
+    },
+    "snapshot": {
+      "bytes": 17182720,
+      "integrity": "ok",
+      "mode": "0o444",
+      "path": "~/NormalityRuns/phase57/snapshots/p57-ternary-conv.sqlite",
+      "sha256": "ab5233c72350a331bd4de2e83aed3f25aea1d7e8026416b9b7d0755096604397"
+    },
+    "timings": {
+      "first": {
+        "affinity_cpu": 6,
+        "elapsed_ns": 7722179433,
+        "ended_epoch_ns": 1796724336402620508,
+        "exit_status": 0,
+        "max_rss_kib": 79612,
+        "started_epoch_ns": 1796724328680441075,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8aedefa8e5ce809f48bffcb44c48a30c31c67c9489ff93c00096002f8126fdfa"
+      },
+      "lock": {
+        "affinity_cpu": 6,
+        "elapsed_ns": 262515050,
+        "ended_epoch_ns": 1796724328672177898,
+        "exit_status": 1,
+        "max_rss_kib": 34064,
+        "started_epoch_ns": 1796724328409662848,
+        "stderr_sha256": "f5172d4d69061894a901b5c07d370a3ed67fd7a8587e52aa667ade8b2935319d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "optimized": {
+        "affinity_cpu": 6,
+        "elapsed_ns": 3167646015,
+        "ended_epoch_ns": 1796724347046239036,
+        "exit_status": 0,
+        "max_rss_kib": 77656,
+        "started_epoch_ns": 1796724343878593021,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cbdc40939d152cdcb90069c8e45e4e78d92ed1ca2382b7cfb68da37e4d3bd609"
+      },
+      "plain": {
+        "affinity_cpu": 6,
+        "elapsed_ns": 4654840646,
+        "ended_epoch_ns": 1796724343874073718,
+        "exit_status": 0,
+        "max_rss_kib": 78700,
+        "started_epoch_ns": 1796724339219233072,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cbdc40939d152cdcb90069c8e45e4e78d92ed1ca2382b7cfb68da37e4d3bd609"
+      },
+      "resume": {
+        "affinity_cpu": 6,
+        "elapsed_ns": 1374987286,
+        "ended_epoch_ns": 1796724337958523233,
+        "exit_status": 0,
+        "max_rss_kib": 37480,
+        "started_epoch_ns": 1796724336583535947,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "881b8550678b0d7781d42d0a4bda68c623da229ff965532ce984ff469c8065f7"
+      }
+    }
+  },
+  "input_artifacts": [
+    {
+      "path": "scripts/phase57_hail_log.py",
+      "sha256": "2ddd28449f8dc87ac3f2ea2c831ce1c478de8f640ccefe907f91856e2d2e5bbf",
+      "sha256_after": "2ddd28449f8dc87ac3f2ea2c831ce1c478de8f640ccefe907f91856e2d2e5bbf"
+    },
+    {
+      "path": "scripts/phase57_hail_ternary.py",
+      "sha256": "a07e980be7e1387a76d84d5b25d2484d27a348d72e9065b8e5b539cb303bba2c",
+      "sha256_after": "a07e980be7e1387a76d84d5b25d2484d27a348d72e9065b8e5b539cb303bba2c"
+    },
+    {
+      "path": "scripts/phase57_hail_worker.py",
+      "sha256": "9abd906f3a3b6205df337d66d43a3548e47f7995d04d1584951fcc8a7ae61d4a",
+      "sha256_after": "9abd906f3a3b6205df337d66d43a3548e47f7995d04d1584951fcc8a7ae61d4a"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Census all cuts on four quadratic roots and all admitted nodes of each fixed-depth outer-digit tree.",
+    "bounds": {
+      "anchored_tree_depth": 16,
+      "anchored_tree_run_caps": [
+        0,
+        2,
+        4
+      ],
+      "anchored_tree_starts": [
+        14,
+        18,
+        32,
+        128
+      ],
+      "cut_limits": [
+        4,
+        2048
+      ],
+      "lifted_w_arcs_percent": {
+        "sqrt5": [
+          [
+            50,
+            54
+          ],
+          [
+            96,
+            99
+          ]
+        ],
+        "sqrt8": [
+          [
+            65,
+            85
+          ],
+          [
+            104,
+            124
+          ]
+        ]
+      },
+      "root_arcs_percent": {
+        "phi": [
+          52,
+          73
+        ],
+        "sqrt2": [
+          39,
+          67
+        ],
+        "sqrt5": [
+          5,
+          45
+        ],
+        "sqrt8": [
+          1,
+          11
+        ]
+      }
+    },
+    "coefficient_domain": "integers and exact rational intervals",
+    "conventions": "Trits start at position 1. Each root uses its own arc. The shared square-residue arc is counted as a diagnostic on the other three roots.",
+    "inputs": [
+      "phase57_hail_log.py",
+      "phase57_hail_ternary.py",
+      "phase57_hail_worker.py"
+    ],
+    "non_claims": [
+      "No infinite recurrence or limiting digit density follows from a bounded census.",
+      "Symbolic tree survivors need not satisfy the quadratic equation. The imposed constant run caps are finite search parameters."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase57/manifests/p57-ternary-conv-results.json",
+      "sha256": "99c16d48f8bbea4ba73c6dd7afcc64a8ae729ed933b02a692bcb4fa71d50035a"
+    }
+  ],
+  "randomness": {
+    "used": false
+  },
+  "repository": {
+    "branch": "research/phase-57-classical-digit-distribution",
+    "commit": "4b81542ecccd4a93427e3f1e45fbecca6b431c0b",
+    "dirty": true
+  },
+  "residual_risks": [
+    "No infinite recurrence or limiting digit density follows from a bounded census.",
+    "Symbolic tree survivors need not satisfy the quadratic equation. The imposed constant run caps are finite search parameters."
+  ],
+  "result": "Named genuine arc visits and norm flags are reproduced. Every tested depth-16 avoidance tree still has survivors.",
+  "run": {
+    "exact_compute_elapsed_ns": 9097166719,
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": 145,
+      "max_cores": 1,
+      "max_file_bytes": 134217728,
+      "max_threads": 1,
+      "memory_bytes": 1073741824,
+      "nice": 10,
+      "sqlite_bytes": 67108864,
+      "wall_seconds": 150
+    },
+    "runtime_seconds": 10,
+    "started_at": "2026-12-08T10:05:28Z",
+    "status": "completed"
+  },
+  "schema_version": 2
+}

@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3526 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3589 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 802 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 865 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5542,6 +5542,83 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase56Quadratic2320.finite_additive_two_basis_23_20_unconditional`](../NormalityChecker/Phase56Quadratic2320.lean#L2232) [GF-500](results.md#gf-500) | The finite two-basis bound needs only the covering hypothesis. |
 | [`Phase56Quadratic2320.sqrt_two_binary_digits_strict_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2238) [GF-500](results.md#gf-500) | Either greedy binary digit of √2 satisfies the strict bound given dyadic Ridout. |
 | [`Phase56Quadratic2320.golden_ratio_binary_digits_strict_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2244) [GF-500](results.md#gf-500) | Either greedy binary digit of the golden ratio satisfies the strict bound given dyadic Ridout. |
+
+### Phase57QuadraticFamily
+
+[`NormalityChecker/Phase57QuadraticFamily.lean`](../NormalityChecker/Phase57QuadraticFamily.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase57QuadraticFamily.root_translate_positive`](../NormalityChecker/Phase57QuadraticFamily.lean#L70) [GF-506](results.md#gf-506) | Translate the larger irrational root to its fractional part. |
+| [`Phase57QuadraticFamily.trace_fract`](../NormalityChecker/Phase57QuadraticFamily.lean#L119) [GF-506](results.md#gf-506) | Complementary fractional parts for irrational real numbers of integral trace. |
+| [`Phase57QuadraticFamily.trace_digit_complement`](../NormalityChecker/Phase57QuadraticFamily.lean#L134) [GF-506](results.md#gf-506) | The two greedy radix digits add to the largest digit at every position. |
+| [`Phase57QuadraticFamily.positiveCarry_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L184) [GF-506](results.md#gf-506) | The actual integer carries of the positive orientation lie between one and the one count plus `B + 2`, including at the initial cut. |
+| [`Phase57QuadraticFamily.interval_carry_stability`](../NormalityChecker/Phase57QuadraticFamily.lean#L302) [GF-506](results.md#gf-506) | Interval stability for positive carries. |
+| [`Phase57QuadraticFamily.pairMass_le_abel_envelope`](../NormalityChecker/Phase57QuadraticFamily.lean#L521) [GF-506](results.md#gf-506) | Finite convolution bound for a common additive error in the square-root envelope. |
+| [`Phase57QuadraticFamily.pairDefect_le_envelope`](../NormalityChecker/Phase57QuadraticFamily.lean#L549) [GF-506](results.md#gf-506) | The positive quadratic's initial interval defect under a finite upper envelope. |
+| [`Phase57QuadraticFamily.overshootConstant_gt_one_over_480`](../NormalityChecker/Phase57QuadraticFamily.lean#L587) [GF-506](results.md#gf-506) | The exact overshoot constant in the paper proof exceeds the stated rational threshold. |
+| [`Phase57QuadraticFamily.quad_ones_leading_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L619) [GF-506](results.md#gf-506) | Unconditional square-root lower bound on the binary limsup of the positive orientation. |
+| [`Phase57QuadraticFamily.defect_from_overshoot_envelope`](../NormalityChecker/Phase57QuadraticFamily.lean#L688) [GF-506](results.md#gf-506) | A putative eventual binary upper envelope forces saturation, with the leading defect coefficient and an explicit square-root error. |
+| [`Phase57QuadraticFamily.quad_ones_excess_of_saturation_endpoint`](../NormalityChecker/Phase57QuadraticFamily.lean#L756) [GF-506](results.md#gf-506) | The analytic endpoint estimate implies the full overshoot for a normalized root. |
+| [`Phase57QuadraticFamily.binaryOnes_eq_one_count`](../NormalityChecker/Phase57QuadraticFamily.lean#L803) [GF-506](results.md#gf-506) | The one-indexed coefficient sum is the greedy count of binary ones. |
+| [`Phase57QuadraticFamily.monic_binary_leading_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L839) [GF-506](results.md#gf-506) | The normalized theorem applies at every irrational larger monic root, including when the root or the trace is negative. |
+| [`Phase57QuadraticFamily.monic_binary_excess_of_saturation_endpoint`](../NormalityChecker/Phase57QuadraticFamily.lean#L859) [GF-506](results.md#gf-506) | Monic larger-root ones and smaller-root zeros have the same excess witnesses, given the analytic saturation endpoint for the larger root. |
+| [`Phase57QuadraticFamily.nonmaxCount_eq_nonzeroCount_neg`](../NormalityChecker/Phase57QuadraticFamily.lean#L887) [GF-506](results.md#gf-506) | Exact complement identity for aligned digit counts in any radix. |
+| [`Phase57QuadraticFamily.aligned_one_count_le`](../NormalityChecker/Phase57QuadraticFamily.lean#L946) [GF-506](results.md#gf-506) | A nonzero aligned radix-`2^k` digit accounts for at most `k` binary ones. |
+| [`Phase57QuadraticFamily.binary_excess_at_multiples`](../NormalityChecker/Phase57QuadraticFamily.lean#L971) [GF-506](results.md#gf-506) | Padding by fewer than `k` bits preserves every strict binary excess coefficient. |
+| [`Phase57QuadraticFamily.aligned_excess_of_binary_excess`](../NormalityChecker/Phase57QuadraticFamily.lean#L1020) [GF-506](results.md#gf-506) | Exact `k^(-9/10)` transfer of the binary overshoot to nonzero aligned digits. |
+| [`Phase57QuadraticFamily.aligned_nonmax_excess_of_binary_excess`](../NormalityChecker/Phase57QuadraticFamily.lean#L1048) [GF-506](results.md#gf-506) | The aligned excess for departures from the maximal digit follows from the excess at the negation of the original argument. |
+| [`Phase57QuadraticFamily.base4_parity_defect`](../NormalityChecker/Phase57QuadraticFamily.lean#L1352) [GF-506](results.md#gf-506) | The finite modulo-four argument constrains how many pairs of adjacent binary ones can share a base-four digit. |
+| [`Phase57QuadraticFamily.monic_base4_nonzero_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1576) [GF-506](results.md#gf-506) | The larger root attains a base-four leading coefficient strictly above `(leadingConstant + 1/12) / sqrt 2`. |
+| [`Phase57QuadraticFamily.monic_base4_nonmax_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1585) [GF-506](results.md#gf-506) | The same strict base-four lead holds for departures from 3 of the smaller root. |
+| [`Phase57QuadraticFamily.binary_count_dyadic_shift`](../NormalityChecker/Phase57QuadraticFamily.lean#L1602) [GF-506](results.md#gf-506) | Multiplication by a power of two drops exactly that many initial binary digits. |
+| [`Phase57QuadraticFamily.defect_dyadic_shift`](../NormalityChecker/Phase57QuadraticFamily.lean#L1661) [GF-506](results.md#gf-506) | Deleting a dyadic prefix costs at most the initial reference mass and the ordered pairs involving one of the deleted bits. |
+| [`Phase57QuadraticFamily.dyadic_binary_leading_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1765) [GF-506](results.md#gf-506) | Binary square-root witnesses for both roots with power-of-two leading coefficient. |
+| [`Phase57QuadraticFamily.dyadic_binary_excess_of_saturation_endpoint`](../NormalityChecker/Phase57QuadraticFamily.lean#L1796) [GF-506](results.md#gf-506) | Binary excess for the power-of-two leading coefficient case, conditional only on the endpoint for the scaled monic orientation. |
+| [`Phase57QuadraticFamily.dyadic_base4_nonzero_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1902) [GF-506](results.md#gf-506) | The base-four leading improvement survives a dyadic prefix, including odd prefix lengths which alter the alignment of all subsequent pairs. |
+| [`Phase57QuadraticFamily.dyadic_base4_nonmax_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1914) [GF-506](results.md#gf-506) | The base-four improvement for departures from 3 of a smaller root with power-of-two leading coefficient. |
+| [`Phase57QuadraticFamily.quadratic_vieta`](../NormalityChecker/Phase57QuadraticFamily.lean#L1933) [GF-506](results.md#gf-506) | Ordered real roots of the indicated quadratic satisfy its Vieta identities. |
+| [`Phase57QuadraticFamily.irrational_of_irreducible_monic_quadratic`](../NormalityChecker/Phase57QuadraticFamily.lean#L1942) [GF-506](results.md#gf-506) | A real root of a monic integer quadratic irreducible over the rationals is irrational. |
+| [`Phase57QuadraticFamily.base4_coefficient_strict`](../NormalityChecker/Phase57QuadraticFamily.lean#L1981) [GF-506](results.md#gf-506) | The explicit base-four increment is strictly greater than the required (1/12). |
+| [`Phase57QuadraticFamily.irreducible_monic_quadratic_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L1987) [GF-506](results.md#gf-506) | Leading bounds for an irreducible monic quadratic specified by its real root equations. |
+| [`Phase57QuadraticFamily.dyadic_quadratic_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2000) [GF-506](results.md#gf-506) | Leading bounds for an irrational quadratic pair with leading coefficient `2^r`. |
+| [`Phase57QuadraticFamily.sqrt_nonsquare_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2010) [GF-506](results.md#gf-506) | Every nonsquare natural radicand gives the unconditional binary and base-four bounds. |
+| [`Phase57QuadraticFamily.concrete_radical_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2028) [GF-506](results.md#gf-506) | The radical examples include the nonsquarefree radicands 8 and 12. |
+| [`Phase57QuadraticFamily.golden_ratio_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2051) [GF-506](results.md#gf-506) | The golden ratio and its conjugate. |
+| [`Phase57QuadraticFamily.negative_trace_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2058) [GF-506](results.md#gf-506) | Both roots of `X^2 + 11 X + 29` are negative and have the stated digit bounds. |
+
+### Phase57TernaryCarry
+
+[`NormalityChecker/Phase57TernaryCarry.lean`](../NormalityChecker/Phase57TernaryCarry.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase57TernaryCarry.ternary_double_102_forces_perm`](../NormalityChecker/Phase57TernaryCarry.lean#L53) [GF-511](results.md#gf-511) | A doubled `102` is aligned with `012` or `201` in the original expansion. |
+| [`Phase57TernaryCarry.ternary_double_120_forces_perm`](../NormalityChecker/Phase57TernaryCarry.lean#L67) [GF-511](results.md#gf-511) | A doubled `120` is aligned with `021` or `210` in the original expansion. |
+| [`Phase57TernaryCarry.ternary_double_perm_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L81) [GF-511](results.md#gf-511) | Either doubled trigger forces each digit somewhere in the aligned three places. |
+| [`Phase57TernaryCarry.ternary_double_perm_count`](../NormalityChecker/Phase57TernaryCarry.lean#L107) [GF-511](results.md#gf-511) | The two kinds of triggers contribute disjoint windows to each original digit count. |
+| [`Phase57TernaryCarry.ternary_perm_count_goldenRatio`](../NormalityChecker/Phase57TernaryCarry.lean#L177) [GF-511](results.md#gf-511) | Disjoint-window count for the golden ratio and its √5 companion. |
+| [`Phase57TernaryCarry.ternary_perm_count_sqrt_two`](../NormalityChecker/Phase57TernaryCarry.lean#L183) [GF-511](results.md#gf-511) | Disjoint-window count for √2 and its √8 companion. |
+| [`Phase57TernaryCarry.orderOf_three_dyadic`](../NormalityChecker/Phase57TernaryCarry.lean#L264) [GF-511](results.md#gf-511) | The multiplicative order of 3 modulo `2^(k+1)` is `2^(k-1)`. |
+| [`Phase57TernaryCarry.ternary_dyadic_cosets`](../NormalityChecker/Phase57TernaryCarry.lean#L345) [GF-511](results.md#gf-511) | The orbit of an odd residue is exactly its class: `1,3 mod 8` or `5,7 mod 8`. |
+| [`Phase57TernaryCarry.ternary_dyadic_cosets_meet_thirds`](../NormalityChecker/Phase57TernaryCarry.lean#L360) [GF-511](results.md#gf-511) | For each odd residue class modulo 8 grouped as above, every open third contains a member. |
+| [`Phase57TernaryCarry.ternary_pow2_ones_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L400) [GF-511](results.md#gf-511) | A word of `2^(k-1)` ones in `2^k*x` forces every digit in the aligned window of `x`. |
+| [`Phase57TernaryCarry.ternary_eight_1111_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L471) [GF-511](results.md#gf-511) | The `k = 3` case: `1111` in `8*x` forces every digit in the aligned four places. |
+| [`Phase57TernaryCarry.ternary_eight_1111_witness`](../NormalityChecker/Phase57TernaryCarry.lean#L478) [GF-511](results.md#gf-511) | The `1111` trigger really occurs, for example at the first digit of `8*(1/16)`. |
+| [`Phase57TernaryCarry.ternary_eight_111_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L489) [GF-511](results.md#gf-511) | In `8*x` already the shorter word `111` forces all three digits in `x` within five places. |
+| [`Phase57TernaryCarry.ternary_eight_11_counterexample`](../NormalityChecker/Phase57TernaryCarry.lean#L523) [GF-511](results.md#gf-511) | `11` does not force the full alphabet in `8*x`: the native expansion `0.2002₃` has no digit 1 anywhere. |
+| [`Phase57TernaryCarry.ternary_1111_full_alphabet_goldenRatio`](../NormalityChecker/Phase57TernaryCarry.lean#L574) [GF-511](results.md#gf-511) | A `1111` in the √5 companion forces all aligned digits in the golden ratio. |
+| [`Phase57TernaryCarry.ternary_1111_full_alphabet_sqrt_two`](../NormalityChecker/Phase57TernaryCarry.lean#L580) [GF-511](results.md#gf-511) | A `1111` in √128 forces all aligned digits in √2. |
+| [`Phase57TernaryCarry.ternary_111_full_alphabet_goldenRatio`](../NormalityChecker/Phase57TernaryCarry.lean#L585) [GF-511](results.md#gf-511) | A `111` in the √5 companion forces all three digits in the five-place window of the golden ratio. |
+| [`Phase57TernaryCarry.ternary_111_full_alphabet_sqrt_two`](../NormalityChecker/Phase57TernaryCarry.lean#L591) [GF-511](results.md#gf-511) | A `111` in √128 forces all three digits in the five-place window of √2. |
+| [`Phase57TernaryCarry.ternary_1111_goldenRatio_witness`](../NormalityChecker/Phase57TernaryCarry.lean#L602) [GF-511](results.md#gf-511) | An occurrence in a genuine quadratic companion, at start `n = 2`. |
+| [`Phase57TernaryCarry.ternary_sqrt_five_square_residue`](../NormalityChecker/Phase57TernaryCarry.lean#L624) [GF-507](results.md#gf-507) | At any cut `m ≥ 4`, the closed residue interval `[4/81, 1/2]` forces a middle digit in the next two places. |
+| [`Phase57TernaryCarry.ternary_sqrt_five_square_residue_at_eight`](../NormalityChecker/Phase57TernaryCarry.lean#L731) [GF-507](results.md#gf-507) | A genuine cut in the interval, with the first following digit equal to 2. |
+| [`Phase57TernaryCarry.ternary_doubleCarry_half_iff`](../NormalityChecker/Phase57TernaryCarry.lean#L756) [GF-511](results.md#gf-511) | In the terminating convention, equality at `1/2` belongs to carry state 1. |
+| [`Phase57TernaryCarry.ternary_recurrence_of_half_visits`](../NormalityChecker/Phase57TernaryCarry.lean#L779) [GF-511](results.md#gf-511) | Infinite visits to both halves force both flip directions, both original outer digits, and the doubled middle digit to recur at arbitrarily late positions. |
+| [`Phase57TernaryCarry.ternary_carry_state_density`](../NormalityChecker/Phase57TernaryCarry.lean#L819) [GF-511](results.md#gf-511) | A fixed discrepancy bound on arbitrarily long prefixes gives each carry state upper visiting density at least `1/2 - θ`. |
+| [`Phase57TernaryCarry.ternary_carry_state_density_of_disc_lt_half`](../NormalityChecker/Phase57TernaryCarry.lean#L857) [GF-511](results.md#gf-511) | A lower limiting extreme discrepancy strictly below `1/2` gives positive upper visiting density for each carry state. |
+| [`Phase57TernaryCarry.ternary_outer_recurrence_of_disc_lt_half`](../NormalityChecker/Phase57TernaryCarry.lean#L872) [GF-511](results.md#gf-511) | Below the half-circle discrepancy threshold both flips recur, so 0 and 2 recur in `y`, and 1 recurs in its double. |
 
 ### PositivePowerRadix
 

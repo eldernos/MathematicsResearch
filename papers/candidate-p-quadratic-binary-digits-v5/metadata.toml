@@ -1,0 +1,46 @@
+id = "candidate-p-quadratic-binary-digits"
+title = "Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers"
+short_title = "Quadratic binary digit counts"
+version = "5.0"
+status = "unreleased candidate"
+date = 2026-12-08
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11A63"
+msc_secondary = ["11K16", "11J68", "11J87", "11B13"]
+keywords = ["binary expansion", "algebraic numbers", "digit counts", "Ridout theorem", "restricted sumset", "convolution powers", "Fourier certificate", "Lean 4"]
+registry_ids = ["GF-466", "GF-467", "GF-461"]
+barrier_ids = ["BA-230", "BA-231"]
+supersedes = "candidate-p-quadratic-binary-digits-v4"
+lean_commit = "Wave II Hail checkout based on 6feb54b15bc84bd15a0b4faca36d0ae255abe6eb; exact source identified by digest"
+lean_module = "NormalityChecker.Phase56Quadratic2320; NormalityChecker.Phase57QuadraticFamily; NormalityChecker.Phase57TernaryCarry"
+lean_source_sha256 = "d30eb628d39b0c167b31728ce33dca26f1ebf4fa6845ee1222dbfd8da55c9f1f"
+lean_source_sha256_phase57_family = "16e3d58f0fbded06d0b3b3c3a1df2388a90f9fea86ddcb17437ac6060ba75d69"
+lean_source_sha256_phase57_ternary = "52a4d05125f5683adb93ce9e73b1c4d7909f81b1242c6fbef9cc03b0396dc144"
+abstract = """
+For either bit of sqrt(2) and the golden ratio, Lean verifies the eventual strict normalized threshold sqrt(23/10), with RidoutDyadic as sole arithmetic hypothesis. For every monic and every power-of-two-leading real irreducible quadratic, Lean verifies with no external input the binary limsup sqrt(8/pi) for the ones of the larger root and the zeros of the smaller root, and a base-four bound (sqrt(8/pi)+17/200)/sqrt(2). A paper proof with no external input gives an N^(1/10) overshoot above sqrt(8N/pi) for the same family, with a checked Lean reduction to one analytic endpoint, aligned base-2^k grouping, and empty-run base-four and base-eight coefficients 2 sqrt(8/(7 pi)) and 2 sqrt(12/(13 pi)). The paper also gives all-base discrepancy bounds for algebraic irrationals, ternary Lean implications and two-cut square-residue exclusions for four ternary roots. The 435-leaf convolution mass certificate gives a stronger strict liminf for both digits of every real quadratic algebraic integer, using Ridout."""
+
+[evidence]
+atomic = "Kernel-verified. The 23/20 atomic interval and midpoint exclusions use zero external inputs. Standalone kernel replay covered all 19 public theorems of the module."
+binary_counts = "Kernel-verified under RidoutDyadic at the named root. Lean-supported paper proof with Ridout as External input for the unconditional actual-digit application."
+mass = "Paper proof with Finite certificate. The 435-leaf threshold is 585561/500000. With Ridout the strict liminf for both bits exceeds sqrt(585561)/500."
+higher_degree = "Paper proof with Finite certificate. beta_3 > 289/250, beta_4 >= beta_2 and beta_h > 227/200 for each h >= 5. The infimum for h >= 5 is at least 227/200."
+overshoot = "Paper proof. Unconditional, zero external inputs. Positive carries give the N^(1/10) overshoot for the ones of the larger root and the zeros of the smaller root of every monic and every power-of-two-leading real irreducible quadratic. Lean checks the reduction to the named predicate SaturationEndpoint."
+family = "Kernel-verified, zero external inputs. Phase57QuadraticFamily (37 public theorems): binary limsup sqrt(8/pi) for the ones of x and the zeros of x', and the base-four bound (sqrt(8/pi)+17/200)/sqrt(2), for every monic and every power-of-two-leading real irrational quadratic."
+radix = "Paper proof, zero external inputs. Aligned grouping K_0 k^(-9/10); empty-run coefficients 2 sqrt(K_{k,L}/pi) with K_{k,2} = 8k/(k^2+6k-1) > 2/k, 2 sqrt(8/(7 pi)) in base four and 2 sqrt(12/(13 pi)) in base eight."
+ternary_lean = "Kernel-verified, zero external inputs. Phase57TernaryCarry (26 public theorems): 102/120 permutation transfers, all-power-of-two full-alphabet theorem with 111 in 8x, every-cut [4/81,1/2] sqrt(5) square-residue theorem. The antecedents are not known to recur."
+dubickas = "Only the limsup sqrt(8/pi) statement was confirmed from the publisher abstract. The theorem number, page and eventual bound sqrt(2N)-2 await verification against the full text."
+packing = "Conditional · Paper proof with Finite certificate. The 9/100 interval-density hypothesis concerns distinct deficient columns along a liminf subsequence."
+discrepancy = "Paper proof with External input. Ridout gives divergence for each integer base. Bugeaud–Evertse Corollary 5.2 gives the quantitative 5/2-power logarithmic bound."
+saturation = "Conditional · Paper proof. Sublinear absolute ordered-pair defect implies density-one holes in the two positive orientations."
+ternary = "Paper proof for the carry identity. Paper proof with Finite certificate for four-root two-cut suffix exclusions, the two-trit cap and the period-eight carry. Conditional base-nine coefficient 27/34. OB-02 remains Open."
+priority = "Open. Independent human specialist review and primary-text library checks are outstanding."
+verification = "VERIFICATION.md"
+registered = false
+submitted = false
+[ai_disclosure]
+author_role = "The repository owner directs the project and is responsible for the manuscript."
+candidate_use = "AI assisted with drafting, mathematical research, computation and cross-provider review."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."
