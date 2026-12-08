@@ -4,7 +4,8 @@
 - **Base receipt SHA:** `12f22054afed354b832fb07b5944111a8ea523c9` (`origin/research/phase-55-classical-recurrence-and-discrepancy`)
 - **Base verified math SHA:** `6feb54b15bc84bd15a0b4faca36d0ae255abe6eb` (tree `55f533c64cd5e9c3b0dc9d0a72fb25b12782eb3f`)
 - **Main branch (untouched):** `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`
-- **Current wave:** Waves I–III 100% complete & cross-provider audited (14/14 lanes accepted after targeted repairs; 0 open findings); Wave IV repository integration complete; running Hail index/portal regeneration and full release gate.
+- **Verified research commit SHA:** `b7123b76723c036204ee905e2da5aa63d40df88f` (tree `420eba6ba0a61375e334984eca0d5aa0a34910d7`)
+- **Current wave:** **COMPLETE & VERIFIED** — Waves I–IV 100% complete; full Hail release gate passed (`verify.sh` `365/365` PASS in `1,053 s`, standalone `leanchecker` exit `0` on both `Phase56Quadratic2320` in `143 s` and `Phase56ClassicalRecurrence` in `6 s`, all 13 dual-mode Python/Hail replays byte-identical exit `0`, `paired-log` control exact match, all strict validators passed, `ACTIVE_PHASE56_HAIL_JOBS=0`, `FINAL_PORCELAIN=0`). See [`notes/phase56/verification.md`](verification.md).
 
 ## Completed & Audited Ledger
 
