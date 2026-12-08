@@ -4,7 +4,7 @@
 - **Base receipt SHA:** `4b81542ecccd4a93427e3f1e45fbecca6b431c0b` (`origin/research/phase-56-classical-digit-recurrence`)
 - **Base verified math SHA:** `b7123b76723c036204ee905e2da5aa63d40df88f` (tree `420eba6ba0a61375e334984eca0d5aa0a34910d7`)
 - **Main branch (untouched):** `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`
-- **Current wave:** **Wave IV — Repository Integration & Full Hail Release Gate** (15/15 Wave I–II lanes + 2/2 Lean 4 modules + 2/2 internal manuscripts completed & cross-provider audited with 0 open Critical/Major/Minor findings)
+- **Current wave:** **COMPLETE — Full Hail Release Gate PASSED on `bc6fae863988909e7295fdf04cbf49833ffeab71` (tree `db169fc652bccbe96d647547dd18d175631e9c6e`)**
 
 ## Wave I Completed & Cross-Provider Audited Ledger (10/10 Accepted)
 
@@ -32,7 +32,6 @@
 | `W3-Lean-Ternary` | `Sol` (`xhigh`) | `NormalityChecker/Phase57TernaryCarry.lean` (**`26` public theorems**, zero external inputs, standard axioms only, `leanchecker` exit `0`) — `102`/`120` permutation counts, all-dyadic $1^{2^{k-1}}$ & minimal `111` in `8x` (horizon 5), every-cut `[4/81, 1/2]` $\sqrt{5}$ theorem ($m \ge 4$, witness `m = 8`), and $D^- < 1/2$ carry-state/flip recurrence | `R3-Lean-Ternary-Grok` **Accept** (0 findings) |
 | `W3-CandidateP-v5` | Coordinator | `papers/candidate-p-quadratic-binary-digits-v5/` (`paper.pdf` 33 pp., 0 warnings, 0 boxes; `independent_check.py` replayed cleanly on Hail) | Verified on Hail |
 
-## Wave IV Integration Status
-- Registered `GF-506`–`GF-511` (`691` total), `BA-262`–`BA-266` (`266` total), wired all `63` new Lean theorems into `NormalityChecker.lean`, `Audit.lean`, and `docs/data/topics.toml`, updated `occurrence-benchmarks.toml`, `docs/research-frontier.md`, `docs/research-coordination.md`, `README.md`, `notes/phase38/{coverage-manifest.toml,representation-graph.json}`, and `scripts/phase38_validate_inventory.py`.
-- Local fast checks (`phase29_constraint_synthesis.py`, `phase38_validate_inventory.py`, `occurrence_benchmarks.py check`, `papers/check_release.py`) all PASS (`0` errors).
-- Next: pre-gen research commit $\to$ Hail generated-artifacts refresh (`lake build`, `readme_theorems.lean`, `figures/build.py`, `portal.py build`) $\to$ amend research commit $\to$ full Hail release gate $\to$ receipt commit & push to `origin`.
+## Wave IV Final Verification Status
+- Registered `GF-506`–`GF-511` (`691` total), `BA-262`–`BA-266` (`266` total), wired all `63` new Lean 4 theorems (`3,589` total named public theorems/lemmas) into `NormalityChecker.lean`, `Audit.lean`, and `docs/data/topics.toml`, refreshed generated declarations, figures, and portal on Hail, and verified the immutable research commit `bc6fae863988909e7295fdf04cbf49833ffeab71` (tree `db169fc652bccbe96d647547dd18d175631e9c6e`).
+- **Full Hail Release Gate (`notes/phase57/verification.md`):** `VERIFY_JOBS=6 bash scripts/verify.sh` **PASS (`368/368`, `Fallback: no`)**, standalone `leanchecker` exit `0` on both Phase 57 modules, `12/12` Phase 57 verifiers + `2/2` Hail search replays byte-identical in `-I -B` vs `-I -B -O`, `portal.py check --strict`, `occurrence_benchmarks.py check`, `phase29_constraint_synthesis.py`, `phase38_validate_inventory.py`, `papers/check_release.py`, `test_site.py` (`78` tests, `0` private leaks), `0` active Hail search jobs, `FINAL_PORCELAIN=0`.
