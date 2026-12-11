@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 703
+total = 709
 count_representation_synthesis = 182
-count_transfer_tool = 144
+count_transfer_tool = 145
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 200
+count_target_constant = 205
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3531,3 +3531,33 @@ reason = "Targets BC-16 (e), BC-08 (π), BC-09 (ln 2): Euler ≤ 1/3 exceptional
 id = "GF-523"
 category = "transfer_tool"
 reason = "Universal inner/outer gap-horizon dichotomy & effective one-sided density bridge, complete base-4 atlas (30 global gaps, 14,400-cell zero-gap trichotomy, unique length-6 9x triggers 111110/222223), universal period-2 p | (b + 1) carry-proof law (decimal 11x length-19 trigger, BA-276), and macro quadratic-residue bands."
+
+[[entry]]
+id = "GF-524"
+category = "target_constant"
+reason = "Targets BC-08 (π) and BC-09 (ln 2): all-radix discrepancy gap divergence N(1 - D_N(x; b))/(log N)^2 -> +infinity for ln 2, π, and rational-affine classes in every base b >= 2 (Phase60AllRadixDiscrepancy, 34 Lean 4 theorems + pinned external replays), superlogarithmic/proportional-window counts, and base-4 4/17 folded-lag wait."
+
+[[entry]]
+id = "GF-525"
+category = "target_constant"
+reason = "Targets BC-09 (ln 2, OB-12): kernel-verified 9-shift covering lemma (Phase60Bridges, sharp = 2), common-grid word resolution & Krisman-free backward Taylor recovery on B_q, 4/17 clearance 7/408 & Z/27 pair bound, shifted raw-bias/entropy discrepancy gaps, and smooth-normal Cantor control (BA-277)."
+
+[[entry]]
+id = "GF-526"
+category = "target_constant"
+reason = "Targets BC-04 (φ, OB-02): kernel-verified coupled (φ, √5) wide-band ternary parity equivalence (Phase60Bridges, >30.352% forcing target), uniform 3^{o(n)} two-cut paired-norm gcd via 3-variable lift surface elimination, impossibility of simultaneous eventual omission of any shared trit, and irrational symbolic avoiding control (BA-280)."
+
+[[entry]]
+id = "GF-527"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and non-monic quadratics: floor-gcd Subspace audit, Clokie/Rivoal/Kaneko (2010, 2012) primary-text classification, contiguous reflected zero-carry lemma (R - m_1 <= 3), single-gap bootstrap (N^{121/225}), and N^{3/4} modular-rounding obstruction refuting Eq. (5) beyond BA-274 (BA-279)."
+
+[[entry]]
+id = "GF-528"
+category = "target_constant"
+reason = "Targets BC-08 (π, OB-07) and BC-16 (e, OB-16): Machin-confirmed active BBP and hex modal-escape bounds preserving full 1/log M without Yu (and superlogarithmic/proportional-window divergence with Yu), sparse μ = 2 smooth-bound-satisfying y_8 barrier (BA-278), and Euler e off-dyadic 17/224 density sharp floor(L/2)+1 (asymptotic 1/2) jump bounds."
+
+[[entry]]
+id = "GF-529"
+category = "transfer_tool"
+reason = "Kernel-verified logarithmic multiplier contraction below 1/(b+1), compactness-free 1/N fixed-point discrepancy floor, and base-3 Cantor doubling identity (Phase60Bridges); iff K_b-equivalence dichotomy & L-normal (2 b^{-L}) vs. fully normal (b^{-L}) halving (BA-281); universal all-prime cyclotomic carry-proof law; and base-3 super-unmultiplied gap anomaly 5/81 > 1/18."

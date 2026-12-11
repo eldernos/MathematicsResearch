@@ -10028,6 +10028,119 @@
       "witness_or_bound": "48 open-only vs. 204 finite-horizon base-4 cylinders and unique length-6 9x triggers 111110, 222223; period-2 escapes 1/27, 1/25 (`phase59_w1_w_neon.py`, 114,722 exact checks).",
       "bypass_conditions": "Restrict to strictly interior subarcs of open gaps (which have finite horizon and support the effective one-sided density bridge) and meet the sharp period-2 length/multiplier threshold (e.g. length-19 (18)^9 1 / (36)^9 3 for decimal 11x).",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-277",
+      "kind": "barrier",
+      "label": "Smooth-normal fair-Cantor (4S + Y) and digit-coupled Cantor same-core controls for ln 2 with identically zero native fourth-label matches",
+      "registry_ids": [
+        "GF-525"
+      ],
+      "expansion_ids": [
+        "EA-05",
+        "EA-33"
+      ],
+      "benchmarks": [
+        "BC-09",
+        "BF-23"
+      ],
+      "atlas_id": "BA-277",
+      "category": "information_limitation",
+      "target_property": "Proving literal native fourth-label recurrence H_q(0) ≥ 1 on unbounded ternary packets B_q, or positive native match density for ln 2 (D⁻(ln 2; 4) < 1, OB-12), from Stoneham-core compatibility, base-4 normality, all fixed-support smooth-denominator bounds, and uniform raw/restored marginals alone.",
+      "statement": "For fair-Cantor-almost every Y ∈ {1, 2}_4^ℕ, the sum X' = 4S + Y retains the exact Stoneham core S, is base-4 normal, satisfies every fixed-finite-support smooth-denominator approximation bound (matching Krisman's hypothesis), has uniform raw and restored base-4 marginals (b = 1, 3) and native conditional entropy 3/2 bits (with nonzero shifted densities 205/864 on units and 5/12 on j = 3, 6), yet satisfies H_I(0) = 0 identically on every row. Independently, the digit-coupled Cantor control 4S + F({3S}) has H_I(0) = 0 identically, native conditional entropy 1 bit, biased raw marginals (1, 4, 7, 4)/16 and (13, 12, 11, 12)/48, and base-4 nonnormal restored laws (23, 20, 17, 20)/80 and (29, 20, 11, 20)/80.",
+      "witness_or_bound": "Fair-Cantor family 4S + Y (almost surely normal, all smooth bounds, H(C|L) = 3/2, H_I(0) = 0) and digit-coupled 4S + F({3S}) (H(C|L) = 1, restored (23, 20, 17, 20)/80 & (29, 20, 11, 20)/80, H_I(0) = 0) (`phase60_w1_b1_log_astra.py`, `phase60_w1_b2_log_sol.py`, `phase60_w2_ex_log_ab_astra.py`).",
+      "bypass_conditions": "Use the unadjusted literal Taylor/atanh origin J_ℓ of ln 2 (which separates literal ln 2 from every Cantor control and from BA-268) to prove unbounded literal escapes or a persistent shifted raw-bias / entropy deviation on proportional windows.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-278",
+      "kind": "barrier",
+      "label": "Transcendental μ = 2 smooth-bound-satisfying sparse control y_8 for π with all-radix normalized gap divergence yet D_N → 1 in bases 2 and 16",
+      "registry_ids": [
+        "GF-524",
+        "GF-528"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-05"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BF-24"
+      ],
+      "atlas_id": "BA-278",
+      "category": "information_limitation",
+      "target_property": "Proving D⁻(π; 2) < 1, D⁻(π; 16) < 1, positive active BBP density, or OB-07 solely from ordinary irrationality exponent μ(x) = 2, all fixed-support smooth-denominator bounds, all-radix N(1 − D_N(x; b))/(log N)² → +∞, and superlogarithmic / proportional-window active BBP & modal-escape divergence.",
+      "statement": "The explicit transcendental sparse control y_8 = 3 + 8(y − 3) satisfies ordinary irrationality exponent μ(y_8) = 2, every fixed-finite-support smooth-denominator bound, all-radix normalized gap divergence N(1 − D_N(y_8; b))/(log N)² → +∞ for every b ≥ 2, and superlogarithmic / proportional-window divergence of active BBP, Machin-confirmed active, and hexadecimal modal-escape counts (attaining the sharp 1/2 Machin retention factor), while simultaneously having maximal limiting discrepancy D_N(y_8; 2) → 1 and D_N(y_8; 16) → 1 (1 − D_N = O((log N)³/N)) and eventually disappearing agreeing nonzero signed increments.",
+      "witness_or_bound": "y_8 = 3 + 8(y − 3) with μ(y_8) = 2, 1 − D_N = O((log N)³/N) in bases 2 and 16, and eventual (d'_n, g'_n) ∈ {(0, 0), (0, 1), (8, −8)} (`phase60_w1_e_direct_pie_astra.py`, `phase60_w2_ex_pi_ae_astra.py`).",
+      "bypass_conditions": "Exploit the unadjusted literal Machin / BBP origin of π (which diverges from y_8 via 16^n(π − y_8) + o(1)) to establish positive upper density of nonzero rounded BBP heads (equivalent to D⁻(π; 2) < 1) or hexadecimal modal escapes (equivalent to D⁻(π; 16) < 1).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-279",
+      "kind": "barrier",
+      "label": "N^{3/4} modular-rounding obstruction refuting Eq. (5)'s full ordered-pair zero-carry charge under O(1) counting error and global Θ(√p) gaps",
+      "registry_ids": [
+        "GF-527"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-279",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving Ridout-free opposite-orientation zero-carry bound J_0(N) = o(N^{3/5}) for √2 and φ (D2) from Eq. (5)'s full ordered-pair charge Φ(N) together with the √N counting profile and gap spacing alone.",
+      "statement": "Strictly sharpening BA-274 (which broke only the one-predecessor charge via rare large holes), an explicit deterministic support E formed by snapping baseline points b_j = ⌊(j/C_*)²⌋ on lacunary windows (K'_i, N_i] to multiples of M_i = ⌊N_i^{1/4}/4⌋ satisfies |S_E(n) − C_* √n| ≤ 2 for every n ≥ 1 and global Θ(√p) gap spacing everywhere (with +O(p^{1/4}) on upper halves [N_i/2, N_i]), yet leaves empty tails (R − M_i, R) ∩ (E + E) = ∅ on every upper-half gap and forces Eq. (5)'s full ordered-pair charge to blow up as Φ(N_i) ≥ ((1 − 1/√2)C_*/4 − o(1)) N_i^{3/4} ≈ 0.1168 N_i^{3/4} ≫ N_i^{3/5} (and ≥ c N_i^{27/40} under conditional single-scale saturation with post-snapping spacing).",
+      "witness_or_bound": "Exact finite witnesses Φ(65536) = 1,665 (119/119 empty upper-half tails, Φ⁵ > N³) and Φ(262144) = 4,825 (239/239 empty upper-half tails, Φ⁵ > N³) (`phase60_w1_d_gcd_neon.py`); reflected binary carries through 32,768 (`phase60_hail_carry.py`).",
+      "bypass_conditions": "Supply quantitative residue-class equidistribution of the quadratic support E modulo growing moduli M ≍ N^{1/4}, or combine all-scale saturation Λ(0, X) = o(X) with genuine quadratic carry arithmetic beyond Eq. (5).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-280",
+      "kind": "barrier",
+      "label": "Irrational symbolic control avoiding the > 30.352% (φ, √5) forcing target, single-component interior period-11 omission cycle (22144/88573), and drifting-coefficient floor-gcd barrier",
+      "registry_ids": [
+        "GF-526",
+        "GF-527"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04",
+        "BF-22"
+      ],
+      "atlas_id": "BA-280",
+      "category": "information_limitation",
+      "target_property": "Proving cofinal visits to the enlarged > 30.352% (φ, √5) ternary forcing union A ∪ W_even ∪ N or full ternary recurrence of φ (OB-02) from local/symbolic phase avoidance, short odd-wide run bounds, or fixed-pair floor-gcd theorems alone.",
+      "statement": "Although simultaneous eventual omission of any shared trit d ∈ {0, 1, 2} in (φ, √5) is impossible (leaving only endpoint boundary loops in the 2,334-cell phase partition), single-component 1-omission admits the interior period-11 witness 22144/88573 (reading 02020202022 in φ and 11111111121 in √5), and arbitrary non-eventually-periodic concatenations of {02, 002} give irrational symbolic phases strictly avoiding the entire > 30.352% forcing union A ∪ W_even ∪ N uniformly for all Q ≥ 3^{12} while keeping odd-wide runs of length ≤ 2. Separately, local/two-cut avoidance on growing blocks n − m ≥ c n yields drifting outer-block coefficients w = Q_n^{θ − o(1)} rather than a fixed coprime pair (F, G), and even the uniform 3^{o(n)} paired-norm gcd bound holds alongside avoiding controls.",
+      "witness_or_bound": "Irrational {02, 002} symbolic family on I = [9/13, 3/4] avoiding A ∪ W_even ∪ N for all Q ≥ 3^{12}; interior period-11 phase 22144/88573; rational resonant gcd control α = 14/13 (`phase60_w2_ex_ternary_cd_sol.py`, `phase60_hail_phi.py`).",
+      "bypass_conditions": "Force cofinal visits of the genuine (φ, √5) orbit into A ∪ W_even ∪ N (or prove even-remainder wide hits occur cofinally via a global genuine-orbit mechanism beyond symbolic avoidance).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-281",
+      "kind": "barrier",
+      "label": "Multiplier K_b-inequivalence for m ∤ b^r, sharp L-normal (2 b^{−L}) vs. fully normal (b^{−L}) shifted match-density thresholds, and base-3 32x central-gap collapse",
+      "registry_ids": [
+        "GF-529"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-281",
+      "category": "transfer_counterexample",
+      "target_property": "Reversing the multiplier K_b transfer (mx ∈ K_b ⇒ x ∈ K_b) for general integers m ≥ 2, forcing D⁻(x; b) < 1 from L-digit match density ≤ 2 b^{−L} against an L-normal reference (or ≤ b^{−L} against a fully normal reference), or scaling the base-3 full-alphabet central gap linearly to m = 32.",
+      "statement": "In base b ≥ 2, integer multiplication preserves non-membership in K_b in the converse direction (mx ∈ K_b ⇒ x ∈ K_b) if and only if m divides a power of b; for every m with m ∤ b^r, explicit irrationals x ∉ K_b satisfy mx ∈ K_b. For shifted decompositions x = S_j + R_j, the sharp upper L-digit match-density threshold for x ∈ K_b is exactly 2 b^{−L} when S_j is only L-normal (attained by explicit Eulerian de Bruijn L-normal irrationals S and x ∈ K_b) and drops by a factor of two to the exact threshold b^{−L} when S_j is fully normal (attained by x = ∑ b^{−2^r} ∈ K_b); meanwhile, matching against S_j ∈ K_b fails even at density 1 − o(1). In the base-3 Cantor atlas, while 8x achieves the super-unmultiplied full-alphabet gap 5/81 > 1/18 = γ_{3,all}(1), at m = 32 the central gap collapses to 17/19683 (killed by 320/6561) and is overtaken by 7/729 in 32 K_3(1) mod 1 and 5/729 in the full-alphabet union.",
+      "witness_or_bound": "m ∤ b^r K_b-inequivalence witnesses; L-normal Eulerian attainment at 2 b^{−L} and fully normal attainment at b^{−L}; base-3 32x central collapse 17/19683 with killing point 320/6561 (`phase60_w1_w_neon.py`, 21,123 exact checks).",
+      "bypass_conditions": "Restrict converse K_b transfer to m | b^r (or use the logarithmic contraction Λ_b(m) below 1/(b + 1)); restrict match transfer to non-constant L-digit matches (which need zero hypothesis on S_j) or exceed the sharp threshold b^{−L} against a fully normal core.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

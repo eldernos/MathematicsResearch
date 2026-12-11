@@ -209,3 +209,5 @@ public import NormalityChecker.Phase58AllRadixQuadratic
 public import NormalityChecker.Phase58SaturationEndpoint
 public import NormalityChecker.Phase59NonMonicQuadratic
 public import NormalityChecker.Phase59AbcRadicals
+public import NormalityChecker.Phase60AllRadixDiscrepancy
+public import NormalityChecker.Phase60Bridges

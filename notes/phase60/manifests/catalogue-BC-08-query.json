@@ -1,0 +1,31 @@
+{
+  "certificates": [
+    {
+      "adapter": "gaussian-arctangent",
+      "certificate_id": "5a5d36e384ad6cbfa9ab0ace479981f8cfcf0142b5b41a29c5ef521c9430a603",
+      "database": "0f9fa7dd7bac6d8390f73289a8309c315de7cd178c1af84988365a473562ce62",
+      "denominator": null,
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "084ec23db04329026199fae562ca08c6de83f4e70a88bac51aa0afeecc90f6a5",
+      "margin": null,
+      "missing_hypotheses": [
+        "denominator growth and digit-law theorems"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "pi"
+      ],
+      "theorem_ids": []
+    }
+  ],
+  "data_root_status": "available",
+  "next_cursor": null,
+  "offset": 0,
+  "total": 1,
+  "unavailable_databases": []
+}

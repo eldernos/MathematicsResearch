@@ -2167,6 +2167,101 @@ external_analytic_dependencies = []
 remaining_obligations = ["Force unbounded visits to the macro quadratic-residue bands of √2 and φ (OB-02, OB-03 open)."]
 
 [[result]]
+id = "GF-524"
+headline_statement = "All-radix discrepancy gap divergence N(1 − D_N(x; b))/(log N)² → +∞ for ln 2, π, and their rational-affine classes in every base b ≥ 2 (Phase60AllRadixDiscrepancy, 34 Lean 4 theorems + pinned external Lean replays), superlogarithmic & proportional-window hit counts, and base-4 4/17 folded-lag waiting bound."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase60AllRadixDiscrepancy.exists_radix_approx_of_nonhits",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.radixHitWait_of_radixApprox",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_radixApprox",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_affine",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_smoothBound",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_affine_of_smoothBound",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_logSmoothBound",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_logSmoothBound",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_of_smoothBound",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_hitCount_div_log",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_proportional_window_hits",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_log2_of_logSmoothBound",
+  "NormalityChecker.Phase60AllRadixDiscrepancy.base4FoldedLagHitWait_of_smoothBound",
+]
+missing_infinite_deductions = ["Formalize the restored-Taylor-head and rounded-BBP-head waiting bounds and the {2, 3}-smooth enclosure agreement lemma in Lean; vendor or port the external Krisman (Lean 4.34.1) and Yu (Lean 4.36.0) leaves if an in-repo non-parameterized proof is desired."]
+external_analytic_dependencies = ["Krisman (2026) MuBLog.theoremB and Yu (2026) PiPower.prime_support_bound (unrefereed External inputs, independently rebuilt and leanchecker-verified at their exact pins outside this repository's dependency graph)."]
+remaining_obligations = ["Upgrade growing normalized gap N(1 − D_N)/(log N)² → +∞ to a fixed discrepancy gap D⁻ < 1 or positive digit frequencies (OB-07, OB-12, BC-08, BC-09 open)."]
+
+[[result]]
+id = "GF-525"
+headline_statement = "Nine-shift covering lemma (≥ 2 matching shifts per 1/5-separated row, sharp at {0, 7}; Phase60Bridges), common-grid word resolution & Krisman-free backward Taylor recovery on B_q, 4/17 clearance 7/408 & Z/27 pair bound, shifted raw-bias/entropy discrepancy gaps, and smooth-normal Cantor control (BA-277)."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase60Bridges.nine_shift_covering",
+  "NormalityChecker.Phase60Bridges.nine_shift_covering_sum",
+  "NormalityChecker.Phase60Bridges.nine_shift_covering_sum_fixed",
+  "NormalityChecker.Phase60Bridges.nine_shift_covering_max",
+  "NormalityChecker.Phase60Bridges.nine_shift_covering_sharp",
+  "NormalityChecker.Phase60Bridges.nine_shift_covering_sharp_card",
+]
+missing_infinite_deductions = ["Formalize the 4/17 clearance 7/408 & Z/27 pair bound, Krisman-free backward Taylor recovery, shifted raw-bias and two-sided conditional-entropy discrepancy gaps, and smooth-normal Cantor controls."]
+external_analytic_dependencies = ["Stoneham normality of S (Bailey–Borwein 2012) for discrepancy transfers and normal-core controls; Krisman (2026) for common-grid eventual agreement."]
+remaining_obligations = ["Prove literal native recurrence H_q(0) ≥ 1 on unbounded packets or a persistent shifted raw-bias / entropy margin for literal ln 2 (D⁻(ln 2; 4) < 1 and OB-12 open)."]
+
+[[result]]
+id = "GF-526"
+headline_statement = "Coupled (φ, √5) wide-band ternary parity equivalence (Phase60Bridges, > 30.352% one-cut forcing target), uniform 3^{o(n)} two-cut paired-norm gcd bound via 3-variable lift surface elimination, impossibility of simultaneous eventual omission of any shared trit in (φ, √5), and irrational symbolic avoiding control (BA-280)."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase60Bridges.companion_floor_carry",
+  "NormalityChecker.Phase60Bridges.companion_norm_eq",
+  "NormalityChecker.Phase60Bridges.companion_remainder_eq",
+  "NormalityChecker.Phase60Bridges.companion_remainder_normalized",
+  "NormalityChecker.Phase60Bridges.companion_branch_parity",
+  "NormalityChecker.Phase60Bridges.goldenRatio_wide_band_words",
+  "NormalityChecker.Phase60Bridges.goldenRatio_wide_band_parity",
+  "NormalityChecker.Phase60Bridges.goldenRatio_wide_band_odd",
+  "NormalityChecker.Phase60Bridges.goldenRatio_wide_band_at_four",
+  "NormalityChecker.Phase60Bridges.goldenRatio_wide_band_at_five",
+  "NormalityChecker.Phase60Bridges.companion_branch_at_forty_seven",
+]
+missing_infinite_deductions = ["Formalize the odd-wide 0022 directed cycle census, the > 30.352% phase-length union, the 3-variable lift uniform 3^{o(n)} gcd theorem, the 6-edge transducer simultaneous omission theorem for d ∈ {0, 2}, and the {02, 002} avoiding control."]
+external_analytic_dependencies = ["Schlickewei (1977) / Evertse (2011) p-adic Subspace Theorem for the uniform 3^{o(n)} paired-norm gcd and o(n) joint-omission / odd-wide run bounds."]
+remaining_obligations = ["Force cofinal visits of the genuine (φ, √5) orbit into A ∪ W_even ∪ N (OB-02 open)."]
+
+[[result]]
+id = "GF-527"
+headline_statement = "Floor-gcd place-dependent Subspace audit, Clokie/Rivoal/Kaneko (2010, 2012) primary-text classification (higher-radix minMulWeight < swm_b divergence & 47-vs-16 crossover), contiguous reflected zero-carry lemma (R − m₁ ≤ 3), single-gap bootstrap (N^{121/225}), and N^{3/4} modular-rounding obstruction (BA-279)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the higher-radix minMulWeight < swm_b divergence, the contiguous tail-pinned reflected zero-carry lemma (R − m₁ ≤ 3), the single-gap bootstrap, and the N^{3/4} modular-rounding obstruction."]
+external_analytic_dependencies = []
+remaining_obligations = ["Prove quantitative residue-class equidistribution of quadratic supports mod M ≍ N^{1/4} or all-scale saturation carry bounds for opposite-orientation J_0(N) = o(N^{3/5}) (D2 open)."]
+
+[[result]]
+id = "GF-528"
+headline_statement = "Machin-confirmed active BBP & hexadecimal modal-escape lower bounds for π preserving full 1/log M without Yu (and superlogarithmic/proportional-window divergence with Yu), sparse μ = 2 smooth-bound-satisfying y_8 barrier (BA-278), and Euler e off-dyadic 17/224 density sharp ⌊L/2⌋ + 1 (asymptotic 1/2) exceptional-jump bounds."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the Machin crossing ⇒ confirmed residue 8 next-row lemma, the D⁻(π; 2) / D⁻(π; 16) density equivalences, the sparse y_8 control, and the Euler sharp ⌊L/2⌋ + 1 mask bound."]
+external_analytic_dependencies = ["Zeilberger–Zudilin (2020) for π without Yu, Euler (1744) continued fraction for e, and Yu (2026) for the superlogarithmic/proportional-window π upgrade."]
+remaining_obligations = ["Establish positive active BBP / modal-escape density for literal π and unrestricted Euler exceptional share θ < 1 (OB-07, OB-16 open)."]
+
+[[result]]
+id = "GF-529"
+headline_statement = "Logarithmic multiplier contraction below 1/(b + 1) & compactness-free 1/N fixed-point discrepancy floor (Phase60Bridges), iff K_b-equivalence dichotomy & L-normal (2 b^{-L}) vs. fully normal (b^{-L}) match-density halving (BA-281), universal all-prime all-base cyclotomic carry-proof law, and base-3 Cantor doubling identity (Phase60Bridges) with super-unmultiplied gap anomaly 5/81 > 1/18."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase60Bridges.multiplier_log_contraction_below_threshold",
+  "NormalityChecker.Phase60Bridges.multiplier_contraction_witness",
+  "NormalityChecker.Phase60Bridges.fixedPoint_separation_finiteN_floor",
+  "NormalityChecker.Phase60Bridges.fixedPoint_separation_witness",
+  "NormalityChecker.Phase60Bridges.base3_cantor_doubling_identity",
+  "NormalityChecker.Phase60Bridges.base3_cantor_doubling_witness",
+  "NormalityChecker.Phase60Bridges.missingZero_ternary_endpoints",
+]
+missing_infinite_deductions = ["Formalize the iff K_b-equivalence dichotomy (m | b^r), the L-normal vs. fully normal match-density halving (2 b^{-L} vs. b^{-L}), the all-prime all-base cyclotomic carry-proof law, and the base-3 5/81 > 1/18 gap atlas."]
+external_analytic_dependencies = []
+remaining_obligations = ["Apply the logarithmic contraction and all-prime cyclotomic triggers to force native recurrence on classical constants."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

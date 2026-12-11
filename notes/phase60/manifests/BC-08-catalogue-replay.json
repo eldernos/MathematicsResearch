@@ -1,0 +1,13 @@
+{
+  "checker_sha256": "a2d906edcd09bfd3dea56e305feb5490620bd5578410b34596bafe717e6f8b4d",
+  "compatible": true,
+  "id": "5a5d36e384ad6cbfa9ab0ace479981f8cfcf0142b5b41a29c5ef521c9430a603",
+  "recorded_checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+  "result_status": "exact_identity_verified",
+  "source_revision": {
+    "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+    "dirty_scripts": false,
+    "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+  },
+  "status": "verified"
+}

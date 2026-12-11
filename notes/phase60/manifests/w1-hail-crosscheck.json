@@ -1,0 +1,257 @@
+{
+  "evidence": "Finite certificate",
+  "log": {
+    "clock_and_shift_rows": 3276,
+    "direct_rational_heads": [
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        26
+      ],
+      [
+        27,
+        28
+      ],
+      [
+        27,
+        80
+      ],
+      [
+        81,
+        82
+      ],
+      [
+        81,
+        242
+      ],
+      [
+        243,
+        244
+      ],
+      [
+        243,
+        728
+      ],
+      [
+        729,
+        730
+      ],
+      [
+        729,
+        2186
+      ],
+      [
+        2187,
+        2188
+      ],
+      [
+        2187,
+        5168
+      ],
+      [
+        2187,
+        6560
+      ]
+    ],
+    "separated_counts": [
+      1989,
+      1765
+    ]
+  },
+  "phi": {
+    "band_counts": {
+      "phi_A": 145,
+      "phi_B": 88,
+      "phi_C": 66,
+      "wide": 893
+    },
+    "cyclic_components": {
+      "boundary_only": 72,
+      "interior": 32
+    },
+    "paired_cuts": 2049
+  },
+  "quadratic": {
+    "carries": {
+      "phi:2": {
+        "direct_convolution_rows": 55,
+        "zeros": [
+          5,
+          12,
+          21
+        ]
+      },
+      "phi:4": {
+        "direct_convolution_rows": 55,
+        "zeros": [
+          3
+        ]
+      },
+      "sqrt2:2": {
+        "direct_convolution_rows": 55,
+        "zeros": [
+          1,
+          4,
+          6,
+          9,
+          10
+        ]
+      },
+      "sqrt2:4": {
+        "direct_convolution_rows": 55,
+        "zeros": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "primitive_homogeneous_gcd_census": {
+      "paired:3": {
+        "homogeneous_product": [
+          [
+            1,
+            435
+          ],
+          [
+            5,
+            78
+          ]
+        ],
+        "homogeneous_sum_squares": [
+          [
+            1,
+            499
+          ],
+          [
+            41,
+            14
+          ]
+        ]
+      },
+      "phi:2": {
+        "homogeneous_product": [
+          [
+            1,
+            513
+          ]
+        ],
+        "homogeneous_sum_squares": [
+          [
+            1,
+            411
+          ],
+          [
+            5,
+            102
+          ]
+        ]
+      },
+      "phi:3": {
+        "homogeneous_product": [
+          [
+            1,
+            513
+          ]
+        ],
+        "homogeneous_sum_squares": [
+          [
+            1,
+            432
+          ],
+          [
+            5,
+            81
+          ]
+        ]
+      },
+      "sqrt5:2": {
+        "homogeneous_product": [
+          [
+            1,
+            411
+          ],
+          [
+            5,
+            102
+          ]
+        ],
+        "homogeneous_sum_squares": [
+          [
+            1,
+            513
+          ]
+        ]
+      },
+      "sqrt5:3": {
+        "homogeneous_product": [
+          [
+            1,
+            418
+          ],
+          [
+            5,
+            95
+          ]
+        ],
+        "homogeneous_sum_squares": [
+          [
+            1,
+            251
+          ],
+          [
+            2,
+            262
+          ]
+        ]
+      }
+    }
+  },
+  "source_audits": [
+    {
+      "ast": "pass",
+      "evidence": "Finite certificate",
+      "filename": "phase60_hail_worker.py",
+      "rejected_mutations": 8,
+      "source_sha256": "84bc03c8bfb06b4863765e5cc2c0c6fa77c00605dc5f5a8100ac2fef04fbcc71"
+    },
+    {
+      "ast": "pass",
+      "evidence": "Finite certificate",
+      "filename": "phase60_hail_phi.py",
+      "rejected_mutations": 8,
+      "source_sha256": "bdfa706228305db4c1007be3439eb4f0b23a220441df858250dca5bc13b3d2ba"
+    },
+    {
+      "ast": "pass",
+      "evidence": "Finite certificate",
+      "filename": "phase60_hail_log.py",
+      "rejected_mutations": 8,
+      "source_sha256": "e0554631de95cf932f03230150f0ea580eefe59bbd5f29ebd8d42d36d0d9d521"
+    },
+    {
+      "ast": "pass",
+      "evidence": "Finite certificate",
+      "filename": "phase60_hail_carry.py",
+      "rejected_mutations": 8,
+      "source_sha256": "ce407ab6b18fa7de10289d9e0007260702ac8bd117c6ef9b7f6f6565e6403b43"
+    },
+    {
+      "ast": "pass",
+      "evidence": "Finite certificate",
+      "filename": "phase59_hail_log.py",
+      "rejected_mutations": 8,
+      "source_sha256": "78441439a1cc2c11fe607a037cdf8bb2658d6f498201cf14b97e59f63c60a55e"
+    },
+    {
+      "ast": "pass",
+      "evidence": "Finite certificate",
+      "filename": "phase60_hail_crosscheck.py",
+      "rejected_mutations": 8,
+      "source_sha256": "00b45540fb97698befb5f17233cd884f77af04aece1125ed94e7c33a13b2892a"
+    }
+  ]
+}

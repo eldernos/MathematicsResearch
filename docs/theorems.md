@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3719 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3777 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 995 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1053 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5777,6 +5777,78 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase59NonMonicQuadratic.eleven_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L807) [GF-518](results.md#gf-518) |  |
 | [`Phase59NonMonicQuadratic.thirteen_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L819) [GF-518](results.md#gf-518) |  |
 | [`Phase59NonMonicQuadratic.negative_trace_nonmonic_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L831) [GF-518](results.md#gf-518) |  |
+
+### Phase60AllRadixDiscrepancy
+
+[`NormalityChecker/Phase60AllRadixDiscrepancy.lean`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase60AllRadixDiscrepancy.exists_radix_approx_of_nonhits`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L44) [GF-524](results.md#gf-524) | A consecutive nonhit run forces one rational approximation at its initial denominator. |
+| [`Phase60AllRadixDiscrepancy.radixHitWait_of_radixApprox`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L106) [GF-524](results.md#gf-524) | A radix approximation bound yields a hit from every start, including early indices. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_radixApprox`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L167) [GF-524](results.md#gf-524) | The approximation bound implies divergence of the squared-logarithmic gap mass. |
+| [`Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_mul_nat`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L242) [GF-524](results.md#gf-524) | Multiplying by a positive natural cofactor preserves the power-denominator bound. |
+| [`Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_affine`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L250) [GF-524](results.md#gf-524) | Any nonconstant rational-affine map preserves the power-denominator bound. |
+| [`Phase60AllRadixDiscrepancy.radixApprox_lag_of_smoothBound_affine`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L266) [GF-524](results.md#gf-524) | A rational-affine image also has the bound after multiplication by the lag cofactor. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L284) [GF-524](results.md#gf-524) | Smooth-denominator approximation forces divergence in every radix. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_affine_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L291) [GF-524](results.md#gf-524) | The discrepancy conclusion for nonconstant rational-affine images. |
+| [`Phase60AllRadixDiscrepancy.smoothBound_affine_log_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L299) [GF-524](results.md#gf-524) | The logarithm hypothesis gives the fixed-prime-support bound for each admissible triple. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L311) [GF-524](results.md#gf-524) | The discrepancy limit for rational-affine logarithms from the logarithm hypothesis. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L318) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L324) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L330) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_affine_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L335) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_hitCount_div_log`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L394) [GF-524](results.md#gf-524) | Arbitrarily small excess waiting slopes force superlogarithmic prefix counts. |
+| [`Phase60AllRadixDiscrepancy.tendsto_proportional_window_hits`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L446) [GF-524](results.md#gf-524) | Every sufficiently late open-left proportional window contains any prescribed number of hits. |
+| [`Phase60AllRadixDiscrepancy.base4LagHitWait_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L493) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L506) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L511) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L516) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L522) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L530) [GF-524](results.md#gf-524) | The base-four lag hits diverge in the windows from `q / 2` to `⌊5q / 8⌋`. |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L543) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.base4FoldedLagHitWait_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L629) [GF-524](results.md#gf-524) | Smooth-denominator bounds yield every-start waits at the four-seventeenths threshold. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L672) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base2_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L677) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base3_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L682) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base3_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L687) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base4_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L692) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base4_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L697) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base10_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L702) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base10_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L707) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base16_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L712) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base16_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L717) [GF-524](results.md#gf-524) |  |
+
+### Phase60Bridges
+
+[`NormalityChecker/Phase60Bridges.lean`](../NormalityChecker/Phase60Bridges.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase60Bridges.companion_remainder_normalized`](../NormalityChecker/Phase60Bridges.lean#L28) [GF-526](results.md#gf-526) |  |
+| [`Phase60Bridges.companion_floor_carry`](../NormalityChecker/Phase60Bridges.lean#L50) [GF-526](results.md#gf-526) | Coupling the two integer prefixes also couples the two fractional tails. |
+| [`Phase60Bridges.companion_norm_eq`](../NormalityChecker/Phase60Bridges.lean#L77) [GF-526](results.md#gf-526) | The exact norm, expressed in terms of the companion tail. |
+| [`Phase60Bridges.companion_remainder_eq`](../NormalityChecker/Phase60Bridges.lean#L87) [GF-526](results.md#gf-526) | The residue equals the branch multiple of `3^n` minus the norm. |
+| [`Phase60Bridges.companion_branch_parity`](../NormalityChecker/Phase60Bridges.lean#L105) [GF-526](results.md#gf-526) | The residue parity is the branch parity minus the carry parity. |
+| [`Phase60Bridges.goldenRatio_wide_band_words`](../NormalityChecker/Phase60Bridges.lean#L193) [GF-526](results.md#gf-526) | The branch and carry determine the allowed two-trit words in the wide band. |
+| [`Phase60Bridges.goldenRatio_wide_band_parity`](../NormalityChecker/Phase60Bridges.lean#L247) [GF-526](results.md#gf-526) | In the wide band, the next two golden-ratio trits contain 1 exactly when the companion square remainder is even. |
+| [`Phase60Bridges.goldenRatio_wide_band_odd`](../NormalityChecker/Phase60Bridges.lean#L267) [GF-526](results.md#gf-526) | The four odd-remainder branches and their exact ordered pairs of next trits. |
+| [`Phase60Bridges.goldenRatio_wide_band_at_four`](../NormalityChecker/Phase60Bridges.lean#L299) [GF-526](results.md#gf-526) | A genuine odd wide-band hit, in branch 1. |
+| [`Phase60Bridges.goldenRatio_wide_band_at_five`](../NormalityChecker/Phase60Bridges.lean#L312) [GF-526](results.md#gf-526) | A genuine even wide-band hit. |
+| [`Phase60Bridges.companion_branch_at_forty_seven`](../NormalityChecker/Phase60Bridges.lean#L322) [GF-526](results.md#gf-526) | The four-branch bound requires the wide-band hypothesis. |
+| [`Phase60Bridges.nine_shift_covering`](../NormalityChecker/Phase60Bridges.lean#L418) [GF-525](results.md#gf-525) | Every row at distance at least `1/5` from the third lattice has two matching shifts. |
+| [`Phase60Bridges.nine_shift_covering_sum`](../NormalityChecker/Phase60Bridges.lean#L480) [GF-525](results.md#gf-525) | Summing over the nine comparison columns with ninth shifts in row coordinates. |
+| [`Phase60Bridges.nine_shift_covering_sum_fixed`](../NormalityChecker/Phase60Bridges.lean#L486) [GF-525](results.md#gf-525) | The same estimate for the nine fixed real shifts `S+j/9`. |
+| [`Phase60Bridges.nine_shift_covering_max`](../NormalityChecker/Phase60Bridges.lean#L505) [GF-525](results.md#gf-525) | A fixed shift receives at least the ceiling of two ninths of the separated rows. |
+| [`Phase60Bridges.nine_shift_covering_sharp`](../NormalityChecker/Phase60Bridges.lean#L518) [GF-525](results.md#gf-525) | Equality in the separation hypothesis, with precisely shifts 0 and 7 matching. |
+| [`Phase60Bridges.nine_shift_covering_sharp_card`](../NormalityChecker/Phase60Bridges.lean#L532) [GF-525](results.md#gf-525) | The sharp example attains the lower bound of two matching shifts. |
+| [`Phase60Bridges.multiplier_log_contraction_below_threshold`](../NormalityChecker/Phase60Bridges.lean#L796) [GF-529](results.md#gf-529) | A short arc contracts through `k` orbit steps, with a triangular error for the end of the finite sample. |
+| [`Phase60Bridges.fixedPoint_separation_finiteN_floor`](../NormalityChecker/Phase60Bridges.lean#L995) [GF-529](results.md#gf-529) | Positive empirical mass away from the fixed points bounds the finite discrepancy deficit. |
+| [`Phase60Bridges.multiplier_contraction_witness`](../NormalityChecker/Phase60Bridges.lean#L1022) [GF-529](results.md#gf-529) | A sample strictly below the contraction threshold, yielding a nontrivial upper bound. |
+| [`Phase60Bridges.fixedPoint_separation_witness`](../NormalityChecker/Phase60Bridges.lean#L1042) [GF-529](results.md#gf-529) | The binary orbit of `1/3` stays a third away from the fixed point and gives a strictly positive finite discrepancy floor at sample size six. |
+| [`Phase60Bridges.base3_cantor_doubling_identity`](../NormalityChecker/Phase60Bridges.lean#L1121) [GF-529](results.md#gf-529) | Doubling exchanges the outer missing-digit sets with the middle missing-digit set on the circle, including endpoints. |
+| [`Phase60Bridges.missingZero_ternary_endpoints`](../NormalityChecker/Phase60Bridges.lean#L1129) [GF-529](results.md#gf-529) | The two nonterminating endpoint witnesses belong to the closed missing-zero set. |
+| [`Phase60Bridges.base3_cantor_doubling_witness`](../NormalityChecker/Phase60Bridges.lean#L1136) [GF-529](results.md#gf-529) | The two doubled sets share the nonzero circle phase `2/3` at multiplier one. |
 
 ### PositivePowerRadix
 
