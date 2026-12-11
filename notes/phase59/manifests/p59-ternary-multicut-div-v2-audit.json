@@ -1,0 +1,154 @@
+{
+  "active_phase59_workers": 0,
+  "caps": {
+    "address_space_bytes": 1073741824,
+    "cpu_affinity": 7,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "kill_after_seconds": 5,
+    "max_sqlite_pages": 16384,
+    "nice": 10,
+    "timeout_seconds": 150
+  },
+  "checkpoint": {
+    "compute_nanoseconds": 268323390,
+    "final": {
+      "completed": 6,
+      "stage_ns": {
+        "BA-267": 63576799,
+        "pell2": 87779752,
+        "pell5": 4245403,
+        "phi": 39624991,
+        "sqrt2": 35463668,
+        "sqrt5": 37632777
+      },
+      "total": 6
+    },
+    "heartbeats": {
+      "resume": {
+        "events": [
+          {
+            "completed": 2,
+            "heartbeat": "start",
+            "stage": "phi"
+          },
+          {
+            "completed": 3,
+            "heartbeat": "committed",
+            "stage": "phi"
+          },
+          {
+            "completed": 3,
+            "heartbeat": "start",
+            "stage": "pell5"
+          },
+          {
+            "completed": 4,
+            "heartbeat": "committed",
+            "stage": "pell5"
+          },
+          {
+            "completed": 4,
+            "heartbeat": "start",
+            "stage": "pell2"
+          },
+          {
+            "completed": 5,
+            "heartbeat": "committed",
+            "stage": "pell2"
+          },
+          {
+            "completed": 5,
+            "heartbeat": "start",
+            "stage": "BA-267"
+          },
+          {
+            "completed": 6,
+            "heartbeat": "committed",
+            "stage": "BA-267"
+          },
+          {
+            "completed": 6,
+            "total": 6
+          }
+        ],
+        "sha256": "8074507e36d84941d8674f1bbfb6f08f872a8a45bc217715de40ebb4e3e22280"
+      },
+      "split": {
+        "events": [
+          {
+            "completed": 0,
+            "heartbeat": "start",
+            "stage": "sqrt5"
+          },
+          {
+            "completed": 1,
+            "heartbeat": "committed",
+            "stage": "sqrt5"
+          },
+          {
+            "completed": 1,
+            "heartbeat": "start",
+            "stage": "sqrt2"
+          },
+          {
+            "completed": 2,
+            "heartbeat": "committed",
+            "stage": "sqrt2"
+          },
+          {
+            "completed": 2,
+            "total": 6
+          }
+        ],
+        "sha256": "f3b8c77405806709d484db97c4f692a88062137ac8dc29fa1aed2b4c01e716d3"
+      }
+    },
+    "split": {
+      "completed": 2,
+      "stage_ns": {
+        "sqrt2": 35463668,
+        "sqrt5": 37632777
+      },
+      "total": 6
+    }
+  },
+  "evidence": "Finite certificate",
+  "final_check_utc": "2026-12-11T09:27:33Z",
+  "host": "hail",
+  "job": "p59-ternary-multicut-div",
+  "offline_replay": {
+    "opt": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 159,
+      "stdout_sha256": "2b47211c7424af0115ab6b32432a873f7da6f897f69b8f5ceb83c41cc62a702b"
+    },
+    "plain": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 159,
+      "stdout_sha256": "2b47211c7424af0115ab6b32432a873f7da6f897f69b8f5ceb83c41cc62a702b"
+    }
+  },
+  "packet": {
+    "bytes": 2440941,
+    "canonical_sha256": "d7cbe6331163d36989801b9eb9f48713f424201bb9cd754276b14b699b515741",
+    "sha256": "4b107c2dfe8538b2971f5e97d30920a458fbb124cec9ee4aa419c818f25abf35"
+  },
+  "slot": "p59-ternary-multicut-div-v2",
+  "snapshot": {
+    "bytes": 1241088,
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "4d8f40adbeac4c15ac61bd664b877fed0cf5d6d0596008918942d209deddd1fe"
+  },
+  "sources_sha256": {
+    "phase58_w1_a1_ternary_sol.py": "0090403680ed618c6155faac285fa8d0f6b3405ecf9269c225d05e08c7a2dd6f",
+    "phase58_w2_ex_ternary_ac_sol.py": "7c3abc66f29ee5a63fa5ceadac88edddf449e898304410acc0a6cfa0cc506b59",
+    "phase59_hail_ternary.py": "8a6459e93edcc04186683161950043bc26158f6f9e0310152f1246043eac2925",
+    "phase59_hail_worker.py": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+  }
+}

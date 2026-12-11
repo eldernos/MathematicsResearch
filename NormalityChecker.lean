@@ -207,3 +207,5 @@ public import NormalityChecker.Phase57QuadraticFamily
 public import NormalityChecker.Phase57TernaryCarry
 public import NormalityChecker.Phase58AllRadixQuadratic
 public import NormalityChecker.Phase58SaturationEndpoint
+public import NormalityChecker.Phase59NonMonicQuadratic
+public import NormalityChecker.Phase59AbcRadicals

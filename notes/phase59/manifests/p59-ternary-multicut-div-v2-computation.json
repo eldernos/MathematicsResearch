@@ -1,0 +1,143 @@
+{
+  "checks": [
+    "Direct radical floors and cross-multiplied norm transport",
+    "Exhaustive units through modulus 100000",
+    "BA-267 mod-2^k bridges and exact-floor varying polynomials",
+    "Source-bound snapshot integrity and both optimization modes"
+  ],
+  "claim_id": "p59-ternary-multicut-div",
+  "command": "ssh hail; cd ~/NormalityRuns/phase59; nice -n 10 taskset -c 7 prlimit --as=1073741824 --fsize=134217728 --cpu=145 -- timeout --kill-after=5s 150s python3 -I -B manifests/phase59_hail_worker.py p59-ternary-multicut-div run jobs/p59-ternary-multicut-div-v2. See search-runs.md for the exact split, resume, seal, export and replay commands.",
+  "declared_results": [
+    "notes/phase59/manifests/p59-ternary-multicut-div-v2-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail, AMD Ryzen 7 7730U, one logical CPU per invocation",
+    "software": [
+      {
+        "name": "Linux x86_64",
+        "version": "7.0.0-43-generic"
+      },
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "evidence": "Finite certificate",
+  "execution_artifacts": [
+    "scripts/phase58_w1_a1_ternary_sol.py",
+    "scripts/phase58_w2_ex_ternary_ac_sol.py",
+    "scripts/phase59_hail_ternary.py",
+    "scripts/phase59_hail_worker.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "scripts/phase58_w1_a1_ternary_sol.py",
+      "sha256": "0090403680ed618c6155faac285fa8d0f6b3405ecf9269c225d05e08c7a2dd6f",
+      "sha256_after": "0090403680ed618c6155faac285fa8d0f6b3405ecf9269c225d05e08c7a2dd6f"
+    },
+    {
+      "path": "scripts/phase58_w2_ex_ternary_ac_sol.py",
+      "sha256": "7c3abc66f29ee5a63fa5ceadac88edddf449e898304410acc0a6cfa0cc506b59",
+      "sha256_after": "7c3abc66f29ee5a63fa5ceadac88edddf449e898304410acc0a6cfa0cc506b59"
+    },
+    {
+      "path": "scripts/phase59_hail_ternary.py",
+      "sha256": "8a6459e93edcc04186683161950043bc26158f6f9e0310152f1246043eac2925",
+      "sha256_after": "8a6459e93edcc04186683161950043bc26158f6f9e0310152f1246043eac2925"
+    },
+    {
+      "path": "scripts/phase59_hail_worker.py",
+      "sha256": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b",
+      "sha256_after": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Exact ternary floors, linked norms, paired nonzero returns, prime parts, Pell branch and early cover checks.",
+    "bounds": {
+      "exhaustive_square_root_limit": 257,
+      "exhaustive_unit_modulus_limit": 100000,
+      "genuine_cut_interval": [
+        2,
+        400
+      ],
+      "linked_lengths": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "pell_half_indices": [
+        1,
+        24
+      ],
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ]
+    },
+    "coefficient_domain": "Exact integers and rational fractions.",
+    "conventions": "One-based ternary cuts, exact radical floors, signed CRT residues; lifted golden-ratio norm.",
+    "inputs": [
+      "sqrt5",
+      "sqrt2",
+      "phi",
+      "pell5",
+      "pell2",
+      "BA-267"
+    ],
+    "non_claims": [
+      "The scan does not establish cofinal early visits, a limiting deficit law, or trit recurrence."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase59/manifests/p59-ternary-multicut-div-v2-results.json",
+      "sha256": "4b107c2dfe8538b2971f5e97d30920a458fbb124cec9ee4aa419c818f25abf35"
+    },
+    {
+      "kind": "log",
+      "path": "notes/phase59/manifests/p59-ternary-multicut-div-v2-audit.json",
+      "sha256": "6df647c19952cc281b6e9a276cc69fca304d1c5c66a9503c1eefdfcf4cf715ba"
+    }
+  ],
+  "randomness": {
+    "generator": "",
+    "seed": null,
+    "used": false
+  },
+  "repository": {
+    "commit": "2a5b64e0506d4ee2f386bba8f797b2d068c5f722",
+    "dirty": true
+  },
+  "residual_risks": [
+    "The scan does not establish cofinal early visits, a limiting deficit law, or trit recurrence."
+  ],
+  "result": "Implementation and finite assertions verified in the stated range.",
+  "run": {
+    "compute_nanoseconds": 268323390,
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": 145,
+      "max_cores": 1,
+      "max_threads": null,
+      "memory_bytes": 1073741824
+    },
+    "runtime_measurement": "Checkpoint birth to final resume heartbeat file mtime, rounded up; excludes seal and replays.",
+    "runtime_seconds": 1,
+    "started_at": "2026-12-11T09:25:52.731978881Z",
+    "status": "completed",
+    "terminal_heartbeat_mtime": "2026-12-11T09:25:53.613999684Z"
+  },
+  "schema_version": 2
+}

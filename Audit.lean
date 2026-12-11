@@ -2209,7 +2209,22 @@ run_cmd do
     ``NormalityChecker.Phase58SaturationEndpoint.QuadraticOvershoot,
     ``NormalityChecker.Phase58SaturationEndpoint.ExactQuadraticOvershoot,
     ``NormalityChecker.Phase58SaturationEndpoint.finite_endpoint_of_column_estimates,
-    ``NormalityChecker.Phase58SaturationEndpoint.binary_saturationEndpoint]
+    ``NormalityChecker.Phase58SaturationEndpoint.binary_saturationEndpoint,
+    ``NormalityChecker.Phase59NonMonicQuadratic.mulWeight,
+    ``NormalityChecker.Phase59NonMonicQuadratic.carryWeight,
+    ``NormalityChecker.Phase59NonMonicQuadratic.PairedRadixBounds,
+    ``NormalityChecker.Phase59NonMonicQuadratic.PairedBinaryOvershoot,
+    ``NormalityChecker.Phase59NonMonicQuadratic.minMulWeight,
+    ``NormalityChecker.Phase59NonMonicQuadratic.nonzeroCount_mul_le_weight,
+    ``NormalityChecker.Phase59NonMonicQuadratic.irreducible_nonmonic_allRadix_minWeight,
+    ``NormalityChecker.Phase59NonMonicQuadratic.irreducible_nonmonic_binary_exact_overshoot_minWeight,
+    ``Phase59C1.rad,
+    ``Phase59C1.RationalABC,
+    ``Phase59C1.RadicalExponentOne,
+    ``Phase59C1.abc_sqrt_radical_tendsto,
+    ``Phase59C1.abc_shifted_sqrt_radical_tendsto,
+    ``Phase59C1.abc_phi_radical_tendsto,
+    ``Phase59C1.abc_sqrt_no_large_square_divisors]
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]

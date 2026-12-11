@@ -1,0 +1,152 @@
+{
+  "active_phase59_workers": 0,
+  "caps": {
+    "address_space_bytes": 1073741824,
+    "cpu_affinity": 6,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "kill_after_seconds": 5,
+    "max_sqlite_pages": 16384,
+    "nice": 10,
+    "timeout_seconds": 150
+  },
+  "checkpoint": {
+    "compute_nanoseconds": 17855196406,
+    "final": {
+      "completed": 6,
+      "stage_ns": {
+        "2187": 16601869809,
+        "243": 93879478,
+        "27": 2543990,
+        "729": 1138477770,
+        "81": 16778609,
+        "9": 1646750
+      },
+      "total": 6
+    },
+    "heartbeats": {
+      "resume": {
+        "events": [
+          {
+            "completed": 2,
+            "heartbeat": "start",
+            "stage": "81"
+          },
+          {
+            "completed": 3,
+            "heartbeat": "committed",
+            "stage": "81"
+          },
+          {
+            "completed": 3,
+            "heartbeat": "start",
+            "stage": "243"
+          },
+          {
+            "completed": 4,
+            "heartbeat": "committed",
+            "stage": "243"
+          },
+          {
+            "completed": 4,
+            "heartbeat": "start",
+            "stage": "729"
+          },
+          {
+            "completed": 5,
+            "heartbeat": "committed",
+            "stage": "729"
+          },
+          {
+            "completed": 5,
+            "heartbeat": "start",
+            "stage": "2187"
+          },
+          {
+            "completed": 6,
+            "heartbeat": "committed",
+            "stage": "2187"
+          },
+          {
+            "completed": 6,
+            "total": 6
+          }
+        ],
+        "sha256": "e3f655a0f1156cc6446f6cd0a6182d93bbec4b4e3a23e2a7cdf66d371cc999f0"
+      },
+      "split": {
+        "events": [
+          {
+            "completed": 0,
+            "heartbeat": "start",
+            "stage": "9"
+          },
+          {
+            "completed": 1,
+            "heartbeat": "committed",
+            "stage": "9"
+          },
+          {
+            "completed": 1,
+            "heartbeat": "start",
+            "stage": "27"
+          },
+          {
+            "completed": 2,
+            "heartbeat": "committed",
+            "stage": "27"
+          },
+          {
+            "completed": 2,
+            "total": 6
+          }
+        ],
+        "sha256": "e9cb9359f9d3ab76de7c7658080855a742dc701539dec338381058b5d0e4d31e"
+      }
+    },
+    "split": {
+      "completed": 2,
+      "stage_ns": {
+        "27": 2543990,
+        "9": 1646750
+      },
+      "total": 6
+    }
+  },
+  "evidence": "Finite certificate",
+  "final_check_utc": "2026-12-11T09:27:33Z",
+  "host": "hail",
+  "job": "p59-log-same-origin",
+  "offline_replay": {
+    "opt": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 154,
+      "stdout_sha256": "d51560e3581ae29751fde8a0bb3dd974d4c976d135c6631c95730773e04bcf2b"
+    },
+    "plain": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 154,
+      "stdout_sha256": "d51560e3581ae29751fde8a0bb3dd974d4c976d135c6631c95730773e04bcf2b"
+    }
+  },
+  "packet": {
+    "bytes": 1572632,
+    "canonical_sha256": "1cbb6f75b44002ff968acd3110b548bdf6bd435af4248c9a68c70ecad5b39615",
+    "sha256": "726039431cbaaaaa8c23da750b2e0378a71fd999f35a7f1d1a6e4104e583030d"
+  },
+  "slot": "p59-log-same-origin",
+  "snapshot": {
+    "bytes": 659456,
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "978da8b96c532330105e79b5bc2abb973e5ad96578ec8666c5670bc985c6c6f3"
+  },
+  "sources_sha256": {
+    "phase59_hail_log.py": "78441439a1cc2c11fe607a037cdf8bb2658d6f498201cf14b97e59f63c60a55e",
+    "phase59_hail_worker.py": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+  }
+}

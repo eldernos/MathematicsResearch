@@ -1,0 +1,255 @@
+{
+  "catalogue": {
+    "available_databases": 5,
+    "cards": {
+      "BC-08": {
+        "adapter": "gaussian-arctangent",
+        "certificate_id": "5a5d36e384ad6cbfa9ab0ace479981f8cfcf0142b5b41a29c5ef521c9430a603",
+        "engine_status": "exact_identity_verified",
+        "evidence": "Finite certificate",
+        "formula": {
+          "source": "certificate inputs",
+          "text": "(4) * arctan((1/3)) + (4) * arctan((1/2))"
+        },
+        "id": "084ec23db04329026199fae562ca08c6de83f4e70a88bac51aa0afeecc90f6a5",
+        "incomplete_evaluation_reasons": [],
+        "independent_replay": {
+          "checker_sha256": "a2d906edcd09bfd3dea56e305feb5490620bd5578410b34596bafe717e6f8b4d",
+          "compatible": true,
+          "id": "5a5d36e384ad6cbfa9ab0ace479981f8cfcf0142b5b41a29c5ef521c9430a603",
+          "recorded_checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+          "result_status": "exact_identity_verified",
+          "source_revision": {
+            "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+            "dirty_scripts": false,
+            "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+          },
+          "status": "verified"
+        },
+        "missing_hypotheses": [
+          "denominator growth and digit-law theorems"
+        ],
+        "normality_order": null,
+        "payload_sha256": "96220890b1fa10427395ee0eaf4aac01dc5475bd0ad3c8eb511c03d3fd652dc3",
+        "replay_file_sha256": "323e6b03f1792d5d5de5411cbf8f4ac4fbf817a778dd5ae8929cf507d62f8465",
+        "source_revision": {
+          "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+          "dirty_scripts": false,
+          "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+        },
+        "theorem_ids": []
+      },
+      "BC-09": {
+        "adapter": "rational-log",
+        "certificate_id": "aac4f3395452794cd74b3f9193b15929e1412d48c404e02da43598b0c98bd673",
+        "engine_status": "exact_identity_verified",
+        "evidence": "Finite certificate",
+        "formula": {
+          "source": "certificate inputs",
+          "text": "(4) * log(1 + (-3/4)) + (-9/2) * log(1 + (-2/3)) + (-13/2) * log(1 + (-1/4)) + (-2) * log(1 + (1/3))"
+        },
+        "id": "0006725d52cd363921ae9b1493bab0995ec11c1a07750cd7f20d356b64c41537",
+        "incomplete_evaluation_reasons": [],
+        "independent_replay": {
+          "checker_sha256": "a2d906edcd09bfd3dea56e305feb5490620bd5578410b34596bafe717e6f8b4d",
+          "compatible": true,
+          "id": "aac4f3395452794cd74b3f9193b15929e1412d48c404e02da43598b0c98bd673",
+          "recorded_checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+          "result_status": "exact_identity_verified",
+          "source_revision": {
+            "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+            "dirty_scripts": false,
+            "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+          },
+          "status": "verified"
+        },
+        "missing_hypotheses": [
+          "a distributional theorem for the complete logarithm",
+          "local rates at off-radix node primes"
+        ],
+        "normality_order": null,
+        "payload_sha256": "4b46694a1c2b4aefc2b0de9152d38418bf85c4ec4bf5ea3793cae7a16fc2fdd9",
+        "replay_file_sha256": "3f5891586988bc480dce051274825f9d706a6b948868f9f68aab3a9f0cfc9f21",
+        "source_revision": {
+          "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+          "dirty_scripts": false,
+          "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+        },
+        "theorem_ids": [
+          "GF-235"
+        ]
+      }
+    },
+    "catalogue_sha256": "fe0b9dea0c8521d072fef449365b55ce06ebc6f5f8c947a50b2fb68959146287",
+    "database_count": 5,
+    "frontier_rows": 200,
+    "frontier_sha256": "18f5b17c2782ae67baab967765d5988ec1d9e0f6b6842185c907dc29e237ed20",
+    "frontier_skipped": 0,
+    "frontier_unavailable": [],
+    "targets": {
+      "BC-01": {
+        "data_root_status": "available",
+        "total": 0,
+        "unavailable_databases": []
+      },
+      "BC-04": {
+        "data_root_status": "available",
+        "total": 0,
+        "unavailable_databases": []
+      },
+      "BC-08": {
+        "data_root_status": "available",
+        "total": 1,
+        "unavailable_databases": []
+      },
+      "BC-09": {
+        "data_root_status": "available",
+        "total": 34191,
+        "unavailable_databases": []
+      },
+      "BC-16": {
+        "data_root_status": "available",
+        "total": 0,
+        "unavailable_databases": []
+      }
+    }
+  },
+  "catalogue_checkout": "ea21382f7f3ed61f2ece213874ba5a7ee8687b8d",
+  "catalogue_mode": "--local read-only",
+  "evidence": "Finite certificate",
+  "final_check_utc": "2026-12-11T09:27:33Z",
+  "final_matching_workers": 0,
+  "host": "hail",
+  "initial_matching_workers": 0,
+  "phase58_final_immutable_checks": {
+    "p58-allradix-audit.sqlite": {
+      "bytes": 507904,
+      "integrity_check": "ok",
+      "mode": "0444",
+      "sha256": "0fc57a0be4625882a89ed1c78db5b8170ddcdc2372f479bbe3d841f79b81b937"
+    },
+    "p58-log-family-cancel.sqlite": {
+      "bytes": 90112,
+      "integrity_check": "ok",
+      "mode": "0444",
+      "sha256": "9e05fcbd5d6d90f6fd77d0ec628c09860279b91df4ee2ffe788b7185047f4e08"
+    },
+    "p58-ternary-pell.sqlite": {
+      "bytes": 77824,
+      "integrity_check": "ok",
+      "mode": "0444",
+      "sha256": "bd55691237ca434b13459a53fd46e3fda804fcff13e3e524daa08efe9ab65f7c"
+    }
+  },
+  "phase58_initial_published_sha256": {
+    "p58-allradix-audit.sqlite": "0fc57a0be4625882a89ed1c78db5b8170ddcdc2372f479bbe3d841f79b81b937",
+    "p58-log-family-cancel.sqlite": "9e05fcbd5d6d90f6fd77d0ec628c09860279b91df4ee2ffe788b7185047f4e08",
+    "p58-ternary-pell.sqlite": "bd55691237ca434b13459a53fd46e3fda804fcff13e3e524daa08efe9ab65f7c"
+  },
+  "preflight_process_and_file_check_utc": "2026-12-11T09:13:42Z",
+  "process_match": "Python process with phase58_hail_, phase59_hail_, or arithmetic.*worker in its arguments",
+  "python_version": "3.14.4",
+  "sqlite_version": "3.46.1",
+  "standalone_source_checks": {
+    "phase59_hail_log.py": {
+      "ast": {
+        "ast": "pass",
+        "evidence": "Finite certificate",
+        "filename": "phase59_hail_log.py",
+        "rejected_mutations": 8,
+        "source_sha256": "78441439a1cc2c11fe607a037cdf8bb2658d6f498201cf14b97e59f63c60a55e"
+      },
+      "standalone": {
+        "opt": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 186,
+          "stdout_sha256": "40c926d427b4d55535c7c354c7b9e5de939e3657be480d9729767a2caffb3a9f"
+        },
+        "plain": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 186,
+          "stdout_sha256": "40c926d427b4d55535c7c354c7b9e5de939e3657be480d9729767a2caffb3a9f"
+        }
+      }
+    },
+    "phase59_hail_radix.py": {
+      "ast": {
+        "ast": "pass",
+        "evidence": "Finite certificate",
+        "filename": "phase59_hail_radix.py",
+        "rejected_mutations": 8,
+        "source_sha256": "069157e1bcfac9ce4b12127caec404fab05b8333e6e8495584f50a987e2ebf49"
+      },
+      "standalone": {
+        "opt": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 188,
+          "stdout_sha256": "3f82700f1b3c09f85a7217c7350e03cd45bcc14f3fa75623729b499ed78ee753"
+        },
+        "plain": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 188,
+          "stdout_sha256": "3f82700f1b3c09f85a7217c7350e03cd45bcc14f3fa75623729b499ed78ee753"
+        }
+      }
+    },
+    "phase59_hail_ternary.py": {
+      "ast": {
+        "ast": "pass",
+        "evidence": "Finite certificate",
+        "filename": "phase59_hail_ternary.py",
+        "rejected_mutations": 8,
+        "source_sha256": "8a6459e93edcc04186683161950043bc26158f6f9e0310152f1246043eac2925"
+      },
+      "standalone": {
+        "opt": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 190,
+          "stdout_sha256": "704cc55cf8b24a7249916ec33b7aa57de9708906165ef848ac98ae7c6effdc32"
+        },
+        "plain": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 190,
+          "stdout_sha256": "704cc55cf8b24a7249916ec33b7aa57de9708906165ef848ac98ae7c6effdc32"
+        }
+      }
+    },
+    "phase59_hail_worker.py": {
+      "ast": {
+        "ast": "pass",
+        "evidence": "Finite certificate",
+        "filename": "phase59_hail_worker.py",
+        "rejected_mutations": 8,
+        "source_sha256": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+      },
+      "standalone": {
+        "opt": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 189,
+          "stdout_sha256": "38e0cf4ccbc295f7c4bbcfe6cae45ab014853d176d033789b13463dfde9695c3"
+        },
+        "plain": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 189,
+          "stdout_sha256": "38e0cf4ccbc295f7c4bbcfe6cae45ab014853d176d033789b13463dfde9695c3"
+        }
+      }
+    }
+  }
+}

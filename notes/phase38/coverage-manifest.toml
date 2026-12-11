@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 697
+total = 703
 count_representation_synthesis = 182
-count_transfer_tool = 143
+count_transfer_tool = 144
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 195
+count_target_constant = 200
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3501,3 +3501,33 @@ reason = "Targets BC-16 (e) and BC-08 (π): base-5 Euler CF multiplicity cap ≤
 id = "GF-517"
 category = "transfer_tool"
 reason = "Exact weighted-Fourier dual discrepancy inequalities breaking LeVeque (T ≥ 26 ⇒ D⁻ < 1/3, T ≥ 58 ⇒ D⁻ < 1/4, base-3 p ∈ {17, 19, 29} down to 13/40, base-2 p ∈ {59, 61}) and O((log T)/√T) Jackson jump; complete BA-266 closure & p = 23 1-block q ≥ −12 refutation (BA-270); and universal all-base prime-power carry-proof law (b ≥ 3) with compact-subarc discrepancy-gap bridges (BA-271)."
+
+[[entry]]
+id = "GF-518"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and all non-monic real quadratics: Lean 4 kernel-verified paired all-radix K_b^+ / 23/20 and common-cut binary N^{1/10}/w_2(m) bounds (Phase59NonMonicQuadratic, 41 theorems, zero external inputs), D2 o(N^{3/5}) zero-carry reduction (BA-274), primary-text Dubickas/Adamczewski-Faverjon/Rivoal closures, and Candidate P v7."
+
+[[entry]]
+id = "GF-519"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 and all quadratic square-root cuts: unconditional moving-prime gcd(D_m, D_n + c) = 3^{o(n)} via p-adic Subspace Theorem (independent of abc), plus Lean 4 kernel-verified Conditional ordinary rational abc radical-exponent-one theorem (Phase59AbcRadicals, 19 public theorems, explicit RationalABC hypothesis, zero axioms)."
+
+[[entry]]
+id = "GF-520"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 (OB-02): fixed-root ternary backward 1/10 triggers via exact ceiling lock for √5 and √2, moving-cut Pell half-log agreement & beyond-grid avoiding-cylinder exclusions (BA-272), and 1,197-cut ternary finite certificate."
+
+[[entry]]
+id = "GF-521"
+category = "target_constant"
+reason = "Targets BC-09 (ln 2): unrestricted all-q original-head transfer (q = 3^a ≥ 9, zero ray removal), placed 3^h 0 blocks & exact two-word disagreement iff, log-free q^{4/5} transfer, BA-268 full-W_q zero-hit proof (BA-273), and 11 consecutive literal packets 3^5..3^{15}."
+
+[[entry]]
+id = "GF-522"
+category = "target_constant"
+reason = "Targets BC-16 (e), BC-08 (π), BC-09 (ln 2): Euler ≤ 1/3 exceptional greedy-jump share with unbounded odd cofactors, logarithmic active BBP heads for π vs. log_2 log_2 N control (BA-275), and logarithmic active restored Taylor heads & signed lags ≥ 1/5 for ln 2."
+
+[[entry]]
+id = "GF-523"
+category = "transfer_tool"
+reason = "Universal inner/outer gap-horizon dichotomy & effective one-sided density bridge, complete base-4 atlas (30 global gaps, 14,400-cell zero-gap trichotomy, unique length-6 9x triggers 111110/222223), universal period-2 p | (b + 1) carry-proof law (decimal 11x length-19 trigger, BA-276), and macro quadratic-residue bands."

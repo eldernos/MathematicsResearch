@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 58"
+status_as_of = "Phase 59"
 category_count = 5
-record_count = 271
+record_count = 276
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4370,3 +4370,83 @@ bypass_conditions = "For opposite quadratic orientations, supply Ridout (Externa
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact replays; direct-orientation all-radix bounds are kernel-verified in NormalityChecker.Phase58AllRadixQuadratic)"
 sources = ["notes/phase58/w1-c-allradix-quad-sol.md","notes/phase58/w1-w-wildcard-neon.md","notes/phase58/r1-c-allradix-review-grok.md","notes/phase58/r1-w-review-sol.md","notes/phase58/r1-w-recheck-sol.md"]
+
+[[barrier]]
+id = "BA-272"
+name = "Ternary Pell grid-shortness exclusion for backward triggers and squarefree/radical-preserving avoiding quadratic controls"
+category = "information_limitation"
+registry_ids = ["GF-519","GF-520"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving ternary 1 recurrence in √5 or √2 (OB-02) from a return inside A2's certified Pell grid, or solely from radical-exponent-one limits (even under rational abc) plus single-cut/two-cut norm congruences."
+blocked_mechanism = "Combining A1's backward ceiling trigger with returns inside A2's moving-cut Pell grid, or inferring ternary 1 recurrence from rad(P_m), rad(D_m), rad(D_m D_n) growth and squarefree one-cut/varying-root norm congruences alone."
+statement = "A ternary return to 2 inside the certified moving-cut Pell grid of length ≥ (1/2) log₃ k − O(1) always leaves a gap too short to activate the backward 1 or 10 trigger of GF-520. Independently, even assuming ordinary rational abc (giving log rad(P_m)/log q → 1 and log rad(D_m)/log q → 1), explicit squarefree one-cut controls preserve outer-trit suffixes, one-cut norm congruences, and raw interval avoidance, while arbitrarily long 02 and 002 ternary prefixes of varying quadratic roots pass both interval avoidance and the asymptotic radical limits (and the specified Pell seed 2889/1292 misses cuts 0–13 despite 248/576 unit hits)."
+witness_or_bound = "Grid-shortness exclusion (`phase59_w2_ex_ternary_a1a2_sol.py`); squarefree one-cut controls (`phase59_w1_c_subspace_abc_sol.py`); varying-root 02/002 radical-preserving controls (`phase59_w2_ex_ternary_a1c2_astra.py`); 2889/1292 miss on cuts 0–13 (`phase59_hail_ternary.py`)."
+bypass_conditions = "Couple the fixed-root Archimedean floor bound 0 < D_m < 2P_m + 1 across beyond-grid cuts or prove a global equidistribution / positive-density visit law on the genuine √5 orbit."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays; the conditional rational abc radical theorems themselves are kernel-verified in Phase59C1 / NormalityChecker.Phase59AbcRadicals)"
+sources = ["notes/phase59/w1-c-subspace-abc-sol.md","notes/phase59/w2-ex-ternary-a1a2-sol.md","notes/phase59/w2-ex-ternary-a1c2-astra.md","notes/phase59/r1-c-subspace-abc-review-neon.md","notes/phase59/r2-ex-ternary-a1a2-review-neon.md","notes/phase59/r2-ex-ternary-a1c2-review-neon.md"]
+
+[[barrier]]
+id = "BA-273"
+name = "BA-268 translate zero-short and zero-genuine hits across all of W_q, false short-hit carry leakage, and 3^h continuous avoiding phase intervals for placed 3^h 0 blocks"
+category = "information_limitation"
+registry_ids = ["GF-521"]
+expansion_ids = ["EA-05","EA-33"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving positive genuine fourth-label match density for ln 2 (D⁻(ln 2; 4) < 1, OB-12) from shared-grid Taylor congruence lattices, unguarded short rational hits, or Stoneham clock placement alone."
+blocked_mechanism = "BA-268 shared-grid origin translates across the full removal window W_q, unrestricted short-hit counts without carry eligibility, and Stoneham 3^h 0 block placement without literal entry-phase exclusion."
+statement = "Combining the Stoneham clock origin with the exact short-block carry rule proves that the BA-268 translated origin produces zero short hits and zero genuine hits throughout the entire window W_q on every sufficiently large ternary packet B_q (even though it preserves overlapping prime incidences). For literal ln 2, unguarded short rational hits can fail to be genuine (at q = 2187, shift 5168 is a false short hit with forward labels 2, 1, 2, 2), and for each placed full block 3^h 0 inside W_q (q > 12·4^h), exactly 3^h explicit equal-length continuous entry-phase intervals of length 3/(4K) miss the entire block."
+witness_or_bound = "BA-268 full-W_q zero-hit proof and 3^h continuous avoiding intervals (`phase59_w1_b2_log_astra.py`, `phase59_w2_ex_log_b1b2_astra.py`); q = 2187 shift 5168 false short hit (`phase59_hail_log.py`)."
+bypass_conditions = "Anchor the literal ln 2 origin (e.g. via a fixed atanh enclosure) to prove M ≥ c q^{4/5} on unbounded packets (which transfers log-freely to H ≥ (c/2002) q^{4/5}) or infinitely many two-word disagreements."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase59/w1-b1-log-short-hits-sol.md","notes/phase59/w1-b2-log-placed-hit-astra.md","notes/phase59/w2-ex-log-b1b2-astra.md","notes/phase59/r1-b1-log-short-hits-review-neon.md","notes/phase59/r1-b2-log-placed-hit-review-neon.md","notes/phase59/r2-ex-log-b1b2-review-neon.md"]
+
+[[barrier]]
+id = "BA-274"
+name = "Fixed-support single-predecessor zero-carry charge obstruction for opposite quadratic orientation (D2) and genuine reflected binary zero carries for √2 and φ"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-518"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving Ridout-free √N or N^{1/10} lower bounds in the opposite digit orientation of a fixed quadratic root (binary zeros of the larger root, ones of the smaller) via gap spacing or pointwise carry positivity."
+blocked_mechanism = "Pointwise carry positivity T_m ≥ 1 and gap-spacing-only single-predecessor carry charges under the √N digit-count envelope."
+statement = "Eliminating Ridout from the opposite digit orientation of a fixed real quadratic root (D2) reduces to bounding the zero-carry charge by o(N^{3/5}) under the √N envelope. However, an explicit fixed-support countermodel achieves the √N spacing envelope while saturating the single-predecessor zero-carry charge, showing why gap spacing alone cannot establish o(N^{3/5}); furthermore, genuine fixed roots exhibit actual reflected binary zero carries (cuts 1, 4, 6, 9, 10 for √2 and 5, 12, 21 for φ through cut 8,192), blocking pointwise positivity even for fixed roots."
+witness_or_bound = "Fixed-support zero-carry countermodel (`phase59_w1_d_quad_nonmonic_sol.py`); reflected binary zero carries at 1, 4, 6, 9, 10 (√2) and 5, 12, 21 (φ) through cut 8,192 (`phase59_hail_radix.py`)."
+bypass_conditions = "Bound the zero-carry charge by o(N^{3/5}) using arithmetic properties of the fixed quadratic beyond gap spacing, or supply Ridout as an External input."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays; direct-orientation non-monic and localized bounds are kernel-verified in NormalityChecker.Phase59NonMonicQuadratic)"
+sources = ["notes/phase59/w1-d-quad-nonmonic-sol.md","notes/phase59/w1-hail-engine-sol.md","notes/phase59/r1-d-quad-nonmonic-review-neon.md","notes/phase59/r1-hail-review-neon.md"]
+
+[[barrier]]
+id = "BA-275"
+name = "Double-exponential log₂ log₂ N sparse BBP-lcm control for π and ordinary-abc additive-shift saturation on D_n + 4"
+category = "information_limitation"
+registry_ids = ["GF-519","GF-522"]
+expansion_ids = ["EA-01","EA-05"]
+benchmarks = ["BC-01","BC-04","BC-08","BF-24"]
+target_property = "Upgrading logarithmic active rounded BBP head counts for π to positive density solely from BBP coefficient lcms and single-slot primes, or controlling the additive-shift radical rad(D_n + 4) from shifted-numerator rational abc."
+blocked_mechanism = "BBP coefficient lcm and single-slot prime-residue constraints for π; shifted-numerator ordinary rational abc applied to D_n + 4."
+statement = "While Zeilberger–Zudilin forces at least log N / log(7.104) − O(1) nonzero rounded BBP heads through N for π, an explicit fixed sparse control preserving every BBP coefficient lcm and designated single-slot prime residue produces only log₂ log₂ N + O(1) nonzero rounded heads (marking the exact quantitative gap between BBP divisibility data and irrationality-measure lower bounds). Separately, while ordinary rational abc yields rad(D_m D_n) = 3^{2n + o(n)} on adjacent ternary quadratic norms, applying shifted-numerator abc to P_n + j fails to control the additive shift rad(D_n + 4) because the shift breaks the homogeneous quadratic factorization."
+witness_or_bound = "log₂ log₂ N + O(1) sparse BBP-lcm control (`phase59_w1_e_direct_pie_astra.py`); non-transfer of shifted-numerator abc to D_n + 4 (`phase59_w2_ex_ternary_a1c2_astra.py`)."
+bypass_conditions = "For π, supply real-magnitude lag-displacement bounds beyond irrationality measure; for D_n + 4, supply an independent radical bound on shifted norms (beyond ordinary abc on 5·3^{2n} − P_n²)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase59/w1-e-direct-pie-astra.md","notes/phase59/w2-ex-ternary-a1c2-astra.md","notes/phase59/r1-e-direct-pie-review-neon.md","notes/phase59/r2-ex-ternary-a1c2-review-neon.md"]
+
+[[barrier]]
+id = "BA-276"
+name = "Universal maximal outer-gap unbounded-horizon obstruction (H = ∞) and period-2 p | (b + 1) threshold escapes (1/27, 1/25)"
+category = "actual_restriction"
+registry_ids = ["GF-523"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Achieving a uniform finite first-occurrence horizon inside a maximal outer-digit gap of mK_b(d) mod 1, or forcing full-alphabet carry-proof triggers in the period-2 p | (b + 1) law below the sharp length/multiplier threshold."
+blocked_mechanism = "Open gaps of mK_b(d) mod 1 touching an outer-digit Cantor endpoint (length 1/m) and period-2 p | (b + 1) triggers at threshold k − 1."
+statement = "For every base b ≥ 2, omitted digit d, and multiplier m ≥ 1, every open gap of mK_b(d) mod 1 of maximal length 1/m (or meeting an outer-digit endpoint) has unbounded first-occurrence horizon H = ∞, even when every point in the open gap forces d to occur; across all 14,400 open base-4 cylinders in the zero-gap census, exactly 48 are open-only (infinite horizon) versus 204 finite-horizon cylinders and 14,148 rejected cells. Separately, in the universal period-2 p | (b + 1) carry-proof law, dropping below the sharp threshold yields explicit periodic avoiding rationals (such as 1/27 and 1/25)."
+witness_or_bound = "48 open-only vs. 204 finite-horizon base-4 cylinders and unique length-6 9x triggers 111110, 222223; period-2 escapes 1/27, 1/25 (`phase59_w1_w_neon.py`, 114,722 exact checks)."
+bypass_conditions = "Restrict to strictly interior subarcs of open gaps (which have finite horizon and support the effective one-sided density bridge) and meet the sharp period-2 length/multiplier threshold (e.g. length-19 (18)^9 1 / (36)^9 3 for decimal 11x)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 114,722 exact checks)"
+sources = ["notes/phase59/w1-w-wildcard-neon.md","notes/phase59/r1-w-review-sol.md","notes/phase59/r1-w-recheck-sol.md","scripts/phase59_w1_w_neon.py"]

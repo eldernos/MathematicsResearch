@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3659 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3719 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 935 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 995 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5703,6 +5703,80 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase58SaturationEndpoint.golden_ratio_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2067) [GF-513](results.md#gf-513) | The golden ratio and its conjugate, at the exact constants. |
 | [`Phase58SaturationEndpoint.negative_trace_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2075) [GF-513](results.md#gf-513) | The two negative roots of `X^2 + 11 X + 29`. |
 | [`Phase58SaturationEndpoint.negative_trace_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2088) [GF-513](results.md#gf-513) | The strict exact-constant bounds for both negative roots of `X^2 + 11 X + 29`. |
+
+### Phase59AbcRadicals
+
+[`NormalityChecker/Phase59AbcRadicals.lean`](../NormalityChecker/Phase59AbcRadicals.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase59C1.abc_radical_power_bounds`](../NormalityChecker/Phase59AbcRadicals.lean#L191) [GF-519](results.md#gf-519) | The gcd upper bound and radical-product lower bound for any cut with linear size bounds. |
+| [`Phase59C1.abc_quadratic_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L395) [GF-519](results.md#gf-519) | The two radical limits for a sequence of positive cuts with eventual linear size bounds. |
+| [`Phase59C1.sqrtPrefix_floor`](../NormalityChecker/Phase59AbcRadicals.lean#L438) [GF-519](results.md#gf-519) | The computable natural square root gives the exact real floor. |
+| [`Phase59C1.signedNorm_ne_zero`](../NormalityChecker/Phase59AbcRadicals.lean#L446) [GF-519](results.md#gf-519) | A nonsquare radicand has nonzero signed norm at every positive denominator. |
+| [`Phase59C1.sqrt_floor_norm_pos`](../NormalityChecker/Phase59AbcRadicals.lean#L478) [GF-519](results.md#gf-519) | The unshifted norm is positive at every positive denominator. |
+| [`Phase59C1.abc_sqrt_radical_power_bounds`](../NormalityChecker/Phase59AbcRadicals.lean#L524) [GF-519](results.md#gf-519) | Uniform gcd and radical-product power bounds for square-root floor cuts. |
+| [`Phase59C1.abc_sqrt_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L540) [GF-519](results.md#gf-519) | The numerator and absolute norm of square-root floor cuts have radical exponent one. |
+| [`Phase59C1.shifted_sqrt_norm_ne_zero`](../NormalityChecker/Phase59AbcRadicals.lean#L548) [GF-519](results.md#gf-519) | Every fixed shift has nonzero norm at every cut, including when the shift is negative. |
+| [`Phase59C1.abc_shifted_sqrt_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L554) [GF-519](results.md#gf-519) | Both radical limits for the absolute shifted numerator and the absolute signed norm. |
+| [`Phase59C1.phiPrefix_floor`](../NormalityChecker/Phase59AbcRadicals.lean#L622) [GF-519](results.md#gf-519) | The computable golden-ratio cut agrees with the real floor. |
+| [`Phase59C1.phiCut_signed_values`](../NormalityChecker/Phase59AbcRadicals.lean#L663) [GF-519](results.md#gf-519) | At positive denominators the transformed golden-ratio numerator and norm have the stated integer values, so their natural-number representatives agree with… |
+| [`Phase59C1.abc_phi_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L683) [GF-519](results.md#gf-519) | For the golden ratio the two limits control `Z = 2p - q` and `F = q² + pq - p²`. |
+| [`Phase59C1.abc_sqrt_no_large_square_divisors`](../NormalityChecker/Phase59AbcRadicals.lean#L772) [GF-519](results.md#gf-519) | Eventually every square divisor of either square-root cut quantity has root below `q ^ η`. |
+| [`Phase59C1.abc_sqrt_two_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L793) [GF-519](results.md#gf-519) | The conditional radical limits for square-root cuts of `2`. |
+| [`Phase59C1.abc_sqrt_five_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L799) [GF-519](results.md#gf-519) | The conditional radical limits for square-root cuts of `5`. |
+| [`Phase59C1.abc_sqrt_eight_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L805) [GF-519](results.md#gf-519) | The conditional radical limits for the nonsquare, nonsquarefree radicand `8`. |
+| [`Phase59C1.abc_sqrt_twelve_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L811) [GF-519](results.md#gf-519) | The conditional radical limits for the nonsquare, nonsquarefree radicand `12`. |
+| [`Phase59C1.abc_decimal_sqrt_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L817) [GF-519](results.md#gf-519) | The conditional radical limits in composite radix ten. |
+| [`Phase59C1.abc_decimal_phi_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L824) [GF-519](results.md#gf-519) | The conditional radical limits for `2p - q` and the golden-ratio norm in radix ten. |
+
+### Phase59NonMonicQuadratic
+
+[`NormalityChecker/Phase59NonMonicQuadratic.lean`](../NormalityChecker/Phase59NonMonicQuadratic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase59NonMonicQuadratic.nonzeroDigits_mod_pow_le`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L47) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_pos`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L74) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_le_clog`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L80) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_one`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L92) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.carryWeight_one`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L96) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L99) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.prefixValue_zero`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L103) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.prefixValue_succ`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L107) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonzeroDigits_prefixValue`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L128) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonzeroCount_mul_le_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L189) [GF-518](results.md#gf-518) | Uniform fractional-digit multiplication bound for every real input. |
+| [`Phase59NonMonicQuadratic.nonzeroCount_eventually_gt`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L207) [GF-518](results.md#gf-518) | Every irrational real has arbitrarily many nonzero fractional digits in every radix. |
+| [`Phase59NonMonicQuadratic.paidPrefix_pair`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L238) [GF-518](results.md#gf-518) | A fixed prefix in each orientation can pay for the carry and reserve one further digit. |
+| [`Phase59NonMonicQuadratic.threshold_shift_lt_one`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L357) [GF-518](results.md#gf-518) | Shifting either threshold by a fixed number of digits eventually costs less than one. |
+| [`Phase59NonMonicQuadratic.nonmonic_allRadix_eventually_23_20_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L403) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonmonic_allRadix_frequently_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L437) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonzeroCount_binary_eq_wordCount`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L458) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonmaxCount_binary_eq_wordCount`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L468) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonmonic_binary_exact_overshoot_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L478) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.localized_nonmonic_allRadix_eventually_23_20`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L504) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.localized_nonmonic_allRadix_frequently`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L513) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.localized_nonmonic_binary_exact_overshoot`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L523) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irrational_of_irreducible_quadratic`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L557) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_allRadix_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L572) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_binary_exact_overshoot_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L583) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_mul_pow`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L596) [GF-518](results.md#gf-518) | A radix power shifts each integer digit product without changing its weight. |
+| [`Phase59NonMonicQuadratic.minMulWeight_attained`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L611) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.minMulWeight_le_admissible`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L617) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_allRadix_minWeight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L622) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_binary_exact_overshoot_minWeight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L633) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_quadratic_of_discriminant`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L653) [GF-518](results.md#gf-518) | A nonsquare natural discriminant certifies irreducibility over the rationals. |
+| [`Phase59NonMonicQuadratic.two_x_sq_sub_one_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L745) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.two_x_sq_sub_one_quaternary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L755) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.three_x_sq_sub_two_ternary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L763) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.five_x_sq_sub_two_base_five`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L769) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.five_x_sq_sub_two_decimal`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L775) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.ten_x_sq_sub_three_decimal`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L781) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.three_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L787) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.five_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L797) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.eleven_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L807) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.thirteen_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L819) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.negative_trace_nonmonic_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L831) [GF-518](results.md#gf-518) |  |
 
 ### PositivePowerRadix
 

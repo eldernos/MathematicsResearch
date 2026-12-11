@@ -1,0 +1,222 @@
+{
+  "active_phase59_workers": 0,
+  "caps": {
+    "address_space_bytes": 1073741824,
+    "cpu_affinity": 8,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "kill_after_seconds": 5,
+    "max_sqlite_pages": 16384,
+    "nice": 10,
+    "timeout_seconds": 150
+  },
+  "checkpoint": {
+    "compute_nanoseconds": 4532524892,
+    "final": {
+      "completed": 12,
+      "stage_ns": {
+        "carry:10": 486981246,
+        "carry:2": 314566339,
+        "carry:3": 393906993,
+        "carry:4": 406477989,
+        "carry:5": 435284785,
+        "carry:8": 476205611,
+        "transfer:10": 664459455,
+        "transfer:2": 177796233,
+        "transfer:3": 312019463,
+        "transfer:4": 228342133,
+        "transfer:5": 314971616,
+        "transfer:8": 321513029
+      },
+      "total": 12
+    },
+    "heartbeats": {
+      "resume": {
+        "events": [
+          {
+            "completed": 6,
+            "heartbeat": "start",
+            "stage": "carry:2"
+          },
+          {
+            "completed": 7,
+            "heartbeat": "committed",
+            "stage": "carry:2"
+          },
+          {
+            "completed": 7,
+            "heartbeat": "start",
+            "stage": "carry:3"
+          },
+          {
+            "completed": 8,
+            "heartbeat": "committed",
+            "stage": "carry:3"
+          },
+          {
+            "completed": 8,
+            "heartbeat": "start",
+            "stage": "carry:4"
+          },
+          {
+            "completed": 9,
+            "heartbeat": "committed",
+            "stage": "carry:4"
+          },
+          {
+            "completed": 9,
+            "heartbeat": "start",
+            "stage": "carry:5"
+          },
+          {
+            "completed": 10,
+            "heartbeat": "committed",
+            "stage": "carry:5"
+          },
+          {
+            "completed": 10,
+            "heartbeat": "start",
+            "stage": "carry:8"
+          },
+          {
+            "completed": 11,
+            "heartbeat": "committed",
+            "stage": "carry:8"
+          },
+          {
+            "completed": 11,
+            "heartbeat": "start",
+            "stage": "carry:10"
+          },
+          {
+            "completed": 12,
+            "heartbeat": "committed",
+            "stage": "carry:10"
+          },
+          {
+            "completed": 12,
+            "total": 12
+          }
+        ],
+        "sha256": "44db6153668d5fcbb8619895ecd777ea40601b92955dfd04519d7abfa2c14555"
+      },
+      "split": {
+        "events": [
+          {
+            "completed": 0,
+            "heartbeat": "start",
+            "stage": "transfer:2"
+          },
+          {
+            "completed": 1,
+            "heartbeat": "committed",
+            "stage": "transfer:2"
+          },
+          {
+            "completed": 1,
+            "heartbeat": "start",
+            "stage": "transfer:3"
+          },
+          {
+            "completed": 2,
+            "heartbeat": "committed",
+            "stage": "transfer:3"
+          },
+          {
+            "completed": 2,
+            "heartbeat": "start",
+            "stage": "transfer:4"
+          },
+          {
+            "completed": 3,
+            "heartbeat": "committed",
+            "stage": "transfer:4"
+          },
+          {
+            "completed": 3,
+            "heartbeat": "start",
+            "stage": "transfer:5"
+          },
+          {
+            "completed": 4,
+            "heartbeat": "committed",
+            "stage": "transfer:5"
+          },
+          {
+            "completed": 4,
+            "heartbeat": "start",
+            "stage": "transfer:8"
+          },
+          {
+            "completed": 5,
+            "heartbeat": "committed",
+            "stage": "transfer:8"
+          },
+          {
+            "completed": 5,
+            "heartbeat": "start",
+            "stage": "transfer:10"
+          },
+          {
+            "completed": 6,
+            "heartbeat": "committed",
+            "stage": "transfer:10"
+          },
+          {
+            "completed": 6,
+            "total": 12
+          }
+        ],
+        "sha256": "19ca4ba71cce046dd0e11322407b054015c0231c76c298e21aff9ae5fd91e68c"
+      }
+    },
+    "split": {
+      "completed": 6,
+      "stage_ns": {
+        "transfer:10": 664459455,
+        "transfer:2": 177796233,
+        "transfer:3": 312019463,
+        "transfer:4": 228342133,
+        "transfer:5": 314971616,
+        "transfer:8": 321513029
+      },
+      "total": 12
+    }
+  },
+  "evidence": "Finite certificate",
+  "final_check_utc": "2026-12-11T09:27:33Z",
+  "host": "hail",
+  "job": "p59-quad-nonmonic-audit",
+  "offline_replay": {
+    "opt": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 159,
+      "stdout_sha256": "6814bf582578a7031afbf0b7199b210b67d07772dc8c1ef85c2fbeaebc4f773d"
+    },
+    "plain": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 159,
+      "stdout_sha256": "6814bf582578a7031afbf0b7199b210b67d07772dc8c1ef85c2fbeaebc4f773d"
+    }
+  },
+  "packet": {
+    "bytes": 1611661,
+    "canonical_sha256": "121599890661ece63456e13c181b33aa12f8dcee2e5c7e23b5d32fc5a57c646e",
+    "sha256": "3cf33f546d83bc0527b39e20e8d100f0edad67d0e460c740ebd9ef0dd5e314e9"
+  },
+  "slot": "p59-quad-nonmonic-audit-v3",
+  "snapshot": {
+    "bytes": 573440,
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "765147dfd6af53269b46f3d7cd4ea6e37065a8d681ba6f3c26bb6568310c31bc"
+  },
+  "sources_sha256": {
+    "phase59_hail_radix.py": "069157e1bcfac9ce4b12127caec404fab05b8333e6e8495584f50a987e2ebf49",
+    "phase59_hail_worker.py": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+  }
+}
