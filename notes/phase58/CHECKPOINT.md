@@ -1,10 +1,12 @@
 # Phase 58 Checkpoint — Recurring ternary digits, filtering the logarithm on its actual shifts, and quadratic digit counts in every radix
 
 - **Branch:** `research/phase-58-classical-digit-distribution`
+- **Verified mathematical research commit (`MATH_SHA`):** `530d2a864db055eeb0e6638b9ebf73c4c45c5ab2`
+- **Verified mathematical tree (`MATH_TREE`):** `9f6c7cc3a015ee9cd571e592b2c09e2068d4b8cb`
 - **Base receipt SHA:** `cfe6a7ed4c0e967e710e0cd3be28db5c11006695` (`origin/research/phase-57-classical-digit-distribution`)
 - **Base verified math SHA:** `bc6fae863988909e7295fdf04cbf49833ffeab71` (tree `db169fc652bccbe96d647547dd18d175631e9c6e`)
 - **Main branch (untouched):** `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`
-- **Current wave:** **Wave IV — Repository Integration & Full Hail Release Gate (in progress)**
+- **Status:** **COMPLETE — FULL HAIL RELEASE GATE PASSED (`371/371` checks `PASS`, `3,659` named public Lean theorems/lemmas, `697` registered results, `271` barriers, `0` active Hail jobs)**
 
 ## Completed & Cross-Provider Audited Lanes (14/14 Accepted, 0 Open Critical/Major/Minor)
 
@@ -24,11 +26,11 @@
 | II | `W2-Ex-LogPiSameOrigin` | `Astra` (`xhigh`) | `Grok 4.7` (`xhigh`) | Accept (0 findings) | `notes/phase58/w2-ex-logpi-sameorigin-astra.md`, `scripts/phase58_w2_ex_logpi_sameorigin_astra.py`, `notes/phase58/r2-ex-logpi-sameorigin-review-grok.md` |
 | III | `W3-Lean-AllRadixQuad` | `Sol` (`xhigh`) | `Grok 4.7` (`xhigh`) | Accept on Hail (41 public theorems, standard axioms, 0 external inputs) | `NormalityChecker/Phase58AllRadixQuadratic.lean`, `notes/phase58/w3-lean-allradix-sol.md`, `notes/phase58/r3-lean-allradix-review-grok.md` |
 | III | `W3-Lean-SaturationEndpoint` | `Sol` (`xhigh`, Cursor) | `Grok 4.7` (`xhigh`) | Accept on Hail (29 public theorems, standard axioms, 0 external inputs) | `NormalityChecker/Phase58SaturationEndpoint.lean`, `notes/phase58/w3-lean-saturation-sol.md`, `notes/phase58/r3-lean-saturation-review-grok.md` |
-| III | `W3-Papers-CandidateP-v6` | `Sonnet` (`high`) | Hail 2-pass PDF + checker audit | Built cleanly on Hail (41 pp., 0 warnings, deterministic PDF) | `papers/candidate-p-quadratic-binary-digits-v6/*` |
+| III | `W3-Papers-CandidateP-v6` | `Sonnet` (`high`) | Hail 2-pass PDF + checker audit | Built cleanly on Hail (41 pp., 0 warnings, deterministic PDF `6ff32170...`) | `papers/candidate-p-quadratic-binary-digits-v6/*` |
 
-## Wave IV Integration State
-- Registry: `GF-512`–`GF-517` (`docs/registry/GF.toml`, `docs/atlas/formalization-coverage.toml`, `notes/phase38/coverage-manifest.toml` = 697).
-- Barriers: `BA-267`–`BA-271` (`docs/atlas/barriers.toml` = 271, `docs/atlas/BARRIERS_SCHEMA.md`, `notes/phase38/representation-graph.json`).
-- Lean wiring: `NormalityChecker.lean`, `Audit.lean`, `docs/data/topics.toml`.
-- Benchmarks & Docs: `docs/benchmarks/occurrence-benchmarks.toml` (permanent statuses unchanged), `docs/research-frontier.md`, `docs/research-coordination.md`, `README.md`.
-- Next: local validation -> pre-gen research commit -> Hail generated-artifact refresh (`readme_theorems.lean`, `figures/build.py`, `portal.py build`) -> amend research commit -> full Hail release gate -> receipt commit -> push to `origin` (`main` untouched).
+## Wave IV Integration & Verification Seal
+- Registry: `GF-512`–`GF-517` (`697` registered results, `portal.py check --strict` PASS).
+- Barriers: `BA-267`–`BA-271` (`271` barrier records, `17,423` exact assertions PASS).
+- Lean 4: `3,659` named public theorems and lemmas (`+70` zero-external-input Phase 58 theorems), full `verify.sh` (`371/371` PASS, `Fallback: no`) + standalone `leanchecker` PASS.
+- Full verification receipt: [`notes/phase58/verification.md`](verification.md).
+- Cross-provider AI review is not independent human peer review.
