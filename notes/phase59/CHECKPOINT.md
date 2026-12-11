@@ -1,22 +1,10 @@
-# Phase 59 Checkpoint — Force a recurring classical digit, count the true logarithm matches, and test what abc can buy
+# Phase 59 Checkpoint — COMPLETE & VERIFIED
 
+- **Phase:** Phase 59 — Force a recurring classical digit, count the true logarithm matches, and test what `abc` can buy
 - **Branch:** `research/phase-59-classical-digit-distribution`
-- **Base receipt SHA:** `2a5b64e0506d4ee2f386bba8f797b2d068c5f722` (`origin/research/phase-58-classical-digit-distribution`)
-- **Base verified math SHA:** `530d2a864db055eeb0e6638b9ebf73c4c45c5ab2` (tree `9f6c7cc3a015ee9cd571e592b2c09e2068d4b8cb`)
-- **Main branch (untouched):** `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`
-- **Current wave:** **Wave I — Independent Discovery & Hail Certificate Searches**
-
-## Wave I Roster (Disjoint Owned Files)
-
-| Lane | Owner | Disjoint Owned Files | Status |
-| --- | --- | --- | --- |
-| `W1-A1-TernaryMultiCut` | `Sol` (`xhigh`) | `notes/phase59/w1-a1-ternary-multicut-sol.md`, `scripts/phase59_w1_a1_ternary_sol.py` | Launching |
-| `W1-A2-PellEarlyVisit` | `Astra` (`xhigh`) | `notes/phase59/w1-a2-pell-early-astra.md`, `scripts/phase59_w1_a2_pell_astra.py` | Launching |
-| `W1-B1-LogShortHits` | `Sol` (`xhigh`, Cursor) | `notes/phase59/w1-b1-log-short-hits-sol.md`, `scripts/phase59_w1_b1_log_sol.py` | Launching |
-| `W1-B2-LogPlacedHit` | `Astra` (`xhigh`) | `notes/phase59/w1-b2-log-placed-hit-astra.md`, `scripts/phase59_w1_b2_log_astra.py` | Launching |
-| `W1-C-SubspaceAbc` | `Sol` (`xhigh`, Cursor) | `notes/phase59/w1-c-subspace-abc-sol.md`, `scripts/phase59_w1_c_subspace_abc_sol.py` | Launching |
-| `W1-D-QuadNonMonic` | `Sol` (`xhigh`) | `notes/phase59/w1-d-quad-nonmonic-sol.md`, `scripts/phase59_w1_d_quad_nonmonic_sol.py` | Launching |
-| `W1-E-DirectPiE` | `Astra` (`xhigh`) | `notes/phase59/w1-e-direct-pie-astra.md`, `scripts/phase59_w1_e_direct_pie_astra.py` | Launching |
-| `W1-F-LitAudit` | `Sonnet` (`high`, Antigravity) | `notes/phase59/w1-f-lit-audit-sonnet.md` | Launching |
-| `W1-Hail-Phase59` | `Sol` (`high`, Cursor) | `notes/phase59/search-runs.md`, `notes/phase59/w1-hail-engine-sol.md`, `notes/phase59/manifests/*`, `scripts/phase59_hail_*.py` | Launching |
-| `W1-W-Wildcard` | `Neon` (`self`) | `notes/phase59/w1-w-wildcard-neon.md`, `scripts/phase59_w1_w_neon.py` | Launching |
+- **Verified mathematical commit (`MATH_SHA`):** `3d2f23779f8f7aca95a7f16a57007949ee0d33fb`
+- **Verified mathematical tree (`MATH_TREE`):** `4a9b3685012747620058c458cde2c4f701e98410`
+- **Phase 58 receipt parent:** `2a5b64e0506d4ee2f386bba8f797b2d068c5f722`
+- **`main` branch (local & `origin`, untouched):** `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`
+- **Status:** **COMPLETE.** All four waves executed, all 16 cross-provider audits accepted with all findings repaired, both new Lean 4 modules (`Phase59NonMonicQuadratic` [41 theorems] & `Phase59AbcRadicals` [19 public theorems, strictly `Conditional` on `habc : Phase59C1.RationalABC`, 0 axioms]) wired and `leanchecker`-verified, `Candidate P v7` deterministically built on Hail (44 pp., 0 warnings), 3 bounded Hail search jobs sealed (`0` active jobs), full Hail release gate passed (`374/374` checks, `3,719` named public theorems/lemmas, `703` registered results `GF-518`–`GF-523`, `276` barrier records `BA-272`–`BA-276`), and verification receipt written in [`notes/phase59/verification.md`](verification.md).
+- **Evidence & peer-review caveat:** No permanent benchmark status in `BC-01`–`BC-50` or `BF-01`–`BF-27` changed. Cross-provider AI review is internal automated auditing and is not independent human peer review.
