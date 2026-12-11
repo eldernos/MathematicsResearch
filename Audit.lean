@@ -2201,7 +2201,15 @@ run_cmd do
     ``NormalityChecker.Phase54ArithmeticCertificates.HasThreeBase4RecurrentDigits,
     ``NormalityChecker.Phase55ClassicalRecurrence.laggedDisplacementAvg,
     ``NormalityChecker.Phase56ClassicalRecurrence.TernaryRecurs,
-    ``NormalityChecker.Phase56ClassicalRecurrence.RadixHitWait]
+    ``NormalityChecker.Phase56ClassicalRecurrence.RadixHitWait,
+    ``NormalityChecker.Phase58AllRadixQuadratic.radixK,
+    ``NormalityChecker.Phase58AllRadixQuadratic.sqrtCountBounds,
+    ``NormalityChecker.Phase58AllRadixQuadratic.radixCarry_bounds,
+    ``NormalityChecker.Phase58AllRadixQuadratic.irreducible_monic_allRadix_bounds,
+    ``NormalityChecker.Phase58SaturationEndpoint.QuadraticOvershoot,
+    ``NormalityChecker.Phase58SaturationEndpoint.ExactQuadraticOvershoot,
+    ``NormalityChecker.Phase58SaturationEndpoint.finite_endpoint_of_column_estimates,
+    ``NormalityChecker.Phase58SaturationEndpoint.binary_saturationEndpoint]
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]

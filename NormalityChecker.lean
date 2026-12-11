@@ -205,3 +205,5 @@ public import NormalityChecker.Phase56Quadratic2320
 public import NormalityChecker.Phase56ClassicalRecurrence
 public import NormalityChecker.Phase57QuadraticFamily
 public import NormalityChecker.Phase57TernaryCarry
+public import NormalityChecker.Phase58AllRadixQuadratic
+public import NormalityChecker.Phase58SaturationEndpoint

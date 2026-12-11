@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 57"
+status_as_of = "Phase 58"
 category_count = 5
-record_count = 266
+record_count = 271
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4290,3 +4290,83 @@ bypass_conditions = "At p = 23, use a criterion outside the obstructed class (su
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with 184,385 exact checks; the positive D⁻ < 1/2 carry-state density and infinite flip/outer-digit recurrence theorems are kernel-verified in NormalityChecker.Phase57TernaryCarry)"
 sources = ["notes/phase57/w1-w-wildcard-neon.md","notes/phase57/r1-w-review-sol.md","notes/phase57/r1-w-recheck-sol.md","notes/phase57/r1-w-final-sol.md","scripts/phase57_w1_w_neon.py"]
+
+[[barrier]]
+id = "BA-267"
+name = "Ternary √5 mod-2^k bridge obstruction violating the floor bound 0 < D_m < 2P_m + 1, Corvaja–Zannier complete-Pell-period obstruction, and sharp odd-norm 1,3-cycle ceiling K = 1 under 1-omission"
+category = "information_limitation"
+registry_ids = ["GF-514"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving ternary 1 recurrence in √5 or √2 (OB-02) from synchronized mod-2^k square/companion carry tests alone, from fitting a complete Pell convergent period inside the accuracy window, or from local base-3 carry bounds in the odd-norm branch under eventual 1-omission."
+blocked_mechanism = "Synchronized square and companion carry tests modulo any fixed power of two divisible by 8 without enforcing 0 < D_m < 2P_m + 1; complete-period Pell equidistribution on m ≤ (2 − ε) log_3 Q_n; and local base-3 carry lower bounds under odd-norm 1-omission."
+statement = "After any genuine ternary prefix of √5, an explicit bridge produces arbitrarily long outer-only windows passing both synchronized square and companion carry tests modulo any fixed power of two divisible by 8, failing only the real Archimedean floor bound 0 < D_m < 2P_m + 1 that selects the genuine √5 orbit (while the relaxed mod-8 graph retains its 02 limit cycle). Independently, by Corvaja–Zannier Proposition 2 (External input), removing the 3-part from each Pell denominator Q_n of √5 or √2 leaves multiplicative order ord_{R_n}(3) growing faster than log Q_n, ruling out fitting a complete period (or any divisor ≥ Q_n^δ) inside the convergent accuracy window on any infinite subsequence. Finally, while eventual 1-omission doubles the base-3 carry constant to K = 2 in the even-norm branch, the odd-norm branch has sharp uniform local constant K = 1 attained by the carry cycle 1, 3, 1, 3, ... on arbitrarily long genuine prefixes of varying quadratic roots with exact floors."
+witness_or_bound = "Mod-8/16/32 synchronized bridges from anchors 20, 56, 90 (`phase58_w1_a1_ternary_sol.py`); ord_{R_n}(3)/log Q_n → ∞ (`phase58_w1_a2_pell_astra.py`); exact-floor 1,3-cycle quadratic prefixes (`phase58_w2_ex_ternary_ac_sol.py`)."
+bypass_conditions = "Use the real floor inequality 0 < D_m < 2P_m + 1 to force an early Pell-numerator visit inside the accuracy window or a visit to the union [0, 1/20000] ∪ [4/81, 1/2] at unbounded cuts."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays; Corvaja–Zannier Prop. 2 is an External input for the Pell-period growth)"
+sources = ["notes/phase58/w1-a1-ternary-union-sol.md","notes/phase58/w1-a2-pell-convergents-astra.md","notes/phase58/w2-ex-ternary-ac-sol.md","notes/phase58/r1-a1-ternary-review-grok.md","notes/phase58/r1-a2-pell-review-grok.md","notes/phase58/r2-ex-ternary-ac-review-grok.md"]
+
+[[barrier]]
+id = "BA-268"
+name = "Literal ln 2 paired-window zero-match translate preserving all 721 overlapping prime incidences, non-neutrality of filtering outside cancellation overlap, and empty contiguous ray heads at 15 and 17"
+category = "information_limitation"
+registry_ids = ["GF-515"]
+expansion_ids = ["EA-05","EA-33"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving positive packet density of genuine fourth-label matches (D⁻(ln 2; 4) < 1) from odd-part ray removal {5, 7}, overlapping prime incidences, or uncorrected filtered conditional entropy H(B | C) > log 3."
+blocked_mechanism = "Simultaneous removal of odd-part rays F_5, F_7 on (q, 5q/4], uncorrected filtered digits after an insertion, and overlapping prime-incidence counts without literal numerator recurrence."
+statement = "Odd parts 15 and 17 never have vanishing contiguous ray heads, and outside the exact cancellation overlap (or before the 2-adic entry threshold s_{7,5} = 229) filtering is not neutral: BA-260 translates produce 8, 49, and 135 filtered hits versus 0 literal hits on three subwindows. On every packet B_q, one translated origin yields zero genuine matches across both the removal window and both sides of the 5-insertion (with all twelve off-diagonal pairs asymptotically equidistributed), yet after the 5-insertion its uncorrected filtered digit matches 1/3 + o(1) of labels with conditional entropy strictly above log 3. At q = 243, one translated origin preserves all 721 overlapping prime incidences while producing zero separated lags on the 29 window pairs (versus 9 negative and 7 positive displacements ≥ 1/4 for literal ln 2)."
+witness_or_bound = "Empty contiguous heads for d = 15, 17 (`phase58_w1_b1_log_sol.py`); paired-window 5-insertion control (`phase58_w1_b2_log_astra.py`, `phase58_w2_ex_log_b1b2_astra.py`); 721 overlapping prime incidences at q = 243 (`phase58_w2_ex_logpi_sameorigin_astra.py`)."
+bypass_conditions = "Prove recurrence of the literal surviving numerator on infinitely many agreeing removal windows, or prove infinitely many disagreeing removal windows in the two-word dichotomy (which yields D⁻(ln 2; 4) ≤ 5/12)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase58/w1-b1-log-filter-sol.md","notes/phase58/w1-b2-log-surviving-astra.md","notes/phase58/w2-ex-log-b1b2-astra.md","notes/phase58/w2-ex-logpi-sameorigin-astra.md","notes/phase58/r1-b1-logfilter-review-grok.md","notes/phase58/r1-b2-logsurviving-review-grok.md","notes/phase58/r2-ex-log-b1b2-review-grok.md","notes/phase58/r2-ex-logpi-sameorigin-review-grok.md"]
+
+[[barrier]]
+id = "BA-269"
+name = "Sparse common-origin π counterexample preserving every BBP coefficient lcm and single-slot prime residue with vanishing lag means, and finite-window fixed-head continuation"
+category = "information_limitation"
+registry_ids = ["GF-516"]
+expansion_ids = ["EA-05"]
+benchmarks = ["BC-08","BF-24"]
+target_property = "Proving positive mean hexadecimal lag displacement (D⁻(π; 16) < 1) solely from BBP coefficient lcms, single-slot prime residues (3n < p ≤ 4n), or finitely many fixed arctangent-head windows."
+blocked_mechanism = "BBP coefficient lcm divisibility, single-slot prime residue preservation for 3n < p ≤ 4n, and finite-window fixed arctangent enclosures."
+statement = "An explicit fixed sparse real series on a single origin preserves every BBP coefficient lcm and every single-slot prime residue (3n < p ≤ 4n) while its hexadecimal lag displacement means tend to zero (and discrepancy tends to 1). Similarly, against any fixed finite collection of strict arctangent-head windows, a sparse continuation passes all finite windows while its discrepancy tends to 1; only unbounded unwrapped comparisons with shrinking residual force the origin to equal π."
+witness_or_bound = "Sparse BBP-lcm-preserving series (`phase58_w1_d_euler_pi_astra.py`); finite-window sparse continuation (`phase58_w2_ex_logpi_sameorigin_astra.py`)."
+bypass_conditions = "Supply an unbounded unwrapped real-magnitude displacement bound coupling the literal BBP numerator with an independent arctangent head at one common lag h < N."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase58/w1-d-euler-pi-astra.md","notes/phase58/w2-ex-logpi-sameorigin-astra.md","notes/phase58/r1-d-euler-pi-review-grok.md","notes/phase58/r2-ex-logpi-sameorigin-review-grok.md"]
+
+[[barrier]]
+id = "BA-270"
+name = "Complete closure of BA-266's reapplied-offset Cesàro loophole at p = 23 (q ≥ −5), universal convex block-first reduction, and 1-block q ≥ −12 refutation via u_** = 665/47996"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-517"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Proving min_{0 ≤ k < 23} D⁻(x + k/23; 3) < 1/3 via any nondecreasing convex block-first criterion, any reapplied-offset Cesàro mean with fixed weights and q ≥ −5, or any 1-block fixed-weight power mean with q ≥ −12."
+blocked_mechanism = "All nondecreasing convex block-first discrepancy averages; reapplied-offset 11-phase averages and infinite Cesàro limits with bounded coboundaries for all w ∈ Δ_{22}, q ≥ −5; and all 1-block fixed-weight power means M_{w,q} for q ≥ −12 at p = 23."
+statement = "For every base b ≥ 2, prime p ∤ b, threshold τ ∈ (0, 1), and nondecreasing convex φ on [0, 1], sup_u (1/p) Σ φ(D(σ_k(u))) < φ(τ) implies sup_u A_p(u) < τ, retiring every convex block-first criterion at p = 23. Closing BA-266's reapplied-offset loophole, for every w ∈ Δ_{22} there exists j* ∈ {0, ..., 22} such that both x_0 = 662/88573 + j*/23 (with exact full-cycle coboundary cancellation) and 2^{ℵ₀} explicit irrationals x(ω) satisfy the unmodified 11-phase reapplied-offset inequality > 1/3 simultaneously for all q ≥ −5 and all B ≥ 1, and satisfy the same strict inequality in the infinite Cesàro limit with any bounded telescoping coboundary g − g ∘ S (2‖g‖_∞/R → 0; on a single finite 11-phase irrational window a bounded coboundary can reverse the sign). Finally, at u_** = 665/47996, min_k D(σ_k(u_**)) = 1859831/6071494 > 3/10 > 75/253, 14/23 translates exceed 1/3, and M_{−12}(u_**) > 1/3 (exact integer cutoff q = −12, real crossing in (−13, −12)), retiring every 1-block fixed-weight M_{w,q} for q ≥ −12 on 2^{ℵ₀} irrationals."
+witness_or_bound = "x_** = 662/88573 (14/23 shifts > 1/3 on 5-point weight, peak j = 22 > 37/100); u_** = 665/47996 (M_{−12} > 1/3, M_{−13} < 1/3; `phase58_w1_w_neon.py`, 56,536 exact checks)."
+bypass_conditions = "At p = 23, use genuinely data-dependent weights, multi-block non-convex criteria, or 1-block exponents q ≤ −13 outside period-11 lifts; alternatively certify the open linear 1-block average A_p(u) < 1/3 at p ∈ {17, 19}."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 56,536 exact checks)"
+sources = ["notes/phase58/w1-w-wildcard-neon.md","notes/phase58/r1-w-review-sol.md","notes/phase58/r1-w-recheck-sol.md","scripts/phase58_w1_w_neon.py"]
+
+[[barrier]]
+id = "BA-271"
+name = "Quadratic opposite-orientation zero-carry barrier (X² − b^m X + 1) and all-base prime-power carry-proof threshold escapes (1/9, 1/16, 1/81, and unbounded 0-horizon endpoint 3641/6144)"
+category = "transfer_counterexample"
+registry_ids = ["GF-512","GF-517"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving Ridout-free all-radix nonzero counts in the opposite digit orientation of the same quadratic root via pointwise carry positivity, or lowering the prime-power carry-proof multiplier/length below the sharp threshold in bases 4, 5, and 10."
+blocked_mechanism = "Pointwise carry positivity T_m ≥ 1 in the opposite orientation of a fixed quadratic root; carry-proof full-alphabet forcing at multiplier m = 3 (base 4), m = 4 (base 5), m = 9 (base 10), or finite-horizon 0-forcing from 1^6 in base-4 9x."
+statement = "The smaller root of X² − b^m X + 1 has genuine zero carries T_k = 0 at every cut k = m, ..., 2m − 1, showing why pointwise carry positivity fails in the opposite digit orientation of the same root (requiring Ridout as an External input for opposite-orientation nonzero/nonmaximal bounds, whereas the direct orientation is Ridout-free in Phase58AllRadixQuadratic). Separately, in the universal prime-power carry-proof law for b ≥ 3 and p | (b − 1), multipliers below b fail via explicit periodic avoiding rationals: 1/9 = 0.(013)_4 ∈ K_4(2) at m = 3, 1/16 = 0.(0124)_5 ∈ K_5(3) at m = 4, and 1/81 = 0.(012345679)_{10} ∈ K_{10}(8) at m = 9; at base-4 multiplier m = 9, 1^5 escapes and minimal full-alphabet trigger 1^6 has unbounded first-occurrence horizon for digit 0 via the analytic endpoint 3641/6144 = 0.211323(1)_4 (1^7 and 2^7 are minimal finite-horizon triggers)."
+witness_or_bound = "X² − b^m X + 1 zero carries on [m, 2m−1] (`phase58_w1_c_allradix_sol.py`, `p58-allradix-audit`); 1/9, 1/16, 1/81, and y_h = 3641/6144 − 4^{−h} for h ≥ 8 (`phase58_w1_w_neon.py`)."
+bypass_conditions = "For opposite quadratic orientations, supply Ridout (External input) or prove an o(N) zero-carry count for a fixed root; for prime-power carry-proof forcing, use p^k ≥ b and finite-horizon length ≥ p^k + 1 (or 1^7 in base-4 9x)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays; direct-orientation all-radix bounds are kernel-verified in NormalityChecker.Phase58AllRadixQuadratic)"
+sources = ["notes/phase58/w1-c-allradix-quad-sol.md","notes/phase58/w1-w-wildcard-neon.md","notes/phase58/r1-c-allradix-review-grok.md","notes/phase58/r1-w-review-sol.md","notes/phase58/r1-w-recheck-sol.md"]

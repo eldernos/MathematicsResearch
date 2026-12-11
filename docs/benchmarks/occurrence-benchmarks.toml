@@ -7,7 +7,7 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 57"
+status_as_of = "Phase 58"
 id_prefix = "OB"
 
 [[occurrence]]
@@ -16,20 +16,20 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-14"]
-registry_ids = ["GF-461", "GF-466", "GF-474", "GF-479", "GF-486", "GF-488", "GF-496", "GF-500", "GF-501", "GF-506"]
+registry_ids = ["GF-461", "GF-466", "GF-474", "GF-479", "GF-486", "GF-488", "GF-496", "GF-500", "GF-501", "GF-506", "GF-512", "GF-513"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Power: Bailey, Borwein, Crandall and Pomerance (2004) proved at least c·N^(1/2) occurrences of each binary digit; using Ridout (1957) as external input, Vandehey (2017/2018) reached liminf C_1(N)/√N ≥ √2 and Dubickas (2019, AADM 13) proved limsup C_1(N)/√N ≥ √(8/π) for ones of √d. GF-461 raised liminf to √(2H) ≈ 1.42774, GF-466 reached > 1.485725 on paper (1.476414 in Lean), GF-474 reached > √(2297/1000) > 1.515585 on paper (√(222/100) in Lean), GF-488 reached > √(117/50) > 1.529705 on paper and eventually > √(1118609/500000) > 1.495733 in Lean, GF-496 raised the paper bound via a 435-leaf 64^8-cell exact certificate to liminf C_e(N)/√N > √585561/500 > 1.530439 for both binary digits e ∈ {0, 1} of √2 and φ, GF-500 unconditionally kernel-verifies eventually C_e(N)/√N > √(23/10) > 1.516575 under RidoutDyadic in NormalityChecker.Phase56Quadratic2320, and GF-506 extends the zero-external-input unconditional binary limsup (C_1(N) − √(8N/π))/N^(1/10) ≥ K_0 > 1/480 across every monic and primitive power-of-two real irreducible quadratic (for both the larger root's ones and smaller conjugate's zeros), proves aligned base-2^k limsup improvements strictly above √(8/(πk)) for every fixed k ≥ 2 (base-4 nonzero count ≥ 2√(8/(7π)) ≈ 1.2063, base-8 ≥ 2√(12/(13π)) ≈ 1.0846), and kernel-verifies both binary √(8/π) and base-4 parity (> (√(8/π) + 1/12)/√2) across the full monic/dyadic quadratic family in NormalityChecker.Phase57QuadraticFamily (plus all-base discrepancy rate N(1 − D_N) ≫ (log N)^(5/2)/√(log log N) in GF-501)."
+strongest_lower_count = "Power: Bailey, Borwein, Crandall and Pomerance (2004) proved at least c·N^(1/2) occurrences of each binary digit; using Ridout (1957) as external input, Vandehey (2017/2018) reached liminf C_1(N)/√N ≥ √2 (and noted without proof in Remark 7.1 that √(8/π) − ε appears provable for √2) and Dubickas (2019, AADM 13) proved limsup C_1(N)/√N ≥ √(8/π) for ones of √d. GF-461 raised liminf to √(2H) ≈ 1.42774, GF-466 reached > 1.485725 on paper (1.476414 in Lean), GF-474 reached > √(2297/1000) > 1.515585 on paper (√(222/100) in Lean), GF-488 reached > √(117/50) > 1.529705 on paper and eventually > √(1118609/500000) > 1.495733 in Lean, GF-496 raised the paper bound via a 435-leaf 64^8-cell exact certificate to liminf C_e(N)/√N > √585561/500 > 1.530439 for both binary digits e ∈ {0, 1} of √2 and φ, GF-500 kernel-verifies eventually C_e(N)/√N > √(23/10) > 1.516575 under RidoutDyadic in NormalityChecker.Phase56Quadratic2320, GF-512 removes Ridout completely for the larger root's binary ones (and smaller conjugate's zeros) across every monic and dyadic real quadratic — kernel-verifying eventual C_1(N)/√N > √(23/10) > 1.516575 in NormalityChecker.Phase58AllRadixQuadratic with zero external inputs (and > 1.530439 on paper via GF-496), while also kernel-verifying all-radix nonzero-digit bounds in every base b ≥ 2 (base-4 limsup ≥ 2√(5/(3π)) > 1.45672, liminf ≥ √(23/12) > 1.38443; base-8 limsup ≥ 2√(11/(7π)) > 1.41449; base-10 limsup ≥ 2√(14/(9π)) > 1.40733, liminf ≥ √(161/90) > 1.33749) — and GF-513 unconditionally kernel-verifies SaturationEndpoint and the strict binary overshoot (C_1(N) − √(8N/π))/N^(1/10) ≥ K_0 > 1/480 (plus aligned base-2^k K_0·k^(−9/10)) across the full monic and dyadic real quadratic family in NormalityChecker.Phase58SaturationEndpoint (zero external inputs; plus all-base discrepancy rate N(1 − D_N) ≫ (log N)^(5/2)/√(log log N) in GF-501)."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Sublinear waiting time, by Ridout's restricted-denominator theorem (Ridout 1957): for every ε > 0 and all sufficiently large N, each binary digit occurs between positions N + 1 and (1 + ε)N + 1, because a run of one digit of length H after position N would give a rational with denominator dividing 2^N within 2^(−N−H) of the number. Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
 strength_class = "literature"
-source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518; D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131; A. Dubickas, AADM 13 (2019), 346–360; sharpened constants, unconditional N^(1/10) overshoot across all monic/dyadic real quadratics, and base-2^k leading upgrades in GF-461, GF-466, GF-474, GF-488, GF-496, GF-500 and GF-506"
+source = "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518; D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131; A. Dubickas, AADM 13 (2019), 346–360; sharpened Ridout-free all-radix constants and kernel-verified N^(1/10) overshoot across all monic/dyadic real quadratics in GF-461, GF-466, GF-474, GF-488, GF-496, GF-500, GF-506, GF-512 and GF-513"
 evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound and Ridout's waiting time are published external inputs; GF-500 unconditionally kernel-verifies eventually C_e(N)/√N > √(23/10) > 1.516575 under RidoutDyadic in Phase56Quadratic2320, GF-496 proves liminf > √585561/500 > 1.530439 on paper, and GF-506 extends the zero-external-input binary N^(1/10) overshoot (K_0 > 1/480) to every monic/dyadic real irreducible quadratic, proves base-2^k leading upgrades strictly above √(8/(πk)) for all k ≥ 2 (base-4 ≥ 2√(8/(7π))), and kernel-verifies binary √(8/π) and base-4 parity (> (√(8/π) + 1/12)/√2) in Phase57QuadraticFamily. Positive lower frequency is the open Borel-type question."
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The square-root power bound and Ridout's waiting time are published external inputs; GF-512 removes Ridout completely for the larger root's binary ones (and smaller conjugate's zeros) across every monic and dyadic real quadratic — kernel-verifying eventual C_1(N)/√N > √(23/10) > 1.516575 (and all-radix K_b^+ bounds in every base b ≥ 2) in Phase58AllRadixQuadratic with zero external inputs (and > 1.530439 on paper) — while Ridout remains used for the opposite orientation (zeros of the larger root, ones of the smaller) in GF-500 and GF-496, and GF-513 unconditionally kernel-verifies the binary N^(1/10) overshoot (K_0 > 1/480) and aligned base-2^k transfer in Phase58SaturationEndpoint (zero external inputs). Positive lower frequency is the open Borel-type question."
 
 [[occurrence]]
 id = "OB-02"
@@ -37,12 +37,12 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-13", "EOP-14"]
-registry_ids = ["GF-410", "GF-428", "GF-461", "GF-467", "GF-470", "GF-473", "GF-478", "GF-480", "GF-484", "GF-486", "GF-488", "GF-491", "GF-496", "GF-499", "GF-501", "GF-502", "GF-507", "GF-511"]
+registry_ids = ["GF-410", "GF-428", "GF-461", "GF-467", "GF-470", "GF-473", "GF-478", "GF-480", "GF-484", "GF-486", "GF-488", "GF-491", "GF-496", "GF-499", "GF-501", "GF-502", "GF-507", "GF-511", "GF-512", "GF-514", "GF-517"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Open"
-strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality. For combined nonzero digits, GF-512 kernel-verifies with zero external inputs that √2 obeys limsup C_(≠0)(N; √2; 3)/√N ≥ 2/√π > 1.12837 and eventual C_(≠0)(N; √2; 3)/√N > √(23/20) > 1.07238 in NormalityChecker.Phase58AllRadixQuadratic (without isolating a single prescribed digit)."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Open"
@@ -50,7 +50,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see the weak Borel problem EOP-14 and, for the digit 1, Mahler's question EOP-13"
 evidence = "Open"
-notes = "This is the central weak Borel case. If a ternary digit occurs only finitely often, the tail y of the expansion after its last occurrence uses the two remaining digits, and y is an irrational algebraic number whenever the number is. Omission of the digit 1 puts y in the middle-thirds Cantor set, which is the question EOP-13. GF-502 kernel-verifies in Phase56ClassicalRecurrence that min(C_0(N; x), C_2(N; x)) ≥ ⌊C_1(N; 2x)/2⌋ and full ternary alphabet recurrence in x is equivalent to recurrence of 1 in both x and 2x (specialized to (φ, √5) and (√2, √8)); GF-507 and GF-511 further kernel-verify in Phase57TernaryCarry the every-cut [4/81, 1/2] √5 square-residue theorem (m ≥ 4, witness m = 8), the all-power-of-2 carry-proof dichotomy (102/120 in 2x, 1^(2^(k-1)) in 2^k x for k ≥ 3, minimal 111 in 8x within 5 places), and D⁻ < 1/2 carry-state density and flip recurrence, while proving on paper synchronized two-trit cap ≤ 2 and period-8 integral carry uniqueness (≤ 1), base-9 pair-count coefficients (27/34, 6/5, 3/2), and an 8,180-cut exact census; bounded-gap controls and carry-channel escape barriers (BA-258, BA-262, BA-265) leave OB-02 open."
+notes = "This is the central weak Borel case. If a ternary digit occurs only finitely often, the tail y of the expansion after its last occurrence uses the two remaining digits, and y is an irrational algebraic number whenever the number is. Omission of the digit 1 puts y in the middle-thirds Cantor set, which is the question EOP-13. GF-502 kernel-verifies in Phase56ClassicalRecurrence that min(C_0(N; x), C_2(N; x)) ≥ ⌊C_1(N; 2x)/2⌋ and full ternary alphabet recurrence in x is equivalent to recurrence of 1 in both x and 2x (specialized to (φ, √5) and (√2, √8)); GF-507 and GF-511 kernel-verify in Phase57TernaryCarry the every-cut [4/81, 1/2] √5 square-residue theorem, the all-power-of-2 carry-proof dichotomy, and D⁻ < 1/2 carry-state density; GF-512 kernel-verifies base-3 nonzero-digit √N counts (K_3^+ = 1, liminf ≥ √(23/20), limsup ≥ 2/√π) with zero external inputs; GF-514 proves sharp dual-constant narrow-residue windows (r_m(√5) ≤ 1/20000 forces {0, 1, 2} in 6 places of √5 and 13 of φ; r_m(√2) ≤ 1/350 forces 6 of √2 and 3 of √8), nonvanishing of r_m(√5) for m ≥ 2, conditional 1-omission carry doubling (K = 2 in even-norm branch vs. sharp K = 1 odd-norm 1, 3 cycle), and exact finite scans (8 small-band and 40,013 large-band hits through cut 100,000; 4,346 Pell wide-band pairs and narrow hits at 32,415, 52,432, 66,087); and GF-517 tightens base-3 prime forcing to θ_29 = 13/40, θ_19 = 19/50, θ_17 = 397/1000 while closing the BA-266 loophole (BA-270). However, mod-2^k outer-only bridges violating only 0 < D_m < 2P_m + 1 and Corvaja–Zannier Pell-period growth (BA-258, BA-262, BA-265, BA-267) leave OB-02 open."
 
 [[occurrence]]
 id = "OB-03"
@@ -58,20 +58,20 @@ constant = "√2"
 bc_ids = ["BC-01"]
 bf_ids = ["BF-22"]
 eop_ids = ["EOP-07", "EOP-14"]
-registry_ids = ["GF-403", "GF-409"]
+registry_ids = ["GF-403", "GF-409", "GF-512", "GF-517"]
 radix = 10
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Open"
-strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality."
+strongest_lower_count = "Open for a prescribed digit. Only an unspecified pair of distinct digits is known to occur infinitely often, which follows from irrationality. For combined nonzero decimal digits, GF-512 unconditionally kernel-verifies with zero external inputs in NormalityChecker.Phase58AllRadixQuadratic that limsup C_(≠0)(N; √2; 10)/√N ≥ 2√(14/(9π)) > 1.40733 and eventual C_(≠0)(N; √2; 10)/√N > √(161/90) > 1.33749 (and > 1.34974 on paper via GF-496), without isolating a single prescribed decimal digit."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Open"
 alignment_scope = "individual-digit"
 strength_class = "open"
-source = "No theorem known; Borel 1950, pages 591–593, is the historical context for the decimal question"
+source = "No theorem known for a prescribed decimal digit; Borel 1950, pages 591–593, is the historical context; combined nonzero decimal digit √N bounds kernel-verified in GF-512"
 evidence = "Open"
-notes = "Borel's 1950 note proposes one tenth limiting frequencies for the ten decimal digits of the square root of 2 and mentions other irrational examples. This row records only the weaker occurrence question. No prescribed decimal digit is known to occur infinitely often."
+notes = "Borel's 1950 note proposes one tenth limiting frequencies for the ten decimal digits of the square root of 2 and mentions other irrational examples. This row records only the weaker occurrence question. No prescribed decimal digit is known to occur infinitely often; GF-512 kernel-verifies Ridout-free √N lower bounds on combined nonzero decimal digits (K_10^+ = 14/9, limsup ≥ 2√(14/(9π)) > 1.40733, eventual > √(161/90) > 1.33749), while GF-517 notes that base-10 prime-power carry-proof triggers apply to p = 3 dividing b − 1 = 9."
 
 [[occurrence]]
 id = "OB-04"
@@ -142,7 +142,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-410", "GF-412", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -155,7 +155,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-09"
 evidence = "Open"
-notes = "No prescribed digit of π is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, and binary digit counts supply no specified aligned pair. GF-490 kernel-verifies in Lean 4 (NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul, zero external inputs) that at least one of π and 9π has at least three recurrent base-4 digits, and proves a logarithmic third-digit count for the pair under Zeilberger–Zudilin (External input), without isolating π alone; GF-509 adds a coprime-denominator arctangent head F(P, t) rejecting every nonzero BA-260 shift class at row 1, a single fixed series leaving ≤ √n classes on infinitely many [N_i, 2N_i], single-slot BBP primes 3n < p ≤ 4n surviving lag-h differences iff p ∤ (16^h − 1), and exact finite certificate D_192(π; 16) ∈ (65397732, 65397733)·10^(−9)."
+notes = "No prescribed digit of π is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, and binary digit counts supply no specified aligned pair. GF-490 kernel-verifies in Lean 4 (NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul, zero external inputs) that at least one of π and 9π has at least three recurrent base-4 digits, and proves a logarithmic third-digit count for the pair under Zeilberger–Zudilin (External input), without isolating π alone; GF-509 adds a coprime-denominator arctangent head F(P, t) rejecting every nonzero BA-260 shift class at row 1, single-slot BBP primes 3n < p ≤ 4n surviving lag-h differences iff p ∤ (16^h − 1), and exact finite certificate D_192(π; 16) ∈ (65397732, 65397733)·10^(−9); and GF-516 proves that a fixed arctangent enclosure of width 16^(−N) leaves at most two hexadecimal words whose signed quarter-distance lag counts differ by at most 1 (with finite certificates D_128(π; 16) ≤ 75908/100000 at lag 1 and ≤ 74927/100000 on full 128-row signed displacements), while a sparse common-origin series preserving every BBP coefficient lcm and single-slot prime residue with vanishing lag means (BA-269) leaves OB-07 and D⁻(π; 16) < 1 open."
 
 [[occurrence]]
 id = "OB-08"
@@ -247,7 +247,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477", "GF-483", "GF-485", "GF-490", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477", "GF-483", "GF-485", "GF-490", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -260,7 +260,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-08"
 evidence = "Open"
-notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer. GF-490 kernel-verifies that at least one of ln 2 and 9 ln 2 has three recurrent base-4 digits, GF-491 proves anchored steering exclusion through q = 243, GF-504 proves an absolute Taylor congruence rejecting every fixed nonzero rational translate at all but finitely many primes, and GF-508 establishes exact single-term dyadic row density δ > 239/2040 with 1/4 asymptotic label share, adaptive coprime head F_log rejecting every nonzero shared-grid class at row 1 with unwrapped numerator recovery from T/2, and a 3,280-row exact dyadic certificate, while BA-260 dyadic survival and four-companion shared-grid zero-hit translates (BA-250, BA-254, BA-260, BA-263) leave OB-12 open."
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer. GF-490 kernel-verifies that at least one of ln 2 and 9 ln 2 has three recurrent base-4 digits, GF-508 establishes single-term dyadic row density δ > 239/2040 and adaptive coprime head F_log with unwrapped numerator recovery, GF-515 proves simultaneous exact-integer removal of odd-part 5 and 7 rays on q < i ≤ 5q/4 with error < (24/35)·2^(−15q/148), exact 3-part q/3 isolation and odd mask reduction M_i to M_i/q, and a two-word packet dichotomy where agreement determines every removal-window match exactly and disagreement forces at least 7q/32 − O(√q log^2(2q)) genuine matches (with conditional D⁻(ln 2; 4) ≤ 5/12 from infinitely many disagreeing windows), and GF-516 records finite certificate D_169(ln 2; 4) ≤ 74645/100000; however, odd parts 15 and 17 never have vanishing contiguous heads, and paired-window / translated-origin zero-match controls preserving all 721 overlapping prime incidences (BA-250, BA-254, BA-260, BA-263, BA-268) leave OB-12 and D⁻(ln 2; 4) < 1 open."
 
 [[occurrence]]
 id = "OB-13"
@@ -310,7 +310,7 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = ["GF-183", "GF-464", "GF-469", "GF-476", "GF-482", "GF-489", "GF-494", "GF-501", "GF-503", "GF-510"]
+registry_ids = ["GF-183", "GF-464", "GF-469", "GF-476", "GF-482", "GF-489", "GF-494", "GF-501", "GF-503", "GF-510", "GF-516"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
@@ -331,7 +331,7 @@ constant = "e"
 bc_ids = ["BC-16"]
 bf_ids = []
 eop_ids = ["EOP-10"]
-registry_ids = ["GF-403", "GF-410", "GF-482", "GF-484", "GF-489", "GF-491", "GF-494", "GF-499", "GF-501", "GF-503", "GF-510"]
+registry_ids = ["GF-403", "GF-410", "GF-482", "GF-484", "GF-489", "GF-491", "GF-494", "GF-499", "GF-501", "GF-503", "GF-510", "GF-516"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -344,7 +344,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known for a prescribed ternary digit (see EOP-10); ternary transitions kernel-verified in GF-482; ternary 7/2 upper floor kernel-verified in GF-489; 2/9 deviation and 2-run successor code ≤ 16 kernel-verified and endpoint/middle floors 8, 35/2 and H ≤ n − 13 proved in GF-494; interrupted period-2 resumption, period-2/3/4 mixed-block caps, and (7/2, 7/2, 4, 16, 53/2) floors proved in GF-503; doubled-shift Padé mod-6 obstruction at 2n proved in GF-510"
 evidence = "Open"
-notes = "No prescribed digit of e is known to occur infinitely often in base 3. GF-482, GF-489 and GF-494 establish kernel-verified ternary transitions, 7/2 upper floor, 2/9 boundary-run deviation, 2-run successor code ≤ 16, and paper floors 8 and 35/2 with all-three-alphabet H ≤ n − 13; GF-503 separates e from both the uv/vu short-run control and 7/8 periodic center via interrupted period-2 resumption caps, period-2/4 logarithmic caps, period-3 H ≤ n − 7 (187,248-row sieve), and scaled floors (7/2, 7/2, 4, 16, 53/2); and GF-510 proves a Padé index mod-6 doubled-shift ternary digit obstruction at position 2n with exact n-digit congruence, while guarded spike and multi-start controls (BA-259, BA-264) leave OB-16 open."
+notes = "No prescribed digit of e is known to occur infinitely often in base 3. GF-482, GF-489 and GF-494 establish kernel-verified ternary transitions, 7/2 upper floor, 2/9 boundary-run deviation, 2-run successor code ≤ 16, and paper floors 8 and 35/2 with all-three-alphabet H ≤ n − 13; GF-503 separates e from both the uv/vu short-run control and 7/8 periodic center via interrupted period-2 resumption caps, period-2/4 logarithmic caps, period-3 H ≤ n − 7 (187,248-row sieve), and scaled floors (7/2, 7/2, 4, 16, 53/2); and GF-510 proves a Padé index mod-6 doubled-shift ternary digit obstruction at position 2n with exact n-digit congruence, while GF-516 extends the primitive CF multiplicity cap ≤ 3 to every base divisible by 5, bounds power-of-3 and power-of-5 marked exceptional shares by limsup ≤ 1/2 and ≤ 1/3, and excludes every incoming carry at all six BA-264 guarded starts from the first literal Euler coordinate alone, though unrestricted θ < 1 and guarded multi-start controls (BA-259, BA-264) leave OB-16 open."
 
 [[occurrence]]
 id = "OB-17"

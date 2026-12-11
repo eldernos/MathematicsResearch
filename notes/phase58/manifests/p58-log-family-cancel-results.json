@@ -1,0 +1,6055 @@
+{
+  "meta": {
+    "base": "cfe6a7ed4c0e967e710e0cd3be28db5c11006695",
+    "format": 1,
+    "job": "p58-log-family-cancel",
+    "parameters": {
+      "dyadic_boundary_control": [
+        224,
+        225,
+        226,
+        227,
+        228,
+        229
+      ],
+      "excluded": "powers of 3",
+      "extra_shifted_fixture_parts": [
+        343,
+        355
+      ],
+      "groups": [
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          7,
+          11
+        ],
+        [
+          5,
+          7,
+          13
+        ],
+        [
+          5,
+          7,
+          17
+        ],
+        [
+          5,
+          7,
+          19
+        ],
+        [
+          5,
+          7,
+          23
+        ],
+        [
+          5,
+          7,
+          25
+        ],
+        [
+          5,
+          7,
+          35
+        ],
+        [
+          5,
+          7,
+          49
+        ],
+        [
+          5,
+          7,
+          11,
+          13
+        ],
+        [
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        [
+          5,
+          7,
+          11,
+          13,
+          17,
+          19
+        ]
+      ],
+      "odd_parts": [
+        5,
+        101
+      ],
+      "other_tail_lookahead": 32,
+      "packets": [
+        243,
+        729,
+        2187
+      ],
+      "reference": {
+        "even_starts": [
+          244,
+          288
+        ],
+        "packet": 243,
+        "truncation": 450
+      },
+      "shifted_window_alpha": [
+        5,
+        4
+      ],
+      "translate_atanh_bits": 6800
+    },
+    "sources": {
+      "phase58_hail_log.py": "22dcf6b15bc6c695e3461a8d8131a4e63de5df23a2b43d738b9f15216c331e55",
+      "phase58_hail_worker.py": "53bc22538cd970e0d2da127207a2481a2bbe56e3f61438aef7267328313f4861"
+    },
+    "stages": [
+      "cycles",
+      "243",
+      "729",
+      "2187"
+    ]
+  },
+  "stages": [
+    {
+      "result": {
+        "dyadic_boundary": [
+          [
+            224,
+            [
+              0,
+              1
+            ],
+            [
+              23,
+              32
+            ]
+          ],
+          [
+            225,
+            [
+              0,
+              1
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          [
+            226,
+            [
+              0,
+              1
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          [
+            227,
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          [
+            228,
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            229,
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "joint_same_J": [
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7
+            ],
+            "residues": [
+              5
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 12
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              11
+            ],
+            "residues": [
+              5
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 60
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              13
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 660,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              23
+            ],
+            "residues": [
+              329,
+              461
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 660
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              25
+            ],
+            "residues": [
+              5
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 60
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              35
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 84,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              49
+            ],
+            "residues": [
+              41
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 84
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              11,
+              13
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 120,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              11,
+              13,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 360,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              11,
+              13,
+              17,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              15
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              11,
+              13
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 20,
+            "from_J": 2,
+            "group": [
+              5,
+              11,
+              15
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 40,
+            "from_J": 3,
+            "group": [
+              5,
+              11,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 180,
+            "from_J": 2,
+            "group": [
+              5,
+              11,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              11,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              13,
+              15
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              5,
+              13,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              5,
+              13,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              13,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 8,
+            "from_J": 3,
+            "group": [
+              5,
+              15,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              5,
+              15,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              15,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 72,
+            "from_J": 3,
+            "group": [
+              5,
+              17,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              5,
+              17,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              5,
+              19,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              7,
+              11,
+              13
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              7,
+              11,
+              15
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 120,
+            "from_J": 3,
+            "group": [
+              7,
+              11,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 180,
+            "from_J": 1,
+            "group": [
+              7,
+              11,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 1,
+            "group": [
+              7,
+              11,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              7,
+              13,
+              15
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              7,
+              13,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              7,
+              13,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              7,
+              13,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              7,
+              15,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              7,
+              15,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              7,
+              15,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 72,
+            "from_J": 3,
+            "group": [
+              7,
+              17,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              7,
+              17,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 18,
+            "from_J": 1,
+            "group": [
+              7,
+              19,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              11,
+              13,
+              15
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 120,
+            "from_J": 3,
+            "group": [
+              11,
+              13,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 180,
+            "from_J": 2,
+            "group": [
+              11,
+              13,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              11,
+              13,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 40,
+            "from_J": 3,
+            "group": [
+              11,
+              15,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 180,
+            "from_J": 2,
+            "group": [
+              11,
+              15,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              11,
+              15,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 360,
+            "from_J": 3,
+            "group": [
+              11,
+              17,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 120,
+            "from_J": 3,
+            "group": [
+              11,
+              17,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 180,
+            "from_J": 1,
+            "group": [
+              11,
+              19,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              13,
+              15,
+              17
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              13,
+              15,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              13,
+              15,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 72,
+            "from_J": 3,
+            "group": [
+              13,
+              17,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              13,
+              17,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              13,
+              19,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 72,
+            "from_J": 3,
+            "group": [
+              15,
+              17,
+              19
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 3,
+            "group": [
+              15,
+              17,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 2,
+            "group": [
+              15,
+              19,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 72,
+            "from_J": 3,
+            "group": [
+              17,
+              19,
+              21
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          }
+        ],
+        "odd_parts": {
+          "101": {
+            "cycle_drift": 0,
+            "head_period": 100,
+            "term_order": 100,
+            "term_period": 100,
+            "term_preperiod": 2,
+            "zero_minimal_period": 100,
+            "zero_residues_J": [
+              3
+            ],
+            "zero_transient_J": []
+          },
+          "11": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 10,
+            "term_period": 20,
+            "term_preperiod": 1,
+            "zero_minimal_period": 20,
+            "zero_residues_J": [
+              5,
+              7,
+              14
+            ],
+            "zero_transient_J": []
+          },
+          "13": {
+            "cycle_drift": 0,
+            "head_period": 12,
+            "term_order": 12,
+            "term_period": 12,
+            "term_preperiod": 2,
+            "zero_minimal_period": 12,
+            "zero_residues_J": [
+              3
+            ],
+            "zero_transient_J": []
+          },
+          "15": {
+            "cycle_drift": 0,
+            "head_period": 4,
+            "term_order": 4,
+            "term_period": 4,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "17": {
+            "cycle_drift": 0,
+            "head_period": 8,
+            "term_order": 8,
+            "term_period": 8,
+            "term_preperiod": 3,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "19": {
+            "cycle_drift": 0,
+            "head_period": 18,
+            "term_order": 18,
+            "term_period": 18,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "21": {
+            "cycle_drift": 0,
+            "head_period": 6,
+            "term_order": 6,
+            "term_period": 6,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "23": {
+            "cycle_drift": 0,
+            "head_period": 110,
+            "term_order": 11,
+            "term_period": 110,
+            "term_preperiod": 0,
+            "zero_minimal_period": 110,
+            "zero_residues_J": [
+              21,
+              34,
+              48,
+              62,
+              96,
+              109
+            ],
+            "zero_transient_J": []
+          },
+          "25": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 20,
+            "term_period": 20,
+            "term_preperiod": 2,
+            "zero_minimal_period": 20,
+            "zero_residues_J": [
+              5
+            ],
+            "zero_transient_J": []
+          },
+          "29": {
+            "cycle_drift": 0,
+            "head_period": 84,
+            "term_order": 28,
+            "term_period": 84,
+            "term_preperiod": 2,
+            "zero_minimal_period": 84,
+            "zero_residues_J": [
+              50,
+              57,
+              76
+            ],
+            "zero_transient_J": []
+          },
+          "31": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 5,
+            "term_period": 20,
+            "term_preperiod": 0,
+            "zero_minimal_period": 20,
+            "zero_residues_J": [
+              6,
+              19
+            ],
+            "zero_transient_J": []
+          },
+          "33": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 10,
+            "term_period": 20,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "35": {
+            "cycle_drift": 0,
+            "head_period": 12,
+            "term_order": 12,
+            "term_period": 12,
+            "term_preperiod": 2,
+            "zero_minimal_period": 12,
+            "zero_residues_J": [
+              11
+            ],
+            "zero_transient_J": []
+          },
+          "37": {
+            "cycle_drift": 0,
+            "head_period": 36,
+            "term_order": 36,
+            "term_period": 36,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "39": {
+            "cycle_drift": 0,
+            "head_period": 12,
+            "term_order": 12,
+            "term_period": 12,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "41": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 20,
+            "term_period": 20,
+            "term_preperiod": 2,
+            "zero_minimal_period": 20,
+            "zero_residues_J": [
+              2
+            ],
+            "zero_transient_J": []
+          },
+          "43": {
+            "cycle_drift": 0,
+            "head_period": 42,
+            "term_order": 14,
+            "term_period": 42,
+            "term_preperiod": 1,
+            "zero_minimal_period": 42,
+            "zero_residues_J": [
+              6,
+              35
+            ],
+            "zero_transient_J": []
+          },
+          "45": {
+            "cycle_drift": 0,
+            "head_period": 12,
+            "term_order": 12,
+            "term_period": 12,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "47": {
+            "cycle_drift": 0,
+            "head_period": 253,
+            "term_order": 23,
+            "term_period": 253,
+            "term_preperiod": 0,
+            "zero_minimal_period": 253,
+            "zero_residues_J": [
+              15,
+              38,
+              74,
+              138,
+              252
+            ],
+            "zero_transient_J": []
+          },
+          "49": {
+            "cycle_drift": 0,
+            "head_period": 42,
+            "term_order": 21,
+            "term_period": 42,
+            "term_preperiod": 0,
+            "zero_minimal_period": 42,
+            "zero_residues_J": [
+              41
+            ],
+            "zero_transient_J": []
+          },
+          "5": {
+            "cycle_drift": 0,
+            "head_period": 4,
+            "term_order": 4,
+            "term_period": 4,
+            "term_preperiod": 2,
+            "zero_minimal_period": 4,
+            "zero_residues_J": [
+              1
+            ],
+            "zero_transient_J": [
+              1
+            ]
+          },
+          "51": {
+            "cycle_drift": 0,
+            "head_period": 8,
+            "term_order": 8,
+            "term_period": 8,
+            "term_preperiod": 3,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "53": {
+            "cycle_drift": 0,
+            "head_period": 156,
+            "term_order": 52,
+            "term_period": 156,
+            "term_preperiod": 2,
+            "zero_minimal_period": 156,
+            "zero_residues_J": [
+              9,
+              46,
+              54,
+              65,
+              143
+            ],
+            "zero_transient_J": []
+          },
+          "55": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 20,
+            "term_period": 20,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "57": {
+            "cycle_drift": 0,
+            "head_period": 18,
+            "term_order": 18,
+            "term_period": 18,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "59": {
+            "cycle_drift": 0,
+            "head_period": 812,
+            "term_order": 58,
+            "term_period": 812,
+            "term_preperiod": 1,
+            "zero_minimal_period": 812,
+            "zero_residues_J": [
+              96,
+              103,
+              160,
+              223,
+              324,
+              386,
+              422,
+              430,
+              471,
+              505,
+              675,
+              698
+            ],
+            "zero_transient_J": []
+          },
+          "61": {
+            "cycle_drift": 0,
+            "head_period": 60,
+            "term_order": 60,
+            "term_period": 60,
+            "term_preperiod": 2,
+            "zero_minimal_period": 60,
+            "zero_residues_J": [
+              11,
+              46
+            ],
+            "zero_transient_J": []
+          },
+          "63": {
+            "cycle_drift": 0,
+            "head_period": 6,
+            "term_order": 6,
+            "term_period": 6,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "65": {
+            "cycle_drift": 0,
+            "head_period": 12,
+            "term_order": 12,
+            "term_period": 12,
+            "term_preperiod": 2,
+            "zero_minimal_period": 12,
+            "zero_residues_J": [
+              1
+            ],
+            "zero_transient_J": [
+              1
+            ]
+          },
+          "67": {
+            "cycle_drift": 0,
+            "head_period": 330,
+            "term_order": 66,
+            "term_period": 330,
+            "term_preperiod": 1,
+            "zero_minimal_period": 330,
+            "zero_residues_J": [
+              15,
+              58,
+              89,
+              244,
+              246
+            ],
+            "zero_transient_J": []
+          },
+          "69": {
+            "cycle_drift": 0,
+            "head_period": 110,
+            "term_order": 22,
+            "term_period": 110,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "7": {
+            "cycle_drift": 0,
+            "head_period": 6,
+            "term_order": 3,
+            "term_period": 6,
+            "term_preperiod": 0,
+            "zero_minimal_period": 6,
+            "zero_residues_J": [
+              5
+            ],
+            "zero_transient_J": []
+          },
+          "71": {
+            "cycle_drift": 0,
+            "head_period": 420,
+            "term_order": 35,
+            "term_period": 420,
+            "term_preperiod": 0,
+            "zero_minimal_period": 420,
+            "zero_residues_J": [
+              105,
+              135,
+              282,
+              419
+            ],
+            "zero_transient_J": []
+          },
+          "73": {
+            "cycle_drift": 0,
+            "head_period": 18,
+            "term_order": 9,
+            "term_period": 18,
+            "term_preperiod": 0,
+            "zero_minimal_period": 18,
+            "zero_residues_J": [
+              4,
+              12,
+              17
+            ],
+            "zero_transient_J": []
+          },
+          "75": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 20,
+            "term_period": 20,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "77": {
+            "cycle_drift": 0,
+            "head_period": 60,
+            "term_order": 30,
+            "term_period": 60,
+            "term_preperiod": 1,
+            "zero_minimal_period": 60,
+            "zero_residues_J": [
+              47
+            ],
+            "zero_transient_J": []
+          },
+          "79": {
+            "cycle_drift": 0,
+            "head_period": 156,
+            "term_order": 39,
+            "term_period": 156,
+            "term_preperiod": 0,
+            "zero_minimal_period": 156,
+            "zero_residues_J": [
+              79,
+              122,
+              147,
+              155
+            ],
+            "zero_transient_J": []
+          },
+          "83": {
+            "cycle_drift": 0,
+            "head_period": 820,
+            "term_order": 82,
+            "term_period": 820,
+            "term_preperiod": 1,
+            "zero_minimal_period": 820,
+            "zero_residues_J": [
+              77,
+              172,
+              239,
+              530,
+              568,
+              574,
+              583,
+              735
+            ],
+            "zero_transient_J": []
+          },
+          "85": {
+            "cycle_drift": 0,
+            "head_period": 8,
+            "term_order": 8,
+            "term_period": 8,
+            "term_preperiod": 3,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "87": {
+            "cycle_drift": 0,
+            "head_period": 84,
+            "term_order": 28,
+            "term_period": 84,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "89": {
+            "cycle_drift": 0,
+            "head_period": 110,
+            "term_order": 11,
+            "term_period": 110,
+            "term_preperiod": 0,
+            "zero_minimal_period": 10,
+            "zero_residues_J": [
+              9,
+              19,
+              29,
+              39,
+              49,
+              59,
+              69,
+              79,
+              89,
+              99,
+              109
+            ],
+            "zero_transient_J": []
+          },
+          "91": {
+            "cycle_drift": 0,
+            "head_period": 12,
+            "term_order": 12,
+            "term_period": 12,
+            "term_preperiod": 2,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "93": {
+            "cycle_drift": 0,
+            "head_period": 20,
+            "term_order": 10,
+            "term_period": 20,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "95": {
+            "cycle_drift": 0,
+            "head_period": 36,
+            "term_order": 36,
+            "term_period": 36,
+            "term_preperiod": 2,
+            "zero_minimal_period": 36,
+            "zero_residues_J": [
+              3,
+              23
+            ],
+            "zero_transient_J": []
+          },
+          "97": {
+            "cycle_drift": 0,
+            "head_period": 48,
+            "term_order": 48,
+            "term_period": 48,
+            "term_preperiod": 4,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          },
+          "99": {
+            "cycle_drift": 0,
+            "head_period": 60,
+            "term_order": 30,
+            "term_period": 60,
+            "term_preperiod": 1,
+            "zero_minimal_period": 1,
+            "zero_residues_J": [],
+            "zero_transient_J": []
+          }
+        },
+        "shifted_windows_alpha_5_4": [
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7
+            ],
+            "offsets": [
+              0,
+              -1
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 2,
+            "group": [
+              5,
+              7
+            ],
+            "offsets": [
+              0,
+              0
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              5
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 12
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              11
+            ],
+            "offsets": [
+              0,
+              -1,
+              -1
+            ],
+            "open_q_over_2J_interval": [
+              [
+                11,
+                2
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              11
+            ],
+            "offsets": [
+              0,
+              0,
+              -1
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              13
+            ],
+            "offsets": [
+              0,
+              -1,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                26,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              13
+            ],
+            "offsets": [
+              0,
+              0,
+              -1
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              15
+            ],
+            "offsets": [
+              0,
+              -1,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              15
+            ],
+            "offsets": [
+              0,
+              0,
+              -1
+            ],
+            "open_q_over_2J_interval": [
+              [
+                15,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              17
+            ],
+            "offsets": [
+              0,
+              -1,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              19
+            ],
+            "offsets": [
+              0,
+              -1,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              19
+            ],
+            "offsets": [
+              0,
+              0,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                38,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              21
+            ],
+            "offsets": [
+              0,
+              -1,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                21,
+                4
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              21
+            ],
+            "offsets": [
+              0,
+              0,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 660,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              23
+            ],
+            "offsets": [
+              0,
+              0,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              221,
+              353
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 660
+          },
+          {
+            "common_period": 60,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              25
+            ],
+            "offsets": [
+              0,
+              0,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 84,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              29
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 84,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              29
+            ],
+            "offsets": [
+              0,
+              0,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                29,
+                4
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              31
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 2,
+            "group": [
+              5,
+              7,
+              31
+            ],
+            "offsets": [
+              0,
+              0,
+              -2
+            ],
+            "open_q_over_2J_interval": [
+              [
+                31,
+                4
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              41
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 60
+          },
+          {
+            "common_period": 60,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              33
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              35
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              37
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              37
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                37,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              39
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              39
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                39,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              41
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                41,
+                8
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              41
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              5
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 60
+          },
+          {
+            "common_period": 84,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              43
+            ],
+            "offsets": [
+              0,
+              -1,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                43,
+                8
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 84,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              43
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              45
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 3036,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              47
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              41,
+              77,
+              761,
+              2165,
+              2801
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 3036
+          },
+          {
+            "common_period": 84,
+            "from_J": 3,
+            "group": [
+              5,
+              7,
+              49
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 7,
+            "group": [
+              5,
+              7,
+              51
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                51,
+                10
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              51
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 156,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              53
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                53,
+                10
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 156,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              53
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              55
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                11,
+                2
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              55
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              57
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              57
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                57,
+                8
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 2436,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              59
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 2436,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              59
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                59,
+                8
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              389,
+              425,
+              701,
+              2057
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 2436
+          },
+          {
+            "common_period": 60,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              61
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              61
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                61,
+                8
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              63
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              63
+            ],
+            "offsets": [
+              0,
+              0,
+              -3
+            ],
+            "open_q_over_2J_interval": [
+              [
+                63,
+                8
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 12,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              65
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 660,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              67
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 660,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              69
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 420,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              71
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 420,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              71
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                71,
+                10
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              73
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              73
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                73,
+                10
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              75
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              75
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                2
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              77
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              77
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                77,
+                10
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 156,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              79
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 156,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              79
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                79,
+                10
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 2460,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              83
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                83,
+                16
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 2460,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              83
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              1721
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 2460
+          },
+          {
+            "common_period": 24,
+            "from_J": 7,
+            "group": [
+              5,
+              7,
+              85
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                85,
+                16
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 24,
+            "from_J": 7,
+            "group": [
+              5,
+              7,
+              85
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 84,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              87
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                87,
+                16
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 84,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              87
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 660,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              89
+            ],
+            "offsets": [
+              0,
+              -1,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                89,
+                16
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 660,
+            "from_J": 4,
+            "group": [
+              5,
+              7,
+              89
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              53,
+              113,
+              173,
+              233,
+              293,
+              353,
+              413,
+              473,
+              533,
+              593,
+              653
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 60
+          },
+          {
+            "common_period": 12,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              91
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              93
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 36,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              95
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 48,
+            "from_J": 8,
+            "group": [
+              5,
+              7,
+              97
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 60,
+            "from_J": 5,
+            "group": [
+              5,
+              7,
+              99
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 300,
+            "from_J": 7,
+            "group": [
+              5,
+              7,
+              101
+            ],
+            "offsets": [
+              0,
+              -1,
+              -5
+            ],
+            "open_q_over_2J_interval": [
+              [
+                5,
+                1
+              ],
+              [
+                101,
+                20
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 300,
+            "from_J": 6,
+            "group": [
+              5,
+              7,
+              101
+            ],
+            "offsets": [
+              0,
+              0,
+              -4
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 2940,
+            "from_J": 8,
+            "group": [
+              5,
+              7,
+              343,
+              355
+            ],
+            "offsets": [
+              0,
+              -1,
+              -6,
+              -6
+            ],
+            "open_q_over_2J_interval": [
+              [
+                355,
+                64
+              ],
+              [
+                28,
+                5
+              ]
+            ],
+            "residues": [],
+            "transient_J": [],
+            "zero_minimal_period": 1
+          },
+          {
+            "common_period": 2940,
+            "from_J": 8,
+            "group": [
+              5,
+              7,
+              343,
+              355
+            ],
+            "offsets": [
+              0,
+              0,
+              -6,
+              -6
+            ],
+            "open_q_over_2J_interval": [
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "residues": [
+              5
+            ],
+            "transient_J": [],
+            "zero_minimal_period": 2940
+          }
+        ]
+      },
+      "sha256": "c2dc833add800342bcf4653db6aa4f661a7c8a29e216996f229c899ef464eef0",
+      "stage": "cycles"
+    },
+    {
+      "result": {
+        "counts": {
+          "digit_changes": 149,
+          "filtered_hits": 67,
+          "filtered_hits_in_translate_window": 16,
+          "joint_head_zero_rows": 38,
+          "joint_zero_digit_changes": 0,
+          "joint_zero_filtered_hits": 10,
+          "joint_zero_literal_hits": 10,
+          "literal_hits": 56,
+          "literal_hits_in_translate_window": 13,
+          "rows": 243,
+          "translated_filtered_hits": 8,
+          "translated_literal_hits": 0,
+          "translated_rows": 62
+        },
+        "joint_even_start_overlaps": {
+          "11-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "17-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7": [
+            38,
+            244,
+            318,
+            38,
+            38,
+            [
+              [
+                244,
+                318
+              ]
+            ]
+          ],
+          "5-7-11": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-23": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-25": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-35": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-49": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ]
+        },
+        "overlap_columns": [
+          "modular_count",
+          "first",
+          "last",
+          "same_J_count",
+          "integer_head_count",
+          "modular_runs"
+        ],
+        "q243_composite_subheads_mod1": {
+          "15": [
+            11,
+            15
+          ],
+          "21": [
+            16,
+            21
+          ],
+          "25": [
+            11,
+            25
+          ],
+          "35": [
+            23,
+            35
+          ],
+          "45": [
+            14,
+            45
+          ],
+          "49": [
+            19,
+            49
+          ],
+          "63": [
+            10,
+            63
+          ],
+          "75": [
+            4,
+            75
+          ],
+          "77": [
+            57,
+            77
+          ],
+          "91": [
+            59,
+            91
+          ],
+          "95": [
+            4,
+            95
+          ],
+          "99": [
+            64,
+            99
+          ]
+        },
+        "q243_rows": [
+          [
+            244,
+            2,
+            2,
+            3,
+            [
+              4,
+              4
+            ],
+            [
+              38564699016515498318744583054703776731107812612140966555407230068174336881075876353159455645794559114245040350554750289097673301137847612308797877128606694761487125836166429248311360081340146211777774399536721010206973718579877730842237769918307400253477917,
+              60272951103980613835490265840600025312330727684830412109621503868490340301820388208784676271269791080328416017263429015163370023481973485743992152175145692407055536620063482566185569571575381549949509930144873458808977789562642720406729658567213182877696000
+            ],
+            [
+              4820587377064437289843072570234118250329915356211308836174690630700617469177665019307789438616427527907374791903284445696689217242490786737805399679511916192720111049159932385258737493320295627336085317594858007025085222061579159734117650404458603507125999,
+              7534118887997576729436283230075003164041340960603801513702687983561292537727548526098084533908723885041052002157928626895421252935246685717999019021893211550881942077507935320773196196446922693743688741268109182351122223695330340050841207320901647859712000
+            ],
+            [
+              1,
+              46382659709491495313243193833335317359200867212546532398138916864
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              57592659506242211475423921389507267674395755297175295217201315840
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              25974289437315237375416188546667777721152485639026058142957793443840
+            ]
+          ],
+          [
+            246,
+            2,
+            2,
+            3,
+            [
+              4,
+              4
+            ],
+            [
+              8428223464525191400999450134403764074942448769725760500596478133929166730165682248767117510159663574080832341923035781515988289396860869436801801041033848557959357526134687965218575295552455436803019434464284280802484823798556370638872940634700808814629917,
+              15068237775995153458872566460150006328082681921207603027405375967122585075455097052196169067817447770082104004315857253790842505870493371435998038043786423101763884155015870641546392392893845387487377482536218364702244447390660680101682414641803295719424000
+            ],
+            [
+              1053527933065648925124930955196616668309244875909408079323346638919971200313890756258747171662065585386848790824320132248978590774867443878805890168565310417279140010405964724872139395096834280464240946960803415849524110213913989708697046744007779577269999,
+              1883529721999394182359070807518750791010335240150950378425671995890323134431887131524521133477180971260263000539482156723855313233811671429499754755473302887720485519376983830193299049111730673435922185317027295587780555923832585012710301830225411964928000
+            ],
+            [
+              1,
+              11595664927372873828310798458333829339800216803136633099534729216
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              14398164876560552868855980347376816918598938824293823804300328960
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              6493572359328809343854047136666944430288121409756514535739448360960
+            ]
+          ],
+          [
+            248,
+            0,
+            0,
+            3,
+            [
+              4,
+              4
+            ],
+            [
+              894104576527614671563166904328760910901107809121958986893790150367874192438133722669032976250939689039780339765107154620567036461614183718802782019140637007077415448626752644445379099105532743059330693196175098451362600103226030588031733313799160954917917,
+              3767059443998788364718141615037501582020670480301900756851343991780646268863774263049042266954361942520526001078964313447710626467623342858999509510946605775440971038753967660386598098223461346871844370634054591175561111847665170025420603660450823929856000
+            ],
+            [
+              111763072065951833945395551437241272804077255833932890110510640974809633097947190496486604923475099756717290554579053887050934157961608164056012790828658973418897250717472809775489870540968943746279854302289768055633832251997697202341895828895073594805999,
+              470882430499848545589767701879687697752583810037737594606417998972580783607971782881130283369295242815065750134870539180963828308452917857374938688868325721930121379844245957548324762277932668358980546329256823896945138980958146253177575457556352991232000
+            ],
+            [
+              1,
+              2898916231843218457077699614583457334950054200784158274883682304
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              3599541219140138217213995086844204229649734706073455951075082240
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              1623393089832202335963511784166736107572030352439128633934862090240
+            ]
+          ],
+          [
+            250,
+            3,
+            3,
+            0,
+            [
+              5,
+              5
+            ],
+            [
+              894104576527614671563166904328760910901107809121958986893790150367874192438133722669032976250939689039780339765107154620567036461614183718802782019140637007077415448626752644445379099105532743059330693196175098451362600103226030588031733313799160954917917,
+              941764860999697091179535403759375395505167620075475189212835997945161567215943565762260566738590485630131500269741078361927656616905835714749877377736651443860242759688491915096649524555865336717961092658513647793890277961916292506355150915112705982464000
+            ],
+            [
+              111763072065951833945395551437241272804077255833932890110510640974809633097947190496486604923475099756717290554579053887050934157961608164056012790828658973418897250717472809775489870540968943746279854302289768055633832251997697202341895828895073594805999,
+              117720607624962136397441925469921924438145952509434398651604499743145195901992945720282570842323810703766437533717634795240957077113229464343734672217081430482530344961061489387081190569483167089745136582314205974236284745239536563294393864389088247808000
+            ],
+            [
+              1,
+              724729057960804614269424903645864333737513550196039568720920576
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              899885304785034554303498771711051057412433676518363987768770560
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              405848272458050583990877946041684026893007588109782158483715522560
+            ]
+          ],
+          [
+            252,
+            3,
+            3,
+            3,
+            [
+              4,
+              4
+            ],
+            [
+              187780930777841853178515351509229364272232094065352594984163151909003017026176048347337551196996824817181714562801345849121293998934806932740373985838148424182233378860383708122891955688633740520859873702289862605944891631788811208265370127464631468069917,
+              235441215249924272794883850939843848876291905018868797303208999486290391803985891440565141684647621407532875067435269590481914154226458928687469344434162860965060689922122978774162381138966334179490273164628411948472569490479073126588787728778176495616000
+            ],
+            [
+              23472616347230231647314107334799829475467791451857091121807266167450736171452481206274676791732241728892462404290827790620216350126686065798211786665847900556999491996676692735178977613856568428971001865554113574956618693068044779871100430603257408949999,
+              29430151906240534099360481367480481109536488127358599662901124935786298975498236430070642710580952675941609383429408698810239269278307366085933668054270357620632586240265372346770297642370791772436284145578551493559071186309884140823598466097272061952000
+            ],
+            [
+              1,
+              181182264490201153567356225911466083434378387549009892180230144
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              224971326196258638575874692927762764353108419129590996942192640
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              101462068114512645997719486510421006723251897027445539620928880640
+            ]
+          ],
+          [
+            254,
+            0,
+            0,
+            1,
+            [
+              0,
+              0
+            ],
+            [
+              11200019340398648582352463304346477615013165301200997006756402294285223173186629766913694933511108761532058262224893656259858383264962736224771977512526278458437861418791474042270169834408989886242168828818553644590464513929506363323779330880999096357917,
+              58860303812481068198720962734960962219072976254717199325802249871572597950996472860141285421161905351883218766858817397620478538556614732171867336108540715241265172480530744693540595284741583544872568291157102987118142372619768281647196932194544123904000
+            ],
+            [
+              1400002417549831072793746309189468643315425356338141374631422465611011939828803883721694758796527221936255366718771266512536898167955541233761535625145132341525052316477663475101254382078474599643788756370199954787315303335631674253401581030303362485999,
+              7357537976560133524840120341870120277384122031839649915725281233946574743874559107517660677645238168985402345857352174702559817319576841521483417013567589405158146560066343086692574410592697943109071036394637873389767796577471035205899616524318015488000
+            ],
+            [
+              1,
+              45295566122550288391839056477866520858594596887252473045057536
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              56242831549064659643968673231940691088277104782397749235548160
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              25365517028628161499429871627605251680812974256861384905232220160
+            ]
+          ],
+          [
+            256,
+            3,
+            3,
+            1,
+            [
+              3,
+              3
+            ],
+            [
+              11200019340398648582352463304346477615013165301200997006756402294285223173186629766913694933511108761532058262224893656259858383264962736224771977512526278458437861418791474042270169834408989886242168828818553644590464513929506363323779330880999096357917,
+              14715075953120267049680240683740240554768244063679299831450562467893149487749118215035321355290476337970804691714704349405119634639153683042966834027135178810316293120132686173385148821185395886218142072789275746779535593154942070411799233048636030976000
+            ],
+            [
+              1400002417549831072793746309189468643315425356338141374631422465611011939828803883721694758796527221936255366718771266512536898167955541233761535625145132341525052316477663475101254382078474599643788756370199954787315303335631674253401581030303362485999,
+              1839384494140033381210030085467530069346030507959912478931320308486643685968639776879415169411309542246350586464338043675639954329894210380370854253391897351289536640016585771673143602648174485777267759098659468347441949144367758801474904131079503872000
+            ],
+            [
+              1,
+              11323891530637572097959764119466630214648649221813118261264384
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              14060707887266164910992168307985172772069276195599437308887040
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              6341379257157040374857467906901312920203243564215346226308055040
+            ]
+          ],
+          [
+            258,
+            0,
+            0,
+            2,
+            [
+              1,
+              1
+            ],
+            [
+              163712375558448295092282791541297198936982253441522133168480443365361057374791105637203917043251508053954743438865394206018657285597473942546851992174894350700641578691959412231308218519942971578562274226596834505812819063299810514929906094522073125917,
+              3678768988280066762420060170935060138692061015919824957862640616973287371937279553758830338822619084492701172928676087351279908659788420760741708506783794702579073280033171543346287205296348971554535518197318936694883898288735517602949808262159007744000
+            ],
+            [
+              20464046944806036886223745088821091305902475368207015432932234246029175352324051062133381738045065251492426870517733755806932420534883448483394935101209328057899836465224146346396680092343735310837937046205353526733841477355855152295402931993734581999,
+              459846123535008345302507521366882517336507626989978119732830077121660921492159944219853792352827385561587646616084510918909988582473552595092713563347974337822384160004146442918285900662043621444316939774664867086860487286091939700368726032769875968000
+            ],
+            [
+              1,
+              2830972882659393024489941029866657553662162305453279565316096
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              3515176971816541227748042076996293193017319048899859327221760
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              1585344814289260093714366976725328230050810891053836556577013760
+            ]
+          ],
+          [
+            260,
+            0,
+            0,
+            3,
+            [
+              2,
+              2
+            ],
+            [
+              163712375558448295092282791541297198936982253441522133168480443365361057374791105637203917043251508053954743438865394206018657285597473942546851992174894350700641578691959412231308218519942971578562274226596834505812819063299810514929906094522073125917,
+              919692247070016690605015042733765034673015253979956239465660154243321842984319888439707584705654771123175293232169021837819977164947105190185427126695948675644768320008292885836571801324087242888633879549329734173720974572183879400737452065539751936000
+            ],
+            [
+              20464046944806036886223745088821091305902475368207015432932234246029175352324051062133381738045065251492426870517733755806932420534883448483394935101209328057899836465224146346396680092343735310837937046205353526733841477355855152295402931993734581999,
+              114961530883752086325626880341720629334126906747494529933207519280415230373039986054963448088206846390396911654021127729727497145618388148773178390836993584455596040001036610729571475165510905361079234943666216771715121821522984925092181508192468992000
+            ],
+            [
+              1,
+              707743220664848256122485257466664388415540576363319891329024
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              878794242954135306937010519249073298254329762224964831805440
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              396336203572315023428591744181332057512702722763459139144253440
+            ]
+          ],
+          [
+            262,
+            2,
+            2,
+            2,
+            [
+              3,
+              3
+            ],
+            [
+              163712375558448295092282791541297198936982253441522133168480443365361057374791105637203917043251508053954743438865394206018657285597473942546851992174894350700641578691959412231308218519942971578562274226596834505812819063299810514929906094522073125917,
+              229923061767504172651253760683441258668253813494989059866415038560830460746079972109926896176413692780793823308042255459454994291236776297546356781673987168911192080002073221459142950331021810722158469887332433543430243643045969850184363016384937984000
+            ],
+            [
+              20464046944806036886223745088821091305902475368207015432932234246029175352324051062133381738045065251492426870517733755806932420534883448483394935101209328057899836465224146346396680092343735310837937046205353526733841477355855152295402931993734581999,
+              28740382720938021581406720085430157333531726686873632483301879820103807593259996513740862022051711597599227913505281932431874286404597037193294597709248396113899010000259152682392868791377726340269808735916554192928780455380746231273045377048117248000
+            ],
+            [
+              1,
+              176935805166212064030621314366666097103885144090829972832256
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              219698560738533826734252629812268324563582440556241207951360
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              99084050893078755857147936045333014378175680690864784786063360
+            ]
+          ],
+          [
+            264,
+            3,
+            3,
+            2,
+            [
+              4,
+              4
+            ],
+            [
+              48750844674696208766655911199576569602855346694027603235272924084945827001751119582240468955044661663557831784844266476291160139979085793773673601337900766245045538690922801501736743354432066217483039282930617734097697241776825589837724586329604133917,
+              57480765441876043162813440170860314667063453373747264966603759640207615186519993027481724044103423195198455827010563864863748572809194074386589195418496792227798020000518305364785737582755452680539617471833108385857560910761492462546090754096234496000
+            ],
+            [
+              6093855584337026095520385046106012639136612024770199191281294335977271555694052805262950727019209452692812913765092789590995277332584929886747636246585130000950331465094570005200245696654872140703032678247076430269451249665482036658880243469675957999,
+              7185095680234505395351680021357539333382931671718408120825469955025951898314999128435215505512927899399806978376320483107968571601149259298323649427312099028474752500064788170598217197844431585067452183979138548232195113845186557818261344262029312000
+            ],
+            [
+              1,
+              44233951291553016007655328591666524275971286022707493208064
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              54924640184633456683563157453067081140895610139060301987840
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              24771012723269688964286984011333253594543920172716196196515840
+            ]
+          ],
+          [
+            266,
+            1,
+            1,
+            1,
+            [
+              2,
+              2
+            ],
+            [
+              5640270593289176394545831071431333602557756663717154510320104354790115611861124811629175921967094267158989914586343577643348710372190237983731704774028172074197023690534072478147440167365476707078326179055786444704526558705706242928156520757428261917,
+              14370191360469010790703360042715078666765863343436816241650939910051903796629998256870431011025855798799613956752640966215937143202298518596647298854624198056949505000129576341196434395688863170134904367958277096464390227690373115636522688524058624000
+            ],
+            [
+              705033824161147049006625030087858139099413270981393100662191869707807631957803458936539097884513528142957679982852427260018848631722985413004899176101055729594267090045978877251582798271548451902443540262722519095304914281592118295184235273153973999,
+              1796273920058626348837920005339384833345732917929602030206367488756487974578749782108803876378231974849951744594080120776992142900287314824580912356828024757118688125016197042649554299461107896266863045994784637058048778461296639454565336065507328000
+            ],
+            [
+              1,
+              11058487822888254001913832147916631068992821505676873302016
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              13731160046158364170890789363266770285223902534765075496960
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              6192753180817422241071746002833313398635980043179049049128960
+            ]
+          ],
+          [
+            268,
+            2,
+            2,
+            3,
+            [
+              4,
+              4
+            ],
+            [
+              2047722753171923696869991060752563935866290827857950449907369377277139662703625247411568169210630317459086425398183336089364424571615608334569880060372122559959647440501678392848331568443260914544600087066217170588429001783112964019025848626413605917,
+              3592547840117252697675840010678769666691465835859204060412734977512975949157499564217607752756463949699903489188160241553984285800574629649161824713656049514237376250032394085299108598922215792533726091989569274116097556922593278909130672131014656000
+            ],
+            [
+              255965344146490461797145028753011930762980041498992593110599997518685638313116013409338128789955534430469743834332397065770812906651156706859671086894049540314595058791929616589194223406271477835727778764026359830792719666267958431542901256777141999,
+              449068480014656587209480001334846208336433229482400507551591872189121993644687445527200969094557993712487936148520030194248035725071828706145228089207006189279672031254049260662388574865276974066715761498696159264512194615324159863641334016376832000
+            ],
+            [
+              1,
+              2764621955722063500478458036979157767248205376419218325504
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              3432790011539591042722697340816692571305975633691268874240
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              1548188295204355560267936500708328349658995010794762262282240
+            ]
+          ],
+          [
+            270,
+            1,
+            1,
+            2,
+            [
+              4,
+              4
+            ],
+            [
+              251448833113297348032071055413179102520557909928348419701001888520651688124875465302764292832398342609134680804103215312372281671328293509988967703544097802840959315485481350198777268982153018277737041071432533530380223321816324564460512560906277917,
+              898136960029313174418960002669692416672866458964801015103183744378243987289374891054401938189115987424975872297040060388496071450143657412290456178414012378559344062508098521324777149730553948133431522997392318529024389230648319727282668032753664000
+            ],
+            [
+              31431104139162168192405028085588826594763426757792339334804061424124641490772290645737644242676537574225775760072381968646795044115242353787057042290546445674759043164904986257999935973632990802369898014678280198536622358605878499722234248588725999,
+              112267120003664146802370000333711552084108307370600126887897968047280498411171861381800242273639498428121984037130007548562008931267957176536307022301751547319918007813512315165597143716319243516678940374674039816128048653831039965910333504094208000
+            ],
+            [
+              1,
+              691155488930515875119614509244789441812051344104804581376
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              858197502884897760680674335204173142826493908422817218560
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              387047073801088890066984125177082087414748752698690565570560
+            ]
+          ],
+          [
+            272,
+            0,
+            0,
+            0,
+            [
+              2,
+              2
+            ],
+            [
+              26914593105969054427331054745755998352341295187148165925205952426090691302531742539163808285119345752890712729843200215248263808792379156916353658940594708201123299858456719867582981549514531244379160322084453898124126014154244632639845552717861917,
+              224534240007328293604740000667423104168216614741200253775795936094560996822343722763600484547278996856243968074260015097124017862535914353072614044603503094639836015627024630331194287432638487033357880749348079632256097307662079931820667008188416000
+            ],
+            [
+              3364324138246131491812528002160938573736349915142307612829569412304516887979325300287583674266662967195279750789880081506292811298253059652980286715108558844779541211526907466600650044553179923200162921009770244504610195148118508244650872565173999,
+              28066780000916036700592500083427888021027076842650031721974492011820124602792965345450060568409874607030496009282501887140502232816989294134076755575437886829979501953378078791399285929079810879169735093668509954032012163457759991477583376023552000
+            ],
+            [
+              1,
+              172788872232628968779903627311197360453012836026201145344
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              214549375721224440170168583801043285706623477105704304640
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              96761768450272222516746031294270521853687188174672641392640
+            ]
+          ],
+          [
+            274,
+            1,
+            1,
+            0,
+            [
+              2,
+              2
+            ],
+            [
+              26914593105969054427331054745755998352341295187148165925205952426090691302531742539163808285119345752890712729843200215248263808792379156916353658940594708201123299858456719867582981549514531244379160322084453898124126014154244632639845552717861917,
+              56133560001832073401185000166855776042054153685300063443948984023640249205585930690900121136819749214060992018565003774281004465633978588268153511150875773659959003906756157582798571858159621758339470187337019908064024326915519982955166752047104000
+            ],
+            [
+              3364324138246131491812528002160938573736349915142307612829569412304516887979325300287583674266662967195279750789880081506292811298253059652980286715108558844779541211526907466600650044553179923200162921009770244504610195148118508244650872565173999,
+              7016695000229009175148125020856972005256769210662507930493623002955031150698241336362515142102468651757624002320625471785125558204247323533519188893859471707494875488344519697849821482269952719792433773417127488508003040864439997869395844005888000
+            ],
+            [
+              1,
+              43197218058157242194975906827799340113253209006550286336
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              53637343930306110042542145950260821426655869276426076160
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              24190442112568055629186507823567630463421797043668160348160
+            ]
+          ],
+          [
+            276,
+            3,
+            3,
+            1,
+            [
+              6,
+              6
+            ],
+            [
+              12881203105511036077034804704042054341827756765823150064218706420180629001135259866438778000914408449375464725201949271678012692383884509849315281152875764786133548881767680471883338584974625804794292775250198921108119932425364636901053864706085917,
+              14033390000458018350296250041713944010513538421325015860987246005910062301396482672725030284204937303515248004641250943570251116408494647067038377787718943414989750976689039395699642964539905439584867546834254977016006081728879995738791688011776000
+            ],
+            [
+              1610150388188879198025496746946695572422157612476680630206163661565759100304764966196954888741045804255873750209723713560011421747191228769600489491643690917905822339440777542138194673985691743252054477655488372377609434932008508777301911563701999,
+              1754173750057252293787031255214243001314192302665626982623405750738757787674560334090628785525617162939406000580156367946281389551061830883379797223464867926873718872086129924462455370567488179948108443354281872127000760216109999467348961001472000
+            ],
+            [
+              1,
+              10799304514539310548743976706949835028313302251637571584
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              13409335982576527510635536487565205356663967319106519040
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              6047610528142013907296626955891907615855449260917040087040
+            ]
+          ],
+          [
+            278,
+            2,
+            2,
+            2,
+            [
+              4,
+              4
+            ],
+            [
+              2356160605167522314312617172756596333942602949829388168478271915748082275087897861895005287760705471739028721721011064000324355077513524549036497812086557224891235649250900925108606361569696725105642115124507688346115371128704640096960098697253917,
+              3508347500114504587574062510428486002628384605331253965246811501477515575349120668181257571051234325878812001160312735892562779102123661766759594446929735853747437744172259848924910741134976359896216886708563744254001520432219998934697922002944000
+            ],
+            [
+              294520075645939977685223305536013321436513385477460393238609348511690759548844715628983299596832932051319249774606437600300379583894855607065641574045039972750533185376180098791353146060075608290973145139776968282358864769926009176790190812597999,
+              438543437514313073446757813803560750328548075666406745655851437684689446918640083522657196381404290734851500145039091986570347387765457720844949305866216981718429718021532481115613842641872044987027110838570468031750190054027499866837240250368000
+            ],
+            [
+              1,
+              2699826128634827637185994176737458757078325562909392896
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              3352333995644131877658884121891301339165991829776629760
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              1511902632035503476824156738972976903963862315229260021760
+            ]
+          ],
+          [
+            280,
+            2,
+            2,
+            1,
+            [
+              6,
+              6
+            ],
+            [
+              601986855110270020525585917542353332628410647163761185854866165009324487413337527804376502235088308799622721140854696054042965526451693665656700588621689298017516777164771000646150991002208545157533671770225816219114610912594640629611137695781917,
+              877086875028626146893515627607121500657096151332813491311702875369378893837280167045314392762808581469703000290078183973140694775530915441689898611732433963436859436043064962231227685283744089974054221677140936063500380108054999733674480500736000
+            ],
+            [
+              75248356888783440961844398634232946272239347644257020410683629669346036089524673867654701406130786683893499702086891607015205890012126746643166921111931481891318326365413858233546224739139585797459589720491734266483769742912259243371570687413999,
+              109635859378578268361689453450890187582137018916601686413962859421172361729660020880664299095351072683712875036259772996642586846941364430211237326466554245429607429505383120278903460660468011246756777709642617007937547513506874966709310062592000
+            ],
+            [
+              1,
+              674956532158706909296498544184364689269581390727348224
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              838083498911032969414721030472825334791497957444157440
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              377975658008875869206039184743244225990965578807315005440
+            ]
+          ],
+          [
+            282,
+            2,
+            2,
+            1,
+            [
+              4,
+              4
+            ],
+            [
+              163443417595956947078828103738792582299862571497354440199014727324635040494697444281719305853684018064771220995815604067472618138686235944811751282755472316299087059143238519530537148360336500170506560931655348187364420858567140762773897445413917,
+              219271718757156536723378906901780375164274037833203372827925718842344723459320041761328598190702145367425750072519545993285173693882728860422474652933108490859214859010766240557806921320936022493513555419285234015875095027013749933418620125184000
+            ],
+            [
+              20430427199494306780999671908787852481170838185956177203702199958759855224694663427322551858455250342037062183957005108693912466541444531537548257878654359176514611612722298094094494408905580174081200865670425762514995986158821760016915656117999,
+              27408964844644567090422363362722546895534254729150421603490714855293090432415005220166074773837768170928218759064943249160646711735341107552809331616638561357401857376345780069725865165117002811689194427410654251984386878376718741677327515648000
+            ],
+            [
+              1,
+              168739133039676727324124636046091172317395347681837056
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              209520874727758242353680257618206333697874489361039360
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              94493914502218967301509796185811056497741394701828751360
+            ]
+          ],
+          [
+            284,
+            3,
+            3,
+            0,
+            [
+              7,
+              7
+            ],
+            [
+              53807558217378678717138650287902394717725552580752753785051867903462678765037423401055006758332945381058345959555831070830031291744871514600513956288918070869479629637855399251633687699868488923749783222012731179426873345060265796064587382821917,
+              54817929689289134180844726725445093791068509458300843206981429710586180864830010440332149547675536341856437518129886498321293423470682215105618663233277122714803714752691560139451730330234005623378388854821308503968773756753437483354655031296000
+            ],
+            [
+              6725944777172023235788490227426579033403710821380966401956842531113310008487160817239514471536366256572952804424533484113589110673773977761143592070335078497813682924549408059231561826347078768236603651965098636522802546970462389178251898293999,
+              6852241211161141772605590840680636723883563682287605400872678713823272608103751305041518693459442042732054689766235812290161677933835276888202332904159640339350464344086445017431466291279250702922298606852663562996096719594179685419331878912000
+            ],
+            [
+              1,
+              42184783259919181831031159011522793079348836920459264
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              52380218681939560588420064404551583424468622340259840
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              23623478625554741825377449046452764124435348675457187840
+            ]
+          ],
+          [
+            286,
+            3,
+            3,
+            2,
+            [
+              7,
+              7
+            ],
+            [
+              12694110950411828081505105243818574374424170487027121379815795620523043116414915570805894597576293124666017820958416197089061224141859853271299958863960228833376843573336729147044889952192984706215991580896749801450293027495187683548596109349917,
+              13704482422322283545211181681361273447767127364575210801745357427646545216207502610083037386918884085464109379532471624580323355867670553776404665808319280678700928688172890034862932582558501405844597213705327125992193439188359370838663757824000
+            ],
+            [
+              1586763868801166906334297096916101490491038059665262351302333495745855552409347338458375451441784724523911787099856624895967852223397520094991842392215348243300834666484574296157962107887640741044879696825600964275730007274827625113752989109999,
+              1713060302790285443151397710170159180970890920571901350218169678455818152025937826260379673364860510683013672441558953072540419483458819222050583226039910084837616086021611254357866572819812675730574651713165890749024179898544921354832969728000
+            ],
+            [
+              1,
+              10546195814979795457757789752880698269837209230114816
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              13095054670484890147105016101137895856117155585064960
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              5905869656388685456344362261613191031108837168864296960
+            ]
+          ],
+          [
+            288,
+            2,
+            2,
+            0,
+            [
+              5,
+              5
+            ],
+            [
+              2415749133670115422596718982797619288598824963595713278506777549788134204259288613243616557387130060567935786309062478653818707241106937938996459507720768324351147057207061620897690515274108651832543670617754456956147948103918155419598290981917,
+              3426120605580570886302795420340318361941781841143802700436339356911636304051875652520759346729721021366027344883117906145080838966917638444101166452079820169675232172043222508715733145639625351461149303426331781498048359797089842709665939456000
+            ],
+            [
+              301968641708452823970748814288482104762869869236336338638706236903991938389893968763090696418139341511651532768687410091562537610803405678453904972685415679672622601968365855389562178272781234246948708040726546213961872350918934097628261813999,
+              428265075697571360787849427542539795242722730142975337554542419613954538006484456565094918341215127670753418110389738268135104870864704805512645806509977521209404021505402813589466643204953168932643662928291472687256044974636230338708242432000
+            ],
+            [
+              1,
+              2636548953744948864439447438220174567459302307528704
+            ],
+            [
+              2381976568446569244243622252022377480197,
+              3273763667621222536776254025284473964029288896266240
+            ],
+            [
+              1074271432369402729153873635662092243569407,
+              1476467414097171364086090565403297757777209292216074240
+            ]
+          ]
+        ],
+        "row_stream_sha256": "c20e5e5227f5d0566ca30d93c8d1b5b2527070d94b1077d085cb8e94c22b2583",
+        "translate": {
+          "anchor_multiplier": 427579817276370228476656362570751906586323567907289,
+          "modulus": 174351836867025919498070211299929045787438184075130274337639925846489005930695134714686088148027359,
+          "numerator": 72240619883654117665459074424396705021494146486547641162563076561066218260680756552746579129247997258117141426436040943558978601153563609358476205989,
+          "window": [
+            244,
+            366
+          ]
+        }
+      },
+      "sha256": "7b5cac9b5964cdc363db94385e8263e46dcd9d00f40832b05ff676c27991862a",
+      "stage": "243"
+    },
+    {
+      "result": {
+        "counts": {
+          "digit_changes": 518,
+          "filtered_hits": 174,
+          "filtered_hits_in_translate_window": 41,
+          "literal_hits": 192,
+          "literal_hits_in_translate_window": 50,
+          "rows": 729,
+          "translated_filtered_hits": 49,
+          "translated_literal_hits": 0,
+          "translated_rows": 183
+        },
+        "joint_even_start_overlaps": {
+          "11-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "17-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-23": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-25": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-35": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-49": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ]
+        },
+        "overlap_columns": [
+          "modular_count",
+          "first",
+          "last",
+          "same_J_count",
+          "integer_head_count",
+          "modular_runs"
+        ],
+        "q243_composite_subheads_mod1": {},
+        "q243_rows": [],
+        "row_stream_sha256": "634b7c0cb7caa1a22b2db231b52faef82bcf3ea96dfc67f50bdce087a24b25b7",
+        "translate": {
+          "anchor_multiplier": 49546476167848245441185433378528459227042784179873493766291713863595565213011819965177700559000011445798690972093371562956811723397988081878399866527404219558427,
+          "modulus": 36498323203277936270112207140435252917378090446378978347412739496169979820227448401889748915817810170889729794880694174181102055117989254025126807090963110530357686234125230354707817035811528396429238050089784739039846235628882983636801994167507872021170361023068160775984194685314349352214148937129951517,
+          "numerator": 1473713167273896778752620573902636024138900422788219081737125976990835066400062608202667747658460094691376607776933723049425467021641587337596985977265173442819222776469213886546200179168688108514779343272729339469448334681238165880934058225091587664323495372044541611741714018948324443094964174213784400607254295977441344024098257922229422696358397298100200949796247662192047487634337959157029490841854971610368890720997204529624455617577867884296255324488876794840,
+          "window": [
+            730,
+            1094
+          ]
+        }
+      },
+      "sha256": "21423759e4b7a5d78b2be3e4546817aeb27dc757bf566373deac50414cf96f12",
+      "stage": "729"
+    },
+    {
+      "result": {
+        "counts": {
+          "digit_changes": 1756,
+          "filtered_hits": 567,
+          "filtered_hits_in_translate_window": 121,
+          "literal_hits": 558,
+          "literal_hits_in_translate_window": 139,
+          "rows": 2187,
+          "translated_filtered_hits": 135,
+          "translated_literal_hits": 0,
+          "translated_rows": 548
+        },
+        "joint_even_start_overlaps": {
+          "11-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "11-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "13-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "15-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "17-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-11-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-11-13-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-23": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-25": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-35": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "5-7-49": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-13": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-11-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-15": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-13-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-17": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-15-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-17-19": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-17-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ],
+          "7-19-21": [
+            0,
+            null,
+            null,
+            0,
+            0,
+            []
+          ]
+        },
+        "overlap_columns": [
+          "modular_count",
+          "first",
+          "last",
+          "same_J_count",
+          "integer_head_count",
+          "modular_runs"
+        ],
+        "q243_composite_subheads_mod1": {},
+        "q243_rows": [],
+        "row_stream_sha256": "2b20e1e1549620d8a15cc401b10cd2832f85312e8608d22f33b388cd34bd123c",
+        "translate": {
+          "anchor_multiplier": 165274812856312464788269487800421807269376349461557507266512498009179511362862756347903176234382275971028788339188090977446126302030222035420324626800664937537079606642143779416111916432820010790075346481646906875576375051242676223615891240869948051082944085231111645165035369522132464992437265789678323041169558452059756698337284201724794249937387230733209328172061136454409945986501663264699156780417110730693810708003493995967135224803365310153829228988221612657,
+          "modulus": 44987877067101780869900874593920006535724494865031520937971779662591750970763999196267415448202726908541726770623197098740365162631395422087752583289145226002004593931914223764734121237298381564073502386462136944030958293747316873326995096849053121061721234721702878481535024650651555692644395682203462076076146826838121455952618270285823703131260785358293445425993615094053148361920470431931832400549368396719240691826249651457652247020205781209390562609751996535567816699711094999155721413537665009195221821084607812321257495165483766664851632038980100910401130622776002191593139098670593830455199625279456989070589827729836688180762945574737484341557793573595424086354365799479552287363723294355620723876100399610672982844356283965463040718185727327360835614695948863127412464702675710518588089816189078984259157658956962808606387181330427873352662727657466421160751388707022947722477988786405048156650744315548756877377210890944943,
+          "numerator": 3485309209123391044132539451775893529517007245268641908069689755158745603890611945509225135442926602825099980172642293953028901523581078174239674572739401490122411923515507947943743136513920843721794480077435209167587996545844278231808736124217831948699993489997674319046318266536983514711521119280724136135604635911560202436030001470545846801690643736066439801493920970444425699230296964088771446216033789387426438684515442143413093112092861305357623588071366443660820798849641948870089022426388959641045422882268121051695938415643598126617026161766827290208102378439374906319276871106174001375618126290278045812607827374911544602084704465074430217156521626120271046703512055980283482138639361764343491367527840772927501526272172067759277060213956363587606329111345948249054027954983359408400384969060126747179066307165548277170293122836049049854472663247170833879930263075935751465906733914131691921406988129349008167938744383085639736342650022539010229437693248503359808801523837942647363906908689865825498291212020076554641098881467256394799718390313149301897027114907982775621432221928084673738438721686210844234468732007860174194352087636243224092747931591043824677282525740755441687580552370239969366090321004989175418792936685108981945714434044815897550620674577016959606560333968739931179424659623207283385060199079832751571624674169509842852688753902609339006329780248129144540477158780695,
+          "window": [
+            2188,
+            3282
+          ]
+        }
+      },
+      "sha256": "cfeafee94efe8e3af4f1d62ae43339ba8277be13deed98d61bafa33cd7966e6d",
+      "stage": "2187"
+    }
+  ]
+}

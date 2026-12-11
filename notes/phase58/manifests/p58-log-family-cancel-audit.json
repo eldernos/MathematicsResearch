@@ -1,0 +1,62 @@
+{
+  "active_search_workers_after": 0,
+  "checked_utc": "2026-12-11T00:15:42+00:00",
+  "compute_elapsed_ns": 2173924201,
+  "cpu": 6,
+  "final": {
+    "completed": 4,
+    "stage_ns": {
+      "2187": 1766292211,
+      "243": 150289223,
+      "729": 237785562,
+      "cycles": 19557205
+    },
+    "total": 4
+  },
+  "job": "p58-log-family-cancel",
+  "limits": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "filesize_bytes": 134217728,
+    "kill_grace_seconds": 5,
+    "sqlite_max_pages": 16384,
+    "wall_seconds": 150
+  },
+  "niceness": 10,
+  "optimized_replay_stdout_sha256": "1c30c7318e5c353a6338aa20239bfc391189344a11177ffd2af1234847ff255e",
+  "packet_bytes": 152164,
+  "packet_sha256": "43bbfb1c20976a0352e343d82ada4f6d12009e171715fbe80594f8197bcea5a6",
+  "pause": {
+    "completed": 1,
+    "stage_ns": {
+      "cycles": 19557205
+    },
+    "total": 4
+  },
+  "replay_stdout": {
+    "canonical_packet_sha256": "9395f711cad924c2742804cd3b0e92953a909bee6a51c6c6e614b1f85437c3e7",
+    "job": "p58-log-family-cancel",
+    "stages": 4,
+    "status": "verified"
+  },
+  "replay_stdout_sha256": "1c30c7318e5c353a6338aa20239bfc391189344a11177ffd2af1234847ff255e",
+  "seal": {
+    "bytes": 90112,
+    "integrity": "ok",
+    "mode": "0o444",
+    "snapshot_sha256": "9e05fcbd5d6d90f6fd77d0ec628c09860279b91df4ee2ffe788b7185047f4e08"
+  },
+  "sources": {
+    "phase58_hail_log.py": "22dcf6b15bc6c695e3461a8d8131a4e63de5df23a2b43d738b9f15216c331e55",
+    "phase58_hail_worker.py": "53bc22538cd970e0d2da127207a2481a2bbe56e3f61438aef7267328313f4861"
+  },
+  "sqlite_version": "3.46.1",
+  "stderr_bytes": [
+    0,
+    0
+  ],
+  "stderr_sha256": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3589 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3659 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 865 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 935 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5619,6 +5619,90 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase57TernaryCarry.ternary_carry_state_density`](../NormalityChecker/Phase57TernaryCarry.lean#L819) [GF-511](results.md#gf-511) | A fixed discrepancy bound on arbitrarily long prefixes gives each carry state upper visiting density at least `1/2 - θ`. |
 | [`Phase57TernaryCarry.ternary_carry_state_density_of_disc_lt_half`](../NormalityChecker/Phase57TernaryCarry.lean#L857) [GF-511](results.md#gf-511) | A lower limiting extreme discrepancy strictly below `1/2` gives positive upper visiting density for each carry state. |
 | [`Phase57TernaryCarry.ternary_outer_recurrence_of_disc_lt_half`](../NormalityChecker/Phase57TernaryCarry.lean#L872) [GF-511](results.md#gf-511) | Below the half-circle discrepancy threshold both flips recur, so 0 and 2 recur in `y`, and 1 recurs in its double. |
+
+### Phase58AllRadixQuadratic
+
+[`NormalityChecker/Phase58AllRadixQuadratic.lean`](../NormalityChecker/Phase58AllRadixQuadratic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase58AllRadixQuadratic.radixCarry_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L241) [GF-512](results.md#gf-512) | All integer carries of the positive normalized quadratic are positive and bounded linearly by the preceding nonzero count. |
+| [`Phase58AllRadixQuadratic.radixCarry_mod_two`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L312) [GF-512](results.md#gf-512) | In an even radix only the linear digit term and the diagonal pair affect carry parity. |
+| [`Phase58AllRadixQuadratic.radixCarry_even_of_regular`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L327) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixCarry_one_count_le`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L365) [GF-512](results.md#gf-512) | The number of unit carries through cut \(N\), including cut zero, in an even radix. |
+| [`Phase58AllRadixQuadratic.pairInterval_unordered`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L430) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.pairInterval_eq_prefix_sub`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L446) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radix_pairInterval_explicit`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L835) [GF-512](results.md#gf-512) | The integer-scaled interval pair-count bound, with error depending only on the radix, the normalized linear coefficient and the window parameters. |
+| [`Phase58AllRadixQuadratic.radix_pairInterval`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L990) [GF-512](results.md#gf-512) | The all-interval bound with a nonnegative integral error budget. |
+| [`Phase58AllRadixQuadratic.radixK_pos`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1006) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_even`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1016) [GF-512](results.md#gf-512) | Closed form of the improved even-radix coefficient. |
+| [`Phase58AllRadixQuadratic.radixK_odd`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1042) [GF-512](results.md#gf-512) | Closed form of the improved odd-radix coefficient. |
+| [`Phase58AllRadixQuadratic.radixK_pairInterval`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1078) [GF-512](results.md#gf-512) | The improved interval bound with the parity-dependent value of \(K_b^+\). |
+| [`Phase58AllRadixQuadratic.normalized_eventually_23_20`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1212) [GF-512](results.md#gf-512) | The interval bound also yields the strict \(23/20\) convolution improvement, with no Diophantine approximation hypothesis. |
+| [`Phase58AllRadixQuadratic.radixCoeff_fract`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1262) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.nonmaxCount_eq_nonzeroCount_conjugate`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1275) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.monic_allRadix_pairInterval`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1287) [GF-512](results.md#gf-512) | All-interval pair counts for the larger root, before any integer translation. |
+| [`Phase58AllRadixQuadratic.monic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1298) [GF-512](results.md#gf-512) | Eventual and frequent bounds for the nonzero digits of the larger root and the nonmaximal digits of the smaller root. |
+| [`Phase58AllRadixQuadratic.irreducible_monic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1308) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.monic_allRadix_eventually_23_20`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1320) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.digitCount_scale_pow`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1392) [GF-512](results.md#gf-512) | Multiplication by a radix power removes exactly the initial whole digits. |
+| [`Phase58AllRadixQuadratic.localized_monic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1429) [GF-512](results.md#gf-512) | If the leading coefficient divides a radix power, the exact whole-digit shift preserves both square-root thresholds for the two roots. |
+| [`Phase58AllRadixQuadratic.nonzeroCount_mul_le_window`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1487) [GF-512](results.md#gf-512) | A nonzero output digit of multiplication by \(a\le b^s\) requires a nonzero input digit in its length-\(s+1\) carry window. |
+| [`Phase58AllRadixQuadratic.nonmonic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1534) [GF-512](results.md#gf-512) | Arbitrary positive leading coefficient, with the carry-window loss \(1+\lceil\log_b a\rceil\) in both square-root coefficients. |
+| [`Phase58AllRadixQuadratic.radixK_base2`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1568) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base3`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1572) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base4`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1576) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base5`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1580) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base8`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1584) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base9`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1588) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base10`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1592) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.sqrt_nonsquare_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1597) [GF-512](results.md#gf-512) | A nonsquare natural radicand needs no squarefreeness assumption. |
+| [`Phase58AllRadixQuadratic.golden_ratio_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1608) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.negative_trace_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1617) [GF-512](results.md#gf-512) | The two negative real roots of \(X^2+11X+29\). |
+| [`Phase58AllRadixQuadratic.concrete_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1637) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base3_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1651) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base4_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1654) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base5_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1657) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base8_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1660) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base10_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1663) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.sqrt_two_binary_quaternary_eventually`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1667) [GF-512](results.md#gf-512) | Explicit \(23/20\) improvements for the binary and quaternary counts of \(\sqrt2\). |
+| [`Phase58AllRadixQuadratic.nonmonic_sqrt_two_examples`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1694) [GF-512](results.md#gf-512) | The polynomial \(2X^2-1\) has a lossless transfer in base four and a carry-window transfer in base three. |
+
+### Phase58SaturationEndpoint
+
+[`NormalityChecker/Phase58SaturationEndpoint.lean`](../NormalityChecker/Phase58SaturationEndpoint.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase58SaturationEndpoint.finite_endpoint_of_column_estimates`](../NormalityChecker/Phase58SaturationEndpoint.lean#L468) [GF-513](results.md#gf-513) | The finite reflection-fiber step. |
+| [`Phase58SaturationEndpoint.saturationEndpoint_of_column_estimates`](../NormalityChecker/Phase58SaturationEndpoint.lean#L480) [GF-513](results.md#gf-513) | The exact endpoint predicate follows from eventual column caps and a frequent energy bound, restricted to genuine binary coefficients. |
+| [`Phase58SaturationEndpoint.saturated_abel_limit`](../NormalityChecker/Phase58SaturationEndpoint.lean#L644) [GF-513](results.md#gf-513) | Saturation forces the real Abel transform of the bit stream to have the square-root singularity with coefficient `sqrt 2`. |
+| [`Phase58SaturationEndpoint.saturated_exponential_moment`](../NormalityChecker/Phase58SaturationEndpoint.lean#L722) [GF-513](results.md#gf-513) | Every fixed exponential moment needed for Laplace inversion is determined by saturation. |
+| [`Phase58SaturationEndpoint.saturated_prefix_profile`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1059) [GF-513](results.md#gf-513) | Inverting the Abel moments by continuous cutoff tests recovers the sharp one-count profile of a saturated binary support. |
+| [`Phase58SaturationEndpoint.saturationEndpoint_of_profile_and_energy`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1199) [GF-513](results.md#gf-513) | In the endpoint argument, the sharp Abel one-count profile implies both eventual column estimates; the only other analytic input is the squared defect. |
+| [`Phase58SaturationEndpoint.saturated_frequent_energy`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1505) [GF-513](results.md#gf-513) | Saturation forces squared defect at least `19N/10` on unbounded cuts. |
+| [`Phase58SaturationEndpoint.saturationEndpoint_proved`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1555) [GF-513](results.md#gf-513) | The original Phase 57 endpoint, proved for every genuine binary support. |
+| [`Phase58SaturationEndpoint.monic_quadratic_overshoot_of_endpoint`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1737) [GF-513](results.md#gf-513) | The monic quadratic reductions, with a single explicitly isolated endpoint input, imply the paired binary and both aligned-radix conclusions. |
+| [`Phase58SaturationEndpoint.dyadic_quadratic_overshoot_of_endpoint`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1748) [GF-513](results.md#gf-513) | The corresponding endpoint input only concerns the scaled monic bit stream in the dyadic case. |
+| [`Phase58SaturationEndpoint.binary_one_over_480_of_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1768) [GF-513](results.md#gf-513) | The rational excess specializes the binary part of `QuadraticOvershoot` on the same unbounded cuts for ones and conjugate zeros. |
+| [`Phase58SaturationEndpoint.binary_saturationEndpoint`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1783) [GF-513](results.md#gf-513) | The original endpoint predicate for every greedy binary expansion. |
+| [`Phase58SaturationEndpoint.monic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1788) [GF-513](results.md#gf-513) | Every ordered irrational monic quadratic pair has the paired binary excess and both aligned excesses, with no external number-theoretic hypothesis. |
+| [`Phase58SaturationEndpoint.dyadic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1795) [GF-513](results.md#gf-513) | The same excess theorem holds for dyadic-leading quadratic pairs, on their original binary and aligned radix expansions. |
+| [`Phase58SaturationEndpoint.irreducible_monic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1801) [GF-513](results.md#gf-513) | Root-equation form for monic integer quadratics irreducible over `ℚ`. |
+| [`Phase58SaturationEndpoint.irreducible_dyadic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1843) [GF-513](results.md#gf-513) | Root-equation form for every irreducible dyadic-leading integer quadratic. |
+| [`Phase58SaturationEndpoint.aligned_one_over_480_of_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1853) [GF-513](results.md#gf-513) | The rational coefficient survives the same aligned radix transfer. |
+| [`Phase58SaturationEndpoint.monic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1943) [GF-513](results.md#gf-513) | Strict excess at the stated binary and aligned constants for monic pairs. |
+| [`Phase58SaturationEndpoint.dyadic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1954) [GF-513](results.md#gf-513) | Strict excess at the stated binary and aligned constants for dyadic pairs. |
+| [`Phase58SaturationEndpoint.irreducible_monic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1970) [GF-513](results.md#gf-513) | Strict excess at the exact constants for ordered roots of a monic irreducible quadratic. |
+| [`Phase58SaturationEndpoint.irreducible_dyadic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1981) [GF-513](results.md#gf-513) | Strict excess at the exact constants for ordered roots of a dyadic-leading irreducible quadratic. |
+| [`Phase58SaturationEndpoint.sqrt_nonsquare_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2001) [GF-513](results.md#gf-513) | Every positive nonsquare radical has the overshoot, paired with its negative. |
+| [`Phase58SaturationEndpoint.sqrt_nonsquare_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2007) [GF-513](results.md#gf-513) | Strict excess at the stated constants for every positive nonsquare radical. |
+| [`Phase58SaturationEndpoint.concrete_radical_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2021) [GF-513](results.md#gf-513) | The five concrete radical examples include the nonsquarefree values `8` and `12`. |
+| [`Phase58SaturationEndpoint.concrete_radical_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2035) [GF-513](results.md#gf-513) | The strict exact-constant version for the same five radicals. |
+| [`Phase58SaturationEndpoint.golden_ratio_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2059) [GF-513](results.md#gf-513) | The golden ratio and its conjugate. |
+| [`Phase58SaturationEndpoint.golden_ratio_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2067) [GF-513](results.md#gf-513) | The golden ratio and its conjugate, at the exact constants. |
+| [`Phase58SaturationEndpoint.negative_trace_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2075) [GF-513](results.md#gf-513) | The two negative roots of `X^2 + 11 X + 29`. |
+| [`Phase58SaturationEndpoint.negative_trace_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2088) [GF-513](results.md#gf-513) | The strict exact-constant bounds for both negative roots of `X^2 + 11 X + 29`. |
 
 ### PositivePowerRadix
 

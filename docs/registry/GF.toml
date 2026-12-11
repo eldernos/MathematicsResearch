@@ -7643,3 +7643,159 @@ proof = ["notes/phase57/w1-w-wildcard-neon.md","notes/phase57/w1-e1-farey-lit-au
 inputs = ["K. Mahler (1973), D. Berend and M. Boshernitzan (1994), Y. Bugeaud (2012) (External literature comparisons only; zero external inputs in all Phase 57 proofs and Lean 4 theorems)"]
 computation = ["scripts/phase57_w1_w_neon.py"]
 related = ["GF-502","GF-505","GF-507"]
+
+[[result]]
+id = "GF-512"
+title = "Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6"
+topic = "classical"
+principal = true
+status = "lean+paper"
+statement = "With **zero external arithmetic inputs** (no Ridout, no `SaturationEndpoint`), for **every** integer radix *b* ≥ 2 and every ordered real root pair *x* > *x*' of a monic irreducible integer quadratic, let *A*<sub>*b*</sub>(*N*; *x*) count nonzero base-*b* fractional digits of *x* (equivalently nonmaximal digits < *b* − 1 of *x*') and *P*<sub>*b*</sub>(*N*) count ordered nonzero-position pairs with sum ≤ *N*. Define the post-empty-run pair constant *K*<sub>*b*</sub><sup>+</sup> = (3*b* − 2)/(2(*b* − 1)) for even *b* ≥ 2 (*K*₂<sup>+</sup> = 2, *K*₄<sup>+</sup> = 5/3, *K*₈<sup>+</sup> = 11/7, *K*₁₀<sup>+</sup> = 14/9, tending to 3/2 along even bases) and *K*<sub>*b*</sub><sup>+</sup> = (*b*² + *D*<sub>*b*</sub>)/((*b* − 1)(2*b* + 3)/2 + *D*<sub>*b*</sub>) with *D*<sub>*b*</sub> = *b*³ − 2(*b* − 1)² − 1 for odd *b* ≥ 3 (*K*₃<sup>+</sup> = 1, *K*₅<sup>+</sup> = 117/118, *K*₉<sup>+</sup> = 227/228, tending to 1 along odd bases). (1) **Kernel-Verified All-Interval & Square-Root Bounds (`Kernel-verified` in `NormalityChecker.Phase58AllRadixQuadratic`, 41 public theorems, standard axioms only, replayed by `leanchecker`):** proves *P*<sub>*b*</sub>(*v*) − *P*<sub>*b*</sub>(*u*) ≥ *K*<sub>*b*</sub><sup>+</sup>(*v* − *u*) − *O*<sub>*x*,*b*</sub>(*A*<sub>*b*</sub>(*N*) + 1) on every interval 0 ≤ *u* ≤ *v* ≤ *N*, yielding eventual *A*<sub>*b*</sub>(*N*) > *c*√*N* for every *c* < √*K*<sub>*b*</sub><sup>+</sup>, frequent *A*<sub>*b*</sub>(*N*) > *c*√*N* for every *c* < 2√(*K*<sub>*b*</sub><sup>+</sup>/π) (**base 4 ≥ 2√(5/(3π)) > 1.45672**, **base 8 ≥ 2√(11/(7π)) > 1.41449**, **base 10 ≥ 2√(14/(9π)) > 1.40733**, **base 3 ≥ 2/√π > 1.12837**), and via Phase 56's unconditional `23/20` convolution certificate **eventual *A*<sub>*b*</sub>(*N*) > √((23/20)*K*<sub>*b*</sub><sup>+</sup>)√*N*** with **zero external inputs** (**binary ones > √(23/10) > 1.516575** without Ridout, **base 4 > √(23/12) > 1.38443**, **base 8 > √(253/140) > 1.34429**, **base 10 > √(161/90) > 1.33749**, **base 3 > √(23/20) > 1.07238**), plus non-monic extensions (zero loss when *a* ∣ *b*<sup>*t*</sup>; carry-window factor 1 + ⌈log<sub>*b*</sub> *a*⌉ for arbitrary *a* > 0) and concrete witnesses for √2, φ, √3, √5, √8, √12, *X*² + 11*X* + 29, and ±√2/2. (2) **435-Leaf Interval Upgrade & Opposite Orientation (`Paper proof` + `Finite certificate`, `BA-271`):** pairing the interval theorem with `GF-496`'s 435-leaf certificate raises paper liminf to > √((585561/500000)*K*<sub>*b*</sub><sup>+</sup>) (binary > 1.530439, base 4 > 1.39708, base 8 > 1.35658, base 10 > 1.34971, base 3 > 1.08218); opposite-orientation bounds for the same root still use Ridout (`External input`) because *X*² − *b*<sup>*m*</sup>*X* + 1 has genuine zero carries (`BA-271`). Packaged with `GF-513` in `papers/candidate-p-quadratic-binary-digits-v6/` (41 pp.)."
+scope = "Lean-supported paper proof (`NormalityChecker.Phase58AllRadixQuadratic`, 41 public theorems, SHA-256 `92a80f01a79b9ce91882fe4c2a63b69976e2d2508b4131efc71aafd7ff4f85aa`, standard axioms only, replayed by `leanchecker`, zero external inputs; exact zero-float verifiers `scripts/phase58_w1_c_allradix_sol.py`, `scripts/phase58_hail_radix.py` auditing 68,904 post-run intervals, and `papers/candidate-p-quadratic-binary-digits-v6/independent_check.py`; cross-provider audited with clean Accept in `r1-c-allradix-review-grok.md` and `r3-lean-allradix-review-grok.md`). Counts nonzero digits of the larger root and nonmaximal digits of the smaller conjugate (aggregate counts for b ≥ 3, not individual nonzero digits). Opposite-orientation bounds for the same root use Ridout (1957) as External input. Candidate P v6 is an unregistered internal draft; global literature priority remains Open pending human library checks of Dubickas (2019) and Adamczewski–Faverjon (2012). Cross-provider AI review is not independent human peer review."
+lean = [
+  "NormalityChecker.Phase58AllRadixQuadratic.radixCarry_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixCarry_mod_two",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixCarry_even_of_regular",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixCarry_one_count_le",
+  "NormalityChecker.Phase58AllRadixQuadratic.pairInterval_unordered",
+  "NormalityChecker.Phase58AllRadixQuadratic.pairInterval_eq_prefix_sub",
+  "NormalityChecker.Phase58AllRadixQuadratic.radix_pairInterval_explicit",
+  "NormalityChecker.Phase58AllRadixQuadratic.radix_pairInterval",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_pos",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_even",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_odd",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_pairInterval",
+  "NormalityChecker.Phase58AllRadixQuadratic.normalized_eventually_23_20",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixCoeff_fract",
+  "NormalityChecker.Phase58AllRadixQuadratic.nonmaxCount_eq_nonzeroCount_conjugate",
+  "NormalityChecker.Phase58AllRadixQuadratic.monic_allRadix_pairInterval",
+  "NormalityChecker.Phase58AllRadixQuadratic.monic_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.irreducible_monic_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.monic_allRadix_eventually_23_20",
+  "NormalityChecker.Phase58AllRadixQuadratic.digitCount_scale_pow",
+  "NormalityChecker.Phase58AllRadixQuadratic.localized_monic_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.nonzeroCount_mul_le_window",
+  "NormalityChecker.Phase58AllRadixQuadratic.nonmonic_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base2",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base3",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base4",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base5",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base8",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base9",
+  "NormalityChecker.Phase58AllRadixQuadratic.radixK_base10",
+  "NormalityChecker.Phase58AllRadixQuadratic.sqrt_nonsquare_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.golden_ratio_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.negative_trace_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.concrete_allRadix_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.concrete_base3_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.concrete_base4_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.concrete_base5_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.concrete_base8_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.concrete_base10_bounds",
+  "NormalityChecker.Phase58AllRadixQuadratic.sqrt_two_binary_quaternary_eventually",
+  "NormalityChecker.Phase58AllRadixQuadratic.nonmonic_sqrt_two_examples"
+]
+proof = ["notes/phase58/w1-c-allradix-quad-sol.md","notes/phase58/w3-lean-allradix-sol.md","notes/phase58/w1-e-lit-audit-sonnet.md","notes/phase58/r1-c-allradix-review-grok.md","notes/phase58/r3-lean-allradix-review-grok.md","notes/phase58/r1-e-lit-review-grok.md","papers/candidate-p-quadratic-binary-digits-v6/paper.tex"]
+inputs = ["Y. Bugeaud (2012), Theorem 8.5; J. Vandehey (2018), Integers 18 A30 Remark 7.1; A. Dubickas (2019), AADM 13 (External literature comparisons only; D. Ridout (1957) only for opposite digit orientation of the same root; zero external inputs in all 41 Lean 4 theorems)"]
+computation = ["scripts/phase58_w1_c_allradix_sol.py","scripts/phase58_hail_radix.py","papers/candidate-p-quadratic-binary-digits-v6/independent_check.py"]
+related = ["GF-496","GF-500","GF-506","GF-513"]
+
+[[result]]
+id = "GF-513"
+title = "Unconditional Lean 4 kernel-verification of SaturationEndpoint and strict binary N^{1/10} overshoot (K₀ > 1/480) plus aligned base-2^k excess (K₀ k^{−9/10}) across all monic and dyadic real quadratics (Phase58SaturationEndpoint, 29 Lean 4 theorems)"
+topic = "classical"
+principal = true
+status = "lean"
+statement = "Unconditionally **kernel-verified in Lean 4** with **zero external inputs** (`NormalityChecker.Phase58SaturationEndpoint`, 29 public theorems, standard axioms only, replayed by `leanchecker`): (1) **Binary Saturation Endpoint (`binary_saturationEndpoint`, `saturationEndpoint_proved`):** for every genuine binary coefficient sequence *a* with Λ(*N*)/N → 0 (where Λ(*N*) = Σ<sub>*j*=1..*N*</sub> |*r*<sub>*j*</sub> − 2|), proves Abel limit √(1−*t*) Σ *a*<sub>*j*</sub>*t*<sup>*j*</sup> → √2, Gaussian exponential moments, Weierstrass prefix profile *S*(*N*)/√*N* → √(8/π), Parseval squared defect Σ(*r*<sub>*j*</sub> − 2)² ≥ (19/10)*N* infinitely often, and reflection-fiber packing giving **Λ(2*X*) ≥ (40√3)<sup>−4/5</sup> *X*<sup>3/5</sup>** on unbounded cuts *X* — directly discharging Phase 57's exact `SaturationEndpoint` predicate with zero hypotheses. (2) **Unconditional Monic & Dyadic Quadratic *N*<sup>1/10</sup> Overshoot:** for **every** monic real irreducible quadratic and every dyadic-leading 2<sup>*r*</sup>*X*² − *sX* + *p* = 0 with roots *x* > *x*', proves frequently ***C*₁(*N*; *x*) − √(8*N*/π) > *K*₀ *N*<sup>1/10</sup>** and ***C*₀(*N*; *x*') − √(8*N*/π) > *K*₀ *N*<sup>1/10</sup>** (at the exact constant *K*₀ > 1/480, `monic_quadratic_exact_overshoot`, `dyadic_quadratic_exact_overshoot`) and for every fixed *k* ≥ 1 frequently aligned base-2<sup>*k*</sup> nonzero/nonmaximal counts exceed √(8*N*/(π*k*)) + *K*₀ *k*<sup>−9/10</sup> *N*<sup>1/10</sup>, with concrete unconditional corollaries for √2, φ, √3, √5, √8, √12, and negative-trace *X*² + 11*X* + 29."
+scope = "Kernel-verified in Lean 4 (`NormalityChecker.Phase58SaturationEndpoint`, 29 public theorems, SHA-256 `e1bcfc18f89885b8106b4488f9479fc541165294e89f464032137f5c0628137d`, standard axioms only, replayed by `leanchecker`, zero external inputs; cross-provider audited with clean Accept in `r3-lean-saturation-review-grok.md`). Upgrades Theorem F(ii)–(iii) of Candidate P from Paper proof to Kernel-verified in Candidate P v6. Binary zeros of the larger root and odd leading coefficients remain outside this zero-external-input scope. Cross-provider AI review is not independent human peer review."
+lean = [
+  "NormalityChecker.Phase58SaturationEndpoint.finite_endpoint_of_column_estimates",
+  "NormalityChecker.Phase58SaturationEndpoint.saturationEndpoint_of_column_estimates",
+  "NormalityChecker.Phase58SaturationEndpoint.saturated_abel_limit",
+  "NormalityChecker.Phase58SaturationEndpoint.saturated_exponential_moment",
+  "NormalityChecker.Phase58SaturationEndpoint.saturated_prefix_profile",
+  "NormalityChecker.Phase58SaturationEndpoint.saturationEndpoint_of_profile_and_energy",
+  "NormalityChecker.Phase58SaturationEndpoint.saturated_frequent_energy",
+  "NormalityChecker.Phase58SaturationEndpoint.saturationEndpoint_proved",
+  "NormalityChecker.Phase58SaturationEndpoint.binary_saturationEndpoint",
+  "NormalityChecker.Phase58SaturationEndpoint.monic_quadratic_overshoot_of_endpoint",
+  "NormalityChecker.Phase58SaturationEndpoint.dyadic_quadratic_overshoot_of_endpoint",
+  "NormalityChecker.Phase58SaturationEndpoint.binary_one_over_480_of_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.monic_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.dyadic_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.irreducible_monic_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.irreducible_dyadic_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.aligned_one_over_480_of_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.monic_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.dyadic_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.irreducible_monic_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.irreducible_dyadic_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.sqrt_nonsquare_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.sqrt_nonsquare_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.concrete_radical_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.concrete_radical_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.golden_ratio_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.golden_ratio_quadratic_exact_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.negative_trace_quadratic_overshoot",
+  "NormalityChecker.Phase58SaturationEndpoint.negative_trace_quadratic_exact_overshoot"
+]
+proof = ["notes/phase58/w3-lean-saturation-sol.md","notes/phase58/r3-lean-saturation-review-grok.md","notes/phase54/w1-q-quadratic-sol.md","notes/phase56/w2-ex-quad-rescaling-astra.md","notes/phase57/w1-b-quad-family-sol.md","papers/candidate-p-quadratic-binary-digits-v6/paper.tex"]
+inputs = []
+computation = ["papers/candidate-p-quadratic-binary-digits-v6/independent_check.py"]
+related = ["GF-488","GF-500","GF-506","GF-512"]
+
+[[result]]
+id = "GF-514"
+title = "Ternary quadratics (√5, φ, √2, √8): sharp dual-constant narrow-residue full-alphabet forcing, r_m(√5) > 0 for all m ≥ 2, mod-2^k bridge & Corvaja–Zannier Pell-period obstructions (BA-267), and conditional base-3 omission carry dichotomy"
+topic = "classical"
+principal = true
+status = "paper"
+statement = "For ternary expansions of √5, φ, √2, and √8 (`BC-01`, `BC-04`; `OB-02` open): (1) **Sharp Dual-Constant Narrow-Residue Full-Alphabet Forcing & Nonvanishing (`Paper proof`, zero external inputs):** at every cut *m* ≥ 12 of √5, ***r*<sub>*m*</sub> ≤ 1/20000 unconditionally forces all three ternary digits `{0, 1, 2}` within the next 6 places of √5 AND the next 13 places of φ**; for √2, ***r*<sub>*m*</sub> ≤ 1/350 forces all three digits within 6 places of √2 AND 3 places of √8** (all four window lengths sharp via `020001`, `0100001111112`, `100112`, `201`). The raw square residue *r*<sub>*m*</sub>(√5) is strictly nonzero for every *m* ≥ 2 (reflected nonzero for *m* ≥ 3), and sharp endpoints characterize both the two-trit and six-trit forcing bands. (2) **Mod-2<sup>*k*</sup> Bridge & Pell-Period Obstructions (`Paper proof`, `BA-267`):** after any genuine prefix of √5, an explicit bridge builds arbitrarily long outer-only windows passing synchronized square and companion carry tests modulo every 2<sup>*k*</sup> (*k* ≥ 3), violating only the real floor bound 0 < *D*<sub>*m*</sub> < 2*P*<sub>*m*</sub> + 1; independently, by Corvaja–Zannier Prop. 2 (`External input`), removing the 3-part from each Pell denominator *Q*<sub>*n*</sub> leaves ord<sub>*R*<sub>*n*</sub></sub>(3)/log *Q*<sub>*n*</sub> → ∞, ruling out fitting a complete period inside the convergent accuracy window on any infinite subsequence. (3) **Conditional Base-3 Omission Carry Dichotomy (`Conditional` · `Paper proof`):** under eventual `1`-omission, *r*<sub>*m*</sub> ≡ 0 (mod 4) for all *m* > 2*M*, doubling the base-3 pair constant to ***K* = 2** in the even-norm branch while the odd-norm branch has sharp uniform local constant ***K* = 1** attained by the `1, 3` carry cycle on arbitrarily long genuine prefixes of varying quadratics; eventual `2`-omission gives ***K* = 2** for trit `1` and `0`-omission gives *K* = 1 for trit `2`. (4) **Exact Finite Certificates (`Finite certificate`):** cut-100,000 √5 scan certifies 8 small-band hits (`32415`, `52432`, `66087`, `71044`, `77331`, `83146`, `83147`, `89852`) and 40,013 large-band hits; bounded convergent search certifies 4,346 √5 wide-band pairs, convergent *s* = 16500 hitting narrow `32415` and wide `32414, 32416`, and simultaneous √2-narrow + √5-wide hits at cuts `128, 1286`."
+scope = "Paper proof with exact zero-float finite certificates (`scripts/phase58_w1_a1_ternary_sol.py`, `scripts/phase58_w1_a2_pell_astra.py`, `scripts/phase58_w2_ex_ternary_ac_sol.py`, `scripts/phase58_hail_pell.py`; cross-provider audited with Accept in `r1-a1-ternary-review-grok.md`, `r1-a2-pell-review-grok.md`, `r2-ex-ternary-ac-review-grok.md`, `r1-hail-review-grok.md`). Corvaja–Zannier Proposition 2 (arXiv:math/0311030v2) is an External input solely for the Pell multiplicative-order lower bound. Base-3 omission carry bounds are Conditional on eventual omission. Prescribed ternary digit recurrence (`OB-02`) remains open; no permanent benchmark status changes. Cross-provider AI review is not independent human peer review."
+lean = []
+proof = ["notes/phase58/w1-a1-ternary-union-sol.md","notes/phase58/w1-a2-pell-convergents-astra.md","notes/phase58/w2-ex-ternary-ac-sol.md","notes/phase58/w1-hail-engine-sol.md","notes/phase58/search-runs.md","notes/phase58/r1-a1-ternary-review-grok.md","notes/phase58/r1-a2-pell-review-grok.md","notes/phase58/r2-ex-ternary-ac-review-grok.md","notes/phase58/r1-hail-review-grok.md"]
+inputs = ["P. Corvaja and U. Zannier (2004), arXiv:math/0311030v2 Proposition 2 (External input for Pell multiplicative-order growth only; zero external inputs in all narrow-residue, nonvanishing, and conditional omission proofs)"]
+computation = ["scripts/phase58_w1_a1_ternary_sol.py","scripts/phase58_w1_a2_pell_astra.py","scripts/phase58_w2_ex_ternary_ac_sol.py","scripts/phase58_hail_pell.py"]
+related = ["GF-502","GF-507","GF-511","GF-512"]
+
+[[result]]
+id = "GF-515"
+title = "Literal ln 2 odd-part ray removal ({5, 7} error < (24/35)2^{−15q/148}, staggered {5, 7, 23}/{5, 7, 343, 355}, empty heads at 15 and 17), two-word packet dichotomy (7q/32 matches & D⁻ ≤ 5/12 on disagreement), exact q/3 3-part isolation & M_i/q mask reduction, and paired-window obstruction (BA-268)"
+topic = "classical"
+principal = true
+status = "paper"
+statement = "For literal base-4 splitting *R* = ln 2 − *S* on ternary packets *B*<sub>*q*</sub> (*q* = 3<sup>*a*</sup> ≥ 9; zero external inputs; `OB-12` and *D*<sup>−</sup>(ln 2; 4) < 1 open): (1) **Simultaneous Odd-Part Ray Removal (`Paper proof`):** removing *F*₅ and *F*₇ (*s*<sub>*d*,*j*</sub> = *d*·2<sup>*j*</sup> + *j*, vanishing mod 5 and 7 at *J* ≡ 5 mod 12) changes each shifted remainder on even *q* < *i* ≤ 5*q*/4 by an **exact integer plus positive error < (24/35)2<sup>−15*q*/148</sup>** across infinitely many packets *B*<sub>*q*</sub> (by density of log<sub>2¹²</sub>3). The general congruence criterion admits staggered multi-family removals `{5, 7, 23}` and `{5, 7, 343, 355}` while proving odd parts **`15` and `17` never have vanishing contiguous heads**. (2) **Two-Word Packet Dichotomy & Surviving-Numerator Recovery (`Paper proof`):** one fixed rational logarithm head produces **at most two candidate words** for the entire packet *B*<sub>*q*</sub>; either word recovers the genuine match count on any packet interval within *O*(√*q* log²(2*q*)) (and a fully rational test recovers it within *O*(*q*/√log(2*q*)) even with linearly many boundary crossings). If the two words **agree** on the removal window (*q*, 5*q*/4], every genuine match there is determined **exactly**; if they **disagree** anywhere on (*q*, 5*q*/4], the packet automatically carries a constant `3`/`0` suffix forcing **≥ 7*q*/32 − *O*(√*q* log²(2*q*)) genuine matches** (and infinitely many disagreeing windows would yield ***D*<sup>−</sup>(ln 2; 4) ≤ 5/12**). Removing the integer ray heads isolates one term fixing the 3-part of the reduced denominator at exactly ***q*/3**, shrinking the odd rounding mask from *M*<sub>*i*</sub> to ***M*<sub>*i*</sub>/*q***. (3) **Paired-Window Obstruction & Finite Certificates (`Paper proof` + `Finite certificate`, `BA-268`):** on every packet *B*<sub>*q*</sub>, one translated origin yields zero genuine matches across both the removal window and both sides of the 5-insertion (all 12 off-diagonal pairs equidistributed, while uncorrected filtered digits after the insertion match 1/3 + *o*(1) labels with *H*(*B* | *C*) > log 3, excluded by the literal anchor); at *q* = 243, all 23 fixture starts agree (5 matches > 1/64, *i* = 278 dyadically eligible; 38 full-packet cancellations on *B*₂₄₃, 0 on *B*₇₂₉, *B*₂₁₈₇; complete-packet literal counts `2, 12, 24, 56` for *q* = 9, 27, 81, 243)."
+scope = "Paper proof with exact zero-float finite certificates (`scripts/phase58_w1_b1_log_sol.py`, `scripts/phase58_w1_b2_log_astra.py`, `scripts/phase58_w2_ex_log_b1b2_astra.py`, `scripts/phase58_hail_log.py`; cross-provider audited with clean Accept in `r1-b1-logfilter-review-grok.md`, `r1-b2-logsurviving-review-grok.md`, `r2-ex-log-b1b2-review-grok.md`, `r1-hail-review-grok.md`). The conditional D⁻(ln 2; 4) ≤ 5/12 conclusion requires infinitely many disagreeing removal windows. All packet match counts and fixture rows are strictly Finite certificates. Infinitely many genuine fourth-label matches, D⁻(ln 2; 4) < 1, and OB-12 remain open; no permanent benchmark status changes. Cross-provider AI review is not independent human peer review."
+lean = []
+proof = ["notes/phase58/w1-b1-log-filter-sol.md","notes/phase58/w1-b2-log-surviving-astra.md","notes/phase58/w2-ex-log-b1b2-astra.md","notes/phase58/w1-hail-engine-sol.md","notes/phase58/search-runs.md","notes/phase58/r1-b1-logfilter-review-grok.md","notes/phase58/r1-b2-logsurviving-review-grok.md","notes/phase58/r2-ex-log-b1b2-review-grok.md","notes/phase58/r1-hail-review-grok.md"]
+inputs = []
+computation = ["scripts/phase58_w1_b1_log_sol.py","scripts/phase58_w1_b2_log_astra.py","scripts/phase58_w2_ex_log_b1b2_astra.py","scripts/phase58_hail_log.py"]
+related = ["GF-498","GF-504","GF-508","GF-516"]
+
+[[result]]
+id = "GF-516"
+title = "Euler's e (base-5 CF multiplicity cap ≤ 3, power-of-3/5 marked share limsups ≤ 1/2, 1/3, literal carry exclusion on all six BA-264 starts) and circle constant π (width-16^{−N} two-word signed displacement theorem, D₁₂₈(π; 16) ≤ 74927/100000, D₁₆₉(ln 2; 4) ≤ 74645/100000, and sparse BBP-lcm counterexample BA-269)"
+topic = "classical"
+principal = true
+status = "paper"
+statement = "Direct native-arithmetic results for *e* (`BC-16`; `OB-16` open) and π / ln 2 (`BC-08`, `BC-09`; `OB-07`, `OB-12` open): (1) **Euler's *e* (`Paper proof` + Euler CF External input):** extends `GF-510`'s primitive ordinary continued-fraction row multiplicity cap **≤ 3** on eligible adjacent Euler greedy chains to **every base divisible by 5** (joining 2 and 3); proves that exceptional arrivals whose qualifying convergent index is an exact power of 3 (resp. 5) have greedy-chain share limsup **≤ 1/2** in base 3 (resp. **≤ 1/3** in base 5); and proves that at all six `BA-264` guarded multi-start controls, the first literal Euler coordinate excludes **every** incoming carry. (2) **Circle Constant π & Same-Origin Exchange (`Paper proof` + `Finite certificate`, `BA-269`):** a fixed rational arctangent enclosure of width 16<sup>−*N*</sup> leaves **at most two hexadecimal words** for π whose signed quarter-distance counts at any fixed lag differ by **at most 1**; passing unbounded accurate unwrapped comparisons forces the origin to equal π, whereas both a fixed sparse common-origin series preserving **every BBP coefficient lcm and every single-slot prime (3*n* < *p* ≤ 4*n*) residue** and sparse finite-window continuations retain vanishing lag means (`BA-269`). For ln 2 at *q* = 243, one translated origin preserves all 721 overlapping prime incidences with 0 separated lags on 29 window pairs (versus 9 negative and 7 positive displacements ≥ 1/4 for literal ln 2). Exact full-prefix certificates establish ***D*₁₂₈(π; 16) ≤ 74927/100000** (`33` negative + `32` positive lag-1 displacements ≥ 1/4) and ***D*₁₆₉(ln 2; 4) ≤ 74645/100000**."
+scope = "Paper proof with exact zero-float finite certificates (`scripts/phase58_w1_d_euler_pi_astra.py`, `scripts/phase58_w2_ex_logpi_sameorigin_astra.py`; cross-provider audited with clean Accept in `r1-d-euler-pi-review-grok.md`, `r2-ex-logpi-sameorigin-review-grok.md`). Euler's continued fraction (1744) and BBP (1997) are External inputs for the respective arithmetic representations. Finite discrepancy bounds at N = 128 and N = 169 are strictly Finite certificates. Unrestricted Euler exceptional share θ < 1, D⁻(π; 16) < 1, D⁻(ln 2; 4) < 1, OB-07, OB-12, and OB-16 remain open; no permanent benchmark status changes. Cross-provider AI review is not independent human peer review."
+lean = []
+proof = ["notes/phase58/w1-d-euler-pi-astra.md","notes/phase58/w2-ex-logpi-sameorigin-astra.md","notes/phase58/r1-d-euler-pi-review-grok.md","notes/phase58/r2-ex-logpi-sameorigin-review-grok.md"]
+inputs = ["L. Euler (1744) continued fraction of e and D. H. Bailey, P. Borwein, S. Plouffe (1997) BBP identity (External inputs)"]
+computation = ["scripts/phase58_w1_d_euler_pi_astra.py","scripts/phase58_w2_ex_logpi_sameorigin_astra.py"]
+related = ["GF-509","GF-510","GF-515"]
+
+[[result]]
+id = "GF-517"
+title = "Exact weighted-Fourier dual discrepancy inequalities breaking LeVeque (T ≥ 26 ⇒ D⁻ < 1/3, T ≥ 58 ⇒ D⁻ < 1/4, base-3 p ∈ {17, 19, 29} down to 13/40, base-2 p ∈ {59, 61}) and O((log T)/√T) Jackson jump; complete BA-266 closure & p = 23 1-block q ≥ −12 refutation (BA-270); and universal all-base prime-power carry-proof law (b ≥ 3) with compact-subarc discrepancy-gap bridges (BA-271)"
+topic = "coverage"
+principal = true
+status = "paper"
+statement = "With **zero external inputs** across all theorems (56,536 exact integer/Fraction checks, 0 failures): (1) **Weighted-Fourier Dual Discrepancy & *O*((log *T*)/√*T*) Exponent Jump (`Paper proof` + `Finite certificate`):** pairing the exact zero-*p*∣*h*-error second-moment bound (1/*p*) Σ<sub>*k*<*p*</sub> Σ<sub>*h*=1..*H*</sub> *w*<sub>*h*</sub> |μ̂<sub>*MT*,*k*</sub>(*h*)|² ≤ *W*/*T* (*H* ≤ *T* = ord<sub>*p*</sub>(*b*) < *p*) with 5 pure-integer Chebyshev–Bernstein dual polynomial covers (1,814 rows, 21,796 splits) proves uniformly over all *x* ∈ ℝ: **ord<sub>*p*</sub>(*b*) ≥ 26 ⇒ min<sub>*k*<*p*</sub> *D*<sup>−</sup>(*x* + *k*/*p*; *b*) ≤ 19999/60000 < 1/3** (breaking LeVeque's *T* > 27; clearing base-3 *p* = 109 and base-2 *p* = 2731); **ord<sub>*p*</sub>(*b*) ≥ 58 ⇒ min<sub>*k*<*p*</sub> *D*<sup>−</sup>(*x* + *k*/*p*; *b*) ≤ 14999/60000 < 1/4** (breaking LeVeque's *T* > 64; shrinking the smallest proved base-2 *D*<sup>−</sup> < 1/4 prime from *p* = 67 to ***p* = 59** and ***p* = 61**); and sharpens base-3 `GF-511` bounds to ***p* = 29 → ≤ 13/40 = 0.325** (increasing the 1/3 − θ₂₉ density margin by 250/91 ≈ 2.75× to 1/120), ***p* = 19 → ≤ 19/50 = 0.380**, and ***p* = 17 → ≤ 397/1000 = 0.397**. An elementary 10-line Jackson-kernel proof establishes **min<sub>*k*<*p*</sub> *D*<sup>−</sup>(*x* + *k*/*p*; *b*) ≤ (16/(7√*T*))(1 + (1 + ln(2√*T*))/π)** for every *T* ≥ 4, collapsing the asymptotic full-alphabet order threshold from *T* ≳ *b*³ to ***T* ≳ *b*²(log *b*)²**. (2) **Universal Convex Reduction, Closure of `BA-266`'s Reapplied-Offset Loophole, & *p* = 23 1-Block *q* ≥ −12 Refutation (`Paper proof` + `Finite certificate`, `BA-270`):** proves *A*<sub>*p*</sub>(*u*) is a sharpest nondecreasing convex block-first criterion; closes `BA-266`'s reapplied-offset loophole at *p* = 23 for every *w* ∈ Δ₂₂ and *q* ≥ −5 (rational full-cycle & irrational infinite Cesàro limit with bounded coboundaries); and via *u*<sub>**</sub> = 665/47996 (min = 1859831/6071494 > 3/10, *M*<sub>−12</sub> > 1/3, *M*<sub>−13</sub> < 1/3) retires every 1-block fixed-weight *M*<sub>*w*,*q*</sub> for all ***q* ≥ −12**. (3) **Universal All-Base Prime-Power Carry-Proof Law & Compact-Subarc Discrepancy-Gap Bridges (`Paper proof` + `Finite certificate`, `BA-271`):** generalizes `GF-511` to **every base *b* ≥ 3** and every prime *p* ∣ (*b* − 1) (with sharp thresholds: base-4 *m* = 3 fails via 1/9, *m* = 9 has minimal full-alphabet `1⁶` with unbounded `0`-horizon via `3641/6144` and minimal finite-horizon `1⁷`/`2⁷`; base-10 *m* = 9 fails via `1/81`, *m* = 27 `1²⁵` forces all 10 digits within 26 places; base-5 *m* = 4 fails via 1/16, *m* = 8 `1⁷` forces all 5 digits), proves positive upper digit density from any open gap *I* of *mK*<sub>*b*</sub>(*d*) mod 1 with *D*<sup>−</sup>(*mx*; *b*) < |*I*|, and globally certifies exact maximal gaps γ<sub>3,1</sub>(8) = 5/81 (horizon 4), γ<sub>4,1</sub>(2) = 1/8 (horizon 2), γ<sub>4,0</sub>(1) = γ<sub>4,3</sub>(1) = 1/3, and γ<sub>4,0</sub>(2) = 1/6."
+scope = "Paper proof with exact zero-float finite certificate (`scripts/phase58_w1_w_neon.py`, 56,536 checks, 0 failures, SHA-256 `3aa2f71b29805f9f6bc19a7face6dcedb4e375febf5f1d7112560ef747f712f0`; cross-provider audited in `r1-w-review-sol.md` and accepted after repair in `r1-w-recheck-sol.md`). Zero external inputs. Base-3 p ∈ {17, 19, 23} forcing below 1/3 and native classical recurrence (OB-02, OB-08, OB-11) remain open; no permanent benchmark status changes. Cross-provider AI review is not independent human peer review."
+lean = []
+proof = ["notes/phase58/w1-w-wildcard-neon.md","notes/phase58/r1-w-review-sol.md","notes/phase58/r1-w-recheck-sol.md"]
+inputs = []
+computation = ["scripts/phase58_w1_w_neon.py"]
+related = ["GF-483","GF-505","GF-511"]
