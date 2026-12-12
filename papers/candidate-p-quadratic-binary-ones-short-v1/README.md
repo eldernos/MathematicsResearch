@@ -1,8 +1,8 @@
 # Lower bounds for the number of ones in binary expansions of quadratic irrationals
 
-Christopher Anderson · Independent Researcher · Version 1.0 · Unreleased candidate · License pending owner approval
+Christopher Anderson · Independent Researcher · Version 1.0 · Published on [alphaXiv (AI Track, CC BY 4.0)](https://www.alphaxiv.org/abs/2612.quadratic-binary-ones) on 12 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Verification map](VERIFICATION.md) · [Literature ledger](LEDGER.md) · [Readiness](PRIORITY_AND_READINESS.md)
+[alphaXiv](https://www.alphaxiv.org/abs/2612.quadratic-binary-ones) · [Paper](paper.pdf) · [Source](paper.tex) · [Verification map](VERIFICATION.md) · [Literature ledger](LEDGER.md) · [Readiness](PRIORITY_AND_READINESS.md)
 
 Take the larger real root *x* of an irreducible monic integer quadratic. Count the ones in fractional positions 1 through *N*. Theorem A beats √(23*N*/10) at every sufficiently large cut. Theorem B beats √(8*N*/π) + *N*^(1/10)/480 at infinitely many cuts. The same cuts count zeros of its conjugate. Neither result proves positive density.
 

@@ -4,7 +4,10 @@ authors = ["Christopher Anderson"]
 affiliation = "Independent Researcher"
 short_title = "Stoneham polynomial images"
 version = "3.0"
-status = "preprint draft"
+status = "preprint"
+published = "2026-12-12"
+alphaxiv = "https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers"
+alphaxiv_version = "v2"
 abstract = """For coprime integers b, c ≥ 2, write α(b,c) = Σ_{j≥1} 1/(c^j b^(c^j)). Mira Cult’s S08 proves that for c > 2 every nonconstant rational polynomial in α(b,c) is normal in base b, that distinct powers are jointly normal, and that the synchronized orbit admits an effective power saving. We give a kernel-verified qualitative proof and the explicit scalar discrepancy exponent 1/[2(2^(d+1) − 2)] in degree d. At c = 2 and odd b ≥ 3, we give the square’s denominator profile and a normality criterion for quadratics. This revision proves normality for every rational polynomial of exact degree 129, 130 or 256 and for nine additional families of degrees e pʳ. The earlier finite range 3–120, degree 128, all odd prime-power degrees and sixteen descent families remain available. A 582-cell dyadic partition gives loss between 1801 and 2049 in degree 256. Exact residue tests, cyclic descent and a written uniform denominator bound supply the hypothesis of a kernel-verified normality implication. Normality of α(b,2)² − 2α(b,2) remains open for each fixed odd radix."""
 keywords = ["Stoneham numbers", "normal numbers", "uniform distribution", "discrepancy", "p-adic valuation", "Lean 4"]
 msc_primary = "11K16"
@@ -12,4 +15,4 @@ msc_secondary = ["11J81", "11A63"]
 supersedes = "01-stoneham-polynomials-v2"
 lean_commit = "3a5340bcc04018353848c9b7a4bef005eb28b91f"
 registry_ids = ["ST-01", "ST-02", "ST-03", "ST-04", "ST-05", "ST-11", "ST-12", "ST-13", "ST-17", "ST-18", "ST-19", "ST-20", "ST-23", "ST-24", "ST-28", "ST-30", "ST-31", "ST-33", "GF-241", "GF-260", "GF-276", "GF-338", "GF-388"]
-license = "pending owner decision"
+license = "CC-BY-4.0"
