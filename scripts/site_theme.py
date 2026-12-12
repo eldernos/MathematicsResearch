@@ -1,8 +1,7 @@
 """Design system, page shell and inline helpers for the research site (scripts/site.py).
 
-The site is plain static HTML and one stylesheet. It uses no external fonts, analytics or trackers, and no
-JavaScript except the optional search script of the glossary page (glossary.js) and the optional filter script of
-the open-problems page (open-problems.js), which only add filtering to complete pages.
+The site is plain static HTML and one stylesheet. It uses no external fonts, analytics or trackers. It uses
+optional JavaScript for the spectrum, search, copying commands and filtering reference pages.
 Body text uses a system serif stack for sustained reading. Navigation, labels and tables use the system sans stack.
 Equations use native MathML. Colour is restrained: one ink-blue accent, a cool neutral surface, light and dark
 schemes from ``prefers-color-scheme``. Evidence labels are small typographic marks (a square that is filled,
@@ -35,13 +34,13 @@ AI_STATEMENT = ("The research was carried out with extensive AI assistance: math
                 "directed by the repository owner, who is responsible for its release.")
 
 STYLE = """\
-:root{color-scheme:light dark;--bg:#f7f8f9;--surface:#eceff2;--fg:#18222c;--muted:#475563;--line:#d5dce2;--rule:#aeb9c4;--link:#0a5a8c;--visited:#5a3f8f;--accent:#0a5a8c;--warn:#6b3500;--warnbg:#fbf0e0;--mark:#18222c;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,"Noto Serif",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{color-scheme:light dark;--bg:#fcfbf7;--surface:#f1f2ed;--fg:#172330;--muted:#475563;--line:#d4d7d4;--rule:#aeb9c4;--link:#144c85;--visited:#5a3f8f;--accent:#144c85;--warn:#6b3500;--warnbg:#fbf0e0;--mark:#172330;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,"Noto Serif",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#12171c;--surface:#1a2129;--fg:#e3e8ed;--muted:#a3afbb;--line:#2b3540;--rule:#4a5663;--link:#7dc0e8;--visited:#bba7ee;--accent:#7dc0e8;--warn:#f0c48a;--warnbg:#241d12;--mark:#e3e8ed}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--rule) var(--bg);accent-color:var(--accent);scroll-padding-top:1rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:1.125rem/1.62 var(--serif);font-kerning:normal;font-variant-numeric:lining-nums;overflow-wrap:break-word}
 ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
-.wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
+.wrap{max-width:77rem;margin:0 auto;padding:0 1.25rem}
 a{color:var(--link);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 a:visited{color:var(--visited)}a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -75,9 +74,9 @@ p{margin:.85rem 0}ul,ol{padding-left:1.35rem}li{margin:.3rem 0}
 .sub{font:1rem/1.5 var(--sans);color:var(--muted);margin:.2rem 0 1.2rem}
 .byline,.small{font:.92rem/1.5 var(--sans);color:var(--muted)}
 .byline{margin:.25rem 0 1rem}
-.notice{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.7rem 1rem;font:.92rem/1.5 var(--sans);margin:1.1rem 0}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.7rem 1rem;font:.92rem/1.5 var(--sans);margin:1.1rem 0}
 .notice.warn{background:var(--warnbg);color:var(--warn)}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 .6rem;font:.82rem/1.6 var(--sans);color:var(--muted);margin:0 .35rem .25rem 0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:2px;padding:0 .6rem;font:.82rem/1.6 var(--sans);color:var(--muted);margin:0 .35rem .25rem 0}
 .scroll{overflow-x:auto;margin:1rem 0}
 .scroll:focus-visible{outline-offset:-2px}
 table{border-collapse:collapse;width:100%;font:.88rem/1.45 var(--sans);font-variant-numeric:tabular-nums}
@@ -87,7 +86,7 @@ th{font-weight:650;color:var(--muted);border-bottom-color:var(--rule);white-spac
 td.num,th.num{text-align:right;padding-right:1rem}
 td.dim{color:var(--muted)}
 tbody th{color:var(--fg);white-space:normal;border-bottom-color:var(--line)}
-pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;overflow-x:auto;font:.84rem/1.55 var(--mono);margin:1rem 0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.75rem 1rem;overflow-x:auto;font:.84rem/1.55 var(--mono);margin:1rem 0}
 code{font-family:var(--mono);font-size:.88em}
 :not(pre)>code{background:var(--surface);border-radius:3px;padding:.05em .3em}
 .math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",var(--serif);font-style:italic}
@@ -124,18 +123,6 @@ details[open]>summary{margin-bottom:.4rem}
 .rows .what{font-size:1rem;line-height:1.5}
 .rows .more{font:.9rem/1.5 var(--sans);color:var(--muted)}
 @media (min-width:50em){.rows.two>li{grid-template-columns:13rem minmax(0,1fr)}}
-.home-top{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 4rem;align-items:start}
-@media (min-width:62em){.home-top{grid-template-columns:minmax(0,44rem) minmax(15rem,20rem)}}
-.explore{font:.95rem/1.45 var(--sans);margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
-.explore li{margin:0;border-bottom:1px solid var(--line)}
-.explore a{display:block;padding:.65rem 0;text-decoration:none;color:var(--fg);font-weight:650}
-.explore a:visited{color:var(--fg)}
-.explore a span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:.1rem}
-.explore a:hover{color:var(--link)}
-.explore-title{font:650 .88rem/1.4 var(--sans);color:var(--muted);margin:0 0 .5rem}
-.statement{margin:1.4rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule)}
-.statement p{margin:.5rem 0}
-.statement .ev{margin-bottom:.4rem}
 ol.flow{list-style:none;padding:0;margin:1.2rem 0;max-width:none}
 ol.flow li{position:relative;margin:0;padding:0 0 1.15rem 1.5rem;border-left:1px solid var(--rule);font-size:1rem;line-height:1.5}
 ol.flow li:last-child{padding-bottom:0;border-left-color:transparent}
@@ -149,7 +136,7 @@ dl.objectives .small{display:block;margin-top:.15rem}
 ul.plain{padding-left:1.2rem}
 .cols{columns:2;column-gap:2.5rem;padding-left:1.2rem}.cols li{break-inside:avoid}
 @media (max-width:40em){.cols{columns:1}}
-.research-figure{margin:1.4rem 0;padding:.9rem 1rem;background:var(--surface);border-radius:6px;max-width:none}
+.research-figure{margin:1.4rem 0;padding:.9rem 1rem;background:var(--surface);border-radius:2px;max-width:none}
 .research-figure img{display:block;max-width:100%;height:auto}
 .research-figure figcaption{font:.9rem/1.5 var(--sans);color:var(--muted);margin-top:.6rem;max-width:44rem}
 .tool{padding:1.5rem 0;border-top:1px solid var(--line)}
@@ -158,9 +145,9 @@ ul.plain{padding-left:1.2rem}
 .tool dt{font:650 .85rem/1.5 var(--sans);color:var(--muted);margin-top:.55rem}
 .tool dd{margin:0}
 @media (min-width:50em){.tool dl{grid-template-columns:9.5rem minmax(0,1fr)}.tool dt{margin-top:0;padding-top:.15rem}.tool dd{margin-bottom:.45rem}}
-.tool .limits{background:var(--surface);border-radius:6px;padding:.55rem .8rem;margin:.2rem 0}
+.tool .limits{background:var(--surface);border-radius:2px;padding:.55rem .8rem;margin:.2rem 0}
 .tool .sources{font:.9rem/1.6 var(--sans);color:var(--muted)}
-.gloss-controls{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:1.2rem 0;font:.92rem/1.5 var(--sans);max-width:none}
+.gloss-controls{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.8rem 1rem;margin:1.2rem 0;font:.92rem/1.5 var(--sans);max-width:none}
 .gloss-controls[hidden]{display:none}
 .gloss-row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:flex-end;margin:.3rem 0}
 .gloss-grow{flex:1 1 20rem}
@@ -195,7 +182,7 @@ footer.site{border-top:1px solid var(--line);margin-top:4rem;padding:1.4rem 0 2.
 footer.site p{margin:.4rem 0;max-width:52rem}
 @media (max-width:40em){table.records thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}table.records,table.records tbody{display:block}table.records tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}table.records th[scope=row],table.records td{display:block;border:0;padding:.08rem 0;white-space:normal}table.records th[scope=row]{display:inline;font:700 .95rem var(--sans)}table.records td.name{display:inline;margin-left:.5rem;font-weight:600}table.records td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}table.records td.name::before{content:""}table.records td:empty{display:none}table.records td.num{text-align:left;padding-right:0}table.records.stack th[scope=row]{display:block;margin-bottom:.15rem}}
 @media (max-width:40em){nav.primary ul{gap:0 .85rem;font-size:.85rem}nav.primary a{padding:.4rem 0}header.site .wrap{padding-top:.6rem;padding-bottom:.2rem}body{font-size:1.0625rem}h1{font-size:1.75rem}h2{font-size:1.35rem;margin-top:2.4rem}.lede{font-size:1.14rem}.layout{padding-top:1.4rem}}
-.opst{display:inline-flex;align-items:center;gap:.45em;font:600 .82rem/1.4 var(--sans);color:var(--fg);border:1px solid var(--rule);border-radius:999px;padding:0 .7rem;white-space:nowrap}
+.opst{display:inline-flex;align-items:center;gap:.45em;font:600 .82rem/1.4 var(--sans);color:var(--fg);border:1px solid var(--rule);border-radius:2px;padding:0 .7rem;white-space:nowrap}
 .opst::before{content:"";flex:none;width:.7em;height:.7em;border:1.5px solid var(--mark);box-sizing:border-box}
 .opst-open::before{border-style:dashed}
 .opst-partially-resolved::before{background:linear-gradient(90deg,var(--mark) 50%,transparent 50%)}
@@ -209,19 +196,17 @@ dl.terms .opst{margin-right:.4rem}
 @media print{header.site nav,.skip,nav.toc,.gloss-controls,.gloss-az{display:none}body{background:#fff;color:#000}}
 """
 
+STYLE += (portal.ROOT / "scripts/reference.css").read_text(encoding="utf-8")
+
 NAV = (
-    ("Overview", "index.html", "home"),
     ("Results", "results/index.html", "results"),
-    ("Progress", "progress/index.html", "progress"),
     ("Tools", "tools/index.html", "tools"),
-    ("Framework", "framework/index.html", "framework"),
-    ("Glossary", "glossary/index.html", "glossary"),
+    ("Learn", "learn/index.html", "learn"),
     ("Papers", "papers/index.html", "papers"),
-    ("Verification", "verification/index.html", "verification"),
-    ("Open problems", "open/index.html", "open"),
-    ("Problem registry", "open-problems/index.html", "open-problems"),
+    ("Open questions", "open/index.html", "open"),
 )
 
+BUILD = ContextVar("site_build", default="")
 EVIDENCE = {
     "lean": "Kernel-verified",
     "lean+paper": "Lean-supported paper proof",
@@ -308,7 +293,7 @@ def ev_key(statuses=("lean", "lean+paper", "paper", "computation", "external", "
 
 def mathblock(inner: str, label: str = "") -> str:
     aria = f' aria-label="{esc(label)}" role="group"' if label else ""
-    return f'<div class="mathblock"{aria}><math display="block">{inner}</math></div>'
+    return f'<div class="mathblock" tabindex="0"{aria}><math display="block">{inner}</math></div>'
 
 
 def page(title, body, *, depth, description, head_extra=(), canonical=None, current=None, toc=None,
@@ -316,10 +301,15 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None, curr
     up = "../" * depth
     canon = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     extra = "\n".join(head_extra)
+    current = {"progress": "results", "catalogue": "results", "declarations": "results",
+               "framework": "learn", "glossary": "learn", "open-problems": "open"}.get(current, current)
+    def here(key):
+        return ' aria-current="page"' if current == key else ""
     items = "".join(
         f'<li><a href="{up}{href}"' + (' aria-current="page"' if key == current else "") + f">{label}</a></li>"
         for label, href, key in NAV)
-    items += f'<li><a href="{REPO}">Repository</a></li>'
+    build = BUILD.get()
+    revision = f' · Build <code>{esc(build[:10])}</code>' if build else ""
     if toc:
         toc_html = ('<nav class="toc" aria-label="On this page"><p>On this page</p><ol>'
                     + "".join(f'<li><a href="#{esc(i)}">{esc(label)}</a></li>' for i, label in toc)
@@ -341,15 +331,20 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None, curr
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="{up}index.html">{esc(SITE_TITLE)}</a>
+<a class="brand" href="{up}index.html"{here("home")}>{esc(SITE_TITLE)}</a>
+<div class="utilities">
+<a class="search-link" href="{up}search/index.html"{here("search")}>Search</a>
+<a href="{up}verification/index.html"{here("verification")}>Verify</a>
+<a href="{REPO}">GitHub</a></div>
 <nav class="primary" aria-label="Site"><ul>{items}</ul></nav>
+<details class="menu"><summary>Menu</summary><nav class="primary" aria-label="Mobile"><ul>{items.replace('aria-current="page"', 'class="selected"')}</ul></nav></details>
 </div></header>
 <main id="main" class="wrap" tabindex="-1">
 {inner}
 </main>
 <footer class="site"><div class="wrap">
 <p>{esc(REVIEW_STATEMENT)}</p>
-<p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. This site uses no external fonts or trackers, and no scripts apart from the optional search on the <a href="{up}glossary/index.html">glossary</a> page and the optional filters on the <a href="{up}open-problems/index.html">problem registry</a> page.</p>
+<p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. Optional scripts run locally. No analytics or remote fonts.{revision}</p>
 </div></footer>
 </body>
 </html>

@@ -152,7 +152,7 @@ def controls(problems) -> str:
     status_opts = "".join(f'<option value="{open_problems.STATUS_SLUG[s]}">{esc(s)}</option>' for s in open_problems.STATUS)
     domain_opts = "".join(f'<option value="{k}">{esc(v)}</option>' for k, v in open_problems.DOMAINS.items())
     n = len(problems)
-    return f"""<form id="op-controls" class="gloss-controls" role="search" aria-label="Filter the open problems" onsubmit="return false" hidden>
+    return f"""<form id="op-controls" class="gloss-controls" role="search" aria-label="Filter the open problems" hidden>
 <div class="gloss-row">
 <div class="gloss-grow"><label for="op-q">Search titles, statements and tracker numbers</label>
 <input id="op-q" type="search" autocomplete="off" spellcheck="false" placeholder="Stoneham, Erdős, #68, normal"></div>
@@ -215,6 +215,7 @@ OPEN_PROBLEMS_JS = """\
   'use strict';
   var form = document.getElementById('op-controls');
   if (!form) { return; }
+  form.addEventListener("submit", event => event.preventDefault());
   var q = document.getElementById('op-q');
   var status = document.getElementById('op-status');
   var domain = document.getElementById('op-domain');
