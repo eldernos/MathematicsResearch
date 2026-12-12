@@ -2404,6 +2404,108 @@ external_analytic_dependencies = ["Inherited GF-03, GF-04, GF-12 inputs for Theo
 remaining_obligations = ["Attainment of static equality at Π_c(b), binary simple normality of BC-29 (E_2^2), and D^+ < 1 for BC-45 (b = 12), BC-46 (10 ∤ b), and BC-49 (b = 6) remain open."]
 
 [[result]]
+id = "GF-542"
+headline_statement = "Kernel-verified unconditional n^{1/4}/44 binary-ones overshoot above √(8n/π) for √2, φ, every nonsquare √m, and every irrational dyadic quadratic (Phase63QuadraticOvershoot, 14 Lean 4 theorems), N^{3/4}/27 reflected contrary-envelope long-weight forcing, global carry-wall uniqueness, conditional ternary n^{1/4}/600 outer-digit overshoots, and moving-prime predecessor gcd (BA-291)."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase63QuadraticOvershoot.reciprocal_transposition",
+  "NormalityChecker.Phase63QuadraticOvershoot.excess_count",
+  "NormalityChecker.Phase63QuadraticOvershoot.abel_profile_deficit",
+  "NormalityChecker.Phase63QuadraticOvershoot.uniform_abel_profile",
+  "NormalityChecker.Phase63QuadraticOvershoot.row_one_excess",
+  "NormalityChecker.Phase63QuadraticOvershoot.dyadic_binaryOnes_overshoot_quarter",
+  "NormalityChecker.Phase63QuadraticOvershoot.sqrt_nat_binaryOnes_overshoot_quarter",
+  "NormalityChecker.Phase63QuadraticOvershoot.sqrt2_binaryOnes_overshoot_quarter",
+  "NormalityChecker.Phase63QuadraticOvershoot.phi_binaryOnes_overshoot_quarter",
+  "NormalityChecker.Phase63QuadraticOvershoot.carry_walls_root",
+  "NormalityChecker.Phase63QuadraticOvershoot.carry_walls_unique",
+  "NormalityChecker.Phase63QuadraticOvershoot.reflected_carry_bound",
+  "NormalityChecker.Phase63QuadraticOvershoot.deep_iff_pass",
+  "NormalityChecker.Phase63QuadraticOvershoot.reflected_long_eventually",
+]
+missing_infinite_deductions = ["Formalize the conditional ternary n^{1/4}/600 outer-digit overshoots, initialized-square pair-sum congruences, and Schlickewei moving-prime predecessor gcd transfer."]
+external_analytic_dependencies = ["Schlickewei's p-adic Subspace Theorem for ternary moving-prime predecessor gcd only; zero external inputs in all 14 Lean 4 theorems of Phase63QuadraticOvershoot."]
+remaining_obligations = ["Prove G_long(N) = o(N^{3/4}) along any unbounded even cuts for 2 − √2, 2 − φ (Ridout-free D2), force ternary digit 1 recurrence (OB-02), and decide whether to issue Candidate P v8."]
+
+[[result]]
+id = "GF-543"
+headline_statement = "Kernel-verified doubling-window discrepancy trichotomy & sharpened b(b − 1)/(2e ln b) floor transfer (Phase63DoublingWindowDiscrepancy, 41 Lean 4 theorems, zero external inputs), smooth-23 Euler/affine instantiations (bases 2, 3, 4, 6, 8, 9, 12; binary 1/4 prefix coefficient; base 10 excluded), and self-contained Euler CF + K ≥ 5 signed numerator cutoff (BA-292)."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDisc_eq_sampleDisc",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDisc_zero_start",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_zero_start",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_nonneg",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_length",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_closedArcCost",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.exists_minimizingClosedArc",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_nonneg",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_tailSpan",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound_sharp",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.closedArc_span",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_ge_missCost_of_le",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_scaledDist_smooth23",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_windowDeficit_smooth23",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_prefix_ge_sum_disjoint",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.closedArc_proportional_bound",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.closedArc_doubling_bound",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_proportional_eventually",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_proportional_ceil_eventually",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_doubling_eventually",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_doubling_log",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.doublingCenter_frequently_le_of_scaledDist_frequently_le",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_liminf_zero_iff_doublingCenter_liminf_negInf",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_liminf_posInf_iff_doublingCenter_liminf_posInf",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_liminf_finite_pos_iff_doublingCenter_liminf_finite",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_doublingCenter_eventually_smooth23",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_eventually_smooth23",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_two",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_three",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_four",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_six",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_eight",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_nine",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_twelve",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_finite_profile_nonvacuous",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_neg_two_add_three_over_five_base_six",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_binary_prefix_of_doubling_floor",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_binary_prefix_quarter",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_eq_zero_of_scaledDist_eq_zero",
+  "NormalityChecker.Phase63DoublingWindowDiscrepancy.binary_half_windowDeficit",
+]
+missing_infinite_deductions = ["Formalize the self-contained integral proof of Euler's regular continued fraction, the K ≥ 5 signed numerator cutoff, the whole-band O(log log N) cap, and the shifted B = 0 sparse control."]
+external_analytic_dependencies = []
+remaining_obligations = ["Prove a positive lower rejected-edge share η > 0 (θ < 1) for e (OB-16 open) and extend smooth-23 doubling-window floors to base 10."]
+
+[[result]]
+id = "GF-544"
+headline_statement = "Multi-base explicit log log N discrepancy lower rates via Evertse–Ferretti (max(R_2, R_3) ≫ log log N eventually, max(R_6, R_{12}) ≫ log log N cofinally; > 30.5x / > 58x tightened; Yaroshevskaya Dec 2026 primary-text audit with priority strictly withheld), zero-external-input trough-depth desert & forced desert-left-edge peaks, (6, 12) terminal-burst countermodels, and Diophantine transfer vs. stretched-exponential countermodel (BA-293)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the zero-external-input trough-depth desert, 4-line ultra-deep rigidity, forced Ω(1) desert-left-edge peaks, (6, 12) terminal-burst countermodels, and zero-external-input Diophantine transfer (> 0.2265 for (6, 12))."]
+external_analytic_dependencies = ["Evertse–Ferretti (Ann. of Math. 177 (2013), Thm 1.2/2.3 & Lemma 15.3) for explicit log log N rates only; priority strictly withheld relative to Yaroshevskaya (Dec 2026)."]
+remaining_obligations = ["Surpass the Θ(log log N) black-box counting ceiling BA-293 and preserve strict priority disclosure before any multi-base manuscript submission."]
+
+[[result]]
+id = "GF-545"
+headline_statement = "Unified absolute lattice reconstruction for ln 2 and π: minimal degree-16 (ln 2) and degree-64 (π) trigonometric minorants, common lag-6 second-moment lower bound & unadjusted Taylor/atanh rigidity forcing x = ln 2 (3/4 overlap threshold, 19,641 min exceptions), unadjusted Machin rejection of BA-290 & 6 guarded hex-1 rows of π through 512, and fixed reduced-denominator sparse countermodels (BA-294)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the unified absolute lattice reconstruction with crossing corrections, the minimal degree-16 (ln 2) and degree-64 (π) trigonometric minorants, unadjusted Taylor/atanh rigidity, and the fixed reduced-denominator sparse countermodels."]
+external_analytic_dependencies = ["BBP (1997) and Machin (1706) formulas for π only; zero external inputs for ln 2 rigidity, minimal minorants, and sparse countermodels."]
+remaining_obligations = ["Prove cofinal positive minorant averages or positive common parity share for ln 2 (OB-12 open) and π (OB-07 open)."]
+
+[[result]]
+id = "GF-546"
+headline_statement = "Zero-external-input second-harmonic Fourier coupling ellipse & automatic base-2 T_2-shift cardioid (breaking GF-541's > 1 barrier down to (23 − 3√33)/8 ≈ 0.72079 + sharp |μ̂(K)| ≤ Ψ(|K|D)), multi-scale separation capacity & exact two-sided asymptotic leading constants for BC-33, BC-45, BC-46, and even-base static-vs-dynamical parity-contrast resolution (BA-295)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the second-harmonic coupling ellipse, automatic T_2-shift cardioid, sharp Ψ(|K|D) ceiling, exact two-sided asymptotic constants for BC-33/BC-45/BC-46, and computable irrational static-attainment witnesses."]
+external_analytic_dependencies = []
+remaining_obligations = ["Determine the exact critical parity threshold Π_crit(b) between 1/5 (or 1/7 for b = 4) and Π_c(b) = (b − 2)/(2(b − 1)) in even bases b ≥ 4."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

@@ -214,3 +214,5 @@ public import NormalityChecker.Phase60Bridges
 public import NormalityChecker.Phase61DiscrepancySharpness
 public import NormalityChecker.Phase62MultiBaseDiscrepancy
 public import NormalityChecker.Phase62MultiBaseLimsup
+public import NormalityChecker.Phase63DoublingWindowDiscrepancy
+public import NormalityChecker.Phase63QuadraticOvershoot

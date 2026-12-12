@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 721
+total = 726
 count_representation_synthesis = 182
-count_transfer_tool = 148
+count_transfer_tool = 151
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 214
+count_target_constant = 216
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3621,3 +3621,28 @@ reason = "Targets BC-08 (π, OB-07) and BC-16 (e, OB-16): π even-row odd/even r
 id = "GF-541"
 category = "transfer_tool"
 reason = "Even-base parity excess threshold Pi_c(b) = (b-2)/(2(b-1)) & exact composite Cantor minimum (g-1)/(b-1), grouped-base b^k word-frequency envelope & K_b -> b^k dichotomy (BC-27/29/30 base-2^k simple nonnormality), all-bases 3-regime classification of BC-46 & pure cubic-log discrepancy gaps for BC-45 (b = 2^e u) and BC-49 (b = 6), and closed-disk Fourier two-sided discrepancy pinch."
+
+[[entry]]
+id = "GF-542"
+category = "target_constant"
+reason = "Targets BC-01, BC-04 (√2, φ, 2 - √2, 2 - φ, OB-01, OB-02): kernel-verified unconditional n^{1/4}/44 binary-ones overshoot above sqrt(8n/pi) for √2, φ, nonsquare √m, and all irrational dyadic quadratics (Phase63QuadraticOvershoot, 14 Lean 4 theorems, zero external inputs), N^{3/4}/27 reflected contrary-envelope long-weight forcing, global carry-wall uniqueness, conditional ternary n^{1/4}/600 outer-digit overshoots, and moving-prime predecessor gcd (BA-291)."
+
+[[entry]]
+id = "GF-543"
+category = "transfer_tool"
+reason = "Kernel-verified doubling-window discrepancy trichotomy & sharpened b(b-1)/(2e ln b) floor transfer (Phase63DoublingWindowDiscrepancy, 41 Lean 4 theorems, zero external inputs), smooth-23 Euler/affine instantiations in bases 2, 3, 4, 6, 8, 9, 12 (binary 1/4 prefix coefficient, base 10 excluded), and self-contained Euler CF + K >= 5 signed numerator cutoff (BA-292)."
+
+[[entry]]
+id = "GF-544"
+category = "transfer_tool"
+reason = "Multi-base explicit log log N discrepancy lower rates via Evertse-Ferretti (max(R_2, R_3) >> log log N eventually, max(R_6, R_12) >> log log N cofinally; >30.5x / >58x tightened; Yaroshevskaya Dec 2026 primary-text audit with priority withheld), zero-external-input trough-depth desert & forced desert-left-edge peaks, (6, 12) terminal-burst countermodels, and Diophantine transfer vs. stretched-exponential countermodel (BA-293)."
+
+[[entry]]
+id = "GF-545"
+category = "target_constant"
+reason = "Targets BC-08 (π, OB-07) and BC-09 (ln 2, OB-12): unified absolute lattice reconstruction with crossing corrections, minimal degree-16 (ln 2) and degree-64 (π) trigonometric minorants, common lag-6 second-moment lower bound & unadjusted Taylor/atanh rigidity forcing x = ln 2 (3/4 overlap, 19,641 min exceptions), unadjusted Machin rejection of BA-290 & 6 guarded hex-1 rows of π through 512, and fixed reduced-denominator sparse countermodels (BA-294)."
+
+[[entry]]
+id = "GF-546"
+category = "transfer_tool"
+reason = "Zero-external-input second-harmonic Fourier coupling ellipse & automatic base-2 T_2-shift cardioid breaking GF-541's >1 barrier down to (23 - 3 sqrt(33))/8 ≈ 0.72079 + sharp |mu_hat(K)| <= Psi(|K|D), multi-scale separation capacity & exact two-sided asymptotic leading constants for BC-33, BC-45, BC-46, and even-base static-vs-dynamical parity-contrast resolution (BA-295)."

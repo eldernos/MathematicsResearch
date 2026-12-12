@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 62"
+status_as_of = "Phase 63"
 category_count = 5
-record_count = 290
+record_count = 295
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4674,3 +4674,83 @@ bypass_conditions = "For π, exploit the unadjusted literal Machin phase clearan
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact replays)"
 sources = ["notes/phase62/w1-d1-pi-euler-sol.md","notes/phase62/w2-ex-quad-pie-sol.md","notes/phase62/r1-d1-pi-euler-review-neon.md","notes/phase62/r2-ex-quad-pie-review-neon.md"]
+
+[[barrier]]
+id = "BA-291"
+name = "Reflected-quadratic dyadic bin-bound failure at j = 5 and unanchored ternary collision-avoiding control when the genuine floor bracket is dropped"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-539","GF-542"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving G_long(N) = o(N^{3/4}) for reflected quadratics 2 − √2, 2 − φ (Ridout-free D2) via uniform dyadic bin-count bounds, or proving ternary digit 1 recurrence in φ, √5, √2, √8 (OB-02) from initialized pair-sum congruences without the genuine floor bracket."
+blocked_mechanism = "Bounding long passing gap weights of 2 − √2 and 2 − φ via the proposed dyadic bin ceiling on n_j, and forcing ternary 1-recurrence from pair-sum congruences and Schlickewei moving-prime separation after dropping the genuine floor bracket."
+statement = "Establishes two sharp proof-mechanism boundaries alongside GF-542's kernel-verified n^{1/4}/44 overshoot and N^{3/4}/27 contrary-envelope forcing: (1) Although Phase63QuadraticOvershoot kernel-verifies global carry-wall uniqueness (carry_walls_unique: −H < T_m < S(m), T_0 = −C admits no distinct off-root control) and proves G_long(N) > N^{3/4}/27 eventually under the reflected contrary envelope (reflected_long_eventually), the proposed dyadic bin-count upper bound fails at bin j = 5 (n_5 = 1) at every sampled cut for both 2 − √2 and 2 − φ in sealed bounded run p63-quad-dyadic. (2) For ternary quadratics, dropping the genuine floor bracket admits explicit unanchored collision-avoiding controls satisfying the initialized-square pair-sum congruences while avoiding ternary digit 1 indefinitely."
+witness_or_bound = "Sealed bounded run p63-quad-dyadic failing the proposed dyadic bin bound at j = 5 (n_5 = 1) at every sampled cut (`scripts/phase63_hail_worker.py`, `notes/phase63/search-runs.md`); unanchored collision-avoiding ternary control (`scripts/phase63_w1_c1_phi_ternary_sol.py`)."
+bypass_conditions = "Exploit global carry-wall uniqueness (carry_walls_unique) directly on aggregate long-gap weights to prove G_long(N) = o(N^{3/4}) along any unbounded sequence of even cuts for 2 − √2 and 2 − φ; for OB-02, combine the genuine floor bracket 3B_i + 1 < 9F_i < 6B_i + 4 with the conditional ternary n^{1/4}/600 outer-digit overshoots."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Global carry-wall uniqueness (carry_walls_unique) and reflected contrary-envelope forcing (reflected_long_eventually) are kernel-verified in NormalityChecker.Phase63QuadraticOvershoot; the dyadic bin failure and unanchored ternary control are Finite certificate / Paper proof."
+sources = ["notes/phase63/w1-a2-quad-dyadic-astra.md","notes/phase63/w1-c1-phi-ternary-sol.md","notes/phase63/w2-ex-quad-ternary-ac-astra.md","notes/phase63/w3-lean-quad-overshoot-astra.md","notes/phase63/search-runs.md","notes/phase63/r1-a2-quad-dyadic-review-grok.md","notes/phase63/r1-c1-phi-ternary-review-grok.md","notes/phase63/r2-ex-quad-ternary-ac-review-neon.md","notes/phase63/r3-lean-quad-overshoot-review-neon.md"]
+
+[[barrier]]
+id = "BA-292"
+name = "Euler whole-band signed-cutoff O(log log N) rejection cap, shifted B = 0 sparse escape control, and base-10 non-smooth exclusion from smooth-23 doubling-window bounds"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-540","GF-543"]
+expansion_ids = ["EA-06"]
+benchmarks = ["BC-16"]
+target_property = "Proving a positive lower rejected-edge share η > 0 (greedy exceptional share θ < 1) for Euler's e from whole-band signed numerator cutoffs, or extending the kernel-verified smooth-23 doubling-window floor of e to base 10."
+blocked_mechanism = "Applying the K ≥ 5 signed numerator cutoff uniformly across entire passing bands, and instantiating ComplementaryRadixBounds.euler_smooth23_floor_five_halves in non-{2,3}-smooth bases such as b = 10."
+statement = "Establishes three sharp limitations on Euler's e alongside Phase63DoublingWindowDiscrepancy: (1) Although the K ≥ 5 signed numerator cutoff excludes BA-285's original power carries for literal e (certifying complete K = 5, 6 greedy rejections and all 2,944 forward inequalities in p63-euler-k5), applying that cutoff uniformly to entire passing bands rejects at most O(log log N) edges against J ≍ log N. (2) An explicit shifted B = 0 sparse control simultaneously escapes the K ≥ 5 signed numerator cutoff and clears Track G's doubling-window floor with A_p → +∞. (3) Because 5 divides 10, the kernel-verified smooth-23 doubling-window bounds of Phase63DoublingWindowDiscrepancy cover bases 2, 3, 4, 6, 8, 9, 12 (and affine (-2e + 3)/5 in base 6) but provably exclude base 10."
+witness_or_bound = "Whole-band O(log log N) cap (`scripts/phase63_w1_e_euler_carry_astra.py`, 999-byte replay); shifted B = 0 sparse control clearing Track G's floor with A_p → +∞ (`scripts/phase63_w2_ex_euler_eg_sol.py`); prime factor 5 ∣ 10 outside {2, 3}-smooth base hypothesis."
+bypass_conditions = "Target individual greedy-chain edge pairs using exact literal numerator enclosures beyond whole-band cutoffs to prove η > 0 for e, and prove a 5-smooth (or general-base) scaled-distance floor liminf q‖qe‖ > 0 for base 10."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Smooth-23 doubling-window trichotomy and base 2, 3, 4, 6, 8, 9, 12 instantiations are kernel-verified in NormalityChecker.Phase63DoublingWindowDiscrepancy; the whole-band O(log log N) cap and shifted B = 0 sparse control are Paper proof + Finite certificate."
+sources = ["notes/phase63/w1-e-euler-carry-astra.md","notes/phase63/w1-g-doubling-window-sol.md","notes/phase63/w2-ex-euler-eg-sol.md","notes/phase63/w3-lean-doubling-window-sol.md","notes/phase63/r1-e-euler-carry-review-neon.md","notes/phase63/r1-g-doubling-window-review-grok.md","notes/phase63/r2-ex-euler-eg-review-neon.md","notes/phase63/r3-lean-doubling-window-review-neon.md"]
+
+[[barrier]]
+id = "BA-293"
+name = "Multi-base Θ(log log N) black-box counting obstruction, (6, 12) deep-trough and terminal-burst countermodels (x_deep, x_term), and stretched-exponential β ∈ (1/2, 1) Diophantine-transfer countermodel"
+category = "information_limitation"
+registry_ids = ["GF-536","GF-544"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Proving multi-base discrepancy lower rates faster than Θ(log log N) from black-box Subspace counting alone, preventing deep discrepancy troughs or terminal bursts in shared-prime pairs such as (6, 12), or upgrading stretched-exponential Diophantine approximability directly to fast multi-base discrepancy divergence."
+blocked_mechanism = "Extracting super-loglog N multi-base discrepancy lower rates from black-box Evertse–Ferretti counting bounds without spacing structure, and inferring uniform peak spacing or polynomial multi-base discrepancy rates from stretched-exponential approximation exponents."
+statement = "Establishes three sharp structural barriers in the multi-base rate and desert theory (GF-544): (1) Any black-box counting reduction converting quantitative Subspace bounds (Evertse–Ferretti) directly into separated multi-base discrepancy hits hits an exact Θ(log log N) rate ceiling (with a sharp spacing phase transition at s ~ log N). (2) Explicit zero-external-input (6, 12) irrationals x_deep and x_term realize arbitrarily deep discrepancy deserts flanked by forced desert-left-edge peaks and terminal bursts producing 2R − 1 base-12 digit changes while keeping liminf = 0. (3) An explicit stretched-exponential countermodel with parameter β ∈ (1/2, 1) sharply bounds the scope of the zero-external-input Diophantine-to-discrepancy transfer."
+witness_or_bound = "Black-box Θ(log log N) ceiling, (6, 12) countermodels x_deep and x_term (2R − 1 base-12 changes), and stretched-exponential β ∈ (1/2, 1) witness (`scripts/phase63_w2_ex_multibase_fw_neon.py`, 6,898 checks + 16,319 exhaustive Subcase-2 denominators)."
+bypass_conditions = "Move beyond black-box counting of Subspace subspaces to exploit finer multi-scale spacing structure (above the s ~ log N transition) or constant-specific arithmetic for faster-than-loglog N discrepancy rates."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase63/w1-f-multibase-rate-astra.md","notes/phase63/w2-ex-multibase-fw-neon.md","notes/phase63/r1-f-multibase-rate-review-neon.md","notes/phase63/r2-ex-multibase-fw-review-astra.md","notes/phase63/r2-ex-fw-recheck-astra.md"]
+
+[[barrier]]
+id = "BA-294"
+name = "Fixed reduced-denominator sparse countermodels for ln 2 (C_q = O(√q), sharp 3/4 overlap, moment non-separation) and π (O(√N) odd BBP quotients avoiding guarded hex-1)"
+category = "information_limitation"
+registry_ids = ["GF-538","GF-540","GF-545"]
+expansion_ids = ["EA-02","EA-03","EA-05"]
+benchmarks = ["BC-08","BC-09","BF-23","BF-24"]
+target_property = "Proving D⁻(ln 2; 4) < 1 or OB-12 from reduced scaled Taylor head denominators or second moments alone, or proving D⁻(π; 16) < 1 or OB-07 from reduced scaled BBP denominators and raw mod-16 numerators without unadjusted Machin clearance."
+blocked_mechanism = "Deducing positive common exception density for ln 2 from reduced scaled Taylor head denominators or lag-6 second moments (and deducing D^+ = 1 from a sparse subsequence alone); deducing guarded hex-1 recurrence or positive odd/even BBP quotient density for π from reduced BBP denominators and raw mod-16 numerators."
+statement = "Characterizes the exact boundary of reduced-denominator relaxations on ln 2 and π (GF-545): (1) For ln 2, whereas the full literal Taylor bridge plus unadjusted atanh(1/3) enclosure is rigid (forcing x = ln 2 and rejecting the moving-origin congruence/valuation freeze), weaker projections keeping every reduced scaled head denominator admit fixed sparse square-series countermodels with C_q = O(√q) (sharp 3/4 overlap threshold), sealed bounded run p63-ln2-moments shows literal second moments fail strict separation against fixed-core and dyadic-shift controls, and a sparse subsequence forces simple nonnormality (digit frequency ≥ 4/9 − o(1), D_N ≥ 8/9 − o(1)) without forcing D^+ = 1. (2) For π, a fixed comparison series preserves every reduced scaled BBP denominator and every raw numerator modulo 16 while having only O(√N) odd rounded quotients on even rows and eventually avoiding guarded hex-1 altogether — rejected only by unadjusted Machin clearance."
+witness_or_bound = "Reduced-denominator sparse ln 2 square-series control and sharp 3/4 overlap (`scripts/phase63_w1_b2_ln2_countermodels_astra.py`, 892-byte replay); fixed reduced-BBP-denominator π comparison series (`scripts/phase63_w2_ex_ln2_pi_bd_sol.py`, 886-byte replay); sealed bounded run `p63-ln2-moments`."
+bypass_conditions = "Retain the unadjusted literal atanh(1/3) anchor for ln 2 to prove a cofinal positive degree-16 minorant average, and retain unadjusted Machin clearance for π to prove a cofinal positive degree-64 minorant average or 8 min(O, V) ≥ N."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
+sources = ["notes/phase63/w1-b1-ln2-heads-sol.md","notes/phase63/w1-b2-ln2-countermodels-astra.md","notes/phase63/w1-d-pi-residue-sol.md","notes/phase63/w2-ex-ln2-pi-bd-sol.md","notes/phase63/search-runs.md","notes/phase63/r1-b1-ln2-heads-review-grok.md","notes/phase63/r1-b2-ln2-countermodels-review-grok.md","notes/phase63/r1-d-pi-residue-review-grok.md","notes/phase63/r2-ex-ln2-pi-bd-review-grok.md"]
+
+[[barrier]]
+id = "BA-295"
+name = "Sharp universal Fourier-discrepancy ceiling Ψ(|K|D) and even-base static parity-contrast attainment D = |Π|/b on |Π| ≤ 1/5 (b ≥ 6) and |Π| ≤ 1/7 (b = 4)"
+category = "actual_restriction"
+registry_ids = ["GF-541","GF-546"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Proving strict dynamical discrepancy excess D > |Π|/b at small parity contrast |Π| in even bases b ≥ 4, or improving single-harmonic Fourier bounds beyond Ψ(|K|D)."
+blocked_mechanism = "Extending GF-541's strict dynamical excess above Π_c(b) down to arbitrarily small nonzero parity contrast |Π| > 0 in even bases b ≥ 4 (unlike b = 2 where Π_crit(2) = 0), and extracting tighter discrepancy floors from |μ̂(K)| alone beyond Ψ(|K|D)."
+statement = "Pins two sharp structural boundaries in GF-546 (zero external inputs, 371,525 exact checks): (1) The universal Fourier-discrepancy ceiling |μ̂(K)| ≤ Ψ(|K|D) is sharp, limiting single-harmonic discrepancy extraction unless coupled across harmonics (as in the second-harmonic ellipse and automatic T_2-shift cardioid lowering GF-541's > 1 barrier to (23 − 3√33)/8 ≈ 0.72079). (2) Resolving GF-541's open even-base parity-contrast attainment question, while Π_crit(2) = 0, exact static equality D = |Π|/b IS attained by explicit computable irrational witnesses in every even base b ≥ 6 throughout |Π| ≤ 1/5 and in base b = 4 throughout |Π| ≤ 1/7."
+witness_or_bound = "Exact Ψ(|K|D) boundary realizations and computable irrational static-attainment witnesses on |Π| ≤ 1/5 (even b ≥ 6) and |Π| ≤ 1/7 (b = 4) (`scripts/phase63_w1_w_wildcard_neon.py`, 371,525 exact checks)."
+bypass_conditions = "Use coupled multi-harmonic / T_2-shift cardioid bounds for Fourier discrepancy extraction, and require parity contrast above the static regime (specifically above Π_c(b) = (b − 2)/(2(b − 1)) in GF-541) for strict dynamical excess in even bases b ≥ 4."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replay)"
+sources = ["notes/phase63/w1-w-wildcard-neon.md","notes/phase63/r1-w-wildcard-review-astra.md","notes/phase63/r1-w-recheck-astra.md"]

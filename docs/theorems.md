@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3804 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3859 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -13,8 +13,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
-- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 42 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1055 declarations
+- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 83 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1069 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4484,6 +4484,54 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1639) [GF-536](results.md#gf-536) | For the shared-prime radices 6 and 12, the explicit bound is `1 / (log 72 * log 2)`. |
 | [`Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy_pos`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1648) [GF-536](results.md#gf-536) | The joint normalized gap has strictly positive limsup in radices 6 and 12. |
 
+### Phase63DoublingWindowDiscrepancy
+
+[`NormalityChecker/Phase63DoublingWindowDiscrepancy.lean`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase63DoublingWindowDiscrepancy.windowDisc_eq_sampleDisc`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L42) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDisc_zero_start`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L52) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_zero_start`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L56) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_nonneg`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L60) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_length`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L65) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_closedArcCost`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L92) [GF-543](results.md#gf-543) | Every closed circular arc bounds the deficit by its miss count plus its length cost. |
+| [`Phase63DoublingWindowDiscrepancy.exists_minimizingClosedArc`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L131) [GF-543](results.md#gf-543) | An arc with sample endpoints attains the deficit. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_nonneg`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L232) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_tailSpan`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L239) [GF-543](results.md#gf-543) | The span of the monotone lifts of the tail gives an upper bound for any window. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound_sharp`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L323) [GF-543](results.md#gf-543) | The doubling tail bound with the finite span factor. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L337) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.closedArc_span`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L414) [GF-543](results.md#gf-543) | A short arc with sufficiently few misses forces its first and last temporal hits to follow a single lift of the radix dynamics. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_ge_missCost_of_le`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L580) [GF-543](results.md#gf-543) | A pointwise distance floor gives a finite lower profile indexed by miss counts. |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_scaledDist_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L655) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_windowDeficit_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L698) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_prefix_ge_sum_disjoint`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L751) [GF-543](results.md#gf-543) | The sum of deficits on any finite, pairwise disjoint collection of subwindows is bounded by the prefix deficit. |
+| [`Phase63DoublingWindowDiscrepancy.closedArc_proportional_bound`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L847) [GF-543](results.md#gf-543) | The exact span correction for a rigid arc, in the proportional normalization. |
+| [`Phase63DoublingWindowDiscrepancy.closedArc_doubling_bound`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L924) [GF-543](results.md#gf-543) | The quantitative span estimate for the centered doubling deficit. |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_proportional_eventually`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1009) [GF-543](results.md#gf-543) | An eventual floor on proportional scaled distances gives a sharp centered lower bound on integer windows whose starts and lengths tend to infinity with… |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_proportional_ceil_eventually`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1064) [GF-543](results.md#gf-543) | The proportional floor theorem for the integer points of `[α T, β T)`. |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_doubling_eventually`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1108) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_doubling_log`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1140) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.doublingCenter_frequently_le_of_scaledDist_frequently_le`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1149) [GF-543](results.md#gf-543) | Bounded scaled distances recur at windows with bounded centers. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_liminf_zero_iff_doublingCenter_liminf_negInf`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1219) [GF-543](results.md#gf-543) | The zero and negative-infinite liminf regimes, expressed by arbitrarily late strict bounds. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_liminf_posInf_iff_doublingCenter_liminf_posInf`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1247) [GF-543](results.md#gf-543) | The positive-infinite liminf regimes, expressed by eventual lower bounds at every height. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_liminf_finite_pos_iff_doublingCenter_liminf_finite`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1272) [GF-543](results.md#gf-543) | The finite liminf regimes, expressed by one eventual floor and one recurring ceiling. |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_doublingCenter_eventually_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1316) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_eventually_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1352) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_two`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1358) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_three`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1362) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_four`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1366) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_six`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1370) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_eight`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1374) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_nine`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1378) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_twelve`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1382) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_finite_profile_nonvacuous`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1388) [GF-543](results.md#gf-543) | Every positive affine cut-off admits a window with a strictly positive finite profile. |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_neg_two_add_three_over_five_base_six`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1430) [GF-543](results.md#gf-543) | A nontrivial signed affine example in a composite smooth-23 radix. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_binary_prefix_of_doubling_floor`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1484) [GF-543](results.md#gf-543) | Summing the disjoint dyadic windows gives a prefix lower bound with quadratic coefficient one quarter in the base-two logarithm. |
+| [`Phase63DoublingWindowDiscrepancy.euler_binary_prefix_quarter`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1522) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_eq_zero_of_scaledDist_eq_zero`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1544) [GF-543](results.md#gf-543) | A zero nearest-integer distance makes every sample in that window identical. |
+| [`Phase63DoublingWindowDiscrepancy.binary_half_windowDeficit`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1556) [GF-543](results.md#gf-543) |  |
+
 ### QualityCoverage
 
 [`NormalityChecker/QualityCoverage.lean`](../NormalityChecker/QualityCoverage.lean)
@@ -5897,6 +5945,27 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L223) [GF-530](results.md#gf-530) | A sparse hexadecimal origin with smooth bounds and the stated insertion envelope has the sharp discrepancy limits in both radices. |
 | [`Phase61DiscrepancySharpness.exists_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L1296) [GF-530](results.md#gf-530) | For any divergent nondecreasing positive rate, one transcendental sparse origin has the smooth-denominator bounds, ordinary exponent two, and the three… |
+
+### Phase63QuadraticOvershoot
+
+[`NormalityChecker/Phase63QuadraticOvershoot.lean`](../NormalityChecker/Phase63QuadraticOvershoot.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase63QuadraticOvershoot.reciprocal_transposition`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L298) [GF-542](results.md#gf-542) | Reciprocal-denominator rectangle transposition, for every finite support. |
+| [`Phase63QuadraticOvershoot.excess_count`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L529) [GF-542](results.md#gf-542) | Deleting high-degree vertices with degrees recomputed on the remaining set. |
+| [`Phase63QuadraticOvershoot.abel_profile_deficit`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L717) [GF-542](results.md#gf-542) | The Abel bound with an explicit loss. |
+| [`Phase63QuadraticOvershoot.uniform_abel_profile`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L746) [GF-542](results.md#gf-542) | Uniform square-root profile along any unbounded sequence of cuts. |
+| [`Phase63QuadraticOvershoot.row_one_excess`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1080) [GF-542](results.md#gf-542) | Uniform Abel profile and Row 1. |
+| [`Phase63QuadraticOvershoot.dyadic_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1230) [GF-542](results.md#gf-542) | Every positive irrational fractional root of the indicated dyadic quadratic has the strict fourth-root overshoot at arbitrarily large cuts. |
+| [`Phase63QuadraticOvershoot.sqrt_nat_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1264) [GF-542](results.md#gf-542) | The fractional part of the square root of any positive nonsquare. |
+| [`Phase63QuadraticOvershoot.sqrt2_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1274) [GF-542](results.md#gf-542) | Ordinary greedy fractional bits of the square root of two. |
+| [`Phase63QuadraticOvershoot.phi_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1291) [GF-542](results.md#gf-542) | Ordinary greedy fractional bits of `(1 + √5) / 2`. |
+| [`Phase63QuadraticOvershoot.carry_walls_root`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1347) [GF-542](results.md#gf-542) | Global walls force the represented real to solve the initialized quadratic. |
+| [`Phase63QuadraticOvershoot.carry_walls_unique`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1389) [GF-542](results.md#gf-542) | For `H ≥ 2` all global controls give the same real value. |
+| [`Phase63QuadraticOvershoot.reflected_carry_bound`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1530) [GF-542](results.md#gf-542) | Finite reflected accounting. |
+| [`Phase63QuadraticOvershoot.deep_iff_pass`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1584) [GF-542](results.md#gf-542) | With the actual next occupied position `R`, a unit of weight means precisely a pass at `R-3` with no later occupied sum through that cut. |
+| [`Phase63QuadraticOvershoot.reflected_long_eventually`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1773) [GF-542](results.md#gf-542) | Under the reflected contrary envelope with any fixed nonnegative coefficient and additive allowance, every sufficiently large even cut has long weight… |
 
 ### PositivePowerRadix
 

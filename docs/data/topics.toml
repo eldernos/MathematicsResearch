@@ -103,7 +103,7 @@ modules = [
 title = "Complementary coverage, rigidity and limitations of models"
 modules = [
   "PartialUniformity", "QualityCoverage", "IntervalCoverage", "OrbitRigidity", "ModelCounting", "ResidueWindows",
-  "Phase62MultiBaseDiscrepancy", "Phase62MultiBaseLimsup",
+  "Phase62MultiBaseDiscrepancy", "Phase62MultiBaseLimsup", "Phase63DoublingWindowDiscrepancy",
 ]
 
 [classical]
@@ -121,5 +121,5 @@ modules = [
   "DiagonalStep", "ShadowCancellations", "ShadowDenominator", "ShadowGrowth", "TypicalShadow", "WindowShadow",
   "NumeratorEscape", "AggregateGaps", "DyadicEscape", "FirstFrequency", "FixedGap", "GrowingLags", "SparseTransitions",
   "TrigonometricMoments", "ChebyshevModels", "BBPShadow", "BBPDenominator", "GoldenOrbit", "GoldenDigits",
-  "GoldenCongruence", "FactorialNumerators", "ClassicalDigitBounds", "GlobalArithmeticBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds", "Phase54ArithmeticCertificates", "Phase55ClassicalRecurrence", "Phase56Quadratic2320", "Phase56ClassicalRecurrence", "Phase57QuadraticFamily", "Phase57TernaryCarry", "Phase58AllRadixQuadratic", "Phase58SaturationEndpoint", "Phase59NonMonicQuadratic", "Phase59AbcRadicals", "Phase60AllRadixDiscrepancy", "Phase60Bridges", "Phase61DiscrepancySharpness",
+  "GoldenCongruence", "FactorialNumerators", "ClassicalDigitBounds", "GlobalArithmeticBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds", "Phase54ArithmeticCertificates", "Phase55ClassicalRecurrence", "Phase56Quadratic2320", "Phase56ClassicalRecurrence", "Phase57QuadraticFamily", "Phase57TernaryCarry", "Phase58AllRadixQuadratic", "Phase58SaturationEndpoint", "Phase59NonMonicQuadratic", "Phase59AbcRadicals", "Phase60AllRadixDiscrepancy", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase63QuadraticOvershoot",
 ]
