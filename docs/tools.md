@@ -2,7 +2,7 @@
 
 # Mathematical tools
 
-Reusable proof mechanisms and small utilities that run on your own data. Status: Phase 42.
+Reusable proof mechanisms and small utilities that run on your own data. Status: 12 December 2026.
 
 > **No tool here decides whether a given constant is normal.** Each proof mechanism proves a stated conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the finite data you give it. A finite computation is never evidence for a limit statement.
 
@@ -15,13 +15,13 @@ Proof mechanisms are theorems and methods with a written proof, and some with Le
 | You have | Use | It can give | It stops at |
 | --- | --- | --- | --- |
 | A rational-affine image and a specified target word | [Rational-affine word certificate](#rational-affine-word-certificate) | A verified source word and a same-window count inequality | A source lower count is still required |
-| A finite digit string, or the first digits of a constant | [Finite digit-distribution analyzer](#finite-digit-distribution-analyzer) | Exact counts, entropy and discrepancy of the sample | Cannot decide a limit statement |
+| A finite digit string, or the first digits of a constant | [Finite digit-distribution analyzer](#finite-digit-distribution-analyzer) | Exact counts, approximate entropy and finite discrepancy bounds | Cannot decide a limit statement |
 | A series or product with integer or arithmetic coefficients | [Many-source collision certificates, with the arrival analyzer](#many-source-collision-certificates) | Raw arrivals, collisions and a carry budget | Finite experiments only; the theorem is asymptotic |
 | A monotone sequence of rational approximations from below | [Radix convergence-frontier decoders, with the frontier demonstrator](#radix-convergence-frontier-decoders) | Forced digits and words, with the unresolved positions kept visible | Unresolved positions give no information |
 | Several frequency bounds on one digit expansion | [Stationary word-frequency constraint synthesis, with the verifier](#stationary-word-frequency-constraint-synthesis) | A consequence none of the bounds gives alone, or a countermodel | A feasible law is not an arithmetic realization |
 | A known normal summand and an exact identity for the target | [Discrepancy transfer under arithmetic operations](#discrepancy-transfer-under-arithmetic-operations) | An exact bound on how far the sum can be from normal | Requires a bound on the remainder, not only its existence |
-| A structured arithmetic series, rewrite identity, finite grouping pool, or remainder budget | [Exact arithmetic representation synthesis and cancellation toolbox](#exact-arithmetic-representation-synthesis-and-cancellation-toolbox) | Matched canonical templates, shortest graph routes with missing proof obligations, exact CRT/partition/rewrite certificates, and discrepancy/entropy residual bounds | Canonical schemas and bounded exact searches only; cannot bind an arbitrary constant without a proved identity |
-| A word frequency known in radix 2 and a question in radix 2<sup>*s*</sup> | [Power-radix alignment](#power-radix-alignment) | Positive lower frequency of every fixed word in radix 2<sup>*s*</sup> | Power radices only; constants depend on the word |
+| A structured arithmetic series, rewrite identity, finite grouping pool, or remainder budget | [Exact arithmetic representation synthesis and cancellation toolbox](#representation-synthesis-and-cancellation) | Matched canonical templates, shortest graph routes with missing proof obligations, exact CRT/partition/rewrite certificates, and discrepancy/entropy residual bounds | Canonical schemas and bounded exact searches only; cannot bind an arbitrary constant without a proved identity |
+| Positive lower frequencies for every binary word on complete windows | [Power-radix alignment](#power-radix-alignment) | Positive lower frequency of every fixed word in radix 2<sup>*s*</sup> | Power radices only; constants depend on the word |
 
 The [classical benchmark scan](../notes/phase35/classical-compatibility.md) starts from a constant. The [constraint inventory](../notes/phase35/constraint-synthesis.md) links its representations to available tools and missing hypotheses.
 
@@ -31,17 +31,41 @@ The utilities use Python 3.11 or later, standard library only. Exact flags and o
 
 ### Finite digit-distribution analyzer
 
-What does a finite digit string look like, exactly?
+How much can eight binary digits tell us?
 
 ```sh
 python3 scripts/research_tools.py digits 00101101 --radix 2 --width 3 --orbit-precision 4
 ```
 
+Selected output (… marks omitted lines)
+
+```text
+"0": 4,
+        "1": 4
+…
+"3": {
+      "starts": 6,
+      "counts": {
+        "001": 1,
+        "010": 1,
+        "011": 1,
+        "101": 2,
+        "110": 1
+      },
+…
+"truncated_extreme_discrepancy": "7/20",
+    "true_extreme_discrepancy_bounds": [
+      "9/40",
+      "19/40"
+    ]
+```
+
+- **Resources.** Up to 100,000 digits. Counting stores distinct observed words. The orbit option sorts the truncated points.
 - **Input.** A finite digit string and its radix; a word width; optionally a precision for the orbit points.
 - **It reports.** Counts and exact frequencies of single digits, pairs and words of the chosen width, the collision probability of each, empirical Shannon entropy in bits, and, with an orbit precision, an enclosure for the discrepancy of the first shifts.
 - **Guarantee.** Counts, collision probabilities and discrepancy bounds use exact arithmetic. Entropy is a floating-point approximation.
 - **Where it fails.** A finite statistic is never evidence for a limit. The tool cannot say whether a constant is normal, and it cannot extend a string beyond its input.
-- **Example.** 00101101 in radix 2, word width 3. Four 0s and four 1s. The six overlapping words of width 3 are 001, 010, 101, 011, 110 and 101, so 101 occurs twice and every other word once. With four-digit orbit points the exact extreme discrepancy of the five truncated points is 7/20, which places the discrepancy of the true shifts in [9/40, 19/40]. The field names are in the command-line note.
+- **Example.** 00101101 in radix 2, word width 3. Slide one place at a time through `00101101`. The six triples are `001`, `010`, `101`, `011`, `110`, `101`. The digits split four and four, yet `101` occurs twice in six starts. Its sample frequency is 1/3. Three possible triples are absent. Five four-bit windows give truncated discrepancy 7/20 and enclose the true five-shift discrepancy in [9/40, 19/40].
 - [Script](../scripts/research_tools.py)
 
 ### Stationary constraint certificate verifier
@@ -49,14 +73,24 @@ python3 scripts/research_tools.py digits 00101101 --radix 2 --width 3 --orbit-pr
 Is a claimed finite word law, and a claimed dual certificate, consistent with the stated constraints?
 
 ```sh
-python3 scripts/research_tools.py stationary INPUT.json
+python3 scripts/research_tools.py stationary docs/data/examples/stationary.json
 ```
 
+[Sample input](../docs/data/examples/stationary.json)
+
+Selected output (… marks omitted lines)
+
+```text
+"word": "10",
+  "minimum": "1/4"
+```
+
+- **Resources.** The verifier allows up to 256 full-width words and 128 cylinder bounds. Increasing the width grows the number of variables exponentially.
 - **Input.** A JSON file with a finite word distribution, arithmetic frequency inequalities and, optionally, a rational dual certificate.
 - **It reports.** The certified claim: a feasible law, an exact minimum of a cylinder frequency, or an exact infeasibility contradiction. An input that fails any exact check is rejected with an error.
 - **Guarantee.** Checks run in exact rational arithmetic on the supplied data. A passed dual certificate proves the bound for every finite law satisfying the same linear constraints, up to the stated endpoint allowances.
 - **Where it fails.** A feasible finite law is not an arithmetic realization. It does not show that any real number has those frequencies, and two limit statements about different subsequences cannot be combined as simultaneous constraints.
-- **Example.** A binary stationary law with frequency at least 1/4 for 01, with the rational certificate from the command-line note. The verifier checks that 10 has minimum frequency 1/4, using stationarity and a law realizing equality.
+- **Example.** A binary stationary law with frequency at least 1/4 for 01, with the rational certificate from the command-line note. At state 0, equal incoming and outgoing mass gives *p*(10) = *p*(01). The input puts mass 1/2 on 00 and 1/4 each on 01 and 10, attaining the bound.
 - [Script](../scripts/research_tools.py)
 - **Related results.** [GF-76](results.md#gf-76) · [GF-77](results.md#gf-77) · [GF-87](results.md#gf-87)
 
@@ -68,13 +102,35 @@ What does a rational lower frontier actually force about the digits it converges
 python3 scripts/research_tools.py frontier --example ln2 --levels 8
 ```
 
+Selected output (… marks omitted lines)
+
+```text
+"interval": [
+    "447047/645120",
+    "449567/645120"
+  ],
+…
+"level": 6,
+…
+"forced_word": "00"
+…
+"level": 7,
+…
+"allowed_words": [
+        "00",
+        "01"
+      ],
+      "forced_word": null
+```
+
+- **Resources.** The input accepts 2 to 256 levels. A longer list of rational bounds can increase the size of the integers in each comparison.
 - **Input.** A built-in example (`ln2`, `cycle` or `champernowne`) with a number of levels, or a JSON array of rationals given with `--input`.
 - **It reports.** The enclosure of the common real, and for each level the scaled residual bounds, the prefix corrections, the innovation symbol and, once the level reaches the word width, the allowed words and the forced word when there is only one.
 - **Guarantee.** Exact rational arithmetic. A word reported as forced applies to every real in the intersection of the calibrated closed enclosures. The built-in examples use a periodic control, binary Champernowne and ln 2.
-- **Where it fails.** The tool never uses unknown true digits as input. Unresolved positions stay unresolved, and a finite run says nothing about the digit frequencies of ln 2, π or *e*. The phase laws of [GF-90](results.md#gf-90) leave those open.
-- **Example.** `--example ln2 --levels 8`. The enclosure and a per-level table for the first eight Taylor levels of ln 2. A level whose allowed words are not unique reports no forced word.
+- **Where it fails.** The tool never uses unknown true digits as input. Unresolved positions stay unresolved, and a finite run says nothing about the digit frequencies of ln 2, π or *e*. [GF-90](results.md#gf-90) gives phase laws with a different conclusion.
+- **Example.** `--example ln2 --levels 8`. Level *k* uses the first *k* + 2 terms of the series ∑ 1/(*n* 2<sup>*n*</sup>) for log 2. The eight closed intervals intersect in [447047/645120, 449567/645120]. Multiply both endpoints by 64 and take floors. Both give 44, or `101100` in binary. At scale 128 the floors are 88 and 89, so the seventh bit can be 0 or 1. The final pair can be `00` or `01`. Here `null` means the enclosure alone leaves a choice.
 - [Script](../scripts/research_tools.py)
-- **Related results.** [GF-84](results.md#gf-84) · [GF-85](results.md#gf-85) · [GF-86](results.md#gf-86) · [GF-88](results.md#gf-88)
+- **Related results.** [GF-84](results.md#gf-84) · [GF-85](results.md#gf-85) · [GF-86](results.md#gf-86) · [GF-87](results.md#gf-87) · [GF-88](results.md#gf-88)
 
 ### Arithmetic arrival and collision analyzer
 
@@ -84,11 +140,28 @@ How do the raw terms of a Lambert-type series collide, carry and become digits?
 python3 scripts/research_tools.py arrivals --example ordinary --length 12 --stretch 2
 ```
 
+Selected output (… marks omitted lines)
+
+```text
+"raw_mass": 2,
+      "carry_in": 0,
+      "digit": 0,
+      "carry_out": 1
+…
+"coincident_columns": [
+    18
+  ],
+…
+"exact_sum": "3532423/8388608",
+  "mass_conserved": true
+```
+
+- **Resources.** Output includes the individual arrivals and the full fractional string. Its length grows with the number of sources and the stretch.
 - **Input.** A built-in Lambert example (`ordinary` or `squarefree`) with a length and a stretch, or a JSON array of coefficients given with `--input`.
 - **It reports.** For each column the raw arrivals, the raw mass, the carry in, the digit and the carry out, the coincident columns, the integer part, the fractional digits, the exact sum and an exact conservation check.
 - **Guarantee.** Exact integer arithmetic checks equality between the weighted raw sum and the completed finite value.
 - **Where it fails.** A finite experiment illustrates the collision structure. It is not the asymptotic many-source theorem, and it proves no frequency for the infinite series.
-- **Example.** `--example ordinary --length 12 --stretch 2`. The first twelve arrivals of the ordinary series at stretch 2, with their coincident columns and carries.
+- **Example.** `--example ordinary --length 12 --stretch 2`. Sources 9 and 10 both reach column 18. Their two units become digit 0 there and a carry of 1 into column 17. The finite sum is exactly 3532423/8388608.
 - [Script](../scripts/research_tools.py)
 - **Related results.** [GF-116](results.md#gf-116) · [GF-136](results.md#gf-136) · [GF-142](results.md#gf-142)
 
@@ -100,6 +173,17 @@ Which source word guarantees a particular word after a rational-affine map?
 python3 scripts/phase35_affine_transfer.py --certificate 2 1 3 0 3 1
 ```
 
+Selected output (… marks omitted lines)
+
+```text
+Source length 17, source index 8968
+Maximum charge 3, no endpoint loss
+Phase 0, branch 0, delay 3, integer part 0
+Phase 0, branch 1, delay 8, integer part 91
+Phase 0, branch 2, delay 13, integer part 5648
+```
+
+- **Resources.** The certificate lists each branch and phase. Larger denominators can make the word and the output much longer.
 - **Input.** An integer radix, nonzero rational slope, rational shift and target word given by length and integer index.
 - **It reports.** The source word length and index and exact endpoint checks for each division branch and translation phase.
 - **Guarantee.** A complete source occurrence forces a target occurrence in the same window. The number of branches and phases bounds the multiplicity.
@@ -108,51 +192,95 @@ python3 scripts/phase35_affine_transfer.py --certificate 2 1 3 0 3 1
 - [Script](../scripts/phase35_affine_transfer.py)
 - **Related results.** [GF-157](results.md#gf-157) · [GF-158](results.md#gf-158) · [GF-159](results.md#gf-159) · [GF-181](results.md#gf-181)
 
-### Cap-with-overflow carry, signed-borrow and canonical-NAF floor verifier
+### Carry, borrow and signed-digit bounds
 
-Do capped raw/carry or signed-borrow stationary constraints, or exact canonical-NAF block floors, certify a digit-frequency or base-power nonnormality bound?
+Could uniform hexadecimal digits coexist with a given bound on signed-digit density?
 
 ```sh
-python3 scripts/research_tools.py closure --mode carry --radix 2 --raw-cap 4 --carry-cap 2 --input INPUT.json
+python3 scripts/research_tools.py closure --mode naf-floor --block-length 4 --signed-density 1/4
 ```
 
+Selected output (… marks omitted lines)
+
+```text
+"total_min_weight": 18,
+  "floor_per_bit": "9/32",
+  "signed_density": "1/4",
+  "base_power_simple_normality_excluded": true,
+  "margin": "1/32"
+```
+
+- **Resources.** The block calculation groups equal states at each step. Exact counts grow with the block length.
 - **Input.** A mode (`carry`, `signed-borrow`, or `naf-floor`), caps or block length, and optional rational density/constraint bounds.
-- **It reports.** Exact conservation checks for the split-cap overflow identities (`S1`/`S2`), signed-borrow transducer bounds, or exact canonical-NAF block floors κ(ℓ) over all 2^ℓ binary blocks (1/4 for ℓ=2,3; 9/32 for ℓ=4; 2579/8192 for ℓ=12) via `--mode naf-floor --block-length L --signed-density P/Q`.
+- **It reports.** In `naf-floor` mode the command computes the minimum average weight per bit compatible with uniform blocks, using the canonical non-adjacent form (NAF). The other modes test carry and signed-borrow constraints.
 - **Guarantee.** Exact rational arithmetic mirroring the kernel-verified identities in `NormalityChecker/CarryClosure.lean` ([GF-180](results.md#gf-180)) and `NormalityChecker/SignedBorrowClosure.lean` ([GF-188](results.md#gf-188), [GF-192](results.md#gf-192)).
 - **Where it fails.** Verifies finite-cap stationary closure constraints, dual bounds, and canonical-NAF block floors; it does not supply the missing arithmetic lower bounds on raw collisions or signed borrows.
-- **Example.** `--mode naf-floor --block-length 4 --signed-density 1/4` (base-16 simple nonnormality of *E*<sub>+</sub>*(8)), or `--mode carry` / `--mode signed-borrow`. Certifies κ(4) = 9/32 > 1/4 (margin 1/32), matching `naf_block_floors` and the unit tests in `scripts/test_research_tools.py`.
+- **Example.** Four-bit blocks and a hypothetical upper bound 1/4 on signed density. The minimum total weight across the 16 blocks is 18. Dividing by 64 bit positions gives 9/32. The supplied bound misses that floor by 1/32. To exclude simple normality of a given number in base 16 one must still prove its density bound. For signed *E*<sub>+</sub>(8), [GF-231](results.md#gf-231) uses a separate pricing argument.
 - [Script](../scripts/research_tools.py)
-- **Related results.** [GF-180](results.md#gf-180) · [GF-188](results.md#gf-188) · [GF-192](results.md#gf-192) · [GF-185](results.md#gf-185)
+- **Related results.** [GF-231](results.md#gf-231) · [GF-180](results.md#gf-180) · [GF-188](results.md#gf-188) · [GF-192](results.md#gf-192) · [GF-185](results.md#gf-185)
 
-### Exact arithmetic representation synthesis and cancellation toolbox
+### Representation synthesis and cancellation
 
-Which registered normality/nonnormality templates match an arithmetic representation, which exact rewrites/groupings/CRT cancellations hold, and which barriers or missing hypotheses block a target?
+Where does an exact series identity stop short of a normality theorem?
 
 ```sh
 python3 scripts/research_tools.py synthesis templates
+python3 scripts/research_tools.py synthesis explain K-LN2 --to T-N-CYCLOTOMIC-FINITE
 ```
 
-- **Input.** An action (`templates`, `explain`, `match`, `rewrite`, `cancel`, `group`, `partition`, `residual`, `moments`, `frontier`, `protect`, `carry_dual`, `entropy_rank`, `multicutoff`, `weight_cone`, `reset_check`, `partition_plan`, `multi_prime`, `structured-reservoir`, `signed-matching`, `packed-residue-audit`, `cellwise-annihilator`, `qseries-automaton`, `cross-app-sweep`, `log-identity`, `log-pareto`, `log-dual`, `dyadic-packet`, `quadratic-word-law`, `coupled-recoding`, `stern-residues`, or `kempner-mahler`; 32 actions total) and either a graph node ID or an exact-JSON specification using integers and rational strings.
-- **It reports.** Exact-arithmetic certificates carrying `schema: 1`, `status` (`matched`, `certified`, `verified`, `established`, `rejected`, `unsupported`, or `conditional`), `reason_kind` (`hypothesis_failed`, `policy_refusal`, `no_checker`), arithmetic witnesses, explicit exceptional-prime flags (`full_odd_rate_established`), per-branch evidence labels, and blocking barriers from the 398-node compatibility graph.
-- **Guarantee.** Pure integer, rational, congruence, and polynomial arithmetic (zero floating-point operations on proof paths, verified by AST and runtime audits), backed by a 141-test controlled adversarial and countermodel corpus (`scripts/test_representation_synthesis.py`, 401 repository tests total) and 234 kernel-verified theorems across `NormalityChecker/RepresentationSynthesis.lean` (29), `NormalityChecker/FrontierEscape.lean` (35), `NormalityChecker/JointArithmeticFrontiers.lean` (42), `NormalityChecker/ArithmeticSynthesis.lean` (61), and `NormalityChecker/ArithmeticOptimization.lean` (67).
-- **Where it fails.** Proves instances of canonical schemas and finite exact searches only; general equality of computable reals is undecidable, fail-closed policies (`countable_sum`, `cap_two`, non-canonical encodings, unbound targets) return `status: "unsupported"` rather than refutations, non-radix node denominator primes are explicitly flagged rather than subsumed into a full rate, and no decision procedure for classical constant normality is supplied.
-- **Example.** `synthesis templates`, `synthesis explain K-LN2 --to T-N-CYCLOTOMIC-FINITE`, `synthesis log-identity`, `synthesis log-pareto`, `synthesis log-dual`, `synthesis dyadic-packet`, `synthesis quadratic-word-law`, `synthesis coupled-recoding`, `synthesis stern-residues`, or `synthesis kempner-mahler`. Lists all 32 canonical templates, exposes shortest open routes with missing obligations and barriers, certifies dyadic logarithm identities and combined rates (`log-identity`), 15-metric Pareto dominance (`log-pareto`), unpruned LP clearing-budget dual exclusions (`log-dual`), dyadic packet depth drops and two-term criteria (`dyadic-packet`), exact multi-clock quadratic *q*-series word frequencies in algebraic fields (`quadratic-word-law`), source-disjoint coupled signed-Lambert recoding savings (`coupled-recoding`), all-modulus Stern partial-sum residue densities (`stern-residues`), and Kempner–Mahler quotient discrepancy polygons and normality orders (`kempner-mahler`).
+Selected output (… marks omitted lines)
+
+```text
+"id": "T-N-CYCLOTOMIC-FINITE",
+…
+"H-OPEN-RAY-TAIL"
+          ],
+          "status": "route_gap",
+          "evidence_level": "Open",
+```
+
+- **Resources.** These graph queries read a local JSON file and print the routes. Redirect long output to a file if needed. Bounded arithmetic searches can cost much more.
+- **Input.** A starting node and a target template from the local representation graph.
+- **It reports.** The first command lists templates. The second traces a route, giving each step’s hypotheses, evidence and outstanding obligations.
+- **Guarantee.** The output identifies the recorded implications. Check each hypothesis at its linked source. The toolbox also provides exact arithmetic checks for specific rewrite and cancellation schemas.
+- **Where it fails.** An open edge means a hypothesis is missing. Unsupported input or failure to find a route does not refute the desired theorem.
+- **Example.** Start at log 2 and ask for the finite cyclotomic normality template. The Taylor identity allows grouping into rays. [CR-07](results.md#cr-07) applies to finite sums. The missing uniform tail estimate `H-OPEN-RAY-TAIL` prevents passage to the whole constant. [GF-199](results.md#gf-199) rules out one approach using nested tails.
 - [Script](../scripts/representation_synthesis.py)
-- **Related results.** [CR-01](results.md#cr-01) · [SY-04](results.md#sy-04) · [OP-05](results.md#op-05) · [SY-15](results.md#sy-15) · [GF-198](results.md#gf-198) · [GF-199](results.md#gf-199) · [GF-200](results.md#gf-200) · [GF-203](results.md#gf-203) · [GF-206](results.md#gf-206) · [GF-207](results.md#gf-207) · [GF-213](results.md#gf-213) · [GF-214](results.md#gf-214) · [GF-216](results.md#gf-216) · [GF-217](results.md#gf-217) · [GF-222](results.md#gf-222) · [GF-224](results.md#gf-224) · [GF-227](results.md#gf-227) · [GF-231](results.md#gf-231) · [GF-232](results.md#gf-232) · [GF-233](results.md#gf-233) · [GF-235](results.md#gf-235) · [GF-236](results.md#gf-236) · [GF-240](results.md#gf-240) · [GF-244](results.md#gf-244) · [GF-245](results.md#gf-245) · [GF-249](results.md#gf-249) · [GF-252](results.md#gf-252) · [GF-254](results.md#gf-254) · [GF-258](results.md#gf-258) · [GF-263](results.md#gf-263) · [GF-264](results.md#gf-264) · [GF-265](results.md#gf-265) · [GF-266](results.md#gf-266) · [GF-267](results.md#gf-267) · [GF-269](results.md#gf-269) · [GF-270](results.md#gf-270) · [GF-272](results.md#gf-272) · [GF-273](results.md#gf-273) · [GF-274](results.md#gf-274) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [GF-281](results.md#gf-281)
+- **Related results.** [CR-07](results.md#cr-07) · [CR-01](results.md#cr-01) · [SY-04](results.md#sy-04) · [OP-05](results.md#op-05) · [SY-15](results.md#sy-15) · [GF-198](results.md#gf-198) · [GF-199](results.md#gf-199) · [GF-200](results.md#gf-200) · [GF-203](results.md#gf-203) · [GF-206](results.md#gf-206) · [GF-207](results.md#gf-207) · [GF-213](results.md#gf-213) · [GF-214](results.md#gf-214) · [GF-216](results.md#gf-216) · [GF-217](results.md#gf-217) · [GF-222](results.md#gf-222) · [GF-224](results.md#gf-224) · [GF-227](results.md#gf-227) · [GF-231](results.md#gf-231) · [GF-232](results.md#gf-232) · [GF-233](results.md#gf-233) · [GF-235](results.md#gf-235) · [GF-236](results.md#gf-236) · [GF-240](results.md#gf-240) · [GF-244](results.md#gf-244) · [GF-245](results.md#gf-245) · [GF-249](results.md#gf-249) · [GF-252](results.md#gf-252) · [GF-254](results.md#gf-254) · [GF-258](results.md#gf-258) · [GF-263](results.md#gf-263) · [GF-264](results.md#gf-264) · [GF-265](results.md#gf-265) · [GF-266](results.md#gf-266) · [GF-267](results.md#gf-267) · [GF-269](results.md#gf-269) · [GF-270](results.md#gf-270) · [GF-272](results.md#gf-272) · [GF-273](results.md#gf-273) · [GF-274](results.md#gf-274) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [GF-281](results.md#gf-281)
 
 ### Offline arithmetic research engine
 
 Which representations and digit laws can a bounded exact search certify?
 
 ```sh
-python3 scripts/arithmetic_research_engine.py adapters
+python3 scripts/arithmetic_research_engine.py submit machin-search docs/engine/examples/machin.json
+python3 scripts/arithmetic_research_engine.py run machin-search --workers 1 --memory-mib 512 --disk-mib 128
 ```
 
-- **Input.** An exact JSON search domain, an exported certificate, or a sealed SQLite snapshot.
-- **It reports.** Exact identities, compatible Pareto frontiers, limiting laws, missing hypotheses, and checkpointed coverage.
-- **Guarantee.** Local replay recomputes integer and rational arithmetic and checks theorem hypotheses.
-- **Where it fails.** Classical constant digit laws and unsupported exceptional-prime rates remain open.
-- **Example.** Submit the Phase 42 frontier or Stern clock grid from the engine guide. Replays the D = 191 full-alphabet exclusion and finds exact Stern word laws.
+[Sample input](../docs/engine/examples/machin.json)
+
+Selected output (… marks omitted lines)
+
+```text
+"work_units": 1248
+…
+"domain_enumerated": true,
+  "evaluation_completed": true,
+  "evaluation_coverage": "domain covered",
+…
+"missing_hypotheses": [
+        "denominator growth and digit-law theorems"
+      ],
+…
+"status": "exact_identity_verified",
+```
+
+- **Resources.** Requires Git. Run offline from a writable checkout. The example creates a local SQLite database named `machin-search` and uses one worker with 512 MiB memory and 128 MiB disk budgets.
+- **Input.** A fresh database path and the checked-in arctangent search domain. Use a fresh filename for both commands to avoid running other queued jobs.
+- **It reports.** The number of work units, domain coverage, verified identities and missing hypotheses.
+- **Guarantee.** The engine checks exact identities for the submitted domain. Check `evaluation_completed` and `evaluation_coverage` before claiming full coverage.
+- **Where it fails.** A limit on time, memory or disk may leave a partial search. An exact identity alone gives no digit law for π.
+- **Example.** Try sums of up to two arctangents with integer coefficients of magnitude at most 4 from arguments 1/2, 1/3, 1/5 and 1/239. The search covers 1,248 work units. Its domain includes the Machin identity π/4 = 4 arctan(1/5) − arctan(1/239). The report distinguishes identity verification from the missing denominator and digit estimates.
 - [Script](../scripts/arithmetic_research_engine.py)
 - [Usage, mathematics and caveats](../docs/engine/README.md)
 - **Related results.** [GF-235](results.md#gf-235) · [GF-251](results.md#gf-251) · [GF-255](results.md#gf-255) · [GF-257](results.md#gf-257) · [GF-264](results.md#gf-264) · [GF-265](results.md#gf-265) · [GF-266](results.md#gf-266) · [GF-272](results.md#gf-272) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [GF-281](results.md#gf-281) · [GF-299](results.md#gf-299)
@@ -212,7 +340,7 @@ python3 scripts/arithmetic_research_engine.py adapters
 - **Assumptions.** Off-axis prefix limits are programmed by congruences. Complete periods must stay small relative to the positions.
 - **Guarantee.** With one dedicated denominator prime per generator, every nonconstant rational polynomial in the generators is normal and Liouville, and the generators are algebraically independent.
 - **Applies to.** Synthetic Stoneham-type expansions; series retaining every odd prime.
-- **Worked example.** A binary series with a term at position 2<sup>4*m*</sup> for each odd prime power *m* = *p*<sup>*j*</sup>, with coefficient 1/*m*, except 1/*m*<sup>2</sup> when *p* = 3, is normal and Liouville with all-prefix discrepancy *O*(1/log *N*).
+- **Worked example.** A binary series with a term at position 2<sup>4 *m*</sup> for each odd prime power *m* = *p*<sup>*j*</sup>, with coefficient 1/*m*, except 1/*m*<sup>2</sup> when *p* = 3, is normal and Liouville with all-prefix discrepancy *O*(1/log *N*).
 - **Known limits.** The method designs numbers. It does not apply to a given classical constant, and the local depth formula permits a density-zero set of exceptional cutoff windows.
 - **Evidence.** [OP-17](results.md#op-17) (Paper proof) · [OP-09](results.md#op-09) (Paper proof) · [ST-15](results.md#st-15) (Kernel-verified)
 - **Proofs.** [OP-17 proof](../notes/phase19/independent-axes.md) · [OP-09 proof](../notes/phase19/grids.md) · [ST-15 proof](../notes/phase13/independent-axes.md#exact-residues-of-a-prefix)
@@ -226,7 +354,7 @@ python3 scripts/arithmetic_research_engine.py adapters
 - **Assumptions.** Prime-power Chinese-remainder patterns, a scalar lattice local law, an omitted-weight bound and harmonic-span hypotheses, as stated in the proof.
 - **Guarantee.** Linearly many source-disjoint collision groups in every sufficiently large interval (*X*/2, *X*]. With carry accounting this gives a strict upper bound on the one-frequency, or positive lower frequency of long zero words.
 - **Applies to.** Squarefree-index series *E*\*(4) and its weighted relatives; ordinary *E*(2<sup>*k*</sup>) through the divisor popcount.
-- **Worked example.** In *E*\*(4), for large *X* the interval (*X*/2, *X*] contains at least *cX* source-disjoint pairs of integers *n* with equal arrival 2*n* − ω(*n*), for an absolute constant *c* > 0. The upper binary one-frequency is therefore strictly below ½.
+- **Worked example.** In *E*\*(4), for large *X* the interval (*X*/2, *X*] contains at least *cX* source-disjoint pairs of integers *n* with equal arrival 2 *n* − ω(*n*), for an absolute constant *c* > 0. The upper binary one-frequency is therefore strictly below ½.
 - **Known limits.** For the ordinary series the popcount saving does not reach the simple-normality threshold of *E*(4) or *E*(2). The theorem is asymptotic: a finite analyzer run illustrates it and does not verify it.
 - **Evidence.** [GF-136](results.md#gf-136) (Paper proof) · [GF-142](results.md#gf-142) (Paper proof) · [GF-116](results.md#gf-116) (Lean-supported paper proof) · [GF-132](results.md#gf-132) (Lean-supported paper proof)
 - **Proofs.** [GF-136 proof](../notes/phase34/many-source.md) · [GF-142 proof](../notes/phase34/information-transfer.md#e5-long-zero-runs-in-the-actual-squarefree-arrival-series) · [GF-116 proof](../notes/phase33/e-star.md) · [GF-132 proof](../notes/phase34/spacer-and-carry.md#mean-digits-of-the-weighted-squarefree-lambert-family)
@@ -242,7 +370,7 @@ python3 scripts/arithmetic_research_engine.py adapters
 - **Guarantee.** Positive lower frequency of every fixed word in radix 2<sup>*s*</sup>, uniformly for complete occurrences in late windows *N*<sup>*α*</sup> ≤ *H* ≤ *N*.
 - **Applies to.** Ordinary, signed and odd-index Lambert series at every dyadic stretch.
 - **Worked example.** Every fixed binary word has positive lower frequency in the Erdős–Borwein constant *E*(2) and in the signed value *E*<sub>+</sub>(8). The ordinary *k* = 1 case reconstructs Mira Cult's public claim.
-- **Known limits.** The constant depends on the word, so the result gives no uniform bound in the word length. Simple normality at these parameters remains open.
+- **Known limits.** The constant depends on the word, so the result gives no uniform bound in the word length. For ordinary *E*(2), binary simple normality remains open here. For signed *E*<sub>+</sub>(8), [GF-231](results.md#gf-231) excludes simple normality in base 16 and every radix 2<sup>ℓ</sup> with ℓ ≥ 4.
 - **Evidence.** [GF-134](results.md#gf-134) (Lean-supported paper proof) · [GF-127](results.md#gf-127) (Paper proof) · [GF-128](results.md#gf-128) (Paper proof) · [GF-135](results.md#gf-135) (Paper proof)
 - **Proofs.** [GF-134 proof](../notes/phase34/marked-lambert.md) · [GF-127 proof](../notes/phase33/mira-audit.md) · [GF-128 proof](../notes/phase33/signed-isolation.md)
 - **Lean.** [`completeWordCount_spacer_le`](../NormalityChecker/PositivePowerRadix.lean#L52)
@@ -255,7 +383,7 @@ python3 scripts/arithmetic_research_engine.py adapters
 - **Assumptions.** All constraints refer to the same expansion and the same family of prefixes. Mark-conditioned and power-radix constraints are aligned before they are combined.
 - **Guarantee.** An exact linear consequence, with its finite-prefix error, or a feasible law that realizes the bounds without the conclusion.
 - **Applies to.** Any expansion with proved frequency or discrepancy bounds in a fixed radix.
-- **Worked example.** If the digit 1 has lower frequency at least *α* and the middle interval [3/16, 13/16) has upper visit frequency at most 2*ρ*, then 1111 has lower frequency at least *α* − 3*ρ*.
+- **Worked example.** If the digit 1 has lower frequency at least *α* and the middle interval [3/16, 13/16) has upper visit frequency at most 2 *ρ*, then 1111 has lower frequency at least *α* − 3 *ρ*.
 - **Known limits.** A feasible finite law is not an arithmetic realization. Two limsup or liminf statements may concern different subsequences, so they combine only when a common cluster is available.
 - **Evidence.** [GF-76](results.md#gf-76) (Kernel-verified) · [GF-77](results.md#gf-77) (Kernel-verified) · [GF-87](results.md#gf-87) (Kernel-verified) · [GF-100](results.md#gf-100) (Paper proof)
 - **Proofs.** [GF-76 proof](../notes/phase29/distributional-constraint-synthesis.md) · [GF-87 proof](../notes/phase30/convergence-dynamics.md) · [GF-100 proof](../notes/phase31/marked-coupling.md)
@@ -341,7 +469,7 @@ python3 scripts/arithmetic_research_engine.py adapters
 - **Assumptions.** Published Fourier-decay inputs: Baker and Banaji for normality, Li's oscillatory-integral estimate and the Erdős–Turán–Koksma inequality for the joint rate.
 - **Guarantee.** A computably presented real closed field of countably infinite transcendence degree in which every transcendental element is absolutely normal, and a pointwise joint rectangle discrepancy rate for eligible tuples.
 - **Applies to.** Cap-two continued-fraction fields.
-- **Worked example.** For every eligible tuple *y* and radix *b*, the joint rectangle discrepancy is *O*(√((1 + log log 4*N*)/*N*)) with constants depending on *y* and *b*.
+- **Worked example.** For every eligible tuple *y* and radix *b*, the joint rectangle discrepancy is *O*(√((1 + log log 4 *N*)/*N*)) with constants depending on *y* and *b*.
 - **Known limits.** The selection constructs numbers. It says nothing about ln 2, π or *e*. The rate is pointwise on a fresh selection, and a uniform effective onset is not claimed.
 - **Evidence.** [GF-152](results.md#gf-152) (Paper proof) · [GF-101](results.md#gf-101) (Paper proof) · [GF-126](results.md#gf-126) (Paper proof) · [GF-94](results.md#gf-94) (Paper proof)
 - **Proofs.** [GF-152 proof](../notes/phase34/rectangle-followup.md) · [GF-101 proof](../notes/phase31/cap-two-fields.md) · [GF-126 proof](../notes/phase33/cap-two.md) · [GF-94 proof](../notes/phase30/arithmetic-applications.md)

@@ -8,15 +8,14 @@
 
 ``build`` writes plain HTML and one stylesheet into ``site/`` (git-ignored build output): a research overview,
 a result browser, a glossary and one page per current manuscript. The pages load no external fonts, scripts or
-trackers; the only scripts are the optional search of the glossary page (``glossary.js``) and the optional filters of the
-open-problems page (``open-problems.js``), and both pages work without them. The external open-problems registry
+trackers. Local scripts enhance the spectrum, search, tools and static filters. The external open-problems registry
 (``docs/benchmarks/open-problems.toml``) is validated on every build. ``docs/data/glossary.toml`` is validated on every build. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
 ``ScholarlyArticle`` JSON-LD. The manuscript data come from
 ``docs/registry/papers.toml`` and from each manuscript's ``metadata.toml`` (see scripts/portal.py). With
 ``--strict`` a missing ``metadata.toml`` or ``paper.pdf`` is an error; without it the page is built from the
 registry summary and marked as pending.
 
-Each manuscript page is deployed next to a byte-identical copy of its ``paper.pdf`` (checked against
+Each release manuscript page is deployed next to a byte-identical copy of its ``paper.pdf`` (checked against
 ``papers/SHA256SUMS`` in ``--strict`` mode), and ``citation_pdf_url`` points to that same-directory copy, which is
 what Google Scholar's inclusion guidelines require. ``sitemap.xml`` and ``robots.txt`` are written beside the pages.
 
@@ -48,6 +47,7 @@ import site_occurrence
 import site_open_problems
 import site_pages
 import site_theme
+import site_postings
 
 ROOT = portal.ROOT
 REPO = portal.REPO
@@ -305,7 +305,7 @@ def manuscript_page(p, by_dir, base, strict):
     abstract = p["abstract"]
     pdf, fallback = pdf_urls(p)
     d = p["dir"]
-    blob = f"{REPO}/blob/{DEFAULT_BRANCH}/{d}"
+    blob = f"{REPO}/blob/{p['release']}/{d}"
     cand = p["layout"] == "wave2"
     tag = p["release"]
 
@@ -318,11 +318,34 @@ def manuscript_page(p, by_dir, base, strict):
                      "provisional registry summary, not the manuscript’s abstract.</p>")
     record = alphaxiv_record(meta)
     if record:
-        parts.append(f'<p>Published on alphaXiv: <a href="{esc(record)}">{esc(record)}</a> '
+        parts.append(f'<p>Posted on alphaXiv · <a href="{esc(record)}">{esc(record)}</a> '
                      "(alphaXiv screens submissions; screening is not peer review).</p>")
     parts.append(f'<p class="notice">{esc(REVIEW_STATEMENT)}</p>')
+    if record:
+        _, ledger, platform = site_postings.records()
+        for item in ledger:
+            if item["alphaxiv"] == record and item["id"] in platform:
+                info = platform[item["id"]]
+                posted = next(v for v in item["versions"] if "papers/" + v["dir"] == d)
+                parts.append(f'<p class="small">Posted {posted["published"]} · platform {info["version"]} · '
+                             f'{esc(info["license"])} on alphaXiv · project {esc(posted["version"])} · '
+                             f'{link(REPO + "/tree/" + tag, "release source")}</p>')
     parts.append("<h2>Abstract</h2>")
     parts += [f"<p>{inline(x)}</p>" for x in paragraphs(abstract)]
+    limits = {
+        "I": "Check the parameter restrictions in this edition before using later polynomial extensions.",
+        "II": "The support is finite. Passing to all primes would require a new argument.",
+        "III": "The phase and sparsity hypotheses restrict the expansions to which this applies.",
+        "IV": "The existence of a suitable rational block model is a hypothesis.",
+        "V": "Denominator estimates alone do not give digit frequencies.",
+        "VI": "Occurrence of every word need not imply uniform frequency. The K sequel is separate.",
+        "VII": "These are constructed examples. The later draft does not replace this edition.",
+        "VIII": "Check the prime and independence assumptions before applying a product theorem.",
+        "IX": "A limitation on a certificate method leaves the normality question open.",
+        "X": "Realization gives a pair for each triple. An arbitrary sum need not have a discrepancy limit.",
+    }
+    if p["number"] in limits:
+        parts.append(f'<h2>Scope</h2><p>{limits[p["number"]]}</p>')
     if keywords:
         parts.append("<h2>Keywords</h2>")
         parts.append("<p>" + ", ".join(esc(k) for k in keywords) + "</p>")
@@ -366,7 +389,7 @@ def manuscript_page(p, by_dir, base, strict):
                    f'{link(blob + "/CORRESPONDENCE.md", "correspondence check")} for the archived version.</li>')
     ids = p.get("results") or p["principal"]
     ver.append("<li>Registry results: " + ", ".join(
-        link(f"{REPO}/blob/{DEFAULT_BRANCH}/docs/results.md#{x.lower()}", x) for x in ids) + ".</li>")
+        link(f"../../results/{x.lower()}/index.html", x) for x in ids) + ".</li>")
     ver.append(f'<li>Lean sources and axiom audit at the pinned commit: '
                f'{link(f"{REPO}/tree/{portal.WAVE2_LEAN_COMMIT}", portal.WAVE2_LEAN_COMMIT[:7])} · '
                f'{link(f"{REPO}/blob/{DEFAULT_BRANCH}/docs/verification.md", "how to reproduce the build")}.</li>')
@@ -378,6 +401,8 @@ def manuscript_page(p, by_dir, base, strict):
                f"{labels}.</li>")
     parts.append('<ul class="plain">' + "".join(ver) + "</ul>")
     parts.append("<h2>How to cite</h2>")
+    author = AUTHOR_NAME + ". " if named_author(p) else ""
+    parts.append(f'<p>{author}<cite>{esc(p["title"])}</cite>. Version {esc(p["version"])} ({esc(date)}). {esc(tag)}.</p>')
     parts.append("<p>The archived record is a preprint draft. Cite the version and the release tag.</p>")
     parts.append(f"<pre><code>{esc(bibtex(p, year=date[:4], url=url))}</code></pre>")
     parts.append("<h2>Version history</h2>")
@@ -388,7 +413,7 @@ def manuscript_page(p, by_dir, base, strict):
         note = "release candidate" if t == portal.CANDIDATE_TAG and not tag_exists(t) else ""
         rows.append(f"<tr><td>{esc(version)}</td><td><a href=\"{esc(REPO)}/releases/tag/{esc(t)}\">{esc(t)}</a></td>"
                     f"<td>{esc(when)}</td><td>{link(raw, 'PDF')}</td><td>{esc(note)}</td></tr>")
-    parts.append('<div class="scroll"><table><caption class="byline">Earlier PDFs remain unchanged at their tags.'
+    parts.append('<div class="scroll" role="region" aria-label="Version history" tabindex="0"><table><caption class="byline">Earlier PDFs remain unchanged at their tags.'
                  "</caption><thead><tr><th scope=\"col\">Version</th><th scope=\"col\">Release tag</th>"
                  "<th scope=\"col\">Date</th><th scope=\"col\">File</th><th scope=\"col\">Note</th></tr></thead>"
                  "<tbody>" + "".join(rows) + "</tbody></table></div>")
@@ -414,18 +439,30 @@ def index_page(papers, base, results=None, figure=None):
 def papers_page(papers, base):
     """The manuscript index: current manuscripts, release records, candidates and how the work was done."""
     current = sorted((p for p in papers if p["current"]), key=portal.paper_key)
-    rows = []
+    s, ledger, platform = site_postings.records()
+    rows, public = [], []
     for p in current:
         ax = alphaxiv_record(p.get("metadata"))
+        if ax:
+            public.append(f'<li><div class="name">{esc(p["number"])} · {link(slug(p)+"/index.html",p["title"])}</div>'
+                          f'<div class="what">{link(ax,"alphaXiv")} · {link(slug(p)+"/paper.pdf","PDF")} · project {esc(p["version"])}</div></li>')
+            continue
         rows.append(f'<tr><th scope="row">{esc(p["number"])}</th>'
                     f'<td class="name" data-label=""><a href="{esc(slug(p))}/index.html">{esc(p["title"])}</a></td>'
                     f'<td data-label="Version">{esc(p["version"])}</td>'
                     f'<td data-label="Status">{esc(portal.paper_label(p))}</td>'
                     f'<td data-label="Preprint server">{link(ax, "alphaXiv") if ax else ""}</td></tr>')
+    if not s.get("incorporated"):
+        public.append(f'<li><div class="name">S · {link("s/index.html",s["title"])}</div>'
+                      f'<div class="what">{link(s["alphaxiv"],"alphaXiv")} · {link(s["alphaxiv"]+".pdf","Public PDF")} · AI Track, {s["published"]}. No repository release.</div></li>')
     body = f"""
 <h1>Papers and manuscript candidates</h1>
-<p class="lede">Ten preprint drafts hold the longer arguments. None has been peer reviewed.</p>
-<p>Each current manuscript has its own page with the abstract, a verification map that ties each theorem to its evidence label and Lean declarations, a claim-to-source ledger for priority, a citation, and a PDF whose SHA-256 digest is recorded in the repository. Earlier versions stay unchanged at their release tags.</p>
+<h2 id="preprints">Public preprints</h2>
+<p>Posting, release and formal verification are separate. No independent human peer review is recorded.</p>
+<ul class="rows two">{"".join(public)}</ul>
+<h2>Other archived manuscripts</h2>
+<p class="lede">The archive contains {len(current)} current manuscripts including the tagged preprints above.</p>
+<p>Each archived manuscript has its own page with the abstract, a verification map that ties each theorem to its evidence label and Lean declarations, a claim-to-source ledger for priority, a citation, and a PDF whose SHA-256 digest is recorded in the repository. Earlier versions stay unchanged at their release tags.</p>
 <p class="small">Unfamiliar term? The {gl("cross-provider-adversarial-review", "glossary entry on cross-provider review", 1)} explains what the AI-model review covers and what it is not.</p>
 <p>{link(f"{REPO}/releases/tag/{portal.CANDIDATE_TAG}", "Archived manuscript release")} · {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} · {repo_link("papers/RELEASES.md", "All manuscript versions")} · {repo_link("papers/ARCHIVING.md", "Archiving and citation")}</p>
 <div class="scroll" role="region" aria-label="Manuscript table" tabindex="0">
@@ -433,6 +470,9 @@ def papers_page(papers, base):
 <tbody>{"".join(rows)}</tbody></table></div>
 <p class="small">An alphaXiv link marks a manuscript that the owner posted there. alphaXiv screens submissions, and screening is not peer review.</p>
 
+<h2 id="candidates">Drafts and earlier candidates</h2>
+<p>Directory names identify internal versions only. Use the public records above for citations.</p>
+{site_postings.candidates()}
 <h2 id="process">How the work was done</h2>
 <p>{esc(AI_STATEMENT)}</p>
 <p>{repo_link("docs/attribution.md", "Attribution and what verification covers")} · {repo_link("docs/guide-formal-review.md", "Guide for Lean reviewers")} · {repo_link("docs/history.md", "Research history")}</p>
@@ -456,13 +496,14 @@ SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "
                  "open-problems/")
 
 
-def sitemap_xml(papers, base) -> str:
+def sitemap_xml(papers, base, extra=()) -> str:
     """Sitemap 0.9: the overview, the section pages, manuscript pages and PDFs."""
     urls = [base] + [f"{base}{section}" for section in SECTION_PAGES]
     for p in sorted((q for q in papers if q["current"]), key=portal.paper_key):
         urls.append(f"{base}papers/{slug(p)}/")
         if pdf_path(p).is_file():
             urls.append(f"{base}papers/{slug(p)}/paper.pdf")
+    urls.extend(sorted({base + path for path in extra} - set(urls)))
     body = "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
@@ -545,6 +586,11 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     if results is None:
         results, _ = portal.load_registry()
     base = base if base.endswith("/") else base + "/"
+    # Keep loopback addresses out of all source data and the public build. Only
+    # substitute the exact preview origin into generated metadata after validation.
+    preview = base if re.fullmatch(r"http://127\.0\.0\.1:[0-9]{1,5}/MathematicsResearch/", base) else None
+    if preview:
+        base = "https://preview.invalid/MathematicsResearch/"
     by_dir = {p["dir"]: p for p in papers}
     out.mkdir(parents=True, exist_ok=True)
     written = []
@@ -573,6 +619,8 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     occurrence = load_occurrence(results)
     write("progress/index.html", site_pages.progress_page(results, base, occurrence))
     write("tools/index.html", site_pages.tools_page(results, base))
+    for name in ("copy.js", "spectrum.js"):
+        copy("assets/" + name, portal.ROOT / "scripts" / name)
     write("framework/index.html", site_pages.framework_page(results, base, figure))
     glossary = site_glossary.load_glossary()
     problems = site_glossary.validate_glossary(glossary, results)
@@ -607,7 +655,21 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
             if strict and sums.get(key) != sha256_file(pdf_path(p)):
                 raise SystemExit(f"error: {key} does not match its digest in papers/SHA256SUMS")
             copy(f"papers/{slug(p)}/paper.pdf", pdf_path(p))
-    write("sitemap.xml", sitemap_xml(papers, base))
+    from site_catalogue import catalogue_pages
+    from site_features import FEATURES, targets
+    from site_learn import learn_page
+    if missing := FEATURES.keys() - {r["id"] for r in results}:
+        raise ValueError(f"Unregistered featured results: {missing}")
+    record, _, _ = site_postings.records()
+    if not record.get("incorporated"):
+        write("papers/s/index.html", site_postings.paper_s(base, record))
+    write("learn/index.html", learn_page(base))
+    for group in (targets(base), catalogue_pages(results, papers, base, glossary, site_pages.load_tools(), op_data, FEATURES)):
+        for path, content in group.items():
+            if path in written:
+                raise ValueError(f"Duplicate generated route {path}")
+            write(path, content)
+    write("sitemap.xml", sitemap_xml(papers, base, [r[:-10] for r in written if r.endswith("/index.html")]))
     write("robots.txt", robots_txt(base))
     leaks = public_site_leaks(out, written)
     if leaks:
@@ -615,6 +677,13 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     problems = check_glossary_output(out, written, base, glossary)
     if problems and strict:
         raise SystemExit("error: glossary integrity check failed:\n  " + "\n  ".join(problems))
+    if preview:
+        for rel in written:
+            if rel.endswith((".html", ".xml", ".txt")):
+                path = out / rel
+                text = path.read_text(encoding="utf-8")
+                if base in text:
+                    path.write_text(text.replace(base, preview), encoding="utf-8", newline="\n")
     return written
 
 
@@ -623,9 +692,11 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
 def cmd_build(args):
     results, papers = portal.load_registry()
     out = pathlib.Path(args.out)
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,199}", args.source_ref):
+    if args.source_ref and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,199}", args.source_ref):
         raise SystemExit("error: --source-ref must be a Git branch, tag or commit")
-    token = site_theme.SOURCE_REF.set(args.source_ref)
+    revision = git("rev-parse", "HEAD")
+    site_theme.BUILD.set(revision)
+    token = site_theme.SOURCE_REF.set(args.source_ref or revision or DEFAULT_BRANCH)
     try:
         written = build_site(papers, out, args.base_url, args.strict, results)
     finally:
@@ -707,7 +778,7 @@ def main(argv=None):
     b.add_argument("--out", default=str(ROOT / "site"))
     b.add_argument("--strict", action="store_true", help="fail when a manuscript has no metadata.toml or PDF")
     b.add_argument("--base-url", default=BASE_URL)
-    b.add_argument("--source-ref", default=DEFAULT_BRANCH, help="Git ref used for proof and source links")
+    b.add_argument("--source-ref", default=None, help="Git ref used for proof and source links")
     c = sub.add_parser("bib")
     c.add_argument("--check", action="store_true")
     t = sub.add_parser("tools-doc")

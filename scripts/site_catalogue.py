@@ -186,7 +186,18 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
     status = result["status"]
     label = ev(status) if status in theme.EVIDENCE else esc(EVIDENCE[status])
     body = f'<p><a href="../../catalogue/index.html#{family}">Browse this result family</a></p>'
-    body += f'<h1>{esc(title)}</h1>{feature}<p>{label}</p>'
+    heading = title if len(title) < 125 else title[:120].rsplit(" ", 1)[0] + "…"
+    if feature:
+        heading = rid + " · " + {
+            "OP-01":"Addition spectrum", "LS-01":"Finite prime supports",
+            "GF-524":"The gap for π and log 2", "GF-530":"How slowly can the gap grow?",
+            "GF-512":"Eventual digit counts", "GF-513":"Infinitely frequent excess",
+            "GF-482":"Restricted approximations to e", "GF-04":"Euler’s product and word occurrence",
+            "GF-442":"Binary word coverage", "GF-450":"Jacobi’s identity and its consequences",
+            "GF-376":"Discrepancy of E(4)", "GF-87":"Two calibrated frontiers",
+        }.get(rid, result["title"])
+    original = f'<p class="sub">{esc(title)}</p>' if heading != title else ""
+    body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}</p>'
     body += f'<h2 id="statement">Registry statement</h2>{prose(result["statement"], known_ids=known_ids)}'
     body += f'<h2 id="scope">Scope</h2>{prose(result["scope"], known_ids=known_ids)}'
 
@@ -202,7 +213,7 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
     body += section("External input", inputs)
     body += section("Finite certificate or computation", computations)
 
-    paper = portal.paper_of(rid, papers)
+    paper = next((p for p in papers if p["current"] and rid in p.get("results", []) + p.get("principal", [])), None)
     if paper:
         path_to_paper = f'../../papers/{portal.dir_name(paper["dir"])}/index.html'
         body += section("Manuscript", [link(path_to_paper, f'{paper["title"]} · {paper["version"]}')])
@@ -453,7 +464,6 @@ def search_page(base):
 
 def catalogue_pages(results, papers, base, glossary, tools, problems, features):
     """Return generated pages and versioned search assets keyed by site-relative paths."""
-    from site_learning import constant_page, learn_page
 
     base = base.rstrip("/") + "/"
     manifest, entries = portal.load_manifest()
@@ -472,9 +482,11 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
         raise ValueError(f"Unknown catalogue result IDs: {', '.join(sorted(cited - known_ids))}")
 
     papers = list(papers)
-    if not any(p["number"] == "S" for p in papers):
-        papers.append(dict(number="S", title="Radix discrepancy gap for π and log 2", families=[],
-                           version="", dir="papers/s", current=True))
+    from site_postings import records as postings
+    posted, _, _ = postings()
+    if not posted.get("incorporated"):
+        papers.append(dict(number="S", title=posted["title"], families=[], results=["GF-524", "GF-530"],
+                           version=posted["platform_version"], dir="papers/s", current=True))
     if len({(p["number"], p.get("version", "")) for p in papers}) != len(papers):
         raise ValueError("Duplicate paper edition in the catalogue")
     benchmarks = {b["id"]: b for b in portal.load_benchmarks()[0]["constant"]}
@@ -484,14 +496,10 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
     links = cross_references(results, glossary, tools, problems)
     pages = {result_path(r["id"]): result_detail(r, base, manifest, papers, links[r["id"]],
                                                 features.get(r["id"], ""), known_ids) for r in results}
-    for slug, (bid, name, _, ids) in CONSTANTS.items():
-        path = f"constants/{slug}/index.html"
-        pages[path] = constant_page(base, path, slug, name, benchmarks[bid], ids, manifest)
     pages.update({
         "catalogue/index.html": static_catalogue(results, base, records),
         "declarations/index.html": declaration_directory(entries, results, base),
         "search/index.html": search_page(base),
-        "learn/index.html": learn_page(base),
         "assets/search-v1.json": json.dumps({"schema": 1, "kinds": KINDS, "evidence": EVIDENCE, "records": records},
                                             ensure_ascii=False, separators=(",", ":")) + "\n",
         "assets/search-text-v1.json": json.dumps({"schema": 1, "text": full_text}, ensure_ascii=False,

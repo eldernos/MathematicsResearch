@@ -19,6 +19,7 @@ from unittest import mock
 
 import open_problems
 import portal
+from urllib.parse import urlsplit
 
 # scripts/site.py shares its name with the standard-library module `site`, so load it by path.
 _spec = importlib.util.spec_from_file_location("research_site", pathlib.Path(__file__).with_name("site.py"))
@@ -149,10 +150,11 @@ class PageTests(unittest.TestCase):
         self.assertIn('class="skip"', text)
         self.assertEqual(len([t for t, _ in c.tags if t == "main"]), 1)
 
-    def test_no_scripts_fonts_or_trackers(self):
+    def test_local_scripts_only_no_external_fonts_or_trackers(self):
         for text in (self.html(), research_site.index_page(self.papers, BASE)):
             c = parse(text)
-            self.assertEqual([s for s in c.scripts if s.get("type") != "application/ld+json"], [])
+            expected = ["assets/spectrum.js"] if 'id="headline-results"' in text else []
+            self.assertEqual([s.get("src") for s in c.scripts if s.get("type") != "application/ld+json"], expected)
             for url in c.links:
                 if url.startswith("http"):
                     self.assertRegex(url, r"^https://(github\.com/eldernos|raw\.githubusercontent\.com/eldernos|"
@@ -234,10 +236,11 @@ class PageTests(unittest.TestCase):
         self.assertIn('id="families"', results)
         self.assertIn('id="evidence"', results)
         self.assertIn('id="gf"', results)
-        self.assertIn("docs/results.md#gf-128", results)
+        self.assertIn("gf-128/index.html", results)
 
 
-PAGE_SCRIPTS = {"glossary/index.html": ["../glossary.js"], "open-problems/index.html": ["../open-problems.js"]}
+PAGE_SCRIPTS = {"index.html": ["assets/spectrum.js"], "search/index.html": ["../assets/search.js"],
+                "tools/index.html": ["../assets/copy.js"], "glossary/index.html": ["../glossary.js"], "open-problems/index.html": ["../open-problems.js"]}
 PDF_BYTES = b"%PDF-1.7\n% fixture\n"
 RECORD = "https://www.alphaxiv.org/abs/2611.disjunctive-nonnormal"
 
@@ -315,8 +318,8 @@ class DeployTests(unittest.TestCase):
         self.assertEqual((out / "papers/06-x/paper.pdf").read_bytes(), PDF_BYTES)
         dom = xml.dom.minidom.parse(str(out / "sitemap.xml"))
         locs = [n.firstChild.data for n in dom.getElementsByTagName("loc")]
-        self.assertEqual(locs, [BASE] + [BASE + s for s in research_site.SECTION_PAGES]
-                         + [BASE + "papers/06-x/", BASE + "papers/06-x/paper.pdf"])
+        self.assertCountEqual(locs, [BASE + rel[:-10] for rel in written if rel.endswith("index.html")]
+                              + [BASE + "papers/06-x/paper.pdf"])
         self.assertEqual(dom.documentElement.namespaceURI, "http://www.sitemaps.org/schemas/sitemap/0.9")
         robots = (out / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("User-agent: *", robots)
@@ -367,21 +370,27 @@ class DesignSystemTests(unittest.TestCase):
             c = parse(text)
             self.assertEqual(c.errors, [], rel)
             self.assertEqual(c.stack, [], rel)
-            self.assertEqual(len(re.findall(r"<h1>", text)), 1, rel)
+            self.assertEqual(sum(t == "h1" for t, _ in c.tags), 1, rel)
             self.assertEqual(len([t for t, _ in c.tags if t == "main"]), 1, rel)
             self.assertIn('class="skip"', text, rel)
             scripts = [s for s in c.scripts if s.get("type") != "application/ld+json"]
-            # the only scripts on the whole site are the optional glossary search and the optional problem-registry
-            # filters, each of which enhances a complete page
+            # Fail on inline scripts or a script on any other route.
             self.assertEqual([s.get("src") for s in scripts], PAGE_SCRIPTS.get(rel, []), rel)
 
     def test_links_inside_the_site_resolve(self):
+        ids = {rel: set(re.findall(r'\sid="([^"]+)"', text)) for rel, text in self.pages.items()}
         for rel, text in self.pages.items():
             base = (self.out / rel).parent
             for url in parse(text).links:
                 if re.match(r"^[a-z]+:", url) or url.startswith("#"):
                     continue
-                target = (base / url.split("#")[0]).resolve()
+                parts = urlsplit(url)
+                target = (base / parts.path).resolve()
+                if target.is_dir():
+                    target = target / "index.html"
+                if parts.fragment:
+                    key = target.relative_to(self.out).as_posix()
+                    self.assertIn(parts.fragment, ids[key], f"{rel}: broken fragment {url}")
                 self.assertTrue(target.exists(), f"{rel}: broken link {url}")
 
     def test_in_page_anchors_exist(self):
@@ -435,11 +444,11 @@ class DesignSystemTests(unittest.TestCase):
         text = " ".join(self.pages["tools/index.html"].split())
         self.assertIn("No tool here decides whether a given constant is normal", text)
         for command in ("research_tools.py digits 00101101 --radix 2 --width 3 --orbit-precision 4",
-                        "research_tools.py stationary INPUT.json", "research_tools.py frontier --example ln2 --levels 8",
+                        "research_tools.py stationary docs/data/examples/stationary.json", "research_tools.py frontier --example ln2 --levels 8",
                         "research_tools.py arrivals --example ordinary --length 12 --stretch 2",
                         "notes/phase35/toolbox-cli.md", "scripts/research_tools.py",
                         "phase35_affine_transfer.py --certificate 2 1 3 0 3 1",
-                        "research_tools.py closure --mode carry --radix 2 --raw-cap 4 --carry-cap 2 --input INPUT.json",
+                        "research_tools.py closure --mode naf-floor --block-length 4 --signed-density 1/4",
                         "research_tools.py synthesis templates",
                         "notes/phase35/constraint-synthesis.md"):
             self.assertIn(command, text)
@@ -464,7 +473,8 @@ class DesignSystemTests(unittest.TestCase):
                 self.assertIn(rid, reg)
             self.assertTrue(set(f["lead"]) <= set(f["ids"]))
         text = self.pages["results/index.html"]
-        self.assertIn("9705969", text)
+        self.assertIn("0.873994035096", text)
+        self.assertNotIn("0.94785", text)
         self.assertIn("Binary simple normality and full normality of", text.replace("\n", " "))
 
     def test_review_statement_on_every_page(self):
@@ -618,13 +628,10 @@ class GlossaryTests(unittest.TestCase):
         self.assertIn(BASE + "glossary/", locs)
         self.assertIn('<link rel="canonical" href="' + BASE + 'glossary/">', self.page)
 
-    def test_navigation_has_a_glossary_entry_on_every_page(self):
-        self.assertIn(("Glossary", "glossary/index.html", "glossary"), research_site.site_theme.NAV)
-        for p in self.out.rglob("index.html"):
-            text = p.read_text(encoding="utf-8")
-            self.assertRegex(text, r'<li><a href="(?:\.\./)*glossary/index\.html"(?: aria-current="page")?>Glossary</a></li>',
-                             p.as_posix())
-        self.assertIn('href="../glossary/index.html" aria-current="page">Glossary', self.page)
+    def test_glossary_under_learn(self):
+        self.assertIn(("Learn", "learn/index.html", "learn"), research_site.site_theme.NAV)
+        self.assertIn('href="../glossary/index.html">Glossary', (self.out / "learn/index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="../learn/index.html" aria-current="page">Learn', self.page)
 
     def test_term_anchors_are_unique_stable_and_complete(self):
         ids = re.findall(r'\sid="(term-[^"]+)"', self.page)
@@ -663,7 +670,7 @@ class GlossaryTests(unittest.TestCase):
             self.assertIn(needle, js)
         self.assertNotRegex(js, r"https?://|eval\(|document\.write|innerHTML|fetch\(|XMLHttpRequest")
 
-    def test_script_only_on_the_glossary_and_registry_pages(self):
+    def test_local_scripts_only_on_allowlisted_pages(self):
         for p in self.out.rglob("*.html"):
             rel = p.relative_to(self.out).as_posix()
             scripts = [s for s in parse(p.read_text(encoding="utf-8")).scripts if s.get("type") != "application/ld+json"]
@@ -780,17 +787,16 @@ class OpenProblemsPageTests(unittest.TestCase):
 
     def test_section_is_built_listed_in_navigation_and_sitemap(self):
         self.assertIn("open-problems/", research_site.SECTION_PAGES)
-        self.assertIn(("Problem registry", "open-problems/index.html", "open-problems"), research_site.site_theme.NAV)
+        self.assertIn(("Open questions", "open/index.html", "open"), research_site.site_theme.NAV)
         self.assertIn(f"<loc>{BASE}open-problems/</loc>", self.texts["sitemap.xml"])
         self.assertEqual(self.page.count('aria-current="page"'), 1)
-        self.assertRegex(self.page, r'<a href="\.\./open-problems/index\.html" aria-current="page">Problem registry</a>')
+        self.assertRegex(self.page, r'<a href="\.\./open/index\.html" aria-current="page">Open questions</a>')
         for rel in ("index.html", "results/index.html", "open/index.html"):
             self.assertIn("open-problems/index.html", self.texts[rel], rel)
 
     def test_homepage_card_and_reference(self):
         home = self.texts["index.html"]
-        self.assertIn('<a href="open-problems/index.html">Problem registry<span>', home)
-        self.assertIn("Registry of named external problems", home)
+        self.assertIn('<a href="open-problems/index.html">Named problems in the literature</a>', home)
 
     def test_page_is_wellformed_accessible_and_labelled(self):
         c = parse(self.page)

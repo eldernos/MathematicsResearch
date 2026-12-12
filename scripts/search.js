@@ -57,8 +57,10 @@ function rank(prepared, query, filters = {}, text = {}) {
 
         let score = 0;
         let bodyMatch = false;
-        if (needle && names.includes(needle)) score = 1000;
+        if (record.type === 'constant' && aliases.includes(needle)) score = 1050;
+        else if (needle && names.includes(needle)) score = 1000;
         else if (needle && aliases.includes(needle)) score = 850;
+        else if (needle.length === 1) continue;
         else if (needle && headings.some(heading => heading.startsWith(needle + ' '))) score = 600;
         else if (words.length && words.every(word => headingTokens.has(word))) score = 400;
         else if (words.length && words.every(word => headingTokens.has(word) || summaryTokens.has(word))) score = 250;

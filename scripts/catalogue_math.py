@@ -12,6 +12,7 @@ SYMBOLS = dict(zip(
     "∞ ≤ ≥ → → ⇔ ⇔ ∈ ∩ ∤ ≪ ≍ ≡ ⋅ × … ⌊ ⌋ α β γ δ Δ μ ε η ℓ φ π κ ρ τ ∑ ∏ ∫ ℜ".split(),
     strict=True,
 ))
+SYMBOLS.update(varepsilon="ε")
 FUNCTIONS = {"log", "ln", "lim", "limsup", "liminf", "max", "min", "cos", "exp", "bmod"}
 SPACES = {r"\,": "0.17em", r"\;": "0.28em", r"\ ": "0.33em", r"\quad": "1em", r"\qquad": "2em"}
 SIZES = {r"\left", r"\right", r"\big", r"\bigl", r"\bigr"}
@@ -73,7 +74,7 @@ class Formula:
             return f"<mo>{token[1:]}</mo>"
         if token[1:] in SYMBOLS:
             return atom(SYMBOLS[token[1:]])
-        if token in (r"\{", r"\}", r"\|"):
+        if token in (r"\#", r"\{", r"\}", r"\|"):
             return atom(token[1:])
         if token.startswith("\\"):
             raise ValueError(f"unsupported math command {token}")
@@ -91,5 +92,5 @@ def render_formula(source, *, display=True):
             return f'<pre aria-label="Formula source"><code>{escape(source)}</code></pre>'
         return f"<code>{escape(source)}</code>"
     if display:
-        return f'<div class="mathblock"><math display="block">{math}</math></div>'
+        return f'<div class="mathblock" role="region" aria-label="Displayed equation" tabindex="0"><math display="block">{math}</math></div>'
     return f"<math>{math}</math>"
