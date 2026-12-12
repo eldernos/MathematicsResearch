@@ -1,0 +1,29 @@
+# Platform observations, 2026-12-12. Never consumed by the submission pipeline.
+[platform.I]
+version = "v1"
+license = "CC BY 4.0"
+[platform.VI]
+version = "v1"
+license = "CC BY 4.0"
+[platform.VII]
+version = "v1"
+license = "alphaXiv non-exclusive"
+[platform.X]
+version = "v1"
+license = "CC BY 4.0"
+
+[posted_only]
+id = "candidate-s-radix-discrepancy-gap"
+number = "S"
+title = "A Sharp Lower Bound for the Gap from Maximal Discrepancy of Radix Orbits, with Applications to π and log 2"
+authors = ["Christopher Anderson"]
+published = 2026-12-12
+platform_version = "v1"
+track = "AI Track"
+license = "alphaXiv non-exclusive"
+alphaxiv = "https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap"
+public_pdf_sha256 = "5c12216b0474a199b77905f7f2a2cfbed93f5cf32e29619c3b947c6ef703439e"
+review = "Preprint, not peer reviewed"
+draft = "papers/candidate-s-radix-discrepancy-gap-v1"
+draft_version = "1.0"
+draft_commit = "95cbfa28bb72677e3fb37f1d86e67ba8c9fcc27d"

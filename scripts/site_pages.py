@@ -13,6 +13,7 @@ import tomllib
 
 import portal
 import site_occurrence
+from site_home import index_page
 from site_theme import (AI_STATEMENT, DESCRIPTION, EVIDENCE, REPO, SITE_TITLE, ev, ev_key, esc, gl, gl_links, inline,
                         link, md_inline, mathblock, page, repo_link, result_link)
 
@@ -62,7 +63,7 @@ def lambert_sum(base: str):
 
 E4_DISPLAY = (mi("E") + mo("(") + mn("4") + mo(")") + mo("=") + lambert_sum("4"))
 E4_BOUND = (msup(mi("D"), mo("+")) + mo("(") + mi("E") + mo("(") + mn("4") + mo(")") + mo(";") + mn("2") + mo(")")
-            + mo("≤") + mfrac(mn("9705969"), mn("10240000")) + mo("&lt;") + mn("0.94785"))
+            + mo("≤") + mn("0.873994035096"))
 CAP_TWO_RATE = (mi("O") + mo("(") + mrow(
     "<msqrt>" + mfrac(mrow(mn("1"), mo("+"), mi("log"), mi("log"), mo("("), mn("4"), mi("N"), mo(")")), mi("N"))
     + "</msqrt>") + mo(")"))
@@ -162,7 +163,7 @@ FLAGSHIPS = (
         title="Word frequencies in ordinary, signed and odd-index Lambert series",
         short=("Every fixed word in every power-of-two radix has positive lower frequency in ordinary "
                "<i>E</i>(2<sup><i>k</i></sup>), signed <i>E</i><sub>+</sub>(2<sup><i>k</i></sup>) and odd-index "
-               "<i>E</i><sub>odd</sub>(2<sup><i>k</i></sup>), on late windows. Simple normality stays open."),
+               "<i>E</i><sub>odd</sub>(2<sup><i>k</i></sup>), on late windows. Frequency need not be uniform."),
         body=lambda: (
             "<p>For every fixed <i>k</i> ≥ 1 and <i>s</i> ≥ 1, the ordinary series <i>E</i>(2<sup><i>k</i></sup>), "
             "the signed series <i>E</i><sub>+</sub>(2<sup><i>k</i></sup>) and the odd-index series "
@@ -178,26 +179,21 @@ FLAGSHIPS = (
             "reconstructs from published short-interval prime-progression theorems (Huxley–Iwaniec, as printed by "
             "Perelli–Pintz–Salerno) and an upper-bound sieve. The new arithmetic proof uses arbitrary fixed "
             "cofactors on a common retained prime-incidence event. Lean supplies the alignment transfer only. The "
-            "constant depends on the word, so a bound uniform in the word length is open. Simple normality at "
-            "these parameters is open.</p>")),
+            "constant depends on the word, so a bound uniform in the word length is open. For binary simple nonnormality, distinguish <a href='gf-36/index.html'>ordinary stretch ≥ 3</a> and <a href='gf-209/index.html'>signed stretch ≥ 17</a>.</p>")),
     dict(
-        key="e4-discrepancy", lead=("GF-164",), ids=("GF-164", "GF-144", "GF-118"), lean_from="GF-118",
+        key="e4-discrepancy", lead=("GF-376",), ids=("GF-376", "GF-164", "GF-144", "GF-118"), lean_from="GF-118",
         title="Strict discrepancy for the ordinary value <i>E</i>(4)",
-        short=("The upper binary interval discrepancy of Σ 1/(4<sup><i>n</i></sup> − 1) is at most 9705969/10240000, "
-               "below 0.94785, and each of the words 01 and 10 has lower frequency at least 37/5000."),
+        short="A finite rational sweep gives upper binary discrepancy at most 0.873994035096.",
         body=lambda: (
             "<p>Let <i>E</i>(4) be the sum of 1/(4<sup><i>n</i></sup> − 1) over positive integers <i>n</i>:</p>"
             + mathblock(E4_DISPLAY, "E of 4 as a Lambert sum") +
             "<p>Its upper binary interval [[discrepancy|discrepancy]] <i>D</i><sup>+</sup> satisfies</p>"
             + mathblock(E4_BOUND, "discrepancy bound for E of 4") +
-            "<p>and each of the binary words 01 and 10 has lower frequency at least 37/5000.</p>"),
+            "<p>The earlier GF-164 bound also gives lower frequency at least 37/5000 for each of 01 and 10.</p>"),
         scope=(
-            "<p>A weighted short-window witness controls the loss from moved least-bit [[displaced-arrival|arrivals]] by a quadratic "
-            "displacement cost. Charging the actual binary zero runs and applying short-arc confinement gives the "
-            "all-prefix bound. Lean checks the short lifted-orbit confinement used in the earlier bound "
-            "<span class=\"nowrap\">GF-118</span>; the weighted occupancy argument is a written proof. The coefficient "
-            "mean is bounded by a finite enclosure. Binary simple normality and full normality of "
-            "<i>E</i>(4) remain open.</p>")),
+            "<p>GF-376 uses a finite rational arc sweep with occupancy and carry estimates. The deduction "
+            "is a paper proof. The Lean confinement lemma belongs to the earlier GF-118 argument. "
+            "Binary simple normality and full normality of <i>E</i>(4) remain open.</p>")),
     dict(
         key="cap-two", lead=("GF-152", "GF-101"), ids=("GF-152", "GF-101", "GF-126", "GF-150"), lean_from="GF-126",
         title="A computable cap-two field with a joint discrepancy rate",
@@ -310,20 +306,6 @@ def results_page_content(results):
 # ---------------------------------------------------------------------------
 # overview
 
-OBJECTIVES = (
-    ("Establish normality",
-     "Prove that explicit arithmetic constants and families are normal, with joint uniformity and effective rates "
-     "where possible."),
-    ("Establish nonnormality",
-     "Prove that others are not normal, including constants whose digits contain every finite word."),
-    ("Quantify digit distributions",
-     "Measure the distribution: exact asymptotic discrepancy, sharp gaps, prescribed limits and explicit upper "
-     "bounds."),
-    ("Establish rigorous limitations",
-     "Prove where methods stop: certificates, denominator rates, finite tests and computable recognition, for "
-     "constants such as ln 2, π, <i>e</i>, √2, φ and the Erdős–Borwein constant."),
-)
-
 FRAMEWORK_STEPS = (
     ("[[arithmetic-representation|Arithmetic representation]]",
      "A series, product, continued fraction or rational approximation, with its coefficients, denominators and "
@@ -340,104 +322,10 @@ FRAMEWORK_STEPS = (
      "[[normal-and-simply-normal|Normality]], nonnormality, quantitative frequencies and [[discrepancy|discrepancy]], or a rigorous [[barrier-identifiers|barrier]]."),
 )
 
-EXPLORE = (
-    ("Results", "results/index.html", "Principal theorems, notation and the browser of every registered result"),
-    ("Progress", "progress/index.html", "The 50 fixed benchmark constants and 27 arithmetic families"),
-    ("Tools", "tools/index.html", "Reusable proof mechanisms and runnable utilities"),
-    ("Framework", "framework/index.html", "How representations, convergence, information and constraints fit"),
-    ("Glossary", "glossary/index.html", "Terms, notation and evidence labels, with plain definitions and sources"),
-    ("Papers", "papers/index.html", "Preprints, release history and candidates"),
-    ("Verification", "verification/index.html", "Evidence labels, Lean and how to reproduce the checks"),
-    ("Open problems", "open/index.html", "What is not proved, limitations and collaboration"),
-    ("Problem registry", "open-problems/index.html", "Named external open problems, with their status kept apart from our results"),
-)
-
-
-def cohort_rows(constants):
-    return portal.bench_cohort_counts(constants)
-
-
-def index_page(papers, base, results, figure, revision=""):
-    reg = by_id(results)
-    decls, modules = library_counts()
-    c_data, f_data = portal.load_benchmarks()
-    constants, families = c_data["constant"], f_data["family"]
-    cohorts = cohort_rows(constants)
-    n_control = sum(1 for e in constants if e["cohort"] == "control")
-    n_unres = len(constants) - n_control
-    obj_lines = []
-    unres_counts = [len(unres) for _, _, unres, _, _ in cohorts]
-    for (label, text), n in zip(OBJECTIVES, (unres_counts[0], unres_counts[1], unres_counts[2], unres_counts[4])):
-        obj_lines.append(f"<dt>{label}</dt><dd>{text}"
-                         f'<span class="small">{n} of {n_unres} initially unresolved benchmark constants now have a '
-                         f"result of this kind.</span></dd>")
-    flow = gl_links("".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in FRAMEWORK_STEPS), 0)
-    explore = "".join(f'<li><a href="{href}">{label}<span>{what}</span></a></li>' for label, href, what in EXPLORE)
-    flag_rows = "".join(
-        f'<li><div class="name"><a href="results/index.html#{f["key"]}">{f["title"]}</a></div>'
-        f'<div class="what">{gl_links(f["short"], 0)}<div class="more">'
-        + " ".join(ev(s) for s in sorted({reg[i]["status"] for i in f["lead"]}, key=STRENGTH.index))
-        + f"</div></div></li>" for f in FLAGSHIPS)
-    e4 = next(f for f in FLAGSHIPS if f["key"] == "e4-discrepancy")
-    body = f"""
-<div class="home-top">
-<div>
-<h1>{esc(SITE_TITLE)}</h1>
-<p class="byline">Christopher Anderson · Independent Researcher</p>
-<p class="lede">Are the digits of π, <i>e</i> or ln 2 evenly spread? For most explicit constants the answer is not known. This project proves what can be proved about the digit distributions of explicit real numbers, states exactly how far each proof reaches, and ties every claim to a written proof, a Lean 4 declaration or an exact computation.</p>
-<p>The Phase 35 research branch contains {len(results):,} registered results, {decls:,} named Lean theorems and lemmas in {modules:,} modules, {len(constants)} fixed benchmark constants and {len(families)} arithmetic families. Normality of ln 2, π and <i>e</i> in any base is not proved here or in the literature we know of.</p>
-<div class="statement">
-<h2 style="border:0;padding:0;margin:0 0 .5rem;font-size:1.05rem;font-family:var(--sans)">A representative result</h2>
-<p>{ev("paper")}</p>
-<p>Let <i>E</i>(4) be the sum of 1/(4<sup><i>n</i></sup> − 1) over positive integers <i>n</i>:</p>
-{mathblock(E4_DISPLAY, "E of 4 as a Lambert sum")}
-<p>The upper binary interval {gl("discrepancy", "discrepancy")} <i>D</i><sup>+</sup> of a number is at most one, and it is zero exactly when the number is {gl("normal-and-simply-normal", "normal")} in base 2. For <i>E</i>(4) it satisfies</p>
-{mathblock(E4_BOUND, "discrepancy bound for E of 4")}
-<p class="small">Binary simple normality of <i>E</i>(4) remains open. {result_link("GF-164", "Registry entry GF-164")} · {repo_link("notes/phase35/lambert-aggregation.md#3-ordinary-carry-aggregation-and-discrepancy", "Proof")} · <a href="results/index.html#e4-discrepancy">Scope</a></p>
-</div>
-</div>
-<div>
-<p class="explore-title">Explore the site</p>
-<ul class="explore">{explore}</ul>
-</div>
-</div>
-
-<h2 id="objectives">Four standing objectives</h2>
-<dl class="objectives">{''.join(obj_lines)}</dl>
-<p class="small">The counts come from the fixed benchmark and separate the {n_control} control constants, which were settled before this project, from the {n_unres} initially unresolved targets. <a href="progress/index.html">See the full progress record.</a></p>
-
-<h2 id="framework">How the pieces fit</h2>
-<ol class="flow">{flow}</ol>
-<p>The Lambert arguments reach intrinsic digits through arithmetic collisions and the carry law. The cap-two field reaches them through effective selection and Fourier decay. <a href="framework/index.html">Read the framework.</a></p>
-
-<h2 id="headline-results">Flagship results</h2>
-<p>Six principal results. Each page entry gives the full statement, its scope and its sources. {ev("lean")} marks a Lean-checked statement and {ev("paper")} a written proof; <a href="verification/index.html#evidence">all labels are explained</a>. The <a href="glossary/index.html">glossary</a> defines the other terms used on this site.</p>
-<ul class="rows">{flag_rows}</ul>
-
-<h2 id="open">What remains open</h2>
-<ul>
-<li>Normality of ln 2, π and <i>e</i> in any base, and any asymptotic discrepancy bound strictly below one for them.</li>
-<li>Binary simple normality of the ordinary and signed Lambert values <i>E</i>(2), <i>E</i>(4) and <i>E</i><sub>+</sub>(8).</li>
-<li>A positive information rate for the actual factorial source of <i>e</i>.</li>
-<li>Independent expert review of every written proof.</li>
-</ul>
-<p><a href="open/index.html">Open problems, limitations and collaboration</a> · <a href="open-problems/index.html">Registry of named external problems</a></p>
-
-<h2 id="manuscripts">Papers and tools</h2>
-<p>Ten preprint drafts hold the longer arguments, each with a verification map. {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} are listed separately. <a href="papers/index.html">All papers</a>. The <a href="tools/index.html">tools page</a> explains the reusable proof mechanisms and five runnable utilities, and where each one stops.</p>
-"""
-    head = ([f'<meta name="research-commit" content="{esc(revision)}">'] if revision else [])
-    return page(SITE_TITLE, body, depth=0, description=DESCRIPTION, canonical=base, head_extra=head,
-                current="home", layout="home")
-
-
-# ---------------------------------------------------------------------------
-# results page and browser
-
 OBJECTIVE_GROUPS = (
     ("Establish normality", ("ST-01", "ST-05", "LS-01", "GF-101", "GF-126")),
     ("Establish nonnormality", ("GF-44", "GF-66", "GF-116", "GF-117")),
-    ("Quantify digit distribution", ("GF-87", "GF-110", "GF-118", "GF-122", "GF-127", "GF-128")),
+    ("Quantify digit distribution", ("OP-01", "GF-376", "GF-513", "GF-87", "GF-110", "GF-118", "GF-122", "GF-127", "GF-128")),
     ("Establish rigorous limitations", ("AC-11", "GF-80", "GF-92", "GF-123", "GF-130")),
 )
 
@@ -449,7 +337,7 @@ def results_page(results, base):
 
     def entries(group):
         return '<ul class="plain">' + "".join(
-            f'<li>{result_link(r["id"], "{} · {}".format(r["id"], r["title"]))} '
+            f'<li><a href="{r["id"].lower()}/index.html">{esc(r["id"])} · {esc(r["title"])}</a> '
             f'<span class="small">{ev(r["status"])}</span></li>' for r in group) + "</ul>"
 
     objectives = "\n".join(f"<h3>{esc(label)}</h3>{entries(reg[rid] for rid in ids)}"
@@ -457,8 +345,8 @@ def results_page(results, base):
     family_links = "".join(f'<li><a href="#{k.lower()}">{esc(label)}</a></li>'
                            for k, (label, _) in portal.FAMILIES.items())
     families = "\n".join(
-        f'<details id="{k.lower()}"><summary>{esc(label)} ({sum(1 for r in results if r["id"].startswith(k + "-"))})'
-        f"</summary>{entries(r for r in results if r['id'].startswith(k + '-'))}</details>"
+        f'<details><summary>{esc(label)} ({sum(1 for r in results if r["id"].startswith(k + "-"))})'
+        f'</summary><div id="{k.lower()}">{entries(r for r in results if r["id"].startswith(k + "-"))}</div></details>'
         for k, (label, _) in portal.FAMILIES.items())
     articles = "".join(flagship_article(f, reg) for f in FLAGSHIPS)
     evid = evidence_dl(1)
@@ -466,8 +354,15 @@ def results_page(results, base):
            ("evidence", "Evidence labels"), ("objectives", "By objective"), ("families", "By family")]
     body = f"""
 <h1>Results</h1>
+<p class="jump"><a href="../catalogue/index.html">Browse by topic</a> · <a href="../declarations/index.html">Lean directory</a> · <a href="../progress/index.html">Progress</a> · <a href="../open-problems/index.html">Named problems</a> · <a href="../search/index.html">Search</a></p>
+<ul class="rows two">
+<li><div class="name"><a href="op-01/index.html">Addition spectrum</a></div><div>Necessity and realization for a fixed radix. {ev("lean")}</div></li>
+<li><div class="name"><a href="ls-01/index.html">Localized logarithms</a></div><div>Finite support and the off-base prime criterion. {ev("lean")}</div></li>
+<li><div class="name"><a href="gf-87/index.html">Combining observations</a></div><div>{ev("lean")} implication. Applying it to a named constant is {ev("conditional")} on both hypotheses for that real.</div></li>
+<li><div class="name"><a href="gf-450/index.html">Euler’s product cubed</a></div><div>The formal identity and word coverage strengthen <a href="gf-04/index.html">GF-04</a>. See <a href="gf-442/index.html">written refinements</a> separately.</div></li>
+</ul>
 <p class="lede">The principal theorems, each with its scope, and a browser of all {len(results):,} registered results.</p>
-<p>Every statement carries one evidence label. A result with a Lean label has a kernel-checked core, and its written inputs keep their own labels. Open conclusions are named as open next to the result they qualify.</p>
+<p>The registry labels the main claim. A result with a Lean label has a kernel-checked core, and its written inputs keep their own labels. Open conclusions are named as open next to the result they qualify.</p>
 {key}
 
 <h2 id="principal">Principal results</h2>
@@ -605,6 +500,9 @@ def progress_page(results, base, occurrence=None):
 {site_occurrence.section_html(occurrence)}''' if occurrence else "")
     body = f"""
 <h1>Research progress</h1>
+<h2 id="later">Selected results through 11 December 2026</h2>
+<p><a href="../results/gf-512/index.html">Eventual binary digit counts</a> and <a href="../results/gf-513/index.html">infinitely frequent excess</a> for √2 and φ give lower bounds, not densities. For π and log 2, see the <a href="../results/gf-524/index.html">all-radix implication</a>, <a href="../verification/index.html#s">external inputs</a> and <a href="../results/gf-530/index.html">sharpness example</a>.</p>
+<h2>Historical benchmark · Phase 44</h2><p>Later results above are separate from these frozen, overlapping counts.</p>
 <p class="lede">Status as of {esc(status_as_of)}. The {gl("benchmark-constants", "benchmark", 1)} fixes {len(constants)} classical constants and {len(families)} arithmetic families, and the roster is never changed to improve the statistics.</p>
 <p>The status of a benchmark changes only when a registered result or a named published theorem establishes it, never because of a finite computation, a conditional theorem or a heuristic.</p>
 
@@ -695,7 +593,7 @@ def framework_page(results, base, figure):
 </figure>
 
 <h2 id="combine">Combining results</h2>
-<p>The central question of the current phase is whether positive results, negative restrictions and arithmetic constraints, combined, force conclusions that none gives alone. Results combine only when they concern the same object. In particular, two valid limsup or liminf statements may concern different subsequences and then cannot be imposed together. The distinctions below are kept explicit in every theorem statement.</p>
+<p>Can positive results, negative restrictions and arithmetic constraints together force conclusions that none gives alone? Results combine only when they concern the same object. In particular, two valid limsup or liminf statements may concern different subsequences and then cannot be imposed together. The distinctions below are kept explicit in every theorem statement.</p>
 <ul>{dist}</ul>
 
 <h2 id="distinct">What the conclusions distinguish</h2>
@@ -729,11 +627,13 @@ def framework_page(results, base, figure):
 def verification_page(results, base):
     decls, modules = library_counts()
     evid = evidence_dl(1)
-    toc = [("evidence", "Evidence labels"), ("covers", "What Lean checks"), ("reproduce", "Reproduce"),
+    from site_features import trails
+    toc = [("op-01", "Addition"), ("s", "π and log 2"), ("evidence", "Evidence labels"), ("covers", "What Lean checks"), ("reproduce", "Reproduce"),
            ("check", "Checking a theorem")]
     body = f"""
 <h1>Formal verification and reproducibility</h1>
-<p class="lede">Each result carries one evidence label. This page explains the labels, what the Lean kernel does and does not check, and how to rerun the checks.</p>
+{trails()}
+<p class="lede">Read each evidence label together with its hypotheses. This page explains the labels, what the Lean kernel does and does not check, and how to rerun the checks.</p>
 
 <h2 id="evidence">Evidence labels</h2>
 <dl class="terms">{evid}</dl>
@@ -775,42 +675,94 @@ python3 scripts/site.py build --strict</code></pre>
 # open problems
 
 def open_page(results, base):
-    toc = [("scope", "What is not proved"), ("constants", "Classical constants"), ("problems", "Open problems"),
-           ("collaboration", "Corrections and collaboration")]
-    body = f"""
-<h1>Open problems, limitations and collaboration</h1>
-<p class="lede">None of the results in this project, and none of the literature we know of, proves normality of ln 2, π, <i>e</i>, √2, φ or the Erdős–Borwein constant.</p>
+    reg = by_id(results)
 
-<h2 id="scope">What is not proved</h2>
-<p>Finite digit counts are finite measurements. A convergence law, a denominator rate or a strict discrepancy bound does not by itself give normality, and the framework records which hypotheses stand between each result and that conclusion.</p>
+    def cite(rid):
+        if rid not in reg:
+            raise ValueError(f"Unknown open-question reference {rid}")
+        return link(f"../results/{rid.lower()}/index.html", rid) + " " + ev(reg[rid]["status"])
+
+    toc = [("scope", "Scope"), ("constants", "Classical constants"), ("problems", "Ternary Stoneham"),
+           ("limitations", "Proved limitations"), ("external", "External questions"),
+           ("collaboration", "Corrections")]
+    body = f"""
+<h1>Open questions</h1>
+<p class="lede" id="scope">Can a bound that grows with the number of digits force a positive share of them?
+These are project targets as of 12 December 2026. The <a href="../open-problems/index.html">external problem registry</a>
+records named questions and the sources for their literature status.</p>
 
 <h2 id="constants">Classical constants</h2>
-<dl class="terms">
-<dt>ln 2</dt><dd>Exact Taylor reset laws constrain growing neutral windows. A rational comparison law gives an exact collision statistic. The fixed-width intrinsic gap remains open. {result_link("GF-120")}</dd>
-<dt>π</dt><dd>Three certified decimal-7 crossings exhibit a finite BBP–Machin disagreement mechanism. The asymptotic crossing frequency remains open. {result_link("GF-130")}</dd>
-<dt><i>e</i></dt><dd>The factorial stages give logarithmic lower counts in the actual rational source, and carry transfer preserves finite-state dimensions. A common-lift countermodel identifies a limitation of reduced denominator data. {result_link("GF-110")} · {result_link("GF-121")}</dd>
-<dt>√2, √3, φ</dt><dd>Pell orbit identities and consecutive-ground-return congruences restrict the rational dynamics. The positive-density input for radix digit laws remains open. {result_link("GF-129")}</dd>
-<dt>Erdős–Borwein <i>E</i></dt><dd>Every fixed binary word has positive lower frequency on late windows, with <i>D</i><sup>+</sup> &lt; 1 in each fixed power-of-two radix. Binary simple and full normality remain open. {result_link("GF-127")} · {result_link("GF-134")}</dd>
-</dl>
-<p>{repo_link("docs/survey.md#classical-targets-status", "The complete classical-targets matrix")} lists what is known, where methods stop and what is open for each constant.</p>
+<h3 id="gap">Can π or log 2 avoid maximal discrepancy?</h3>
+<p>{ev("open")} For <a href="../constants/pi/index.html">π</a> in base 16 or
+<a href="../constants/log-2/index.html">log 2</a> in base 4, find a fixed ε &gt; 0 and infinitely many
+<i>N</i> with {gl("discrepancy", "<i>D</i><sub><i>N</i></sub>", 1)} ≤ 1 − ε.
+This would give <i>D</i><sup>−</sup> &lt; 1 and exclude membership in the
+{gl("translation-kernel", "translation kernel", 1)}. A bound for all sufficiently large <i>N</i>
+would give the stronger <i>D</i><sup>+</sup> &lt; 1.</p>
+<p>{cite("GF-524")} In each fixed base <i>b</i> ≥ 2,
+<i>N</i>(1 − <i>D</i><sub><i>N</i></sub>)/(log <i>N</i>)² → ∞ for both numbers.
+The restricted-denominator inputs are due to Yu for π and Krisman for log 2.
+The <a href="#limitations">sparse witness</a> explains the gap.</p>
+<p><strong>Try one step.</strong> For one proportional window, bound the fraction of starts missed by the
+base-4 matching shifts in {cite("GF-531")} or isolate the growing-lag term in the hexadecimal
+repetition estimate in {cite("GF-533")}. A count growing faster than log <i>N</i> can still have density zero.</p>
 
-<h2 id="problems">Open problems</h2>
-<ul>
-<li>Normality of ln 2, π and <i>e</i> in any base, and any asymptotic discrepancy bound strictly below one for them.</li>
-<li>Full normality of the product of the binary Stoneham numbers with parameters 3 and 5. Its upper discrepancy is at most 4/11 + 2.85 × 10<sup>−10</sup>.</li>
-<li>Ternary normality of the standard binary Stoneham constant. Only superlinear word complexity is known.</li>
-<li>Rational functions of Stoneham numbers, and polynomials in several independent Stoneham numbers beyond a unique leading monomial.</li>
-<li>Simple normality of <i>E</i>(2), <i>E</i>(4) and <i>E</i><sub>+</sub>(8), and every digit-frequency law for ln 2, π, <i>e</i>, √2 and φ.</li>
-<li>Historical novelty of the results and independent expert review of every written proof.</li>
-</ul>
-<p>{repo_link("docs/open-problems.md", "The full list with partial results")}</p>
+<h3 id="ones">Can the binary one-count grow linearly?</h3>
+<p>{ev("open")} For <a href="../constants/sqrt-2/index.html">√2</a> or
+<a href="../constants/phi/index.html">the golden ratio φ</a>, let <i>C</i>(<i>N</i>) count ones among the first
+<i>N</i> fractional binary digits. Can one show liminf <i>C</i>(<i>N</i>)/<i>N</i> &gt; 0?</p>
+<p>{cite("GF-512")} Both are larger roots of monic irreducible integer quadratics. The formal bound gives
+<i>C</i>(<i>N</i>) &gt; √(23<i>N</i>/10) eventually.
+{cite("GF-513")} Infinitely often the count exceeds √(8<i>N</i>/π) + <i>N</i><sup>1/10</sup>/480.
+Both right sides divided by <i>N</i> tend to zero.</p>
+<p><strong>Try one step.</strong> Test the inference from counts alone. Put ones at the positions
+⌈<i>j</i>²/4⌉ for positive integers <i>j</i> and zeros elsewhere. Check that duplicate positions affect
+only the first few terms. This sequence clears both bounds with zero density. Which quadratic identity would exclude it?</p>
+
+<h3 id="e">Can the factorial expansion of <i>e</i> give a positive information rate?</h3>
+<p>{ev("open")} Prove that the binary factorial-stage string of <a href="../constants/e/index.html"><i>e</i></a>
+has lower {gl("finite-state-dimension", "finite-state dimension", 1)} strictly above zero.
+{cite("GF-110")} transfers the lower and upper dimensions to the canonical digits, but leaves their values unknown.</p>
+<p><strong>Try one step.</strong> In the sampling countermodel of {cite("GF-534")}, identify which
+continued-fraction denominator labels survive while the observation windows miss the orbit.
+Look for one additional constraint involving the actual numerators of <i>e</i>.</p>
+
+<h2 id="problems">A two-pair test for ternary Stoneham digits</h2>
+<p>{ev("open")} For the ternary expansion of α(2, 3) = Σ<sub><i>j</i> ≥ 1</sub>
+1/(3<sup><i>j</i></sup> · 2<sup>3<sup><i>j</i></sup></sup>), count adjacent pairs outside
+{{00, 22}} and, separately, pairs other than 11. Can both counts be bounded below by ε<i>N</i>
+for some ε &gt; 0 and every sufficiently large prefix of length <i>N</i>?</p>
+<p>{cite("GF-364")} These two lower bounds together are equivalent to strict upper ternary discrepancy.
+{cite("GF-416")} Each count divided by log <i>N</i> already tends to infinity. Even a count of order
+√<i>N</i> would pass that test and still give zero density.</p>
+<p><strong>Try one step.</strong> Use {cite("GF-417")} to compare just the count of 11 in the original
+and stitched sequences. Bound the error after dividing by <i>N</i>, then try to bound the stitched proportion
+away from one. See <a href="../open-problems/index.html#eop-01">Bailey and Borwein’s 2012 question</a>.</p>
+
+<h2 id="limitations">What has been ruled out?</h2>
+<p>{cite("GF-530")} The kernel-verified witness has the growing discrepancy gap above in every fixed radix
+and still has <i>D</i><sub><i>N</i></sub> → 1 in bases 2 and 16. The extension to every power of two
+uses a written argument and a finite step. These witnesses are separate from π and log 2.</p>
+<p>{cite("GF-199")} For the specified nested log 2 ray sums cut at powers of two, at most one tail has
+strong finite-state dimension below 1/2. A sequence of distinct such tails cannot have cost tending to zero.
+<a href="../tools/index.html#tool-synthesis">Inspect the missing hypothesis</a>.</p>
+<p>For another distinction, {cite("GF-134")} gives positive lower word frequencies for ordinary
+<i>E</i>(2) and signed <i>E</i><sub>+</sub>(8) in every power-of-two base.
+{cite("GF-231")} excludes simple normality of the signed value in base 16.
+Binary simple normality of the ordinary value remains a separate question.</p>
+
+<h2 id="external">Externally named problems</h2>
+<p>The <a href="../open-problems/index.html">external registry</a> preserves each source, date and tracker
+assessment separately from the project’s progress. Consult the
+{repo_link("docs/open-problems.md", "project problem notes")} for additional targets and dated intermediate results.</p>
 
 <h2 id="collaboration">Corrections and collaboration</h2>
-<p>Corrections, references to earlier statements of any result and questions about a specific theorem are welcome as <a href="{REPO}/issues">GitHub issues</a>. Quoting the result identifier, such as ST-11, helps. The issue tracker is the only contact route. Priority statements are provisional, and we would like to credit antecedents precisely, including overlapping public work.</p>
-<p>A specialist willing to check one theorem can start from its reviewer packet and ledger in a manuscript directory. Collaboration on the open problems above is welcome in the same way. {repo_link("CONTRIBUTING.md", "Contributing")}</p>
+<p>Report a missing reference, an earlier proof or a correction through
+<a href="{REPO}/issues">GitHub issues</a>. Include the result or problem identifier, the exact claim and
+a page or theorem number. {repo_link("CONTRIBUTING.md", "Contributing")}</p>
 """
-    return page(f"Open problems · {SITE_TITLE}", body, depth=1,
-                description="What is not proved, the limits of the methods and how to contribute corrections.",
+    return page(f"Open questions · {SITE_TITLE}", body, depth=1,
+                description="Open digit-distribution targets, adjacent theorems and proved limits of specific methods.",
                 canonical=f"{base}open/", current="open", toc=toc)
 
 
@@ -824,9 +776,25 @@ def load_tools():
 def validate_tools(data, results):
     errors = []
     reg = by_id(results)
+    for group in ("utility", "mechanism", "route"):
+        if not data.get(group):
+            errors.append(f"{TOOLS_TOML}: no {group} entries")
+    if errors:
+        return errors
     ids = {m["id"] for m in data["mechanism"]}
     uids = {u["id"] for u in data["utility"]}
     meta = data["meta"]
+    if len(ids | uids) != len(data["utility"]) + len(data["mechanism"]):
+        errors.append(f"{TOOLS_TOML}: duplicate mechanism or utility ID")
+    for item in data["utility"] + data["mechanism"] + data["route"]:
+        for value in item.values():
+            if isinstance(value, str):
+                for match in portal.ID_RE.finditer(value):
+                    if match[0] not in reg:
+                        errors.append(f"{TOOLS_TOML}: unknown result {match[0]}")
+    for uid in ids | uids:
+        if not re.fullmatch(r"[a-z0-9-]+", uid):
+            errors.append(f"{TOOLS_TOML}: invalid ID {uid}")
     for m in data["mechanism"]:
         for rid in m["results"] + m.get("barriers", []):
             if rid not in reg:
@@ -840,14 +808,20 @@ def validate_tools(data, results):
         for rid in u.get("related", []):
             if rid not in reg:
                 errors.append(f"{TOOLS_TOML}: utility {u['id']} cites unknown result {rid}")
-        for field in ("code", "guide"):
+        for field in ("command", "input", "reports", "guarantee", "fails", "cost", "stdout",
+                      "example_input", "example_result"):
+            if not u.get(field, "").strip():
+                errors.append(f"{TOOLS_TOML}: utility {u['id']} is missing {field}")
+        if "INPUT.json" in u.get("command", ""):
+            errors.append(f"{TOOLS_TOML}: utility {u['id']} needs a real example")
+        for field in ("code", "guide", "fixture"):
             if u.get(field) and not (ROOT / u[field]).is_file():
                 errors.append(f"{TOOLS_TOML}: utility {u['id']} cites missing file {u[field]}")
     for r in data["route"]:
         if r["mechanism"] not in ids | uids:
             errors.append(f"{TOOLS_TOML}: route cites unknown mechanism {r['mechanism']}")
     for key in ("cli_script", "cli_note"):
-        if key not in meta:
+        if not meta.get(key) or not (ROOT / meta[key]).is_file():
             errors.append(f"{TOOLS_TOML}: meta.{key} is missing")
     return errors
 
@@ -881,82 +855,122 @@ def mechanism_proofs(m, reg):
 
 def tools_page(results, base):
     data = load_tools()
+    errors = validate_tools(data, results)
+    if errors:
+        raise ValueError("\n".join(errors))
     reg = by_id(results)
     meta = data["meta"]
     script, note = meta["cli_script"], meta["cli_note"]
+    utilities = {u["id"]: u for u in data["utility"]}
+
+    def detail(rid):
+        return link(f"../results/{rid.lower()}/index.html", rid)
+
+    def prose(text):
+        return portal.ID_RE.sub(lambda m: detail(m[0]), md_inline(text, ids=False))
+
+    def index(items, prefix):
+        return '<ul class="cols">' + "".join(
+            f'<li><a href="#{prefix}{item["id"]}">{esc(item["name"])}</a></li>' for item in items) + "</ul>"
+
     util_html = []
-    for u in data["utility"]:
-        related = (" ".join(result_link(r) for r in u["related"]))
+    for u in utilities.values():
+        sources = [repo_link(u.get("code", script), "Source"), repo_link(u.get("guide", note), "Usage and mathematics")]
+        sample = ""
+        if u.get("fixture"):
+            # Small checked examples must also work offline and in previews
+            # whose proof links target a revision preceding the UI changes.
+            fixture = (ROOT / u["fixture"]).read_text(encoding="utf-8")
+            sample = (f'<details><summary>Sample input · {esc(u["fixture"])}</summary>'
+                      f'<pre><code>{esc(fixture)}</code></pre></details>')
+        related = " · ".join(detail(r) for r in u["related"])
+        if related:
+            related = f'<details><summary>Related results ({len(u["related"])})</summary><p>{related}</p></details>'
         util_html.append(f"""<section class="tool" id="tool-{u['id']}">
 <h3>{esc(u['name'])}</h3>
 <p>{esc(u['question'])}</p>
+<p class="small">{esc(meta['python'])}. {prose(u['cost'])}</p>
 <pre><code>{esc(u['command'])}</code></pre>
+<p class="sources">{' · '.join(sources)}</p>
+{sample}
+<p>{prose(u['example_input'])}</p>
+<pre tabindex="0" role="region" aria-label="{esc(u['name'])} output"><samp>{esc(u['stdout'])}</samp></pre>
+<p>{prose(u['example_result'])}</p>
 <dl>
-<dt>Input</dt><dd>{md_inline(u['input'])}</dd>
-<dt>It reports</dt><dd>{md_inline(u['reports'])}</dd>
-<dt>Guarantee</dt><dd>{md_inline(u['guarantee'])}</dd>
-<dt>Where it fails</dt><dd class="limits">{md_inline(u['fails'])}</dd>
-<dt>Example</dt><dd><span class="dim">{md_inline(u['example_input'].rstrip('.'))}.</span><br>{md_inline(u['example_result'])}</dd>
+<dt>Guarantee</dt><dd>{prose(u['guarantee'])}</dd>
+<dt>Where it fails</dt><dd class="limits">{prose(u['fails'])}</dd>
 </dl>
-<p class="sources">{('Related results: ' + related + ' · ') if related else ''}{repo_link(u.get('code', script), 'Script')} · {repo_link(u.get('guide', note), 'Usage, mathematics and caveats')}</p>
+<details><summary>Inputs and output fields</summary><p>{prose(u['input'])}</p><p>{prose(u['reports'])}</p></details>
+{related}
 </section>""")
     route_rows = []
     for r in data["route"]:
-        target = f"#tool-{r['mechanism']}" if r["mechanism"] in {u["id"] for u in data["utility"]} \
-            else f"#{r['mechanism']}"
+        target = ("#tool-" if r["mechanism"] in utilities else "#") + r["mechanism"]
         route_rows.append(
-            f'<tr><th scope="row">{md_inline(r["have"])}</th>'
-            f'<td data-label="Use"><a href="{target}">{md_inline(r["use"])}</a></td>'
-            f'<td data-label="It can give">{md_inline(r["gives"])}</td>'
-            f'<td class="dim" data-label="It stops at">{md_inline(r["stops"])}</td></tr>')
+            f'<tr><th scope="row">{prose(r["have"])}</th>'
+            f'<td data-label="Use"><a href="{target}">{prose(r["use"])}</a></td>'
+            f'<td data-label="It can give">{prose(r["gives"])}</td>'
+            f'<td class="dim" data-label="It stops at">{prose(r["stops"])}</td></tr>')
     mech_html = []
     for m in data["mechanism"]:
-        evid = " ".join(f'{result_link(rid)} {ev(s)}' for rid, s in mechanism_evidence(m, reg))
+        evid = " · ".join(f'{detail(rid)} {ev(s)}' for rid, s in mechanism_evidence(m, reg))
         proofs = " · ".join(repo_link(p, f"{rid} proof") for rid, p in mechanism_proofs(m, reg))
-        lean = " · ".join(repo_link(f"{f}#L{ln}", f"{label}") for label, f, ln in mechanism_lean(m, reg)) or "none for this mechanism"
-        comp = " · ".join(repo_link(c, c.rsplit("/", 1)[-1]) for c in m.get("computation", []))
-        barrier = (" Barriers: " + " ".join(result_link(b) for b in m["barriers"]) + ".") if m.get("barriers") else ""
-        tool = (f' Runnable: <a href="#tool-{m["tool"]}">{esc(next(u["name"] for u in data["utility"] if u["id"] == m["tool"]))}</a>.'
-                if m.get("tool") else "")
+        lean = " · ".join(repo_link(f"{f}#L{ln}", label) for label, f, ln in mechanism_lean(m, reg))
+        comp = [repo_link(c, c.rsplit("/", 1)[-1]) for c in m.get("computation", [])]
+        if m.get("tool"):
+            comp.insert(0, link("#tool-" + m["tool"], utilities[m["tool"]]["name"]))
+        barrier = " · ".join(detail(b) for b in m.get("barriers", []))
         mech_html.append(f"""<section class="tool" id="{m['id']}">
 <h3>{esc(m['name'])}</h3>
+<p>{prose(m['problem'])}</p>
 <dl>
-<dt>Problem</dt><dd>{md_inline(m['problem'])}</dd>
-<dt>Inputs</dt><dd>{md_inline(m['inputs'])}</dd>
-<dt>Assumptions</dt><dd>{md_inline(m['assumptions'])}</dd>
-<dt>Guarantee</dt><dd>{md_inline(m['guarantee'])}</dd>
-<dt>Applies to</dt><dd>{md_inline(m['families'])}</dd>
-<dt>Worked example</dt><dd>{md_inline(m['example'])}</dd>
-<dt>Known limits</dt><dd class="limits">{md_inline(m['limits'])}{barrier}</dd>
+<dt>Inputs</dt><dd>{prose(m['inputs'])}</dd>
+<dt>Assumptions</dt><dd>{prose(m['assumptions'])}</dd>
+<dt>Conclusion</dt><dd>{prose(m['guarantee'])}</dd>
+<dt>Applies to</dt><dd>{prose(m['families'])}</dd>
+<dt>Worked example</dt><dd>{prose(m['example'])}</dd>
+<dt>Known limits</dt><dd class="limits">{prose(m['limits'])} {barrier}</dd>
+<dt>Tools</dt><dd>{' · '.join(comp)}</dd>
 </dl>
-<p class="sources">Evidence: {evid}<br>Proofs: {proofs}<br>Lean: {lean}<br>Exact computation: {comp}.{tool}</p>
+<p class="sources">{evid}</p>
+<p class="sources">{proofs}</p>
+{('<details><summary>Lean declarations</summary><p>' + lean + '</p></details>') if lean else ''}
 </section>""")
-    toc = [("find", "Find a method"), ("run", "Run a tool"), ("mechanisms", "Proof mechanisms")]
+    toc = [("find", "Starting points"), ("run", "Runnable utilities"), ("tool-digits", "Eight bits"),
+           ("tool-frontier", "Log 2 enclosure"), ("tool-synthesis", "Synthesis"),
+           ("tool-arithmetic-research-engine", "Offline engine"), ("mechanisms", "Proof mechanisms")]
     body = f"""
-<h1>Mathematical tools</h1>
-<p class="lede">Reusable proof mechanisms and small utilities that run on your own data.</p>
-
-<div class="notice warn" role="note">No tool here decides whether a given constant is normal. Each proof mechanism proves a stated conclusion under stated hypotheses, for the families named. Each utility reports exact facts about the finite data you give it. A finite computation is never evidence for a limit statement.</div>
-<h2 id="find">Find a method</h2>
-<p>Start from what you have.</p>
+<h1 id="find">What do you have?</h1>
+<p class="lede">Try <a href="#tool-digits">eight binary digits</a> or a
+<a href="#tool-frontier">rational enclosure of log 2</a>. Each example includes the command and selected output.</p>
+<p>Choose among {len(data['route'])} starting points below, or browse
+<a href="#run">{len(utilities)} executable utilities</a> and
+<a href="#mechanisms">{len(data['mechanism'])} proof mechanisms</a>.</p>
+<p>No tool here decides whether a given constant is normal. A finite measurement alone gives no limiting frequency.
+<a href="../learn/index.html">See why with eight bits</a>.</p>
 <div class="scroll" role="region" aria-label="Methods by starting point" tabindex="0"><table class="records stack">
 <thead><tr><th scope="col">You have</th><th scope="col">Use</th><th scope="col">It can give</th><th scope="col">It stops at</th></tr></thead>
 <tbody>{''.join(route_rows)}</tbody></table></div>
-<p class="small">Unfamiliar terms, such as a {gl("arithmetic-frontier", "convergence frontier", 1)}, a {gl("carry-seam", "carry seam", 1)} or the {gl("dither-barrier", "dither barrier", 1)}, are defined in the <a href="../glossary/index.html">glossary</a>.</p>
-<p class="small">The {repo_link('notes/phase35/classical-compatibility.md', 'classical benchmark scan')} starts from a constant. The {repo_link('notes/phase35/constraint-synthesis.md', 'constraint inventory')} connects each representation to available tools, compatible arithmetic inputs and missing hypotheses.</p>
+<p class="small">See the definitions of {gl("arithmetic-frontier", "convergence frontier", 1)},
+{gl("carry-seam", "carry seam", 1)} and {gl("dither-barrier", "dither barrier", 1)}.
+The {repo_link('notes/phase35/classical-compatibility.md', 'classical benchmark scan')} starts from a constant.
+The {repo_link('notes/phase35/constraint-synthesis.md', 'constraint inventory')} lists missing hypotheses.</p>
 
 <h2 id="run">Run a tool</h2>
-<p>The utilities use {esc(meta['python'])}. Each command links its script. The exact flags and output fields are in the {repo_link(note, 'command-line note')}.</p>
+<p>From the root of a <a href="{REPO}">repository checkout</a>, run the commands in order.
+Output excerpts use … for omitted lines. See the {repo_link(note, 'command-line note')} for background.</p>
+{index(utilities.values(), 'tool-')}
 {''.join(util_html)}
 
 <h2 id="mechanisms">Proof mechanisms</h2>
-<p>{len(data['mechanism'])} mechanisms. Each states the inputs and assumptions that make its conclusion valid.</p>
+<p>Check the assumptions for your own expansion. The accompanying scripts illustrate or check parts of these arguments.</p>
+{index(data['mechanism'], '')}
 {''.join(mech_html)}
 """
     return page(f"Tools · {SITE_TITLE}", body, depth=1,
-                description="Reusable proof mechanisms and runnable utilities for digit distributions, with "
-                            "exact inputs, guarantees and limits.",
-                canonical=f"{base}tools/", current="tools", toc=toc)
+                description="Proof methods and runnable utilities with sample data, command output, guarantees and limits.",
+                canonical=f"{base}tools/", current="tools", toc=toc,
+                head_extra=['<script src="../assets/copy.js" defer></script>'])
 
 
 # ---- docs/tools.md --------------------------------------------------------
@@ -1001,6 +1015,10 @@ def tools_markdown(results):
         out.append(f"### {u['name']}\n")
         out.append(f"{u['question']}\n")
         out.append(f"```sh\n{u['command']}\n```\n")
+        if u.get("fixture"):
+            out.append(f"[Sample input](../{u['fixture']})\n")
+        out.append(f"Selected output (… marks omitted lines)\n\n```text\n{u['stdout']}\n```\n")
+        out.append(f"- **Resources.** {md_text(u['cost'])}")
         out.append(f"- **Input.** {md_text(u['input'])}")
         out.append(f"- **It reports.** {md_text(u['reports'])}")
         out.append(f"- **Guarantee.** {md_text(u['guarantee'])}")

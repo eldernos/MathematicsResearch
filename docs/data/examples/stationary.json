@@ -1,0 +1,10 @@
+{
+  "radix": 2,
+  "width": 2,
+  "bounds": [{"word": "01", "lower": "1/4"}],
+  "law": {"00": "1/2", "01": "1/4", "10": "1/4"},
+  "claim": {
+    "type": "minimum", "word": "10", "value": "1/4",
+    "equalities": [0, 1], "inequalities": [1]
+  }
+}
