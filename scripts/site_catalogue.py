@@ -1,0 +1,501 @@
+"""Static result, declaration, constant and search pages for the research site."""
+
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+
+from catalogue_math import render_formula
+import portal
+import site_glossary
+import site_theme as theme
+from site_theme import esc, ev, link, md_inline, repo_link
+
+
+OBJECTIVES = {
+    "normality": "Establish normality",
+    "nonnormality": "Establish nonnormality",
+    "distribution": "Quantify digit distributions",
+    "limitations": "Establish rigorous mathematical limitations",
+}
+KINDS = {
+    "result": "Registered result", "declaration": "Lean declaration", "paper": "Paper edition",
+    "constant": "Constant", "concept": "Concept", "method": "Proof mechanism",
+    "utility": "Utility", "problem": "Problem", "lesson": "Worked example", "objective": "Objective",
+}
+CONSTANTS = {
+    "pi": ("BC-08", "π", ["pi", "circle constant"], ("GF-524", "GF-530")),
+    "log-2": ("BC-09", "log 2", ["ln 2", "log(2)", "log2", "natural logarithm of 2"],
+              ("GF-524", "GF-530", "GF-477", "LS-01")),
+    "sqrt-2": ("BC-01", "√2", ["sqrt 2", "sqrt(2)", "square root of 2"], ("GF-512", "GF-513")),
+    "phi": ("BC-04", "φ", ["phi", "golden ratio"], ("GF-512", "GF-513")),
+    "e": ("BC-16", "e", ["exp(1)", "Euler's number", "normality of e"], ("GF-482",)),
+}
+CONSTANT_PATTERNS = {
+    "pi": r"(?<!\w)(?:π|circle constant)(?!\w)",
+    "log-2": r"\b(?:log|ln)\s*\(?\s*2\b",
+    "sqrt-2": r"(?:√\s*2|\bsqrt\s*\(?\s*2)(?!\d)",
+    "phi": r"(?<!\w)(?:φ|golden ratio)(?!\w)",
+    "e": r"\b(?:exp\(1\)|euler.s (?:number|constant e)|euler.s e)\b|\bexp\(1\)",
+}
+EVIDENCE = dict(theme.EVIDENCE, pending="Formalization in progress", withdrawn="Withdrawn")
+MARKDOWN_LINK = re.compile(r"\[([^\[\]\n]+)\]\(([^\s()]+)\)")
+
+
+def result_path(rid):
+    return f"results/{rid.lower()}/index.html"
+
+
+def declaration_anchor(name):
+    return f"decl-{name}"
+
+
+def declaration_path(name):
+    return f"declarations/index.html#{declaration_anchor(name)}"
+
+
+def source_declaration(entry):
+    return repo_link(f'{entry["file"]}#L{entry["line"]}', entry["name"])
+
+
+def public_text(value):
+    """Use public wording for incidental infrastructure in registry prose."""
+    value = str(value)
+    if not site_glossary.public_leaks(value):
+        return value
+    value = re.sub(r"\bhail\b(?![- ]verification[- ]gate| execution receipts)",
+                   "Linux verification", value, flags=re.I)
+    return re.sub(r"[\w./-]+\.sqlite3?\b", "verification database", value, flags=re.I)
+
+
+def plain(value):
+    value = MARKDOWN_LINK.sub(r"\1", public_text(value))
+    value = re.sub(r"</?(?:sub|sup)>|```math|`|\*\*", "", value)
+    return " ".join(value.split())
+
+
+def prose(value, depth=2, known_ids=()):
+    """Render the registry's Markdown subset with escaped text and trusted links."""
+    def inline(text):
+        def literal(part):
+            out = md_inline(part, ids=False)
+            out = re.sub(r"\*\*([^*\n]+)\*\*", r"<strong>\1</strong>", out)
+            return re.sub(portal.ID_RE, lambda m: link("../" * depth + result_path(m[0]), m[0])
+                          if m[0] in known_ids else m[0], out)
+
+        items = []
+        cursor = 0
+        for match in re.finditer(r"`[^`\n]+`|\$[^$\n]+\$|" + MARKDOWN_LINK.pattern, text):
+            items.append(literal(text[cursor:match.start()]))
+            value = match[0]
+            if value.startswith("`"):
+                items.append(f"<code>{esc(value[1:-1])}</code>")
+            elif value.startswith("$"):
+                items.append(render_formula(value[1:-1], display=False))
+            elif match[2].startswith("https://") and not site_glossary.public_leaks(match[2]):
+                items.append(link(match[2], match[1]))
+            else:
+                items.append(literal(match[1]))
+            cursor = match.end()
+        items.append(literal(text[cursor:]))
+        return "".join(items)
+
+    parts = re.split(r"(?m)^```math\s*\n(.*?)^```[ \t]*$", public_text(value), flags=re.S)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2:
+            out.append(render_formula(part.strip()))
+            continue
+        for para in re.split(r"\n\s*\n", part.strip()):
+            lines = para.splitlines()
+            if lines and all(row.startswith("- ") for row in lines):
+                out.append("<ul>" + "".join(f"<li>{inline(row[2:])}</li>" for row in lines) + "</ul>")
+            elif para:
+                out.append(f'<p>{inline(" ".join(lines))}</p>')
+    return "\n".join(out)
+
+
+def as_list(value):
+    return [value] if isinstance(value, str) else (value or [])
+
+
+def source_items(paths):
+    items = []
+    for path in paths:
+        if site_glossary.public_leaks(path):
+            continue
+        local = path.partition("#")[0]
+        if not local or local.startswith("/") or ".." in Path(local).parts:
+            continue
+        if (portal.ROOT / local).is_file():
+            items.append(repo_link(path, portal.nice_name(path)))
+        elif path.startswith("https://"):
+            items.append(link(path, path))
+        else:
+            items.append(md_inline(public_text(path), ids=False))
+    return items
+
+
+def html_list(items):
+    items = list(items)
+    return "<ul>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>" if items else ""
+
+
+def section(title, items):
+    return f"<h2>{title}</h2>{html_list(items)}" if items else ""
+
+
+def publish_page(base, path, title, body, current=None):
+    return theme.page(f"{title} · {theme.SITE_TITLE}", body, depth=path.count("/"), description=title,
+                      canonical=base + path.removesuffix("index.html"), current=current)
+
+
+def cross_references(results, glossary, tools, problems):
+    links = defaultdict(list)
+    for result in results:
+        rid = result["id"]
+        for key, label in (("related", "Related result"), ("supersedes", "Earlier result")):
+            for other in result.get(key, []):
+                if portal.ID_RE.fullmatch(other):
+                    links[rid].append((result_path(other), f"{label} {other}"))
+                    reverse = "Later result" if key == "supersedes" else label
+                    links[other].append((result_path(rid), f"{reverse} {rid}"))
+    for term in glossary.get("term", []):
+        for rid in term.get("results", []):
+            links[rid].append((f'glossary/index.html#term-{term["slug"]}', plain(term["term"])))
+    for tool in tools.get("utility", []):
+        for rid in tool.get("related", []):
+            links[rid].append((f'tools/index.html#tool-{tool["id"]}', tool["name"]))
+    for method in tools.get("mechanism", []):
+        for rid in method.get("results", []) + method.get("barriers", []):
+            links[rid].append((f'tools/index.html#{method["id"]}', method["name"]))
+    for problem in problems.get("problem", []):
+        for rid in problem.get("registry_ids", []):
+            links[rid].append((f'open-problems/index.html#{problem["id"].lower()}', problem["title"]))
+    for slug, (_, name, _, ids) in CONSTANTS.items():
+        for rid in ids:
+            links[rid].append((f"constants/{slug}/index.html", name))
+    return links
+
+
+def result_detail(result, base, manifest, papers, related, feature, known_ids):
+    rid = result["id"]
+    title = f'{rid} · {public_text(result["title"])}'
+    family = rid.split("-")[0].lower()
+    path = result_path(rid)
+    status = result["status"]
+    label = ev(status) if status in theme.EVIDENCE else esc(EVIDENCE[status])
+    body = f'<p><a href="../../catalogue/index.html#{family}">Browse this result family</a></p>'
+    body += f'<h1>{esc(title)}</h1>{feature}<p>{label}</p>'
+    body += f'<h2 id="statement">Registry statement</h2>{prose(result["statement"], known_ids=known_ids)}'
+    body += f'<h2 id="scope">Scope</h2>{prose(result["scope"], known_ids=known_ids)}'
+
+    declarations = []
+    for name in result.get("lean", []):
+        entry = manifest[name]
+        declarations.append(f'{source_declaration(entry)} · {link("../../" + declaration_path(name), "Directory entry")}')
+    proofs = source_items(result.get("proof", []))
+    inputs = [prose(value) for value in as_list(result.get("inputs"))]
+    computations = source_items(as_list(result.get("computation")))
+    body += section("Human-readable proofs", proofs)
+    body += section("Lean declarations", declarations)
+    body += section("External input", inputs)
+    body += section("Finite certificate or computation", computations)
+
+    paper = portal.paper_of(rid, papers)
+    if paper:
+        path_to_paper = f'../../papers/{portal.dir_name(paper["dir"])}/index.html'
+        body += section("Manuscript", [link(path_to_paper, f'{paper["title"]} · {paper["version"]}')])
+    related_items = [link("../../" + target, public_text(text)) for target, text in sorted(set(related))]
+    body += section("Related results, definitions, methods and questions", related_items)
+    citation = f"{title}. Arithmetic Digit Distributions. {base}{path}"
+    body += (f'<h2 id="cite">Cite this result</h2><p>{repo_link(f"docs/results.md#{rid.lower()}", "Source registry entry")}</p>'
+             f'<pre><code>{esc(citation)}</code></pre>')
+    return publish_page(base, path, title, body, "results")
+
+
+def static_catalogue(results, base, records):
+    family = defaultdict(list)
+    topic = defaultdict(list)
+    alpha = defaultdict(list)
+    for r in results:
+        family[r["id"].split("-")[0]].append(r)
+        topic[r["topic"]].append(r)
+        letter = r["title"][0].upper()
+        alpha[letter if letter.isascii() and letter.isalpha() else "0–9 and symbols"].append(r)
+
+    def rows(group):
+        return html_list(link("../" + result_path(r["id"]), f'{r["id"]} · {public_text(r["title"])}')
+                         for r in group)
+
+    body = '<h1>Result catalogue</h1><p>Browse registered results by family, topic or title.</p>'
+    body += ('<p><a href="#families">Families</a> · <a href="#topics">Topics</a> · <a href="#titles">A–Z</a> · '
+             '<a href="#papers">Paper editions</a> · <a href="../declarations/index.html">Lean declarations</a></p>')
+    body += '<h2 id="families">Families</h2>' + html_list(
+        link(f"#{key.lower()}", f"{key} · {label} ({len(family[key])})")
+        for key, (label, _) in portal.FAMILIES.items() if family[key])
+    for key, items in family.items():
+        body += f'<h3 id="{key.lower()}">{key} · {esc(portal.FAMILIES[key][0])}</h3>{rows(items)}'
+
+    body += '<h2 id="topics">Topics</h2>' + html_list(
+        link(f"#topic-{key}", portal.TOPICS[key]) for key in portal.TOPICS if topic[key])
+    for key, items in topic.items():
+        body += f'<h3 id="topic-{key}">{esc(portal.TOPICS[key])}</h3>{rows(items)}'
+
+    body += '<h2 id="titles">A–Z by result title</h2>' + html_list(
+        link("#title-" + (letter.lower() if len(letter) == 1 else "symbols"), letter) for letter in sorted(alpha))
+    for letter, items in sorted(alpha.items()):
+        anchor = letter.lower() if len(letter) == 1 else "symbols"
+        body += f'<h3 id="title-{anchor}">{esc(letter)}</h3>{rows(sorted(items, key=lambda r: r["title"].casefold()))}'
+
+    body += '<h2 id="papers">Paper editions</h2>' + html_list(
+        link(record_url(record, "../"), f'{record["id"]} · {record["title"]}')
+        for record in records if record["type"] == "paper")
+    return publish_page(base, "catalogue/index.html", "Result catalogue", body, "results")
+
+
+def declaration_directory(entries, results, base):
+    modules = defaultdict(list)
+    for entry in entries:
+        modules[entry["module"]].append(entry)
+    registered = defaultdict(list)
+    for result in results:
+        for name in result.get("lean", []):
+            registered[name].append(result["id"])
+    topics = portal.load_topics()
+    body = f'<h1>Lean declaration directory</h1><p>{len(entries):,} declarations by topic and source module.</p>'
+    body += html_list(link(f"#topic-{key}", topic["title"]) for key, topic in topics.items())
+    used = set()
+
+    def module_section(module):
+        used.add(module)
+        rows = []
+        for entry in sorted(modules[module], key=lambda e: (e["line"], e["name"])):
+            name = entry["name"]
+            ids = " · ".join(link("../" + result_path(rid), rid) for rid in registered[name])
+            rows.append(f'<li id="{esc(declaration_anchor(name))}"><code>{source_declaration(entry)}</code>'
+                        + (f" · {ids}" if ids else "") + "</li>")
+        return (f'<h3 id="module-{esc(module)}">{esc(module)}</h3>\n<ul>' + "\n".join(rows) + "</ul>")
+
+    for key, topic in topics.items():
+        topic_modules = sorted(set(topic["modules"]) & modules.keys(), key=str.casefold)
+        if not topic_modules:
+            # Older topic maps use module paths relative to NormalityChecker/.
+            topic_modules = sorted({"NormalityChecker." + m.replace("/", ".") for m in topic["modules"]}
+                                   & modules.keys(), key=str.casefold)
+        body += f'<h2 id="topic-{esc(key)}">{esc(topic["title"])}</h2>'
+        body += html_list(link(f"#module-{module}", module) for module in topic_modules)
+        body += "".join(module_section(module) for module in topic_modules if module not in used)
+    other = sorted(modules.keys() - used, key=str.casefold)
+    if other:
+        body += '<h2 id="other-modules">Other modules</h2>' + "".join(module_section(m) for m in other)
+    return publish_page(base, "declarations/index.html", "Lean declaration directory", body, "results")
+
+
+def record_url(record, prefix):
+    url = record["url"]
+    return url if url.startswith("https://") else prefix + url
+
+
+def objective_tags(text, topic):
+    checks = {
+        "normality": r"\b(?:normality|normal|uniformity|equidistribution)\b",
+        "nonnormality": r"\b(?:nonnormal\w*|non-normal\w*|frequency bias|translation kernel)\b",
+        "distribution": r"\b(?:discrepanc\w*|frequenc\w*|digit counts?|word coverage)\b",
+        "limitations": r"\b(?:barriers?|limitations?|obstructions?|counterexamples?|impossibility|undecidab\w*)\b",
+    }
+    selected = [key for key, pattern in checks.items() if re.search(pattern, text, re.I)]
+    implied = {"discrepancy": "distribution", "coverage": "distribution", "counterexamples": "limitations"}.get(topic)
+    if implied and implied not in selected:
+        selected.append(implied)
+    return selected
+
+
+def radix_tags(title):
+    tags = set(re.findall(r"\b(?:base|radix)[ -](\d+)\b", title, re.I))
+    for word, radix in (("binary", "2"), ("ternary", "3"), ("decimal", "10"), ("hexadecimal", "16")):
+        if re.search(rf"\b{word}\b", title, re.I):
+            tags.add(radix)
+    if re.search(r"\b(?:every|each|all)[ -](?:fixed |integer )?(?:bases?|radices|radix)\b", title, re.I):
+        tags.add("all")
+    return sorted(tags)
+
+
+def search_data(results, papers, entries, glossary, tools, problems, benchmarks):
+    records, full_text = [], {}
+
+    def add(kind, key, title, url, *, aliases=(), summary="", heavy="", **fields):
+        uid = f"{kind}:{key}"
+        safe_aliases = list(dict.fromkeys(plain(s) for s in aliases if s and not site_glossary.public_leaks(s)))
+        records.append(dict(key=uid, id=key, type=kind, title=plain(title), url=url, aliases=safe_aliases,
+                            summary=plain(summary)[:360], **fields))
+        if heavy:
+            full_text[uid] = plain(heavy)
+
+    related = defaultdict(list)
+    by_constant = defaultdict(list)
+    for slug, (bench, _, _, ids) in CONSTANTS.items():
+        for rid in list(ids) + benchmarks[bench]["registry_ids"]:
+            by_constant[rid].append(slug)
+
+    for r in results:
+        rid, title, topic = r["id"], r["title"], r["topic"]
+        names = r.get("lean", [])
+        for name in names:
+            related[name].append(rid)
+        aliases = [item for name in names for item in (name, name.rsplit(".", 1)[-1])]
+        if rid == "GF-87":
+            aliases.extend(["frontier", "convergence frontier"])
+        tags = set(by_constant[rid]) | {key for key, pattern in CONSTANT_PATTERNS.items() if re.search(pattern, title, re.I)}
+        add("result", rid, title, result_path(rid), aliases=aliases, summary=r["scope"],
+            heavy=f'{r["statement"]} {r["scope"]}', family=rid.split("-")[0], topic=topic, constants=sorted(tags),
+            objective=objective_tags(title, topic), evidence=r["status"], radix=radix_tags(title))
+
+    for e in entries:
+        name = e["name"]
+        add("declaration", name, name, declaration_path(name),
+            aliases=[e["label"], name.removeprefix("NormalityChecker.")], heavy=public_text(e.get("doc", "")),
+            related=related[name])
+
+    for p in sorted(papers, key=lambda p: (p["number"], p.get("version", ""))):
+        title = p["title"]
+        number = p["number"]
+        edition = p.get("version", "")
+        if number == "S":
+            add("paper", "S", title, "papers/s/index.html", aliases=["Paper S", "pi discrepancy", "log 2 discrepancy"],
+                summary="Public preprint on the discrepancy gap for π and log 2 in each fixed radix.",
+                constants=["pi", "log-2"], objective=["distribution"], radix=["all"])
+            continue
+        if p["current"]:
+            url = f'papers/{portal.dir_name(p["dir"])}/index.html'
+        else:
+            url = f'{theme.REPO}/blob/{p["release"]}/{p["dir"]}/paper.pdf'
+        label = f"Paper {number}"
+        add("paper", f"{label} · {edition}", title, url, aliases=[label, *p.get("keywords", [])],
+            summary="Current manuscript edition" if p["current"] else "Superseded manuscript edition · tagged PDF",
+            heavy=p.get("abstract", ""), objective=objective_tags(title, ""))
+
+    for slug, (bid, name, aliases, _) in CONSTANTS.items():
+        add("constant", bid, name, f"constants/{slug}/index.html", aliases=aliases,
+            summary=f'Full normality: {benchmarks[bid]["full_normality"]}.', constants=[slug],
+            objective=list(OBJECTIVES), evidence="open")
+    focused_ids = {spec[0] for spec in CONSTANTS.values()}
+    for bid, bench in benchmarks.items():
+        if bid not in focused_ids:
+            add("constant", bid, bench["name"], "progress/index.html#roster", aliases=[bench["formula"]],
+                summary=f'Full normality: {bench["full_normality"]}.')
+
+    for term in glossary.get("term", []):
+        slug = term["slug"]
+        aliases = term.get("aliases", []) + as_list(term.get("notation"))
+        if slug == "discrepancy":
+            aliases += ["D⁺", "D^+", "D⁻", "D^-", "D_N"]
+        heavy = " ".join(term.get(k, "") for k in ("definition", "example", "distinction"))
+        add("concept", slug, term["term"], f"glossary/index.html#term-{slug}", aliases=aliases,
+            summary=term["short"], heavy=heavy)
+    for collection, kind, field, prefix in (("utility", "utility", "question", "tool-"),
+                                            ("mechanism", "method", "problem", "")):
+        for item in tools.get(collection, []):
+            add(kind, item["id"], item["name"], f'tools/index.html#{prefix}{item["id"]}',
+                aliases=[item.get("command", "")], summary=item[field],
+                heavy=" ".join(item.get(k, "") for k in ("guarantee", "example", "example_result")))
+    for problem in problems.get("problem", []):
+        pid = problem["id"]
+        add("problem", pid, problem["title"], f"open-problems/index.html#{pid.lower()}",
+            aliases=problem.get("tracker_ids", []), summary=problem["project_status"],
+            heavy=" ".join(problem.get(k, "") for k in ("statement", "open_part")))
+    for key, title in OBJECTIVES.items():
+        add("objective", key, title, f"learn/index.html#{key}", objective=[key])
+    add("lesson", "binary-word-example", "Disjunctivity, word frequencies and the eight-digit example",
+        "learn/index.html#words", aliases=["disjunctive", "00101101", "overlapping words"],
+        summary="The binary prefix has four zeros and four ones. The word 101 occurs twice among six triples.",
+        objective=["normality", "distribution"], radix=["2"])
+    return records, full_text
+
+
+def search_page(base):
+    def select(name, label, options):
+        choices = ''.join(f'<option value="{esc(key)}">{esc(value)}</option>' for key, value in options.items())
+        return (f'<div><label for="search-{name}">{label}</label><select name="{name}" id="search-{name}">'
+                f'<option value="">Any</option>{choices}</select></div>')
+
+    filters = [select("type", "Type", KINDS), select("objective", "Related objective", OBJECTIVES),
+               select("constant", "Constant", {key: spec[1] for key, spec in CONSTANTS.items()}),
+               select("family", "Result family", {key: key for key in portal.FAMILIES}),
+               select("radix", "Radix", {"2": "2", "3": "3", "4": "4", "5": "5", "8": "8", "10": "10",
+                                         "16": "16", "all": "All integer radices"}),
+               select("evidence", "Evidence", EVIDENCE)]
+    body = f'''<h1>Search the research site</h1>
+<p>Search by permanent ID, theorem name, mathematical term or paper title.</p>
+<form action="index.html" method="get" id="site-search" class="gloss-controls" role="search" hidden>
+<div><label for="search-q">Search terms</label><input id="search-q" name="q" type="search" maxlength="240"></div>
+{"".join(filters)}
+<div><button type="submit">Search</button> <a href="index.html" id="search-reset">Clear search</a></div>
+</form>
+<p id="search-status" role="status" aria-live="polite"></p>
+<ol id="search-results" aria-label="Search results"></ol>
+<button id="search-more" type="button" hidden>Show more results</button>
+<noscript><p>The search box uses JavaScript. These directories contain the complete source listings.</p></noscript>
+<h2>Browse without search</h2>
+<ul><li><a href="../catalogue/index.html">Registered results by family, topic and title</a></li>
+<li><a href="../declarations/index.html">Lean declarations by module</a></li>
+<li><a href="../catalogue/index.html#papers">Paper editions</a></li>
+<li><a href="../progress/index.html#roster">Constant roster</a></li>
+<li><a href="../learn/index.html">Concepts and worked examples</a></li>
+<li><a href="../glossary/index.html">Glossary</a></li>
+<li><a href="../tools/index.html#find">Proof mechanisms and utilities</a></li>
+<li><a href="../open-problems/index.html#problems">Open-problem registry</a></li></ul>
+'''
+    return theme.page(f"Search · {theme.SITE_TITLE}", body, depth=1, description="Search results and Lean declarations",
+                      canonical=f"{base}search/", current="search",
+                      head_extra=('<script src="../assets/search.js" defer></script>',))
+
+
+def catalogue_pages(results, papers, base, glossary, tools, problems, features):
+    """Return generated pages and versioned search assets keyed by site-relative paths."""
+    from site_learning import constant_page, learn_page
+
+    base = base.rstrip("/") + "/"
+    manifest, entries = portal.load_manifest()
+    if not results or not entries or not papers:
+        raise ValueError("The catalogue requires results, declarations and papers")
+    if len(manifest) != len(entries):
+        raise ValueError("Duplicate declaration names in the manifest")
+    known_ids = {r["id"] for r in results}
+    if len(known_ids) != len(results):
+        raise ValueError("Duplicate IDs in the result registry")
+    missing = {name for r in results for name in r.get("lean", []) if name not in manifest}
+    if missing:
+        raise ValueError(f"Missing catalogue declarations: {', '.join(sorted(missing))}")
+    cited = set(features) | {rid for _, _, _, ids in CONSTANTS.values() for rid in ids}
+    if cited - known_ids:
+        raise ValueError(f"Unknown catalogue result IDs: {', '.join(sorted(cited - known_ids))}")
+
+    papers = list(papers)
+    if not any(p["number"] == "S" for p in papers):
+        papers.append(dict(number="S", title="Radix discrepancy gap for π and log 2", families=[],
+                           version="", dir="papers/s", current=True))
+    if len({(p["number"], p.get("version", "")) for p in papers}) != len(papers):
+        raise ValueError("Duplicate paper edition in the catalogue")
+    benchmarks = {b["id"]: b for b in portal.load_benchmarks()[0]["constant"]}
+    records, full_text = search_data(results, papers, entries, glossary, tools, problems, benchmarks)
+    if len({record["key"] for record in records}) != len(records):
+        raise ValueError("Duplicate key in the search index")
+    links = cross_references(results, glossary, tools, problems)
+    pages = {result_path(r["id"]): result_detail(r, base, manifest, papers, links[r["id"]],
+                                                features.get(r["id"], ""), known_ids) for r in results}
+    for slug, (bid, name, _, ids) in CONSTANTS.items():
+        path = f"constants/{slug}/index.html"
+        pages[path] = constant_page(base, path, slug, name, benchmarks[bid], ids, manifest)
+    pages.update({
+        "catalogue/index.html": static_catalogue(results, base, records),
+        "declarations/index.html": declaration_directory(entries, results, base),
+        "search/index.html": search_page(base),
+        "learn/index.html": learn_page(base),
+        "assets/search-v1.json": json.dumps({"schema": 1, "kinds": KINDS, "evidence": EVIDENCE, "records": records},
+                                            ensure_ascii=False, separators=(",", ":")) + "\n",
+        "assets/search-text-v1.json": json.dumps({"schema": 1, "text": full_text}, ensure_ascii=False,
+                                                separators=(",", ":")) + "\n",
+        "assets/search.js": Path(__file__).with_name("search.js").read_text(encoding="utf-8"),
+    })
+    return pages
