@@ -2,12 +2,22 @@
 
 [Unreleased manuscript candidates and current scope notes](CANDIDATES.md)
 
+**December 2026 alphaXiv publications** (12 December 2026, AI Track, manual owner web-form submissions; screening on alphaXiv is not peer review, and cross-model review is not independent human peer review; see [alphaxiv-records.toml](alphaxiv-records.toml)):
+
+| | Manuscript | Version | Directory | alphaXiv | Status |
+| --- | --- | --- | --- | --- | --- |
+| P | Lower bounds for the number of ones in binary expansions of quadratic irrationals | 1.0 | [candidate-p-quadratic-binary-ones-short-v1](candidate-p-quadratic-binary-ones-short-v1) | [published](https://www.alphaxiv.org/abs/2612.quadratic-binary-ones) | Published (`v1`, CC BY 4.0) |
+| I | Polynomial Images of Stoneham Numbers | 3.0 | [01-stoneham-polynomials-v3](01-stoneham-polynomials-v3) | [published (`v2`)](https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers) | Published (`v2`, CC BY 4.0; updates v2.0) |
+| S | A sharp lower bound for the gap from maximal discrepancy of radix orbits, with applications to π and log 2 | 1.0 | [candidate-s-radix-discrepancy-gap-v1](candidate-s-radix-discrepancy-gap-v1) | [published](https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap) | Published (`v1`) |
+| VII | Synthetic Arithmetic Expansions and Prescribed Discrepancy | 2.0 | [07-synthetic-expansions-v2](07-synthetic-expansions-v2) | held (`v1` live) | Held for independent human review (Gate G3) |
+| O | Exact Binary Word Coverage and Maximal Discrepancy for Euler's Cube | 1.0 | [candidate-o-euler-cube-coverage-v1](candidate-o-euler-cube-coverage-v1) | held | Held for independent human review & priority check |
+
 **Release [`manuscripts-v2.0.0`](https://github.com/eldernos/MathematicsResearch/releases/tag/manuscripts-v2.0.0)**, published 26 November 2026. The author of every manuscript in it is Christopher Anderson, Independent Researcher ([alphaXiv profile](https://www.alphaxiv.org/@christopher-anderson)). The v1.0.0 and v1.1.0 files carry no author line and are unchanged. All are preprint drafts. Each has been checked by independent AI reviewers from a different provider than its writer, which is not independent human peer review.
 
 | | Manuscript | Version | Directory | alphaXiv |
 | --- | --- | --- | --- | --- |
 | VI | Disjunctive but Nonnormal Multiplicative Lambert Series | 1.0 | [06-multiplicative-lambert](06-multiplicative-lambert) | [published](https://www.alphaxiv.org/abs/2611.disjunctive-nonnormal-multiplicative-lambert-series) |
-| I | Polynomial Images of Stoneham Numbers | 2.0 | [01-stoneham-polynomials-v2](01-stoneham-polynomials-v2) | [published](https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers) |
+| I | Polynomial Images of Stoneham Numbers | 2.0 | [01-stoneham-polynomials-v2](01-stoneham-polynomials-v2) | [published (`v1`; updated to v3.0)](https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers) |
 | VII | Synthetic Arithmetic Expansions and Prescribed Discrepancy | 1.0 | [07-synthetic-expansions](07-synthetic-expansions) | [published](https://www.alphaxiv.org/abs/2611.synthetic-arithmetic-expansions-prescribed-discrepancy) |
 | X | The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations | 1.0 | [10-discrepancy-arithmetic](10-discrepancy-arithmetic) | [published](https://www.alphaxiv.org/abs/2611.arithmetic-of-extreme-discrepancy) |
 | VIII | Exceptional Orbits and Discrepancy of Stoneham Products | 1.0 | [08-stoneham-product-orbits](08-stoneham-product-orbits) | second batch |

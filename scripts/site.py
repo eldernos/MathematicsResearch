@@ -328,7 +328,9 @@ def manuscript_page(p, by_dir, base, strict):
             if item["alphaxiv"] == record and item["id"] in platform:
                 info = platform[item["id"]]
                 posted = next(v for v in item["versions"] if "papers/" + v["dir"] == d)
-                parts.append(f'<p class="small">Posted {posted["published"]} · platform {info["version"]} · '
+                pver = posted.get("platform_version", info["version"])
+                latest = f' (latest on alphaXiv: {info["version"]})' if info["version"] != pver else ""
+                parts.append(f'<p class="small">Posted {posted["published"]} · platform {esc(pver)}{esc(latest)} · '
                              f'{esc(info["license"])} on alphaXiv · project {esc(posted["version"])} · '
                              f'{link(REPO + "/tree/" + tag, "release source")}</p>')
     parts.append("<h2>Abstract</h2>")
@@ -446,19 +448,40 @@ def index_page(papers, base, results=None, figure=None):
 def papers_page(papers, base):
     """The manuscript index: current manuscripts, release records, candidates and how the work was done."""
     current = sorted((p for p in papers if p["current"]), key=portal.paper_key)
-    s, _, _ = site_postings.records()
-    rows, public = [], []
+    s, ledger, platform = site_postings.records()
+    rows, public, listed_ids = [], [], set()
     for p in current:
         ax = alphaxiv_record(p.get("metadata"))
         if ax:
+            mid = str((p.get("metadata") or {}).get("id") or "")
+            listed_ids.add(mid)
+            extra = ""
+            if mid in platform and any(r["id"] == mid and len(r["versions"]) > 1 for r in ledger):
+                latest_v = next(r["versions"][-1] for r in ledger if r["id"] == mid)
+                extra = f' (updated to {esc(latest_v["version"])} on alphaXiv)'
             public.append(f'<li><div class="name">{esc(p["number"])} · {link(slug(p)+"/index.html",p["title"])}</div>'
-                          f'<div class="what">{link(ax,"alphaXiv")} · {link(slug(p)+"/paper.pdf","PDF")} · project {esc(p["version"])}</div></li>')
+                          f'<div class="what">{link(ax,"alphaXiv")} · {link(slug(p)+"/paper.pdf","PDF")} · project {esc(p["version"])}{extra}</div></li>')
             continue
         rows.append(f'<tr><th scope="row">{esc(p["number"])}</th>'
                     f'<td class="name" data-label=""><a href="{esc(slug(p))}/index.html">{esc(p["title"])}</a></td>'
                     f'<td data-label="Version">{esc(p["version"])}</td>'
                     f'<td data-label="Status">{esc(portal.paper_label(p))}</td></tr>')
-    if not s.get("incorporated"):
+    for rec in ledger:
+        rid = rec["id"]
+        if rid in listed_ids:
+            continue
+        if rid == s["id"]:
+            public.append(f'<li><div class="name">S · {link("s/index.html",s["title"])}</div>'
+                          f'<div class="what">{link(s["alphaxiv"],"alphaXiv")} · {link(s["alphaxiv"]+".pdf","Public PDF")} · AI Track, {s["published"]}. No repository release.</div></li>')
+        elif rid == "candidate-p-quadratic-binary-ones-short":
+            ver = rec["versions"][-1]
+            meta = portal.read_metadata(portal.ROOT / "papers" / ver["dir"]) or {}
+            title = meta.get("title", rid)
+            lic = platform.get(rid, {}).get("license", "")
+            lic_note = f' · {esc(lic)}' if lic else ""
+            public.append(f'<li><div class="name">P · {link("p/index.html",title)}</div>'
+                          f'<div class="what">{link(rec["alphaxiv"],"alphaXiv")} · {link(rec["alphaxiv"]+".pdf","Public PDF")} · AI Track, {ver["published"]}{lic_note}.</div></li>')
+    if s["id"] not in listed_ids and not s.get("incorporated"):
         public.append(f'<li><div class="name">S · {link("s/index.html",s["title"])}</div>'
                       f'<div class="what">{link(s["alphaxiv"],"alphaXiv")} · {link(s["alphaxiv"]+".pdf","Public PDF")} · AI Track, {s["published"]}. No repository release.</div></li>')
     body = f"""
@@ -666,9 +689,16 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     from site_learn import learn_page
     if missing := FEATURES.keys() - {r["id"] for r in results}:
         raise ValueError(f"Unregistered featured results: {missing}")
-    record, _, _ = site_postings.records()
-    if not record.get("incorporated"):
+    record, ledger, platform = site_postings.records()
+    registered_ids = {str((p.get("metadata") or {}).get("id") or "") for p in papers if p["current"]}
+    if record["id"] not in registered_ids:
         write("papers/s/index.html", site_postings.paper_s(base, record))
+    for rec in ledger:
+        rid = rec["id"]
+        if rid == "candidate-p-quadratic-binary-ones-short" and rid not in registered_ids:
+            meta = portal.read_metadata(portal.ROOT / "papers" / rec["versions"][-1]["dir"])
+            if meta:
+                write("papers/p/index.html", site_postings.paper_p(base, rec, meta, platform.get(rid, {"version": "v1", "license": "CC BY 4.0"})))
     write("learn/index.html", learn_page(base))
     for group in (targets(base), catalogue_pages(results, papers, base, glossary, site_pages.load_tools(), op_data, FEATURES)):
         for path, content in group.items():

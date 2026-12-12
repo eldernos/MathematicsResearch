@@ -67,6 +67,7 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual({r["status"] for r in self.results}, {r["evidence"] for r in self.records if r["type"] == "result"})
         self.assertEqual(self.index["evidence"], EVIDENCE)
         self.assertEqual(len([r for r in self.records if r["url"] == "papers/s/index.html"]), 1)
+        self.assertEqual(len([r for r in self.records if r["url"] == "papers/p/index.html"]), 1)
 
     def test_static_links_and_anchors(self):
         catalogue = self.markup["catalogue/index.html"]
@@ -141,6 +142,7 @@ reached('exact_addition_spectrum', 'declaration:NormalityChecker.AdditionSpectru
 reached('NormalityChecker.AdditionSpectrum.exact_addition_spectrum', 'result:OP-01');
 reached('gf513', 'result:GF-513', 1);
 reached('pi discrepancy', 'paper:S', 4);
+reached('quadratic binary ones', 'paper:P', 4);
 reached('log 2 carry', 'result:GF-477');
 reached('disjunctive', 'concept:disjunctive');
 reached('disjunctive', 'lesson:binary-word-example');
@@ -155,7 +157,7 @@ for (const [left, right] of [['ln 2', 'log(2)'], ['log2', 'log 2'], ['π', 'pi']
 assert.notEqual(normalize('E(4)'), normalize('E*(4)'));
 assert.notEqual(normalize('e'), normalize('Euler product'));
 assert.deepEqual(search('r', {type: 'constant'}), []);
-assert.deepEqual(search('GF-513', {type: 'paper'}), []);
+assert.deepEqual(search('GF-535', {type: 'paper'}), []);
 assert.equal(search('GF-513', {radix: '2', evidence: 'lean'})[0].id, 'GF-513');
 assert.deepEqual(search('<img onerror="alert(1)">'), []);
 assert.equal(searchHref('javascript:alert(1)'), null);

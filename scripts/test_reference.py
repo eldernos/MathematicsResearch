@@ -28,7 +28,10 @@ class ReferenceTests(unittest.TestCase):
     def test_postings(self):
         s, ledger, platform = site_postings.records()
         self.assertEqual({r["id"] for r in ledger}, set(platform))
-        self.assertEqual(set(platform) | {s["number"]}, {"I", "VI", "VII", "X", "S"})
+        self.assertEqual(set(platform), {"I", "VI", "VII", "X",
+                                         "candidate-s-radix-discrepancy-gap",
+                                         "candidate-p-quadratic-binary-ones-short"})
+        self.assertTrue(s.get("incorporated"))
         self.assertNotIn("release", s)
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -40,7 +43,10 @@ class ReferenceTests(unittest.TestCase):
             path.write_text(original + original, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Duplicate"):
                 site_postings.records(root)
-            path.write_text(original + f'\n[[record]]\nid = "{s["id"]}"\nalphaxiv = "{s["alphaxiv"]}"\n'
+            without_s = re.sub(r'\[\[record\]\]\s*\nid = "candidate-s-radix-discrepancy-gap"[\s\S]*?(?=\[\[record\]\]|\Z)', "", original)
+            path.write_text(without_s, encoding="utf-8")
+            self.assertFalse(site_postings.records(root)[0].get("incorporated"))
+            path.write_text(without_s + f'\n[[record]]\nid = "{s["id"]}"\nalphaxiv = "{s["alphaxiv"]}"\n'
                             'versions = [{version = "2.0"}]\n', encoding="utf-8")
             self.assertTrue(site_postings.records(root)[0]["incorporated"])
 

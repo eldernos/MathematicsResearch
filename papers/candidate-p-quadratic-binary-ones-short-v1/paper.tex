@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\input{../common/preamble.tex}
+\input{byline.tex}
+\hypersetup{pdftitle={Lower bounds for the number of ones in binary expansions of quadratic irrationals}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Lower bounds for the number of ones in binary expansions of quadratic irrationals\par}
+\vspace{6pt}
+\makebyline{1.0}{12 December 2026}
+\end{center}
+
+\begin{abstract}
+For the larger root of a monic irreducible integer quadratic with real roots,
+we bound the number of ones in the first $N$ fractional binary places.
+An interval estimate for sums of pairs of occupied positions gives an
+eventual lower bound. Near equality in a second, triangular count would
+force almost all sums to have two representations. We quantify the
+obstruction to this and obtain an unbounded excess over $\sqrt{8N/\pi}$
+infinitely often.
+\end{abstract}
+
+\section{Two bounds}\label{sec:main}
+Let $x'<x$ be the real roots of $X^2-sX+p$, where $s,p\in\Z$ and the
+polynomial is irreducible over $\Q$. Examples are $x=\sqrt2$ and
+$x=\varphi=(1+\sqrt5)/2$. Both roots are irrational. For either root $z$ put
+\[
+ a_j(z)=\lfloor 2^jz\rfloor-2\lfloor 2^{j-1}z\rfloor,\qquad
+ C_1(N;z)=\#\{1\le j\le N:a_j(z)=1\}.
+\]
+Thus $a_j(z)\in\{0,1\}$ and $z=\lfloor z\rfloor+\sum_{j\ge1}a_j(z)2^{-j}$.
+The integer part contributes nothing. Start $n$ of a one-letter word reads
+$a_{n+1}(z)=\lfloor 2\{2^nz\}\rfloor$, so the $N$ starts $0\le n<N$
+give exactly these positions. All cuts $N$ are positive integers.
+
+\begin{maintheorem}[Eventual bound]\label{thm:a}
+For each such $x$, there is an $N_0(x)$ such that for every $N\ge N_0(x)$,
+\[
+ C_1(N;x)>\sqrt{23N/10}.
+\]
+\end{maintheorem}
+\begin{maintheorem}[Growing excess]\label{thm:b}
+For each such $x$ and every $M\ge1$, there is an $N\ge M$ such that
+\[
+ C_1(N;x)>\sqrt{8N/\pi}+N^{1/10}/480.
+\]
+\end{maintheorem}
+
+The guaranteed addition $N^{1/10}/480$ tends to infinity, while its ratio to $\sqrt N$ is
+$N^{-2/5}/480\to0$. Theorem~B leaves open a larger lower bound for the
+limit superior of $C_1(N;x)/\sqrt N$. Even for the two examples, positive
+lower density, existence of a density and simple normality (density $1/2$)
+remain open.
+
+The two proofs start from the same question. How many ordered pairs of
+ones have positions summing to a given integer? The quadratic equation
+forces an average of at least two up to a small error when ones are
+sparse. For Theorem~A we use the distribution of sums on each interval.
+For Theorem~B we show that if the pairs come too close to this average
+in total, then fluctuations in individual columns force a contradiction.
+Only Theorem~A uses a finite certificate.
+
+\clearpage
+
+\section{Earlier bounds}\label{sec:prior}
+For $\sqrt2$, Vandehey \cite[Theorems 1 and 2]{van} obtained lower bounds
+$\sqrt2$ for the limit inferior and $2/\sqrt{2\sqrt2-1}$ for the limit
+superior of $C_1(N;\sqrt2)/\sqrt N$. His 2017 preprint, Remark~7.1
+(Remark~1 on p.~6 in print), suggests $\sqrt{8/\pi}$ for the latter,
+without giving the proof. Slide~11 of his May 2021 talk \cite{slides}
+marks the eventual asymptotic coefficient $\sqrt{2.119}$ as unpublished
+and tentative. Theorem~A gives $\sqrt{2.3}$.
+
+For square-free integers $d>1$, Dubickas \cite[Theorem 3, p.~348]{dub}
+proves $D(\sqrt d,L)>\sqrt{2L}-2$ above an effective threshold and
+$\limsup D(\sqrt d,L)/\sqrt L\ge\sqrt{8/\pi}$. His $L$ digits start
+at the leading one, $d_0$ \cite[eqs.~(24), (29)]{dub}. If
+$m=\lfloor\sqrt d\rfloor$, $\ell=1+\lfloor\log_2 m\rfloor$ and $w(m)$ is
+the number of ones in the integer $m$, then
+\[
+ C_1(N;\sqrt d)=D(\sqrt d,N+\ell)-w(m)>
+ \sqrt{2(N+\ell)}-2-w(m)
+\]
+eventually. This preserves the limit superior. For $\sqrt2$ one has
+$\ell=w(m)=1$. The radical theorem does not cover $\varphi$.
+Dubickas's general pair inequality does recover the leading limit superior
+bound throughout our family once the carry estimate below is available.
+A limit superior can be approached entirely from below. Theorem~B gives a
+positive excess on an explicit growing scale.
+
+For context, Bailey, Borwein, Crandall and Pomerance
+\cite[Theorem~7.1]{bbcp} give order $N^{1/D}$ as a lower bound for ones
+in degree $D$. Applying their general formula to $1+\{x\}\in(1,2)$ gives
+any coefficient below $1/\sqrt2$ in degree two here. The integer shift
+keeps the polynomial monic and the fractional bits unchanged.
+Rivoal's class S \cite[Corollary~2(i), p.~98]{riv} applies to
+$y=\{x\}$ by the sign pattern proved below and yields lower-limit
+coefficient $1$. Adamczewski and Faverjon \cite[Th\'eor\`eme~1]{af}
+give the effective coefficient $\sqrt{1-\epsilon}/2$ for
+$0<\epsilon\le1/2$ here. Bugeaud \cite[Theorem~8.5 and p.~177]{bug}
+gives $1/\sqrt6$ effectively, and $1-\epsilon$ for every
+$0<\epsilon<1$ using Ridout's theorem, without an explicit threshold.
+
+In binary the digit sum equals the one-count. The number of changes
+inside the prefix is at most twice that count, since each change touches
+a one. Kaneko's change estimates \cite[Theorem~1.1]{kan10},
+\cite[Theorem~2.1]{kan12} require in binary an odd prime, respectively
+an odd integer greater than one, dividing all nonconstant coefficients
+and missing the constant. A leading coefficient of one precludes both.
+His Theorem~2.2 in \cite{kan12} counts $00$ and $11$ together.
+None of these comparisons is needed in the proofs.
+
+\section{From carries to pairs}\label{sec:pairs}
+Write $a=\lfloor x\rfloor$ and $y=x-a$. By Vi\`ete's identities,
+$x+x'=s$ and $xx'=p$. The positive nonsquare $\Delta=s^2-4p$ is
+$0$ or $1$ modulo $4$, hence at least $5$. Therefore
+\[
+ y^2+By=C,\quad B=2a-s=\sqrt\Delta-2y>0,\quad
+ C=sa-a^2-p=y(y+B)>0 .
+\]
+In particular $B,C$ are positive integers, also when $x<0$.
+The pairs $(\sqrt2,-\sqrt2)$ and $(\varphi,1-\varphi)$ are in decreasing
+order, with sums $0,1$, products $-2,-1$ and discriminants $8,5$,
+respectively. Indeed $\varphi^2=\varphi+1$. Thus both polynomials are
+irreducible, both larger roots have floor one, and $(B,C)$ equals
+$(2,1)$ and $(1,1)$ respectively.
+
+Since $x'=s-x$, its fractional part is $1-y$. Irrationality gives
+$\lfloor2^n(1-y)\rfloor=2^n-1-\lfloor2^ny\rfloor$ even at $n=0$.
+Successive differences give complementary bits. The same cuts therefore
+work for zeros of $x'$. Counting ones of $x'$ instead would count zeros
+of $x$. Substituting $1-y$ changes the linear coefficient to $-(B+2)$,
+so the positivity argument below does not cover that orientation.
+
+Put $a_j=a_j(x)$ for $j\ge1$, $a_0=0$, $E=\{j\ge1:a_j=1\}$ and
+$S(N)=C_1(N;x)$, with $S(0)=0$. For integers $0\le l\le u\le N$ write
+\[
+ r_j=\sum_{i=0}^j a_i a_{j-i},\quad I=(l,u]\cap\Z,\quad
+ V_I=\sum_{j\in I}r_j,\quad L_I=\sum_{j\in I}|r_j-2|.
+\]
+Pairs in $E^2$ are ordered, with repetition. Set $V(N)=V_{(0,N]}$ and
+$L(N)=L_{(0,N]}$. Thus $V(N)$ counts the pairs with sum at most $N$.
+
+\begin{lemma}\label{lem:carry}
+With $A=(8+2B)S(N)+2B+5$, one has
+\[
+ V_I\ge 2|I|-A,\qquad L_I\le3(V_I-2|I|)+2A.
+\]
+\end{lemma}
+\begin{proof}
+Multiplying the absolutely convergent series for $y$ gives
+$C=\sum_{j\ge1}(r_j+Ba_j)2^{-j}$. Hence the tails
+\[
+ T_n=\sum_{h\ge1}(r_{n+h}+Ba_{n+h})2^{-h},\qquad
+ T_0=C,\quad T_n=2T_{n-1}-r_n-Ba_n\quad(n\ge1)
+\]
+are integers. There are infinitely many ones, and $r_{n+h}\le S(n)+h$
+by counting first coordinates. Thus $1\le T_n\le S(n)+B+2$.
+An odd $T_n$ for $n\ge1$ requires $a_n=1$ or a diagonal pair
+$(n/2,n/2)$, since off-diagonal pairs come in twos. For
+$e_n=\mathbf1_{\{T_n=1\}}$ this gives $\sum_{n=0}^Ne_n\le1+2S(N)$.
+
+Write $s_n=T_n-2$ and $h_n=(2-r_n)_+$. Then
+\[
+ r_n-2=2s_{n-1}-s_n-Ba_n,\qquad
+ s_n\ge h_n-2e_{n-1}-e_n-Ba_n .
+\]
+For $r_n\le2$ the second follows from the first and $s_{n-1}\ge-e_{n-1}$.
+Otherwise use $s_n\ge-e_n$. Summing the first gives
+$\sum_I s_n+2(s_l-s_u)-B\sum_I a_n$ for the excess $V_I-2|I|$.
+The boundary is at least $-2(S(N)+B+1)$. Inserting the second inequality
+now gives $V_I-2|I|\ge\sum_I h_n-A$. Use
+$L_I=V_I-2|I|+2\sum_I h_n$.
+\end{proof}
+
+In Dubickas's notation \cite[Theorem~1, eq.~(4), p.~347]{dub},
+$\omega_1(E)=\limsup S(N)/\sqrt N$ and $\sigma_1(E)=\limsup V(N)/N$.
+If $\omega_1(E)$ is finite, the lemma gives $\sigma_1(E)\ge2$. Hence
+$\omega_1(E)^2\ge(4/\pi)\sigma_1(E)$ gives $\omega_1(E)\ge\sqrt{8/\pi}$,
+which is immediate in the infinite case.
+
+\section{The eventual bound}\label{sec:event}
+\begin{proof}[Proof of Theorem~A]
+Suppose $S(N)^2\le23N/10$ along an unbounded sequence.
+On $[0,1]$ give each $i/N$ with $i\in E$, $i\le N$, mass
+$\sqrt{1+d}/S(N)$, where $d=3/20$. Ignore initial cuts with $S(N)=0$.
+Denote this measure by $\mu_N$. Its convolution square $\nu_N$ puts the
+product masses at the sums and has mass $1+d$. Each pair has weight at
+least $1/(2N)$. For $0\le u<v\le1$, Lemma~\ref{lem:carry} with cuts
+$\lfloor Nu\rfloor,\lfloor Nv\rfloor$ yields
+\[
+ \nu_N((u,v])\ge v-u-O_x(N^{-1/2}).
+\]
+Consequently $\liminf\int g\dd\nu_N\ge\int_0^1g(t)\dd t$ for every
+continuous $g\ge0$ on $[0,2]$, by lower sums over a fixed partition
+followed by refinement.
+
+Write $\theta_f=\pi f/16$. Pass to a common subsequence on which
+$Z_f=\lim\int e^{i\theta_f t}\dd\nu_N(t)$ exists for $1\le f\le272$,
+possible by boundedness in finite dimension. For real trigonometric
+polynomials $g$ in these modes and constants put
+\[
+ R(g)=\lim\int g\dd\nu_N-\int_0^1g(t)\dd t.
+\]
+This functional is positive on functions nonnegative on $[0,2]$, with
+$R(1)=d$. Extend it by complex linearity. Put
+$z_f=\int_0^1 e^{i\theta_f t}\dd t$, $U_f=Z_f-z_f$.
+Then $|U_f|\le d$ by testing the projection onto its direction.
+For differences, the product integral of $\cos(\theta_f(u-v))$ against
+$\mu_N$ twice is the squared modulus of its Fourier integral. This
+equals the modulus of the corresponding sum integral against $\nu_N$.
+Thus for any real $D_f$,
+\[
+ \sum_f D_f|Z_f|\le(1+d)\max_{0\le t\le1}\sum_f D_f\cos(\theta_f t).
+ \tag{1}\label{diff}
+\]
+Here we used evenness and $|u-v|\le1$.
+
+The finite table in the appendix supplies a row for the four arguments
+of $Z_{32},Z_{64},Z_{96},Z_{128}$ (assign any argument at zero).
+Its terms give coefficients $D_f$, a constant $J$ and a polynomial $H$
+such that
+\[
+ -\sum_f D_f|Z_f|\le J+R(H),\qquad
+ J+(1+d)\max_{[0,1]}\sum_fD_f\cos(\theta_f t)+d\max_{[0,2]}H<0.
+ \tag{2}\label{test}
+\]
+Since $R(H)\le d\max H$, adding the first inequality to \eqref{diff}
+contradicts the second. The appendix proves both inequalities, with
+all numerical data included.
+\end{proof}
+
+\section{A lower bound for the defect}\label{sec:end}
+For this section $E$ can be any set of positive integers, with the same
+counting notation. Write $c=\sqrt{8/\pi}$ and $\eta=(40\sqrt3)^{-4/5}$.
+Call the support saturated if $L(N)=o(N)$.
+
+\begin{proposition}\label{prop:end}
+Every saturated support satisfies $L(2N)\ge\eta N^{3/5}$ for infinitely
+many $N$.
+\end{proposition}
+\begin{proof}
+\emph{The prefix count.}
+For $F(z)=\sum_{j\in E}z^j$ and $0<t<1$ we have
+\[
+ \left|F(t)^2-\frac{2t}{1-t}\right|
+ \le(1-t)\sum_{N\ge1} L(N)t^N=o((1-t)^{-1}).
+\]
+Indeed bound $L(N)$ by $\epsilon N$ beyond a fixed cut and use
+$\sum Nt^N=t/(1-t)^2$. Thus $F(t)\sim\sqrt{2/(1-t)}$.
+To extract $S(N)$, the measures
+$N^{-1/2}\sum_{j\in E}e^{-j/N}\delta_{e^{-j/N}}$ on $[0,1]$
+have moments of order $k\ge0$ tending to $\sqrt{2/(k+1)}$,
+by taking $t=e^{-(k+1)/N}$. These are the moments of the image of
+$\sqrt{2/\pi}\,e^{-v}v^{-1/2}\dd v$ on $v>0$ under $v\mapsto e^{-v}$,
+by the Gaussian integral. The masses are bounded, so uniform polynomial
+approximation gives convergence on continuous tests. Sandwiching
+$t^{-1}\mathbf1_{[e^{-1},1]}(t)$ (zero near zero) between continuous
+tests differing only near $e^{-1}$ works since the limit has no atom
+there. The integral is therefore asymptotic to
+$\sqrt{2/\pi}\int_0^1v^{-1/2}\dd v=c$, giving $S(N)\sim c\sqrt N$.
+In particular, eventually
+\[
+ S(N)\le(8/5)\sqrt N,\qquad \max_{j\le N}r_j\le\sqrt N .
+ \tag{3}\label{caps}
+\]
+Indeed $r_j\le1+2(S(j)-S(\lfloor j/2\rfloor))$, since one summand
+of each off-diagonal pair exceeds $j/2$. The right side divided by
+$\sqrt j$ tends to $(2-\sqrt2)c<1$, and finitely many early columns
+are harmless. Here $c<8/5$ by $\pi>25/8$.
+
+\emph{Energy.}
+Take norms with respect to $\dd\theta/(2\pi)$ on $[-\pi,\pi]$, with
+$z=t e^{i\theta}$. Orthogonality and $a_j^2=a_j$ give
+$\|F(z)^2\|_1=F(t^2)$. Also $\|2z/(1-z)\|_1=O(\log(1/(1-t)))$
+as $t\uparrow1$, since $|1-z|^2=(1-t)^2+4t\sin^2(\theta/2)$
+and $|\sin(\theta/2)|\ge|\theta|/\pi$. By orthogonality again, for
+$q=t^2$,
+\[
+ \left(\sum_{j\ge1}(r_j-2)^2q^j\right)^{1/2}
+ =\left\|F(z)^2-\frac{2z}{1-z}\right\|_2
+ \ge F(q)-\left\|\frac{2z}{1-z}\right\|_1 .
+\]
+All series converge absolutely here. Multiplying the squared estimate
+by $1-q$ gives lower limit at least $2$. Thus infinitely many $N$ have
+$\sum_{j\le N}(r_j-2)^2\ge19N/10$. Otherwise the partial summation
+identity used above would give upper limit at most $19/10$.
+
+\emph{Packing the large columns.}
+Choose such an $N$ satisfying \eqref{caps}, put $A=E\cap[1,N]$,
+$L=L(2N)\ge2$ (since $r_1=0$), and $D=3\sqrt L$.
+For $h>0$ let $d_h$ count $i$ with $i,i+h\in A$.
+Distinct such $i,j$ give two different unordered representations of
+$i+j+h\le 2N$ by pairing $i$ with $j+h$ and $j$ with $i+h$.
+Hence the column has $r\ge3$, even if one pair is diagonal.
+This uses the repeated-gap observation of Vandehey \cite[\S8]{van},
+allowing the diagonal case.
+For fixed $h$ the ordered pair $(i,j+h)$ recovers $(i,j)$, so
+$d_h(d_h-1)\le3L$ by $r\le3|r-2|$ on these columns.
+Thus $d_h\le D$.
+
+Put $m=5\sqrt{D\sqrt N}$ and consider the sets
+$A_j=\{i\in A:j-i\in A\}$ for $j\le N$ with $r_j\ge m$.
+Each has size $r_j$. Two sets with indices $j<k$ meet in at most
+$d_{k-j}$ elements, via $i\mapsto j-i$.
+If $T$ is the sum of their sizes there are at most $T/m$ sets.
+Cauchy--Schwarz on the incidence counts per element of $A$ gives
+\[
+ T^2\le S(N)\big(T+D(T/m)^2\big),\qquad
+ T\le \frac{S(N)}{1-S(N)D/m^2}\le\frac74\sqrt N ,
+\]
+using $S(N)D/m^2\le8/125$. These columns contribute at most
+$\sqrt N T$ to the squared defect by \eqref{caps}, since $m>2$.
+On the others $|r_j-2|\le m$. Therefore
+\[
+ \frac3{20}N\le mL=5\sqrt3\,L^{5/4}N^{1/4}.
+\]
+This implies $L^{5/4}\ge 3N^{3/4}/(100\sqrt3)>N^{3/4}/(40\sqrt3)$ as required.
+\end{proof}
+
+\section{The excess}\label{sec:excess}
+\begin{proof}[Proof of Theorem~B]
+Return to our quadratic. If the conclusion fails, then with $K=1/480$
+we have $S(j)\le c\sqrt j+Kj^{1/10}$ eventually. Thus
+$D_N=\max_{0\le j\le N}(S(j)-c\sqrt j)_+\le K N^{1/10}+O(1)$
+(here and below in this section, implied constants may depend on $x$ and on the assumed eventual threshold).
+On $[0,N]$ the counting measure of $E$ has cumulative mass bounded
+by that of $D_N\delta_0+c\,\dd t/(2\sqrt t)$. This also bounds its
+integrals of nonnegative decreasing functions, by integration of their
+superlevel sets. Applying this twice to the triangle $u+v\le N$ gives
+\[
+ V(N)\le D_N^2+2c\sqrt N D_N+
+ \frac{c^2}2\int_0^N\sqrt{(N-t)/t}\dd t
+ =D_N^2+2c\sqrt N D_N+2N ,
+\]
+by $t=N\sin^2\theta$. Lemma~\ref{lem:carry} now yields
+\[
+ L(N)\le 6c\sqrt N D_N+3D_N^2+2A
+ \le 6cK N^{3/5}+O(\sqrt N).
+\]
+In particular the assumed failure forces saturation. This is where
+the hypothesis of Proposition~\ref{prop:end} is discharged. Applying
+the last estimate at $2N$ along the cuts in that proposition gives
+$\eta\le6cK\,2^{3/5}$. Yet $40\sqrt3<70$ and $70^4<30^5$ give
+$\eta>1/30$, whereas $c<5/3$ and $2^{3/5}<8/5$ give
+$6cK\,2^{3/5}<1/30$. This proves strict excess.
+\end{proof}
+
+\appendix
+\section{A finite Fourier test for Theorem A}\label{app:test}
+Here are the data and arithmetic for \eqref{test}. For each of the
+first four harmonics $f=32j$, measure the argument of $Z_f$ in units
+of $\pi/32$ modulo $64$. A row specifies consecutive arcs
+$(b,h)$, meaning $[b-h,b+h]$, starting at $j=1$. Missing arcs impose
+no condition. The rows cover the four circles. For a finite check,
+form for each coordinate and each $i=0,\ldots,63$ the set of rows
+accepting $[i,i+1]$, that is, having a missing arc or
+$(i-b+h)\bmod64<2h$. Take one set per coordinate. Every such
+intersection is nonempty (duplicate sets may be dropped).
+
+For a term $(f,k,a,w)$ put $\alpha=\pi/64$,
+$\beta=2f+64\lfloor f/32\rfloor$ and
+$m=32\sin(\pi(f\bmod32)/32)/(\pi f)$, so $z_f=m e^{i\alpha\beta}$.
+The first three numerical columns below give contributions to $D_f,J$
+and the coefficient $P$ of $\cos(\theta_f t-\alpha b')$ in $H$, all divided by $w$.
+Sum the contributions over the row. Here $u=a/64$ in type 7.
+\[
+\begin{array}{c|rrrr}
+ k&D_f/w&J/w&P/w&b'\\ \hline
+ 0&-1&d&0&0\\
+ 1&-1&0&1/\cos(2h\alpha)&a\\
+ 2&1&-m\cos(\alpha a)&-1&\beta-a\\
+ 5&0&0&1&a\\
+ 7&-1&(m^2+d^2+u^2)/(2u)&m/u&\beta\\
+ 8&1&0&-1&a
+\end{array}
+\]
+Indeed $R$ of the cosine is $\Re(e^{-i\alpha b'}U_f)$.
+Types 0, 1, 5 and 8 have $z_f=0$. Type 0 uses $|U_f|\le d$.
+For type 1, $a=2b$ on the corresponding arc with $h<16$, so projection
+is at least $|Z_f|\cos(2h\alpha)$. For type 5,
+$|a-2b|=2(16-h)$ ensures nonnegative projection. Types 2 and 8 use
+$-|Z_f|\le-\Re(e^{-i\alpha b'} Z_f)$. Type 7 uses
+$2u|Z_f|\le u^2+|z_f+U_f|^2$ with $u>0$ and $|U_f|\le d$.
+This proves the first inequality in \eqref{test}.
+
+\paragraph{Finite certificate for the strict sign.}
+For each of the two cosine sums in \eqref{test}, take the largest grid
+value with spacing $1/M$, $M=4096$, including both endpoints.
+For each term of coefficient $v$ add $10|v| f^2/(8\cdot16^2M^2)$
+to that maximum. This bounds the interpolation error by the second
+derivative estimate for a secant, since $\pi^2<10$. With these upper
+bounds the largest left side of the strict sign test over the 24 rows
+is less than $-3/8$. The following precise arithmetic suffices to repeat
+the finite comparison.
+
+Set $Q=10^{18}$ and $p=3141592653589793238$. Then
+$p<Q\pi<p+1$ by the alternating sums of lengths 16 and 17 (for the lower bound, and 17 and 16 for the upper bound) in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ (the tangent addition formula).
+Reduce cosine by symmetry to $j\pi/(16M)$ with $0\le j\le8M$.
+Put $x=\lfloor pj/(16M)\rfloor$. Starting at $t_0=Q$, use
+$t_i=\lfloor-t_{i-2}x^2/(Q^2i(i-1))\rfloor$ for $i=2,4,\ldots,24$.
+Enclose the cosine by $(\sum t_i\pm100)/Q$. The argument error is
+below $2/Q$ and the Taylor remainder below $(8/5)^{26}/26!<1/Q$.
+After the first step each multiplier is below $1/4$, so each term
+loses less than two units to rounding. Use these intervals also for
+the sine by a quarter turn. In type 2 use $\cos(\alpha a)\ge0$
+since $|a|\le32$. For a coefficient interval $[l,r]$, one may evaluate
+the grid with $v=\lfloor Ql\rfloor/Q$ and the central cosine values,
+adding $r-v+100|v|/Q$ per term and using $\max(|l|,|r|)$ for
+$|v|$ in the interpolation error. All remaining operations are rational.
+
+\clearpage
+\noindent\textbf{The 24 rows.} Use base 62, digits $0$--$9$, A--Z,
+a--z in that order, most significant first. The first field consists
+of two-character blocks $17b+h$. The rest consists of six-character
+blocks $65536(153(9f+k)+a+32)+w$, with $0\le k<9$,
+$-32\le a\le120$, $0<w<65536$. Indented lines continue the same row.
+There are 428 terms. The companion program reads this table directly.
+{\footnotesize
+\begin{verbatim}
+4S4S4S 1ClesG1OyxF83AOVCR3lWNSg3xkly75XXaNe6JpK2I77Bb1Q7JQ07A9TG98S9VrpsF9frv7Y
+         BS1vafBeE861D55x5cECyqhFECzwt0FlIuriHYbsDzHkpAvCJBkISwKi0Ut9MjbitUORycq4
+         QHT9KVQoX8vx
+4y8q 1nQf9G3APbfX3N1N2D3N2TOF3ZGs595vx6MB6Jy8Lv7htttJ7u7Cte9SRGyQAf8WVvArLpAe
+         CsseOuEP9wzxEPB3AnFlIuqzG2JTP5Hwwyd0KlShz8M9b8oaO76pjIPJAlQw
+EO 0Tcshs1zcrFO329ZnY3AiIBx3xo4Xw3xpAjz5ayhAf6BaOqv
+A0 2BrG8f2O4Yp83AZUdW3cmNfz4YT4p55zN6AN6BaOqw7hrhTh7u50AX9L1DuQArKivK
+4S5cB2 1P040j3AOVRs3ZHyJD3lWNSD5XXaVF6JrWQW7Ado938t8Pc98t9WHi9TTMBrAf8WsqCIEkRn
+         DcKwcYDoYFKqFlIurwHAAAeqIb6ONz
+1E 1bDM4S1nQf0k2djFdo3AHu1f3N4fvc3ZKAgY5nA4Xl5zN6BV7VgbDO8wacYB98nvDYAf8WRO
+         CUS2yHDoYFIBFlIuqGHACN2CInJh4b
+5cGc 2O5f7n3AQhKB4YPmJ06KDWF177DnXA77Etdy8YAIEk9Y2qYABe8d7FCsseMjDoaRgrFdss1B
+         FlIuqGHYZfpTICfn0525kbsc4eWQg7
+525c0C 1bCH8p1zdxh63APczf6JrXxn7hsofw9T7MC8A4Mv5lA4O1E5AGaEERBhb7G6Bto8xBD55x7R
+         EbReYwG2JTSiGEWm8pHMQm0TICfn2F3re8z85pseeJ
+4i506e6i 3AP3nG3ZHypt6JqQQP6uxCM68gzVr49TKXzaAGbJwGASqoxtBeFEVgCclMr2DTWYQ6EPDFhQ
+         Fdss3GFlIuuLHACN5LICfn1916f1CR4eXWng52zEcT
+4i506eB6 3AP31z3ZHyDm595sic6JqQ3c77AUq577Bb3395RDGX9TKXl4BeD1zgCbs5onCcuAGICsseLX
+         E0kRqYFRfZM8HACN2rICfn0L1IsJ3B3fPira5RQvyZ
+5a6e8q 3AQhzN3ZHyTQ3lWNFN5LJBpg6Jtj6V779Oh68tBiwn9TOxPLB3Z8FYCUS3AXCbs5pSDoYFID
+         E0lY52G2JTRqHMOZYuICfn0r1IsJo35FCX5f
+7W7q 3AUZsF3DHoct4kgNqb6Jvvn46a10S07u67BU9SRHMxAf6KKFArJcpxCUS374ECvY9FFlIurt
+         HA5lro2UCKmF2gQibD4qn1yL531RWK
+7E3k 2BrGRc3AU0B53DHmm16JnfaX7u66Tf86JP4C9jRpOmArLp9SB3Z7raCUS30JEP8qn7G2JTPX
+         HMNTL6ICfn0C2gQiKk4G6vTY4SLKU4
+5050680G 3APbOZ5XXaSK6JqQI16uxCGe77Bb3G95RDPX9TJRlyArLpH5CIEkLaCfGSQ0DoTqWzGQk4nP
+         HYe4d1ICfn0b1V5bqP25kboV3fPj4w
+368q 1ClffP2RXK3d3ALmJD3N2Uq55vyCZO68BUiq6Jy8rX7u66p07u7CdD9L1E6I9SRGsbArKixc
+         ArLpGLCbs5rwECxkUwEPB3BTG2JTQ9HYYZe2ICfn0N
+4S3g8q 3AOVTJ3ZHybH4keBJ06JnfnE6ifUlD95P1SQ95Q7589TOxPLB3Z89BCUS396E0lY0bECyqiV
+         G2JTRUHMPfkoICfn0m16f16d52zESP
+521W 1bCFva3APbFk3xkm2K6JjHB96WUOVj6iinWv9jRpL1B3Y1cFB3Z7rLCUS2zjECxkTuECyqfx
+         G2JTOrGEWm6EHYam25ICfn0K1V5bnD4G5pNT4eXWpc
+4S4qDq 1nQf1H3AOVjT3lWNiX6JpsMX7AdoFb8Uiv0L9TYr5hASt1VkASu7ydBto94ODoX98dFdss2J
+         HYe4cDHkrNJIICfn0Y1tXJUg5prXkh
+3a5c8w 3AN7QF3Cwwtk3N3atI6JrWbc77ChM78IYuZK9TOwhT9vf8BuB3Y25QCIEkKXCUS3C6DoX95t
+         E0jLeeE0kRq0G2JTStHMNTNnICfn1K1IsLxk3Gw39L
+5ABc 5XUHkN6K3cRo7VhhT198nvFuASt1LeAf6K3BCbs5n6EbL3GxFlIuqGHkgNLV1tXJ8D25li1f
+         38GEE83rbvDp43qK6y5daw65
+4S7W3i 1CleeB3AOUpu3ZHyGL3lWN6P5w0OE068EmxG6JvN437hsnjn7u7CaM9TEUXI9VsvjSB3aE1Y
+         BFnWiLCsseNDECyqgnFlIuqeG2JTOwHYcyQEICfn0I
+3a4o70 3AMudT3CwtoT3N3Zqd6Jpryf6uw5xj77Bb4R8UnJ6c9TL5l59vf805BFlKPGCUS32OE0kRo0
+         ECxkTyFlIuq9G2JTPsHMNTLUICfn0N1IsJcr3GvsCR
+4uE8 0fpfQN1zdyqw4wqOUE6K8ak577Fzx677H6N07JTJ9V8kNbH4A4LosmA4MuzpBeApVqCsseOC
+         ECweIkGEWm64I9LHGv3KTY9q4qjjdz
+4i6u6u 1OyxBZ3AP2wT3ZHyIQ5vzI3s6JuGrv6MjhwW7VdIah7hrhY695P0i595Q6zu9TL5oRB3aE4L
+         Cbs5pIE0lXzwECyqfnFlIuqKG2JTPNHMOZXGHYam1ZIujjtjKJZtVD1IsIxe
+\end{verbatim}
+}
+
+\clearpage
+\section*{Formal verification and data availability}
+Theorems A and B are \evidence{Lean-supported paper proof} as presented.
+The underlying family statements are \evidence{Kernel-verified}.
+For A use
+\leanat{3a5340bcc04018353848c9b7a4bef005eb28b91f}{Phase58AllRadixQuadratic}{1320}{the eventual inequality}
+and \leanat{3a5340bcc04018353848c9b7a4bef005eb28b91f}{Phase58AllRadixQuadratic}{1568}{the binary factor $2$}.
+For B combine the
+\leanat{3a5340bcc04018353848c9b7a4bef005eb28b91f}{Phase58SaturationEndpoint}{1801}{irreducible polynomial theorem}
+(built on the \leanat{3a5340bcc04018353848c9b7a4bef005eb28b91f}{Phase58SaturationEndpoint}{1788}{unconditional family theorem})
+with its \leanat{3a5340bcc04018353848c9b7a4bef005eb28b91f}{Phase58SaturationEndpoint}{1768}{strict binary consequence}.
+The \leanat{3a5340bcc04018353848c9b7a4bef005eb28b91f}{Phase58SaturationEndpoint}{1555}{endpoint implication}
+is itself proved for every binary stream with $a_0=0$.
+The finite-dimensional limit argument and the independent grid calculation
+here differ from the formal proof. The accompanying verification map
+details the specializations. The script \texttt{independent\_check.py}
+uses integer and rational arithmetic. Its sample prefixes have no
+asymptotic evidentiary role.
+
+\section*{Use of AI tools}
+This manuscript was produced in an AI-assisted research project.
+Large language models proposed conjectures and proof strategies, wrote
+the proofs and the text, implemented the exact computations and Lean~4
+formalizations, searched the literature and reviewed drafts across
+several model providers. The repository owner directed the project
+and is responsible for its release. The Lean kernel checked the
+declarations listed in the verification map. The written proofs,
+literature comparisons and priority statements have not been checked
+by an independent human expert. Cross-model review is not independent
+human peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

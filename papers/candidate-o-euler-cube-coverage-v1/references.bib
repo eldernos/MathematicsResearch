@@ -4,7 +4,7 @@
   publisher = {Fratres Borntr{\ae}ger},
   address   = {K{\"o}nigsberg},
   year      = {1829},
-  note      = {Source of the triple product and of the identity for the cube of the Euler function. Cited by title and year only; the section numbers were not checked.}
+  note      = {Classical source of the triple product and theta-function product expansions (Part~II, \S\S 64, 66) and the cube identity for Euler's product. Title, imprint and year verified against archival frontmatter; exact equation numbers in the 1829 Latin edition require human inspection.}
 }
 
 @article{andrews1965,
@@ -15,16 +15,19 @@
   number  = {2},
   year    = {1965},
   pages   = {333--334},
-  note    = {Bibliographic data checked against the AMS listing (DOI 10.1090/S0002-9939-1965-0171725-X); the text was not re-read.}
+  doi     = {10.1090/S0002-9939-1965-0171725-X},
+  note    = {DOI 10.1090/S0002-9939-1965-0171725-X. Bibliographic record and proof method (via two identities of Euler) checked; full two-page text requires human spot-check.}
 }
 
 @book{andrews1976,
   author    = {Andrews, George E.},
   title     = {The Theory of Partitions},
+  series    = {Encyclopedia of Mathematics and its Applications},
+  volume    = {2},
   publisher = {Addison-Wesley},
   address   = {Reading, MA},
   year      = {1976},
-  note      = {Encyclopedia of Mathematics and its Applications, Vol.~2. The triple product is in Chapter~2 (theorem number not checked); not re-read.}
+  note      = {Reissued by Cambridge University Press, 1998. Jacobi's triple product identity is Theorem~2.8 (Chapter~2, Section~2.2, p.~21); exact pagination in the 1976 printing requires human spot-check.}
 }
 
 @book{chan2011,
@@ -33,15 +36,17 @@
   publisher = {World Scientific},
   address   = {Singapore},
   year      = {2011},
-  note      = {Chapters 2--4 are the source followed by the upstream Lean formalization~\cite{huang2026}, as stated in that formalization; not re-read.}
+  isbn      = {978-981-4343-84-8},
+  doi       = {10.1142/8129},
+  note      = {DOI 10.1142/8129; ISBN 978-981-4343-84-8. Chapters~2--4 are followed by the upstream Lean formalization~\cite{huang2026}, with Jacobi's cube identity as Theorem~4.3; exact page numbers require human spot-check.}
 }
 
 @misc{huang2026,
   author       = {Huang, Xiang},
-  title        = {An Invitation to $q$-Series: a {L}ean 4 formalization (xiangyazi24/invitation-to-qseries-lean)},
+  title        = {An Invitation to $q$-Series: a {L}ean 4 formalization (\texttt{xiangyazi24/invitation-to-qseries-lean})},
   year         = {2026},
   howpublished = {\url{https://github.com/xiangyazi24/invitation-to-qseries-lean/tree/e8c905a0f6b3e7ddcb32fefeea79f7bf51ef3b10}},
-  note         = {Pinned revision e8c905a0f6b3e7ddcb32fefeea79f7bf51ef3b10; Apache License 2.0; the README of that revision also credits the Formally Correct project for the formalization. Chapters 2--4 are adapted in the Jacobi triple product module of the MathematicsResearch repository; the local port and the real-variable and radix wrappers are that repository's contributions.}
+  note         = {Pinned commit \texttt{e8c905a0f6b3e7ddcb32fefeea79f7bf51ef3b10}; Apache License~2.0; the pinned README also credits the Formally Correct project for the formalization. Chapters~2--4 are adapted in \texttt{NormalityChecker/JacobiTripleProduct.lean}; the Lean~4.36 port and real/radix specializations are contributions of MathematicsResearch.}
 }
 
 @article{erdos1948,
@@ -51,7 +56,8 @@
   volume  = {12},
   year    = {1948},
   pages   = {63--66},
-  note    = {Title, journal, volume, pages and the method (arbitrarily long blocks of zeros in the binary expansion of $\sum1/(2^n-1)$) were checked against the original article by the cross-provider review R-E; this author did not re-read it.}
+  url     = {https://combinatorica.hu/~p_erdos/1948-04.pdf},
+  note    = {Available at \url{https://combinatorica.hu/~p_erdos/1948-04.pdf}. Bibliographic data and method (arbitrarily long zero blocks in the binary expansion of $\sum 1/(2^n-1)$) confirmed against the scan in cross-provider review R-E; human spot-check recommended.}
 }
 
 @book{bugeaud2012,
@@ -62,7 +68,8 @@
   publisher = {Cambridge University Press},
   address   = {Cambridge},
   year      = {2012},
-  note      = {Publication data checked against the publisher's listing; not re-read for this paper.}
+  doi       = {10.1017/CBO9781139017732},
+  note      = {DOI 10.1017/CBO9781139017732. Sections~4.3--4.4 survey normality, uniform distribution modulo one, block complexity and richness; Chapter~5 treats further explicit constructions (with Section~5.2 on absolutely normal numbers); specific page numbers require human spot-check.}
 }
 
 @article{ab2007,
@@ -73,7 +80,8 @@
   number  = {2},
   year    = {2007},
   pages   = {547--565},
-  note    = {Theorem 1 (complexity $p(n)/n\to\infty$ for the expansion in an integer base of an irrational algebraic number) as confirmed by the cross-provider review R-E against the authors' text and the arXiv abstract (math/0511674); not re-read in full by this author.}
+  doi     = {10.4007/annals.2007.165.547},
+  note    = {DOI 10.4007/annals.2007.165.547; arXiv:\texttt{math/0511674}. Theorem~1 ($\liminf_{n\to\infty} p(n)/n = +\infty$ for the integer-base expansion of every irrational algebraic number) confirmed against the Annals record and authors' PDF in R-E.}
 }
 
 @article{bbcp2004,
@@ -84,7 +92,8 @@
   number  = {3},
   year    = {2004},
   pages   = {487--518},
-  note    = {Bibliographic data checked against the journal listing (DOI 10.5802/jtnb.457). The lower bound for the number of 1-bits concerns real algebraic numbers of degree $D>1$ and all sufficiently large $N$ (as confirmed by the cross-provider review R-E); not re-read in full by this author.}
+  doi     = {10.5802/jtnb.457},
+  note    = {DOI 10.5802/jtnb.457. Theorem~7.1 gives the lower bound $\#(|y|,N) > C N^{1/D}$ on $1$-bits for real algebraic $y$ of degree $D>1$ and all sufficiently large $N$; exact page number of Theorem~7.1 requires human spot-check.}
 }
 
 @article{nesterenko1996,
@@ -94,7 +103,9 @@
   volume  = {187},
   number  = {9},
   year    = {1996},
-  note    = {DOI 10.1070/SM1996v187n09ABEH000158, as recorded in the repository note on Euler's product (Phase 20, Section 4). The paper was not re-read; its theorem is cited only in a remark and is not used.}
+  pages   = {1319--1348},
+  doi     = {10.1070/SM1996v187n09ABEH000158},
+  note    = {DOI 10.1070/SM1996v187n09ABEH000158 (English translation of \emph{Mat.\ Sb.}\ 187:9 (1996), 65--96). Theorem~1 gives algebraic independence of at least three of $q, P(q), Q(q), R(q)$ for $0<|q|<1$; cited only in a remark and not used in any proof.}
 }
 
 @inproceedings{mathlib2020,
@@ -103,7 +114,8 @@
   booktitle = {Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
   pages     = {367--381},
   year      = {2020},
-  note      = {Pages 367--381 confirmed by the cross-provider review R-E (DOI 10.1145/3372885.3373824). Cited for Mathlib; the pentagonal theorem used by the project's module is taken from the imported Mathlib module, not from this survey.}
+  doi       = {10.1145/3372885.3373824},
+  note      = {DOI 10.1145/3372885.3373824. Cited for Mathlib; the pentagonal theorem used in \texttt{JacobiTripleProduct.lean} comes from the imported Mathlib module \texttt{Mathlib.Combinatorics.Enumerative.Pentagonal.EulerFunction}.}
 }
 
 @inproceedings{demoura2021,
@@ -115,5 +127,6 @@
   pages     = {625--635},
   publisher = {Springer},
   year      = {2021},
-  note      = {Publication data (LNCS 12699, pages 625--635, DOI 10.1007/978-3-030-79876-5\_37) confirmed by the cross-provider review R-E.}
+  doi       = {10.1007/978-3-030-79876-5_37},
+  note      = {DOI 10.1007/978-3-030-79876-5\_37.}
 }

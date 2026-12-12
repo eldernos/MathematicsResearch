@@ -388,6 +388,11 @@ def search_data(results, papers, entries, glossary, tools, problems, benchmarks)
                 summary="Public preprint on the discrepancy gap for π and log 2 in each fixed radix.",
                 constants=["pi", "log-2"], objective=["distribution"], radix=["all"])
             continue
+        if number == "P":
+            add("paper", "P", title, "papers/p/index.html", aliases=["Paper P", "quadratic binary ones", "sqrt 2 ones", "golden ratio ones"],
+                summary="Public preprint on lower bounds for binary ones of irreducible monic quadratic irrationals.",
+                constants=["sqrt-2", "phi"], objective=["distribution"], radix=["2"])
+            continue
         if p["current"]:
             url = f'papers/{portal.dir_name(p["dir"])}/index.html'
         else:
@@ -502,10 +507,19 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
 
     papers = list(papers)
     from site_postings import records as postings
-    posted, _, _ = postings()
-    if not posted.get("incorporated"):
+    posted, ledger, _ = postings()
+    registered_ids = {str((p.get("metadata") or {}).get("id") or "") for p in papers if p["current"]}
+    if posted["id"] not in registered_ids:
         papers.append(dict(number="S", title=posted["title"], families=[], results=["GF-524", "GF-530"],
                            version=posted["platform_version"], dir="papers/s", current=True))
+    for rec in ledger:
+        rid = rec["id"]
+        if rid == "candidate-p-quadratic-binary-ones-short" and rid not in registered_ids:
+            ver = rec["versions"][-1]
+            meta = portal.read_metadata(portal.ROOT / "papers" / ver["dir"])
+            if meta:
+                papers.append(dict(number="P", title=meta["title"], families=[], results=meta.get("registry_ids", []),
+                                   version=ver.get("platform_version", ver["version"]), dir="papers/p", current=True))
     if len({(p["number"], p.get("version", "")) for p in papers}) != len(papers):
         raise ValueError("Duplicate paper edition in the catalogue")
     benchmarks = {b["id"]: b for b in portal.load_benchmarks()[0]["constant"]}
