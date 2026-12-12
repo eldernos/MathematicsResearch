@@ -876,8 +876,13 @@ def tools_page(results, base):
     util_html = []
     for u in utilities.values():
         sources = [repo_link(u.get("code", script), "Source"), repo_link(u.get("guide", note), "Usage and mathematics")]
+        sample = ""
         if u.get("fixture"):
-            sources.append(repo_link(u["fixture"], "Sample input"))
+            # Small checked examples must also work offline and in previews
+            # whose proof links target a revision preceding the UI changes.
+            fixture = (ROOT / u["fixture"]).read_text(encoding="utf-8")
+            sample = (f'<details><summary>Sample input · {esc(u["fixture"])}</summary>'
+                      f'<pre><code>{esc(fixture)}</code></pre></details>')
         related = " · ".join(detail(r) for r in u["related"])
         if related:
             related = f'<details><summary>Related results ({len(u["related"])})</summary><p>{related}</p></details>'
@@ -887,6 +892,7 @@ def tools_page(results, base):
 <p class="small">{esc(meta['python'])}. {prose(u['cost'])}</p>
 <pre><code>{esc(u['command'])}</code></pre>
 <p class="sources">{' · '.join(sources)}</p>
+{sample}
 <p>{prose(u['example_input'])}</p>
 <pre tabindex="0" role="region" aria-label="{esc(u['name'])} output"><samp>{esc(u['stdout'])}</samp></pre>
 <p>{prose(u['example_result'])}</p>

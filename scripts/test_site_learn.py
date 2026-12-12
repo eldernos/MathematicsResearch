@@ -69,6 +69,10 @@ class TestLearningRoutes(unittest.TestCase):
                 self.assertIn(f'id="{prefix}{record["id"]}"', tools)
                 self.assertIn(f'href="#{prefix}{record["id"]}"', tools)
         self.assertNotIn("INPUT.json", tools)
+        for utility in self.tools["utility"]:
+            if "fixture" in utility:
+                data = (portal.ROOT / utility["fixture"]).read_text(encoding="utf-8")
+                self.assertIn("<pre><code>" + site_pages.esc(data) + "</code></pre>", tools)
         self.assertIn('src="../assets/copy.js"', tools)
         self.assertIn('href="../open-problems/index.html#eop-01"', questions)
 
