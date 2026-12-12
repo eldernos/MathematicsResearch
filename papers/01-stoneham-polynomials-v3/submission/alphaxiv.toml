@@ -1,0 +1,20 @@
+# Draft for review by the owner of the existing record.
+owner_confirmed = false
+url_slug = "polynomial-images-of-stoneham-numbers"
+
+[ai_disclosure.stages]
+idea = "mixed"
+literature = "ai"
+experiments = "ai"
+analysis = "ai"
+writing = "ai"
+
+[[ai_disclosure.tools]]
+model = "Claude, GPT and Gemini models"
+harness = "Claude Code, OpenAI Codex and Antigravity via T3 Code"
+contribution = "Earlier research, formalization, certificates, manuscript and cross-model reviews; see the posted v2.0 disclosure."
+
+[[ai_disclosure.tools]]
+model = "GPT-6.2 Astra"
+harness = "OpenAI Codex via T3 Code"
+contribution = "Audited later dyadic certificates and their proof obligations, implemented and replayed a standalone checker, revised the manuscript and prepared review materials."

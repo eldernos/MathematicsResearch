@@ -14,39 +14,34 @@
 \newcommand{\phaseXXIcommit}{347ec3fe631a3e7ab2ae25d53508a3a4c9ea9fa8}
 \newcommand{\leanR}[3]{\leanat{\phaseXXIcommit}{#1}{#2}{#3}}
 \renewcommand{\ReleaseLabel}{candidate draft, not yet released}
+\renewcommand{\LicenseLine}{\copyright\ 2026 Christopher Anderson. Release licence pending owner decision.}
 \setlength{\emergencystretch}{3em}
 
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Synthetic Arithmetic Expansions\\[3pt] and Prescribed Discrepancy\par}
 \vspace{10pt}
-\makebyline{2.0 (preprint draft)}{3 December 2026}
+\makebyline{2.0 (preprint draft)}{12 December 2026}
 \end{center}
 
 \begin{abstract}
-Fix an integer base $b\ge2$, a prime $p\nmid b$, and let $t$ be the order of $b$ modulo $p$.
-For an integer $d\ge2$, insert the coefficient $p^{-s v_p(k)}$ at base-$b$ position $tk^d$ for every
-$k\ge1$, and call the resulting number $C(b,p,s,d)$. For $s=0$ the extreme discrepancy tends to one,
-while for every $s\ge1$ the number is normal to base $b$; this switch holds on every schedule of
-multiples of $t$ dominating $k^2$ and has been checked by the Lean~4 kernel. For odd $p$ we prove
-that every nonconstant rational polynomial of total degree $r<d$ in numbers $C(b,p,s_a,d)$ with
-distinct orders $s_a$ is normal, with discrepancy $O((\log\log N)^{-d/(d-1)})$ for every $d\ge r+1$,
-and a negative power of $N$ when the maximal weighted degree is carried by a single linear term. In
-particular $\xi=\sum_k3^{-v_3(k)}2^{-2k^3}$ satisfies $D_N(\xi)\le200N^{-1/3}$ and
-$D_N(\xi^2)\ll(\log\log N)^{-3/2}$. The rate rests on a small-ball estimate for the limiting $p$-adic
-mass of the shifted prefixes and on a short-orbit bound on prime-power moduli that is uniform in the
-base. Choosing the rational state after each cubic insertion realizes every limiting discrepancy with
-error $O(N^{-1/3})$ uniformly in the limit, and every admissible pair of extreme limits and set of
-invariant measures. A positive binary series with every odd prime as a denominator prime is normal
-and Liouville with $D_N=O(1/\log N)$. At the boundary $d=r$ the $p$-adic depth
-of the prefix denominators is tight in density, but we prove that denominator data alone cannot
-determine the digits on the runs that occur, even over packets of $\lfloor\beta\log_bN\rfloor$ shifts
-with exact jumps. Using a theorem of Dietmann, Elsholtz, Kalmynin, Konyagin and Maynard on long gaps
-between sums of two squares, $C(b,p,s,2)^2$ is irrational whenever $s<(390/449)\,t\log b$, in particular
-for $s=1$; we also determine the limiting law of its fractional innovations on an explicit set of
-arrivals. Normality of $\xi^3$ and of $C(b,p,s,2)^2$ remains open. All-prime polynomial normality and
-irrationality exponents, treated in the previous draft of this version, are now the subject of a
-companion manuscript.
+For base $b\ge2$, prime $p\nmid b$, $t=\ord_p(b)$, and integer $d\ge2$, put
+$C(b,p,s,d)=\sum_{k\ge1}p^{-sv_p(k)}b^{-tk^d}$. For $s=0$ the extreme discrepancy tends to $1$, while for
+integer $s\ge1$ the number is normal to base $b$; this switch holds on every schedule of multiples of $t$ dominating
+$k^2$ and is checked by the Lean~4 kernel. For odd $p$, every nonconstant rational polynomial $P$ of total
+degree $r<d$ in numbers $C(b,p,s_a,d)$ with distinct positive integer orders $s_a$ is normal to base $b$, with discrepancy
+$O_P((\log\log N)^{-d/(d-1)})$, improved to $O_P(N^{-\eta_P})$ when the maximal weighted degree is attained
+by a unique monomial of ordinary degree $1$. In particular $\xi=C(2,3,1,3)$ satisfies
+$D_N(\xi)\le200N^{-1/3}$ and $D_N(\xi^2)\ll(\log\log N)^{-3/2}$. The rates combine a small-ball estimate for
+the limiting $p$-adic mass with a base-uniform prime-power short-orbit bound. Prescribing rational states on
+$tk^3$ realizes every limiting discrepancy with uniform error $O(N^{-1/3})$ and every admissible limit set of
+invariant measures; an all-odd-prime binary series is normal and Liouville with $D_N=O(1/\log N)$. At the
+boundary $d=r$, prefix $p$-adic depth stays tight in density, but denominator data cannot determine digits,
+even across logarithmic packets with exact jumps. For odd $p$ and integer $s\ge1$, long gaps between sums of
+two squares (Dietmann--Elsholtz--Kalmynin--Konyagin--Maynard) make $C(b,p,s,2)^2$ irrational when
+$s<(390/449)\,t\log b$ (including $s=1$), and an explicit innovation law holds. Normality of $\xi^3$ and
+$C(b,p,s,2)^2$ remains open; all-prime polynomial normality and irrationality exponents appear in a companion
+manuscript.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -142,8 +137,9 @@ Moreover
 D_N(P((X_a)_{a\in S}))\ll_P(\log\log N)^{-d/(d-1)},
 \]
 and $D_N(P((X_a)_{a\in S}))\ll_PN^{-\eta_P}$ with some $\eta_P>0$ if the largest weighted degree
-$\max\sum_a a\nu_a$ over the monomials $\prod_az_a^{\nu_a}$ of $P$ is attained by a single monomial of degree
-one; in particular every nonconstant linear form, and every polynomial of degree one in a single $X_s$,
+$\max\sum_a a\nu_a$ over the nonconstant monomials $\prod_az_a^{\nu_a}$ appearing with nonzero coefficient in
+$P$ is attained by a unique monomial, and that monomial has ordinary degree one; in particular every
+nonconstant linear form, and every polynomial of degree one in a single $X_s$,
 has a power saving. Consequently no $X_s$ is algebraic of degree less than $d$; the distinct
 nonconstant monomials of total degree less than $d$ in the $X_a$ are jointly normal; $\xi^2$ is normal
 to base $2$ with $D_N(\xi^2)\ll(\log\log N)^{-3/2}$, and the binary shifts of $(\xi,\xi^2)$ are
@@ -187,7 +183,7 @@ while auxiliary primes accumulate gives polynomial normality as well; those cons
 with their irrationality exponents, form the companion manuscript \cite{PaperXII} (see the paragraph on
 companion manuscripts below).
 
-At the boundary $d=r$ the insertions are no longer sparse, and the method stops. We locate where.
+At the boundary $d=r$ tuple counting no longer supplies power-saving sparsity of insertions, and the method stops. We locate where.
 
 \begin{maintheorem}[The boundary $d=r$]\label{thm:boundary}
 Let $p\nmid b$ be an odd prime, $s\ge1$, $d\ge2$, $C=C(b,p,s,d)$, and let $q_n$ be the reduced
@@ -203,8 +199,8 @@ $1-D_N(X_H)\ll(\log\log N+H)/\sqrt{\log N}$ uniformly in $H$; $C^2$ is normal if
 and for fixed $H$ and every $\epsilon>0$ the shifts $n<N$ lying in runs of length at least
 $\epsilon\log N$ between consecutive insertions of $Z_H$ form a proportion tending to $0$, so that
 almost every shift lies in a run below the threshold of \textup{(ii)}.
-\item For $d=3$ the same decomposition holds, but the sparse-series transfer used for $d=2$ shows
-$D_N(X_H)\to1$ only if the sums of three positive cubes have density zero, which is open.
+\item For $d=3$ the same decomposition holds; for each fixed $H$, density zero of the sums of three
+positive cubes would imply $D_N(X_H)\to1$ by \Cref{lem:sparseint}, whereas the density of those sums is open.
 \item For $d=2$ and $s<(390/449)\,t\log b$, in particular for $s=1$, the number $C^2$ is irrational.
 \item For $d=2$, every $H\ge0$ and $k=\lceil(H+1)/2\rceil$, the fractional innovations of $Z_H$ at the
 positions $p^{2k}n$, with $n>1$ a squarefree sum of two squares and $(n/p)=-1$, are asymptotically
@@ -255,9 +251,9 @@ of \Cref{thm:A} combines the exact prefix denominators (\Cref{thm:den}) with a f
 estimate (\Cref{lem:short}), the qualitative consequence of Vandehey's Corollary~1.2; the side $s=0$
 is elementary, and the switch holds on every schedule dominating $k^2$. Rings of numbers normal to one
 base and not to another were constructed by Wagner \cite{Wagner95}, an uncountable ring all of whose
-nonzero elements are normal to base $b$ and not normal to base $ab$ for a prime $a\nmid b$ (as described
+nonzero elements are normal to base $b$ and not normal to base $ab$ for an odd prime $a\nmid b$ (as described
 in \cite[\S1]{Kano93} and in the introduction of \cite{KS93}), and by Kano and Shiokawa
-\cite[Theorem~5]{KS93} for $a$ not necessarily prime. Since nonzero polynomial expressions in the
+\cite[Theorem~5 in the preprint]{KS93} for $a$ not necessarily prime. Since nonzero polynomial expressions in the
 generators lie in the ring, these are direct precedents for the normality of polynomial images of
 suitable generators. Polynomial images of the standard Stoneham numbers are treated in \cite{PaperI},
 and Mira Cult's public note \cite[Theorem~1.1]{MiraPoly} proves the normality of every nonconstant
@@ -282,7 +278,7 @@ with very small discrepancy are constructed in \cite{Levin99,ABSS17}; the rates 
 are much weaker and are included because they are elementary and hold for the specific arithmetic
 families; the same applies to the rates of \Cref{thm:D}. The analytic inputs of \Cref{sec:quadratic}
 are van der Corput's method in the forms of Graham--Kolesnik \cite{GK91} and Titchmarsh's $q$-th
-derivative test \cite[Theorem~5.13]{Titchmarsh86}, and the Erd\H{o}s--Tur\'an inequality \cite{KN}. The
+derivative test \cite[Theorem~5.13, p.~107]{Titchmarsh86} (for $q\ge4$), and the Erd\H{o}s--Tur\'an inequality \cite{KN}. The
 short-orbit bound of \Cref{lem:uniformorbit} is an elementary stride-differencing estimate in the
 spirit of Korobov \cite{Korobov72} and Vandehey \cite{Vandehey19}; its point is uniformity in the base.
 In \Cref{sec:boundary} we use Landau's theorem on sums of two squares \cite{Landau08}, Hooley's moment
@@ -295,13 +291,17 @@ forms \cite[Theorem~1.1]{Ghidelli20}. We have not located \Cref{thm:A,thm:D,thm:
 comparison, including recent public repositories, is kept in the ledger accompanying the source files
 (\Cref{sec:formal}).
 
-\paragraph{Evidence labels.} Each numbered statement carries one label:
+\paragraph{Evidence labels.} Each numbered theorem, proposition, lemma and corollary in
+Sections~\ref{sec:prelim}--\ref{sec:boundary} carries an inline primary label from the project's
+seven-label taxonomy:
 \emph{Kernel-verified} (the complete statement is a Lean declaration checked by the kernel, linked
-at a pinned commit), \emph{Lean-supported paper proof} (named steps are Lean declarations),
+at a pinned commit), \emph{Lean-supported paper proof} (named finite steps are Lean declarations),
 \emph{Paper proof}, or \emph{External input}. A statement whose proof includes an exact computation
-over a stated finite range carries in addition the label \emph{finite certificate}, and a proved
-implication whose hypothesis is open carries in addition the label \emph{conditional}; questions that
-remain unresolved are called \emph{open}. Kernel-verified statements also receive written proofs or proof outlines here.
+over a stated finite range carries in addition the label \emph{Finite certificate}, and a proved
+implication whose hypothesis is open carries in addition the label \emph{Conditional}; questions that
+remain unresolved are labelled \emph{Open}. The labels for the introductory main theorems
+(Theorems~\ref{thm:A}--\ref{thm:boundary}), the remarks and the open questions in \Cref{sec:questions} are
+mapped in \ttt{VERIFICATION.md} (\Cref{sec:formal}). Kernel-verified statements also receive written proofs or proof outlines here.
 A Lean-supported label means only that the named finite step is formal; the analytic estimates,
 the measure theory and every rate are written proofs. Finite computations quoted as illustrations
 are measurements, not evidence for asymptotic statements.
@@ -417,14 +417,14 @@ left side is at most $L\le p^vL/p^e$.
 \end{proof}
 
 The sharp form of \Cref{lem:compare} for translations is proved in the companion manuscript. We quote
-it here and use it only in \Cref{prop:tails}.
+it here and use it only in \Cref{prop:tails} and \Cref{cor:retire}.
 
 \begin{theorem}[Sharp translation identity {\cite[Theorem~3.1]{CompanionH}}]\label{thm:sharpcited}\evidence{Kernel-verified}
 For all real $x,z$ and every $N\ge1$, $|D_N(x+z)-D_N(x)|\le1-D_N(z)$, with equality at $x=0$.
 \end{theorem}
 
 This is Theorem~3.1 of \emph{The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and
-Rational Operations} \cite{CompanionH}, in the same release, where it is proved; it is the Lean
+Rational Operations} \cite{CompanionH}, in release \ttt{manuscripts-v2.0.0}, where it is proved; it is the Lean
 declaration \lean{SharpTranslation}{343}{\ttt{sharp\_translation}}, with the equality case
 \lean{SharpTranslation}{386}{\ttt{sharp\_translation\_isGreatest}}. We do not reprove it. Taking $x=-z$
 gives $D_N(-z)=D_N(z)$.
@@ -1029,7 +1029,7 @@ targets in \Cref{thm:program,thm:pairs}; the bound $k$ on the period of the stat
 \section{Polynomial images below the schedule degree}\label{sec:quadratic}
 
 Throughout this section $p\nmid b$ is an odd prime, $t=\ord_p(b)$, $v_0=v_p(b^t-1)\ge1$ and $d\ge2$ is an
-integer; in \Cref{sec:quad-first,sec:quad-iso,sec:quad-null,sec:quad-proof}, which treat total degree two
+integer; in \Cref{thm:quadratic} and \Cref{sec:quad-first,sec:quad-iso,sec:quad-null,sec:quad-proof}, which treat total degree two
 as a model case, $d\ge3$.
 For an integer $a\ge1$ put $w_a(i)=p^{-av_p(i)}$ and
 \[
@@ -1039,7 +1039,7 @@ the number $X_a$ of \Cref{sec:switch} with $n_k=tk^d$. All the $X_a$ share the s
 use the lifting of exponents in the form $v_p(b^{tm}-1)=v_0+v_p(m)$ for $m\ge1$ (\Cref{sec:prelim}).
 
 \begin{theorem}[Quadratic images]\label{thm:quadratic}\evidence{Paper proof}
-Let $S$ be a finite set of positive integers and let $P\in\Q[z_a:a\in S]$ be nonconstant of total
+Assume $d\ge3$. Let $S$ be a finite set of positive integers and let $P\in\Q[z_a:a\in S]$ be nonconstant of total
 degree at most two. Then $P((X_a)_{a\in S})$ is normal to base $b$. Consequently:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item every rational polynomial of degree one or two in $X_s$, $s\ge1$, is normal to base $b$;
@@ -1471,11 +1471,13 @@ jump of the truncated mass at a centre with distinct coordinates is the Lean dec
 \leanR{PowerSumPeeling}{446}{\ttt{truncMass\_sub}}.
 \end{proof}
 
-\begin{lemma}[$q$-th derivative test {\cite[Theorem~5.13]{Titchmarsh86}}]\label{lem:qtest}\evidence{External input}
-Let $q\ge2$, $K=2^{q-1}$, and let $g$ be real with $q$ continuous derivatives on an interval $I$ of length
+\begin{lemma}[$q$-th derivative test]\label{lem:qtest}\evidence{External input}
+Let $q\ge3$, $K=2^{q-1}$, and let $g$ be real with $q$ continuous derivatives on an interval $I$ of length
 at least $1$, with $\Lambda\le|g^{(q)}|\le2\Lambda$ on $I$. Then
 $\sum_{m\in I\cap\Z}e(g(m))\ll_q|I|\Lambda^{1/(2K-2)}+|I|^{1-2/K}\Lambda^{-1/(2K-2)}$.
 \end{lemma}
+
+The case $q=3$ is \Cref{lem:third}, and $q\ge4$ is Titchmarsh's $q$-th derivative test \cite[Theorem~5.13, p.~107]{Titchmarsh86}.
 
 \begin{lemma}[Derivatives of the endpoint]\label{lem:fB}\evidence{Lean-supported paper proof}
 For real $B$ and $x>0$ with $x^d+B>0$ let $f_B(x)=(x^d+B)^{1/d}$. For $q\ge2$,
@@ -1632,7 +1634,7 @@ $A\epsilon(\tau^{1-d}|X|+\tau)H^{r-1}p^H+ANH^Ap^{(1-\mu)H}$ for a suitable $A$.
 The irregular competitors are bounded without any localization; their total mass is a fraction
 $\tilde\tau$ of all competitors wherever $X$ lies. Localizing them is impossible at a fixed scale.
 
-\begin{proposition}[Uniform isolation fails]\label{prop:nouniform}\evidence{Paper proof; finite certificate}
+\begin{proposition}[Uniform isolation fails]\label{prop:nouniform}\evidence{Paper proof; Finite certificate}
 Let $p=3$, $d=4$, $r=3$, $\epsilon=\frac14$ and $\delta_H=\epsilon/(H^23^H)$. Put
 $R_H=\lceil(8(32H^2)^4)^{1/3}\rceil+1$ and $\rho_H=1/R_H\asymp H^{-8/3}$. For every $H\ge6$, every point of
 $(2+\rho_H,2+2\rho_H]$ lies within $\delta_H$ of the value $1+1+(a/3^H)^4$ of a relevant tuple with
@@ -1751,7 +1753,10 @@ $\mathbf o(\nu)$; distinct $\nu$ give distinct lists, none a proper prefix of an
 to $S^*$). Let $\nu^*$ have the lexicographically least list, $s_*=s_{a_*}$ its first entry,
 $n_*=\nu^*_{a_*}$, $r_*=\deg\nu^*$, $m_*=r_*-n_*$, and $u_1\le\cdots\le u_{m_*}$ its remaining orders, all
 larger than $s_*$. Lexicographic minimality minimizes $s_*$ and maximizes $\nu_{a_*}$ over $T$. If
-$r_*=1$ then $T=\{X_{a_*}\}$ and $M_P\equiv A_{\nu^*}\lfloor u^{1/d}\rfloor\not\equiv0\pmod{p^{v_p(A_{\nu^*})+1}}$, so
+$r_*=1$, then $S^*=s_*$; since every slot order of every $\nu\in T$ is at least $s_*$, no $\nu\in T$ can
+have degree at least $2$, so $T=\{X_{a_*}\}$ (that is, the maximal weighted degree is attained by a unique
+monomial, which has ordinary degree one), and
+$M_P(u)\equiv A_{\nu^*}\lfloor u^{1/d}\rfloor\not\equiv0\pmod{p^{v_p(A_{\nu^*})+1}}$ on $[1,p^d)$, so
 $\{M_P=0\}$ is empty. Assume $r_*\ge2$.
 
 \emph{The centre.} Fix $G_0>\max_{\nu\in T}v_p(A_\nu\prod_a\nu_a!)+2$ and put
@@ -1762,7 +1767,9 @@ sequentially: with $B_{j-1}=\frac{s_m}{s_*}\sum_{i<j}g_i+e_{\rm prec}$, take $g_
 than $s_m\sum_{i<j}g_i+G_0$ and than $h_{\min}$, and so large that the number of tuples $(w_l)$ of total loss at
 most $B_{j-1}$, times $2\max_{0<|M|\le rp^{d(g_j+1)}}\tau(|M|)$, is less than the number of admissible
 $a_j\le\theta p^{g_j}$; then choose $a_j$ outside all solutions of $c^d-a_j^d=M\ne0$ with
-$M=p^{dg_j}(\sum_{i<j}y_i^d-\sum_lw_l^d)$. Put $M_s=\max(2,s_m)$, choose $\kappa<\min(1/(2r),1/(M_s+1))$ and
+$M=p^{dg_j}(\sum_{i<j}y_i^d-\sum_lw_l^d)$. Put $M_s=\max(2,s_m)$ and $c=\sigma_r/2$ (with $\sigma_r$ from
+\Cref{lem:margins}), choose $\kappa<\min(1/(2r),c/(2d),1/(M_s+1))$ so small that the perturbations in the row
+exponents $E_1,E_2$ of \Cref{lem:avgiso} keep $E_1,E_2\le(1-\sigma_r/2)H+O(1)$, then choose
 $\lambda\le\kappa/(3M_s)^{n_*-1}$, and require $h_1\ge\max(\lambda H,M_s\sum g_i+G_0)$,
 $h_{j+1}\ge M_s(\sum g_i+h_1+\cdots+h_j)+G_0$, $k=\sum g_i+\sum h_j\le\kappa H$ and $v=H-k$. All losses are
 distinct, and $v-s_mk\ge G_0$ for large $H$.
@@ -1794,9 +1801,9 @@ order exactly $u_{m_*+1-j}$, the remaining coordinates have total loss at most $
 $a_j$ forces $c=a_j$. At the end $\nu'=\nu^*$ and the competitor is one of the slot tuples of the jump.
 
 \emph{Other collisions.} Degree-one competitors $\nu'\in T$ have order above $s_*$ and number
-$O(p^{s_*H/o_1})=o(p^H)$; they are discarded. Competitors of degree $2\le j\le r$ satisfy $\alpha\ge\beta/r$,
-and rows with small $|B|$, removed points and exponential sums are treated exactly as in
-\Cref{lem:avgiso}, with $q\le r+1\le d$, $L_{\rm ET}=\lceil p^kH^{n_*+1}\rceil$ and an error
+$O(p^{s_*H/o_1})=o(p^H)$; they are discarded. Competitors of degree $2\le j\le r$ satisfy $\alpha\ge\beta/r$;
+by the choice of $c$ and $\kappa$ above, rows with small $|B|$, removed points and exponential sums are treated
+exactly as in \Cref{lem:avgiso}, with $q\le r+1\le d$, $L_{\rm ET}=\lceil p^kH^{n_*+1}\rceil$ and an error
 $o(H^{n_*-1}p^H)$.
 
 \emph{Main term.} Fixed higher-slot coordinates $w_{\rm hi}$ with $u_0=S(w_{\rm hi})$ leave $n_*<d$
@@ -1804,9 +1811,10 @@ order-$s_*$ slots and produce integrable singularities $(u-u_0)_+^{n_*/d-1}$ in 
 density, so isolation cannot hold uniformly in $I$. Discard competitors with $\nu'_{a_*}<n_*$, and split the
 others at a weighted higher-slot level $E_0(|I|)$: those above it number
 $O(H^{n_*-1}p^Hp^{-\eta_1E_0})$ by convergence of $\prod_j\sum_{e\ge0}p^{e(1-o_j/s_*)}$, with $\eta_1>0$; for
-the finitely many others, the lattice count
-$p^{H'}\mathrm{Vol}(R_u)-(p+1)^{n_*-1}\sum_jp^{H'-h'_j}\le\#(R_u\cap\Lambda)\le p^{H'}\mathrm{Vol}(R_u)$ for the grid
-$\Lambda=\prod_jp^{-h'_j}\Z_{>0}$ and $R_u=\{x\in(0,p)^{n_*}:\sum x_j^d\le u\}$ (pack interior-disjoint lower and
+the finitely many others, letting $H_{\rm min}=\sum_{i=1}^{n_*}h'_i$ be the sum of the minimal-slot losses,
+the lattice count
+$p^{H_{\rm min}}\mathrm{Vol}(R_u)-(p+1)^{n_*-1}\sum_{i=1}^{n_*}p^{H_{\rm min}-h'_i}\le\#(R_u\cap\Lambda)\le p^{H_{\rm min}}\mathrm{Vol}(R_u)$ for the grid
+$\Lambda=\prod_{i=1}^{n_*}p^{-h'_i}\Z_{>0}$ and $R_u=\{x\in(0,p)^{n_*}:\sum_{i=1}^{n_*}x_i^d\le u\}$ (pack interior-disjoint lower and
 upper boxes), applied on $I^+-S(w_{\rm hi})$, has error $o(H^{n_*-1}p^H)$. Hence for every interval $I$,
 \[
 \limsup_{H\to\infty}\frac{\mathrm{Comp}(I^+)}{H^{n_*-1}p^H}\le C_P\int_If,\qquad
@@ -1843,7 +1851,7 @@ Take $L=\lfloor c_0\log N\rfloor$ with $c_0\log p\le rs/(8d)$, $(c_0\log p)/s<r/
 $c_0(1+d/s)\log p<1/2$; the last condition puts every shift of the shells $J<J_0(L)$ below $\sqrt N$. Fix
 $\epsilon_1=1/(6d)$ and $\eta_0=\min(\frac12,\frac{rs}{8d})$.
 
-\emph{Runs.} Cut $[1,N]$ at the insertion positions, at the shell boundaries $tp^{dJ}$, at the
+\emph{Runs.} Cut $[0,N)$ at the insertion positions, at the shell boundaries $tp^{dJ}$, at the
 $O(\log N\cdot L^{r-1}p^{L/s})=O(N^{r/d})$ cell boundaries of $M_r\bmod p^L$ and at $\lceil\sqrt N\rceil$; this
 gives $O(N^{r/d})$ maximal half-open runs $[n_0,n_0+T_0)$, each lying entirely below $\lceil\sqrt N\rceil$ or
 entirely at or above it. On a run, $R_{n_0+j}\equiv b^jR_{n_0}\pmod1$, so $q_n$ and the residue of $M_r(u)$ are
@@ -1894,8 +1902,11 @@ set of monomials attaining it; $\nu^*$ is the monomial of $T$ with the lexicogra
 slot orders, with smallest order $s_*$ of multiplicity $n_*$, degree $r_*$ and remaining orders
 $u_1\le\cdots\le u_{m_*}$; $M_P=\sum_{\nu\in T}A_\nu M_\nu$ is the weighted mass. Every list of a monomial in
 $T$ has entries at least $s_*$ and at most $n_*$ entries equal to $s_*$, and no list is a proper prefix of
-another. If $r_*=1$, then $T=\{X_{a_*}\}$ and $M_P\equiv A_{\nu^*}\lfloor u^{1/d}\rfloor$; this is the case of a
-\emph{single linear maximizer}. Assume now $r_*\ge2$, and fix the bounded part $(y_j)_{j\le m_*}$ of the centres
+another. As shown in the proof of \Cref{thm:several}, $r_*=1$ holds if and only if $T=\{X_{a_*}\}$, in which
+case $M_P(u)\equiv A_{\nu^*}\lfloor u^{1/d}\rfloor\pmod{p^{v_p(A_{\nu^*})+1}}$ on $[1,p^d)$; this is the case
+of a \emph{unique maximizing monomial of ordinary degree one} (by contrast, a weighted-degree tie such as
+$X_2+X_1^2$ with $s_1=1$, $s_2=2$ has $\mathbf o(2,0)=(1,1)<(2)=\mathbf o(0,1)$, hence $r_*=2$, and falls
+outside the linear branch). Assume now $r_*\ge2$, and fix the bounded part $(y_j)_{j\le m_*}$ of the centres
 and the constants $G_0$ and $e_{\rm prec}$ as in that proof.
 
 For the rate the free losses range over boxes of length comparable to $H$. Put $\beta_j=\lambda H(24s_m)^{j-1}$
@@ -1916,9 +1927,12 @@ isolated centre $M_P\bmod p^{\pi_H}$ is constant on $(\xi-\delta_H,\xi)$ and on 
 $A_{\nu^*}\prod_a\nu^*_a!\,p^{w^*}\not\equiv0\pmod{p^{\pi_H}}$ at $\xi$.
 
 \begin{lemma}[Weighted averaged isolation]\label{lem:wiso}\evidence{Lean-supported paper proof}
-Assume $r_*\ge2$. Choose, in this order: $c>0$ small; $\kappa\in\bigl(0,\min(c/d,\,1/(2(s_*+1)),\,1/(s_m+2))\bigr)$;
-$\lambda>0$ as above; $\mu_0\in(0,\min(1/d,1/(2r)))$ smaller than $\lambda/3$, than $1/(2(s_*+1))-\kappa$ and than
-the margin $\sigma_r$ of \Cref{lem:margins}; and then $A,H_*\ge1$ and $\epsilon_0>0$. For $H\ge H_*$,
+Assume $r_*\ge2$. Choose, in this order: $c=\sigma_r/2$, where $\sigma_r$ is the margin of \Cref{lem:margins};
+$\kappa\in\bigl(0,\min(1/(2r),\,c/(2d),\,1/(2(s_*+1)),\,1/(s_m+2))\bigr)$ so small that the perturbation terms
+in the row exponents $E_1,E_2$ of \Cref{lem:avgiso} keep $E_1,E_2\le(1-\sigma_r/2)H+O(1)$;
+$\lambda\in\bigl(0,\kappa(24s_m)^{-n_*}/4\bigr]$;
+$\mu_0\in\bigl(0,\min(1/d,\,1/(2r),\,\sigma_r/8,\,\lambda/3,\,c/d-\kappa,\,1/(2(s_*+1)))\bigr)$;
+and then $A,H_*\ge1$ and $\epsilon_0>0$. For $H\ge H_*$,
 $p^{-\mu_0H/8}\le\epsilon\le\epsilon_0$, $0<\tau\le1$, and every union $E\subset[1,p^d)$ of $J_E\ge1$ intervals, the
 centres with value in $E$ number at least $A^{-1}|E|V_H-AJ_EH^Ap^{\kappa H}$, and those of them that are not
 isolated number at most
@@ -1957,9 +1971,13 @@ $H'/r\le v'\le H'$, and there are $O(H^{O(r)}p^{k+H'-v'})$ rows for given losses
 competitor coordinate of loss above $cH/d$, and varying it over the admissible interval saves
 $p^{(c/d-\kappa)H}$. For $|B|\ge p^{-cH}$ the rows are those of \Cref{lem:avgiso}, with the derivative test of
 order $q\le r+1\le d$ (\Cref{lem:qtest,lem:fB}), row cutoff $\lceil p^kH^{n_*+1}/\epsilon\rceil$, and the margins of
-\Cref{lem:margins}, which apply because $H'\le H+O(1)$ and $v'\ge H'/r$. Intersecting each row with the
+\Cref{lem:margins} with $\alpha=\min(1,v'/H)$ and $\beta=\min(1,H'/H)$, which apply because
+$\beta/r\le\alpha\le\beta\le1$ and $0\le H'-\beta H\le C$, $0\le v'-\alpha H\le C$ (and $q\le r+1\le d$ avoids
+the capped term). Removed points cost $O(H^{O(r)}p^{(1-\kappa)H})$ since $\kappa\le1/(2r)$, and pieces with
+fewer than two points cost $O(J_EH^{O(r)}p^{(1-1/r+\kappa)H})$. Intersecting each row with the
 $O(\delta_H)$-enlargement $E^+$ of $E$ gives at most $J_E+O_r(H)$ pieces by monotonicity; bounding each piece by the
-full row bound costs at most $J_EH^{O(r)}$. These errors fit the last term of the claim.
+full row bound costs at most $J_EH^{O(r)}$. Since $\mu_0<\min(\sigma_r/8,c/d-\kappa,\lambda/3,1/(2r))$ and
+$\epsilon^{-1/(2K_q-2)}\le p^{\mu_0H/48}$, these errors fit the last term of the claim.
 
 \emph{Main term.} What remains is $O(\epsilon)$ times the weighted count of competitor points in $E^+$, allowing
 non-unit numerators for the fine row grid: each anchor contributes $O(\epsilon p^{-k}H^{1-n_*}+1/L_{\rm ET})$, which
@@ -1975,7 +1993,8 @@ summing as in the main term bounds these competitors by $O(\tau'^{1-d}|E^+|V_H)$
 If all coordinates of loss at least $g_0$ lie below $\tau'$, choose one; its positive grid has at most $\tau'p^g$
 such points, which gives $O(\tau'V_H)$ in all. This holds even when fixed higher-order slots translate the power sum
 into $E$ and the density of the remaining coordinates is singular. Finally $|E^+|\le|E|+O(J_E\delta_H)$, so the
-enlargement costs $O(J_Ep^{(d-1)\mu_0H})$ after multiplication by $\epsilon$, and $\mu_0<1/(2r)$ absorbs all errors.
+enlargement costs $O(J_Ep^{(d-1)\mu_0H})$ after multiplication by $\epsilon$, which fits $O(J_Ep^{(1-\mu_0)H})$
+because $\mu_0<1/d$, and $\mu_0<1/(2r)$ absorbs the remaining errors.
 \end{proof}
 
 The regular/irregular split replaces the Lebesgue-point localization of \Cref{thm:several}; this is what makes
@@ -1987,9 +2006,9 @@ degree $r\le d-1$. Then
 \[
 D_N(P(X_1,\ldots,X_m))\ll_{P,b,p,d,\mathbf s}(\log\log N)^{-d/(d-1)} .
 \]
-If the largest weighted degree $\max\{\sum_as_a\nu_a\}$ over the monomials of $P$ is attained by a single monomial
-of degree one, then $D_N(P(X_1,\ldots,X_m))\ll_PN^{-\eta_P}$ for some $\eta_P>0$; this applies to every nonconstant
-linear form.
+If the largest weighted degree $\max\{\sum_as_a\nu_a\}$ over the nonconstant monomials appearing with nonzero
+coefficient in $P$ is attained by a unique monomial, and that monomial has ordinary degree one, then
+$D_N(P(X_1,\ldots,X_m))\ll_PN^{-\eta_P}$ for some $\eta_P>0$; this applies to every nonconstant linear form.
 \end{theorem}
 
 \begin{proof}
@@ -1999,30 +2018,35 @@ linear form.
 \end{equation}
 Iterate \Cref{lem:wiso} on an outer cover of this set by unions of intervals, starting from $[1,p^d)$, exactly as in
 the proof of \Cref{thm:smallball}. At a step with current measure $x>(\log L)^{-d/(d-1)}$ take
-$\tau=(x/p^d)^{1/d}$ and $\epsilon=c_Px^{(d-1)/d}$ with $c_P$ small, so that the first term of the collision bound
+$\tau=(x/p^d)^{1/d}$ and $\epsilon=c_Px^{(d-1)/d}$ with $c_P\le\min(\epsilon_0p^{-(d-1)},1/(8p^dA^2))$ small, so that
+$\epsilon\le\epsilon_0$ and the first term of the collision bound
 costs at most a quarter of the main term. Use levels starting at $H_0\asymp1+\log\log L$ with a sufficiently large
 constant and multiplied each time by an integer $\Gamma>4/\mu_0$; the previous deletions have
 $O((j+1)H_{\rm prev}^{O(r)}p^{H_{\rm prev}})$ components, so the second error term and the boundary loss are $o(xV_H)$, and
 $\epsilon\ge p^{-\mu_0H/8}$. At each isolated centre one flank of length $\delta_H/2$ misses the target residue as long as
 $\pi_H\le L$, and the flanks are disjoint up to $O(J_E)$ boundary flanks. The new measure is at most
 $x(1-c'_Px^{(d-1)/d})$, so $x^{-(d-1)/d}$ increases by a fixed amount at each of the $\gg\log L$ available levels, which
-proves \eqref{eq:wsmallball}. If $r_*=1$, the residue $A_{\nu^*}\lfloor u^{1/d}\rfloor$ is nonzero modulo
-$p^{v_p(A_{\nu^*})+1}$, because $\lfloor u^{1/d}\rfloor\in[1,p-1]$, and the set in \eqref{eq:wsmallball} is empty for
-$L>v_p(A_{\nu^*})$.
+proves \eqref{eq:wsmallball}. If $r_*=1$, then $M_P(u)\equiv A_{\nu^*}\lfloor u^{1/d}\rfloor\not\equiv0\pmod{p^{v_p(A_{\nu^*})+1}}$
+because $\lfloor u^{1/d}\rfloor\in[1,p-1]$, so the zero set $\{u\in[1,p^d):M_P(u)\equiv0\pmod{p^L}\}$ is empty for
+$L>v_p(A_{\nu^*})$ (which is the case $w=0$ needed below).
 
-\emph{Digits.} Write $b^eP=Y/D$ with $Y=\sum_\nu A_\nu X^\nu$ integral and $D>0$ prime to $b$; the shift by $e$ costs $e/N$.
+\emph{Digits.} Write $b^eP=Y/D$ with $Y=\sum_\nu A_\nu X^\nu$ integral and $D>0$ prime to $b$, and let $M_Y$ be
+the weighted mass of $Y$ (defined as $M_P$ above for integer coefficients); the shift by $e$ costs $e/N$.
 Take $L=\lfloor c_0\log N\rfloor$ with $c_0>0$ so small that $tp^{dJ_1(L)}\le\sqrt N$ for large $N$ (recall
 $J_1(L)\le2L+2$), that $L\le(S^*/(8d))\log_pN$, and that the number $O(\log N\cdot L^rp^{L/s_1})$ of cells of
-$M_P\bmod p^L$ in all shells through $N$ is $o(N^{r/d})$. Then every shift $n\ge\sqrt N$ is frozen, and by
-\eqref{eq:freezeJ} its normalized prefix is $M_P(u(n))$ modulo $p^L$; division by $D$ changes the depth by a fixed
-amount. Cut $[1,N]$ at the $O(N^{r/d})$ insertion positions, the shell boundaries, the cell boundaries and
-$\lceil\sqrt N\rceil$, trim the final $B=\lceil2\log_bN\rceil$ positions of each run, and discard the runs below
-$\lceil\sqrt N\rceil$, the runs with untrimmed length below $N^{1-r/d-\epsilon_1}$, $\epsilon_1=1/(6d)$, and the runs whose
-residue is $0$ modulo $p^{L-v_p(A_{\nu^*})-O(1)}$. In a full or partial shell the shift grid has mesh
-$1/(tp^{dJ})$, so counting on cells costs $O(1)$ per cell beyond the failed measure times $tp^{dJ}$; summing the
-geometric shell sizes, \eqref{eq:wsmallball} discards $O(N(\log L)^{-d/(d-1)})$ shifts, and nothing in the case of a
-single linear maximizer. On a retained run the reduced denominator is $p^{e'}Q'$ with $Q'$ dividing a fixed integer
-prime to $pb$ and $S^*J-L-O(1)\le e'\le S^*J+O(1)$, so after multiplication by $h\le N^{\eta_0}$ the pole exponent
+$M_Y\bmod p^L$ in all shells through $N$ is $o(N^{r/d})$. Then every shift $n\ge\sqrt N$ is frozen, and by
+\eqref{eq:freezeJ} its normalized prefix $p^{S^*J}b^{-n}R_n(Y)$ is $M_Y(u(n))$ modulo $p^L$; division by $D$
+changes the depth of the model $R_n(Y)/D$ by a fixed amount. Cut $[0,N)$ at the $O(N^{r/d})$ insertion positions,
+the shell boundaries, the cell boundaries and $\lceil\sqrt N\rceil$, trim the final $B=\lceil2\log_bN\rceil$
+positions of each run, and discard the runs below $\lceil\sqrt N\rceil$, the runs with untrimmed length below
+$N^{1-r/d-\epsilon_1}$, $\epsilon_1=1/(6d)$, and the runs whose residue satisfies $M_Y(u)\equiv0\pmod{p^L}$. As in
+\Cref{thm:effective}, the coefficients of $Y$ at $b^{-m}$ are $O(m^{(r-1)/d})$ with $(r-1)/d<1$, so
+$|b^nb^eP-R_n(Y)/D|\le N^{-1}$ at all trimmed positions for large $N$. In a full or partial shell the shift grid
+has mesh $1/(tp^{dJ})$, so counting on cells costs $O(1)$ per cell beyond the failed measure times $tp^{dJ}$;
+summing the geometric shell sizes, \eqref{eq:wsmallball} for $M_Y$ at $w=0$ discards $O(N(\log L)^{-d/(d-1)})$
+shifts for $r_*\ge2$, and nothing for large $N$ in the case $r_*=1$ of a unique maximizing monomial of ordinary
+degree one. On a retained run $v_p(p^{S^*J}b^{-n}R_n(Y))\le L-1$, so the reduced denominator of $R_n(Y)/D$ is
+$p^{e'}Q'$ with $Q'$ dividing a fixed integer prime to $pb$ and $S^*J-L+1\le e'\le S^*J+v_p(D)$; after multiplication by $h\le N^{\eta_0}$ the pole exponent
 $e$ satisfies $c_1\log N\le e\le c_2\log N$ with constants $c_1,c_2>0$, for small $\eta_0$. The stride
 $\tau=\lcm(t,\ord_{Q'}b)$ is bounded, $A(b^\tau)=O(1)$, and $M_0\ge T/\tau\gg N^{1-r/d-\epsilon_1}$, so
 $p^{\theta e}\le M_0$ with $\theta=\min(1,(d-r-1/2)/S^*)>0$; here $d\ge r+1$ is used. The Erd\H{o}s--Tur\'an
@@ -2180,8 +2204,9 @@ Throughout this section $p\nmid b$ is an odd prime, $s\ge1$, $d\ge2$ and $C=C(b,
 $r$-tuple $(i_1,\ldots,i_r)$ of positive integers the \emph{level} is $v_p(i_1)+\cdots+v_p(i_r)$ and the
 \emph{position} is $i_1^d+\cdots+i_r^d$, so that $C^r=\sum_mc(m)b^{-tm}$ with $c(m)$ the sum of $p^{-s\ell}$ over the
 tuples of level $\ell$ at position $m$. At $d=r$ the ordered tuples with position at most $X$ number
-$\sim V_{r,d}X$, with $V_{r,d}=\Gamma(1+1/d)^r/\Gamma(1+r/d)$, so the sparsity hypothesis (i) of
-\Cref{prop:criterion} fails.
+$\sim V_{r,d}X$, with $V_{r,d}=\Gamma(1+1/d)^r/\Gamma(1+r/d)$; because \Cref{prop:criterion}(i) counts distinct
+nonzero positions rather than ordered representations, tuple counting ceases to supply the power-saving
+sparsity hypothesis (i) (and at $d=2$ Landau's theorem rules out every power saving).
 
 \subsection{What survives, and a barrier}
 
@@ -2199,8 +2224,9 @@ $M_r\bmod p^{L-v_p(A)}$ is as in \Cref{lem:reductionr}. For the last claim, the 
 set for $\omega$ is contained in $\{n:\omega(n)<L\}\cup\{n:v_p(q_n)<rsJ(n)-L\}$ for every fixed $L$.
 \end{proof}
 
-So the $p$-adic half of the method survives at $d=r$. The real half does not: the runs between insertions
-are too short for their denominators, and no estimate that sees only the denominator can help.
+So the $p$-adic half of the method survives at $d=r$. On the real side, whenever runs between insertions are
+shorter than $\log_b(q/2)$---as we prove for almost every shift at $d=2$ (\Cref{thm:runs})---no estimate
+that sees only the denominator can help.
 
 \begin{lemma}[Denominators do not determine digits]\label{lem:barrier}\evidence{Paper proof}
 Let $q=p^e$ and let $T\ge1$ with $b^T\le q/2$. Then every word of $T$ base-$b$ digits is the leading word of
@@ -2225,11 +2251,14 @@ $|e(\theta)-1|\le2\pi|\theta|$ and $\sum_{j<T}b^j=(b^T-1)/(b-1)$.
 
 Thus a bound for $\sup_{p\nmid a}|\sum_{j<T}e(hab^j/q)|$ uniform in the numerator cannot improve on the
 trivial bound by more than $O_h(1)$ when $T\le\log_b(\epsilon q)$, whatever method produces it. At $d=r$ the
-shifted prefixes have $\log q_n\asymp\log N$ on a set of density close to one (\Cref{prop:depthtight}), while
-the gaps between insertions are short: for $d=2$ the distinct positions are the sums of two positive
-squares, of which there are $\asymp X/\sqrt{\log X}$ up to $X$ by Landau's theorem \cite{Landau08}, and for
-$d=3$ they are the sums of three positive cubes, of which there are at least $X^{0.917}$ by Wooley's theorem
-\cite{Wooley15} and at most $(V_{3,3}/6+o(1))X$, conjecturally a positive proportion \cite{DHL06}.
+shifted prefixes have $\log q_n\asymp\log N$ on a set of density close to one (\Cref{prop:depthtight}). For
+$d=2$ the distinct positions are the sums of two positive squares, of which there are $\asymp X/\sqrt{\log X}$
+up to $X$ by Landau's theorem \cite{Landau08}, ruling out every power saving in \Cref{prop:criterion}(i) and
+giving mean gap $\asymp\sqrt{\log X}$ (made precise in \Cref{thm:runs}). For $d=3$ the distinct positions are
+the sums of three positive cubes, of which there are $\gg X^{0.91709477}$ up to $X$ by Wooley's theorem
+\cite{Wooley15} and at most $(V_{3,3}/6+o(1))X$, conjecturally a positive proportion \cite{DHL06}; Wooley's
+lower bound alone does not rule out a power saving in the support count, though the independent packet barrier
+of \Cref{prop:packets} applies in every degree $d=r\ge2$.
 
 \subsection{Retirement of the integer part at \texorpdfstring{$d=2$}{d = 2}}
 
@@ -2297,7 +2326,7 @@ $|I|\ge1/M$, then $1-\mu_z(I)+|I|\ge1/M\ge(1-D(Mz))/M$.
 \end{proof}
 
 The converse of the second inequality fails: for $b=2$, $D_N(1/3)=2/3$ for $N\ge2$ while $D_N(1)=1$. For
-normality the converse holds (a case of Wall's theorem on rational multiples): if $Mx$ is normal, every
+normality the converse holds (a case of Wall's theorem on rational multiples \cite{Wall49}): if $Mx$ is normal, every
 weak limit $\nu$ of the orbit measures of $x$ is $T$-invariant (\Cref{lem:necessity}) and satisfies
 $\nu(I)\le\nu(M^{-1}(MI))=M|I|$ for closed arcs $I$ of length below $1/M$, so $\nu\le M\lambda$, and ergodicity of
 Lebesgue measure $\lambda$ under $T$ forces $\nu=\lambda$.
@@ -2367,8 +2396,8 @@ intersect the sets of (ii) and (iii), and let $L\to\infty$.
 
 Integer jumps $z_H(m)\in\Z$ do not move the rational orbit, so the orbit of $\fr{R_n(Z_H)}$ restarts only at
 the positions $\mathcal P_H^{\rm frac}=\{m\in\mathcal P_H:z_H(m)\notin\Z\}$, and an argument using the rational orbit alone may
-merge runs across integer jumps. Such jumps occur: $16810=13^2+129^2=41^2+123^2=67^2+111^2$ has exactly six
-ordered representations, all of level one for $p=3$, so $z_0(16810)=2$. For the merged runs we can prove only
+merge runs across integer jumps. Such jumps occur: for $p=3$ and $s=1$, $16810=13^2+129^2=41^2+123^2=67^2+111^2$ has exactly six
+ordered representations, all of level one, so $z_0(16810)=6/3=2$. For the merged runs we can prove only
 the mean.
 
 \begin{proposition}[Fractional jumps]\label{prop:fractional}\evidence{Paper proof}
@@ -2425,7 +2454,7 @@ Write $C^2=\sum_mc(m)b^{-tm}$ with $c(m)=\sum p^{-s(v_p(i)+v_p(j))}$ over $i,j\g
 coordinate at a position $m'\le M$ has $v_p\le\lfloor\log_p\sqrt M\rfloor$, so the shifted prefix $R$ at the shift
 $tM$ has reduced denominator dividing $p^{2s\lfloor\log_p\sqrt M\rfloor}\le M^s$. Suppose $C^2=A/Q$. The tail
 $T_M=\sum_{m>M}c(m)b^{-t(m-M)}$ is positive and equals $b^{tM}A/Q-R$, a rational whose denominator divides
-$QM^s$; hence $T_M\ge1/(QM^s)$, also when $R$ is an integer. Now let $M<M+g$ be consecutive elements of $\mathcal S$.
+$Qp^{2s\lfloor\log_p\sqrt M\rfloor}$ and is at most $QM^s$; hence $T_M\ge1/(QM^s)$, also when $R$ is an integer. Now let $M<M+g$ be consecutive elements of $\mathcal S$.
 Then $c(m)=0$ for $M<m<M+g$, and $c(m)\le r_2(m)\le4\tau(m)\ll_\epsilon m^\epsilon$ (this also covers positions that have
 only representations with a zero coordinate). Since consecutive squares give $g\le2\sqrt M+1$,
 \[
@@ -2501,8 +2530,10 @@ In particular $\log\den(y_{i+j}-y_i)/\log Y\to s$ in relative density, uniformly
 \end{proposition}
 
 \begin{proof}
-By \Cref{thm:jumplaw}, differencing its asymptotics at the endpoints, there are $\gg_HY/\sqrt{\log Y}$ arrivals with
-$Y/2\le m_i\le Y$. Fix $L$. By \Cref{thm:smallball} with $d=r=2$, the frozen set on which $M_2\equiv0\pmod{p^L}$ has
+Since $p^{2k}\mathcal F_p\subseteq\mathcal P_H^{\rm frac}$ (\Cref{thm:jumplaw}(i)) and the proof of
+\Cref{thm:jumplaw}(ii) gives $|\mathcal F_p\cap[1,X]|\sim\frac{c}{2}X/\sqrt{\log X}$ with $c>0$, differencing
+this asymptotic for the scaled subset $p^{2k}\mathcal F_p$ at $Y/2$ and $Y$ gives $\gg_HY/\sqrt{\log Y}$
+arrivals with $Y/2\le m_i\le Y$. Fix $L$. By \Cref{thm:smallball} with $d=r=2$, the frozen set on which $M_2\equiv0\pmod{p^L}$ has
 finitely many component intervals in each normalized shell and measure $O((\log L)^{-2})$; on every other cell,
 freezing (\Cref{lem:freezer}) and \Cref{prop:filtration} give $e_i\ge s\log_pY-O_{H,L}(1)$. The relevant shifts meet
 $O_p(1)$ shells. In the position variable the bad cells have total length $O(Y(\log L)^{-2})$, and differencing
@@ -2570,7 +2601,7 @@ $\limsup_ND_N\le1-\min(\epsilon,\eta)$.
 
 For $d=r=3$ the identity of \Cref{prop:filtration} holds, with $\sum_{m\le Y}a_H(m)\le3^HV_{3,3}Y$ for
 $C(2,3,1,3)^3=\xi^3$. \Cref{lem:sparseint} would give $D_N(X_H)\to1$ if the sums of three positive cubes had
-density zero. They number at least $Y^{0.91709477}$ up to $Y$ \cite{Wooley15} and at most $(V_{3,3}/6+o(1))Y\approx
+density zero. They number $\gg Y^{0.91709477}$ up to $Y$ \cite{Wooley15} and at most $(V_{3,3}/6+o(1))Y\approx
 0.1187Y$, and the model of Deshouillers, Hennecart and Landreau \cite{DHL06} predicts density about $0.0999$. If
 that density is positive, the support of $X_H$ has positive lower density for large $H$, the transfer says
 nothing, and the mean run length of $Z_H$ is $O_H(1)$ while $\log_2q_n\asymp\log N$ on a set of density close to
@@ -2602,7 +2633,7 @@ contributes $3\cdot3^{s(3a-\ell)}\equiv0\pmod9$.
 So forced innovations of unbounded depth occur at sparse positions, alongside the packet obstruction of
 \Cref{prop:packets}. A long gap would again give irrationality.
 
-\begin{proposition}[A conditional irrationality criterion]\label{prop:cubiccond}\evidence{Paper proof; conditional}
+\begin{proposition}[A conditional irrationality criterion]\label{prop:cubiccond}\evidence{Paper proof; Conditional}
 If consecutive sums $M<M+g$ of three positive cubes satisfy $\limsup g/\log M>2/(3\log2)$, then $\xi^3$ is irrational.
 \end{proposition}
 
