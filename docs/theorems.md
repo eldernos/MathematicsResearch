@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3777 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1053 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1055 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5849,6 +5849,15 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase60Bridges.base3_cantor_doubling_identity`](../NormalityChecker/Phase60Bridges.lean#L1121) [GF-529](results.md#gf-529) | Doubling exchanges the outer missing-digit sets with the middle missing-digit set on the circle, including endpoints. |
 | [`Phase60Bridges.missingZero_ternary_endpoints`](../NormalityChecker/Phase60Bridges.lean#L1129) [GF-529](results.md#gf-529) | The two nonterminating endpoint witnesses belong to the closed missing-zero set. |
 | [`Phase60Bridges.base3_cantor_doubling_witness`](../NormalityChecker/Phase60Bridges.lean#L1136) [GF-529](results.md#gf-529) | The two doubled sets share the nonzero circle phase `2/3` at multiplier one. |
+
+### Phase61DiscrepancySharpness
+
+[`NormalityChecker/Phase61DiscrepancySharpness.lean`](../NormalityChecker/Phase61DiscrepancySharpness.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L223) [GF-530](results.md#gf-530) | A sparse hexadecimal origin with smooth bounds and the stated insertion envelope has the sharp discrepancy limits in both radices. |
+| [`Phase61DiscrepancySharpness.exists_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L1296) [GF-530](results.md#gf-530) | For any divergent nondecreasing positive rate, one transcendental sparse origin has the smooth-denominator bounds, ordinary exponent two, and the three… |
 
 ### PositivePowerRadix
 

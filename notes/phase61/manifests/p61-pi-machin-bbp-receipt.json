@@ -1,0 +1,100 @@
+{
+  "assertion_tested": {
+    "control_cylinder_last": 1023,
+    "control_spikes": [
+      26,
+      48,
+      96,
+      192,
+      384,
+      768
+    ],
+    "control_splice_first": 24,
+    "hexadecimal_starts": [
+      0,
+      255
+    ],
+    "successor_guard": 256
+  },
+  "atomic_stages": [
+    {
+      "elapsed_ns": 153783118,
+      "sha256": "d4aa810a615caf25c57117bcce5cc8a07a9f4c12e3da127033c2b354f5ed4f71",
+      "stage": "rows"
+    }
+  ],
+  "caps": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "sqlite_page_bytes": 4096,
+    "sqlite_pages": 16384
+  },
+  "checkpoint_slot": "jobs/p61-pi-machin-bbp",
+  "cpu_affinity": 8,
+  "entry_workers": 0,
+  "evidence": "Finite certificate",
+  "exit_workers": 0,
+  "host": "Hail",
+  "initial_split_stage_count": 0,
+  "job": "p61-pi-machin-bbp",
+  "kill_grace_seconds": 5,
+  "nice": 10,
+  "normal_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normal_replay_stdout_sha256": "eefc0334fde906739dabb17596357cf58e9e094b15c5c330b95137cdf01f6564",
+  "optimized_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "optimized_replay_stdout_sha256": "eefc0334fde906739dabb17596357cf58e9e094b15c5c330b95137cdf01f6564",
+  "packet_bytes": 14482,
+  "packet_sha256": "b6c9738b67a150dbb753f9f40b55a38c8c2c0e77f8ca626515a3e2535823016f",
+  "phase60_unchanged": true,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "replay_commands": [
+    [
+      "python3",
+      "-I",
+      "-B",
+      "manifests/phase61_hail_worker.py",
+      "p61-pi-machin-bbp",
+      "replay",
+      "manifests/p61-pi-machin-bbp-results.json"
+    ],
+    [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "manifests/phase61_hail_worker.py",
+      "p61-pi-machin-bbp",
+      "replay",
+      "manifests/p61-pi-machin-bbp-results.json"
+    ]
+  ],
+  "replay_result": {
+    "job": "p61-pi-machin-bbp",
+    "packet_sha256": "b6c9738b67a150dbb753f9f40b55a38c8c2c0e77f8ca626515a3e2535823016f",
+    "stages": 1,
+    "verified": true
+  },
+  "repository_base_revision": "ab69fc280a9b5e9d7c2568ce1df1f2ea49f21f43",
+  "run_status": "completed",
+  "snapshot": {
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "3bc0de1059f7f584f941ec5a6d2afa44c3d784b1297a1ab992155db909be4ec2",
+    "size": 888832,
+    "snapshot": "p61-pi-machin-bbp.sqlite",
+    "stages": [
+      [
+        "rows",
+        "d4aa810a615caf25c57117bcce5cc8a07a9f4c12e3da127033c2b354f5ed4f71",
+        153783118
+      ]
+    ]
+  },
+  "sources": {
+    "phase61_hail_pi.py": "55abdaf84677623daedc770e4d93af0c53a74d9d77c7c2c7fcc0779e559cab3b",
+    "phase61_hail_worker.py": "6311d55d88f76e250f071602efaaf64efcf0d216ba1a79d204f5109d723c9484"
+  },
+  "sqlite": "3.46.1",
+  "wall_timeout_seconds": 150
+}

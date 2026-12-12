@@ -1,6 +1,11 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 61 Phase61DiscrepancySharpness headline declarations (3 public declarations).
+#print axioms NormalityChecker.Phase61DiscrepancySharpness.ordinaryIrrationalityExponentTwo
+#print axioms NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness
+#print axioms NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness
+
 -- Phase 57 Phase57QuadraticFamily headline declarations (37 public theorems).
 #print axioms NormalityChecker.Phase57QuadraticFamily.root_translate_positive
 #print axioms NormalityChecker.Phase57QuadraticFamily.trace_fract
@@ -2250,7 +2255,10 @@ run_cmd do
     ``NormalityChecker.Phase60Bridges.nine_shift_covering_sharp_card,
     ``NormalityChecker.Phase60Bridges.multiplier_log_contraction_below_threshold,
     ``NormalityChecker.Phase60Bridges.fixedPoint_separation_finiteN_floor,
-    ``NormalityChecker.Phase60Bridges.base3_cantor_doubling_identity]
+    ``NormalityChecker.Phase60Bridges.base3_cantor_doubling_identity,
+    ``NormalityChecker.Phase61DiscrepancySharpness.ordinaryIrrationalityExponentTwo,
+    ``NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness,
+    ``NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness]
   let env ← getEnv
   let mut audited := results.toArray
   let mut internalOptimization := #[]

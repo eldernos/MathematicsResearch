@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 60"
+status_as_of = "Phase 61"
 category_count = 5
-record_count = 281
+record_count = 285
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4530,3 +4530,67 @@ bypass_conditions = "Restrict converse K_b transfer to m | b^r (or use the logar
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with 21,123 exact checks; the logarithmic multiplier contraction, finite-N fixed-point floor, and base-3 Cantor doubling identity are kernel-verified in NormalityChecker.Phase60Bridges)"
 sources = ["notes/phase60/w1-w-wildcard-neon.md","notes/phase60/r1-w-review-sol.md","notes/phase60/r1-w-recheck-sol.md","notes/phase60/r1-w-final-sol.md","scripts/phase60_w1_w_neon.py"]
+
+[[barrier]]
+id = "BA-282"
+name = "Kernel-verified bases-2/16 sharpness and two-sided finite-prime Ridout all-power-of-two sharpness barrier y_G with all-prefix D_N → 1 and arbitrarily slow R_N = o(G(N))"
+category = "information_limitation"
+registry_ids = ["GF-524","GF-528","GF-530"]
+expansion_ids = ["EA-01","EA-05"]
+benchmarks = ["BC-08","BC-09","BF-24"]
+target_property = "Proving D⁻(x; 2^k) < 1 or any fixed lower growth rate R_N(x; 2^k) ≥ c G(N) solely from transcendence, μ(x) = 2, all two-sided finite-prime Ridout inequalities |x − p/q| > s_P(|p|) s_D(q) q^{−2−ε}, and all-radix N(1 − D_N(x; b))/(log N)² → +∞."
+blocked_mechanism = "Improving the divergence rate R_N(x; 2^k) → +∞ or ruling out all-prefix concentration D_N(x; 2^k) → 1 from SmoothBound, μ(x) = 2, or full two-sided finite-prime Ridout inequalities alone."
+statement = "Strictly strengthening BA-278 in both scope and formalization: (1) NormalityChecker.Phase61DiscrepancySharpness kernel-verifies in Lean 4.36.0 (zero external inputs, standard axioms only) that for every positive nondecreasing G(N) → +∞ there exists a transcendental witness y satisfying SmoothBound y, ordinaryIrrationalityExponentTwo y, all-radix R_N(y; b) → +∞, and along every prefix in bases 2 and 16 simultaneously D_N(y; b) → 1 and R_N(y; b) = o(G(N)). (2) On paper (W1-P1), almost every draw y_G from the same middle-half-cell sparse spike measure satisfies full two-sided finite-prime Ridout inequalities for all finite prime sets P, D (overlapping P ∩ D and unreduced fractions allowed, crediting Yu arXiv:2612.11441 §6.4 for prime-part grouping), all-radix R_N(y_G; b) → +∞, and all-prefix D_N(y_G; 2^k) → 1 and R_N(y_G; 2^k) = o(G(N)) simultaneously for every fixed power-of-two base b = 2^k (k ≥ 1). Unlike Yu's Theorem 1.6 (which achieves D⁻ = 0, D⁺ = 1 across all bases simultaneously) and Paper 05 Theorem 1.4 (dim_H = 1, barred from zero-dimensional K_b), this barrier blocks D⁻ < 1 along all prefixes."
+witness_or_bound = "NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness (Lean 4.36.0); y_G middle-half-cell sparse spike measure (`phase61_w1_p1_sharpness_astra.py`, 342 exact scale ratios across A ∈ {1, 8} and 764 all-prefix checks)."
+bypass_conditions = "Exploit effective/quantitative Diophantine bounds beyond ineffective Ridout, or native origin structure specific to π or log 2 beyond two-sided finite-prime Ridout inequalities."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Denominator-form SmoothBound + transcendence + ordinaryIrrationalityExponentTwo + all-prefix D_N → 1, R_N = o(G(N)) in bases 2 and 16 kernel-verified in NormalityChecker.Phase61DiscrepancySharpness; two-sided finite-prime Ridout and all power-of-two bases 2^k are Paper proof + Finite certificate."
+sources = ["notes/phase61/w1-p1-sharpness-twosided-astra.md","notes/phase61/r1-p1-sharpness-review-neon.md","notes/phase61/w1-f2-lean-sharpness-sol.md","notes/phase61/r1-f2-lean-sharpness-review-neon.md","scripts/phase61_w1_p1_sharpness_astra.py"]
+
+[[barrier]]
+id = "BA-283"
+name = "Full denominator-form fair-Cantor native-avoidance barrier, 9-shift X_* = 0^t 1^t blind spot, and held-out falsification of all 37 carry/lag discovery rules for ln 2"
+category = "information_limitation"
+registry_ids = ["GF-525","GF-531"]
+expansion_ids = ["EA-02","EA-03"]
+benchmarks = ["BC-09","BF-24"]
+target_property = "Proving infinitely many native base-4 Stoneham matches H_{B_q}(0) ≥ 1 or D⁻(ln 2; 4) < 1 from Krisman's full denominator-form Ridout inequality, the 9-shift comparison law alone, or in-packet carry/signed-increment inequalities."
+blocked_mechanism = "Deducing native recurrence or D⁻(ln 2; 4) < 1 from denominator-form Ridout bounds, the unlifted 9-shift rank law Q_*, or carry/signed-lag statistics."
+statement = "Three complementary barriers refine BA-277 for ln 2: (1) Fair-Cantor-almost every total 4S + Y with the literal Stoneham core S satisfies Krisman's full denominator-form Ridout inequality |X − p/q| > s_D(q) q^{−2−ε} for every finite prime set D while still missing natively on every row (H_{B_q}(0) = 0 identically), and Krisman's denominator bound at logarithmic guard length falls short by 2h − O(log q) bits at h = q/9, q/3. (2) The explicit concatenation X_* = 0^1 1^1 0^2 1^2 … has D_N(X_*; 4) → 2/3 yet shares the exact limiting 9-shift rank law Q_* and all nine U_off tables with X = 0 (D_N = 1), proving the unlifted 9-shift law cannot detect D⁻ < 1 without retaining the 3-valued clock lift floor(G/12). (3) Every carry and signed-increment discovery rule passing q = 81, 243 (all 20 early-window and 17 full-packet rules) fails on at least one held-out packet q ∈ {729, 2187}, explained algebraically by shift-invariant additive drift in y_{i+2} = 4y_i + a_i^*."
+witness_or_bound = "Fair-Cantor measure 4S + Y; X_* = 0^t 1^t with D_N(X_*; 4) → 2/3; all 37 carry/lag rule holdout failures (`phase61_w1_a1_ln2_sol.py`, `phase61_w1_a2_ln2_astra.py`, `phase61_w2_ex_ln2_a1a2_sol.py`, `phase61_hail_ln2.py`)."
+bypass_conditions = "Combine the unadjusted atanh(1/3) absolute origin residual (which separates literal ln 2 from all five controls at the first peeled V of both holdouts) and the 3-valued clock lift floor(G/12) with an analytic sample-count bound on peeled ranks."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
+sources = ["notes/phase61/w1-a1-ln2-taylor-sol.md","notes/phase61/w1-a2-ln2-info-astra.md","notes/phase61/w2-ex-ln2-a1a2-sol.md","notes/phase61/r1-a1-ln2-taylor-review-neon.md","notes/phase61/r1-a2-ln2-info-review-neon.md","notes/phase61/r2-ex-ln2-review-neon.md"]
+
+[[barrier]]
+id = "BA-284"
+name = "Irrational {02, 002} gcd-and-surface-escaping avoiding family and smooth-grid-displacement Fibonacci/Pell exclusion for ternary (φ, √5)"
+category = "information_limitation"
+registry_ids = ["GF-526","GF-532"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-04","BF-22"]
+target_property = "Proving cofinal visits of the genuine ternary (φ, √5) orbit to the > 58.3816% forcing target or full ternary recurrence (OB-02) from two-cut 3^{o(n)} paired-norm gcd bounds, fixed polynomial surface avoidance, or fixed smooth Fibonacci/Pell grid displacements."
+blocked_mechanism = "Forcing ternary digit 1 in φ or √5 from proportional two-cut 3^{o(n)} paired-norm gcd bounds plus fixed-surface avoidance, or by lifting early Fibonacci/Pell numerators to a fixed rational target via S-smooth displacements."
+statement = "Strengthening BA-280: (1) An explicit probability-one irrational {02002, 00202} family simultaneously avoids the entire ternary forcing union, obeys all four proportional two-cut 3^{o(n)} paired-norm gcd bounds, and escapes every fixed nonzero polynomial surface H(X, Y, W) = 0 on both floor lifts P_i and S_i. (2) For the actual Fibonacci/Pell numerators, Corvaja–Zannier's S-unit theorem (External input) excludes infinitely many early returns to any fixed rational target a/b with grid displacement supported on a fixed finite prime set, while full periods ord_{D_0}(3) cannot fit inside the O(k) accuracy cutoff. (3) In the genuine orbit through cut 4,096, 189 of 583 odd-wide runs miss the target union across all four exit probes."
+witness_or_bound = "Irrational {02002, 00202} family; smooth-displacement exclusion; 189/583 missed odd-wide exit probes and 3,585 proportional gcd pairs (`phase61_w1_b_phi_astra.py`, `phase61_w2_ex_phiquad_bdh_astra.py`, `phase61_hail_phi.py`)."
+bypass_conditions = "Prove a positive-width early-residue placement inequality for the actual Fibonacci/Pell numerators [3^{n−v} A_k]_{D_0}/D_0, or couple the genuine positive branch-1 return rotation test with a global genuine-orbit inequality beyond local carry and alphabet data."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
+sources = ["notes/phase61/w1-b-phi-ternary-astra.md","notes/phase61/w2-ex-phiquad-bdh-astra.md","notes/phase61/r1-b-phi-ternary-review-neon.md","notes/phase61/r2-ex-phiquad-review-neon.md"]
+
+[[barrier]]
+id = "BA-285"
+name = "Balanced mod-4M_i Θ(N^{3/4}) obstruction to reflected-quadratic unweighted pair-gap bounds and Euler-label sampling countermodel achieving θ → 1 with zero Phase 60 window coverage"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-527","GF-528","GF-534"]
+expansion_ids = ["EA-01","EA-06"]
+benchmarks = ["BC-01","BC-04","BC-16","BF-22"]
+target_property = "Proving Ridout-free opposite-orientation zero-carry bound J_0(N) = o(N^{3/5}) for 2 − √2, 2 − φ from unweighted pair-gap bounds plus modular equidistribution, or proving greedy exceptional share θ < 1 for Euler's e from the 17/224 Euler-label density and Phase 60 arrival windows."
+blocked_mechanism = "Bounding the unweighted pair-gap majorant Φ_g(N) by o(N^{3/5}) via fixed-modulus and growing-modulus M_i ≍ N_i^{1/4} balance, or forcing θ < 1 for e from Euler continued-fraction label density and Phase 60 dyadic/annular endpoint masks."
+statement = "Closes two Phase 60 candidate bypasses simultaneously: (1) Strictly strengthening BA-279, snapping baseline points to e_j ≡ M_i + (j mod M_i) (mod 4M_i) produces a deterministic support E that is simultaneously equidistributed modulo every fixed integer m AND balanced across every residue class modulo the growing modulus M_i = ⌊N_i^{1/4}/4⌋ (relative error O(M_i^{−1/3})) with |S_E(n) − C_* √n| ≤ 2, yet keeps (R − (M_i + t + 2), R) ∩ (E + E) = ∅ on 1 − o(1) of upper-half gaps and forces Φ_g(N_i) ≫ N_i^{3/4} (note: confined to the unweighted majorant, since off-root supports fail the exact quadratic carry gate). (2) For Euler's e, an explicit real orbit per fixed (b, δ) obeys the global waiting envelope and queries the actual Euler continued-fraction denominator labels at b^{α p_i}, yet misses every Phase 60 dyadic tube and 17/224 annulus across all octaves for all sufficiently large N while its greedy exceptional share tends to 1."
+witness_or_bound = "Mod-4M_i balanced support with Φ_g(N_i) ≫ N_i^{3/4}; Euler sampling orbit with λ/2^{j−t_j} ∈ [12/11 − o(1), 9/8 + o(1)] ⊂ (1, 8/7) (`phase61_w1_d1_euler_quad_astra.py`, `phase61_w2_ex_phiquad_bdh_astra.py`, `phase61_hail_quad.py`)."
+bypass_conditions = "For reflected quadratics, exploit the exact quadratic carry gate (which collapses cut-32,768 unweighted gap weights 4,084 and 4,147 down to 1 each) to bound G(N) = o(N^{3/5}); for Euler's e, prove a positive lower rejected-edge share η > 0 via the literal signed two-endpoint test (which gives θ ≤ 1 − η/2)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
+sources = ["notes/phase61/w1-d1-euler-quad-astra.md","notes/phase61/w2-ex-phiquad-bdh-astra.md","notes/phase61/r1-d1-euler-quad-review-neon.md","notes/phase61/r2-ex-phiquad-review-neon.md"]

@@ -1,0 +1,153 @@
+{
+  "assertion_tested": {
+    "discovery": [
+      27,
+      81,
+      243
+    ],
+    "fair_sample": "one SHAKE-256 cylinder, seed Phase 61 fair Cantor v1, MSB first",
+    "holdout": [
+      729,
+      2187
+    ],
+    "packets": [
+      27,
+      81,
+      243,
+      729,
+      2187
+    ],
+    "shift_numerators": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "atomic_stages": [
+    {
+      "elapsed_ns": 33019452,
+      "sha256": "e6b478f22f3bde3dcbf515bc1e0903e031d987ce3f3fd9915111ebfc321d7249",
+      "stage": "27"
+    },
+    {
+      "elapsed_ns": 128409532,
+      "sha256": "9e37314c0a10130d5108142b6afe349139252c58e30767dc026130fec4475217",
+      "stage": "81"
+    },
+    {
+      "elapsed_ns": 750256645,
+      "sha256": "d44aeb134e42ec7d9818d111e299cb441a8f30666853e115ae4dc3895970fdb9",
+      "stage": "243"
+    },
+    {
+      "elapsed_ns": 9557962599,
+      "sha256": "4f7c39379a51bb199ec5bc69079adb79eb439dfa06b82b47ce16f3ddc7716082",
+      "stage": "729"
+    },
+    {
+      "elapsed_ns": 121284770324,
+      "sha256": "75f2c4c95fea8e010d8ac93ee6407b2e735db897c5496d55f0ba10c8a0f490ca",
+      "stage": "2187"
+    }
+  ],
+  "caps": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "sqlite_page_bytes": 4096,
+    "sqlite_pages": 16384
+  },
+  "checkpoint_slot": "jobs/p61-ln2-cells-v2",
+  "cpu_affinity": 6,
+  "entry_workers": 0,
+  "evidence": "Finite certificate",
+  "exit_workers": 0,
+  "host": "Hail",
+  "initial_split_stage_count": 1,
+  "job": "p61-ln2-cells",
+  "kill_grace_seconds": 5,
+  "nice": 10,
+  "normal_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normal_replay_stdout_sha256": "e77b34ec5c30119201b4be49f45bc598a0abf45e0adde976bc67adbd30961959",
+  "optimized_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "optimized_replay_stdout_sha256": "e77b34ec5c30119201b4be49f45bc598a0abf45e0adde976bc67adbd30961959",
+  "packet_bytes": 287726,
+  "packet_sha256": "7460fc00b88b9219a8780a93bdfb557455a330059dad3a6f145f216bba74f4d1",
+  "phase60_unchanged": true,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "replay_commands": [
+    [
+      "python3",
+      "-I",
+      "-B",
+      "manifests/phase61_hail_worker.py",
+      "p61-ln2-cells",
+      "replay",
+      "manifests/p61-ln2-cells-results.json"
+    ],
+    [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "manifests/phase61_hail_worker.py",
+      "p61-ln2-cells",
+      "replay",
+      "manifests/p61-ln2-cells-results.json"
+    ]
+  ],
+  "replay_result": {
+    "job": "p61-ln2-cells",
+    "packet_sha256": "7460fc00b88b9219a8780a93bdfb557455a330059dad3a6f145f216bba74f4d1",
+    "stages": 5,
+    "verified": true
+  },
+  "repository_base_revision": "ab69fc280a9b5e9d7c2568ce1df1f2ea49f21f43",
+  "run_status": "completed",
+  "snapshot": {
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "2ffc4d296314ae524885a370864e8593e5a6aa78c52f74396e3aedcc7fa7e89f",
+    "size": 15396864,
+    "snapshot": "p61-ln2-cells.sqlite",
+    "stages": [
+      [
+        "27",
+        "e6b478f22f3bde3dcbf515bc1e0903e031d987ce3f3fd9915111ebfc321d7249",
+        33019452
+      ],
+      [
+        "81",
+        "9e37314c0a10130d5108142b6afe349139252c58e30767dc026130fec4475217",
+        128409532
+      ],
+      [
+        "243",
+        "d44aeb134e42ec7d9818d111e299cb441a8f30666853e115ae4dc3895970fdb9",
+        750256645
+      ],
+      [
+        "729",
+        "4f7c39379a51bb199ec5bc69079adb79eb439dfa06b82b47ce16f3ddc7716082",
+        9557962599
+      ],
+      [
+        "2187",
+        "75f2c4c95fea8e010d8ac93ee6407b2e735db897c5496d55f0ba10c8a0f490ca",
+        121284770324
+      ]
+    ]
+  },
+  "sources": {
+    "phase61_hail_ln2.py": "e3722de566c5a13ac7599c1edbb446c808f16d25f328e48457b016985f52b990",
+    "phase61_hail_worker.py": "6311d55d88f76e250f071602efaaf64efcf0d216ba1a79d204f5109d723c9484"
+  },
+  "sqlite": "3.46.1",
+  "wall_timeout_seconds": 150
+}

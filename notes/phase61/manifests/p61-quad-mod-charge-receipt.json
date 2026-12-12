@@ -1,0 +1,133 @@
+{
+  "assertion_tested": {
+    "Euler_annulus_indices": [
+      1,
+      60
+    ],
+    "Euler_factorial_terms": 20000,
+    "Euler_first_seed": 1932,
+    "Euler_max_greedy_start": 131040,
+    "Euler_posthit_skip": 27,
+    "Euler_ternary_prefix": 131072,
+    "moduli": [
+      2,
+      32
+    ],
+    "reflected_cuts": [
+      16384,
+      32768
+    ],
+    "tail_threshold": 4
+  },
+  "atomic_stages": [
+    {
+      "elapsed_ns": 530355862,
+      "sha256": "96f90a068845b8f579a450aea0965231040f0498012e11e587a420fe9217e065",
+      "stage": "sqrt2"
+    },
+    {
+      "elapsed_ns": 514854531,
+      "sha256": "bc0b9d32a5a8544d7f038e111c391974df67d3b0f699d21a18a2e2b7ef53f755",
+      "stage": "phi"
+    },
+    {
+      "elapsed_ns": 73241914,
+      "sha256": "a4e5c91ed8fe7d00552713de624eb15b80f478c75eca76823b3e897b62095044",
+      "stage": "modular-control"
+    },
+    {
+      "elapsed_ns": 1453514679,
+      "sha256": "7d8d830acdfae7479def5b675b082ae1ee037e138b2f8cfe0da4eb4df4c681f5",
+      "stage": "euler"
+    }
+  ],
+  "caps": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "sqlite_page_bytes": 4096,
+    "sqlite_pages": 16384
+  },
+  "checkpoint_slot": "jobs/p61-quad-mod-charge",
+  "cpu_affinity": 9,
+  "entry_workers": 0,
+  "evidence": "Finite certificate",
+  "exit_workers": 0,
+  "host": "Hail",
+  "initial_split_stage_count": 2,
+  "job": "p61-quad-mod-charge",
+  "kill_grace_seconds": 5,
+  "nice": 10,
+  "normal_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normal_replay_stdout_sha256": "3ba473ba7a6efcc3e40b636ae31b27a9708d7d5b563f3fa2e79b4f96c1d8adb2",
+  "optimized_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "optimized_replay_stdout_sha256": "3ba473ba7a6efcc3e40b636ae31b27a9708d7d5b563f3fa2e79b4f96c1d8adb2",
+  "packet_bytes": 24609,
+  "packet_sha256": "372f3d90f2e9efa278eead59eee5d7df20f99b06774c2520d7d042d90870afdf",
+  "phase60_unchanged": true,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "replay_commands": [
+    [
+      "python3",
+      "-I",
+      "-B",
+      "manifests/phase61_hail_worker.py",
+      "p61-quad-mod-charge",
+      "replay",
+      "manifests/p61-quad-mod-charge-results.json"
+    ],
+    [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "manifests/phase61_hail_worker.py",
+      "p61-quad-mod-charge",
+      "replay",
+      "manifests/p61-quad-mod-charge-results.json"
+    ]
+  ],
+  "replay_result": {
+    "job": "p61-quad-mod-charge",
+    "packet_sha256": "372f3d90f2e9efa278eead59eee5d7df20f99b06774c2520d7d042d90870afdf",
+    "stages": 4,
+    "verified": true
+  },
+  "repository_base_revision": "ab69fc280a9b5e9d7c2568ce1df1f2ea49f21f43",
+  "run_status": "completed",
+  "snapshot": {
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "c68cbdfdbcdd08acd59e34c8d5c79b0499e8c70df1f679e0585d1e4290dc98ae",
+    "size": 3977216,
+    "snapshot": "p61-quad-mod-charge.sqlite",
+    "stages": [
+      [
+        "sqrt2",
+        "96f90a068845b8f579a450aea0965231040f0498012e11e587a420fe9217e065",
+        530355862
+      ],
+      [
+        "phi",
+        "bc0b9d32a5a8544d7f038e111c391974df67d3b0f699d21a18a2e2b7ef53f755",
+        514854531
+      ],
+      [
+        "modular-control",
+        "a4e5c91ed8fe7d00552713de624eb15b80f478c75eca76823b3e897b62095044",
+        73241914
+      ],
+      [
+        "euler",
+        "7d8d830acdfae7479def5b675b082ae1ee037e138b2f8cfe0da4eb4df4c681f5",
+        1453514679
+      ]
+    ]
+  },
+  "sources": {
+    "phase61_hail_quad.py": "fa53a081c30e737804d97adcc1131fd5e8b3541eb71648546b2554ad9c65352e",
+    "phase61_hail_worker.py": "6311d55d88f76e250f071602efaaf64efcf0d216ba1a79d204f5109d723c9484"
+  },
+  "sqlite": "3.46.1",
+  "wall_timeout_seconds": 150
+}

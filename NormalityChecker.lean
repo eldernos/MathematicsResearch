@@ -211,3 +211,4 @@ public import NormalityChecker.Phase59NonMonicQuadratic
 public import NormalityChecker.Phase59AbcRadicals
 public import NormalityChecker.Phase60AllRadixDiscrepancy
 public import NormalityChecker.Phase60Bridges
+public import NormalityChecker.Phase61DiscrepancySharpness
