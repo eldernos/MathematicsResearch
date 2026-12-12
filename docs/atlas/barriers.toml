@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 61"
+status_as_of = "Phase 62"
 category_count = 5
-record_count = 285
+record_count = 290
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4594,3 +4594,83 @@ bypass_conditions = "For reflected quadratics, exploit the exact quadratic carry
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
 sources = ["notes/phase61/w1-d1-euler-quad-astra.md","notes/phase61/w2-ex-phiquad-bdh-astra.md","notes/phase61/r1-d1-euler-quad-review-neon.md","notes/phase61/r2-ex-phiquad-review-neon.md"]
+
+[[barrier]]
+id = "BA-286"
+name = "Multi-base initial-burst change-clustering obstruction (≫ (log N)^{3/2} bare changes with M_B(N) = O((log N)^{−1/2})), shared-prime trough-gauge iff, and kernel-verified common-power M_B → 0 converse"
+category = "information_limitation"
+registry_ids = ["GF-535","GF-536"]
+expansion_ids = ["EA-01"]
+benchmarks = []
+target_property = "Inferring positive extreme discrepancy gap M_B(N) = max_i R_{b_i}(N) solely from superlogarithmic bare digit-change counts, or forcing positive liminf/limsup M_B(N) across shared-prime or common-power base tuples."
+blocked_mechanism = "Translating bare digit-change counts into extreme interval discrepancy gaps without separation/cluster packing, and universal multi-base discrepancy lower bounds when bases share a common prime (liminf) or common integer root (limsup)."
+statement = "Separates bare digit-change counts from separated extreme discrepancy gaps and seals the two-tier multi-base dichotomy converses: (1) For every shared-prime base family (gcd(B) ≥ 2), an explicit zero-external-input irrational packs ≫ (log N)^{3/2} bare digit changes in every base inside an initial burst on the exact same cofinal horizons where M_B(N) = O((log N)^{−1/2}) → 0, proving bare superlogarithmic change counts alone do not force positive discrepancy gaps. (2) For shared-prime families, an irrational satisfies liminf M_B(N)/η(N) = 0 if and only if limsup η(N)(log N)² = ∞ (cofinal defeat of every prescribed divergent gauge). (3) For every common-power (multiplicatively dependent) base family (b_i = a^{r_i}), NormalityChecker.Phase62MultiBaseLimsup kernel-verifies with zero external inputs that the explicit irrational x = ∑_{j≥1} a^{−2^{2^j}} obeys R_{b_i}(N) → 0 along all prefixes simultaneously (eventual defeat of every positive threshold and divergent gauge)."
+witness_or_bound = "Initial-burst clustering series (`phase62_w2_ex_multibase_c_sol.py`, 7,886 exact checks); kernel-verified NormalityChecker.Phase62MultiBaseLimsup.sparseReal_tendsto_normalizedGap and dependent_family_exists_irrational_tendsto_zero (Lean 4.36.0)."
+bypass_conditions = "Enforce s-separated cluster packing (as in GF-536) across a setwise-coprime tuple (for uniform lim M_B/ω_B = +∞) or across a multiplicatively independent pair (for uniform limsup M_B/ω_B = +∞)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Common-power explicit sparse converse (dependent_family_exists_irrational_tendsto_zero) and shared-prime liminf = 0 converse (shared_prime_exists_liminf_max_gap_zero) are kernel-verified in NormalityChecker.Phase62MultiBaseLimsup and NormalityChecker.Phase62MultiBaseDiscrepancy; initial-burst clustering and trough-gauge iff are Paper proof + Finite certificate."
+sources = ["notes/phase62/w1-c1-multibase-limsup-astra.md","notes/phase62/w2-ex-multibase-c-sol.md","notes/phase62/w3-lean-multibase-limsup-sol.md","notes/phase62/r1-c1-multibase-limsup-review-neon.md","notes/phase62/r2-ex-multibase-c-review-neon.md","notes/phase62/r3-lean-multibase-limsup-review-neon.md"]
+
+[[barrier]]
+id = "BA-287"
+name = "Exponential Θ(ℓ ρ^ℓ) middle-free ternary countermodel passing all late positive-exit rotations, single-checkpoint anchor loss, and sparse double-pass full-bin bounded-run avoiding countermodel"
+category = "information_limitation"
+registry_ids = ["GF-532","GF-537"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving ternary 1 recurrence in φ, √5, √2, or √8 (OB-02) via Adamczewski–Bugeaud linear factor-complexity collapse from local carry/rotation constraints, or via partial/sparse near-doubling checkpoints without testing every 2-visit on a genuinely initialized orbit."
+blocked_mechanism = "Deducing linear factor complexity p(ℓ) ≤ Cℓ from local carry lifts and late Phase 61 positive-exit rotation tests without exact global initialization; deducing anchored equality y = x after omitting even a single 2-checkpoint or testing only sparse double-pass checkpoints."
+statement = "Establishes three sharp obstructions for ternary quadratic avoidance: (1) An infinite middle-free countermodel passes every eligible late Phase 61 positive-exit rotation test and bounded carry lift while having exponential factor complexity Θ(ℓ ρ^ℓ) (15/8 < ρ < 19/10; certified against all three controls: 592/592 earlier carry columns, 256 aligned 5-trit factors, 8/8 pre-omission bridges), failing only exact global initialization and discriminant equality. (2) Omitting even a single 2-checkpoint in W1-A1's triadic-rigidity lock (e.g. m = 14,483 for φ) permits a distinct continuation of a genuine prefix while preserving triadic rigidity. (3) Sparse double-pass checkpoints admit infinite bounded-run avoiding countermodels (0-runs ≤ 9, 2-runs ≤ 15) with exponential factor complexity p(ℓ) ≥ 2^{⌊ℓ/5⌋}, every formal old-square residue bin occupied (H_ℓ(y) = 8·3^ℓ), and arbitrarily large four-word pair-sum collisions (which Schlickewei forbids on any genuine orbit)."
+witness_or_bound = "7-state safe-word automaton root ρ ≈ 1.882580 ∈ (15/8, 19/10) (`phase62_w1_a2_ternary_complexity_astra.py`); φ single-omission patch at m = 14,483 and sparse double-pass full-bin countermodel (`phase62_w2_ex_ternary_a_astra.py`)."
+bypass_conditions = "Prove a linear upper bound H_ℓ ≤ Cℓ on occupied old-square bins along unbounded lengths for one genuinely initialized orbit (retaining exact carry across separated windows), or force a genuine comparable-scale pair-sum collision under eventual avoidance."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase62/w1-a1-ternary-shallow-sol.md","notes/phase62/w1-a2-ternary-complexity-astra.md","notes/phase62/w2-ex-ternary-a-astra.md","notes/phase62/r1-a1-ternary-shallow-review-neon.md","notes/phase62/r1-a2-ternary-complexity-review-neon.md","notes/phase62/r2-ex-ternary-a-review-neon.md"]
+
+[[barrier]]
+id = "BA-288"
+name = "Fixed full-denominator-bound (K) native-avoiding controls for ln 2 achieving D_N → 1, (H + J)/T → 1/3, arbitrarily slow superlogarithmic lag-6 growth, isolated columns 0/3/6, and sharp jump caps 8/9/10"
+category = "information_limitation"
+registry_ids = ["GF-531","GF-538"]
+expansion_ids = ["EA-02","EA-03"]
+benchmarks = ["BC-09","BF-23"]
+target_property = "Proving D⁻(ln 2; 4) < 1 or unbounded genuine column-0 native matches H_q ≥ 1 (OB-12) solely from Krisman's full denominator-form inequality (K), Stoneham clock normality, superlogarithmic disjoint unequal-V pair counts, or jump-size bounds ≤ 10."
+blocked_mechanism = "Deducing positive unequal-pair density, D⁻(ln 2; 4) < 1, or column-0 native recurrence from the shared Stoneham clock and Krisman's full denominator-form bound (K) without using the unadjusted literal atanh(1/3) origin."
+statement = "Refines BA-283 into sharp quantitative limits for fixed origins satisfying Krisman's full denominator-form inequality (K): (1) Explicit fixed origins satisfy (K) while simultaneously achieving D_N → 1, zero column-0 native hits everywhere (H_q = 0), arbitrarily slow superlogarithmic growth of disjoint lag-6 unequal-V pairs, and asymptotic equality (H_q + J_q)/T_q → 1/3 in W1-B1's same-label alternative. (2) Separate fixed (K) controls cleanly isolate physical columns 0, 3, and 6 (proving residue class 0 mod 3 cannot substitute for the exact column-0 predicate). (3) Explicit finite-state randomized fixed (K) countermodels prove exact sharpness of all three jump/native thresholds: cap-8 (for jumps ≥ 8), sparse-6/sparse-3 (for jumps ≥ 9 + native hits), and cap-10 (79 normalized subsets, 133 feasible 7-zero endpoint pairs, for J_{10} + R_9 + min(N_0, N_3)). (4) Packet-dependent rational translates freeze every lift V to a single modal state while preserving the translated Taylor recurrence and peeled periodic residues."
+witness_or_bound = "Fixed (K) sparse-6/sparse-3/cap-8/cap-10 controls (`phase62_w1_b2_ln2_adversarial_astra.py`, 10 origins across 3,267 starts; `phase62_w2_ex_ln2_b_astra.py`, cap-10 finite-state certificate; `phase62_w1_b1_ln2_pairs_sol.py`, rational-translate freeze)."
+bypass_conditions = "Use the unadjusted literal atanh(1/3) anchor to prove a positive common exception fraction across the three rounded atanh differences on cofinal consecutive packet pairs (equivalent to D⁻(ln 2; 4) < 1), or a literal native carry / six-step clock certificate on unbounded packets."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
+sources = ["notes/phase62/w1-b1-ln2-pairs-sol.md","notes/phase62/w1-b2-ln2-adversarial-astra.md","notes/phase62/w2-ex-ln2-b-astra.md","notes/phase62/r1-b1-ln2-pairs-review-neon.md","notes/phase62/r1-b2-ln2-adversarial-review-neon.md","notes/phase62/r2-ex-ln2-b-review-neon.md"]
+
+[[barrier]]
+id = "BA-289"
+name = "Modified balanced support restoring sharp Θ(N^{3/4}) carry-gated obstruction for reflected quadratics under growing local signed-carry checks"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-534","GF-539"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01","BC-04","BF-22"]
+target_property = "Proving the carry-gated bound G(N) = o(N^{3/5}) (or the (11/200 + o(1)) N^{3/5} long-weight budget) for reflected quadratics 2 − √2, 2 − φ (Ridout-free D2) from local signed-carry checks and modular balance alone."
+blocked_mechanism = "Bounding the carry-gated weighted sum G(N) by o(N^{3/5}) using counting profiles |S(n) − c√n| ≤ 2, Θ(√p) gaps, fixed-modulus equidistribution, growing-modulus M_i balance, and growing-radius local signed-carry continuation checks without global quadratic root consistency."
+statement = "While original BA-285 collapses from Θ(N^{3/4}) to O_ε(N^{5/8+ε}) (upper half O(√N log N)) once the exact carry gate of GF-534 is imposed, a modified balanced support with helper progressions restores the sharp gated lower bound G(N_i) ≥ (1/256 − o(1)) N_i^{3/4} ≫ N_i^{3/5} while retaining |S(n) − c√n| ≤ 2, Θ(√p) upper-half gaps, fixed-modulus equidistribution, growing-modulus M_i balance, high pair-column energy E(N_i/2) ≥ (2 − o(1)) N_i/2, and growing-radius local signed-carry continuation through R + L. However, W2-Ex-QuadPiE proves this modified adversary fails global quadratic carry consistency (−H < T_m < S(m)), permanently losing signed zeros at columns 10 (for 2 − √2) and 8 (for 2 − φ)."
+witness_or_bound = "Modified balanced helper-progression support with G(N_i) ≥ (1/256 − o(1)) N_i^{3/4} (`phase62_w1_d2_quad_gate_astra.py`), killed by global carry consistency at m = 10 (T = −4) and m = 8 (T = 5) (`phase62_w2_ex_quad_pie_sol.py`)."
+bypass_conditions = "Bypassed at the adversary level by global quadratic carry consistency (−H < T_m < S(m), GF-539); proving the remaining (11/200 + o(1)) N^{3/5} long-weight bound on cofinal 87X/50 energy cuts for the genuine roots 2 − √2, 2 − φ remains Open."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays and sealed bounded certificate)"
+sources = ["notes/phase62/w1-d2-quad-gate-astra.md","notes/phase62/w2-ex-quad-pie-sol.md","notes/phase62/r1-d2-quad-gate-review-neon.md","notes/phase62/r2-ex-quad-pie-review-neon.md"]
+
+[[barrier]]
+id = "BA-290"
+name = "Logarithmic-window translated-phase BBP guarded-pattern preservation for π, Euler K ≥ 5 universal first-hit carry admission, and BA-285 b^{K−1} doubling-carry survival"
+category = "information_limitation"
+registry_ids = ["GF-533","GF-534","GF-540"]
+expansion_ids = ["EA-05","EA-06"]
+benchmarks = ["BC-08","BC-16","BF-24"]
+target_property = "Proving positive odd/even BBP quotient density (D⁻(π; 2, 16) < 1, OB-07) from BBP congruences and recursion alone, or proving a positive rejected-edge share η > 0 for Euler's e (OB-16) from the first-hit lag band or BA-285 denominator labels without literal numerator enclosures."
+blocked_mechanism = "Deducing guarded hexadecimal digit patterns or even-row quotient parity for π from BBP protected-prime congruences and recursion on translated phases; rejecting consecutive doubling departures of e from the first-hit lag band at K ≥ 5 or from Euler denominator labels alone."
+statement = "Establishes two sharp native-arithmetic barriers for π and e: (1) For π, protected-prime meshes of spacing 16 P_n hit every guarded digit cell on individual rows (since E_n/P_n ≥ 3^{2r} > (8n + 1)/9), and shifts Δ = 16m/P with P = 3^{v_3(E_n)} preserve BBP congruences and recursion across arbitrary guarded even-row digit patterns of length k = Θ(log n) (16^{2k} < P). (2) For Euler's e, whenever K ≥ 5 and the necessary first-hit lag test passes, the first-hit band universally contains an integer carry (Y = ⌈W/3⌉, sharp cutoff at K = 4 where u ≡ 1 mod 8 excludes all carries), and on Phase 61's BA-285 Euler-label sampling orbit consecutive doubling departures retain the exact integer carry c = b^{K−1}, leaving only O(log log N) rejections against J ≍ log N."
+witness_or_bound = "Protected-prime mesh (5,776 guarded cells) and Δ = 16m/P logarithmic-window preservation (`phase62_w1_d1_pi_euler_sol.py`, `phase62_w2_ex_quad_pie_sol.py`); Euler K ≥ 5 admission via 2^{1/8} > 17/16 vs. K = 4 exclusion via 2^{1/8} < 10/9, and BA-285 compressed N = 2^{68100} replay."
+bypass_conditions = "For π, exploit the unadjusted literal Machin phase clearance to prove 8 min(O(N), V(N)) ≥ N on unbounded prefixes; for e, prove a positive lower share η > 0 of disjoint edges rejected by the clipped literal Euler-convergent and factorial numerator windows (E1)–(E4)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact replays)"
+sources = ["notes/phase62/w1-d1-pi-euler-sol.md","notes/phase62/w2-ex-quad-pie-sol.md","notes/phase62/r1-d1-pi-euler-review-neon.md","notes/phase62/r2-ex-quad-pie-review-neon.md"]

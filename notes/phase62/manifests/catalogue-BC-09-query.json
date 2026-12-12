@@ -1,0 +1,255 @@
+{
+  "certificates": [
+    {
+      "adapter": "rational-log",
+      "certificate_id": "aac4f3395452794cd74b3f9193b15929e1412d48c404e02da43598b0c98bd673",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "29611062904629032386560",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "0006725d52cd363921ae9b1493bab0995ec11c1a07750cd7f20d356b64c41537",
+      "margin": "-30",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "71c1e8c859080a576223f9a96524fb40a7cfa50be1a98fc9ae6a418272a5fc87",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "1480553145231451619328",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "000891b9ae0f2ad5bfb7b42252a60638c2ad0ec64bf51e71b28e914c4fc508a0",
+      "margin": "-28",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "ae6a42e4c0c686d5bf600a79bb999fdf641ee5460e0ecd0f4fd293de499648a6",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "5922212580925806477312",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "000990b6fc25f3abcf246f02559ba83a3f231e010a820c9a6c84f25c952bdaf1",
+      "margin": "-30",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "8f9bc410a810b34315f6787535760e86c6bc6e340482c4761a757a6ed43d4401",
+      "database": "2f7c2e1350da2aad5775df0686788ecccd2e27249bcae60f6d5be9f195dcd498",
+      "denominator": "3511861587867470470259025597851693272352959884165120",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "000ed1cf36798e93b4d80103d14e2978538f2c9676d2aeca5cf81a5841fd4bea",
+      "margin": "-112",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "718185572bc765fd426571fb675f718f694ec58f9441029d243645d8aee82a7f",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "3048327631979968505496866636137758720",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "000f72913adc128352f2004e2bdcf1009a64fa33bda6405bc0587a8dec7127d4",
+      "margin": "-29",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "3e3591db42ac64af2df474011e849747d4b7d05b85c6724500a53feddae87f69",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "7402765726157258096640",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "001028de417f44858eeeb8c598b9f285c9ef3357374ee40f4e9946f1466d5685",
+      "margin": "-27",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "7af89bb4bca8daca28eaf0e1de4ffde293dd05f236801509b750bf28382406ba",
+      "database": "2f7c2e1350da2aad5775df0686788ecccd2e27249bcae60f6d5be9f195dcd498",
+      "denominator": "5056926200904935935704978948096",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "0010514c0b3e4700c200e84e2bcdd37f22e40f7a6320b7d0f8304bf8cd08276c",
+      "margin": "-64",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "4b7babacaefcc23db70ac534e3fdaaa434ef952515aecc25d023b77c45f501a3",
+      "database": "2f7c2e1350da2aad5775df0686788ecccd2e27249bcae60f6d5be9f195dcd498",
+      "denominator": "424205715843207528297422720438296903680",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "00105cbcbdad9e97ed6df288642ea05421cc56398fb17a3885a76471de16ff5c",
+      "margin": "-69",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "9fac40fce96f4c15c64a90ac078d122cce5ebaba5aff1a0aef9e4928526bca38",
+      "database": "2f7c2e1350da2aad5775df0686788ecccd2e27249bcae60f6d5be9f195dcd498",
+      "denominator": "21529734990021739413504",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "001aefe770e8c6f3093fbbe6d9818f78789674ddea68a56e16ac7bd0d0a5075f",
+      "margin": "-49",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    },
+    {
+      "adapter": "rational-log",
+      "certificate_id": "29e90016441ab4c233b7769e5a717e6a595c33b6d8b7ddcc24719fe029920283",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "5922212580925806477312",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "001b9ae7e031869491e3d2e1f2a5d9a411bf53a58541f9b339be837a2a52fca4",
+      "margin": "-28",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    }
+  ],
+  "data_root_status": "available",
+  "next_cursor": "d0e3105b3c8998b8f27c3946b184dc06123c57a31aa64f7c259744b03fb958d8.10",
+  "offset": 0,
+  "total": 34191,
+  "unavailable_databases": []
+}

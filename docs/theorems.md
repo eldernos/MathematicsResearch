@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3804 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -13,7 +13,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
-- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
+- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 42 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 1055 declarations
 
 ## Normality, discrepancy and Fourier criteria
@@ -4444,6 +4444,45 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`discrepancy_of_fixed_cells`](../NormalityChecker/PartialUniformity.lean#L39) [AC-02](results.md#ac-02) | Any positive integer mesh size can be used, including `q=b^k` for a digit test. |
 | [`discrepancy_of_uniform_share`](../NormalityChecker/PartialUniformity.lean#L75) [AC-02](results.md#ac-02) | `G N` may vary with the prefix. |
+
+### Phase62MultiBaseDiscrepancy
+
+[`NormalityChecker/Phase62MultiBaseDiscrepancy.lean`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase62MultiBaseDiscrepancy.radix_gap_mass_of_packed_hits`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L48) [GF-536](results.md#gf-536) | Spaced displacement hits give disjoint blocks outside every sufficiently short arc. |
+| [`Phase62MultiBaseDiscrepancy.normalized_gap_of_packed_hits`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L148) [GF-536](results.md#gf-536) | The same packing estimate in the normalized discrepancy scale. |
+| [`Phase62MultiBaseDiscrepancy.eventually_collective_gcd_weighted_gap`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L493) [GF-536](results.md#gf-536) | Every coefficient below the golden-ratio threshold holds eventually for collective gcd one. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_golden_ratio_discrepancy_sum`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L671) [GF-536](results.md#gf-536) | The golden-ratio lower bound on the weighted liminf for a collectively coprime set. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_liminf_max_gap_ge`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L683) [GF-536](results.md#gf-536) | Dividing the weighted threshold by the sum of the weights bounds the maximum. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L705) [GF-536](results.md#gf-536) | The maximum has positive liminf when the collective gcd is one. |
+| [`Phase62MultiBaseDiscrepancy.coprime_bases_golden_ratio_discrepancy_sum`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L721) [GF-536](results.md#gf-536) | The GF-535 weighted discrepancy-sum law for a coprime pair. |
+| [`Phase62MultiBaseDiscrepancy.coprime_bases_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L739) [GF-536](results.md#gf-536) | The maximum of the two normalized gaps has positive liminf in coprime radices. |
+| [`Phase62MultiBaseDiscrepancy.six_ten_fifteen_discrepancy`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L750) [GF-536](results.md#gf-536) | The collective-gcd law applies to 6, 10 and 15, despite their three nontrivial pairwise gcds. |
+| [`Phase62MultiBaseDiscrepancy.shared_prime_exists_liminf_max_gap_zero`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L867) [GF-536](results.md#gf-536) | A prime common to every radix admits an irrational with simultaneous liminf zero. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_iff_all_irrational_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L899) [GF-536](results.md#gf-536) | Positive joint liminf for every irrational is equivalent to collective gcd one. |
+| [`Phase62MultiBaseDiscrepancy.indexed_collective_gcd_golden_ratio_discrepancy_sum`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L913) [GF-536](results.md#gf-536) | Indexed finite families may repeat radices in the weighted sum. |
+| [`Phase62MultiBaseDiscrepancy.indexed_collective_gcd_iff_all_irrational_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L941) [GF-536](results.md#gf-536) | The dichotomy also holds for indexed finite families with repeated radices. |
+
+### Phase62MultiBaseLimsup
+
+[`NormalityChecker/Phase62MultiBaseLimsup.lean`](../NormalityChecker/Phase62MultiBaseLimsup.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase62MultiBaseLimsup.multIndep_weighted_limsup_ge`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1071) [GF-536](results.md#gf-536) | The elementary weighted peak bound, with the best prime weight in each orientation. |
+| [`Phase62MultiBaseLimsup.multIndep_limsup_discrepancy_ge`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1102) [GF-536](results.md#gf-536) | Every irrational has a joint discrepancy peak at the explicit elementary scale. |
+| [`Phase62MultiBaseLimsup.multIndep_limsup_discrepancy_pos`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1130) [GF-536](results.md#gf-536) | Joint positive limsup for multiplicatively independent radices. |
+| [`Phase62MultiBaseLimsup.sparseReal_irrational`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1232) [GF-536](results.md#gf-536) | The explicit doubly exponential sparse series is irrational. |
+| [`Phase62MultiBaseLimsup.sparseReal_tendsto_normalizedGap`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1407) [GF-536](results.md#gf-536) | In every positive power of its radix the explicit series has normalized gap tending to zero. |
+| [`Phase62MultiBaseLimsup.exists_common_radix_of_no_independent_pair`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1473) [GF-536](results.md#gf-536) | A finite family of pairwise dependent radices consists of powers of one integer radix. |
+| [`Phase62MultiBaseLimsup.dependent_pair_exists_irrational_tendsto_zero`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1509) [GF-536](results.md#gf-536) | A dependent pair admits an irrational with joint normalized gap tending to zero. |
+| [`Phase62MultiBaseLimsup.dependent_family_exists_irrational_tendsto_zero`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1521) [GF-536](results.md#gf-536) | A dependent finite family admits one explicit irrational with gap tending to zero in every radix. |
+| [`Phase62MultiBaseLimsup.all_irrational_limsup_pos_iff_multIndep`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1540) [GF-536](results.md#gf-536) | Positive joint limsup for every irrational is equivalent to multiplicative independence. |
+| [`Phase62MultiBaseLimsup.all_irrational_family_limsup_pos_iff_exists_multIndep`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1553) [GF-536](results.md#gf-536) | The finite-family limsup is positive for every irrational exactly when a pair is independent. |
+| [`Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1639) [GF-536](results.md#gf-536) | For the shared-prime radices 6 and 12, the explicit bound is `1 / (log 72 * log 2)`. |
+| [`Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy_pos`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1648) [GF-536](results.md#gf-536) | The joint normalized gap has strictly positive limsup in radices 6 and 12. |
 
 ### QualityCoverage
 

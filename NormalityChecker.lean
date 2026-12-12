@@ -212,3 +212,5 @@ public import NormalityChecker.Phase59AbcRadicals
 public import NormalityChecker.Phase60AllRadixDiscrepancy
 public import NormalityChecker.Phase60Bridges
 public import NormalityChecker.Phase61DiscrepancySharpness
+public import NormalityChecker.Phase62MultiBaseDiscrepancy
+public import NormalityChecker.Phase62MultiBaseLimsup

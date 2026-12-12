@@ -1,0 +1,117 @@
+{
+  "adapter": "gaussian-arctangent",
+  "certificate_id": "5a5d36e384ad6cbfa9ab0ace479981f8cfcf0142b5b41a29c5ef521c9430a603",
+  "database": "0f9fa7dd7bac6d8390f73289a8309c315de7cd178c1af84988365a473562ce62",
+  "denominator": null,
+  "engine_status": "exact_identity_verified",
+  "evidence": "Finite certificate",
+  "exact_bounds": {
+    "denominator": null,
+    "margin": null,
+    "normality_order": null
+  },
+  "formula": {
+    "source": "certificate inputs",
+    "text": "(4) * arctan((1/3)) + (4) * arctan((1/2))"
+  },
+  "id": "084ec23db04329026199fae562ca08c6de83f4e70a88bac51aa0afeecc90f6a5",
+  "incomplete_evaluation_reasons": [],
+  "ingestion_origins": [],
+  "links": {
+    "constants": [
+      {
+        "href": "docs/benchmarks/classical-constants.toml",
+        "id": "BC-08",
+        "label": "\u03c0"
+      }
+    ],
+    "open_problems": [],
+    "theorems": []
+  },
+  "margin": null,
+  "missing_hypotheses": [
+    "denominator growth and digit-law theorems"
+  ],
+  "normality_order": null,
+  "normality_order_is_lower_bound": false,
+  "open_problem_ids": [],
+  "parameters": {
+    "coefficients": [
+      "4",
+      "4"
+    ],
+    "nodes": [
+      "1/3",
+      "1/2"
+    ],
+    "target": "pi"
+  },
+  "replay": {
+    "command": "python scripts/arithmetic_research_engine.py verify CERTIFICATE.json",
+    "status": "unverified"
+  },
+  "replay_available": true,
+  "replay_verified": false,
+  "result": {
+    "cleared_angle_enclosure": [
+      "-129271235/71938302640128",
+      "129271235/71938302640128"
+    ],
+    "cleared_denominator": 1,
+    "cleared_exponents": [
+      [
+        "1/3",
+        4
+      ],
+      [
+        "1/2",
+        4
+      ],
+      [
+        "1",
+        -4
+      ]
+    ],
+    "exceptional_primes": [],
+    "finite_arithmetic": null,
+    "gaussian_unit_product": [
+      "1",
+      "0"
+    ],
+    "mathematical_evidence": "Finite certificate",
+    "missing_hypotheses": [
+      "denominator growth and digit-law theorems"
+    ],
+    "parameters": {
+      "coefficients": [
+        "4",
+        "4"
+      ],
+      "nodes": [
+        "1/3",
+        "1/2"
+      ],
+      "target": "pi"
+    },
+    "status": "exact_identity_verified",
+    "theorem_ids": [],
+    "verified_hypotheses": [
+      "Gaussian unit product one",
+      "cleared principal angle in (-3,3)"
+    ]
+  },
+  "source_revision": {
+    "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+    "dirty_scripts": false,
+    "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+  },
+  "status": "certified",
+  "target_constants": [
+    "pi"
+  ],
+  "theorem_ids": [],
+  "verified_hypotheses": [
+    "Gaussian unit product one",
+    "cleared principal angle in (-3,3)"
+  ]
+}

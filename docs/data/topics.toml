@@ -103,6 +103,7 @@ modules = [
 title = "Complementary coverage, rigidity and limitations of models"
 modules = [
   "PartialUniformity", "QualityCoverage", "IntervalCoverage", "OrbitRigidity", "ModelCounting", "ResidueWindows",
+  "Phase62MultiBaseDiscrepancy", "Phase62MultiBaseLimsup",
 ]
 
 [classical]
