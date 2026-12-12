@@ -35,7 +35,7 @@ class Collector(HTMLParser):
     def __init__(self):
         super().__init__()
         self.stack, self.tags, self.links, self.scripts, self.errors = [], [], [], [], []
-        self.void = {"meta", "link", "br", "img", "hr", "input", "source"}
+        self.void = {"meta", "link", "br", "img", "hr", "input", "source", "wbr"}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -476,6 +476,28 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn("0.873994035096", text)
         self.assertNotIn("0.94785", text)
         self.assertIn("Binary simple normality and full normality of", text.replace("\n", " "))
+
+    def test_featured_sources_and_static_fallbacks(self):
+        from site_features import FEATURES
+        results, _ = portal.load_registry()
+        by_id = {r["id"]: r for r in results}
+        self.assertTrue(FEATURES)
+        for rid in FEATURES:
+            html = self.pages[f"results/{rid.lower()}/index.html"]
+            self.assertIn(research_site.EVIDENCE[by_id[rid]["status"]], html)
+            self.assertIn('id="proof"', html)
+            self.assertIn('id="cite"', html)
+        data = research_site.site_pages.load_tools()
+        tools = self.pages["tools/index.html"]
+        self.assertIn(f'{len(data["utility"])} executable utilities', tools)
+        self.assertIn(f'{len(data["mechanism"])} proof mechanisms', tools)
+        self.assertEqual(tools.count("<samp>"), len(data["utility"]))
+        for path, html in self.pages.items():
+            self.assertNotIn('aria-label="Formula source"', html, path)
+        posted = self.pages["papers/index.html"].split('id="preprints"')[1].split("<h2>")[0]
+        s, ledger, _ = research_site.site_postings.records()
+        for record in ledger + ([] if s.get("incorporated") else [s]):
+            self.assertEqual(posted.count(f'href="{record["alphaxiv"]}"'), 1)
 
     def test_review_statement_on_every_page(self):
         for rel, text in self.pages.items():

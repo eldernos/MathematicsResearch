@@ -36,14 +36,14 @@ def spectrum():
 <output id="limits" for="first second" aria-live="polite">a = 1/3, b = 1/2 → c ∈ [0, 5/6]</output>
 <figcaption id="caption"><span class="fig-num">Fig. 1 · Addition spectrum.</span>
 For fixed <i>a</i>, the shaded region contains every possible pair (<i>b</i>, <i>c</i>).
-The marked segment gives the possible sum discrepancies at the selected <i>b</i>. These are limits, not digit samples.</figcaption>
+The marked segment gives the sum discrepancies at the selected <i>b</i>. No digits are sampled.</figcaption>
 </figure>"""
 
 
 def index_page(papers, base, results, figure, revision=""):
     reg = {r["id"]: r for r in results}
     decl = portal.resolve(reg["OP-01"]["lean"][0], portal.load_manifest()[0])
-    proof = repo_link(decl["file"] + "#L" + str(decl["line"]), "Inspect the Lean proof")
+    proof = repo_link(decl["file"] + "#L" + str(decl["line"]), "Lean proof")
     formula = mathblock("<mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi>"
                         "<mo>−</mo><mn>1</mn><mo>)</mo><mo>≤</mo><mi>c</mi><mo>≤</mo><mn>1</mn>"
                         "<mo>−</mo><mo>|</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>|</mo>",
@@ -58,9 +58,9 @@ def index_page(papers, base, results, figure, revision=""):
 <h1>What happens when two normal numbers are added?</h1>
 <p class="lede">Fix an integer base <i>r</i> ≥ 2. Even when both numbers are normal in this base, their sum can have <strong>any limiting discrepancy from zero to one</strong>.</p>
 <div class="proof-links">{ev("lean")} <a href="results/op-01/index.html">Read Theorem B</a> {proof}
-<a href="papers/10-discrepancy-arithmetic/paper.pdf">Paper X · proof</a></div>
+<a href="papers/10-discrepancy-arithmetic/paper.pdf">Paper X</a></div>
 <p class="byline">Christopher Anderson · Independent Researcher<br>Developed with extensive AI assistance. Cross-model review is not independent human peer review. <a href="verification/index.html#op-01">Check the evidence</a></p>
-<p><a href="results/index.html#notation">Discrepancy</a> measures the largest difference between the fraction of radix shifts in an interval and its length. It tends to zero exactly for normal numbers.</p>
+<p><a href="results/index.html#notation">Discrepancy</a> measures the largest error between an interval’s share of radix shifts and its length. It tends to zero exactly for normal numbers.</p>
 <p>More generally, suppose the two discrepancies tend to <i>a</i> and <i>b</i> in [0, 1]. The possible limits <i>c</i> for the sum are exactly</p>
 {formula}
 <p>Each allowed triple occurs for some pair of numbers. A particular sum need not have a limit.</p>

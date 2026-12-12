@@ -131,7 +131,7 @@ function mount() {
             const evidence = dictionary.evidence[record.evidence];
             label.textContent = dictionary.kinds[record.type] + (evidence ? ' · ' + evidence : '');
             row.append(anchor, document.createElement('br'), label);
-            const summary = bodyMatch && record.type === 'declaration'
+            const summary = bodyMatch && dictionary.text[record.key]
                 ? excerpt(dictionary.text[record.key], query) : record.summary;
             if (summary) {
                 const description = document.createElement('p');
@@ -163,6 +163,7 @@ function mount() {
             input.value = input.name === 'q' ? value.slice(0, 240) : value;
             if (input.name !== 'q') filters[input.name] = input.value;
         }
+        document.getElementById('narrow').open = Object.values(filters).some(Boolean);
         query = form.elements.q.value.trim();
         const currentQuery = query;
         list.replaceChildren();
@@ -184,7 +185,15 @@ function mount() {
             const index = await light;
             if (request !== revision) return;
             let text = {};
-            if (currentQuery) {
+            // Exact identifiers are complete in the name index. Other searches
+            // show heading matches while the statement index is in flight.
+            const direct = rank(index.prepared, currentQuery, filters);
+            const exact = direct.some(({record,score}) => score >= 850 &&
+                (record.type === 'declaration' || normalize(record.id) === normalize(currentQuery)));
+            if (currentQuery && !exact) {
+                dictionary = {...index, text};
+                hits = direct;
+                appendResults();
                 status.textContent = 'Searching titles, declarations and statements…';
                 try {
                     full ??= indexFile('search-text-v1.json', 'text')
@@ -196,7 +205,8 @@ function mount() {
             }
             if (request !== revision) return;
             dictionary = {...index, text};
-            hits = rank(index.prepared, currentQuery, filters, text);
+            if (exact || !currentQuery || unavailable) hits = direct;
+            else hits = rank(index.prepared, currentQuery, filters, text);
             if (unavailable) {
                 status.textContent = (hits.length ? `${hits.length} indexed matches. ` : '')
                     + 'Statement search is unavailable. Browse the complete directories below.';
@@ -205,7 +215,8 @@ function mount() {
                     ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'}.`
                     : 'No matches. Try an exact ID, a shorter term, or fewer filters.';
             }
-            appendResults();
+            if (!shown) appendResults();
+            else more.hidden = shown >= hits.length;
         } catch {
             if (request === revision) status.textContent = 'Search is unavailable. Browse the complete directories below.';
         }

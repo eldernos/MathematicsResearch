@@ -46,7 +46,7 @@ def trail(fragment, label):
 
 
 def reading(*links):
-    return '<p class="proof-links">' + " · ".join(links) + "</p>"
+    return '<p class="proof-links">' + "".join(links) + "</p>"
 
 
 def section(title, body):
@@ -162,7 +162,7 @@ FEATURES = {
         "pair bound √2. Positive lower density would require a bound linear in N.</p>"
         "<p><strong>Paper proof</strong> with a <strong>Finite certificate.</strong> "
         "The 435-leaf refinement gives a binary liminf of the one-count divided by √N "
-        "strictly above √585561/500. The stated Lean transfer uses 23/20.</p>",
+        "strictly above √(585561)/500. The stated Lean transfer uses 23/20.</p>",
         source(QUAD, "Lean eventual bound"), source(QUAD_NOTE, "Pair-count proof"),
         result("GF-496", "435-leaf certificate"), result("GF-513", "Larger counts at unbounded cuts")),
     "GF-513": introduction(
@@ -208,7 +208,7 @@ FEATURES = {
         "<p><strong>Paper proof.</strong> The refined deficit asymptotic and the "
         "run-frequency laws in the original note have their own written arguments. The "
         "square uses an additional eigenform input. The cube is disjunctive, yet for "
-        "every fixed L ≥ 1 each of the two constant words of length L has frequency 1/2.</p>",
+        "every fixed L ≥ 1 each of the two extreme words 0<sup>L</sup> and (b − 1)<sup>L</sup> has frequency 1/2.</p>",
         source(JACOBI, "Kernel-verified product identity"), source(COVERAGE, "Kernel-verified coverage"),
         source("NormalityChecker/EulerPentagonal.lean#L464", "Series discrepancy limit"),
         source("notes/phase20/euler-product.md", "Original proofs"), result("GF-450", "Later formalization")),
@@ -340,7 +340,7 @@ def quadratic_target(is_sqrt):
          result("GF-512"), "Does C(N)/N have positive lower limit?"),
         ("2", "C(N)", f"For infinitely many N, C(N) &gt; {FREQUENT}. Kernel-verified.",
          result("GF-513"), "Is the limiting one-frequency 1/2?"),
-        ("2", "liminf C(N)/√N", "Strictly greater than √585561/500. Paper proof with a Finite certificate.",
+        ("2", "liminf C(N)/√N", "Strictly greater than √(585561)/500. Paper proof with a Finite certificate.",
          result("GF-496") + " · " + result("GF-512"), "Can the 435-leaf transfer be formalized?"),
     ])
     text += reading(source(QUAD_NOTE, "Proof of the eventual bound"), source(QUAD, "Lean eventual statement"),

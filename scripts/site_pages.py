@@ -345,8 +345,8 @@ def results_page(results, base):
     family_links = "".join(f'<li><a href="#{k.lower()}">{esc(label)}</a></li>'
                            for k, (label, _) in portal.FAMILIES.items())
     families = "\n".join(
-        f'<details id="{k.lower()}"><summary>{esc(label)} ({sum(1 for r in results if r["id"].startswith(k + "-"))})'
-        f"</summary>{entries(r for r in results if r['id'].startswith(k + '-'))}</details>"
+        f'<details><summary>{esc(label)} ({sum(1 for r in results if r["id"].startswith(k + "-"))})'
+        f'</summary><div id="{k.lower()}">{entries(r for r in results if r["id"].startswith(k + "-"))}</div></details>'
         for k, (label, _) in portal.FAMILIES.items())
     articles = "".join(flagship_article(f, reg) for f in FLAGSHIPS)
     evid = evidence_dl(1)
@@ -358,7 +358,7 @@ def results_page(results, base):
 <ul class="rows two">
 <li><div class="name"><a href="op-01/index.html">Addition spectrum</a></div><div>Necessity and realization for a fixed radix. {ev("lean")}</div></li>
 <li><div class="name"><a href="ls-01/index.html">Localized logarithms</a></div><div>Finite support and the off-base prime criterion. {ev("lean")}</div></li>
-<li><div class="name"><a href="gf-87/index.html">Combining observations</a></div><div>Two hypotheses for the same real. {ev("conditional")}</div></li>
+<li><div class="name"><a href="gf-87/index.html">Combining observations</a></div><div>{ev("lean")} implication. Applying it to a named constant is {ev("conditional")} on both hypotheses for that real.</div></li>
 <li><div class="name"><a href="gf-450/index.html">Euler’s product cubed</a></div><div>The formal identity and word coverage strengthen <a href="gf-04/index.html">GF-04</a>. See <a href="gf-442/index.html">written refinements</a> separately.</div></li>
 </ul>
 <p class="lede">The principal theorems, each with its scope, and a browser of all {len(results):,} registered results.</p>
@@ -593,7 +593,7 @@ def framework_page(results, base, figure):
 </figure>
 
 <h2 id="combine">Combining results</h2>
-<p>The central question of the current phase is whether positive results, negative restrictions and arithmetic constraints, combined, force conclusions that none gives alone. Results combine only when they concern the same object. In particular, two valid limsup or liminf statements may concern different subsequences and then cannot be imposed together. The distinctions below are kept explicit in every theorem statement.</p>
+<p>Can positive results, negative restrictions and arithmetic constraints together force conclusions that none gives alone? Results combine only when they concern the same object. In particular, two valid limsup or liminf statements may concern different subsequences and then cannot be imposed together. The distinctions below are kept explicit in every theorem statement.</p>
 <ul>{dist}</ul>
 
 <h2 id="distinct">What the conclusions distinguish</h2>

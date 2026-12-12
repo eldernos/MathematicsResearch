@@ -4,7 +4,7 @@ import re
 import tomllib
 
 import portal
-from site_theme import REPO, SITE_TITLE, esc, link, page
+from site_theme import REPO, SOURCE_REF, SITE_TITLE, esc, link, page
 
 
 def records(root=portal.ROOT):
@@ -63,8 +63,8 @@ The simultaneous extension to every power of two is a <strong>Paper proof</stron
 {link(source+"VERIFICATION.md","verification map")} are historical companions. The candidate PDF differs from the posted file.
 The platform record alone grants no repository release or change of license.</p></details>
 <p><a href="../index.html">All papers</a></p>"""
-    metadata = {"citation_title": title, "citation_author": author, "citation_publication_date": date.replace("-", "/"),
-                "citation_pdf_url": url+".pdf", "citation_abstract_html_url": url}
+    metadata = {"citation_title": title, "citation_author": "Anderson, Christopher", "citation_publication_date": date.replace("-", "/"),
+                "citation_pdf_url": url+".pdf", "citation_abstract_html_url": base+"papers/s/"}
     head = [f'<meta name="{k}" content="{esc(v)}">' for k,v in metadata.items()]
     data = {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":title,"datePublished":date,
             "sameAs":[url],"author":{"@type":"Person","name":author},"creativeWorkStatus":s["review"]}
@@ -78,5 +78,5 @@ def candidates():
     for path in sorted((portal.ROOT / "papers").glob("candidate-*/metadata.toml")):
         meta = tomllib.loads(path.read_text(encoding="utf-8"))
         name = path.parent.name
-        items.append(f'<li>{link(REPO+"/tree/main/papers/"+name, name)} · {esc(meta["title"])}</li>')
+        items.append(f'<li>{link(REPO+"/tree/"+SOURCE_REF.get()+"/papers/"+name, name)} · {esc(meta["title"])}</li>')
     return '<details><summary>Repository drafts by directory</summary><ul>' + "".join(items) + "</ul></details>"

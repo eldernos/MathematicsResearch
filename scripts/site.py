@@ -318,7 +318,8 @@ def manuscript_page(p, by_dir, base, strict):
                      "provisional registry summary, not the manuscript’s abstract.</p>")
     record = alphaxiv_record(meta)
     if record:
-        parts.append(f'<p>Posted on alphaXiv · <a href="{esc(record)}">{esc(record)}</a> '
+        download = "paper.pdf" if pdf_path(p).is_file() else pdf
+        parts.append(f'<p><a href="{esc(record)}">Public preprint on alphaXiv</a> · {link(download,"PDF")} '
                      "(alphaXiv screens submissions; screening is not peer review).</p>")
     parts.append(f'<p class="notice">{esc(REVIEW_STATEMENT)}</p>')
     if record:
@@ -423,7 +424,13 @@ def manuscript_page(p, by_dir, base, strict):
         '<script type="application/ld+json">\n'
         f'{jsonld(p, url, date, keywords, " ".join(abstract.split()), local_pdf, record)}\n</script>']
     short = " ".join(abstract.split())
-    return page(f"{p['title']} · {SITE_TITLE}", "\n".join(parts), depth=2,
+    toc = [("abstract", "Abstract"), ("download", "Download"), ("proofs", "Verification"),
+           ("cite", "Citation"), ("history", "Version history")]
+    body = "\n".join(parts)
+    for key, heading in zip((key for key, _ in toc), ("Abstract", "Download", "Formal verification and reproducibility",
+                                                      "How to cite", "Version history")):
+        body = body.replace(f"<h2>{heading}</h2>", f'<h2 id="{key}">{heading}</h2>')
+    return page(f"{p['title']} · {SITE_TITLE}", body, depth=2, toc=toc,
                 description=short[:300], head_extra=head, canonical=url, current="papers")
 
 
@@ -439,7 +446,7 @@ def index_page(papers, base, results=None, figure=None):
 def papers_page(papers, base):
     """The manuscript index: current manuscripts, release records, candidates and how the work was done."""
     current = sorted((p for p in papers if p["current"]), key=portal.paper_key)
-    s, ledger, platform = site_postings.records()
+    s, _, _ = site_postings.records()
     rows, public = [], []
     for p in current:
         ax = alphaxiv_record(p.get("metadata"))
@@ -450,8 +457,7 @@ def papers_page(papers, base):
         rows.append(f'<tr><th scope="row">{esc(p["number"])}</th>'
                     f'<td class="name" data-label=""><a href="{esc(slug(p))}/index.html">{esc(p["title"])}</a></td>'
                     f'<td data-label="Version">{esc(p["version"])}</td>'
-                    f'<td data-label="Status">{esc(portal.paper_label(p))}</td>'
-                    f'<td data-label="Preprint server">{link(ax, "alphaXiv") if ax else ""}</td></tr>')
+                    f'<td data-label="Status">{esc(portal.paper_label(p))}</td></tr>')
     if not s.get("incorporated"):
         public.append(f'<li><div class="name">S · {link("s/index.html",s["title"])}</div>'
                       f'<div class="what">{link(s["alphaxiv"],"alphaXiv")} · {link(s["alphaxiv"]+".pdf","Public PDF")} · AI Track, {s["published"]}. No repository release.</div></li>')
@@ -466,9 +472,9 @@ def papers_page(papers, base):
 <p class="small">Unfamiliar term? The {gl("cross-provider-adversarial-review", "glossary entry on cross-provider review", 1)} explains what the AI-model review covers and what it is not.</p>
 <p>{link(f"{REPO}/releases/tag/{portal.CANDIDATE_TAG}", "Archived manuscript release")} · {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} · {repo_link("papers/RELEASES.md", "All manuscript versions")} · {repo_link("papers/ARCHIVING.md", "Archiving and citation")}</p>
 <div class="scroll" role="region" aria-label="Manuscript table" tabindex="0">
-<table class="records"><thead><tr><th scope="col">No.</th><th scope="col">Manuscript</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Preprint server</th></tr></thead>
+<table class="records"><thead><tr><th scope="col">No.</th><th scope="col">Manuscript</th><th scope="col">Version</th><th scope="col">Status</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<p class="small">An alphaXiv link marks a manuscript that the owner posted there. alphaXiv screens submissions, and screening is not peer review.</p>
+
 
 <h2 id="candidates">Drafts and earlier candidates</h2>
 <p>Directory names identify internal versions only. Use the public records above for citations.</p>
@@ -485,10 +491,10 @@ def papers_page(papers, base):
 
 
 NOT_FOUND = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><base href="__ROOT__"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · {SITE_TITLE}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
 <body><main class="wrap"><div class="layout"><div class="content"><h1>Page not found</h1>
-<p><a href="index.html">Back to the overview</a> · <a href="results/index.html">Results</a> · <a href="tools/index.html">Tools</a> · <a href="progress/index.html">Progress</a> · <a href="glossary/index.html">Glossary</a></p>
+<p><a href="index.html">Back to the overview</a> · <a href="search/index.html">Search</a> · <a href="learn/index.html">Learn</a> · <a href="results/index.html">Results</a> · <a href="tools/index.html">Tools</a> · <a href="progress/index.html">Progress</a> · <a href="glossary/index.html">Glossary</a></p>
 </div></div></main></body></html>
 """
 
@@ -610,7 +616,7 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     sums = recorded_sha256()
     write("style.css", STYLE)
     write(".nojekyll", "")
-    write("404.html", NOT_FOUND)
+    write("404.html", NOT_FOUND.replace("__ROOT__", esc(base)))
     figure = next(f for f in portal.load_figures() if f["slug"] == CONVERGENCE_FIGURE)
     for mode in ("light", "dark"):
         copy(figure[mode], portal.ROOT / figure[mode])

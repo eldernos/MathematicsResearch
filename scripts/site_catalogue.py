@@ -78,6 +78,10 @@ def prose(value, depth=2, known_ids=()):
     """Render the registry's Markdown subset with escaped text and trusted links."""
     def inline(text):
         def literal(part):
+            # A star or double star can be a mathematical index. Protect it
+            # from the emphasis pass even when it occurs twice in one sentence.
+            part = re.sub(r"(<su[bp]>)(\*{1,2})(</su[bp]>)",
+                          lambda m: m[1] + "∗" * len(m[2]) + m[3], part)
             out = md_inline(part, ids=False)
             out = re.sub(r"\*\*([^*\n]+)\*\*", r"<strong>\1</strong>", out)
             return re.sub(portal.ID_RE, lambda m: link("../" * depth + result_path(m[0]), m[0])
@@ -213,16 +217,23 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
     body += section("External input", inputs)
     body += section("Finite certificate or computation", computations)
 
-    paper = next((p for p in papers if p["current"] and rid in p.get("results", []) + p.get("principal", [])), None)
-    if paper:
-        path_to_paper = f'../../papers/{portal.dir_name(paper["dir"])}/index.html'
-        body += section("Manuscript", [link(path_to_paper, f'{paper["title"]} · {paper["version"]}')])
+    editions = [link(f'../../papers/{portal.dir_name(p["dir"])}/index.html', f'{p["title"]} · {p["version"]}')
+                for p in papers if p["current"] and rid in p.get("results", []) + p.get("principal", [])]
+    body += section("Manuscript" if len(editions) == 1 else "Manuscripts", editions)
     related_items = [link("../../" + target, public_text(text)) for target, text in sorted(set(related))]
     body += section("Related results, definitions, methods and questions", related_items)
     citation = f"{title}. Arithmetic Digit Distributions. {base}{path}"
     body += (f'<h2 id="cite">Cite this result</h2><p>{repo_link(f"docs/results.md#{rid.lower()}", "Source registry entry")}</p>'
              f'<pre><code>{esc(citation)}</code></pre>')
-    return publish_page(base, path, title, body, "results")
+    toc = [("statement", "Statement"), ("scope", "Scope")]
+    for key, label_, present in (("proof", "Human-readable proofs", proofs), ("lean", "Lean declarations", declarations),
+                                 ("inputs", "External input", inputs), ("certificate", "Finite certificate or computation", computations)):
+        if present:
+            body = body.replace(f"<h2>{label_}</h2>", f'<h2 id="{key}">{label_}</h2>')
+            toc.append((key, label_.split(" or ")[0]))
+    toc.append(("cite", "Citation"))
+    return theme.page(f"{title} · {theme.SITE_TITLE}", body, depth=2, description=title, toc=toc,
+                      canonical=base + path.removesuffix("index.html"), current="results")
 
 
 def static_catalogue(results, base, records):
@@ -339,7 +350,7 @@ def search_data(results, papers, entries, glossary, tools, problems, benchmarks)
         uid = f"{kind}:{key}"
         safe_aliases = list(dict.fromkeys(plain(s) for s in aliases if s and not site_glossary.public_leaks(s)))
         records.append(dict(key=uid, id=key, type=kind, title=plain(title), url=url, aliases=safe_aliases,
-                            summary=plain(summary)[:360], **fields))
+                            summary=plain(summary)[:200], **fields))
         if heavy:
             full_text[uid] = plain(heavy)
 
@@ -440,7 +451,7 @@ def search_page(base):
 <p>Search by permanent ID, theorem name, mathematical term or paper title.</p>
 <form action="index.html" method="get" id="site-search" class="gloss-controls" role="search" hidden>
 <div><label for="search-q">Search terms</label><input id="search-q" name="q" type="search" maxlength="240"></div>
-{"".join(filters)}
+<details id="narrow"><summary>Filter by type, objective, constant, family, radix or evidence</summary><div class="filter-grid">{"".join(filters)}</div></details>
 <div><button type="submit">Search</button> <a href="index.html" id="search-reset">Clear search</a></div>
 </form>
 <p id="search-status" role="status" aria-live="polite"></p>
@@ -469,6 +480,14 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
     manifest, entries = portal.load_manifest()
     if not results or not entries or not papers:
         raise ValueError("The catalogue requires results, declarations and papers")
+    source_lines = {}
+    for entry in entries:
+        name = entry["file"]
+        if name not in source_lines:
+            source_lines[name] = (portal.ROOT / name).read_text(encoding="utf-8").splitlines()
+        line = entry["line"]
+        if not 1 <= line <= len(source_lines[name]) or entry["label"] not in source_lines[name][line - 1]:
+            raise ValueError(f"Stale declaration source {name}:{line} ({entry['name']})")
     if len(manifest) != len(entries):
         raise ValueError("Duplicate declaration names in the manifest")
     known_ids = {r["id"] for r in results}
