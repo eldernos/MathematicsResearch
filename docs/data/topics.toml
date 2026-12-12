@@ -9,7 +9,7 @@ modules = [
   "NormalReciprocalCore", "SimpleNormalityKernel", "RadixPowerTower", "Phase22Cores",
   "HigherOrderTower", "Phase23Cores", "DigitMassTransfer", "Phase24Cores", "NafGeometricTransfer",
   "ToeplitzDeterminants", "ExpansionArchitecture",
-  "EulerPentagonal", "CharacterLambertTransfer", "AntisymmetricLambert",
+  "EulerPentagonal", "EulerCubeCoverage", "JacobiTripleProduct", "CharacterLambertTransfer", "AntisymmetricLambert",
   "ClassicalBarriers", "ProtectedPole", "PowerSumPeeling",
   "DiscrepancyGeometry", "SurvivingGrid", "PrimePowerGrid", "AdditionSpectrum",
   "SharpTranslation", "Phase18Synthetic", "PositiveSummation", "RetirementDenominator",
@@ -48,6 +48,7 @@ modules = [
   "StonehamPolynomialPrefix", "StonehamSquare", "StonehamJoint", "StonehamStatements", "StonehamOrbit", "StonehamOrder",
   "StonehamComponents", "ProductThreeFive", "ProductThreeFivePrefix", "ProductThreeFiveWindows", "PolynomialInsertions",
   "Insertion", "CellModel", "CellLimits",
+  "CrossRadixStoneham",
 ]
 
 [localized]
@@ -87,7 +88,7 @@ modules = [
   "SignedPhases", "SignedShellDiscrepancy", "TranslatedShells", "TranslatedShellExamples", "ShellHistories",
   "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "SignedBorrowClosure", "RepresentationSynthesis", "FrontierEscape", "JointArithmeticFrontiers", "ArithmeticSynthesis", "ArithmeticOptimization", "ConvergenceRuns",
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
-  "IntrinsicDiscovery",
+  "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum", "LambertActualDigits", "LambertPairSeparation",
 ]
 
 [certificates]
@@ -95,6 +96,7 @@ title = "Rational-orbit certificates"
 modules = [
   "ArithmeticCertificate", "ApproximateDiscrepancy", "SmoothOrbit", "SmoothCertificates", "OrbitSum", "CertificateBlocks",
   "CapTwoJointWeyl", "ModularHyperbolaBijection", "WeightedBlocks", "DiscrepancyChecker", "ExactProfile", "CellProfile", "JointFiveThirteen",
+  "DigitRecurrenceConsolidation",
 ]
 
 [coverage]
@@ -118,5 +120,5 @@ modules = [
   "DiagonalStep", "ShadowCancellations", "ShadowDenominator", "ShadowGrowth", "TypicalShadow", "WindowShadow",
   "NumeratorEscape", "AggregateGaps", "DyadicEscape", "FirstFrequency", "FixedGap", "GrowingLags", "SparseTransitions",
   "TrigonometricMoments", "ChebyshevModels", "BBPShadow", "BBPDenominator", "GoldenOrbit", "GoldenDigits",
-  "GoldenCongruence", "FactorialNumerators",
+  "GoldenCongruence", "FactorialNumerators", "ClassicalDigitBounds", "GlobalArithmeticBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds", "Phase54ArithmeticCertificates", "Phase55ClassicalRecurrence", "Phase56Quadratic2320", "Phase56ClassicalRecurrence", "Phase57QuadraticFamily", "Phase57TernaryCarry", "Phase58AllRadixQuadratic", "Phase58SaturationEndpoint", "Phase59NonMonicQuadratic", "Phase59AbcRadicals", "Phase60AllRadixDiscrepancy", "Phase60Bridges", "Phase61DiscrepancySharpness",
 ]

@@ -1,16 +1,23 @@
 """Unit tests for the research landing site generator (scripts/site.py)."""
 
 import hashlib
+import html
 import importlib.util
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
+import urllib.parse
 import xml.dom.minidom
 from html.parser import HTMLParser
+from unittest import mock
 
+import open_problems
 import portal
 
 # scripts/site.py shares its name with the standard-library module `site`, so load it by path.
@@ -230,6 +237,7 @@ class PageTests(unittest.TestCase):
         self.assertIn("docs/results.md#gf-128", results)
 
 
+PAGE_SCRIPTS = {"glossary/index.html": ["../glossary.js"], "open-problems/index.html": ["../open-problems.js"]}
 PDF_BYTES = b"%PDF-1.7\n% fixture\n"
 RECORD = "https://www.alphaxiv.org/abs/2611.disjunctive-nonnormal"
 
@@ -363,8 +371,9 @@ class DesignSystemTests(unittest.TestCase):
             self.assertEqual(len([t for t, _ in c.tags if t == "main"]), 1, rel)
             self.assertIn('class="skip"', text, rel)
             scripts = [s for s in c.scripts if s.get("type") != "application/ld+json"]
-            # the only script on the whole site is the optional glossary search, which enhances a complete page
-            self.assertEqual([s.get("src") for s in scripts], ["../glossary.js"] if rel == "glossary/index.html" else [], rel)
+            # the only scripts on the whole site are the optional glossary search and the optional problem-registry
+            # filters, each of which enhances a complete page
+            self.assertEqual([s.get("src") for s in scripts], PAGE_SCRIPTS.get(rel, []), rel)
 
     def test_links_inside_the_site_resolve(self):
         for rel, text in self.pages.items():
@@ -485,12 +494,54 @@ class GlossaryTests(unittest.TestCase):
         fn(data)
         return self.g.validate_glossary(data, self.results)
 
+    def test_phase44_terms_separate_project_specific_from_established(self):
+        """Each Phase 44 entry says which part is project-specific and which is established mathematics."""
+        by_slug = {t["slug"]: t for t in self.data["term"]}
+        slugs = ["arithmetic-balance", "normality-through-order-k", "exact-normality-order", "conditional-word-balance",
+                 "order-extension-constraints", "proof-accessibility-frontier", "finite-family-arithmetic-decomposition",
+                 "complement-involution", "collective-carry-balance", "verification-dependency-closure",
+                 "increment-doubling-word"]
+        for slug in slugs:
+            self.assertIn(slug, by_slug)
+            text = by_slug[slug]["definition"] + " " + by_slug[slug]["distinction"]
+            self.assertIn("Project-specific", text, slug)
+            self.assertIn("stablished", text, slug)
+            self.assertIn(f'id="term-{slug}"', self.page, slug)
+
+    def test_phase46_occurrence_terms_are_defined_and_cross_linked(self):
+        """The nine Phase 46 P2 terms: eight new entries and the existing disjunctive entry, enriched and not duplicated."""
+        by_slug = {t["slug"]: t for t in self.data["term"]}
+        project_specific = {"uniform-component-coverage", "formal-proof-coverage"}
+        new = ["full-alphabet-recurrence", "word-recurrence", "lower-and-upper-word-frequency", "quantitative-occurrence",
+               "syndetic-occurrence", "missing-digit-and-forbidden-word-sets", "uniform-component-coverage",
+               "formal-proof-coverage"]
+        for slug in new:
+            self.assertIn(slug, by_slug)
+            self.assertIn(f'id="term-{slug}"', self.page, slug)
+        for slug in project_specific:
+            text = by_slug[slug]["definition"] + " " + by_slug[slug]["distinction"]
+            self.assertIn("Project-specific", text, slug)
+            self.assertIn("stablished", text, slug)
+        self.assertEqual([t["slug"] for t in self.data["term"]].count("disjunctive"), 1)
+        for slug in ("word-recurrence", "full-alphabet-recurrence", "syndetic-occurrence",
+                     "missing-digit-and-forbidden-word-sets"):
+            self.assertIn(slug, by_slug["disjunctive"]["related"])
+        for slug, t in by_slug.items():
+            for r in t.get("related", []):
+                self.assertIn(r, by_slug, f"{slug} -> {r}")
+        text = " ".join(t["definition"] + t["distinction"] for t in self.data["term"] if t["slug"] in new)
+        self.assertIn("not independent human", by_slug["formal-proof-coverage"]["distinction"])
+        self.assertNotIn("\\", text)
+
     # -- source and validation
     def test_source_parses_and_is_valid(self):
         self.assertEqual(self.g.validate_glossary(self.data, self.results), [])
         terms = self.data["term"]
         self.assertGreaterEqual(len(terms), 55)
-        self.assertLessEqual(len(terms), 80)
+        self.assertLessEqual(len(terms), 100)
+        # Phase 44: 75 entries plus ten (nine new Campaign XII P5 terms and increment-doubling-word); Phase 46 adds eight
+        # occurrence terms (the ninth, disjunctivity, was already present and is enriched, not duplicated).
+        self.assertEqual(len(terms), 93)
         self.assertEqual(len({t["slug"] for t in terms}), len(terms))
         self.assertEqual([g["key"] for g in self.data["group"]],
                          ["representation", "grouping", "digits", "distribution", "verification"])
@@ -612,14 +663,11 @@ class GlossaryTests(unittest.TestCase):
             self.assertIn(needle, js)
         self.assertNotRegex(js, r"https?://|eval\(|document\.write|innerHTML|fetch\(|XMLHttpRequest")
 
-    def test_script_only_on_the_glossary_page(self):
+    def test_script_only_on_the_glossary_and_registry_pages(self):
         for p in self.out.rglob("*.html"):
             rel = p.relative_to(self.out).as_posix()
             scripts = [s for s in parse(p.read_text(encoding="utf-8")).scripts if s.get("type") != "application/ld+json"]
-            if rel == "glossary/index.html":
-                self.assertEqual([s.get("src") for s in scripts], ["../glossary.js"])
-            else:
-                self.assertEqual(scripts, [], rel)
+            self.assertEqual([s.get("src") for s in scripts], PAGE_SCRIPTS.get(rel, []), rel)
 
     def test_page_is_wellformed_and_in_page_links_resolve(self):
         c = parse(self.page)
@@ -709,6 +757,387 @@ class GlossaryTests(unittest.TestCase):
         for needle in (".gloss:target", ".gloss-controls", ".gloss-az", "a.gl", ".gloss-dl", ".gloss[hidden]"):
             self.assertIn(needle, css)
         self.assertIn("min-height:2.5rem", css)  # controls are comfortable touch targets
+
+
+class OpenProblemsPageTests(unittest.TestCase):
+    """The /open-problems/ section: navigation, sitemap, structure, filters, cross-links and public/private separation."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = pathlib.Path(cls.tmp.name)
+        results, cls.papers = portal.load_registry()
+        research_site.build_site(cls.papers, cls.out, BASE, results=results)
+        cls.page = (cls.out / "open-problems/index.html").read_text(encoding="utf-8")
+        cls.js = (cls.out / "open-problems.js").read_text(encoding="utf-8")
+        cls.data = open_problems.load()
+        cls.texts = {p.relative_to(cls.out).as_posix(): p.read_text(encoding="utf-8")
+                     for p in cls.out.rglob("*") if p.suffix in (".html", ".js", ".css", ".xml", ".txt")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_section_is_built_listed_in_navigation_and_sitemap(self):
+        self.assertIn("open-problems/", research_site.SECTION_PAGES)
+        self.assertIn(("Problem registry", "open-problems/index.html", "open-problems"), research_site.site_theme.NAV)
+        self.assertIn(f"<loc>{BASE}open-problems/</loc>", self.texts["sitemap.xml"])
+        self.assertEqual(self.page.count('aria-current="page"'), 1)
+        self.assertRegex(self.page, r'<a href="\.\./open-problems/index\.html" aria-current="page">Problem registry</a>')
+        for rel in ("index.html", "results/index.html", "open/index.html"):
+            self.assertIn("open-problems/index.html", self.texts[rel], rel)
+
+    def test_homepage_card_and_reference(self):
+        home = self.texts["index.html"]
+        self.assertIn('<a href="open-problems/index.html">Problem registry<span>', home)
+        self.assertIn("Registry of named external problems", home)
+
+    def test_page_is_wellformed_accessible_and_labelled(self):
+        c = parse(self.page)
+        self.assertEqual(c.errors, [])
+        self.assertEqual(c.stack, [])
+        self.assertEqual(len(re.findall(r"<h1>", self.page)), 1)
+        self.assertEqual(len([t for t, _ in c.tags if t == "main"]), 1)
+        self.assertIn('class="skip"', self.page)
+        self.assertIn('<nav class="toc" aria-label="On this page">', self.page)
+        self.assertIn('role="region" aria-label="Open problems overview" tabindex="0"', self.page)
+        self.assertEqual(self.page.count("<article "), len(self.data["problem"]))
+        ids = set(re.findall(r'\sid="([^"]+)"', self.page))
+        for frag in re.findall(r'href="#([^"]+)"', self.page):
+            self.assertIn(frag, ids, frag)
+        for e in self.data["problem"]:
+            self.assertIn(f'id="{e["id"].lower()}"', self.page)
+            self.assertIn(f'aria-labelledby="{e["id"].lower()}-t"', self.page)
+
+    def test_every_status_is_defined_and_every_card_shows_its_status_as_text(self):
+        for status in open_problems.STATUS:
+            self.assertIn(f'<span class="opst opst-{open_problems.STATUS_SLUG[status]}">{status}</span>', self.page)
+            self.assertIn(f".opst-{open_problems.STATUS_SLUG[status]}::before", research_site.STYLE)
+        for e in self.data["problem"]:
+            self.assertEqual(self.page.count(f'data-status="{open_problems.STATUS_SLUG[e["project_status"]]}"') > 0, True)
+        self.assertIn("An internal analogue is never a resolution.", self.page)
+        self.assertIn("not independent human peer review", " ".join(self.page.split()))
+
+    def test_external_status_and_repository_progress_are_separate_rows(self):
+        for label in ("Tracker or source status", "Project status", "This repository", "Primary sources", "Statement"):
+            self.assertEqual(self.page.count(f"<dt>{label}</dt>"), len(self.data["problem"]), label)
+
+    def test_filters_are_progressive_enhancement(self):
+        self.assertIn('<form id="op-controls"', self.page)
+        self.assertRegex(self.page, r'<form id="op-controls"[^>]*\shidden>')
+        self.assertIn("<noscript>", self.page)
+        self.assertIn('<script src="../open-problems.js" defer></script>', self.page)
+        for needle in ("form.hidden = false", "op-status", "op-domain", "op-q", "data-status", "data-domain",
+                       "hashchange", "'use strict'"):
+            self.assertIn(needle, self.js)
+        self.assertNotRegex(self.js, r"https?://|eval\(|document\.write|innerHTML|fetch\(|XMLHttpRequest|localStorage")
+        # every filter value on the page is a real status or domain
+        for value in re.findall(r'<option value="([^"]+)"', self.page):
+            self.assertTrue(value in open_problems.DOMAINS or value in open_problems.STATUS_SLUG.values(), value)
+        self.assertIn('role="status" aria-live="polite"', self.page)
+        self.assertIn(".op[hidden]", research_site.STYLE)
+
+    def test_cross_links_resolve_on_site_and_to_the_repository(self):
+        by_slug = {portal.dir_name(p["dir"]) for p in self.papers if p["current"]}
+        for e in self.data["problem"]:
+            for name in e["manuscripts"]:
+                href = f'../papers/{name}/index.html' if name in by_slug else f"/tree/main/papers/{name}"
+                self.assertIn(href, self.page, name)
+            for rid in e["registry_ids"]:
+                self.assertIn(f"docs/results.md#{rid.lower()}", self.page, rid)
+            for path in e["notes"]:
+                self.assertIn(f"blob/main/{path}", self.page, path)
+        for url in parse(self.page).links:
+            if re.match(r"^[a-z]+:", url) or url.startswith("#"):
+                continue
+            self.assertTrue(((self.out / "open-problems") / url.split("#")[0]).resolve().exists(), url)
+        self.assertIn("../progress/index.html#roster", self.page)
+        self.assertIn("../progress/index.html#families", self.page)
+        self.assertIn('id="roster"', self.texts["progress/index.html"])
+        self.assertIn('id="families"', self.texts["progress/index.html"])
+
+    def test_external_links_go_only_to_permitted_public_hosts(self):
+        for url in parse(self.page).links:
+            if url.startswith("https://"):
+                host = urllib.parse.urlparse(url).hostname
+                self.assertIn(host, {"github.com", "arxiv.org", "doi.org", "www.erdosproblems.com", "erdosproblems.com", "example.org"}, url)  # example.org: the test base URL of the canonical link
+        self.assertIn("https://www.erdosproblems.com/68", self.page)
+        self.assertIn("https://arxiv.org/abs/2406.17593", self.page)
+
+    # Prohibited forms, written out here on purpose: these literals do not import the production patterns, so an omission
+    # in open_problems.PRIVATE_PATTERNS cannot repeat itself in this test.
+    FORBIDDEN_LITERALS = ("/home/", "NormalitySearch", ".sqlite", "127.0.0.1", "0.0.0.0", "localhost", "[::1]",
+                          "C:/", "C:\\Users", "c:\\users", "MathematicsResearch-arithmetic-engine", "engine dump",
+                          "engine_dump", "engine-dump", "run_id", "job_id", "certificate_id", "worker_id")
+    FORBIDDEN_REGEXES = (re.compile(r"(?<![0-9.])8764(?![0-9])"), re.compile(r"\bhail\b", re.I),
+                         re.compile(r"\bssh\s+\S+@"), re.compile(r"\bscp\s+\S+@"),
+                         re.compile(r'"engine"\s*:'), re.compile(r"&quot;engine&quot;\s*:"))
+
+    def assertPublic(self, rel, text):
+        low = text.lower()
+        for lit in self.FORBIDDEN_LITERALS:
+            self.assertNotIn(lit.lower(), low, f"{rel}: {lit!r}")
+        for rx in self.FORBIDDEN_REGEXES:
+            self.assertIsNone(rx.search(text), f"{rel}: {rx.pattern} matches {rx.search(text) and rx.search(text).group(0)!r}")
+
+    def test_no_private_paths_hosts_databases_or_loopback_in_the_site(self):
+        for rel, text in self.texts.items():
+            if rel in ("open-problems/index.html", "open-problems.js"):
+                self.assertPublic(rel, text)
+            else:
+                # Other pages may use the public terms "Hail verification gate" and plain words such as run_id in prose;
+                # they must still carry no private path, loopback address, database file or build-host address.
+                low = text.lower()
+                for lit in ("/home/", "normalitysearch", ".sqlite", "127.0.0.1", "localhost", "[::1]", "c:/", "c:\\users"):
+                    self.assertNotIn(lit, low, f"{rel}: {lit!r}")
+        for rel, text in self.texts.items():
+            for pat in open_problems.PRIVATE_PATTERNS:
+                if pat.pattern == r"\bhail\b" and rel not in ("open-problems/index.html", "open-problems.js"):
+                    continue  # the glossary defines the public term "Hail verification gate"; the registry never names the host
+                self.assertIsNone(pat.search(text), f"{rel}: {pat.pattern} matches {pat.search(text) and pat.search(text).group(0)!r}")
+
+    def test_occurrence_benchmark_section_is_public_and_accessible(self):
+        import occurrence_benchmarks
+        data = occurrence_benchmarks.load()
+        progress = self.texts["progress/index.html"]
+        self.assertIn('<h2 id="occurrence">Occurrence benchmarks</h2>', progress)
+        self.assertIn('<h2 id="occurrence">Occurrence benchmarks</h2>', self.page)
+        self.assertIn(f'The occurrence benchmark records {len(data["occurrence"])} rows', progress)
+        self.assertIn('role="region" aria-label="Occurrence benchmark rows" tabindex="0"', progress)
+        for e in data["occurrence"]:
+            self.assertIn(f'id="{e["id"].lower()}"', progress)
+            self.assertIn(f'<th scope="row">{e["id"]}</th>', progress)
+        # every status is also written as text, and the evidence labels are the site's own
+        for word in ("Proved", "Open"):
+            self.assertIn(f">{word}</td>", progress)
+        for label in ("Kernel-verified", "Paper proof", "External input"):
+            self.assertIn(label, progress)
+        self.assertIn("never overwrites a stronger normality or discrepancy classification", progress)
+        self.assertIn("not independent human peer review", progress)
+        self.assertIn('<a href="../progress/index.html#occurrence">', self.page)
+        c = parse(progress)
+        self.assertEqual(c.errors, [])
+        self.assertEqual(c.stack, [])
+        ids = set(re.findall(r'\sid="([^"]+)"', progress))
+        for frag in re.findall(r'href="#([^"]+)"', progress):
+            self.assertIn(frag, ids, frag)
+        self.assertEqual(len(ids), len(re.findall(r'\sid="([^"]+)"', progress)))
+        # strict public/private separation of the new surfaces and of their source
+        self.assertPublic("progress/index.html", progress)
+        raw = (research_site.ROOT / occurrence_benchmarks.FILE).read_text(encoding="utf-8")
+        self.assertPublic(occurrence_benchmarks.FILE, raw)
+        schema = (research_site.ROOT / occurrence_benchmarks.SCHEMA_FILE).read_text(encoding="utf-8")
+        self.assertPublic(occurrence_benchmarks.SCHEMA_FILE, schema)
+
+    def test_new_external_problems_are_rendered(self):
+        for eid in ("EOP-13", "EOP-14", "EOP-15"):
+            self.assertIn(f'id="{eid.lower()}"', self.page)
+        self.assertIn("https://www.erdosproblems.com/257", self.page)
+        self.assertIn("Digit occurrence and Cantor sets", self.page)
+        self.assertIn('<option value="digit_occurrence">Digit occurrence and Cantor sets</option>', self.page)
+
+    def test_the_registry_source_has_no_private_references(self):
+        raw = (research_site.ROOT / open_problems.FILE).read_text(encoding="utf-8")
+        self.assertEqual(open_problems.private_leaks(raw), [])
+        self.assertPublic(open_problems.FILE, raw)  # includes [meta].status_as_of
+
+    def test_the_scanner_and_the_literal_list_agree_on_the_reported_leaks(self):
+        samples = ("port 8764", "http://[::1]:8080/", "/home/user", '{"run_id": "x"}', "engine dump", "127.0.0.1", "localhost")
+        for sample in samples:
+            self.assertTrue(open_problems.private_leaks(sample), sample)
+            with self.assertRaises(AssertionError, msg=sample):
+                self.assertPublic("sample", sample)
+
+    def test_the_build_rejects_a_private_marker_in_the_metadata(self):
+        for marker in ("Phase 45 on port 8764", "Phase 45 under /home/x", 'Phase 45 {"run_id": "r"}'):
+            bad = open_problems.load()
+            bad["meta"]["status_as_of"] = marker
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(open_problems, "load", return_value=bad):
+                with self.assertRaises(SystemExit) as cm:
+                    research_site.build_site(self.papers, pathlib.Path(d), BASE)
+            self.assertIn("meta.status_as_of", str(cm.exception), marker)
+
+    def attrs(self, tag_pattern):
+        out = []
+        for m in re.finditer(tag_pattern, self.page):
+            out.append({k: html.unescape(v) for k, v in re.findall(r'([a-z-]+)="([^"]*)"', m.group(0))})
+        return out
+
+    @staticmethod
+    def fold(s):
+        s = unicodedata.normalize("NFD", s.lower())
+        return "".join(c for c in s if not unicodedata.combining(c))
+
+    def test_overview_rows_and_cards_share_one_search_index(self):
+        cards = self.attrs(r"<article [^>]*>")
+        rows = self.attrs(r"<tr class=\"op-row\"[^>]*>")
+        self.assertEqual(len(cards), len(self.data["problem"]))
+        self.assertEqual(len(rows), len(cards))
+        for card, row in zip(cards, rows):
+            self.assertEqual(card["id"], row["data-for"])
+            self.assertEqual(card["data-search"], row["data-search"], card["id"])
+            self.assertEqual(card["data-status"], row["data-status"])
+            self.assertEqual(card["data-domain"], row["data-domain"])
+        for e in self.data["problem"]:
+            for t in e["tracker_ids"]:
+                self.assertIn(t.lower(), next(c for c in cards if c["id"] == e["id"].lower())["data-search"])
+
+    def test_tracker_number_search_matches_the_same_problems_in_rows_and_cards(self):
+        cards = self.attrs(r"<article [^>]*>")
+        rows = self.attrs(r"<tr class=\"op-row\"[^>]*>")
+        for query, expected in (("#68", {"eop-03"}), ("#264", {"eop-04"}), ("#406", {"eop-05"})):
+            tokens = self.fold(query).split()
+            in_cards = {c["id"] for c in cards if all(t in self.fold(c["data-search"]) for t in tokens)}
+            in_rows = {r["data-for"] for r in rows if all(t in self.fold(r["data-search"]) for t in tokens)}
+            self.assertEqual(in_cards, in_rows, query)
+            self.assertTrue(expected <= in_cards, (query, in_cards))
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_generated_script_shows_the_same_count_in_rows_and_cards_for_a_tracker_search(self):
+        cards = self.attrs(r"<article [^>]*>")
+        rows = self.attrs(r"<tr class=\"op-row\"[^>]*>")
+        harness = r"""
+const fs = require('fs');
+const input = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+function El(attrs) { this.attrs = attrs || {}; this.hidden = false; this.value = ''; this.textContent = ''; }
+El.prototype.getAttribute = function (k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; };
+El.prototype.addEventListener = function () {};
+El.prototype.focus = function () {};
+El.prototype.closest = function () { return null; };
+const els = {};
+['op-controls', 'op-q', 'op-status', 'op-domain', 'op-clear', 'op-count'].forEach(function (id) { els[id] = new El({}); });
+els['op-controls'].hidden = true;
+const cards = input.cards.map(function (a) { return new El(a); });
+const rows = input.rows.map(function (a) { return new El(a); });
+global.document = {
+  getElementById: function (id) { return els[id] || null; },
+  querySelectorAll: function (sel) { return sel === 'article.op' ? cards : (sel === 'tr.op-row' ? rows : []); }
+};
+global.location = { search: input.search, hash: '', pathname: '/open-problems/' };
+global.history = { replaceState: function () {} };
+global.window = { addEventListener: function () {} };
+eval(fs.readFileSync(input.js, 'utf8'));
+console.log(JSON.stringify({
+  cards: cards.filter(function (c) { return !c.hidden; }).map(function (c) { return c.attrs.id; }),
+  rows: rows.filter(function (r) { return !r.hidden; }).map(function (r) { return r.attrs['data-for']; }),
+  count: els['op-count'].textContent, formShown: !els['op-controls'].hidden
+}));
+"""
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "h.js").write_text(harness, encoding="utf-8")
+            (d / "op.js").write_text(self.js, encoding="utf-8")
+            for query, expected in (("%2368", ["eop-03"]), ("%23264", ["eop-04"]), ("stoneham", None)):
+                (d / "in.json").write_text(json.dumps({"cards": cards, "rows": rows, "search": "?q=" + query,
+                                                       "js": str(d / "op.js")}), encoding="utf-8")
+                out = subprocess.run(["node", str(d / "h.js"), str(d / "in.json")], capture_output=True, text=True,
+                                     encoding="utf-8", timeout=60)
+                self.assertEqual(out.returncode, 0, out.stderr)
+                result = json.loads(out.stdout)
+                self.assertTrue(result["formShown"])
+                self.assertEqual(sorted(result["cards"]), sorted(result["rows"]), query)
+                self.assertTrue(result["cards"], query)
+                if expected:
+                    self.assertEqual(result["cards"], expected, query)
+                n = len(result["cards"])
+                self.assertEqual(result["count"], f"Showing {n} of {len(cards)} problems." if n != len(cards) else f"{n} problems.")
+
+    def test_benchmark_rosters_are_unchanged_in_size(self):
+        c_data, f_data = portal.load_benchmarks()
+        self.assertEqual(len(c_data["constant"]), 50)
+        self.assertEqual(len(f_data["family"]), 27)
+
+    def test_build_fails_for_an_invalid_registry(self):
+        bad = open_problems.load()
+        bad["problem"][0]["project_status"] = "Solved"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(open_problems, "load", return_value=bad):
+            with self.assertRaises(SystemExit) as cm:
+                research_site.build_site(self.papers, pathlib.Path(d), BASE)
+        self.assertIn("invalid open-problems registry", str(cm.exception))
+
+
+class GlossaryPrivacyTests(unittest.TestCase):
+    """R2 P2-4: a synthetic private marker in the glossary (or in any generated public surface) is rejected by the strict
+    build, by the source validator and by the generated Markdown. The markers below are written out here on purpose: this
+    test does not import the production patterns, so an omission there cannot repeat itself in the test."""
+
+    MARKERS = ("/home/someone/NormalitySearch/run.sqlite", "results.db", "port 8764", "http://127.0.0.1:8080/",
+               "http://localhost/x", "C:/Users/someone/data", "ssh me@host", '{"run_id": "r1"}', "engine dump",
+               "MathematicsResearch-arithmetic-engine")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.results, cls.papers = portal.load_registry()
+        cls.g = research_site.site_glossary
+
+    def with_marker(self, field, marker, slug="word-recurrence"):
+        data = cls_data = self.g.load_glossary()
+        term = next(t for t in cls_data["term"] if t["slug"] == slug)
+        term[field] = term[field] + " " + marker
+        return data
+
+    def build(self, data):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(self.g, "load_glossary", return_value=data):
+            research_site.build_site(self.papers, pathlib.Path(d), BASE, strict=True, results=self.results)
+
+    def test_the_strict_build_rejects_a_marker_in_every_glossary_text_field(self):
+        for field in ("definition", "why", "distinction", "short"):
+            for marker in self.MARKERS:
+                with self.assertRaises(SystemExit, msg=(field, marker)) as cm:
+                    self.build(self.with_marker(field, marker))
+                self.assertIn("glossary", str(cm.exception).lower(), (field, marker))
+
+    def test_a_marker_in_a_link_label_an_alias_or_the_metadata_is_rejected(self):
+        data = self.g.load_glossary()
+        data["term"][0]["aliases"] = list(data["term"][0].get("aliases", [])) + ["/home/x/NormalitySearch"]
+        self.assertTrue(any("private path" in e for e in self.g.validate_glossary(data, self.results)))
+        data = self.g.load_glossary()
+        data["term"][0]["links"] = [["label /home/x/y", data["term"][0]["links"][0][1]]] + data["term"][0]["links"][1:]
+        self.assertTrue(any("private path" in e for e in self.g.validate_glossary(data, self.results)))
+        data = self.g.load_glossary()
+        data["meta"]["status_as_of"] = "Phase 46 on port 8764"
+        self.assertTrue(any("meta.status_as_of" in e for e in self.g.validate_glossary(data, self.results)))
+
+    def test_encoded_markers_are_found_in_the_rendered_page_and_in_the_markdown(self):
+        for sample in ("%2Fhome%2Fx%2FNormalitySearch", "&#47;home&#47;x", "&quot;run_id&quot;: 3", "run.sqlite"):
+            self.assertTrue(self.g.public_leaks(sample), sample)
+            self.assertTrue(self.g.rendered_page_leaks("<p>" + sample + "</p>"), sample)
+            self.assertTrue(self.g.markdown_leaks("text " + sample), sample)
+
+    def test_the_generated_markdown_command_rejects_a_marker(self):
+        data = self.with_marker("definition", "see /home/someone/NormalitySearch/x.sqlite")
+        with mock.patch.object(self.g, "load_glossary", return_value=data), mock.patch.object(
+                self.g, "validate_glossary", return_value=[]):
+            self.assertEqual(research_site.main(["glossary-doc", "--check"]), 1)
+        # and the validator rejects the same source
+        self.assertTrue(self.g.validate_glossary(data, self.results))
+
+    def test_the_host_name_is_allowed_only_in_its_own_entry_and_as_the_public_term(self):
+        # the public term and the entry of the verification gate are accepted
+        data = self.g.load_glossary()
+        self.assertEqual(self.g.validate_glossary(data, self.results), [])
+        self.build(data)
+        # a bare host reference in any other entry is rejected
+        bare = self.with_marker("distinction", "Runs on the host Hail today.")
+        self.assertTrue(any("'Hail'" in e or "'hail'" in e.lower() for e in self.g.validate_glossary(bare, self.results)))
+        with self.assertRaises(SystemExit):
+            self.build(bare)
+        # the public name of the gate is not a marker anywhere
+        ok = self.with_marker("distinction", "See the Hail verification gate.")
+        self.assertEqual(self.g.validate_glossary(ok, self.results), [])
+
+    def test_the_build_scans_every_generated_text_surface(self):
+        # a marker injected into any other generated page, script or sitemap is caught by the whole-site scan
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d)
+            written = research_site.build_site(self.papers, out, BASE, strict=True, results=self.results)
+            self.assertEqual(research_site.public_site_leaks(out, written), [])
+            for rel in ("index.html", "progress/index.html", "style.css", "glossary.js", "sitemap.xml", "robots.txt"):
+                path = out / rel
+                original = path.read_text(encoding="utf-8")
+                path.write_text(original + "\n/home/someone/NormalitySearch/x.sqlite\n", encoding="utf-8", newline="\n")
+                self.assertTrue(research_site.public_site_leaks(out, written), rel)
+                path.write_text(original, encoding="utf-8", newline="\n")
 
 
 class BibliographyTests(unittest.TestCase):

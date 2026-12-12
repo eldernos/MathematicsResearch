@@ -3,7 +3,7 @@
 
 [meta]
 schema_version = 2
-status_as_of = "Phase 43"
+status_as_of = "Phase 44"
 roster_size = 50
 
 # ---------------------------------------------------------------- algebraic
@@ -24,7 +24,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Among the first N binary digits at least a constant times √N are ones, which is still density zero."
-registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261"]
+registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: an algebraic irrational of degree d has at least a constant times N^{1/d} ones among its first N binary digits",
   "Adamczewski–Bugeaud 2007: the subword complexity p(n) of an algebraic irrational in an integer base satisfies p(n)/n → ∞",
@@ -33,7 +33,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "Main open question: binary D⁺(√2) < 1, which is equivalent to a positive lower density of binary digit transitions (CC-04). Closing the gap from density zero to positive density needs control of digit runs on a set of positive density; the window–denominator barrier applies (CC-50, GF-18), GF-40 establishes exact squaring carry lower bounds alongside signed-digit neutralization and exponential-carry deficit barriers, GF-47 proves an exact signed-digit complexity equivalence σ ≤ χ (sharpened in GF-73 to σ_1 ≤ χ_N ≤ 2 σ_1 with zero additive constant), GF-58 kernel-verifies full rational-affine normality equivalence across all irrationals in ℚ(√2), GF-62 adds Pell-binomial / arcsine-moment barriers, self-contained squaring bounds, exact perturbed doubling map for E_N remainders, and universal Pell–Ostrowski discrepancy criteria, GF-68 kernel-verifies in Lean 4 (PellOstrowskiOrbit.lean) canonical Pell–Ostrowski representations, binary parity readout, the sharp ground-index density equivalence D⁺(√2; 2) < 1 ↔ positive lower density of {n : k_Pell(2ⁿ) = 1}, and doubling descent/dwell/jump laws, GF-73 establishes the Wieferich dichotomy for rational representatives (5/14 unique non-Wieferich max at q = 21; 71/182 at q = 1093), piecewise grid-switching equivalence, universal 7-carry Ostrowski transducer, and perturbed arcsine Hankel barriers, and GF-184 establishes the unweighted geometric-mean equivalence for D⁺(α; 2) < 1 via shifted product identities (with no new asymptotic bound for √2 itself)."
+notes = "Main open question: binary D⁺(√2) < 1, which is equivalent to a positive lower density of binary digit transitions (CC-04). Closing the gap from density zero to positive density needs control of digit runs on a set of positive density; the window–denominator barrier applies (CC-50, GF-18), GF-40 establishes exact squaring carry lower bounds alongside signed-digit neutralization and exponential-carry deficit barriers, GF-47 proves an exact signed-digit complexity equivalence σ ≤ χ (sharpened in GF-73 to σ_1 ≤ χ_N ≤ 2 σ_1 with zero additive constant), GF-58 kernel-verifies full rational-affine normality equivalence across all irrationals in ℚ(√2), GF-62 adds Pell-binomial / arcsine-moment barriers, self-contained squaring bounds, exact perturbed doubling map for E_N remainders, and universal Pell–Ostrowski discrepancy criteria, GF-68 kernel-verifies in Lean 4 (PellOstrowskiOrbit.lean) canonical Pell–Ostrowski representations, binary parity readout, the sharp ground-index density equivalence D⁺(√2; 2) < 1 ↔ positive lower density of {n : k_Pell(2ⁿ) = 1}, and doubling descent/dwell/jump laws, GF-73 establishes the Wieferich dichotomy for rational representatives (5/14 unique non-Wieferich max at q = 21; 71/182 at q = 1093), piecewise grid-switching equivalence, universal 7-carry Ostrowski transducer, and perturbed arcsine Hankel barriers, and GF-184 establishes the unweighted geometric-mean equivalence for D⁺(α; 2) < 1 via shifted product identities (with no new asymptotic bound for √2 itself). Odd Pell sections and a Padé model give guarded windows for √2. Whole-orbit statistics remain open."
 
 [[constant]]
 id = "BC-02"
@@ -77,7 +77,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. At least a constant times √N ones occur among the first N binary digits."
-registry_ids = ["GF-58", "GF-62", "GF-259", "GF-261"]
+registry_ids = ["GF-58", "GF-62", "GF-259", "GF-261", "GF-320", "GF-322"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -85,7 +85,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "GF-58 kernel-verifies full rational-affine normality equivalence across ℚ(√5) (including φ = (1 + √5)/2), and GF-62 proves the self-contained asymptotic squaring bound constant 1 for 1/√5 alongside Pell-binomial, arcsine-moment, and p-adic polynomial forcing barriers."
+notes = "GF-58 kernel-verifies full rational-affine normality equivalence across ℚ(√5) (including φ = (1 + √5)/2), and GF-62 proves the self-contained asymptotic squaring bound constant 1 for 1/√5 alongside Pell-binomial, arcsine-moment, and p-adic polynomial forcing barriers. Odd Pell denominators give a guarded schedule for √5. The transition-density condition is unresolved."
 
 [[constant]]
 id = "BC-04"
@@ -209,7 +209,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The first N binary digits contain at least a constant times log N transitions, from the finite irrationality exponent μ(π) ≤ 7.1032, far below positive density."
-registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276"]
+registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320"]
 external_sources = [
   "Lambert 1761: π is irrational",
   "Lindemann 1882: π is transcendental",
@@ -218,7 +218,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "BBP and Bellard prefixes have exact denominator rates 3/2 and 1 per binary shift (SY-21); Legendre rounding gives odd-denominator rational models with linear windows (SY-23). BBP extraction is position-local rather than low-denominator, and the window–denominator barrier applies (CC-50). GF-50 extends the prime-centered base-16 BBP Hankel determinant to π (exact pole v_p = −r and positive-definite tail matrix K^{(π)} ≻ 0 across all odd classes mod 8, with symmetric M = 0 linear-balance excess +1.8731 > 0), and GF-60 constructs fixed unrounded multipole kernels reaching combined clearing upper bounds < 0.392 (CC-12) and < 0.309 (Machin), proves an exact self-similar prime-band law and unconditional CC-50 lower-rate blocking for Euler's π series (ρ_low = 2(1 − ln 2), T_N ≤ 14.00 log_2 q_N), and identifies zero-valued BBP relations as kernel gauges. Main open question: D⁺(π; b) < 1 in some base b. GF-174 gives the exact binary valuation of every native BBP prefix and at each specified hold, and GF-184 proves that deleting finitely many prime bands preserves those valuation laws while shifting the real crossing locus arbitrarily (arithmetic frontier and obstruction evidence only). Phase 38 (GF-207, BA-88) completely classifies all rational first-order eight-slot hexadecimal representations of π as A + hK (two minimizers h = 0 retaining {1, 5} and h = 1/2 retaining {3, 7}, minimum odd-denominator logarithm 2N + o(N)). Phase 42 (GF-269) establishes standalone positive radix-30 partitions for each individual hex BBP slot 16^{−k}/(8k + j) (j ∈ {1, 4, 5, 6}) with polylogarithmic deadline O(N (log N)^5 (log log N)^{20}), leaving a common four-slot BBP partition and all digit laws open (see also GF-276 for π/4 in BC-23)."
+notes = "BBP and Bellard prefixes have exact denominator rates 3/2 and 1 per binary shift (SY-21); Legendre rounding gives odd-denominator rational models with linear windows (SY-23). BBP extraction is position-local rather than low-denominator, and the window–denominator barrier applies (CC-50). GF-50 extends the prime-centered base-16 BBP Hankel determinant to π (exact pole v_p = −r and positive-definite tail matrix K^{(π)} ≻ 0 across all odd classes mod 8, with symmetric M = 0 linear-balance excess +1.8731 > 0), and GF-60 constructs fixed unrounded multipole kernels reaching combined clearing upper bounds < 0.392 (CC-12) and < 0.309 (Machin), proves an exact self-similar prime-band law and unconditional CC-50 lower-rate blocking for Euler's π series (ρ_low = 2(1 − ln 2), T_N ≤ 14.00 log_2 q_N), and identifies zero-valued BBP relations as kernel gauges. Main open question: D⁺(π; b) < 1 in some base b. GF-174 gives the exact binary valuation of every native BBP prefix and at each specified hold, and GF-184 proves that deleting finitely many prime bands preserves those valuation laws while shifting the real crossing locus arbitrarily (arithmetic frontier and obstruction evidence only). Phase 38 (GF-207, BA-88) completely classifies all rational first-order eight-slot hexadecimal representations of π as A + hK (two minimizers h = 0 retaining {1, 5} and h = 1/2 retaining {3, 7}, minimum odd-denominator logarithm 2N + o(N)). Phase 42 (GF-269) establishes standalone positive radix-30 partitions for each individual hex BBP slot 16^{−k}/(8k + j) (j ∈ {1, 4, 5, 6}) with polylogarithmic deadline O(N (log N)^5 (log log N)^{20}), leaving a common four-slot BBP partition and all digit laws open (see also GF-276 for π/4 in BC-23). A protected Gaussian-leg combination and the native BBP coverage restriction are structural. Moving windows do not decide any scope-radix digit property."
 
 [[constant]]
 id = "BC-09"
@@ -236,13 +236,13 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base; the binary bound D⁺(ln 2) ≤ 0.9999 is open. Decoupled prime-centered Rukhadze–Hata forms (GF-72) certify uniform translate-robust μ_2 ≤ 3.527898 across every den(x) ∣ L_M (≥ (0.549810 − o(1)) log_2 N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ (0.569465 − o(1)) log_2 N binary transitions) — improving GF-64's 4.764573 / 0.443981, GF-50's 6.178813 / 0.3806, and CC-05's 0.1966 log_2 N (earlier bounds that were weaker than published irrationality-measure consequences for bare ln 2: Alladi–Robinson 1980, Rukhadze 1987, and Marcovecchio 2009), while remaining single-block O(log N) bounds."
-registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194", "GF-199", "GF-201", "GF-203", "GF-204", "GF-206", "GF-232", "GF-233", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288"]
+registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194", "GF-199", "GF-201", "GF-203", "GF-204", "GF-206", "GF-232", "GF-233", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-300", "GF-301", "GF-302", "GF-303", "GF-304", "GF-305", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-326"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "The denominator rate 1/2 is optimal among finite dyadic logarithm identities (CC-02); every balanced algebraic trace source has rate at least 5/12 (CC-43); outside CC-02's class, GF-60 classifies all contracting integer polynomial kernels through degree 4 (P_{4,sym} reaches clearing rate < 0.461), approaches the classical Chebyshev limit 0.393220 (first signed crossing < 5/12 at d = 107), and builds fixed unrounded multipole kernels with combined clearing rates < 0.275, < 0.206, < 0.174 → 0, and GF-72 removes GF-60's Conditional CC-50 caveat unconditionally across all fixed single-pole, Chebyshev, and multipole kernels via universal Frobenius quiet-band laws (ρ_low > 0) alongside Cartier splitting, the Quadratic Galois Dichotomy (145/p), and an oracle-free adaptive shifted telescoping family achieving log q_N^{sh} = O(N/log N) = o(N); the window–denominator barrier excludes the incomplete-orbit hypothesis at every positive denominator rate (CC-50); the actual Taylor prefixes have superpolynomial rational periods (OP-11); the logarithmic Euler-product representation collapses to the Taylor prefixes (GF-09); the badly-approximable K_2 barrier (GF-28) shows μ = 2 and bounded partial quotients cannot exclude K_2; GF-35, GF-40, GF-47, GF-49, GF-50, and GF-55 map BBP prime bands, Toeplitz separation-cost barriers, prime-centered BBP Hankel nonvanishing (v_p = −r), and CRT decoupling; GF-72 slashes GF-64's uniform translate-robust measure across every den(x) ∣ L_M by 25.95% from 4.764573 to μ_2 ≤ 3.527898 (decoupled Rukhadze–Hata M_0 < M < p, tightening GF-55's uniform reset-ratio bracket unconditionally to [2.442695…, 3.527898…]) and certifies bare dyadic μ_2^{bare} ≤ 3.377684; and GF-59 proves the insertion-ratio barrier excluding ratio ≥ 4. Normality of the logarithm restricted to finitely many primes (LS-01) does not pass to ln 2. GF-171 retains the sharper 3.376665 exponent for a growing class of comparison denominators and bounds periodic agreement for growing lags. GF-172 sharpens the entropy threshold for a specific full comparison. GF-182 establishes opposite-sign same-prime bounds up to 1 ≤ D ≤ 2^{3.365 n}, ≥ 0.324 L distinct words in length-L runs, a 3/2 Taylor-to-binary conversion rate (0.8265798), a three-packet 0.210080-nat ceiling, an unconditional three-path Taylor + atanh(1/3) + Mercator(3/2, 4/3) clock coupling (0.068442–0.169415 nats), and CR-07 tail obstructions. Phase 38 adds kernel-verified CR-07 power-of-two tail packing (GF-199, BA-83: at most one tail z_j = ln 2 − F_{2^j} has Dim_FS < 1/2), the fixed-denominator-lattice obstruction for chronological CR-07 tails (GF-201, BA-86), the signed-vs-positive regrouping dichotomy and unfinished-aggregate odd-denominator invariance (GF-203, GF-204, BA-81, BA-82), and class-R rewrite invariance plus Zsigmondy–Bang rank-2 closure of ln(1 ± 2^{−k}) identities (GF-206, BA-80, BA-89). The actual mean and strict upper discrepancy remain open. Phase 41 improves positive dyadic partition deadlines to N^(1+o(1)) with coefficient 2 log 2 (GF-245, against universal lower bound N log₂N and unfinished-denominator barrier BA-121) and lowers the twelve-node ln 2 prime-band odd rate to 1/10 and shifted binary depth to 3/5 (GF-249, GF-250, BA-122). Phase 42 constructs a 24-node dyadic ln 2 identity (GF-264, GF-265) with odd rate 1/14, shifted binary depth 4/7, and combined rate 1/14 + (4/7) ln 2 ∈ (0.467512, 0.467513) < 1/2 (beating CC-01's 1/2, paired with the kernel-verified D = 191 dual exclusion BA-126), proves pre-clearing adelic masking and the universal pure-series node-depth floor limsup log_2 Q_n / P_n ≥ 1 + ρ_good / ln 2 > 1 (GF-266, BA-127), widens consecutive logarithm-ray normality sixteenfold to every γ < 1 and reaches super-logarithmic full heads S ≤ c_b (log N log log N)/log log log N against the Fouvry global-modulus wall S ≥ C_0 (log N)^{1/0.66} (GF-267, BA-128; growing-head diagonal Haar mass in GF-275), slashes the positive dyadic partition deadline to polylogarithmic M_N ≪ N (log N)^4 (log log N)^{20} (GF-269), disproves R_G ≥ M_G (G_91, G_171, G_715, cubic family), achieves μ = Ω = 2 and C_t ∈ {0, 1} at M_N ≪ N (log N)^8 (log log N)^{40} against the universal Ω ≤ 2 squared-log floor (GF-270, BA-130), and establishes selective ℤ[1/{2, p}] Stoneham isolation alongside four scoped real-error template obstructions (GF-271, BA-131); D⁺ < 1 and normality remain open. Phase 43 (GF-282 through GF-288, BA-136 through BA-138 and BA-141) adds exact pre-clearing numerator recurrences with a simultaneous common-translation masking obstruction, positive post-clearing slack W_post > 1.27 log_2 q_n for the classical Legendre approximants (linearly many distinct words in a moving binary block and 97 certified transition shifts, local statements only), power-saving full-head uniformity up to S of order (log N)(log log N)^2/log log log N with an iterated stride-differencing ceiling, a countable four-ray collective-cancellation dichotomy, and the sharpened positive dyadic deadline N (log N)^4 (log log N)^14/(log log log N)^9 with the cap-K exponent K/(K−1); these are finite-window, head, deadline and barrier statements, so every distributional status of ln 2 stays open."
+notes = "The denominator rate 1/2 is optimal among finite dyadic logarithm identities (CC-02); every balanced algebraic trace source has rate at least 5/12 (CC-43); outside CC-02's class, GF-60 classifies all contracting integer polynomial kernels through degree 4 (P_{4,sym} reaches clearing rate < 0.461), approaches the classical Chebyshev limit 0.393220 (first signed crossing < 5/12 at d = 107), and builds fixed unrounded multipole kernels with combined clearing rates < 0.275, < 0.206, < 0.174 → 0, and GF-72 removes GF-60's Conditional CC-50 caveat unconditionally across all fixed single-pole, Chebyshev, and multipole kernels via universal Frobenius quiet-band laws (ρ_low > 0) alongside Cartier splitting, the Quadratic Galois Dichotomy (145/p), and an oracle-free adaptive shifted telescoping family achieving log q_N^{sh} = O(N/log N) = o(N); the window–denominator barrier excludes the incomplete-orbit hypothesis at every positive denominator rate (CC-50); the actual Taylor prefixes have superpolynomial rational periods (OP-11); the logarithmic Euler-product representation collapses to the Taylor prefixes (GF-09); the badly-approximable K_2 barrier (GF-28) shows μ = 2 and bounded partial quotients cannot exclude K_2; GF-35, GF-40, GF-47, GF-49, GF-50, and GF-55 map BBP prime bands, Toeplitz separation-cost barriers, prime-centered BBP Hankel nonvanishing (v_p = −r), and CRT decoupling; GF-72 slashes GF-64's uniform translate-robust measure across every den(x) ∣ L_M by 25.95% from 4.764573 to μ_2 ≤ 3.527898 (decoupled Rukhadze–Hata M_0 < M < p, tightening GF-55's uniform reset-ratio bracket unconditionally to [2.442695…, 3.527898…]) and certifies bare dyadic μ_2^{bare} ≤ 3.377684; and GF-59 proves the insertion-ratio barrier excluding ratio ≥ 4. Normality of the logarithm restricted to finitely many primes (LS-01) does not pass to ln 2. GF-171 retains the sharper 3.376665 exponent for a growing class of comparison denominators and bounds periodic agreement for growing lags. GF-172 sharpens the entropy threshold for a specific full comparison. GF-182 establishes opposite-sign same-prime bounds up to 1 ≤ D ≤ 2^{3.365 n}, ≥ 0.324 L distinct words in length-L runs, a 3/2 Taylor-to-binary conversion rate (0.8265798), a three-packet 0.210080-nat ceiling, an unconditional three-path Taylor + atanh(1/3) + Mercator(3/2, 4/3) clock coupling (0.068442–0.169415 nats), and CR-07 tail obstructions. Phase 38 adds kernel-verified CR-07 power-of-two tail packing (GF-199, BA-83: at most one tail z_j = ln 2 − F_{2^j} has Dim_FS < 1/2), the fixed-denominator-lattice obstruction for chronological CR-07 tails (GF-201, BA-86), the signed-vs-positive regrouping dichotomy and unfinished-aggregate odd-denominator invariance (GF-203, GF-204, BA-81, BA-82), and class-R rewrite invariance plus Zsigmondy–Bang rank-2 closure of ln(1 ± 2^{−k}) identities (GF-206, BA-80, BA-89). The actual mean and strict upper discrepancy remain open. Phase 41 improves positive dyadic partition deadlines to N^(1+o(1)) with coefficient 2 log 2 (GF-245, against universal lower bound N log₂N and unfinished-denominator barrier BA-121) and lowers the twelve-node ln 2 prime-band odd rate to 1/10 and shifted binary depth to 3/5 (GF-249, GF-250, BA-122). Phase 42 constructs a 24-node dyadic ln 2 identity (GF-264, GF-265) with odd rate 1/14, shifted binary depth 4/7, and combined rate 1/14 + (4/7) ln 2 ∈ (0.467512, 0.467513) < 1/2 (beating CC-01's 1/2, paired with the kernel-verified D = 191 dual exclusion BA-126), proves pre-clearing adelic masking and the universal pure-series node-depth floor limsup log_2 Q_n / P_n ≥ 1 + ρ_good / ln 2 > 1 (GF-266, BA-127), widens consecutive logarithm-ray normality sixteenfold to every γ < 1 and reaches super-logarithmic full heads S ≤ c_b (log N log log N)/log log log N against the Fouvry global-modulus wall S ≥ C_0 (log N)^{1/0.66} (GF-267, BA-128; growing-head diagonal Haar mass in GF-275), slashes the positive dyadic partition deadline to polylogarithmic M_N ≪ N (log N)^4 (log log N)^{20} (GF-269), disproves R_G ≥ M_G (G_91, G_171, G_715, cubic family), achieves μ = Ω = 2 and C_t ∈ {0, 1} at M_N ≪ N (log N)^8 (log log N)^{40} against the universal Ω ≤ 2 squared-log floor (GF-270, BA-130), and establishes selective ℤ[1/{2, p}] Stoneham isolation alongside four scoped real-error template obstructions (GF-271, BA-131); D⁺ < 1 and normality remain open. Phase 43 (GF-282 through GF-288, BA-136 through BA-138 and BA-141) adds exact pre-clearing numerator recurrences with a simultaneous common-translation masking obstruction, positive post-clearing slack W_post > 1.27 log_2 q_n for the classical Legendre approximants (linearly many distinct words in a moving binary block and 97 certified transition shifts, local statements only), power-saving full-head uniformity up to S of order (log N)(log log N)^2/log log log N with an iterated stride-differencing ceiling, a countable four-ray collective-cancellation dichotomy, and the sharpened positive dyadic deadline N (log N)^4 (log log N)^14/(log log log N)^9 with the cap-K exponent K/(K−1); these are finite-window, head, deadline and barrier statements, so every distributional status of ln 2 stays open. The exact Taylor recurrence, wrap obstructions, growing heads, native partitions and deadlines concern local windows, subseries or proof criteria. The complete binary and ternary logarithm laws are still open."
 
 [[constant]]
 id = "BC-10"
@@ -260,13 +260,13 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276"]
+registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276", "GF-306", "GF-320"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "See also family BF-23. Phase 41 establishes a native positive radix-6 partition with closing index N^(1+o(1)) and a positive dyadic Taylor representation (GF-245), alongside doubling-block pole barrier BA-123. Phase 42 upgrades the native radix-6 partition deadline to polylogarithmic O(N (log N)^5 (log log N)^{20}) (GF-269; see also GF-270) and establishes seam-safe binary per-correct-digit denominator cost 1 nat/bit (GF-276; finite 44-argument identity search noted in GF-265); unsplit native dyadic partition and normality remain open."
+notes = "See also family BF-23. Phase 41 establishes a native positive radix-6 partition with closing index N^(1+o(1)) and a positive dyadic Taylor representation (GF-245), alongside doubling-block pole barrier BA-123. Phase 42 upgrades the native radix-6 partition deadline to polylogarithmic O(N (log N)^5 (log log N)^{20}) (GF-269; see also GF-270) and establishes seam-safe binary per-correct-digit denominator cost 1 nat/bit (GF-276; finite 44-argument identity search noted in GF-265); unsplit native dyadic partition and normality remain open. Tagged binary and protected prime log combinations supply representations and local windows. The complete logarithm digit laws stay open."
 
 [[constant]]
 id = "BC-11"
@@ -284,13 +284,13 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276"]
+registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276", "GF-320", "GF-327"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "See also family BF-23. Phase 41 constructs a positive dyadic Taylor representation via log 10 = 3 log 2 + log(5/4) with N^(1+o(1)) partition deadline (GF-245). Phase 42 upgrades the dyadic Taylor partition deadline to polylogarithmic O(N (log N)^4 (log log N)^{20}) (GF-269; see also GF-270) and establishes seam-safe binary per-correct-digit denominator cost (log 2)/log(3/2) nats/bit (GF-276); normality remains open."
+notes = "See also family BF-23. Phase 41 constructs a positive dyadic Taylor representation via log 10 = 3 log 2 + log(5/4) with N^(1+o(1)) partition deadline (GF-245). Phase 42 upgrades the dyadic Taylor partition deadline to polylogarithmic O(N (log N)^4 (log log N)^{20}) (GF-269; see also GF-270) and establishes seam-safe binary per-correct-digit denominator cost (log 2)/log(3/2) nats/bit (GF-276); normality remains open. The 3/8 correction row is incompatible with the stated same-index integer-radix grammar. The protected combined Legendre windows are local. The row-format restriction is recorded as a structural note."
 
 [[constant]]
 id = "BC-12"
@@ -308,7 +308,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-243", "GF-261", "GF-276"]
+registry_ids = ["GF-243", "GF-261", "GF-276", "GF-320"]
 external_sources = [
   "Legendre 1794: π² is irrational",
   "Lindemann 1882: π is transcendental, hence so is π²",
@@ -316,7 +316,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "A BBP-type constant in a power-of-two radix; see family BF-24. Phase 40 (GF-243) and Phase 41 (GF-261) remove two and four native prime bands for π² via Adegoke dilogarithm rows alongside synchronized ten-head BBP scale barrier BA-116. Phase 42 (GF-276) records normalized odd denominator cost 4/5 nats per common binary digit on the four-band row (GF-261); normality remains open."
+notes = "A BBP-type constant in a power-of-two radix; see family BF-24. Phase 40 (GF-243) and Phase 41 (GF-261) remove two and four native prime bands for π² via Adegoke dilogarithm rows alongside synchronized ten-head BBP scale barrier BA-116. Phase 42 (GF-276) records normalized odd denominator cost 4/5 nats per common binary digit on the four-band row (GF-261); normality remains open. The Apéry recurrence protects a prime in a moving word window. No scope-radix digit limit follows."
 
 [[constant]]
 id = "BC-13"
@@ -334,13 +334,13 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-259", "GF-264", "GF-269", "GF-276"]
+registry_ids = ["GF-259", "GF-264", "GF-269", "GF-276", "GF-320"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; a nonzero logarithm of an algebraic number other than 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "Grouping its Taylor series in pairs of terms gives a base-16 BBP-type series; see family BF-24. It is the Machin-type component in π/4 = arctan(1/2) + arctan(1/3). Phase 41 records doubling-block pole barrier BA-123 for the Gregory row (GF-259). Phase 42 kernel-verifies the Gaussian addition witness arctan(1/2) = arctan(1/3) + arctan(1/7) (GF-264), proves the unsplit Gregory-pair doubled-log floor M_N ≥ 2N(log_2 N − 2 log_2 log_2 N − O(1)) (GF-269, BA-129), and establishes seam-safe full binary cost 1 + ln 2 nats/bit (GF-276); positive partition and normality remain open."
+notes = "Grouping its Taylor series in pairs of terms gives a base-16 BBP-type series; see family BF-24. It is the Machin-type component in π/4 = arctan(1/2) + arctan(1/3). Phase 41 records doubling-block pole barrier BA-123 for the Gregory row (GF-259). Phase 42 kernel-verifies the Gaussian addition witness arctan(1/2) = arctan(1/3) + arctan(1/7) (GF-264), proves the unsplit Gregory-pair doubled-log floor M_N ≥ 2N(log_2 N − 2 log_2 log_2 N − O(1)) (GF-269, BA-129), and establishes seam-safe full binary cost 1 + ln 2 nats/bit (GF-276); positive partition and normality remain open. Protected quadratic Legendre sections supply local words. The stronger irrationality-grade result for the arctan of 1/3 is a different target."
 
 [[constant]]
 id = "BC-14"
@@ -409,14 +409,14 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The irrationality exponent is μ(e) = 2, and from μ = 2 alone one can deduce only about log N binary transitions among the first N digits."
-registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194", "GF-205", "GF-247", "GF-261", "GF-276"]
+registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194", "GF-205", "GF-247", "GF-261", "GF-276", "GF-320", "GF-322"]
 external_sources = [
   "Euler 1744: continued fraction e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …], proving irrationality (and implying μ(e) = 2)",
   "Hermite 1873: e is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "The logarithmic transition count is sharp for the information μ = 2: the Kempner–Fredholm number BC-45 also has μ = 2 and only O(log N) transitions (CC-50, AC-11). Taylor shifted denominators have rate ln 2 and Euler convergents rate ln 2/2; GF-47 proves a factorial-prefix p-adic band law p^m e_K ≡ (−1)^m e_{K−mp}/m! (mod p) and rigidity transfer, and GF-50 proves exact multi-band Hankel poles v_p = −mr alongside non-PD (R_1 R_3 < R_2²) and B3 clearing obstructions, all purely arithmetic results establishing no new ordinary-radix normality or discrepancy classification. GF-173 proves a restricted-denominator error bound and a corresponding all-late run cap in radices supported on 2, 3 and 5. GF-183 extends this to every radix divisible by 2, 3, or 5 and resolves non-dividing factorial power-radix pairs (b^r, b^s) with s ≥ 2r, while leaving the single prescribed-radix escape open. Phase 38 (GF-205, BA-87) kernel-verifies the factorial odd-part obstruction odd(M) ∣ c_M and proves no fixed finite prime set S admits a complete positive S-partition of 1/n!. Phase 42 (GF-276) establishes exact diagonal Padé denominator coprimality CRT classes S_{x,p} with uniform cost log b and seam-safe cost (log b)/2 nats per correct digit; intrinsic digit distributions remain open."
+notes = "The logarithmic transition count is sharp for the information μ = 2: the Kempner–Fredholm number BC-45 also has μ = 2 and only O(log N) transitions (CC-50, AC-11). Taylor shifted denominators have rate ln 2 and Euler convergents rate ln 2/2; GF-47 proves a factorial-prefix p-adic band law p^m e_K ≡ (−1)^m e_{K−mp}/m! (mod p) and rigidity transfer, and GF-50 proves exact multi-band Hankel poles v_p = −mr alongside non-PD (R_1 R_3 < R_2²) and B3 clearing obstructions, all purely arithmetic results establishing no new ordinary-radix normality or discrepancy classification. GF-173 proves a restricted-denominator error bound and a corresponding all-late run cap in radices supported on 2, 3 and 5. GF-183 extends this to every radix divisible by 2, 3, or 5 and resolves non-dividing factorial power-radix pairs (b^r, b^s) with s ≥ 2r, while leaving the single prescribed-radix escape open. Phase 38 (GF-205, BA-87) kernel-verifies the factorial odd-part obstruction odd(M) ∣ c_M and proves no fixed finite prime set S admits a complete positive S-partition of 1/n!. Phase 42 (GF-276) establishes exact diagonal Padé denominator coprimality CRT classes S_{x,p} with uniform cost log b and seam-safe cost (log b)/2 nats per correct digit; intrinsic digit distributions remain open. The reduced odd Padé sections and guarded transition criterion leave the needed whole-orbit lower density open."
 
 [[constant]]
 id = "BC-17"
@@ -434,11 +434,11 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-149", "GF-183", "GF-194", "GF-205", "GF-261", "GF-276"]
+registry_ids = ["GF-149", "GF-183", "GF-194", "GF-205", "GF-261", "GF-276", "GF-320", "GF-322"]
 external_sources = ["Hermite 1873: e is transcendental, hence so is 1/e"]
 control_provenance = {}
 radix_results = []
-notes = "GF-149 records the published-input all-radix limsup word-complexity ratio bound of 4/3 (no positive information rate). GF-183 proves an exponent-2 restricted-denominator approximation bound for 1/e in every radix divisible by a prime in {2, 5, 7, 11, 13}; Phase 38 (GF-205, BA-87) proves that no signed dyadic subset of 1/e has maximal index M ≥ 8 (leaving only the 8 subsets containing {3, 4} plus subsets of {0, 1, 2}). Phase 42 (GF-276) establishes exact diagonal Padé denominator coprimality CRT classes S_{x,p} with uniform cost log b and seam-safe cost (log b)/2 nats per correct digit; intrinsic digit distributions remain open."
+notes = "GF-149 records the published-input all-radix limsup word-complexity ratio bound of 4/3 (no positive information rate). GF-183 proves an exponent-2 restricted-denominator approximation bound for 1/e in every radix divisible by a prime in {2, 5, 7, 11, 13}; Phase 38 (GF-205, BA-87) proves that no signed dyadic subset of 1/e has maximal index M ≥ 8 (leaving only the 8 subsets containing {3, 4} plus subsets of {0, 1, 2}). Phase 42 (GF-276) establishes exact diagonal Padé denominator coprimality CRT classes S_{x,p} with uniform cost log b and seam-safe cost (log b)/2 nats per correct digit; intrinsic digit distributions remain open. The reciprocal Padé sections give local constraints. A positive lower transition density has not been established."
 
 [[constant]]
 id = "BC-18"
@@ -554,11 +554,11 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-28", "GF-50", "GF-146", "GF-175", "GF-184", "GF-194", "GF-261", "GF-276"]
+registry_ids = ["GF-28", "GF-50", "GF-146", "GF-175", "GF-184", "GF-194", "GF-261", "GF-276", "GF-320"]
 external_sources = ["Apéry 1978: ζ(3) is irrational"]
 control_provenance = {}
 radix_results = []
-notes = "Apéry and Dirichlet-series denominators carry cubic prime powers p³ ∥ den, triggering a superlinear denominator barrier against rational-orbit transfer (GF-28); GF-50 proves exact cubic Broadhurst base-2^{12} Hankel poles v_p = −3r alongside an indefiniteness obstruction for K^{(ζ(3))} and symmetric M = 0 balance excess +62.30 > 0. GF-175 determines the binary denominator depth and leading residue of differences of Markov–Apéry prefixes, and GF-184 extends this to all-precision mod-2^t Apéry step laws alongside a prime-erasure obstruction. Intrinsic digit distributions remain open. Phase 41 (GF-261) removes the first native prime band of an order-three row for 672 ζ(3). Phase 42 (GF-276) records normalized odd denominator costs 6 and 3 nats per common binary digit on the two order-3 BBP rows; normality remains open."
+notes = "Apéry and Dirichlet-series denominators carry cubic prime powers p³ ∥ den, triggering a superlinear denominator barrier against rational-orbit transfer (GF-28); GF-50 proves exact cubic Broadhurst base-2^{12} Hankel poles v_p = −3r alongside an indefiniteness obstruction for K^{(ζ(3))} and symmetric M = 0 balance excess +62.30 > 0. GF-175 determines the binary denominator depth and leading residue of differences of Markov–Apéry prefixes, and GF-184 extends this to all-precision mod-2^t Apéry step laws alongside a prime-erasure obstruction. Intrinsic digit distributions remain open. Phase 41 (GF-261) removes the first native prime band of an order-three row for 672 ζ(3). Phase 42 (GF-276) records normalized odd denominator costs 6 and 3 nats per common binary digit on the two order-3 BBP rows; normality remains open. Protected Apéry denominators yield local moving words for ζ(3). They do not decide an asymptotic digit property."
 
 [[constant]]
 id = "BC-23"
@@ -576,11 +576,11 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. In base 2 its digits are those of π shifted by two places."
-registry_ids = ["GF-276"]
+registry_ids = ["GF-276", "GF-320"]
 external_sources = ["Lindemann 1882: π is transcendental"]
 control_provenance = {}
 radix_results = []
-notes = "In every base its normality is equivalent to that of π (BC-08), since multiplication by a nonzero rational preserves normality; discrepancy values are not preserved by rational multiplication (DS-03, DS-10). Phase 42 (GF-276) achieves the first odd-band elimination for π/4 (35× fast minus 34× slow arctangent identity) with full seam-safe binary cost ln 42 + 1/3 nats/bit (1/3 away from fixed primes); normality remains open."
+notes = "In every base its normality is equivalent to that of π (BC-08), since multiplication by a nonzero rational preserves normality; discrepancy values are not preserved by rational multiplication (DS-03, DS-10). Phase 42 (GF-276) achieves the first odd-band elimination for π/4 (35× fast minus 34× slow arctangent identity) with full seam-safe binary cost ln 42 + 1/3 nats/bit (1/3 away from fixed primes); normality remains open. The protected same-index arctangent combination supplies local evidence for π/4 via a binary shift. No distributional status follows."
 
 [[constant]]
 id = "BC-24"
@@ -598,7 +598,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 or nontrivial digit-frequency bound is known in any base. Unconditionally in every integer base b ≥ 2, symmetric shifted-Legendre forms (GF-268, self-containedly re-deriving Alladi–Robinson's μ < 8.31) give period-d block length cap L < 7.31 u + 8.31 d, digit transitions T(N) ≥ 0.4722 ln N − O_b(1), finite discrepancy gap 1 − D_N ≥ (0.236 ln N − O_b(1))/N, and > 0.1367 L distinct L-words in the first L + ⌊L/7.31⌋ digits (Hata 1993 sharpens these to 4.603, 0.6549 ln N, and > 0.2775 L); these O(log N) transition bounds have zero asymptotic density, leaving D⁺ < 1 and normality open."
-registry_ids = ["GF-245", "GF-251", "GF-268", "GF-269", "GF-270", "GF-284", "GF-287", "GF-288"]
+registry_ids = ["GF-245", "GF-251", "GF-268", "GF-269", "GF-270", "GF-284", "GF-287", "GF-288", "GF-318", "GF-320", "GF-322"]
 external_sources = [
   "Dirichlet 1839: class number formula, L(1, χ_{−3}) = π/(3√3)",
   "Lindemann 1882: π is transcendental",
@@ -606,7 +606,7 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = []
-notes = "Not a rational multiple of π. Phase 41 (GF-245, GF-251) cancels native prime bands to reduce log reduced denominator outside {2, 3, 7} to X/3 + o(X) and supplies a positive ternary dissection. Phase 42 (GF-268) introduces symmetric shifted-Legendre Laplace forms with binary post-clearing window W_post > 1.136 log_2 q_n yielding unconditional base-b run, periodic-block, transition, and short-prefix word-complexity laws (O(log N) density-zero bounds, so all five distributional statuses stay open); GF-269 proves the doubled-log closing floor M_N ≥ 2N(log_2 N − 2 log_2 log_2 N − O(1)) for unsplit alternating pairs (BA-129), and GF-270 provides a stretched-exponential ternary dissection. D⁺ < 1 and normality remain open. Phase 43 (GF-284, GF-288) proves the post-clearing slack W_post > 1.136 log_2 q_n for the classical Legendre-type approximants in every prime-power radix (a smaller slope than for ln 2), with 33 distinct consecutive binary words of length 100 at step 18, and one-width positive dissections of the adjacent pairs and character blocks; these are local windows and partition deadlines, so every distributional status of L(1, χ₋₃) stays open."
+notes = "Not a rational multiple of π. Phase 41 (GF-245, GF-251) cancels native prime bands to reduce log reduced denominator outside {2, 3, 7} to X/3 + o(X) and supplies a positive ternary dissection. Phase 42 (GF-268) introduces symmetric shifted-Legendre Laplace forms with binary post-clearing window W_post > 1.136 log_2 q_n yielding unconditional base-b run, periodic-block, transition, and short-prefix word-complexity laws (O(log N) density-zero bounds, so all five distributional statuses stay open); GF-269 proves the doubled-log closing floor M_N ≥ 2N(log_2 N − 2 log_2 log_2 N − O(1)) for unsplit alternating pairs (BA-129), and GF-270 provides a stretched-exponential ternary dissection. D⁺ < 1 and normality remain open. Phase 43 (GF-284, GF-288) proves the post-clearing slack W_post > 1.136 log_2 q_n for the classical Legendre-type approximants in every prime-power radix (a smaller slope than for ln 2), with 33 distinct consecutive binary words of length 100 at step 18, and one-width positive dissections of the adjacent pairs and character blocks; these are local windows and partition deadlines, so every distributional status of L(1, χ₋₃) stays open. Prime-index Legendre sections and the exact guarded transition criterion concern moving windows or a reduction. The required lower density remains open."
 
 [[constant]]
 id = "BC-25"
@@ -624,14 +624,14 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-245", "GF-251", "GF-269", "GF-270"]
+registry_ids = ["GF-245", "GF-251", "GF-269", "GF-270", "GF-320", "GF-327"]
 external_sources = [
   "Dirichlet 1839: class number formula for the real quadratic field ℚ(√2)",
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "Phase 41 (GF-245, GF-251) cancels native prime bands to reduce log reduced denominator outside {2, 3, 7} to X/3 + o(X) and supplies both a native radix-6 partition and positive dyadic dissection. Phase 42 upgrades the native positive radix-6 partition deadline to polylogarithmic O(N (log N)^5 (log log N)^{20}) (GF-269) alongside a stretched-exponential dyadic dissection (GF-270); normality remains open."
+notes = "Phase 41 (GF-245, GF-251) cancels native prime bands to reduce log reduced denominator outside {2, 3, 7} to X/3 + o(X) and supplies both a native radix-6 partition and positive dyadic dissection. Phase 42 upgrades the native positive radix-6 partition deadline to polylogarithmic O(N (log N)^5 (log log N)^{20}) (GF-269) alongside a stretched-exponential dyadic dissection (GF-270); normality remains open. The protected quadratic Legendre residue and dissection-versus-unsplit distinction are structural. The binary and all-base digit laws remain open."
 
 [[constant]]
 id = "BC-26"
@@ -649,14 +649,14 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-276", "GF-288"]
+registry_ids = ["GF-276", "GF-288", "GF-320", "GF-327"]
 external_sources = [
   "Dirichlet 1839: class number formula for the real quadratic field ℚ(√3)",
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
 control_provenance = {}
 radix_results = []
-notes = "Phase 42 (GF-276) achieves the first odd-band elimination for L(1, χ_{12}) (11× native minus 10× split hyperbolic identity) with full seam-safe binary cost 2 ln 2 (ln 2 + (1/2) ln 3 + ln 5 + 1/3) / ln 3 nats/bit (2 ln 2 / (3 ln 3) away from fixed primes); D⁺ < 1 and normality remain open. Phase 43 (GF-288) localizes the unsplit positive Taylor row of BC-26 in radix three with deadline O(N (log N)^5 (log log N)^3) and the character-block dissections with O(N (log N)^16 log log N) in radix two; these are partition deadlines only, so every distributional status stays open."
+notes = "Phase 42 (GF-276) achieves the first odd-band elimination for L(1, χ_{12}) (11× native minus 10× split hyperbolic identity) with full seam-safe binary cost 2 ln 2 (ln 2 + (1/2) ln 3 + ln 5 + 1/3) / ln 3 nats/bit (2 ln 2 / (3 ln 3) away from fixed primes); D⁺ < 1 and normality remain open. Phase 43 (GF-288) localizes the unsplit positive Taylor row of BC-26 in radix three with deadline O(N (log N)^5 (log log N)^3) and the character-block dissections with O(N (log N)^16 log log N) in radix two; these are partition deadlines only, so every distributional status stays open. The ternary low-clearing schedule and the distinction between the 3/4 and 1/3 rows are representation results. The same-index format obstruction is recorded structurally. No intrinsic digit law follows."
 
 # --------------------------------------------- q-series, theta and modular values
 
@@ -726,7 +726,7 @@ digit_frequency_status = "nontrivial_bound"
 barrier_status = "resolved"
 evidence = "lean+paper"
 discrepancy_summary = "E_2² ∈ K_2 with exact constant 1 − D_N ∼ (3 C_η/(4 log 2)) (log log N)/(log N)^{3/4}, where C_η = 2.41852914… (GF-12); the coefficient support has counting function ≍ X/(log X)^{3/4} (GF-04), both 0^L and 1^L have strictly positive lower asymptotic frequency (GF-20, GF-27), and each binary digit 0 and 1 (as well as every constant word 0^L, 1^L) has unconditional explicit lower frequency at least c_∗ ∈ [0.114825295084, 0.114825295086] > 0.114825293 (upper frequency at most 1 − c_∗), improving GF-43's 1/(3π) ≈ 0.106103 by 8.22%, GF-37's 1/26 by nearly 3×, and GF-29's 1/40000 by > 4,593× (GF-74 via primary-verified Iwaniec 1980 Acta Arith. 36 Thm 1)."
-registry_ids = ["GF-04", "GF-12", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-63", "GF-74", "GF-181", "GF-187"]
+registry_ids = ["GF-04", "GF-12", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-63", "GF-74", "GF-181", "GF-187", "GF-334"]
 external_sources = [
   "Nesterenko 1996: E_2 is transcendental, hence so is E_2²",
   "Iwaniec 1980 (Acta Arith. 36, pp. 171–202, Theorem 1): κ = 3/4 β-sieve upper bound at s = 1 (primary-text verified in Phase 28 Stage 0.2)",
@@ -737,7 +737,7 @@ radix_results = [
   { radix = "base 2", property = "discrepancy_status", status = "maximal_K_b", evidence = "lean+paper", source = "GF-04 (order of 1 − D_N) and GF-12 (exact constant 3 C_η/(4 log 2))" },
   { radix = "base 2", property = "digit_frequency_status", status = "nontrivial_bound", evidence = "paper", source = "GF-20 part (4) with GF-27 (0^L and 1^L have positive lower frequency), GF-29 (1/40000), GF-37 (1/26), GF-43 (1/(3π) ≈ 0.106103), and GF-74 (unconditional explicit lower frequency ≥ c_∗ ∈ [0.114825295084, 0.114825295086] and upper frequency ≤ 1 − c_∗ for each binary digit 0 and 1 and constant word 0^L, 1^L via GF-43 linear remainder + primary-verified Iwaniec 1980 Acta Arith. 36 Thm 1 at κ = 3/4, s = 1 + M = 8 Boole/Cauchy zero-float certificate)" },
 ]
-notes = "The prime sign rule of η(12τ)² is x² + 36y² versus 4x² + 9y² (not a congruence condition by Bauer's theorem); completed uniform Selberg sieve GF-27 yields positive lower frequencies for both 0^L and 1^L (GF-20), GF-29 proves the preceding-gap signed imbalance identity and explicit lower binary digit frequency 1/40000, GF-37 tightens to 1/26, GF-43 tightens by >2.75× to 1/(3π) ≈ 0.106103 > 1/10 via sign-conditioned single-endpoint equidistribution, GF-53 proves 1/(3π) is exact/sharp for the entire first-order class and all multilinear sign, gap-Gram, and PSD/Lasserre/SOS inequalities on GF-43's inputs, and Phase 28 Stage 0.2 + GF-74 unconditionally resolve the β-sieve dispute directly from primary-text Iwaniec (1980, Acta Arith. 36, Thm 1) at κ = 3/4, z = D = X^{1/2−ε}, s = 1 (without bilinear remainder factoring or unverified Opera de Cribro numbering), upgrading the unconditional lower binary frequency by +8.22% to c_∗ ∈ [0.114825295084, 0.114825295086] while extending 1/(4K) sharpness to K > 7/4 and proving the Jacobsthal doubling-map barrier for local Palm-mean sign models; binary simple normality and disjunctivity remain open."
+notes = "The prime sign rule of η(12τ)² is x² + 36y² versus 4x² + 9y² (not a congruence condition by Bauer's theorem); completed uniform Selberg sieve GF-27 yields positive lower frequencies for both 0^L and 1^L (GF-20), GF-29 proves the preceding-gap signed imbalance identity and explicit lower binary digit frequency 1/40000, GF-37 tightens to 1/26, GF-43 tightens by >2.75× to 1/(3π) ≈ 0.106103 > 1/10 via sign-conditioned single-endpoint equidistribution, GF-53 proves 1/(3π) is exact/sharp for the entire first-order class and all multilinear sign, gap-Gram, and PSD/Lasserre/SOS inequalities on GF-43's inputs, and Phase 28 Stage 0.2 + GF-74 unconditionally resolve the β-sieve dispute directly from primary-text Iwaniec (1980, Acta Arith. 36, Thm 1) at κ = 3/4, z = D = X^{1/2−ε}, s = 1 (without bilinear remainder factoring or unverified Opera de Cribro numbering), upgrading the unconditional lower binary frequency by +8.22% to c_∗ ∈ [0.114825295084, 0.114825295086] while extending 1/(4K) sharpness to K > 7/4 and proving the Jacobsthal doubling-map barrier for local Palm-mean sign models; binary simple normality and disjunctivity remain open. The completed-tail transfer leaves a signed preceding-gap limit open. Existing discrepancy and nontrivial-frequency evidence remains in force."
 
 [[constant]]
 id = "BC-30"
@@ -1072,11 +1072,11 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No distributional result is known in any base."
-registry_ids = ["GF-28", "GF-261", "GF-276", "GF-284"]
+registry_ids = ["GF-28", "GF-261", "GF-276", "GF-284", "GF-320", "GF-322"]
 external_sources = ["André-Jeannin 1989: Σ 1/F_n is irrational"]
 control_provenance = {}
 radix_results = []
-notes = "A Lambert-type series in the irrational base φ: 1/F_n = √5 φ^{−n}/(1 − (−φ^{−2})ⁿ). Irrational-base φ² misalignment blocks integer-radix Lambert transfer (GF-28). Phase 41 (GF-261) records the quadratic log height (3 log φ / π²) N² of the reciprocal Fibonacci prefix approximants. Phase 42 (GF-276) establishes the per-correct-digit denominator lower cost (3 log b / π² + o(1)) N nats/digit; normality remains open. Phase 43 (GF-284) records quadratic-in-N binary post-clearing windows N^2 log_2 φ + O(N) for Arndt's accelerated prefixes and continued-fraction windows exceeding log_b Q_n − 1 for every irrational target; whether the acceleration reaches Q_N times the error tending to zero is open, and normality remains open."
+notes = "A Lambert-type series in the irrational base φ: 1/F_n = √5 φ^{−n}/(1 − (−φ^{−2})ⁿ). Irrational-base φ² misalignment blocks integer-radix Lambert transfer (GF-28). Phase 41 (GF-261) records the quadratic log height (3 log φ / π²) N² of the reciprocal Fibonacci prefix approximants. Phase 42 (GF-276) establishes the per-correct-digit denominator lower cost (3 log b / π² + o(1)) N nats/digit; normality remains open. Phase 43 (GF-284) records quadratic-in-N binary post-clearing windows N^2 log_2 φ + O(N) for Arndt's accelerated prefixes and continued-fraction windows exceeding log_b Q_n − 1 for every irrational target; whether the acceleration reaches Q_N times the error tending to zero is open, and normality remains open. Quadratic precision windows and the continuous transition criterion do not establish positive lower transition density."
 
 [[constant]]
 id = "BC-43"
@@ -1120,11 +1120,11 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No distributional result is known in any base."
-registry_ids = ["GF-28", "GF-183", "GF-195", "GF-196", "GF-261", "GF-276"]
+registry_ids = ["GF-28", "GF-183", "GF-195", "GF-196", "GF-261", "GF-276", "GF-320", "GF-322"]
 external_sources = ["Davison–Shallit 1991: explicit continued fraction and transcendence of Cahen's constant", "Sondow 2020 and Duverney–Shiokawa 2020: irrationality exponent μ = 3 and approximation properties of Cahen's constant"]
 control_provenance = {}
 radix_results = []
-notes = "Its continued fraction is explicit, and alternating Sylvester growth s_{k+1} ≈ s_k² (with L ≈ 1.5202, 1/L ≈ 0.6578) produces a doubly-exponential carry-drift barrier against radix transfer (GF-28; compare BC-45). GF-183 proves an exponent-2 restricted-denominator approximation bound in every integer radix b ≥ 2 (for denominators m b^n with 1 ≤ m ≤ b^n; this does not replace its known unrestricted irrationality exponent μ = 3) with corresponding all-late run caps; GF-195 proves consecutive partial sums are Farey neighbors, sharpens the run bound via (2j − 1) b^t < 2(b^d − 1) D_k, and proves the doubling-chain barrier (BA-77) blocking improvements past log_2 N transitions without excluding (b^d − 1) b^u = q D_k ± j D_{k−1}. Phase 42 (GF-276) establishes even-Egyptian per-correct-digit denominator cost in [(log b)/3 − o(1), (log b)/2 + o(1)]; intrinsic digit distributions remain open."
+notes = "Its continued fraction is explicit, and alternating Sylvester growth s_{k+1} ≈ s_k² (with L ≈ 1.5202, 1/L ≈ 0.6578) produces a doubly-exponential carry-drift barrier against radix transfer (GF-28; compare BC-45). GF-183 proves an exponent-2 restricted-denominator approximation bound in every integer radix b ≥ 2 (for denominators m b^n with 1 ≤ m ≤ b^n; this does not replace its known unrestricted irrationality exponent μ = 3) with corresponding all-late run caps; GF-195 proves consecutive partial sums are Farey neighbors, sharpens the run bound via (2j − 1) b^t < 2(b^d − 1) D_k, and proves the doubling-chain barrier (BA-77) blocking improvements past log_2 N transitions without excluding (b^d − 1) b^u = q D_k ± j D_{k−1}. Phase 42 (GF-276) establishes even-Egyptian per-correct-digit denominator cost in [(log b)/3 − o(1), (log b)/2 + o(1)]; intrinsic digit distributions remain open. Cahen's protected odd schedule is lacunary and its observed words are local. The needed actual-orbit transition density remains open."
 
 [[constant]]
 id = "BC-45"

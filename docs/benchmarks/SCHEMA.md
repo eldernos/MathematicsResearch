@@ -7,6 +7,8 @@ The benchmark suite measures progress on the four [research objectives](../resea
 | [classical-constants.toml](classical-constants.toml) | `[[constant]]` | `BC-01` … `BC-50` | Exactly 50 prominent constants, each with a published or kernel-verified proof of irrationality |
 | [arithmetic-families.toml](arithmetic-families.toml) | `[[family]]` | `BF-01`, `BF-02`, … | Structured arithmetic families studied in the repository and in the literature |
 
+Occurrence questions (does a digit or word occur infinitely often, with what count, lower frequency and gaps) have a separate companion registry, [occurrence-benchmarks.toml](occurrence-benchmarks.toml), described in [OCCURRENCE-SCHEMA.md](OCCURRENCE-SCHEMA.md). It never edits the two files above.
+
 The progress table [progress.md](progress.md) is generated from both files by `python3 scripts/portal.py build`. Do not edit it by hand.
 
 ## Permanence

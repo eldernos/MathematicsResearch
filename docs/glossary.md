@@ -8,36 +8,39 @@ The terms, notation and labels that this project introduces, specializes or uses
 
 > Cross-model review is not independent human peer review. This page defines terms; it proves nothing, and it changes no evidence label or benchmark status.
 
-75 entries in 5 topics. Terminology classes: **Project-specific terminology** (a name introduced or fixed by this project); **Project-specific notation** (a symbol or letter convention used in the project's statements); **Specialized project convention** (an existing idea used here with a specific meaning, normalization or scope); **Standard terminology** (used with its standard mathematical meaning; listed for the precise convention or distinction the project relies on); **Workflow and evidence terminology** (how results are labelled, identified, reviewed and verified).
+93 entries in 5 topics. Terminology classes: **Project-specific terminology** (a name introduced or fixed by this project); **Project-specific notation** (a symbol or letter convention used in the project's statements); **Specialized project convention** (an existing idea used here with a specific meaning, normalization or scope); **Standard terminology** (used with its standard mathematical meaning; listed for the precise convention or distinction the project relies on); **Workflow and evidence terminology** (how results are labelled, identified, reviewed and verified).
 
 ## Contents
 
 - **Representation and approximation.** [Adelic masking](#term-adelic-masking) · [Arithmetic frontier](#term-arithmetic-frontier) · [Arithmetic representation](#term-arithmetic-representation) · [Chronological rewrite and non-chronological transformation](#term-chronological-rewrite) · [Denominator rate](#term-denominator-rate) · [Moment cancellation](#term-moment-cancellation) · [Native clock and native row](#term-native-clock-and-row) · [Pareto frontier of representations](#term-pareto-frontier) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Precision budget](#term-precision-budget) · [Prime-band cancellation](#term-prime-band-cancellation) · [Protected prime](#term-protected-prime) · [Radix-supported denominator depth](#term-radix-supported-denominator-depth) · [Rational radix-orbit model](#term-rational-orbit-model) · [Representation template](#term-representation-template) · [Shifted denominator depth](#term-shifted-denominator-depth) · [Usable observation window](#term-usable-observation-window)
-- **Arithmetic grouping.** [Completed packet](#term-completed-packet) · [Completion deadline](#term-completion-deadline) · [Open group](#term-open-group) · [Packet support and packet overlap](#term-packet-support-overlap) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Reduced dyadic depth](#term-reduced-dyadic-depth) · [Reset and reset defect](#term-reset-and-reset-defect) · [Selective localization](#term-selective-localization) · [Subset-sum bank](#term-subset-sum-bank) · [Unfinished aggregate](#term-unfinished-aggregate)
-- **Digit formation.** [Boundary-flux transport](#term-boundary-flux-transport) · [Carry seam](#term-carry-seam) · [Coupled recoding](#term-coupled-recoding) · [Displaced arrival](#term-displaced-arrival) · [Dither barrier](#term-dither-barrier) · [Lambert value and stretch](#term-lambert-stretch) · [Packed raw residue](#term-packed-raw-residue) · [Raw arrivals](#term-raw-arrivals) · [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching) · [Terminal carry](#term-terminal-carry)
-- **Distributional theory.** [Cap-two and cap-M constructions](#term-cap-two-and-cap-m) · [Cellwise annihilator lattice](#term-cellwise-annihilator-lattice) · [Collective remainder](#term-collective-remainder) · [Correlated normal heads](#term-correlated-normal-heads) · [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell) · [Disjunctive](#term-disjunctive) · [Exact normality order](#term-exact-normality-order) · [Extreme interval discrepancy](#term-discrepancy) · [Finite-depth extremal-endpoint principle](#term-extremal-endpoint-principle) · [Finite-state dimension](#term-finite-state-dimension) · [Finite-state information distance](#term-information-distance) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Numerical translation kernel](#term-translation-kernel) · [Oriented residue automaton](#term-oriented-residue-automaton) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Positive uniform coverage and upper discrepancy bound](#term-coverage-and-upper-bound) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Uniform head cutoff](#term-uniform-head-cutoff) · [Zero-orbit subgroup](#term-zero-orbit-subgroup)
-- **Verification and navigation.** [Barrier and barrier atlas (BA identifiers)](#term-barrier-identifiers) · [Benchmark constants (BC identifiers)](#term-benchmark-constants) · [Benchmark families (BF identifiers)](#term-benchmark-families) · [Conditional](#term-conditional) · [Control and initially unresolved cohorts](#term-control-and-unresolved-cohorts) · [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Expansion atlas (EA identifiers)](#term-expansion-atlas) · [External input](#term-external-input) · [Finite certificate](#term-finite-certificate) · [Finite digit statistics](#term-finite-digit-statistics) · [Hail verification gate](#term-hail-verification-gate) · [Kernel-verified](#term-kernel-verified) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Open](#term-open-evidence) · [Paper proof](#term-paper-proof) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers) · [Template identifiers (TPL)](#term-tpl-identifiers)
+- **Arithmetic grouping.** [Completed packet](#term-completed-packet) · [Completion deadline](#term-completion-deadline) · [Finite-family arithmetic decomposition](#term-finite-family-arithmetic-decomposition) · [Open group](#term-open-group) · [Packet support and packet overlap](#term-packet-support-overlap) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Reduced dyadic depth](#term-reduced-dyadic-depth) · [Reset and reset defect](#term-reset-and-reset-defect) · [Selective localization](#term-selective-localization) · [Subset-sum bank](#term-subset-sum-bank) · [Unfinished aggregate](#term-unfinished-aggregate)
+- **Digit formation.** [Arithmetic balance](#term-arithmetic-balance) · [Boundary-flux transport](#term-boundary-flux-transport) · [Carry seam](#term-carry-seam) · [Collective carry balance](#term-collective-carry-balance) · [Complement involution](#term-complement-involution) · [Coupled recoding](#term-coupled-recoding) · [Displaced arrival](#term-displaced-arrival) · [Dither barrier](#term-dither-barrier) · [Increment-doubling word](#term-increment-doubling-word) · [Lambert value and stretch](#term-lambert-stretch) · [Packed raw residue](#term-packed-raw-residue) · [Raw arrivals](#term-raw-arrivals) · [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching) · [Terminal carry](#term-terminal-carry)
+- **Distributional theory.** [Cap-two and cap-M constructions](#term-cap-two-and-cap-m) · [Cellwise annihilator lattice](#term-cellwise-annihilator-lattice) · [Collective remainder](#term-collective-remainder) · [Conditional word balance](#term-conditional-word-balance) · [Correlated normal heads](#term-correlated-normal-heads) · [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell) · [Disjunctive](#term-disjunctive) · [Exact normality order](#term-exact-normality-order) · [Extreme interval discrepancy](#term-discrepancy) · [Finite-depth extremal-endpoint principle](#term-extremal-endpoint-principle) · [Finite-state dimension](#term-finite-state-dimension) · [Finite-state information distance](#term-information-distance) · [Full-alphabet recurrence](#term-full-alphabet-recurrence) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency) · [Missing-digit and forbidden-word sets](#term-missing-digit-and-forbidden-word-sets) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Normality through order k](#term-normality-through-order-k) · [Numerical translation kernel](#term-translation-kernel) · [Order-extension constraints](#term-order-extension-constraints) · [Oriented residue automaton](#term-oriented-residue-automaton) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Positive uniform coverage and upper discrepancy bound](#term-coverage-and-upper-bound) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Quantitative occurrence](#term-quantitative-occurrence) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Syndetic occurrence](#term-syndetic-occurrence) · [Uniform-component coverage](#term-uniform-component-coverage) · [Uniform head cutoff](#term-uniform-head-cutoff) · [Word recurrence](#term-word-recurrence) · [Zero-orbit subgroup](#term-zero-orbit-subgroup)
+- **Verification and navigation.** [Barrier and barrier atlas (BA identifiers)](#term-barrier-identifiers) · [Benchmark constants (BC identifiers)](#term-benchmark-constants) · [Benchmark families (BF identifiers)](#term-benchmark-families) · [Conditional](#term-conditional) · [Control and initially unresolved cohorts](#term-control-and-unresolved-cohorts) · [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Expansion atlas (EA identifiers)](#term-expansion-atlas) · [External input](#term-external-input) · [Finite certificate](#term-finite-certificate) · [Finite digit statistics](#term-finite-digit-statistics) · [Formal proof coverage](#term-formal-proof-coverage) · [Hail verification gate](#term-hail-verification-gate) · [Kernel-verified](#term-kernel-verified) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Open](#term-open-evidence) · [Paper proof](#term-paper-proof) · [Proof-accessibility frontier](#term-proof-accessibility-frontier) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers) · [Template identifiers (TPL)](#term-tpl-identifiers) · [Verification dependency closure](#term-verification-dependency-closure)
 
 ## A to Z
 
-- **A** [Adelic masking](#term-adelic-masking) · [Arithmetic frontier](#term-arithmetic-frontier) · [Arithmetic representation](#term-arithmetic-representation)
+- **A** [Adelic masking](#term-adelic-masking) · [Arithmetic balance](#term-arithmetic-balance) · [Arithmetic frontier](#term-arithmetic-frontier) · [Arithmetic representation](#term-arithmetic-representation)
 - **B** [Barrier and barrier atlas (BA identifiers)](#term-barrier-identifiers) · [Benchmark constants (BC identifiers)](#term-benchmark-constants) · [Benchmark families (BF identifiers)](#term-benchmark-families) · [Boundary-flux transport](#term-boundary-flux-transport)
-- **C** [Cap-two and cap-M constructions](#term-cap-two-and-cap-m) · [Carry seam](#term-carry-seam) · [Cellwise annihilator lattice](#term-cellwise-annihilator-lattice) · [Chronological rewrite and non-chronological transformation](#term-chronological-rewrite) · [Collective remainder](#term-collective-remainder) · [Completed packet](#term-completed-packet) · [Completion deadline](#term-completion-deadline) · [Conditional](#term-conditional) · [Control and initially unresolved cohorts](#term-control-and-unresolved-cohorts) · [Correlated normal heads](#term-correlated-normal-heads) · [Coupled recoding](#term-coupled-recoding) · [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell)
+- **C** [Cap-two and cap-M constructions](#term-cap-two-and-cap-m) · [Carry seam](#term-carry-seam) · [Cellwise annihilator lattice](#term-cellwise-annihilator-lattice) · [Chronological rewrite and non-chronological transformation](#term-chronological-rewrite) · [Collective carry balance](#term-collective-carry-balance) · [Collective remainder](#term-collective-remainder) · [Complement involution](#term-complement-involution) · [Completed packet](#term-completed-packet) · [Completion deadline](#term-completion-deadline) · [Conditional](#term-conditional) · [Conditional word balance](#term-conditional-word-balance) · [Control and initially unresolved cohorts](#term-control-and-unresolved-cohorts) · [Correlated normal heads](#term-correlated-normal-heads) · [Coupled recoding](#term-coupled-recoding) · [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell)
 - **D** [Denominator rate](#term-denominator-rate) · [Disjunctive](#term-disjunctive) · [Displaced arrival](#term-displaced-arrival) · [Dither barrier](#term-dither-barrier)
 - **E** [Exact normality order](#term-exact-normality-order) · [Expansion atlas (EA identifiers)](#term-expansion-atlas) · [External input](#term-external-input) · [Extreme interval discrepancy](#term-discrepancy)
-- **F** [Finite certificate](#term-finite-certificate) · [Finite-depth extremal-endpoint principle](#term-extremal-endpoint-principle) · [Finite digit statistics](#term-finite-digit-statistics) · [Finite-state dimension](#term-finite-state-dimension) · [Finite-state information distance](#term-information-distance)
+- **F** [Finite certificate](#term-finite-certificate) · [Finite-depth extremal-endpoint principle](#term-extremal-endpoint-principle) · [Finite digit statistics](#term-finite-digit-statistics) · [Finite-family arithmetic decomposition](#term-finite-family-arithmetic-decomposition) · [Finite-state dimension](#term-finite-state-dimension) · [Finite-state information distance](#term-information-distance) · [Formal proof coverage](#term-formal-proof-coverage) · [Full-alphabet recurrence](#term-full-alphabet-recurrence)
 - **H** [Hail verification gate](#term-hail-verification-gate)
+- **I** [Increment-doubling word](#term-increment-doubling-word)
 - **K** [Kernel-verified](#term-kernel-verified)
-- **L** [Lambert value and stretch](#term-lambert-stretch) · [Lean-supported paper proof](#term-lean-supported-paper-proof)
-- **M** [Moment cancellation](#term-moment-cancellation)
-- **N** [Native clock and native row](#term-native-clock-and-row) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Numerical translation kernel](#term-translation-kernel)
-- **O** [Open](#term-open-evidence) · [Open group](#term-open-group) · [Oriented residue automaton](#term-oriented-residue-automaton) · [Overlapping and aligned words](#term-overlapping-and-aligned-words)
-- **P** [Packed raw residue](#term-packed-raw-residue) · [Packet support and packet overlap](#term-packet-support-overlap) · [Paper proof](#term-paper-proof) · [Pareto frontier of representations](#term-pareto-frontier) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Positive uniform coverage and upper discrepancy bound](#term-coverage-and-upper-bound) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Precision budget](#term-precision-budget) · [Prime-band cancellation](#term-prime-band-cancellation) · [Protected prime](#term-protected-prime)
-- **Q** [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock)
+- **L** [Lambert value and stretch](#term-lambert-stretch) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency)
+- **M** [Missing-digit and forbidden-word sets](#term-missing-digit-and-forbidden-word-sets) · [Moment cancellation](#term-moment-cancellation)
+- **N** [Native clock and native row](#term-native-clock-and-row) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Normality through order k](#term-normality-through-order-k) · [Numerical translation kernel](#term-translation-kernel)
+- **O** [Open](#term-open-evidence) · [Open group](#term-open-group) · [Order-extension constraints](#term-order-extension-constraints) · [Oriented residue automaton](#term-oriented-residue-automaton) · [Overlapping and aligned words](#term-overlapping-and-aligned-words)
+- **P** [Packed raw residue](#term-packed-raw-residue) · [Packet support and packet overlap](#term-packet-support-overlap) · [Paper proof](#term-paper-proof) · [Pareto frontier of representations](#term-pareto-frontier) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Positive uniform coverage and upper discrepancy bound](#term-coverage-and-upper-bound) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Precision budget](#term-precision-budget) · [Prime-band cancellation](#term-prime-band-cancellation) · [Proof-accessibility frontier](#term-proof-accessibility-frontier) · [Protected prime](#term-protected-prime)
+- **Q** [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Quantitative occurrence](#term-quantitative-occurrence)
 - **R** [Radix-supported denominator depth](#term-radix-supported-denominator-depth) · [Rational radix-orbit model](#term-rational-orbit-model) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Raw arrivals](#term-raw-arrivals) · [Reduced dyadic depth](#term-reduced-dyadic-depth) · [Representation template](#term-representation-template) · [Reset and reset defect](#term-reset-and-reset-defect) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers)
-- **S** [Selective localization](#term-selective-localization) · [Shifted denominator depth](#term-shifted-denominator-depth) · [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching) · [Subset-sum bank](#term-subset-sum-bank)
+- **S** [Selective localization](#term-selective-localization) · [Shifted denominator depth](#term-shifted-denominator-depth) · [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching) · [Subset-sum bank](#term-subset-sum-bank) · [Syndetic occurrence](#term-syndetic-occurrence)
 - **T** [Template identifiers (TPL)](#term-tpl-identifiers) · [Terminal carry](#term-terminal-carry)
-- **U** [Unfinished aggregate](#term-unfinished-aggregate) · [Uniform head cutoff](#term-uniform-head-cutoff) · [Usable observation window](#term-usable-observation-window)
+- **U** [Unfinished aggregate](#term-unfinished-aggregate) · [Uniform-component coverage](#term-uniform-component-coverage) · [Uniform head cutoff](#term-uniform-head-cutoff) · [Usable observation window](#term-usable-observation-window)
+- **V** [Verification dependency closure](#term-verification-dependency-closure)
+- **W** [Word recurrence](#term-word-recurrence)
 - **Z** [Zero-orbit subgroup](#term-zero-orbit-subgroup)
 
 ## Representation and approximation
@@ -262,6 +265,18 @@ Regrouping the terms of a series into finite packets with controlled denominator
 - **Results and records.** [GF-232](results.md#gf-232) · [GF-245](results.md#gf-245) · [GF-269](results.md#gf-269) · [BA-119](atlas/barriers.toml) · [BA-130](atlas/barriers.toml)
 - **Notes.** [Conventions and notation of the partition proofs](../notes/phase42/w1-partitions-gemini.md) · [Bank proof and deadline bound](../notes/phase42/w1-partitions-astra.md)
 
+### <a id="term-finite-family-arithmetic-decomposition"></a>Finite-family arithmetic decomposition
+
+*Project-specific terminology.* Writing a quantity as a finite combination of members of a named family of arithmetic pieces, so that facts proved for the family combine with explicit integer coefficients.
+
+- **Definition.** **Project-specific:** the name and the emphasis on a *finite*, explicitly indexed family. **Established:** the algebra of the identities. A decomposition is *x* = Σ<sub>*i* ∈ *I*</sub> *c*<sub>*i*</sub> *y*<sub>*i*</sub> with *I* finite, rational *c*<sub>*i*</sub> and each *y*<sub>*i*</sub> from a fixed family whose denominators, prime support and digit behaviour are already known. The family is chosen so that the combination is exact and its denominator is controlled, not merely approximate.
+- **Why it matters here.** Results proved one member at a time (a normality order, a frequency, a discrepancy) reach the combination only through the exact coefficients, and the finite index set keeps the denominator bounded.
+- **Example.** The reciprocal Fermat partial sums satisfy Σ<sub>*n*=0</sub><sup>*J*−1</sup> 1/(2<sup>2<sup>*n*</sup></sup> + 1) = 1 − *R*<sub>*J*−1</sub> − 2/(2<sup>2<sup>*J*</sup></sup> − 1), a finite decomposition into reciprocals of the form 1/(*N* − 1), with *R*<sub>*J*−1</sub> the partial sum of Σ 1/(2<sup>2<sup>*n*</sup></sup> − 1) (kernel-verified, [GF-298](results.md#gf-298)).
+- **Distinction.** Not the infinite regrouping of a series into packets (see positive arithmetic partition), which has its own deadline and overlap discipline. A decomposition into pieces that each have a stated law does not give the law of the sum: carries and cancellation between pieces must be controlled.
+- **Related terms.** [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Completed packet](#term-completed-packet) · [Correlated normal heads](#term-correlated-normal-heads) · [Complement involution](#term-complement-involution)
+- **Results and records.** [GF-298](results.md#gf-298)
+- **Notes.** [Fermat reciprocal identity (finite)](../notes/phase43/w1-wildcard-sonnet.md) · [Phase 43 positive arithmetic partitions](../notes/phase43/README.md)
+
 ### <a id="term-open-group"></a>Open group
 
 *Project-specific terminology.* A group of the partition that has started by cutoff *N* but is not yet complete.
@@ -359,6 +374,18 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 How arrivals, carries and recodings turn arithmetic sources into the digits of a number.
 
+### <a id="term-arithmetic-balance"></a>Arithmetic balance
+
+*Project-specific terminology.* The conservation bookkeeping between the raw integers that a representation deposits in radix columns, the carries that cross column boundaries, and the digits that result.
+
+- **Definition.** **Project-specific:** the name, and its use as an organizing principle of Phase 44. **Established:** the positional-notation recurrence behind it. If column *m* receives the raw integer *a*<sub>*m*</sub> and the carry *κ*<sub>*m*+1</sub> from the column below, then *a*<sub>*m*</sub> + *κ*<sub>*m*+1</sub> = *b* *κ*<sub>*m*</sub> + *D*<sub>*m*</sub> with digit 0 ≤ *D*<sub>*m*</sub> < *b*. Summing over a block gives Σ *D*<sub>*m*</sub> = Σ *a*<sub>*m*</sub> − (*b* − 1) Σ *κ*<sub>*m*</sub>, up to the carries at the two ends of the block. The balance is the statement that raw mass is neither created nor lost: it becomes digit mass or is paid to carries at the rate *b* − 1. The Phase 44 question is how far bounds on the raw side (arrival counts, divisibility structure, denominators) force statements on the digit side.
+- **Why it matters here.** Carry and digit statements in the earlier phases were proved case by case. Naming the balance lets a result say which side it controls: the arrivals, the carries, or the digits that follow from both.
+- **Example.** For the reciprocal Fermat constants every column of Σ 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1) receives the raw integer *ν*(*m*), the number of *n* ≥ 1 with *c*<sup>*n*</sup> | *m* ([GF-297](results.md#gf-297)). The collective carry balance (below) is the balance read over a block.
+- **Distinction.** The identity is elementary and holds for every representation. What is not automatic is a *bound* on the carry mass, and a bound on the carry mass is not a statement about any digit frequency until a transfer theorem is proved. The word ‘balance’ here is bookkeeping, not a claim that digits are balanced (equidistributed).
+- **Related terms.** [Raw arrivals](#term-raw-arrivals) · [Carry seam](#term-carry-seam) · [Boundary-flux transport](#term-boundary-flux-transport) · [Collective carry balance](#term-collective-carry-balance) · [Conditional word balance](#term-conditional-word-balance)
+- **Results and records.** [GF-116](results.md#gf-116) · [GF-297](results.md#gf-297)
+- **Notes.** [Carry conservation and the raw arrival stream](tools.md) · [Increment-doubling proofs (carry balance)](../notes/phase43/w1-wildcard-sonnet.md) · [Phase 44 research ledger](../notes/phase44/research-ledger.md)
+
 ### <a id="term-boundary-flux-transport"></a>Boundary-flux transport
 
 *Project-specific terminology.* Accounting for the carry that crosses each boundary between adjacent columns, so that carry totals telescope and source counts can be moved across shared boundaries.
@@ -381,6 +408,30 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Related terms.** [Dither barrier](#term-dither-barrier) · [Packed raw residue](#term-packed-raw-residue) · [Boundary-flux transport](#term-boundary-flux-transport) · [Terminal carry](#term-terminal-carry)
 - **Results and records.** [GF-186](results.md#gf-186) · [GF-228](results.md#gf-228) · [GF-229](results.md#gf-229) · [GF-273](results.md#gf-273) · [BA-105](atlas/barriers.toml)
 - **Notes.** [Critical squarefree *E*<sup>∗</sup>(2) (Phase 40 checkpoint)](../notes/phase40/README.md) · [Critical squarefree proof](../notes/phase40/w1-critical-squarefree-astra.md) · [Question 36: the critical carry mean](../notes/phase42/README.md)
+
+### <a id="term-collective-carry-balance"></a>Collective carry balance
+
+*Project-specific terminology.* A bound on the carries of a whole block taken together, from the raw load alone: (*B*/2 − 1) Σ *κ*<sub>*m*</sub> ≤ Σ *ν*(*m*), instead of a bound at each column.
+
+- **Definition.** **Project-specific:** the name. **Established:** the carry recurrence it uses. Let the raw integer of block *m* be *a*<sub>*m*</sub> = *w* + *ν*(*m*) with 0 ≤ *w* ≤ *B*/2 and *ν*(*m*) ≥ 0, and let the carries *κ*<sub>*m*</sub> ≥ 0 (zero at both ends) satisfy *a*<sub>*m*</sub> + *κ*<sub>*m*+1</sub> = *D*<sub>*m*</sub> + *B* *κ*<sub>*m*</sub> with digit 0 ≤ *D*<sub>*m*</sub> < *B*. A carry out of block *m* needs (*B*/2) *κ*<sub>*m*</sub> ≤ *ν*(*m*) + *κ*<sub>*m*+1</sub>, and summing over the blocks gives (*B*/2 − 1) Σ *κ*<sub>*m*</sub> ≤ Σ *ν*(*m*). Carries therefore occupy a fraction *O*(1/*B*) of the blocks, uniformly in the number of blocks.
+- **Why it matters here.** It is the step that shows aligned blocks of increment-doubling words equal *w* + *ν*(*m*) except on a vanishing fraction, which bounds the block entropy and gives finite-state dimension zero ([GF-298](results.md#gf-298)).
+- **Distinction.** A collective bound does not locate the carries, and it gives no bound for a block whose own raw load is large; the hypothesis *w* ≤ *B*/2 is essential. The inequality is kernel-verified for the integer recursion as stated (the Lean lemma `carry_balance`); the use in the dimension argument is a paper proof.
+- **Related terms.** [Arithmetic balance](#term-arithmetic-balance) · [Raw arrivals](#term-raw-arrivals) · [Terminal carry](#term-terminal-carry) · [Finite-state dimension](#term-finite-state-dimension) · [Increment-doubling word](#term-increment-doubling-word)
+- **Results and records.** [GF-297](results.md#gf-297) · [GF-298](results.md#gf-298)
+- **Notes.** [Carry balance in the Lean module](../NormalityChecker/IntrinsicDiscovery.lean) · [Theorem 5(d): dimension zero with exact carry control](../notes/phase43/w1-wildcard-sonnet.md)
+
+### <a id="term-complement-involution"></a>Complement involution
+
+*Specialized project convention.* The map *x* ↦ 1 − *x*, which replaces every digit *d* by *b* − 1 − *d*, used to transfer a result about a constant to its complement.
+
+- **Notation.** *x* ↦ 1 − *x*
+- **Definition.** **Established:** the map *x* ↦ 1 − *x* on the unit interval is an involution, and for a number whose base-*b* expansion is unique, 1 − Σ *d*<sub>*i*</sub>*b*<sup>−*i*</sup> = Σ (*b* − 1 − *d*<sub>*i*</sub>)*b*<sup>−*i*</sup>. **Project-specific:** the name, and the use of its consequences as a bookkeeping rule: digit frequencies satisfy *p*<sub>*j*</sub> ↔ *p*<sub>*b*−1−*j*</sub>, a word *v* is replaced by its digitwise complement, the limiting orbit measure is reflected, and the extreme discrepancy is unchanged.
+- **Why it matters here.** It lets one proof serve both a constant and its complement. The reciprocal Fermat constant is the complement of Σ 1/(2<sup>2<sup>*n*</sup></sup> − 1), so its ones-frequency is 1 − 0.53701074643456627… = 0.46298925356543372…
+- **Example.** In base 2, 1 − *R*<sub>2,2</sub> = Σ<sub>*n* ≥ 0</sub> 1/(2<sup>2<sup>*n*</sup></sup> + 1) has the bitwise complement of the digits of *R*<sub>2,2</sub> ([GF-298](results.md#gf-298)).
+- **Distinction.** The complement is not the Thue–Morse step: increment-doubling words replace the complement by an *increment*, and their digits are not complement-symmetric (the digit-1 frequency is 0.537…, not 1/2). The involution is not defined digitwise at *b*-adic rationals, which have two expansions; the constants here are irrational.
+- **Related terms.** [Increment-doubling word](#term-increment-doubling-word) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Extreme interval discrepancy](#term-discrepancy) · [Finite-family arithmetic decomposition](#term-finite-family-arithmetic-decomposition)
+- **Results and records.** [GF-298](results.md#gf-298) · [GF-297](results.md#gf-297)
+- **Notes.** [Fermat-reciprocal dual (Proposition 6)](../notes/phase43/w1-wildcard-sonnet.md) · [Quotients and the reflected measure](../notes/phase43/w3-cross-track-exploitation-sol.md)
 
 ### <a id="term-coupled-recoding"></a>Coupled recoding
 
@@ -415,6 +466,17 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Related terms.** [Carry seam](#term-carry-seam) · [Packed raw residue](#term-packed-raw-residue) · [Boundary-flux transport](#term-boundary-flux-transport)
 - **Results and records.** [GF-229](results.md#gf-229) · [GF-253](results.md#gf-253) · [BA-105](atlas/barriers.toml)
 - **Notes.** [Dither barrier in the Phase 40 checkpoint](../notes/phase40/README.md) · [Barrier atlas](atlas/barriers.toml)
+
+### <a id="term-increment-doubling-word"></a>Increment-doubling word
+
+*Project-specific terminology.* The base-*b* prefixes of Σ 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1), built by repeating the previous prefix *c* − 1 times and appending that prefix plus one.
+
+- **Definition.** **Project-specific:** the name. **Established:** the series and the prefix integers. For *b*, *c* ≥ 2 the first *c*<sup>*k*</sup> digits of *R*<sub>*b*,*c*</sub> = Σ<sub>*n* ≥ 1</sub> 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1) spell an integer *w*<sub>*k*</sub> with *w*<sub>1</sub> = 1 and *w*<sub>*k*+1</sub> = (1 + *B*<sub>*k*</sub> + ⋯ + *B*<sub>*k*</sub><sup>*c*−1</sup>) *w*<sub>*k*</sub> + 1, *B*<sub>*k*</sub> = *b*<sup>*c*<sup>*k*</sup></sup>. At (*b*, *c*) = (2, 2) the prefixes are 01, 0110, 01100111, 0110011101101000. The low digits of *w*<sub>*k*</sub> count the level *k*, and the digit-1 frequency of *R*<sub>2,2</sub> is 0.53701074643456627…
+- **Why it matters here.** The recursion reduces every digit statement of the family to integers, and the carry structure is a counter, which gives exact word frequencies, nonnormality with an explicit gap and the discrepancy bounds.
+- **Distinction.** It is the Thue–Morse recursion with complement replaced by increment, but it is not an automatic word and not Thue–Morse: its prefixes are not complement-symmetric. The paper-level statements are Paper proofs with kernel-verified ingredients; the finite-state dimension statement uses an external theorem.
+- **Related terms.** [Complement involution](#term-complement-involution) · [Collective carry balance](#term-collective-carry-balance) · [Arithmetic balance](#term-arithmetic-balance) · [Arithmetic representation](#term-arithmetic-representation) · [Finite-state dimension](#term-finite-state-dimension)
+- **Results and records.** [GF-297](results.md#gf-297) · [GF-298](results.md#gf-298)
+- **Notes.** [Increment-doubling proofs](../notes/phase43/w1-wildcard-sonnet.md) · [Quotients, measures and discrepancy](../notes/phase43/w3-cross-track-exploitation-sol.md) · [Candidate manuscript (reciprocal Fermat)](../papers/candidate-l-reciprocal-fermat-v1/README.md)
 
 ### <a id="term-lambert-stretch"></a>Lambert value and stretch
 
@@ -522,6 +584,18 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Results and records.** [GF-197](results.md#gf-197) · [GF-198](results.md#gf-198) · [GF-200](results.md#gf-200) · [GF-202](results.md#gf-202)
 - **Notes.** [Collective remainder theory (Phase 38 questions 18–24)](../notes/phase38/README.md) · [Entropy note](../notes/phase38/w1-collective-remainder-sonnet.md) · [Discrepancy note](../notes/phase38/w1-discrepancy-remainder-sol.md)
 
+### <a id="term-conditional-word-balance"></a>Conditional word balance
+
+*Project-specific terminology.* Balance of the next digit given the word just read: the conditional frequencies *f*(*ua*)/*f*(*u*) of the digits *a* after a word *u*, compared with 1/*b*.
+
+- **Definition.** **Project-specific:** the name. **Established:** the frequencies it uses. For a word *u* with positive limiting frequency *f*(*u*), the conditional frequency of the digit *a* after *u* is *f*(*ua*)/*f*(*u*). Since Σ<sub>*a*</sub> *f*(*ua*) = *f*(*u*) these form a probability vector. The number is *conditionally balanced at u* when every entry is 1/*b*. Balance at every word of length at most *k* − 1 is exactly *k*-normality; the conditional form records *where*, at which word *u*, a failure of order *k* sits.
+- **Why it matters here.** Failures of normality are reported as a list of conditional vectors, which shows whether a bias is carried by one prefix, as a carry or a counter forces, or is spread over all prefixes.
+- **Example.** For the reciprocal Fermat constant 1 − *R*<sub>2,2</sub> the conditional vector at the empty word is (0.5370…, 0.4629…) up to the order of the two digits, so balance already fails at length 0 ([GF-298](results.md#gf-298)). Two-block tables of finite data in the notes are finite measurements only.
+- **Distinction.** A conditional frequency exists only when *f*(*u*) > 0 and the limits exist; a word that never occurs has no conditional vector. Balance at some words does not give balance at others, and conditional balance at every word is normality, not a weaker notion.
+- **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Normality through order k](#term-normality-through-order-k) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Arithmetic balance](#term-arithmetic-balance)
+- **Results and records.** [GF-298](results.md#gf-298) · [GF-297](results.md#gf-297)
+- **Notes.** [Frequencies of all words in increment-doubling expansions](../notes/phase43/w1-wildcard-sonnet.md) · [Distribution terminology (survey)](survey.md#distribution-terminology)
+
 ### <a id="term-correlated-normal-heads"></a>Correlated normal heads
 
 *Project-specific terminology.* Several numbers that are each normal but are built from shared pieces, so that their joint digit behaviour is correlated, with a computable information distance between them.
@@ -551,19 +625,19 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Definition.** A number is *disjunctive* in base *b* if every finite word over the digits occurs, equivalently infinitely often. It is *disjunctively nonnormal* if it is disjunctive and not normal. Normality implies disjunctivity.
 - **Why it matters here.** It separates ‘every word appears’ from ‘every word appears with the right frequency’. Disjunctive nonnormal constants (the multiplicative Lambert series *L*<sub>χ₄</sub> and signed *E*<sub>+</sub>(8)) are a main theme.
 - **Example.** *L*<sub>χ₄</sub> = Σ χ<sub>4</sub>(*m*)/(2<sup>*m*</sup> − 1) is disjunctive, lies in the translation kernel *K*<sub>2</sub> (*D*<sub>*N*</sub> → 1) and its digit 1 has frequency 0 ([CC-46](results.md#cc-46), [CC-48](results.md#cc-48)).
-- **Distinction.** Disjunctivity, membership in *K*<sub>*b*</sub> and simple normality are logically independent. Positive lower frequency for every fixed word is strictly stronger than disjunctivity yet still compatible with nonnormality.
-- **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Numerical translation kernel](#term-translation-kernel) · [Extreme interval discrepancy](#term-discrepancy)
+- **Distinction.** Disjunctivity does not decide membership in *K*<sub>*b*</sub>: normal numbers are disjunctive and lie outside *K*<sub>*b*</sub>, while the example above is disjunctive and lies in *K*<sub>2</sub>. For *b* ≥ 3 simple normality gives *D*⁺ ≤ 2/*b* < 1 and so excludes *K*<sub>*b*</sub>, because uniform one-digit cell masses split an interval into whole cells and at most two partial cells. Positive lower frequency for every fixed word is strictly stronger than disjunctivity yet still compatible with nonnormality.
+- **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Numerical translation kernel](#term-translation-kernel) · [Extreme interval discrepancy](#term-discrepancy) · [Word recurrence](#term-word-recurrence) · [Full-alphabet recurrence](#term-full-alphabet-recurrence) · [Missing-digit and forbidden-word sets](#term-missing-digit-and-forbidden-word-sets) · [Syndetic occurrence](#term-syndetic-occurrence)
 - **Results and records.** [CC-46](results.md#cc-46) · [CC-48](results.md#cc-48) · [GF-128](results.md#gf-128)
-- **Notes.** [Logical hierarchy and witnesses](research-objectives.md) · [Distribution terminology (survey)](survey.md#distribution-terminology)
+- **Notes.** [Logical hierarchy and witnesses](research-objectives.md) · [Distribution terminology (survey)](survey.md#distribution-terminology) · [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md)
 
 ### <a id="term-exact-normality-order"></a>Exact normality order
 
 *Specialized project convention.* The largest *k* for which every *k*-digit word has its uniform frequency, with uniformity failing at *k* + 1.
 
-- **Definition.** A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a*φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 ([GF-272](results.md#gf-272)). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp ([GF-255](results.md#gf-255)).
+- **Definition.** **Established:** *k*-normality (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>). **Project-specific:** the name *exact order* and its use as a graded invariant. A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a*φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 ([GF-272](results.md#gf-272)). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp ([GF-255](results.md#gf-255)).
 - **Why it matters here.** It grades nonnormality by how many levels of the hierarchy hold, and records which denominators and constructions realize which orders (every positive integer occurs).
 - **Distinction.** A *k*-normal number need not be simply normal in a higher power radix, and finite-state dimension can be zero while the order is any prescribed *k* (coupled geometric clocks with a de Bruijn word).
-- **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Oriented residue automaton](#term-oriented-residue-automaton)
+- **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Normality through order k](#term-normality-through-order-k) · [Order-extension constraints](#term-order-extension-constraints) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Oriented residue automaton](#term-oriented-residue-automaton)
 - **Results and records.** [GF-255](results.md#gf-255) · [GF-272](results.md#gf-272) · [GF-29](results.md#gf-29)
 - **Notes.** [Quadratic-series proofs (Phase 42)](../notes/phase42/w1-automata-astra.md) · [Question 27–29: finite normality orders](../notes/phase42/README.md)
 
@@ -616,6 +690,40 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Results and records.** [GF-198](results.md#gf-198) · [GF-197](results.md#gf-197) · [GF-218](results.md#gf-218)
 - **Notes.** [Information pseudometric (Phase 38)](../notes/phase38/w1-collective-remainder-sonnet.md) · [Phase 38 checkpoint](../notes/phase38/README.md)
 
+### <a id="term-full-alphabet-recurrence"></a>Full-alphabet recurrence
+
+*Specialized project convention.* In base *b* every digit 0, 1, …, *b* − 1 occurs infinitely often. It is an occurrence property with no frequency attached, and it is stronger than irrationality alone only for *b* ≥ 3.
+
+- **Definition.** **Standard:** a digit occurs infinitely often if it appears at infinitely many positions of the expansion. **Project convention:** *full-alphabet recurrence* in base *b* means that all *b* digits do. Every irrational number has at least two digits that occur infinitely often, so for *b* = 2 full-alphabet recurrence holds for every irrational number. For *b* ≥ 3 it is a genuine property: the weak Borel problem asks whether it holds for every irrational algebraic number.
+- **Why it matters here.** It separates ‘no digit is eventually missing’ from every frequency statement. A number that fails it has a digit that is missing from some point on, which places a shifted and rescaled copy of the number in a missing-digit Cantor set.
+- **Example.** The number Σ<sub>*k* ≥ 1</sub> 2·3<sup>−*k*²</sup> has base-3 digits 0 and 2 only, so the digit 1 occurs finitely often. It is irrational because the gaps between its successive nonzero digits tend to infinity. It is not claimed to be algebraic, and Mahler's question asks whether an irrational algebraic number can have this property.
+- **Distinction.** Infinite occurrence of each digit is not simple normality, and it carries no frequency. It is implied by disjunctivity and by positive lower frequency of each digit, and it does not imply either. For *b* = 2 it is elementary, and the occurrence registry never presents it as a result about a named constant.
+- **Related terms.** [Word recurrence](#term-word-recurrence) · [Disjunctive](#term-disjunctive) · [Missing-digit and forbidden-word sets](#term-missing-digit-and-forbidden-word-sets) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency)
+- **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [External open-problems registry (EOP-13 and EOP-14)](benchmarks/OP-SCHEMA.md) · [Distribution terminology (survey)](survey.md#distribution-terminology)
+
+### <a id="term-lower-and-upper-word-frequency"></a>Lower and upper word frequency
+
+*Standard terminology.* For a word *w*, the liminf and the limsup of the proportion of the first *n* start positions at which *w* occurs. The limiting frequency exists exactly when they agree.
+
+- **Definition.** Let *N*<sub>*w*</sub>(*n*) be the number of start positions *k* ≤ *n* at which *w* occurs in the expansion. The *lower frequency* is liminf *N*<sub>*w*</sub>(*n*)/*n* and the *upper frequency* is limsup *N*<sub>*w*</sub>(*n*)/*n*. The *limiting frequency* exists when the two are equal, and the expansion is normal exactly when every word of length *L* has limiting frequency *b*<sup>−*L*</sup>. An *aligned* frequency counts only starts in a fixed residue class modulo the word length.
+- **Why it matters here.** Many results of the repository bound one of the two frequencies and say nothing about the other. For example [GF-365](results.md#gf-365) and [GF-396](results.md#gf-396) give separate lower bounds on the lower and on the upper frequency, which can decide simple nonnormality without deciding whether a limiting frequency exists.
+- **Example.** For α<sub>2,3</sub> in base 6, the lower frequency of the digit 0 is at least 0.0802 and the upper frequency is at least 0.2075, which exceeds 1/6 ([GF-396](results.md#gf-396)). Whether the two coincide is open.
+- **Distinction.** A positive lower frequency implies recurrence and does not imply a limiting frequency. It does not bound the gaps between occurrences by itself, although it gives a waiting time that grows with the start position. A limiting frequency can be zero. Finite initial segments establish none of these quantities.
+- **Related terms.** [Word recurrence](#term-word-recurrence) · [Quantitative occurrence](#term-quantitative-occurrence) · [Syndetic occurrence](#term-syndetic-occurrence) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Finite digit statistics](#term-finite-digit-statistics)
+- **Results and records.** [GF-365](results.md#gf-365) · [GF-396](results.md#gf-396) · [GF-134](results.md#gf-134)
+- **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [Distinctions kept explicit in theorem statements](framework.md) · [Stoneham window theorem](../notes/phase45/w3-escalation-named-targets-sol.md)
+
+### <a id="term-missing-digit-and-forbidden-word-sets"></a>Missing-digit and forbidden-word sets
+
+*Specialized project convention.* The digits, or words, that a number's expansion eventually avoids. A missing digit places the number, after a shift, in a Cantor-type set.
+
+- **Definition.** **Project convention:** for a number *x* and a base *b*, the *missing-digit set* is the set of digits that occur only finitely often, and the *forbidden-word set* is the set of finite words that occur only finitely often. Both are empty exactly when every digit, respectively every word, recurs. **Established:** let *m* digits with 0 ≤ *m* < *b* be omitted, so that at least one digit is retained. The set of numbers in [0, 1] that have a base-*b* expansion using only the retained digits, with endpoints that have two expansions coded by either one, is a Cantor-type set of Hausdorff dimension log(*b* − *m*)/log *b*. The dimension is positive exactly when at least two digits remain.
+- **Why it matters here.** Excluding a missing digit is the structural content of several open problems: the weak Borel problem asks that no irrational algebraic number has a nonempty missing-digit set in base *b* ≥ 3, and Mahler's question is the case of the digit 1 in base 3.
+- **Example.** The middle-thirds Cantor set is the set of numbers whose base-3 expansion has no digit 1 at all. A number whose missing-digit set contains 1 is a ternary rational plus 3<sup>−*m*</sup> times an element of that set, for some *m*.
+- **Distinction.** A nonempty missing-digit set is not a statement about frequencies: it gives frequency zero for the missing digit, and the converse fails. An empty forbidden-word set is disjunctivity, and a nonempty one is a failure of disjunctivity.
+- **Related terms.** [Full-alphabet recurrence](#term-full-alphabet-recurrence) · [Word recurrence](#term-word-recurrence) · [Disjunctive](#term-disjunctive) · [Numerical translation kernel](#term-translation-kernel)
+- **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [External open-problems registry (EOP-13 and EOP-14)](benchmarks/OP-SCHEMA.md) · [Logical hierarchy and witnesses](research-objectives.md)
+
 ### <a id="term-normal-and-simply-normal"></a>Normal, *L*-normal and simply normal
 
 *Standard terminology.* Standard notions of equidistributed digits, kept strictly separate: all words, words up to length *L*, and single digits.
@@ -628,6 +736,19 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Results and records.** [GF-03](results.md#gf-03) · [GF-04](results.md#gf-04)
 - **Notes.** [Distribution terminology (survey)](survey.md#distribution-terminology) · [Logical hierarchy and witnesses](research-objectives.md)
 
+### <a id="term-normality-through-order-k"></a>Normality through order *k*
+
+*Standard terminology.* Every word of length *k* has its uniform limiting frequency *b*<sup>−*k*</sup>, so (with overlapping counts) every shorter word does too.
+
+- **Notation.** *k*-normal
+- **Definition.** **Established:** a real number is normal to order *k* (*k*-normal) in base *b* when each of the *b*<sup>*k*</sup> words of length *k* has limiting frequency *b*<sup>−*k*</sup>. With overlapping occurrences this already forces uniform frequencies for all shorter lengths, so ‘through order *k*’ and ‘of order *k*’ describe the same property. **Project-specific:** only the phrase ‘through order *k*’, used to stress that the whole range of lengths 1, …, *k* is covered, and its pairing with exact order (the largest such *k*) in the reports. Normality is *k*-normality for every *k*.
+- **Why it matters here.** Phase 44 organizes finite-order results by *k*, so the tables must say whether a condition is for one length or for the whole initial range.
+- **Example.** Simple normality is the case *k* = 1. A number with digit frequencies 1/2, 1/2 but frequency 1/2 for the word 00 is 1-normal and not 2-normal, as in Euler's product ([GF-03](results.md#gf-03)).
+- **Distinction.** The notion is standard (Niven–Zuckerman; Besicovitch). With *aligned* blocks in the power radix *b*<sup>*k*</sup> it is a different property: *k*-normality in base *b* is not simple normality in base *b*<sup>*k*</sup>. Passing from order *k* to order *k* + 1 is not automatic: finite-state dimension can be zero while the order is any prescribed *k*.
+- **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Exact normality order](#term-exact-normality-order) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Order-extension constraints](#term-order-extension-constraints)
+- **Results and records.** [GF-03](results.md#gf-03) · [GF-272](results.md#gf-272)
+- **Notes.** [Distribution terminology (survey)](survey.md#distribution-terminology) · [Logical hierarchy and witnesses](research-objectives.md)
+
 ### <a id="term-translation-kernel"></a>Numerical translation kernel
 
 *Project-specific notation.* The set of real numbers whose discrepancy tends to the maximum 1 in base *b*; translating by such a number does not change discrepancy asymptotically.
@@ -635,10 +756,21 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Notation.** *K*<sub>*b*</sub>
 - **Definition.** *K*<sub>*b*</sub> = {*z* : *D*<sub>*N*</sub>(*z*; *b*) → 1}. Equivalently, for every *N* ≥ 1, sup<sub>*y* ∈ ℝ</sub> |*D*<sub>*N*</sub>(*y* + *z*; *b*) − *D*<sub>*N*</sub>(*y*; *b*)| = 1 − *D*<sub>*N*</sub>(*z*; *b*) (kernel-verified, [OP-05](results.md#op-05)), so *z* ∈ *K*<sub>*b*</sub> exactly when translation by *z* changes no discrepancy asymptotically, uniformly in the translated number. It is a subgroup. The strict tower is *K*<sub>*b*</sub> ⊊ *K*<sub>*b*<sup>*k*</sup></sub> for *k* ≥ 2, via 1/(*b*<sup>*k*</sup> − 1) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29)).
 - **Why it matters here.** Membership in *K*<sub>*b*</sub> is the strongest form of nonnormality here (Objective 2), and the kernel structure is how the project transfers results between bases and between additive combinations.
-- **Distinction.** *x* ∉ *K*<sub>*b*</sub> is equivalent to *D*<sup>−</sup> < 1, not to *D*<sup>+</sup> < 1. Membership is independent of disjunctivity and of simple normality.
+- **Distinction.** *x* ∉ *K*<sub>*b*</sub> is equivalent to *D*<sup>−</sup> < 1, not to *D*<sup>+</sup> < 1. Membership is independent of disjunctivity. For *b* ≥ 3 simple normality gives *D*<sup>+</sup> ≤ 2/*b* < 1 and so excludes membership, while for *b* = 2 the same argument gives no bound.
 - **Related terms.** [Zero-orbit subgroup](#term-zero-orbit-subgroup) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Extreme interval discrepancy](#term-discrepancy) · [Disjunctive](#term-disjunctive)
 - **Results and records.** [OP-05](results.md#op-05) · [GF-23](results.md#gf-23) · [GF-29](results.md#gf-29) · [GF-01](results.md#gf-01)
 - **Notes.** [Numerical translation kernel and logical hierarchy](research-objectives.md) · [Radix-power kernel tower (GF-23)](results.md#gf-23)
+
+### <a id="term-order-extension-constraints"></a>Order-extension constraints
+
+*Project-specific terminology.* Necessary conditions on denominators, periods or parameters that a number of exact normality order *k* must meet to be normal to a higher order, or to have exactly order *k*.
+
+- **Definition.** **Project-specific:** the name, and the practice of recording such conditions as a list. **Established:** the notion of order, and every congruence or counting argument used. An order-extension constraint is a condition proved to be necessary for exact order *k* in a stated family. Examples: for quadratic-exponent *q*-series with denominator *d*, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, which is sharp ([GF-255](results.md#gf-255)); the minimum odd denominators for exact orders 1, 2, 3, 4 of *a*φ(−2<sup>−*h*</sup>)/*d* are 1, 5, 15, 255 ([GF-272](results.md#gf-272)); for the theta quotient, an order-three denominator, if one exists, exceeds 10<sup>6</sup> ([GF-290](results.md#gf-290)).
+- **Why it matters here.** Constraints turn the question ‘which families reach order *k*’ into finite arithmetic checks on denominators and orders of 2, and they are what a search engine can enumerate and exclude with certificates.
+- **Distinction.** A constraint is necessary, not sufficient: meeting every known constraint does not give order *k*. An exclusion through a finite range is a finite certificate for that range; it does not exclude larger denominators. Where the Phase 44 notes list constraints, the evidence label of each is its own.
+- **Related terms.** [Exact normality order](#term-exact-normality-order) · [Normality through order k](#term-normality-through-order-k) · [Oriented residue automaton](#term-oriented-residue-automaton) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock)
+- **Results and records.** [GF-255](results.md#gf-255) · [GF-272](results.md#gf-272) · [GF-289](results.md#gf-289) · [GF-290](results.md#gf-290) · [BA-139](atlas/barriers.toml)
+- **Notes.** [Order-three obstruction for the theta quotient](../notes/phase43/w3-cross-track-exploitation-sol.md) · [Question 27–29: finite normality orders](../notes/phase42/README.md) · [Phase 44 research ledger](../notes/phase44/research-ledger.md)
 
 ### <a id="term-oriented-residue-automaton"></a>Oriented residue automaton
 
@@ -684,6 +816,18 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Results and records.** [GF-272](results.md#gf-272) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [BA-133](atlas/barriers.toml) · [BA-134](atlas/barriers.toml)
 - **Notes.** [Quadratic-series proofs](../notes/phase42/w1-automata-astra.md) · [Stern and Kempner clocks (wildcard)](../notes/phase42/w1-wildcard-astra.md)
 
+### <a id="term-quantitative-occurrence"></a>Quantitative occurrence
+
+*Specialized project convention.* A proved lower bound, as a function of *n*, on the number of occurrences of a digit or word among the first *n* digits.
+
+- **Definition.** **Project-specific:** the name and the ladder of growth classes in which the occurrence registry records the bound. **Established:** the counting function *N*<sub>*w*</sub>(*n*). The classes are *unbounded* (infinite occurrence alone), *logarithmic*, *power* (for example a constant times *n*<sup>1/2</sup>) and *linear*, which is a positive lower frequency. A bound is recorded for the target and the radix it was proved for, and is never transferred to another radix.
+- **Why it matters here.** Between ‘occurs infinitely often’ and ‘has positive lower frequency’ lie the bounds that the literature actually proves for algebraic numbers and for the classical constants, and the registry keeps them visible and in their own class.
+- **Example.** An irrational algebraic number of degree *D* has at least *c* *n*<sup>1/*D*</sup> digits 1 among its first *n* binary digits (Bailey, Borwein, Crandall and Pomerance 2004), which is a power bound. The binary digit transitions of ln 2 are at least ⌊log<sub>34</sub> *n*⌋ − *K* in number ([CC-05](results.md#cc-05)), which is logarithmic.
+- **Distinction.** A count bound is not a frequency. A power or logarithmic count has lower frequency zero as far as the bound goes, and it does not decide simple normality, a limiting frequency or bounded gaps. Counts and waiting times that grow with the position are kept apart from bounded gaps. Finite counts of the first *n* digits are finite measurements and never enter this ladder.
+- **Related terms.** [Word recurrence](#term-word-recurrence) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency) · [Finite digit statistics](#term-finite-digit-statistics) · [Syndetic occurrence](#term-syndetic-occurrence)
+- **Results and records.** [CC-05](results.md#cc-05)
+- **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [Sharp transition theorem](../notes/transition-discrepancy.md) · [Evidence rules (rule 1)](research-objectives.md#evidence-labels)
+
 ### <a id="term-rauzy-deterministic-numbers"></a>Rauzy-deterministic numbers
 
 *Standard terminology.* The numbers of zero strong finite-state dimension: the kernel of the information pseudometric. They contain the translation kernel strictly.
@@ -696,6 +840,30 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Results and records.** [GF-198](results.md#gf-198) · [GF-218](results.md#gf-218)
 - **Notes.** [Information pseudometric (Phase 38)](../notes/phase38/w1-collective-remainder-sonnet.md) · [Phase 38 checkpoint (questions 18–24)](../notes/phase38/README.md)
 
+### <a id="term-syndetic-occurrence"></a>Syndetic occurrence
+
+*Standard terminology.* The occurrences of a word have bounded gaps: some *G* makes every block of *G* consecutive start positions contain one. A waiting time that grows with the position is not bounded gaps.
+
+- **Definition.** The set of start positions of a word *w* in the expansion of *x* is *syndetic* if there is an integer *G* such that every *G* consecutive positions contain an occurrence of *w*. Syndetic occurrence of *w* gives lower frequency at least 1/*G*. The expansion is *uniformly recurrent* when every word that occurs is syndetic.
+- **Why it matters here.** Gap bounds are the last field of an occurrence row. They measure how soon a word reappears, and they are logically independent of frequencies.
+- **Example.** In a Sturmian or Thue–Morse expansion every occurring word is syndetic. In the expansion of the Stoneham number α<sub>2,3</sub> in base 2, its normal radix, every word has a limiting frequency but unbounded gaps.
+- **Distinction.** Syndeticity of a word implies a positive lower frequency, and a positive lower frequency need not imply syndeticity. In every disjunctive expansion, and so in every normal one, no nonempty word is syndetic: the expansion contains arbitrarily long runs of a symbol different from the first letter of the word, and no start of the word lies inside such a run. A positive lower frequency gives a waiting time that grows with the start position, for example an occurrence before position *CN* after position *N*, and an occurrence in every sufficiently late window of length *n*<sup>*a*</sup> is also weaker than syndeticity.
+- **Related terms.** [Word recurrence](#term-word-recurrence) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency) · [Quantitative occurrence](#term-quantitative-occurrence) · [Disjunctive](#term-disjunctive)
+- **Results and records.** [GF-134](results.md#gf-134) · [GF-298](results.md#gf-298)
+- **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [Distinctions kept explicit in theorem statements](framework.md)
+
+### <a id="term-uniform-component-coverage"></a>Uniform-component coverage
+
+*Project-specific terminology.* The certified weight ρ of the part of a limiting digit measure that is uniform. It gives every word of length *L* lower frequency at least ρ *b*<sup>−*L*</sup>.
+
+- **Definition.** **Project-specific:** the name and the use of the weight ρ as a bookkeeping quantity. **Established:** the decomposition of a probability measure into a multiple of Lebesgue measure and a remainder. In the repository's proofs the distribution of the shifted orbit of *x*, along the scales used, is shown to be at least ρ times the uniform measure, with ρ > 0 certified. Then every word of length *L* has lower frequency at least ρ *b*<sup>−*L*</sup>, and in the Stoneham windows of [GF-365](results.md#gf-365) the discrepancy is at most 1 − ρ up to a power-saving error. The weight is certified by a proof, never read off from digits.
+- **Why it matters here.** It is the quantity that converts a positive-weight structural statement into a lower frequency for every word, without deciding normality. In the Stoneham windows of [GF-365](results.md#gf-365) the weight is an explicit expression in the clearance and growth rates.
+- **Example.** For α<sub>3,5</sub> in base 6 the uniform component of [GF-365](results.md#gf-365) gives every base-6 word of length *L* a lower frequency of at least ρ 6<sup>−*L*</sup> for an explicit ρ > 0.
+- **Distinction.** A uniform component is not normality and does not say that the remainder is non-uniform: the remainder can be uniform too. Full clearance and partial clearance give different conclusions, which [GF-396](results.md#gf-396) and [GF-365](results.md#gf-365) keep apart. A coverage weight certified on finitely many initial blocks is not a uniform component.
+- **Related terms.** [Positive uniform coverage and upper discrepancy bound](#term-coverage-and-upper-bound) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency) · [Extreme interval discrepancy](#term-discrepancy) · [Finite digit statistics](#term-finite-digit-statistics)
+- **Results and records.** [GF-365](results.md#gf-365) · [GF-396](results.md#gf-396) · [GF-49](results.md#gf-49) · [SY-03](results.md#sy-03)
+- **Notes.** [Stoneham window theorem](../notes/phase45/w3-escalation-named-targets-sol.md) · [Distinctions kept explicit in theorem statements](framework.md) · [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md)
+
 ### <a id="term-uniform-head-cutoff"></a>Uniform head cutoff
 
 *Project-specific terminology.* How many terms of a series (the head) can be included while a normality estimate still holds uniformly, as a function of the number of digits *N* observed.
@@ -706,6 +874,18 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Related terms.** [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell) · [Correlated normal heads](#term-correlated-normal-heads) · [Prime-band cancellation](#term-prime-band-cancellation)
 - **Results and records.** [GF-267](results.md#gf-267) · [GF-243](results.md#gf-243) · [BA-116](atlas/barriers.toml) · [BA-128](atlas/barriers.toml)
 - **Notes.** [Question 16: the growing-ray cutoff gap](../notes/phase42/README.md) · [Intrinsic transfer proofs](../notes/phase42/w1-intrinsic-transfer-gemini.md)
+
+### <a id="term-word-recurrence"></a>Word recurrence
+
+*Standard terminology.* A fixed finite word occurs infinitely often in the expansion. It carries no frequency and no bound on the gaps.
+
+- **Definition.** A finite word *w* over the digits of base *b* *recurs* in *x* if there are infinitely many positions *k* at which the digits *k*, …, *k* + |*w*| − 1 of *x* spell *w*. Occurrences are counted at every start position (overlapping), unless a statement says aligned. The expansion is *disjunctive* when every finite word occurs. Then every finite word recurs, because for every prefix *p* the word *p* followed by *w* occurs, and with it an occurrence of *w* after *p*.
+- **Why it matters here.** Recurrence is the first of the five questions that the occurrence registry records: recurrence, a lower count, positive lower frequency, an exact limiting frequency and gap bounds. They are linked by implications and do not form a strictly increasing ladder: positive lower frequency implies recurrence, an exact limiting frequency can be zero, and positive lower frequency need not give convergence.
+- **Example.** The binary expansion 0.101001000100001… has the word 1 recurring and the word 11 not recurring.
+- **Distinction.** Positive lower frequency of a word implies that the word recurs. The converse fails: a word can recur with lower frequency zero. A statement that every word recurs is disjunctivity, a property of the whole expansion.
+- **Related terms.** [Full-alphabet recurrence](#term-full-alphabet-recurrence) · [Disjunctive](#term-disjunctive) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency) · [Syndetic occurrence](#term-syndetic-occurrence) · [Overlapping and aligned words](#term-overlapping-and-aligned-words)
+- **Results and records.** [GF-128](results.md#gf-128) · [GF-298](results.md#gf-298)
+- **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [Distinctions kept explicit in theorem statements](framework.md) · [Logical hierarchy and witnesses](research-objectives.md)
 
 ### <a id="term-zero-orbit-subgroup"></a>Zero-orbit subgroup
 
@@ -829,6 +1009,18 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Related terms.** [Finite certificate](#term-finite-certificate) · [Open](#term-open-evidence)
 - **Notes.** [Evidence rules (rule 1)](research-objectives.md#evidence-labels) · [Open problems](open-problems.md)
 
+### <a id="term-formal-proof-coverage"></a>Formal proof coverage
+
+*Workflow and evidence terminology.* Which part of a registered result's proof is checked by the Lean kernel, and which part remains a written proof. It is a description of the proof, not a percentage.
+
+- **Definition.** **Project-specific:** the name and the use of the three evidence labels to report it. **Established:** kernel-checking of a statement. Which axioms a proof depends on is recorded by the separate axiom audit of the Lean modules, and a coverage label does not itself assert that only the standard axioms occur. A result has *full* formal coverage when its stated conclusion is a Lean theorem that the kernel accepts (Kernel-verified), *partial* coverage when named identities or lemmas are kernel-verified and the deduction of the stated conclusion is written (Lean-supported paper proof), and *none* when the whole proof is written (Paper proof). The `scope` of the registered result states the split, and the Lean module is linked.
+- **Why it matters here.** A reader should not have to infer how much of a theorem was checked by a machine. The label and the scope say it, and a reviewer of the Lean statement can compare it with the prose.
+- **Example.** The ln 2 transition count of [CC-05](results.md#cc-05) is Kernel-verified. [GF-134](results.md#gf-134) is a Lean-supported paper proof: the kernel checks the lemmas and the completed-window deduction is written.
+- **Distinction.** Formal coverage certifies that the checked statement holds, not that it says what the prose says, and the Lean statement needs its own review. It is not a count of lines or of declarations, it is not peer review, and AI review of a Lean file is not independent human review. A passing gate certifies the listed checks on a revision only.
+- **Related terms.** [Kernel-verified](#term-kernel-verified) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Paper proof](#term-paper-proof) · [Hail verification gate](#term-hail-verification-gate) · [Cross-provider adversarial review](#term-cross-provider-adversarial-review)
+- **Results and records.** [CC-05](results.md#cc-05) · [GF-134](results.md#gf-134)
+- **Notes.** [Verification guide](verification.md) · [Formal review guide](guide-formal-review.md) · [Evidence labels and rules](research-objectives.md#evidence-labels)
+
 ### <a id="term-hail-verification-gate"></a>Hail verification gate
 
 *Workflow and evidence terminology.* The project's full verification run, executed on the dedicated Linux build and test server Hail and recorded in a phase receipt.
@@ -883,6 +1075,18 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Related terms.** [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Finite certificate](#term-finite-certificate)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [How to check a theorem](guide-mathematicians.md)
 
+### <a id="term-proof-accessibility-frontier"></a>Proof-accessibility frontier
+
+*Project-specific terminology.* The edge, for a stated resource limit, between the inputs whose exact certificates the engine can produce and replay and those it cannot yet reach.
+
+- **Definition.** **Project-specific:** the name and the report category. **Established:** the Pareto notion of a frontier and the finite certificate itself. For a search or an exclusion, the *accessible* set is the set of inputs whose exact certificate is produced, committed and replayed within stated limits (a half-period cap, a coefficient rank, a per-unit byte budget). The frontier records the largest accessible input and the first inputs that stopped for a resource reason, together with the limit that stopped them. A job whose domain is enumerated but with unevaluated candidates is reported as such, not as complete.
+- **Why it matters here.** It separates a mathematical statement from the cost of certifying it, so that a table of leaders states its input, unit, normalization and scope.
+- **Example.** The theta denominators 1,001,155 and 1,001,755 exceeded the 200,000-row half-period cap; at the retried cap of 250,000 both are evaluated, with exact order 1 ([GF-290](results.md#gf-290)).
+- **Distinction.** A point beyond the frontier is unresolved, not false and not excluded; resource exhaustion is never evidence for or against a conjecture. The frontier moves with the resource limits and is a property of the checker and the hardware budget, not of the mathematical object.
+- **Related terms.** [Pareto frontier of representations](#term-pareto-frontier) · [Finite certificate](#term-finite-certificate) · [Verification dependency closure](#term-verification-dependency-closure) · [Hail verification gate](#term-hail-verification-gate) · [Open](#term-open-evidence)
+- **Results and records.** [GF-290](results.md#gf-290) · [GF-299](results.md#gf-299)
+- **Notes.** [Engine guide](engine/README.md) · [Engine capabilities](engine/capabilities.md) · [Resource limits and checkpoints](../notes/phase44/engine-resource-ops.md) · [Computational research handoff](../notes/phase44/computational-research-handoff.md)
+
 ### <a id="term-result-identifiers"></a>Result identifiers (GF, CC, ST, …)
 
 *Workflow and evidence terminology.* Permanent labels of registered results. The prefix gives the family, and GF is the largest, covering arithmetic generating functions and transfer from Phase 20 onward.
@@ -903,6 +1107,16 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Related terms.** [Representation template](#term-representation-template) · [Expansion atlas (EA identifiers)](#term-expansion-atlas) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers)
 - **Results and records.** [TPL-P42-MULTICLOCK-Q](../notes/phase38/representation-graph.json) · [TPL-P42-EXTREMAL-ENDPOINT](../notes/phase38/representation-graph.json) · [TPL-P42-BC24-LEGENDRE](../notes/phase38/representation-graph.json)
 - **Notes.** [Representation graph](../notes/phase38/representation-graph.json) · [Synthesis audit](../notes/phase42/w2-synthesis-literature-registry-gemini.md)
+
+### <a id="term-verification-dependency-closure"></a>Verification dependency closure
+
+*Workflow and evidence terminology.* The set of checks that a change forces to be run again, found by following the dependency graph of the repository from the changed files.
+
+- **Definition.** **Project-specific:** the name and the tiered use. **Established:** the closure of a directed graph under reachability. The planner reads Lean import headers, Python imports and literal module names, registries, benchmarks, documents, manuscript sources and test fixtures, and from the files that changed it selects the checks that read them or read anything that reads them. The *dev* tier runs the changed modules and their direct prerequisites, the *integration* tier adds the reverse-import closure and the necessary upstream replays, and the *full* tier ignores receipts. Inputs the graph cannot map select the full tier.
+- **Why it matters here.** A change to one Lean module or one registry entry should not need a full gate, and it must never skip a check that depends on it. The closure makes this precise and conservative.
+- **Distinction.** The closure decides *which* checks run, not what they certify. A cached receipt is a local claim about a prior successful run with the same inputs, and it is not a release gate: the full run with receipts disabled is. It is not peer review, and AI review of the checker is not independent human review.
+- **Related terms.** [Hail verification gate](#term-hail-verification-gate) · [Kernel-verified](#term-kernel-verified) · [Finite certificate](#term-finite-certificate) · [Proof-accessibility frontier](#term-proof-accessibility-frontier)
+- **Notes.** [Verification tiers](verification.md#verification-tiers) · [Dependency-aware verification (Phase 44)](../notes/phase44/dependency-aware-verification.md) · [Verifier](../scripts/verify_tiers.py)
 
 ## Maintaining the glossary
 

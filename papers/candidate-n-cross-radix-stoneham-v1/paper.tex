@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Positive Word Frequencies and Discrepancy Bounds for Stoneham Numbers in Cross-Radix Expansions},
+  pdfauthor={Christopher Anderson},pdfsubject={Stoneham numbers, cross-radix expansions, incomplete cycle exponential sums, extreme discrepancy, word frequencies}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+\newcommand{\evidence}[1]{{\upshape\textsc{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\Dp}{D^{+}}
+\newcommand{\Dm}{D^{-}}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Positive Word Frequencies and Discrepancy Bounds\\[2pt]
+for Stoneham Numbers in Cross-Radix Expansions\par}
+\vspace{4pt}
+{\large An incomplete-cycle exponential-sum estimate, uniform local windows, and the radices $5\cdot2^p$ for $\alpha_{2,3}$\par}
+\vspace{8pt}
+\makebyline{1.0}{4 December 2026}
+\end{center}
+
+\begin{abstract}
+For coprime integers $b,c\ge2$ the Stoneham number is $\alpha_{b,c}=\sum_{k\ge1}c^{-k}b^{-c^k}$; it is $b$-normal, and Bailey and Borwein showed that, for integers $p,q,r\ge1$ with $b\nmid r$ and $c\nmid r$, it is not $B$-normal for $B=b^pc^qr$ whenever $c^{q/p}r^{1/p}<b^{c-1}$; in every such radix $c\mid B$. We treat the opposite situation, radices $B$ in which some prime divisor of $c$ is absent. Let $u>1$ be the part of $c$ supported on primes outside $B$. We prove an exponential-sum estimate for an arbitrary window of consecutive terms of a multiplicative orbit modulo $u^k$, with error $O(M/Q+\sqrt Q(1+\log Q)^2)$ for a window of length $M$ and $Q=u^k$, and with all constants explicit. From it we derive: on a sequence of explicit shift windows the radix-$B$ orbit of a generalized Stoneham number $\sum_k c^{-k}b^{-sg^k}$ has discrepancy $o(M)$ on every segment of $M$ shifts with $M/[u^{k/2}(1+k)^2]\to\infty$; for every prefix length $N$ the extreme discrepancy satisfies $D_N\le1-\rho+O(N^{-\eta}(1+\log N)^2)$ with explicit $\rho,\eta>0$; and every fixed word of length $L$ has lower limiting frequency at least $\rho B^{-L}$. For $\alpha_{2,3}$ in the radices $B=5\cdot2^p$ ($p\ge2$) this gives $D^+\le\frac32\log_B5<1$, and for $\alpha_{3,5}$ in radix $6$ it gives $D^+\le\frac54\log_62<\frac12$. None of these radices satisfies the divisibility hypothesis of Bailey and Borwein. In the borderline case $\lambda=\theta$ of Section~\ref{sec:results}, where the clearing time of the radix-supported primes equals the time at which the next term becomes visible (for instance $\alpha_{2,3}$ in radix $2$), the same estimates give $\rho=\sigma=1$ and hence $B$-normality, a known case. In the radices above the clearing is strictly slower ($\lambda>\theta$): the shifts before the prefix denominators are cleared of radix-supported primes form a set of positive upper density on which the estimates give no aggregate distribution bound, so normality in these radices stays open. We also record a ternary stitching theorem for $\alpha_{2,3}$ that reduces strict ternary discrepancy to two counts of digit pairs; it rests on the Subspace Theorem as an external input. The limit theorems are written proofs; a Lean~4 module verifies part of them, as described in the text; supporting finite computations are exact and are labelled as such. Cross-provider AI review is not independent human peer review.
+\end{abstract}
+
+\section{Results and scope}\label{sec:results}
+\paragraph{Notation.} For a real $x$ and an integer $B\ge2$ put $x_n=\fr{B^nx}$. The \emph{extreme discrepancy} of the first $N$ orbit points is
+\[
+ D_N(x;B)=\sup_{0\le\alpha<\beta\le1}\Bigl|\tfrac1N\#\{0\le n<N:\ x_n\in[\alpha,\beta)\}-(\beta-\alpha)\Bigr|,
+\]
+with $\Dp=\limsup_ND_N$ and $\Dm=\liminf_ND_N$. A word $w$ of length $L$ over $\{0,\dots,B-1\}$ has lower and upper limiting frequencies $f_w^-,f_w^+$ (limit inferior and superior of the proportion of $n<N$ at which the base-$B$ digits in positions $n+1,\dots,n+L$ spell $w$); these are the proportions of $n<N$ with $x_n\in[w/B^L,(w+1)/B^L)$, where $w$ is also read as an integer. The number is $B$-normal if $f_w^\pm=B^{-L}$ for every word. Logarithms are natural unless a base is written. Evidence labels are \evidence{Kernel-verified}, \evidence{Paper proof}, \evidence{Finite certificate}, \evidence{External input} and \evidence{Open}.
+
+\paragraph{Generalized Stoneham clocks.} Let $b,c,g\ge2$ and $s\ge1$ be integers with $\gcd(b,c)=1$ and put
+\[
+ d_k=c^k\,b^{s\,g^k},\qquad X=X(b,c,g,s)=\sum_{k\ge1}\frac1{d_k}.
+\]
+The classical Stoneham number is the case $g=c$, $s=1$: $X(b,c,c,1)=\alpha_{b,c}$. Fix an integer radix $B\ge2$ such that every prime divisor of $b$ divides $B$. Define
+\[
+ u=\prod_{p\mid c,\ p\nmid B}p^{v_p(c)},\qquad \lambda=s\max_{p\mid b}\frac{v_p(b)}{v_p(B)},\qquad \theta=s\log_Bb ,
+\]
+so that $u$ is the part of $c$ supported on primes outside $B$ (with full exponents). Summing valuations against $\log p$ gives $\lambda\ge\theta$. The hypotheses are
+\begin{equation}\label{eq:hyp}
+ \text{(H)}\qquad 1<u<g^2\qquad\text{and}\qquad \lambda<g\theta .
+\end{equation}
+Under (H) put
+\begin{equation}\label{eq:rho}
+ \rho=\frac{g\theta-\lambda}{(g-1)\lambda},\qquad
+ \sigma=\frac{g\theta-\lambda}{(g-1)\theta},\qquad
+ \eta=\min\bigl(\log_gu,\ 1-\tfrac12\log_gu\bigr)>0,
+\end{equation}
+so $0<\rho\le\sigma$ (because $\lambda\ge\theta$) and $\sigma=\lambda\rho/\theta$.
+
+\begin{mainthm}[Incomplete cycles]\label{thm:A}
+\evidence{Paper proof.} Let $u>1$ and $B\ge2$ be coprime integers. Let $t$ be the least positive integer with $B^t\equiv1\pmod p$ for every odd prime $p\mid u$ and $B^t\equiv1\pmod4$ if $2\mid u$; put $a_p=v_p(B^t-1)$, $d=\prod_{p\mid u}p^{a_p}$ and $K_u=\prod_{p\mid u}(1-p^{-1/2})^{-1}$. For every $k$ with $d\mid Q:=u^k$, every integer $r$ coprime to $u$, every $M\ge0$ and every interval $I=[\alpha,\beta)\subseteq[0,1)$,
+\begin{equation}\label{eq:A}
+ \Bigl|\#\{0\le i<M:\ \fr{rB^i/Q}\in I\}-M|I|\Bigr|\ \le\ \frac{d\,M}{Q}+K_u\sqrt Q\,(1+\log Q)^2 .
+\end{equation}
+\end{mainthm}
+
+\noindent The estimate holds at every starting shift $a$ (replace $r$ by $rB^a$) and for windows that are shorter than, equal to, or longer than the period $|\langle B\rangle|$ of the orbit; for fixed $(u,B)$ and $Q=u^k\to\infty$ the right side of \eqref{eq:A} is $o(M)$ whenever $M/[\sqrt Q(1+\log Q)^2]\to\infty$, which is the sufficient asymptotic regime used below. The constants $d$ and $K_u$ depend only on $(u,B)$.
+
+\begin{mainthm}[Uniform local windows]\label{thm:B}
+\evidence{Paper proof.} Assume (H) and let $a_k,z_k$ be the integers of Section~\ref{sec:windows}, with $a_k=\lambda g^k+O(k)$ and $z_k=g\theta g^k+O(k)$. For all large $k$, every consecutive segment of $M$ shifts inside $W_k=[a_k,z_k)\cap\Z$, every starting shift in $W_k$ and every interval $I\subseteq[0,1)$,
+\begin{equation}\label{eq:B}
+ \Bigl|\#\{n\text{ in the segment}:\ \fr{B^nX}\in I\}-M|I|\Bigr|\le(5d+2)\frac M{u^k}+5K_u\,u^{k/2}\bigl(1+k\log u\bigr)^2 .
+\end{equation}
+Since $|W_k|\asymp g^k$ and $u<g^2$, we have $u^{k/2}(1+k)^2=o(|W_k|)$, so segments with $M/[u^{k/2}(1+k)^2]\to\infty$ exist. For such segments the right side of \eqref{eq:B} is $o(M)$, so the counts are $M|I|+o(M)$ uniformly in $I$ and the radix-$B$ orbit on them has discrepancy $o(1)$, that is, relative error $o(1)$ at every fixed $|I|>0$. If $M$ is only bounded below by a fixed multiple of $u^{k/2}(1+k)^2$, the same estimate bounds the relative error by a constant that is small only when the multiple is large; it does not tend to $0$.
+\end{mainthm}
+
+\begin{mainthm}[Discrepancy and positive word frequencies]\label{thm:C}
+\evidence{Paper proof.} Assume (H). There is a constant $C=C(b,c,g,s,B)$ such that for every $N\ge2$
+\begin{equation}\label{eq:C}
+ D_N(X;B)\le1-\rho+C\,N^{-\eta}(1+\log N)^2 ,
+\end{equation}
+so $\Dp(X;B)\le1-\rho<1$. For every word $w$ of length $L\ge1$ the lower and upper limiting frequencies satisfy
+\[
+ f_w^-(X;B)\ \ge\ \rho\,B^{-L},\qquad f_w^+(X;B)\ \ge\ \sigma\,B^{-L}.
+\]
+\end{mainthm}
+
+\begin{mainthm}[Classical instances]\label{cor:D}
+\evidence{Paper proof} from Theorem~\ref{thm:C}; the arithmetic inequalities are \evidence{finite certificates} and exact. Let $b,c\ge2$ be coprime, let $r$ be a prime with $r\nmid bc$, and let $p\ge1$ satisfy $r<b^{p(c-1)}$. Then for $B=b^pr$
+\[
+ \Dp(\alpha_{b,c};B)\ \le\ \frac c{c-1}\log_Br\ <\ 1,\qquad
+ f_w^-(\alpha_{b,c};B)\ \ge\ \Bigl(1-\frac c{c-1}\log_Br\Bigr)B^{-|w|}\quad\text{for every word }w,
+\]
+with $\eta=\tfrac12$ in \eqref{eq:C}. In particular:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\alpha_{2,3}$ in the radix $B=5\cdot2^p$ for every $p\ge2$: $\Dp\le\tfrac32\log_B5<1$; for $B=20,40,80,160,320,640$ the bound is below $0.806,\ 0.655,\ 0.551,\ 0.476,\ 0.419,\ 0.374$ respectively, and it tends to $0$ as $p\to\infty$. The radix $B=10$ ($p=1$) is not covered.
+\item $\alpha_{3,5}$ in the radix $B=6$: $\Dp\le\tfrac54\log_62<\tfrac12$.
+\end{enumerate}
+For the generalized clock $(b,c,g,s)=(3,5,3,1)$ in radix $6$, $\Dp\le\tfrac32\log_62<\tfrac35$.
+\end{mainthm}
+
+\begin{mainthm}[Ternary stitching and a two-pair test, $\alpha_{2,3}$]\label{thm:E}
+\evidence{Paper proof} with the \evidence{external input} of Hypothesis~\ref{hyp:S} (the Subspace Theorem). Let $d_k=3^k2^{3^k}$, $P_k=\sum_{j\le k}1/d_j$ and $r_k=\lfloor\log_3d_k\rfloor$. Form a ternary sequence from the digits of $P_k$ in positions $r_k+1,\dots,r_{k+1}$. It differs from the ternary expansion of $\alpha_{2,3}$ in $o(N)$ of the first $N$ positions. Let $e^0_N$ be the proportion of $n<N$ at which the first two ternary digits of $\fr{3^n\alpha_{2,3}}$ do not form $00$ or $22$, and $e^1_N$ the proportion at which they differ from $11$. Then $D_N\le1-\min\{\tfrac1{30},e^0_N,e^1_N\}$ for every $N\ge2$, and $\Dp(\alpha_{2,3};3)<1$ if and only if $\liminf_Ne_N^0>0$ and $\liminf_Ne_N^1>0$. Neither positivity is established.
+\end{mainthm}
+
+\paragraph{Relation to Bailey--Borwein.} Bailey and Borwein~\cite{bb2012} prove, for coprime $b,c\ge2$ and integers $p,q,r\ge1$ with $b\nmid r$ and $c\nmid r$, that $\alpha_{b,c}$ is not $B$-normal for $B=b^pc^qr$ whenever $D=c^{q/p}r^{1/p}/b^{c-1}<1$ (their Theorem~2; their Corollary~1 is $B=bc$; their series sums from $k\ge0$ in the statement of Theorem~2, a harmless rational translation). In every such radix $c\mid B$. The two regimes are opposite in mechanism and in conclusion:
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+ & prime divisors of $c$ & shifted prefix after clearing & conclusion\\\midrule
+Bailey--Borwein ($c\mid B$) & all divide $B$ ($u=1$) & integer, so the orbit is a short tail near $0$ & long zero-runs, $\alpha_{b,c}$ not $B$-normal\\
+This paper ($u>1$, (H)) & some prime of $c$ absent from $B$ & residue of denominator $u^k$, a multiplicative orbit & equidistributed window, $\Dp<1$, positive word frequencies\\
+Neither & $\lambda\ge g\theta$ or $u\ge g^2$ & --- & open\\\bottomrule
+\end{tabular}
+\end{center}
+The hypothesis $u>1$ is stronger than $c\nmid B$: the radix $B=6$ and the parameter $c=4$ give $c\nmid B$ but $u=1$, a zero-run regime to which the Bailey--Borwein catalogue closed under passage to radix powers applies. None of the radices of Theorem~\ref{cor:D} satisfies $c\mid B$, so none is in their catalogue; for example $3\nmid5\cdot2^p$ and $5\nmid6$.
+
+\paragraph{Scope.} These are quantitative statements about the digit distribution along shifts in a union of windows. When $\lambda=\theta$, Theorem~\ref{thm:C} gives $\rho=\sigma=1$, so $\Dp=0$ and every word has frequency $B^{-L}$: $X$ is $B$-normal (for example $(b,c,g,s,B)=(2,3,3,1,2)$, where $u=3$, $\lambda=\theta=1$; this is the known $2$-normality of $\alpha_{2,3}$). When $\lambda>\theta$, which is the case in every radix of Theorem~\ref{cor:D} and in every row of the table of Section~\ref{sec:families}, the windows have lower density $\rho<1$ and the shifts between them have upper density $1-\rho>0$ (and lower density at least $1-\sigma$). There the shifts are controlled only by the trivial bound, so the theorems prove neither $B$-normality nor simple $B$-normality in those radices (Section~\ref{sec:open}). The theorems are Paper proofs, checked by independent exact replays of their finite components; a Lean~4 module formalizes part of them (Section~\ref{sec:evidence}). Cross-provider AI review is not independent human peer review, and no human mathematician has read these proofs.
+
+\section{The incomplete-cycle estimate}\label{sec:A}
+Throughout this section $u,B,t,a_p,d,K_u$ are as in Theorem~\ref{thm:A}, $Q=u^k$ with $d\mid Q$, $G=(\Z/Q)^\times$, $H=\langle B\rangle\le G$, $P=|H|$, and $r$ is a unit. Write $\e(x)=\exp(2\pi ix)$.
+
+\begin{lemma}[A kernel inside the orbit group]\label{lem:kernel}
+The group $\mathcal K=\{x\in\Z/Q:\ x\equiv1\pmod d\}$ is a subgroup of $G$ with $|\mathcal K|=Q/d$, and $\mathcal K\subseteq H$.
+\end{lemma}
+\begin{proof}
+Every prime of $Q$ divides $d$ (each $a_p\ge1$), so every $x\equiv1\pmod d$ is a unit, and $\mathcal K$ is the kernel of $G\to(\Z/d)^\times$; it has $Q/d$ elements. Fix a prime $p\mid u$ with $Q=p^eQ'$, $p\nmid Q'$ and $e\ge a_p$, and put $x=B^t$, so $v_p(x-1)=a_p$ and $a_p\ge2$ if $p=2$. For an exponent $n$ prime to $p$ one has $x^n-1=(x-1)(1+x+\dots+x^{n-1})$ with second factor $\equiv n\not\equiv0\pmod p$, so $v_p(x^n-1)=a_p$. If $p$ is odd, or $p=2$ and $v_2(y-1)\ge2$, then $v_p(y^p-1)=v_p(y-1)+1$ (for $p=2$ because $y+1\equiv2\pmod4$; for $p$ odd by the binomial expansion of $(1+p^vm)^p$). Hence $v_p(x^{p^j}-1)=a_p+j$, and the order of $x$ in $(\Z/p^e)^\times$ is exactly $p^{e-a_p}$. That is the order of the kernel of $(\Z/p^e)^\times\to(\Z/p^{a_p})^\times$, which contains $\langle x\rangle$; so $\langle x\bmod p^e\rangle$ is that kernel. The local orders $p^{e_p-a_p}$ for the different primes $p\mid u$ are powers of distinct primes, so by the Chinese remainder theorem $\langle B^t\rangle\le H$ is the product of the local kernels, which is $\mathcal K$.
+\end{proof}
+
+\begin{lemma}[Full cycles]\label{lem:grids}
+$rH$ is a union of $m\le d$ residue classes modulo $d$, each a full arithmetic progression $\{x\in\Z/Q:x\equiv c_j\ (\mathrm{mod}\ d)\}$ of $Q/d$ points, and $P=mQ/d$. For every interval $I=[\alpha,\beta)\subseteq[0,1)$,
+\[
+ \Bigl|\#\{v\in H:\ \fr{rv/Q}\in I\}-P|I|\Bigr|\le m\le d ,\qquad\text{so}\qquad \Bigl|\tfrac1P\#\{\cdot\}-|I|\Bigr|\le\frac dQ .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:kernel}, $H$ is a union of cosets of $\mathcal K$ and $rH$ is a union of cosets $rh\mathcal K=\{y:\ y\equiv rh\ (\mathrm{mod}\ d)\}$ (every such $y$ is a unit and $y(rh)^{-1}\equiv1\pmod d$). The number $m$ of distinct cosets is the size of the image of $H$ in $(\Z/d)^\times$, so $m\le\varphi(d)\le d$ and $P=m|\mathcal K|=mQ/d$. For the class $c_i$ the points $(c_i+dj)/Q$, $0\le j<Q/d$, lie in $[\alpha,\beta)$ for those $j$ with $(\alpha Q-c_i)/d\le j<(\beta Q-c_i)/d$, whose number differs from $(\beta-\alpha)Q/d$ by less than $1$. Summing over the $m$ classes gives the first inequality; divide by $P=mQ/d$.
+\end{proof}
+
+\begin{lemma}[Gauss sums]\label{lem:gauss}
+For a character $\chi$ of $H$ and $h\in\Z/Q$ put $G_\chi(h)=\sum_{v\in H}\chi(v)\,\e(hrv/Q)$. Then $|G_\chi(h)|^2\le Q\gcd(h,Q)$, with $\gcd(0,Q)=Q$.
+\end{lemma}
+\begin{proof}
+Multiplying $h$ by $w\in H$ gives $G_\chi(hw)=\overline{\chi(w)}\,G_\chi(h)$ (substitute $v\mapsto vw^{-1}$), so $|G_\chi|$ is constant on each orbit $hH$ in $\Z/Q$. Orthogonality of additive characters gives, since $r$ is a unit and $v\mapsto rv$ is injective,
+\[
+ \sum_{h\in\Z/Q}|G_\chi(h)|^2=\sum_{v,v'\in H}\chi(v)\overline{\chi(v')}\sum_h\e\bigl(hr(v-v')/Q\bigr)=Q\,P .
+\]
+Let $h\ne0$ and $g_0=\gcd(h,Q)$. Two elements $w,w'\in H$ satisfy $hw=hw'$ in $\Z/Q$ if and only if $w\equiv w'\pmod{Q/g_0}$, so $|hH|$ is the size of the image of $H$ in $(\Z/(Q/g_0))^\times$. Reduction $G\to(\Z/(Q/g_0))^\times$ is onto with kernel of order $\varphi(Q)/\varphi(Q/g_0)$, hence the image of $H$ has at least $P\varphi(Q/g_0)/\varphi(Q)$ elements. Therefore
+\[
+ |G_\chi(h)|^2\,\frac{P\,\varphi(Q/g_0)}{\varphi(Q)}\le\sum_{h'}|G_\chi(h')|^2=QP,\qquad |G_\chi(h)|^2\le Q\,\frac{\varphi(Q)}{\varphi(Q/g_0)}\le Q\,g_0 ,
+\]
+because for each prime power $p^e\,\|\,Q$ with $p^f\,\|\,g_0$ one has $\varphi(p^e)/\varphi(p^{e-f})\le p^f$ (equal to $p^f$ if $f<e$ and to $p^{e-1}(p-1)<p^e$ if $f=e$). For $h=0$, $|G_\chi(0)|^2\le P^2\le Q^2$.
+\end{proof}
+
+\begin{lemma}[A divisor sum]\label{lem:divsum}
+$\displaystyle\sum_{h=1}^{Q-1}\frac{\sqrt{\gcd(h,Q)}}{2\min(h,Q-h)}\le K_u\,(1+\log Q).$
+\end{lemma}
+\begin{proof}
+Pairing $h$ with $Q-h$, the sum is at most $\sum_{1\le h\le Q/2}h^{-1}\sqrt{\gcd(h,Q)}$. Since $\sqrt g\le\sum_{j\mid g}\sqrt j$, this is at most
+\[
+ \sum_{j\mid Q}\sqrt j\sum_{\substack{h\le Q/2\\ j\mid h}}\frac1h=\sum_{j\mid Q}j^{-1/2}\sum_{m\le Q/(2j)}\frac1m\le(1+\log Q)\sum_{j\mid Q}j^{-1/2},
+\]
+using $\sum_{m\le n}m^{-1}\le1+\log n$. As $Q=u^k$ has the prime divisors of $u$ only, $\sum_{j\mid Q}j^{-1/2}=\prod_{p\mid u}\bigl(1+p^{-1/2}+\dots+p^{-e_p/2}\bigr)\le K_u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $f$ be the indicator on $\Z/Q$ of $\{x:\ x/Q\in I\}$ (representatives in $[0,Q)$) and $\hat f(h)=Q^{-1}\sum_xf(x)\e(-hx/Q)$, so $f(x)=\sum_h\hat f(h)\e(hx/Q)$. For $h\ne0$ the geometric sum and $\sin(\pi y)\ge2y$ on $[0,\tfrac12]$ give $|\hat f(h)|\le\bigl(Q|\sin(\pi h/Q)|\bigr)^{-1}\le1/(2\min(h,Q-h))$. The count in \eqref{eq:A} is
+\[
+ S=\sum_{i<M}f(rB^i)=\sum_{h}\hat f(h)\,T_h,\qquad T_h=\sum_{i<M}\e\bigl(hrB^i/Q\bigr).
+\]
+The characters of the cyclic group $H=\langle B\rangle$ are $\chi_m(B^i)=\e(mi/P)$, $m\in\Z/P$. Expanding the function $v\mapsto\e(hrv/Q)$ on $H$ in characters (it equals $P^{-1}\sum_\chi\overline\chi(v)G_\chi(h)$) gives
+\[
+ T_h=\frac1P\sum_{m\in\Z/P}G_{\chi_m}(h)\sum_{i<M}\e(-mi/P)=\frac MP\,G_{1}(h)+\frac1P\sum_{m\ne0}G_{\chi_m}(h)\sum_{i<M}\e(-mi/P).
+\]
+For $m\ne0$ the geometric sum is at most $1/|\sin(\pi m/P)|\le P/(2\min(m,P-m))$, so the $m$-sum over $m\ne0$ of these is at most $P(1+\log P)$. With Lemma~\ref{lem:gauss}, the second term of $T_h$ has modulus at most $\sqrt{Q\gcd(h,Q)}\,(1+\log P)$. The first terms assemble exactly: $\sum_h\hat f(h)\frac MPG_1(h)=\frac MP\sum_{v\in H}f(rv)=\frac MP\#\{v\in H:\fr{rv/Q}\in I\}$, and by Lemma~\ref{lem:grids} this differs from $M|I|$ by at most $dM/Q$. For $h=0$ the second terms vanish, because $G_{\chi_m}(0)=\sum_{v\in H}\chi_m(v)=0$ for $m\ne0$; so only $h\ne0$ contributes to the error. By Lemma~\ref{lem:divsum},
+\[
+ \Bigl|S-\tfrac MP\#\{\cdot\}\Bigr|\le\sum_{h\ne0}|\hat f(h)|\sqrt{Q\gcd(h,Q)}\,(1+\log P)\le K_u\sqrt Q(1+\log Q)^2 ,\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:constants}
+The proof gives the stated inequality with $d$ in place of the $d^2$ that a cruder grid count produces; since $d\ge1$, \eqref{eq:A} implies the form $d^2M/Q+2K_u\sqrt Q(2+\log Q)^2$. The factor $\sqrt Q$ is the square-root barrier of the Gauss-sum bound of Lemma~\ref{lem:gauss}, whose equality case is attained numerically, to within the stated fixed-point tolerance, in the finite check of Section~\ref{sec:evidence} (a numerical check, not an exact certificate). The inequality is nontrivial only when $Q$ is large: at $Q=3^{13}$ with $B=2$ the right-hand side of \eqref{eq:A} is below $0.9$ times the window length $M=900{,}000$.
+\end{remark}
+
+\section{Windows of the Stoneham orbit}\label{sec:windows}
+Fix a generalized clock $X=X(b,c,g,s)$ and a radix $B$ as in Section~\ref{sec:results} under (H). Let $P_k=\sum_{j\le k}1/d_j=A_k/d_k$, so $A_1=1$ and $A_{k+1}=1+(d_{k+1}/d_k)A_k$.
+
+\begin{lemma}[Prefixes and clearance]\label{lem:prefix}
+(a) $P_k$ is in lowest terms. (b) Let $a_k=\max_{p\mid B}\lceil v_p(d_k)/v_p(B)\rceil$, the least $n\ge0$ with $d_k/\gcd(d_k,B^n)=u^k$. Then for $n\ge a_k$ the reduced denominator of $B^nP_k$ is exactly $Q_k=u^k$, and its numerator is a unit modulo $Q_k$. (c) $a_k=\lceil\lambda g^k\rceil$ for all large $k$.
+\end{lemma}
+\begin{proof}
+(a) The ratio $d_{k+1}/d_k=c\,b^{sg^k(g-1)}$ is divisible by every prime of $bc$, so $A_{k+1}\equiv1$ modulo each such prime, whence $\gcd(A_{k+1},d_{k+1})=1$ since $d_{k+1}$ has only primes of $bc$; induct from $A_1=1$. (b) $v_p(d_k)=kv_p(c)+sg^kv_p(b)$. Because $P_k$ is in lowest terms by (a), the $p$-adic valuation of its denominator is exactly $v_p(d_k)$ for every prime $p$: no prime of the denominator is cancelled by the numerator, so each shift by $B$ lowers $v_p$ by exactly $v_p(B)$ until it reaches $0$, and clearing $p$ takes exactly $\lceil v_p(d_k)/v_p(B)\rceil$ shifts. Primes of $b$ divide $B$, so the primes of $d_k$ outside $B$ are exactly the primes of $u$, with $v_p(d_k)=kv_p(u)$ in total $u^k$. For $p\mid B$ the exponent of $p$ in $d_k/\gcd(d_k,B^n)$ is $\max(v_p(d_k)-nv_p(B),0)$, which vanishes for all $p\mid B$ exactly when $n\ge a_k$. The remaining denominator is $u^k$ and the numerator $B^nA_k/(d_k/u^k)$ is coprime to $u$ because $\gcd(A_k,bc)=1$ and $\gcd(B,u)=1$. (c) Since $\gcd(b,c)=1$, a prime $p\mid B$ dividing $b$ has $v_p(d_k)=sg^kv_p(b)+kv_p(c)=sg^kv_p(b)$ (the $(b)$-prime slope is exact because of (a)), while a prime $p\mid B$ not dividing $b$ has $v_p(d_k)=kv_p(c)=O(k)$. The latter terms are eventually smaller than $\lambda g^k$, because $\lambda>0$ and $g\ge2$; hence $a_k=\max_{p\mid b}\lceil sg^kv_p(b)/v_p(B)\rceil=\lceil\lambda g^k\rceil$ for all large $k$.
+\end{proof}
+
+For $n\ge a_k$, $\fr{B^nP_k}=y_{k,n}:=(r_kB^{n-a_k}\bmod Q_k)/Q_k$ for a unit $r_k$ modulo $Q_k$. Put
+\[
+ z_k=\min\bigl(a_{k+1},\ \lfloor\log_B(d_{k+1}/Q_k)\rfloor\bigr),\qquad W_k=[a_k,z_k)\cap\Z .
+\]
+Since $d_{k+1}/Q_k=(c^{k+1}/u^k)b^{sg^{k+1}}$ is an integer, $z_k$ is well defined. For large $k$, $z_k=g\theta g^k+O(k)$: indeed $\log_B(d_{k+1}/Q_k)=g\theta g^k+O(k)$, and $a_{k+1}=\lceil\lambda g^{k+1}\rceil\ge g\theta g^k$ because $\lambda\ge\theta$ (when $\lambda=\theta$ the two terms of the minimum agree up to $O(k)$). The windows are pairwise disjoint, $z_k\le a_{k+1}$, and $|W_k|=(g\theta-\lambda)g^k+O(k)>0$ for large $k$ by $\lambda<g\theta$.
+
+\begin{lemma}[Tail perturbation]\label{lem:tail}
+Let $T_k=X-P_k$. Then $0<T_k\le2/d_{k+1}$, and for $n\in W_k$, $\fr{B^nX}=\fr{y_{k,n}+\tau_n}$ with $0<\tau_n\le1/Q_k$.
+\end{lemma}
+\begin{proof}
+Successive ratios $d_{j+1}/d_j\ge2$, so $T_k\le d_{k+1}^{-1}\sum_{i\ge0}2^{-i}=2/d_{k+1}$. For $n\in W_k$ we have $n\le z_k-1$, so $B^n\le d_{k+1}/(BQ_k)$ and $\tau_n:=B^nT_k\le2/(BQ_k)\le1/Q_k$. Finally $\fr{B^nX}=\fr{B^nP_k+B^nT_k}$.
+\end{proof}
+
+\begin{lemma}[Perturbation of interval counts]\label{lem:perturb}
+Let $y_i\in[0,1)$ and $\tau_i\in(0,\delta]$, $0<\delta<1$, for $0\le i<M$, and let $I=[\alpha,\beta)\subseteq[0,1)$. If $\fr{y_i+\tau_i}\in I$ and $y_i\notin I$, or conversely, then $y_i$ lies in the circular arc $[\alpha-\delta,\alpha)\cup[\beta-\delta,\beta)$ (mod $1$), which is the union of at most four half-open subintervals of $[0,1)$ of total length at most $2\delta$.
+\end{lemma}
+\begin{proof}
+The indicator of $I$ on the circle changes value only at the points $\alpha$ (up) and $\beta$ (down); it differs at $y_i$ and $y_i+\tau_i$ only if some such point $e$ satisfies $y_i<e\le y_i+\tau_i$ (circularly), that is $y_i\in[e-\tau_i,e)\subseteq[e-\delta,e)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $Q=Q_k=u^k$ and take $k$ so large that $d\mid Q$ and $W_k$ is as above. For a segment $n=n_0,\dots,n_0+M-1$ inside $W_k$ the points $y_i=\fr{B^{n_0+i}P_k}=\fr{r'B^i/Q}$ with $r'=r_kB^{n_0-a_k}$ a unit. By Lemma~\ref{lem:tail}, $\fr{B^nX}=\fr{y_i+\tau_i}$ with $0<\tau_i\le1/Q$. Write $E(M)=dM/Q+K_u\sqrt Q(1+\log Q)^2$, the bound of Theorem~\ref{thm:A}. By Lemma~\ref{lem:perturb} with $\delta=1/Q$, the numbers of $y_i$ and of $\fr{y_i+\tau_i}$ in $I$ differ by at most the number of $y_i$ in at most four intervals $J_1,\dots,J_4$ of total length at most $2/Q$. Applying Theorem~\ref{thm:A} to each,
+\[
+ \#\{y_i\in\textstyle\bigcup J_\ell\}\le\sum_\ell\bigl(M|J_\ell|+E(M)\bigr)\le\frac{2M}Q+4E(M).
+\]
+Together with $|\#\{y_i\in I\}-M|I||\le E(M)$ the deviation from $M|I|$ is at most $5E(M)+2M/Q=(5d+2)M/Q+5K_u\sqrt Q(1+\log Q)^2$, and $\log Q=k\log u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+\emph{Selected shifts.} Choose $k_0$ so large that the conclusions of Lemmas~\ref{lem:prefix}--\ref{lem:tail}, $d\mid u^k$ and $|W_k|>0$ hold for $k\ge k_0$. Let $\mathcal W=\bigcup_{k\ge k_0}W_k$ and, for $N\ge1$, $R(N)=\#(\mathcal W\cap[0,N))$.
+
+\emph{The ratio $R(N)/N$.} Since $|W_k|=(g\theta-\lambda)g^k+O(k)$ and $a_k=\lambda g^k+O(1)$,
+\[
+ R(a_K)=\sum_{k_0\le k<K}|W_k|=\frac{g\theta-\lambda}{g-1}\,g^K+O(K^2)=\rho\,a_K+O(K^2),\qquad R(z_K)=\sigma\,z_K+O(K^2),
+\]
+using $\lambda\rho=\theta\sigma=(g\theta-\lambda)/(g-1)$. On a window $W_K$ the count $R(N)$ grows by one per step, so $R(N)/N$ is nondecreasing there (as $R(N)\le N$); on a gap $[z_K,a_{K+1})$ it is nonincreasing. Hence for $a_K\le N\le a_{K+1}$ the ratio is at least the smaller of its values at $a_K$ and $a_{K+1}$, so $R(N)/N\ge\rho-O(K^2/g^K)=\rho-O\bigl((1+\log N)^2/N\bigr)$. Likewise $R(z_K)/z_K\to\sigma$ and the limit superior of $R(N)/N$ is $\sigma$.
+
+\emph{Counting.} Let $I=[\alpha,\beta)$ and let $K$ satisfy $a_K\le N<a_{K+1}$. The selected shifts $n<N$ form the segments $W_k$, $k_0\le k<K$, and the initial part of $W_K$ of length $M_K\le|W_K|$. By Theorem~\ref{thm:B} each segment contributes its length times $|I|$ with error at most $(5d+2)M_k/u^k+5K_uu^{k/2}(1+k\log u)^2$, where $M_k\le|W_k|\le C_1g^k$. Summing,
+\[
+ \Bigl|\#\{n\in\mathcal W\cap[0,N):x_n\in I\}-R(N)|I|\Bigr|\le C_2\Bigl(\sum_{k\le K}(g/u)^k+(1+K)^2\sum_{k\le K}u^{k/2}\Bigr)=:\mathrm{err}(N).
+\]
+The remaining $N-R(N)$ shifts contribute between $0$ and $N-R(N)$. Therefore
+\[
+ \frac{\#\{n<N:x_n\in I\}}N-|I|\in\Bigl[-\bigl(1-\tfrac{R(N)}N\bigr)|I|-\tfrac{\mathrm{err}(N)}N,\ \bigl(1-\tfrac{R(N)}N\bigr)(1-|I|)+\tfrac{\mathrm{err}(N)}N\Bigr],
+\]
+so $D_N\le1-R(N)/N+\mathrm{err}(N)/N$. Now $N\asymp g^K$. For the first sum: if $u<g$ it is $\ll(g/u)^K$ and $(g/u)^K/g^K=u^{-K}\asymp N^{-\log_gu}$; if $u=g$ it equals $K+1\ll1+\log N$ and $(K+1)/g^K\ll(1+\log N)/N$; if $u>g$ it is bounded and contributes $\ll N^{-1}$. In each case the contribution is at most $CN^{-\eta}(1+\log N)$, because $\eta\le\log_gu$ when $u\le g$ and $\eta\le\tfrac12<1$ when $u\ge g$. The second sum is $\ll(1+K)^2u^{K/2}/g^K\ll N^{-(1-\frac12\log_gu)}(1+\log N)^2$, and $1-\frac12\log_gu\ge\eta$. Together with $R(N)/N\ge\rho-O\bigl((1+\log N)^2/N\bigr)$ and $(1+\log N)^2/N\le N^{-\eta}(1+\log N)^2$ this proves \eqref{eq:C} for large $N$; small $N$ are absorbed by enlarging $C$, since $D_N\le1$.
+
+\emph{Word frequencies.} For a word $w$ of length $L$ take $I=[w/B^L,(w+1)/B^L)$, $|I|=B^{-L}$. The display above gives $\#\{n<N:x_n\in I\}\ge R(N)B^{-L}-\mathrm{err}(N)$. Divide by $N$: $\mathrm{err}(N)/N\to0$, so $f_w^-\ge\liminf R(N)/N\cdot B^{-L}=\rho B^{-L}$ and $f_w^+\ge\limsup R(N)/N\cdot B^{-L}=\sigma B^{-L}$.
+\end{proof}
+
+\begin{remark}[Why $1<u<g^2$ and $\lambda<g\theta$]\label{rem:hyp}
+The window $W_k$ has length $\asymp g^k$ while the estimate \eqref{eq:A} costs $\sqrt{Q_k}=u^{k/2}$; the two compare favourably exactly when $u<g^2$, and the geometric sum of the errors is $o(g^K)$ exactly then. The condition $\lambda<g\theta$ is $z_k>a_k$: the $k$th prefix is cleared of radix-supported primes (time $a_k\approx\lambda g^k$) before its tail becomes visible at scale $B^n\approx d_{k+1}/Q_k$ (time $z_k\approx g\theta g^k$). If $u=1$ the same windows carry a tail instead of a multiplicative orbit, which is the zero-run mechanism of Bailey and Borwein. If $\lambda\ge g\theta$ the windows are empty.
+\end{remark}
+
+\section{Explicit families}\label{sec:families}
+\begin{proof}[Proof of Theorem~\ref{cor:D}]
+Take $s=1$, $g=c$ and $B=b^pr$ with $r$ a prime not dividing $bc$. Every prime of $b$ divides $B$. Since $\gcd(b,c)=1$ and $r\nmid c$, $\gcd(B,c)=1$, so $u=c$. Then $\lambda=1/p$ (as $v_q(B)=pv_q(b)$ for $q\mid b$), $\theta=\log_Bb$, and (H) reads $1<c<c^2$ together with $1/p<c\log_Bb$, that is $B<b^{pc}$, that is $r<b^{p(c-1)}$. Also $p\log_Bb=1-\log_Br$, so
+\[
+ \rho=\frac{c\theta-1/p}{(c-1)/p}=\frac{pc\log_Bb-1}{c-1}=\frac{c(1-\log_Br)-1}{c-1}=1-\frac c{c-1}\log_Br ,\qquad\eta=\min(1,\tfrac12)=\tfrac12 .
+\]
+Theorem~\ref{thm:C} gives $\Dp\le1-\rho$ and $f_w^-\ge\rho B^{-L}$. For (i): $b=2,c=3,r=5$ and $5<2^{2p}$ exactly for $p\ge2$; equivalently $5^3<B^2=25\cdot4^p$. For (ii): $b=3,c=5,r=2,p=1$ and $2<3^4$; $\frac54\log_62<\frac12$ is $\log_62<\frac25$, which is $2^5<6^2$. The generalized clock $(3,5,3,1)$ in radix $6$ has $u=5<9=g^2$, $\lambda=1$, $\theta=\log_63$, $g\theta=3\log_63>1$ (since $3^3>6$), and $\rho=(3\log_63-1)/2=1-\frac32\log_62$; $\frac32\log_62<\frac35$ is again $2^5<6^2$. Its error exponent is $\eta=\min(\log_35,1-\frac12\log_35)=1-\frac12\log_35>0$. The decimal bounds of (i) are certified from both sides by exact comparisons of integer powers (Section~\ref{sec:evidence}).
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+clock $(b,c,g,s)$, radix $B$ & $u$ & $\lambda$ & $\rho\ \ge$ & $\Dp\le1-\rho$ & $\eta\ \ge$\\\midrule
+$(2,3,3,1)$, $B=20$ & $3$ & $1/2$ & $0.194$ & $0.806$ & $\tfrac12$\\
+$(2,3,3,1)$, $B=40$ & $3$ & $1/3$ & $0.345$ & $0.655$ & $\tfrac12$\\
+$(2,3,3,1)$, $B=80$ & $3$ & $1/4$ & $0.449$ & $0.551$ & $\tfrac12$\\
+$(3,5,5,1)$, $B=6$ & $5$ & $1$ & $0.516$ & $0.484$ & $\tfrac12$\\
+$(3,5,3,1)$, $B=6$ & $5$ & $1$ & $0.419$ & $0.581$ & $0.267$\\
+$(2,3,3,2)$, $B=20$ & $3$ & $1$ & $0.194$ & $0.806$ & $\tfrac12$\\
+$(3,10,4,1)$, $B=6$ & $5$ & $1$ & $0.484$ & $0.516$ & $0.419$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent Here $\rho$ is rounded down and $\Dp$ up in the third decimal, from exact rational enclosures of $\log_Bb$ (Section~\ref{sec:evidence}). The entries of the $\eta$ column are lower bounds: the last two are rounded down, and the exact values $1-\tfrac12\log_35$ and $1-\tfrac12\log_45$ lie strictly in $(0.267,0.268)$ and $(0.419,0.420)$. Every row has $\lambda>\theta$, so $\rho<1$. In the last row $c=10$ shares the prime $2$ with $B=6$ and $u=5$. As $p\to\infty$ the bound $\frac32\log_{5\cdot2^p}5=\frac{3\log5}{2(p\log2+\log5)}$ tends to $0$: the proportion $\rho$ of shifts in controlled windows tends to $1$, although no single radix of the family is shown to be a normal radix.
+
+\section{\texorpdfstring{Ternary stitching of $\alpha_{2,3}$}{Ternary stitching of alpha(2,3)} (Theorem~\ref{thm:E})}\label{sec:ternary}
+Radix $3$ is outside Theorem~\ref{thm:C} for $\alpha_{2,3}$: the prime $2$ of $b=2$ does not divide $B=3$, so no shift clears the factor $2^{3^k}$ of the denominator of $P_k$, a modulus far beyond the length $\asymp3^k$ of any window. What remains is a reduction.
+
+\begin{hypothesis}[External input]\label{hyp:S}
+For every $\varepsilon>0$, $\|3^n\alpha_{2,3}\|>3^{-\varepsilon n}$ for all sufficiently large $n$ ($\|\cdot\|$ is the distance to the nearest integer).
+\end{hypothesis}
+\noindent This is the pure-power case of a separation estimate that follows from Schlickewei's $p$-adic Subspace Theorem with the set of places $S=\{\infty,2,3\}$, in the $S$-integer form of Theorem~2.3$'$ of Bilu~\cite{bilu}; the deduction is not reproduced here, and the threshold in Hypothesis~\ref{hyp:S} is ineffective. It is an external input: neither it nor the deduction is formalized.
+
+\begin{proof}[Proof of the stitching statement of Theorem~\ref{thm:E}]
+Put $\alpha=\alpha_{2,3}$, $d_k=3^k2^{3^k}$, $m=r_{k+1}$ (so $3^m\le d_{k+1}<3^{m+1}$), $U=\lfloor3^mP_k\rfloor$. The digits of $P_k$ in positions $r_k+1,\dots,m$ are the last $m-r_k$ digits of the $m$-digit expansion of $U$. The digits of $\alpha$ in those positions are the last $m-r_k$ digits of $\lfloor3^m\alpha\rfloor$.
+
+\emph{The floor.} Since $m\ge k+1$ the denominator of $3^mP_{k+1}$ divides $2^{3^{k+1}}$, so the fractional part of $3^mP_{k+1}$ is a multiple of $2^{-3^{k+1}}$. The tail satisfies $3^m(\alpha-P_{k+1})\le2d_{k+1}/d_{k+2}=\tfrac23\,4^{-3^{k+1}}<2^{-3^{k+1}}$, so no integer lies between $3^mP_{k+1}$ and $3^m\alpha$, and $\lfloor3^m\alpha\rfloor=\lfloor3^mP_{k+1}\rfloor$. Moreover $3^mP_{k+1}=3^mP_k+3^m/d_{k+1}$ with $3^m/d_{k+1}\in(\tfrac13,1)$, so $\lfloor3^m\alpha\rfloor=U+C$ with $C\in\{0,1\}$, and $C=1$ exactly when $\fr{3^mP_k}+3^m/d_{k+1}\ge1$.
+
+\emph{Hamming distance.} If $C=0$ the two expansions agree, and the block error is $0$. If $C=1$, adding $1$ to $U$ turns its last $v:=v_3(U+1)$ digits (all equal to $2$) into $0$ and increases one further digit; so the full $m$-digit strings differ in $v+1$ places, the retained block (their last $m-r_k$ digits) differs in at most $v+1$ places, and $\lfloor3^m\alpha\rfloor$ ends in at least $v$ zeros. Suppose $\limsup v/m>\delta>0$ along some $k$. Then for $n=m-\lfloor\delta m\rfloor$ we have $\fr{3^n\alpha}<3^{-\lfloor\delta m\rfloor}$, hence $\|3^n\alpha\|\le3^{-\lfloor\delta m\rfloor}<3^{-\delta n/2}$ for large $m$, contradicting Hypothesis~\ref{hyp:S} with $\varepsilon=\delta/2$. So $v=o(m)$ and the block error is at most $v+1=o(r_{k+1})$. The first $r_1=2$ positions of the stitched sequence are chosen arbitrarily; they affect $O(1)$ positions.
+
+\emph{Summation.} For $N$ with $r_K\le N<r_{K+1}$ the errors in positions $\le N$ are at most $\sum_{k\le K}o(r_{k+1})=o(r_{K+1})=o(N)$, because $r_k\sim3^k\log_32$ and $r_{K+1}\le4N$. A changed digit lies in at most $L$ words of length $L$.
+\end{proof}
+
+\begin{proof}[Proof of the two-pair test of Theorem~\ref{thm:E}]
+Let $z_n=\fr{3^n\alpha}$. The first two ternary digits of $z_n$ are $\lfloor9z_n\rfloor$ in base $3$ (positions $n+1,n+2$ of $\alpha$), so $e^0_N=N^{-1}\#\{n<N:z_n\notin[0,\tfrac19)\cup[\tfrac89,1)\}$ and $e^1_N=N^{-1}\#\{n<N:z_n\notin[\tfrac49,\tfrac59)\}$.
+
+\emph{Upper bound.} Let $0<\varepsilon<\tfrac1{30}$ and suppose $D_N>1-\varepsilon$. There is an interval $I\subseteq[0,1)$ with $|\#\{n<N:z_n\in I\}/N-|I||>1-\varepsilon$; either $|I|<\varepsilon$ and $I$ holds more than $(1-\varepsilon)N$ of the points, or the complement of $I$ is a circular arc $A$ with that property; in both cases a circular arc $A$ of length $<\varepsilon$ contains more than $(1-\varepsilon)N$ of the points. The $n<N-1$ for which $z_n\notin A$ or $z_{n+1}\notin A$ number fewer than $2\varepsilon N<N-1$ when $N\ge2$, so some $n$ has $z_n,z_{n+1}\in A$. Since $z_{n+1}=\fr{3z_n}$, $\|2z_n\|=\|3z_n-z_n\|<\varepsilon$, so $z_n$ is within $\varepsilon/2$ of a solution $q\in\{0,\tfrac12\}$ of $2z\equiv0$, and the whole arc $A$ lies within $3\varepsilon/2<\tfrac1{20}$ of $q$. If $q=0$, $A\subseteq[0,\tfrac1{20})\cup(\tfrac{19}{20},1)\subseteq[0,\tfrac19)\cup[\tfrac89,1)$, so fewer than $\varepsilon N$ of the $n<N$ have a pair outside $\{00,22\}$: $e^0_N<\varepsilon$. If $q=\tfrac12$, $A\subseteq(\tfrac{9}{20},\tfrac{11}{20})\subseteq[\tfrac49,\tfrac59)$ and $e_N^1<\varepsilon$. Thus $D_N>1-\varepsilon$ implies $\min(e^0_N,e^1_N)<\varepsilon$ for every $0<\varepsilon<\tfrac1{30}$. Now let $m=\min\{\tfrac1{30},e^0_N,e^1_N\}$. If $m=0$ the assertion $D_N\le1-m$ is trivial, so let $m>0$ and suppose $D_N>1-m$. Choose $\varepsilon$ with $1-D_N<\varepsilon<m$. Then $D_N>1-\varepsilon$ and $0<\varepsilon<m\le\tfrac1{30}$, so $\min(e^0_N,e^1_N)<\varepsilon<m\le\min(e^0_N,e^1_N)$, a contradiction. This proves the first assertion.
+
+\emph{Replacement by the stitched counts.} By the stitching statement, the actual pair counts differ from those of the stitched sequence by $o(1)$ (a changed digit lies in at most two pairs), so $\Dp\le1-\min\{\tfrac1{30},\liminf e^0_N,\liminf e^1_N\}$ for the counts of the stitched sequence as well.
+
+\emph{Converse.} Suppose $\liminf e^0_N=0$ (the case of $e^1$ is similar). Take $N_j\to\infty$ with $e^0_{N_j}\to0$ and fix $L\ge2$. By the union bound over the $L-1$ adjacent pairs inside a window, the proportion of $n<N_j$ whose first $L$ digits have all adjacent pairs in $\{00,22\}$ tends to $1$; such words are $0^L$ and $2^L$. Hence all but $o(N_j)$ of the points lie in $[0,3^{-L})\cup[1-3^{-L},1)$ and the interval $[3^{-L},1-3^{-L})$, of length $1-2\cdot3^{-L}$, contains $o(N_j)$ points, giving $D_{N_j}\ge1-2\cdot3^{-L}-o(1)$. For $e^1$ the interval of numbers whose first $L$ digits are $1^L$ has length $3^{-L}$ and contains all but $o(N_j)$ points. Let $L\to\infty$: $\Dp=1$.
+\end{proof}
+
+\begin{remark}\label{rem:ternary-open}
+The positivity of $\liminf e^0_N$ and $\liminf e^1_N$ for the actual expansion is \evidence{Open}. The dyadic full period of the residual denominator has length $2^{3^k-2}$ while the relevant blocks have length of order $3^k$; the reduction controls the carries but still needs estimates on the order in which the residues occur. This is the ternary question for $\alpha_{2,3}$ of Question~\ref{q:other}.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+\begin{question}[Pre-clearing gaps]\label{q:gap}
+Assume $\lambda>\theta$ (when $\lambda=\theta$ there is no gap in the density sense, since $\rho=\sigma=1$). Between the windows lie the shifts $n\in[z_k,a_{k+1})$, a set of upper density $1-\rho>0$ (and lower density at least $1-\sigma$). In them neither description of Section~\ref{sec:windows} is available: the bound $B^nT_k\le1/Q_k$ of Lemma~\ref{lem:tail} is no longer established relative to the $k$th prefix (it fails as soon as $B^n>d_{k+1}/Q_k$, since $T_k>1/d_{k+1}$), and relative to the $(k+1)$st prefix the denominator of $B^nP_{k+1}$ still contains an uncleared radix power (for $\alpha_{2,3}$ in radix $20$, a power of $2$) beside the residual $u^{k+1}$, so the orbit point is a mixture of a $2$-adic and a $u$-adic datum. What is missing is an aggregate estimate of the distribution of the orbit points along these gaps. It is not that the gaps are unexplained: an unpublished companion note by the author~\cite{companion} gives the exact finite pre-clearing residue and digit models for $\alpha_{2,3}$ in radices $20$ and $40$ and for $\alpha_{3,5}$ in radix $6$, and the joint law on the simultaneous cleared windows of the different prefixes; neither is part of the present manuscript and neither gives the missing aggregate estimate. Show that the gap shifts contribute their expected share, or that they contribute in a controlled way. Equivalently: does $R(N)/N\to1$ for a larger set of shifts for which one has an estimate of the shape \eqref{eq:B}? A positive answer would give $B$-normality of $\alpha_{2,3}$ for $B=20,40,\dots$; at present even $\Dm>0$ is open.
+\end{question}
+\begin{question}[Other radices]\label{q:other}
+$\alpha_{2,3}$ in the radix $10$ ($\lambda=1\ge g\theta=3\log_{10}2$) and in the radix $3$ (Section~\ref{sec:ternary}) lie in no regime above; radix $3$ is not among the radices with $\mathrm{rad}(b)\mid B$ at all. Bailey and Borwein record that $3$-normality of $\alpha_{2,3}$ is unknown~\cite{bb2012}. For $u\ge g^2$ the window is shorter than the Gauss-sum barrier $u^{k/2}$; a bound for short segments of multiplicative orbits that beats $\sqrt Q$ would be needed.
+\end{question}
+\begin{question}[Normality in the observation radices]\label{q:normal}
+Is $\alpha_{2,3}$ normal in the radices $B=5\cdot2^p$, $p\ge2$, and is $\alpha_{3,5}$ normal in radix $6$, that is, in the observation radices of Theorem~\ref{cor:D}? More generally, is $X(b,c,g,s)$ normal in a radix $B$ satisfying (H) with $\lambda>\theta$? For these radices Theorem~\ref{thm:C} gives only a strict discrepancy gap and positive lower frequencies. The ternary radix for $\alpha_{2,3}$ is not covered by this question; it is the subject of Section~\ref{sec:ternary} and Question~\ref{q:other}.
+\end{question}
+
+\section{Evidence, priority and reproducibility}\label{sec:evidence}
+\paragraph{Evidence by statement.}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.5cm}}
+\toprule
+Statement & Label & Finite replay (\texttt{independent\_check.py})\\\midrule
+Theorem~\ref{thm:A} (incomplete cycles) & \evidence{Paper proof} & kernel and coset structure for $18$ moduli (items 1--2), a numerical enclosure check of the Gauss-sum bound for every character and frequency on $8$ moduli in $60$-digit fixed point, with the equality case attained to within the tolerance (item 3), and the inequality at $Q=3^{13}$ with exact enclosures of its factors, sampled interval counts and an exact unit-orbit control with $1.3\cdot10^6$ complete cycles that fails if the full-cycle term is removed (item 4)\\
+Theorems~\ref{thm:B}, \ref{thm:C} (windows, discrepancy, frequencies) & \evidence{Paper proof} & clearance, minimality and tail bound on $37$ windows of $7$ clocks; orbit point $=$ rational orbit $+$ tail in $(0,1/Q]$ on $2962$ window points; boundary-arc lemma on $1440$ intervals; ratios $R/N$ against $\rho,\sigma$ (items 5--7)\\
+Theorem~\ref{cor:D} (families) & \evidence{Paper proof}; arithmetic \evidence{finite certificate} & the exact equivalences $\rho>0\Leftrightarrow r<b^{p(c-1)}$ on $256$ cases, certified decimals, and the exact reproduction of the published list of Bailey--Borwein radices up to $240$ from their hypotheses (item 8)\\
+Theorem~\ref{thm:E} (ternary) & \evidence{Paper proof}; \evidence{External input}: Subspace Theorem (Hypothesis~\ref{hyp:S}) & stitching replayed through $12{,}425$ ternary positions: $5$ Hamming errors, $3$ carries, carry criterion and block identities exact (item 9; a finite measurement, not evidence for the limit)\\
+Lean (partial) & \evidence{Kernel-verified} for the declarations named below; the full statements are \evidence{Paper proof} & see the paragraph \emph{Formal coverage}\\\bottomrule
+\end{tabular}
+\end{center}
+Everything above in the right-hand column is exact integer or rational arithmetic, apart from the Gauss-sum item, which is a numerical check in fixed-point integers with a stated tolerance of $10^{-24}$ relative and is not an exact identity; no floating-point number is used. The checks verify the algebraic and arithmetic steps and exhibit the inequalities on instances; they do not prove an infinite statement, and the large number of exact assertions (over $3\cdot10^5$) is not evidence for a limit theorem.
+
+\paragraph{Formal coverage.} The Lean~4 module \texttt{NormalityChecker/CrossRadixStoneham.lean} of the project repository (a separate artifact, not part of this manuscript) contains the following declarations. The theorem \texttt{discrepancy\_and\_interval\_frequencies} proves, for a generalized Stoneham series, the qualitative statements $\limsup D_N\le1-\rho$, $\liminf_N N^{-1}\#\{n<N:x_n\in[\alpha,\beta)\}\ge\rho(\beta-\alpha)$ and $\limsup_N N^{-1}\#\{n<N:x_n\in[\alpha,\beta)\}\ge\sigma(\beta-\alpha)$, with $\rho,\sigma$ of \eqref{eq:rho} written in terms of two real parameters playing the roles of $\lambda$ and $g\theta$, from an eventual clearance hypothesis for the radix-supported part of the denominators and with no relation required between $u$ and $g$. The theorems \texttt{classical}, \texttt{stoneham\_23} (the radices $5\cdot2^p$, $p\ge2$) and \texttt{stoneham\_35\_radix6} prove the classical strict discrepancy bounds and the positive lower greedy-word frequencies of Theorem~\ref{cor:D}, including the strict bound $\Dp<\tfrac12$ in radix $6$. The theorem \texttt{incomplete\_exponential\_sum\_bound} proves an incomplete exponential-sum bound for window lengths $T\le P$ (up to one period) only, which is part of Theorem~\ref{thm:A}. Not formalized, and \evidence{Paper proof} only: Theorem~\ref{thm:A} for every window length, with the stated constants; the full valuation-threshold specialization of (H) for generalized clocks; the all-prefix rate \eqref{eq:C} with exponent $\eta$; the quantitative interval-window estimate \eqref{eq:B}; and the ternary stitching of Theorem~\ref{thm:E}, which also rests on Hypothesis~\ref{hyp:S}.
+
+\paragraph{Historical priority (provisional).} Stoneham~\cite{stoneham} proved $b$-normality of $\alpha_{b,c}$ in the case that $c$ is an odd prime and $b$ is a primitive root modulo $c^2$; Bailey and Crandall~\cite{bc2002} proved it for coprime $b,c$. Bailey and Borwein~\cite{bb2012} prove non-normality in the radices described above, state that the list of non-normal radices may be incomplete, and record that normality of $\alpha_{2,3}$ in radix $3$ is unknown. Whether a number can be normal to some bases and not others is classical (Cassels~\cite{cassels}, Schmidt~\cite{schmidt}); it does not decide the radices treated here. The authors of this manuscript found no published statement of a discrepancy bound or positive word frequencies for a Stoneham number in a radix of the type $u>1$ in the sources consulted: the Bailey--Borwein paper (read for its theorem statements), a general web search for recent work on Stoneham numbers in other radices, and the project's own notes. No MathSciNet or zbMATH search has been made, and the review of the primary literature is incomplete. The method (Fourier expansion of an interval indicator on $\Z/Q$ and character sums over the cyclic subgroup generated by the radix) is standard in the theory of power generators; no novelty is claimed for it, and the incomplete-cycle estimate with explicit constants is included so that the proofs are self-contained. The new content is the application: the identification of windows of shifts on which a Stoneham orbit equals a multiplicative orbit modulo $u^k$ plus a short tail, and the resulting bounds in radices outside the Bailey--Borwein catalogue. Earlier unpublished notes by the author, written with AI assistance, contain the statements of this manuscript in less complete form.
+
+\paragraph{AI disclosure.} This manuscript was produced in an AI-assisted research project. Large language models proposed conjectures and proof strategies, wrote the proofs and text, implemented exact computations and searched the literature, and their drafts were reviewed by language models from a different provider. The author directed the project and is responsible for the content. Independent human specialist review is outstanding; cross-provider AI review is not independent human peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

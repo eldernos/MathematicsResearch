@@ -1,0 +1,102 @@
+{
+  "active_search_workers_preflight": 0,
+  "catalogue": {
+    "data_root_status": "available",
+    "databases": [
+      {
+        "candidate_count": 14931,
+        "id": "2f7c2e1350da2aad5775df0686788ecccd2e27249bcae60f6d5be9f195dcd498",
+        "incomplete_count": 0,
+        "name": "ln2-grind.sqlite",
+        "schema_version": 2,
+        "status": "available",
+        "unreadable_count": 0
+      },
+      {
+        "candidate_count": 43264,
+        "id": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+        "incomplete_count": 0,
+        "name": "log-multi.sqlite",
+        "schema_version": 2,
+        "status": "available",
+        "unreadable_count": 0
+      },
+      {
+        "candidate_count": 800,
+        "id": "23a4eff118cc70a5dcf44d55e90e0001054bc5a3d4f51aa865aba0aabf37de9b",
+        "incomplete_count": 0,
+        "name": "mixed-clocks.sqlite",
+        "schema_version": 2,
+        "status": "available",
+        "unreadable_count": 0
+      },
+      {
+        "candidate_count": 24,
+        "id": "0f9fa7dd7bac6d8390f73289a8309c315de7cd178c1af84988365a473562ce62",
+        "incomplete_count": 0,
+        "name": "smoke.sqlite",
+        "schema_version": 2,
+        "status": "available",
+        "unreadable_count": 0
+      },
+      {
+        "candidate_count": 2046,
+        "id": "9d90d3be047bd450cef4e392735cfdcae4e51dbad2b1605cec2efc27dd0efe7c",
+        "incomplete_count": 0,
+        "name": "theta-order3.sqlite",
+        "schema_version": 2,
+        "status": "available",
+        "unreadable_count": 0
+      }
+    ]
+  },
+  "catalogue_stdout_sha256": "fe0b9dea0c8521d072fef449365b55ce06ebc6f5f8c947a50b2fb68959146287",
+  "final_active_search_workers": 0,
+  "final_check_utc": "2026-12-08T10:05:48Z",
+  "frontier_count_returned": 200,
+  "frontier_counts": {
+    "carry_and_state_symmetry": {
+      "omitted": 2827,
+      "shown": 50
+    },
+    "classical_digit_observation": {
+      "omitted": 2827,
+      "shown": 50
+    },
+    "finite_order_extension": {
+      "omitted": 2827,
+      "shown": 50
+    },
+    "first_order_balance": {
+      "omitted": 2827,
+      "shown": 50
+    }
+  },
+  "frontier_skipped_certificates": 0,
+  "frontier_unavailable_databases": [],
+  "frontiers_stdout_sha256": "0eb5c09aa487516d2a4ba5ff1cc7056d94f05d63d617ebef1c33b5ed73079c09",
+  "host_alias": "hail",
+  "phase56_immutable_snapshots": [
+    {
+      "bytes": 36864,
+      "completed_stages": 5,
+      "integrity": "ok",
+      "mode": "0o444",
+      "name": "w1-hail-euler.sqlite",
+      "sha256": "6c1172b4be15eba4ef4938011f024bae010c7625bdde3b5b7db06c2ec3c68430"
+    },
+    {
+      "bytes": 724992,
+      "completed_stages": 4,
+      "integrity": "ok",
+      "mode": "0o444",
+      "name": "w1-hail-log.sqlite",
+      "sha256": "0e6b5b7e62e128c96bb9390ed5e1478abd47710b7da5431bfe50c1d960343f16"
+    }
+  ],
+  "preflight_available_ram_mib": 28864,
+  "preflight_utc": "2026-12-08T09:56:12Z",
+  "read_only_dashboard_pid_preflight": 549695,
+  "source_receipt": "12f22054afed354b832fb07b5944111a8ea523c9",
+  "working_volume_available_mib": 1193905
+}

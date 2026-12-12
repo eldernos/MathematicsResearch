@@ -1,0 +1,8 @@
+{
+  "mode": "verify",
+  "bounds": [
+    {"adapter": "arithmetic-balance-certificate", "label": "Nine-digit Taylor carry measurement for ln 2", "input": {"kind": "ln2-taylor", "length": 9}},
+    {"adapter": "arithmetic-balance-certificate", "label": "Modular half-turn for 9/13", "input": {"kind": "modular-reflection", "numerator": 9, "modulus": 13, "offset": 6}},
+    {"adapter": "arithmetic-balance-certificate", "label": "Factorial pairs have exact order one", "input": {"kind": "factorial-pair-family"}}
+  ]
+}

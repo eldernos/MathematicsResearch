@@ -1,0 +1,77 @@
+{
+  "address_space_bytes": 1073741824,
+  "identical_stdout": true,
+  "job": "jobs/w1-log",
+  "niceness": 10,
+  "packet": {
+    "bytes": 705171,
+    "path": "manifests/w1-hail-log-results.json",
+    "sha256": "d3c69d7840996ef4ba10dd1482fdca602a8de2848617a5d7b9bcc7cf7fc07bf4"
+  },
+  "plan": {
+    "bytes": 143,
+    "path": "manifests/w1-hail-log-plan.json",
+    "sha256": "6547c3a261568e7c83bfbf466badcebde6d19510a82c41067a30ef0da9de1ac9"
+  },
+  "profile": "log",
+  "replays": [
+    {
+      "cpu": 7,
+      "exit": 0,
+      "flags": "-I -B",
+      "pid": 1600918,
+      "stderr_bytes": 0,
+      "stdout": {
+        "bytes": 470,
+        "path": "receipts/w1-hail-log.replay.jsonl",
+        "sha256": "40ea755ad95ab5fdc26704eaa436e43c6487fe006ceee4f362a0c805d0662ca0"
+      }
+    },
+    {
+      "cpu": 9,
+      "exit": 0,
+      "flags": "-I -B -O",
+      "pid": 1600919,
+      "stderr_bytes": 0,
+      "stdout": {
+        "bytes": 470,
+        "path": "receipts/w1-hail-log.optimized.jsonl",
+        "sha256": "40ea755ad95ab5fdc26704eaa436e43c6487fe006ceee4f362a0c805d0662ca0"
+      }
+    }
+  ],
+  "sealed_snapshot": {
+    "bytes": 724992,
+    "cursor": 4,
+    "integrity": "ok",
+    "path": "snapshots/w1-hail-log.sqlite",
+    "sha256": "0e6b5b7e62e128c96bb9390ed5e1478abd47710b7da5431bfe50c1d960343f16"
+  },
+  "sqlite_limit_mib": 32,
+  "strict_json_numeric_audit": true,
+  "workers": [
+    {
+      "began": "2026-12-08T02:24:45+00:00",
+      "cursor": 1,
+      "ended": "2026-12-08T02:24:48+00:00",
+      "exit": 0,
+      "pid": 1600331,
+      "run_id": "fecac0d9e8fb4069988a038a36f65f17",
+      "start_cursor": 0,
+      "status": "paused",
+      "stderr_bytes": 0
+    },
+    {
+      "began": "2026-12-08T02:24:48+00:00",
+      "cursor": 4,
+      "ended": "2026-12-08T02:25:00+00:00",
+      "exit": 0,
+      "pid": 1600339,
+      "run_id": "8959715c770f4c009d1d3ea0fb444569",
+      "start_cursor": 1,
+      "status": "completed",
+      "stderr_bytes": 0
+    }
+  ],
+  "writer_test": "flock_supervisor_pid=1600326 rc=1 sqlite_absent=true"
+}

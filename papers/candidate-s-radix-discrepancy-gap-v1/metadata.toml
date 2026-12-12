@@ -1,0 +1,90 @@
+id = "candidate-s-radix-discrepancy-gap"
+title = "A sharp lower bound for the gap from maximal discrepancy of radix orbits, with applications to π and log 2"
+short_title = "Radix discrepancy gap"
+abstract = "Let D_N(x; b) be the extreme interval discrepancy of the first N fractional parts of b^n x, starting at n = 0. We prove that if x has smooth-denominator approximation exponent one for every fixed finite prime support, then R_N(x; b) = N(1 - D_N(x; b))/(log N)^2 tends to infinity in every integer base b ≥ 2. This implication is kernel-verified without external approximation inputs. Closed Lean compositions apply it to π, log 2, and their rational-affine families in every integer base, using the unrefereed AI-assisted December 2026 preprints of Yin-Kai Yu and Shawn Krisman. For each positive nondecreasing divergent G, a kernel-verified existence theorem gives a transcendental smooth-bound witness of ordinary exponent at most two with D_N → 1 and R_N = o(G(N)) along all prefixes in bases 2 and 16. A paper proof gives the same prefix limits in every power-of-two base simultaneously and the full two-sided finite-prime Ridout inequalities for almost every draw from a sparse product measure. Both sharpness results give R_N → ∞ in every integer base."
+version = "1.0"
+status = "unreleased candidate"
+review_status = "Pending independent R3 paper referees"
+date = 2026-12-11
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+copyright = "© 2026 Christopher Anderson"
+license = "pending owner decision"
+category = "math.NT"
+submission_track = "AI Track"
+suggested_slug = "radix-discrepancy-gap"
+msc_primary = "11K16"
+msc_secondary = ["11J82", "11A63", "11K38"]
+keywords = ["radix orbits","extreme interval discrepancy","smooth denominators","irrationality exponent","digit tails","π","logarithms of rationals","Lean 4"]
+registry_ids = ["GF-495", "GF-501", "GF-524"]
+lean_commit = "Phase 60 math commit dc66de084ebdd7c1cdebc60345387cb59e72e637"
+lean_module = "NormalityChecker.Phase56ClassicalRecurrence; NormalityChecker.Phase60AllRadixDiscrepancy"
+lean_source_sha256 = "798faad04b99cfd484c3c2879dc6820305857ff07e946efd6f7f396ecc90961c"
+bridge = "Kernel-verified all-radix implication with fixed-prime-support denominators and rational-affine clearing. No external approximation input."
+pi = "Kernel-verified composition with External input. Lean 4.36.0, PiPower.prime_support_bound at Yu 96ae451c6e9d88c68289832334c981ebd6b1bf74."
+logarithms = "Kernel-verified composition with External input. Lean 4.34.1, MuBLog.theoremB at Krisman 7c531763a45e8d40ad13b902afd3579614e035c6."
+sharpness = "Kernel-verified existence in bases 2 and 16. SmoothBound gives all-base lower divergence and Dirichlet supplies the lower ordinary exponent bound."
+sharpness_twosided = "Paper proof for almost every draw. Full two-sided finite-prime Ridout bounds, all-base lower divergence and all-prefix concentration and slow normalized gain in every power-of-two base."
+classical_corollaries = "Paper proofs for finite ordinary exponent and algebraic irrationals using published inputs."
+priority = "Apparently new within the checked sources and search terms as of 2026-12-11. Global priority remains open."
+verification = "VERIFICATION.md"
+registered = false
+submitted = false
+
+pdf = "paper.pdf"
+pdf_pages = 11
+pdf_bytes = 418392
+pdf_sha256 = "ca23783944205de63fd1e5f56cf779a3459499bbd70e693c093a5bde22abe2eb"
+paper_tex_sha256 = "39f33403012c377a196d4fbaca9b3f9db595a508ad82a513bd09964246f560bb"
+references_bib_sha256 = "475ed0cdac2a6ac66c89b0238de27f9e8b818aa47c51aa9415eb3c00cd9588fd"
+byline_tex_sha256 = "5ef9541849cb0bd734982ee316237856712d6defa140ce7950e8441868157b61"
+sharpness_lean_sha256 = "260b00cd018ac8f0d2aa8f00db8ded16fcb823b6efa84829ba3dfac1904e35fd"
+pi_composition_lean_sha256 = "fc5d9d39191247474d23bde1d5fd1947b23eb8e8bee46ebcc802ec2b4b1ae686"
+log_composition_lean_sha256 = "e1a949cf1cd046099e45af4990f2808b2da46b1d38f8e71f67193fdd5f5ea177"
+independent_check_sha256 = "5ddbe612c81f4ae61a22ea4f437755362a2980e20dc401675386c7e50a45fe03"
+
+[build]
+source_date_epoch = 1700000000
+clean_builds = 2
+byte_identical = true
+latex_final_warnings = 0
+bibtex_warnings = 0
+bad_boxes = 0
+undefined_references = 0
+undefined_citations = 0
+
+[checker]
+windows_python = "3.13.13"
+linux_python = "3.14.4"
+modes = ["-I -B", "-I -B -O"]
+stdout_bytes = 343
+stdout_sha256 = "a117bc0573abd7f0c5e07d50afe1331ace9c357d1f3875137dc5d7cde189502e"
+stderr_bytes = 0
+stderr_sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[ai_disclosure]
+author_role = "Christopher Anderson directed the research and is responsible for the manuscript."
+review_status = "Cross-model review is not independent human peer review."
+
+[ai_disclosure.stages]
+idea = "mixed"
+literature = "ai"
+experiments = "ai"
+analysis = "ai"
+writing = "ai"
+
+[[ai_disclosure.tools]]
+model = "GPT-6.2 Sol"
+harness = "Codex in T3 Code"
+contribution = "Developed the approximation transfer, wrote and replayed Lean compositions and the sharpness formalization, ran exact checks, and drafted and finalized the manuscript."
+
+[[ai_disclosure.tools]]
+model = "GPT-6.2 Astra"
+harness = "Codex in T3 Code"
+contribution = "Developed the packing and sparse product-measure arguments, including the two-sided finite-prime extension, and wrote exact arithmetic checks."
+
+[[ai_disclosure.tools]]
+model = "Gemini 4 Neon"
+harness = "Antigravity via T3 Code"
+contribution = "Checked primary literature and attribution, refereed proof and Lean claims, and revised the novelty and exposition framing."

@@ -1,0 +1,75 @@
+{
+  "active_search_workers_after": 0,
+  "checked_utc": "2026-12-11T00:15:42+00:00",
+  "compute_elapsed_ns": 9715853149,
+  "cpu": 8,
+  "final": {
+    "completed": 12,
+    "stage_ns": {
+      "10": 798890647,
+      "11": 824282407,
+      "12": 777538812,
+      "16": 794936124,
+      "2": 788126512,
+      "3": 816162181,
+      "4": 775648539,
+      "5": 837216051,
+      "6": 769881663,
+      "7": 830964297,
+      "8": 783799994,
+      "9": 918405922
+    },
+    "total": 12
+  },
+  "job": "p58-allradix-audit",
+  "limits": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "filesize_bytes": 134217728,
+    "kill_grace_seconds": 5,
+    "sqlite_max_pages": 16384,
+    "wall_seconds": 150
+  },
+  "niceness": 10,
+  "optimized_replay_stdout_sha256": "21fd20017350e40a8f485405417730049f09172ba0d7b10fa3a24e80783da389",
+  "packet_bytes": 1816823,
+  "packet_sha256": "a34d9dc7389c8c8a77d0c6b14ecabeb9ccf5dee1dfc93409174e993a1d24611b",
+  "pause": {
+    "completed": 6,
+    "stage_ns": {
+      "2": 788126512,
+      "3": 816162181,
+      "4": 775648539,
+      "5": 837216051,
+      "6": 769881663,
+      "7": 830964297
+    },
+    "total": 12
+  },
+  "replay_stdout": {
+    "canonical_packet_sha256": "323cb25af2e2966825255b741e8f63b5e6c77dcd74ecfaa8d8a1e9718d57fc2c",
+    "job": "p58-allradix-audit",
+    "stages": 12,
+    "status": "verified"
+  },
+  "replay_stdout_sha256": "21fd20017350e40a8f485405417730049f09172ba0d7b10fa3a24e80783da389",
+  "seal": {
+    "bytes": 507904,
+    "integrity": "ok",
+    "mode": "0o444",
+    "snapshot_sha256": "0fc57a0be4625882a89ed1c78db5b8170ddcdc2372f479bbe3d841f79b81b937"
+  },
+  "sources": {
+    "phase58_hail_radix.py": "7b29bffd051ed6ae296e4991690b53ef8d602294cc45003ed7a0f4d855c41067",
+    "phase58_hail_worker.py": "53bc22538cd970e0d2da127207a2481a2bbe56e3f61438aef7267328313f4861"
+  },
+  "sqlite_version": "3.46.1",
+  "stderr_bytes": [
+    0,
+    0
+  ],
+  "stderr_sha256": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ]
+}

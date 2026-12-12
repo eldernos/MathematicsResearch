@@ -1,0 +1,41 @@
+# Phase 44 computational research handoff
+
+The incident figures below come from the supplied production observations and the [checkpoint recovery note](engine-resource-ops.md). The repairs were developed in an isolated worktree and exercised on private fixture databases. Cross-provider AI review is not independent human peer review.
+
+## Production findings
+
+- **`ln2-grind` at `9a22456`.** The supplied snapshot reported 226,464 of 1,071,612 work units committed. Inspection competed with an active writer and surfaced `database is locked`. Read-only inspection uses a 15,000 ms default busy timeout and bounded backoff. The query layer counts positive finite usable windows over the whole stored population and reports signed precision-minus-clearing margins, including negative ones. The original incident's top-100 frontier view cannot establish the whole-database count.
+- **`log-multi`.** The supplied checkpoint stopped at 27,520 of 691,866 units. In-flight certificate output could exceed its per-unit byte allowance. Adaptive batch reduction and exact coefficient-rank subdivision preserve earlier commits. After eight consecutive clean whole-batch commits, the effective width doubles toward the configured limit, including on resume. An indivisible certificate records its input, rank and minimum exclusive byte budget. The coordinator can retry that receipt directly under higher limits.
+- **`theta-order3`.** The supplied run enumerated 2,048 of 2,048 work units, with evaluations completed for 2,046. The two unresolved candidates at 1,001,155 and 1,001,755 exceeded the 200,000-row half-period cap. Such a job is `domain_enumerated_unevaluated`. A checkpoint with every candidate evaluated or rigorously excluded from the requested objective is `completed`. The stored theta receipts identify the denominators, half-periods and configured cap. A targeted retry at 250,000 evaluates the two saved inputs without advancing or restarting the enumeration cursor.
+- **`mixed-clocks`.** The supplied run reached 800 of 800 work units in its configured domain. The new example broadens the domain to seven coprime denominators greater than one, three finite heads and four periodic signed stream configurations covering degrees two, three and four. It records seven exclusions for the requested order two as an exact corollary of the GF-289 mixed-degree word algorithm. In these branches all heads are zero modulo the denominator and the binary `01` frequency is zero. GF-272 covers the theta odd- and twice-odd-order cases. GF-290 supplies the theta valuation bound and finite-certificate scan through one million, and BA-139 accompanies the GF-290 binary denominator-five Euler obstruction. Failure to meet a coprimality hypothesis is an applicability condition.
+
+## Theta extension
+
+Under GF-290, both reconstructed cases have exact binary normality order **1**. The finite oriented site tables give equal one-bit counts and unequal two-bit counts, in lexicographic word order. The limiting word-frequency interpretation uses the paper theorem.
+
+- *d* = 1,001,155 = 5 × 200,231. The multiplicative order of 2 is 400,460, the half-period is 200,230 and the drift is zero. There are 80,184,105,800 oriented sites. The two-bit counts are 20,046,186,636, 20,045,866,264, 20,045,866,264 and 20,046,186,636.
+- *d* = 1,001,755 = 5 × 200,351. The multiplicative order of 2 is 400,700, the half-period is 200,350 and the drift is zero. There are 80,280,245,000 oriented sites. The two-bit counts are 20,070,421,884, 20,069,700,616, 20,069,700,616 and 20,070,421,884.
+
+The owner's `theta-extension-replay.py` and `theta-extension-receipt.json` were absent from the repo checkout. The standard-library reconstruction and its exact receipt are ready for verbatim cross-check if the owner supplies those originals. The regression independently checks all one-, two- and three-bit tables against certificates replayed by the engine at `max_half_period = 250000`. [GF-290](../../docs/results.md#gf-290) · [Reconstruction](../../scripts/phase44_theta_extension_sol.py) · [Receipt](theta-extension-receipt.json)
+
+## SQLite and reproducibility
+
+`DELETE` remains the default for new databases and supports a single-file handoff after clean shutdown. Exhaustive `query`, `report` and `ops export-report` scans read bounded pages and release the read lock before ranking. Each scan covers the committed rows present at its start. Different sections of a multi-scan report can reflect different commits. Coordinator writes retry temporary locks with bounded backoff and retain the last committed checkpoint if contention persists.
+
+For a consistent exhaustive report during a run, query a `snapshot` copy or use opt-in WAL on local storage. WAL reports and exports use one read snapshot per database while the writer can commit. A long read can pin WAL frames and trigger a disk-budget stop. Graceful shutdown and `snapshot` attempt `wal_checkpoint(TRUNCATE)`. The sealed DELETE-mode backup still contains all committed data when the source WAL remains pinned. Immutable ingestion accepts a lone zero-byte WAL and rejects any nonempty WAL, SHM or rollback-journal sidecar. [SQLite operations](../../docs/engine/operations.md)
+
+With `separated_cached`, a worker reduces the exact target and moment equations once for a retained support and moment pair. It applies schedule-specific zero-band equations to that reduction when necessary. Exhaustive and cached enumeration share the same finite coefficient walk, rank checkpoints, candidate inputs and frontier rules. The equivalence regression compares both modes with common and mixed schedules, with and without zero-band constraints, using exact certificate replay. [Architecture](../../docs/engine/architecture.md)
+
+## Reports and evidence
+
+Objective tables cover full and good-prime denominator rates, combined shifted denominator cost, usable observation windows, representation complexity, finite-order normality, nonnormality classifications and proof accessibility. Each leader includes its input and the table's unit, normalization, scope and evidence class. Mathematical scope determines whether a row is a finite measurement, a limiting rate, a certified bound or an exact classification. The signed matched-window margin and the signed precision-floor margin have separate definitions.
+
+The benchmark comparison records the Phase 42 ln 2 rates under GF-265, the Legendre window bounds for BC-09 and BC-24 and the BC-26 step-18 precision floor under GF-284. It records the GF-269, GF-282 and GF-287 partition deadlines and the GF-288 BC-24/BC-26 localization regimes on their native atom-index scale. BF-23's whole-logarithm digit laws remain open. Finite ranked measurements do not change benchmark status. The report compares compatible rational quantities and records the scope of the remaining comparisons. [Engine guide](../../docs/engine/README.md) · [Result registry](../../docs/results.md)
+
+## Upgrade from an existing checkpoint
+
+1. Retain the original database and its recorded checker revision. Work from a new sealed backup created with `snapshot` or supplied by the owner. Retain a separate backup for rollback.
+2. Inspect the copy with `status`, `report` or `query`. They read schemas 1 through 4. Use `migrate-db` on a writable copy to add the v4 receipt table. New jobs may opt into WAL with `--journal-mode wal`.
+3. Resume an old cursor with its compatible execution and checker sources. Use `ingest-snapshot` to reissue supported historical certificates under the current checker and `submit` to run a new specification. Any pre-v4 rank-only receipts remain visible as legacy positions.
+4. For current-checker theta jobs, use `retry-incomplete --job JOB_ID --max-half-period 250000`. Inspect `incomplete_evaluations` and the final status. For an indivisible byte-limit stop, apply the reported exclusive byte budget. Continue enumeration from its checkpoint if the domain was only partially visited.
+5. Use `migrate-db --rollback --to 3` on a stopped copy after resolving v4 receipts. Preserve a v4 backup for receipt history. Older target schemas require the compatible whole-unit and provenance state described in the [migration guide](../../docs/engine/migration-and-rollback.md).

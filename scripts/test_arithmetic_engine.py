@@ -243,6 +243,13 @@ class SearchTests(unittest.TestCase):
 
 
 class PersistenceTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+
+        state = tempfile.TemporaryDirectory()
+        self.addCleanup(state.cleanup)
+        self.enterContext(patch.dict(os.environ, ARITHMETIC_ENGINE_STATE_DIR=state.name))
+
     def invoke(self, *args, code=0):
         result = subprocess.run([sys.executable, "-B", str(CLI), *map(str, args)],
                                 text=True, capture_output=True, timeout=45)
@@ -257,7 +264,7 @@ class PersistenceTests(unittest.TestCase):
             config.write_text(encode(dict(mode="verify", bounds=[fixture, fixture])), encoding="utf-8")
             job = self.invoke("submit", db, config)["job"]
             partial = self.invoke("run", db, "--max-tasks", 1, "--workers", 2, "--quiet", code=3)
-            self.assertEqual((partial["status"], partial["cursor"]), ("incomplete_search", 1))
+            self.assertEqual((partial["status"], partial["cursor"]), ("paused", 1))
             done = self.invoke("run", db, "--workers", 2, "--quiet")
             self.assertEqual((done["cursor"], done["unique_results"]), (2, 1))
             self.assertEqual((done["stats"]["generated"], done["stats"]["verified"]), (2, 2))
@@ -280,7 +287,7 @@ class PersistenceTests(unittest.TestCase):
             self.invoke("submit", db, config)
             partial = self.invoke("run", db, "--visit-limit", 1, "--quiet", code=3)
             self.assertEqual(partial["cursor"], 0)
-            self.assertIn("visit budget", partial["detail"])
+            self.assertIn("visit budget", partial["detail"]["message"])
             self.assertEqual(self.invoke("run", db, "--quiet")["cursor"], 1)
 
     def test_disk_full_rolls_back_publication(self):

@@ -1,0 +1,11 @@
+{
+  "job": "P54-Paired-Log",
+  "evaluations": [
+    {"kind": "pair", "q": 81, "n": 80, "anchored": true, "budget": 100000},
+    {"kind": "pair", "q": 27, "n": 26, "anchored": false, "budget": 100000},
+    {"kind": "card", "id": "ab002c1ff828ab8dde82308836ee186616c604c14383e77578f032f492837c7e"},
+    {"kind": "pair", "q": 81, "n": 80, "anchored": true, "budget": 2},
+    {"kind": "pair", "q": 243, "n": 242, "anchored": true, "budget": 10000000},
+    {"kind": "pair", "q": 243, "n": 242, "anchored": false, "budget": 10000}
+  ]
+}

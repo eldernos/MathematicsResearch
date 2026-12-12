@@ -1,8 +1,8 @@
 """Design system, page shell and inline helpers for the research site (scripts/site.py).
 
 The site is plain static HTML and one stylesheet. It uses no external fonts, analytics or trackers, and no
-JavaScript except the optional search script of the glossary page (glossary.js), which only adds filtering to a
-complete alphabetical glossary.
+JavaScript except the optional search script of the glossary page (glossary.js) and the optional filter script of
+the open-problems page (open-problems.js), which only add filtering to complete pages.
 Body text uses a system serif stack for sustained reading. Navigation, labels and tables use the system sans stack.
 Equations use native MathML. Colour is restrained: one ink-blue accent, a cool neutral surface, light and dark
 schemes from ``prefers-color-scheme``. Evidence labels are small typographic marks (a square that is filled,
@@ -195,6 +195,17 @@ footer.site{border-top:1px solid var(--line);margin-top:4rem;padding:1.4rem 0 2.
 footer.site p{margin:.4rem 0;max-width:52rem}
 @media (max-width:40em){table.records thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}table.records,table.records tbody{display:block}table.records tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}table.records th[scope=row],table.records td{display:block;border:0;padding:.08rem 0;white-space:normal}table.records th[scope=row]{display:inline;font:700 .95rem var(--sans)}table.records td.name{display:inline;margin-left:.5rem;font-weight:600}table.records td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}table.records td.name::before{content:""}table.records td:empty{display:none}table.records td.num{text-align:left;padding-right:0}table.records.stack th[scope=row]{display:block;margin-bottom:.15rem}}
 @media (max-width:40em){nav.primary ul{gap:0 .85rem;font-size:.85rem}nav.primary a{padding:.4rem 0}header.site .wrap{padding-top:.6rem;padding-bottom:.2rem}body{font-size:1.0625rem}h1{font-size:1.75rem}h2{font-size:1.35rem;margin-top:2.4rem}.lede{font-size:1.14rem}.layout{padding-top:1.4rem}}
+.opst{display:inline-flex;align-items:center;gap:.45em;font:600 .82rem/1.4 var(--sans);color:var(--fg);border:1px solid var(--rule);border-radius:999px;padding:0 .7rem;white-space:nowrap}
+.opst::before{content:"";flex:none;width:.7em;height:.7em;border:1.5px solid var(--mark);box-sizing:border-box}
+.opst-open::before{border-style:dashed}
+.opst-partially-resolved::before{background:linear-gradient(90deg,var(--mark) 50%,transparent 50%)}
+.opst-conditional::before{border-style:dotted}
+.opst-internal-analogue-only::before{transform:rotate(45deg)}
+.opst-resolved-with-formal-proof::before{background:var(--mark)}
+.opst-resolved-in-written-proof::before{background:color-mix(in srgb,var(--mark) 55%,transparent)}
+.op[hidden],tr.op-row[hidden]{display:none}
+.op-tags{margin:.2rem 0 .6rem}
+dl.terms .opst{margin-right:.4rem}
 @media print{header.site nav,.skip,nav.toc,.gloss-controls,.gloss-az{display:none}body{background:#fff;color:#000}}
 """
 
@@ -208,6 +219,7 @@ NAV = (
     ("Papers", "papers/index.html", "papers"),
     ("Verification", "verification/index.html", "verification"),
     ("Open problems", "open/index.html", "open"),
+    ("Problem registry", "open-problems/index.html", "open-problems"),
 )
 
 EVIDENCE = {
@@ -337,7 +349,7 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None, curr
 </main>
 <footer class="site"><div class="wrap">
 <p>{esc(REVIEW_STATEMENT)}</p>
-<p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. This site uses no external fonts or trackers, and no scripts apart from the optional search on the <a href="{up}glossary/index.html">glossary</a> page.</p>
+<p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. This site uses no external fonts or trackers, and no scripts apart from the optional search on the <a href="{up}glossary/index.html">glossary</a> page and the optional filters on the <a href="{up}open-problems/index.html">problem registry</a> page.</p>
 </div></footer>
 </body>
 </html>

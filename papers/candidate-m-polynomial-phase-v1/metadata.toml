@@ -1,0 +1,56 @@
+id = "candidate-m-polynomial-phase"
+title = "Exact Finite Orders of Normality in Polynomial-Phase Digit Sequences"
+short_title = "Polynomial-phase normality orders"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-04
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11K06", "11K38", "68R15"]
+keywords = ["polynomial phase", "binary quadratic", "normality order", "digit frequencies", "Weyl equidistribution", "bracket words", "Euler-Frobenius polynomials", "polytope volume", "extreme discrepancy"]
+registry_ids = ["GF-341"]
+barrier_ids = []
+supersedes = ""
+research_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+lean_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+abstract = """
+Let P be a real polynomial of degree d >= 1 with irrational leading coefficient alpha, b >= 2, and
+X_b(P) = sum_{n>=0} b^(-n-1) floor(b {P(n)}). X_b(P) is k-normal if every word of length k has limiting frequency b^(-k);
+its order is the largest such k. Every word frequency exists and depends only on b, d and delta = {d! alpha}, as the volume
+of an explicit finite union of polytopes. Any d digits at distinct offsets are jointly uniform, so the order is at least d.
+For d+1 offsets the digits are jointly uniform if and only if b divides a coefficient of the primitive integer relation
+satisfied by their evaluations on polynomials of degree < d; for consecutive offsets the criterion is b | C(d,i) for some
+0 < i < d. For a prime p and d = p^a the order in radix p is at least d + floor(d/2), not sharp in general. For degree one
+the order is exactly 1. For binary quadratics the order is 3 except when {4 alpha} is 1/sqrt(12) or 1 - 1/sqrt(12), where
+it is 4 although a visible relation exists. For every real cubic with irrational leading coefficient X_3(P) has order exactly
+4, with an explicit witness F_5(00000) = (121 - 162 delta)/1944 < 3^(-5) at delta = 1/sqrt 2. For algebraic delta the order
+and every word frequency are computed by a terminating exact algorithm, and a cutoff depending only on (b, d) shows that the
+orders are finite: no X_b(P) is fully normal, or even disjunctive. A grid enclosure G_L <= D_inf <= G_L + 2 b^(-L) bounds
+the limiting discrepancy. The families are well studied as bracket words, where existence of word frequencies and
+non-disjunctivity are already known in greater generality, so the contribution is the explicit low-dimensional law, the
+divisibility criterion and the exact order; priority is provisional. Integer ingredients are kernel-verified in Lean 4; the
+limit theorems are written proofs; the numerical rows are finite exact certificates. Cross-provider AI review is not
+independent human peer review."""
+
+[evidence]
+limit_law_and_criterion = "Paper proof (finite union of polytopes); finite-difference relation and Fourier factor divisibility are Kernel-verified (GF-341)"
+binary_quadratics = "Paper proof (Theorem G: order 3 except {4 alpha} = 1/sqrt 12 or 1 - 1/sqrt 12, where it is 4); chamber computation is Finite certificate (independent_check.py); the classification is also in the unpublished Phase 45 H/J note"
+scope_rational_leading = "Paper proof: rational leading coefficient does not give periodic digits (Q(n) = n^2/4 + alpha n); Finite certificate at 399 rational shifts and alpha = 1/sqrt 2"
+prime_power_and_cubic = "Paper proof; the arithmetic of the (2,4) non-sharpness and cubic witness are Finite certificate"
+algorithm_and_cutoff = "Paper proof; rows (2,1), (3,2), (2,2), (3,3) are Finite certificate (independent polygon-area recomputation, chamber breakpoints located and quadratics validated). The full polytope algorithm in dimension >= 4 is not reproduced"
+discrepancy = "Paper proof; instances are Finite certificate"
+external_input = "Weyl equidistribution is reproved in the paper; Euler-Frobenius real-rootedness is reproved by interlacing"
+priority = "Provisional. Bracket-word literature (Adamczewski-Konieczny 2023, with Bergelson-Leibman 2007) covers the family, existence of word frequencies and non-disjunctivity; the project Phase 45 note H/J (unpublished, internal) contains the binary quadratic classification; the divisibility criterion, prime-power bound, cubic classification and order algorithm are submitted for priority review"
+lean_declarations = "NormalityChecker/ArithmeticBalance.lean: polynomial_phase_relation, relation_geometric_factor, relation_fourier_divisibility (R7: true, nonvacuous, standard-axiom clean); this package ran no lake build"
+finite_checks = "Finite certificate (independent_check.py, exact integers and Fractions, 36,820 assertions; the 1,600,000-digit stream is a certified finite measurement, not evidence for a limit)"
+open = "exact order for prime-power degree beyond d = p; composite radices; a priori order bound; non-algebraic delta in the finite algorithm (the H/J chamber classification covers it as a written proof); exact D_inf"
+verification = "VERIFICATION.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "The Phase 44 note (GF-341) was written by GPT-6.2 Sol and reviewed by other models (R3, R7). Claude Sonnet 5.5 (Phase 45 agent W1-P-Manuscripts-Priority-Sonnet) wrote this manuscript, a new exact check script, and compiled the PDF on Hail; it was revised after the Phase 45 cross-provider review R6."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

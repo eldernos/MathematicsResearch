@@ -1,0 +1,120 @@
+{
+  "assertion_tested": {
+    "convergents": [
+      1,
+      400
+    ],
+    "cuts": [
+      0,
+      4096
+    ],
+    "exit_lookahead": 4,
+    "gcd_pair_population": "all proximal-scale endpoint pairs of recorded long runs, plus all interior pairs in each long run",
+    "min_long_one_free_trits": 8,
+    "theta": [
+      "1/4",
+      "3/4"
+    ]
+  },
+  "atomic_stages": [
+    {
+      "elapsed_ns": 1083120442,
+      "sha256": "995906e505b8302e275f2a735b9649133e5df23961e95898d88acae4b92dec12",
+      "stage": "orbit"
+    },
+    {
+      "elapsed_ns": 4209106014,
+      "sha256": "e844f9f1a2e2ebd933c6d5c4de0d405a67d70bb27b8fdcd1562f5bfbdbc461c7",
+      "stage": "fibonacci"
+    },
+    {
+      "elapsed_ns": 24079363999,
+      "sha256": "534931c48f75014bccad42ebfb6f5068cce72a09df404cc95555bc7af766e44f",
+      "stage": "pell"
+    }
+  ],
+  "caps": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "file_bytes": 134217728,
+    "sqlite_page_bytes": 4096,
+    "sqlite_pages": 16384
+  },
+  "checkpoint_slot": "jobs/p61-phi-exits-v2",
+  "cpu_affinity": 7,
+  "entry_workers": 0,
+  "evidence": "Finite certificate",
+  "exit_workers": 0,
+  "host": "Hail",
+  "initial_split_stage_count": 1,
+  "job": "p61-phi-exits",
+  "kill_grace_seconds": 5,
+  "nice": 10,
+  "normal_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normal_replay_stdout_sha256": "fcb590ac601788d2c0b24ced597a097b0c260967e9599e677a74e9920bb9e040",
+  "optimized_replay_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "optimized_replay_stdout_sha256": "fcb590ac601788d2c0b24ced597a097b0c260967e9599e677a74e9920bb9e040",
+  "packet_bytes": 11138,
+  "packet_sha256": "dfda45b8b118b338a8fe6fb047cfa92ad71472467556fd2d4648d3c12215e1d5",
+  "phase60_unchanged": true,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "replay_commands": [
+    [
+      "python3",
+      "-I",
+      "-B",
+      "manifests/phase61_hail_worker.py",
+      "p61-phi-exits",
+      "replay",
+      "manifests/p61-phi-exits-results.json"
+    ],
+    [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "manifests/phase61_hail_worker.py",
+      "p61-phi-exits",
+      "replay",
+      "manifests/p61-phi-exits-results.json"
+    ]
+  ],
+  "replay_result": {
+    "job": "p61-phi-exits",
+    "packet_sha256": "dfda45b8b118b338a8fe6fb047cfa92ad71472467556fd2d4648d3c12215e1d5",
+    "stages": 3,
+    "verified": true
+  },
+  "repository_base_revision": "ab69fc280a9b5e9d7c2568ce1df1f2ea49f21f43",
+  "run_status": "completed",
+  "snapshot": {
+    "integrity_check": "ok",
+    "mode": "0444",
+    "sha256": "e61ed15976609667c6552dfb3f98a1bea9a0a4e3ebe5d0058f60326cf29240db",
+    "size": 13684736,
+    "snapshot": "p61-phi-exits.sqlite",
+    "stages": [
+      [
+        "orbit",
+        "995906e505b8302e275f2a735b9649133e5df23961e95898d88acae4b92dec12",
+        1083120442
+      ],
+      [
+        "fibonacci",
+        "e844f9f1a2e2ebd933c6d5c4de0d405a67d70bb27b8fdcd1562f5bfbdbc461c7",
+        4209106014
+      ],
+      [
+        "pell",
+        "534931c48f75014bccad42ebfb6f5068cce72a09df404cc95555bc7af766e44f",
+        24079363999
+      ]
+    ]
+  },
+  "sources": {
+    "phase61_hail_phi.py": "1c445f209afebcb7dc0904b3fb3b76bb23ef4751e507862a54b4aa6d76cedeb3",
+    "phase61_hail_worker.py": "6311d55d88f76e250f071602efaaf64efcf0d216ba1a79d204f5109d723c9484"
+  },
+  "sqlite": "3.46.1",
+  "wall_timeout_seconds": 150
+}

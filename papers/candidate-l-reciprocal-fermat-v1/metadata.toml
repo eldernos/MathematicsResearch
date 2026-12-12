@@ -1,0 +1,52 @@
+id = "candidate-l-reciprocal-fermat"
+title = "The Reciprocal Fermat Constant and Increment-Doubling Words"
+short_title = "Reciprocal Fermat constant"
+version = "1.0"
+status = "unreleased candidate"
+date = 2026-12-03
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11K38", "11A63", "11J72", "28D05"]
+keywords = ["reciprocal Fermat constant", "normal numbers", "digit frequencies", "increment-doubling words", "disjunctive sequences", "limiting orbit measure", "extreme discrepancy", "finite-state dimension", "Thue-Morse recursion"]
+registry_ids = ["GF-297", "GF-298"]
+barrier_ids = []
+supersedes = ""
+# Source pin: the repository revision at which the underlying research notes and Lean module exist.
+# The package files (paper, PDF, checker) are pinned by the merge-time commit, see submission/ALPHAXIV_SETUP.md.
+research_commit = "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+lean_commit = "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+abstract = """
+For integers b, c >= 2 let R_{b,c} = sum_{n>=1} 1/(b^(c^n) - 1). The first c^k base-b digits of R_{b,c} spell an integer
+w_k with w_1 = 1 and w_{k+1} = (1 + B_k + ... + B_k^(c-1)) w_k + 1, B_k = b^(c^k): each prefix is the previous prefix
+repeated c-1 times followed by that prefix plus one, the Thue-Morse recursion with increment in place of complement. The
+low digits of w_k count the level and runs of the top digit are shorter than k. Every digit frequency is a convergent
+series and every finite-word frequency exists with error O_L(log N / sqrt N). In base two the frequency of the digit 1
+in R_{2,2} is the ruler series p_1 = 0.53701074643456627...; the reciprocal Fermat constant F = sum_{n>=0}
+1/(2^(2^n) + 1) = 1 - R_{2,2} has the bitwise complementary expansion and ones-frequency 0.46298925356543372... . Every
+R_{b,c} is simply nonnormal and disjunctive, with ergodic, full-support, atomless limiting orbit measure; the limiting
+extreme discrepancy of R_{2,2} lies in (0.211787, 0.211826); finite-state strong dimension is zero (external theorem);
+division by an integer coprime to b divides the discrepancy by that integer. Written proofs with kernel-verified integer
+ingredients and exact finite certificates; cross-provider AI review is not independent human peer review, and priority is
+provisional."""
+
+[evidence]
+prefix_and_counter_laws = "Paper proof with Lean-supported integer ingredients (GF-297); Finite certificate for 15 pairs (b, c)"
+frequencies = "Paper proof; enclosures are Finite certificate (exact fractions)"
+nonnormality_and_fermat_complement = "Paper proof; finite Fermat identity and binary complement form are Kernel-verified (GF-298)"
+disjunctivity_and_limit_measure = "Paper proof; Sude's Lean disjunctivity announcement of the same constant is recorded in notes/phase18/sources.md and was not examined"
+discrepancy = "Paper proof for the formulas, Finite certificate for the enclosure"
+finite_state_dimension = "External input (Bourke-Hitchcock-Vinodchandran 2005); not rechecked in this package"
+coprime_quotients = "Paper proof (outlined in the manuscript, full argument in the pinned note); exact identities are Finite certificate"
+finite_checks = "Finite certificate (independent_check.py, exact integers and Fractions only, 11,334 assertions)"
+lean_declarations = "NormalityChecker/IntrinsicDiscovery.lean at the research commit; this package ran no lake build and added no declaration"
+open = "closed form or irrationality of p_1 and of D_inf; exact exponent of the waiting-time bound; quotients by d sharing a prime with b"
+verification = "VERIFICATION.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Phase 43 notes (GF-297, GF-298) were written by Claude Sonnet 5.5 and GPT-6.2 Sol and reviewed by other models (reviews R1, R7, R8). Claude Sonnet 5.5 (Phase 44 agent W1-P-Publication-Glossary-Sonnet) wrote this manuscript, wrote the independent exact check script from scratch, compiled the PDF on Hail and wrote the packet."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

@@ -17,3 +17,4 @@
 # Build and Test Environment
 
 - On Windows hosts, use the remote Linux build and test server `Hail` over SSH (host alias `hail` in `~/.ssh/config`, not WSL) for Lean 4 builds (`lake build`, `Audit.lean`, `leanchecker`, `readme_theorems.lean`), LaTeX manuscript builds, and Linux test/verification runs (`scripts/verify.sh`). Do not use WSL for builds or tests.
+- Always push the phase branch to remote (`origin`) at the end of a phase, once final Hail verification and the verification receipt commit are complete (leaving `main` untouched unless a merge is explicitly requested).

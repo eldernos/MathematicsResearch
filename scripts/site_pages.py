@@ -12,6 +12,7 @@ import re
 import tomllib
 
 import portal
+import site_occurrence
 from site_theme import (AI_STATEMENT, DESCRIPTION, EVIDENCE, REPO, SITE_TITLE, ev, ev_key, esc, gl, gl_links, inline,
                         link, md_inline, mathblock, page, repo_link, result_link)
 
@@ -348,6 +349,7 @@ EXPLORE = (
     ("Papers", "papers/index.html", "Preprints, release history and candidates"),
     ("Verification", "verification/index.html", "Evidence labels, Lean and how to reproduce the checks"),
     ("Open problems", "open/index.html", "What is not proved, limitations and collaboration"),
+    ("Problem registry", "open-problems/index.html", "Named external open problems, with their status kept apart from our results"),
 )
 
 
@@ -419,7 +421,7 @@ def index_page(papers, base, results, figure, revision=""):
 <li>A positive information rate for the actual factorial source of <i>e</i>.</li>
 <li>Independent expert review of every written proof.</li>
 </ul>
-<p><a href="open/index.html">Open problems, limitations and collaboration</a></p>
+<p><a href="open/index.html">Open problems, limitations and collaboration</a> · <a href="open-problems/index.html">Registry of named external problems</a></p>
 
 <h2 id="manuscripts">Papers and tools</h2>
 <p>Ten preprint drafts hold the longer arguments, each with a verification map. {repo_link("papers/CANDIDATES.md", "Unreleased manuscript candidates")} are listed separately. <a href="papers/index.html">All papers</a>. The <a href="tools/index.html">tools page</a> explains the reusable proof mechanisms and five runnable utilities, and where each one stops.</p>
@@ -565,7 +567,7 @@ def roster_table(entries):
             f'<table class="records"><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
-def progress_page(results, base):
+def progress_page(results, base, occurrence=None):
     c_data, f_data = portal.load_benchmarks()
     constants, families = c_data["constant"], f_data["family"]
     status_as_of = c_data["meta"].get("status_as_of", "")
@@ -596,8 +598,11 @@ def progress_page(results, base):
         f'<td>{md_inline(e["open_frontier"])}</td><td>{reg_links_html(e["registry_ids"][:6])}</td></tr>'
         for e in families)
     toc = [("objectives", "By objective"), ("how", "How to read the counts"), ("new", "New classifications"),
-           ("quantitative", "Quantitative gains"), ("families", "Arithmetic families"), ("barriers", "Barriers"),
+           ("quantitative", "Quantitative gains"), ("families", "Arithmetic families"),
+           *([("occurrence", "Occurrence benchmarks")] if occurrence else []), ("barriers", "Barriers"),
            ("roster", "The 50 constants")]
+    occurrence_html = (f'''<h2 id="occurrence">Occurrence benchmarks</h2>
+{site_occurrence.section_html(occurrence)}''' if occurrence else "")
     body = f"""
 <h1>Research progress</h1>
 <p class="lede">Status as of {esc(status_as_of)}. The {gl("benchmark-constants", "benchmark", 1)} fixes {len(constants)} classical constants and {len(families)} arithmetic families, and the roster is never changed to improve the statistics.</p>
@@ -629,6 +634,8 @@ def progress_page(results, base):
 <div class="scroll" role="region" aria-label="Arithmetic families" tabindex="0"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Family</th><th scope="col">Open frontier</th><th scope="col">Registry</th></tr></thead>
 <tbody>{fam_rows}</tbody></table></div>
+
+{occurrence_html}
 
 <h2 id="barriers">Remaining barriers and supporting results</h2>
 <p>{len(barriers)} of the {len(unresolved)} initially unresolved targets have a rigorous {gl("barrier-identifiers", "barrier", 1)} recorded: a statement that a named method class cannot decide the constant. {repo_link("docs/atlas/barriers.toml", "Barrier atlas")} · {repo_link("docs/open-problems.md", "Open problems")}</p>

@@ -1,0 +1,38 @@
+id = "candidate-p-quadratic-binary-digits"
+title = "Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers"
+short_title = "Quadratic binary digit counts"
+version = "2.0"
+status = "unreleased candidate"
+date = 2026-12-06
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11A63"
+msc_secondary = ["11K16", "11J68", "11J87", "11B13"]
+keywords = ["binary expansion", "algebraic numbers", "digit counts", "Ridout theorem", "restricted sumset", "convolution powers", "Fourier certificate", "Lean 4"]
+registry_ids = ["GF-466", "GF-467", "GF-461"]
+barrier_ids = ["BA-230", "BA-231"]
+supersedes = "candidate-p-quadratic-binary-digits-v1"
+lean_commit = "Phase 54 Hail receipt identifies the module by SHA-256; release commit pin outstanding"
+lean_module = "NormalityChecker.Phase54ArithmeticCertificates"
+lean_source_sha256 = "7707e99747292995e99de6cdcf639498b1ac55276f2d2dfe9e32061641fd369b"
+abstract = """
+For both binary digits of every real quadratic algebraic integer, including the square root of two and the golden ratio, the lower limit of C_e(N;x)/sqrt(N) exceeds sqrt(117/50) and the upper limit is at least sqrt(8/pi). The lower bound uses a 406-row certificate for a continuous convolution square and Ridout's theorem for gap spacing. A separate kernel-verified atomic transfer yields an eventual count threshold sqrt(1118609/500000) from an interval estimate and a strict liminf by a paper compactness argument. Under binary saturation the absolute representation defect at 2N is at least (40 sqrt(3))^(-4/5) N^(3/5) infinitely often, with norm deviations at even cuts near intermediate-multiplicity columns for the four quadratic orientations. For every irrational x, at least one of x and 9x has three recurrent base-four digits. Higher-degree count bounds and restricted Abel optimality are also discussed."""
+
+[evidence]
+atomic = "Kernel-verified: atomic_approx_dominating_1118609 and binaryOnes_eventually_strict_1118609_of_interval. The latter concludes eventual strictness from a uniform interval estimate."
+atomic_application = "Lean-supported paper proof with Ridout as External input: discretization of an attained minimizer and weak-limit transfer give the strict lower limit at sqrt(1118609/500000)."
+jensen = "Paper proof + Finite certificate: beta_2 > 117/100 via 406 angular rows and 16 shells. The binary application also uses Ridout as External input."
+higher_degree = "Paper proof + Finite certificate: beta_3 > 231/200, beta_4 >= beta_2, beta_h > 5667/5000 for every h >= 5. Cubic and quartic count bounds use the interval theorem and Ridout."
+saturation = "Conditional, Paper proof: genuine support with sublinear absolute representation defect. Intermediate columns force the endpoint lower bound, and for the four quadratic orientations a nearby even-cut norm inequality."
+quaternary = "Kernel-verified: base4_three_recurrent_or_nine_mul, base4_three_recurrent_sqrt_two_or_nine_mul, base4_three_recurrent_golden_ratio_or_nine_mul. Unconditional disjunction for each irrational input."
+verification = "VERIFICATION.md"
+priority = "Open. Independent human specialist review, bibliographic primary checks, citation-forward searches and release commit pin outstanding."
+benchmark_scope = "Normality, frequency and discrepancy benchmarks retain their existing status. No external submission or manuscript release registration."
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "The Phase 51 manuscript and script were reviewed across providers. Version 2 incorporates Phase 54 mathematical notes, certificate replays and the Hail Lean receipt. The earlier manuscript review covered version 1."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

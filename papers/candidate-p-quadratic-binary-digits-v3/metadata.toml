@@ -1,0 +1,38 @@
+id = "candidate-p-quadratic-binary-digits"
+title = "Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers"
+short_title = "Quadratic binary digit counts"
+version = "3.0"
+status = "unreleased candidate"
+date = 2026-12-07
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11A63"
+msc_secondary = ["11K16", "11J68", "11J87", "11B13"]
+keywords = ["binary expansion", "algebraic numbers", "digit counts", "Ridout theorem", "restricted sumset", "convolution powers", "Fourier certificate", "Lean 4"]
+registry_ids = ["GF-466", "GF-467", "GF-461"]
+barrier_ids = ["BA-230", "BA-231"]
+supersedes = "candidate-p-quadratic-binary-digits-v2"
+lean_commit = "Phase 54 Hail receipt identifies the module by SHA-256; release commit pin outstanding"
+lean_module = "NormalityChecker.Phase54ArithmeticCertificates"
+lean_source_sha256 = "7707e99747292995e99de6cdcf639498b1ac55276f2d2dfe9e32061641fd369b"
+abstract = """
+For each binary digit of every real quadratic algebraic integer, including sqrt(2) and the golden ratio, the lower limit of C_e(N;x)/sqrt(N) exceeds sqrt(585561)/500. An exact 435-leaf exclusion gives beta_2 > 585561/500000. Ridout supplies the interval theorem's gap input. For the actual roots and their complements a signed two-cut identity restricts mixed reflected fibers. Under sublinear absolute representation defect, a mixed fiber near the doubled cut is empty at a set of cuts of density one for the two original fractional parts. In balanced ternary an ordinary one occurs precisely at the earlier of two successive nonzero digits of equal sign. A norm test detects some of these digits."""
+
+[evidence]
+atomic = "Kernel-verified. The Phase 54 A16 atomic and interval-transfer statements use 1118609/1000000. Applying them to actual digits also uses Ridout and a paper compactness argument."
+mass = "Paper proof and Finite certificate. The 435-leaf threshold is 585561/500000. The 411-leaf threshold is 117107/100000."
+higher_degree = "Paper proof and Finite certificate. beta_3 > 289/250, beta_4 >= beta_2, and beta_h > 227/200 for each h >= 5. The infimum over h >= 5 is at least 227/200."
+binary_counts = "Paper proof with Ridout as External input. The strict liminf follows from the attained mass bound and weak-limit transfer."
+saturation = "Conditional, Paper proof. The density-one empty mixed-fiber theorem assumes sublinear absolute representation defect and applies to sqrt(2)-1 and phi-1."
+ternary = "Paper proof. The digit equivalence and norm bands are exact. Infinite recurrence of an ordinary one is open for either root."
+priority = "Open. See PRIORITY_AND_READINESS.md."
+verification = "VERIFICATION.md"
+registered = false
+submitted = false
+
+[ai_disclosure]
+author_role = "The repository owner directs the project and is responsible for the manuscript."
+candidate_use = "AI assisted with drafting, mathematical research, computation and cross-provider review."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

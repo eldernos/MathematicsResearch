@@ -16,14 +16,15 @@ All Lean links in the manuscript point at the pinned commit `20df915`. This pack
 | Item | Value |
 | --- | --- |
 | File | [paper.pdf](paper.pdf) |
-| Pages | 16 (letter) |
-| SHA-256 | `a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e` |
+| Pages | 17 (letter) |
+| SHA-256 | `6045bf5f5569044e86f9ed9c1bbc520e56535d5271cd5a0d92b1f5e07bd22250` |
 | Built on | remote Linux server `hail` (SSH alias, not WSL), TinyTeX / TeX Live 2026, `SOURCE_DATE_EPOCH=1796256000` |
-| Hail working directory | `/tmp/phase43-p1-repair-h` (removed after the build) |
+| Hail working directory | `/tmp/phase44-p1-repair-b` (removed after the build; the Phase 43 build used `/tmp/phase43-p1-repair-h`) |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (all with `-interaction=nonstopmode -halt-on-error`) |
-| Copy-back check | `sha256sum` on Hail and on the local copy are identical |
+| Size | 513,108 bytes |
+| Copy-back check | PDF transferred as `gzip -c | base64 -w0` and decoded in Python; `sha256sum` on Hail and on the local copy are identical |
 
-Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text; eight cosmetic underfull-box notices (table cells, Lean links and one bibliography line). The PDF was rebuilt in the Phase 43 repair pass `Repair-P1-PaperAB-Sonnet` (R5 review findings C3.1, C3.2, M3.1, m3.1 to m3.4) and the earlier hash `da31d264...` is superseded.
+Build log summary (final pass): 0 undefined references, 0 undefined citations, 0 BibTeX warnings, 0 overfull boxes, 0 occurrences of `??` in the extracted text; eight cosmetic underfull-box notices (table cells, Lean links and one bibliography line). The PDF was rebuilt in the Phase 43 repair pass `Repair-P1-PaperAB-Sonnet` (R5 review findings C3.1, C3.2, M3.1, m3.1 to m3.4) and the earlier hash `da31d264...` is superseded. It was rebuilt again in the Phase 44 repair pass `W2-P1-Repair-ABCD-Sonnet` (all findings of `notes/phase44/w1-p1-manuscript-rereview-sol.md` for this paper: the unfinished aggregate preserves the negative part of each odd valuation, `M_G`, `E_G`, `R_G` reconciled, and the minor items); the Phase 43 hash `a6c398a7...` (16 pages) is superseded. Same build counts as above (0 undefined, 0 BibTeX warnings, 0 overfull; eight underfull). `independent_check.py` was re-run unchanged: ALL CHECKS PASSED.
 
 Rebuild:
 

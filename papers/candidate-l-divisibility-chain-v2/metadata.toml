@@ -1,0 +1,57 @@
+id = "candidate-l-divisibility-chain"
+title = "Arithmetic Reflection and Exact Digit Laws in Divisibility-Chain Lambert Series"
+short_title = "Divisibility-chain Lambert series"
+version = "2.0"
+status = "unreleased candidate"
+date = 2026-12-04
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11K16"
+msc_secondary = ["11K38", "11A63", "11J72", "28D05"]
+keywords = ["Lambert series", "divisibility chain", "reciprocal Fermat constant", "normal numbers", "digit frequencies", "reflection identity", "b-adic Lambert value", "sparse limit measure", "extreme discrepancy"]
+registry_ids = ["GF-297", "GF-298", "GF-342", "GF-343"]
+barrier_ids = []
+# v2 generalises and supersedes the content of candidate-l-reciprocal-fermat-v1 as a candidate; v1 is kept intact and is not modified.
+supersedes = "candidate-l-reciprocal-fermat"
+research_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+lean_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+abstract = """
+A divisibility chain is an integer sequence 2 <= a_1 | a_2 | ... with a_(n+1)/a_n >= 2. For a base b >= 2 let
+R = sum_{n>=1} 1/(b^(a_n) - 1) = sum_{u>=1} nu(u) b^(-u), where nu(u) = #{n : a_n | u}. The first a_k base-b digits of R spell
+an integer w_k, and the prefix of length a_(k+1) is the prefix of length a_k repeated m_k - 1 times followed by that prefix
+plus one, m_k = a_(k+1)/a_k. We prove the reflection identity w_k = k + sum_{1<=i<a_k} nu(i) b^i: the digits of the Lambert
+series sum x^(a_n)/(1 - x^(a_n)) at x = 1/b are governed by its own value at the dual point x = b in Z_b. From it we derive
+the counter law, the bound t_k <= k on trailing runs of the top digit, and, whenever w_k + J < b^(a_k), a block structure of
+level k+J in which no carry crosses a block boundary. For every word of length L the limiting frequency is an explicit series
+whose terms are read from O(k+L) digits of the b-adic Lambert value, with l^1 tail 2(K+L+1)2^(-K); counting errors in
+prefixes are O_L(log N). For every chain and every base, R is not simply normal in its defining base, so its normality order
+is 0. Independently, at most O(K^2) words of length L occur in the first a_(K+1) digits (explicit order caps, L >= 10 for
+b = 2), the limit measure is carried by a set of Hausdorff dimension zero, and every word nevertheless has positive
+frequency; the limit measure is ergodic, of full support and atomless, so the extreme discrepancy D_inf exists for every
+chain. For a_n = 2^n, b = 2, the ones-frequency is 0.53701074643456627..., that of the reciprocal Fermat constant
+sum 1/(2^(2^n) + 1) = 1 - R is 0.46298925356543372..., and D_inf = 0.2118066833570292695324977... (exact enclosure). We
+compare the results with the Lambert-series literature, with the public release of Sude (8 September 2026), whose displayed
+integer for the reciprocal Fermat constant already contains the dyadic reflected prefix and whose qualitative geometric
+conclusions overlap ours, and with the project's own Phase 45 note on weighted chains, which proves several of the limit-law
+statements for polynomially weighted chains. The theorems are written proofs; integer ingredients are kernel-verified in Lean
+4 and the finite parts are exact certificates. Cross-provider AI review is not independent human peer review, and priority is
+provisional."""
+
+[evidence]
+reflection_and_counter_laws = "Kernel-verified finite reflection (GF-342) and prefix identity given its tail enclosure; the infinite-series enclosure, recurrence, counter law and run bound are Paper proof"
+block_structure_and_laws = "Paper proof; Finite certificate (independent_check.py, exact integers and Fractions, 907,735 predicate evaluations in the revised replay; no carry crosses a block boundary when w_k + J < b^(a_k), carries may be long inside a block)"
+simple_nonnormality = "Paper proof (written deduction from the digit recursion, every chain and base, normality order 0); Finite certificate for 729 chains in bases 2, 3, 4"
+nonnormality_caps = "Paper proof; universal order caps and waiting times are Finite certificate"
+discrepancy = "Paper proof for existence; the five 27-digit enclosures are Finite certificate"
+priority = "Provisional. Sude 2026 (PDF read; Lean statements inspected in notes H/J and R6, no kernel replay) contains the dyadic reflected integer, its weighted geometric residue and the qualitative geometric statements; the project Phase 45 note H/J (internal, unpublished) already proves the weighted orbit law, atomlessness, positive masses, discrepancy convergence and the exact prefix-of-starts recurrence; classical papers not read by the writing agent; no MathSciNet or zbMATH search"
+lean_declarations = "NormalityChecker/ArithmeticBalance.lean: lambert_chain_reflection, lambert_chain_cleared_prefix, lambert_chain_prefix_from_tail (R7: true, nonvacuous, standard-axiom clean); this package ran no lake build"
+open = "closed form of D_inf and p_1; boundedness of the O_L(log N) count remainder; a start-independent remainder for arbitrary windows; weighted analogue of the exact prefix and edit formulas; exact exponent of the waiting-time bound"
+verification = "VERIFICATION.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Phase 44 notes (GF-342, GF-343) were written by Claude Sonnet 5.5 and reviewed by other models (R5, R7). Claude Sonnet 5.5 (Phase 45 agent W1-P-Manuscripts-Priority-Sonnet) wrote this manuscript, a new exact check script and the Sude comparison, and compiled the PDF on Hail; it was revised after the Phase 45 cross-provider review R6."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

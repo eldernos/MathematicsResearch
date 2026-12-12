@@ -8,8 +8,9 @@
 
 ``build`` writes plain HTML and one stylesheet into ``site/`` (git-ignored build output): a research overview,
 a result browser, a glossary and one page per current manuscript. The pages load no external fonts, scripts or
-trackers; the only script is the optional search of the glossary page (``glossary.js``), and the glossary works
-without it. ``docs/data/glossary.toml`` is validated on every build. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
+trackers; the only scripts are the optional search of the glossary page (``glossary.js``) and the optional filters of the
+open-problems page (``open-problems.js``), and both pages work without them. The external open-problems registry
+(``docs/benchmarks/open-problems.toml``) is validated on every build. ``docs/data/glossary.toml`` is validated on every build. Manuscript pages carry Highwire Press ``citation_*`` meta tags and schema.org
 ``ScholarlyArticle`` JSON-LD. The manuscript data come from
 ``docs/registry/papers.toml`` and from each manuscript's ``metadata.toml`` (see scripts/portal.py). With
 ``--strict`` a missing ``metadata.toml`` or ``paper.pdf`` is an error; without it the page is built from the
@@ -37,10 +38,14 @@ import shutil
 import subprocess
 import sys
 
+import occurrence_benchmarks
+import open_problems
 import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
                         SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
 import site_glossary
+import site_occurrence
+import site_open_problems
 import site_pages
 import site_theme
 
@@ -447,7 +452,8 @@ NOT_FOUND = f"""<!doctype html>
 </div></div></main></body></html>
 """
 
-SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "papers/", "verification/", "open/")
+SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "papers/", "verification/", "open/",
+                 "open-problems/")
 
 
 def sitemap_xml(papers, base) -> str:
@@ -497,6 +503,44 @@ def check_glossary_output(out: pathlib.Path, written, base, glossary) -> list:
     return problems
 
 
+SCANNED_SUFFIXES = (".html", ".js", ".css", ".xml", ".txt", ".json", ".webmanifest", ".svg")
+STRICT_PAGES = ("open-problems/index.html", "open-problems.js")
+
+
+def public_site_leaks(out: pathlib.Path, written) -> list:
+    """Private markers in every generated text surface of the site, found by the scanner of the open-problems registry.
+
+    The problem registry page and script never name the build host. The glossary page may name it only in the entry of the
+    Hail verification gate, and every other surface may use only the public name of that term. The scanner recognizes a
+    fixed set of patterns: it is a safety net and not a guarantee about arbitrary private hostnames, ports or paths."""
+    leaks = []
+    for rel in written:
+        if not rel.endswith(SCANNED_SUFFIXES):
+            continue
+        text = (out / rel).read_text(encoding="utf-8")
+        if rel in STRICT_PAGES:
+            found = open_problems.private_leaks(text)
+        elif rel == "glossary/index.html":
+            found = site_glossary.rendered_page_leaks(text)
+        else:
+            found = site_glossary.public_leaks(text)
+        leaks += [f"{rel}: {m}" for m in found]
+    return leaks
+
+
+def load_occurrence(results):
+    """The validated occurrence benchmark registry. An invalid or missing registry stops the build."""
+    try:
+        data = occurrence_benchmarks.load(portal.ROOT)
+    except (OSError, UnicodeDecodeError, ValueError) as exc:  # missing file or malformed TOML
+        raise SystemExit(f"error: {occurrence_benchmarks.FILE}: cannot be read ({exc})")
+    problems = occurrence_benchmarks.validate(data, occurrence_benchmarks.load_context(
+        portal.ROOT, {r["id"]: r["status"] for r in results}))
+    if problems:
+        raise SystemExit("error: invalid occurrence benchmark registry:\n  " + "\n  ".join(problems))
+    return data
+
+
 def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = False, results=None):
     if results is None:
         results, _ = portal.load_registry()
@@ -526,7 +570,8 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
         copy(figure[mode], portal.ROOT / figure[mode])
     write("index.html", index_page(papers, base, results, figure))
     write("results/index.html", site_pages.results_page(results, base))
-    write("progress/index.html", site_pages.progress_page(results, base))
+    occurrence = load_occurrence(results)
+    write("progress/index.html", site_pages.progress_page(results, base, occurrence))
     write("tools/index.html", site_pages.tools_page(results, base))
     write("framework/index.html", site_pages.framework_page(results, base, figure))
     glossary = site_glossary.load_glossary()
@@ -537,6 +582,23 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("glossary.js", site_glossary.GLOSSARY_JS)
     write("verification/index.html", site_pages.verification_page(results, base))
     write("open/index.html", site_pages.open_page(results, base))
+    op_errors: list[str] = []
+    op_data = None
+    try:
+        op_data = open_problems.load(portal.ROOT)
+    except (OSError, UnicodeDecodeError, ValueError) as exc:  # missing file or malformed TOML (TOMLDecodeError is a ValueError)
+        op_errors.append(f"{open_problems.FILE}: cannot be read ({exc})")
+    problems = op_errors or open_problems.validate(op_data, open_problems.load_context(
+        portal.ROOT, {r["id"]: r["status"] for r in results}))
+    if problems:
+        raise SystemExit("error: invalid open-problems registry:\n  " + "\n  ".join(problems))
+    op_html = site_open_problems.open_problems_page(base, op_data, papers, occurrence)
+    leaks = open_problems.private_leaks(op_html) + open_problems.private_leaks(site_open_problems.OPEN_PROBLEMS_JS)
+    leaks += open_problems.private_leaks(site_occurrence.section_html(occurrence))
+    if leaks:
+        raise SystemExit(f"error: private path, host or address in the open-problems page: {leaks}")
+    write("open-problems/index.html", op_html)
+    write("open-problems.js", site_open_problems.OPEN_PROBLEMS_JS)
     write("papers/index.html", papers_page(papers, base))
     for p in (q for q in papers if q["current"]):
         write(f"papers/{slug(p)}/index.html", manuscript_page(p, by_dir, base, strict))
@@ -547,6 +609,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
             copy(f"papers/{slug(p)}/paper.pdf", pdf_path(p))
     write("sitemap.xml", sitemap_xml(papers, base))
     write("robots.txt", robots_txt(base))
+    leaks = public_site_leaks(out, written)
+    if leaks:
+        raise SystemExit(f"error: private path, host or address in the generated public site: {leaks}")
     problems = check_glossary_output(out, written, base, glossary)
     if problems and strict:
         raise SystemExit("error: glossary integrity check failed:\n  " + "\n  ".join(problems))
@@ -619,6 +684,10 @@ def cmd_glossary_doc(args):
     if errors:
         return 1
     text = site_glossary.glossary_markdown(data)
+    leaks = site_glossary.markdown_leaks(text)
+    if leaks:
+        print(f"error: private path, host or address in the generated glossary: {leaks}")
+        return 1
     path = ROOT / site_glossary.GLOSSARY_MD
     if args.check:
         if not path.exists() or path.read_text(encoding="utf-8") != text:

@@ -21,7 +21,7 @@ So the proportion of digit one tends to 1/3 along the family. The order of limit
 | Coupled source-disjoint recoding | a collective recoding of packets of negative sources saves more than 9.1243 × 10^(−26) price units per octal digit, 450 times the earlier matching credit | Paper proof; Finite certificate; carry inequalities kernel-verified | `GF-274` |
 | Multi-block minimality | no nonnegative integer price congruent to a signed bit value modulo 2^ℓ − 1 can lower the price of a single signed unit, however many radix blocks the replacement spans | Lean-supported paper proof | `BA-132` |
 | Bounded Fourier criterion | exact fixed-stretch digit laws exist if and only if the cluster-set diameters of odd-frequency prefix means tend to 0 | Paper proof | `GF-274` |
-| Granville–Soundararajan provenance | every use of Corollary 1 of arXiv math/9911246 is classified; the journal version (Canad. J. Math. 55 (2003) 1191–1230) has not been read | External input; **conditional gate** | — |
+| Granville–Soundararajan provenance | every use of Corollary 1 of arXiv math/9911246 is classified; Corollary 1 of the journal version (Canad. J. Math. 55 (2003) 1191–1230, p. 1193) was read by the Phase 44 AI review, not by a human | External input; **conditional gate (human check pending)** | — |
 
 The coupled saving is about 24 orders of magnitude too small for base eight (about 0.1182 price units per octal digit would be needed), so the base-eight problem for E₊(8) stays open. The result is about structure, not size: separate-source pricing is not optimal.
 
@@ -30,7 +30,7 @@ The coupled saving is about 24 orders of magnitude too small for base eight (abo
 | # | File | Content |
 |---|---|---|
 | 1 | [paper.tex](paper.tex) | manuscript source |
-| 2 | [paper.pdf](paper.pdf) | compiled on Hail (`pdflatex`, `bibtex`, `pdflatex` ×2), 19 pages, 0 undefined references |
+| 2 | [paper.pdf](paper.pdf) | compiled on Hail (`pdflatex`, `bibtex`, `pdflatex` ×2), 23 pages, 0 undefined references |
 | 3 | [references.bib](references.bib) | bibliography (11 entries, all cited) |
 | 4 | [LEDGER.md](LEDGER.md) | claim-by-claim evidence ledger, Lean inventory, GS provenance table, changes from v1.0 |
 | 5 | [VERIFICATION.md](VERIFICATION.md) | build, Lean map, replay certificates, review status, repository gates |

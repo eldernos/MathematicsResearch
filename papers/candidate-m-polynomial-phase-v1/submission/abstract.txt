@@ -1,0 +1,19 @@
+Exact Finite Orders of Normality in Polynomial-Phase Digit Sequences
+
+Let P be a real polynomial of degree d >= 1 with irrational leading coefficient alpha, b >= 2, and
+X_b(P) = sum_{n>=0} b^(-n-1) floor(b {P(n)}). X_b(P) is k-normal if every word of length k has limiting frequency b^(-k);
+its order is the largest such k. Every word frequency exists and depends only on b, d and delta = {d! alpha}, as the volume
+of an explicit finite union of polytopes. Any d digits at distinct offsets are jointly uniform, so the order is at least d.
+For d+1 offsets the digits are jointly uniform if and only if b divides a coefficient of the primitive integer relation
+satisfied by their evaluations on polynomials of degree < d; for consecutive offsets the criterion is b | C(d,i) for some
+0 < i < d. For a prime p and d = p^a the order in radix p is at least d + floor(d/2), not sharp in general. For degree one
+the order is exactly 1. For binary quadratics the order is 3 except when {4 alpha} is 1/sqrt(12) or 1 - 1/sqrt(12), where
+it is 4 although a visible relation exists. For every real cubic with irrational leading coefficient X_3(P) has order exactly
+4, with an explicit witness F_5(00000) = (121 - 162 delta)/1944 < 3^(-5) at delta = 1/sqrt 2. For algebraic delta the order
+and every word frequency are computed by a terminating exact algorithm, and a cutoff depending only on (b, d) shows that the
+orders are finite: no X_b(P) is fully normal, or even disjunctive. A grid enclosure G_L <= D_inf <= G_L + 2 b^(-L) bounds
+the limiting discrepancy. The families are well studied as bracket words, where existence of word frequencies and
+non-disjunctivity are already known in greater generality, so the contribution is the explicit low-dimensional law, the
+divisibility criterion and the exact order; priority is provisional. Integer ingredients are kernel-verified in Lean 4; the
+limit theorems are written proofs; the numerical rows are finite exact certificates. Cross-provider AI review is not
+independent human peer review.

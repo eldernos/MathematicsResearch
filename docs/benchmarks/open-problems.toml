@@ -1,0 +1,473 @@
+# External open-problems registry (EOP-01, EOP-02, ...). Format and checks: docs/benchmarks/OP-SCHEMA.md.
+# Validated by scripts/open_problems.py (run by scripts/portal.py check) and rendered at /open-problems/ by scripts/site.py.
+# Identifiers are permanent. A project_status changes only when a registered result or a named published theorem warrants it.
+# The 50-constant roster (BC-01 to BC-50) and the 27 arithmetic families (BF-01 to BF-27) are separate files and are never edited here.
+# Cross-provider AI review is not independent human peer review.
+
+[meta]
+schema_version = 1
+status_as_of = "Phase 46"
+id_prefix = "EOP"
+
+[[problem]]
+id = "EOP-01"
+title = "Ternary normality of the binary Stoneham number"
+domain = "stoneham"
+statement = "Let α₂,₃ be the Stoneham number, the sum over j ≥ 1 of 1/(3ʲ · 2^(3ʲ)). Is α₂,₃ normal in base 3?"
+tracker_status = "Published as an open question (Example 1) by Bailey and Borwein; no resolution is known to this project."
+project_status = "Open"
+status_basis = "Bailey and Borwein 2012, Example 1, ask whether α₂,₃ is normal in base 3 and leave it open. Stoneham 1973 proves normality in base 2, Bailey and Crandall 2002 prove the general coprime construction-radix theorem, and Bailey and Borwein 2012 prove nonnormality in base 6. No later resolution of base 3 was found in the Phase 45 literature search or in W1-O1 Section 1."
+resolved_part = ""
+open_part = "Normality or nonnormality of α₂,₃ in base 3, including simple normality and the strict ternary discrepancy bounds, and in every base outside the known classes. The known classes are: normality in every power of 2 (Stoneham 1973, Bailey and Crandall 2002, with normality preserved along positive radix powers), and nonnormality in base 6, in every power of 6, and in bases such as 12, 24 and 48 (Bailey and Borwein 2012, Example 1 and Theorem 2)."
+internal_progress = "ST-10 proves that the number of ternary words of each length in α₂,₃ grows faster than linearly in the length, by a p-adic Subspace Theorem separation estimate. This is a complexity lower bound, not normality. W1-O1 Section 1 adds exact constraints on the same ternary orbit: an exact tail decomposition, a one-term lookahead formula and an equivalent short-orbit problem, none of which decides normality. BC-49 supports binary normality. BF-01 is the direct family, while BF-02 and BA-41 concern parameter-two polynomials and a reciprocal obstruction, respectively. GF-363 gives the exact specialized ternary carry. GF-364 reduces the fixed-word laws to a stitched rational orbit and strict upper discrepancy to two pair frequencies. Both positive lower bounds are open for this ternary orbit."
+internal_evidence = "Paper proof"
+sources = [
+  "R. G. Stoneham, On absolute (j, ε)-normality in the rational fractions with applications to normal numbers, Acta Arithmetica 22 (1973), 277–286",
+  "D. H. Bailey and R. E. Crandall, Random generators and normal numbers, Experimental Mathematics 11 (2002), 527–546",
+  "D. H. Bailey and J. M. Borwein, Nonnormality of Stoneham constants, The Ramanujan Journal 29 (2012), 409–422",
+]
+links = [
+  { label = "Stoneham 1973, Acta Arithmetica 22, DOI", url = "https://doi.org/10.4064/aa-22-3-277-286" },
+  { label = "Bailey–Borwein 2012, DOI", url = "https://doi.org/10.1007/s11139-012-9417-3" },
+]
+tracker_ids = ["Bailey–Borwein 2012, Example 1 (question on α₂,₃ in base 3)"]
+formal_conjectures = ""
+status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-49"]
+bf_ids = ["BF-01", "BF-02"]
+registry_ids = ["ST-08", "ST-10", "GF-363", "GF-364", "GF-416", "GF-417"]
+barrier_ids = ["BA-41", "BA-168", "BA-192"]
+manuscripts = ["01-stoneham-polynomials-v2"]
+notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase46/w1-bc-stoneham-transfer-sol.md", "notes/phase46/w3-escalation-sol.md"]
+
+[[problem]]
+id = "EOP-02"
+title = "Radix classification of Stoneham numbers"
+domain = "stoneham"
+statement = "For coprime integers b and c, both at least 2, let α_{b,c} be the sum over n ≥ 1 of 1/(c^n · b^(c^n)). Determine the set of integer bases B ≥ 2 in which α_{b,c} is normal."
+tracker_status = "Partially classified in the literature; the complete catalogue of bases is stated as unknown by Bailey and Borwein."
+project_status = "Partially resolved"
+status_basis = "Bailey and Crandall 2002 prove that α_{b,c} is normal in its construction radix b, hence in every positive power of b. Bailey and Borwein 2012, Theorem 2, prove that it is not normal in every base B = b^p · c^q · r with positive integers p, q and r, neither b nor c dividing r, and B < b^(cp); this contains B = bc (their Corollary 1) and transfers along positive radix powers, as W1-O1 Section 2 explains."
+resolved_part = "Bailey and Crandall 2002: normality in every positive power of b. Bailey and Borwein 2012, Theorem 2: nonnormality in every base B = b^p · c^q · r with p, q, r positive, neither b nor c dividing r and B < b^(cp), in particular B = bc, and in the bases obtained from these by positive radix powers. Both hold for all coprime b and c."
+open_part = "Normality or nonnormality in every base B outside these classes, and a complete description of the set of bases in which α_{b,c} is normal."
+internal_progress = "ST-08 and ST-11 are kernel-verified normality theorems for Stoneham numbers in their construction radix over the stated parameter ranges, and ST-13 covers odd prime-power degrees at parameter two. ST-17 is a kernel-verified nonnormality theorem for polynomial images of α_{b,c} in alternate radices of the form b^a · c, with b and c not necessarily coprime, so the repository does classify some bases other than b and bc for suitable polynomial images. ST-10 is a written ternary complexity bound for α₂,₃. BC-50, BF-03, BA-49 and the product-orbits manuscript concern products and do not settle the single-generator catalogue. GF-365 gives strict upper discrepancy with a power-saving error term for the stated selected windows and radices, including α(3,5) in base 6 and α(2,3) in base 5·2ᵖ for every p ≥ 2. GF-396 distinguishes full-clearance qualitative conclusions from partial uniform components. GF-388 concerns polynomial images at degrees retained in the construction radix. These results leave normality in the displayed incomplete-clearance radices open."
+internal_evidence = "Kernel-verified"
+sources = [
+  "D. H. Bailey and R. E. Crandall, Random generators and normal numbers, Experimental Mathematics 11 (2002), 527–546",
+  "D. H. Bailey and J. M. Borwein, Nonnormality of Stoneham constants, The Ramanujan Journal 29 (2012), 409–422",
+]
+links = [
+  { label = "Bailey–Borwein 2012, DOI", url = "https://doi.org/10.1007/s11139-012-9417-3" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-49", "BC-50"]
+bf_ids = ["BF-01", "BF-02", "BF-03"]
+registry_ids = ["ST-08", "ST-10", "ST-11", "ST-13", "ST-17", "GF-365", "GF-388", "GF-396", "GF-413", "GF-414", "GF-415", "GF-418"]
+barrier_ids = ["BA-41", "BA-49", "BA-169", "BA-190", "BA-191"]
+manuscripts = ["01-stoneham-polynomials-v2", "08-stoneham-product-orbits"]
+notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-bc-stoneham-transfer-sol.md", "notes/phase46/w3-escalation-sol.md", "notes/phase46/w1-l1-lean-stoneham-sol.md"]
+
+[[problem]]
+id = "EOP-03"
+title = "Irrationality of the reciprocal factorial-minus-one series"
+domain = "irrationality"
+statement = "Is the sum over n ≥ 2 of 1/(n! − 1) irrational?"
+tracker_status = "Listed as open on the Erdős Problems site (problem 68) and as an open formal statement in the Formal Conjectures project; the Kovač–Tao paper calls it open."
+project_status = "Open"
+status_basis = "The sum starts at n = 2, as in the tracker, in Kovač and Tao 2025 and in the Formal Conjectures statement Erdos68.erdos_68. Kovač and Tao treat related Ahmes series and record this question as open; no later resolution was found. The tracker page itself was not read in Phase 45, only secondary mirrors."
+resolved_part = ""
+open_part = "Irrationality or rationality of the sum. In the factorial question of EOP-04, take b_1 = 1 and b_n = −1 for n ≥ 2. The sum over n ≥ 1 of 1/(n! + b_n) is then this sum plus the rational term 1/2, so irrationality of this sum is exactly the corresponding instance of EOP-04."
+internal_progress = "No registered result decides irrationality of this series. BC-16, GF-247 and BA-120 concern factorial structure for the series for e, a different series. GF-366 and GF-367 give exact rationality tests and a bounded carry corridor. GF-368 and GF-398 establish other factorial perturbation examples. BA-170 and BA-171 explain the prime-reset and factorial-lattice limits for the literal series. The literal every-index minus-one sum is undecided."
+internal_evidence = "Lean-supported paper proof"
+sources = [
+  "V. Kovač and T. Tao, On several irrationality problems for Ahmes series, Acta Mathematica Hungarica 175 (2025), 572–608",
+]
+links = [
+  { label = "Erdős Problems, problem 68", url = "https://www.erdosproblems.com/68" },
+  { label = "Kovač–Tao, arXiv:2406.17593", url = "https://arxiv.org/abs/2406.17593" },
+]
+tracker_ids = ["Erdős Problems #68"]
+formal_conjectures = "FormalConjectures/ErdosProblems/68.lean"
+status_checked = "2026-12-04, via arXiv listings and a Formal Conjectures mirror; erdosproblems.com page not read directly"
+bc_ids = ["BC-16"]
+bf_ids = []
+registry_ids = ["GF-247", "GF-366", "GF-367", "GF-368", "GF-374", "GF-398", "GF-423"]
+barrier_ids = ["BA-120", "BA-170", "BA-171", "BA-193"]
+manuscripts = []
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
+
+[[problem]]
+id = "EOP-04"
+title = "Factorials as an irrationality sequence"
+domain = "irrationality"
+statement = "Call an increasing sequence (a_n) of positive integers an irrationality sequence if the sum over n ≥ 1 of 1/(a_n + b_n) is irrational for every bounded sequence of integers (b_n) with b_n ≠ 0 and a_n + b_n ≠ 0 at every index n. Is 2^n an irrationality sequence? Is n! an irrationality sequence?"
+tracker_status = "Erdős Problems 264 and the Formal Conjectures predicate Erdos264.IsIrrationalitySequence use this quantifier. The case 2^n is answered negatively by Kovač and Tao; the case n! is open. Kovač and Tao distinguish variants of the question (Type 2 and Type 3 in their terminology); their Type 2 result for n! and their Type 3 construction of sequences asymptotic to n! leave the literal bounded-shift problem for n! open. Other definitions of irrationality sequence exist in the literature."
+project_status = "Partially resolved"
+status_basis = "Kovač and Tao 2025 (arXiv:2406.17593), Theorem 2.5 and Corollary 2.6, answer the case 2^n negatively by bounded positive perturbations, and exclude every increasing integer sequence with bounded ratio of consecutive terms. Their counterexample uses bounded positive shifts, so it survives the convention that also allows zero shifts. Theorem 2.7 requires F(n + 1)/F(n) → ∞ and obtains asymptotic equivalence only, not the literal factorial problem."
+resolved_part = "Kovač and Tao 2025: the sequence 2^n is not an irrationality sequence, and neither is any increasing sequence of positive integers with bounded ratios a_(n+1)/a_n."
+open_part = "Whether n! is an irrationality sequence under the stated quantifier, with bounded integer shifts b_n ≠ 0 and a_n + b_n ≠ 0 at every index. This includes EOP-03 (b_1 = 1 and b_n = −1 for n ≥ 2) and every other bounded integer perturbation of the factorials, such as b_n = 1, which gives the sum over n ≥ 1 of 1/(n! + 1). Allowing zero shifts is a separate, stronger universal variant."
+internal_progress = "GF-247 and BA-120 concern the series whose summands are 1/(n! · b^n) for n ≥ 1, with sum exp(1/b) − 1, and show that no positive partition of its rows completes the denominators in any radix b. That is a different series and a different obstruction. GF-369 decodes bounded signed factorial perturbations and proves separation. GF-368 gives an algebraically independent subfamily of admissible everywhere-shifted sums. GF-398 treats perturbations that can vanish. The universal assertion for n! remains open."
+internal_evidence = "Paper proof"
+sources = [
+  "V. Kovač and T. Tao, On several irrationality problems for Ahmes series, Acta Mathematica Hungarica 175 (2025), 572–608",
+  "P. Erdős and E. G. Straus, On the irrationality of certain Ahmes series, Journal of the Indian Mathematical Society 27 (1963)",
+]
+links = [
+  { label = "Erdős Problems, problem 264", url = "https://www.erdosproblems.com/264" },
+  { label = "Kovač–Tao, arXiv:2406.17593", url = "https://arxiv.org/abs/2406.17593" },
+]
+tracker_ids = ["Erdős Problems #264"]
+formal_conjectures = "FormalConjectures/ErdosProblems/264.lean"
+status_checked = "2026-12-04, wording aligned with the tracker quantifier and Erdos264.IsIrrationalitySequence as recorded in W1-O1 Section 4 and the Phase 45 R4 review; erdosproblems.com page not read directly by this project"
+bc_ids = []
+bf_ids = []
+registry_ids = ["GF-247", "GF-366", "GF-367", "GF-368", "GF-369", "GF-398", "GF-424"]
+barrier_ids = ["BA-120", "BA-172", "BA-194"]
+manuscripts = []
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
+
+[[problem]]
+id = "EOP-05"
+title = "Powers of 2 with only the ternary digits 0 and 1"
+domain = "power_digits"
+statement = "Are there only finitely many integers n ≥ 0 such that the base-3 expansion of 2^n uses only the digits 0 and 1? The known examples are n = 0, 2 and 8, giving 1, 4 and 256."
+tracker_status = "Listed as open on the Erdős Problems site (problem 406) and as an open formal statement in the Formal Conjectures project; also posed in Erdős–Graham and in Guy's Unsolved Problems in Number Theory. The tracker asks for finiteness. Erdős conjectured the stronger statement that there is no such n larger than 8."
+project_status = "Open"
+status_basis = "Lagarias 2009 surveys the problem as open. Saye 2022 checks that 2^n contains every ternary digit for 16 ≤ n ≤ 2 · 3^45 (about 5.9 × 10^21), a finite computation that does not decide the statement. Dimitrov and Howe 2021 prove that 0, 2 and 8 are the only exponents when the ternary expansion has at most 25 ones and no digit 2, and Han Yu's 2026 preprint claims a power saving over the classical counting exponent log_3 2 for the set. Neither leaves finiteness decided."
+resolved_part = ""
+open_part = "Finiteness of the set of such n, and the stronger conjecture of Erdős that none exists for n > 8. Saye's range is a finite measurement, not a bound for all n."
+internal_progress = "GF-370 proves exact ternary lifting and lag restrictions: there are 2^(k−1) residue classes modulo 2·3^(k−1) surviving depth k. GF-371 exhausts 0 ≤ n ≤ 100000 and finds 0, 2 and 8. BA-173 records why any fixed suffix depth leaves infinitely many candidates. Global finiteness is open."
+internal_evidence = "Finite certificate"
+sources = [
+  "J. C. Lagarias, Ternary expansions of powers of 2, Journal of the London Mathematical Society 79 (2009)",
+  "P. Erdős and R. L. Graham, Old and new problems and results in combinatorial number theory, Monographies de L'Enseignement Mathématique 28 (1980)",
+  "R. K. Guy, Unsolved Problems in Number Theory, third edition (2004), problem B33",
+  "R. Saye, arXiv:2202.13256 (2022), computation of ternary digits of powers of 2",
+  "V. Dimitrov and E. W. Howe, Powers of 3 with few nonzero bits and a conjecture of Erdős, arXiv:2105.06440 (2021)",
+  "H. Yu, arXiv:2611.35742 (2026), preprint with a counting bound for the set; cited as a claim of that preprint",
+]
+links = [
+  { label = "Erdős Problems, problem 406", url = "https://www.erdosproblems.com/406" },
+  { label = "Lagarias, Ternary expansions of powers of 2, arXiv:math/0512006", url = "https://arxiv.org/abs/math/0512006" },
+  { label = "Saye, arXiv:2202.13256", url = "https://arxiv.org/abs/2202.13256" },
+  { label = "Dimitrov–Howe, arXiv:2105.06440", url = "https://arxiv.org/abs/2105.06440" },
+  { label = "Han Yu, arXiv:2611.35742", url = "https://arxiv.org/abs/2611.35742" },
+]
+tracker_ids = ["Erdős Problems #406"]
+formal_conjectures = "FormalConjectures/ErdosProblems/406.lean"
+status_checked = "2026-12-04, via arXiv listings, a problem-page mirror and the Phase 45 R4 review; erdosproblems.com page not read directly"
+bc_ids = []
+bf_ids = []
+registry_ids = ["GF-370", "GF-371", "GF-427"]
+barrier_ids = ["BA-173", "BA-195"]
+manuscripts = []
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
+
+[[problem]]
+id = "EOP-06"
+title = "Binary normality and digit density of the Erdős–Borwein constant"
+domain = "lambert"
+statement = "Let E be the Erdős–Borwein constant, the sum over n ≥ 1 of 1/(2^n − 1), which equals the sum of d(n)/2^n with d(n) the number of divisors of n. Is E normal in base 2? Is the density of binary ones in E equal to 1/2?"
+tracker_status = "Open. E is irrational by Erdős 1948. Bailey and Crandall 2002, Theorem 5.5, show that binary normality of E is equivalent to equidistribution of an explicit sequence of fractional parts. Their term 2-dense refers to density of the doubling orbit of E, which is binary disjunctivity; that is a different property from the open one-frequency question on this card."
+project_status = "Open"
+status_basis = "Erdős 1948 proves irrationality only. No published or registered result decides binary normality or the density of ones. Binary disjunctivity (the 2-dense property of Bailey and Crandall), positive lower word frequencies and a strict upper discrepancy bound are weaker properties. A 2026 external Lean release (Sude) and a public unrefereed claim (Cult) also concern disjunctivity and positive word frequencies, which are weaker properties."
+resolved_part = ""
+open_part = "Binary simple normality (density of ones equal to 1/2) and full binary normality of E. Both digit-frequency questions on this card remain open."
+internal_progress = "GF-57 kernel-verifies binary disjunctivity of E, which is the doubling-orbit density (2-dense) property of Bailey and Crandall. GF-127 gives a written reconstruction of positive lower frequency of every fixed binary word in late windows, so each binary digit has positive lower frequency and D⁺(E; 2^s) < 1 for each fixed s. BC-37, BF-18, CC-21, BA-06 and BA-25 support the distinction between disjunctivity, positive lower word frequency and normality, and BA-06 records the sharp limits of the 16-column and correlation-order methods. W1-O1 Section 6 separates this constant from other Lambert supports. None of these decides binary normality or the density of ones. GF-375 and GF-378 limit carry and collision inferences from transport observations. GF-376 improves a bound for the separate ordinary value E(4). The normality and binary digit density questions on this card concern E(2)."
+internal_evidence = "Paper proof"
+sources = [
+  "P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66",
+  "D. H. Bailey and R. E. Crandall, Random generators and normal numbers, Experimental Mathematics 11 (2002), 527–546",
+]
+links = [
+  { label = "Bailey–Crandall 2002, DOI", url = "https://doi.org/10.1080/10586458.2002.10504704" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, repository literature audit of Phase 25 and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-37"]
+bf_ids = ["BF-18"]
+registry_ids = ["GF-127", "GF-57", "CC-21", "GF-375", "GF-376", "GF-378"]
+barrier_ids = ["BA-06", "BA-25", "BA-175", "BA-178"]
+manuscripts = ["09-erdos-borwein-note"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md"]
+
+[[problem]]
+id = "EOP-07"
+title = "Borel's conjecture on irrational algebraic numbers"
+domain = "classical_constants"
+statement = "Is every irrational algebraic real number normal in every integer base b ≥ 2? In particular, is the square root of 2 normal in base 2?"
+tracker_status = "Open since Borel 1909; no irrational algebraic number is known to be normal in any base. Borel's 1950 note asked about the decimal digits of the square root of 2; the question on this card specializes to base 2."
+project_status = "Internal analogue only"
+status_basis = "Adamczewski and Bugeaud 2007 prove that expansions of irrational algebraic numbers are not automatic, and Bailey, Borwein, Crandall and Pomerance 2004 give power-type lower bounds for the number of ones among the first N binary digits of an irrational algebraic number. Neither decides normality."
+resolved_part = ""
+open_part = "Normality of any single irrational algebraic number over the rationals in any base, including the square root of 2."
+internal_progress = "GF-101 starts from a computably presented ordered real closed field K with a uniformly computable real embedding. It selects a computable x, transcendental over K, with partial quotients in {1, 2}, such that every real element algebraic over K(x) and outside K is absolutely normal. GF-94 considers the real elements algebraic over the rationals extended by x and transcendental over the rationals. Both statements exclude the field they start from, so numbers algebraic over the rationals, including the square root of 2, are not covered; they are algebraic numbers over a transcendental base field, not over the rationals. GF-73 gives kernel-supported Pell–Ostrowski dynamics for quadratic irrationals without deciding their digits. BC-01 to BC-05 and BF-22 identify the algebraic irrationals of the roster; BA-36 and BA-48 record barriers. W1-O1 Section 6 separates Borel's historical decimal question for the square root of 2 from the valid modern base-2 specialization. GF-379 and GF-380 concern digit strings generated from polynomial phases, even when an input coefficient is algebraic. Their exact finite orders concern those generated strings. They give no digit law for the original algebraic input in Borel's conjecture."
+internal_evidence = "Paper proof"
+sources = [
+  "É. Borel, Les probabilités dénombrables et leurs applications arithmétiques, Rendiconti del Circolo Matematico di Palermo 27 (1909)",
+  "É. Borel, Sur les chiffres décimaux de la racine carrée de 2 et divers problèmes de probabilités en chaîne, Comptes Rendus de l'Académie des Sciences 230 (1950), 591–593",
+  "B. Adamczewski and Y. Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases, Annals of Mathematics 165 (2007), 547–565",
+  "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518",
+]
+links = [
+  { label = "Adamczewski–Bugeaud 2007, DOI", url = "https://doi.org/10.4007/annals.2007.165.547" },
+  { label = "Bailey–Borwein–Crandall–Pomerance 2004, DOI", url = "https://doi.org/10.5802/jtnb.457" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-01", "BC-02", "BC-03", "BC-04", "BC-05"]
+bf_ids = ["BF-22"]
+registry_ids = ["GF-101", "GF-94", "GF-73", "GF-379", "GF-380", "GF-428"]
+barrier_ids = ["BA-48", "BA-36", "BA-206"]
+manuscripts = ["16-computable-badly-approx-normality-v2", "candidate-m-polynomial-phase-v1"]
+notes = ["notes/phase31/cap-two-fields.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "papers/candidate-m-polynomial-phase-v1/README.md", "notes/phase46/w1-o-external-problems-sol.md"]
+
+[[problem]]
+id = "EOP-08"
+title = "Normality of ln 2"
+domain = "classical_constants"
+statement = "Is the natural logarithm of 2 normal in base 2? Is the density of binary ones in ln 2 equal to 1/2?"
+tracker_status = "Open; the BBP-type series for ln 2 gives a digit-extraction algorithm and a pseudorandom model, with no proof of normality."
+project_status = "Internal analogue only"
+status_basis = "Bailey and Crandall 2001, Theorem 1.1, prove that ln 2 is normal in bases 2 and 3 under their Hypothesis A, an equidistribution hypothesis that they do not prove. A conditional theorem does not change the project status. No later resolution was found."
+resolved_part = ""
+open_part = "Binary simple normality and full normality of ln 2, and the corresponding statements in every other base."
+internal_progress = "GF-216 proves, with Lean support, normality of finite heads of a decomposition of the ln 2 series into infinite rays, including ordered protected-prime heads and the native ternary heads. A head is a finite combination of whole infinite rays, not a finite Taylor truncation with a modified tail, and it is not ln 2 itself. CC-45 supplies logarithmic Lambert identities, and BA-03 and BA-26 record optimal denominator-rate and reset barriers for dyadic logarithm identities. W1-O1 Section 6 explains the missing control when results on restricted heads are transferred to the complete orbit. GF-347 through GF-356 give exact carry and guard reductions, a squared-logarithmic unwrapped lower bound, and sufficient hypotheses for balance or strict upper discrepancy. GF-397 gives results on native components and fixed packets. The full logarithm still requires a mean, transition-density or escape estimate."
+internal_evidence = "Lean-supported paper proof"
+sources = [
+  "D. H. Bailey and R. E. Crandall, On the random character of fundamental constant expansions, Experimental Mathematics 10 (2001), 175–190",
+]
+links = [
+  { label = "Bailey–Crandall 2001, DOI", url = "https://doi.org/10.1080/10586458.2001.10504441" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, repository benchmark records and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-09"]
+bf_ids = ["BF-23"]
+registry_ids = ["GF-216", "CC-45", "GF-347", "GF-348", "GF-349", "GF-350", "GF-351", "GF-352", "GF-353", "GF-354", "GF-355", "GF-356", "GF-357", "GF-397", "GF-399", "GF-400", "GF-401", "GF-402", "GF-403", "GF-406", "GF-419", "GF-420", "GF-421", "GF-429", "GF-441"]
+barrier_ids = ["BA-03", "BA-26", "BA-160", "BA-161", "BA-162", "BA-163", "BA-164", "BA-165", "BA-166", "BA-167", "BA-185", "BA-196", "BA-201", "BA-202", "BA-203", "BA-207", "BA-208", "BA-212", "BA-215"]
+manuscripts = ["05-classical-denominators-v2"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-ab-wrap-recurrence-sol.md", "notes/phase45/w1-abc-alternative-sonnet.md", "notes/phase45/w1-c-collective-carry-sol.md", "notes/phase46/s0-hexagon-preprints-audit-sol.md", "notes/phase46/w1-a-digit-recurrence-sol.md", "notes/phase46/w1-de-log-order-sol.md", "notes/phase46/w1-fg-partitions-lambert-general-sol.md"]
+
+[[problem]]
+id = "EOP-09"
+title = "Normality of π"
+domain = "classical_constants"
+statement = "Is π normal in base 10? Is it normal in base 2? Are its digits in each base equidistributed?"
+tracker_status = "Open. Bailey, Borwein, Brent and Reisi 2017 analyse a large finite initial segment of the decimal digits of π statistically and find no significant evidence of nonrandomness; that is a finite empirical test and not a proof."
+project_status = "Open"
+status_basis = "Bailey and Crandall 2001 reduce hexadecimal normality of π, through the BBP recurrence, to equidistribution of an explicit sequence, a hypothesis they do not prove; binary normality is equivalent to hexadecimal normality because 16 is a power of 2. No unconditional result for any base was found."
+resolved_part = ""
+open_part = "Simple normality and normality of π in every integer base."
+internal_progress = "GF-130 certifies three concrete decimal prefix disagreements between BBP and Machin expansions, with sevens at positions 15986, 24933 and 60483; these crossings are its finite component and are a finite certificate that exhibits a disagreement mechanism. Its separate agreement control concerns comparison phases and not π itself. BA-88 and BA-123 record representation limits for first-order hexadecimal and doubling-block representations. BC-08 and BF-24 identify π and the BBP family, and BF-23 is adjacent logarithm work. W1-O1 Section 6 and the classical-denominators manuscript keep simple and full normality open. No repository result bears on asymptotic digit frequencies of π. GF-361 is the finite joint Machin and BBP certificate for 23 binary fractional places. GF-360 and GF-362 supply the enclosure and transition mechanisms. No asymptotic digit distribution of π follows."
+internal_evidence = "Finite certificate"
+sources = [
+  "D. H. Bailey and R. E. Crandall, On the random character of fundamental constant expansions, Experimental Mathematics 10 (2001), 175–190",
+  "D. H. Bailey, J. M. Borwein, R. P. Brent and M. Reisi, Reproducibility in computational science: a case study: randomness of the digits of pi, Experimental Mathematics 26 (2017), 298–305",
+]
+links = [
+  { label = "Bailey–Crandall 2001, DOI", url = "https://doi.org/10.1080/10586458.2001.10504441" },
+  { label = "Bailey–Borwein–Brent–Reisi 2017, DOI", url = "https://doi.org/10.1080/10586458.2016.1163755" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, repository benchmark records and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-08"]
+bf_ids = ["BF-23", "BF-24"]
+registry_ids = ["GF-130", "GF-360", "GF-361", "GF-362", "GF-403", "GF-406", "GF-421", "GF-441"]
+barrier_ids = ["BA-88", "BA-123", "BA-167", "BA-185", "BA-203", "BA-208", "BA-212", "BA-215"]
+manuscripts = ["05-classical-denominators-v2"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-de-order-classical-sol.md", "notes/phase46/w1-a-digit-recurrence-sol.md", "notes/phase46/s0-hexagon-preprints-audit-sol.md"]
+
+[[problem]]
+id = "EOP-10"
+title = "Normality of e"
+domain = "classical_constants"
+statement = "Is e normal in base 10? Is it normal in base 2? Are its digits in each base equidistributed?"
+tracker_status = "Open; its factorial series gives exact digit-extraction structure and no proof of normality."
+project_status = "Internal analogue only"
+status_basis = "Adamczewski 2010 gives the first lower bound for the subword complexity of the expansion of e in an integer base, which is far from normality. Bailey and Crandall 2001 study the random character of expansions of fundamental constants including e, and their conditional theorem concerns π and ln 2 only; it is not extended to e. No unconditional digit-frequency result for e in any base was found."
+resolved_part = ""
+open_part = "Simple normality and normality of e in every integer base."
+internal_progress = "GF-110 proves that factorial carries preserve Shannon and collision information rates between the rational factorial-stage string and the canonical digit string of e. GF-121 gives logarithmic lower counts of mixed pairs in the actual factorial source and a common-lift obstruction. Neither gives a positive information rate or any digit frequency of e. BC-16, BC-17 and BC-18 name e, 1/e and e², and BA-56, BA-61 and BA-87 record the corresponding carry, lift and denominator limits. W1-O1 distinguishes the factorial source from the perturbed factorial sums. GF-362 identifies the equal Padé and continued-fraction centers in the stated e and reciprocal e schedules. GF-366 and GF-369 use the unshifted exponential tail as a reference for shifted factorial sums. These analogues give no asymptotic radix digit frequency of e."
+internal_evidence = "Lean-supported paper proof"
+sources = [
+  "B. Adamczewski, On the expansion of some exponential periods in an integer base, Mathematische Annalen 346 (2010), 107–116",
+  "D. H. Bailey and R. E. Crandall, On the random character of fundamental constant expansions, Experimental Mathematics 10 (2001), 175–190",
+]
+links = [
+  { label = "Adamczewski, exponential periods, arXiv:1205.0961", url = "https://arxiv.org/abs/1205.0961" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, repository benchmark records and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-16", "BC-17", "BC-18"]
+bf_ids = []
+registry_ids = ["GF-110", "GF-121", "GF-360", "GF-362", "GF-366", "GF-369", "GF-403", "GF-406", "GF-421"]
+barrier_ids = ["BA-56", "BA-61", "BA-87", "BA-172", "BA-185", "BA-203", "BA-208", "BA-212"]
+manuscripts = ["05-classical-denominators-v2"]
+notes = ["notes/phase32/factorial-information.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-de-order-classical-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase46/w1-a-digit-recurrence-sol.md", "notes/phase46/w1-de-log-order-sol.md"]
+
+[[problem]]
+id = "EOP-11"
+title = "Explicit normal numbers with bounded partial quotients"
+domain = "continued_fractions"
+statement = "Are there normal numbers whose continued fraction partial quotients are bounded? Can one name an explicit normal number of bounded type, in any base?"
+tracker_status = "The existence question posed by Montgomery is settled by the literature; the explicit-construction question was open in Queffélec's 2006 survey."
+project_status = "Partially resolved"
+status_basis = "Kaufman 1980, as stated in Section 4 of Queffélec 2006, applies to partial-quotient bounds at least 3. Baker's deduction from it answers Montgomery's existence question, and Queffélec and Ramaré 2003 give the alphabet {1, 2}. Polynomial Fourier decay gives normality in each fixed integer base by the cited metric criterion, and a countable intersection gives absolute normality."
+resolved_part = "Existence of absolutely normal numbers whose partial quotients take only the values 1 and 2, by non-constructive measure arguments: Kaufman 1980 for bounds at least 3, Queffélec and Ramaré 2003 for the alphabet {1, 2}."
+open_part = "A clearly specified named example or closed formula of bounded type proved normal in some base. If explicit means computable, the repository already supplies such numbers, as its progress below states. Proving one specific quadratic irrational normal would supply a named example, whereas the universal assertion about all quadratic irrationals in EOP-07 is stronger."
+internal_progress = "GF-101 gives a computable cap-two generator: an algorithm that selects a computable x with partial quotients in {1, 2} over a computably presented real closed field and yields a computable field tower. Arbitrary elements of that field need not have continued fractions with partial quotients at most 2. GF-46 gives a computable construction at a larger bound, and GF-126 gives a quantitative joint discrepancy result for eligible tuples in the tower. GF-262, BA-17 and BA-32 give related Fourier decay or barrier evidence. BC-01 and BC-04 are candidate named examples, BF-22 is the direct family and BF-25 is adjacent synthetic work. These are algorithmic selections, not named constants, and the existence part is already in the literature. The Track P priority audit distinguishes a computable relative cap-two generator from a named bounded-type constant and from statements of human priority."
+internal_evidence = "Paper proof"
+sources = [
+  "R. Kaufman, Continued fractions and Fourier transforms, Mathematika 27 (1980)",
+  "M. Queffélec and O. Ramaré, Analyse de Fourier des fractions continues à quotients restreints, L'Enseignement Mathématique 49 (2003)",
+  "M. Queffélec, Old and new results on normality, IMS Lecture Notes Monograph Series 48 (2006), arXiv:math/0608249",
+  "H. L. Montgomery, Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis, CBMS Regional Conference Series 84 (1994)",
+]
+links = [
+  { label = "Kaufman 1980, DOI", url = "https://doi.org/10.1112/S0025579300010147" },
+  { label = "Queffélec, Old and new results on normality, arXiv:math/0608249", url = "https://arxiv.org/abs/math/0608249" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, via arXiv listings and the Phase 45 R4 review; primary papers not re-read in this phase"
+bc_ids = ["BC-01", "BC-04"]
+bf_ids = ["BF-22", "BF-25"]
+registry_ids = ["GF-46", "GF-101", "GF-126", "GF-262", "GF-436"]
+barrier_ids = ["BA-17", "BA-32"]
+manuscripts = ["16-computable-badly-approx-normality-v2"]
+notes = ["notes/phase31/cap-two-fields.md", "notes/phase25/nonlinear-and-badly-approx.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md", "notes/phase46/w1-fg-partitions-lambert-general-sol.md"]
+
+[[problem]]
+id = "EOP-12"
+title = "Digit laws of the reciprocal Fermat constant and divisibility-chain Lambert series"
+domain = "lambert"
+statement = "Let F be the sum over n ≥ 0 of 1/(2^(2^n) + 1), the reciprocal Fermat constant. Is F normal in base 2? What are its binary digit frequencies and its exact binary discrepancy? The same question for the Lambert sums of 1/(b^(a_j) − 1) over a divisibility chain in radix b, where b ≥ 2, a_1 ≥ 2 and each a_(j+1)/a_j is an integer at least 2."
+tracker_status = "F is irrational by Golomb 1963, who also gives the classical Fermat–Lambert transform. The September 2026 Sude release v1.0.0 supplies public Lean evidence for binary disjunctivity and nonnormality of F. No published classification of the exact limiting digit laws of F is known to this project."
+project_status = "Partially resolved"
+status_basis = "Golomb 1963 proves irrationality of F. The Sude release v1.0.0 of 8 September 2026, pinned to the commit linked on this card, proves binary disjunctivity, positive lower frequency of every word and nonnormality of F. W1-HJ compared its pinned PDF and Lean source with GF-298 and found overlap in the geometric suffix congruence, positive lower word frequencies and qualitative nonnormality, without the limiting word laws or the discrepancy description (W1-HJ Section 4). This project did not rerun the external Lean package, and independent human priority review is outstanding. The repository results below carry their own evidence labels, which are not independent human peer review."
+resolved_part = "Golomb 1963 (irrationality and the Fermat–Lambert transform) and the Sude release of 2026 (binary disjunctivity and nonnormality of F, public Lean evidence not rerun here). In the repository record: GF-298 gives a written proof that F is simply nonnormal in base 2 with ones frequency approximately 0.46298925356543373 and the exact limiting word laws of the reflected Fermat orbit, and GF-342 gives exact word frequencies and nonnormality in the defining radix b for every strict divisibility chain, at the Lean-supported paper proof level."
+open_part = "The exact binary discrepancy beyond the finite enclosure of GF-343, in closed form and with the locations of its exact extremizers; rationality or irrationality of the ones frequency; and the digit laws of Lambert sums whose support is not a divisibility chain with integer quotients at least 2. Independent confirmation and priority review belong in provenance, not in the mathematical open part."
+internal_progress = "GF-298 is a written proof, GF-342 combines a kernel-verified reflection with a written deduction, and GF-343 is a finite rational enclosure of the limiting discrepancy, near 0.2118066834, justified by a separate written grid and tail bound. BA-152 is a direct barrier, BF-15 is adjacent, and BF-27 describes Mahler partition reciprocals. W1-O1 Section 6 distinguishes these results from the factorial denominators in EOP-03 and EOP-04. GF-384 verifies the greedy reflection and the simple-nonnormality cases b ≥ 3 or first period at least 3. GF-385 adds the written binary first-period-two case, exact word counts and discrepancy convergence. GF-387 replays the 27-digit enclosure. GF-373 is a factorial-period Lambert specialization. The exact extremizers and the other questions in the open part remain. Candidate L v2 is the direct updated draft; the earlier draft remains linked for provenance."
+internal_evidence = "Lean-supported paper proof"
+sources = [
+  "S. W. Golomb, On the sum of the reciprocals of the Fermat numbers and related irrationalities, Canadian Journal of Mathematics 15 (1963)",
+  "Captain Sude, reciprocal-Fermat-constant-Nonnormal, release v1.0.0 (8 September 2026), PDF and Lean 4 source",
+]
+links = [
+  { label = "Golomb 1963, DOI", url = "https://doi.org/10.4153/CJM-1963-051-0" },
+  { label = "Sude release v1.0.0 (September 2026)", url = "https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal/releases/tag/v1.0.0" },
+  { label = "Sude source pinned at the release commit", url = "https://github.com/CaptainSude/reciprocal-Fermat-constant-Nonnormal/tree/334679abee4f13d0b9e3761e221fc0df60b3fd62" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, repository registry, the pinned Sude release as compared in W1-HJ and the Phase 45 R4 review; the external Lean package was not rerun by this project"
+bc_ids = []
+bf_ids = ["BF-15", "BF-27"]
+registry_ids = ["GF-298", "GF-342", "GF-343", "GF-373", "GF-384", "GF-385", "GF-387", "GF-426", "GF-432"]
+barrier_ids = ["BA-152", "BA-204"]
+manuscripts = ["candidate-l-reciprocal-fermat-v1", "candidate-l-divisibility-chain-v2"]
+notes = ["notes/phase44/w1-wildcard-sonnet.md", "notes/phase43/w1-wildcard-sonnet.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase45/w1-o1-open-problems-sol.md", "papers/candidate-l-divisibility-chain-v2/README.md", "notes/phase45/w1-p-manuscripts-priority-sonnet.md", "notes/phase46/s0-audit-phase45-sol.md", "notes/phase46/w1-fg-partitions-lambert-general-sol.md", "notes/phase46/w1-l2-lean-consolidation-sol.md", "notes/phase46/w1-o-external-problems-sol.md"]
+
+[[problem]]
+id = "EOP-13"
+title = "Mahler's question on algebraic numbers in the middle-thirds Cantor set"
+domain = "digit_occurrence"
+statement = "Let C be the middle-thirds Cantor set, the set of real numbers in [0, 1] that have a base-3 expansion using only the digits 0 and 2. Does C contain an irrational algebraic number? Equivalently: is there an irrational algebraic real number whose base-3 expansion uses only the digits 0 and 2?"
+tracker_status = "Posed as a question by Mahler in Some suggestions for further research (1984), Section 2, pages 102–103. No answer is known to this project. The question concerns algebraic numbers in a fractal set and is kept distinct from the normality and transcendence problems for named constants."
+project_status = "Open"
+status_basis = "Mahler 1984 asks the question. Adamczewski and Bugeaud 2007, Theorem 1, prove that the base-b expansion of an irrational algebraic number has complexity p(n)/n tending to infinity for every integer base, which excludes the automatic elements of C but not every expansion with digits in the set 0 and 2. No theorem in the literature found in Phase 46 decides the question in either direction."
+resolved_part = ""
+open_part = "Existence or nonexistence of an irrational algebraic number in C."
+internal_progress = "An elementary reduction, written in the Phase 46 W1-P2 note and not registered as a result. If an irrational algebraic number a has only finitely many digits 1 in its base-3 expansion, choose m after the last 1 and put y = 3^m a − ⌊3^m a⌋. Then y is an irrational algebraic number in (0, 1) whose base-3 digits all lie in the set 0 and 2, so y lies in C. Conversely an irrational algebraic element of C has a unique ternary expansion, because only ternary fractions have two, and that expansion has no digit 1. The exceptional endpoints, including 1/3 = 0.1 = 0.0222… and 1 = 0.2222… in base 3, are rational. Both directions keep the premise irrational algebraic. So Mahler's question is the digit-1, base-3 case of EOP-14 with opposite polarity: an affirmative answer to this question gives a counterexample to the universal digit statement of EOP-14. The specialization to a fixed number such as the square root of 2 is narrower. No registered result decides it. BC-01 is a specific algebraic candidate and BF-22 collects the algebraic irrationals of the benchmark. The Phase 45 results for numbers algebraic over a transcendental field do not apply, because every number algebraic over the rationals lies in the starting field."
+internal_evidence = "Open"
+sources = [
+  "K. Mahler, Some suggestions for further research, Bulletin of the Australian Mathematical Society 29 (1984), 101–108",
+  "B. Adamczewski and Y. Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases, Annals of Mathematics 165 (2007), 547–565",
+]
+links = [
+  { label = "Mahler 1984, DOI", url = "https://doi.org/10.1017/S0004972700021316" },
+  { label = "Adamczewski–Bugeaud 2007, DOI", url = "https://doi.org/10.4007/annals.2007.165.547" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, web search of the publisher record and bibliographic listings, and the Phase 46 R2 review, which located the question in Section 2, pages 102–103 of the note. An earlier scan read in Phase 46 was partly garbled, so the formulation above is the standard statement of the question and not a quotation"
+bc_ids = ["BC-01"]
+bf_ids = ["BF-22"]
+registry_ids = ["GF-410", "GF-428"]
+barrier_ids = ["BA-186", "BA-205", "BA-206"]
+manuscripts = []
+notes = ["notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md", "notes/phase46/w3-escalation-sol.md"]
+
+[[problem]]
+id = "EOP-14"
+title = "Weak Borel digit-occurrence problem for algebraic irrationals"
+domain = "digit_occurrence"
+statement = "Let b ≥ 3 be an integer base and α an irrational real algebraic number. Does every digit 0, 1, …, b − 1 occur infinitely often in the base-b expansion of α? In particular, does each of the digits 0, 1 and 2 occur infinitely often in the ternary expansion of the square root of 2?"
+tracker_status = "Not a named tracker entry. It is a weak consequence of Borel's conjecture that every irrational algebraic number is normal (EOP-07), obtained by weakening normality to a universal statement about occurrence. It is open for every single digit of every specific irrational algebraic number in every base b ≥ 3, as far as this project knows."
+project_status = "Open"
+status_basis = "Borel 1950 and Adamczewski and Bugeaud 2007 concern the full normality problem and the complexity of algebraic expansions; neither decides whether a prescribed digit of a base b ≥ 3 occurs infinitely often. The 1950 note, pages 591–593, is historical context for the decimal question: page 591 proposes one tenth limiting frequencies for the ten decimal digits of the square root of 2, with π and other irrational examples also mentioned, and pages 592–593 discuss a finite experiment and the broader question of random-like laws. The present problem is a modern universal weakening of normality and not Borel's own statement. What is elementary is only that at least two distinct digits occur infinitely often in the expansion of any irrational number, and that for b = 2 both digits do. Neither fact decides the problem for b ≥ 3, and the binary case is excluded from the statement for that reason."
+resolved_part = ""
+open_part = "Infinite occurrence of every digit, or of any single prescribed digit, in the base-b expansion of any irrational algebraic number when b ≥ 3, including the square root of 2 in base 3. A counterexample would be an irrational algebraic number whose expansion in some base b ≥ 3 omits a digit from some point on. With EOP-13 this case is the missing-digit case for the digit 1 in base 3."
+internal_progress = "No registered result decides any case. The occurrence benchmark registry records the square root of 2 in bases 2, 3 and 10 with their exact scopes: the binary row rests on irrationality, on Bailey, Borwein, Crandall and Pomerance 2004 for the count and on Ridout 1957 for the waiting time, and the ternary and decimal rows are open. GF-101 and GF-94 concern numbers algebraic over a transcendental field and do not apply to numbers algebraic over the rationals. BA-36 and BA-48 record barriers for the normality problem of EOP-07. The distinction from EOP-07 is strict: the present problem asks for no frequency at all, and an affirmative answer to EOP-13 would be a counterexample to its digit-1, base-3 case."
+internal_evidence = "Open"
+sources = [
+  "É. Borel, Sur les chiffres décimaux de la racine carrée de 2 et divers problèmes de probabilités en chaîne, Comptes Rendus de l'Académie des Sciences 230 (1950), 591–593",
+  "B. Adamczewski and Y. Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases, Annals of Mathematics 165 (2007), 547–565",
+  "D. H. Bailey, J. M. Borwein, R. E. Crandall and C. Pomerance, On the binary expansions of algebraic numbers, Journal de Théorie des Nombres de Bordeaux 16 (2004), 487–518",
+]
+links = [
+  { label = "Adamczewski–Bugeaud 2007, DOI", url = "https://doi.org/10.4007/annals.2007.165.547" },
+  { label = "Bailey–Borwein–Crandall–Pomerance 2004, DOI", url = "https://doi.org/10.5802/jtnb.457" },
+]
+tracker_ids = []
+formal_conjectures = ""
+status_checked = "2026-12-04, literature search, the Phase 45 R4 review of the related entry EOP-07 and the Phase 46 R2 review, which read the 1950 note at pages 591–593; the other primary papers were not re-read in this phase"
+bc_ids = ["BC-01", "BC-02", "BC-03", "BC-04", "BC-05"]
+bf_ids = ["BF-22"]
+registry_ids = ["GF-94", "GF-101", "GF-428"]
+barrier_ids = ["BA-36", "BA-48", "BA-185", "BA-206"]
+manuscripts = []
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-a-alternative-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md"]
+
+[[problem]]
+id = "EOP-15"
+title = "Irrationality of the sum of 1/(2^n − 1) over an infinite set of exponents"
+domain = "irrationality"
+statement = "Let A be an infinite set of positive integers. Is the sum over n in A of 1/(2^n − 1) irrational?"
+tracker_status = "Listed as Erdős Problems #257 for every infinite set A, with a Formal Conjectures statement. The live tracker page, read in the Phase 46 R2 review of 2026-12-04, confirms the statement and reports the prime and prime-power cases as settled. The formal catalogue marks both the full-support case and the general reciprocal-summable case research solved with external proof links, and keeps the general conjecture research open. Its use of the natural numbers is equivalent to the positive-exponent statement, because Lean's real 1/0 term contributes zero."
+project_status = "Partially resolved"
+status_basis = "Erdős 1948, page 63, proves irrationality for A equal to the set of all positive integers, where the sum is the Lambert series of the divisor function. Erdős, in a paper in the Mathematics Student, page 222, proves the case of pairwise coprime A with convergent sum of 1/n and states the removal of coprimality without details. Tao and Teräväinen, arXiv:2512.01739 version 2, Theorem 1.3, prove the prime case, which the tracker lists separately as #69, and leave the details of the prime-power modification to the reader. Borwein 1991, Theorem 4, and Borwein 1992, Theorem 1, give irrationality for sums with a fixed rational shift, which settles proper infinite supports such as the arithmetic progressions a + dn. The repository proves irrationality for the divisibility-chain subfamily, in a written proof from the GF-342 denominator identity. The general infinite-set question is undecided in every source examined."
+resolved_part = "Erdős 1948, page 63: irrationality of the sum when A is the set of all positive integers. Erdős, Mathematics Student paper, page 222: the case of pairwise coprime A with convergent sum of 1/n, with the removal of coprimality stated without details. Tao and Teräväinen 2025, version 2, Theorem 1.3: the prime case; the prime-power modification is left to the reader in that preprint, and the live tracker reports it as settled. Borwein 1991 and 1992: fixed rational shifts. For A = a + dn with n ≥ 1, write a = a0 + dm with 0 ≤ a0 < d, take q = 2^d and factor out 2^a0. Starting the progression at a different index changes the sum by a finite rational correction. The 1991 author scan states a single constant shift whose sign in Theorem 4 differs from the one in the statement, and the 1992 paper, Theorem 1, covers fixed rational shifts independently, so either gives a proper-support case. In the repository record, W1-O1 Section 6 gives a written proof of irrationality when A is a strict divisibility chain a_1 < a_2 < … with a_1 ≥ 2 and a_(j+1)/a_j an integer at least 2, using the denominator identity of GF-342. The Tao and Teräväinen result is external input, unrefereed, and is not credited to the repository."
+open_part = "Irrationality for an arbitrary infinite set A, in particular for sparse sets without divisibility structure and for restricted supports beyond what the cited sources prove. The divisibility-chain proof and the digit laws of GF-384 and GF-385 do not extend to other sets."
+internal_progress = "GF-342 gives the reflected prefix and the denominator structure of divisibility-chain Lambert sums, with exact word frequencies in the defining radix. GF-384 and GF-385 give kernel-verified and written simple-nonnormality and word-law results for strict chains, with radix 2 as a special case of b ≥ 2. The irrationality of the chain sums follows from the integrality of the scaled partial sums and a tail bound, a Paper proof with no first-in-literature claim, because chains lie in the reciprocal-summable sparse setting. In detail, the integer 2^(a_k) − 1 clears the entire prefix of the sum, and the strictly positive scaled tail is at most 2/(2^(a_k) + 1) and tends to zero, which contradicts a fixed rational denominator. The Phase 46 R2 review checked this argument. BC-37 is the case of A equal to all positive integers. W1-O1 Section 6 distinguishes the subclass from the factorial denominators of EOP-03 and EOP-04."
+internal_evidence = "Paper proof"
+sources = [
+  "P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66",
+  "P. Erdős, a paper on the irrationality of certain series in The Mathematics Student, listed under 1969 in the Erdős bibliography, page 222, as cited in the Phase 46 R2 review; its volume and exact title were not independently confirmed",
+  "P. Erdős and R. L. Graham, Old and new problems and results in combinatorial number theory, Monographies de L'Enseignement Mathématique 28 (1980)",
+  "P. B. Borwein, On the irrationality of Σ(1/(q^n + r)), Journal of Number Theory 37 (1991), 253–259",
+  "P. B. Borwein, On the irrationality of certain series, Mathematical Proceedings of the Cambridge Philosophical Society 112 (1992), 141–146",
+  "T. Tao and J. Teräväinen, Quantitative correlations and some problems on prime factors of consecutive integers, arXiv:2512.01739 version 2 (2025), Theorem 1.3; unrefereed",
+]
+links = [
+  { label = "Erdős Problems, problem 257", url = "https://www.erdosproblems.com/257" },
+  { label = "Formal Conjectures statement for problem 257", url = "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/257.lean" },
+  { label = "Tao–Teräväinen, arXiv:2512.01739 version 2", url = "https://arxiv.org/abs/2512.01739v2" },
+]
+tracker_ids = ["Erdős Problems #257"]
+formal_conjectures = "FormalConjectures/ErdosProblems/257.lean"
+status_checked = "2026-12-04, the Phase 46 R2 review of the live tracker page, the Formal Conjectures source, the Erdős 1948 and Mathematics Student texts, the Borwein 1991 and 1992 papers and Tao and Teräväinen version 2, with the Borwein titles and page ranges and the Tao and Teräväinen version and Theorem 1.3 rechecked in the repair pass; the attribution of the problem to Erdős and Graham follows the Kovač–Tao discussion"
+bc_ids = ["BC-37"]
+bf_ids = ["BF-15", "BF-18"]
+registry_ids = ["GF-342", "GF-384", "GF-385", "GF-425", "GF-426"]
+barrier_ids = ["BA-204"]
+manuscripts = ["candidate-l-divisibility-chain-v2"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md", "notes/phase46/s0-audit-phase45-sol.md"]

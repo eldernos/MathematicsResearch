@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\hypersetup{pdftitle={Sharp Multiplier Bounds for Recurrent Digit Blocks of Irrational Multiples in Every Integer Base},
+  pdfauthor={Christopher Anderson},
+  pdfsubject={digits of multiples of irrational numbers, Mahler, Berend--Boshernitzan, Farey sequences, Lean 4}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\evidence}[1]{{\upshape\textsc{#1}}}
+\newcommand{\lean}[1]{{\upshape\path{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Mopt}{M_{\mathrm{opt}}}
+\newcommand{\Mfar}{M_{\mathrm{Farey}}^{\mathrm{irr}}}
+\newcommand{\fp}[1]{\{#1\}}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp Multiplier Bounds for Recurrent\\
+Digit Blocks of Irrational Multiples\\
+in Every Integer Base\par}
+\vspace{6pt}
+{\large Farey trapping, a Lean-verified cap $b^{L+1}-b-1$, and a matching ping-pong construction\par}
+\vspace{8pt}
+{\large Christopher Anderson\par}
+{\small Independent Researcher\par}
+\vspace{0.3em}
+{\small Version 1.0 \enspace$\cdot$\enspace 8 December 2026 \enspace$\cdot$\enspace Unreleased candidate\par}
+{\footnotesize Corrections and comments: \url{https://github.com/eldernos/MathematicsResearch/issues}\par}
+{\footnotesize \copyright\ 2026 Christopher Anderson. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\end{center}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small\textbf{Status notice.} This is an \emph{unregistered internal working draft}. It has had zero external submissions, no independent human peer review, and no complete primary-text library check of the priority question (Section~\ref{sec:lit}). Cross-model review is not independent human peer review. No benchmark status of the repository changes because of this note.}}
+\end{center}
+
+\begin{abstract}
+For an integer $b\ge2$ and $L\ge1$ let $\Mopt(b,L)$ be the least $M$ such that for every irrational $x$ and every base-$b$ word $w$ of length $L$ some multiplier $1\le m\le M$ makes $w$ occur infinitely often in the expansion of $mx$. Mahler proved $\Mopt(b,L)<b^{2L+1}$, Berend and Boshernitzan improved this to $<2b^{L+1}$ and asked whether $\Mopt(b,L)<b^{L+1}$ in general. We prove $\Mopt(b,L)\le b^{L+1}-b-1$ for every $b\ge2$ and $L\ge1$ (a Lean~4 kernel theorem, with equality at $(b,L)=(2,1)$), and $\Mopt(b,L)/b^{L+1}\to1$ as $L\to\infty$ for every fixed $b\ge2$, including primes and prime powers $b=p^e$, where the previous lower bounds had only the coefficient $1/p$. The upper bound comes from an exact three-gap description of $\{my\}$ on Farey intervals and a deterministic trapping of the shifts that fail; for $b=2$ the trapping cap $2Q-2$ is shown to be exactly the least one. The lower bound is a two-orbit ``ping-pong'' Cantor construction using odd primes dividing $b^2+1$ and $b^4+1$ and elementary Hensel lifting. We also record the exact binary values $\Mopt(2,L)$ for $L\le6$ (with $\Mopt(2,6)=89$) and the exact multiplier for the word $0^L$ through $L=8$ as finite computations.
+\end{abstract}
+
+\section{Results and scope}\label{sec:results}
+\paragraph{Notation.} Fix an integer base $b\ge2$ and write $\fp{y}=y-\lfloor y\rfloor$, $T_b(y)=\fp{by}$ on $\T=\R/\Z$. For $Q=b^L$ and $y\in\R$, the base-$b$ word of length $L$ \emph{occurs at place} $n\ge0$ of $y$ if $\lfloor Q\fp{b^ny}\rfloor=w$, where $w\in\{0,\dots,Q-1\}$ is the integer value of the word; for irrational $y$ this is the usual statement about the (unique) expansion of $y$ after the point. Let
+\begin{multline*}
+ \Mopt(b,L)=\min\bigl\{M\ge1:\ \forall x\notin\Q\ \forall w<b^L\ \exists\,1\le m\le M\\
+ \text{with $w$ occurring at infinitely many places of $mx$}\bigr\}.
+\end{multline*}
+This is $M(g,k)$ of Berend--Boshernitzan \cite{BerendBoshernitzan1994} and $M(b,n)$ of Bugeaud \cite[Definition~8.12]{Bugeaud2012}; finiteness is due to Mahler \cite{Mahler1973}. The \emph{quantifier order} matters and is used throughout: upper bounds are of the form ``$\forall(x,w)\ \exists m\le M$''; lower bounds are of the form ``$\exists(x,w)\ \forall m\le M$, $w$ occurs only finitely often in $mx$''. We write $\Mopt(b,L,w)$ when $w$ is fixed and the maximum over $x$ is taken.
+
+Evidence labels follow the repository convention: \evidence{Kernel-verified}, \evidence{Lean-supported paper proof}, \evidence{Paper proof}, \evidence{Finite certificate}, \evidence{Conditional}, \evidence{External input} and \evidence{Open}. A Lean declaration is cited only for what its statement says.
+
+\begin{mainthm}[Sharp all-base cap]\label{thm:A}
+For every integer $b\ge2$, every $L\ge1$, every word value $w<b^L$ and every irrational $x$ there is an integer $m$ with
+\[
+ 1\le m\le b^{L+1}-b-1
+\]
+such that $w$ occurs at infinitely many places of $mx$. Hence $\Mopt(b,L)\le b^{L+1}-b-1<b^{L+1}$, with equality at $(b,L)=(2,1)$.
+\end{mainthm}
+\noindent(\evidence{Kernel-verified}, zero external inputs.) The declaration \lean{NormalityChecker.Phase56ClassicalRecurrence.exists_mul_word_recurrent_farey_sharp} has the signature
+{\small
+\begin{verbatim}
+ theorem exists_mul_word_recurrent_farey_sharp {b L w : N} (hb : 2 <= b)
+   (hL : 1 <= L) (hw : w < b ^ L) {x : R} (hx : Irrational x) :
+   exists m : N, 0 < m /\ m <= b * b ^ L - b - 1 /\ m < b ^ (L + 1) /\
+     (exists-frequently n in atTop, wordAt b L ((m : R) * x) n = w)
+\end{verbatim}}
+\noindent (ASCII transcription of the Lean source; \texttt{N} and \texttt{R} stand for $\mathbb N$ and $\mathbb R$, and ``exists-frequently'' for the filter statement \texttt{$\exists$\textsuperscript{f} n in atTop}), where \lean{wordAt b L y n} is \lean{floor(b^L * Int.fract(b^n * y))} in the module \lean{NormalityChecker.SimpleNormalityKernel}. The auxiliary \lean{NormalityChecker.Phase56ClassicalRecurrence.wordAt_base_mul} states that \lean{wordAt b L (b*m*x) n} equals \lean{wordAt b L (m*x) (n+1)}. The paper proof of Section~\ref{sec:farey} is included for readability; the kernel theorem is the authoritative statement.
+
+\begin{mainthm}[Asymptotics in every base]\label{thm:B}
+For every integer $b\ge2$,
+\[
+ \lim_{L\to\infty}\frac{\Mopt(b,L)}{b^{L+1}}=1 .
+\]
+More precisely, let $s_1,s_2\ge3$ be coprime integers prime to $b$ with $-1\in\langle b\rangle\pmod{s_i}$ ($i=1,2$), let $r_i$ be the integer with $b^{r_i-1}<s_i<b^{r_i}$, and let $L>\max(r_1,r_2)$, $q_i=s_ib^{L-r_i+1}$. Then there are uncountably many irrational $x$ such that for every $1\le m<\min(q_1-(b-1)s_2,\,q_2-(b-1)s_1)$ the word $0^L$ never occurs, at any place, in the expansion of $mx$ (and, applying the construction to $1-x$, the word $(b-1)^L$ likewise); in particular $\Mopt(b,L)\ge\min(q_1-(b-1)s_2,\ q_2-(b-1)s_1)$.
+\end{mainthm}
+\noindent(\evidence{Paper proof}, Section~\ref{sec:lower}, zero external inputs; the explicit instances of Table~\ref{tab:eff} also carry a \evidence{Finite certificate}.)
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$b$ & $(s_1,s_2)$ & $L\ge$ & lower bound for $\Mopt(b,L)$ & value at first $L$\\\midrule
+2 & $(3,5)$ & 4 & $\tfrac54\,2^L-3$ & $17$\\
+2 & $(27,29)$ & 6 & $\tfrac{27}{16}\,2^L-29$ & $79$\\
+2 & $(59,61)$ & 7 & $\tfrac{59}{32}\,2^L-61$ & $175$\\
+2 & $(1019,1021)$ & 11 & $\tfrac{1019}{512}\,2^L-1021$ & $3055$\\
+3 & $(7,25)$ & 4 & $\tfrac73\,3^L-50$ & $139$\\
+3 & $(25,79)$ & 5 & $\tfrac{25}{9}\,3^L-158$ & $517$\\
+4 & $(13,61)$ & 4 & $\tfrac{13}{4}\,4^L-183$ & $649$\\
+5 & $(17,23)$ & 3 & $\tfrac{17}{5}\,5^L-92$ & $333$\\\bottomrule
+\end{tabular}
+\caption{Explicit instances of Theorem~\ref{thm:B}. The minimum in the theorem is attained by $q_2-(b-1)s_1$ in the first row $(3,5)$ and by $q_1-(b-1)s_2$ in the remaining seven rows; the first row is exact, $\Mopt(2,4)=17$ (Theorem~\ref{thm:D}).}\label{tab:eff}
+\end{table}
+
+For $b$ not a prime power the asymptotic lower bound is due to Berend and Boshernitzan (their Theorem~3.2), and for $b=p^e$, $e\ge2$, their Theorem~3.1 gives $\Mopt(b,L)\ge p^{e-1}(b^L-1)\sim b^{L+1}/p$; for prime $b$ only $b^L-1$ (and, for $L=1$, $\tfrac32(b-1)$ for odd $b\ge5$) was available. Theorem~\ref{thm:B} treats all bases uniformly.
+
+\begin{mainthm}[Exact binary trapping threshold]\label{thm:C}
+For $b\ge2$ and $Q\ge2$ the cap $M=bQ-b$ is \emph{trapping} for $(b,Q)$ in the sense of Definition~\ref{def:trap}. For $b=2$ and every $Q\ge2$ no smaller cap is trapping, so $\Mfar(2,Q)=2Q-2$. For every $b\ge2$ and $Q\ge3$ no cap $M\le b(Q-2)$ is trapping, so $\Mfar(b,Q)\ge b(Q-2)+1$.
+\end{mainthm}
+\noindent(\evidence{Paper proof}, Section~\ref{sec:trap}; replayed exactly for $Q\in\{2,4,8,16,32\}$ at $b=2$ and for $(b,Q)\in\{(3,3),(3,9),(4,4),(4,16)\}$ with least trapping caps $5,22,10,57$ as a \evidence{Finite certificate}.) This is a statement about the Farey mechanism of Section~\ref{sec:farey}, not about $\Mopt$.
+
+\begin{mainthm}[Small exact values]\label{thm:D}
+The following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\Mopt(2,L)=1,3,7,17,41,89$ for $L=1,\dots,6$, and for $L=6$ the value $89$ is attained by exactly four words: $000000$, $010011$, $101100$, $111111$.
+\item For the word $0^L$ the exact multiplier is $\Mopt(2,L,0^L)=1,3,7,17,41,89,195,419$ for $L=1,\dots,8$. For $L=7,8$ this gives only $\Mopt(2,7)\ge195$ and $\Mopt(2,8)\ge419$ (the global values are not computed there).
+\item $\Mopt(4,1)=6>3=\Mopt(2,2)$.
+\end{enumerate}
+\end{mainthm}
+\noindent(\evidence{Finite certificate}, Section~\ref{sec:finite}.)
+
+\begin{corollary}[Joint multiplier]\label{cor:joint}
+For $b\ge2$, $N\ge1$ and every irrational $x$ there is $1\le m\le b^{\,b^N+N}-b-1$ such that \emph{every} base-$b$ word of length $N$ occurs infinitely often in $mx$.
+\end{corollary}
+\noindent(\evidence{Lean-supported paper proof}: apply Theorem~\ref{thm:A} with $L=b^N+N-1$ to a word of that length containing every length-$N$ word as a factor, as in \cite[\S12]{Mahler1973}. This is the single-multiplier form of Mahler's Theorem~2; it is an elementary deduction and has not been checked against the literature beyond Section~\ref{sec:lit}.)
+
+\paragraph{Scope.} Theorems~\ref{thm:A}--\ref{thm:D} concern multiplier ranges $\Mopt(b,L)$ only. They say nothing about normality, digit frequencies, or the digits of any specific number, and no benchmark status changes. Finite computations are finite measurements and are never used to upgrade an asymptotic statement.
+
+\section{The Farey mechanism: Theorem~\ref{thm:A}}\label{sec:farey}
+Throughout this section $b\ge2$ and $Q\ge2$ are integers, $M=bQ-b$ and $K=M+1=bQ-b+1$; for Theorem~\ref{thm:A} we take $Q=b^L$. For $y\in\T$ let $G_M(y)$ be the length of the longest open arc of $\T$ containing none of the points $my$, $0\le m\le M$. Call $y$ \emph{bad} if $G_M(y)>1/Q$ and \emph{good} if $G_M(y)<1/Q$. A good $y$ has the property that every open arc of length $1/Q$ contains some $my$ with $1\le m\le M$ unless that arc contains $0$; an open cylinder $(w/Q,(w+1)/Q)$ never contains $0$.
+
+\begin{lemma}[Three gaps]\label{lem:gaps}
+Let $a/s<y<c/t$ be consecutive in the Farey sequence $\mathcal F_M$ (so $cs-at=1$ and $s+t\ge M+1$), and put $u=sy-a$, $v=c-ty$. Then the $M+1$ arcs cut out on $\T$ by $\{my:0\le m\le M\}$ have lengths $u$ ($M+1-s$ times), $v$ ($M+1-t$ times) and $u+v$ ($s+t-M-1$ times).
+\end{lemma}
+\begin{proof}
+Let $A=\{0,\dots,M-s\}$, $B=\{t,\dots,M\}$, $C=\{M-s+1,\dots,t-1\}$; these partition $\{0,\dots,M\}$ with sizes $M+1-s$, $M+1-t$, $s+t-M-1$. The map $\sigma(k)=k+s$ on $A$, $k-t$ on $B$, $k+s-t$ on $C$ is a bijection of $\{0,\dots,M\}$ (the images are $\{s,\dots,M\}$, $\{0,\dots,M-t\}$ and $\{M+1-t,\dots,s-1\}$). Going clockwise from $\fp{ky}$ to $\fp{\sigma(k)y}$ advances by $u$, $v$, $u+v$ respectively, each positive and less than $1$. Their sum is $(M+1-s)u+(M+1-t)v+(s+t-M-1)(u+v)=tu+sv=cs-at=1$, so each step is the arc to the clockwise successor point.
+\end{proof}
+Since $u=sy-a$, $v=c-ty$ and $u+v=\frac1s-(t-s)(y-\frac as)$ are affine with rational coefficients and non-zero slope whenever the gap occurs ($t=s$ forces $s=t=1$, $M=1$, and then $u+v$ does not occur), we get:
+\begin{equation}\label{eq:irr}
+ G_M(y)\ne 1/Q\quad\text{for every irrational }y,
+\end{equation}
+so an irrational $y$ is bad or good. If $M<Q$ the $M+1\le Q$ points cannot have all gaps $\le1/Q$ unless they form the $Q$-th roots grid, so every irrational is bad.
+
+\begin{lemma}[Small centres]\label{lem:small}
+Let $y$ be irrational and bad. There is a unique reduced $r=a/s\in\Q/\Z$ with $1\le s<Q$ such that, on the side of $r$ where $y$ lies, the Farey neighbour $c/t$ of $r$ in $\mathcal F_M$ satisfies, with $e=y-r$ (signed, $|e|<\tfrac12$),
+\begin{equation}\label{eq:rad}
+ s|e|<\theta(s,t):=\begin{cases}\dfrac{Q-s}{Q\,t},& s+t=K,\\[1ex] \dfrac{Q-s}{Q\,(t-s)},& s+t\ge K+1,\end{cases}
+ \qquad \theta(s,t)\le E_s:=\frac{Q-s}{Q(K+1-2s)}\le\frac1{bQ},
+\end{equation}
+and $E_s=\frac1{2Q}$ for $b=2$.
+\end{lemma}
+\begin{proof}
+Since $K\ge2Q-1$, at most one of two adjacent Farey denominators $s,t$ is $<Q$, and if both are $\ge Q$ then $u,v,u+v\le\max(1/s,1/t)\le1/Q$, with strict inequality inside because $s=t=Q$ is impossible. So a bad $y$ lies next to a unique endpoint $r=a/s$ with $s<Q$, and then $t\ge K-s\ge Q$. On that side $u<1/t\le1/Q$ (or the symmetric statement for $v$), so the large gap is $v=\frac1s-t|e|$ if $s+t=K$ (then $u+v$ does not occur), and $u+v=\frac1s-(t-s)|e|$ if $s+t>K$. Solving $v>1/Q$, resp.\ $u+v>1/Q$ gives \eqref{eq:rad}. For the comparisons: $t\ge K+1-s$ in the second case gives $\theta\le E_s$, $K-s\ge K+1-2s$ in the first, and $\frac{b(Q-s)}{bQ-b+2-2s}\le1\iff(b-2)(s-1)\ge0$. Uniqueness: if two such centres $a/s\ne a'/s'$ both worked, then $\frac1{ss'}\le|r-r'|<\frac{1}{bQ}(\frac1s+\frac1{s'})<\frac{2Q}{bQ\,ss'}\le\frac1{ss'}$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Determinism]\label{prop:det}
+Let $y$ and $T_by$ both be irrational and bad, with centres $r_1=a_1/s$, $r_2=a_2/t$ and signed displacements $e_1=y-r_1$, $e_2=T_by-r_2$ from Lemma~\ref{lem:small}. Then $r_2\equiv br_1\pmod 1$ and $e_2=be_1$.
+\end{proposition}
+\begin{proof}
+Write $y=r_1+e_1$; then $br_1-r_2\equiv e_2-be_1\pmod1$, so $\operatorname{dist}(br_1,r_2)\le b|e_1|+|e_2|$. If $br_1\not\equiv r_2$, this distance is a non-zero multiple of $1/\operatorname{lcm}$ of the two denominators and hence $\ge1/(st)$. By \eqref{eq:rad}, $b|e_1|+|e_2|<\frac{bE_s}{s}+\frac{E_t}{t}$.
+
+\emph{Case $b\ge3$.} Here $s+2t\le3Q-3<bQ-b+2$, so $sE_t<(Q-t)/Q$, and $b(Q-s)\le bQ-b+2-2s$ gives $btE_s\le t/Q$. Hence $btE_s+sE_t<1$, i.e.\ $b|e_1|+|e_2|<\frac1{st}$, a contradiction.
+
+\emph{Case $b=2$.} Now $E_s=E_t=\frac1{2Q}$ and $\operatorname{dist}(2r_1,r_2)<\frac{2t+s}{2Qst}<\frac3{2st}$. If $s$ is even, $2r_1$ has denominator $s/2$ and the distance is $\ge\frac2{st}>\frac3{2st}$: impossible. If $s$ is odd, the distance is a positive multiple of $\frac1{st}$, so it is $\ge\frac2{st}$ (impossible for the same reason) or exactly $\frac1{st}$; the latter is excluded when $2t+s\le2Q$ since then $\frac{2t+s}{2Qst}\le\frac1{st}$. It remains to treat $s$ odd, $\operatorname{dist}(2r_1,r_2)=\frac1{st}$ and $2t+s\ge2Q+1$ (this forces $s\ge3$, and is empty for $Q=2$). After the reflection $y\mapsto1-y$ (which commutes with $T_2$ and preserves badness) we may assume $r_2-2r_1\equiv\frac1{st}$. As $2|e_1|+|e_2|<\frac3{2st}\le\frac14$ (here $s\ge3$ and $t\ge2$), lifting gives the exact real identity $2e_1-e_2=\frac1{st}$, and then $e_1>0>e_2$: if $e_1\le0$ then $-e_2\ge\frac1{st}>\frac1{Qt}>|e_2|$, and if $e_2\ge0$ then $2e_1\ge\frac1{st}>\frac1{Qs}>2|e_1|$ (using $s,t<Q$ and \eqref{eq:rad} with $E_s=E_t=\frac1{2Q}$). Reducing $a_2s-2a_1t\equiv1\pmod{st}$ modulo $s$ shows that the right Farey neighbour $c_1/t_1$ of $r_1$ in $\mathcal F_M$ ($M=2Q-2$; $a_1t_1\equiv-1\bmod s$, $t_1\in[2Q-1-s,2Q-2]$) has $t_1\equiv2t\pmod s$; since $2t\in[2Q+1-s,2Q-2]$ lies in this window of length $s$, $t_1=2t$. Symmetrically the left neighbour of $r_2$ has denominator $s_2=s+t$. Both sums $s+t_1=s+2t$ and $t+s_2$ exceed $K$, so \eqref{eq:rad} gives $2st\,e_1<\frac{2t(Q-s)}{Q(2t-s)}$ and $st(-e_2)<\frac{Q-t}{Q}$. Adding,
+\[
+ 1=st(2e_1-e_2)<\frac{2t(Q-s)}{Q(2t-s)}+\frac{Q-t}{Q}=1+\frac{t(2Q-2t-s)}{Q(2t-s)}<1,
+\]
+because $2t-s>0$ and $2Q-2t-s\le-1$. This contradiction proves $r_2\equiv br_1$. Finally $be_1-e_2\in\Z$ and $|be_1-e_2|<\frac34<1$, so $e_2=be_1$ exactly (in all cases).
+\end{proof}
+
+\begin{proof}[Paper proof of Theorem~\ref{thm:A}]
+Let $x$ be irrational, $w<Q=b^L$, and $y_n=\fp{b^nx}$. If $y_n$ were bad for all $n\ge N$, Proposition~\ref{prop:det} gives $e_{n}=b^{n-N}e_N$ with $|e_n|<\frac1{bQs_n}<1$; since $e_N\ne0$ ($x$ irrational) this is absurd. So infinitely many $y_n$ are good. At a good $n$ some $m_n\in\{0,\dots,M\}$ has $\fp{m_ny_n}=\fp{m_nb^nx}\in(w/Q,(w+1)/Q)$, and $m_n\ne0$. By pigeonhole one $m\in\{1,\dots,M\}$ serves infinitely many $n$. Write $m=b^vm'$ with $b\nmid m'$: then $\fp{b^nmx}=\fp{b^{n+v}m'x}$, so $w$ occurs at infinitely many places of $m'x$. Since $M=b(Q-1)$ is divisible by $b$, $m'\le M-1=b^{L+1}-b-1$ (if $v\ge1$ then $m'\le M/b$). The equality at $(2,1)$ is $\Mopt(2,1)=1$ (Theorem~\ref{thm:D}).
+\end{proof}
+
+\subsection{The threshold \texorpdfstring{$bQ-b$}{bQ-b}}\label{sec:trap}
+Let $\mathfrak B_M=\{y\in\T:G_M(y)>1/Q\}$ (open), and let $S_Q$ be the set of reduced rationals in $\T$ with denominator $<Q$. For $r\in S_Q$ one has $G_M(r)\ge 1/s>1/Q$, so $S_Q\subset\mathfrak B_M$.
+\begin{definition}\label{def:trap}
+A cap $M\ge1$ is \emph{trapping} for $(b,Q)$ if $M\ge Q$ and
+\begin{enumerate}[label=(T\arabic*),leftmargin=2.2em,itemsep=0pt]
+\item every connected component of $\mathfrak B_M$ contains exactly one point of $S_Q$ (so $\mathfrak B_M=\bigsqcup_rU(r)$, $U(r)=(r-L_r,r+R_r)$);
+\item if $T_b(U(r))\cap U(r')\ne\varnothing$ then $r'\equiv br\pmod 1$;
+\item $bR_r+L_{br}\le1$ and $bL_r+R_{br}\le1$ for all $r\in S_Q$.
+\end{enumerate}
+$\Mfar(b,Q)$ is the least trapping cap.
+\end{definition}
+(The condition $M\ge Q$ excludes the vacuous situation in which every irrational is bad.)
+\begin{proof}[Paper proof of Theorem~\ref{thm:C}]
+\emph{$M=bQ-b$ is trapping.} By the proof of Lemma~\ref{lem:small}, inside each Farey interval adjacent to a small centre $r$ the bad set is exactly the open arc next to $r$ of the radii given by equality in \eqref{eq:rad}, and these arcs are separated by good points; so (T1) holds and $sL_r,sR_r\le E_s\le\frac1{bQ}$, whence (T3). For (T2), a non-empty open set $T_b(U(r))\cap U(r')$ contains an irrational $z=T_by$ with $y\in U(r)$ irrational, and Proposition~\ref{prop:det} gives $r'\equiv br$.
+
+\emph{Lower bounds.} If $M<Q$ then $M\ge Q$ fails. Let $Q\ge3$ and $Q\le M\le b(Q-2)$. On the first Farey interval $(0,1/M)$ ($s=1,t=M$, $s+t=K$), $(0,\frac{Q-1}{QM})\subset U(0)$ and $b\frac{Q-1}{QM}>\frac1{Q-1}$ because $b(Q-1)^2-QM\ge b>0$; so $T_b(U(0))$ contains a neighbourhood of $\frac1{Q-1}\in U(\frac1{Q-1})$ while $\frac1{Q-1}\not\equiv0$, violating (T2) (or (T1) if the two arcs lie in one component). This gives $\Mfar(b,Q)\ge b(Q-2)+1$. For $b=2$ and $Q\le M\le2Q-3$ use the same two arcs but at $M_0=2Q-3$: $G_M\ge G_{M_0}$, so $\mathfrak B_{M}\supseteq\mathfrak B_{M_0}\supseteq I_0\cup I_1$ with $I_0=(0,\frac{Q-1}{Q(2Q-3)})$ (first Farey interval of $\mathcal F_{M_0}$, $s+t=K_0$) and $I_1=(\frac1Q,\frac1{Q-1})$ (the pair $\frac1Q<\frac1{Q-1}$ is consecutive in $\mathcal F_{M_0}$ with $s+t=2Q-1>K_0$). The components containing $I_0\ni0^+$ and $I_1\ni(\frac1{Q-1})^-$ contain the centres $0$ and $\frac1{Q-1}$. If they coincide (T1) fails; if not, $T_2(I_0)=(0,\frac{2(Q-1)}{Q(2Q-3)})$ meets $I_1$ since $\frac{2(Q-1)}{Q(2Q-3)}>\frac1Q$, and $\frac1{Q-1}\not\equiv2\cdot0$ violates (T2). Hence $\Mfar(2,Q)=2Q-2$ for $Q\ge3$; for $Q=2$ the cap $M=1<Q$ is excluded and $M=2=2Q-2$ is trapping.
+\end{proof}
+
+\section{The ping-pong lower construction: Theorem~\ref{thm:B}}\label{sec:lower}
+Fix $b,s_1,s_2,r_i,L$ as in Theorem~\ref{thm:B} and put $Q=b^L$, $t_i=L-r_i+1\ge1$, $q_i=s_ib^{t_i}$. Then $Q<q_i<bQ$ and $Q\ge2\max(s_1,s_2)$ (as $s_i<b^{r_i}\le b^{L-1}$). Put $M=\min(q_1-(b-1)s_2,q_2-(b-1)s_1)-1$. If $M\le0$ there is nothing to prove ($\Mopt\ge1\ge M+1$), so assume $M\ge1$; then $M<q_i$. Let $F=\{y\in[0,1):\exists\,1\le m\le M,\ b\nmid m,\ \fp{my}<1/Q\}$. If $\fp{b^nx}\notin F$ for all $n\ge0$ then for every $1\le m\le M$, writing $m=b^vm'$ ($b\nmid m'$, $m'\le M$), $\fp{b^nmx}=\fp{b^{n+v}m'x}\ge1/Q$ for all $n\ge0$: the word $0^L$ never occurs in $mx$. So it suffices to find an irrational $x$ whose $T_b$-orbit avoids $F$.
+
+Choose $a_2\in(0,s_2)$ with $a_2q_1\equiv1\pmod{s_2}$ and $a_1\in(0,s_1)$ with $a_1q_2\equiv1\pmod{s_1}$ (possible as $\gcd(q_1,s_2)=\gcd(q_2,s_1)=1$), and set $p_1=(a_2q_1-1)/s_2\in(0,q_1)$, $p_2=(a_1q_2-1)/s_1\in(0,q_2)$. Then $a_2q_1-s_2p_1=1=a_1q_2-s_1p_2$, both fractions $p_i/q_i$ are reduced, and
+\begin{equation}\label{eq:bridge}
+ \frac{p_1}{q_1}=\frac{a_2}{s_2}-c_2,\quad c_2=\frac1{s_2q_1};\qquad
+ \frac{p_2}{q_2}=\frac{a_1}{s_1}-c_1,\quad c_1=\frac1{s_1q_2}.
+\end{equation}
+Let $O_i=\{u/s_i:\gcd(u,s_i)=1\}$ (invariant under $T_b$) and $P_i=\operatorname{ord}_{s_i}(b)\ge2$ (as $-1\in\langle b\rangle$ and $s_i\ge3$).
+
+\begin{lemma}[Empty bridge]\label{lem:bridge}
+For $i=1,2$ and $j=3-i$ there is $\eta_i=1/(Mq_i)>0$ such that $(\frac{p_i}{q_i}-\eta_i,\frac{a_j}{s_j})\cap F=\varnothing$.
+\end{lemma}
+\begin{proof}
+Take $i=1$. Let $1\le m\le M$, $b\nmid m$, and $j/m<a_2/s_2$ a start of a forbidden arc $[j/m,j/m+\frac1{mQ})$. Since $a_2q_1-s_2p_1=1$ no fraction of denominator $<q_1+s_2$ lies strictly between $p_1/q_1$ and $a_2/s_2$, and $j/m\ne p_1/q_1$ as $m<q_1$; so $j/m<p_1/q_1$ and $\Delta:=p_1m-jq_1\ge1$. Suppose $\Delta=r\in\{1,\dots,b-1\}$. Multiplying $p_1m\equiv r\pmod{q_1}$ by $-s_2$ and using $-s_2p_1\equiv1$ gives $m\equiv q_1-rs_2\pmod{q_1}$; as $1\le rs_2\le(b-1)s_2<q_1$, $m=q_1-rs_2>M$, impossible. Suppose $\Delta=b$. Since $b\mid q_1$, $b\mid p_1m$; also $\gcd(p_1,b)=1$ (from $a_2q_1-s_2p_1=1$ and $b\mid q_1$), so $b\mid m$, excluded. Hence $\Delta\ge b+1$, and since $q_1<bQ$,
+\[
+ \frac{p_1}{q_1}-\Big(\frac jm+\frac1{mQ}\Big)=\frac{\Delta}{mq_1}-\frac1{mQ}\ge\frac{b+1}{mq_1}-\frac{b}{mq_1}=\frac1{mq_1}\ge\eta_1,
+\]
+with strict inequality because $\frac1Q<\frac b{q_1}$. Arcs starting at or beyond $a_2/s_2$ lie outside the interval. The case $i=2$ is symmetric.
+\end{proof}
+
+\begin{lemma}[Left neighbourhoods]\label{lem:left}
+Let $\rho=u/d$ be reduced with $2\le d<Q$. Then $(\rho-\mu_d,\rho)\cap F=\varnothing$ with $\mu_d=\frac{Q-d}{dMQ}$.
+\end{lemma}
+\begin{proof}
+For a start $j/m<\rho$ ($1\le m\le M$), $\rho-\frac jm=\frac{um-jd}{dm}\ge\frac1{dm}$, so $\frac jm+\frac1{mQ}\le\rho-\frac{Q-d}{dmQ}\le\rho-\mu_d$. Starts $\ge\rho$ lie to the right.
+\end{proof}
+We use Lemma~\ref{lem:left} for the orbit points $d=s_i$ (where $\mu_{s_i}>\frac{c_i}2\cdot\frac{q_j}{q_j-1}$, because $Q\ge2s_i$ and $M<q_j$) and for the descent points $T_b^k(p_i/q_i)=:\rho_{i,k}$ ($1\le k\le t_i$), reduced with denominator $d_{i,k}=q_i/b^k\in[s_i,q_i/b]$, $d_{i,k}<Q$. Note that every offset below is smaller than $\mu_d<1/(dM)<1/d\le\fp{\rho}$ for the relevant rational $\rho$, so $T_b$ acts on left-offset coordinates by $\rho-\varepsilon\mapsto T_b\rho-b\varepsilon$ with no wrap.
+
+\paragraph{Connections.} Reducing $a_2q_1-s_2p_1=1$ modulo $s_1$ gives $\gamma_1:=p_1\bmod s_1\equiv-s_2^{-1}$, and $a_1q_2\equiv1$ gives $a_1\equiv s_2^{-1}b^{-t_2}\equiv-\gamma_1b^{-t_2}\pmod{s_1}$. As $-1\in\langle b\rangle\pmod{s_1}$ there is $h_1\ge0$ with $b^{h_1}\gamma_1\equiv a_1$, i.e.\ $T_b^{t_1}(p_1/q_1)=\gamma_1/s_1\in O_1$ and $T_b^{h_1}(\gamma_1/s_1)=a_1/s_1$. Symmetrically $T_b^{t_2}(p_2/q_2)=\gamma_2/s_2$ and $T_b^{h_2}(\gamma_2/s_2)=a_2/s_2$.
+
+\paragraph{Bands.} Choose $\delta_1^+,\delta_2^+>0$ with, for $i=1,2$, $j=3-i$:
+\begin{equation}\label{eq:small}
+ \delta_i^+<\eta_i,\qquad b^{t_i}\delta_i^+<\mu_{q_i/b},\qquad \delta_i^+\le c_j/q_i,\qquad R_i:=b^{t_i+h_i}\delta_i^+\le c_i/4 .
+\end{equation}
+Choose integers $m_1,m_2\ge1$ with $(c_1+\delta_2^+)b^{-m_1P_1}\le R_1$ and $(c_2+\delta_1^+)b^{-m_2P_2}\le R_2$, and then $\delta_i^->0$ so small that $b^{t_1+h_1}\delta_1^-\le b^{-(m_1+1)P_1}c_1$ and $b^{t_2+h_2}\delta_2^-\le b^{-m_2P_2}c_2$. In left-offset coordinates at $a_i/s_i$ (point $a_i/s_i-\varepsilon$) put
+\begin{align*}
+ W_i&=\{\varepsilon\in[b^{t_i+h_i}\delta_i^-,R_i]\},\\
+ K_\sigma&=\{\varepsilon:\ b^{(m_1+\sigma)P_1}\varepsilon\in[c_1+\delta_2^-,c_1+\delta_2^+]\}\subset W_1\quad(\sigma=0,1),\\
+ J&=\{\varepsilon:\ b^{m_2P_2}\varepsilon\in[c_2+\delta_1^-,c_2+\delta_1^+]\}\subset W_2 .
+\end{align*}
+The inclusions follow from the choices of $m_i,\delta_i^-$. $K_0$ and $K_1$ are disjoint since $(c_1+\delta_2^+)b^{-P_1}\le(c_1+c_1/q_2)/4<c_1\le c_1+\delta_2^-$ (use $P_1\ge2$).
+
+\paragraph{The return maps.} For $x=a_1/s_1-\varepsilon$ with $\varepsilon\in K_\sigma$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=1pt]
+\item During $(m_1+\sigma)P_1$ steps the orbit is $u/s_1-b^k\varepsilon$ with $u/s_1\in O_1$ and $b^k\varepsilon\le(c_1+\delta_2^+)/b<\mu_{s_1}$: outside $F$ by Lemma~\ref{lem:left}. The image is $\frac{p_2}{q_2}-\delta$ with $\delta\in[\delta_2^-,\delta_2^+]$ by \eqref{eq:bridge}; this is outside $F$ by Lemma~\ref{lem:bridge} ($\delta_2^+<\eta_2$).
+\item The next $t_2$ steps pass through $\rho_{2,k}-b^k\delta$, outside $F$ by Lemma~\ref{lem:left} with $d_{2,k}<Q$ and $b^{t_2}\delta_2^+<\mu_{q_2/b}\le\mu_{d_{2,k}}$; the next $h_2$ steps stay on $O_2$ with offsets $\le R_2<\mu_{s_2}$. The image is $W_2$ (affinely onto $[b^{t_2+h_2}\delta_2^-,R_2]$).
+\item Pull back $J\subset W_2$; then, in exactly the same way (with the roles $1\leftrightarrow2$), $m_2P_2$ waiting steps on $O_2$, the bridge $\frac{p_1}{q_1}-\delta'$, $\delta'\in[\delta_1^-,\delta_1^+]$, and $t_1+h_1$ steps through the descent and $O_1$, end on $W_1$ exactly.
+\end{enumerate}
+Let $\widetilde K_\sigma\subset K_\sigma$ be the set of $x$ whose pull-back is described by (1)--(3). It is a closed interval, $T_b^{N_\sigma}$ with $N_\sigma=(m_1+\sigma)P_1+t_2+h_2+m_2P_2+t_1+h_1$ maps it affinely (slope $b^{N_\sigma}$, no wrap) onto $W_1$, and all intermediate iterates avoid $F$. Since $\widetilde K_0\cap\widetilde K_1=\varnothing$ and $\widetilde K_0\cup\widetilde K_1\subset W_1$, the standard nested-interval argument gives, for each $\omega\in\{0,1\}^{\mathbb N}$, a unique $x(\omega)\in W_1$ whose orbit follows $\omega$; distinct $\omega$ give distinct points and the whole forward orbit of $x(\omega)$ avoids $F$. Removing the countably many rationals leaves $2^{\aleph_0}$ irrationals. This proves the first part of Theorem~\ref{thm:B}. For $(b-1)^L$: if $\fp{my}\ge1/Q$ for all $m\le M$ and all orbit points of an irrational $x$, then $\fp{m(1-y)}=1-\fp{my}\le1-1/Q$, and since $\fp{my}\ne1/Q$ for irrational $y$ the orbit of $1-x$ misses the cylinder $[1-1/Q,1)$ of $(b-1)^L$. \hfill$\square$
+
+\begin{proof}[Proof of the asymptotic statement in Theorem~\ref{thm:B}]
+\emph{Primes.} $b^2+1$ and $b^4+1$ are both $>1$, and for $b$ odd $\frac12(b^2+1)\ge5$ and $\frac12(b^4+1)\ge41$ are odd; for $b$ even both are odd. Since $b^2\equiv-1\pmod{b^2+1}$, $b^4+1\equiv2$, so $\gcd(b^2+1,b^4+1)\mid2$. Choose odd primes $p_1\mid b^2+1$ and $p_2\mid b^4+1$; then $p_1\ne p_2$, $\gcd(p_1p_2,b)=1$, $b^2\equiv-1\pmod{p_1}$, $b^4\equiv-1\pmod{p_2}$.
+
+\emph{Hensel lifting.} If $p$ is odd and $b^k=-1+up^a$ with $a\ge1$, then $b^{kp}=(-1+up^a)^p=-1+\sum_{j\ge1}\binom pj(-1)^{p-j}u^jp^{aj}\equiv-1\pmod{p^{a+1}}$ ($j=1$ contributes $p^{a+1}u$, and $aj\ge2a\ge a+1$ for $j\ge2$). Hence $-1\in\langle b\rangle\pmod{p_1^a}$ and $\pmod{p_2^c}$ for all $a,c\ge1$, with $s=p^a$ coprime to $b$.
+
+\emph{Density.} $\log_bp_i\notin\Q$, for $p_i^v=b^u$ with $u,v>0$ would give $p_i\mid b$. By Dirichlet's pigeonhole principle there are positive $a$ with $\fp{a\log_bp_1}$ arbitrarily close to $0$ or $1$; in the first case take a multiple of $a$ just before the fractional part would exceed $1$. So for every $\varepsilon>0$ there are $a,c\ge1$ and $r_1,r_2$ with $(1-\varepsilon)b^{r_1}<s_1:=p_1^a<b^{r_1}$ and $(1-\varepsilon)b^{r_2}<s_2:=p_2^c<b^{r_2}$. These $s_1,s_2$ are coprime, $\ge3$, prime to $b$, with $-1\in\langle b\rangle$. For $L>\max(r_1,r_2)$ we have $q_i=s_ib^{L+1}/b^{r_i}>(1-\varepsilon)b^{L+1}$ and Theorem~\ref{thm:B} gives $\Mopt(b,L)\ge(1-\varepsilon)b^{L+1}-(b-1)\max(s_1,s_2)$. Hence $\liminf\Mopt(b,L)/b^{L+1}\ge1-\varepsilon$; with Theorem~\ref{thm:A}, $\limsup\le1$. Letting $\varepsilon\downarrow0$ proves the limit.
+\end{proof}
+
+\begin{remark}[Quantifier order and edge cases]
+Theorem~\ref{thm:B} fixes $(b,L)$, then \emph{produces} $x$ (and the word $0^L$, or by $x\mapsto1-x$ the word $(b-1)^L$) for which \emph{every} $m\le M$ fails; Theorem~\ref{thm:A} fixes $(b,L,w,x)$ and \emph{then} chooses $m\le b^{L+1}-b-1$. Neither implies the other. The construction uses no divisibility of $b$ by a prime $p$ with $\log_bp\notin\Q$ and therefore applies to prime powers; $b\nmid m$ is only a normalisation (for $m=b^vm'$ the places of $mx$ are places of $m'x$ shifted by $v$). The end cylinders $0^L$ and $(b-1)^L$ are treated by the half-open arcs $[j/m,j/m+1/(mQ))$ and by $x\mapsto1-x$; the vacuous case $M\le0$ is handled trivially (for instance, direct substitution at the boundary $L=\max(r_1,r_2)=3$ for $b=4$, $(s_1,s_2)=(5,29)$ gives $Q=64\ge58$ and $M=-8$).
+\end{remark}
+
+\section{Finite computations}\label{sec:finite}
+Let $\mathcal M_{M,Q}$ be the forward-invariant rational partition of $[0,1)$ generated by $0,\tfrac12,1$ and the endpoints $\frac{jQ+a}{mQ},\frac{jQ+a+1}{mQ}$ ($1\le m\le M$ odd), on which $T_2$ acts as a finite Markov graph. For the word with value $a$, no odd $m\le M$ gives infinitely many occurrences for some irrational $x$ if and only if this graph has a strongly connected component with internal branching that avoids the forbidden cells; this is decided exactly in integer arithmetic (all endpoints are reduced fractions with denominator $\le MQ$, so the integer keys $\lfloor2^Sp/d\rfloor$ with $2^S>(MQ)^2$ are order preserving and injective). Theorem~\ref{thm:D} is the output of this computation: the complete per-word tables for $L\le5$, all $64$ words at $L=6$ at caps $87$ and $89$, and the code-$0$ transitions at $(193,195)$ ($L=7$) and $(417,419)$ ($L=8$); at $L=7$ the transition is governed by the cell next to $139/224$ ($18\cdot224-139\cdot29=1$) and $195\equiv139^{-1}\pmod{224}$. The aligned/unaligned separation compares the base-$4$ graph (single digit, $\Mopt(4,1)=6$, which also meets Theorem~3.1 of \cite{BerendBoshernitzan1994} with $a=2$) with $\Mopt(2,2)=3$. Table~\ref{tab:bin} compares these values with Theorems~\ref{thm:A} and~\ref{thm:B}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$L$ & $\Mopt(2,L,0^L)$ & $\Mopt(2,L)$ & Thm~\ref{thm:A} cap $2^{L+1}-3$ & Table~\ref{tab:eff} bound & Phase~55 cap $\lceil16\cdot2^L/7\rceil-1$\\\midrule
+1 & 1 & 1 & 1 & -- & 4\\
+2 & 3 & 3 & 5 & -- & 9\\
+3 & 7 & 7 & 13 & -- & 18\\
+4 & 17 & 17 & 29 & 17 & 36\\
+5 & 41 & 41 & 61 & 37 & 73\\
+6 & 89 & 89 & 125 & 79 & 146\\
+7 & 195 & $\ge195$ & 253 & 187 & 292\\
+8 & 419 & $\ge419$ & 509 & 411 & 585\\\bottomrule
+\end{tabular}
+\caption{Exact binary values. The first two columns (for $L\le6$ the first three) are \evidence{Finite certificate}s; the fifth column is the best row of Table~\ref{tab:eff} that applies at that $L$. The last column is the earlier binary cap $\lceil16\cdot2^L/7\rceil-1$ that Theorem~\ref{thm:A} replaces.}\label{tab:bin}
+\end{table}
+
+\section{Relation to the literature}\label{sec:lit}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Mahler} \cite[Theorem~1]{Mahler1973}: for every block $B$ of $n$ digits there is $X$ with $1\le X<g^{2n+1}$ (the proof gives $X\le(g^n-1)(g^{n+1}-1)$) such that $B$ occurs infinitely often in $X\alpha$; Theorem~2 there is the single-multiplier form for all $g^N$ blocks of length $N$, with $n=g^N+N-1$ (\evidence{External input}, text read).
+\item \textbf{Berend--Boshernitzan} \cite{BerendBoshernitzan1994}: Theorem~1.1, $\Mopt<2g^{k+1}$; Proposition~3.1, $\Mopt\ge g^k-1$; Theorem~3.1, $\Mopt\ge a(g^k-1)$ for a proper divisor $a$ of $g$; Theorem~3.2, $\Mopt\ge(1-\varepsilon)g^{k+1}$ for $g$ not a prime power; Theorem~3.3, $\Mopt(g,1)\ge\frac32(g-1)$ for odd $g\ge5$. Section~2 notes that $\Mopt(g,k)$ is never divisible by $g$. After Example~3.1 (p.~320) the authors write: ``We do not know whether it is true in general that $M(g,k)<g^{k+1}$.'' (\evidence{External input}, text read.) The present Theorem~\ref{thm:A} answers this question in the affirmative for all $g\ge2$, $k\ge1$; the printed question is an upper-bound question, while Theorem~\ref{thm:B} shows the exponent $k+1$ is sharp.
+\item \textbf{Bugeaud} \cite[Theorems~8.11 and~8.13]{Bugeaud2012}: $\Mopt(b,n)\le b^{n+1}+b^n-1$, and $\Mopt(b,n)\ge b^n-1$ with $\ge(1-\varepsilon)b^{n+1}$ for $b$ not a prime power (\evidence{External input}, text read). The book attributes earlier improvements of Mahler's bound to Sz\"usz--Volkmann and to Berend--Boshernitzan.
+\item \textbf{Sz\"usz--Volkmann} \cite{SzuszVolkmann1983} (J.\ reine angew.\ Math.\ 339 (1983), 199--206): the primary text has \emph{not} been read. The only text read is Volkmann's Oberwolfach abstract \cite{Volkmann1982}, which concerns a single multiplier $X\le C$ for which \emph{each} block of length $N$ occurs infinitely often (quantifier order $\exists X\,\forall w$), announces a sharpening of Mahler's constant, and mentions a counterexample showing the constant is close to best possible; the printed constants are not legible in the available scan. This variant is covered by Corollary~\ref{cor:joint}.
+\item \textbf{Forward citations} (OpenAlex and Crossref metadata, searched 8 December 2026): of \cite{BerendBoshernitzan1994}: \cite{BerendBoshernitzan1995}, \cite{Waldschmidt2009}, \cite{MeherKumarThangadurai2017}, \cite{ThangaduraiTripathi2025}, \cite{KraSchmieding2026}; of \cite{Mahler1973} additionally Alon--Peres (1992), Mahler (1982), Mendès France (1989), Hong--Zheng (2024) and Klee--Wagon (1997). From the abstracts, reviews and (for \cite{KraSchmieding2026,Waldschmidt2009}) the texts read, none states a bound below $b^{L+1}$ for the multiplier; \cite{MeherKumarThangadurai2017,ThangaduraiTripathi2025} study frequencies and the location of $X$ under hypotheses on $\alpha$, and \cite{BerendBoshernitzan1995} studies $M_g$-sets $D\subseteq\mathbb N$ of admissible multipliers.
+\end{itemize}
+\noindent\textbf{Priority status: unresolved.} Within the sources read, no published bound $\Mopt(b,L)<b^{L+1}$ for $b=2$ was found (the earlier repository cap $\lceil16\cdot2^L/7\rceil-1$ equals $2^{L+1}$ at $L=1$ and exceeds $2^{L+1}$ for all $L\ge2$), and no asymptotic $\Mopt\sim b^{L+1}$ for prime powers. Because MathSciNet is not accessible, the Sz\"usz--Volkmann primary text and the full texts of the citing works above have not been read, and a human library check has not been done, \emph{no unconditional priority claim is made.} The question after Example~3.1 was answered for $b\ge3$ already by the repository's earlier cap $b^{L+1}-1$ (not re-proved here).
+
+\section{Evidence ledger and reproducibility}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Statement & Label & Where\\\midrule
+Theorem~\ref{thm:A} & \evidence{Kernel-verified}; zero external inputs & \lean{NormalityChecker/Phase56ClassicalRecurrence.lean}, \lean{exists_mul_word_recurrent_farey_sharp}\\
+Theorem~\ref{thm:B}, limit and effective bounds & \evidence{Paper proof}; instances \evidence{Finite certificate} & Section~\ref{sec:lower}; \lean{scripts/phase56_w1_w_neon.py}\\
+Theorem~\ref{thm:C} & \evidence{Paper proof}; instances \evidence{Finite certificate} & Section~\ref{sec:trap}; same script\\
+Theorem~\ref{thm:D} & \evidence{Finite certificate} & Section~\ref{sec:finite}; same script\\
+Corollary~\ref{cor:joint} & \evidence{Lean-supported paper proof} & from Theorem~\ref{thm:A}\\
+Literature comparison & \evidence{External input}; priority \evidence{Open} & Section~\ref{sec:lit}\\\bottomrule
+\end{tabular}
+\caption[Evidence labels]{Evidence labels. The Lean module builds on Mathlib \cite{mathlib2020}; the repository receipt records standard axioms only for \texttt{wordAt\_base\_mul} and the theorem above.}
+\end{table}
+The finite certificates are produced by the repository script \lean{scripts/phase56_w1_w_neon.py} (exact \texttt{int}/\texttt{Fraction} arithmetic, no floating point) and were replayed by an independent cross-model reviewer, recorded in \lean{notes/phase56/r1-w-recheck-sol.md}. Cross-model review is not independent human peer review. Independent human review of Sections~\ref{sec:trap} and~\ref{sec:lower} remains outstanding.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -20,7 +20,9 @@ import json
 import pathlib
 import re
 import tomllib
+import urllib.parse
 
+import open_problems
 import portal
 from site_theme import REPO, SITE_TITLE, esc, md_inline, page, repo_link, result_link
 
@@ -43,6 +45,74 @@ ID_FILES = {
     "EA": ("docs/atlas/expansions.toml", "expansion"),
 }
 TPL_FILE = "notes/phase38/representation-graph.json"
+
+
+# ---------------------------------------------------------------------------
+# private-marker scan (path, host, port, database, loopback, engine record)
+#
+# The patterns are those of the open-problems registry (``open_problems.PRIVATE_PATTERNS``). The glossary defines the
+# public term "Hail verification gate", so one narrow exception applies: the entry whose slug is HOST_ENTRY may name
+# the build host, and every other place may use the public name of that term (and its slug) only. Everything else
+# that matches a pattern is rejected, in the source, in the rendered page and in docs/glossary.md. The scan is a safety
+# net for a fixed set of patterns, not a general guarantee about arbitrary private hostnames, ports or paths.
+
+HOST_ENTRY = "hail-verification-gate"
+HOST_PATTERN = r"\bhail\b"
+# Public phrases that contain the host name: the term itself and the registered title of GF-346.
+PUBLIC_TERM_RE = re.compile(r"hail[- ]verification[- ]gate|hail execution receipts", re.I)
+_HOST_ARTICLE_RE = re.compile(r'<article class="gloss" id="term-%s".*?</article>' % HOST_ENTRY, re.S)
+_HOST_SECTION_RE = re.compile(r'### <a id="term-%s"></a>.*?(?=\n### |\n## |\Z)' % HOST_ENTRY, re.S)
+
+
+def _decoded_variants(text) -> list:
+    """The text and its HTML-unescaped and URL-decoded forms (a marker must not hide behind an entity or a percent code)."""
+    out, cur = [str(text)], str(text)
+    for _ in range(3):
+        nxt = urllib.parse.unquote(html.unescape(cur))
+        if nxt == cur:
+            break
+        out.append(nxt)
+        cur = nxt
+    return out
+
+
+def public_leaks(text, *, host_entry_allowed=False) -> list:
+    """Private markers in ``text``. The public name of the verification gate is not a marker; with
+    ``host_entry_allowed`` the host pattern is skipped as well (only for the text of the HOST_ENTRY term itself)."""
+    found = []
+    for variant in _decoded_variants(text):
+        variant = PUBLIC_TERM_RE.sub("", variant)
+        for pat in open_problems.PRIVATE_PATTERNS:
+            if host_entry_allowed and pat.pattern == HOST_PATTERN:
+                continue
+            found += [m.group(0) for m in pat.finditer(variant)]
+    return sorted(set(found))
+
+
+def rendered_page_leaks(page_html) -> list:
+    """Private markers in the rendered glossary page; the host entry is the only place that may name the host."""
+    hosts = _HOST_ARTICLE_RE.findall(page_html)
+    return public_leaks(_HOST_ARTICLE_RE.sub("", page_html)) + public_leaks("\n".join(hosts), host_entry_allowed=True)
+
+
+def markdown_leaks(md_text) -> list:
+    """Private markers in the generated docs/glossary.md, with the same exception."""
+    hosts = _HOST_SECTION_RE.findall(md_text)
+    return public_leaks(_HOST_SECTION_RE.sub("", md_text)) + public_leaks("\n".join(hosts), host_entry_allowed=True)
+
+
+def _term_strings(t):
+    for k, v in t.items():
+        if isinstance(v, str):
+            yield k, v
+        elif isinstance(v, list):
+            for x in v:
+                if isinstance(x, str):
+                    yield k, x
+                elif isinstance(x, list):
+                    for y in x:
+                        if isinstance(y, str):
+                            yield k, y
 
 
 # ---------------------------------------------------------------------------
@@ -104,6 +174,9 @@ def validate_glossary(data, results, root=None) -> list:
         errors.append(f"{where}: meta.schema_version must be 1")
     if not meta.get("status_as_of"):
         errors.append(f"{where}: meta.status_as_of is missing")
+    for k, v in meta.items():
+        if isinstance(v, str):
+            errors += [f"{where}: private path, host or address {leak!r} in meta.{k}" for leak in public_leaks(v)]
     groups = {g.get("key"): g for g in data.get("group", [])}
     classes = {c.get("key"): c for c in data.get("class", [])}
     for kind, table, items in (("group", groups, data.get("group", [])), ("class", classes, data.get("class", []))):
@@ -113,6 +186,8 @@ def validate_glossary(data, results, root=None) -> list:
             for k in ("key", "label", "blurb"):
                 if not str(x.get(k, "")).strip():
                     errors.append(f"{where}: {kind} {x.get('key', '?')} has an empty {k}")
+                for leak in public_leaks(str(x.get(k, ""))):
+                    errors.append(f"{where}: private path, host or address {leak!r} in {kind} {x.get('key', '?')} {k}")
     terms = data.get("term", [])
     if not terms:
         errors.append(f"{where}: no [[term]] entries")
@@ -131,6 +206,9 @@ def validate_glossary(data, results, root=None) -> list:
         for k in t:
             if k not in REQUIRED + OPTIONAL:
                 errors.append(f"{at}: unknown field {k}")
+        for k, text in _term_strings(t):
+            for leak in public_leaks(text, host_entry_allowed=(s == HOST_ENTRY)):
+                errors.append(f"{at}: private path, host or address {leak!r} in field {k}")
         if s in seen_slug:
             errors.append(f"{at}: duplicate slug")
         seen_slug.add(s)
@@ -330,7 +408,7 @@ def glossary_page(data, base, results=None) -> str:
 <form id="gloss-controls" class="gloss-controls" role="search" aria-label="Search and filter the glossary" onsubmit="return false" hidden>
 <div class="gloss-row">
 <div class="gloss-grow"><label for="gloss-q">Search terms and definitions</label>
-<input id="gloss-q" type="search" autocomplete="off" spellcheck="false" placeholder="carry, deadline, K_b, Hail"></div>
+<input id="gloss-q" type="search" autocomplete="off" spellcheck="false" placeholder="carry, deadline, K_b, verification gate"></div>
 </div>
 <div class="gloss-row">
 <div><label for="gloss-group">Topic</label><select id="gloss-group"><option value="">All topics</option>{group_opts}</select></div>

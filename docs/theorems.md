@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 2974 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
-- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1005 declarations
-- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 357 declarations
+- [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
+- [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 545 declarations
-- [Rational-orbit certificates](#rational-orbit-certificates) · 142 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
+- [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 551 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1055 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -173,7 +173,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`transition_near_interior`](../NormalityChecker/BinaryDiscrepancy.lean#L177) | If a shift is outside the two constant-word cylinders of length k+2, one of its next k+1 positions is a transition. |
 | [`count_within_steps`](../NormalityChecker/BinaryDiscrepancy.lean#L195) | Counting positions that can reach a marked position within k further steps. |
 | [`interior_frequency_le_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L218) |  |
-| [`discrepancy_lt_one_iff_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L229) [CC-04](results.md#cc-04) | Positive lower transition density is exactly the condition that the upper limiting discrepancy is strictly below one. |
+| [`discrepancy_lt_one_iff_transitions`](../NormalityChecker/BinaryDiscrepancy.lean#L229) [CC-04](results.md#cc-04) [GF-322](results.md#gf-322) | Positive lower transition density is exactly the condition that the upper limiting discrepancy is strictly below one. |
 | [`anchored_difference`](../NormalityChecker/BinaryDiscrepancy.lean#L266) |  |
 | [`normal_iff_discrepancy_zero`](../NormalityChecker/BinaryDiscrepancy.lean#L280) |  |
 | [`radix_short_arc_lift_bound`](../NormalityChecker/BinaryDiscrepancy.lean#L340) [GF-118](results.md#gf-118) | In a sufficiently short interval of lifts, a consecutive radix orbit follows the same integer branch throughout. |
@@ -463,6 +463,43 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`normal_of_dominated_perturbation`](../NormalityChecker/DominatedPerturbation.lean#L16) | Outside a sparse insertion schedule, two prefixes follow the radix orbit. |
 
+### EulerCubeCoverage
+
+[`NormalityChecker/EulerCubeCoverage.lean`](../NormalityChecker/EulerCubeCoverage.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`EulerCubeCoverage.eulerCube2_tail_bound`](../NormalityChecker/EulerCubeCoverage.lean#L84) | The scaled alternating tail has the sign of its first term and smaller magnitude. |
+| [`EulerCubeCoverage.eulerCube2_window_code`](../NormalityChecker/EulerCubeCoverage.lean#L218) | Exact code of every window lying within a single block. |
+| [`EulerCubeCoverage.wordCode_eq_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L260) | `wordCode x (n + L) L` coincides with `SimpleNormalityKernel.wordAt 2 L x n`. |
+| [`EulerCubeCoverage.eulerCube2_mem_Ico`](../NormalityChecker/EulerCubeCoverage.lean#L277) | Jacobi's binary triangular series `eulerCubeSum 2` lies strictly in `(0, 1 / 8)`. |
+| [`EulerCubeCoverage.eulerCube2_digit_one`](../NormalityChecker/EulerCubeCoverage.lean#L288) | The first binary digit of the triangular series is zero. |
+| [`EulerCubeCoverage.eulerCube2_digit`](../NormalityChecker/EulerCubeCoverage.lean#L301) | Digit `J ≥ 2` is the bit at offset `triNum n - J` of the signed block coefficient in a triangular block `n` containing `J` (uniquely determined by… |
+| [`EulerCubeCoverage.coversAllWords_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L323) [GF-442](results.md#gf-442) | Equivalence between `CoversAllWords` and zero-based start coverage via `SimpleNormalityKernel.wordAt`. |
+| [`EulerCubeCoverage.eulerCube2_full_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L658) | Every length-`L` word occurs by `triNum (2 ^ L - 10) - 2` for `L ≥ 8`. |
+| [`EulerCubeCoverage.eulerCube2_coverage_upper`](../NormalityChecker/EulerCubeCoverage.lean#L700) | Every word of length at least five occurs by the sharp triangular upper threshold. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_interior`](../NormalityChecker/EulerCubeCoverage.lean#L748) | At block indices at most `2 ^ L`, the hard word has exactly one interior hit. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_seam`](../NormalityChecker/EulerCubeCoverage.lean#L943) | At length at least six, a seam hit of the hard word consists of the last zero of an even block followed by the first `L - 1` digits of the next, odd block. |
+| [`EulerCubeCoverage.eulerCube2_typeA_iff_seam`](../NormalityChecker/EulerCubeCoverage.lean#L1005) | Type A holds exactly when the hard word occurs across a triangular block boundary. |
+| [`EulerCubeCoverage.eulerCube2_coverage_upper_of_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1030) [GF-442](results.md#gf-442) | At a type-A width `L ≥ 8`, all words of `eulerCubeSum 2` occur by `triNum (2 ^ L - 18) - 2`. |
+| [`EulerCubeCoverage.eulerCube2_typeA_exclusion`](../NormalityChecker/EulerCubeCoverage.lean#L1057) | At most one of the hard words with suffix lengths 2 and 3 has a seam occurrence. |
+| [`EulerCubeCoverage.eulerCube2_hardWord_first`](../NormalityChecker/EulerCubeCoverage.lean#L1090) [GF-442](results.md#gf-442) | In the absence of a type A seam, the unique small-index interior hit is the first hit among all word positions. |
+| [`EulerCubeCoverage.eulerCube2_coverage_lower_of_not_typeA`](../NormalityChecker/EulerCubeCoverage.lean#L1129) [GF-442](results.md#gf-442) | The exact upper threshold fails one digit earlier when width `L` has no type A seam for the hard word with two terminal ones. |
+| [`EulerCubeCoverage.eulerCube2_coverage_lower`](../NormalityChecker/EulerCubeCoverage.lean#L1157) | Full coverage of words of length `L ≥ 5` requires at least `triNum (2 ^ L - 18) - 2` digits. |
+| [`EulerCubeCoverage.no_typeA_five_to_seven`](../NormalityChecker/EulerCubeCoverage.lean#L1243) | The widths five, six, and seven have no type-A seam for the hard word with two terminal ones. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact_small`](../NormalityChecker/EulerCubeCoverage.lean#L1250) [GF-442](results.md#gf-442) | The exact covering thresholds for widths one through seven are `6, 8, 24, 43, 251, 1483, 7019`, respectively. |
+| [`EulerCubeCoverage.eulerCube2_covers_iff`](../NormalityChecker/EulerCubeCoverage.lean#L1285) | A width is fully covered exactly when it is at most the maximum fully covered width. |
+| [`EulerCubeCoverage.eulerCube2_coverage_threshold`](../NormalityChecker/EulerCubeCoverage.lean#L1292) [GF-442](results.md#gf-442) | Explicit triangular threshold sandwich for widths of at least five (`eulerCubeSum 2`). |
+| [`EulerCubeCoverage.eulerCube2_exact_missing_word`](../NormalityChecker/EulerCubeCoverage.lean#L1338) [GF-442](results.md#gf-442) | One digit before full coverage, the indicated word is still missing from `eulerCubeSum 2`. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact`](../NormalityChecker/EulerCubeCoverage.lean#L1369) [GF-442](results.md#gf-442) | For every width `L ≥ 5`, all binary words occur in the first `N` digits of `eulerCubeSum 2` exactly when `N` reaches the exact coverage threshold. |
+| [`EulerCubeCoverage.eulerCube2_coverage_exact_iff_wordAt`](../NormalityChecker/EulerCubeCoverage.lean#L1388) [GF-442](results.md#gf-442) | Exact coverage stated with the zero-based word positions of `wordAt`. |
+| [`EulerCubeCoverage.eulerCube2_exact_controls`](../NormalityChecker/EulerCubeCoverage.lean#L1395) [GF-442](results.md#gf-442) | Kernel reduction checks the exact deadline and last word at widths five, eight, ten, and fifteen. |
+| [`EulerCubeCoverage.eulerCube2_coverage_log2_bracket`](../NormalityChecker/EulerCubeCoverage.lean#L1423) [GF-442](results.md#gf-442) | If `m` is the last triangular index with `triNum m ≤ N + 2`, then the fully covered width lies between `log₂(m + 10)` and `log₂(m + 18)`, rounded down. |
+| [`EulerCubeCoverage.eulerCube2_coverage_sharp_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1476) [GF-442](results.md#gf-442) | The explicit logarithmic bounds from the triangular threshold estimates, valid for every prefix of at least 251 digits. |
+| [`EulerCubeCoverage.eulerCube2_coverage_bounds`](../NormalityChecker/EulerCubeCoverage.lean#L1543) | Uniform logarithmic bounds valid at every prefix length `N` (informative for `N ≥ 1`; at `N = 0`, `eulerCubeCoverage 0 = 0` and Lean's `Real.logb 2 0 = 0`). |
+| [`EulerCubeCoverage.eulerCube2_coverage_bounded_error`](../NormalityChecker/EulerCubeCoverage.lean#L1576) | The fully covered width differs from half the base-two logarithm by at most four. |
+| [`EulerCubeCoverage.eulerCube2_coverage_rate`](../NormalityChecker/EulerCubeCoverage.lean#L1582) [GF-442](results.md#gf-442) | The asymptotic growth rate of the largest fully covered width is one half. |
+
 ### EulerPentagonal
 
 [`NormalityChecker/EulerPentagonal.lean`](../NormalityChecker/EulerPentagonal.lean)
@@ -673,6 +710,20 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`IntervalFourier.interval_count_bound`](../NormalityChecker/IntervalFourier.lean#L166) | Interval-count error from finitely many Fourier sums. |
+
+### JacobiTripleProduct
+
+[`NormalityChecker/JacobiTripleProduct.lean`](../NormalityChecker/JacobiTripleProduct.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`JacobiTripleProduct.jacobi_triple_product`](../NormalityChecker/JacobiTripleProduct.lean#L2441) [GF-450](results.md#gf-450) | Jacobi's bilateral triple product for a real nome and a nonzero Laurent variable. |
+| [`JacobiTripleProduct.jacobi_cube_identity`](../NormalityChecker/JacobiTripleProduct.lean#L2452) [GF-450](results.md#gf-450) | Jacobi's cube identity, indexed by the triangular numbers. |
+| [`JacobiTripleProduct.euler_pentagonal_theorem`](../NormalityChecker/JacobiTripleProduct.lean#L2468) [GF-450](results.md#gf-450) | Euler's pentagonal number theorem for a real nome: `∏_{n ≥ 1} (1 - qⁿ) = 1 + ∑_{j ≥ 1} (-1)^j (q^{j(3j-1)/2} + q^{j(3j+1)/2})`. |
+| [`JacobiTripleProduct.eulerProduct_eq_eulerPentagonalSum`](../NormalityChecker/JacobiTripleProduct.lean#L2514) [GF-450](results.md#gf-450) | Identification with the signed coefficient series used by the discrepancy theorem. |
+| [`JacobiTripleProduct.eulerProduct_cube_eq_eulerCubeSum`](../NormalityChecker/JacobiTripleProduct.lean#L2521) [GF-450](results.md#gf-450) | Identification with the triangular coefficient series used for binary word coverage. |
+| [`JacobiTripleProduct.eulerProduct_cubed_factors_eq_eulerCubeSum`](../NormalityChecker/JacobiTripleProduct.lean#L2537) [GF-450](results.md#gf-450) | Equivalent product of cubed factors. |
+| [`JacobiTripleProduct.eulerCube2_product_coverage_exact`](../NormalityChecker/JacobiTripleProduct.lean#L2544) [GF-442](results.md#gf-442) [GF-450](results.md#gf-450) | Exact binary word coverage of the cube of Euler's product. |
 
 ### JointWeyl
 
@@ -1452,6 +1503,29 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`StonehamPolynomial.composite_polynomial_normal`](../NormalityChecker/CompositePolynomial.lean#L53) | Every nonconstant rational polynomial of the positive-index series is normal when one prime divisor of the parameter has eventually constant radix powers at… |
 | [`StonehamPolynomial.unit_limit_polynomial_normal`](../NormalityChecker/CompositePolynomial.lean#L59) |  |
 | [`StonehamPolynomial.even_polynomial_normal`](../NormalityChecker/CompositePolynomial.lean#L63) [ST-11](results.md#st-11) |  |
+
+### CrossRadixStoneham
+
+[`NormalityChecker/CrossRadixStoneham.lean`](../NormalityChecker/CrossRadixStoneham.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`CrossRadixStoneham.twisted_cycle_energy_bound`](../NormalityChecker/CrossRadixStoneham.lean#L88) [GF-365](results.md#gf-365) | The squared magnitude of a time-twisted full-cycle sum is bounded by its additive Fourier energy divided by the size of the frequency orbit. |
+| [`CrossRadixStoneham.twisted_cycle_unit_bound`](../NormalityChecker/CrossRadixStoneham.lean#L102) [GF-365](results.md#gf-365) | The square-root bound for a time-twisted cycle at a unit additive frequency. |
+| [`CrossRadixStoneham.twisted_cycle_reduced_bound`](../NormalityChecker/CrossRadixStoneham.lean#L163) [GF-365](results.md#gf-365) | The paper's full-cycle character-sum bound at an additive frequency whose reduced modulus is `q`: the original modulus is `q*d` and the frequency is `d*A`,… |
+| [`CrossRadixStoneham.incomplete_exponential_sum_bound`](../NormalityChecker/CrossRadixStoneham.lean#L263) [GF-365](results.md#gf-365) | Time Fourier completion for any segment up to a full cycle. |
+| [`CrossRadixStoneham.series_classical`](../NormalityChecker/CrossRadixStoneham.lean#L324) [GF-365](results.md#gf-365) |  |
+| [`CrossRadixStoneham.reduced_prefix`](../NormalityChecker/CrossRadixStoneham.lean#L331) [GF-365](results.md#gf-365) | Every nonempty prefix has the full last-term denominator. |
+| [`CrossRadixStoneham.tail_bound`](../NormalityChecker/CrossRadixStoneham.lean#L378) [GF-365](results.md#gf-365) | The remaining series is nonnegative and at most twice its first term. |
+| [`CrossRadixStoneham.shifted_prefix_den`](../NormalityChecker/CrossRadixStoneham.lean#L406) [GF-365](results.md#gf-365) | When the radix power clears the supported factor, the shifted rational prefix has denominator exactly the residual modulus. |
+| [`CrossRadixStoneham.window_interval_estimate`](../NormalityChecker/CrossRadixStoneham.lean#L430) [GF-365](results.md#gf-365) | Uniform error on every contiguous piece of a valuation window. |
+| [`CrossRadixStoneham.geometric_uniform_component`](../NormalityChecker/CrossRadixStoneham.lean#L658) [GF-365](results.md#gf-365) | Uniformly distributed windows give a lower contribution to every interval and an upper bound on discrepancy through every sufficiently large prefix. |
+| [`CrossRadixStoneham.discrepancy_and_interval_frequencies`](../NormalityChecker/CrossRadixStoneham.lean#L736) [GF-365](results.md#gf-365) | Qualitative discrepancy and both frequency bounds under an eventual clearance threshold, with no restriction on the ratio of clock and modulus. |
+| [`CrossRadixStoneham.classical`](../NormalityChecker/CrossRadixStoneham.lean#L795) [GF-365](results.md#gf-365) | Exact all-prefix limsup discrepancy and positive lower greedy word frequencies for the classical series in `B = b^p*r`. |
+| [`CrossRadixStoneham.residual_factor`](../NormalityChecker/CrossRadixStoneham.lean#L860) [GF-365](results.md#gf-365) | A coprime divisor of the denominator parameter is contained in its full component away from the observation radix. |
+| [`CrossRadixStoneham.classical_of_coprime_divisor`](../NormalityChecker/CrossRadixStoneham.lean#L897) [GF-365](results.md#gf-365) | The classical bound requires only one nontrivial divisor of `c` coprime to the observation radix. |
+| [`CrossRadixStoneham.stoneham_23`](../NormalityChecker/CrossRadixStoneham.lean#L916) [GF-365](results.md#gf-365) | The binary Stoneham number in every observation radix `5*2^p` with `p≥2`. |
+| [`CrossRadixStoneham.stoneham_35_radix6`](../NormalityChecker/CrossRadixStoneham.lean#L930) [GF-365](results.md#gf-365) [GF-448](results.md#gf-448) | The ternary Stoneham number with parameter five in radix six. |
 
 ### DyadicMassCells
 
@@ -3105,6 +3179,90 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 ## Signed expansions, exact discrepancy and symbolic spectra
 
+### ArithmeticBalance
+
+[`NormalityChecker/ArithmeticBalance.lean`](../NormalityChecker/ArithmeticBalance.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ArithmeticBalance.greedy_digit_step`](../NormalityChecker/ArithmeticBalance.lean#L30) [GF-300](results.md#gf-300) | The greedy digit at time `n` is the digit in position `n+1`. |
+| [`ArithmeticBalance.radix_digit_sum`](../NormalityChecker/ArithmeticBalance.lean#L39) [GF-300](results.md#gf-300) |  |
+| [`ArithmeticBalance.binary_one_freq_balance`](../NormalityChecker/ArithmeticBalance.lean#L81) [GF-300](results.md#gf-300) |  |
+| [`ArithmeticBalance.binary_simply_normal_iff_mean`](../NormalityChecker/ArithmeticBalance.lean#L131) [GF-300](results.md#gf-300) | The binary state mean characterizes simple normality and has the same lower and upper limits as the binary one-frequency. |
+| [`ArithmeticBalance.log_prefix_sum`](../NormalityChecker/ArithmeticBalance.lean#L187) [GF-301](results.md#gf-301) | Closed finite sum for the existing rational Taylor recurrence. |
+| [`ArithmeticBalance.log_tail_step`](../NormalityChecker/ArithmeticBalance.lean#L203) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_wrap_identity`](../NormalityChecker/ArithmeticBalance.lean#L217) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_wrap_iff`](../NormalityChecker/ArithmeticBalance.lean#L236) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_wrap_forces_zero`](../NormalityChecker/ArithmeticBalance.lean#L254) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_rational_carry`](../NormalityChecker/ArithmeticBalance.lean#L267) [GF-301](results.md#gf-301) |  |
+| [`ArithmeticBalance.log_carry_symbols`](../NormalityChecker/ArithmeticBalance.lean#L288) [GF-301](results.md#gf-301) | Recover the positive wrap flag from a carry symbol other than one. |
+| [`ArithmeticBalance.log_carry_run_recovery`](../NormalityChecker/ArithmeticBalance.lean#L309) [GF-301](results.md#gf-301) | A finite run of carry symbols equal to one preserves the positive wrap flag, which is recovered from the terminal carry symbol. |
+| [`ArithmeticBalance.collective_carry_state`](../NormalityChecker/ArithmeticBalance.lean#L329) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.two_component_carry`](../NormalityChecker/ArithmeticBalance.lean#L340) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.collective_binary_digit_balance`](../NormalityChecker/ArithmeticBalance.lean#L345) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.reflected_carry_defect`](../NormalityChecker/ArithmeticBalance.lean#L367) [GF-307](results.md#gf-307) |  |
+| [`ArithmeticBalance.pair_complement_block`](../NormalityChecker/ArithmeticBalance.lean#L376) [GF-307](results.md#gf-307) | In the abstract complementary-block model, the finite block value `1 + e` has one binary 1 and no carry out of the two-bit block. |
+| [`ArithmeticBalance.pair_complement_prefix`](../NormalityChecker/ArithmeticBalance.lean#L388) [GF-307](results.md#gf-307) | The first `N` complete pairs of the abstract model contain exactly `N` ones. |
+| [`ArithmeticBalance.pair_complement_simply_normal`](../NormalityChecker/ArithmeticBalance.lean#L401) [GF-307](results.md#gf-307) | Aligned complementary binary pairs force simple normality, including prefixes ending inside a pair. |
+| [`ArithmeticBalance.prime_ray_unique`](../NormalityChecker/ArithmeticBalance.lean#L442) [GF-306](results.md#gf-306) | Every positive index lies on a unique prime-power ray with prime-free seed. |
+| [`ArithmeticBalance.binary_three_free_rays`](../NormalityChecker/ArithmeticBalance.lean#L455) [GF-306](results.md#gf-306) |  |
+| [`ArithmeticBalance.ternary_odd_five_free_rays`](../NormalityChecker/ArithmeticBalance.lean#L459) [GF-306](results.md#gf-306) |  |
+| [`ArithmeticBalance.seven_ray_diagonal`](../NormalityChecker/ArithmeticBalance.lean#L470) [GF-306](results.md#gf-306) |  |
+| [`ArithmeticBalance.large_prime_seed_obstruction`](../NormalityChecker/ArithmeticBalance.lean#L477) [GF-308](results.md#gf-308) | Integer numerator test for the isolated large-prime contribution. |
+| [`ArithmeticBalance.seven_ray_pole_clearing`](../NormalityChecker/ArithmeticBalance.lean#L522) [GF-306](results.md#gf-306) | The seven-ray diagonal has no 3-pole. |
+| [`ArithmeticBalance.block_coverage`](../NormalityChecker/ArithmeticBalance.lean#L541) [GF-305](results.md#gf-305) | A disjoint bank of blocks contributes exactly the sum of its lengths. |
+| [`ArithmeticBalance.local_model_frequency_bounds`](../NormalityChecker/ArithmeticBalance.lean#L553) [GF-305](results.md#gf-305) | Model discrepancies and indicator errors spend separate budgets on the covered set. |
+| [`ArithmeticBalance.local_model_mismatch_budget`](../NormalityChecker/ArithmeticBalance.lean#L584) [GF-305](results.md#gf-305) | The indicator error is bounded by the number of positions where the tests disagree. |
+| [`ArithmeticBalance.sliding_marginal_identity`](../NormalityChecker/ArithmeticBalance.lean#L598) [GF-312](results.md#gf-312) | Sliding a shorter-word test from prefixes to suffixes changes just two starts. |
+| [`ArithmeticBalance.sliding_marginal_bound`](../NormalityChecker/ArithmeticBalance.lean#L604) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.sliding_marginal_tendsto_zero`](../NormalityChecker/ArithmeticBalance.lean#L612) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.complete_table_marginals`](../NormalityChecker/ArithmeticBalance.lean#L650) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.complete_table_unique`](../NormalityChecker/ArithmeticBalance.lean#L660) [GF-312](results.md#gf-312) |  |
+| [`ArithmeticBalance.independent_order_extension_dimension`](../NormalityChecker/ArithmeticBalance.lean#L700) [GF-312](results.md#gf-312) | For radix `b+1`, each length-`m` interior slice has `b^2` free endpoint entries. |
+| [`ArithmeticBalance.endpoint_contrast_stability`](../NormalityChecker/ArithmeticBalance.lean#L706) [GF-312](results.md#gf-312) | Stability in the free endpoint entries of a radix-`b+1` table with fixed marginals. |
+| [`ArithmeticBalance.walsh_duality`](../NormalityChecker/ArithmeticBalance.lean#L745) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.walsh_inversion`](../NormalityChecker/ArithmeticBalance.lean#L768) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.anchored_walsh_count`](../NormalityChecker/ArithmeticBalance.lean#L785) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.anchored_walsh_reconstruction`](../NormalityChecker/ArithmeticBalance.lean#L788) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.binary_transition_correlation`](../NormalityChecker/ArithmeticBalance.lean#L804) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.binary_correlation_zero_iff`](../NormalityChecker/ArithmeticBalance.lean#L810) [GF-313](results.md#gf-313) |  |
+| [`ArithmeticBalance.digit_contrast_zero_mean`](../NormalityChecker/ArithmeticBalance.lean#L823) [GF-314](results.md#gf-314) | A centered digit contrast has zero sum over the alphabet of radix `b+1`. |
+| [`ArithmeticBalance.zero_mean_contrast_reconstruction`](../NormalityChecker/ArithmeticBalance.lean#L828) [GF-314](results.md#gf-314) |  |
+| [`ArithmeticBalance.contrast_eliminates_marginals`](../NormalityChecker/ArithmeticBalance.lean#L842) [GF-314](results.md#gf-314) |  |
+| [`ArithmeticBalance.complement_involution_pairing`](../NormalityChecker/ArithmeticBalance.lean#L869) [GF-307](results.md#gf-307) | A permutation that pairs each value with its complement forces a mean of one half on a nonempty finite index set. |
+| [`ArithmeticBalance.complemented_digit_counts`](../NormalityChecker/ArithmeticBalance.lean#L878) [GF-304](results.md#gf-304) |  |
+| [`ArithmeticBalance.complement_bias_direction_barrier`](../NormalityChecker/ArithmeticBalance.lean#L902) [GF-311](results.md#gf-311) | An abstract bias-direction obstruction for a statistic reflected by `x ↦ 1 - x` on an admissible set. |
+| [`ArithmeticBalance.two_sided_digit_mass`](../NormalityChecker/ArithmeticBalance.lean#L910) [GF-304](results.md#gf-304) |  |
+| [`ArithmeticBalance.binary_simply_normal_of_two_mass_budgets`](../NormalityChecker/ArithmeticBalance.lean#L925) [GF-304](results.md#gf-304) |  |
+| [`ArithmeticBalance.odd_period_bias`](../NormalityChecker/ArithmeticBalance.lean#L947) [GF-309](results.md#gf-309) | An odd-length period has an integral one-count separated from half the length. |
+| [`ArithmeticBalance.cyclotomic_half_turn`](../NormalityChecker/ArithmeticBalance.lean#L997) [GF-309](results.md#gf-309) | A modular half turn pairs each greedy binary digit of `a.val / q` with its complement `h` positions later. |
+| [`ArithmeticBalance.cyclotomic_period_balance`](../NormalityChecker/ArithmeticBalance.lean#L1015) [GF-309](results.md#gf-309) | The greedy binary digits of `a.val / q` repeat after `h+h` positions, with exactly `h` ones in the initial period. |
+| [`ArithmeticBalance.four_tied_atoms_depth_drop`](../NormalityChecker/ArithmeticBalance.lean#L1040) [GF-325](results.md#gf-325) |  |
+| [`ArithmeticBalance.simultaneous_four_atom_seed_drop`](../NormalityChecker/ArithmeticBalance.lean#L1055) [GF-325](results.md#gf-325) | The two disjoint four-atom seeds in the same binary lifting class both lose one 2-adic column. |
+| [`ArithmeticBalance.cap_two_popcounts_insufficient`](../NormalityChecker/ArithmeticBalance.lean#L1077) [GF-326](results.md#gf-326) | The period-five instance of the cap-two limitation. |
+| [`ArithmeticBalance.variable_overlap_record_bound`](../NormalityChecker/ArithmeticBalance.lean#L1087) [GF-324](results.md#gf-324) | If each successive record minimum is at most `R` times its predecessor, the minimum after `L` steps is at most `R^L` times the initial one. |
+| [`ArithmeticBalance.naf_orbit_set`](../NormalityChecker/ArithmeticBalance.lean#L1110) [GF-310](results.md#gf-310) |  |
+| [`ArithmeticBalance.naf_nonadjacent`](../NormalityChecker/ArithmeticBalance.lean#L1130) [GF-310](results.md#gf-310) |  |
+| [`ArithmeticBalance.naf_digit_charges`](../NormalityChecker/ArithmeticBalance.lean#L1148) [GF-310](results.md#gf-310) |  |
+| [`ArithmeticBalance.naf_charging_bound`](../NormalityChecker/ArithmeticBalance.lean#L1177) [GF-310](results.md#gf-310) | An event charges each bit value at a distinct index in the next two positions. |
+| [`ArithmeticBalance.polynomial_phase_relation`](../NormalityChecker/ArithmeticBalance.lean#L1216) [GF-341](results.md#gf-341) | A combination of translates of `X^d` is constant exactly when its moments of orders below `d` vanish. |
+| [`ArithmeticBalance.relation_geometric_factor`](../NormalityChecker/ArithmeticBalance.lean#L1246) [GF-341](results.md#gf-341) | The discrete geometric factor of a one-relation polynomial phase vanishes at a primitive radix root exactly when its width is divisible by the radix. |
+| [`ArithmeticBalance.relation_fourier_divisibility`](../NormalityChecker/ArithmeticBalance.lean#L1262) [GF-341](results.md#gf-341) | Algebraic vanishing criterion for a finite product of geometric sums at a primitive root, multiplied by a nonzero scalar. |
+| [`ArithmeticBalance.lambert_chain_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1280) [GF-342](results.md#gf-342) |  |
+| [`ArithmeticBalance.lambert_chain_cleared_prefix`](../NormalityChecker/ArithmeticBalance.lean#L1348) [GF-342](results.md#gf-342) | The reflected integer is the rational Lambert prefix with its denominator cleared and the next term's leading digit included. |
+| [`ArithmeticBalance.lambert_chain_prefix_from_tail`](../NormalityChecker/ArithmeticBalance.lean#L1365) [GF-342](results.md#gf-342) | A tail-cell bound turns the reflected Lambert integer into the greedy prefix of the number represented by the prefix and tail. |
+| [`ArithmeticBalance.gould_height_divisibility`](../NormalityChecker/ArithmeticBalance.lean#L1384) [GF-337](results.md#gf-337) |  |
+| [`ArithmeticBalance.gould_discrepancy_cell`](../NormalityChecker/ArithmeticBalance.lean#L1399) [GF-337](results.md#gf-337) | The four fine-jump formulas lie strictly between the two coarse extrema when the grid spacing `D` is positive. |
+| [`ArithmeticBalance.multiplier_thirteen_block`](../NormalityChecker/ArithmeticBalance.lean#L1413) [GF-316](results.md#gf-316) |  |
+| [`ArithmeticBalance.multiplier_thirteen_pairs`](../NormalityChecker/ArithmeticBalance.lean#L1418) [GF-316](results.md#gf-316) |  |
+| [`ArithmeticBalance.odd_taylor_residue_update`](../NormalityChecker/ArithmeticBalance.lean#L1430) [GF-319](results.md#gf-319) | Change the common denominator from `q` to `q*s`, double the old residue, and add the cleared numerator of the entering Taylor term. |
+| [`ArithmeticBalance.taylor_transition_cylinder`](../NormalityChecker/ArithmeticBalance.lean#L1443) [GF-319](results.md#gf-319) | A real floor bound placing an approximate state in one of the two middle quarter cells. |
+| [`ArithmeticBalance.protected_prime_excludes_reflection`](../NormalityChecker/ArithmeticBalance.lean#L1456) [GF-318](results.md#gf-318) | A nonzero head on an odd-order residue orbit cannot meet its reflection. |
+| [`ArithmeticBalance.protected_grid_word_step`](../NormalityChecker/ArithmeticBalance.lean#L1473) [GF-318](results.md#gf-318) | Distinct and nonreflected grid residues give distinct and noncomplementary rational floor values under the stated approximation bound. |
+| [`ArithmeticBalance.positive_wrap_starts_separated`](../NormalityChecker/ArithmeticBalance.lean#L1546) [GF-302](results.md#gf-302) |  |
+| [`ArithmeticBalance.positive_wrap_episode_bound`](../NormalityChecker/ArithmeticBalance.lean#L1560) [GF-302](results.md#gf-302) | Finite positive-wrap episode bound with an `H`-digit guard beyond the prefix. |
+| [`ArithmeticBalance.positive_wrap_total_bound`](../NormalityChecker/ArithmeticBalance.lean#L1594) [GF-302](results.md#gf-302) | Finite bound for all positive starts through `N`, charging at most `M` early starts separately. |
+
 ### ArithmeticOptimization
 
 [`NormalityChecker/ArithmeticOptimization.lean`](../NormalityChecker/ArithmeticOptimization.lean)
@@ -3430,6 +3588,74 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`CoupledInnovationCertificate.binary_frequencies_of_coupled_innovations`](../NormalityChecker/CoupledInnovationCertificate.lean#L243) | The coupled frequency theorem for the binary expansion of a real number. |
 | [`CoupledInnovationCertificate.frequencies_of_calibrated_frontiers`](../NormalityChecker/CoupledInnovationCertificate.lean#L264) [GF-87](results.md#gf-87) | For calibrated frontiers of the same real number, admissibility follows from the analytic bounds. |
 
+### DiscoveryIntegration
+
+[`NormalityChecker/DiscoveryIntegration.lean`](../NormalityChecker/DiscoveryIntegration.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`DiscoveryIntegration.floor_with_tail`](../NormalityChecker/DiscoveryIntegration.lean#L26) [GF-347](results.md#gf-347) | The integer carry measures the difference of the two integer parts. |
+| [`DiscoveryIntegration.forced_digit_sum`](../NormalityChecker/DiscoveryIntegration.lean#L45) [GF-349](results.md#gf-349) | Exact digit sum of a forced radix expansion. |
+| [`DiscoveryIntegration.positive_wrap_duration_from_exit`](../NormalityChecker/DiscoveryIntegration.lean#L81) [GF-347](results.md#gf-347) | The exit carry recovers the total positive occupancy of a complete marked episode. |
+| [`DiscoveryIntegration.wrap_run_lower_bound`](../NormalityChecker/DiscoveryIntegration.lean#L101) [GF-348](results.md#gf-348) | A run with remaining length greater than H is marked when the exit phase is below one and the tail is at least the inverse of b^(H+1). |
+| [`DiscoveryIntegration.guarded_word_interval`](../NormalityChecker/DiscoveryIntegration.lean#L127) [GF-351](results.md#gf-351) | The full range of lifted floor values gives the possible word residues, including enclosures that cross an integer. |
+| [`DiscoveryIntegration.odd_cutoff_step`](../NormalityChecker/DiscoveryIntegration.lean#L179) [GF-351](results.md#gf-351) | From a positive shift to the next, the cutoff increases by one except when the new shift is a power of two, at which point the cutoff stays fixed. |
+| [`DiscoveryIntegration.odd_cutoff_surjective_positive`](../NormalityChecker/DiscoveryIntegration.lean#L220) [GF-351](results.md#gf-351) | A positive schedule value is attained; from index one any two indices separated by at least two give distinct values. |
+| [`DiscoveryIntegration.odd_cutoff_repeated_iff`](../NormalityChecker/DiscoveryIntegration.lean#L249) [GF-351](results.md#gf-351) | The positive fibre has a repeated value exactly at a dyadic seam. |
+| [`DiscoveryIntegration.odd_cutoff_fibre_at_most_two`](../NormalityChecker/DiscoveryIntegration.lean#L283) [GF-351](results.md#gf-351) | Every cutoff occurs at most twice on positive shifts. |
+| [`DiscoveryIntegration.odd_residue_update`](../NormalityChecker/DiscoveryIntegration.lean#L288) [GF-351](results.md#gf-351) | Common-denominator residue update, including a pause with entering numerator zero. |
+| [`DiscoveryIntegration.binary_transition_iff_odd_index`](../NormalityChecker/DiscoveryIntegration.lean#L307) [GF-360](results.md#gf-360) | The binary digits in the length-two window at shift `j` differ exactly when `binaryTransitionIndex x j` is odd. |
+| [`DiscoveryIntegration.narrow_enclosure_unique_transition`](../NormalityChecker/DiscoveryIntegration.lean#L339) [GF-360](results.md#gf-360) | A single enclosure of width below the finest boundary spacing can leave at most one transition ambiguous. |
+| [`DiscoveryIntegration.collective_threshold`](../NormalityChecker/DiscoveryIntegration.lean#L402) [GF-353](results.md#gf-353) | The phase defect of adding a remainder, expressed using its aggregate fractional phase and the final threshold carry. |
+| [`DiscoveryIntegration.collective_digit_transfer`](../NormalityChecker/DiscoveryIntegration.lean#L425) [GF-353](results.md#gf-353) | The digit-sum difference between `A + R` and `A` over the window of length `N` at shift `h` is `b - 1` times the sum of their shift differences, plus the… |
+| [`DiscoveryIntegration.finite_collective_carry`](../NormalityChecker/DiscoveryIntegration.lean#L435) [GF-353](results.md#gf-353) | The radix shift of the sum of `A` and the `Y i` is the fractional part of the sum of their individual shifts. |
+| [`DiscoveryIntegration.countable_collective_carry`](../NormalityChecker/DiscoveryIntegration.lean#L472) [GF-353](results.md#gf-353) | At each fixed shift only finitely many summands have a nonzero signed integer part. |
+| [`DiscoveryIntegration.binary_collective_balance_iff`](../NormalityChecker/DiscoveryIntegration.lean#L511) [GF-353](results.md#gf-353) | The finite and countable carry identities both feed this binary criterion by substitution of their respective phase defects. |
+| [`DiscoveryIntegration.weighted_reset_conservation`](../NormalityChecker/DiscoveryIntegration.lean#L529) | Redistributing each native coefficient among finitely many packets preserves the total weight of any linear evaluation of those packets. |
+| [`DiscoveryIntegration.finite_certificate_excludes`](../NormalityChecker/DiscoveryIntegration.lean#L542) | A complete finite enumeration with a sound rejection test gives an exact exclusion for every object represented in the enumeration. |
+| [`DiscoveryIntegration.protected_residue_exclusion`](../NormalityChecker/DiscoveryIntegration.lean#L556) | A unique surviving summand modulo a protecting prime prevents vanishing of the cleared numerator. |
+| [`DiscoveryIntegration.ternary_lift_multiplier`](../NormalityChecker/DiscoveryIntegration.lean#L564) [GF-370](results.md#gf-370) | The exponent-spacing lift for the ternary suffix test in Erdős #406. |
+| [`DiscoveryIntegration.ternary_lift_digit`](../NormalityChecker/DiscoveryIntegration.lean#L585) [GF-370](results.md#gf-370) | In a ternary lift the next digit is an affine permutation of the three choices whenever the low residue is a unit. |
+| [`DiscoveryIntegration.ternary_three_lifts_excluded`](../NormalityChecker/DiscoveryIntegration.lean#L591) [GF-370](results.md#gf-370) | If `old` is a unit modulo three, then for positive `q` at least one of the three lifts `old + j*q*old` has integer quotient by `q` congruent to two modulo… |
+| [`DiscoveryIntegration.endpoint_order_extension`](../NormalityChecker/DiscoveryIntegration.lean#L622) [GF-357](results.md#gf-357) | Abstract linear-algebra interface for rational endpoint arrays with zero row and column sums. |
+| [`DiscoveryIntegration.walsh_order_extension`](../NormalityChecker/DiscoveryIntegration.lean#L641) [GF-357](results.md#gf-357) | For binary endpoint arrays with zero row and column sums, vanishing of all entries is equivalent to vanishing of all anchored Walsh coefficients. |
+| [`DiscoveryIntegration.binary_multiplier_five_witness`](../NormalityChecker/DiscoveryIntegration.lean#L673) [GF-358](results.md#gf-358) | The irrational `X` and its multiple `5 * X` have exact binary orders two and three, respectively, by cyclic counts and the zero-orbit subgroup. |
+| [`DiscoveryIntegration.reciprocal_prefix_step`](../NormalityChecker/DiscoveryIntegration.lean#L719) [GF-363](results.md#gf-363) | Exact prefix recurrence for any divisibility chain of denominators. |
+| [`DiscoveryIntegration.stoneham_den_step`](../NormalityChecker/DiscoveryIntegration.lean#L730) [GF-363](results.md#gf-363) | For an exponential clock of base `g + 1`, the next Stoneham denominator is the current one multiplied by `c * b^(s*g*(g+1)^k)`. |
+| [`DiscoveryIntegration.cross_radix_clearance`](../NormalityChecker/DiscoveryIntegration.lean#L740) [GF-363](results.md#gf-363) | The ordinary reduction formula after multiplying a reduced rational prefix by a radix power. |
+| [`DiscoveryIntegration.cross_radix_word_carry`](../NormalityChecker/DiscoveryIntegration.lean#L750) [GF-363](results.md#gf-363) | Every radix admits the same numerator, tail, and word carry split. |
+| [`DiscoveryIntegration.stoneham_23_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L773) [GF-363](results.md#gf-363) | Ternary shift identity for a head of the Stoneham form with parameters `(b, c, s, g) = (2, 3, 1, 3)`. |
+| [`DiscoveryIntegration.geometric_tail_window`](../NormalityChecker/DiscoveryIntegration.lean#L798) | A decreasing ratio bound gives an upper enclosure for every shifted tail, without any divisibility assumption on the observation radix. |
+| [`DiscoveryIntegration.factorial_reciprocal_correction`](../NormalityChecker/DiscoveryIntegration.lean#L823) [GF-366](results.md#gf-366) | The exact correction in the reciprocal factorial denominator. |
+| [`DiscoveryIntegration.mixed_radix_carry`](../NormalityChecker/DiscoveryIntegration.lean#L834) [GF-366](results.md#gf-366) | Mixed-radix carry recurrence for a forced prefix with integral and fractional entering parts. |
+| [`DiscoveryIntegration.factorial_head_step`](../NormalityChecker/DiscoveryIntegration.lean#L854) [GF-366](results.md#gf-366) | The next scaled factorial head is `N + 1` times the current head plus the integral and fractional parts of the entering scaled term. |
+| [`DiscoveryIntegration.factorial_digit_carry`](../NormalityChecker/DiscoveryIntegration.lean#L875) [GF-366](results.md#gf-366) | The factorial mixed-radix digit of any real `x` splits into a term from the scaled heads and carry corrections from the remainders. |
+| [`DiscoveryIntegration.factorial_carry_corridor`](../NormalityChecker/DiscoveryIntegration.lean#L894) [GF-366](results.md#gf-366) | Carry decisions from a one-sided factorial-tail enclosure. |
+| [`DiscoveryIntegration.lambert_chain_greedy_prefix`](../NormalityChecker/DiscoveryIntegration.lean#L979) [GF-384](results.md#gf-384) | Every reflected integer is the actual greedy prefix of the real Lambert series. |
+| [`DiscoveryIntegration.lambert_chain_zero_carry_reflection`](../NormalityChecker/DiscoveryIntegration.lean#L1067) [GF-384](results.md#gf-384) | The full reflected prefix identity, with the uncarried divisor counts in increasing powers of the radix. |
+| [`DiscoveryIntegration.lambert_chain_digit_recursion`](../NormalityChecker/DiscoveryIntegration.lean#L1075) [GF-384](results.md#gf-384) [GF-385](results.md#gf-385) | The next packed word is the old word repeated m times and incremented once. |
+| [`DiscoveryIntegration.quadratic_phase_difference`](../NormalityChecker/DiscoveryIntegration.lean#L1103) [GF-379](results.md#gf-379) | The first three finite differences remove the lower-degree coefficients. |
+| [`DiscoveryIntegration.cubic_phase_difference`](../NormalityChecker/DiscoveryIntegration.lean#L1110) [GF-379](results.md#gf-379) | The third unit forward difference of a cubic is six times its cubic coefficient. |
+| [`DiscoveryIntegration.quadratic_relation_visible_iff`](../NormalityChecker/DiscoveryIntegration.lean#L1117) [GF-379](results.md#gf-379) | The primitive quadratic relation is invisible precisely in radix two. |
+| [`DiscoveryIntegration.cubic_relation_visible_iff`](../NormalityChecker/DiscoveryIntegration.lean#L1131) [GF-379](results.md#gf-379) | For radix at least two, the primitive cubic relation is visible precisely when the radix differs from three, by divisibility of its coefficient magnitudes. |
+| [`DiscoveryIntegration.ternary_cubic_visible_relation`](../NormalityChecker/DiscoveryIntegration.lean#L1149) [GF-379](results.md#gf-379) | At width five the visible ternary cubic relations are integer multiples of the relation supported on offsets 0, 1, 3, and 4. |
+| [`DiscoveryIntegration.binary_quadratic_exceptional_phases`](../NormalityChecker/DiscoveryIntegration.lean#L1170) [GF-379](results.md#gf-379) | Characterizes the roots of `quadraticFourExcess` over all reals. |
+| [`DiscoveryIntegration.binary_quadratic_five_obstruction`](../NormalityChecker/DiscoveryIntegration.lean#L1212) [GF-379](results.md#gf-379) | Verifies the exact closed-form inequality `3*τ^2 - 2*τ + 1/4 ≠ 0` when `τ^2 = 1/12`. |
+| [`DiscoveryIntegration.ternary_cubic_chamber_obstruction`](../NormalityChecker/DiscoveryIntegration.lean#L1222) [GF-379](results.md#gf-379) | Verifies that the exact expression `(67 - 162*δ + 108*δ^2)/1944` differs from `1/3^5` when `δ^2 = 1/2`. |
+| [`DiscoveryIntegration.rational_cycle_value`](../NormalityChecker/DiscoveryIntegration.lean#L1233) [GF-389](results.md#gf-389) | A discounted affine cycle has an exact rational value. |
+| [`DiscoveryIntegration.finite_markov_optimum_unique`](../NormalityChecker/DiscoveryIntegration.lean#L1275) [GF-389](results.md#gf-389) | Bellman replay for a finite graph of Markov states and slopes. |
+| [`DiscoveryIntegration.rational_discrepancy_from_extrema`](../NormalityChecker/DiscoveryIntegration.lean#L1299) [GF-389](results.md#gf-389) | Rational certified minimum and maximum of F(x)-x give the exact extreme discrepancy of the distribution function F. |
+| [`DiscoveryIntegration.factorial_tail_budget`](../NormalityChecker/DiscoveryIntegration.lean#L1328) [GF-366](results.md#gf-366) | The error between the two factorial tails is bounded by a geometric series with squared ratio. |
+| [`DiscoveryIntegration.guarded_word_weight_sum`](../NormalityChecker/DiscoveryIntegration.lean#L1421) [GF-351](results.md#gf-351) | Weighted counts transfer by summing the extrema over each enclosure. |
+| [`DiscoveryIntegration.narrow_enclosure_transition_count`](../NormalityChecker/DiscoveryIntegration.lean#L1442) [GF-360](results.md#gf-360) | Count certified transitions from a single narrow enclosure. |
+| [`DiscoveryIntegration.erdos406_ternary_lag`](../NormalityChecker/DiscoveryIntegration.lean#L1493) [GF-370](results.md#gf-370) | Among three exponents separated by the ternary lifting period, one has next ternary digit two. |
+| [`DiscoveryIntegration.stoneham_23_prefix_numerator`](../NormalityChecker/DiscoveryIntegration.lean#L1539) [GF-363](results.md#gf-363) | For the Stoneham parameters `(b, c, s, g) = (2, 3, 1, 3)`, the head after `k > 0` terms has a numerator congruent to one modulo eight and modulo three. |
+| [`DiscoveryIntegration.endpoint_order_extension_limit`](../NormalityChecker/DiscoveryIntegration.lean#L1575) [GF-357](results.md#gf-357) | Abstract limit interface for a sequence of real endpoint arrays. |
+| [`DiscoveryIntegration.lambert_chain_low_counter`](../NormalityChecker/DiscoveryIntegration.lean#L1602) [GF-384](results.md#gf-384) | The lowest a(0) digits of each Lambert prefix are the level counter modulo b^(a(0)). |
+| [`DiscoveryIntegration.stoneham_23_actual_ternary_split`](../NormalityChecker/DiscoveryIntegration.lean#L1629) [GF-363](results.md#gf-363) [GF-364](results.md#gf-364) | Applies the special numerator theorem and ternary shift identity to `StonehamStatements.stoneham 2 3` with parameters `(b, c, s, g) = (2, 3, 1, 3)`. |
+| [`DiscoveryIntegration.finite_markov_policy_rational`](../NormalityChecker/DiscoveryIntegration.lean#L1646) [GF-389](results.md#gf-389) | A finite rational affine policy with strict loss or rank descent along every edge has rational values. |
+| [`DiscoveryIntegration.lambert_chain_simply_nonnormal_of_radix_or_initial_period`](../NormalityChecker/DiscoveryIntegration.lean#L1871) [GF-384](results.md#gf-384) | The mean digit proves simple nonnormality at radix at least three and for binary chains with initial period at least three. |
+
 ### FrontierEscape
 
 [`NormalityChecker/FrontierEscape.lean`](../NormalityChecker/FrontierEscape.lean)
@@ -3651,6 +3877,118 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`JointArithmeticFrontiers.dyadic_subset_completion`](../NormalityChecker/JointArithmeticFrontiers.lean#L1280) [GF-232](results.md#gf-232) | Every subset of [1,X] can be completed by distinct unused positive terms in (X²,4X²], with a power-of-two reduced denominator for its sum. |
 | [`JointArithmeticFrontiers.quadratic_dyadic_partition`](../NormalityChecker/JointArithmeticFrontiers.lean#L1390) [GF-232](results.md#gf-232) | There is one partition of the positive indices into finite dyadic-sum blocks. |
 
+### LambertActualDigits
+
+[`NormalityChecker/LambertActualDigits.lean`](../NormalityChecker/LambertActualDigits.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertActualDigits.lambertReal_summable`](../NormalityChecker/LambertActualDigits.lean#L95) [GF-455](results.md#gf-455) | The series defining the real Lambert sum is summable. |
+| [`LambertActualDigits.lambertReal_pos_lt_one`](../NormalityChecker/LambertActualDigits.lean#L105) [GF-455](results.md#gf-455) | The Lambert sum lies strictly between zero and one. |
+| [`LambertActualDigits.lambertReal_floor_prefix`](../NormalityChecker/LambertActualDigits.lean#L175) [GF-455](results.md#gf-455) | At every positive chain level the canonical binary prefix is exactly the prescribed word. |
+| [`LambertActualDigits.irrational_lambertReal`](../NormalityChecker/LambertActualDigits.lean#L203) [GF-455](results.md#gf-455) | The approximants with odd denominator prove irrationality of every valid Lambert sum. |
+| [`LambertActualDigits.actual_eq_model`](../NormalityChecker/LambertActualDigits.lean#L285) [GF-455](results.md#gf-455) | Within the first period, the periodic model agrees with the canonical digits. |
+| [`LambertActualDigits.modelBit_period_edits_le`](../NormalityChecker/LambertActualDigits.lean#L501) [GF-455](results.md#gf-455) | At most `i + 1` positions change over one period of the level-`i + 1` model. |
+| [`LambertActualDigits.modelFreq_step_bound`](../NormalityChecker/LambertActualDigits.lean#L581) [GF-455](results.md#gf-455) | Successive periodic frequencies differ by a summable bound, uniformly in the prefix length. |
+| [`LambertActualDigits.actualBit_model_edits_le`](../NormalityChecker/LambertActualDigits.lean#L709) [GF-455](results.md#gf-455) | The tail of the periodic edit costs bounds the error for every actual prefix length. |
+| [`LambertActualDigits.actualFreq_model_error`](../NormalityChecker/LambertActualDigits.lean#L726) [GF-455](results.md#gf-455) | The same uniform bound controls the error in the frequency of ones. |
+| [`LambertActualDigits.actualPairFreq_model_error`](../NormalityChecker/LambertActualDigits.lean#L759) [GF-455](results.md#gf-455) | For every prefix length, the tail edit budget controls the error in cyclic `11` counts. |
+| [`LambertActualDigits.tendsto_lambertReal_digitFreq`](../NormalityChecker/LambertActualDigits.lean#L811) [GF-455](results.md#gf-455) | The canonical binary one-frequency converges through all natural prefix lengths. |
+| [`LambertActualDigits.actualLambertSpectrum_eq_lambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L846) [GF-455](results.md#gf-455) [GF-458](results.md#gf-458) | The actual spectrum agrees with the series spectrum in both directions. |
+| [`LambertActualDigits.irrational_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L855) [GF-455](results.md#gf-455) | Every irrational value in the open spectrum interval is an actual frequency. |
+| [`LambertActualDigits.ten_seventeenths_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L861) [GF-455](results.md#gf-455) | The value ten seventeenths is an actual frequency. |
+| [`LambertActualDigits.three_fifths_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L866) [GF-455](results.md#gf-455) | The value three fifths is an actual frequency. |
+| [`LambertActualDigits.thirteen_twenty_fourths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L871) [GF-455](results.md#gf-455) | Thirteen twenty-fourths is excluded from the actual spectrum. |
+| [`LambertActualDigits.nine_sixteenths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L877) [GF-455](results.md#gf-455) | Nine sixteenths is excluded from the actual spectrum. |
+| [`LambertActualDigits.seven_twelfths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L882) [GF-455](results.md#gf-455) | Seven twelfths is excluded from the actual spectrum. |
+| [`LambertActualDigits.nineteen_thirty_seconds_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L887) [GF-455](results.md#gf-455) | Nineteen thirty-seconds is excluded from the actual spectrum. |
+| [`LambertActualDigits.twenty_nine_forty_eighths_not_mem_actualLambertSpectrum`](../NormalityChecker/LambertActualDigits.lean#L893) [GF-455](results.md#gf-455) | Twenty-nine forty-eighths is excluded from the actual spectrum. |
+
+### LambertDivisibilitySpectrum
+
+[`NormalityChecker/LambertDivisibilitySpectrum.lean`](../NormalityChecker/LambertDivisibilitySpectrum.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertDivisibilitySpectrum.chainDenom_one`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L50) | The first denominator of the one-based chain is two. |
+| [`LambertDivisibilitySpectrum.chainDenom_step`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L53) | The one-based denominator recursion. |
+| [`LambertDivisibilitySpectrum.chainDenom_growth`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L58) | Each step of a valid chain at least doubles its denominator. |
+| [`LambertDivisibilitySpectrum.pow_le_chainDenom`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L69) | The one-based lower bound `2^k ≤ a_k`. |
+| [`LambertDivisibilitySpectrum.chainDenom_strictMono`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L78) | A valid chain is strictly increasing, including its auxiliary value. |
+| [`LambertDivisibilitySpectrum.prefixWord_one`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L125) | The first prefix word has value one. |
+| [`LambertDivisibilitySpectrum.prefixWord_step`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L128) | The exact one-based prefix recursion. |
+| [`LambertDivisibilitySpectrum.prefixWord_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L160) | Every incremented prefix word fits in its binary window. |
+| [`LambertDivisibilitySpectrum.prefixWord_ruler`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L210) | The ruler is given by a finite modular prefix sum at any precision supplied by `a_k`. |
+| [`LambertDivisibilitySpectrum.trailingOnes_le`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L355) | The valuation is at most the one-based word index. |
+| [`LambertDivisibilitySpectrum.trailingOnes_even`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L391) | At every even index the valuation vanishes. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod4_one`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L399) | Indices congruent to one modulo four have valuation one. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod8_seven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L408) | Indices congruent to seven modulo eight have valuation two. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod16_three`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L415) | Indices congruent to three modulo sixteen have valuation three. |
+| [`LambertDivisibilitySpectrum.trailingOnes_mod16_eleven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L422) | Indices congruent to eleven modulo sixteen have valuation at least four. |
+| [`LambertDivisibilitySpectrum.trailingOnes_eleven`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L429) | The two possible valuations at index eleven. |
+| [`LambertDivisibilitySpectrum.trailingOnes_ruler`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L462) [GF-449](results.md#gf-449) | At any finite ruler precision past index `k`, the exact valuation is unchanged. |
+| [`LambertDivisibilitySpectrum.omegaPrefix_mod16`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L471) | The finite ruler sum is four modulo sixteen at every cutoff at or after index two. |
+| [`LambertDivisibilitySpectrum.blockCarry_odd`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L482) [GF-458](results.md#gf-458) | Odd blocks have carry one. |
+| [`LambertDivisibilitySpectrum.blockCarry_mod4_zero`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L488) | Blocks indexed by a multiple of four have carry two, including block zero. |
+| [`LambertDivisibilitySpectrum.blockCarry_even`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L494) | Even blocks have carry at least two. |
+| [`LambertDivisibilitySpectrum.blockCarry_pos`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L503) | Every block has positive carry. |
+| [`LambertDivisibilitySpectrum.blockCarry_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L540) [GF-449](results.md#gf-449) [GF-458](results.md#gf-458) | At each positive block the carry is already fixed before its first multiplier. |
+| [`LambertDivisibilitySpectrum.blockCarry_pair_causal`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L548) [GF-449](results.md#gf-449) | The even carry in each pair of blocks is fixed before the odd block begins. |
+| [`LambertDivisibilitySpectrum.freqTerm_summable`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L610) | The frequency correction series is absolutely summable. |
+| [`LambertDivisibilitySpectrum.blockTail_recursion`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L685) | The four-step recursion for the scaled remainder. |
+| [`LambertDivisibilitySpectrum.lambertFreq_prefix`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L706) | The initial three summands give the stated relation between the frequency and `U₄`. |
+| [`LambertDivisibilitySpectrum.blockTail_upper`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L743) | Every positive block has the same strict multiplier-dependent upper enclosure. |
+| [`LambertDivisibilitySpectrum.blockTail_twelve_lower`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L829) [GF-452](results.md#gf-452) | The first odd block after index eight has normalized remainder strictly greater than one. |
+| [`LambertDivisibilitySpectrum.blockTail_twelve_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L836) [GF-452](results.md#gf-452) | The remainder `U₁₂` is positive and strictly below five eighths. |
+| [`LambertDivisibilitySpectrum.blockTail_eight_lower`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L846) [GF-452](results.md#gf-452) | The normalized remainder at index eight is strictly greater than three quarters. |
+| [`LambertDivisibilitySpectrum.blockTail_four_bounds`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L870) [GF-452](results.md#gf-452) | The sharp two-sided enclosure for the first block. |
+| [`LambertDivisibilitySpectrum.lambertFreq_mem_Ioo`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L896) | A valid series frequency lies strictly between one half and five eighths. |
+| [`LambertDivisibilitySpectrum.irrational_two_block_cover`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1139) [GF-449](results.md#gf-449) | Two consecutive blocks of carries one and `c ≥ 2` cover the universal irrational interval. |
+| [`LambertDivisibilitySpectrum.irrational_mem_lambertSpectrum`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1331) [GF-449](results.md#gf-449) [GF-458](results.md#gf-458) | Every irrational point strictly between one half and five eighths is a series frequency. |
+| [`LambertDivisibilitySpectrum.adaptive_fixed_map`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1368) | An arithmetic fixed point, with the adaptive last multiplier `B*c - A`. |
+| [`LambertDivisibilitySpectrum.adaptive_fixed_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1392) [GF-451](results.md#gf-451) | Every admissible initial triple can enter a universal arithmetic fixed point. |
+| [`LambertDivisibilitySpectrum.d23_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1410) [GF-449](results.md#gf-449) | The D2.3 family has unit fixed residuals with composite predecessor of the denominator. |
+| [`LambertDivisibilitySpectrum.three_fifths_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1420) [GF-449](results.md#gf-449) | The D2.3 control frequency three fifths. |
+| [`LambertDivisibilitySpectrum.ten_seventeenths_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1426) [GF-451](results.md#gf-451) | Residual nine seventeenths, initial triple `(2,2,5)`, and blocks `(2,4,4,17*c-9)`. |
+| [`LambertDivisibilitySpectrum.odd_denominator_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1433) [GF-451](results.md#gf-451) | Universal fixed points with odd denominator `2*n+1` and initial triple `(2,2,5)`. |
+| [`LambertDivisibilitySpectrum.even_denominator_family_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1445) [GF-451](results.md#gf-451) | Universal fixed points with even denominator `7*(6*n+1)^2+1` and initial triple `(2,2,5)`. |
+| [`LambertDivisibilitySpectrum.nine_sixteenths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1596) [GF-449](results.md#gf-449) | The rational frequency nine sixteenths is excluded. |
+| [`LambertDivisibilitySpectrum.seven_twelfths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1601) [GF-449](results.md#gf-449) | The rational frequency seven twelfths is excluded. |
+| [`LambertDivisibilitySpectrum.nineteen_thirty_seconds_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1606) [GF-449](results.md#gf-449) | The rational frequency nineteen thirty-seconds is excluded. |
+| [`LambertDivisibilitySpectrum.thirteen_twenty_fourths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1611) [GF-449](results.md#gf-449) [GF-452](results.md#gf-452) | The rational frequency thirteen twenty-fourths is excluded. |
+| [`LambertDivisibilitySpectrum.twenty_nine_forty_eighths_not_mem`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1616) [GF-449](results.md#gf-449) [GF-452](results.md#gf-452) | The rational frequency twenty-nine forty-eighths is excluded. |
+| [`LambertDivisibilitySpectrum.blockTail_denominator_descent`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1621) [GF-451](results.md#gf-451) | A rational block tail has a rational successor whose reduced denominator divides its own. |
+| [`LambertDivisibilitySpectrum.universal_fixed_iff`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1648) [GF-451](results.md#gf-451) | On reduced fractions with room for the adaptive multiplier, a fixed block for every carry exists exactly when the composite-factor equation holds. |
+| [`LambertDivisibilitySpectrum.universal_fixed_divisibility_iff`](../NormalityChecker/LambertDivisibilitySpectrum.lean#L1704) [GF-451](results.md#gf-451) | The universal fixed-point criterion in terms of divisibility of the reduced denominator's predecessor and the reduced numerator. |
+
+### LambertPairSeparation
+
+[`NormalityChecker/LambertPairSeparation.lean`](../NormalityChecker/LambertPairSeparation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`LambertPairSeparation.cyclicPairCount_step_add`](../NormalityChecker/LambertPairSeparation.lean#L144) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | The next cyclic count plus the pairs erased by the carry equals the repeated count plus the left-neighbor bit. |
+| [`LambertPairSeparation.cyclicPairCount_step`](../NormalityChecker/LambertPairSeparation.lean#L199) [GF-456](results.md#gf-456) | Repetition multiplies the cyclic count. |
+| [`LambertPairSeparation.tendsto_cyclicPairFreq`](../NormalityChecker/LambertPairSeparation.lean#L297) [GF-456](results.md#gf-456) | The cyclic period means converge for every valid chain. |
+| [`LambertPairSeparation.lambertPairFreq_tail_bound`](../NormalityChecker/LambertPairSeparation.lean#L314) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | The exact carry bounds the remaining change by the level index divided by its denominator. |
+| [`LambertPairSeparation.tendsto_lambertReal_pairFreq`](../NormalityChecker/LambertPairSeparation.lean#L371) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | The actual canonical binary 11-frequency converges through all natural prefix lengths. |
+| [`LambertPairSeparation.tendsto_lambertReal_pairPrefixFreq`](../NormalityChecker/LambertPairSeparation.lean#L407) [GF-456](results.md#gf-456) [GF-457](results.md#gf-457) | Restricting to pairs wholly contained in the prefix gives the same limit. |
+| [`LambertPairSeparation.chainA_valid`](../NormalityChecker/LambertPairSeparation.lean#L494) [GF-456](results.md#gf-456) |  |
+| [`LambertPairSeparation.chainB_valid`](../NormalityChecker/LambertPairSeparation.lean#L496) [GF-456](results.md#gf-456) |  |
+| [`LambertPairSeparation.chains_stem`](../NormalityChecker/LambertPairSeparation.lean#L504) [GF-456](results.md#gf-456) | Both explicit chains start with the multipliers (2, 2, 5). |
+| [`LambertPairSeparation.chainA_block`](../NormalityChecker/LambertPairSeparation.lean#L510) [GF-456](results.md#gf-456) | The adaptive block rule for chain A with the carry from its own level word. |
+| [`LambertPairSeparation.chainB_first_block`](../NormalityChecker/LambertPairSeparation.lean#L520) [GF-456](results.md#gf-456) | The exceptional first block of chain B. |
+| [`LambertPairSeparation.chainB_block`](../NormalityChecker/LambertPairSeparation.lean#L528) [GF-456](results.md#gf-456) | The adaptive rule for all subsequent blocks of chain B. |
+| [`LambertPairSeparation.tendsto_chainA_oneFreq`](../NormalityChecker/LambertPairSeparation.lean#L594) [GF-456](results.md#gf-456) | The actual binary one-frequency of chain A converges through every prefix length. |
+| [`LambertPairSeparation.tendsto_chainB_oneFreq`](../NormalityChecker/LambertPairSeparation.lean#L601) [GF-456](results.md#gf-456) | The actual binary one-frequency of chain B converges through every prefix length. |
+| [`LambertPairSeparation.chainA_level11`](../NormalityChecker/LambertPairSeparation.lean#L723) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain A at level 11. |
+| [`LambertPairSeparation.chainB_level11`](../NormalityChecker/LambertPairSeparation.lean#L727) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain B at level 11. |
+| [`LambertPairSeparation.chainA_level12`](../NormalityChecker/LambertPairSeparation.lean#L731) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain A at level 12. |
+| [`LambertPairSeparation.chainB_level12`](../NormalityChecker/LambertPairSeparation.lean#L735) [GF-456](results.md#gf-456) | The denominator and exact cyclic count of chain B at level 12. |
+| [`LambertPairSeparation.pairFreq_separation_strong`](../NormalityChecker/LambertPairSeparation.lean#L739) [GF-456](results.md#gf-456) | Stronger rational endpoints for the two distinct limiting pair frequencies. |
+| [`LambertPairSeparation.chain_pair_separation`](../NormalityChecker/LambertPairSeparation.lean#L749) [GF-456](results.md#gf-456) | Both explicit real sums have one-frequency 10/17. |
+| [`LambertPairSeparation.exists_lambert_pair_separation`](../NormalityChecker/LambertPairSeparation.lean#L765) [GF-456](results.md#gf-456) | Two valid real Lambert chains with identical limiting canonical one-frequency and strictly separated limiting canonical overlapping pair frequencies. |
+
 ### MarkedListCapacity
 
 [`NormalityChecker/MarkedListCapacity.lean`](../NormalityChecker/MarkedListCapacity.lean)
@@ -3868,6 +4206,32 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`split_blocks`](../NormalityChecker/CertificateBlocks.lean#L30) |  |
 | [`prefix_block_bound`](../NormalityChecker/CertificateBlocks.lean#L37) | Full blocks suffice. |
 | [`normal_of_sparse_blocks`](../NormalityChecker/CertificateBlocks.lean#L66) | A geometric cell contains `L^k` full blocks of length `B^k`. |
+
+### DigitRecurrenceConsolidation
+
+[`NormalityChecker/DigitRecurrenceConsolidation.lean`](../NormalityChecker/DigitRecurrenceConsolidation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`DigitRecurrenceConsolidation.wordCount_ge_sum_windows`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L56) [GF-404](results.md#gf-404) | The sum of certified hits in disjoint windows gives a lower bound on the global count. |
+| [`DigitRecurrenceConsolidation.wordCount_tendsto_atTop_of_windows`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L79) [GF-404](results.md#gf-404) | Every certified sequence of disjoint windows with one contained hit per window yields divergence of the cumulative count, independently of coverage. |
+| [`DigitRecurrenceConsolidation.wordFreq_ge_coverage_sub_boundary`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L119) [GF-404](results.md#gf-404) | Partial coverage with a uniform local lower frequency. |
+| [`DigitRecurrenceConsolidation.wordFreq_liminf_ge_of_partial_coverage`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L145) [GF-404](results.md#gf-404) | A positive lower coverage and a uniform lower local frequency transfer to the global lower frequency if the normalized boundary loss tends to zero. |
+| [`DigitRecurrenceConsolidation.binary_positive_lower_transition_iff_strict_upper_discrepancy`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L172) [GF-322](results.md#gf-322) | GF-322, with the repository's overlapping-start convention. |
+| [`DigitRecurrenceConsolidation.card_words_avoiding_digit`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L178) [GF-405](results.md#gf-405) | The complete set of length-k words over Fin b that avoid d has (b−1)^k elements. |
+| [`DigitRecurrenceConsolidation.stationary_digit_lower_of_certificate`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L213) [GF-405](results.md#gf-405) | A successfully checked witness bounds the digit marginal of every feasible real stationary distribution. |
+| [`DigitRecurrenceConsolidation.digitFreq_liminf_of_certificate`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L236) [GF-405](results.md#gf-405) | Certified lower bounds on finitely many empirical word observables transfer to a digit's lower frequency. |
+| [`DigitRecurrenceConsolidation.binary_lambert_initial_two_prefix_bias`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L428) [GF-384](results.md#gf-384) | Candidate L v2's binary bias bound at cofinal greedy cutoffs. |
+| [`DigitRecurrenceConsolidation.lambert_chain_simply_nonnormal`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L581) [GF-384](results.md#gf-384) | Every strict divisibility-chain Lambert constant is simply nonnormal in its defining radix. |
+| [`DigitRecurrenceConsolidation.wordFreq_sub_tendsto_zero_of_hamming`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L680) [GF-364](results.md#gf-364) | Density-zero digit edits preserve every fixed-word frequency up to an error tending to zero. |
+| [`DigitRecurrenceConsolidation.discrepancy_sub_tendsto_zero_of_hamming`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L747) [GF-364](results.md#gf-364) | Density-zero Hamming changes preserve finite discrepancy asymptotically. |
+| [`DigitRecurrenceConsolidation.hamming_preserves_limits`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L809) [GF-364](results.md#gf-364) | In particular, density-zero Hamming stitching in base three preserves both limiting discrepancies and the upper and lower frequencies of every word. |
+| [`DigitRecurrenceConsolidation.ternary_discrepancy_le_pair_rates`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L840) [GF-364](results.md#gf-364) | Finite ternary pair test, with the same numerical cutoff as GF-364. |
+| [`DigitRecurrenceConsolidation.ternary_upper_discrepancy_le_pair_liminfs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L861) [GF-364](results.md#gf-364) | Quantitative sufficient direction of the ternary two-pair criterion. |
+| [`DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_of_pairs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L882) [GF-364](results.md#gf-364) | Positive lower frequencies for both classes of ternary pairs guarantee strict upper interval discrepancy. |
+| [`DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_iff_pairs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L1062) [GF-364](results.md#gf-364) | A ternary real has strict upper discrepancy exactly when both classes of nonconstant-center pairs have positive lower frequency. |
+| [`DigitRecurrenceConsolidation.ternary_stream_hamming_preserves_limits`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L1206) [GF-364](results.md#gf-364) | Density-zero changes to arbitrary symbolic ternary streams preserve their upper and lower discrepancies and every upper and lower word frequency. |
+| [`DigitRecurrenceConsolidation.ternary_stream_strict_upper_discrepancy_of_pairs`](../NormalityChecker/DigitRecurrenceConsolidation.lean#L1283) [GF-364](results.md#gf-364) | The positive lower pair frequencies can be supplied directly on a symbolic ternary stream. |
 
 ### DiscrepancyChecker
 
@@ -4210,6 +4574,153 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`ChebyshevPoleApproximation.chebyshev_pole_master_error`](../NormalityChecker/ChebyshevPoleApproximation.lean#L115) [CC-44](results.md#cc-44) | Master error bound for the single-pole (`1/(1+x)`) rounded Chebyshev-pole approximant: given the exact pole identity `2^e ln 2 + ∫_0^1 R_D = (2^e / T(-1))… |
 | [`ChebyshevPoleApproximation.integral_inv_one_add_eq_log_two`](../NormalityChecker/ChebyshevPoleApproximation.lean#L137) [CC-44](results.md#cc-44) | Exact integral of `1/(1+x)` over `[0, 1]` equals `Real.log 2`. |
 
+### ClassicalDigitBounds
+
+[`NormalityChecker/ClassicalDigitBounds.lean`](../NormalityChecker/ClassicalDigitBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ClassicalDigitBounds.quaternaryOuter_factor`](../NormalityChecker/ClassicalDigitBounds.lean#L79) |  |
+| [`ClassicalDigitBounds.quaternaryOuter_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L93) | On the fundamental phase interval, the polynomial can be positive only below one third. |
+| [`ClassicalDigitBounds.ternaryOuter_factor`](../NormalityChecker/ClassicalDigitBounds.lean#L112) |  |
+| [`ClassicalDigitBounds.ternaryOuter_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L130) |  |
+| [`ClassicalDigitBounds.digitFourier_eq_raw`](../NormalityChecker/ClassicalDigitBounds.lean#L147) |  |
+| [`ClassicalDigitBounds.norm_digitFourier_le_one`](../NormalityChecker/ClassicalDigitBounds.lean#L151) |  |
+| [`ClassicalDigitBounds.digitFourier_radix_shift`](../NormalityChecker/ClassicalDigitBounds.lean#L157) |  |
+| [`ClassicalDigitBounds.digit_interval`](../NormalityChecker/ClassicalDigitBounds.lean#L170) | Membership in the greedy half-open digit interval in scaled coordinates. |
+| [`ClassicalDigitBounds.zero_in_lookahead`](../NormalityChecker/ClassicalDigitBounds.lean#L177) | A phase below the truncated repeating-one expansion has a zero in the next digits. |
+| [`ClassicalDigitBounds.outer_average_le_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L301) | Finite orbit-to-digit transfer. |
+| [`ClassicalDigitBounds.quaternaryOuter_average`](../NormalityChecker/ClassicalDigitBounds.lean#L418) | A uniform prefix bound for the base-four outer polynomial. |
+| [`ClassicalDigitBounds.ternaryOuter_average`](../NormalityChecker/ClassicalDigitBounds.lean#L466) | A uniform prefix bound for the ternary outer polynomial. |
+| [`ClassicalDigitBounds.quaternary_zero_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L512) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ternary_zero_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L530) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.binaryCoefficient_bounds`](../NormalityChecker/ClassicalDigitBounds.lean#L554) |  |
+| [`ClassicalDigitBounds.binaryCoefficient_hasSum`](../NormalityChecker/ClassicalDigitBounds.lean#L573) |  |
+| [`ClassicalDigitBounds.quadraticCarry_parity`](../NormalityChecker/ClassicalDigitBounds.lean#L643) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.quadraticTail_hasSum`](../NormalityChecker/ClassicalDigitBounds.lean#L653) |  |
+| [`ClassicalDigitBounds.quadraticTail_eq_carry`](../NormalityChecker/ClassicalDigitBounds.lean#L691) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.sum_quadraticCarry`](../NormalityChecker/ClassicalDigitBounds.lean#L698) | Exact signed summation. |
+| [`ClassicalDigitBounds.quadraticCarry_ge_two_of_even`](../NormalityChecker/ClassicalDigitBounds.lean#L711) |  |
+| [`ClassicalDigitBounds.right_endpoint_grid_fourier_zero`](../NormalityChecker/ClassicalDigitBounds.lean#L723) | A complete residue grid with the zero residue represented by its right endpoint. |
+| [`ClassicalDigitBounds.avoiding_fixed_grid`](../NormalityChecker/ClassicalDigitBounds.lean#L750) [GF-462](results.md#gf-462) | Each representative of the uniform fixed grid lies in the closed zero-avoiding region. |
+| [`ClassicalDigitBounds.static_digit_obstruction`](../NormalityChecker/ClassicalDigitBounds.lean#L802) | A trigonometric minorant of degree at most b−1 outside the open digit interval has nonpositive constant term. |
+| [`ClassicalDigitBounds.static_digit_zero_obstruction`](../NormalityChecker/ClassicalDigitBounds.lean#L816) [GF-462](results.md#gf-462) | The static minorant obstruction for the zero cylinder. |
+| [`ClassicalDigitBounds.ternaryMiddle_factor`](../NormalityChecker/ClassicalDigitBounds.lean#L872) |  |
+| [`ClassicalDigitBounds.middleR_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L980) |  |
+| [`ClassicalDigitBounds.ternaryMiddle_nonpos`](../NormalityChecker/ClassicalDigitBounds.lean#L988) |  |
+| [`ClassicalDigitBounds.ternary_one_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L1040) | Finite signed ternary digit-one criterion, retaining the telescoping endpoint error. |
+| [`ClassicalDigitBounds.ternary_one_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1080) [GF-462](results.md#gf-462) | A strict signed Fourier margin gives a positive lower frequency of ternary digit one. |
+| [`ClassicalDigitBounds.digitFourier_neg`](../NormalityChecker/ClassicalDigitBounds.lean#L1110) |  |
+| [`ClassicalDigitBounds.lowFourier_neg`](../NormalityChecker/ClassicalDigitBounds.lean#L1115) |  |
+| [`ClassicalDigitBounds.wordAt_neg_add`](../NormalityChecker/ClassicalDigitBounds.lean#L1119) | A nonintegral scaled phase reflects its greedy digit across the radix midpoint. |
+| [`ClassicalDigitBounds.quaternary_three_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1202) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ternary_two_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1210) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ternary_all_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1220) [GF-462](results.md#gf-462) | The strict unsigned ternary criterion for all three greedy digits. |
+| [`ClassicalDigitBounds.quadraticCarry_positive_of_gap`](../NormalityChecker/ClassicalDigitBounds.lean#L1286) | The pair from the preceding one and a witness one makes the integer carry positive through the initial portion of a zero gap. |
+| [`ClassicalDigitBounds.quaternary_all_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L1500) | The joint base-four prefix bound, using cancellation between modes one and four. |
+| [`ClassicalDigitBounds.quaternary_all_of_limsup`](../NormalityChecker/ClassicalDigitBounds.lean#L1561) [GF-462](results.md#gf-462) | Every greedy base-four digit has positive lower frequency under the 5/48 bound. |
+| [`ClassicalDigitBounds.quaternary_all_of_limsup_one_twenty_fifth`](../NormalityChecker/ClassicalDigitBounds.lean#L1578) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.binaryPairs_eq_triangle`](../NormalityChecker/ClassicalDigitBounds.lean#L1599) |  |
+| [`ClassicalDigitBounds.binaryPairs_le_ones_sq`](../NormalityChecker/ClassicalDigitBounds.lean#L1623) |  |
+| [`ClassicalDigitBounds.binaryOnes_sqrt_two_of_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L1637) [GF-461](results.md#gf-461) | On the square-root scale, every constant smaller than √2 holds eventually. |
+| [`ClassicalDigitBounds.sum_quadraticCarry_eq_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L1658) | Signed carry summation with all endpoint terms displayed. |
+| [`ClassicalDigitBounds.binary_complement_of_irrational`](../NormalityChecker/ClassicalDigitBounds.lean#L1664) | On irrational inputs, complementing the binary expansion exchanges the two greedy digits. |
+| [`ClassicalDigitBounds.sqrt_two_complement`](../NormalityChecker/ClassicalDigitBounds.lean#L1686) |  |
+| [`ClassicalDigitBounds.golden_ratio_complement`](../NormalityChecker/ClassicalDigitBounds.lean#L1695) |  |
+| [`ClassicalDigitBounds.sum_positiveCarry_le_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L1808) | The exact cutoff upper bound for the positive parts of the carries. |
+| [`ClassicalDigitBounds.ternary_tenth_avoids_one`](../NormalityChecker/ClassicalDigitBounds.lean#L1952) [GF-462](results.md#gf-462) | The actual greedy ternary orbit of 1/10 omits digit one. |
+| [`ClassicalDigitBounds.ternary_tenth_fourier`](../NormalityChecker/ClassicalDigitBounds.lean#L1972) [GF-462](results.md#gf-462) | The exact two moments of the period-four avoiding orbit, along all prefix lengths. |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_weights`](../NormalityChecker/ClassicalDigitBounds.lean#L2015) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_invariant`](../NormalityChecker/ClassicalDigitBounds.lean#L2025) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_centered`](../NormalityChecker/ClassicalDigitBounds.lean#L2051) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_fourier_norm`](../NormalityChecker/ClassicalDigitBounds.lean#L2118) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.quaternaryAvoidingAverage_supported`](../NormalityChecker/ClassicalDigitBounds.lean#L2135) |  |
+| [`ClassicalDigitBounds.squareCoefficient_diagonal`](../NormalityChecker/ClassicalDigitBounds.lean#L2143) | Splitting off the diagonal leaves exactly twice the sum of one orientation. |
+| [`ClassicalDigitBounds.squareCoefficient_even_of_no_diagonal`](../NormalityChecker/ClassicalDigitBounds.lean#L2206) | The diagonal is the only possible odd contribution to a square coefficient. |
+| [`ClassicalDigitBounds.quadraticCarry_gap_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2220) | Each sufficiently long zero gap has a carry-positive initial segment of relative length at least 1-ε, conditional on the dyadic gap input. |
+| [`ClassicalDigitBounds.binaryPairs_pi_over_four`](../NormalityChecker/ClassicalDigitBounds.lean#L2347) [GF-461](results.md#gf-461) | A uniform square-root envelope for one counts bounds the ordered convolution by a quarter-disk area. |
+| [`ClassicalDigitBounds.binaryOnes_sqrt_eight_pi_of_pairs`](../NormalityChecker/ClassicalDigitBounds.lean#L2446) [GF-461](results.md#gf-461) | Every coefficient below √(8/π) is attained on arbitrarily long prefixes, provided the normalized ordered-pair counts have lower limit at least two. |
+| [`ClassicalDigitBounds.failedCarry_coverage`](../NormalityChecker/ClassicalDigitBounds.lean#L2514) | Long gaps are covered by witnesses, and short gaps cost at most D cuts per one. |
+| [`ClassicalDigitBounds.binaryPairs_lower_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2683) | Quantitative conditional ordered-pair bound, with the prefix and cutoff costs displayed. |
+| [`ClassicalDigitBounds.binaryPairs_eventually_two_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2776) | Conditional parity doubling along all prefixes. |
+| [`ClassicalDigitBounds.quadratic_binaryOnes_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2835) [GF-461](results.md#gf-461) | The two square-root frequency bounds for the binary ones of a monic quadratic root. |
+| [`ClassicalDigitBounds.binaryOnes_complement_eq_zero_count`](../NormalityChecker/ClassicalDigitBounds.lean#L2848) | The one count in the quadratic complement is the repository's greedy zero count. |
+| [`ClassicalDigitBounds.sqrt_two_binary_zeros_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2865) | The dyadic input for the complement of √2 gives both zero-count constants. |
+| [`ClassicalDigitBounds.golden_ratio_binary_zeros_of_Ridout`](../NormalityChecker/ClassicalDigitBounds.lean#L2881) | The dyadic input for the complement of the golden ratio gives both zero-count constants. |
+| [`ClassicalDigitBounds.ternaryAvoidingAverage_weights`](../NormalityChecker/ClassicalDigitBounds.lean#L2898) |  |
+| [`ClassicalDigitBounds.ternaryAvoidingAverage_invariant`](../NormalityChecker/ClassicalDigitBounds.lean#L2907) |  |
+| [`ClassicalDigitBounds.ternaryAvoidingAverage_fourier`](../NormalityChecker/ClassicalDigitBounds.lean#L2926) [GF-462](results.md#gf-462) |  |
+| [`ClassicalDigitBounds.ridoutGap_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3010) [GF-461](results.md#gf-461) | The only use of the dyadic approximation input is to find early witness ones in long gaps. |
+| [`ClassicalDigitBounds.quaternary_zero_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L3066) | All-prefix base-four inequality at every positive boundary allowance. |
+| [`ClassicalDigitBounds.ternary_zero_prefix`](../NormalityChecker/ClassicalDigitBounds.lean#L3078) | All-prefix ternary inequality at every positive boundary allowance. |
+| [`ClassicalDigitBounds.sqrt_two_binary_zeros_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3089) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.golden_ratio_binary_zeros_of_dyadic`](../NormalityChecker/ClassicalDigitBounds.lean#L3097) [GF-461](results.md#gf-461) |  |
+| [`ClassicalDigitBounds.frequently_wordAt_of_positive_liminf`](../NormalityChecker/ClassicalDigitBounds.lean#L3107) [GF-462](results.md#gf-462) | Every positive lower frequency gives arbitrarily late occurrences. |
+
+### ClassicalDigitObstructions
+
+[`NormalityChecker/ClassicalDigitObstructions.lean`](../NormalityChecker/ClassicalDigitObstructions.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ClassicalDigitObstructions.pade_determinant`](../NormalityChecker/ClassicalDigitObstructions.lean#L36) [GF-476](results.md#gf-476) | The adjacent Padé columns have alternating determinant of magnitude two. |
+| [`ClassicalDigitObstructions.pade_error_lt`](../NormalityChecker/ClassicalDigitObstructions.lean#L193) [GF-476](results.md#gf-476) | Strict Padé error bound from the opposite signs of consecutive integral remainders. |
+| [`ClassicalDigitObstructions.pade_odd_half_integer`](../NormalityChecker/ClassicalDigitObstructions.lean#L310) [GF-476](results.md#gf-476) | Integer coordinates of a good even-denominator approximation in the adjacent Padé columns. |
+| [`ClassicalDigitObstructions.euler_dyadic_liminf_ge_three_halves`](../NormalityChecker/ClassicalDigitObstructions.lean#L633) [GF-476](results.md#gf-476) | The lower limit of the scaled dyadic distance to Euler's number is at least three halves. |
+| [`ClassicalDigitObstructions.base4DecrementAugmented_card`](../NormalityChecker/ClassicalDigitObstructions.lean#L768) [GF-477](results.md#gf-477) | Freeing the last digit of a zero-free prefix gives the exact augmented cardinality. |
+| [`ClassicalDigitObstructions.base4DecrementAugmented_card_two`](../NormalityChecker/ClassicalDigitObstructions.lean#L790) [GF-477](results.md#gf-477) | The augmented set occupies twelve of the sixteen two-digit codes. |
+| [`ClassicalDigitObstructions.base4_carry_overlap`](../NormalityChecker/ClassicalDigitObstructions.lean#L824) [GF-477](results.md#gf-477) | A residue outside the augmented set forces a zero for either incoming carry. |
+| [`ClassicalDigitObstructions.base4_protected_shift_forces_zero`](../NormalityChecker/ClassicalDigitObstructions.lean#L838) [GF-477](results.md#gf-477) | If the sum of the two-digit base-4 words lies below four modulo 16, then the sum carries a base-4 zero at shift `k` or `k + 1`. |
+| [`ClassicalDigitObstructions.base4_zero_run_end_is_protected`](../NormalityChecker/ClassicalDigitObstructions.lean#L851) [GF-477](results.md#gf-477) | A zero followed by a nonzero digit detects a protected shift in the summands. |
+| [`ClassicalDigitObstructions.euler_binary_run_eventually_lt_index`](../NormalityChecker/ClassicalDigitObstructions.lean#L890) [GF-476](results.md#gf-476) | A run of length at least the shift index is impossible at every sufficiently late shift. |
+| [`ClassicalDigitObstructions.base4_frequently_protected_iff_zero`](../NormalityChecker/ClassicalDigitObstructions.lean#L957) [GF-477](results.md#gf-477) | For irrational sums, infinitely many protected shifts and infinitely many zeros are equivalent. |
+| [`ClassicalDigitObstructions.binary_pair_transition_coboundary`](../NormalityChecker/ClassicalDigitObstructions.lean#L1071) [GF-478](results.md#gf-478) | The two directed transition bounds and their sum, with one unit of endpoint loss per direction. |
+| [`ClassicalDigitObstructions.coprime_overlapping_word_partition`](../NormalityChecker/ClassicalDigitObstructions.lean#L1261) [GF-478](results.md#gf-478) | Exact prefix conservation for overlapping words across every coprime translate grid. |
+| [`ClassicalDigitObstructions.overlapping_word_partition_plus_one`](../NormalityChecker/ClassicalDigitObstructions.lean#L1288) [GF-478](results.md#gf-478) | For one extra translate past a full word grid, the excess is the same word in the multiple. |
+| [`ClassicalDigitObstructions.overlapping_word_partition_translate_lower`](../NormalityChecker/ClassicalDigitObstructions.lean#L1321) [GF-478](results.md#gf-478) | The plus-one translate grid alone supplies at least one hit per start on average. |
+| [`ClassicalDigitObstructions.overlapping_word_partition_minus_one`](../NormalityChecker/ClassicalDigitObstructions.lean#L1329) [GF-478](results.md#gf-478) | Removing one translate from a full word grid leaves the complementary word as the correction. |
+| [`ClassicalDigitObstructions.binary_transition_conservation`](../NormalityChecker/ClassicalDigitObstructions.lean#L1388) [GF-478](results.md#gf-478) | Binary transition conservation for the two residue classes of odd translate counts. |
+| [`ClassicalDigitObstructions.quadratic_binary_threshold_comparison`](../NormalityChecker/ClassicalDigitObstructions.lean#L1425) [GF-474](results.md#gf-474) | Comparison of the Phase 51, Candidate P, and Phase 52 monic digit thresholds. |
+| [`ClassicalDigitObstructions.atomic_approx_dominating_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L2511) [GF-474](results.md#gf-474) | The compact seven-row quadratic dual excludes squared mass at most `111/100` for any nonnegative atomic measure on `[0, 1]` whose convolution dominates… |
+| [`ClassicalDigitObstructions.binaryOnes_eventually_strict_111_of_interval`](../NormalityChecker/ClassicalDigitObstructions.lean#L2585) [GF-474](results.md#gf-474) | Quantitative finite transfer from interval convolution bounds to the strengthened bit-count threshold. |
+| [`ClassicalDigitObstructions.quadratic_binary_digits_strict_111_of_dyadic`](../NormalityChecker/ClassicalDigitObstructions.lean#L2654) [GF-474](results.md#gf-474) | The strict lower bound holds for each of the two canonical binary digits of an irrational root of an integral quadratic with leading coefficient 2^r q. |
+| [`ClassicalDigitObstructions.sqrt_two_binary_digits_strict_111_of_dyadic`](../NormalityChecker/ClassicalDigitObstructions.lean#L2710) [GF-474](results.md#gf-474) | Both greedy binary digits of √2 satisfy the strict monic bound under Ridout. |
+| [`ClassicalDigitObstructions.golden_ratio_binary_digits_strict_111_of_dyadic`](../NormalityChecker/ClassicalDigitObstructions.lean#L2719) [GF-474](results.md#gf-474) | Both greedy binary digits of the golden ratio satisfy the strict monic bound under Ridout. |
+| [`ClassicalDigitObstructions.atomic_midpoint_dominating_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L2911) [GF-474](results.md#gf-474) | The seven-row dual handles the exact midpoint grid with an added positive error measure. |
+| [`ClassicalDigitObstructions.finite_additive_two_basis_111`](../NormalityChecker/ClassicalDigitObstructions.lean#L3040) [GF-474](results.md#gf-474) | An unrestricted finite additive two-basis satisfies the explicit `50/111` bound. |
+| [`ClassicalDigitObstructions.finite_additive_two_basis_coefficient_lt`](../NormalityChecker/ClassicalDigitObstructions.lean#L3112) [GF-474](results.md#gf-474) | The leading coefficient of the finite additive basis bound is below `0.4585`. |
+
+### ComplementaryRadixBounds
+
+[`NormalityChecker/ComplementaryRadixBounds.lean`](../NormalityChecker/ComplementaryRadixBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`ComplementaryRadixBounds.run_top_le_shifted_zero`](../NormalityChecker/ComplementaryRadixBounds.lean#L116) [GF-483](results.md#gf-483) | Each completed top-digit run charges a distinct zero of the positive translate. |
+| [`ComplementaryRadixBounds.run_zero_le_shifted_top`](../NormalityChecker/ComplementaryRadixBounds.lean#L185) [GF-483](results.md#gf-483) | Each completed zero run charges a distinct top digit of the negative translate. |
+| [`ComplementaryRadixBounds.binary_order3_exclusion_fifth`](../NormalityChecker/ComplementaryRadixBounds.lean#L362) [GF-483](results.md#gf-483) | Every constant three-bit word in a nonzero fifth translate charges both source digits. |
+| [`ComplementaryRadixBounds.binary_triple_A1_coboundary`](../NormalityChecker/ComplementaryRadixBounds.lean#L511) [GF-483](results.md#gf-483) | The absolute single-bit contrasts of the three third translates have total at most `1 + 2/N`. |
+| [`ComplementaryRadixBounds.pade_ratio_distance_two_even`](../NormalityChecker/ComplementaryRadixBounds.lean#L773) [GF-482](results.md#gf-482) | Exact 2-adic distance between Padé ratios at distinct positive even indices. |
+| [`ComplementaryRadixBounds.pade_ratio_distance_two_odd`](../NormalityChecker/ComplementaryRadixBounds.lean#L787) [GF-482](results.md#gf-482) | Exact 2-adic distance on each odd index class modulo four. |
+| [`ComplementaryRadixBounds.pade_valuation_two_minus_seven`](../NormalityChecker/ComplementaryRadixBounds.lean#L801) [GF-482](results.md#gf-482) | The first product-seven difference has its 2-adic root at index two. |
+| [`ComplementaryRadixBounds.pade_valuation_two_seven_minus`](../NormalityChecker/ComplementaryRadixBounds.lean#L810) [GF-482](results.md#gf-482) | The reciprocal product-seven form has its 2-adic root at index minus two. |
+| [`ComplementaryRadixBounds.pade_odd_coordinates_signed_congruence`](../NormalityChecker/ComplementaryRadixBounds.lean#L908) [GF-482](results.md#gf-482) | The signed product of the odd Padé coordinates is `-1` modulo eight. |
+| [`ComplementaryRadixBounds.pade_valuation_two_product_three_or_five_lt_three`](../NormalityChecker/ComplementaryRadixBounds.lean#L917) [GF-482](results.md#gf-482) | Product-three and product-five forms have 2-adic valuation below three. |
+| [`ComplementaryRadixBounds.pade_dyadic_odd_product_exclusion`](../NormalityChecker/ComplementaryRadixBounds.lean#L1031) [GF-482](results.md#gf-482) | Large dyadic coordinates have absolute product at least nine, with signed positive product at least fifteen. |
+| [`ComplementaryRadixBounds.pade_dyadic_odd_product_large_index`](../NormalityChecker/ComplementaryRadixBounds.lean#L1086) [GF-482](results.md#gf-482) | Any dyadic form at a sufficiently large Padé index has absolute odd-coordinate product at least nine, independently of its exponent. |
+| [`ComplementaryRadixBounds.euler_dyadic_floor_nine_halves`](../NormalityChecker/ComplementaryRadixBounds.lean#L1255) [GF-482](results.md#gf-482) | The eventual scaled dyadic distance of Euler's number has lower limit at least nine halves. |
+| [`ComplementaryRadixBounds.euler_dyadic_floor_fifteen_halves_pos`](../NormalityChecker/ComplementaryRadixBounds.lean#L1275) [GF-482](results.md#gf-482) | The eventual signed scaled dyadic error for every integer below the scaled Euler value. |
+| [`ComplementaryRadixBounds.pade_valuation_three_add`](../NormalityChecker/ComplementaryRadixBounds.lean#L1473) [GF-482](results.md#gf-482) | Exact 3-adic valuation of the sum of consecutive Padé denominators. |
+| [`ComplementaryRadixBounds.pade_valuation_three_sub`](../NormalityChecker/ComplementaryRadixBounds.lean#L1485) [GF-482](results.md#gf-482) | Exact 3-adic valuation of the difference, including infinity at index one. |
+| [`ComplementaryRadixBounds.euler_bounded_scaled_exp_gap`](../NormalityChecker/ComplementaryRadixBounds.lean#L1777) [GF-482](results.md#gf-482) | Two bounded dyadic solutions with the same coordinates and index class have an exponential gap. |
+| [`ComplementaryRadixBounds.euler_smooth23_floor_five_halves`](../NormalityChecker/ComplementaryRadixBounds.lean#L2089) [GF-482](results.md#gf-482) | Along denominators `s * 2^u * 3^v`, the eventual scaled distance of Euler's number has lower limit at least five halves for every fixed positive cofactor `s`. |
+| [`ComplementaryRadixBounds.euler_ternary_window_has_transition`](../NormalityChecker/ComplementaryRadixBounds.lean#L2215) [GF-482](results.md#gf-482) | Every sufficiently late ternary window at positions `n + 1` through `2*n` contains a transition. |
+| [`ComplementaryRadixBounds.euler_ternary_transition_count`](../NormalityChecker/ComplementaryRadixBounds.lean#L2251) [GF-482](results.md#gf-482) | At least `Nat.log 2 N - C` transitions occur inside the first `N` ternary digits. |
+| [`ComplementaryRadixBounds.universal_pair_discrepancy_sharp`](../NormalityChecker/ComplementaryRadixBounds.lean#L2359) [GF-483](results.md#gf-483) | The given rational witness and its complementary translate both attain the sharp value at every positive even prefix length. |
+| [`ComplementaryRadixBounds.universal_pair_discrepancy_le_of_three_le`](../NormalityChecker/ComplementaryRadixBounds.lean#L2551) [GF-483](results.md#gf-483) | The complementary pair bound in bases at least three. |
+| [`ComplementaryRadixBounds.universal_pair_discrepancy_le`](../NormalityChecker/ComplementaryRadixBounds.lean#L2840) [GF-483](results.md#gf-483) | A base-`b` complementary pair has finite-prefix discrepancy at most `b/(b+1) + 1/N` in at least one coordinate. |
+| [`ComplementaryRadixBounds.universal_pair_liminf_discrepancy_le`](../NormalityChecker/ComplementaryRadixBounds.lean#L2856) [GF-483](results.md#gf-483) | The lower limiting discrepancy of at least one member of a complementary pair is at most `b/(b+1)`. |
+
 ### CorrectedNumeratorIncidence
 
 [`NormalityChecker/CorrectedNumeratorIncidence.lean`](../NormalityChecker/CorrectedNumeratorIncidence.lean)
@@ -4398,6 +4909,67 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`GaussianLogarithmRelations.gaussian_re_frobenius`](../NormalityChecker/GaussianLogarithmRelations.lean#L85) [CC-23](results.md#cc-23) | The real residue is invariant for both odd prime classes modulo four. |
 | [`GaussianLogarithmRelations.small_primitive_factors`](../NormalityChecker/GaussianLogarithmRelations.lean#L111) [CC-23](results.md#cc-23) | Both norm factors have a primitive prime in every exceptional case with odd n ≥ 7 and φ(n) < 16. |
 | [`GaussianLogarithmRelations.norm_valuation_system`](../NormalityChecker/GaussianLogarithmRelations.lean#L122) [CC-23](results.md#cc-23) | Solve the four prime-valuation equations of the surviving norm factors. |
+
+### GlobalArithmeticBounds
+
+[`NormalityChecker/GlobalArithmeticBounds.lean`](../NormalityChecker/GlobalArithmeticBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`GlobalArithmeticBounds.digit_partition_at`](../NormalityChecker/GlobalArithmeticBounds.lean#L155) [GF-470](results.md#gf-470) | At each position the translated digits and the reflected multiple supply exactly one copy of each digit. |
+| [`GlobalArithmeticBounds.digit_partition_count`](../NormalityChecker/GlobalArithmeticBounds.lean#L185) [GF-470](results.md#gf-470) | Exact prefix conservation for the additive–multiplicative digit tuple, including terminating expansions. |
+| [`GlobalArithmeticBounds.sum_digitPartitionCount`](../NormalityChecker/GlobalArithmeticBounds.lean#L204) [GF-470](results.md#gf-470) |  |
+| [`GlobalArithmeticBounds.exists_digitPartitionCount_ge_mean`](../NormalityChecker/GlobalArithmeticBounds.lean#L217) [GF-470](results.md#gf-470) | At each prefix some entry has at least its share of the total count. |
+| [`GlobalArithmeticBounds.exists_digitPartitionCount_limsup_ge`](../NormalityChecker/GlobalArithmeticBounds.lean#L230) [GF-470](results.md#gf-470) | Some fixed entry of the tuple has upper frequency at least the reciprocal of the base. |
+| [`GlobalArithmeticBounds.quadraticCosineTest_nonneg`](../NormalityChecker/GlobalArithmeticBounds.lean#L743) [GF-466](results.md#gf-466) | Exact positivity of the cosine test on the entire real line. |
+| [`GlobalArithmeticBounds.quadraticSineTest_abs_le`](../NormalityChecker/GlobalArithmeticBounds.lean#L776) [GF-466](results.md#gf-466) | The exact global cap on the odd sine harmonics. |
+| [`GlobalArithmeticBounds.quadraticFourier_rational_gain`](../NormalityChecker/GlobalArithmeticBounds.lean#L786) [GF-466](results.md#gf-466) | The rational bound on the dual objective uses Mathlib's twenty-decimal bound on π. |
+| [`GlobalArithmeticBounds.atomic_fourier_sum_difference`](../NormalityChecker/GlobalArithmeticBounds.lean#L825) [GF-466](results.md#gf-466) | Sum and difference Fourier coupling for finite real-weighted atomic measures. |
+| [`GlobalArithmeticBounds.atomic_quadratic_dual`](../NormalityChecker/GlobalArithmeticBounds.lean#L922) [GF-466](results.md#gf-466) | The degree-eleven dual inequality for finite atoms, using a uniform bound on the five nonconstant even Fourier modes. |
+| [`GlobalArithmeticBounds.quadratic_threshold_gt_previous`](../NormalityChecker/GlobalArithmeticBounds.lean#L956) [GF-466](results.md#gf-466) | The new monic squared threshold exceeds the Phase 50 squared threshold. |
+| [`GlobalArithmeticBounds.pade_polynomial_mod8192`](../NormalityChecker/GlobalArithmeticBounds.lean#L989) [GF-469](results.md#gf-469) | The thirteen-term odd-parameter Padé certificate holds at every integer input. |
+| [`GlobalArithmeticBounds.padeDenominator_pos`](../NormalityChecker/GlobalArithmeticBounds.lean#L1002) |  |
+| [`GlobalArithmeticBounds.padeDenominator_odd`](../NormalityChecker/GlobalArithmeticBounds.lean#L1011) |  |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_gt_dyadicBound`](../NormalityChecker/GlobalArithmeticBounds.lean#L1047) | Each later interleaved even denominator exceeds the upper bound for its dyadic part used in the valuation argument. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_initial`](../NormalityChecker/GlobalArithmeticBounds.lean#L1066) |  |
+| [`GlobalArithmeticBounds.padeDenominator_eq_signed_sum`](../NormalityChecker/GlobalArithmeticBounds.lean#L1133) | Finite reversed Padé expansion, linked to the defining denominator recurrence. |
+| [`GlobalArithmeticBounds.padeDenominator_adjacent`](../NormalityChecker/GlobalArithmeticBounds.lean#L1242) | The two adjacent reversed Padé expansions, with the central symmetric factors extracted. |
+| [`GlobalArithmeticBounds.padeEvenTerm_dvd_eight_pow`](../NormalityChecker/GlobalArithmeticBounds.lean#L1281) | Every two consecutive factors after the first contribute a factor of eight. |
+| [`GlobalArithmeticBounds.padeNormalized_prefix_valuation`](../NormalityChecker/GlobalArithmeticBounds.lean#L1336) | The polynomial certificate fixes the valuation of the normalized thirteen-term prefix. |
+| [`GlobalArithmeticBounds.padeNormalized_valuation`](../NormalityChecker/GlobalArithmeticBounds.lean#L1380) | Every extension of the normalized finite prefix has exact valuation two. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_valuation_even`](../NormalityChecker/GlobalArithmeticBounds.lean#L1447) [GF-469](results.md#gf-469) | Exact dyadic valuation of the even-indexed interleaved denominators. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_valuation_odd`](../NormalityChecker/GlobalArithmeticBounds.lean#L1610) [GF-469](results.md#gf-469) | Exact dyadic valuation of the odd-indexed interleaved denominators. |
+| [`GlobalArithmeticBounds.eulerEvenDenominator_power_two_iff`](../NormalityChecker/GlobalArithmeticBounds.lean#L1637) [GF-469](results.md#gf-469) | For the interleaved even denominators the only powers of two are 4 and 32. |
+| [`GlobalArithmeticBounds.euler_convergent_dyadic_values`](../NormalityChecker/GlobalArithmeticBounds.lean#L1684) [GF-469](results.md#gf-469) | Values of dyadic denominators in a sequence with Euler's continued-fraction denominator columns. |
+| [`GlobalArithmeticBounds.eulerConvergentDenominator_columns`](../NormalityChecker/GlobalArithmeticBounds.lean#L1810) [GF-469](results.md#gf-469) | The Padé columns come from the convergent denominator recurrence. |
+| [`GlobalArithmeticBounds.eulerConvergentDenominator_power_two_iff`](../NormalityChecker/GlobalArithmeticBounds.lean#L1819) [GF-469](results.md#gf-469) | The only powers of two attained in the continued-fraction denominator recurrence with Euler's coefficients are 1, 4 and 32. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_complement`](../NormalityChecker/GlobalArithmeticBounds.lean#L1875) [GF-466](results.md#gf-466) | Exact difference between the carries for y and its complement 1-y. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_modEq`](../NormalityChecker/GlobalArithmeticBounds.lean#L1887) | A carry with neither a one nor an occupied diagonal doubles modulo 2A. |
+| [`GlobalArithmeticBounds.doublingMinimumWeight_le`](../NormalityChecker/GlobalArithmeticBounds.lean#L1924) |  |
+| [`GlobalArithmeticBounds.doublingKappa_one`](../NormalityChecker/GlobalArithmeticBounds.lean#L1928) [GF-466](results.md#gf-466) |  |
+| [`GlobalArithmeticBounds.doublingKappa_nine`](../NormalityChecker/GlobalArithmeticBounds.lean#L1932) [GF-466](results.md#gf-466) |  |
+| [`GlobalArithmeticBounds.doublingCycle_lower`](../NormalityChecker/GlobalArithmeticBounds.lean#L1937) | Positive lifts of one doubling orbit dominate the mean cycle weight over a full block. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_hasSum`](../NormalityChecker/GlobalArithmeticBounds.lean#L2000) | The integer carry is exactly the signed weighted tail for a quadratic root. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_positive_of_gap`](../NormalityChecker/GlobalArithmeticBounds.lean#L2056) | In a zero gap, an occupied ordered pair before the gap end makes the carry positive. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_gap_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L2113) | Ridout's dyadic approximation hypothesis supplies a positive initial segment in every sufficiently long gap, with an arbitrary relative loss. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_good_block`](../NormalityChecker/GlobalArithmeticBounds.lean#L2146) | Once a run has furnished the dyadic factor, a full block of consecutive good cuts supplies the minimum weight of a doubling cycle. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_interval_lower`](../NormalityChecker/GlobalArithmeticBounds.lean#L2239) | Quantitative cycle lower bound on an arbitrary interval, charging each bad cut for the windows of consecutive good cuts that it can spoil. |
+| [`GlobalArithmeticBounds.signedQuadraticCarry_interval_upper`](../NormalityChecker/GlobalArithmeticBounds.lean#L2413) | Uniform upper estimate for the sum of positive carries in an interval. |
+| [`GlobalArithmeticBounds.badQuadraticCut_coverage`](../NormalityChecker/GlobalArithmeticBounds.lean#L2626) | Along sparse binary prefixes, the bad cuts have arbitrarily small relative weight. |
+| [`GlobalArithmeticBounds.binaryPairs_interval_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L2709) [GF-466](results.md#gf-466) | A uniform interval-convolution estimate. |
+| [`GlobalArithmeticBounds.quadraticSineTest_integral`](../NormalityChecker/GlobalArithmeticBounds.lean#L3074) | The integral used by the integer-harmonic dual. |
+| [`GlobalArithmeticBounds.doublingKappa_pos`](../NormalityChecker/GlobalArithmeticBounds.lean#L3245) |  |
+| [`GlobalArithmeticBounds.binaryOnes_eventually_strict_of_interval`](../NormalityChecker/GlobalArithmeticBounds.lean#L3253) | Finite Fourier transfer from uniform interval-convolution lower bounds to a strict square-root lower bound on the number of ones. |
+| [`GlobalArithmeticBounds.ridoutDyadic_add_int`](../NormalityChecker/GlobalArithmeticBounds.lean#L3335) | Dyadic approximation hypotheses are invariant under integer translations. |
+| [`GlobalArithmeticBounds.ridoutDyadic_neg`](../NormalityChecker/GlobalArithmeticBounds.lean#L3359) | Dyadic approximation hypotheses are invariant under reflection through zero. |
+| [`GlobalArithmeticBounds.quadratic_binaryOnes_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3398) | The strict Fourier lower bound for the greedy ones of a fractional quadratic root. |
+| [`GlobalArithmeticBounds.quadratic_binary_digits_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3411) [GF-466](results.md#gf-466) | The strict lower bound holds for each of the two canonical binary digits of an irrational root of an integral quadratic with leading coefficient 2^r q. |
+| [`GlobalArithmeticBounds.sqrt_two_binary_digits_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3467) [GF-466](results.md#gf-466) | Both greedy binary digits of √2 satisfy the strict monic bound under Ridout. |
+| [`GlobalArithmeticBounds.golden_ratio_binary_digits_strict_of_dyadic`](../NormalityChecker/GlobalArithmeticBounds.lean#L3476) [GF-466](results.md#gf-466) | Both greedy binary digits of the golden ratio satisfy the strict monic bound under Ridout. |
+| [`GlobalArithmeticBounds.doublingRepresentative_totient_period`](../NormalityChecker/GlobalArithmeticBounds.lean#L3493) | On an odd modulus, a totient-length walk repeats the underlying doubling cycle. |
+| [`GlobalArithmeticBounds.doublingMinimumWeight_attained`](../NormalityChecker/GlobalArithmeticBounds.lean#L3504) | The minimum defining κ is attained by a residue of the doubling permutation. |
+| [`GlobalArithmeticBounds.binaryPairs_interval_eventually_of_sparse`](../NormalityChecker/GlobalArithmeticBounds.lean#L3534) | The interval loss is uniformly little-o on any sequence of sparse scales. |
+| [`GlobalArithmeticBounds.quadratic_threshold_comparison`](../NormalityChecker/GlobalArithmeticBounds.lean#L3557) [GF-466](results.md#gf-466) | The new monic threshold exceeds the previous Fourier threshold, which exceeds √2. |
 
 ### GoldenCongruence
 
@@ -4871,6 +5443,421 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`PellOstrowski.pell_doubling_max_dwell_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1595) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 max dwell bound:** for any `k = k_Pell(M) ≥ 2`, the doubling orbit can remain at `k` for at most `3` consecutive steps (i.e. |
 | [`PellOstrowski.pell_doubling_unbounded_jump_from_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1685) [GF-68](results.md#gf-68) | **Unbounded upward jumps exclusively from `k_Pell = 1`:** for every `k' ≥ 1`, there exists `M > 0` with `k_Pell(M) = 1` and `k_Pell(2M) = k'`. |
 | [`PellOstrowski.pell_orbit_jump_sixty_four`](../NormalityChecker/PellOstrowskiOrbit.lean#L1792) [GF-68](results.md#gf-68) | Concrete doubling jump directly on the `2^n` orbit: `2^6 = 64 = P₁ + P₃ + 2 P₅` (`k_Pell = 1`) jumps to `2^7 = 128 = 2 P₅ + P₆` (`k_Pell = 5`). |
+
+### Phase54ArithmeticCertificates
+
+[`NormalityChecker/Phase54ArithmeticCertificates.lean`](../NormalityChecker/Phase54ArithmeticCertificates.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase54ArithmeticCertificates.atomic_approx_dominating_1118609`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L370) [GF-488](results.md#gf-488) | The A16 quadratic dual excludes squared mass at most `1118609/1000000` for any nonnegative atomic measure on `[0, 1]` whose convolution dominates uniform… |
+| [`Phase54ArithmeticCertificates.binaryOnes_eventually_strict_1118609_of_interval`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L444) [GF-488](results.md#gf-488) | Quantitative finite transfer from interval convolution bounds to the strengthened bit-count threshold. |
+| [`Phase54ArithmeticCertificates.atomic_midpoint_dominating_1118609`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L553) [GF-488](results.md#gf-488) | The A16 dual handles the exact midpoint grid with an added positive error measure. |
+| [`Phase54ArithmeticCertificates.finite_additive_two_basis_1118609`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L606) [GF-488](results.md#gf-488) | An unrestricted finite additive two-basis satisfies the explicit `500000/1118609` bound. |
+| [`Phase54ArithmeticCertificates.finite_additive_two_basis_1118609_coefficient`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L677) [GF-488](results.md#gf-488) |  |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L817) [GF-490](results.md#gf-490) | For each irrational real input, one of the two indicated quaternary expansions has three distinct recurrent digits. |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_e_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L877) [GF-490](results.md#gf-490) | The Padé irrationality argument supplies an unconditional input for Euler's number. |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L898) [GF-490](results.md#gf-490) |  |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_sqrt_two_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L902) [GF-490](results.md#gf-490) |  |
+| [`Phase54ArithmeticCertificates.base4_three_recurrent_golden_ratio_or_nine_mul`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L906) [GF-490](results.md#gf-490) |  |
+| [`Phase54ArithmeticCertificates.euler_ternary_upper_floor_seven_halves`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L960) [GF-489](results.md#gf-489) | For sufficiently late powers of three, every integer above the scaled Euler value has positive scaled error exceeding `7 / 2 - ε`. |
+| [`Phase54ArithmeticCertificates.euler_ternary_two_run_le_sub_two`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L1030) [GF-489](results.md#gf-489) | A ternary run of twos beginning at position `n + 1` eventually has length at most `n - 2`. |
+| [`Phase54ArithmeticCertificates.euler_ternary_round_up_dist_floor_seven_halves`](../NormalityChecker/Phase54ArithmeticCertificates.lean#L1062) [GF-489](results.md#gf-489) | The signed floor also bounds the distance to the nearest integer whenever the upper integer is nearest. |
+
+### Phase55ClassicalRecurrence
+
+[`NormalityChecker/Phase55ClassicalRecurrence.lean`](../NormalityChecker/Phase55ClassicalRecurrence.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase55ClassicalRecurrence.sampleDisc_add_laggedDisplacementAvg_le`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L88) [GF-495](results.md#gf-495) | Finite displacement plus interval discrepancy is at most one. |
+| [`Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_displacement`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L100) [GF-495](results.md#gf-495) | Displacement of a radix orbit bounds its finite interval discrepancy. |
+| [`Phase55ClassicalRecurrence.radixDiscrepancy_le_one_sub_natMul_displacement`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L107) [GF-495](results.md#gf-495) | A displacement lower bound at a positive integer multiple gives a bound at the original point. |
+| [`Phase55ClassicalRecurrence.radixDiscrepancy_displacement_sharp`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L122) [GF-495](results.md#gf-495) | The finite bound is attained by the ternary orbit of `1/4` at cutoff three and lag one. |
+| [`Phase55ClassicalRecurrence.ternary_run_frequency_deviation_ge`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L176) [GF-494](results.md#gf-494) | A constant run of relative length `r` forces one of the two prefix frequencies to deviate from `1/3` by at least `2*r/(3*(2+r))`. |
+| [`Phase55ClassicalRecurrence.ternary_run_frequency_deviation_eq_at_one`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L191) [GF-494](results.md#gf-494) | Equality at run ratio one is attainable by real prefix frequencies. |
+| [`Phase55ClassicalRecurrence.ternary_run_frequency_deviation_limsup`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L224) [GF-494](results.md#gf-494) | Runs of a fixed ternary digit with length asymptotic to their start force limsup frequency deviation at least `2/9`. |
+| [`Phase55ClassicalRecurrence.not_simplyNormalIn_of_ternary_runs`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L260) [GF-494](results.md#gf-494) | A sequence of asymptotically equal start and run lengths prevents ternary simple normality whenever the repeated symbol is a fixed ternary digit. |
+| [`Phase55ClassicalRecurrence.euler_ternary_two_run_successor_le_sixteen`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L547) [GF-494](results.md#gf-494) | At the upper Padé run boundary for twos, the following three ternary digits form a word of code at most sixteen. |
+| [`Phase55ClassicalRecurrence.exists_mul_word_recurrent_farey`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L593) [GF-497](results.md#gf-497) | The Farey recurrence bound is `b*b^L-1` in bases at least three and `ceil(16*b^L/7)-1` in base two. |
+| [`Phase55ClassicalRecurrence.exists_mul_all_digits_recurrent`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L720) [GF-497](results.md#gf-497) | The same positive multiple has every digit recurrent. |
+| [`Phase55ClassicalRecurrence.binaryOnes_eventually_strict_23_20_of_interval_of_atomic`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L770) [GF-496](results.md#gf-496) | Quantitative finite transfer from interval convolution bounds to the 23/20 bit-count threshold, assuming the real atomic exclusion. |
+| [`Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_of_midpoint`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L828) [GF-496](results.md#gf-496) | Transfer of the exact 23/20 midpoint exclusion to a finite additive two-basis. |
+| [`Phase55ClassicalRecurrence.finite_additive_two_basis_23_20_coefficient`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L900) [GF-496](results.md#gf-496) |  |
+| [`Phase55ClassicalRecurrence.sqrt_two_binary_digits_strict_23_20_of_dyadic_of_atomic`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L973) [GF-496](results.md#gf-496) | Both greedy binary digits of √2 satisfy the strict monic bound assuming dyadic Ridout and the real atomic exclusion. |
+| [`Phase55ClassicalRecurrence.golden_ratio_binary_digits_strict_23_20_of_dyadic_of_atomic`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L982) [GF-496](results.md#gf-496) | Both greedy binary digits of the golden ratio satisfy the strict monic bound assuming dyadic Ridout and the real atomic exclusion. |
+| [`Phase55ClassicalRecurrence.sqrt_twenty_three_tenths_gt_decimal`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L998) [GF-496](results.md#gf-496) | Exact rational comparison for the decimal lower endpoint of the target coefficient. |
+| [`Phase55ClassicalRecurrence.compact_mesh_certificate_23_20`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2242) [GF-496](results.md#gf-496) | At every sample of every compact row, the two integer wave values satisfy the stored bounds. |
+| [`Phase55ClassicalRecurrence.compactCosInt_first_quadrant`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2442) [GF-496](results.md#gf-496) | The stored first-quadrant cosine values enclose the exact real cosine to within one unit of the mesh scale. |
+| [`Phase55ClassicalRecurrence.compactCosInt_spec`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2463) [GF-496](results.md#gf-496) | The packed cosine lookup has uniform error at every integer mesh angle. |
+| [`Phase55ClassicalRecurrence.compact_real_mesh_bounds_23_20`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2704) [GF-496](results.md#gf-496) | The real difference and rounded residual wave sums obey the compact mesh bounds, including interpolation between the sampled points. |
+| [`Phase55ClassicalRecurrence.atomic_approx_dominating_23_20_of_row`](../NormalityChecker/Phase55ClassicalRecurrence.lean#L2735) [GF-496](results.md#gf-496) | The contradiction step for a real Fourier row. |
+
+### Phase56ClassicalRecurrence
+
+[`NormalityChecker/Phase56ClassicalRecurrence.lean`](../NormalityChecker/Phase56ClassicalRecurrence.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase56ClassicalRecurrence.ternaryDoubleCarry_bounds`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L42) [GF-502](results.md#gf-502) | Each doubling carry is a bit, including the carry into the integer part. |
+| [`Phase56ClassicalRecurrence.ternary_carry_endpoint`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L104) [GF-502](results.md#gf-502) | The companion ones split into the two orientations, whose difference telescopes. |
+| [`Phase56ClassicalRecurrence.ternary_carry_suffix`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L130) [GF-502](results.md#gf-502) | The doubling carry identity on the suffix from position `K` through position `N - 1`. |
+| [`Phase56ClassicalRecurrence.ternary_digit_of_companion_one`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L142) [GF-502](results.md#gf-502) | A companion one selects an outer digit by the parity of its occurrence number. |
+| [`Phase56ClassicalRecurrence.ternary_flipCount_le_wordCount`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L153) [GF-502](results.md#gf-502) | Each orientation of a doubling flip requires its corresponding outer digit. |
+| [`Phase56ClassicalRecurrence.ternary_min_outer_count`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L162) [GF-502](results.md#gf-502) | Half the number of companion ones, rounded down, bounds both outer counts from below. |
+| [`Phase56ClassicalRecurrence.ternary_outer_recurrence_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L213) [GF-502](results.md#gf-502) | Both outer digits recur exactly when the doubled number has a recurrent middle digit. |
+| [`Phase56ClassicalRecurrence.ternary_full_alphabet_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L231) [GF-502](results.md#gf-502) | All three digits recur if and only if the middle digit recurs in both `x` and `2*x`. |
+| [`Phase56ClassicalRecurrence.ternary_full_alphabet_goldenRatio_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L247) [GF-502](results.md#gf-502) | The companion middle digit for the golden ratio can be read in `√5`. |
+| [`Phase56ClassicalRecurrence.ternary_full_alphabet_sqrt_two_iff`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L255) [GF-502](results.md#gf-502) | The companion middle digit for `√2` can be read in `√8`. |
+| [`Phase56ClassicalRecurrence.ternaryDoubleCarry_goldenRatio_zero`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L269) [GF-502](results.md#gf-502) | The first companion one selects digit 2 of the golden ratio. |
+| [`Phase56ClassicalRecurrence.ternaryDoubleCarry_sqrt_two_zero`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L281) [GF-502](results.md#gf-502) | The first companion one selects digit 0 of the square root of two. |
+| [`Phase56ClassicalRecurrence.wordAt_base_mul`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L742) [GF-505](results.md#gf-505) | A base factor in the multiplier advances the word by one place. |
+| [`Phase56ClassicalRecurrence.exists_mul_word_recurrent_farey_sharp`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L827) [GF-505](results.md#gf-505) | In every base a multiplier at most `b * b^L - b - 1` gives the prescribed recurrent word. |
+| [`Phase56ClassicalRecurrence.radix_gap_mass_of_wait`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L917) [GF-501](results.md#gf-501) | Disjoint blocks ending at displacement hits give a lower bound on discrepancy gap mass. |
+| [`Phase56ClassicalRecurrence.eventually_radix_gap_of_wait`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L1089) [GF-501](results.md#gf-501) | Every coefficient strictly below the squared-logarithmic threshold holds eventually. |
+| [`Phase56ClassicalRecurrence.tendsto_radix_gap_of_all_waits`](../NormalityChecker/Phase56ClassicalRecurrence.lean#L1181) [GF-501](results.md#gf-501) | Arbitrarily small excess waiting slopes force the normalized gap mass to diverge. |
+
+### Phase56Quadratic2320
+
+[`NormalityChecker/Phase56Quadratic2320.lean`](../NormalityChecker/Phase56Quadratic2320.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase56Quadratic2320.compact_selector_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L179) [GF-500](results.md#gf-500) | Every vector of Fourier columns has a row, including zero columns and arc endpoints. |
+| [`Phase56Quadratic2320.differenceColumn`](../NormalityChecker/Phase56Quadratic2320.lean#L257) [GF-500](results.md#gf-500) | The cosine integral of the difference measure is the modulus of the sum column. |
+| [`Phase56Quadratic2320.midpoint_column_alias`](../NormalityChecker/Phase56Quadratic2320.lean#L330) [GF-500](results.md#gf-500) | At frequency `32 * N` the midpoint cosine column aliases to minus one. |
+| [`Phase56Quadratic2320.midpoint_integer_cos_zero`](../NormalityChecker/Phase56Quadratic2320.lean#L342) [GF-500](results.md#gf-500) | Nonaliased positive integer harmonics vanish on the midpoint grid. |
+| [`Phase56Quadratic2320.midpoint_cosine_reference_compare`](../NormalityChecker/Phase56Quadratic2320.lean#L377) [GF-500](results.md#gf-500) | Nonaliased midpoint moments differ from interval moments by a positive sinc factor. |
+| [`Phase56Quadratic2320.approximate_column_norm`](../NormalityChecker/Phase56Quadratic2320.lean#L477) [GF-500](results.md#gf-500) | The signed Lebesgue residual has its Fourier norm bounded by its mass plus the test error. |
+| [`Phase56Quadratic2320.midpoint_column_norm`](../NormalityChecker/Phase56Quadratic2320.lean#L493) [GF-500](results.md#gf-500) | The midpoint norm pays at most twice the positive error mass. |
+| [`Phase56Quadratic2320.compact_residual_coefficient_error`](../NormalityChecker/Phase56Quadratic2320.lean#L547) [GF-500](results.md#gf-500) | The sum of signed coefficient rounding errors controls every value of the real test. |
+| [`Phase56Quadratic2320.compact_residual_upper_of_reserve`](../NormalityChecker/Phase56Quadratic2320.lean#L554) [GF-500](results.md#gf-500) | The reserve in the real mesh majorizes a carrier with the stated coefficient error. |
+| [`Phase56Quadratic2320.signed_interval_residual_carrier`](../NormalityChecker/Phase56Quadratic2320.lean#L593) [GF-500](results.md#gf-500) | The unrounded residual carrier evaluates to the projected signed interval moments. |
+| [`Phase56Quadratic2320.signed_midpoint_residual_carrier`](../NormalityChecker/Phase56Quadratic2320.lean#L620) [GF-500](results.md#gf-500) | The unrounded residual carrier evaluates to the projected signed midpoint moments. |
+| [`Phase56Quadratic2320.atomic_approx_dominating_23_20_of_reserved_row`](../NormalityChecker/Phase56Quadratic2320.lean#L706) [GF-500](results.md#gf-500) | Transfer from a signed Fourier inequality and an audited sum of coefficient errors. |
+| [`Phase56Quadratic2320.compact_midpoint_error_cost_of_reserve`](../NormalityChecker/Phase56Quadratic2320.lean#L817) [GF-500](results.md#gf-500) | The negative residual mesh supplies the midpoint error budget in all 24 rows. |
+| [`Phase56Quadratic2320.atomic_midpoint_dominating_23_20_of_reserved_row`](../NormalityChecker/Phase56Quadratic2320.lean#L846) [GF-500](results.md#gf-500) | Exact midpoint transfer with a separate budget for the positive error measure. |
+| [`Phase56Quadratic2320.atomicApproxExclusion23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2184) [GF-500](results.md#gf-500) | Approximate interval domination by the atomic self-convolution forces squared mass above 23/20. |
+| [`Phase56Quadratic2320.atomicMidpointExclusion23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2207) [GF-500](results.md#gf-500) | Exact midpoint domination forces the squared-mass and error budget above 23/20. |
+| [`Phase56Quadratic2320.finite_additive_two_basis_23_20_unconditional`](../NormalityChecker/Phase56Quadratic2320.lean#L2232) [GF-500](results.md#gf-500) | The finite two-basis bound needs only the covering hypothesis. |
+| [`Phase56Quadratic2320.sqrt_two_binary_digits_strict_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2238) [GF-500](results.md#gf-500) | Either greedy binary digit of √2 satisfies the strict bound given dyadic Ridout. |
+| [`Phase56Quadratic2320.golden_ratio_binary_digits_strict_23_20`](../NormalityChecker/Phase56Quadratic2320.lean#L2244) [GF-500](results.md#gf-500) | Either greedy binary digit of the golden ratio satisfies the strict bound given dyadic Ridout. |
+
+### Phase57QuadraticFamily
+
+[`NormalityChecker/Phase57QuadraticFamily.lean`](../NormalityChecker/Phase57QuadraticFamily.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase57QuadraticFamily.root_translate_positive`](../NormalityChecker/Phase57QuadraticFamily.lean#L70) [GF-506](results.md#gf-506) | Translate the larger irrational root to its fractional part. |
+| [`Phase57QuadraticFamily.trace_fract`](../NormalityChecker/Phase57QuadraticFamily.lean#L119) [GF-506](results.md#gf-506) | Complementary fractional parts for irrational real numbers of integral trace. |
+| [`Phase57QuadraticFamily.trace_digit_complement`](../NormalityChecker/Phase57QuadraticFamily.lean#L134) [GF-506](results.md#gf-506) | The two greedy radix digits add to the largest digit at every position. |
+| [`Phase57QuadraticFamily.positiveCarry_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L184) [GF-506](results.md#gf-506) | The actual integer carries of the positive orientation lie between one and the one count plus `B + 2`, including at the initial cut. |
+| [`Phase57QuadraticFamily.interval_carry_stability`](../NormalityChecker/Phase57QuadraticFamily.lean#L302) [GF-506](results.md#gf-506) | Interval stability for positive carries. |
+| [`Phase57QuadraticFamily.pairMass_le_abel_envelope`](../NormalityChecker/Phase57QuadraticFamily.lean#L521) [GF-506](results.md#gf-506) | Finite convolution bound for a common additive error in the square-root envelope. |
+| [`Phase57QuadraticFamily.pairDefect_le_envelope`](../NormalityChecker/Phase57QuadraticFamily.lean#L549) [GF-506](results.md#gf-506) | The positive quadratic's initial interval defect under a finite upper envelope. |
+| [`Phase57QuadraticFamily.overshootConstant_gt_one_over_480`](../NormalityChecker/Phase57QuadraticFamily.lean#L587) [GF-506](results.md#gf-506) | The exact overshoot constant in the paper proof exceeds the stated rational threshold. |
+| [`Phase57QuadraticFamily.quad_ones_leading_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L619) [GF-506](results.md#gf-506) | Unconditional square-root lower bound on the binary limsup of the positive orientation. |
+| [`Phase57QuadraticFamily.defect_from_overshoot_envelope`](../NormalityChecker/Phase57QuadraticFamily.lean#L688) [GF-506](results.md#gf-506) | A putative eventual binary upper envelope forces saturation, with the leading defect coefficient and an explicit square-root error. |
+| [`Phase57QuadraticFamily.quad_ones_excess_of_saturation_endpoint`](../NormalityChecker/Phase57QuadraticFamily.lean#L756) [GF-506](results.md#gf-506) | The analytic endpoint estimate implies the full overshoot for a normalized root. |
+| [`Phase57QuadraticFamily.binaryOnes_eq_one_count`](../NormalityChecker/Phase57QuadraticFamily.lean#L803) [GF-506](results.md#gf-506) | The one-indexed coefficient sum is the greedy count of binary ones. |
+| [`Phase57QuadraticFamily.monic_binary_leading_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L839) [GF-506](results.md#gf-506) | The normalized theorem applies at every irrational larger monic root, including when the root or the trace is negative. |
+| [`Phase57QuadraticFamily.monic_binary_excess_of_saturation_endpoint`](../NormalityChecker/Phase57QuadraticFamily.lean#L859) [GF-506](results.md#gf-506) | Monic larger-root ones and smaller-root zeros have the same excess witnesses, given the analytic saturation endpoint for the larger root. |
+| [`Phase57QuadraticFamily.nonmaxCount_eq_nonzeroCount_neg`](../NormalityChecker/Phase57QuadraticFamily.lean#L887) [GF-506](results.md#gf-506) | Exact complement identity for aligned digit counts in any radix. |
+| [`Phase57QuadraticFamily.aligned_one_count_le`](../NormalityChecker/Phase57QuadraticFamily.lean#L946) [GF-506](results.md#gf-506) | A nonzero aligned radix-`2^k` digit accounts for at most `k` binary ones. |
+| [`Phase57QuadraticFamily.binary_excess_at_multiples`](../NormalityChecker/Phase57QuadraticFamily.lean#L971) [GF-506](results.md#gf-506) | Padding by fewer than `k` bits preserves every strict binary excess coefficient. |
+| [`Phase57QuadraticFamily.aligned_excess_of_binary_excess`](../NormalityChecker/Phase57QuadraticFamily.lean#L1020) [GF-506](results.md#gf-506) | Exact `k^(-9/10)` transfer of the binary overshoot to nonzero aligned digits. |
+| [`Phase57QuadraticFamily.aligned_nonmax_excess_of_binary_excess`](../NormalityChecker/Phase57QuadraticFamily.lean#L1048) [GF-506](results.md#gf-506) | The aligned excess for departures from the maximal digit follows from the excess at the negation of the original argument. |
+| [`Phase57QuadraticFamily.base4_parity_defect`](../NormalityChecker/Phase57QuadraticFamily.lean#L1352) [GF-506](results.md#gf-506) | The finite modulo-four argument constrains how many pairs of adjacent binary ones can share a base-four digit. |
+| [`Phase57QuadraticFamily.monic_base4_nonzero_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1576) [GF-506](results.md#gf-506) | The larger root attains a base-four leading coefficient strictly above `(leadingConstant + 1/12) / sqrt 2`. |
+| [`Phase57QuadraticFamily.monic_base4_nonmax_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1585) [GF-506](results.md#gf-506) | The same strict base-four lead holds for departures from 3 of the smaller root. |
+| [`Phase57QuadraticFamily.binary_count_dyadic_shift`](../NormalityChecker/Phase57QuadraticFamily.lean#L1602) [GF-506](results.md#gf-506) | Multiplication by a power of two drops exactly that many initial binary digits. |
+| [`Phase57QuadraticFamily.defect_dyadic_shift`](../NormalityChecker/Phase57QuadraticFamily.lean#L1661) [GF-506](results.md#gf-506) | Deleting a dyadic prefix costs at most the initial reference mass and the ordered pairs involving one of the deleted bits. |
+| [`Phase57QuadraticFamily.dyadic_binary_leading_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1765) [GF-506](results.md#gf-506) | Binary square-root witnesses for both roots with power-of-two leading coefficient. |
+| [`Phase57QuadraticFamily.dyadic_binary_excess_of_saturation_endpoint`](../NormalityChecker/Phase57QuadraticFamily.lean#L1796) [GF-506](results.md#gf-506) | Binary excess for the power-of-two leading coefficient case, conditional only on the endpoint for the scaled monic orientation. |
+| [`Phase57QuadraticFamily.dyadic_base4_nonzero_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1902) [GF-506](results.md#gf-506) | The base-four leading improvement survives a dyadic prefix, including odd prefix lengths which alter the alignment of all subsequent pairs. |
+| [`Phase57QuadraticFamily.dyadic_base4_nonmax_frequently`](../NormalityChecker/Phase57QuadraticFamily.lean#L1914) [GF-506](results.md#gf-506) | The base-four improvement for departures from 3 of a smaller root with power-of-two leading coefficient. |
+| [`Phase57QuadraticFamily.quadratic_vieta`](../NormalityChecker/Phase57QuadraticFamily.lean#L1933) [GF-506](results.md#gf-506) | Ordered real roots of the indicated quadratic satisfy its Vieta identities. |
+| [`Phase57QuadraticFamily.irrational_of_irreducible_monic_quadratic`](../NormalityChecker/Phase57QuadraticFamily.lean#L1942) [GF-506](results.md#gf-506) | A real root of a monic integer quadratic irreducible over the rationals is irrational. |
+| [`Phase57QuadraticFamily.base4_coefficient_strict`](../NormalityChecker/Phase57QuadraticFamily.lean#L1981) [GF-506](results.md#gf-506) | The explicit base-four increment is strictly greater than the required (1/12). |
+| [`Phase57QuadraticFamily.irreducible_monic_quadratic_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L1987) [GF-506](results.md#gf-506) | Leading bounds for an irreducible monic quadratic specified by its real root equations. |
+| [`Phase57QuadraticFamily.dyadic_quadratic_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2000) [GF-506](results.md#gf-506) | Leading bounds for an irrational quadratic pair with leading coefficient `2^r`. |
+| [`Phase57QuadraticFamily.sqrt_nonsquare_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2010) [GF-506](results.md#gf-506) | Every nonsquare natural radicand gives the unconditional binary and base-four bounds. |
+| [`Phase57QuadraticFamily.concrete_radical_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2028) [GF-506](results.md#gf-506) | The radical examples include the nonsquarefree radicands 8 and 12. |
+| [`Phase57QuadraticFamily.golden_ratio_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2051) [GF-506](results.md#gf-506) | The golden ratio and its conjugate. |
+| [`Phase57QuadraticFamily.negative_trace_digit_bounds`](../NormalityChecker/Phase57QuadraticFamily.lean#L2058) [GF-506](results.md#gf-506) | Both roots of `X^2 + 11 X + 29` are negative and have the stated digit bounds. |
+
+### Phase57TernaryCarry
+
+[`NormalityChecker/Phase57TernaryCarry.lean`](../NormalityChecker/Phase57TernaryCarry.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase57TernaryCarry.ternary_double_102_forces_perm`](../NormalityChecker/Phase57TernaryCarry.lean#L53) [GF-511](results.md#gf-511) | A doubled `102` is aligned with `012` or `201` in the original expansion. |
+| [`Phase57TernaryCarry.ternary_double_120_forces_perm`](../NormalityChecker/Phase57TernaryCarry.lean#L67) [GF-511](results.md#gf-511) | A doubled `120` is aligned with `021` or `210` in the original expansion. |
+| [`Phase57TernaryCarry.ternary_double_perm_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L81) [GF-511](results.md#gf-511) | Either doubled trigger forces each digit somewhere in the aligned three places. |
+| [`Phase57TernaryCarry.ternary_double_perm_count`](../NormalityChecker/Phase57TernaryCarry.lean#L107) [GF-511](results.md#gf-511) | The two kinds of triggers contribute disjoint windows to each original digit count. |
+| [`Phase57TernaryCarry.ternary_perm_count_goldenRatio`](../NormalityChecker/Phase57TernaryCarry.lean#L177) [GF-511](results.md#gf-511) | Disjoint-window count for the golden ratio and its √5 companion. |
+| [`Phase57TernaryCarry.ternary_perm_count_sqrt_two`](../NormalityChecker/Phase57TernaryCarry.lean#L183) [GF-511](results.md#gf-511) | Disjoint-window count for √2 and its √8 companion. |
+| [`Phase57TernaryCarry.orderOf_three_dyadic`](../NormalityChecker/Phase57TernaryCarry.lean#L264) [GF-511](results.md#gf-511) | The multiplicative order of 3 modulo `2^(k+1)` is `2^(k-1)`. |
+| [`Phase57TernaryCarry.ternary_dyadic_cosets`](../NormalityChecker/Phase57TernaryCarry.lean#L345) [GF-511](results.md#gf-511) | The orbit of an odd residue is exactly its class: `1,3 mod 8` or `5,7 mod 8`. |
+| [`Phase57TernaryCarry.ternary_dyadic_cosets_meet_thirds`](../NormalityChecker/Phase57TernaryCarry.lean#L360) [GF-511](results.md#gf-511) | For each odd residue class modulo 8 grouped as above, every open third contains a member. |
+| [`Phase57TernaryCarry.ternary_pow2_ones_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L400) [GF-511](results.md#gf-511) | A word of `2^(k-1)` ones in `2^k*x` forces every digit in the aligned window of `x`. |
+| [`Phase57TernaryCarry.ternary_eight_1111_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L471) [GF-511](results.md#gf-511) | The `k = 3` case: `1111` in `8*x` forces every digit in the aligned four places. |
+| [`Phase57TernaryCarry.ternary_eight_1111_witness`](../NormalityChecker/Phase57TernaryCarry.lean#L478) [GF-511](results.md#gf-511) | The `1111` trigger really occurs, for example at the first digit of `8*(1/16)`. |
+| [`Phase57TernaryCarry.ternary_eight_111_full_alphabet`](../NormalityChecker/Phase57TernaryCarry.lean#L489) [GF-511](results.md#gf-511) | In `8*x` already the shorter word `111` forces all three digits in `x` within five places. |
+| [`Phase57TernaryCarry.ternary_eight_11_counterexample`](../NormalityChecker/Phase57TernaryCarry.lean#L523) [GF-511](results.md#gf-511) | `11` does not force the full alphabet in `8*x`: the native expansion `0.2002₃` has no digit 1 anywhere. |
+| [`Phase57TernaryCarry.ternary_1111_full_alphabet_goldenRatio`](../NormalityChecker/Phase57TernaryCarry.lean#L574) [GF-511](results.md#gf-511) | A `1111` in the √5 companion forces all aligned digits in the golden ratio. |
+| [`Phase57TernaryCarry.ternary_1111_full_alphabet_sqrt_two`](../NormalityChecker/Phase57TernaryCarry.lean#L580) [GF-511](results.md#gf-511) | A `1111` in √128 forces all aligned digits in √2. |
+| [`Phase57TernaryCarry.ternary_111_full_alphabet_goldenRatio`](../NormalityChecker/Phase57TernaryCarry.lean#L585) [GF-511](results.md#gf-511) | A `111` in the √5 companion forces all three digits in the five-place window of the golden ratio. |
+| [`Phase57TernaryCarry.ternary_111_full_alphabet_sqrt_two`](../NormalityChecker/Phase57TernaryCarry.lean#L591) [GF-511](results.md#gf-511) | A `111` in √128 forces all three digits in the five-place window of √2. |
+| [`Phase57TernaryCarry.ternary_1111_goldenRatio_witness`](../NormalityChecker/Phase57TernaryCarry.lean#L602) [GF-511](results.md#gf-511) | An occurrence in a genuine quadratic companion, at start `n = 2`. |
+| [`Phase57TernaryCarry.ternary_sqrt_five_square_residue`](../NormalityChecker/Phase57TernaryCarry.lean#L624) [GF-507](results.md#gf-507) | At any cut `m ≥ 4`, the closed residue interval `[4/81, 1/2]` forces a middle digit in the next two places. |
+| [`Phase57TernaryCarry.ternary_sqrt_five_square_residue_at_eight`](../NormalityChecker/Phase57TernaryCarry.lean#L731) [GF-507](results.md#gf-507) | A genuine cut in the interval, with the first following digit equal to 2. |
+| [`Phase57TernaryCarry.ternary_doubleCarry_half_iff`](../NormalityChecker/Phase57TernaryCarry.lean#L756) [GF-511](results.md#gf-511) | In the terminating convention, equality at `1/2` belongs to carry state 1. |
+| [`Phase57TernaryCarry.ternary_recurrence_of_half_visits`](../NormalityChecker/Phase57TernaryCarry.lean#L779) [GF-511](results.md#gf-511) | Infinite visits to both halves force both flip directions, both original outer digits, and the doubled middle digit to recur at arbitrarily late positions. |
+| [`Phase57TernaryCarry.ternary_carry_state_density`](../NormalityChecker/Phase57TernaryCarry.lean#L819) [GF-511](results.md#gf-511) | A fixed discrepancy bound on arbitrarily long prefixes gives each carry state upper visiting density at least `1/2 - θ`. |
+| [`Phase57TernaryCarry.ternary_carry_state_density_of_disc_lt_half`](../NormalityChecker/Phase57TernaryCarry.lean#L857) [GF-511](results.md#gf-511) | A lower limiting extreme discrepancy strictly below `1/2` gives positive upper visiting density for each carry state. |
+| [`Phase57TernaryCarry.ternary_outer_recurrence_of_disc_lt_half`](../NormalityChecker/Phase57TernaryCarry.lean#L872) [GF-511](results.md#gf-511) | Below the half-circle discrepancy threshold both flips recur, so 0 and 2 recur in `y`, and 1 recurs in its double. |
+
+### Phase58AllRadixQuadratic
+
+[`NormalityChecker/Phase58AllRadixQuadratic.lean`](../NormalityChecker/Phase58AllRadixQuadratic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase58AllRadixQuadratic.radixCarry_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L241) [GF-512](results.md#gf-512) | All integer carries of the positive normalized quadratic are positive and bounded linearly by the preceding nonzero count. |
+| [`Phase58AllRadixQuadratic.radixCarry_mod_two`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L312) [GF-512](results.md#gf-512) | In an even radix only the linear digit term and the diagonal pair affect carry parity. |
+| [`Phase58AllRadixQuadratic.radixCarry_even_of_regular`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L327) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixCarry_one_count_le`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L365) [GF-512](results.md#gf-512) | The number of unit carries through cut \(N\), including cut zero, in an even radix. |
+| [`Phase58AllRadixQuadratic.pairInterval_unordered`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L430) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.pairInterval_eq_prefix_sub`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L446) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radix_pairInterval_explicit`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L835) [GF-512](results.md#gf-512) | The integer-scaled interval pair-count bound, with error depending only on the radix, the normalized linear coefficient and the window parameters. |
+| [`Phase58AllRadixQuadratic.radix_pairInterval`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L990) [GF-512](results.md#gf-512) | The all-interval bound with a nonnegative integral error budget. |
+| [`Phase58AllRadixQuadratic.radixK_pos`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1006) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_even`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1016) [GF-512](results.md#gf-512) | Closed form of the improved even-radix coefficient. |
+| [`Phase58AllRadixQuadratic.radixK_odd`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1042) [GF-512](results.md#gf-512) | Closed form of the improved odd-radix coefficient. |
+| [`Phase58AllRadixQuadratic.radixK_pairInterval`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1078) [GF-512](results.md#gf-512) | The improved interval bound with the parity-dependent value of \(K_b^+\). |
+| [`Phase58AllRadixQuadratic.normalized_eventually_23_20`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1212) [GF-512](results.md#gf-512) | The interval bound also yields the strict \(23/20\) convolution improvement, with no Diophantine approximation hypothesis. |
+| [`Phase58AllRadixQuadratic.radixCoeff_fract`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1262) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.nonmaxCount_eq_nonzeroCount_conjugate`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1275) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.monic_allRadix_pairInterval`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1287) [GF-512](results.md#gf-512) | All-interval pair counts for the larger root, before any integer translation. |
+| [`Phase58AllRadixQuadratic.monic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1298) [GF-512](results.md#gf-512) | Eventual and frequent bounds for the nonzero digits of the larger root and the nonmaximal digits of the smaller root. |
+| [`Phase58AllRadixQuadratic.irreducible_monic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1308) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.monic_allRadix_eventually_23_20`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1320) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.digitCount_scale_pow`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1392) [GF-512](results.md#gf-512) | Multiplication by a radix power removes exactly the initial whole digits. |
+| [`Phase58AllRadixQuadratic.localized_monic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1429) [GF-512](results.md#gf-512) | If the leading coefficient divides a radix power, the exact whole-digit shift preserves both square-root thresholds for the two roots. |
+| [`Phase58AllRadixQuadratic.nonzeroCount_mul_le_window`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1487) [GF-512](results.md#gf-512) | A nonzero output digit of multiplication by \(a\le b^s\) requires a nonzero input digit in its length-\(s+1\) carry window. |
+| [`Phase58AllRadixQuadratic.nonmonic_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1534) [GF-512](results.md#gf-512) | Arbitrary positive leading coefficient, with the carry-window loss \(1+\lceil\log_b a\rceil\) in both square-root coefficients. |
+| [`Phase58AllRadixQuadratic.radixK_base2`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1568) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base3`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1572) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base4`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1576) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base5`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1580) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base8`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1584) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base9`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1588) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.radixK_base10`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1592) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.sqrt_nonsquare_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1597) [GF-512](results.md#gf-512) | A nonsquare natural radicand needs no squarefreeness assumption. |
+| [`Phase58AllRadixQuadratic.golden_ratio_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1608) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.negative_trace_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1617) [GF-512](results.md#gf-512) | The two negative real roots of \(X^2+11X+29\). |
+| [`Phase58AllRadixQuadratic.concrete_allRadix_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1637) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base3_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1651) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base4_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1654) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base5_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1657) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base8_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1660) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.concrete_base10_bounds`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1663) [GF-512](results.md#gf-512) |  |
+| [`Phase58AllRadixQuadratic.sqrt_two_binary_quaternary_eventually`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1667) [GF-512](results.md#gf-512) | Explicit \(23/20\) improvements for the binary and quaternary counts of \(\sqrt2\). |
+| [`Phase58AllRadixQuadratic.nonmonic_sqrt_two_examples`](../NormalityChecker/Phase58AllRadixQuadratic.lean#L1694) [GF-512](results.md#gf-512) | The polynomial \(2X^2-1\) has a lossless transfer in base four and a carry-window transfer in base three. |
+
+### Phase58SaturationEndpoint
+
+[`NormalityChecker/Phase58SaturationEndpoint.lean`](../NormalityChecker/Phase58SaturationEndpoint.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase58SaturationEndpoint.finite_endpoint_of_column_estimates`](../NormalityChecker/Phase58SaturationEndpoint.lean#L468) [GF-513](results.md#gf-513) | The finite reflection-fiber step. |
+| [`Phase58SaturationEndpoint.saturationEndpoint_of_column_estimates`](../NormalityChecker/Phase58SaturationEndpoint.lean#L480) [GF-513](results.md#gf-513) | The exact endpoint predicate follows from eventual column caps and a frequent energy bound, restricted to genuine binary coefficients. |
+| [`Phase58SaturationEndpoint.saturated_abel_limit`](../NormalityChecker/Phase58SaturationEndpoint.lean#L644) [GF-513](results.md#gf-513) | Saturation forces the real Abel transform of the bit stream to have the square-root singularity with coefficient `sqrt 2`. |
+| [`Phase58SaturationEndpoint.saturated_exponential_moment`](../NormalityChecker/Phase58SaturationEndpoint.lean#L722) [GF-513](results.md#gf-513) | Every fixed exponential moment needed for Laplace inversion is determined by saturation. |
+| [`Phase58SaturationEndpoint.saturated_prefix_profile`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1059) [GF-513](results.md#gf-513) | Inverting the Abel moments by continuous cutoff tests recovers the sharp one-count profile of a saturated binary support. |
+| [`Phase58SaturationEndpoint.saturationEndpoint_of_profile_and_energy`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1199) [GF-513](results.md#gf-513) | In the endpoint argument, the sharp Abel one-count profile implies both eventual column estimates; the only other analytic input is the squared defect. |
+| [`Phase58SaturationEndpoint.saturated_frequent_energy`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1505) [GF-513](results.md#gf-513) | Saturation forces squared defect at least `19N/10` on unbounded cuts. |
+| [`Phase58SaturationEndpoint.saturationEndpoint_proved`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1555) [GF-513](results.md#gf-513) | The original Phase 57 endpoint, proved for every genuine binary support. |
+| [`Phase58SaturationEndpoint.monic_quadratic_overshoot_of_endpoint`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1737) [GF-513](results.md#gf-513) | The monic quadratic reductions, with a single explicitly isolated endpoint input, imply the paired binary and both aligned-radix conclusions. |
+| [`Phase58SaturationEndpoint.dyadic_quadratic_overshoot_of_endpoint`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1748) [GF-513](results.md#gf-513) | The corresponding endpoint input only concerns the scaled monic bit stream in the dyadic case. |
+| [`Phase58SaturationEndpoint.binary_one_over_480_of_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1768) [GF-513](results.md#gf-513) | The rational excess specializes the binary part of `QuadraticOvershoot` on the same unbounded cuts for ones and conjugate zeros. |
+| [`Phase58SaturationEndpoint.binary_saturationEndpoint`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1783) [GF-513](results.md#gf-513) | The original endpoint predicate for every greedy binary expansion. |
+| [`Phase58SaturationEndpoint.monic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1788) [GF-513](results.md#gf-513) | Every ordered irrational monic quadratic pair has the paired binary excess and both aligned excesses, with no external number-theoretic hypothesis. |
+| [`Phase58SaturationEndpoint.dyadic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1795) [GF-513](results.md#gf-513) | The same excess theorem holds for dyadic-leading quadratic pairs, on their original binary and aligned radix expansions. |
+| [`Phase58SaturationEndpoint.irreducible_monic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1801) [GF-513](results.md#gf-513) | Root-equation form for monic integer quadratics irreducible over `ℚ`. |
+| [`Phase58SaturationEndpoint.irreducible_dyadic_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1843) [GF-513](results.md#gf-513) | Root-equation form for every irreducible dyadic-leading integer quadratic. |
+| [`Phase58SaturationEndpoint.aligned_one_over_480_of_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1853) [GF-513](results.md#gf-513) | The rational coefficient survives the same aligned radix transfer. |
+| [`Phase58SaturationEndpoint.monic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1943) [GF-513](results.md#gf-513) | Strict excess at the stated binary and aligned constants for monic pairs. |
+| [`Phase58SaturationEndpoint.dyadic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1954) [GF-513](results.md#gf-513) | Strict excess at the stated binary and aligned constants for dyadic pairs. |
+| [`Phase58SaturationEndpoint.irreducible_monic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1970) [GF-513](results.md#gf-513) | Strict excess at the exact constants for ordered roots of a monic irreducible quadratic. |
+| [`Phase58SaturationEndpoint.irreducible_dyadic_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L1981) [GF-513](results.md#gf-513) | Strict excess at the exact constants for ordered roots of a dyadic-leading irreducible quadratic. |
+| [`Phase58SaturationEndpoint.sqrt_nonsquare_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2001) [GF-513](results.md#gf-513) | Every positive nonsquare radical has the overshoot, paired with its negative. |
+| [`Phase58SaturationEndpoint.sqrt_nonsquare_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2007) [GF-513](results.md#gf-513) | Strict excess at the stated constants for every positive nonsquare radical. |
+| [`Phase58SaturationEndpoint.concrete_radical_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2021) [GF-513](results.md#gf-513) | The five concrete radical examples include the nonsquarefree values `8` and `12`. |
+| [`Phase58SaturationEndpoint.concrete_radical_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2035) [GF-513](results.md#gf-513) | The strict exact-constant version for the same five radicals. |
+| [`Phase58SaturationEndpoint.golden_ratio_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2059) [GF-513](results.md#gf-513) | The golden ratio and its conjugate. |
+| [`Phase58SaturationEndpoint.golden_ratio_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2067) [GF-513](results.md#gf-513) | The golden ratio and its conjugate, at the exact constants. |
+| [`Phase58SaturationEndpoint.negative_trace_quadratic_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2075) [GF-513](results.md#gf-513) | The two negative roots of `X^2 + 11 X + 29`. |
+| [`Phase58SaturationEndpoint.negative_trace_quadratic_exact_overshoot`](../NormalityChecker/Phase58SaturationEndpoint.lean#L2088) [GF-513](results.md#gf-513) | The strict exact-constant bounds for both negative roots of `X^2 + 11 X + 29`. |
+
+### Phase59AbcRadicals
+
+[`NormalityChecker/Phase59AbcRadicals.lean`](../NormalityChecker/Phase59AbcRadicals.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase59C1.abc_radical_power_bounds`](../NormalityChecker/Phase59AbcRadicals.lean#L191) [GF-519](results.md#gf-519) | The gcd upper bound and radical-product lower bound for any cut with linear size bounds. |
+| [`Phase59C1.abc_quadratic_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L395) [GF-519](results.md#gf-519) | The two radical limits for a sequence of positive cuts with eventual linear size bounds. |
+| [`Phase59C1.sqrtPrefix_floor`](../NormalityChecker/Phase59AbcRadicals.lean#L438) [GF-519](results.md#gf-519) | The computable natural square root gives the exact real floor. |
+| [`Phase59C1.signedNorm_ne_zero`](../NormalityChecker/Phase59AbcRadicals.lean#L446) [GF-519](results.md#gf-519) | A nonsquare radicand has nonzero signed norm at every positive denominator. |
+| [`Phase59C1.sqrt_floor_norm_pos`](../NormalityChecker/Phase59AbcRadicals.lean#L478) [GF-519](results.md#gf-519) | The unshifted norm is positive at every positive denominator. |
+| [`Phase59C1.abc_sqrt_radical_power_bounds`](../NormalityChecker/Phase59AbcRadicals.lean#L524) [GF-519](results.md#gf-519) | Uniform gcd and radical-product power bounds for square-root floor cuts. |
+| [`Phase59C1.abc_sqrt_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L540) [GF-519](results.md#gf-519) | The numerator and absolute norm of square-root floor cuts have radical exponent one. |
+| [`Phase59C1.shifted_sqrt_norm_ne_zero`](../NormalityChecker/Phase59AbcRadicals.lean#L548) [GF-519](results.md#gf-519) | Every fixed shift has nonzero norm at every cut, including when the shift is negative. |
+| [`Phase59C1.abc_shifted_sqrt_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L554) [GF-519](results.md#gf-519) | Both radical limits for the absolute shifted numerator and the absolute signed norm. |
+| [`Phase59C1.phiPrefix_floor`](../NormalityChecker/Phase59AbcRadicals.lean#L622) [GF-519](results.md#gf-519) | The computable golden-ratio cut agrees with the real floor. |
+| [`Phase59C1.phiCut_signed_values`](../NormalityChecker/Phase59AbcRadicals.lean#L663) [GF-519](results.md#gf-519) | At positive denominators the transformed golden-ratio numerator and norm have the stated integer values, so their natural-number representatives agree with… |
+| [`Phase59C1.abc_phi_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L683) [GF-519](results.md#gf-519) | For the golden ratio the two limits control `Z = 2p - q` and `F = q² + pq - p²`. |
+| [`Phase59C1.abc_sqrt_no_large_square_divisors`](../NormalityChecker/Phase59AbcRadicals.lean#L772) [GF-519](results.md#gf-519) | Eventually every square divisor of either square-root cut quantity has root below `q ^ η`. |
+| [`Phase59C1.abc_sqrt_two_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L793) [GF-519](results.md#gf-519) | The conditional radical limits for square-root cuts of `2`. |
+| [`Phase59C1.abc_sqrt_five_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L799) [GF-519](results.md#gf-519) | The conditional radical limits for square-root cuts of `5`. |
+| [`Phase59C1.abc_sqrt_eight_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L805) [GF-519](results.md#gf-519) | The conditional radical limits for the nonsquare, nonsquarefree radicand `8`. |
+| [`Phase59C1.abc_sqrt_twelve_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L811) [GF-519](results.md#gf-519) | The conditional radical limits for the nonsquare, nonsquarefree radicand `12`. |
+| [`Phase59C1.abc_decimal_sqrt_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L817) [GF-519](results.md#gf-519) | The conditional radical limits in composite radix ten. |
+| [`Phase59C1.abc_decimal_phi_radical_tendsto`](../NormalityChecker/Phase59AbcRadicals.lean#L824) [GF-519](results.md#gf-519) | The conditional radical limits for `2p - q` and the golden-ratio norm in radix ten. |
+
+### Phase59NonMonicQuadratic
+
+[`NormalityChecker/Phase59NonMonicQuadratic.lean`](../NormalityChecker/Phase59NonMonicQuadratic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase59NonMonicQuadratic.nonzeroDigits_mod_pow_le`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L47) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_pos`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L74) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_le_clog`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L80) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_one`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L92) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.carryWeight_one`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L96) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L99) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.prefixValue_zero`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L103) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.prefixValue_succ`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L107) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonzeroDigits_prefixValue`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L128) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonzeroCount_mul_le_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L189) [GF-518](results.md#gf-518) | Uniform fractional-digit multiplication bound for every real input. |
+| [`Phase59NonMonicQuadratic.nonzeroCount_eventually_gt`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L207) [GF-518](results.md#gf-518) | Every irrational real has arbitrarily many nonzero fractional digits in every radix. |
+| [`Phase59NonMonicQuadratic.paidPrefix_pair`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L238) [GF-518](results.md#gf-518) | A fixed prefix in each orientation can pay for the carry and reserve one further digit. |
+| [`Phase59NonMonicQuadratic.threshold_shift_lt_one`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L357) [GF-518](results.md#gf-518) | Shifting either threshold by a fixed number of digits eventually costs less than one. |
+| [`Phase59NonMonicQuadratic.nonmonic_allRadix_eventually_23_20_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L403) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonmonic_allRadix_frequently_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L437) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonzeroCount_binary_eq_wordCount`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L458) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonmaxCount_binary_eq_wordCount`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L468) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.nonmonic_binary_exact_overshoot_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L478) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.localized_nonmonic_allRadix_eventually_23_20`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L504) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.localized_nonmonic_allRadix_frequently`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L513) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.localized_nonmonic_binary_exact_overshoot`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L523) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irrational_of_irreducible_quadratic`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L557) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_allRadix_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L572) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_binary_exact_overshoot_weight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L583) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.mulWeight_mul_pow`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L596) [GF-518](results.md#gf-518) | A radix power shifts each integer digit product without changing its weight. |
+| [`Phase59NonMonicQuadratic.minMulWeight_attained`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L611) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.minMulWeight_le_admissible`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L617) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_allRadix_minWeight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L622) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_nonmonic_binary_exact_overshoot_minWeight`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L633) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.irreducible_quadratic_of_discriminant`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L653) [GF-518](results.md#gf-518) | A nonsquare natural discriminant certifies irreducibility over the rationals. |
+| [`Phase59NonMonicQuadratic.two_x_sq_sub_one_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L745) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.two_x_sq_sub_one_quaternary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L755) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.three_x_sq_sub_two_ternary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L763) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.five_x_sq_sub_two_base_five`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L769) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.five_x_sq_sub_two_decimal`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L775) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.ten_x_sq_sub_three_decimal`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L781) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.three_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L787) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.five_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L797) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.eleven_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L807) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.thirteen_x_sq_sub_two_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L819) [GF-518](results.md#gf-518) |  |
+| [`Phase59NonMonicQuadratic.negative_trace_nonmonic_binary`](../NormalityChecker/Phase59NonMonicQuadratic.lean#L831) [GF-518](results.md#gf-518) |  |
+
+### Phase60AllRadixDiscrepancy
+
+[`NormalityChecker/Phase60AllRadixDiscrepancy.lean`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase60AllRadixDiscrepancy.exists_radix_approx_of_nonhits`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L44) [GF-524](results.md#gf-524) | A consecutive nonhit run forces one rational approximation at its initial denominator. |
+| [`Phase60AllRadixDiscrepancy.radixHitWait_of_radixApprox`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L106) [GF-524](results.md#gf-524) | A radix approximation bound yields a hit from every start, including early indices. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_radixApprox`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L167) [GF-524](results.md#gf-524) | The approximation bound implies divergence of the squared-logarithmic gap mass. |
+| [`Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_mul_nat`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L242) [GF-524](results.md#gf-524) | Multiplying by a positive natural cofactor preserves the power-denominator bound. |
+| [`Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_affine`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L250) [GF-524](results.md#gf-524) | Any nonconstant rational-affine map preserves the power-denominator bound. |
+| [`Phase60AllRadixDiscrepancy.radixApprox_lag_of_smoothBound_affine`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L266) [GF-524](results.md#gf-524) | A rational-affine image also has the bound after multiplication by the lag cofactor. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L284) [GF-524](results.md#gf-524) | Smooth-denominator approximation forces divergence in every radix. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_affine_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L291) [GF-524](results.md#gf-524) | The discrepancy conclusion for nonconstant rational-affine images. |
+| [`Phase60AllRadixDiscrepancy.smoothBound_affine_log_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L299) [GF-524](results.md#gf-524) | The logarithm hypothesis gives the fixed-prime-support bound for each admissible triple. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L311) [GF-524](results.md#gf-524) | The discrepancy limit for rational-affine logarithms from the logarithm hypothesis. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L318) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L324) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L330) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_affine_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L335) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_hitCount_div_log`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L394) [GF-524](results.md#gf-524) | Arbitrarily small excess waiting slopes force superlogarithmic prefix counts. |
+| [`Phase60AllRadixDiscrepancy.tendsto_proportional_window_hits`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L446) [GF-524](results.md#gf-524) | Every sufficiently late open-left proportional window contains any prescribed number of hits. |
+| [`Phase60AllRadixDiscrepancy.base4LagHitWait_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L493) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L506) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L511) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L516) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L522) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L530) [GF-524](results.md#gf-524) | The base-four lag hits diverge in the windows from `q / 2` to `⌊5q / 8⌋`. |
+| [`Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_log2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L543) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.base4FoldedLagHitWait_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L629) [GF-524](results.md#gf-524) | Smooth-denominator bounds yield every-start waits at the four-seventeenths threshold. |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base2_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L672) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base2_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L677) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base3_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L682) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base3_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L687) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base4_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L692) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base4_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L697) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base10_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L702) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base10_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L707) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base16_of_logSmoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L712) [GF-524](results.md#gf-524) |  |
+| [`Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base16_of_smoothBound`](../NormalityChecker/Phase60AllRadixDiscrepancy.lean#L717) [GF-524](results.md#gf-524) |  |
+
+### Phase60Bridges
+
+[`NormalityChecker/Phase60Bridges.lean`](../NormalityChecker/Phase60Bridges.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase60Bridges.companion_remainder_normalized`](../NormalityChecker/Phase60Bridges.lean#L28) [GF-526](results.md#gf-526) |  |
+| [`Phase60Bridges.companion_floor_carry`](../NormalityChecker/Phase60Bridges.lean#L50) [GF-526](results.md#gf-526) | Coupling the two integer prefixes also couples the two fractional tails. |
+| [`Phase60Bridges.companion_norm_eq`](../NormalityChecker/Phase60Bridges.lean#L77) [GF-526](results.md#gf-526) | The exact norm, expressed in terms of the companion tail. |
+| [`Phase60Bridges.companion_remainder_eq`](../NormalityChecker/Phase60Bridges.lean#L87) [GF-526](results.md#gf-526) | The residue equals the branch multiple of `3^n` minus the norm. |
+| [`Phase60Bridges.companion_branch_parity`](../NormalityChecker/Phase60Bridges.lean#L105) [GF-526](results.md#gf-526) | The residue parity is the branch parity minus the carry parity. |
+| [`Phase60Bridges.goldenRatio_wide_band_words`](../NormalityChecker/Phase60Bridges.lean#L193) [GF-526](results.md#gf-526) | The branch and carry determine the allowed two-trit words in the wide band. |
+| [`Phase60Bridges.goldenRatio_wide_band_parity`](../NormalityChecker/Phase60Bridges.lean#L247) [GF-526](results.md#gf-526) | In the wide band, the next two golden-ratio trits contain 1 exactly when the companion square remainder is even. |
+| [`Phase60Bridges.goldenRatio_wide_band_odd`](../NormalityChecker/Phase60Bridges.lean#L267) [GF-526](results.md#gf-526) | The four odd-remainder branches and their exact ordered pairs of next trits. |
+| [`Phase60Bridges.goldenRatio_wide_band_at_four`](../NormalityChecker/Phase60Bridges.lean#L299) [GF-526](results.md#gf-526) | A genuine odd wide-band hit, in branch 1. |
+| [`Phase60Bridges.goldenRatio_wide_band_at_five`](../NormalityChecker/Phase60Bridges.lean#L312) [GF-526](results.md#gf-526) | A genuine even wide-band hit. |
+| [`Phase60Bridges.companion_branch_at_forty_seven`](../NormalityChecker/Phase60Bridges.lean#L322) [GF-526](results.md#gf-526) | The four-branch bound requires the wide-band hypothesis. |
+| [`Phase60Bridges.nine_shift_covering`](../NormalityChecker/Phase60Bridges.lean#L418) [GF-525](results.md#gf-525) | Every row at distance at least `1/5` from the third lattice has two matching shifts. |
+| [`Phase60Bridges.nine_shift_covering_sum`](../NormalityChecker/Phase60Bridges.lean#L480) [GF-525](results.md#gf-525) | Summing over the nine comparison columns with ninth shifts in row coordinates. |
+| [`Phase60Bridges.nine_shift_covering_sum_fixed`](../NormalityChecker/Phase60Bridges.lean#L486) [GF-525](results.md#gf-525) | The same estimate for the nine fixed real shifts `S+j/9`. |
+| [`Phase60Bridges.nine_shift_covering_max`](../NormalityChecker/Phase60Bridges.lean#L505) [GF-525](results.md#gf-525) | A fixed shift receives at least the ceiling of two ninths of the separated rows. |
+| [`Phase60Bridges.nine_shift_covering_sharp`](../NormalityChecker/Phase60Bridges.lean#L518) [GF-525](results.md#gf-525) | Equality in the separation hypothesis, with precisely shifts 0 and 7 matching. |
+| [`Phase60Bridges.nine_shift_covering_sharp_card`](../NormalityChecker/Phase60Bridges.lean#L532) [GF-525](results.md#gf-525) | The sharp example attains the lower bound of two matching shifts. |
+| [`Phase60Bridges.multiplier_log_contraction_below_threshold`](../NormalityChecker/Phase60Bridges.lean#L796) [GF-529](results.md#gf-529) | A short arc contracts through `k` orbit steps, with a triangular error for the end of the finite sample. |
+| [`Phase60Bridges.fixedPoint_separation_finiteN_floor`](../NormalityChecker/Phase60Bridges.lean#L995) [GF-529](results.md#gf-529) | Positive empirical mass away from the fixed points bounds the finite discrepancy deficit. |
+| [`Phase60Bridges.multiplier_contraction_witness`](../NormalityChecker/Phase60Bridges.lean#L1022) [GF-529](results.md#gf-529) | A sample strictly below the contraction threshold, yielding a nontrivial upper bound. |
+| [`Phase60Bridges.fixedPoint_separation_witness`](../NormalityChecker/Phase60Bridges.lean#L1042) [GF-529](results.md#gf-529) | The binary orbit of `1/3` stays a third away from the fixed point and gives a strictly positive finite discrepancy floor at sample size six. |
+| [`Phase60Bridges.base3_cantor_doubling_identity`](../NormalityChecker/Phase60Bridges.lean#L1121) [GF-529](results.md#gf-529) | Doubling exchanges the outer missing-digit sets with the middle missing-digit set on the circle, including endpoints. |
+| [`Phase60Bridges.missingZero_ternary_endpoints`](../NormalityChecker/Phase60Bridges.lean#L1129) [GF-529](results.md#gf-529) | The two nonterminating endpoint witnesses belong to the closed missing-zero set. |
+| [`Phase60Bridges.base3_cantor_doubling_witness`](../NormalityChecker/Phase60Bridges.lean#L1136) [GF-529](results.md#gf-529) | The two doubled sets share the nonzero circle phase `2/3` at multiplier one. |
+
+### Phase61DiscrepancySharpness
+
+[`NormalityChecker/Phase61DiscrepancySharpness.lean`](../NormalityChecker/Phase61DiscrepancySharpness.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L223) [GF-530](results.md#gf-530) | A sparse hexadecimal origin with smooth bounds and the stated insertion envelope has the sharp discrepancy limits in both radices. |
+| [`Phase61DiscrepancySharpness.exists_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L1296) [GF-530](results.md#gf-530) | For any divergent nondecreasing positive rate, one transcendental sparse origin has the smooth-denominator bounds, ordinary exponent two, and the three… |
 
 ### PositivePowerRadix
 

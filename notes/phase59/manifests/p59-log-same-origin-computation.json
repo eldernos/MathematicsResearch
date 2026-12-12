@@ -1,0 +1,122 @@
+{
+  "checks": [
+    "Independent Taylor and directed atanh literal floors",
+    "Four-character inversion on both row sets",
+    "Original projected and enlarged-grid BA-268 translates",
+    "Source-bound snapshot integrity and both optimization modes"
+  ],
+  "claim_id": "p59-log-same-origin",
+  "command": "ssh hail; cd ~/NormalityRuns/phase59; nice -n 10 taskset -c 6 prlimit --as=1073741824 --fsize=134217728 --cpu=145 -- timeout --kill-after=5s 150s python3 -I -B manifests/phase59_hail_worker.py p59-log-same-origin run jobs/p59-log-same-origin. See search-runs.md for the exact split, resume, seal, export and replay commands.",
+  "declared_results": [
+    "notes/phase59/manifests/p59-log-same-origin-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail, AMD Ryzen 7 7730U, one logical CPU per invocation",
+    "software": [
+      {
+        "name": "Linux x86_64",
+        "version": "7.0.0-43-generic"
+      },
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "evidence": "Finite certificate",
+  "execution_artifacts": [
+    "scripts/phase59_hail_log.py",
+    "scripts/phase59_hail_worker.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "scripts/phase59_hail_log.py",
+      "sha256": "78441439a1cc2c11fe607a037cdf8bb2658d6f498201cf14b97e59f63c60a55e",
+      "sha256_after": "78441439a1cc2c11fe607a037cdf8bb2658d6f498201cf14b97e59f63c60a55e"
+    },
+    {
+      "path": "scripts/phase59_hail_worker.py",
+      "sha256": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b",
+      "sha256_after": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Short, eligible and literal hit counts, signed Fourier inversion, candidate disagreement, and same-origin controls.",
+    "bounds": {
+      "atanh_guard_bits": 96,
+      "filter": [
+        5,
+        7
+      ],
+      "independent_taylor_terminal_padding": 96,
+      "packets": [
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187
+      ]
+    },
+    "coefficient_domain": "Exact integers and rational fractions.",
+    "conventions": "Even binary shifts q < i < 3q; actual Stoneham labels and positive Taylor remainders.",
+    "inputs": [
+      "9",
+      "27",
+      "81",
+      "243",
+      "729",
+      "2187"
+    ],
+    "non_claims": [
+      "The six finite packets give no recurring incidence or discrepancy improvement.",
+      "The enlarged-grid control does not satisfy the smaller old grid constraint in general."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase59/manifests/p59-log-same-origin-results.json",
+      "sha256": "726039431cbaaaaa8c23da750b2e0378a71fd999f35a7f1d1a6e4104e583030d"
+    },
+    {
+      "kind": "log",
+      "path": "notes/phase59/manifests/p59-log-same-origin-audit.json",
+      "sha256": "ad59c1b6e24c118d06a49ee853812e9fc46a6f047db711f7b249cecd99f67732"
+    }
+  ],
+  "randomness": {
+    "generator": "",
+    "seed": null,
+    "used": false
+  },
+  "repository": {
+    "commit": "2a5b64e0506d4ee2f386bba8f797b2d068c5f722",
+    "dirty": true
+  },
+  "residual_risks": [
+    "The six finite packets give no recurring incidence or discrepancy improvement.",
+    "The enlarged-grid control does not satisfy the smaller old grid constraint in general."
+  ],
+  "result": "Implementation and finite assertions verified in the stated range.",
+  "run": {
+    "compute_nanoseconds": 17855196406,
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": 145,
+      "max_cores": 1,
+      "max_threads": null,
+      "memory_bytes": 1073741824
+    },
+    "runtime_measurement": "Checkpoint birth to final resume heartbeat file mtime, rounded up; excludes seal and replays.",
+    "runtime_seconds": 19,
+    "started_at": "2026-12-11T09:21:57.454411547Z",
+    "status": "completed",
+    "terminal_heartbeat_mtime": "2026-12-11T09:22:15.936849361Z"
+  },
+  "schema_version": 2
+}

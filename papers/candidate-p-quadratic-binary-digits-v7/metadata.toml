@@ -1,0 +1,59 @@
+id = "candidate-p-quadratic-binary-digits"
+title = "Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers"
+short_title = "Quadratic binary digit counts"
+version = "7.0"
+status = "unreleased candidate"
+date = 2026-12-11
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "CC-BY-4.0"
+msc_primary = "11A63"
+msc_secondary = ["11K16", "11J68", "11J87", "11B13"]
+keywords = ["binary expansion", "algebraic numbers", "digit counts", "all radices", "Ridout theorem", "restricted sumset", "convolution powers", "Fourier certificate", "Lean 4"]
+registry_ids = ["GF-466", "GF-467", "GF-461"]
+barrier_ids = ["BA-230", "BA-231"]
+supersedes = "candidate-p-quadratic-binary-digits-v6"
+lean_commit = "Math baseline 530d2a864db055eeb0e6638b9ebf73c4c45c5ab2. Phase 59 module digests are pinned in VERIFICATION.md."
+lean_module = "NormalityChecker.Phase59NonMonicQuadratic; NormalityChecker.Phase59AbcRadicals; NormalityChecker.Phase58AllRadixQuadratic; NormalityChecker.Phase58SaturationEndpoint; NormalityChecker.Phase56Quadratic2320; NormalityChecker.Phase57QuadraticFamily; NormalityChecker.Phase57TernaryCarry"
+lean_source_sha256 = "d30eb628d39b0c167b31728ce33dca26f1ebf4fa6845ee1222dbfd8da55c9f1f"
+lean_source_sha256_phase57_family = "16e3d58f0fbded06d0b3b3c3a1df2388a90f9fea86ddcb17437ac6060ba75d69"
+lean_source_sha256_phase57_ternary = "52a4d05125f5683adb93ce9e73b1c4d7909f81b1242c6fbef9cc03b0396dc144"
+lean_source_sha256_phase58_allradix = "92a80f01a79b9ce91882fe4c2a63b69976e2d2508b4131efc71aafd7ff4f85aa"
+lean_source_sha256_phase58_saturation = "e1bcfc18f89885b8106b4488f9479fc541165294e89f464032137f5c0628137d"
+abstract = """
+For every integer base b >= 2 and every monic real irreducible integer quadratic with roots x' < x, Lean verifies with no external input that the nonzero base-b digits of x and the digits of x' other than b-1 eventually exceed sqrt((23/20) K_b) sqrt(N), and exceed c sqrt(N) infinitely often for every c < 2 sqrt(K_b/pi), where K_b = (3b-2)/(2(b-1)) for even b and K_b = (b^2+D_b)/((b-1)(2b+3)/2+D_b), D_b = b^3-2(b-1)^2-1, for odd b (K_2=2, K_3=1, K_4=5/3, K_10=14/9). In binary the ones of sqrt(2) and the golden ratio eventually exceed sqrt(23N/10) without Ridout; Ridout supplies the signed interval estimates in the opposite orientation. A paper proof with the 435-leaf certificate gives the strict liminf sqrt((585561/500000) K_b), sqrt(585561)/500 in binary. A second Lean module proves the former hypothesis SaturationEndpoint for every real number, so the N^(1/10) overshoot above sqrt(8N/pi) with constant K_0 > 1/480, and its aligned base-2^k form, are kernel-verified for every monic and power-of-two-leading real irreducible quadratic. Theorem H gives same-cut multiplication and paired bounds for arbitrary leading coefficients, with divisor W_b(m) for any positive m for which a divides m times a radix power. The binary leading coefficient and excess are both divided by w_2(m). The paper also gives all-base discrepancy bounds for algebraic irrationals, ternary Lean implications, sharpened ternary forcing bands and narrow-residue windows, a Pell-period obstruction and a conditional omission dichotomy. Phase 59 adds backward trit triggers, moving Pell cuts, an unconditional gcd theorem using the published p-adic Subspace Theorem, and radical estimates conditional on RationalABC. Global priority is Open."""
+
+lean_source_sha256_phase59_nonmonic = "61f18630d84967ad2e00b05f723d1014285b405373f5cef26d09b310d4217f6d"
+lean_source_sha256_phase59_abc = "e76b5a15cb99c23406294c72ceaaba02e4e8ae421cb53523bafd2b9d916053ce"
+
+[evidence]
+nonmonic = "Kernel-verified, zero external inputs. Phase59NonMonicQuadratic has 41 public theorems and 12 public definitions, with no RidoutDyadic dependency. Paired exact eventual and subcritical frequent bounds with weight divisor W_b(m), paired binary overshoot with both terms divided by w_2(m), and full coefficients for localized leads."
+ternary59 = "Paper proof for backward digit triggers and moving Pell cuts. The two-cut norm gcd estimate uses the published p-adic Subspace Theorem (External input). OB-02, EOP-13 and EOP-14 remain Open."
+abc_radicals = "Conditional on habc : RationalABC. Phase59AbcRadicals has 32 audited exports. The 7 December Alpoge archive contains statements with sorry placeholders."
+atomic = "Kernel-verified. The 23/20 atomic interval and midpoint exclusions use zero external inputs. Standalone kernel replay covered all 19 public theorems of the Phase 56 module."
+allradix = "Kernel-verified, zero external inputs, no RidoutDyadic. Phase58AllRadixQuadratic (41 public theorems): for every integer radix b >= 2 and every monic real irreducible integer quadratic with roots x' < x, the nonzero digits of x and the digits of x' other than b-1 exceed c sqrt(N) eventually for c < sqrt(K_b), infinitely often for c < 2 sqrt(K_b/pi), and eventually exceed sqrt((23/20) K_b) sqrt(N). Closed forms and values K_2=2, K_3=1, K_4=5/3, K_5=117/118, K_8=11/7, K_9=227/228, K_10=14/9. Zero-loss for a dividing a power of b, factor 1+ceil(log_b a) for arbitrary a. Direct orientation only."
+allradix_liminf = "Paper proof with Finite certificate, zero external arithmetic inputs. The strict liminf exceeds sqrt((585561/500000) K_b) in the direct orientation (binary ones: sqrt(585561)/500 > 1.530439). Decimals are rounded down."
+opposite_orientation = "Paper proof with External input (Ridout). The same constants for the nonmaximal digits of the larger root and the nonzero digits of the smaller root, with an o(N) loss. The smaller roots of X^2 - b^m X + 1 have genuine zero signed carries on m consecutive cuts (Finite certificate). The fixed reflected roots have certified zero cuts. An o(N^(3/5)) zero-carry estimate would give the opposite-orientation binary excess and remains Open."
+binary_counts = "Kernel-verified without hypothesis for the ones of the larger root (direct orientation). Kernel-verified under RidoutDyadic for the opposite orientation (Phase 56 module); Lean-supported paper proof with Ridout as External input for the unconditional application to the zeros."
+mass = "Paper proof with Finite certificate. The 435-leaf threshold is 585561/500000; the strict monic binary liminf exceeds sqrt(585561)/500 in the opposite orientation using Ridout. The direct orientation at arbitrary leads has the weight-divided paper coefficient."
+higher_degree = "Paper proof with Finite certificate. beta_3 > 289/250, beta_4 >= beta_2 and beta_h > 227/200 for each h >= 5. The infimum for h >= 5 is at least 227/200."
+overshoot = "Kernel-verified, zero external inputs. Phase58SaturationEndpoint (29 public theorems) proves SaturationEndpoint for every genuine binary stream and for the greedy stream of every real number (binary_saturationEndpoint); with the Phase 57 reductions the N^(1/10) overshoot K_0 > 1/480 for the ones of the larger root and the zeros of the smaller root of every monic and power-of-two-leading real irreducible quadratic, and the aligned base-2^k bound K_0 k^(-9/10), are kernel-verified (exact forms at K = K_0)."
+family = "Kernel-verified, zero external inputs. Phase57QuadraticFamily (37 public theorems): binary limsup sqrt(8/pi) for the ones of x and the zeros of x', and the base-four bound (sqrt(8/pi)+17/200)/sqrt(2), for every monic and every power-of-two-leading real irrational quadratic. The base-four bound is superseded by the all-radix constants."
+radix = "Paper proof, zero external inputs, superseded by the all-radix theorem. Empty-run coefficients 2 sqrt(K_{k,L}/pi) with K_{k,2} = 8k/(k^2+6k-1) > 2/k, 2 sqrt(8/(7 pi)) in base four and 2 sqrt(12/(13 pi)) in base eight. K_{k,L} < 3/2 < K_{2^k}."
+ternary_lean = "Kernel-verified, zero external inputs. Phase57TernaryCarry (26 public theorems): 102/120 permutation transfers, all-power-of-two full-alphabet theorem with 111 in 8x, every-cut [4/81,1/2] sqrt(5) square-residue theorem. The antecedents are not known to recur."
+ternary58 = "Paper proof with Finite certificate unless marked. Sharp two-trit and six-trit forcing bands for sqrt(5); nonvanishing square residue for m >= 2 and for the reflection for m >= 3; dual-constant narrow-residue windows (residue <= 1/20000 gives all three trits in 6 trits of sqrt(5) and 13 of the golden ratio; residue <= 1/350 gives them in 6 of sqrt(2) and 3 of sqrt(8)). The Pell-period obstruction uses Corvaja-Zannier Proposition 2 as External input. The omission dichotomy (coefficient 2 for an even norm class, 1 for an odd one with the 1,3 carry cycle, 2 under omission of the trit 2) is Conditional. OB-02 remains Open."
+literature = "Primary text verified for Adamczewski-Faverjon Theoreme 1 (effective all-radix baseline), Rivoal Theorem 1(ii) and Corollary 2(i) (binary precedent and class-S comparisons), and Bennett-Bugeaud, Acta Arith. 155(3), 259-269."
+dubickas = "Primary text verified. Theorem 1 and equation (4) supply the pair-density-to-limsup implication. The carry proof supplies sigma_1 >= K_b+. Theorem 3 gives the eventual bound sqrt(2N)-2 in leading-bit indexing and the limsup sqrt(8/pi) for square-free radicals in base two."
+packing = "Conditional · Paper proof with Finite certificate. The 9/100 interval-density hypothesis concerns distinct deficient columns along a liminf subsequence."
+discrepancy = "Paper proof with External input. Ridout gives divergence for each integer base. Bugeaud-Evertse Corollary 5.2 gives the quantitative 5/2-power logarithmic bound."
+saturation = "Conditional hypothesis, Kernel-verified implication. Sublinear absolute ordered-pair defect implies the endpoint estimate (Lean) and density-one holes in the two positive orientations (Paper proof). No actual root is known to be saturated."
+priority = "Open. Independent human specialist review and primary-text library checks are outstanding. Cross-model review is not independent human peer review."
+verification = "VERIFICATION.md"
+registered = false
+submitted = false
+
+[ai_disclosure]
+author_role = "The repository owner directs the project and is responsible for the manuscript."
+candidate_use = "AI assisted with drafting, mathematical research, computation, formalization and cross-provider review."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review."

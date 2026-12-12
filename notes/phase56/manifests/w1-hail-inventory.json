@@ -1,0 +1,84 @@
+{
+  "catalog_sha256": "fe0b9dea0c8521d072fef449365b55ce06ebc6f5f8c947a50b2fb68959146287",
+  "inventory_sha256": "c727e4e1d43fe13018b9dda8fdd63062e7feb5d94765cc87441fc32115e4eae4",
+  "observed": [
+    "Tue Dec  8 02:15:28 AM UTC 2026",
+    "Linux Hail 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64 GNU/Linux",
+    "CPU(s):                                  16",
+    "Model name:                              AMD Ryzen 7 7730U with Radeon Graphics",
+    "Thread(s) per core:                      2",
+    "Core(s) per socket:                      8",
+    "CPU(s) scaling MHz:                      69%",
+    "               total        used        free      shared  buff/cache   available",
+    "Mem:            57Gi        29Gi        10Gi       8.4Gi        27Gi        28Gi",
+    "Swap:          8.0Gi       8.0Gi        14Mi",
+    "Filesystem      Size  Used Avail Use% Mounted on",
+    "/dev/nvme0n1p2  1.8T  573G  1.2T  33% /"
+  ],
+  "phase55_active_search_jobs": 0,
+  "phase55_snapshots": [
+    {
+      "bytes": 917504,
+      "cursor": 5,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/euler-open-branches-final.sqlite",
+      "sha256": "0d4a16ba28ec6b325464b9672e2216b83ff5f16fe57ae9b2c3e4cc3361e75e8d"
+    },
+    {
+      "bytes": 1003520,
+      "cursor": 5,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/q-jensen-shell-final.sqlite",
+      "sha256": "6e0aa2ef194e312e1b7a8ee84355fa20010e5f7c44a8e859b3dec8814bd2faed"
+    },
+    {
+      "bytes": 462848,
+      "cursor": 3,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/q-jensen-shell-repair-final.sqlite",
+      "sha256": "ed8f649eb9be61810962e0028f1014b1b3e11e8451558a15351be51613b613ec"
+    },
+    {
+      "bytes": 454656,
+      "cursor": 3,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/q-jensen-shell-wave1.sqlite",
+      "sha256": "8b547779b6cdbed37abb8a42e32df70a817eb0ba823e29102930eb2d9ae4c52a"
+    },
+    {
+      "bytes": 466944,
+      "cursor": 44,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/w2-e-v1-cursor44.sqlite",
+      "sha256": "63fcc416bcd52de65e30cbf1f56cf88dfe293c76b86e8d164e55548987cb6135"
+    },
+    {
+      "bytes": 471040,
+      "cursor": 46,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/w2-euler-results.sqlite",
+      "sha256": "8aa3a1ddb469fbf90aacab666cc82ecbd8053ffc598ac408702575aa692e5348"
+    },
+    {
+      "bytes": 544768,
+      "cursor": 3,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/w2-q-cursor3.sqlite",
+      "sha256": "9bdba66506dde8e63c123965e2fccc676137887bda1e5e11fdb5256618871704"
+    },
+    {
+      "bytes": 1585152,
+      "cursor": 7,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/w2-q-final-7of7.sqlite",
+      "sha256": "c52fe5d36a4900ecbc194e2b19b53c4f58e64ec3a125323605adbe27a8d908e5"
+    },
+    {
+      "bytes": 352256,
+      "cursor": 2,
+      "integrity": "ok",
+      "path": "/home/eldernos/NormalityRuns/phase55/snapshots/w2-q-initial.sqlite",
+      "sha256": "ba96c2b47a1b33d14afb056346a2015e4dece9d24eff833adfef2fb6e21a126d"
+    }
+  ]
+}

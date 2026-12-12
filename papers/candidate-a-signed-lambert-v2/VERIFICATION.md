@@ -9,17 +9,17 @@ Candidate: *Digit Asymmetry and Simple Nonnormality in Signed Lambert Series*, u
 | Item | Result |
 |---|---|
 | Host | `ssh hail` (Linux, TinyTeX); no WSL |
-| Directory | clean `/tmp/phase43-p2-canda` (original build) and `/tmp/phase43-p2-repair-a` (rebuild after the Phase 43 R6 repairs, `Repair-P2-PaperCD-Sonnet`), each removed after copying the PDF |
+| Directory | clean `/tmp/phase43-p2-canda` (original build) and `/tmp/phase43-p2-repair-a` (rebuild after the Phase 43 R6 repairs, `Repair-P2-PaperCD-Sonnet`), and `/tmp/phase44-p1-repair-d` (rebuild after the Phase 44 re-review repairs, `W2-P1-Repair-ABCD-Sonnet`), each removed after copying the PDF |
 | Sequence | `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` (`SOURCE_DATE_EPOCH=1796169600`, `TZ=UTC`) |
-| Pages | **19**, US letter |
+| Pages | **23**, US letter |
 | Undefined references / citations | 0 / 0 |
 | BibTeX | 11 entries, all cited, 0 warnings |
 | Overfull boxes | 0 |
 | Underfull boxes | 1, cosmetic |
-| `paper.pdf` SHA-256 | `56a68c74964f4a28183642f2f2019357ed517e11623fe5d08179da249e74ada9` |
-| Size | 562,991 bytes |
+| `paper.pdf` SHA-256 | `fbe9fddb2958920f0e9d5fe2318b0156eb240ca575f3c408d5a286056041af33` (the Phase 43 hash `56a68c74...`, 19 pages, is superseded) |
+| Size | 596,271 bytes (copied back as `gzip -c | base64 -w0` decoded in Python; SHA-256 identical on Hail and locally) |
 
-The PDF was compiled on Hail from `paper.tex`, `byline.tex` and `references.bib` in this directory and copied back unchanged. If any of them changes, rebuild on Hail and replace the hash. The page images of selected pages were inspected after the original build, before the R6 repairs; no lost braces, literal commands, missing symbols or clipping were seen there. After the repair rebuild the log was rechecked (0 undefined references or citations, no BibTeX warnings, 0 overfull boxes, 1 underfull box, 19 pages) but no page image was re-inspected.
+The PDF was compiled on Hail from `paper.tex`, `byline.tex` and `references.bib` in this directory and copied back unchanged. If any of them changes, rebuild on Hail and replace the hash. The page images of selected pages were inspected after the original build, before the R6 repairs; no lost braces, literal commands, missing symbols or clipping were seen there. After the Phase 44 repair rebuild (Prop. `moments` for the Phase 36 factorial-moment interface; selector inequalities S1, S2 and the per-stage script table; the uniform `k ≥ 30` tail; cone normalization; the least-bit phase law derived from Granville–Soundararajan Cor. 1 with divergence of the Halász distance; `ḡ` per block versus `κ` per bit; the spectrum theorem relabelled as a cited Phase 37 result) the log was rechecked (0 undefined references or citations, 0 BibTeX warnings, 0 overfull boxes, 1 underfull box, 23 pages; `SOURCE_DATE_EPOCH=1796169600`) and `checks/replay_certificates.py` was re-run (all replay assertions passed); no page image was re-inspected.
 
 ## Statement-to-declaration map (pinned at `20df915`)
 
@@ -71,9 +71,9 @@ The larger certificates (octal circulation with 38 states and 77 edges at 2,000,
 |---|---|
 | Preprint | arXiv math/9911246, single version, 12 November 1999 |
 | Journal record | Canad. J. Math. 55 (2003), no. 6, 1191–1230, doi 10.4153/CJM-2003-047-0; the publication record was confirmed on 3 December 2026 |
-| Statement of Corollary 1 | read in the arXiv text only; **the journal version's statement, numbering and constants were not read** |
+| Statement of Corollary 1 | arXiv text, and the journal version (printed p. 1193) read by the Phase 44 cross-provider AI review; the manuscript (§11) derives the least-bit phase law from it |
 | Where it is used | the quantitative least-bit phase law only (see the ledger's provenance table, and §11 of the manuscript) |
-| Gate | **Open.** The dependence remains conditional on a check of the journal text; the bibliographic entry was updated and no label in the paper was strengthened |
+| Gate | **Open.** The dependence remains conditional on a human check of the journal text (AI review is not human peer review); the bibliographic entry was updated and no label in the paper was strengthened |
 
 ## Review summary
 

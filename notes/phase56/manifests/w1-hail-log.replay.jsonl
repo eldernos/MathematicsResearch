@@ -1,0 +1,4 @@
+{"decisions":["PROMOTE","REJECT","REJECT","UNDECIDED","PROMOTE","REJECT"],"stage":"paired-log","stdout_sha256":"9caa676b8d72eef7dbcae3a2ff6a4e8edaa7873216cfa03d51d30b2fbb42de01","verified":6}
+{"carry_sample_count":17,"cases":511,"controls_per_case":4,"first_N":2,"last_N":512,"stage":"lambert"}
+{"evaluated":256,"head_digit_changes":7,"singletons":256,"stage":"taylor"}
+{"orders_and_first_ambiguous_widths":[[3,10],[9,25],[27,71],[81,208],[243,619]],"stage":"legendre"}

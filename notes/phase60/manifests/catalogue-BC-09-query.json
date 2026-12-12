@@ -1,0 +1,34 @@
+{
+  "certificates": [
+    {
+      "adapter": "rational-log",
+      "certificate_id": "aac4f3395452794cd74b3f9193b15929e1412d48c404e02da43598b0c98bd673",
+      "database": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "denominator": "29611062904629032386560",
+      "engine_status": "exact_identity_verified",
+      "evidence": "Finite certificate",
+      "id": "0006725d52cd363921ae9b1493bab0995ec11c1a07750cd7f20d356b64c41537",
+      "margin": "-30",
+      "missing_hypotheses": [
+        "a distributional theorem for the complete logarithm",
+        "local rates at off-radix node primes"
+      ],
+      "normality_order": null,
+      "open_problem_ids": [],
+      "replay_available": true,
+      "replay_verified": false,
+      "status": "certified",
+      "target_constants": [
+        "BC-09"
+      ],
+      "theorem_ids": [
+        "GF-235"
+      ]
+    }
+  ],
+  "data_root_status": "available",
+  "next_cursor": "d0e3105b3c8998b8f27c3946b184dc06123c57a31aa64f7c259744b03fb958d8.1",
+  "offset": 0,
+  "total": 34191,
+  "unavailable_databases": []
+}

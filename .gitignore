@@ -1,3 +1,4 @@
 /.lake/
+/.verification-cache/
 __pycache__/
 /site/

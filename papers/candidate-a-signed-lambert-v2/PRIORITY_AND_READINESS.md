@@ -15,7 +15,7 @@ Reasons for Category 2 / gated Category 3 rather than Category 4:
 1. No human specialist has read the proofs. The analytic part of Theorem A (local Gaussian factorial moments, Bonferroni truncation, Mertens-only arrival counts, limit interchange), the Halász-type phase equidistribution for the radix floors, and the new Stage 6 accounting and coupled-recoding sieve are written proofs with AI review only.
 2. Most journals that fit the topic restrict AI-generated mathematical content or require that the main ideas originate with the authors (see [submission policies](../submission/POLICIES.md)). The AI-use disclosure of this paper would fail several of these rules as drafted. This is an owner decision, not a mathematical one.
 3. The priority search was not exhaustive (below).
-4. **Granville–Soundararajan Cor. 1 gate.** The corollary was read only in its arXiv text. The journal version (Canad. J. Math. 55 (2003) 1191–1230) has not been read, so every result that uses the least-bit phase law (Theorems C(a)–(c) and D(a)–(c), and the comparison constant in D(d)) is conditional on that check.
+4. **Granville–Soundararajan Cor. 1 gate.** The journal version of Corollary 1 (Canad. J. Math. 55 (2003) 1191–1230, p. 1193) was read in the Phase 44 cross-provider AI review and the manuscript derives the least-bit phase law from it; no human has checked the journal text, so every result that uses the phase law (Theorem C(a) at 4 ≤ ℓ ≤ 7, Theorem D(a)–(c), and the comparison constant in D(d)) remains subject to that human check.
 
 Reasons it is nonetheless ready for targeted specialist review (Category 2):
 
@@ -28,7 +28,7 @@ There is no known error, and no result depends on an unverified external claim b
 **Gates before any public preprint.**
 
 - **G1.** One independent human reading of Section 4 (the one-third law), Section 7 (radix floors) and the Stage 6 and coupled-recoding arguments (Sections 6 and 8).
-- **G2.** Read Corollary 1 in the journal version of Granville–Soundararajan, confirm the statement used, or rewrite the phase-law step with the qualitative Halász–Delange theorem.
+- **G2.** Have a human specialist confirm Corollary 1 of the journal version of Granville–Soundararajan (read by AI review in Phase 44) and the derivation in §11, or rewrite the phase-law step with the qualitative Halász–Delange theorem.
 - **G3.** A specialist priority and literature search.
 - **G4.** Owner decisions: venue and AI-authorship policy, byline, the alphaXiv AI Track setup (see [`submission/ALPHAXIV_SETUP.md`](submission/ALPHAXIV_SETUP.md)).
 
@@ -45,7 +45,7 @@ The Erdős–Borwein-type signed Lambert series `E_+(2^k) = Σ 1/(2^{kn}+1)` has
 | # | Item | Status |
 |---|---|---|
 | 1 | `paper.tex` | complete |
-| 2 | `paper.pdf` (compiled on Hail, 19 pages) | complete |
+| 2 | `paper.pdf` (compiled on Hail, 23 pages) | complete |
 | 3 | `references.bib` | complete (11 cited entries; `GS1999` with journal data) |
 | 4 | `byline.tex` | complete (unchanged) |
 | 5 | `metadata.toml` | complete |
@@ -94,7 +94,7 @@ Earlier work, all cited in the paper (details as in the v1.0 file; bibliographic
 >
 > Dear Professor ___,
 >
-> I am an independent researcher. I am writing to ask whether you, or someone you would recommend, could look at a 19-page manuscript on binary and power-of-two digit frequencies of the signed Lambert series `Σ 1/(2^{kn}+1)`. The main statements are an iterated one-third law for word frequencies, explicit simple nonnormality thresholds (`k ≥ 16`, and `k ≥ 15` for squarefree indices), a classification of `E_+(8)` in bases `2^ℓ`, `ℓ ≥ 4`, and barrier theorems for base eight, including a coupled recoding that shows separate-source pricing is not optimal. I am most unsure about Section 4 and the Halász-type step in Section 7, and I have not read the journal version of the Granville–Soundararajan corollary that the step uses.
+> I am an independent researcher. I am writing to ask whether you, or someone you would recommend, could look at a 23-page manuscript on binary and power-of-two digit frequencies of the signed Lambert series `Σ 1/(2^{kn}+1)`. The main statements are an iterated one-third law for word frequencies, explicit simple nonnormality thresholds (`k ≥ 16`, and `k ≥ 15` for squarefree indices), a classification of `E_+(8)` in bases `2^ℓ`, `ℓ ≥ 4`, and barrier theorems for base eight, including a coupled recoding that shows separate-source pricing is not optimal. I am most unsure about Section 4 and the Halász-type step in Section 7, and I have not read the journal version of the Granville–Soundararajan corollary that the step uses.
 >
 > The manuscript was produced in a project that used AI language models extensively for conjecture, proof writing and computation; AI review is not peer review and no human has checked the analytic arguments. Finite carry, coefficient and clamping identities and the base-256 statement are verified in Lean 4. The disclosure is on the last page.
 >

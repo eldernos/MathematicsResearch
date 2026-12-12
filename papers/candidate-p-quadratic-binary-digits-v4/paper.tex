@@ -1,0 +1,689 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,xurl}
+\definecolor{linkcolor}{RGB}{22,83,91}
+\usepackage[colorlinks=true,allcolors=linkcolor]{hyperref}
+\input{byline.tex}
+\renewcommand{\ReleaseLabel}{Unreleased candidate}
+\hypersetup{pdftitle={Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers},
+  pdfauthor={Christopher Anderson},pdfsubject={binary expansion, algebraic numbers, digit counts, convolution powers, Ridout theorem}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{question}[proposition]{Question}
+\newcommand{\evidence}[1]{{\normalfont\textsc{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{{\upshape\path{#1}}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\supp}{supp}
+\raggedbottom
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Binary Digit Counts of Quadratic\\[2pt]
+and Higher-Degree Algebraic Numbers\par}
+\vspace{4pt}
+{\large Square-root and $N^{1/D}$ lower bounds from interval domination of convolution powers\par}
+\vspace{8pt}
+\makebyline{4.0}{7 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $C_e(N;x)$ count the digit $e$ among the first $N$ fractional binary digits. For $x=\sqrt2$ or $\varphi=(1+\sqrt5)/2$ and $e=0,1$, a Lean~4 theorem proves that $C_e(N;x)/\sqrt N$ eventually exceeds $\sqrt{23/10}>1.516575$, given the dyadic approximation estimate of Ridout. This is the sole arithmetic hypothesis in the formal statement. A separate paper proof with a 435-leaf certificate gives the larger strict limit-inferior bound $\sqrt{585561}/500$ for every real quadratic algebraic integer. For the ones of $\sqrt2$ and $\varphi$, positive quadratic carries yield a second-order bound with no external input:
+\[
+ \limsup_{N\to\infty}\frac{C_1(N;x)-\sqrt{8N/\pi}}{N^{1/10}}
+ \ge\frac{(40\sqrt3)^{-4/5}}{6\sqrt{8/\pi}\,2^{3/5}}>\frac1{480}.
+\]
+We also prove lower bounds for the gap from maximal interval discrepancy in every integer base for algebraic irrationals, using restricted rational approximation. In base three an exact carry identity relates the two outer digits of a root to the middle digit of its double. Four square-residue tests exclude specified continuations of genuine prefixes. The individual recurrence questions remain open.
+\end{abstract}
+\section{Results and scope}\label{sec:results}
+\paragraph{Notation.} For an irrational real $\alpha$ write $\alpha=\lfloor\alpha\rfloor+\sum_{i\ge1}a_i2^{-i}$ with $a_i\in\{0,1\}$ (unique, since $\alpha$ is irrational), and let
+\[
+ C_e(N;\alpha)=\#\{1\le i\le N:\ a_i=e\},\qquad e\in\{0,1\},\qquad C_0+C_1=N.
+\]
+Evidence labels used throughout are \evidence{Kernel-verified}, \evidence{Lean-supported paper proof}, \evidence{Paper proof}, \evidence{Finite certificate}, \evidence{Conditional}, \evidence{External input} and \evidence{Open}; a Lean declaration is cited only for what its statement says.
+
+\paragraph{The doubling constant $\kappa(q)$.} For an odd integer $q\ge1$ let $\pi_q$ be the permutation $r\mapsto 2r \bmod q$ of $\{1,\dots,q\}$, with the residue $0$ represented by $q$. Let $\kappa(q)=\frac2q\cdot\min_{c}\operatorname{mean}(c)$, the minimum over the cycles $c$ of $\pi_q$ of the mean of the representatives in $c$. For $q>1$ the cycle of $q$ has strictly larger mean than the minimum, so omitting it gives the same value. Then $\kappa(1)=2$, $\kappa(3)=\kappa(5)=1$, $\kappa(7)=\tfrac23$, $\kappa(9)=1$ (a finite check, Section~\ref{sec:evidence}).
+
+\paragraph{The convolution constants $\beta_D$.} Let $\sigma$ be Lebesgue measure restricted to $[0,1]$ and, for $D\ge2$, let $\mc_D$ be the set of finite positive Borel measures $\mu$ on $[0,1]$ whose $D$-fold convolution dominates $\sigma$ on $[0,1]$, that is $\mu^{*D}(B)\ge\sigma(B)$ for every Borel $B\subseteq[0,1]$. Put
+\[
+ \beta_D=\inf_{\mu\in\mc_D}\mu([0,1])^D .
+\]
+The infimum is attained (Proposition~\ref{prop:abel}).
+
+\begin{mainthm}[Convolution constants]\label{thm:C}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item (\evidence{Paper proof} and \evidence{Finite certificate}) $\beta_2>585561/500000$, $\beta_3>289/250$, $\beta_4\ge\beta_2$, and $\beta_D>227/200$ for each $D\ge5$ (Section~\ref{sec:newmass}).
+\item (\evidence{Paper proof} and \evidence{Finite certificate}) $\beta_D\le\Gamma(1+1/D)^{-D}$; in particular $\beta_2\le4/\pi$ and $\beta_3,\beta_4$ lie below $1.40436$ and $1.48155$ respectively.
+\item (\evidence{Paper proof} and \evidence{Finite certificate}; the corresponding finite atomic form is \evidence{Kernel-verified}, Lean \lean{atomic_quadratic_dual}, \lean{quadraticFourier_rational_gain}) With integer harmonics only, $\beta_2\ge\dfrac{5633642896}{5168950875}>\dfrac{10899}{10000}$.
+\end{enumerate}
+The exact values of $\beta_D$, and in particular whether $\beta_2=4/\pi$, are \evidence{Open}.
+\end{mainthm}
+
+\begin{mainthm}[Quadratic irrationals]\label{thm:A}
+Let $\alpha$ be a real quadratic irrational whose primitive integral minimal polynomial $Ax^2+Bx+C$ has $A=2^rq>0$ with $q$ odd. For $e\in\{0,1\}$,
+\[
+ \liminf_{N\to\infty}\frac{C_e(N;\alpha)}{\sqrt N}\ \ge\ \sqrt{\kappa(q)\,\beta_2}\ >\ \sqrt{\frac{585561}{500000}\,\kappa(q)},\qquad
+ \limsup_{N\to\infty}\frac{C_e(N;\alpha)}{\sqrt N}\ \ge\ \sqrt{\frac{4\kappa(q)}{\pi}} .
+\]
+In particular, if $\alpha$ is a quadratic algebraic integer ($A=1$, $\kappa(1)=2$), both digits satisfy
+\[
+ \liminf_{N\to\infty}\frac{C_e(N;\alpha)}{\sqrt N}>\frac{\sqrt{585561}}{500}>1.530439,\qquad
+ \limsup_{N\to\infty}\frac{C_e(N;\alpha)}{\sqrt N}\ge\sqrt{\frac8\pi}>1.5957 .
+\]
+This is a \evidence{Paper proof} (Sections~\ref{sec:carries}--\ref{sec:digits}) with Ridout's theorem as \evidence{External input}. The strict numerical lower bound also uses the \evidence{Finite certificate} of Theorem~\ref{thm:C}(i). The thresholds from which the bounds hold are ineffective, because Ridout's theorem is.
+\end{mainthm}
+
+\begin{mainthm}[Higher degree]\label{thm:B}
+Let $D\ge2$, let $L=D!$, and let $\kappa_D$ be the least mean of a periodic cycle of $x\mapsto2x\bmod L$ on $\{0,\dots,L-1\}$, where the residue $x>0$ has weight $x$ and the residue $0$ has weight $L$. Then $\kappa_2=2$, $\kappa_3=3$, $\kappa_4=12$. If $\alpha$ is a real algebraic integer of degree $D$, then for both $e\in\{0,1\}$
+\[
+ \liminf_{N\to\infty}\frac{C_e(N;\alpha)}{N^{1/D}}\ge(\kappa_D\beta_D)^{1/D},\qquad
+ \limsup_{N\to\infty}\frac{C_e(N;\alpha)}{N^{1/D}}\ge\frac{\kappa_D^{1/D}}{\Gamma(1+1/D)} .
+\]
+Consequently, for $D=3$ the limit inferior exceeds $(867/250)^{1/3}>1.51365$ and the limit superior is at least $3^{1/3}/\Gamma(4/3)>1.615$; for $D=4$ the limit inferior exceeds $(351321/25000)^{1/4}>1.93615$ and the limit superior is at least $12^{1/4}/\Gamma(5/4)>2.0534$. The same bounds hold for each degree $D\ge5$ in the form $\liminf C_e/N^{1/D}>(227\,\kappa_D/200)^{1/D}$. (\evidence{Paper proof}, \evidence{Finite certificate}, \evidence{External input}: Ridout.)
+\end{mainthm}
+
+\begin{mainthm}[Interval theorem for ordered position sums]\label{thm:D}
+Let $y=\sum_{i\ge1}a_i2^{-i}\in(0,1)$ be algebraic and irrational, with $a_i\in\{0,1\}$ and support $E=\{i:a_i=1\}$, and let $P(X)=\sum_{h=0}^{D}A_hX^h\in\Z[X]$ with $P(y)=0$, $D\ge2$, $A_D=A>0$. Put $V_D(t)=\#\{(i_1,\dots,i_D)\in E^D:\ i_1+\dots+i_D\le t\}$ (ordered tuples, repeated indices allowed). Let $\kappa$ be $1/A$ times the least mean of a periodic cycle of $x\mapsto2x\bmod A\,D!$, with weight $x$ for $x>0$ and $A\,D!$ for $x=0$. Then, uniformly in integers $0\le u<v\le N$,
+\[
+ V_D(v)-V_D(u)\ \ge\ \kappa\,(v-u)-o(N)\qquad(N\to\infty).
+\]
+(\evidence{Paper proof}; Ridout's theorem as \evidence{External input}.) For $D=2$ and $A=2^rq$ one has $\kappa=\kappa(q)$.
+\end{mainthm}
+
+\begin{mainthm}[Exactness in restricted classes and an obstruction]\label{thm:E}
+For every $D\ge2$ and every measure $\mu=a\delta_0+f(t)\dd t\in\mc_D$ with $a\ge0$ and $t^{\,1-1/(D-1)}f(t)$ nonincreasing on $(0,1)$ one has $\mu([0,t])\ge t^{1/D}/\Gamma(1+1/D)$ for $0<t\le1$; hence the Abel mass $\Gamma(1+1/D)^{-1}$ is optimal in this class. For $D=2$ the class is that of nonincreasing densities with an atom at $0$, and the optimum is $\beta_2^{\text{mon}}=4/\pi$. For every $D\ge3$ the positive inverse kernel used in the proof can fail to exist for an admissible atom-free decreasing density, arbitrarily close in mass to the Abel mass. (\evidence{Paper proof}.) Whether $\beta_D=\Gamma(1+1/D)^{-D}$ is \evidence{Open}.
+\end{mainthm}
+
+\paragraph{Named constants.} Table~\ref{tab:bench} lists what Theorems~\ref{thm:A} and~\ref{thm:B} say about the first seven benchmark constants of the repository (\texttt{BC-01}--\texttt{BC-07}) and about $\sqrt[4]2$, which obeys the same quartic bound but is not on the 50-constant roster.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Benchmark & Number & Degree & Strict lower bound for $\liminf C_e/N^{1/D}$\\\midrule
+BC-01, BC-02, BC-03 & $\sqrt2,\sqrt3,\sqrt5$ & 2 & $\sqrt{585561}/500$\\
+BC-04 & Golden ratio & 2 & $\sqrt{585561}/500$\\
+BC-05, BC-06 & $\sqrt[3]2$, plastic constant & 3 & $(867/250)^{1/3}$\\
+BC-07 & $\sqrt2+\sqrt3$ & 4 & $(351321/25000)^{1/4}$\\
+Outside roster & $\sqrt[4]2$ & 4 & $(351321/25000)^{1/4}$\\\bottomrule
+\end{tabular}
+\caption{Both digits satisfy the bounds. Each entry uses the interval theorem with Ridout as external input and the rational certificates of Theorem~\ref{thm:C}(i).}\label{tab:bench}
+\end{table}
+
+\paragraph{Comparison.}
+For ones of $\sqrt2$, Vandehey \cite{vandehey2018} proves a lower limit of at least $\sqrt2$ and an upper limit of at least $2/\sqrt{2\sqrt2-1}$. Dubickas \cite[Theorem~3]{dubickas2019} proves the eventual lower bound $\sqrt{2N}-2$ and a limit superior of at least $\sqrt{8/\pi}$ for the ones of $\sqrt d$ for each square-free integer $d>1$. Slide~11 of Vandehey's 18 May 2021 talk \cite{vandehey2021slides} also displays $A(N)\ge\sqrt{2.119N}(1+o(1))$ for ones of $\sqrt2$, followed by a question mark and \emph{(V., unpublished)}. The slide supplies no proof. The squared coefficient $585561/250000$ exceeds $2.119$. Theorem~\ref{thm:A} concerns the lower limit for both digits and includes $\varphi$.
+
+\paragraph{Scope.} Theorems~\ref{thm:A} and~\ref{thm:B} concern binary digit counts of single algebraic numbers on the scale $N^{1/D}$. Section~\ref{sec:quaternary} instead gives a recurrence statement for a pair in base four. They do not give a positive lower digit frequency, do not prove normality or disjunctivity of any number, and do not exclude $C_e(N;\alpha)=O(N^{1/D})$ for an actual algebraic number (that would contradict the folklore expectation $C_e\sim N/2$ but is not refuted here). \textbf{No benchmark status changes:} the normality, frequency and discrepancy statuses of \texttt{BC-01}--\texttt{BC-07} remain \evidence{Open}. The method cannot give more than $(\kappa_D\beta_D)^{1/D}$ in degree $D$, and $\beta_D\le\Gamma(1+1/D)^{-D}$ (Remark~\ref{rem:limit}). Finite digit statistics in Section~\ref{sec:evidence} are finite measurements.
+
+\section{Carries and Ridout spacing}\label{sec:carries}
+\paragraph{Reduction.} Let $\alpha$ be as in Theorem~\ref{thm:A}. For $e=1$ put $y=\{\alpha\}$; for $e=0$ put $y=1-\{\alpha\}$, whose binary digits are the complements of those of $\alpha$ (since $\alpha$ is irrational and $\sum_{j\ge1}2^{-j}=1$). Writing $P(X)=AX^2+BX+C$ with $P(\alpha)=0$, shifting the root by an integer $z$ ($\alpha\mapsto\alpha-z$) corresponds to the polynomial $P(X+z)$ with coefficients $(A,B+2Az,C+Bz+Az^2)$, and reflection $y\mapsto1-y$ corresponds to $P(1-X)$ with coefficients $(A,-2A-B,A+B+C)$; both preserve $A$ and primitivity. So in every case $y\in(0,1)$ is irrational, $y=\sum_{j\ge1}a_j2^{-j}$, and $Ay^2+By+C=0$ with integers $B,C$, $A=2^rq>0$. Write $E=\{j:a_j=1\}=\{s_1<s_2<\cdots\}$, $S(N)=|E\cap[1,N]|$, and
+\[
+ r_j=\sum_{i=1}^{j-1}a_ia_{j-i},\qquad V(v)=\sum_{j\le v}r_j,\qquad c_j=Ar_j+Ba_j,\qquad T_k=\sum_{j>k}c_j2^{k-j}\quad(k\ge0).
+\]
+The pairs counted by $r_j$ are ordered and include the diagonal; $V=V_2$ of Theorem~\ref{thm:D}. We have $r_j\le j-1$, so all series converge absolutely.
+
+\begin{lemma}[Tail identities]\label{lem:tail}
+$T_0=-C$, $T_k=2T_{k-1}-c_k$ for $k\ge1$, and every $T_k$ is an integer.
+\end{lemma}
+\begin{proof}
+Multiplying the series for $y$ by itself gives $y^2=\sum_jr_j2^{-j}$, so $T_0=Ay^2+By=-C$. From $T_k=\sum_{j>k}c_j2^{k-j}$ we get $2T_{k-1}=c_k+T_k$.
+\end{proof}
+
+\begin{lemma}[Parity]\label{lem:parity}
+Let $k\ge1$ with $k\notin E\cup2E$. Then $c_k\equiv0\pmod{2A}$, hence $T_k\equiv2T_{k-1}\pmod{2A}$.
+\end{lemma}
+\begin{proof}
+$a_k=0$, and $r_k$ is twice the number of unordered pairs of distinct elements of $E$ with sum $k$, plus $1$ if $k$ is even and $k/2\in E$; the last term is absent since $k\notin2E$. So $r_k$ is even and $c_k=Ar_k$.
+\end{proof}
+
+\begin{lemma}[Ridout spacing]\label{lem:spacing}
+If $y$ is algebraic and irrational then $s_{i+1}/s_i\to1$.
+\end{lemma}
+\begin{proof}
+The truncation $y_i=\sum_{j\le s_i}a_j2^{-j}=p/2^{s_i}$ has $p$ odd, and $0<y-y_i<2^{1-s_{i+1}}$. By Ridout's theorem \cite{ridout1957} (in the dyadic form \cite[Theorem~E.8]{bugeaud2012}: for every $\delta>0$, $|y-p/2^m|\ge2^{-(1+\delta)m}$ for all large $m$ and all odd $p$) we get $2^{1-s_{i+1}}>2^{-(1+\delta)s_i}$, that is $s_{i+1}<(1+\delta)s_i+1$ for all large $i$.
+\end{proof}
+
+\noindent Lemma~\ref{lem:spacing} is the only place where an arithmetic property of $y$ beyond the existence of the polynomial is used; it is the \evidence{External input}. Note that it implies: the gap length $b-a$ between consecutive elements $a<b$ of $E$ below $N$, and the final gap to $N+1$, satisfy $\max(b-a)=o(N)$, and that every interval $[xN,(x+\epsilon)N]$ contains elements of $E$ once $N$ is large.
+
+\section{The interval estimate}\label{sec:interval}
+We first prove the estimate for the quadratic case on sparse scales; this is all that Theorem~\ref{thm:A} needs, because it is applied to a sequence of scales on which $S(N)=O(\sqrt N)$.
+
+\begin{proposition}[Quadratic interval estimate on sparse scales]\label{prop:interval2}
+Let $y$ be as in Section~\ref{sec:carries}. For every sequence $N_n\to\infty$ with $S(N_n)=o(N_n)$ there are $\varepsilon_n\to0$ such that for all $0\le u<v\le N_n$
+\[
+ V(v)-V(u)\ge\kappa(q)(v-u)-\varepsilon_nN_n .
+\]
+\end{proposition}
+\begin{proof}
+Fix $N=N_n$ and write $S=S(N)$, $B_+=\max(B,0)$. Call $k$ \emph{good} if $k\ge1$, $k\notin E\cup2E$ and $T_k>0$.
+
+\emph{Step 1: long gaps give positive carries.} Fix an integer $m\ge0$ with $A2^m>2\max(-B,0)$. Let $[a,b)$ be a gap, with $a\in E$ and $b$ the next element of $E$ (or $N+1$). Let $i\in E$ with $i\le b-a-m$. For $a\le k<a+i$ the ordered pair $(a,i)$ contributes at least $A2^{k-a-i}$ to $T_k$ (through the column $a+i\le b-m$), all other contributions of the quadratic part are nonnegative, and the linear part $\sum_{j>k}Ba_j2^{k-j}$ is at least $-2\max(-B,0)2^{k-b}$, since the occupied columns $j>k\ge a$ satisfy $j\ge b$. Hence $T_k\ge2^{k-b}\bigl(A2^{b-a-i}-2\max(-B,0)\bigr)>0$.
+
+By Lemma~\ref{lem:spacing}, for every $\epsilon>0$ there is $D_\epsilon$ such that every gap of length $d\ge D_\epsilon$ has an element $i\in E$ with $(1-\epsilon)d\le i\le d-m$. Thus at most $\epsilon d+m$ cuts of the gap fail to be proved positive. Summing over gaps (short gaps of length $<D_\epsilon$ cost at most $D_\epsilon$ each, the initial stretch costs $s_1$, and the long gaps have total length at most $N+1$), the number of cuts $k\in[1,N]$ with $T_k\le0$ is at most $s_1+D_\epsilon S+m S+\epsilon(N+1)$.
+
+\emph{Step 2: bad cuts.} With the at most $2S$ cuts in $E\cup2E$ and $k=0$, the number $\beta(N)$ of cuts in $[0,N]$ that are not good satisfies $\beta(N)\le s_1+(D_\epsilon+m+2)S+\epsilon(N+1)+1$. Since $S=o(N)$ and $\epsilon$ is arbitrary, $\beta(N)=o(N)$.
+
+\emph{Step 3: cycles.} Write $A=2^rq$ and take a run of consecutive good cuts $k_0,\dots,k_1$. By Lemma~\ref{lem:parity}, $T_k\equiv2T_{k-1}\pmod{2^{r+1}q}$ on the run, so $T_k\equiv2^{r+1}T_{k-r-1}\pmod{2^{r+1}q}$ and hence $2^{r+1}\mid T_k$ for $k\ge k_0+r$. For such $k$ put $t_k=T_k/2^{r+1}$; then $t_k\equiv2t_{k-1}\pmod q$. Since $t_k>0$ is an integer, $t_k$ is at least the representative of its residue in $\{1,\dots,q\}$ (with $q$ for $0$). So along the run the representatives follow the permutation $\pi_q$, and a full cycle of $\pi_q$ contributes $T_k\ge2^{r+1}\cdot\min\operatorname{mean}=A\kappa(q)$ per cut on average. Discarding at most $r+q+1$ cuts per run to isolate whole cycles, and noting that the number of runs in any interval is at most $\beta(N)+1$, we get, with $h=\lceil\log_2(A(N+2)+B_+)\rceil=O(\log N)$ as in Step~4, for every $u<v-h$
+\[
+ \sum_{u\le k<v-h}\max(T_k,0)\ \ge\ A\kappa(q)\bigl(v-h-u-(r+q+2)(\beta(N)+1)\bigr).
+\]
+
+\emph{Step 4: summation.} With this $h$, since $T_k\le\sum_{j>k}(Ar_j+B_+a_j)2^{k-j}$ and the right side is nonnegative, $\max(T_k,0)$ is at most that sum. Sum over $u\le k<v-h$ and exchange the order: a column $j\le u$ is never reached; a column $u<j\le v$ receives weight at most $\sum_{k<j}2^{k-j}<1$; the columns $j>v$ receive in total at most $2^{-h}\sum_{j>v}(A(j-1)+B_+)2^{v-j}=2^{-h}(A(v+1)+B_+)\le1$. Hence
+\[
+ \sum_{u\le k<v-h}\max(T_k,0)\ \le\ A\bigl(V(v)-V(u)\bigr)+B_+S+1 .
+\]
+Combining with Step~3 and dividing by $A$ gives $V(v)-V(u)\ge\kappa(q)(v-u)-\kappa(q)h-\kappa(q)(r+q+2)(\beta(N)+1)-B_+S/A-1/A$, and every subtracted term is $o(N)$ uniformly in $u,v$.
+\end{proof}
+
+\paragraph{No sparsity.} Theorem~\ref{thm:D} removes the hypothesis $S(N)=o(N)$ and handles every degree. We state the proof structure; the full argument is in the notes \lean{notes/phase51/w1-a2-quadratics-words-deg-astra.md} (\evidence{Paper proof}, reviewed across providers).
+
+\begin{proof}[Proof of Theorem~\ref{thm:D} (outline)]
+Let $c_j$ be the coefficient of $z^j$ in $P(\sum_{i\ge1}a_iz^i)$, $U_k=\sum_{j>k}c_j2^{k-j}=-\sum_{0\le j\le k}c_j2^{k-j}$, so $U_0=-A_0$ and $U_k=2U_{k-1}-c_k$. Call $k\ge1$ \emph{ordinary} if it is not a sum of $1,\dots,D-1$ elements of $E$ and not a sum of $D$ elements of $E$ with a repeat. At an ordinary column the $D!$ permutations of a set of $D$ distinct indices give equal products, so $A D!\mid c_k$ and $U_k\equiv2U_{k-1}\pmod{A D!}$. Suppose the estimate fails: some intervals $I=(u,v]$ have a deficit $\epsilon N$, so $v-u\ge\epsilon N/\kappa$ and $V_D(I)=O(N)$. Fix a small $\eta>0$ and shrink $I$ by $\eta N$ and $2\eta N$ on each side to $I_1\supset I_2$. (a) \emph{Localization.} Tuples of $h<D$ entries summing into $I_1$ and $D$-tuples with a repeated entry summing into $I_1$ are $o(N)$ in number: each can be extended by $D-h$ free entries in $E\cap[1,\eta N/D]$, resp.\ its repeated entry can be moved within a cell of a fixed partition of $[1,N]$, and Lemma~\ref{lem:spacing} makes the number of extensions tend to infinity while the extended $D$-tuples are distinct and sum into $I$. So all but $o(N)$ columns of $I_1$ are ordinary, and the lower-power coefficients contribute $o(N)$ in total. (b) \emph{Positivity.} Between consecutive cut points $a<R$ (sums of $1,\dots,D-1$ entries in $I_2$), let $B_R=\sum_{j\ge R}\ell_j2^{R-j}$ be the absolute lower-power tail and let $g_R$ be the least nonnegative integer with $A2^{g_R}>B_R$. Summing $B_R$ over right endpoints $R\in I_2$ gives $\sum_R B_R=o(N)$: columns $j\in I_1$ receive total geometric weight $\sum_{R\le j}2^{R-j}<2$ against $\sum_{j\in I_1}\ell_j=o(N)$, while columns above $I_1$ contribute $o(1)$ by the $\eta N$ buffer and $\ell_j=O((1+j)^{D-1})$. Express $a$ as a sum of $h\le D-1$ entries of $E$, pad by $D-1-h$ copies of $s_1=\min E$ (total $p\le(D-2)s_1$), and take the largest witness $i\in E$ with $i\le R-a-p-g_R$; the column $a+p+i\le R-g_R$ then carries a genuine $D$-tuple giving a top-power contribution of at least $A$ and beats the negative lower-power tail $2^{k-R}B_R$ at every $a\le k<a+p+i$. Since $g_R=O(1+\log(1+B_R))=O(1+B_R)$ satisfies $\sum_R(1+g_R)=o(N)$, all but $o(N)$ cuts of $I_2$ have $U_k>0$, with no charge of $\log N$ per gap. (c) \emph{Cut sum.} On runs of positive ordinary cuts the residues follow $x\mapsto2x\bmod AD!$; discarding at most $2AD!$ cuts per run isolates whole periodic cycles, each of mean weight at least $A\kappa$ (the least cycle mean is $A\kappa$ by the definition of $\kappa$). Hence $\sum_{k\in I_2}\max(U_k,0)\ge A\kappa(v-u-4\eta N)-o(N)$. (d) \emph{Upper bound.} Each column $j>k$ receives total weight at most $\sum_{k<j}2^{k-j}<1$ across the cuts, the top coefficients in $I_1$ are $A$ times the ordered counts, the lower-power coefficients are $o(N)$ in total, and columns above $I_1$ contribute $o(1)$ by the $\eta N$ buffer and $|c_j|=O((1+j)^{D-1})$. So $\sum_{k\in I_2}\max(U_k,0)\le AV_D(I)+o(N)$. Dividing by $N$, letting $N\to\infty$ and then $\eta\downarrow0$ contradicts the deficit.
+\end{proof}
+
+\noindent The weight of residue $0$ in the cycle constant is $A\,D!$ because a positive tail divisible by $AD!$ is at least $AD!$. For monic $P$ of degree $3$ the periodic cycles of $x\mapsto2x\bmod6$ are $(0)$ and $(2,4)$ of means $6$ and $3$; for degree $4$ the cycles modulo $24$ are $(0)$ and $(8,16)$ of means $24$ and $12$ (\evidence{Finite certificate}, Section~\ref{sec:evidence}).
+
+\section{From interval domination to digit counts}\label{sec:digits}
+\begin{proposition}[Weak-limit transfer]\label{prop:transfer}
+Let $E\subset\N$ be infinite, $S(N)=|E\cap[1,N]|$, $D\ge2$, $\kappa>0$, and suppose that for integers $0\le u<v\le N$ one has $V_D(v)-V_D(u)\ge\kappa(v-u)-o(N)$. Then
+\[
+ \liminf_{N\to\infty}S(N)/N^{1/D}\ \ge\ (\kappa\beta_D)^{1/D},\qquad
+ \limsup_{N\to\infty}S(N)/N^{1/D}\ \ge\ \kappa^{1/D}/\Gamma(1+1/D).
+\]
+For the limit inferior only the estimate along a sequence of scales realizing the limit inferior (hence with $S(N)=O(N^{1/D})$ when finite) is needed.
+\end{proposition}
+\begin{proof}
+\emph{Limit inferior.} If it is infinite there is nothing to prove. Otherwise take scales $N_n$ with $S(N_n)/N_n^{1/D}\to K<\infty$ and put $\mu_N=N^{-1/D}\sum_{i\in E,\,i\le N}\delta_{i/N}$, of mass $S(N)/N^{1/D}$. Pass to a weakly convergent subsequence with limit $\mu$ on $[0,1]$ of mass $K$. By uniform polynomial approximation on the compact product, $\mu_N^{*D}\to\mu^{*D}$ weakly, and $\mu_N^{*D}([0,t])=N^{-1}V_D(\lfloor tN\rfloor)$. For $0<a<b<1$ the hypothesis gives $\mu_N^{*D}((a,b])\ge\kappa(b-a)-o(1)$, whence, by the closed-set bound for weak limits, $\mu^{*D}([a,b])\ge\kappa(b-a)$. Exhausting open sets by finite unions of closed intervals, and using regularity, gives $\mu^{*D}\ge\kappa\sigma$ on $[0,1]$. So $\kappa^{-1/D}\mu\in\mc_D$ and $K^D\ge\kappa\beta_D$.
+
+\emph{Limit superior.} Let $\Lambda_*=\limsup S(N)/N^{1/D}<\infty$ and $\lambda>\Lambda_*$. For large $j$, $s_j\ge(j/\lambda)^D$. Ordered $D$-tuples with an index $j_h$ below a fixed bound number $O(S(N)^{D-1})=o(N)$; the others satisfy $\sum_h(j_h/\lambda)^D\le N$, and the unit boxes below the corresponding lattice points have disjoint interiors inside the positive orthant of the $\ell^D$-ball of radius $\lambda N^{1/D}$, of volume $\lambda^DN\,\Gamma(1+1/D)^D$ (Dirichlet's integral). Compare with $V_D(N)\ge\kappa N-o(N)$, let $\lambda\downarrow\Lambda_*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:A} and~\ref{thm:B}]
+Let $y$ be the fractional part, or the reflected fractional part, of $\alpha$ as in Section~\ref{sec:carries}; its support $E$ has $S(N)=C_e(N;\alpha)$ for $e=1$, resp.\ $e=0$. For Theorem~\ref{thm:A}, a sequence of scales realizing a finite limit inferior has $S=O(\sqrt N)=o(N)$, so Proposition~\ref{prop:interval2} applies, with $\kappa(q)$; if the limit superior is finite the same holds at every scale. Proposition~\ref{prop:transfer} then gives the stated lower bounds in terms of $\beta_2$; the strict form and the numerical values follow from Theorem~\ref{thm:C}(i), since $\beta_2$ is attained. For an algebraic integer $A=1$, $q=1$, $\kappa(1)=2$, and $\sqrt{2\cdot585561/500000}=\sqrt{585561}/500>1.530439$, $\sqrt{4\cdot2/\pi}=\sqrt{8/\pi}>1.5957$ (\evidence{Finite certificate}, Section~\ref{sec:evidence}). For Theorem~\ref{thm:B}, a real algebraic integer of degree $D$ has a monic minimal polynomial; integer translation and reflection preserve monicity after normalizing the leading sign, so Theorem~\ref{thm:D} applies to both digit orientations with $A=1$ and $\kappa=\kappa_D$. Proposition~\ref{prop:transfer} and Theorem~\ref{thm:C} give the bounds; the numerical constants are $(3\cdot289/250)^{1/3}=(867/250)^{1/3}$, $(12\cdot585561/500000)^{1/4}=(351321/25000)^{1/4}$, and $\kappa_D^{1/D}/\Gamma(1+1/D)$ from the Abel enclosures of Proposition~\ref{prop:abel}.
+\end{proof}
+
+\section{The convolution constants}\label{sec:beta}
+\subsection{Existence and the Abel bound}
+\begin{proposition}\label{prop:abel}
+(i) $\beta_D$ is attained. (ii) $\beta_D\le\Gamma(1+1/D)^{-D}$; $\beta_2\le4/\pi$.
+\end{proposition}
+\begin{proof}
+For $s>0$ let $g_s(t)=t^{s-1}/\Gamma(s)$ on $t>0$; Euler's beta integral gives $g_s*g_r=g_{s+r}$ \cite{dlmf}. Let $\mu_0$ be $g_{1/D}$ restricted to $(0,1]$. Since the measures are supported on $[0,\infty)$, $\mu_0^{*D}$ agrees with $g_1=1$ on $[0,1]$ and is nonnegative beyond. So $\mu_0\in\mc_D$ with mass $1/\Gamma(1+1/D)$. This is (ii). For (i): measures on $[0,1]$ of bounded mass are weakly sequentially compact, convolution powers are weakly continuous on the compact product, the domination inequality is preserved by testing against nonnegative continuous functions, and the mass is continuous.
+\end{proof}
+The enclosures $1.27323\le4/\pi<1.27324$, $1.40435\le\Gamma(4/3)^{-3}<1.40436$ and $1.48154\le\Gamma(5/4)^{-4}<1.48155$ come from integrating the Taylor polynomials of $\Gamma(1+1/D)=\int_0^\infty e^{-u^D}\dd u$ of orders $128$ and $129$ on $[0,a]$, $a=5,3,\tfrac94$, and bounding the remaining integral by $2^{-\lfloor a^D\rfloor}/(Da^{D-1})$ (\evidence{Finite certificate}).
+
+\subsection{The difference test}
+Put $\widehat\lambda(f)=\int e^{i\pi ft}\dd\lambda(t)$ and let a tilde denote reflection at $0$. Let $\mu\in\mc_D$ have mass $m$, $\nu=\mu^{*D}=\sigma+\rho$ with $\rho\ge0$ supported on $[0,D]$, and $\delta=\rho(\R)=m^D-1$.
+
+\begin{lemma}\label{lem:diff}
+For $1\le k\le D/2$, $\eta=\mu^{*k}$ and $q=2k/D$,
+\[
+ \int\cos(\pi ft)\dd(\eta*\widetilde\eta)(t)=|\widehat\mu(f)|^{2k}=|\widehat\nu(f)|^{q},
+\]
+where $\eta*\widetilde\eta$ is a positive measure on $[-k,k]$ of mass $(1+\delta)^q$. At a nonzero even integer $f$, $\widehat\sigma(f)=0$, so $|\widehat\nu(f)|=|\widehat\rho(f)|\le\delta$. At an odd integer $f$, $\operatorname{Im}\widehat\sigma(f)=2/(\pi f)$ and $\operatorname{Re}\widehat\sigma(f)=0$. For every real phase $\theta$, $|\widehat\nu(f)|\ge\int\cos(\pi ft-\theta)\dd\nu(t)$.
+\end{lemma}
+The proof is multiplicativity of the Fourier transform and complex conjugation.
+
+\subsection{Degree two}\label{sec:deg2}
+\begin{proposition}[Dual inequality]\label{prop:dual}
+Take $k=1$. Let $a\in\R$; nonnegative weights $p_f$ on nonzero even frequencies $f$; nonnegative weights $w_j$ at real frequencies $f_j$; signs $\epsilon_j=\pm1$ and phases $h_j$. Put
+\begin{align*}
+ W(t)&=a+\sum_fp_f\cos(\pi ft)-\sum_jw_j\cos(\pi f_jt),\\
+ G(t)&=\sum_jw_j\epsilon_j\cos\bigl(\pi[f_j(t-\tfrac12)+h_j]\bigr),\qquad R(t)=a+\sum_fp_f-G(t).
+\end{align*}
+If $W\ge0$ on $[-1,1]$ and $R\le L$ on $[0,2]$, then every $\mu\in\mc_2$ satisfies $L\delta\ge\int_0^1G(t)\dd t-a$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:diff}, $0\le\int W\dd(\mu*\widetilde\mu)\le a(1+\delta)+\delta\sum_fp_f-\int G\dd\nu$, using $\int\cos(\pi f_jt)\dd(\mu*\widetilde\mu)=|\widehat\nu(f_j)|\ge\int\epsilon_j\cos(\pi[f_j(t-\frac12)+h_j])\dd\nu$. With $\nu=\sigma+\rho$ and $\rho(\R)=\delta$ the right side equals $a-\int_0^1G+\int R\dd\rho\le a-\int_0^1G+L\delta$.
+\end{proof}
+
+\paragraph{The degree-$11$ certificate (\evidence{Paper proof}; \evidence{Kernel-verified} in finite atomic form).} Take integer harmonics with coefficients
+\begin{align*}
+ (a_0,\dots,a_{11})=(&137180,\,264301,\,236451,\,195951,\,149755,\,104756,\\
+ &66280,\,37233,\,18024,\,7141,\,2090,\,345),
+\end{align*}
+$W(t)=\sum_k(-1)^ka_k\cos(k\pi t)$, $G(t)=\sum_{k\text{ odd}}a_k\sin(k\pi t)$ and $L=\sum_{k\text{ even}}a_k+390330=1000110$. With $x=-\cos(\pi t)$, $W=\sum a_kT_k(x)$ in Chebyshev polynomials of the first kind, and $G^2=(1-x^2)Q(x)^2$ with $Q=\sum_{k\text{ odd}}a_kU_{k-1}$. Nonnegativity of $\sum a_kT_k$ on $[-1,1]$ and of $390330^2-(1-x^2)Q^2$ is certified by covering $[-1,1]$ with $8$, resp.\ $14$, dyadic cells on which all Bernstein coefficients are nonnegative (the Bernstein basis is pointwise nonnegative). Then $|G|\le390330$, so $R\le L$. With $\int_0^1G=\sum_{k\text{ odd}}2a_k/(\pi k)$ and $\pi<355/113$, Proposition~\ref{prop:dual} gives $m^2\ge1+\frac{\int_0^1G-a_0}{L}\ge\frac{5633642896}{5168950875}>\frac{10899}{10000}$. This is Theorem~\ref{thm:C}(iii); it is replayed by the v2 companion \lean{independent_check.py}, and its finite atomic form is proved in Lean (Section~\ref{sec:formal}). Proposition~\ref{prop:transfer} uses a paper weak-limit argument for the continuous mass constant.
+
+\paragraph{The mixed-frequency certificate (\evidence{Paper proof} and \evidence{Finite certificate}).} Allowing half-integer frequencies and shifted phases, take $a=135600$, $L=1000200$, even frequencies and weights
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+$f$ & 2 & 4 & 6 & 8 & 10 & 12\\\midrule
+$p_f$ & 304807 & 146944 & 82277 & 35120 & 12637 & 935
+\end{tabular}
+\end{center}
+and the ten modes of $G$
+\begin{center}\small
+\begin{tabular}{c|cccccccccc}
+$f_j$ & $\tfrac52$ & $1$ & $3$ & $\tfrac92$ & $5$ & $3$ & $7$ & $9$ & $\tfrac{19}2$ & $11$\\
+$h_j$ & $-\tfrac18$ & $0$ & $0$ & $0$ & $0$ & $\tfrac18$ & $\tfrac18$ & $\tfrac18$ & $\tfrac18$ & $\tfrac18$\\
+$\epsilon_j$ & $-1$ & $1$ & $-1$ & $1$ & $1$ & $-1$ & $-1$ & $1$ & $1$ & $-1$\\
+$w_j$ & 124769 & 271088 & 69336 & 15154 & 104154 & 50540 & 56954 & 16808 & 5199 & 4229
+\end{tabular}
+\end{center}
+Using rational enclosures of $\pi$ from Machin's formula and Taylor polynomials of $\cos$ with explicit error, and the bound $\bigl|Q(u)-\text{secant}\bigr|\le s^2\|Q''\|_\infty/8$ on grid cells of width $s=1/1024$, the v2 checker verifies $W\ge0$ on $[-1,1]$ at $1025$ nodes and $L-R\ge0$ on $[0,2]$ at $2049$ nodes with all margins subtracted, and that $\int_0^1G-a>103L/1000$. Hence $\beta_2>1103/1000$.
+
+\paragraph{The quadratic projection.} The two modes of $G$ at frequency $3$ (weights $A_3=69336$ and $H_3=50540$, phases $0$ and $\pi/8$, $\epsilon=-1$) are projections of the single number $\widehat\nu(3)$ in two different directions, and $W$ carries the combined weight $A_3+H_3$ at $\cos3\pi t$. Their combined complex coefficient has modulus $<A_3+H_3$ because $\cos(\pi/8)<1$. Increase the first weight by $E=2260$, keeping $W$ fixed: since $\cos(\pi/8)<0.924$,
+\[
+ (A_3+E)^2+H_3^2+2(A_3+E)H_3\cos(\pi/8)<(A_3+H_3)^2,
+\]
+so the new combined projection is still bounded by $(A_3+H_3)|\widehat\nu(3)|$. The added mode of $G$ is $E\sin(3\pi t)$, of integral $2E/(3\pi)$ on $[0,1]$, and it raises the envelope $R$ by at most $E$. Therefore $\delta\ge(\int_0^1G-a+2E/(3\pi))/(L+E)>10369/100000$, that is $\beta_2>110369/100000$ (\evidence{Finite certificate}; all steps are in the script).
+
+\subsection{Cubic and higher degrees}\label{sec:deg3}
+For a vector $v=(v_0,\dots,v_s)$ of nonnegative integers let
+\[
+ W(t)=\Bigl|\sum_{j=0}^s(-1)^jv_je^{i\pi jt}\Bigr|^2=c_0+\sum_{j=1}^s(-1)^jc_j\cos(\pi jt),\qquad c_0=\sum v_i^2,\ c_j=2\sum_iv_iv_{i+j},
+\]
+which is nonnegative on all of $\R$, so grouping $k$ factors is allowed although the support of $\eta*\widetilde\eta$ exceeds $[-1,1]$. We take
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item $D=3$: $k=1$, $q=2/3$, $v=(2,4,5,6,5,4,2)$, $(c_0,\dots,c_6)=(126,232,186,128,72,32,8)$, test $\delta\le d=107/1000$;
+\item $D\ge4$: $k=\lfloor D/4\rfloor$, $v=(2,4,5,5,4,2)$, $(c_0,\dots,c_5)=(90,162,120,72,32,8)$, test $\delta\le d=23/200$. Writing $D=4k+r$, $0\le r\le3$, gives $2/7\le q=2k/D\le1/2$.
+\end{itemize}
+Assume $\delta\le d$. For odd $j\in\{1,3,5\}$ put $z_j=2/(\pi j)$ and $r_j=|\widehat\nu(j)|$. By Lemma~\ref{lem:diff}, $z_j-d\le r_j\le z_j+d$ and $r_j\ge z_j+\int\sin(\pi jt)\dd\rho$; all three ranges lie in $(0,1)$. Choose affine minorants $A_j+b_jr\le r^q$ on that range with $b_j\ge0$ (chords of the concave function $r^q$). With $P(t)=\sum_jc_jb_j\sin(\pi jt)$,
+\[
+ 0\le\int W\dd(\eta*\widetilde\eta)\le c_0(1+d)^q+\sum_{\substack{j>0\\ j\text{ even}}}c_jd^q-\sum_{j\text{ odd}}c_j(A_j+b_jz_j)+d\sup_t|P(t)| .\tag{5.1}
+\]
+The last term bounds the integrals of $\sin(\pi jt)$ against the \emph{same} excess measure $\rho$ at the three frequencies jointly; bounding them separately loses this information.
+
+\begin{proposition}\label{prop:cubic}
+The right side of \textup{(5.1)} is negative for $D=3$ and for every $q\in[2/7,1/2]$; consequently every $\mu\in\mc_D$ has $\delta>d$, that is $\beta_3>1107/1000$ and $\beta_D>223/200$ for $D\ge4$. (\evidence{Finite certificate}.)
+\end{proposition}
+\begin{proof}
+Work in scaled units $Mx^q$ with $M=10^7$. For an exponent cell $[q_-,q_+]$ bound $(1+d)^q\le(1+d)^{q_+}$ and $d^q\le d^{q_-}$, and for the scaled chord $M A_j+M b_j r\le M r^{q_+}\le M r^q$ on $[z_j^{\rm lo}-d,\,z_j^{\rm hi}+d]$ (with $z_j^{\rm lo},z_j^{\rm hi}$ rational enclosures of $z_j$) use the integer slope $\lfloor(u(h)-u(\ell))/(h-\ell)\rfloor$ with $u(x)=\lfloor Mx^{q_+}\rfloor$ and the smaller endpoint intercept; concavity puts this scaled line below $Mx^{q_+}\le Mx^q$ (dividing slope and intercept by $M$ yields the affine minorant $A_j+b_jr\le r^q$). Powers with rational exponents are evaluated by integer comparisons only. With $y=\sin\pi t$, the three modes are $y$, $3y-4y^3$, $5y-20y^3+16y^5$, so $M P=L_1y+L_3y^3+L_5y^5$; by oddness and the grid $i/256$ on $[0,1]$ the secant interpolation error is at most $(6|L_3|+20|L_5|)/(8\cdot256^2)$. After rounding every term upward, $M$ times the right side of \textup{(5.1)} is at most $-222029$ for $D=3$ (one cell) and at most $-1035080$ for each of the $110$ cells of width $1/512$ from $146/512$ to $256/512$, which cover $[2/7,1/2]$. \end{proof}
+
+\noindent By Proposition~\ref{prop:abel}(i) the infimum is attained, so $\delta>d$ gives the original bounds $\beta_3>1107/1000$ and $\beta_D>223/200$ for $D\ge4$. The single vector $(2,4,5,5,4,2)$ serves all $D\ge4$ because $k=\lfloor D/4\rfloor$ brings $q$ into $[2/7,1/2]$.
+
+\subsection{Mass certificates for the digit bounds}\label{sec:newmass}
+For $\nu=\mu^{*D}\ge\sigma$ with mass $1+d$, the positive residual $\rho=\nu-\sigma$ has mass $d$. Write $\widehat\nu(f)=\int e^{i\pi ft}\dd\nu(t)$. For $z=\widehat\sigma(f)\ne0$, average $z+d e^{i\pi ft}$ against $\rho/d$. Convexity gives
+\[
+ |\widehat\nu(f)|\le |z|+\int \frac{|z+d e^{i\pi ft}|-|z|}{d}\dd\rho(t).
+\]
+If the initial mass power is smaller, scaling $\mu$ upwards gives the stipulated mass. For a pair $x,y\in[0,1]$ with sum $t$, the inequality $|x-y|\le\min(t,2-t)$ bounds an even cosine test for the difference using a step function of the sum. For $D=2$, 435 angular boxes cover $64^8$ cells in consecutive even-frequency coordinates. The joint bound averages the spatial allowance for the difference over 32 shells in the sum coordinate and charges the remaining supremum to the residual mass. At $d=85561/500000$ the exact upper bound is negative in every box on a $1/3072$ mesh including interpolation error. The greatest bound, row~374, lies strictly between $-10^{-6}$ and zero. Thus domination is impossible at that mass. Attainment in Proposition~\ref{prop:abel} yields $\beta_2>585561/500000$. A second refinement of the earlier partition into 411 leaves gives $\beta_2>117107/100000$.
+
+For the cubic, two blocks of one coordinate give exponent $q=2/3$ in the difference moments. The 64 rows have worst ceiling $-5$ millionths at $d=39/250$. Restricting $\mu^{*r}$ to $[0,1]$ preserves its $\ell$-fold convolution on this interval, so $\beta_{r\ell}\ge\beta_\ell$. This gives the quartic threshold in Theorem~\ref{thm:B} even with the 411-leaf certificate. For $D\ge29$ choose block size $k=1$ at $D=29$ and $\lfloor D/30\rfloor$ thereafter. A six-term row covers $1/30\le2k/D\le2/29$ in 292 exponent cells at $d=27/200$. Separate checks for $D=5,7,11,13,17,19,23$ and the divisor argument exhaust the smaller degrees. The individual strict bounds imply $\inf_{D\ge5}\beta_D\ge227/200$. Candidate~Q v3 gives the joint inequality and its proof. The exact replay packets and commands are identified in \texttt{VERIFICATION.md}.
+
+\paragraph{The formal bound for the two named roots.}
+The Lean~4 module \lean{NormalityChecker.Phase56Quadratic2320} proves
+\lean{sqrt_two_binary_digits_strict_23_20} and
+\lean{golden_ratio_binary_digits_strict_23_20}. For $x=\sqrt2$ and $x=\varphi$, respectively, they state
+\[
+ \texttt{RidoutDyadic}(x)\quad\Longrightarrow\quad
+ \forall e\in\{0,1\},\ \text{eventually }\frac{C_e(N;x)}{\sqrt N}>\sqrt{23/10}.
+\]
+Both implications are \evidence{Kernel-verified}. The selected 24-row Fourier certificate supplies the strict squared atomic mass threshold $23/20$ under approximate interval domination. The interval-to-atom transfer and $\kappa(1)=2$ then give the displayed threshold for both digits. Its square is $23/10$ and $1516575^2<23\cdot10^{11}$. It exceeds both the A16 threshold $\sqrt{1118609/500000}$ and the earlier decimal $1.49573$. The Hail record reports standalone \texttt{leanchecker} replay and only the standard axioms for all 19 public theorems of the module.
+
+For actual algebraic irrationals Ridout supplies the hypothesis (\evidence{External input}, Lemma~\ref{lem:spacing}). The resulting unconditional digit statement is a \evidence{Lean-supported paper proof}. Eventual strictness on its own yields $\liminf C_e/\sqrt N\ge\sqrt{23/10}$. To obtain a strict liminf, move each point of an attained minimizer of mass $m$ to a mesh point within $\delta$ on $[0,1]$. The convolution integral changes by at most $2\cdot10^9 m^2\delta$ on the admissible tests. Choosing this below $10^{-6}$ gives $\beta_2>23/20$ from the atomic theorem. Proposition~\ref{prop:transfer} now gives a strict liminf. The stronger bound $\sqrt{585561}/500$ in Theorem~\ref{thm:A} uses the separate 435-leaf certificate.
+\section{Exactness in restricted classes, an obstruction, and approximation}\label{sec:optimal}
+\begin{proposition}[Degree $2$: nonincreasing densities]\label{prop:sonine2}
+If $\mu=a\delta_0+f(t)\dd t\in\mc_2$ with $a\ge0$ and $f$ nonincreasing on $(0,1)$, then $\mu([0,t])\ge2\sqrt{t/\pi}$ for $0<t\le1$; in particular $\mu([0,1])^2\ge4/\pi$.
+\end{proposition}
+\begin{proof}[Proof (outline; \evidence{Paper proof})]
+Let $\mu_0=\pi^{-1/2}t^{-1/2}\dd t$ on $(0,1]$ be the Abel measure and extend $f$ and the Abel density by $0$ beyond $1$. Then $H=\mu+\mu_0=a\delta_0+g\dd t$ with $g$ nonincreasing, so a.e.\ $g(t)=\int\mathbf 1_{(0,u)}(t)\,\Pi(du)$ with $\Pi\ge0$, and $s\widehat H(s)=as+\int(1-e^{-su})\Pi(du)=:\psi(s)$ in Laplace notation. Truncating $\Pi$ to $[d,1]$ of mass $\ell_d$ and inverting $as+\ell_d-\widehat\Pi_d(s)$ by the geometric series with the exponential kernel gives a positive measure $K_d$ with transform $1/(as+\ell_d-\widehat\Pi_d(s))$; a weighted weak limit as $d\downarrow0$ gives a positive locally finite $K$ with $\widehat K=1/\psi$ on $s>1$. Now $\tau=\mu^{*2}-\mu_0^{*2}=(\mu-\mu_0)*H$ is positive on $[0,1]$ and $K*\tau$ has transform $(\widehat\mu-\widehat\mu_0)/s$, the transform of $(\mu([0,t])-\mu_0([0,t]))\dd t$; by Laplace uniqueness and positivity of $K$ the cumulative difference is nonnegative on $[0,1]$.
+\end{proof}
+
+\begin{proposition}[Every degree: weighted-monotone class]\label{prop:sonineD}
+For $D\ge2$ let $\mu=a\delta_0+f\dd t\in\mc_D$ with $a\ge0$ and $t^{1-1/(D-1)}f(t)$ nonincreasing on $(0,1)$. Then $\mu([0,t])\ge t^{1/D}/\Gamma(1+1/D)$ for $0<t\le1$.
+\end{proposition}
+\begin{proof}[Proof (outline; \evidence{Paper proof})]
+Factor $\mu^{*D}-\mu_0^{*D}=(\mu-\mu_0)*H$, $H=\sum_{j=0}^{D-1}\mu^{*j}*\mu_0^{*(D-1-j)}$ (zeroth powers $\delta_0$). With $s=1/(D-1)$, each density has the form $t^{s-1}h(t)$ with $h\ge0$ nonincreasing (this includes $g_{1/D}$ since $1/D<s$), and a term with $l\ge1$ densities scales on the unit simplex to $t^{ls-1}$ times an integral of $\prod u_i^{s-1}h_i(tu_i)$, nonincreasing as $l\le D-1$; the rest is an atom at $0$. Hence $H$ has a nonincreasing density on $(0,1)$ plus an atom, and the construction of Proposition~\ref{prop:sonine2} gives a positive local kernel $K$ with $K*H=\dd t$ up to time $1$; convolving the factorization with $K$ gives the claim.
+\end{proof}
+
+\begin{proposition}[Obstruction for $D\ge3$]\label{prop:obstruction}
+Let $D\ge3$, $\mu=\mu_0+c\,\dd t$ on $[0,1]$ ($\mu_0$ the Abel measure, $c>0$) and $H_c$ as above. For $c$ large there is no positive locally finite $K$ with $K*H_c=\dd t$ on $[0,1]$. The same occurs arbitrarily close to the Abel mass from above.
+\end{proposition}
+\begin{proof}[Proof (outline)]
+If such $K$ existed, then for $0<h<1$ positivity gives $h\le K([0,h])H_c(h)$ and $1\ge K([0,h])H_c(1-h)$ (here $H_c(t)=H_c([0,t])$), so $H_c(h)/H_c(1-h)\ge h$. For fixed $t$, $H_c(t)$ is a polynomial in $c$ of degree $D-1$ with leading coefficient $t^{D-1}/(D-1)!$, so at $h=\tfrac14$ the ratio tends to $3^{-(D-1)}<\tfrac14$. For the second claim compress the example to $[0,\epsilon]$ by $t\mapsto\epsilon t$ with multiplier $\epsilon^{1/D}$ and continue the Abel density alone; the added decreasing step $c\epsilon^{1/D-1}\mathbf 1_{(0,\epsilon)}$ has mass $c\epsilon^{1/D}$ and the ratio test at times $\epsilon/4$, $3\epsilon/4$ is unchanged.
+\end{proof}
+\noindent Proposition~\ref{prop:obstruction} concerns the positive-inverse \emph{proof technique}: the witnesses themselves have mass above the Abel mass, and exact optimality among all nonincreasing densities for $D\ge3$ is \evidence{Open}. Theorem~\ref{thm:E} is Propositions~\ref{prop:sonine2}--\ref{prop:obstruction}.
+
+\begin{remark}[An atom at zero]\label{rem:atom}
+For $a>0$, construct the unique solution $\mu_a=a\delta_0+g_a\dd t$ of $\mu_a*\mu_a=a^2\delta_0+\dd t$ on $[0,\infty)$, whose half-line Laplace transform is $\widehat\mu_a(s)=\sqrt{a^2+1/s}$ and whose cumulative mass is $\mu_a([0,t])=2\sqrt{t/\pi}+\int_0^aK_{1/z^2}(t)\dd z>2\sqrt{t/\pi}$, with $K_b(t)=\pi^{-1}\int_0^te^{-bu}(u(t-u))^{-1/2}\dd u$. Restricting $\mu_a$ to $[0,1]$ yields the unique solution on $[0,1]$ of that form, so an atom strictly increases the mass in the equality family. This is a \evidence{Paper proof}; the uniqueness at $a=0$ uses Titchmarsh's convolution theorem \cite{titchmarsh1926} (\evidence{External input}).
+\end{remark}
+
+\begin{proposition}[Finite approximation; discrete and continuous constants]\label{prop:approx}
+(i) For $n\ge1$ let $m_n$ be the minimum of $\sum_{i<n}x_i$ over $x_0,\dots,x_{n-1}\ge0$ with $\sum_{a-1\le i+j\le b-1}x_ix_j\ge(b-a)/n$ for all integers $0\le a<b\le n$. Then for $n>8$ and $2/n<h<\tfrac12$,
+\[
+ m_n\le\sqrt{\beta_2}\le\frac{m_n}{\sqrt{1-2/(nh)}}+2\sqrt{2h/\pi},
+\]
+so $\beta_2=\lim m_n^2$ (with $h=n^{-2/3}$ the error is $O(n^{-1/3})$). (ii) The infimum of $\liminf|E_N|^2/N$ over finite sets $E_N\subset[1,N]$ satisfying the interval estimate $V(v)-V(u)\ge(v-u)-o(N)$ equals $\beta_2$.
+\end{proposition}
+\begin{proof}[Proof (outline; \evidence{Paper proof})]
+(i) Binning an optimizer of $\beta_2$ in intervals $[i/n,(i+1)/n)$ for $0\le i<n-1$ and $[(n-1)/n,1]$ for $i=n-1$ gives a feasible vector, since $x+y\in(a/n,b/n)$ forces $a-1\le i+j\le b-1$. Conversely, an optimizer placed on the grid $i/n$ gives an atomic $\eta$ with $(\eta*\eta)((u,v))\ge v-u-2/n$. Convolving with the uniform density on $[0,h]$ turns this into a density bound $1-2/(nh)$ on $[2h,1]$ (the thickened kernel is a tent of area $1$ and height $1/h$, and the layer-cake formula handles the superlevel intervals); rescaling by $(1-2/(nh))^{-1/2}$, truncating at $1$ and adding the Abel density on $(0,2h]$ gives a feasible measure of mass at most the stated bound. (ii) The weak-limit argument of Proposition~\ref{prop:transfer} gives one direction; for the other, split $[0,1]$ into $\lfloor N^{1/4}\rfloor$ bins and place $\lfloor\sqrt N\mu(I)\rfloor$ distinct points $i/N$ in each bin $I$; the pair measures converge weakly to $\mu*\mu$, and a fixed mesh $1/L$ with $L\to\infty$ after $N$ gives one $o(N)$ error uniformly in the endpoints.
+\end{proof}
+
+\begin{remark}[Limits of the method]\label{rem:limit}
+Since $\beta_D\le\Gamma(1+1/D)^{-D}$, the argument ``interval estimate $\Rightarrow$ weak limit $\Rightarrow\beta_D$'' cannot give more than $(\kappa_D\Gamma(1+1/D)^{-D})^{1/D}$ for the limit inferior; for $D=2$, $A=1$ this is $\sqrt{8/\pi}\approx1.5958$. This is not an upper bound for the true limit inferior of any actual number. In the relaxed model with $S(N)=c\sqrt N+O(1)$ and $c=\sqrt{4\kappa/\pi}$ (Section~\ref{sec:rigidity}) the interval estimate holds, so no argument using only the interval estimate and convolution can exclude it.
+\end{remark}
+
+\section{Cross-scale constraints, the complement carry identity, and rigidity}\label{sec:rigidity}
+Let $M=\liminf S(N)/\sqrt N$ and $\Lambda_*=\limsup S(N)/\sqrt N$, with the interval estimate (Theorem~\ref{thm:D}) and $\kappa=\kappa(q)$.
+
+\begin{proposition}[Envelope and area bounds]\label{prop:envelope}
+If $\Lambda_*<\infty$, every weak limit $\mu$ of the measures of Proposition~\ref{prop:transfer} along scales realizing $M$ satisfies
+\[
+ M\sqrt t\le\mu([0,t])\le\min(M,\Lambda_*\sqrt t)\quad(0\le t\le1),\qquad
+ \kappa\le\mu^{*2}([0,1])\le\pi\Lambda_*^2/4 .
+\]
+In particular no atom at $0$ survives, and if $S(N)/\sqrt N\to c$ then $c\ge\sqrt{4\kappa/\pi}$. For every $c\ge\sqrt{4\kappa/\pi}$ the positions $s_j=\lceil(j/c)^2\rceil$ (for large $j$) have $S(N)=c\sqrt N+O(1)$ and $V(N)=\pi c^2N/4+O(\sqrt N)$ with a uniform interval error $O(\sqrt N)$; so this bound is sharp under the convolution and scaling conditions alone. (\evidence{Paper proof}.)
+\end{proposition}
+\begin{proof}[Proof (outline)]
+At continuity points $t$ the eventual bounds on $S(\lfloor tN\rfloor)/\sqrt{\lfloor tN\rfloor}$ give the first inequality; right continuity extends it. The scale-$cN$ measure is, up to the floor, $c^{-1/2}$ times the pushforward of the restriction of $\mu_N$ to $[0,c]$ under $t\mapsto t/c$. For the area bound, replace $\mu$ by the measure with cumulative function $\min(M,\Lambda_*\sqrt t)$, whose quantile function is pointwise at most that of $\mu$ (so $\mu^{*2}([0,1])$ is at most the corresponding mass for the envelope); the square of the envelope has total mass $\Lambda_*^2\cdot\operatorname{area}\{(s,t)\in[0,b]^2:s^2+t^2\le1\}\le\pi\Lambda_*^2/4$, $b=M/\Lambda_*$. For the sharpness, compare lattice unit squares with the quarter disk of radius $c\sqrt N$.
+\end{proof}
+
+\begin{proposition}[Complement carry identity]\label{prop:complement}
+Let $a_j\in\{0,1\}$ be any binary sequence and $a'_j=1-a_j$. For integers $(A,B,C)$ and $(A,B',C')=(A,-2A-B,A+B+C)$ define carries by the recurrences $T_0=-C$, $T_k=2T_{k-1}-c_k$, $c_k=Ar_k+Ba_k$, and likewise $T'_0=-C'$, $T'_k=2T'_{k-1}-c'_k$ with $c'_k=Ar'_k+B'a'_k$. Then, for every $k\ge0$,
+\[
+ T'_k-T_k=A\bigl(k-1-2S(k)\bigr)-B,\qquad S(k)=\textstyle\sum_{j\le k}a_j .
+\]
+This holds whether or not the sequence represents a root of a quadratic; when it does, $T_k$ and $T'_k$ are the tails of Section~\ref{sec:carries}. (\evidence{Kernel-verified}: Lean \lean{signedQuadraticCarry_complement}; also \evidence{Paper proof} and \evidence{Finite certificate}.)
+\end{proposition}
+\begin{proof}
+For $k=0$ the difference is $C-C'=-(A+B)=A(0-1)-B$. Next $r'_j=\sum_{i=1}^{j-1}(1-a_i)(1-a_{j-i})=j-1-2S(j-1)+r_j$, so $c'_j-c_j=A(j-3-2S(j-1)+2a_j)-B$. Writing $\Delta_k=T'_k-T_k$ we have $\Delta_k=2\Delta_{k-1}-(c'_k-c_k)$, and if $\Delta_{k-1}=A(k-2-2S(k-1))-B$ then $\Delta_k=A(k-1-2S(k-1)-2a_k)-B=A(k-1-2S(k))-B$.
+\end{proof}
+In the sparse orientation $S(N)=O(\sqrt N)$ the complement therefore has carries shifted by $Ak-O(\sqrt k)-B-A$, consistent with the exact identity $S_0(N)+S_1(N)=N$.
+
+\begin{theorem}[Rigidity at saturation]\label{thm:rigidity}
+Let $A=1$ (a monic quadratic) and suppose $\Lambda_*=\sqrt{8/\pi}$. Then (i) $S(N)/\sqrt N\to\sqrt{8/\pi}$ and $V(N)=2N+o(N)$; (ii) $T_k=2$ and $r_k=2$ for all but $o(N)$ cuts $k\le N$, and $\sum_{k\le N}|r_k-2|=o(N)$, so almost every integer has exactly one unordered representation as a sum of two elements of $E$; (iii) for every modulus $m\ge2$ and every class $r\bmod m$, the number $S_r(N)$ of elements of $E\cap[1,N]$ in the class satisfies $S_r(N)/\sqrt N\to\sqrt{8/\pi}/m$. These are implications; the hypothesis $\Lambda_*=\sqrt{8/\pi}$ is not known for any quadratic. (\evidence{Paper proof}, \evidence{Conditional}.)
+\end{theorem}
+\begin{proof}[Proof (outline)]
+(i) By Proposition~\ref{prop:envelope} equality forces $M=\Lambda_*$, hence convergence, and $V(N)=\pi\Lambda_*^2N/4+o(N)=2N+o(N)$. (ii) Choose $h=\lceil\log_2(N+2+|B|)\rceil$; the upper bound on the sum of positive tails through $N-h-1$ from Step~4 of Proposition~\ref{prop:interval2} is $2N+o(N)$, all but $o(N)$ cuts are good with $T_k\ge2$, and each larger good tail adds at least $1$, so $T_k=2$ for all but $o(N)$ cuts; at two consecutive good cuts with $T_{k-1}=T_k=2$ (so $k\notin E$ and $a_k=0$) the recursion gives $r_k=2$. The signed sum of $r_k-2$ is $o(N)$ and the negative deviations are bounded by twice the number of exceptional columns. (iii) For a nontrivial $m$th root of unity $\zeta$ and $\lambda>0$ put $z=\zeta e^{-\lambda/N}$; $F(z)^2=\sum_kr_kz^k$ differs from $2z/(1-z)$ by $o(N)$ by summation by parts, so $N^{-1/2}F(z)\to0$. Finite Fourier inversion modulo $m$ shows that the Laplace transform at every $\lambda>0$ of the restriction of the empirical measure to a residue class is $1/m$ times that of the full measure up to $o(1)$; Laplace uniqueness and the Abel limit give the claim.
+\end{proof}
+\noindent The Hexagon preprint of Kruer and Kohlmeyer \cite{kruerkohlmeyer2026} (identifier \texttt{hexagon:2611.00761v1}; \emph{not} an arXiv identifier) bounds the number of exceptions to unique unordered representation (permitting equal summands) below by $\sqrt N/12000$ for $N\ge2\cdot10^{24}$; that is compatible with the $o(N)$ statement above.
+
+\subsection{Defect at the endpoint exponent}\label{sec:endpoint}
+For a genuine support $E\subseteq\N_{\ge1}$ put $r_j=\#\{(i,\ell)\in E^2:i+\ell=j\}$ and $\Lambda(N)=\sum_{j=1}^N|r_j-2|$. The scalar $\Lambda_*$ above denotes the digit-count limit superior. Here saturation means $\Lambda(N)=o(N)$, which in the monic quadratic case follows from the hypothesis of Theorem~\ref{thm:rigidity}.
+\begin{proposition}[\evidence{Conditional}, \evidence{Paper proof}]\label{prop:endpoint}
+Assume saturation. Put $D_N=\max_{h\ge1}\#\{i:i,i+h\in E\cap[1,N]\}$ and $m_N=16\sqrt{D_N\sqrt N}$. For each fixed $K\ge2$, infinitely many $N$ satisfy
+\[
+ \sum_{\substack{j\le N\\K<r_j<m_N}}(r_j-2)^2\ge\frac25N,\qquad
+ \#\{j\le N:K<r_j<m_N\}\ge\frac{\sqrt N}{640D_N}.
+\]
+On these cuts $\Lambda(2N)\ge(40\sqrt3)^{-4/5}N^{3/5}$.
+\end{proposition}
+\begin{proof}
+Write $c=\sqrt{8/\pi}$. Saturation gives $F(t)^2\sim2/(1-t)$ for $F(t)=\sum_{i\in E}t^i$, and hence $S(N)\sim c\sqrt N$. Indeed, the $k$th moments of $N^{-1/2}\sum_{i\in E}e^{-i/N}\delta_{e^{-i/N}}$ tend to $\sqrt{2/(k+1)}$. These are the moments of the image of $\sqrt{2/\pi}\,e^{-t}t^{-1/2}\dd t$ under $t\mapsto e^{-t}$. Polynomial approximation gives weak convergence on $[0,1]$, and testing $x^{-1}\mathbf1_{[e^{-1},1]}(x)$ recovers the asserted count since the limit has no atom at $e^{-1}$. On the circle of radius $t$ the normalized $L^1$ norm of $F^2$ equals $F(t^2)$, while that of $2z/(1-z)$ is $O(\log(1/(1-t)))$. Parseval and the reverse triangle inequality yield
+$\liminf_{s\uparrow1}(1-s)\sum_j(r_j-2)^2s^j\ge2$ on putting $s=t^2$. Partial summation therefore gives a partial-sum limsup, divided by $N$, of at least $2$. Columns with $r_j\le K$ contribute $o(N)$ by saturation. On infinitely many cuts the remaining energy is at least $19N/10$.
+
+Two distinct elements $i,j$ at a common shift $h$ give distinct unordered representations of $i+j+h$. The ordered pair $(i,j+h)$ records $i,j$ at that shift. A column used this way has $r_s\ge3$ and $r_s\le3(r_s-2)$, so $D_N(D_N-1)\le3\Lambda(2N)$ and $D_N\le3\sqrt{\Lambda(2N)}$ for large $N$. Distinct fibers $\{i\in E:s-i\in E\}$ at $s\le N$ intersect in at most $D_N$ elements. For $M$ centers with $r_s\ge m_N$, Bonferroni gives $M m_N\le S(N)+\binom M2 D_N$. Applying this first to a hypothetical $\lceil3S(N)/m_N\rceil$ centers excludes that many, since $4m_N^2>9S(N)D_N$ for large $N$. Applying it to their actual number bounds their total multiplicity divided by $\sqrt N$ by $c+9c^2/512+o(1)<1.7$. Also
+$r_s\le1+2(S(s-1)-S(\lfloor s/2\rfloor))$, so the largest $r_s/\sqrt N$ is at most $(2-\sqrt2)c+o(1)<1$. Convexity now bounds their squared multiplicities by $(1+0.7^2)N<1.5N$. Subtraction leaves the asserted intermediate energy. Each square costs at most $m_N^2$, and the corresponding absolute defect is at least $(2/5)N/m_N$. Combining this with $D_N\le3\sqrt{\Lambda(2N)}$ proves the endpoint with the stated constant. The earlier exponent was $3/5-\epsilon$ for each fixed $\epsilon>0$.
+\end{proof}
+
+\subsection{An unconditional overshoot for the one-counts}\label{sec:overshoot}
+\begin{theorem}[\evidence{Paper proof}, zero external inputs]
+For $x=\sqrt2$ or $\varphi$ and $c=\sqrt{8/\pi}$,
+\[
+ \limsup_{N\to\infty}\frac{C_1(N;x)-c\sqrt N}{N^{1/10}}
+       \ge \frac{(40\sqrt3)^{-4/5}}{6c\,2^{3/5}}>\frac1{480}.
+\]
+\end{theorem}
+\begin{proof}
+For $y=x-1$ one has $y^2+By=1$ with $B=2$ or $1$. Write $S(N)=C_1(N;x)$. The integral tails of Lemma~\ref{lem:tail} satisfy $1\le T_n\le S(n)+B+2$: positivity follows from $B>0$ and infinitely many ones, and $r_{n+h}\le S(n)+h$. For $I=(l,u]\subset[0,N]$ with integer endpoints, set
+\[
+ V_I=\sum_{n\in I}r_n,\quad H_I=\sum_{n\in I}(2-r_n)_+,\qquad
+ A_B(N)=(8+2B)S(N)+2B+5.
+\]
+With $s_n=T_n-2$ and $e_n=\mathbf1_{\{T_n=1\}}$, the recurrence yields
+\[
+ r_n-2=2s_{n-1}-s_n-Ba_n,\qquad
+ s_n\ge(2-r_n)_+-2e_{n-1}-e_n-Ba_n.
+\]
+For $r_n\le1$ the latter follows by substitution, and otherwise by $s_n\ge-e_n$. An odd tail after cut zero requires an occupied bit or an occupied diagonal, so $\sum_{n=0}^Ne_n\le1+2S(N)$. Summing the first identity costs the boundary $2(s_l-s_u)\ge-2(S(N)+B+1)$. Inserting the second inequality gives
+\[
+ V_I-2|I|\ge H_I-A_B(N),\qquad
+ \sum_{n\in I}|r_n-2|\le3(V_I-2|I|)+2A_B(N).
+\]
+Put $D=\max_{0\le j\le N}(S(j)-c\sqrt j)_+$. The counting measure on the occupied positions up to $N$ has distribution function bounded by $D+c\sqrt t$ on $[0,N]$. For each coordinate of the triangle $s+t\le N$, the indicator is a decreasing function of the other coordinate. Integrating successively against the majorizing measure $D\delta_0+c\,dt/(2\sqrt t)$ gives
+\[
+ V_{(0,N]}\le \pi c^2 N/4+2c\sqrt N D+D^2,\qquad
+ \Lambda(N)\le6c\sqrt N D+3D^2+2A_B(N).
+\]
+If $S(n)\le c\sqrt n+K n^{1/10}$ eventually, $K>0$, then $D\le K N^{1/10}+O(1)$. Hence $\Lambda(N)=o(N)$ and $\limsup\Lambda(N)/N^{3/5}\le6cK$. Proposition~\ref{prop:endpoint} gives $\Lambda(2X)\ge(40\sqrt3)^{-4/5}X^{3/5}$ infinitely often, forcing the indicated lower bound on every such $K$. Finally $40\sqrt3<70$, $70^4<30^5$, $2^{3/5}<8/5$ and $c<5/3$ (use $\pi>3$). Their product gives the strict comparison with $1/480$. The positivity argument applies to the original one-count in each expansion.
+\end{proof}
+
+\paragraph{A sufficient density of deficient columns.}
+\evidence{Conditional $\cdot$ Paper proof with Finite certificate}.
+Take a subsequence along which $S(N)/\sqrt N\to M=\liminf S(N)/\sqrt N<\infty$. Assume that for every $0<a<b<1$ the lower limit of $N^{-1}\#\{aN<n\le bN:r_n\le1\}$ on this subsequence is at least $\theta(b-a)$. Each column with $r_n=1$ uses an occupied diagonal. Thus $H_I\ge2\#\{n\in I:r_n\le1\}-S(N)$. The interval estimate above gives lower ordered-pair density $2(1+\theta)$. A weak limit of $N^{-1/2}\sum_{i\in E,\,i\le N}\delta_{i/N}$ has mass $M$ and its square dominates $2(1+\theta)\,dt$ on $[0,1]$, by testing closed subintervals and exhausting open intervals from within. Scaling yields $M\ge\sqrt{2(1+\theta)\beta_2}$. In particular $\theta=9/100$ suffices for $M>c$, since $(109/100)(585561/500000)>4/\pi$ (use $\pi>157/50$). The 435-leaf certificate supplies the mass bound. Positive interval density of \emph{distinct} deficient columns for either root remains \evidence{Open}.
+
+\paragraph{Localization at quadratic prefixes.}
+For $y=\{x\}$ or $1-\{x\}$ with $x=\sqrt2,\varphi$, write $P(y)=y^2+By+C=0$. All four orientations have $|B|\le4$. For an intermediate column $j$ with $K\ge24$, choose the even cut $2k$ one or two positions before $j$. In the exact carry $T_{2k}=\sum_{h\ge1}(r_{2k+h}+Ba_{2k+h})2^{-h}$, the term from $j$ exceeds 6, and the whole linear part is at least $-4$. Hence $T_{2k}>2$. Put $p=\lfloor2^k y\rfloor$, $q_k=\lfloor2^{2k}y\rfloor-2^k p$, $Q_k=p^2+B2^k p+C2^{2k}$, and
+\[
+ X_{k,2k}=\sum_{\substack{i,\ell\in E\\i\le k<\ell,\ i+\ell\le2k}}2^{2k-i-\ell}.
+\]
+Truncating the carry recurrence at $2k$, old--old pairs contribute $p^2$, mixed pairs contribute $2X_{k,2k}$, and two new indices cannot sum to $2k$ or less. Thus $Q_k+Bq_k+2X_{k,2k}=-T_{2k}<-2$. At most two intermediate centers select each even cut. Under the same saturation hypothesis, on the same infinitely many scales at least $\sqrt N/(1280D_N)$ distinct cuts satisfy the norm inequality. Its frequency for the actual roots without saturation remains open.
+
+\subsection{Two binary cuts and the mixed reflected fibers}
+Let $y=\{x\}$ or $1-\{x\}$ for $x=\sqrt2,\varphi$. The pairs $(B,C)$ in $P(y)=y^2+By+C=0$ are $(2,-1),(1,-1)$ for the two fractional parts and $(-4,2),(-3,1)$ for their complements, in that order. For $m\ge1$ write
+\[
+ d=2^m,\quad p=\lfloor dy\rfloor,\quad q=\lfloor d^2y\rfloor-dp,\quad
+ z_n=\{2^ny\},\quad D_m=B+2p/d .
+\]
+At center $2m+h$ count the old endpoints with a partner in the second block:
+\[
+ F_h=\{i\in E:i\le m,\ 2m+h-i\in E\cap(m,2m]\},\qquad
+ W_m=\sum_{h=1}^m2^{-h}|F_h|.
+\]
+A single endpoint can contribute at several centers.
+
+\begin{proposition}[Two-cut identity, \evidence{Paper proof}]\label{prop:twocut}
+Write $\|t\|$ for distance to the nearest integer and $D=\max(|B|,|B+2|)$. For all four orientations,
+\begin{align*}
+ T_{2m}-2W_m &= z_m^2+D_m z_{2m},\\
+ \|2W_m\|=\|2pq/d\| &\le z_m^2+|D_m|z_{2m},\\
+ \sum_{m\le N}\|2W_m\| &\le (D+1)(S(2N)+2).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $X=X_{m,2m}$ be the integer mixed contribution defined above. Multiplication of the two bit blocks gives $pq/d=X+W_m$, split at $i+k=2m$. The integral carry then satisfies $T_{2m}=-Q_m-Bq-2X$ with $Q_m=p^2+Bdp+Cd^2$. Since $-Q_m=(2p+Bd)z_m+z_m^2$ and $dz_m=q+z_{2m}$, substitution gives the signed identity. Taking distance to the integer $T_{2m}$ yields the pointwise inequality. To sum it use $z_m^2\le z_m$ and $\sum_{j=1}^K z_j\le S(K)+2$, by summing the geometric contribution of each bit through $K$ and the tail after $K$.
+\end{proof}
+
+\paragraph{Controls (\evidence{Finite certificate}).}
+For an arbitrary stream the block product still holds, but the signed identity has the additional term $-d^2 P(y)$ on its right. The support consisting of positive integers whose occupied binary positions are all even or all odd violates the modular inequality at cut $2051$ for $B=2,1,-4$ and at cut $1800$ for $B=-3$. For the synthetic-carry control BA-237, keep the first $13,12,36,26$ genuine digits in the four orientations in the order above. Its subsequent ones are at the positions $s_j$, $j\ge64$, where $s_j$ is the least integer at least $\lfloor\pi j^2/8\rfloor$ congruent to $j$ modulo the largest factorial at most $\sqrt j$. At cut $1812$ the actual reflected pairs of this scheduled support violate the modular inequality in every orientation. For each control the first 7000 bits already bound both tails tightly enough to exclude every continuation of that prefix. The Phase~55 Wave~I verifier constructs both controls and sums reflected pairs directly at the witness cuts.
+
+\begin{theorem}[Empty mixed fibers, \evidence{Conditional} and \evidence{Paper proof}]\label{thm:hole}
+For the positive orientations $y=\{\sqrt2\},\{\varphi\}$ let $g_n=\min\{h\ge1:n+h\in E\}$ and $L_m=\min(2g_m+2,g_{2m}+2)$. Whenever $T_{2m}=2$ and $L_m\le m$, at least one of $F_1,\ldots,F_{L_m}$ is empty. If $\Lambda(N)=o(N)$, this conclusion holds on a set of cuts $m$ of natural density one.
+\end{theorem}
+\begin{proof}
+Here $D_m\ge1$, so $2(1-W_m)\ge\max(2^{-2g_m},2^{-g_{2m}})$ at the specified carry. Occupancy through $L_m$ would give $W_m\ge1-2^{-L_m}$, contradicting the lower bound by a factor of two. To count cuts use $T_{2m}=\sum_{h\ge1}2^{-h}(r_{2m+h}+Ba_{2m+h})$. Each $j\le2N$ receives weight at most $2/3$ in the sum over $m\le N$. For $j=2N+s$, $s\ge1$, the weight is at most $(4/3)2^{-s}$ and $r_j\le S(2N)+s$. Therefore
+\[
+ \#\{m\le N:T_{2m}\ne2\}
+ \le\sum_{m\le N}|T_{2m}-2|
+ \le \tfrac23\Lambda(2N)+O_B(S(2N)+1).
+\]
+Under saturation, the Abel asymptotic $S(n)\sim\sqrt{8n/\pi}$ from Proposition~\ref{prop:endpoint} gives $g_n=o(n)$ by comparison at $n$ and $\lfloor(1+\eta)n\rfloor$ for each $\eta>0$. Thus eventually $L_m\le m$ and the exceptional cuts have density zero.
+\end{proof}
+In the complementary orientations $D_m<-1$. At $T_{2m}=2$, if $g_{2m}\le2g_m-3$, then $z_m^2<2^{2-2g_m}\le2^{-g_{2m}-1}$, so $W_m-1>2^{-g_{2m}-2}$. Set $L=\min(m,g_{2m}+2+\lceil\log_2\max(1,S(m))\rceil)$. If all fibers through $L$ had size at most one, their contribution would be at most $1-2^{-L}$. For $L=m$ this already contradicts $W_m>1$. Otherwise the tail contributes at most $S(m)2^{-L}\le2^{-g_{2m}-2}$, again a contradiction. Thus a repeated fiber occurs under this additional gap condition.
+
+A mixed fiber may be empty while a pair outside the prescribed blocks still fills the full column. A defect exponent strictly greater than $3/5$ remains \evidence{Open}.
+
+\subsection{Balanced ternary and an ordinary digit}
+For $x=\sqrt2$ or $\varphi$ let $A_i=\lfloor3^i x+1/2\rfloor$, $\tau_i=3^ix-A_i$, $t_i=A_i-3A_{i-1}$ for $i\ge1$, and $\rho_i=\mathbf1_{\tau_i<0}$. Write $d_i$ for the ordinary fractional ternary digit. In this subsection $X^2+BX+C$ is the minimal polynomial of $x$ itself, and $\Delta=B^2-4C$.
+
+\begin{proposition}[\evidence{Paper proof}]\label{prop:ternary}
+One has $d_i=1$ precisely when $t_i\ne0$ and the next nonzero balanced digit has the same sign as $t_i$. For $i<j<k<l$ four consecutive nonzero positions define
+\[
+ Q_i=A_i^2+B3^iA_i+C3^{2i},\quad
+ R_i=\frac{3^{j-i}|Q_i|}{3^i\sqrt{\Delta}},\quad e_i=\frac1{2\cdot3^i}.
+\]
+If $R_i\ge1+e_i$, then $d_j=1$. If $R_i\le2/3-e_i$, then $k=j+1$ and $d_k=1$.
+\end{proposition}
+\begin{proof}
+Since $\lfloor3^ix\rfloor=A_i-\rho_i$, the digit is $t_i+3\rho_{i-1}-\rho_i$. The sign of each tail is the sign of its first nonzero balanced digit, as later digits contribute at most half the magnitude of that digit. At $t_i=0$ the signs of the two tails agree, giving $0$ or $2$. At $t_i\ne0$ the signs defining $\rho_{i-1},\rho_i$ are those of $t_i,t_j$, respectively. Equal signs give $1$ at the earlier endpoint, while $(+,-)$ gives $0$ and $(-,+)$ gives $2$.
+
+At a nonzero $i$, the exact sign test is $d_i=1$ if and only if $t_iQ_i<0$. Indeed the root equation gives $Q_i=-\tau_i(3^i\sqrt\Delta-\tau_i)$, whose sign is opposite to that of $\tau_i$. Also $U=3^{j-i}|\tau_i|=1+t_j\tau_j\in(1/2,3/2)$. Hence $|R_i-U|=U|\tau_i|/(3^i\sqrt\Delta)<e_i$. If $U>1$, then $t_j$ and $t_k$ have equal sign. If $U<2/3$, then $t_j$ and $t_k$ have opposite signs and $|\tau_j|>1/3$. Since $\tau_j=3^{j-k}(t_k+\tau_k)$ and $|\tau_k|<1/2$, we must have $k=j+1$ and $t_k\tau_k>0$. The digit equivalence gives the two conclusions.
+\end{proof}
+Each flagged window charges one ordinary $1$ at its second or third nonzero position. A position can therefore receive at most two charges. In the first 512 fractional places the high and low flags number 160 and 61 for $\sqrt2$, and 189 and 55 for $\varphi$. These are finite measurements. A bounded-gap balanced tail can alternate in sign forever. Forcing infinitely many equal-sign successors in either actual root, equivalently infinitely many ordinary ternary ones there, remains \evidence{Open}. The stronger benchmark OB-02 asks whether every ternary digit recurs in $\sqrt2$ and is also \evidence{Open}.
+
+\subsection{Recurrent digits in base four}\label{sec:quaternary}
+\begin{theorem}[\evidence{Kernel-verified}]
+For every irrational real $x$, at least one of $x$ and $9x$ has three pairwise distinct digits occurring infinitely often in its greedy base-four expansion. In particular the assertion holds for $x=\sqrt2$ and for $x=\varphi$.
+\end{theorem}
+\begin{proof}
+If both numbers eventually used at most two digits, choose two-element alphabets containing their respective tails. For each of the 36 ordered pairs of alphabets, the carry graph on $\{0,\ldots,8\}$ has transition $h'=4h+e-9d$ for input $d$ and output $e$. A kernel-checked rank is nonincreasing along every edge. At constant rank the current carry uniquely determines the input and next carry. On an infinite path the rank stabilizes, so a repeated carry gives an eventually periodic input, contrary to irrationality. The general declaration is \lean{base4_three_recurrent_or_nine_mul}; the two instances are \lean{base4_three_recurrent_sqrt_two_or_nine_mul} and \lean{base4_three_recurrent_golden_ratio_or_nine_mul} in \lean{NormalityChecker.Phase54ArithmeticCertificates}. The conclusion is a disjunction for each pair. No Ridout hypothesis occurs here.
+\end{proof}
+
+
+\subsection{Ternary carries and four square-residue tests}\label{sec:companion}
+For any real $x$ put $p_n=\lfloor3^n x\rfloor$ and $c_n=\lfloor2\{3^nx\}\rfloor$. If $a_j,e_j$ are the ordinary trits of $x,2x$, then
+$e_j=2a_j+c_j-3c_{j-1}$. A middle trit $e_j=1$ is exactly a carry flip: $0\to1$ has $a_j=0$ and $1\to0$ has $a_j=2$. For the counts $F_0,F_2$ of those two flips through $N$, and $M$ the number of middle trits of $2x$ there, telescoping gives the exact identities (\evidence{Paper proof})
+\[
+ 2F_0=M+c_N-c_0,\qquad 2F_2=M+c_0-c_N .
+\]
+The two flip orientations alternate. If flips stop, the eventual constant carry excludes one outer digit of $x$. Thus both outer trits recur in $x$ exactly when the middle trit recurs in $2x$. The pairs in question are $(\varphi,\sqrt5)$ and $(\sqrt2,\sqrt8)$ up to integer translation of a component.
+
+For $t=\varphi-1,\sqrt2,\sqrt5,\sqrt8$, write $t^2+Bt+C=0$ and $D=2t+B$. At the two cuts $n,2n$, set $q=3^n$, $P=\lfloor qt\rfloor$, $h=q^2$, $L=\lfloor ht\rfloor=qP+V$, and $v=\{ht\}$. Then
+\[
+ L^2\equiv 2qPV+V^2\pmod h,\qquad
+ (L^2\bmod h)/h=\{-Dv+v^2/h\}.
+\]
+If the trit after $2n$ is zero, $0<v<1/3$. For the four roots, respectively, a residue in
+\[
+ [52,73]/100,\quad [39,67]/100,\quad [5,45]/100,\quad [1,11]/100
+\]
+forces $1/9<v<2/9$, hence a middle trit at $2n+2$. To see this, for the arc $[a,b]/100$ compare $Dv-v^2/h$ with $J=[1-b/100,1-a/100]$ modulo one. Direct squaring gives $D/9<\inf J$, $\sup J<2D/9-1/(9\cdot81)$ and $D/3<1+\inf J$ at these cuts ($h\ge81$). These comparisons exclude wraparound and both outer next trits.
+
+Fix a genuine prefix of length $n\ge14$ and an outer-digit core of length $n-9$. Of the 256 nine-trit suffixes on $\{0,2\}$ ending in 2, followed by 0, at least $38,63,80,15$ respectively force a middle trit in any genuine extension (\evidence{Paper proof with Finite certificate}). Indeed changing the suffix by $z$ changes the square residue by $2tz$ up to error $2z/3^n$. Replacing $2t$ by its lower eight-decimal truncation costs less than $z/10^8$. The certificate sweeps all translations of the suffix residues around the circle after trimming both ends of each arc by $9/1000$. This excludes branches at each cut. Recurrence along the actual branch, including every ternary digit of $\sqrt2$ (OB-02), remains \evidence{Open}.
+\section{Further consequences}\label{sec:further}
+The non-binary and signed applications below require a general-base and signed-digit version of Theorem~\ref{thm:D}, which we state explicitly (\evidence{Paper proof}; full details in \lean{notes/phase51/w1-a2-quadratics-words-deg-astra.md} and \lean{notes/phase51/w2-exchange-quadratics-degree-d-astra.md}, cycle constants by \evidence{Finite certificate}).
+
+\begin{proposition}[Base-$b$ and signed-digit interval extension]\label{prop:signed}
+Let $b\ge2$ be an integer, let $y=\sum_{i\ge1}w_i b^{-i}$ be a real algebraic irrational with bounded integer digits $|w_i|\le M$ and support $E=\{i:w_i\ne0\}$, and let $P(X)=\sum_{h=0}^D A_h X^h\in\Z[X]$ satisfy $P(y)=0$, $D\ge2$, $A_D=A>0$. Put $L=A\,D!$ and consider $x\mapsto bx\bmod L$ on $\{0,\dots,L-1\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Nonnegative base-$b$ digits ($w_i\ge0$).} Give residue $0$ weight $L$ and $r>0$ weight $r$, and let $m$ be the minimum average weight over periodic cycles.
+\item \emph{Signed digits with a unit-residue modulus.} Suppose an integer $q>1$ coprime to $b$ divides every nonconstant coefficient $A_1,\dots,A_D$ and satisfies $\gcd(q,A_0)=1$ (so $q\mid L$). Restrict to residues coprime to $q$ modulo $L$, give $r$ the centered weight $\min(r,L-r)$, and let $m$ be the minimum periodic cycle mean on this invariant subset.
+\end{enumerate}
+In either case, setting $\kappa=(b-1)m/(AM^D)$, the ordered $D$-tuple count $V_D(t)=\#\{(i_1,\dots,i_D)\in E^D:i_1+\dots+i_D\le t\}$ satisfies uniformly in integers $0\le u<v\le N$
+\[
+ V_D(v)-V_D(u)\ \ge\ \kappa\,(v-u)-o(N)\qquad(N\to\infty),
+\]
+using Ridout's theorem \cite{ridout1957} (\evidence{External input}) for $s_{j+1}/s_j\to1$.
+\end{proposition}
+\begin{proof}[Proof (outline)]
+The integral carries $U_k=\sum_{j>k}c_j b^{k-j}=-\sum_{0\le j\le k}c_j b^{k-j}$ satisfy $U_0=-A_0$ and $U_k=bU_{k-1}-c_k$, with $L\mid c_k$ at every ordinary column $k$. Localization is identical to Theorem~\ref{thm:D}, leaving $o(N)$ non-ordinary columns and $o(N)$ absolute lower-power sum in $I_1$. In case~(i) the positivity argument of Theorem~\ref{thm:D} applies in base $b$, giving $W_k=\max(U_k,0)$ positive on all but $o(N)$ cuts of $I_2$. In case~(ii), since $q\mid A_1,\dots,A_D$, every column $j\ge1$ has $q\mid c_j$, so $U_k\equiv -b^k A_0\pmod q$ at \emph{every} cut $k\ge0$ regardless of cancellation; thus $W_k=|U_k|\ge\min(U_k\bmod L,\,L-(U_k\bmod L))$ on every ordinary cut. Summing $W_k$ over runs in $I_2$ yields $\sum_{k\in I_2}W_k\ge m(v-u-4\eta N)-o(N)$, while each column $j>k$ receives geometric weight at most $\sum_{k<j}b^{k-j}=1/(b-1)$ and top-power coefficients are bounded by $AM^D$ times the unweighted ordered count, giving $(b-1)\sum_{k\in I_2}W_k\le AM^D V_D(I)+o(N)$.
+\end{proof}
+
+\paragraph{Departures in base $b$.} Let $B_\ast=110369/100000$. For a real quadratic algebraic integer and an integer base $b\ge2$ let $S_e(N)=N-C_e(N)$ count digits different from $e$. Applying Proposition~\ref{prop:signed}(i) to $y=\{\alpha\}$ or $1-\{\alpha\}$ for $e\in\{0,b-1\}$, and Proposition~\ref{prop:signed}(ii) to $w_i=a_i-e$ ($y=\{\alpha\}-p_0/q_0$ with $e/(b-1)=p_0/q_0$ in lowest terms, $M_e=\max(e,b-1-e)$, polynomial $q_0^2 P(Y+p_0/q_0)$) for $0<e<b-1$, together with Proposition~\ref{prop:transfer} and Theorem~\ref{thm:C}(i), gives $\liminf S_e/\sqrt N>\sqrt{\kappa_eB_\ast}$, where $\kappa_e=\gcd(2,b)/(b-1)$ for $e\in\{0,b-1\}$, and $\kappa_e=(b-1)m_0/(q_0^2M_e^2)$ for $0<e<b-1$, where $m_0$ is the least mean of a periodic cycle of $x\mapsto bx$ on the residues prime to $q_0$ modulo $2q_0^2$ with weight $\min(r,2q_0^2-r)$. In base $3$ this gives $\kappa_1=1$ ($m_0=2$): departures from the digit $1$ exceed $\sqrt{B_\ast}>1.05056$; the endpoint departures exceed $\sqrt{B_\ast/2}$. In base $4$, $\kappa_1=\kappa_2=7/18$ ($m_0=14/3$), and for the endpoints binary grouping improves $\kappa$ to $1$ since each nonzero aligned bit pair has at most two ones. All four are statements about digits \emph{different from} a prescribed one; for instance a ternary sequence on $\{0,2\}$ only would satisfy the ternary bound, and the infinite occurrence of the ternary digit $1$ in $\sqrt2$ or $\varphi$ is \evidence{Open}.
+
+\paragraph{The nonmonic example $1/\sqrt5$.} For $x=1/\sqrt5$ ($5X^2-1$), the signed encodings $a_{i+1}-a_i$ (transitions) and $a_i+a_{i+1}-1$ (equal pairs) satisfy Proposition~\ref{prop:signed}(ii) with $b=2$, $A=q=5$, $M=1$, $L=10$; the only periodic cycle of $x\mapsto2x\bmod10$ on the residues prime to $5$ is $(2,4,8,6)$ with centered mean $3$, so $\kappa=3/5$. Hence the number $T(N)$ of binary transitions among the first $N$ places and the number $C_{00}+C_{11}$ of equal adjacent pairs both have $\liminf/\sqrt N>\sqrt{3B_\ast/5}>0.81376$; each oriented transition $01$, $10$ has half the transition bound since $|C_{01}-C_{10}|\le1$. This exceeds the constant $1/\sqrt2$ of the worked example for $1/\sqrt5$ in Kaneko's 2012 paper \cite[pp.~148--149]{kaneko2012}, and gives $0.81376$ against $1/(6\sqrt2)$ for the equal-pair sum there. The monic examples $\sqrt2$, $\varphi$ are different: at the ordinary cut $17$ for $\sqrt2$ and the ordinary cut $5$ for $\varphi$ the signed carry in the fractional-part run-end expansion $\{\alpha\}=a_1+\sum_{i\ge1}(a_{i+1}-a_i)2^{-i}$ is exactly $0$ (\evidence{Finite certificate}), so pointwise nonvanishing fails and a square-root transition bound for them remains \evidence{Open}.
+
+\paragraph{A ternary pair.} In base $3$, with $x=1/\sqrt5$,
+\[
+ \liminf_{N\to\infty}\frac{C_1(N;x)+C_1(N;\sqrt5)}{\sqrt N}>\frac13\sqrt{\frac{B_\ast}5}.
+\]
+Indeed, for lag $l=2$ the signed coefficients $w_i=a_{i+2}-a_i$ represent $y=8x-J$ with $5(y+J)^2-64=0$, $J=\lfloor9x\rfloor=4$; the constant $A_0=16$ is a unit modulo $q=5$, all nonconstant coefficients are divisible by $5$, multiplication by $3$ modulo $L=10$ has least centered cycle mean $m=2$ on units mod $5$, and $M=2$, so Proposition~\ref{prop:signed}(ii) gives $\kappa=(3-1)\cdot2/(5\cdot2^2)=1/5$ for the mismatch count at lag $2$. Multiplication of the ternary digit stream of $x$ by $5$ gives that of $\sqrt5=5x$; a ternary digit $a$ with carries $c,h\in\{0,\dots,4\}$ before and after it has output $5a+h-3c$, and the edges avoiding the digit $1$ in both streams form a graph whose every path of three edges has equal first and last input digits (\evidence{Finite certificate}). So a lag-two mismatch charges one of its three positions to a digit $1$ in $x$ or in $5x$, each hit meets at most three triples (with at most two boundary positions), and Proposition~\ref{prop:transfer} with Theorem~\ref{thm:C}(i) gives the bound. The single-variable questions (infinitely many ternary $1$s in $1/\sqrt5$ alone) remain \evidence{Open}.
+
+\section{Discrepancy in every integer base}\label{sec:discrepancy}
+For $b\ge2$ an integer, let $u_j=\{b^jx\}$, $0\le j<N$. Let $D_N(x;b)$ be the supremum over $0\le a\le t\le1$ of the absolute difference between the sample proportion in $[a,t)$ and $t-a$. Set $G_N=1-D_N(x;b)$ and use natural logarithms.
+\begin{theorem}[\evidence{Paper proof} with \evidence{External input}]
+For a real algebraic irrational $x$ of degree $d$ and each fixed $b\ge2$,
+\[
+ \frac{NG_N}{(\log N)^2}\longrightarrow+\infty,\qquad
+ \liminf_{N\to\infty}\frac{NG_N\sqrt{\log\log N}}{(\log N)^{5/2}}
+ \ge\frac1{16\sqrt{2^{35}\log(6d)}\,\log b}.
+\]
+Ridout suffices for the first statement. The explicit rate uses Bugeaud--Evertse, Corollary~5.2 \cite{bugeaudevertse2008}.
+\end{theorem}
+\begin{proof}
+Complementing an interval of negative excess gives $NG_N=\inf_I(N|I|+M_I)$ over circular arcs, where $M_I$ counts outside indices. Set $z=(b-1)x$, $s=1/(b+1)$. Call $n$ a hit when $d_n=\|b^nz\|\ge s$, with $\|\cdot\|$ distance to the nearest integer. Then $d_n=\|u_{n+1}-u_n\|$. If an arc of length $\ell$ contains two adjacent observations, every $u_j$ in it satisfies $d_j\le b\ell$ by comparison with the first of those observations. Otherwise $M_I\ge(N-1)/2$. A hit $t$ has $d_{t-k}\ge s b^{-k}$ for $0\le k<K$ and $k\le t$. Thus for arcs of length at most $L_K=s b^{-K-1}$ containing an adjacent pair, all $K$ predecessors ending at each such hit lie outside, provided $t\ge K-1$.
+
+A run of nonhits from $p$ to $q$ gives $|z-m/b^p|<s b^{-q}$, since successive nearest integers on that run are multiplied by $b$. Ridout gives a uniform lower bound $c_\varepsilon b^{-(1+\varepsilon)p}$ for all $m,p$, after reducing the fraction and absorbing the finite exceptions. Hence the first hit $t(p)\ge p$ satisfies $t(p)\le\eta p+C$ with $\eta=1+\varepsilon$ and a fixed $C\ge0$. Put $X=\log N$ and choose
+\[
+ K=\left\lfloor\frac{\log(sN/(b X^3))}{\log b}\right\rfloor,\qquad
+ B_K=\frac{\eta K+C}{\eta-1}.
+\]
+Then $NL_K\ge X^3$ and $K\sim X/\log b$. Restarting at $K$ and then $K$ indices after each hit gives disjoint blocks, with the $j$th hit at most $B_K(\eta^j-1)$. Hence $J\sim X/\log\eta$ such blocks fit in the sample (take the largest $J$ with $B_K\eta^J<N-1$). The three arc cases give $NG_N\ge\min(NL_K,(N-1)/2,KJ)$. Letting $\varepsilon\downarrow0$ proves divergence.
+
+For the rate start instead at $p_0=\lceil\sqrt N\rceil$, put $t_i=t(p_i)$ and $p_{i+1}=t_i+K$, and stop at the first $p_J\ge N-1$. At least $J-1$ predecessor blocks fit. For $\rho_i=(t_i-p_i)/p_i>0$ the nearest fraction $r_i=m_i/b^{p_i}$ satisfies $|z-r_i|<b^{-t_i}$. The fractions of positive gaps are distinct: at $t_i$ the scaled error is at least $s$, and at any later start it has grown by at least $b^K$, whereas a new positive gap begins with scaled error below $s$. The minimal polynomial of $z$ gives $|z-r_i|\gg_z b^{-dp_i}$, whence $\rho_i\le d$ eventually.
+
+Write $C_d=2^{35}\log(6d)$ and $v=2\sqrt{C_d\log X/X}$. For $v\le u\le1$, Corollary~5.2 bounds the number of $\rho_i\ge u$ by
+\[
+ F_d(u)=2^{32}(1+1/u)^3\log(6d)\log\big((1+1/u)\log(6d)\big).
+\]
+Use its empty numerator prime set and the primes $\ell\mid b$ in the denominator, with $f_\ell=-\log|b|_\ell/\log b$ and $f_\infty=1+u$. The height cutoff $b^{p_i}>\max(2H(z),2^{4/u})$ holds uniformly since $p_i\ge\sqrt N$. Each rational line accounts for at most one positive gap. Integrating the tail count gives
+\[
+ \sum_{i<J}\rho_i\le Jv+dF_d(1)
+    +\frac{C_d}{2v^2}\log\!\left(\frac{2\log(6d)}{v}\right)\le Jv+X/8
+\]
+for all sufficiently large $N$, since the two error terms divided by $X$ tend to $1/16$ in total. Now $K/p_0\le v$, so
+\[
+ X/2-o(1)\le\log(p_J/p_0)
+ \le\sum_{i<J}(\rho_i+K/p_i)\le2Jv+X/8 .
+\]
+In particular $J\ge X/(8v)$ eventually. In the preceding three-arc bound use $K(J-1)$; both remaining terms grow faster than $X^{5/2}/\sqrt{\log X}$. Substitution of $v$ proves the coefficient.
+\end{proof}
+
+\section{Evidence, formal verification and reproducibility}\label{sec:evidence}
+\subsection{Formal verification}\label{sec:formal}
+The Lean~4 module \lean{NormalityChecker.GlobalArithmeticBounds} (file \lean{NormalityChecker/GlobalArithmeticBounds.lean}; $75$ public declarations, $137$ exported names including generated ones) was written in Phase~51 over the existing module \lean{NormalityChecker.ClassicalDigitBounds} and Mathlib \cite{mathlib2020}. The external approximation hypothesis is carried as an explicit \emph{hypothesis}, not an axiom:
+\[
+ \texttt{RidoutDyadic}(y):\quad\forall q>0\ \exists M\ \forall n\ge M\ \forall p\in\Z\ \text{odd},\quad 1\le2^{(q+1)n}\,|y-p/2^n|^{q},
+\]
+that is $|y-p/2^n|\ge2^{-(1+1/q)n}$ for large $n$ and odd $p$, the integer-exponent form of the dyadic Ridout consequence used in Lemma~\ref{lem:spacing}. The following are \evidence{Kernel-verified}.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \lean{quadratic_binary_digits_strict_of_dyadic}: for irrational $x$ with \texttt{RidoutDyadic}$(x)$, and integers $B,C$ with $2^rq\,x^2+Bx+C=0$ ($q>0$), for both $e<2$, eventually $\sqrt{\tfrac{10899}{10000}\,\kappa(q)}<\texttt{wordCount }2\ 1\ x\ e\ N/\sqrt N$; here \texttt{wordCount 2 1 x e N} counts the digits $e$ among the first $N$ fractional binary places (the starts $n<N$), and $\kappa(q)$ is \texttt{doublingKappa}$\ q$ (twice the least totient-length orbit sum divided by $q\varphi(q)$). The ones case is \lean{quadratic_binaryOnes_strict_of_dyadic}.
+\item \lean{sqrt_two_binary_digits_strict_of_dyadic} and \lean{golden_ratio_binary_digits_strict_of_dyadic}: under \texttt{RidoutDyadic}$(\sqrt2)$, resp.\ \texttt{RidoutDyadic}$(\varphi)$, for both digits eventually $\sqrt{21798/10000}<C_e/\sqrt N$, which implies $\liminf C_e/\sqrt N\ge\sqrt{21798/10000}>1.476414$ (the kernel evaluates \lean{doublingKappa_one} $=2$ and \lean{doublingKappa_nine} $=1$).
+\item \lean{quadratic_threshold_comparison}: $\sqrt2<\sqrt{2(1+1/(4\pi(\pi+1)))}<\sqrt{21798/10000}$ (\lean{quadratic_threshold_gt_previous}).
+\item The interval estimate and its ingredients: \lean{signedQuadraticCarry_modEq}, \lean{signedQuadraticCarry_positive_of_gap}, \lean{signedQuadraticCarry_gap_of_dyadic}, \lean{signedQuadraticCarry_good_block}, \lean{signedQuadraticCarry_interval_lower}, \lean{signedQuadraticCarry_interval_upper}, \lean{badQuadraticCut_coverage}, \lean{binaryPairs_interval_of_dyadic}, \lean{binaryPairs_interval_eventually_of_sparse}, \lean{binaryOnes_eventually_strict_of_interval}; the complement identity \lean{signedQuadraticCarry_complement}; and the cycle constants \lean{doublingCycle_lower}, \lean{doublingMinimumWeight_attained}, \lean{doublingKappa_pos}.
+\item The degree-$11$ Bernstein transfer: \lean{quadraticCosineTest_nonneg}, \lean{quadraticSineTest_abs_le}, \lean{quadraticSineTest_integral}, \lean{quadraticFourier_rational_gain} (exact objective above $5633642896/5168950875>10899/10000$, with $\pi<355/113$ from Mathlib's \texttt{Real.pi\_lt\_d20}), \lean{atomic_fourier_sum_difference}, \lean{atomic_quadratic_dual}.
+\end{itemize}
+\noindent \textbf{Lean-supported paper proof.} Discharging \texttt{RidoutDyadic}$(x)$ for $x=\sqrt2,\varphi$ and for any real quadratic irrational is Ridout's theorem \cite{ridout1957} (\evidence{External input}); it is not formalized. Hence the unconditional statement ``both digits of $\sqrt2$ satisfy $\liminf C_e/\sqrt N>1.476414$'' is a Lean-supported paper proof, not a kernel-verified theorem.
+
+\noindent \textbf{Not in Lean.} The universal interval theorem for degree $D$ and the sparse-free localization (Theorem~\ref{thm:D}), the mixed-frequency and quadratic-projection certificates, the cubic and $D\ge4$ certificates, the Abel and Sonine statements, the rigidity theorem and the signed and non-binary estimates of Section~\ref{sec:further} are paper proofs. The Lean module also contains declarations about digit partitions and Euler-convergent denominators that this paper does not use.
+
+\paragraph{Receipts (not re-run here).} The Wave~II Lean track built the module on Hail with Lean $4.36.0$ at a checkout based on commit \texttt{5cb51ebd} (the Phase~50 research commit), with source SHA-256 \texttt{4b158cb81a5e5220c193341c32b054a288b36c7d99fbc748d9e9a63ade3ab70b}: \texttt{lake build NormalityChecker.GlobalArithmeticBounds} exit $0$ with $0$ warnings, \texttt{leanchecker} exit $0$, and an import-based \texttt{\#print axioms} audit of all $137$ names with $0$ disallowed axioms (only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The receipt is recorded in \lean{notes/phase51/w2-lean-global-bounds-sol.md}. That receipt identifies the Phase~51 source by digest. \textbf{This package ran no \texttt{lake build}.} Cross-provider AI review of the Lean module's statements is not independent human peer review.
+
+\subsection{Evidence by statement}
+\begin{itemize}[leftmargin=1.4em]
+\item \evidence{Kernel-verified}. The Phase~56 module proves both atomic exclusions at $23/20$ with zero external inputs, and both eventual digit implications under \texttt{RidoutDyadic}. The 24-row proof includes the two small-grid alias cases. See \lean{notes/phase56/w2-lean-2320-closure-sol.md} and its axiom and replay record.
+\item \evidence{Lean-supported paper proof}. Applying Ridout to the two named roots gives the actual-digit conclusion. The unconditional overshoot of Section~\ref{sec:overshoot} has a separate \evidence{Paper proof}, using the positivity of the one-count carries. The deficient-column density condition there is \evidence{Conditional}.
+\item \evidence{Paper proof} and \evidence{Finite certificate}. The 435-leaf exclusion gives $\beta_2>585561/500000$. The corresponding count threshold $\sqrt{585561}/500$ uses Ridout. The two-cut identity and ternary equivalence concern the actual roots. The density-one hole theorem and the $3/5$ endpoint estimate assume $\Lambda(N)=o(N)$.
+
+\item The universal interval theorem and its signed extension use Ridout. Abel optimality, the obstruction, and weak-limit arguments are paper proofs. The complement identity and the cycle evaluations $\kappa(1)=2,\ \kappa(9)=1$ also have kernel proofs. Exact $\beta_D$, positive lower frequencies and normality remain \evidence{Open}.
+\end{itemize}
+
+\subsection{Reproducibility and priority}
+The companion \lean{independent_check.py} checks exact quadratic prefixes, mixed-fiber and ternary identities, interval charges on bounded prefixes, square-residue suffix counts and rational comparisons used in the new bounds. Its finite measurements and the full repository replays are specified in \texttt{VERIFICATION.md}.
+This unregistered standalone internal draft has never been submitted externally. Independent human specialist review of the interval estimates, mass transfer and norm arguments remains outstanding. Cross-provider AI review is not independent human peer review. The bounded priority audit and remaining bibliographic checks are recorded in \lean{PRIORITY_AND_READINESS.md}.
+
+\paragraph{AI disclosure.} Large language models assisted with conjectures, proofs, computations, formalization, drafting and cross-provider review. The author directed the project and is responsible for the content.
+
+\section{Relation to prior work}\label{sec:prior}
+This comparison uses the Phase~51 audit and the Phase~55 primary-source checks; no systematic MathSciNet or zbMATH search has been carried out, and no priority is claimed beyond the sources listed (\texttt{PRIORITY\_AND\_READINESS.md}).
+
+\paragraph{Counting ones of algebraic numbers.} Bailey, Borwein, Crandall and Pomerance \cite{bbcp2004} proved $C_1(N;\alpha)\gg N^{1/D}$ for algebraic $\alpha$ of degree $D$ (Theorem~7.1, via carries of digit powers); their leading constant can approach $(2A_D)^{-1/D}$ (so $2^{-1/3}$ for $\sqrt[3]2$), and their sign-class Theorem~5.2 gives constant $1$ for the ones of the cube root of $2$. Rivoal \cite{rivoal2008} (Corollary~2) gives $s_2(A_D)^{-1/D}$ in his sign class and suggests a Ridout improvement on p.~97. Bugeaud \cite[\S8.3]{bugeaud2012} counts nonzero digits in any base, with the effective constant $(2(D+1)A_D)^{-1/D}/(b-1)$ in Theorem~8.5 and, explicitly after Theorem~8.5 by Ridout, $(1-\epsilon)A_D^{-1/D}/(b-1)$ eventually, for both digit orientations after reflection. Dubickas's ordered pair count and quarter-circle argument yield the published lower bound on the limit superior for ones of $\sqrt d$. Theorem~\ref{thm:A} extends that comparison to both digits with the appropriate quadratic cycle constant. Its lower-limit estimate uses interval domination, weak compactness and the certified lower bound on $\beta_2$. The published and unpublished comparisons for ones of $\sqrt2$ are distinguished in Section~\ref{sec:results}.
+
+\paragraph{Digit changes.} Kaneko \cite{kaneko2010,kaneko2012} bounds digit changes under divisibility hypotheses on the polynomial (an odd prime $p$ dividing every nonconstant coefficient and not the constant; in 2012 a divisor $u$ prime to the base), and Bugeaud and Evertse \cite{bugeaudevertse2008} give a polylogarithmic bound in general; Adamczewski and Bugeaud \cite{adamczewskibugeaud2007} prove superlinear factor complexity. The divisibility hypotheses fail for monic polynomials, and our $1/\sqrt5$ statement is where they hold.
+
+\paragraph{Adjacent extremal problems.} Moser \cite{moser1960}, G\"unt\"urk--Nathanson \cite{gunturknathanson2006} and Yu \cite{yu2009,yu2015} bound the range of a finite additive basis; Yu's difference-kernel lemmas and the Fourier defect budget are the closest published mechanism to Proposition~\ref{prop:dual}, but a finite-basis hypothesis is a pointwise covering and does not follow from the interval estimate. Matolcsi--Vinuesa \cite{matolcsivinuesa2010} and Cloninger--Steinerberger \cite{cloningersteinerberger2017} bound the supremum of $f*f$, and Barnard--Steinerberger \cite{barnardsteinerberger2020} the minimum of the autocorrelation $f*\tilde f$; these constants are not $\beta_2$ (the sum kernel has transform $\widehat f^{\,2}$, the difference kernel $|\widehat f|^2$). The Hexagon preprint of Kruer and Kohlmeyer \cite{kruerkohlmeyer2026} studies exceptions to unique representation (see Theorem~\ref{thm:rigidity}). The Phase~51 search located no stronger all-quadratic limit-inferior theorem and no exact value of $\beta_2$ in the web-indexed sources it covered; this is a bounded search, and priority beyond it is undetermined.
+
+\section{Open questions}\label{sec:open}
+\begin{question}\label{q:exact}
+What is $\beta_D$? Is $\beta_2=4/\pi$, that is, is the Abel density optimal among all positive measures with $\mu^{*2}\ge\sigma$? Proposition~\ref{prop:sonine2} says yes among nonincreasing densities with an atom, and Proposition~\ref{prop:approx} gives a convergent two-sided scheme (no $m_n$ has been computed).
+\end{question}
+\begin{question}\label{q:sonineD}
+For $D\ge3$, is the Abel mass optimal among all nonincreasing densities? The positive inverse kernel can fail (Proposition~\ref{prop:obstruction}), so a different argument is needed.
+\end{question}
+\begin{question}\label{q:actual}
+Can $C_e(N;\alpha)=O(\sqrt N)$ occur for a real quadratic irrational? The relaxed interval and local-run constraints used here are consistent with a thin model (Section~\ref{sec:rigidity}, which leaves the global initial carry and exact tails unverified); excluding it requires new arithmetic input beyond Ridout and the interval estimate.
+\end{question}
+\begin{question}\label{q:freq}
+Do the digits of $\sqrt2$ or $\varphi$ have a positive lower frequency of ones and zeros? Is the ternary digit $1$ infinitely often present? (Open; nothing here bears on normality.)
+\end{question}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

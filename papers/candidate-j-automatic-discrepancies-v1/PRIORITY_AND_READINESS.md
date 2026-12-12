@@ -14,7 +14,7 @@
 | Transcendence of irrational automatic numbers; of Sturmian numbers | Closed forms for `rho_b`, `P_b`; Sturmian remarks | Adamczewski–Bugeaud, Ann. of Math. 165 (2007) (located); Ferenczi–Mauduit 1997 (recalled) |
 | Exact cylinder frequencies of Thue–Morse and Fibonacci measures; paperfolding factor counts; three-distance frequencies | The floors and masses | Dekking 1992; Allouche 1992; Alessandri–Berthé 1998 |
 | Lexicographic and kneading-order extremality of the Thue–Morse word | Context for Lemma 3.2 only | Berstel 1994; Allouche–Currie–Shallit 1998; Allouche–Cosnard 1983 |
-| Finite-state dimension and its block-entropy characterisation | `Dim_FS = 0` | Bourke–Hitchcock–Vinodchandran 2005, Thm 5.10 (finite-alphabet normalisation **not rechecked**) |
+| Finite-state dimension and its block-entropy characterisation | `Dim_FS = 0` | No external input: direct block bet in the manuscript; Bourke–Hitchcock–Vinodchandran 2005, Thms 5.9–5.10 (binary) cited for comparison only |
 | Büchi–Bruyère characterisation of automatic sets | Transcendence for paperfolding | Bruyère–Hansel–Michaux–Villemaire 1994 |
 
 ### Prior art inside the project (not external publications)
@@ -65,7 +65,7 @@ The standalone drafts (abstract, summary, announcement, alphaXiv setup, reviewer
 >
 > Dear [Name],
 >
-> I am an independent researcher. I have a short manuscript (18 pages) computing the limiting extreme discrepancy of the orbit {b^n x} for Thue–Morse, Rudin–Shapiro, paperfolding and Sturmian constants: for the Thue–Morse constant it equals the Mahler product Y_b in every base, and for Mahler's reciprocal Y_b it has three regimes, with an exact fixed point at b = 2. A finite-depth endpoint principle reduces the computation to cylinder masses. I would be grateful for a critical look at the principle (Theorem A) and for pointers to any earlier statement of these values. The manuscript was developed with extensive AI assistance and has only had AI review; no statement is verified in Lean. The paper and a reproducible verification package are at [link].
+> I am an independent researcher. I have a short manuscript (19 pages) computing the limiting extreme discrepancy of the orbit {b^n x} for Thue–Morse, Rudin–Shapiro, paperfolding and Sturmian constants: for the Thue–Morse constant it equals the Mahler product Y_b in every base, and for Mahler's reciprocal Y_b it has three regimes, with an exact fixed point at b = 2. A finite-depth endpoint principle reduces the computation to cylinder masses. I would be grateful for a critical look at the principle (Theorem A) and for pointers to any earlier statement of these values. The manuscript was developed with extensive AI assistance and has only had AI review; no statement is verified in Lean. The paper and a reproducible verification package are at [link].
 >
 > Thank you for your time. — Christopher Anderson
 
@@ -76,7 +76,7 @@ The standalone drafts (abstract, summary, announcement, alphaXiv setup, reviewer
 **Decision: keep the Fermat-order dichotomy in this paper (Theorem F), and treat the universal existence of the limit for `tau_b/d` only as a remark.** A companion sequel on rational scaling is possible but not recommended now.
 
 * **Same machinery.** Theorem F uses the endpoint principle and the exact values of `Y_b`, so a separate paper would restate Theorems A and B as background.
-* **Length.** The paper is 18 pages. The state-space argument for non-dyadic-order `d`, the cancellation identity, the half-limit proposition and the mixed-denominator factorisation fit in one section (§6). The universal existence argument for `tau_b/d` via the modulus `E = 2(b-1)d` is not reproduced in full, which is recorded as ledger U6.
+* **Length.** The paper is 19 pages. The state-space argument for non-dyadic-order `d`, the cancellation identity, the half-limit proposition and the mixed-denominator factorisation fit in one section (§6). The universal existence argument for `tau_b/d` via the modulus `E = 2(b-1)d` is not reproduced in full, which is recorded as ledger U6.
 * **If a sequel is wanted.** A paper devoted to `Y_b/d`, `rho_b/d`, `P_b/d` and the supremum question (Open items 2 and 3) is the natural home, once the open problems have partial answers. It would need the complete existence argument.
 
 ## 6. §P6 release-readiness classification
@@ -90,7 +90,7 @@ Strengths: exact closed forms with a short, checkable core (a finite optimisatio
 Weaknesses and gates before any public preprint:
 
 * **G1.** A human reading of Theorem A and the non-dyadic-order theorem (§6), whose proof has had AI review only.
-* **G2.** Check the bibliographic details of the entries marked *not checked* in the ledger, the Coons year and volume, and the finite-alphabet normalisation of the Bourke–Hitchcock–Vinodchandran block-entropy theorem.
+* **G2.** Check the bibliographic details of the entries marked *not checked* in the ledger, the Coons year and volume, (the finite-alphabet normalisation of the Bourke–Hitchcock–Vinodchandran theorem is no longer needed: the manuscript proves finite-state dimension 0 directly).
 * **G3.** A human priority search in the literature on distribution modulo one of automatic numbers, extremal orbit discrepancy, Sturmian discrepancy and Mahler-type numbers (section 1 above), after which the "new" claims may need to be reworded.
 * **G4.** Owner decisions: manuscript numbering, release label, byline, the alphaXiv AI Track setup (see `submission/ALPHAXIV_SETUP.md`), whether to split the rational-scaling section into a sequel.
 

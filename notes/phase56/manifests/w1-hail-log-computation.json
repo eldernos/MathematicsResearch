@@ -1,0 +1,244 @@
+{
+  "checks": [
+    "disguised, shifted, mismatched and wrong-coefficient controls",
+    "historical paired-log SHA-256",
+    "direct Taylor prefix samples",
+    "independent Taylor enclosures for all 15 Legendre window probes",
+    "strict JSON zero-float audit",
+    "external process lock rejection",
+    "two isolated mode exit-zero and byte-identical replay"
+  ],
+  "claim_id": "P56-W1-F",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "7",
+    "prlimit",
+    "--as=1073741824",
+    "--",
+    "python3",
+    "-I",
+    "-B",
+    "manifests/phase56_hail_worker.py",
+    "--checkout",
+    "/home/eldernos/NormalityRuns/phase56/src-12f22054",
+    "log",
+    "replay",
+    "manifests/w1-hail-log-plan.json",
+    "manifests/w1-hail-log-results.json"
+  ],
+  "declared_results": [
+    "notes/phase56/manifests/w1-hail-log-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail AMD Ryzen 7 7730U, 16 logical CPUs, 57 GiB RAM",
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "input_artifacts": [
+    {
+      "path": "notes/phase54/manifests/paired-log-results.json",
+      "sha256": "e68016424469bb771c9fbea15c8e9e2d448ba23f7edbebee6113d9b7c2d50e42",
+      "sha256_after": "e68016424469bb771c9fbea15c8e9e2d448ba23f7edbebee6113d9b7c2d50e42"
+    },
+    {
+      "path": "notes/phase54/manifests/paired-log-wave2.json",
+      "sha256": "af13e4625c0022e0aa9b0b50ed65cbe663d448ec0022e92651f4ac308ac12198",
+      "sha256_after": "af13e4625c0022e0aa9b0b50ed65cbe663d448ec0022e92651f4ac308ac12198"
+    },
+    {
+      "path": "notes/phase56/manifests/w1-hail-log-plan.json",
+      "sha256": "6547c3a261568e7c83bfbf466badcebde6d19510a82c41067a30ef0da9de1ac9",
+      "sha256_after": "6547c3a261568e7c83bfbf466badcebde6d19510a82c41067a30ef0da9de1ac9"
+    },
+    {
+      "path": "scripts/arithmetic_engine/cli.py",
+      "sha256": "1766d3865668ba9bd38c61595943184a39fa4da6639793be58896c7c5206b267",
+      "sha256_after": "1766d3865668ba9bd38c61595943184a39fa4da6639793be58896c7c5206b267"
+    },
+    {
+      "path": "scripts/arithmetic_engine/paired_log.py",
+      "sha256": "bc480c0a9b8b66303c7ababa67a4e8b4bcb131e4d33ac05157daeb00ac70b466",
+      "sha256_after": "bc480c0a9b8b66303c7ababa67a4e8b4bcb131e4d33ac05157daeb00ac70b466"
+    },
+    {
+      "path": "scripts/arithmetic_engine/phase54_checkpoints.py",
+      "sha256": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b",
+      "sha256_after": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b"
+    },
+    {
+      "path": "scripts/arithmetic_research_engine.py",
+      "sha256": "faf37ef6520a7f2c9aa711d3dcf04fb89b7dc9f947e8dbeaa7548b74b241d9ef",
+      "sha256_after": "faf37ef6520a7f2c9aa711d3dcf04fb89b7dc9f947e8dbeaa7548b74b241d9ef"
+    },
+    {
+      "path": "scripts/phase43_intrinsic_transfer_sol.py",
+      "sha256": "067c712b0685dc0cb8619556b0e4aea9d5271e803cc2224f460bd8e22e48d710",
+      "sha256_after": "067c712b0685dc0cb8619556b0e4aea9d5271e803cc2224f460bd8e22e48d710"
+    },
+    {
+      "path": "scripts/phase56_hail_log.py",
+      "sha256": "f214fa2e7c1643a38bc5a727224ef7ee6275903a42d57c642a0ba6d98a60a14a",
+      "sha256_after": "f214fa2e7c1643a38bc5a727224ef7ee6275903a42d57c642a0ba6d98a60a14a"
+    },
+    {
+      "path": "scripts/phase56_hail_worker.py",
+      "sha256": "235ab03e9f5eda3fd19e60a23da0dd09e7919b5af1e85cd562b1a5d251f3b17c",
+      "sha256_after": "235ab03e9f5eda3fd19e60a23da0dd09e7919b5af1e85cd562b1a5d251f3b17c"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Lambert cofactor cancellation and adversarial controls in every tested N, paired-log byte invariance, and exact cofactor reconstruction and carry intervals on literal ln 2 windows.",
+    "bounds": {
+      "job": "P56-W1-F",
+      "lambert_max_n": 512,
+      "lambert_tail_terms": 48,
+      "log_orders": [
+        3,
+        9,
+        27,
+        81,
+        243
+      ],
+      "taylor_max_even_index": 512,
+      "taylor_tail_terms": 32
+    },
+    "coefficient_domain": "exact integers and rational numbers",
+    "conventions": "Lambert head differences use the same original cutoff. Rational report fields that use hexadecimal are signed exact integers.",
+    "inputs": [
+      "Lambert heads S_1 and S_3",
+      "Phase 54 paired-log packet",
+      "literal Taylor and Legendre recurrences"
+    ],
+    "non_claims": [
+      "No infinite digit recurrence or discrepancy bound for ln 2"
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase56/manifests/w1-hail-log-results.json",
+      "sha256": "d3c69d7840996ef4ba10dd1482fdca602a8de2848617a5d7b9bcc7cf7fc07bf4"
+    },
+    {
+      "kind": "log",
+      "path": "notes/phase56/manifests/w1-hail-log.replay.jsonl",
+      "sha256": "40ea755ad95ab5fdc26704eaa436e43c6487fe006ceee4f362a0c805d0662ca0"
+    }
+  ],
+  "randomness": {
+    "generator": "",
+    "seed": null,
+    "used": false
+  },
+  "repository": {
+    "commit": "12f22054afed354b832fb07b5944111a8ea523c9",
+    "dirty": false,
+    "worker_location": "outside pinned Hail checkout"
+  },
+  "residual_risks": [
+    "A uniform same-seed carry estimate for actual starts is open."
+  ],
+  "result": "Finite certificate verified. 511 Lambert controls pass, all six paired-log decisions match, and 256 Taylor starts have singleton restored carries.",
+  "run": {
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": null,
+      "max_cores": 1,
+      "max_threads": null,
+      "memory_bytes": 1073741824
+    },
+    "runtime_seconds": 15,
+    "started_at": "2026-12-08T02:24:45+00:00",
+    "status": "completed"
+  },
+  "schema_version": 2,
+  "sealed_process_receipt": {
+    "address_space_bytes": 1073741824,
+    "identical_stdout": true,
+    "job": "jobs/w1-log",
+    "niceness": 10,
+    "packet": {
+      "bytes": 705171,
+      "path": "manifests/w1-hail-log-results.json",
+      "sha256": "d3c69d7840996ef4ba10dd1482fdca602a8de2848617a5d7b9bcc7cf7fc07bf4"
+    },
+    "plan": {
+      "bytes": 143,
+      "path": "manifests/w1-hail-log-plan.json",
+      "sha256": "6547c3a261568e7c83bfbf466badcebde6d19510a82c41067a30ef0da9de1ac9"
+    },
+    "profile": "log",
+    "replays": [
+      {
+        "cpu": 7,
+        "exit": 0,
+        "flags": "-I -B",
+        "pid": 1600918,
+        "stderr_bytes": 0,
+        "stdout": {
+          "bytes": 470,
+          "path": "receipts/w1-hail-log.replay.jsonl",
+          "sha256": "40ea755ad95ab5fdc26704eaa436e43c6487fe006ceee4f362a0c805d0662ca0"
+        }
+      },
+      {
+        "cpu": 9,
+        "exit": 0,
+        "flags": "-I -B -O",
+        "pid": 1600919,
+        "stderr_bytes": 0,
+        "stdout": {
+          "bytes": 470,
+          "path": "receipts/w1-hail-log.optimized.jsonl",
+          "sha256": "40ea755ad95ab5fdc26704eaa436e43c6487fe006ceee4f362a0c805d0662ca0"
+        }
+      }
+    ],
+    "sealed_snapshot": {
+      "bytes": 724992,
+      "cursor": 4,
+      "integrity": "ok",
+      "path": "snapshots/w1-hail-log.sqlite",
+      "sha256": "0e6b5b7e62e128c96bb9390ed5e1478abd47710b7da5431bfe50c1d960343f16"
+    },
+    "sqlite_limit_mib": 32,
+    "strict_json_numeric_audit": true,
+    "workers": [
+      {
+        "began": "2026-12-08T02:24:45+00:00",
+        "cursor": 1,
+        "ended": "2026-12-08T02:24:48+00:00",
+        "exit": 0,
+        "pid": 1600331,
+        "run_id": "fecac0d9e8fb4069988a038a36f65f17",
+        "start_cursor": 0,
+        "status": "paused",
+        "stderr_bytes": 0
+      },
+      {
+        "began": "2026-12-08T02:24:48+00:00",
+        "cursor": 4,
+        "ended": "2026-12-08T02:25:00+00:00",
+        "exit": 0,
+        "pid": 1600339,
+        "run_id": "8959715c770f4c009d1d3ea0fb444569",
+        "start_cursor": 1,
+        "status": "completed",
+        "stderr_bytes": 0
+      }
+    ],
+    "writer_test": "flock_supervisor_pid=1600326 rc=1 sqlite_absent=true"
+  }
+}

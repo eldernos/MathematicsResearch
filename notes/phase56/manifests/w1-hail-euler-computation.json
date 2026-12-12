@@ -1,0 +1,259 @@
+{
+  "checks": [
+    "positive early seed and late cutoff",
+    "orthogonal inverse-cycle exclusion",
+    "both signs of all 176 odd products",
+    "phase54 and phase55 bridge replay",
+    "strict JSON zero-float audit",
+    "external process lock rejection",
+    "two isolated mode exit-zero and byte-identical replay"
+  ],
+  "claim_id": "P56-W1-D",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "6",
+    "prlimit",
+    "--as=1073741824",
+    "--",
+    "python3",
+    "-I",
+    "-B",
+    "manifests/phase56_hail_worker.py",
+    "--checkout",
+    "/home/eldernos/NormalityRuns/phase56/src-12f22054",
+    "euler",
+    "replay",
+    "manifests/w1-hail-euler-plan.json",
+    "manifests/w1-hail-euler-results.json"
+  ],
+  "declared_results": [
+    "notes/phase56/manifests/w1-hail-euler-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail AMD Ryzen 7 7730U, 16 logical CPUs, 57 GiB RAM",
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "input_artifacts": [
+    {
+      "path": "notes/phase54/manifests/euler-w2-hail-batch.json",
+      "sha256": "c7f2d0e909b61838264649ae0b23e2b55a4c14619b7d23aac588bb802ed251ff",
+      "sha256_after": "c7f2d0e909b61838264649ae0b23e2b55a4c14619b7d23aac588bb802ed251ff"
+    },
+    {
+      "path": "notes/phase55/manifests/euler-open-branches-final.json",
+      "sha256": "fb450d01ad6c1c0f3bbd4d0e45c3e764f5ca23954e789bba2fa586dd3d0e5ba9",
+      "sha256_after": "fb450d01ad6c1c0f3bbd4d0e45c3e764f5ca23954e789bba2fa586dd3d0e5ba9"
+    },
+    {
+      "path": "notes/phase55/manifests/w2-euler-results.json",
+      "sha256": "8a60bbf973c48276c8f3c70b48e5358acb663e3c3a48bc7c5667e2a1455c9a38",
+      "sha256_after": "8a60bbf973c48276c8f3c70b48e5358acb663e3c3a48bc7c5667e2a1455c9a38"
+    },
+    {
+      "path": "notes/phase56/manifests/w1-hail-euler-plan.json",
+      "sha256": "53bf7de978738996ded3155d8b17d4d82b09ee10c96e1a1c74dd6b1c873cbf7d",
+      "sha256_after": "53bf7de978738996ded3155d8b17d4d82b09ee10c96e1a1c74dd6b1c873cbf7d"
+    },
+    {
+      "path": "scripts/arithmetic_engine/phase54_checkpoints.py",
+      "sha256": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b",
+      "sha256_after": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b"
+    },
+    {
+      "path": "scripts/phase54_w1_e_astra.py",
+      "sha256": "4b562bde7a5e6fccd4526834d9ff96b962aac95c5dcd397e9f46eb709887f8ee",
+      "sha256_after": "4b562bde7a5e6fccd4526834d9ff96b962aac95c5dcd397e9f46eb709887f8ee"
+    },
+    {
+      "path": "scripts/phase54_w2_ex_e_sol.py",
+      "sha256": "c2e58fb83424f97bb212a37d26d97c03a3b701b8c680de534ddf91822130be6f",
+      "sha256_after": "c2e58fb83424f97bb212a37d26d97c03a3b701b8c680de534ddf91822130be6f"
+    },
+    {
+      "path": "scripts/phase55_hail_common.py",
+      "sha256": "b7d04db544c53c52e0899e93f55ebc00bd990a2486309bafe3db386eab33bb28",
+      "sha256_after": "b7d04db544c53c52e0899e93f55ebc00bd990a2486309bafe3db386eab33bb28"
+    },
+    {
+      "path": "scripts/phase55_hail_e_w2.py",
+      "sha256": "d8d23d01d560dfcb6481f10ee56f813625e5da74d281fbb5c1030ae27a9d6cf6",
+      "sha256_after": "d8d23d01d560dfcb6481f10ee56f813625e5da74d281fbb5c1030ae27a9d6cf6"
+    },
+    {
+      "path": "scripts/phase55_hail_e_worker.py",
+      "sha256": "de2201e9c230c75ffddcb1818ce219bea9cec9ce0dc9ead7d1b04453d4c436b0",
+      "sha256_after": "de2201e9c230c75ffddcb1818ce219bea9cec9ce0dc9ead7d1b04453d4c436b0"
+    },
+    {
+      "path": "scripts/phase55_w1_e_sol.py",
+      "sha256": "e562dfa2c2476dde6c81ec1f8a5df4c9cd5543a021f6a2cfd20cebef108ca99c",
+      "sha256_after": "e562dfa2c2476dde6c81ec1f8a5df4c9cd5543a021f6a2cfd20cebef108ca99c"
+    },
+    {
+      "path": "scripts/phase55_w2_ex_e_astra.py",
+      "sha256": "9c8df05e6dda9f162509fb02844c9c8b3eee5c7260a2e549b2a45c2b23df2339",
+      "sha256_after": "9c8df05e6dda9f162509fb02844c9c8b3eee5c7260a2e549b2a45c2b23df2339"
+    },
+    {
+      "path": "scripts/phase56_hail_euler.py",
+      "sha256": "8d397f8387777f36ce18114c459d45f3c1878412db7e2aad7a9f1f6a205f11c1",
+      "sha256_after": "8d397f8387777f36ce18114c459d45f3c1878412db7e2aad7a9f1f6a205f11c1"
+    },
+    {
+      "path": "scripts/phase56_hail_worker.py",
+      "sha256": "235ab03e9f5eda3fd19e60a23da0dd09e7919b5af1e85cd562b1a5d251f3b17c",
+      "sha256_after": "235ab03e9f5eda3fd19e60a23da0dd09e7919b5af1e85cd562b1a5d251f3b17c"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Empty late dyadic Pad\u00e9 projection for every admissible primitive parity row with signed product of magnitude through 351.",
+    "bounds": {
+      "anchor_prime_cap": 8000,
+      "base_exponent_period": 110880,
+      "fixed_prime_exclusive_cap": 1200,
+      "inherited_anchor_prime_cap": 59308553,
+      "job": "P56-W1-D",
+      "signed_magnitude_cap": 351
+    },
+    "coefficient_domain": "exact integers and rational numbers",
+    "conventions": "N is the equation exponent, n=N-1 is the dyadic shift. Odd-index roots split modulo four.",
+    "inputs": [
+      "Pad\u00e9 recurrence and signed lattice",
+      "pinned Phase 54 and Phase 55 witnesses",
+      "anchor-3 full 37-class lift and independent inverse-cycle check"
+    ],
+    "non_claims": [
+      "No floor attainment claim",
+      "No new Lean theorem"
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase56/manifests/w1-hail-euler-results.json",
+      "sha256": "10f8b7297da0a078134c929d0d736966dc60cb7526c7ccea1fbbb6d7c97fefd1"
+    },
+    {
+      "kind": "log",
+      "path": "notes/phase56/manifests/w1-hail-euler.replay.jsonl",
+      "sha256": "49b47a98c1f55825eddfba282b2f4e0e77f946383e435d3088efc7244362eece"
+    }
+  ],
+  "randomness": {
+    "generator": "",
+    "seed": null,
+    "used": false
+  },
+  "repository": {
+    "commit": "12f22054afed354b832fb07b5944111a8ea523c9",
+    "dirty": false,
+    "worker_location": "outside pinned Hail checkout"
+  },
+  "residual_risks": [
+    "The infinite transfer uses the inherited Pad\u00e9 lattice and signed interpolation with Jacobi reciprocity."
+  ],
+  "result": "Finite certificate verified. Late -321, -329, -337, -345 and +351 close; paper transfer yields 353/2 absolute and rounding-up and 359/2 rounding-down.",
+  "run": {
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": null,
+      "max_cores": 1,
+      "max_threads": null,
+      "memory_bytes": 1073741824
+    },
+    "runtime_seconds": 163,
+    "started_at": "2026-12-08T02:26:22+00:00",
+    "status": "completed"
+  },
+  "schema_version": 2,
+  "sealed_process_receipt": {
+    "address_space_bytes": 1073741824,
+    "identical_stdout": true,
+    "job": "jobs/w1-euler-v2",
+    "niceness": 10,
+    "packet": {
+      "bytes": 19344,
+      "path": "manifests/w1-hail-euler-results.json",
+      "sha256": "10f8b7297da0a078134c929d0d736966dc60cb7526c7ccea1fbbb6d7c97fefd1"
+    },
+    "plan": {
+      "bytes": 171,
+      "path": "manifests/w1-hail-euler-plan.json",
+      "sha256": "53bf7de978738996ded3155d8b17d4d82b09ee10c96e1a1c74dd6b1c873cbf7d"
+    },
+    "profile": "euler",
+    "replays": [
+      {
+        "cpu": 6,
+        "exit": 0,
+        "flags": "-I -B",
+        "pid": 1601956,
+        "stderr_bytes": 0,
+        "stdout": {
+          "bytes": 1160,
+          "path": "receipts/w1-hail-euler.replay.jsonl",
+          "sha256": "49b47a98c1f55825eddfba282b2f4e0e77f946383e435d3088efc7244362eece"
+        }
+      },
+      {
+        "cpu": 8,
+        "exit": 0,
+        "flags": "-I -B -O",
+        "pid": 1601957,
+        "stderr_bytes": 0,
+        "stdout": {
+          "bytes": 1160,
+          "path": "receipts/w1-hail-euler.optimized.jsonl",
+          "sha256": "49b47a98c1f55825eddfba282b2f4e0e77f946383e435d3088efc7244362eece"
+        }
+      }
+    ],
+    "sealed_snapshot": {
+      "bytes": 36864,
+      "cursor": 5,
+      "integrity": "ok",
+      "path": "snapshots/w1-hail-euler.sqlite",
+      "sha256": "6c1172b4be15eba4ef4938011f024bae010c7625bdde3b5b7db06c2ec3c68430"
+    },
+    "sqlite_limit_mib": 32,
+    "strict_json_numeric_audit": true,
+    "workers": [
+      {
+        "began": "2026-12-08T02:26:22+00:00",
+        "cursor": 4,
+        "ended": "2026-12-08T02:26:24+00:00",
+        "exit": 0,
+        "pid": 1600914,
+        "run_id": "ecd4ded5cfd445e987d6c21dd0d64845",
+        "start_cursor": 0,
+        "status": "paused",
+        "stderr_bytes": 0
+      },
+      {
+        "began": "2026-12-08T02:26:24+00:00",
+        "cursor": 5,
+        "ended": "2026-12-08T02:29:05+00:00",
+        "exit": 0,
+        "pid": 1600922,
+        "run_id": "f8655eea8e034944acf62b3e1485fdc4",
+        "start_cursor": 4,
+        "status": "completed",
+        "stderr_bytes": 0
+      }
+    ],
+    "writer_test": "flock_supervisor_pid=1600905 rc=1 sqlite_absent=true"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "active_search_workers_after": 0,
+  "checked_utc": "2026-12-11T00:19:53+00:00",
+  "compute_elapsed_ns": 9418487392,
+  "cpu": 7,
+  "final": {
+    "completed": 9,
+    "stage_ns": {
+      "BA-258": 2507061155,
+      "BA-262": 3295742327,
+      "cf2": 393435602,
+      "cf5": 893320994,
+      "lifted-mass": 105577808,
+      "phi": 558144966,
+      "sqrt2": 572527437,
+      "sqrt5": 550208459,
+      "sqrt8": 542468644
+    },
+    "total": 9
+  },
+  "job": "p58-ternary-pell",
+  "limits": {
+    "address_bytes": 1073741824,
+    "cpu_seconds": 145,
+    "filesize_bytes": 134217728,
+    "kill_grace_seconds": 5,
+    "sqlite_max_pages": 16384,
+    "wall_seconds": 150
+  },
+  "niceness": 10,
+  "optimized_replay_stdout_sha256": "7c55576607b06d60ecec189276ad7a4645481ed56246976e129b13ca26eeb4b9",
+  "packet_bytes": 120990,
+  "packet_sha256": "be35f6702cf17c6087811074031bd9db8767102de3a347f74d7f3aeec375670b",
+  "pause": {
+    "completed": 2,
+    "stage_ns": {
+      "cf2": 393435602,
+      "cf5": 893320994
+    },
+    "total": 9
+  },
+  "replay_stdout": {
+    "canonical_packet_sha256": "deaf8c1c50967a3612dc4b01ba86309a9b253ccbde5575a96cba25ff111ddafd",
+    "job": "p58-ternary-pell",
+    "stages": 9,
+    "status": "verified"
+  },
+  "replay_stdout_sha256": "7c55576607b06d60ecec189276ad7a4645481ed56246976e129b13ca26eeb4b9",
+  "seal": {
+    "bytes": 77824,
+    "integrity": "ok",
+    "mode": "0o444",
+    "snapshot_sha256": "bd55691237ca434b13459a53fd46e3fda804fcff13e3e524daa08efe9ab65f7c"
+  },
+  "sources": {
+    "phase57_w1_a1_ternary_sol.py": "941f5d6688a639c22b462f2d7ffc51f02e40b0a39f5defc7ff51f27bac9d2873",
+    "phase58_hail_pell.py": "9f5fe3382d9198256a39d5fcd0bc0dfaf5b3b78e2eac1d315bb19454845c92c2",
+    "phase58_hail_worker.py": "53bc22538cd970e0d2da127207a2481a2bbe56e3f61438aef7267328313f4861"
+  },
+  "sqlite_version": "3.46.1",
+  "stderr_bytes": [
+    0,
+    0
+  ],
+  "stderr_sha256": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "base": "cfe6a7ed4c0e967e710e0cd3be28db5c11006695",
+  "host_alias": "hail",
+  "host_name": "Hail",
+  "preflight_utc": "2026-12-11T00:05:36Z",
+  "active_search_workers": 0,
+  "persistent_read_only_dashboard_pid": 549695,
+  "available_ram_mib": 29432,
+  "available_disk_mib": 1192527,
+  "logical_cpus_available": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "python_version": "3.14.4",
+  "phase57_immutable_snapshots": [
+    {
+      "name": "p57-log2-dyadic.sqlite",
+      "size_bytes": 13586432,
+      "mode": "0o444",
+      "integrity": "ok",
+      "sha256": "84eac29ba694b804a28b8654199136c88be7df573c56218173f1474b3cf2f6f7"
+    },
+    {
+      "name": "p57-ternary-conv.sqlite",
+      "size_bytes": 17182720,
+      "mode": "0o444",
+      "integrity": "ok",
+      "sha256": "ab5233c72350a331bd4de2e83aed3f25aea1d7e8026416b9b7d0755096604397"
+    }
+  ],
+  "catalogue": {
+    "checkout_revision": "ea21382f7f3ed61f2ece213874ba5a7ee8687b8d",
+    "data_root_status": "available",
+    "databases": {
+      "ln2-grind.sqlite": 14931,
+      "log-multi.sqlite": 43264,
+      "mixed-clocks.sqlite": 800,
+      "smoke.sqlite": 24,
+      "theta-order3.sqlite": 2046
+    },
+    "frontier_entries_returned": 200,
+    "frontier_skipped_certificates": 0,
+    "frontier_unavailable_databases": [],
+    "catalogue_stdout_sha256": "fe0b9dea0c8521d072fef449365b55ce06ebc6f5f8c947a50b2fb68959146287",
+    "frontiers_stdout_sha256": "18f5b17c2782ae67baab967765d5988ec1d9e0f6b6842185c907dc29e237ed20",
+    "target_query_totals": {"BC-01": 0, "BC-04": 0, "BC-09_certified": 34191},
+    "target_query_stdout_sha256": {
+      "BC-01": "3ce7e122dbb6fca4e01c1eda8f239a915ab15df8baccde26814594f72e32a0ce",
+      "BC-04": "3ce7e122dbb6fca4e01c1eda8f239a915ab15df8baccde26814594f72e32a0ce",
+      "BC-09_certified": "cbe908a6b795af2bba813ed8adf775899252fc800c72a6d62887df3f3228429e"
+    },
+    "card": {
+      "id": "0006725d52cd363921ae9b1493bab0995ec11c1a07750cd7f20d356b64c41537",
+      "theorem_family": "GF-235",
+      "verifier_id": "aac4f3395452794cd74b3f9193b15929e1412d48c404e02da43598b0c98bd673",
+      "checker_sha256": "a2d906edcd09bfd3dea56e305feb5490620bd5578410b34596bafe717e6f8b4d",
+      "recorded_checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+      "source_revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7",
+      "status": "verified",
+      "compatible": true,
+      "result_status": "exact_identity_verified",
+      "card_stdout_sha256": "8454eca713ee2c708ec0b33035c9f905c8f7b9ff24f603dda86241382e527a4b",
+      "export_sha256": "4b46694a1c2b4aefc2b0de9152d38418bf85c4ec4bf5ea3793cae7a16fc2fdd9",
+      "replay_sha256": "3f5891586988bc480dce051274825f9d706a6b948868f9f68aab3a9f0cfc9f21"
+    }
+  }
+}

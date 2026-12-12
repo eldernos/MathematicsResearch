@@ -1,0 +1,8 @@
+{
+  "mode": "grid",
+  "bounds": {
+    "adapter": "legendre-window",
+    "fixed": {"target": "ln 2", "base": 4},
+    "axes": {"n": [8, 9, 10, 18, 26, 27, 28, 54]}
+  }
+}

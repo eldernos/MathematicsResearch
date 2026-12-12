@@ -1,0 +1,11 @@
+{
+  "sqlite_mib": 16,
+  "stages": [
+    {"mode":"compact","d":"14/125","sectors":4,"basis":"projection","frequency":56,"grid":192,"quanta":[1000,100,10,1],"lean_only":true},
+    {"mode":"compact","d":"23/200","sectors":4,"basis":"projection","frequency":64,"grid":192,"quanta":[1000,100,10,1],"lean_only":true},
+    {"mode":"compact","d":"3/25","sectors":4,"basis":"projection","frequency":72,"grid":224,"quanta":[1000,100,10,1],"lean_only":true},
+    {"mode":"compact","d":"1/8","sectors":4,"basis":"projection","frequency":80,"grid":224,"quanta":[1000,100,10,1],"lean_only":true},
+    {"mode":"compact","d":"13/100","sectors":4,"basis":"projection","frequency":88,"grid":256,"quanta":[1000,100,10,1],"lean_only":true},
+    {"mode":"compact","d":"27/200","sectors":4,"basis":"projection","frequency":96,"grid":256,"quanta":[1000,100,10,1],"lean_only":true}
+  ]
+}

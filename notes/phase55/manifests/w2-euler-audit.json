@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "claim_id": "P55-E-OpenBranches-W2",
+  "repository": {
+    "commit": "9407400e45ae9e3b33778b608d69cd4a0f5775ef",
+    "dirty": true
+  },
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "5",
+    "prlimit",
+    "--as=1073741824",
+    "--",
+    "python3",
+    "-I",
+    "-B",
+    "/home/eldernos/NormalityRuns/phase55/manifests/w2-code-v2/phase55_hail_e_w2.py",
+    "--checkout",
+    "/home/eldernos/NormalityRuns/phase55/src-9407400e",
+    "run",
+    "/home/eldernos/NormalityRuns/phase55/jobs/w2-e-v2",
+    "/home/eldernos/NormalityRuns/phase55/manifests/w2-code-v2/w2-euler-plan.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ],
+    "hardware": "Hail AMD Ryzen 7 7730U, logical CPU 5"
+  },
+  "mathematics": {
+    "assertion_tested": "The late ternary and dyadic Padé projection joins are empty. The three known positive-index witnesses pass directly.",
+    "coefficient_domain": "Integers, exact residue classes, quadratic characters",
+    "conventions": "F(a,b;k)=a*D_k+b*D_(k-1); D_(-1)=-1, D_0=1; signed moving congruence on positive stripped denominators",
+    "inputs": [
+      "Phase 54 signed Padé interpolation and rosters",
+      "Wave I exact ternary join and dyadic anchor-9 packet",
+      "Wave I anchor-7 square discriminant and later signed-product exclusions"
+    ],
+    "bounds": {
+      "ternary_exponent_period": 78093648,
+      "ternary_input_survivors_per_leaf": 307122,
+      "ternary_index_modulus": 46656,
+      "dyadic_prior_exponent_period": 591988320,
+      "dyadic_lift_factors": [
+        43,
+        173,
+        42853,
+        28189921
+      ],
+      "dyadic_combined_exponent_period": "5319891642399805578270240",
+      "maximum_lifted_classes_per_slice": 150000,
+      "sqlite_bytes": 50331648
+    },
+    "non_claims": [
+      "The certificates supply exclusions and asymptotic lower floors; they do not prove the liminf floors are attained."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-07T20:01:20Z",
+    "runtime_seconds": 309,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": null,
+      "max_cores": 1,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "notes/phase55/manifests/w2-euler-results.json",
+      "sha256": "8a60bbf973c48276c8f3c70b48e5358acb663e3c3a48bc7c5667e2a1455c9a38",
+      "kind": "result"
+    },
+    {
+      "path": "notes/phase55/manifests/w2-euler-replay.jsonl",
+      "sha256": "76a5c1cc396f597509f104f830e0c2b718f9b2389c27ca76945eb783966a9612",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    "Full exponent-domain coverage within each factored join",
+    "Positive seed preservation",
+    "Independent fixed-first ternary join on all four leaves",
+    "Exact signed rosters and even-numerator scaling reviewed",
+    "Standard and optimized replays both exit zero with byte-identical stdout and empty stderr",
+    "All before-run input hashes matched afterward"
+  ],
+  "result": "Zero late survivors on each of four ternary index leaves. The dyadic fixed projections leave six joint classes and the anchor-9 join removes all six. The anchor-7 square computation independently reproduces 14094960 exclusions modulo 28189921.",
+  "residual_risks": [
+    "Signed limit floors use the inherited Padé lattice and reduction arguments."
+  ],
+  "declared_results": [
+    "notes/phase55/manifests/w2-euler-results.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "scripts/phase55_hail_e_w2.py",
+      "sha256": "d8d23d01d560dfcb6481f10ee56f813625e5da74d281fbb5c1030ae27a9d6cf6",
+      "sha256_after": "d8d23d01d560dfcb6481f10ee56f813625e5da74d281fbb5c1030ae27a9d6cf6"
+    },
+    {
+      "path": "notes/phase55/manifests/w2-euler-plan.json",
+      "sha256": "692711c09f24ef8150df3a686e7da7c83be89fa83029eb88a41886304e2a0ff1",
+      "sha256_after": "692711c09f24ef8150df3a686e7da7c83be89fa83029eb88a41886304e2a0ff1"
+    },
+    {
+      "path": "notes/phase55/manifests/euler-open-branches-final.json",
+      "sha256": "fb450d01ad6c1c0f3bbd4d0e45c3e764f5ca23954e789bba2fa586dd3d0e5ba9",
+      "sha256_after": "fb450d01ad6c1c0f3bbd4d0e45c3e764f5ca23954e789bba2fa586dd3d0e5ba9"
+    },
+    {
+      "path": "scripts/phase55_hail_e_worker.py",
+      "sha256": "de2201e9c230c75ffddcb1818ce219bea9cec9ce0dc9ead7d1b04453d4c436b0",
+      "sha256_after": "de2201e9c230c75ffddcb1818ce219bea9cec9ce0dc9ead7d1b04453d4c436b0"
+    },
+    {
+      "path": "scripts/phase55_w1_e_sol.py",
+      "sha256": "e562dfa2c2476dde6c81ec1f8a5df4c9cd5543a021f6a2cfd20cebef108ca99c",
+      "sha256_after": "e562dfa2c2476dde6c81ec1f8a5df4c9cd5543a021f6a2cfd20cebef108ca99c"
+    },
+    {
+      "path": "scripts/phase55_hail_common.py",
+      "sha256": "b7d04db544c53c52e0899e93f55ebc00bd990a2486309bafe3db386eab33bb28",
+      "sha256_after": "b7d04db544c53c52e0899e93f55ebc00bd990a2486309bafe3db386eab33bb28"
+    },
+    {
+      "path": "scripts/phase54_w2_ex_e_sol.py",
+      "sha256": "c2e58fb83424f97bb212a37d26d97c03a3b701b8c680de534ddf91822130be6f",
+      "sha256_after": "c2e58fb83424f97bb212a37d26d97c03a3b701b8c680de534ddf91822130be6f"
+    },
+    {
+      "path": "scripts/arithmetic_engine/phase54_checkpoints.py",
+      "sha256": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b",
+      "sha256_after": "b72710cf84fd6e907469661dfa4106148d4d1f477c5a9da3402b24ab556fa25b"
+    },
+    {
+      "path": "notes/phase54/manifests/euler-w2-hail-batch.json",
+      "sha256": "c7f2d0e909b61838264649ae0b23e2b55a4c14619b7d23aac588bb802ed251ff",
+      "sha256_after": "c7f2d0e909b61838264649ae0b23e2b55a4c14619b7d23aac588bb802ed251ff"
+    }
+  ],
+  "worker_pid": 1522639,
+  "snapshot": {
+    "cursor": 46,
+    "integrity": "ok",
+    "bytes": 471040,
+    "sha256": "8aa3a1ddb469fbf90aacab666cc82ecbd8053ffc598ac408702575aa692e5348"
+  },
+  "standard_replay": {
+    "pid": 1523738,
+    "started_at": "2026-12-07T20:06:29Z",
+    "runtime_seconds": 354,
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "exit_status": 0,
+    "stdout_sha256": "76a5c1cc396f597509f104f830e0c2b718f9b2389c27ca76945eb783966a9612",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "optimized_replay": {
+    "pid": 1523739,
+    "started_at": "2026-12-07T20:06:29Z",
+    "runtime_seconds": 295,
+    "flags": [
+      "-I",
+      "-B",
+      "-O"
+    ],
+    "exit_status": 0,
+    "stdout_sha256": "76a5c1cc396f597509f104f830e0c2b718f9b2389c27ca76945eb783966a9612",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

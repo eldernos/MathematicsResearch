@@ -3,7 +3,7 @@
 **NOT SUBMITTED / NOT SENT. Cross-provider AI review is not independent human peer review.**
 
 ## Contents to send (if the owner decides to)
-* `paper.pdf` (SHA-256 `a6c398a7d0cb22f0f30cacbbdb631cabb81cd5b0cc31ffe5f866550d09d9699e`), `LEDGER.md`, `VERIFICATION.md`, `independent_check.py`.
+* `paper.pdf` (SHA-256 `6045bf5f5569044e86f9ed9c1bbc520e56535d5271cd5a0d92b1f5e07bd22250`), `LEDGER.md`, `VERIFICATION.md`, `independent_check.py`.
 * Pinned source: repository commit `20df915da5b16ba7548c9eaa8d7c7234adaefd30`; research note `notes/phase42/w1-partitions-astra.md` for the full bank proofs.
 
 ## What is formally verified (Lean 4 kernel, pinned commit)

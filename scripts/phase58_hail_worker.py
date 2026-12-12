@@ -1,0 +1,209 @@
+"""Atomic, source-bound checkpoints and offline replay for Phase 58."""
+
+import argparse
+import ast
+from contextlib import closing, contextmanager
+import fcntl
+from hashlib import sha256
+import importlib.util
+import json
+from pathlib import Path
+import sqlite3
+import sys
+from time import monotonic_ns
+
+
+ROOT = Path(__file__).resolve().parent
+BASE = "cfe6a7ed4c0e967e710e0cd3be28db5c11006695"
+JOBS = {
+    "p58-log-family-cancel": ("phase58_hail_log.py",),
+    "p58-ternary-pell": ("phase58_hail_pell.py", "phase57_w1_a1_ternary_sol.py"),
+    "p58-allradix-audit": ("phase58_hail_radix.py",),
+}
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def guard(source):
+    for node in ast.walk(ast.parse(source)):
+        check(not isinstance(node, (ast.Div, ast.Assert)), "forbidden AST operator")
+        if isinstance(node, ast.Constant):
+            check(type(node.value) in (str, bytes, int, bool, type(None)), "inexact literal")
+        name = node.id if isinstance(node, ast.Name) else (
+            node.attr if isinstance(node, ast.Attribute) else None)
+        check(name not in ("float", "complex", "eval", "exec"), "forbidden constructor")
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def canon(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def validate(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            check(type(key) is str, "non-string object key")
+            validate(child)
+    elif isinstance(value, (tuple, list)):
+        for child in value:
+            validate(child)
+    else:
+        check(type(value) in (int, str, bool, type(None)), "non-exact JSON leaf")
+
+
+def load(name):
+    path = ROOT.joinpath(name)
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@contextmanager
+def locked(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    with directory.joinpath("writer.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def connect_read(path, immutable=False):
+    return sqlite3.connect(path.resolve().as_uri() + "?mode=ro"
+                           + ("&immutable=1" if immutable else ""), uri=True)
+
+
+def open_writer(path, meta):
+    db = sqlite3.connect(path)
+    try:
+        db.execute("PRAGMA journal_mode=DELETE")
+        db.execute("PRAGMA synchronous=FULL")
+        db.execute("PRAGMA max_page_count=16384")
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("CREATE TABLE IF NOT EXISTS meta (body TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS stages (idx INTEGER PRIMARY KEY, "
+                       "name TEXT NOT NULL UNIQUE, body TEXT NOT NULL, sha TEXT NOT NULL, "
+                       "elapsed_ns INTEGER NOT NULL)")
+            if not db.execute("SELECT COUNT(*) FROM meta").fetchone()[0]:
+                db.execute("INSERT INTO meta VALUES (?)", (canon(meta),))
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def completed(db, meta):
+    check(db.execute("SELECT body FROM meta").fetchall() == [(canon(meta),)],
+          "checkpoint sources, parameters or job changed")
+    rows = db.execute("SELECT idx,name,body,sha,elapsed_ns FROM stages ORDER BY idx").fetchall()
+    check(len(rows) <= len(meta["stages"]), "stage count overflow")
+    for index, (idx, name, body, sha, elapsed) in enumerate(rows):
+        check((idx, name) == (index, meta["stages"][index]), "nonconsecutive checkpoint")
+        check(elapsed >= 0 and digest(body.encode()) == sha, "invalid row seal")
+    return rows
+
+
+def packet(meta, rows):
+    check(len(rows) == len(meta["stages"]), "incomplete checkpoint")
+    return {"meta": meta, "stages": [{"stage": name, "sha256": sha, "result": json.loads(body)}
+                                     for _, name, body, sha, _ in rows]}
+
+
+def calculate(kernel, dependency, name):
+    result = kernel.compute(name, dependency)
+    validate(result)
+    body = canon(result)
+    return body, digest(body.encode())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("job", choices=JOBS)
+    parser.add_argument("action", choices=("run", "status", "seal", "export", "replay"))
+    parser.add_argument("path", type=Path)
+    parser.add_argument("destination", type=Path, nargs="?")
+    parser.add_argument("--stages", type=int)
+    args = parser.parse_args()
+    files = ("phase58_hail_worker.py",) + JOBS[args.job]
+    sources = {}
+    for name in files:
+        raw = ROOT.joinpath(name).read_bytes()
+        try:
+            guard(raw)
+        except ValueError as error:
+            raise ValueError(f"{name}: {error}") from error
+        sources[name] = digest(raw)
+    for bad in ("x = 0.1", "x = 1j", "x = 2/3", "assert True", "float(0)", "complex(1)"):
+        try:
+            guard(bad)
+        except ValueError:
+            continue
+        raise ValueError("AST mutation survived")
+    sys.set_int_max_str_digits(0)
+    kernel = load(files[1])
+    dependency = load(files[2]) if len(files) > 2 else None
+    meta = {"format": 1, "base": BASE, "job": args.job, "sources": sources,
+            "parameters": kernel.PARAMETERS, "stages": list(kernel.STAGES)}
+    action, path = args.action, args.path
+    if action == "run":
+        check(args.stages is None or args.stages > 0, "stage limit must be positive")
+        with locked(path), closing(open_writer(path.joinpath("checkpoint.sqlite"), meta)) as db:
+            start = len(completed(db, meta))
+            stop = len(kernel.STAGES) if args.stages is None else start + args.stages
+            for idx, stage in enumerate(kernel.STAGES[start:stop], start):
+                begin = monotonic_ns()
+                body, sha = calculate(kernel, dependency, stage)
+                with db:
+                    db.execute("INSERT INTO stages VALUES (?,?,?,?,?)",
+                               (idx, stage, body, sha, monotonic_ns() - begin))
+            print(canon({"completed": len(completed(db, meta)), "total": len(kernel.STAGES)}))
+    elif action == "seal":
+        dest = args.destination
+        check(dest is not None and not dest.exists(), "seal requires a new destination")
+        temporary = dest.with_suffix(".pending")
+        with locked(path), closing(connect_read(path.joinpath("checkpoint.sqlite"))) as db:
+            packet(meta, completed(db, meta))
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            temporary.touch(exist_ok=False)
+            try:
+                with closing(sqlite3.connect(temporary)) as target:
+                    db.backup(target)
+                temporary.chmod(0o444)
+                with closing(connect_read(temporary, immutable=True)) as target:
+                    check(target.execute("PRAGMA integrity_check").fetchall() == [("ok",)],
+                          "sealed integrity check")
+                    packet(meta, completed(target, meta))
+                dest.hardlink_to(temporary)
+            finally:
+                temporary.unlink()
+        print(canon({"snapshot_sha256": digest(dest.read_bytes()), "bytes": dest.stat().st_size,
+                     "integrity": "ok", "mode": oct(dest.stat().st_mode & 0o777)}))
+    elif action in ("status", "export"):
+        with closing(connect_read(path, immutable=action == "export")) as db:
+            rows = completed(db, meta)
+        if action == "export":
+            print(json.dumps(packet(meta, rows), sort_keys=True, indent=2))
+        else:
+            print(canon({"completed": len(rows), "total": len(kernel.STAGES),
+                         "stage_ns": {name: ns for _, name, _, _, ns in rows}}))
+    else:
+        supplied = json.loads(path.read_bytes())
+        check(supplied.get("meta") == meta, "packet sources or parameters differ")
+        rows = []
+        for idx, stage in enumerate(kernel.STAGES):
+            body, sha = calculate(kernel, dependency, stage)
+            rows.append((idx, stage, body, sha, 0))
+        expected = packet(meta, rows)
+        check(canon(supplied) == canon(expected), "recomputed stage mismatch")
+        print(canon({"job": args.job, "stages": len(rows), "status": "verified",
+                     "canonical_packet_sha256": digest(canon(expected).encode())}))
+
+
+if __name__ == "__main__":
+    main()

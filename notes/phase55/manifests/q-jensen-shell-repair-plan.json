@@ -1,0 +1,7 @@
+{
+  "dictionary": "phase55-jensen-v1",
+  "stages": [
+    {"d": "341/2000", "shells": 16, "discovery_mesh": 192, "replay_mesh": 1024, "frequency_limit": 80, "max_depth": 8, "lp_limit": 400, "split_options": 5},
+    {"d": "171/1000", "shells": 32, "discovery_mesh": 384, "replay_mesh": 3072, "frequency_limit": 96, "max_depth": 8, "lp_limit": 500, "split_options": 8}
+  ]
+}

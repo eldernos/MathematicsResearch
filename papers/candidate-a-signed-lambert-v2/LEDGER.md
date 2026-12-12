@@ -33,7 +33,7 @@ The v1.0 theorems A–C and the descent Table 2 stages 1–5 are unchanged. The 
 
 ## Theorem B — binary thresholds (GF-188, GF-209, GF-224) and open-stretch ceilings (GF-274)
 
-**(a), (b) `k ≥ 16` ordinary, `k ≥ 15` squarefree.** Lean-supported paper proof; Finite certificate. Signed-floor carry conservation, canonical-NAF tail range and exact two-state block floors are kernel-verified; the passage to the infinite series (arrival-set densities, Poisson–Dirichlet limit, Halász-type phase equidistribution) is a written proof. Exact rational enclosures: `k=16`: `f_0^- ≥ 0.500169014`, one-frequency in `[0.197430484, 0.499830986]`; squarefree `k=15`: `[0.203417518, 0.498229146]`; for `k ≥ 30`, `f_0^- ≥ 0.525609441` (ordinary) and `0.533806333` (squarefree).
+**(a), (b) `k ≥ 16` ordinary, `k ≥ 15` squarefree.** Lean-supported paper proof; Finite certificate. Signed-floor carry conservation, canonical-NAF tail range and exact two-state block floors are kernel-verified; the passage to the infinite series (arrival-set densities, Poisson–Dirichlet limit, and the selector inequalities S1, S2 of §5 fed by the Phase 37, 39, 40 and 42 notes) is a written proof; the binary thresholds need no radix phase law, hence no Halász or Granville–Soundararajan input. The manuscript now carries the Phase 36 Prop. 2.3 factorial-moment interface (Prop. `moments`), a per-stage script table (Table `scripts`) and the uniform `k ≥ 30` tail argument. Exact rational enclosures: `k=16`: `f_0^- ≥ 0.500169014`, one-frequency in `[0.197430484, 0.499830986]`; squarefree `k=15`: `[0.203417518, 0.498229146]`; for `k ≥ 30`, `f_0^- ≥ 0.525609441` (ordinary) and `0.533806333` (squarefree).
 
 - **Prop. 3.1 (digit identity).** `d_j = p_j − m_j + C_j − 2C_{j−1}`. Kernel: `SignedBorrowClosure.floor_sub_bounds` (L25), `signed_digit_succ` (L91), `signed_prefix_conservation` (L122).
 - **Descent table (Table 2).** Stage 1 GF-176 `78/76`; stage 2 GF-188 `20/19`; stage 3 GF-209 `17/15`; stages 4–5 GF-224, GF-231 `16/15`; **stage 6 GF-274 ceilings only**.
@@ -74,7 +74,7 @@ The v1.0 theorems A–C and the descent Table 2 stages 1–5 are unchanged. The 
 
 ## Lean declaration inventory
 
-`NormalityChecker/` at `20df915` is identical to `b4c8865` except for the new file `NormalityChecker/ArithmeticOptimization.lean` (checked with `git diff --stat b4c8865 20df915 -- NormalityChecker`); the 23 declarations cited by v1.0 are present at the line numbers above (checked by grep in this task). The five new declarations are in the table below. Axioms: `propext`, `Classical.choice`, `Quot.sound` only (Phase 42 receipt). **No Lean statement covers the infinite series.**
+`NormalityChecker/` at `20df915` is identical to `b4c8865` except for the new file `NormalityChecker/ArithmeticOptimization.lean` (checked with `git diff --stat b4c8865 20df915 -- NormalityChecker`); the 23 declarations cited by v1.0 are present at the line numbers above (checked by grep in this task). The five new declarations are in the table below. Axioms: `propext`, `Classical.choice`, `Quot.sound` only (Phase 42 receipt). The full-series Lean claims are Theorem C(d); every other infinite-series transfer in this paper is a paper proof.
 
 | Declaration | Line | Statement (informal) | Used for |
 |---|---|---|---|
@@ -88,7 +88,7 @@ The v1.0 inventory (23 declarations in `SignedLambertAsymmetry`, `SignedBorrowCl
 
 ## Granville–Soundararajan provenance (gate)
 
-The only place where the results of this paper rely on Granville–Soundararajan (arXiv math/9911246; Canad. J. Math. 55 (2003), no. 6, 1191–1230; doi 10.4153/CJM-2003-047-0) is the quantitative *least-bit phase law*. The preprint has a single arXiv version, dated 12 November 1999. The publication record was confirmed on 3 December 2026. The statement of Corollary 1 was read in the arXiv text; **the journal version's statement, numbering and constants were not read, so the dependence stays conditional on that check.** The use-by-use classification is the manuscript's Table (§11):
+The only place where the results of this paper rely on Granville–Soundararajan (arXiv math/9911246; Canad. J. Math. 55 (2003), no. 6, 1191–1230; doi 10.4153/CJM-2003-047-0) is the quantitative *least-bit phase law*. The preprint has a single arXiv version, dated 12 November 1999. The publication record was confirmed on 3 December 2026. Corollary 1 of the journal version (printed p. 1193) was read in the Phase 44 cross-provider AI review: general multiplicative case, main term a bounded absolute Euler-product factor times `(M+4/7)e^{γ−M}`, error `O(T^{-1}+(log log x)/log x)`, minimum defining `M` over `|y| ≤ 2T`. The manuscript (§11) now derives the least-bit phase law from it, with divergence of the Halász distance. **This is an AI reading, not independent human review; the gate is downgraded from "journal version unread" to "no human check of the journal text".** The use-by-use classification is the manuscript's Table (§11):
 
 | Result | Uses GS Cor. 1? |
 |---|---|
@@ -120,7 +120,7 @@ The written argument uses only the conclusion that the mean value of each of fin
 |---|---|---|
 | Mertens estimates | arrival intensities, one-third law, Stage 6 and coupled counting | External input (classical) |
 | Halász, Acta Math. Acad. Sci. Hungar. 1968 | phase equidistribution, base-16 and `5 ≤ ℓ ≤ 7` | External input |
-| Granville–Soundararajan, Canad. J. Math. 55 (2003) 1191–1230 (arXiv math/9911246 v1), Cor. 1 | quantitative least-bit phase law (Thm C(a)–(c), Thm D(a)–(c), the comparison constant in Thm D(d)); **not** used for the `200/(411k)` companion bound, the matching count, the clamped ceilings or the collective saving | External input; arXiv text read, **journal version not read** (conditional gate) |
+| Granville–Soundararajan, Canad. J. Math. 55 (2003) 1191–1230 (arXiv math/9911246 v1), Cor. 1 | quantitative least-bit phase law (Thm C(a) at `4 ≤ ℓ ≤ 7`, Thm D(a)–(c), the comparison constant in Thm D(d)); **not** used for the `200/(411k)` companion bound, the matching count, the clamped ceilings or the collective saving | External input; arXiv text and journal Cor. 1 (p. 1193) read by the Phase 44 AI review (**not human review**) |
 | Billingsley 1972 | Poisson–Dirichlet limit | External input |
 | Reitwiesner 1960 | NAF minimality | External input (also kernel-verified in the project) |
 
@@ -128,7 +128,7 @@ The written argument uses only the conclusion that the mean value of each of fin
 
 - **U1 — no human review.** All proofs have been read only by language models. Phase 42 additions were reviewed by models from other providers than their authors (R5, R7, R8); this is not independent human peer review.
 - **U2 — the v2.0 text** has been written and checked by the writing agent against the registry and notes, without a separate reviewer.
-- **U3 — GS journal version unread** (see above). Gate G2 in the readiness file.
+- **U3 — GS journal statement checked only by AI review** (Phase 44; see above). Gate G2 in the readiness file.
 - **U4 — registry/ledger naming of the GS step.** The registry entries for GF-224 and GF-231 name only Halász 1968; the project note for GF-252 names Cor. 1 explicitly. The manuscript treats the quantitative form as the input wherever the phase law is used.
 - **U5 — ceilings not tight.** The Stage 6 ceilings are valid but slightly weaker than the reviewer's direct recomputation; no strict descent below 1/2.
 - **U6 — the large certificates** (octal circulation with 38 states and 77 edges at 2,000,000 digits; period-three margin; Stage 6 enclosures; coupled-recoding sieve certificates) were produced by project scripts in earlier phases and were **not re-run** in this task. `checks/replay_certificates.py` replays only the small finite identities and compares the quoted ceilings and savings as exact rationals.

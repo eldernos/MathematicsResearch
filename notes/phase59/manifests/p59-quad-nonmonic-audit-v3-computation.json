@@ -1,0 +1,150 @@
+{
+  "checks": [
+    "Residue and multiplication carry state exhaustion with witnesses",
+    "Common monic trace and signed conjugate check",
+    "Direct convolution at sentinels and BA-271 long zero stretches",
+    "Source-bound snapshot integrity and both optimization modes"
+  ],
+  "claim_id": "p59-quad-nonmonic-audit",
+  "command": "ssh hail; cd ~/NormalityRuns/phase59; nice -n 10 taskset -c 8 prlimit --as=1073741824 --fsize=134217728 --cpu=145 -- timeout --kill-after=5s 150s python3 -I -B manifests/phase59_hail_worker.py p59-quad-nonmonic-audit run jobs/p59-quad-nonmonic-audit-v3. See search-runs.md for the exact split, resume, seal, export and replay commands.",
+  "declared_results": [
+    "notes/phase59/manifests/p59-quad-nonmonic-audit-v3-results.json"
+  ],
+  "environment": {
+    "hardware": "Hail, AMD Ryzen 7 7730U, one logical CPU per invocation",
+    "software": [
+      {
+        "name": "Linux x86_64",
+        "version": "7.0.0-43-generic"
+      },
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      },
+      {
+        "name": "SQLite",
+        "version": "3.46.1"
+      }
+    ]
+  },
+  "evidence": "Finite certificate",
+  "execution_artifacts": [
+    "scripts/phase59_hail_radix.py",
+    "scripts/phase59_hail_worker.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "scripts/phase59_hail_radix.py",
+      "sha256": "069157e1bcfac9ce4b12127caec404fab05b8333e6e8495584f50a987e2ebf49",
+      "sha256_after": "069157e1bcfac9ce4b12127caec404fab05b8333e6e8495584f50a987e2ebf49"
+    },
+    {
+      "path": "scripts/phase59_hail_worker.py",
+      "sha256": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b",
+      "sha256_after": "4bfce064cf69639f71fe79254b0be6b88d6cdc53ef10f2aa32861cd7ce60e69b"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Exact universal multiplier-weight minima in the tested family, paid-prefix paired inequality, and signed carry zeros.",
+    "bounds": {
+      "bases": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        10
+      ],
+      "bounded_multiplier_scan": 4096,
+      "carry_depth": 8192,
+      "control_exponents": [
+        5,
+        20,
+        100,
+        500
+      ],
+      "leading_coefficients": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        25,
+        27,
+        35,
+        49,
+        63
+      ],
+      "transfer_depth": 256
+    },
+    "coefficient_domain": "Exact integers and rational fractions.",
+    "conventions": "Integer floors including negative roots; signed monic carry initialized at minus the constant term.",
+    "inputs": [
+      "transfer:2",
+      "transfer:3",
+      "transfer:4",
+      "transfer:5",
+      "transfer:8",
+      "transfer:10",
+      "carry:2",
+      "carry:3",
+      "carry:4",
+      "carry:5",
+      "carry:8",
+      "carry:10"
+    ],
+    "non_claims": [
+      "Finite fixed-root zero counts give no power-scale estimate of the tail.",
+      "Universal weight minima do not establish quadratic-specific optimal constants."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "notes/phase59/manifests/p59-quad-nonmonic-audit-v3-results.json",
+      "sha256": "3cf33f546d83bc0527b39e20e8d100f0edad67d0e460c740ebd9ef0dd5e314e9"
+    },
+    {
+      "kind": "log",
+      "path": "notes/phase59/manifests/p59-quad-nonmonic-audit-v3-audit.json",
+      "sha256": "e550b65714cb56af911938dcac30fa77f4366995c3bd46722e1b9a40e76d1004"
+    }
+  ],
+  "randomness": {
+    "generator": "",
+    "seed": null,
+    "used": false
+  },
+  "repository": {
+    "commit": "2a5b64e0506d4ee2f386bba8f797b2d068c5f722",
+    "dirty": true
+  },
+  "residual_risks": [
+    "Finite fixed-root zero counts give no power-scale estimate of the tail.",
+    "Universal weight minima do not establish quadratic-specific optimal constants."
+  ],
+  "result": "Implementation and finite assertions verified in the stated range.",
+  "run": {
+    "compute_nanoseconds": 4532524892,
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": 145,
+      "max_cores": 1,
+      "max_threads": null,
+      "memory_bytes": 1073741824
+    },
+    "runtime_measurement": "Checkpoint birth to final resume heartbeat file mtime, rounded up; excludes seal and replays.",
+    "runtime_seconds": 6,
+    "started_at": "2026-12-11T09:25:52.705978268Z",
+    "status": "completed",
+    "terminal_heartbeat_mtime": "2026-12-11T09:25:58.059104522Z"
+  },
+  "schema_version": 2
+}

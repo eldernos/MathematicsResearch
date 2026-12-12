@@ -7,8 +7,11 @@ from math import gcd, isqrt, lcm, prod
 
 import representation_synthesis as toolbox
 
+from .log_nullspace import target_enclosure
+
 from .discovery import (
-    PHASE42_SCOPE, bbp_polylog, candidate, euler_poly_operator_classify, increment_doubling,
+    PHASE42_SCOPE, PHASE44_ADAPTERS, PHASE45_ADAPTERS, PHASE46_ADAPTERS, bbp_polylog, candidate,
+    euler_poly_operator_classify, increment_doubling,
     legendre_window, ln2_transition_menu, ln2_twelve_node_endpoint, mixed_degree_word_law,
     phase42_result, phi_undilated_order_test, stern_clock,
 )
@@ -94,6 +97,19 @@ CAPABILITIES.update({action: {"finite_arithmetic": True, "check": scope,
                      for action, scope in PHASE42_SCOPE.items()})
 CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target, "asymptotic": asymptotic}
                      for action, (_, target, asymptotic) in PHASE43_ADAPTERS.items()})
+CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target,
+                             "asymptotic": "Paper proof instances" if action in {
+                                 "arithmetic-balance-certificate", "polynomial-phase-order", "divisibility-chain-reflection",
+                                 "gould-discrepancy", "kempner-multiradix-order", "theta-prime-power-core"} else None}
+                     for action, (_, target) in PHASE44_ADAPTERS.items()})
+CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target,
+                             "asymptotic": "Paper proof instances with checked hypotheses" if action in {
+                                 "phase45-polynomial-order", "phase45-lambert-chain", "phase45-stoneham",
+                                 "phase45-factorial"} else None}
+                     for action, (_, target) in PHASE45_ADAPTERS.items()})
+CAPABILITIES.update({action: {"finite_arithmetic": True, "targets": target,
+                             "asymptotic": "Paper proof or Conditional where specified"}
+                     for action, (_, target) in PHASE46_ADAPTERS.items()})
 
 
 class Rejected(ValueError):
@@ -235,7 +251,7 @@ def log_check(spec):
     prefix = result["prefix"]
     # Refine the finite signed remainder using an independent target enclosure.
     if target:
-        target_lo, target_hi = toolbox.target_enclosure(target, 128)
+        target_lo, target_hi = target_enclosure(tuple(sorted(target.items())), 128)
         lo, hi = max(lo, target_lo - prefix), min(hi, target_hi - prefix)
     absolute_lo = min(abs(lo), abs(hi)) if lo * hi > 0 else F(0)
     absolute_hi = max(abs(lo), abs(hi))
@@ -792,6 +808,9 @@ def gaussian_log(spec):
 CHECKERS = {
     **{action: partial(phase42_result, action) for action in PHASE42_SCOPE},
     **{action: checker for action, (checker, _, _) in PHASE43_ADAPTERS.items()},
+    **{action: checker for action, (checker, _) in PHASE44_ADAPTERS.items()},
+    **{action: checker for action, (checker, _) in PHASE45_ADAPTERS.items()},
+    **{action: checker for action, (checker, _) in PHASE46_ADAPTERS.items()},
     LOG: log_check, DIGITS: digit_check, GAUSSIAN: gaussian_check, QUADRATIC: quadratic_check,
     "log-identity": log_identity_check, "log-chamber": log_chamber, "stern-clock": stern_clock,
     "bbp-polylog": bbp_polylog, "quadratic-log": quadratic_log, "gaussian-log": gaussian_log,

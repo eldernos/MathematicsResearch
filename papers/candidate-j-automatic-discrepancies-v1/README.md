@@ -25,7 +25,7 @@ The proof is a **finite-depth extremal-endpoint principle** (Theorem A): for a u
 | # | File | Content |
 |---|---|---|
 | 1 | [paper.tex](paper.tex) | manuscript source |
-| 2 | [paper.pdf](paper.pdf) | compiled on Hail (`pdflatex`, `bibtex`, `pdflatex` ×2), 18 pages, 0 undefined references |
+| 2 | [paper.pdf](paper.pdf) | compiled on Hail (`pdflatex`, `bibtex`, `pdflatex` ×2), 19 pages, 0 undefined references |
 | 3 | [references.bib](references.bib) | bibliography; uncertain bibliographic details are flagged in the ledger |
 | 4 | [LEDGER.md](LEDGER.md) | claim-by-claim evidence ledger, dependency map, R6 repair table, unresolved issues |
 | 5 | [VERIFICATION.md](VERIFICATION.md) | reproduction commands, certificate runs, review status, repository gates |

@@ -1,0 +1,74 @@
+{
+  "complete": {
+    "completed": 6,
+    "stage_ns": {
+      "2187": 6697247280,
+      "243": 104556817,
+      "27": 12773203,
+      "729": 578984751,
+      "81": 40112736,
+      "9": 11401534
+    },
+    "stage_sha256": {
+      "2187": "3758bcd11106102b08abf33409bad568ba2e2778838264f4701b29b1ca69824e",
+      "243": "5bd976b6ed34cf53f3362dc5e5d817d601b0dc880fb59947832fea33026ea536",
+      "27": "992a350ab614813ce67255f7ea9e417886ee12486d9ba2b014772e50424c7b0c",
+      "729": "497895efd5499eb66e371dae74ec4f009b68f8a54bdbc335bcd90fd502bae8db",
+      "81": "b46fe1b353febc7fd2b0d01b4a8c50660370819c88202e10f52006d832d8a306",
+      "9": "ad10cc3530f12faacf886562b405098b2cef6d23c2147e4407d9e251defdc815"
+    },
+    "total": 6
+  },
+  "cpu": 6,
+  "evidence": "Finite certificate",
+  "heartbeat_sha256": {
+    "resume": "e3f655a0f1156cc6446f6cd0a6182d93bbec4b4e3a23e2a7cdf66d371cc999f0",
+    "split": "e9cb9359f9d3ab76de7c7658080855a742dc701539dec338381058b5d0e4d31e"
+  },
+  "job": "p60-ln2-same-rows",
+  "packet_sha256": "0630a959f74fb9d3bfb6fa3ad6277faaae5bb6244a00bc792475e6c3b8fa84b0",
+  "python": "3.14.4",
+  "replay": {
+    "canonical_packet_sha256": "e72866dff7830d4ad1d13d825148bfadc0f539ba9980fd2a271167d763732bfc",
+    "job": "p60-ln2-same-rows",
+    "stages": 6,
+    "status": "verified"
+  },
+  "resource_caps": {
+    "address_space_bytes": 1073741824,
+    "cpu_s": 145,
+    "file_bytes": 134217728,
+    "kill_grace_s": 5,
+    "nice": 10,
+    "wall_s": 150
+  },
+  "seal": {
+    "bytes": 1265664,
+    "integrity": "ok",
+    "mode": "0o444",
+    "snapshot_sha256": "775e23e8b4bd4680dce6ab2b1a2a829f69f644949adb0c31f7e655a91b57f498"
+  },
+  "slot": "p60-ln2-same-rows-v3",
+  "split": {
+    "completed": 2,
+    "stage_ns": {
+      "27": 12773203,
+      "9": 11401534
+    },
+    "stage_sha256": {
+      "27": "992a350ab614813ce67255f7ea9e417886ee12486d9ba2b014772e50424c7b0c",
+      "9": "ad10cc3530f12faacf886562b405098b2cef6d23c2147e4407d9e251defdc815"
+    },
+    "total": 6
+  },
+  "sqlite": "3.46.1",
+  "stderr_sha256": {
+    "opt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plain": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout_sha256": {
+    "opt": "864b73d3df847c8889300a2e03daf7934dd298c8c6245d7e04a9a51d26d68463",
+    "plain": "864b73d3df847c8889300a2e03daf7934dd298c8c6245d7e04a9a51d26d68463"
+  },
+  "unchanged_on_resume": true
+}

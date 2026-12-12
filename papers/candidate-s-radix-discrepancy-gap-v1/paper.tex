@@ -1,0 +1,735 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\orb}[1]{\{b^{#1}x\}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\Smooth}{\mathsf{S}}
+\newcommand{\Radix}{\mathsf{A}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\input{byline.tex}
+\hypersetup{
+  pdftitle={A sharp lower bound for the gap from maximal discrepancy of radix orbits, with applications to \unichar{960} and log 2},
+  pdfsubject={Diophantine approximation and extreme interval discrepancy}
+}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries A sharp lower bound for the gap\\
+  from maximal discrepancy of radix orbits,\\
+  with applications to \(\pi\) and \(\log 2\)\par}
+  \vspace{0.6em}
+  \makebyline{1.0}{11 December 2026}
+\end{center}
+
+\begin{abstract}
+Let \(D_N(x;b)\) be the extreme interval discrepancy of the first \(N\)
+fractional parts of \(b^n x\), starting at \(n=0\). We prove that if \(x\)
+has smooth-denominator approximation exponent one for every fixed finite
+prime support, then \(R_N(x;b)=N(1-D_N(x;b))/(\log N)^2\) tends to infinity
+in every integer base \(b\ge2\). This implication is kernel-verified
+without external approximation inputs. Closed Lean compositions apply it
+to \(\pi\), \(\log 2\), and their rational-affine families in every
+integer base, using the unrefereed AI-assisted December 2026 preprints of
+Yin-Kai Yu and Shawn Krisman. For each positive nondecreasing divergent
+\(G\), a kernel-verified existence theorem gives a transcendental
+smooth-bound witness of ordinary exponent at most two with
+\(D_N\to1\) and \(R_N=o(G(N))\) along all prefixes in bases \(2\) and \(16\).
+A paper proof gives the same prefix limits in every power-of-two base
+simultaneously and the full two-sided finite-prime Ridout inequalities
+for almost every draw from a sparse product measure. Both sharpness
+results give \(R_N\to\infty\) in every integer base.
+\end{abstract}
+
+\section{Statements}
+For integer \(b\ge2\) and \(N\ge1\), define the extreme interval discrepancy by
+\[
+ D_N(x;b)=\sup_{0\le a<c\le1}
+ \left|\frac{\#\{0\le n<N:\orb n\in[a,c)\}}{N}-(c-a)\right|.
+\]
+For \(N\ge2\) write \(R_N(x;b)=N(1-D_N(x;b))/(\log N)^2\), with natural
+logarithms. Write \(\Radix_b(z)\) if for each \(\varepsilon>0\) there exist
+\(c_0>0\) and \(p_0\ge0\) such that for all integers \(p\ge p_0\) and
+\(M\in\mathbb Z\),
+\begin{equation}\label{eq:radix}
+ |z-M/b^p|\ge c_0 b^{-(1+\varepsilon)p}.
+\end{equation}
+Write \(\Smooth(x)\) if, for each finite prime set \(S\) and each
+\(\varepsilon>0\), the inequality \(|x-P/q|>q^{-1-\varepsilon}\)
+holds for all \(P\in\mathbb Z\) and all sufficiently large positive
+integers \(q\) with prime factors in \(S\). Both conditions use the
+displayed denominator, even for unreduced fractions.
+
+For an irrational \(x\), write \(\mu(x)\) for the ordinary irrationality
+exponent, the supremum of \(\nu\) for which \(|x-p/q|<q^{-\nu}\) holds
+at unbounded positive denominators. Write \(\mu_b(x)\) for its restriction
+to denominators \(b^j\). For a finite prime set \(S\) and a positive
+integer \(m\), let \(s_S(m)=\prod_{\ell\in S}\ell^{v_\ell(m)}\), where
+\(v_\ell\) is the prime valuation and \(s_\varnothing(m)=1\).
+
+\begin{theorem}[All-radix lower bound]\label{thm:bridge}
+Fix an integer \(b\ge2\). If \(\Radix_b((b-1)x)\) holds, then
+\(R_N(x;b)\to+\infty\). In particular, \(\Smooth(x)\) suffices in
+every integer base, both for \(x\) and for each \(u x+v\) with
+\(u,v\in\mathbb Q\) and \(u\ne0\).
+\end{theorem}
+\noindent\emph{Kernel-verified.} See Section~\ref{sec:status} for the
+declarations. The theorem is an unconditional implication.
+
+\begin{theorem}[Applications to \(\pi\) and \(\log 2\)]\label{thm:constants}
+For \(x=u\pi+v\) or \(x=u\log s+v\), where \(u,v\in\mathbb Q\),
+\(u\ne0\), and \(s\in\mathbb Q_{>0}\setminus\{1\}\), one has
+\(R_N(x;b)\to+\infty\) in every integer base \(b\ge2\).
+\end{theorem}
+\noindent\emph{Kernel-verified with External input.} Theorem 1.2 of Yu
+\cite{yu-base} supplies \(\Smooth(\pi)\). Theorem 1.2 of Krisman
+\cite{krisman-base} supplies \(\Smooth(u\log s+v)\). Both are unrefereed
+AI-assisted December 2026 preprints. The composed Lean statements have
+no remaining approximation hypothesis. Their proof terms import the
+pinned upstream declarations in Section~\ref{sec:status}.
+
+\begin{theorem}[Denominator-form sharpness]\label{thm:sharp}
+For every positive nondecreasing \(G\) on the positive integers with
+\(G(N)\to\infty\), there is a transcendental real \(y\) satisfying
+\(\Smooth(y)\) and, for each \(\varepsilon>0\), the bound
+\[
+ |y-p/q|>q^{-2-\varepsilon}
+ \quad\text{for all sufficiently large \(q\) and all \(p\in\mathbb Z\)}.
+\]
+For this \(y\), \(R_N(y;b)\to+\infty\) for every integer \(b\ge2\).
+In bases \(2\) and \(16\), along all prefixes,
+\[
+ D_N(y;b)\longrightarrow1,\qquad R_N(y;b)=o(G(N)).
+\]
+\end{theorem}
+\noindent\emph{Kernel-verified.} The all-base divergence follows from
+\(\Smooth(y)\) by Theorem~\ref{thm:bridge}. The displayed ordinary
+bound is the predicate \texttt{ordinaryIrrationalityExponentTwo}
+and gives \(\mu(y)\le2\). Dirichlet's theorem gives the matching lower
+bound for the irrational witness, so \(\mu(y)=2\).
+
+\begin{theorem}[Two-sided finite-prime sharpness]\label{thm:ridout}
+For every \(G\) as in Theorem~\ref{thm:sharp}, almost every draw \(y_G\)
+from the sparse middle-half-cell product measure of
+Section~\ref{sec:sparse} is transcendental and satisfies the following.
+For every pair \(P,D\) of finite prime sets and every \(\varepsilon>0\),
+there is \(q_0=q_0(y_G,P,D,\varepsilon)\ge1\) such that
+\begin{equation}\label{eq:ridout}
+ |y_G-p/q|>s_P(|p|)s_D(q)\,q^{-2-\varepsilon}
+ \quad(q\ge q_0,\ p\in\mathbb Z\setminus\{0\}).
+\end{equation}
+The prime sets may overlap and the presentations \(p/q\) may be
+unreduced. On the same draw, \(R_N(y_G;b)\to+\infty\) for every
+integer \(b\ge2\), and for every fixed \(k\ge1\) the full prefix sequence
+satisfies \(D_N(y_G;2^k)\to1\) and \(R_N(y_G;2^k)=o(G(N))\).
+\end{theorem}
+\noindent\emph{Paper proof.} Equation \eqref{eq:ridout} gives
+\(\mu(y_G)=2\) by its empty-set case and Dirichlet's theorem.
+
+\section{From near-fixed tails to disjoint blocks}\label{sec:packing}
+The packing argument is from the Phase 56 result GF-501 (7 December
+2026, commit \texttt{b7123b7}) \cite{phase56}. The approximation transfer
+and applications are from Phase 60 \cite{phase60}.
+Set \(z=(b-1)x\), \(\sigma=1/(b+1)\) and \(y_j=\orb j\).
+Write \(\dist{w}\) for the distance from \(w\) to the nearest integer.
+Call \(j\) a hit when \(\dist{b^jz}\ge\sigma\). This is a threshold
+on the circular distance between \(y_j\) and \(y_{j+1}\), since
+\[
+ y_{j+1}-y_j\equiv(b-1)y_j\equiv b^jz\pmod{\mathbb Z}.
+\]
+
+\paragraph{A quiet interval.}
+Suppose all indices \(p,\ldots,t\), where \(0\le p\le t\), are nonhits.
+There is a unique nearest integer \(m_j\) to \(b^jz\) at each index,
+with error \(e_j=b^jz-m_j\) satisfying \(|e_j|<\sigma\le1/3\).
+For \(p\le j<t\), the integer \(m_{j+1}-b m_j=b e_j-e_{j+1}\)
+has absolute value less than \((b+1)\sigma=1\). It vanishes, so
+\(m_t=b^{t-p}m_p\). Thus for \(M=m_p\),
+\begin{equation}\label{eq:quiet}
+ |z-M/b^p|=b^{-t}|e_t|<\sigma b^{-t}.
+\end{equation}
+This includes \(b=2\), the denominator \(1\) at \(p=0\), and
+\(t=p\) with no internal edge. The errors and \(M\) may have either
+sign, and \(M\) may be zero or share factors with \(b^p\).
+Equality at \(\sigma\) is a hit. Indeed \(z=\sigma\) gives errors
+\(\sigma,-\sigma\) at \(0,1\), with nearest integers \(0,1\), so
+including both equalities in a quiet interval would break the recurrence.
+
+\paragraph{Waiting from every start.}
+Fix \(\varepsilon>0\) and put \(\lambda=1+\varepsilon\). Choose
+\(H\in\mathbb Z_{\ge0}\) with \(\sigma b^{-H}\le c_0\) in
+\eqref{eq:radix}, taking \(p_0\) to be an integer. For \(p\ge p_0\),
+the interval \([p,\lceil\lambda p\rceil+H]\) contains a hit.
+Otherwise \eqref{eq:quiet} gives an error strictly below
+\(\sigma b^{-\lceil\lambda p\rceil-H}\le c_0 b^{-\lambda p}\).
+For each \(p<p_0\), the hit obtained by starting at \(p_0\) is
+also at or after \(p\). Hence with \(C=\lceil\lambda p_0\rceil+H+1\)
+we have, for every integer \(p\ge0\),
+\begin{equation}\label{eq:wait}
+ \text{there is a hit \(t\) with}\qquad p\le t\le\lambda p+C.
+\end{equation}
+
+\paragraph{Packing.}
+View \([0,1)\) as a circle with half-open arcs \(I\) of length \(\ell\).
+Let \(M(I)\) count the indices \(j<N\) outside \(I\), with multiplicity.
+A wrapping arc is the complement of a half-open interval, with
+opposite signed excess. Thus the supremum of signed excess over
+all arcs equals the original absolute discrepancy, or equivalently
+\begin{equation}\label{eq:cost}
+ N(1-D_N(x;b))=\inf_I\bigl(N\ell+M(I)\bigr).
+\end{equation}
+If no consecutive pair of sampled tails lies in \(I\), every one of
+the \(N-1\) adjacent pairs meets the outside, so \(2M(I)\ge N-1\).
+Otherwise take a pair \(y_m,y_{m+1}\) in \(I\).
+Points in the same arc have circular distance strictly less than
+\(\ell\), since their representatives relative to its left endpoint
+lie in \([0,\ell)\).
+The circle triangle inequality and \(\dist{k w}\le k\dist{w}\)
+for integer \(k\ge1\) give, whenever \(y_j\in I\),
+\[
+ \dist{b^jz}
+ \le\dist{y_{m+1}-y_m}+(b-1)\dist{y_j-y_m}<b\ell .
+\]
+The multiplication inequality follows by multiplying a nearest integer.
+For a hit \(t\ge K-1\), with \(K\ge1\), it also gives
+\(\dist{b^{t-r}z}\ge \sigma b^{-r}\) for \(0\le r<K\).
+Every row \(t-K+1,\ldots,t\) is therefore outside \(I\) if
+\(\ell\le L_K=\sigma b^{-(K+1)}\). This choice implies
+\(b\ell\le\sigma b^{-K}<\sigma b^{-(K-1)}\), even at \(\ell=L_K\).
+
+Start \eqref{eq:wait} at \(K\) and then at \(K\) beyond each
+selected hit. Writing \(t_0=0\) and denoting the selected hits by
+\(t_1,t_2,\ldots\), we have \(t_i\ge t_{i-1}+K\) and
+\(t_i\le\lambda t_{i-1}+\lambda K+C\). With
+\(B_K=(\lambda K+C)/(\lambda-1)\), induction gives
+\(t_i\le B_K(\lambda^i-1)\). If \(B_K\lambda^J<N-1\), the first
+\(J\) predecessor blocks are disjoint and lie within the sampled
+indices. An arc longer than \(L_K\) pays \(NL_K\) in length.
+Shorter arcs pay either \((N-1)/2\) by the adjacent-pair test or
+\(KJ\) by the blocks. By \eqref{eq:cost},
+\begin{equation}\label{eq:packing}
+ N(1-D_N(x;b))\ \ge\ \min\{NL_K,(N-1)/2,KJ\}.
+\end{equation}
+
+\paragraph{The two logarithmic factors.}
+Keep \(\lambda>1\) and \(C\) fixed. Set \(X=\log N\) and, for all
+sufficiently large \(N\), take
+\[
+ K=\left\lfloor\log_b(\sigma N/X^3)\right\rfloor-1,
+ \qquad J=\left\lceil\log_\lambda((N-1)/B_K)\right\rceil-1 .
+\]
+Both are positive integers eventually. We have \(NL_K\ge X^3\)
+and \(B_K\lambda^J<N-1\), including when the logarithm defining
+\(J\) is integral. Resolving an arc of length on the scale \(X^3/N\)
+permits a block length \(K\) with \(K/X\to1/\log b\).
+The geometric growth of the waiting bounds gives the second
+factor, \(J/X\to1/\log\lambda\), since \(B_K\) has order \(X\).
+The other two terms of \eqref{eq:packing}, after division by \(X^2\),
+tend to infinity. Thus a fixed-slope wait gives
+\begin{equation}\label{eq:fixed}
+ \liminf_{N\to\infty}R_N(x;b)\ge\frac{1}{\log b\,\log\lambda}.
+\end{equation}
+For any fixed target, take \(\lambda=1+\varepsilon\) sufficiently
+close to \(1\) that this coefficient exceeds the target, then
+take \(N\) large for that choice. This proves divergence from
+\(\Radix_b((b-1)x)\).
+
+\paragraph{Signed rational-affine clearing.}
+Suppose \(\Smooth(\xi)\) holds and \(x=u\xi+v\), where \(u,v\)
+are rational and \(u\ne0\). Take a common denominator \(d>0\)
+and write \((b-1)u=A/d\), \((b-1)v=B/d\) with integers \(A\ne0,B\).
+For any integer \(M\) set
+\[
+ Q=|A|b^p,\qquad P=\operatorname{sgn}(A)(dM-Bb^p).
+\]
+These give
+\[
+ |(b-1)x-M/b^p|
+ =\frac{|A|}{d}|\xi-P/Q|
+ >\frac{|A|^{-\varepsilon}}{d}\,b^{-(1+\varepsilon)p}
+\]
+for all sufficiently large \(p\). The support comprises the primes
+of \(b|A|\), even if some cancel, and \(Q\) tends to infinity.
+Taking \(u=1\), \(v=0\), and \(\xi=x\) gives the smooth-bound case
+of Theorem~\ref{thm:bridge}, and the same calculation proves its
+affine case. Yu's bound and this clearing give the \(\pi\) family in
+Theorem~\ref{thm:constants}. Krisman gives \(\Smooth(x)\) directly for
+the logarithmic family. A nonzero rational linear combination of
+logarithms of positive rationals has the form \(u\log s\), by clearing
+the coefficient denominators and combining the integer powers.
+
+\section{Classical published-input corollaries}\label{sec:classical}
+
+\begin{corollary}[Finite ordinary exponent]\label{cor:finite}
+For irrational \(x\) with finite \(\mu(x)\) and every \(b\ge2\),
+\[
+ \liminf_{N\to\infty}R_N(x;b)\ge\frac{1}{\log b\,\log\mu(x)}.
+\]
+\end{corollary}
+\begin{proof}
+For each \(\lambda>\mu(x)\), the ordinary bound at the displayed
+denominator \((b-1)b^p\) supplies the approximation lower bound for
+\(z=(b-1)x\) with slope \(\lambda\) and a fixed positive multiplicative
+constant. Equations \eqref{eq:wait} and \eqref{eq:fixed} apply with
+this slope. Let \(\lambda\) decrease to \(\mu(x)\).
+\end{proof}
+Euler's continued fraction gives \(\mu(e)=2\)
+\cite{euler,cohn,bugeaud}. Marcovecchio's Theorem 1.1 gives
+\(\mu(\log 2)<3.57455391\) \cite{marc}. Zeilberger and Zudilin give
+\(\mu(\pi)<7.103205334138\) by rounding their bound up \cite{zz}.
+Thus \(2\), \(3.57455391\), and \(7.103205334138\) can be used
+in the respective denominators \(\log\mu(x)\).
+
+\begin{corollary}[Algebraic irrationals]\label{cor:algebraic}
+If \(\alpha\) is a real algebraic irrational and \(b\ge2\), then
+\(R_N(\alpha;b)\to+\infty\) by Ridout's theorem. In fact,
+\[
+ N(1-D_N(\alpha;b))\gg_{\alpha,b}
+ \frac{(\log N)^{5/2}}{\sqrt{\log\log N}}
+\]
+for all sufficiently large \(N\).
+\end{corollary}
+\begin{proof}
+Ridout's 1957 theorem \cite{ridout} gives the denominator bound
+for reduced fractions with fixed prime support, apart from finitely
+many exceptions for each support and exponent. Apply it at exponent
+\(1+\varepsilon/2\). Irrationality permits a fixed positive constant
+in a lower bound with this exponent, by taking the minimum over the
+exceptions. Reduction preserves the support restriction and can only
+decrease the denominator. The exponent slack absorbs the constant
+at large displayed denominators, giving \(\Smooth(\alpha)\).
+
+For the quantitative bound, put \(x=\alpha\) and retain \(z,\sigma,X,K,L_K\)
+from Section~\ref{sec:packing}. Start at \(p_0=\lceil\sqrt N\rceil\).
+At each \(p_i<N-1\) let \(t_i\) be the first hit at or after \(p_i\),
+and set \(p_{i+1}=t_i+K\). Stop at the first \(p_J\ge N-1\).
+The first \(J-1\) hits give disjoint predecessor blocks in the prefix.
+Write \(\rho_i=(t_i-p_i)/p_i\) for \(0\le i<J\). For \(\rho_i>0\),
+\eqref{eq:quiet} applied through \(t_i-1\) gives a rational
+\(r_i=m_{p_i}/b^{p_i}\) with \(|z-r_i|<b^{-t_i}\). The hit at \(t_i\)
+gives \(|b^{t_i}(z-r_i)|\ge\sigma\). For a later positive gap
+starting at \(p_j\ge t_i+K\), this implies
+\(|b^{p_j}(z-r_i)|\ge\sigma b^{p_j-t_i}\), whereas
+\(|b^{p_j}(z-r_j)|<\sigma\). The positive gaps therefore give
+distinct rationals and distinct lines through their presentation vectors.
+
+Corollary 5.2 of Bugeaud and Evertse \cite{be} bounds the number
+of rational lines containing presentations \((m,q)\) with
+\(|z-m/q|\le q^{-1-u}\) and \(q>\max(2H(z),2^{4/u})\) in this
+setting. Here \(H\) is absolute multiplicative height, \(q=b^p\),
+and the \(q\)-side local weights are
+\(-\log|b|_\ell/\log b\) for primes \(\ell\mid b\). They sum to one
+and satisfy the local inequalities with equality. The numerator-side
+prime set is empty. For \(0<u\le1\) the line bound is
+\(O_d(u^{-3}\log(2/u))\), with \(d=[\mathbb Q(z):\mathbb Q]\).
+It therefore bounds the number of selected \(\rho_i\ge u\) once
+the height cutoff holds. A fixed upper bound on all \(\rho_i\)
+follows from \eqref{eq:wait} for any one slope and the minimality
+of \(t_i\).
+
+Take \(v=A\sqrt{\log X/X}\), with \(A\) a sufficiently large
+constant depending on \(d\). For large \(N\), the height cutoff
+holds for \(q\ge b^{p_0}\) and all \(u\ge v\) up to \(1\),
+and \(K/p_0\le v\). Integrating the tail count over \(v\le u\le1\)
+and using the fixed bound on \(\rho_i\) above \(1\) gives
+\[
+ \sum_{i<J}\rho_i\le Jv+O_d\bigl(v^{-2}\log(2/v)\bigr)+O_{\alpha,b}(1).
+\]
+The error is at most \(X/8\) eventually by the choice of \(A\).
+Since
+\[
+ X/2-o(1)\le\log(p_J/p_0)
+   =\sum_{i<J}\log(1+\rho_i+K/p_i)\le 2Jv+X/8,
+\]
+we have \(J\gg_{\alpha,b}X^{3/2}/\sqrt{\log X}\). Short arcs with an
+adjacent pair exclude all \(K(J-1)\) predecessors. The alternatives
+in \eqref{eq:packing} cost at least \(X^3\) and \((N-1)/2\).
+This proves the claim. Bugeaud and Evertse's Theorem 3.1 uses
+their Corollary 5.2 for a digit-change bound. The separated restarts
+here let the same line estimate count disjoint blocks.
+\end{proof}
+
+\section{Sparse witnesses}\label{sec:sparse}
+\subsection{The measure and its prefix bounds}
+Fix \(G\) as in Theorem~\ref{thm:sharp}. In the shell of hexadecimal
+positions \([2^j,2^{j+1})\), for each integer \(j\ge4\), set
+\begin{equation}\label{eq:cells}
+ k_j=\max\{1,\min(j,\lfloor\sqrt{G(2^{\lfloor j/2\rfloor})}\rfloor)\}.
+\end{equation}
+Partition the \(2^j\) positions into \(k_j\) consecutive cells with
+lengths differing by at most one. In a cell of length \(L\), discard
+\(\lfloor L/4\rfloor\) positions at each end. Choose one of the
+remaining positions uniformly and independently in each cell.
+Put \(y=3+\sum_{i\in T}16^{-i}\), with \(T\) the set of chosen
+positions. Thus \(3<y<4\) and the binary ones are exactly at \(4i\)
+for \(i\in T\). Theorem~\ref{thm:ridout} uses this Phase 60 product
+measure \cite{phase60}. The Lean proof of Theorem~\ref{thm:sharp}
+uses a variant with a dyadic number of equal cells and exposes an
+existential conclusion.
+
+For \(b=2^k\), write \(H_b(U)\) for the number of nonzero base-\(b\)
+fractional digits through position \(U\). Grouping the binary positions
+in blocks of \(k\) gives \(H_b(U)\le\#\{i\in T:4i\le kU\}\).
+For \(N\ge2\) put \(K=\lceil\log_b N\rceil\). A tail with its next
+\(K\) digits zero lies in \([0,b^{-K})\) because the sparse expansion
+has infinitely many zero digits and thus no eventual tail of digits
+\(b-1\). Each nonzero digit through \(N+K\) can affect at most
+\(K\) starts. The interval \([0,b^{-K})\) then gives
+\begin{equation}\label{eq:upper}
+ 0\le N(1-D_N(y;b))\le Nb^{-K}+K H_b(N+K)\le1+K H_b(N+K).
+\end{equation}
+For fixed \(k\), the relevant hexadecimal shells start at
+\(2^j\le C_k N\) for a constant \(C_k\), since \(N+K\le2N\).
+There are \(O_k(\log N)\) shells. In each,
+\(2^{\lfloor j/2\rfloor}\le\sqrt{C_kN}\le N\) eventually, so
+\(k_j\le1+\sqrt{G(N)}\). Also \(k_j\le j=O_k(\log N)\).
+Inserting the two bounds separately in \eqref{eq:upper} gives
+\[
+ 1-D_N(y;2^k)=O_k\!\left(\frac{(\log N)^3}{N}\right),
+ \qquad R_N(y;2^k)=O_k(1+\sqrt{G(N)})=o(G(N)).
+\]
+Both estimates hold on every draw and along every prefix, with
+constants and cutoffs allowed to depend on the fixed base.
+
+\subsection{Grouping by numerator and denominator prime parts}
+Fix finite prime sets \(P,D\) and \(0<\varepsilon\le1\), and consider
+\(Q=16^h\le q<16Q\). On a violation of \eqref{eq:ridout} the error is
+at most \((|p|/q)q^{-\varepsilon}\). When \(q^{-\varepsilon}\le1/2\),
+the triangle inequality and \(y<4\) imply \(0<|p|<8q<128Q\).
+We use Yu's prime-part center grouping \cite[\S6.4]{yu-ridout}.
+For each group put \(a=s_P(|p|)\), \(d=s_D(q)\). The number of
+pairs \((a,d)\) is at most \((4h+8)^{|P|+|D|}\), since all the
+individual prime exponents are bounded by \(4h+7\).
+
+For two presentations in the group,
+\(pq'-p'q=ad(uv'-u'v)\), where \(p=au,\ p'=au',\
+q=dv,\ q'=dv'\). The identity holds for overlapping prime sets
+and unreduced fractions. Distinct centers are separated by strictly
+more than \(r\) and all the bad windows have radii at most \(\delta\),
+where
+\begin{equation}\label{eq:scales}
+ r=\frac{ad}{(16Q)^2},\qquad
+ 16^{-(2h+2)}\le r<8,\qquad
+ \delta=ad\,Q^{-2-\varepsilon}=256rQ^{-\varepsilon}.
+\end{equation}
+Indeed the separation is at least \(ad/(qq')>r\). Repeated
+centers can be collapsed within a group after enlarging all radii
+to \(\delta\). The union bound allows the same rational value
+to be counted in several groups.
+
+\subsection{Uniform conditional mass}
+Set \(m=\lceil\log_{16}(1/r)\rceil+2\) and
+\(M=m+\lfloor\varepsilon h/2\rfloor\). We have \(2\le m\le2h+4\)
+and
+\[
+ r/16^3<16^{-m}\le r/16^2 .
+\]
+In particular \(m=2\) for \(1\le r<8\). Free the cells entirely
+contained in
+\[
+ W_{h,m}=(m+\varepsilon h/4,\ m+\varepsilon h/2]\cap\mathbb Z
+\]
+and fix the choices in all other cells. Let \(t(h)\) be the minimum
+number of free cells over integers \(0\le m\le2h+4\).
+For \(h\ge64/\varepsilon\) the entire window lies in the covered
+positions starting at \(16\). Its length in integers is at least
+\(\varepsilon h/4-1\), and every shell meeting it starts in
+\([\varepsilon h/8,3h]\) for large \(h\). Thus
+\(j=\log_2 h+O_\varepsilon(1)\) uniformly across these shells.
+Their maximum cell width \(w_h\) is \(o(h)\), because \(k_j\to\infty\)
+and each width is at most \(3h/k_j+1\). Only the two end cells
+may be partial, so \(t(h)\ge(\varepsilon h/4-1)/w_h-2\to\infty\).
+Also \(k_j\le j\) gives each free cell at least
+a constant times \(h/\log h\) middle choices, hence at least
+\(\sqrt h\) eventually, uniformly in \(m\).
+
+The free coordinates retain their uniform product law. With the
+other coordinates fixed, the range of \(y\) has length at most
+\(L=16^{-m}/15\). Since \(L+2\delta<r\) uniformly for large \(h\),
+at most one center of the group can have its enlarged bad window
+meet this range. The possible values differ by at least \(16^{-M}\)
+by uniqueness of the finite hexadecimal word of the free digits.
+Moreover \(16^{-M}>(r/16^3)Q^{-\varepsilon/2}\), so
+\(2\delta<16^{-M}\) uniformly for large \(h\). A closed bad window
+then meets at most one choice vector. Its conditional probability is
+at most \(h^{-t(h)/2}\). Integrating over the fixed coordinates gives
+the same bound for the group. The shell probability is bounded by
+\[
+ (4h+8)^{|P|+|D|}h^{-t(h)/2}=O_{P,D}(h^{-2})
+\]
+eventually, for fixed \(G,\varepsilon\). The first Borel--Cantelli
+lemma gives only finitely many bad shells almost surely.
+
+Intersect over the finite prime-set pairs and rational
+\(0<\varepsilon\le1\). A smaller positive rational exponent gives
+the bound for any real \(\varepsilon>0\). The radix map is injective,
+since the first differing digit outweighs the sum of all later
+differences. Infinitely many cells have at least two choices, so
+each fixed infinite selection has probability zero. Removing the
+countable set of algebraic values preserves full measure.
+Taking \(P=\varnothing\) and restricting \(q\) to primes in \(D\)
+gives \(\Smooth(y)\), including \(p=0\) because \(y>3\).
+Theorem~\ref{thm:bridge} supplies divergence of \(R_N\) in every
+integer base. Together with \eqref{eq:upper}, this proves
+Theorem~\ref{thm:ridout} and also gives a paper proof of the
+conclusion of Theorem~\ref{thm:sharp}.
+
+\section{Literature comparison and novelty}\label{sec:literature}
+Write \(D^-(x;b)=\liminf_N D_N(x;b)\) and
+\(D^+(x;b)=\limsup_N D_N(x;b)\).
+
+\paragraph{H1. From approximation to a lower gap bound.}
+Digit changes are an established consequence of restricted
+approximation, from Rivoal's binary estimates \cite{rivoal} to the
+algebraic bounds of Bugeaud--Evertse and Kaneko \cite{be,kaneko}.
+The lag-one displacement sum is also a lower bound for
+\(N(1-D_N)\) \cite{phase55}. A geometric predecessor profile
+contributes only \(O(1)\) per hit to that sum, since
+\(\sum_{r=0}^{K-1}b^{-r}\le b/(b-1)\).
+A raw count of \(J\) hits also gives no spacing between hits.
+The shrinking arc of Section~\ref{sec:packing} excludes all \(K\)
+predecessors of each separated hit, giving \(KJ\) with
+\(K\asymp\log N\).
+
+The LeVeque-type bound for extreme discrepancy is
+Kuipers--Niederreiter's Theorem 2.4 \cite{leveque,kn}. For the
+sample \(y_0,\ldots,y_{N-1}\) let
+\(A_N(m)=N^{-1}\sum_{n=0}^{N-1}e^{2\pi i m y_n}\).
+Expanding \(|A_N(m)|^2\) and using the second Bernoulli polynomial
+Fourier series gives the exact identity
+\[
+ \frac{6}{\pi^2}\sum_{m\ge1}\frac{|A_N(m)|^2}{m^2}
+ =1-\frac{6}{N^2}\sum_{r,s<N}
+       \dist{y_r-y_s}\bigl(1-\dist{y_r-y_s}\bigr).
+\]
+Write \(\Delta_N\) for the subtracted term. The bound is
+\(D_N\le(1-\Delta_N)^{1/3}\).
+If \(\sum_{n<N}\dist{y_n-\alpha}=O(J)\) around a center
+\(\alpha\) and \(J=o(N)\), the triangle inequality gives
+\(\Delta_N=O(J/N)\). The lower bound on \(1-D_N\) supplied by
+this scalar estimate is therefore at most \(O(J/N)\).
+This comparison applies to samples with that geometric clustering
+profile. The waiting estimate alone supplies no such upper bound
+on the distances to a center.
+
+In the length-independent harmonic Erd\H{o}s--Tur\'an estimate
+\cite{et1,et2,kn}, the right side has the form
+\(c_1/(M+1)+c_2\sum_{m=1}^M |A_N(m)|/m\).
+Rivat--Tenenbaum give the necessary bounds \(c_1\ge1\) and
+\(c_2\ge2/\pi\) \cite{rt}. If \(D_N\to1\), almost all points lie
+in shrinking arcs by \eqref{eq:cost}, so \(|A_N(m)|\to1\) for
+each fixed \(m\). For \(M=1,2\) the constant term and the first
+\(M\) harmonics already give a bound greater than \(1\) eventually.
+For every \(M\ge3\), the first three harmonics alone do so. These
+comparisons concern the displayed scalar estimates.
+
+\paragraph{The cofactor and a base-three example.}
+The relevant restricted exponent in Theorem~\ref{thm:bridge} is
+that of \((b-1)x\). Fixed-support smoothness handles \(b-1\) as
+well as \(b\). Exponent one for \(x\) in every integer base also
+implies fixed-support smoothness \cite{phase46}. Exponent one in
+the target base alone can fail. Take the ternary expansion with
+digit \(1\) everywhere except digit \(2\) at positions \(n_i\),
+where \(n_1\ge4\) and \(n_{i+1}=2^{n_i}\). All tails lie in
+\([1/3,8/9]\), since two digits \(2\) are never adjacent. Thus
+\(|x-M/3^p|\ge 3^{-p}/9\) for every \(M,p\), and
+\(\mu_3(x)=1\). At \(N=\lfloor n_{i+1}/2\rfloor\), each tail
+with \(n_i\le n<N\) agrees with \(0.111\ldots\) for at least \(N\)
+digits. An interval of width \(O(3^{-N})\) contains them, so
+\(N(1-D_N)\le n_i+O(N3^{-N})\) and \(R_N\to0\) on these prefixes.
+
+\paragraph{H2. All-prefix concentration under Diophantine bounds.}
+Let \(K_b=\{x:D_N(x;b)\to1\}\). Every subsequential weak limit
+of the prefix empirical orbit measures on the circle for \(x\in K_b\)
+is a point mass by \eqref{eq:cost}. Telescoping makes the limit
+invariant under multiplication by \(b\), so its point is fixed.
+Equivalently, every subsequential limit of the empirical
+\emph{digit-sequence} measures is supported on the symbolic preimages
+of such a fixed point, by continuous radix evaluation on the circle.
+These preimages are constant sequences, including the two at zero.
+Consequently the frequency of adjacent digit changes tends to zero.
+For \(0<\eta<1/2\), length-\(n\) words with at most \(\eta n\)
+changes number at most
+\(b\sum_{j\le\eta n}\binom{n-1}{j}(b-1)^j\).
+Cover by their cylinders of diameter \(b^{-n}\) and let
+\(\eta\downarrow0\). This gives \(\dim_H K_b=0\), with nonemptiness
+from fixed points.
+
+Thus a positive-dimensional set cannot lie in \(K_b\), and a
+measure of positive lower Hausdorff dimension assigns it zero
+mass. This is the restriction on using positive-dimension
+friendly, absolutely friendly, or quasi-decaying measures
+\cite{klw,pv,dfsu}. A statement about the dimension of a set
+still leaves room for exceptional points. The relevant
+comparisons are as follows.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}Y@{}}
+\toprule
+Source & Conclusion and scope \\
+\midrule
+Olsen (2003--04) \cite{olsen03,olsen} and Stylianou (2020)
+\cite{stylianou} &
+Baire category gives residual digit-frequency oscillation and
+generic intersection with the residual Liouville set, where
+\(\mu=\infty\). Olsen's radix all-block result gives \(D^-=0\).
+His 2003 work treats continued fractions. Stylianou treats
+averaged one-digit frequencies. \\
+\addlinespace
+Yu, Paper 05 (2026), Theorem 1.4 \cite{yu-paper05} &
+Part 2 gives omitted words on subsets of dimension near one,
+and part 3 gives full-dimensional simultaneous orbit non-density
+with two-sided Ridout bounds. An omitted length-\(m\) word gives
+\(D_N\ge b^{-m}\). \\
+\addlinespace
+Becher--Bugeaud--Lew Deveali (2026), Theorems 1--2 \cite{bbld} &
+Theorem 1 gives zero-dimensional examples with zeros off a
+fixed density-zero support in the designated base, and normality
+in multiplicatively independent bases. Fixed-length windows meet
+that support with density zero, so there is all-prefix concentration
+in the designated base. Theorem 2
+proves the independent-base normality for almost every draw
+with uniform digits on a support meeting their sparseness conditions. \\
+\addlinespace
+Yu (2026), Theorem 1.6 \cite{yu-ridout} &
+Under two-sided Ridout bounds, all invariant digit laws
+occur as subsequential limits in every integer base. The
+uniform and all-zero laws give \(D^-=0\) and \(D^+=1\). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For Yu's Theorem 1.6, radix evaluation sends the uniform
+Bernoulli law to Lebesgue measure. Control of a fixed finite
+grid, followed by refinement of the grid, gives \(D_N\to0\)
+on that subsequence. There \(R_N\sim N/(\log N)^2\), which
+excludes \(o(G(N))\) for slow \(G\) such as \(\log N\).
+The all-zero law gives \(D_N\to1\) on another subsequence.
+Yu's two results cover all integer bases simultaneously.
+Theorem~\ref{thm:ridout} gives the stronger all-prefix concentration
+and rate in every power-of-two base. That upper conclusion for
+this measure in bases with an odd prime factor remains open.
+
+The December 5--7 follow-ups also strengthen the arithmetic
+inputs to Theorem~\ref{thm:constants}. Yu's Theorem 1.1 gives
+the full product bound for \(\pi\) \cite{yu-ridout}. Krisman's
+Theorem 1.1 gives the denominator factor for rational-affine
+logarithms \cite{krisman-ridout}. His Section 6 proves full row
+rank for the cleared matrix at zero and rules out the specified
+Yu-type numerator row decomposition. The numerator bound for
+\(\log r\) remains open there. The closed Lean compositions use
+the earlier pinned inputs.
+
+The lower-gap transfer and the combined all-prefix and rate
+sharpness appear new within the sources and terms checked as
+of 11 December 2026. The search used arXiv, zbMATH Open,
+keyword-filtered forward citations in OpenAlex, and primary
+texts, using variants of radix discrepancy, gap from maximal
+discrepancy, shrinking arcs, digit changes, Ridout, and extreme
+non-normality. The comparison includes a second scoped source
+pass. MathSciNet subscription coverage and comprehensive
+non-English coverage were unavailable. Global priority remains open.
+
+\section{Theorem-by-theorem verification status}\label{sec:status}
+The declarations below were replayed by the Lean kernel
+against their compiled imports. The companion verification
+record gives source digests and links to the replay receipts.
+
+\newcommand{\axiomlist}{\texttt{[propext, Classical.choice, Quot.sound]}}
+\newcommand{\kstatus}[2]{\textbf{Kernel-verified}, Lean #1,
+  \texttt{#2}. Axioms \axiomlist.}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}Y@{}}
+\toprule
+Result & Evidence \\
+\midrule
+Theorem~\ref{thm:bridge} &
+\kstatus{4.36.0}{Phase60AllRadixDiscrepancy.lean}
+Declarations \texttt{tendsto\_radix\_gap\_of\_radixApprox},
+\texttt{tendsto\_radix\_gap\_of\_smoothBound}, and
+\texttt{tendsto\_radix\_gap\_affine\_of\_smoothBound}.
+The bridge uses zero external approximation inputs. \\
+\addlinespace
+Theorem~\ref{thm:constants}, \(\pi\) &
+\kstatus{4.36.0}{Phase61PiComposition.lean}
+Declarations \texttt{pi\_all\_radix\_discrepancy\_gap} and
+\texttt{pi\_affine\_all\_radix\_discrepancy\_gap}. \\
+\addlinespace
+Yu leaf for Theorem~\ref{thm:constants} &
+\textbf{External input}. \texttt{PiPower.prime\_support\_bound} in
+\texttt{lean/Main.lean} at \texttt{96ae451c}. Unrefereed
+AI-assisted preprint \cite{yu-base}. Lean 4.36.0, axioms
+\axiomlist. \\
+\addlinespace
+Theorem~\ref{thm:constants}, logarithms &
+\kstatus{4.34.1}{Phase61LogComposition.lean}
+Declarations \texttt{log2\_all\_radix\_discrepancy\_gap} and
+\texttt{log\_affine\_all\_radix\_discrepancy\_gap}. The port
+uses the same orbit, frequency and discrepancy definitions. \\
+\addlinespace
+Krisman leaf for Theorem~\ref{thm:constants} &
+\textbf{External input}. \texttt{MuBLog.theoremB} in
+\texttt{MuBLog/Final.lean} at \texttt{7c531763}. Unrefereed
+AI-assisted preprint \cite{krisman-base}. Lean 4.34.1, axioms
+\axiomlist. \\
+\addlinespace
+Theorem~\ref{thm:sharp} &
+\kstatus{4.36.0}{Phase61DiscrepancySharpness.lean}
+Declaration \texttt{exists\_discrepancy\_sharpness} verifies
+\texttt{Transcendental} over \(\mathbb Z\), \texttt{SmoothBound},
+the eventual ordinary approximation bound and the three limits
+in bases \(2,16\). All-base lower divergence uses
+Theorem~\ref{thm:bridge}. The equality \(\mu(y)=2\) uses
+Dirichlet's theorem on paper. \\
+\addlinespace
+Theorem~\ref{thm:ridout} &
+\textbf{Paper proof}. Two-sided approximation and the upper
+bounds in all power-of-two bases are proved in
+Section~\ref{sec:sparse}, outside the Lean formalization. \\
+\addlinespace
+Corollaries~\ref{cor:finite} and~\ref{cor:algebraic} &
+\textbf{Paper proof}. The deductions in Section~\ref{sec:classical}
+use the indicated classical inputs and are outside the Lean
+formalization. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The companion Python checker supplies a \textbf{Finite certificate}
+for selected exact inequalities, groupings and prefixes.
+
+\section{Open questions}
+For \(x=\pi\) or \(x=\log 2\) in a specified base \(b\ge2\), is
+\(D^-(x;b)<1\)? Theorem~\ref{thm:constants} bounds the vanishing
+scale of \(1-D_N\). Theorem~\ref{thm:ridout} shows that the
+approximation inputs alone permit \(D^-=1\) in power-of-two
+bases. Does there exist a single \(y\) with \(\mu(y)=2\) and
+\(D_N(y;b)\to1\) simultaneously in every integer base?
+The corresponding concentration for the sparse measure
+in non-power-of-two bases remains open.
+
+\paragraph{AI disclosure.}
+Christopher Anderson directed the research. GPT-6.2 Sol contributed the
+approximation transfer, Lean formalization, finite checks and manuscript
+drafting. GPT-6.2 Astra contributed the packing and sparse constructions
+and exact arithmetic checks. Gemini 4 Neon contributed literature
+comparison, mathematical refereeing and exposition. Cross-model review
+is not independent human peer review.
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

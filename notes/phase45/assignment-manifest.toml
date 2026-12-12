@@ -1,0 +1,838 @@
+schema_version = 1
+phase = 45
+title = "Phase 45 — Arithmetic Discovery Integration and Named-Problem Resolution"
+branch = "research/phase-45-discovery-integration"
+baseline_receipt_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+baseline_full_gate_commit = "1dc85b9bc6ee29385079a2bc30b5fb887809d164"
+baseline_full_gate_tree = "e99bcbe4880cd248a7910a3760a4cafa99df6b83"
+baseline_main_commit = "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+baseline_ci_lean_run = "47232228515"
+baseline_ci_manuscript_run = "47232025641"
+coordinator = "gemini-4-neon (thought_level=high)"
+model_policy = "GPT-6.2 Sol (xhigh principal math/Lean/audits, high engineering/repairs; NO Astra) and Claude Sonnet 5.5 (high ONLY); zero Gemini subagents"
+epistemic_note = "Cross-provider AI review is not independent human peer review."
+
+source_commit = "d008c23"
+integration_note = "The integrated inventory is the Wave IV blueprint target, reproduced in its isolated Hail validation. Commit hashes are recorded from the Phase 45 branch history and the Wave IV-A sister checkout. Wave IV-B is identified by its source pin because its commit contains this manifest."
+
+[baseline_inventory]
+results = 526
+barriers = 159
+public_lean_theorems = 3051
+audited_public_declarations = 3827
+audited_private_internal_declarations = 191
+graph_nodes = 477
+graph_edges = 542
+classical_benchmarks = 50
+arithmetic_family_benchmarks = 27
+open_problems_registry = 0
+engine_capabilities = 35
+engine_replayable_checkers = 34
+hail_python_tests_passed = 558
+hail_verify_checks_passed = 340
+glossary_entries = 85
+compiled_candidate_packages = 7
+archived_manuscripts = 15
+
+[integrated_inventory]
+results = 581
+new_results = 55
+first_new_result = "GF-347"
+last_new_result = "GF-401"
+barriers = 184
+new_barriers = 25
+first_new_barrier = "BA-160"
+last_new_barrier = "BA-184"
+external_open_problems = 12
+classical_benchmarks = 50
+arithmetic_family_benchmarks = 27
+graph_nodes = 562
+graph_edges = 589
+new_graph_edges = 47
+expansions = 45
+discovery_public_theorems = 61
+discovery_public_definitions = 7
+discovery_generated_equations = 4
+discovery_audited_public_declarations = 72
+discovery_audited_private_internal_declarations = 161
+project_audited_public_declarations = 3899
+project_named_public_theorems_and_lemmas = 3112
+hail_build_jobs = 8876
+barrier_exact_assertions = 13613
+
+[[assignment]]
+id = "S0-Init-Coordinator"
+wave = "Stage 0"
+campaign = "Stage 0"
+model = "gemini-4-neon"
+harness = "antigravity"
+effort = "high"
+role = "coordinator"
+status = "completed"
+commit = "cb88f6c5819f9db05421285bd97b2b4709a93f81"
+deliverables = [
+  "notes/phase45/assignment-manifest.toml",
+  "notes/phase45/opportunistic-ledger.md",
+  "notes/phase45/research-ledger.md",
+]
+notes = "Verified Phase 44 baselines and initialized assignment and research ledgers."
+
+[[assignment]]
+id = "S0-Audit-Phase44-Sol"
+wave = "Stage 0"
+campaign = "Stage 0"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical audit"
+status = "completed"
+commit = "dbfb348ccffd62b8bb22833183db05298b47d0e2"
+deliverables = [
+  "notes/phase45/s0-audit-phase44-sol.md",
+  "scripts/phase45_s0_audit_sol.py",
+]
+notes = "Re-derived Phase 44 hypotheses, identified three evidence or scope corrections, and replayed finite certificates."
+
+[[assignment]]
+id = "W1-AB-WrapRecurrence-Sol"
+wave = "Wave I"
+campaign = "I"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical research"
+status = "completed"
+commit = "b840e6d8b92ed6dbcb0e5e288f468ada429d7359"
+deliverables = [
+  "notes/phase45/w1-ab-wrap-recurrence-sol.md",
+  "scripts/phase45_ab_wrap_recurrence_sol.py",
+]
+notes = "Signed wrap durations, conservation, odd-denominator recurrence and guard arithmetic."
+
+[[assignment]]
+id = "W1-C-CollectiveCarry-Sol"
+wave = "Wave I"
+campaign = "II"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical research"
+status = "completed"
+commit = "a1de2a95bc6da22bdfe7c58b9340e214c35ca4b1"
+deliverables = [
+  "notes/phase45/w1-c-collective-carry-sol.md",
+  "scripts/phase45_c_collective_carry_sol.py",
+]
+notes = "Native ray laws, weighted resets and finite and countable collective carry."
+
+[[assignment]]
+id = "W1-DE-OrderClassical-Sol"
+wave = "Wave I"
+campaign = "III and V"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical research"
+status = "completed"
+commit = "24a0bcb45a19850ba434ea1c22dd7165b0301af2"
+deliverables = [
+  "notes/phase45/w1-de-order-classical-sol.md",
+  "scripts/phase45_de_order_classical_sol.py",
+]
+notes = "Minimal order contrasts, order lifts, correlation cancellation and classical approximation windows."
+
+[[assignment]]
+id = "W1-O1-OpenProblems-StonehamErdos-Sol"
+wave = "Wave I"
+campaign = "IV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical research"
+status = "completed"
+commit = "2ee336aebae1bc7ab22853e6907536c026a263f9"
+deliverables = [
+  "notes/phase45/w1-o1-open-problems-sol.md",
+  "scripts/phase45_o1_open_problems_sol.py",
+]
+notes = "Compare original named problems and derive Stoneham, factorial and ternary-power advances."
+
+[[assignment]]
+id = "W1-O2-OPRegistry-Site-Sonnet"
+wave = "Wave I"
+campaign = "IV and XII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "registry and site implementation"
+status = "completed"
+commit = "502ad746e84f4c8adf78588c53f60a796d30c228"
+deliverables = [
+  "docs/benchmarks/OP-SCHEMA.md",
+  "docs/benchmarks/open-problems.toml",
+  "docs/site.md",
+  "notes/phase45/w1-o2-op-registry-site-sonnet.md",
+  "scripts/open_problems.py",
+  "scripts/portal.py",
+  "scripts/site.py",
+  "scripts/site_open_problems.py",
+  "scripts/site_pages.py",
+  "scripts/site_theme.py",
+  "scripts/test_open_problems.py",
+  "scripts/test_site.py",
+]
+notes = "Initial twelve external problem cards, schema, validators and public site."
+
+[[assignment]]
+id = "W1-FG-PartitionsLambert-Sol"
+wave = "Wave I"
+campaign = "VI"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical research"
+status = "completed"
+commit = "bf484bc1b9d1cc7c55b2a2c85e568b6dcfa94eaf"
+deliverables = [
+  "notes/phase45/w1-fg-partitions-lambert-sol.md",
+  "scripts/phase45_fg_partitions_lambert_sol.py",
+]
+notes = "Colored partition banks, factorial cross-applications, Lambert carry, discrepancy and entropy."
+
+[[assignment]]
+id = "W1-HJ-PhasesChains-Sol"
+wave = "Wave I"
+campaign = "VII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical research"
+status = "completed"
+commit = "1e8f7a7bcf5c9e4cc9efd866632234b39822efb2"
+deliverables = [
+  "notes/phase45/w1-hj-phases-chains-sol.md",
+  "scripts/phase45_hj_phases_chains_sol.py",
+]
+notes = "Exact phase orders, mixed clocks, theta and Euler laws, divisibility chains and Stoneham retention."
+
+[[assignment]]
+id = "W1-ABC-Alternative-Sonnet"
+wave = "Wave I"
+campaign = "I and II"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "alternative mathematical research"
+status = "completed"
+commit = "3f6500fc4d0a73e14187470921dd8eb4f63e1982"
+deliverables = [
+  "notes/phase45/w1-abc-alternative-sonnet.md",
+  "scripts/phase45_abc_alternative_sonnet.py",
+]
+notes = "Constant-block and Fourier criteria, shadowing scope and isolated ternary zero-wrap ray."
+
+[[assignment]]
+id = "W1-W1-Wildcard-Sol"
+wave = "Wave I"
+campaign = "VIII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "wildcard mathematical research"
+status = "completed"
+commit = "b6b7b863a3a1d5239b4c0e9d948ad44bb3e5ce83"
+deliverables = [
+  "notes/phase45/w1-wildcard-sol.md",
+  "scripts/phase45_wildcard_sol.py",
+]
+notes = "Finite-cycle Markov discrepancy and irrational Bernoulli extremizers."
+
+[[assignment]]
+id = "W1-W2-Wildcard-Sonnet"
+wave = "Wave I"
+campaign = "VIII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "wildcard mathematical research"
+status = "completed"
+commit = "c59a8ad708f7c79f69c2336a8d3b3245b590887f"
+deliverables = [
+  "notes/phase45/w1-wildcard-sonnet.md",
+  "scripts/phase45_wildcard_sonnet.py",
+]
+notes = "Borel and arithmetical discrepancy complexity, and promised noncomputability."
+
+[[assignment]]
+id = "W1-T-EngineSkillAPI-Sol"
+wave = "Wave I"
+campaign = "IX and XIV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "engine implementation"
+status = "completed"
+commit = "c40d00432b3dfeb933eef942537373c0269630f2"
+deliverables = [
+  ".agents/skills/arithmetic-research-engine/SKILL.md",
+  ".claude/skills/arithmetic-research-engine/SKILL.md",
+  "docs/engine/agent-skill.md",
+  "docs/engine/query-api.md",
+  "notes/phase45/w1-t-engine-skill-api-sol.md",
+  "scripts/arithmetic_engine/api.py",
+  "scripts/arithmetic_engine/catalogue.py",
+  "scripts/arithmetic_engine/cli.py",
+  "scripts/arithmetic_engine/config.py",
+  "scripts/arithmetic_engine/dashboard.py",
+  "scripts/arithmetic_engine/requests_queue.py",
+  "scripts/test_arithmetic_api_skill.py",
+]
+notes = "Repo-local skill, configuration, multi-database catalogue, exact API and opt-in queue."
+
+[[assignment]]
+id = "W1-U-ExplorerDesign-Sonnet"
+wave = "Wave I"
+campaign = "X"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "UI design"
+status = "completed"
+commit = "edea9bc795e624651078a3231cd5cba448418777"
+deliverables = [
+  "docs/engine/explorer-ui-spec.md",
+  "notes/phase45/w1-u-explorer-design-sonnet.md",
+]
+notes = "Explorer spec covering navigation, exact displays, comparability, privacy and acceptance criteria."
+
+[[assignment]]
+id = "W1-P-Manuscripts-Priority-Sonnet"
+wave = "Wave I"
+campaign = "XIII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "manuscripts and priority research"
+status = "completed"
+commit = "32e3fca0a5f691ce2547dcac74470bd1ef4242e5"
+deliverables = [
+  "notes/phase45/w1-p-manuscripts-priority-sonnet.md",
+  "papers/CANDIDATES.md",
+  "papers/candidate-l-divisibility-chain-v2/PRIORITY_AND_READINESS.md",
+  "papers/candidate-l-divisibility-chain-v2/README.md",
+  "papers/candidate-l-divisibility-chain-v2/VERIFICATION.md",
+  "papers/candidate-l-divisibility-chain-v2/byline.tex",
+  "papers/candidate-l-divisibility-chain-v2/independent_check.py",
+  "papers/candidate-l-divisibility-chain-v2/metadata.toml",
+  "papers/candidate-l-divisibility-chain-v2/paper.pdf",
+  "papers/candidate-l-divisibility-chain-v2/paper.tex",
+  "papers/candidate-l-divisibility-chain-v2/references.bib",
+  "papers/candidate-l-divisibility-chain-v2/submission/abstract.txt",
+  "papers/candidate-m-polynomial-phase-v1/PRIORITY_AND_READINESS.md",
+  "papers/candidate-m-polynomial-phase-v1/README.md",
+  "papers/candidate-m-polynomial-phase-v1/VERIFICATION.md",
+  "papers/candidate-m-polynomial-phase-v1/byline.tex",
+  "papers/candidate-m-polynomial-phase-v1/independent_check.py",
+  "papers/candidate-m-polynomial-phase-v1/metadata.toml",
+  "papers/candidate-m-polynomial-phase-v1/paper.pdf",
+  "papers/candidate-m-polynomial-phase-v1/paper.tex",
+  "papers/candidate-m-polynomial-phase-v1/references.bib",
+  "papers/candidate-m-polynomial-phase-v1/submission/abstract.txt",
+]
+notes = "Candidate L v2 and M packages, candidate batch reassessment and GF-101 priority audit."
+
+[[assignment]]
+id = "R1-Review-ABCDE-Sonnet"
+wave = "Wave I"
+campaign = "I, II, III and V"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "cross-provider mathematical review"
+status = "completed"
+commit = "611f636ec32ef594d9ab6d63a35348537fa13192"
+deliverables = [
+  "notes/phase45/r1-review-abcde-sonnet.md",
+]
+notes = "Reviewed signed wraps, recurrence, collective carry and order and approximation transfers."
+
+[[assignment]]
+id = "R2-Review-OFGHJW1-Sonnet"
+wave = "Wave I"
+campaign = "IV, VI, VII and VIII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "cross-provider mathematical review"
+status = "completed"
+commit = "63700e78ab8de9f68def4044855c2bbfee1184f0"
+deliverables = [
+  "notes/phase45/r2-review-ofghjw1-sonnet.md",
+]
+notes = "Reviewed named-problem scope, partitions, Lambert, phases, chains and Markov and Bernoulli results."
+
+[[assignment]]
+id = "R3-Review-T-SkillAPI-Sonnet"
+wave = "Wave I"
+campaign = "IX and XIV"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "cross-provider engine review"
+status = "completed"
+commit = "4801382d77de12c80a45abee5df9e7cb80e8d8a2"
+deliverables = [
+  "notes/phase45/r3-review-t-skill-api-sonnet.md",
+]
+notes = "Tested skill discovery, catalogue and exact query and permission boundaries."
+
+[[assignment]]
+id = "R4-Review-O2-Site-Sol"
+wave = "Wave I"
+campaign = "IV and XII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "cross-provider scholarly and site review"
+status = "completed"
+commit = "18f335f96cc545df43fb9631a682385c11723333"
+deliverables = [
+  "notes/phase45/r4-review-o2-site-sol.md",
+]
+notes = "Audited external problem status, sources and site publication boundaries."
+
+[[assignment]]
+id = "R5-Review-ABC-W2-Sol"
+wave = "Wave I"
+campaign = "I, II and VIII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "cross-provider mathematical review"
+status = "completed"
+commit = "982b6bae4cc535eba79b396c32dbb134b508b5e2"
+deliverables = [
+  "notes/phase45/r5-review-abc-w2-sol.md",
+]
+notes = "Audited alternative logarithm arguments and discrepancy hierarchy proofs and verifiers."
+
+[[assignment]]
+id = "Repair-ABCDE-Sol"
+wave = "Wave I"
+campaign = "I, II, III and V"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "R1 repair"
+status = "completed"
+commit = "d6d9586f27cabef799620e61ea8857fc899a39ba"
+deliverables = [
+  "notes/phase45/w1-ab-wrap-recurrence-sol.md",
+  "notes/phase45/w1-c-collective-carry-sol.md",
+  "notes/phase45/w1-de-order-classical-sol.md",
+  "scripts/phase45_ab_wrap_recurrence_sol.py",
+  "scripts/phase45_c_collective_carry_sol.py",
+  "scripts/phase45_de_order_classical_sol.py",
+]
+notes = "Clarified wrap constants and endpoint scope, startup integrality, and transfer certificates."
+
+[[assignment]]
+id = "Repair-OFGHJW1-Sol"
+wave = "Wave I"
+campaign = "IV, VI, VII and VIII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "R2 repair"
+status = "completed"
+commit = "d7d83cbc78c0eb9447a8da1fab1fb224428137cc"
+deliverables = [
+  "notes/phase45/w1-fg-partitions-lambert-sol.md",
+  "notes/phase45/w1-hj-phases-chains-sol.md",
+  "notes/phase45/w1-o1-open-problems-sol.md",
+  "notes/phase45/w1-wildcard-sol.md",
+  "scripts/phase45_fg_partitions_lambert_sol.py",
+  "scripts/phase45_hj_phases_chains_sol.py",
+  "scripts/phase45_o1_open_problems_sol.py",
+  "scripts/phase45_wildcard_sol.py",
+]
+notes = "Scoped clearance, carry and Markov laws and made exact verification fail closed."
+
+[[assignment]]
+id = "Repair-O2-Site-Sonnet"
+wave = "Wave I"
+campaign = "IV and XII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "R4 repair"
+status = "completed"
+commit = "be092828fff092d3829ed2123e67d10364ac4df2"
+deliverables = [
+  ".github/workflows/pages.yml",
+  "docs/benchmarks/OP-SCHEMA.md",
+  "docs/benchmarks/open-problems.toml",
+  "scripts/open_problems.py",
+  "scripts/site.py",
+  "scripts/site_open_problems.py",
+  "scripts/test_open_problems.py",
+  "scripts/test_site.py",
+]
+notes = "Corrected evidence and source scopes and strengthened publication input checks."
+
+[[assignment]]
+id = "Repair-ABC-W2-Sonnet"
+wave = "Wave I"
+campaign = "I, II and VIII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "R5 repair"
+status = "completed"
+commit = "a3d6c3e388cfef2f6910f411569d8257deb1e6fa"
+deliverables = [
+  "notes/phase45/w1-abc-alternative-sonnet.md",
+  "notes/phase45/w1-wildcard-sonnet.md",
+  "scripts/phase45_abc_alternative_sonnet.py",
+  "scripts/phase45_wildcard_sonnet.py",
+]
+notes = "Added decaying-tail and clipped-run hypotheses and repaired promise and threshold arguments."
+
+[[assignment]]
+id = "W2-T6-AgentWorkflowDemo-Sonnet"
+wave = "Wave II"
+campaign = "IX"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "agent workflow validation"
+status = "completed"
+commit = "49056e9c5b3ea67a55bc2bcb0dad5c0f6157daa6"
+deliverables = [
+  "notes/phase45/w2-t6-agent-workflow-demo-sonnet.md",
+  "scripts/phase45_t6_workflow_demo_sonnet.py",
+]
+notes = "Exercised real retrieval, scope, exports, independent checks and request proposals on scratch data and copied receipts."
+
+[[assignment]]
+id = "W2-U-ExplorerImpl-Sol"
+wave = "Wave II"
+campaign = "X"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "UI implementation"
+status = "completed"
+commit = "ee942293f8c02186a2a35b6b4ecf72eb5c5c6018"
+deliverables = [
+  "docs/engine/README.md",
+  "notes/phase45/w2-u-explorer-impl-sol.md",
+  "scripts/arithmetic_engine/dashboard.css",
+  "scripts/arithmetic_engine/dashboard.html",
+  "scripts/arithmetic_engine/dashboard.js",
+  "scripts/arithmetic_engine/dashboard.py",
+  "scripts/arithmetic_engine/explorer/api.js",
+  "scripts/arithmetic_engine/explorer/charts.js",
+  "scripts/arithmetic_engine/explorer/exact.js",
+  "scripts/arithmetic_engine/explorer/format.js",
+  "scripts/arithmetic_engine/explorer/projection.py",
+  "scripts/arithmetic_engine/explorer/router.js",
+  "scripts/arithmetic_engine/explorer/svg.js",
+  "scripts/arithmetic_engine/explorer/theme-init.js",
+  "scripts/arithmetic_engine/explorer/views.js",
+  "scripts/test_explorer_ui.py",
+]
+notes = "Built the six Explorer routes, exact filters, compatibility passports and provenance drawer."
+
+[[assignment]]
+id = "W2-S-SearchAdapters-Sol"
+wave = "Wave II"
+campaign = "XI"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "search adapter implementation"
+status = "completed"
+commit = "4a2a24d442a1456374e48f2d3079ea54042875e6"
+deliverables = [
+  "docs/engine/phase45-suites.md",
+  "notes/phase45/w2-s-search-adapters-sol.md",
+  "scripts/arithmetic_engine/discovery.py",
+  "scripts/arithmetic_engine/math_adapters.py",
+  "scripts/arithmetic_engine/phase45_adapters.py",
+  "scripts/arithmetic_engine/phase45_suites.py",
+  "scripts/arithmetic_engine/verifier.py",
+  "scripts/test_arithmetic_phase44.py",
+  "scripts/test_arithmetic_phase45_adapters.py",
+]
+notes = "Added six bounded adapter families and baseline and adaptive scratch suite."
+
+[[assignment]]
+id = "R6-Review-P-Manuscripts-Sol"
+wave = "Wave II"
+campaign = "XIII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "cross-provider manuscript review"
+status = "completed"
+commit = "53a3d9da5a31891bd886cc50f3e6e83cb7beb38e"
+deliverables = [
+  "notes/phase45/r6-review-p-manuscripts-sol.md",
+]
+notes = "Checked archive integrity, simple nonnormality extension, rational-leading phase scope and priority."
+
+[[assignment]]
+id = "R7-Review-US-ExplorerAdapters-Sonnet"
+wave = "Wave II"
+campaign = "X and XI"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "cross-provider UI and adapter review"
+status = "completed"
+commit = "6c7b9861b5deee1b5b8ab5bfbc4dc1403c27b5be"
+deliverables = [
+  "notes/phase45/r7-review-us-sonnet.md",
+]
+notes = "Audited exact projections, hostile markup, retries and mathematical scope of S1 and S2."
+
+[[assignment]]
+id = "Repair-T-SkillAPI-Sol"
+wave = "Wave II"
+campaign = "IX and XIV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "R3 and T6 repair"
+status = "completed"
+commit = "fe82224d36a32146e2e44fae098c02c365642893"
+deliverables = [
+  ".agents/skills/arithmetic-research-engine/SKILL.md",
+  ".claude/skills/arithmetic-research-engine/SKILL.md",
+  "docs/engine/agent-skill.md",
+  "docs/engine/query-api.md",
+  "scripts/arithmetic_engine/api.py",
+  "scripts/arithmetic_engine/catalogue.py",
+  "scripts/arithmetic_engine/cli.py",
+  "scripts/arithmetic_engine/config.py",
+  "scripts/arithmetic_engine/requests_queue.py",
+  "scripts/test_arithmetic_api_skill.py",
+]
+notes = "Corrected exact filtering, EOP retrieval, bounded requests, legacy counts and replay provenance."
+
+[[assignment]]
+id = "Repair-P-Manuscripts-Sonnet"
+wave = "Wave II"
+campaign = "XIII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "R6 repair"
+status = "completed"
+commit = "8467b58ce980e23348564b9a03a6fd8f75f7b327"
+deliverables = [
+  "notes/phase45/w1-p-manuscripts-priority-sonnet.md",
+  "papers/CANDIDATES.md",
+  "papers/candidate-l-divisibility-chain-v2/PRIORITY_AND_READINESS.md",
+  "papers/candidate-l-divisibility-chain-v2/README.md",
+  "papers/candidate-l-divisibility-chain-v2/VERIFICATION.md",
+  "papers/candidate-l-divisibility-chain-v2/independent_check.py",
+  "papers/candidate-l-divisibility-chain-v2/metadata.toml",
+  "papers/candidate-l-divisibility-chain-v2/paper.pdf",
+  "papers/candidate-l-divisibility-chain-v2/paper.tex",
+  "papers/candidate-l-divisibility-chain-v2/references.bib",
+  "papers/candidate-l-divisibility-chain-v2/submission/abstract.txt",
+  "papers/candidate-m-polynomial-phase-v1/PRIORITY_AND_READINESS.md",
+  "papers/candidate-m-polynomial-phase-v1/README.md",
+  "papers/candidate-m-polynomial-phase-v1/VERIFICATION.md",
+  "papers/candidate-m-polynomial-phase-v1/independent_check.py",
+  "papers/candidate-m-polynomial-phase-v1/metadata.toml",
+  "papers/candidate-m-polynomial-phase-v1/paper.pdf",
+  "papers/candidate-m-polynomial-phase-v1/paper.tex",
+  "papers/candidate-m-polynomial-phase-v1/references.bib",
+  "papers/candidate-m-polynomial-phase-v1/submission/abstract.txt",
+]
+notes = "Repaired both manuscripts and evidence ledgers and rebuilt and replayed the packages on Hail."
+
+[[assignment]]
+id = "Repair-US-ExplorerAdapters-Sol"
+wave = "Wave II"
+campaign = "X and XI"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "R7 repair"
+status = "completed"
+commit = "267c8152a51fa58f983e2fa412f3446ac1fdc97c"
+deliverables = [
+  "notes/phase45/w2-s-search-adapters-sol.md",
+  "notes/phase45/w2-u-explorer-impl-sol.md",
+  "scripts/arithmetic_engine/dashboard.html",
+  "scripts/arithmetic_engine/dashboard.js",
+  "scripts/arithmetic_engine/explorer/api.js",
+  "scripts/arithmetic_engine/explorer/charts.js",
+  "scripts/arithmetic_engine/explorer/projection.py",
+  "scripts/arithmetic_engine/explorer/views.js",
+  "scripts/arithmetic_engine/phase45_adapters.py",
+  "scripts/test_arithmetic_phase45_adapters.py",
+  "scripts/test_explorer_ui.py",
+]
+notes = "Repaired rational-leading phases and Lambert strict bounds, added DOM and retry coverage."
+
+[[assignment]]
+id = "W3-Escalation-NamedTargets-Sol"
+wave = "Wave III"
+campaign = "IV, VI, VII and VIII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "mathematical escalation"
+status = "completed"
+commit = "e9fc40b99545adda2c9dd36e18c09a2faf4aed4b"
+deliverables = [
+  "notes/phase45/w3-escalation-named-targets-sol.md",
+  "scripts/phase45_w3_escalation_sol.py",
+]
+notes = "Power-saving Stoneham windows, ternary reproduction, factorial lookahead and independence, prime-radix phase orders."
+
+[[assignment]]
+id = "W3-Lean-DiscoveryIntegration-Sol"
+wave = "Wave III"
+campaign = "XIV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "xhigh"
+role = "Lean formalization"
+status = "completed"
+commit = "86559eb2fea4ab32e9ee4d713a3689f13866e376"
+deliverables = [
+  "Audit.lean",
+  "NormalityChecker.lean",
+  "NormalityChecker/DiscoveryIntegration.lean",
+]
+notes = "Added DiscoveryIntegration, the public import and the 72-public-declaration audit."
+
+[[assignment]]
+id = "R8-Review-W3Escalation-Sonnet"
+wave = "Wave III"
+campaign = "IV, VI, VII and VIII"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "cross-provider mathematical review"
+status = "completed"
+commit = "b2dc56996d231009871e19c61038ad017c700652"
+deliverables = [
+  "notes/phase45/r8-review-w3-escalation-sonnet.md",
+]
+notes = "Reviewed all four Wave III breakthroughs and isolated two verifier issues."
+
+[[assignment]]
+id = "Repair-W3Escalation-Sol"
+wave = "Wave III"
+campaign = "IV, VI, VII and VIII"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "R8 repair"
+status = "completed"
+commit = "c2de0991edb0e9dfe83f71e556ca1edc8eddd541"
+deliverables = [
+  "notes/phase45/w3-escalation-named-targets-sol.md",
+  "scripts/phase45_w3_escalation_sol.py",
+]
+notes = "Made independent replay and optimized-mode checks explicit and corrected proof wording."
+
+[[assignment]]
+id = "R9-Review-Lean-Sonnet"
+wave = "Wave III"
+campaign = "XIV"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "cross-provider Lean audit"
+status = "completed"
+commit = "d6b53a0060fe285606b437ef01240a10678bfd2c"
+deliverables = [
+  "notes/phase45/r9-review-lean-sonnet.md",
+]
+notes = "Replayed build, axiom census and kernel checks on Hail and documented docstring scope findings."
+
+[[assignment]]
+id = "Repair-Lean-Docstrings-Sol"
+wave = "Wave IV"
+campaign = "XIV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "R9 repair"
+status = "completed"
+commit = "31b2dbb23750dc52c9f52e607f93c1ba2ab90cd1"
+deliverables = [
+  "NormalityChecker/DiscoveryIntegration.lean",
+]
+notes = "Clarified exact scopes without changing proof statements and recorded repaired source positions."
+
+[[assignment]]
+id = "W4-Synthesis-Blueprint-Sol"
+wave = "Wave IV"
+campaign = "XIV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "integration blueprint"
+status = "completed"
+commit = "d008c23846a6cfe1aff13f8ac26d0136f04dd714"
+deliverables = [
+  "notes/phase45/w4-synthesis-registry-blueprint-sol.md",
+]
+notes = "Allocated permanent result and barrier IDs, graph additions, EOP links and exact Lean ownership."
+
+[[assignment]]
+id = "W4-A-Registry-Barriers-EOP-Graph-Portal-Sonnet"
+wave = "Wave IV"
+campaign = "IV, XII and XIV"
+model = "claude-sonnet-5-5"
+harness = "claudeAgent"
+effort = "high"
+role = "registry and verification integration"
+status = "completed"
+commit = "4db7506f4d81ade1635592eb87cf4c8ef17a16a9"
+deliverables = [
+  "assets/figures/data/proof-dependency-map.json",
+  "docs/atlas/BARRIERS_SCHEMA.md",
+  "docs/atlas/barriers.toml",
+  "docs/benchmarks/open-problems.toml",
+  "docs/data/topics.toml",
+  "docs/registry/GF.toml",
+  "docs/results.md",
+  "docs/theorems.md",
+  "notes/phase38/coverage-manifest.toml",
+  "notes/phase38/representation-graph.json",
+  "scripts/phase38_validate_inventory.py",
+]
+notes = "Parallel Wave IV-A checkout integrated Stage 0 corrections, registry, barriers, EOP, topic and graph changes, and regenerated derived data."
+
+[[assignment]]
+id = "W4-B-Docs-Q77-Ledgers-Surveys-Sol"
+wave = "Wave IV"
+campaign = "XIV"
+model = "gpt-6.2-sol"
+harness = "codex_codex_manual"
+effort = "high"
+role = "checkpoint and survey integration"
+status = "completed"
+source_commit = "d008c23"
+deliverables = [
+  "notes/phase45/README.md",
+  "notes/phase45/formal-phase45.md",
+  "notes/phase45/assignment-manifest.toml",
+  "notes/phase45/research-ledger.md",
+  "notes/phase45/opportunistic-ledger.md",
+  "README.md",
+  "docs/open-problems.md",
+  "docs/principal-results.md",
+  "docs/survey.md",
+]
+notes = "Delivered by the commit containing this manifest."
