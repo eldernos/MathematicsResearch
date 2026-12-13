@@ -24,15 +24,15 @@ import urllib.parse
 
 import open_problems
 import portal
-from site_theme import REPO, SITE_TITLE, esc, md_inline, page, repo_link, result_link
+from site_theme import REPO, SITE_TITLE, esc, md_inline, page, repo_link
 
 ROOT = portal.ROOT
 GLOSSARY_TOML = "docs/data/glossary.toml"
 GLOSSARY_MD = "docs/glossary.md"
 SITE_GLOSSARY_URL = "https://eldernos.github.io/MathematicsResearch/glossary/"
 
-REQUIRED = ("slug", "term", "group", "class", "short", "definition", "why", "distinction", "links")
-OPTIONAL = ("notation", "example", "related", "results", "aliases")
+REQUIRED = ("slug", "term", "group", "class", "short", "definition", "why", "distinction", "links", "example")
+OPTIONAL = ("notation", "related", "results", "aliases")
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ANY_ID_RE = re.compile(r"\b(?:(?:ST|LS|MW|CR|DS|AC|CC|SY|OP|GF|BA|BC|BF|EA)-[0-9]{2,3}|TPL-[A-Z0-9]+(?:-[A-Z0-9]+)*)\b")
 STRAY_TAG_RE = re.compile(r"<(?!/?(?:sub|sup)>)[A-Za-z/!]")
@@ -290,7 +290,7 @@ def html_id_link(rid) -> str:
         return repo_link(ID_FILES[prefix][0], rid)
     if prefix == "TPL":
         return repo_link(TPL_FILE, rid)
-    return result_link(rid)
+    return f'<a href="../results/{esc(rid.lower())}/index.html">{esc(rid)}</a>'
 
 
 def md_id_link(rid) -> str:
@@ -304,7 +304,10 @@ def md_id_link(rid) -> str:
 
 
 def html_text(text, ids=True) -> str:
-    out = md_inline(text, ids=False)
+    # Bold labels distinguish project conventions from established terminology.
+    out = "".join("<strong>" + md_inline(p[2:-2], ids=False) + "</strong>"
+                  if p.startswith("**") and p.endswith("**") else md_inline(p, ids=False)
+                  for p in re.split(r"(\*\*[^*]+\*\*)", text))
     if ids:
         out = _outside_code(out, lambda p: ANY_ID_RE.sub(lambda m: html_id_link(m.group(0)), p))
     return out
@@ -346,6 +349,9 @@ def _sources_html(t) -> str:
 
 def _labelled(path, label) -> str:
     """repo_link with a label that may carry the small inline markup of the glossary source."""
+    match = re.fullmatch(r"docs/results\.md#([a-z]+-[0-9]+)", path)
+    if match:
+        return f'<a href="../results/{match[1]}/index.html">{md_inline(label, ids=False)}</a>'
     return repo_link(path, "\u0000").replace("\u0000", md_inline(label, ids=False))
 
 
@@ -356,13 +362,17 @@ def term_article(t, groups, classes, by_slug) -> str:
     if t.get("notation"):
         rows.append(("Notation", html_text(t["notation"], ids=False)))
     rows.append(("Definition", html_text(t["definition"])))
+    rows.append(("Convention", esc(classes[t["class"]]["blurb"])))
+    if t.get("aliases"):
+        rows.append(("Also indexed as", " · ".join(html_text(a, ids=False) for a in t["aliases"])))
     rows.append(("Why it matters here", html_text(t["why"])))
-    if t.get("example"):
-        rows.append(("Example", html_text(t["example"])))
+    rows.append(("Example", html_text(t["example"])))
     rows.append(("Distinction", html_text(t["distinction"])))
     if t.get("related"):
         rows.append(("Related terms", _related_html(t, by_slug)))
     rows.append(("Results and notes", _sources_html(t)))
+    if slug in ("disjunctive", "normal-and-simply-normal", "discrepancy", "word-recurrence"):
+        rows.append(("Walkthrough", '<a href="../learn/index.html#words">From eight bits to a frequency law</a>'))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
     return (
         f'<article class="gloss" id="term-{esc(slug)}" data-group="{esc(t["group"])}" data-class="{esc(t["class"])}" '
@@ -391,6 +401,11 @@ def glossary_page(data, base, results=None) -> str:
             f'<li><a href="#term-{esc(t["slug"])}">{md_inline(t["term"], ids=False)}</a></li>'
             for t in sorted_terms(data) if t["group"] == g["key"]) + "</ul>"
         for g in data["group"])
+    symbols = sorted((t for t in data["term"] if t.get("notation")),
+                     key=lambda t: plain(t["notation"]).casefold())
+    notation = "".join(
+        f'<dt><a href="#term-{esc(t["slug"])}">{html_text(t["notation"], ids=False)}</a></dt>'
+        f'<dd>{md_inline(t["term"], ids=False)}</dd>' for t in symbols)
     sections = "".join(
         f'<section class="gloss-letter" id="letter-{c.lower()}" aria-labelledby="letter-{c.lower()}-h">'
         f'<h2 id="letter-{c.lower()}-h">{c}</h2>'
@@ -401,11 +416,15 @@ def glossary_page(data, base, results=None) -> str:
     class_key = "".join(f'<dt>{esc(c["label"])}</dt><dd>{esc(c["blurb"])}</dd>' for c in data["class"])
     body = f"""
 <h1>Glossary</h1>
-<p class="lede">The terms, notation and labels that this project introduces, specializes or uses in a project-specific way, with the exact definition behind each and where it is proved.</p>
-<p>This is not a dictionary of elementary mathematics. Each entry says what the term means in this repository, why it matters for the results, a distinction that is easy to get wrong, and links to the registry results and notes that state and prove the underlying facts. The linked statement is authoritative. An entry marked <em>standard terminology</em> is used with its standard meaning and is listed only for the precise convention the project relies on; the project did not introduce it.</p>
-<div class="notice" role="note">Cross-model review is not independent human peer review. Evidence labels are explained in the <a href="#term-kernel-verified">verification entries</a> and on the <a href="../verification/index.html#evidence">Verification page</a>.</div>
+<p class="lede">Browse {n} entries by letter, topic or symbol. Each entry gives the convention used here, an example and sources.</p>
+<p>Start with <a href="#term-discrepancy">discrepancy and its limits</a>,
+<a href="#term-translation-kernel">the project’s notation <i>K</i><sub><i>b</i></sub></a>
+or <a href="#term-normal-and-simply-normal">normality</a>.
+The <a href="../learn/index.html">worked example</a> starts with eight binary digits.</p>
+<p class="small">For proof status see <a href="../verification/index.html#evidence">evidence labels</a>.
+Cross-model review is not independent human peer review.</p>
 
-<form id="gloss-controls" class="gloss-controls" role="search" aria-label="Search and filter the glossary" onsubmit="return false" hidden>
+<form id="gloss-controls" class="gloss-controls" role="search" aria-label="Search and filter the glossary" hidden>
 <div class="gloss-row">
 <div class="gloss-grow"><label for="gloss-q">Search terms and definitions</label>
 <input id="gloss-q" type="search" autocomplete="off" spellcheck="false" placeholder="carry, deadline, K_b, verification gate"></div>
@@ -420,6 +439,7 @@ def glossary_page(data, base, results=None) -> str:
 <noscript><p class="small">Search and filters need JavaScript. The A to Z index, the topic lists and every entry below work without it.</p></noscript>
 
 <nav class="gloss-az" aria-label="Jump to a letter"><ul>{az}</ul></nav>
+<details class="gloss-topics" id="notation"><summary>Notation index</summary><dl class="terms">{notation}</dl></details>
 <details class="gloss-topics"><summary>Browse by topic</summary>{topics}</details>
 <details class="gloss-topics"><summary>The five terminology classes</summary><dl class="terms">{class_key}</dl></details>
 
@@ -496,12 +516,15 @@ GLOSSARY_JS = """\
     var art = el.closest ? el.closest('.gloss') : null;
     var letter = el.closest ? el.closest('.gloss-letter') : null;
     if ((art && art.hidden) || (letter && letter.hidden)) { q.value = ''; group.value = ''; cls.value = ''; apply(); }
+    if (el.tagName === 'DETAILS') { el.open = true; }
     if (art) {
       var d = art.querySelector('details');
       if (d) { d.open = true; }
     }
     if (el.scrollIntoView) { el.scrollIntoView(); }
+    if (art) { art.querySelector('summary').focus({preventScroll: true}); }
   }
+  form.addEventListener('submit', function (event) { event.preventDefault(); apply(); });
   form.hidden = false;
   fromQuery();
   q.addEventListener('input', apply);
@@ -509,6 +532,10 @@ GLOSSARY_JS = """\
   cls.addEventListener('change', apply);
   clear.addEventListener('click', function () { q.value = ''; group.value = ''; cls.value = ''; apply(); q.focus(); });
   window.addEventListener('hashchange', openHash);
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) { openHash(); }
+  });
   apply();
   openHash();
 }());
@@ -537,7 +564,10 @@ def glossary_markdown(data) -> str:
            "and it changes no evidence label or benchmark status.\n",
            f"{n} entries in {len(groups)} topics. Terminology classes: "
            + "; ".join(f"**{c['label']}** ({c['blurb'].rstrip('.').lower()})" for c in data["class"]) + ".\n",
-           "## Contents\n"]
+           "## Notation index\n"]
+    for t in sorted((t for t in data["term"] if t.get("notation")), key=lambda t: plain(t["notation"]).casefold()):
+        out.append(f"- {t['notation']} · [{plain(t['term'])}](#term-{t['slug']})")
+    out.append("\n## Contents\n")
     for g in data["group"]:
         links = " · ".join(f"[{plain(t['term'])}](#term-{t['slug']})" for t in sorted_terms(data) if t["group"] == g["key"])
         out.append(f"- **{g['label']}.** {links}")
@@ -558,8 +588,7 @@ def glossary_markdown(data) -> str:
                 out.append(f"- **Notation.** {t['notation']}")
             out.append(f"- **Definition.** {_md_text_ids(t['definition'])}")
             out.append(f"- **Why it matters here.** {_md_text_ids(t['why'])}")
-            if t.get("example"):
-                out.append(f"- **Example.** {_md_text_ids(t['example'])}")
+            out.append(f"- **Example.** {_md_text_ids(t['example'])}")
             out.append(f"- **Distinction.** {_md_text_ids(t['distinction'])}")
             if t.get("related"):
                 out.append("- **Related terms.** " + " · ".join(

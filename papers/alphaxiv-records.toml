@@ -19,7 +19,10 @@ versions = [{ version = "1.0", release = "manuscripts-v2.0.0", dir = "06-multipl
 [[record]]
 id = "I"
 alphaxiv = "https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers"
-versions = [{ version = "2.0", release = "manuscripts-v2.0.0", dir = "01-stoneham-polynomials-v2", published = "2026-11-26", route = "web form" }]
+versions = [
+  { version = "2.0", release = "manuscripts-v2.0.0", dir = "01-stoneham-polynomials-v2", published = "2026-11-26", route = "web form", platform_version = "v1", license = "CC-BY-4.0", public_pdf_sha256 = "51a6769cda364b1d517fb5512db2e91635ce9ff78651ac573c78178ce6624f2d" },
+  { version = "3.0", release = "untagged", dir = "01-stoneham-polynomials-v3", published = "2026-12-12", route = "web form (new_version_of)", platform_version = "v2", license = "CC-BY-4.0", public_pdf_sha256 = "ad8cf6c98a5149779de342afbc498654ac6a82b4e5286f2a45d258465e3f0eb7" },
+]
 
 [[record]]
 id = "VII"
@@ -30,3 +33,19 @@ versions = [{ version = "1.0", release = "manuscripts-v2.0.0", dir = "07-synthet
 id = "X"
 alphaxiv = "https://www.alphaxiv.org/abs/2611.arithmetic-of-extreme-discrepancy"
 versions = [{ version = "1.0", release = "manuscripts-v2.0.0", dir = "10-discrepancy-arithmetic", published = "2026-11-26", route = "web form" }]
+
+# Published by the owner through the alphaXiv web form on 12 December 2026 (manual submission; AI Track).
+
+[[record]]
+id = "candidate-s-radix-discrepancy-gap"
+alphaxiv = "https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap"
+versions = [
+  { version = "1.0", release = "untagged", dir = "candidate-s-radix-discrepancy-gap-v1", published = "2026-12-12", route = "web form", platform_version = "v1", platform_license = "alphaXiv non-exclusive", public_pdf_sha256 = "5c12216b0474a199b77905f7f2a2cfbed93f5cf32e29619c3b947c6ef703439e", repo_pdf_sha256 = "ca23783944205de63fd1e5f56cf779a3459499bbd70e693c093a5bde22abe2eb" },
+]
+
+[[record]]
+id = "candidate-p-quadratic-binary-ones-short"
+alphaxiv = "https://www.alphaxiv.org/abs/2612.quadratic-binary-ones"
+versions = [
+  { version = "1.0", release = "untagged", dir = "candidate-p-quadratic-binary-ones-short-v1", published = "2026-12-12", route = "web form", platform_version = "v1", license = "CC-BY-4.0", public_pdf_sha256 = "c05f3fc580b6cea8d679367e240f23d3cd4e620eda1b47335af68f8d830cb707" },
+]

@@ -1,0 +1,15 @@
+% Owner name and affiliation follow the approved Candidate P byline.
+% The release license is pending owner decision.
+\newcommand{\OwnerAuthor}{Christopher Anderson}
+\newcommand{\OwnerAffiliation}{Independent Researcher}
+\newcommand{\OwnerContact}{\href{https://github.com/eldernos/MathematicsResearch/issues}{Corrections and comments}}
+\newcommand{\ReleaseLabel}{Unreleased candidate}
+\newcommand{\LicenseLine}{\copyright\ 2026 Christopher Anderson}
+\newcommand{\makebyline}[2]{%
+  {\large \OwnerAuthor\par}%
+  {\small \OwnerAffiliation\par}%
+  \vspace{0.3em}
+  {\small Version #1 \enspace$\cdot$\enspace #2 \enspace$\cdot$\enspace \ReleaseLabel\par}%
+  {\footnotesize \OwnerContact\par}%
+  {\footnotesize \LicenseLine\par}%
+  \hypersetup{pdfauthor={\OwnerAuthor}}}

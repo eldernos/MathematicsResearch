@@ -10,6 +10,34 @@ The terms, notation and labels that this project introduces, specializes or uses
 
 93 entries in 5 topics. Terminology classes: **Project-specific terminology** (a name introduced or fixed by this project); **Project-specific notation** (a symbol or letter convention used in the project's statements); **Specialized project convention** (an existing idea used here with a specific meaning, normalization or scope); **Standard terminology** (used with its standard mathematical meaning; listed for the precise convention or distinction the project relies on); **Workflow and evidence terminology** (how results are labelled, identified, reviewed and verified).
 
+## Notation index
+
+- *A*<sub>*j*</sub> · [Raw arrivals](#term-raw-arrivals)
+- benchmark value `external` · [External input](#term-external-input)
+- benchmark value `open` · [Open](#term-open-evidence)
+- *C*<sub>*k*</sub>(*n*) · [Displaced arrival](#term-displaced-arrival)
+- *D*<sub>*b*</sub> (𝒟<sub>*b*</sub>), quotient ℝ/*D*<sub>*b*</sub> · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers)
+- *d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*) · [Finite-state information distance](#term-information-distance)
+- dim<sub>FS</sub>, Dim<sub>FS</sub> · [Finite-state dimension](#term-finite-state-dimension)
+- *D*<sub>*N*</sub>(*x*; *b*), *D*<sup>+</sup>, *D*<sup>−</sup>, *D*<sub>∞</sub> · [Extreme interval discrepancy](#term-discrepancy)
+- *E*(*Q*), *E*<sub>+</sub>(*Q*), *E*<sup>∗</sup>(*Q*), *Q* = 2<sup>*k*</sup> · [Lambert value and stretch](#term-lambert-stretch)
+- *k*-normal · [Normality through order k](#term-normality-through-order-k)
+- *K*<sub>*b*</sub> · [Numerical translation kernel](#term-translation-kernel)
+- *M*<sub>*b*</sub> · [Zero-orbit subgroup](#term-zero-orbit-subgroup)
+- *M*<sub>*N*</sub> · [Completion deadline](#term-completion-deadline)
+- *P*; with clearing budget *D* and cutoff slopes (*H*, *B*) · [Precision budget](#term-precision-budget)
+- registry status `computation` · [Finite certificate](#term-finite-certificate)
+- registry status `lean` · [Kernel-verified](#term-kernel-verified)
+- registry status `lean+paper` · [Lean-supported paper proof](#term-lean-supported-paper-proof)
+- registry status `paper` · [Paper proof](#term-paper-proof)
+- *R*<sub>*G*</sub> versus *M*<sub>*G*</sub> · [Reduced dyadic depth](#term-reduced-dyadic-depth)
+- *U*<sub>*N*</sub> · [Unfinished aggregate](#term-unfinished-aggregate)
+- *W* · [Usable observation window](#term-usable-observation-window)
+- *x* ↦ 1 − *x* · [Complement involution](#term-complement-involution)
+- κ versus 1/2 · [Carry seam](#term-carry-seam)
+- μ(*t*) · [Packet support and packet overlap](#term-packet-support-overlap)
+- Ω(*N*) · [Open group](#term-open-group)
+
 ## Contents
 
 - **Representation and approximation.** [Adelic masking](#term-adelic-masking) · [Arithmetic frontier](#term-arithmetic-frontier) · [Arithmetic representation](#term-arithmetic-representation) · [Chronological rewrite and non-chronological transformation](#term-chronological-rewrite) · [Denominator rate](#term-denominator-rate) · [Moment cancellation](#term-moment-cancellation) · [Native clock and native row](#term-native-clock-and-row) · [Pareto frontier of representations](#term-pareto-frontier) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Precision budget](#term-precision-budget) · [Prime-band cancellation](#term-prime-band-cancellation) · [Protected prime](#term-protected-prime) · [Radix-supported denominator depth](#term-radix-supported-denominator-depth) · [Rational radix-orbit model](#term-rational-orbit-model) · [Representation template](#term-representation-template) · [Shifted denominator depth](#term-shifted-denominator-depth) · [Usable observation window](#term-usable-observation-window)
@@ -53,6 +81,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** For a reduced *S* = *A*/(*b*<sup>*a*</sup>*q*) with *a* > *P* ≥ 1, every length-*P* base-*b* word *w* is uniquely realized by a reduced rational with identical (*b*<sup>*a*</sup>*q*, *V*, *U* mod *b*<sup>*a* − *P*</sup>) and identical post-clearing orbit. The decomposition *S* = *I* + *U*/*b*<sup>*a*</sup> + *V*/*q* separates the real, *b*-adic and off-radix components.
 - **Why it matters here.** It is the structural barrier on any argument that tries to read digits of *x* from the orbit and low *b*-adic congruences of an approximant that has not cleared yet. It tells proofs which additional information they must supply.
+- **Example.** The fractions 1/8 and 5/8 have different first bits. After one binary shift both give 1/4 modulo one.
 - **Distinction.** It is a barrier on a *method* (pre-clearing transfer from off-radix and low *b*-adic data alone), not a statement about the digits of any particular constant. It is bypassed by information that distinguishes the words, such as value-level coincidences or non-chronological truncations.
 - **Related terms.** [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Chronological rewrite and non-chronological transformation](#term-chronological-rewrite) · [Prime-band cancellation](#term-prime-band-cancellation)
 - **Results and records.** [BA-127](atlas/barriers.toml) · [GF-266](results.md#gf-266)
@@ -64,6 +93,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** A frontier record identifies an expansion **and its choice of summation stage**. Two stage rules for the same series can give different corrections. At shift *n*, the scaled partial sum has an integer prefix and a residual; the outstanding correction, innovation and disagreement between two approximants are read from these. Frontiers carry `CV-NN` identifiers in the convergence-frontier atlas.
 - **Why it matters here.** Digits are decided at the frontier: this is where carries form and where two representations of one number can be compared. Word certificates, entropy transfer and constraint synthesis are all statements about frontiers.
+- **Example.** For log 2, stop after *n* + 2 Taylor terms at level *n*. The first eight such levels force the binary prefix `101100`.
 - **Distinction.** The frontier is an approximation device, not a property of the number: the same number has many frontiers. A statement about one frontier (for example its transitions) says nothing about another until a transfer theorem is proved. Also called the *approximation frontier* in the older notes.
 - **Related terms.** [Arithmetic representation](#term-arithmetic-representation) · [Native clock and native row](#term-native-clock-and-row) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Pareto frontier of representations](#term-pareto-frontier)
 - **Results and records.** [GF-87](results.md#gf-87) · [GF-116](results.md#gf-116)
@@ -85,8 +115,9 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 *Project-specific terminology.* A chronological rewrite changes how a series is written but not the order in which its terms enter the prefixes; a non-chronological transformation changes the truncation or the value-level form.
 
-- **Definition.** The chronological prefixes of the Taylor series for −log(1 − *t*) are Σ<sub>*n* ≤ *N*</sub> 2<sup>−*n*</sup>/*n*. A rewrite that returns the series coefficientwise has the same exponent-weight function ω(*n*) = 1/*n* and therefore the same chronological prefixes; every barrier phrased for those prefixes transfers verbatim ([BA-10](atlas/barriers.toml), [BA-37](atlas/barriers.toml), [BA-52](atlas/barriers.toml)). New information requires a non-chronological truncation, a substitution, or a value-level coincidence between logarithms.
+- **Definition.** At *t* = 1/2 the chronological prefixes of the Taylor series for −log(1 − *t*) are Σ<sub>*n* ≤ *N*</sub> 2<sup>−*n*</sup>/*n*. A rewrite that returns the series coefficientwise has the same exponent-weight function ω(*n*) = 1/*n* and therefore the same chronological prefixes; every barrier phrased for those prefixes transfers verbatim ([BA-10](atlas/barriers.toml), [BA-37](atlas/barriers.toml), [BA-52](atlas/barriers.toml)). New information requires a non-chronological truncation, a substitution, or a value-level coincidence between logarithms.
 - **Why it matters here.** It identifies which reformulations are cosmetic for the barriers and which can in principle bypass them. Positive partitions and prime-band identities are non-chronological in this sense.
+- **Example.** Splitting the log 2 Taylor sum into odd and even indices and stopping both at index 4 still gives 1/2 + 1/8 + 1/24 + 1/64.
 - **Distinction.** ‘Class-R rewrite’ is the name of the invariance statement, not a method that works around the barriers. A rewrite that preserves chronological prefixes cannot, on that account alone, beat a prefix barrier.
 - **Related terms.** [Adelic masking](#term-adelic-masking) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Prime-band cancellation](#term-prime-band-cancellation) · [Arithmetic representation](#term-arithmetic-representation)
 - **Results and records.** [BA-10](atlas/barriers.toml) · [BA-37](atlas/barriers.toml) · [BA-52](atlas/barriers.toml)
@@ -98,6 +129,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** For approximants *S*<sub>*n*</sub> to *x* with real precision *P*<sub>*n*</sub> = −log<sub>*b*</sub>|*x* − *S*<sub>*n*</sub>|, the *odd-denominator rate* is the limsup of log(odd denominator)/*P*<sub>*n*</sub>, in natural logarithms per bit of real precision. The *combined shifted rate* adds the logarithmic cost of the surviving radix-supported (shifted) depth. For the 24-node ln 2 identity it is 1/14 + (4/7) ln 2, between 0.467512 and 0.467513, below the half-rate.
 - **Why it matters here.** Rational-orbit certificates work only if the denominators are not too large for the precision they deliver. Optimality and barrier theorems for denominator rates mark the limit of that method.
+- **Example.** An odd denominator of 9 at precision 10 bits contributes log(9)/10 to the sequence whose upper limit gives the rate.
 - **Distinction.** The rate 1/2 is optimal among *finite dyadic* logarithm identities ([CC-02](results.md#cc-02)), not among all representations. A better rate for one constant says nothing about another.
 - **Related terms.** [Shifted denominator depth](#term-shifted-denominator-depth) · [Radix-supported denominator depth](#term-radix-supported-denominator-depth) · [Pareto frontier of representations](#term-pareto-frontier)
 - **Results and records.** [CC-02](results.md#cc-02) · [CC-43](results.md#cc-43) · [GF-265](results.md#gf-265) · [BA-122](atlas/barriers.toml)
@@ -109,6 +141,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** For nodes *x*<sub>*i*</sub> with coefficients *a*<sub>*i*</sub> in the top cutoff group, cancellation of primes above a threshold *B* requires the moments Σ *a*<sub>*i*</sub> *x*<sub>*i*</sub><sup>*j*</sup> = 0 for 1 ≤ *j* ≤ *m* when *m* < *H*/*B* ≤ *m* + 1. Intersected with the valuation rows, this gives the 24-node first-moment and 13-node crossing systems.
 - **Why it matters here.** Moment conditions are what turns a prime-band wish into a solvable linear system, and the dual of the system certifies when no representation exists in a stated box.
+- **Example.** Equal weights at 1/2 and −1/2 cancel the first moment. Their second moment sums to 1/2.
 - **Distinction.** The moments here are algebraic conditions on the coefficient–node pairs, not probabilistic moments of digits. Gaussian rational moment cancellation is a distinct construction that removes arbitrarily many native bands for particular logarithms.
 - **Related terms.** [Prime-band cancellation](#term-prime-band-cancellation) · [Protected prime](#term-protected-prime) · [Precision budget](#term-precision-budget)
 - **Results and records.** [GF-264](results.md#gf-264) · [GF-243](results.md#gf-243) · [GF-250](results.md#gf-250)
@@ -120,6 +153,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** A *clock* is the stage rule that fixes which terms are summed at each shift (see arithmetic frontier). The *native* clock is the one the series itself suggests: for example one Taylor term per binary place for ln 2, or hexadecimal shifts for the BBP formula for π. A *native row* is the unmodified coefficient row of such an identity in its own period plane; new rows are obtained by exact linear combinations of native rows that cancel prime bands.
 - **Why it matters here.** Barriers and rates are stated against the native clock and rows, and improvements are measured as departures from them. For example, the order-two π² plane combines two native rows so that the entire native top prime band is eliminated.
+- **Example.** One step of the hexadecimal BBP clock shifts π by four binary places.
 - **Distinction.** ‘Native’ is a bookkeeping convention of the notes, not a defined class of numbers: it names the baseline against which a modified row or clock is compared. The same constant can have several native clocks in different radices.
 - **Related terms.** [Arithmetic frontier](#term-arithmetic-frontier) · [Prime-band cancellation](#term-prime-band-cancellation) · [Moment cancellation](#term-moment-cancellation) · [Representation template](#term-representation-template)
 - **Results and records.** [GF-243](results.md#gf-243) · [GF-90](results.md#gf-90)
@@ -131,6 +165,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** Standard multiobjective notion, applied to searched exact identities. A representation is *dominated* if another is at least as good on every recorded metric (for example odd-denominator rate, shifted depth, coefficient height) and strictly better on one; the nondominated ones form the frontier. In the Phase 42 logarithm search, 139 of 344 outputs and two reference points are nondominated for the 15 recorded metrics.
 - **Why it matters here.** It states precisely what ‘improved representation’ means when several costs compete, and keeps a search result from being summarized by one favourable number.
+- **Example.** If two formulas have the same denominator cost but coefficient heights 3 and 5, the first dominates on these two metrics.
 - **Distinction.** Pareto optimality here is relative to a finite searched alphabet and a stated metric list. Global Pareto optimality over all representations is open. This is the multiobjective notion, unrelated to the Pareto distribution.
 - **Related terms.** [Denominator rate](#term-denominator-rate) · [Shifted denominator depth](#term-shifted-denominator-depth) · [Precision budget](#term-precision-budget)
 - **Results and records.** [GF-265](results.md#gf-265) · [GF-264](results.md#gf-264)
@@ -142,6 +177,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** Write a reduced approximant as *S* = *I* + *U*/*b*<sup>*a*</sup> + *V*/*q* with *q* coprime to *b*. The orbit {*b*<sup>*j*</sup>*S*} is *pre-clearing* while *j* < *a* (the *b*-adic part is still present) and *post-clearing* for *j* ≥ *a*, when only the periodic part *V*/*q* remains. If *a* > *P* (the real precision), every length-*P* digit word is realized by some such rational with the same post-clearing orbit {*b*<sup>*j*</sup>*S*}, *j* ≥ *P*.
 - **Why it matters here.** It explains why a short orbit of a good approximant may carry no information: when the approximant clears later than the precision, the digits it exposes are masked (see adelic masking). Positive-density post-clearing windows are the missing input for several transfers.
+- **Example.** In binary the shifts of 1/12 start at 1/12, 1/6 and then alternate between 1/3 and 2/3.
 - **Distinction.** ‘Post-clearing’ refers to the rational approximant, not to the digits of *x*, and the notes use ‘clearing’ for two nearby operations (removing the *b*-adic part, *j* ≥ *a*, and removing the length-*P* prefix, *j* ≥ *P*), so the cited result fixes which is meant. Statements about the orbit of *S* reach the digits of *x* only inside the window where *S* approximates *x* to the required precision.
 - **Related terms.** [Adelic masking](#term-adelic-masking) · [Usable observation window](#term-usable-observation-window) · [Shifted denominator depth](#term-shifted-denominator-depth) · [Arithmetic frontier](#term-arithmetic-frontier)
 - **Results and records.** [GF-266](results.md#gf-266) · [BA-127](atlas/barriers.toml)
@@ -154,6 +190,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 - **Notation.** *P*; with clearing budget *D* and cutoff slopes (*H*, *B*)
 - **Definition.** In the dyadic logarithm searches, nodes *x* (rational arguments with 0 < |*x*| < 1) are admissible when the termwise precision constraint 2<sup>*P*</sup>|*x*|<sup>*h*</sup> ≤ 1 holds for the cutoff slopes *h* ∈ {*H*, *B*}. The clearing budget *D* bounds the depth *k h* of the binary denominators used. The radix point is moved by *P* before depths are measured (see shifted denominator depth).
 - **Why it matters here.** Rates are meaningful only relative to a stated precision. The exclusion of all representations at (*H*, *B*, *P*) = (24, 10, 120) with *D* ≤ 191 is a statement about exactly this box.
+- **Example.** For *x* = 1/4 and *h* = 3 the precision inequality holds at *P* = 6 with equality.
 - **Distinction.** *P* is a search parameter on a finite alphabet, not a measure of how many digits of the number are known. Results at one *P* do not transfer to smaller or larger *P* unless a nesting argument is given.
 - **Related terms.** [Shifted denominator depth](#term-shifted-denominator-depth) · [Denominator rate](#term-denominator-rate) · [Pareto frontier of representations](#term-pareto-frontier) · [Usable observation window](#term-usable-observation-window)
 - **Results and records.** [GF-264](results.md#gf-264) · [GF-265](results.md#gf-265) · [BA-126](atlas/barriers.toml)
@@ -163,8 +200,9 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 *Project-specific terminology.* Choosing exact coefficients so that every odd prime in a range of sizes drops out of the denominators of a rational prefix.
 
-- **Definition.** In a Taylor-type series, a prime *p* with *p* in a band such as (12*N*, 24*N*] enters a prefix denominator through a single pole. A *native prime band* is the set of primes in a range that the unmodified (native) series admits. Exact rational identities, solved from the valuation equations Σ *a*<sub>*i*</sub> *v*<sub>*p*</sub>(*r*<sub>*i*</sub>) = *v*<sub>*p*</sub>(*T*) together with vanishing moment conditions, can cancel an entire band. The 12-node ln 2 identity cancels the whole band 12*n* < *p* ≤ 24*n*.
+- **Definition.** In a Taylor-type series, a prime *p* with *p* in a band such as (12 *N*, 24 *N*] enters a prefix denominator through a single pole. A *native prime band* is the set of primes in a range that the unmodified (native) series admits. Exact rational identities, solved from the valuation equations Σ *a*<sub>*i*</sub> *v*<sub>*p*</sub>(*r*<sub>*i*</sub>) = *v*<sub>*p*</sub>(*T*) together with vanishing moment conditions, can cancel an entire band. The 12-node ln 2 identity cancels the whole band 12 *n* < *p* ≤ 24 *n*.
 - **Why it matters here.** A cancelled band lowers the odd-denominator rate, and rate improvements measure the strength of a representation. Complete prime-band cancellation above a cutoff is the target of the Phase 42 exclusion result at (*H*, *B*, *P*) = (24, 10, 120).
+- **Example.** In the 12-node logarithm example, the band (12 *n*, 24 *n*] at *n* = 1 contains 13, 17, 19 and 23.
 - **Distinction.** Cancelling a band lowers a rate; it does not prove a digit law. The surviving bands and nonuniform cutoffs still enter, and for the full logarithm the precision-compatible tail near the cutoff lacks the needed estimate.
 - **Related terms.** [Moment cancellation](#term-moment-cancellation) · [Protected prime](#term-protected-prime) · [Native clock and native row](#term-native-clock-and-row) · [Denominator rate](#term-denominator-rate)
 - **Results and records.** [GF-249](results.md#gf-249) · [GF-250](results.md#gf-250) · [GF-243](results.md#gf-243) · [BA-126](atlas/barriers.toml)
@@ -176,6 +214,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** In the Stoneham polynomial results, a prime *p* is *protected* when the hypotheses (*p* ∤ *b*, divisibility and ordering conditions on the exponents) guarantee that a prefix keeps a specific power of *p* in its reduced denominator. In the partition results, the *retained* (protected) set *S* is the finite set of primes in which the regrouped sums are allowed to have denominators; a finite protected set costs only *O*(log *N*) bits.
 - **Why it matters here.** Protected primes are how a proof says exactly which primes it controls. Hypotheses of the form ‘for every prime *p* ∉ *S*’ are statements about unprotected primes.
+- **Example.** Adding 1/3 to 1/9 leaves 4/9. The first summand cannot cancel the second factor of 3 in the denominator.
 - **Distinction.** The word is used for two related roles (surviving prime power in a polynomial prefix, and retained prime in a localized partition). The entry that applies is fixed by the result cited.
 - **Related terms.** [Selective localization](#term-selective-localization) · [Prime-band cancellation](#term-prime-band-cancellation) · [Positive arithmetic partition](#term-positive-arithmetic-partition)
 - **Results and records.** [ST-11](results.md#st-11) · [GF-10](results.md#gf-10) · [GF-248](results.md#gf-248)
@@ -185,8 +224,9 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 *Project-specific terminology.* How deeply the reduced denominator of an approximant is divisible by primes that divide the radix.
 
-- **Definition.** For a reduced rational *S* = *A*/*q* and radix *b*, write the denominator as a part supported on the primes dividing *b* times a part coprime to *b*. The first part is the *radix-supported* part: in base 2 it is the power of 2. Its exponent is the radix-supported depth, the length of the non-periodic part (preperiod) of the radix expansion of *S*; the coprime part is the odd (off-radix) denominator, which fixes the period.
+- **Definition.** For a reduced rational *S* = *A*/*q* and radix *b*, write the denominator as a part supported on the primes dividing *b* times a part coprime to *b*. The least integer *a* ≥ 0 for which the first part divides *b*<sup>*a*</sup> is the radix-supported depth, the length of the non-periodic part (preperiod) of the radix expansion of *S*; the coprime part is the odd (off-radix) denominator, which fixes the period.
 - **Why it matters here.** The radix-supported part fixes the digits of *S* before its expansion becomes periodic, while the off-radix part sets the period and is what lets the orbit of *S* equidistribute. Trading one against the other is the basic cost accounting of the denominator-rate results.
+- **Example.** The fraction 1/12 has binary depth 2. After two shifts its denominator is 3.
 - **Distinction.** A large radix depth with a small odd denominator gives a long exactly determined stretch and a short period; a large odd denominator gives a long period whose orbit can equidistribute. They are not interchangeable, and results are stated with the two measured separately.
 - **Related terms.** [Shifted denominator depth](#term-shifted-denominator-depth) · [Denominator rate](#term-denominator-rate) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit)
 - **Results and records.** [GF-60](results.md#gf-60) · [CC-02](results.md#cc-02)
@@ -196,8 +236,9 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 *Specialized project convention.* Replace a number by the rational number given by a long prefix of its series, and read the statistics of its radix orbit off that rational.
 
-- **Definition.** Multiply *x* by *b*<sup>*n*</sup> and keep only the terms whose digit position is at most *n*. The result is a rational *R*<sub>*n*</sub>, and *b*<sup>*n*</sup>*x* − *R*<sub>*n*</sub> is a small tail, so the fractional parts of *b*<sup>*n*</sup>*x* and *R*<sub>*n*</sub> are close. Along a block, *R*<sub>*n*+*i*</sub> = *b*<sup>*i*</sup>*R*<sub>*n*</sub> while no new term enters, so a large off-radix denominator makes the block nearly equidistributed.
+- **Definition.** Multiply *x* by *b*<sup>*n*</sup> and keep only the terms whose digit position is at most *n*. The result is a rational *R*<sub>*n*</sub>, and *b*<sup>*n*</sup>*x* − *R*<sub>*n*</sub> is a small tail, so the fractional parts of *b*<sup>*n*</sup>*x* and *R*<sub>*n*</sub> are close. Along a block, *R*<sub>*n*+*i*</sub> = *b*<sup>*i*</sup>*R*<sub>*n*</sub> while no new term enters, so orbit estimates can be applied once the required denominator and block-length hypotheses hold.
 - **Why it matters here.** It is the engine of the Stoneham, localized-logarithm and signed-shell results and the basis of the rational-orbit certificates.
+- **Example.** A rational model 1/7 in binary visits 1/7, 2/7 and 4/7 before it repeats.
 - **Distinction.** A model is useful only when its denominator is at most polynomial in the block length. For almost every *x*, accurate models of that size exist on only finitely many blocks of a fixed schedule ([AC-10](results.md#ac-10)), and classical series for ln 2 and π lie outside the hypotheses.
 - **Related terms.** [Denominator rate](#term-denominator-rate) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Arithmetic representation](#term-arithmetic-representation)
 - **Results and records.** [AC-01](results.md#ac-01) · [AC-10](results.md#ac-10) · [ST-01](results.md#st-01)
@@ -209,6 +250,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** In the representation graph, normal, nonnormal and classification *templates* are nodes recording a pattern of arithmetic hypotheses together with the conclusion it yields. A *template match* means a given representation satisfies every hypothesis. Phase 42 transfer-theorem nodes have `TPL` identifiers with the prefix P42, such as `TPL-P42-MULTICLOCK-Q`. Edges carry the hypotheses still missing, and an edge with missing hypotheses is a route gap, not a proved step.
 - **Why it matters here.** Templates organize the many results into reusable routes and make visible when a promising representation fails to match: for example, isolating a normal Stoneham component in a positive partition leaves a remainder that can change the sum.
+- **Example.** The finite-ray template applies to each permitted finite sum. Passing to the full log 2 series needs another estimate ([CR-07](results.md#cr-07)).
 - **Distinction.** A template is a statement about when a conclusion follows, not a certificate that it does. Failure to match is not evidence of nonnormality.
 - **Related terms.** [Template identifiers (TPL)](#term-tpl-identifiers) · [Chronological rewrite and non-chronological transformation](#term-chronological-rewrite) · [Arithmetic representation](#term-arithmetic-representation) · [Selective localization](#term-selective-localization)
 - **Results and records.** [TPL-P42-MULTICLOCK-Q](../notes/phase38/representation-graph.json) · [TPL-P42-EXTREMAL-ENDPOINT](../notes/phase38/representation-graph.json) · [GF-271](results.md#gf-271)
@@ -220,6 +262,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 
 - **Definition.** For a dyadic approximant, shift the radix point by *P* places, that is multiply by 2<sup>*P*</sup>, reduce, and count the remaining power of 2 in the denominator. This is the radix-supported depth that survives *clearing* by the precision shift. For the 24-node ln 2 identity the shifted depth slope is (22 − 14)/14 = 4/7, below the earlier 3/5.
 - **Why it matters here.** Only the shifted depth, not the raw depth, counts against the real precision actually delivered. It enters the combined shifted denominator rate, which the 24-node identity brought below 1/2.
+- **Example.** Multiplying 1/40 by 4 leaves 1/10, so one of the original three binary places survives.
 - **Distinction.** It is a depth of the approximant after shifting, not the number of digits of the number that are determined. The parity-sensitive exact depth law has exceptions, so the slope is a limsup statement.
 - **Related terms.** [Radix-supported denominator depth](#term-radix-supported-denominator-depth) · [Denominator rate](#term-denominator-rate) · [Precision budget](#term-precision-budget) · [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit)
 - **Results and records.** [GF-265](results.md#gf-265) · [BA-122](atlas/barriers.toml)
@@ -232,6 +275,7 @@ How a number is written exactly, where its rational approximants resolve digits,
 - **Notation.** *W*
 - **Definition.** For a rational approximant *S* at shift *n*, a position is usable when the scaled error of *S* leaves a stated margin of bits, so that *S* can be used to read that position. *W* counts such positions in a window. In the Phase 42 optimization, *W* is the number of positions starting at shift 120 with at least four bits of measured error margin, and the witness gives five positions, all before binary clearing.
 - **Why it matters here.** A transfer from an approximant to the true digits can use only positions where the approximant resolves them. The window length is what limits the orbit arguments, and a window that ends before clearing carries little distributional information.
+- **Example.** With a four-bit threshold, consecutive margins 6, 5, 4, 3 give three usable positions.
 - **Distinction.** *W* is a finite measurement of one approximant at one shift. It is not an asymptotic density, and a large window does not by itself give a digit law.
 - **Related terms.** [Pre-clearing and post-clearing orbit](#term-pre-and-post-clearing-orbit) · [Precision budget](#term-precision-budget) · [Arithmetic frontier](#term-arithmetic-frontier)
 - **Results and records.** [GF-266](results.md#gf-266) · [GF-268](results.md#gf-268)
@@ -247,6 +291,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 - **Definition.** A completed group *G* has sum *v*<sub>*G*</sub> = *A*<sub>*G*</sub>/(2<sup>*R*<sub>*G*</sub></sup>*Q*<sub>*G*</sub>) in lowest terms. When *Q*<sub>*G*</sub> = 1, its numerator has bit length *w*<sub>*G*</sub> and its binary digits occupy the digit-support interval [α<sub>*G*</sub>, *R*<sub>*G*</sub>]. In the packet constructions for resets and cyclotomic cells, a completed packet is a finished block of terms whose sum lies in *b*<sup>−*e*</sup>ℤ for some *e*, that is, a radix-terminating rational.
 - **Why it matters here.** Completed packets are the pieces whose digits are exactly known; the information theorems for completed groups ask how much digit information such a packet can carry.
+- **Example.** A packet of sum 5/8 has binary digits `101` and ends at position 3.
 - **Distinction.** ‘Packet’ also names the integer packets Π<sub>*l*</sub> between reset ends in the reset calculus (see reset). In both uses a packet is a block of terms that has been summed, not a block of digits.
 - **Related terms.** [Reduced dyadic depth](#term-reduced-dyadic-depth) · [Packet support and packet overlap](#term-packet-support-overlap) · [Open group](#term-open-group) · [Reset and reset defect](#term-reset-and-reset-defect)
 - **Results and records.** [GF-270](results.md#gf-270) · [GF-259](results.md#gf-259)
@@ -257,7 +302,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 *Project-specific notation.* The largest original atom index that any group touching the first *N* atoms contains. It is an index, not a count of digits.
 
 - **Notation.** *M*<sub>*N*</sub>
-- **Definition.** For a partition 𝒢, *M*<sub>*N*</sub>(𝒢) = max{max *G* : *G* ∈ 𝒢, *G* ∩ [1, *N*] ≠ ∅}, the *chronological closing deadline*. By *M*<sub>*G*</sub> = max *G* one denotes the same for a single group. Known: *M*<sub>*N*</sub> ≤ 16*N*<sup>2</sup> (kernel-verified), *M*<sub>*N*</sub> = *N*<sup>1+o(1)</sup> ([GF-245](results.md#gf-245)), *M*<sub>*N*</sub> ≪ *N*(log *N*)<sup>4</sup>(log log *N*)<sup>20</sup> ([GF-269](results.md#gf-269)), against the universal lower bound *M*<sub>*N*</sub> ≥ *N*(log<sub>2</sub> *N* − 2 log<sub>2</sub> log<sub>2</sub> *N* − *O*(1)).
+- **Definition.** For a partition 𝒢, *M*<sub>*N*</sub>(𝒢) = max{max *G* : *G* ∈ 𝒢, *G* ∩ [1, *N*] ≠ ∅}, the *chronological closing deadline*. By *M*<sub>*G*</sub> = max *G* one denotes the same for a single group. Known: *M*<sub>*N*</sub> ≤ 16 *N*<sup>2</sup> (kernel-verified), *M*<sub>*N*</sub> = *N*<sup>1+o(1)</sup> ([GF-245](results.md#gf-245)), *M*<sub>*N*</sub> ≪ *N*(log *N*)<sup>4</sup>(log log *N*)<sup>20</sup> ([GF-269](results.md#gf-269)), against the universal lower bound *M*<sub>*N*</sub> ≥ *N*(log<sub>2</sub> *N* − 2 log<sub>2</sub> log<sub>2</sub> *N* − *O*(1)).
 - **Why it matters here.** It measures how far into the series one must look to close the groups that start inside the first *N* terms, and so how late a finished dyadic piece can be read.
 - **Example.** Group 91 above has *M*<sub>*G*</sub> = 91 but its reduced dyadic denominator is 2<sup>88</sup> (see reduced dyadic depth).
 - **Distinction.** *M*<sub>*N*</sub> is the largest original atom index, **not** a reliable digit count and not a denominator size. The reduced dyadic denominator of a completed sum can be several bits shorter than its largest atom index, and the shortfall is unbounded. The notation *M*<sub>*N*</sub> is unrelated to the zero-orbit subgroup *M*<sub>*b*</sub>.
@@ -284,6 +329,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 - **Notation.** Ω(*N*)
 - **Definition.** Ω<sub>𝒢</sub>(*N*) = #{*G* ∈ 𝒢 : *u*<sub>*G*</sub> ≤ *N* < *M*<sub>*G*</sub>} with *u*<sub>*G*</sub> = min *G*, the number of open groups at cutoff *N*. A recursive-marker construction keeps Ω(*N*) ≤ 2 at the price of a deadline *N*(log *N*)<sup>8</sup>(log log *N*)<sup>40</sup>. Every partition has at least two open groups infinitely often ([GF-270](results.md#gf-270)), and Ω(*N*) ≤ 2 forces limsup *M*<sub>*N*</sub>/[*N*(log<sub>2</sub> *N*)<sup>2</sup>] ≥ 1 ([BA-130](atlas/barriers.toml)).
 - **Why it matters here.** The number of open groups is how much unfinished arithmetic a partition carries at a given moment. Small Ω keeps the packets nearly sequential.
+- **Example.** A group containing just 2 and 5 is open at cuts 2, 3 and 4. It closes at 5.
 - **Distinction.** ‘Open’ here is a state of a group at a cutoff, not an unsolved problem. The problem status uses the evidence label Open.
 - **Related terms.** [Completed packet](#term-completed-packet) · [Completion deadline](#term-completion-deadline) · [Packet support and packet overlap](#term-packet-support-overlap) · [Unfinished aggregate](#term-unfinished-aggregate)
 - **Results and records.** [GF-270](results.md#gf-270) · [BA-130](atlas/barriers.toml) · [BA-131](atlas/barriers.toml)
@@ -296,6 +342,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 - **Notation.** μ(*t*)
 - **Definition.** For a completed dyadic group with odd numerator, the *actual digit-support interval* is [α<sub>*G*</sub>, *R*<sub>*G*</sub>], where α<sub>*G*</sub> = *R*<sub>*G*</sub> − *w*<sub>*G*</sub> + 1 is the first occupied binary position. The *actual reduced-support overlap multiplicity* is μ<sub>𝒢</sub>(*t*) = #{*G* ∈ 𝒢 : α<sub>*G*</sub> ≤ *t* ≤ *R*<sub>*G*</sub>} at binary column *t*. A marker construction attains maximum two open groups and maximum two overlapping completed support intervals, with carry at most one ([GF-270](results.md#gf-270)).
 - **Why it matters here.** Overlap controls the carries between completed packets. Bounded overlap lets digits of the whole sum be read off packet by packet.
+- **Example.** Support intervals [2, 5] and [4, 7] both cover columns 4 and 5.
 - **Distinction.** Support is the interval of columns actually carrying digits, not the index range of the atoms. A lower bound for digit overlap needs an additional depth assumption on *R*<sub>*G*</sub> ([GF-270](results.md#gf-270)). The names ‘reduced packet support’ and ‘support envelope’ in informal discussion refer to these intervals; the notes use the terms defined here.
 - **Related terms.** [Completed packet](#term-completed-packet) · [Open group](#term-open-group) · [Reduced dyadic depth](#term-reduced-dyadic-depth) · [Terminal carry](#term-terminal-carry)
 - **Results and records.** [GF-270](results.md#gf-270) · [BA-131](atlas/barriers.toml)
@@ -305,7 +352,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 *Project-specific terminology.* A split of the terms of a positive series into finite groups, each with coefficient 1, so that every group sum has a denominator supported on a chosen small set of primes.
 
-- **Definition.** For ln 2 = Σ *a*<sub>*n*</sub> with *a*<sub>*n*</sub> = 1/(*n* 2<sup>*n*</sup>), a *positive ℤ[1/*S*]-partition* partitions ℕ<sub>≥ 1</sub> into finite nonempty sets *G* (each index used once, with coefficient 1) so that each group sum *v*<sub>*G*</sub> = Σ<sub>*n* ∈ *G*</sub> *a*<sub>*n*</sub> lies in ℤ[1/*S*], the rationals whose reduced denominator has all prime factors in the finite set *S* ∋ 2. For *S* = {2} it is a *positive dyadic partition*: every group sum is a dyadic rational.
+- **Definition.** For ln 2 = Σ *a*<sub>*n*</sub> with *a*<sub>*n*</sub> = 1/(*n* 2<sup>*n*</sup>), a positive ℤ[1/*S*]-partition partitions ℕ<sub>≥ 1</sub> into finite nonempty sets *G* (each index used once, with coefficient 1) so that each group sum *v*<sub>*G*</sub> = Σ<sub>*n* ∈ *G*</sub> *a*<sub>*n*</sub> lies in ℤ[1/*S*], the rationals whose reduced denominator has all prime factors in the finite set *S* ∋ 2. For *S* = {2} it is a *positive dyadic partition*: every group sum is a dyadic rational.
 - **Why it matters here.** A partition into dyadic groups regroups the series into finished binary pieces, a non-chronological truncation. How soon each group can close is the completion deadline, and it governs which digits of ln 2 are determined by which finished pieces.
 - **Example.** The group {3, 6, 7, 9, 10, 52, 78, 90, 91} of atoms 1/(*n* 2<sup>*n*</sup>) sums to 14143952357023061622267375/2<sup>88</sup>, a dyadic rational ([GF-270](results.md#gf-270)).
 - **Distinction.** ‘Positive’ means all coefficients equal 1, not a sign condition on the sums. Signed regroupings are a different problem, and they obey the same odd-denominator conservation ([GF-248](results.md#gf-248)).
@@ -320,6 +367,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 - **Notation.** *R*<sub>*G*</sub> versus *M*<sub>*G*</sub>
 - **Definition.** *R*<sub>*G*</sub> = max(0, −*v*<sub>2</sub>(*v*<sub>*G*</sub>)); 2<sup>*R*<sub>*G*</sub></sup> is the exact reduced dyadic denominator (the preperiod length in base 2). The nominal binary depth of the atom *n* is *f*(*n*) = *n* + *v*<sub>2</sub>(*n*), and *E*<sub>*G*</sub> = max<sub>*n* ∈ *G*</sub> *f*(*n*). Phase 41 Problem 6 (*R*<sub>*G*</sub> ≥ *M*<sub>*G*</sub>) is false: (*M*<sub>*G*</sub>, *R*<sub>*G*</sub>) = (91, 88), (171, 163), (715, 702), all checked in Lean.
 - **Why it matters here.** It separates the completion deadline (an index) from the actual denominator and digit support. Overlap and entropy statements concern *R*<sub>*G*</sub>.
+- **Example.** The sum 1/8 + 3/8 reduces to 1/2, so its depth drops from 3 to 1.
 - **Distinction.** Do not read *M*<sub>*N*</sub> or *M*<sub>*G*</sub> as a digit count. Cubic families give unbounded drops *M*<sub>*G*</sub> − *R*<sub>*G*</sub> ≥ (1/3 − ε) log<sub>2</sub> *M*<sub>*G*</sub>.
 - **Related terms.** [Completion deadline](#term-completion-deadline) · [Completed packet](#term-completed-packet) · [Packet support and packet overlap](#term-packet-support-overlap)
 - **Results and records.** [GF-270](results.md#gf-270) · [BA-131](atlas/barriers.toml)
@@ -331,6 +379,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 - **Definition.** For *z* = Σ *c*<sub>*n*</sub> *b*<sup>−*n*</sup> with block ends *E*<sub>*l*</sub>, the phase is Φ<sub>*l*</sub> = {*b*<sup>*E*<sub>*l*</sub></sup>*z*<sub>*E*<sub>*l*</sub></sub>} and it obeys Φ<sub>*l*</sub> = {*b*<sup>*L*<sub>*l*</sub></sup>Φ<sub>*l*−1</sub> + δ<sub>*l*</sub>}. The prefix *resets* exactly when *b*<sup>*E*<sub>*l*</sub></sup>*z*<sub>*E*<sub>*l*</sub></sub> ∈ ℤ, i.e. Φ<sub>*l*</sub> = 0. A *reset defect* is the nonzero residual phase Φ<sub>*l*</sub>. For [BC-01](benchmarks/classical-constants.toml) to [BC-05](benchmarks/classical-constants.toml) the binomial-type series have integer packets, so the reset potential vanishes identically ([GF-259](results.md#gf-259)).
 - **Why it matters here.** Between resets the digits are determined by bounded packets, which gives bounds on finite-state dimension. Classifying defects says when approximate resets still compress.
+- **Example.** At binary position 3 the prefix sum 5/8 resets exactly. A sum of 11/16 leaves phase 1/2.
 - **Distinction.** No doubling block of a logarithmic-type tail is a positional packet reset ([BA-123](atlas/barriers.toml), Bertrand). Bounded coprime denominators of the defects do not by themselves give a finite phase set: radix-adic transients must also be bounded.
 - **Related terms.** [Completed packet](#term-completed-packet) · [Finite-state dimension](#term-finite-state-dimension) · [Protected prime](#term-protected-prime)
 - **Results and records.** [GF-259](results.md#gf-259) · [BA-112](atlas/barriers.toml) · [BA-123](atlas/barriers.toml) · [GF-233](results.md#gf-233)
@@ -342,6 +391,7 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 - **Definition.** Fix a finite prime set *S* containing the prime divisors of the radix. In a *selective* ℤ[1/*S*]-partition the *S*-smooth indices are reserved as singletons. For finitely many positive rows *P*<sub>*i*</sub>(*n*)(*u*/*b*)<sup>*n*</sup>/*n*<sup>*s*<sub>*i*</sub></sup>, a smooth-singleton-preserving ℤ[1/*S*]-partition exists exactly when the negative-valuation atoms at each unprotected prime *p* ∣ *u* sum to a *p*-integral rational. Localizing at {2, 3} admits Li<sub>3</sub>(2/3) and Li<sub>4</sub>(3/4) with log-power deadlines ([GF-271](results.md#gf-271)).
 - **Why it matters here.** It rescues polylogarithms that no ℤ[1/*b*] partition can decompose, and isolates a Stoneham stream inside ln 2 with polylogarithmic deadline.
+- **Example.** With retained primes 2 and 3, the index 12 stays a singleton. The index 10 has a factor outside the set.
 - **Distinction.** Selective retention does not create a template match for the whole ln 2 sum: whole-union preperiod, near-maximal retention period, real-error gap bounds and unprotected-prime conservation obstruct the specified single-prefix uses ([BA-131](atlas/barriers.toml)).
 - **Related terms.** [Protected prime](#term-protected-prime) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Subset-sum bank](#term-subset-sum-bank) · [Representation template](#term-representation-template)
 - **Results and records.** [GF-271](results.md#gf-271) · [BA-131](atlas/barriers.toml)
@@ -351,8 +401,9 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 *Project-specific terminology.* A block of later atoms whose subset sums, taken modulo a prime, hit every residue, so any pole at that prime can be cancelled by adding a bounded set of them.
 
-- **Definition.** The scalar bank theorem: for all sufficiently large primes *p* and every nonzero *B* mod *p*, the subset sums of *B*<sup>*m*</sup>/*m* over *H* ≤ *m* < 2*H* cover the entire field of *p* elements, with *H* = ⌈(log *p*)<sup>4</sup>(log log *p*)<sup>20</sup>⌉ ([GF-269](results.md#gf-269)). The earlier uniform subpower bank took *H* = ⌈*p*<sup>α</sup>⌉ for every fixed 0 < α < 1 ([GF-245](results.md#gf-245)). A Phase 43 elementary replacement gives the joint prime-power width ⌈*C*<sub>*S*,*A*</sub>(log *p*)<sup>4*S*+3</sup>(log log *p*)<sup>2</sup>⌉, hence the scalar width *O*((log *p*)<sup>7</sup>(log log *p*)<sup>2</sup>), with no Breuillard–Varjú, Dobrowolski or prime-number-theorem input ([GF-282](results.md#gf-282)).
+- **Definition.** The scalar bank theorem: for all sufficiently large primes *p* and every nonzero *B* mod *p*, the subset sums of *B*<sup>*m*</sup>/*m* over *H* ≤ *m* < 2 *H* cover the entire field of *p* elements, with *H* = ⌈(log *p*)<sup>4</sup>(log log *p*)<sup>20</sup>⌉ ([GF-269](results.md#gf-269)). The earlier uniform subpower bank took *H* = ⌈*p*<sup>α</sup>⌉ for every fixed 0 < α < 1 ([GF-245](results.md#gf-245)). A Phase 43 elementary replacement gives the joint prime-power width ⌈*C*<sub>*S*,*A*</sub>(log *p*)<sup>4 *S*+3</sup>(log log *p*)<sup>2</sup>⌉, hence the scalar width *O*((log *p*)<sup>7</sup>(log log *p*)<sup>2</sup>), with no Breuillard–Varjú, Dobrowolski or prime-number-theorem input ([GF-282](results.md#gf-282)).
 - **Why it matters here.** It is the arithmetic input that lets a group be completed: choose bank atoms so that the odd prime poles of the group sum cancel. Its width controls the completion deadline.
+- **Example.** Modulo 5, the subset sums of 1, 2 and 3 already include every residue. The theorem prescribes the available summands.
 - **Distinction.** ‘Bank’ names the covering lemma, not a data structure or a store of digits. The analytic scalar width uses Breuillard–Varjú and Dobrowolski as published inputs (the elementary width does not), and the bank concerns residues, not digit statistics.
 - **Related terms.** [Completion deadline](#term-completion-deadline) · [Positive arithmetic partition](#term-positive-arithmetic-partition) · [Selective localization](#term-selective-localization) · [Unfinished aggregate](#term-unfinished-aggregate)
 - **Results and records.** [GF-245](results.md#gf-245) · [GF-269](results.md#gf-269) · [GF-270](results.md#gf-270) · [GF-282](results.md#gf-282) · [BA-119](atlas/barriers.toml)
@@ -364,7 +415,8 @@ Regrouping the terms of a series into finite packets with controlled denominator
 
 - **Notation.** *U*<sub>*N*</sub>
 - **Definition.** With completed groups closed at cutoff *N*, the completed prefix sum is *D*<sub>*N*</sub> = Σ<sub>*M*<sub>*G*</sub> ≤ *N*</sub> *v*<sub>*G*</sub> and the *unfinished chronological aggregate* is *U*<sub>*N*</sub> = Σ<sub>*n* ≤ *N*</sub> *a*<sub>*n*</sub> − *D*<sub>*N*</sub>. Its odd denominator equals the odd part of the denominator of the original prefix ([GF-248](results.md#gf-248)), so its binary length is at least (0.72 − o(1))*N* bits.
-- **Why it matters here.** The conservation of odd denominator shows that no improved deadline can make the unfinished part small in denominator. It is the barrier behind the 0.72*N* compression limit ([BA-121](atlas/barriers.toml)).
+- **Why it matters here.** The conservation of odd denominator shows that no improved deadline can make the unfinished part small in denominator. It is the barrier behind the 0.72 *N* compression limit ([BA-121](atlas/barriers.toml)).
+- **Example.** If the only group crossing a cut consists of indices 2 and 5, the unfinished sum at 3 is the term at 2.
 - **Distinction.** This is a lower bound on the bit length of a rational denominator under chronological partitions. It is **not** a lower bound on digit entropy: a large rational denominator can still carry little information.
 - **Related terms.** [Completion deadline](#term-completion-deadline) · [Open group](#term-open-group) · [Protected prime](#term-protected-prime) · [Positive arithmetic partition](#term-positive-arithmetic-partition)
 - **Results and records.** [GF-248](results.md#gf-248) · [BA-121](atlas/barriers.toml)
@@ -392,6 +444,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** The carry conservation law is written as a discrete derivative, so the net flux across column boundaries telescopes (the Lean declarations `discrete_boundary_flux` and `source_boundary_flux`). *Omitted-prime* boundary-flux transport moves the physical prime-mark counts of omitted primes across shared column boundaries using the true arrival stream *A*<sub>*j*</sub>, combined with high-moment sieve trimming and multi-scale wrapping-arc amplification ([GF-228](results.md#gf-228)).
 - **Why it matters here.** It improved the critical squarefree bound to *D*<sup>+</sup>(*E*<sup>∗</sup>(2); 2) ≤ 0.998422979 (Phase 40) and, with reflected-count recursion, to 0.994447110 (Phase 42), to 0.994440814 on an independent replay and to 0.994137369 by directed shorter-path discrepancy transfer (Phase 43), without assuming independence.
+- **Example.** Two successive changes 5 − 3 and 3 − 1 sum to 5 − 1. The shared boundary cancels.
 - **Distinction.** It is a counting-and-accounting technique for carries; it does not by itself decide the sign of κ − 1/2. The finite algebra is kernel-verified, while the sieve and amplification steps are paper proofs.
 - **Related terms.** [Carry seam](#term-carry-seam) · [Source-disjoint matching](#term-source-disjoint-matching) · [Terminal carry](#term-terminal-carry) · [Signed-digit pricing](#term-signed-digit-pricing)
 - **Results and records.** [GF-228](results.md#gf-228) · [GF-252](results.md#gf-252) · [GF-253](results.md#gf-253) · [GF-273](results.md#gf-273) · [GF-282](results.md#gf-282) · [GF-294](results.md#gf-294)
@@ -404,6 +457,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Notation.** κ versus 1/2
 - **Definition.** For *E*<sup>∗</sup>(2) the mean raw load is exactly 1 and the mean carry κ is compared with 1/2. [GF-186](results.md#gf-186) isolates the exact critical *E*<sup>∗</sup>(2) carry seam as max<sub>μ ∈ *L*</sub> μ(*A* ≡ 1, *d* ≡ 0) over the limit laws μ. Every cluster value of κ lies unconditionally in [0.007085288, 0.999946185] ([GF-228](results.md#gf-228)), and the critical sign κ − 1/2 remains undetermined ([GF-273](results.md#gf-273)).
 - **Why it matters here.** Whether κ exceeds, equals or falls below 1/2 decides the binary one-frequency of *E*<sup>∗</sup>(2): it is the last obstruction to its simple normality, and the target of the all-prefix discrepancy bounds.
+- **Example.** With mean raw load 1 in binary, mean carry 2/5 would leave mean digit 3/5 by conservation.
 - **Distinction.** ‘Seam’ is a name for the critical comparison, not a defined object of its own. The dither barrier shows that no moment, marginal or cylinder duals alone can separate κ from 1/2 in either direction.
 - **Related terms.** [Dither barrier](#term-dither-barrier) · [Packed raw residue](#term-packed-raw-residue) · [Boundary-flux transport](#term-boundary-flux-transport) · [Terminal carry](#term-terminal-carry)
 - **Results and records.** [GF-186](results.md#gf-186) · [GF-228](results.md#gf-228) · [GF-229](results.md#gf-229) · [GF-273](results.md#gf-273) · [BA-105](atlas/barriers.toml)
@@ -415,6 +469,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** **Project-specific:** the name. **Established:** the carry recurrence it uses. Let the raw integer of block *m* be *a*<sub>*m*</sub> = *w* + *ν*(*m*) with 0 ≤ *w* ≤ *B*/2 and *ν*(*m*) ≥ 0, and let the carries *κ*<sub>*m*</sub> ≥ 0 (zero at both ends) satisfy *a*<sub>*m*</sub> + *κ*<sub>*m*+1</sub> = *D*<sub>*m*</sub> + *B* *κ*<sub>*m*</sub> with digit 0 ≤ *D*<sub>*m*</sub> < *B*. A carry out of block *m* needs (*B*/2) *κ*<sub>*m*</sub> ≤ *ν*(*m*) + *κ*<sub>*m*+1</sub>, and summing over the blocks gives (*B*/2 − 1) Σ *κ*<sub>*m*</sub> ≤ Σ *ν*(*m*). Carries therefore occupy a fraction *O*(1/*B*) of the blocks, uniformly in the number of blocks.
 - **Why it matters here.** It is the step that shows aligned blocks of increment-doubling words equal *w* + *ν*(*m*) except on a vanishing fraction, which bounds the block entropy and gives finite-state dimension zero ([GF-298](results.md#gf-298)).
+- **Example.** At radix 8 a raw value 7 with incoming carry 1 produces digit 0 and outgoing carry 1.
 - **Distinction.** A collective bound does not locate the carries, and it gives no bound for a block whose own raw load is large; the hypothesis *w* ≤ *B*/2 is essential. The inequality is kernel-verified for the integer recursion as stated (the Lean lemma `carry_balance`); the use in the dimension argument is a paper proof.
 - **Related terms.** [Arithmetic balance](#term-arithmetic-balance) · [Raw arrivals](#term-raw-arrivals) · [Terminal carry](#term-terminal-carry) · [Finite-state dimension](#term-finite-state-dimension) · [Increment-doubling word](#term-increment-doubling-word)
 - **Results and records.** [GF-297](results.md#gf-297) · [GF-298](results.md#gf-298)
@@ -439,6 +494,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** Source-disjoint collective recoding on smooth negative mark-one tags with common intensity λ = *v* *d*<sub>0</sub>/*k* and intersecting-pair thinning raises the certified saving beyond the separate-source budget by 450×, to more than 9.1243 × 10<sup>−26</sup> per octal digit for *E*<sub>+</sub>(8) ([GF-274](results.md#gf-274)). The saving overcomes the pricing obstruction [BA-118](atlas/barriers.toml) but not the remaining deficit in the octal classification.
 - **Why it matters here.** It is the first non-additive mechanism that beats the separate-source price barrier, and so shows that the obstruction is not an obstruction to the digit law itself.
+- **Example.** Two contributions +1 and −1 in a common column can cancel together even though each costs one separately.
 - **Distinction.** The coupled saving is far smaller than the missing margin: octal simple normality of *E*<sub>+</sub>(8) stays undecided. Individual price minimality for arbitrarily wide recodings in its congruence class is proved ([BA-132](atlas/barriers.toml)).
 - **Related terms.** [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching) · [Boundary-flux transport](#term-boundary-flux-transport)
 - **Results and records.** [GF-252](results.md#gf-252) · [GF-274](results.md#gf-274) · [BA-118](atlas/barriers.toml) · [BA-132](atlas/barriers.toml)
@@ -451,6 +507,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Notation.** *C*<sub>*k*</sub>(*n*)
 - **Definition.** For an arithmetic sequence *a*(*m*) = *b*<sup>*V*(*m*)</sup>*U*(*m*), with *V*(*m*) the radix valuation and *U*(*m*) the remaining unit part, the *displaced arrival sum* at column *n* is *C*<sub>*k*</sub>(*n*) = Σ<sub>*km* − *V*(*m*) = *n*</sub> *U*(*m*). The exact displaced carry-conservation identity reads *C*<sub>*k*</sub>(*n*) + *q*<sub>*n*</sub> = *d*<sub>*n*</sub> + *b* *q*<sub>*n*−1</sub>, where *d*<sub>*n*</sub> is the digit in column *n* and *q*<sub>*n*</sub> is the carry passed into column *n*.
 - **Why it matters here.** The displacement moves sources into different columns than the weights suggest, which is the origin of source collisions in weighted and odd-index Lambert series.
+- **Example.** A binary coefficient of 12 at column 9 contributes its odd part 3 at column 7.
 - **Distinction.** ‘Displaced’ refers to the column, not to a different number: the digit expansion is the same. A bound on displaced arrivals is a bound on the sources in a column, not on the digits in it.
 - **Related terms.** [Raw arrivals](#term-raw-arrivals) · [Terminal carry](#term-terminal-carry) · [Lambert value and stretch](#term-lambert-stretch)
 - **Results and records.** [GF-01](results.md#gf-01) · [GF-02](results.md#gf-02)
@@ -462,6 +519,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** Let (*Y*<sub>*j*</sub>) be a stationary nonnegative integer process of mean 1/2 and (*B*<sub>*j*</sub>) iid fair bits independent of it. Then *A*<sub>*j*</sub> = *B*<sub>*j*</sub> + *Y*<sub>*j*</sub> is a stationary law in the carry-recurrence class with mean raw load 1, carry mean exactly 1/2 and iid fair digits, whatever the dependence of *Y*. The finite algebra is kernel-verified (`dither_word_translation`, `dither_carry_mean`). Variance-1 iid laws realizing κ = 0.311420280, 1/2 and 0.501983918 show that no moment, marginal or cylinder dual alone separates κ from 1/2 in either direction.
 - **Why it matters here.** It tells which proof strategies cannot work for the critical squarefree carry. Any argument must use a feature of the actual stream that dither laws lack, such as growing-width raw block laws.
+- **Example.** Choose the added process to be a second independent sequence of fair bits. The raw symbols 0, 1, 2 then have probabilities 1/4, 1/2, 1/4.
 - **Distinction.** A barrier on *methods* using only the listed observables, not a statement about *E*<sup>∗</sup>(2). The fixed-width stationary exclusion for the actual stream remains open.
 - **Related terms.** [Carry seam](#term-carry-seam) · [Packed raw residue](#term-packed-raw-residue) · [Boundary-flux transport](#term-boundary-flux-transport)
 - **Results and records.** [GF-229](results.md#gf-229) · [GF-253](results.md#gf-253) · [BA-105](atlas/barriers.toml)
@@ -473,6 +531,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** **Project-specific:** the name. **Established:** the series and the prefix integers. For *b*, *c* ≥ 2 the first *c*<sup>*k*</sup> digits of *R*<sub>*b*,*c*</sub> = Σ<sub>*n* ≥ 1</sub> 1/(*b*<sup>*c*<sup>*n*</sup></sup> − 1) spell an integer *w*<sub>*k*</sub> with *w*<sub>1</sub> = 1 and *w*<sub>*k*+1</sub> = (1 + *B*<sub>*k*</sub> + ⋯ + *B*<sub>*k*</sub><sup>*c*−1</sup>) *w*<sub>*k*</sub> + 1, *B*<sub>*k*</sub> = *b*<sup>*c*<sup>*k*</sup></sup>. At (*b*, *c*) = (2, 2) the prefixes are 01, 0110, 01100111, 0110011101101000. The low digits of *w*<sub>*k*</sub> count the level *k*, and the digit-1 frequency of *R*<sub>2,2</sub> is 0.53701074643456627…
 - **Why it matters here.** The recursion reduces every digit statement of the family to integers, and the carry structure is a counter, which gives exact word frequencies, nonnormality with an explicit gap and the discrepancy bounds.
+- **Example.** For *b* = *c* = 2, the first integer is 1 and the next is (1 + 4) · 1 + 1 = 6, with four-bit spelling `0110`.
 - **Distinction.** It is the Thue–Morse recursion with complement replaced by increment, but it is not an automatic word and not Thue–Morse: its prefixes are not complement-symmetric. The paper-level statements are Paper proofs with kernel-verified ingredients; the finite-state dimension statement uses an external theorem.
 - **Related terms.** [Complement involution](#term-complement-involution) · [Collective carry balance](#term-collective-carry-balance) · [Arithmetic balance](#term-arithmetic-balance) · [Arithmetic representation](#term-arithmetic-representation) · [Finite-state dimension](#term-finite-state-dimension)
 - **Results and records.** [GF-297](results.md#gf-297) · [GF-298](results.md#gf-298)
@@ -485,6 +544,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Notation.** *E*(*Q*), *E*<sub>+</sub>(*Q*), *E*<sup>∗</sup>(*Q*), *Q* = 2<sup>*k*</sup>
 - **Definition.** For *Q* > 1 the ordinary Lambert value is *E*(*Q*) = Σ<sub>*n* ≥ 1</sub> 1/(*Q*<sup>*n*</sup> − 1). The signed variant *E*<sub>+</sub>(*Q*) has denominator *Q*<sup>*n*</sup> + 1. A *star* inserts the squarefree indicator μ(*n*)<sup>2</sup> in the numerator. The *stretch* is *k* where *Q* = 2<sup>*k*</sup>. The Erdős–Borwein constant is *E*(2).
 - **Why it matters here.** Most of the recent Lambert results are stated at a fixed stretch, and thresholds (for example the signed binary results starting at stretch 16 or 15) are stated in it.
+- **Example.** At stretch 3 the ordinary first term is 1/7 and the signed first term is 1/9.
 - **Distinction.** ‘Stretch’ is a bookkeeping exponent of *Q*, not a stretch of the digit expansion. Results at one stretch do not transfer to another without a stated argument.
 - **Related terms.** [Raw arrivals](#term-raw-arrivals) · [Displaced arrival](#term-displaced-arrival) · [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching)
 - **Results and records.** [GF-116](results.md#gf-116) · [GF-127](results.md#gf-127) · [GF-134](results.md#gf-134) · [GF-273](results.md#gf-273)
@@ -494,8 +554,9 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 *Project-specific terminology.* The raw load of a block of *w* consecutive columns, reduced modulo 2<sup>*w*</sup>: what the arrivals alone say about those digits before carries from outside the block.
 
-- **Definition.** With *M* = 2<sup>*w*</sup>, let *R* be the raw packed residue of a block of *w* columns modulo *M*, and *U*<sub>*j*,*w*</sub> = *R*/*M* its normalized value, the *w*-bit normalized raw residue. The mean carry is determined by it: κ − 1/2 = ((*M* − 1)/2 − E *R*)/*M* − 1/(2*M*) + *e*<sub>*w*</sub>, with 0 ≤ *e*<sub>*w*</sub> ≤ ε<sub>*w*</sub> at each common prefix cluster law. Lower finite-state dimension equals the lower entropy rate of packed raw residues.
+- **Definition.** With *M* = 2<sup>*w*</sup>, let *R* be the raw packed residue of a block of *w* columns modulo *M*, and *U*<sub>*j*,*w*</sub> = *R*/*M* its normalized value, the *w*-bit normalized raw residue. The mean carry is determined by it: κ − 1/2 = ((*M* − 1)/2 − E *R*)/*M* − 1/(2 *M*) + *e*<sub>*w*</sub>, with 0 ≤ *e*<sub>*w*</sub> ≤ ε<sub>*w*</sub> at each common prefix cluster law. Lower finite-state dimension equals the lower entropy rate of packed raw residues.
 - **Why it matters here.** It turns questions about carries into questions about a fixed-width residue law, and gives a growing-scale collision criterion that escapes the fixed-window dither obstruction.
+- **Example.** At width 3 a packed integer 13 leaves residue 5 and normalized value 5/8.
 - **Distinction.** The residue is of the *raw* sources, before carries. The growing-width laws of the actual stream are far in total variation from every independent fair-bit convolution, while any fixed-window law is matched by a zero-entropy periodic mixture.
 - **Related terms.** [Dither barrier](#term-dither-barrier) · [Carry seam](#term-carry-seam) · [Raw arrivals](#term-raw-arrivals) · [Finite-state dimension](#term-finite-state-dimension)
 - **Results and records.** [GF-253](results.md#gf-253) · [GF-273](results.md#gf-273) · [BA-105](atlas/barriers.toml)
@@ -520,6 +581,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** For the signed Lambert value *E*<sub>+</sub>(8) = Σ 1/(8<sup>*n*</sup> + 1), separate periodic prices *p*<sub>+</sub> = (2, 1, 2, 1) and *p*<sub>−</sub> = (1, 2, 4, 2) are assigned to positive and negative signed digits. With a telescoping borrow potential, the exact uniform hexadecimal mean block cost is 33/16 = 2.0625, against certified arithmetic cost ≤ 2.026393745. A distribution with uniform digits would pay the larger cost, so *E*<sub>+</sub>(8) is simply nonnormal in base 16 and every base 2<sup>ℓ</sup>, ℓ ≥ 4 ([GF-231](results.md#gf-231)).
 - **Why it matters here.** It is the mechanism that gives unconditional simple nonnormality of ordinary signed Lambert values, by comparing a lower bound on cost for uniform digits with an upper bound on the actual cost.
+- **Example.** In the third slot of the displayed price vectors, a positive digit costs 2 and a negative digit costs 4.
 - **Distinction.** Termwise *separate-source* prices use at most 98 percent of the arithmetic budget at every period ([BA-118](atlas/barriers.toml)), and no individual nonnegative integer price can drop below its least residue modulo 2<sup>ℓ</sup> − 1 even with unbounded multi-block replacements ([BA-132](atlas/barriers.toml)). Pricing is a lower-bound test, not a digit law.
 - **Related terms.** [Coupled recoding](#term-coupled-recoding) · [Source-disjoint matching](#term-source-disjoint-matching) · [Boundary-flux transport](#term-boundary-flux-transport) · [Lambert value and stretch](#term-lambert-stretch)
 - **Results and records.** [GF-231](results.md#gf-231) · [BA-108](atlas/barriers.toml) · [BA-118](atlas/barriers.toml) · [BA-132](atlas/barriers.toml)
@@ -529,8 +591,9 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 *Project-specific terminology.* Choosing collisions or matched groups so that no source term is used in two of them, which lets each saving or each forced carry be counted once.
 
-- **Definition.** In the squarefree Lambert series every large interval (*X*/2, *X*] contains at least *cX* pairwise source-disjoint pairs of indices whose arrivals 2*n* − ω(*n*) coincide, separated by at most the square root of log log *X*. For *r* ≥ 2 and every fixed stretch the same holds for disjoint *r*-tuples with common arrival ([GF-116](results.md#gf-116), [GF-136](results.md#gf-136)). In the signed problem, matches between source-disjoint intersecting-tag groups are credited once against the separate-source budget ([GF-252](results.md#gf-252), [GF-274](results.md#gf-274)).
+- **Definition.** In the squarefree Lambert series every large interval (*X*/2, *X*] contains at least *cX* pairwise source-disjoint pairs of indices whose arrivals 2 *n* − ω(*n*) coincide, separated by at most the square root of log log *X*. For *r* ≥ 2 and every fixed stretch the same holds for disjoint *r*-tuples with common arrival ([GF-116](results.md#gf-116), [GF-136](results.md#gf-136)). In the signed problem, matches between source-disjoint intersecting-tag groups are credited once against the separate-source budget ([GF-252](results.md#gf-252), [GF-274](results.md#gf-274)).
 - **Why it matters here.** Disjointness is the hypothesis that makes counting valid: the collision cost can be summed over a positive proportion of sources without double-counting, forcing a strict deficit in the digit frequency.
+- **Example.** Pairs (2, 5) and (5, 8) share source 5, so a disjoint count may credit at most one.
 - **Distinction.** ‘Source’ means a term of the series, not a digit position. The count bounds a deficit but gives no numerical value of the deficit for *E*<sup>∗</sup>(4), and the popcount saving does not reach the simple-normality threshold of *E*(4) or *E*(2).
 - **Related terms.** [Raw arrivals](#term-raw-arrivals) · [Coupled recoding](#term-coupled-recoding) · [Boundary-flux transport](#term-boundary-flux-transport) · [Lambert value and stretch](#term-lambert-stretch)
 - **Results and records.** [GF-116](results.md#gf-116) · [GF-136](results.md#gf-136) · [GF-252](results.md#gf-252) · [GF-274](results.md#gf-274)
@@ -542,6 +605,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Definition.** Only *O*(log *N*) additional source indices can move into the first *N* columns, so the terminal carry is *O*(log *N*). Adding one unit to an approximant affects only a terminal carry chain. Individual carries depend on the chosen rational stage.
 - **Why it matters here.** It bounds how much the choice of truncation can change the digits of a prefix. This is what lets carry statistics of the rational approximant be transferred to those of the number itself.
+- **Example.** Adding one to the binary integer `10111` gives `11000`. The carry passes through three trailing ones.
 - **Distinction.** The terminal chain is at the end of the prefix (just before the cutoff), unlike the interior carries that the many-source argument counts. It is a statement about a chosen stage, not about the intrinsic digits.
 - **Related terms.** [Raw arrivals](#term-raw-arrivals) · [Displaced arrival](#term-displaced-arrival) · [Arithmetic frontier](#term-arithmetic-frontier) · [Carry seam](#term-carry-seam)
 - **Results and records.** [GF-116](results.md#gf-116) · [GF-136](results.md#gf-136)
@@ -555,8 +619,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Project-specific terminology.* Continued fractions whose partial quotients are bounded by a cap (2 or a general *M*), used to build fields of reals with controlled digit distributions.
 
-- **Definition.** The *cap-two* representation is a continued fraction with partial quotients in {1, 2}; a *cap-M* family has partial quotients bounded by *M*. A computably presented real closed field of countably infinite transcendence degree, generated by a uniformly computable algebraically independent sequence of cap-two continued fractions, has every transcendental element absolutely normal ([GF-101](results.md#gf-101), from Fourier decay of Baker–Banaji) and square-root joint rectangle discrepancy *O*(√((1 + log log 4*N*)/*N*)) for every eligible tuple ([GF-126](results.md#gf-126)). Unpaired bounded continued fractions and cap-*M* Fourier decay follow from Li's Theorem 1.5 ([GF-262](results.md#gf-262)).
+- **Definition.** The *cap-two* representation is a continued fraction with partial quotients in {1, 2}; a *cap-M* family has partial quotients bounded by *M*. A computably presented real closed field of countably infinite transcendence degree, generated by a uniformly computable algebraically independent sequence of cap-two continued fractions, has every transcendental element absolutely normal ([GF-101](results.md#gf-101), from Fourier decay of Baker–Banaji) and square-root joint rectangle discrepancy *O*(√((1 + log log 4 *N*)/*N*)) for every eligible tuple ([GF-126](results.md#gf-126)). Unpaired bounded continued fractions and cap-*M* Fourier decay follow from Li's Theorem 1.5 ([GF-262](results.md#gf-262)).
 - **Why it matters here.** It is the second route, besides arithmetic collisions, from representation to intrinsic digit laws: through effective selection and Fourier decay instead of carries.
+- **Example.** The continued fraction [0, 1, 2, 1, 2, …] satisfies the cap-two restriction.
 - **Distinction.** An *eligible* tuple is linearly independent over ℚ modulo the real algebraic numbers. The rate is pointwise on a fresh selection, uses published analytic inputs, and claims no numerical Fourier exponent or uniform effective onset.
 - **Related terms.** [Uniform head cutoff](#term-uniform-head-cutoff) · [Arithmetic representation](#term-arithmetic-representation)
 - **Results and records.** [GF-94](results.md#gf-94) · [GF-101](results.md#gf-101) · [GF-126](results.md#gf-126) · [GF-262](results.md#gf-262)
@@ -566,8 +631,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Project-specific terminology.* In each cell, the lattice of integer relations among the pole coefficients of a tuple of ray sums; it determines their exact joint law.
 
-- **Definition.** For a tuple of ray sums, the *integer kernel of the pole vector* in a cell is the lattice of integer combinations that annihilate the pole coefficients there. For the cell-2 ternary pair it is ℤ(1, 2), and for cells 3 to 5 it is ℤ(3, 2) (kernel-verified alongside bit<sub>*n*</sub>(*T*<sub>1</sub>) + bit<sub>*n*+1</sub>(*T*<sub>2</sub>) = 1). These lattices determine the exact binary joint law of (*T*<sub>1</sub>, *T*<sub>2</sub>), with joint dimensions (1, 1), mutual-information rate one bit and circular box discrepancy (1 + 2*w*)/24 ([GF-258](results.md#gf-258)).
+- **Definition.** For a tuple of ray sums, the *integer kernel of the pole vector* in a cell is the lattice of integer combinations that annihilate the pole coefficients there. For the cell-2 ternary pair it is ℤ(1, 2), and for cells 3 to 5 it is ℤ(3, 2) (kernel-verified alongside bit<sub>*n*</sub>(*T*<sub>1</sub>) + bit<sub>*n*+1</sub>(*T*<sub>2</sub>) = 1). These lattices determine the exact binary joint law of (*T*<sub>1</sub>, *T*<sub>2</sub>), with joint dimensions (1, 1), mutual-information rate one bit and circular box discrepancy (1 + 2 *w*)/24 ([GF-258](results.md#gf-258)).
 - **Why it matters here.** It reduces joint dimension and joint discrepancy of arithmetic tuples to a finite lattice computation per cell, and powers the single-run dimension solver in the toolbox.
+- **Example.** The vector (2, 4) belongs to ℤ(1, 2) but lies outside ℤ(3, 2).
 - **Distinction.** The pole-vector lattice describes one cell; the link from pole kernels to the Haar slice law and the identification with finite-state dimensions is a written proof. Linear independence of rows alone does not give joint uniformity.
 - **Related terms.** [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell) · [Correlated normal heads](#term-correlated-normal-heads) · [Finite-state dimension](#term-finite-state-dimension)
 - **Results and records.** [GF-258](results.md#gf-258) · [GF-275](results.md#gf-275)
@@ -579,6 +645,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** A remainder-budget statement bounds |*D*<sub>*N*</sub>(*x*) − *D*<sub>*N*</sub>(*y*)| ≤ Σ τ<sub>*N*</sub>(*z*<sub>*j*</sub>) + τ<sub>*N*</sub>(*R*<sub>*J*</sub>) with τ<sub>*N*</sub>(*r*) ≤ min(1, (*b*<sup>*m*−1</sup> − 1)|*r*| + (*N* − *m*)/*N*), where *R*<sub>*J*</sub> is the collective remainder after the first *J* terms (kernel-verified, [GF-200](results.md#gf-200)). The entropy version is *H*(*y*<sup>*L*</sup>) ≤ *H*(*x*<sup>*L*</sup>) + *H*(*z*<sup>*L*</sup>) + log 2, which gives Pinsker-type total-variation and discrepancy floors ([GF-197](results.md#gf-197)).
 - **Why it matters here.** It handles aggregates whose components cannot be classified individually: individually normal components can sum to a rational or a *K*<sub>2</sub> aggregate, but cancellation forces strong digit-level dependence ([GF-202](results.md#gf-202)).
+- **Example.** Two omitted terms 1/5 and −1/5 give collective remainder zero even though each is nonzero.
 - **Distinction.** The underlying additive dimension inequalities are known from the literature (Bergelson–Downarowicz; Kamae; Doty–Lutz–Nandakumar), with zero novelty claimed for them. The aggregation criteria need the iterated-limit or moving-cutoff conditions, with a sharp counterexample.
 - **Related terms.** [Finite-state information distance](#term-information-distance) · [Correlated normal heads](#term-correlated-normal-heads) · [Finite-state dimension](#term-finite-state-dimension)
 - **Results and records.** [GF-197](results.md#gf-197) · [GF-198](results.md#gf-198) · [GF-200](results.md#gf-200) · [GF-202](results.md#gf-202)
@@ -602,6 +669,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** A *normal head* is a normal number *y* approximating a target *x* with a small remainder. Correlated heads are normal numbers *y*<sub>1</sub>, …, *y*<sub>*n*</sub> built from jointly normal pieces: for jointly normal (*u*, *v*) and subsets *S*<sub>*i*</sub> of ℤ/*P*, the slice heads *y*<sub>*i*</sub> = *u* + *v*|<sub>*S*<sub>*i*</sub></sub> are normal with exact distance *d*<sub>*b*</sub>(*y*<sub>*i*</sub>, *y*<sub>*j*</sub>) = |*S*<sub>*i*</sub> Δ *S*<sub>*j*</sub>|/*P*, embedding every normalized Hamming cube in (ℝ/*D*<sub>*b*</sub>, *d*<sub>*b*</sub>) ([GF-218](results.md#gf-218)). A tuple such as (*X* + *W*, *Y* + *W*, *X* + *Y* + *W*, *Z*) has normal marginals and joint finite-state dimensions 2 + 1/28 and 2 + 5/32 ([GF-275](results.md#gf-275)).
 - **Why it matters here.** It shows how normality of individual components and of their combinations separate, and measures how much joint information correlated normal numbers carry.
+- **Example.** For a period of four, index sets {0, 1} and {1, 2} differ in two slots. The corresponding heads have distance 1/2.
 - **Distinction.** Normal marginals do not give joint normality. Row linear independence does not imply joint uniformity, and the general entropy-rank and Hall bounds are sharp ([BA-98](atlas/barriers.toml)).
 - **Related terms.** [Finite-state information distance](#term-information-distance) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Collective remainder](#term-collective-remainder) · [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell)
 - **Results and records.** [GF-218](results.md#gf-218) · [GF-275](results.md#gf-275) · [GF-202](results.md#gf-202) · [BA-98](atlas/barriers.toml)
@@ -613,6 +681,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** For an odd prime *p* ∤ *b* with multiplicative order *d* of *b* mod *p*, put *T*<sub>*m*</sub> = Σ<sub>*j* ≥ 0</sub> 1/(*m* *p*<sup>*j*</sup> *b*<sup>*m* *p*<sup>*j*</sup></sup>). For *u* in the *cell* range *S* ≤ *u* < *pS*, form *P*<sub>*u*</sub>(*X*) = Σ<sub>*m* ∈ *M*</sub> *a*<sub>*m*</sub>/(*m* *p*<sup>*j*<sub>*m*</sub>(*u*)</sup>) *X*<sup>*m*</sup>. Then *F* = Σ *a*<sub>*m*</sub>*T*<sub>*m*</sub> is normal in base *b* exactly when the *d*-th cyclotomic polynomial Φ<sub>*d*</sub> divides none of the *P*<sub>*u*</sub> ([CR-01](results.md#cr-01)). Cancellation modulo *p*<sup>*k*</sup> is detected by a cyclotomic polynomial at a lift of 1/*b*; ranks of rationalized cyclotomic moment matrices give cell entropies ([GF-275](results.md#gf-275)).
 - **Why it matters here.** It is the exact normality criterion of the cyclotomic family and the source of resonant, nonnormal limiting distributions when a cell polynomial is divisible.
+- **Example.** The order of 2 modulo 3 is 2, so the test polynomial is Φ₂(*X*) = *X* + 1.
 - **Distinction.** Here ‘resonance’ means the cyclotomic divisibility condition, and ‘cell’ the index range [*S*, *pS*) at which one polynomial governs the local behaviour. The prime *p* must be odd; composite parameters and *p* = 2 are not covered.
 - **Related terms.** [Cellwise annihilator lattice](#term-cellwise-annihilator-lattice) · [Correlated normal heads](#term-correlated-normal-heads) · [Uniform head cutoff](#term-uniform-head-cutoff)
 - **Results and records.** [CR-01](results.md#cr-01) · [GF-258](results.md#gf-258) · [GF-275](results.md#gf-275)
@@ -634,8 +703,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Specialized project convention.* The largest *k* for which every *k*-digit word has its uniform frequency, with uniformity failing at *k* + 1.
 
-- **Definition.** **Established:** *k*-normality (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>). **Project-specific:** the name *exact order* and its use as a graded invariant. A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a*φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 ([GF-272](results.md#gf-272)). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp ([GF-255](results.md#gf-255)).
+- **Definition.** **Established:** *k*-normality (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>). **Project-specific:** the name *exact order* and its use as a graded invariant. A number has *exact order of normality* *k* in base *b* if it is *k*-normal (every word of length *k* has limiting frequency *b*<sup>−*k*</sup>) and not (*k* + 1)-normal. Order is measured with overlapping words. Examples: the fixed triangular series ψ(1/2)/*d* has order zero for every *d*; for *a* φ(−2<sup>−*h*</sup>)/*d* the minimum odd denominators for exact orders 1, 2, 3, 4 are 1, 5, 15, 255 ([GF-272](results.md#gf-272)). For quadratic-exponent *q*-series, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, sharp ([GF-255](results.md#gf-255)).
 - **Why it matters here.** It grades nonnormality by how many levels of the hierarchy hold, and records which denominators and constructions realize which orders (every positive integer occurs).
+- **Example.** The infinite repetition of `01` has binary order 1. Both digits have frequency 1/2 and `00` never occurs.
 - **Distinction.** A *k*-normal number need not be simply normal in a higher power radix, and finite-state dimension can be zero while the order is any prescribed *k* (coupled geometric clocks with a de Bruijn word).
 - **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Normality through order k](#term-normality-through-order-k) · [Order-extension constraints](#term-order-extension-constraints) · [Overlapping and aligned words](#term-overlapping-and-aligned-words) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Oriented residue automaton](#term-oriented-residue-automaton)
 - **Results and records.** [GF-255](results.md#gf-255) · [GF-272](results.md#gf-272) · [GF-29](results.md#gf-29)
@@ -660,6 +730,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** For a uniquely ergodic subshift (*X*, *S*, μ) over {0, …, *b* − 1} with injective radix map π and atomless pushforward ν = π<sub>∗</sub>μ obeying μ([*u*]) ≥ *b*<sup>−(*L*−1)</sup> for all *L* > *L*<sub>0</sub> (automatic for aperiodic linearly recurrent subshifts), the function *g*(*t*) = *F*(*t*) − *t* satisfies *g*(*a*<sub>*w*</sub>) ≤ *g*(*t*) ≤ *g*(*b*<sub>*w*</sub>) on every depth-*L*<sub>0</sub> hull [*a*<sub>*w*</sub>, *b*<sub>*w*</sub>]. The extrema of the distribution function minus the identity therefore occur among the endpoints of the depth-*L*<sub>0</sub> cylinders, and *D*<sub>∞</sub>(*x*; *b*) reduces to a finite computation ([GF-279](results.md#gf-279)).
 - **Why it matters here.** It gave exact native discrepancies of Thue–Morse, Rudin–Shapiro, regular paperfolding and Fibonacci words, and the exact fixed point *D*<sub>∞</sub>(*Y*<sub>2</sub>; 2) = *Y*<sub>2</sub> for Mahler's reciprocal.
+- **Example.** If a hull has endpoint deviations −1/10 and 1/5 under the hypotheses, every deviation inside lies between them.
 - **Distinction.** It needs the cylinder-mass floor; the Fibonacci discrepancy equals 1 − 1/*b* in every base, while the proposed Rudin–Shapiro extremal address −10/3 fails. It is a statement about the constants of automatic and morphic words, not about the classical constants.
 - **Related terms.** [Extreme interval discrepancy](#term-discrepancy) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Template identifiers (TPL)](#term-tpl-identifiers)
 - **Results and records.** [GF-279](results.md#gf-279) · [GF-280](results.md#gf-280) · [TPL-P42-EXTREMAL-ENDPOINT](../notes/phase38/representation-graph.json) · [BF-27](benchmarks/arithmetic-families.toml)
@@ -672,7 +743,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Notation.** dim<sub>FS</sub>, Dim<sub>FS</sub>
 - **Definition.** Standard notion for infinite sequences (Dai–Lathrop–Lutz–Mayordomo), written dim<sub>FS</sub> for the lower and Dim<sub>FS</sub> for the strong (upper) dimension. A number is normal in base *b* exactly when its lower finite-state dimension dim<sub>FS</sub> equals 1 (strong dimension Dim<sub>FS</sub> = 1 alone does not imply normality). The project uses lower and strong dimensions of the digit string and of arithmetic sources, joint dimensions (dim<sub>*J*</sub>, Dim<sub>*J*</sub>) of tuples, and lower entropy rates.
 - **Why it matters here.** It is the quantity that information-transfer theorems move between arithmetic sources and true digits ([GF-110](results.md#gf-110), [GF-122](results.md#gf-122)), and the quantity that resets, packets and clocks bound.
-- **Example.** The ternary ray pair (*T*<sub>1</sub>, *T*<sub>2</sub>) has joint dimensions (1, 1); *T*<sub>1</sub> + 2*T*<sub>2</sub> has (dim<sub>FS</sub>, Dim<sub>FS</sub>) = (1/2, 3/4) ([GF-258](results.md#gf-258)).
+- **Example.** The ternary ray pair (*T*<sub>1</sub>, *T*<sub>2</sub>) has joint dimensions (1, 1); *T*<sub>1</sub> + 2 *T*<sub>2</sub> has (dim<sub>FS</sub>, Dim<sub>FS</sub>) = (1/2, 3/4) ([GF-258](results.md#gf-258)).
 - **Distinction.** Positive finite-state dimension does not imply normality (an iid sequence with one-probability 1/3 has positive entropy yet biased frequency, [GF-103](results.md#gf-103)), and dimension zero does not exclude exact order *k*. Lower dimension fails the triangle inequality, strong dimension satisfies it.
 - **Related terms.** [Finite-state information distance](#term-information-distance) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Correlated normal heads](#term-correlated-normal-heads) · [Reset and reset defect](#term-reset-and-reset-defect)
 - **Results and records.** [GF-110](results.md#gf-110) · [GF-122](results.md#gf-122) · [GF-198](results.md#gf-198) · [GF-258](results.md#gf-258) · [GF-103](results.md#gf-103)
@@ -685,6 +756,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 - **Notation.** *d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*)
 - **Definition.** For any normalized symmetric subadditive cost functional Δ on an additive group, *d*(*x*, *y*) = Δ(*x* − *y*) is a translation-invariant pseudometric whose zero-distance kernel is an equivalence relation. Instantiating Δ = Dim<sub>FS</sub> gives *d*<sub>*b*</sub>. Heads of dimension 1 with tail costs of infimum 0 force full lower dimension ([GF-198](results.md#gf-198)).
 - **Why it matters here.** It turns ‘*x* is a normal head plus a small remainder’ into a metric statement: dim<sub>FS</sub>(*x*) ≥ 1 − Dim<sub>FS</sub>(*x* − *y*) for a normal *y*.
+- **Example.** A periodic difference such as 1/3 in base 2 costs zero, so distance zero need not mean equality.
 - **Distinction.** The discrepancy pseudometric is different: *d*<sub>*b*</sub>(1/3, 0) = 0 while the discrepancy distance is 1/3 in base 2, so no converse modulus exists. The notes use ‘information pseudometric’ for the same object.
 - **Related terms.** [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Finite-state dimension](#term-finite-state-dimension) · [Collective remainder](#term-collective-remainder) · [Correlated normal heads](#term-correlated-normal-heads)
 - **Results and records.** [GF-198](results.md#gf-198) · [GF-197](results.md#gf-197) · [GF-218](results.md#gf-218)
@@ -696,7 +768,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** **Standard:** a digit occurs infinitely often if it appears at infinitely many positions of the expansion. **Project convention:** *full-alphabet recurrence* in base *b* means that all *b* digits do. Every irrational number has at least two digits that occur infinitely often, so for *b* = 2 full-alphabet recurrence holds for every irrational number. For *b* ≥ 3 it is a genuine property: the weak Borel problem asks whether it holds for every irrational algebraic number.
 - **Why it matters here.** It separates ‘no digit is eventually missing’ from every frequency statement. A number that fails it has a digit that is missing from some point on, which places a shifted and rescaled copy of the number in a missing-digit Cantor set.
-- **Example.** The number Σ<sub>*k* ≥ 1</sub> 2·3<sup>−*k*²</sup> has base-3 digits 0 and 2 only, so the digit 1 occurs finitely often. It is irrational because the gaps between its successive nonzero digits tend to infinity. It is not claimed to be algebraic, and Mahler's question asks whether an irrational algebraic number can have this property.
+- **Example.** The number Σ<sub>*k* ≥ 1</sub> 2·3<sup>−*k*<sup>2</sup></sup> has base-3 digits 0 and 2 only, so the digit 1 occurs finitely often. It is irrational because the gaps between its successive nonzero digits tend to infinity. It is not claimed to be algebraic, and Mahler's question asks whether an irrational algebraic number can have this property.
 - **Distinction.** Infinite occurrence of each digit is not simple normality, and it carries no frequency. It is implied by disjunctivity and by positive lower frequency of each digit, and it does not imply either. For *b* = 2 it is elementary, and the occurrence registry never presents it as a result about a named constant.
 - **Related terms.** [Word recurrence](#term-word-recurrence) · [Disjunctive](#term-disjunctive) · [Missing-digit and forbidden-word sets](#term-missing-digit-and-forbidden-word-sets) · [Lower and upper word frequency](#term-lower-and-upper-word-frequency)
 - **Notes.** [Occurrence benchmark format](benchmarks/OCCURRENCE-SCHEMA.md) · [External open-problems registry (EOP-13 and EOP-14)](benchmarks/OP-SCHEMA.md) · [Distribution terminology (survey)](survey.md#distribution-terminology)
@@ -728,7 +800,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Standard terminology.* Standard notions of equidistributed digits, kept strictly separate: all words, words up to length *L*, and single digits.
 
-- **Definition.** In base *b* the number *x* is *simply normal* if every digit has limiting frequency 1/*b*; *L-normal* if every word of length *L* has limiting frequency *b*<sup>−*L*</sup>; *normal* if it is *L*-normal for every *L* ≥ 1, equivalently *D*<sub>*N*</sub> → 0. Frequencies are limiting frequencies of *overlapping* word occurrences at all start positions. Chain: normal ⇒ *L*-normal ⇒ ℓ-normal (ℓ ≤ *L*) ⇒ simply normal, and each arrow is strict.
+- **Definition.** In base *b* the number *x* is *simply normal* if every digit has limiting frequency 1/*b*; *L-normal* if every word of length *L* has limiting frequency *b*<sup>−*L*</sup>; *normal* if it is *L*-normal for every *L* ≥ 1, equivalently *D*<sub>*N*</sub> → 0. Frequencies are limiting frequencies of *overlapping* word occurrences at all start positions. For 1 < ℓ < *L* the implications normal ⇒ *L*-normal ⇒ ℓ-normal ⇒ simply normal are strict.
 - **Why it matters here.** The project's conclusions distinguish these precisely: for example, simple normality can hold while the word 00 has frequency 1/2 (Euler's product, [GF-03](results.md#gf-03)), and one number can be simply normal and nonnormal at once.
 - **Example.** Euler's product *E*<sub>2</sub> = ∏(1 − 2<sup>−*k*</sup>) is simply normal in base 2 while 00 has frequency 1/2.
 - **Distinction.** Normality in base *b* is equivalent to normality in base *b*<sup>*k*</sup> (Maxfield 1953); simple normality is not (simple normality in base 2<sup>ℓ</sup> is about aligned ℓ-blocks). Between multiplicatively independent bases no general implication holds.
@@ -751,11 +823,12 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 ### <a id="term-translation-kernel"></a>Numerical translation kernel
 
-*Project-specific notation.* The set of real numbers whose discrepancy tends to the maximum 1 in base *b*; translating by such a number does not change discrepancy asymptotically.
+*Project-specific notation.* The project writes *K*<sub>*b*</sub> for the set of real numbers whose discrepancy tends to 1 in base *b*. Translating by such a number preserves discrepancy asymptotically.
 
 - **Notation.** *K*<sub>*b*</sub>
-- **Definition.** *K*<sub>*b*</sub> = {*z* : *D*<sub>*N*</sub>(*z*; *b*) → 1}. Equivalently, for every *N* ≥ 1, sup<sub>*y* ∈ ℝ</sub> |*D*<sub>*N*</sub>(*y* + *z*; *b*) − *D*<sub>*N*</sub>(*y*; *b*)| = 1 − *D*<sub>*N*</sub>(*z*; *b*) (kernel-verified, [OP-05](results.md#op-05)), so *z* ∈ *K*<sub>*b*</sub> exactly when translation by *z* changes no discrepancy asymptotically, uniformly in the translated number. It is a subgroup. The strict tower is *K*<sub>*b*</sub> ⊊ *K*<sub>*b*<sup>*k*</sup></sub> for *k* ≥ 2, via 1/(*b*<sup>*k*</sup> − 1) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29)).
+- **Definition.** *K*<sub>*b*</sub> = {*z* : *D*<sub>*N*</sub>(*z*; *b*) → 1}. For every real *z* and every *N* ≥ 1, sup<sub>*y* ∈ ℝ</sub> |*D*<sub>*N*</sub>(*y* + *z*; *b*) − *D*<sub>*N*</sub>(*y*; *b*)| = 1 − *D*<sub>*N*</sub>(*z*; *b*) (kernel-verified, [OP-05](results.md#op-05)), so *z* ∈ *K*<sub>*b*</sub> exactly when translation by *z* changes no discrepancy asymptotically, uniformly in the translated number. It is a subgroup. The strict tower is *K*<sub>*b*</sub> ⊊ *K*<sub>*b*<sup>*k*</sup></sub> for *k* ≥ 2, via 1/(*b*<sup>*k*</sup> − 1) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29)).
 - **Why it matters here.** Membership in *K*<sub>*b*</sub> is the strongest form of nonnormality here (Objective 2), and the kernel structure is how the project transfers results between bases and between additive combinations.
+- **Example.** The binary orbit of 1/2 is eventually zero. Its discrepancy tends to 1, so 1/2 belongs to *K*<sub>2</sub>.
 - **Distinction.** *x* ∉ *K*<sub>*b*</sub> is equivalent to *D*<sup>−</sup> < 1, not to *D*<sup>+</sup> < 1. Membership is independent of disjunctivity. For *b* ≥ 3 simple normality gives *D*<sup>+</sup> ≤ 2/*b* < 1 and so excludes membership, while for *b* = 2 the same argument gives no bound.
 - **Related terms.** [Zero-orbit subgroup](#term-zero-orbit-subgroup) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Extreme interval discrepancy](#term-discrepancy) · [Disjunctive](#term-disjunctive)
 - **Results and records.** [OP-05](results.md#op-05) · [GF-23](results.md#gf-23) · [GF-29](results.md#gf-29) · [GF-01](results.md#gf-01)
@@ -765,8 +838,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Project-specific terminology.* Necessary conditions on denominators, periods or parameters that a number of exact normality order *k* must meet to be normal to a higher order, or to have exactly order *k*.
 
-- **Definition.** **Project-specific:** the name, and the practice of recording such conditions as a list. **Established:** the notion of order, and every congruence or counting argument used. An order-extension constraint is a condition proved to be necessary for exact order *k* in a stated family. Examples: for quadratic-exponent *q*-series with denominator *d*, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, which is sharp ([GF-255](results.md#gf-255)); the minimum odd denominators for exact orders 1, 2, 3, 4 of *a*φ(−2<sup>−*h*</sup>)/*d* are 1, 5, 15, 255 ([GF-272](results.md#gf-272)); for the theta quotient, an order-three denominator, if one exists, exceeds 10<sup>6</sup> ([GF-290](results.md#gf-290)).
+- **Definition.** **Project-specific:** the name, and the practice of recording such conditions as a list. **Established:** the notion of order, and every congruence or counting argument used. An order-extension constraint is a condition proved to be necessary for exact order *k* in a stated family. Examples: for quadratic-exponent *q*-series with denominator *d*, order *k* forces *b*<sup>*k*</sup> ≤ *d* + 1, which is sharp ([GF-255](results.md#gf-255)); the minimum odd denominators for exact orders 1, 2, 3, 4 of *a* φ(−2<sup>−*h*</sup>)/*d* are 1, 5, 15, 255 ([GF-272](results.md#gf-272)); for the theta quotient, an order-three denominator, if one exists, exceeds 10<sup>6</sup> ([GF-290](results.md#gf-290)).
 - **Why it matters here.** Constraints turn the question ‘which families reach order *k*’ into finite arithmetic checks on denominators and orders of 2, and they are what a search engine can enumerate and exclude with certificates.
+- **Example.** For *b* = 2 and order 4 the bound in [GF-255](results.md#gf-255) requires *d* ≥ 15.
 - **Distinction.** A constraint is necessary, not sufficient: meeting every known constraint does not give order *k*. An exclusion through a finite range is a finite certificate for that range; it does not exclude larger denominators. Where the Phase 44 notes list constraints, the evidence label of each is its own.
 - **Related terms.** [Exact normality order](#term-exact-normality-order) · [Normality through order k](#term-normality-through-order-k) · [Oriented residue automaton](#term-oriented-residue-automaton) · [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock)
 - **Results and records.** [GF-255](results.md#gf-255) · [GF-272](results.md#gf-272) · [GF-289](results.md#gf-289) · [GF-290](results.md#gf-290) · [BA-139](atlas/barriers.toml)
@@ -776,8 +850,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Project-specific terminology.* A finite automaton on residues modulo the denominator that computes every word frequency of a quadratic-exponent *q*-series by a finite procedure.
 
-- **Definition.** Let *Q*(*n*) = *A**n*<sup>2</sup> + *B**n* + *C* be integer-valued with *A* > 0, *c*(*n*) an integer-valued quasipolynomial, and *b* ≥ 2, *d* ≥ 1 coprime. Every word frequency of the base-*b* expansion of Σ *c*(*n*) *b*<sup>−*Q*(*n*)</sup>/*d* is computed by a finite procedure from an oriented residue automaton, and the series has finite-state dimension zero. If it has order of normality *k*, then *b*<sup>*k*</sup> ≤ *d* + 1; the bound is sharp, with smallest coprime denominator *b*<sup>*k*</sup> − 1 at order *k* ([GF-255](results.md#gf-255)).
+- **Definition.** Let *Q*(*n*) = *A* *n*<sup>2</sup> + *B* *n* + *C* be integer-valued with *A* > 0, *c*(*n*) an integer-valued quasipolynomial, and *b* ≥ 2, *d* ≥ 1 coprime. Every word frequency of the base-*b* expansion of Σ *c*(*n*) *b*<sup>−*Q*(*n*)</sup>/*d* is computed by a finite procedure from an oriented residue automaton, and the series has finite-state dimension zero. If it has order of normality *k*, then *b*<sup>*k*</sup> ≤ *d* + 1; the bound is sharp, with smallest coprime denominator *b*<sup>*k*</sup> − 1 at order *k* ([GF-255](results.md#gf-255)).
 - **Why it matters here.** It makes digit laws of Euler, theta and Kempner-type series decidable at each fixed order, and implements the bounded quadratic-word action of the toolbox.
+- **Example.** For a binary series in [GF-255](results.md#gf-255) with *d* = 3, the order bound rules out order 3 since 8 > 4.
 - **Distinction.** The procedure decides frequencies at fixed order and fixed denominator, and does not classify all coefficient polynomials. The toolbox implements it with its own input restrictions.
 - **Related terms.** [Quadratic arithmetic clock](#term-quadratic-arithmetic-clock) · [Exact normality order](#term-exact-normality-order) · [Finite-state dimension](#term-finite-state-dimension)
 - **Results and records.** [GF-255](results.md#gf-255) · [GF-272](results.md#gf-272) · [GF-281](results.md#gf-281)
@@ -789,6 +864,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** The *overlapping* frequency of a word counts every position *n* at which it occurs, and is the one used for normality, order and word-frequency statements unless stated otherwise. An *aligned* frequency counts only starts on a fixed arithmetic progression (for example starts ≡ 0 mod *s*, which are the digits of base *b*<sup>*s*</sup>).
 - **Why it matters here.** Words in a power radix are blocks of the base radix with alignment to account for. The word-frequency theorems state which they prove, and aligned starts require extra progression tests ([GF-274](results.md#gf-274), [GF-272](results.md#gf-272)).
+- **Example.** In `1111` there are three overlapping copies of `11` and two copies starting at odd positions.
 - **Distinction.** An aligned frequency need not exist when the overlapping one does, and conversely; simple normality in base 2<sup>ℓ</sup> concerns aligned ℓ-blocks. Normality (all words) in base *b* and in base *b*<sup>*ℓ*</sup> is equivalent.
 - **Related terms.** [Normal, L-normal and simply normal](#term-normal-and-simply-normal) · [Exact normality order](#term-exact-normality-order)
 - **Results and records.** [GF-272](results.md#gf-272) · [GF-274](results.md#gf-274) · [CR-01](results.md#cr-01)
@@ -800,6 +876,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** *Positive uniform coverage*: a positive share *g* of positions is certified to lie in blocks with local discrepancy at most *d*; then *D*<sup>+</sup> ≤ 1 − *g*(1 − *d*) ([AC-02](results.md#ac-02)). Finite initial segments do not count, however many. *Upper discrepancy bound*: *D*<sup>+</sup>(*x*; *b*) ≤ *c* < 1 for an explicit constant *c*.
 - **Why it matters here.** These are the intermediate outcomes of Objective 3 (quantify digit distributions): they rule out maximal discrepancy 1 even where normality is open, and they are what the strict-bound theorems for ln 2, *e*, π and the Lambert values aim at.
+- **Example.** Coverage 1/2 with local bound 1/4 gives an upper discrepancy bound of 5/8.
 - **Distinction.** A bound *D*<sup>+</sup> < 1 does not imply normality (for example *E*<sub>2</sub>/3 has *D*<sub>*N*</sub> → 1/2, [GF-04](results.md#gf-04)), and a failed sufficient certificate is not evidence of nonnormality.
 - **Related terms.** [Extreme interval discrepancy](#term-discrepancy) · [Numerical translation kernel](#term-translation-kernel) · [Normal, L-normal and simply normal](#term-normal-and-simply-normal)
 - **Results and records.** [AC-02](results.md#ac-02) · [GF-04](results.md#gf-04) · [GF-164](results.md#gf-164)
@@ -809,8 +886,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 *Project-specific terminology.* The schedule of binary positions at which the terms of a series enter, when that schedule is a quadratic polynomial; several such clocks are combined into one number.
 
-- **Definition.** An *arithmetic clock* is the sequence of exponents at which the terms of a series enter. A *quadratic clock* has exponents *Q*(*n*) = *A**n*<sup>2</sup> + *B**n* + *C*, as in ψ(*q*) = Σ *q*<sup>*n*(*n*+1)/2</sup> and φ(*q*) = 1 + 2Σ *q*<sup>*n*<sup>2</sup></sup>. Finite rational sums of unary quadratic clocks with rational quasipolynomial coefficients at 1/*b* have algebraic word frequencies in ℚ(√(*A*<sub>*i*</sub>/*A*<sub>*j*</sub>)), and independent clocks give examples of every algebraic degree 2<sup>*r*</sup> ([GF-272](results.md#gf-272)).
+- **Definition.** An *arithmetic clock* is the sequence of exponents at which the terms of a series enter. A *quadratic clock* has exponents *Q*(*n*) = *A* *n*<sup>2</sup> + *B* *n* + *C*, as in ψ(*q*) = Σ *q*<sup>*n*(*n*+1)/2</sup> and φ(*q*) = 1 + 2Σ *q*<sup>*n*<sup>2</sup></sup>. Finite rational sums of unary quadratic clocks with rational quasipolynomial coefficients at 1/*b* have algebraic word frequencies in ℚ(√(*A*<sub>*i*</sub>/*A*<sub>*j*</sub>)), and independent clocks give examples of every algebraic degree 2<sup>*r*</sup> ([GF-272](results.md#gf-272)).
 - **Why it matters here.** It supplies exact algebraic and sometimes irrational digit frequencies, and, combined with geometric clocks, constructions of prescribed finite order at dimension zero.
+- **Example.** The triangular exponents start at 0, 1, 3, 6, 10. The gaps increase by one each time.
 - **Distinction.** ‘Clock’ here is the entry schedule of terms, a different use than the summation stage (native clock) of an arithmetic frontier. A single even-base full-reptend clock has order at most 2 ([BA-133](atlas/barriers.toml)).
 - **Related terms.** [Oriented residue automaton](#term-oriented-residue-automaton) · [Exact normality order](#term-exact-normality-order) · [Native clock and native row](#term-native-clock-and-row)
 - **Results and records.** [GF-272](results.md#gf-272) · [GF-277](results.md#gf-277) · [GF-278](results.md#gf-278) · [BA-133](atlas/barriers.toml) · [BA-134](atlas/barriers.toml)
@@ -833,8 +911,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 *Standard terminology.* The numbers of zero strong finite-state dimension: the kernel of the information pseudometric. They contain the translation kernel strictly.
 
 - **Notation.** *D*<sub>*b*</sub> (𝒟<sub>*b*</sub>), quotient ℝ/*D*<sub>*b*</sub>
-- **Definition.** With *d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*), a translation-invariant pseudometric (see information distance), *D*<sub>*b*</sub> is its kernel, the numbers *z* with *d*<sub>*b*</sub>(*z*, 0) = 0. It is isometric under rational-affine maps and *x* ↦ *b**x*. The identification with the Rauzy-deterministic numbers rests on Bergelson–Downarowicz (Thm 3.12), an unrefereed external input. The discrepancy kernel satisfies *K*<sub>*b*</sub> ⊊ *D*<sub>*b*</sub> with an explicit modulus and no converse modulus ([GF-198](results.md#gf-198)).
+- **Definition.** With *d*<sub>*b*</sub>(*x*, *y*) = Dim<sub>FS</sub>(*x* − *y*), a translation-invariant pseudometric (see information distance), *D*<sub>*b*</sub> is its kernel, the numbers *z* with *d*<sub>*b*</sub>(*z*, 0) = 0. It is isometric under rational-affine maps and *x* ↦ *b* *x*. The identification with the Rauzy-deterministic numbers rests on Bergelson–Downarowicz (Thm 3.12), an unrefereed external input. The discrepancy kernel satisfies *K*<sub>*b*</sub> ⊊ *D*<sub>*b*</sub> with an explicit modulus and no converse modulus ([GF-198](results.md#gf-198)).
 - **Why it matters here.** It places the discrepancy kernel inside an information-theoretic classification, and gives a metric space ℝ/*D*<sub>*b*</sub> in which normal numbers are separated from each other by prescribed distances ([GF-218](results.md#gf-218)).
+- **Example.** In binary 1/3 has a periodic expansion and is deterministic, yet its limiting discrepancy is 2/3 ([CC-04](results.md#cc-04)).
 - **Distinction.** Deterministic numbers are not closed under multiplication or squaring, and irrational scaling is not well defined on ℝ/*D*<sub>*b*</sub> (witnessed by any multiplier of positive strong dimension). Completeness of (ℝ/*D*<sub>*b*</sub>, *d*<sub>*b*</sub>) is open.
 - **Related terms.** [Finite-state information distance](#term-information-distance) · [Finite-state dimension](#term-finite-state-dimension) · [Numerical translation kernel](#term-translation-kernel) · [Correlated normal heads](#term-correlated-normal-heads)
 - **Results and records.** [GF-198](results.md#gf-198) · [GF-218](results.md#gf-218)
@@ -870,6 +949,7 @@ The distribution classes, kernels, orders and constructions in which the conclus
 
 - **Definition.** A *head* is a finite partial sum, such as the first *S* rays of a logarithm. A *uniform head cutoff* is a bound on *S* in terms of *N* up to which the discrepancy estimate holds uniformly in the head. For consecutive binary and native ternary ray blocks, every fixed 0 < γ < 1 gives *D*<sub>*N*</sub> ≤ *N*<sup>−(1−γ)/2+*o*(1)</sup> for *S* ≤ γ log *N* ([GF-267](results.md#gf-267)). For full heads the sieve period bound reaches *S* up to *c*<sub>*b*</sub> log *N* log log *N*/log log log *N*, and Fouvry's large-prime-factor theorem forces the global modulus error to diverge beyond a multiple of (log *N*)<sup>1/0.66</sup>.
 - **Why it matters here.** It measures how close the arithmetic of finite heads gets to the intrinsic digits of the infinite series, and where the method hits a wall.
+- **Example.** Taking γ = 1/2 in [GF-267](results.md#gf-267) allows heads up to (log *N*)/2 in the indicated consecutive blocks.
 - **Distinction.** Uniformity in the head is a stronger statement than convergence for each fixed head. For the full ten-coordinate tuple of synchronized BBP heads, uniform-in-head convergence is impossible when forced head differences vanish exponentially ([BA-116](atlas/barriers.toml)).
 - **Related terms.** [Cyclotomic resonance and cells](#term-cyclotomic-resonance-cell) · [Correlated normal heads](#term-correlated-normal-heads) · [Prime-band cancellation](#term-prime-band-cancellation)
 - **Results and records.** [GF-267](results.md#gf-267) · [GF-243](results.md#gf-243) · [BA-116](atlas/barriers.toml) · [BA-128](atlas/barriers.toml)
@@ -892,8 +972,9 @@ The distribution classes, kernels, orders and constructions in which the conclus
 *Project-specific notation.* The reals whose radix orbit stays on average close to the integers; together with the fixed points it makes up the translation kernel.
 
 - **Notation.** *M*<sub>*b*</sub>
-- **Definition.** *M*<sub>*b*</sub> = {*x* : (1/*N*) Σ<sub>*n* < *N*</sub> ‖*b*<sup>*n*</sup>*x*‖ → 0}, where ‖·‖ is the distance to the nearest integer. It is invariant under radix powers, *M*<sub>*b*</sub> = *M*<sub>*b*<sup>*k*</sup></sub>, with sharp constant (*b*<sup>*k*</sup> − 1)/(*k*(*b* − 1)) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29); Lean `kernel_eq_fixedPoint_add_zeroOrbit`), where Fix<sub>*b*</sub> = {*x* ∈ ℝ : (*b* − 1)*x* ∈ ℤ} = ℤ/(*b* − 1) is the subgroup of reals fixed modulo 1 by *x* ↦ *b**x*.
+- **Definition.** *M*<sub>*b*</sub> = {*x* : (1/*N*) Σ<sub>*n* < *N*</sub> ‖*b*<sup>*n*</sup>*x*‖ → 0}, where ‖·‖ is the distance to the nearest integer. It is invariant under radix powers, *M*<sub>*b*</sub> = *M*<sub>*b*<sup>*k*</sup></sub>, with sharp constant (*b*<sup>*k*</sup> − 1)/(*k*(*b* − 1)) ([GF-23](results.md#gf-23)), and *K*<sub>*b*</sub> = Fix<sub>*b*</sub> + *M*<sub>*b*</sub> ([GF-29](results.md#gf-29); Lean `kernel_eq_fixedPoint_add_zeroOrbit`), where Fix<sub>*b*</sub> = {*x* ∈ ℝ : (*b* − 1)*x* ∈ ℤ} = ℤ/(*b* − 1) is the subgroup of reals fixed modulo 1 by *x* ↦ *b* *x*.
 - **Why it matters here.** It is how the kernel tower decomposes: the quotient *K*<sub>*b*<sup>*k*</sup></sub>/*K*<sub>*b*</sub> is cyclic, generated by 1/(*b*<sup>*k*</sup> − 1), and the zero-orbit part is the base-independent piece.
+- **Example.** For 3/8 all binary shifts from the third onward are integers. The mean distance therefore vanishes.
 - **Distinction.** The letter *M* is overloaded. This is the zero-orbit subgroup of [GF-23](results.md#gf-23) and [GF-29](results.md#gf-29). In [GF-198](results.md#gf-198) and [GF-218](results.md#gf-218) *M*<sub>*b*</sub> ⊆ *D*<sub>*b*</sub> denotes a multiplier subring in the information geometry, and *M*<sub>*N*</sub> is the completion deadline. The cited result fixes the meaning.
 - **Related terms.** [Numerical translation kernel](#term-translation-kernel) · [Rauzy-deterministic numbers](#term-rauzy-deterministic-numbers) · [Completion deadline](#term-completion-deadline)
 - **Results and records.** [GF-23](results.md#gf-23) · [GF-29](results.md#gf-29) · [GF-218](results.md#gf-218)
@@ -909,6 +990,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** A barrier record `BA-nn` names a target property, the blocked mechanism, a statement, the conditions that bypass it, a witness or bound, and an evidence level. The atlas is indexed from `BA-01` onward and groups its records in five categories. A limitation theorem names the method and the property and proves the method cannot reach the property.
 - **Why it matters here.** Objective 4 (rigorous limitations) is carried by barriers. They also steer the work: new results are measured by which barriers they bypass.
+- **Example.** [BA-105](atlas/barriers.toml) records a limitation of the carry constraints for the squarefree Lambert problem.
 - **Distinction.** A failed attempt is not a barrier. A barrier concerns a *method* and its stated observables, not the truth of the property, and it never changes a benchmark status.
 - **Related terms.** [Result identifiers (GF, CC, ST, …)](#term-result-identifiers) · [Dither barrier](#term-dither-barrier) · [Adelic masking](#term-adelic-masking) · [Benchmark constants (BC identifiers)](#term-benchmark-constants)
 - **Results and records.** [BA-01](atlas/barriers.toml) · [BA-105](atlas/barriers.toml) · [BA-127](atlas/barriers.toml)
@@ -920,6 +1002,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** `docs/benchmarks/classical-constants.toml` lists exactly 50 prominent constants, each with a published or kernel-verified proof of irrationality. A constant is never added, removed, replaced or renumbered. Each entry records the status of full normality, simple normality, disjunctivity, discrepancy, digit frequencies and barriers, with the evidence label and supporting results. A status changes only when a registry entry or a named published theorem establishes it.
 - **Why it matters here.** A fixed roster makes counts comparable over time, and keeps the choice of targets from drifting toward easy ones.
+- **Example.** [BC-09](benchmarks/classical-constants.toml) follows log 2 across its different arithmetic representations.
 - **Distinction.** Finite computations, conditional theorems, heuristics and cross-model reviews never change a benchmark status. Statuses refer to the stated radix scope.
 - **Related terms.** [Benchmark families (BF identifiers)](#term-benchmark-families) · [Control and initially unresolved cohorts](#term-control-and-unresolved-cohorts) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers)
 - **Results and records.** [BC-24](benchmarks/classical-constants.toml) · [BC-09](benchmarks/classical-constants.toml)
@@ -931,6 +1014,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** `docs/benchmarks/arithmetic-families.toml` records families from Stoneham numbers and localized logarithms to Euler products, theta values, Lambert series, protected-pole algebras and BBP-type constants. Family identifiers are permanent: new families take the next free number, and a family is never deleted. Each family names its open frontier.
 - **Why it matters here.** It organizes the series by arithmetic mechanism and records, family by family, what remains open.
+- **Example.** [BF-27](benchmarks/arithmetic-families.toml) groups a family of expansions. An individual member can have a more precise result than the whole family.
 - **Distinction.** A family is not a constant: its status concerns the family as defined, and results at a proved scope (for example a particular *m*) do not change a family entry outside it.
 - **Related terms.** [Benchmark constants (BC identifiers)](#term-benchmark-constants) · [Expansion atlas (EA identifiers)](#term-expansion-atlas) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers)
 - **Results and records.** [BF-27](benchmarks/arithmetic-families.toml) · [BF-23](benchmarks/arithmetic-families.toml)
@@ -942,6 +1026,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** The result is a proved implication from a stated hypothesis that the repository does not prove. It carries no registry status in its own right: the hypothesis is recorded with the result.
 - **Why it matters here.** It keeps a reader from mistaking a proved implication for a proved conclusion. A weakest-missing-theorem statement is typically Conditional.
+- **Example.** If a digit has positive lower frequency, it recurs infinitely often. Applying this implication still requires the lower bound.
 - **Distinction.** Conditional results never change a benchmark status, and a conditional step cannot raise an unconditional label. A conditional implication in the representation graph is a route gap, not a proved step.
 - **Related terms.** [Open](#term-open-evidence) · [External input](#term-external-input) · [Representation template](#term-representation-template)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels)
@@ -952,6 +1037,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** A *control* constant had its normality or nonnormality settled in the published literature, or readable directly from an explicit lacunary expansion, before the project. An *initially unresolved* constant was open in its scope radix when the roster was fixed. The cohort of a constant is fixed when assigned and never changes, even after a target is resolved.
 - **Why it matters here.** Progress counts are meaningful only for the unresolved targets; controls validate the methods.
+- **Example.** A theorem proved after the roster was fixed can change a target’s status without moving it into the control cohort.
 - **Distinction.** Counts per objective overlap: one constant can be nonnormal, in *K*<sub>*b*</sub> and simply normal at once. A count is credited to a repository result only when a qualifying property has a Lean, Lean-supported or paper-proof label.
 - **Related terms.** [Benchmark constants (BC identifiers)](#term-benchmark-constants) · [Open](#term-open-evidence)
 - **Notes.** [Cohorts in the benchmark format](benchmarks/SCHEMA.md) · [Progress](benchmarks/progress.md)
@@ -962,6 +1048,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** In each research phase, proof reconstructions (Stage 0) and reviews of tracks, manuscripts, Lean files and utilities are done by models from other providers, with the aim of finding errors. Findings are classified (Critical, Moderate, Minor), repaired and re-verified before integration. The statement ‘cross-model review is not independent human peer review’ appears on every page of the site.
 - **Why it matters here.** It catches errors that the author model does not see, and records which findings were repaired.
+- **Example.** A second model can try to falsify a proof by checking its boundary cases. This leaves the human review status unchanged.
 - **Distinction.** It is not peer review: a result or manuscript is called peer reviewed only after review by a journal or by referees outside the project. Review never changes an evidence label or a benchmark status. Independent expert review of every written proof remains outstanding.
 - **Related terms.** [Hail verification gate](#term-hail-verification-gate) · [Paper proof](#term-paper-proof) · [Kernel-verified](#term-kernel-verified)
 - **Notes.** [Evidence labels and rules (rule 2)](research-objectives.md#evidence-labels) · [What verification covers](attribution.md) · [Phase 42 verification receipt](../notes/phase42/verification.md)
@@ -972,6 +1059,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** `docs/atlas/expansions.toml` holds records `EA-nn` (records grouped in families) giving formula, target, radix compatibility, coefficient type, insertion schedule, denominator structure, convergence rate, carry properties, transfer theorems, barriers, evidence level and sources. The atlas changes no benchmark status.
 - **Why it matters here.** It makes the arithmetic of a representation explicit so that results, barriers and benchmarks can be matched to it.
+- **Example.** [EA-01](atlas/expansions.toml) records the Taylor series for log 2, one representation of [BC-09](benchmarks/classical-constants.toml).
 - **Distinction.** A record describes a representation, not a theorem about its digits. Its evidence level refers to the distributional claim recorded there, not to the identity of the series.
 - **Related terms.** [Arithmetic representation](#term-arithmetic-representation) · [Benchmark families (BF identifiers)](#term-benchmark-families) · [Template identifiers (TPL)](#term-tpl-identifiers)
 - **Results and records.** [EA-01](atlas/expansions.toml)
@@ -984,6 +1072,7 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Notation.** benchmark value `external`
 - **Definition.** The statement itself is a theorem from a published source or a separately identified preprint. Registry results that use such a theorem as an ingredient name it in `inputs` and keep their own label, at most Lean-supported paper proof.
 - **Why it matters here.** It separates what the project proves from what it assumes from the literature: the prime number theorem, Baker–Banaji Fourier decay, Li's estimate, Dias da Silva–Hamidoune, Bergelson–Downarowicz.
+- **Example.** The logarithm and π cases in [GF-524](results.md#gf-524) use restricted-denominator estimates by Krisman and Yu, respectively.
 - **Distinction.** The label is reserved for a statement that the repository cites rather than proves. A result that merely uses an external theorem is not itself an External input, but it is never Kernel-verified. An unrefereed source is flagged as such.
 - **Related terms.** [Kernel-verified](#term-kernel-verified) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Conditional](#term-conditional)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [Registry format: inputs](registry/SCHEMA.md)
@@ -995,6 +1084,7 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Notation.** registry status `computation`
 - **Definition.** An exact check (integer or rational arithmetic, interval enclosures with outward rounding) of a statement about finitely many objects or a stated finite range, with the script linked. The registry status is `computation`.
 - **Why it matters here.** It supports numerical constants in paper proofs (enclosures, replayed examples, exhaustive searches in a stated box) and regression checks of the tools.
+- **Example.** Checking all entries of a fixed compatibility graph certifies that finite record ([GF-213](results.md#gf-213)).
 - **Distinction.** Finite digit statistics are finite measurements. No computation of finitely many digits, frequencies or discrepancies establishes or supports a limiting property, and no benchmark status changes from one. An exhaustive search is a certificate only for the box it covers.
 - **Related terms.** [Finite digit statistics](#term-finite-digit-statistics) · [Paper proof](#term-paper-proof) · [Hail verification gate](#term-hail-verification-gate)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [Verification guide](verification.md)
@@ -1005,6 +1095,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** A computation on the first *N* digits (or on a stated finite range of shifts) reports a number about that range. In the repository, it is recorded as a Finite certificate for the finite statement only, and it never establishes or supports normality, nonnormality or a limiting frequency.
 - **Why it matters here.** It is the guard against the most common error in this area, reading a numerical pattern as a theorem.
+- **Example.** In `00101101`, two of six complete overlapping triples are `101`.
 - **Distinction.** A statement that the first *N* digits are biased, for any finite *N*, is not nonnormality. An unresolved certificate region is not evidence of nonnormality either.
 - **Related terms.** [Finite certificate](#term-finite-certificate) · [Open](#term-open-evidence)
 - **Notes.** [Evidence rules (rule 1)](research-objectives.md#evidence-labels) · [Open problems](open-problems.md)
@@ -1027,6 +1118,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** Hail is the project's remote Linux build host (not WSL). The gate runs `scripts/verify.sh` (exact-arithmetic tests, `lake build`, `Audit.lean` axiom audit, the module-by-module `leanchecker` replay, theorem-index and documentation checks), the portal and site checks, exact verifiers and manuscript pin checks. The Phase 42 receipt records eight stages on commit 20df915, with matching GitHub Actions runs.
 - **Why it matters here.** It ties the claims about Lean declarations, tests and documents to one clean checkout and one recorded command list.
+- **Example.** A successful build still needs the separate axiom audit and proof replay before the gate is complete.
 - **Distinction.** Hail is a private host: anyone can reproduce the checks with `scripts/verify.sh` on a machine with Elan. The gate certifies that the listed checks pass on a revision. It does not certify that a statement says what its prose says, and it is not peer review.
 - **Related terms.** [Kernel-verified](#term-kernel-verified) · [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Finite certificate](#term-finite-certificate)
 - **Notes.** [Phase 42 verification receipt](../notes/phase42/verification.md) · [Verification guide](verification.md) · [verify.sh](../scripts/verify.sh)
@@ -1038,6 +1130,7 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Notation.** registry status `lean`
 - **Definition.** The statement is a Lean declaration whose proof the Lean kernel replays, and the axiom audit shows that its dependencies are among `propext`, `Classical.choice` and `Quot.sound`. The registry status is `lean`.
 - **Why it matters here.** It is the strongest label in the repository: the stated conclusion, as formalized, does not depend on a human reading of the proof.
+- **Example.** [OP-01](results.md#op-01) formalizes both the necessary inequalities and existence for the addition spectrum.
 - **Distinction.** The kernel checks the declaration, not whether the Lean statement says what the prose claims, not whether a related paper argument is complete, and not whether a result is new. A result that uses a published theorem as an ingredient is never labelled Kernel-verified. None of the Lean statements has been checked by an independent human expert.
 - **Related terms.** [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Paper proof](#term-paper-proof) · [Hail verification gate](#term-hail-verification-gate) · [External input](#term-external-input)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [What Lean verification does and does not establish](attribution.md) · [Guide for Lean reviewers](guide-formal-review.md) · [Axiom audit](../Audit.lean)
@@ -1049,6 +1142,7 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Notation.** registry status `lean+paper`
 - **Definition.** The core or named steps are kernel-checked Lean declarations (listed in the registry entry), and the stated conclusion follows by a written deduction, possibly from a named external theorem recorded in the entry's `inputs`. The registry status is `lean+paper`.
 - **Why it matters here.** It records exactly how far the formal checking reaches: finite algebraic identities, inequalities and combinatorial cores are formal while analytic or number-theoretic inputs are written.
+- **Example.** [GF-134](results.md#gf-134) combines a formal component with a written deduction for Lambert word frequencies.
 - **Distinction.** The label applies to the stated result as a whole, with the Lean part and the paper part named in the entry. The arithmetic inputs of the paper part keep their own evidence labels, so it is not Kernel-verified.
 - **Related terms.** [Kernel-verified](#term-kernel-verified) · [Paper proof](#term-paper-proof) · [External input](#term-external-input)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [Registry format](registry/SCHEMA.md) · [Verification guide](verification.md)
@@ -1060,6 +1154,7 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Notation.** benchmark value `open`
 - **Definition.** The evidence label of a statement that the repository does not settle. In the benchmarks and the registry, *open* fields stay open until a registered result or a named published theorem establishes them.
 - **Why it matters here.** Open conclusions are named next to each result that qualifies them, so progress is never overstated: normality of ln 2, π and *e* in any base is open.
+- **Example.** Binary normality of log 2 remains a project question after the discrepancy estimate in [GF-524](results.md#gf-524).
 - **Distinction.** ‘Open’ is a status of a statement, not of a group, a window or a deadline (see open group). Heuristics, finite statistics and conditional theorems never close an open field.
 - **Related terms.** [Conditional](#term-conditional) · [Finite digit statistics](#term-finite-digit-statistics) · [Open group](#term-open-group) · [Control and initially unresolved cohorts](#term-control-and-unresolved-cohorts)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [Open problems](open-problems.md)
@@ -1071,6 +1166,7 @@ Evidence labels, identifier families and the review and verification workflow.
 - **Notation.** registry status `paper`
 - **Definition.** A written argument that is complete modulo its identified external inputs. The registry status is `paper`. The proof is linked from the registry entry.
 - **Why it matters here.** Most analytic and number-theoretic results here are paper proofs. The label tells a reader that the checking is a reading of the proof, supported by exact finite computations where they are linked.
+- **Example.** [GF-376](results.md#gf-376) gives an upper discrepancy bound for the ordinary Lambert value at 4 with a finite arithmetic step.
 - **Distinction.** Cross-provider AI review of a paper proof is not independent human peer review. Independent expert review of every written proof is outstanding, and priority statements are provisional.
 - **Related terms.** [Cross-provider adversarial review](#term-cross-provider-adversarial-review) · [Lean-supported paper proof](#term-lean-supported-paper-proof) · [Finite certificate](#term-finite-certificate)
 - **Notes.** [Evidence labels and rules](research-objectives.md#evidence-labels) · [How to check a theorem](guide-mathematicians.md)
@@ -1093,6 +1189,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** The registry in `docs/registry/*.toml` holds one `[[result]]` per statement, with identifier such as `ST-01` or `GF-232`. Prefixes: ST Stoneham, LS localized logarithms, MW weights and masks, CR cyclotomic resonance, DS discrepancy and spectra, AC rational-orbit certificates, CC classical constants, SY synthetic expansions, OP arithmetic of discrepancy, GF arithmetic generating functions and transfer. Identifiers are editorial and permanent, stay attached to a statement when its Lean declaration moves, and a withdrawn identifier is never reassigned. `docs/results.md` is generated from them.
 - **Why it matters here.** They give every claim in the notes, papers and site a stable name and an evidence label.
+- **Example.** [OP-01](results.md#op-01) names the addition spectrum. Its identifier stays fixed when its exposition changes.
 - **Distinction.** An identifier names a statement with its scope, not a manuscript. The permanent family-to-manuscript table is in the registry format.
 - **Related terms.** [Barrier and barrier atlas (BA identifiers)](#term-barrier-identifiers) · [Benchmark constants (BC identifiers)](#term-benchmark-constants) · [Kernel-verified](#term-kernel-verified)
 - **Notes.** [Registry format](registry/SCHEMA.md) · [Result registry](results.md)
@@ -1103,6 +1200,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** The representation graph records nodes (constants, expansions, transformations, remainder classes, cancellation rules, normal, nonnormal and classification templates, transfer theorems, hypotheses, barriers) and edges (reduction steps with their required and missing hypotheses). The Phase 42 nodes are `TPL-P42-MULTICLOCK-Q`, `TPL-P42-EXTREMAL-ENDPOINT` and `TPL-P42-BC24-LEGENDRE`, each tied to registry results, expansion records and benchmarks.
 - **Why it matters here.** They let a reader follow how a result is reached from a representation, and which hypotheses are still missing.
+- **Example.** [TPL-P42-EXTREMAL-ENDPOINT](../notes/phase38/representation-graph.json) names the endpoint test for discrepancy.
 - **Distinction.** TPL identifiers are graph labels, not registry results: they carry no evidence label of their own, and an edge with missing hypotheses is a route gap.
 - **Related terms.** [Representation template](#term-representation-template) · [Expansion atlas (EA identifiers)](#term-expansion-atlas) · [Result identifiers (GF, CC, ST, …)](#term-result-identifiers)
 - **Results and records.** [TPL-P42-MULTICLOCK-Q](../notes/phase38/representation-graph.json) · [TPL-P42-EXTREMAL-ENDPOINT](../notes/phase38/representation-graph.json) · [TPL-P42-BC24-LEGENDRE](../notes/phase38/representation-graph.json)
@@ -1114,6 +1212,7 @@ Evidence labels, identifier families and the review and verification workflow.
 
 - **Definition.** **Project-specific:** the name and the tiered use. **Established:** the closure of a directed graph under reachability. The planner reads Lean import headers, Python imports and literal module names, registries, benchmarks, documents, manuscript sources and test fixtures, and from the files that changed it selects the checks that read them or read anything that reads them. The *dev* tier runs the changed modules and their direct prerequisites, the *integration* tier adds the reverse-import closure and the necessary upstream replays, and the *full* tier ignores receipts. Inputs the graph cannot map select the full tier.
 - **Why it matters here.** A change to one Lean module or one registry entry should not need a full gate, and it must never skip a check that depends on it. The closure makes this precise and conservative.
+- **Example.** Changing a definition can require checking a theorem in another file that imports the definition.
 - **Distinction.** The closure decides *which* checks run, not what they certify. A cached receipt is a local claim about a prior successful run with the same inputs, and it is not a release gate: the full run with receipts disabled is. It is not peer review, and AI review of the checker is not independent human review.
 - **Related terms.** [Hail verification gate](#term-hail-verification-gate) · [Kernel-verified](#term-kernel-verified) · [Finite certificate](#term-finite-certificate) · [Proof-accessibility frontier](#term-proof-accessibility-frontier)
 - **Notes.** [Verification tiers](verification.md#verification-tiers) · [Dependency-aware verification (Phase 44)](../notes/phase44/dependency-aware-verification.md) · [Verifier](../scripts/verify_tiers.py)
