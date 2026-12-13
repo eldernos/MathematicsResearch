@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3964 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 4113 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -13,8 +13,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
-- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 153 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1104 declarations
+- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1222 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4609,6 +4609,44 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase64ParityThreshold.frontier_constraints`](../NormalityChecker/Phase64ParityThreshold.lean#L1148) [GF-549](results.md#gf-549) | Theorem 4.3, algebraic core. |
 | [`Phase64ParityThreshold.frontier_windows`](../NormalityChecker/Phase64ParityThreshold.lean#L1203) [GF-549](results.md#gf-549) | The three frontier window inequalities on the whole state polygon `0 ≤ u ≤ 1`, `max (c' u) (u - g₁) ≤ z ≤ u`: `c' u ≤ A`, `u - p - b α ≤ A, O ≤ u`, and `u - b… |
 
+### Phase65SharpParity
+
+[`NormalityChecker/Phase65SharpParity.lean`](../NormalityChecker/Phase65SharpParity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65SharpParity.S_zero`](../NormalityChecker/Phase65SharpParity.lean#L65) |  |
+| [`Phase65SharpParity.S_monotoneOn`](../NormalityChecker/Phase65SharpParity.lean#L69) |  |
+| [`Phase65SharpParity.S_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L73) |  |
+| [`Phase65SharpParity.S_eq_partial`](../NormalityChecker/Phase65SharpParity.lean#L79) |  |
+| [`Phase65SharpParity.S_eq_linear`](../NormalityChecker/Phase65SharpParity.lean#L97) |  |
+| [`Phase65SharpParity.Phi_eq_linear`](../NormalityChecker/Phase65SharpParity.lean#L108) |  |
+| [`Phase65SharpParity.Psi_eq_linear`](../NormalityChecker/Phase65SharpParity.lean#L115) |  |
+| [`Phase65SharpParity.Phi_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L121) |  |
+| [`Phase65SharpParity.Psi_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L125) |  |
+| [`Phase65SharpParity.Phi_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L138) |  |
+| [`Phase65SharpParity.PhiTilde_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L145) |  |
+| [`Phase65SharpParity.S_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L168) | The first reciprocal-power term already forces strict increase up to the plateau. |
+| [`Phase65SharpParity.Psi_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L172) |  |
+| [`Phase65SharpParity.Psi_top`](../NormalityChecker/Phase65SharpParity.lean#L182) |  |
+| [`Phase65SharpParity.excess_pos_and_lower`](../NormalityChecker/Phase65SharpParity.lean#L203) [GF-558](results.md#gf-558) | Above the threshold, every admissible discrepancy bound has positive excess and obeys the infinite-series lower bound. |
+| [`Phase65SharpParity.PhiTilde_le_Phi`](../NormalityChecker/Phase65SharpParity.lean#L347) | The sharper comparison is bounded by the aggregate comparison. |
+| [`Phase65SharpParity.excess_lower_tilde`](../NormalityChecker/Phase65SharpParity.lean#L389) [GF-558](results.md#gf-558) | The lower bound obtained by keeping each even-digit tail separate. |
+| [`Phase65SharpParity.preimage_tail`](../NormalityChecker/Phase65SharpParity.lean#L1309) | The inverse image of a tail inside the unit interval is the disjoint union of its final segments in each digit cell. |
+| [`Phase65SharpParity.preimage_tail_disjoint`](../NormalityChecker/Phase65SharpParity.lean#L1337) |  |
+| [`Phase65SharpParity.exists_appendixD_measure`](../NormalityChecker/Phase65SharpParity.lean#L1350) [GF-558](results.md#gf-558) | The Appendix D construction realizes the upper comparison for the entire increasing branch of Ψ, including the threshold at parameter zero. |
+| [`Phase65SharpParity.Phi_zero`](../NormalityChecker/Phase65SharpParity.lean#L1584) |  |
+| [`Phase65SharpParity.PhiTilde_zero`](../NormalityChecker/Phase65SharpParity.lean#L1587) |  |
+| [`Phase65SharpParity.Psi_zero`](../NormalityChecker/Phase65SharpParity.lean#L1590) |  |
+| [`Phase65SharpParity.PhiTilde_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L1593) |  |
+| [`Phase65SharpParity.Psi_le_PhiTilde`](../NormalityChecker/Phase65SharpParity.lean#L1603) |  |
+| [`Phase65SharpParity.eta_zero`](../NormalityChecker/Phase65SharpParity.lean#L1639) [GF-558](results.md#gf-558) |  |
+| [`Phase65SharpParity.comparisonInverse_spec`](../NormalityChecker/Phase65SharpParity.lean#L1658) |  |
+| [`Phase65SharpParity.inverse_sandwich`](../NormalityChecker/Phase65SharpParity.lean#L1668) [GF-558](results.md#gf-558) | The three inverse comparisons on the entire range of the construction above the threshold. |
+| [`Phase65SharpParity.S_log_bounds`](../NormalityChecker/Phase65SharpParity.lean#L1723) | Bounds for the logarithmic growth of the reciprocal-power sum. |
+| [`Phase65SharpParity.sharp_parity_law`](../NormalityChecker/Phase65SharpParity.lean#L1881) [GF-558](results.md#gf-558) | The exact leading constant in the right-hand excess-discrepancy law. |
+| [`Phase65SharpParity.eta_right_derivative`](../NormalityChecker/Phase65SharpParity.lean#L1927) [GF-558](results.md#gf-558) | At the threshold, the optimal excess has right derivative zero. |
+
 ### QualityCoverage
 
 [`NormalityChecker/QualityCoverage.lean`](../NormalityChecker/QualityCoverage.lean)
@@ -6092,6 +6130,152 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase64MonicQuadraticAndWindows.euler_moving_window_all_bases`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L918) [GF-548](results.md#gf-548) | **Euler's number on moving windows, every base.** For every base `b ≥ 2`, every `0 < α < β` and every `η > 0`, eventually `(⌈log₂ (β / α)⌉ - 1 - η) log_b T ≤… |
 | [`Phase64MonicQuadraticAndWindows.euler_moving_window_of_double`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L930) [GF-548](results.md#gf-548) | **Doubled windows for `e`.** If `β > 2 α`, then for every `η > 0`, eventually `(1 - η) log_b T ≤ W(T)` for `e`, in every base `b ≥ 2`. |
 | [`Phase64MonicQuadraticAndWindows.euler_moving_window_decimal`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L948) [GF-548](results.md#gf-548) | Decimal instance: `(⌈log₂ (β / α)⌉ - 1 - η) log₁₀ T ≤ W(T)` eventually for `e`. |
+
+### Phase65DecimalEulerEffective
+
+[`NormalityChecker/Phase65DecimalEulerEffective.lean`](../NormalityChecker/Phase65DecimalEulerEffective.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65DecimalEulerEffective.convex_profile_le_max`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L50) | Chord inequality: on `[l, u]` with `0 < l`, the convex function `α/x + β + γx` with `α ≥ 0` is bounded by its larger endpoint value. |
+| [`Phase65DecimalEulerEffective.pade_lattice_half_integer_sharp`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L87) [GF-556](results.md#gf-556) | The Padé lattice lemma with the sharp error profile. |
+| [`Phase65DecimalEulerEffective.padeDenominator_succ_le_pow`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L264) | `D_{k+1} ≤ (4k + 3)^(k+1)` for the Padé denominators. |
+| [`Phase65DecimalEulerEffective.decimal_growth_explicit`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L293) | The growth hypothesis of the Phase 64 decimal argument, with the explicit cutoff `n ≥ 64`: if `0 < i` and `D_i ≤ 4 · 9 · 10^n`, then `129 (4i + 3) < 2^n` and… |
+| [`Phase65DecimalEulerEffective.decimal_tail_size_4028`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L316) | The size condition `D_1105 ≤ 9 · 10^n` of the sharp tail, for `n ≥ 4028`. |
+| [`Phase65DecimalEulerEffective.decimal_tail_size_4602`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L322) | The size condition `D_1245 ≤ 9 · 10^n` of the sharp floor, for `n ≥ 4602`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_floor_418_fifths_of_4602`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L378) [GF-556](results.md#gf-556) | The explicit decimal floor: `(9 · 10^n) ‖9 · 10^n e‖ > 418/5` for every `n ≥ 4602`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_floor_418_fifths`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L384) | The explicit decimal floor `418/5` at the cutoff `n ≥ 50005` of Appendix A. |
+| [`Phase65DecimalEulerEffective.euler_decimal_window_tail_4028`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L390) [GF-556](results.md#gf-556) | Effective tail: for every `n ≥ 4028` the decimal digits of `e` in positions `n + 1, …, 2n` are not all equal. |
+| [`Phase65DecimalEulerEffective.euler_decimal_window_tail_50005`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L401) [GF-556](results.md#gf-556) | The effective tail at the cutoff `n ≥ 50005` of Appendix A. |
+| [`Phase65DecimalEulerEffective.taylorNum_div_factorial`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L414) | `A_M / M!` is the Taylor sum of `e` through the term `1/M!`. |
+| [`Phase65DecimalEulerEffective.exp_one_taylor_enclosure`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L425) | The Taylor enclosure `A_M / M! |
+| [`Phase65DecimalEulerEffective.affineComp_fst`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L508) | With enough fuel, the slope of `affineComp fuel 1 M` is `M!`. |
+| [`Phase65DecimalEulerEffective.affineComp_fst_add_snd`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L514) | With enough fuel, slope plus intercept of `affineComp fuel 1 M` is `A_M`. |
+| [`Phase65DecimalEulerEffective.digitCert_sound`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L530) | Soundness of `digitCert`: the certified digits are the decimal digits of `e` in places `P - 1` and `P`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_1`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L608) | `e = 2.71…`: digits 1 and 2 are `7` and `1`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_3`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L614) | Digits 3 and 4 of `e` are `8` and `2`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_5`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L620) | Digits 5 and 6 of `e` are `8` and `1`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_9`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L626) | Digits 9 and 10 of `e` are `8` and `4`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_17`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L632) | Digits 17 and 18 of `e` are `3` and `5`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_33`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L638) | Digits 33 and 34 of `e` are `2` and `4`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_65`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L644) | Digits 65 and 66 of `e` are `2` and `4`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_128`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L650) | Digits 128 and 129 of `e` are `9` and `6`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_255`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L656) | Digits 255 and 256 of `e` are `4` and `8`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_509`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L662) | Digits 509 and 510 of `e` are `1` and `5`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_1017`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L668) | Digits 1017 and 1018 of `e` are `4` and `3`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_2033`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L674) | Digits 2033 and 2034 of `e` are `7` and `8`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_4065`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L680) | Digits 4065 and 4066 of `e` are `2` and `3`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_window_finite`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L696) [GF-556](results.md#gf-556) | The finite range: every window of positions `n + 1, …, 2n` with `2 ≤ n ≤ 4064` contains a digit change, by the twelve certified digit pairs. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_all_n`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L725) [GF-556](results.md#gf-556) | Every decimal window: for every `n ≥ 2` the decimal digits of `e` in positions `n + 1, …, 2n` are not all equal. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_at_two`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L733) | Non-vacuity at the first admissible window: positions 3 and 4 hold a change. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_count`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L740) [GF-556](results.md#gf-556) | Explicit logarithmic count: for every `N ≥ 3`, at least `2 + ⌊log₂ (N - 2)⌋` of the adjacent digit pairs among the first `N` decimal digits of `e` differ. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_count_at_three`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L787) | Non-vacuity and sharpness at `N = 3`: the first three digits `7, 1, 8` hold exactly two changes, matching the bound `2 + ⌊log₂ 1⌋ = 2`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_count_at_four`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L799) | Sharpness at `N = 4`: the first four digits `7, 1, 8, 2` hold exactly three changes, matching the bound `2 + ⌊log₂ 2⌋ = 3`. |
+
+### Phase65EulerVariableLags
+
+[`NormalityChecker/Phase65EulerVariableLags.lean`](../NormalityChecker/Phase65EulerVariableLags.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65EulerVariableLags.evenDen_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L50) [GF-559](results.md#gf-559) | The 2-part of Euler's even denominator has linear growth in the index. |
+| [`Phase65EulerVariableLags.adjacent_power_two_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L71) [GF-559](results.md#gf-559) | Any dyadic divisor of a signed adjacent Padé sum is at most linear in its index. |
+| [`Phase65EulerVariableLags.coincidence_sq`](../NormalityChecker/Phase65EulerVariableLags.lean#L120) | A coincidence with a Padé fraction contributes the square of the scaling factor. |
+| [`Phase65EulerVariableLags.linear_cut_coincidence_sq`](../NormalityChecker/Phase65EulerVariableLags.lean#L159) | The linear dyadic cut implies the stricter, quadratic noncoincidence comparison. |
+| [`Phase65EulerVariableLags.coordinates_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L311) [GF-559](results.md#gf-559) | The small lattice coordinates cannot survive a linear dyadic cut. |
+| [`Phase65EulerVariableLags.euler_general_floor`](../NormalityChecker/Phase65EulerVariableLags.lean#L392) [GF-559](results.md#gf-559) | Appendix B1 in its original finite form. |
+| [`Phase65EulerVariableLags.euler_general_floor_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L421) [GF-559](results.md#gf-559) | Appendix B1 with a linear dyadic cutoff and error 16 B² / (J+1). |
+| [`Phase65EulerVariableLags.euler_general_chord`](../NormalityChecker/Phase65EulerVariableLags.lean#L456) | A specified target is excluded as soon as the two chord endpoints fit its gap. |
+| [`Phase65EulerVariableLags.wordAt_dist`](../NormalityChecker/Phase65EulerVariableLags.lean#L479) [GF-559](results.md#gf-559) | Equal floor words lie in a common half-open cylinder. |
+| [`Phase65EulerVariableLags.euler_variable_lag_of_floor`](../NormalityChecker/Phase65EulerVariableLags.lean#L524) | A match of length j-c has cost strictly below b^c. |
+| [`Phase65EulerVariableLags.euler_variable_lag`](../NormalityChecker/Phase65EulerVariableLags.lean#L546) | The chord exclusion applies simultaneously to every pair meeting its dyadic cut. |
+| [`Phase65EulerVariableLags.euler_variable_lag_eventually`](../NormalityChecker/Phase65EulerVariableLags.lean#L566) | Eventually the finite linear floor applies uniformly to all starts above the dyadic cut. |
+| [`Phase65EulerVariableLags.radix_index_bound`](../NormalityChecker/Phase65EulerVariableLags.lean#L605) | A simple Padé index bound calculated from the base and right start alone. |
+| [`Phase65EulerVariableLags.euler_even_base_variable_lag_eventually`](../NormalityChecker/Phase65EulerVariableLags.lean#L614) [GF-559](results.md#gf-559) | Every even base admits a uniform eventual exclusion at length j with an explicit integer-power start test. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L668) | Base 2, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c1`](../NormalityChecker/Phase65EulerVariableLags.lean#L680) | Base 2, length j - 1, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c2`](../NormalityChecker/Phase65EulerVariableLags.lean#L692) | Base 2, length j - 2, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c3`](../NormalityChecker/Phase65EulerVariableLags.lean#L704) | Base 2, length j - 3, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base4_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L716) | Base 4, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base4_c1`](../NormalityChecker/Phase65EulerVariableLags.lean#L728) | Base 4, length j - 1, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base6_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L739) | Base 6, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base6_c1`](../NormalityChecker/Phase65EulerVariableLags.lean#L752) | Base 6, length j - 1, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base10_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L764) | Base 10, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_signed_floor`](../NormalityChecker/Phase65EulerVariableLags.lean#L994) | The signed comparison at the largest Padé index excludes the target cost. |
+| [`Phase65EulerVariableLags.euler_decimal_floor_418_fifths_of_449`](../NormalityChecker/Phase65EulerVariableLags.lean#L1054) [GF-559](results.md#gf-559) | Signed reverse transfer gives the decimal floor from index 449 onward. |
+
+### Phase65HigherDegreeCarry
+
+[`NormalityChecker/Phase65HigherDegreeCarry.lean`](../NormalityChecker/Phase65HigherDegreeCarry.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65HigherDegreeCarry.card_onePositions`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L45) | The one-based support has the repository's greedy binary word count. |
+| [`Phase65HigherDegreeCarry.carry_zero`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L94) |  |
+| [`Phase65HigherDegreeCarry.carry_succ`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L97) |  |
+| [`Phase65HigherDegreeCarry.reduced_pair`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L108) | Consecutive positive reduced carries supply a baseline of three per pair. |
+| [`Phase65HigherDegreeCarry.reduced_charge`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L112) | The local charge inequality for a positive reduced carry step. |
+| [`Phase65HigherDegreeCarry.reduced_excess_interval`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L147) [GF-557](results.md#gf-557) | Exact boundary form of the three-quarter excess-retention inequality. |
+| [`Phase65HigherDegreeCarry.reduced_sharp_cycles`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L169) [GF-557](results.md#gf-557) | Alternating carries attain the baseline with zero excess. |
+| [`Phase65HigherDegreeCarry.carry_eq_truncated_columns`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L337) | Exact integer carry as a scaled remainder of the total-index column truncation. |
+| [`Phase65HigherDegreeCarry.carry_tail_hasSum`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L352) | The scaled tail of the polynomial's total-index convolution sums to the carry. |
+| [`Phase65HigherDegreeCarry.carry_eq_prefix_remainder_add`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L458) | The dyadic-prefix remainder differs from the integer carry by exactly the contributions of tuples confined to the prefix whose total index exceeds `j`. |
+| [`Phase65HigherDegreeCarry.carry_pos`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L478) | A positive monic polynomial at an irrational greedy expansion gives positive integer carries at every cutoff. |
+| [`Phase65HigherDegreeCarry.carry_cap`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L588) | Explicit polynomial carry cap. |
+| [`Phase65HigherDegreeCarry.reduced_preceding_pairs`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L770) | Pairing the preceding carries of an even-length reduced chain gives three units of reduced carry per pair. |
+| [`Phase65HigherDegreeCarry.reduced_excess_coefficient_le`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L783) | An exact-boundary excess coefficient valid on all reduced chains is at most three quarters, as witnessed on a closed four-step chain. |
+| [`Phase65HigherDegreeCarry.interval_excess`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L971) | All-interval carry summation for a positive monic cubic or quartic, with the three-quarter excess term retained. |
+| [`Phase65HigherDegreeCarry.interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1018) [GF-557](results.md#gf-557) | All-interval lower bound for the ordered monic columns. |
+| [`Phase65HigherDegreeCarry.polyValue_irrational`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1072) | A root in `(0,1)` of a monic integer polynomial of the displayed form is irrational. |
+| [`Phase65HigherDegreeCarry.plastic_exists`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1128) | The polynomial defining the plastic constant has a root between one and two. |
+| [`Phase65HigherDegreeCarry.plastic_unique`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1157) | The plastic constant is the unique real solution of its cubic equation. |
+| [`Phase65HigherDegreeCarry.cbrtTwo_fractional_polynomial`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1205) | The first cubic equation, at the actual fractional part of the cube root of two. |
+| [`Phase65HigherDegreeCarry.plastic_fractional_polynomial`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1217) | The second cubic equation, at the actual fractional part of the plastic constant. |
+| [`Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree_fractional_polynomial`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1229) | The quartic equation, at the actual fractional part of the sum of square roots. |
+| [`Phase65HigherDegreeCarry.cbrtTwo_interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1286) [GF-557](results.md#gf-557) | The cubic binary-ones carry estimate for the real cube root of two. |
+| [`Phase65HigherDegreeCarry.plastic_interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1297) [GF-557](results.md#gf-557) | The cubic binary-ones carry estimate for the plastic constant. |
+| [`Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree_interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1308) [GF-557](results.md#gf-557) | The quartic binary-ones carry estimate for the sum of the two square roots. |
+| [`Phase65HigherDegreeCarry.cubic_radical_comparison`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1319) [GF-557](results.md#gf-557) | Exact rational comparison for the cubic radical in W1-H. |
+| [`Phase65HigherDegreeCarry.quartic_radical_comparison`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1323) [GF-557](results.md#gf-557) | Exact rational comparison for the quartic radical in W1-H. |
+| [`Phase65HigherDegreeCarry.cbrtTwo_prefix_remainder_at_two`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1328) | At the two-bit cutoff for the fractional part of the cube root of two, the scaled dyadic-prefix remainder is `3/16`, strictly below the integer carry. |
+
+### Phase65JointDigits
+
+[`NormalityChecker/Phase65JointDigits.lean`](../NormalityChecker/Phase65JointDigits.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65JointDigits.qIndepOne_of_independentModAlgebraic`](../NormalityChecker/Phase65JointDigits.lean#L44) |  |
+| [`Phase65JointDigits.eventually_mem_recurrent`](../NormalityChecker/Phase65JointDigits.lean#L78) |  |
+| [`Phase65JointDigits.diffHead_abs_lt`](../NormalityChecker/Phase65JointDigits.lean#L89) | The difference of the two greedy heads approximates the scaled summand. |
+| [`Phase65JointDigits.diffHead_step`](../NormalityChecker/Phase65JointDigits.lean#L99) |  |
+| [`Phase65JointDigits.distInt_lt_of_agree`](../NormalityChecker/Phase65JointDigits.lean#L114) [GF-560](results.md#gf-560) | Agreement over a length-`L` digit window forces a strict distance bound. |
+| [`Phase65JointDigits.exists_agree_of_distInt_lt`](../NormalityChecker/Phase65JointDigits.lean#L162) [GF-560](results.md#gf-560) | Every strict distance bound is attained by some translated pair. |
+| [`Phase65JointDigits.agree_uniform_iff`](../NormalityChecker/Phase65JointDigits.lean#L193) |  |
+| [`Phase65JointDigits.distInt_lower_of_muStarLE`](../NormalityChecker/Phase65JointDigits.lean#L231) |  |
+| [`Phase65JointDigits.exists_hyperplane_of_not_affFull`](../NormalityChecker/Phase65JointDigits.lean#L341) |  |
+| [`Phase65JointDigits.fract_eq_tsum_digit`](../NormalityChecker/Phase65JointDigits.lean#L428) |  |
+| [`Phase65JointDigits.recurrent_affFull_signed`](../NormalityChecker/Phase65JointDigits.lean#L477) [GF-560](results.md#gf-560) | A bounded error in the heads suffices, with no restriction on the signed digits. |
+| [`Phase65JointDigits.recurrent_affFull`](../NormalityChecker/Phase65JointDigits.lean#L568) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.normals_nonzero`](../NormalityChecker/Phase65JointDigits.lean#L794) |  |
+| [`Phase65JointDigits.subset_hyperplane_of_not_affFull`](../NormalityChecker/Phase65JointDigits.lean#L803) |  |
+| [`Phase65JointDigits.radixDist_le_of_window`](../NormalityChecker/Phase65JointDigits.lean#L832) |  |
+| [`Phase65JointDigits.window_affFull`](../NormalityChecker/Phase65JointDigits.lean#L906) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.qIndepOne_of_muStar_all`](../NormalityChecker/Phase65JointDigits.lean#L928) |  |
+| [`Phase65JointDigits.disagree_div_log_uniform`](../NormalityChecker/Phase65JointDigits.lean#L1087) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.departures_div_log_tendsto`](../NormalityChecker/Phase65JointDigits.lean#L1101) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.add_pi_log2_disagree_uniform`](../NormalityChecker/Phase65JointDigits.lean#L1119) |  |
+| [`Phase65JointDigits.chain_has_spanning_window_threshold`](../NormalityChecker/Phase65JointDigits.lean#L1185) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.chain_has_spanning_window`](../NormalityChecker/Phase65JointDigits.lean#L1265) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.window_affFull_of_mixed`](../NormalityChecker/Phase65JointDigits.lean#L1273) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.window_multiplicity`](../NormalityChecker/Phase65JointDigits.lean#L1306) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.curvePeriod_window_multiplicity`](../NormalityChecker/Phase65JointDigits.lean#L1420) |  |
+| [`Phase65JointDigits.e_pi_log2_algebraicIndependent`](../NormalityChecker/Phase65JointDigits.lean#L1515) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.e_pi_columns`](../NormalityChecker/Phase65JointDigits.lean#L1592) |  |
+| [`Phase65JointDigits.monomial_columns`](../NormalityChecker/Phase65JointDigits.lean#L1597) |  |
+| [`Phase65JointDigits.e_pi_log2_chain_spanning`](../NormalityChecker/Phase65JointDigits.lean#L1606) |  |
+| [`Phase65JointDigits.sparse_sharp`](../NormalityChecker/Phase65JointDigits.lean#L1755) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.obstruction`](../NormalityChecker/Phase65JointDigits.lean#L1881) [GF-560](results.md#gf-560) |  |
 
 ### PositivePowerRadix
 

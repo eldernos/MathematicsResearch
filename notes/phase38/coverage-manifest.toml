@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 735
+total = 744
 count_representation_synthesis = 182
-count_transfer_tool = 155
+count_transfer_tool = 158
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 221
+count_target_constant = 227
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3690,4 +3690,49 @@ reason = "Targets algebraic irrationals BC-01..BC-07: zero-external-input higher
 [[entry]]
 id = "GF-555"
 category = "target_constant"
-reason = "External-input audit & Lean 4.34.1 composition of OpenAI 0a7d702b (unrefereed): discharge of all 13 Phase59AbcRadicals theorems (Sutherland-checked ClassicalABC), curve-period Subspace digit laws & regular-path zeta(3) in F + Paper S extension, and Vojta shifted-norm & golden-prefix radicals (CurvePeriods/Vojta/GRH outside Sutherland's checks)."
+reason = "External-input audit & Lean 4.34.1 composition of OpenAI 0a7d702b (unrefereed): discharge of all 13 Phase59AbcRadicals theorems (Sutherland-checked ClassicalABC; 507/507 closure modules replayed after Phase 65 Polar check), curve-period Subspace digit laws & regular-path zeta(3) in F + Paper S extension, and Vojta shifted-norm & golden-prefix radicals (CurvePeriods/Vojta/GRH outside Sutherland's checks)."
+
+[[entry]]
+id = "GF-556"
+category = "target_constant"
+reason = "Targets BC-16 (e, base 10): kernel-verified all-index decimal digit change in (n, 2n) for every n >= 2, explicit 2 + floor(log2(N - 2)) transition count for N >= 3, and effective decimal Pade floor C(9*10^n) > 418/5 (Phase65DecimalEulerEffective, 34 public theorems, zero external inputs)."
+
+[[entry]]
+id = "GF-557"
+category = "target_constant"
+reason = "Targets BC-05, BC-06, BC-07 (cbrt(2), plastic rho, sqrt(2)+sqrt(3)): kernel-verified Ridout-free all-interval binary carry bounds (K3=3, K4=12), sharp 3/4 excess retention (Phase65HigherDegreeCarry, 44 public declarations), and weak-limit reconciliation with GF-496 435-leaf cover (> 1.513653, > 1.936180)."
+
+[[entry]]
+id = "GF-558"
+category = "transfer_tool"
+reason = "Resolves Phase 64 Q4.4 end-to-end in Lean 4 (Phase65SharpParity): sharp parity excess law lim eta_b(delta) log_b(1/delta)/delta = 1/(bm) (eta'(0+)=0), single-orbit = invariant-measure parity frontier, and strict base-4 one-step Markov ceiling p <= (sqrt(15289)-85)/126 < 0.307 (BA-304)."
+
+[[entry]]
+id = "GF-559"
+category = "target_constant"
+reason = "Targets BC-16 (e, variable lags): kernel-verified Appendix B1 general-denominator floors, GF-469 linear 2-adic sharpening (cutoffs 16/32), Appendix B2 uniform even-base variable-lag exclusions, and n >= 449 signed decimal 418/5 transfer (Phase65EulerVariableLags, BA-307)."
+
+[[entry]]
+id = "GF-560"
+category = "transfer_tool"
+reason = "Kernel-verified joint digit affine-span recurrence, sparse_sharp, MuStarLE proportional windows, chain-overlap transfer, obstruction, exact x+y cancellation, and explicit Prop-parameterized Schanuel/curve-period applications (Phase65JointDigits, 31 public theorems, BA-306)."
+
+[[entry]]
+id = "GF-561"
+category = "target_constant"
+reason = "Targets BC-16 (e, OB-15, OB-16): Appendix B3 uniform all-multiplier l-adic count, all-lag near-doubling sparsity & tail first-repeat dichotomy, 35/22 Pade floor, exact 2-adic isometry v2(Q_k - Q_l) = 1 + v2(k - l), and 4-column Pade-product consecutive-wait strip (BA-302)."
+
+[[entry]]
+id = "GF-562"
+category = "target_constant"
+reason = "Targets BC-01 and BC-04 (sqrt(2), phi, OB-01, OB-02): unconditional balanced-ternary sqrt(2) digit-count jump > 1.975422 (> 0.987711 per switch under 1-omission), phi outer-digit >= 1/3 law, reflected binary carry energy >= 87/500, and sharp 1/2 clean-chain retention (BA-303)."
+
+[[entry]]
+id = "GF-563"
+category = "transfer_tool"
+reason = "Mode-by-mode D^- < 1 equivalence with zero-error bound (1.2''), odd-base pooled K=2 & shifted K=1 repairs, circle-limit D^-/D^+ < 1 criteria, Baker Theorem 1.6 replacement for ln 2 and pi, and perturbation/joint-window barriers (BA-305)."
+
+[[entry]]
+id = "GF-564"
+category = "target_constant"
+reason = "Targets BC-47 (Champernowne constant): zero-external-input exact Takagi-type discrepancy profile Phi_{b,y}, exact limit interval [min F_b, max F_b], exact block-end constants beta_b (2 <= b <= 16), and base-10 limsup/liminf enclosures."

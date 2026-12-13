@@ -219,3 +219,8 @@ public import NormalityChecker.Phase63QuadraticOvershoot
 public import NormalityChecker.Phase64DecimalEuler
 public import NormalityChecker.Phase64MonicQuadraticAndWindows
 public import NormalityChecker.Phase64ParityThreshold
+public import NormalityChecker.Phase65DecimalEulerEffective
+public import NormalityChecker.Phase65HigherDegreeCarry
+public import NormalityChecker.Phase65SharpParity
+public import NormalityChecker.Phase65EulerVariableLags
+public import NormalityChecker.Phase65JointDigits

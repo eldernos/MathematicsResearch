@@ -1,6 +1,6 @@
 # Research coordination and multi-wave protocol
 
-This document records the durable coordination architecture used across Phases 50–63 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
+This document records the durable coordination architecture used across Phases 50–65 of `eldernos/MathematicsResearch` to pursue the four standing research objectives ([`docs/research-objectives.md`](research-objectives.md)) on classical constants, arithmetic families, quantitative digit distributions, and rigorous mathematical limitations.
 
 ## 1. Multi-wave execution model
 

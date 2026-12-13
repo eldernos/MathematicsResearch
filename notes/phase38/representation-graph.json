@@ -10603,6 +10603,135 @@
       "witness_or_bound": "Kernel-verified D1 upper bound & D2/§4.3 algebraic core (`Phase64ParityThreshold.lean`), exact depth-48 non-Markov enclosures for b = 4, and 88,437 exact Fraction checks (`scripts/phase64_w1_w_parity_opus.py`).",
       "bypass_conditions": "Require |Π| > (b − 2)/(2(b − 1)) for strict dynamical excess in even bases, and move beyond the window-constrained z-only operator family (allowing multi-scale memory) to test whether η(δ) can be sublinear near P.",
       "evidence_level": "Lean-supported paper proof"
+    },
+    {
+      "id": "BA-302",
+      "kind": "barrier",
+      "label": "Factorial-window 1-to-1 band re-encoding barrier, B3 logarithmic ceiling, multi-step carry linear-combination blowup, and single-column mod-2^g image non-prohibition on e",
+      "registry_ids": [
+        "GF-561"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-16"
+      ],
+      "atlas_id": "BA-302",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Proving OB-15 (T_2(N)/log N → ∞), OB-16, μ_*(e; b) < 2, or C((b − 1)b^n) → ∞ for Euler's number e using single-pair Padé bounds, B3 multi-multiplier counts, factorial-window band rules, or unrestricted single-column 2-adic images.",
+      "statement": "Isolates four sharp ceilings in the four-regime deficit map for e (GF-561): (1) E3a Theorem 7.4 proves a 1-to-1 factorial-window band re-encoding showing that pure band/factorial/Padé-box carry rules cannot exclude sparse λ-marked literal changes. (2) Proposition 2.1 locks E2 B3 and single-pair absolute-error bounds (64U²/k ≤ U, U_coord² ≤ k) to logarithmic deficits d ≤ log_b n − log_b log_b n + O_b(1) (and frozen-chain threshold D ≤ log_b log N − log_b log log N − log_b(1 + log* N) − ω(1)). (3) Proposition 2.2 proves that multi-step greedy linear combinations q_lin = q_r − Δq_n and late-start differences b^v − b^u have exponential cost C ≫ b^{n+m} or b^{u+K}, lying exponentially outside B3's O(H/log H) cutoff. (4) Theorem 3.3's exact 2-adic isometry v_2(Q_k − Q_l) = 1 + v_2(k − l) (k ≡ l mod 4) gives a bijection Q_{4t+ρ} mod 2^m onto ±1 mod 8, proving that unrestricted single-column Q_k mod 2^g images cannot prohibit long equal-bit runs (explicit free-index Hensel witnesses mod 2^40), while leaving bounded h ≥ 3 and balanced-index coupling open.",
+      "witness_or_bound": "Exact 2-adic isometry mod 2^40 witnesses k = 375,937,624,308 and k = 320,274,996,778; E3b Siegel height budget z^{l/32} ≤ exp((1/32) z^{1/80} ln z) vs. universal row-height floor ‖L‖_∞ > (35(b−1)/(22(b+1))) b^{max(d,m)} (k ≥ 2); 1,822,359 exact checks (`scripts/phase65_w2_ex_e2e3_neon.py`, `scripts/phase65_w1_e3a_euler_literal_opus.py`).",
+      "bypass_conditions": "Move beyond single-pair absolute estimates and unrestricted single-column images to couple balanced Padé indices with multi-column simultaneous Siegel approximants reaching linear deficit d ≥ δn (or exploit full two-column/multi-column 2-adic coupling on balanced indices).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-303",
+      "kind": "barrier",
+      "label": "Reflected quadratic deep-weight G_long reduction ceiling, wall-admissible spike-cycle sharpness (1/2 clean-chain retention), and unit-error |h_i| ≤ 1 ternary 1-omitting paths beating BA-297",
+      "registry_ids": [
+        "GF-562"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04"
+      ],
+      "atlas_id": "BA-303",
+      "category": "information_limitation",
+      "target_property": "Proving Ridout-free opposite-orientation binary zero counts for 2 − √2 and 2 − φ, or ruling out eventual omission of ternary digit 1 in √2 and φ (OB-02) using only reduced square congruences and carry-bracket walls.",
+      "statement": "Sharpens BA-291, BA-296, and BA-297 across both quadratic fronts (GF-562): (1) For 2 − √2 and 2 − φ, both §5.1 routes quantitatively reduce to bounding the deep long-gap weight G, and reflected clean-chain excess retention has sharp constant 1/2 attained by wall-admissible spike cycles (contrast the positive-orientation 3/4 retention of GF-557). (2) For ternary √2 and φ, new infinite 1-omitting paths with unit carry errors |h_i| ≤ 1 preserve the reduced square congruences while strictly beating BA-297's prior surviving symbolic paths.",
+      "witness_or_bound": "Wall-admissible reflected spike cycles attaining 1/2 clean-chain retention and unit-error |h_i| ≤ 1 ternary avoiding paths (`scripts/phase65_w1_q1_reflected_quad_opus.py`, `scripts/phase65_w1_q2_ternary_quad_astra.py`, `scripts/phase65_w2_ex_qh_sol.py`).",
+      "bypass_conditions": "Prove an aggregate deep-weight bound G_long(N) = o(N^{3/4}) along an unbounded sequence of even cuts for 2 − √2 and 2 − φ, and inject higher-precision ternary carry constraints beyond unit-error reduced square congruences for OB-02.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-304",
+      "kind": "barrier",
+      "label": "Strict base-4 one-step Markov ceiling (p ≤ (√15289 − 85)/126 < 0.307 < 1/3) and Certificate B defeat by Appendix D measure μ_t",
+      "registry_ids": [
+        "GF-558"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-304",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Approaching the static parity-contrast threshold P = (m − 1)/(b − 1) = 1/3 in base 4 with one-step Markov invariant measures, or beating Appendix D's extremal measure μ_t via naive low-order Markov perturbations.",
+      "statement": "Settles the open base-4 one-step Markov ceiling conjecture from BA-301 (GF-558): every T_4-invariant one-step Markov measure achieving static equality D(μ) = Π(μ)/4 satisfies the quadratic bound 63p² + 85p ≤ 32, forcing Π(μ) = p ≤ (√15289 − 85)/126 ≈ 0.306739 < 1/3 = P. Consequently, one-step Markov measures are bounded strictly away from the static threshold P = 1/3 (matching BA-301's proof that μ* is not 1-step Markov). At finite δ > 0 above P, while Markov Certificates A and C beat Appendix D's measure μ_t, Certificate B loses to μ_t by exact margin ≥ 2,562,630,073/105,553,117,151,232 despite beating the nominal inverse Ψ^{-1}(δ).",
+      "witness_or_bound": "Exact quadratic bound 63p² + 85p ≤ 32 (root (√15289 − 85)/126 < 0.307) and exact Certificate B deficit 2,562,630,073/105,553,117,151,232 (`scripts/phase65_w2_ex_wlp_astra.py`, `scripts/phase65_w1_w_sharp_parity_opus.py`).",
+      "bypass_conditions": "Use multi-scale / higher-memory invariant measures (such as the Banach/Stieltjes family μ_t kernel-verified in Phase65SharpParity.lean, or higher-order Markov constructions like Certificates A and C) to reach P and match the sharp 1/(bm) δ/log_b(1/δ) excess law.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-305",
+      "kind": "barrier",
+      "label": "Per-position BBP/Taylor o(1) perturbation barrier for ln 2 and π, joint-window vs D^- < 1 incompatibility, and odd-base odd-denominator exclusion outside [2/b − 1, 1]",
+      "registry_ids": [
+        "GF-563"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BC-09"
+      ],
+      "atlas_id": "BA-305",
+      "category": "information_limitation",
+      "target_property": "Proving D^-(ln 2; 4) < 1, D^-(π; 16) < 1, or inferring strict lower discrepancy D^- < 1 from joint-window affine-spanning conditions or o(1)-perturbed BBP/Taylor heads.",
+      "statement": "Sharpens BA-294 and BA-298 on ln 2 and π (GF-563): (1) Explicit per-position o(1) perturbations of the literal Taylor (base 4) and BBP (base 16) heads defeat static minorant tests and remain compatible with D^- = 1, proving that exact unadjusted anchor structure is essential. (2) Two explicit barriers separate joint proportional-window spanning (GF-560) from strict lower discrepancy D^- < 1: spanning every late proportional window (and even super-logarithmic hyperplane departures) does not imply D^- < 1, and conversely D^- < 1 does not imply proportional-window spanning. (3) In odd bases b ≥ 3, linear parity-discrepancy transfer is restricted to the exact range [2/b − 1, 1].",
+      "witness_or_bound": "Base-4 and base-16 perturbation constructions, joint-window vs D^- < 1 countermodels, and odd-base linear range [2/b − 1, 1] (`scripts/phase65_w1_lp_ln2_pi_opus.py`, `scripts/phase65_w2_ex_wlp_astra.py`).",
+      "bypass_conditions": "Retain exact unadjusted atanh(1/3) / Machin / BBP anchors and establish positive lower-density minorant averages across scales (not merely o(1)-accurate per-position heads or sparse proportional-window departures).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-306",
+      "kind": "barrier",
+      "label": "Sparse algebraically independent sharpness (sparse_sharp) and MuStarLE mixed-window obstruction (obstruction) for simultaneous digits",
+      "registry_ids": [
+        "GF-560"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BC-09",
+        "BC-16"
+      ],
+      "atlas_id": "BA-306",
+      "category": "information_limitation",
+      "target_property": "Proving positive joint digit densities, every-window affine spanning for (e, π, log 2), or fixed multiplicity M ≥ 2 on bounded-ratio windows from algebraic independence and sub-tuple MuStarLE hypotheses alone.",
+      "statement": "Kernel-verifies two exact sharpness obstructions for simultaneous base-b digit columns (GF-560): (1) `sparse_sharp`: for every base b ≥ 2 and dimension d, there exists an algebraically independent tuple X : Fin d → ℝ over ℚ such that for EVERY offset tuple s : Fin d → ℕ, the set of recurrent simultaneous columns is exactly {0, e_1, …, e_d} (zeros density 1, ones density 0 in every coordinate and their sum). Thus algebraic independence alone cannot force more than d + 1 recurrent columns or any positive digit density. (2) `obstruction`: given any y with MuStarLE b (a·y) 1 for all nonzero a ∈ ℤ and any super-geometric schedule t, there exists x with QIndepOne ![x, y] such that fixed-ρ windows fail to span infinitely often, multiplicity M = 2 fails eventually on every bounded-ratio window L ≤ C·n, and diagonal hyperplane departures stay bounded by the sparse schedule t. Thus upgrading chain_has_spanning_window for (e, π, log 2) to every late proportional window strictly requires quantitative mixed-normal approximation bounds (such as window_affFull_of_mixed).",
+      "witness_or_bound": "Kernel-verified `Phase65JointDigits.sparse_sharp` and `Phase65JointDigits.obstruction` (`NormalityChecker/Phase65JointDigits.lean`, plus explicit √2 Ridout obstruction and 792,494 exact checks in `scripts/phase65_w1_add_schanuel_joint_opus.py`).",
+      "bypass_conditions": "Supply quantitative approximation bounds on mixed integer linear combinations involving x (such as `hmix` in `Phase65JointDigits.window_affFull_of_mixed` or Baker-type mixed forms) to reach every-window spanning, and equidistribution inputs beyond algebraic independence for positive densities.",
+      "evidence_level": "Kernel-verified"
+    },
+    {
+      "id": "BA-307",
+      "kind": "barrier",
+      "label": "Decimal c = 1 odd-modulus image barrier (F(±1) = ∓18) and non-unit-prime coincidence conditional obstruction for variable-lag Euler exclusions",
+      "registry_ids": [
+        "GF-559",
+        "GF-561"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-16"
+      ],
+      "atlas_id": "BA-307",
+      "category": "proof_mechanism_limitation",
+      "target_property": "Unconditionally excluding decimal c = 1 variable-lag repetitions of e (L_e(i, j) ≥ j − 1) via odd-modulus Padé image sieves, or extending Appendix B3's unrestricted all-multiplier count to arbitrary non-unit primes ℓ ∉ {2, 3, 5}.",
+      "statement": "Isolates two exact boundaries of the Appendix B1–B3 variable-lag program on e (GF-559, GF-561): (1) For decimal c = 1, because 10 > 17/2, generic chord bounds leave two Padé forms F(k) = Q_k + 17Q_{k−1} and 17Q_k + Q_{k−1} = −F(−k); residue lifts through D = lcm(1, …, 64) collapse surviving exponent pairs to four classes mod D, but for every odd modulus m coprime to 10, the signed anchors F(±1) = ±18 yield 2·10^0(10^1 − 1) = 18 in the even-index image of F mod m, proving that no finite combination of odd-modulus image tests can eliminate all exponent classes (leaving at most O(log log X) exceptional pairs outside the strip and unrestricted c = 1 elimination open). (2) In Appendix B3 for a non-unit prime ℓ (such as ℓ = 7, dividing Q_2 = 7), the numerator filter ℓ ∤ P alone fails injectivity (19/7 = 38/14 both satisfy 7 ∤ P and C < 10), and if arbitrarily large k satisfy v_ℓ(Q_k) ≥ θ(log_2(Q_k √k))^α then multiples gQ_k (1 ≤ g ≤ √k, ℓ ∤ g) produce Ω(√k) hits above U = 1, exceeding B3's iterated-logarithm bound.",
+      "witness_or_bound": "Signed anchors F(±1) = ±18 across all odd moduli coprime to 10 (four surviving classes mod lcm(1, …, 64)); 19/7 = 38/14 non-injectivity witness at ℓ = 7 and conditional Ω(√k) multiple blowup (`scripts/phase65_w2_ex_e1e2_astra.py`, `scripts/phase65_w1_e2_euler_lags_opus.py`).",
+      "bypass_conditions": "For decimal c = 1, supply a variable-lag Jacobi/reciprocity argument valid for 10^r − 1 (replacing Phase 64's fixed-multiplier 9·10^n Jacobi test); for non-unit primes in B3, restrict to distinct reduced fractions or prove an upper valuation bound on v_ℓ(Q_k).",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [
