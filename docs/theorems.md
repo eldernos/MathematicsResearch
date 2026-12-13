@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3859 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3964 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -13,8 +13,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
-- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 83 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1069 declarations
+- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 153 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1104 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4532,6 +4532,83 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase63DoublingWindowDiscrepancy.windowDeficit_eq_zero_of_scaledDist_eq_zero`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1544) [GF-543](results.md#gf-543) | A zero nearest-integer distance makes every sample in that window identical. |
 | [`Phase63DoublingWindowDiscrepancy.binary_half_windowDeficit`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1556) [GF-543](results.md#gf-543) |  |
 
+### Phase64ParityThreshold
+
+[`NormalityChecker/Phase64ParityThreshold.lean`](../NormalityChecker/Phase64ParityThreshold.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase64ParityThreshold.tail_chain_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L35) | The pure real tail chain: `M ≥ 0` and `M u ≥ a * u + M (u / b)` on `[0, 1]` force `M u ≥ a * b / (b - 1) * u` on `[0, 1]`. |
+| [`Phase64ParityThreshold.measurable_Tb`](../NormalityChecker/Phase64ParityThreshold.lean#L71) |  |
+| [`Phase64ParityThreshold.HasDiscrepancyBound.cell`](../NormalityChecker/Phase64ParityThreshold.lean#L90) |  |
+| [`Phase64ParityThreshold.sum_range_two_mul_alt`](../NormalityChecker/Phase64ParityThreshold.lean#L101) |  |
+| [`Phase64ParityThreshold.sum_range_two_mul`](../NormalityChecker/Phase64ParityThreshold.lean#L112) |  |
+| [`Phase64ParityThreshold.extremal_pairs`](../NormalityChecker/Phase64ParityThreshold.lean#L122) | If `m` paired differences, each at most `2 D`, sum to `2 m D`, every pair is extremal. |
+| [`Phase64ParityThreshold.floor_eq_of_mem`](../NormalityChecker/Phase64ParityThreshold.lean#L142) |  |
+| [`Phase64ParityThreshold.pairwiseDisjoint_of_floor`](../NormalityChecker/Phase64ParityThreshold.lean#L151) |  |
+| [`Phase64ParityThreshold.real_Ico_split`](../NormalityChecker/Phase64ParityThreshold.lean#L162) |  |
+| [`Phase64ParityThreshold.seg_floor`](../NormalityChecker/Phase64ParityThreshold.lean#L172) |  |
+| [`Phase64ParityThreshold.head_floor`](../NormalityChecker/Phase64ParityThreshold.lean#L179) |  |
+| [`Phase64ParityThreshold.seg_subset_preimage`](../NormalityChecker/Phase64ParityThreshold.lean#L186) |  |
+| [`Phase64ParityThreshold.head_subset_preimage`](../NormalityChecker/Phase64ParityThreshold.lean#L199) |  |
+| [`Phase64ParityThreshold.tail_sum_le`](../NormalityChecker/Phase64ParityThreshold.lean#L214) | Invariance of a finite measure under `T_b` bounds the tail function from below by the sum of the final segments. |
+| [`Phase64ParityThreshold.head_sum_le`](../NormalityChecker/Phase64ParityThreshold.lean#L225) |  |
+| [`Phase64ParityThreshold.seg_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L237) | A final segment carries at least the cell mass minus the prefix allowance. |
+| [`Phase64ParityThreshold.head_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L254) |  |
+| [`Phase64ParityThreshold.cell_dev`](../NormalityChecker/Phase64ParityThreshold.lean#L273) | The cell masses as deviations from `1 / b`. |
+| [`Phase64ParityThreshold.parityContrast_eq_pairs`](../NormalityChecker/Phase64ParityThreshold.lean#L282) |  |
+| [`Phase64ParityThreshold.cell_last`](../NormalityChecker/Phase64ParityThreshold.lean#L289) |  |
+| [`Phase64ParityThreshold.seg_last`](../NormalityChecker/Phase64ParityThreshold.lean#L297) |  |
+| [`Phase64ParityThreshold.head_first`](../NormalityChecker/Phase64ParityThreshold.lean#L306) |  |
+| [`Phase64ParityThreshold.cell_first`](../NormalityChecker/Phase64ParityThreshold.lean#L310) |  |
+| [`Phase64ParityThreshold.tail_recurrence`](../NormalityChecker/Phase64ParityThreshold.lean#L317) | `M(u) ≥ ∑ even final segments + M(u / b)` for every finite `T_b`-invariant measure. |
+| [`Phase64ParityThreshold.head_recurrence`](../NormalityChecker/Phase64ParityThreshold.lean#L330) |  |
+| [`Phase64ParityThreshold.parity_discrepancy_lower_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L347) | `\|Π(μ)\| / b ≤ D` whenever the cell discrepancy is at most `D` (even `b = 2 m ≥ 2`). |
+| [`Phase64ParityThreshold.parity_discrepancy_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L369) [GF-549](results.md#gf-549) | `\|Π(μ)\| / b ≤ D` for every measure with discrepancy at most `D` on `[0, 1]`. |
+| [`Phase64ParityThreshold.threshold_of_chain`](../NormalityChecker/Phase64ParityThreshold.lean#L375) | Final algebra of D1: `m / (b - 1) ≤ 1 - p` gives `p ≤ (b - 2) / (2 (b - 1))`. |
+| [`Phase64ParityThreshold.parity_threshold_upper_pos_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L395) | Theorem 1 (D1), positive contrast: if the cell discrepancy is at most `Π(μ) / b`, then `Π(μ) ≤ (b - 2) / (2 (b - 1))`. |
+| [`Phase64ParityThreshold.parity_threshold_upper_neg_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L438) | Theorem 1 (D1), negative contrast, proved with heads `[0, u)` and no reflection. |
+| [`Phase64ParityThreshold.parity_threshold_upper_pos`](../NormalityChecker/Phase64ParityThreshold.lean#L496) |  |
+| [`Phase64ParityThreshold.parity_threshold_upper_neg`](../NormalityChecker/Phase64ParityThreshold.lean#L502) |  |
+| [`Phase64ParityThreshold.parity_threshold_upper_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L510) | Theorem 1 (D1): equality `D = \|Π\| / b` (on cell subintervals) forces `\|Π(μ)\| ≤ (b - 2) / (2 (b - 1))`, for every `T_b`-invariant finite measure, atoms included. |
+| [`Phase64ParityThreshold.parity_threshold_upper`](../NormalityChecker/Phase64ParityThreshold.lean#L520) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_two`](../NormalityChecker/Phase64ParityThreshold.lean#L526) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_four`](../NormalityChecker/Phase64ParityThreshold.lean#L534) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_six`](../NormalityChecker/Phase64ParityThreshold.lean#L542) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_ten`](../NormalityChecker/Phase64ParityThreshold.lean#L550) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.sum_cells_eq`](../NormalityChecker/Phase64ParityThreshold.lean#L560) |  |
+| [`Phase64ParityThreshold.geom_Icc`](../NormalityChecker/Phase64ParityThreshold.lean#L574) |  |
+| [`Phase64ParityThreshold.tail_chain_finite`](../NormalityChecker/Phase64ParityThreshold.lean#L587) | The finite chain of the excess recurrence `a (u / b - η)_+ + M(u / b) ≤ M(u)`. |
+| [`Phase64ParityThreshold.max_sub_zero_eq`](../NormalityChecker/Phase64ParityThreshold.lean#L601) |  |
+| [`Phase64ParityThreshold.beyond_threshold_excess_lower_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L610) | Theorem 4.2 (finite form). |
+| [`Phase64ParityThreshold.beyond_threshold_excess_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L708) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.P_crit_eq`](../NormalityChecker/Phase64ParityThreshold.lean#L754) |  |
+| [`Phase64ParityThreshold.crit_facts`](../NormalityChecker/Phase64ParityThreshold.lean#L763) |  |
+| [`Phase64ParityThreshold.crit_strict`](../NormalityChecker/Phase64ParityThreshold.lean#L793) |  |
+| [`Phase64ParityThreshold.capA_incr`](../NormalityChecker/Phase64ParityThreshold.lean#L820) |  |
+| [`Phase64ParityThreshold.capO_incr`](../NormalityChecker/Phase64ParityThreshold.lean#L825) |  |
+| [`Phase64ParityThreshold.capE_incr`](../NormalityChecker/Phase64ParityThreshold.lean#L831) | Whenever `A` and `O` are nondecreasing and 1-Lipschitz, `E` has slopes in `[1, 2]`. |
+| [`Phase64ParityThreshold.capE_sum`](../NormalityChecker/Phase64ParityThreshold.lean#L849) |  |
+| [`Phase64ParityThreshold.capE_low`](../NormalityChecker/Phase64ParityThreshold.lean#L857) |  |
+| [`Phase64ParityThreshold.capE_one`](../NormalityChecker/Phase64ParityThreshold.lean#L870) |  |
+| [`Phase64ParityThreshold.capE_zero`](../NormalityChecker/Phase64ParityThreshold.lean#L883) |  |
+| [`Phase64ParityThreshold.d2_knot_order`](../NormalityChecker/Phase64ParityThreshold.lean#L895) [GF-549](results.md#gf-549) | Knot order: `0 < c / b < L < c < 1 - d < 1` and `L + c = 1 - d`, for every `m ≥ 2`. |
+| [`Phase64ParityThreshold.d2_sum_identity`](../NormalityChecker/Phase64ParityThreshold.lean#L903) [GF-549](results.md#gf-549) | The sum identity `A + (m - 1) O + m E = b z`. |
+| [`Phase64ParityThreshold.d2_branchE_lipschitz`](../NormalityChecker/Phase64ParityThreshold.lean#L909) [GF-549](results.md#gf-549) | `A`, `O` are nondecreasing and 1-Lipschitz; `E` is nondecreasing and 2-Lipschitz, and `E - id` is nondecreasing. |
+| [`Phase64ParityThreshold.branchA_one`](../NormalityChecker/Phase64ParityThreshold.lean#L918) |  |
+| [`Phase64ParityThreshold.branchO_one`](../NormalityChecker/Phase64ParityThreshold.lean#L923) |  |
+| [`Phase64ParityThreshold.branchE_one`](../NormalityChecker/Phase64ParityThreshold.lean#L929) |  |
+| [`Phase64ParityThreshold.d2_window_A`](../NormalityChecker/Phase64ParityThreshold.lean#L936) [GF-549](results.md#gf-549) | The three window inequalities, part `A`: `c u ≤ A z ≤ u` on the state region. |
+| [`Phase64ParityThreshold.d2_window_O`](../NormalityChecker/Phase64ParityThreshold.lean#L945) [GF-549](results.md#gf-549) | The three window inequalities, part `O`: `u - P ≤ O z ≤ u` on the state region. |
+| [`Phase64ParityThreshold.d2_window_E`](../NormalityChecker/Phase64ParityThreshold.lean#L955) [GF-549](results.md#gf-549) | The three window inequalities, part `E`: `u ≤ E z ≤ u + P` on the state region. |
+| [`Phase64ParityThreshold.d2_gluing`](../NormalityChecker/Phase64ParityThreshold.lean#L992) [GF-549](results.md#gf-549) | Exact boundary values and gluing of the branches: `S_j 0 = 0`, `S_j 1 = 1 - P ((j + 1) mod 2) + P (j mod 2)`, and consecutive branches agree at the junction. |
+| [`Phase64ParityThreshold.d2_endpoints`](../NormalityChecker/Phase64ParityThreshold.lean#L1018) [GF-549](results.md#gf-549) | The two ends of the operator: `(𝒯 M)(0) = 0` and `(𝒯 M)(1) = 1`. |
+| [`Phase64ParityThreshold.d2_cone_preserve`](../NormalityChecker/Phase64ParityThreshold.lean#L1030) [GF-549](results.md#gf-549) | Cone preservation for the later branches: `v ≥ 1 / b` implies `c v ≤ v - d`. |
+| [`Phase64ParityThreshold.d2_branch_window`](../NormalityChecker/Phase64ParityThreshold.lean#L1039) | Preservation of the state space on every branch: on branch `j`, `-d ≤ (𝒯 M)(v) - v ≤ 0` at `v = (j + u) / b`, and the cone `c v` holds on branch `0`. |
+| [`Phase64ParityThreshold.frontier_structure`](../NormalityChecker/Phase64ParityThreshold.lean#L1109) | Structural identities of the frontier parameters: `c' = c (1 - b x)`, `L' = c' / b`, `g₁ = (1 - c') / b`, and `0 < b x < 1`. |
+| [`Phase64ParityThreshold.frontier_constraints`](../NormalityChecker/Phase64ParityThreshold.lean#L1148) [GF-549](results.md#gf-549) | Theorem 4.3, algebraic core. |
+| [`Phase64ParityThreshold.frontier_windows`](../NormalityChecker/Phase64ParityThreshold.lean#L1203) [GF-549](results.md#gf-549) | The three frontier window inequalities on the whole state polygon `0 ≤ u ≤ 1`, `max (c' u) (u - g₁) ≤ z ≤ u`: `c' u ≤ A`, `u - p - b α ≤ A, O ≤ u`, and `u - b… |
+
 ### QualityCoverage
 
 [`NormalityChecker/QualityCoverage.lean`](../NormalityChecker/QualityCoverage.lean)
@@ -5966,6 +6043,55 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase63QuadraticOvershoot.reflected_carry_bound`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1530) [GF-542](results.md#gf-542) | Finite reflected accounting. |
 | [`Phase63QuadraticOvershoot.deep_iff_pass`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1584) [GF-542](results.md#gf-542) | With the actual next occupied position `R`, a unit of weight means precisely a pass at `R-3` with no later occupied sum through that cut. |
 | [`Phase63QuadraticOvershoot.reflected_long_eventually`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1773) [GF-542](results.md#gf-542) | Under the reflected contrary envelope with any fixed nonnegative coefficient and additive allowance, every sufficiently large even cut has long weight… |
+
+### Phase64DecimalEuler
+
+[`NormalityChecker/Phase64DecimalEuler.lean`](../NormalityChecker/Phase64DecimalEuler.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase64DecimalEuler.padeDenominator_shift_congr`](../NormalityChecker/Phase64DecimalEuler.lean#L98) [GF-547](results.md#gf-547) | A shift by any natural modulus changes both columns by the same sign. |
+| [`Phase64DecimalEuler.padeDenominator_shift_congr_signed`](../NormalityChecker/Phase64DecimalEuler.lean#L169) [GF-547](results.md#gf-547) | Full signed shift law, including shifts across the two central indices. |
+| [`Phase64DecimalEuler.pade_jacobi_one_seventeen`](../NormalityChecker/Phase64DecimalEuler.lean#L723) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (1, 17). |
+| [`Phase64DecimalEuler.pade_jacobi_seventeen_one`](../NormalityChecker/Phase64DecimalEuler.lean#L787) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (17, 1). |
+| [`Phase64DecimalEuler.pade_jacobi_one_neg_twentyThree`](../NormalityChecker/Phase64DecimalEuler.lean#L848) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (1, -23). |
+| [`Phase64DecimalEuler.pade_jacobi_twentyThree_neg_one`](../NormalityChecker/Phase64DecimalEuler.lean#L920) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (23, -1). |
+| [`Phase64DecimalEuler.euler_even_base_floor_nine_halves`](../NormalityChecker/Phase64DecimalEuler.lean#L1253) [GF-547](results.md#gf-547) | Uniform fallback for every fixed positive multiple of powers of an even base. |
+| [`Phase64DecimalEuler.euler_even_base_three_floor_seventeen_halves`](../NormalityChecker/Phase64DecimalEuler.lean#L1261) [GF-547](results.md#gf-547) | Eventual divisibility by three removes the extra small products. |
+| [`Phase64DecimalEuler.euler_decimal_floor_257_halves`](../NormalityChecker/Phase64DecimalEuler.lean#L1270) [GF-547](results.md#gf-547) | The decimal Padé floor, with no coprimality requirement on a nearest numerator. |
+| [`Phase64DecimalEuler.euler_decimal_scaledDist_257_eighteenths`](../NormalityChecker/Phase64DecimalEuler.lean#L1277) [GF-547](results.md#gf-547) |  |
+| [`Phase64DecimalEuler.euler_decimal_doublingCenter_257`](../NormalityChecker/Phase64DecimalEuler.lean#L1283) [GF-547](results.md#gf-547) |  |
+| [`Phase64DecimalEuler.euler_decimal_long_window_has_transition`](../NormalityChecker/Phase64DecimalEuler.lean#L1351) [GF-547](results.md#gf-547) | The shorter certificate already excludes a constant word of length n+1. |
+| [`Phase64DecimalEuler.euler_decimal_window_has_transition`](../NormalityChecker/Phase64DecimalEuler.lean#L1365) [GF-547](results.md#gf-547) | Positions n+1 through 2n in the decimal expansion eventually contain a change. |
+
+### Phase64MonicQuadraticAndWindows
+
+[`NormalityChecker/Phase64MonicQuadraticAndWindows.lean`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase64MonicQuadraticAndWindows.wordCount_fract`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L55) | Word counts depend only on the fractional part. |
+| [`Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L63) [GF-548](results.md#gf-548) | **Monic quadratic fourth-root overshoot.** Let `x' < x` be the real roots of `X² - s X + p` with `s p : ℤ` and `x` irrational. |
+| [`Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter_of_root`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L82) [GF-548](results.md#gf-548) | Root-equation form: `x² - s x + p = 0`, `x` irrational and `x > s / 2`. |
+| [`Phase64MonicQuadraticAndWindows.irreducible_monic_quadratic_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L91) [GF-548](results.md#gf-548) | Irreducible-polynomial form: the larger real root of an irreducible monic quadratic. |
+| [`Phase64MonicQuadraticAndWindows.conjugate_wordCount_zero_eq`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L145) [GF-548](results.md#gf-548) | The zeros of the conjugate `s - x` sit at the ones of `x`, at every cut. |
+| [`Phase64MonicQuadraticAndWindows.monic_quadratic_conjugate_binaryZeros_overshoot_quarter`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L155) [GF-548](results.md#gf-548) | **Conjugate zero-count overshoot.** For the smaller root `x'` of the same monic quadratic, the binary zeros exceed `√(8N/π) + N^(1/4)/44` at arbitrarily large… |
+| [`Phase64MonicQuadraticAndWindows.muStar_eq_one_iff`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L185) |  |
+| [`Phase64MonicQuadraticAndWindows.windowDeficit_shift`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L215) | Window deficits are invariant under moving the start into the point. |
+| [`Phase64MonicQuadraticAndWindows.windowDeficit_chain_le`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L221) | Consecutive windows with nondecreasing endpoints have superadditive deficits. |
+| [`Phase64MonicQuadraticAndWindows.windowDeficit_ge_of_floor`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L266) | **Coefficient-one window estimate.** A distance floor `b^(-γ q) ≤ δ_q` on the first `L` starts forces the deficit of a window of length `N` to be at least… |
+| [`Phase64MonicQuadraticAndWindows.movingDeficit_ge_log_eventually`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L358) | **Single moving window.** If `b^(-γ p) ≤ δ_p` eventually and `α (1 + γ) < β`, then for each `0 < θ < 1`, eventually `θ log_b T ≤ W(T)` on `[α T, β T)`. |
+| [`Phase64MonicQuadraticAndWindows.movingDeficit_chain_eventually`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L475) | **Geometric chains of windows.** Splitting `[α T, β T)` into `J` windows whose endpoint ratios exceed `1 + γ` gives `J θ log_b T ≤ W(T)` eventually. |
+| [`Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_of_muStar`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L513) | **Forward direction of Appendix C2.** |
+| [`Phase64MonicQuadraticAndWindows.muStar_one_of_moving_window`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L553) | **Converse direction of Appendix C2**: a failure of `μ_* = 1` produces short windows `[p, (1 + ε/2) p)` with deficit at most one at infinitely many `p`. |
+| [`Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_iff`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L636) [GF-548](results.md#gf-548) | **Appendix C2 moving-window equivalence.** For every base `b ≥ 2` and real `x`, `μ_* = 1` (eventual bounds `b^(-ε p) ≤ ‖(b - 1) b^p x‖` for every `ε > 0`)… |
+| [`Phase64MonicQuadraticAndWindows.muStar_eq_one_iff_moving_window`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L643) [GF-548](results.md#gf-548) | The equivalence stated with the exponent `muStar`. |
+| [`Phase64MonicQuadraticAndWindows.moving_window_quantitative_liminf`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L653) [GF-548](results.md#gf-548) | **Quantitative moving-window liminf.** If `μ > 1` and `μ_* ≤ μ` in the eventual form, then for every `0 < α < β` and `η > 0`, eventually `(⌈log (β / α) / log… |
+| [`Phase64MonicQuadraticAndWindows.euler_distInt_lower`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L810) [GF-548](results.md#gf-548) | A Padé lower bound `‖q e‖ ≥ 1 / (8 (4K + 7) q)` whenever `4 q < 2^K`. |
+| [`Phase64MonicQuadraticAndWindows.euler_muStarLE_two`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L848) [GF-548](results.md#gf-548) | **`μ_*(e) ≤ 2` in every base.** |
+| [`Phase64MonicQuadraticAndWindows.euler_moving_window_all_bases`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L918) [GF-548](results.md#gf-548) | **Euler's number on moving windows, every base.** For every base `b ≥ 2`, every `0 < α < β` and every `η > 0`, eventually `(⌈log₂ (β / α)⌉ - 1 - η) log_b T ≤… |
+| [`Phase64MonicQuadraticAndWindows.euler_moving_window_of_double`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L930) [GF-548](results.md#gf-548) | **Doubled windows for `e`.** If `β > 2 α`, then for every `η > 0`, eventually `(1 - η) log_b T ≤ W(T)` for `e`, in every base `b ≥ 2`. |
+| [`Phase64MonicQuadraticAndWindows.euler_moving_window_decimal`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L948) [GF-548](results.md#gf-548) | Decimal instance: `(⌈log₂ (β / α)⌉ - 1 - η) log₁₀ T ≤ W(T)` eventually for `e`. |
 
 ### PositivePowerRadix
 

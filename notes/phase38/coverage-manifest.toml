@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 726
+total = 735
 count_representation_synthesis = 182
-count_transfer_tool = 151
+count_transfer_tool = 155
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 216
+count_target_constant = 221
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3646,3 +3646,48 @@ reason = "Targets BC-08 (π, OB-07) and BC-09 (ln 2, OB-12): unified absolute la
 id = "GF-546"
 category = "transfer_tool"
 reason = "Zero-external-input second-harmonic Fourier coupling ellipse & automatic base-2 T_2-shift cardioid breaking GF-541's >1 barrier down to (23 - 3 sqrt(33))/8 ≈ 0.72079 + sharp |mu_hat(K)| <= Psi(|K|D), multi-scale separation capacity & exact two-sided asymptotic leading constants for BC-33, BC-45, BC-46, and even-base static-vs-dynamical parity-contrast resolution (BA-295)."
+
+[[entry]]
+id = "GF-547"
+category = "target_constant"
+reason = "Targets BC-16 (e, base 10 & even bases): kernel-verified decimal e floor 257/2, universal even-base floors 9/2 and 17/2, base-10 doubling-window floor, and all-large-index decimal digit change in [n+1, 2n] (Phase64DecimalEuler, 13 public Lean 4 theorems, zero external inputs)."
+
+[[entry]]
+id = "GF-548"
+category = "transfer_tool"
+reason = "Kernel-verified uniform monic quadratic N^{1/4}/44 binary-ones overshoot (and conjugate binary-zeros companion, BA-300), exact Appendix C2 moving-window equivalence mu* = 1 iff W/log_b T -> infinity, quantitative liminf bound, and all-base Euler moving-window bound ceil(log_2(beta/alpha)) - 1 (Phase64MonicQuadraticAndWindows, 22 public Lean 4 theorems, zero external inputs)."
+
+[[entry]]
+id = "GF-549"
+category = "transfer_tool"
+reason = "Exact even-base parity-contrast threshold Pi_crit(b) = (b-2)/(2(b-1)) for every even b >= 2 (Phase64ParityThreshold, 70 public Lean 4 theorems for D1 upper bound, finite-N beyond-P lower bound, and D2/4.3 algebraic core), Banach extremal measure, computable irrational witness along every prefix, and two-sided beyond-P excess bounds (BA-301)."
+
+[[entry]]
+id = "GF-550"
+category = "target_constant"
+reason = "Targets BC-16 (e, all bases): l-adic Pade interpolation and uniform growing-threshold bound O_{b,s}(U log(2U)(1 + log* X)) for primitive hits (unrestricted when gcd(b, 30) > 1), arbitrary-base O(log(2+X)) unrestricted count, and fixed-center window log* sparsity."
+
+[[entry]]
+id = "GF-551"
+category = "target_constant"
+reason = "Targets BC-01 and BC-04 (sqrt(2), phi, 2-sqrt(2), 2-phi, OB-02): reflected-quadratic clipped hole reduction and disjoint post-gap demand >= (2/3 - o(1)) G_long (Ridout upgrade 2 - o(1), BA-296), plus simultaneous ternary outer-digit runs for sqrt(2) and phi and one-trit precision obstruction (BA-297)."
+
+[[entry]]
+id = "GF-552"
+category = "transfer_tool"
+reason = "Even-base rounded-increment vs. discrepancy equivalence W_N / F_N -> 1 (Appendix C1), odd-base and no-lookahead obstructions (BA-298), and quantified common-share criterion for ln 2 and pi (BA-294 survives)."
+
+[[entry]]
+id = "GF-553"
+category = "transfer_tool"
+reason = "Multi-base spanning-tree (6, 10, 15) upgrade (+37.54%), (6, 12) forward/reverse limsup split (0.40066 Lean-level / 0.68956 paper-level), zero-external-input O(log* X) deep-trough ceiling, and volumetric simplex-vs-box obstruction (BA-299; priority strictly withheld)."
+
+[[entry]]
+id = "GF-554"
+category = "target_constant"
+reason = "Targets algebraic irrationals BC-01..BC-07: zero-external-input higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet-Abel & beta_d > 1 jumps for BC-05/BC-06/BC-07, 63/63 Rivoal binary class-S quadratic crossover closure, and universal non-monic binary N^{1/4} overshoot."
+
+[[entry]]
+id = "GF-555"
+category = "target_constant"
+reason = "External-input audit & Lean 4.34.1 composition of OpenAI 0a7d702b (unrefereed): discharge of all 13 Phase59AbcRadicals theorems (Sutherland-checked ClassicalABC), curve-period Subspace digit laws & regular-path zeta(3) in F + Paper S extension, and Vojta shifted-norm & golden-prefix radicals (CurvePeriods/Vojta/GRH outside Sutherland's checks)."

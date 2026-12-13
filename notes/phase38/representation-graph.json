@@ -10421,8 +10421,8 @@
       "atlas_id": "BA-293",
       "category": "information_limitation",
       "target_property": "Proving multi-base discrepancy lower rates faster than Θ(log log N) from black-box Subspace counting alone, preventing deep discrepancy troughs or terminal bursts in shared-prime pairs such as (6, 12), or upgrading stretched-exponential Diophantine approximability directly to fast multi-base discrepancy divergence.",
-      "statement": "Establishes three sharp structural barriers in the multi-base rate and desert theory (GF-544): (1) Any black-box counting reduction converting quantitative Subspace bounds (Evertse–Ferretti) directly into separated multi-base discrepancy hits hits an exact Θ(log log N) rate ceiling (with a sharp spacing phase transition at s ~ log N). (2) Explicit zero-external-input (6, 12) irrationals x_deep and x_term realize arbitrarily deep discrepancy deserts flanked by forced desert-left-edge peaks and terminal bursts producing 2R − 1 base-12 digit changes while keeping liminf = 0. (3) An explicit stretched-exponential countermodel with parameter β ∈ (1/2, 1) sharply bounds the scope of the zero-external-input Diophantine-to-discrepancy transfer.",
-      "witness_or_bound": "Black-box Θ(log log N) ceiling, (6, 12) countermodels x_deep and x_term (2R − 1 base-12 changes), and stretched-exponential β ∈ (1/2, 1) witness (`scripts/phase63_w2_ex_multibase_fw_neon.py`, 6,898 checks + 16,319 exhaustive Subcase-2 denominators).",
+      "statement": "Establishes three sharp structural barriers in the multi-base rate and desert theory (GF-544): (1) Any black-box counting reduction converting quantitative Subspace bounds (Evertse–Ferretti) directly into separated multi-base discrepancy hits hits an exact Θ(log log N) rate ceiling (with a sharp spacing phase transition at s ~ log N). (2) Explicit zero-external-input (6, 12) irrationals x_deep and x_term realize arbitrarily deep discrepancy deserts flanked by forced desert-left-edge peaks and terminal bursts producing 2R base-12 digit changes while keeping liminf = 0. (3) An explicit stretched-exponential countermodel with parameter β ∈ (1/2, 1) sharply bounds the scope of the zero-external-input Diophantine-to-discrepancy transfer.",
+      "witness_or_bound": "Black-box Θ(log log N) ceiling, (6, 12) countermodels x_deep and x_term (2R base-12 changes), and stretched-exponential β ∈ (1/2, 1) witness (`scripts/phase63_w2_ex_multibase_fw_neon.py`, 6,898 checks + 16,319 exhaustive Subcase-2 denominators).",
       "bypass_conditions": "Move beyond black-box counting of Subspace subspaces to exploit finer multi-scale spacing structure (above the s ~ log N transition) or constant-specific arithmetic for faster-than-loglog N discrepancy rates.",
       "evidence_level": "Paper proof"
     },
@@ -10473,6 +10473,136 @@
       "witness_or_bound": "Exact Ψ(|K|D) boundary realizations and computable irrational static-attainment witnesses on |Π| ≤ 1/5 (even b ≥ 6) and |Π| ≤ 1/7 (b = 4) (`scripts/phase63_w1_w_wildcard_neon.py`, 371,525 exact checks).",
       "bypass_conditions": "Use coupled multi-harmonic / T_2-shift cardioid bounds for Fourier discrepancy extraction, and require parity contrast above the static regime (specifically above Π_c(b) = (b − 2)/(2(b − 1)) in GF-541) for strict dynamical excess in even bases b ≥ 4.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-296",
+      "kind": "barrier",
+      "label": "Reflected-quadratic clustered marginal-profile countermodel and baseline-rate limitation of unweighted post-gap demand",
+      "registry_ids": [
+        "GF-542",
+        "GF-551"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04"
+      ],
+      "atlas_id": "BA-296",
+      "category": "information_limitation",
+      "target_property": "Proving the reflected binary zero-count overshoot (N^{1/10} or N^{1/4}) for √2 or φ from marginal count profiles, relative gap spacing, or unweighted post-gap old-pair demand alone.",
+      "statement": "Isolates two structural obstructions on the reflected quadratic roots 2 − √2 and 2 − φ (GF-551): (1) A clustered support with m_j = ⌊c j²⌋ satisfies S(n) ≤ c√n, gaps o(p), and the leading Abel pair mass 2 per column yet has H_N = N − O(N^{3/4}) and M ~ 16 N L⁴ (it violates each root's initialized wall system — lower wall at cut 4 for 2 − √2, upper wall at cut 1/4 for 2 − φ — proving that marginal profile and relative spacing alone cannot bound holes). (2) The disjoint post-gap demand 𝒜 ≥ (2/3 − o(1)) G_long (and (2 − o(1)) G_long under Ridout) can be met at the baseline rate of two ordered pairs per column, so closing the reduction requires an independent upper bound on localized post-gap pair mass (such as 𝒜 ≤ N^{3/4}/41).",
+      "witness_or_bound": "Clustered support (1,634 bits through 32⁴, 994,327 width-32 holes) and formal baseline profile r^{(x-1)}_{x+j} = 2 − 2 a_j (`scripts/phase64_w1_q1_reflected_quad_astra.py`, zero-float replay).",
+      "bypass_conditions": "Exploit carry walls and arithmetic beyond marginal profiles/spacing to prove an independent upper bound on clipped holes H_N ≤ N^{3/4}/32 (width ⌊N^{1/4}/512⌋), fourth moment M = o(N L³), or localized post-gap pair mass 𝒜 ≤ N^{3/4}/41.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-297",
+      "kind": "barrier",
+      "label": "Ternary quadratic reduced-congruence bracket countermodels for √2 and φ (sharp one-trit precision boundary mod 3 Q_{i+1})",
+      "registry_ids": [
+        "GF-542",
+        "GF-551"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04"
+      ],
+      "atlas_id": "BA-297",
+      "category": "information_limitation",
+      "target_property": "Proving infinitely many ternary 1s in √2 or φ (OB-02) from simultaneous outer-digit excess, absolute bracket inequalities 0 < F_i < B_i + 1, and reduced square congruences F_i ≡ F_i* (mod 3^i).",
+      "statement": "Constructs two explicit infinite 1-free symbolic paths starting from genuine anchors (cut 9 for √2, cut 8 for φ) that satisfy the exact prefix and B updates, the strict bracket 0 < F_i < B_i + 1, both simultaneous outer-digit overshoots at all large cuts, and the reduced square congruence F_i ≡ F_i* (mod Q_i) at every cut (GF-551). Because B_i + 1 < 3 Q_i in both cylinders, adding just one extra ternary digit of successor precision (modulo 3 Q_{i+1}) forces exact propagation onto the genuine orbit, marking a sharp one-trit precision boundary.",
+      "witness_or_bound": "Explicit 1-free paths with first defects at cut 10 (√2) and cut 9 (φ), longest outer runs 1 (√2) and 5 (φ, sharp), verified through 4,096 trits in `scripts/phase64_w1_t_ternary_quad_astra.py` and independently to cut 20,000 in `r1-t-ternary-review-opus.md`.",
+      "bypass_conditions": "Retain exact successor-lift propagation modulo 3 Q_{i+1} (or global algebraic properties of the genuine orbit) to force entry into the middle interval (3 B_i + 1, 6 B_i + 4) at arbitrarily late cuts.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-298",
+      "kind": "barrier",
+      "label": "Odd-base rounding-mode failure and no-lookahead truncation failure for the Appendix C1 rounded-increment discrepancy equivalence",
+      "registry_ids": [
+        "GF-552"
+      ],
+      "expansion_ids": [
+        "EA-02",
+        "EA-03"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-298",
+      "category": "actual_restriction",
+      "target_property": "Extending the rounded-increment / discrepancy equivalence W_N / F_N → 1 (Appendix C1) to odd bases with strict modes |h| < (b − 1)/2, or computing F_N with truncated runs cut off at horizon N.",
+      "statement": "Establishes two sharp failure modes of the Appendix C1 equivalence W_N / F_N → 1 (GF-552): (1) In odd base b = 3, explicit concentrated orbits near 1/2 have W ≈ 22 (N = 360) while the strict-mode infimum is F(|h| < 1) = 360 (and even widening to |h| ≤ 1 gives F = 160 on alternating witnesses; pooling ±(b − 1)/2 repairs the equivalence for irrational x or under a fixed tie convention). (2) Truncating constant-increment runs at horizon N forces F_trunc ≫ log_b N even on irrational numbers with W_N = o(log_b N), proving true lookahead is essential.",
+      "witness_or_bound": "Base-3 one-sided and alternating witnesses (N = 360: W = 19/22, strict infimum F = 360, pooled F = 24/19) and doubly-exponential-gap lookahead witnesses (`scripts/phase64_w1_lp_ln2_pi_opus.py`).",
+      "bypass_conditions": "Restrict to even bases (or pool ±(b − 1)/2 for irrational x in odd bases) and always measure constant-increment run lengths with true lookahead past horizon N.",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-299",
+      "kind": "barrier",
+      "label": "Volumetric simplex-vs-box Θ(log log N) obstruction for profile-discretized Subspace proofs and pairwise determinant-LCM / x_alt multi-base countermodels",
+      "registry_ids": [
+        "GF-544",
+        "GF-553"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-299",
+      "category": "information_limitation",
+      "target_property": "Exceeding Θ(log log N) multi-base discrepancy lower rates via profile-discretized quantitative Subspace coverings fixed independently of x, or blocking alternating deep troughs in shared-prime bases.",
+      "statement": "Sharpens BA-293 in two directions (GF-553): (1) Any x-independent profile-discretized covering feeding quantitative Subspace counting hits a volumetric simplex-vs-box obstruction locking the resulting multi-base discrepancy lower rate to Θ(log log N). (2) Explicit pairwise determinant-LCM scale-sequence countermodels and the alternating witness x_alt show the sharpness of the collective-gcd / deep-trough structure.",
+      "witness_or_bound": "Volumetric simplex-vs-box counting bound, pairwise determinant-LCM scale sequence, and alternating witness x_alt (`scripts/phase64_w1_m_multibase_neon.py`).",
+      "bypass_conditions": "Use x-adaptive or non-volumetric multi-scale spacing inputs beyond fixed profile discretizations to beat Θ(log log N).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-300",
+      "kind": "barrier",
+      "label": "Unrestricted weighted incidence X^{3/4} tightness family for quadratic binary-ones overshoot (separating Q-chain from linear close-pair surplus and critical Abel profile)",
+      "registry_ids": [
+        "GF-542",
+        "GF-548"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01",
+        "BC-04"
+      ],
+      "atlas_id": "BA-300",
+      "category": "information_limitation",
+      "target_property": "Improving the binary-ones overshoot exponent 1/4 in Paper P / GF-542 / GF-548 via the unrestricted weighted repeated-difference incidence chain alone.",
+      "statement": "Constructs an explicit integer family attaining the exact X^{3/4} excess scale in the unrestricted weighted incidence inequalities even with exact overlap ratios (GF-548). Because this family has strictly negative close-pair surplus (C_l < X/32 < 2l) and falls outside the critical Abel profile, it proves tightness of the chain starting from repeated-difference excess Q alone while leaving both the positive linear close-pair surplus tier and the critical-Abel-profile tier explicitly open.",
+      "witness_or_bound": "Explicit integer incidence family verified across five exact instances (`scripts/phase64_w1_q2_ordinary_quad_sol.py`).",
+      "bypass_conditions": "Condition the incidence argument directly on positive linear close-pair surplus C_l − 2l > 0 or on the full critical Abel square-root profile (and/or quadratic carry structure beyond incidence alone).",
+      "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-301",
+      "kind": "barrier",
+      "label": "Sharp even-base parity-contrast threshold Π_crit(b) = (b − 2)/(2(b − 1)) (atoms allowed), non-1-step-Markov extremal measure at b = 4, and constraint-(c) tightness of the z-only linear-excess family",
+      "registry_ids": [
+        "GF-541",
+        "GF-546",
+        "GF-549"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [],
+      "atlas_id": "BA-301",
+      "category": "actual_restriction",
+      "target_property": "Proving strict dynamical discrepancy excess D > |Π|/b below Π_crit(b) = (b − 2)/(2(b − 1)) in even bases b ≥ 4, or proving sublinear δ/log(1/δ) excess above P within the window-constrained z-only operator family.",
+      "statement": "Completes the static-vs-dynamical parity-contrast boundary of BA-295 for every even base b = 2m ≥ 2 (GF-549): (1) The exact maximum parity contrast admitting static equality D(μ) = |Π(μ)|/b is Π_crit(b) = (b − 2)/(2(b − 1)), proved as a kernel-verified upper bound (atoms allowed) and attained by an atomless Banach extremal measure μ* and computable irrational witnesses along every prefix. (2) Every extremal measure satisfies μ*[k, b − 1] = 0 for odd k < b − 1 (not of full support), and for b = 4 the constructed μ* is rigorously not 1-step Markov (exact disjoint depth-48 enclosures). (3) Beyond P, constraint (c) in Theorem 4.3's window-constrained z-only operator family is tight at x = δ/(bc − 1), locking that family to linear excess η = (2m − 1)δ/(2m(2m² − 2m + 1)) (leaving the true excess order η'(0+) vs. δ/log(1/δ) open).",
+      "witness_or_bound": "Kernel-verified D1 upper bound & D2/§4.3 algebraic core (`Phase64ParityThreshold.lean`), exact depth-48 non-Markov enclosures for b = 4, and 88,437 exact Fraction checks (`scripts/phase64_w1_w_parity_opus.py`).",
+      "bypass_conditions": "Require |Π| > (b − 2)/(2(b − 1)) for strict dynamical excess in even bases, and move beyond the window-constrained z-only operator family (allowing multi-scale memory) to test whether η(δ) can be sublinear near P.",
+      "evidence_level": "Lean-supported paper proof"
     }
   ],
   "edges": [

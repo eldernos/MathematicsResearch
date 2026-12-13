@@ -2506,6 +2506,134 @@ external_analytic_dependencies = []
 remaining_obligations = ["Determine the exact critical parity threshold Π_crit(b) between 1/5 (or 1/7 for b = 4) and Π_c(b) = (b − 2)/(2(b − 1)) in even bases b ≥ 4."]
 
 [[result]]
+id = "GF-547"
+headline_statement = "Kernel-verified decimal e floor 257/2, universal even-base floors 9/2 and 17/2, base-10 doubling-window floor, and all-large-index decimal digit change in [n+1, 2n] (Phase64DecimalEuler, 13 public Lean 4 theorems, zero external inputs)."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.Phase64DecimalEuler.euler_decimal_window_has_transition",
+  "NormalityChecker.Phase64DecimalEuler.euler_decimal_floor_257_halves",
+  "NormalityChecker.Phase64DecimalEuler.euler_decimal_scaledDist_257_eighteenths",
+  "NormalityChecker.Phase64DecimalEuler.euler_decimal_doublingCenter_257",
+  "NormalityChecker.Phase64DecimalEuler.euler_decimal_long_window_has_transition",
+  "NormalityChecker.Phase64DecimalEuler.euler_even_base_floor_nine_halves",
+  "NormalityChecker.Phase64DecimalEuler.euler_even_base_three_floor_seventeen_halves",
+  "NormalityChecker.Phase64DecimalEuler.padeDenominator_shift_congr",
+  "NormalityChecker.Phase64DecimalEuler.padeDenominator_shift_congr_signed",
+  "NormalityChecker.Phase64DecimalEuler.pade_jacobi_one_seventeen",
+  "NormalityChecker.Phase64DecimalEuler.pade_jacobi_seventeen_one",
+  "NormalityChecker.Phase64DecimalEuler.pade_jacobi_one_neg_twentyThree",
+  "NormalityChecker.Phase64DecimalEuler.pade_jacobi_twentyThree_neg_one",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = ["Attainment/optimality of 257/2, positivity proof of ½ log₁₀(257 e ln 10 / 810) in Lean, decimal digit frequencies of e, and D⁺(e; 10) < 1 remain open."]
+
+[[result]]
+id = "GF-548"
+headline_statement = "Kernel-verified uniform monic quadratic N^{1/4}/44 binary-ones overshoot (and conjugate binary-zeros companion, BA-300), exact moving-window equivalence μ* = 1 ↔ W/log_b T → ∞, quantitative liminf bound, and all-base Euler moving-window bound (Phase64MonicQuadraticAndWindows, 22 public Lean 4 theorems, zero external inputs)."
+coverage_status = "complete"
+lean_declarations = [
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter_of_root",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.irreducible_monic_quadratic_binaryOnes_overshoot_quarter",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.conjugate_wordCount_zero_eq",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_conjugate_binaryZeros_overshoot_quarter",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_iff",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.muStar_eq_one_iff_moving_window",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.moving_window_quantitative_liminf",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.euler_distInt_lower",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.euler_muStarLE_two",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.euler_moving_window_all_bases",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.euler_moving_window_of_double",
+  "NormalityChecker.Phase64MonicQuadraticAndWindows.euler_moving_window_decimal",
+]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = ["Positive binary-digit density, opposite orientation for √2 and φ, μ*(e; b) = 1, and beating exponent 1/4 beyond BA-300 remain open."]
+
+[[result]]
+id = "GF-549"
+headline_statement = "Exact even-base parity-contrast threshold Π_crit(b) = (b − 2)/(2(b − 1)) (Phase64ParityThreshold, 70 public Lean 4 theorems for D1 upper bound, finite-N beyond-P lower bound, and D2/§4.3 algebraic core; Banach extremal measure, computable irrational witness, and linear beyond-P upper bound on paper, BA-301)."
+coverage_status = "partial"
+lean_declarations = [
+  "NormalityChecker.Phase64ParityThreshold.parity_threshold_upper",
+  "NormalityChecker.Phase64ParityThreshold.parity_discrepancy_lower",
+  "NormalityChecker.Phase64ParityThreshold.parity_threshold_base_two",
+  "NormalityChecker.Phase64ParityThreshold.parity_threshold_base_four",
+  "NormalityChecker.Phase64ParityThreshold.parity_threshold_base_six",
+  "NormalityChecker.Phase64ParityThreshold.parity_threshold_base_ten",
+  "NormalityChecker.Phase64ParityThreshold.beyond_threshold_excess_lower",
+  "NormalityChecker.Phase64ParityThreshold.d2_knot_order",
+  "NormalityChecker.Phase64ParityThreshold.d2_sum_identity",
+  "NormalityChecker.Phase64ParityThreshold.d2_branchE_lipschitz",
+  "NormalityChecker.Phase64ParityThreshold.d2_window_A",
+  "NormalityChecker.Phase64ParityThreshold.d2_window_O",
+  "NormalityChecker.Phase64ParityThreshold.d2_window_E",
+  "NormalityChecker.Phase64ParityThreshold.d2_gluing",
+  "NormalityChecker.Phase64ParityThreshold.d2_endpoints",
+  "NormalityChecker.Phase64ParityThreshold.d2_cone_preserve",
+  "NormalityChecker.Phase64ParityThreshold.frontier_constraints",
+  "NormalityChecker.Phase64ParityThreshold.frontier_windows",
+]
+missing_infinite_deductions = ["Formalize the Banach fixed-point extremal measure μ*, the negative-direction excess lower bound, the infinite-series inversion, and the de Bruijn computable irrational witness."]
+external_analytic_dependencies = []
+remaining_obligations = ["Determine the exact excess order η(δ) near P, the 1-step Markov ceiling for b = 4, and ergodicity/uniqueness of μ*."]
+
+[[result]]
+id = "GF-550"
+headline_statement = "All-base e ℓ-adic interpolation, uniform growing-threshold bound O_{b,s}(U log(2U)(1 + log* X)) for primitive hits (unrestricted when gcd(b, 30) > 1), arbitrary-base O(log(2+X)) unrestricted bound, and fixed-center window log* sparsity."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the ℓ-adic Padé valuation lower bound, adjugate/divided-difference uniform elimination, and fixed-center window log* sparsity."]
+external_analytic_dependencies = []
+remaining_obligations = ["Unrestricted arbitrary-base O(1 + log log X) bound, positive matching shares for binary OB-15 and ternary OB-16, and BC-16 normality remain open."]
+
+[[result]]
+id = "GF-551"
+headline_statement = "Reflected-quadratic clipped hole reduction and disjoint post-gap demand ≥ (2/3 − o(1)) G_long (Ridout upgrade 2 − o(1), BA-296), plus simultaneous ternary outer-digit runs for √2 and φ and one-trit precision obstruction (BA-297)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the clipped hole reduction and converse, the disjoint post-gap demand 𝒜 ≥ (2/3 − o(1)) G_long, the simultaneous ternary outer-digit run theorem, and the reduced-congruence countermodels."]
+external_analytic_dependencies = ["Ridout (1957, Mathematika 4) for the optional (2 − o(1)) G_long upgrade only; zero external inputs in the unconditional 2/3 bound and all ternary theorems."]
+remaining_obligations = ["Independent upper bound on clipped holes or localized post-gap pair mass for 2 − √2 and 2 − φ, and ternary digit-1 recurrence (OB-02) for √2 and φ remain open."]
+
+[[result]]
+id = "GF-552"
+headline_statement = "Even-base rounded-increment vs. discrepancy equivalence W_N / F_N → 1 (Appendix C1), odd-base and no-lookahead obstructions (BA-298), and quantified common-share criterion for ln 2 and π."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the two-sided finite even-base C1 inequalities, the odd-base and no-lookahead counterexamples, and the quantified common-share criterion."]
+external_analytic_dependencies = ["Yu (2026) and Krisman (2026) unrefereed External inputs cited only to transfer Phase 61's (log N)² rate to F_N; zero external inputs in C1 and the common-share criterion."]
+remaining_obligations = ["Cofinal linear lower bound on F_N for literal ln 2 (OB-12) and π (OB-07) beyond BA-294 remains open."]
+
+[[result]]
+id = "GF-553"
+headline_statement = "Multi-base spanning-tree (6, 10, 15) upgrade (+37.54%), (6, 12) forward/reverse limsup split (0.40066 Lean-level / 0.68956 paper-level), O(log* X) deep-trough ceiling, and volumetric simplex-vs-box obstruction (BA-299)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize the spanning-tree collective-gcd optimization, the (6, 12) forward/reverse limsup split, the O(log* X) deep-trough ceiling, and the BA-299 volumetric obstruction."]
+external_analytic_dependencies = ["Evertse–Ferretti (Ann. of Math. 177 (2013), 513–590) for explicit log log N rate upgrades only; priority strictly withheld relative to Yaroshevskaya (Dec 2026)."]
+remaining_obligations = ["Surpass the Θ(log log N) volumetric profile-discretization ceiling BA-299."]
+
+[[result]]
+id = "GF-554"
+headline_statement = "Higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet–Abel & β_d > 1 bounds for BC-05/BC-06/BC-07, 63/63 Rivoal binary class-S quadratic crossover closure, and universal non-monic binary N^{1/4} overshoot."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Formalize higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet–Abel summation with β_d > 1, the 63/63 Rivoal crossover closure, and universal non-monic N^{1/4} overshoot."]
+external_analytic_dependencies = []
+remaining_obligations = ["Positive digit density and normality for BC-01..BC-07 remain open."]
+
+[[result]]
+id = "GF-555"
+headline_statement = "External-input audit & Lean 4.34.1 composition of OpenAI 0a7d702b: discharge of all 13 Phase59AbcRadicals theorems, curve-period Subspace digit laws & regular-path ζ(3) ∈ F + Paper S extension, and Vojta shifted-norm & golden-prefix radicals (unrefereed External input)."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Standalone Lean 4.34.1 abc composition lives in scripts/phase64_lean_compositions/abc_composition/ (external to Lean 4.36.0 main build; OAI.NumberTheory.ABC.Polar hit 31.8 GB RSS OOM under leanchecker on Hail); curve-period Subspace, regular-path ζ(3) ∈ F, Paper S extension, and Vojta shifted-norm deductions are Paper proof + External input."]
+external_analytic_dependencies = ["OpenAI math (12 Dec 2026, commit 0a7d702ba75db81ba09de7600adeefcd637588c1, unrefereed External input; Sutherland's checks cover ABC challenges only and do NOT cover CurvePeriods, MixedTate, Vojta, or GRH/ERH); Schlickewei p-adic Subspace Theorem (Evertse 2011 Thm 1.1)."]
+remaining_obligations = ["Independent human peer review of OpenAI's released proofs; rerun OAI.NumberTheory.ABC.Polar under leanchecker on a higher-memory host; no benchmark status changes."]
+
+[[result]]
 id = "ST-01"
 headline_statement = "Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define\n\n```math\n\\alpha_{b,p^e} = \\sum_{j=1}^{\\infty} \\frac{1}{p^{ej} \\, b^{p^{ej}}}.\n```\n\nFor every polynomial *P* with rational coefficients and degree at least one, the number *P*(α) is normal in base *b*."
 coverage_status = "complete"

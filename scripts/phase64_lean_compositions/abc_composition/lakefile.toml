@@ -1,0 +1,3 @@
+# Marker only: run_composition.sh compiles with `lean` and an explicit LEAN_PATH, as the
+# Phase 61 compositions do, so no dependency is resolved or rebuilt by Lake.
+name = "phase64AbcComposition"

@@ -216,3 +216,6 @@ public import NormalityChecker.Phase62MultiBaseDiscrepancy
 public import NormalityChecker.Phase62MultiBaseLimsup
 public import NormalityChecker.Phase63DoublingWindowDiscrepancy
 public import NormalityChecker.Phase63QuadraticOvershoot
+public import NormalityChecker.Phase64DecimalEuler
+public import NormalityChecker.Phase64MonicQuadraticAndWindows
+public import NormalityChecker.Phase64ParityThreshold
