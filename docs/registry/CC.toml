@@ -1114,3 +1114,69 @@ inputs = [
 ]
 computation = ["scripts/phase17_classical_approximants.py"]
 related = ["CC-01", "CC-42", "CC-43", "CC-44"]
+
+[[result]]
+id = "CC-51"
+title = "Word probabilities for five Lambert series"
+topic = "classical"
+status = "paper"
+statement = "For integer B ≥ 2 consider the sums of 1/(Bⁿ − 1) over positive integers, odd integers or squarefree integers and of 1/(Bⁿ + 1) over positive or squarefree integers. Each value is normal in base B exactly when B is not a power of two. At B = 2ᵏ for any fixed k ≥ 1, each overlapping binary word has a positive limiting frequency given by its cylinder probability in the offset-averaged law."
+scope = "Ringer proves the classification mechanism and joint transfer. The five applications use the coefficient tables in the proof. Odd and squarefree restrictions apply to the original divisor. The natural limit supplements the moving-window lower bounds of GF-134."
+proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7, 3.9, 3.13–3.16, 9.1–9.2"]
+related = ["CC-49", "GF-134"]
+
+[[result]]
+id = "CC-52"
+title = "Binary zero bias in all five dyadic families"
+topic = "classical"
+status = "paper"
+statement = "At each fixed parameter 2ᵏ in CC-51, k ≥ 1, zeros have limiting binary frequency strictly above one half. Thus simple normality fails in every radix 2ˡ for positive integers l. At parameter 2 the zero probabilities lie in [0.50754291, 0.50754579] for ordinary, [0.510826248421, 0.510826610768] for odd, [0.522164474511, 0.522166157499] for plus, [0.5140071734829, 0.5140071734830] for squarefree and [0.532339118328, 0.532339118470] for squarefree plus."
+scope = "Ringer gives the ordinary and squarefree endpoints at parameter 2. The other comparisons use certified model arithmetic and a signed tail estimate. CC-49 concerned the model alone. A nonuniform word law by itself does not imply a one-bit bias."
+proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, Theorem A, 3.6, 3.9, 3.14–3.15, D.1–D.2"]
+related = ["CC-51", "CC-49", "GF-36"]
+
+[[result]]
+id = "CC-53"
+title = "Limiting binary discrepancy and the squarefree carry"
+topic = "classical"
+status = "paper"
+statement = "The extreme interval discrepancy of the binary orbit converges to a value in [0.133510888463, 0.135868337935] for E(4), [0.257659854724, 0.259966238282] for E(8) and [0.029639844263, 0.031592969419] for the squarefree sum at 2. The mean carry in the critical squarefree binary representation equals its limiting zero probability."
+scope = "The law has a continuous distribution function. The enclosures do not identify optimizing intervals or give a rate of convergence."
+proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.9 and 3.14"]
+related = ["CC-51", "CC-52", "GF-376"]
+
+[[result]]
+id = "CC-54"
+title = "Digit laws as the dyadic stretch increases"
+topic = "classical"
+status = "paper"
+statement = "Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infinity, the binary zero probabilities tend to 1 in the ordinary, odd and squarefree sums and to 2/3 in both plus sums. The limiting binary extreme interval discrepancies tend to 1 in all five families."
+scope = "The signed law can concentrate on both sides of zero on the circle. No claim of discrepancy one at a fixed stretch."
+proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7"]
+related = ["CC-51", "CC-53"]
+
+[[result]]
+id = "CC-55"
+title = "Thin supports and complements in Erdős problem 257"
+topic = "classical"
+status = "paper"
+statement = "If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over a in A is rational, then the reciprocals of the nonprimes in A have divergent sum and the reciprocals of the positive integers outside A also have divergent sum. In particular the nonsquare support gives an irrational value."
+scope = "Ringer’s necessary conditions, recorded here for the open problem. Sufficiency and the question for arbitrary infinite support are not settled."
+proof = ["notes/phase69/README.md"]
+inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.4, 9.5(ii), 9.8 and Remark 9.10"]
+related = ["GF-425", "GF-426"]
+
+[[result]]
+id = "CC-56"
+title = "How often fixed-state predictors err on five Lambert expansions"
+topic = "classical"
+status = "paper"
+statement = "For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the two plus denominators and δ = 1 otherwise, q = (1 − exp(−2δ/k))/2. Both binary finite-state dimensions equal the entropy rate h of the limiting law. In bits, H₂(q) ≤ h ≤ H₂(p₀) < 1, where H₂ is binary entropy and p₀ is the limiting frequency of zero. Even choosing the predictor afresh for each prefix, every fixed state budget gives lower limiting error fraction at least q. As k increases after the digit limits, h = δ log₂(k)/k + O(1/k)."
+scope = "Application of individual-sequence prediction bounds. The proof supplies monotone lower and upper approximations with gap at most H(C)/(n+1) after n future bits, where C is the integer tail carry. The lower approximation uses entropy increments of the weighted columns modulo powers of two. No assertion about unrestricted algorithms or the exact optimal error."
+proof = ["notes/phase69/entropy/README.md", "notes/phase69/lambert/README.md"]
+inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9", "Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10"]
+related = ["CC-51", "CC-52", "CC-54"]

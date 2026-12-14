@@ -249,11 +249,14 @@ FEATURES = {
         "<p><strong>Paper proof.</strong> Width-12 occupancy and bounds on incoming carries "
         "limit how much orbit mass can lie in an interval. <strong>Finite certificate.</strong> "
         "The rational arc sweep checks the last optimization. The bound concerns the "
-        "ordinary series in radix 2. It leaves the binary one-frequency unresolved and "
-        "does not transfer to a signed or squarefree Lambert variant.</p>",
+        "ordinary series in radix 2. By itself it leaves the binary one-frequency unresolved and "
+        "does not transfer to a signed or squarefree Lambert variant.</p>"
+        "<p><strong>Subsequent result (14 December 2026).</strong> Using Stefan Ringer’s word law as an external input, "
+        "the limiting binary discrepancy of E(4) lies in [0.133510888463, 0.135868337935] and its zero frequency exceeds 1/2. "
+        "GF-376 itself is unchanged.</p>",
         source("notes/phase45/w1-fg-partitions-lambert-sol.md", "Theorem 10 and proof"),
         source("scripts/phase45_fg_partitions_lambert_sol.py", "Exact rational replay"),
-        result("GF-164", "Earlier 0.94785 bound")),
+        result("GF-164", "Earlier 0.94785 bound"), result("CC-53", "Later limiting enclosure")),
     "GF-87": introduction(
         "When can two approximations determine a digit frequency?",
         "<p>Use two nondecreasing approximation sequences A and B for the same real x. "

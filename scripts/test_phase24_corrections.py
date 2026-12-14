@@ -56,7 +56,7 @@ class Phase24CorrectionsTest(unittest.TestCase):
         bf26 = _load_families()["BF-26"]
         self.assertIn("as k → ∞", bf26["summary"])
         self.assertIn("not D_N → 1 for fixed k", bf26["summary"])
-        self.assertIn("simple normality of E_+(8) remains open", bf26["summary"])
+        self.assertIn("E_+(8) in bases 4 and 8", bf26["summary"])
         self.assertIn("Exact limiting digit frequencies", bf26["open_frontier"])
 
     def test_gf22_additive_cyclotomic_projection(self) -> None:

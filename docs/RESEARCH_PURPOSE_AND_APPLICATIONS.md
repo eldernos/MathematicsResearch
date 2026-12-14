@@ -6,7 +6,7 @@ This document explains why this repository exists, what mathematical questions a
 
 ## 1. Why This Research Exists
 
-Almost every real number is normal in every integer base (Borel, 1909), yet for virtually every classical mathematical constant — including $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, and the Erdős–Borwein constant $E$ — not even simple normality or an upper discrepancy bound $D^+ < 1$ is known in any integer base.
+Almost every real number is normal in every integer base (Borel, 1909), yet for virtually every classical mathematical constant — including $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, and the Erdős–Borwein constant $E$ — not even simple normality or an upper discrepancy bound $D^+ < 1$ is known in any integer base. As of 14 December 2026 the Erdős–Borwein constant is a partial exception: using Stefan Ringer's preprint (Hexagon 2612.01141v1) as an external input, $E(2)$ is not simply normal in any base $2^\ell$ (`CC-51`, `CC-52`), while normality in other bases remains unknown.
 
 The core scientific purpose of this program is twofold:
 
@@ -74,7 +74,7 @@ Following the four-tier discipline established in `GF-75` ([notes/phase28/applic
 To avoid misinterpretation, the repository enforces the following hard negative boundaries:
 
 1. **Normality does NOT imply cryptographic security or PRNG quality.** Normality is an asymptotic limiting-frequency property of an infinite deterministic sequence. It guarantees neither unpredictability, nor computational indistinguishability, nor key-recovery hardness, nor safe use as a CSPRNG (for example, Champernowne's constant is normal yet trivially predictable).
-2. **Classical normality remains OPEN.** Nothing in this repository proves normality, simple normality, or $D^+ < 1$ for $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, $E(2)$, $E_{\mathrm{odd}}(2)$, or $E_+(2)$ in any integer base.
+2. **Classical normality remains OPEN.** Nothing in this repository proves normality, simple normality, or $D^+ < 1$ for $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, $E(2)$, $E_{\mathrm{odd}}(2)$, or $E_+(2)$ in any integer base. Nonnormality of $E(2)$, $E_{\mathrm{odd}}(2)$ and $E_+(2)$ in every power-of-two base was established later (`CC-51`, `CC-52`, 14 December 2026, external input). No normality theorem is known for them.
 3. **Finite computations never establish asymptotic properties.** Every `[finite]` or `[bench]` output certifies only the explicitly named finite prefix or finite parameter set. As [docs/benchmarks/diagnostic-corpus.md](benchmarks/diagnostic-corpus.md) illustrates, a finite prefix can pass standard statistical tests while converging to $D_N \to 1$, and a genuinely normal sequence can fail a finite chi-square test.
 4. **Cross-model AI review is NOT independent human peer review.** Automated and cross-provider AI reviews catch real mathematical and coding defects, but they do not replace human specialist refereeing or formal historical priority verification.
 
