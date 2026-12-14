@@ -1,0 +1,119 @@
+3d6cdd17fec4052534dc342a7fe4e061d44367da
+6b0dec6c28d6caa043b6a0bcb71553fdcfe98ccd
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2074df69757ba26c58f65c786bd3791388777660a5ee750a4ea51d284addba1e  R1.lean
+'NormalityChecker.Phase66FirstRepeats.euler_pade_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_match_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.match_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.match_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.match_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.budget_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.match_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.aligned_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.same_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.same_scale_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.mem_badLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.small_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.has_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.repetition_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.repetition_iff_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.first_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.late_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.ShortWitness.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.local_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.quarter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.quarter_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.count_by_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.shortLengths_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.badLengths_card_of_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.even_tail_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.exact_shortfall_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_even_first_repeats_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_even_first_repeats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_binary_first_repeats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_decimal_first_repeats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.binary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.quaternary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.senary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_binary_allowance_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_quaternary_allowance_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_senary_allowance_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.density_zero_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.density_one_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_even_first_repeats_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.first_offset_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_even_first_offset_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.first_offset_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.run_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_run_repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.euler_run_bad_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.binary_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.binary_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.decimal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.decimal_thousand' depends on axioms: [propext, Classical.choice, Quot.sound]
+1674e478ac1ee8746a1d27b4761b70b3b238be4004848be2c3db3dedaa3f9a2b  AllBases.lean
+'NormalityChecker.Phase66FirstRepeats.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalityChecker.Phase66FirstRepeats.all_base_first_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+e86371dc97165b1e689ae30b4cd006fb71cffb4822fbfa628384966bdc2ab06e  Density.lean
+'NormalityChecker.Phase66FirstRepeats.all_base_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+6e4338b785acb82d4b82cd9fbf691a3ac023b45f3bf8c997d2f7c89c7555d29a  Limit.lean
+'NormalityChecker.Phase66FirstRepeats.euler_sublinear_first_repeats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+b2e2cde488ca8606402aac99ce875055ffc8a0ef2c891153c51cdd017a393298  TwoLags.lean
+'Phase66.TwoLags.long_lags' depends on axioms: [propext, Quot.sound]
+'Phase66.TwoLags.short_lags' depends on axioms: [propext, Quot.sound]
+'Phase66.TwoLags.two_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66.TwoLags.exceptional_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66.TwoLags.global_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66.TwoLags.exceptional_up_to_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66.TwoLags.logarithmic_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+5445fce1eed6f2c2bb006a6a4eb14dc5cf3ac2464b57304d4b62de3639a0a5e8  Markov.lean
+'Phase66D.quartic_of_short_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66D.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66D.quartic_of_outer_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase66D.strict_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker R1
+PASS R1
+leanchecker AllBases
+PASS AllBases
+leanchecker Density
+PASS Density
+leanchecker Limit
+PASS Limit
+leanchecker TwoLags
+PASS TwoLags
+leanchecker Markov
+PASS Markov
+Python 3.14.4
+python3 -I -B check.py and python3 -I -B -O check.py
+76465ae12aa2216654a68637499ba57c7f0618bfd330efe1b4882a80cdd0d208  check.py
+88a11477013ca1a17fdb89b029bd13248794faf4f1e1ac4404db0a4e03ab7895  check.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  check.err
+PASS
+python3 -I -B D-certificate.py and python3 -I -B -O D-certificate.py
+77a535fe0fbd24ed1c4a075a0dfcbd8f53ad6b810497d38bbc4e47cb585c731c  D-certificate.py
+78c9d33e5be1142057b3550361dadd7a71d79691001df4839dfc32c72faa18d5  D-certificate.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  D-certificate.err
+PASS
+PASS standalone review

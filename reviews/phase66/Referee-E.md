@@ -1,0 +1,95 @@
+# Phase 66 referee report · Euler tracks E1 and E2
+
+**Paper proof.** The asymptotic consecutive-wait theorem from E3b holds with \(\theta=1/62\), using a smaller separation height exponent. With E3b's original height exponent \(1/32\), the proof below gives \(\theta=1/66\). In particular, \(1/70\) is valid with the original approximant parameters. Theorem S's classwise spacing and count also hold. The main scope corrections concern the interpretation of bounded \(\beta'\), the role of the second congruence, and the comparison for growing \(h\).
+
+## 1. Consecutive waits for actual \(e\)
+
+Fix \(b\in\{2,3\}\). Put \(s=b-1\), \(\eta=1/(b+1)\), \(q_j=sb^j\), \(P_j\) the nearest integer to \(q_je\), \(R_j=q_je-P_j\), and \(t(n)=\min\{j\ge n:|R_j|\ge\eta\}\). Put \(d=2n-t(n)\) and \(H_\theta(n)=n^\theta(\log n)^{1-\theta}\). For \(\theta=1/62\), there exist \(c_b,C_b>0\) such that for every sufficiently large \(n\) and every integer \(m\ge0\) with \(\max(d,m)\le c_bH_\theta(n)\),
+\[
+ t(t(n)+m)-(t(n)+m)\le C_b(\log n+d+m).
+\]
+The threshold and constants are asymptotic. The proof uses the Euler integral and recurrence in E3b §2 and the prior smooth-23 floor cited in E3b §1. It does not use the finite certificate in E3b §4. [E3b §§1–4](README.md)
+
+### Separation with variable parameters
+
+Use \(z=4k\), \(A=z+2\), \(x=Q_{k-1}/Q_k\) and \(y=I_{k+1}/I_k\) as in E3b. Set \(a_0=(z+2+x+y)^{-1}\) and
+\[
+ F(z)=(1,a_0,-1+2xa_0,-x+x^2a_0)^T .
+\]
+The recurrence sends \(x\) and \(w=-A-y=-I_{k-1}/I_k\) to \(1/(A+x)\) and \(1/(A+w)\). Substitution gives E3b's transport \(T\) of determinant 1. On the last three coordinates it acts on \(B=\left(\begin{smallmatrix}a&h/2\\h/2&c\end{smallmatrix}\right)\) by \(B\mapsto-SBS^T\), where \(S=\left(\begin{smallmatrix}A&1\\1&0\end{smallmatrix}\right)\). Both \(T\) and \(T^{-1}\) have integral polynomial entries of degree at most two.
+
+**Rank.** Over \(\mathbb C(z)\), use the semilinear action \(U(z)\mapsto T(z)^{-1}U(z+4)\). An invariant plane in the three-dimensional part gives an invariant line by polarization of the preserved determinant. An invariant line has a primitive polynomial generator \(B\) with \(B(z+4)=-\lambda S(z)B(z)S(z)^T\) for a nonzero constant \(\lambda\), since both sides before scalar multiplication are primitive. If \(\det B\ne0\), comparing leading terms in \(\det B(z+4)=\lambda^2\det B(z)\) gives \(\lambda^2=1\) and then \(\det B\) constant. Thus the binary quadratic splits over \(\mathbb C(z)\) in either determinant case. Two steps fix each factor's projective line, even if one step interchanges the factors. Choosing a primitive polynomial factor vector \((P_0,Q_0)\), the same primitivity argument gives a nonzero constant \(\mu\) with
+\[
+ Q_0(z+8)=\mu(AP_0+Q_0),\qquad
+ P_0(z+8)-\mu P_0(z)=(A+4)Q_0(z+8).
+\]
+Both components must be nonzero. The second equation gives \(\deg P_0\ge1+\deg Q_0\), and the first then gives the contradiction \(\deg Q_0=1+\deg P_0\). The orbit of a vector having both a nonzero first coordinate and a nonzero last triple projects onto the entire triple. A three-dimensional orbit span would be the graph of a nonzero map from that triple to the first coordinate. Its two-dimensional kernel would be invariant. Hence the first four iterates are independent, as any earlier linear dependence would make the preceding span invariant.
+
+**Approximation.** Choose rational \(3<\alpha<4\), \(\beta>0\), set \(D=\alpha l\), \(M=D+l\), \(B_0=(128l)^{\beta l}\), and take \(l\) in multiples of a common denominator. Use the formal fractions \(x=(z-2+(z-6+\cdots)^{-1})^{-1}\) and \(y=(z+6+(z+10+\cdots)^{-1})^{-1}\). The formal Laurent coefficients of \(F\) are integers. Truncate both fractions after \(M\) inversions with terminal zero. An inversion increases the order of a formal difference by two, so the truncations give the same coefficients through \(z^{-M}\). For \(|z|\ge64l\) all offsets have magnitude at most \(4M+6\). Backward induction gives denominators of modulus at least \(|z|/2\), and the finite triple has modulus at most 2 coordinatewise on the resulting closed disk in \(1/z\). Its coefficients at degree \(j\) in \(1/z\) are bounded by \(2(64l)^j\) by Cauchy's formula.
+
+At a real lattice argument \(u\ge z/2\) with \(u=z+O(l)\), the true backward fraction has at least \(M\) levels for \(l\le z^\theta\), \(\theta<1\), and sufficiently large \(z\). The terminal ratios of both true fractions are in \([0,1]\) by the positive recurrence. Each inversion contracts their error by at most \(4/u^2\), so the finite triple differs from the true triple by \(O((4/u^2)^M)\). The geometric Cauchy tail and this error together are \(O((128l/u)^{M+1})\) after truncation at degree \(M\) in \(1/z\). This works uniformly at the shifted arguments. The exponent 80 in E3b's preliminary bound can therefore be replaced by the estimate \(u/l\to\infty\).
+
+The integer equations killing the coefficients of \(z^{-1},\dots,z^{-l}\) in the last three coordinates of \(P F\) number \(3l\) and have \(D+1\) unknowns. Each matrix entry is at most \((128l)^M\) in absolute value. The image of the integer box \([0,B_0]^{D+1}\) has size at most \((1+2(D+1)B_0(128l)^M)^{3l}\). Comparing this with \((B_0+1)^{D+1}\) gives the strict condition
+\[
+ (\alpha-3)(\beta-3)>12.
+\]
+Under this condition the difference of two box points gives a nonzero \(P\in\mathbb Z[z]\) with height at most \(B_0\). The polynomial part \(U\) of \(P F\) has first coordinate \(P\) and a nonzero third coordinate, since the third coordinate of \(F\) begins with \(-1\). In the product of \(P\) with the truncated expansion, all remaining negative terms start at order \(l+1\). At \(u\) their absolute sum is at most \(4(D+1)B_0(64l)^M u^{-l-1}\), by summing a geometric series for each coefficient of \(P\). The true remainder multiplied by \(P(u)\) costs \(O((D+1)B_0(128l)^{M+1}u^{-l-1})\). Thus, writing \(c=\alpha+\beta+1\),
+\[
+ \|U(u)-P(u)F(u)\|_\infty\le(128l)^{(c+o(1))l}u^{-l-1}.
+\]
+This uses slack in the exponent, as the polynomial factors are still present.
+
+**Evaluation.** Let \(U_j(z)\) denote \(U(z+4j)\) transported to \(z\). The determinant of \(U_0,\ldots,U_3\) is a nonzero polynomial by rank. Along the positive lattice subtract the last three entries of \(F(z)\) times the first row from the corresponding rows of the determinant. For fixed \(l\), in column \(j\) their entries become \(O_l(z^{-l-1+2j})\), while the first row is \(O_l(z^D)\). In each term of the determinant the sum of the three selected shift indices is at most \(1+2+3=6\). The growth bound on this lattice implies polynomial degree at most \(D-3(l+1)+12=(\alpha-3)l+9\). With \(R=\lceil((\alpha-3)l+9)/2\rceil\), at least one translate \(z+4r\), \(|r|\le R\), avoids the roots. Its four columns, transported to \(z\), are independent integer columns with \(|j|\le R+3\).
+
+Each forward or backward step on this window has maximum row-sum norm at most \(Cz^2\) with an absolute \(C\). This gives transport cost \(z^{(\alpha-3+o(1))l}\), using the maximum shift magnitude for each column. Uniformly for large \(l,z\) and \(l\le z^\theta\),
+\[
+ \|U_j-P(z+4j)F(z)\|_\infty\le z^{(-1+(\alpha-3)+c\theta+o(1))l},
+ \qquad
+ |P(z+4j)|\le z^{(\alpha+\beta\theta+o(1))l}.
+\]
+The second estimate follows directly from \(B_0(D+1)(z+4|j|)^D\). The errors here can be made uniformly small by raising both lower cutoffs. For any \(\sigma>0\) with
+\[
+ \alpha-3+c\theta+\sigma<1,\qquad \alpha+\beta\theta<4,
+\]
+these estimates imply \(|L\cdot F(z)|>z^{-5l}\) for every nonzero integral row with \(\|L\|_\infty\le z^{\sigma l}\). Indeed each of its four integer products with the independent columns would otherwise have absolute value at most \(z^{-l}+4z^{-\delta l}<1\) for a fixed \(\delta>0\). This contradicts independence.
+
+| \(\theta\) | \(\alpha\) | \(\beta\) | \(\sigma\) |
+|---|---|---|---|
+| \(1/70\) | \(7/2\) | \(28\) | \(1/32\) |
+| \(1/66\) | \(137/40\) | \(125/4\) | \(1/32\) |
+| \(1/62\) | \(55/16\) | \(3043/100\) | \(1/20000\) |
+
+All inequalities are strict. In the last row \((\alpha-3)(\beta-3)=12+1/1600\), \(c=13947/400\), and \(1-(\alpha-3)-c/62=3/24800>1/20000\). With the original degree, coefficient and height parameters the exact transport/tail threshold is \(3/208=1/69.333\ldots\). The larger rounded thresholds in E-report §§1 and 4 should be replaced by the exact fraction. The parameter optimum with \(\sigma\downarrow0\) in this estimate is \(\sup_{0<x<1}(1-x)/(7+x+12/x)\), with \(x=\alpha-3\), attained in the limiting budget at \(x=(\sqrt{15}-3)/2\). Its reciprocal \(31+8\sqrt{15}\) is a limit of this particular calculation. Different determinant-degree, coefficient or remainder bounds could change the budget.
+
+### Row height and transfer
+
+At consecutive nonhits the numerators scale, since the integer carry has magnitude below \((b+1)\eta=1\). The first hit is finite since \(|R_n|>0\), and
+\(\eta b^{n-t}\le |R_n|<b\eta b^{n-t}\), where \(t=t(n)\). At a delayed hit the propagated value before taking nearest-integer distance has magnitude in \([\eta,b\eta)\), and at an immediate hit the same upper bound follows from \(|R_n|\le1/2\). The prior smooth-23 floor and \(q_n|R_n|<sb\eta b^d\) give \(d\ge0\) eventually.
+
+Take the largest \(k\) with \(Q_k\le b^{t/2}\). Put \(r=t+m\), \(C=P_r-b^{r-n}P_n\), \(D_\pm=(\pm(d-m))_+\), and let \(a,h_0\) be the coefficients in \(2(q_n,P_n)=a(Q_k,E_k)+h_0(Q_{k-1},E_{k-1})\). The determinant and the Euler errors give \(2q_n R_n=(-1)^k(0,a^2,ah_0,h_0^2)\cdot F\), since \(Q_k I_k=2/(x-w)\). Consequently the E3b row \(L=(-2s b^{D_+}C,(-1)^k b^{D_-}a^2,(-1)^k b^{D_-}ah_0,(-1)^k b^{D_-}h_0^2)\) satisfies \(L\cdot F=2s b^{D_+}R_r\). It is nonzero because \(q_n>0\). The first-hit bound gives \(|C|<2b^m\). At balance, \(Q_k |R_n|<b^{d/2}\), \(q_n I_k<2s b^{d/2}\) and \(q_n I_{k-1}<2s(z+3)b^{d/2}\). Inverting the columns yields \(\max(|a|,|h_0|)\le8(z+2)b^{d/2}\). Since \(D_-+d=D_++m=\max(d,m)\), the upper bound \(\|L\|_\infty\le64(z+2)^2b^{\max(d,m)}\) follows.
+
+For arbitrary basis index \(k\ge2\), W2 Theorem 3.1 applies at \(k-1\) to give \(\max(|a|,|h_0|)^2>(35/22)q_n|R_n|\). To see the floor directly, for a column pair \(i,i+1\) with \(i\ge2\), write \(U\) for the larger coefficient in absolute value. The denominator relation gives \(U Q_{i+1}>(8i+4)q/(4i+3)\), and the error relation gives \(U/Q_{i+1}>(4i+6)|qe-P|/(4i+7)\). Their product is at least the asserted constant times \(q|qe-P|\), with strict inequality. At \(i=1\) use \(Q_1=1,Q_2=7,Q_3=71\), giving factors \(7/4\) and \(10/11\), respectively, with the error inequality strict. Thus \(\|L\|_\infty>(35/22)s\eta b^{\max(d,m)}\) for \(k\ge2\). W2 gives \(7/8\) in place of \(35/22\) at \(k=1\) for general integer numerators. E-report's claimed \(35/22\) at \(k=1\) is valid for the actual nearest numerator by a separate argument. There \(a=P_n-q_n\ge q_n\) since \(P_n\ge2q_n\), and \(a^2\ge 2q_n|R_n|\). For arbitrary \((q,P)=(q,2q)\) at \(k=1\), the ratio \(\max(|a|,|h_0|)^2/(q|qe-P|)=1/(e-2)<35/22\). [W2 Theorem 3.1 and Corollary 3.2](README.md)
+
+The recurrence gives \(\log Q_k=k\log k+O(k)\), so \(z\asymp_b n/\log n\) using \(n\le t\le2n\). Choose \(l\) in the required multiples, above the separation cutoff and above \(\sigma^{-1}\log_z(64(z+2)^2b^{\max(d,m)})\), with the least such \(l\). Since \(z^\theta\log z\asymp_b H_\theta(n)\), decreasing \(c_b\) ensures \(l\le z^\theta\). Separation gives
+\[
+ -\log_b|R_r|<5l\log_b z+D_++\log_b(2s)\ll_b\log n+d+m .
+\]
+The first-hit upper bound \(|R_r|<b\eta b^{r-t(r)}\) now gives the stated theorem. The proof controls actual \(e\) at every restart in the stated window. For binary literal changes at \(u,v=u+g\), the first hit from \(u\) is \(v-1\) or \(v\). Before \(v-1\) the constant block gives distances below \(1/4\). At \(v-1\) the distance is in \((1/4,1/2)\), and if it is below \(1/3\) then the next distance exceeds \(1/3\). Thus with \(n=u\), \(m=v-t(u)\in\{0,1\}\), and \(d=u-g+O(1)\) the theorem bounds the second literal gap by \(1+C_b(\log u+d+m)\) when the **first** change meets the strip hypothesis. Neither this local transfer nor the basis-independent height floor establishes a positive share of covered departures. The floor constrains this row, and the height cap constrains this separation proof. E-report's extrapolation to every order-\(l\) Padé construction would need an independent universal lower bound on its approximation error. [E-report §4](E-report.md#L40)
+
+## 2. Theorem S and the 2-adic lift
+
+Fix \(\lambda>\sqrt2-1\), \(\lambda\le1\), and an integer \(h\ge1\). Use adjacent binary literal changes \((u,v)\) with first gap \(g=v-u\) and second gap \(w=t_{j+2}-v\), both \(\lambda\)-marked, and set \(k'\) by \(Q_{k'}^2\le 2^{v+w}<Q_{k'+1}^2\). For late pairs E3a §5 gives \(\beta'\equiv\epsilon Q_{k'}\), \(\alpha'\equiv-\epsilon Q_{k'+1}\pmod{2^g}\) with \(\epsilon=(-1)^{k'}(P_{j+1}-2^gP_j)=\pm1\). Indeed \(q_{j+1}=2^g q_j\) and the linear coordinate formulas give the congruences with these signs. The absolute value of \(\beta'\) equals that of the centered residue since \(2|\beta'|<6\cdot2^{(v-w)/2}<2^g\) eventually by \(g+w\ge(2\lambda+\lambda^2)u\). [E3a Theorem 4.1 and Proposition 5.2](README.md)
+
+**Lift.** In E-lift §1, the consecutive factors give coefficient valuations at least \(\lfloor n/2\rfloor+s_2(n)\) after dividing by \(n!\). This proves convergence in the restricted power series ring and removes terms \(n\ge5\) modulo 16. Multiplying the first five polynomials gives coefficientwise \(f_\rho(t)\equiv \varepsilon_\rho+8t\pmod{16}\), with \(\varepsilon_0=\varepsilon_1=1\), \(\varepsilon_2=\varepsilon_3=7\). The divided difference therefore has valuation 3, yielding \(v_2(f_\rho(t)-f_\rho(s))=3+v_2(t-s)\) for distinct inputs. The signed-sum formula identifies these series at nonnegative integers. At index \(k=-m-1\), substitute \(u\mapsto1-u\) in the product \(\prod_{u=1-n}^{n}(k+u)\). Its \(2n\) sign factors cancel, and the prefactor changes sign relative to index \(m\), giving the reflected value termwise. The isometry gives finite bijections modulo \(2^g\) from \(t\bmod 2^{g-3}\) for \(g\ge3\), hence the bijection on \(\mathbb Z_2\). The same divided-difference valuation applies to \(g_\rho(t)=Q_{4t+\rho+1}\), with \(g_3(t)=f_0(t+1)\). In the codomain of \(\varphi_\rho=g_\rho\circ f_\rho^{-1}\), read \(\rho+1\) modulo four. W2 Theorem 3.3 already states the Valuation Law on the same mod-4 class. Outside that hypothesis \(k=0,l=1\) gives equality of denominators. [E-lift §§0–1](E-lift.md#L8) · [W2 Theorem 3.3](README.md)
+
+**Spacing and count.** For \(|\beta'|<2^h\), assign the class \((\rho,r)=(k'\bmod4,\epsilon\beta')\), where \(r\equiv\varepsilon_\rho\pmod8\). There are four possible classes at \(h=1\), and \(2^h\) at \(h\ge2\). Let \(a_\lambda=\lambda/(1+\lambda)\). Two ordered late pairs in the same class at positions \(v<v'\) both satisfy the congruence to \(r\) modulo \(2^{\lceil a_\lambda v\rceil}\), since both first gaps are at least \(a_\lambda\) times their respective positions. Their balances use \(t_{j+2}=v+w\) and \(t_{j'+2}\ge(1+\lambda)t_{j'+1}\ge(1+\lambda)t_{j+2}\). A single balance cell has length at most \(2\log_2(4k'+3)=o(t_{j+2})\) in this variable, by the recurrence and \(Q_{k'}\ge2^{k'}\) for \(k'\ge2\). Thus the later balanced index \(k''\) exceeds \(k'\). The isometry gives \(2^{\lceil a_\lambda v\rceil-1}\mid k''-k'\). The GF-469 cap at these late positions is \(w'\le v'+1\), so \(k''\le \lfloor(v'+w')/2\rfloor\le v'\). This proves \(v'\ge2^{\lceil a_\lambda v\rceil-1}\), slightly stronger than the printed bound.
+
+To count, take \(A=a_\lambda/2\). For large \(v\), \(Av'\ge A2^{a_\lambda v-1}\ge 2^{Av}\), and \(Av\ge2\). Taking iterated base-2 logarithms of the sequence \(Av\le X\) proves the bound \(\log_2^*X+O_\lambda(1)\) per class, with the cutoff independent of \(h\). This proves Theorem S. For growing \(h\), the comparison supplied by the count is \(2^h(1+\log^*X)=o(\log X)\). Equivalently, \(h-\log_2\log X+\log_2(1+\log^*X)\to-\infty\). The displayed comparison in E-lift §2 omits the last logarithm. [E-lift Theorem S](E-lift.md#L54)
+
+**Fixed targets.** If \(r=Q_m\) with \(m\equiv\rho\pmod4\), then for \(k'\ne m\), \(g\le1+v_2(k'-m)\le1+\log_2(k'+|m|)\). As \(k'\) tends to infinity and \(g\ge a_\lambda v\) with \(k'\le v\), this rules out that class eventually. At \(h=3\), \(Q_0=Q_1=1,Q_2=7,Q_3=71\), reflection, and strict increase from index 1 onward give the six value classes in E-lift and leave exactly \((0,-7),(3,7)\). For a non-value class put \(n=(k'-\rho)/4\) and \(t_{\rho,r}=f_\rho^{-1}(r)\). Infinitely many such pairs force \(v_2(n-t_{\rho,r})\ge g-3\gg_\lambda n\log n\) on that subsequence, since \(v+w\ge2\log_2 Q_{k'}\), \(w\le v+1\) and \(\log Q_{k'}=k'\log k'+O(k')\). This is a necessary condition, stronger than the linear-in-\(n\) condition in E-lift. An integer lift meeting that precision would still have to satisfy the literal balance, the signed pair and both size conditions.
+
+**Scope of the second column and bounded type.** E3a's \(|\beta'|<3\cdot2^{(v-w)/2}\) gives the implication from a near-doubling second gap to bounded type, with the additive constant accounting for the factor 3. The converse used in E-lift §2 and E-report §3 does not follow. In particular E3a gives \(|\alpha'|<(4k'+4)2^{(v-w)/2}\). Replacing its last factor by \(O(2^h)\) requires a separate upper bound on \(v-w\), or another argument giving the same short second representative. At a fixed \(\rho\), the first residue fixes \(k'\bmod 2^{g-1}\) and fixes the second residue through \(\varphi_\rho\). A prescribed second target can still be incompatible, and the requirement that the forced residue admit a small representative is a genuine restriction on the first residue. The precision-60 minimum bit length 54 is a minimum over the tested non-value targets. Neither this finite check nor the isometry supplies a probabilistic conclusion or an asymptotic lower bound on the least lift. Theorem S gives sparsity for the bounded-type condition and hence for bounded second deficits. E3a's full marked-pair problem L1, the strict global irrationality-exponent target and the benchmark statuses remain open. [E-lift §§2–3](E-lift.md#L64) · [E-report §3](E-report.md#L28)
+
+## Evidence and provenance
+
+This is a single AI referee's independent reconstruction of the specified arguments. Cross-model AI review is internal review and is not independent human peer review. The exact mod-16 polynomial multiplication was checked independently with integer arithmetic. The directed approximation and spacing arguments above are paper proofs. The digit scans, finite cubic certificate and Lean builds were outside this replay. The Phase 65 source revision was 5a7a92ca5f713123fd7196a62b4ff2a7c9c1a0cd. The reviewed Phase 66 snapshots were E-report.md (SHA-256 A32C7F1B779CE41C34C48063F66AB8C2D40FF7A452B8A89C7075118C2506474F) and E-lift.md (SHA-256 9F5292C240945F112FCDD5AC111F655D54AB08981C806786FF2545F2E0A6CD63).

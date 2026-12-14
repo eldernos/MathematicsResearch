@@ -1,0 +1,35 @@
+Python 3.14.4
+INPUT Verification/reference.py
+e75b298d679524923897a0fd6bf95472b21766b35c821703c264e44692bc87fd  Verification/reference.py
+python3 -I -B Verification/reference.py
+exit 0
+python3 -I -B -O Verification/reference.py
+exit 0
+d58fd3218279c95ac6df442c25c779628b05b24df9cb8580bd34bc094a084b2a  out
+d58fd3218279c95ac6df442c25c779628b05b24df9cb8580bd34bc094a084b2a  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+Lag identity: q=2..4, lengths 2..8, all balanced permutations
+two-symbol control, stages 50 matching proportions 5100/15299 5099/15298 5198/15297 7549/7648
+two-symbol control, stages 150 matching proportions 45300/135899 45299/135898 45598/135897 67649/67948
+two-symbol control, stages 300 matching proportions 180600/541799 180599/541798 181198/541797 270299/270898
+s,k,left,m,largest tested passing width 1 12 29 58 4
+s,k,left,m,largest tested passing width 1 24 75 151 6
+s,k,left,m,largest tested passing width 1 48 184 368 7
+s,k,left,m,largest tested passing width 1 72 304 608 8
+s,k,left,m,largest tested passing width 1 96 431 862 8
+s,k,left,m,largest tested passing width 2 12 28 57 4
+s,k,left,m,largest tested passing width 2 24 75 151 6
+s,k,left,m,largest tested passing width 2 48 184 368 7
+s,k,left,m,largest tested passing width 2 72 303 607 8
+s,k,left,m,largest tested passing width 2 96 431 862 8
+sqrt2 256 changes 181 H -28 H+8min 604
+sqrt2 1024 changes 689 H 13 H+8min 2549
+sqrt2 4096 changes 2728 H 43 H+8min 10827
+sqrt2 8192 changes 5466 H -26 H+8min 21494
+phi 256 changes 169 H 9 H+8min 641
+phi 1024 changes 676 H 42 H+8min 2618
+phi 4096 changes 2724 H 72 H+8min 10712
+phi 8192 changes 5477 H 15 H+8min 21631
+PASS
+PASS Verification/reference.py

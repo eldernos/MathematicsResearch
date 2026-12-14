@@ -1,0 +1,21 @@
+B01 endpoints 22/100, 23/100
+P ascending (-5096, -2496, 41985, 59734, 23265)
+unique positive root in 4785992093943/15625000000000 306303494012353/1000000000000000
+atom bound 32
+contact 4
+coverage 4
+endpoints 16
+entry 32
+inverse 4
+isolation 2
+lower strict 84
+lower tight 36
+ordered 46
+row sum 8
+stationarity 8
+strip 124
+support 216
+upper strict 624
+upper tight 90
+PASS 1330 exact checks
+PASS affine ordinate checks on 124 branch images across both walls

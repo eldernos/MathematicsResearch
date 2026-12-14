@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "claim_id": "phase66-D-base4-extremal-cert",
+  "repository": {
+    "commit": "5a7a92ca5f713123fd7196a62b4ff2a7c9c1a0cd",
+    "dirty": false,
+    "scope": "Phase 65 reference checkout, script standalone outside Git"
+  },
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "D-certificate.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "CPython",
+        "version": "3.14.4"
+      }
+    ],
+    "hardware": "Hail, Linux x86_64"
+  },
+  "mathematics": {
+    "assertion_tested": "Both matrices have the stated margins, entries and contact values. Each of the 417 branch support tests at each endpoint is nonnegative. Both walls lie in their row strips.",
+    "coefficient_domain": "Q[P] modulo the stated quartic, evaluated at its positive real root",
+    "conventions": "Forward conditional half-open distribution, row before column. E denotes 1 and an empty word denotes 0.",
+    "inputs": [
+      "D-certificate.py"
+    ],
+    "bounds": {
+      "endpoints": [
+        "22/100",
+        "23/100"
+      ],
+      "row_count": 4,
+      "upper_vertices": 21,
+      "lower_vertices": 10,
+      "upper_edges": 17,
+      "lower_edges": 6
+    },
+    "non_claims": [
+      "The transfer to all distribution values and interpolation between endpoints are paper arguments. No infinite computation or proof of optimality is part of this script."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-13T20:45:14Z",
+    "runtime_seconds": 0.322363614,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "D-check.txt",
+      "sha256": "78c9d33e5be1142057b3550361dadd7a71d79691001df4839dfc32c72faa18d5",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    "Opposite polynomial signs at isolating endpoints",
+    "Every computed inverse multiplied by its denominator gives one",
+    "Forward contact identities",
+    "Ordered supporting edges at every knot",
+    "Complete Cartesian products of edges and branch source knots",
+    "stderr empty, -O output identical"
+  ],
+  "result": "1330 exact checks passed",
+  "residual_risks": [
+    "Exact Python arithmetic and implementation remain outside the Lean kernel. This is self-review."
+  ],
+  "input_artifacts": [
+    {
+      "path": "D-certificate.py",
+      "sha256": "77a535fe0fbd24ed1c4a075a0dfcbd8f53ad6b810497d38bbc4e47cb585c731c",
+      "sha256_after": "77a535fe0fbd24ed1c4a075a0dfcbd8f53ad6b810497d38bbc4e47cb585c731c"
+    }
+  ],
+  "declared_results": [
+    "D-check.txt"
+  ]
+}

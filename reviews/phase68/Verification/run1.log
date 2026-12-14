@@ -1,0 +1,210 @@
+Python 3.14.4
+INPUT A/doubled.py
+02c0fb28b783a0c1038e77112b4ffc820a7c93d8010ec3c7f93a5e2ba2dd89d3  A/doubled.py
+python3 -I -B A/doubled.py
+exit 0
+python3 -I -B -O A/doubled.py
+exit 0
+8462840bc6458a08718ed4bf518a148276b9857f604eeb83b2b851dc3d6538fc  out
+8462840bc6458a08718ed4bf518a148276b9857f604eeb83b2b851dc3d6538fc  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+C1 factorial sums equal recurrence rows, and (P_k-Q_k)/2 = sum over odd i, for 0<=k<=60
+C2 det P_kQ_{k-1}-P_{k-1}Q_k = 2(-1)^{k+1}, rows odd, coprime, Q mod 3 period 6, 1<=k<=160
+C3 a_k = (-1)^{k+1} Q_{k-1}^{-1} mod Q_k = (P_k-Q_k)/2 exactly, ell_k = 1, a_{k+1}Q_k - a_kQ_{k+1} = (-1)^k with zero wrap, 1<=k<=160
+C4 a_k/Q_k = [0;1,6,10,...,4k-2] for 2<=k<=160; theta=(e-1)/2 strictly between consecutive ones for 1<=k<=120 (certified e enclosure)
+C5 parity form of u_j(z_k)=(-1)^s sin(2 pi s 3^j a_k/Q_k): 27220 (s,k,j) cases, 5 representatives each, j<=m_k+2, 2<=k<=60
+C6 J_{k+1} strictly inside J_k with |J_k| = 2s/(Q_kQ_{k+1}) (k<159); y=se inside J_k (k<=120)
+C7 2e = 5.1022100202122110221022212110221202221101... (first 40 trits)
+   finite measurement, places 1..1500: trits (0,1,2) = (509,515,476); longest 1-free run 15 starting at place 350; Pade check row K=153
+C8 every true 1 at place <=400 (135 of them) is certified by one admissible row: k from 2 to 51, unused top places m_k-j from 2 to 16
+C9 first place where trits of z_k and z_{k+1} differ, minus m_k, 2<=k<=80: min -6 max 1
+C10 G=2(3c+1)(c-1), g=G+c(t)-c(3t)=4(-c-1/2)(1-c)^2, S1.3 identity, padding sum: exact
+C11 T2 witness r=10622818205: r/q = [0, 38, 34, 8, 1, 6, 1, 2, 6, 226, 1, 10, 3, 1, 3, 6] ; alpha'/q mod 1 = [0, 1, 5, 3, 1, 3, 10, 1, 226, 6, 2, 1, 6, 1, 8, 34, 38]
+C11 T2 witness r=10622797655: r/q = [0, 38, 34, 36, 1, 1, 3, 7, 1, 72, 1, 1, 1, 1, 9, 5, 1, 6] ; alpha'/q mod 1 = [0, 1, 5, 1, 5, 9, 1, 1, 1, 1, 72, 1, 7, 3, 1, 1, 36, 34, 38]
+    true      r_e/q = [0, 38, 34, 30, 26, 22, 18, 14, 10, 7] ; a_k/Q_k = [0, 1, 6, 10, 14, 18, 22, 26, 30, 34, 38]
+ALL 175257 CHECKS PASSED
+PASS A/doubled.py
+INPUT A/native.py
+445292d61e4da880902e9ea23c3e40f61027cece411b0e01d00231ed339c71a7  A/native.py
+python3 -I -B A/native.py
+exit 0
+python3 -I -B -O A/native.py
+exit 0
+cbf47deb26aaaab261e4224e97861c1c43043c4b4cc9448aac1f5da195902e40  out
+cbf47deb26aaaab261e4224e97861c1c43043c4b4cc9448aac1f5da195902e40  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+PHASE 68 WORKSTREAM A (NATIVE) EXACT CERTIFICATE
+1. Signed factorial & Mahler-Bessel rows checked: 71; Taylor partial-sum bridge identities: 231
+2. Prime periodicity/reflection checks (p < 100): 1247
+   Zero-free primes p < 95 (p never divides Q_k for any k >= 0): [3, 5, 17, 19, 23, 29, 37, 43, 47, 53, 59, 61, 67, 73, 83, 89]
+   Coprime factorial modulus M_{k,1} (2 <= k <= 60): gcd(k!, Q_k^infty) == 1 on 31/59 rows; min bit-length ratio = 3/7 at k=3
+   Phase67 T2 witness k=10 [late_00] rejected: r mod 5=0 (true 4), p mod 5=2 (true 1), p mod 10=7 (true 1), p mod 16=1 (true 3), r mod 16=13 (true 1)
+   Phase67 T2 witness k=10 [late_10] rejected: r mod 5=0 (true 4), p mod 5=3 (true 1), p mod 10=3 (true 1), p mod 16=13 (true 3), r mod 16=7 (true 1)
+3. Actual-quotient floor/determinant checks: 1971; single-step parity trit-1 equivalences: 1938
+   Doubled-scale Parity-Carry band tests: 276 (certified odd trit-1 count directly from remainder parity/size on 136 bands)
+4. Doubled-scale 3^L hyperbola cancellation identities checked: 32
+   Backward continuant narrowing at k=5 (Q_5=18089, m_5=18): (m_back, units, Lambda_-, parity_locked)
+     (0, 18088, 1, 0)
+     (1, 52, 0, 0)
+     (2, 1, 0, 0)
+     (3, 1, 0, 0)
+     (4, 1, 0, 0)
+5. Binary A4 involution valuation checks: 816; Tate summand checks: 1319; Tate blindness countermodel stages: 6; global isometry pairs: 990
+ALL CHECKS PASSED (ZERO FLOATS, ZERO ASSERTS)
+PASS A/native.py
+INPUT B/collisions.py
+e2f843cabaf19100a38ea98018e4c2fa338fe962e16a0d83f9e6c4f13dd925ca  B/collisions.py
+python3 -I -B B/collisions.py
+exit 0
+python3 -I -B -O B/collisions.py
+exit 0
+97bdbc7b684df71b034b973c6a7d66869b424ec85e44bdc1b9bd6bc78c95320f  out
+97bdbc7b684df71b034b973c6a7d66869b424ec85e44bdc1b9bd6bc78c95320f  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+PASS B1 ternary: min C_d >= N-2M, equality iff two largest counts equal (all words N<=9)
+PASS B1 base 4,5: min C_d >= N-(b-1)M exhaustive small N
+PASS B1 monotone in memory on common starts (binary, N<=10)
+PASS B1 row lemma |c_d-R/b| <= (b-1)*excess (b<=4,R<=12)
+PASS B3 dense: C >= 1/2 - p + 3p^2/2 and C_d >= N(1/2-C), all ternary words N<=10
+PASS B3: 3*sum C_d^2 = N^2 + 2|T|^2 and C<1/2 <=> |T|<N/2 (all count vectors N<40)
+PASS B3 sparse: (M-B)^2 <= (b-1)^r * Coll  (exhaustive small b,r,M)
+PASS B3 diagonal: C_r >= 1/M, so (b-1)^r C_r<1 forces M>(b-1)^r (e.g. b=3,r=3,M=8 -> 8*1/8*... )
+PASS B3 sharp: de Bruijn {0,2}^r sample M=2^2: Coll=M, (b-1)^r C_r = 1, B=0 digit 1
+PASS B3 sharp: de Bruijn {0,2}^r sample M=2^3: Coll=M, (b-1)^r C_r = 1, B=0 digit 1
+PASS B3 sharp: de Bruijn {0,2}^r sample M=2^4: Coll=M, (b-1)^r C_r = 1, B=0 digit 1
+PASS B3 sharp: de Bruijn {0,2}^r sample M=2^5: Coll=M, (b-1)^r C_r = 1, B=0 digit 1
+PASS Lag lemma: every {0,2} window of length n<=12 has n^2 <= 2*(equal ordered pairs incl diag)
+PASS Lag lemma sharp: balanced windows attain equality (0202.., 0^k 2^k)
+PASS Spoof: periodic 002 has lag-1,2 equal-label frequency 1/3 (= iid uniform ternary), 1 absent; lag 3 gives 1
+PASS Spoof range: periodic {0,2} words (period<=12) with all lag-k (k<=K) equality <=1/3 exist for K<=2 only (K>=4 impossible by the window-variance bound; K=3 would force period 4)
+  witness K=2: 220220220220
+PASS Adv alt02: excess<=0, 4|T|^2-N^2 = 0 at even N (exact threshold equality), memory-1 prediction perfect
+PASS Adv period012: counts equal, excess=N/3, but P1=N-1 (memory 1 perfect; memory 0 sees only 1/3)
+PASS Adv zero-freq: digit 1 recurs (14 times by N=2^14) yet N-2M = C1 - |C0-C2| <= 0 at all dyadic N
+PASS Identity N-2M = C1-|C0-C2| when digit 1 is not the plurality (sampled prefixes)
+PASS Adv zero-freq: max over ALL prefixes of excess N-2M is <= 1 (one recurrent digit invisible to B1)
+  max excess over prefixes N<=2^14: 1
+PASS Tolerance identities: N^2-2E = 2Nk-3k^2-D^2 and 4|T|^2=(N-3k)^2+3D^2 (all count vectors N<60)
+PASS B3(width 1) detects whenever B1 does (|D|<k, 1 not plurality), N<80; converse false
+PASS B3 detects, B1 does not: counts (C0,k,C2)=(500,100,400): B1 excess 0, N^2-2E>0
+PASS B2 count: #words with <=1 ones, N=20: log2 excess over N bits <= 1*log2(N+1)
+PASS B2 count: #words with <=2 ones, N=30: log2 excess over N bits <= 2*log2(N+1)
+PASS B2 count: #words with <=3 ones, N=40: log2 excess over N bits <= 3*log2(N+1)
+PASS B2: multinomial(N;c0,c1,c2) <= 2^(N-c1) * C(N,c1)  (all N<25)
+  FINITE MEASUREMENT 1e ternary, N=2900: counts=(964, 968, 968), N-2M=964, 4|T|^2-N^2=-8409936, P0..P2=968 1004 1061, 1's at positions [3, 4, 6, 7, 9, 12]
+PASS 1e ternary prefix: first digits sane (e: 2.201.. ; 2e: 12.102..)
+  FINITE MEASUREMENT 2e ternary, N=2900: counts=(960, 980, 960), N-2M=940, 4|T|^2-N^2=-8408400, P0..P2=980 1021 1063, 1's at positions [1, 5, 11, 14, 15, 19]
+PASS 2e ternary prefix: first digits sane (e: 2.201.. ; 2e: 12.102..)
+  FINITE MEASUREMENT e ternary r=1 M=1899: (b-1)^r*C_r = 2404234/3606201 (threshold 1; random-ternary ~ (2/3)^r=2/3)
+  FINITE MEASUREMENT e ternary r=2 M=1898: (b-1)^r*C_r = 401146/900601 (threshold 1; random-ternary ~ (2/3)^r=4/9)
+  FINITE MEASUREMENT e ternary r=3 M=1897: (b-1)^r*C_r = 1080504/3598609 (threshold 1; random-ternary ~ (2/3)^r=8/27)
+  FINITE MEASUREMENT e ternary r=4 M=1896: (b-1)^r*C_r = 7733/37446 (threshold 1; random-ternary ~ (2/3)^r=16/81)
+SUMMARY: 0 failures
+PASS B/collisions.py
+INPUT C/check_lift.py
+a72a1b7a1ce9d50f7512a85887fbd57647303d5c08539beed97d52f8ca5dd3a3  C/check_lift.py
+python3 -I -B C/check_lift.py
+exit 0
+python3 -I -B -O C/check_lift.py
+exit 0
+429b3ec41df90798503cf463b6c0a02c97648400f48c8454662aee63b4b1827f  out
+429b3ec41df90798503cf463b6c0a02c97648400f48c8454662aee63b4b1827f  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+PASS 12219 comparisons
+Frobenius 50
+cost 27
+cost bound 16
+descent 27
+exact telescoping 16
+integral 2256
+lags 243
+lift 6258
+nonunit control 1
+shifted 23
+states 16
+support 50
+two units 210
+valuation 23
+width 2256
+zero error 747
+PASS C/check_lift.py
+INPUT C/expansion.py
+311432739cf48a77d92056eeb0bcc0263f0725a93af3d4f55e31bca3dcb8a5df  C/expansion.py
+python3 -I -B C/expansion.py
+exit 0
+python3 -I -B -O C/expansion.py
+exit 0
+7672b4acd2ba474816a31831d698d9cdcfc3a0917770f4913494a0146e19161f  out
+7672b4acd2ba474816a31831d698d9cdcfc3a0917770f4913494a0146e19161f  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+PHASE68_C_EXPANSION_AUDIT_PASS
+script_bytes=34457
+script_sha256=311432739cf48a77d92056eeb0bcc0263f0725a93af3d4f55e31bca3dcb8a5df
+checks_passed=40872
+C1_actual_powers_0_200: phi_trit1=73 phi_w_nz=138 phi_k_max=12 phi_pos_pin=25 s2_trit1=63 s2_w_nz=136 s2_k_max=6 s2_pos_pin=27
+phi_forcing_len6_d3: d1=4(101,10001,010101,100000) d2=3(01001,000101,001000) d3=0()
+s2_forcing_len5_d3: d1=4(10,0201,0202,02000) d2=7(0020,0100,0101,0111,1102,00211) d3=5(0002,00111,02100,11002,11110)
+C2_literal_1024_sqrt2: S=522 zero_cuts=[1, 4, 6, 9, 10] neg_cuts=[0, 2, 3, 5, 7, 8] neg_total=6 deep=1 passes=[(1, 4, 1, 1, 1)]
+C2_literal_1024_phi: S=497 zero_cuts=[5, 12, 21] neg_cuts=[0, 1, 2, 6, 7, 8] neg_total=6 deep=1 passes=[(3, 8, 1, 1, 1)]
+C2_model_sqrt2: N=800 S=60 G=320 P-2N=154 E=3036
+C2_model_phi: N=800 S=60 G=320 P-2N=96 E=3036
+PASS C/expansion.py
+INPUT C/quadratic.py
+f31291c6a33fa085b70a73511af39f410c227a144b4bcab51e61880be7c7257f  C/quadratic.py
+python3 -I -B C/quadratic.py
+exit 0
+python3 -I -B -O C/quadratic.py
+exit 0
+3e16a85619e0edf4cdff930ad8477b6e288840f67aaceafed713b3c411871377  out
+3e16a85619e0edf4cdff930ad8477b6e288840f67aaceafed713b3c411871377  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+== Phase 68 C quadratic.py ==
+J = 1200  Q = 224
+sqrt2 first 8 trits 10201122 | ones<=1200: 382 | max gap between ones 18 (ending at 687) | low classes 213 | all lift checks ok
+sqrt8 first 8 trits 21110022 | ones<=1200: 413 | max gap between ones 14 (ending at 117) | low classes 193 | all lift checks ok
+phi   first 8 trits 12120011 | ones<=1200: 406 | max gap between ones 16 (ending at 747) | low classes 203 | all lift checks ok
+2phi  first 8 trits 02010100 | ones<=1200: 401 | max gap between ones 16 (ending at 1068) | low classes 178 | all lift checks ok
+sqrt2 first4=1020  repaired bound attained at 5 of 1197 cuts N<=1200
+phi   first4=1212  repaired bound attained at 5 of 1197 cuts N<=1200
+inherited Doubling count: correct total 2+floor(log2(N-2)) needs windows k=0..floor(log2(N-2))-1; the stated range 1<=k<=floor(log2(N-2)) contains one window not inside the first N trits and omits n=2
+sqrt8 constant windows n+1..2n at n in [1, 2] ; constant n+1..2n-1 (n>=2) at [2]
+2phi  constant windows n+1..2n at n in [1] ; constant n+1..2n-1 (n>=2) at [2]
+Support chain (r=16/25, 0.69 & 0.23 losses) closes up to L = 10919840518639699/5497558138880000 (directed bounds)
+best r in {0.50..0.75}: r = 67/100  closes up to L = 5332104807/2684354560
+C1 target threshold 1.9862/sqrt2 > 8366850948483531368776191463412248506871577539382825790932498543280128/5957362846490587080010387693108323460001515375278776414184674911721875
+sqrt2 900 scale 26959946667150639794667015087019630673637144422540572481103610249216 S interval -172786648092419146686737943492889191916657282440232715882573189479270 -172786648092419146686737943492889191916657282440232715882573189407384 V lower 15064531224378695743138599102941108628120268939780771824135255445905896 W 593 excess lower 14891744576286276596451861159448219436203611657340539108252682256426626
+sqrt2: cuts 8<=N<=900 with certified |S_{0,N}| < (1.9862/sqrt2) N^(1/3): 726 ; last 5: [896, 897, 898, 899, 900]
+sqrt8 900 scale 26959946667150639794667015087019630673637144422540572481103610249216 S interval -703574577383167105956527627203053050903454542511599949617690190297621 -703574577383167105956527627203053050903454542511599949617690190224500 V lower 15724221156958107552107202094129541115285525287230460917349792238230691 W 619 excess lower 15020646579574940446150674466926488064382070744718860967732102047933070
+phi 900 scale 26959946667150639794667015087019630673637144422540572481103610249216 S interval 834975337403918001113707377652933107858453652296175898764336159793834 834975337403918001113707377652933107858453652296175898764336159866875 V lower 15654580411501426132204866726938006969700207259121047944250776661809184 W 612 excess lower 14819605074097508131091159349285073861841753606824872045486440501942309
+2phi 900 scale 26959946667150639794667015087019630673637144422540572481103610249216 S interval 694633195314424441546255280115521159418050608740307092899697505736281 694633195314424441546255280115521159418050608740307092899697505808795 V lower 15351648418371296975907423936980624014331612346452728884093962589431667 W 590 excess lower 14657015223056872534361168656865102854913561737712421791194265083622872
+FAILURES 0
+RESULT PASS
+PASS C/quadratic.py
+INPUT D/orbits.py
+543f04e038b68700cbefafb0a1f1dd9d22a3c7e1ce4474c3c577b047118c96e2  D/orbits.py
+python3 -I -B D/orbits.py
+exit 0
+python3 -I -B -O D/orbits.py
+exit 0
+ad15092ffc4ebf225ff4087d1f357e1b1e8346256e517a5e8bc1849864ed71cf  out
+ad15092ffc4ebf225ff4087d1f357e1b1e8346256e517a5e8bc1849864ed71cf  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+check1 hit=>w!=0 cases=7470 ok
+check2 transfer cases=68770 ok
+check3 sign coding cases=72480 ok
+check4 cuts=(20, 21) c=(1, -1) K!=0=True window=(58,161] primes=10 killedByK=[] log2(den)=185 log2(forced part)=68
+check4 cuts=(20, 23) c=(3, -1) K!=0=True window=(190/3,161] primes=9 killedByK=[] log2(den)=196 log2(forced part)=62
+check4 cuts=(24, 25, 27) c=(1, -2, 1) K!=0=True window=(74,193] primes=11 killedByK=[] log2(den)=218 log2(forced part)=78
+check4 cuts=(30, 31, 32, 33) c=(1, -3, 3, -1) K!=0=True window=(90,241] primes=14 killedByK=[] log2(den)=273 log2(forced part)=103
+check4 cuts=(30, 34) c=(16, -1) K!=0=True window=(278/3,241] primes=14 killedByK=[] log2(den)=284 log2(forced part)=103
+check4 cuts=(40, 41, 45) c=(2, 5, -7) K!=0=True window=(122,321] primes=17 killedByK=[] log2(den)=380 log2(forced part)=133
+check4 cuts=(36, 52) c=(1, -1) K!=0=True window=(422/3,289] primes=13 killedByK=[257] log2(den)=448 log2(forced part)=93
+sha256(body) 241e2496f68686990779e4352ed53a461ab1fda8cb7c65da333dc91651b7a085
+PASS D/orbits.py
