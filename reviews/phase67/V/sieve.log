@@ -1,0 +1,16 @@
+f509e172310babe9f1231c4d0cc82270f09c4ed76faf83d9137fa11d01862f00  sieve.py
+c540d3a085544e767a67b34919b6febfbb7b4aebf1a2c30cfb8bcb30658c1afd  sieve.out
+c540d3a085544e767a67b34919b6febfbb7b4aebf1a2c30cfb8bcb30658c1afd  sieve.opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  sieve.err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  sieve.opt.err
+norm 7 (3, 1) 657 period 36 survivors [9, 648]
+norm 7 (3, 1) 1971 period 36 survivors []
+norm 7 (5, 3) 657 period 36 survivors [9, 648]
+norm 7 (5, 3) 1971 period 36 survivors []
+Lucas 183 period 60 survivors [3, 123]
+Lucas 1647 period 180 survivors []
+c,A 0 2 loss 0 sole exception through 4000 [1]
+c,A 0 2 loss 1 sole exception through 4000 [2]
+c,A -1 1 loss 0 sole exception through 4000 [1]
+c,A -1 1 loss 1 sole exception through 4000 [2]
+PASS

@@ -1,0 +1,19 @@
+KMAX=90  factorial-series terms=900
+factorial formulas, determinant, error sign (-1)^k, strict error: checked k<=KMAX
+carry lemma: exhaustive, widths 0..7, n < 3^(L+1)+2
+s=1: rows with B != A: 48; suffix-count 1->0 among them: 0; last-trit-1 false positives: 12
+   k=3 m=9 B=A-1 pivot A-trit=2 B-trit=1 trailing-run=0 ones(A)=4 ones(B)=5
+   k=5 m=20 B=A-1 pivot A-trit=2 B-trit=1 trailing-run=0 ones(A)=9 ones(B)=10
+   k=6 m=25 B=A+1 pivot A-trit=0 B-trit=1 trailing-run=0 ones(A)=10 ones(B)=11
+   k=7 m=31 B=A-1 pivot A-trit=1 B-trit=0 trailing-run=0 ones(A)=14 ones(B)=13
+s=2: rows with B != A: 57; suffix-count 1->0 among them: 0; last-trit-1 false positives: 18
+   k=6 m=25 B=A+1 pivot A-trit=1 B-trit=2 trailing-run=0 ones(A)=8 ones(B)=7
+   k=7 m=31 B=A-1 pivot A-trit=2 B-trit=1 trailing-run=0 ones(A)=9 ones(B)=10
+   k=8 m=37 B=A+1 pivot A-trit=0 B-trit=1 trailing-run=0 ones(A)=10 ones(B)=11
+   k=9 m=44 B=A-1 pivot A-trit=2 B-trit=1 trailing-run=3 ones(A)=13 ones(B)=14
+max v3(factorial term) vs doubled-scale exponent m (s=1):
+   k=10 m=51 max_v3=6
+   k=20 m=126 max_v3=10
+   k=40 m=300 max_v3=19
+   k=80 m=698 max_v3=40
+FAILURES: 0
