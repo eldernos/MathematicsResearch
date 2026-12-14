@@ -701,6 +701,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-562](#gf-562) ★ | Unconditional balanced-ternary √2 digit-count jump liminf W_*(n)/n^{1/3} > 1.975422 (> 0.987711 per switch under 1-omission), φ outer-digit ≥ 1/3 − o(1) law, reflected binary carry energy ≥ (87/500 − o(1))X, and sharp 1/2 reflected clean-chain retention | Written proof |  |
 | [GF-563](#gf-563) | Mode-by-mode D^- < 1 equivalence with zero-error bound (1.2''), odd-base pooled K = 2 and shifted K = 1 repairs, circle-limit D^-/D^+ < 1 criteria, Baker Theorem 1.6 replacement, and ln 2 / π perturbation barriers (BA-305) | Written proof |  |
 | [GF-564](#gf-564) | Exact Takagi-type discrepancy profile Φ_{b,y} of Champernowne's constant (BC-47), exact limit interval [min F_b, max F_b], exact block-end constants β_b (2 ≤ b ≤ 16), and base-10 limsup/liminf enclosures | Written proof |  |
+| [GF-565](#gf-565) | Ternary four-window excess for two quadratic irrationals | Written proof |  |
+| [GF-566](#gf-566) | A joint middle-trit count for Euler’s number and its double | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -12114,6 +12116,35 @@ Establishes the exact normalized extreme half-open interval discrepancy profile 
 - **Proof:** [w1-x-wildcard-opus.md](../notes/phase65/w1-x-wildcard-opus.md) · [r1-x-wildcard-review-sol.md](../notes/phase65/r1-x-wildcard-review-sol.md)
 - **Computation:** [phase65_w1_x_wildcard_opus.py](../scripts/phase65_w1_x_wildcard_opus.py)
 - **Related:** [GF-546](#gf-546)
+
+<a id="gf-565"></a>
+
+### GF-565 · Ternary four-window excess for two quadratic irrationals
+
+**Evidence:** Written proof
+
+In the first N fractional ternary digits of √2 or the golden ratio, let C be the least of the three digit counts. Sum the number of equal unordered pairs minus two over all consecutive windows of four digits, calling the result H. Then liminf (H + 12C)/N^{1/3} ≥ 4^{1/3}, and liminf (H + 8C)/N^{1/3} ≥ 4^{1/3}/2. In any ternary word, the number of lag-four disagreements minus 2H is at most 13C for N ≥ 5.
+
+**Scope.** Uses integer prefixes and two modular lifts. An upper estimate for H on unbounded cuts is still required to force every trit.
+
+- **Proof:** [README.md](../reviews/phase69/Windows/README.md)
+- **Computation:** [check.py](../reviews/phase69/Windows/check.py)
+- **Related:** [GF-562](#gf-562)
+
+<a id="gf-566"></a>
+
+### GF-566 · A joint middle-trit count for Euler’s number and its double
+
+**Evidence:** Written proof
+
+For z equal to e or e/2, let C(z,N) count ones in the first N fractional ternary digits. Then 2C(z,N) + C(2z,N) is at least the number of adjacent digit changes in this prefix of z, which exceeds log₂(N/12) for every positive N.
+
+**Scope.** The coefficient of log₂ N cannot be increased from the run bound alone. The estimate does not choose a fixed multiplier.
+
+- **Proof:** [README.md](../reviews/phase69/Euler/README.md)
+- **External inputs:** Euler’s continued fraction for e and Legendre’s convergent criterion
+- **Computation:** [euler_check.py](../reviews/phase69/Euler/euler_check.py)
+- **Related:** [GF-501](#gf-501) · [GF-502](#gf-502)
 
 ## Counterexamples and impossibility results
 

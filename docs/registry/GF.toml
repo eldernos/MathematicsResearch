@@ -8763,3 +8763,26 @@ proof = ["notes/phase65/w1-x-wildcard-opus.md","notes/phase65/r1-x-wildcard-revi
 inputs = []
 computation = ["scripts/phase65_w1_x_wildcard_opus.py"]
 related = ["GF-546"]
+
+[[result]]
+id = "GF-565"
+title = "Ternary four-window excess for two quadratic irrationals"
+topic = "classical"
+status = "paper"
+statement = "In the first N fractional ternary digits of √2 or the golden ratio, let C be the least of the three digit counts. Sum the number of equal unordered pairs minus two over all consecutive windows of four digits, calling the result H. Then liminf (H + 12C)/N^{1/3} ≥ 4^{1/3}, and liminf (H + 8C)/N^{1/3} ≥ 4^{1/3}/2. In any ternary word, the number of lag-four disagreements minus 2H is at most 13C for N ≥ 5."
+scope = "Uses integer prefixes and two modular lifts. An upper estimate for H on unbounded cuts is still required to force every trit."
+proof = ["reviews/phase69/Windows/README.md"]
+computation = ["reviews/phase69/Windows/check.py"]
+related = ["GF-562"]
+
+[[result]]
+id = "GF-566"
+title = "A joint middle-trit count for Euler’s number and its double"
+topic = "classical"
+status = "paper"
+statement = "For z equal to e or e/2, let C(z,N) count ones in the first N fractional ternary digits. Then 2C(z,N) + C(2z,N) is at least the number of adjacent digit changes in this prefix of z, which exceeds log₂(N/12) for every positive N."
+scope = "The coefficient of log₂ N cannot be increased from the run bound alone. The estimate does not choose a fixed multiplier."
+proof = ["reviews/phase69/Euler/README.md"]
+inputs = ["Euler’s continued fraction for e and Legendre’s convergent criterion"]
+computation = ["reviews/phase69/Euler/euler_check.py"]
+related = ["GF-501","GF-502"]
