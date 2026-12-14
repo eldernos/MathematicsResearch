@@ -20,6 +20,10 @@ Every statement about an actual constant is a **paper deduction using Ringer's T
 
 **Credit.** Ringer already proves positive, submaximal entropy for *E*(2) and *E*<sup>\*</sup>(2) ([Remark 9.9, pp. 37–38](https://hexagonmath.org/pdf/2612.01141v1#page=37)). His displayed bound in bits is −log<sub>2</sub>((1+e<sup>−2</sup>)/2) ∈ [0.816881587, 0.816881588], a min-entropy-type bound. The bound *H*<sub>2</sub>(*q*<sub>*k*</sub>) below is the corresponding Shannon quantity of the same conditional parity, and is larger. The arithmetic transfer, word laws and classification are Ringer's work. The model identification and bias certificates come from [the project proof and certificates](../lambert/README.md). This note adds no priority claim for those inputs.
 
+## Five distinct entropy rates
+
+The [integer certificate and proof](Separation.md) now separate all five rates at parameter two. The earlier tables below record intermediate bounds for comparison.
+
 ## 1. Setting
 
 **Columns.** For each family set δ = 1 for *E*, *E*<sub>odd</sub> and *E*<sup>\*</sup>, and δ = 3/4 for *E*<sub>+</sub> and *E*<sub>+</sub><sup>\*</sup>. Put λ = δ/*k*. Let *S*<sub>1</sub>, *S*<sub>2</sub>, … be independent, identically distributed compound Poisson integers. Each *S*<sub>*i*</sub> is the sum of a Poisson(λ) number of independent nonzero marks *J*. The marks are odd integers, and their law does not depend on *k*. For the mark table see [the arithmetic specialization](../lambert/README.md). For example *J* = 1 for *E*<sup>\*</sup>, and *J* = ±1 with odds 2 : 1 for *E*<sub>+</sub><sup>\*</sup>. The mark has a finite first absolute moment, and 𝔼|*U*| < 4 (audit §5). Put
@@ -186,6 +190,6 @@ lake env lean Phase69Entropy.lean      # inside a checkout pinned to Lean 4.36.0
 
 Every script exits nonzero if a check fails or a negative control is accepted. Python 3, numpy and mpmath 1.3 are required.
 
-## 10. Next lemma
+## 10. Further refinement
 
 Certify the law of the mark *U* modulo 2<sup>*m*</sup> for *E*, *E*<sub>odd</sub> and *E*<sub>+</sub>. Its characteristic function is a product over odd primes of local factors, and the tail of that product is controlled by ∑<sub>*p*>*P*</sub> *p*<sup>−2</sup>. Then rerun `certify.py` for all five rows and *k* ≤ 19. **Falsification test:** at *m* = 1 the certified *G*<sub>1</sub> must equal *H*<sub>2</sub>(*q*<sub>*k*</sub>), since parity sees only the mark count, and *G*<sub>2</sub> − *G*<sub>1</sub> must not exceed the floating *U*<sub>1</sub>.

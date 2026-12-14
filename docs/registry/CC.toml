@@ -1176,7 +1176,8 @@ title = "How often fixed-state predictors err on five Lambert expansions"
 topic = "classical"
 status = "paper"
 statement = "For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the two plus denominators and δ = 1 otherwise, q = (1 − exp(−2δ/k))/2. Both binary finite-state dimensions equal the entropy rate h of the limiting law. In bits, H₂(q) ≤ h ≤ H₂(p₀) < 1, where H₂ is binary entropy and p₀ is the limiting frequency of zero. Even choosing the predictor afresh for each prefix, every fixed state budget gives lower limiting error fraction at least q. As k increases after the digit limits, h = δ log₂(k)/k + O(1/k)."
-scope = "Application of individual-sequence prediction bounds. The proof supplies monotone lower and upper approximations with gap at most H(C)/(n+1) after n future bits, where C is the integer tail carry. The lower approximation uses entropy increments of the weighted columns modulo powers of two. No assertion about unrestricted algorithms or the exact optimal error."
-proof = ["notes/phase69/entropy/README.md", "notes/phase69/lambert/README.md"]
+scope = "Application of individual-sequence prediction bounds. The proof supplies monotone lower and upper approximations with gap at most H(C)/(n+1) after n future bits, where C is the integer tail carry. The lower approximation uses entropy increments of the weighted columns modulo powers of two. At parameter two the certified entropy intervals for the five binary laws are pairwise disjoint. The ordinary rate is in [0.9996387084, 0.9996408503] bits per bit. No assertion about unrestricted algorithms or the exact optimal error."
+proof = ["notes/phase69/entropy/README.md", "notes/phase69/entropy/Separation.md", "notes/phase69/lambert/README.md"]
+computation = ["notes/phase69/entropy/entropy_pairs.py"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9", "Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10"]
 related = ["CC-51", "CC-52", "CC-54"]

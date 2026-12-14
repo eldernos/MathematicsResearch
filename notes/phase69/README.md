@@ -36,7 +36,7 @@ must diverge. For the first, if the nonprime sum converged and the prime sum con
 
 ## Prediction
 
-[CC-56](entropy/README.md) gives a quantitative counterpart to the bias. For example, at parameter 2 every fixed state budget still leaves at least 43.23% errors in the lower limit for the ordinary sum. Predictability here means guessing the next bit from a state updated using the bits seen so far.
+[CC-56](entropy/README.md) gives a quantitative counterpart to the bias. For example, at parameter 2 every fixed state budget still leaves at least 48.88% errors in the lower limit for the ordinary sum by the [paired entropy bounds](entropy/Separation.md). Predictability here means guessing the next bit from a state updated using the bits seen so far.
 
 ## Evidence
 
