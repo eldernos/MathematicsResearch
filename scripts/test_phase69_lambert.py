@@ -19,7 +19,7 @@ def validate(constants, families, occurrences, problems, results):
         if not condition:
             raise ValueError(label)
 
-    for i in range(51, 58):
+    for i in range(51, 59):
         result = results[f"CC-{i}"]
         require(result["status"] == "paper" and any("Ringer" in s for s in result["inputs"]), "credit")
         require(all((ROOT / f).is_file() for f in result["proof"]), "proof path")
@@ -58,7 +58,7 @@ class LambertStatus(unittest.TestCase):
         self.assertEqual(portal.paper_of("CC-01", papers)["number"], "V")
         self.assertEqual(portal.paper_of("CC-49", papers)["number"], "IX")
         for r in results:
-            if r["id"] in {f"CC-{i}" for i in range(51, 58)}:
+            if r["id"] in {f"CC-{i}" for i in range(51, 59)}:
                 self.assertIsNone(portal.paper_of(r["id"], papers))
                 names = [portal.nice_name(path) for path in r["proof"]]
                 self.assertEqual(len(names), len(set(names)))
@@ -90,6 +90,8 @@ class LambertStatus(unittest.TestCase):
         for key in ("BF-18", "BF-26"):
             self.assertIn("CC-57", families[key]["registry_ids"])
             self.assertEqual(families[key]["full_normality"], "partial")
+        self.assertIn("CC-58", families["BF-26"]["registry_ids"])
+        self.assertNotIn("CC-58", families["BF-18"]["registry_ids"])
         card = records("benchmarks/open-problems.toml", "problem")["EOP-15"]
         self.assertIn("nonzero integer s", card["resolved_part"])
         self.assertTrue(card["open_part"])

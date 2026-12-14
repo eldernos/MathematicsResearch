@@ -4,7 +4,7 @@
 $$
 \sum_{n\ge1} d_r(n)b^{-kn}
 $$
-is normal in base $b$ exactly when $r$ and $b$ are multiplicatively independent. For example, $d_3$ works at every binary stretch, whereas $d_4$ gives a nonnormal number with a positive limiting frequency for every binary word. The latter conclusion alone does not decide its one-bit balance.
+is normal in base $b$ exactly when $r$ and $b$ are multiplicatively independent. For example, $d_3$ works at every binary stretch, whereas $d_4$ gives a nonnormal number with a positive limiting frequency for every binary word. The latter conclusion alone does not decide its one-bit balance. The [separate carry calculation](Fourth.md) proves strict zero bias in this fourth-order case.
 
 These are applications of Stefan Ringer's [Hexagon preprint 2612.01141v1](https://hexagonmath.org/2612.01141v1), especially [Corollary 9.1](https://github.com/StefanRinger/erdos-borwein-lambert-digits/blob/c71cbfc0124c4b0a50bb669d94f092af56ac11f6/paper/sections/applications.tex#L15-L36). The arithmetic input and its classification are Ringer's. The evidence here is a **paper proof with external input**. The [separate five-series replay](lambert/README.md) does not constitute a fresh kernel replay of these extensions. No independent human peer review is claimed.
 

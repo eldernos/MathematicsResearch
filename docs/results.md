@@ -418,6 +418,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-55](#cc-55) | Thin supports and complements in Erdős problem 257 | Written proof |  |
 | [CC-56](#cc-56) | How often fixed-state predictors err on five Lambert expansions | Written proof |  |
 | [CC-57](#cc-57) | Divisor-order series and the observation radix | Written proof |  |
+| [CC-58](#cc-58) | A single bit separates the parity laws of the fourth divisor series | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -7700,6 +7701,21 @@ Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered 
 - **Proof:** [Families.md](../notes/phase69/Families.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20
 - **Related:** [CC-51](#cc-51) · [CC-55](#cc-55)
+
+<a id="cc-58"></a>
+
+### CC-58 · A single bit separates the parity laws of the fourth divisor series
+
+**Evidence:** Written proof
+
+Write d₄(n) for the number of ordered quadruples of positive factors of n. For every integer k ≥ 1, the limiting binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> exceeds one half. Simple normality therefore fails in every power-of-two radix. At k = 1 the zero frequency is in [0.5023685011, 0.5024280345] at odd positions and [0.5024689836, 0.5026093808] at even positions, numbered from one. The overall interval is [0.5024187423, 0.5025187077]. The two one-bit marginals also differ for stretches two and three.
+
+**Scope.** Ringer’s D.2 separates the two laws at stretch one without specifying a word. This deduction resolves the one-bit comparison using the external phase law, finite integer certificates for k = 1, 2, 3 and a binary digit-sum estimate for k ≥ 4. It gives no effective onset or parity separation claim at larger stretches.
+
+- **Proof:** [Fourth.md](../notes/phase69/Fourth.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint
+- **Computation:** [fourth.py](../notes/phase69/fourth.py)
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-57](#cc-57)
 
 <a id="sy-08"></a>
 

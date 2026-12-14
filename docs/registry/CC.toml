@@ -1192,3 +1192,15 @@ scope = "Ringer’s classification with base-power and offset transfers. The ind
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20"]
 proof = ["notes/phase69/Families.md"]
 related = ["CC-51", "CC-55"]
+
+[[result]]
+id = "CC-58"
+title = "A single bit separates the parity laws of the fourth divisor series"
+topic = "classical"
+status = "paper"
+statement = "Write d₄(n) for the number of ordered quadruples of positive factors of n. For every integer k ≥ 1, the limiting binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> exceeds one half. Simple normality therefore fails in every power-of-two radix. At k = 1 the zero frequency is in [0.5023685011, 0.5024280345] at odd positions and [0.5024689836, 0.5026093808] at even positions, numbered from one. The overall interval is [0.5024187423, 0.5025187077]. The two one-bit marginals also differ for stretches two and three."
+scope = "Ringer’s D.2 separates the two laws at stretch one without specifying a word. This deduction resolves the one-bit comparison using the external phase law, finite integer certificates for k = 1, 2, 3 and a binary digit-sum estimate for k ≥ 4. It gives no effective onset or parity separation claim at larger stretches."
+inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint"]
+proof = ["notes/phase69/Fourth.md"]
+computation = ["notes/phase69/fourth.py"]
+related = ["CC-51", "CC-52", "CC-57"]

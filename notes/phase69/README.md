@@ -42,6 +42,8 @@ must diverge. For the first, if the nonprime sum converged and the prime sum con
 
 [Divisor order and prime supports](Families.md) explains the base-power transfer, the independent-case rate, the prime and shifted-prime results and their limits. The golden-radix statement for reciprocal Fibonacci numbers is separate from the integer-base benchmark.
 
+[The fourth divisor series](Fourth.md) provides a further example. At stretch one even the single-bit marginals differ between the two starting parities. The proof gives strict zero bias at all dyadic stretches. This series is distinct from the original five sums.
+
 ## Evidence
 
 [External source at the checked commit](https://github.com/StefanRinger/erdos-borwein-lambert-digits/tree/c71cbfc0124c4b0a50bb669d94f092af56ac11f6) · [Paper](https://hexagonmath.org/pdf/2612.01141v1) · [Project certificate record](lambert/README.md)
