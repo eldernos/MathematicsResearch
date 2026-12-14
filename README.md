@@ -54,7 +54,7 @@ Browse every family in the [catalogue](https://eldernos.github.io/MathematicsRes
 | **Cyclotomic resonance and finite combinations** | [7](docs/results.md#cr-01) (CR-01 to CR-07) | 7 | 0 | 0 | 0 | III | [survey](docs/survey.md#cyclotomic-resonance-and-signed-expansions) |
 | **Exact discrepancy and symbolic spectra** | [11](docs/results.md#ds-01) (DS-01 to DS-11) | 9 | 1 | 1 | 0 | III | [survey](docs/survey.md#exact-discrepancy-and-symbolic-spectra) |
 | **Rational-orbit certificates, coverage and rigidity** | [11](docs/results.md#ac-01) (AC-01 to AC-11) | 9 | 2 | 0 | 0 | IV | [survey](docs/survey.md#rational-orbit-certificates) |
-| **Classical constant arithmetic** | [56](docs/results.md#cc-01) (CC-01 to CC-56) | 17 | 15 | 22 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
+| **Classical constant arithmetic** | [57](docs/results.md#cc-01) (CC-01 to CC-57) | 17 | 15 | 23 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
 | **Synthetic expansions and translations** | [24](docs/results.md#sy-01) (SY-01 to SY-24) | 7 | 0 | 17 | 0 | VI, VII, X | [survey](docs/survey.md#iv-designing-the-distribution-through-rational-insertions) |
 | **Arithmetic of discrepancy and unrestricted prime support** | [22](docs/results.md#op-01) (OP-01 to OP-22) | 2 | 1 | 19 | 0 | VII, X | [survey](docs/survey.md#v-arithmetic-operations-and-all-prime-support) |
 | **Arithmetic generating functions and transfer** | [535](docs/results.md#gf-01) (GF-01 to GF-535) | 34 | 155 | 328 | 18 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |

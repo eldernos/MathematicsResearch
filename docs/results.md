@@ -417,6 +417,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-54](#cc-54) | Digit laws as the dyadic stretch increases | Written proof |  |
 | [CC-55](#cc-55) | Thin supports and complements in Erdős problem 257 | Written proof |  |
 | [CC-56](#cc-56) | How often fixed-state predictors err on five Lambert expansions | Written proof |  |
+| [CC-57](#cc-57) | Divisor-order series and the observation radix | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -7663,12 +7664,12 @@ Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infini
 
 **Evidence:** Written proof
 
-If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over a in A is rational, then the reciprocals of the nonprimes in A have divergent sum and the reciprocals of the positive integers outside A also have divergent sum. In particular the nonsquare support gives an irrational value.
+If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over a in A is rational, then the reciprocals of the nonprimes in A have divergent sum and the reciprocals of the positive integers outside A also have divergent sum. The nonsquare support gives an irrational, binary nonnormal value. All prime indices give a binary normal sum, whereas every infinite subset of a fixed nonzero prime shift restricted to positive indices gives an irrational, binary nonnormal sum.
 
 **Scope.** Ringer’s necessary conditions, recorded here for the open problem. Sufficiency and the question for arbitrary infinite support are not settled.
 
-- **Proof:** [Lambert deductions](../notes/phase69/README.md)
-- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.4, 9.5(ii), 9.8 and Remark 9.10
+- **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Families.md](../notes/phase69/Families.md)
+- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.3–7.4, 9.5(ii), 9.6–9.8 and Remark 9.10
 - **Related:** [GF-425](#gf-425) · [GF-426](#gf-426)
 
 <a id="cc-56"></a>
@@ -7685,6 +7686,20 @@ For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the tw
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9 Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10
 - **Computation:** [entropy_pairs.py](../notes/phase69/entropy/entropy_pairs.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-54](#cc-54)
+
+<a id="cc-57"></a>
+
+### CC-57 · Divisor-order series and the observation radix
+
+**Evidence:** Written proof
+
+Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered r-tuples of positive factors of n. The series ∑ dᵣ(n)b⁻ᵏⁿ is normal in base b exactly when r and b are multiplicatively independent. In particular the order b − 1 gives normality for every b ≥ 3. For b = 2 and r a power of two, every binary word has a positive limiting frequency despite nonnormality. The series ∑ b<sup>ω(n)</sup>b⁻ᵏⁿ, with ω counting distinct prime factors, is nonnormal with positive limiting word frequencies in base b.
+
+**Scope.** Ringer’s classification with base-power and offset transfers. The independent cases have the matching-base rate of Corollary F.20, which transfers at fixed stretch. Full nonnormality does not assert a single-digit bias. See the proof for the five Lambert specializations, the shifted-prime distinction and scope exclusions.
+
+- **Proof:** [Families.md](../notes/phase69/Families.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20
+- **Related:** [CC-51](#cc-51) · [CC-55](#cc-55)
 
 <a id="sy-08"></a>
 

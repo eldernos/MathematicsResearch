@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 721
+total = 722
 count_representation_synthesis = 182
 count_transfer_tool = 146
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 216
+count_target_constant = 217
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3621,3 +3621,8 @@ reason = "Necessary conditions for rational Lambert sums with restricted support
 id = "CC-56"
 category = "target_constant"
 reason = "Finite-state entropy rates and prediction errors for the five limiting laws."
+
+[[entry]]
+id = "CC-57"
+category = "target_constant"
+reason = "Classifies divisor-order and prime-factor series by the relation between coefficient order and radix."

@@ -38,6 +38,10 @@ must diverge. For the first, if the nonprime sum converged and the prime sum con
 
 [CC-56](entropy/README.md) gives a quantitative counterpart to the bias. For example, at parameter 2 every fixed state budget still leaves at least 48.88% errors in the lower limit for the ordinary sum by the [paired entropy bounds](entropy/Separation.md). Predictability here means guessing the next bit from a state updated using the bits seen so far.
 
+## Further families
+
+[Divisor order and prime supports](Families.md) explains the base-power transfer, the independent-case rate, the prime and shifted-prime results and their limits. The golden-radix statement for reciprocal Fibonacci numbers is separate from the integer-base benchmark.
+
 ## Evidence
 
 [External source at the checked commit](https://github.com/StefanRinger/erdos-borwein-lambert-digits/tree/c71cbfc0124c4b0a50bb669d94f092af56ac11f6) · [Paper](https://hexagonmath.org/pdf/2612.01141v1) · [Project certificate record](lambert/README.md)

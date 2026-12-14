@@ -19,7 +19,7 @@ def validate(constants, families, occurrences, problems, results):
         if not condition:
             raise ValueError(label)
 
-    for i in range(51, 56):
+    for i in range(51, 58):
         result = results[f"CC-{i}"]
         require(result["status"] == "paper" and any("Ringer" in s for s in result["inputs"]), "credit")
         require(all((ROOT / f).is_file() for f in result["proof"]), "proof path")
@@ -58,7 +58,7 @@ class LambertStatus(unittest.TestCase):
         self.assertEqual(portal.paper_of("CC-01", papers)["number"], "V")
         self.assertEqual(portal.paper_of("CC-49", papers)["number"], "IX")
         for r in results:
-            if r["id"] in {f"CC-{i}" for i in range(51, 57)}:
+            if r["id"] in {f"CC-{i}" for i in range(51, 58)}:
                 self.assertIsNone(portal.paper_of(r["id"], papers))
                 names = [portal.nice_name(path) for path in r["proof"]]
                 self.assertEqual(len(names), len(set(names)))
@@ -78,6 +78,21 @@ class LambertStatus(unittest.TestCase):
         self.assertIn(by_id["BC-37"], external)
         self.assertEqual(records("benchmarks/occurrence-benchmarks.toml", "occurrence")["OB-27"]["evidence"],
                          "Paper proof")
+
+    def test_partial_families_and_method_only_barrier(self):
+        constants = records("benchmarks/classical-constants.toml", "constant")
+        for key in ("BC-42", "BC-43"):
+            self.assertEqual(constants[key]["full_normality"], "open")
+            self.assertEqual(constants[key]["digit_frequency_status"], "open")
+        self.assertIn("GF-74", constants["BC-43"]["registry_ids"])
+        self.assertEqual(constants["BC-43"]["barrier_status"], "barrier_proved")
+        families = records("benchmarks/arithmetic-families.toml", "family")
+        for key in ("BF-18", "BF-26"):
+            self.assertIn("CC-57", families[key]["registry_ids"])
+            self.assertEqual(families[key]["full_normality"], "partial")
+        card = records("benchmarks/open-problems.toml", "problem")["EOP-15"]
+        self.assertIn("nonzero integer s", card["resolved_part"])
+        self.assertTrue(card["open_part"])
 
     def test_links_and_false_upgrades(self):
         data = [
