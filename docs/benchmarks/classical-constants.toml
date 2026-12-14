@@ -1003,7 +1003,7 @@ radix_results = [
   { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "paper", source = "CC-52 gives limiting zero frequency strictly above one half." },
   { radix = "base 2", property = "full_normality", status = "proved_nonnormal", evidence = "paper", source = "CC-52 gives limiting zero frequency strictly above one half." },
 ]
-notes = "Ringer 3.15 proves the signed law and nonnormality. A separate signed carry calculation proves the one-bit comparison. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open."
+notes = "The signed coefficient (1 − v_2(n)) τ_odd(n) from GF-28 vanishes exactly at n ≡ 2 modulo 4. Ringer 3.15 proves the signed law and nonnormality. A separate signed carry calculation proves the one-bit comparison. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open."
 
 [[constant]]
 id = "BC-40"
