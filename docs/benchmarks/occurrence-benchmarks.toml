@@ -7,7 +7,8 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 61"
+# Previous status snapshot: Phase 61.
+status_as_of = "14 December 2026 (Phase 69)"
 id_prefix = "OB"
 
 [[occurrence]]
@@ -574,7 +575,7 @@ gap_bounds = "Sublinear windows: complete occurrences of every fixed word in eve
 alignment_scope = "overlapping"
 strength_class = "repository"
 source = "Ringer (2026), Hexagon 2612.01141v1, Theorem A and Corollary 3.9, with the cylinder deduction in CC-51. GF-134 supplies the separate moving-window guarantee."
-evidence = "Lean-supported paper proof"
+evidence = "Paper proof"
 notes = "Each fixed overlapping word has its positive limiting cylinder probability. CC-52 records the one frequency in [0.49245421, 0.49245709]. The external Lean endpoints have a separate replay. The Lean-supported moving-window argument does not prove the exact frequency."
 
 [[occurrence]]

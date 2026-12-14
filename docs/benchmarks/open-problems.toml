@@ -6,7 +6,8 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 46"
+# Previous status snapshot: Phase 46.
+status_as_of = "14 December 2026 (Phase 69)"
 id_prefix = "EOP"
 
 [[problem]]
@@ -175,7 +176,7 @@ project_status = "Resolved in written proof"
 status_basis = "CC-51 and CC-52 use Ringer (2026), Theorem A and Corollary 3.9. The limiting one frequency is strictly below one half. The separate external Lean replay is outside the local formal registry."
 resolved_part = "No to both questions by CC-51 and CC-52 using Ringer (2026). The binary one frequency lies in [0.49245421, 0.49245709], so simple normality and hence normality fail."
 open_part = ""
-internal_progress = "CC-49 predicted a containing interval in a comparison model. Ringer proved the arithmetic transfer. CC-51 and CC-52 record the word probabilities and strict bias. GF-57 and GF-127 give the earlier disjunctivity and local frequency results."
+internal_progress = "CC-49 predicted a containing interval in a comparison model. Ringer proved the arithmetic transfer. CC-51 and CC-52 record the word probabilities (OB-27) and strict bias (BC-37). GF-57 and GF-127 give the earlier disjunctivity and local frequency results."
 internal_evidence = "Paper proof"
 sources = ["P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66", "D. H. Bailey and R. E. Crandall, Random generators and normal numbers, Experimental Mathematics 11 (2002), 527–546", "Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint"]
 links = [

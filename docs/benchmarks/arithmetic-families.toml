@@ -3,7 +3,8 @@
 
 [meta]
 schema_version = 2
-status_as_of = "Phase 44"
+# Previous status snapshot: Phase 44.
+status_as_of = "14 December 2026 (Phase 69)"
 
 # ------------------------------------------------------------ Stoneham-type numbers
 

@@ -4,6 +4,8 @@ from pathlib import Path
 import tomllib
 import unittest
 
+import portal
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -51,6 +53,32 @@ def validate(constants, families, occurrences, problems, results):
 
 
 class LambertStatus(unittest.TestCase):
+    def test_result_sources_and_scope(self):
+        results, papers = portal.load_registry()
+        self.assertEqual(portal.paper_of("CC-01", papers)["number"], "V")
+        self.assertEqual(portal.paper_of("CC-49", papers)["number"], "IX")
+        for r in results:
+            if r["id"] in {f"CC-{i}" for i in range(51, 57)}:
+                self.assertIsNone(portal.paper_of(r["id"], papers))
+                names = [portal.nice_name(path) for path in r["proof"]]
+                self.assertEqual(len(names), len(set(names)))
+                self.assertNotIn("README.md", names)
+
+    def test_property_credit(self):
+        constants, _ = portal.load_benchmarks()
+        by_id = {r["id"]: r for r in constants["constant"]}
+        for key in ("BC-37", "BC-39"):
+            self.assertEqual(portal.bench_property_evidence(by_id[key], "full_normality"), "external")
+            self.assertEqual(portal.bench_property_evidence(by_id[key], "digit_frequency_status"), "external")
+        self.assertEqual(portal.bench_property_evidence(by_id["BC-38"], "full_normality"), "paper")
+        self.assertEqual(portal.bench_property_evidence(by_id["BC-39"], "simple_normality"), "paper")
+        counts = portal.bench_cohort_counts(constants["constant"])
+        _, _, _, local, external = next(r for r in counts if r[0].startswith("Objective 2"))
+        self.assertIn(by_id["BC-39"], local)
+        self.assertIn(by_id["BC-37"], external)
+        self.assertEqual(records("benchmarks/occurrence-benchmarks.toml", "occurrence")["OB-27"]["evidence"],
+                         "Paper proof")
+
     def test_links_and_false_upgrades(self):
         data = [
             records("benchmarks/classical-constants.toml", "constant"),

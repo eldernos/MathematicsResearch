@@ -2121,7 +2121,7 @@ topic = "classical"
 status = "lean+paper"
 principal = true
 statement = "For every fixed k≥1 and s≥1, ordinary E(2^k), signed E₊(2^k), and odd-index E_odd(2^k) have positive lower frequency for every fixed word in radix 2^s. The complete count is uniform for all sufficiently late windows N^α≤H≤N for fixed 7/12<α≤1. This includes ordinary E(4), E₊(2), and the odd-index constant E_odd(2)."
-scope = "The new arithmetic proof uses arbitrary fixed cofactors and a common retained prime-incidence event. The ordinary k=1 result is Mira Cult's. The odd-index argument also works when finitely many fixed primes are excluded from the Lambert summation. Lean supplies the alignment transfer only. Simple normality at the previously unresolved parameters remains open."
+scope = "The new arithmetic proof uses arbitrary fixed cofactors and a common retained prime-incidence event. The ordinary k=1 result is Mira Cult's. The odd-index argument also works when finitely many fixed primes are excluded from the Lambert summation. Lean supplies the alignment transfer only. This result left simple normality undecided at the smaller stretches. The later strict comparisons in CC-52 use Ringer’s transfer (14 December 2026)."
 lean = ["NormalityChecker.PositivePowerRadix.completeWordCount_spacer_le"]
 proof = ["notes/phase34/marked-lambert.md", "notes/phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows"]
 inputs = ["GF-127 reconstructed marked incidences and published Huxley–Iwaniec short-interval progression and upper-bound sieve inputs."]

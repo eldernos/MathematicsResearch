@@ -6,7 +6,7 @@ This document explains why this repository exists, what mathematical questions a
 
 ## 1. Why This Research Exists
 
-Almost every real number is normal in every integer base (Borel, 1909), yet for virtually every classical mathematical constant — including $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, and the Erdős–Borwein constant $E$ — not even simple normality or an upper discrepancy bound $D^+ < 1$ is known in any integer base. As of 14 December 2026 the Erdős–Borwein constant is a partial exception: using Stefan Ringer's preprint (Hexagon 2612.01141v1) as an external input, $E(2)$ is not simply normal in any base $2^\ell$ (`CC-51`, `CC-52`), while normality in other bases remains unknown.
+Almost every real number is normal in every integer base (Borel, 1909). For individual constants such as $\ln 2$, $\pi$, $e$, $\sqrt{2}$ and $\varphi$, even simple normality is hard to establish. For the Erdős–Borwein constant, Stefan Ringer’s [December preprint](https://hexagonmath.org/2612.01141v1) gives a strict binary bias. It rules out simple normality of $E(2)$ in every power-of-two radix ([CC-51](results.md#cc-51), [CC-52](results.md#cc-52)).
 
 The core scientific purpose of this program is twofold:
 

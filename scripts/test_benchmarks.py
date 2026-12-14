@@ -605,7 +605,15 @@ class ProgressTableTests(BenchmarkCase):
         self.assertNotIn("BC-43", repo_row)
         self.assertIn("BC-43", ext_row)
         text = portal.build_benchmarks_progress(*self.data())
-        self.assertNotIn("by external input", text)
+        ext_row = next(x for x in text.splitlines() if x.startswith("| Unresolved: normality now decided")
+                       and "by external input" in x)
+        self.assertEqual(ext_row.split("|")[2].strip(), "BC-37, BC-39")
+        self.assertNotIn("BC-43", ext_row)
+        # A roster without external-only normality decisions still omits that row.
+        c, f = self.data()
+        for rid in ("BC-37", "BC-39"):
+            self.const(c, rid)["full_normality"] = "open"
+        self.assertNotIn("by external input", portal.build_benchmarks_progress(c, f))
 
     def test_all_open_counts_include_digit_frequencies(self):
         # m5: a constant with only a digit-frequency bound is not counted as all open.

@@ -396,7 +396,7 @@ def glossary_page(data, base, results=None) -> str:
          else f'<li><span aria-label="No terms beginning with {c}">{c}</span></li>')
         for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
     topics = "".join(
-        f'<h3 class="gloss-topic" id="topic-{esc(g["key"])}">{esc(g["label"])}</h3><p class="small">{esc(g["blurb"])}</p>'
+        f'<h2 class="gloss-topic" id="topic-{esc(g["key"])}">{esc(g["label"])}</h2><p class="small">{esc(g["blurb"])}</p>'
         '<ul class="cols">' + "".join(
             f'<li><a href="#term-{esc(t["slug"])}">{md_inline(t["term"], ids=False)}</a></li>'
             for t in sorted_terms(data) if t["group"] == g["key"]) + "</ul>"

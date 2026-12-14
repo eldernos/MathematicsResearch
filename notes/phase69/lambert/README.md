@@ -141,7 +141,7 @@ The driver checks the commit, toolchain, compiler commit and all nine dependency
 - Cite Ringer for the transfer, the direct *E*(2) and *E*<sup>\*</sup>(2) laws, the plus word law and the base classification. Keep his preprint status.
 - The two named endpoints are kernel-verified relative to the pinned release. The other three intervals and every *k* ≥ 2 bias are project paper deductions from his Theorem 3.6 with exact certificates.
 - Finite certificates cover exactly the 95 listed rows and three discrepancies. No digit sample is evidence.
-- This folder does not decide normality, simple normality or digit bias of any of the five numbers at a parameter that is not a power of two.
+- When B is not a power of two, the matching-base classification gives normality in base B. It does not in general give a binary digit law for that same value. The numerical tables here concern only dyadic parameters.
 - The critical squarefree mean follows by summation in [the companion proof](../README.md).
 
 ## Files
