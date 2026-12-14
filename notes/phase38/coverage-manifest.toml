@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 715
+total = 721
 count_representation_synthesis = 182
 count_transfer_tool = 146
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 210
+count_target_constant = 216
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3591,3 +3591,33 @@ reason = "Targets BC-16 (e, OB-16) and BC-01/BC-04 (√2, φ): Euler sampling co
 id = "GF-535"
 category = "transfer_tool"
 reason = "Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^x ratio-1 dichotomy, b >= 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy."
+
+[[entry]]
+id = "CC-51"
+category = "target_constant"
+reason = "Five Lambert laws and classification by parameter in the matching base."
+
+[[entry]]
+id = "CC-52"
+category = "target_constant"
+reason = "Strict binary bias in each dyadic stretch, including BC-37 through BC-39."
+
+[[entry]]
+id = "CC-53"
+category = "target_constant"
+reason = "Three limiting discrepancy enclosures and the squarefree mean carry."
+
+[[entry]]
+id = "CC-54"
+category = "target_constant"
+reason = "Large stretch concentration and limiting bit balance after the digit limit."
+
+[[entry]]
+id = "CC-55"
+category = "target_constant"
+reason = "Necessary conditions for rational Lambert sums with restricted supports."
+
+[[entry]]
+id = "CC-56"
+category = "target_constant"
+reason = "Finite-state entropy rates and prediction errors for the five limiting laws."
