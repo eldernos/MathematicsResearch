@@ -224,3 +224,6 @@ public import NormalityChecker.Phase65HigherDegreeCarry
 public import NormalityChecker.Phase65SharpParity
 public import NormalityChecker.Phase65EulerVariableLags
 public import NormalityChecker.Phase65JointDigits
+public import NormalityChecker.Phase70Pairs
+public import NormalityChecker.Phase70Cosine
+public import NormalityChecker.Phase70Odd

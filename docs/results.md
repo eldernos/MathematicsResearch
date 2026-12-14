@@ -703,6 +703,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-564](#gf-564) | Exact Takagi-type discrepancy profile Φ_{b,y} of Champernowne's constant (BC-47), exact limit interval [min F_b, max F_b], exact block-end constants β_b (2 ≤ b ≤ 16), and base-10 limsup/liminf enclosures | Written proof |  |
 | [GF-565](#gf-565) | Ternary four-window excess for two quadratic irrationals | Written proof |  |
 | [GF-566](#gf-566) | A joint middle-trit count for Euler’s number and its double | Written proof |  |
+| [GF-567](#gf-567) | A square-root alternative for equal outer pairs and middle trits | Lean |  |
+| [GF-568](#gf-568) | Odd carries force outer ternary digits at every cut | Lean |  |
+| [GF-569](#gf-569) | Cosine drift and the exact transfer under doubling | Lean |  |
+| [GF-570](#gf-570) | A signed square-root test from two quadratic carries | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -12145,6 +12149,65 @@ For z equal to e or e/2, let C(z,N) count ones in the first N fractional ternary
 - **External inputs:** Euler’s continued fraction for e and Legendre’s convergent criterion
 - **Computation:** [euler_check.py](../reviews/phase69/Euler/euler_check.py)
 - **Related:** [GF-501](#gf-501) · [GF-502](#gf-502)
+
+<a id="gf-567"></a>
+
+### GF-567 · A square-root alternative for equal outer pairs and middle trits
+
+**Evidence:** Lean
+
+Let G count adjacent 00 and 22 pairs and C count ones among the first N fractional ternary digits. For √2, φ, 2√2 and 2φ respectively, 2N ≤ (2(G+C)+c)² for c = 8, 9, 13 and 18. In particular liminf (G+C)/√N ≥ 1/√2.
+
+**Scope.** Genuine floors at every cut, with a finite inequality for every real root of a monic integer quadratic. Equal pairs can supply the entire lower bound.
+
+- **Lean:** [`pair_bound`](../NormalityChecker/Phase70Pairs.lean#L636) · [`sqrt2_bound`](../NormalityChecker/Phase70Pairs.lean#L680) · [`golden_bound`](../NormalityChecker/Phase70Pairs.lean#L695) · [`two_sqrt2_bound`](../NormalityChecker/Phase70Pairs.lean#L711) · [`two_golden_bound`](../NormalityChecker/Phase70Pairs.lean#L727) · [`sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L795) · [`golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L801) · [`two_sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L807) · [`two_golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L813)
+- **Fully qualified:** `NormalityChecker.Phase70Pairs.pair_bound`, `NormalityChecker.Phase70Pairs.sqrt2_bound`, `NormalityChecker.Phase70Pairs.golden_bound`, `NormalityChecker.Phase70Pairs.two_sqrt2_bound`, `NormalityChecker.Phase70Pairs.two_golden_bound`, `NormalityChecker.Phase70Pairs.sqrt2_liminf`, `NormalityChecker.Phase70Pairs.golden_liminf`, `NormalityChecker.Phase70Pairs.two_sqrt2_liminf`, `NormalityChecker.Phase70Pairs.two_golden_liminf`
+- **Proof:** [README.md](../notes/phase70/README.md)
+- **Related:** [GF-565](#gf-565)
+
+<a id="gf-568"></a>
+
+### GF-568 · Odd carries force outer ternary digits at every cut
+
+**Evidence:** Lean
+
+For real x with x² = ax + b and a,b integers, let T count fractional trits different from 1 in positions 1 through N. Then 4N ≤ 4T² + 4(1 + |2⌊x⌋+1| + |a|)T + 5 + |4x−2a|.
+
+**Scope.** The bound applies to the union of digits 0 and 2. The proof counts neighboring odd carries modulo eight.
+
+- **Lean:** [`odd_core`](../NormalityChecker/Phase70Odd.lean#L454) · [`odd_bound`](../NormalityChecker/Phase70Odd.lean#L564)
+- **Fully qualified:** `NormalityChecker.Phase70Odd.odd_core`, `NormalityChecker.Phase70Odd.odd_bound`
+- **Proof:** [README.md](../notes/phase70/README.md)
+- **Related:** [GF-567](#gf-567)
+
+<a id="gf-569"></a>
+
+### GF-569 · Cosine drift and the exact transfer under doubling
+
+**Evidence:** Lean
+
+For real x put R = ∑ cos(2π3ʲx) over 0 ≤ j < N and let A be the sum of the absolute values. Let Cᵢ(x) count digit i among the first N ordinary fractional trits. Then 10C₁(x) ≥ 3A − 7R − 5 and C₁(2x) ≤ 2 min(C₀(x), C₂(x)) + 1.
+
+**Scope.** Both inequalities hold for the same prefix length, including N = 0. A sufficiently small signed sum would force middle trits.
+
+- **Lean:** [`trit_eq_floor_sub`](../NormalityChecker/Phase70Cosine.lean#L60) · [`pair_cosine_bound`](../NormalityChecker/Phase70Cosine.lean#L451) · [`middle_trit_charging`](../NormalityChecker/Phase70Cosine.lean#L405) · [`middle_trit_charging_sharp`](../NormalityChecker/Phase70Cosine.lean#L646) · [`trit_one_double_count`](../NormalityChecker/Phase70Cosine.lean#L635)
+- **Fully qualified:** `NormalityChecker.Phase70Cosine.trit_eq_floor_sub`, `NormalityChecker.Phase70Cosine.pair_cosine_bound`, `NormalityChecker.Phase70Cosine.middle_trit_charging`, `NormalityChecker.Phase70Cosine.middle_trit_charging_sharp`, `NormalityChecker.Phase70Cosine.trit_one_double_count`
+- **Proof:** [README.md](../notes/phase70/README.md)
+- **Related:** [GF-502](#gf-502) · [GF-567](#gf-567)
+
+<a id="gf-570"></a>
+
+### GF-570 · A signed square-root test from two quadratic carries
+
+**Evidence:** Written proof
+
+For any real quadratic irrational y satisfying a monic integer quadratic, write G,C as in GF-567 and R as in GF-569. Set h = 1/2 + 1/(16√2) and B = 5/4 + 1/√2. The lower limits of (G+√2 C)/√N and (R+BC)/√N are at least 1 and h. The corresponding upper limits are at least 2/√π and 2h/√π.
+
+**Scope.** Paper proof. The earlier interval certificate strengthens the lower limits by a factor exceeding √(585561/500000). Neither required upper estimate for the uncorrected drift has been proved for √2 or 2√2.
+
+- **Proof:** [Quadratic.md](../notes/phase70/Quadratic.md)
+- **Computation:** [check.py](../notes/phase70/check.py)
+- **Related:** [GF-496](#gf-496) · [GF-565](#gf-565) · [GF-567](#gf-567) · [GF-568](#gf-568) · [GF-569](#gf-569)
 
 ## Counterexamples and impossibility results
 

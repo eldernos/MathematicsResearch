@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 4113 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 4245 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1222 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1354 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -6276,6 +6276,159 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase65JointDigits.e_pi_log2_chain_spanning`](../NormalityChecker/Phase65JointDigits.lean#L1606) |  |
 | [`Phase65JointDigits.sparse_sharp`](../NormalityChecker/Phase65JointDigits.lean#L1755) [GF-560](results.md#gf-560) |  |
 | [`Phase65JointDigits.obstruction`](../NormalityChecker/Phase65JointDigits.lean#L1881) [GF-560](results.md#gf-560) |  |
+
+### Phase70Cosine
+
+[`NormalityChecker/Phase70Cosine.lean`](../NormalityChecker/Phase70Cosine.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase70Cosine.frac_nonneg`](../NormalityChecker/Phase70Cosine.lean#L44) |  |
+| [`Phase70Cosine.frac_lt_one`](../NormalityChecker/Phase70Cosine.lean#L45) |  |
+| [`Phase70Cosine.frac_succ`](../NormalityChecker/Phase70Cosine.lean#L47) |  |
+| [`Phase70Cosine.trit_eq_floor_sub`](../NormalityChecker/Phase70Cosine.lean#L60) [GF-569](results.md#gf-569) | The actual digit equals the floor-difference `⌊3^{j+1}x⌋ − 3⌊3^j x⌋`. |
+| [`Phase70Cosine.trit_zero_iff`](../NormalityChecker/Phase70Cosine.lean#L72) |  |
+| [`Phase70Cosine.trit_one_iff`](../NormalityChecker/Phase70Cosine.lean#L80) |  |
+| [`Phase70Cosine.trit_two_iff`](../NormalityChecker/Phase70Cosine.lean#L87) |  |
+| [`Phase70Cosine.trit_cases`](../NormalityChecker/Phase70Cosine.lean#L95) |  |
+| [`Phase70Cosine.cs_succ`](../NormalityChecker/Phase70Cosine.lean#L104) |  |
+| [`Phase70Cosine.cs_eq_frac`](../NormalityChecker/Phase70Cosine.lean#L109) |  |
+| [`Phase70Cosine.cs_le_one`](../NormalityChecker/Phase70Cosine.lean#L117) |  |
+| [`Phase70Cosine.cos_ge_of_near`](../NormalityChecker/Phase70Cosine.lean#L120) | Monotonicity of cosine near the integers. |
+| [`Phase70Cosine.cos_two_pi_third`](../NormalityChecker/Phase70Cosine.lean#L136) |  |
+| [`Phase70Cosine.cs_ge_neg_half_of_trit_ne_one`](../NormalityChecker/Phase70Cosine.lean#L140) | If the trit is not 1, then the cosine is `≥ -1/2`. |
+| [`Phase70Cosine.charge_five_half`](../NormalityChecker/Phase70Cosine.lean#L156) | Exact polynomial core: a negative cosine `c ∈ [-1/2,0)` is followed by a positive cosine `T c`, which either alone pays `5/2·\|c\|`, or together with the next… |
+| [`Phase70Cosine.charge_253`](../NormalityChecker/Phase70Cosine.lean#L195) | Sharper polynomial core: the charging constant `253/100` (the sharp value for this charging is `κ* = 3 − 4 sin²(π/9) = √3/(2 sin(π/9)) ≈ 2.53209`, attained at… |
+| [`Phase70Cosine.comb_bound`](../NormalityChecker/Phase70Cosine.lean#L233) |  |
+| [`Phase70Cosine.S_bounds`](../NormalityChecker/Phase70Cosine.lean#L273) |  |
+| [`Phase70Cosine.charging_of`](../NormalityChecker/Phase70Cosine.lean#L278) | General charging theorem, parametrised by a charging constant `κ` for which the polynomial core holds. |
+| [`Phase70Cosine.middle_trit_charging`](../NormalityChecker/Phase70Cosine.lean#L405) [GF-569](results.md#gf-569) | **A1 / §3.1(5), middle trit, real prefixes.** `10 C_1 ≥ 3A_N − 7R_N − 5` for every real `x` and every `N` (the proposal had `−10`, and assumed irrationality). |
+| [`Phase70Cosine.middle_trit_charging_dispatch`](../NormalityChecker/Phase70Cosine.lean#L411) | The dispatch's own form `10 C_1 ≥ 3A_N − 7R_N − 10` (a weakening). |
+| [`Phase70Cosine.c0_pos`](../NormalityChecker/Phase70Cosine.lean#L420) |  |
+| [`Phase70Cosine.pair_cos_ge`](../NormalityChecker/Phase70Cosine.lean#L425) |  |
+| [`Phase70Cosine.pair_cosine_bound`](../NormalityChecker/Phase70Cosine.lean#L451) [GF-569](results.md#gf-569) | Each counted pair `00`/`22` contributes at least `c₀` to the absolute cosine sum. |
+| [`Phase70Cosine.dispatch_3_1_5_sharp`](../NormalityChecker/Phase70Cosine.lean#L465) | **Dispatch §3.1(5), sharpened:** `7R_N + 10 C_1 + 5 ≥ 3 c₀ G`. |
+| [`Phase70Cosine.dispatch_3_1_5`](../NormalityChecker/Phase70Cosine.lean#L473) | **Dispatch §3.1(5) as stated:** `7R_N + (10 + 3c₀) C + 10 ≥ 3c₀ (G + C)` with `C = C_1(x;N)`. |
+| [`Phase70Cosine.frac_double`](../NormalityChecker/Phase70Cosine.lean#L484) |  |
+| [`Phase70Cosine.fract_of_mem`](../NormalityChecker/Phase70Cosine.lean#L492) |  |
+| [`Phase70Cosine.double_core`](../NormalityChecker/Phase70Cosine.lean#L498) | Real-variable core of §3.1(6): for `f ∈ [0,1)`, the fractional part of `2f` lies in `[1/3,2/3)` iff `f` and `{3f}` lie on opposite sides of `1/2`. |
+| [`Phase70Cosine.trit_double_eq_one_iff`](../NormalityChecker/Phase70Cosine.lean#L561) | Digit `1` of `2x` occurs exactly where the half-indicator `σ` changes: the identity behind §3.1(6). |
+| [`Phase70Cosine.sig_succ_of_trit_one`](../NormalityChecker/Phase70Cosine.lean#L576) |  |
+| [`Phase70Cosine.up_trit_zero`](../NormalityChecker/Phase70Cosine.lean#L582) |  |
+| [`Phase70Cosine.down_trit_two`](../NormalityChecker/Phase70Cosine.lean#L588) |  |
+| [`Phase70Cosine.U_le_C0`](../NormalityChecker/Phase70Cosine.lean#L594) |  |
+| [`Phase70Cosine.D_le_C2`](../NormalityChecker/Phase70Cosine.lean#L601) |  |
+| [`Phase70Cosine.C_double_eq`](../NormalityChecker/Phase70Cosine.lean#L609) | `C_1(2x;N)` equals the number of crossings of the half-line by the orbit `t_0,…,t_N`. |
+| [`Phase70Cosine.U_sub_D`](../NormalityChecker/Phase70Cosine.lean#L621) | `U − D = σ_N − σ_0`. |
+| [`Phase70Cosine.trit_one_double_count`](../NormalityChecker/Phase70Cosine.lean#L635) [GF-569](results.md#gf-569) | **Dispatch §3.1(6), exact form.** For every real `x` and `N`: `C_1(2x;N) = U + D` with `\|U − D\| ≤ 1`, `U ≤ C_0(x;N)`, `D ≤ C_2(x;N)`; hence `C_1(2x;N) ≤… |
+| [`Phase70Cosine.middle_trit_charging_sharp`](../NormalityChecker/Phase70Cosine.lean#L646) [GF-569](results.md#gf-569) | **Sharper constant.** With `κ = 253/100` (sharp value `κ* ≈ 2.53209`): `2κ C_1 ≥ (κ−1)A_N − (κ+1)R_N − κ`, i.e. |
+
+### Phase70Odd
+
+[`NormalityChecker/Phase70Odd.lean`](../NormalityChecker/Phase70Odd.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase70Odd.coeff_succ_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Odd.lean#L44) |  |
+| [`Phase70Odd.coeff_zero_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Odd.lean#L48) |  |
+| [`Phase70Odd.one_sub_three_mul_G3`](../NormalityChecker/Phase70Odd.lean#L52) |  |
+| [`Phase70Odd.three_abs_le`](../NormalityChecker/Phase70Odd.lean#L62) |  |
+| [`Phase70Odd.fwd_sum`](../NormalityChecker/Phase70Odd.lean#L71) |  |
+| [`Phase70Odd.bwd_bound`](../NormalityChecker/Phase70Odd.lean#L80) |  |
+| [`Phase70Odd.sum_abs_coeff_mul_le`](../NormalityChecker/Phase70Odd.lean#L92) |  |
+| [`Phase70Odd.eight_dvd_conv`](../NormalityChecker/Phase70Odd.lean#L123) | If `y i` is even for `i ≥ 1`, `y n = 0` and (`n` odd or `y (n/2) = 0`), then `8 ∣ Σ_{i+j=n} y i y j`. |
+| [`Phase70Odd.pair_four`](../NormalityChecker/Phase70Odd.lean#L163) | Odd `u` with `u (m+1) = 3 u m + q` and `8 ∣ q` give `\|u m\| + \|u (m+1)\| ≥ 4`. |
+| [`Phase70Odd.pair_two`](../NormalityChecker/Phase70Odd.lean#L169) |  |
+| [`Phase70Odd.Yc_of_lt`](../NormalityChecker/Phase70Odd.lean#L191) |  |
+| [`Phase70Odd.Yc_zero`](../NormalityChecker/Phase70Odd.lean#L194) |  |
+| [`Phase70Odd.Yc_succ`](../NormalityChecker/Phase70Odd.lean#L197) |  |
+| [`Phase70Odd.two_dvd_Yc`](../NormalityChecker/Phase70Odd.lean#L201) |  |
+| [`Phase70Odd.one_sub_mul_Tser`](../NormalityChecker/Phase70Odd.lean#L208) |  |
+| [`Phase70Odd.User_eq`](../NormalityChecker/Phase70Odd.lean#L211) |  |
+| [`Phase70Odd.one_sub_mul_User`](../NormalityChecker/Phase70Odd.lean#L215) |  |
+| [`Phase70Odd.coeff_Tser_succ`](../NormalityChecker/Phase70Odd.lean#L219) |  |
+| [`Phase70Odd.coeff_Tser_eq`](../NormalityChecker/Phase70Odd.lean#L225) |  |
+| [`Phase70Odd.coeff_Tser_tail`](../NormalityChecker/Phase70Odd.lean#L235) |  |
+| [`Phase70Odd.coeff_Tser_N_eq_sum`](../NormalityChecker/Phase70Odd.lean#L242) |  |
+| [`Phase70Odd.coeff_Yser_of_lt`](../NormalityChecker/Phase70Odd.lean#L248) |  |
+| [`Phase70Odd.coeff_two_N_YT`](../NormalityChecker/Phase70Odd.lean#L251) |  |
+| [`Phase70Odd.coeff_User_two_N`](../NormalityChecker/Phase70Odd.lean#L272) | The endpoint: `U (2N) = B_N² - 2a 3^N B_N - 4b 9^N`. |
+| [`Phase70Odd.coeff_User_succ`](../NormalityChecker/Phase70Odd.lean#L283) |  |
+| [`Phase70Odd.coeff_zero_YY`](../NormalityChecker/Phase70Odd.lean#L291) |  |
+| [`Phase70Odd.coeff_User_zero`](../NormalityChecker/Phase70Odd.lean#L294) |  |
+| [`Phase70Odd.coeff_YY_eq`](../NormalityChecker/Phase70Odd.lean#L301) |  |
+| [`Phase70Odd.two_dvd_qc`](../NormalityChecker/Phase70Odd.lean#L305) |  |
+| [`Phase70Odd.User_odd`](../NormalityChecker/Phase70Odd.lean#L313) |  |
+| [`Phase70Odd.abs_Yc_ge_two`](../NormalityChecker/Phase70Odd.lean#L328) |  |
+| [`Phase70Odd.pair_bound`](../NormalityChecker/Phase70Odd.lean#L334) | Per-pair bound: `\|U m\| + \|U (m+1)\| ≥ 4 - \|Y (m+1)\| - E (m+1)`. |
+| [`Phase70Odd.sum_Ec_eq`](../NormalityChecker/Phase70Odd.lean#L356) |  |
+| [`Phase70Odd.sum_abs_Yc_shift`](../NormalityChecker/Phase70Odd.lean#L371) |  |
+| [`Phase70Odd.lower`](../NormalityChecker/Phase70Odd.lean#L379) | **Lower bound.** `2 Σ_{j<N} \|U j\| ≥ 4 (N - 1) - 2 L`. |
+| [`Phase70Odd.upper`](../NormalityChecker/Phase70Odd.lean#L404) | **Upper bound.** `3^N · 2 Σ_{j<N} \|U j\| ≤ \|U (2N)\| + 3^N (L² + 2\|B 0\| L + 2\|a\| L)`. |
+| [`Phase70Odd.odd_core`](../NormalityChecker/Phase70Odd.lean#L454) [GF-568](results.md#gf-568) | **Integer core.** For every `F : ℕ → ℤ`, `a b : ℤ`, `N`: `3^N (4(N-1) - 2L - L² - 2\|2F 0 + 1\| L - 2\|a\| L) ≤ \|B_N² - 2a 3^N B_N - 4b 9^N\|` with `B_N = 2 F N +… |
+| [`Phase70Odd.trit_succ_bounds`](../NormalityChecker/Phase70Odd.lean#L484) |  |
+| [`Phase70Odd.endpoint`](../NormalityChecker/Phase70Odd.lean#L501) | The endpoint bound `\|B_N² - 2a 3^N B_N - 4b 9^N\| ≤ 3^N \|4x - 2a\| + 1`. |
+| [`Phase70Odd.Lc_floor`](../NormalityChecker/Phase70Odd.lean#L533) |  |
+| [`Phase70Odd.odd_bound`](../NormalityChecker/Phase70Odd.lean#L564) [GF-568](results.md#gf-568) | **Main theorem.** Let `x` be real with `x² = a x + b`, `a b : ℤ`. |
+
+### Phase70Pairs
+
+[`NormalityChecker/Phase70Pairs.lean`](../NormalityChecker/Phase70Pairs.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase70Pairs.coeff_succ_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Pairs.lean#L55) |  |
+| [`Phase70Pairs.coeff_zero_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Pairs.lean#L59) |  |
+| [`Phase70Pairs.one_sub_three_mul_G3`](../NormalityChecker/Phase70Pairs.lean#L63) |  |
+| [`Phase70Pairs.three_abs_le`](../NormalityChecker/Phase70Pairs.lean#L74) | The carry step `3\|u_n\| ≤ \|u_{n+1}\| + \|q_{n+1}\|`. |
+| [`Phase70Pairs.fwd_sum`](../NormalityChecker/Phase70Pairs.lean#L84) | Forward telescoping: `2 Σ_{j<n} \|u_j\| ≤ \|u_n\| + Σ_{j<n} \|q_{j+1}\|`. |
+| [`Phase70Pairs.bwd_bound`](../NormalityChecker/Phase70Pairs.lean#L94) | Backward telescoping: `3^k \|u_n\| ≤ \|u_{n+k}\| + 3^k Σ_{i<k} \|q_{n+i+1}\|`. |
+| [`Phase70Pairs.sum_abs_coeff_mul_le`](../NormalityChecker/Phase70Pairs.lean#L107) | `Σ_{j ≤ K} \|[z^j](F H)\| ≤ (Σ_{i ≤ K} \|F_i\|)(Σ_{i ≤ K} \|H_i\|)`. |
+| [`Phase70Pairs.sum_range_two_mul`](../NormalityChecker/Phase70Pairs.lean#L135) | `Σ_{k < 2M} h_k = Σ_{j < M} (h_{2j} + h_{2j+1})`. |
+| [`Phase70Pairs.zmod_coeff_sq_odd`](../NormalityChecker/Phase70Pairs.lean#L147) | `[z^(2m+1)] F² ≡ 0 (mod 2)`. |
+| [`Phase70Pairs.zmod_coeff_sq_even`](../NormalityChecker/Phase70Pairs.lean#L167) | `[z^(2m)] F² ≡ F_m (mod 2)`. |
+| [`Phase70Pairs.coeff_Yser_of_lt`](../NormalityChecker/Phase70Pairs.lean#L221) |  |
+| [`Phase70Pairs.coeff_Yser_zero`](../NormalityChecker/Phase70Pairs.lean#L224) |  |
+| [`Phase70Pairs.coeff_Yser_succ`](../NormalityChecker/Phase70Pairs.lean#L227) |  |
+| [`Phase70Pairs.one_sub_mul_Tser`](../NormalityChecker/Phase70Pairs.lean#L231) |  |
+| [`Phase70Pairs.coeff_Tser_zero`](../NormalityChecker/Phase70Pairs.lean#L234) |  |
+| [`Phase70Pairs.coeff_Tser_succ`](../NormalityChecker/Phase70Pairs.lean#L238) |  |
+| [`Phase70Pairs.coeff_Tser_eq`](../NormalityChecker/Phase70Pairs.lean#L244) |  |
+| [`Phase70Pairs.coeff_Tser_tail`](../NormalityChecker/Phase70Pairs.lean#L251) |  |
+| [`Phase70Pairs.coeff_Tser_N_eq_sum`](../NormalityChecker/Phase70Pairs.lean#L258) |  |
+| [`Phase70Pairs.coeff_two_N_YT`](../NormalityChecker/Phase70Pairs.lean#L264) |  |
+| [`Phase70Pairs.one_sub_mul_User`](../NormalityChecker/Phase70Pairs.lean#L284) |  |
+| [`Phase70Pairs.coeff_User_two_N`](../NormalityChecker/Phase70Pairs.lean#L292) | The top coefficient: `U_{2n} = B_n² - 4a 3ⁿ B_n - 16b 9ⁿ`. |
+| [`Phase70Pairs.coeff_qser_succ`](../NormalityChecker/Phase70Pairs.lean#L301) |  |
+| [`Phase70Pairs.coeff_User_succ`](../NormalityChecker/Phase70Pairs.lean#L306) |  |
+| [`Phase70Pairs.coeff_User_zero`](../NormalityChecker/Phase70Pairs.lean#L313) |  |
+| [`Phase70Pairs.parity_User`](../NormalityChecker/Phase70Pairs.lean#L321) | **Frobenius parity.** `U_{2j} ≡ U_{2j+1} ≡ T_j (mod 2)` for every `j`. |
+| [`Phase70Pairs.sum_abs_Yser_two_N`](../NormalityChecker/Phase70Pairs.lean#L366) |  |
+| [`Phase70Pairs.two_sum_User_le`](../NormalityChecker/Phase70Pairs.lean#L374) | **Upper bound.** If `\|U_{2n}\| ≤ K 3ⁿ` then `2 Σ_{j<n} \|U_j\| ≤ K + L² + 4\|a\| L`. |
+| [`Phase70Pairs.Ccnt_eq`](../NormalityChecker/Phase70Pairs.lean#L428) |  |
+| [`Phase70Pairs.Gcnt_eq`](../NormalityChecker/Phase70Pairs.lean#L434) |  |
+| [`Phase70Pairs.ind_sum_mono`](../NormalityChecker/Phase70Pairs.lean#L441) |  |
+| [`Phase70Pairs.pair_cost`](../NormalityChecker/Phase70Pairs.lean#L447) | The pair cost: `\|p + r - 2\| ≤ 2[p = r ≠ 1] + [p = 1] + [r = 1]` for digits `p, r ∈ {0,1,2}`. |
+| [`Phase70Pairs.Lsum_le`](../NormalityChecker/Phase70Pairs.lean#L455) | `L ≤ \|B₀\| + 2(G + C)`. |
+| [`Phase70Pairs.lower`](../NormalityChecker/Phase70Pairs.lean#L480) | **Lower bound (parity).** `2⌊n/2⌋ ≤ Σ_{j<n} \|U_j\| + 2C`. |
+| [`Phase70Pairs.core`](../NormalityChecker/Phase70Pairs.lean#L526) | **Integer core.** For an integer sequence with digits `dig k ∈ {0,1,2}` and `\|B_n² - 4a 3ⁿ B_n - 16b 9ⁿ\| ≤ K 3ⁿ`: `2(n+1) ≤ 4 + 4C + K + X² + 4\|a\|X`, `X =… |
+| [`Phase70Pairs.ones_def`](../NormalityChecker/Phase70Pairs.lean#L559) |  |
+| [`Phase70Pairs.pairs_def`](../NormalityChecker/Phase70Pairs.lean#L562) |  |
+| [`Phase70Pairs.trit_mem`](../NormalityChecker/Phase70Pairs.lean#L567) | The trits are genuine ternary digits. |
+| [`Phase70Pairs.near`](../NormalityChecker/Phase70Pairs.lean#L585) | The nearness bound `\|B_n² - 4a 3ⁿ B_n - 16b 9ⁿ\| ≤ K 3ⁿ` for the genuine floors. |
+| [`Phase70Pairs.pair_bound`](../NormalityChecker/Phase70Pairs.lean#L636) [GF-567](results.md#gf-567) | **Main theorem (any real root of a monic integer quadratic).** If `y² = a y + b` with `a b : ℤ` and `K : ℤ` satisfies `1 + 4\|2y - a\| ≤ K`, then for every `N`,… |
+| [`Phase70Pairs.sqrt2_bounds`](../NormalityChecker/Phase70Pairs.lean#L662) |  |
+| [`Phase70Pairs.golden_bounds`](../NormalityChecker/Phase70Pairs.lean#L667) |  |
+| [`Phase70Pairs.sq_form`](../NormalityChecker/Phase70Pairs.lean#L673) | Turning the quadratic bound into `2N ≤ (2E + c)²`. |
+| [`Phase70Pairs.sqrt2_bound`](../NormalityChecker/Phase70Pairs.lean#L680) [GF-567](results.md#gf-567) | **√2.** `2N ≤ (2(G + C) + 8)²` for the genuine ternary digits of `√2`. |
+| [`Phase70Pairs.golden_bound`](../NormalityChecker/Phase70Pairs.lean#L695) [GF-567](results.md#gf-567) | **φ.** `2N ≤ (2(G + C) + 9)²` for the genuine ternary digits of the golden ratio. |
+| [`Phase70Pairs.two_sqrt2_bound`](../NormalityChecker/Phase70Pairs.lean#L711) [GF-567](results.md#gf-567) | **2√2.** `2N ≤ (2(G + C) + 13)²` for the genuine ternary digits of `2√2`. |
+| [`Phase70Pairs.two_golden_bound`](../NormalityChecker/Phase70Pairs.lean#L727) [GF-567](results.md#gf-567) | **2φ.** `2N ≤ (2(G + C) + 18)²` for the genuine ternary digits of `2φ`. |
+| [`Phase70Pairs.liminf_of_sq_bound`](../NormalityChecker/Phase70Pairs.lean#L749) | If `2N ≤ (2 E_N + c)²` for every `N`, then `liminf_N E_N/√N ≥ 1/√2` in `EReal`. |
+| [`Phase70Pairs.sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L795) [GF-567](results.md#gf-567) |  |
+| [`Phase70Pairs.golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L801) [GF-567](results.md#gf-567) |  |
+| [`Phase70Pairs.two_sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L807) [GF-567](results.md#gf-567) |  |
+| [`Phase70Pairs.two_golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L813) [GF-567](results.md#gf-567) |  |
 
 ### PositivePowerRadix
 

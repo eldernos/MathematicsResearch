@@ -8786,3 +8786,47 @@ proof = ["reviews/phase69/Euler/README.md"]
 inputs = ["Euler’s continued fraction for e and Legendre’s convergent criterion"]
 computation = ["reviews/phase69/Euler/euler_check.py"]
 related = ["GF-501","GF-502"]
+
+[[result]]
+id = "GF-567"
+title = "A square-root alternative for equal outer pairs and middle trits"
+topic = "classical"
+status = "lean"
+statement = "Let G count adjacent 00 and 22 pairs and C count ones among the first N fractional ternary digits. For √2, φ, 2√2 and 2φ respectively, 2N ≤ (2(G+C)+c)² for c = 8, 9, 13 and 18. In particular liminf (G+C)/√N ≥ 1/√2."
+scope = "Genuine floors at every cut, with a finite inequality for every real root of a monic integer quadratic. Equal pairs can supply the entire lower bound."
+lean = ["NormalityChecker.Phase70Pairs.pair_bound", "NormalityChecker.Phase70Pairs.sqrt2_bound", "NormalityChecker.Phase70Pairs.golden_bound", "NormalityChecker.Phase70Pairs.two_sqrt2_bound", "NormalityChecker.Phase70Pairs.two_golden_bound", "NormalityChecker.Phase70Pairs.sqrt2_liminf", "NormalityChecker.Phase70Pairs.golden_liminf", "NormalityChecker.Phase70Pairs.two_sqrt2_liminf", "NormalityChecker.Phase70Pairs.two_golden_liminf"]
+proof = ["notes/phase70/README.md"]
+related = ["GF-565"]
+
+[[result]]
+id = "GF-568"
+title = "Odd carries force outer ternary digits at every cut"
+topic = "classical"
+status = "lean"
+statement = "For real x with x² = ax + b and a,b integers, let T count fractional trits different from 1 in positions 1 through N. Then 4N ≤ 4T² + 4(1 + |2⌊x⌋+1| + |a|)T + 5 + |4x−2a|."
+scope = "The bound applies to the union of digits 0 and 2. The proof counts neighboring odd carries modulo eight."
+lean = ["NormalityChecker.Phase70Odd.odd_core", "NormalityChecker.Phase70Odd.odd_bound"]
+proof = ["notes/phase70/README.md"]
+related = ["GF-567"]
+
+[[result]]
+id = "GF-569"
+title = "Cosine drift and the exact transfer under doubling"
+topic = "classical"
+status = "lean"
+statement = "For real x put R = ∑ cos(2π3ʲx) over 0 ≤ j < N and let A be the sum of the absolute values. Let Cᵢ(x) count digit i among the first N ordinary fractional trits. Then 10C₁(x) ≥ 3A − 7R − 5 and C₁(2x) ≤ 2 min(C₀(x), C₂(x)) + 1."
+scope = "Both inequalities hold for the same prefix length, including N = 0. A sufficiently small signed sum would force middle trits."
+lean = ["NormalityChecker.Phase70Cosine.trit_eq_floor_sub", "NormalityChecker.Phase70Cosine.pair_cosine_bound", "NormalityChecker.Phase70Cosine.middle_trit_charging", "NormalityChecker.Phase70Cosine.middle_trit_charging_sharp", "NormalityChecker.Phase70Cosine.trit_one_double_count"]
+proof = ["notes/phase70/README.md"]
+related = ["GF-502", "GF-567"]
+
+[[result]]
+id = "GF-570"
+title = "A signed square-root test from two quadratic carries"
+topic = "classical"
+status = "paper"
+statement = "For any real quadratic irrational y satisfying a monic integer quadratic, write G,C as in GF-567 and R as in GF-569. Set h = 1/2 + 1/(16√2) and B = 5/4 + 1/√2. The lower limits of (G+√2 C)/√N and (R+BC)/√N are at least 1 and h. The corresponding upper limits are at least 2/√π and 2h/√π."
+scope = "Paper proof. The earlier interval certificate strengthens the lower limits by a factor exceeding √(585561/500000). Neither required upper estimate for the uncorrected drift has been proved for √2 or 2√2."
+proof = ["notes/phase70/Quadratic.md"]
+computation = ["notes/phase70/check.py"]
+related = ["GF-496", "GF-565", "GF-567", "GF-568", "GF-569"]

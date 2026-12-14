@@ -1,0 +1,14 @@
+root 0 2 first same-sign (j,U_j,F_{j+1}) (13, -1, -6)
+root 0 8 first same-sign (j,U_j,F_{j+1}) (1, 1, 1)
+root 1 1 first same-sign (j,U_j,F_{j+1}) (3, 1, 3)
+root 2 4 first same-sign (j,U_j,F_{j+1}) (18, -2, -2)
+mixture 9840 79 lag matches [3280, 3279, 3358]
+six splices pass duplicated parity and coarse budget, fail true tail and mass
+periodic cosine screens 5118 and sharp 0022
+balanced lifts 1 192 nonzero corrections 128
+balanced lifts 2 192 nonzero corrections 142
+summable buffer 1 last cut 391 added sum floor 16 replacement error in millionths at most 97
+Pell 1 [('negative', 13), ('positive', 238)] last certified negative (113, 173, 0) last certified positive (256, 402, 15)
+summable buffer 2 last cut 391 added sum floor -1 replacement error in millionths at most 193
+Pell 2 [('negative', 234), ('positive', 17)] last certified negative (256, 402, -2) last certified positive (252, 396, 0)
+PASS

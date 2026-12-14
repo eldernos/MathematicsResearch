@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 746
+total = 750
 count_representation_synthesis = 182
 count_transfer_tool = 158
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 229
+count_target_constant = 233
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3746,3 +3746,23 @@ reason = "Ternary four-window lower bounds on the actual quadratic digits of BC-
 id = "GF-566"
 category = "target_constant"
 reason = "Middle-digit counts on adjacent dyadic multiples of Euler’s number in ternary."
+
+[[entry]]
+id = "GF-567"
+category = "target_constant"
+reason = "A square-root alternative for equal outer pairs and middle trits."
+
+[[entry]]
+id = "GF-568"
+category = "target_constant"
+reason = "Odd carries force outer ternary digits at every cut."
+
+[[entry]]
+id = "GF-569"
+category = "target_constant"
+reason = "Cosine drift and the exact transfer under doubling."
+
+[[entry]]
+id = "GF-570"
+category = "target_constant"
+reason = "A signed square-root test from two quadratic carries."
