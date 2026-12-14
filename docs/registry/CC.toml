@@ -1204,3 +1204,49 @@ inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lamber
 proof = ["notes/phase69/Fourth.md"]
 computation = ["notes/phase69/fourth.py"]
 related = ["CC-51", "CC-52", "CC-57"]
+
+[[result]]
+id = "CC-59"
+title = "Five separated limiting binary discrepancies and a reversal of bias"
+topic = "classical"
+status = "paper"
+statement = "At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd, squarefree, plus and squarefree plus Lambert sums lie respectively in [0.013967238058, 0.013971991967], [0.020995322506, 0.021000068995], [0.029655724769, 0.029657632124], [0.047509698452, 0.047514446796] and [0.069317265516, 0.069319172871]. Adding one third to each sum makes its limiting binary zero frequency strictly less than one half."
+scope = "The discrepancies increase in the reverse order of the five entropy rates at this parameter. The intervals enclose limits, with no effective onset."
+inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
+proof = ["notes/phase70/Laws.md", "notes/phase70/Shifts.md"]
+computation = ["notes/phase70/discrepancy.py"]
+related = ["CC-51", "CC-52", "CC-53", "CC-56"]
+
+[[result]]
+id = "CC-60"
+title = "Strict dependence of discrepancy and entropy on the stretch"
+topic = "classical"
+status = "paper"
+statement = "For each of the five Lambert families of CC-51, the limiting extreme binary discrepancy at parameter 2ᵏ increases strictly with positive integer k, and the binary entropy rate decreases strictly."
+scope = "The convolution argument uses independent columns at a continuous positive Poisson rate. Digit limits are taken first at each fixed stretch."
+inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
+proof = ["notes/phase70/Laws.md"]
+related = ["CC-51", "CC-54", "CC-55", "CC-59"]
+
+[[result]]
+id = "CC-61"
+title = "Entropy-preserving rational shifts and the scale of discrepancy"
+topic = "classical"
+status = "paper"
+statement = "For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a preserves both binary finite-state dimensions and positive frequency of every word. The shifted limiting discrepancy D satisfies 0 < D ≤ 2/q. Along sequences of parameters, qD tends to 2 exactly when the number of binary one-runs of q/3 is o(k). For fixed k, qD tends to zero as j grows."
+scope = "The fixed-stretch decay uses an S-unit theorem. With j = k the discrepancy and entropy rate both tend to zero. No universal tradeoff between the two statistics follows from the five unshifted examples."
+inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint", "Bourke, Hitchcock and Vinodchandran on aligned block entropy", "Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), Theorem 1.1"]
+proof = ["notes/phase70/Shifts.md"]
+related = ["CC-55", "CC-60", "GF-483"]
+
+[[result]]
+id = "CC-62"
+title = "Alternating order of the fourth-divisor zero frequencies"
+topic = "classical"
+status = "paper"
+statement = "For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> at odd fractional positions exceeds the frequency at even positions for even k and is smaller for odd k. The absolute difference exceeds 1/(20k) for k ≥ 256."
+scope = "Positions start at one. The proof uses CC-58 for k ≤ 3, exact rational enclosures through 255 and a twelve-column argument thereafter. This refines the pooled bias already known at every stretch."
+inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
+proof = ["notes/phase70/Parity.md"]
+computation = ["notes/phase70/finit.py", "notes/phase70/eu.py", "notes/phase70/tail.py", "notes/phase69/fourth.py"]
+related = ["CC-58"]

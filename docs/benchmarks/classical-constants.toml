@@ -932,8 +932,8 @@ discrepancy_status = "strict_upper_bound"
 digit_frequency_status = "exact_law"
 barrier_status = "barrier_proved"
 evidence = "external"
-discrepancy_summary = "CC-51 gives each fixed binary word its limiting cylinder probability. CC-52 gives zero frequency in [0.50754291, 0.50754579]. GF-134 retains the stronger local moving-window lower bounds and strict upper discrepancy bound. No exact maximizing interval is asserted."
-registry_ids = ["CC-20", "CC-21", "CC-22", "CC-28", "CC-29", "CC-30", "CC-35", "CC-47", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-41", "GF-42", "GF-47", "GF-48", "GF-49", "GF-51", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-127", "GF-131", "GF-134", "GF-157", "GF-159", "GF-165", "GF-168", "GF-180", "GF-185", "GF-189", "GF-210", "CC-51", "CC-52"]
+discrepancy_summary = "CC-51 gives each fixed binary word its limiting cylinder probability. CC-52 gives zero frequency in [0.50754291, 0.50754579]. GF-134 retains the stronger local moving-window lower bounds and strict upper discrepancy bound. No exact maximizing interval is asserted. CC-59 encloses the limiting extreme binary discrepancy in [0.013967238058, 0.013971991967]."
+registry_ids = ["CC-20", "CC-21", "CC-22", "CC-28", "CC-29", "CC-30", "CC-35", "CC-47", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-41", "GF-42", "GF-47", "GF-48", "GF-49", "GF-51", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-127", "GF-131", "GF-134", "GF-157", "GF-159", "GF-165", "GF-168", "GF-180", "GF-185", "GF-189", "GF-210", "CC-51", "CC-52", "CC-59", "CC-60"]
 external_sources = [
   "Erdős 1948: Σ 1/(2ⁿ − 1) is irrational",
   "Captain Sude 2026, release erdos-borwein-disjunctivity-elementary (8 September 2026, commit d51e93e): external Lean-verified base-2 disjunctivity, with at least N exp(−70000 (log log N)³) occurrences of each fixed word among the first N digits",
@@ -965,8 +965,8 @@ discrepancy_status = "strict_upper_bound"
 digit_frequency_status = "exact_law"
 barrier_status = "barrier_proved"
 evidence = "paper"
-discrepancy_summary = "CC-51 gives each fixed binary word its limiting cylinder probability. CC-52 gives zero frequency in [0.510826248421, 0.510826610768]. GF-134 retains the stronger local moving-window lower bounds and strict upper discrepancy bound. No exact maximizing interval is asserted."
-registry_ids = ["GF-07", "GF-18", "GF-36", "GF-42", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-134", "GF-157", "CC-51", "CC-52"]
+discrepancy_summary = "CC-51 gives each fixed binary word its limiting cylinder probability. CC-52 gives zero frequency in [0.510826248421, 0.510826610768]. GF-134 retains the stronger local moving-window lower bounds and strict upper discrepancy bound. No exact maximizing interval is asserted. CC-59 encloses the limiting extreme binary discrepancy in [0.020995322506, 0.021000068995]."
+registry_ids = ["GF-07", "GF-18", "GF-36", "GF-42", "GF-52", "GF-57", "GF-64", "GF-65", "GF-69", "GF-134", "GF-157", "CC-51", "CC-52", "CC-59", "CC-60"]
 external_sources = ["Borwein 1991: Σ 1/(qⁿ + r) is irrational for integers q ≥ 2 and rational r ≠ 0 with r ≠ −qⁿ; here q = 4, r = −2", "Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint"]
 control_provenance = {}
 radix_results = [
@@ -993,8 +993,8 @@ discrepancy_status = "strict_upper_bound"
 digit_frequency_status = "exact_law"
 barrier_status = "barrier_proved"
 evidence = "external"
-discrepancy_summary = "CC-51 gives each fixed binary word its limiting cylinder probability. CC-52 gives zero frequency in [0.522164474511, 0.522166157499]. GF-134 retains the stronger local moving-window lower bounds and strict upper discrepancy bound. No exact maximizing interval is asserted."
-registry_ids = ["GF-28", "GF-35", "GF-36", "GF-40", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-134", "GF-157", "GF-168", "GF-176", "CC-51", "CC-52"]
+discrepancy_summary = "CC-51 gives each fixed binary word its limiting cylinder probability. CC-52 gives zero frequency in [0.522164474511, 0.522166157499]. GF-134 retains the stronger local moving-window lower bounds and strict upper discrepancy bound. No exact maximizing interval is asserted. CC-59 encloses the limiting extreme binary discrepancy in [0.047509698452, 0.047514446796]."
+registry_ids = ["GF-28", "GF-35", "GF-36", "GF-40", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-134", "GF-157", "GF-168", "GF-176", "CC-51", "CC-52", "CC-59", "CC-60"]
 external_sources = ["Borwein 1991: Σ 1/(qⁿ + r) is irrational for integers q ≥ 2 and rational r ≠ 0 with r ≠ −qⁿ; here q = 2, r = 1", "Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint"]
 control_provenance = {}
 radix_results = [

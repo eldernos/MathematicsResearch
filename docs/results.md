@@ -419,6 +419,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-56](#cc-56) | How often fixed-state predictors err on five Lambert expansions | Written proof |  |
 | [CC-57](#cc-57) | Divisor-order series and the observation radix | Written proof |  |
 | [CC-58](#cc-58) | A single bit separates the parity laws of the fourth divisor series | Written proof |  |
+| [CC-59](#cc-59) | Five separated limiting binary discrepancies and a reversal of bias | Written proof |  |
+| [CC-60](#cc-60) | Strict dependence of discrepancy and entropy on the stretch | Written proof |  |
+| [CC-61](#cc-61) | Entropy-preserving rational shifts and the scale of discrepancy | Written proof |  |
+| [CC-62](#cc-62) | Alternating order of the fourth-divisor zero frequencies | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -7716,6 +7720,64 @@ Write d₄(n) for the number of ordered quadruples of positive factors of n. For
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint
 - **Computation:** [fourth.py](../notes/phase69/fourth.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-57](#cc-57)
+
+<a id="cc-59"></a>
+
+### CC-59 · Five separated limiting binary discrepancies and a reversal of bias
+
+**Evidence:** Written proof
+
+At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd, squarefree, plus and squarefree plus Lambert sums lie respectively in [0.013967238058, 0.013971991967], [0.020995322506, 0.021000068995], [0.029655724769, 0.029657632124], [0.047509698452, 0.047514446796] and [0.069317265516, 0.069319172871]. Adding one third to each sum makes its limiting binary zero frequency strictly less than one half.
+
+**Scope.** The discrepancies increase in the reverse order of the five entropy rates at this parameter. The intervals enclose limits, with no effective onset.
+
+- **Proof:** [Laws.md](../notes/phase70/Laws.md) · [Shifts.md](../notes/phase70/Shifts.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Computation:** [discrepancy.py](../notes/phase70/discrepancy.py)
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-53](#cc-53) · [CC-56](#cc-56)
+
+<a id="cc-60"></a>
+
+### CC-60 · Strict dependence of discrepancy and entropy on the stretch
+
+**Evidence:** Written proof
+
+For each of the five Lambert families of CC-51, the limiting extreme binary discrepancy at parameter 2ᵏ increases strictly with positive integer k, and the binary entropy rate decreases strictly.
+
+**Scope.** The convolution argument uses independent columns at a continuous positive Poisson rate. Digit limits are taken first at each fixed stretch.
+
+- **Proof:** [Laws.md](../notes/phase70/Laws.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Related:** [CC-51](#cc-51) · [CC-54](#cc-54) · [CC-55](#cc-55) · [CC-59](#cc-59)
+
+<a id="cc-61"></a>
+
+### CC-61 · Entropy-preserving rational shifts and the scale of discrepancy
+
+**Evidence:** Written proof
+
+For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a preserves both binary finite-state dimensions and positive frequency of every word. The shifted limiting discrepancy D satisfies 0 < D ≤ 2/q. Along sequences of parameters, qD tends to 2 exactly when the number of binary one-runs of q/3 is o(k). For fixed k, qD tends to zero as j grows.
+
+**Scope.** The fixed-stretch decay uses an S-unit theorem. With j = k the discrepancy and entropy rate both tend to zero. No universal tradeoff between the two statistics follows from the five unshifted examples.
+
+- **Proof:** [Shifts.md](../notes/phase70/Shifts.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint Bourke, Hitchcock and Vinodchandran on aligned block entropy Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), Theorem 1.1
+- **Related:** [CC-55](#cc-55) · [CC-60](#cc-60) · [GF-483](#gf-483)
+
+<a id="cc-62"></a>
+
+### CC-62 · Alternating order of the fourth-divisor zero frequencies
+
+**Evidence:** Written proof
+
+For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> at odd fractional positions exceeds the frequency at even positions for even k and is smaller for odd k. The absolute difference exceeds 1/(20k) for k ≥ 256.
+
+**Scope.** Positions start at one. The proof uses CC-58 for k ≤ 3, exact rational enclosures through 255 and a twelve-column argument thereafter. This refines the pooled bias already known at every stretch.
+
+- **Proof:** [Parity.md](../notes/phase70/Parity.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Computation:** [finit.py](../notes/phase70/finit.py) · [eu.py](../notes/phase70/eu.py) · [tail.py](../notes/phase70/tail.py) · [fourth.py](../notes/phase69/fourth.py)
+- **Related:** [CC-58](#cc-58)
 
 <a id="sy-08"></a>
 

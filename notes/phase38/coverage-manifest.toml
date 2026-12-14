@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 723
+total = 727
 count_representation_synthesis = 182
 count_transfer_tool = 146
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 218
+count_target_constant = 222
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3631,3 +3631,23 @@ reason = "Classifies divisor-order and prime-factor series by the relation betwe
 id = "CC-58"
 category = "target_constant"
 reason = "Binary digit bias and a specified parity-separating marginal for the order-four divisor series in BF-26."
+
+[[entry]]
+id = "CC-59"
+category = "target_constant"
+reason = "Five separated limiting binary discrepancies and a reversal of bias."
+
+[[entry]]
+id = "CC-60"
+category = "target_constant"
+reason = "Strict dependence of discrepancy and entropy on the stretch."
+
+[[entry]]
+id = "CC-61"
+category = "target_constant"
+reason = "Entropy-preserving rational shifts and the scale of discrepancy."
+
+[[entry]]
+id = "CC-62"
+category = "target_constant"
+reason = "Alternating order of the fourth-divisor zero frequencies."
