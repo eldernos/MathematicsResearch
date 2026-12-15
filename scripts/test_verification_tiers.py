@@ -433,7 +433,7 @@ def literal := "import Invisible"
 
     def test_audit_and_root_replay_run_exclusively(self):
         repo, fingerprints, plan = self.plan("full")
-        exclusive = {planner.AUDIT, "lean:replay:NormalityChecker"}
+        exclusive = {planner.AUDIT, "lean:replay:NormalityChecker", "python:unittest"}
         self.assertEqual({key for key, entry in plan.entries.items() if entry.check.exclusive}, exclusive)
         active = set()
 

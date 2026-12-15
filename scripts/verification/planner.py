@@ -234,8 +234,10 @@ def _test_suite(graph, tests, full):
     else:
         command = ("python", "-B", "-c", "import sys, unittest; sys.path.insert(0, 'scripts'); "
                    "unittest.main(module=None)", *(PurePosixPath(path).stem for path in sorted(tests)))
+    # The whole suite shares one subprocess timeout. Schedule it alone to
+    # avoid contention with a cold Lake build while preserving test discovery.
     return Check("python:unittest", "unittest", "scripts", command, sources=tuple(sorted(tests)),
-                 inputs=tuple(sorted(inputs)), git_sensitive=True)
+                 inputs=tuple(sorted(inputs)), git_sensitive=True, exclusive=True)
 
 
 def _is_doc(path):
