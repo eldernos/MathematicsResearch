@@ -435,6 +435,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-64](#cc-64) | An effective rate for each translation exponent | Written proof |  |
 | [CC-65](#cc-65) | Polynomial decay averaged over consecutive translation exponents | Written proof |  |
 | [CC-66](#cc-66) | The word length at which rationally shifted Lambert laws depart from uniformity | Written proof |  |
+| [CC-67](#cc-67) | Total variation after one and several independent jumps | Lean |  |
+| [CC-68](#cc-68) | Five first crossings for a translated Lambert sum | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -728,6 +730,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-573](#gf-573) | Full-dimensional limiting distributions off the Pell correction | Written proof |  |
 | [GF-574](#gf-574) | Multiplicative separation and short repetitions on Pell rows | Written proof |  |
 | [GF-575](#gf-575) | An unweighted count for Euler’s middle trits and their doubles | Written proof |  |
+| [GF-576](#gf-576) | Separate signs for the outer trits on earlier Pell rows | Lean |  |
+| [GF-577](#gf-577) | A signed sine estimate on every ternary block | Lean |  |
+| [GF-578](#gf-578) | A fourth-root remainder for quadratic sine sums | Written proof |  |
+| [GF-579](#gf-579) | Two translated tests with the original six Pell harmonics | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -8005,6 +8011,36 @@ For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j 
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
 - **Related:** [CC-55](#cc-55) · [CC-61](#cc-61) · [CC-64](#cc-64)
 
+<a id="cc-67"></a>
+
+### CC-67 · Total variation after one and several independent jumps
+
+**Evidence:** Lean
+
+On a finite additive group take laws P, J, R, uniform law U and nonnegative weights a+b+c = 1. Set Q = P ∗ J and M = aP+bQ+c(Q ∗ R). Then TV(M,U) differs from half the ℓ¹ norm of a(P−U)+b(Q−U) by at most c TV(Q,U).
+
+**Scope.** The finite result also controls retained submasses and cyclic sums. Arithmetic transfer and the numerical specialization in CC-68 require separate arguments.
+
+- **Lean:** [`tv_conv_le`](../NormalityChecker/Phase72Mixture.lean#L142) · [`tv_mixture_le`](../NormalityChecker/Phase72Mixture.lean#L200) · [`partial_le_tv_mixture_add`](../NormalityChecker/Phase72Mixture.lean#L209) · [`event_lower`](../NormalityChecker/Phase72Mixture.lean#L234) · [`tv_mixture_le_submass`](../NormalityChecker/Phase72Mixture.lean#L270) · [`gridNorm_segments`](../NormalityChecker/Phase72Mixture.lean#L398) · [`grid_mixture_le`](../NormalityChecker/Phase72Mixture.lean#L449)
+- **Fully qualified:** `NormalityChecker.Phase72Mixture.tv_conv_le`, `NormalityChecker.Phase72Mixture.tv_mixture_le`, `NormalityChecker.Phase72Mixture.partial_le_tv_mixture_add`, `NormalityChecker.Phase72Mixture.event_lower`, `NormalityChecker.Phase72Mixture.tv_mixture_le_submass`, `NormalityChecker.Phase72Mixture.gridNorm_segments`, `NormalityChecker.Phase72Mixture.grid_mixture_le`
+- **Proof:** [Mixture.md](../notes/phase72/Mixture.md)
+- **Related:** [CC-63](#cc-63) · [CC-66](#cc-66)
+
+<a id="cc-68"></a>
+
+### CC-68 · Five first crossings for a translated Lambert sum
+
+**Evidence:** Written proof
+
+Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first overlapping binary word lengths at which the limiting total variation from uniform exceeds 10%, 25%, 50%, 70% and 80% are 158, 159, 160, 161 and 163 respectively.
+
+**Scope.** The variation lies between 0.79642700 and 0.79840387 at length 162 and exceeds 0.82042 at 163. Word frequencies use all starts and take the digit limit before varying length. No sampling rate follows.
+
+- **Proof:** [Crossing.md](../notes/phase72/Crossing.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Computation:** [crossing.py](../notes/phase72/crossing.py)
+- **Related:** [CC-66](#cc-66) · [CC-67](#cc-67) · [CC-61](#cc-61)
+
 <a id="sy-08"></a>
 
 ### SY-08 · Jointly normal components of logarithms, pi and rational targets
@@ -12534,6 +12570,62 @@ Let C(z,N) count ternary ones among the first N fractional places. For z equal t
 - **Proof:** [README.md](../notes/phase71/Euler/README.md)
 - **Computation:** [euler.py](../notes/phase71/Euler/euler.py) · [independent.py](../notes/phase71/Euler/independent.py)
 - **Related:** [GF-566](#gf-566) · [GF-501](#gf-501)
+
+<a id="gf-576"></a>
+
+### GF-576 · Separate signs for the outer trits on earlier Pell rows
+
+**Evidence:** Lean
+
+For p+q√2=(1+√2)ˡ at l ≥ 3 let j = ⌊log₃(pq)⌋ and a = {3ʲ⁻³p/q}. Average exp(2πiha) over nonempty row intervals to get Mₕ. If 7 Im M₁ + 4 Re M₂ < 3 on arbitrarily late intervals, then 2 recurs in ternary √2. With −7 in place of 7 the conclusion is recurrence of 0.
+
+**Scope.** The exact floor reader covers every cut from zero through j on rows l ≥ 2. Each late signed test permits singleton intervals. Neither sign estimate is proved.
+
+- **Lean:** [`earlier_floor`](../NormalityChecker/Phase72Parity.lean#L195) · [`earlier_trit`](../NormalityChecker/Phase72Parity.lean#L188) · [`middle_iff_outer`](../NormalityChecker/Phase72Parity.lean#L154) · [`late_iff_single`](../NormalityChecker/Phase72Parity.lean#L416) · [`two_of_plus`](../NormalityChecker/Phase72Parity.lean#L451) · [`zero_of_minus`](../NormalityChecker/Phase72Parity.lean#L457) · [`middle_of_separate`](../NormalityChecker/Phase72Parity.lean#L463) · [`row_four`](../NormalityChecker/Phase72Parity.lean#L496) · [`row_six`](../NormalityChecker/Phase72Parity.lean#L516)
+- **Fully qualified:** `NormalityChecker.Phase72Parity.earlier_floor`, `NormalityChecker.Phase72Parity.earlier_trit`, `NormalityChecker.Phase72Parity.middle_iff_outer`, `NormalityChecker.Phase72Parity.late_iff_single`, `NormalityChecker.Phase72Parity.two_of_plus`, `NormalityChecker.Phase72Parity.zero_of_minus`, `NormalityChecker.Phase72Parity.middle_of_separate`, `NormalityChecker.Phase72Parity.row_four`, `NormalityChecker.Phase72Parity.row_six`
+- **Proof:** [Quadratic.md](../notes/phase72/Quadratic.md)
+- **Related:** [GF-571](#gf-571) · [GF-569](#gf-569)
+
+<a id="gf-577"></a>
+
+### GF-577 · A signed sine estimate on every ternary block
+
+**Evidence:** Lean
+
+For real x and 0 ≤ u ≤ v write sᵢ = sin(2π3ⁱx), S = ∑ sᵢ and E = 2∑ sᵢ² over u ≤ i < v. For σ = ±1 let C count trits 1+σ at places u+1 through v. Then E/√2 − σS − σ(sᵤ−sᵥ)/4 ≤ π(1+1/√2)²(C+1/2).
+
+**Scope.** The leading energy coefficient is sharp for general real inputs. For irrational x the prefix energy diverges. A strict lower-limit margin for the signed ratio would imply recurrence.
+
+- **Lean:** [`sine_block`](../NormalityChecker/Phase72Sine.lean#L329) · [`sine_block_two_endpoint`](../NormalityChecker/Phase72Sine.lean#L288) · [`sine_block_zero_endpoint`](../NormalityChecker/Phase72Sine.lean#L297) · [`E_tendsto_of_irrational`](../NormalityChecker/Phase72Sine.lean#L527) · [`recurs_of_unbounded`](../NormalityChecker/Phase72Sine.lean#L357) · [`recurs_of_ratio_irrational`](../NormalityChecker/Phase72Sine.lean#L545) · [`coefficient_sharp`](../NormalityChecker/Phase72Sine.lean#L610)
+- **Fully qualified:** `NormalityChecker.Phase72Sine.sine_block`, `NormalityChecker.Phase72Sine.sine_block_two_endpoint`, `NormalityChecker.Phase72Sine.sine_block_zero_endpoint`, `NormalityChecker.Phase72Sine.E_tendsto_of_irrational`, `NormalityChecker.Phase72Sine.recurs_of_unbounded`, `NormalityChecker.Phase72Sine.recurs_of_ratio_irrational`, `NormalityChecker.Phase72Sine.coefficient_sharp`
+- **Proof:** [Quadratic.md](../notes/phase72/Quadratic.md)
+- **Related:** [GF-569](#gf-569) · [GF-570](#gf-570)
+
+<a id="gf-578"></a>
+
+### GF-578 · A fourth-root remainder for quadratic sine sums
+
+**Evidence:** Written proof
+
+For any irrational real quadratic integer and either sign in GF-577, take the first N places. The lower limit of (σS − E/√2 + 9C)/N¹ᐟ⁴ is at least √2/150.
+
+**Scope.** A second parity extraction controls long constant stretches. The bound improves to 8¹ᐟ⁴/150 when the fractional part of σx has nonnegative linear coefficient in its monic quadratic. An upper estimate on the signed difference remains open.
+
+- **Proof:** [Defect.md](../notes/phase72/Defect.md)
+- **Related:** [GF-577](#gf-577) · [GF-570](#gf-570)
+
+<a id="gf-579"></a>
+
+### GF-579 · Two translated tests with the original six Pell harmonics
+
+**Evidence:** Written proof
+
+On the GF-571 rows put a = {3ʲp/q}, v = a on even rows and v = {1/2−a} on odd rows. If the six absolute means of exp(2πihv), h = 1 through 6, are all below 1/(13+4√3) on arbitrarily late row intervals, then both outer trits recur in √2.
+
+**Scope.** This improves the earlier sufficient threshold 1/49 for the same phases. The separate scalar tests may use different intervals. Their hypotheses remain open.
+
+- **Proof:** [Quadratic.md](../notes/phase72/Quadratic.md)
+- **Related:** [GF-571](#gf-571) · [GF-576](#gf-576)
 
 ## Counterexamples and impossibility results
 

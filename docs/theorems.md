@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 4398 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 4529 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1507 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1638 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -6603,6 +6603,158 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase71Pell.recurrence_of_mid`](../NormalityChecker/Phase71Pell.lean#L779) | **Recurrence corollary, exact event.** If the exact middle-third event holds on unboundedly many Pell rows, then `2√2` has a trit `1` arbitrarily far out, and… |
 | [`Phase71Pell.recurrence_of_fold`](../NormalityChecker/Phase71Pell.lean#L787) [GF-571](results.md#gf-571) | **Recurrence corollary, folded event.** |
 | [`Phase71Pell.recurrence_of_rect`](../NormalityChecker/Phase71Pell.lean#L796) [GF-571](results.md#gf-571) | **Recurrence corollary, rectangle event.** |
+
+### Phase72Mixture
+
+[`NormalityChecker/Phase72Mixture.lean`](../NormalityChecker/Phase72Mixture.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase72Mixture.halfL1_add_le`](../NormalityChecker/Phase72Mixture.lean#L51) |  |
+| [`Phase72Mixture.halfL1_scale`](../NormalityChecker/Phase72Mixture.lean#L57) |  |
+| [`Phase72Mixture.event_le_halfL1`](../NormalityChecker/Phase72Mixture.lean#L62) | Every event tests a zero-total vector with loss at most its half-L¹ norm. |
+| [`Phase72Mixture.halfL1_eq_event`](../NormalityChecker/Phase72Mixture.lean#L74) | If the signs are known, one event computes the full norm. |
+| [`Phase72Mixture.sum_centered`](../NormalityChecker/Phase72Mixture.lean#L101) |  |
+| [`Phase72Mixture.sum_shiftAvg`](../NormalityChecker/Phase72Mixture.lean#L108) |  |
+| [`Phase72Mixture.centered_conv`](../NormalityChecker/Phase72Mixture.lean#L124) |  |
+| [`Phase72Mixture.abs_shiftAvg_le`](../NormalityChecker/Phase72Mixture.lean#L130) |  |
+| [`Phase72Mixture.halfL1_shiftAvg_le`](../NormalityChecker/Phase72Mixture.lean#L136) |  |
+| [`Phase72Mixture.tv_conv_le`](../NormalityChecker/Phase72Mixture.lean#L142) [CC-67](results.md#cc-67) |  |
+| [`Phase72Mixture.shiftAvg_le`](../NormalityChecker/Phase72Mixture.lean#L148) | Supremum contraction in pointwise form, applicable to masses or centered errors. |
+| [`Phase72Mixture.abs_centered_conv_le`](../NormalityChecker/Phase72Mixture.lean#L155) |  |
+| [`Phase72Mixture.kept_nonneg`](../NormalityChecker/Phase72Mixture.lean#L164) |  |
+| [`Phase72Mixture.sum_kept`](../NormalityChecker/Phase72Mixture.lean#L167) |  |
+| [`Phase72Mixture.sum_partialError`](../NormalityChecker/Phase72Mixture.lean#L174) |  |
+| [`Phase72Mixture.centered_mixture`](../NormalityChecker/Phase72Mixture.lean#L188) |  |
+| [`Phase72Mixture.tv_mixture_le`](../NormalityChecker/Phase72Mixture.lean#L200) [CC-67](results.md#cc-67) | Jointly evaluate the zero- and one-arrival errors. |
+| [`Phase72Mixture.partial_le_tv_mixture_add`](../NormalityChecker/Phase72Mixture.lean#L209) [CC-67](results.md#cc-67) | The symmetric estimate bounds the error of the same partial sweep from below. |
+| [`Phase72Mixture.mixture_mass_le`](../NormalityChecker/Phase72Mixture.lean#L227) | Pointwise cap, useful when testing the signs of a centered sweep. |
+| [`Phase72Mixture.event_lower`](../NormalityChecker/Phase72Mixture.lean#L234) [CC-67](results.md#cc-67) | An event lower bound using only the retained, uncentered mass. |
+| [`Phase72Mixture.jumpError_eq`](../NormalityChecker/Phase72Mixture.lean#L247) |  |
+| [`Phase72Mixture.halfL1_jumpError_le`](../NormalityChecker/Phase72Mixture.lean#L251) |  |
+| [`Phase72Mixture.tv_mixture_le_submass`](../NormalityChecker/Phase72Mixture.lean#L270) [CC-67](results.md#cc-67) | Sweep only certified first-jump submasses a. |
+| [`Phase72Mixture.event_lower_submass`](../NormalityChecker/Phase72Mixture.lean#L305) | The same lower masses may be used directly in the event bound. |
+| [`Phase72Mixture.shiftAvg_atoms`](../NormalityChecker/Phase72Mixture.lean#L326) |  |
+| [`Phase72Mixture.box_partial_eq`](../NormalityChecker/Phase72Mixture.lean#L351) | When the no-jump contribution covers the reference on A and the entire one-jump contribution is small enough off A, no sorting of endpoints is needed. |
+| [`Phase72Mixture.gridNorm_eq`](../NormalityChecker/Phase72Mixture.lean#L384) |  |
+| [`Phase72Mixture.gridNorm_segments`](../NormalityChecker/Phase72Mixture.lean#L398) [CC-67](results.md#cc-67) | Group equal-height cells by any finite segment labels. |
+| [`Phase72Mixture.gridNorm_positive`](../NormalityChecker/Phase72Mixture.lean#L412) | With reference equal to the total mass, positive excess alone gives the same answer. |
+| [`Phase72Mixture.gridNorm_mass`](../NormalityChecker/Phase72Mixture.lean#L437) |  |
+| [`Phase72Mixture.grid_conv_height`](../NormalityChecker/Phase72Mixture.lean#L442) | In density units, convolution translates the height table cyclically. |
+| [`Phase72Mixture.grid_mixture_le`](../NormalityChecker/Phase72Mixture.lean#L449) [CC-67](results.md#cc-67) | A cyclic step-function bound in the units of a cell sweep. |
+| [`Phase72Mixture.grid_event_lower`](../NormalityChecker/Phase72Mixture.lean#L455) |  |
+
+### Phase72Parity
+
+[`NormalityChecker/Phase72Parity.lean`](../NormalityChecker/Phase72Parity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase72Parity.parity_eq`](../NormalityChecker/Phase72Parity.lean#L28) |  |
+| [`Phase72Parity.parity_odd_iff`](../NormalityChecker/Phase72Parity.lean#L43) |  |
+| [`Phase72Parity.parity_even_iff`](../NormalityChecker/Phase72Parity.lean#L52) |  |
+| [`Phase72Parity.odd_of_two`](../NormalityChecker/Phase72Parity.lean#L56) |  |
+| [`Phase72Parity.even_of_zero`](../NormalityChecker/Phase72Parity.lean#L59) |  |
+| [`Phase72Parity.frac_ne_half`](../NormalityChecker/Phase72Parity.lean#L62) |  |
+| [`Phase72Parity.no_positive_tail`](../NormalityChecker/Phase72Parity.lean#L72) | A bounded excess over the midpoint cannot keep growing by a factor of three. |
+| [`Phase72Parity.two_of_odd`](../NormalityChecker/Phase72Parity.lean#L86) | An odd floor of an irrational number doubled forces a 2 somewhere in the tail. |
+| [`Phase72Parity.zero_of_even`](../NormalityChecker/Phase72Parity.lean#L99) | An even floor forces a 0 somewhere in the tail, including for rational inputs. |
+| [`Phase72Parity.odd_iff_two`](../NormalityChecker/Phase72Parity.lean#L111) |  |
+| [`Phase72Parity.even_iff_zero`](../NormalityChecker/Phase72Parity.lean#L120) |  |
+| [`Phase72Parity.floor_step`](../NormalityChecker/Phase72Parity.lean#L129) |  |
+| [`Phase72Parity.flip_iff`](../NormalityChecker/Phase72Parity.lean#L134) |  |
+| [`Phase72Parity.middle_of_both`](../NormalityChecker/Phase72Parity.lean#L139) |  |
+| [`Phase72Parity.middle_iff_outer`](../NormalityChecker/Phase72Parity.lean#L154) [GF-576](results.md#gf-576) | The reverse direction is the Phase 71 count transfer from GF-569. |
+| [`Phase72Parity.floor_window`](../NormalityChecker/Phase72Parity.lean#L164) | A distance of less than one unit in the numerator cannot change the floor when the rational numerator has nonzero residue. |
+| [`Phase72Parity.no_boundary`](../NormalityChecker/Phase72Parity.lean#L184) | Nondivisibility at every ternary cut, including the next trit. |
+| [`Phase72Parity.earlier_trit`](../NormalityChecker/Phase72Parity.lean#L188) [GF-576](results.md#gf-576) |  |
+| [`Phase72Parity.earlier_floor`](../NormalityChecker/Phase72Parity.lean#L195) [GF-576](results.md#gf-576) | At every earlier cut the ordinary doubled floor is exactly the integer part of the scaled rational, and the residue lies strictly between 0 and 1. |
+| [`Phase72Parity.jj_from_three`](../NormalityChecker/Phase72Parity.lean#L222) | Offset three is available from row three on. |
+| [`Phase72Parity.entry_rows`](../NormalityChecker/Phase72Parity.lean#L227) |  |
+| [`Phase72Parity.cut_ge`](../NormalityChecker/Phase72Parity.lean#L238) |  |
+| [`Phase72Parity.scale_bound`](../NormalityChecker/Phase72Parity.lean#L243) |  |
+| [`Phase72Parity.phase_eq_fract`](../NormalityChecker/Phase72Parity.lean#L251) |  |
+| [`Phase72Parity.earlier_phase`](../NormalityChecker/Phase72Parity.lean#L259) | The integer lift is even after multiplication by two. |
+| [`Phase72Parity.sin_near_half_turn`](../NormalityChecker/Phase72Parity.lean#L284) |  |
+| [`Phase72Parity.sin_pi_div_27_lt`](../NormalityChecker/Phase72Parity.lean#L293) |  |
+| [`Phase72Parity.signed_sine`](../NormalityChecker/Phase72Parity.lean#L299) | The sign on the left comes from the doubled floor, not the Pell norm. |
+| [`Phase72Parity.signed_quadratic_iff`](../NormalityChecker/Phase72Parity.lean#L318) | Factorization of the quadratic majorant in the signed sine. |
+| [`Phase72Parity.row_bound`](../NormalityChecker/Phase72Parity.lean#L337) |  |
+| [`Phase72Parity.im_one`](../NormalityChecker/Phase72Parity.lean#L352) |  |
+| [`Phase72Parity.re_two`](../NormalityChecker/Phase72Parity.lean#L357) |  |
+| [`Phase72Parity.moment_linear`](../NormalityChecker/Phase72Parity.lean#L362) |  |
+| [`Phase72Parity.common_sign_bound`](../NormalityChecker/Phase72Parity.lean#L371) | If all sampled floors have the same sign `σ = (-1)^F`, the corresponding linear functional of the two moments is at least three. |
+| [`Phase72Parity.odd_of_plus`](../NormalityChecker/Phase72Parity.lean#L385) | The plus sign excludes a uniformly even set of doubled floors. |
+| [`Phase72Parity.even_of_minus`](../NormalityChecker/Phase72Parity.lean#L395) | The minus sign excludes a uniformly odd set of doubled floors. |
+| [`Phase72Parity.Late.mono`](../NormalityChecker/Phase72Parity.lean#L408) |  |
+| [`Phase72Parity.late_iff_single`](../NormalityChecker/Phase72Parity.lean#L416) [GF-576](results.md#gf-576) | For the dispatch quantifiers there is no minimum length. |
+| [`Phase72Parity.late_parity`](../NormalityChecker/Phase72Parity.lean#L439) |  |
+| [`Phase72Parity.two_of_plus`](../NormalityChecker/Phase72Parity.lean#L451) [GF-576](results.md#gf-576) | A1 with the plus sign alone gives infinitely many 2s in ternary √2. |
+| [`Phase72Parity.zero_of_minus`](../NormalityChecker/Phase72Parity.lean#L457) [GF-576](results.md#gf-576) | A1 with the minus sign alone gives infinitely many 0s in ternary √2. |
+| [`Phase72Parity.middle_of_separate`](../NormalityChecker/Phase72Parity.lean#L463) [GF-576](results.md#gf-576) | Two possibly different families suffice for the middle digit of 2√2. |
+| [`Phase72Parity.recurrence_of_joint`](../NormalityChecker/Phase72Parity.lean#L470) | The common absolute-value test delivers all three recurrence conclusions. |
+| [`Phase72Parity.recurrence_of_small_moments`](../NormalityChecker/Phase72Parity.lean#L481) | The two uniform norm bounds at the stated threshold imply the joint test. |
+| [`Phase72Parity.row_four`](../NormalityChecker/Phase72Parity.lean#L496) [GF-576](results.md#gf-576) | Row four has phase 1/4. |
+| [`Phase72Parity.row_six`](../NormalityChecker/Phase72Parity.lean#L516) [GF-576](results.md#gf-576) | Row six passes the plus test, but the immediate next digit of √2 is 1. |
+
+### Phase72Sine
+
+[`NormalityChecker/Phase72Sine.lean`](../NormalityChecker/Phase72Sine.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase72Sine.r_sq`](../NormalityChecker/Phase72Sine.lean#L48) |  |
+| [`Phase72Sine.r_pos`](../NormalityChecker/Phase72Sine.lean#L51) |  |
+| [`Phase72Sine.r_eq_inv`](../NormalityChecker/Phase72Sine.lean#L53) |  |
+| [`Phase72Sine.K_pos`](../NormalityChecker/Phase72Sine.lean#L62) |  |
+| [`Phase72Sine.cubic_identity`](../NormalityChecker/Phase72Sine.lean#L68) | Triple-angle summation identity: for `w_{j+1} = 3 w_j - 4 w_j^3`, `Σ w_j (w_j - 1/√2)^2 = Σ w_j + (w_u - w_v)/4 - √2 Σ w_j^2`. |
+| [`Phase72Sine.potential_telescope`](../NormalityChecker/Phase72Sine.lean#L82) | Telescoping of a potential with `3 P_j ≤ c_j + P_{j+1}`. |
+| [`Phase72Sine.core_bound`](../NormalityChecker/Phase72Sine.lean#L93) | The abstract signed estimate with exact endpoint losses. |
+| [`Phase72Sine.Cnt_range`](../NormalityChecker/Phase72Sine.lean#L157) |  |
+| [`Phase72Sine.Cnt_cast`](../NormalityChecker/Phase72Sine.lean#L162) |  |
+| [`Phase72Sine.sn_eq_frac`](../NormalityChecker/Phase72Sine.lean#L167) |  |
+| [`Phase72Sine.sn_succ`](../NormalityChecker/Phase72Sine.lean#L175) |  |
+| [`Phase72Sine.sn_ge`](../NormalityChecker/Phase72Sine.lean#L180) |  |
+| [`Phase72Sine.sn_le`](../NormalityChecker/Phase72Sine.lean#L181) |  |
+| [`Phase72Sine.E_eq`](../NormalityChecker/Phase72Sine.lean#L183) |  |
+| [`Phase72Sine.E_div_sqrt`](../NormalityChecker/Phase72Sine.lean#L191) |  |
+| [`Phase72Sine.E_nonneg`](../NormalityChecker/Phase72Sine.lean#L195) |  |
+| [`Phase72Sine.P2_nonneg`](../NormalityChecker/Phase72Sine.lean#L198) |  |
+| [`Phase72Sine.P0_nonneg`](../NormalityChecker/Phase72Sine.lean#L199) |  |
+| [`Phase72Sine.P2_le_half`](../NormalityChecker/Phase72Sine.lean#L201) |  |
+| [`Phase72Sine.P0_le_half`](../NormalityChecker/Phase72Sine.lean#L206) |  |
+| [`Phase72Sine.neg_sn_le`](../NormalityChecker/Phase72Sine.lean#L212) | Lipschitz charge for `d = 2`: `-s_j ≤ 2π max(t_j - 1/2, 0)`. |
+| [`Phase72Sine.sn_le_P0`](../NormalityChecker/Phase72Sine.lean#L232) | Lipschitz charge for `d = 0`: `s_j ≤ 2π max(1/2 - t_j, 0)`. |
+| [`Phase72Sine.max_step`](../NormalityChecker/Phase72Sine.lean#L253) |  |
+| [`Phase72Sine.P2_step`](../NormalityChecker/Phase72Sine.lean#L260) | One-step potential inequality for `d = 2`: `3 P2_j ≤ [d_{j+1} = 2] + P2_{j+1}`. |
+| [`Phase72Sine.P0_step`](../NormalityChecker/Phase72Sine.lean#L273) | One-step potential inequality for `d = 0`: `3 P0_j ≤ [d_{j+1} = 0] + P0_{j+1}`. |
+| [`Phase72Sine.sine_block_two_endpoint`](../NormalityChecker/Phase72Sine.lean#L288) [GF-577](results.md#gf-577) | (B) for `d = 2` (`σ = +1`) with exact endpoint loss `P2 v - P2 u`. |
+| [`Phase72Sine.sine_block_zero_endpoint`](../NormalityChecker/Phase72Sine.lean#L297) [GF-577](results.md#gf-577) | (B) for `d = 0` (`σ = -1`) with exact endpoint loss `P0 v - P0 u`. |
+| [`Phase72Sine.sine_block_two`](../NormalityChecker/Phase72Sine.lean#L309) |  |
+| [`Phase72Sine.sine_block_zero`](../NormalityChecker/Phase72Sine.lean#L318) |  |
+| [`Phase72Sine.sine_block`](../NormalityChecker/Phase72Sine.lean#L329) [GF-577](results.md#gf-577) | **(B)**, uniform in the sign: for `d ∈ {0, 2}` and `σ = d - 1`, `E_I/√2 - σ S_I - σ (s_u - s_v)/4 ≤ π (1 + 1/√2)^2 (C_d(I) + 1/2)`. |
+| [`Phase72Sine.Cnt_le_of_absent`](../NormalityChecker/Phase72Sine.lean#L343) |  |
+| [`Phase72Sine.recurs_of_unbounded`](../NormalityChecker/Phase72Sine.lean#L357) [GF-577](results.md#gf-577) | If the signed deficit `E_N/√2 - σ S_N` on `[0, N)` is unbounded above, the digit `d` occurs in infinitely many positions. |
+| [`Phase72Sine.recurs_of_ratio`](../NormalityChecker/Phase72Sine.lean#L381) | Relative form: if `E_N → ∞` and `σ S_N ≤ (1/√2 - ε) E_N` for infinitely many `N`, then `d` recurs. |
+| [`Phase72Sine.both_recur_of_ratio`](../NormalityChecker/Phase72Sine.lean#L402) | Both outer trits recur when `\|S_N\| ≤ (1/√2 - ε) E_N` along a cofinal set and `E_N → ∞`. |
+| [`Phase72Sine.abs_ed_le`](../NormalityChecker/Phase72Sine.lean#L426) |  |
+| [`Phase72Sine.one_sub_cos_ge`](../NormalityChecker/Phase72Sine.lean#L428) |  |
+| [`Phase72Sine.E_term_eq`](../NormalityChecker/Phase72Sine.lean#L447) |  |
+| [`Phase72Sine.E_term_ge`](../NormalityChecker/Phase72Sine.lean#L454) |  |
+| [`Phase72Sine.ed_succ`](../NormalityChecker/Phase72Sine.lean#L457) |  |
+| [`Phase72Sine.ed_eq_zero_of_small`](../NormalityChecker/Phase72Sine.lean#L469) |  |
+| [`Phase72Sine.E_mono`](../NormalityChecker/Phase72Sine.lean#L485) |  |
+| [`Phase72Sine.E_split`](../NormalityChecker/Phase72Sine.lean#L492) |  |
+| [`Phase72Sine.eventually_small_of_bounded`](../NormalityChecker/Phase72Sine.lean#L503) |  |
+| [`Phase72Sine.E_tendsto_of_irrational`](../NormalityChecker/Phase72Sine.lean#L527) [GF-577](results.md#gf-577) | For irrational `x`, `E_N = Σ_{j<N} (1 - cos(4π 3^j x)) → ∞`. |
+| [`Phase72Sine.recurs_of_ratio_irrational`](../NormalityChecker/Phase72Sine.lean#L545) [GF-577](results.md#gf-577) | Relative criterion for irrational `x`, with no growth hypothesis. |
+| [`Phase72Sine.both_recur_of_ratio_irrational`](../NormalityChecker/Phase72Sine.lean#L552) | Both outer trits of an irrational `x` recur if `\|S_N\| ≤ (1/√2 - ε) E_N` cofinally. |
+| [`Phase72Sine.pow3_mod8`](../NormalityChecker/Phase72Sine.lean#L559) |  |
+| [`Phase72Sine.eighth_frac`](../NormalityChecker/Phase72Sine.lean#L564) |  |
+| [`Phase72Sine.sn_eighth`](../NormalityChecker/Phase72Sine.lean#L572) |  |
+| [`Phase72Sine.trit_eighth`](../NormalityChecker/Phase72Sine.lean#L583) |  |
+| [`Phase72Sine.eighth_exact`](../NormalityChecker/Phase72Sine.lean#L594) | At `x = 1/8` the signed sine is constantly `1/√2`, no digit `2` occurs, and the left side of (B) for `d = 2` vanishes identically on every block. |
+| [`Phase72Sine.coefficient_sharp`](../NormalityChecker/Phase72Sine.lean#L610) [GF-577](results.md#gf-577) | The coefficient `1/√2` of `E` in (B) cannot be enlarged, even allowing any constant in place of `K` and any bounded endpoint cost. |
 
 ### PositivePowerRadix
 

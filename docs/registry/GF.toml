@@ -8888,3 +8888,45 @@ scope = "Every occupied nearest-integer correction contributes to exactly one of
 proof = ["notes/phase71/Euler/README.md"]
 computation = ["notes/phase71/Euler/euler.py", "notes/phase71/Euler/independent.py"]
 related = ["GF-566", "GF-501"]
+
+[[result]]
+id = "GF-576"
+title = "Separate signs for the outer trits on earlier Pell rows"
+topic = "classical"
+status = "lean"
+statement = "For p+q√2=(1+√2)ˡ at l ≥ 3 let j = ⌊log₃(pq)⌋ and a = {3ʲ⁻³p/q}. Average exp(2πiha) over nonempty row intervals to get Mₕ. If 7 Im M₁ + 4 Re M₂ < 3 on arbitrarily late intervals, then 2 recurs in ternary √2. With −7 in place of 7 the conclusion is recurrence of 0."
+scope = "The exact floor reader covers every cut from zero through j on rows l ≥ 2. Each late signed test permits singleton intervals. Neither sign estimate is proved."
+lean = ["NormalityChecker.Phase72Parity.earlier_floor", "NormalityChecker.Phase72Parity.earlier_trit", "NormalityChecker.Phase72Parity.middle_iff_outer", "NormalityChecker.Phase72Parity.late_iff_single", "NormalityChecker.Phase72Parity.two_of_plus", "NormalityChecker.Phase72Parity.zero_of_minus", "NormalityChecker.Phase72Parity.middle_of_separate", "NormalityChecker.Phase72Parity.row_four", "NormalityChecker.Phase72Parity.row_six"]
+proof = ["notes/phase72/Quadratic.md"]
+related = ["GF-571", "GF-569"]
+
+[[result]]
+id = "GF-577"
+title = "A signed sine estimate on every ternary block"
+topic = "classical"
+status = "lean"
+statement = "For real x and 0 ≤ u ≤ v write sᵢ = sin(2π3ⁱx), S = ∑ sᵢ and E = 2∑ sᵢ² over u ≤ i < v. For σ = ±1 let C count trits 1+σ at places u+1 through v. Then E/√2 − σS − σ(sᵤ−sᵥ)/4 ≤ π(1+1/√2)²(C+1/2)."
+scope = "The leading energy coefficient is sharp for general real inputs. For irrational x the prefix energy diverges. A strict lower-limit margin for the signed ratio would imply recurrence."
+lean = ["NormalityChecker.Phase72Sine.sine_block", "NormalityChecker.Phase72Sine.sine_block_two_endpoint", "NormalityChecker.Phase72Sine.sine_block_zero_endpoint", "NormalityChecker.Phase72Sine.E_tendsto_of_irrational", "NormalityChecker.Phase72Sine.recurs_of_unbounded", "NormalityChecker.Phase72Sine.recurs_of_ratio_irrational", "NormalityChecker.Phase72Sine.coefficient_sharp"]
+proof = ["notes/phase72/Quadratic.md"]
+related = ["GF-569", "GF-570"]
+
+[[result]]
+id = "GF-578"
+title = "A fourth-root remainder for quadratic sine sums"
+topic = "classical"
+status = "paper"
+statement = "For any irrational real quadratic integer and either sign in GF-577, take the first N places. The lower limit of (σS − E/√2 + 9C)/N¹ᐟ⁴ is at least √2/150."
+scope = "A second parity extraction controls long constant stretches. The bound improves to 8¹ᐟ⁴/150 when the fractional part of σx has nonnegative linear coefficient in its monic quadratic. An upper estimate on the signed difference remains open."
+proof = ["notes/phase72/Defect.md"]
+related = ["GF-577", "GF-570"]
+
+[[result]]
+id = "GF-579"
+title = "Two translated tests with the original six Pell harmonics"
+topic = "classical"
+status = "paper"
+statement = "On the GF-571 rows put a = {3ʲp/q}, v = a on even rows and v = {1/2−a} on odd rows. If the six absolute means of exp(2πihv), h = 1 through 6, are all below 1/(13+4√3) on arbitrarily late row intervals, then both outer trits recur in √2."
+scope = "This improves the earlier sufficient threshold 1/49 for the same phases. The separate scalar tests may use different intervals. Their hypotheses remain open."
+proof = ["notes/phase72/Quadratic.md"]
+related = ["GF-571", "GF-576"]

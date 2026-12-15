@@ -2766,3 +2766,57 @@ lean_declarations = []
 missing_infinite_deductions = ["Digit limits precede all parameter limits. At equality there is no single limiting total variation. The bounded window is for k ≥ j. At each fixed k, detection is delayed by more than any fixed power of log j in additional bits, using the external logarithmic forms bound."]
 external_analytic_dependencies = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
 remaining_obligations = ["Formalize the written deduction and its inputs."]
+
+[[result]]
+id = "GF-576"
+headline_statement = "For p+q√2=(1+√2)ˡ at l ≥ 3 let j = ⌊log₃(pq)⌋ and a = {3ʲ⁻³p/q}. Average exp(2πiha) over nonempty row intervals to get Mₕ. If 7 Im M₁ + 4 Re M₂ < 3 on arbitrarily late intervals, then 2 recurs in ternary √2. With −7 in place of 7 the conclusion is recurrence of 0."
+coverage_status = "complete"
+lean_declarations = ["NormalityChecker.Phase72Parity.earlier_floor", "NormalityChecker.Phase72Parity.earlier_trit", "NormalityChecker.Phase72Parity.middle_iff_outer", "NormalityChecker.Phase72Parity.late_iff_single", "NormalityChecker.Phase72Parity.two_of_plus", "NormalityChecker.Phase72Parity.zero_of_minus", "NormalityChecker.Phase72Parity.middle_of_separate", "NormalityChecker.Phase72Parity.row_four", "NormalityChecker.Phase72Parity.row_six"]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-577"
+headline_statement = "For real x and 0 ≤ u ≤ v write sᵢ = sin(2π3ⁱx), S = ∑ sᵢ and E = 2∑ sᵢ² over u ≤ i < v. For σ = ±1 let C count trits 1+σ at places u+1 through v. Then E/√2 − σS − σ(sᵤ−sᵥ)/4 ≤ π(1+1/√2)²(C+1/2)."
+coverage_status = "complete"
+lean_declarations = ["NormalityChecker.Phase72Sine.sine_block", "NormalityChecker.Phase72Sine.sine_block_two_endpoint", "NormalityChecker.Phase72Sine.sine_block_zero_endpoint", "NormalityChecker.Phase72Sine.E_tendsto_of_irrational", "NormalityChecker.Phase72Sine.recurs_of_unbounded", "NormalityChecker.Phase72Sine.recurs_of_ratio_irrational", "NormalityChecker.Phase72Sine.coefficient_sharp"]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "GF-578"
+headline_statement = "For any irrational real quadratic integer and either sign in GF-577, take the first N places. The lower limit of (σS − E/√2 + 9C)/N¹ᐟ⁴ is at least √2/150."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["A second parity extraction controls long constant stretches. The bound improves to 8¹ᐟ⁴/150 when the fractional part of σx has nonnegative linear coefficient in its monic quadratic. An upper estimate on the signed difference remains open."]
+external_analytic_dependencies = []
+remaining_obligations = ["Formalize the written deduction and its inputs."]
+
+[[result]]
+id = "GF-579"
+headline_statement = "On the GF-571 rows put a = {3ʲp/q}, v = a on even rows and v = {1/2−a} on odd rows. If the six absolute means of exp(2πihv), h = 1 through 6, are all below 1/(13+4√3) on arbitrarily late row intervals, then both outer trits recur in √2."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["This improves the earlier sufficient threshold 1/49 for the same phases. The separate scalar tests may use different intervals. Their hypotheses remain open."]
+external_analytic_dependencies = []
+remaining_obligations = ["Formalize the written deduction and its inputs."]
+
+[[result]]
+id = "CC-67"
+headline_statement = "On a finite additive group take laws P, J, R, uniform law U and nonnegative weights a+b+c = 1. Set Q = P ∗ J and M = aP+bQ+c(Q ∗ R). Then TV(M,U) differs from half the ℓ¹ norm of a(P−U)+b(Q−U) by at most c TV(Q,U)."
+coverage_status = "complete"
+lean_declarations = ["NormalityChecker.Phase72Mixture.tv_conv_le", "NormalityChecker.Phase72Mixture.tv_mixture_le", "NormalityChecker.Phase72Mixture.partial_le_tv_mixture_add", "NormalityChecker.Phase72Mixture.event_lower", "NormalityChecker.Phase72Mixture.tv_mixture_le_submass", "NormalityChecker.Phase72Mixture.gridNorm_segments", "NormalityChecker.Phase72Mixture.grid_mixture_le"]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "CC-68"
+headline_statement = "Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first overlapping binary word lengths at which the limiting total variation from uniform exceeds 10%, 25%, 50%, 70% and 80% are 158, 159, 160, 161 and 163 respectively."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["The variation lies between 0.79642700 and 0.79840387 at length 162 and exceeds 0.82042 at 163. Word frequencies use all starts and take the digit limit before varying length. No sampling rate follows."]
+external_analytic_dependencies = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61"]
+remaining_obligations = ["Formalize the written deduction and its inputs."]

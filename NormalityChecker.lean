@@ -230,3 +230,6 @@ public import NormalityChecker.Phase70Odd
 public import NormalityChecker.Phase71Pell
 public import NormalityChecker.Phase71Blocks
 public import NormalityChecker.Phase71Averages
+public import NormalityChecker.Phase72Parity
+public import NormalityChecker.Phase72Sine
+public import NormalityChecker.Phase72Mixture

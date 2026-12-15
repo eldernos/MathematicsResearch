@@ -1295,3 +1295,26 @@ scope = "Digit limits precede all parameter limits. At equality there is no sing
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
 proof = ["notes/phase71/Words.md", "notes/phase71/Rates.md"]
 related = ["CC-55", "CC-61", "CC-64"]
+
+[[result]]
+id = "CC-67"
+title = "Total variation after one and several independent jumps"
+topic = "classical"
+status = "lean"
+statement = "On a finite additive group take laws P, J, R, uniform law U and nonnegative weights a+b+c = 1. Set Q = P ∗ J and M = aP+bQ+c(Q ∗ R). Then TV(M,U) differs from half the ℓ¹ norm of a(P−U)+b(Q−U) by at most c TV(Q,U)."
+scope = "The finite result also controls retained submasses and cyclic sums. Arithmetic transfer and the numerical specialization in CC-68 require separate arguments."
+lean = ["NormalityChecker.Phase72Mixture.tv_conv_le", "NormalityChecker.Phase72Mixture.tv_mixture_le", "NormalityChecker.Phase72Mixture.partial_le_tv_mixture_add", "NormalityChecker.Phase72Mixture.event_lower", "NormalityChecker.Phase72Mixture.tv_mixture_le_submass", "NormalityChecker.Phase72Mixture.gridNorm_segments", "NormalityChecker.Phase72Mixture.grid_mixture_le"]
+proof = ["notes/phase72/Mixture.md"]
+related = ["CC-63", "CC-66"]
+
+[[result]]
+id = "CC-68"
+title = "Five first crossings for a translated Lambert sum"
+topic = "classical"
+status = "paper"
+statement = "Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first overlapping binary word lengths at which the limiting total variation from uniform exceeds 10%, 25%, 50%, 70% and 80% are 158, 159, 160, 161 and 163 respectively."
+scope = "The variation lies between 0.79642700 and 0.79840387 at length 162 and exceeds 0.82042 at 163. Word frequencies use all starts and take the digit limit before varying length. No sampling rate follows."
+inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61"]
+proof = ["notes/phase72/Crossing.md"]
+computation = ["notes/phase72/crossing.py"]
+related = ["CC-66", "CC-67", "CC-61"]

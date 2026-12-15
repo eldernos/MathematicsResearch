@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 771
+total = 777
 count_representation_synthesis = 182
-count_transfer_tool = 158
+count_transfer_tool = 160
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 254
+count_target_constant = 258
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3871,3 +3871,33 @@ reason = "Polynomial decay averaged over consecutive translation exponents."
 id = "CC-66"
 category = "target_constant"
 reason = "The word length at which rationally shifted Lambert laws depart from uniformity."
+
+[[entry]]
+id = "GF-576"
+category = "target_constant"
+reason = "Separate signs for the outer trits on earlier Pell rows."
+
+[[entry]]
+id = "GF-577"
+category = "transfer_tool"
+reason = "A signed sine estimate on every ternary block."
+
+[[entry]]
+id = "GF-578"
+category = "target_constant"
+reason = "A fourth-root remainder for quadratic sine sums."
+
+[[entry]]
+id = "GF-579"
+category = "target_constant"
+reason = "Two translated tests with the original six Pell harmonics."
+
+[[entry]]
+id = "CC-67"
+category = "transfer_tool"
+reason = "Total variation after one and several independent jumps."
+
+[[entry]]
+id = "CC-68"
+category = "target_constant"
+reason = "Five first crossings for a translated Lambert sum."

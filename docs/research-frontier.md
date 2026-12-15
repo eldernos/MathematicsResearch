@@ -1,5 +1,9 @@
 # Research frontier
 
+**Phase 72.** A [pair of signed tests](../notes/phase72/Quadratic.md) separates 0 from 2 in ternary √2. The [fourth-root remainder](../notes/phase72/Defect.md) uses two parity extractions from a single quadratic equation. The missing arithmetic is an upper bound on the signed difference at arbitrarily large cuts. No specified trit is settled.
+
+For the [translated Lambert example](../notes/phase72/Crossing.md), limiting variation crosses 70% at 161 bits and 80% at 163. A [finite convolution bound](../notes/phase72/Mixture.md) controls every larger arrival count through the one-arrival law. The arithmetic identification uses Stefan Ringer’s external preprint. No rate in the number of observed digits follows.
+
 **Phase 71, ternary line.** [Integer Pell readers](../notes/phase71/Pell/README.md) and [disjoint block scores](../notes/phase71/Blocks.md) now apply directly to 2√2. The [projected laws](../notes/phase71/Projection.md) have full dimension away from the unique correcting coefficient. [Separation](../notes/phase71/Pell/Separation.md) excludes linear-length coincidences, but neither result forces the required signed return. [Euler’s two counts](../notes/phase71/Euler/README.md) improve together. The benchmark for each named trit remains open.
 
 **Phase 71, Lambert line.** [Effective rates](../notes/phase71/Rates.md) describe how translated limiting laws change with the denominator. [Word lengths](../notes/phase71/Words.md) distinguish a bounded transition window for stretch at least the shift exponent from a much later transition for fixed stretch. An exact fixed-stretch threshold and finite observation rates remain open.
