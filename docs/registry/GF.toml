@@ -8830,3 +8830,61 @@ scope = "Paper proof. The earlier interval certificate strengthens the lower lim
 proof = ["notes/phase70/Quadratic.md"]
 computation = ["notes/phase70/check.py"]
 related = ["GF-496", "GF-565", "GF-567", "GF-568", "GF-569"]
+
+[[result]]
+id = "GF-571"
+title = "An exact ternary reader on the doubled Pell rows"
+topic = "classical"
+status = "lean"
+statement = "Let p+q√2=(1+√2)ˡ, P=pq, j=⌊log₃P⌋ and t=3ʲ. For every l ≥ 2 the fractional trit at place j+1 of 2√2 equals ⌊3r/P⌋ with r the least residue of t(p²+2q²) modulo P. The folded inequality ‖2tp/q‖ + |t/P − 1/2| < 1/6 suffices for a middle trit."
+scope = "The reader value differs from the true trit at the first row. Unboundedly many hits would imply recurrence of both outer trits of √2. The unboundedness hypothesis remains open."
+lean = ["NormalityChecker.Phase71Pell.pell_trit_reader", "NormalityChecker.Phase71Pell.pell_trit_one_iff_mid", "NormalityChecker.Phase71Pell.pell_sqrt_reader", "NormalityChecker.Phase71Pell.pell_trit_one_of_fold", "NormalityChecker.Phase71Pell.row_one_exception", "NormalityChecker.Phase71Pell.recurrence_of_fold", "NormalityChecker.Phase71Pell.recurrence_of_rect"]
+proof = ["notes/phase71/Pell/README.md"]
+computation = ["notes/phase71/Pell/check.py"]
+related = ["GF-502", "GF-569", "GF-570"]
+
+[[result]]
+id = "GF-572"
+title = "Optimal disjoint cosine drops on initialized Pell blocks"
+topic = "classical"
+status = "lean"
+statement = "Over ordered disjoint half-open intervals, the sum of the positive parts of J(a)−J(b)−1/2 has an exact two-state maximum. Its change is bounded by the sum of absolute increment errors. On the initialized Pell path the maximum is bounded by the true count of middle trits of 2√2 through the corresponding cut plus the accumulated summable budget."
+scope = "Ties and adjacent intervals are allowed. Unbounded optimum or arbitrarily late drops beyond the budget imply recurrence of 1 in 2√2 and both outer trits in √2. The hypotheses remain open."
+lean = ["NormalityChecker.Phase71Blocks.rows_count", "NormalityChecker.Phase71Blocks.late_block", "NormalityChecker.Phase71Blocks.optimum_isGreatest", "NormalityChecker.Phase71Blocks.optimum_stable", "NormalityChecker.Phase71Blocks.rowError_tail", "NormalityChecker.Phase71Blocks.pell_of_growth", "NormalityChecker.Phase71Blocks.pell_of_drops", "NormalityChecker.Phase71Blocks.pell_of_margin"]
+proof = ["notes/phase71/Blocks.md"]
+computation = ["notes/phase71/packing.py"]
+related = ["GF-569", "GF-571"]
+
+[[result]]
+id = "GF-573"
+title = "Full-dimensional limiting distributions off the Pell correction"
+topic = "classical"
+status = "paper"
+statement = "At the rows of GF-571 put a = {tp/q}, τ = t/P and ε = (−1)ˡ. For each real c ≠ 1/2 every weak limit of {a−cετ} over growing consecutive row blocks vanishes on every Borel set of Hausdorff dimension below one. One may condition on parity and any fixed scale interval of positive limiting mass."
+scope = "Almost every point under such a limiting measure is absolutely normal. The finite residues can all be rational. The coefficient that cancels the rotation and recovers the target orbit is exactly the excluded coefficient."
+inputs = ["Birkhoff pointwise ergodic theorem and bounded martingale convergence"]
+proof = ["notes/phase71/Projection.md"]
+related = ["GF-571", "GF-197"]
+
+[[result]]
+id = "GF-574"
+title = "Multiplicative separation and short repetitions on Pell rows"
+topic = "classical"
+status = "paper"
+statement = "Use a, τ, ε and P as in GF-573. Fix a finite prime set containing 3 and let b* be the absolute value stripped of those prime factors, with 0* = 1. For fixed C,δ > 0, on every sufficiently late row, integers |b|,|c| ≤ P^C with ba+cτ nonintegral satisfy (b*)(c*) ‖ba+cτ‖ > P raised to −δ. Blocks of the three expansions of a, τ and {2a−ετ} at distinct coordinate and offset pairs through Cj can match or complement for only o(j) digits."
+scope = "C is the constant exponent in the coefficient bound. The onset is ineffective. The proof allows independent coefficients on repeated copies of one coordinate, which is essential for overlapping periods."
+inputs = ["Schlickewei’s p-adic Subspace Theorem in Bilu, Theorem 2.3", "Corvaja and Zannier, Proposition 2, (2.8) for the order step"]
+proof = ["notes/phase71/Pell/Separation.md", "notes/phase71/Pell/Controls.md"]
+computation = ["notes/phase71/Pell/check.py"]
+related = ["GF-571", "GF-573"]
+
+[[result]]
+id = "GF-575"
+title = "An unweighted count for Euler’s middle trits and their doubles"
+topic = "classical"
+status = "paper"
+statement = "Let C(z,N) count ternary ones among the first N fractional places. For z equal to e or e/2, C(z,N)+C(2z,N) > log₂ N for every integer N ≥ 1 except N = 2, where equality holds."
+scope = "Every occupied nearest-integer correction contributes to exactly one of the two counts. The argument uses the initialized Padé rows. It does not choose an individual digit."
+proof = ["notes/phase71/Euler/README.md"]
+computation = ["notes/phase71/Euler/euler.py", "notes/phase71/Euler/independent.py"]
+related = ["GF-566", "GF-501"]

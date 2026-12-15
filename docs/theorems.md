@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 4245 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 4371 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1354 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1480 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -6429,6 +6429,146 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase70Pairs.golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L801) [GF-567](results.md#gf-567) |  |
 | [`Phase70Pairs.two_sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L807) [GF-567](results.md#gf-567) |  |
 | [`Phase70Pairs.two_golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L813) [GF-567](results.md#gf-567) |  |
+
+### Phase71Blocks
+
+[`NormalityChecker/Phase71Blocks.lean`](../NormalityChecker/Phase71Blocks.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase71Blocks.R_shift`](../NormalityChecker/Phase71Blocks.lean#L23) |  |
+| [`Phase71Blocks.C_shift`](../NormalityChecker/Phase71Blocks.lean#L33) |  |
+| [`Phase71Blocks.C_mono`](../NormalityChecker/Phase71Blocks.lean#L45) |  |
+| [`Phase71Blocks.late_block`](../NormalityChecker/Phase71Blocks.lean#L52) [GF-572](results.md#gf-572) | The loss is one half per block, irrespective of the prefix preceding it. |
+| [`Phase71Blocks.Packed.extend`](../NormalityChecker/Phase71Blocks.lean#L74) |  |
+| [`Phase71Blocks.optimum_mono`](../NormalityChecker/Phase71Blocks.lean#L91) |  |
+| [`Phase71Blocks.open_mono`](../NormalityChecker/Phase71Blocks.lean#L94) |  |
+| [`Phase71Blocks.start_le_open`](../NormalityChecker/Phase71Blocks.lean#L97) |  |
+| [`Phase71Blocks.optimum_step`](../NormalityChecker/Phase71Blocks.lean#L102) |  |
+| [`Phase71Blocks.Packed.bound`](../NormalityChecker/Phase71Blocks.lean#L113) |  |
+| [`Phase71Blocks.Packed.le_optimum`](../NormalityChecker/Phase71Blocks.lean#L120) |  |
+| [`Phase71Blocks.dp_attained`](../NormalityChecker/Phase71Blocks.lean#L124) |  |
+| [`Phase71Blocks.optimum_isGreatest`](../NormalityChecker/Phase71Blocks.lean#L147) [GF-572](results.md#gf-572) | Exact optimum, including a witness for attainment. |
+| [`Phase71Blocks.IncrementBound.symm`](../NormalityChecker/Phase71Blocks.lean#L161) |  |
+| [`Phase71Blocks.IncrementBound.nonneg`](../NormalityChecker/Phase71Blocks.lean#L166) |  |
+| [`Phase71Blocks.IncrementBound.interval`](../NormalityChecker/Phase71Blocks.lean#L170) | Summing the increment errors only over the chosen interval. |
+| [`Phase71Blocks.IncrementBound.optimum_le`](../NormalityChecker/Phase71Blocks.lean#L181) |  |
+| [`Phase71Blocks.optimum_stable`](../NormalityChecker/Phase71Blocks.lean#L199) [GF-572](results.md#gf-572) | The optimum is 1-Lipschitz in the sum of absolute increment errors. |
+| [`Phase71Blocks.optimum_stable_summable`](../NormalityChecker/Phase71Blocks.lean#L204) |  |
+| [`Phase71Blocks.pointwise_insufficient`](../NormalityChecker/Phase71Blocks.lean#L210) | A bounded perturbation of the partial sums can change the optimum without bound. |
+| [`Phase71Blocks.optimum_true`](../NormalityChecker/Phase71Blocks.lean#L236) | Counts before the first cut are excluded, even if the rows start late. |
+| [`Phase71Blocks.Packed.count`](../NormalityChecker/Phase71Blocks.lean#L249) | Finite certificate for any packing of rows, with a single error budget. |
+| [`Phase71Blocks.count_bounded_of_not_recurs`](../NormalityChecker/Phase71Blocks.lean#L257) |  |
+| [`Phase71Blocks.Recurs.count_large`](../NormalityChecker/Phase71Blocks.lean#L267) |  |
+| [`Phase71Blocks.recurs_outer`](../NormalityChecker/Phase71Blocks.lean#L281) | Recurrence in the doubled orbit implies recurrence of both outer trits. |
+| [`Phase71Blocks.recurs_of_packing`](../NormalityChecker/Phase71Blocks.lean#L297) | Unbounded total excess on disjoint intervals forces arbitrarily late 1s. |
+| [`Phase71Blocks.recurs_of_optimum`](../NormalityChecker/Phase71Blocks.lean#L308) |  |
+| [`Phase71Blocks.trit_of_drop`](../NormalityChecker/Phase71Blocks.lean#L317) | A particular certified decline locates a true trit inside that block. |
+| [`Phase71Blocks.recurs_of_drops`](../NormalityChecker/Phase71Blocks.lean#L337) | A separate late-block test. |
+| [`Phase71Blocks.P_succ`](../NormalityChecker/Phase71Blocks.lean#L359) |  |
+| [`Phase71Blocks.Q_succ`](../NormalityChecker/Phase71Blocks.lean#L360) |  |
+| [`Phase71Blocks.pell_bounds`](../NormalityChecker/Phase71Blocks.lean#L362) |  |
+| [`Phase71Blocks.pell_norm`](../NormalityChecker/Phase71Blocks.lean#L367) |  |
+| [`Phase71Blocks.raw_step`](../NormalityChecker/Phase71Blocks.lean#L380) |  |
+| [`Phase71Blocks.buffer_mono`](../NormalityChecker/Phase71Blocks.lean#L396) |  |
+| [`Phase71Blocks.buffer_step`](../NormalityChecker/Phase71Blocks.lean#L401) |  |
+| [`Phase71Blocks.buffer_le_raw`](../NormalityChecker/Phase71Blocks.lean#L408) |  |
+| [`Phase71Blocks.cut_step`](../NormalityChecker/Phase71Blocks.lean#L417) |  |
+| [`Phase71Blocks.cut_mono`](../NormalityChecker/Phase71Blocks.lean#L425) |  |
+| [`Phase71Blocks.cut_cofinal`](../NormalityChecker/Phase71Blocks.lean#L427) |  |
+| [`Phase71Blocks.cut_bound`](../NormalityChecker/Phase71Blocks.lean#L439) |  |
+| [`Phase71Blocks.approx_error`](../NormalityChecker/Phase71Blocks.lean#L451) |  |
+| [`Phase71Blocks.R_interval_error`](../NormalityChecker/Phase71Blocks.lean#L471) | Termwise geometric comparison, retaining the exact lower and upper endpoints. |
+| [`Phase71Blocks.rowError_summable`](../NormalityChecker/Phase71Blocks.lean#L495) |  |
+| [`Phase71Blocks.rowError_tail`](../NormalityChecker/Phase71Blocks.lean#L500) [GF-572](results.md#gf-572) | Elementary explicit bound for the tail cost, uniform in the right endpoint. |
+| [`Phase71Blocks.rows_bound`](../NormalityChecker/Phase71Blocks.lean#L517) | Appendix C with m = 2 and ℓ = i + 8. |
+| [`Phase71Blocks.rows_count`](../NormalityChecker/Phase71Blocks.lean#L540) [GF-572](results.md#gf-572) |  |
+| [`Phase71Blocks.pell_of_growth`](../NormalityChecker/Phase71Blocks.lean#L547) [GF-572](results.md#gf-572) | Conditional fixed-number consequence. |
+| [`Phase71Blocks.pell_of_drops`](../NormalityChecker/Phase71Blocks.lean#L553) [GF-572](results.md#gf-572) | Alternative sufficient condition, using the actual interval cost only. |
+| [`Phase71Blocks.pell_of_margin`](../NormalityChecker/Phase71Blocks.lean#L564) [GF-572](results.md#gf-572) | Any fixed positive margin suffices on arbitrarily late rows. |
+
+### Phase71Pell
+
+[`NormalityChecker/Phase71Pell.lean`](../NormalityChecker/Phase71Pell.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase71Pell.eps_cases`](../NormalityChecker/Phase71Pell.lean#L60) |  |
+| [`Phase71Pell.eps_sq`](../NormalityChecker/Phase71Pell.lean#L62) |  |
+| [`Phase71Pell.bigA_sq`](../NormalityChecker/Phase71Pell.lean#L66) | `A² = 8P² + 1`. |
+| [`Phase71Pell.bigA_coprime`](../NormalityChecker/Phase71Pell.lean#L74) | `gcd(A, P) = 1`. |
+| [`Phase71Pell.bigA_ge`](../NormalityChecker/Phase71Pell.lean#L80) |  |
+| [`Phase71Pell.res_modEq`](../NormalityChecker/Phase71Pell.lean#L87) | Integer-only form of the residue: `tA ≡ 2ap − εt (mod P)` with `a = tp mod q`. |
+| [`Phase71Pell.res_modEq_q`](../NormalityChecker/Phase71Pell.lean#L98) | CRT component: `tA ≡ εt (mod q)`. |
+| [`Phase71Pell.res_modEq_p`](../NormalityChecker/Phase71Pell.lean#L105) | CRT component: `tA ≡ −εt (mod p)`. |
+| [`Phase71Pell.key_real`](../NormalityChecker/Phase71Pell.lean#L115) | Pure real core: if `a² = 8P² + 1`, `P ≤ a` and `0 < t ≤ P`, then `3ta − 1 < 3P · t · 2s < 3ta` for `s = √2`. |
+| [`Phase71Pell.floor_reader`](../NormalityChecker/Phase71Pell.lean#L134) | Floor reader: if `3M − 1 < 3Py < 3M` and `P ∤ 3(M mod P)`, then `⌊3{y}⌋ = ⌊3(M mod P)/P⌋`. |
+| [`Phase71Pell.key_bounds`](../NormalityChecker/Phase71Pell.lean#L175) | The two-sided bound `3tA − 1 < 3P · 2t√2 < 3tA` for genuine integers. |
+| [`Phase71Pell.not_dvd_res`](../NormalityChecker/Phase71Pell.lean#L189) | The boundary hypothesis `P ∤ 3t` transfers to the residue: `P ∤ 3r`. |
+| [`Phase71Pell.fract_reader_res`](../NormalityChecker/Phase71Pell.lean#L201) | **Exact reader, residue form.** If `P ∤ 3r` then `⌊3{2t√2}⌋ = ⌊3r/P⌋`. |
+| [`Phase71Pell.fract_reader`](../NormalityChecker/Phase71Pell.lean#L216) | **Exact reader.** For `p² − 2q² = ±1`, `t ≤ pq` and `pq ∤ 3t`: `⌊3{2t√2}⌋ = ⌊3 (tA mod pq) / pq⌋`. |
+| [`Phase71Pell.trit_eq_fract`](../NormalityChecker/Phase71Pell.lean#L220) |  |
+| [`Phase71Pell.trit_reader`](../NormalityChecker/Phase71Pell.lean#L226) | **Exact trit equality** at `t = 3^j`: if `3^j ≤ pq` and `pq ∤ 3^{j+1}`, the actual trit `d_{j+1}(2√2)` equals `⌊3 (3^j A mod pq) / pq⌋`. |
+| [`Phase71Pell.not_dvd_of_mid`](../NormalityChecker/Phase71Pell.lean#L235) |  |
+| [`Phase71Pell.reader_eq_one`](../NormalityChecker/Phase71Pell.lean#L244) |  |
+| [`Phase71Pell.trit_one_of_mid`](../NormalityChecker/Phase71Pell.lean#L250) | **Middle third, no boundary hypothesis.** `P < 3r < 2P` forces the trit `1`. |
+| [`Phase71Pell.trit_one_iff_mid`](../NormalityChecker/Phase71Pell.lean#L257) | Under the boundary hypothesis the middle-third test is exact. |
+| [`Phase71Pell.fract_tA`](../NormalityChecker/Phase71Pell.lean#L282) | `{tA/P} = r/P`. |
+| [`Phase71Pell.phase_identity`](../NormalityChecker/Phase71Pell.lean#L288) | The exact identity `tA/P = 2tp/q − εt/P`, written with `a = {tp/q}`. |
+| [`Phase71Pell.phase_eq`](../NormalityChecker/Phase71Pell.lean#L300) | **Phase form.** `{2a − ετ} = r/P` where `a = {tp/q}` and `τ = t/(pq)`. |
+| [`Phase71Pell.mid_iff_real`](../NormalityChecker/Phase71Pell.lean#L305) |  |
+| [`Phase71Pell.trit_one_iff_phase`](../NormalityChecker/Phase71Pell.lean#L323) | **Exact trit equality, phase form.** Under the boundary hypothesis, `d_{j+1}(2√2) = 1 ↔ {2a − ετ} ∈ (1/3, 2/3)` with `a = {3^j p/q}` and `τ = 3^j/(pq)`. |
+| [`Phase71Pell.fold_core`](../NormalityChecker/Phase71Pell.lean#L335) | Real core of the folded condition: for `σ = ±1`, `\|e\| + \|τ − 1/2\| < 1/6` puts `n + e − στ` strictly inside the middle third modulo one. |
+| [`Phase71Pell.mid_of_fold`](../NormalityChecker/Phase71Pell.lean#L359) | **Folded implication.** With `a = {tp/q}` and `τ = t/(pq)`, `‖2a‖ + \|τ − 1/2\| < 1/6` gives `P < 3r < 2P`, for either norm sign. |
+| [`Phase71Pell.trit_one_of_fold`](../NormalityChecker/Phase71Pell.lean#L375) | The folded condition forces the trit `1` (no boundary hypothesis needed). |
+| [`Phase71Pell.fold_of_wide`](../NormalityChecker/Phase71Pell.lean#L381) | The second event implies the folded one: `‖2a‖ ≤ 2‖a‖`. |
+| [`Phase71Pell.wide_of_rect`](../NormalityChecker/Phase71Pell.lean#L393) | The rectangle implies the second event. |
+| [`Phase71Pell.floor_three_pow_mul`](../NormalityChecker/Phase71Pell.lean#L400) |  |
+| [`Phase71Pell.trit_eq_sqrt`](../NormalityChecker/Phase71Pell.lean#L411) | The actual trit by integer square roots: `d_{j+1}(2√2) = ⌊√(8·9^{j+1})⌋ − 3⌊√(8·9^j)⌋`. |
+| [`Phase71Pell.trit_eq_sqrt_mod`](../NormalityChecker/Phase71Pell.lean#L417) | `d_{j+1}(2√2) = ⌊√(8·(3^{j+1})²)⌋ mod 3` (the `isqrt` reader of the handoff script). |
+| [`Phase71Pell.pp_zero`](../NormalityChecker/Phase71Pell.lean#L444) |  |
+| [`Phase71Pell.qq_zero`](../NormalityChecker/Phase71Pell.lean#L445) |  |
+| [`Phase71Pell.pp_succ`](../NormalityChecker/Phase71Pell.lean#L446) |  |
+| [`Phase71Pell.qq_succ`](../NormalityChecker/Phase71Pell.lean#L447) |  |
+| [`Phase71Pell.pell_norm`](../NormalityChecker/Phase71Pell.lean#L450) | `p_ℓ² − 2q_ℓ² = (−1)^ℓ`. |
+| [`Phase71Pell.pell_isNorm`](../NormalityChecker/Phase71Pell.lean#L458) |  |
+| [`Phase71Pell.eps_pell`](../NormalityChecker/Phase71Pell.lean#L465) |  |
+| [`Phase71Pell.pell_real`](../NormalityChecker/Phase71Pell.lean#L468) | The rows are the genuine powers: `p_ℓ + q_ℓ√2 = (1 + √2)^ℓ`. |
+| [`Phase71Pell.pell_add`](../NormalityChecker/Phase71Pell.lean#L478) | Addition formula. |
+| [`Phase71Pell.pell_double`](../NormalityChecker/Phase71Pell.lean#L487) | The doubled index: `A = p_{2ℓ}` and `2P = q_{2ℓ}`. |
+| [`Phase71Pell.pp_eq_qq_add`](../NormalityChecker/Phase71Pell.lean#L493) | `p_{ℓ+1} = q_{ℓ+1} + q_ℓ`. |
+| [`Phase71Pell.one_le_pp`](../NormalityChecker/Phase71Pell.lean#L496) |  |
+| [`Phase71Pell.one_le_qq`](../NormalityChecker/Phase71Pell.lean#L501) |  |
+| [`Phase71Pell.bounds_two`](../NormalityChecker/Phase71Pell.lean#L507) |  |
+| [`Phase71Pell.PP_pos`](../NormalityChecker/Phase71Pell.lean#L514) |  |
+| [`Phase71Pell.PP_succ_gt`](../NormalityChecker/Phase71Pell.lean#L518) | `P_{ℓ+1} > 3 P_ℓ`. |
+| [`Phase71Pell.tt_le`](../NormalityChecker/Phase71Pell.lean#L524) |  |
+| [`Phase71Pell.PP_lt_three_tt`](../NormalityChecker/Phase71Pell.lean#L527) |  |
+| [`Phase71Pell.jj_succ`](../NormalityChecker/Phase71Pell.lean#L534) | The cuts increase strictly: `j_ℓ + 1 ≤ j_{ℓ+1}` for `ℓ ≥ 1`. |
+| [`Phase71Pell.jj_ge`](../NormalityChecker/Phase71Pell.lean#L542) |  |
+| [`Phase71Pell.not_dvd_pow_three`](../NormalityChecker/Phase71Pell.lean#L550) | A product of two coprime-by-norm factors, both at least two, is never a power of three. |
+| [`Phase71Pell.pell_not_dvd`](../NormalityChecker/Phase71Pell.lean#L577) | **Boundary hypothesis discharged** on every row `ℓ ≥ 2`. |
+| [`Phase71Pell.wide_of_rect_row`](../NormalityChecker/Phase71Pell.lean#L602) |  |
+| [`Phase71Pell.fold_of_wide_row`](../NormalityChecker/Phase71Pell.lean#L603) |  |
+| [`Phase71Pell.mid_of_fold_row`](../NormalityChecker/Phase71Pell.lean#L605) |  |
+| [`Phase71Pell.pell_trit_reader`](../NormalityChecker/Phase71Pell.lean#L610) [GF-571](results.md#gf-571) | **Exact trit equality on the actual rows.** For `ℓ ≥ 2`, `d_{j_ℓ+1}(2√2) = ⌊3 r_ℓ / P_ℓ⌋`. |
+| [`Phase71Pell.pell_trit_one_iff_mid`](../NormalityChecker/Phase71Pell.lean#L615) [GF-571](results.md#gf-571) | For `ℓ ≥ 2`: `d_{j_ℓ+1}(2√2) = 1 ↔ P_ℓ < 3 r_ℓ < 2 P_ℓ`. |
+| [`Phase71Pell.pell_trit_one_iff_phase`](../NormalityChecker/Phase71Pell.lean#L620) | For `ℓ ≥ 2`: `d_{j_ℓ+1}(2√2) = 1 ↔ {2a_ℓ − (−1)^ℓ τ_ℓ} ∈ (1/3, 2/3)`. |
+| [`Phase71Pell.pell_sqrt_reader`](../NormalityChecker/Phase71Pell.lean#L632) [GF-571](results.md#gf-571) | Integer-only exact reader on the rows: `⌊√(8(3t_ℓ)²)⌋ mod 3 = ⌊3 r_ℓ / P_ℓ⌋` for `ℓ ≥ 2`. |
+| [`Phase71Pell.pell_trit_one_of_mid`](../NormalityChecker/Phase71Pell.lean#L641) | On any row `ℓ ≥ 1` the exact middle-third event forces the trit `1`. |
+| [`Phase71Pell.pell_trit_one_of_fold`](../NormalityChecker/Phase71Pell.lean#L647) [GF-571](results.md#gf-571) | **Folded implication on the actual rows** (`ℓ ≥ 1`). |
+| [`Phase71Pell.jj_one`](../NormalityChecker/Phase71Pell.lean#L653) |  |
+| [`Phase71Pell.jj_two`](../NormalityChecker/Phase71Pell.lean#L658) |  |
+| [`Phase71Pell.row_one_exception`](../NormalityChecker/Phase71Pell.lean#L665) [GF-571](results.md#gf-571) | At `ℓ = 1` the rational reader gives `0` while the true trit is `2`; both differ from `1`. |
+| [`Phase71Pell.row_two_witness`](../NormalityChecker/Phase71Pell.lean#L679) | Non-vacuity: row `ℓ = 2` (`p = 3`, `q = 2`, `t = 3`) satisfies the folded event and the middle-third event, and `d_2(2√2) = 1`. |
+| [`Phase71Pell.C_mono`](../NormalityChecker/Phase71Pell.lean#L704) |  |
+| [`Phase71Pell.C_succ_of`](../NormalityChecker/Phase71Pell.lean#L708) |  |
+| [`Phase71Pell.recurrent_iff_unbounded`](../NormalityChecker/Phase71Pell.lean#L715) | Recurrence of a digit is unboundedness of its count. |
+| [`Phase71Pell.outer_recurrence_of_middle`](../NormalityChecker/Phase71Pell.lean#L745) | **Transfer (GF-569, `trit_one_double_count`).** Recurrence of the middle trit of `2√2` gives recurrence of both outer trits `0` and `2` of `√2`. |
+| [`Phase71Pell.recurrence_of_rows`](../NormalityChecker/Phase71Pell.lean#L765) | Row events at unboundedly many rows give arbitrarily late middle trits of `2√2`. |
+| [`Phase71Pell.recurrence_of_mid`](../NormalityChecker/Phase71Pell.lean#L779) | **Recurrence corollary, exact event.** If the exact middle-third event holds on unboundedly many Pell rows, then `2√2` has a trit `1` arbitrarily far out, and… |
+| [`Phase71Pell.recurrence_of_fold`](../NormalityChecker/Phase71Pell.lean#L787) [GF-571](results.md#gf-571) | **Recurrence corollary, folded event.** |
+| [`Phase71Pell.recurrence_of_rect`](../NormalityChecker/Phase71Pell.lean#L796) [GF-571](results.md#gf-571) | **Recurrence corollary, rectangle event.** |
 
 ### PositivePowerRadix
 

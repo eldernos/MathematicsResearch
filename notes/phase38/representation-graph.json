@@ -10732,6 +10732,28 @@
       "witness_or_bound": "Signed anchors F(±1) = ±18 across all odd moduli coprime to 10 (four surviving classes mod lcm(1, …, 64)); 19/7 = 38/14 non-injectivity witness at ℓ = 7 and conditional Ω(√k) multiple blowup (`scripts/phase65_w2_ex_e1e2_astra.py`, `scripts/phase65_w1_e2_euler_lags_opus.py`).",
       "bypass_conditions": "For decimal c = 1, supply a variable-lag Jacobi/reciprocity argument valid for 10^r − 1 (replacing Phase 64's fixed-multiplier 9·10^n Jacobi test); for non-unit primes in B3, restrict to distinct reduced fractions or prove an upper valuation bound on v_ℓ(Q_k).",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "BA-308",
+      "kind": "barrier",
+      "label": "Separate Pell scale and residue marginals cannot force a middle trit",
+      "registry_ids": [
+        "GF-571",
+        "GF-574"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01"
+      ],
+      "atlas_id": "BA-308",
+      "category": "information_limitation",
+      "target_property": "Recurring ordinary ternary ones of 2√2 and the two outer trits of √2.",
+      "statement": "Keeping the true scales, one can assign a uniform residue marginal even within each parity and avoid the middle test. A separate construction respects consecutive circle updates after changing the initial point.",
+      "witness_or_bound": "Use the uniform logarithm of 3τ and split the two inverse images of doubling by the row modulo four.",
+      "bypass_conditions": "Exploit the joint distribution on the initialized grid, or a signed inequality that the model cannot satisfy.",
+      "evidence_level": "Paper proof"
     }
   ],
   "edges": [

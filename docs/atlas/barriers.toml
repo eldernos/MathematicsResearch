@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 65"
+status_as_of = "Phase 71"
 category_count = 5
-record_count = 307
+record_count = 308
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4946,3 +4946,19 @@ bypass_conditions = "For decimal c = 1, supply a variable-lag Jacobi/reciprocity
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof only; the surrounding B1/B2 exclusions and decimal 418/5 transfer are kernel-verified in Phase65EulerVariableLags.lean)"
 sources = ["notes/phase65/w1-e2-euler-lags-astra.md","notes/phase65/w2-ex-e1e2-astra.md","notes/phase65/r2-ex-e1e2-review-neon.md"]
+
+[[barrier]]
+id = "BA-308"
+name = "Separate Pell scale and residue marginals cannot force a middle trit"
+category = "information_limitation"
+registry_ids = ["GF-571", "GF-574"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01"]
+target_property = "Recurring ordinary ternary ones of 2√2 and the two outer trits of √2."
+blocked_mechanism = "Inferring visits to the folded middle region from the distribution of each coordinate separately."
+statement = "Keeping the true scales, one can assign a uniform residue marginal even within each parity and avoid the middle test. A separate construction respects consecutive circle updates after changing the initial point."
+witness_or_bound = "Use the uniform logarithm of 3τ and split the two inverse images of doubling by the row modulo four."
+bypass_conditions = "Exploit the joint distribution on the initialized grid, or a signed inequality that the model cannot satisfy."
+evidence_level = "Paper proof"
+lean_scope = "The actual reader is formalized in Phase71Pell. The counterexamples are on paper."
+sources = ["notes/phase71/Pell/Controls.md", "notes/phase71/Pell/check.py"]

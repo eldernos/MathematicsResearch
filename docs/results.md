@@ -707,6 +707,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-568](#gf-568) | Odd carries force outer ternary digits at every cut | Lean |  |
 | [GF-569](#gf-569) | Cosine drift and the exact transfer under doubling | Lean |  |
 | [GF-570](#gf-570) | A signed square-root test from two quadratic carries | Written proof |  |
+| [GF-571](#gf-571) | An exact ternary reader on the doubled Pell rows | Lean |  |
+| [GF-572](#gf-572) | Optimal disjoint cosine drops on initialized Pell blocks | Lean |  |
+| [GF-573](#gf-573) | Full-dimensional limiting distributions off the Pell correction | Written proof |  |
+| [GF-574](#gf-574) | Multiplicative separation and short repetitions on Pell rows | Written proof |  |
+| [GF-575](#gf-575) | An unweighted count for Euler’s middle trits and their doubles | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -12208,6 +12213,81 @@ For any real quadratic irrational y satisfying a monic integer quadratic, write 
 - **Proof:** [Quadratic.md](../notes/phase70/Quadratic.md)
 - **Computation:** [check.py](../notes/phase70/check.py)
 - **Related:** [GF-496](#gf-496) · [GF-565](#gf-565) · [GF-567](#gf-567) · [GF-568](#gf-568) · [GF-569](#gf-569)
+
+<a id="gf-571"></a>
+
+### GF-571 · An exact ternary reader on the doubled Pell rows
+
+**Evidence:** Lean
+
+Let p+q√2=(1+√2)ˡ, P=pq, j=⌊log₃P⌋ and t=3ʲ. For every l ≥ 2 the fractional trit at place j+1 of 2√2 equals ⌊3r/P⌋ with r the least residue of t(p²+2q²) modulo P. The folded inequality ‖2tp/q‖ + |t/P − 1/2| < 1/6 suffices for a middle trit.
+
+**Scope.** The reader value differs from the true trit at the first row. Unboundedly many hits would imply recurrence of both outer trits of √2. The unboundedness hypothesis remains open.
+
+- **Lean:** [`pell_trit_reader`](../NormalityChecker/Phase71Pell.lean#L610) · [`pell_trit_one_iff_mid`](../NormalityChecker/Phase71Pell.lean#L615) · [`pell_sqrt_reader`](../NormalityChecker/Phase71Pell.lean#L632) · [`pell_trit_one_of_fold`](../NormalityChecker/Phase71Pell.lean#L647) · [`row_one_exception`](../NormalityChecker/Phase71Pell.lean#L665) · [`recurrence_of_fold`](../NormalityChecker/Phase71Pell.lean#L787) · [`recurrence_of_rect`](../NormalityChecker/Phase71Pell.lean#L796)
+- **Fully qualified:** `NormalityChecker.Phase71Pell.pell_trit_reader`, `NormalityChecker.Phase71Pell.pell_trit_one_iff_mid`, `NormalityChecker.Phase71Pell.pell_sqrt_reader`, `NormalityChecker.Phase71Pell.pell_trit_one_of_fold`, `NormalityChecker.Phase71Pell.row_one_exception`, `NormalityChecker.Phase71Pell.recurrence_of_fold`, `NormalityChecker.Phase71Pell.recurrence_of_rect`
+- **Proof:** [README.md](../notes/phase71/Pell/README.md)
+- **Computation:** [check.py](../notes/phase71/Pell/check.py)
+- **Related:** [GF-502](#gf-502) · [GF-569](#gf-569) · [GF-570](#gf-570)
+
+<a id="gf-572"></a>
+
+### GF-572 · Optimal disjoint cosine drops on initialized Pell blocks
+
+**Evidence:** Lean
+
+Over ordered disjoint half-open intervals, the sum of the positive parts of J(a)−J(b)−1/2 has an exact two-state maximum. Its change is bounded by the sum of absolute increment errors. On the initialized Pell path the maximum is bounded by the true count of middle trits of 2√2 through the corresponding cut plus the accumulated summable budget.
+
+**Scope.** Ties and adjacent intervals are allowed. Unbounded optimum or arbitrarily late drops beyond the budget imply recurrence of 1 in 2√2 and both outer trits in √2. The hypotheses remain open.
+
+- **Lean:** [`rows_count`](../NormalityChecker/Phase71Blocks.lean#L540) · [`late_block`](../NormalityChecker/Phase71Blocks.lean#L52) · [`optimum_isGreatest`](../NormalityChecker/Phase71Blocks.lean#L147) · [`optimum_stable`](../NormalityChecker/Phase71Blocks.lean#L199) · [`rowError_tail`](../NormalityChecker/Phase71Blocks.lean#L500) · [`pell_of_growth`](../NormalityChecker/Phase71Blocks.lean#L547) · [`pell_of_drops`](../NormalityChecker/Phase71Blocks.lean#L553) · [`pell_of_margin`](../NormalityChecker/Phase71Blocks.lean#L564)
+- **Fully qualified:** `NormalityChecker.Phase71Blocks.rows_count`, `NormalityChecker.Phase71Blocks.late_block`, `NormalityChecker.Phase71Blocks.optimum_isGreatest`, `NormalityChecker.Phase71Blocks.optimum_stable`, `NormalityChecker.Phase71Blocks.rowError_tail`, `NormalityChecker.Phase71Blocks.pell_of_growth`, `NormalityChecker.Phase71Blocks.pell_of_drops`, `NormalityChecker.Phase71Blocks.pell_of_margin`
+- **Proof:** [Blocks.md](../notes/phase71/Blocks.md)
+- **Computation:** [packing.py](../notes/phase71/packing.py)
+- **Related:** [GF-569](#gf-569) · [GF-571](#gf-571)
+
+<a id="gf-573"></a>
+
+### GF-573 · Full-dimensional limiting distributions off the Pell correction
+
+**Evidence:** Written proof
+
+At the rows of GF-571 put a = {tp/q}, τ = t/P and ε = (−1)ˡ. For each real c ≠ 1/2 every weak limit of {a−cετ} over growing consecutive row blocks vanishes on every Borel set of Hausdorff dimension below one. One may condition on parity and any fixed scale interval of positive limiting mass.
+
+**Scope.** Almost every point under such a limiting measure is absolutely normal. The finite residues can all be rational. The coefficient that cancels the rotation and recovers the target orbit is exactly the excluded coefficient.
+
+- **Proof:** [Projection.md](../notes/phase71/Projection.md)
+- **External inputs:** Birkhoff pointwise ergodic theorem and bounded martingale convergence
+- **Related:** [GF-571](#gf-571) · [GF-197](#gf-197)
+
+<a id="gf-574"></a>
+
+### GF-574 · Multiplicative separation and short repetitions on Pell rows
+
+**Evidence:** Written proof
+
+Use a, τ, ε and P as in GF-573. Fix a finite prime set containing 3 and let b* be the absolute value stripped of those prime factors, with 0* = 1. For fixed C,δ > 0, on every sufficiently late row, integers |b|,|c| ≤ P^C with ba+cτ nonintegral satisfy (b*)(c*) ‖ba+cτ‖ > P raised to −δ. Blocks of the three expansions of a, τ and {2a−ετ} at distinct coordinate and offset pairs through Cj can match or complement for only o(j) digits.
+
+**Scope.** C is the constant exponent in the coefficient bound. The onset is ineffective. The proof allows independent coefficients on repeated copies of one coordinate, which is essential for overlapping periods.
+
+- **Proof:** [Separation.md](../notes/phase71/Pell/Separation.md) · [Controls.md](../notes/phase71/Pell/Controls.md)
+- **External inputs:** Schlickewei’s p-adic Subspace Theorem in Bilu, Theorem 2.3 Corvaja and Zannier, Proposition 2, (2.8) for the order step
+- **Computation:** [check.py](../notes/phase71/Pell/check.py)
+- **Related:** [GF-571](#gf-571) · [GF-573](#gf-573)
+
+<a id="gf-575"></a>
+
+### GF-575 · An unweighted count for Euler’s middle trits and their doubles
+
+**Evidence:** Written proof
+
+Let C(z,N) count ternary ones among the first N fractional places. For z equal to e or e/2, C(z,N)+C(2z,N) > log₂ N for every integer N ≥ 1 except N = 2, where equality holds.
+
+**Scope.** Every occupied nearest-integer correction contributes to exactly one of the two counts. The argument uses the initialized Padé rows. It does not choose an individual digit.
+
+- **Proof:** [README.md](../notes/phase71/Euler/README.md)
+- **Computation:** [euler.py](../notes/phase71/Euler/euler.py) · [independent.py](../notes/phase71/Euler/independent.py)
+- **Related:** [GF-566](#gf-566) · [GF-501](#gf-501)
 
 ## Counterexamples and impossibility results
 

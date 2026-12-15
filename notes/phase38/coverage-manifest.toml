@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 750
+total = 755
 count_representation_synthesis = 182
 count_transfer_tool = 158
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 233
+count_target_constant = 238
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3766,3 +3766,28 @@ reason = "Cosine drift and the exact transfer under doubling."
 id = "GF-570"
 category = "target_constant"
 reason = "A signed square-root test from two quadratic carries."
+
+[[entry]]
+id = "GF-571"
+category = "target_constant"
+reason = "An exact ternary reader on the doubled Pell rows."
+
+[[entry]]
+id = "GF-572"
+category = "target_constant"
+reason = "Optimal disjoint cosine drops on initialized Pell blocks."
+
+[[entry]]
+id = "GF-573"
+category = "target_constant"
+reason = "Full-dimensional limiting distributions off the Pell correction."
+
+[[entry]]
+id = "GF-574"
+category = "target_constant"
+reason = "Multiplicative separation and short repetitions on Pell rows."
+
+[[entry]]
+id = "GF-575"
+category = "target_constant"
+reason = "An unweighted count for Euler’s middle trits and their doubles."
