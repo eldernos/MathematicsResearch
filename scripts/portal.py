@@ -274,7 +274,11 @@ def path_link(target, frm, label=None):
 
 def nice_name(target):
     file, _, frag = target.partition("#")
-    base = pathlib.PurePosixPath(file).name
+    base = {
+        "notes/phase69/README.md": "Lambert deductions",
+        "notes/phase69/lambert/README.md": "Transfer and certificates",
+        "notes/phase69/entropy/README.md": "Entropy and prediction",
+    }.get(file, pathlib.PurePosixPath(file).name)
     if frag:
         return f"{base} § {frag.replace('-', ' ')}"
     return base
@@ -298,7 +302,7 @@ def paper_of(rid, papers):
         if rid in p.get("results", []):
             return p
     for p in current:
-        if rid[:2] in p["families"]:
+        if rid[:2] in p["families"] and ("family_last" not in p or int(rid[3:]) <= p["family_last"]):
             return p
     return None
 
@@ -918,7 +922,7 @@ def build_benchmarks_progress(c_data, f_data):
         "when the roster was fixed; counts there measure progress. For a target, a count is credited to a "
         "repository registry result when some qualifying property has evidence `lean`, `lean+paper` or `paper` "
         "(per-property labels from `radix_results` where recorded), and to external input when every qualifying "
-        "property rests on a published theorem (`external`). A property without recorded evidence is never "
+        "property rests on a named external theorem (`external`). A property without recorded evidence is never "
         "counted; the schema check rejects it.\n",
         f"| Objective | Control/reference / {len(control)} | Initially unresolved / {len(unresolved)} | "
         "Unresolved: repository registry result | Unresolved: external input |\n"
@@ -944,8 +948,14 @@ def build_benchmarks_progress(c_data, f_data):
                "| Registry entries (see the constant table) |")
     if unres_ext:
         out.append(f"| Unresolved: normality now decided in the scope radix by external input | {ids_of(unres_ext)} "
-                   "| Published theorems named in `external_sources` |")
+                   "| External theorems named in `external_sources` |")
     out.append("")
+    out.append("**Lambert credit.** Stefan Ringer’s [preprint](https://hexagonmath.org/2612.01141v1) gives "
+               "the ordinary result (BC-37) and the signed word law and nonnormality (BC-39). "
+               "The repository adds the odd-index specialization (BC-38) and the strict one-bit comparisons "
+               "for BC-38 and BC-39. Objective 2 counts BC-39 under repository deductions because of that "
+               "additional simple-normality result. The full-normality row above credits the external theorem. "
+               "All three discrepancy entries are bounds.\n")
     out.append("### Pre-program classification of the control constants\n")
     out.append("The classification that places each control constant in its cohort, from `control_provenance`. "
                "It records history, not current evidence: the last column gives the evidence label of the same "
@@ -1525,6 +1535,8 @@ def check_registry(errors, warnings):
         if sorted(nums) != list(range(1, len(nums) + 1)):
             warnings.append(f"{f}: identifiers are not consecutive: {sorted(nums)}")
     for p in papers:
+        if "family_last" in p and (type(p["family_last"]) is not int or p["family_last"] < 1):
+            errors.append(f"papers.toml: {p['number']}: family_last must be a positive integer")
         if p.get("status") not in PAPER_STATUS:
             errors.append(f"papers.toml: {p.get('number')}: status must be one of {PAPER_STATUS}")
         for x in p.get("principal", []):

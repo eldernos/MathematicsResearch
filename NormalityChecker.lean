@@ -229,3 +229,4 @@ public import NormalityChecker.Phase70Cosine
 public import NormalityChecker.Phase70Odd
 public import NormalityChecker.Phase71Pell
 public import NormalityChecker.Phase71Blocks
+public import NormalityChecker.Phase71Averages

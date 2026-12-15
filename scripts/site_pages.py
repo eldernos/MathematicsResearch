@@ -159,7 +159,7 @@ FLAGSHIPS = (
             "for the ordinary series does not reach the simple-normality threshold of <i>E</i>(4) or "
             "<i>E</i>(2).</p>")),
     dict(
-        key="lambert-words", lead=("GF-134",), ids=("GF-134", "GF-131", "GF-127", "GF-128"), lean_from="GF-131",
+        key="lambert-words", lead=("GF-134",), ids=("GF-134", "GF-131", "GF-127", "GF-128", "CC-51"), lean_from="GF-131",
         title="Word frequencies in ordinary, signed and odd-index Lambert series",
         short=("Every fixed word in every power-of-two radix has positive lower frequency in ordinary "
                "<i>E</i>(2<sup><i>k</i></sup>), signed <i>E</i><sub>+</sub>(2<sup><i>k</i></sup>) and odd-index "
@@ -179,9 +179,12 @@ FLAGSHIPS = (
             "reconstructs from published short-interval prime-progression theorems (Huxley–Iwaniec, as printed by "
             "Perelli–Pintz–Salerno) and an upper-bound sieve. The new arithmetic proof uses arbitrary fixed "
             "cofactors on a common retained prime-incidence event. Lean supplies the alignment transfer only. The "
-            "constant depends on the word, so a bound uniform in the word length is open. For binary simple nonnormality, distinguish <a href='gf-36/index.html'>ordinary stretch ≥ 3</a> and <a href='gf-209/index.html'>signed stretch ≥ 17</a>.</p>")),
+            "constant depends on the word, so a bound uniform in the word length is open. For binary simple nonnormality, distinguish <a href='gf-36/index.html'>ordinary stretch ≥ 3</a> and <a href='gf-209/index.html'>signed stretch ≥ 17</a>, the earlier unconditional thresholds.</p>"
+            "<p><strong>Subsequent result (14 December 2026).</strong> Stefan Ringer’s preprint (Hexagon 2612.01141v1, 10 December 2026) proves exact natural limiting frequencies for every binary word, an external input. "
+            f"With it, {result_link('CC-51')} and {result_link('CC-52')} give positive limiting word frequencies and a strict excess of binary zeros for five Lambert series at every fixed stretch, "
+            "so none is simply normal in any power-of-two radix. GF-134 keeps its own scope: moving-window lower bounds with the inputs cited there.</p>")),
     dict(
-        key="e4-discrepancy", lead=("GF-376",), ids=("GF-376", "GF-164", "GF-144", "GF-118"), lean_from="GF-118",
+        key="e4-discrepancy", lead=("GF-376",), ids=("GF-376", "GF-164", "GF-144", "GF-118", "CC-53"), lean_from="GF-118",
         title="Strict discrepancy for the ordinary value <i>E</i>(4)",
         short="A finite rational sweep gives upper binary discrepancy at most 0.873994035096.",
         body=lambda: (
@@ -193,7 +196,11 @@ FLAGSHIPS = (
         scope=(
             "<p>GF-376 uses a finite rational arc sweep with occupancy and carry estimates. The deduction "
             "is a paper proof. The Lean confinement lemma belongs to the earlier GF-118 argument. "
-            "Binary simple normality and full normality of <i>E</i>(4) remain open.</p>")),
+            "At its date, binary simple normality and full normality of <i>E</i>(4) were open.</p>"
+            f"<p><strong>Subsequent result (14 December 2026).</strong> With Ringer’s external word law, {result_link('CC-52')} and "
+            f"{result_link('CC-53')} show that the limiting binary discrepancy of <i>E</i>(4) exists and lies in [0.133510888463, 0.135868337935] "
+            "and that its zero frequency lies in [0.595445081682, 0.595446912457], so <i>E</i>(4) is not simply normal in base 2. "
+            "These statements do not change what GF-376 proved. They supply no convergence rate.</p>")),
     dict(
         key="cap-two", lead=("GF-152", "GF-101"), ids=("GF-152", "GF-101", "GF-126", "GF-150"), lean_from="GF-126",
         title="A computable cap-two field with a joint discrepancy rate",
@@ -324,8 +331,8 @@ FRAMEWORK_STEPS = (
 
 OBJECTIVE_GROUPS = (
     ("Establish normality", ("ST-01", "ST-05", "LS-01", "GF-101", "GF-126")),
-    ("Establish nonnormality", ("GF-44", "GF-66", "GF-116", "GF-117")),
-    ("Quantify digit distribution", ("OP-01", "GF-376", "GF-513", "GF-87", "GF-110", "GF-118", "GF-122", "GF-127", "GF-128")),
+    ("Establish nonnormality", ("GF-44", "GF-66", "GF-116", "GF-117", "CC-52")),
+    ("Quantify digit distribution", ("OP-01", "GF-376", "CC-53", "GF-513", "GF-87", "GF-110", "GF-118", "GF-122", "GF-127", "GF-128")),
     ("Establish rigorous limitations", ("AC-11", "GF-80", "GF-92", "GF-123", "GF-130")),
 )
 
@@ -500,9 +507,9 @@ def progress_page(results, base, occurrence=None):
 {site_occurrence.section_html(occurrence)}''' if occurrence else "")
     body = f"""
 <h1>Research progress</h1>
-<h2 id="later">Selected results through 11 December 2026</h2>
+<h2 id="later">Selected results through 14 December 2026</h2>
 <p><a href="../results/gf-512/index.html">Eventual binary digit counts</a> and <a href="../results/gf-513/index.html">infinitely frequent excess</a> for √2 and φ give lower bounds, not densities. For π and log 2, see the <a href="../results/gf-524/index.html">all-radix implication</a>, <a href="../verification/index.html#s">external inputs</a> and <a href="../results/gf-530/index.html">sharpness example</a>.</p>
-<h2>Historical benchmark · Phase 44</h2><p>Later results above are separate from these frozen, overlapping counts.</p>
+<h2>Current benchmark</h2><p>The original cohorts are fixed. The counts below include the Lambert results and overlap across objectives.</p>
 <p class="lede">Status as of {esc(status_as_of)}. The {gl("benchmark-constants", "benchmark", 1)} fixes {len(constants)} classical constants and {len(families)} arithmetic families, and the roster is never changed to improve the statistics.</p>
 <p>The status of a benchmark changes only when a registered result or a named published theorem establishes it, never because of a finite computation, a conditional theorem or a heuristic.</p>
 
@@ -515,12 +522,13 @@ def progress_page(results, base, occurrence=None):
 <h2 id="how">How to read the counts</h2>
 <ul>
 <li><strong>{gl("control-and-unresolved-cohorts", "Controls", 1)}.</strong> {len(control)} constants had their normality or nonnormality settled in the published literature, or can be read directly off an explicit lacunary expansion, before this project. They test the methods and do not measure progress.</li>
-<li><strong>{gl("control-and-unresolved-cohorts", "Initially unresolved targets", 1)}.</strong> {len(unresolved)} constants were open in their scope radix when the roster was fixed. Counts here measure progress. A count is credited to a repository result when a qualifying property has a Lean, Lean-supported or paper-proof label, and to external input when every qualifying property rests on a published theorem.</li>
+<li><strong>{gl("control-and-unresolved-cohorts", "Initially unresolved targets", 1)}.</strong> {len(unresolved)} constants were open in their scope radix when the roster was fixed. Counts here measure progress. A count is credited to a repository result when a qualifying property has a Lean, Lean-supported or paper-proof label, and to external input when every qualifying property rests on a named external theorem.</li>
 <li><strong>Overlap.</strong> Objective counts overlap: one constant can be nonnormal, in {gl("translation-kernel", "<i>K</i><sub><i>b</i></sub>", 1)} and simply normal at once.</li>
 </ul>
 
 <h2 id="new">New intrinsic classifications</h2>
-<p>Initially unresolved constants whose normality in the scope radix is now decided by a repository result: {len(decided)} of {len(unresolved)}. All are proofs of nonnormality, each with its exact discrepancy law.</p>
+<p>Of the {len(unresolved)} initially unresolved constants, {len(decided)} now have a proof of nonnormality in the stated radix. The three Lambert sums have strict discrepancy bounds. Their exact word probabilities do not identify an exact maximum discrepancy.</p>
+<p>Stefan Ringer’s <a href="https://hexagonmath.org/2612.01141v1">preprint</a> gives the ordinary result (BC-37) and the signed word law and nonnormality (BC-39). The <a href="../results/cc-51/index.html">odd-index specialization</a> (BC-38) and the <a href="../results/cc-52/index.html">strict one-bit comparisons</a> for BC-38 and BC-39 use that external transfer. Thus Objective 2 includes BC-39 in the repository column for its additional simple-normality result.</p>
 {roster_table(decided)}
 
 <h2 id="quantitative">Quantitative improvements</h2>
@@ -688,7 +696,7 @@ def open_page(results, base):
     body = f"""
 <h1>Open questions</h1>
 <p class="lede" id="scope">Can a bound that grows with the number of digits force a positive share of them?
-These are project targets as of 12 December 2026. The <a href="../open-problems/index.html">external problem registry</a>
+These are project targets as of 14 December 2026. The <a href="../open-problems/index.html">external problem registry</a>
 records named questions and the sources for their literature status.</p>
 
 <h2 id="constants">Classical constants</h2>
@@ -749,7 +757,13 @@ strong finite-state dimension below 1/2. A sequence of distinct such tails canno
 <p>For another distinction, {cite("GF-134")} gives positive lower word frequencies for ordinary
 <i>E</i>(2) and signed <i>E</i><sub>+</sub>(8) in every power-of-two base.
 {cite("GF-231")} excludes simple normality of the signed value in base 16.
-Binary simple normality of the ordinary value remains a separate question.</p>
+These were the project’s results at 12 December 2026. Binary simple normality of the ordinary value was then a separate question.</p>
+<p><strong>Subsequent answer (14 December 2026).</strong> {cite("CC-51")} Using Stefan Ringer’s preprint
+(Hexagon 2612.01141v1, 10 December 2026) as an external input, every finite binary word has a positive limiting frequency in the
+ordinary Erdős–Borwein sum <i>E</i>(2) and in four related Lambert sums. {cite("CC-52")} Zeros strictly outnumber ones, so
+<i>E</i>(2) and <i>E</i>(4) are not simply normal in binary or in any power-of-two base. {cite("CC-53")} Limiting discrepancies
+and the critical squarefree mean carry follow. {cite("CC-54")} Taking digit limits first and increasing the stretch next, the zero frequencies tend to 1 for the three unsigned sums and 2/3 for both signed sums. These results give no convergence rates.
+Normality of <i>E</i>(2) in a base unrelated to 2 is not decided here.</p>
 
 <h2 id="external">Externally named problems</h2>
 <p>The <a href="../open-problems/index.html">external registry</a> preserves each source, date and tracker

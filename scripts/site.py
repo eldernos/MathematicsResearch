@@ -344,7 +344,7 @@ def manuscript_page(p, by_dir, base, strict):
         "VI": "Occurrence of every word need not imply uniform frequency. The K sequel is separate.",
         "VII": "These are constructed examples. The later draft does not replace this edition.",
         "VIII": "Check the prime and independence assumptions before applying a product theorem.",
-        "IX": "A limitation on a certificate method leaves the normality question open.",
+        "IX": "Edition 1.0 shows what finite certificates cannot detect and leaves the binary normality question open at its date. Stefan Ringer’s later preprint (Hexagon 2612.01141v1, 10 December 2026) answers it. See <a href='../../results/cc-49/index.html'>the model</a>, <a href='../../results/cc-51/index.html'>the word law</a> and <a href='../../results/cc-52/index.html'>the bias</a>.",
         "X": "Realization gives a pair for each triple. An arbitrary sum need not have a discrepancy limit.",
     }
     if p["number"] in limits:

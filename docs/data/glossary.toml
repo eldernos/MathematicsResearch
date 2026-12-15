@@ -547,7 +547,7 @@ group = "digits"
 class = "terminology"
 short = "The knife-edge case of the squarefree Lambert value *E*<sup>∗</sup>(2): its mean carry κ is compared with 1/2, and which side it lies on is undecided."
 definition = "For *E*<sup>∗</sup>(2) the mean raw load is exactly 1 and the mean carry κ is compared with 1/2. GF-186 isolates the exact critical *E*<sup>∗</sup>(2) carry seam as max<sub>μ ∈ *L*</sub> μ(*A* ≡ 1, *d* ≡ 0) over the limit laws μ. Every cluster value of κ lies unconditionally in [0.007085288, 0.999946185] (GF-228), and the critical sign κ − 1/2 remains undetermined (GF-273)."
-why = "Whether κ exceeds, equals or falls below 1/2 decides the binary one-frequency of *E*<sup>∗</sup>(2): it is the last obstruction to its simple normality, and the target of the all-prefix discrepancy bounds."
+why = "For the squarefree sum *E*<sup>∗</sup>(2), κ equals the limiting binary zero frequency. It exceeds 1/2 by CC-53 using Ringer’s digit law."
 example = "With mean raw load 1 in binary, mean carry 2/5 would leave mean digit 3/5 by conservation."
 distinction = "‘Seam’ is a name for the critical comparison, not a defined object of its own. The dither barrier shows that no moment, marginal or cylinder duals alone can separate κ from 1/2 in either direction."
 related = ["dither-barrier", "packed-raw-residue", "boundary-flux-transport", "terminal-carry"]
@@ -624,7 +624,7 @@ short = "Recoding several signed units together, rather than one at a time, so t
 definition = "Source-disjoint collective recoding on smooth negative mark-one tags with common intensity λ = *v* *d*<sub>0</sub>/*k* and intersecting-pair thinning raises the certified saving beyond the separate-source budget by 450×, to more than 9.1243 × 10<sup>−26</sup> per octal digit for *E*<sub>+</sub>(8) (GF-274). The saving overcomes the pricing obstruction BA-118 but not the remaining deficit in the octal classification."
 why = "It is the first non-additive mechanism that beats the separate-source price barrier, and so shows that the obstruction is not an obstruction to the digit law itself."
 example = "Two contributions +1 and −1 in a common column can cancel together even though each costs one separately."
-distinction = "The coupled saving is far smaller than the missing margin: octal simple normality of *E*<sub>+</sub>(8) stays undecided. Individual price minimality for arbitrarily wide recodings in its congruence class is proved (BA-132)."
+distinction = "The coupled saving alone falls short of the margin required in base 8. The later strict bias theorem CC-52 rules out octal simple normality of *E*<sub>+</sub>(8). Individual price minimality for arbitrarily wide recodings in its congruence class is proved (BA-132)."
 related = ["signed-digit-pricing", "source-disjoint-matching", "boundary-flux-transport"]
 results = ["GF-252", "GF-274", "BA-118", "BA-132"]
 links = [["Coupled recoding in the Phase 42 principal results", "docs/principal-results.md"], ["Pricing proof (Wave III)", "notes/phase42/w3-cross-track-exploitation-astra.md"]]

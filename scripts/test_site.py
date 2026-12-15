@@ -475,7 +475,9 @@ class DesignSystemTests(unittest.TestCase):
         text = self.pages["results/index.html"]
         self.assertIn("0.873994035096", text)
         self.assertNotIn("0.94785", text)
-        self.assertIn("Binary simple normality and full normality of", text.replace("\n", " "))
+        self.assertIn("0.133510888463", text)
+        self.assertIn("CC-53", text)
+        self.assertIn("is not simply normal in base 2", text)
 
     def test_featured_sources_and_static_fallbacks(self):
         from site_features import FEATURES

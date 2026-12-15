@@ -77,7 +77,7 @@ def index_page(papers, base, results, figure, revision=""):
 <div class="home-list wide">
 {entry("LS-01", "When does a series give a normal number?", "For a localized logarithm, one prime outside the prime divisors of the base suffices. The support must be finite.")}
 {entry("GF-116", "How can arithmetic force a digit bias?", "In the squarefree Lambert sum at 4, collisions can force the upper frequency of binary ones below half.")}
-{entry("GF-376", "How far from uniform can the shifts be?", "For the ordinary Erdős–Borwein value E(4), upper binary discrepancy is at most 0.873994035096. The proof includes a finite rational check.")}
+{entry("CC-53", "How far from uniform can the shifts be?", "For the ordinary Erdős–Borwein value E(4), the limiting binary discrepancy lies in [0.1335, 0.1359], using Stefan Ringer’s digit law as an external input. The project’s earlier bound was at most 0.873994035096 (GF-376).")}
 {entry("AC-11", "Can an algorithm recognize normality?", "Even for programs giving the digits of transcendental numbers with limiting binary discrepancy zero or one, no algorithm always distinguishes the two.")}
 </div>
 <p class="jump"><a href="catalogue/index.html">All {len(reg):,} results</a> · <a href="declarations/index.html">Lean declarations</a> · <a href="progress/index.html">Benchmark and later work</a></p>

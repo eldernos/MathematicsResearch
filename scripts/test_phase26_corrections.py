@@ -86,7 +86,7 @@ class Phase26Stage01CorrectionsTest(unittest.TestCase):
         self.assertIn("residual", cc20["scope"])
         self.assertIn("residual", cc21["scope"])
         self.assertEqual(bc37["discrepancy_status"], "strict_upper_bound")
-        self.assertEqual(bc37["digit_frequency_status"], "nontrivial_bound")
+        self.assertEqual(bc37["digit_frequency_status"], "exact_law")
         self.assertIn("GF-127", bc37["registry_ids"])
         self.assertEqual(_load_gf()["GF-127"]["status"], "paper")
 

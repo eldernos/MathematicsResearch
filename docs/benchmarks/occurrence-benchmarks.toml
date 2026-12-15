@@ -7,7 +7,8 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 63"
+# Previous status snapshot: Phase 61.
+status_as_of = "14 December 2026 (Phase 69)"
 id_prefix = "OB"
 
 [[occurrence]]
@@ -562,20 +563,20 @@ constant = "Erdős–Borwein constant E(2)"
 bc_ids = ["BC-37"]
 bf_ids = ["BF-18"]
 eop_ids = ["EOP-06", "EOP-15"]
-registry_ids = ["GF-134"]
+registry_ids = ["GF-134", "CC-51", "CC-52"]
 radix = 2
 target_kind = "every_word"
 target = "every finite word"
 known_infinite_occurrence = "Proved"
 strongest_lower_count = "Linear: every fixed word has positive lower frequency in radix 2 (GF-134). GF-134 credits the ordinary case k = 1, which is E(2), to Mira Cult, and Lean supplies only the alignment transfer there. A separate 2026 external Lean release (Sude, v1.0.0, not rerun here) takes the two hypotheses AGP and PrimeIntervalSupply as arguments and proves that every word occurs arbitrarily late. The quantitative count of that release is in its companion paper and not in the Lean statement, and it is much weaker than linear."
 positive_lower_frequency = "Proved"
-exact_limiting_frequency = "Open"
+exact_limiting_frequency = "Proved"
 gap_bounds = "Sublinear windows: complete occurrences of every fixed word in every sufficiently late moving window of length H with N^α ≤ H ≤ N for fixed 7/12 < α ≤ 1 (GF-134), so each gap is at most a sublinear power of its position. Every word has unbounded gaps, since positive lower frequency of every word makes the expansion disjunctive and a disjunctive expansion has arbitrarily long runs of each digit."
 alignment_scope = "overlapping"
 strength_class = "repository"
-source = "GF-134 (a Lean-supported paper proof that credits Mira Cult for the ordinary case k = 1) and Captain Sude 2026, an external release not rerun here"
-evidence = "Lean-supported paper proof"
-notes = "Binary normality and the exact digit frequency of E(2) are open (EOP-06). The external release is External input, its Lean theorem is conditional on the two named hypotheses, and it is not counted as a repository result."
+source = "Ringer (2026), Hexagon 2612.01141v1, Theorem A and Corollary 3.9, with the cylinder deduction in CC-51. GF-134 supplies the separate moving-window guarantee."
+evidence = "Paper proof"
+notes = "Each fixed overlapping word has its positive limiting cylinder probability. CC-52 records the one frequency in [0.49245421, 0.49245709]. The external Lean endpoints have a separate replay. The Lean-supported moving-window argument does not prove the exact frequency."
 
 [[occurrence]]
 id = "OB-28"

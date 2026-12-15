@@ -6,7 +6,7 @@ This document explains why this repository exists, what mathematical questions a
 
 ## 1. Why This Research Exists
 
-Almost every real number is normal in every integer base (Borel, 1909), yet for virtually every classical mathematical constant — including $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, and the Erdős–Borwein constant $E$ — not even simple normality or an upper discrepancy bound $D^+ < 1$ is known in any integer base.
+Almost every real number is normal in every integer base (Borel, 1909). For individual constants such as $\ln 2$, $\pi$, $e$, $\sqrt{2}$ and $\varphi$, even simple normality is hard to establish. For the Erdős–Borwein constant, Stefan Ringer’s [December preprint](https://hexagonmath.org/2612.01141v1) gives a strict binary bias. It rules out simple normality of $E(2)$ in every power-of-two radix ([CC-51](results.md#cc-51), [CC-52](results.md#cc-52)).
 
 The core scientific purpose of this program is twofold:
 
@@ -74,7 +74,7 @@ Following the four-tier discipline established in `GF-75` ([notes/phase28/applic
 To avoid misinterpretation, the repository enforces the following hard negative boundaries:
 
 1. **Normality does NOT imply cryptographic security or PRNG quality.** Normality is an asymptotic limiting-frequency property of an infinite deterministic sequence. It guarantees neither unpredictability, nor computational indistinguishability, nor key-recovery hardness, nor safe use as a CSPRNG (for example, Champernowne's constant is normal yet trivially predictable).
-2. **Classical normality remains OPEN.** Nothing in this repository proves normality, simple normality, or $D^+ < 1$ for $\ln 2$, $\pi$, $e$, $\sqrt{2}$, $\varphi$, $\zeta(3)$, $E(2)$, $E_{\mathrm{odd}}(2)$, or $E_+(2)$ in any integer base.
+2. **Classical digit questions.** The normality questions for $\ln 2$, $\pi$, $e$, $\sqrt{2}$ and $\varphi$ in integer bases remain open. The ordinary, odd-index and plus-denominator Lambert sums at parameter 2 each have positive limiting frequencies for all binary words, an excess of zeros and a strict upper discrepancy bound. See [CC-51](results.md#cc-51), [CC-52](results.md#cc-52) and [GF-134](results.md#gf-134) for their distinct hypotheses and credit.
 3. **Finite computations never establish asymptotic properties.** Every `[finite]` or `[bench]` output certifies only the explicitly named finite prefix or finite parameter set. As [docs/benchmarks/diagnostic-corpus.md](benchmarks/diagnostic-corpus.md) illustrates, a finite prefix can pass standard statistical tests while converging to $D_N \to 1$, and a genuinely normal sequence can fail a finite chi-square test.
 4. **Cross-model AI review is NOT independent human peer review.** Automated and cross-provider AI reviews catch real mathematical and coding defects, but they do not replace human specialist refereeing or formal historical priority verification.
 

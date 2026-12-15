@@ -122,6 +122,6 @@ modules = [
   "NumeratorEscape", "AggregateGaps", "DyadicEscape", "FirstFrequency", "FixedGap", "GrowingLags", "SparseTransitions",
   "TrigonometricMoments", "ChebyshevModels", "BBPShadow", "BBPDenominator", "GoldenOrbit", "GoldenDigits",
   "Phase70Pairs", "Phase70Cosine", "Phase70Odd",
-  "Phase71Pell", "Phase71Blocks",
+  "Phase71Averages", "Phase71Pell", "Phase71Blocks",
   "GoldenCongruence", "FactorialNumerators", "ClassicalDigitBounds", "GlobalArithmeticBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds", "Phase54ArithmeticCertificates", "Phase55ClassicalRecurrence", "Phase56Quadratic2320", "Phase56ClassicalRecurrence", "Phase57QuadraticFamily", "Phase57TernaryCarry", "Phase58AllRadixQuadratic", "Phase58SaturationEndpoint", "Phase59NonMonicQuadratic", "Phase59AbcRadicals", "Phase60AllRadixDiscrepancy", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase63QuadraticOvershoot", "Phase64DecimalEuler", "Phase64MonicQuadraticAndWindows", "Phase65DecimalEulerEffective", "Phase65HigherDegreeCarry", "Phase65EulerVariableLags", "Phase65JointDigits",
 ]

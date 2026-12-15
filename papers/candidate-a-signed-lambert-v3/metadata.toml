@@ -1,0 +1,80 @@
+id = "candidate-a-signed-lambert"
+title = "Digit Asymmetry and Simple Nonnormality in Signed Lambert Series"
+short_title = "Signed Lambert digit asymmetry"
+version = "3.0"
+status = "unreleased candidate"
+date = 2026-12-14
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+contact = "https://github.com/eldernos/MathematicsResearch/issues"
+license = "proposed CC-BY-4.0, pending owner decision"
+msc_primary = "11K16"
+msc_secondary = ["11A63", "11N37", "60G55", "11J72"]
+keywords = ["Lambert series", "Erdős–Borwein constant", "simple nonnormality", "binary digit frequencies", "signed carries", "discrepancy", "Poisson point process", "Lean 4"]
+# Lambert deductions in the accompanying CC registry.
+lambert_registry_ids = ["CC-51", "CC-52", "CC-53", "CC-54"]
+registry_ids = ["GF-66", "GF-176", "GF-188", "GF-191", "GF-209", "GF-224", "GF-231", "GF-252", "GF-274"]
+related_ids = ["CC-49"]
+barrier_ids = ["BA-108", "BA-117", "BA-118", "BA-132"]
+# Version 3.0 supersedes the unreleased candidate v2.0 (papers/candidate-a-signed-lambert-v2/), left unchanged,
+# which superseded v1.0 (papers/candidate-a-signed-lambert-v1/), also unchanged.
+supersedes = "candidate-a-signed-lambert-v2"
+# Part II keeps the v2 pins. Part I pins: Ringer source revision and the Phase 69 bridge commit (filled at freeze).
+research_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+lean_commit = "20df915da5b16ba7548c9eaa8d7c7234adaefd30"
+baseline_receipt = "b25ee4f655c9362c70478028b3d3f03fd16108d6"
+external_lean_source = "https://github.com/StefanRinger/erdos-borwein-lambert-digits/tree/c71cbfc0124c4b0a50bb669d94f092af56ac11f6"
+external_lean_toolchain = "leanprover/lean4:v4.34.1"
+bridge = "notes/phase69/lambert/README.md"
+bridge_commit = "2d82f16d36f39fca84b5ec450f73726c8baf50f8"
+abstract = """
+For an integer B ≥ 2 consider E(B) = Σ 1/(B^n − 1), its restriction E_odd(B) to odd n, E_+(B) = Σ 1/(B^n + 1),
+and the restrictions E*(B), E_+*(B) of E and E_+ to squarefree n. Using the arithmetic transfer theorem of Stefan
+Ringer's preprint (Hexagon 2612.01141v1, Theorem 3.6), at every parameter B = 2^k, k ≥ 1, each of the five numbers
+has a natural limiting binary word law with every finite word of positive frequency and binary zero frequency
+strictly above 1/2; hence none is simply normal in any base 2^l, l ≥ 1. At B = 2 the zero frequencies lie in
+[0.50754291, 0.50754579] (E), [0.510826248421, 0.510826610768] (E_odd), [0.522164474511, 0.522166157499] (E_+),
+[0.5140071734829, 0.5140071734830] (E*) and [0.532339118328, 0.532339118470] (E_+*). The E and E* intervals, the
+E_+ word law and its nonnormality are Ringer's theorems; the strict one-bit comparisons for every k, the other three
+intervals, the passage to every base 2^l, limiting binary extreme interval discrepancy enclosures for E(4), E(8) and
+E*(2), and the large-stretch limits (zero frequency → 1 in three rows, → 2/3 in the two signed rows; discrepancy → 1)
+are deduced here with exact certificates for 1 ≤ k ≤ 19 and an analytic bound for k ≥ 20. Part II retains, with
+corrected scope, the independent signed-weight method of v2 (iterated one-third law, thresholds k ≥ 16 and k ≥ 15,
+radix classification, barriers); its thresholds are now limits of that method."""
+plain_abstract = """
+Write five closely related infinite sums in binary. For each of them, and for each choice B = 2, 4, 8, 16, …,
+zeros occur more often than ones in the long run. The deep step, that the arithmetic digits follow a computable
+random model, is Stefan Ringer's; this paper computes what that model implies for the five sums."""
+
+[evidence]
+five_family_word_law = "Lean-supported paper proof; External input (Rin26 Thm 3.6; Five.named_positiveLaw in the isolated external replay)"
+five_family_strict_bias = "Paper proof; Finite certificate (k ≤ 19, two independent implementations); External input (Rin26 Thm 3.6)"
+ordinary_and_squarefree_endpoints = "External input (Rin26 Thm A, Cor 3.14; Five.ordinary_endpoint, Five.squarefree_endpoint in the external replay)"
+odd_plus_squarefree_plus_endpoints = "Paper proof; Finite certificate; External input"
+plus_sign_witness = "Finite certificate kernel-checked (SignedWitness.rows, even_lower, bias); probabilistic hypotheses discharged on paper; not a kernel-verified endpoint"
+discrepancy = "Paper proof; Finite certificate; External input"
+large_stretch = "Paper proof; External input"
+one_third_law = "Paper proof"
+binary_thresholds = "Lean-supported paper proof; Finite certificate (historical limits of the signed-weight method)"
+open_stretch_ceilings = "Paper proof; Finite certificate; clamping lemma kernel-verified (method limit; stretches decided in Part I)"
+radix_classification = "Lean-supported paper proof; Finite certificate"
+base256_and_disjunctive = "Kernel-verified"
+barriers = "Paper proof; Finite certificate; partial kernel verification as in v2"
+external_inputs = "Ringer 2026 (Hexagon 2612.01141v1, preprint; Lean source c71cbfc); Mertens; Halász 1968; Granville–Soundararajan 2003 Cor. 1 (AI reading only, as in v2); Billingsley 1972; Reitwiesner 1960"
+gs_provenance_gate = "Unchanged from v2: open pending a human check of the journal text; affects Part II only"
+optional_entropy_section = "Omitted pending verification of the Appendix A entropy proposal"
+claim_map = "LEDGER.md"
+verification = "VERIFICATION.md"
+history = "CHANGES.md"
+
+[ai_disclosure]
+author_role = "The repository owner directed the project and is responsible for release."
+project_use = "Large language models proposed conjectures and strategies, wrote proofs and text, implemented exact computations and Lean formalizations, searched the literature and reviewed drafts across several model providers."
+candidate_use = "Version 3.0: Claude Opus 5.5 (Phase 69 publication-track sub-agent) wrote Part I and the Part II scope corrections from the Phase 69 Lambert audit (Mathematics.md, Computations.md, Signed.md, Stretch-limit.md, Editorial-decision.md), extended checks/replay_certificates.py, and built the PDF twice on Hail."
+review_status = "Independent human specialist review is outstanding. Cross-provider AI review is not independent human peer review. An internal AI reviewer examined Part I."
+
+[owner_declarations]
+# Flagged, not invented: confirm before any release.
+competing_interests = "NOT SUPPLIED"
+funding = "NOT SUPPLIED"
+orcid = "NOT SUPPLIED (none approved)"

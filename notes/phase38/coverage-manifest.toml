@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 755
+total = 771
 count_representation_synthesis = 182
 count_transfer_tool = 158
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 238
+count_target_constant = 254
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3791,3 +3791,83 @@ reason = "Multiplicative separation and short repetitions on Pell rows."
 id = "GF-575"
 category = "target_constant"
 reason = "An unweighted count for Euler’s middle trits and their doubles."
+
+[[entry]]
+id = "CC-51"
+category = "target_constant"
+reason = "Five Lambert laws and classification by parameter in the matching base."
+
+[[entry]]
+id = "CC-52"
+category = "target_constant"
+reason = "Strict binary bias in each dyadic stretch, including BC-37 through BC-39."
+
+[[entry]]
+id = "CC-53"
+category = "target_constant"
+reason = "Three limiting discrepancy enclosures and the squarefree mean carry."
+
+[[entry]]
+id = "CC-54"
+category = "target_constant"
+reason = "Large stretch concentration and limiting bit balance after the digit limit."
+
+[[entry]]
+id = "CC-55"
+category = "target_constant"
+reason = "Necessary conditions for rational Lambert sums with restricted supports."
+
+[[entry]]
+id = "CC-56"
+category = "target_constant"
+reason = "Finite-state entropy rates and prediction errors for the five limiting laws."
+
+[[entry]]
+id = "CC-57"
+category = "target_constant"
+reason = "Classifies divisor-order and prime-factor series by the relation between coefficient order and radix."
+
+[[entry]]
+id = "CC-58"
+category = "target_constant"
+reason = "Binary digit bias and a specified parity-separating marginal for the order-four divisor series in BF-26."
+
+[[entry]]
+id = "CC-59"
+category = "target_constant"
+reason = "Five separated limiting binary discrepancies and a reversal of bias."
+
+[[entry]]
+id = "CC-60"
+category = "target_constant"
+reason = "Strict dependence of discrepancy and entropy on the stretch."
+
+[[entry]]
+id = "CC-61"
+category = "target_constant"
+reason = "Entropy-preserving rational shifts and the scale of discrepancy."
+
+[[entry]]
+id = "CC-62"
+category = "target_constant"
+reason = "Alternating order of the fourth-divisor zero frequencies."
+
+[[entry]]
+id = "CC-63"
+category = "target_constant"
+reason = "Finite dyadic averages on the actual orbit of three."
+
+[[entry]]
+id = "CC-64"
+category = "target_constant"
+reason = "An effective rate for each translation exponent."
+
+[[entry]]
+id = "CC-65"
+category = "target_constant"
+reason = "Polynomial decay averaged over consecutive translation exponents."
+
+[[entry]]
+id = "CC-66"
+category = "target_constant"
+reason = "The word length at which rationally shifted Lambert laws depart from uniformity."

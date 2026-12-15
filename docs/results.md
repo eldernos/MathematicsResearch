@@ -419,6 +419,22 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-47](#cc-47) | Two-source local Euler factors and mesoscopic Poisson correlations for Erdős–Borwein | Written proof | IX |
 | [CC-48](#cc-48) | Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series | Lean + written deduction | VI |
 | [CC-49](#cc-49) | Sharp 16-column statistic, parity Bonferroni threshold and trigonometric degree barrier for Erdős–Borwein | Lean + written deduction | IX |
+| [CC-51](#cc-51) | Word probabilities for five Lambert series | Written proof |  |
+| [CC-52](#cc-52) | Binary zero bias in all five dyadic families | Written proof |  |
+| [CC-53](#cc-53) | Limiting binary discrepancy and the squarefree carry | Written proof |  |
+| [CC-54](#cc-54) | Digit laws as the dyadic stretch increases | Written proof |  |
+| [CC-55](#cc-55) | Thin supports and complements in Erdős problem 257 | Written proof |  |
+| [CC-56](#cc-56) | How often fixed-state predictors err on five Lambert expansions | Written proof |  |
+| [CC-57](#cc-57) | Divisor-order series and the observation radix | Written proof |  |
+| [CC-58](#cc-58) | A single bit separates the parity laws of the fourth divisor series | Written proof |  |
+| [CC-59](#cc-59) | Five separated limiting binary discrepancies and a reversal of bias | Written proof |  |
+| [CC-60](#cc-60) | Strict dependence of discrepancy and entropy on the stretch | Written proof |  |
+| [CC-61](#cc-61) | Entropy-preserving rational shifts and the scale of discrepancy | Written proof |  |
+| [CC-62](#cc-62) | Alternating order of the fourth-divisor zero frequencies | Written proof |  |
+| [CC-63](#cc-63) | Finite dyadic averages on the actual orbit of three | Lean |  |
+| [CC-64](#cc-64) | An effective rate for each translation exponent | Written proof |  |
+| [CC-65](#cc-65) | Polynomial decay averaged over consecutive translation exponents | Written proof |  |
+| [CC-66](#cc-66) | The word length at which rationally shifted Lambert laws depart from uniformity | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -7751,13 +7767,243 @@ For the Erdős–Borwein constant *E* = Σ τ(*m*) 2⁻ᵐ, define the bounded 1
 
 Exact product perturbations matching all joint laws of every *k*-column subset (*k* ≤ 4) allow *f*(1) = 1/2 and *f*(1) > 1/2. For odd *r*, the minimum of 𝔼[(−1)<sup>*N*</sup>] over count laws matching the first *r* Poisson factorial moments is Σ<sub>*k*≤*r*</sub> (−2)<sup>*k*</sup>/*k*!, which first becomes positive at *r* = 5 (1/15); hence factorial moments of order ≤ 4 fail on any number of columns, order ≤ 8 fails at *D* = 16, and an explicit order-92 Bonferroni witness certifies *f*(1) < 1/2 on 16 columns. In Fourier coordinates, a Selberg–Vaaler majorant of degree 116 certifies *f*(1) < 1/2 (margin 4.1 × 10⁻⁵), whereas an explicit positive dual measure matching all harmonics |*m*| ≤ 110 rules out every trigonometric certificate of degree ≤ 110.
 
-**Scope.** Lean kernel-verifies the pointwise carry-knapsack dual (`carry_knapsack_le`) and the exact integer parity Bonferroni dual inequality for all odd *r* (`parity_bonferroni_dual_le`). The 16-column LP certificates, depth-48 enclosure of *p*<sub>∗</sub>, *k*-column and moment countermodels, order-92 Bonferroni excess, Selberg–Vaaler degree-116 majorant, degree-110 dual measure, and Crandall (2012) digit/table audit are paper deductions and certified computations. The actual limiting one-digit frequency of *E* remains open; closing the arithmetic gap requires lattice-scale *r*-point correlations of *e*(θ*V*)χ(*U*) with *r* ≥ 9 at *D* = 16.
+**Scope.** Lean kernel-verifies the pointwise carry-knapsack dual (`carry_knapsack_le`) and the exact integer parity Bonferroni dual inequality for all odd *r* (`parity_bonferroni_dual_le`). The 16-column LP certificates, depth-48 enclosure of *p*<sub>∗</sub>, *k*-column and moment countermodels, order-92 Bonferroni excess, Selberg–Vaaler degree-116 majorant, degree-110 dual measure, and Crandall (2012) digit/table audit are paper deductions and certified computations. The original finite-statistic route left the actual frequency open and asked for lattice-scale *r*-point correlations of *e*(θ*V*)χ(*U*) with *r* ≥ 9 at *D* = 16. Ringer’s later joint transfer gives the limiting law by another route (CC-51 and CC-52, 14 December 2026).
 
 - **Lean:** [`carry_knapsack_le`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L375) · [`parity_bonferroni_dual_le`](../NormalityChecker/Phase17DiscrepancyBounds.lean#L432)
 - **Fully qualified:** `NormalityChecker.Phase17DiscrepancyBounds.carry_knapsack_le`, `NormalityChecker.Phase17DiscrepancyBounds.parity_bonferroni_dual_le`
 - **Proof:** [erdos-borwein-bias.md](../notes/phase17/erdos-borwein-bias.md)
 - **Computation:** [phase17_erdos_borwein_bias.py](../scripts/phase17_erdos_borwein_bias.py)
 - **Related:** [CC-20](#cc-20) · [CC-28](#cc-28) · [CC-29](#cc-29) · [CC-30](#cc-30) · [CC-47](#cc-47)
+
+<a id="cc-51"></a>
+
+### CC-51 · Word probabilities for five Lambert series
+
+**Evidence:** Written proof
+
+For integer B ≥ 2 consider the sums of 1/(Bⁿ − 1) over positive integers, odd integers or squarefree integers and of 1/(Bⁿ + 1) over positive or squarefree integers. Each value is normal in base B exactly when B is not a power of two. At B = 2ᵏ for any fixed k ≥ 1, each overlapping binary word has a positive limiting frequency given by its cylinder probability in the offset-averaged law.
+
+**Scope.** Ringer proves the classification mechanism and joint transfer. The five applications use the coefficient tables in the proof. Odd and squarefree restrictions apply to the original divisor. The natural limit supplements the moving-window lower bounds of GF-134.
+
+- **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
+- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7, 3.9, 3.13–3.16, 9.1–9.2
+- **Related:** [CC-49](#cc-49) · [GF-134](#gf-134)
+
+<a id="cc-52"></a>
+
+### CC-52 · Binary zero bias in all five dyadic families
+
+**Evidence:** Written proof
+
+At each fixed parameter 2ᵏ in CC-51, k ≥ 1, zeros have limiting binary frequency strictly above one half. Thus simple normality fails in every radix 2<sup>ℓ</sup> for positive integers ℓ. For E(4) the limiting binary zero frequency lies in [0.595445081682, 0.595446912457]. At parameter 2 the zero probabilities lie in [0.50754291, 0.50754579] for ordinary, [0.510826248421, 0.510826610768] for odd, [0.522164474511, 0.522166157499] for plus, [0.5140071734829, 0.5140071734830] for squarefree and [0.532339118328, 0.532339118470] for squarefree plus.
+
+**Scope.** Ringer gives the ordinary and squarefree endpoints at parameter 2. The other comparisons use certified model arithmetic and a signed tail estimate. CC-49 concerned the model alone. A nonuniform word law by itself does not imply a one-bit bias.
+
+- **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
+- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, Theorem A, 3.6, 3.9, 3.14–3.15, D.1–D.2
+- **Related:** [CC-51](#cc-51) · [CC-49](#cc-49) · [GF-36](#gf-36)
+
+<a id="cc-53"></a>
+
+### CC-53 · Limiting binary discrepancy and the squarefree carry
+
+**Evidence:** Written proof
+
+The extreme interval discrepancy of the binary orbit converges to a value in [0.133510888463, 0.135868337935] for E(4), [0.257659854724, 0.259966238282] for E(8) and [0.029639844263, 0.031592969419] for the squarefree sum at 2. The mean carry in the critical squarefree binary representation equals its limiting zero probability.
+
+**Scope.** The law has a continuous distribution function. The enclosures do not identify optimizing intervals or give a rate of convergence.
+
+- **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
+- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.9 and 3.14
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [GF-376](#gf-376)
+
+<a id="cc-54"></a>
+
+### CC-54 · Digit laws as the dyadic stretch increases
+
+**Evidence:** Written proof
+
+Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infinity, the binary zero probabilities tend to 1 in the ordinary, odd and squarefree sums and to 2/3 in both plus sums. The limiting binary extreme interval discrepancies tend to 1 in all five families.
+
+**Scope.** The signed law can concentrate on both sides of zero on the circle. No claim of discrepancy one at a fixed stretch.
+
+- **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
+- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7
+- **Related:** [CC-51](#cc-51) · [CC-53](#cc-53)
+
+<a id="cc-55"></a>
+
+### CC-55 · Thin supports and complements in Erdős problem 257
+
+**Evidence:** Written proof
+
+If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over a in A is rational, then the reciprocals of the nonprimes in A have divergent sum and the reciprocals of the positive integers outside A also have divergent sum. The nonsquare support gives an irrational, binary nonnormal value. All prime indices give a binary normal sum, whereas every infinite subset of a fixed nonzero prime shift restricted to positive indices gives an irrational, binary nonnormal sum.
+
+**Scope.** Ringer’s necessary conditions, recorded here for the open problem. Sufficiency and the question for arbitrary infinite support are not settled.
+
+- **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Families.md](../notes/phase69/Families.md)
+- **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.3–7.4, 9.5(ii), 9.6–9.8 and Remark 9.10
+- **Related:** [GF-425](#gf-425) · [GF-426](#gf-426)
+
+<a id="cc-56"></a>
+
+### CC-56 · How often fixed-state predictors err on five Lambert expansions
+
+**Evidence:** Written proof
+
+For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the two plus denominators and δ = 1 otherwise, q = (1 − exp(−2δ/k))/2. Both binary finite-state dimensions equal the entropy rate h of the limiting law. In bits, H₂(q) ≤ h ≤ H₂(p₀) < 1, where H₂ is binary entropy and p₀ is the limiting frequency of zero. Even choosing the predictor afresh for each prefix, every fixed state budget gives lower limiting error fraction at least q. As k increases after the digit limits, h = δ log₂(k)/k + O(1/k).
+
+**Scope.** Application of individual-sequence prediction bounds. The proof supplies monotone lower and upper approximations with gap at most H(C)/(n+1) after n future bits, where C is the integer tail carry. The lower approximation uses entropy increments of the weighted columns modulo powers of two. At parameter two the certified entropy intervals for the five binary laws are pairwise disjoint. The ordinary rate is in [0.9996387084, 0.9996408503] bits per bit. No assertion about unrestricted algorithms or the exact optimal error.
+
+- **Proof:** [Entropy and prediction](../notes/phase69/entropy/README.md) · [Separation.md](../notes/phase69/entropy/Separation.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9 Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10
+- **Computation:** [entropy_pairs.py](../notes/phase69/entropy/entropy_pairs.py)
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-54](#cc-54)
+
+<a id="cc-57"></a>
+
+### CC-57 · Divisor-order series and the observation radix
+
+**Evidence:** Written proof
+
+Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered r-tuples of positive factors of n. The series ∑ dᵣ(n)b⁻ᵏⁿ is normal in base b exactly when r and b are multiplicatively independent. In particular the order b − 1 gives normality for every b ≥ 3. For b = 2 and r a power of two, every binary word has a positive limiting frequency despite nonnormality. The series ∑ b<sup>ω(n)</sup>b⁻ᵏⁿ, with ω counting distinct prime factors, is nonnormal with positive limiting word frequencies in base b.
+
+**Scope.** Ringer’s classification with base-power and offset transfers. The independent cases have the matching-base rate of Corollary F.20, which transfers at fixed stretch. Full nonnormality does not assert a single-digit bias. See the proof for the five Lambert specializations, the shifted-prime distinction and scope exclusions.
+
+- **Proof:** [Families.md](../notes/phase69/Families.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20
+- **Related:** [CC-51](#cc-51) · [CC-55](#cc-55)
+
+<a id="cc-58"></a>
+
+### CC-58 · A single bit separates the parity laws of the fourth divisor series
+
+**Evidence:** Written proof
+
+Write d₄(n) for the number of ordered quadruples of positive factors of n. For every integer k ≥ 1, the limiting binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> exceeds one half. Simple normality therefore fails in every power-of-two radix. At k = 1 the zero frequency is in [0.5023685011, 0.5024280345] at odd positions and [0.5024689836, 0.5026093808] at even positions, numbered from one. The overall interval is [0.5024187423, 0.5025187077]. The two one-bit marginals also differ for stretches two and three.
+
+**Scope.** Ringer’s D.2 separates the two laws at stretch one without specifying a word. This deduction resolves the one-bit comparison using the external phase law, finite integer certificates for k = 1, 2, 3 and a binary digit-sum estimate for k ≥ 4. It gives no effective onset or parity separation claim at larger stretches.
+
+- **Proof:** [Fourth.md](../notes/phase69/Fourth.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint
+- **Computation:** [fourth.py](../notes/phase69/fourth.py)
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-57](#cc-57)
+
+<a id="cc-59"></a>
+
+### CC-59 · Five separated limiting binary discrepancies and a reversal of bias
+
+**Evidence:** Written proof
+
+At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd, squarefree, plus and squarefree plus Lambert sums lie respectively in [0.013967238058, 0.013971991967], [0.020995322506, 0.021000068995], [0.029655724769, 0.029657632124], [0.047509698452, 0.047514446796] and [0.069317265516, 0.069319172871]. Adding one third to each sum makes its limiting binary zero frequency strictly less than one half.
+
+**Scope.** The discrepancies increase in the reverse order of the five entropy rates at this parameter. The intervals enclose limits, with no effective onset.
+
+- **Proof:** [Laws.md](../notes/phase70/Laws.md) · [Shifts.md](../notes/phase70/Shifts.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Computation:** [discrepancy.py](../notes/phase70/discrepancy.py)
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-53](#cc-53) · [CC-56](#cc-56)
+
+<a id="cc-60"></a>
+
+### CC-60 · Strict dependence of discrepancy and entropy on the stretch
+
+**Evidence:** Written proof
+
+For each of the five Lambert families of CC-51, the limiting extreme binary discrepancy at parameter 2ᵏ increases strictly with positive integer k, and the binary entropy rate decreases strictly.
+
+**Scope.** The convolution argument uses independent columns at a continuous positive Poisson rate. Digit limits are taken first at each fixed stretch.
+
+- **Proof:** [Laws.md](../notes/phase70/Laws.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Related:** [CC-51](#cc-51) · [CC-54](#cc-54) · [CC-55](#cc-55) · [CC-59](#cc-59)
+
+<a id="cc-61"></a>
+
+### CC-61 · Entropy-preserving rational shifts and the scale of discrepancy
+
+**Evidence:** Written proof
+
+For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a preserves both binary finite-state dimensions and positive frequency of every word. The shifted limiting discrepancy D satisfies 0 < D ≤ 2/q. Along sequences of parameters, qD tends to 2 exactly when the number of binary one-runs of q/3 is o(k). For fixed k, qD tends to zero as j grows.
+
+**Scope.** The fixed-stretch decay uses an S-unit theorem. With j = k the discrepancy and entropy rate both tend to zero. No universal tradeoff between the two statistics follows from the five unshifted examples.
+
+- **Proof:** [Shifts.md](../notes/phase70/Shifts.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint Bourke, Hitchcock and Vinodchandran on aligned block entropy Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), Theorem 1.1
+- **Related:** [CC-55](#cc-55) · [CC-60](#cc-60) · [GF-483](#gf-483)
+
+<a id="cc-62"></a>
+
+### CC-62 · Alternating order of the fourth-divisor zero frequencies
+
+**Evidence:** Written proof
+
+For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> at odd fractional positions exceeds the frequency at even positions for even k and is smaller for odd k. The absolute difference exceeds 1/(20k) for k ≥ 256.
+
+**Scope.** Positions start at one. The proof uses CC-58 for k ≤ 3, exact rational enclosures through 255 and a twelve-column argument thereafter. This refines the pooled bias already known at every stretch.
+
+- **Proof:** [Parity.md](../notes/phase70/Parity.md)
+- **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Computation:** [finit.py](../notes/phase70/finit.py) · [eu.py](../notes/phase70/eu.py) · [tail.py](../notes/phase70/tail.py) · [fourth.py](../notes/phase69/fourth.py)
+- **Related:** [CC-58](#cc-58)
+
+<a id="cc-63"></a>
+
+### CC-63 · Finite dyadic averages on the actual orbit of three
+
+**Evidence:** Lean
+
+For J ≥ 2 put M = ⌊log₂ J⌋ + 2. Let g(z) be exp of −λ times the sum of 1−cos(2πz/2ⁱ) for 1 ≤ i ≤ M. For every odd integer c and nonnegative s, the mean of g(c·3ʲ) for s ≤ j < s+J is at most 8((1+exp(−2λ))/2)ᴹ.
+
+**Scope.** The signed odd multiplier is fixed over the window. The exact order, nonnegative period estimate and paired cosine bound are formal. Analytic discrepancy estimates and stronger block norms are separate deductions.
+
+- **Lean:** [`orbit_mean_cos_le`](../NormalityChecker/Phase71Averages.lean#L422) · [`orderOf_three`](../NormalityChecker/Phase71Averages.lean#L141) · [`window_sum_le`](../NormalityChecker/Phase71Averages.lean#L77) · [`orbit_window_le_of_sum`](../NormalityChecker/Phase71Averages.lean#L369) · [`sum_cos_le`](../NormalityChecker/Phase71Averages.lean#L431)
+- **Fully qualified:** `NormalityChecker.Phase71Averages.orbit_mean_cos_le`, `NormalityChecker.Phase71Averages.orderOf_three`, `NormalityChecker.Phase71Averages.window_sum_le`, `NormalityChecker.Phase71Averages.orbit_window_le_of_sum`, `NormalityChecker.Phase71Averages.sum_cos_le`
+- **Proof:** [Rates.md](../notes/phase71/Rates.md)
+- **Related:** [CC-61](#cc-61)
+
+<a id="cc-64"></a>
+
+### CC-64 · An effective rate for each translation exponent
+
+**Evidence:** Written proof
+
+For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be its limiting extreme binary discrepancy. Set δ = 1 for minus and 3/4 for plus, and A = ∑ᵢ≥₁ (1−cos(2π/2ⁱ)). For every fixed 0 < c < δA, 3ʲD is at most a computable constant times exp(−c log j/(k log log j)) for all j ≥ 3 and k ≥ 1.
+
+**Scope.** The logarithms are natural. This gives decay for k = o(log j/log log j). The linear forms constant is effective and left unevaluated. There is no effective onset for a digit sample.
+
+- **Proof:** [Rates.md](../notes/phase71/Rates.md) · [Words.md](../notes/phase71/Words.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Related:** [CC-61](#cc-61)
+
+<a id="cc-65"></a>
+
+### CC-65 · Polynomial decay averaged over consecutive translation exponents
+
+**Evidence:** Written proof
+
+In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive positive exponents is O((1+log J)J⁻ᵅ), uniformly in the starting exponent. One may take α = 0.901 for the minus rows and 0.792 for the plus rows.
+
+**Scope.** A transfer operator bound and a 64-level integer certificate improve the one-step estimate. For stretches with maximum o(log J) over the window, the mean still tends to zero. The averaging length counts translation exponents.
+
+- **Proof:** [Rates.md](../notes/phase71/Rates.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Computation:** [blocks.py](../notes/phase71/blocks.py)
+- **Related:** [CC-61](#cc-61) · [CC-63](#cc-63) · [CC-64](#cc-64)
+
+<a id="cc-66"></a>
+
+### CC-66 · The word length at which rationally shifted Lambert laws depart from uniformity
+
+**Evidence:** Written proof
+
+For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j and sufficiently large j, the first binary word length with total variation above 0.1 lies from ⌊b⌋−1 through ⌈b⌉+3. For j,k tending to infinity with n/j tending to a positive finite a, the overlapping n-word entropy in bits divided by j tends to min(a,log₂ 3). Total variation tends to zero below the critical ratio and one above it.
+
+**Scope.** Digit limits precede all parameter limits. At equality there is no single limiting total variation. The bounded window is for k ≥ j. At each fixed k, detection is delayed by more than any fixed power of log j in additional bits, using the external logarithmic forms bound.
+
+- **Proof:** [Words.md](../notes/phase71/Words.md) · [Rates.md](../notes/phase71/Rates.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Related:** [CC-55](#cc-55) · [CC-61](#cc-61) · [CC-64](#cc-64)
 
 <a id="sy-08"></a>
 
@@ -9105,7 +9351,7 @@ For integers b≥2 and k≥1, the upper base-b digit mean of F_{b,k}=Σ b^(ω(n)
 
 For every fixed k≥1 and s≥1, ordinary E(2^k), signed E₊(2^k), and odd-index E_odd(2^k) have positive lower frequency for every fixed word in radix 2^s. The complete count is uniform for all sufficiently late windows N^α≤H≤N for fixed 7/12<α≤1. This includes ordinary E(4), E₊(2), and the odd-index constant E_odd(2).
 
-**Scope.** The new arithmetic proof uses arbitrary fixed cofactors and a common retained prime-incidence event. The ordinary k=1 result is Mira Cult's. The odd-index argument also works when finitely many fixed primes are excluded from the Lambert summation. Lean supplies the alignment transfer only. Simple normality at the previously unresolved parameters remains open.
+**Scope.** The new arithmetic proof uses arbitrary fixed cofactors and a common retained prime-incidence event. The ordinary k=1 result is Mira Cult's. The odd-index argument also works when finitely many fixed primes are excluded from the Lambert summation. Lean supplies the alignment transfer only. This result left simple normality undecided at the smaller stretches. The later strict comparisons in CC-52 use Ringer’s transfer (14 December 2026).
 
 - **Lean:** [`completeWordCount_spacer_le`](../NormalityChecker/PositivePowerRadix.lean#L52)
 - **Fully qualified:** `NormalityChecker.PositivePowerRadix.completeWordCount_spacer_le`

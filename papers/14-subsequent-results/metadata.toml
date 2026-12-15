@@ -1,0 +1,12 @@
+id = "XIV-update"
+title = "The carry threshold in Paper XIV after Ringer’s digit law"
+version = "1.0"
+date = 2026-12-14
+authors = ["Christopher Anderson"]
+affiliation = "Independent Researcher"
+status = "unreleased subsequent-results note"
+msc = ["11K16", "11A63"]
+keywords = ["Lambert series", "binary digits", "carries"]
+registry_ids = ["CC-51", "CC-52"]
+abstract = "The binary mass identity yields an explicit positive excess over the ordinary carry threshold at stretch two."
+license = "pending owner decision"

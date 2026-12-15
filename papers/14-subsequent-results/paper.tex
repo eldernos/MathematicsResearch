@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\input{../common/preamble.tex}
+\input{../common/byline.tex}
+\renewcommand{\ReleaseLabel}{unreleased subsequent-results note}
+\renewcommand{\LicenseLine}{\copyright\ 2026 Christopher Anderson. Release terms pending owner decision.}
+\title{The carry threshold in Paper XIV\\after Ringer's digit law}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{center}\makebyline{1.0}{14 December 2026}\end{center}
+\begin{abstract}
+The sum $E(4)=\sum_{n\ge1}1/(4^n-1)$ has about $59.54\%$ zeros in binary. The carry count in the earlier mass identity therefore exceeds the critical threshold by about $0.0954$ per bit. We explain the deduction, which uses Stefan Ringer's joint law and the subsequent numerical enclosure. This note leaves the archived Paper XIV unchanged.
+\end{abstract}
+
+\paragraph{Corollary.}
+Write $C$ for the mean binary digit sum of the divisor count $\tau(n)$, and $\kappa_2(N)$ for the binary carry count of the ordinary expansion at stretch two in
+\href{https://github.com/eldernos/MathematicsResearch/tree/0d3d79ae960faf15d0d405b69c10f8a70c760d14/papers/14-dense-digit-mass-lambert-v2}{Paper XIV, version 2, the $E(4)$ threshold theorem}.
+Then
+\[
+\lim_{N\to\infty}\left(\frac{\kappa_2(N)}N-\frac{C-1}2\right)
+ \in [0.095445081682,0.095446912457].
+\]
+Indeed the mass identity gives the fraction of ones among the first $N$ bits as
+$C/2-\kappa_2(N)/N+o(1)$. The binary word law from Ringer's transfer
+\cite[Theorem 3.6 and Lemma 3.7]{Rin26}, with the offset step and the stretch-two ordinary row of the signed Lambert companion (Part I, CC-52), gives limiting zero frequency in
+$[0.595445081682,0.595446912457]$. Subtraction proves the assertion. These are paper deductions with certified bounds and external input. They give no effective onset.
+
+\paragraph{Scope.}
+The earlier positive-mass estimate for stretches at least three and the moving-window result GF-134 retain their separate force. The later law gives natural frequencies of overlapping words. For $E(2)$ the ordinary one-bit result is Ringer's Theorem A. The companion supplies the strict comparisons at all fixed dyadic stretches for the five sums. Uniform digits in any base $2^\ell$ would give half ones by averaging aligned blocks of $\ell$ bits. This rules out simple normality in those bases. No assertion about reading $E(2)$ in base ten follows.
+
+\paragraph{Preparation.}
+Christopher Anderson directed the research. AI tools drafted this note and checked the arithmetic and sources. This was internal review, not independent human peer review.
+\bibliographystyle{plainurl}
+\bibliography{references}
+\end{document}

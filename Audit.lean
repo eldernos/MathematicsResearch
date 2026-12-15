@@ -665,6 +665,34 @@ import Lean.Util.CollectAxioms
 #print axioms NormalityChecker.Phase62MultiBaseLimsup.all_irrational_family_limsup_pos_iff_exists_multIndep
 #print axioms NormalityChecker.Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy
 #print axioms NormalityChecker.Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy_pos
+-- Phase 71, Phase71Averages
+#print axioms NormalityChecker.Phase71Averages.injOn_window
+#print axioms NormalityChecker.Phase71Averages.window_sum_le_of_le
+#print axioms NormalityChecker.Phase71Averages.window_sum_le
+#print axioms NormalityChecker.Phase71Averages.window_sum_le_two
+#print axioms NormalityChecker.Phase71Averages.unit_mul_pow_modEq
+#print axioms NormalityChecker.Phase71Averages.three_pow_two_pow
+#print axioms NormalityChecker.Phase71Averages.orderOf_three
+#print axioms NormalityChecker.Phase71Averages.isUnit_of_odd
+#print axioms NormalityChecker.Phase71Averages.three_orbit_modEq
+#print axioms NormalityChecker.Phase71Averages.G_nonneg
+#print axioms NormalityChecker.Phase71Averages.G_add
+#print axioms NormalityChecker.Phase71Averages.G_shift
+#print axioms NormalityChecker.Phase71Averages.sum_range_mul
+#print axioms NormalityChecker.Phase71Averages.sum_G_block_le
+#print axioms NormalityChecker.Phase71Averages.sum_G_le
+#print axioms NormalityChecker.Phase71Averages.sum_G_mixed_le
+#print axioms NormalityChecker.Phase71Averages.wcos_nonneg
+#print axioms NormalityChecker.Phase71Averages.wcos_periodic
+#print axioms NormalityChecker.Phase71Averages.wcos_pair
+#print axioms NormalityChecker.Phase71Averages.G_wcos_eq
+#print axioms NormalityChecker.Phase71Averages.sum_zmod_val
+#print axioms NormalityChecker.Phase71Averages.G_int_eq_val
+#print axioms NormalityChecker.Phase71Averages.orbit_window_le_of_sum
+#print axioms NormalityChecker.Phase71Averages.orbit_window_le
+#print axioms NormalityChecker.Phase71Averages.orbit_mean_le
+#print axioms NormalityChecker.Phase71Averages.orbit_mean_cos_le
+#print axioms NormalityChecker.Phase71Averages.sum_cos_le
 
 -- Phase 61 Phase61DiscrepancySharpness headline declarations (3 public declarations).
 #print axioms NormalityChecker.Phase61DiscrepancySharpness.ordinaryIrrationalityExponentTwo

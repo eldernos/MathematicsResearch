@@ -40,7 +40,7 @@ class RegistryTests(unittest.TestCase):
     def test_baseline_statuses_are_honest(self):
         counts = op.summary(DATA)["by_status"]
         self.assertEqual(counts["Resolved with formal proof"], 0)
-        self.assertEqual(counts["Resolved in written proof"], 0)
+        self.assertEqual(counts["Resolved in written proof"], 1)
         self.assertEqual(counts["Conditional"], 0)
         self.assertEqual(sum(counts.values()), len(DATA["problem"]))
         by_id = {e["id"]: e for e in DATA["problem"]}
