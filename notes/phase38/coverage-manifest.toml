@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 727
+total = 731
 count_representation_synthesis = 182
 count_transfer_tool = 146
 count_cancellation_rationalization = 72
 count_limitation = 100
-count_target_constant = 222
+count_target_constant = 226
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3651,3 +3651,23 @@ reason = "Entropy-preserving rational shifts and the scale of discrepancy."
 id = "CC-62"
 category = "target_constant"
 reason = "Alternating order of the fourth-divisor zero frequencies."
+
+[[entry]]
+id = "CC-63"
+category = "target_constant"
+reason = "Finite dyadic averages on the actual orbit of three."
+
+[[entry]]
+id = "CC-64"
+category = "target_constant"
+reason = "An effective rate for each translation exponent."
+
+[[entry]]
+id = "CC-65"
+category = "target_constant"
+reason = "Polynomial decay averaged over consecutive translation exponents."
+
+[[entry]]
+id = "CC-66"
+category = "target_constant"
+reason = "The word length at which rationally shifted Lambert laws depart from uniformity."

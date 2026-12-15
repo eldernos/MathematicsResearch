@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 3806 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1055 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 1082 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -5858,6 +5858,40 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L223) [GF-530](results.md#gf-530) | A sparse hexadecimal origin with smooth bounds and the stated insertion envelope has the sharp discrepancy limits in both radices. |
 | [`Phase61DiscrepancySharpness.exists_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L1296) [GF-530](results.md#gf-530) | For any divergent nondecreasing positive rate, one transcendental sparse origin has the smooth-denominator bounds, ordinary exponent two, and the three… |
+
+### Phase71Averages
+
+[`NormalityChecker/Phase71Averages.lean`](../NormalityChecker/Phase71Averages.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase71Averages.injOn_window`](../NormalityChecker/Phase71Averages.lean#L54) | In a window of at most `T` consecutive indices a sequence whose coincidences are forced modulo `T` is injective. |
+| [`Phase71Averages.window_sum_le_of_le`](../NormalityChecker/Phase71Averages.lean#L68) | One window of length at most `T`. |
+| [`Phase71Averages.window_sum_le`](../NormalityChecker/Phase71Averages.lean#L77) [CC-63](results.md#cc-63) | **Finite period-average inequality.** Arbitrary nonnegative weight, arbitrary start `s`, arbitrary length `J`: the window sum is at most `⌈J/T⌉ = (J+T-1)/T`… |
+| [`Phase71Averages.window_sum_le_two`](../NormalityChecker/Phase71Averages.lean#L108) | Mean form: when `T ≤ J` the window sum is at most `(2J/T)` full sums. |
+| [`Phase71Averages.unit_mul_pow_modEq`](../NormalityChecker/Phase71Averages.lean#L124) | Orbit of a unit multiple of `g`: coincidences are forced modulo `orderOf g`. |
+| [`Phase71Averages.three_pow_two_pow`](../NormalityChecker/Phase71Averages.lean#L129) | `3^(2^(n+1)) = 1 + 2^(n+3) u` with `u` odd. |
+| [`Phase71Averages.orderOf_three`](../NormalityChecker/Phase71Averages.lean#L141) [CC-63](results.md#cc-63) | The actual order of `3` modulo `2^(m+3)` is `2^(m+1)`. |
+| [`Phase71Averages.isUnit_of_odd`](../NormalityChecker/Phase71Averages.lean#L164) | An odd integer is a unit modulo `2^M`. |
+| [`Phase71Averages.three_orbit_modEq`](../NormalityChecker/Phase71Averages.lean#L173) | Odd multiples of powers of `3`: coincidences modulo `2^(m+3)` force congruence of the exponents modulo the actual order `2^(m+1)`. |
+| [`Phase71Averages.G_nonneg`](../NormalityChecker/Phase71Averages.lean#L186) |  |
+| [`Phase71Averages.G_add`](../NormalityChecker/Phase71Averages.lean#L189) |  |
+| [`Phase71Averages.G_shift`](../NormalityChecker/Phase71Averages.lean#L201) | `G w M` has period `2^M`. |
+| [`Phase71Averages.sum_range_mul`](../NormalityChecker/Phase71Averages.lean#L216) | Split a range of length `a*b` into `b` consecutive blocks of length `a`. |
+| [`Phase71Averages.sum_G_block_le`](../NormalityChecker/Phase71Averages.lean#L224) | **Block bound** (premise form). |
+| [`Phase71Averages.sum_G_le`](../NormalityChecker/Phase71Averages.lean#L253) | **Two-lift bound.** If `w(x) + w(x + 1/2) ≤ 2ρ` for every `x`, then `∑_{z < 2^M} G w M z ≤ (2ρ)^M`. |
+| [`Phase71Averages.sum_G_mixed_le`](../NormalityChecker/Phase71Averages.lean#L274) | Mixed bound: `e` two-lift levels followed by `q` blocks of `r` levels. |
+| [`Phase71Averages.wcos_nonneg`](../NormalityChecker/Phase71Averages.lean#L294) |  |
+| [`Phase71Averages.wcos_periodic`](../NormalityChecker/Phase71Averages.lean#L296) |  |
+| [`Phase71Averages.wcos_pair`](../NormalityChecker/Phase71Averages.lean#L303) | Cosine identity: `w(x) + w(x+1/2) = 2 e^{-λ} cosh(λ cos 2πx) ≤ 1 + e^{-2λ}`, for every real `λ` (no sign condition). |
+| [`Phase71Averages.G_wcos_eq`](../NormalityChecker/Phase71Averages.lean#L329) | `G (wcos λ) M z = exp[-λ ∑_{i=1}^M (1 - cos(2π z/2^i))]`, the `g_M` of Appendix B. |
+| [`Phase71Averages.sum_zmod_val`](../NormalityChecker/Phase71Averages.lean#L341) | Sum over residues modulo `n` of a function of the least nonnegative representative. |
+| [`Phase71Averages.G_int_eq_val`](../NormalityChecker/Phase71Averages.lean#L351) | `G w M` evaluated at an integer only depends on its residue modulo `2^M`. |
+| [`Phase71Averages.orbit_window_le_of_sum`](../NormalityChecker/Phase71Averages.lean#L369) [CC-63](results.md#cc-63) | **Finite core of Appendix B** under a full-sum premise. |
+| [`Phase71Averages.orbit_window_le`](../NormalityChecker/Phase71Averages.lean#L397) | **Finite core of Appendix B, two-lift form.** For a nonnegative `1`-periodic weight with `w(x) + w(x+1/2) ≤ 2ρ`, odd `c`, any start `s`, `M ≥ 3` and `J ≥… |
+| [`Phase71Averages.orbit_mean_le`](../NormalityChecker/Phase71Averages.lean#L406) | Mean form with `M = ⌊log₂ J⌋ + 2`, for every `J ≥ 2` and every start `s`. |
+| [`Phase71Averages.orbit_mean_cos_le`](../NormalityChecker/Phase71Averages.lean#L422) [CC-63](results.md#cc-63) | Appendix B, cosine specialization: with `λ` real, `ρ = (1 + e^{-2λ})/2`, `g_M(z) = exp[-λ ∑_{i=1}^M (1 - cos(2π z/2^i))]`, odd `c`, any start `s`, `J ≥ 2`, `M… |
+| [`Phase71Averages.sum_cos_le`](../NormalityChecker/Phase71Averages.lean#L431) [CC-63](results.md#cc-63) | Full residue sum for the cosine weight: `2^{-M} ∑_{z mod 2^M} g_M(z) ≤ ρ^M`. |
 
 ### PositivePowerRadix
 

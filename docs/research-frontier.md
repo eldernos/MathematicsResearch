@@ -1,4 +1,8 @@
-# Research frontier (Phase 61)
+# Research frontier
+
+**Phase 71, Lambert line.** [Effective rates](../notes/phase71/Rates.md) describe how translated limiting laws change with the denominator. [Word lengths](../notes/phase71/Words.md) distinguish a bounded transition window for stretch at least the shift exponent from a much later transition for fixed stretch. An exact fixed-stretch threshold and finite observation rates remain open.
+
+## Historical snapshot through Phase 65
 
 **As of Phase 61 (`research/phase-61-classical-digit-distribution`).** This document records the active mathematical frontier across the five principal classical constants (`ln 2`, `π`, `φ`, `√2`, `e`, plus the `√5` companion), the finalized and internally refereed **Candidate S v1** manuscript package (`papers/candidate-s-radix-discrepancy-gap-v1/`), the new kernel-verified Lean 4.36.0 sharpness module (`NormalityChecker/Phase61DiscrepancySharpness.lean`, zero external dependencies, standard axioms only), closed end-to-end Lean 4 compositions for both $\pi$ (Lean 4.36.0) and $\log 2$ (Lean 4.34.1), the two-sided finite-prime Ridout sharpness upgrade across every power-of-two base $2^k$, the zero-external-input multi-base golden-ratio / generalized-Plastic discrepancy-sum law for every irrational, sharp classical-constant advances and obstructions, and four sealed bounded exact certificate searches (`0` live background jobs).
 

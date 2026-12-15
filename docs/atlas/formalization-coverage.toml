@@ -2370,3 +2370,39 @@ lean_declarations = [
 missing_infinite_deductions = []
 external_analytic_dependencies = []
 remaining_obligations = []
+
+[[result]]
+id = "CC-63"
+headline_statement = "For J ≥ 2 put M = ⌊log₂ J⌋ + 2. Let g(z) be exp of −λ times the sum of 1−cos(2πz/2ⁱ) for 1 ≤ i ≤ M. For every odd integer c and nonnegative s, the mean of g(c·3ʲ) for s ≤ j < s+J is at most 8((1+exp(−2λ))/2)ᴹ."
+coverage_status = "complete"
+lean_declarations = ["NormalityChecker.Phase71Averages.orbit_mean_cos_le", "NormalityChecker.Phase71Averages.orderOf_three", "NormalityChecker.Phase71Averages.window_sum_le", "NormalityChecker.Phase71Averages.orbit_window_le_of_sum", "NormalityChecker.Phase71Averages.sum_cos_le"]
+missing_infinite_deductions = []
+external_analytic_dependencies = []
+remaining_obligations = []
+
+[[result]]
+id = "CC-64"
+headline_statement = "For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be its limiting extreme binary discrepancy. Set δ = 1 for minus and 3/4 for plus, and A = ∑ᵢ≥₁ (1−cos(2π/2ⁱ)). For every fixed 0 < c < δA, 3ʲD is at most a computable constant times exp(−c log j/(k log log j)) for all j ≥ 3 and k ≥ 1."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["The logarithms are natural. This gives decay for k = o(log j/log log j). The linear forms constant is effective and left unevaluated. There is no effective onset for a digit sample."]
+external_analytic_dependencies = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
+remaining_obligations = ["Formalize the written deduction and its inputs."]
+
+[[result]]
+id = "CC-65"
+headline_statement = "In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive positive exponents is O((1+log J)J⁻ᵅ), uniformly in the starting exponent. One may take α = 0.901 for the minus rows and 0.792 for the plus rows."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["A transfer operator bound and a 64-level integer certificate improve the one-step estimate. For stretches with maximum o(log J) over the window, the mean still tends to zero. The averaging length counts translation exponents."]
+external_analytic_dependencies = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61"]
+remaining_obligations = ["Formalize the written deduction and its inputs."]
+
+[[result]]
+id = "CC-66"
+headline_statement = "For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j and sufficiently large j, the first binary word length with total variation above 0.1 lies from ⌊b⌋−1 through ⌈b⌉+3. For j,k tending to infinity with n/j tending to a positive finite a, the overlapping n-word entropy in bits divided by j tends to min(a,log₂ 3). Total variation tends to zero below the critical ratio and one above it."
+coverage_status = "unformalized"
+lean_declarations = []
+missing_infinite_deductions = ["Digit limits precede all parameter limits. At equality there is no single limiting total variation. The bounded window is for k ≥ j. At each fixed k, detection is delayed by more than any fixed power of log j in additional bits, using the external logarithmic forms bound."]
+external_analytic_dependencies = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
+remaining_obligations = ["Formalize the written deduction and its inputs."]

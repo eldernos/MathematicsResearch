@@ -423,6 +423,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-60](#cc-60) | Strict dependence of discrepancy and entropy on the stretch | Written proof |  |
 | [CC-61](#cc-61) | Entropy-preserving rational shifts and the scale of discrepancy | Written proof |  |
 | [CC-62](#cc-62) | Alternating order of the fourth-divisor zero frequencies | Written proof |  |
+| [CC-63](#cc-63) | Finite dyadic averages on the actual orbit of three | Lean |  |
+| [CC-64](#cc-64) | An effective rate for each translation exponent | Written proof |  |
+| [CC-65](#cc-65) | Polynomial decay averaged over consecutive translation exponents | Written proof |  |
+| [CC-66](#cc-66) | The word length at which rationally shifted Lambert laws depart from uniformity | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -7778,6 +7782,64 @@ For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−k
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
 - **Computation:** [finit.py](../notes/phase70/finit.py) · [eu.py](../notes/phase70/eu.py) · [tail.py](../notes/phase70/tail.py) · [fourth.py](../notes/phase69/fourth.py)
 - **Related:** [CC-58](#cc-58)
+
+<a id="cc-63"></a>
+
+### CC-63 · Finite dyadic averages on the actual orbit of three
+
+**Evidence:** Lean
+
+For J ≥ 2 put M = ⌊log₂ J⌋ + 2. Let g(z) be exp of −λ times the sum of 1−cos(2πz/2ⁱ) for 1 ≤ i ≤ M. For every odd integer c and nonnegative s, the mean of g(c·3ʲ) for s ≤ j < s+J is at most 8((1+exp(−2λ))/2)ᴹ.
+
+**Scope.** The signed odd multiplier is fixed over the window. The exact order, nonnegative period estimate and paired cosine bound are formal. Analytic discrepancy estimates and stronger block norms are separate deductions.
+
+- **Lean:** [`orbit_mean_cos_le`](../NormalityChecker/Phase71Averages.lean#L422) · [`orderOf_three`](../NormalityChecker/Phase71Averages.lean#L141) · [`window_sum_le`](../NormalityChecker/Phase71Averages.lean#L77) · [`orbit_window_le_of_sum`](../NormalityChecker/Phase71Averages.lean#L369) · [`sum_cos_le`](../NormalityChecker/Phase71Averages.lean#L431)
+- **Fully qualified:** `NormalityChecker.Phase71Averages.orbit_mean_cos_le`, `NormalityChecker.Phase71Averages.orderOf_three`, `NormalityChecker.Phase71Averages.window_sum_le`, `NormalityChecker.Phase71Averages.orbit_window_le_of_sum`, `NormalityChecker.Phase71Averages.sum_cos_le`
+- **Proof:** [Rates.md](../notes/phase71/Rates.md)
+- **Related:** [CC-61](#cc-61)
+
+<a id="cc-64"></a>
+
+### CC-64 · An effective rate for each translation exponent
+
+**Evidence:** Written proof
+
+For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be its limiting extreme binary discrepancy. Set δ = 1 for minus and 3/4 for plus, and A = ∑ᵢ≥₁ (1−cos(2π/2ⁱ)). For every fixed 0 < c < δA, 3ʲD is at most a computable constant times exp(−c log j/(k log log j)) for all j ≥ 3 and k ≥ 1.
+
+**Scope.** The logarithms are natural. This gives decay for k = o(log j/log log j). The linear forms constant is effective and left unevaluated. There is no effective onset for a digit sample.
+
+- **Proof:** [Rates.md](../notes/phase71/Rates.md) · [Words.md](../notes/phase71/Words.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Related:** [CC-61](#cc-61)
+
+<a id="cc-65"></a>
+
+### CC-65 · Polynomial decay averaged over consecutive translation exponents
+
+**Evidence:** Written proof
+
+In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive positive exponents is O((1+log J)J⁻ᵅ), uniformly in the starting exponent. One may take α = 0.901 for the minus rows and 0.792 for the plus rows.
+
+**Scope.** A transfer operator bound and a 64-level integer certificate improve the one-step estimate. For stretches with maximum o(log J) over the window, the mean still tends to zero. The averaging length counts translation exponents.
+
+- **Proof:** [Rates.md](../notes/phase71/Rates.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Computation:** [blocks.py](../notes/phase71/blocks.py)
+- **Related:** [CC-61](#cc-61) · [CC-63](#cc-63) · [CC-64](#cc-64)
+
+<a id="cc-66"></a>
+
+### CC-66 · The word length at which rationally shifted Lambert laws depart from uniformity
+
+**Evidence:** Written proof
+
+For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j and sufficiently large j, the first binary word length with total variation above 0.1 lies from ⌊b⌋−1 through ⌈b⌉+3. For j,k tending to infinity with n/j tending to a positive finite a, the overlapping n-word entropy in bits divided by j tends to min(a,log₂ 3). Total variation tends to zero below the critical ratio and one above it.
+
+**Scope.** Digit limits precede all parameter limits. At equality there is no single limiting total variation. The bounded window is for k ≥ j. At each fixed k, detection is delayed by more than any fixed power of log j in additional bits, using the external logarithmic forms bound.
+
+- **Proof:** [Words.md](../notes/phase71/Words.md) · [Rates.md](../notes/phase71/Rates.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Related:** [CC-55](#cc-55) · [CC-61](#cc-61) · [CC-64](#cc-64)
 
 <a id="sy-08"></a>
 
