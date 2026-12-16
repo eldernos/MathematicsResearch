@@ -1,5 +1,11 @@
 # Research frontier
 
+**Phase 77 · 16 December 2026.** [Research directions and proposed tests](research-directions.md) · [Results, limits and public preprints](phase77.md)
+
+A single sparse selection makes every translate in a prescribed countable list normal in bases divisible by three. One partition works for all proper unions, while a different partition keeps every class thin and covers all computable proper unions. The [signed packet tests](../notes/phase77/Results.md) still require unbounded visits for the unchanged logarithm. For the [prime decimal](../notes/phase76/Results.md#5-the-prime-decimal-first-order-profile), an explicit first-order profile measures the discrepancy that remains at each prefix.
+
+## Earlier checkpoints
+
 **Phase 72.** A [pair of signed tests](../notes/phase72/Quadratic.md) separates 0 from 2 in ternary √2. The [fourth-root remainder](../notes/phase72/Defect.md) uses two parity extractions from a single quadratic equation. The missing arithmetic is an upper bound on the signed difference at arbitrarily large cuts. No specified trit is settled.
 
 For the [translated Lambert example](../notes/phase72/Crossing.md), limiting variation crosses 70% at 161 bits and 80% at 163. A [finite convolution bound](../notes/phase72/Mixture.md) controls every larger arrival count through the one-arrival law. The arithmetic identification uses Stefan Ringer’s external preprint. No rate in the number of observed digits follows.

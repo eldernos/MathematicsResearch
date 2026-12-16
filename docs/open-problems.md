@@ -2,6 +2,10 @@
 
 This page lists what the repository has **not** proved, with the strongest partial results and where they stop. A result that bounds discrepancy, certifies part of an orbit or checks a finite range is listed with its exact scope.
 
+## Current questions
+
+The [next tests](research-directions.md) distinguish arithmetic visits on the unchanged number from statements about a selected subsum. The [two partition theorems](phase77.md) leave open whether one partition with every class thin works for **all** nonempty proper unions. The [ternary switch identities](../notes/phase77/Results.md) leave open which specific trits recur in log 2.
+
 ## Phase 46 additions to the external registry
 
 The [external registry](benchmarks/open-problems.toml) now records EOP-01–EOP-15, including Mahler's Cantor-set question, weak Borel digit recurrence and Erdős #257. The [occurrence registry](benchmarks/occurrence-benchmarks.toml) tracks OB-01–OB-28 separately by radix and target, with fields for infinite occurrence, lower counts, lower and exact frequencies, and gaps. All original named-problem statuses remain as recorded. No classical normality benchmark (BC-01–BC-50) or arithmetic-family benchmark (BF-01–BF-27) was upgraded. Cross-provider AI review is not independent human peer review. The Phase 46 verification receipt (`notes/phase46/verification.md`) follows the final release gate and GitHub Actions CI run.
