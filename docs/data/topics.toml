@@ -54,6 +54,20 @@ modules = [
 [localized]
 title = "Localized logarithms and polylogarithms"
 modules = [
+  "Phase75Bridge",
+  "Phase75Cancel",
+  "Phase75Diagonal",
+  "Phase75Gram",
+  "Phase75Normal",
+  "Phase76Adversary",
+  "Phase76Avoid",
+  "Phase76Partition",
+  "Phase76Pool",
+  "Phase76Thin",
+  "Phase76Union",
+  "Phase76UnionForms",
+  "Phase77Exchange",
+  "Phase77Repair",
   "LocalizedCertificateModulus", "LocalizedDenominatorPrimes", "LocalizedJoint",
   "LocalizedJointStatements", "LocalizedSignedAxis",
   "LocalizedCertificate", "LocalizedCertifiedNormal", "LocalizedClearing", "LocalizedDiscrepancy", "LocalizedExamples",
@@ -109,6 +123,22 @@ modules = [
 [classical]
 title = "Classical constant arithmetic"
 modules = [
+  "Phase73Cells",
+  "Phase73Finite",
+  "Phase73Graph",
+  "Phase73Recurrence",
+  "Phase73Results",
+  "Phase73Sharp",
+  "Phase73Transfer",
+  "Phase74Blind",
+  "Phase74Allocation",
+  "Phase74Bessel",
+  "Phase74Grid",
+  "Phase74Pair",
+  "Phase75Product",
+  "Phase77Original",
+  "Phase77Score",
+  "Phase77Tag",
   "AdaptiveLogarithmBounds", "ChebyshevPoleApproximation", "WeightedLambertIdentities",
   "TaylorInnovationTails", "LambertTransitionWindows", "SignedLambertAsymmetry", "HankelDeterminants", "LambertDisjunctivity", "PositivePowerRadix", "Base256Lambert", "PellOstrowskiOrbit",
   "ErdosBorweinArrivals", "GaussianLogarithmRelations", "LogarithmPrimaryCharacters",

@@ -3090,6 +3090,50 @@ run_cmd do
     ``NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness,
     ``NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness]
   let env ← getEnv
+  -- Include every declaration of the new modules, even private helpers and equations.
+  let integrated := #[
+    `NormalityChecker.Phase73Cells,
+    `NormalityChecker.Phase73Finite,
+    `NormalityChecker.Phase73Graph,
+    `NormalityChecker.Phase73Recurrence,
+    `NormalityChecker.Phase73Results,
+    `NormalityChecker.Phase73Sharp,
+    `NormalityChecker.Phase73Transfer,
+    `NormalityChecker.Phase74Blind,
+    `NormalityChecker.Phase74Allocation,
+    `NormalityChecker.Phase74Bessel,
+    `NormalityChecker.Phase74Grid,
+    `NormalityChecker.Phase74Pair,
+    `NormalityChecker.Phase75Bridge,
+    `NormalityChecker.Phase75Cancel,
+    `NormalityChecker.Phase75Diagonal,
+    `NormalityChecker.Phase75Gram,
+    `NormalityChecker.Phase75Normal,
+    `NormalityChecker.Phase75Product,
+    `NormalityChecker.Phase76Adversary,
+    `NormalityChecker.Phase76Avoid,
+    `NormalityChecker.Phase76Partition,
+    `NormalityChecker.Phase76Pool,
+    `NormalityChecker.Phase76Thin,
+    `NormalityChecker.Phase76Union,
+    `NormalityChecker.Phase76UnionForms,
+    `NormalityChecker.Phase77Exchange,
+    `NormalityChecker.Phase77Original,
+    `NormalityChecker.Phase77Repair,
+    `NormalityChecker.Phase77Score,
+    `NormalityChecker.Phase77Tag]
+  let mut added := 0
+  for m in integrated do
+    let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
+    let names := env.header.moduleData[idx.toNat]!.constNames
+    if names.isEmpty then throwError "Empty integrated module {m}"
+    for n in names do
+      let axs ← collectAxioms n
+      if axs.any (fun a => !permitted.contains a) then
+        throwError "Unexpected dependency for {n}: {axs}"
+    added := added + names.size
+    logInfo m!"Checked {names.size} declarations in {m}."
+  logInfo m!"Phases 73–77: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]
