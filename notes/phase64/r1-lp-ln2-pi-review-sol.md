@@ -2,7 +2,7 @@
 
 **Verdict — revise before integration.** C2, its all-base Euler corollary, the even-base C1 estimates with an infimum, and the literal common-share bound survive. The claimed minimum in C1 and the advertised unrestricted odd-base repair require correction. The literal certificate reproduced in both Python modes. Cross-model review is not independent human peer review.
 
-Scope covers Appendix C1–C2 and the literal applications in [the submission](/.-phase64/notes/phase64/w1-lp-ln2-pi-opus.md), the [certificate](/.-phase64/scripts/phase64_w1_lp_ln2_pi_opus.py), the [Phase 63 window development](/.-phase64/NormalityChecker/Phase63DoublingWindowDiscrepancy.lean), and the relevant Phase 63 paper estimate. This is a single-referee check with separate proof and execution passes. The new Lean blueprint received a source-level check.
+Scope covers Appendix C1–C2 and the literal applications in [the submission](../../notes/phase64/w1-lp-ln2-pi-opus.md), the [certificate](../../scripts/phase64_w1_lp_ln2_pi_opus.py), the [Phase 63 window development](../../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean), and the relevant Phase 63 paper estimate. This is a single-referee check with separate proof and execution passes. The new Lean blueprint received a source-level check.
 
 ## Critical
 

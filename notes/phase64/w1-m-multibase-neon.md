@@ -1,7 +1,7 @@
 # Phase 64 Wave I — Team M: Multibase GF-544 Audit, Shared-Prime Determinant-LCM Laws, and Structural Attack on BA-293 (`W1-M-MultiBase-Neon`)
 
 - **Team / Lane:** Phase 64, Wave I, Team M (`W1-M-MultiBase-Neon`)
-- **Worktree / Branch / Base Commit:** `.-phase64`, branch `research/phase-64-classical-digit-laws`, base `eb07a77d`
+- **Worktree / Branch / Base Commit:** `.`, branch `research/phase-64-classical-digit-laws`, base `eb07a77d`
 - **Owned Disjoint Deliverables (Pure LF, Zero CR Bytes):**
   1. `notes/phase64/w1-m-multibase-neon.md` (this report)
   2. `scripts/phase64_w1_m_multibase_neon.py` (`41,830` bytes, `936` lines, SHA-256 `4dca7ff85bd120f61b27a28218c4b9a56c39cf1d7a23f1fb08e7803c6e52ec6a`, `13,843` exact zero-float checks, `0` failures under both `python -I -B` and `python -I -B -O`)

@@ -2,7 +2,7 @@
 
 **Unconditional Exact Carry-Cycle Duality, $d!$-Tuple Density, Self-Similarity Fourier Bounds, and Fourth-Root Overshoots for Higher-Degree and Non-Monic Classical Algebraic Constants (`BC-01`–`BC-07`)**
 
-- **Branch & Base:** `research/phase-64-classical-digit-laws` (worktree `.-phase64`, base commit `eb07a77d`).
+- **Branch & Base:** `research/phase-64-classical-digit-laws` (worktree `.`, base commit `eb07a77d`).
 - **Disjoint Deliverables:**
   - `notes/phase64/w1-wc-wildcard-neon.md` (this paper note)
   - `scripts/phase64_w1_wc_wildcard_neon.py` (exact zero-float verifier; §7 receipt)

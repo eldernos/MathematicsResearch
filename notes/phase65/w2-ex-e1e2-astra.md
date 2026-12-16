@@ -391,7 +391,7 @@ theorem euler_variable_lag {b i j c B H w J : ℕ}
     wordAt b (j-c) (Real.exp 1) i ≠ wordAt b (j-c) (Real.exp 1) j
 ~~~
 
-Implementation order and [review corrections m2 and m3](r1-e2-euler-lags-review-neon.md#5-wave-iii-lean-4-blueprint-audit) follow.
+Implementation order and [review corrections m2 and m3](r1-e2-euler-lags-review-neon.md#5-wave-iii-lean-4-blueprint-audit-5) follow.
 
 1. For `euler_general_floor` obtain `indexBound` from `pade_lower_bound (k-1)` after proving \(H>0\). Reuse `noCoincidence` only here, with \(U=129\). In `coordinates` set `h₁₀ := by intro h; omega` for the implication. Use `form` and `padePrevious_step` at the returned index plus one. Restrict the Phase 63 open as shown to avoid the private `hits` collision.
 2. Prove `coincidence_sq` from \(Q_t\mid2q\), oddness, \(q=gQ_t,\ P=gE_t,\ 2^v\mid g\), `lowerError` and the ratio bound. Keep \(g^2\) throughout. At the linear cut the discarded factor in the old noncoincidence proof can be decisive.
