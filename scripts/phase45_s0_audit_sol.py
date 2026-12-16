@@ -12,6 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def require(condition):
+    """Evaluate every arithmetic premise even in optimized Python."""
+    if not condition:
+        raise AssertionError("finite audit condition failed")
+
+
 def floor(x):
     return x.numerator // x.denominator
 
@@ -33,7 +39,7 @@ def digits(value, base, width):
     for _ in range(width):
         value, digit = divmod(value, base)
         result.append(digit)
-    assert value == 0
+    require(value == 0)
     return tuple(reversed(result))
 
 
@@ -42,7 +48,7 @@ def counts(word, width):
 
 
 def cyclic(word, width):
-    assert 1 <= width <= len(word)
+    require(1 <= width <= len(word))
     return counts(word + word[:width - 1], width)
 
 
@@ -76,7 +82,7 @@ def log_box(heads):
 
 def certified_floor(low, high, scale=1):
     answer = floor(low * scale)
-    assert answer == floor(high * scale)
+    require(answer == floor(high * scale))
     return answer
 
 
@@ -84,7 +90,7 @@ def audit_balance():
     # Radix telescoping and complements on genuine floor orbits, including negative inputs.
     for b, x, a, length in product(range(2, 6), (F(-4, 7), F(1, 3), F(1, 4)), range(3), range(6)):
         states = [frac(b**n * x) for n in range(a, a + length + 1)]
-        assert sum(floor(b * u) for u in states[:-1]) == (b - 1) * sum(states[:-1]) + states[0] - states[-1]
+        require(sum(floor(b * u) for u in states[:-1]) == (b - 1) * sum(states[:-1]) + states[0] - states[-1])
     heads = taylor_heads(640)
     lower, upper = log_box(heads)
     actual = [certified_floor(lower, upper, 2**n) for n in range(515)]
@@ -96,15 +102,15 @@ def audit_balance():
         delta = F(1, n + 1)
         S = 2**n - R - delta
         if n <= 25:
-            assert S == sum(F(2**(n - j), j * (j + 1)) for j in range(1, n + 1))
+            require(S == sum(F(2**(n - j), j * (j + 1)) for j in range(1, n + 1)))
         r = frac(R)
         tlo, thi = 2**n * lower - R, 2**n * upper - R
-        assert F(1, n + 2) < tlo <= thi < delta
+        require(F(1, n + 2) < tlo <= thi < delta)
         p = a - floor(R)
         m = 2**n - 1 - a - floor(S)
         z = int(r > 1 - delta)
-        assert p in (0, 1) and m in (0, 1) and p + m == z
-        assert p == int(tlo + r >= 1) and (p or thi + r < 1)
+        require(p in (0, 1) and m in (0, 1) and p + m == z)
+        require(p == int(tlo + r >= 1) and (p or thi + r < 1))
         plus.append(p)
         minus.append(m)
         rational_tests.append(z)
@@ -112,38 +118,38 @@ def audit_balance():
             corrected += r - p
         if n < len(bits):
             carries.append(floor(2 * r + delta))
-    assert sum(bits[:512]) == 262
-    assert [n for n in range(1, 513) if plus[n]] == [4, 15, 93, 94, 95]
-    assert not any(minus[1:513])
-    assert abs(sum(bits[:512]) - corrected) < 2 + sum(F(1, n + 1) for n in range(1, 513))
+    require(sum(bits[:512]) == 262)
+    require([n for n in range(1, 513) if plus[n]] == [4, 15, 93, 94, 95])
+    require(not any(minus[1:513]))
+    require(abs(sum(bits[:512]) - corrected) < 2 + sum(F(1, n + 1) for n in range(1, 513)))
     starts = [[i for i in range(1, 513) if flags[i] and (i == 1 or not flags[i - 1])]
               for flags in (plus, minus)]
-    assert starts == [[4, 15, 93], []]
+    require(starts == [[4, 15, 93], []])
     for M in range(1, 513):
         H = (M + 1).bit_length() - 1
         late = [i for i in starts[0] if i >= M]
-        assert all(j > i + H for i, j in zip(late, late[1:]))
-        assert H * len(late) <= 512 + H
-        assert sum(w for w, entries in enumerate(starts, 1) for i in entries if i < M) <= 2 * (M - 1)
-        assert H * sum(w for w, entries in enumerate(starts, 1) for i in entries if i >= M) <= 512 + 2 * H
+        require(all(j > i + H for i, j in zip(late, late[1:])))
+        require(H * len(late) <= 512 + H)
+        require(sum(w for w, entries in enumerate(starts, 1) for i in entries if i < M) <= 2 * (M - 1))
+        require(H * sum(w for w, entries in enumerate(starts, 1) for i in entries if i >= M) <= 512 + 2 * H)
         H_total = (M + 2).bit_length() - 1
-        assert H_total * len(starts[0]) <= H_total * M + 512 + H_total
+        require(H_total * len(starts[0]) <= H_total * M + 512 + H_total)
     for n, q in enumerate(carries[1:], 1):
-        assert q == bits[n] + 2 * plus[n] - plus[n + 1]
-        assert q in (0, 1, 2)
+        require(q == bits[n] + 2 * plus[n] - plus[n + 1])
+        require(q in (0, 1, 2))
         if plus[n]:
-            assert bits[n] == 0
+            require(bits[n] == 0)
         if q == 1:
             end = next((i for i in range(n + 1, len(carries)) if carries[i] != 1), None)
             if end is not None:
-                assert plus[n] == carries[end] // 2 and bits[n] == 1 - plus[n]
+                require(plus[n] == carries[end] // 2 and bits[n] == 1 - plus[n])
         else:
-            assert plus[n] == q // 2
-            assert bits[n] == (plus[n + 1] if q == 0 else 0)
+            require(plus[n] == q // 2)
+            require(bits[n] == (plus[n + 1] if q == 0 else 0))
     # Strict equality at the joint threshold and a negative-only synthetic wrap.
     for r, t, delta, expected in [(F(3, 4), F(1, 5), F(1, 4), (0, 0)),
                                    (F(4, 5), F(19, 100), F(1, 4), (0, 1))]:
-        assert (floor(r + t), floor(frac(-r - delta) + delta - t)) == expected
+        require((floor(r + t), floor(frac(-r - delta) + delta - t)) == expected)
     for p in (17, 19, 37, 71):
         for h in (1, 2, 3):
             if p <= 4 + 5 * 2**h:
@@ -151,12 +157,12 @@ def audit_balance():
             for n in (p, 2 * p - 1):
                 pole = p * (2**n * heads[n] + 2**(n + h) * heads[n + h])
                 indicator = int(2 * p <= n + h)
-                assert residue(4 * pole, p) == 2**(n - p) * (4 + (4 + indicator) * 2**h) % p != 0
-    assert pow(2, 4, 17) == 16  # The protected Taylor pole does not require odd order.
+                require(residue(4 * pole, p) == 2**(n - p) * (4 + (4 + indicator) * 2**h) % p != 0)
+    require(pow(2, 4, 17) == 16)  # The protected Taylor pole does not require odd order.
     for n in (1, 17, 512):
         X = actual[n]
         Y = certified_floor(1 - upper, 1 - lower, 2**n)
-        assert X + Y == 2**n - 1
+        require(X + Y == 2**n - 1)
         for total in (X, Y):
             packets = [total // 3, total // 2, total - total // 2 - total // 3]
             columns = Counter(i for value in packets for i in range(n) if value >> i & 1)
@@ -165,12 +171,12 @@ def audit_balance():
                 pairs, columns[i] = divmod(columns[i], 2)
                 columns[i + 1] += pairs
                 merges += pairs
-            assert sum(p.bit_count() for p in packets) - merges == total.bit_count()
+            require(sum(p.bit_count() for p in packets) - merges == total.bit_count())
     factorials = {factorial(i) for i in range(1, 7)}
     word = tuple(bit for i in range(1, 257) for bit in digits(1 + int(i in factorials), 2, 2))
-    assert sum(word) == 256 and not counts(word, 3)[(1, 1, 1)]
+    require(sum(word) == 256 and not counts(word, 3)[(1, 1, 1)])
     word = tuple(bit for i in range(1, 257) for bit in digits(2 if isqrt(i)**2 == i else 1, 2, 3))
-    assert sum(word) == 256
+    require(sum(word) == 256)
     for base, C, mismatch in product(range(2, 6), range(9), range(9)):
         N = 8
         model = C // base
@@ -178,7 +184,7 @@ def audit_balance():
             if abs(observed - model) <= mismatch:
                 center = F(C, base)
                 budget = abs(model - center) + mismatch
-                assert center - budget <= observed <= observed + N - C <= center + budget + N - C
+                require(center - budget <= observed <= observed + N - C <= center + budget + N - C)
     # SB-04 with kappa=1/3, including dyadic seams of the denominator rule.
     block = lambda k: (1, 0, 0, 0) * k + (0,) * (2 * k)
     word = tuple(bit for k in range(1, 52) for bit in block(k))
@@ -187,28 +193,28 @@ def audit_balance():
     for n in range(N):
         width = n.bit_length() + 1
         denominator = 2**width
-        assert 2 * (n + 1) <= denominator <= 4 * (n + 1)
+        require(2 * (n + 1) <= denominator <= 4 * (n + 1))
         window = word[n:n + width]
         flags.append(not any(window))
-        assert len(window) == width
-    assert sum(word[:N]) == N // 6
-    assert abs(sum(flags) - N // 3) <= 50 * N.bit_length()
-    assert sum(flags) > 25 * sum(a and not b for a, b in zip(flags[1:], flags))
+        require(len(window) == width)
+    require(sum(word[:N]) == N // 6)
+    require(abs(sum(flags) - N // 3) <= 50 * N.bit_length())
+    require(sum(flags) > 25 * sum(a and not b for a, b in zip(flags[1:], flags)))
 
 
 def audit_families():
     seeds = (5, 20, 7, 28, 10, 35, 14)
     diagonal = (15, 20, 21, 28, 30, 35, 42)
-    assert sum(F(sign(e), e) for e in diagonal) == 0
+    require(sum(F(sign(e), e) for e in diagonal) == 0)
     for k in range(5):
-        assert sum(F(1, e * 3**k * 2**(e * 3**k)) for e in diagonal).denominator % 3
+        require(sum(F(1, e * 3**k * 2**(e * 3**k)) for e in diagonal).denominator % 3)
     lo, hi = log_box(taylor_heads(850))
     for base, p in ((2, 3), (3, 5)):
         terms = [F(0)] * 4
         native = F(0)
         for n in range(1, 501, base - 1):
             m, j = strip(n, p)
-            assert m * p**j == n and m % p
+            require(m * p**j == n and m % p)
             if base == 2:
                 smooth = m % 8 == 0 and strip(m // 8, 5)[0] == 1
                 packet = False
@@ -219,7 +225,7 @@ def audit_families():
                         while 3 * r <= scale:
                             r *= 3
                         packet |= gcd(scale, 210) == 1 and 20 * scale < 21 * r
-                assert int(m == 1) + int(smooth) + int(packet) <= 1
+                require(int(m == 1) + int(smooth) + int(packet) <= 1)
                 index = 0 if m == 1 else 1 if smooth else 2 if packet else 3
             else:
                 smooth = strip(strip(m, 7)[0], 11)[0] == 1
@@ -229,32 +235,32 @@ def audit_families():
             terms[index] += atom
         # The finite sum has an independent two-sided tail enclosure.
         cutoff = n
-        assert native == sum(terms) and all(terms)
-        assert native < lo < hi < native + F(base - 1, (cutoff + 1) * base**cutoff)
+        require(native == sum(terms) and all(terms))
+        require(native < lo < hi < native + F(base - 1, (cutoff + 1) * base**cutoff))
     for d in range(5):
         k = 3**(d + 1) - 1
         scale = lcm(*range(1, k + 1))
         peak = max(sum(scale // j for j in range(first, k + 1, 2)) for first in (1, 2))
-        assert peak <= k * factorial(k)
+        require(peak <= k * factorial(k))
         for top in ((3**d,), (3**d, 2 * 3**d)):
-            assert residue(sum(F(3**d * sign(j), j) for j in top), 3)
+            require(residue(sum(F(3**d * sign(j), j) for j in top), 3))
     for q in (5, 7, 19, 347):
         for j in range(3):
             n = q * 3**j
-            assert (F(1, n * 2**n) + F(2, 2 * n * 2**(2 * n))).denominator % 3
+            require((F(1, n * 2**n) + F(2, 2 * n * 2**(2 * n))).denominator % 3)
             n = q * 5**j
-            assert (F(2, n * 3**n) + F(6, 3 * n * 3**(3 * n))).denominator % 5
+            require((F(2, n * 3**n) + F(6, 3 * n * 3**(3 * n))).denominator % 5)
     for u, v, w in product((F(0), F(1, 7), F(6, 7)), repeat=3):
         state = frac(u + v + w)
         carry = floor(u + v + w)
-        assert state - u == v + w - carry
-        assert state - u + frac(-state) - frac(-u) == int(u == 0) - int(state == 0)
+        require(state - u == v + w - carry)
+        require(state - u + frac(-state) - frac(-u) == int(u == 0) - int(state == 0))
     for types in product(range(2), repeat=6):
         word = tuple(bit for i in types for bit in (i, 1 - i))
         table = counts(word, 2)
         repeats = sum(i == j for i, j in zip(types, types[1:]))
-        assert table[(0, 1)] + table[(1, 0)] == 6 + repeats
-        assert table[(0, 0)] + table[(1, 1)] == 5 - repeats
+        require(table[(0, 1)] + table[(1, 0)] == 6 + repeats)
+        require(table[(0, 0)] + table[(1, 1)] == 5 - repeats)
 
 
 def audit_order():
@@ -272,7 +278,7 @@ def audit_order():
                             for a, c in product(range(b - 1), repeat=2))
             contrast = sum(table[a][c] * (int(a == i) - F(1, b)) * (int(c == j) - F(1, b))
                            for a, c in product(indices, repeat=2))
-            assert recovered == contrast == centered[i][j]
+            require(recovered == contrast == centered[i][j])
     for width in range(2, 7):
         words = tuple(product(range(2), repeat=width))
         mass = {w: F((n**2 + n + 3) % 17, 19) for n, w in enumerate(words)}
@@ -284,22 +290,22 @@ def audit_order():
             left, right = mass[(0,) + w[1:]] + mass[(1,) + w[1:]], mass[w[:-1] + (0,)] + mass[w[:-1] + (1,)]
             middle = sum(mass[(i,) + w[1:-1] + (j,)] for i, j in product(range(2), repeat=2))
             anchored = sum(transform[mask] * character(mask, w) for mask in masks if mask & 1 and mask >> (width - 1))
-            assert mass[w] == F(left + right, 2) - F(middle, 4) + F(anchored, 2**width)
+            require(mass[w] == F(left + right, 2) - F(middle, 4) + F(anchored, 2**width))
     for multiplier, expected in ((1, [5, 1, 1, 5]), (13, [3, 3, 3, 3])):
         blocks = [digits(multiplier * i, 2, 12) for i in (63, 126)]
         for left, right in product(blocks, repeat=2):
             table = counts(left + right[:1], 2)
-            assert [table[p] for p in product(range(2), repeat=2)] == expected
-            assert sum(left) == 6
+            require([table[p] for p in product(range(2), repeat=2)] == expected)
+            require(sum(left) == 6)
             if multiplier == 13:
-                assert not counts(left + right[:2], 3)[(1, 1, 1)]
+                require(not counts(left + right[:2], 3)[(1, 1, 1)])
     # Exact order-two de Bruijn seams and a finite-order power-radix counterexample.
     blocks = ((1, 1, 0, 0), (1, 0, 0, 1))
     for a, b in product(blocks, repeat=2):
-        assert len(counts(a + b[:1], 2)) == 4
-        assert not counts(a + b[:2], 3)[(0, 0, 0)]
-    assert set(cyclic((0, 0, 1, 1), 2).values()) == {1}
-    assert set((0, 3)) != set(range(4))  # Aligned base-four digits of repeating 0011.
+        require(len(counts(a + b[:1], 2)) == 4)
+        require(not counts(a + b[:2], 3)[(0, 0, 0)])
+    require(set(cyclic((0, 0, 1, 1), 2).values()) == {1})
+    require(set((0, 3)) != set(range(4)))  # Aligned base-four digits of repeating 0011.
     for n, width in product(range(7), range(1, 5)):
         x, p, r, q = F(-7, 19), -13, 3, 5
         z = (p * x + r) * F(1, q)
@@ -310,7 +316,7 @@ def audit_order():
         nxt = (B * carry + p * W) % q
         eta = floor(F(carry + p * frac(2**n * x), q))
         eta_next = floor(F(nxt + p * frac(B * 2**n * x), q))
-        assert floor(B * frac(2**n * z)) == (B * carry + p * W) // q + eta_next - B * eta
+        require(floor(B * frac(2**n * z)) == (B * carry + p * W) // q + eta_next - B * eta)
 
 
 def slice_density(widths, x):
@@ -330,30 +336,30 @@ def audit_polynomials():
         raw = [F(1, prod(t - s for s in offsets if s != t)) for t in offsets]
         common = lcm(*(x.denominator for x in raw))
         coefficients = [floor(x * common) for x in raw]
-        assert gcd(*coefficients) == 1
-        assert all(sum(c * t**k for c, t in zip(coefficients, offsets)) == 0 for k in range(d))
-        assert sum(c * t**d for c, t in zip(coefficients, offsets)) == common
+        require(gcd(*coefficients) == 1)
+        require(all(sum(c * t**k for c, t in zip(coefficients, offsets)) == 0 for k in range(d)))
+        require(sum(c * t**d for c, t in zip(coefficients, offsets)) == common)
     for b, widths in ((2, (1, 1)), (2, (3, 5, 2)), (3, (1, 3, 3, 1)), (3, (1, 2, 2, 1)),
                       (4, (1, 4, 5)), (4, (1, 2, 3))):
         for u in (F(1, 7), F(3, 11), F(7, 8)):
             values = slice_samples(b, widths, u)
-            assert sum(values) == 1
-            assert (len(set(values)) == 1) == any(a % b == 0 for a in widths)
-    assert slice_samples(2, (1, 1), F(1, 2)) == [F(1, 2)] * 2
+            require(sum(values) == 1)
+            require((len(set(values)) == 1) == any(a % b == 0 for a in widths))
+    require(slice_samples(2, (1, 1), F(1, 2)) == [F(1, 2)] * 2)
     for prime, degree in ((2, 2), (2, 4), (3, 3), (3, 9), (5, 5)):
-        assert all(comb(degree, k) % prime == 0 for k in range(1, degree))
-        assert 2 * (degree // 2) <= degree
+        require(all(comb(degree, k) % prime == 0 for k in range(1, degree)))
+        require(2 * (degree // 2) <= degree)
     for a, b in product(range(-5, 6), repeat=2):
         h = (-a, 3 * a - b, 3 * (b - a), a - 3 * b, b)
-        assert all(sum(c * i**k for i, c in enumerate(h)) == 0 for k in range(3))
+        require(all(sum(c * i**k for i, c in enumerate(h)) == 0 for k in range(3)))
         if a == b:
-            assert h == tuple(a * i for i in (-1, 2, 0, -2, 1))
+            require(h == tuple(a * i for i in (-1, 2, 0, -2, 1)))
         else:
-            assert h[2] and h[2] % 3 == 0
-    assert 2 * 113**2 < 162**2  # Exact strict sign of the cubic witness at delta=1/sqrt(2).
+            require(h[2] and h[2] % 3 == 0)
+    require(2 * 113**2 < 162**2)  # Exact strict sign of the cubic witness at delta=1/sqrt(2).
     for v in (F(8, 7), F(3, 2), F(13, 7)):
         mass = F(slice_density((1, 2, 2, 1), v) + slice_density((1, 2, 2, 1), v + 3), 81)
-        assert mass == F(13 - 9*v + 3*v*v, 1944)
+        require(mass == F(13 - 9*v + 3*v*v, 1944))
 
 
 def lambert_prefix(base, exponents):
@@ -377,7 +383,7 @@ def saved_lambert_table(base, ratio, width, depth):
     for level in range(seed, depth):
         tail = reflected_tail(base, lengths, level, level + width)
         trailing = strip(tail + 1, base)[1]
-        assert trailing <= level
+        require(trailing <= level)
         changed = trailing + width
         before = tail % base**changed
         old = counts(digits(before, base, changed) + head, width)
@@ -385,7 +391,7 @@ def saved_lambert_table(base, ratio, width, depth):
         weight = lengths[-1] // lengths[level]
         table.subtract({w: n * weight for w, n in old.items()})
         table.update({w: n * weight for w, n in new.items()})
-    assert all(value >= 0 for value in table.values()) and sum(table.values()) == lengths[-1]
+    require(all(value >= 0 for value in table.values()) and sum(table.values()) == lengths[-1])
     return +table, lengths[-1]
 
 
@@ -394,19 +400,19 @@ def audit_lambert():
         for k, a in enumerate(chain, 1):
             w = lambert_prefix(base, chain[:k])
             B = base**a
-            assert w == k + sum(base**i for height in chain[:k] for i in range(height, a, height))
+            require(w == k + sum(base**i for height in chain[:k] for i in range(height, a, height)))
             lo = sum(F(1, base**j - 1) for j in chain[:k])
             hi = lo + F(2, base**(2*a) - 1)
-            assert certified_floor(lo, hi, B) == w
+            require(certified_floor(lo, hi, B) == w)
             if k < len(chain):
                 next_word = lambert_prefix(base, chain[:k + 1])
                 ratio = chain[k] // a
-                assert next_word == sum(w * B**i for i in range(ratio)) + 1
-                assert next_word % B == w + 1 < B
+                require(next_word == sum(w * B**i for i in range(ratio)) + 1)
+                require(next_word % B == w + 1 < B)
                 old = digits(w, base, a)
                 actual = digits(next_word, base, chain[k])
                 trailing = strip(w + 1, base)[1]
-                assert trailing <= k
+                require(trailing <= k)
                 for width in range(1, min(5, a - trailing + 1)):
                     changed = trailing + width
                     before = old[-changed:]
@@ -415,15 +421,15 @@ def audit_lambert():
                     correction.subtract(counts(before + old[:width - 1], width))
                     expected = Counter({word: count * ratio for word, count in cyclic(old, width).items()})
                     expected.update(correction)
-                    assert +expected == cyclic(actual, width)
-    assert floor(2 * sum(F(1, 2**a - 1) for a in (1, 2, 4))) == 2
+                    require(+expected == cyclic(actual, width))
+    require(floor(2 * sum(F(1, 2**a - 1) for a in (1, 2, 4))) == 2)
     fermat = sum(F(1, 2**(2**k) + 1) for k in range(7))
     reciprocal = sum(F(1, 2**(2**k) - 1) for k in range(1, 7))
-    assert fermat + reciprocal == 1 - F(2, 2**128 - 1)
+    require(fermat + reciprocal == 1 - F(2, 2**128 - 1))
     table, length = saved_lambert_table(2, 2, 1, 80)
     ones = F(table[(1,)], length)
     error = F(2 * 82, 2**80)
-    assert F(53701074643456627, 10**17) < ones - error < ones + error < F(53701074643456628, 10**17)
+    require(F(53701074643456627, 10**17) < ones - error < ones + error < F(53701074643456628, 10**17))
     # Sparse grid discrepancy, evaluated by the two edges of each support cylinder.
     expected = (
         (2, 2, 11518, 211806683357029269532497753, 211806683357029269532497755),
@@ -435,7 +441,7 @@ def audit_lambert():
     for base, ratio, support, low, high in expected:
         width, depth = 120, 105
         table, length = saved_lambert_table(base, ratio, width, depth)
-        assert len(table) == support
+        require(len(table) == support)
         grid = base**width
         lower = upper = running = 0
         for word, count in sorted(table.items()):
@@ -445,7 +451,7 @@ def audit_lambert():
             upper = max(upper, running * grid - (node + 1) * length)
         span = F(upper - lower, length * grid)
         error = F(4 * (depth + width + 1), 2**depth)
-        assert F(low, 10**27) <= span - error <= span + error + F(2, grid) <= F(high, 10**27)
+        require(F(low, 10**27) <= span - error <= span + error + F(2, grid) <= F(high, 10**27))
 
 
 def audit_taylor_transition():
@@ -459,29 +465,29 @@ def audit_taylor_transition():
         if j > 2:
             c *= 2
             if m != last:
-                assert m == last + 1
+                require(m == last + 1)
                 odd, v = strip(m, 2)
                 updated = lcm(denominator, odd)
                 c = c * (updated // denominator) + 2**(j - m - v) * (updated // odd)
                 denominator = updated
             c %= denominator
-        assert frac(heads[m] * 2**j) == F(c, denominator)
+        require(frac(heads[m] * 2**j) == F(c, denominator))
         last = m
         low_tail = F(2**k, m + 1) - F(2**k, (m + 1)**2)
         high_tail = F(2**k, m + 1)
-        assert low_tail <= (lo - heads[m]) * 2**j < (hi - heads[m]) * 2**j <= high_tail
+        require(low_tail <= (lo - heads[m]) * 2**j < (hi - heads[m]) * 2**j <= high_tail)
         low, high = F(c, denominator) + low_tail, F(c, denominator) + high_tail
         guard = floor(low) == floor(high) and F(1, 4) <= frac(low) <= frac(high) < F(3, 4)
         true = certified_floor(lo, hi, 2**(j + 2)) % 4 in (1, 2)
-        assert not guard or true
+        require(not guard or true)
         reference += true
         passed += guard
-    assert (passed, reference) == (1044, 1049)
+    require((passed, reference) == (1044, 1049))
 
 
 def quotient_by_monic(poly, divisor):
     degree = len(divisor) - 1
-    assert divisor[-1] == 1
+    require(divisor[-1] == 1)
     remainder = list(poly)
     quotient = [0] * (len(poly) - degree)
     for i in range(len(quotient) - 1, -1, -1):
@@ -520,7 +526,7 @@ def guarded_words(section, box):
         if 4*q*epsilon*2**n > 1:
             break
         w = certified_floor(*box, 2**(n + width)) % 2**width
-        assert w not in words and (2**width - 1 - w) not in words
+        require(w not in words and (2**width - 1 - w) not in words)
         words.add(w)
     return len(words)
 
@@ -529,10 +535,10 @@ def audit_classical():
     audit_taylor_transition()
     ln_lo, ln_hi = log_box(taylor_heads(520))
     approximation = F(9, 13)
-    assert certified_floor(ln_lo, ln_hi, 512) == floor(512 * approximation)
-    assert certified_floor(ln_lo, ln_hi, 1024) != floor(1024 * approximation)
-    assert isqrt(2 * 16**2) - 16 == floor(F(32, 5))
-    assert isqrt(2 * 32**2) - 32 != floor(F(64, 5))
+    require(certified_floor(ln_lo, ln_hi, 512) == floor(512 * approximation))
+    require(certified_floor(ln_lo, ln_hi, 1024) != floor(1024 * approximation))
+    require(isqrt(2 * 16**2) - 16 == floor(F(32, 5)))
+    require(isqrt(2 * 32**2) - 32 != floor(F(64, 5)))
     bc24_box = integral_box(F(-1, 3), F(2, 3))
     atan_boxes = [integral_box(F(-1, c*c), F(1, c)) for c in (2, 3)]
     pi_box = tuple(4 * sum(endpoints) for endpoints in zip(*atan_boxes))
@@ -542,13 +548,13 @@ def audit_classical():
             if (u + w) % p == 0:
                 continue
             S = legendre_log(p, u, w)
-            assert strip(S.denominator, p)[1] == 1
-            assert residue(p * S, p) == residue(F(2 * (w - u), u + w), p)
+            require(strip(S.denominator, p)[1] == 1)
+            require(residue(p * S, p) == residue(F(2 * (w - u), u + w), p))
         row, (A, B) = quotient_by_monic(shifted_legendre(p + 1), [1, -1, 1])
-        assert B == 0
+        require(B == 0)
         bc24_section = -sum(F(c, i + 1) for i, c in enumerate(row)) * F(1, 2 * A)
-        assert strip(bc24_section.denominator, p)[1] == 1
-        assert residue(p * bc24_section, p) == residue(F(2 if p % 6 == 1 else -2, 3), p)
+        require(strip(bc24_section.denominator, p)[1] == 1)
+        require(residue(p * bc24_section, p) == residue(F(2 if p % 6 == 1 else -2, 3), p))
         n = (p + 1) // 2
         # Rodrigues' coefficient of t**(2j), scaled by 4**n.
         poly = [sign(n - j) * comb(2*n, n - j) * comb(2*n + 2*j, 2*n) for j in range(n + 1)]
@@ -556,74 +562,74 @@ def audit_classical():
         for c, m in ((2, 1), (3, 2), (-4, -2), (-9, -3)):
             row, (A,) = quotient_by_monic(poly, [-c, 1])
             S = F(m, A) * sum(F(coeff, 2*j + 1) for j, coeff in enumerate(row))
-            assert strip(S.denominator, p)[1] == 1
-            assert residue(p * S, p) == m * pow(c, -n, p) % p
+            require(strip(S.denominator, p)[1] == 1)
+            require(residue(p * S, p) == m * pow(c, -n, p) % p)
             values.append(S)
         if p % 8 == 7:
-            assert residue(4 * p * sum(values[-2:]), p) == residue(F(-10, 3), p)
-            assert residue(p * (legendre_log(p, 1, 2) + legendre_log(p, 2, 3)), p) == residue(F(16, 15), p)
-            assert residue(p * (3 * legendre_log(p, 1, 2) + legendre_log(p, 4, 5)), p) == residue(F(20, 9), p)
-            assert pow(2, (p - 1) // 2, p) == 1
+            require(residue(4 * p * sum(values[-2:]), p) == residue(F(-10, 3), p))
+            require(residue(p * (legendre_log(p, 1, 2) + legendre_log(p, 2, 3)), p) == residue(F(16, 15), p))
+            require(residue(p * (3 * legendre_log(p, 1, 2) + legendre_log(p, 4, 5)), p) == residue(F(20, 9), p))
+            require(pow(2, (p - 1) // 2, p) == 1)
             guarded['ln2'] += guarded_words(legendre_log(p, 1, 2), (ln_lo, ln_hi))
             guarded['BC24'] += guarded_words(bc24_section, bc24_box)
             guarded['atan(1/3)'] += guarded_words(values[-1], atan_boxes[-1])
             pi_section = 4 * sum(values[-2:])
             # Check target agreement only where the denominator/precision meet the guard.
             guarded['pi'] += guarded_words(pi_section, pi_box)
-    assert all(guarded[name] > 0 for name in ('ln2', 'BC24', 'atan(1/3)'))
+    require(all(guarded[name] > 0 for name in ('ln2', 'BC24', 'atan(1/3)')))
     old_d = old_e = 1
     for n in range(1, 33):
         coefs = [factorial(2*n - k) // (factorial(n - k) * factorial(k)) for k in range(n + 1)]
         d, e = sum(sign(k)*v for k, v in enumerate(coefs)), sum(coefs)
-        assert d % 2 == e % 2 == gcd(d, e) == 1
-        assert e * old_d - d * old_e == 2 * sign(n - 1)
+        require(d % 2 == e % 2 == gcd(d, e) == 1)
+        require(e * old_d - d * old_e == 2 * sign(n - 1))
         old_d, old_e = d, e
         if n == 2:
-            assert d == 7
-    assert e % 71 == 0
+            require(d == 7)
+    require(e % 71 == 0)
     for r, c, sigma in ((2, 5, -1), (3, 6, 1)):
         a, b = [1, 3 if r == 2 else 5], [F(0), F(c)]
         for n in range(1, 24):
             t = 11*n*n + 11*n + 3 if r == 2 else (2*n + 1) * (17*n*n + 17*n + 5)
             a.append(F(t*a[-1] - sigma*n**r*a[-2], (n + 1)**r))
             b.append(F(t*b[-1] - sigma*n**r*b[-2], (n + 1)**r))
-            assert a[-1].denominator == 1
-            assert b[-1]*a[-2] - a[-1]*b[-2] == F(c*sigma**n, (n + 1)**r)
+            require(a[-1].denominator == 1)
+            require(b[-1]*a[-2] - a[-1]*b[-2] == F(c*sigma**n, (n + 1)**r))
         for p in (7, 23):
-            assert strip(F(b[p], a[p]).denominator, p)[1] >= r
+            require(strip(F(b[p], a[p]).denominator, p)[1] >= r)
     f = []
     d, partial = 1, F(1)
     for n in range(1, 8):
         f.append(d + 1)
         d *= f[-1]
         partial += F(sign(n), d)
-        assert partial.denominator == prod(f[-1::-2])
+        require(partial.denominator == prod(f[-1::-2]))
     for D, t in ((2, 1), (5, 2)):
         a, b = 1, 0
         for n in range(1, 40):
             a, b = t*a + D*b, a + t*b
-            assert a*a - D*b*b == sign(n) and gcd(a, b) == 1
+            require(a*a - D*b*b == sign(n) and gcd(a, b) == 1)
             if n % 2:
-                assert b % 2
+                require(b % 2)
             if D == 2:
-                assert strip(b, 2)[1] == strip(n, 2)[1]
-                assert n % 6 != 0 or b % 7 == 0
+                require(strip(b, 2)[1] == strip(n, 2)[1])
+                require(n % 6 != 0 or b % 7 == 0)
     # A local smooth-head budget and the two discontinuity orbits in D2.
     for p, b in ((3, 2), (5, 3)):
         smooth_modulus = lcm(*(m for m in range(1, 120) if gcd(m, b*p) == 1 and strip(strip(m, 7)[0], 11)[0] == 1))
         for m in (1, 7, 11, 49, 77):
-            assert smooth_modulus % m == 0
-        assert all(gcd(strip(m, p)[0], p) == 1 for m in range(1, 120))
+            require(smooth_modulus % m == 0)
+        require(all(gcd(strip(m, p)[0], p) == 1 for m in range(1, 120)))
     for seam in (F(1, 4), F(3, 4)):
-        assert frac(2*seam) == F(1, 2) and frac(4*seam) == 0
+        require(frac(2*seam) == F(1, 2) and frac(4*seam) == 0)
     for r in range(1, 100):
         x = F(r, 100)
         if F(1, 4) <= x < F(3, 4):
-            assert distance(x - frac(2*x)) >= F(1, 4)
+            require(distance(x - frac(2*x)) >= F(1, 4))
 
 
 def multiplicative_order(d):
-    assert gcd(2, d) == 1
+    require(gcd(2, d) == 1)
     residue, order = 2 % d, 1
     while residue != 1:
         residue = 2 * residue % d
@@ -632,13 +638,13 @@ def multiplicative_order(d):
 
 
 def theta_table(d, factor):
-    assert d == 5 * factor
-    assert all(factor % p for p in range(2, isqrt(factor) + 1))
+    require(d == 5 * factor)
+    require(all(factor % p for p in range(2, isqrt(factor) + 1)))
     order = multiplicative_order(d)
     local = multiplicative_order(factor)
-    assert order == lcm(4, local) and local % 2 and local % 5 == 0
+    require(order == lcm(4, local) and local % 2 and local % 5 == 0)
     half = order // 2
-    assert 200_000 < half <= 250_000
+    require(200_000 < half <= 250_000)
     # Stream the forcing as successive multiplicative ratios rather than storing powers.
     occurrences, zeros = Counter(), [0, 0]
     head, forcing = d - 1, 2
@@ -652,7 +658,7 @@ def theta_table(d, factor):
             occurrences[head] += 1
         else:
             zeros[1 - n % 2] += 1
-    assert head == d - 1
+    require(head == d - 1)
     unvisited = bytearray(b'\x01') * d
     bins = [zeros[0] * order, 0, 0, 0, 0, 0, 0, zeros[1] * order]
     for first in range(1, d):
@@ -665,13 +671,13 @@ def theta_table(d, factor):
             histogram[8*r // d] += 1
             r = 2*r % d
         length = sum(histogram)
-        assert r == first and order % length == 0
+        require(r == first and order % length == 0)
         for i, n in enumerate(histogram):
             bins[i] += n * mass * (order // length)
     sites = order * half
     words = {str(k): [sum(bins[i:i + (8 >> k)]) for i in range(0, 8, 8 >> k)] for k in (1, 2, 3)}
-    assert sum(bins) == sites and bins == bins[::-1]
-    assert words['1'] == [sites // 2] * 2 and len(set(words['2'])) != 1
+    require(sum(bins) == sites and bins == bins[::-1])
+    require(words['1'] == [sites // 2] * 2 and len(set(words['2'])) != 1)
     return dict(d=d, factorization=[5, factor], local_orders=[4, local], radix_order=order,
                 half_period=half, half_period_drift=0, order_ceiling=3, exact_normality_order=1,
                 oriented_sites=sites, oriented_zero_rows=zeros, word_counts=words)
@@ -690,10 +696,12 @@ def audit_engine():
     discovery = assigned_values('scripts/arithmetic_engine/discovery.py')
     adapters = assigned_values('scripts/arithmetic_engine/math_adapters.py')
     phase45 = assigned_values('scripts/arithmetic_engine/phase45_adapters.py')
+    phase46 = assigned_values('scripts/arithmetic_engine/phase46_occurrence.py')
     scopes = {name: {ast.literal_eval(key) for key in values.keys} for name, values in (
         ('PHASE42_SCOPE', discovery['PHASE42_SCOPE']), ('PHASE43_ADAPTERS', adapters['PHASE43_ADAPTERS']),
         ('PHASE44_ADAPTERS', discovery['PHASE44_ADAPTERS']),
-        ('PHASE45_ADAPTERS', phase45['PHASE45_ADAPTERS']))}
+        ('PHASE45_ADAPTERS', phase45['PHASE45_ADAPTERS']),
+        ('PHASE46_ADAPTERS', phase46['PHASE46_ADAPTERS']))}
     names = set()
     for key, value in zip(adapters['CHECKERS'].keys, adapters['CHECKERS'].values):
         if key is None:
@@ -703,30 +711,35 @@ def audit_engine():
             names.add(ast.literal_eval(adapters[key.id] if isinstance(key, ast.Name) else key))
     capability_keys = {ast.literal_eval(adapters[key.id] if isinstance(key, ast.Name) else key)
                        for key in adapters['CAPABILITIES'].keys} | set.union(*scopes.values())
-    phase44_names = names - scopes['PHASE45_ADAPTERS']
-    phase44_caps = capability_keys - scopes['PHASE45_ADAPTERS']
-    assert len(phase44_names) == 34 and phase44_caps - phase44_names == {'approximation-family'}
-    assert len(phase44_caps) == 35 and phase44_names <= phase44_caps
-    assert len(scopes['PHASE45_ADAPTERS']) == 6 and len(names) == 40 and len(capability_keys) == 41
-    assert capability_keys - names == {'approximation-family'} and names <= capability_keys
+    # Project the current registry back to the Phase 44 and Phase 45 scopes that this audit was written for.
+    phase45_names = names - scopes['PHASE46_ADAPTERS']
+    phase45_caps = capability_keys - scopes['PHASE46_ADAPTERS']
+    phase44_names = phase45_names - scopes['PHASE45_ADAPTERS']
+    phase44_caps = phase45_caps - scopes['PHASE45_ADAPTERS']
+    require(len(phase44_names) == 34 and phase44_caps - phase44_names == {'approximation-family'})
+    require(len(phase44_caps) == 35 and phase44_names <= phase44_caps)
+    require(len(scopes['PHASE45_ADAPTERS']) == 6 and len(phase45_names) == 40 and len(phase45_caps) == 41)
+    require(phase45_caps - phase45_names == {'approximation-family'} and phase45_names <= phase45_caps)
+    # Current registry: the five Phase 46 occurrence adapters extend the Phase 45 scope.
+    require(len(scopes['PHASE46_ADAPTERS']) == 5 and scopes['PHASE46_ADAPTERS'].isdisjoint(phase45_caps))
+    require(len(names) == 45 and len(capability_keys) == 46)
+    require(capability_keys - names == {'approximation-family'} and names <= capability_keys)
     def reject_inexact(token):
         raise ValueError(f'inexact scalar in receipt: {token}')
     receipt = json.loads(read('notes/phase44/theta-extension-receipt.json'),
                          parse_float=reject_inexact, parse_constant=reject_inexact)
-    assert receipt == dict(theorem_ids=['GF-290'], table_evidence='Finite certificate', order_evidence='Paper proof',
-                           cases=[theta_table(1_001_155, 200_231), theta_table(1_001_755, 200_351)])
+    require(receipt == dict(theorem_ids=['GF-290'], table_evidence='Finite certificate', order_evidence='Paper proof',
+                           cases=[theta_table(1_001_155, 200_231), theta_table(1_001_755, 200_351)]))
     handoff = read('notes/phase44/computational-research-handoff.md')
-    assert '2,048 of 2,048' in handoff and '2,046' in handoff
-    assert 'domain_enumerated_unevaluated' in handoff and 'targeted retry at 250,000' in handoff
+    require('2,048 of 2,048' in handoff and '2,046' in handoff)
+    require('domain_enumerated_unevaluated' in handoff and 'targeted retry at 250,000' in handoff)
     verification = read('notes/phase44/verification.md')
-    assert '340/340 fresh checks PASS' in verification and '558/558 tests OK' in verification
+    require('340/340 fresh checks PASS' in verification and '558/558 tests OK' in verification)
     earlier = read('notes/phase44/dependency-aware-verification.md')
-    assert earlier.count('| 338 | 0 |') == 2
+    require(earlier.count('| 338 | 0 |') == 2)
 
 
 def main():
-    if not __debug__:
-        raise RuntimeError('run this verifier with assertions enabled')
     for section, audit in enumerate((audit_balance, audit_families, audit_order, audit_polynomials,
                                      audit_lambert, audit_classical, audit_engine), 1):
         audit()

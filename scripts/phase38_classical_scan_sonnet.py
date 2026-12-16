@@ -784,7 +784,8 @@ def s4_gamma():
     allok = True
     summ = []
     for name, Ns in cases:
-        assert Ns[-1] <= Ns[-2] ** 2, f"skeleton {name} fails final-pair hypothesis N_M <= N_(M-1)^2"
+        if Ns[-1] > Ns[-2] ** 2:
+            raise AssertionError(f"skeleton {name} fails final-pair hypothesis N_M <= N_(M-1)^2")
         ok, nshell, ngood = skeleton_check(name, Ns, rng)
         allok &= ok and ngood > 0
         summ.append((name, nshell, ngood))
@@ -1254,7 +1255,8 @@ M = {}
 
 
 def row(bc, rep, nt, nn, rc, imp, route, obl, code, p38):
-    assert code in P38_CODES, (bc, code)
+    if code not in P38_CODES:
+        raise AssertionError((bc, code))
     M[bc] = dict(rep=rep, nt=nt, nn=nn, rc=rc, imp=imp, route=route, obl=obl, p38=(code, p38))
 
 
