@@ -8930,3 +8930,94 @@ statement = "On the GF-571 rows put a = {3ʲp/q}, v = a on even rows and v = {1/
 scope = "This improves the earlier sufficient threshold 1/49 for the same phases. The separate scalar tests may use different intervals. Their hypotheses remain open."
 proof = ["notes/phase72/Quadratic.md"]
 related = ["GF-571", "GF-576"]
+
+[[result]]
+id = "GF-580"
+title = "Counting exceptional ternary triples by a fivefold multiple"
+topic = "classical"
+status = "lean"
+statement = "For any real x with x² = ax + b and integer a,b, let D count length-three words outside 002, 022, 220, 200, 111 in the first N fractional trits. Then liminf D/√N ≥ 1."
+scope = "The proof transfers a digit count for 5x. It does not identify a recurring trit of x."
+lean = ["NormalityChecker.Phase73Transfer.transfer", "NormalityChecker.Phase73Transfer.sqrt_bound", "NormalityChecker.Phase73Transfer.liminf_D"]
+proof = ["notes/phase73/Results.md"]
+related = ["GF-568"]
+
+[[result]]
+id = "GF-581"
+title = "A sharp cost for exceptional ternary triples"
+topic = "classical"
+status = "lean+paper"
+statement = "Let D be the count in GF-580, C the count of ones and Φ the sum of 128 cos(2πt) − 52 cos(4πt) − 45 at t = 3ʲx for 0 ≤ j < N. For all real x, Φ + 225 C ≥ 7D − 175. No larger coefficient of D works with a constant loss."
+scope = "Lean proves sharpness and the implication from a rational table. The particular table is independently checked outside Lean. Recurrence still requires an upper estimate."
+lean = ["NormalityChecker.Phase73Transfer.rational_graph_bound", "NormalityChecker.Phase73Transfer.coefficient_iff", "NormalityChecker.Phase73Transfer.sharp", "NormalityChecker.Phase73Transfer.rational_radius"]
+proof = ["notes/phase73/Results.md"]
+inputs = ["The rational premises are discharged by the finite certificate in section 5 of the proof."]
+computation = ["notes/phase73/graph_check.py", "notes/phase73/graph_certificate.json"]
+related = ["GF-580"]
+
+[[result]]
+id = "GF-582"
+title = "Parity at an odd Pell row and its double"
+topic = "classical"
+status = "lean"
+statement = "For odd n ≥ 3 put p + q√2 = (1 + √2)ⁿ, j(n) = ⌊log₃(pq)⌋ − 3. Then j(2n) − 2j(n) lies in {4,5,6}. Disagreement between the floor parities at the two cuts forces a middle trit of 2√2 between them."
+scope = "The floor at cut i is ⌊2·3ⁱ√2⌋. The update and parity formulas apply to initialized rows. Arbitrarily late disagreements are open."
+lean = ["NormalityChecker.Phase74Blind.main", "NormalityChecker.Phase74Blind.quadratic_update", "NormalityChecker.Phase74Blind.floor_parity_odd_row", "NormalityChecker.Phase74Blind.flip_window"]
+proof = ["notes/phase74/Results.md"]
+computation = ["notes/phase74/certificates/pell_odd_rows.py"]
+related = ["GF-571", "GF-576"]
+
+[[result]]
+id = "GF-583"
+title = "Paired Pell cuts and a shifted-grid digit test"
+topic = "classical"
+status = "lean"
+statement = "Arbitrarily late selected rows with negative sign test imply recurring ones of 2√2 and both outer trits of √2. For the upper grid with displacement in [0,40/81], a length-m floor word containing 2 forces a 2 within m+4 places of the original expansion."
+scope = "The row selection, sign and grid hypotheses are as in sections 2 and 3. The finite examples do not prove recurrence."
+lean = ["NormalityChecker.Phase74Pair.recurrence", "NormalityChecker.Phase74Pair.mismatch", "NormalityChecker.Phase74Pair.bounded_return", "NormalityChecker.Phase74Grid.exists_trit_of_U_not_mem_Bwrap", "NormalityChecker.Phase74Grid.exists_two_of_U_not_omits", "NormalityChecker.Phase74Grid.row47"]
+proof = ["notes/phase74/Results.md"]
+related = ["GF-582", "GF-576"]
+
+[[result]]
+id = "GF-584"
+title = "Signed corrections for Euler’s number and its double"
+topic = "classical"
+status = "lean"
+statement = "For irrational z, arbitrarily late windows with absolute correction sum at least two characterize recurring middle trits of z. Weighting corrections by floor parity gives the corresponding criterion for 2z. The initialized Padé row tests specialize these equivalences to e and 2e."
+scope = "The late window conditions are open. The exact tests distinguish the two multipliers."
+lean = ["NormalityChecker.Phase74Allocation.recurrent_iff", "NormalityChecker.Phase74Allocation.central_tests", "NormalityChecker.Phase74Allocation.Pade.row_iff", "NormalityChecker.Phase74Allocation.Pade.euler_row_tests"]
+proof = ["notes/phase74/Results.md"]
+related = ["GF-575"]
+
+[[result]]
+id = "GF-585"
+title = "A signed-product criterion on a covering set of ternary cuts"
+topic = "classical"
+status = "lean"
+statement = "Let v,w be successive sines of the ternary orbit of an irrational x, sampled on a set whose second cuts cover all large indices within G forward places. Put H = (9ᴳ−1)/8. If the lower limit of the ratio of the sum of 2vw to the sum of w² is below 2/3 + 2/(81H²), both outer trits recur."
+scope = "The strict upper bound is open on the initialized Pell clock. The separate fourth-root variant takes signed defect inputs as hypotheses."
+lean = ["NormalityChecker.Phase75Product.ratio_test", "NormalityChecker.Phase75Product.relative_bound", "NormalityChecker.Phase75Product.cover_energy", "NormalityChecker.Phase75Product.flip_charge", "NormalityChecker.Phase75Product.pell_ratio_test"]
+proof = ["notes/phase75/Products.md"]
+related = ["GF-577", "GF-578"]
+
+[[result]]
+id = "GF-586"
+title = "Half-interval switches and a winding criterion"
+topic = "classical"
+status = "lean"
+statement = "At cut n the orbit of x/2 switches halves at the next step exactly when digit n+1 of x is 1 in base three. Nonzero centered winding on arbitrarily late closed polygons is equivalent to recurrence of both outer trits of the underlying real."
+scope = "The winding equivalence uses all cuts. Lower and strict upper half visits treat the boundary 1/2 separately."
+lean = ["NormalityChecker.Phase77Tag.switch_half_iff", "NormalityChecker.Phase77Tag.middle_count_half", "NormalityChecker.Phase77Tag.polyRecurs_iff", "NormalityChecker.Phase77Tag.polyRecurs_half_iff"]
+proof = ["notes/phase77/Results.md"]
+related = ["GF-569"]
+
+[[result]]
+id = "GF-587"
+title = "Sharp support tests from six bins on the true logarithm split"
+topic = "classical"
+status = "lean"
+statement = "Split the odd series of log 2 at indices 3ⁱ5ʲ. Add the two sixth-bin indices modulo six on the nine windows of section 2. If four times the sum of squared counts is strictly below the squared total for arbitrarily late packets, both outer trits recur. At half scale the same test forces digit 1. At full scale a factor of five forces all three trits."
+scope = "Kernel-verified implications only. All three packet hypotheses are open. Positive upper frequency uses a fixed margin."
+lean = ["NormalityChecker.Phase77Original.direct", "NormalityChecker.Phase77Original.both_outer", "NormalityChecker.Phase77Original.middle", "NormalityChecker.Phase77Original.log_identity", "NormalityChecker.Phase77Score.margin_sharp", "NormalityChecker.Phase77Score.variance_identity", "NormalityChecker.Phase77Score.pool_upper_frequency"]
+proof = ["notes/phase77/Results.md"]
+related = ["GF-586"]

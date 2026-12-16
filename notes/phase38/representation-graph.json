@@ -10754,6 +10754,50 @@
       "witness_or_bound": "Use the uniform logarithm of 3τ and split the two inverse images of doubling by the row modulo four.",
       "bypass_conditions": "Exploit the joint distribution on the initialized grid, or a signed inequality that the model cannot satisfy.",
       "evidence_level": "Paper proof"
+    },
+    {
+      "id": "TT-P77-SPLIT",
+      "kind": "transfer_theorem",
+      "label": "Joint Weyl condition for a sparse complementary split in bases divisible by three",
+      "registry_ids": [
+        "LS-13"
+      ],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "statement": "The two coordinates have the joint Weyl property exactly when log 2 is normal in that base.",
+      "evidence_level": "Kernel-verified"
+    },
+    {
+      "id": "TT-P77-REPAIR",
+      "kind": "transfer_theorem",
+      "label": "Thin partition for prescribed translations and stabilizing patterns",
+      "registry_ids": [
+        "LS-19"
+      ],
+      "benchmarks": [],
+      "statement": "The countable real inputs are fixed before the partition is chosen.",
+      "evidence_level": "Kernel-verified"
+    },
+    {
+      "id": "BA-309",
+      "kind": "barrier",
+      "label": "A translation chosen after the partition can cancel a label",
+      "atlas_id": "BA-309",
+      "category": "information_limitation",
+      "registry_ids": [
+        "LS-18",
+        "LS-19"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Normality under arbitrary post-selected real translations.",
+      "blocked_mechanism": "Interchanging a prescribed countable translation list and the choice of a partition.",
+      "statement": "For any family of real summands a translation chosen after the summands can cancel one summand. The singleton coefficient pattern is bounded and nonconstant.",
+      "witness_or_bound": "Choose the negative of that summand. The resulting zero is not normal in any integer base.",
+      "bypass_conditions": "Specify the translations before the partition, or restrict the allowable dependence on the summands.",
+      "evidence_level": "Kernel-verified",
+      "lean_scope": "NormalityChecker.Phase76Adversary.universal_background_refuted instantiates this argument for the odd logarithm terms."
     }
   ],
   "edges": [
@@ -21413,6 +21457,38 @@
       "status": "established",
       "evidence_level": "Paper proof",
       "description": "Unbounded changing-pair counts on macroscopic pre-clearing subwindows at radix 20 or 40."
+    },
+    {
+      "id": "E-0633",
+      "source": "K-LN2",
+      "target": "TT-P77-SPLIT",
+      "edge_type": "distributional_equivalence",
+      "property": "normality",
+      "source_ids": [
+        "LS-13"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "established",
+      "evidence_level": "Kernel-verified",
+      "description": "In each base divisible by three, normality of log 2 is equivalent to the joint Weyl condition for the constructed pair. Neither side is asserted."
+    },
+    {
+      "id": "E-0634",
+      "source": "BA-309",
+      "target": "TT-P77-REPAIR",
+      "edge_type": "obstruction",
+      "property": "normality",
+      "source_ids": [
+        "LS-18",
+        "BA-309"
+      ],
+      "required_hypotheses": [],
+      "missing_hypotheses": [],
+      "status": "blocked",
+      "evidence_level": "Kernel-verified",
+      "description": "For any family of real summands a translation chosen after the summands can cancel one summand. The singleton coefficient pattern is bounded and nonconstant.",
+      "blocked_property": "Normality under arbitrary post-selected real translations."
     }
   ],
   "compositions": [

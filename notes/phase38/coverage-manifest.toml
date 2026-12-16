@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 777
-count_representation_synthesis = 182
-count_transfer_tool = 160
+total = 797
+count_representation_synthesis = 188
+count_transfer_tool = 166
 count_cancellation_rationalization = 72
-count_limitation = 100
-count_target_constant = 258
+count_limitation = 102
+count_target_constant = 264
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -3901,3 +3901,103 @@ reason = "Total variation after one and several independent jumps."
 id = "CC-68"
 category = "target_constant"
 reason = "Five first crossings for a translated Lambert sum."
+
+[[entry]]
+id = "GF-580"
+category = "target_constant"
+reason = "Counting exceptional ternary triples by a fivefold multiple."
+
+[[entry]]
+id = "GF-581"
+category = "transfer_tool"
+reason = "A sharp cost for exceptional ternary triples."
+
+[[entry]]
+id = "GF-582"
+category = "target_constant"
+reason = "Parity at an odd Pell row and its double."
+
+[[entry]]
+id = "GF-583"
+category = "target_constant"
+reason = "Paired Pell cuts and a shifted-grid digit test."
+
+[[entry]]
+id = "GF-584"
+category = "target_constant"
+reason = "Signed corrections for Euler’s number and its double."
+
+[[entry]]
+id = "LS-11"
+category = "transfer_tool"
+reason = "Mean square loss for choices of logarithm terms."
+
+[[entry]]
+id = "CC-69"
+category = "representation_synthesis"
+reason = "Fair binary digits with biased pairs in a signed Lambert sum."
+
+[[entry]]
+id = "LS-12"
+category = "representation_synthesis"
+reason = "One sparse subsum for a countable list of translations."
+
+[[entry]]
+id = "LS-13"
+category = "transfer_tool"
+reason = "Unequal rational forms and the diagonal of log 2."
+
+[[entry]]
+id = "LS-14"
+category = "limitation"
+reason = "A worst-case translation requires iterated-logarithm cost."
+
+[[entry]]
+id = "GF-585"
+category = "transfer_tool"
+reason = "A signed-product criterion on a covering set of ternary cuts."
+
+[[entry]]
+id = "LS-15"
+category = "representation_synthesis"
+reason = "A partition normal on every nonempty proper union."
+
+[[entry]]
+id = "LS-16"
+category = "representation_synthesis"
+reason = "A second partition with a thin bound on every class."
+
+[[entry]]
+id = "LS-17"
+category = "representation_synthesis"
+reason = "Avoiding the algebraic closure of a prescribed countable field."
+
+[[entry]]
+id = "LS-18"
+category = "limitation"
+reason = "An obstruction from bounded gaps between first indices."
+
+[[entry]]
+id = "CC-70"
+category = "target_constant"
+reason = "First-order discrepancy of the prime decimal."
+
+[[entry]]
+id = "GF-586"
+category = "transfer_tool"
+reason = "Half-interval switches and a winding criterion."
+
+[[entry]]
+id = "GF-587"
+category = "target_constant"
+reason = "Sharp support tests from six bins on the true logarithm split."
+
+[[entry]]
+id = "LS-19"
+category = "representation_synthesis"
+reason = "A thin partition for all prescribed patterns and their stabilizing extensions."
+
+[[entry]]
+id = "LS-20"
+category = "transfer_tool"
+reason = "Exchangeable color orderings and moments over the remaining pool."

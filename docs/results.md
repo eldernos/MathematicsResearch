@@ -88,6 +88,16 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-07](#ls-07) | Finite-depth termination at large order | Written proof | II |
 | [LS-09](#ls-09) | Joint rectangle frequencies at distinct localized orders | Lean | II |
 | [LS-10](#ls-10) | A computable common certificate depth for positive error | Lean | II |
+| [LS-11](#ls-11) | Mean square loss for choices of logarithm terms | Lean | II |
+| [LS-12](#ls-12) | One sparse subsum for a countable list of translations | Lean | II |
+| [LS-13](#ls-13) | Unequal rational forms and the diagonal of log 2 | Lean | II |
+| [LS-14](#ls-14) | A worst-case translation requires iterated-logarithm cost | Written proof | II |
+| [LS-15](#ls-15) | A partition normal on every nonempty proper union | Lean | II |
+| [LS-16](#ls-16) | A second partition with a thin bound on every class | Lean | II |
+| [LS-17](#ls-17) | Avoiding the algebraic closure of a prescribed countable field | Lean | II |
+| [LS-18](#ls-18) | An obstruction from bounded gaps between first indices | Lean | II |
+| [LS-19](#ls-19) | A thin partition for all prescribed patterns and their stabilizing extensions | Lean | II |
+| [LS-20](#ls-20) | Exchangeable color orderings and moments over the remaining pool | Lean | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -437,6 +447,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-66](#cc-66) | The word length at which rationally shifted Lambert laws depart from uniformity | Written proof |  |
 | [CC-67](#cc-67) | Total variation after one and several independent jumps | Lean |  |
 | [CC-68](#cc-68) | Five first crossings for a translated Lambert sum | Written proof |  |
+| [CC-69](#cc-69) | Fair binary digits with biased pairs in a signed Lambert sum | Written proof |  |
+| [CC-70](#cc-70) | First-order discrepancy of the prime decimal | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -734,6 +746,14 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-577](#gf-577) | A signed sine estimate on every ternary block | Lean |  |
 | [GF-578](#gf-578) | A fourth-root remainder for quadratic sine sums | Written proof |  |
 | [GF-579](#gf-579) | Two translated tests with the original six Pell harmonics | Written proof |  |
+| [GF-580](#gf-580) | Counting exceptional ternary triples by a fivefold multiple | Lean |  |
+| [GF-581](#gf-581) | A sharp cost for exceptional ternary triples | Lean + written deduction |  |
+| [GF-582](#gf-582) | Parity at an odd Pell row and its double | Lean |  |
+| [GF-583](#gf-583) | Paired Pell cuts and a shifted-grid digit test | Lean |  |
+| [GF-584](#gf-584) | Signed corrections for Euler’s number and its double | Lean |  |
+| [GF-585](#gf-585) | A signed-product criterion on a covering set of ternary cuts | Lean |  |
+| [GF-586](#gf-586) | Half-interval switches and a winding criterion | Lean |  |
+| [GF-587](#gf-587) | Sharp support tests from six bins on the true logarithm split | Lean |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
@@ -2244,6 +2264,155 @@ for every *s* in *T* terminates. At every depth at least *k*, the worst-prefix d
 - **Proof:** [localized-joint.md § what can be computed in certificate depth](../notes/phase13/localized-joint.md#what-can-be-computed-in-certificate-depth)
 - **Computation:** [test_localized_joint.lean](../scripts/test_localized_joint.lean)
 - **Related:** [LS-02](#ls-02) · [LS-03](#ls-03) · [LS-06](#ls-06) · [LS-07](#ls-07) · [LS-09](#ls-09)
+
+<a id="ls-11"></a>
+
+### LS-11 · Mean square loss for choices of logarithm terms
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+For a nonzero frequency and a common menu of b choices, the integrated squared loss on J in a period of length 4·5ᵏ is at most |J| divided by the period length and by b raised to the number of active levels.
+
+**Scope.** The finite-window orthogonality bound B2 has no assertion about the undeleted infinite sum.
+
+- **Lean:** [`B2`](../NormalityChecker/Phase74Bessel.lean#L595) · [`integrated_B`](../NormalityChecker/Phase74Bessel.lean#L549)
+- **Fully qualified:** `NormalityChecker.Phase74Bessel.B2`, `NormalityChecker.Phase74Bessel.integrated_B`
+- **Proof:** [Results.md](../notes/phase74/Results.md)
+- **Computation:** [menu_orthogonality_arith.py](../notes/phase74/certificates/menu_orthogonality_arith.py)
+- **Related:** [GF-216](#gf-216)
+
+<a id="ls-12"></a>
+
+### LS-12 · One sparse subsum for a countable list of translations
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+For any countable list of real x, one nonempty set D of positive odd indices excluding 1 gives x − U(D) normal for every listed x in every base divisible by 3. Here U(D) sums 2/(m·3ᵐ) over D and D uses at most log-star X terms through X ≥ 1.
+
+**Scope.** Log-star uses the tower starting at 1 and iterating powers of two. A classical existence statement. The list precedes D.
+
+- **Lean:** [`all_words`](../NormalityChecker/Phase75Normal.lean#L27) · [`sparse_weyl`](../NormalityChecker/Phase75Bridge.lean#L641) · [`dyadic_pair`](../NormalityChecker/Phase75Cancel.lean#L501) · [`dyadic_limit`](../NormalityChecker/Phase75Gram.lean#L572)
+- **Fully qualified:** `NormalityChecker.Phase75Normal.all_words`, `NormalityChecker.Phase75Bridge.sparse_weyl`, `NormalityChecker.Phase75Cancel.dyadic_pair`, `NormalityChecker.Phase75Gram.dyadic_limit`
+- **Proof:** [Results.md](../notes/phase75/Results.md)
+- **Related:** [LS-11](#ls-11)
+
+<a id="ls-13"></a>
+
+### LS-13 · Unequal rational forms and the diagonal of log 2
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+There are positive complementary subsums U + V = log 2 with U as sparse as in LS-12. Every cU + dV with distinct rational c,d is normal in all bases divisible by three. In each such base the joint Weyl condition for the pair is equivalent to normality of log 2.
+
+**Scope.** No conclusion for equal coefficients. The additional step from the joint Fourier criterion to a joint interval law uses multidimensional Weyl theory.
+
+- **Lean:** [`exact_split`](../NormalityChecker/Phase75Diagonal.lean#L60) · [`joint_iff`](../NormalityChecker/Phase75Diagonal.lean#L43) · [`complementary`](../NormalityChecker/Phase75Normal.lean#L105)
+- **Fully qualified:** `NormalityChecker.Phase75Diagonal.exact_split`, `NormalityChecker.Phase75Diagonal.joint_iff`, `NormalityChecker.Phase75Normal.complementary`
+- **Proof:** [Results.md](../notes/phase75/Results.md)
+- **Related:** [LS-12](#ls-12)
+
+<a id="ls-14"></a>
+
+### LS-14 · A worst-case translation requires iterated-logarithm cost
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+There is a computable x for which simple ternary normality of x − U(D) forces at least log-star X − O(1) terms through every sufficiently large X.
+
+**Scope.** The constant may depend on D. This is an adversarial background, not the fixed background zero. D need not be computable.
+
+- **Proof:** [Results.md](../notes/phase75/Results.md)
+- **Related:** [LS-12](#ls-12)
+
+<a id="ls-15"></a>
+
+### LS-15 · A partition normal on every nonempty proper union
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+Given a real sequence containing 0 and an increasing divergent allowance, one partition of the odd logarithm terms into infinitely many infinite classes works for every bounded nonconstant integer coefficient sequence, every listed translation and every base divisible by 3. Every nonempty proper union is normal.
+
+**Scope.** Each positive-index class has the iterated-logarithm bound of LS-12. Their combined allowance is log-star times the prescribed nondecreasing function at max(1,log-star). Class zero is unrestricted in size. Constant patterns are excluded.
+
+- **Lean:** [`all_unions`](../NormalityChecker/Phase76Union.lean#L64) · [`exists_grid`](../NormalityChecker/Phase76Union.lean#L50) · [`universal_completed`](../NormalityChecker/Phase76Pool.lean#L804) · [`union_combo`](../NormalityChecker/Phase76UnionForms.lean#L53)
+- **Fully qualified:** `NormalityChecker.Phase76Union.all_unions`, `NormalityChecker.Phase76Union.exists_grid`, `NormalityChecker.Phase76Pool.universal_completed`, `NormalityChecker.Phase76UnionForms.union_combo`
+- **Proof:** [Results.md](../notes/phase76/Results.md)
+- **Related:** [LS-12](#ls-12) · [LS-13](#ls-13)
+
+<a id="ls-16"></a>
+
+### LS-16 · A second partition with a thin bound on every class
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+Given a sequence of translations, one partition of all odd logarithm terms into infinite classes makes every nonzero finite integer form normal after every listed shift in all bases divisible by 3. Each class uses at most max(1,log-star X) terms through X ≥ 1.
+
+**Scope.** The count includes at most one extra term in each class. No assertion about arbitrary infinite unions follows from this finite-form result.
+
+- **Lean:** [`finite_forms`](../NormalityChecker/Phase76Thin.lean#L20) · [`B_result`](../NormalityChecker/Phase76Partition.lean#L716)
+- **Fully qualified:** `NormalityChecker.Phase76Thin.finite_forms`, `NormalityChecker.Phase76Partition.B_result`
+- **Proof:** [Results.md](../notes/phase76/Results.md)
+- **Related:** [LS-15](#ls-15)
+
+<a id="ls-17"></a>
+
+### LS-17 · Avoiding the algebraic closure of a prescribed countable field
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+For a countable real subfield containing log 2 there is a sparse split as in LS-13 with U transcendental over that field. Normality of the unequal rational forms persists after any real translation algebraic over the field.
+
+**Scope.** Avoidance is unconditional. The separate statement of algebraic independence over the rationals takes the real Hermite–Lindemann implication as an explicit hypothesis.
+
+- **Lean:** [`avoid`](../NormalityChecker/Phase76Avoid.lean#L83) · [`independent_iff`](../NormalityChecker/Phase76Avoid.lean#L163) · [`appendix_one`](../NormalityChecker/Phase76Avoid.lean#L182)
+- **Fully qualified:** `NormalityChecker.Phase76Avoid.avoid`, `NormalityChecker.Phase76Avoid.Split.independent_iff`, `NormalityChecker.Phase76Avoid.appendix_one`
+- **Proof:** [Results.md](../notes/phase76/Results.md)
+- **Related:** [LS-13](#ls-13)
+
+<a id="ls-18"></a>
+
+### LS-18 · An obstruction from bounded gaps between first indices
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+Suppose infinitely many distinct positive labels have strictly increasing first odd indices with gaps at most G. For every real translation, a bounded nonconstant integer pattern can make the translated sum nonnormal in every integer base.
+
+**Scope.** The coefficient bound is 2(1+G)3ᴳ. This signed obstruction does not settle the unrestricted binary problem for partitions with growing gaps.
+
+- **Lean:** [`bounded_gap_refutes_goalA`](../NormalityChecker/Phase76Adversary.lean#L345) · [`universal_background_refuted`](../NormalityChecker/Phase76Adversary.lean#L92) · [`kakeya_greedy_interval`](../NormalityChecker/Phase76Adversary.lean#L226)
+- **Fully qualified:** `NormalityChecker.Phase76Adversary.bounded_gap_refutes_goalA`, `NormalityChecker.Phase76Adversary.universal_background_refuted`, `NormalityChecker.Phase76Adversary.kakeya_greedy_interval`
+- **Proof:** [Results.md](../notes/phase76/Results.md)
+- **Related:** [LS-15](#ls-15) · [LS-16](#ls-16)
+
+<a id="ls-19"></a>
+
+### LS-19 · A thin partition for all prescribed patterns and their stabilizing extensions
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+For any lists of real translations and bounded integer patterns, one partition as thin as LS-16 works for all nonconstant listed patterns. It also works for every bounded nonconstant integer pattern eventually constant along one chosen infinite subsequence of labels.
+
+**Scope.** In particular a partition exists for all computable proper unions. This is not a computable partition theorem. Normality holds in every base divisible by 3.
+
+- **Lean:** [`repair`](../NormalityChecker/Phase77Repair.lean#L389) · [`lists`](../NormalityChecker/Phase77Repair.lean#L458) · [`computable`](../NormalityChecker/Phase77Repair.lean#L577) · [`odd_sets_uncountable`](../NormalityChecker/Phase77Repair.lean#L547)
+- **Fully qualified:** `NormalityChecker.Phase77Repair.repair`, `NormalityChecker.Phase77Repair.lists`, `NormalityChecker.Phase77Repair.computable`, `NormalityChecker.Phase77Repair.odd_sets_uncountable`
+- **Proof:** [Results.md](../notes/phase77/Results.md)
+- **Related:** [LS-15](#ls-15) · [LS-16](#ls-16)
+
+<a id="ls-20"></a>
+
+### LS-20 · Exchangeable color orderings and moments over the remaining pool
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft)
+
+Under exchangeable draws, for a fixed color multiset on r ≥ 4 positions with every multiplicity ≤ r−2, a specified order has conditional probability at most 1 divided by the binomial coefficient r choose 2. The restricted second moment charges each subpool against the full remaining menu.
+
+**Scope.** The finite inequality holds as a mass comparison even for a null conditioning event. The analytic bound requires the frequency and shell hypotheses of signed_full. No almost-sure extension theorem is asserted.
+
+- **Lean:** [`conditional_allMatch`](../NormalityChecker/Phase77Exchange.lean#L293) · [`injection_allMatch`](../NormalityChecker/Phase77Exchange.lean#L346) · [`full_denominator`](../NormalityChecker/Phase77Exchange.lean#L473) · [`signed_full`](../NormalityChecker/Phase77Exchange.lean#L498)
+- **Fully qualified:** `NormalityChecker.Phase77Exchange.conditional_allMatch`, `NormalityChecker.Phase77Exchange.injection_allMatch`, `NormalityChecker.Phase77Exchange.full_denominator`, `NormalityChecker.Phase77Exchange.signed_full`
+- **Proof:** [Results.md](../notes/phase77/Results.md)
+- **Related:** [LS-19](#ls-19) · [LS-11](#ls-11)
 
 <a id="gf-126"></a>
 
@@ -8041,6 +8210,36 @@ Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first
 - **Computation:** [crossing.py](../notes/phase72/crossing.py)
 - **Related:** [CC-66](#cc-66) · [CC-67](#cc-67) · [CC-61](#cc-61)
 
+<a id="cc-69"></a>
+
+### CC-69 · Fair binary digits with biased pairs in a signed Lambert sum
+
+**Evidence:** Written proof
+
+Assuming Ringer’s transfer, the sum over odd squarefree d of 1/(2^(*kd*)+1), for integer k ≥ 1, has fair binary digits and frequency of 00 strictly above 1/4 on each fixed progression of starts.
+
+**Scope.** Conditional on the external transfer. The enclosure calculation concerns the probability law. This is a constructed Lambert sum.
+
+- **Proof:** [Results.md](../notes/phase74/Results.md)
+- **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 and Lemma 3.7 (unrefereed).
+- **Computation:** [lambert_signed_enclosure.py](../notes/phase74/certificates/lambert_signed_enclosure.py)
+- **Related:** [CC-52](#cc-52)
+
+<a id="cc-70"></a>
+
+### CC-70 · First-order discrepancy of the prime decimal
+
+**Evidence:** Written proof
+
+For the decimal concatenating all primes, extreme interval discrepancy has order 1/log N. The limit points of (log₁₀ N)(1/10 − Z/N), where Z counts zeros in the first N places, fill [137174211/1234567900, 1/5].
+
+**Scope.** Uniform first-order profile including words crossing into the following prime. The computation verifies finite optimization and enclosure steps. It does not prove the analytic estimates.
+
+- **Proof:** [Results.md](../notes/phase76/Results.md)
+- **External inputs:** Christopher Anderson, First-order discrepancy of the Copeland–Erdős decimal, alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1 (2026). Prime number theorem, Siegel–Walfisz, Vaughan’s exponential sum estimate and the Erdős–Turán inequality.
+- **Computation:** [verify.py](../notes/phase76/prime-first-order/Primes/verify.py) · [Constants.py](../notes/phase76/prime-first-order/Primes/Constants.py) · [AllDigits.py](../notes/phase76/prime-first-order/Primes/AllDigits.py) · [Tighter.py](../notes/phase76/prime-first-order/Primes/Tighter.py)
+- **Related:** [GF-564](#gf-564)
+
 <a id="sy-08"></a>
 
 ### SY-08 · Jointly normal components of logarithms, pi and rational targets
@@ -12626,6 +12825,129 @@ On the GF-571 rows put a = {3ʲp/q}, v = a on even rows and v = {1/2−a} on odd
 
 - **Proof:** [Quadratic.md](../notes/phase72/Quadratic.md)
 - **Related:** [GF-571](#gf-571) · [GF-576](#gf-576)
+
+<a id="gf-580"></a>
+
+### GF-580 · Counting exceptional ternary triples by a fivefold multiple
+
+**Evidence:** Lean
+
+For any real x with x² = ax + b and integer a,b, let D count length-three words outside 002, 022, 220, 200, 111 in the first N fractional trits. Then liminf D/√N ≥ 1.
+
+**Scope.** The proof transfers a digit count for 5x. It does not identify a recurring trit of x.
+
+- **Lean:** [`transfer`](../NormalityChecker/Phase73Transfer.lean#L78) · [`sqrt_bound`](../NormalityChecker/Phase73Transfer.lean#L114) · [`liminf_D`](../NormalityChecker/Phase73Transfer.lean#L155)
+- **Fully qualified:** `NormalityChecker.Phase73Transfer.transfer`, `NormalityChecker.Phase73Transfer.sqrt_bound`, `NormalityChecker.Phase73Transfer.liminf_D`
+- **Proof:** [Results.md](../notes/phase73/Results.md)
+- **Related:** [GF-568](#gf-568)
+
+<a id="gf-581"></a>
+
+### GF-581 · A sharp cost for exceptional ternary triples
+
+**Evidence:** Lean + written deduction
+
+Let D be the count in GF-580, C the count of ones and Φ the sum of 128 cos(2πt) − 52 cos(4πt) − 45 at t = 3ʲx for 0 ≤ j < N. For all real x, Φ + 225 C ≥ 7D − 175. No larger coefficient of D works with a constant loss.
+
+**Scope.** Lean proves sharpness and the implication from a rational table. The particular table is independently checked outside Lean. Recurrence still requires an upper estimate.
+
+- **Lean:** [`rational_graph_bound`](../NormalityChecker/Phase73Finite.lean#L166) · [`coefficient_iff`](../NormalityChecker/Phase73Results.lean#L17) · [`sharp`](../NormalityChecker/Phase73Sharp.lean#L65) · [`rational_radius`](../NormalityChecker/Phase73Results.lean#L35)
+- **Fully qualified:** `NormalityChecker.Phase73Transfer.rational_graph_bound`, `NormalityChecker.Phase73Transfer.coefficient_iff`, `NormalityChecker.Phase73Transfer.sharp`, `NormalityChecker.Phase73Transfer.rational_radius`
+- **Proof:** [Results.md](../notes/phase73/Results.md)
+- **External inputs:** The rational premises are discharged by the finite certificate in section 5 of the proof.
+- **Computation:** [graph_check.py](../notes/phase73/graph_check.py) · [graph_certificate.json](../notes/phase73/graph_certificate.json)
+- **Related:** [GF-580](#gf-580)
+
+<a id="gf-582"></a>
+
+### GF-582 · Parity at an odd Pell row and its double
+
+**Evidence:** Lean
+
+For odd n ≥ 3 put p + q√2 = (1 + √2)ⁿ, j(n) = ⌊log₃(pq)⌋ − 3. Then j(2n) − 2j(n) lies in {4,5,6}. Disagreement between the floor parities at the two cuts forces a middle trit of 2√2 between them.
+
+**Scope.** The floor at cut i is ⌊2·3ⁱ√2⌋. The update and parity formulas apply to initialized rows. Arbitrarily late disagreements are open.
+
+- **Lean:** [`main`](../NormalityChecker/Phase74Blind.lean#L326) · [`quadratic_update`](../NormalityChecker/Phase74Blind.lean#L259) · [`floor_parity_odd_row`](../NormalityChecker/Phase74Blind.lean#L196) · [`flip_window`](../NormalityChecker/Phase74Blind.lean#L277)
+- **Fully qualified:** `NormalityChecker.Phase74Blind.main`, `NormalityChecker.Phase74Blind.quadratic_update`, `NormalityChecker.Phase74Blind.floor_parity_odd_row`, `NormalityChecker.Phase74Blind.flip_window`
+- **Proof:** [Results.md](../notes/phase74/Results.md)
+- **Computation:** [pell_odd_rows.py](../notes/phase74/certificates/pell_odd_rows.py)
+- **Related:** [GF-571](#gf-571) · [GF-576](#gf-576)
+
+<a id="gf-583"></a>
+
+### GF-583 · Paired Pell cuts and a shifted-grid digit test
+
+**Evidence:** Lean
+
+Arbitrarily late selected rows with negative sign test imply recurring ones of 2√2 and both outer trits of √2. For the upper grid with displacement in [0,40/81], a length-m floor word containing 2 forces a 2 within m+4 places of the original expansion.
+
+**Scope.** The row selection, sign and grid hypotheses are as in sections 2 and 3. The finite examples do not prove recurrence.
+
+- **Lean:** [`recurrence`](../NormalityChecker/Phase74Pair.lean#L421) · [`mismatch`](../NormalityChecker/Phase74Pair.lean#L316) · [`bounded_return`](../NormalityChecker/Phase74Pair.lean#L380) · [`exists_trit_of_U_not_mem_Bwrap`](../NormalityChecker/Phase74Grid.lean#L329) · [`exists_two_of_U_not_omits`](../NormalityChecker/Phase74Grid.lean#L342) · [`row47`](../NormalityChecker/Phase74Grid.lean#L639)
+- **Fully qualified:** `NormalityChecker.Phase74Pair.recurrence`, `NormalityChecker.Phase74Pair.mismatch`, `NormalityChecker.Phase74Pair.bounded_return`, `NormalityChecker.Phase74Grid.exists_trit_of_U_not_mem_Bwrap`, `NormalityChecker.Phase74Grid.exists_two_of_U_not_omits`, `NormalityChecker.Phase74Grid.row47`
+- **Proof:** [Results.md](../notes/phase74/Results.md)
+- **Related:** [GF-582](#gf-582) · [GF-576](#gf-576)
+
+<a id="gf-584"></a>
+
+### GF-584 · Signed corrections for Euler’s number and its double
+
+**Evidence:** Lean
+
+For irrational z, arbitrarily late windows with absolute correction sum at least two characterize recurring middle trits of z. Weighting corrections by floor parity gives the corresponding criterion for 2z. The initialized Padé row tests specialize these equivalences to e and 2e.
+
+**Scope.** The late window conditions are open. The exact tests distinguish the two multipliers.
+
+- **Lean:** [`recurrent_iff`](../NormalityChecker/Phase74Allocation.lean#L509) · [`central_tests`](../NormalityChecker/Phase74Allocation.lean#L513) · [`row_iff`](../NormalityChecker/Phase74Allocation.lean#L926) · [`euler_row_tests`](../NormalityChecker/Phase74Allocation.lean#L942)
+- **Fully qualified:** `NormalityChecker.Phase74Allocation.recurrent_iff`, `NormalityChecker.Phase74Allocation.central_tests`, `NormalityChecker.Phase74Allocation.Pade.row_iff`, `NormalityChecker.Phase74Allocation.Pade.euler_row_tests`
+- **Proof:** [Results.md](../notes/phase74/Results.md)
+- **Related:** [GF-575](#gf-575)
+
+<a id="gf-585"></a>
+
+### GF-585 · A signed-product criterion on a covering set of ternary cuts
+
+**Evidence:** Lean
+
+Let v,w be successive sines of the ternary orbit of an irrational x, sampled on a set whose second cuts cover all large indices within G forward places. Put H = (9ᴳ−1)/8. If the lower limit of the ratio of the sum of 2vw to the sum of w² is below 2/3 + 2/(81H²), both outer trits recur.
+
+**Scope.** The strict upper bound is open on the initialized Pell clock. The separate fourth-root variant takes signed defect inputs as hypotheses.
+
+- **Lean:** [`ratio_test`](../NormalityChecker/Phase75Product.lean#L364) · [`relative_bound`](../NormalityChecker/Phase75Product.lean#L336) · [`cover_energy`](../NormalityChecker/Phase75Product.lean#L217) · [`flip_charge`](../NormalityChecker/Phase75Product.lean#L139) · [`pell_ratio_test`](../NormalityChecker/Phase75Product.lean#L796)
+- **Fully qualified:** `NormalityChecker.Phase75Product.ratio_test`, `NormalityChecker.Phase75Product.relative_bound`, `NormalityChecker.Phase75Product.cover_energy`, `NormalityChecker.Phase75Product.flip_charge`, `NormalityChecker.Phase75Product.pell_ratio_test`
+- **Proof:** [Products.md](../notes/phase75/Products.md)
+- **Related:** [GF-577](#gf-577) · [GF-578](#gf-578)
+
+<a id="gf-586"></a>
+
+### GF-586 · Half-interval switches and a winding criterion
+
+**Evidence:** Lean
+
+At cut n the orbit of x/2 switches halves at the next step exactly when digit n+1 of x is 1 in base three. Nonzero centered winding on arbitrarily late closed polygons is equivalent to recurrence of both outer trits of the underlying real.
+
+**Scope.** The winding equivalence uses all cuts. Lower and strict upper half visits treat the boundary 1/2 separately.
+
+- **Lean:** [`switch_half_iff`](../NormalityChecker/Phase77Tag.lean#L666) · [`middle_count_half`](../NormalityChecker/Phase77Tag.lean#L682) · [`polyRecurs_iff`](../NormalityChecker/Phase77Tag.lean#L921) · [`polyRecurs_half_iff`](../NormalityChecker/Phase77Tag.lean#L945)
+- **Fully qualified:** `NormalityChecker.Phase77Tag.switch_half_iff`, `NormalityChecker.Phase77Tag.middle_count_half`, `NormalityChecker.Phase77Tag.polyRecurs_iff`, `NormalityChecker.Phase77Tag.polyRecurs_half_iff`
+- **Proof:** [Results.md](../notes/phase77/Results.md)
+- **Related:** [GF-569](#gf-569)
+
+<a id="gf-587"></a>
+
+### GF-587 · Sharp support tests from six bins on the true logarithm split
+
+**Evidence:** Lean
+
+Split the odd series of log 2 at indices 3ⁱ5ʲ. Add the two sixth-bin indices modulo six on the nine windows of section 2. If four times the sum of squared counts is strictly below the squared total for arbitrarily late packets, both outer trits recur. At half scale the same test forces digit 1. At full scale a factor of five forces all three trits.
+
+**Scope.** Kernel-verified implications only. All three packet hypotheses are open. Positive upper frequency uses a fixed margin.
+
+- **Lean:** [`direct`](../NormalityChecker/Phase77Original.lean#L57) · [`both_outer`](../NormalityChecker/Phase77Original.lean#L45) · [`middle`](../NormalityChecker/Phase77Original.lean#L51) · [`log_identity`](../NormalityChecker/Phase77Original.lean#L23) · [`margin_sharp`](../NormalityChecker/Phase77Score.lean#L500) · [`variance_identity`](../NormalityChecker/Phase77Score.lean#L76) · [`pool_upper_frequency`](../NormalityChecker/Phase77Score.lean#L972)
+- **Fully qualified:** `NormalityChecker.Phase77Original.direct`, `NormalityChecker.Phase77Original.both_outer`, `NormalityChecker.Phase77Original.middle`, `NormalityChecker.Phase77Original.log_identity`, `NormalityChecker.Phase77Score.margin_sharp`, `NormalityChecker.Phase77Score.variance_identity`, `NormalityChecker.Phase77Score.pool_upper_frequency`
+- **Proof:** [Results.md](../notes/phase77/Results.md)
+- **Related:** [GF-586](#gf-586)
 
 ## Counterexamples and impossibility results
 

@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 71"
+status_as_of = "Phase 77"
 category_count = 5
-record_count = 308
+record_count = 309
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -4962,3 +4962,19 @@ bypass_conditions = "Exploit the joint distribution on the initialized grid, or 
 evidence_level = "Paper proof"
 lean_scope = "The actual reader is formalized in Phase71Pell. The counterexamples are on paper."
 sources = ["notes/phase71/Pell/Controls.md", "notes/phase71/Pell/check.py"]
+
+[[barrier]]
+id = "BA-309"
+name = "A translation chosen after the partition can cancel a label"
+category = "information_limitation"
+registry_ids = ["LS-18", "LS-19"]
+expansion_ids = []
+benchmarks = []
+target_property = "Normality under arbitrary post-selected real translations."
+blocked_mechanism = "Interchanging a prescribed countable translation list and the choice of a partition."
+statement = "For any family of real summands a translation chosen after the summands can cancel one summand. The singleton coefficient pattern is bounded and nonconstant."
+witness_or_bound = "Choose the negative of that summand. The resulting zero is not normal in any integer base."
+bypass_conditions = "Specify the translations before the partition, or restrict the allowable dependence on the summands."
+evidence_level = "Kernel-verified"
+lean_scope = "NormalityChecker.Phase76Adversary.universal_background_refuted instantiates this argument for the odd logarithm terms."
+sources = ["NormalityChecker/Phase76Adversary.lean", "notes/phase76/Results.md"]

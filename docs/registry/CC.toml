@@ -1318,3 +1318,27 @@ inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lamber
 proof = ["notes/phase72/Crossing.md"]
 computation = ["notes/phase72/crossing.py"]
 related = ["CC-66", "CC-67", "CC-61"]
+
+[[result]]
+id = "CC-69"
+title = "Fair binary digits with biased pairs in a signed Lambert sum"
+topic = "classical"
+status = "paper"
+statement = "Assuming Ringer’s transfer, the sum over odd squarefree d of 1/(2^(*kd*)+1), for integer k ≥ 1, has fair binary digits and frequency of 00 strictly above 1/4 on each fixed progression of starts."
+scope = "Conditional on the external transfer. The enclosure calculation concerns the probability law. This is a constructed Lambert sum."
+proof = ["notes/phase74/Results.md"]
+inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 and Lemma 3.7 (unrefereed)."]
+computation = ["notes/phase74/certificates/lambert_signed_enclosure.py"]
+related = ["CC-52"]
+
+[[result]]
+id = "CC-70"
+title = "First-order discrepancy of the prime decimal"
+topic = "classical"
+status = "paper"
+statement = "For the decimal concatenating all primes, extreme interval discrepancy has order 1/log N. The limit points of (log₁₀ N)(1/10 − Z/N), where Z counts zeros in the first N places, fill [137174211/1234567900, 1/5]."
+scope = "Uniform first-order profile including words crossing into the following prime. The computation verifies finite optimization and enclosure steps. It does not prove the analytic estimates."
+proof = ["notes/phase76/Results.md"]
+inputs = ["Christopher Anderson, First-order discrepancy of the Copeland–Erdős decimal, alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1 (2026).", "Prime number theorem, Siegel–Walfisz, Vaughan’s exponential sum estimate and the Erdős–Turán inequality."]
+computation = ["notes/phase76/prime-first-order/Primes/verify.py", "notes/phase76/prime-first-order/Primes/Constants.py", "notes/phase76/prime-first-order/Primes/AllDigits.py", "notes/phase76/prime-first-order/Primes/Tighter.py"]
+related = ["GF-564"]
