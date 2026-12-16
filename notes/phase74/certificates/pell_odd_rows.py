@@ -24,7 +24,7 @@ A = [p[n] ** 2 + 2 * q[n] ** 2 for n in range(ROWS + 1)]
 
 
 def jj(x):
-    j = max(0, int(x.bit_length() / 1.584962500721156) - 2)
+    j = x.bit_length() // 2
     while 3 ** (j + 1) <= x:
         j += 1
     while 3 ** j > x:
