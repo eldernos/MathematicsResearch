@@ -7,7 +7,7 @@ public import NormalityChecker.Phase75Normal
 open NormalityChecker
 
 /-!
-Stage s here is stage j = s+1 in the proposal. Column i represents positive
+We index the stages by s = 0, 1, …, so the first stage has j = s+1 = 1. Column i represents positive
 label i+1 in A, and piece i+1 in B. Inactive entries have no significance.
 -/
 open Phase75Bridge Phase75Cancel Phase75Normal NormalityChecker

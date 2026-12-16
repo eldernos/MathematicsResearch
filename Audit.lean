@@ -3196,3 +3196,43 @@ run_cmd do
     unless unexpected.isEmpty do
       throwError "{decl} depends on unexpected axioms {unexpected}"
     logInfo m!"{decl}: {axioms}"
+
+-- Sanity checks on the selection parameters and the independent obstruction model.
+section
+open NormalityChecker Filter
+
+-- The hypotheses of the all-unions theorem are satisfiable (w = id, X = 0).
+example : ∃ D : ℕ → Set ℕ, Phase76Partition.Part D := by
+  obtain ⟨D, hD, -⟩ := Phase76Union.all_unions (X := fun _ => (0:ℝ)) (w := id)
+    monotone_id tendsto_id ⟨0, rfl⟩
+  exact ⟨D, hD⟩
+
+-- Phase75Normal.all_words has no hypotheses beyond the list X.
+example : ∃ D : Set ℕ, D ⊆ Phase75Normal.oddTerms ∧ D.Nonempty := by
+  obtain ⟨D, hD, hne, -⟩ := Phase75Normal.all_words (fun _ => (0:ℝ))
+  exact ⟨D, hD, hne⟩
+
+-- Phase77Repair.computable: instantiate with X = 0 and read off a partition.
+example : ∃ D : ℕ → Set ℕ, Phase76Partition.Part D := by
+  obtain ⟨D, hD, -⟩ := Phase77Repair.computable (fun _ => (0:ℝ))
+  exact ⟨D, hD⟩
+
+example : Phase76Adversary.oddTerms = Phase75Normal.oddTerms := rfl
+example : Phase76Adversary.term = Phase75Cancel.term := rfl
+example : Phase76Adversary.subsum = Phase75Bridge.subsum := rfl
+example : Phase76Adversary.count = Phase75Bridge.count := rfl
+example : Phase76Adversary.logStar = Phase75Bridge.logStar := by
+  have same (n : ℕ) : Phase76Adversary.tower n = Phase75Bridge.tower n := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Phase76Adversary.tower, Phase75Bridge.tower, ih]
+  funext x
+  unfold Phase76Adversary.logStar Phase75Bridge.logStar
+  apply Nat.le_antisymm
+  · apply Nat.find_min'
+    rw [same]
+    exact Nat.find_spec (Phase75Bridge.tower_covers x)
+  · apply Nat.find_min'
+    rw [← same]
+    exact Nat.find_spec (Phase76Adversary.tower_covers x)
+end

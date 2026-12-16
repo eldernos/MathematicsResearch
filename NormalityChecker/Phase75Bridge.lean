@@ -7,7 +7,7 @@ public import NormalityChecker.Phase75Cancel
 
 open NormalityChecker
 
-/-! Concrete menus, dyadic character tests and one-step selection for §§3.1–3.4.
+/-! Concrete menus, dyadic character tests and one-step selection for a common sparse selector.
 The parameter t of an entry is stored in the history, newest first. -/
 namespace NormalityChecker.Phase75Bridge
 open Finset Phase75Cancel Phase75Gram

@@ -12,7 +12,7 @@ open NormalityChecker
 /-!
 # Phase 77 · one all-thin partition for a prescribed countable list of patterns
 
-Labels are `0,1,2,…` (label `l` here is positive label `l+1` in the proposal).
+Labels are `0,1,2,…` (label `l` here is positive label `l+1` in the mathematical description).
 Every label carries a sparse core `col P l` from the Phase 76 grid construction with
 `K = stair`. An infinite diagonal set `J = range j` of labels, chosen inside an arbitrary
 infinite reservoir `R` (for instance the even labels), receives the leftover odd indices,

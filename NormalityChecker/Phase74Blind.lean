@@ -316,7 +316,7 @@ theorem P_lt_A (n : ℕ) : P n < A n := by
 theorem P_ge_27 {n : ℕ} (hn : 3 ≤ n) : 27 ≤ P n :=
   (show 27 ≤ P 3 by decide).trans (P_mono hn)
 
-/-- **Main blind statement.** For an odd row `n ≥ 3`, with Pell cuts
+/-- **Odd row and double.** For an odd row `n ≥ 3`, with Pell cuts
 `c = ⌊log₃ P_n⌋ - 3` and `c' = ⌊log₃ P_{2n}⌋ - 3`:
 the exponent update is `c' = 2c + k + 3` with `k ∈ {1,2,3}`, and the canonical
 residue at `c'` modulo `P_n` is the quadratic image of the residue at `c`;

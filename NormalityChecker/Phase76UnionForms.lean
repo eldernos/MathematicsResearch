@@ -7,9 +7,8 @@ public import NormalityChecker.Phase76Union
 open NormalityChecker
 
 /-! Further consequences of Phase76Union.all_unions.
-Reconstructs: (i) rational scalars and shifts by Wall-type invariance already in the pinned library,
-(ii) a single partition whose finite integer combinations of unions of *positive* labels
-indexed by an almost disjoint family are normal and nonzero. No new axioms. -/
+The coefficients of unions are added label by label. Normality requires
+a nonzero combined coefficient on some positive label. -/
 open Phase75Bridge Phase76Partition NormalityChecker Filter Finset
 noncomputable section
 namespace NormalityChecker.Phase76UnionForms

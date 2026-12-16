@@ -332,6 +332,13 @@ def literal := "import Invisible"
     def test_axiom_validator_fails_closed(self):
         full = ("Auditing 1 public declarations.\nAuditing 0 private or internal ArithmeticOptimization declarations.\n"
                 "Audit.lean:10:0: info: theorem_name: [propext,\n Classical.choice,\n Quot.sound]\n")
+        with self.assertRaisesRegex(ValueError, "incomplete Phase"):
+            runner.validate_axiom_output(full, mode="axioms-full")
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(30))
+        full += "Phases 73–77: 30 declarations including generated names.\n"
+        for invalid in (full.replace("Test15.", "Test14."), full.replace("77: 30", "77: 31")):
+            with self.assertRaisesRegex(ValueError, "incomplete Phase"):
+                runner.validate_axiom_output(invalid, mode="axioms-full")
         runner.validate_axiom_output(full, mode="axioms-full")
         runner.validate_axiom_output("Verification audited 10 of 10 declarations.", mode="axioms-targeted")
         runner.validate_axiom_output("'example' depends on axioms: [propext]\n" + full, mode="axioms-full")
