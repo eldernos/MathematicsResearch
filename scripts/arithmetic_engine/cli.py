@@ -335,6 +335,8 @@ def main(argv=None):
     sys.set_int_max_str_digits(0)
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    from . import proof_cli
+    proof_cli.options(actions.add_parser("proof", help="offline proof and obligation index"))
     actions.add_parser("adapters")
     queue = actions.add_parser("submit")
     queue.add_argument("db", type=Path)
@@ -408,6 +410,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     args.state_dir = getattr(args, "state_dir", None)
     try:
+        if args.action == "proof":
+            return proof_cli.dispatch(args, output)
         if args.action == "paired-log":
             return paired_log.dispatch(args, output)
         if shared_command(args):

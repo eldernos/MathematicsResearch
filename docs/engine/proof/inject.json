@@ -1,0 +1,18 @@
+{
+  "tasks": [
+    {"kind":"multiplicity","r":4,"colors":4},
+    {"kind":"multiplicity","r":14,"colors":4},
+    {"kind":"multiplicity","r":9,"colors":5},
+    {"kind":"menu","colouring":[0,1,2,3,0,1,2,3],"target":[0,1,2,3]},
+    {"kind":"menu","colouring":[0,0,1,1,2,2,3,3],"target":[0,1,2,3]},
+    {"kind":"menu","colouring":[0,0,0,1,1,2,3,0],"target":[0,0,0,1]},
+    {"kind":"menu","colouring":[0,1,0,1,0,1],"target":[0,1,0,1]},
+    {"kind":"subpool","B":8,"j":3,"i":2,"subpool":[5]},
+    {"kind":"subpool","B":7,"j":4,"i":3,"subpool":[0,1]},
+    {"kind":"subpool","B":6,"j":3,"i":3,"subpool":[1,2,3,4]},
+    {"kind":"prefix","q":3,"length":6,"base":0},
+    {"kind":"prefix","q":2,"length":5,"base":1},
+    {"kind":"union","menus":[[0,1,0,1],[0,1,0,1,2],[0,0,1,1,2,2]]},
+    {"kind":"union","menus":[[0,1,2],[0,1,2,3],[0,1,2,3,0],[0,1,2,3,0,1]]}
+  ]
+}
