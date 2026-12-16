@@ -155,6 +155,7 @@ def registry(db):
     for name, val in files.items():
         f = ROOT / name
         require(f.is_file() and sha(f) == val, "source pin mismatch: " + name)
+    linked = {}
     broken = []
     for name in sorted(files):
         if name.endswith(".toml"):
@@ -171,7 +172,9 @@ def registry(db):
                             continue
                         target = ROOT / source
                         if target.is_file() and target.resolve().is_relative_to(ROOT):
-                            links[source] = sha(target)
+                            if source not in linked:
+                                linked[source] = sha(target)
+                            links[source] = linked[source]
                         else:
                             broken.append([ident, path])
                     record(db, ident, key, {"title":obj.get("title",obj.get("name",ident)),
@@ -182,6 +185,7 @@ def registry(db):
     notes = {}
     for path in sorted((ROOT / "notes").rglob("*.md"),key=lambda f:f.relative_to(ROOT).as_posix()):
         rel = path.relative_to(ROOT).as_posix()
+        require(path.resolve().is_relative_to(ROOT), "note outside source tree")
         notes[rel] = sha(path)
         body = path.read_text("utf8")
         record(db, "note:" + rel, "note", {"source":rel, "source_hash":sha(path),
@@ -190,6 +194,12 @@ def registry(db):
             "usage":"reading lead only"})
     require(digest(notes) == index["notes_hash"], "notes source set differs from pin")
     decls = read(ROOT / "docs/data/declarations.json")
+    for source in sorted({d["file"] for d in decls}):
+        target = ROOT / source
+        require(target.is_file() and target.resolve().is_relative_to(ROOT),
+                "missing declaration source: " + source)
+        linked[source] = sha(target)
+    require(digest(linked) == index["linked_hash"], "linked source set differs from pin")
     for d in decls:
         record(db, "lean:"+d["name"], "declaration", {**d, "source":d["file"],
                "source_hash":files["docs/data/declarations.json"], "usage":"reading lead only"})
@@ -250,8 +260,10 @@ def snapshot(src, dest, restore=False):
 FIELDS = ("object", "base", "multiplier", "word", "convention", "clock",
           "start", "quantifier", "sign", "normalization", "exception", "endpoint",
           "relation", "initialization")
-EVIDENCE = {"Kernel-verified","Paper proof","Finite certificate","External input",
-            "Conditional","Open","Refuted","Experiment","Superseded"}
+# Keep legacy graph dispositions distinct from mathematical evidence.
+DISPOSITIONS = {"Refuted", "Experiment", "Superseded"}
+EVIDENCE = {"Lean-supported paper proof", "Kernel-verified","Paper proof","Finite certificate","External input",
+            "Conditional","Open"}
 ID = re.compile(r"[A-Za-z][A-Za-z0-9_.:-]{0,96}")
 
 
@@ -305,48 +317,28 @@ def import_rules(db, manifest, public=False):
                 "unexpected rule fields")
         key = obj.pop("id")
         require(ID.fullmatch(key) and key.startswith("rule:"),"invalid rule ID")
-        require(obj["evidence"] in EVIDENCE and type(obj["private"]) is bool, "bad evidence or privacy")
+        require(obj["evidence"] in (EVIDENCE | DISPOSITIONS) and type(obj["private"]) is bool, "bad evidence or privacy")
         require(obj["private"] != public, "visibility mismatch")
         require(public or meta(db,"private"),"private manifest requires private dataset")
         require(set(obj["scope"])==set(FIELDS) and all(
             type(x) is str and x.strip() for x in obj["scope"].values()), "incomplete type")
-        require(obj["scope"]["quantifier"] in {
-            "all prefixes", "all intervals", "every row", "finite prefix", "finite range",
-            "all shells", "arbitrarily late rows", "every block", "finite law",
-            "infinitely often", "liminf", "limiting law", "unbounded common cuts", "density one",
-            "one fixed background", "each background separately almost surely",
-            "simultaneously on a countable list", "every path on one constructed background",
-            "prescribed empty path", "all paths", "arbitrarily late occupied intervals",
-            "each fixed next choice", "simultaneously over next choices",
-            "one computable choice for a uniformly computable list",
-            "almost every choice for a specified list", "every background one choice",
-            "one adversarial background against all subsets", "one specified subset",
-            "all coefficient pairs on the same split",
-            "every bounded nonconstant integer pattern",
-            "each frozen next tuple",
-            "one active pool at a time",
-            "earliest active difference",
-            "all unexposed indices once",
-            "actual union count every cutoff",
-            "every nonempty proper union",
-            "all labels including the total",
-            "every fixed finite subfamily",
-            "one selector on the prescribed field",
-            "every all-prime prefix",
-            "asymptotic original sum at moving dimension",
-            "fixed joint input law before one partition",
-            "almost every even pattern then every odd extension",
-            "every later binary pattern",
-            "computable sequence of joint laws",
-            "all active permutations",
-            "fixed test at fixed accuracy",
-            "each late original packet",
-            "infinitely many true packets",
-            "one unchanged half scale",
-            "all prime endpoints uniformly",
-            "post-selected baseline",
-            "one fixed even input before the draw"
-        }, "unsupported quantifier")
+        # New public rules require explicit review. Historical private vocabularies
+        # are checked by the versioned private digest, never by a public import.
+        if public:
+            require(obj["scope"]["quantifier"] in {
+                "all intervals",
+                "all prefixes",
+                "all shells",
+                "arbitrarily late rows",
+                "every block",
+                "every row",
+                "finite law",
+                "finite prefix",
+                "infinitely often",
+                "liminf",
+                "limiting law",
+                "unbounded common cuts",
+            }, "unsupported quantifier")
         require(isinstance(obj["requires"],dict) and all(isinstance(s,dict) for s in obj["requires"].values()),
                 "bad premise list")
         for name in ("aliases","controls","proofs","missing"):

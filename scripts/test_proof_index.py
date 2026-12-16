@@ -28,6 +28,15 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(self.inventory["counts"][kind],count)
         self.assertEqual(self.inventory["broken"],[])
 
+    def test_lock_agreement(self):
+        lock=json.loads((ix.DOCS/"sources.json").read_text("utf-8"))
+        rules=json.loads((ix.DOCS/"rules.json").read_text("utf-8"))
+        self.assertEqual((lock["pin"],rules["pin"],self.inventory["pin"]),(ix.PIN,ix.PIN,ix.PIN))
+        self.assertEqual(ix.sha(ix.DOCS/"rules.json"),lock["public_manifest"])
+        for kind, count in (("constant",50),("family",27),("problem",15),("occurrence",28)):
+            self.assertEqual(lock["counts"][kind],count)
+        self.assertEqual(self.inventory["counts"]["note"],lock["counts"]["note"])
+
     def test_read_only(self):
         with ix.connection(self.index) as db:
             with self.assertRaises(sqlite3.OperationalError):

@@ -1,4 +1,4 @@
-"""Exact search on initialized Pell rows. See Engineering/Pell.md for the proofs."""
+"""Exact search on initialized Pell rows. See notes/phase71/Pell/README.md for the proofs."""
 
 from itertools import product
 from math import gcd

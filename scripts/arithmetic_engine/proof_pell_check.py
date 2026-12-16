@@ -155,7 +155,7 @@ def verify(task, witness):
     _require(lengths == sorted(set(lengths)), "repeated or unsorted grids")
     return {
         "evidence": "Finite certificate",
-        "source": "GF-571 section 1 and Engineering/Pell.md",
+        "source": "GF-571 section 1 and notes/phase71/Pell/README.md",
         "scope": "One initialized n for all grid conflicts. Uniform update on this class and interval.",
         "recurrence": "P,H start at (0,1),(1,3). Each x[n+2]=6*x[n+1]-x[n] modulo 36.",
         "update": {"multiple": a, "j_increment": k, "earlier_cut": d, "power_factor": factor},

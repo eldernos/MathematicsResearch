@@ -161,9 +161,13 @@ def execute(args):
 def dispatch(args, output):
     try:
         data = execute(args)
-    except (sqlite3.Error,ValueError,KeyError,TypeError,OSError,ArithmeticError,AttributeError,RecursionError) as exc:
+    except (sqlite3.Error,ValueError,KeyError,TypeError,OSError,ArithmeticError,AttributeError,MemoryError,IndexError,RuntimeError) as exc:
         output({"error":str(exc),"operation":args.operation})
         return 2
+    if args.human:
+        import sys
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(errors="backslashreplace")
     if not args.human:
         output(data)
     else:

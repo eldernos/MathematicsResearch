@@ -34,6 +34,23 @@ p chain "$d/review.db" rule:boxes
 
 All commands default to JSON. `proof --human` summarizes a chain or lookup. Failures return a structured diagnostic and exit 2. Empty and truncated searches are distinguished by the state in the result. The standalone candidate document contains the task, witness, independently recomputed statement, checker version and content ID. Replay needs neither database nor producer. Retain the exact checker version with a snapshot. The initial release has no previously released companion hashes to grandfather. Existing engine fingerprints and historical checker compatibility are unchanged.
 
+## Two finite experiments
+
+On Linux or Windows, use a new scratch directory outside the checkout. The search command enforces the platform memory limit in the CLI process. Use a separate process with an appropriate time and memory limit to replay untrusted files. Python 3.11 or later needs only the standard library including SQLite. The following examples use the shell function and work database created above.
+
+~~~sh
+p show "$d/work.db" BC-47
+p show "$d/work.db" BC-48
+p show "$d/work.db" lean:NormalityChecker.Phase77Original.middle
+p show "$d/work.db" LS-19
+p search "$d/work.db" sixbin docs/engine/proof/sixbin_holdout.json --workers 2
+p search "$d/work.db" inject docs/engine/proof/inject_holdout.json --workers 2
+~~~
+
+Run these before sealing, or on the restored copy. Across the two examples and the corresponding files without the holdout suffix, 47 of 51 tasks produce certificates. Four six-bin controls are rejected, including one with unequal totals. The [six-bin analysis](../../../notes/phase77/Results.md) distinguishes a true split, a deletion and a different split of the unchanged sum. The injection checks use the full remaining pool and distinguish a fixed order from a choice made after seeing the sample.
+
+A changed pin or checker produces a different candidate ID. Use the original snapshot with historical witnesses. Refuted and superseded are dispositions in the graph, not evidence grades. An experimental entry carries no mathematical implication.
+
 ## What claims mean
 
 The index is built from a source digest manifest at f3c918df551a53ad221ca4aa9fee6b76b19eb032. It reads TOML for each result, barrier, expansion and benchmark, the declaration index and note headings. Local paths and declaration keys are checked separately from mathematical truth. Bibliographic prose and external URLs are not treated as local files. A reading lead is never converted to a proof condition by text matching. The source and stable ID identify an authoritative fact, which may have several references. The full statement appears under `data` for a record returned by `show`. Note titles and headings are indexed, not entire paper texts.
@@ -41,6 +58,10 @@ The index is built from a source digest manifest at f3c918df551a53ad221ca4aa9fee
 [The rulebook](rules.json) is a deliberately small set of curated, directed implications. Each slot requires an exact source ID **and** the full type, including the clock, convention, multiplier, quantifier, sign, normalization and exceptional set. Transfer between different types needs a separately recorded derivation. Changing a slot or substituting an arbitrary conclusion is not logical inference. `chain` walks backward and reports unmet obligations and external hypotheses. `forward` follows explicit dependencies to affected conclusions. `match DB SOURCE GOAL SLOT` gives the first incompatible field. A documented route means the cited proof ingredients were recorded. It cannot validate the mathematical content of a written lemma, infer the converse, merge arbitrary subsequences or certify Lean. Read the listed assumptions. `rank DB sign2` compares explicit routes by inclusion of outstanding obligations, surviving controls and external inputs in identical scopes. A strict inclusion discards no incomparable route. `impact` is transitive. `withdraw` appends a review flag and preserves prior rows. The downstream claims become review-required even when the underlying statement is unchanged.
 
 Private research uses a separate database created with `build DB --private`. Private rule imports require the locally pinned manifest and the same base. Untranslated deposits are reading leads in a separate namespace. They require their original file and raw digest. Public databases reject private imports. Do not distribute a private snapshot as a public one. A witness export is limited to adapter data, without catalogue notes, paths, run history or private commentary. Read-only handles use SQLite mode=ro. Treat the digest as an integrity check against a trusted detached receipt, not as authentication of a source.
+
+## Refreshing the source lock
+
+The pin above names the commit whose files the index reads. When an indexed source changes, the build refuses to run until the lock is moved to a new committed snapshot. [The refresh procedure](source-lock.md) recomputes the lock from the snapshot's Git objects, reports each change and checks a checkout against the result. It leaves the rule statements and the private allowlist unchanged. Candidate documents made under an earlier pin remain records of that pin and are not relabelled.
 
 ## Bounds and reproducibility
 

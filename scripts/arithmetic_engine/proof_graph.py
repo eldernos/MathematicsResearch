@@ -13,7 +13,7 @@ from math import comb, factorial
 
 
 VERSION = "proof_graph/1"
-SOURCE = "work/scripts/arithmetic_engine/proof_graph.py"
+SOURCE = "scripts/arithmetic_engine/proof_graph.py"
 MAX_TASKS = 64
 QUANTIFIERS = ("Every real x and every N >= 1, on any block of N ordinary fractional "
                "ternary digits, with both Fourier terms on the same cuts.")

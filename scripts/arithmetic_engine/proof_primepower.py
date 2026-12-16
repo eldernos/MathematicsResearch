@@ -35,7 +35,7 @@ from fractions import Fraction
 from itertools import product
 
 VERSION = "proof_primepower/3"
-SOURCE = "work/scripts/arithmetic_engine/proof_primepower.py"
+SOURCE = "scripts/arithmetic_engine/proof_primepower.py"
 MAX_TASKS = 32
 MAX_BASE = 30
 MAX_PRIME = 31

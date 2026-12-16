@@ -32,7 +32,7 @@ limits at the two ends agree).
 from fractions import Fraction
 
 VERSION = "proof_multiplier/1"
-SOURCE = "work/scripts/arithmetic_engine/proof_multiplier.py"
+SOURCE = "scripts/arithmetic_engine/proof_multiplier.py"
 MAX_TASKS = 64
 MAX_LAG = 8
 MAX_ABS_MULTIPLIER = 729

@@ -2,6 +2,10 @@
 
 The engine searches finitely specified arithmetic representation domains and saves independently replayable certificates in SQLite. Python 3.11 or later and Git are sufficient. Search and replay run locally without network or LLM calls.
 
+## Trace a proof or replay a witness
+
+The [offline proof index](proof/README.md) reads the registry, declarations, barriers and notes from a pinned source set. It uses a separate SQLite file. Start there for an implication or a finite replay. The search commands below use the original job store.
+
 ## Run a search
 
 From the repository root, substitute your own database path if desired.
