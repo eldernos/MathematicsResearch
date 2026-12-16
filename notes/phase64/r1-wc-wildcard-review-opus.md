@@ -2,7 +2,7 @@
 
 **Referee:** Independent cross-provider referee R1-WC (Claude Opus 5.5)
 **Audited:** `notes/phase64/w1-wc-wildcard-neon.md` (321 lines), `scripts/phase64_w1_wc_wildcard_neon.py` (1034 lines, SHA-256 `cda5613e…2b352fa`)
-**Worktree / branch:** `C:\Users\chaos\MathematicsResearch-phase64`, `research/phase-64-classical-digit-laws` (HEAD `eb07a77d`; W1-WC files untracked)
+**Worktree / branch:** `.-phase64`, `research/phase-64-classical-digit-laws` (HEAD `eb07a77d`; W1-WC files untracked)
 **Scope:** read-only audit. No edits to the W1-WC files, no commits, no pushes, no subagents.
 
 > **Reminder:** cross-model AI review is **not** independent human peer review. This report does not establish global priority and does not change any benchmark status.

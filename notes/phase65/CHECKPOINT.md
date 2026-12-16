@@ -1,10 +1,10 @@
 # Phase 65 Checkpoint & Handoff
 
-**Phase:** Phase 65 — Repetitions in *e* and digit laws for classical constants (+ Schanuel Addendum)  
-**Branch:** `research/phase-65-classical-repetitions`  
-**Base commit:** `250deacac3e2a771e6ea40e00ef4a8fb92737f57` (Phase 64 receipt head)  
-**Frozen math commit (`MATH_SHA`):** `3d6cdd17fec4052534dc342a7fe4e061d44367da`  
-**Frozen tree (`MATH_TREE`):** `6b0dec6c28d6caa043b6a0bcb71553fdcfe98ccd`  
+**Phase:** Phase 65 — Repetitions in *e* and digit laws for classical constants (+ Schanuel Addendum)\
+**Branch:** `research/phase-65-classical-repetitions`\
+**Base commit:** `250deacac3e2a771e6ea40e00ef4a8fb92737f57` (Phase 64 receipt head)\
+**Frozen math commit (`MATH_SHA`):** `3d6cdd17fec4052534dc342a7fe4e061d44367da`\
+**Frozen tree (`MATH_TREE`):** `6b0dec6c28d6caa043b6a0bcb71553fdcfe98ccd`\
 **Status:** Complete, verified on Hail (`FINAL_GATE_100_PERCENT_GREEN`), receipt-only successor committed, branch pushed to `origin` (`main` untouched).
 
 ## 1. Delivered Inventory Delta (`250deaca` → `3d6cdd17`)

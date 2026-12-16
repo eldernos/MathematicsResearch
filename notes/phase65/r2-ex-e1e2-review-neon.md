@@ -35,7 +35,7 @@ Normalized digest check on `w2-ex-e1e2-astra.md` (replacing the 64 hex digits at
 
 ### 1.2 Independent Replay (Windows, Repo Root)
 
-Both commands were executed from `C:\Users\chaos\MathematicsResearch`:
+Both commands were executed from `.`:
 
 - `python -I -B scripts/phase65_w2_ex_e1e2_astra.py`
 - `python -I -B -O scripts/phase65_w2_ex_e1e2_astra.py`

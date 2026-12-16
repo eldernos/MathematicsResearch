@@ -96,7 +96,7 @@ Every major claim carries an accurate, strictly separated label (`Paper proof`, 
 
 ### 3.1 Replay Parity (Windows CPython 3.13.13)
 
-Both required commands were executed independently from the repository root (`C:\Users\chaos\MathematicsResearch`):
+Both required commands were executed independently from the repository root (`.`):
 
 | Check | `python -I -B` | `python -I -B -O` | Note receipt (lines 118–122) | Parity |
 |---|---|---|---|---|

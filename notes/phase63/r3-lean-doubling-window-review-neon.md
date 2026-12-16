@@ -1,6 +1,6 @@
 # Phase 63 Wave III Cross-Provider Hail Lean 4 Audit (`R3-Lean-DoublingWindow-Neon`)
 
-**Reviewer:** Gemini 4 Neon (xhigh) — cross-provider read-only audit of Sol's Wave III Lean 4 formalization.  
+**Reviewer:** Gemini 4 Neon (xhigh) — cross-provider read-only audit of Sol's Wave III Lean 4 formalization.\
 **Evidence discipline:** Cross-provider AI review is internal review, not independent human peer review. Kernel replay and `#print axioms` certify logical validity inside Lean's kernel under standard axioms; semantic faithfulness against the paper statements was judged by line-by-line inspection and should be re-checked by human referees.
 
 **Audited targets (read-only; unmodified locally and on Hail):**
@@ -31,7 +31,7 @@ There are **0 Critical** and **0 Major** findings. Two non-blocking **Minor** it
 
 ### 1.1 Environment, Toolchain & File Integrity
 
-| Item | Local (`C:\Users\chaos\MathematicsResearch`) | Hail (`~/phase38-full-gate`) | Match |
+| Item | Local (`.`) | Hail (`~/phase38-full-gate`) | Match |
 | --- | --- | --- | --- |
 | Git branch / `HEAD` | `research/phase-63-classical-digit-distribution` / `03e83e6d96c58511c3ecadd76b2fac546b3adad3` | `063adf6c1a58aeb3a56ecfaf7587659876b9ebe2` (tracked worktree clean before & after audit) | Matches receipt |
 | `lean-toolchain` | `leanprover/lean4:v4.36.0` (LF SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`) | `leanprover/lean4:v4.36.0` (raw/LF SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`) | Exact (LF) |
@@ -140,11 +140,11 @@ None.
 
 ### Minor (Non-Blocking for Wave III; Required at Wave IV Integration)
 
-- **M1. Module not yet wired into `NormalityChecker.lean` or `Audit.lean`.**  
-  As expected for an isolated Wave III lane, `NormalityChecker.lean` does not yet `public import NormalityChecker.Phase63DoublingWindowDiscrepancy`, and `Audit.lean` does not yet contain `#print axioms` entries for its declarations.  
+- **M1. Module not yet wired into `NormalityChecker.lean` or `Audit.lean`.**\
+  As expected for an isolated Wave III lane, `NormalityChecker.lean` does not yet `public import NormalityChecker.Phase63DoublingWindowDiscrepancy`, and `Audit.lean` does not yet contain `#print axioms` entries for its declarations.\
   *Action at Wave IV:* add `public import NormalityChecker.Phase63DoublingWindowDiscrepancy` to `NormalityChecker.lean`, add `#print axioms` lines to `Audit.lean`, and rerun the full Hail gate (`lake build`, `Audit.lean`, `leanchecker`, `scripts/verify.sh`, and `readme_theorems.lean`).
 
-- **M2. Strict evidence-label boundary for unformalized W1-G / W2-EX paper claims.**  
+- **M2. Strict evidence-label boundary for unformalized W1-G / W2-EX paper claims.**\
   Both `Phase63DoublingWindowDiscrepancy.lean` and `notes/phase63/w3-lean-doubling-window-sol.md` are completely accurate about what is kernel-verified. When registering Phase 63 results in Wave IV (`docs/registry/`, `README.md`, manuscript), the following paper claims from `w1-g-doubling-window-sol.md` and `w2-ex-euler-eg-sol.md` are **not** formalized in this module and must remain `Paper proof`, `Lean-supported paper proof`, `Finite certificate`, or `External input` (never `Kernel-verified`):
   - Bare-binary Euler `9/2` doubling constant $H = \frac{1}{2}\log_2(9 e \ln 2 / 2)$ (`w1-g` §4; Lean uses the uniform smooth-23 `5/2` floor at base 2).
   - Binary bounded-centered doubling-start count $\#\{1 \le T \le N : B_T \le H\} = O_H(1 + \log^* N)$ (`w1-g` §5) and the resulting super-logarithmic prefix improvement $(W(0, N) - \frac{1}{4}(\log_2 N)^2)/\log_2 N \to +\infty$ (`w2-ex` §4).
@@ -153,13 +153,13 @@ None.
 
 ### Nits
 
-- **N1. Existential `Q` quantifier in `eulerAffine_finite_profile_nonvacuous` (L1388–L1427).**  
+- **N1. Existential `Q` quantifier in `eulerAffine_finite_profile_nonvacuous` (L1388–L1427).**\
   In the proof body, `Q` is genuinely obtained from `eulerAffine_windowDeficit_smooth23` and applied at `m` with `Q ≤ a.natAbs * (b - 1) * b ^ m`, `K = 1`, `N = b + 2`, `0 < L ≤ windowDeficit ...`. However, in the public theorem type `∃ Q m N K : ℕ, ∃ L : ℝ, Q ≤ ... ∧ ...`, `Q` is not tied to the universal cutoff predicate of `eulerAffine_windowDeficit_smooth23` (so `Q = 0` would satisfy that one conjunct in the bare type, though `0 < L ≤ windowDeficit` remains non-trivial). Stating `∀ Q : ℕ, ∃ m N K : ℕ, ∃ L : ℝ, ...` (or bundling `(∀ m N K L, ...) ∧ (∃ m N K L, ... ∧ 0 < L)`) would make non-vacuity past every cutoff manifest from the type alone.
-- **N2. Unused positivity hypothesis `_hc : 0 < c` in `floor_to_proportional_eventually` (L1010).**  
+- **N2. Unused positivity hypothesis `_hc : 0 < c` in `floor_to_proportional_eventually` (L1010).**\
   Because `0 < proportionalCoeff b kap * Real.exp (...) < c` already forces `0 < c`, `_hc` is unused in the proof. Keeping it for signature uniformity with `floor_to_doubling_eventually` is harmless.
-- **N3. Universal ceiling rounding bound `D = β / α` in `floor_to_proportional_ceil_eventually` (L1064–L1100).**  
+- **N3. Universal ceiling rounding bound `D = β / α` in `floor_to_proportional_ceil_eventually` (L1064–L1100).**\
   The ceiling specialization plugs the worst-case rounding bound $D = \beta / \alpha$ into `floor_to_proportional_eventually` (which is sharp in general and harmless since `floor_to_doubling_eventually` uses `D = 0` directly; rational pairs with $\alpha = 1$ have $\Delta_T \le 0$ and can invoke `floor_to_proportional_eventually` with `D = 0` if sharper constants are needed).
-- **N4. Minor prose clarity in `notes/phase63/w3-lean-doubling-window-sol.md`.**  
+- **N4. Minor prose clarity in `notes/phase63/w3-lean-doubling-window-sol.md`.**\
   The receipt note accurately records every verified artifact, command, hash, and all 66 declarations; adding one sentence noting explicitly that `hsmooth : b = 2 ^ i * 3 ^ j` excludes base 10 (and every radix with a prime factor $\ge 5$) and that `NormalityChecker.lean` / `Audit.lean` registration is deferred to Wave IV would make it even more self-contained.
 
 ---

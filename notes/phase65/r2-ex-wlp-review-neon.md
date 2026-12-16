@@ -20,7 +20,7 @@ Reviewed on 2026-12-13 at base commit `250deacac3e2a771e6ea40e00ef4a8fb92737f57`
 
 ## 2. File Fingerprints, Independent Replay, and AST Audit
 
-Executed from repository root `C:\Users\chaos\MathematicsResearch` on Windows x64 (`CPython 3.13.13`), branch `research/phase-65-classical-repetitions`, `HEAD = 250deacac3e2a771e6ea40e00ef4a8fb92737f57`. Both audited targets matched the expected SHA-256 hashes before and after replay, with zero CR bytes and no UTF-8 BOM.
+Executed from repository root `.` on Windows x64 (`CPython 3.13.13`), branch `research/phase-65-classical-repetitions`, `HEAD = 250deacac3e2a771e6ea40e00ef4a8fb92737f57`. Both audited targets matched the expected SHA-256 hashes before and after replay, with zero CR bytes and no UTF-8 BOM.
 
 ### Audited Targets (Before and After Replay)
 

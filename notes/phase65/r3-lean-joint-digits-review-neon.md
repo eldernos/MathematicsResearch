@@ -61,7 +61,7 @@
 
 | Artifact | Location | Before SHA-256 | After SHA-256 | Size | Encoding |
 |---|---|---|---|---:|---|
-| `NormalityChecker/Phase65JointDigits.lean` | Local (`C:\Users\chaos\MathematicsResearch`) | `4ec3f4fce69cb12e26764799616f3d7bdddaafcead160a949e887f81b2e68b24` | `4ec3f4fce69cb12e26764799616f3d7bdddaafcead160a949e887f81b2e68b24` | 95,567 B (2,050 lines) | Pure LF (`CR=0`, `BOM=False`) |
+| `NormalityChecker/Phase65JointDigits.lean` | Local (`.`) | `4ec3f4fce69cb12e26764799616f3d7bdddaafcead160a949e887f81b2e68b24` | `4ec3f4fce69cb12e26764799616f3d7bdddaafcead160a949e887f81b2e68b24` | 95,567 B (2,050 lines) | Pure LF (`CR=0`, `BOM=False`) |
 | `NormalityChecker/Phase65JointDigits.lean` | Hail (`~/phase38-full-gate`) | `4ec3f4fce69cb12e26764799616f3d7bdddaafcead160a949e887f81b2e68b24` | `4ec3f4fce69cb12e26764799616f3d7bdddaafcead160a949e887f81b2e68b24` | 95,567 B (2,050 lines) | Pure LF (`CR=0`, `BOM=False`, head `6d6f64`, tail `0x0a`) |
 | `.lake/build/lib/lean/NormalityChecker/Phase65JointDigits.olean` | Hail (`~/phase38-full-gate`) | `cf06ca2c1cc9981e58cc912afcb8262cb6b7198daef33227cb8da8c4f2bf45f2` | `cf06ca2c1cc9981e58cc912afcb8262cb6b7198daef33227cb8da8c4f2bf45f2` | 153,008 B | Compiled Lean 4.36.0 `.olean` |
 

@@ -23,9 +23,9 @@ Both audited targets were read in full and verified directly on bytes for SHA-25
 
 | File | Location | Lines (LF) | Bytes | CR bytes | Final LF | BOM | SHA-256 |
 |---|---|---:|---:|---:|---|---|---|
-| `NormalityChecker/Phase62MultiBaseDiscrepancy.lean` | Local (`C:\Users\chaos\MathematicsResearch`) | 953 | 47,708 | 0 | Yes | No | `7f6ad21ed5d7d12ceeff3db95e6fbddb85afcb24cac7a7db9371db983f800f14` |
+| `NormalityChecker/Phase62MultiBaseDiscrepancy.lean` | Local (`.`) | 953 | 47,708 | 0 | Yes | No | `7f6ad21ed5d7d12ceeff3db95e6fbddb85afcb24cac7a7db9371db983f800f14` |
 | `NormalityChecker/Phase62MultiBaseDiscrepancy.lean` | Hail (`~/phase62-multibase-verified.lKYRE0`) | 953 | 47,708 | 0 | Yes | No | `7f6ad21ed5d7d12ceeff3db95e6fbddb85afcb24cac7a7db9371db983f800f14` |
-| `notes/phase62/w1-c2-lean-multibase-sol.md` | Local (`C:\Users\chaos\MathematicsResearch`) | 108 | 7,074 | 0 | Yes | No | `0a9fcf6aced5452e74bececeb3803cdc648e44a5173ea5cd89f97f8c3524118d` |
+| `notes/phase62/w1-c2-lean-multibase-sol.md` | Local (`.`) | 108 | 7,074 | 0 | Yes | No | `0a9fcf6aced5452e74bececeb3803cdc648e44a5173ea5cd89f97f8c3524118d` |
 
 - **Target SHA-256 parity:** Exact byte-for-byte match between local Windows checkout, Hail staging directory `~/phase62-multibase-verified.lKYRE0`, and the receipt hash recorded in `notes/phase62/w1-c2-lean-multibase-sol.md` (lines 103–104).
 - **Upstream dependency parity:** All 11 core upstream Lean/config dependencies (`Phase60AllRadixDiscrepancy.lean`, `Phase56ClassicalRecurrence.lean`, `SimpleNormalityKernel.lean`, `Phase18Synthetic.lean`, `SharpTranslation.lean`, `BinaryDiscrepancy.lean`, `Basic.lean`, `NormalityChecker.lean`, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`) were independently hashed on both Windows and Hail; `Phase60AllRadixDiscrepancy.lean` matches raw bytes (`798faad04b99cfd484c3c2879dc6820305857ff07e946efd6f7f396ecc90961c`) and all remaining 10 files match byte-for-byte after CRLF→LF normalization of the Windows git checkout. Local `HEAD` (`6663f54f...`) differs from the Phase 61 gate commit (`95cbfa28...`) solely in `notes/phase61/CHECKPOINT.md` and `notes/phase61/verification.md`, confirming line 23 of `w1-c2-lean-multibase-sol.md`.

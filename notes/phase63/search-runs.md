@@ -193,4 +193,3 @@ for pair in p63-quad:8 p63-ln2:7 p63-pi:6 p63-e:9; do
     cmp - "receipts/$job.opt.stdout"
 done
 ```
-

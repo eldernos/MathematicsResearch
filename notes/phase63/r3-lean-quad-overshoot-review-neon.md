@@ -1,6 +1,6 @@
 # Phase 63 Wave III Cross-Provider Hail Lean 4 Audit (`R3-Lean-QuadraticOvershoot-Neon`)
 
-**Reviewer:** Gemini 4 Neon (xhigh) — cross-provider read-only audit of Astra's Wave III Lean 4 formalization.  
+**Reviewer:** Gemini 4 Neon (xhigh) — cross-provider read-only audit of Astra's Wave III Lean 4 formalization.\
 **Evidence discipline:** Cross-provider AI review is internal review, not independent human peer review. Kernel replay and `#print axioms` certify logical validity inside Lean's kernel under standard axioms; semantic faithfulness against the paper statements and repository digit conventions was judged by line-by-line inspection and independent in-memory Lean cross-checks, and should be re-checked by human referees.
 
 **Audited targets (read-only; unmodified locally and on Hail):**
@@ -32,7 +32,7 @@ There are **0 Critical** and **0 Major** findings. Two non-blocking **Minor** it
 
 ### 1.1 Environment, Toolchain & File Integrity
 
-| Item | Local (`C:\Users\chaos\MathematicsResearch`) | Hail (`~/phase38-full-gate`) | Match |
+| Item | Local (`.`) | Hail (`~/phase38-full-gate`) | Match |
 | --- | --- | --- | --- |
 | Git branch / `HEAD` | `research/phase-63-classical-digit-distribution` / `03e83e6d96c58511c3ecadd76b2fac546b3adad3` | `p62-math` / `063adf6c1a58aeb3a56ecfaf7587659876b9ebe2` (tracked worktree clean) | Matches receipt |
 | `lean-toolchain` | `leanprover/lean4:v4.36.0` (LF SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`) | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` | Exact (LF) |
@@ -150,11 +150,11 @@ None.
 
 ### Minor (Non-Blocking for Wave III; Required at Wave IV Integration)
 
-- **M1. Module not yet wired into `NormalityChecker.lean` or `Audit.lean`.**  
-  As expected for an isolated Wave III lane (`w3-lean-quad-overshoot-astra.md` L172 explicitly records that no shared file was changed), `NormalityChecker.lean` does not yet `public import NormalityChecker.Phase63QuadraticOvershoot` and `Audit.lean` does not yet list `#print axioms` entries for its 27 public declarations.  
+- **M1. Module not yet wired into `NormalityChecker.lean` or `Audit.lean`.**\
+  As expected for an isolated Wave III lane (`w3-lean-quad-overshoot-astra.md` L172 explicitly records that no shared file was changed), `NormalityChecker.lean` does not yet `public import NormalityChecker.Phase63QuadraticOvershoot` and `Audit.lean` does not yet list `#print axioms` entries for its 27 public declarations.\
   *Action at Wave IV:* add `public import NormalityChecker.Phase63QuadraticOvershoot` to `NormalityChecker.lean`, add `#print axioms` lines to `Audit.lean`, refresh the theorem index (`NORMALITY_UPDATE_THEOREM_INDEX=1 lake env lean scripts/readme_theorems.lean`), and run the full Hail gate (`lake build`, `Audit.lean`, `leanchecker`, `scripts/verify.sh`).
 
-- **M2. Strict evidence-label boundary for unformalized Wave II (`w2-ex-quad-ternary-ac-astra.md`) claims at Wave IV registration.**  
+- **M2. Strict evidence-label boundary for unformalized Wave II (`w2-ex-quad-ternary-ac-astra.md`) claims at Wave IV registration.**\
   Both audited files accurately delineate what is kernel-verified vs. conditional. When updating `docs/registry/`, `docs/benchmarks/`, `README.md`, and the manuscript at Wave IV, ensure the following Wave II claims — which are **not** formalized in `Phase63QuadraticOvershoot.lean` — retain their `Paper proof`, `Conditional`, or `External input` labels (never `Kernel-verified`):
   - General non-power-of-two leading coefficient $a y^2 + b y = C$ ($\mu < 2$, W2 §3).
   - Table Row 2 ($c^2 = 4/\pi$, $\alpha = 1/100$) and the conditional ternary $\sqrt{4n/\pi} + n^{1/4}/600$ outer-digit overshoots (W2 §§2, 5).
@@ -163,13 +163,13 @@ None.
 
 ### Nits
 
-- **N1. Benign domain-guard parameters (`_hy₁`, `_hC`, `hm`).**  
+- **N1. Benign domain-guard parameters (`_hy₁`, `_hC`, `hm`).**\
   In `dyadic_binaryOnes_overshoot_quarter` (L1230), `_hy₁ : y < 1` and `_hC : 0 < C` are unused in the proof (as `w3-lean-quad-overshoot-astra.md` L69–73 explicitly notes); similarly, `hm : 0 < m` in `sqrt_nat_binaryOnes_overshoot_quarter` (L1264) is implied by `hn : ¬ IsSquare m` (since `IsSquare 0`). Retaining them matches the stated mathematical domain cleanly and introduces no vacuity.
-- **N2. Optional bundled `gapPart` interval-length lemma.**  
+- **N2. Optional bundled `gapPart` interval-length lemma.**\
   `deep_iff_pass` (L1584) certifies the exact pointwise equivalence, while `gapPart a T N 0 = 0` (for `C > 0`) and the fiber identity `binaryOnes a i = k ↔ p_k ≤ i ∧ i < R` are verified in prose (and now confirmed by our independent Lean script). Optionally exporting a bundled `gapPart_eq_clipped_interval` lemma in a future cleanup would expose the exact $B_R(N)$ formula directly in the public API.
-- **N3. Third reflected polynomial `(H, C) = (4, 1)` and upper-wall distinction.**  
+- **N3. Third reflected polynomial `(H, C) = (4, 1)` and upper-wall distinction.**\
   `reflected_long_eventually` (L1773) covers all three integer roots in `[0, 1)` with `0 < H ≤ 4, 0 < C`: `(4, 2)` ($2 - \sqrt{2}$), `(3, 1)` ($2 - \varphi$), and also `(4, 1)` ($2 - \sqrt{3}$); Astra's note L150–151 mentions the two target reflected rows `(4, 2)` and `(3, 1)`. Also, `reflected_walls` (L1716) establishes the geometric upper bound `T n ≤ S(n) + 2` needed for `reflected_long_eventually` rather than the strict upper wall `T n < S(n)` used in `carry_walls_root` / `carry_walls_unique` (already noted cleanly in `w3-lean-quad-overshoot-astra.md` L134–137).
-- **N4. Environment-based declaration enumeration vs. source-line `sed`.**  
+- **N4. Environment-based declaration enumeration vs. source-line `sed`.**\
   `w3-lean-quad-overshoot-astra.md` L202 uses `sed -nE "s/^(def|theorem) ..."` to build its `#print axioms` list, which happened to capture all 27 public declarations in this module (confirmed via full `modData.constNames` inspection: 297 total constants, exactly 27 public declarations). Using environment enumeration in Wave IV audit checks prevents silently missing `abbrev`, `noncomputable def`, or `lemma` declarations in future modules.
 
 ---

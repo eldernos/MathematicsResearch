@@ -1,7 +1,7 @@
 # Referee Audit R1-C1-MultiBaseLimsup-Neon
 
-- **Target note:** [w1-c1-multibase-limsup-astra.md](file:///C:/Users/chaos/MathematicsResearch/notes/phase62/w1-c1-multibase-limsup-astra.md) (SHA-256 `4630aa73d585548ba0e26d773be2c4e329d34aadb1af43d2377c73950a0e543b`, 33,652 bytes, 0 CR bytes)
-- **Target verifier:** [phase62_w1_c1_multibase_limsup_astra.py](file:///C:/Users/chaos/MathematicsResearch/scripts/phase62_w1_c1_multibase_limsup_astra.py) (SHA-256 `08f6b1fa8c362b0433ac127da7a96dc7ccd4d36d99d654c9bd35eda9d2d65e7f`, 12,917 bytes, 0 CR bytes)
+- **Target note:** [w1-c1-multibase-limsup-astra.md](w1-c1-multibase-limsup-astra.md) (SHA-256 `4630aa73d585548ba0e26d773be2c4e329d34aadb1af43d2377c73950a0e543b`, 33,652 bytes, 0 CR bytes)
+- **Target verifier:** [phase62_w1_c1_multibase_limsup_astra.py](../../scripts/phase62_w1_c1_multibase_limsup_astra.py) (SHA-256 `08f6b1fa8c362b0433ac127da7a96dc7ccd4d36d99d654c9bd35eda9d2d65e7f`, 12,917 bytes, 0 CR bytes)
 - **Reviewer:** Gemini 4 Neon (XHigh) — cross-provider referee audit on branch `research/phase-62-classical-digit-distribution`
 - **Date:** 2026-12-12
 - **Disclaimer:** Cross-provider AI review is not independent human peer review.

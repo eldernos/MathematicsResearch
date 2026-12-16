@@ -85,7 +85,7 @@ Every claim in `notes/phase62/w1-a2-ternary-complexity-astra.md` carries an accu
 
 ### 3.1 Replay Parity (Windows CPython 3.13.13)
 
-Both required commands were executed independently from `C:\Users\chaos\MathematicsResearch`:
+Both required commands were executed independently from `.`:
 
 | Check | `python -I -B` | `python -I -B -O` | Note receipt (lines 230–238) | Parity |
 |---|---|---|---|---|

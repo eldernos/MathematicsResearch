@@ -35,7 +35,7 @@ Normalized digest check on `w1-e2-euler-lags-astra.md` (replacing the 64-hex dig
 
 ### 1.2 Independent Replay (Windows, Repo Root)
 
-Both commands were executed cleanly from `C:\Users\chaos\MathematicsResearch`:
+Both commands were executed cleanly from `.`:
 
 - `python -I -B scripts/phase65_w1_e2_euler_lags_opus.py`
 - `python -I -B -O scripts/phase65_w1_e2_euler_lags_opus.py`

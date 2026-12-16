@@ -167,4 +167,3 @@ Windows CPython 3.13.13 and Hail Linux CPython 3.14.4 both returned exit 0 in ea
 | Each stderr | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 The working base is `03e83e6d96c58511c3ecadd76b2fac546b3adad3`. No new **Kernel-verified** or **Lean-supported paper proof** claim is made. Cross-model review is not independent human peer review.
-

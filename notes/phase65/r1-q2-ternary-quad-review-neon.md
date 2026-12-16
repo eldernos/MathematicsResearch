@@ -43,7 +43,7 @@ All nine relative Markdown links in `w1-q2-ternary-quad-astra.md` resolve to exi
 
 ### 2.2 Dual-mode isolated Windows replay
 
-Executed from `C:\Users\chaos\MathematicsResearch` under CPython 3.13.13 (AMD64, Windows 11):
+Executed from `.` under CPython 3.13.13 (AMD64, Windows 11):
 
 | Command | Exit | Stdout Bytes / LF / CR / BOM | Stdout SHA-256 | Stderr Bytes / SHA-256 |
 |---|---:|---|---|---|

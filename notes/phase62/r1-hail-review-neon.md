@@ -24,7 +24,7 @@ All 29 audited local files (2 notes, 5 scripts, 22 manifests) contain **0 CR byt
 ### 2.1 Live process census
 
 - Process checks at both the beginning and end of this audit confirmed **0 live Hail search workers** matching Phase 61/62 workers, `NormalityRuns` invocations, or `arithmetic_research_engine.py` search/writer jobs.
-- The only `arithmetic_research_engine.py` process observed is the owner's long-lived read-only `bwrap` catalogue dashboard (PIDs `549693`/`549695`, `--ro-bind /home/eldernos/NormalitySearch`, `--no-allow-requests`).
+- The only `arithmetic_research_engine.py` process observed is the owner's long-lived read-only `bwrap` catalogue dashboard (PIDs `549693`/`549695`, `--ro-bind ~/NormalitySearch`, `--no-allow-requests`).
 - Remote runtime versions confirmed on Hail: Python `3.14.4`, SQLite `3.46.1`.
 
 ### 2.2 Phase 62 sealed SQLite snapshots (`~/NormalityRuns/phase62/snapshots/`)

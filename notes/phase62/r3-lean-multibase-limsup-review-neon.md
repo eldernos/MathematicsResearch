@@ -24,9 +24,9 @@ Both audited targets were read in full and verified directly on raw bytes for SH
 
 | File | Location | Lines (LF) | Bytes | CR bytes | Final LF | BOM | SHA-256 |
 |---|---|---:|---:|---:|---|---|---|
-| `NormalityChecker/Phase62MultiBaseLimsup.lean` | Local (`C:\Users\chaos\MathematicsResearch`) | 1,654 | 83,172 | 0 | Yes | No | `33bc68ff155dbacc2b65c808e8a1302f850e3f8f97dcbbd306aaecc125ccdc42` |
+| `NormalityChecker/Phase62MultiBaseLimsup.lean` | Local (`.`) | 1,654 | 83,172 | 0 | Yes | No | `33bc68ff155dbacc2b65c808e8a1302f850e3f8f97dcbbd306aaecc125ccdc42` |
 | `NormalityChecker/Phase62MultiBaseLimsup.lean` | Hail (`~/phase62-limsup.fN9XDY`) | 1,654 | 83,172 | 0 | Yes | No | `33bc68ff155dbacc2b65c808e8a1302f850e3f8f97dcbbd306aaecc125ccdc42` |
-| `notes/phase62/w3-lean-multibase-limsup-sol.md` | Local (`C:\Users\chaos\MathematicsResearch`) | 110 | 7,718 | 0 | Yes | No | `cf66d12002169ab4903ccacb9c9b03511a87d9f5d510edcd439f3d03cfbdf6ae` |
+| `notes/phase62/w3-lean-multibase-limsup-sol.md` | Local (`.`) | 110 | 7,718 | 0 | Yes | No | `cf66d12002169ab4903ccacb9c9b03511a87d9f5d510edcd439f3d03cfbdf6ae` |
 
 - **Target SHA-256 parity:** Exact byte-for-byte match between the local Windows checkout, the Hail staging directory `~/phase62-limsup.fN9XDY`, and the receipt hash recorded in `notes/phase62/w3-lean-multibase-limsup-sol.md` (lines 101, 107).
 - **Upstream dependency parity:** All 12 core upstream Lean and toolchain/config dependencies (`Phase62MultiBaseDiscrepancy.lean`, `Phase60AllRadixDiscrepancy.lean`, `Phase56ClassicalRecurrence.lean`, `SimpleNormalityKernel.lean`, `Phase18Synthetic.lean`, `SharpTranslation.lean`, `BinaryDiscrepancy.lean`, `Basic.lean`, `NormalityChecker.lean`, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`) were independently hashed on both local Windows and Hail `~/phase62-limsup.fN9XDY`. Both `Phase62MultiBaseDiscrepancy.lean` (`7f6ad21ed5d7d12ceeff3db95e6fbddb85afcb24cac7a7db9371db983f800f14`, matching `w3-lean-multibase-limsup-sol.md` line 22) and `Phase60AllRadixDiscrepancy.lean` (`798faad04b99cfd484c3c2879dc6820305857ff07e946efd6f7f396ecc90961c`) match raw bytes identically (0 CR); all remaining 10 files match byte-for-byte after CRLF→LF normalization of the Windows git checkout.

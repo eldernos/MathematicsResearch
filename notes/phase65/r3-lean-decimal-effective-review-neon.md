@@ -28,7 +28,7 @@ Counts: **Critical 0 / Major 0 / Minor 0 / Nit 2**.
 
 ### 2.1 Local and Hail byte identity
 
-| Check | Local (`C:\Users\chaos\MathematicsResearch`) | Hail (`~/phase38-full-gate`) | Expected | Status |
+| Check | Local (`.`) | Hail (`~/phase38-full-gate`) | Expected | Status |
 |---|---|---|---|---|
 | Git HEAD | `250deacac3e2a771e6ea40e00ef4a8fb92737f57` (`research/phase-65-classical-repetitions`) | `250deacac3e2a771e6ea40e00ef4a8fb92737f57` (detached `HEAD`) | `250deacac3e2a771e6ea40e00ef4a8fb92737f57` | PASS |
 | Tracked files modified | 0 (`git status --short` lists untracked Phase 65 files only) | 0 (`?? NormalityChecker/Phase65DecimalEulerEffective.lean` only; `git diff --stat` empty) | 0 tracked changes | PASS |

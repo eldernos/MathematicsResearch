@@ -119,7 +119,7 @@ The Annals of Mathematics PDF (`https://annals.math.princeton.edu/wp-content/upl
 
 ### 4.3 Independent Dual-Mode Replay & AST Audit
 
-Executed on Windows with CPython 3.13.13 from `C:\Users\chaos\MathematicsResearch`:
+Executed on Windows with CPython 3.13.13 from `.`:
 
 | Command | Exit | Stdout Bytes | Stdout SHA-256 | Stderr Bytes | Stderr SHA-256 |
 |---|---:|---:|---|---:|---|

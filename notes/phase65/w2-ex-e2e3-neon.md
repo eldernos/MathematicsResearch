@@ -366,7 +366,7 @@ To comply strictly with the Wave II mandate, every failed branch and constant re
 
 ## 5. Dual-Mode Verification Receipt
 
-Executed locally on Windows AMD64 (CPython 3.13) from repository root `C:\Users\chaos\MathematicsResearch` with zero external inputs and zero random sampling:
+Executed locally on Windows AMD64 (CPython 3.13) from repository root `.` with zero external inputs and zero random sampling:
 
 ```powershell
 python -I -B scripts/phase65_w2_ex_e2e3_neon.py

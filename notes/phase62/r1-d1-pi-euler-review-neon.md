@@ -1,12 +1,12 @@
 # Phase 62 Cross-Provider Skeptical Audit: R1-D1-PiEuler-Neon
 
-**Target:** `W1-D1-PiEuler` (Sol xhigh) on branch `research/phase-62-classical-digit-distribution`  
+**Target:** `W1-D1-PiEuler` (Sol xhigh) on branch `research/phase-62-classical-digit-distribution`\
 **Audited files:**
 - `notes/phase62/w1-d1-pi-euler-sol.md` (15,283 bytes, 0 CR, SHA-256 `7eb49ca43939c53466e3e591e8e81c923b6fc7c72fda13bcaff22642cfe52340`)
 - `scripts/phase62_w1_d1_pi_euler_sol.py` (18,869 bytes, 0 CR, SHA-256 `58c93a4532ec62c758d969ed834dbf3f66a38d8937b499ba50d911ee6d9dbed6`)
 
-**Verdict:** **Accept with minor fixes**  
-**Finding counts:** 0 Critical, 0 Major, 3 Minor, 4 Nit.  
+**Verdict:** **Accept with minor fixes**\
+**Finding counts:** 0 Critical, 0 Major, 3 Minor, 4 Nit.\
 **Notice:** Cross-provider AI review is not independent human peer review.
 
 ---
@@ -129,15 +129,15 @@ None.
 
 ### Minor (3)
 
-1. **[Minor] Unwrapped ordinary-digit identity masked by `% 16` (`notes/phase62/w1-d1-pi-euler-sol.md:48`, `scripts/phase62_w1_d1_pi_euler_sol.py:109`).**  
-   Line 48 states the ordinary digit formula as "$d_n + \chi_n - 16\chi_{n-1} - k_n + 16 k_{n-1}$ modulo 16", and script line 109 checks `(d + c1 - B*c0 - int(el < 0) + B*int(pl < 0)) % B == digit`. Reducing modulo $16$ algebraically annihilates the $-16\chi_{n-1} + 16 k_{n-1}$ terms, so a sign error in those terms would pass line 109 silently. In fact, $u_n = d_n + \chi_n - 16\chi_{n-1} - k_n + 16 k_{n-1}$ holds as an exact integer identity in $\{0, \dots, 15\}$ (Phase 61 eq. (8), verified with 0 mismatches without `% B` across literal $\pi$ and `BA-278`).  
+1. **[Minor] Unwrapped ordinary-digit identity masked by `% 16` (`notes/phase62/w1-d1-pi-euler-sol.md:48`, `scripts/phase62_w1_d1_pi_euler_sol.py:109`).**\
+   Line 48 states the ordinary digit formula as "$d_n + \chi_n - 16\chi_{n-1} - k_n + 16 k_{n-1}$ modulo 16", and script line 109 checks `(d + c1 - B*c0 - int(el < 0) + B*int(pl < 0)) % B == digit`. Reducing modulo $16$ algebraically annihilates the $-16\chi_{n-1} + 16 k_{n-1}$ terms, so a sign error in those terms would pass line 109 silently. In fact, $u_n = d_n + \chi_n - 16\chi_{n-1} - k_n + 16 k_{n-1}$ holds as an exact integer identity in $\{0, \dots, 15\}$ (Phase 61 eq. (8), verified with 0 mismatches without `% B` across literal $\pi$ and `BA-278`).\
    *Suggested fix:* Remove "modulo 16" on line 48 and `% B` on script line 109.
 
-2. **[Minor] `euler_literal` queries `mv` and uses a 32-bit dyadic outer box instead of directly testing `(E2)`/`(E4)` (`scripts/phase62_w1_d1_pi_euler_sol.py:341-353`, `notes/phase62/w1-d1-pi-euler-sol.md:71-96`).**  
-   Lines 71–96 highlight the raw rational factorial interval `(E2)`, the sufficient residue inequality `(E4)`, and rejecting an edge "without knowing $m_v$" (line 86). In `euler_literal`, `check_edge` calls `departure(v)` to compute `mv` and `carry = direction*(mv - anchor)` and forms `signed_box(vlo, vhi, direction, 1, carry)`. Although `mv` cancels algebraically (the box is identical to the $m_v$-free 32-bit dyadic outer box from `factorial_cell`, so soundness is unaffected), the code operationally still reads `mv`, does not directly evaluate `(E2)` or `(E4)`, and does not exercise a case where `(E4)` fails while clipping in `(E3)` succeeds (every individual box already rejects all 5,399 edges at $N = 16384$).  
+2. **[Minor] `euler_literal` queries `mv` and uses a 32-bit dyadic outer box instead of directly testing `(E2)`/`(E4)` (`scripts/phase62_w1_d1_pi_euler_sol.py:341-353`, `notes/phase62/w1-d1-pi-euler-sol.md:71-96`).**\
+   Lines 71–96 highlight the raw rational factorial interval `(E2)`, the sufficient residue inequality `(E4)`, and rejecting an edge "without knowing $m_v$" (line 86). In `euler_literal`, `check_edge` calls `departure(v)` to compute `mv` and `carry = direction*(mv - anchor)` and forms `signed_box(vlo, vhi, direction, 1, carry)`. Although `mv` cancels algebraically (the box is identical to the $m_v$-free 32-bit dyadic outer box from `factorial_cell`, so soundness is unaffected), the code operationally still reads `mv`, does not directly evaluate `(E2)` or `(E4)`, and does not exercise a case where `(E4)` fails while clipping in `(E3)` succeeds (every individual box already rejects all 5,399 edges at $N = 16384$).\
    *Suggested fix:* Either build the successor factorial box directly from `cell` without calling `departure(v)` (separating the `carry >= 0` sanity check) and/or add an explicit finite check of `(E2)` and `(E4)`, or note in line 122 that the finite check uses a 32-bit dyadic outer enclosure derived from the factorial cell.
 
-3. **[Minor] Unintroduced symbols in `e` Conditional block and slight range asymmetry in `BA-278` even-row description (`notes/phase62/w1-d1-pi-euler-sol.md:98-104, 121`, `scripts/phase62_w1_d1_pi_euler_sol.py:208, 216`).**  
+3. **[Minor] Unintroduced symbols in `e` Conditional block and slight range asymmetry in `BA-278` even-row description (`notes/phase62/w1-d1-pi-euler-sol.md:98-104, 121`, `scripts/phase62_w1_d1_pi_euler_sol.py:208, 216`).**
    - Lines 98–104 use $J$, $R_J$, $\theta$, and "lower discrepancy coefficient" without defining them inline (they are inherited from the linked Phase 61 note, with line 104 clarifying the numerator/denominator of $R_J/J$). Adding one defining sentence makes the conditional theorem self-contained.
    - Line 121 reports `0` odd / `180` even rows for the original sparse control (even rows $26\text{–}384$ via `pi_edges(control, 25)`), while `congruent_odd` on script line 208 scans even rows $24\text{–}384$ (181 even rows) and does not check `digit_one` for the factor-16 splice. Because the single odd row is $n = 80$ (inside both ranges) and line 121 avoids claiming a finite `digit_one` check for the factor-16 splice, no reported figure is wrong, but aligning the two even-row ranges (e.g., `n >= 25` or explicitly stating `26–384` vs `24–384`) removes ambiguity.
 

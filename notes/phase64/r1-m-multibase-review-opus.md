@@ -1,7 +1,7 @@
 # Phase 64 Wave I — Referee R1-M (Claude Opus 5.5): Adversarial Review of Team M `W1-M-MultiBase-Neon`
 
 - **Referee:** R1-M, independent cross-provider referee (Claude Opus 5.5). The builder was Gemini 4 Neon.
-- **Worktree / branch:** `C:\Users\chaos\MathematicsResearch-phase64`, `research/phase-64-classical-digit-laws` (HEAD `eb07a77d`; deliverables untracked).
+- **Worktree / branch:** `.-phase64`, `research/phase-64-classical-digit-laws` (HEAD `eb07a77d`; deliverables untracked).
 - **Audited files (read-only):** `notes/phase64/w1-m-multibase-neon.md` (263 lines), `scripts/phase64_w1_m_multibase_neon.py` (41,830 bytes, SHA-256 `4dca7ff8…6c52ec6a`).
 - **Also consulted (read-only):** `NormalityChecker/Phase62MultiBaseLimsup.lean` (`limsupScale`, `multIndep_limsup_discrepancy_ge`, `six_twelve_limsup_discrepancy`), `notes/phase63/w2-ex-multibase-fw-neon.md` (FW-1(4), FW-2C, FW-3A, the definitions of `w*` and `C_rev`), `docs/registry/GF.toml` (`GF-544`), `docs/atlas/barriers.toml` (`BA-293`).
 - **Scope disclaimer:** This is a cross-model AI review. It is **not** independent human peer review. It does not change any evidence label or benchmark status.

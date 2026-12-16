@@ -41,7 +41,7 @@
 
 ## 2. Read-Only Hail Kernel Replay & Exhaustive Axiom Audit
 
-All Hail commands were piped as pure-LF scripts via stdin over `ssh hail` against `/home/eldernos/phase38-full-gate` under `Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)` on `2026-12-13T13:05Z`.
+All Hail commands were piped as pure-LF scripts via stdin over `ssh hail` against `~/phase38-full-gate` under `Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)` on `2026-12-13T13:05Z`.
 
 | Check | Command (Read-Only) | Result |
 |---|---|---|
