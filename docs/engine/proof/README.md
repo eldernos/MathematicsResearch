@@ -4,7 +4,7 @@ This companion to the [arithmetic engine](../README.md) runs with Python 3.11 or
 
 ## Five minutes in a clean source export
 
-Start at the project root of the supplied revision with the patch applied. Use a new directory *outside* the source and the permanent catalogue. All input and output paths below are local. Nothing is written on a lookup.
+Start at the root of a clean checkout containing this proof index. Use a new directory *outside* the source and the permanent catalogue. All input and output paths below are local. Nothing is written on a lookup.
 
 ~~~sh
 d=$(mktemp -d)

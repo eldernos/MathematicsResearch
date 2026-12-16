@@ -154,7 +154,7 @@ def registry(db):
     files = index["files"]
     for name, val in files.items():
         f = ROOT / name
-        require(f.is_file() and sha(f) == val, "source pin mismatch: " + name)
+        require(f.is_file() and f.resolve().is_relative_to(ROOT) and sha(f) == val, "source pin mismatch: " + name)
     linked = {}
     broken = []
     for name in sorted(files):
@@ -199,7 +199,7 @@ def registry(db):
         require(target.is_file() and target.resolve().is_relative_to(ROOT),
                 "missing declaration source: " + source)
         linked[source] = sha(target)
-    require(digest(linked) == index["linked_hash"], "linked source set differs from pin")
+    require(digest(linked) == index.get("linked_hash"), "linked source set differs from pin")
     for d in decls:
         record(db, "lean:"+d["name"], "declaration", {**d, "source":d["file"],
                "source_hash":files["docs/data/declarations.json"], "usage":"reading lead only"})

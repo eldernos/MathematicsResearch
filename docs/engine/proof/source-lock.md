@@ -41,7 +41,7 @@ The refresh reads the sources from Git objects, never from the working tree. It 
 
    ~~~sh
    python3 -I -B scripts/refresh_proof_sources.py check . --snapshot S --baseline PREVIOUS --only-lock-diff
-   python3 -B -m unittest discover -s scripts -p 'test_proof_*.py'
+   python3 -B -m unittest discover -s scripts -p 'test*proof*.py'
    ~~~
 
    `PREVIOUS` is a commit that carries the previously reviewed lock. The check recomputes every digest and count from *S* and compares the checkout against them. It refuses unlisted, missing or edited notes. It also confirms that the private allowlist and the rule content agree with the baseline apart from the pin. The last option refuses any change since *S* outside the five lock files.

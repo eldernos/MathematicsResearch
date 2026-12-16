@@ -6,6 +6,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from arithmetic_engine import proof_index as ix, proof_search as search
 from arithmetic_engine import proof_multiplier as mul, proof_multiplier_check as mc
@@ -36,6 +37,23 @@ class IndexTests(unittest.TestCase):
         for kind, count in (("constant",50),("family",27),("problem",15),("occurrence",28)):
             self.assertEqual(lock["counts"][kind],count)
         self.assertEqual(self.inventory["counts"]["note"],lock["counts"]["note"])
+
+    def test_linked_evidence_is_checked_by_build(self):
+        actual = ix.sha
+        seen = []
+
+        def changed(path):
+            if path.name == "Phase77Tag.lean":
+                seen.append(path)
+                return "0" * 64
+            return actual(path)
+
+        candidate = Path(self.temp.name) / "modified.db"
+        with patch.object(ix, "sha", changed):
+            with self.assertRaisesRegex(ValueError, "linked source set differs"):
+                ix.build(candidate)
+        self.assertTrue(seen)
+        self.assertFalse(candidate.exists())
 
     def test_read_only(self):
         with ix.connection(self.index) as db:
