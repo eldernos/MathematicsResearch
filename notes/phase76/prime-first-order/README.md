@@ -4,7 +4,7 @@ These four programs are the finite exact-arithmetic certificates that accompany 
 
 > Christopher Anderson, *First-order discrepancy of the Copeland–Erdős decimal*, preprint v1.1, December 2026.
 
-They are reproduced here unchanged from the author's verification companion for the three preprints on the logarithm series and the prime decimal. The programs are the author's work and are distributed under the MIT licence in [LICENSE-code](LICENSE-code) (copyright 2026 MathematicsResearch contributors). Keep that notice with every copy. The licence covers the software only. It does not extend to the preprints or to any third-party article cited in them.
+They are reproduced here unchanged from the verification materials for the three preprints on the logarithm series and the prime decimal. The programs are distributed under the MIT licence in [LICENSE-code](LICENSE-code) (copyright 2026 MathematicsResearch contributors). Keep that notice with every copy. The licence covers the software only. It does not extend to the preprints or to any third-party article cited in them.
 
 The enclosing proofs and their status are written out in [Results.md](../Results.md#5-the-prime-decimal-first-order-profile). Replaying these programs verifies finite rational statements. It does not prove the uniform asymptotic expansion, which depends on the prime number theorem, the Siegel–Walfisz theorem, Vaughan's estimate and the Erdős–Turán inequality.
 

@@ -6,9 +6,9 @@ This note records two groups of results with human-readable proofs. The first co
 
 **Public preprints.** The main statements already appear in three shared preprints by Christopher Anderson (December 2026):
 
-- [Normal subsums of the logarithm series at iterated-logarithm cost](https://www.alphaxiv.org/abs/2612.normal-subsums-logarithm) (version 1.4 as shared), called the *Subsums* preprint below;
-- [Normal subsums for every nonempty proper union in a partition of the logarithm series](https://www.alphaxiv.org/abs/2612.normal-partitions-logarithm), the *Partitions* preprint;
-- [First-order discrepancy of the Copeland–Erdős decimal](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) (version 1.1 as shared), the *Prime decimal* preprint.
+- [Normal subsums of the logarithm series at iterated-logarithm cost](https://www.alphaxiv.org/abs/2612.normal-subsums-logarithm) (PDF version 1.4, platform v1), called the *Subsums* preprint below;
+- [Normal subsums for every nonempty proper union in a partition of the logarithm series](https://www.alphaxiv.org/abs/2612.normal-partitions-logarithm), the *Partitions* preprint (platform v1);
+- [First-order discrepancy of the Copeland–Erdős decimal](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) (PDF version 1.1, platform v1), the *Prime decimal* preprint.
 
 ## Contents of this note
 
@@ -92,9 +92,9 @@ Let $d$ be the order of $b$ modulo $p$ and $t=v_p(b^d-1)$. Then $1\le t<p$. By t
 At stage $j$ consider the dyadic shells $[M,2M)$ with $M=2^k$ and $16R^2\le k<16(2^R)^2$. These cover all large exponents $n$ of $b^n$, and there are fewer than $16\cdot4^R$ of them, each with $M\ge p^{16R}$. For each test consisting of
 
 - a listed background $y=x_i$ with $i\le R$, an admissible $b<p$, a frequency $1\le h\le R$, and a grid length $0\le\lambda\le R$,
-- an integer vector $a=(a_1,\ldots,a_{K+1})\in[-R,R]^{K+1}$ not zero on the first $K$ labels,
+- an integer vector $a=(a_1,\ldots,a_{K_{j+1}})\in[-R,R]^{K_{j+1}}$ not zero on the first $K$ labels,
 
-put $Y=y+\sum_{l\le K+1}a_lU(\text{indices chosen for label }l\text{ through stage }j+1)$, with the same coefficient at every stage, and consider
+put $Y=y+\sum_{l\le K_{j+1}}a_lU(\text{indices chosen for label }l\text{ through stage }j+1)$, with the same coefficient at every stage, and consider
 $$
 F=\frac1M\sum_{M\le n<M+\lambda M/R}e(hb^nY),
 $$
@@ -112,7 +112,7 @@ Since $m\ge B/(2K)$, Markov's inequality and a union bound over all the finitely
 
 ### 2.5 From finite tests to every infinite pattern
 
-Fix the outcome. Only now choose a bounded pattern $d$ on positive labels with some $d_l\ne0$, a listed background $y$, an admissible base $b$ and a harmonic $h\ne0$. As $j\to\infty$ the first nonzero label is active, $K_j$ and $p$ tend to infinity, and the bounds $R\ge|d_l|$, $R\ge i$, $R\ge h$ and $b<p$ hold. At every late stage the finite pattern through label $K_j+1$ is one of the tests, up to the harmless convention that its entries on the first $K_j$ labels are not all zero.
+Fix the outcome. Only now choose a bounded pattern $d$ on positive labels with some $d_l\ne0$, a listed background $y$, an admissible base $b$ and a harmonic $h\ne0$. As $j\to\infty$ the first nonzero label is active, $K_j$ and $p$ tend to infinity, and the bounds $R\ge|d_l|$, $R\ge i$, $R\ge h$ and $b<p$ hold. At every late stage the finite pattern through label $K_{j+1}$ is one of the tests, up to the harmless convention that its entries on the first $K_j$ labels are not all zero.
 
 The indices chosen after stage $j+1$ are all at least $m_*=5^{8R_{j+2}}$ with $R_{j+2}=2^{2^R}$, and are distinct, so the unexposed part of the linear form has modulus at most $2C\sum_{m\ge m_*}3^{-m}=C\,3^{1-m_*}$ for $C=\sup|d_l|$, using $a_m\le2\cdot3^{-m}$ and distinctness of the indices. Multiplied by $2\pi hb^{2M}$ this is $o(1/R)$ uniformly over the shells of the stage, since $\log m_*$ grows like $2^{2^R}$ while $\log(2M)=O(4^R)$. A partial shell differs from a grid prefix by at most $M/R+1$ summands. Summing over shells, and noting that the shells up to the one containing a cutoff $N$ have total length at most $2N$, the averages $\frac1N\sum_{n<N}e(hb^nY)$ have limsup of modulus at most $2/R$ for every sufficiently late stage. Hence the limit is zero, and Weyl's criterion gives normality. Negative $h$ follow by conjugation.
 
@@ -262,7 +262,7 @@ A_d+\frac{B+Cx+F_d(x)}{j+x},\qquad A_d=\frac{I_d}4-\frac15,\quad F_d(x)=\sum_{i\
 $$
 with $B=C=0$ for $d=0$ and otherwise $B=1/9+\mathbf 1_{j>d}$, $C=\mathbf 1_{j=d}$. The extreme values over $x\in[0,1]$ and $j$ are computed by exact policy iteration (see §5.3). Each limit interval and its endpoints in the table were obtained this way. The sign conclusions follow: $\mathrm{lo}_d>0$ for $d\in\{1,3,7,9\}$, $\mathrm{hi}_d<0$ for $d\in\{0,5,6,8\}$ and $\mathrm{lo}_d<0<\mathrm{hi}_d$ for $d\in\{2,4\}$.
 
-*Global limits (part 4).* The enclosure of $a$ and $b$ uses integer subdivision with exact error budgets. Put $P_y=y\Phi_y$. The Lipschitz constants of $R_y(x)-yx$ and $yB_y(x)$ in $x$ are at most $12$ and $28$, and each is $1$-Lipschitz in $y$ (see the preprint's Supplement C). Fix $Q=2\cdot10^{14}$ and units $A=36Q^2$. At the center of a decimal cell one evaluates $P_y$ with integer arithmetic, with a rounding and tail allowance $T=\lfloor40QY/10^d\rfloor+32$ (where $Y=Qy$) and a Lipschitz allowance $(7+14d)A/10^d$ over the cell. Splitting undecided cells into ten children proves, for the lower limit $a$, that $\mathrm{osc}$ is at least the claimed bound on every outer cell of a cover of $[1,10]$, and for the upper limit $b$ that $\mathrm{osc}$ is at most the claimed bound on every outer cell. Two point evaluations, at $y=9.767107$ and at $y=3.3333333333$, give the other two bounds. The cover uses 3,938 outer cells and 3,541,420 inner evaluations. No optimizing location is asserted. $\blacksquare$
+*Global limits (part 4).* The enclosure of $a$ and $b$ uses integer subdivision with exact error budgets. Put $P_y=y\Phi_y$ and $R_y(x)=yH_y(x)$. The Lipschitz constants of $R_y(x)-yx$ and $yB_y(x)$ in $x$ are at most $12$ and $28$, and each is $1$-Lipschitz in $y$ (see the preprint's Supplement C). Fix $Q=2\cdot10^{14}$ and units $A=36Q^2$. At the center of a decimal cell one evaluates $P_y$ with integer arithmetic, with a rounding and tail allowance $T=\lfloor40QY/10^d\rfloor+32$ (where $Y=Qy$) and a Lipschitz allowance $(7+14d)A/10^d$ over the cell. Splitting undecided cells into ten children proves, for the lower limit $a$, that $\mathrm{osc}$ is at least the claimed bound on every outer cell of a cover of $[1,10]$, and for the upper limit $b$ that $\mathrm{osc}$ is at most the claimed bound on every outer cell. Two point evaluations, at $y=9.767107$ and at $y=3.3333333333$, give the other two bounds. The lower cover uses 2,869 outer cells and 2,382,951 inner evaluations. The upper cover uses 3,938 and 3,541,420 respectively. No optimizing location is asserted. $\blacksquare$
 
 ### 5.3 The finite optimization and its certificates
 
@@ -288,7 +288,7 @@ The programs, their licence, reference outputs, a dual-mode replay script and mu
 
 ### 6.1 A cost lower bound
 
-**Proposition 6** (*Lean-supported paper proof*; [Phase76Adversary.super_logStar_cost_of_basis_labels](../../NormalityChecker/Phase76Adversary.lean)). Let $x_\star$ be the computable real of the worst-case theorem of the Subsums preprint (Theorem 2): for every $E\subseteq\mathcal O$, if $x_\star-U(E)$ is simply normal in base $3$ then $d_E(X)\ge L(X)-C_E$ for all large $X$. Suppose a partition $(D_i)$ has the property that $-x_\star+\sum_ic_iU(D_i)$ is normal in base $3$ for every nonconstant $c$ with values in $\{0,1\}$. Then for every $K$ there is $C$ with
+**Proposition 6** (*Lean-supported paper proof*; [Phase76Adversary.super_logStar_cost_of_basis_labels](../../NormalityChecker/Phase76Adversary.lean)). Let $x_\star$ be the computable real of the worst-case theorem of the Subsums preprint (Theorem 2, [local proof](../phase75/Results.md#5-theorem-c-the-converse)): for every $E\subseteq\mathcal O$, if $x_\star-U(E)$ is simply normal in base $3$ then $d_E(X)\ge L(X)-C_E$ for all large $X$. Suppose a partition $(D_i)$ has the property that $-x_\star+\sum_ic_iU(D_i)$ is normal in base $3$ for every nonconstant $c$ with values in $\{0,1\}$. Then for every $K$ there is $C$ with
 $$
 d_{\bigcup_{i\ge1}D_i}(X)\ge K\,L(X)-C\qquad\text{for all sufficiently large }X.
 $$
@@ -345,13 +345,13 @@ In particular this applies to the repaired partition of Theorem 2, in which ever
 
 Fix $k$ with $3^{-k}<c/16$ and $3^{-k}<c$, for example $k=12$ when $G=6$. For a cut $n=kj$ let $m$ be the first birth with $3^nw(m)\le1/4$. If the preceding birth and this one lie in a good interval and are both late, then $3^nw(m)\in(c/4,1/4]$. Call such a cut *usable*. Two usable cuts never use the same birth, since passing from one to the next multiplies the weight by at least $3^k$. In a good interval, after trimming $O_G(\log B)$ positions at both ends, every multiple of $k$ is usable.
 
-Fix a baseline selection of infinitely many unused classes and include its full value in $x$. Process the usable cuts in increasing order and decide, for the class used at the cut, whether to include it in the union. The two possible fractional parts of $3^n(\cdot)$ at that point, before all later choices, differ by more than $c/4$. At most one of them lies in the closed $c/16$-neighborhood of $[0,3^{-k}]$, which has length below $c/4$. Choose the other. The later choices can move the fractional part forward by at most $\sum_{i\ge1}3^{-ki}/4<c/16$ in total. So the next base-$3^k$ digit is never zero at the usable cuts. This leaves windows of proportional length with no zero digit in base $3^k$, which contradicts simple normality in base $3^k$ (and hence normality in base $3$). $\square$
+Reserve two classes, include one in the baseline and exclude the other. Add the included sum to $x$ and ignore the finitely many early cuts that would use either reserved class. Process the usable cuts in increasing order and decide, for the class used at the cut, whether to include it in the union. The two possible fractional parts of $3^n(\cdot)$ at that point, before all later choices, differ by more than $c/4$. At most one of them lies in the closed $c/16$-neighborhood of $[0,3^{-k}]$, which has length below $c/4$. Choose the other. The later choices can move the fractional part forward by at most $\sum_{i\ge1}3^{-ki}/4<c/16$ in total. So the next base-$3^k$ digit is never zero at the usable cuts. This leaves windows of proportional length with no zero digit in base $3^k$, which contradicts simple normality in base $3^k$ (and hence normality in base $3$). $\square$
 
 Internal review corrected the threshold in the ratio bound to $m\ge2G$ and showed that $k\ge G+4$ suffices.
 
 ## 8. Scope summary
 
-- Kernel-verified here: existence for Theorem 1 with its quantifiers, Theorem 2, Theorem 3 (with the Hermite–Lindemann hypothesis only for the independence statement), the quantifier counterexample, the bounded-gap refutation, and the implication in Proposition 6. The kernel does not check anything about primes, and does not check the paper-only extensions of §6 and §7.
+- Kernel-verified here: existence for Theorem 1 with its quantifiers, Theorem 2, Theorem 3 (with Hermite–Lindemann needed to deduce transcendence of $\log 2$ and hence unconditional independence over the rationals), the quantifier counterexample, the bounded-gap refutation, and the implication in Proposition 6. The kernel does not check anything about primes, and does not check the paper-only extensions of §6 and §7.
 - Paper proofs: the probabilistic form of Theorem 1, the computability statement, joint distribution and the binary obstruction.
 - Paper proof with classical external theorems: Theorems 4 and 5, plus the finite certificates of §5.3.
 - Open: whether $\log2$ is normal in any base, the behavior of the full union, whether the one-repair obstruction extends to assignments with growing gaps, and whether a single partition can satisfy both Theorem 1 and Theorem 2.

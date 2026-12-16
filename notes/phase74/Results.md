@@ -95,7 +95,7 @@ The file [Phase74Pair.lean](../../NormalityChecker/Phase74Pair.lean) (namespace 
 3. *C*ₙ = −1 exactly when *F*(*j*) ≢ *F*(*j*′) (mod 2), exactly when the number of cuts *i* with *j* ≤ *i* < *j*′ and trit(2√2, *i*) = 1 is odd.
 4. (*bounded return*) If *C*ₙ = −1, there is *i* with *j* ≤ *i* < *j*′, trit(2√2, *i*) = 1, and trit(√2, *i*) = 2 when *R* is even and trit(√2, *i*) = 0 when *R* is odd.
 
-**Proof outline.** The formal proof is the authority. The steps are: the finite eighth-power test and the norm *H*² = 8*M*² + 1 give 11*M* < 4*H*, *H* ≤ 3*M*, 20*s* < 9*M*, 3*M* < 8*s*, hence 27*s*² < *M*′ < 50*s*² for *M*′ = *P*₂ₙ = 2*MH* and *j*′ = 2*j* + 3 with 3ʲ′ = 27*s*². The moduli *M*, *H* are 3 mod 4 and *H* is 3 or 6 modulo 9. Chinese remaindering on the coprime pair (*M*, *B*) gives *V*. Since *H*′ = *A*₂ₙ = 2*H*² − 1 ≡ 1 (mod *M*), 3*V* ≡ 3ʲ′*H*′ (mod *MH*). Theorem 1.3 reads both floors exactly: *F*(*j*) from the modulus *M*, and *F*(*j*′) = ⌊*q*/2⌋ with *q* = ⌊3ʲ′*H*′/(*MH*)⌋, because *P*₂ₙ = 2*MH*. Reduction modulo 4 gives the parity of ⌊*q*/2⌋ in terms of *V* mod 4. The identity *V*(*V* + 1)/2 even ⇔ *V* mod 4 ∈ {0, 3} yields the sign. The count statement is induction using Theorem 1.4 and the parity-change criterion. Part 4 follows from the first parity change: it occurs at a cut with a trit-1 of 2√2, and the Phase 70 crossing identities identify the outer trit of √2 at the same cut.
+**Proof outline.** The formal proof is the authority. The steps are: the finite eighth-power test and the norm *H*² = 8*M*² + 1 give 11*M* < 4*H*, *H* ≤ 3*M*, 20*s* < 9*M*, 3*M* < 8*s*, hence 27*s*² < *M*′ < 50*s*² for *M*′ = *P*₂ₙ = 2*MH* and *j*′ = 2*j* + 3 with 3ʲ′ = 27*s*². The moduli *M*, *H* are 3 mod 4 and *H* is 3 or 6 modulo 9. Chinese remaindering on the coprime pair (*M*, *B*) gives *V*. Since *H*′ = *A*₂ₙ = 2*H*² − 1 ≡ 1 (mod *M*), 3*V* ≡ 3ʲ′*H*′ (mod *MH*). The floor identity in the proof of Theorem 1.3 reads both floors exactly. It needs the size bound and nondivisibility, which also hold for the double since its denominator is even and 3ʲ′*H*′ is odd. We obtain *F*(*j*) from the modulus *M*, and *F*(*j*′) = ⌊*q*/2⌋ with *q* = ⌊3ʲ′*H*′/(*MH*)⌋, because *P*₂ₙ = 2*MH*. Reduction modulo 4 gives the parity of ⌊*q*/2⌋ in terms of *V* mod 4. The identity *V*(*V* + 1)/2 even ⇔ *V* mod 4 ∈ {0, 3} yields the sign. The count statement is induction using Theorem 1.4 and the parity-change criterion. Part 4 follows from the first parity change: it occurs at a cut with a trit-1 of 2√2, and the Phase 70 crossing identities identify the outer trit of √2 at the same cut.
 
 **Theorem 2.2 (conditional recurrence).** *Kernel-verified*, with no density or independence assumption. Let `LateRows p` mean that for every *L* there is a selected *n* ≥ *L* with *p*(*n*).
 
@@ -225,7 +225,7 @@ The expectation is over independent uniform choices at the offered levels. No in
 **Theorem 5.5 (almost-sure ternary normality under a summable schedule).** *Paper proof.* Let the menus *E*ₜ be as above. Let *s*₁ < *s*₂ < … be the levels with *m*ₜ ≥ 2 (offered levels), *ρ*_K = ∏_{l≤K} 1/*m*_{*s*_l}, *K*(*u*) = #{*l* : *s*_l ≤ *u*} and
 
 ```math
-T(E)=\sum_{u\ge0} W_{K(u)} .
+T(E)=\sum_{u\ge0} \rho_{K(u)} .
 ```
 
 If *T*(*E*) < ∞, then for every real *x* the number *Y* = *x* − Σₜ ε_*t* is normal in base 3 with probability one.
@@ -235,16 +235,16 @@ If *T*(*E*) < ∞, then for every real *x* the number *Y* = *x* − Σₜ ε_*t*
 *Probability per window.* Condition on all choices except those at *s*₁, …, *s*_{ι(*P*ₖ)}. On *W*ₖ, *Y* = *x*′ − *r*_*c* with *x*′ fixed and *c* uniform. By Lemma 5.3 and Chebyshev, with *B*ₖ = (1/*M*) Σ_{*j*∈*W*ₖ} e(*h*3ʲ*Y*),
 
 ```math
-\Pr(|B_k|\ge 1/q)\le q^2C_h\,W_{\iota(P_k)}.
+\Pr(|B_k|\ge 1/q)\le q^2C_h\,\rho_{\iota(P_k)}.
 ```
 
 *Summability.* For *q* ≥ 40, *L*_{*s*_l} ≤ *P*/(2*q*) is equivalent to 5^(*s*_l) ≤ 5*P*/(8*q*), and this implies 27·5^(*s*_l) + 3 < *P*. So ι(*P*) = *K*(⌊log₅(5*P*/(8*q*))⌋). At most 8*q* + 1 windows start in [5ᵘ, 5ᵘ⁺¹), and for them ι ≥ *K*(*u* − *c*_q) with *c*_q = ⌈log₅(8*q*)⌉. Since *K*(*u*) − *K*(*u* − *c*) ≤ *c* and each *m* ≤ 5, *ρ*_{*K*(*u*−*c*)} ≤ 5ᶜ *ρ*_{*K*(*u*)}. Therefore Σₖ *ρ*_{ι(*P*ₖ)} ≤ (8*q* + 1)(*O*_q(1) + 5^(*c*_q) *T*(*E*)) < ∞.
 
-*Conclusion.* By Borel–Cantelli, almost surely only finitely many *k* have |*B*ₖ| ≥ 1/*q*. For *N* in *ρ*_{*k*\*}, |Σ_{*j*≤*N*} e(*h*3ʲ*Y*)| ≤ *P*₀ + Σ_{bad *k*} *M*ₖ + *N*/*q* + *M*_{*k*\*} = *O*_ω(1) + 2*N*/*q*. So limsup |(1/*N*) Σ_{*j*≤*N*} e(*h*3ʲ*Y*)| ≤ 2/*q*. Intersecting over *h* ≥ 1 and *q* ≥ 40 (and using conjugation for *h* < 0), the Weyl sums tend to 0 for all *h* ≠ 0, which is normality in base 3 by Wall's theorem. ∎
+*Conclusion.* By Borel–Cantelli, almost surely only finitely many *k* have |*B*ₖ| ≥ 1/*q*. For *N* in *W*_{*k*\*}, |Σ_{*j*≤*N*} e(*h*3ʲ*Y*)| ≤ *P*₀ + Σ_{bad *k*} *M*ₖ + *N*/*q* + *M*_{*k*\*} = *O*_ω(1) + 2*N*/*q*. So limsup |(1/*N*) Σ_{*j*≤*N*} e(*h*3ʲ*Y*)| ≤ 2/*q*. Intersecting over *h* ≥ 1 and *q* ≥ 40 (and using conjugation for *h* < 0), the Weyl sums tend to 0 for all *h* ≠ 0, which is normality in base 3 by Wall's theorem. ∎
 
 *Remarks.* (a) For the full five-option menu offered exactly on the set {*s*₁ < *s*₂ < …}, *T*(*E*) < ∞ if and only if Σ_K *s*_K 5^(−K) < ∞ (Abel summation). (b) For every fixed real *x*, P(*Y* normal) ∈ {0, 1}, since a change in finitely many choices adds a rational. (c) This note proves only the convergent side. The statement that divergence of *T*(*E*) allows one real *x* defeating every choice path, the discrepancy rates, and the existence of a computable choice sequence are not reproduced here. (d) Nothing is asserted for log 2 itself: the choice "no deletion at any level" is a single path, and it has probability zero as soon as infinitely many levels are offered.
 
-**Finite certificates.** [menu_orthogonality_arith.py](certificates/menu_orthogonality_arith.py) checks Lemma 5.1 for *s* ≤ 9 (100 checks) with exact integers. [menu_orthogonality_gram.py](certificates/menu_orthogonality_gram.py) checks every Gram entry of Lemma 5.2 against the Ramanujan prediction to 10⁻⁹, and the bound of Lemma 5.3, in four menu configurations (60 instances of choice of *x* and *h* ∈ {1, 2, 5, 7, 25}). Both scripts give identical output in ordinary and `-O` mode.
+**Finite certificate.** [menu_orthogonality_arith.py](certificates/menu_orthogonality_arith.py) checks Lemma 5.1 for *s* ≤ 9 (100 checks) with exact integers. **Finite measurement.** The floating-point program [menu_orthogonality_gram.py](certificates/menu_orthogonality_gram.py) checks every Gram entry of Lemma 5.2 against the Ramanujan prediction to 10⁻⁹, and the bound of Lemma 5.3, in four menu configurations (60 instances of choice of *x* and *h* ∈ {1, 2, 5, 7, 25}). Both scripts give identical output in ordinary and `-O` mode.
 
 ---
 
@@ -291,9 +291,11 @@ Now cos(π*T*/2) < 0 forces |*T*| > 1, and E *T*² = λ/3, so 0 ≤ *q*_λ ≤ �
 
 The finite enclosure above refines this at *k* ≤ 4. These statements concern the limiting model only, not the digits of *X*ₖ.
 
-**6.3 Digit law of *X*ₖ.** *External input, Paper proof.* Assume Ringer's joint transfer theorem (Theorem 3.6 with Definition 3.1, Lemma 3.2, Proposition 3.4 and Lemma 3.7 of *The Erdős–Borwein constant and the digits of Lambert series*, Hexagon preprint 2612.01141v1, unrefereed) holds for the weight *g* of 6.1 with *c* = 2, *r* = *k*, *t* = 1 and *S*₀ = {2}, where it identifies the empirical law of {*B*ᵐ*X*ₖ} with the law of {*T*}. Then every binary word has a positive limiting frequency, each bit has frequency 1/2, the four frequencies of 00, 01, 10, 11 are (*p*ₖ, 1/2 − *p*ₖ, 1/2 − *p*ₖ, *p*ₖ) with *p*ₖ > 1/4, so *X*ₖ is simply normal in base 2, not normal in base 2, and not simply normal in any base 2^ℓ with ℓ ≥ 2. The same limits hold along every fixed arithmetic progression of starting positions. The deduction from the transfer theorem uses: the law of {*T*} is invariant under doubling (2*T* = *S*₁ + *T*′ with *T*′ an independent copy), atomless, symmetric under reflection and ergodic for every power of doubling.
+**6.3 Digit law of *X*ₖ.** *External input, Paper proof.* Assume Ringer's joint transfer theorem (Theorem 3.6 with Definition 3.1, Lemma 3.2, Proposition 3.4 and Lemma 3.7 of *The Erdős–Borwein constant and the digits of Lambert series*, [Hexagon preprint 2612.01141v1](https://hexagonmath.org/pdf/2612.01141v1), unrefereed) holds for the weight *g* of 6.1 with *c* = 2, *r* = *k*, *t* = 1 and *S*₀ = {2}, where it identifies the empirical law of {*B*ᵐ*X*ₖ} with the law of {*T*}. Then every binary word has a positive limiting frequency, each bit has frequency 1/2, the four frequencies of 00, 01, 10, 11 are (*p*ₖ, 1/2 − *p*ₖ, 1/2 − *p*ₖ, *p*ₖ) with *p*ₖ > 1/4, so *X*ₖ is simply normal in base 2, not normal in base 2, and not simply normal in any base 2^ℓ with ℓ ≥ 2. The same limits hold along every fixed arithmetic progression of starting positions. The deduction from the transfer theorem uses: the law of {*T*} is invariant under doubling (2*T* = *S*₁ + *T*′ with *T*′ an independent copy), atomless, symmetric under reflection and ergodic for every power of doubling.
 
 *Scope.* Nothing here is a theorem about *X*ₖ without Ringer's transfer. No effective rate or onset of convergence is claimed. The transfer theorem is not replayed formally here.
+
+To pass from the *B* orbit to binary starts, write a start as *km* + *r*, 0 ≤ *r* < *k*. Each residue has the pushforward of the stated law under multiplication by 2ʳ, hence the same law by doubling invariance. For any stride *d*, simultaneous subsequential limits on its residue classes average to that law. Each is invariant under multiplication by 2ᵈ, so ergodicity forces them all to agree. Dyadic endpoints have mass zero. Cross-model review is not independent human peer review.
 
 ---
 

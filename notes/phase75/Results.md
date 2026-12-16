@@ -7,7 +7,7 @@ This note proves three theorems about the positive odd-index series for $\log 2$
 | [Theorem A](#3-theorem-a-the-common-selector). Common selector with at most $L(X)$ terms through every $X$. | **Kernel-verified** (existence). Effective version: **Paper proof**. | [NormalityChecker.Phase75Normal.all_words](../../NormalityChecker/Phase75Normal.lean) |
 | [Theorem B](#4-theorem-b-unequal-coefficients). Every unequal rational form of one partition of $\log 2$ is normal. | **Kernel-verified** | [NormalityChecker.Phase75Normal.complementary](../../NormalityChecker/Phase75Normal.lean), [NormalityChecker.Phase75Diagonal.exact_split](../../NormalityChecker/Phase75Diagonal.lean) |
 | [Proposition B′](#41-the-diagonal-modes-and-the-original-logarithm). Joint uniformity of $(b^nU,b^nV)$ is equivalent to normality of $\log 2$. | **Kernel-verified** (Fourier form) | [NormalityChecker.Phase75Diagonal.joint_iff](../../NormalityChecker/Phase75Diagonal.lean) |
-| [Theorem C](#5-theorem-c-the-converse). A computable real forcing $d_D(X)\ge L(X)-C_D$ for every set $D$. | **Paper proof** | this note |
+| [Theorem C](#5-theorem-c-the-converse). A computable real forcing $d_D(X)\ge L(X)-C_D$ for every set $D$ for which $x_*-U(D)$ is simply normal in base three. | **Paper proof** | this note |
 | [Section 6](#6-further-statements-with-published-proofs). Oscillation, rates, moving reference law. | **Paper proof** | public preprint |
 
 **Public version.** Christopher Anderson, *Normal subsums of the logarithm series at iterated-logarithm cost*, version 1.4, 15 December 2026, [preprint](https://www.alphaxiv.org/abs/2612.normal-subsums-logarithm). Its Section 16 states which parts are kernel-verified. The proofs below follow its argument and the formal development, with the shell inequality $M\ge p^{16R}>m_u+m_v$ used in the form the formal proof needs.
@@ -85,7 +85,7 @@ $$
 
 **Theorem C (converse).** There is a computable real $x_*$ such that for every set $D$ of odd positive integers: if $x_*-U(D)$ is simply normal in base $3$, then there is a finite $C_D$ with $d_D(X)\ge L(X)-C_D$ for all sufficiently large $X$.
 
-The quantifier order matters. In Theorem A the list $(x_i)$ comes first and $D$ second. No fixed $D$ works for all inputs, since the input $x=U(D)$ defeats $D$. In Theorem C, $x_*$ comes first and $D$ is arbitrary, including noncomputable sets, but the additive constant depends on $D$. Theorem C gives no lower bound for the particular input $\log 2$. Theorem B contains no assertion about $U+V=\log 2$.
+The quantifier order matters. In Theorem A the list $(x_i)$ comes first and $D$ second. No fixed $D$ works for all inputs, since the input $x=U(D)$ defeats $D$. In Theorem C, $x_*$ comes first and $D$ is arbitrary, including noncomputable sets, but the additive constant depends on $D$. Theorem C gives no lower bound for the particular input $\log 2$. Theorem B makes no normality assertion for equal coefficients, in particular for $U+V=\log 2$.
 
 ## 3. Theorem A, the common selector
 
@@ -369,7 +369,7 @@ The following results use the same construction or the same copying device and h
 
 ## 7. Scope and boundaries
 
-* **Unchanged logarithm: open.** No prescribed digit, recurrence, frequency or normality statement for $\log2$ follows from these results. Every diagonal Fourier mode of the pair is unchanged by the choice of $D$ (Proposition B′). A proof that the finite deletions of Section 1 preserve normality would be equivalent to the open problem.
+* **Unchanged logarithm: open.** No prescribed digit, recurrence, frequency or normality statement for $\log2$ follows from these results. Every diagonal Fourier mode of the pair is unchanged by the choice of $D$ (Proposition B′). By Lemma 2, proving normality of the series after any fixed finite deletion is equivalent to proving normality of $\log 2$ in the same base.
 * **Existence versus computation.** The kernel proves existence for arbitrary lists. Decidability of $D$ and computability of $U(D)$ for uniformly computable lists is a paper argument. The converse and all rate statements are paper arguments.
 * **Bases.** Theorems A and B concern integer bases divisible by $3$. The cost $L(X)$ is for that class.
 * **Earlier work.** Sparse single backgrounds are classical in base three (Korobov; Bailey and Crandall, Corollary 4.9). See [Korobov, 1990](https://www.mathnet.ru/eng/mzm3165) and [Bailey and Crandall](https://www.davidhbailey.com/dhbpapers/bcnormal.pdf). Constructions of normal numbers with prescribed free digits or in sparse sets are due to Becher and Lew Deveali and to Becher, Bugeaud and Lew Deveali. The statements above differ in the simultaneous quantifiers (a prescribed countable list and all bases divisible by $3$ with one selection) and in the cost measured by indices of terms of the series. No priority is claimed.

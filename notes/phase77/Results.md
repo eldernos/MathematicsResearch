@@ -1,6 +1,6 @@
 # Phase 77: kernel-verified results
 
-**Evidence label: Kernel-verified.** Every statement below is a theorem of one of five Lean 4 modules, checked against Mathlib with only the axioms `propext`, `Classical.choice` and `Quot.sound`. The proofs on this page are the mathematical content of those modules, written for a reader. A reader who wants the formal text should follow the module links. No statement here is a refereed theorem. No benchmark status changes.
+**Evidence label: Kernel-verified.** The formal results below come from five Lean 4 modules and their [earlier dependencies](../phase76/Results.md), checked against Mathlib with only the axioms `propext`, `Classical.choice` and `Quot.sound`. The proofs on this page are the mathematical content of those modules, written for a reader. A reader who wants the formal text should follow the module links. Cross-model review is not independent human peer review. No benchmark status changes.
 
 | Module | Subject | Section |
 |---|---|---|

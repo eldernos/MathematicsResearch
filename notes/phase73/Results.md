@@ -189,7 +189,7 @@ This holds for all *N* and uses the finite table (`rational_finite_radius`, `fin
 E/\sqrt2-\sigma S\le \pi(1+1/\sqrt2)^2\,(C+\tfrac12)+\tfrac12 .
 ```
 
-Here *E* = *N* − *N* Re *z*₂ and |*S*| ≤ *N*|*z*₁|, so *E*/√2 − σ*S* ≥ *N*/2 − (3/2)*N* *R*<sub>*N*</sub>. Along a sequence on which √*N*(*R*<sub>*N*</sub> − 1/4) stays below 7/180 we have *R*<sub>*N*</sub> → 1/4, so the left side is at least *N*/8 − *o*(*N*) and the count *C* grows linearly. (`signed_margin`, `outer_of_radius`.) Combining (c) and (d) gives `all_of_radius`: all three trits recur.
+Here *E* = *N* − *N* Re *z*₂ and |*S*| ≤ *N*|*z*₁|, so *E*/√2 − σ*S* ≥ *N*/2 − (3/2)*N* *R*<sub>*N*</sub>. Along a sequence on which √*N*(*R*<sub>*N*</sub> − 1/4) stays below 7/180 we have limsup *R*<sub>*N*</sub> ≤ 1/4, so the left side is at least *N*/8 − *o*(*N*) and the count *C* grows linearly. (`signed_margin`, `outer_of_radius`.) Combining (c) and (d) gives `all_of_radius`: all three trits recur.
 
 **(e) The scalar tests.** The two criteria below are independent of each other and need not hold on the same sequence of lengths.
 
@@ -202,7 +202,7 @@ The assembled statements are `rational_radius` and `rational_scalar` in Phase73R
 
 ## 7. A larger cutoff from the β₂ certificate (Theorem 6)
 
-Let σ be Lebesgue measure on [0, 1] and let β₂ be the infimum of μ([0, 1])² over finite positive Borel measures μ on [0, 1] whose convolution square satisfies μ ∗ μ ≥ σ. The certificate of [GF-496](../phase55/w2-hail-engine-sol.md) gives β₂ > *B* = 585561/500000 = 1.171122. This part of the argument uses that input as stated and is therefore marked External input.
+Let σ be Lebesgue measure on [0, 1] and let β₂ be the infimum of μ([0, 1])² over finite positive Borel measures μ on [0, 1] whose convolution square dominates σ on [0, 1]. See the [normalization of β₂](../phase54/w1-q-quadratic-sol.md). The certificate of [GF-496](../phase55/w2-hail-engine-sol.md) gives β₂ > *B* = 585561/500000 = 1.171122. This part of the argument uses that input as stated and is therefore marked External input.
 
 **Theorem 6.** Under the assumptions of Theorem 5, if liminf √*N*(*R*<sub>*N*</sub> − 1/4) ≤ (7/180)√*B*, then all three digits 0, 1, 2 recur. Here (7/180)√*B* ≈ 0.04208 improves the cutoff 7/180 ≈ 0.03889 of Theorem 5 by a factor √*B* ≈ 1.082. The inequality may be non-strict.
 
