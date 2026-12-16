@@ -487,6 +487,28 @@ class VerificationRepositoryTests(unittest.TestCase):
     def plan(self, tier, changed=()):
         return planner.create_plan(self.graph, self.fingerprints, self.store, tier=tier, changed_files=changed)
 
+    def test_historical_workers_receive_their_replay_inputs(self):
+        checks = {c.target: c for c in planner._fixed_checks(self.graph)
+                  if c.id.startswith("python:verifier:")}
+        self.assertEqual(set(checks), self.graph.phase_verifiers - graph.CORE_VERIFIERS)
+        self.assertEqual(len(planner.REPLAY_DRIVERS), 17)
+        for path, driver in planner.REPLAY_DRIVERS.items():
+            with self.subTest(path=path):
+                check = checks[path]
+                self.assertEqual(check.command, ("python", "-I", "-B", driver, path))
+                self.assertEqual(check.sources, (path, driver))
+                self.assertIn(driver, self.graph.python)
+                self.assertTrue(check.git_sensitive)
+        compare = "scripts/phase61_lean_compositions/check_replay.py"
+        self.assertEqual(checks[compare].command[3:5], ("definitions", "."))
+        self.assertIn(checks[compare].command[-1], checks[compare].inputs)
+        for script in ("check_axioms.py", "closure_makefile.py"):
+            path = "scripts/phase64_lean_compositions/abc_composition/" + script
+            self.assertIn("scripts/verification/phase64_abc.json", checks[path].inputs)
+            self.assertEqual(checks[path].command[-1], path)
+        direct = "scripts/phase38_classical_scan_sonnet.py"
+        self.assertEqual(checks[direct].command, ("python", "-B", direct))
+
     def test_full_plan_preserves_legacy_gate_commands(self):
         plan = self.plan("full")
         expected = {

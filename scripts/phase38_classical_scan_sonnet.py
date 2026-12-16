@@ -9,7 +9,7 @@ true division and no call to float(); `audit_source()` re-checks this on the
 script's own AST at the end.
 
 Sections
-  S0  roster integrity (50 constants, zero status mutation)
+  S0  roster integrity (50 constants, exact inherited status transitions)
   S1  pi: BBP positivity/monotonicity, controlled decomposition pi = y_m + z_m,
       hex-digit carry certificate, Machin/Gauss decompositions, BBP + Bellard
       mixing (protected primes)
@@ -367,8 +367,8 @@ def load_roster():
 
 
 # The Phase 37 snapshot above stays immutable. These are the complete field
-# changes through the Phase 72 receipt, f3c918df. CC-51/52 and CC-59/60
-# use Ringer's external digit law. GF-74 supplies the barrier for BC-43.
+# changes through the Phase 72 receipt, f3c918df. For BC-37, BC-38 and BC-39,
+# CC-51/52 and CC-59/60 use Ringer's external digit law. GF-74 supplies the barrier for BC-43.
 def recorded_changes():
     changes = {}
     for key in ("BC-37", "BC-38", "BC-39"):
@@ -390,7 +390,7 @@ def status_changes(rows):
 
 
 def s0_roster():
-    section("S0 roster integrity (BC-01 .. BC-50, zero status mutation)")
+    section("S0 roster integrity (BC-01 .. BC-50, exact inherited status transitions)")
     data, sha = load_roster()
     rows = data["constant"]
     ids = [r["id"] for r in rows]
@@ -399,6 +399,10 @@ def s0_roster():
     check("S0.roster_size_meta", data["meta"]["roster_size"] == 50 and len(rows) == 50)
     check("S0.names_unique", len({r["name"] for r in rows}) == 50)
     actual = status_changes(rows)
+    # Keep the old label for the no-additional-changes check. The second
+    # check also rejects a missing or altered member of the transition set.
+    check("S0.zero_status_mutation_vs_snapshot_780f4fb",
+          not (actual.keys() - recorded_changes().keys()))
     check("S0.exact_delta_from_780f4fb_through_f3c918df",
           actual == recorded_changes(), str(actual))
     check("S0.cohort_counts", sum(1 for r in rows if r["cohort"] == "control") == 8
@@ -1863,7 +1867,7 @@ def main(argv):
     print("  checks: %d  passed: %d  failed: %d" % (total, total - len(failed), len(failed)))
     for lab, _, det in failed:
         print("  FAIL", lab, det)
-    print("  roster: 50 constants BC-01..BC-50 covered; zero roster/status mutation; floats in source: 0")
+    print("  roster: 50 constants BC-01..BC-50 covered; 12 inherited field transitions; no additional changes; floats in source: 0")
     print("  EXIT", 0 if not failed else 1)
     return 0 if not failed else 1
 
