@@ -1201,7 +1201,7 @@ digit_frequency_status = "exact_law"
 barrier_status = "resolved"
 evidence = "external"
 discrepancy_summary = "Normal in base 10, hence in every base 10^k; D_N → 0."
-registry_ids = []
+registry_ids = ["GF-564"]
 external_sources = [
   "Champernowne 1933: normality in base 10",
   "Mahler 1937: transcendence",
@@ -1229,7 +1229,7 @@ barrier_status = "resolved"
 evidence = "external"
 discrepancy_summary = "Normal in base 10, hence in every base 10^k; D_N → 0."
 registry_ids = []
-external_sources = ["Copeland–Erdős 1946: normality in base 10 of the concatenation of any increasing integer sequence of counting function X^{1−o(1)}, including the primes"]
+external_sources = ["Christopher Anderson (2026), First-order discrepancy of the Copeland–Erdős decimal, v1.1 (preprint, supplemental discrepancy profile only), https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy", "Copeland–Erdős 1946: normality in base 10 of the concatenation of any increasing integer sequence of counting function X^{1−o(1)}, including the primes"]
 control_provenance = { basis = "published_theorem", property = "full_normality", status = "proved_normal", source = "Copeland–Erdős 1946: normality in base 10 of the concatenated primes" }
 radix_results = [
   { radix = "base 10", property = "full_normality", status = "proved_normal", evidence = "external", source = "Copeland–Erdős 1946: normality in base 10 of the concatenated primes" },
