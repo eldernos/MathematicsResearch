@@ -14,9 +14,9 @@
     "docs/atlas/barriers.toml": "09d527e9e2905016f030d52f88794803f28ab1942dbde1574842321c4c8021da",
     "docs/atlas/expansions.toml": "02b8ff3265c9b9e310c6c1ac5150a4fb00cf336016eac4aae798becc17d53790",
     "docs/benchmarks/arithmetic-families.toml": "4f3be27380afd887e422d99fbbb006fcdb9c9da41bf07ffb6fef4e7769c8c952",
-    "docs/benchmarks/classical-constants.toml": "e5f4ad0df1ce7f0b28cedf0c6a5bd023449742e71a7cc4f6ac676f3ca788da7b",
+    "docs/benchmarks/classical-constants.toml": "ddaa462b6599fd2a613b80b6b63117e9d96cfa22cefe93900229a1d746981fc7",
     "docs/benchmarks/occurrence-benchmarks.toml": "565b90a1273923c90f8cafd466cccc35e882c1a96edafb5e9e2a4072e94bcb57",
-    "docs/benchmarks/open-problems.toml": "810cc9e86aa4fce5714f8ec5120812cfbecb3343901d4071eec3213faf017540",
+    "docs/benchmarks/open-problems.toml": "3c935642367ab2381633eae23c58ae372ba908f85f64700effa595cffcff741a",
     "docs/data/declarations.json": "34fd90754f1dc291421af37100ade0f4c2ef1da58fde11befff234d12b823a93",
     "docs/registry/AC.toml": "ef40cc01e443d23abbcbec228e20ae1f2fa3f20af485bf41fcfcc37b6cc4c569",
     "docs/registry/CC.toml": "1a919812324636ef9f194d30edb273a763decd284275cfcc3b870aeeaac2ce9d",
@@ -31,7 +31,7 @@
   },
   "linked_hash": "6fddf73c4053f2f96653d027a89251b9b650180a5346113657f1a200265ea7fe",
   "notes_hash": "906d4bc221e168cdbb21390dd996398f9efda6b5184cd8641e3e64e35927880b",
-  "pin": "be81c54757a547a7c55ec2361d5673be800a8f87",
+  "pin": "f3de0637e461c7c514d6131e80ac80c96b9224f4",
   "private_extensions": [
     "99f3bd338d90636632517fd3039f21cd1a246473133f062a30a8b3b4a2480c05",
     "df3d7e409cb0e2d68eda44594ce7c1ec8ea238adaeca727cc260f12aea0213d6",
@@ -39,5 +39,5 @@
     "0e4bdbe74bbb4041039fd5aa0a42b2fb829b1451e93edbfb95fcf926ff617e17"
   ],
   "private_manifest": "7e948311aec62227a6cb4d7b9fe06a8b2b2e54644ebd6740c260cdba35e79bc5",
-  "public_manifest": "194359fda1f7ee252cd933fa27fe17616e8c0cc876019b985dcd2a434830f921"
+  "public_manifest": "01305c0caf0ca20b24d6aeec93e2a6c89aacf02dec340b1f4bcfc54b4ed29f10"
 }
