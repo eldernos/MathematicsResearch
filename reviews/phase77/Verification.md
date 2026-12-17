@@ -33,3 +33,16 @@ Earlier optional runs found 23 failures. Three stale checks still asserted pre-P
 ## Scope
 
 CC-69 depends on Stefan Ringer's external transfer theorem ([v1](https://hexagonmath.org/pdf/2612.01141v1)), which is not verified here. Finite computations are finite measurements. None of these results proves recurrence of a specified ternary digit of log 2, √2 or *e*. Cross-model review is not independent human peer review. These results apply to the revisions listed above. Hosted workflows triggered by this receipt are subsequent evidence.
+
+## Provisional-status revision
+
+17 December 2026 UTC. Same host and toolchains.
+
+| Revision | Git commit | Git tree |
+|---|---|---|
+| Indexed source snapshot S₂ | `f3de0637e461c7c514d6131e80ac80c96b9224f4` | `d1292384ea307ddd9693db7611afa8d6034bbc34` |
+| Verified content C₂ | `64a2198a3c8159b8c828a992af8334201060e194` | `40197679577d945894ac35656c8e1deb53c1aea8` |
+
+S₂ follows the receipt above and changes five files. BC-37, BC-38, BC-39 and EOP-06 keep their inherited statuses, but now state that Ringer (2026) is an unrefereed preprint, so the statuses that rest on it are provisional. The same caveat appears in the README survey row and the generated [benchmark progress page](../../docs/benchmarks/progress.md). C₂ refreshes only the four proof-index lock files at S₂. Two indexed sources changed digest, the two benchmark files. The counts are unchanged.
+
+At C₂ the same checks passed as at C. The full gate passed 935 of 935 checks, including all 501 optional historical verifiers, and ran in 2,455 seconds. SHA-256 of the log is `8f41548f8b95f786d4ce321d4cafcedcf4e82314475808d5215332675eaa0ea4`. The proof-index lock, the 164 proof-index tests on Python 3.11.18 and 3.14.4, the fresh-clone replay (51 tasks, 47 accepted) and all rejection controls passed. The strict portal check, the benchmark and inventory scripts and the manuscript release checks passed. The Pages tests passed, and regeneration produced no changes. The benchmark field changes after the Phase 72 receipt are the two listed above plus `notes` for BC-37, BC-38 and BC-39 and `status_basis` for EOP-06. No status changed. The commit that adds this section changes only this receipt.
