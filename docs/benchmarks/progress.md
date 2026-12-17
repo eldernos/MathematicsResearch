@@ -41,7 +41,7 @@ The roster has two fixed cohorts (see [SCHEMA.md](SCHEMA.md#cohorts)). The 8 **c
 | Unresolved: normality now decided in the scope radix by the repository | BC-27, BC-28, BC-29, BC-30, BC-38, BC-41 | Registry entries (see the constant table) |
 | Unresolved: normality now decided in the scope radix by external input | BC-37, BC-39 | External theorems named in `external_sources` |
 
-**Lambert credit.** Stefan Ringer’s [preprint](https://hexagonmath.org/2612.01141v1) gives the ordinary result (BC-37) and the signed word law and nonnormality (BC-39). The repository adds the odd-index specialization (BC-38) and the strict one-bit comparisons for BC-38 and BC-39. Objective 2 counts BC-39 under repository deductions because of that additional simple-normality result. The full-normality row above credits the external theorem. All three discrepancy entries are bounds.
+**Lambert credit.** Stefan Ringer’s [preprint](https://hexagonmath.org/2612.01141v1) gives the ordinary result (BC-37) and the signed word law and nonnormality (BC-39). The repository adds the odd-index specialization (BC-38) and the strict one-bit comparisons for BC-38 and BC-39. The preprint is unrefereed, so the BC-37, BC-38 and BC-39 statuses that rest on it are provisional and will be revisited if it is revised or does not survive review. Objective 2 counts BC-39 under repository deductions because of that additional simple-normality result. The full-normality row above credits the external theorem. All three discrepancy entries are bounds.
 
 ### Pre-program classification of the control constants
 

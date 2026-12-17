@@ -953,7 +953,9 @@ def build_benchmarks_progress(c_data, f_data):
     out.append("**Lambert credit.** Stefan Ringer’s [preprint](https://hexagonmath.org/2612.01141v1) gives "
                "the ordinary result (BC-37) and the signed word law and nonnormality (BC-39). "
                "The repository adds the odd-index specialization (BC-38) and the strict one-bit comparisons "
-               "for BC-38 and BC-39. Objective 2 counts BC-39 under repository deductions because of that "
+               "for BC-38 and BC-39. The preprint is unrefereed, so the BC-37, BC-38 and BC-39 statuses that rest on it "
+               "are provisional and will be revisited if it is revised or does not survive review. "
+               "Objective 2 counts BC-39 under repository deductions because of that "
                "additional simple-normality result. The full-normality row above credits the external theorem. "
                "All three discrepancy entries are bounds.\n")
     out.append("### Pre-program classification of the control constants\n")

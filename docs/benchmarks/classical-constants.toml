@@ -948,7 +948,7 @@ radix_results = [
   { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "external", source = "Stefan Ringer (2026), Hexagon 2612.01141v1, Theorem A and Corollary 3.9. The limiting one frequency is in [0.49245421, 0.49245709]." },
   { radix = "base 2", property = "full_normality", status = "proved_nonnormal", evidence = "external", source = "Stefan Ringer (2026), Hexagon 2612.01141v1, Theorem A and Corollary 3.9. The limiting one frequency is in [0.49245421, 0.49245709]." },
 ]
-notes = "Ringer’s direct ordinary endpoint (Theorem A) gives ones in [0.49245421, 0.49245709], inside the earlier CC-49 model interval [0.492450290, 0.492460864]. The arithmetic transfer is due to Ringer. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open."
+notes = "Ringer’s direct ordinary endpoint (Theorem A) gives ones in [0.49245421, 0.49245709], inside the earlier CC-49 model interval [0.492450290, 0.492460864]. The arithmetic transfer is due to Ringer. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open. Provisional: Ringer (2026) is an unrefereed preprint, and this status will be revisited if the preprint is revised or does not survive review."
 
 [[constant]]
 id = "BC-38"
@@ -976,7 +976,7 @@ radix_results = [
   { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "paper", source = "CC-52 gives limiting zero frequency strictly above one half." },
   { radix = "base 2", property = "full_normality", status = "proved_nonnormal", evidence = "paper", source = "CC-52 gives limiting zero frequency strictly above one half." },
 ]
-notes = "Use odd divisors of each expanded exponent. The strict digit comparison is a further deduction from Ringer’s law. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open."
+notes = "Use odd divisors of each expanded exponent. The strict digit comparison is a further deduction from Ringer’s law. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open. Provisional: Ringer (2026) is an unrefereed preprint, and this status will be revisited if the preprint is revised or does not survive review."
 
 [[constant]]
 id = "BC-39"
@@ -1004,7 +1004,7 @@ radix_results = [
   { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "paper", source = "CC-52 gives limiting zero frequency strictly above one half." },
   { radix = "base 2", property = "full_normality", status = "proved_nonnormal", evidence = "external", source = "Stefan Ringer (2026), Hexagon 2612.01141v1, Corollary 3.15. The signed word law and nonnormality are direct. The one-bit inequality requires the additional calculation in CC-52." },
 ]
-notes = "The signed coefficient (1 − v_2(n)) τ_odd(n) from GF-28 vanishes exactly at n ≡ 2 modulo 4. Ringer 3.15 proves the signed law and nonnormality. A separate signed carry calculation proves the one-bit comparison. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open."
+notes = "The signed coefficient (1 − v_2(n)) τ_odd(n) from GF-28 vanishes exactly at n ≡ 2 modulo 4. Ringer 3.15 proves the signed law and nonnormality. A separate signed carry calculation proves the one-bit comparison. See CC-51 and CC-52 for the dependence on the external preprint and the separate numerical enclosures. The law is an exact formula, not an exact decimal value. Transcendence remains open. Provisional: Ringer (2026) is an unrefereed preprint, and this status will be revisited if the preprint is revised or does not survive review."
 
 [[constant]]
 id = "BC-40"
