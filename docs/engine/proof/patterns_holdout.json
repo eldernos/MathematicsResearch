@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {"q":19,"bound":2,"numerators":[-1,-1,1,0],"denominator":3,"later":0,"claim":"fixed-next"},
+    {"q":19,"bound":1,"numerators":[1,0,1,1],"denominator":1,"later":1,"claim":"fixed-next"},
+    {"q":19,"bound":2,"numerators":[2,2,2,2],"denominator":1,"later":2,"claim":"fixed-next"},
+    {"q":19,"bound":2,"numerators":[1,1,1,-1],"denominator":2,"later":-1,"claim":"fixed-next"},
+    {"q":19,"bound":2,"numerators":[0,-2,1,1],"denominator":5,"later":-1,"claim":"fixed-next"},
+    {"q":19,"bound":1,"numerators":[0,1,0,0],"denominator":0,"later":0,"claim":"fixed-next"},
+    {"q":19,"bound":2,"numerators":[0,-2,1,1],"denominator":5,"later":1,"claim":"all-next"}
+  ]
+}

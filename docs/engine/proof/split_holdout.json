@@ -1,0 +1,39 @@
+{
+  "tasks": [
+    {
+      "base": 21,
+      "left": 999,
+      "right": 1000,
+      "frequency": -17,
+      "claim": "conditional_off_line"
+    },
+    {
+      "base": 30,
+      "left": -13,
+      "right": 26,
+      "frequency": -35,
+      "claim": "conditional_off_line"
+    },
+    {
+      "base": 10,
+      "left": -1,
+      "right": 22,
+      "frequency": 3,
+      "claim": "conditional_off_line"
+    },
+    {
+      "base": 6,
+      "left": -27,
+      "right": -27,
+      "frequency": 4,
+      "claim": "reduce"
+    },
+    {
+      "base": 4,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "rational_offset_control"
+    }
+  ]
+}

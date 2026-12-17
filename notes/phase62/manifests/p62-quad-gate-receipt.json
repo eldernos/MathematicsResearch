@@ -1,0 +1,92 @@
+{
+  "byte_identical": true,
+  "evidence": "Finite certificate",
+  "integrity_check": [
+    "ok"
+  ],
+  "job": "p62-quad-gate",
+  "page_size": 4096,
+  "pages": 3005,
+  "replay": {
+    "audit_rejected_per_source": 21,
+    "evidence": "Finite certificate",
+    "job": "p62-quad-gate",
+    "packet_sha256": "ea55e64ce9a73ef1d81b9b3fe031ebe3bbaa0f36017209f76b7923248e726ec7",
+    "stages": 3,
+    "verified": true
+  },
+  "replay_packet_sha256": "ea55e64ce9a73ef1d81b9b3fe031ebe3bbaa0f36017209f76b7923248e726ec7",
+  "replay_sha256": {
+    "opt": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7a0dccc3ccc9a187e7103d5d27e14a90690d8ca665c8e0be6de38a70e6be12f2"
+    },
+    "plain": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7a0dccc3ccc9a187e7103d5d27e14a90690d8ca665c8e0be6de38a70e6be12f2"
+    }
+  },
+  "resources": {
+    "address_bytes": [
+      1073741824,
+      1073741824
+    ],
+    "cpu": [
+      8
+    ],
+    "cpu_seconds": [
+      145,
+      145
+    ],
+    "file_bytes": [
+      134217728,
+      134217728
+    ],
+    "nice": 10,
+    "timeouts_seconds": [
+      150,
+      5
+    ]
+  },
+  "seal": {
+    "evidence": "Finite certificate",
+    "mode": "0444",
+    "sha256": "8d3c0880c025acbec745345b023d9c5b70212119d19c8a17123585708d9b5341",
+    "size": 12308480,
+    "snapshot": "p62-quad-gate-v3.sqlite",
+    "stages": [
+      [
+        "sqrt2",
+        "7fe6f589cb1826cc57025c86fe3f2a2f0d0324370df302b3b28dee4bc6096a6b",
+        1166070029
+      ],
+      [
+        "phi",
+        "a7163fbea5ef99e7439bba69f679ed4923397ff43762118fec2b067ae0271bbb",
+        1080793604
+      ],
+      [
+        "ba285",
+        "72ecf3a438f4bb5eea7efe098e217be42bacec80b8f1ff447f36827b69748301",
+        527260242
+      ]
+    ]
+  },
+  "slot": "p62-quad-gate-v3",
+  "split": {
+    "evidence": "Finite certificate",
+    "pages": 1459,
+    "rows": [
+      [
+        "sqrt2",
+        "7fe6f589cb1826cc57025c86fe3f2a2f0d0324370df302b3b28dee4bc6096a6b",
+        1166070029
+      ]
+    ],
+    "sha256": "575fd6eeea8071ea2d2cf72eef1b8b0c0f6e66f3e0b7d68cf61183191eedb0c7"
+  },
+  "stderr_bytes": {
+    "opt": 0,
+    "plain": 0
+  }
+}

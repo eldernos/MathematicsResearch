@@ -1,0 +1,169 @@
+Python 3.14.4
+INPUT E/transfer.py
+faca5415e259cdcfa0cfc548614e5c704d3ca37f0d4669f43cdd8040e3c0be31  E/transfer.py
+python3 -I -B E/transfer.py
+exit 0
+python3 -I -B -O E/transfer.py
+exit 0
+9a6588c65bda02bb33e10afe55ad5c637c3d8792d20bd7242069974e434810fc  out
+9a6588c65bda02bb33e10afe55ad5c637c3d8792d20bd7242069974e434810fc  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+self_audit fixtures= 11 live_guards=4 zero_float=OK
+carry_sets checks= 50 outer=b*(b-1)^(L-1) interior=((b-1)^(L+1)-1)/(b-2)
+joint_entropy checks= 13 stoneham_1s= 54 exact_conservation=OK
+e2_fourth checks= 1035 nonzero_501= 343 zeros_p2mod3= 158 distinct_c_p= 36 max_abs_cp= 106 overlap_band_min_max= 1/7 sum_cov= 1603
+representations checks= 7 p42_L1= 41778 p42_C2= -6318 tail_t1_lt_1_3=OK
+carry_invariant checks= 81 ln2_tern_50_sign_t1_t2= 50/50/50 ln2_cert_trit1_hits= 20 pi_bbp_30_hex= 30
+scut_retention checks= 23 bbp_top_primes_retained= 3
+TOTAL_EXACT_CHECKS 1224 EXIT_OK
+PASS E/transfer.py
+INPUT E/wildcard.py
+6be4a8d5d2590d65dde25ee1d77b2fa96ca11e628d1934e7ec7875123a509d1d  E/wildcard.py
+python3 -I -B E/wildcard.py
+exit 0
+python3 -I -B -O E/wildcard.py
+exit 0
+2894009cc6681f632d606b3f5d6c83210afc6d28461fddf11927b50c3c49bbc3  out
+2894009cc6681f632d606b3f5d6c83210afc6d28461fddf11927b50c3c49bbc3  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+Phase 68 E3 Wildcard exact verification receipt
+script_sha256=6be4a8d5d2590d65dde25ee1d77b2fa96ca11e628d1934e7ec7875123a509d1d
+total_checks_passed=222920
+route1_phi_ternary: ones_in_401=156 two_phi_ones_in_401=126 six_bit_trigger_phi=137 six_bit_trigger_twophi=111
+route2_euler_half_period: admissible_denoms=122 pair_checks=22864 s6_carry_immune_ones=[3, 4, 6]
+  taylor_even_n=4: v3=1 v2=3 window_K=3 period=2 half_period=1
+  taylor_even_n=6: v3=2 v2=4 window_K=6 period=4 half_period=2
+  taylor_even_n=8: v3=2 v2=7 window_K=10 period=96 half_period=48
+  taylor_even_n=10: v3=4 v2=8 window_K=14 period=960 half_period=480
+  taylor_even_n=12: v3=5 v2=10 window_K=19 period=3840 half_period=1920
+  taylor_even_n=14: v3=5 v2=11 window_K=24 period=53760 half_period=26880
+PASS E/wildcard.py
+INPUT F/square.py
+4d44c3710ed27e85abae7cf143f1e84c17a79b426899b3432608fd80a8d97b54  F/square.py
+python3 -I -B F/square.py
+exit 0
+python3 -I -B -O F/square.py
+exit 0
+e3324edda206fd8e0be87c81691013f8bd2566a98431041def2915194aaa5b9c  out
+e3324edda206fd8e0be87c81691013f8bd2566a98431041def2915194aaa5b9c  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+Phase 68 F1 (BC-29 Euler's square E_2^2) standalone exact-integer verification
+script_sha256=4d44c3710ed27e85abae7cf143f1e84c17a79b426899b3432608fd80a8d97b54
+baseline_GF187_1e6=S=307819,H=1,W+=500998,W-=499002,over+=347057,over-=345124,void1+=53731,void1-=53459
+decomp_N=1000: C0-C1=44, W+-W-=-4, flip=30, trim=14, end=4
+decomp_N=6000: C0-C1=154, W+-W-=61, flip=40, trim=54, end=-1
+decomp_N=20000: C0-C1=190, W+-W-=-6, flip=124, trim=74, end=-2
+decomp_N=100000: C0-C1=798, W+-W-=512, flip=238, trim=44, end=4
+decomp_N=200000: C0-C1=1116, W+-W-=868, flip=260, trim=-12, end=0
+profile_N=1000: S=481, S+-S-=5, raw=7, |a|=1061, a^2=2605, W+-W-=-4, C0-C1=44, flips=15, end_rem=4
+profile_N=6000: S=2508, S+-S-=10, raw=-7, |a|=5891, a^2=15757, W+-W-=61, C0-C1=154, flips=51, end_rem=1
+profile_N=20000: S=7671, S+-S-=9, raw=-9, |a|=18687, a^2=52723, W+-W-=-6, C0-C1=190, flips=144, end_rem=2
+profile_N=100000: S=34787, S+-S-=33, raw=3, |a|=88065, a^2=263365, W+-W-=512, C0-C1=798, flips=722, end_rem=4
+profile_N=200000: S=66882, S+-S-=50, raw=31, |a|=171967, a^2=526777, W+-W-=868, C0-C1=1116, flips=1366, end_rem=0
+profile_N=500000: S=159292, S+-S-=50, raw=31, |a|=417303, a^2=1317045, W+-W-=1268, C0-C1=1054, flips=3161, end_rem=0
+profile_N=1000000: S=307819, S+-S-=63, raw=53, |a|=816963, a^2=2633643, W+-W-=1996, C0-C1=648, flips=5984, end_rem=0
+W_sign_changes_le_1e6=281, max_W_ratio=73/1505, min_W_ratio=-48/9694
+pairing_Phi13_2e5: domain=6003, pairs=13, unmatched_cnt=66856, unmatched_len=199818, abs_dist=156, signed_dist=-60
+pairing_QF_H12_2e5: pairs=282, unmatched_cnt=66318, unmatched_len=198590, abs_dist=510, signed_dist=-54
+pairing_PiMax_2e5: pairs=32686, unmatched_cnt=1510, unmatched_len=4255, abs_dist=74459, signed_dist=917
+predictors_2e5=r0:100558/200000,r1:124491/199999,r2:124490/199998,r3:124489/199997,r4:124501/199996,r5:124508/199995
+omega1_2e5_supp=[383, 49809, 15816, 873, 1, 0]
+omega1_2e5_gap=[835, 148585, 47822, 2751, 7, 0]
+omega1_2e5_L2=[383, 200164, 267541, 58432, 256, 0]
+omega1_2e5_L4=[383, 812560, 4887973, 4108288, 65536, 0]
+ALL_EXACT_CHECKS_PASSED=853501
+PASS F/square.py
+INPUT F/stoneham.py
+10feae0a6398f1a077b082f6bfdd5176390cd90ddcd203990d3d387558f95ac5  F/stoneham.py
+python3 -I -B F/stoneham.py
+exit 0
+python3 -I -B -O F/stoneham.py
+exit 0
+9f72c2abdc53c40c0710d55e5dfff7f05969ad1cf2849effb771e4997d7eacab  out
+9f72c2abdc53c40c0710d55e5dfff7f05969ad1cf2849effb771e4997d7eacab  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+== Part A: brute force R_n, n < 19683
+positions with empty prefix (R_n = 0): 1 .. 7 count 7
+nonempty prefixes checked: 19675  E3/E5 exponents agree with brute force at all of them
+nonempty integer prefixes n < 19683 : 0
+== Part B: exact identities
+U_K = (3^K-1)/2 mod 3^(K+1) and U_(K+1) = 3*2^(2*3^K)*U_K + 1 : exact for K <= 11
+W_L = (5^L-1)/4 mod 5^(L+1) and W_(L+1) = 5*2^(4*5^L)*W_L + 1 : exact for L <= 7
+same congruences checked modulo 3^(K+1), 5^(L+1) for K, L < 120
+primary criterion equivalence checked on 77 pairs (K<=11, L<=7)
+numerator identity A = U_K W_L - 1 verified at all 7035 primary positions n < 19683
+== Part C: every plateau of every shell with K <= 120
+  trivial empty-prefix plateau [5,8) in shell (1,1)
+shells: 201  nonempty plateaus: 10040
+integer plateaus (reduced denominator 1) with K <= 120: 0
+smallest reduced denominators among nonrectangular plateaus (r+s, K, L, a, d, r, s):
+   (2, 2, 1, 1, 1, 1, 1)
+   (3, 2, 2, 1, 2, 2, 1)
+   (3, 3, 2, 2, 3, 2, 1)
+   (4, 3, 2, 2, 2, 2, 2)
+   (4, 4, 2, 2, 1, 2, 2)
+   (4, 4, 3, 1, 4, 3, 1)
+   (5, 3, 2, 1, 1, 3, 2)
+   (5, 3, 2, 1, 2, 3, 2)
+smallest 3^r 5^s on primary-shape plateaus, by deficit K-r (3-adic depth) and L-s:
+  max 3-adic depth K-r = 5 at (K,L) = (118, 81) ; max 5-adic depth L-s = 3 at (K,L) = (49, 33)
+  primary plateaus: 189
+== Part D: v_5(U_K+4) for K <= 3000000 and v_3(W_L+2) for L <= 2000000 (precision 64 )
+certified: 5^6826 < 3^10000 and 3^14649 < 5^10000
+max v_5(U_K+4), K <= 3000000: 10 (first at K = 642349)
+max v_3(W_L+2), L <= 2000000: 14 (first at L = 1198395)
+histogram v_5(U_K+4): [(0, 2250000), (1, 600000), (2, 120000), (3, 24000), (4, 4800), (5, 960), (6, 192), (7, 38), (8, 8), (9, 1), (10, 1)]
+histogram v_3(W_L+2): [(0, 1000000), (1, 666667), (2, 222222), (3, 74074), (4, 24691), (5, 8231), (6, 2744), (7, 914), (8, 304), (9, 102), (10, 34), (11, 11), (12, 4), (13, 1), (14, 1)]
+no primary integer plateau with K <= 3000000 (5-adic side) or with L <= 2000000 (3-adic side)
+== Part E: isometry tests on the torsion sheets K = 1 mod 4, L = 1 mod 2
+5-adic sheet: 5570345 difference valuations equal 1 + v_5(c) (K <= 800001, 5^e, e <= 7)
+3-adic sheet: 6334303 difference valuations equal 1 + v_3(c) (L <= 600001, 3^e, e <= 10)
+k0 = 160587 mod 5^9  (K = 1 + 4k);  base-5 digits, low first: [2, 2, 3, 4, 1, 1, 0, 2, 0]
+z0 = 599197 mod 3^13  (L = 1 + 2z);  base-3 digits, low first: [1, 1, 1, 1, 2, 2, 2, 0, 1, 0, 1, 0, 1]
+ALL CHECKS PASSED
+PASS F/stoneham.py
+INPUT G/orders.py
+9cbf8bda01a321e609b221dbd0d779243778dcc8d6578c0985fda42783b8bb5e  G/orders.py
+python3 -I -B G/orders.py
+exit 0
+python3 -I -B -O G/orders.py
+exit 0
+2b76a52d21d18822fd98dee25e9b3bfadce1f68d3cbaac2bcb6e43f4ce54bc10  out
+2b76a52d21d18822fd98dee25e9b3bfadce1f68d3cbaac2bcb6e43f4ce54bc10  opt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  err_opt
+A ok: formulas k<60; parity, gcd, determinant 2(-1)^k, gcd(Q_k,Q_k+1)=1 for k<300
+B ok: 1/(2t+2)<c_t<1/(2t+1) certified 1<=t<300; sum identity =2 enclosed for t<299
+  c_t sample (rounded rational ends): t=1: floor(1e5*c)=28171; t=2: floor(1e5*c)=19580; t=3: floor(1e5*c)=14130; t=4: floor(1e5*c)=11039; t=5: floor(1e5*c)=9052; t=6: floor(1e5*c)=7669
+C ok: primes<= 211: nonunit [7, 11, 13, 31, 41, 71, 79, 97, 101, 103, 107, 157, 173, 181, 199]
+  Pade-unit (never divide any Q_t, full-period certificate) : [2, 3, 5, 17, 19, 23, 29, 37, 43, 47, 53, 59, 61, 67, 73, 83, 89, 109, 113, 127, 131, 137, 139, 149, 151, 163, 167, 179, 191, 193, 197, 211]
+D scan: bases 2..30, 1<=t<=700: exact solutions of b^j - b^i = g Q_t with g^2 b < 2t+2 (or just g<=gmax)
+  b=2: [(1, 0, 1, 1), (2, 0, 3, 1)]
+  b=8: [(2, 0, 1, 1)]
+  total candidate coincidences with positive-weight arithmetic room: 3; all have t <= 2
+E ok (Canonical theorem i=iota_b(Q), j-i=ord_V(b) on every earliest witness, lengths n<=60, j<=260): b=2: 17 witnesses, b=3: 9 witnesses, b=6: 8 witnesses, b=7: 7 witnesses, b=10: 5 witnesses
+F: E_b(X,K)=#{n<=X: j(n)<=n+K}  vs R4-script form (also requiring j(n)<=X):
+   b=3 K=3, X'<= 300: max undercount of the j(n)<=X form = 2 (at X'=2)
+   b=2 K=4, X'<= 300: max undercount of the j(n)<=X form = 1 (at X'=1)
+   b=10 K=2, X'<= 300: max undercount of the j(n)<=X form = 2 (at X'=4)
+G: j-admissibility from G1 only (unit primes <= 211): fraction of j<=4000 surviving
+   b=2: tested j=2..4000, survive=1870; per-500-window survivors [0,500):204, [500,1000):227, [1000,1500):230, [1500,2000):232, [2000,2500):243, [2500,3000):247, [3000,3500):239, [3500,4000):248, [4000,4500):0
+   b=3: tested j=2..4000, survive=1999; per-500-window survivors [0,500):189, [500,1000):261, [1000,1500):258, [1500,2000):258, [2000,2500):260, [2500,3000):259, [3000,3500):252, [3500,4000):262, [4000,4500):0
+   b=5: tested j=2..4000, survive=1446; per-500-window survivors [0,500):145, [500,1000):187, [1000,1500):187, [1500,2000):186, [2000,2500):185, [2500,3000):185, [3000,3500):187, [3500,4000):184, [4000,4500):0
+   b=6: tested j=2..4000, survive=1105; per-500-window survivors [0,500):95, [500,1000):148, [1000,1500):145, [1500,2000):143, [2000,2500):145, [2500,3000):146, [3000,3500):142, [3500,4000):141, [4000,4500):0
+   b=7: tested j=2..4000, survive=918; per-500-window survivors [0,500):40, [500,1000):126, [1000,1500):127, [1500,2000):125, [2000,2500):125, [2500,3000):125, [3000,3500):127, [3500,4000):123, [4000,4500):0
+   b=10: tested j=2..3899, survive=1306; per-500-window survivors [0,500):0, [500,1000):0, [1000,1500):181, [1500,2000):234, [2000,2500):234, [2500,3000):235, [3000,3500):232, [3500,4000):190
+H: zero classes of Q_t mod l (period 2l): 7:[2, 4, 9, 11]; 11:[4, 6, 15, 17]; 13:[4, 8, 17, 21]; 31:[13, 17, 44, 48]; 41:[15, 25, 56, 66]; 71:[3, 67, 74, 138]
+  periodicity of zero set with period 2l verified for nonunit l<=211, t<1200
+  zero classes of Q_t mod l are closed under a <-> l-1-a (reflection symmetry t <-> l-1-t verified; class counts vary) for nonunit l<=211: 7:[2, 4]; 11:[4, 6]; 13:[4, 8]; 31:[13, 17]; 41:[15, 25]; 71:[3, 67]; 79:[39]; 97:[37, 59]; 101:[19, 32, 68, 81]; 103:[43, 59]; 107:[52, 54]; 157:[41, 115]; 173:[37, 135]; 181:[53, 127]; 199:[40, 66, 77, 121, 132, 158]
+  b=2: t in [3,1200): 1197; no nonunit l<=211 divides Q_t: 431; order-lcm window test survivors: 735  (first few [5, 7, 10, 11, 12, 14, 20, 22])
+  b=3: t in [3,1200): 1197; no nonunit l<=211 divides Q_t: 431; order-lcm window test survivors: 666  (first few [5, 7, 8, 12, 14, 18, 20, 21])
+  b=5: t in [3,1200): 1197; no nonunit l<=211 divides Q_t: 431; order-lcm window test survivors: 592  (first few [10, 13, 20, 22, 27, 28, 29, 31])
+  b=10: t in [3,1200): 1197; no nonunit l<=211 divides Q_t: 431; order-lcm window test survivors: 511  (first few [35, 36, 45, 49, 51, 55, 57, 63])
+  b=6: t in [3,1200): 1197; no nonunit l<=211 divides Q_t: 431; order-lcm window test survivors: 601  (first few [10, 20, 24, 27, 29, 33, 35, 36])
+done
+PASS G/orders.py

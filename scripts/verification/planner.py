@@ -157,6 +157,29 @@ def _base(graph, fingerprints, store, tier, ref, max_baseline_age_days):
         reasons if tier == "integration" else [])
 
 
+# These historical programs require a plan, a checkout or a packet on the
+# command line. Keep their original check IDs and source dependencies. Only
+# this explicit list goes through isolated drivers. New scripts run directly.
+_REPLAY_INPUTS = {
+    "replay54": (
+        "phase54_hail_euler_worker", "phase54_hail_legendre", "phase54_hail_q_diagnostics",
+        "phase54_hail_q_jensen_worker", "phase54_hail_q_worker",
+        "phase55_hail_e_w2", "phase55_hail_e_worker", "phase55_hail_q_w2", "phase55_hail_q_worker",
+        "phase56_hail_worker",
+    ),
+    "replay57": (
+        "phase57_hail_worker", "phase58_hail_worker",
+        "phase60_hail_crosscheck",
+    ),
+    "replay61": ("phase61_hail_checks", "phase61_hail_worker", "phase62_hail_worker", "phase63_hail_worker"),
+}
+REPLAY_DRIVERS = {
+    f"scripts/{program}.py": f"scripts/verification/{driver}.py"
+    for driver, programs in _REPLAY_INPUTS.items()
+    for program in programs
+}
+
+
 def _fixed_checks(graph: RepositoryGraph):
     config = graph.artifacts
     all_artifacts = set().union(*config.values())
@@ -215,7 +238,33 @@ def _fixed_checks(graph: RepositoryGraph):
         local = {file for file in paper_inputs if file.startswith(f"{folder}/")}
         yield python(f"papers:python:{path}", path, inputs=local)
     for path in sorted(graph.phase_verifiers - CORE_VERIFIERS):
-        yield python(f"python:verifier:{path}", path, inputs=all_artifacts)
+        check_id = f"python:verifier:{path}"
+        if path == "scripts/phase61_lean_compositions/check_replay.py":
+            # Check the actual seven embedded definitions against this checkout.
+            # The two third-party toolchains are a separate, opt-in replay.
+            driver_path = "scripts/phase61_lean_compositions/log_composition/Phase61LogComposition.lean"
+            yield python(check_id, path, "definitions", ".", driver_path,
+                         inputs=all_artifacts | lean | {driver_path})
+            continue
+        if path.startswith("scripts/phase64_lean_compositions/abc_composition/") and \
+                PurePosixPath(path).name in ("check_axioms.py", "closure_makefile.py"):
+            helper = "scripts/verification/replay_composition.py"
+            sources = (path, helper)
+            inputs = all_artifacts | lean | graph.python_imports_of(sources)
+            inputs.add("scripts/phase64_lean_compositions/abc_composition/Phase64AbcComposition.lean")
+            yield Check(check_id, "python", path, ("python", "-I", "-B", helper, path),
+                        sources=sources, inputs=tuple(sorted(inputs)))
+            continue
+        driver = REPLAY_DRIVERS.get(path)
+        if driver is None:
+            yield python(check_id, path, inputs=all_artifacts)
+            continue
+        # The workers load siblings by filename. The transitive import graph
+        # alone would miss changes to those files.
+        sources = (path, driver)
+        deps = all_artifacts | graph.python_imports_of(sources) | graph.phase_verifiers
+        yield Check(check_id, "python", path, ("python", "-I", "-B", driver, path),
+                    sources=sources, inputs=tuple(sorted(deps)), git_sensitive=True)
 
 
 def _replay(graph, module):
@@ -234,8 +283,10 @@ def _test_suite(graph, tests, full):
     else:
         command = ("python", "-B", "-c", "import sys, unittest; sys.path.insert(0, 'scripts'); "
                    "unittest.main(module=None)", *(PurePosixPath(path).stem for path in sorted(tests)))
+    # The whole suite shares one subprocess timeout. Schedule it alone to
+    # avoid contention with a cold Lake build while preserving test discovery.
     return Check("python:unittest", "unittest", "scripts", command, sources=tuple(sorted(tests)),
-                 inputs=tuple(sorted(inputs)), git_sensitive=True)
+                 inputs=tuple(sorted(inputs)), git_sensitive=True, exclusive=True)
 
 
 def _is_doc(path):

@@ -1,0 +1,92 @@
+{
+  "byte_identical": true,
+  "evidence": "Finite certificate",
+  "integrity_check": [
+    "ok"
+  ],
+  "job": "p62-ternary-shallow",
+  "page_size": 4096,
+  "pages": 1981,
+  "replay": {
+    "audit_rejected_per_source": 21,
+    "evidence": "Finite certificate",
+    "job": "p62-ternary-shallow",
+    "packet_sha256": "ba06bfa05182eb3b9fea8aae37d516a36f901d19c49613df0a61294a2721b270",
+    "stages": 3,
+    "verified": true
+  },
+  "replay_packet_sha256": "ba06bfa05182eb3b9fea8aae37d516a36f901d19c49613df0a61294a2721b270",
+  "replay_sha256": {
+    "opt": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d36314b5c56e1ce682ec3d2415c6bbdc5555a889adddbc44fb7c6b11382a5d2c"
+    },
+    "plain": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d36314b5c56e1ce682ec3d2415c6bbdc5555a889adddbc44fb7c6b11382a5d2c"
+    }
+  },
+  "resources": {
+    "address_bytes": [
+      1073741824,
+      1073741824
+    ],
+    "cpu": [
+      6
+    ],
+    "cpu_seconds": [
+      145,
+      145
+    ],
+    "file_bytes": [
+      134217728,
+      134217728
+    ],
+    "nice": 10,
+    "timeouts_seconds": [
+      150,
+      5
+    ]
+  },
+  "seal": {
+    "evidence": "Finite certificate",
+    "mode": "0444",
+    "sha256": "2fa3a4d4d60854a876eaf0b779a7a98c1634c700b054e9f85a92de7553896654",
+    "size": 8114176,
+    "snapshot": "p62-ternary-shallow-v2.sqlite",
+    "stages": [
+      [
+        "genuine",
+        "7fd426e1ef491a740b6f85c0982cd5351fd97abd99ba3a64690f57b06684b19c",
+        2795450573
+      ],
+      [
+        "controls",
+        "21bf14e9bc9869ee01ba701bb1846bd4365372206442d6e7c22d2329006e6365",
+        6223439891
+      ],
+      [
+        "norms",
+        "ff578e8030e494222003e4afc2be8f4d8c1980be5c5806ca746ccdea5d29170d",
+        2003942885
+      ]
+    ]
+  },
+  "slot": "p62-ternary-shallow-v2",
+  "split": {
+    "evidence": "Finite certificate",
+    "pages": 55,
+    "rows": [
+      [
+        "genuine",
+        "7fd426e1ef491a740b6f85c0982cd5351fd97abd99ba3a64690f57b06684b19c",
+        2795450573
+      ]
+    ],
+    "sha256": "3c74da7d90b44e71f5dd42513f621638ee56ce25783ed74ee6814ab649d16ce9"
+  },
+  "stderr_bytes": {
+    "opt": 0,
+    "plain": 0
+  }
+}

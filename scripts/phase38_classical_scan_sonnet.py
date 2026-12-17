@@ -9,7 +9,7 @@ true division and no call to float(); `audit_source()` re-checks this on the
 script's own AST at the end.
 
 Sections
-  S0  roster integrity (50 constants, zero status mutation)
+  S0  roster integrity (50 constants, exact inherited status transitions)
   S1  pi: BBP positivity/monotonicity, controlled decomposition pi = y_m + z_m,
       hex-digit carry certificate, Machin/Gauss decompositions, BBP + Bellard
       mixing (protected primes)
@@ -35,14 +35,12 @@ import hashlib
 import os
 import re
 import sys
-import time
 import tomllib
 from fractions import Fraction as Fr
 from math import comb, factorial, gcd, isqrt, prod
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-T0 = time.time()
 RESULTS = []
 
 
@@ -368,8 +366,31 @@ def load_roster():
     return data, hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
 
 
+# The Phase 37 snapshot above stays immutable. These are the complete field
+# changes through the Phase 72 receipt, f3c918df. For BC-37, BC-38 and BC-39,
+# CC-51/52 and CC-59/60 use Ringer's external digit law. GF-74 supplies the barrier for BC-43.
+def recorded_changes():
+    changes = {}
+    for key in ("BC-37", "BC-38", "BC-39"):
+        changes[key, "full_normality"] = ("open", "proved_nonnormal")
+        changes[key, "simple_normality"] = ("open", "proved_not_simply_normal")
+        changes[key, "digit_frequency_status"] = ("nontrivial_bound", "exact_law")
+    for key in ("BC-37", "BC-39"):
+        changes[key, "evidence"] = ("paper", "external")
+    changes["BC-43", "barrier_status"] = ("no_barrier_recorded", "barrier_proved")
+    return changes
+
+
+def status_changes(rows):
+    before = snap()
+    return {(r["id"], key): (value, r[key])
+            for r in rows
+            for key, value in zip(STATUS_KEYS, before[r["id"]], strict=True)
+            if r[key] != value}
+
+
 def s0_roster():
-    section("S0 roster integrity (BC-01 .. BC-50, zero status mutation)")
+    section("S0 roster integrity (BC-01 .. BC-50, exact inherited status transitions)")
     data, sha = load_roster()
     rows = data["constant"]
     ids = [r["id"] for r in rows]
@@ -377,9 +398,13 @@ def s0_roster():
     check("S0.ids_exact_in_order", ids == expected)
     check("S0.roster_size_meta", data["meta"]["roster_size"] == 50 and len(rows) == 50)
     check("S0.names_unique", len({r["name"] for r in rows}) == 50)
-    sn = snap()
-    mism = [r["id"] for r in rows if tuple(r[k] for k in STATUS_KEYS) != sn[r["id"]]]
-    check("S0.zero_status_mutation_vs_snapshot_780f4fb", not mism, str(mism))
+    actual = status_changes(rows)
+    # Keep the old label for the no-additional-changes check. The second
+    # check also rejects a missing or altered member of the transition set.
+    check("S0.zero_status_mutation_vs_snapshot_780f4fb",
+          not (actual.keys() - recorded_changes().keys()))
+    check("S0.exact_delta_from_780f4fb_through_f3c918df",
+          actual == recorded_changes(), str(actual))
     check("S0.cohort_counts", sum(1 for r in rows if r["cohort"] == "control") == 8
           and sum(1 for r in rows if r["cohort"] == "unresolved") == 42)
     print("  status_as_of =", data["meta"]["status_as_of"], "| LF-normalised sha256 =", sha[:16], "(informational)")
@@ -763,7 +788,8 @@ def s4_gamma():
     allok = True
     summ = []
     for name, Ns in cases:
-        assert Ns[-1] <= Ns[-2] ** 2, f"skeleton {name} fails final-pair hypothesis N_M <= N_(M-1)^2"
+        if Ns[-1] > Ns[-2] ** 2:
+            raise AssertionError(f"skeleton {name} fails final-pair hypothesis N_M <= N_(M-1)^2")
         ok, nshell, ngood = skeleton_check(name, Ns, rng)
         allok &= ok and ngood > 0
         summ.append((name, nshell, ngood))
@@ -918,7 +944,6 @@ def s5_e():
         okp &= vp_frac(Fr(1, factorial(p)) + Fr(1, factorial(p + 1)), p) == -1
     check("S5.alternating_pair_(p,p+1)_has_NO_pole_at_p_(odd_p<=97); positive_pair_keeps_v_p=-1", okm and okp)
     # signed / positive dyadic factorial groups
-    t = time.time()
     pos = signed_group_counts(20, [2], False)
     alt = signed_group_counts(20, [2], True)
     check("S5.SY-15_certificate_positive_e: no_finite_subset_with_max_index_3..20_has_dyadic_sum", all(c == 0 for c, _ in pos.values()))
@@ -931,7 +956,7 @@ def s5_e():
     for b, pr in ((6, [2, 3]), (10, [2, 5])):
         grp = signed_group_counts(12, pr, True)
         print("  radix %d alternating groups (max index N: #subsets):" % b, {N: v[0] for N, v in grp.items() if v[0]})
-    print("  exhaustive signed searches to N=20 finished in %s s" % dec(Fr(int((time.time() - t) * 100), 100), 2))
+    print("  exhaustive signed searches to N=20 finished")
 
     # Euler continued fraction and restricted denominators (GF-173/183 mechanism, finite certificate)
     a = euler_cf_e(400)
@@ -1234,7 +1259,8 @@ M = {}
 
 
 def row(bc, rep, nt, nn, rc, imp, route, obl, code, p38):
-    assert code in P38_CODES, (bc, code)
+    if code not in P38_CODES:
+        raise AssertionError((bc, code))
     M[bc] = dict(rep=rep, nt=nt, nn=nn, rc=rc, imp=imp, route=route, obl=obl, p38=(code, p38))
 
 
@@ -1764,9 +1790,10 @@ def s8_matrix(rows):
             check("S8.note_matrix_row:" + bc, ("### " + bc) in note)
     # re-read the roster: still unchanged after the whole run
     data, sha = load_roster()
-    sn = snap()
-    mism = [r["id"] for r in data["constant"] if tuple(r[k] for k in STATUS_KEYS) != sn[r["id"]]]
-    check("S8.roster_and_statuses_unchanged_after_run", not mism and [r["id"] for r in data["constant"]] == roster_ids)
+    reread = data["constant"]
+    check("S8.roster_and_statuses_unchanged_after_run",
+          rows == reread and [r["id"] for r in reread] == roster_ids
+          and status_changes(reread) == recorded_changes())
     return names
 
 
@@ -1803,7 +1830,7 @@ def audit_source():
     fcalls = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("float", "complex", "round")]
     imports = sorted({a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
                      | {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module})
-    allowed = {"ast", "glob", "hashlib", "os", "re", "sys", "time", "tomllib", "fractions", "math"}
+    allowed = {"ast", "glob", "hashlib", "os", "re", "sys", "tomllib", "fractions", "math"}
     wopen = []
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "open":
@@ -1837,10 +1864,10 @@ def main(argv):
     total = len(RESULTS)
     failed = [r for r in RESULTS if not r[1]]
     print("\n== SUMMARY")
-    print("  checks: %d  passed: %d  failed: %d  elapsed: %d s" % (total, total - len(failed), len(failed), int(time.time() - T0)))
+    print("  checks: %d  passed: %d  failed: %d" % (total, total - len(failed), len(failed)))
     for lab, _, det in failed:
         print("  FAIL", lab, det)
-    print("  roster: 50 constants BC-01..BC-50 covered; zero roster/status mutation; floats in source: 0")
+    print("  roster: 50 constants BC-01..BC-50 covered; 12 inherited field transitions; no additional changes; floats in source: 0")
     print("  EXIT", 0 if not failed else 1)
     return 0 if not failed else 1
 

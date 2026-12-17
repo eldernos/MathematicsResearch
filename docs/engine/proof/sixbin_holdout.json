@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    {"kind":"series","k":3,"scale":"x","mode":"deleted","d":7,"pool":"nine","shift":0},
+    {"kind":"series","k":3,"scale":"half","mode":"swapped","d":11,"pool":"nine","shift":0},
+    {"kind":"series","k":4,"scale":"half","mode":"genuine","d":0,"pool":"nine","shift":0},
+    {"kind":"series","k":3,"scale":"x","mode":"deleted","d":13,"pool":"outside","shift":0},
+    {"kind":"series","k":3,"scale":"half","mode":"deleted","d":7,"pool":"nine","shift":1},
+    {"kind":"series","k":3,"scale":"x","mode":"swapped","d":17,"pool":"adjacent","shift":0},
+    {"kind":"histogram","b":[32,32,0,32,32,32]},
+    {"kind":"histogram","b":[96,96,96,0,0,96]},
+    {"kind":"table","table":[[2,0,1,0,0,1],[0,3,0,1,0,0],[1,0,2,0,1,0],[0,1,0,2,0,1],[1,0,0,0,3,0],[0,1,1,0,0,2]],"deleted":[[1,1,1,0,1,1],[1,1,0,1,1,1],[0,1,1,1,1,1],[1,1,1,1,0,1],[1,0,1,1,1,1],[1,1,1,1,1,0]]},
+    {"kind":"series","k":3,"scale":"x","mode":"genuine","d":7,"pool":"nine","shift":0},
+    {"kind":"series","k":3,"scale":"x","mode":"deleted","d":15,"pool":"nine","shift":0},
+    {"kind":"series","k":5,"scale":"x","mode":"swapped","d":7,"pool":"nine","shift":0}
+  ]
+}

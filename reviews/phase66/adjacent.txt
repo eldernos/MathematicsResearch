@@ -1,0 +1,12 @@
+valuation -300..599 [('other', 303750), ('other fails', 202500), ('same', 100800)]
+class target bits index next 3 7 20 450595 865705
+class target bits index next 3 7 40 482412519459 353563915689
+class target bits index next 3 7 64 8384271424437018659 8422591474839664041
+class target bits index next 0 -7 20 73692 216633
+class target bits index next 0 -7 40 67343294428 1059358723641
+class target bits index next 0 -7 64 839100612417757148 4976079524882239033
+binary limit, changes, checked pairs, half-marked pairs with u>=64 19500 9669 9656 0
+binary limit, changes, checked pairs, half-marked pairs with u>=64 59500 29650 29639 0
+base, first, exclusive last, maximum wait and last attaining position 2 200 54700 (17, 31683)
+base, first, exclusive last, maximum wait and last attaining position 3 100 13700 (8, 12553)
+PASS

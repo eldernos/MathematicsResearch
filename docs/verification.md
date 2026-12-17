@@ -49,6 +49,24 @@ The default worker limit is one per 6 GiB of available memory, capped at four an
 
 In incremental tiers an optional phase verifier can be selected by a source or dependency change. `--include-verifiers` includes all optional verifiers in a full run and makes the optional verifiers eligible for shared-input changes in incremental runs. A selected verifier with a missing declared package is reported as skipped and receives no pass receipt. `--require-external` makes these skips fail the run. The Phase 18 algebra verifier declares NumPy.
 
+### Historical command-line inputs
+
+The full historical selection retains one check ID for each phase script. Programs with a no-argument verifier still run directly. For tools requiring a checkout, job directory or packet, the [planner](../scripts/verification/planner.py) names the program and an isolated driver. The driver reconstructs bounded inputs in temporary storage and checks the arithmetic or its replay. These checks exercise the specified fixtures. They do not claim to reconstruct all earlier long searches or rely on a pre-existing research database.
+
+The [54–56 driver](../scripts/verification/replay54.py) checks bounded stages and source pins, using the declared historical revision where required. The [57–60 driver](../scripts/verification/replay57.py) checks packet hashes before replay. For Phase 58 the recorded CRLF presentation is reconstructed in temporary storage and accepted only after a digest match. The [61–63 driver](../scripts/verification/replay61.py) uses isolated temporary homes. Use Linux with the logical CPUs required by the original Phase 63 worker. See each driver for its exact job list, minimum inputs and negative controls. The default Phase 61 replay checks the first four logarithm stages and the full carry overlap. The fifth logarithm stage is expensive. It has a 145 CPU-second cap in the original worker. The extended logarithm-anchor check resumes before that last stage and can be requested from the repository root. A limit failure is not a successful certificate.
+
+~~~sh
+REPLAY61_HEAVY=1 python3 -I -B scripts/verification/replay61.py scripts/phase61_hail_checks.py
+~~~
+
+The core proof index uses only the standard library. Optional historical experiments have additional requirements. In Phase 54, SciPy enables generating new Jensen candidates as well as checking the supplied exact witnesses. The driver states when it only verifies the existing witnesses. These searches are separate from the finite acceptance tests.
+
+The [Phase 64 check](../scripts/verification/replay_composition.py) tests the closure generator on the actual imported logarithm modules. It checks the declaration order and the 28 [axiom records](../scripts/verification/phase64_abc.json) against the composition source and exercises missing, duplicate and unexpected-axiom controls. The fixture was extracted from a fresh [external composition](../scripts/phase64_lean_compositions/abc_composition/README.md) using the pinned OpenAI and Mathlib revisions. The portable check verifies the transcript and parser, while the linked procedure rebuilds the external proofs.
+
+The [Phase 61 definition comparison](../scripts/phase61_lean_compositions/README.md) uses the logarithm driver supplied in this tree. Its separate full external compositions require two other projects and their respective toolchains. Comparing definitions does not replay those external proofs.
+
+The [Phase 38 roster check](../scripts/phase38_classical_scan_sonnet.py) retains its original 50 rows and verifies the exact field transitions inherited through the Phase 72 receipt. The [regression tests](../scripts/test_classical_snapshot.py) reject a reverted transition or any additional changed status. The [Phase 45 audit](../scripts/phase45_s0_audit_sol.py) checks the Phase 44 and 45 projections separately from the expanded adapter catalogue.
+
 ### Receipts and fallback
 
 The local `.verification-cache/` holds content-addressed pass receipts. Keys include command and check settings, source and transitive input contents, the toolchain and verifier implementation, the relevant environment, installed versions of declared external packages and Git history for checks that need it. An existing Lean build artifact alone satisfies no replay check. Lake runs again when a selected Lean consumer needs artifacts and has no matching receipt. A documentation or shared-data edit selects all unit tests. Failures and skips receive no pass receipt, and changing inputs during a run prevents receipt publication. An explicit successful full run on an unchanged, clean Git worktree publishes the baseline.

@@ -1,0 +1,102 @@
+{
+  "byte_identical": true,
+  "evidence": "Finite certificate",
+  "integrity_check": [
+    "ok"
+  ],
+  "job": "p62-ln2-pairs",
+  "page_size": 4096,
+  "pages": 2172,
+  "replay": {
+    "audit_rejected_per_source": 21,
+    "evidence": "Finite certificate",
+    "job": "p62-ln2-pairs",
+    "packet_sha256": "bcf49ab96ecfbb060f03fedc8cfa136a22fbaa79b77cfa192771b748081a0a77",
+    "stages": 5,
+    "verified": true
+  },
+  "replay_packet_sha256": "bcf49ab96ecfbb060f03fedc8cfa136a22fbaa79b77cfa192771b748081a0a77",
+  "replay_sha256": {
+    "opt": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9ead796f28ae30def08a9f3e9689f5dcbee0e9a2cf77bd98ff53e3b1f94e64b3"
+    },
+    "plain": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9ead796f28ae30def08a9f3e9689f5dcbee0e9a2cf77bd98ff53e3b1f94e64b3"
+    }
+  },
+  "resources": {
+    "address_bytes": [
+      1073741824,
+      1073741824
+    ],
+    "cpu": [
+      7
+    ],
+    "cpu_seconds": [
+      145,
+      145
+    ],
+    "file_bytes": [
+      134217728,
+      134217728
+    ],
+    "nice": 10,
+    "timeouts_seconds": [
+      150,
+      5
+    ]
+  },
+  "seal": {
+    "evidence": "Finite certificate",
+    "mode": "0444",
+    "sha256": "419b16fea513ceda7fb4bfab6e3aa058bfcecb659ff8e599fc2796c5185e6bc7",
+    "size": 8896512,
+    "snapshot": "p62-ln2-pairs-v2.sqlite",
+    "stages": [
+      [
+        "81",
+        "d2d2d6e29f43bd800b685fc120837e00e29ba6cb587aa5a35eba18242ab77078",
+        43419778
+      ],
+      [
+        "243",
+        "91ed85a7ae57362a94c3191beeb2a9308c7df5377af309216256fd13c55a107f",
+        170512825
+      ],
+      [
+        "729",
+        "aea4d4a50aee908daf2bceec147ec0e76b94a9cf2ca0c9f10faeb1fc961c31e3",
+        588585155
+      ],
+      [
+        "2187",
+        "6cbeace5b59e91fbd2f854aa5fe0fcfe2578c437ac341414e710d08ad65e3785",
+        2207430488
+      ],
+      [
+        "6561",
+        "73fa37ca1a0330323088b39fd6fc902e7a600bfe4b4f8aa92b94557c22615b31",
+        8463341252
+      ]
+    ]
+  },
+  "slot": "p62-ln2-pairs-v2",
+  "split": {
+    "evidence": "Finite certificate",
+    "pages": 24,
+    "rows": [
+      [
+        "81",
+        "d2d2d6e29f43bd800b685fc120837e00e29ba6cb587aa5a35eba18242ab77078",
+        43419778
+      ]
+    ],
+    "sha256": "1e8bff2e9fc0768989fe3a40948f944310efc7043ed13f10a3ab4cc0e76da899"
+  },
+  "stderr_bytes": {
+    "opt": 0,
+    "plain": 0
+  }
+}

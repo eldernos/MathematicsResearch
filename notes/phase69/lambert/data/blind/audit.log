@@ -1,0 +1,7 @@
+ordinary 2 grid witness 339 1024 denominator 1024 D 0.133510888463 0.135868337935
+ordinary 3 grid witness 293 1024 denominator 1024 D 0.257659854724 0.259966238282
+squarefree 1 grid witness 33 731 denominator 1024 D 0.029639844263 0.031592969419
+k=1 5 max width in trillionths 1682988
+probabilities 95 max width in trillionths 4610359
+discrepancies 3 max width in trillionths 2357449472
+PASS: coverage, widths, complements, deficits and all grid intervals

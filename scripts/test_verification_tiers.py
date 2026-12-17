@@ -332,6 +332,13 @@ def literal := "import Invisible"
     def test_axiom_validator_fails_closed(self):
         full = ("Auditing 1 public declarations.\nAuditing 0 private or internal ArithmeticOptimization declarations.\n"
                 "Audit.lean:10:0: info: theorem_name: [propext,\n Classical.choice,\n Quot.sound]\n")
+        with self.assertRaisesRegex(ValueError, "incomplete Phase"):
+            runner.validate_axiom_output(full, mode="axioms-full")
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(30))
+        full += "Phases 73–77: 30 declarations including generated names.\n"
+        for invalid in (full.replace("Test15.", "Test14."), full.replace("77: 30", "77: 31")):
+            with self.assertRaisesRegex(ValueError, "incomplete Phase"):
+                runner.validate_axiom_output(invalid, mode="axioms-full")
         runner.validate_axiom_output(full, mode="axioms-full")
         runner.validate_axiom_output("Verification audited 10 of 10 declarations.", mode="axioms-targeted")
         runner.validate_axiom_output("'example' depends on axioms: [propext]\n" + full, mode="axioms-full")
@@ -433,7 +440,7 @@ def literal := "import Invisible"
 
     def test_audit_and_root_replay_run_exclusively(self):
         repo, fingerprints, plan = self.plan("full")
-        exclusive = {planner.AUDIT, "lean:replay:NormalityChecker"}
+        exclusive = {planner.AUDIT, "lean:replay:NormalityChecker", "python:unittest"}
         self.assertEqual({key for key, entry in plan.entries.items() if entry.check.exclusive}, exclusive)
         active = set()
 
@@ -479,6 +486,28 @@ class VerificationRepositoryTests(unittest.TestCase):
 
     def plan(self, tier, changed=()):
         return planner.create_plan(self.graph, self.fingerprints, self.store, tier=tier, changed_files=changed)
+
+    def test_historical_workers_receive_their_replay_inputs(self):
+        checks = {c.target: c for c in planner._fixed_checks(self.graph)
+                  if c.id.startswith("python:verifier:")}
+        self.assertEqual(set(checks), self.graph.phase_verifiers - graph.CORE_VERIFIERS)
+        self.assertEqual(len(planner.REPLAY_DRIVERS), 17)
+        for path, driver in planner.REPLAY_DRIVERS.items():
+            with self.subTest(path=path):
+                check = checks[path]
+                self.assertEqual(check.command, ("python", "-I", "-B", driver, path))
+                self.assertEqual(check.sources, (path, driver))
+                self.assertIn(driver, self.graph.python)
+                self.assertTrue(check.git_sensitive)
+        compare = "scripts/phase61_lean_compositions/check_replay.py"
+        self.assertEqual(checks[compare].command[3:5], ("definitions", "."))
+        self.assertIn(checks[compare].command[-1], checks[compare].inputs)
+        for script in ("check_axioms.py", "closure_makefile.py"):
+            path = "scripts/phase64_lean_compositions/abc_composition/" + script
+            self.assertIn("scripts/verification/phase64_abc.json", checks[path].inputs)
+            self.assertEqual(checks[path].command[-1], path)
+        direct = "scripts/phase38_classical_scan_sonnet.py"
+        self.assertEqual(checks[direct].command, ("python", "-B", direct))
 
     def test_full_plan_preserves_legacy_gate_commands(self):
         plan = self.plan("full")

@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {"q":17,"bound":1,"numerators":[1,0,0,0],"denominator":1,"later":0,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[0,0,1,0],"denominator":1,"later":0,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[0,1,1,1],"denominator":1,"later":1,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[1,0,1,1],"denominator":1,"later":1,"claim":"fixed-next"},
+    {"q":17,"bound":2,"numerators":[1,-1,1,0],"denominator":3,"later":0,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[1,1,1,1],"denominator":1,"later":1,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[0,0,0,1],"denominator":1,"later":1,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[0,1,0,0],"denominator":1,"later":-1,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[0,1,0,0],"denominator":0,"later":0,"claim":"fixed-next"},
+    {"q":17,"bound":1,"numerators":[0,1,0,0],"denominator":1,"later":0,"claim":"all-next"},
+    {"q":17,"bound":1,"numerators":[0,1,0,0],"denominator":2,"later":0,"claim":"ignore-new"},
+    {"q":17,"bound":1,"numerators":[0,2,0,0],"denominator":1,"later":0,"claim":"fixed-next"},
+    {"q":17,"bound":2,"numerators":[0,2,0,0],"denominator":2,"later":0,"claim":"fixed-next"}
+  ]
+}

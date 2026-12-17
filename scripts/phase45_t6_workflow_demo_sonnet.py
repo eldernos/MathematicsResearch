@@ -81,6 +81,10 @@ def loads(text):
 def clean_environment(**extra):
     env = {key: value for key, value in os.environ.items() if not key.startswith("ARITHMETIC_ENGINE_")}
     env.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    # Ignore any owner configuration file (for example a configured research API URL): the demonstration
+    # must see only the scratch fixtures it seeds.
+    if "config_home" in ENV:
+        env["XDG_CONFIG_HOME"] = ENV["config_home"]
     env.update(extra)
     return env
 
@@ -742,12 +746,14 @@ def main():
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     RECEIPT["repository_head"] = head
     RECEIPT["checker_sha256_current"] = fingerprint()
-    skill_discovery()
     with TemporaryDirectory(prefix="phase45-t6-") as scratch_name:
         scratch = Path(scratch_name).resolve()
-        data, budget_data, state, work = (scratch / name for name in ("data", "budget-data", "state", "work"))
-        for directory in (data, budget_data, state, work):
+        data, budget_data, state, work, config_home = (
+            scratch / name for name in ("data", "budget-data", "state", "work", "config-home"))
+        for directory in (data, budget_data, state, work, config_home):
             directory.mkdir()
+        ENV["config_home"] = str(config_home)  # an empty configuration home, so no owner config file applies
+        skill_discovery()
         _, _ = seed_fixtures(data, budget_data, work)
         before = snapshot(data)
         env = clean_environment(ARITHMETIC_ENGINE_DATA_DIR=str(data), ARITHMETIC_ENGINE_STATE_DIR=str(state / "survey"))

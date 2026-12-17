@@ -1,0 +1,22 @@
+ell=1..2000 scale=365 rect=22 wide=99 fold=191 mid=657
+first rectangle (ell,j,p,q,a*q) (30, 46, 152139002499, 107578520350, 2446430221)
+ell=1..96 all shifts 7367 middle 2683
+ell=1..96 [-12,12]^2 lattice tests 60000 zeros 1054
+ell=2..2000 forced even,odd,changes 356 322 372
+digits 1 through j_2000 1063 of 3207
+ell=32..192 controls 161 wrong q sign congruence 161
+minorant mass,corr,mean*8 18 16 2
+maximum matching length incl self-complements, last attaining row (16, 136)
+8W Fourier coefficients k=0..6 [2, 8, 12, 8, 8, 9, 4]
+L, scale+inner fold, middle, rectangle, floors of sums W(direct,odd,even)
+interval [L,min(2L,2001))
+2 1 2 0 12 -1 -4
+4 0 0 0 -1 2 -4
+8 0 2 0 -1 15 4
+16 1 6 1 4 13 3
+32 1 19 0 5 25 26
+64 2 16 2 11 25 27
+128 2 36 1 -22 54 24
+256 11 95 3 57 64 102
+512 13 185 5 21 111 134
+1024 17 296 10 -4 162 310

@@ -456,7 +456,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 
 - **Notation.** κ versus 1/2
 - **Definition.** For *E*<sup>∗</sup>(2) the mean raw load is exactly 1 and the mean carry κ is compared with 1/2. [GF-186](results.md#gf-186) isolates the exact critical *E*<sup>∗</sup>(2) carry seam as max<sub>μ ∈ *L*</sub> μ(*A* ≡ 1, *d* ≡ 0) over the limit laws μ. Every cluster value of κ lies unconditionally in [0.007085288, 0.999946185] ([GF-228](results.md#gf-228)), and the critical sign κ − 1/2 remains undetermined ([GF-273](results.md#gf-273)).
-- **Why it matters here.** Whether κ exceeds, equals or falls below 1/2 decides the binary one-frequency of *E*<sup>∗</sup>(2): it is the last obstruction to its simple normality, and the target of the all-prefix discrepancy bounds.
+- **Why it matters here.** For the squarefree sum *E*<sup>∗</sup>(2), κ equals the limiting binary zero frequency. It exceeds 1/2 by [CC-53](results.md#cc-53) using Ringer’s digit law.
 - **Example.** With mean raw load 1 in binary, mean carry 2/5 would leave mean digit 3/5 by conservation.
 - **Distinction.** ‘Seam’ is a name for the critical comparison, not a defined object of its own. The dither barrier shows that no moment, marginal or cylinder duals alone can separate κ from 1/2 in either direction.
 - **Related terms.** [Dither barrier](#term-dither-barrier) · [Packed raw residue](#term-packed-raw-residue) · [Boundary-flux transport](#term-boundary-flux-transport) · [Terminal carry](#term-terminal-carry)
@@ -495,7 +495,7 @@ How arrivals, carries and recodings turn arithmetic sources into the digits of a
 - **Definition.** Source-disjoint collective recoding on smooth negative mark-one tags with common intensity λ = *v* *d*<sub>0</sub>/*k* and intersecting-pair thinning raises the certified saving beyond the separate-source budget by 450×, to more than 9.1243 × 10<sup>−26</sup> per octal digit for *E*<sub>+</sub>(8) ([GF-274](results.md#gf-274)). The saving overcomes the pricing obstruction [BA-118](atlas/barriers.toml) but not the remaining deficit in the octal classification.
 - **Why it matters here.** It is the first non-additive mechanism that beats the separate-source price barrier, and so shows that the obstruction is not an obstruction to the digit law itself.
 - **Example.** Two contributions +1 and −1 in a common column can cancel together even though each costs one separately.
-- **Distinction.** The coupled saving is far smaller than the missing margin: octal simple normality of *E*<sub>+</sub>(8) stays undecided. Individual price minimality for arbitrarily wide recodings in its congruence class is proved ([BA-132](atlas/barriers.toml)).
+- **Distinction.** The coupled saving alone falls short of the margin required in base 8. The later strict bias theorem [CC-52](results.md#cc-52) rules out octal simple normality of *E*<sub>+</sub>(8). Individual price minimality for arbitrarily wide recodings in its congruence class is proved ([BA-132](atlas/barriers.toml)).
 - **Related terms.** [Signed-digit pricing](#term-signed-digit-pricing) · [Source-disjoint matching](#term-source-disjoint-matching) · [Boundary-flux transport](#term-boundary-flux-transport)
 - **Results and records.** [GF-252](results.md#gf-252) · [GF-274](results.md#gf-274) · [BA-118](atlas/barriers.toml) · [BA-132](atlas/barriers.toml)
 - **Notes.** [Coupled recoding in the Phase 42 principal results](principal-results.md) · [Pricing proof (Wave III)](../notes/phase42/w3-cross-track-exploitation-astra.md)

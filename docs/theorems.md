@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 3779 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
+Every named public theorem and lemma of the Lean library, 5336 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end of the [README](../README.md#complete-declaration-directory).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 196 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 490 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
-- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 17 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 1055 declarations
+- [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2151 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -2654,6 +2654,398 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`LocalizedSupport.discrepancy_eq_persistent_max`](../NormalityChecker/PersistentRegion.lean#L125) [LS-02](results.md#ls-02) | With a single off-base prime at order one, the true extreme interval discrepancy is the maximum of the prefix score of the persistent cancellation set on… |
 | [`LocalizedSupport.normal_iff_persistent_null`](../NormalityChecker/PersistentRegion.lean#L187) [LS-02](results.md#ls-02) | Digit normality is equivalent to Lebesgue-null persistent failure. |
 
+### Phase75Bridge
+
+[`NormalityChecker/Phase75Bridge.lean`](../NormalityChecker/Phase75Bridge.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase75Bridge.entries_nonempty`](../NormalityChecker/Phase75Bridge.lean#L22) |  |
+| [`Phase75Bridge.mem_entries`](../NormalityChecker/Phase75Bridge.lean#L25) |  |
+| [`Phase75Bridge.entries_card`](../NormalityChecker/Phase75Bridge.lean#L32) |  |
+| [`Phase75Bridge.cross`](../NormalityChecker/Phase75Bridge.lean#L46) |  |
+| [`Phase75Bridge.shell_bessel`](../NormalityChecker/Phase75Bridge.lean#L60) | Bessel bound for every shell vector, with the off-diagonal factor B−1. |
+| [`Phase75Bridge.shell_moment`](../NormalityChecker/Phase75Bridge.lean#L74) | No assumption on the active characters survives. |
+| [`Phase75Bridge.wave_norm`](../NormalityChecker/Phase75Bridge.lean#L92) |  |
+| [`Phase75Bridge.wave_score`](../NormalityChecker/Phase75Bridge.lean#L97) |  |
+| [`Phase75Bridge.character_moment`](../NormalityChecker/Phase75Bridge.lean#L102) |  |
+| [`Phase75Bridge.radius_ge`](../NormalityChecker/Phase75Bridge.lean#L122) |  |
+| [`Phase75Bridge.prime_spec`](../NormalityChecker/Phase75Bridge.lean#L127) |  |
+| [`Phase75Bridge.mem_tests`](../NormalityChecker/Phase75Bridge.lean#L142) |  |
+| [`Phase75Bridge.tests_card`](../NormalityChecker/Phase75Bridge.lean#L148) |  |
+| [`Phase75Bridge.test_moment`](../NormalityChecker/Phase75Bridge.lean#L161) |  |
+| [`Phase75Bridge.column_bound`](../NormalityChecker/Phase75Bridge.lean#L169) |  |
+| [`Phase75Bridge.history_sum`](../NormalityChecker/Phase75Bridge.lean#L201) |  |
+| [`Phase75Bridge.simultaneous_selection`](../NormalityChecker/Phase75Bridge.lean#L213) |  |
+| [`Phase75Bridge.truncated_eq`](../NormalityChecker/Phase75Bridge.lean#L237) |  |
+| [`Phase75Bridge.selected_grid`](../NormalityChecker/Phase75Bridge.lean#L250) |  |
+| [`Phase75Bridge.exists_accurate`](../NormalityChecker/Phase75Bridge.lean#L265) | Rational readings exist for every list. |
+| [`Phase75Bridge.selected_prefix`](../NormalityChecker/Phase75Bridge.lean#L275) |  |
+| [`Phase75Bridge.exists_truncated`](../NormalityChecker/Phase75Bridge.lean#L288) | A single choice sequence works for the entire list at all truncated prefixes. |
+| [`Phase75Bridge.radius_strict`](../NormalityChecker/Phase75Bridge.lean#L306) |  |
+| [`Phase75Bridge.lower_strict`](../NormalityChecker/Phase75Bridge.lean#L309) |  |
+| [`Phase75Bridge.index_lower`](../NormalityChecker/Phase75Bridge.lean#L314) |  |
+| [`Phase75Bridge.growth`](../NormalityChecker/Phase75Bridge.lean#L319) |  |
+| [`Phase75Bridge.index_strict`](../NormalityChecker/Phase75Bridge.lean#L324) |  |
+| [`Phase75Bridge.summand_bound`](../NormalityChecker/Phase75Bridge.lean#L341) |  |
+| [`Phase75Bridge.tail_bound`](../NormalityChecker/Phase75Bridge.lean#L361) |  |
+| [`Phase75Bridge.cut_bound`](../NormalityChecker/Phase75Bridge.lean#L376) |  |
+| [`Phase75Bridge.exponent_room`](../NormalityChecker/Phase75Bridge.lean#L386) |  |
+| [`Phase75Bridge.phase_room`](../NormalityChecker/Phase75Bridge.lean#L399) |  |
+| [`Phase75Bridge.wave_change`](../NormalityChecker/Phase75Bridge.lean#L412) |  |
+| [`Phase75Bridge.neglected`](../NormalityChecker/Phase75Bridge.lean#L439) |  |
+| [`Phase75Bridge.full_prefix`](../NormalityChecker/Phase75Bridge.lean#L454) |  |
+| [`Phase75Bridge.stage_cover`](../NormalityChecker/Phase75Bridge.lean#L471) |  |
+| [`Phase75Bridge.selected_limit`](../NormalityChecker/Phase75Bridge.lean#L488) | Positive-frequency Weyl sums at every cutoff, for the same selected subseries and all inputs and bases in scope. |
+| [`Phase75Bridge.exists_selection`](../NormalityChecker/Phase75Bridge.lean#L512) |  |
+| [`Phase75Bridge.tower_strict`](../NormalityChecker/Phase75Bridge.lean#L528) |  |
+| [`Phase75Bridge.tower_covers`](../NormalityChecker/Phase75Bridge.lean#L531) |  |
+| [`Phase75Bridge.index_above`](../NormalityChecker/Phase75Bridge.lean#L537) |  |
+| [`Phase75Bridge.index_odd`](../NormalityChecker/Phase75Bridge.lean#L545) |  |
+| [`Phase75Bridge.count_bound`](../NormalityChecker/Phase75Bridge.lean#L555) |  |
+| [`Phase75Bridge.deletion_eq`](../NormalityChecker/Phase75Bridge.lean#L572) |  |
+| [`Phase75Bridge.E_neg`](../NormalityChecker/Phase75Bridge.lean#L576) |  |
+| [`Phase75Bridge.signed_limit`](../NormalityChecker/Phase75Bridge.lean#L579) |  |
+| [`Phase75Bridge.subsum_summable`](../NormalityChecker/Phase75Bridge.lean#L595) |  |
+| [`Phase75Bridge.contains_iff`](../NormalityChecker/Phase75Bridge.lean#L606) |  |
+| [`Phase75Bridge.approximation_error`](../NormalityChecker/Phase75Bridge.lean#L619) |  |
+| [`Phase75Bridge.sparse_weyl`](../NormalityChecker/Phase75Bridge.lean#L641) [LS-12](results.md#ls-12) | A single sparse odd subseries for every member of the prescribed list. |
+
+### Phase75Cancel
+
+[`NormalityChecker/Phase75Cancel.lean`](../NormalityChecker/Phase75Cancel.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase75Cancel.incomplete`](../NormalityChecker/Phase75Cancel.lean#L21) | The incomplete block costs at most its actual remainder, with no common period required of two different applications. |
+| [`Phase75Cancel.row_zero`](../NormalityChecker/Phase75Cancel.lean#L44) | An additive increment of order dividing p, fixed by the multiplier, annihilates a row of p entries. |
+| [`Phase75Cancel.complete`](../NormalityChecker/Phase75Cancel.lean#L68) |  |
+| [`Phase75Cancel.lift_step`](../NormalityChecker/Phase75Cancel.lean#L116) | The cofactor may already cost some p-adic digits. |
+| [`Phase75Cancel.cofactor_step`](../NormalityChecker/Phase75Cancel.lean#L158) | A finite power orbit modulo w repeats by time w, including w = 1. |
+| [`Phase75Cancel.periodic_of_complete`](../NormalityChecker/Phase75Cancel.lean#L175) | Vanishing on every translate gives an actual period. |
+| [`Phase75Cancel.rational_period`](../NormalityChecker/Phase75Cancel.lean#L188) | A short, cancelling period for the unreduced rational phase. |
+| [`Phase75Cancel.rational_bound`](../NormalityChecker/Phase75Cancel.lean#L241) | Quantitative unreduced pair lemma, uniform in prefix length. |
+| [`Phase75Cancel.menu_entry`](../NormalityChecker/Phase75Cancel.lean#L261) |  |
+| [`Phase75Cancel.bracket_val`](../NormalityChecker/Phase75Cancel.lean#L274) |  |
+| [`Phase75Cancel.cut_room`](../NormalityChecker/Phase75Cancel.lean#L314) |  |
+| [`Phase75Cancel.clear_cut`](../NormalityChecker/Phase75Cancel.lean#L336) | Remove powers of three while retaining enough of b to absorb the transient. |
+| [`Phase75Cancel.phase_eq`](../NormalityChecker/Phase75Cancel.lean#L350) |  |
+| [`Phase75Cancel.ordered_pair`](../NormalityChecker/Phase75Cancel.lean#L374) |  |
+| [`Phase75Cancel.E_sub`](../NormalityChecker/Phase75Cancel.lean#L395) |  |
+| [`Phase75Cancel.pair_bound`](../NormalityChecker/Phase75Cancel.lean#L404) |  |
+| [`Phase75Cancel.menu_pair`](../NormalityChecker/Phase75Cancel.lean#L425) | Pairwise coherence on the actual shifted cuts. |
+| [`Phase75Cancel.exact_order`](../NormalityChecker/Phase75Cancel.lean#L454) | Exact multiplicative order at a prime power, including the plateau a ≤ e. |
+| [`Phase75Cancel.vector_norm`](../NormalityChecker/Phase75Cancel.lean#L495) |  |
+| [`Phase75Cancel.dyadic_pair`](../NormalityChecker/Phase75Cancel.lean#L501) [LS-12](results.md#ls-12) | The dyadic interval of the paper. |
+
+### Phase75Diagonal
+
+[`NormalityChecker/Phase75Diagonal.lean`](../NormalityChecker/Phase75Diagonal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase75Diagonal.original`](../NormalityChecker/Phase75Diagonal.lean#L23) |  |
+| [`Phase75Diagonal.off`](../NormalityChecker/Phase75Diagonal.lean#L28) |  |
+| [`Phase75Diagonal.joint_iff`](../NormalityChecker/Phase75Diagonal.lean#L43) [LS-13](results.md#ls-13) |  |
+| [`Phase75Diagonal.exact_split`](../NormalityChecker/Phase75Diagonal.lean#L60) [LS-13](results.md#ls-13) |  |
+
+### Phase75Gram
+
+[`NormalityChecker/Phase75Gram.lean`](../NormalityChecker/Phase75Gram.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase75Gram.synthesis`](../NormalityChecker/Phase75Gram.lean#L20) | Synthesis with a uniform diagonal bound M and off-diagonal bound D. |
+| [`Phase75Gram.gram`](../NormalityChecker/Phase75Gram.lean#L60) | Duality, with no division by a possibly zero correlation sum. |
+| [`Phase75Gram.remainder`](../NormalityChecker/Phase75Gram.lean#L96) | Dropping complete periods costs strictly less than one period. |
+| [`Phase75Gram.shell_inner`](../NormalityChecker/Phase75Gram.lean#L118) |  |
+| [`Phase75Gram.shell_norm`](../NormalityChecker/Phase75Gram.lean#L123) |  |
+| [`Phase75Gram.partial_shell`](../NormalityChecker/Phase75Gram.lean#L134) |  |
+| [`Phase75Gram.period_shell`](../NormalityChecker/Phase75Gram.lean#L178) | A different period is allowed for every ordered pair. |
+| [`Phase75Gram.mean_bound`](../NormalityChecker/Phase75Gram.lean#L196) |  |
+| [`Phase75Gram.budget`](../NormalityChecker/Phase75Gram.lean#L219) | The test budget times the Markov bound decreases from R = 32. |
+| [`Phase75Gram.threshold`](../NormalityChecker/Phase75Gram.lean#L245) |  |
+| [`Phase75Gram.markov`](../NormalityChecker/Phase75Gram.lean#L260) |  |
+| [`Phase75Gram.simultaneous`](../NormalityChecker/Phase75Gram.lean#L284) |  |
+| [`Phase75Gram.heavy_small`](../NormalityChecker/Phase75Gram.lean#L319) | Double counting uses only column bounds, with no union over the next menu. |
+| [`Phase75Gram.pick_spec`](../NormalityChecker/Phase75Gram.lean#L351) |  |
+| [`Phase75Gram.history_step`](../NormalityChecker/Phase75Gram.lean#L392) |  |
+| [`Phase75Gram.selection`](../NormalityChecker/Phase75Gram.lean#L401) |  |
+| [`Phase75Gram.Test.moment`](../NormalityChecker/Phase75Gram.lean#L440) |  |
+| [`Phase75Gram.simultaneous_selection`](../NormalityChecker/Phase75Gram.lean#L464) |  |
+| [`Phase75Gram.norm_e`](../NormalityChecker/Phase75Gram.lean#L505) |  |
+| [`Phase75Gram.sub_e`](../NormalityChecker/Phase75Gram.lean#L507) |  |
+| [`Phase75Gram.grid_floor`](../NormalityChecker/Phase75Gram.lean#L514) |  |
+| [`Phase75Gram.grid_to_shell`](../NormalityChecker/Phase75Gram.lean#L530) | All short sums have the same denominator M. |
+| [`Phase75Gram.dyadic_limit`](../NormalityChecker/Phase75Gram.lean#L572) [LS-12](results.md#ls-12) | Uniform smallness on initial segments of late dyadic shells suffices for convergence of the full complex averages at every cutoff. |
+
+### Phase75Normal
+
+[`NormalityChecker/Phase75Normal.lean`](../NormalityChecker/Phase75Normal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase75Normal.all_words`](../NormalityChecker/Phase75Normal.lean#L27) [LS-12](results.md#ls-12) |  |
+| [`Phase75Normal.taylor`](../NormalityChecker/Phase75Normal.lean#L52) |  |
+| [`Phase75Normal.partition`](../NormalityChecker/Phase75Normal.lean#L73) |  |
+| [`Phase75Normal.positive`](../NormalityChecker/Phase75Normal.lean#L91) |  |
+| [`Phase75Normal.complementary`](../NormalityChecker/Phase75Normal.lean#L105) [LS-13](results.md#ls-13) |  |
+
+### Phase76Adversary
+
+[`NormalityChecker/Phase76Adversary.lean`](../NormalityChecker/Phase76Adversary.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76Adversary.tower_strict`](../NormalityChecker/Phase76Adversary.lean#L40) |  |
+| [`Phase76Adversary.tower_covers`](../NormalityChecker/Phase76Adversary.lean#L43) |  |
+| [`Phase76Adversary.not_normalIn_zero`](../NormalityChecker/Phase76Adversary.lean#L64) |  |
+| [`Phase76Adversary.not_normalIn_rat`](../NormalityChecker/Phase76Adversary.lean#L77) |  |
+| [`Phase76Adversary.normalIn_neg_iff`](../NormalityChecker/Phase76Adversary.lean#L85) |  |
+| [`Phase76Adversary.universal_background_refuted`](../NormalityChecker/Phase76Adversary.lean#L92) [LS-18](results.md#ls-18) |  |
+| [`Phase76Adversary.finset_disjoint_count_le`](../NormalityChecker/Phase76Adversary.lean#L120) |  |
+| [`Phase76Adversary.super_logStar_cost_of_basis_labels`](../NormalityChecker/Phase76Adversary.lean#L137) |  |
+| [`Phase76Adversary.greedy_step_bounds`](../NormalityChecker/Phase76Adversary.lean#L205) |  |
+| [`Phase76Adversary.kakeya_greedy_interval`](../NormalityChecker/Phase76Adversary.lean#L226) [LS-18](results.md#ls-18) |  |
+| [`Phase76Adversary.subsum_min_bounds`](../NormalityChecker/Phase76Adversary.lean#L276) | Exact two-sided geometric bounds on `U(D)` from `m₀ = min(D)`. |
+| [`Phase76Adversary.bounded_gap_refutes_goalA`](../NormalityChecker/Phase76Adversary.lean#L345) [LS-18](results.md#ls-18) | Main Unconditional Refutation 3: Any partition (including any all-thin partition) with a sequence of non-zero-index pieces whose minimums have bounded… |
+
+### Phase76Avoid
+
+[`NormalityChecker/Phase76Avoid.lean`](../NormalityChecker/Phase76Avoid.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76Avoid.countable_closure`](../NormalityChecker/Phase76Avoid.lean#L19) | The maximal algebraic subextension inside the reals is countable. |
+| [`Phase76Avoid.enumerate`](../NormalityChecker/Phase76Avoid.lean#L24) | List the whole field of allowed translations, allowing repetitions. |
+| [`Phase76Avoid.zero_not_normal`](../NormalityChecker/Phase76Avoid.lean#L31) |  |
+| [`Phase76Avoid.input_algebraic`](../NormalityChecker/Phase76Avoid.lean#L42) | The transformed input still belongs to the listed field. |
+| [`Phase76Avoid.forms`](../NormalityChecker/Phase76Avoid.lean#L55) | Rational scaling is applied to the entire translated difference. |
+| [`Phase76Avoid.avoid`](../NormalityChecker/Phase76Avoid.lean#L83) [LS-17](results.md#ls-17) |  |
+| [`Phase76Avoid.pair_iff`](../NormalityChecker/Phase76Avoid.lean#L106) | Apply the tower criterion in either order on the same two coordinates. |
+| [`Phase76Avoid.independent`](../NormalityChecker/Phase76Avoid.lean#L119) | Reorder the pair (ℓ,U), then subtract U from ℓ over ℚ[U]. |
+| [`Phase76Avoid.log_two`](../NormalityChecker/Phase76Avoid.lean#L149) |  |
+| [`Phase76Avoid.Split.independent_pair`](../NormalityChecker/Phase76Avoid.lean#L156) |  |
+| [`Phase76Avoid.Split.independent_iff`](../NormalityChecker/Phase76Avoid.lean#L163) [LS-17](results.md#ls-17) | Independence of this pair requires the same logarithm input. |
+| [`Phase76Avoid.appendix_one`](../NormalityChecker/Phase76Avoid.lean#L182) [LS-17](results.md#ls-17) | Full §1 under the explicit Hermite–Lindemann hypothesis. |
+
+### Phase76Partition
+
+[`NormalityChecker/Phase76Partition.lean`](../NormalityChecker/Phase76Partition.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76Partition.mark_odd`](../NormalityChecker/Phase76Partition.lean#L44) |  |
+| [`Phase76Partition.mark_large`](../NormalityChecker/Phase76Partition.lean#L47) |  |
+| [`Phase76Partition.mark_unit`](../NormalityChecker/Phase76Partition.lean#L55) |  |
+| [`Phase76Partition.before`](../NormalityChecker/Phase76Partition.lean#L67) |  |
+| [`Phase76Partition.ownership`](../NormalityChecker/Phase76Partition.lean#L81) |  |
+| [`Phase76Partition.col_odd`](../NormalityChecker/Phase76Partition.lean#L92) |  |
+| [`Phase76Partition.col_unique`](../NormalityChecker/Phase76Partition.lean#L96) |  |
+| [`Phase76Partition.col_infinite`](../NormalityChecker/Phase76Partition.lean#L101) |  |
+| [`Phase76Partition.A_part`](../NormalityChecker/Phase76Partition.lean#L110) |  |
+| [`Phase76Partition.B_part`](../NormalityChecker/Phase76Partition.lean#L137) |  |
+| [`Phase76Partition.stage_cut`](../NormalityChecker/Phase76Partition.lean#L158) |  |
+| [`Phase76Partition.col_count`](../NormalityChecker/Phase76Partition.lean#L166) |  |
+| [`Phase76Partition.B_count`](../NormalityChecker/Phase76Partition.lean#L175) |  |
+| [`Phase76Partition.pool_count`](../NormalityChecker/Phase76Partition.lean#L188) |  |
+| [`Phase76Partition.wide`](../NormalityChecker/Phase76Partition.lean#L200) |  |
+| [`Phase76Partition.radius_room`](../NormalityChecker/Phase76Partition.lean#L206) |  |
+| [`Phase76Partition.menu_room`](../NormalityChecker/Phase76Partition.lean#L214) |  |
+| [`Phase76Partition.sub_summable`](../NormalityChecker/Phase76Partition.lean#L238) |  |
+| [`Phase76Partition.regroup`](../NormalityChecker/Phase76Partition.lean#L246) |  |
+| [`Phase76Partition.total`](../NormalityChecker/Phase76Partition.lean#L266) |  |
+| [`Phase76Partition.pos`](../NormalityChecker/Phase76Partition.lean#L271) |  |
+| [`Phase76Partition.union_sum`](../NormalityChecker/Phase76Partition.lean#L276) |  |
+| [`Phase76Partition.abs_cast`](../NormalityChecker/Phase76Partition.lean#L292) |  |
+| [`Phase76Partition.diff_bound`](../NormalityChecker/Phase76Partition.lean#L300) |  |
+| [`Phase76Partition.weighted`](../NormalityChecker/Phase76Partition.lean#L308) |  |
+| [`Phase76Partition.reduce`](../NormalityChecker/Phase76Partition.lean#L316) |  |
+| [`Phase76Partition.loc_inj`](../NormalityChecker/Phase76Partition.lean#L328) |  |
+| [`Phase76Partition.entries_sum`](../NormalityChecker/Phase76Partition.lean#L342) |  |
+| [`Phase76Partition.reindex_bij`](../NormalityChecker/Phase76Partition.lean#L360) |  |
+| [`Phase76Partition.by_stage`](../NormalityChecker/Phase76Partition.lean#L366) |  |
+| [`Phase76Partition.tail`](../NormalityChecker/Phase76Partition.lean#L384) |  |
+| [`Phase76Partition.shell_bound`](../NormalityChecker/Phase76Partition.lean#L441) |  |
+| [`Phase76Partition.limit`](../NormalityChecker/Phase76Partition.lean#L491) |  |
+| [`Phase76Partition.normal`](../NormalityChecker/Phase76Partition.lean#L520) |  |
+| [`Phase76Partition.forms`](../NormalityChecker/Phase76Partition.lean#L539) |  |
+| [`Phase76Partition.proper_unions`](../NormalityChecker/Phase76Partition.lean#L550) |  |
+| [`Phase76Partition.width_mono`](../NormalityChecker/Phase76Partition.lean#L568) |  |
+| [`Phase76Partition.A_budgets`](../NormalityChecker/Phase76Partition.lean#L572) |  |
+| [`Phase76Partition.covers`](../NormalityChecker/Phase76Partition.lean#L582) |  |
+| [`Phase76Partition.A_if_grid`](../NormalityChecker/Phase76Partition.lean#L588) | One finite-grid selection for one enlarged countable input family is sufficient. |
+| [`Phase76Partition.sparse_exists`](../NormalityChecker/Phase76Partition.lean#L607) |  |
+| [`Phase76Partition.stair_top`](../NormalityChecker/Phase76Partition.lean#L618) |  |
+| [`Phase76Partition.late`](../NormalityChecker/Phase76Partition.lean#L621) |  |
+| [`Phase76Partition.repaired`](../NormalityChecker/Phase76Partition.lean#L628) |  |
+| [`Phase76Partition.repair_rat`](../NormalityChecker/Phase76Partition.lean#L645) |  |
+| [`Phase76Partition.lt_size`](../NormalityChecker/Phase76Partition.lean#L678) |  |
+| [`Phase76Partition.half_menu`](../NormalityChecker/Phase76Partition.lean#L685) |  |
+| [`Phase76Partition.remaining_iff`](../NormalityChecker/Phase76Partition.lean#L697) |  |
+| [`Phase76Partition.B_result`](../NormalityChecker/Phase76Partition.lean#L716) [LS-16](results.md#ls-16) |  |
+
+### Phase76Pool
+
+[`NormalityChecker/Phase76Pool.lean`](../NormalityChecker/Phase76Pool.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76Pool.square_room`](../NormalityChecker/Phase76Pool.lean#L20) |  |
+| [`Phase76Pool.ordered_sq`](../NormalityChecker/Phase76Pool.lean#L34) |  |
+| [`Phase76Pool.pair_sq`](../NormalityChecker/Phase76Pool.lean#L57) |  |
+| [`Phase76Pool.menu_sq`](../NormalityChecker/Phase76Pool.lean#L72) |  |
+| [`Phase76Pool.cross_sq`](../NormalityChecker/Phase76Pool.lean#L93) |  |
+| [`Phase76Pool.pool_size`](../NormalityChecker/Phase76Pool.lean#L108) |  |
+| [`Phase76Pool.restricted`](../NormalityChecker/Phase76Pool.lean#L143) |  |
+| [`Phase76Pool.pool_mean`](../NormalityChecker/Phase76Pool.lean#L153) |  |
+| [`Phase76Pool.reflect`](../NormalityChecker/Phase76Pool.lean#L174) |  |
+| [`Phase76Pool.signed_score`](../NormalityChecker/Phase76Pool.lean#L177) |  |
+| [`Phase76Pool.signed_moment`](../NormalityChecker/Phase76Pool.lean#L201) |  |
+| [`Phase76Pool.tuples_ne`](../NormalityChecker/Phase76Pool.lean#L221) |  |
+| [`Phase76Pool.average`](../NormalityChecker/Phase76Pool.lean#L225) | Swap the auxiliary uniform draw and the i-th coordinate. |
+| [`Phase76Pool.patterns_card`](../NormalityChecker/Phase76Pool.lean#L263) |  |
+| [`Phase76Pool.eligible`](../NormalityChecker/Phase76Pool.lean#L269) |  |
+| [`Phase76Pool.freeze`](../NormalityChecker/Phase76Pool.lean#L291) |  |
+| [`Phase76Pool.tuple_moment`](../NormalityChecker/Phase76Pool.lean#L307) |  |
+| [`Phase76Pool.radius_margin`](../NormalityChecker/Phase76Pool.lean#L323) |  |
+| [`Phase76Pool.later_budget`](../NormalityChecker/Phase76Pool.lean#L329) | At every later stage the radius is exactly 2^s, s the previous radius. |
+| [`Phase76Pool.stage_budget`](../NormalityChecker/Phase76Pool.lean#L350) |  |
+| [`Phase76Pool.suite_card`](../NormalityChecker/Phase76Pool.lean#L357) |  |
+| [`Phase76Pool.column`](../NormalityChecker/Phase76Pool.lean#L363) | A column may freeze the whole next tuple, and depend on the entire pattern. |
+| [`Phase76Pool.unpack_code`](../NormalityChecker/Phase76Pool.lean#L395) |  |
+| [`Phase76Pool.rational_reader`](../NormalityChecker/Phase76Pool.lean#L418) |  |
+| [`Phase76Pool.small_column`](../NormalityChecker/Phase76Pool.lean#L438) |  |
+| [`Phase76Pool.lookahead`](../NormalityChecker/Phase76Pool.lean#L455) |  |
+| [`Phase76Pool.history_value`](../NormalityChecker/Phase76Pool.lean#L476) |  |
+| [`Phase76Pool.covered`](../NormalityChecker/Phase76Pool.lean#L494) |  |
+| [`Phase76Pool.prefix_restrict`](../NormalityChecker/Phase76Pool.lean#L507) |  |
+| [`Phase76Pool.grid`](../NormalityChecker/Phase76Pool.lean#L519) |  |
+| [`Phase76Pool.term_majorant`](../NormalityChecker/Phase76Pool.lean#L541) | The denominator m absorbs both the number of labels and their coefficients. |
+| [`Phase76Pool.part_bound`](../NormalityChecker/Phase76Pool.lean#L568) |  |
+| [`Phase76Pool.restore`](../NormalityChecker/Phase76Pool.lean#L585) |  |
+| [`Phase76Pool.perturb`](../NormalityChecker/Phase76Pool.lean#L601) |  |
+| [`Phase76Pool.full_stage`](../NormalityChecker/Phase76Pool.lean#L617) |  |
+| [`Phase76Pool.limit_pos`](../NormalityChecker/Phase76Pool.lean#L641) |  |
+| [`Phase76Pool.limit_signed`](../NormalityChecker/Phase76Pool.lean#L670) |  |
+| [`Phase76Pool.all_patterns`](../NormalityChecker/Phase76Pool.lean#L688) | One path before every bounded nonzero coefficient sequence and every input. |
+| [`Phase76Pool.cell_nonneg`](../NormalityChecker/Phase76Pool.lean#L712) |  |
+| [`Phase76Pool.row_eq`](../NormalityChecker/Phase76Pool.lean#L719) |  |
+| [`Phase76Pool.absolute`](../NormalityChecker/Phase76Pool.lean#L726) |  |
+| [`Phase76Pool.regroup`](../NormalityChecker/Phase76Pool.lean#L748) |  |
+| [`Phase76Pool.universal_labels`](../NormalityChecker/Phase76Pool.lean#L762) |  |
+| [`Phase76Pool.reduce`](../NormalityChecker/Phase76Pool.lean#L785) |  |
+| [`Phase76Pool.universal_completed`](../NormalityChecker/Phase76Pool.lean#L804) [LS-15](results.md#ls-15) | No effectiveness requirement. |
+
+### Phase76Thin
+
+[`NormalityChecker/Phase76Thin.lean`](../NormalityChecker/Phase76Thin.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76Thin.finite_forms`](../NormalityChecker/Phase76Thin.lean#L20) [LS-16](results.md#ls-16) |  |
+
+### Phase76Union
+
+[`NormalityChecker/Phase76Union.lean`](../NormalityChecker/Phase76Union.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76Union.inPool`](../NormalityChecker/Phase76Union.lean#L22) |  |
+| [`Phase76Union.same`](../NormalityChecker/Phase76Union.lean#L39) |  |
+| [`Phase76Union.exists_grid`](../NormalityChecker/Phase76Union.lean#L50) [LS-15](results.md#ls-15) |  |
+| [`Phase76Union.all_unions`](../NormalityChecker/Phase76Union.lean#L64) [LS-15](results.md#ls-15) | All nonconstant bounded integer patterns simultaneously, including all proper nonempty unions. |
+
+### Phase76UnionForms
+
+[`NormalityChecker/Phase76UnionForms.lean`](../NormalityChecker/Phase76UnionForms.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase76UnionForms.not_normal_zero`](../NormalityChecker/Phase76UnionForms.lean#L17) | 0 is not normal in any base b ≥ 2. |
+| [`Phase76UnionForms.rational_forms`](../NormalityChecker/Phase76UnionForms.lean#L40) |  |
+| [`Phase76UnionForms.union_combo`](../NormalityChecker/Phase76UnionForms.lean#L53) [LS-15](results.md#ls-15) | Integer combinations of unions of positive labels over a finite family S k (k ∈ s): if some member has a label outside every other member (and outside {0}),… |
+
+### Phase77Exchange
+
+[`NormalityChecker/Phase77Exchange.lean`](../NormalityChecker/Phase77Exchange.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase77Exchange.choose_two_le`](../NormalityChecker/Phase77Exchange.lean#L30) |  |
+| [`Phase77Exchange.union_factorial`](../NormalityChecker/Phase77Exchange.lean#L46) | Any union `U` of colors whose total multiplicity lies in `[2, r-2]` forces the multinomial coefficient to be at least `choose r 2`. |
+| [`Phase77Exchange.classes_factorial`](../NormalityChecker/Phase77Exchange.lean#L66) | No color with multiplicity `r-1` or `r` gives `choose r 2 · ∏ n_c! |
+| [`Phase77Exchange.fiber_card`](../NormalityChecker/Phase77Exchange.lean#L108) |  |
+| [`Phase77Exchange.exchange_exact`](../NormalityChecker/Phase77Exchange.lean#L135) | Exact exchange identity: for every exchangeable weight, `μ(all match) · r! |
+| [`Phase77Exchange.stab_pos`](../NormalityChecker/Phase77Exchange.lean#L169) |  |
+| [`Phase77Exchange.exists_perm`](../NormalityChecker/Phase77Exchange.lean#L173) | A permutation carrying a set `Q` onto a set `P` of the same size. |
+| [`Phase77Exchange.carrier_spec`](../NormalityChecker/Phase77Exchange.lean#L190) |  |
+| [`Phase77Exchange.saturated_bound`](../NormalityChecker/Phase77Exchange.lean#L197) | Union-of-color-classes bound: if the label set `P` is a union of color classes of `w`, then every all-match draw yields `choose r \|P\|` distinct same-color… |
+| [`Phase77Exchange.saturated_exists`](../NormalityChecker/Phase77Exchange.lean#L249) | If no color has multiplicity `r-1` or `r`, some union of color classes `P` has `choose r 2 ≤ choose r \|P\|` (a class of size in `[2, r-2]`, or two singleton… |
+| [`Phase77Exchange.allMatch_le`](../NormalityChecker/Phase77Exchange.lean#L276) | All-match bound inside the class of the required multiset. |
+| [`Phase77Exchange.mult_comp`](../NormalityChecker/Phase77Exchange.lean#L287) |  |
+| [`Phase77Exchange.conditional_allMatch`](../NormalityChecker/Phase77Exchange.lean#L293) [LS-20](results.md#ls-20) | Conditional form: conditioning on any sampled color multiset `v` with no color of multiplicity `r-1` or `r`, the all-match event for any required word `w` has… |
+| [`Phase77Exchange.injective_weight`](../NormalityChecker/Phase77Exchange.lean#L338) | Uniform ordered injections are exchangeable. |
+| [`Phase77Exchange.injection_allMatch`](../NormalityChecker/Phase77Exchange.lean#L346) [LS-20](results.md#ls-20) | Counting form for uniform injections of the labels into the menu: among injections whose sampled color multiset equals that of `v`, the all-match injections… |
+| [`Phase77Exchange.double_square_room`](../NormalityChecker/Phase77Exchange.lean#L383) |  |
+| [`Phase77Exchange.freq_room`](../NormalityChecker/Phase77Exchange.lean#L388) |  |
+| [`Phase77Exchange.ordered_val`](../NormalityChecker/Phase77Exchange.lean#L392) | Phase76Pool.ordered_sq with `h ≤ R²` weakened to `h < p^R`. |
+| [`Phase77Exchange.pair_val`](../NormalityChecker/Phase77Exchange.lean#L413) |  |
+| [`Phase77Exchange.menu_val`](../NormalityChecker/Phase77Exchange.lean#L428) |  |
+| [`Phase77Exchange.cross_val`](../NormalityChecker/Phase77Exchange.lean#L449) |  |
+| [`Phase77Exchange.restricted_val`](../NormalityChecker/Phase77Exchange.lean#L461) |  |
+| [`Phase77Exchange.full_denominator`](../NormalityChecker/Phase77Exchange.lean#L473) [LS-20](results.md#ls-20) | Restricted-indicator second moment with the full remaining pool `T` as denominator: no reciprocal of the (possibly tiny or empty) subpool `S` appears. |
+| [`Phase77Exchange.signed_full`](../NormalityChecker/Phase77Exchange.lean#L498) [LS-20](results.md#ls-20) | Signed translated form on a dyadic shell `M = 2^k`, `16R² ≤ k`, for any nonzero integer difference `d` with `h·\|d\| ≤ 2R²`, restricted to any subpool `S` of… |
+| [`Phase77Exchange.remaining_mean`](../NormalityChecker/Phase77Exchange.lean#L515) | When the remaining pool keeps at least half of the menu, the bound is summable. |
+
+### Phase77Repair
+
+[`NormalityChecker/Phase77Repair.lean`](../NormalityChecker/Phase77Repair.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase77Repair.fibre`](../NormalityChecker/Phase77Repair.lean#L36) | Pigeonhole: a bounded integer pattern has an infinite fibre inside every infinite set. |
+| [`Phase77Repair.narrow_sub`](../NormalityChecker/Phase77Repair.lean#L53) |  |
+| [`Phase77Repair.narrow_spec`](../NormalityChecker/Phase77Repair.lean#L59) |  |
+| [`Phase77Repair.above_spec`](../NormalityChecker/Phase77Repair.lean#L74) |  |
+| [`Phase77Repair.chain_infinite`](../NormalityChecker/Phase77Repair.lean#L87) |  |
+| [`Phase77Repair.chain_anti`](../NormalityChecker/Phase77Repair.lean#L93) |  |
+| [`Phase77Repair.pick_mem`](../NormalityChecker/Phase77Repair.lean#L96) |  |
+| [`Phase77Repair.diagonal`](../NormalityChecker/Phase77Repair.lean#L104) | Diagonal selection: a strictly increasing sequence in `R` along which every listed pattern is eventually constant. |
+| [`Phase77Repair.on_range`](../NormalityChecker/Phase77Repair.lean#L113) |  |
+| [`Phase77Repair.to_range`](../NormalityChecker/Phase77Repair.lean#L117) |  |
+| [`Phase77Repair.residual_infinite`](../NormalityChecker/Phase77Repair.lean#L129) |  |
+| [`Phase77Repair.rep_mem`](../NormalityChecker/Phase77Repair.lean#L134) |  |
+| [`Phase77Repair.rep_inj`](../NormalityChecker/Phase77Repair.lean#L137) |  |
+| [`Phase77Repair.rep_onto`](../NormalityChecker/Phase77Repair.lean#L140) |  |
+| [`Phase77Repair.extra_at`](../NormalityChecker/Phase77Repair.lean#L154) |  |
+| [`Phase77Repair.extra_off`](../NormalityChecker/Phase77Repair.lean#L163) |  |
+| [`Phase77Repair.extra_single`](../NormalityChecker/Phase77Repair.lean#L169) |  |
+| [`Phase77Repair.extra_residual`](../NormalityChecker/Phase77Repair.lean#L175) |  |
+| [`Phase77Repair.cls_part`](../NormalityChecker/Phase77Repair.lean#L179) |  |
+| [`Phase77Repair.cls_count`](../NormalityChecker/Phase77Repair.lean#L203) | Thin budget. |
+| [`Phase77Repair.budget_sharp`](../NormalityChecker/Phase77Repair.lean#L216) | The extra unit is needed: at `x = 1` some repaired class already has one term, while `logStar 1 = 0`. |
+| [`Phase77Repair.term_nonneg`](../NormalityChecker/Phase77Repair.lean#L242) |  |
+| [`Phase77Repair.subsum_nonneg`](../NormalityChecker/Phase77Repair.lean#L244) |  |
+| [`Phase77Repair.subsum_single`](../NormalityChecker/Phase77Repair.lean#L246) |  |
+| [`Phase77Repair.subsum_empty`](../NormalityChecker/Phase77Repair.lean#L250) |  |
+| [`Phase77Repair.cls_sum`](../NormalityChecker/Phase77Repair.lean#L252) |  |
+| [`Phase77Repair.rep_summable`](../NormalityChecker/Phase77Repair.lean#L260) |  |
+| [`Phase77Repair.bounded_mul`](../NormalityChecker/Phase77Repair.lean#L267) |  |
+| [`Phase77Repair.repairError_cast`](../NormalityChecker/Phase77Repair.lean#L279) |  |
+| [`Phase77Repair.identity`](../NormalityChecker/Phase77Repair.lean#L286) | Repair identity: `Σ c_l W_l = a log 2 + Σ (c_l - a) W_l^core + q`, with `q` rational. |
+| [`Phase77Repair.stair_mono`](../NormalityChecker/Phase77Repair.lean#L344) |  |
+| [`Phase77Repair.core_normal`](../NormalityChecker/Phase77Repair.lean#L349) | The arbitrary-pattern theorem for the cores, at every listed translation. |
+| [`Phase77Repair.repaired_normal`](../NormalityChecker/Phase77Repair.lean#L360) |  |
+| [`Phase77Repair.repair`](../NormalityChecker/Phase77Repair.lean#L389) [LS-19](results.md#ls-19) | For an arbitrary countable list `X` of translations, an arbitrary infinite reservoir `R` of labels and an arbitrary countable list `C` of bounded integer… |
+| [`Phase77Repair.flag_bounded`](../NormalityChecker/Phase77Repair.lean#L433) |  |
+| [`Phase77Repair.flag_nonconstant`](../NormalityChecker/Phase77Repair.lean#L438) |  |
+| [`Phase77Repair.lists`](../NormalityChecker/Phase77Repair.lean#L458) [LS-19](results.md#ls-19) | A prescribed list of patterns and a prescribed list of unions, with the even labels as reservoir. |
+| [`Phase77Repair.computable_countable`](../NormalityChecker/Phase77Repair.lean#L517) | Computable functions `ℕ → σ` form a countable set (one code each). |
+| [`Phase77Repair.computableSets_countable`](../NormalityChecker/Phase77Repair.lean#L535) | Computable subsets of `ℕ` form a countable set. |
+| [`Phase77Repair.odd_sets_uncountable`](../NormalityChecker/Phase77Repair.lean#L547) [LS-19](results.md#ls-19) | Uncountably many free choices: nonempty sets of odd labels. |
+| [`Phase77Repair.computable`](../NormalityChecker/Phase77Repair.lean#L577) [LS-19](results.md#ls-19) | **Computable inputs.** One all-thin partition makes every computable bounded nonconstant integer pattern and every computable nonempty proper union normal… |
+
 ### Polylog
 
 [`NormalityChecker/Polylog.lean`](../NormalityChecker/Polylog.lean)
@@ -4445,6 +4837,208 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`discrepancy_of_fixed_cells`](../NormalityChecker/PartialUniformity.lean#L39) [AC-02](results.md#ac-02) | Any positive integer mesh size can be used, including `q=b^k` for a digit test. |
 | [`discrepancy_of_uniform_share`](../NormalityChecker/PartialUniformity.lean#L75) [AC-02](results.md#ac-02) | `G N` may vary with the prefix. |
 
+### Phase62MultiBaseDiscrepancy
+
+[`NormalityChecker/Phase62MultiBaseDiscrepancy.lean`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase62MultiBaseDiscrepancy.radix_gap_mass_of_packed_hits`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L48) [GF-536](results.md#gf-536) | Spaced displacement hits give disjoint blocks outside every sufficiently short arc. |
+| [`Phase62MultiBaseDiscrepancy.normalized_gap_of_packed_hits`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L148) [GF-536](results.md#gf-536) | The same packing estimate in the normalized discrepancy scale. |
+| [`Phase62MultiBaseDiscrepancy.eventually_collective_gcd_weighted_gap`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L493) [GF-536](results.md#gf-536) | Every coefficient below the golden-ratio threshold holds eventually for collective gcd one. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_golden_ratio_discrepancy_sum`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L671) [GF-536](results.md#gf-536) | The golden-ratio lower bound on the weighted liminf for a collectively coprime set. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_liminf_max_gap_ge`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L683) [GF-536](results.md#gf-536) | Dividing the weighted threshold by the sum of the weights bounds the maximum. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L705) [GF-536](results.md#gf-536) | The maximum has positive liminf when the collective gcd is one. |
+| [`Phase62MultiBaseDiscrepancy.coprime_bases_golden_ratio_discrepancy_sum`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L721) [GF-536](results.md#gf-536) | The GF-535 weighted discrepancy-sum law for a coprime pair. |
+| [`Phase62MultiBaseDiscrepancy.coprime_bases_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L739) [GF-536](results.md#gf-536) | The maximum of the two normalized gaps has positive liminf in coprime radices. |
+| [`Phase62MultiBaseDiscrepancy.six_ten_fifteen_discrepancy`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L750) [GF-536](results.md#gf-536) | The collective-gcd law applies to 6, 10 and 15, despite their three nontrivial pairwise gcds. |
+| [`Phase62MultiBaseDiscrepancy.shared_prime_exists_liminf_max_gap_zero`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L867) [GF-536](results.md#gf-536) | A prime common to every radix admits an irrational with simultaneous liminf zero. |
+| [`Phase62MultiBaseDiscrepancy.collective_gcd_iff_all_irrational_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L899) [GF-536](results.md#gf-536) | Positive joint liminf for every irrational is equivalent to collective gcd one. |
+| [`Phase62MultiBaseDiscrepancy.indexed_collective_gcd_golden_ratio_discrepancy_sum`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L913) [GF-536](results.md#gf-536) | Indexed finite families may repeat radices in the weighted sum. |
+| [`Phase62MultiBaseDiscrepancy.indexed_collective_gcd_iff_all_irrational_liminf_max_gap_pos`](../NormalityChecker/Phase62MultiBaseDiscrepancy.lean#L941) [GF-536](results.md#gf-536) | The dichotomy also holds for indexed finite families with repeated radices. |
+
+### Phase62MultiBaseLimsup
+
+[`NormalityChecker/Phase62MultiBaseLimsup.lean`](../NormalityChecker/Phase62MultiBaseLimsup.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase62MultiBaseLimsup.multIndep_weighted_limsup_ge`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1071) [GF-536](results.md#gf-536) | The elementary weighted peak bound, with the best prime weight in each orientation. |
+| [`Phase62MultiBaseLimsup.multIndep_limsup_discrepancy_ge`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1102) [GF-536](results.md#gf-536) | Every irrational has a joint discrepancy peak at the explicit elementary scale. |
+| [`Phase62MultiBaseLimsup.multIndep_limsup_discrepancy_pos`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1130) [GF-536](results.md#gf-536) | Joint positive limsup for multiplicatively independent radices. |
+| [`Phase62MultiBaseLimsup.sparseReal_irrational`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1232) [GF-536](results.md#gf-536) | The explicit doubly exponential sparse series is irrational. |
+| [`Phase62MultiBaseLimsup.sparseReal_tendsto_normalizedGap`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1407) [GF-536](results.md#gf-536) | In every positive power of its radix the explicit series has normalized gap tending to zero. |
+| [`Phase62MultiBaseLimsup.exists_common_radix_of_no_independent_pair`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1473) [GF-536](results.md#gf-536) | A finite family of pairwise dependent radices consists of powers of one integer radix. |
+| [`Phase62MultiBaseLimsup.dependent_pair_exists_irrational_tendsto_zero`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1509) [GF-536](results.md#gf-536) | A dependent pair admits an irrational with joint normalized gap tending to zero. |
+| [`Phase62MultiBaseLimsup.dependent_family_exists_irrational_tendsto_zero`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1521) [GF-536](results.md#gf-536) | A dependent finite family admits one explicit irrational with gap tending to zero in every radix. |
+| [`Phase62MultiBaseLimsup.all_irrational_limsup_pos_iff_multIndep`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1540) [GF-536](results.md#gf-536) | Positive joint limsup for every irrational is equivalent to multiplicative independence. |
+| [`Phase62MultiBaseLimsup.all_irrational_family_limsup_pos_iff_exists_multIndep`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1553) [GF-536](results.md#gf-536) | The finite-family limsup is positive for every irrational exactly when a pair is independent. |
+| [`Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1639) [GF-536](results.md#gf-536) | For the shared-prime radices 6 and 12, the explicit bound is `1 / (log 72 * log 2)`. |
+| [`Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy_pos`](../NormalityChecker/Phase62MultiBaseLimsup.lean#L1648) [GF-536](results.md#gf-536) | The joint normalized gap has strictly positive limsup in radices 6 and 12. |
+
+### Phase63DoublingWindowDiscrepancy
+
+[`NormalityChecker/Phase63DoublingWindowDiscrepancy.lean`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase63DoublingWindowDiscrepancy.windowDisc_eq_sampleDisc`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L42) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDisc_zero_start`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L52) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_zero_start`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L56) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_nonneg`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L60) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_length`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L65) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_closedArcCost`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L92) [GF-543](results.md#gf-543) | Every closed circular arc bounds the deficit by its miss count plus its length cost. |
+| [`Phase63DoublingWindowDiscrepancy.exists_minimizingClosedArc`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L131) [GF-543](results.md#gf-543) | An arc with sample endpoints attains the deficit. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_nonneg`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L232) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_tailSpan`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L239) [GF-543](results.md#gf-543) | The span of the monotone lifts of the tail gives an upper bound for any window. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound_sharp`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L323) [GF-543](results.md#gf-543) | The doubling tail bound with the finite span factor. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L337) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.closedArc_span`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L414) [GF-543](results.md#gf-543) | A short arc with sufficiently few misses forces its first and last temporal hits to follow a single lift of the radix dynamics. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_ge_missCost_of_le`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L580) [GF-543](results.md#gf-543) | A pointwise distance floor gives a finite lower profile indexed by miss counts. |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_scaledDist_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L655) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_windowDeficit_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L698) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_prefix_ge_sum_disjoint`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L751) [GF-543](results.md#gf-543) | The sum of deficits on any finite, pairwise disjoint collection of subwindows is bounded by the prefix deficit. |
+| [`Phase63DoublingWindowDiscrepancy.closedArc_proportional_bound`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L847) [GF-543](results.md#gf-543) | The exact span correction for a rigid arc, in the proportional normalization. |
+| [`Phase63DoublingWindowDiscrepancy.closedArc_doubling_bound`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L924) [GF-543](results.md#gf-543) | The quantitative span estimate for the centered doubling deficit. |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_proportional_eventually`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1009) [GF-543](results.md#gf-543) | An eventual floor on proportional scaled distances gives a sharp centered lower bound on integer windows whose starts and lengths tend to infinity with… |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_proportional_ceil_eventually`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1064) [GF-543](results.md#gf-543) | The proportional floor theorem for the integer points of `[α T, β T)`. |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_doubling_eventually`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1108) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.floor_to_doubling_log`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1140) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.doublingCenter_frequently_le_of_scaledDist_frequently_le`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1149) [GF-543](results.md#gf-543) | Bounded scaled distances recur at windows with bounded centers. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_liminf_zero_iff_doublingCenter_liminf_negInf`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1219) [GF-543](results.md#gf-543) | The zero and negative-infinite liminf regimes, expressed by arbitrarily late strict bounds. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_liminf_posInf_iff_doublingCenter_liminf_posInf`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1247) [GF-543](results.md#gf-543) | The positive-infinite liminf regimes, expressed by eventual lower bounds at every height. |
+| [`Phase63DoublingWindowDiscrepancy.scaledDist_liminf_finite_pos_iff_doublingCenter_liminf_finite`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1272) [GF-543](results.md#gf-543) | The finite liminf regimes, expressed by one eventual floor and one recurring ceiling. |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_doublingCenter_eventually_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1316) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_eventually_smooth23`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1352) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_two`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1358) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_three`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1362) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_four`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1366) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_six`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1370) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_eight`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1374) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_nine`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1378) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_twelve`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1382) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_finite_profile_nonvacuous`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1388) [GF-543](results.md#gf-543) | Every positive affine cut-off admits a window with a strictly positive finite profile. |
+| [`Phase63DoublingWindowDiscrepancy.eulerAffine_neg_two_add_three_over_five_base_six`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1430) [GF-543](results.md#gf-543) | A nontrivial signed affine example in a composite smooth-23 radix. |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_binary_prefix_of_doubling_floor`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1484) [GF-543](results.md#gf-543) | Summing the disjoint dyadic windows gives a prefix lower bound with quadratic coefficient one quarter in the base-two logarithm. |
+| [`Phase63DoublingWindowDiscrepancy.euler_binary_prefix_quarter`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1522) [GF-543](results.md#gf-543) |  |
+| [`Phase63DoublingWindowDiscrepancy.windowDeficit_eq_zero_of_scaledDist_eq_zero`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1544) [GF-543](results.md#gf-543) | A zero nearest-integer distance makes every sample in that window identical. |
+| [`Phase63DoublingWindowDiscrepancy.binary_half_windowDeficit`](../NormalityChecker/Phase63DoublingWindowDiscrepancy.lean#L1556) [GF-543](results.md#gf-543) |  |
+
+### Phase64ParityThreshold
+
+[`NormalityChecker/Phase64ParityThreshold.lean`](../NormalityChecker/Phase64ParityThreshold.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase64ParityThreshold.tail_chain_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L35) | The pure real tail chain: `M ≥ 0` and `M u ≥ a * u + M (u / b)` on `[0, 1]` force `M u ≥ a * b / (b - 1) * u` on `[0, 1]`. |
+| [`Phase64ParityThreshold.measurable_Tb`](../NormalityChecker/Phase64ParityThreshold.lean#L71) |  |
+| [`Phase64ParityThreshold.HasDiscrepancyBound.cell`](../NormalityChecker/Phase64ParityThreshold.lean#L90) |  |
+| [`Phase64ParityThreshold.sum_range_two_mul_alt`](../NormalityChecker/Phase64ParityThreshold.lean#L101) |  |
+| [`Phase64ParityThreshold.sum_range_two_mul`](../NormalityChecker/Phase64ParityThreshold.lean#L112) |  |
+| [`Phase64ParityThreshold.extremal_pairs`](../NormalityChecker/Phase64ParityThreshold.lean#L122) | If `m` paired differences, each at most `2 D`, sum to `2 m D`, every pair is extremal. |
+| [`Phase64ParityThreshold.floor_eq_of_mem`](../NormalityChecker/Phase64ParityThreshold.lean#L142) |  |
+| [`Phase64ParityThreshold.pairwiseDisjoint_of_floor`](../NormalityChecker/Phase64ParityThreshold.lean#L151) |  |
+| [`Phase64ParityThreshold.real_Ico_split`](../NormalityChecker/Phase64ParityThreshold.lean#L162) |  |
+| [`Phase64ParityThreshold.seg_floor`](../NormalityChecker/Phase64ParityThreshold.lean#L172) |  |
+| [`Phase64ParityThreshold.head_floor`](../NormalityChecker/Phase64ParityThreshold.lean#L179) |  |
+| [`Phase64ParityThreshold.seg_subset_preimage`](../NormalityChecker/Phase64ParityThreshold.lean#L186) |  |
+| [`Phase64ParityThreshold.head_subset_preimage`](../NormalityChecker/Phase64ParityThreshold.lean#L199) |  |
+| [`Phase64ParityThreshold.tail_sum_le`](../NormalityChecker/Phase64ParityThreshold.lean#L214) | Invariance of a finite measure under `T_b` bounds the tail function from below by the sum of the final segments. |
+| [`Phase64ParityThreshold.head_sum_le`](../NormalityChecker/Phase64ParityThreshold.lean#L225) |  |
+| [`Phase64ParityThreshold.seg_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L237) | A final segment carries at least the cell mass minus the prefix allowance. |
+| [`Phase64ParityThreshold.head_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L254) |  |
+| [`Phase64ParityThreshold.cell_dev`](../NormalityChecker/Phase64ParityThreshold.lean#L273) | The cell masses as deviations from `1 / b`. |
+| [`Phase64ParityThreshold.parityContrast_eq_pairs`](../NormalityChecker/Phase64ParityThreshold.lean#L282) |  |
+| [`Phase64ParityThreshold.cell_last`](../NormalityChecker/Phase64ParityThreshold.lean#L289) |  |
+| [`Phase64ParityThreshold.seg_last`](../NormalityChecker/Phase64ParityThreshold.lean#L297) |  |
+| [`Phase64ParityThreshold.head_first`](../NormalityChecker/Phase64ParityThreshold.lean#L306) |  |
+| [`Phase64ParityThreshold.cell_first`](../NormalityChecker/Phase64ParityThreshold.lean#L310) |  |
+| [`Phase64ParityThreshold.tail_recurrence`](../NormalityChecker/Phase64ParityThreshold.lean#L317) | `M(u) ≥ ∑ even final segments + M(u / b)` for every finite `T_b`-invariant measure. |
+| [`Phase64ParityThreshold.head_recurrence`](../NormalityChecker/Phase64ParityThreshold.lean#L330) |  |
+| [`Phase64ParityThreshold.parity_discrepancy_lower_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L347) | `\|Π(μ)\| / b ≤ D` whenever the cell discrepancy is at most `D` (even `b = 2 m ≥ 2`). |
+| [`Phase64ParityThreshold.parity_discrepancy_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L369) [GF-549](results.md#gf-549) | `\|Π(μ)\| / b ≤ D` for every measure with discrepancy at most `D` on `[0, 1]`. |
+| [`Phase64ParityThreshold.threshold_of_chain`](../NormalityChecker/Phase64ParityThreshold.lean#L375) | Final algebra of D1: `m / (b - 1) ≤ 1 - p` gives `p ≤ (b - 2) / (2 (b - 1))`. |
+| [`Phase64ParityThreshold.parity_threshold_upper_pos_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L395) | Theorem 1 (D1), positive contrast: if the cell discrepancy is at most `Π(μ) / b`, then `Π(μ) ≤ (b - 2) / (2 (b - 1))`. |
+| [`Phase64ParityThreshold.parity_threshold_upper_neg_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L438) | Theorem 1 (D1), negative contrast, proved with heads `[0, u)` and no reflection. |
+| [`Phase64ParityThreshold.parity_threshold_upper_pos`](../NormalityChecker/Phase64ParityThreshold.lean#L496) |  |
+| [`Phase64ParityThreshold.parity_threshold_upper_neg`](../NormalityChecker/Phase64ParityThreshold.lean#L502) |  |
+| [`Phase64ParityThreshold.parity_threshold_upper_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L510) | Theorem 1 (D1): equality `D = \|Π\| / b` (on cell subintervals) forces `\|Π(μ)\| ≤ (b - 2) / (2 (b - 1))`, for every `T_b`-invariant finite measure, atoms included. |
+| [`Phase64ParityThreshold.parity_threshold_upper`](../NormalityChecker/Phase64ParityThreshold.lean#L520) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_two`](../NormalityChecker/Phase64ParityThreshold.lean#L526) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_four`](../NormalityChecker/Phase64ParityThreshold.lean#L534) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_six`](../NormalityChecker/Phase64ParityThreshold.lean#L542) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.parity_threshold_base_ten`](../NormalityChecker/Phase64ParityThreshold.lean#L550) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.sum_cells_eq`](../NormalityChecker/Phase64ParityThreshold.lean#L560) |  |
+| [`Phase64ParityThreshold.geom_Icc`](../NormalityChecker/Phase64ParityThreshold.lean#L574) |  |
+| [`Phase64ParityThreshold.tail_chain_finite`](../NormalityChecker/Phase64ParityThreshold.lean#L587) | The finite chain of the excess recurrence `a (u / b - η)_+ + M(u / b) ≤ M(u)`. |
+| [`Phase64ParityThreshold.max_sub_zero_eq`](../NormalityChecker/Phase64ParityThreshold.lean#L601) |  |
+| [`Phase64ParityThreshold.beyond_threshold_excess_lower_cell`](../NormalityChecker/Phase64ParityThreshold.lean#L610) | Theorem 4.2 (finite form). |
+| [`Phase64ParityThreshold.beyond_threshold_excess_lower`](../NormalityChecker/Phase64ParityThreshold.lean#L708) [GF-549](results.md#gf-549) |  |
+| [`Phase64ParityThreshold.P_crit_eq`](../NormalityChecker/Phase64ParityThreshold.lean#L754) |  |
+| [`Phase64ParityThreshold.crit_facts`](../NormalityChecker/Phase64ParityThreshold.lean#L763) |  |
+| [`Phase64ParityThreshold.crit_strict`](../NormalityChecker/Phase64ParityThreshold.lean#L793) |  |
+| [`Phase64ParityThreshold.capA_incr`](../NormalityChecker/Phase64ParityThreshold.lean#L820) |  |
+| [`Phase64ParityThreshold.capO_incr`](../NormalityChecker/Phase64ParityThreshold.lean#L825) |  |
+| [`Phase64ParityThreshold.capE_incr`](../NormalityChecker/Phase64ParityThreshold.lean#L831) | Whenever `A` and `O` are nondecreasing and 1-Lipschitz, `E` has slopes in `[1, 2]`. |
+| [`Phase64ParityThreshold.capE_sum`](../NormalityChecker/Phase64ParityThreshold.lean#L849) |  |
+| [`Phase64ParityThreshold.capE_low`](../NormalityChecker/Phase64ParityThreshold.lean#L857) |  |
+| [`Phase64ParityThreshold.capE_one`](../NormalityChecker/Phase64ParityThreshold.lean#L870) |  |
+| [`Phase64ParityThreshold.capE_zero`](../NormalityChecker/Phase64ParityThreshold.lean#L883) |  |
+| [`Phase64ParityThreshold.d2_knot_order`](../NormalityChecker/Phase64ParityThreshold.lean#L895) [GF-549](results.md#gf-549) | Knot order: `0 < c / b < L < c < 1 - d < 1` and `L + c = 1 - d`, for every `m ≥ 2`. |
+| [`Phase64ParityThreshold.d2_sum_identity`](../NormalityChecker/Phase64ParityThreshold.lean#L903) [GF-549](results.md#gf-549) | The sum identity `A + (m - 1) O + m E = b z`. |
+| [`Phase64ParityThreshold.d2_branchE_lipschitz`](../NormalityChecker/Phase64ParityThreshold.lean#L909) [GF-549](results.md#gf-549) | `A`, `O` are nondecreasing and 1-Lipschitz; `E` is nondecreasing and 2-Lipschitz, and `E - id` is nondecreasing. |
+| [`Phase64ParityThreshold.branchA_one`](../NormalityChecker/Phase64ParityThreshold.lean#L918) |  |
+| [`Phase64ParityThreshold.branchO_one`](../NormalityChecker/Phase64ParityThreshold.lean#L923) |  |
+| [`Phase64ParityThreshold.branchE_one`](../NormalityChecker/Phase64ParityThreshold.lean#L929) |  |
+| [`Phase64ParityThreshold.d2_window_A`](../NormalityChecker/Phase64ParityThreshold.lean#L936) [GF-549](results.md#gf-549) | The three window inequalities, part `A`: `c u ≤ A z ≤ u` on the state region. |
+| [`Phase64ParityThreshold.d2_window_O`](../NormalityChecker/Phase64ParityThreshold.lean#L945) [GF-549](results.md#gf-549) | The three window inequalities, part `O`: `u - P ≤ O z ≤ u` on the state region. |
+| [`Phase64ParityThreshold.d2_window_E`](../NormalityChecker/Phase64ParityThreshold.lean#L955) [GF-549](results.md#gf-549) | The three window inequalities, part `E`: `u ≤ E z ≤ u + P` on the state region. |
+| [`Phase64ParityThreshold.d2_gluing`](../NormalityChecker/Phase64ParityThreshold.lean#L992) [GF-549](results.md#gf-549) | Exact boundary values and gluing of the branches: `S_j 0 = 0`, `S_j 1 = 1 - P ((j + 1) mod 2) + P (j mod 2)`, and consecutive branches agree at the junction. |
+| [`Phase64ParityThreshold.d2_endpoints`](../NormalityChecker/Phase64ParityThreshold.lean#L1018) [GF-549](results.md#gf-549) | The two ends of the operator: `(𝒯 M)(0) = 0` and `(𝒯 M)(1) = 1`. |
+| [`Phase64ParityThreshold.d2_cone_preserve`](../NormalityChecker/Phase64ParityThreshold.lean#L1030) [GF-549](results.md#gf-549) | Cone preservation for the later branches: `v ≥ 1 / b` implies `c v ≤ v - d`. |
+| [`Phase64ParityThreshold.d2_branch_window`](../NormalityChecker/Phase64ParityThreshold.lean#L1039) | Preservation of the state space on every branch: on branch `j`, `-d ≤ (𝒯 M)(v) - v ≤ 0` at `v = (j + u) / b`, and the cone `c v` holds on branch `0`. |
+| [`Phase64ParityThreshold.frontier_structure`](../NormalityChecker/Phase64ParityThreshold.lean#L1109) | Structural identities of the frontier parameters: `c' = c (1 - b x)`, `L' = c' / b`, `g₁ = (1 - c') / b`, and `0 < b x < 1`. |
+| [`Phase64ParityThreshold.frontier_constraints`](../NormalityChecker/Phase64ParityThreshold.lean#L1148) [GF-549](results.md#gf-549) | Theorem 4.3, algebraic core. |
+| [`Phase64ParityThreshold.frontier_windows`](../NormalityChecker/Phase64ParityThreshold.lean#L1203) [GF-549](results.md#gf-549) | The three frontier window inequalities on the whole state polygon `0 ≤ u ≤ 1`, `max (c' u) (u - g₁) ≤ z ≤ u`: `c' u ≤ A`, `u - p - b α ≤ A, O ≤ u`, and `u - b… |
+
+### Phase65SharpParity
+
+[`NormalityChecker/Phase65SharpParity.lean`](../NormalityChecker/Phase65SharpParity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65SharpParity.S_zero`](../NormalityChecker/Phase65SharpParity.lean#L65) |  |
+| [`Phase65SharpParity.S_monotoneOn`](../NormalityChecker/Phase65SharpParity.lean#L69) |  |
+| [`Phase65SharpParity.S_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L73) |  |
+| [`Phase65SharpParity.S_eq_partial`](../NormalityChecker/Phase65SharpParity.lean#L79) |  |
+| [`Phase65SharpParity.S_eq_linear`](../NormalityChecker/Phase65SharpParity.lean#L97) |  |
+| [`Phase65SharpParity.Phi_eq_linear`](../NormalityChecker/Phase65SharpParity.lean#L108) |  |
+| [`Phase65SharpParity.Psi_eq_linear`](../NormalityChecker/Phase65SharpParity.lean#L115) |  |
+| [`Phase65SharpParity.Phi_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L121) |  |
+| [`Phase65SharpParity.Psi_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L125) |  |
+| [`Phase65SharpParity.Phi_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L138) |  |
+| [`Phase65SharpParity.PhiTilde_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L145) |  |
+| [`Phase65SharpParity.S_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L168) | The first reciprocal-power term already forces strict increase up to the plateau. |
+| [`Phase65SharpParity.Psi_strictMonoOn`](../NormalityChecker/Phase65SharpParity.lean#L172) |  |
+| [`Phase65SharpParity.Psi_top`](../NormalityChecker/Phase65SharpParity.lean#L182) |  |
+| [`Phase65SharpParity.excess_pos_and_lower`](../NormalityChecker/Phase65SharpParity.lean#L203) [GF-558](results.md#gf-558) | Above the threshold, every admissible discrepancy bound has positive excess and obeys the infinite-series lower bound. |
+| [`Phase65SharpParity.PhiTilde_le_Phi`](../NormalityChecker/Phase65SharpParity.lean#L347) | The sharper comparison is bounded by the aggregate comparison. |
+| [`Phase65SharpParity.excess_lower_tilde`](../NormalityChecker/Phase65SharpParity.lean#L389) [GF-558](results.md#gf-558) | The lower bound obtained by keeping each even-digit tail separate. |
+| [`Phase65SharpParity.preimage_tail`](../NormalityChecker/Phase65SharpParity.lean#L1309) | The inverse image of a tail inside the unit interval is the disjoint union of its final segments in each digit cell. |
+| [`Phase65SharpParity.preimage_tail_disjoint`](../NormalityChecker/Phase65SharpParity.lean#L1337) |  |
+| [`Phase65SharpParity.exists_appendixD_measure`](../NormalityChecker/Phase65SharpParity.lean#L1350) [GF-558](results.md#gf-558) | The Appendix D construction realizes the upper comparison for the entire increasing branch of Ψ, including the threshold at parameter zero. |
+| [`Phase65SharpParity.Phi_zero`](../NormalityChecker/Phase65SharpParity.lean#L1584) |  |
+| [`Phase65SharpParity.PhiTilde_zero`](../NormalityChecker/Phase65SharpParity.lean#L1587) |  |
+| [`Phase65SharpParity.Psi_zero`](../NormalityChecker/Phase65SharpParity.lean#L1590) |  |
+| [`Phase65SharpParity.PhiTilde_continuousOn`](../NormalityChecker/Phase65SharpParity.lean#L1593) |  |
+| [`Phase65SharpParity.Psi_le_PhiTilde`](../NormalityChecker/Phase65SharpParity.lean#L1603) |  |
+| [`Phase65SharpParity.eta_zero`](../NormalityChecker/Phase65SharpParity.lean#L1639) [GF-558](results.md#gf-558) |  |
+| [`Phase65SharpParity.comparisonInverse_spec`](../NormalityChecker/Phase65SharpParity.lean#L1658) |  |
+| [`Phase65SharpParity.inverse_sandwich`](../NormalityChecker/Phase65SharpParity.lean#L1668) [GF-558](results.md#gf-558) | The three inverse comparisons on the entire range of the construction above the threshold. |
+| [`Phase65SharpParity.S_log_bounds`](../NormalityChecker/Phase65SharpParity.lean#L1723) | Bounds for the logarithmic growth of the reciprocal-power sum. |
+| [`Phase65SharpParity.sharp_parity_law`](../NormalityChecker/Phase65SharpParity.lean#L1881) [GF-558](results.md#gf-558) | The exact leading constant in the right-hand excess-discrepancy law. |
+| [`Phase65SharpParity.eta_right_derivative`](../NormalityChecker/Phase65SharpParity.lean#L1927) [GF-558](results.md#gf-558) | At the threshold, the optimal excess has right derivative zero. |
+
 ### QualityCoverage
 
 [`NormalityChecker/QualityCoverage.lean`](../NormalityChecker/QualityCoverage.lean)
@@ -5858,6 +6452,1326 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L223) [GF-530](results.md#gf-530) | A sparse hexadecimal origin with smooth bounds and the stated insertion envelope has the sharp discrepancy limits in both radices. |
 | [`Phase61DiscrepancySharpness.exists_discrepancy_sharpness`](../NormalityChecker/Phase61DiscrepancySharpness.lean#L1296) [GF-530](results.md#gf-530) | For any divergent nondecreasing positive rate, one transcendental sparse origin has the smooth-denominator bounds, ordinary exponent two, and the three… |
+
+### Phase63QuadraticOvershoot
+
+[`NormalityChecker/Phase63QuadraticOvershoot.lean`](../NormalityChecker/Phase63QuadraticOvershoot.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase63QuadraticOvershoot.reciprocal_transposition`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L298) [GF-542](results.md#gf-542) | Reciprocal-denominator rectangle transposition, for every finite support. |
+| [`Phase63QuadraticOvershoot.excess_count`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L529) [GF-542](results.md#gf-542) | Deleting high-degree vertices with degrees recomputed on the remaining set. |
+| [`Phase63QuadraticOvershoot.abel_profile_deficit`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L717) [GF-542](results.md#gf-542) | The Abel bound with an explicit loss. |
+| [`Phase63QuadraticOvershoot.uniform_abel_profile`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L746) [GF-542](results.md#gf-542) | Uniform square-root profile along any unbounded sequence of cuts. |
+| [`Phase63QuadraticOvershoot.row_one_excess`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1080) [GF-542](results.md#gf-542) | Uniform Abel profile and Row 1. |
+| [`Phase63QuadraticOvershoot.dyadic_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1230) [GF-542](results.md#gf-542) | Every positive irrational fractional root of the indicated dyadic quadratic has the strict fourth-root overshoot at arbitrarily large cuts. |
+| [`Phase63QuadraticOvershoot.sqrt_nat_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1264) [GF-542](results.md#gf-542) | The fractional part of the square root of any positive nonsquare. |
+| [`Phase63QuadraticOvershoot.sqrt2_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1274) [GF-542](results.md#gf-542) | Ordinary greedy fractional bits of the square root of two. |
+| [`Phase63QuadraticOvershoot.phi_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1291) [GF-542](results.md#gf-542) | Ordinary greedy fractional bits of `(1 + √5) / 2`. |
+| [`Phase63QuadraticOvershoot.carry_walls_root`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1347) [GF-542](results.md#gf-542) | Global walls force the represented real to solve the initialized quadratic. |
+| [`Phase63QuadraticOvershoot.carry_walls_unique`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1389) [GF-542](results.md#gf-542) | For `H ≥ 2` all global controls give the same real value. |
+| [`Phase63QuadraticOvershoot.reflected_carry_bound`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1530) [GF-542](results.md#gf-542) | Finite reflected accounting. |
+| [`Phase63QuadraticOvershoot.deep_iff_pass`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1584) [GF-542](results.md#gf-542) | With the actual next occupied position `R`, a unit of weight means precisely a pass at `R-3` with no later occupied sum through that cut. |
+| [`Phase63QuadraticOvershoot.reflected_long_eventually`](../NormalityChecker/Phase63QuadraticOvershoot.lean#L1773) [GF-542](results.md#gf-542) | Under the reflected contrary envelope with any fixed nonnegative coefficient and additive allowance, every sufficiently large even cut has long weight… |
+
+### Phase64DecimalEuler
+
+[`NormalityChecker/Phase64DecimalEuler.lean`](../NormalityChecker/Phase64DecimalEuler.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase64DecimalEuler.padeDenominator_shift_congr`](../NormalityChecker/Phase64DecimalEuler.lean#L98) [GF-547](results.md#gf-547) | A shift by any natural modulus changes both columns by the same sign. |
+| [`Phase64DecimalEuler.padeDenominator_shift_congr_signed`](../NormalityChecker/Phase64DecimalEuler.lean#L169) [GF-547](results.md#gf-547) | Full signed shift law, including shifts across the two central indices. |
+| [`Phase64DecimalEuler.pade_jacobi_one_seventeen`](../NormalityChecker/Phase64DecimalEuler.lean#L723) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (1, 17). |
+| [`Phase64DecimalEuler.pade_jacobi_seventeen_one`](../NormalityChecker/Phase64DecimalEuler.lean#L787) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (17, 1). |
+| [`Phase64DecimalEuler.pade_jacobi_one_neg_twentyThree`](../NormalityChecker/Phase64DecimalEuler.lean#L848) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (1, -23). |
+| [`Phase64DecimalEuler.pade_jacobi_twentyThree_neg_one`](../NormalityChecker/Phase64DecimalEuler.lean#L920) [GF-547](results.md#gf-547) | The Jacobi obstruction for the coefficient pair (23, -1). |
+| [`Phase64DecimalEuler.euler_even_base_floor_nine_halves`](../NormalityChecker/Phase64DecimalEuler.lean#L1253) [GF-547](results.md#gf-547) | Uniform fallback for every fixed positive multiple of powers of an even base. |
+| [`Phase64DecimalEuler.euler_even_base_three_floor_seventeen_halves`](../NormalityChecker/Phase64DecimalEuler.lean#L1261) [GF-547](results.md#gf-547) | Eventual divisibility by three removes the extra small products. |
+| [`Phase64DecimalEuler.euler_decimal_floor_257_halves`](../NormalityChecker/Phase64DecimalEuler.lean#L1270) [GF-547](results.md#gf-547) | The decimal Padé floor, with no coprimality requirement on a nearest numerator. |
+| [`Phase64DecimalEuler.euler_decimal_scaledDist_257_eighteenths`](../NormalityChecker/Phase64DecimalEuler.lean#L1277) [GF-547](results.md#gf-547) |  |
+| [`Phase64DecimalEuler.euler_decimal_doublingCenter_257`](../NormalityChecker/Phase64DecimalEuler.lean#L1283) [GF-547](results.md#gf-547) |  |
+| [`Phase64DecimalEuler.euler_decimal_long_window_has_transition`](../NormalityChecker/Phase64DecimalEuler.lean#L1351) [GF-547](results.md#gf-547) | The shorter certificate already excludes a constant word of length n+1. |
+| [`Phase64DecimalEuler.euler_decimal_window_has_transition`](../NormalityChecker/Phase64DecimalEuler.lean#L1365) [GF-547](results.md#gf-547) | Positions n+1 through 2n in the decimal expansion eventually contain a change. |
+
+### Phase64MonicQuadraticAndWindows
+
+[`NormalityChecker/Phase64MonicQuadraticAndWindows.lean`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase64MonicQuadraticAndWindows.wordCount_fract`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L55) | Word counts depend only on the fractional part. |
+| [`Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L63) [GF-548](results.md#gf-548) | **Monic quadratic fourth-root overshoot.** Let `x' < x` be the real roots of `X² - s X + p` with `s p : ℤ` and `x` irrational. |
+| [`Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter_of_root`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L82) [GF-548](results.md#gf-548) | Root-equation form: `x² - s x + p = 0`, `x` irrational and `x > s / 2`. |
+| [`Phase64MonicQuadraticAndWindows.irreducible_monic_quadratic_binaryOnes_overshoot_quarter`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L91) [GF-548](results.md#gf-548) | Irreducible-polynomial form: the larger real root of an irreducible monic quadratic. |
+| [`Phase64MonicQuadraticAndWindows.conjugate_wordCount_zero_eq`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L145) [GF-548](results.md#gf-548) | The zeros of the conjugate `s - x` sit at the ones of `x`, at every cut. |
+| [`Phase64MonicQuadraticAndWindows.monic_quadratic_conjugate_binaryZeros_overshoot_quarter`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L155) [GF-548](results.md#gf-548) | **Conjugate zero-count overshoot.** For the smaller root `x'` of the same monic quadratic, the binary zeros exceed `√(8N/π) + N^(1/4)/44` at arbitrarily large… |
+| [`Phase64MonicQuadraticAndWindows.muStar_eq_one_iff`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L185) |  |
+| [`Phase64MonicQuadraticAndWindows.windowDeficit_shift`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L215) | Window deficits are invariant under moving the start into the point. |
+| [`Phase64MonicQuadraticAndWindows.windowDeficit_chain_le`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L221) | Consecutive windows with nondecreasing endpoints have superadditive deficits. |
+| [`Phase64MonicQuadraticAndWindows.windowDeficit_ge_of_floor`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L266) | **Coefficient-one window estimate.** A distance floor `b^(-γ q) ≤ δ_q` on the first `L` starts forces the deficit of a window of length `N` to be at least… |
+| [`Phase64MonicQuadraticAndWindows.movingDeficit_ge_log_eventually`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L358) | **Single moving window.** If `b^(-γ p) ≤ δ_p` eventually and `α (1 + γ) < β`, then for each `0 < θ < 1`, eventually `θ log_b T ≤ W(T)` on `[α T, β T)`. |
+| [`Phase64MonicQuadraticAndWindows.movingDeficit_chain_eventually`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L475) | **Geometric chains of windows.** Splitting `[α T, β T)` into `J` windows whose endpoint ratios exceed `1 + γ` gives `J θ log_b T ≤ W(T)` eventually. |
+| [`Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_of_muStar`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L513) | **Forward direction of Appendix C2.** |
+| [`Phase64MonicQuadraticAndWindows.muStar_one_of_moving_window`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L553) | **Converse direction of Appendix C2**: a failure of `μ_* = 1` produces short windows `[p, (1 + ε/2) p)` with deficit at most one at infinitely many `p`. |
+| [`Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_iff`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L636) [GF-548](results.md#gf-548) | **Appendix C2 moving-window equivalence.** For every base `b ≥ 2` and real `x`, `μ_* = 1` (eventual bounds `b^(-ε p) ≤ ‖(b - 1) b^p x‖` for every `ε > 0`)… |
+| [`Phase64MonicQuadraticAndWindows.muStar_eq_one_iff_moving_window`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L643) [GF-548](results.md#gf-548) | The equivalence stated with the exponent `muStar`. |
+| [`Phase64MonicQuadraticAndWindows.moving_window_quantitative_liminf`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L653) [GF-548](results.md#gf-548) | **Quantitative moving-window liminf.** If `μ > 1` and `μ_* ≤ μ` in the eventual form, then for every `0 < α < β` and `η > 0`, eventually `(⌈log (β / α) / log… |
+| [`Phase64MonicQuadraticAndWindows.euler_distInt_lower`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L810) [GF-548](results.md#gf-548) | A Padé lower bound `‖q e‖ ≥ 1 / (8 (4K + 7) q)` whenever `4 q < 2^K`. |
+| [`Phase64MonicQuadraticAndWindows.euler_muStarLE_two`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L848) [GF-548](results.md#gf-548) | **`μ_*(e) ≤ 2` in every base.** |
+| [`Phase64MonicQuadraticAndWindows.euler_moving_window_all_bases`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L918) [GF-548](results.md#gf-548) | **Euler's number on moving windows, every base.** For every base `b ≥ 2`, every `0 < α < β` and every `η > 0`, eventually `(⌈log₂ (β / α)⌉ - 1 - η) log_b T ≤… |
+| [`Phase64MonicQuadraticAndWindows.euler_moving_window_of_double`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L930) [GF-548](results.md#gf-548) | **Doubled windows for `e`.** If `β > 2 α`, then for every `η > 0`, eventually `(1 - η) log_b T ≤ W(T)` for `e`, in every base `b ≥ 2`. |
+| [`Phase64MonicQuadraticAndWindows.euler_moving_window_decimal`](../NormalityChecker/Phase64MonicQuadraticAndWindows.lean#L948) [GF-548](results.md#gf-548) | Decimal instance: `(⌈log₂ (β / α)⌉ - 1 - η) log₁₀ T ≤ W(T)` eventually for `e`. |
+
+### Phase65DecimalEulerEffective
+
+[`NormalityChecker/Phase65DecimalEulerEffective.lean`](../NormalityChecker/Phase65DecimalEulerEffective.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65DecimalEulerEffective.convex_profile_le_max`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L50) | Chord inequality: on `[l, u]` with `0 < l`, the convex function `α/x + β + γx` with `α ≥ 0` is bounded by its larger endpoint value. |
+| [`Phase65DecimalEulerEffective.pade_lattice_half_integer_sharp`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L87) [GF-556](results.md#gf-556) | The Padé lattice lemma with the sharp error profile. |
+| [`Phase65DecimalEulerEffective.padeDenominator_succ_le_pow`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L264) | `D_{k+1} ≤ (4k + 3)^(k+1)` for the Padé denominators. |
+| [`Phase65DecimalEulerEffective.decimal_growth_explicit`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L293) | The growth hypothesis of the Phase 64 decimal argument, with the explicit cutoff `n ≥ 64`: if `0 < i` and `D_i ≤ 4 · 9 · 10^n`, then `129 (4i + 3) < 2^n` and… |
+| [`Phase65DecimalEulerEffective.decimal_tail_size_4028`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L316) | The size condition `D_1105 ≤ 9 · 10^n` of the sharp tail, for `n ≥ 4028`. |
+| [`Phase65DecimalEulerEffective.decimal_tail_size_4602`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L322) | The size condition `D_1245 ≤ 9 · 10^n` of the sharp floor, for `n ≥ 4602`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_floor_418_fifths_of_4602`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L378) [GF-556](results.md#gf-556) | The explicit decimal floor: `(9 · 10^n) ‖9 · 10^n e‖ > 418/5` for every `n ≥ 4602`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_floor_418_fifths`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L384) | The explicit decimal floor `418/5` at the cutoff `n ≥ 50005` of Appendix A. |
+| [`Phase65DecimalEulerEffective.euler_decimal_window_tail_4028`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L390) [GF-556](results.md#gf-556) | Effective tail: for every `n ≥ 4028` the decimal digits of `e` in positions `n + 1, …, 2n` are not all equal. |
+| [`Phase65DecimalEulerEffective.euler_decimal_window_tail_50005`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L401) [GF-556](results.md#gf-556) | The effective tail at the cutoff `n ≥ 50005` of Appendix A. |
+| [`Phase65DecimalEulerEffective.taylorNum_div_factorial`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L414) | `A_M / M!` is the Taylor sum of `e` through the term `1/M!`. |
+| [`Phase65DecimalEulerEffective.exp_one_taylor_enclosure`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L425) | The Taylor enclosure `A_M / M! |
+| [`Phase65DecimalEulerEffective.affineComp_fst`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L508) | With enough fuel, the slope of `affineComp fuel 1 M` is `M!`. |
+| [`Phase65DecimalEulerEffective.affineComp_fst_add_snd`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L514) | With enough fuel, slope plus intercept of `affineComp fuel 1 M` is `A_M`. |
+| [`Phase65DecimalEulerEffective.digitCert_sound`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L530) | Soundness of `digitCert`: the certified digits are the decimal digits of `e` in places `P - 1` and `P`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_1`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L608) | `e = 2.71…`: digits 1 and 2 are `7` and `1`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_3`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L614) | Digits 3 and 4 of `e` are `8` and `2`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_5`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L620) | Digits 5 and 6 of `e` are `8` and `1`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_9`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L626) | Digits 9 and 10 of `e` are `8` and `4`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_17`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L632) | Digits 17 and 18 of `e` are `3` and `5`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_33`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L638) | Digits 33 and 34 of `e` are `2` and `4`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_65`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L644) | Digits 65 and 66 of `e` are `2` and `4`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_128`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L650) | Digits 128 and 129 of `e` are `9` and `6`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_255`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L656) | Digits 255 and 256 of `e` are `4` and `8`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_509`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L662) | Digits 509 and 510 of `e` are `1` and `5`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_1017`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L668) | Digits 1017 and 1018 of `e` are `4` and `3`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_2033`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L674) | Digits 2033 and 2034 of `e` are `7` and `8`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_digit_pair_4065`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L680) | Digits 4065 and 4066 of `e` are `2` and `3`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_window_finite`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L696) [GF-556](results.md#gf-556) | The finite range: every window of positions `n + 1, …, 2n` with `2 ≤ n ≤ 4064` contains a digit change, by the twelve certified digit pairs. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_all_n`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L725) [GF-556](results.md#gf-556) | Every decimal window: for every `n ≥ 2` the decimal digits of `e` in positions `n + 1, …, 2n` are not all equal. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_at_two`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L733) | Non-vacuity at the first admissible window: positions 3 and 4 hold a change. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_count`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L740) [GF-556](results.md#gf-556) | Explicit logarithmic count: for every `N ≥ 3`, at least `2 + ⌊log₂ (N - 2)⌋` of the adjacent digit pairs among the first `N` decimal digits of `e` differ. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_count_at_three`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L787) | Non-vacuity and sharpness at `N = 3`: the first three digits `7, 1, 8` hold exactly two changes, matching the bound `2 + ⌊log₂ 1⌋ = 2`. |
+| [`Phase65DecimalEulerEffective.euler_decimal_change_count_at_four`](../NormalityChecker/Phase65DecimalEulerEffective.lean#L799) | Sharpness at `N = 4`: the first four digits `7, 1, 8, 2` hold exactly three changes, matching the bound `2 + ⌊log₂ 2⌋ = 3`. |
+
+### Phase65EulerVariableLags
+
+[`NormalityChecker/Phase65EulerVariableLags.lean`](../NormalityChecker/Phase65EulerVariableLags.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65EulerVariableLags.evenDen_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L50) [GF-559](results.md#gf-559) | The 2-part of Euler's even denominator has linear growth in the index. |
+| [`Phase65EulerVariableLags.adjacent_power_two_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L71) [GF-559](results.md#gf-559) | Any dyadic divisor of a signed adjacent Padé sum is at most linear in its index. |
+| [`Phase65EulerVariableLags.coincidence_sq`](../NormalityChecker/Phase65EulerVariableLags.lean#L120) | A coincidence with a Padé fraction contributes the square of the scaling factor. |
+| [`Phase65EulerVariableLags.linear_cut_coincidence_sq`](../NormalityChecker/Phase65EulerVariableLags.lean#L159) | The linear dyadic cut implies the stricter, quadratic noncoincidence comparison. |
+| [`Phase65EulerVariableLags.coordinates_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L311) [GF-559](results.md#gf-559) | The small lattice coordinates cannot survive a linear dyadic cut. |
+| [`Phase65EulerVariableLags.euler_general_floor`](../NormalityChecker/Phase65EulerVariableLags.lean#L392) [GF-559](results.md#gf-559) | Appendix B1 in its original finite form. |
+| [`Phase65EulerVariableLags.euler_general_floor_linear`](../NormalityChecker/Phase65EulerVariableLags.lean#L421) [GF-559](results.md#gf-559) | Appendix B1 with a linear dyadic cutoff and error 16 B² / (J+1). |
+| [`Phase65EulerVariableLags.euler_general_chord`](../NormalityChecker/Phase65EulerVariableLags.lean#L456) | A specified target is excluded as soon as the two chord endpoints fit its gap. |
+| [`Phase65EulerVariableLags.wordAt_dist`](../NormalityChecker/Phase65EulerVariableLags.lean#L479) [GF-559](results.md#gf-559) | Equal floor words lie in a common half-open cylinder. |
+| [`Phase65EulerVariableLags.euler_variable_lag_of_floor`](../NormalityChecker/Phase65EulerVariableLags.lean#L524) | A match of length j-c has cost strictly below b^c. |
+| [`Phase65EulerVariableLags.euler_variable_lag`](../NormalityChecker/Phase65EulerVariableLags.lean#L546) | The chord exclusion applies simultaneously to every pair meeting its dyadic cut. |
+| [`Phase65EulerVariableLags.euler_variable_lag_eventually`](../NormalityChecker/Phase65EulerVariableLags.lean#L566) | Eventually the finite linear floor applies uniformly to all starts above the dyadic cut. |
+| [`Phase65EulerVariableLags.radix_index_bound`](../NormalityChecker/Phase65EulerVariableLags.lean#L605) | A simple Padé index bound calculated from the base and right start alone. |
+| [`Phase65EulerVariableLags.euler_even_base_variable_lag_eventually`](../NormalityChecker/Phase65EulerVariableLags.lean#L614) [GF-559](results.md#gf-559) | Every even base admits a uniform eventual exclusion at length j with an explicit integer-power start test. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L668) | Base 2, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c1`](../NormalityChecker/Phase65EulerVariableLags.lean#L680) | Base 2, length j - 1, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c2`](../NormalityChecker/Phase65EulerVariableLags.lean#L692) | Base 2, length j - 2, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base2_c3`](../NormalityChecker/Phase65EulerVariableLags.lean#L704) | Base 2, length j - 3, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base4_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L716) | Base 4, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base4_c1`](../NormalityChecker/Phase65EulerVariableLags.lean#L728) | Base 4, length j - 1, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base6_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L739) | Base 6, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base6_c1`](../NormalityChecker/Phase65EulerVariableLags.lean#L752) | Base 6, length j - 1, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_variable_lag_base10_c0`](../NormalityChecker/Phase65EulerVariableLags.lean#L764) | Base 10, length j, with the explicit target-chord size bound. |
+| [`Phase65EulerVariableLags.euler_signed_floor`](../NormalityChecker/Phase65EulerVariableLags.lean#L994) | The signed comparison at the largest Padé index excludes the target cost. |
+| [`Phase65EulerVariableLags.euler_decimal_floor_418_fifths_of_449`](../NormalityChecker/Phase65EulerVariableLags.lean#L1054) [GF-559](results.md#gf-559) | Signed reverse transfer gives the decimal floor from index 449 onward. |
+
+### Phase65HigherDegreeCarry
+
+[`NormalityChecker/Phase65HigherDegreeCarry.lean`](../NormalityChecker/Phase65HigherDegreeCarry.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65HigherDegreeCarry.card_onePositions`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L45) | The one-based support has the repository's greedy binary word count. |
+| [`Phase65HigherDegreeCarry.carry_zero`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L94) |  |
+| [`Phase65HigherDegreeCarry.carry_succ`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L97) |  |
+| [`Phase65HigherDegreeCarry.reduced_pair`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L108) | Consecutive positive reduced carries supply a baseline of three per pair. |
+| [`Phase65HigherDegreeCarry.reduced_charge`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L112) | The local charge inequality for a positive reduced carry step. |
+| [`Phase65HigherDegreeCarry.reduced_excess_interval`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L147) [GF-557](results.md#gf-557) | Exact boundary form of the three-quarter excess-retention inequality. |
+| [`Phase65HigherDegreeCarry.reduced_sharp_cycles`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L169) [GF-557](results.md#gf-557) | Alternating carries attain the baseline with zero excess. |
+| [`Phase65HigherDegreeCarry.carry_eq_truncated_columns`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L337) | Exact integer carry as a scaled remainder of the total-index column truncation. |
+| [`Phase65HigherDegreeCarry.carry_tail_hasSum`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L352) | The scaled tail of the polynomial's total-index convolution sums to the carry. |
+| [`Phase65HigherDegreeCarry.carry_eq_prefix_remainder_add`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L458) | The dyadic-prefix remainder differs from the integer carry by exactly the contributions of tuples confined to the prefix whose total index exceeds `j`. |
+| [`Phase65HigherDegreeCarry.carry_pos`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L478) | A positive monic polynomial at an irrational greedy expansion gives positive integer carries at every cutoff. |
+| [`Phase65HigherDegreeCarry.carry_cap`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L588) | Explicit polynomial carry cap. |
+| [`Phase65HigherDegreeCarry.reduced_preceding_pairs`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L770) | Pairing the preceding carries of an even-length reduced chain gives three units of reduced carry per pair. |
+| [`Phase65HigherDegreeCarry.reduced_excess_coefficient_le`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L783) | An exact-boundary excess coefficient valid on all reduced chains is at most three quarters, as witnessed on a closed four-step chain. |
+| [`Phase65HigherDegreeCarry.interval_excess`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L971) | All-interval carry summation for a positive monic cubic or quartic, with the three-quarter excess term retained. |
+| [`Phase65HigherDegreeCarry.interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1018) [GF-557](results.md#gf-557) | All-interval lower bound for the ordered monic columns. |
+| [`Phase65HigherDegreeCarry.polyValue_irrational`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1072) | A root in `(0,1)` of a monic integer polynomial of the displayed form is irrational. |
+| [`Phase65HigherDegreeCarry.plastic_exists`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1128) | The polynomial defining the plastic constant has a root between one and two. |
+| [`Phase65HigherDegreeCarry.plastic_unique`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1157) | The plastic constant is the unique real solution of its cubic equation. |
+| [`Phase65HigherDegreeCarry.cbrtTwo_fractional_polynomial`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1205) | The first cubic equation, at the actual fractional part of the cube root of two. |
+| [`Phase65HigherDegreeCarry.plastic_fractional_polynomial`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1217) | The second cubic equation, at the actual fractional part of the plastic constant. |
+| [`Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree_fractional_polynomial`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1229) | The quartic equation, at the actual fractional part of the sum of square roots. |
+| [`Phase65HigherDegreeCarry.cbrtTwo_interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1286) [GF-557](results.md#gf-557) | The cubic binary-ones carry estimate for the real cube root of two. |
+| [`Phase65HigherDegreeCarry.plastic_interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1297) [GF-557](results.md#gf-557) | The cubic binary-ones carry estimate for the plastic constant. |
+| [`Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree_interval_lower`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1308) [GF-557](results.md#gf-557) | The quartic binary-ones carry estimate for the sum of the two square roots. |
+| [`Phase65HigherDegreeCarry.cubic_radical_comparison`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1319) [GF-557](results.md#gf-557) | Exact rational comparison for the cubic radical in W1-H. |
+| [`Phase65HigherDegreeCarry.quartic_radical_comparison`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1323) [GF-557](results.md#gf-557) | Exact rational comparison for the quartic radical in W1-H. |
+| [`Phase65HigherDegreeCarry.cbrtTwo_prefix_remainder_at_two`](../NormalityChecker/Phase65HigherDegreeCarry.lean#L1328) | At the two-bit cutoff for the fractional part of the cube root of two, the scaled dyadic-prefix remainder is `3/16`, strictly below the integer carry. |
+
+### Phase65JointDigits
+
+[`NormalityChecker/Phase65JointDigits.lean`](../NormalityChecker/Phase65JointDigits.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase65JointDigits.qIndepOne_of_independentModAlgebraic`](../NormalityChecker/Phase65JointDigits.lean#L44) |  |
+| [`Phase65JointDigits.eventually_mem_recurrent`](../NormalityChecker/Phase65JointDigits.lean#L78) |  |
+| [`Phase65JointDigits.diffHead_abs_lt`](../NormalityChecker/Phase65JointDigits.lean#L89) | The difference of the two greedy heads approximates the scaled summand. |
+| [`Phase65JointDigits.diffHead_step`](../NormalityChecker/Phase65JointDigits.lean#L99) |  |
+| [`Phase65JointDigits.distInt_lt_of_agree`](../NormalityChecker/Phase65JointDigits.lean#L114) [GF-560](results.md#gf-560) | Agreement over a length-`L` digit window forces a strict distance bound. |
+| [`Phase65JointDigits.exists_agree_of_distInt_lt`](../NormalityChecker/Phase65JointDigits.lean#L162) [GF-560](results.md#gf-560) | Every strict distance bound is attained by some translated pair. |
+| [`Phase65JointDigits.agree_uniform_iff`](../NormalityChecker/Phase65JointDigits.lean#L193) |  |
+| [`Phase65JointDigits.distInt_lower_of_muStarLE`](../NormalityChecker/Phase65JointDigits.lean#L231) |  |
+| [`Phase65JointDigits.exists_hyperplane_of_not_affFull`](../NormalityChecker/Phase65JointDigits.lean#L341) |  |
+| [`Phase65JointDigits.fract_eq_tsum_digit`](../NormalityChecker/Phase65JointDigits.lean#L428) |  |
+| [`Phase65JointDigits.recurrent_affFull_signed`](../NormalityChecker/Phase65JointDigits.lean#L477) [GF-560](results.md#gf-560) | A bounded error in the heads suffices, with no restriction on the signed digits. |
+| [`Phase65JointDigits.recurrent_affFull`](../NormalityChecker/Phase65JointDigits.lean#L568) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.normals_nonzero`](../NormalityChecker/Phase65JointDigits.lean#L794) |  |
+| [`Phase65JointDigits.subset_hyperplane_of_not_affFull`](../NormalityChecker/Phase65JointDigits.lean#L803) |  |
+| [`Phase65JointDigits.radixDist_le_of_window`](../NormalityChecker/Phase65JointDigits.lean#L832) |  |
+| [`Phase65JointDigits.window_affFull`](../NormalityChecker/Phase65JointDigits.lean#L906) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.qIndepOne_of_muStar_all`](../NormalityChecker/Phase65JointDigits.lean#L928) |  |
+| [`Phase65JointDigits.disagree_div_log_uniform`](../NormalityChecker/Phase65JointDigits.lean#L1087) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.departures_div_log_tendsto`](../NormalityChecker/Phase65JointDigits.lean#L1101) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.add_pi_log2_disagree_uniform`](../NormalityChecker/Phase65JointDigits.lean#L1119) |  |
+| [`Phase65JointDigits.chain_has_spanning_window_threshold`](../NormalityChecker/Phase65JointDigits.lean#L1185) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.chain_has_spanning_window`](../NormalityChecker/Phase65JointDigits.lean#L1265) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.window_affFull_of_mixed`](../NormalityChecker/Phase65JointDigits.lean#L1273) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.window_multiplicity`](../NormalityChecker/Phase65JointDigits.lean#L1306) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.curvePeriod_window_multiplicity`](../NormalityChecker/Phase65JointDigits.lean#L1420) |  |
+| [`Phase65JointDigits.e_pi_log2_algebraicIndependent`](../NormalityChecker/Phase65JointDigits.lean#L1515) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.e_pi_columns`](../NormalityChecker/Phase65JointDigits.lean#L1592) |  |
+| [`Phase65JointDigits.monomial_columns`](../NormalityChecker/Phase65JointDigits.lean#L1597) |  |
+| [`Phase65JointDigits.e_pi_log2_chain_spanning`](../NormalityChecker/Phase65JointDigits.lean#L1606) |  |
+| [`Phase65JointDigits.sparse_sharp`](../NormalityChecker/Phase65JointDigits.lean#L1755) [GF-560](results.md#gf-560) |  |
+| [`Phase65JointDigits.obstruction`](../NormalityChecker/Phase65JointDigits.lean#L1881) [GF-560](results.md#gf-560) |  |
+
+### Phase70Cosine
+
+[`NormalityChecker/Phase70Cosine.lean`](../NormalityChecker/Phase70Cosine.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase70Cosine.frac_nonneg`](../NormalityChecker/Phase70Cosine.lean#L44) |  |
+| [`Phase70Cosine.frac_lt_one`](../NormalityChecker/Phase70Cosine.lean#L45) |  |
+| [`Phase70Cosine.frac_succ`](../NormalityChecker/Phase70Cosine.lean#L47) |  |
+| [`Phase70Cosine.trit_eq_floor_sub`](../NormalityChecker/Phase70Cosine.lean#L60) [GF-569](results.md#gf-569) | The actual digit equals the floor-difference `⌊3^{j+1}x⌋ − 3⌊3^j x⌋`. |
+| [`Phase70Cosine.trit_zero_iff`](../NormalityChecker/Phase70Cosine.lean#L72) |  |
+| [`Phase70Cosine.trit_one_iff`](../NormalityChecker/Phase70Cosine.lean#L80) |  |
+| [`Phase70Cosine.trit_two_iff`](../NormalityChecker/Phase70Cosine.lean#L87) |  |
+| [`Phase70Cosine.trit_cases`](../NormalityChecker/Phase70Cosine.lean#L95) |  |
+| [`Phase70Cosine.cs_succ`](../NormalityChecker/Phase70Cosine.lean#L104) |  |
+| [`Phase70Cosine.cs_eq_frac`](../NormalityChecker/Phase70Cosine.lean#L109) |  |
+| [`Phase70Cosine.cs_le_one`](../NormalityChecker/Phase70Cosine.lean#L117) |  |
+| [`Phase70Cosine.cos_ge_of_near`](../NormalityChecker/Phase70Cosine.lean#L120) | Monotonicity of cosine near the integers. |
+| [`Phase70Cosine.cos_two_pi_third`](../NormalityChecker/Phase70Cosine.lean#L136) |  |
+| [`Phase70Cosine.cs_ge_neg_half_of_trit_ne_one`](../NormalityChecker/Phase70Cosine.lean#L140) | If the trit is not 1, then the cosine is `≥ -1/2`. |
+| [`Phase70Cosine.charge_five_half`](../NormalityChecker/Phase70Cosine.lean#L156) | Exact polynomial core: a negative cosine `c ∈ [-1/2,0)` is followed by a positive cosine `T c`, which either alone pays `5/2·\|c\|`, or together with the next… |
+| [`Phase70Cosine.charge_253`](../NormalityChecker/Phase70Cosine.lean#L195) | Sharper polynomial core: the charging constant `253/100` (the sharp value for this charging is `κ* = 3 − 4 sin²(π/9) = √3/(2 sin(π/9)) ≈ 2.53209`, attained at… |
+| [`Phase70Cosine.comb_bound`](../NormalityChecker/Phase70Cosine.lean#L233) |  |
+| [`Phase70Cosine.S_bounds`](../NormalityChecker/Phase70Cosine.lean#L273) |  |
+| [`Phase70Cosine.charging_of`](../NormalityChecker/Phase70Cosine.lean#L278) | General charging theorem, parametrised by a charging constant `κ` for which the polynomial core holds. |
+| [`Phase70Cosine.middle_trit_charging`](../NormalityChecker/Phase70Cosine.lean#L405) [GF-569](results.md#gf-569) | **A1 / §3.1(5), middle trit, real prefixes.** `10 C_1 ≥ 3A_N − 7R_N − 5` for every real `x` and every `N` (the proposal had `−10`, and assumed irrationality). |
+| [`Phase70Cosine.middle_trit_charging_dispatch`](../NormalityChecker/Phase70Cosine.lean#L411) | The dispatch's own form `10 C_1 ≥ 3A_N − 7R_N − 10` (a weakening). |
+| [`Phase70Cosine.c0_pos`](../NormalityChecker/Phase70Cosine.lean#L420) |  |
+| [`Phase70Cosine.pair_cos_ge`](../NormalityChecker/Phase70Cosine.lean#L425) |  |
+| [`Phase70Cosine.pair_cosine_bound`](../NormalityChecker/Phase70Cosine.lean#L451) [GF-569](results.md#gf-569) | Each counted pair `00`/`22` contributes at least `c₀` to the absolute cosine sum. |
+| [`Phase70Cosine.dispatch_3_1_5_sharp`](../NormalityChecker/Phase70Cosine.lean#L465) | **Dispatch §3.1(5), sharpened:** `7R_N + 10 C_1 + 5 ≥ 3 c₀ G`. |
+| [`Phase70Cosine.dispatch_3_1_5`](../NormalityChecker/Phase70Cosine.lean#L473) | **Dispatch §3.1(5) as stated:** `7R_N + (10 + 3c₀) C + 10 ≥ 3c₀ (G + C)` with `C = C_1(x;N)`. |
+| [`Phase70Cosine.frac_double`](../NormalityChecker/Phase70Cosine.lean#L484) |  |
+| [`Phase70Cosine.fract_of_mem`](../NormalityChecker/Phase70Cosine.lean#L492) |  |
+| [`Phase70Cosine.double_core`](../NormalityChecker/Phase70Cosine.lean#L498) | Real-variable core of §3.1(6): for `f ∈ [0,1)`, the fractional part of `2f` lies in `[1/3,2/3)` iff `f` and `{3f}` lie on opposite sides of `1/2`. |
+| [`Phase70Cosine.trit_double_eq_one_iff`](../NormalityChecker/Phase70Cosine.lean#L561) | Digit `1` of `2x` occurs exactly where the half-indicator `σ` changes: the identity behind §3.1(6). |
+| [`Phase70Cosine.sig_succ_of_trit_one`](../NormalityChecker/Phase70Cosine.lean#L576) |  |
+| [`Phase70Cosine.up_trit_zero`](../NormalityChecker/Phase70Cosine.lean#L582) |  |
+| [`Phase70Cosine.down_trit_two`](../NormalityChecker/Phase70Cosine.lean#L588) |  |
+| [`Phase70Cosine.U_le_C0`](../NormalityChecker/Phase70Cosine.lean#L594) |  |
+| [`Phase70Cosine.D_le_C2`](../NormalityChecker/Phase70Cosine.lean#L601) |  |
+| [`Phase70Cosine.C_double_eq`](../NormalityChecker/Phase70Cosine.lean#L609) | `C_1(2x;N)` equals the number of crossings of the half-line by the orbit `t_0,…,t_N`. |
+| [`Phase70Cosine.U_sub_D`](../NormalityChecker/Phase70Cosine.lean#L621) | `U − D = σ_N − σ_0`. |
+| [`Phase70Cosine.trit_one_double_count`](../NormalityChecker/Phase70Cosine.lean#L635) [GF-569](results.md#gf-569) | **Dispatch §3.1(6), exact form.** For every real `x` and `N`: `C_1(2x;N) = U + D` with `\|U − D\| ≤ 1`, `U ≤ C_0(x;N)`, `D ≤ C_2(x;N)`; hence `C_1(2x;N) ≤… |
+| [`Phase70Cosine.middle_trit_charging_sharp`](../NormalityChecker/Phase70Cosine.lean#L646) [GF-569](results.md#gf-569) | **Sharper constant.** With `κ = 253/100` (sharp value `κ* ≈ 2.53209`): `2κ C_1 ≥ (κ−1)A_N − (κ+1)R_N − κ`, i.e. |
+
+### Phase70Odd
+
+[`NormalityChecker/Phase70Odd.lean`](../NormalityChecker/Phase70Odd.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase70Odd.coeff_succ_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Odd.lean#L44) |  |
+| [`Phase70Odd.coeff_zero_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Odd.lean#L48) |  |
+| [`Phase70Odd.one_sub_three_mul_G3`](../NormalityChecker/Phase70Odd.lean#L52) |  |
+| [`Phase70Odd.three_abs_le`](../NormalityChecker/Phase70Odd.lean#L62) |  |
+| [`Phase70Odd.fwd_sum`](../NormalityChecker/Phase70Odd.lean#L71) |  |
+| [`Phase70Odd.bwd_bound`](../NormalityChecker/Phase70Odd.lean#L80) |  |
+| [`Phase70Odd.sum_abs_coeff_mul_le`](../NormalityChecker/Phase70Odd.lean#L92) |  |
+| [`Phase70Odd.eight_dvd_conv`](../NormalityChecker/Phase70Odd.lean#L123) | If `y i` is even for `i ≥ 1`, `y n = 0` and (`n` odd or `y (n/2) = 0`), then `8 ∣ Σ_{i+j=n} y i y j`. |
+| [`Phase70Odd.pair_four`](../NormalityChecker/Phase70Odd.lean#L163) | Odd `u` with `u (m+1) = 3 u m + q` and `8 ∣ q` give `\|u m\| + \|u (m+1)\| ≥ 4`. |
+| [`Phase70Odd.pair_two`](../NormalityChecker/Phase70Odd.lean#L169) |  |
+| [`Phase70Odd.Yc_of_lt`](../NormalityChecker/Phase70Odd.lean#L191) |  |
+| [`Phase70Odd.Yc_zero`](../NormalityChecker/Phase70Odd.lean#L194) |  |
+| [`Phase70Odd.Yc_succ`](../NormalityChecker/Phase70Odd.lean#L197) |  |
+| [`Phase70Odd.two_dvd_Yc`](../NormalityChecker/Phase70Odd.lean#L201) |  |
+| [`Phase70Odd.one_sub_mul_Tser`](../NormalityChecker/Phase70Odd.lean#L208) |  |
+| [`Phase70Odd.User_eq`](../NormalityChecker/Phase70Odd.lean#L211) |  |
+| [`Phase70Odd.one_sub_mul_User`](../NormalityChecker/Phase70Odd.lean#L215) |  |
+| [`Phase70Odd.coeff_Tser_succ`](../NormalityChecker/Phase70Odd.lean#L219) |  |
+| [`Phase70Odd.coeff_Tser_eq`](../NormalityChecker/Phase70Odd.lean#L225) |  |
+| [`Phase70Odd.coeff_Tser_tail`](../NormalityChecker/Phase70Odd.lean#L235) |  |
+| [`Phase70Odd.coeff_Tser_N_eq_sum`](../NormalityChecker/Phase70Odd.lean#L242) |  |
+| [`Phase70Odd.coeff_Yser_of_lt`](../NormalityChecker/Phase70Odd.lean#L248) |  |
+| [`Phase70Odd.coeff_two_N_YT`](../NormalityChecker/Phase70Odd.lean#L251) |  |
+| [`Phase70Odd.coeff_User_two_N`](../NormalityChecker/Phase70Odd.lean#L272) | The endpoint: `U (2N) = B_N² - 2a 3^N B_N - 4b 9^N`. |
+| [`Phase70Odd.coeff_User_succ`](../NormalityChecker/Phase70Odd.lean#L283) |  |
+| [`Phase70Odd.coeff_zero_YY`](../NormalityChecker/Phase70Odd.lean#L291) |  |
+| [`Phase70Odd.coeff_User_zero`](../NormalityChecker/Phase70Odd.lean#L294) |  |
+| [`Phase70Odd.coeff_YY_eq`](../NormalityChecker/Phase70Odd.lean#L301) |  |
+| [`Phase70Odd.two_dvd_qc`](../NormalityChecker/Phase70Odd.lean#L305) |  |
+| [`Phase70Odd.User_odd`](../NormalityChecker/Phase70Odd.lean#L313) |  |
+| [`Phase70Odd.abs_Yc_ge_two`](../NormalityChecker/Phase70Odd.lean#L328) |  |
+| [`Phase70Odd.pair_bound`](../NormalityChecker/Phase70Odd.lean#L334) | Per-pair bound: `\|U m\| + \|U (m+1)\| ≥ 4 - \|Y (m+1)\| - E (m+1)`. |
+| [`Phase70Odd.sum_Ec_eq`](../NormalityChecker/Phase70Odd.lean#L356) |  |
+| [`Phase70Odd.sum_abs_Yc_shift`](../NormalityChecker/Phase70Odd.lean#L371) |  |
+| [`Phase70Odd.lower`](../NormalityChecker/Phase70Odd.lean#L379) | **Lower bound.** `2 Σ_{j<N} \|U j\| ≥ 4 (N - 1) - 2 L`. |
+| [`Phase70Odd.upper`](../NormalityChecker/Phase70Odd.lean#L404) | **Upper bound.** `3^N · 2 Σ_{j<N} \|U j\| ≤ \|U (2N)\| + 3^N (L² + 2\|B 0\| L + 2\|a\| L)`. |
+| [`Phase70Odd.odd_core`](../NormalityChecker/Phase70Odd.lean#L454) [GF-568](results.md#gf-568) | **Integer core.** For every `F : ℕ → ℤ`, `a b : ℤ`, `N`: `3^N (4(N-1) - 2L - L² - 2\|2F 0 + 1\| L - 2\|a\| L) ≤ \|B_N² - 2a 3^N B_N - 4b 9^N\|` with `B_N = 2 F N +… |
+| [`Phase70Odd.trit_succ_bounds`](../NormalityChecker/Phase70Odd.lean#L484) |  |
+| [`Phase70Odd.endpoint`](../NormalityChecker/Phase70Odd.lean#L501) | The endpoint bound `\|B_N² - 2a 3^N B_N - 4b 9^N\| ≤ 3^N \|4x - 2a\| + 1`. |
+| [`Phase70Odd.Lc_floor`](../NormalityChecker/Phase70Odd.lean#L533) |  |
+| [`Phase70Odd.odd_bound`](../NormalityChecker/Phase70Odd.lean#L564) [GF-568](results.md#gf-568) | **Main theorem.** Let `x` be real with `x² = a x + b`, `a b : ℤ`. |
+
+### Phase70Pairs
+
+[`NormalityChecker/Phase70Pairs.lean`](../NormalityChecker/Phase70Pairs.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase70Pairs.coeff_succ_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Pairs.lean#L55) |  |
+| [`Phase70Pairs.coeff_zero_one_sub_C_mul_X_mul`](../NormalityChecker/Phase70Pairs.lean#L59) |  |
+| [`Phase70Pairs.one_sub_three_mul_G3`](../NormalityChecker/Phase70Pairs.lean#L63) |  |
+| [`Phase70Pairs.three_abs_le`](../NormalityChecker/Phase70Pairs.lean#L74) | The carry step `3\|u_n\| ≤ \|u_{n+1}\| + \|q_{n+1}\|`. |
+| [`Phase70Pairs.fwd_sum`](../NormalityChecker/Phase70Pairs.lean#L84) | Forward telescoping: `2 Σ_{j<n} \|u_j\| ≤ \|u_n\| + Σ_{j<n} \|q_{j+1}\|`. |
+| [`Phase70Pairs.bwd_bound`](../NormalityChecker/Phase70Pairs.lean#L94) | Backward telescoping: `3^k \|u_n\| ≤ \|u_{n+k}\| + 3^k Σ_{i<k} \|q_{n+i+1}\|`. |
+| [`Phase70Pairs.sum_abs_coeff_mul_le`](../NormalityChecker/Phase70Pairs.lean#L107) | `Σ_{j ≤ K} \|[z^j](F H)\| ≤ (Σ_{i ≤ K} \|F_i\|)(Σ_{i ≤ K} \|H_i\|)`. |
+| [`Phase70Pairs.sum_range_two_mul`](../NormalityChecker/Phase70Pairs.lean#L135) | `Σ_{k < 2M} h_k = Σ_{j < M} (h_{2j} + h_{2j+1})`. |
+| [`Phase70Pairs.zmod_coeff_sq_odd`](../NormalityChecker/Phase70Pairs.lean#L147) | `[z^(2m+1)] F² ≡ 0 (mod 2)`. |
+| [`Phase70Pairs.zmod_coeff_sq_even`](../NormalityChecker/Phase70Pairs.lean#L167) | `[z^(2m)] F² ≡ F_m (mod 2)`. |
+| [`Phase70Pairs.coeff_Yser_of_lt`](../NormalityChecker/Phase70Pairs.lean#L221) |  |
+| [`Phase70Pairs.coeff_Yser_zero`](../NormalityChecker/Phase70Pairs.lean#L224) |  |
+| [`Phase70Pairs.coeff_Yser_succ`](../NormalityChecker/Phase70Pairs.lean#L227) |  |
+| [`Phase70Pairs.one_sub_mul_Tser`](../NormalityChecker/Phase70Pairs.lean#L231) |  |
+| [`Phase70Pairs.coeff_Tser_zero`](../NormalityChecker/Phase70Pairs.lean#L234) |  |
+| [`Phase70Pairs.coeff_Tser_succ`](../NormalityChecker/Phase70Pairs.lean#L238) |  |
+| [`Phase70Pairs.coeff_Tser_eq`](../NormalityChecker/Phase70Pairs.lean#L244) |  |
+| [`Phase70Pairs.coeff_Tser_tail`](../NormalityChecker/Phase70Pairs.lean#L251) |  |
+| [`Phase70Pairs.coeff_Tser_N_eq_sum`](../NormalityChecker/Phase70Pairs.lean#L258) |  |
+| [`Phase70Pairs.coeff_two_N_YT`](../NormalityChecker/Phase70Pairs.lean#L264) |  |
+| [`Phase70Pairs.one_sub_mul_User`](../NormalityChecker/Phase70Pairs.lean#L284) |  |
+| [`Phase70Pairs.coeff_User_two_N`](../NormalityChecker/Phase70Pairs.lean#L292) | The top coefficient: `U_{2n} = B_n² - 4a 3ⁿ B_n - 16b 9ⁿ`. |
+| [`Phase70Pairs.coeff_qser_succ`](../NormalityChecker/Phase70Pairs.lean#L301) |  |
+| [`Phase70Pairs.coeff_User_succ`](../NormalityChecker/Phase70Pairs.lean#L306) |  |
+| [`Phase70Pairs.coeff_User_zero`](../NormalityChecker/Phase70Pairs.lean#L313) |  |
+| [`Phase70Pairs.parity_User`](../NormalityChecker/Phase70Pairs.lean#L321) | **Frobenius parity.** `U_{2j} ≡ U_{2j+1} ≡ T_j (mod 2)` for every `j`. |
+| [`Phase70Pairs.sum_abs_Yser_two_N`](../NormalityChecker/Phase70Pairs.lean#L366) |  |
+| [`Phase70Pairs.two_sum_User_le`](../NormalityChecker/Phase70Pairs.lean#L374) | **Upper bound.** If `\|U_{2n}\| ≤ K 3ⁿ` then `2 Σ_{j<n} \|U_j\| ≤ K + L² + 4\|a\| L`. |
+| [`Phase70Pairs.Ccnt_eq`](../NormalityChecker/Phase70Pairs.lean#L428) |  |
+| [`Phase70Pairs.Gcnt_eq`](../NormalityChecker/Phase70Pairs.lean#L434) |  |
+| [`Phase70Pairs.ind_sum_mono`](../NormalityChecker/Phase70Pairs.lean#L441) |  |
+| [`Phase70Pairs.pair_cost`](../NormalityChecker/Phase70Pairs.lean#L447) | The pair cost: `\|p + r - 2\| ≤ 2[p = r ≠ 1] + [p = 1] + [r = 1]` for digits `p, r ∈ {0,1,2}`. |
+| [`Phase70Pairs.Lsum_le`](../NormalityChecker/Phase70Pairs.lean#L455) | `L ≤ \|B₀\| + 2(G + C)`. |
+| [`Phase70Pairs.lower`](../NormalityChecker/Phase70Pairs.lean#L480) | **Lower bound (parity).** `2⌊n/2⌋ ≤ Σ_{j<n} \|U_j\| + 2C`. |
+| [`Phase70Pairs.core`](../NormalityChecker/Phase70Pairs.lean#L526) | **Integer core.** For an integer sequence with digits `dig k ∈ {0,1,2}` and `\|B_n² - 4a 3ⁿ B_n - 16b 9ⁿ\| ≤ K 3ⁿ`: `2(n+1) ≤ 4 + 4C + K + X² + 4\|a\|X`, `X =… |
+| [`Phase70Pairs.ones_def`](../NormalityChecker/Phase70Pairs.lean#L559) |  |
+| [`Phase70Pairs.pairs_def`](../NormalityChecker/Phase70Pairs.lean#L562) |  |
+| [`Phase70Pairs.trit_mem`](../NormalityChecker/Phase70Pairs.lean#L567) | The trits are genuine ternary digits. |
+| [`Phase70Pairs.near`](../NormalityChecker/Phase70Pairs.lean#L585) | The nearness bound `\|B_n² - 4a 3ⁿ B_n - 16b 9ⁿ\| ≤ K 3ⁿ` for the genuine floors. |
+| [`Phase70Pairs.pair_bound`](../NormalityChecker/Phase70Pairs.lean#L636) [GF-567](results.md#gf-567) | **Main theorem (any real root of a monic integer quadratic).** If `y² = a y + b` with `a b : ℤ` and `K : ℤ` satisfies `1 + 4\|2y - a\| ≤ K`, then for every `N`,… |
+| [`Phase70Pairs.sqrt2_bounds`](../NormalityChecker/Phase70Pairs.lean#L662) |  |
+| [`Phase70Pairs.golden_bounds`](../NormalityChecker/Phase70Pairs.lean#L667) |  |
+| [`Phase70Pairs.sq_form`](../NormalityChecker/Phase70Pairs.lean#L673) | Turning the quadratic bound into `2N ≤ (2E + c)²`. |
+| [`Phase70Pairs.sqrt2_bound`](../NormalityChecker/Phase70Pairs.lean#L680) [GF-567](results.md#gf-567) | **√2.** `2N ≤ (2(G + C) + 8)²` for the genuine ternary digits of `√2`. |
+| [`Phase70Pairs.golden_bound`](../NormalityChecker/Phase70Pairs.lean#L695) [GF-567](results.md#gf-567) | **φ.** `2N ≤ (2(G + C) + 9)²` for the genuine ternary digits of the golden ratio. |
+| [`Phase70Pairs.two_sqrt2_bound`](../NormalityChecker/Phase70Pairs.lean#L711) [GF-567](results.md#gf-567) | **2√2.** `2N ≤ (2(G + C) + 13)²` for the genuine ternary digits of `2√2`. |
+| [`Phase70Pairs.two_golden_bound`](../NormalityChecker/Phase70Pairs.lean#L727) [GF-567](results.md#gf-567) | **2φ.** `2N ≤ (2(G + C) + 18)²` for the genuine ternary digits of `2φ`. |
+| [`Phase70Pairs.liminf_of_sq_bound`](../NormalityChecker/Phase70Pairs.lean#L749) | If `2N ≤ (2 E_N + c)²` for every `N`, then `liminf_N E_N/√N ≥ 1/√2` in `EReal`. |
+| [`Phase70Pairs.sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L795) [GF-567](results.md#gf-567) |  |
+| [`Phase70Pairs.golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L801) [GF-567](results.md#gf-567) |  |
+| [`Phase70Pairs.two_sqrt2_liminf`](../NormalityChecker/Phase70Pairs.lean#L807) [GF-567](results.md#gf-567) |  |
+| [`Phase70Pairs.two_golden_liminf`](../NormalityChecker/Phase70Pairs.lean#L813) [GF-567](results.md#gf-567) |  |
+
+### Phase71Averages
+
+[`NormalityChecker/Phase71Averages.lean`](../NormalityChecker/Phase71Averages.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase71Averages.injOn_window`](../NormalityChecker/Phase71Averages.lean#L54) | In a window of at most `T` consecutive indices a sequence whose coincidences are forced modulo `T` is injective. |
+| [`Phase71Averages.window_sum_le_of_le`](../NormalityChecker/Phase71Averages.lean#L68) | One window of length at most `T`. |
+| [`Phase71Averages.window_sum_le`](../NormalityChecker/Phase71Averages.lean#L77) [CC-63](results.md#cc-63) | **Finite period-average inequality.** Arbitrary nonnegative weight, arbitrary start `s`, arbitrary length `J`: the window sum is at most `⌈J/T⌉ = (J+T-1)/T`… |
+| [`Phase71Averages.window_sum_le_two`](../NormalityChecker/Phase71Averages.lean#L108) | Mean form: when `T ≤ J` the window sum is at most `(2J/T)` full sums. |
+| [`Phase71Averages.unit_mul_pow_modEq`](../NormalityChecker/Phase71Averages.lean#L124) | Orbit of a unit multiple of `g`: coincidences are forced modulo `orderOf g`. |
+| [`Phase71Averages.three_pow_two_pow`](../NormalityChecker/Phase71Averages.lean#L129) | `3^(2^(n+1)) = 1 + 2^(n+3) u` with `u` odd. |
+| [`Phase71Averages.orderOf_three`](../NormalityChecker/Phase71Averages.lean#L141) [CC-63](results.md#cc-63) | The actual order of `3` modulo `2^(m+3)` is `2^(m+1)`. |
+| [`Phase71Averages.isUnit_of_odd`](../NormalityChecker/Phase71Averages.lean#L164) | An odd integer is a unit modulo `2^M`. |
+| [`Phase71Averages.three_orbit_modEq`](../NormalityChecker/Phase71Averages.lean#L173) | Odd multiples of powers of `3`: coincidences modulo `2^(m+3)` force congruence of the exponents modulo the actual order `2^(m+1)`. |
+| [`Phase71Averages.G_nonneg`](../NormalityChecker/Phase71Averages.lean#L186) |  |
+| [`Phase71Averages.G_add`](../NormalityChecker/Phase71Averages.lean#L189) |  |
+| [`Phase71Averages.G_shift`](../NormalityChecker/Phase71Averages.lean#L201) | `G w M` has period `2^M`. |
+| [`Phase71Averages.sum_range_mul`](../NormalityChecker/Phase71Averages.lean#L216) | Split a range of length `a*b` into `b` consecutive blocks of length `a`. |
+| [`Phase71Averages.sum_G_block_le`](../NormalityChecker/Phase71Averages.lean#L224) | **Block bound** (premise form). |
+| [`Phase71Averages.sum_G_le`](../NormalityChecker/Phase71Averages.lean#L253) | **Two-lift bound.** If `w(x) + w(x + 1/2) ≤ 2ρ` for every `x`, then `∑_{z < 2^M} G w M z ≤ (2ρ)^M`. |
+| [`Phase71Averages.sum_G_mixed_le`](../NormalityChecker/Phase71Averages.lean#L274) | Mixed bound: `e` two-lift levels followed by `q` blocks of `r` levels. |
+| [`Phase71Averages.wcos_nonneg`](../NormalityChecker/Phase71Averages.lean#L294) |  |
+| [`Phase71Averages.wcos_periodic`](../NormalityChecker/Phase71Averages.lean#L296) |  |
+| [`Phase71Averages.wcos_pair`](../NormalityChecker/Phase71Averages.lean#L303) | Cosine identity: `w(x) + w(x+1/2) = 2 e^{-λ} cosh(λ cos 2πx) ≤ 1 + e^{-2λ}`, for every real `λ` (no sign condition). |
+| [`Phase71Averages.G_wcos_eq`](../NormalityChecker/Phase71Averages.lean#L329) | `G (wcos λ) M z = exp[-λ ∑_{i=1}^M (1 - cos(2π z/2^i))]`, the `g_M` of Appendix B. |
+| [`Phase71Averages.sum_zmod_val`](../NormalityChecker/Phase71Averages.lean#L341) | Sum over residues modulo `n` of a function of the least nonnegative representative. |
+| [`Phase71Averages.G_int_eq_val`](../NormalityChecker/Phase71Averages.lean#L351) | `G w M` evaluated at an integer only depends on its residue modulo `2^M`. |
+| [`Phase71Averages.orbit_window_le_of_sum`](../NormalityChecker/Phase71Averages.lean#L369) [CC-63](results.md#cc-63) | **Finite core of Appendix B** under a full-sum premise. |
+| [`Phase71Averages.orbit_window_le`](../NormalityChecker/Phase71Averages.lean#L397) | **Finite core of Appendix B, two-lift form.** For a nonnegative `1`-periodic weight with `w(x) + w(x+1/2) ≤ 2ρ`, odd `c`, any start `s`, `M ≥ 3` and `J ≥… |
+| [`Phase71Averages.orbit_mean_le`](../NormalityChecker/Phase71Averages.lean#L406) | Mean form with `M = ⌊log₂ J⌋ + 2`, for every `J ≥ 2` and every start `s`. |
+| [`Phase71Averages.orbit_mean_cos_le`](../NormalityChecker/Phase71Averages.lean#L422) [CC-63](results.md#cc-63) | Appendix B, cosine specialization: with `λ` real, `ρ = (1 + e^{-2λ})/2`, `g_M(z) = exp[-λ ∑_{i=1}^M (1 - cos(2π z/2^i))]`, odd `c`, any start `s`, `J ≥ 2`, `M… |
+| [`Phase71Averages.sum_cos_le`](../NormalityChecker/Phase71Averages.lean#L431) [CC-63](results.md#cc-63) | Full residue sum for the cosine weight: `2^{-M} ∑_{z mod 2^M} g_M(z) ≤ ρ^M`. |
+
+### Phase71Blocks
+
+[`NormalityChecker/Phase71Blocks.lean`](../NormalityChecker/Phase71Blocks.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase71Blocks.R_shift`](../NormalityChecker/Phase71Blocks.lean#L23) |  |
+| [`Phase71Blocks.C_shift`](../NormalityChecker/Phase71Blocks.lean#L33) |  |
+| [`Phase71Blocks.C_mono`](../NormalityChecker/Phase71Blocks.lean#L45) |  |
+| [`Phase71Blocks.late_block`](../NormalityChecker/Phase71Blocks.lean#L52) [GF-572](results.md#gf-572) | The loss is one half per block, irrespective of the prefix preceding it. |
+| [`Phase71Blocks.Packed.extend`](../NormalityChecker/Phase71Blocks.lean#L74) |  |
+| [`Phase71Blocks.optimum_mono`](../NormalityChecker/Phase71Blocks.lean#L91) |  |
+| [`Phase71Blocks.open_mono`](../NormalityChecker/Phase71Blocks.lean#L94) |  |
+| [`Phase71Blocks.start_le_open`](../NormalityChecker/Phase71Blocks.lean#L97) |  |
+| [`Phase71Blocks.optimum_step`](../NormalityChecker/Phase71Blocks.lean#L102) |  |
+| [`Phase71Blocks.Packed.bound`](../NormalityChecker/Phase71Blocks.lean#L113) |  |
+| [`Phase71Blocks.Packed.le_optimum`](../NormalityChecker/Phase71Blocks.lean#L120) |  |
+| [`Phase71Blocks.dp_attained`](../NormalityChecker/Phase71Blocks.lean#L124) |  |
+| [`Phase71Blocks.optimum_isGreatest`](../NormalityChecker/Phase71Blocks.lean#L147) [GF-572](results.md#gf-572) | Exact optimum, including a witness for attainment. |
+| [`Phase71Blocks.IncrementBound.symm`](../NormalityChecker/Phase71Blocks.lean#L161) |  |
+| [`Phase71Blocks.IncrementBound.nonneg`](../NormalityChecker/Phase71Blocks.lean#L166) |  |
+| [`Phase71Blocks.IncrementBound.interval`](../NormalityChecker/Phase71Blocks.lean#L170) | Summing the increment errors only over the chosen interval. |
+| [`Phase71Blocks.IncrementBound.optimum_le`](../NormalityChecker/Phase71Blocks.lean#L181) |  |
+| [`Phase71Blocks.optimum_stable`](../NormalityChecker/Phase71Blocks.lean#L199) [GF-572](results.md#gf-572) | The optimum is 1-Lipschitz in the sum of absolute increment errors. |
+| [`Phase71Blocks.optimum_stable_summable`](../NormalityChecker/Phase71Blocks.lean#L204) |  |
+| [`Phase71Blocks.pointwise_insufficient`](../NormalityChecker/Phase71Blocks.lean#L210) | A bounded perturbation of the partial sums can change the optimum without bound. |
+| [`Phase71Blocks.optimum_true`](../NormalityChecker/Phase71Blocks.lean#L236) | Counts before the first cut are excluded, even if the rows start late. |
+| [`Phase71Blocks.Packed.count`](../NormalityChecker/Phase71Blocks.lean#L249) | Finite certificate for any packing of rows, with a single error budget. |
+| [`Phase71Blocks.count_bounded_of_not_recurs`](../NormalityChecker/Phase71Blocks.lean#L257) |  |
+| [`Phase71Blocks.Recurs.count_large`](../NormalityChecker/Phase71Blocks.lean#L267) |  |
+| [`Phase71Blocks.recurs_outer`](../NormalityChecker/Phase71Blocks.lean#L281) | Recurrence in the doubled orbit implies recurrence of both outer trits. |
+| [`Phase71Blocks.recurs_of_packing`](../NormalityChecker/Phase71Blocks.lean#L297) | Unbounded total excess on disjoint intervals forces arbitrarily late 1s. |
+| [`Phase71Blocks.recurs_of_optimum`](../NormalityChecker/Phase71Blocks.lean#L308) |  |
+| [`Phase71Blocks.trit_of_drop`](../NormalityChecker/Phase71Blocks.lean#L317) | A particular certified decline locates a true trit inside that block. |
+| [`Phase71Blocks.recurs_of_drops`](../NormalityChecker/Phase71Blocks.lean#L337) | A separate late-block test. |
+| [`Phase71Blocks.P_succ`](../NormalityChecker/Phase71Blocks.lean#L359) |  |
+| [`Phase71Blocks.Q_succ`](../NormalityChecker/Phase71Blocks.lean#L360) |  |
+| [`Phase71Blocks.pell_bounds`](../NormalityChecker/Phase71Blocks.lean#L362) |  |
+| [`Phase71Blocks.pell_norm`](../NormalityChecker/Phase71Blocks.lean#L367) |  |
+| [`Phase71Blocks.raw_step`](../NormalityChecker/Phase71Blocks.lean#L380) |  |
+| [`Phase71Blocks.buffer_mono`](../NormalityChecker/Phase71Blocks.lean#L396) |  |
+| [`Phase71Blocks.buffer_step`](../NormalityChecker/Phase71Blocks.lean#L401) |  |
+| [`Phase71Blocks.buffer_le_raw`](../NormalityChecker/Phase71Blocks.lean#L408) |  |
+| [`Phase71Blocks.cut_step`](../NormalityChecker/Phase71Blocks.lean#L417) |  |
+| [`Phase71Blocks.cut_mono`](../NormalityChecker/Phase71Blocks.lean#L425) |  |
+| [`Phase71Blocks.cut_cofinal`](../NormalityChecker/Phase71Blocks.lean#L427) |  |
+| [`Phase71Blocks.cut_bound`](../NormalityChecker/Phase71Blocks.lean#L439) |  |
+| [`Phase71Blocks.approx_error`](../NormalityChecker/Phase71Blocks.lean#L451) |  |
+| [`Phase71Blocks.R_interval_error`](../NormalityChecker/Phase71Blocks.lean#L471) | Termwise geometric comparison, retaining the exact lower and upper endpoints. |
+| [`Phase71Blocks.rowError_summable`](../NormalityChecker/Phase71Blocks.lean#L495) |  |
+| [`Phase71Blocks.rowError_tail`](../NormalityChecker/Phase71Blocks.lean#L500) [GF-572](results.md#gf-572) | Elementary explicit bound for the tail cost, uniform in the right endpoint. |
+| [`Phase71Blocks.rows_bound`](../NormalityChecker/Phase71Blocks.lean#L517) | Appendix C with m = 2 and ℓ = i + 8. |
+| [`Phase71Blocks.rows_count`](../NormalityChecker/Phase71Blocks.lean#L540) [GF-572](results.md#gf-572) |  |
+| [`Phase71Blocks.pell_of_growth`](../NormalityChecker/Phase71Blocks.lean#L547) [GF-572](results.md#gf-572) | Conditional fixed-number consequence. |
+| [`Phase71Blocks.pell_of_drops`](../NormalityChecker/Phase71Blocks.lean#L553) [GF-572](results.md#gf-572) | Alternative sufficient condition, using the actual interval cost only. |
+| [`Phase71Blocks.pell_of_margin`](../NormalityChecker/Phase71Blocks.lean#L564) [GF-572](results.md#gf-572) | Any fixed positive margin suffices on arbitrarily late rows. |
+
+### Phase71Pell
+
+[`NormalityChecker/Phase71Pell.lean`](../NormalityChecker/Phase71Pell.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase71Pell.eps_cases`](../NormalityChecker/Phase71Pell.lean#L60) |  |
+| [`Phase71Pell.eps_sq`](../NormalityChecker/Phase71Pell.lean#L62) |  |
+| [`Phase71Pell.bigA_sq`](../NormalityChecker/Phase71Pell.lean#L66) | `A² = 8P² + 1`. |
+| [`Phase71Pell.bigA_coprime`](../NormalityChecker/Phase71Pell.lean#L74) | `gcd(A, P) = 1`. |
+| [`Phase71Pell.bigA_ge`](../NormalityChecker/Phase71Pell.lean#L80) |  |
+| [`Phase71Pell.res_modEq`](../NormalityChecker/Phase71Pell.lean#L87) | Integer-only form of the residue: `tA ≡ 2ap − εt (mod P)` with `a = tp mod q`. |
+| [`Phase71Pell.res_modEq_q`](../NormalityChecker/Phase71Pell.lean#L98) | CRT component: `tA ≡ εt (mod q)`. |
+| [`Phase71Pell.res_modEq_p`](../NormalityChecker/Phase71Pell.lean#L105) | CRT component: `tA ≡ −εt (mod p)`. |
+| [`Phase71Pell.key_real`](../NormalityChecker/Phase71Pell.lean#L115) | Pure real core: if `a² = 8P² + 1`, `P ≤ a` and `0 < t ≤ P`, then `3ta − 1 < 3P · t · 2s < 3ta` for `s = √2`. |
+| [`Phase71Pell.floor_reader`](../NormalityChecker/Phase71Pell.lean#L134) | Floor reader: if `3M − 1 < 3Py < 3M` and `P ∤ 3(M mod P)`, then `⌊3{y}⌋ = ⌊3(M mod P)/P⌋`. |
+| [`Phase71Pell.key_bounds`](../NormalityChecker/Phase71Pell.lean#L175) | The two-sided bound `3tA − 1 < 3P · 2t√2 < 3tA` for genuine integers. |
+| [`Phase71Pell.not_dvd_res`](../NormalityChecker/Phase71Pell.lean#L189) | The boundary hypothesis `P ∤ 3t` transfers to the residue: `P ∤ 3r`. |
+| [`Phase71Pell.fract_reader_res`](../NormalityChecker/Phase71Pell.lean#L201) | **Exact reader, residue form.** If `P ∤ 3r` then `⌊3{2t√2}⌋ = ⌊3r/P⌋`. |
+| [`Phase71Pell.fract_reader`](../NormalityChecker/Phase71Pell.lean#L216) | **Exact reader.** For `p² − 2q² = ±1`, `t ≤ pq` and `pq ∤ 3t`: `⌊3{2t√2}⌋ = ⌊3 (tA mod pq) / pq⌋`. |
+| [`Phase71Pell.trit_eq_fract`](../NormalityChecker/Phase71Pell.lean#L220) |  |
+| [`Phase71Pell.trit_reader`](../NormalityChecker/Phase71Pell.lean#L226) | **Exact trit equality** at `t = 3^j`: if `3^j ≤ pq` and `pq ∤ 3^{j+1}`, the actual trit `d_{j+1}(2√2)` equals `⌊3 (3^j A mod pq) / pq⌋`. |
+| [`Phase71Pell.not_dvd_of_mid`](../NormalityChecker/Phase71Pell.lean#L235) |  |
+| [`Phase71Pell.reader_eq_one`](../NormalityChecker/Phase71Pell.lean#L244) |  |
+| [`Phase71Pell.trit_one_of_mid`](../NormalityChecker/Phase71Pell.lean#L250) | **Middle third, no boundary hypothesis.** `P < 3r < 2P` forces the trit `1`. |
+| [`Phase71Pell.trit_one_iff_mid`](../NormalityChecker/Phase71Pell.lean#L257) | Under the boundary hypothesis the middle-third test is exact. |
+| [`Phase71Pell.fract_tA`](../NormalityChecker/Phase71Pell.lean#L282) | `{tA/P} = r/P`. |
+| [`Phase71Pell.phase_identity`](../NormalityChecker/Phase71Pell.lean#L288) | The exact identity `tA/P = 2tp/q − εt/P`, written with `a = {tp/q}`. |
+| [`Phase71Pell.phase_eq`](../NormalityChecker/Phase71Pell.lean#L300) | **Phase form.** `{2a − ετ} = r/P` where `a = {tp/q}` and `τ = t/(pq)`. |
+| [`Phase71Pell.mid_iff_real`](../NormalityChecker/Phase71Pell.lean#L305) |  |
+| [`Phase71Pell.trit_one_iff_phase`](../NormalityChecker/Phase71Pell.lean#L323) | **Exact trit equality, phase form.** Under the boundary hypothesis, `d_{j+1}(2√2) = 1 ↔ {2a − ετ} ∈ (1/3, 2/3)` with `a = {3^j p/q}` and `τ = 3^j/(pq)`. |
+| [`Phase71Pell.fold_core`](../NormalityChecker/Phase71Pell.lean#L335) | Real core of the folded condition: for `σ = ±1`, `\|e\| + \|τ − 1/2\| < 1/6` puts `n + e − στ` strictly inside the middle third modulo one. |
+| [`Phase71Pell.mid_of_fold`](../NormalityChecker/Phase71Pell.lean#L359) | **Folded implication.** With `a = {tp/q}` and `τ = t/(pq)`, `‖2a‖ + \|τ − 1/2\| < 1/6` gives `P < 3r < 2P`, for either norm sign. |
+| [`Phase71Pell.trit_one_of_fold`](../NormalityChecker/Phase71Pell.lean#L375) | The folded condition forces the trit `1` (no boundary hypothesis needed). |
+| [`Phase71Pell.fold_of_wide`](../NormalityChecker/Phase71Pell.lean#L381) | The second event implies the folded one: `‖2a‖ ≤ 2‖a‖`. |
+| [`Phase71Pell.wide_of_rect`](../NormalityChecker/Phase71Pell.lean#L393) | The rectangle implies the second event. |
+| [`Phase71Pell.floor_three_pow_mul`](../NormalityChecker/Phase71Pell.lean#L400) |  |
+| [`Phase71Pell.trit_eq_sqrt`](../NormalityChecker/Phase71Pell.lean#L411) | The actual trit by integer square roots: `d_{j+1}(2√2) = ⌊√(8·9^{j+1})⌋ − 3⌊√(8·9^j)⌋`. |
+| [`Phase71Pell.trit_eq_sqrt_mod`](../NormalityChecker/Phase71Pell.lean#L417) | `d_{j+1}(2√2) = ⌊√(8·(3^{j+1})²)⌋ mod 3` (the `isqrt` reader of the handoff script). |
+| [`Phase71Pell.pp_zero`](../NormalityChecker/Phase71Pell.lean#L444) |  |
+| [`Phase71Pell.qq_zero`](../NormalityChecker/Phase71Pell.lean#L445) |  |
+| [`Phase71Pell.pp_succ`](../NormalityChecker/Phase71Pell.lean#L446) |  |
+| [`Phase71Pell.qq_succ`](../NormalityChecker/Phase71Pell.lean#L447) |  |
+| [`Phase71Pell.pell_norm`](../NormalityChecker/Phase71Pell.lean#L450) | `p_ℓ² − 2q_ℓ² = (−1)^ℓ`. |
+| [`Phase71Pell.pell_isNorm`](../NormalityChecker/Phase71Pell.lean#L458) |  |
+| [`Phase71Pell.eps_pell`](../NormalityChecker/Phase71Pell.lean#L465) |  |
+| [`Phase71Pell.pell_real`](../NormalityChecker/Phase71Pell.lean#L468) | The rows are the genuine powers: `p_ℓ + q_ℓ√2 = (1 + √2)^ℓ`. |
+| [`Phase71Pell.pell_add`](../NormalityChecker/Phase71Pell.lean#L478) | Addition formula. |
+| [`Phase71Pell.pell_double`](../NormalityChecker/Phase71Pell.lean#L487) | The doubled index: `A = p_{2ℓ}` and `2P = q_{2ℓ}`. |
+| [`Phase71Pell.pp_eq_qq_add`](../NormalityChecker/Phase71Pell.lean#L493) | `p_{ℓ+1} = q_{ℓ+1} + q_ℓ`. |
+| [`Phase71Pell.one_le_pp`](../NormalityChecker/Phase71Pell.lean#L496) |  |
+| [`Phase71Pell.one_le_qq`](../NormalityChecker/Phase71Pell.lean#L501) |  |
+| [`Phase71Pell.bounds_two`](../NormalityChecker/Phase71Pell.lean#L507) |  |
+| [`Phase71Pell.PP_pos`](../NormalityChecker/Phase71Pell.lean#L514) |  |
+| [`Phase71Pell.PP_succ_gt`](../NormalityChecker/Phase71Pell.lean#L518) | `P_{ℓ+1} > 3 P_ℓ`. |
+| [`Phase71Pell.tt_le`](../NormalityChecker/Phase71Pell.lean#L524) |  |
+| [`Phase71Pell.PP_lt_three_tt`](../NormalityChecker/Phase71Pell.lean#L527) |  |
+| [`Phase71Pell.jj_succ`](../NormalityChecker/Phase71Pell.lean#L534) | The cuts increase strictly: `j_ℓ + 1 ≤ j_{ℓ+1}` for `ℓ ≥ 1`. |
+| [`Phase71Pell.jj_ge`](../NormalityChecker/Phase71Pell.lean#L542) |  |
+| [`Phase71Pell.not_dvd_pow_three`](../NormalityChecker/Phase71Pell.lean#L550) | A product of two coprime-by-norm factors, both at least two, is never a power of three. |
+| [`Phase71Pell.pell_not_dvd`](../NormalityChecker/Phase71Pell.lean#L577) | **Boundary hypothesis discharged** on every row `ℓ ≥ 2`. |
+| [`Phase71Pell.wide_of_rect_row`](../NormalityChecker/Phase71Pell.lean#L602) |  |
+| [`Phase71Pell.fold_of_wide_row`](../NormalityChecker/Phase71Pell.lean#L603) |  |
+| [`Phase71Pell.mid_of_fold_row`](../NormalityChecker/Phase71Pell.lean#L605) |  |
+| [`Phase71Pell.pell_trit_reader`](../NormalityChecker/Phase71Pell.lean#L610) [GF-571](results.md#gf-571) | **Exact trit equality on the actual rows.** For `ℓ ≥ 2`, `d_{j_ℓ+1}(2√2) = ⌊3 r_ℓ / P_ℓ⌋`. |
+| [`Phase71Pell.pell_trit_one_iff_mid`](../NormalityChecker/Phase71Pell.lean#L615) [GF-571](results.md#gf-571) | For `ℓ ≥ 2`: `d_{j_ℓ+1}(2√2) = 1 ↔ P_ℓ < 3 r_ℓ < 2 P_ℓ`. |
+| [`Phase71Pell.pell_trit_one_iff_phase`](../NormalityChecker/Phase71Pell.lean#L620) | For `ℓ ≥ 2`: `d_{j_ℓ+1}(2√2) = 1 ↔ {2a_ℓ − (−1)^ℓ τ_ℓ} ∈ (1/3, 2/3)`. |
+| [`Phase71Pell.pell_sqrt_reader`](../NormalityChecker/Phase71Pell.lean#L632) [GF-571](results.md#gf-571) | Integer-only exact reader on the rows: `⌊√(8(3t_ℓ)²)⌋ mod 3 = ⌊3 r_ℓ / P_ℓ⌋` for `ℓ ≥ 2`. |
+| [`Phase71Pell.pell_trit_one_of_mid`](../NormalityChecker/Phase71Pell.lean#L641) | On any row `ℓ ≥ 1` the exact middle-third event forces the trit `1`. |
+| [`Phase71Pell.pell_trit_one_of_fold`](../NormalityChecker/Phase71Pell.lean#L647) [GF-571](results.md#gf-571) | **Folded implication on the actual rows** (`ℓ ≥ 1`). |
+| [`Phase71Pell.jj_one`](../NormalityChecker/Phase71Pell.lean#L653) |  |
+| [`Phase71Pell.jj_two`](../NormalityChecker/Phase71Pell.lean#L658) |  |
+| [`Phase71Pell.row_one_exception`](../NormalityChecker/Phase71Pell.lean#L665) [GF-571](results.md#gf-571) | At `ℓ = 1` the rational reader gives `0` while the true trit is `2`; both differ from `1`. |
+| [`Phase71Pell.row_two_witness`](../NormalityChecker/Phase71Pell.lean#L679) | Non-vacuity: row `ℓ = 2` (`p = 3`, `q = 2`, `t = 3`) satisfies the folded event and the middle-third event, and `d_2(2√2) = 1`. |
+| [`Phase71Pell.C_mono`](../NormalityChecker/Phase71Pell.lean#L704) |  |
+| [`Phase71Pell.C_succ_of`](../NormalityChecker/Phase71Pell.lean#L708) |  |
+| [`Phase71Pell.recurrent_iff_unbounded`](../NormalityChecker/Phase71Pell.lean#L715) | Recurrence of a digit is unboundedness of its count. |
+| [`Phase71Pell.outer_recurrence_of_middle`](../NormalityChecker/Phase71Pell.lean#L745) | **Transfer (GF-569, `trit_one_double_count`).** Recurrence of the middle trit of `2√2` gives recurrence of both outer trits `0` and `2` of `√2`. |
+| [`Phase71Pell.recurrence_of_rows`](../NormalityChecker/Phase71Pell.lean#L765) | Row events at unboundedly many rows give arbitrarily late middle trits of `2√2`. |
+| [`Phase71Pell.recurrence_of_mid`](../NormalityChecker/Phase71Pell.lean#L779) | **Recurrence corollary, exact event.** If the exact middle-third event holds on unboundedly many Pell rows, then `2√2` has a trit `1` arbitrarily far out, and… |
+| [`Phase71Pell.recurrence_of_fold`](../NormalityChecker/Phase71Pell.lean#L787) [GF-571](results.md#gf-571) | **Recurrence corollary, folded event.** |
+| [`Phase71Pell.recurrence_of_rect`](../NormalityChecker/Phase71Pell.lean#L796) [GF-571](results.md#gf-571) | **Recurrence corollary, rectangle event.** |
+
+### Phase72Mixture
+
+[`NormalityChecker/Phase72Mixture.lean`](../NormalityChecker/Phase72Mixture.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase72Mixture.halfL1_add_le`](../NormalityChecker/Phase72Mixture.lean#L51) |  |
+| [`Phase72Mixture.halfL1_scale`](../NormalityChecker/Phase72Mixture.lean#L57) |  |
+| [`Phase72Mixture.event_le_halfL1`](../NormalityChecker/Phase72Mixture.lean#L62) | Every event tests a zero-total vector with loss at most its half-L¹ norm. |
+| [`Phase72Mixture.halfL1_eq_event`](../NormalityChecker/Phase72Mixture.lean#L74) | If the signs are known, one event computes the full norm. |
+| [`Phase72Mixture.sum_centered`](../NormalityChecker/Phase72Mixture.lean#L101) |  |
+| [`Phase72Mixture.sum_shiftAvg`](../NormalityChecker/Phase72Mixture.lean#L108) |  |
+| [`Phase72Mixture.centered_conv`](../NormalityChecker/Phase72Mixture.lean#L124) |  |
+| [`Phase72Mixture.abs_shiftAvg_le`](../NormalityChecker/Phase72Mixture.lean#L130) |  |
+| [`Phase72Mixture.halfL1_shiftAvg_le`](../NormalityChecker/Phase72Mixture.lean#L136) |  |
+| [`Phase72Mixture.tv_conv_le`](../NormalityChecker/Phase72Mixture.lean#L142) [CC-67](results.md#cc-67) |  |
+| [`Phase72Mixture.shiftAvg_le`](../NormalityChecker/Phase72Mixture.lean#L148) | Supremum contraction in pointwise form, applicable to masses or centered errors. |
+| [`Phase72Mixture.abs_centered_conv_le`](../NormalityChecker/Phase72Mixture.lean#L155) |  |
+| [`Phase72Mixture.kept_nonneg`](../NormalityChecker/Phase72Mixture.lean#L164) |  |
+| [`Phase72Mixture.sum_kept`](../NormalityChecker/Phase72Mixture.lean#L167) |  |
+| [`Phase72Mixture.sum_partialError`](../NormalityChecker/Phase72Mixture.lean#L174) |  |
+| [`Phase72Mixture.centered_mixture`](../NormalityChecker/Phase72Mixture.lean#L188) |  |
+| [`Phase72Mixture.tv_mixture_le`](../NormalityChecker/Phase72Mixture.lean#L200) [CC-67](results.md#cc-67) | Jointly evaluate the zero- and one-arrival errors. |
+| [`Phase72Mixture.partial_le_tv_mixture_add`](../NormalityChecker/Phase72Mixture.lean#L209) [CC-67](results.md#cc-67) | The symmetric estimate bounds the error of the same partial sweep from below. |
+| [`Phase72Mixture.mixture_mass_le`](../NormalityChecker/Phase72Mixture.lean#L227) | Pointwise cap, useful when testing the signs of a centered sweep. |
+| [`Phase72Mixture.event_lower`](../NormalityChecker/Phase72Mixture.lean#L234) [CC-67](results.md#cc-67) | An event lower bound using only the retained, uncentered mass. |
+| [`Phase72Mixture.jumpError_eq`](../NormalityChecker/Phase72Mixture.lean#L247) |  |
+| [`Phase72Mixture.halfL1_jumpError_le`](../NormalityChecker/Phase72Mixture.lean#L251) |  |
+| [`Phase72Mixture.tv_mixture_le_submass`](../NormalityChecker/Phase72Mixture.lean#L270) [CC-67](results.md#cc-67) | Sweep only certified first-jump submasses a. |
+| [`Phase72Mixture.event_lower_submass`](../NormalityChecker/Phase72Mixture.lean#L305) | The same lower masses may be used directly in the event bound. |
+| [`Phase72Mixture.shiftAvg_atoms`](../NormalityChecker/Phase72Mixture.lean#L326) |  |
+| [`Phase72Mixture.box_partial_eq`](../NormalityChecker/Phase72Mixture.lean#L351) | When the no-jump contribution covers the reference on A and the entire one-jump contribution is small enough off A, no sorting of endpoints is needed. |
+| [`Phase72Mixture.gridNorm_eq`](../NormalityChecker/Phase72Mixture.lean#L384) |  |
+| [`Phase72Mixture.gridNorm_segments`](../NormalityChecker/Phase72Mixture.lean#L398) [CC-67](results.md#cc-67) | Group equal-height cells by any finite segment labels. |
+| [`Phase72Mixture.gridNorm_positive`](../NormalityChecker/Phase72Mixture.lean#L412) | With reference equal to the total mass, positive excess alone gives the same answer. |
+| [`Phase72Mixture.gridNorm_mass`](../NormalityChecker/Phase72Mixture.lean#L437) |  |
+| [`Phase72Mixture.grid_conv_height`](../NormalityChecker/Phase72Mixture.lean#L442) | In density units, convolution translates the height table cyclically. |
+| [`Phase72Mixture.grid_mixture_le`](../NormalityChecker/Phase72Mixture.lean#L449) [CC-67](results.md#cc-67) | A cyclic step-function bound in the units of a cell sweep. |
+| [`Phase72Mixture.grid_event_lower`](../NormalityChecker/Phase72Mixture.lean#L455) |  |
+
+### Phase72Parity
+
+[`NormalityChecker/Phase72Parity.lean`](../NormalityChecker/Phase72Parity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase72Parity.parity_eq`](../NormalityChecker/Phase72Parity.lean#L28) |  |
+| [`Phase72Parity.parity_odd_iff`](../NormalityChecker/Phase72Parity.lean#L43) |  |
+| [`Phase72Parity.parity_even_iff`](../NormalityChecker/Phase72Parity.lean#L52) |  |
+| [`Phase72Parity.odd_of_two`](../NormalityChecker/Phase72Parity.lean#L56) |  |
+| [`Phase72Parity.even_of_zero`](../NormalityChecker/Phase72Parity.lean#L59) |  |
+| [`Phase72Parity.frac_ne_half`](../NormalityChecker/Phase72Parity.lean#L62) |  |
+| [`Phase72Parity.no_positive_tail`](../NormalityChecker/Phase72Parity.lean#L72) | A bounded excess over the midpoint cannot keep growing by a factor of three. |
+| [`Phase72Parity.two_of_odd`](../NormalityChecker/Phase72Parity.lean#L86) | An odd floor of an irrational number doubled forces a 2 somewhere in the tail. |
+| [`Phase72Parity.zero_of_even`](../NormalityChecker/Phase72Parity.lean#L99) | An even floor forces a 0 somewhere in the tail, including for rational inputs. |
+| [`Phase72Parity.odd_iff_two`](../NormalityChecker/Phase72Parity.lean#L111) |  |
+| [`Phase72Parity.even_iff_zero`](../NormalityChecker/Phase72Parity.lean#L120) |  |
+| [`Phase72Parity.floor_step`](../NormalityChecker/Phase72Parity.lean#L129) |  |
+| [`Phase72Parity.flip_iff`](../NormalityChecker/Phase72Parity.lean#L134) |  |
+| [`Phase72Parity.middle_of_both`](../NormalityChecker/Phase72Parity.lean#L139) |  |
+| [`Phase72Parity.middle_iff_outer`](../NormalityChecker/Phase72Parity.lean#L154) [GF-576](results.md#gf-576) | The reverse direction is the Phase 71 count transfer from GF-569. |
+| [`Phase72Parity.floor_window`](../NormalityChecker/Phase72Parity.lean#L164) | A distance of less than one unit in the numerator cannot change the floor when the rational numerator has nonzero residue. |
+| [`Phase72Parity.no_boundary`](../NormalityChecker/Phase72Parity.lean#L184) | Nondivisibility at every ternary cut, including the next trit. |
+| [`Phase72Parity.earlier_trit`](../NormalityChecker/Phase72Parity.lean#L188) [GF-576](results.md#gf-576) |  |
+| [`Phase72Parity.earlier_floor`](../NormalityChecker/Phase72Parity.lean#L195) [GF-576](results.md#gf-576) | At every earlier cut the ordinary doubled floor is exactly the integer part of the scaled rational, and the residue lies strictly between 0 and 1. |
+| [`Phase72Parity.jj_from_three`](../NormalityChecker/Phase72Parity.lean#L222) | Offset three is available from row three on. |
+| [`Phase72Parity.entry_rows`](../NormalityChecker/Phase72Parity.lean#L227) |  |
+| [`Phase72Parity.cut_ge`](../NormalityChecker/Phase72Parity.lean#L238) |  |
+| [`Phase72Parity.scale_bound`](../NormalityChecker/Phase72Parity.lean#L243) |  |
+| [`Phase72Parity.phase_eq_fract`](../NormalityChecker/Phase72Parity.lean#L251) |  |
+| [`Phase72Parity.earlier_phase`](../NormalityChecker/Phase72Parity.lean#L259) | The integer lift is even after multiplication by two. |
+| [`Phase72Parity.sin_near_half_turn`](../NormalityChecker/Phase72Parity.lean#L284) |  |
+| [`Phase72Parity.sin_pi_div_27_lt`](../NormalityChecker/Phase72Parity.lean#L293) |  |
+| [`Phase72Parity.signed_sine`](../NormalityChecker/Phase72Parity.lean#L299) | The sign on the left comes from the doubled floor, not the Pell norm. |
+| [`Phase72Parity.signed_quadratic_iff`](../NormalityChecker/Phase72Parity.lean#L318) | Factorization of the quadratic majorant in the signed sine. |
+| [`Phase72Parity.row_bound`](../NormalityChecker/Phase72Parity.lean#L337) |  |
+| [`Phase72Parity.im_one`](../NormalityChecker/Phase72Parity.lean#L352) |  |
+| [`Phase72Parity.re_two`](../NormalityChecker/Phase72Parity.lean#L357) |  |
+| [`Phase72Parity.moment_linear`](../NormalityChecker/Phase72Parity.lean#L362) |  |
+| [`Phase72Parity.common_sign_bound`](../NormalityChecker/Phase72Parity.lean#L371) | If all sampled floors have the same sign `σ = (-1)^F`, the corresponding linear functional of the two moments is at least three. |
+| [`Phase72Parity.odd_of_plus`](../NormalityChecker/Phase72Parity.lean#L385) | The plus sign excludes a uniformly even set of doubled floors. |
+| [`Phase72Parity.even_of_minus`](../NormalityChecker/Phase72Parity.lean#L395) | The minus sign excludes a uniformly odd set of doubled floors. |
+| [`Phase72Parity.Late.mono`](../NormalityChecker/Phase72Parity.lean#L408) |  |
+| [`Phase72Parity.late_iff_single`](../NormalityChecker/Phase72Parity.lean#L416) [GF-576](results.md#gf-576) | For the dispatch quantifiers there is no minimum length. |
+| [`Phase72Parity.late_parity`](../NormalityChecker/Phase72Parity.lean#L439) |  |
+| [`Phase72Parity.two_of_plus`](../NormalityChecker/Phase72Parity.lean#L451) [GF-576](results.md#gf-576) | A1 with the plus sign alone gives infinitely many 2s in ternary √2. |
+| [`Phase72Parity.zero_of_minus`](../NormalityChecker/Phase72Parity.lean#L457) [GF-576](results.md#gf-576) | A1 with the minus sign alone gives infinitely many 0s in ternary √2. |
+| [`Phase72Parity.middle_of_separate`](../NormalityChecker/Phase72Parity.lean#L463) [GF-576](results.md#gf-576) | Two possibly different families suffice for the middle digit of 2√2. |
+| [`Phase72Parity.recurrence_of_joint`](../NormalityChecker/Phase72Parity.lean#L470) | The common absolute-value test delivers all three recurrence conclusions. |
+| [`Phase72Parity.recurrence_of_small_moments`](../NormalityChecker/Phase72Parity.lean#L481) | The two uniform norm bounds at the stated threshold imply the joint test. |
+| [`Phase72Parity.row_four`](../NormalityChecker/Phase72Parity.lean#L496) [GF-576](results.md#gf-576) | Row four has phase 1/4. |
+| [`Phase72Parity.row_six`](../NormalityChecker/Phase72Parity.lean#L516) [GF-576](results.md#gf-576) | Row six passes the plus test, but the immediate next digit of √2 is 1. |
+
+### Phase72Sine
+
+[`NormalityChecker/Phase72Sine.lean`](../NormalityChecker/Phase72Sine.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase72Sine.r_sq`](../NormalityChecker/Phase72Sine.lean#L48) |  |
+| [`Phase72Sine.r_pos`](../NormalityChecker/Phase72Sine.lean#L51) |  |
+| [`Phase72Sine.r_eq_inv`](../NormalityChecker/Phase72Sine.lean#L53) |  |
+| [`Phase72Sine.K_pos`](../NormalityChecker/Phase72Sine.lean#L62) |  |
+| [`Phase72Sine.cubic_identity`](../NormalityChecker/Phase72Sine.lean#L68) | Triple-angle summation identity: for `w_{j+1} = 3 w_j - 4 w_j^3`, `Σ w_j (w_j - 1/√2)^2 = Σ w_j + (w_u - w_v)/4 - √2 Σ w_j^2`. |
+| [`Phase72Sine.potential_telescope`](../NormalityChecker/Phase72Sine.lean#L82) | Telescoping of a potential with `3 P_j ≤ c_j + P_{j+1}`. |
+| [`Phase72Sine.core_bound`](../NormalityChecker/Phase72Sine.lean#L93) | The abstract signed estimate with exact endpoint losses. |
+| [`Phase72Sine.Cnt_range`](../NormalityChecker/Phase72Sine.lean#L157) |  |
+| [`Phase72Sine.Cnt_cast`](../NormalityChecker/Phase72Sine.lean#L162) |  |
+| [`Phase72Sine.sn_eq_frac`](../NormalityChecker/Phase72Sine.lean#L167) |  |
+| [`Phase72Sine.sn_succ`](../NormalityChecker/Phase72Sine.lean#L175) |  |
+| [`Phase72Sine.sn_ge`](../NormalityChecker/Phase72Sine.lean#L180) |  |
+| [`Phase72Sine.sn_le`](../NormalityChecker/Phase72Sine.lean#L181) |  |
+| [`Phase72Sine.E_eq`](../NormalityChecker/Phase72Sine.lean#L183) |  |
+| [`Phase72Sine.E_div_sqrt`](../NormalityChecker/Phase72Sine.lean#L191) |  |
+| [`Phase72Sine.E_nonneg`](../NormalityChecker/Phase72Sine.lean#L195) |  |
+| [`Phase72Sine.P2_nonneg`](../NormalityChecker/Phase72Sine.lean#L198) |  |
+| [`Phase72Sine.P0_nonneg`](../NormalityChecker/Phase72Sine.lean#L199) |  |
+| [`Phase72Sine.P2_le_half`](../NormalityChecker/Phase72Sine.lean#L201) |  |
+| [`Phase72Sine.P0_le_half`](../NormalityChecker/Phase72Sine.lean#L206) |  |
+| [`Phase72Sine.neg_sn_le`](../NormalityChecker/Phase72Sine.lean#L212) | Lipschitz charge for `d = 2`: `-s_j ≤ 2π max(t_j - 1/2, 0)`. |
+| [`Phase72Sine.sn_le_P0`](../NormalityChecker/Phase72Sine.lean#L232) | Lipschitz charge for `d = 0`: `s_j ≤ 2π max(1/2 - t_j, 0)`. |
+| [`Phase72Sine.max_step`](../NormalityChecker/Phase72Sine.lean#L253) |  |
+| [`Phase72Sine.P2_step`](../NormalityChecker/Phase72Sine.lean#L260) | One-step potential inequality for `d = 2`: `3 P2_j ≤ [d_{j+1} = 2] + P2_{j+1}`. |
+| [`Phase72Sine.P0_step`](../NormalityChecker/Phase72Sine.lean#L273) | One-step potential inequality for `d = 0`: `3 P0_j ≤ [d_{j+1} = 0] + P0_{j+1}`. |
+| [`Phase72Sine.sine_block_two_endpoint`](../NormalityChecker/Phase72Sine.lean#L288) [GF-577](results.md#gf-577) | (B) for `d = 2` (`σ = +1`) with exact endpoint loss `P2 v - P2 u`. |
+| [`Phase72Sine.sine_block_zero_endpoint`](../NormalityChecker/Phase72Sine.lean#L297) [GF-577](results.md#gf-577) | (B) for `d = 0` (`σ = -1`) with exact endpoint loss `P0 v - P0 u`. |
+| [`Phase72Sine.sine_block_two`](../NormalityChecker/Phase72Sine.lean#L309) |  |
+| [`Phase72Sine.sine_block_zero`](../NormalityChecker/Phase72Sine.lean#L318) |  |
+| [`Phase72Sine.sine_block`](../NormalityChecker/Phase72Sine.lean#L329) [GF-577](results.md#gf-577) | **(B)**, uniform in the sign: for `d ∈ {0, 2}` and `σ = d - 1`, `E_I/√2 - σ S_I - σ (s_u - s_v)/4 ≤ π (1 + 1/√2)^2 (C_d(I) + 1/2)`. |
+| [`Phase72Sine.Cnt_le_of_absent`](../NormalityChecker/Phase72Sine.lean#L343) |  |
+| [`Phase72Sine.recurs_of_unbounded`](../NormalityChecker/Phase72Sine.lean#L357) [GF-577](results.md#gf-577) | If the signed deficit `E_N/√2 - σ S_N` on `[0, N)` is unbounded above, the digit `d` occurs in infinitely many positions. |
+| [`Phase72Sine.recurs_of_ratio`](../NormalityChecker/Phase72Sine.lean#L381) | Relative form: if `E_N → ∞` and `σ S_N ≤ (1/√2 - ε) E_N` for infinitely many `N`, then `d` recurs. |
+| [`Phase72Sine.both_recur_of_ratio`](../NormalityChecker/Phase72Sine.lean#L402) | Both outer trits recur when `\|S_N\| ≤ (1/√2 - ε) E_N` along a cofinal set and `E_N → ∞`. |
+| [`Phase72Sine.abs_ed_le`](../NormalityChecker/Phase72Sine.lean#L426) |  |
+| [`Phase72Sine.one_sub_cos_ge`](../NormalityChecker/Phase72Sine.lean#L428) |  |
+| [`Phase72Sine.E_term_eq`](../NormalityChecker/Phase72Sine.lean#L447) |  |
+| [`Phase72Sine.E_term_ge`](../NormalityChecker/Phase72Sine.lean#L454) |  |
+| [`Phase72Sine.ed_succ`](../NormalityChecker/Phase72Sine.lean#L457) |  |
+| [`Phase72Sine.ed_eq_zero_of_small`](../NormalityChecker/Phase72Sine.lean#L469) |  |
+| [`Phase72Sine.E_mono`](../NormalityChecker/Phase72Sine.lean#L485) |  |
+| [`Phase72Sine.E_split`](../NormalityChecker/Phase72Sine.lean#L492) |  |
+| [`Phase72Sine.eventually_small_of_bounded`](../NormalityChecker/Phase72Sine.lean#L503) |  |
+| [`Phase72Sine.E_tendsto_of_irrational`](../NormalityChecker/Phase72Sine.lean#L527) [GF-577](results.md#gf-577) | For irrational `x`, `E_N = Σ_{j<N} (1 - cos(4π 3^j x)) → ∞`. |
+| [`Phase72Sine.recurs_of_ratio_irrational`](../NormalityChecker/Phase72Sine.lean#L545) [GF-577](results.md#gf-577) | Relative criterion for irrational `x`, with no growth hypothesis. |
+| [`Phase72Sine.both_recur_of_ratio_irrational`](../NormalityChecker/Phase72Sine.lean#L552) | Both outer trits of an irrational `x` recur if `\|S_N\| ≤ (1/√2 - ε) E_N` cofinally. |
+| [`Phase72Sine.pow3_mod8`](../NormalityChecker/Phase72Sine.lean#L559) |  |
+| [`Phase72Sine.eighth_frac`](../NormalityChecker/Phase72Sine.lean#L564) |  |
+| [`Phase72Sine.sn_eighth`](../NormalityChecker/Phase72Sine.lean#L572) |  |
+| [`Phase72Sine.trit_eighth`](../NormalityChecker/Phase72Sine.lean#L583) |  |
+| [`Phase72Sine.eighth_exact`](../NormalityChecker/Phase72Sine.lean#L594) | At `x = 1/8` the signed sine is constantly `1/√2`, no digit `2` occurs, and the left side of (B) for `d = 2` vanishes identically on every block. |
+| [`Phase72Sine.coefficient_sharp`](../NormalityChecker/Phase72Sine.lean#L610) [GF-577](results.md#gf-577) | The coefficient `1/√2` of `E` in (B) cannot be enlarged, even allowing any constant in place of `K` and any bounded endpoint cost. |
+
+### Phase73Cells
+
+[`NormalityChecker/Phase73Cells.lean`](../NormalityChecker/Phase73Cells.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.cubic_cast`](../NormalityChecker/Phase73Cells.lean#L21) |  |
+| [`Phase73Transfer.cubic_increasing`](../NormalityChecker/Phase73Cells.lean#L26) |  |
+| [`Phase73Transfer.cubic_decreasing`](../NormalityChecker/Phase73Cells.lean#L36) |  |
+| [`Phase73Transfer.pull_outer`](../NormalityChecker/Phase73Cells.lean#L45) |  |
+| [`Phase73Transfer.pull_middle`](../NormalityChecker/Phase73Cells.lean#L67) |  |
+| [`Phase73Transfer.cos_thirds`](../NormalityChecker/Phase73Cells.lean#L100) |  |
+| [`Phase73Transfer.envelope_sound`](../NormalityChecker/Phase73Cells.lean#L106) |  |
+
+### Phase73Finite
+
+[`NormalityChecker/Phase73Finite.lean`](../NormalityChecker/Phase73Finite.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.half_cell`](../NormalityChecker/Phase73Finite.lean#L23) |  |
+| [`Phase73Transfer.ev_C`](../NormalityChecker/Phase73Finite.lean#L43) |  |
+| [`Phase73Transfer.ev_X`](../NormalityChecker/Phase73Finite.lean#L45) |  |
+| [`Phase73Transfer.bernstein_sound`](../NormalityChecker/Phase73Finite.lean#L47) |  |
+| [`Phase73Transfer.ev_pP`](../NormalityChecker/Phase73Finite.lean#L64) |  |
+| [`Phase73Transfer.alt_cast`](../NormalityChecker/Phase73Finite.lean#L71) |  |
+| [`Phase73Transfer.ev_excess`](../NormalityChecker/Phase73Finite.lean#L81) |  |
+| [`Phase73Transfer.pP_degree`](../NormalityChecker/Phase73Finite.lean#L90) |  |
+| [`Phase73Transfer.excess_degree`](../NormalityChecker/Phase73Finite.lean#L94) |  |
+| [`Phase73Transfer.expansion_degree`](../NormalityChecker/Phase73Finite.lean#L104) |  |
+| [`Phase73Transfer.samples_sound`](../NormalityChecker/Phase73Finite.lean#L120) |  |
+| [`Phase73Transfer.half_sound`](../NormalityChecker/Phase73Finite.lean#L140) |  |
+| [`Phase73Transfer.finite_implies_graph`](../NormalityChecker/Phase73Finite.lean#L146) |  |
+| [`Phase73Transfer.rational_graph_bound`](../NormalityChecker/Phase73Finite.lean#L166) [GF-581](results.md#gf-581) | The implication from purely rational witnesses to (A). |
+
+### Phase73Graph
+
+[`NormalityChecker/Phase73Graph.lean`](../NormalityChecker/Phase73Graph.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.digit_eq`](../NormalityChecker/Phase73Graph.lean#L20) |  |
+| [`Phase73Transfer.Dcount_eq`](../NormalityChecker/Phase73Graph.lean#L28) |  |
+| [`Phase73Transfer.H_cos`](../NormalityChecker/Phase73Graph.lean#L45) |  |
+| [`Phase73Transfer.H_bound`](../NormalityChecker/Phase73Graph.lean#L55) |  |
+| [`Phase73Transfer.Phi_eq`](../NormalityChecker/Phase73Graph.lean#L67) |  |
+| [`Phase73Transfer.vertex_range`](../NormalityChecker/Phase73Graph.lean#L79) |  |
+| [`Phase73Transfer.digit_range`](../NormalityChecker/Phase73Graph.lean#L86) |  |
+| [`Phase73Transfer.node_range`](../NormalityChecker/Phase73Graph.lean#L93) |  |
+| [`Phase73Transfer.cell`](../NormalityChecker/Phase73Graph.lean#L99) | The six fractional trits give the actual closed-cell lookup, without a choice of expansion. |
+| [`Phase73Transfer.F_bound`](../NormalityChecker/Phase73Graph.lean#L130) |  |
+| [`Phase73Transfer.local_edge`](../NormalityChecker/Phase73Graph.lean#L140) |  |
+| [`Phase73Transfer.endpoint_cost`](../NormalityChecker/Phase73Graph.lean#L159) |  |
+| [`Phase73Transfer.all_starts`](../NormalityChecker/Phase73Graph.lean#L168) | This counts even the final two starts. |
+| [`Phase73Transfer.graph_bound`](../NormalityChecker/Phase73Graph.lean#L178) | (A), conditional solely on the cell and span inequalities. |
+
+### Phase73Recurrence
+
+[`NormalityChecker/Phase73Recurrence.lean`](../NormalityChecker/Phase73Recurrence.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.count_bounded`](../NormalityChecker/Phase73Recurrence.lean#L23) |  |
+| [`Phase73Transfer.phi_lower`](../NormalityChecker/Phase73Recurrence.lean#L32) |  |
+| [`Phase73Transfer.phi_unbounded`](../NormalityChecker/Phase73Recurrence.lean#L41) | A lower limit strictly below seven forces arbitrarily many middle trits. |
+| [`Phase73Transfer.middle_of_phi`](../NormalityChecker/Phase73Recurrence.lean#L51) |  |
+| [`Phase73Transfer.outer_of_phi_double`](../NormalityChecker/Phase73Recurrence.lean#L60) | The test at twice the root alone suffices for both outer digits. |
+| [`Phase73Transfer.scaled_radius`](../NormalityChecker/Phase73Recurrence.lean#L88) |  |
+| [`Phase73Transfer.wave_parts`](../NormalityChecker/Phase73Recurrence.lean#L96) |  |
+| [`Phase73Transfer.phi_upper`](../NormalityChecker/Phase73Recurrence.lean#L110) |  |
+| [`Phase73Transfer.finite_radius`](../NormalityChecker/Phase73Recurrence.lean#L118) |  |
+| [`Phase73Transfer.radius_obstruction`](../NormalityChecker/Phase73Recurrence.lean#L128) |  |
+| [`Phase73Transfer.middle_of_radius`](../NormalityChecker/Phase73Recurrence.lean#L141) |  |
+| [`Phase73Transfer.signed_margin`](../NormalityChecker/Phase73Recurrence.lean#L153) | A deliberately weaker factor 1/2 in place of 1/√2 already gives a linear margin at radius 1/4. |
+| [`Phase73Transfer.outer_of_radius`](../NormalityChecker/Phase73Recurrence.lean#L168) |  |
+| [`Phase73Transfer.all_of_radius`](../NormalityChecker/Phase73Recurrence.lean#L181) | (B). |
+
+### Phase73Results
+
+[`NormalityChecker/Phase73Results.lean`](../NormalityChecker/Phase73Results.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.coefficient_iff`](../NormalityChecker/Phase73Results.lean#L17) [GF-581](results.md#gf-581) | The same fixed endpoint loss works for every coefficient up to seven. |
+| [`Phase73Transfer.rational_finite_radius`](../NormalityChecker/Phase73Results.lean#L28) |  |
+| [`Phase73Transfer.rational_radius`](../NormalityChecker/Phase73Results.lean#L35) [GF-581](results.md#gf-581) |  |
+| [`Phase73Transfer.rational_scalar`](../NormalityChecker/Phase73Results.lean#L42) | No common subsequence is required in these two independent tests. |
+
+### Phase73Sharp
+
+[`NormalityChecker/Phase73Sharp.lean`](../NormalityChecker/Phase73Sharp.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.quarter_frac`](../NormalityChecker/Phase73Sharp.lean#L14) |  |
+| [`Phase73Transfer.quarter_pair`](../NormalityChecker/Phase73Sharp.lean#L31) |  |
+| [`Phase73Transfer.quarter_cos`](../NormalityChecker/Phase73Sharp.lean#L40) |  |
+| [`Phase73Transfer.quarter_counts`](../NormalityChecker/Phase73Sharp.lean#L46) |  |
+| [`Phase73Transfer.sharp`](../NormalityChecker/Phase73Sharp.lean#L65) [GF-581](results.md#gf-581) | For any fixed real endpoint allowance and the given weights, a bound at every real x and every length forces the coefficient to be at most seven. |
+
+### Phase73Transfer
+
+[`NormalityChecker/Phase73Transfer.lean`](../NormalityChecker/Phase73Transfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase73Transfer.digit_at`](../NormalityChecker/Phase73Transfer.lean#L34) |  |
+| [`Phase73Transfer.mean_floor`](../NormalityChecker/Phase73Transfer.lean#L39) | An even sum of floors gives the exact floor at the mean. |
+| [`Phase73Transfer.pair_lift`](../NormalityChecker/Phase73Transfer.lean#L51) | The even pair sum includes both the even-even and odd-odd cases. |
+| [`Phase73Transfer.good_middle`](../NormalityChecker/Phase73Transfer.lean#L62) |  |
+| [`Phase73Transfer.transfer`](../NormalityChecker/Phase73Transfer.lean#L78) [GF-580](results.md#gf-580) | Multiplication by five, including the empty and short prefixes. |
+| [`Phase73Transfer.scaled_eq`](../NormalityChecker/Phase73Transfer.lean#L93) |  |
+| [`Phase73Transfer.finite_bound`](../NormalityChecker/Phase73Transfer.lean#L99) | The exact Phase 70 bound, with the nonmiddle count replaced by D. |
+| [`Phase73Transfer.sqrt_bound`](../NormalityChecker/Phase73Transfer.lean#L114) [GF-580](results.md#gf-580) |  |
+| [`Phase73Transfer.liminf_of_sqrt`](../NormalityChecker/Phase73Transfer.lean#L131) | The extended real formulation also covers divergence to positive infinity. |
+| [`Phase73Transfer.liminf_D`](../NormalityChecker/Phase73Transfer.lean#L155) [GF-580](results.md#gf-580) |  |
+
+### Phase74Allocation
+
+[`NormalityChecker/Phase74Allocation.lean`](../NormalityChecker/Phase74Allocation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase74Allocation.phase_succ`](../NormalityChecker/Phase74Allocation.lean#L46) |  |
+| [`Phase74Allocation.trit_floor`](../NormalityChecker/Phase74Allocation.lean#L50) |  |
+| [`Phase74Allocation.rem_bounds`](../NormalityChecker/Phase74Allocation.lean#L56) |  |
+| [`Phase74Allocation.balance`](../NormalityChecker/Phase74Allocation.lean#L70) |  |
+| [`Phase74Allocation.side_cases`](../NormalityChecker/Phase74Allocation.lean#L76) |  |
+| [`Phase74Allocation.corr_cases`](../NormalityChecker/Phase74Allocation.lean#L80) |  |
+| [`Phase74Allocation.side_occupied`](../NormalityChecker/Phase74Allocation.lean#L90) |  |
+| [`Phase74Allocation.side_zero`](../NormalityChecker/Phase74Allocation.lean#L103) |  |
+| [`Phase74Allocation.side_gap`](../NormalityChecker/Phase74Allocation.lean#L109) |  |
+| [`Phase74Allocation.occupied_after`](../NormalityChecker/Phase74Allocation.lean#L118) | Irrationality rules out a final occupied place, however long the gap. |
+| [`Phase74Allocation.next_exists`](../NormalityChecker/Phase74Allocation.lean#L136) |  |
+| [`Phase74Allocation.floors`](../NormalityChecker/Phase74Allocation.lean#L146) | The same sign bit corrects the two ordinary floors. |
+| [`Phase74Allocation.local_allocation`](../NormalityChecker/Phase74Allocation.lean#L176) |  |
+| [`Phase74Allocation.allocation`](../NormalityChecker/Phase74Allocation.lean#L189) |  |
+| [`Phase74Allocation.parity_cases`](../NormalityChecker/Phase74Allocation.lean#L226) |  |
+| [`Phase74Allocation.parity_step`](../NormalityChecker/Phase74Allocation.lean#L230) |  |
+| [`Phase74Allocation.dir_cases`](../NormalityChecker/Phase74Allocation.lean#L236) |  |
+| [`Phase74Allocation.empty_step`](../NormalityChecker/Phase74Allocation.lean#L244) |  |
+| [`Phase74Allocation.occupied_step`](../NormalityChecker/Phase74Allocation.lean#L250) |  |
+| [`Phase74Allocation.window_head`](../NormalityChecker/Phase74Allocation.lean#L270) |  |
+| [`Phase74Allocation.window_last`](../NormalityChecker/Phase74Allocation.lean#L276) |  |
+| [`Phase74Allocation.plain_telescope`](../NormalityChecker/Phase74Allocation.lean#L279) |  |
+| [`Phase74Allocation.gap_sum`](../NormalityChecker/Phase74Allocation.lean#L290) |  |
+| [`Phase74Allocation.pair_sum`](../NormalityChecker/Phase74Allocation.lean#L303) | A hit gives a two-correction window, allowing any number of intervening zeros. |
+| [`Phase74Allocation.match_iff`](../NormalityChecker/Phase74Allocation.lean#L331) |  |
+| [`Phase74Allocation.internal_signs`](../NormalityChecker/Phase74Allocation.lean#L337) |  |
+| [`Phase74Allocation.internal_head`](../NormalityChecker/Phase74Allocation.lean#L356) |  |
+| [`Phase74Allocation.internal_nonneg`](../NormalityChecker/Phase74Allocation.lean#L361) |  |
+| [`Phase74Allocation.next_before`](../NormalityChecker/Phase74Allocation.lean#L365) |  |
+| [`Phase74Allocation.oriented_bound`](../NormalityChecker/Phase74Allocation.lean#L375) | The sign at the left cut absorbs one endpoint. |
+| [`Phase74Allocation.interval_bound`](../NormalityChecker/Phase74Allocation.lean#L407) |  |
+| [`Phase74Allocation.hit_occupied`](../NormalityChecker/Phase74Allocation.lean#L420) |  |
+| [`Phase74Allocation.exact_count`](../NormalityChecker/Phase74Allocation.lean#L424) |  |
+| [`Phase74Allocation.prefix_bound`](../NormalityChecker/Phase74Allocation.lean#L472) |  |
+| [`Phase74Allocation.threshold`](../NormalityChecker/Phase74Allocation.lean#L478) |  |
+| [`Phase74Allocation.after_cut_iff`](../NormalityChecker/Phase74Allocation.lean#L494) | The threshold is equivalent to a hit when one may choose the window after any prescribed cut. |
+| [`Phase74Allocation.recurrent_iff`](../NormalityChecker/Phase74Allocation.lean#L509) [GF-584](results.md#gf-584) |  |
+| [`Phase74Allocation.central_tests`](../NormalityChecker/Phase74Allocation.lean#L513) [GF-584](results.md#gf-584) | Both tests for the same central coordinate, and the test for its double. |
+| [`Phase74Allocation.avoidance`](../NormalityChecker/Phase74Allocation.lean#L522) | Exact failure mode. |
+| [`Phase74Allocation.euler_irrational`](../NormalityChecker/Phase74Allocation.lean#L574) |  |
+| [`Phase74Allocation.euler_tests`](../NormalityChecker/Phase74Allocation.lean#L593) |  |
+| [`Phase74Allocation.Pade.P_rec`](../NormalityChecker/Phase74Allocation.lean#L614) |  |
+| [`Phase74Allocation.Pade.Q_rec`](../NormalityChecker/Phase74Allocation.lean#L618) |  |
+| [`Phase74Allocation.Pade.det_next`](../NormalityChecker/Phase74Allocation.lean#L710) |  |
+| [`Phase74Allocation.Pade.err_next`](../NormalityChecker/Phase74Allocation.lean#L716) |  |
+| [`Phase74Allocation.Pade.det_cases`](../NormalityChecker/Phase74Allocation.lean#L740) |  |
+| [`Phase74Allocation.Pade.bracket`](../NormalityChecker/Phase74Allocation.lean#L743) |  |
+| [`Phase74Allocation.Pade.error_bound`](../NormalityChecker/Phase74Allocation.lean#L751) |  |
+| [`Phase74Allocation.Pade.Q_mono`](../NormalityChecker/Phase74Allocation.lean#L769) |  |
+| [`Phase74Allocation.Pade.Q_large`](../NormalityChecker/Phase74Allocation.lean#L776) |  |
+| [`Phase74Allocation.Pade.Q_period`](../NormalityChecker/Phase74Allocation.lean#L783) |  |
+| [`Phase74Allocation.Pade.Q_unit`](../NormalityChecker/Phase74Allocation.lean#L793) |  |
+| [`Phase74Allocation.Pade.Q_lower`](../NormalityChecker/Phase74Allocation.lean#L805) |  |
+| [`Phase74Allocation.Pade.Q_next`](../NormalityChecker/Phase74Allocation.lean#L810) |  |
+| [`Phase74Allocation.Pade.no_tie`](../NormalityChecker/Phase74Allocation.lean#L817) | No row numerator lies on the relevant half-integer boundary. |
+| [`Phase74Allocation.Pade.margin`](../NormalityChecker/Phase74Allocation.lean#L835) | The approximation error in twice the scaled numerator is below one unit. |
+| [`Phase74Allocation.Pade.rounding_gap`](../NormalityChecker/Phase74Allocation.lean#L849) |  |
+| [`Phase74Allocation.Pade.floor_exact`](../NormalityChecker/Phase74Allocation.lean#L863) |  |
+| [`Phase74Allocation.Pade.coupled`](../NormalityChecker/Phase74Allocation.lean#L888) | Overlap consistency uses the initialized pair on both rows. |
+| [`Phase74Allocation.Pade.row_exact`](../NormalityChecker/Phase74Allocation.lean#L901) |  |
+| [`Phase74Allocation.Pade.row_coupled`](../NormalityChecker/Phase74Allocation.lean#L912) |  |
+| [`Phase74Allocation.Pade.row_bound`](../NormalityChecker/Phase74Allocation.lean#L917) |  |
+| [`Phase74Allocation.Pade.row_iff`](../NormalityChecker/Phase74Allocation.lean#L926) [GF-584](results.md#gf-584) |  |
+| [`Phase74Allocation.Pade.euler_row_tests`](../NormalityChecker/Phase74Allocation.lean#L942) [GF-584](results.md#gf-584) | No free phases or generic denominator parameters remain in these three tests. |
+| [`Phase74Allocation.Pade.examples`](../NormalityChecker/Phase74Allocation.lean#L954) | Row 5 reaches cut 8. |
+| [`Phase74Allocation.Pade.example_transfer`](../NormalityChecker/Phase74Allocation.lean#L959) |  |
+
+### Phase74Bessel
+
+[`NormalityChecker/Phase74Bessel.lean`](../NormalityChecker/Phase74Bessel.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase74Bessel.norm_e`](../NormalityChecker/Phase74Bessel.lean#L32) |  |
+| [`Phase74Bessel.e_add`](../NormalityChecker/Phase74Bessel.lean#L37) |  |
+| [`Phase74Bessel.e_sub`](../NormalityChecker/Phase74Bessel.lean#L40) |  |
+| [`Phase74Bessel.e_int`](../NormalityChecker/Phase74Bessel.lean#L45) |  |
+| [`Phase74Bessel.vec_inner`](../NormalityChecker/Phase74Bessel.lean#L52) |  |
+| [`Phase74Bessel.vec_norm`](../NormalityChecker/Phase74Bessel.lean#L60) |  |
+| [`Phase74Bessel.orthonormal_of_cancel`](../NormalityChecker/Phase74Bessel.lean#L67) |  |
+| [`Phase74Bessel.finite_bessel`](../NormalityChecker/Phase74Bessel.lean#L83) | Finite Bessel with the shell length as denominator, even for a short subset. |
+| [`Phase74Bessel.lift_three`](../NormalityChecker/Phase74Bessel.lean#L103) | One fifth-power lift. |
+| [`Phase74Bessel.fifth_ne_one`](../NormalityChecker/Phase74Bessel.lean#L120) |  |
+| [`Phase74Bessel.e_pow`](../NormalityChecker/Phase74Bessel.lean#L133) |  |
+| [`Phase74Bessel.fifth_pow`](../NormalityChecker/Phase74Bessel.lean#L136) |  |
+| [`Phase74Bessel.block_sum`](../NormalityChecker/Phase74Bessel.lean#L139) |  |
+| [`Phase74Bessel.shift_orbit`](../NormalityChecker/Phase74Bessel.lean#L151) |  |
+| [`Phase74Bessel.shift_ratio`](../NormalityChecker/Phase74Bessel.lean#L162) |  |
+| [`Phase74Bessel.orbit_block`](../NormalityChecker/Phase74Bessel.lean#L172) |  |
+| [`Phase74Bessel.orbit_cancel`](../NormalityChecker/Phase74Bessel.lean#L184) | Complete cancellation on any shell whose length is a multiple of 4·5^(s+1). |
+| [`Phase74Bessel.cut_bound`](../NormalityChecker/Phase74Bessel.lean#L210) |  |
+| [`Phase74Bessel.normalized_digits`](../NormalityChecker/Phase74Bessel.lean#L224) | Divide by the first nonzero head residue, which is 4 after stripping 3^M. |
+| [`Phase74Bessel.digit_injective`](../NormalityChecker/Phase74Bessel.lean#L230) |  |
+| [`Phase74Bessel.cut_digit`](../NormalityChecker/Phase74Bessel.lean#L234) |  |
+| [`Phase74Bessel.head_digit`](../NormalityChecker/Phase74Bessel.lean#L245) |  |
+| [`Phase74Bessel.head_separates`](../NormalityChecker/Phase74Bessel.lean#L255) |  |
+| [`Phase74Bessel.term_shift`](../NormalityChecker/Phase74Bessel.lean#L267) |  |
+| [`Phase74Bessel.largest_difference`](../NormalityChecker/Phase74Bessel.lean#L287) |  |
+| [`Phase74Bessel.strip_frequency`](../NormalityChecker/Phase74Bessel.lean#L325) |  |
+| [`Phase74Bessel.shell_cancel`](../NormalityChecker/Phase74Bessel.lean#L339) |  |
+| [`Phase74Bessel.shell_orthonormal`](../NormalityChecker/Phase74Bessel.lean#L362) |  |
+| [`Phase74Bessel.frozen_orthonormal`](../NormalityChecker/Phase74Bessel.lean#L368) |  |
+| [`Phase74Bessel.matched_loss`](../NormalityChecker/Phase74Bessel.lean#L380) | At a prescribed mask one may choose x to match its subtraction exactly. |
+| [`Phase74Bessel.conditional_B`](../NormalityChecker/Phase74Bessel.lean#L386) | B2 conditional on any real background x, including every frozen contribution. |
+| [`Phase74Bessel.term_bound`](../NormalityChecker/Phase74Bessel.lean#L408) |  |
+| [`Phase74Bessel.summable_offered`](../NormalityChecker/Phase74Bessel.lean#L423) |  |
+| [`Phase74Bessel.loss_bound`](../NormalityChecker/Phase74Bessel.lean#L438) |  |
+| [`Phase74Bessel.measurable_loss`](../NormalityChecker/Phase74Bessel.lean#L448) |  |
+| [`Phase74Bessel.measurable_subtraction`](../NormalityChecker/Phase74Bessel.lean#L458) |  |
+| [`Phase74Bessel.uniform_add`](../NormalityChecker/Phase74Bessel.lean#L479) |  |
+| [`Phase74Bessel.law_add`](../NormalityChecker/Phase74Bessel.lean#L489) |  |
+| [`Phase74Bessel.split_subtraction`](../NormalityChecker/Phase74Bessel.lean#L501) |  |
+| [`Phase74Bessel.translated_average`](../NormalityChecker/Phase74Bessel.lean#L521) |  |
+| [`Phase74Bessel.measurable_translate`](../NormalityChecker/Phase74Bessel.lean#L535) |  |
+| [`Phase74Bessel.integral_translate`](../NormalityChecker/Phase74Bessel.lean#L541) |  |
+| [`Phase74Bessel.integrated_B`](../NormalityChecker/Phase74Bessel.lean#L549) [LS-11](results.md#ls-11) | B2 for the full infinite product, with every offered term in the convergent series. |
+| [`Phase74Bessel.window_count`](../NormalityChecker/Phase74Bessel.lean#L578) |  |
+| [`Phase74Bessel.B2`](../NormalityChecker/Phase74Bessel.lean#L595) [LS-11](results.md#ls-11) | The estimate (B), directly for a menu indexed by Fin b and a fixed schedule I. |
+
+### Phase74Blind
+
+[`NormalityChecker/Phase74Blind.lean`](../NormalityChecker/Phase74Blind.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase74Blind.p_succ`](../NormalityChecker/Phase74Blind.lean#L30) |  |
+| [`Phase74Blind.q_succ`](../NormalityChecker/Phase74Blind.lean#L31) |  |
+| [`Phase74Blind.norm`](../NormalityChecker/Phase74Blind.lean#L33) |  |
+| [`Phase74Blind.A_sq`](../NormalityChecker/Phase74Blind.lean#L41) |  |
+| [`Phase74Blind.add_formula`](../NormalityChecker/Phase74Blind.lean#L50) |  |
+| [`Phase74Blind.doubling`](../NormalityChecker/Phase74Blind.lean#L61) | The doubled row: `p_{2n} = A_n` and `q_{2n} = 2 P_n`. |
+| [`Phase74Blind.P_double_sq`](../NormalityChecker/Phase74Blind.lean#L67) | The exact square of the doubled product. |
+| [`Phase74Blind.parity`](../NormalityChecker/Phase74Blind.lean#L74) |  |
+| [`Phase74Blind.period_mod3`](../NormalityChecker/Phase74Blind.lean#L79) |  |
+| [`Phase74Blind.odd_not_three`](../NormalityChecker/Phase74Blind.lean#L84) |  |
+| [`Phase74Blind.P_odd`](../NormalityChecker/Phase74Blind.lean#L93) |  |
+| [`Phase74Blind.P_coprime_three`](../NormalityChecker/Phase74Blind.lean#L97) |  |
+| [`Phase74Blind.coprime_A_P`](../NormalityChecker/Phase74Blind.lean#L103) |  |
+| [`Phase74Blind.sqrt_eq_div`](../NormalityChecker/Phase74Blind.lean#L113) | If `A^2 = 8P^2+1`, `s ≤ A` and `P ∤ sA`, then `⌊s√8⌋ = ⌊sA/P⌋`. |
+| [`Phase74Blind.div_parity`](../NormalityChecker/Phase74Blind.lean#L176) | Floor parity from a quotient by an odd modulus. |
+| [`Phase74Blind.F_eq_sqrt`](../NormalityChecker/Phase74Blind.lean#L184) |  |
+| [`Phase74Blind.floor_parity_odd_row`](../NormalityChecker/Phase74Blind.lean#L196) [GF-582](results.md#gf-582) | **Exact floor parity on odd rows.** For odd `m` with `P_m > 1` and `3^i ≤ A_m`, the ternary floor of `2√2` has the parity of one plus the canonical residue of… |
+| [`Phase74Blind.update_range`](../NormalityChecker/Phase74Blind.lean#L224) |  |
+| [`Phase74Blind.quadratic_update`](../NormalityChecker/Phase74Blind.lean#L259) [GF-582](results.md#gf-582) | The quadratic update of canonical residues: with `R₁ = 3^c A mod P`, `3^(2c+k+3) A ≡ 3^(k+3) A R₁² (mod P)`. |
+| [`Phase74Blind.flip_window`](../NormalityChecker/Phase74Blind.lean#L277) [GF-582](results.md#gf-582) |  |
+| [`Phase74Blind.q_le_p`](../NormalityChecker/Phase74Blind.lean#L289) |  |
+| [`Phase74Blind.p_le_two_q`](../NormalityChecker/Phase74Blind.lean#L294) |  |
+| [`Phase74Blind.P_mono`](../NormalityChecker/Phase74Blind.lean#L299) |  |
+| [`Phase74Blind.P_succ_le`](../NormalityChecker/Phase74Blind.lean#L304) |  |
+| [`Phase74Blind.P_lt_A`](../NormalityChecker/Phase74Blind.lean#L311) |  |
+| [`Phase74Blind.P_ge_27`](../NormalityChecker/Phase74Blind.lean#L316) |  |
+| [`Phase74Blind.main`](../NormalityChecker/Phase74Blind.lean#L326) [GF-582](results.md#gf-582) | **Odd row and double.** For an odd row `n ≥ 3`, with Pell cuts `c = ⌊log₃ P_n⌋ - 3` and `c' = ⌊log₃ P_{2n}⌋ - 3`: the exponent update is `c' = 2c + k + 3`… |
+
+### Phase74Grid
+
+[`NormalityChecker/Phase74Grid.lean`](../NormalityChecker/Phase74Grid.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase74Grid.floor_pow_div`](../NormalityChecker/Phase74Grid.lean#L49) |  |
+| [`Phase74Grid.trit_shift`](../NormalityChecker/Phase74Grid.lean#L54) |  |
+| [`Phase74Grid.win_eq`](../NormalityChecker/Phase74Grid.lean#L58) |  |
+| [`Phase74Grid.win_nonneg`](../NormalityChecker/Phase74Grid.lean#L64) |  |
+| [`Phase74Grid.win_lt`](../NormalityChecker/Phase74Grid.lean#L67) |  |
+| [`Phase74Grid.win_digit`](../NormalityChecker/Phase74Grid.lean#L76) | The digits of the window integer are the genuine next trits. |
+| [`Phase74Grid.win_omits`](../NormalityChecker/Phase74Grid.lean#L90) |  |
+| [`Phase74Grid.small_avoid2`](../NormalityChecker/Phase74Grid.lean#L97) |  |
+| [`Phase74Grid.small_avoid0`](../NormalityChecker/Phase74Grid.lean#L99) |  |
+| [`Phase74Grid.natCast_dig`](../NormalityChecker/Phase74Grid.lean#L101) |  |
+| [`Phase74Grid.fract_lt_of_avoid2`](../NormalityChecker/Phase74Grid.lean#L104) |  |
+| [`Phase74Grid.le_fract_of_avoid0`](../NormalityChecker/Phase74Grid.lean#L121) |  |
+| [`Phase74Grid.fract_mul_fract`](../NormalityChecker/Phase74Grid.lean#L140) |  |
+| [`Phase74Grid.QX_eq`](../NormalityChecker/Phase74Grid.lean#L145) |  |
+| [`Phase74Grid.floor_Y_sub`](../NormalityChecker/Phase74Grid.lean#L150) | Any representative of `QY ≡ QX + δ (mod Q)`: floors agree modulo `Q`. |
+| [`Phase74Grid.floor_mod_self`](../NormalityChecker/Phase74Grid.lean#L160) |  |
+| [`Phase74Grid.U_eq_win_of_avoid2`](../NormalityChecker/Phase74Grid.lean#L166) | **Sign +, target 2.** If the next `m+4` trits avoid 2 then `U = w ∈ B₂`. |
+| [`Phase74Grid.V_eq_win_of_avoid0`](../NormalityChecker/Phase74Grid.lean#L185) | **Sign −, target 0.** If the next `m+4` trits avoid 0 then `V₋ = w ∈ B₀`, where `V₋ = ⌊QY - 1/2⌋ mod Q` (the reduction handles the wrap at `Q`). |
+| [`Phase74Grid.U_eq_win_or_succ`](../NormalityChecker/Phase74Grid.lean#L200) | **Wrap.** For `0 ≤ δ < 1`, `U ∈ {w, (w+1) mod Q}`. |
+| [`Phase74Grid.mem_B`](../NormalityChecker/Phase74Grid.lean#L225) |  |
+| [`Phase74Grid.card_B_le`](../NormalityChecker/Phase74Grid.lean#L228) |  |
+| [`Phase74Grid.dig_zero`](../NormalityChecker/Phase74Grid.lean#L259) |  |
+| [`Phase74Grid.dig_one`](../NormalityChecker/Phase74Grid.lean#L261) |  |
+| [`Phase74Grid.dig_pow_sub`](../NormalityChecker/Phase74Grid.lean#L271) | Digits of `3^m - c` below the top are all 2 when `1 ≤ c ≤ 3^i`. |
+| [`Phase74Grid.Bwrap_inter_nonempty`](../NormalityChecker/Phase74Grid.lean#L282) |  |
+| [`Phase74Grid.card_Bwrap_le`](../NormalityChecker/Phase74Grid.lean#L317) | At most `2^(m+1) - 1` residues are compatible with a missing digit `d`. |
+| [`Phase74Grid.exists_trit_of_U_not_mem_Bwrap`](../NormalityChecker/Phase74Grid.lean#L329) [GF-583](results.md#gf-583) | **Wrap, all three digits.** A missing digit `d` in the next `m` trits puts `U` in `B_d ∪ (B_d + 1)`; contrapositively `U` outside it exhibits `d`. |
+| [`Phase74Grid.exists_two_of_U_not_omits`](../NormalityChecker/Phase74Grid.lean#L342) [GF-583](results.md#gf-583) |  |
+| [`Phase74Grid.exists_zero_of_V_not_omits`](../NormalityChecker/Phase74Grid.lean#L350) |  |
+| [`Phase74Grid.sq_card_in_le`](../NormalityChecker/Phase74Grid.lean#L361) | Cauchy–Schwarz in counts: `(#rows in A)² ≤ #A · Σ_r c_r²`. |
+| [`Phase74Grid.frac_outside`](../NormalityChecker/Phase74Grid.lean#L385) | Fraction form: at least `1 - √(K E)` of the rows lie outside `A`, where `E = Σ_r p_r²` and `p_r` is the fraction of rows in bin `r`. |
+| [`Phase74Grid.exists_outside_of_energy`](../NormalityChecker/Phase74Grid.lean#L410) | Strict energy `K · Σ c_r² < N²` (i.e. |
+| [`Phase74Grid.exists_outside_of_bins`](../NormalityChecker/Phase74Grid.lean#L421) | More than `#A` occupied bins forces a row outside `A`. |
+| [`Phase74Grid.pell_norm`](../NormalityChecker/Phase74Grid.lean#L436) |  |
+| [`Phase74Grid.pell_eq`](../NormalityChecker/Phase74Grid.lean#L441) |  |
+| [`Phase74Grid.Row.ppos`](../NormalityChecker/Phase74Grid.lean#L473) |  |
+| [`Phase74Grid.num_identity`](../NormalityChecker/Phase74Grid.lean#L479) | The signed identity: `num/(2M) = Q·s√2 + δ`. |
+| [`Phase74Grid.disp_bounds`](../NormalityChecker/Phase74Grid.lean#L501) | `1/3 < δ < 0.484` on every selected row. |
+| [`Phase74Grid.row_Y`](../NormalityChecker/Phase74Grid.lean#L546) | The rational representative `Y = r/(2M)` with `r = num mod 2QM`, its floors, and the displacement identity `Y = Q·fract(s√2) + δ + Q k`. |
+| [`Phase74Grid.pell_two`](../NormalityChecker/Phase74Grid.lean#L589) | **Target 2 (sign +).** On a selected odd Pell row, if the integer grid value `U = ⌊(num mod 2QM)/(2M)⌋` has a digit 2, then a 2 occurs among the trits `j+1,… |
+| [`Phase74Grid.pell_zero`](../NormalityChecker/Phase74Grid.lean#L599) | **Target 0 (sign −).** If the integer grid value `V₋` has a digit 0, a 0 occurs among the trits `j+1, …, j+m+4` of `√2`. |
+| [`Phase74Grid.pell_wrap`](../NormalityChecker/Phase74Grid.lean#L609) | **Every digit, with wrap.** If `U ∉ B_d ∪ (B_d + 1 mod Q)`, then `d` occurs among the trits `j+1, …, j+m` of `√2`. |
+| [`Phase74Grid.pell_collection_two`](../NormalityChecker/Phase74Grid.lean#L620) | **Collection form.** On any finite collection of selected rows, if the `U`-grid occupies a bin outside `B₂` (e.g. |
+| [`Phase74Grid.pell_row_norm`](../NormalityChecker/Phase74Grid.lean#L629) | The Pell recursion supplies the norm hypothesis on odd rows. |
+| [`Phase74Grid.pell47`](../NormalityChecker/Phase74Grid.lean#L637) |  |
+| [`Phase74Grid.row47`](../NormalityChecker/Phase74Grid.lean#L639) [GF-583](results.md#gf-583) |  |
+| [`Phase74Grid.sqrt2_two_row47`](../NormalityChecker/Phase74Grid.lean#L645) | `U = 11 = (102)₃` at `m = 3` has a digit 2, so a genuine 2 occurs among the trits `74, …, 80` of `√2`. |
+| [`Phase74Grid.sqrt2_zero_row47`](../NormalityChecker/Phase74Grid.lean#L655) | `V₋ = 3 = (10)₃` at `m = 2` has a digit 0, so a genuine 0 occurs among the trits `74, …, 79` of `√2`. |
+
+### Phase74Pair
+
+[`NormalityChecker/Phase74Pair.lean`](../NormalityChecker/Phase74Pair.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase74Pair.Selected.large`](../NormalityChecker/Phase74Pair.lean#L34) |  |
+| [`Phase74Pair.norm`](../NormalityChecker/Phase74Pair.lean#L38) |  |
+| [`Phase74Pair.double`](../NormalityChecker/Phase74Pair.lean#L41) |  |
+| [`Phase74Pair.add_rows`](../NormalityChecker/Phase74Pair.lean#L49) |  |
+| [`Phase74Pair.period`](../NormalityChecker/Phase74Pair.lean#L56) |  |
+| [`Phase74Pair.reduce_period`](../NormalityChecker/Phase74Pair.lean#L65) |  |
+| [`Phase74Pair.residues`](../NormalityChecker/Phase74Pair.lean#L73) |  |
+| [`Phase74Pair.coprime_six`](../NormalityChecker/Phase74Pair.lean#L84) |  |
+| [`Phase74Pair.moduli`](../NormalityChecker/Phase74Pair.lean#L89) |  |
+| [`Phase74Pair.coarse`](../NormalityChecker/Phase74Pair.lean#L98) |  |
+| [`Phase74Pair.bounds`](../NormalityChecker/Phase74Pair.lean#L108) |  |
+| [`Phase74Pair.update`](../NormalityChecker/Phase74Pair.lean#L126) |  |
+| [`Phase74Pair.scales`](../NormalityChecker/Phase74Pair.lean#L137) |  |
+| [`Phase74Pair.canonical`](../NormalityChecker/Phase74Pair.lean#L155) |  |
+| [`Phase74Pair.crt_congruent`](../NormalityChecker/Phase74Pair.lean#L166) |  |
+| [`Phase74Pair.unique`](../NormalityChecker/Phase74Pair.lean#L173) |  |
+| [`Phase74Pair.square`](../NormalityChecker/Phase74Pair.lean#L176) |  |
+| [`Phase74Pair.crt_formula`](../NormalityChecker/Phase74Pair.lean#L185) | CRT reconstruction before the extra factor of three. |
+| [`Phase74Pair.triple`](../NormalityChecker/Phase74Pair.lean#L203) |  |
+| [`Phase74Pair.read_floor`](../NormalityChecker/Phase74Pair.lean#L211) |  |
+| [`Phase74Pair.first`](../NormalityChecker/Phase74Pair.lean#L228) |  |
+| [`Phase74Pair.lift_data`](../NormalityChecker/Phase74Pair.lean#L241) |  |
+| [`Phase74Pair.quotient`](../NormalityChecker/Phase74Pair.lean#L253) |  |
+| [`Phase74Pair.lift_remainder`](../NormalityChecker/Phase74Pair.lean#L263) | Restore the unique lift modulo twice the product. |
+| [`Phase74Pair.second`](../NormalityChecker/Phase74Pair.lean#L286) |  |
+| [`Phase74Pair.triangular`](../NormalityChecker/Phase74Pair.lean#L307) |  |
+| [`Phase74Pair.mismatch`](../NormalityChecker/Phase74Pair.lean#L316) [GF-583](results.md#gf-583) |  |
+| [`Phase74Pair.flips`](../NormalityChecker/Phase74Pair.lean#L328) |  |
+| [`Phase74Pair.ordered`](../NormalityChecker/Phase74Pair.lean#L350) |  |
+| [`Phase74Pair.odd_count`](../NormalityChecker/Phase74Pair.lean#L354) |  |
+| [`Phase74Pair.middle`](../NormalityChecker/Phase74Pair.lean#L358) |  |
+| [`Phase74Pair.transition`](../NormalityChecker/Phase74Pair.lean#L367) | The first parity change starts with the parity at the left endpoint. |
+| [`Phase74Pair.bounded_return`](../NormalityChecker/Phase74Pair.lean#L380) [GF-583](results.md#gf-583) | The same position gives a middle trit of the double and a specified outer trit of the original. |
+| [`Phase74Pair.twos`](../NormalityChecker/Phase74Pair.lean#L401) |  |
+| [`Phase74Pair.zeros`](../NormalityChecker/Phase74Pair.lean#L411) |  |
+| [`Phase74Pair.recurrence`](../NormalityChecker/Phase74Pair.lean#L421) [GF-583](results.md#gf-583) |  |
+| [`Phase74Pair.undershoot`](../NormalityChecker/Phase74Pair.lean#L432) | A strict undershoot of the all-positive sum on arbitrarily late finite sets suffices. |
+| [`Phase74Pair.false_lift`](../NormalityChecker/Phase74Pair.lean#L449) | A different lift passes both congruences but reverses the second test. |
+| [`Phase74Pair.row95`](../NormalityChecker/Phase74Pair.lean#L470) |  |
+| [`Phase74Pair.row47`](../NormalityChecker/Phase74Pair.lean#L487) |  |
+
+### Phase75Product
+
+[`NormalityChecker/Phase75Product.lean`](../NormalityChecker/Phase75Product.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase75Product.step`](../NormalityChecker/Phase75Product.lean#L34) |  |
+| [`Phase75Product.unit`](../NormalityChecker/Phase75Product.lean#L39) |  |
+| [`Phase75Product.nonzero`](../NormalityChecker/Phase75Product.lean#L41) |  |
+| [`Phase75Product.growth`](../NormalityChecker/Phase75Product.lean#L50) |  |
+| [`Phase75Product.polynomial`](../NormalityChecker/Phase75Product.lean#L58) | Both charges include the endpoints of the unit interval and zero. |
+| [`Phase75Product.charges`](../NormalityChecker/Phase75Product.lean#L79) |  |
+| [`Phase75Product.harmonics`](../NormalityChecker/Phase75Product.lean#L94) |  |
+| [`Phase75Product.sign_rule`](../NormalityChecker/Phase75Product.lean#L112) |  |
+| [`Phase75Product.flip_iff`](../NormalityChecker/Phase75Product.lean#L133) |  |
+| [`Phase75Product.flip_charge`](../NormalityChecker/Phase75Product.lean#L139) [GF-585](results.md#gf-585) |  |
+| [`Phase75Product.abs_step`](../NormalityChecker/Phase75Product.lean#L149) |  |
+| [`Phase75Product.l1_strong`](../NormalityChecker/Phase75Product.lean#L157) |  |
+| [`Phase75Product.l1`](../NormalityChecker/Phase75Product.lean#L167) |  |
+| [`Phase75Product.energy_diverges`](../NormalityChecker/Phase75Product.lean#L171) |  |
+| [`Phase75Product.Cover.pos`](../NormalityChecker/Phase75Product.lean#L205) |  |
+| [`Phase75Product.sq_growth`](../NormalityChecker/Phase75Product.lean#L209) |  |
+| [`Phase75Product.cover_energy`](../NormalityChecker/Phase75Product.lean#L217) [GF-585](results.md#gf-585) |  |
+| [`Phase75Product.sampled_diverges`](../NormalityChecker/Phase75Product.lean#L248) |  |
+| [`Phase75Product.sample_l1`](../NormalityChecker/Phase75Product.lean#L255) |  |
+| [`Phase75Product.tangent`](../NormalityChecker/Phase75Product.lean#L268) | Tangent inequality for interpolation between moments 1, 2 and 4. |
+| [`Phase75Product.holder`](../NormalityChecker/Phase75Product.lean#L277) |  |
+| [`Phase75Product.fourth_credit`](../NormalityChecker/Phase75Product.lean#L296) | An additive error independent of N, retaining the exact leading coefficient. |
+| [`Phase75Product.absorb`](../NormalityChecker/Phase75Product.lean#L310) |  |
+| [`Phase75Product.fourth_liminf`](../NormalityChecker/Phase75Product.lean#L315) |  |
+| [`Phase75Product.relative_bound`](../NormalityChecker/Phase75Product.lean#L336) [GF-585](results.md#gf-585) |  |
+| [`Phase75Product.ratio_upper`](../NormalityChecker/Phase75Product.lean#L347) |  |
+| [`Phase75Product.ratio_test`](../NormalityChecker/Phase75Product.lean#L364) [GF-585](results.md#gf-585) | A strict relative undershoot gives flips and *both* digit counts on common prefixes. |
+| [`Phase75Product.ratio_test_original`](../NormalityChecker/Phase75Product.lean#L386) |  |
+| [`Phase75Product.recurrence`](../NormalityChecker/Phase75Product.lean#L397) |  |
+| [`Phase75Product.K_range`](../NormalityChecker/Phase75Product.lean#L423) |  |
+| [`Phase75Product.root_diverges`](../NormalityChecker/Phase75Product.lean#L427) |  |
+| [`Phase75Product.coeff_pos`](../NormalityChecker/Phase75Product.lean#L430) |  |
+| [`Phase75Product.defect_bound`](../NormalityChecker/Phase75Product.lean#L433) |  |
+| [`Phase75Product.fourth_transfer`](../NormalityChecker/Phase75Product.lean#L467) |  |
+| [`Phase75Product.fourth_test`](../NormalityChecker/Phase75Product.lean#L483) |  |
+| [`Phase75Product.fourth_transfer_original`](../NormalityChecker/Phase75Product.lean#L510) |  |
+| [`Phase75Product.row_of_pell`](../NormalityChecker/Phase75Product.lean#L522) |  |
+| [`Phase75Product.row_error`](../NormalityChecker/Phase75Product.lean#L533) |  |
+| [`Phase75Product.exact_floor`](../NormalityChecker/Phase75Product.lean#L553) |  |
+| [`Phase75Product.sign_parity`](../NormalityChecker/Phase75Product.lean#L581) |  |
+| [`Phase75Product.row_sign`](../NormalityChecker/Phase75Product.lean#L601) |  |
+| [`Phase75Product.wave_error`](../NormalityChecker/Phase75Product.lean#L607) |  |
+| [`Phase75Product.pair_error`](../NormalityChecker/Phase75Product.lean#L629) |  |
+| [`Phase75Product.row_transfer`](../NormalityChecker/Phase75Product.lean#L647) |  |
+| [`Phase75Product.row_ratio_test`](../NormalityChecker/Phase75Product.lean#L671) |  |
+| [`Phase75Product.row_fourth_test`](../NormalityChecker/Phase75Product.lean#L701) |  |
+| [`Phase75Product.pell_pow`](../NormalityChecker/Phase75Product.lean#L729) |  |
+| [`Phase75Product.pell_norm`](../NormalityChecker/Phase75Product.lean#L739) |  |
+| [`Phase75Product.pell_size`](../NormalityChecker/Phase75Product.lean#L749) |  |
+| [`Phase75Product.three_dvd_of_power`](../NormalityChecker/Phase75Product.lean#L754) |  |
+| [`Phase75Product.actual_row`](../NormalityChecker/Phase75Product.lean#L760) |  |
+| [`Phase75Product.Clock.rows`](../NormalityChecker/Phase75Product.lean#L785) |  |
+| [`Phase75Product.pell_ratio_test`](../NormalityChecker/Phase75Product.lean#L796) [GF-585](results.md#gf-585) |  |
+| [`Phase75Product.pell_fourth_test`](../NormalityChecker/Phase75Product.lean#L802) |  |
+| [`Phase75Product.cover_of_gaps`](../NormalityChecker/Phase75Product.lean#L811) | A start in every late length-G window yields the required cover. |
+| [`Phase75Product.clock_of_pairs`](../NormalityChecker/Phase75Product.lean#L818) | Disjointness lets us assign a single exponent to each endpoint. |
+| [`Phase75Product.pell_flip_iff`](../NormalityChecker/Phase75Product.lean#L826) |  |
+
+### Phase77Original
+
+[`NormalityChecker/Phase77Original.lean`](../NormalityChecker/Phase77Original.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase77Original.log_identity`](../NormalityChecker/Phase77Original.lean#L23) [GF-587](results.md#gf-587) |  |
+| [`Phase77Original.four`](../NormalityChecker/Phase77Original.lean#L30) |  |
+| [`Phase77Original.both_outer`](../NormalityChecker/Phase77Original.lean#L45) [GF-587](results.md#gf-587) |  |
+| [`Phase77Original.middle`](../NormalityChecker/Phase77Original.lean#L51) [GF-587](results.md#gf-587) |  |
+| [`Phase77Original.direct`](../NormalityChecker/Phase77Original.lean#L57) [GF-587](results.md#gf-587) |  |
+| [`Phase77Original.charge`](../NormalityChecker/Phase77Original.lean#L64) |  |
+
+### Phase77Score
+
+[`NormalityChecker/Phase77Score.lean`](../NormalityChecker/Phase77Score.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase77Score.proj_sub`](../NormalityChecker/Phase77Score.lean#L56) |  |
+| [`Phase77Score.sum_reindex`](../NormalityChecker/Phase77Score.lean#L63) | Reindex `Σ_u Σ_v g u v` along the diagonals `u = w - v`. |
+| [`Phase77Score.sum_sq_sub_mean`](../NormalityChecker/Phase77Score.lean#L69) |  |
+| [`Phase77Score.variance_identity`](../NormalityChecker/Phase77Score.lean#L76) [GF-587](results.md#gf-587) | Exact variance identity: the total square of an array is the square of its diagonal means (weighted by 6) plus the within-diagonal variance. |
+| [`Phase77Score.projection_inequality`](../NormalityChecker/Phase77Score.lean#L92) | Projection inequality for arbitrary arrays. |
+| [`Phase77Score.cond_nonneg`](../NormalityChecker/Phase77Score.lean#L122) |  |
+| [`Phase77Score.le_colSum`](../NormalityChecker/Phase77Score.lean#L126) |  |
+| [`Phase77Score.cond_pos_iff`](../NormalityChecker/Phase77Score.lean#L129) |  |
+| [`Phase77Score.cond_col_sum`](../NormalityChecker/Phase77Score.lean#L140) |  |
+| [`Phase77Score.sum_qv`](../NormalityChecker/Phase77Score.lean#L149) | If every column is occupied, `q` is a probability vector (sums to one). |
+| [`Phase77Score.cast_diag`](../NormalityChecker/Phase77Score.lean#L155) |  |
+| [`Phase77Score.qv_pos_iff`](../NormalityChecker/Phase77Score.lean#L162) | **Support equality**: the conditional vector is positive exactly where the actual count is. |
+| [`Phase77Score.diag_ge_cond`](../NormalityChecker/Phase77Score.lean#L180) | **Actual versus conditional**: `b_w ≥ m · 6 q_w` whenever every column sum is at least `m`. |
+| [`Phase77Score.diag_tab`](../NormalityChecker/Phase77Score.lean#L209) |  |
+| [`Phase77Score.colSum_tab`](../NormalityChecker/Phase77Score.lean#L227) |  |
+| [`Phase77Score.sum_tagCount`](../NormalityChecker/Phase77Score.lean#L242) |  |
+| [`Phase77Score.tab_diag_sum`](../NormalityChecker/Phase77Score.lean#L250) | Both tables are built from the same starts: the shared-packet construction. |
+| [`Phase77Score.ctrlW_colSum1`](../NormalityChecker/Phase77Score.lean#L261) |  |
+| [`Phase77Score.ctrlW_colSum2`](../NormalityChecker/Phase77Score.lean#L264) |  |
+| [`Phase77Score.ctrlW_cond_eq`](../NormalityChecker/Phase77Score.lean#L267) |  |
+| [`Phase77Score.ctrlW_diag1`](../NormalityChecker/Phase77Score.lean#L272) |  |
+| [`Phase77Score.ctrlW_diag2`](../NormalityChecker/Phase77Score.lean#L275) |  |
+| [`Phase77Score.raw_projection_fails`](../NormalityChecker/Phase77Score.lean#L281) | Raw frequencies `Q` differ although every conditional frequency agrees: `6 Σ_w (Q_w - Q'_w)^2 > 0 = Σ_{u,v} (p_{u\|v} - p'_{u\|v})^2`. |
+| [`Phase77Score.score_nonneg`](../NormalityChecker/Phase77Score.lean#L300) |  |
+| [`Phase77Score.score_eq`](../NormalityChecker/Phase77Score.lean#L304) |  |
+| [`Phase77Score.score_fourier`](../NormalityChecker/Phase77Score.lean#L323) | `D(H) = 2\|A_1\|^2 + 2\|A_2\|^2 + \|A_3\|^2` for a unit-mass vector (Parseval on `Z/6`), checked in real coordinates of the sixth-root basis. |
+| [`Phase77Score.support_cost`](../NormalityChecker/Phase77Score.lean#L339) | **Support cost.** A unit-mass vector supported on `h` bins has `D ≥ 6/h - 1`. |
+| [`Phase77Score.sq_le_card_mul`](../NormalityChecker/Phase77Score.lean#L359) | A natural-number histogram with all mass on `S` has `B² ≤ \|S\| · Σ b²`. |
+| [`Phase77Score.support_card_gt`](../NormalityChecker/Phase77Score.lean#L369) | Any support of the integer histogram has more than `h` bins once `h · Σ b² < B²`. |
+| [`Phase77Score.all_bins_of_five`](../NormalityChecker/Phase77Score.lean#L378) | `5 Σ b² < B²` occupies all six bins (hence all three even bins: each digit). |
+| [`Phase77Score.pair_of_four`](../NormalityChecker/Phase77Score.lean#L391) | `4 Σ b² < B²` leaves at most one empty bin: every two distinct bins contain an occupied one. |
+| [`Phase77Score.two_sided_iff`](../NormalityChecker/Phase77Score.lean#L409) | The two-sided test `\|U - V\| < B - b₂ - b₅` is exactly `U > 0 ∧ V > 0`, `U = b₀+b₁`, `V = b₃+b₄`. |
+| [`Phase77Score.sum_Qvec`](../NormalityChecker/Phase77Score.lean#L420) |  |
+| [`Phase77Score.score_Qvec`](../NormalityChecker/Phase77Score.lean#L427) |  |
+| [`Phase77Score.score_lt_fifth_iff`](../NormalityChecker/Phase77Score.lean#L437) | `D(Q) < 1/5 ⟺ 5 Σ b² < B²`. |
+| [`Phase77Score.score_lt_half_iff`](../NormalityChecker/Phase77Score.lean#L448) | `D(Q) < 1/2 ⟺ 4 Σ b² < B²`. |
+| [`Phase77Score.margin_lower`](../NormalityChecker/Phase77Score.lean#L461) | **Fixed margin.** `D(H) ≤ c` and unit mass force `H_w ≥ (1 - √(5c))/6` for every `w`. |
+| [`Phase77Score.count_lower`](../NormalityChecker/Phase77Score.lean#L491) | Counting form of the fixed margin: each tag occurs at least `B (1 - √(5c))/6` times. |
+| [`Phase77Score.margin_sharp`](../NormalityChecker/Phase77Score.lean#L500) [GF-587](results.md#gf-587) | **The margin is sharp**: for `0 ≤ c ≤ 1/5` some nonnegative unit-mass vector attains it. |
+| [`Phase77Score.ctrlB5_equality`](../NormalityChecker/Phase77Score.lean#L526) |  |
+| [`Phase77Score.ctrlB4_equality`](../NormalityChecker/Phase77Score.lean#L534) |  |
+| [`Phase77Score.ctrlB5_score`](../NormalityChecker/Phase77Score.lean#L543) |  |
+| [`Phase77Score.ctrlB4_score`](../NormalityChecker/Phase77Score.lean#L549) |  |
+| [`Phase77Score.ctrlN_colSum`](../NormalityChecker/Phase77Score.lean#L558) |  |
+| [`Phase77Score.ctrlN_diag`](../NormalityChecker/Phase77Score.lean#L561) |  |
+| [`Phase77Score.ctrlN_cond`](../NormalityChecker/Phase77Score.lean#L564) |  |
+| [`Phase77Score.ctrlN_binary`](../NormalityChecker/Phase77Score.lean#L569) |  |
+| [`Phase77Score.ctrlN_summary`](../NormalityChecker/Phase77Score.lean#L575) | `q` is exactly uniform, `Q` is exactly uniform, yet every conditional column has `6 Σ_u (p_{u\|v} - 1/6)^2 = 1/2`: diagonal averaging erases the conditional… |
+| [`Phase77Score.sqrt_score_triangle`](../NormalityChecker/Phase77Score.lean#L603) | Minkowski for the score: `√D(H) ≤ √(6 Σ (H - K)²) + √D(K)`. |
+| [`Phase77Score.score_qv_le`](../NormalityChecker/Phase77Score.lean#L635) | The score of `q` is controlled by the table distance `η` and the score `ε` of the deleted vector: `D(q) ≤ (√η + √ε)^2`. |
+| [`Phase77Score.diag_pos_of_conditional`](../NormalityChecker/Phase77Score.lean#L651) | **Conditional support.** If all columns of `N` are occupied and `(√η + √ε)^2 < 1/5`, every raw tag count `b_w` is positive. |
+| [`Phase77Score.diag_margin_of_conditional`](../NormalityChecker/Phase77Score.lean#L664) | **Conditional margin transferred to actual counts**, with column weights at least `m`. |
+| [`Phase77Score.binZ_nonneg`](../NormalityChecker/Phase77Score.lean#L680) |  |
+| [`Phase77Score.binZ_lt`](../NormalityChecker/Phase77Score.lean#L683) |  |
+| [`Phase77Score.binZ_le`](../NormalityChecker/Phase77Score.lean#L690) |  |
+| [`Phase77Score.lt_binZ`](../NormalityChecker/Phase77Score.lean#L692) |  |
+| [`Phase77Score.binF_val`](../NormalityChecker/Phase77Score.lean#L698) |  |
+| [`Phase77Score.fract_add_tag`](../NormalityChecker/Phase77Score.lean#L707) | **Core tag lemma.** If `(⌊6{X}⌋ + ⌊6{Y}⌋) mod 6 = w ≤ 4` then `{X+Y}` lies in `[w/6, (w+2)/6)`. |
+| [`Phase77Score.tagF_val`](../NormalityChecker/Phase77Score.lean#L734) |  |
+| [`Phase77Score.fract_split_tag`](../NormalityChecker/Phase77Score.lean#L741) |  |
+| [`Phase77Score.digit_of_tag`](../NormalityChecker/Phase77Score.lean#L749) | **Even bin forces the digit**: tag `2d` at start `n` gives `d_{n+1}(s+r) = d` (so `d ≤ 2`). |
+| [`Phase77Score.fract_lt_half_of_tag`](../NormalityChecker/Phase77Score.lean#L761) | A lower tag `w ∈ {0,1}` puts `{3^n z}` below `1/2`. |
+| [`Phase77Score.half_le_fract_of_tag`](../NormalityChecker/Phase77Score.lean#L768) | An upper tag `w ∈ {3,4}` puts `{3^n z}` at least `1/2`. |
+| [`Phase77Score.cnt_eq_tagCount`](../NormalityChecker/Phase77Score.lean#L782) |  |
+| [`Phase77Score.sum_cnt`](../NormalityChecker/Phase77Score.lean#L785) |  |
+| [`Phase77Score.cnt_eq_diag`](../NormalityChecker/Phase77Score.lean#L788) |  |
+| [`Phase77Score.cnt_le_digit`](../NormalityChecker/Phase77Score.lean#L794) | Digit `d` is forced at every start with tag `2d`. |
+| [`Phase77Score.digit_count_ge`](../NormalityChecker/Phase77Score.lean#L804) | **Fixed-margin digit count on a packet.** `D(Q) ≤ c` gives at least `B (1 - √(5c))/6` starts of each ternary digit `0,1,2`. |
+| [`Phase77Score.late_digit`](../NormalityChecker/Phase77Score.lean#L815) | **Arbitrarily late packets, strict integer test `5 Σ b² < B²`**: every ternary digit of `s + r` recurs. |
+| [`Phase77Score.late_halves`](../NormalityChecker/Phase77Score.lean#L829) | **Arbitrarily late packets, strict test `4 Σ b² < B²`**: both half-sides recur (`{3^n z} < 1/2` and `{3^n z} ≥ 1/2` at arbitrarily late `n`). |
+| [`Phase77Score.upper_frequency`](../NormalityChecker/Phase77Score.lean#L857) | **Macroscopic windows and positive upper frequency.** If arbitrarily late packets `P ⊆ [0, X)` have `\|P\| ≥ δ X` and fixed score `≤ c ≤ 1/5`, then each digit… |
+| [`Phase77Score.slots_card`](../NormalityChecker/Phase77Score.lean#L888) |  |
+| [`Phase77Score.pool_card`](../NormalityChecker/Phase77Score.lean#L890) |  |
+| [`Phase77Score.pool_bounds`](../NormalityChecker/Phase77Score.lean#L914) |  |
+| [`Phase77Score.poolK_facts`](../NormalityChecker/Phase77Score.lean#L931) |  |
+| [`Phase77Score.poolK_macroscopic`](../NormalityChecker/Phase77Score.lean#L958) | **The nine-slot pool is macroscopic and late.** |
+| [`Phase77Score.pool_upper_frequency`](../NormalityChecker/Phase77Score.lean#L972) [GF-587](results.md#gf-587) | **Pool density consequence.** If at arbitrarily large `k` the histogram of the nine-slot pool has `D(Q) ≤ c ≤ 1/5`, every ternary digit of `s + r` has upper… |
+| [`Phase77Score.pool_late_digit`](../NormalityChecker/Phase77Score.lean#L985) | **Strict integer test on the pool**: arbitrarily large `k` with `5 Σ b² < B²` on the pool makes every ternary digit recur. |
+| [`Phase77Score.digit_of_conditional`](../NormalityChecker/Phase77Score.lean#L1003) | **From a conditional (deletion) hypothesis to an actual digit.** Take the table of the true split `s + r` on the packet `P` and a second table with the *same… |
+| [`Phase77Score.digit_count_of_conditional`](../NormalityChecker/Phase77Score.lean#L1018) | Counting form: with every column sum at least `m`, digit `d` occurs at least `m (1 - √(5 (√η+√ε)²))` times on `P`. |
+
+### Phase77Tag
+
+[`NormalityChecker/Phase77Tag.lean`](../NormalityChecker/Phase77Tag.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase77Tag.ph_nonneg`](../NormalityChecker/Phase77Tag.lean#L82) |  |
+| [`Phase77Tag.ph_lt_one`](../NormalityChecker/Phase77Tag.lean#L83) |  |
+| [`Phase77Tag.ph_succ`](../NormalityChecker/Phase77Tag.lean#L85) |  |
+| [`Phase77Tag.floor_succ`](../NormalityChecker/Phase77Tag.lean#L98) | `⌊3^{n+1} z⌋ = 3⌊3^n z⌋ + d_{n+1}(z)`. |
+| [`Phase77Tag.trit_eq_iff`](../NormalityChecker/Phase77Tag.lean#L110) |  |
+| [`Phase77Tag.trit_zero_iff`](../NormalityChecker/Phase77Tag.lean#L114) |  |
+| [`Phase77Tag.trit_one_iff`](../NormalityChecker/Phase77Tag.lean#L121) |  |
+| [`Phase77Tag.trit_two_iff`](../NormalityChecker/Phase77Tag.lean#L127) |  |
+| [`Phase77Tag.trit_cases`](../NormalityChecker/Phase77Tag.lean#L134) |  |
+| [`Phase77Tag.bin_le`](../NormalityChecker/Phase77Tag.lean#L141) |  |
+| [`Phase77Tag.lt_bin`](../NormalityChecker/Phase77Tag.lean#L142) |  |
+| [`Phase77Tag.bin_range`](../NormalityChecker/Phase77Tag.lean#L144) |  |
+| [`Phase77Tag.tag_range`](../NormalityChecker/Phase77Tag.lean#L149) |  |
+| [`Phase77Tag.trit_of_bin`](../NormalityChecker/Phase77Tag.lean#L153) | The digit is the bin halved: `d_{n+1} = ⌊bin/2⌋`. |
+| [`Phase77Tag.trit_eq_bin_div`](../NormalityChecker/Phase77Tag.lean#L161) |  |
+| [`Phase77Tag.ph_lt_half_of_bin`](../NormalityChecker/Phase77Tag.lean#L164) |  |
+| [`Phase77Tag.half_le_of_bin`](../NormalityChecker/Phase77Tag.lean#L168) |  |
+| [`Phase77Tag.bin_eq_of`](../NormalityChecker/Phase77Tag.lean#L172) |  |
+| [`Phase77Tag.ph_add`](../NormalityChecker/Phase77Tag.lean#L179) | `{3^n (s+r)} = {{3^n s} + {3^n r}}`, recorded as an integer correction `j ∈ {-1, 0}`. |
+| [`Phase77Tag.bin_tag`](../NormalityChecker/Phase77Tag.lean#L201) | **Six-bin reduction.** For any split `z = s + r`, the true bin is the tag or the next bin: the two bin remainders sum to a number in `[0,2)`. |
+| [`Phase77Tag.trit_of_tag_even`](../NormalityChecker/Phase77Tag.lean#L225) | An even tag `2d` forces the digit `d`. |
+| [`Phase77Tag.lt_half_of_lowerTag`](../NormalityChecker/Phase77Tag.lean#L232) | A lower tag `w ∈ {0,1}` puts the true phase below `1/2`. |
+| [`Phase77Tag.half_le_of_upperTag`](../NormalityChecker/Phase77Tag.lean#L239) | An upper tag `w ∈ {3,4}` puts the true phase at least `1/2`. |
+| [`Phase77Tag.upSw_range`](../NormalityChecker/Phase77Tag.lean#L247) |  |
+| [`Phase77Tag.dnSw_range`](../NormalityChecker/Phase77Tag.lean#L261) |  |
+| [`Phase77Tag.trit_zero_of_upSw`](../NormalityChecker/Phase77Tag.lean#L276) | An upward switch at `n` forces the actual digit `d_{n+1} = 0`. |
+| [`Phase77Tag.trit_two_of_dnSw`](../NormalityChecker/Phase77Tag.lean#L280) | A downward switch at `n` forces the actual digit `d_{n+1} = 2`. |
+| [`Phase77Tag.bin_of_upSw`](../NormalityChecker/Phase77Tag.lean#L283) |  |
+| [`Phase77Tag.bin_of_dnSw`](../NormalityChecker/Phase77Tag.lean#L287) |  |
+| [`Phase77Tag.lowerTag_of_upSw`](../NormalityChecker/Phase77Tag.lean#L292) | For any split, the old tag of an upward switch is a lower tag. |
+| [`Phase77Tag.upperTag_of_dnSw`](../NormalityChecker/Phase77Tag.lean#L299) | For any split, the old tag of a downward switch is an upper tag. |
+| [`Phase77Tag.switch_iff`](../NormalityChecker/Phase77Tag.lean#L305) |  |
+| [`Phase77Tag.up_of_no_zero`](../NormalityChecker/Phase77Tag.lean#L312) | If digit `0` is absent from `N` on, the phases stay in the upper half from `N` on. |
+| [`Phase77Tag.le_half_of_no_two`](../NormalityChecker/Phase77Tag.lean#L341) | If digit `2` is absent from `N` on, the phases stay at most `1/2` from `N` on. |
+| [`Phase77Tag.half_forever`](../NormalityChecker/Phase77Tag.lean#L369) | A phase exactly `1/2` is fixed: all later phases are `1/2`. |
+| [`Phase77Tag.recurs_zero_iff`](../NormalityChecker/Phase77Tag.lean#L379) | **Digit 0 recurs iff the lower half recurs** (every real). |
+| [`Phase77Tag.recurs_two_iff`](../NormalityChecker/Phase77Tag.lean#L393) | **Digit 2 recurs iff the strict upper half recurs** (every real). |
+| [`Phase77Tag.half_boundary_counterexample`](../NormalityChecker/Phase77Tag.lean#L408) | Boundary counterexample for the non-strict upper half: `z = 1/2` is always `Up`, but its digit `2` never occurs. |
+| [`Phase77Tag.ph_ne_half_of_irrational`](../NormalityChecker/Phase77Tag.lean#L420) | Irrational numbers never have phase exactly `1/2`. |
+| [`Phase77Tag.exists_turn_on`](../NormalityChecker/Phase77Tag.lean#L433) | Discrete intermediate value: a predicate false at `a` and true at `a + d` switches on in between. |
+| [`Phase77Tag.recurs_switch_iff_halves`](../NormalityChecker/Phase77Tag.lean#L446) | Switches recur iff both halves recur (every real). |
+| [`Phase77Tag.recurs_upSw_dnSw`](../NormalityChecker/Phase77Tag.lean#L469) | Upward and downward switches each recur when switches recur. |
+| [`Phase77Tag.recurs_switch_iff_outer`](../NormalityChecker/Phase77Tag.lean#L486) | **Flip equivalence for all cuts (every real).** Switches of the half indicator recur iff both outer digits `0` and `2` recur. |
+| [`Phase77Tag.recurs_zero_of_lowerTag`](../NormalityChecker/Phase77Tag.lean#L504) | Arbitrarily late lower tags force digit `0` to recur (every real, any split). |
+| [`Phase77Tag.recurs_two_of_upperTag`](../NormalityChecker/Phase77Tag.lean#L511) | Arbitrarily late upper tags force digit `2` to recur, provided no phase equals `1/2` (e.g. |
+| [`Phase77Tag.recurs_two_of_upperTag_irrational`](../NormalityChecker/Phase77Tag.lean#L517) |  |
+| [`Phase77Tag.outer_of_two_sided_tags`](../NormalityChecker/Phase77Tag.lean#L523) | **Two-sided tag test (every real, any split).** Lower and upper tags each at arbitrarily late cuts force infinitely many switches, hence both outer digits… |
+| [`Phase77Tag.recurs_digit_of_even_tag`](../NormalityChecker/Phase77Tag.lean#L537) | Arbitrarily late even tags `2d` force digit `d` to recur. |
+| [`Phase77Tag.even_tag_count_le`](../NormalityChecker/Phase77Tag.lean#L555) | Even-tag counts are bounded by the corresponding digit counts. |
+| [`Phase77Tag.UpC_le_C0`](../NormalityChecker/Phase77Tag.lean#L563) |  |
+| [`Phase77Tag.DnC_le_C2`](../NormalityChecker/Phase77Tag.lean#L570) |  |
+| [`Phase77Tag.SwC_eq`](../NormalityChecker/Phase77Tag.lean#L577) |  |
+| [`Phase77Tag.UpC_sub_DnC`](../NormalityChecker/Phase77Tag.lean#L584) |  |
+| [`Phase77Tag.flip_count`](../NormalityChecker/Phase77Tag.lean#L599) | **Exact finite flip count (every real `z`, every `N`).** `Sw = Up + Dn`, `Up − Dn = σ_N − σ_0 ∈ {−1,0,1}`, `Up ≤ C₀`, `Dn ≤ C₂`, and therefore `Sw ≤ 2·min(C₀,… |
+| [`Phase77Tag.ph_half`](../NormalityChecker/Phase77Tag.lean#L615) | Exact half-scale phase, including the integer carry: `{3^n x/2} = (⌊3^n x⌋ mod 2)/2 + {3^n x}/2`. |
+| [`Phase77Tag.bin_half`](../NormalityChecker/Phase77Tag.lean#L640) | **Half-scale bins with carries:** `bin(x/2) = 3·(⌊3^n x⌋ mod 2) + d_{n+1}(x)`. |
+| [`Phase77Tag.up_half_iff`](../NormalityChecker/Phase77Tag.lean#L650) | The half indicator of `x/2` is the parity of `⌊3^n x⌋`. |
+| [`Phase77Tag.switch_half_iff`](../NormalityChecker/Phase77Tag.lean#L666) [GF-586](results.md#gf-586) | **Half switch = middle digit:** the half indicator of `x/2` flips between `n` and `n+1` exactly when `d_{n+1}(x) = 1`. |
+| [`Phase77Tag.SwC_half`](../NormalityChecker/Phase77Tag.lean#L675) | **Exact half count:** the number of switches of `x/2` among cuts `0,…,N` equals `C₁(x;N)`. |
+| [`Phase77Tag.middle_count_half`](../NormalityChecker/Phase77Tag.lean#L682) [GF-586](results.md#gf-586) | Half-scale count consequence: `C₁(x;N) ≤ 2·min(C₀(x/2;N), C₂(x/2;N)) + 1`, with the exact decomposition `C₁(x;N) = Up + Dn` of `x/2`. |
+| [`Phase77Tag.recurs_middle_iff`](../NormalityChecker/Phase77Tag.lean#L691) | The middle digit of `x` recurs iff both parities of `⌊3^n x⌋` recur, iff both outer digits of `x/2` recur. |
+| [`Phase77Tag.parity_of_half_tags`](../NormalityChecker/Phase77Tag.lean#L715) | Half-scale tags read parities: for the halved split `x/2 = s/2 + r/2`, a lower tag forces `⌊3^n x⌋` even and an upper tag forces it odd. |
+| [`Phase77Tag.middle_of_two_sided_half_tags`](../NormalityChecker/Phase77Tag.lean#L732) | **Two-sided test at `x/2` alone gives the middle digit of `x`** (every real, any split): lower and upper tags of the halved split each at arbitrarily late… |
+| [`Phase77Tag.cen_eq`](../NormalityChecker/Phase77Tag.lean#L744) |  |
+| [`Phase77Tag.cen_add_int`](../NormalityChecker/Phase77Tag.lean#L749) |  |
+| [`Phase77Tag.edge_eq`](../NormalityChecker/Phase77Tag.lean#L757) |  |
+| [`Phase77Tag.poly_int`](../NormalityChecker/Phase77Tag.lean#L771) | A closed polygon has integer centered sum: exactly minus the sum of rounding integers. |
+| [`Phase77Tag.uncentered_zero`](../NormalityChecker/Phase77Tag.lean#L783) | Without centering, every closed polygon sum of exact phase differences vanishes. |
+| [`Phase77Tag.poly_zero_of_arc`](../NormalityChecker/Phase77Tag.lean#L789) | **Open half-arc vanishing.** If every phase of a closed cut polygon has a lift in one open interval of length `1/2`, the centered sum is zero. |
+| [`Phase77Tag.poly_zero_of_lower`](../NormalityChecker/Phase77Tag.lean#L821) | All phases in the lower half `[0,1/2)`: centered closed sum zero. |
+| [`Phase77Tag.poly_zero_of_upper`](../NormalityChecker/Phase77Tag.lean#L832) | All phases in the upper half `[1/2,1)`: centered closed sum zero. |
+| [`Phase77Tag.meets_both_of_poly_ne_zero`](../NormalityChecker/Phase77Tag.lean#L845) | A nonzero closed centered sum meets both halves. |
+| [`Phase77Tag.poly_wit`](../NormalityChecker/Phase77Tag.lean#L867) | **Explicit witness.** At an upward switch `n` and a downward switch `m` the centered sum of the closed polygon `n → m → n+1 → m+1 → n` is `+1` if `{3^m z} −… |
+| [`Phase77Tag.poly_wit_ne_zero`](../NormalityChecker/Phase77Tag.lean#L908) |  |
+| [`Phase77Tag.polyRecurs_iff`](../NormalityChecker/Phase77Tag.lean#L921) [GF-586](results.md#gf-586) | **Centered-polygon equivalence for all cuts (every real).** Nonzero closed centered polygons on arbitrarily late cuts exist iff switches recur iff both outer… |
+| [`Phase77Tag.polyRecurs_half_iff`](../NormalityChecker/Phase77Tag.lean#L945) [GF-586](results.md#gf-586) | **Half-scale polygons and the middle digit (every real).** Nonzero closed centered polygons of `x/2` on arbitrarily late cuts exist iff the digit `1` of `x`… |
 
 ### PositivePowerRadix
 

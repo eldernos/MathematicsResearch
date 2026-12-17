@@ -1,0 +1,10 @@
+A binary 1011011, decimal (1,5,4), 982 distinct decimal blocks, starts 20..1001
+B lengths 80..512, distinct last pairs per length 160481
+C s, first/last cut, eligible, hits, duplicated valid tests, lower/upper neighbours 1 1 614 614 206 614 127 127
+C s, first/last cut, eligible, hits, duplicated valid tests, lower/upper neighbours 2 0 613 614 221 614 126 127
+C total 1228 427
+nonunit 7 first vanishing index 2
+nonunit 11 first vanishing index 4
+nonunit 13 first vanishing index 4
+coincident nearest fractions 19/7, 38/14
+all binary words length 12, applicable overlap pairs 120842

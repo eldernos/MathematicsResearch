@@ -1,0 +1,392 @@
+cf0518968661cce579c2099689fb2188149928b0
+b810759d845e99e1511571f842082cf6946c457c
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Input B/Sign.lean
+adcaf544a0f4d91c11e330a01d80198ef75d351fc737cd98ed526a6111d7645c  Sign.lean
+resolved Init.olean
+resolved Init.olean
+resolved NormalityChecker/Phase56ClassicalRecurrence.olean
+lean -o Sign.olean Sign.lean
+'Phase68.Sign.flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.abs_u_ge_of_digit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.V_sub_abs_S_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.bounded_of_not_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.mass_ge_of_flip_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.unbounded_iff_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.band_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.recurs_of_late_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.two_harmonic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.two_harmonic_bounded_of_not_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.recurs_of_two_harmonic_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker Sign
+leanchecker exit 0
+Input B/Support.lean
+14a31acf69f9545e2ecc7f98a7c924fd7cdfcf9c9147b5254996fb8e8522d1c9  Support.lean
+resolved Init.olean
+resolved Init.olean
+resolved Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean
+resolved Mathlib/NumberTheory/Real/Irrational.olean
+resolved Mathlib/Tactic.olean
+lean -o Support.olean Support.lean
+Support.lean:326:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Phase68.Support.W_eq_WStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.WInit_eq_abs_R_zero_add_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.W_eq_card_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_ne_zero_iff_one_sixth_lt_r_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_succ_of_lowPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.not_lowPair_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.pair_sin_ge_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.pair_sin_sq_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.band_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.VBand_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.BBand_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.V0_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.B0_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.s2_support_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.exists_trit_one_of_band_support_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.support_excess_bounded_of_no_trit_one_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.recurrence_of_unbounded_support_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker Support
+leanchecker exit 0
+Input C/Ramification.lean
+bc84c3a935449f082b0b71e59675140df9b3f0fb99ab4b66b5257d65a3ab0638  Ramification.lean
+resolved Init.olean
+resolved Init.olean
+resolved Mathlib/RingTheory/PowerSeries/Basic.olean
+resolved Mathlib/Data/ZMod/Basic.olean
+resolved Mathlib/FieldTheory/Finite/Basic.olean
+resolved Mathlib/Algebra/CharP/Lemmas.olean
+resolved Mathlib/Algebra/CharP/Algebra.olean
+resolved Mathlib/Tactic/LinearCombination.olean
+lean -o Ramification.olean Ramification.lean
+Ramification.lean:172:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Ramification.lean:179:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Ramification.lean:192:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Ramification.lean:208:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Ramification.lifted_square' depends on axioms: [propext, Quot.sound]
+'Ramification.step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.finite_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.finite_support_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker Ramification
+leanchecker exit 0
+Input C/Golden.lean
+8f779f857ebee1e780de84cac64a71cd25bff3b764cf869a9a6557f21b0cfbf6  Golden.lean
+resolved Init.olean
+resolved Init.olean
+resolved local Ramification.olean
+resolved Mathlib/NumberTheory/Real/GoldenRatio.olean
+resolved Mathlib/Algebra/BigOperators/Intervals.olean
+resolved Mathlib/Tactic.olean
+lean -o Golden.olean Golden.lean
+Golden.lean:55:65: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Golden.lean:58:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Golden.lean:168:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Golden.lean:171:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Golden.lean:171:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Golden.lean:175:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Golden.lean:175:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Golden.lean:203:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Golden.lean:203:42: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Golden.lean:284:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Golden.nearest_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.golden_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.golden_ratio_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker Golden
+leanchecker exit 0
+Input C/Changes.lean
+268f15cab8fbcdc58dfec71be266791bb25969d05459c4b8ae8c3785af39c20a  Changes.lean
+resolved Init.olean
+resolved Init.olean
+resolved local Golden.olean
+lean -o Changes.olean Changes.lean
+Changes.lean:53:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Changes.lean:56:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Changes.lean:56:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Changes.lean:60:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Changes.lean:60:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Changes.lean:86:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Changes.lean:86:42: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Changes.lean:167:63: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Changes.changes_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.core_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.ordinary_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.nearest2_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.two_golden_ratio_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker Changes
+leanchecker exit 0
+Input Verification/Audit68.lean
+fb73b33cac7471ebc943adb26b2a2434199184a4173c55034d2f5281c422a304  Audit68.lean
+resolved Init.olean
+resolved Init.olean
+resolved local Sign.olean
+resolved local Support.olean
+resolved local Changes.olean
+resolved local Golden.olean
+resolved local Ramification.olean
+lean -o Audit68.olean Audit68.lean
+'Phase68.Sign.sin_pi_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.fract_ne_zero_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.sin_fract_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.u_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.u_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.u_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.u_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.abs_u_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.abs_u_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.wordAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.digit_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.p_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.digit_eq_one_iff_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.abs_u_ge_of_digit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.V_sub_abs_S_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.P_nonneg_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.Q_nonneg_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.P_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.Q_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.exists_flip_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.flip_start_of_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.parity_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.P_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.Q_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.mass_ge_of_flip_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.V_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.bounded_of_not_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.unbounded_iff_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.band_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.recurs_of_late_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.u_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.tele_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.two_harmonic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.two_harmonic_bounded_of_not_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Sign.recurs_of_two_harmonic_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.S0_eq_SBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.V0_eq_VBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.B0_eq_BBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.W_eq_WBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.W_eq_WStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.WInit_eq_abs_R_zero_add_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.signedErr_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_eq_abs_signedErr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.scaled_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_lt_half_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_le_abs_sub_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_eq_ciInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.abs_u_eq_sin_pi_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sq_u_eq_sin_sq_pi_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sq_u_eq_one_sub_cos_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.BBand_eq_cos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_succ_eq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_succ_eq_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_succ_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_succ_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_succ_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.abs_w_succ_eq_one_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.abs_w_succ_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.WBand_eq_card_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.W_eq_card_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_ge_one_sixth_of_w_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_ne_zero_of_one_sixth_lt_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.irrational_r_ne_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.w_ne_zero_iff_one_sixth_lt_r_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.rational_boundary_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.lowPair_iff_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.r_succ_of_lowPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.abs_w_succ_succ_of_lowPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.not_lowPair_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.inv_sqrt_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.inv_sqrt_two_sub_half_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sin_pi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sin_pi_ge_half_of_ge_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sin_pi_ge_inv_sqrt_two_of_ge_one_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sin_sq_pi_ge_one_fourth_of_ge_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.sin_sq_pi_ge_half_of_ge_one_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.pair_sin_ge_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.cos_two_pi_add_cos_six_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.cos_two_pi_add_cos_six_pi_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.pair_sin_sq_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.band_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.VBand_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.BBand_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.V0_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.B0_ge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.s2_support_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.trit_eq_floor_three_fract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.trit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.u_sign_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.abs_SBand_eq_VBand_of_no_trit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.exists_trit_one_of_band_support_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.support_excess_bounded_of_no_trit_one_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase68.Support.recurrence_of_unbounded_support_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Yser_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Yser_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Yser_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.abs_coeff_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.card_support_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.cnt_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.sum_abs_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.one_sub_mul_Tser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.one_sub_mul_User' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Tser_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Tser_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Tser_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_Tser_N_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_two_N_YT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_User_two_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.coeff_User_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.two_cnt_User_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.changes_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.core_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.Mo_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.T_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.ordinary_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.nearest2_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.nearest2_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Changes.two_golden_ratio_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_succ_one_sub_C_mul_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_zero_one_sub_C_mul_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.one_sub_three_mul_G3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.three_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.fwd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.bwd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.sum_abs_coeff_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.card_filter_le_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.sum_abs_le_mul_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.cnt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Yser_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Yser_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Yser_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.abs_coeff_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.card_support_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.cnt_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.sum_abs_Yser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.one_sub_mul_Tser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.one_sub_mul_User' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Tser_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Tser_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Tser_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_Tser_N_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_two_N_YT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_User_two_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.coeff_User_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.two_cnt_User_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.golden_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.nearest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.nearest_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.nearest_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.nearest_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.nearest_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.golden_ratio_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.lifted_square' depends on axioms: [propext, Quot.sound]
+'Ramification.coeff_eq_of_C_eq_one_sub_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.cnt_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.cnt_pow_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.coeff_zero_one_sub_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.coeff_succ_one_sub_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.cnt_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.cnt_le_of_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.rescale_C'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.frob_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.coeff_frob_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.coeff_frob_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.red_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.red_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.eq_p_mul_of_red_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.tseq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.tseq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.red_coeff_liftH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.red_coeff_dH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.coeff_dH_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.A_sub_dH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.p_sq_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.finite_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramification.finite_support_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker Audit68
+leanchecker exit 0
+PASS

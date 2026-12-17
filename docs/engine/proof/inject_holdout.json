@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {"kind":"multiplicity","r":12,"colors":4},
+    {"kind":"multiplicity","r":3,"colors":3},
+    {"kind":"menu","colouring":[2,0,1,3,2,0,1,3,2],"target":[2,0,1,3,2]},
+    {"kind":"menu","colouring":[0,0,1,1,0,0,1,1],"target":[0,1,0,1]},
+    {"kind":"subpool","B":9,"j":4,"i":4,"subpool":[3,4,5,6,7]},
+    {"kind":"subpool","B":5,"j":3,"i":1,"subpool":[0,2]},
+    {"kind":"prefix","q":4,"length":5,"base":3},
+    {"kind":"union","menus":[[1,2,3,1],[1,2,3,1,2],[1,2,3,1,2,3,1]]},
+    {"kind":"union","menus":[[1,1],[1,1,1],[1,1,1,1]]}
+  ]
+}

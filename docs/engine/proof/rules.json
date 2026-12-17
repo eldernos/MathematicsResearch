@@ -1,0 +1,1324 @@
+{
+ "format": "proof-rules-v1",
+ "pin": "f3de0637e461c7c514d6131e80ac80c96b9224f4",
+ "rules": [
+  {
+   "aliases": [
+    "logarithm",
+    "ln2"
+   ],
+   "controls": [],
+   "derivation": "Multiply the equality of real numbers by 3^n before taking fractional parts. Retain the carry from the less significant tail; no change of binary digit law to ternary is inferred.",
+   "evidence": "Paper proof",
+   "id": "rule:alignment",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-59",
+    "GF-264",
+    "GF-235",
+    "GF-463",
+    "GF-485"
+   ],
+   "requires": {
+    "rule:dyadic": {
+     "base": "2",
+     "clock": "binary cuts",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "exact value",
+     "object": "log2",
+     "quantifier": "all prefixes",
+     "relation": "identity",
+     "sign": "both",
+     "start": "1",
+     "word": "all"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "modulo 1",
+    "object": "log2",
+    "quantifier": "all prefixes",
+    "relation": "identity",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "The full residual of an exact representation after a common cut is determined modulo 1 by the true number minus the chosen head."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign0"
+   ],
+   "controls": [],
+   "derivation": "Specialize GF-578 to √2. Subtract along the same prefixes. A fixed normalized strict gap forces the count to grow.",
+   "evidence": "Paper proof",
+   "id": "rule:alternative-minus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-578"
+   ],
+   "requires": {
+    "rule:excess-minus": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "N^(1/4)",
+     "object": "sqrt2",
+     "quantifier": "liminf",
+     "relation": "upper",
+     "sign": "-",
+     "start": "1",
+     "word": "0"
+    },
+    "rule:sine": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "1/2 plus endpoints",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "raw sum",
+     "object": "real x",
+     "quantifier": "every block",
+     "relation": "upper",
+     "sign": "both",
+     "start": "u+1",
+     "word": "0|2"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "sqrt2",
+    "quantifier": "infinitely often",
+    "relation": "recurrence",
+    "sign": "-",
+    "start": "1",
+    "word": "0"
+   },
+   "statement": "Fourth-root sign test for recurrent trit 0 in ternary √2."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign2"
+   ],
+   "controls": [],
+   "derivation": "Specialize GF-578 to √2. Subtract along the same prefixes. A fixed normalized strict gap forces the count to grow.",
+   "evidence": "Paper proof",
+   "id": "rule:alternative-plus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-578"
+   ],
+   "requires": {
+    "rule:excess-plus": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "N^(1/4)",
+     "object": "sqrt2",
+     "quantifier": "liminf",
+     "relation": "upper",
+     "sign": "+",
+     "start": "1",
+     "word": "2"
+    },
+    "rule:sine": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "1/2 plus endpoints",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "raw sum",
+     "object": "real x",
+     "quantifier": "every block",
+     "relation": "upper",
+     "sign": "both",
+     "start": "u+1",
+     "word": "0|2"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "sqrt2",
+    "quantifier": "infinitely often",
+    "relation": "recurrence",
+    "sign": "+",
+    "start": "1",
+    "word": "2"
+   },
+   "statement": "Fourth-root sign test for recurrent trit 2 in ternary √2."
+  },
+  {
+   "aliases": [],
+   "controls": [],
+   "derivation": "Apply the sector certificate and the paper cover reduction. A total bound alone is insufficient.",
+   "evidence": "Finite certificate",
+   "id": "rule:beta",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-496",
+    "note:notes/phase55/w2-hail-engine-sol.md"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "column intervals",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "squared mass",
+    "object": "positive measures",
+    "quantifier": "all intervals",
+    "relation": "lower",
+    "sign": "both",
+    "start": "1",
+    "word": "any"
+   },
+   "statement": "The infimum of squared total masses whose convolution dominates length exceeds 585561/500000."
+  },
+  {
+   "aliases": [],
+   "controls": [],
+   "derivation": "Use the one-arrival formula and the separate CC-68 sweep. Further displacements contract the continuous norm.",
+   "evidence": "Finite certificate",
+   "id": "rule:boxes",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "CC-68"
+   ],
+   "requires": {
+    "rule:mixture": {
+     "base": "2",
+     "clock": "cyclic cells",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "TV",
+     "object": "finite group",
+     "quantifier": "finite law",
+     "relation": "upper",
+     "sign": "both",
+     "start": "0",
+     "word": "all"
+    }
+   },
+   "scope": {
+    "base": "2",
+    "clock": "cyclic cells",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "mesh plus tail",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "TV",
+    "object": "specified Poisson model",
+    "quantifier": "finite law",
+    "relation": "interval",
+    "sign": "both",
+    "start": "0",
+    "word": "154..163"
+   },
+   "statement": "Certified comparison of ten box norms plus the omitted mass and mesh charges for k=1000,j=100. Independent of the digit transfer."
+  },
+  {
+   "aliases": [
+    "Lambert"
+   ],
+   "controls": [],
+   "derivation": "Use CC-68 centering, mesh bound and prefix contraction on the actual limiting law. No finite digit sample rate.",
+   "evidence": "Paper proof",
+   "id": "rule:crossings",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "CC-68"
+   ],
+   "requires": {
+    "rule:boxes": {
+     "base": "2",
+     "clock": "cyclic cells",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "mesh plus tail",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "TV",
+     "object": "specified Poisson model",
+     "quantifier": "finite law",
+     "relation": "interval",
+     "sign": "both",
+     "start": "0",
+     "word": "154..163"
+    },
+    "rule:grid": {
+     "base": "2",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "probability",
+     "object": "Lambert rows",
+     "quantifier": "limiting law",
+     "relation": "law",
+     "sign": "both",
+     "start": "1",
+     "word": "all"
+    }
+   },
+   "scope": {
+    "base": "2",
+    "clock": "all binary starts",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "fixed j=100 k=1000",
+    "multiplier": "1",
+    "normalization": "TV",
+    "object": "translated Lambert sum",
+    "quantifier": "limiting law",
+    "relation": "threshold",
+    "sign": "both",
+    "start": "0",
+    "word": "all"
+   },
+   "statement": "For sum 1/(2^(1000l)−1)+3^(−100), first overlapping word lengths above 10,25,50,70,80 percent are 158,159,160,161,163."
+  },
+  {
+   "aliases": [
+    "doubling"
+   ],
+   "controls": [],
+   "derivation": "A parity flip between successive floors of 2x is exactly a trit 1 of 2x. Infinitely many flips give both parities arbitrarily late.",
+   "evidence": "Paper proof",
+   "id": "rule:doubled",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-569",
+    "GF-576"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "irrational x",
+    "quantifier": "infinitely often",
+    "relation": "implication",
+    "sign": "both",
+    "start": "1",
+    "word": "0|2"
+   },
+   "statement": "Recurrent middle trit in the double forces both outer trits of x."
+  },
+  {
+   "aliases": [
+    "logarithm",
+    "ln2",
+    "dyadic"
+   ],
+   "controls": [],
+   "derivation": "(1+2^-3)/(1−2^-2)^2=2. Take logarithms and expand absolutely convergent series.",
+   "evidence": "Paper proof",
+   "id": "rule:dyadic",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "CC-01"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "2",
+    "clock": "binary cuts",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "exact value",
+    "object": "log2",
+    "quantifier": "all prefixes",
+    "relation": "identity",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "ln 2 = 2 sum 1/(j4^j) + sum (−1)^(j+1)/(j8^j). Keep the entire tail at each cut."
+  },
+  {
+   "aliases": [
+    "Euler"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Paper proof",
+   "id": "rule:euler",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-491"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "irrational z",
+    "quantifier": "infinitely often",
+    "relation": "disjunction",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "For irrational z, at least one of z,4z,7z has all trits recurrent."
+  },
+  {
+   "aliases": [
+    "Euler"
+   ],
+   "controls": [],
+   "derivation": "Irrationality survives halving. Substitute z=e/2 before applying the disjunction.",
+   "evidence": "Paper proof",
+   "id": "rule:euler-half",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-491"
+   ],
+   "requires": {
+    "rule:euler": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "exact count",
+     "object": "irrational z",
+     "quantifier": "infinitely often",
+     "relation": "disjunction",
+     "sign": "both",
+     "start": "1",
+     "word": "all"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1/2",
+    "normalization": "exact count",
+    "object": "Euler e",
+    "quantifier": "infinitely often",
+    "relation": "disjunction",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "Taking z=e/2 yields the choice e/2,2e,7e/2. This cannot select e itself."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign0"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Open",
+   "id": "rule:excess-minus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-578"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "N^(1/4)",
+    "object": "sqrt2",
+    "quantifier": "liminf",
+    "relation": "upper",
+    "sign": "-",
+    "start": "1",
+    "word": "0"
+   },
+   "statement": "Missing one-sided upper estimate on (σS−E/√2)/N^(1/4) below √2/150 along an unbounded subsequence."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign2"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Open",
+   "id": "rule:excess-plus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-578"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "N^(1/4)",
+    "object": "sqrt2",
+    "quantifier": "liminf",
+    "relation": "upper",
+    "sign": "+",
+    "start": "1",
+    "word": "2"
+   },
+   "statement": "Missing one-sided upper estimate on (σS−E/√2)/N^(1/4) below √2/150 along an unbounded subsequence."
+  },
+  {
+   "aliases": [
+    "bad-triples"
+   ],
+   "controls": [],
+   "derivation": "Multiply the monic equation by 25. Complete the square in the explicit GF-568 bound with z=5x. Both coefficients remain integral.",
+   "evidence": "Paper proof",
+   "id": "rule:five",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-568"
+   ],
+   "requires": {
+    "rule:odd": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "explicit quadratic",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "exact count",
+     "object": "monic quadratic z",
+     "quantifier": "all prefixes",
+     "relation": "lower",
+     "sign": "both",
+     "start": "1",
+     "word": "0|2"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "O_x(1)",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "5",
+    "normalization": "exact count",
+    "object": "monic irrational quadratic x",
+    "quantifier": "all prefixes",
+    "relation": "lower",
+    "sign": "both",
+    "start": "1",
+    "word": "0|2"
+   },
+   "statement": "For x²=ax+b set z=5x. Then z²=(5a)z+25b, so T(5x,N)≥√N−O_x(1)."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "Pell"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Kernel-verified",
+   "id": "rule:floor",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-571",
+    "GF-576"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "Pell row l",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "integer floor",
+    "object": "sqrt2",
+    "quantifier": "every row",
+    "relation": "identity",
+    "sign": "both",
+    "start": "l=2",
+    "word": "parity"
+   },
+   "statement": "For x=√2, l≥2, i≤floor(log3(pq)), s=3^i, the doubled floor equals floor(s(p²+2q²)/(pq))."
+  },
+  {
+   "aliases": [],
+   "controls": [],
+   "derivation": "Binary offsets reindex the columns. Total ergodicity yields the same limiting law on every time residue. Lift the uniform unit orbit at denominator 3^j.",
+   "evidence": "Paper proof",
+   "id": "rule:grid",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "CC-61",
+    "CC-66"
+   ],
+   "requires": {
+    "rule:ringer": {
+     "base": "2",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "probability",
+     "object": "Lambert rows",
+     "quantifier": "limiting law",
+     "relation": "law",
+     "sign": "both",
+     "start": "1",
+     "word": "all"
+    }
+   },
+   "scope": {
+    "base": "2",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "probability",
+    "object": "Lambert rows",
+    "quantifier": "limiting law",
+    "relation": "law",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "For each fixed k and j the shifted overlapping law uses all rational time classes."
+  },
+  {
+   "aliases": [
+    "logarithm",
+    "ln2"
+   ],
+   "controls": [],
+   "derivation": "Expand exp(2πih3^n(head+tail)) as a product at the same n. Neither marginal determines its mean.",
+   "evidence": "Open",
+   "id": "rule:mixed",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-235"
+   ],
+   "requires": {
+    "rule:alignment": {
+     "base": "3",
+     "clock": "absolute fractional positions",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "universal",
+     "multiplier": "1",
+     "normalization": "modulo 1",
+     "object": "log2",
+     "quantifier": "all prefixes",
+     "relation": "identity",
+     "sign": "both",
+     "start": "1",
+     "word": "all"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "joint phase",
+    "object": "log2",
+    "quantifier": "unbounded common cuts",
+    "relation": "upper",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "Missing mixed harmonic for log 2 on the actual ternary starts after restoring the head and all residual terms."
+  },
+  {
+   "aliases": [
+    "Lambert"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Kernel-verified",
+   "id": "rule:mixture",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "CC-67"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "2",
+    "clock": "cyclic cells",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "TV",
+    "object": "finite group",
+    "quantifier": "finite law",
+    "relation": "upper",
+    "sign": "both",
+    "start": "0",
+    "word": "all"
+   },
+   "statement": "A convolution by a probability contracts the half-L1 distance from uniform on a finite group."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign0"
+   ],
+   "controls": [
+    "BA-308"
+   ],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Open",
+   "id": "rule:moment-minus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-576"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "Pell row l",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "signed sine",
+    "object": "sqrt2",
+    "quantifier": "arbitrarily late rows",
+    "relation": "upper",
+    "sign": "-",
+    "start": "l=3",
+    "word": "0"
+   },
+   "statement": "Missing one-sided upper estimate. At arbitrarily late rows l≥3, s=3^(floor(log3 pq)−3), σ sin(2π{s p/q}) < −1/8."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign2"
+   ],
+   "controls": [
+    "BA-308"
+   ],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Open",
+   "id": "rule:moment-plus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-576"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "Pell row l",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "signed sine",
+    "object": "sqrt2",
+    "quantifier": "arbitrarily late rows",
+    "relation": "upper",
+    "sign": "+",
+    "start": "l=3",
+    "word": "2"
+   },
+   "statement": "Missing one-sided upper estimate. At arbitrarily late rows l≥3, s=3^(floor(log3 pq)−3), σ sin(2π{s p/q}) < −1/8."
+  },
+  {
+   "aliases": [
+    "failure",
+    "Pell"
+   ],
+   "controls": [
+    "BA-308"
+   ],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Refuted",
+   "id": "rule:negative",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "BA-308"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "generic replacement",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "sqrt2",
+    "quantifier": "every row",
+    "relation": "false implication",
+    "sign": "both",
+    "start": "1",
+    "word": "parity"
+   },
+   "statement": "Independent scale and residue marginals do not imply a late centered Pell return."
+  },
+  {
+   "aliases": [
+    "bad-triples",
+    "GF-568"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Kernel-verified",
+   "id": "rule:odd",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-568",
+    "lean:NormalityChecker.Phase70Odd.odd_bound"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "explicit quadratic",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "monic quadratic z",
+    "quantifier": "all prefixes",
+    "relation": "lower",
+    "sign": "both",
+    "start": "1",
+    "word": "0|2"
+   },
+   "statement": "For z²=a z+b with integral a,b, count T of non-1 trits through N. 4N≤4T²+4(1+|2 floor(z)+1|+|a|)T+5+|4z−2a|."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "Ostrowski"
+   ],
+   "controls": [
+    "BA-308"
+   ],
+   "derivation": "Keep the absolute floor at the power from the initialized row. An accepted arbitrary tape cannot supply that input.",
+   "evidence": "Paper proof",
+   "id": "rule:pell",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-68",
+    "GF-473"
+   ],
+   "requires": {
+    "rule:floor": {
+     "base": "3",
+     "clock": "Pell row l",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "integer floor",
+     "object": "sqrt2",
+     "quantifier": "every row",
+     "relation": "identity",
+     "sign": "both",
+     "start": "l=2",
+     "word": "parity"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "Pell row l",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "integer lift",
+    "object": "sqrt2",
+    "quantifier": "every row",
+    "relation": "identity",
+    "sign": "both",
+    "start": "l=2",
+    "word": "parity"
+   },
+   "statement": "Use p+q√2=(1+√2)^l and (p′,q′)=(p+2q,p+q), norm (−1)^l. A digit automaton needs the expansion of the prescribed power."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "Pell"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Paper proof",
+   "id": "rule:periods",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "note:notes/phase58/w1-a2-pell-convergents-astra.md"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "Pell row l",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "period",
+    "object": "sqrt2",
+    "quantifier": "every row",
+    "relation": "limitation",
+    "sign": "both",
+    "start": "1",
+    "word": "1"
+   },
+   "statement": "Large Pell divisors alone do not give a position of 3^j."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign0"
+   ],
+   "controls": [],
+   "derivation": "Earlier cut j−3 tends to infinity. The strict sign gives the opposite floor parity. Apply GF-576 to that parity, not necessarily to the immediate next trit.",
+   "evidence": "Kernel-verified",
+   "id": "rule:return-minus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-576"
+   ],
+   "requires": {
+    "rule:moment-minus": {
+     "base": "3",
+     "clock": "Pell row l",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "signed sine",
+     "object": "sqrt2",
+     "quantifier": "arbitrarily late rows",
+     "relation": "upper",
+     "sign": "-",
+     "start": "l=3",
+     "word": "0"
+    },
+    "rule:pell": {
+     "base": "3",
+     "clock": "Pell row l",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "integer lift",
+     "object": "sqrt2",
+     "quantifier": "every row",
+     "relation": "identity",
+     "sign": "both",
+     "start": "l=2",
+     "word": "parity"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "sqrt2",
+    "quantifier": "infinitely often",
+    "relation": "recurrence",
+    "sign": "-",
+    "start": "1",
+    "word": "0"
+   },
+   "statement": "If the signed Pell moment test succeeds arbitrarily late, trit 0 recurs in ternary √2."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01",
+    "sign2"
+   ],
+   "controls": [],
+   "derivation": "Earlier cut j−3 tends to infinity. The strict sign gives the opposite floor parity. Apply GF-576 to that parity, not necessarily to the immediate next trit.",
+   "evidence": "Kernel-verified",
+   "id": "rule:return-plus",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-576"
+   ],
+   "requires": {
+    "rule:moment-plus": {
+     "base": "3",
+     "clock": "Pell row l",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "signed sine",
+     "object": "sqrt2",
+     "quantifier": "arbitrarily late rows",
+     "relation": "upper",
+     "sign": "+",
+     "start": "l=3",
+     "word": "2"
+    },
+    "rule:pell": {
+     "base": "3",
+     "clock": "Pell row l",
+     "convention": "ordinary fractional floor, half-open",
+     "endpoint": "0",
+     "exception": "none",
+     "initialization": "actual numerator",
+     "multiplier": "1",
+     "normalization": "integer lift",
+     "object": "sqrt2",
+     "quantifier": "every row",
+     "relation": "identity",
+     "sign": "both",
+     "start": "l=2",
+     "word": "parity"
+    }
+   },
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "sqrt2",
+    "quantifier": "infinitely often",
+    "relation": "recurrence",
+    "sign": "+",
+    "start": "1",
+    "word": "2"
+   },
+   "statement": "If the signed Pell moment test succeeds arbitrarily late, trit 2 recurs in ternary √2."
+  },
+  {
+   "aliases": [
+    "Lambert"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "External input",
+   "id": "rule:ringer",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "CC-51"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "2",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "probability",
+    "object": "Lambert rows",
+    "quantifier": "limiting law",
+    "relation": "law",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "Ringer, Hexagon 2612.01141v1, Theorem 3.6, resonant word law. External arithmetic input, unrefereed."
+  },
+  {
+   "aliases": [
+    "BC-01"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Kernel-verified",
+   "id": "rule:sample",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "lean:NormalityChecker.Phase72Parity.row_six"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "one row",
+    "object": "sqrt2",
+    "quantifier": "finite prefix",
+    "relation": "example",
+    "sign": "both",
+    "start": "1",
+    "word": "2"
+   },
+   "statement": "Finite row six has an odd floor but reads an immediate 1."
+  },
+  {
+   "aliases": [
+    "product"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Paper proof",
+   "id": "rule:shell",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "ST-35"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "2",
+    "clock": "common shell",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "actual numerator",
+    "multiplier": "1",
+    "normalization": "exact count",
+    "object": "BC-50",
+    "quantifier": "all shells",
+    "relation": "decomposition",
+    "sign": "both",
+    "start": "1",
+    "word": "000"
+   },
+   "statement": "Whole-time cycle decomposition of the 3,5 Stoneham product. A shell statistic requires both initialized clocks."
+  },
+  {
+   "aliases": [
+    "signed"
+   ],
+   "controls": [
+    "alternating-01"
+   ],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Kernel-verified",
+   "id": "rule:sine",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-577"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "absolute fractional positions",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "1/2 plus endpoints",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "raw sum",
+    "object": "real x",
+    "quantifier": "every block",
+    "relation": "upper",
+    "sign": "both",
+    "start": "u+1",
+    "word": "0|2"
+   },
+   "statement": "E/√2−σS−σ(s_u−s_v)/4≤π(1+1/√2)²(C+1/2) for each sign, on [u,v)."
+  },
+  {
+   "aliases": [],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Paper proof",
+   "id": "rule:stationary",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "GF-299",
+    "GF-405"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "prefix-suffix flow",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "universal",
+    "multiplier": "1",
+    "normalization": "probability",
+    "object": "stationary word law",
+    "quantifier": "finite law",
+    "relation": "balance",
+    "sign": "both",
+    "start": "1",
+    "word": "all"
+   },
+   "statement": "Phase 46 stationary flow conservation for a finite alphabet and bounded word width."
+  },
+  {
+   "aliases": [
+    "√2",
+    "BC-01"
+   ],
+   "controls": [],
+   "derivation": "Apply the cited statement in the displayed domain.",
+   "evidence": "Paper proof",
+   "id": "rule:subshift",
+   "missing": [],
+   "private": false,
+   "proofs": [
+    "BA-308"
+   ],
+   "requires": {},
+   "scope": {
+    "base": "3",
+    "clock": "Pell row l",
+    "convention": "ordinary fractional floor, half-open",
+    "endpoint": "0",
+    "exception": "none",
+    "initialization": "generic replacement",
+    "multiplier": "1",
+    "normalization": "integer lift",
+    "object": "sqrt2",
+    "quantifier": "every row",
+    "relation": "countermodel",
+    "sign": "both",
+    "start": "l=2",
+    "word": "parity"
+   },
+   "statement": "A generic shift may have the correct separate marginals and miss the joint target."
+  }
+ ]
+}

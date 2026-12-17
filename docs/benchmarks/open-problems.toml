@@ -6,7 +6,8 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 46"
+# Previous status snapshot: Phase 46.
+status_as_of = "14 December 2026 (Phase 69)"
 id_prefix = "EOP"
 
 [[problem]]
@@ -170,29 +171,26 @@ id = "EOP-06"
 title = "Binary normality and digit density of the Erdős–Borwein constant"
 domain = "lambert"
 statement = "Let E be the Erdős–Borwein constant, the sum over n ≥ 1 of 1/(2^n − 1), which equals the sum of d(n)/2^n with d(n) the number of divisors of n. Is E normal in base 2? Is the density of binary ones in E equal to 1/2?"
-tracker_status = "Open. E is irrational by Erdős 1948. Bailey and Crandall 2002, Theorem 5.5, show that binary normality of E is equivalent to equidistribution of an explicit sequence of fractional parts. Their term 2-dense refers to density of the doubling orbit of E, which is binary disjunctivity; that is a different property from the open one-frequency question on this card."
-project_status = "Open"
-status_basis = "Erdős 1948 proves irrationality only. No published or registered result decides binary normality or the density of ones. Binary disjunctivity (the 2-dense property of Bailey and Crandall), positive lower word frequencies and a strict upper discrepancy bound are weaker properties. A 2026 external Lean release (Sude) and a public unrefereed claim (Cult) also concern disjunctivity and positive word frequencies, which are weaker properties."
-resolved_part = ""
-open_part = "Binary simple normality (density of ones equal to 1/2) and full binary normality of E. Both digit-frequency questions on this card remain open."
-internal_progress = "GF-57 kernel-verifies binary disjunctivity of E, which is the doubling-orbit density (2-dense) property of Bailey and Crandall. GF-127 gives a written reconstruction of positive lower frequency of every fixed binary word in late windows, so each binary digit has positive lower frequency and D⁺(E; 2^s) < 1 for each fixed s. BC-37, BF-18, CC-21, BA-06 and BA-25 support the distinction between disjunctivity, positive lower word frequency and normality, and BA-06 records the sharp limits of the 16-column and correlation-order methods. W1-O1 Section 6 separates this constant from other Lambert supports. None of these decides binary normality or the density of ones. GF-375 and GF-378 limit carry and collision inferences from transport observations. GF-376 improves a bound for the separate ordinary value E(4). The normality and binary digit density questions on this card concern E(2)."
+tracker_status = "Earlier literature snapshot (4 December 2026). Open. E is irrational by Erdős 1948. Bailey and Crandall 2002, Theorem 5.5, show that binary normality of E is equivalent to equidistribution of an explicit sequence of fractional parts. Their term 2-dense refers to density of the doubling orbit of E, which is binary disjunctivity; that is a different property from the one-frequency question on this card."
+project_status = "Resolved in written proof"
+status_basis = "CC-51 and CC-52 use Ringer (2026), Theorem A and Corollary 3.9. The limiting one frequency is strictly below one half. The separate external Lean replay is outside the local formal registry. Provisional: Ringer (2026) is an unrefereed preprint, and this resolution will be revisited if the preprint is revised or does not survive review."
+resolved_part = "No to both questions by CC-51 and CC-52 using Ringer (2026). The binary one frequency lies in [0.49245421, 0.49245709], so simple normality and hence normality fail."
+open_part = ""
+internal_progress = "CC-49 predicted a containing interval in a comparison model. Ringer proved the arithmetic transfer. CC-51 and CC-52 record the word probabilities (OB-27) and strict bias (BC-37). GF-57 and GF-127 give the earlier disjunctivity and local frequency results."
 internal_evidence = "Paper proof"
-sources = [
-  "P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66",
-  "D. H. Bailey and R. E. Crandall, Random generators and normal numbers, Experimental Mathematics 11 (2002), 527–546",
-]
+sources = ["P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66", "D. H. Bailey and R. E. Crandall, Random generators and normal numbers, Experimental Mathematics 11 (2002), 527–546", "Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint"]
 links = [
   { label = "Bailey–Crandall 2002, DOI", url = "https://doi.org/10.1080/10586458.2002.10504704" },
 ]
 tracker_ids = []
 formal_conjectures = ""
-status_checked = "2026-12-04, repository literature audit of Phase 25 and the Phase 45 R4 review; primary papers not re-read in this phase"
+status_checked = "2026-12-14, Ringer v1 and the local written deductions. The earlier tracker description is retained separately."
 bc_ids = ["BC-37"]
 bf_ids = ["BF-18"]
-registry_ids = ["GF-127", "GF-57", "CC-21", "GF-375", "GF-376", "GF-378"]
+registry_ids = ["GF-127", "GF-57", "CC-21", "GF-375", "GF-376", "GF-378", "CC-51", "CC-52"]
 barrier_ids = ["BA-06", "BA-25", "BA-175", "BA-178"]
 manuscripts = ["09-erdos-borwein-note"]
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md"]
+notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-fg-partitions-lambert-sol.md", "notes/phase69/README.md"]
 
 [[problem]]
 id = "EOP-07"
@@ -444,18 +442,19 @@ domain = "irrationality"
 statement = "Let A be an infinite set of positive integers. Is the sum over n in A of 1/(2^n − 1) irrational?"
 tracker_status = "Listed as Erdős Problems #257 for every infinite set A, with a Formal Conjectures statement. The live tracker page, read in the Phase 46 R2 review of 2026-12-04, confirms the statement and reports the prime and prime-power cases as settled. The formal catalogue marks both the full-support case and the general reciprocal-summable case research solved with external proof links, and keeps the general conjecture research open. Its use of the natural numbers is equivalent to the positive-exponent statement, because Lean's real 1/0 term contributes zero."
 project_status = "Partially resolved"
-status_basis = "Erdős 1948, page 63, proves irrationality for A equal to the set of all positive integers, where the sum is the Lambert series of the divisor function. Erdős, in a paper in the Mathematics Student, page 222, proves the case of pairwise coprime A with convergent sum of 1/n and states the removal of coprimality without details. Tao and Teräväinen, arXiv:2512.01739 version 2, Theorem 1.3, prove the prime case, which the tracker lists separately as #69, and leave the details of the prime-power modification to the reader. Borwein 1991, Theorem 4, and Borwein 1992, Theorem 1, give irrationality for sums with a fixed rational shift, which settles proper infinite supports such as the arithmetic progressions a + dn. The repository proves irrationality for the divisibility-chain subfamily, in a written proof from the GF-342 denominator identity. The general infinite-set question is undecided in every source examined."
-resolved_part = "Erdős 1948, page 63: irrationality of the sum when A is the set of all positive integers. Erdős, Mathematics Student paper, page 222: the case of pairwise coprime A with convergent sum of 1/n, with the removal of coprimality stated without details. Tao and Teräväinen 2025, version 2, Theorem 1.3: the prime case; the prime-power modification is left to the reader in that preprint, and the live tracker reports it as settled. Borwein 1991 and 1992: fixed rational shifts. For A = a + dn with n ≥ 1, write a = a0 + dm with 0 ≤ a0 < d, take q = 2^d and factor out 2^a0. Starting the progression at a different index changes the sum by a finite rational correction. The 1991 author scan states a single constant shift whose sign in Theorem 4 differs from the one in the statement, and the 1992 paper, Theorem 1, covers fixed rational shifts independently, so either gives a proper-support case. In the repository record, W1-O1 Section 6 gives a written proof of irrationality when A is a strict divisibility chain a_1 < a_2 < … with a_1 ≥ 2 and a_(j+1)/a_j an integer at least 2, using the denominator identity of GF-342. The Tao and Teräväinen result is external input, unrefereed, and is not credited to the repository."
-open_part = "Irrationality for an arbitrary infinite set A, in particular for sparse sets without divisibility structure and for restricted supports beyond what the cited sources prove. The divisibility-chain proof and the digit laws of GF-384 and GF-385 do not extend to other sets."
+status_basis = "Erdős 1948, page 63, proves irrationality for A equal to the set of all positive integers, where the sum is the Lambert series of the divisor function. Erdős, in a paper in the Mathematics Student, page 222, proves the case of pairwise coprime A with convergent sum of 1/n and states the removal of coprimality without details. Tao and Teräväinen, arXiv:2512.01739 version 2, Theorem 1.3, prove the prime case, which the tracker lists separately as #69, and leave the details of the prime-power modification to the reader. Borwein 1991, Theorem 4, and Borwein 1992, Theorem 1, give irrationality for sums with a fixed rational shift, which settles proper infinite supports such as the arithmetic progressions a + dn. The repository proves irrationality for the divisibility-chain subfamily, in a written proof from the GF-342 denominator identity. The general infinite-set question is undecided in every source examined. CC-55 records the additional restrictions from Ringer (2026). Ringer (2026), Theorems 7.3 and 9.6 and the proof of Corollary 9.7, also distinguish prime support from nonzero shifts."
+resolved_part = "Erdős 1948, page 63: irrationality of the sum when A is the set of all positive integers. Erdős, Mathematics Student paper, page 222: the case of pairwise coprime A with convergent sum of 1/n, with the removal of coprimality stated without details. Tao and Teräväinen 2025, version 2, Theorem 1.3: the prime case; the prime-power modification is left to the reader in that preprint, and the live tracker reports it as settled. Borwein 1991 and 1992: fixed rational shifts. For A = a + dn with n ≥ 1, write a = a0 + dm with 0 ≤ a0 < d, take q = 2^d and factor out 2^a0. Starting the progression at a different index changes the sum by a finite rational correction. The 1991 author scan states a single constant shift whose sign in Theorem 4 differs from the one in the statement, and the 1992 paper, Theorem 1, covers fixed rational shifts independently, so either gives a proper-support case. In the repository record, W1-O1 Section 6 gives a written proof of irrationality when A is a strict divisibility chain a_1 < a_2 < … with a_1 ≥ 2 and a_(j+1)/a_j an integer at least 2, using the denominator identity of GF-342. The Tao and Teräväinen result is external input, unrefereed, and is not credited to the repository. Ringer (2026), 9.5(ii), 9.8 and Remark 9.10, gives irrationality if the reciprocals of the nonprimes in A or those of the complement have finite sum. This includes the nonsquares. For all prime indices the sum is normal in base two. Every infinite subset of the positive indices p + s for prime p and a fixed nonzero integer s gives an irrational, binary nonnormal sum. The nonsquare support also gives a binary nonnormal sum. See CC-55."
+open_part = "Irrationality for an arbitrary infinite set A remains open when both reciprocal sums diverge. Divergence is only necessary for rationality."
 internal_progress = "GF-342 gives the reflected prefix and the denominator structure of divisibility-chain Lambert sums, with exact word frequencies in the defining radix. GF-384 and GF-385 give kernel-verified and written simple-nonnormality and word-law results for strict chains, with radix 2 as a special case of b ≥ 2. The irrationality of the chain sums follows from the integrality of the scaled partial sums and a tail bound, a Paper proof with no first-in-literature claim, because chains lie in the reciprocal-summable sparse setting. In detail, the integer 2^(a_k) − 1 clears the entire prefix of the sum, and the strictly positive scaled tail is at most 2/(2^(a_k) + 1) and tends to zero, which contradicts a fixed rational denominator. The Phase 46 R2 review checked this argument. BC-37 is the case of A equal to all positive integers. W1-O1 Section 6 distinguishes the subclass from the factorial denominators of EOP-03 and EOP-04."
 internal_evidence = "Paper proof"
 sources = [
   "P. Erdős, On arithmetical properties of Lambert series, Journal of the Indian Mathematical Society 12 (1948), 63–66",
-  "P. Erdős, a paper on the irrationality of certain series in The Mathematics Student, listed under 1969 in the Erdős bibliography, page 222, as cited in the Phase 46 R2 review; its volume and exact title were not independently confirmed",
+  "P. Erdős, On the irrationality of certain series, The Mathematics Student 36 (1968), 222–226, published 1969, bibliography as recorded by Ringer (2026), E68",
   "P. Erdős and R. L. Graham, Old and new problems and results in combinatorial number theory, Monographies de L'Enseignement Mathématique 28 (1980)",
   "P. B. Borwein, On the irrationality of Σ(1/(q^n + r)), Journal of Number Theory 37 (1991), 253–259",
   "P. B. Borwein, On the irrationality of certain series, Mathematical Proceedings of the Cambridge Philosophical Society 112 (1992), 141–146",
   "T. Tao and J. Teräväinen, Quantitative correlations and some problems on prime factors of consecutive integers, arXiv:2512.01739 version 2 (2025), Theorem 1.3; unrefereed",
+  "Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint",
 ]
 links = [
   { label = "Erdős Problems, problem 257", url = "https://www.erdosproblems.com/257" },
@@ -464,10 +463,18 @@ links = [
 ]
 tracker_ids = ["Erdős Problems #257"]
 formal_conjectures = "FormalConjectures/ErdosProblems/257.lean"
-status_checked = "2026-12-04, the Phase 46 R2 review of the live tracker page, the Formal Conjectures source, the Erdős 1948 and Mathematics Student texts, the Borwein 1991 and 1992 papers and Tao and Teräväinen version 2, with the Borwein titles and page ranges and the Tao and Teräväinen version and Theorem 1.3 rechecked in the repair pass; the attribution of the problem to Erdős and Graham follows the Kovač–Tao discussion"
+status_checked = "2026-12-14, Ringer v1 and the local written deductions. The earlier tracker description is retained separately."
 bc_ids = ["BC-37"]
 bf_ids = ["BF-15", "BF-18"]
-registry_ids = ["GF-342", "GF-384", "GF-385", "GF-425", "GF-426"]
+registry_ids = ["GF-342", "GF-384", "GF-385", "GF-425", "GF-426", "CC-55"]
 barrier_ids = ["BA-204"]
 manuscripts = ["candidate-l-divisibility-chain-v2"]
-notes = ["notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w1-hj-phases-chains-sol.md", "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md", "notes/phase46/w1-o-external-problems-sol.md", "notes/phase46/s0-audit-phase45-sol.md"]
+notes = [
+  "notes/phase45/w1-o1-open-problems-sol.md",
+  "notes/phase45/w1-hj-phases-chains-sol.md",
+  "notes/phase46/w1-p2-benchmarks-glossary-site-sonnet.md",
+  "notes/phase46/w1-o-external-problems-sol.md",
+  "notes/phase46/s0-audit-phase45-sol.md",
+  "notes/phase69/README.md",
+  "notes/phase69/Families.md",
+]

@@ -2,3 +2,4 @@
 /.verification-cache/
 __pycache__/
 /site/
+/.env

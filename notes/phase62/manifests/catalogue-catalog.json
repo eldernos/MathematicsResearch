@@ -1,0 +1,50 @@
+{
+  "data_root_status": "available",
+  "databases": [
+    {
+      "candidate_count": 14931,
+      "id": "2f7c2e1350da2aad5775df0686788ecccd2e27249bcae60f6d5be9f195dcd498",
+      "incomplete_count": 0,
+      "name": "ln2-grind.sqlite",
+      "schema_version": 2,
+      "status": "available",
+      "unreadable_count": 0
+    },
+    {
+      "candidate_count": 43264,
+      "id": "ad4510f350c8bfa368a69c59cfa4dfe6d731d7b8e6bee98a97811a3b7f24ec15",
+      "incomplete_count": 0,
+      "name": "log-multi.sqlite",
+      "schema_version": 2,
+      "status": "available",
+      "unreadable_count": 0
+    },
+    {
+      "candidate_count": 800,
+      "id": "23a4eff118cc70a5dcf44d55e90e0001054bc5a3d4f51aa865aba0aabf37de9b",
+      "incomplete_count": 0,
+      "name": "mixed-clocks.sqlite",
+      "schema_version": 2,
+      "status": "available",
+      "unreadable_count": 0
+    },
+    {
+      "candidate_count": 24,
+      "id": "0f9fa7dd7bac6d8390f73289a8309c315de7cd178c1af84988365a473562ce62",
+      "incomplete_count": 0,
+      "name": "smoke.sqlite",
+      "schema_version": 2,
+      "status": "available",
+      "unreadable_count": 0
+    },
+    {
+      "candidate_count": 2046,
+      "id": "9d90d3be047bd450cef4e392735cfdcae4e51dbad2b1605cec2efc27dd0efe7c",
+      "incomplete_count": 0,
+      "name": "theta-order3.sqlite",
+      "schema_version": 2,
+      "status": "available",
+      "unreadable_count": 0
+    }
+  ]
+}

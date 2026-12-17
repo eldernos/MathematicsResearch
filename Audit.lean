@@ -1,6 +1,836 @@
 import NormalityChecker
 import Lean.Util.CollectAxioms
 
+-- Phase 72, Phase72Parity
+#print axioms NormalityChecker.Phase72Parity.parity_eq
+#print axioms NormalityChecker.Phase72Parity.parity_odd_iff
+#print axioms NormalityChecker.Phase72Parity.parity_even_iff
+#print axioms NormalityChecker.Phase72Parity.odd_of_two
+#print axioms NormalityChecker.Phase72Parity.even_of_zero
+#print axioms NormalityChecker.Phase72Parity.frac_ne_half
+#print axioms NormalityChecker.Phase72Parity.no_positive_tail
+#print axioms NormalityChecker.Phase72Parity.two_of_odd
+#print axioms NormalityChecker.Phase72Parity.zero_of_even
+#print axioms NormalityChecker.Phase72Parity.odd_iff_two
+#print axioms NormalityChecker.Phase72Parity.even_iff_zero
+#print axioms NormalityChecker.Phase72Parity.floor_step
+#print axioms NormalityChecker.Phase72Parity.flip_iff
+#print axioms NormalityChecker.Phase72Parity.middle_of_both
+#print axioms NormalityChecker.Phase72Parity.middle_iff_outer
+#print axioms NormalityChecker.Phase72Parity.floor_window
+#print axioms NormalityChecker.Phase72Parity.no_boundary
+#print axioms NormalityChecker.Phase72Parity.earlier_trit
+#print axioms NormalityChecker.Phase72Parity.earlier_floor
+#print axioms NormalityChecker.Phase72Parity.jj_from_three
+#print axioms NormalityChecker.Phase72Parity.entry_rows
+#print axioms NormalityChecker.Phase72Parity.cut_ge
+#print axioms NormalityChecker.Phase72Parity.scale_bound
+#print axioms NormalityChecker.Phase72Parity.phase_eq_fract
+#print axioms NormalityChecker.Phase72Parity.earlier_phase
+#print axioms NormalityChecker.Phase72Parity.sin_near_half_turn
+#print axioms NormalityChecker.Phase72Parity.sin_pi_div_27_lt
+#print axioms NormalityChecker.Phase72Parity.signed_sine
+#print axioms NormalityChecker.Phase72Parity.signed_quadratic_iff
+#print axioms NormalityChecker.Phase72Parity.row_bound
+#print axioms NormalityChecker.Phase72Parity.im_one
+#print axioms NormalityChecker.Phase72Parity.re_two
+#print axioms NormalityChecker.Phase72Parity.moment_linear
+#print axioms NormalityChecker.Phase72Parity.common_sign_bound
+#print axioms NormalityChecker.Phase72Parity.odd_of_plus
+#print axioms NormalityChecker.Phase72Parity.even_of_minus
+#print axioms NormalityChecker.Phase72Parity.Late.mono
+#print axioms NormalityChecker.Phase72Parity.late_iff_single
+#print axioms NormalityChecker.Phase72Parity.late_parity
+#print axioms NormalityChecker.Phase72Parity.two_of_plus
+#print axioms NormalityChecker.Phase72Parity.zero_of_minus
+#print axioms NormalityChecker.Phase72Parity.middle_of_separate
+#print axioms NormalityChecker.Phase72Parity.recurrence_of_joint
+#print axioms NormalityChecker.Phase72Parity.recurrence_of_small_moments
+#print axioms NormalityChecker.Phase72Parity.row_four
+#print axioms NormalityChecker.Phase72Parity.row_six
+
+-- Phase 72, Phase72Sine
+#print axioms NormalityChecker.Phase72Sine.r_sq
+#print axioms NormalityChecker.Phase72Sine.r_pos
+#print axioms NormalityChecker.Phase72Sine.r_eq_inv
+#print axioms NormalityChecker.Phase72Sine.K_pos
+#print axioms NormalityChecker.Phase72Sine.cubic_identity
+#print axioms NormalityChecker.Phase72Sine.potential_telescope
+#print axioms NormalityChecker.Phase72Sine.core_bound
+#print axioms NormalityChecker.Phase72Sine.Cnt_range
+#print axioms NormalityChecker.Phase72Sine.Cnt_cast
+#print axioms NormalityChecker.Phase72Sine.sn_eq_frac
+#print axioms NormalityChecker.Phase72Sine.sn_succ
+#print axioms NormalityChecker.Phase72Sine.sn_ge
+#print axioms NormalityChecker.Phase72Sine.sn_le
+#print axioms NormalityChecker.Phase72Sine.E_eq
+#print axioms NormalityChecker.Phase72Sine.E_div_sqrt
+#print axioms NormalityChecker.Phase72Sine.E_nonneg
+#print axioms NormalityChecker.Phase72Sine.P2_nonneg
+#print axioms NormalityChecker.Phase72Sine.P0_nonneg
+#print axioms NormalityChecker.Phase72Sine.P2_le_half
+#print axioms NormalityChecker.Phase72Sine.P0_le_half
+#print axioms NormalityChecker.Phase72Sine.neg_sn_le
+#print axioms NormalityChecker.Phase72Sine.sn_le_P0
+#print axioms NormalityChecker.Phase72Sine.max_step
+#print axioms NormalityChecker.Phase72Sine.P2_step
+#print axioms NormalityChecker.Phase72Sine.P0_step
+#print axioms NormalityChecker.Phase72Sine.sine_block_two_endpoint
+#print axioms NormalityChecker.Phase72Sine.sine_block_zero_endpoint
+#print axioms NormalityChecker.Phase72Sine.sine_block_two
+#print axioms NormalityChecker.Phase72Sine.sine_block_zero
+#print axioms NormalityChecker.Phase72Sine.sine_block
+#print axioms NormalityChecker.Phase72Sine.Cnt_le_of_absent
+#print axioms NormalityChecker.Phase72Sine.recurs_of_unbounded
+#print axioms NormalityChecker.Phase72Sine.recurs_of_ratio
+#print axioms NormalityChecker.Phase72Sine.both_recur_of_ratio
+#print axioms NormalityChecker.Phase72Sine.abs_ed_le
+#print axioms NormalityChecker.Phase72Sine.one_sub_cos_ge
+#print axioms NormalityChecker.Phase72Sine.E_term_eq
+#print axioms NormalityChecker.Phase72Sine.E_term_ge
+#print axioms NormalityChecker.Phase72Sine.ed_succ
+#print axioms NormalityChecker.Phase72Sine.ed_eq_zero_of_small
+#print axioms NormalityChecker.Phase72Sine.E_mono
+#print axioms NormalityChecker.Phase72Sine.E_split
+#print axioms NormalityChecker.Phase72Sine.eventually_small_of_bounded
+#print axioms NormalityChecker.Phase72Sine.E_tendsto_of_irrational
+#print axioms NormalityChecker.Phase72Sine.recurs_of_ratio_irrational
+#print axioms NormalityChecker.Phase72Sine.both_recur_of_ratio_irrational
+#print axioms NormalityChecker.Phase72Sine.pow3_mod8
+#print axioms NormalityChecker.Phase72Sine.eighth_frac
+#print axioms NormalityChecker.Phase72Sine.sn_eighth
+#print axioms NormalityChecker.Phase72Sine.trit_eighth
+#print axioms NormalityChecker.Phase72Sine.eighth_exact
+#print axioms NormalityChecker.Phase72Sine.coefficient_sharp
+
+-- Phase 72, Phase72Mixture
+#print axioms NormalityChecker.Phase72Mixture.halfL1_add_le
+#print axioms NormalityChecker.Phase72Mixture.halfL1_scale
+#print axioms NormalityChecker.Phase72Mixture.event_le_halfL1
+#print axioms NormalityChecker.Phase72Mixture.halfL1_eq_event
+#print axioms NormalityChecker.Phase72Mixture.sum_centered
+#print axioms NormalityChecker.Phase72Mixture.sum_shiftAvg
+#print axioms NormalityChecker.Phase72Mixture.centered_conv
+#print axioms NormalityChecker.Phase72Mixture.abs_shiftAvg_le
+#print axioms NormalityChecker.Phase72Mixture.halfL1_shiftAvg_le
+#print axioms NormalityChecker.Phase72Mixture.tv_conv_le
+#print axioms NormalityChecker.Phase72Mixture.shiftAvg_le
+#print axioms NormalityChecker.Phase72Mixture.abs_centered_conv_le
+#print axioms NormalityChecker.Phase72Mixture.kept_nonneg
+#print axioms NormalityChecker.Phase72Mixture.sum_kept
+#print axioms NormalityChecker.Phase72Mixture.sum_partialError
+#print axioms NormalityChecker.Phase72Mixture.centered_mixture
+#print axioms NormalityChecker.Phase72Mixture.tv_mixture_le
+#print axioms NormalityChecker.Phase72Mixture.partial_le_tv_mixture_add
+#print axioms NormalityChecker.Phase72Mixture.mixture_mass_le
+#print axioms NormalityChecker.Phase72Mixture.event_lower
+#print axioms NormalityChecker.Phase72Mixture.jumpError_eq
+#print axioms NormalityChecker.Phase72Mixture.halfL1_jumpError_le
+#print axioms NormalityChecker.Phase72Mixture.tv_mixture_le_submass
+#print axioms NormalityChecker.Phase72Mixture.event_lower_submass
+#print axioms NormalityChecker.Phase72Mixture.shiftAvg_atoms
+#print axioms NormalityChecker.Phase72Mixture.box_partial_eq
+#print axioms NormalityChecker.Phase72Mixture.gridNorm_eq
+#print axioms NormalityChecker.Phase72Mixture.gridNorm_segments
+#print axioms NormalityChecker.Phase72Mixture.gridNorm_positive
+#print axioms NormalityChecker.Phase72Mixture.gridNorm_mass
+#print axioms NormalityChecker.Phase72Mixture.grid_conv_height
+#print axioms NormalityChecker.Phase72Mixture.grid_mixture_le
+#print axioms NormalityChecker.Phase72Mixture.grid_event_lower
+
+-- Phase 71, Phase71Pell
+#print axioms NormalityChecker.Phase71Pell.eps_cases
+#print axioms NormalityChecker.Phase71Pell.eps_sq
+#print axioms NormalityChecker.Phase71Pell.bigA_sq
+#print axioms NormalityChecker.Phase71Pell.bigA_coprime
+#print axioms NormalityChecker.Phase71Pell.bigA_ge
+#print axioms NormalityChecker.Phase71Pell.res_modEq
+#print axioms NormalityChecker.Phase71Pell.res_modEq_q
+#print axioms NormalityChecker.Phase71Pell.res_modEq_p
+#print axioms NormalityChecker.Phase71Pell.key_real
+#print axioms NormalityChecker.Phase71Pell.floor_reader
+#print axioms NormalityChecker.Phase71Pell.key_bounds
+#print axioms NormalityChecker.Phase71Pell.not_dvd_res
+#print axioms NormalityChecker.Phase71Pell.fract_reader_res
+#print axioms NormalityChecker.Phase71Pell.fract_reader
+#print axioms NormalityChecker.Phase71Pell.trit_eq_fract
+#print axioms NormalityChecker.Phase71Pell.trit_reader
+#print axioms NormalityChecker.Phase71Pell.not_dvd_of_mid
+#print axioms NormalityChecker.Phase71Pell.reader_eq_one
+#print axioms NormalityChecker.Phase71Pell.trit_one_of_mid
+#print axioms NormalityChecker.Phase71Pell.trit_one_iff_mid
+#print axioms NormalityChecker.Phase71Pell.fract_tA
+#print axioms NormalityChecker.Phase71Pell.phase_identity
+#print axioms NormalityChecker.Phase71Pell.phase_eq
+#print axioms NormalityChecker.Phase71Pell.mid_iff_real
+#print axioms NormalityChecker.Phase71Pell.trit_one_iff_phase
+#print axioms NormalityChecker.Phase71Pell.fold_core
+#print axioms NormalityChecker.Phase71Pell.mid_of_fold
+#print axioms NormalityChecker.Phase71Pell.trit_one_of_fold
+#print axioms NormalityChecker.Phase71Pell.fold_of_wide
+#print axioms NormalityChecker.Phase71Pell.wide_of_rect
+#print axioms NormalityChecker.Phase71Pell.floor_three_pow_mul
+#print axioms NormalityChecker.Phase71Pell.trit_eq_sqrt
+#print axioms NormalityChecker.Phase71Pell.trit_eq_sqrt_mod
+#print axioms NormalityChecker.Phase71Pell.pp_succ
+#print axioms NormalityChecker.Phase71Pell.qq_succ
+#print axioms NormalityChecker.Phase71Pell.pell_norm
+#print axioms NormalityChecker.Phase71Pell.pell_isNorm
+#print axioms NormalityChecker.Phase71Pell.eps_pell
+#print axioms NormalityChecker.Phase71Pell.pell_real
+#print axioms NormalityChecker.Phase71Pell.pell_add
+#print axioms NormalityChecker.Phase71Pell.pell_double
+#print axioms NormalityChecker.Phase71Pell.pp_eq_qq_add
+#print axioms NormalityChecker.Phase71Pell.one_le_pp
+#print axioms NormalityChecker.Phase71Pell.one_le_qq
+#print axioms NormalityChecker.Phase71Pell.bounds_two
+#print axioms NormalityChecker.Phase71Pell.PP_pos
+#print axioms NormalityChecker.Phase71Pell.PP_succ_gt
+#print axioms NormalityChecker.Phase71Pell.tt_le
+#print axioms NormalityChecker.Phase71Pell.PP_lt_three_tt
+#print axioms NormalityChecker.Phase71Pell.jj_succ
+#print axioms NormalityChecker.Phase71Pell.jj_ge
+#print axioms NormalityChecker.Phase71Pell.not_dvd_pow_three
+#print axioms NormalityChecker.Phase71Pell.pell_not_dvd
+#print axioms NormalityChecker.Phase71Pell.wide_of_rect_row
+#print axioms NormalityChecker.Phase71Pell.fold_of_wide_row
+#print axioms NormalityChecker.Phase71Pell.mid_of_fold_row
+#print axioms NormalityChecker.Phase71Pell.pell_trit_reader
+#print axioms NormalityChecker.Phase71Pell.pell_trit_one_iff_mid
+#print axioms NormalityChecker.Phase71Pell.pell_trit_one_iff_phase
+#print axioms NormalityChecker.Phase71Pell.pell_sqrt_reader
+#print axioms NormalityChecker.Phase71Pell.pell_trit_one_of_mid
+#print axioms NormalityChecker.Phase71Pell.pell_trit_one_of_fold
+#print axioms NormalityChecker.Phase71Pell.jj_one
+#print axioms NormalityChecker.Phase71Pell.jj_two
+#print axioms NormalityChecker.Phase71Pell.row_one_exception
+#print axioms NormalityChecker.Phase71Pell.row_two_witness
+#print axioms NormalityChecker.Phase71Pell.C_mono
+#print axioms NormalityChecker.Phase71Pell.C_succ_of
+#print axioms NormalityChecker.Phase71Pell.recurrent_iff_unbounded
+#print axioms NormalityChecker.Phase71Pell.outer_recurrence_of_middle
+#print axioms NormalityChecker.Phase71Pell.recurrence_of_rows
+#print axioms NormalityChecker.Phase71Pell.recurrence_of_mid
+#print axioms NormalityChecker.Phase71Pell.recurrence_of_fold
+#print axioms NormalityChecker.Phase71Pell.recurrence_of_rect
+
+-- Phase 71, Phase71Blocks
+#print axioms NormalityChecker.Phase71Blocks.R_shift
+#print axioms NormalityChecker.Phase71Blocks.C_shift
+#print axioms NormalityChecker.Phase71Blocks.C_mono
+#print axioms NormalityChecker.Phase71Blocks.late_block
+#print axioms NormalityChecker.Phase71Blocks.Packed.extend
+#print axioms NormalityChecker.Phase71Blocks.optimum_mono
+#print axioms NormalityChecker.Phase71Blocks.open_mono
+#print axioms NormalityChecker.Phase71Blocks.start_le_open
+#print axioms NormalityChecker.Phase71Blocks.optimum_step
+#print axioms NormalityChecker.Phase71Blocks.Packed.bound
+#print axioms NormalityChecker.Phase71Blocks.Packed.le_optimum
+#print axioms NormalityChecker.Phase71Blocks.dp_attained
+#print axioms NormalityChecker.Phase71Blocks.optimum_isGreatest
+#print axioms NormalityChecker.Phase71Blocks.IncrementBound.symm
+#print axioms NormalityChecker.Phase71Blocks.IncrementBound.nonneg
+#print axioms NormalityChecker.Phase71Blocks.IncrementBound.interval
+#print axioms NormalityChecker.Phase71Blocks.IncrementBound.optimum_le
+#print axioms NormalityChecker.Phase71Blocks.optimum_stable
+#print axioms NormalityChecker.Phase71Blocks.optimum_stable_summable
+#print axioms NormalityChecker.Phase71Blocks.pointwise_insufficient
+#print axioms NormalityChecker.Phase71Blocks.optimum_true
+#print axioms NormalityChecker.Phase71Blocks.Packed.count
+#print axioms NormalityChecker.Phase71Blocks.count_bounded_of_not_recurs
+#print axioms NormalityChecker.Phase71Blocks.Recurs.count_large
+#print axioms NormalityChecker.Phase71Blocks.recurs_outer
+#print axioms NormalityChecker.Phase71Blocks.recurs_of_packing
+#print axioms NormalityChecker.Phase71Blocks.recurs_of_optimum
+#print axioms NormalityChecker.Phase71Blocks.trit_of_drop
+#print axioms NormalityChecker.Phase71Blocks.recurs_of_drops
+#print axioms NormalityChecker.Phase71Blocks.P_succ
+#print axioms NormalityChecker.Phase71Blocks.Q_succ
+#print axioms NormalityChecker.Phase71Blocks.pell_bounds
+#print axioms NormalityChecker.Phase71Blocks.pell_norm
+#print axioms NormalityChecker.Phase71Blocks.raw_step
+#print axioms NormalityChecker.Phase71Blocks.buffer_mono
+#print axioms NormalityChecker.Phase71Blocks.buffer_step
+#print axioms NormalityChecker.Phase71Blocks.buffer_le_raw
+#print axioms NormalityChecker.Phase71Blocks.cut_step
+#print axioms NormalityChecker.Phase71Blocks.cut_mono
+#print axioms NormalityChecker.Phase71Blocks.cut_cofinal
+#print axioms NormalityChecker.Phase71Blocks.cut_bound
+#print axioms NormalityChecker.Phase71Blocks.approx_error
+#print axioms NormalityChecker.Phase71Blocks.R_interval_error
+#print axioms NormalityChecker.Phase71Blocks.rowError_summable
+#print axioms NormalityChecker.Phase71Blocks.rowError_tail
+#print axioms NormalityChecker.Phase71Blocks.rows_bound
+#print axioms NormalityChecker.Phase71Blocks.rows_count
+#print axioms NormalityChecker.Phase71Blocks.pell_of_growth
+#print axioms NormalityChecker.Phase71Blocks.pell_of_drops
+#print axioms NormalityChecker.Phase71Blocks.pell_of_margin
+
+-- Phase 70, Phase70Pairs.
+#print axioms NormalityChecker.Phase70Pairs.coeff_succ_one_sub_C_mul_X_mul
+#print axioms NormalityChecker.Phase70Pairs.coeff_zero_one_sub_C_mul_X_mul
+#print axioms NormalityChecker.Phase70Pairs.one_sub_three_mul_G3
+#print axioms NormalityChecker.Phase70Pairs.three_abs_le
+#print axioms NormalityChecker.Phase70Pairs.fwd_sum
+#print axioms NormalityChecker.Phase70Pairs.bwd_bound
+#print axioms NormalityChecker.Phase70Pairs.sum_abs_coeff_mul_le
+#print axioms NormalityChecker.Phase70Pairs.sum_range_two_mul
+#print axioms NormalityChecker.Phase70Pairs.zmod_coeff_sq_odd
+#print axioms NormalityChecker.Phase70Pairs.zmod_coeff_sq_even
+#print axioms NormalityChecker.Phase70Pairs.coeff_Yser_of_lt
+#print axioms NormalityChecker.Phase70Pairs.coeff_Yser_zero
+#print axioms NormalityChecker.Phase70Pairs.coeff_Yser_succ
+#print axioms NormalityChecker.Phase70Pairs.one_sub_mul_Tser
+#print axioms NormalityChecker.Phase70Pairs.coeff_Tser_zero
+#print axioms NormalityChecker.Phase70Pairs.coeff_Tser_succ
+#print axioms NormalityChecker.Phase70Pairs.coeff_Tser_eq
+#print axioms NormalityChecker.Phase70Pairs.coeff_Tser_tail
+#print axioms NormalityChecker.Phase70Pairs.coeff_Tser_N_eq_sum
+#print axioms NormalityChecker.Phase70Pairs.coeff_two_N_YT
+#print axioms NormalityChecker.Phase70Pairs.one_sub_mul_User
+#print axioms NormalityChecker.Phase70Pairs.coeff_User_two_N
+#print axioms NormalityChecker.Phase70Pairs.coeff_qser_succ
+#print axioms NormalityChecker.Phase70Pairs.coeff_User_succ
+#print axioms NormalityChecker.Phase70Pairs.coeff_User_zero
+#print axioms NormalityChecker.Phase70Pairs.parity_User
+#print axioms NormalityChecker.Phase70Pairs.sum_abs_Yser_two_N
+#print axioms NormalityChecker.Phase70Pairs.two_sum_User_le
+#print axioms NormalityChecker.Phase70Pairs.Ccnt_eq
+#print axioms NormalityChecker.Phase70Pairs.Gcnt_eq
+#print axioms NormalityChecker.Phase70Pairs.ind_sum_mono
+#print axioms NormalityChecker.Phase70Pairs.pair_cost
+#print axioms NormalityChecker.Phase70Pairs.Lsum_le
+#print axioms NormalityChecker.Phase70Pairs.lower
+#print axioms NormalityChecker.Phase70Pairs.core
+#print axioms NormalityChecker.Phase70Pairs.ones_def
+#print axioms NormalityChecker.Phase70Pairs.pairs_def
+#print axioms NormalityChecker.Phase70Pairs.trit_mem
+#print axioms NormalityChecker.Phase70Pairs.near
+#print axioms NormalityChecker.Phase70Pairs.pair_bound
+#print axioms NormalityChecker.Phase70Pairs.sqrt2_bounds
+#print axioms NormalityChecker.Phase70Pairs.golden_bounds
+#print axioms NormalityChecker.Phase70Pairs.sq_form
+#print axioms NormalityChecker.Phase70Pairs.sqrt2_bound
+#print axioms NormalityChecker.Phase70Pairs.golden_bound
+#print axioms NormalityChecker.Phase70Pairs.two_sqrt2_bound
+#print axioms NormalityChecker.Phase70Pairs.two_golden_bound
+#print axioms NormalityChecker.Phase70Pairs.liminf_of_sq_bound
+#print axioms NormalityChecker.Phase70Pairs.sqrt2_liminf
+#print axioms NormalityChecker.Phase70Pairs.golden_liminf
+#print axioms NormalityChecker.Phase70Pairs.two_sqrt2_liminf
+#print axioms NormalityChecker.Phase70Pairs.two_golden_liminf
+
+-- Phase 70, Phase70Cosine.
+#print axioms NormalityChecker.Phase70Cosine.frac_nonneg
+#print axioms NormalityChecker.Phase70Cosine.frac_lt_one
+#print axioms NormalityChecker.Phase70Cosine.frac_succ
+#print axioms NormalityChecker.Phase70Cosine.trit_eq_floor_sub
+#print axioms NormalityChecker.Phase70Cosine.trit_zero_iff
+#print axioms NormalityChecker.Phase70Cosine.trit_one_iff
+#print axioms NormalityChecker.Phase70Cosine.trit_two_iff
+#print axioms NormalityChecker.Phase70Cosine.trit_cases
+#print axioms NormalityChecker.Phase70Cosine.cs_succ
+#print axioms NormalityChecker.Phase70Cosine.cs_eq_frac
+#print axioms NormalityChecker.Phase70Cosine.cs_le_one
+#print axioms NormalityChecker.Phase70Cosine.cos_ge_of_near
+#print axioms NormalityChecker.Phase70Cosine.cos_two_pi_third
+#print axioms NormalityChecker.Phase70Cosine.cs_ge_neg_half_of_trit_ne_one
+#print axioms NormalityChecker.Phase70Cosine.charge_five_half
+#print axioms NormalityChecker.Phase70Cosine.charge_253
+#print axioms NormalityChecker.Phase70Cosine.comb_bound
+#print axioms NormalityChecker.Phase70Cosine.S_bounds
+#print axioms NormalityChecker.Phase70Cosine.charging_of
+#print axioms NormalityChecker.Phase70Cosine.middle_trit_charging
+#print axioms NormalityChecker.Phase70Cosine.middle_trit_charging_dispatch
+#print axioms NormalityChecker.Phase70Cosine.c0_pos
+#print axioms NormalityChecker.Phase70Cosine.pair_cos_ge
+#print axioms NormalityChecker.Phase70Cosine.pair_cosine_bound
+#print axioms NormalityChecker.Phase70Cosine.dispatch_3_1_5_sharp
+#print axioms NormalityChecker.Phase70Cosine.dispatch_3_1_5
+#print axioms NormalityChecker.Phase70Cosine.frac_double
+#print axioms NormalityChecker.Phase70Cosine.fract_of_mem
+#print axioms NormalityChecker.Phase70Cosine.double_core
+#print axioms NormalityChecker.Phase70Cosine.trit_double_eq_one_iff
+#print axioms NormalityChecker.Phase70Cosine.sig_succ_of_trit_one
+#print axioms NormalityChecker.Phase70Cosine.up_trit_zero
+#print axioms NormalityChecker.Phase70Cosine.down_trit_two
+#print axioms NormalityChecker.Phase70Cosine.U_le_C0
+#print axioms NormalityChecker.Phase70Cosine.D_le_C2
+#print axioms NormalityChecker.Phase70Cosine.C_double_eq
+#print axioms NormalityChecker.Phase70Cosine.U_sub_D
+#print axioms NormalityChecker.Phase70Cosine.trit_one_double_count
+#print axioms NormalityChecker.Phase70Cosine.middle_trit_charging_sharp
+
+-- Phase 70, Phase70Odd.
+#print axioms NormalityChecker.Phase70Odd.coeff_succ_one_sub_C_mul_X_mul
+#print axioms NormalityChecker.Phase70Odd.coeff_zero_one_sub_C_mul_X_mul
+#print axioms NormalityChecker.Phase70Odd.one_sub_three_mul_G3
+#print axioms NormalityChecker.Phase70Odd.three_abs_le
+#print axioms NormalityChecker.Phase70Odd.fwd_sum
+#print axioms NormalityChecker.Phase70Odd.bwd_bound
+#print axioms NormalityChecker.Phase70Odd.sum_abs_coeff_mul_le
+#print axioms NormalityChecker.Phase70Odd.eight_dvd_conv
+#print axioms NormalityChecker.Phase70Odd.pair_four
+#print axioms NormalityChecker.Phase70Odd.pair_two
+#print axioms NormalityChecker.Phase70Odd.Yc_of_lt
+#print axioms NormalityChecker.Phase70Odd.Yc_zero
+#print axioms NormalityChecker.Phase70Odd.Yc_succ
+#print axioms NormalityChecker.Phase70Odd.two_dvd_Yc
+#print axioms NormalityChecker.Phase70Odd.one_sub_mul_Tser
+#print axioms NormalityChecker.Phase70Odd.User_eq
+#print axioms NormalityChecker.Phase70Odd.one_sub_mul_User
+#print axioms NormalityChecker.Phase70Odd.coeff_Tser_succ
+#print axioms NormalityChecker.Phase70Odd.coeff_Tser_eq
+#print axioms NormalityChecker.Phase70Odd.coeff_Tser_tail
+#print axioms NormalityChecker.Phase70Odd.coeff_Tser_N_eq_sum
+#print axioms NormalityChecker.Phase70Odd.coeff_Yser_of_lt
+#print axioms NormalityChecker.Phase70Odd.coeff_two_N_YT
+#print axioms NormalityChecker.Phase70Odd.coeff_User_two_N
+#print axioms NormalityChecker.Phase70Odd.coeff_User_succ
+#print axioms NormalityChecker.Phase70Odd.coeff_zero_YY
+#print axioms NormalityChecker.Phase70Odd.coeff_User_zero
+#print axioms NormalityChecker.Phase70Odd.coeff_YY_eq
+#print axioms NormalityChecker.Phase70Odd.two_dvd_qc
+#print axioms NormalityChecker.Phase70Odd.User_odd
+#print axioms NormalityChecker.Phase70Odd.abs_Yc_ge_two
+#print axioms NormalityChecker.Phase70Odd.pair_bound
+#print axioms NormalityChecker.Phase70Odd.sum_Ec_eq
+#print axioms NormalityChecker.Phase70Odd.sum_abs_Yc_shift
+#print axioms NormalityChecker.Phase70Odd.lower
+#print axioms NormalityChecker.Phase70Odd.upper
+#print axioms NormalityChecker.Phase70Odd.odd_core
+#print axioms NormalityChecker.Phase70Odd.trit_succ_bounds
+#print axioms NormalityChecker.Phase70Odd.endpoint
+#print axioms NormalityChecker.Phase70Odd.Lc_floor
+#print axioms NormalityChecker.Phase70Odd.odd_bound
+
+-- Phase 65 Phase65DecimalEulerEffective headline declarations (38 public source declarations).
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.latticeProfile
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.convex_profile_le_max
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.pade_lattice_half_integer_sharp
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.padeDenominator_succ_le_pow
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.decimal_growth_explicit
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.decimal_tail_size_4028
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.decimal_tail_size_4602
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_floor_418_fifths_of_4602
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_floor_418_fifths
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_window_tail_4028
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_window_tail_50005
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.taylorNum
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.taylorNum_div_factorial
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.exp_one_taylor_enclosure
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.affineComp
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.affineComp_fst
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.affineComp_fst_add_snd
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.digitCert
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.digitCert_sound
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_1
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_3
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_5
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_9
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_17
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_33
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_65
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_128
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_255
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_509
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_1017
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_2033
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_digit_pair_4065
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_window_finite
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_change_all_n
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_change_at_two
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_change_count
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_change_count_at_three
+#print axioms NormalityChecker.Phase65DecimalEulerEffective.euler_decimal_change_count_at_four
+
+-- Phase 65 Phase65HigherDegreeCarry headline declarations (44 public source declarations).
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.onePositions
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.card_onePositions
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.tupleSum
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.tuples
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.orderedColumn
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.polyValue
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.lowerColumn
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.weightedColumn
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_zero
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_succ
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.potential
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.reduced_pair
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.reduced_charge
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.reduced_excess_interval
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.reduced_sharp_cycles
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_eq_truncated_columns
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_tail_hasSum
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.prefixColumn
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_eq_prefix_remainder_add
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_pos
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.carry_cap
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.reduced_preceding_pairs
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.reduced_excess_coefficient_le
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.interval_excess
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.interval_lower
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.polyValue_irrational
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.cbrtTwo
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.plastic_exists
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.plastic
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.plastic_unique
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.cbrtTwo_fractional_polynomial
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.plastic_fractional_polynomial
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree_fractional_polynomial
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.cubicTwoCoeffs
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.plasticCoeffs
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.quarticCoeffs
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.cbrtTwo_interval_lower
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.plastic_interval_lower
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.sqrtTwoAddSqrtThree_interval_lower
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.cubic_radical_comparison
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.quartic_radical_comparison
+#print axioms NormalityChecker.Phase65HigherDegreeCarry.cbrtTwo_prefix_remainder_at_two
+
+-- Phase 65 Phase65SharpParity headline declarations (34 public source declarations).
+#print axioms NormalityChecker.Phase65SharpParity.S
+#print axioms NormalityChecker.Phase65SharpParity.Phi
+#print axioms NormalityChecker.Phase65SharpParity.Psi
+#print axioms NormalityChecker.Phase65SharpParity.PhiTilde
+#print axioms NormalityChecker.Phase65SharpParity.S_monotoneOn
+#print axioms NormalityChecker.Phase65SharpParity.S_continuousOn
+#print axioms NormalityChecker.Phase65SharpParity.S_eq_partial
+#print axioms NormalityChecker.Phase65SharpParity.S_eq_linear
+#print axioms NormalityChecker.Phase65SharpParity.Phi_eq_linear
+#print axioms NormalityChecker.Phase65SharpParity.Psi_eq_linear
+#print axioms NormalityChecker.Phase65SharpParity.Phi_continuousOn
+#print axioms NormalityChecker.Phase65SharpParity.Psi_continuousOn
+#print axioms NormalityChecker.Phase65SharpParity.Phi_strictMonoOn
+#print axioms NormalityChecker.Phase65SharpParity.PhiTilde_strictMonoOn
+#print axioms NormalityChecker.Phase65SharpParity.S_strictMonoOn
+#print axioms NormalityChecker.Phase65SharpParity.Psi_strictMonoOn
+#print axioms NormalityChecker.Phase65SharpParity.Psi_top
+#print axioms NormalityChecker.Phase65SharpParity.excess_pos_and_lower
+#print axioms NormalityChecker.Phase65SharpParity.PhiTilde_le_Phi
+#print axioms NormalityChecker.Phase65SharpParity.excess_lower_tilde
+#print axioms NormalityChecker.Phase65SharpParity.preimage_tail
+#print axioms NormalityChecker.Phase65SharpParity.preimage_tail_disjoint
+#print axioms NormalityChecker.Phase65SharpParity.exists_appendixD_measure
+#print axioms NormalityChecker.Phase65SharpParity.PhiTilde_continuousOn
+#print axioms NormalityChecker.Phase65SharpParity.Psi_le_PhiTilde
+#print axioms NormalityChecker.Phase65SharpParity.excessSet
+#print axioms NormalityChecker.Phase65SharpParity.eta
+#print axioms NormalityChecker.Phase65SharpParity.eta_zero
+#print axioms NormalityChecker.Phase65SharpParity.comparisonInverse
+#print axioms NormalityChecker.Phase65SharpParity.comparisonInverse_spec
+#print axioms NormalityChecker.Phase65SharpParity.inverse_sandwich
+#print axioms NormalityChecker.Phase65SharpParity.S_log_bounds
+#print axioms NormalityChecker.Phase65SharpParity.sharp_parity_law
+#print axioms NormalityChecker.Phase65SharpParity.eta_right_derivative
+
+-- Phase 65 Phase65EulerVariableLags headline declarations (29 public source declarations).
+#print axioms NormalityChecker.Phase65EulerVariableLags.cap
+#print axioms NormalityChecker.Phase65EulerVariableLags.indexBound
+#print axioms NormalityChecker.Phase65EulerVariableLags.cost
+#print axioms NormalityChecker.Phase65EulerVariableLags.chord
+#print axioms NormalityChecker.Phase65EulerVariableLags.evenDen_linear
+#print axioms NormalityChecker.Phase65EulerVariableLags.adjacent_power_two_linear
+#print axioms NormalityChecker.Phase65EulerVariableLags.coincidence_sq
+#print axioms NormalityChecker.Phase65EulerVariableLags.linear_cut_coincidence_sq
+#print axioms NormalityChecker.Phase65EulerVariableLags.coordinates_linear
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_general_floor
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_general_floor_linear
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_general_chord
+#print axioms NormalityChecker.Phase65EulerVariableLags.wordAt_dist
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_of_floor
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_eventually
+#print axioms NormalityChecker.Phase65EulerVariableLags.radix_index_bound
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_even_base_variable_lag_eventually
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base2_c0
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base2_c1
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base2_c2
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base2_c3
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base4_c0
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base4_c1
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base6_c0
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base6_c1
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_variable_lag_base10_c0
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_signed_floor
+#print axioms NormalityChecker.Phase65EulerVariableLags.euler_decimal_floor_418_fifths_of_449
+
+-- Phase 65 Phase65JointDigits headline declarations (43 public source declarations).
+#print axioms NormalityChecker.Phase65JointDigits.digit
+#print axioms NormalityChecker.Phase65JointDigits.col
+#print axioms NormalityChecker.Phase65JointDigits.Recurrent
+#print axioms NormalityChecker.Phase65JointDigits.AffFull
+#print axioms NormalityChecker.Phase65JointDigits.QIndepOne
+#print axioms NormalityChecker.Phase65JointDigits.qIndepOne_of_independentModAlgebraic
+#print axioms NormalityChecker.Phase65JointDigits.eventually_mem_recurrent
+#print axioms NormalityChecker.Phase65JointDigits.diffHead_abs_lt
+#print axioms NormalityChecker.Phase65JointDigits.diffHead_step
+#print axioms NormalityChecker.Phase65JointDigits.distInt_lt_of_agree
+#print axioms NormalityChecker.Phase65JointDigits.exists_agree_of_distInt_lt
+#print axioms NormalityChecker.Phase65JointDigits.agree_uniform_iff
+#print axioms NormalityChecker.Phase65JointDigits.distInt_lower_of_muStarLE
+#print axioms NormalityChecker.Phase65JointDigits.exists_hyperplane_of_not_affFull
+#print axioms NormalityChecker.Phase65JointDigits.fract_eq_tsum_digit
+#print axioms NormalityChecker.Phase65JointDigits.recurrent_affFull_signed
+#print axioms NormalityChecker.Phase65JointDigits.recurrent_affFull
+#print axioms NormalityChecker.Phase65JointDigits.windowCols
+#print axioms NormalityChecker.Phase65JointDigits.normals
+#print axioms NormalityChecker.Phase65JointDigits.MuFamily
+#print axioms NormalityChecker.Phase65JointDigits.normals_nonzero
+#print axioms NormalityChecker.Phase65JointDigits.subset_hyperplane_of_not_affFull
+#print axioms NormalityChecker.Phase65JointDigits.departures
+#print axioms NormalityChecker.Phase65JointDigits.chainStep
+#print axioms NormalityChecker.Phase65JointDigits.chain
+#print axioms NormalityChecker.Phase65JointDigits.radixDist_le_of_window
+#print axioms NormalityChecker.Phase65JointDigits.window_affFull
+#print axioms NormalityChecker.Phase65JointDigits.qIndepOne_of_muStar_all
+#print axioms NormalityChecker.Phase65JointDigits.disagree_div_log_uniform
+#print axioms NormalityChecker.Phase65JointDigits.departures_div_log_tendsto
+#print axioms NormalityChecker.Phase65JointDigits.add_pi_log2_disagree_uniform
+#print axioms NormalityChecker.Phase65JointDigits.chain_has_spanning_window_threshold
+#print axioms NormalityChecker.Phase65JointDigits.chain_has_spanning_window
+#print axioms NormalityChecker.Phase65JointDigits.window_affFull_of_mixed
+#print axioms NormalityChecker.Phase65JointDigits.window_multiplicity
+#print axioms NormalityChecker.Phase65JointDigits.curvePeriod_window_multiplicity
+#print axioms NormalityChecker.Phase65JointDigits.SchanuelStatement
+#print axioms NormalityChecker.Phase65JointDigits.e_pi_log2_algebraicIndependent
+#print axioms NormalityChecker.Phase65JointDigits.e_pi_columns
+#print axioms NormalityChecker.Phase65JointDigits.monomial_columns
+#print axioms NormalityChecker.Phase65JointDigits.e_pi_log2_chain_spanning
+#print axioms NormalityChecker.Phase65JointDigits.sparse_sharp
+#print axioms NormalityChecker.Phase65JointDigits.obstruction
+
+-- Phase 64 Phase64DecimalEuler headline declarations (14 public declarations: 13 theorems, 1 def).
+#print axioms NormalityChecker.Phase64DecimalEuler.padeDenominator_shift_congr
+#print axioms NormalityChecker.Phase64DecimalEuler.signedDenominator
+#print axioms NormalityChecker.Phase64DecimalEuler.padeDenominator_shift_congr_signed
+#print axioms NormalityChecker.Phase64DecimalEuler.pade_jacobi_one_seventeen
+#print axioms NormalityChecker.Phase64DecimalEuler.pade_jacobi_seventeen_one
+#print axioms NormalityChecker.Phase64DecimalEuler.pade_jacobi_one_neg_twentyThree
+#print axioms NormalityChecker.Phase64DecimalEuler.pade_jacobi_twentyThree_neg_one
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_even_base_floor_nine_halves
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_even_base_three_floor_seventeen_halves
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_decimal_floor_257_halves
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_decimal_scaledDist_257_eighteenths
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_decimal_doublingCenter_257
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_decimal_long_window_has_transition
+#print axioms NormalityChecker.Phase64DecimalEuler.euler_decimal_window_has_transition
+
+-- Phase 64 Phase64MonicQuadraticAndWindows headline declarations (26 public declarations: 22 theorems, 4 defs).
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.wordCount_fract
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter_of_root
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.irreducible_monic_quadratic_binaryOnes_overshoot_quarter
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.conjugate_wordCount_zero_eq
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_conjugate_binaryZeros_overshoot_quarter
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.radixDist
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.MuStarLE
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.muStar
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.movingDeficit
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.muStar_eq_one_iff
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.windowDeficit_shift
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.windowDeficit_chain_le
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.windowDeficit_ge_of_floor
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.movingDeficit_ge_log_eventually
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.movingDeficit_chain_eventually
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_of_muStar
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.muStar_one_of_moving_window
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.moving_window_div_log_tendsto_atTop_iff
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.muStar_eq_one_iff_moving_window
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.moving_window_quantitative_liminf
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.euler_distInt_lower
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.euler_muStarLE_two
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.euler_moving_window_all_bases
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.euler_moving_window_of_double
+#print axioms NormalityChecker.Phase64MonicQuadraticAndWindows.euler_moving_window_decimal
+
+-- Phase 64 Phase64ParityThreshold headline declarations (72 public theorem/def declarations).
+#print axioms NormalityChecker.Phase64ParityThreshold.tail_chain_lower
+#print axioms NormalityChecker.Phase64ParityThreshold.measurable_Tb
+#print axioms NormalityChecker.Phase64ParityThreshold.HasDiscrepancyBound
+#print axioms NormalityChecker.Phase64ParityThreshold.HasCellDiscrepancyBound
+#print axioms NormalityChecker.Phase64ParityThreshold.HasDiscrepancyBound.cell
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_discrepancy_lower_cell
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_discrepancy_lower
+#print axioms NormalityChecker.Phase64ParityThreshold.threshold_of_chain
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_upper_pos_cell
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_upper_neg_cell
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_upper_pos
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_upper_neg
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_upper_cell
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_upper
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_base_two
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_base_four
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_base_six
+#print axioms NormalityChecker.Phase64ParityThreshold.parity_threshold_base_ten
+#print axioms NormalityChecker.Phase64ParityThreshold.beyond_threshold_excess_lower_cell
+#print axioms NormalityChecker.Phase64ParityThreshold.beyond_threshold_excess_lower
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_knot_order
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_sum_identity
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_branchE_lipschitz
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_window_A
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_window_O
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_window_E
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_gluing
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_endpoints
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_cone_preserve
+#print axioms NormalityChecker.Phase64ParityThreshold.d2_branch_window
+#print axioms NormalityChecker.Phase64ParityThreshold.frontier_structure
+#print axioms NormalityChecker.Phase64ParityThreshold.frontier_constraints
+#print axioms NormalityChecker.Phase64ParityThreshold.frontier_windows
+
+-- Phase 63 Phase63QuadraticOvershoot headline declarations (27 public declarations: 14 theorems, 13 defs).
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.fiber
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.bad
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.starts
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.closePairs
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.extra
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.excess
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.reciprocal_transposition
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.near
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.excess_count
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.abel_profile_deficit
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.uniform_abel_profile
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.columnExcess
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.row_one_excess
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.dyadic_binaryOnes_overshoot_quarter
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.sqrt_nat_binaryOnes_overshoot_quarter
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.sqrt2_binaryOnes_overshoot_quarter
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.phi_binaryOnes_overshoot_quarter
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.bitValue
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.carry_walls_root
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.carry_walls_unique
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.deep
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.gapWeight
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.reflected_carry_bound
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.gapPart
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.longGapWeight
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.deep_iff_pass
+#print axioms NormalityChecker.Phase63QuadraticOvershoot.reflected_long_eventually
+
+-- Phase 63 Phase63DoublingWindowDiscrepancy headline declarations (54 public source declarations: 41 theorems, 13 defs).
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDisc
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.doublingCenter
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.sharpCoeff
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.missCost
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDisc_eq_sampleDisc
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDisc_zero_start
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_zero_start
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_nonneg
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_length
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.hits
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.misses
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_closedArcCost
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.exists_minimizingClosedArc
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_nonneg
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_tailSpan
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound_sharp
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_le_offset_bound
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.closedArc_span
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_ge_missCost_of_le
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_scaledDist_smooth23
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_windowDeficit_smooth23
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_prefix_ge_sum_disjoint
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.proportionalScaledDist
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.proportionalCenter
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.proportionalCoeff
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.closedArc_proportional_bound
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.closedArc_doubling_bound
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_proportional_eventually
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_proportional_ceil_eventually
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_doubling_eventually
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.floor_to_doubling_log
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.doublingCenter_frequently_le_of_scaledDist_frequently_le
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_liminf_zero_iff_doublingCenter_liminf_negInf
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_liminf_posInf_iff_doublingCenter_liminf_posInf
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.scaledDist_liminf_finite_pos_iff_doublingCenter_liminf_finite
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerCenter
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_doublingCenter_eventually_smooth23
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_eventually_smooth23
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_two
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_three
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_four
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_six
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_eight
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_nine
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_doublingCenter_base_twelve
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_finite_profile_nonvacuous
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.eulerAffine_neg_two_add_three_over_five_base_six
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_binary_prefix_of_doubling_floor
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.euler_binary_prefix_quarter
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDeficit_eq_zero_of_scaledDist_eq_zero
+#print axioms NormalityChecker.Phase63DoublingWindowDiscrepancy.binary_half_windowDeficit
+
+-- Phase 62 Phase62MultiBaseDiscrepancy headline declarations (16 public declarations).
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.normalizedGap
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.displacementHit
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.maxGap
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.radix_gap_mass_of_packed_hits
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.normalized_gap_of_packed_hits
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.eventually_collective_gcd_weighted_gap
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.collective_gcd_golden_ratio_discrepancy_sum
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.collective_gcd_liminf_max_gap_ge
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.collective_gcd_liminf_max_gap_pos
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.coprime_bases_golden_ratio_discrepancy_sum
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.coprime_bases_liminf_max_gap_pos
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.six_ten_fifteen_discrepancy
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.shared_prime_exists_liminf_max_gap_zero
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.collective_gcd_iff_all_irrational_liminf_max_gap_pos
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.indexed_collective_gcd_golden_ratio_discrepancy_sum
+#print axioms NormalityChecker.Phase62MultiBaseDiscrepancy.indexed_collective_gcd_iff_all_irrational_liminf_max_gap_pos
+
+-- Phase 62 Phase62MultiBaseLimsup headline declarations (17 public declarations).
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.MultIndep
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.primeWeight
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.advantageWeight
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.limsupScale
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.multIndep_weighted_limsup_ge
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.multIndep_limsup_discrepancy_ge
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.multIndep_limsup_discrepancy_pos
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.sparseReal
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.sparseReal_irrational
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.sparseReal_tendsto_normalizedGap
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.exists_common_radix_of_no_independent_pair
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.dependent_pair_exists_irrational_tendsto_zero
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.dependent_family_exists_irrational_tendsto_zero
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.all_irrational_limsup_pos_iff_multIndep
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.all_irrational_family_limsup_pos_iff_exists_multIndep
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy
+#print axioms NormalityChecker.Phase62MultiBaseLimsup.six_twelve_limsup_discrepancy_pos
+-- Phase 71, Phase71Averages
+#print axioms NormalityChecker.Phase71Averages.injOn_window
+#print axioms NormalityChecker.Phase71Averages.window_sum_le_of_le
+#print axioms NormalityChecker.Phase71Averages.window_sum_le
+#print axioms NormalityChecker.Phase71Averages.window_sum_le_two
+#print axioms NormalityChecker.Phase71Averages.unit_mul_pow_modEq
+#print axioms NormalityChecker.Phase71Averages.three_pow_two_pow
+#print axioms NormalityChecker.Phase71Averages.orderOf_three
+#print axioms NormalityChecker.Phase71Averages.isUnit_of_odd
+#print axioms NormalityChecker.Phase71Averages.three_orbit_modEq
+#print axioms NormalityChecker.Phase71Averages.G_nonneg
+#print axioms NormalityChecker.Phase71Averages.G_add
+#print axioms NormalityChecker.Phase71Averages.G_shift
+#print axioms NormalityChecker.Phase71Averages.sum_range_mul
+#print axioms NormalityChecker.Phase71Averages.sum_G_block_le
+#print axioms NormalityChecker.Phase71Averages.sum_G_le
+#print axioms NormalityChecker.Phase71Averages.sum_G_mixed_le
+#print axioms NormalityChecker.Phase71Averages.wcos_nonneg
+#print axioms NormalityChecker.Phase71Averages.wcos_periodic
+#print axioms NormalityChecker.Phase71Averages.wcos_pair
+#print axioms NormalityChecker.Phase71Averages.G_wcos_eq
+#print axioms NormalityChecker.Phase71Averages.sum_zmod_val
+#print axioms NormalityChecker.Phase71Averages.G_int_eq_val
+#print axioms NormalityChecker.Phase71Averages.orbit_window_le_of_sum
+#print axioms NormalityChecker.Phase71Averages.orbit_window_le
+#print axioms NormalityChecker.Phase71Averages.orbit_mean_le
+#print axioms NormalityChecker.Phase71Averages.orbit_mean_cos_le
+#print axioms NormalityChecker.Phase71Averages.sum_cos_le
+
 -- Phase 61 Phase61DiscrepancySharpness headline declarations (3 public declarations).
 #print axioms NormalityChecker.Phase61DiscrepancySharpness.ordinaryIrrationalityExponentTwo
 #print axioms NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness
@@ -2260,6 +3090,50 @@ run_cmd do
     ``NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness,
     ``NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness]
   let env ← getEnv
+  -- Include every declaration of the new modules, even private helpers and equations.
+  let integrated := #[
+    `NormalityChecker.Phase73Cells,
+    `NormalityChecker.Phase73Finite,
+    `NormalityChecker.Phase73Graph,
+    `NormalityChecker.Phase73Recurrence,
+    `NormalityChecker.Phase73Results,
+    `NormalityChecker.Phase73Sharp,
+    `NormalityChecker.Phase73Transfer,
+    `NormalityChecker.Phase74Blind,
+    `NormalityChecker.Phase74Allocation,
+    `NormalityChecker.Phase74Bessel,
+    `NormalityChecker.Phase74Grid,
+    `NormalityChecker.Phase74Pair,
+    `NormalityChecker.Phase75Bridge,
+    `NormalityChecker.Phase75Cancel,
+    `NormalityChecker.Phase75Diagonal,
+    `NormalityChecker.Phase75Gram,
+    `NormalityChecker.Phase75Normal,
+    `NormalityChecker.Phase75Product,
+    `NormalityChecker.Phase76Adversary,
+    `NormalityChecker.Phase76Avoid,
+    `NormalityChecker.Phase76Partition,
+    `NormalityChecker.Phase76Pool,
+    `NormalityChecker.Phase76Thin,
+    `NormalityChecker.Phase76Union,
+    `NormalityChecker.Phase76UnionForms,
+    `NormalityChecker.Phase77Exchange,
+    `NormalityChecker.Phase77Original,
+    `NormalityChecker.Phase77Repair,
+    `NormalityChecker.Phase77Score,
+    `NormalityChecker.Phase77Tag]
+  let mut added := 0
+  for m in integrated do
+    let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
+    let names := env.header.moduleData[idx.toNat]!.constNames
+    if names.isEmpty then throwError "Empty integrated module {m}"
+    for n in names do
+      let axs ← collectAxioms n
+      if axs.any (fun a => !permitted.contains a) then
+        throwError "Unexpected dependency for {n}: {axs}"
+    added := added + names.size
+    logInfo m!"Checked {names.size} declarations in {m}."
+  logInfo m!"Phases 73–77: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]
@@ -2322,3 +3196,43 @@ run_cmd do
     unless unexpected.isEmpty do
       throwError "{decl} depends on unexpected axioms {unexpected}"
     logInfo m!"{decl}: {axioms}"
+
+-- Sanity checks on the selection parameters and the independent obstruction model.
+section
+open NormalityChecker Filter
+
+-- The hypotheses of the all-unions theorem are satisfiable (w = id, X = 0).
+example : ∃ D : ℕ → Set ℕ, Phase76Partition.Part D := by
+  obtain ⟨D, hD, -⟩ := Phase76Union.all_unions (X := fun _ => (0:ℝ)) (w := id)
+    monotone_id tendsto_id ⟨0, rfl⟩
+  exact ⟨D, hD⟩
+
+-- Phase75Normal.all_words has no hypotheses beyond the list X.
+example : ∃ D : Set ℕ, D ⊆ Phase75Normal.oddTerms ∧ D.Nonempty := by
+  obtain ⟨D, hD, hne, -⟩ := Phase75Normal.all_words (fun _ => (0:ℝ))
+  exact ⟨D, hD, hne⟩
+
+-- Phase77Repair.computable: instantiate with X = 0 and read off a partition.
+example : ∃ D : ℕ → Set ℕ, Phase76Partition.Part D := by
+  obtain ⟨D, hD, -⟩ := Phase77Repair.computable (fun _ => (0:ℝ))
+  exact ⟨D, hD⟩
+
+example : Phase76Adversary.oddTerms = Phase75Normal.oddTerms := rfl
+example : Phase76Adversary.term = Phase75Cancel.term := rfl
+example : Phase76Adversary.subsum = Phase75Bridge.subsum := rfl
+example : Phase76Adversary.count = Phase75Bridge.count := rfl
+example : Phase76Adversary.logStar = Phase75Bridge.logStar := by
+  have same (n : ℕ) : Phase76Adversary.tower n = Phase75Bridge.tower n := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Phase76Adversary.tower, Phase75Bridge.tower, ih]
+  funext x
+  unfold Phase76Adversary.logStar Phase75Bridge.logStar
+  apply Nat.le_antisymm
+  · apply Nat.find_min'
+    rw [same]
+    exact Nat.find_spec (Phase75Bridge.tower_covers x)
+  · apply Nat.find_min'
+    rw [← same]
+    exact Nat.find_spec (Phase76Adversary.tower_covers x)
+end

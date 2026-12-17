@@ -1,0 +1,95 @@
+{
+  "tasks": [
+    {
+      "base": 3,
+      "left": 1,
+      "right": 0,
+      "frequency": 1,
+      "claim": "reduce"
+    },
+    {
+      "base": 3,
+      "left": 0,
+      "right": 1,
+      "frequency": 1,
+      "claim": "reduce"
+    },
+    {
+      "base": 6,
+      "left": 1,
+      "right": -1,
+      "frequency": -2,
+      "claim": "conditional_off_line"
+    },
+    {
+      "base": 9,
+      "left": 1,
+      "right": 27,
+      "frequency": 5,
+      "claim": "conditional_off_line"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "reduce"
+    },
+    {
+      "base": 3,
+      "left": 0,
+      "right": 0,
+      "frequency": 1,
+      "claim": "reduce"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 2,
+      "claim": "rational_offset_control"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "marginals_joint"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "fixed_empty"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "universal"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "zero_by_choice"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "conditional_off_line"
+    },
+    {
+      "base": 3,
+      "left": 1,
+      "right": 1,
+      "frequency": 1,
+      "claim": "reflection_control"
+    }
+  ]
+}

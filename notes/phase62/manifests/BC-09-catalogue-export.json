@@ -1,0 +1,520 @@
+{
+  "adapter": "rational-log",
+  "id": "aac4f3395452794cd74b3f9193b15929e1412d48c404e02da43598b0c98bd673",
+  "input": {
+    "N": 16,
+    "b": 2,
+    "coefficients": [
+      "4",
+      "-9/2",
+      "-13/2",
+      "-2"
+    ],
+    "exact_order": false,
+    "max_cutoff": 512,
+    "moment": 0,
+    "nodes": [
+      "-3/4",
+      "-2/3",
+      "-1/4",
+      "1/3"
+    ],
+    "shift": 16,
+    "slopes": [
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "target": {
+      "2": "1"
+    },
+    "window_cap": 64,
+    "zero_bands": []
+  },
+  "reproduce": "python scripts/arithmetic_research_engine.py verify CERTIFICATE.json",
+  "result": {
+    "actual_precision_bits": [
+      7,
+      7
+    ],
+    "actual_precision_slope_established": true,
+    "asymptotic_status": "asymptotic_result_certified",
+    "cells": [
+      {
+        "cutoffs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "hi": "1",
+        "lo": "1/2",
+        "value": "23/24"
+      },
+      {
+        "cutoffs": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "hi": "1/2",
+        "lo": "1/3",
+        "value": "661/576"
+      },
+      {
+        "cutoffs": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "hi": "1/3",
+        "lo": "1/4",
+        "value": "10769/10368"
+      },
+      {
+        "cutoffs": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "hi": "1/4",
+        "lo": "1/5",
+        "value": "52919/55296"
+      },
+      {
+        "cutoffs": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "hi": "1/5",
+        "lo": "1/6",
+        "value": "1101469/1244160"
+      },
+      {
+        "cutoffs": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "hi": "1/6",
+        "lo": "1/7",
+        "value": "149279681/179159040"
+      },
+      {
+        "cutoffs": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "hi": "1/7",
+        "lo": "1/8",
+        "value": "1992783089/2508226560"
+      }
+    ],
+    "cutoffs": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "exceptional_coefficient_primes": [],
+    "exceptional_node_primes": [
+      3
+    ],
+    "excluded_good_primes": [
+      2,
+      3
+    ],
+    "finite_status": "exact_finite_arithmetic_result",
+    "finite_window": 0,
+    "full_odd_prefix_denominator": 215448838605,
+    "mathematical_evidence": "Finite certificate",
+    "missing_hypotheses": [
+      "a distributional theorem for the complete logarithm",
+      "local rates at off-radix node primes"
+    ],
+    "moments": [
+      "23/24",
+      "-109/288",
+      "-1129/3456",
+      "13547/41472"
+    ],
+    "odd_denominator": 215448838605,
+    "off_radix_denominator": 215448838605,
+    "orbit_period": 286978140,
+    "orbit_period_bounds": [
+      286978140,
+      286978140
+    ],
+    "parameters": {
+      "N": 16,
+      "b": 2,
+      "coefficients": [
+        "4",
+        "-9/2",
+        "-13/2",
+        "-2"
+      ],
+      "exact_order": false,
+      "max_cutoff": 512,
+      "moment": 0,
+      "nodes": [
+        "-3/4",
+        "-2/3",
+        "-1/4",
+        "1/3"
+      ],
+      "shift": 16,
+      "slopes": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "target": {
+        "2": "1"
+      },
+      "window_cap": 64,
+      "zero_bands": []
+    },
+    "pre_clearing": {
+      "exact_radix_power": true,
+      "masking_certified": true,
+      "numerator": 20685541605171981513281,
+      "off_radix_residue": 212026003888,
+      "precision_before_clearing": true,
+      "primary_residue": 98194878021,
+      "unshifted_radix_depth": 37
+    },
+    "precision_bits": [
+      7,
+      7
+    ],
+    "precision_shifted_depth_per_bit_limsup": null,
+    "precision_shifted_depth_per_bit_limsup_enclosure": [
+      "126750260693148677597519011241765846188859746799/33190760795343891089090543049005638186140253201",
+      "126750260693148684672765741762937135248327280656/33190760795343886843942479709862642736291859969"
+    ],
+    "precision_shifted_depth_per_bit_upper": "126750260693148684672765741762937135248327280656/33190760795343886843942479709862642736291859969",
+    "precision_slope_bits": [
+      "66381521590687773687884959419725285472583719938/159941021488492571516708221472799777984619140625",
+      "33190760795343891089090543049005638186140253201/79970510744246284343304777145385742187500000000"
+    ],
+    "prefix": "20685541605171981513281/29611062904629032386560",
+    "profiles": [
+      {
+        "evidence": "Finite certificate",
+        "normalization": "one reduced shifted prefix",
+        "objectives": {
+          "absolute_approximation_error": {
+            "bounds": [
+              "15678673767167752197217501886233944616669761978137792217221269034724424537969402516762177071100549450365929310326771289701849853243027275285897316620333037444646393/2888696646745041749420665226088686756886766142148563946327834391794211129041209988884872694727258823945010961781728481162474242756343160114272526740053031062161326080",
+              "122489638805998064040761733486202692317732515454201501697041164333784566702885957162204508367973042580983822736927900700796175760834847753193762398863519866117051/22567942552695638667348947078817865288177860485535655830686206185892274445634453038163067927556709562070398138919753759081830021533930938392754115156664305173135360"
+            ],
+            "direction": "min",
+            "unit": "absolute error"
+          },
+          "coefficient_height": {
+            "bounds": [
+              13,
+              13
+            ],
+            "direction": "min",
+            "unit": "max height of reduced numerator or denominator"
+          },
+          "matched_window": {
+            "bounds": [
+              0,
+              0
+            ],
+            "direction": "max",
+            "unit": "radix digits, capped"
+          },
+          "node_height": {
+            "bounds": [
+              4,
+              4
+            ],
+            "direction": "min",
+            "unit": "max reduced numerator or denominator"
+          },
+          "numerator_height": {
+            "bounds": [
+              75,
+              75
+            ],
+            "direction": "min",
+            "unit": "bits"
+          },
+          "off_radix_log": {
+            "bounds": [
+              "25534800398402719069589672819783068906420794221801871160930359658864232132165462671507736793209262517738037823320072937888783414483110221440765134276349363009249569813922125065189292267322704665852782157040220819726785803804017405128820936344621647478327004540271691591904571334028891802641043148226063655224183159493612306254447440896315415838082058528947138711970310511828570285242496/978495204555748866851481104843609601481396367947789445835783244681321531402989980956882670133624094879894335624254997847537865455901888894788952234539290167982978097517277839531230821737694908151796237250383861121066971399402854341298008339352550979318151434276213810674364764143369696985049175168889156893611496396475959863352837647384368268944943043341024523515054435504441045960025",
+              "231625432095609976403284175855289683727960278333992619463919121420178919057582384176871055391004623634538858944333043921227738823898466737148832938435856907984771947784635255072771037839962548097729927682615718547730436499087068003845943125049900713864529247908111913300704279104556455680960237701558108529519264753405611730680046490575238559094346840276779356639202681702830308314442930680437686597/8875901554839837602126950690390608914399250447405757700917473916216600533849843573711400780351446875929770127461130091772860311450025121190115612421883411561719092994956367028426348003180158860220398413268891926382030193916459919342244911631743853882967019651195548650825457160308951553600712209534149682030940981480450637420108748668309988779032055824586851828468971405887578452494414710099148800"
+            ],
+            "direction": "min",
+            "order_key": 215448838605,
+            "unit": "nats"
+          },
+          "orbit_period": {
+            "bounds": [
+              286978140,
+              286978140
+            ],
+            "direction": "min",
+            "unit": "radix shifts after clearing"
+          },
+          "pre_clearing_overhang": {
+            "bounds": [
+              1,
+              1
+            ],
+            "direction": "min",
+            "unit": "certified flag, unresolved in [0,1]"
+          },
+          "radix_depth": {
+            "bounds": [
+              21,
+              21
+            ],
+            "direction": "min",
+            "unit": "radix digits"
+          },
+          "retained_prime_count": {
+            "bounds": [
+              5,
+              5
+            ],
+            "direction": "min",
+            "unit": "distinct off-radix primes"
+          },
+          "retained_prime_powers": {
+            "direction": "max",
+            "members": [
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              27,
+              81,
+              243,
+              729,
+              2187,
+              6561,
+              19683,
+              59049,
+              177147,
+              531441,
+              1594323,
+              4782969,
+              14348907,
+              43046721
+            ],
+            "unit": "certified prime power"
+          },
+          "shifted_denominator_log": {
+            "bounds": [
+              "723233917003942703595555672989224523096233104802476347423042539211985482832644436372442293912699251327476506354000378356531801098594842868893674034286696814948745761509302265323911267826688954028605729987044715661794096824102541168571547499556429720358281640835584996001421963131272252467271649899463235999928251236127114274301839789127562265559211596765689988435789584967590320022784/17790821901013615760936020088065629117843570326323444469741513539660391480054363290125139456974983543270806102259181779046143008289125252632526404264350730326963238136677778900567833122503543784578113404552433838564854025443688260750872878897319108714875480623203887466806632075333994490637257730343439216247481752663199270242778866316079423071726237151654991336637353372808019017455",
+              "72164772197314441841705973477126611538441476355802710591948798082970109579015111417136400958125317722933899391044971386411131586197588198517648018532757494375463360741546633570136213552690144587205204834617304384880066579389050571180917283109475268905536402826847235315326091581071530478671939114717141427109039471446785748685074893601378526689774884033667917070957147795698730313726840038152945729/1775180310967967520425390138078121782879850089481151540183494783243320106769968714742280156070289375185954025492226018354572062290005024238023122484376682312343818598991273405685269600636031772044079682653778385276406038783291983868448982326348770776593403930239109730165091432061790310720142441906829936406188196296090127484021749733661997755806411164917370365693794281177515690498882942019829760"
+            ],
+            "direction": "min",
+            "order_key": 451828962778152960,
+            "unit": "nats"
+          },
+          "support": {
+            "bounds": [
+              4,
+              4
+            ],
+            "direction": "min",
+            "unit": "scheduled nodes"
+          },
+          "template_compatibility": {
+            "direction": "max",
+            "members": [
+              "analytic-tail",
+              "local-depth",
+              "prime-band",
+              "rational-prefix"
+            ],
+            "unit": "template"
+          },
+          "usable_post_clearing_window": {
+            "bounds": [
+              0,
+              0
+            ],
+            "direction": "max",
+            "unit": "radix digits, capped"
+          }
+        },
+        "profile": "finite/radix=2/shift=16/window-cap=64"
+      },
+      {
+        "evidence": "Lean-supported paper proof",
+        "normalization": "per native schedule step",
+        "objectives": {
+          "denominator_rate": {
+            "bounds": [
+              "1",
+              "1"
+            ],
+            "direction": "min",
+            "unit": "nats per native step, exact limit"
+          }
+        },
+        "profile": "asymptotic/good-primes/radix=2/excluded=[2, 3]/native-clock"
+      },
+      {
+        "evidence": "Lean-supported paper proof",
+        "normalization": "per bit of actual approximation precision",
+        "objectives": {
+          "denominator_rate": {
+            "bounds": [
+              "79970510744246284343304777145385742187500000000/33190760795343891089090543049005638186140253201",
+              "159941021488492571516708221472799777984619140625/66381521590687773687884959419725285472583719938"
+            ],
+            "direction": "min",
+            "unit": "nats per bit, actual precision, enclosed"
+          }
+        },
+        "profile": "asymptotic/good-primes/radix=2/excluded=[2, 3]/precision/actual precision, enclosed"
+      },
+      {
+        "evidence": "Lean-supported paper proof",
+        "normalization": "precision-matched binary shift",
+        "objectives": {
+          "radix_depth_rate": {
+            "bounds": [
+              "126750260693148677597519011241765846188859746799/33190760795343891089090543049005638186140253201",
+              "126750260693148684672765741762937135248327280656/33190760795343886843942479709862642736291859969"
+            ],
+            "direction": "min",
+            "unit": "binary digits per bit, limsup enclosure"
+          }
+        },
+        "profile": "asymptotic/binary-depth/limsup enclosure"
+      }
+    ],
+    "radix_depth_endpoint_sums": {
+      "2": "-5/2"
+    },
+    "radix_prime_depth_slopes_upper": {
+      "2": "2"
+    },
+    "refined_signed_error_enclosure": [
+      "-122489638805998064040761733486202692317732515454201501697041164333784566702885957162204508367973042580983822736927900700796175760834847753193762398863519866117051/22567942552695638667348947078817865288177860485535655830686206185892274445634453038163067927556709562070398138919753759081830021533930938392754115156664305173135360",
+      "-15678673767167752197217501886233944616669761978137792217221269034724424537969402516762177071100549450365929310326771289701849853243027275285897316620333037444646393/2888696646745041749420665226088686756886766142148563946327834391794211129041209988884872694727258823945010961781728481162474242756343160114272526740053031062161326080"
+    ],
+    "retained_off_radix_primes": {
+      "11": 1,
+      "13": 1,
+      "3": 16,
+      "5": 1,
+      "7": 1
+    },
+    "retained_prime_cancellations": {
+      "cancelled_prime_depths": {},
+      "status": "verified",
+      "termwise_off_radix_lcm": 215448838605
+    },
+    "rho": "1",
+    "rows": [
+      [
+        "-3/4",
+        "4",
+        "1"
+      ],
+      [
+        "-2/3",
+        "-9/2",
+        "1"
+      ],
+      [
+        "-1/4",
+        "-13/2",
+        "1"
+      ],
+      [
+        "1/3",
+        "-2",
+        "1"
+      ]
+    ],
+    "shift": 16,
+    "shifted_prefix": "20685541605171981513281/451828962778152960",
+    "signed_error_enclosure": [
+      "-13017235252595707092852083239891/2372599304154640421331389330227200",
+      "-12126377298331994919981604759757/2372599304154640421331389330227200"
+    ],
+    "status": "exact_identity_verified",
+    "target_prime_exponents": {
+      "2": "1"
+    },
+    "template_checks": {
+      "CC-37": {
+        "obstructing_nodes": [
+          "-3/4",
+          "-2/3"
+        ],
+        "reason": "A reduced node numerator is not \u00b11. Its powers introduce an exponent-dependent numerator in the submitted series.",
+        "reason_kind": "hypothesis_failed",
+        "status": "rejected"
+      },
+      "CR-01": {
+        "obstructing_nodes": [
+          "-3/4",
+          "-2/3"
+        ],
+        "reason": "A reduced node numerator is not \u00b11. Its powers introduce an exponent-dependent numerator in the submitted series.",
+        "reason_kind": "hypothesis_failed",
+        "status": "rejected"
+      },
+      "LS-01": {
+        "obstructing_nodes": [
+          "-3/4",
+          "-2/3"
+        ],
+        "reason": "A reduced node numerator is not \u00b11. Its powers introduce an exponent-dependent numerator in the submitted series.",
+        "reason_kind": "hypothesis_failed",
+        "status": "rejected"
+      },
+      "ST-01": {
+        "obstructing_nodes": [
+          "-3/4",
+          "-2/3"
+        ],
+        "reason": "A reduced node numerator is not \u00b11. Its powers introduce an exponent-dependent numerator in the submitted series.",
+        "reason_kind": "hypothesis_failed",
+        "status": "rejected"
+      }
+    },
+    "terminal_nonzero_through": "1/8",
+    "theorem_ids": [
+      "GF-235"
+    ],
+    "usable_post_clearing_window": 0,
+    "vanishing_order": 0,
+    "verified_hypotheses": [
+      "target prime-exponent equations",
+      "requested moments",
+      "fixed rational Taylor nodes and positive rational cutoff slopes"
+    ],
+    "zero_band_tests": []
+  },
+  "schema": 1,
+  "source_revision": {
+    "checker_sha256": "a83fc68f288ec3c44918269649a9623f5503f95102d765c0973a44b14071ef2d",
+    "dirty_scripts": false,
+    "revision": "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+  }
+}

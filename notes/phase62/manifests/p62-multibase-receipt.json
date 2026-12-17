@@ -1,0 +1,97 @@
+{
+  "byte_identical": true,
+  "evidence": "Finite certificate",
+  "integrity_check": [
+    "ok"
+  ],
+  "job": "p62-multibase",
+  "page_size": 4096,
+  "pages": 558,
+  "replay": {
+    "audit_rejected_per_source": 21,
+    "evidence": "Finite certificate",
+    "job": "p62-multibase",
+    "packet_sha256": "5137a9eecbc01a55636bda5b78a6fe4a683afd93d1e2a1b77e1b548fb21fcd6f",
+    "stages": 4,
+    "verified": true
+  },
+  "replay_packet_sha256": "5137a9eecbc01a55636bda5b78a6fe4a683afd93d1e2a1b77e1b548fb21fcd6f",
+  "replay_sha256": {
+    "opt": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "8e8c96c14086d2c93c6a6eba5e2190f7b3d64d8ca4a94c760dfdc08ad2e16b3c"
+    },
+    "plain": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "8e8c96c14086d2c93c6a6eba5e2190f7b3d64d8ca4a94c760dfdc08ad2e16b3c"
+    }
+  },
+  "resources": {
+    "address_bytes": [
+      1073741824,
+      1073741824
+    ],
+    "cpu": [
+      9
+    ],
+    "cpu_seconds": [
+      145,
+      145
+    ],
+    "file_bytes": [
+      134217728,
+      134217728
+    ],
+    "nice": 10,
+    "timeouts_seconds": [
+      150,
+      5
+    ]
+  },
+  "seal": {
+    "evidence": "Finite certificate",
+    "mode": "0444",
+    "sha256": "011f4c4d052dca8e050a2bf2ac5026bfe57ee80aa5684011a3c57b2eaf9e4593",
+    "size": 2285568,
+    "snapshot": "p62-multibase-v3.sqlite",
+    "stages": [
+      [
+        "extremal",
+        "8ec18c9bfd22c307f8628aa50dd6bd301779e559947ed9dd459ba57e83a8b381",
+        647148086
+      ],
+      [
+        "sparse",
+        "e967c0cd3c72ff6a46d0e75f0d0a5b52d1579710036844eae041463ebc38e053",
+        539453635
+      ],
+      [
+        "ostrowski",
+        "b3e37de0dce6f6b7fefde7977c103079fb680ac4bdc854ca6e3002646836370b",
+        346033617
+      ],
+      [
+        "sturmian",
+        "160b5cded9e5ae83ca49fd55c654cdda36bafcad42a1eeb95eaa7c35bd8b6513",
+        227266156
+      ]
+    ]
+  },
+  "slot": "p62-multibase-v3",
+  "split": {
+    "evidence": "Finite certificate",
+    "pages": 205,
+    "rows": [
+      [
+        "extremal",
+        "8ec18c9bfd22c307f8628aa50dd6bd301779e559947ed9dd459ba57e83a8b381",
+        647148086
+      ]
+    ],
+    "sha256": "16dbc47ecc371b983de4e699938cddcf1c8805cca9f72e36fc3e594ef5e1c886"
+  },
+  "stderr_bytes": {
+    "opt": 0,
+    "plain": 0
+  }
+}

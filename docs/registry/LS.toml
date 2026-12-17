@@ -307,3 +307,113 @@ lean = [
 proof = ["notes/phase13/localized-joint.md#what-can-be-computed-in-certificate-depth"]
 computation = ["scripts/test_localized_joint.lean"]
 related = ["LS-02", "LS-03", "LS-06", "LS-07", "LS-09"]
+
+[[result]]
+id = "LS-11"
+title = "Mean square loss for choices of logarithm terms"
+topic = "localized"
+status = "lean"
+statement = "For a nonzero frequency and a common menu of b choices, the integrated squared loss on J in a period of length 4·5ᵏ is at most |J| divided by the period length and by b raised to the number of active levels."
+scope = "The finite-window orthogonality bound B2 has no assertion about the undeleted infinite sum."
+lean = ["NormalityChecker.Phase74Bessel.B2", "NormalityChecker.Phase74Bessel.integrated_B"]
+proof = ["notes/phase74/Results.md"]
+computation = ["notes/phase74/certificates/menu_orthogonality_arith.py"]
+related = ["GF-216"]
+
+[[result]]
+id = "LS-12"
+title = "One sparse subsum for a countable list of translations"
+topic = "localized"
+status = "lean"
+statement = "For any countable list of real x, one nonempty set D of positive odd indices excluding 1 gives x − U(D) normal for every listed x in every base divisible by 3. Here U(D) sums 2/(m·3ᵐ) over D and D uses at most log-star X terms through X ≥ 1."
+scope = "Log-star uses the tower starting at 1 and iterating powers of two. A classical existence statement. The list precedes D."
+lean = ["NormalityChecker.Phase75Normal.all_words", "NormalityChecker.Phase75Bridge.sparse_weyl", "NormalityChecker.Phase75Cancel.dyadic_pair", "NormalityChecker.Phase75Gram.dyadic_limit"]
+proof = ["notes/phase75/Results.md"]
+related = ["LS-11"]
+
+[[result]]
+id = "LS-13"
+title = "Unequal rational forms and the diagonal of log 2"
+topic = "localized"
+status = "lean"
+statement = "There are positive complementary subsums U + V = log 2 with U as sparse as in LS-12. Every cU + dV with distinct rational c,d is normal in all bases divisible by three. In each such base the joint Weyl condition for the pair is equivalent to normality of log 2."
+scope = "No conclusion for equal coefficients. The additional step from the joint Fourier criterion to a joint interval law uses multidimensional Weyl theory."
+lean = ["NormalityChecker.Phase75Diagonal.exact_split", "NormalityChecker.Phase75Diagonal.joint_iff", "NormalityChecker.Phase75Normal.complementary"]
+proof = ["notes/phase75/Results.md"]
+related = ["LS-12"]
+
+[[result]]
+id = "LS-14"
+title = "A worst-case translation requires iterated-logarithm cost"
+topic = "localized"
+status = "paper"
+statement = "There is a computable x for which simple ternary normality of x − U(D) forces at least log-star X − O(1) terms through every sufficiently large X."
+scope = "The constant may depend on D. This is an adversarial background, not the fixed background zero. D need not be computable."
+proof = ["notes/phase75/Results.md"]
+related = ["LS-12"]
+
+[[result]]
+id = "LS-15"
+title = "A partition normal on every nonempty proper union"
+topic = "localized"
+status = "lean"
+statement = "Given a real sequence containing 0 and an increasing divergent allowance, one partition of the odd logarithm terms into infinitely many infinite classes works for every bounded nonconstant integer coefficient sequence, every listed translation and every base divisible by 3. Every nonempty proper union is normal."
+scope = "Each positive-index class has the iterated-logarithm bound of LS-12. Their combined allowance is log-star times the prescribed nondecreasing function at max(1,log-star). Class zero is unrestricted in size. Constant patterns are excluded."
+lean = ["NormalityChecker.Phase76Union.all_unions", "NormalityChecker.Phase76Union.exists_grid", "NormalityChecker.Phase76Pool.universal_completed", "NormalityChecker.Phase76UnionForms.union_combo"]
+proof = ["notes/phase76/Results.md"]
+related = ["LS-12", "LS-13"]
+
+[[result]]
+id = "LS-16"
+title = "A second partition with a thin bound on every class"
+topic = "localized"
+status = "lean"
+statement = "Given a sequence of translations, one partition of all odd logarithm terms into infinite classes makes every nonzero finite integer form normal after every listed shift in all bases divisible by 3. Each class uses at most max(1,log-star X) terms through X ≥ 1."
+scope = "The count includes at most one extra term in each class. No assertion about arbitrary infinite unions follows from this finite-form result."
+lean = ["NormalityChecker.Phase76Thin.finite_forms", "NormalityChecker.Phase76Partition.B_result"]
+proof = ["notes/phase76/Results.md"]
+related = ["LS-15"]
+
+[[result]]
+id = "LS-17"
+title = "Avoiding the algebraic closure of a prescribed countable field"
+topic = "localized"
+status = "lean"
+statement = "For a countable real subfield containing log 2 there is a sparse split as in LS-13 with U transcendental over that field. Normality of the unequal rational forms persists after any real translation algebraic over the field."
+scope = "Avoidance is unconditional. The separate statement of algebraic independence over the rationals takes the real Hermite–Lindemann implication as an explicit hypothesis."
+lean = ["NormalityChecker.Phase76Avoid.avoid", "NormalityChecker.Phase76Avoid.Split.independent_iff", "NormalityChecker.Phase76Avoid.appendix_one"]
+proof = ["notes/phase76/Results.md"]
+related = ["LS-13"]
+
+[[result]]
+id = "LS-18"
+title = "An obstruction from bounded gaps between first indices"
+topic = "localized"
+status = "lean"
+statement = "Suppose infinitely many distinct positive labels have strictly increasing first odd indices with gaps at most G. For every real translation, a bounded nonconstant integer pattern can make the translated sum nonnormal in every integer base."
+scope = "The coefficient bound is 2(1+G)3ᴳ. This signed obstruction does not settle the unrestricted binary problem for partitions with growing gaps."
+lean = ["NormalityChecker.Phase76Adversary.bounded_gap_refutes_goalA", "NormalityChecker.Phase76Adversary.universal_background_refuted", "NormalityChecker.Phase76Adversary.kakeya_greedy_interval"]
+proof = ["notes/phase76/Results.md"]
+related = ["LS-15", "LS-16"]
+
+[[result]]
+id = "LS-19"
+title = "A thin partition for all prescribed patterns and their stabilizing extensions"
+topic = "localized"
+status = "lean"
+statement = "For any lists of real translations and bounded integer patterns, one partition as thin as LS-16 works for all nonconstant listed patterns. It also works for every bounded nonconstant integer pattern eventually constant along one chosen infinite subsequence of labels."
+scope = "In particular a partition exists for all computable proper unions. This is not a computable partition theorem. Normality holds in every base divisible by 3."
+lean = ["NormalityChecker.Phase77Repair.repair", "NormalityChecker.Phase77Repair.lists", "NormalityChecker.Phase77Repair.computable", "NormalityChecker.Phase77Repair.odd_sets_uncountable"]
+proof = ["notes/phase77/Results.md"]
+related = ["LS-15", "LS-16"]
+
+[[result]]
+id = "LS-20"
+title = "Exchangeable color orderings and moments over the remaining pool"
+topic = "localized"
+status = "lean"
+statement = "Under exchangeable draws, for a fixed color multiset on r ≥ 4 positions with every multiplicity ≤ r−2, a specified order has conditional probability at most 1 divided by the binomial coefficient r choose 2. The restricted second moment charges each subpool against the full remaining menu."
+scope = "The finite inequality holds as a mass comparison even for a null conditioning event. The analytic bound requires the frequency and shell hypotheses of signed_full. No almost-sure extension theorem is asserted."
+lean = ["NormalityChecker.Phase77Exchange.conditional_allMatch", "NormalityChecker.Phase77Exchange.injection_allMatch", "NormalityChecker.Phase77Exchange.full_denominator", "NormalityChecker.Phase77Exchange.signed_full"]
+proof = ["notes/phase77/Results.md"]
+related = ["LS-19", "LS-11"]

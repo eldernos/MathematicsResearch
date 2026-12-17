@@ -1,0 +1,10 @@
+geometry grids=18563 threshold_instances=111378 passed
+log2 head_pairs=4560 prime_survivals=57861 shared_cancellations=320 fresh=43805 binary=0
+log2 rho=1/8 certified_edges=3434 optima=[8, 16, 32, 48] exhibited=[8, 16, 32, 48]
+log2 rho=1/4 certified_edges=2261 optima=[8, 16, 32, 48] exhibited=[8, 16, 32, 48]
+log2 rho=1/3 certified_edges=1503 optima=[8, 16, 30, 48] exhibited=[8, 16, 30, 48]
+pi head_pairs=4560 prime_survivals=92529 shared_cancellations=385 fresh=69394 binary=4555
+pi rho=1/8 certified_edges=3395 optima=[8, 16, 32, 48] exhibited=[8, 16, 32, 48]
+pi rho=1/4 certified_edges=2277 optima=[8, 16, 32, 48] exhibited=[8, 16, 32, 48]
+pi rho=1/3 certified_edges=1510 optima=[8, 15, 32, 48] exhibited=[8, 15, 32, 48]
+all exact checks passed

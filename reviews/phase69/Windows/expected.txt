@@ -1,0 +1,6 @@
+suffix graph: 81 vertices, 243 edges, three targets, all local inequalities pass
+8-trit boundaries: 6561 words; mixture: 40 stages; Euler tours from 0022: 20022020200202200022 00022200202022020022
+both tours, both polynomials: formal lifts and support pass, absolute mass fails
+finite root (0, 2) N 160 H -41 D4 104 W 469 A [37, 57, 49, 52] all prefixes pass
+finite root (1, 1) N 160 H -35 D4 102 W 476 A [45, 48, 49, 54] all prefixes pass
+PASS including deliberate failures for coefficients 12 and 9, tour equality, and corrupted carries

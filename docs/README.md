@@ -4,6 +4,8 @@ This directory holds reader guides, the result indexes and the verification docu
 
 ## Start here
 
+[Results through Phase 77](phase77.md) · [Research directions](research-directions.md) · [Offline proof search](engine/proof/README.md)
+
 | If you want to | Read |
 | --- | --- |
 | understand what was proved, without prerequisites | [Guide for newcomers](guide-newcomers.md) |

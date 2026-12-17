@@ -97,7 +97,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(find(DATA, "α₂,₃", 40)["registry_ids"], ["GF-365", "GF-414", "GF-415", "GF-418"])
         self.assertEqual(find(DATA, "α₃,₅", 6)["registry_ids"], ["GF-365", "GF-414", "GF-418"])
         self.assertEqual(find(DATA, "α₂,₃", 6, "0")["registry_ids"], ["GF-396"])
-        self.assertEqual(find(DATA, "Erdős–Borwein constant E(2)", 2)["evidence"], "Lean-supported paper proof")
+        self.assertEqual(find(DATA, "Erdős–Borwein constant E(2)", 2)["evidence"], "Paper proof")
         self.assertEqual(find(DATA, "α₂,₃", 3)["evidence"], "Open")
 
     def test_proved_gap_consequences_are_recorded(self):

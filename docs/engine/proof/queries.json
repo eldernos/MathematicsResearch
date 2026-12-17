@@ -1,0 +1,29 @@
+[
+ {
+  "op": "lookup",
+  "text": "GF-568",
+  "kind": "result",
+  "limit": 1
+ },
+ {
+  "op": "lookup",
+  "text": "BC-01",
+  "where": [
+   "initialization=actual numerator",
+   "base=3"
+  ],
+  "limit": 8
+ },
+ {
+  "op": "impact",
+  "id": "rule:ringer"
+ },
+ {
+  "op": "chain",
+  "id": "rule:boxes"
+ },
+ {
+  "op": "rank",
+  "id": "sign2"
+ }
+]
