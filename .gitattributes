@@ -2,3 +2,4 @@
 *.tex text eol=lf
 *.bib text eol=lf
 scripts/phase29_convergence_dynamics_probe.py text eol=lf
+papers/public-2612/** -text

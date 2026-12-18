@@ -24,6 +24,19 @@ def git(*args):
                           check=True).stdout.strip()
 
 
+def posted_status():
+    data = tomllib.loads((ROOT / "papers" / "alphaxiv-records.toml").read_text(encoding="utf-8"))
+    return {(r["id"], str(v["version"])): f"posted on alphaXiv {v.get('platform_version', 'v1')}, {v['published']}"
+            for r in data.get("record", []) for v in r.get("versions", [])}
+
+
+POSTED_STATUS = posted_status()
+POSTED_TITLES = {r["id"]: r["title"] for r in tomllib.loads(
+    (ROOT / "papers" / "alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", []) if "title" in r}
+POSTED_TITLES.setdefault("candidate-s-radix-discrepancy-gap", tomllib.loads(
+    (ROOT / "docs" / "data" / "postings.toml").read_text(encoding="utf-8"))["posted_only"]["title"])
+
+
 def archived_titles():
     data = tomllib.loads((ROOT / "docs" / "registry" / "papers.toml").read_text(encoding="utf-8"))
     return {Path(p["dir"]).name: p["title"] for p in data["paper"]}
@@ -40,16 +53,17 @@ def entries():
         meta_path = folder / "metadata.toml"
         meta = tomllib.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
         rows.append({
-            "paper": entry["id"],
-            "title": meta.get("title", titles.get(entry["dir"], entry["dir"])),
+            "paper": entry.get("label", entry["id"]),
+            "title": meta.get("title", titles.get(entry["dir"], POSTED_TITLES.get(entry.get("record"), entry["dir"]))),
             "version": entry["version"],
             "status": "archived (unchanged since manuscripts-v1.1.0)" if entry.get("archived")
-                      else meta.get("status", "preprint draft"),
+                      else POSTED_STATUS.get((entry.get("record"), entry["version"]), "posted on alphaXiv")
+                      if entry.get("posted") else meta.get("status", "preprint draft"),
             "batch": entry.get("batch"),
             "supersedes": entry.get("supersedes", ""),
             "superseded_by": entry.get("superseded_by", ""),
             "path": f"papers/{entry['dir']}/paper.pdf",
-            "asset": f"{entry['dir']}.pdf",
+            "asset": f"{entry['dir'].replace('/', '-')}.pdf",
             "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
         })
     return rows
@@ -77,8 +91,10 @@ def markdown(data):
         "",
         "Every manuscript release is a Git tag. A tag is never moved and earlier files are never replaced:",
         "a revision appears in a new directory with a new version number. The table lists the release",
-        f"{data['release']}. Its Lean links point to the immutable commit",
+        f"{data['release']}. The Lean links of the manuscripts-v2.0.0 papers point to the immutable commit",
         f"[`{data['lean_commit'][:12]}`]({REPO}/tree/{data['lean_commit']}) (research-checkpoint-18).",
+        "Editions posted on alphaXiv after that release pin their own Lean commits, and each of their PDFs",
+        "is the posted file, checked against the hash in alphaxiv-records.toml.",
         "The SHA-256 digests identify the PDFs committed at the source commit of this record.",
         "",
         "| Paper | Version | Title | Status | PDF | SHA-256 |",

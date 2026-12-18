@@ -4,7 +4,8 @@
 The list of manuscripts is papers/manifest.toml. Archived v1.1 directories must match the
 checksums recorded for manuscripts-v1.1.0 byte for byte. Each manuscripts-v2 directory must
 carry its LaTeX source, bibliography, PDF, metadata, verification map, novelty ledger and
-submission drafts.
+submission drafts. Editions posted on alphaXiv after manuscripts-v2.0.0 (`posted = true`) must match
+the public PDF hash recorded in papers/alphaxiv-records.toml.
 """
 import argparse
 from functools import lru_cache
@@ -25,6 +26,13 @@ SUBMISSION_FILES = ("abstract.txt", "alphaxiv.md", "announcement.md", "summary.m
                     "reviewer-inquiry.md", "reviewer-packet.md")
 METADATA_KEYS = ("id", "title", "authors", "affiliation", "short_title", "version", "status", "abstract", "keywords",
                  "msc_primary", "msc_secondary", "supersedes", "lean_commit", "registry_ids")
+
+
+def posted_hashes():
+    """Map (record id, version) -> public PDF SHA-256 from papers/alphaxiv-records.toml."""
+    data = tomllib.loads((ROOT / "papers" / "alphaxiv-records.toml").read_text(encoding="utf-8"))
+    return {(r["id"], str(v["version"])): v.get("public_pdf_sha256")
+            for r in data.get("record", []) for v in r.get("versions", [])}
 
 
 def digest_bytes(data):
@@ -100,6 +108,8 @@ def check_metadata(entry, folder):
 
 
 def check_files(require_reviews, verify_pins, require_all):
+    global POSTED
+    POSTED = posted_hashes()
     problems = []
     expected = []
     current_release = MANIFEST["history"][-1]["sha256"]
@@ -108,15 +118,24 @@ def check_files(require_reviews, verify_pins, require_all):
         relative = Path("papers") / directory
         folder = ROOT / relative
         archived = entry.get("archived", False)
+        posted = entry.get("posted", False)
         if not folder.is_dir():
             if archived or require_all:
                 problems.append(f"Missing manuscript directory {relative}")
             continue
-        required = ARCHIVED_FILES if archived else V2_FILES
+        required = ARCHIVED_FILES if archived else ("paper.pdf",) if posted else V2_FILES
         for name in required:
             if not (folder / name).is_file():
                 problems.append(f"Missing {relative / name}")
-        if not archived:
+        if posted:
+            meta = folder / "metadata.toml"
+            if meta.is_file():
+                data = tomllib.loads(meta.read_text(encoding="utf-8"))
+                if str(data.get("id", "")) != entry["id"] or str(data.get("version", "")) != entry["version"]:
+                    problems.append(f"{relative / 'metadata.toml'} id or version differs from the manifest")
+            if entry.get("supersedes") and not (ROOT / "papers" / entry["supersedes"]).is_dir():
+                problems.append(f"{relative} supersedes missing directory {entry['supersedes']}")
+        elif not archived:
             for name in SUBMISSION_FILES:
                 if not (folder / "submission" / name).is_file():
                     problems.append(f"Missing {relative / 'submission' / name}")
@@ -136,6 +155,15 @@ def check_files(require_reviews, verify_pins, require_all):
             problems.append(f"Invalid PDF header or trailer in {relative}")
         if archived and digest_bytes(data) != current_release.get(directory):
             problems.append(f"Archived {relative / 'paper.pdf'} differs from {MANIFEST['history'][-1]['tag']}")
+        if not archived and not posted and directory in current_release \
+                and digest_bytes(data) != current_release[directory]:
+            problems.append(f"{relative / 'paper.pdf'} differs from {MANIFEST['history'][-1]['tag']}")
+        if posted:
+            public = POSTED.get((entry.get("record", entry["id"]), str(entry.get("record_version", entry["version"]))))
+            if not public:
+                problems.append(f"{relative} has no public_pdf_sha256 in papers/alphaxiv-records.toml")
+            elif digest_bytes(data) != public:
+                problems.append(f"{relative / 'paper.pdf'} differs from the posted PDF recorded in alphaxiv-records.toml")
         if shutil.which("pdfinfo"):
             result = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True)
             if result.returncode or not re.search(r"^Pages:\s+[1-9][0-9]*$", result.stdout, re.M):
