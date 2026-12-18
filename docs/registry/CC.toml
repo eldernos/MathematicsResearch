@@ -8,6 +8,8 @@
 id = "CC-01"
 title = "Half-rate denominators for binary shifts of ln 2"
 topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix"]
 principal = true
 status = "lean"
 statement = '''
@@ -51,6 +53,8 @@ related = ["CC-02", "CC-03", "CC-12"]
 id = "CC-02"
 title = "The rate 1/2 is optimal among finite dyadic logarithm identities"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 principal = true
 status = "lean+paper"
 statement = '''
@@ -82,6 +86,8 @@ related = ["CC-01", "CC-06"]
 id = "CC-03"
 title = "Exact prime cancellation in the standard series for ln 2"
 topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix", "eventually"]
 status = "lean"
 statement = '''
 For *k* ≥ 0 let
@@ -113,6 +119,8 @@ related = ["CC-01", "CC-10"]
 id = "CC-04"
 title = "Binary discrepancy below one is equivalent to positive density of digit transitions"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "density-one"]
 status = "lean"
 statement = '''
 For a real number *x* let *t*(*x*) be the lower density of the positions *n* at which the binary digits after position *n* begin with 01 or 10, that is, the lim inf over *N* of the proportion of *n* < *N* with {2ⁿ*x*} ∈ [1/4, 3/4). Let *D*∞(*x*) be the limiting interval discrepancy of {2ⁿ*x*}. Then
@@ -135,12 +143,14 @@ proof = [
   "notes/transition-discrepancy.md#the-general-theorem",
   "notes/results.md#binary-transitions-and-discrepancy",
 ]
-related = ["CC-05", "CC-07", "AC-02"]
+related = ["CC-05", "AC-02"]
 
 [[result]]
 id = "CC-05"
 title = "An unconditional logarithmic count of digit transitions in ln 2"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix", "moving-window"]
 status = "lean"
 statement = '''
 Let *R*ₙ be as in CC-03. There is an integer *K* such that for every *N*, at least ⌊log₃₄ *N*⌋ − *K* of the positions *t* < *N* are binary digit transitions of ln 2, and at least as many have {*R*ₜ} in the closed middle third [1/3, 2/3]. Every sufficiently late window [*n*, 34*n*) contains such a position. Consequently, for every *N* ≥ 2,
@@ -172,6 +182,8 @@ related = ["CC-03", "CC-04"]
 id = "CC-06"
 title = "Denominator rate 1/k for the dyadic logarithms"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let *k* ≥ 1 and
@@ -197,6 +209,8 @@ related = ["CC-02"]
 id = "CC-07"
 title = "A Zeckendorf criterion for the binary discrepancy of the golden ratio"
 topic = "classical"
+group = "binary-quadratic"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let φ = (1 + √5)/2. For a positive integer *M* let *k*(*M*) be the smallest index occurring in its Zeckendorf representation as a sum of nonconsecutive Fibonacci numbers *F*ᵢ, *i* ≥ 2 (with *F*₂ = 1, *F*₃ = 2). Then
@@ -216,12 +230,14 @@ lean = [
   "NormalityChecker.golden_fibonacci_identity",
 ]
 proof = ["notes/classical-discrepancy.md#quadratic-irrationals-and-fibonacci-indices"]
-related = ["CC-04"]
+depends_on = ["CC-04"]
 
 [[result]]
 id = "CC-08"
 title = "Exponentially accurate rational models and surviving primes for hexadecimal shifts of π"
 topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 Let *r*ₖ = 4/(8*k* + 1) − 2/(8*k* + 4) − 1/(8*k* + 5) − 1/(8*k* + 6), so that π = Σ *r*ₖ/16ᵏ, and let *y*ₙ be the shifted Bailey–Borwein–Plouffe prefix, the sum of 16ⁿ⁻ᵏ *r*ₖ over 0 ≤ *k* ≤ *n*. Every prime *p* with 4*n* + 3 < *p* ≤ 8*n* + 1 and *p* ≡ 1 or 5 (mod 8) divides the reduced denominator of *y*ₙ.
@@ -249,6 +265,8 @@ related = ["CC-12"]
 id = "CC-09"
 title = "Periodic residues and short returns of the Taylor numerators of e"
 topic = "classical"
+group = "denominators"
+quantifiers = []
 status = "lean"
 statement = '''
 Let *A*₀ = 1 and *A*ₙ₊₁ = (*n* + 1)*A*ₙ + 1, so that
@@ -274,6 +292,8 @@ related = []
 id = "CC-10"
 title = "Rational Fourier criteria for the binary normality of ln 2"
 topic = "classical"
+group = "denominators"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *R*ₙ be as in CC-03, so that 0 ≤ 2ⁿ ln 2 − *R*ₙ ≤ 1/(*n* + 1). The following are equivalent:
@@ -308,6 +328,8 @@ related = ["CC-03"]
 id = "CC-11"
 title = "Large denominators for the diagonally corrected models of ln 2 in moving windows"
 topic = "classical"
+group = "denominators"
+quantifiers = ["density-one", "moving-window"]
 status = "lean"
 statement = '''
 Let *R*ₙ be as in CC-03 and, in this entry, let *Q*ₙ be the reduced denominator of
@@ -340,6 +362,8 @@ related = ["CC-03", "CC-13"]
 id = "CC-12"
 title = "Denominator rate 2/3 for binary arctangent models of π"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 Let *A* = arctan(1/3) and *C* = arctan(1/7), so that *A* + *C* = arctan(1/2) and 2*A* + *C* = π/4. For positive integers *a*, *c* put *x* = *aA* + *cC*. There are explicit rational prefixes *Y*<sub>*N*</sub>, truncating the two series at a common binary exponent, with |2ᴺ*x* − *Y*<sub>*N*</sub>| = *O*(1/*N*) and reduced denominators *Q*<sub>*N*</sub> satisfying
@@ -361,6 +385,8 @@ related = ["CC-08"]
 id = "CC-13"
 title = "Corrected two-stride models of ln 2 with common denominators and explicit errors"
 topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 For integers *m*, *j* ≥ 0 put *B*(*m*, *j*) = *m*! *j*!/(*m* + *j* + 1)!. For all integers *N*, *r*, *s* ≥ 0 there is an explicit rational *Y*, obtained by adding *r* and *s* rational corrections to the two strides of CC-01, whose reduced denominator divides 3 to the power max(*r*, 2*s*) times the least common multiple of 1, …, max(⌊*N*/2⌋ + *r*, ⌊*N*/3⌋ + *s*), and
@@ -391,6 +417,8 @@ related = ["CC-01", "CC-11"]
 id = "CC-14"
 title = "A Gaussian logarithm prefix with denominator exponent 5/12"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 For a complex number *z* write *S*(*z*, *m*) for the sum of *z*ʲ/*j* over 1 ≤ *j* ≤ *m*. Put *m*ᵣ = ⌊*N*/*r*⌋ and *g* = ⌊2*N*/5⌋. Define
@@ -427,6 +455,8 @@ related = ["CC-01", "CC-02", "CC-12"]
 id = "CC-15"
 title = "Short returns of the regular part of the two-stride logarithm prefix"
 topic = "classical"
+group = "denominators"
+quantifiers = ["moving-window"]
 status = "lean"
 statement = '''
 Let *p* > 3 be prime. Put *W*(*j*) = 4[2 ∣ *j*] + 3[3 ∣ *j*] − 6[6 ∣ *j*], where each bracket is 1 when the divisibility holds and zero otherwise. Let *Z*ₙ be the residue modulo *p* of the sum of 2ⁿ⁻ʲ *W*(*j*)/*j* over 1 ≤ *j* ≤ *n* with *p* ∤ *j*. In any *T* ≥ 1 consecutive starts lying in one block [*A p*, (*A* + 1)*p*), the number of occurrences of any one residue is at most
@@ -446,12 +476,15 @@ lean = [
   "NormalityChecker.StrideResidueReturns.regular_pairs",
 ]
 proof = ["notes/phase13/raw-logarithm-residues.md", "notes/phase13/reviews/classical-bands.md#a-counterexample-to-a-real-fourier-inference"]
-related = ["CC-01", "CC-16", "CC-17"]
+depends_on = ["CC-01"]
+related = ["CC-16", "CC-17"]
 
 [[result]]
 id = "CC-16"
 title = "A Fourier deficit for the joint logarithm prefix modulo a prime square"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually", "moving-window"]
 status = "lean+paper"
 statement = '''
 Use *S* from CC-14 and set *U*ₙ = 2ⁿ*S*(1/4, ⌊*n*/2⌋), *V*ₙ = −2ⁿ*S*(−1/8, ⌊*n*/3⌋). For a prime *p* > 3 and integers *a*, *b* with at least one nonzero modulo *p*, reduce *p*(*aU*ₙ + *bV*ₙ) modulo *p*² to an integer representative *r*ₙ. Put *z*ₙ = exp(2π*i r*ₙ/*p*²). For *I* = [*L*, *L* + *T*) with 0 ≤ *L*, 1 ≤ *T* ≤ *p* and *L* + *T* < *p*²,
@@ -475,6 +508,8 @@ related = ["CC-01", "CC-15"]
 id = "CC-17"
 title = "Incidence bounds for actual residues of corrected logarithm prefixes"
 topic = "classical"
+group = "denominators"
+quantifiers = []
 status = "lean+paper"
 statement = '''
 Let *y*ₙ be the diagonal beta-corrected model *C*ₙ of CC-11. Fix *n* and gaps 0 < *h* < *k*. Among the primes *p* > 3 in (*n* + *k*, 2*n*], at most *O*(*k*) admit any *c*, *d* modulo *p* satisfying
@@ -498,12 +533,15 @@ lean = [
 ]
 proof = ["notes/phase13/corrected-numerators.md"]
 computation = ["scripts/phase13_corrected_numerators.py"]
-related = ["CC-11", "CC-13", "CC-15", "CC-18"]
+depends_on = ["CC-11"]
+related = ["CC-13", "CC-15", "CC-18"]
 
 [[result]]
 id = "CC-18"
 title = "Certified digit changes on four complete binary shells of ln 2"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["moving-window", "finite-range"]
 status = "computation"
 statement = '''
 Let *A* run through 256, 512, 1024 and 2048. Exact rational enclosures for blocks of digits certify respectively 76, 143, 354 and 680 internal digit changes on the four shells of binary shifts [*A*, 2*A*). On each of these shells,
@@ -523,6 +561,8 @@ related = ["CC-13", "CC-17", "CC-19"]
 id = "CC-19"
 title = "A squared-logarithm discrepancy gap at every large prefix of ln 2"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let *D*<sub>*N*</sub> be the interval discrepancy of the fractional parts of 2ⁿ ln 2 for 0 ≤ *n* < *N*. For every sufficiently large *N*, with *k* = ⌊(log₆₈ *N*)/2⌋,
@@ -546,6 +586,8 @@ related = ["CC-04", "CC-05", "CC-18"]
 id = "CC-20"
 title = "From an Erdős–Borwein word count to a Fourier deficit"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["moving-window"]
 status = "lean"
 statement = '''
 Let *E* be the sum of 1/(2ᵐ − 1) over *m* ≥ 1. Fix an odd integer *h* and a word length *k* with 2ᵏ ≥ 2π|*h*|. Let *C* count positions *N* ≤ *n* < *N* + *H* at which the binary digits of *E* beginning at digit *n* + 1 are a one followed by *k* − 1 zeros. Then
@@ -569,6 +611,8 @@ related = ["CC-21", "CC-22"]
 id = "CC-21"
 title = "Positive lower word frequencies in Erdős–Borwein windows"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually", "density-one", "moving-window"]
 status = "paper"
 statement = '''
 Fix a nonempty binary word *w* and 7/12 < *a* ≤ 1. In the expansion of the Erdős–Borwein constant *E* from CC-20, every sufficiently late window of *H* digits after digit *N*, with *N*ᵃ ≤ *H* ≤ *N*, contains at least *c*<sub>*a*,*w*</sub>*H* wholly contained copies of *w*, for some *c*<sub>*a*,*w*</sub> > 0. In particular every fixed word has positive ordinary lower density.
@@ -584,6 +628,8 @@ related = ["CC-20", "CC-22"]
 id = "CC-22"
 title = "Localization of the divisor Fourier sum for the Erdős–Borwein constant"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["moving-window"]
 status = "paper"
 statement = '''
 Fix an integer *h* and 0 < δ ≤ 1. Let *T* = log log *N* and let *J* consist of positive integers *j* with |*j* − *T*| ≤ 4√(*T* log *T*). Let τ(*m*) count positive divisors and put *e*(*t*) = exp(2π*i t*). Define
@@ -605,6 +651,8 @@ related = ["CC-20", "CC-21"]
 id = "CC-23"
 title = "The two smallest rates for real parts of dyadic Gaussian logarithms"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 Represent ln 2 by a fixed finite rational combination of the real parts of the Taylor series for −log(1 − *z*), with *z* = ±2⁻ᵏ or *z* = (±1 ± *i*)/2ᵗ and integers *k*, *t* ≥ 1. At cutoff *N* retain each term of index *j* satisfying −*j* log₂|*z*| ≤ *N*, multiply the sum by 2ᴺ, and write *q*<sub>*N*</sub> for its reduced denominator. The model approximates 2ᴺ ln 2 with error *O*(1/(*N* + 1)). The limit of (log *q*<sub>*N*</sub>)/*N* exists for every such representation. Its least value is 5/12 and its second least value is 13/30. Each is attained by exactly one sequence of prefixes.
@@ -627,6 +675,8 @@ related = ["CC-01", "CC-02", "CC-14"]
 id = "CC-24"
 title = "Simultaneous cancellation of prime-primary logarithm characters"
 topic = "classical"
+group = "denominators"
+quantifiers = ["moving-window"]
 status = "lean+paper"
 statement = '''
 Let *Y*ₙ be the actual two-stride prefix of 2ⁿ ln 2 from CC-01. For a prime *p*, write *c*ₚ(*n*) for its component of *p*-power order in ℚ/ℤ. For large *X*, take the primes in [2*X*/5, 9*X*/20] at which the multiplicative order of 2 exceeds *X*<sup>1/3</sup>. Let *I* be any interval of at least *X*<sup>δ</sup> consecutive integers in [*X*, 11*X*/10], with 0 < δ < 1 fixed. For any fixed *r* ≥ 1, any set *S* of at most *r* such primes, and any integers *h*ₚ with at least one *p* ∤ *h*ₚ, put *e*(*t*) = exp(2π*i t*). For some γ > 0 depending only on *r*, δ,
@@ -648,12 +698,15 @@ lean = [
 proof = ["notes/phase14/primary-components.md", "notes/phase14/reviews/primary-characters.md#the-component-and-the-conductor"]
 inputs = ["Bourgain–Chang, Theorem 2.5 on incomplete exponential sums modulo a product of a bounded number of primes. The prime number theorem and the Erdős–Turán inequality."]
 computation = ["scripts/check_phase14_cancellation.py"]
-related = ["CC-01", "CC-15", "CC-16", "CC-25"]
+depends_on = ["CC-01"]
+related = ["CC-15", "CC-16"]
 
 [[result]]
 id = "CC-25"
 title = "Cancellation for most complements away from equal frequencies"
 topic = "classical"
+group = "denominators"
+quantifiers = ["moving-window"]
 status = "lean+paper"
 statement = '''
 Use the prime band, exponent δ and windows *I* of CC-24. For a set *S* of *r* selected primes put *P*<sub>*S*</sub>(*n*) equal to the sum of their primary components and *R*<sub>*S*</sub>(*n*) = *Y*ₙ − *P*<sub>*S*</sub>(*n*) modulo one. For some β > 0 depending on the fixed *r*, δ, the proportion of *r*-element sets satisfying the following bound tends to one as *X* → ∞. Simultaneously for every such window and all integers |*h*|, |*k*| ≤ *X*<sup>β</sup> with *h* ≠ *k*,
@@ -673,12 +726,15 @@ lean = [
 ]
 proof = ["notes/phase14/reviews/primary-characters.md#what-follows-for-the-complementary-factors", "notes/phase14/primary-components.md#the-uncontrolled-fourier-direction"]
 inputs = ["The Bourgain–Chang estimate in CC-24, applied to the primes in a symmetric difference."]
-related = ["CC-10", "CC-24"]
+depends_on = ["CC-24"]
+related = ["CC-10"]
 
 [[result]]
 id = "CC-26"
 title = "Overlapping binary words and a transition criterion for ln 2"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "moving-window"]
 status = "lean"
 statement = '''
 At shift *n* read *T* consecutive bits of ln 2, beginning with the first fractional bit of 2ⁿ ln 2. Count adjacent changes wholly inside those bits. For every sufficiently large integer *B* and every 2 ≤ *T* ≤ *B*, there are *T* − 1 consecutive starts in [*B*, 68*B*) whose words all contain a change.
@@ -700,6 +756,8 @@ related = ["CC-04", "CC-05", "CC-18", "CC-19", "CC-27"]
 id = "CC-27"
 title = "Certified changes in overlapping words on seven shells of ln 2"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["moving-window", "finite-range"]
 status = "computation"
 statement = '''
 At each of the seven shell starts *N* = 2⁸, 2⁹, …, 2¹⁴, every *N*-bit word of ln 2 starting at a shift *n* in [*N*, 2*N*) has at least *N*/4 internal changes. On each of those shells, for every 2 ≤ *T* ≤ *N*, at least *N*/128 overlapping starts have at least *T*/128 internal changes.
@@ -710,12 +768,15 @@ The computation splits the diagonal rational model of CC-11 into its upper-prime
 proof = ["notes/phase14/transition-windows.md#exact-finite-checks", "notes/phase14/transition-windows.md#a-joint-arithmetic-estimate-with-a-fixed-set-of-cells", "notes/phase14/reviews/classical-frequencies.md"]
 lean = ["NormalityChecker.TransitionWindows.logTwo_hit_of_crt_cells"]
 computation = ["scripts/phase14_transition_windows.py"]
-related = ["CC-11", "CC-17", "CC-18", "CC-26"]
+depends_on = ["CC-11"]
+related = ["CC-17", "CC-18", "CC-26"]
 
 [[result]]
 id = "CC-28"
 title = "A local law for individual Erdős–Borwein divisor coefficients"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["moving-window", "limit-law"]
 status = "paper"
 statement = '''
 Write the divisor count as τ(*m*) = 2<sup>*V*(*m*)</sup>*U*(*m*) with *U*(*m*) odd. In the series *E* = Σ τ(*m*)2⁻ᵐ of CC-20 the source *m* thus places *U*(*m*) at position *m* − *V*(*m*). For a uniformly chosen shift *n* in [*N*, 2*N*), the expected number of sources at position *n* + *d* tends to one for each *d* ≥ 1.
@@ -741,6 +802,8 @@ related = ["CC-20", "CC-21", "CC-29", "CC-30"]
 id = "CC-29"
 title = "A narrower divisor band for the Erdős–Borwein Fourier phase"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["moving-window"]
 status = "lean+paper"
 statement = '''
 Fix an integer *h* and 0 < δ ≤ 1. Write *T* = log log *N*, let 0 ≤ *B* ≤ *T*/4 and take the average over *N* ≤ *n* < *N* + *H*, where *N*<sup>δ</sup> ≤ *H* ≤ *N*. Let *S*<sub>*B*</sub>(*n*) be the sum of τ(*n* + *j*)/2ʲ over positive *j* with |*j* − *T*| ≤ *B*. For *e*(*t*) = exp(2π*i t*) and the Erdős–Borwein constant *E*, put *d*ₙ = |*e*(*h*2ⁿ*E*) − *e*(*h S*<sub>*B*</sub>(*n*))|. Then
@@ -767,6 +830,8 @@ related = ["CC-20", "CC-28", "CC-30"]
 id = "CC-30"
 title = "A 32-position obstruction to the independent Poisson model for Erdős–Borwein"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 Let *C*(*t*) be the sum of the marks *U*(*m*) with *m* − *V*(*m*) = *t*, as in CC-28. Choose *n* uniformly from the integers in [*N*, 2*N*) and let *R*₃₂ be the least residue modulo 2³² of
@@ -789,6 +854,8 @@ related = ["CC-20", "CC-21", "CC-28", "CC-29"]
 id = "CC-31"
 title = "A radial criterion for strict binary discrepancy"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix", "eventually"]
 status = "lean"
 statement = "At radius exp(−2⁻ᴺ), the positive-axis value of the Fredholm series minus its real part at angle 2π*x* differs from the unnormalized first binary frequency deficit by at most two. Strict upper binary discrepancy below one is equivalent to a positive lower limit of this radial difference divided by *N*."
 scope = "Every real angle parameter and every integer cutoff. The equivalence requires a lower limit over all growing prefixes."
@@ -800,6 +867,8 @@ computation = ["scripts/phase15_fredholm.py"]
 id = "CC-32"
 title = "A moving product parameter can miss maximal discrepancy"
 topic = "counterexamples"
+group = "computability-barriers"
+quantifiers = ["eventually"]
 status = "paper"
 statement = "For any prescribed real sequence of interior parameters converging to one, an irrational binary orbit has discrepancy tending to one and normalized product log growth tending to zero along both that sequence and the endpoint. At every fixed positive interior parameter the same orbit attains maximal normalized log growth."
 scope = "The orbit may depend on the prescribed sequence. The argument extends the sparse separation construction from Phase 13."
@@ -810,6 +879,8 @@ related = ["CC-31"]
 id = "CC-33"
 title = "The mesh contribution to pooled prime variance"
 topic = "classical"
+group = "denominators"
+quantifiers = ["moving-window"]
 status = "paper"
 statement = "For fixed equal mesh cells the prime-pooled conditional variance of the first primary character is one minus the squared first target moment times the squared sinc factor of a cell, up to a power-saving error."
 scope = "Uniform positions in a consecutive window of positive power length in the standard moving Taylor band, then uniform good primes per position. The error is uniform in the target sequence. A positive excess over the mesh floor for the logarithm remains open."
@@ -822,6 +893,8 @@ related = ["CC-24", "CC-25"]
 id = "CC-34"
 title = "Exact feasibility and error of affine denominator removal"
 topic = "classical"
+group = "denominators"
+quantifiers = []
 status = "lean"
 statement = "A combination of numerators with integer coefficients summing to one vanishes modulo a given modulus exactly when the gcd of the modulus and all differences from the reference numerator divides that numerator. The combined unwrapped approximation error is bounded by the errors weighted by the absolute coefficients."
 scope = "Any nonempty finite family with a common denominator, including repeated numerators. Feasibility alone gives no useful upper bound on the cost of the coefficients."
@@ -833,18 +906,23 @@ computation = ["scripts/phase15_affine.py"]
 id = "CC-35"
 title = "Short-window radial growth deficit for the Erdős–Borwein orbit"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually", "moving-window"]
 status = "lean+paper"
 statement = "For each exponent above 7/12 and at most one, the radial deficit of the Erdős–Borwein constant increases by at least a positive constant times the window length minus four on every sufficiently late window in Mira Cult’s theorem."
 scope = "A paper corollary of an external word-density input and the kernel radial bound. The constant depends on the exponent and the word 01. The conclusion concerns the actual Erdős–Borwein orbit."
 lean = ["NormalityChecker.FredholmOrbit.fredholm_radial_deficit"]
 inputs = ["Mira Cult, Every binary word occurs with positive density in the Erdős–Borwein constant"]
 proof = ["notes/phase15/README.md#an-external-comparison-on-the-actual-real-orbit", "notes/phase13/reviews/erdos-local-limit.md"]
-related = ["CC-30", "CC-31"]
+depends_on = ["CC-31"]
+related = ["CC-30"]
 
 [[result]]
 id = "CC-36"
 title = "Multiplier height and escape from a sparse binary orbit"
 topic = "counterexamples"
+group = "computability-barriers"
+quantifiers = ["eventually"]
 status = "paper"
 statement = "For any prescribed subexponential multiplier height, some irrational has mean maximum cosine escape tending to zero even when a multiplier is chosen at each position. With exponentially large height, powers of three alone give a positive upper limiting adaptive mean for every irrational."
 scope = "The exponential-height assertion gives only an upper limit of the adaptive statistic. For any height sequence a sparse irrational can have lower limit zero."
@@ -855,6 +933,8 @@ computation = ["scripts/phase15_fredholm.py"]
 id = "CC-37"
 title = "Normal fixed-width projections of the logarithm"
 topic = "classical"
+group = "computability-barriers"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "Retain the binary logarithm terms whose index has cofactor at most a fixed width after removing all powers of primes in a fixed finite set containing three. The resulting real number is binary normal, and its shifted prefix denominator retains the full largest power of three up to every cutoff."
 scope = "Width and prime set are fixed before the orbit limit. Uniform cancellation as the width grows with the cutoff remains open."
@@ -866,6 +946,8 @@ computation = ["scripts/phase15_projection.py"]
 id = "CC-38"
 title = "Incomplete runs and lower transition density"
 topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["density-one"]
 status = "paper"
 statement = "The reciprocal of the upper mean return time is the lower transition density of the binary orbit. A bound below one on the normalized excess of run lengths over a fixed threshold, even just at dyadic cutoffs, gives positive lower density when the unfinished run is counted."
 scope = "Irrational binary expansions. The note gives an explicit sparse counterexample for completed runs alone and a logarithmic improvement in the finite discrepancy gap under a subcritical moment bound."
@@ -876,6 +958,8 @@ computation = ["scripts/phase15_projection.py"]
 id = "CC-39"
 title = "Rational ambiguity in eventual upper-band data"
 topic = "classical"
+group = "denominators"
+quantifiers = []
 status = "paper"
 statement = "For diagonal beta-corrected logarithm prefixes, preserving all exact displacements, common-denominator bounds and first upper-band residues from some index onward specifies the limiting real number up to precisely the rational translates."
 scope = "The starting index may depend on the rational translate. At a fixed initial index the permissible rational subgroup is smaller."
@@ -886,6 +970,8 @@ computation = ["scripts/phase15_variation.py"]
 id = "CC-40"
 title = "Affine combinations of nearby Taylor cutoffs retain the odd-denominator rate"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "paper"
 statement = "Take any finite family of binary logarithm Taylor cutoffs between *K* and *K* + *h*, with *h* = *o*(*K*). For every integer combination with coefficient sum one and any common binary shift, the logarithm of the reduced odd denominator is *K* + *o*(*K*), uniformly in all rows and coefficients."
 scope = "The number of cutoffs and coefficient height may grow without bound. With all cutoffs available and no precision constraint, the exact minimum odd-denominator rate at width *K*/2 is 1/4 and at width *K* is zero. The proof also computes the dyadic cost of an explicit family with controlled approximation error."
@@ -898,18 +984,23 @@ related = ["CC-03", "CC-34"]
 id = "CC-41"
 title = "Cyclotomic trace sources with half-integral binary exponents"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "paper"
 statement = "Suppose every root of a monic integer polynomial, after a common dyadic scaling, equals a root of unity times the same positive integer power of 1/√2. At every homogeneous real cutoff its logarithmic trace prefix equals an integer combination of real dyadic and Gaussian logarithm prefixes. For fixed rational formulas for ln 2 in this class, the least and second least denominator rates remain 5/12 and 13/30."
 scope = "Polynomial degree and root-of-unity order are unrestricted. The proof uses the common half-integral binary exponent and the fixed-coefficient optimum from CC-23. Other radii have separate truncation and precision costs."
 inputs = ["Cyclotomic distribution and Möbius inversion", "Phase 14 classification in CC-23"]
 proof = ["notes/phase15/arithmetic-lifts.md"]
 computation = ["scripts/phase15_arithmetic.py"]
-related = ["CC-23", "CC-34"]
+improves = ["CC-23"]
+related = ["CC-34"]
 
 [[result]]
 id = "CC-42"
 title = "Adaptive 5/12 denominator obstruction, linear-height thresholds and sharpness"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 At each cutoff *N*, choose any rational combination *S*<sup>(*N*)</sup> of the real and Gaussian dyadic logarithm sources (or flat trace sources of CC-41) with *S*<sup>(*N*)</sup>(∞) = ln 2, collapsing to a parameter vector θ<sub>*N*</sub> ∈ ℚ⁴ of height *H*<sub>*N*</sub>. Write *q*<sub>*N*</sub> for the reduced denominator of 2<sup>*N*</sup>*S*<sup>(*N*)</sup>(*N*) at homogeneous cutoffs. If log *H*<sub>*N*</sub> = *o*(*N*), then (log *q*<sub>*N*</sub>)/*N* − ρ(θ<sub>*N*</sub>) → 0, where ρ is the fixed-formula rate of CC-23. In particular liminf (log *q*<sub>*N*</sub>)/*N* ≥ 5/12, no limit point lies strictly between 5/12 and 13/30, and staying away from (0, 0, 0, −5) gives liminf ≥ 13/30.
@@ -927,12 +1018,15 @@ lean = [
 proof = ["notes/phase16/adaptive-logarithms.md"]
 inputs = ["Prime number theorem", "Phase 14 classification in CC-23", "Phase 15 flat trace collapse in CC-41"]
 computation = ["scripts/phase16_adaptive_log.py"]
-related = ["CC-23", "CC-41", "CC-43", "CC-44"]
+depends_on = ["CC-23", "CC-41"]
+related = ["CC-43", "CC-44"]
 
 [[result]]
 id = "CC-43"
 title = "Universal balanced completeness for algebraic logarithmic trace sources"
 topic = "classical"
+group = "denominators"
+quantifiers = []
 status = "paper"
 statement = '''
 Let *f* ∈ ℤ[*X*] be any monic balanced polynomial, so every root has the form 2<sup>*a*/*e*</sup>ζ with integers *a* ≥ 0, *e* ≥ 1, gcd(*a*, *e*) = 1 and ζ a root of unity. Put *r* = *e* if *e* is odd and *r* = *e*/2 if *e* is even. Then *f*(*X*) = *g*(*X*ʳ) for a monic flat balanced polynomial *g* ∈ ℤ[*Y*]. At every integer base *t* > *a*/*e* and every real cutoff *x* > 0, the homogeneous logarithmic trace prefix of (*f*, *t*) equals an explicit integer combination of the real and Gaussian dyadic logarithm prefixes of CC-23.
@@ -944,12 +1038,16 @@ proof = ["notes/phase16/nonflat-approximants.md"]
 inputs = ["Phase 15 Theorem A in CC-41"]
 computation = ["scripts/phase16_nonflat.py"]
 supersedes = ["CC-41"]
-related = ["CC-23", "CC-41", "CC-42", "CC-44"]
+improves = ["CC-41"]
+depends_on = ["CC-23"]
+related = ["CC-42", "CC-44"]
 
 [[result]]
 id = "CC-44"
 title = "Explicit ln 2-free rounded Chebyshev-pole integrals below the 5/12 rate"
 topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 Start from any integer pole decomposition ln 2 = Σ *c*ᵢ ∫₀¹ (*a*ᵢ − σᵢ *x*)⁻¹ *dx* with *a*ᵢ − σᵢ *x* > 0 on [0, 1]. Normalize the shifted Chebyshev polynomial *T*<sub>*D*</sub>(2*x* − 1) at each pole *x*ᵢ = σᵢ *a*ᵢ, scale the resulting quotient polynomial by 2ᵉ with *e* = ⌊log₂ minᵢ |*T*<sub>*D*</sub>(2*x*ᵢ − 1)|⌋, and round each coefficient to the nearest integer to form *Q*<sub>*D*</sub> ∈ ℤ[*x*]. With *w* = ⌈log₂(*D*(ln *D* + 1))⌉ + 2 and *N* = *e* − *w*, the explicit rational *Y*<sub>*N*</sub> = −2<sup>−*w*</sup> ∫₀¹ *Q*<sub>*D*</sub>(*x*) *dx* satisfies |2<sup>*N*</sup> ln 2 − *Y*<sub>*N*</sub>| = *O*(1/*N*) and has reduced denominator dividing 2<sup>*w*</sup> lcm(1, …, *D*).
@@ -974,6 +1072,8 @@ related = ["CC-23", "CC-42", "CC-43"]
 id = "CC-45"
 title = "Weighted Lambert series for ln 2 and structural failure of local isolation"
 topic = "classical"
+group = "denominators"
+quantifiers = ["limit-law"]
 status = "lean+paper"
 statement = '''
 Write ln 2 = Σ<sub>*m*≥1</sub> *a*<sub>*m*</sub>/(2<sup>*m*</sup> − 1) with *a*<sub>*m*</sub> = (1/*m*) ∏<sub>*p*|*m*</sub> (1 − *p*). For every *m* ≥ 2, the largest prime factor *P*⁺(*m*) divides the reduced denominator of *a*<sub>*m*</sub> to its exact power in *m*. Over odd *m* ≤ *x*, the 2-adic valuation *v*₂(*a*<sub>*m*</sub>) obeys an Erdős–Kac central limit theorem with mean 2 log log *x* + *C*₁ and variance 6 log log *x* + *C*₂ − Σ<sub>*p*>2</sub> *v*₂(*p* − 1)²/*p*² − 2π²/3 + *o*(1).
@@ -998,6 +1098,8 @@ related = ["CC-01", "CC-20", "CC-46"]
 id = "CC-46"
 title = "Non-normality and exact disjunctive word order for character Lambert series"
 topic = "classical"
+group = "character-lambert"
+quantifiers = ["eventually", "moving-window", "limit-law"]
 status = "lean+paper"
 statement = '''
 Let χ be a nonprincipal real Dirichlet character (such as χ₄, where (χ₄ ∗ 1)(*n*) = *r*₂(*n*)/4) and set *L*<sub>χ</sub> = Σ<sub>*m*≥1</sub> χ(*m*)/(2<sup>*m*</sup> − 1). The limiting frequency of ones in the binary expansion of *L*<sub>χ</sub> is zero, with at most *O*<sub>χ</sub>(*N*/√log *N*) ones in the first *N* bits; hence *L*<sub>χ</sub> is unconditionally not simply normal in base two. Conversely, for every fixed binary word *w* and every 7/12 < *a* ≤ 1, *w* occurs at least *c*<sub>*a*,*w*,χ</sub> *H*/√log *N* times in every sufficiently late window [*N*, *N* + *H*) with *N*<sup>*a*</sup> ≤ *H* ≤ *N*. In particular *L*<sub>χ</sub> is base-2 disjunctive, and every binary word containing a one occurs Θ<sub>*w*,χ</sub>(*N*/√log *N*) times in the first *N* bits.
@@ -1018,6 +1120,8 @@ related = ["CC-20", "CC-28", "CC-35", "CC-45", "CC-47"]
 id = "CC-47"
 title = "Two-source local Euler factors and mesoscopic Poisson correlations for Erdős–Borwein"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = '''
 For the Erdős–Borwein source displacements *V*(*m*) = *v*₂(τ(*m*)), the exact *p*-adic joint law of (*v*<sub>*p*</sub>(*m*), *v*<sub>*p*</sub>(*m* + *k*)) makes every local Euler factor *R*<sub>*p*</sub>(θ₁, θ₂; *k*) average to exactly one over the Haar law of *k*, and tend to one pointwise in the pretentious range θ = *O*(1/√log log *N*). Assuming the two-form Kubilius comparison K2, the pair correlation of typical sources is asymptotically Poissonian on every mesoscopic scale *L*<sub>*N*</sub> with *L*<sub>*N*</sub> (log log *T*)/log *T* → ∞ (*T* = log log *N*).
@@ -1034,6 +1138,8 @@ related = ["CC-20", "CC-28", "CC-29", "CC-30", "CC-35"]
 id = "CC-48"
 title = "Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series"
 topic = "classical"
+group = "character-lambert"
+quantifiers = ["eventually", "moving-window", "limit-law"]
 status = "lean+paper"
 statement = '''
 Let *q*₀ ≥ 3, let *S* be a set of primes coprime to *q*₀ containing all primes in at least one reduced residue class modulo *q*₀ with reciprocal-sum density δ ∈ (0, 1), and let *c*(*n*) be a nonnegative integer multiplicative function with *c*(*p*ᵉ) ≤ *e* + 1, *c*(*p*) = 2 on *S*, and *c*(*p*) = 0 on other primes coprime to *q*₀ (for example *L*<sub>χ</sub> = Σ χ(*m*)/(2ᵐ − 1) for any nonprincipal real Dirichlet character χ, where δ = 1/2, or the index-four family supported on *p* ≡ 1 (mod 5), where δ = 1/4). Set *L*<sub>*f*</sub> = Σ<sub>*n*≥1</sub> *c*(*n*) 2⁻ⁿ.
@@ -1067,12 +1173,15 @@ inputs = [
 ]
 computation = ["scripts/phase17_multiplicative_lambert.py"]
 supersedes = ["CC-46"]
-related = ["CC-20", "CC-45", "CC-46", "CC-47"]
+improves = ["CC-46"]
+related = ["CC-20", "CC-45", "CC-47"]
 
 [[result]]
 id = "CC-49"
 title = "Sharp 16-column statistic, parity Bonferroni threshold and trigonometric degree barrier for Erdős–Borwein"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 For the Erdős–Borwein constant *E* = Σ τ(*m*) 2⁻ᵐ, define the bounded 16-column statistic Ψ₁₆(*R*₁₆) = **1**[*R*₁₆ ≥ 2¹⁵] + Σ<sub>*k*=1..556</sub> (1 − *k*/557) **1**[*R*₁₆ = 2¹⁵ − *k*]. Combined with Phase 14's unconditional tail-mean bound μ ∈ [2.0762592, 2.0763285], limsup 𝔼<sub>*I*</sub>[Ψ₁₆(*R*₁₆)] < 0.4962723 along any sequence of dyadic shells implies limsup *f*<sub>*I*</sub>(1) < 1/2 (hence *E* is not simply normal); the comparison law *Q*<sub>∞</sub> gives 𝔼<sub>*Q*₁₆</sub>[Ψ₁₆] ≤ 0.4960081 and *p*<sub>∗</sub> ∈ [0.492450290, 0.492460864]. Conversely, every truncation *D* ≤ 15 admits an exact countermodel with *R*<sub>*D*</sub> ~ *Q*<sub>*D*</sub>, tail mean ≤ μ, and *f*(1) ≥ 1/2.
@@ -1094,6 +1203,8 @@ related = ["CC-20", "CC-28", "CC-29", "CC-30", "CC-47"]
 id = "CC-50"
 title = "Legendre–Bezout linear windows, nearest-grid identification and the window–denominator barrier for ln 2"
 topic = "counterexamples"
+group = "denominators"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 For pole-integral approximations to 2ⁿ ln 2, Bezout correlated rounding removes the two-adic shift (*w* = 0, *q*<sub>*N*</sub> | *L*<sub>*D*</sub> = lcm(1, …, *D*)). With the first-kind Chebyshev kernel *T*<sub>*D*</sub>(2*x* − 1), an analytic remainder floor |*E*<sub>*D*</sub>| ≍ *D*⁻² caps the window at 2 log₂ *D* + *O*(1). Replacing *T*<sub>*D*</sub> by the shifted Legendre kernel *P*<sub>*D*</sub>(2*x* − 1) reduces |*E*<sub>*D*</sub>| to *O*(ρ<sub>min</sub><sup>−*D*</sup>), yielding a linear window *T*<sub>*N*</sub> = log₂ *L*<sub>*D*</sub> − *O*(1) ≈ *N*/ln ρ<sub>min</sub> across every large *N* (e.g., *T* = 337 at *D* = 240, *N* = 605). However, whenever *L*<sub>*D*</sub> |*E*<sub>*D*</sub>| < dist(*L*<sub>*D*</sub> 2ⁿ ln 2, ℤ + 1/2), the Legendre–Bezout numerator equals round(*L*<sub>*D*</sub> 2ⁿ ln 2) identically, carrying no arithmetic beyond the digits of ln 2 itself.
@@ -1119,6 +1230,8 @@ related = ["CC-01", "CC-42", "CC-43", "CC-44"]
 id = "CC-51"
 title = "Word probabilities for five Lambert series"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "For integer B ≥ 2 consider the sums of 1/(Bⁿ − 1) over positive integers, odd integers or squarefree integers and of 1/(Bⁿ + 1) over positive or squarefree integers. Each value is normal in base B exactly when B is not a power of two. At B = 2ᵏ for any fixed k ≥ 1, each overlapping binary word has a positive limiting frequency given by its cylinder probability in the offset-averaged law."
 scope = "Ringer proves the classification mechanism and joint transfer. The five applications use the coefficient tables in the proof. Odd and squarefree restrictions apply to the original divisor. The natural limit supplements the moving-window lower bounds of GF-134."
@@ -1131,42 +1244,55 @@ related = ["CC-49", "GF-134"]
 id = "CC-52"
 title = "Binary zero bias in all five dyadic families"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "At each fixed parameter 2ᵏ in CC-51, k ≥ 1, zeros have limiting binary frequency strictly above one half. Thus simple normality fails in every radix 2<sup>ℓ</sup> for positive integers ℓ. For E(4) the limiting binary zero frequency lies in [0.595445081682, 0.595446912457]. At parameter 2 the zero probabilities lie in [0.50754291, 0.50754579] for ordinary, [0.510826248421, 0.510826610768] for odd, [0.522164474511, 0.522166157499] for plus, [0.5140071734829, 0.5140071734830] for squarefree and [0.532339118328, 0.532339118470] for squarefree plus."
 scope = "Ringer gives the ordinary and squarefree endpoints at parameter 2. The other comparisons use certified model arithmetic and a signed tail estimate. CC-49 concerned the model alone. A nonuniform word law by itself does not imply a one-bit bias."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
 input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, Theorem A, 3.6, 3.9, 3.14–3.15, D.1–D.2"]
-related = ["CC-51", "CC-49", "GF-36"]
+improves = ["GF-36"]
+depends_on = ["CC-51"]
+related = ["CC-49"]
 
 [[result]]
 id = "CC-53"
 title = "Limiting binary discrepancy and the squarefree carry"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually", "limit-law"]
 status = "paper"
 statement = "The extreme interval discrepancy of the binary orbit converges to a value in [0.133510888463, 0.135868337935] for E(4), [0.257659854724, 0.259966238282] for E(8) and [0.029639844263, 0.031592969419] for the squarefree sum at 2. The mean carry in the critical squarefree binary representation equals its limiting zero probability."
 scope = "The law has a continuous distribution function. The enclosures do not identify optimizing intervals or give a rate of convergence."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
 input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.9 and 3.14"]
-related = ["CC-51", "CC-52", "GF-376"]
+improves = ["GF-376"]
+depends_on = ["CC-51"]
+related = ["CC-52"]
 
 [[result]]
 id = "CC-54"
 title = "Digit laws as the dyadic stretch increases"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infinity, the binary zero probabilities tend to 1 in the ordinary, odd and squarefree sums and to 2/3 in both plus sums. The limiting binary extreme interval discrepancies tend to 1 in all five families."
 scope = "The signed law can concentrate on both sides of zero on the circle. No claim of discrepancy one at a fixed stretch."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
 input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7"]
-related = ["CC-51", "CC-53"]
+depends_on = ["CC-51"]
+related = ["CC-53"]
 
 [[result]]
 id = "CC-55"
 title = "Thin supports and complements in Erdős problem 257"
 topic = "classical"
+group = "divisibility-chains"
+quantifiers = []
 status = "paper"
 statement = "If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over a in A is rational, then the reciprocals of the nonprimes in A have divergent sum and the reciprocals of the positive integers outside A also have divergent sum. The nonsquare support gives an irrational, binary nonnormal value. All prime indices give a binary normal sum, whereas every infinite subset of a fixed nonzero prime shift restricted to positive indices gives an irrational, binary nonnormal sum."
 scope = "Ringer’s necessary conditions, recorded here for the open problem. Sufficiency and the question for arbitrary infinite support are not settled."
@@ -1179,6 +1305,8 @@ related = ["GF-425", "GF-426"]
 id = "CC-56"
 title = "How often fixed-state predictors err on five Lambert expansions"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually", "limit-law"]
 status = "paper"
 statement = "For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the two plus denominators and δ = 1 otherwise, q = (1 − exp(−2δ/k))/2. Both binary finite-state dimensions equal the entropy rate h of the limiting law. In bits, H₂(q) ≤ h ≤ H₂(p₀) < 1, where H₂ is binary entropy and p₀ is the limiting frequency of zero. Even choosing the predictor afresh for each prefix, every fixed state budget gives lower limiting error fraction at least q. As k increases after the digit limits, h = δ log₂(k)/k + O(1/k)."
 scope = "Application of individual-sequence prediction bounds. The proof supplies monotone lower and upper approximations with gap at most H(C)/(n+1) after n future bits, where C is the integer tail carry. The lower approximation uses entropy increments of the weighted columns modulo powers of two. At parameter two the certified entropy intervals for the five binary laws are pairwise disjoint. The ordinary rate is in [0.9996387084, 0.9996408503] bits per bit. No assertion about unrestricted algorithms or the exact optimal error."
@@ -1186,12 +1314,15 @@ proof = ["notes/phase69/entropy/README.md", "notes/phase69/entropy/Separation.md
 computation = ["notes/phase69/entropy/entropy_pairs.py"]
 input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9", "Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10"]
-related = ["CC-51", "CC-52", "CC-54"]
+depends_on = ["CC-51"]
+related = ["CC-52", "CC-54"]
 
 [[result]]
 id = "CC-57"
 title = "Divisor-order series and the observation radix"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered r-tuples of positive factors of n. The series ∑ dᵣ(n)b⁻ᵏⁿ is normal in base b exactly when r and b are multiplicatively independent. In particular the order b − 1 gives normality for every b ≥ 3. For b = 2 and r a power of two, every binary word has a positive limiting frequency despite nonnormality. The series ∑ b<sup>ω(n)</sup>b⁻ᵏⁿ, with ω counting distinct prime factors, is nonnormal with positive limiting word frequencies in base b."
 scope = "Ringer’s classification with base-power and offset transfers. The independent cases have the matching-base rate of Corollary F.20, which transfers at fixed stretch. Full nonnormality does not assert a single-digit bias. See the proof for the five Lambert specializations, the shifted-prime distinction and scope exclusions."
@@ -1204,6 +1335,8 @@ related = ["CC-51", "CC-55"]
 id = "CC-58"
 title = "A single bit separates the parity laws of the fourth divisor series"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "Write d₄(n) for the number of ordered quadruples of positive factors of n. For every integer k ≥ 1, the limiting binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> exceeds one half. Simple normality therefore fails in every power-of-two radix. At k = 1 the zero frequency is in [0.5023685011, 0.5024280345] at odd positions and [0.5024689836, 0.5026093808] at even positions, numbered from one. The overall interval is [0.5024187423, 0.5025187077]. The two one-bit marginals also differ for stretches two and three."
 scope = "Ringer’s D.2 separates the two laws at stretch one without specifying a word. This deduction resolves the one-bit comparison using the external phase law, finite integer certificates for k = 1, 2, 3 and a binary digit-sum estimate for k ≥ 4. It gives no effective onset or parity separation claim at larger stretches."
@@ -1217,6 +1350,8 @@ related = ["CC-51", "CC-52", "CC-57"]
 id = "CC-59"
 title = "Five separated limiting binary discrepancies and a reversal of bias"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["eventually", "limit-law"]
 status = "paper"
 statement = "At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd, squarefree, plus and squarefree plus Lambert sums lie respectively in [0.013967238058, 0.013971991967], [0.020995322506, 0.021000068995], [0.029655724769, 0.029657632124], [0.047509698452, 0.047514446796] and [0.069317265516, 0.069319172871]. Adding one third to each sum makes its limiting binary zero frequency strictly less than one half."
 scope = "The discrepancies increase in the reverse order of the five entropy rates at this parameter. The intervals enclose limits, with no effective onset."
@@ -1224,12 +1359,15 @@ input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
 proof = ["notes/phase70/Laws.md", "notes/phase70/Shifts.md"]
 computation = ["notes/phase70/discrepancy.py"]
-related = ["CC-51", "CC-52", "CC-53", "CC-56"]
+improves = ["CC-53"]
+related = ["CC-51", "CC-52", "CC-56"]
 
 [[result]]
 id = "CC-60"
 title = "Strict dependence of discrepancy and entropy on the stretch"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "For each of the five Lambert families of CC-51, the limiting extreme binary discrepancy at parameter 2ᵏ increases strictly with positive integer k, and the binary entropy rate decreases strictly."
 scope = "The convolution argument uses independent columns at a continuous positive Poisson rate. Digit limits are taken first at each fixed stretch."
@@ -1242,6 +1380,8 @@ related = ["CC-51", "CC-54", "CC-55", "CC-59"]
 id = "CC-61"
 title = "Entropy-preserving rational shifts and the scale of discrepancy"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = ["eventually", "limit-law"]
 status = "paper"
 statement = "For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a preserves both binary finite-state dimensions and positive frequency of every word. The shifted limiting discrepancy D satisfies 0 < D ≤ 2/q. Along sequences of parameters, qD tends to 2 exactly when the number of binary one-runs of q/3 is o(k). For fixed k, qD tends to zero as j grows."
 scope = "The fixed-stretch decay uses an S-unit theorem. With j = k the discrepancy and entropy rate both tend to zero. No universal tradeoff between the two statistics follows from the five unshifted examples."
@@ -1254,6 +1394,8 @@ related = ["CC-55", "CC-60", "GF-483"]
 id = "CC-62"
 title = "Alternating order of the fourth-divisor zero frequencies"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> at odd fractional positions exceeds the frequency at even positions for even k and is smaller for odd k. The absolute difference exceeds 1/(20k) for k ≥ 256."
 scope = "Positions start at one. The proof uses CC-58 for k ≤ 3, exact rational enclosures through 255 and a twelve-column argument thereafter. This refines the pooled bias already known at every stretch."
@@ -1261,12 +1403,14 @@ input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
 proof = ["notes/phase70/Parity.md"]
 computation = ["notes/phase70/finit.py", "notes/phase70/eu.py", "notes/phase70/tail.py", "notes/phase69/fourth.py"]
-related = ["CC-58"]
+depends_on = ["CC-58"]
 
 [[result]]
 id = "CC-63"
 title = "Finite dyadic averages on the actual orbit of three"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = ["moving-window"]
 status = "lean"
 statement = "For J ≥ 2 put M = ⌊log₂ J⌋ + 2. Let g(z) be exp of −λ times the sum of 1−cos(2πz/2ⁱ) for 1 ≤ i ≤ M. For every odd integer c and nonnegative s, the mean of g(c·3ʲ) for s ≤ j < s+J is at most 8((1+exp(−2λ))/2)ᴹ."
 scope = "The signed odd multiplier is fixed over the window. The exact order, nonnegative period estimate and paired cosine bound are formal. Analytic discrepancy estimates and stronger block norms are separate deductions."
@@ -1278,18 +1422,22 @@ related = ["CC-61"]
 id = "CC-64"
 title = "An effective rate for each translation exponent"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be its limiting extreme binary discrepancy. Set δ = 1 for minus and 3/4 for plus, and A = ∑ᵢ≥₁ (1−cos(2π/2ⁱ)). For every fixed 0 < c < δA, 3ʲD is at most a computable constant times exp(−c log j/(k log log j)) for all j ≥ 3 and k ≥ 1."
 scope = "The logarithms are natural. This gives decay for k = o(log j/log log j). The linear forms constant is effective and left unevaluated. There is no effective onset for a digit sample."
 input_sources = ["bugeaud-2022", "ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
 proof = ["notes/phase71/Rates.md", "notes/phase71/Words.md"]
-related = ["CC-61"]
+improves = ["CC-61"]
 
 [[result]]
 id = "CC-65"
 title = "Polynomial decay averaged over consecutive translation exponents"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive positive exponents is O((1+log J)J⁻ᵅ), uniformly in the starting exponent. One may take α = 0.901 for the minus rows and 0.792 for the plus rows."
 scope = "A transfer operator bound and a 64-level integer certificate improve the one-step estimate. For stretches with maximum o(log J) over the window, the mean still tends to zero. The averaging length counts translation exponents."
@@ -1303,6 +1451,8 @@ related = ["CC-61", "CC-63", "CC-64"]
 id = "CC-66"
 title = "The word length at which rationally shifted Lambert laws depart from uniformity"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j and sufficiently large j, the first binary word length with total variation above 0.1 lies from ⌊b⌋−1 through ⌈b⌉+3. For j,k tending to infinity with n/j tending to a positive finite a, the overlapping n-word entropy in bits divided by j tends to min(a,log₂ 3). Total variation tends to zero below the critical ratio and one above it."
 scope = "Digit limits precede all parameter limits. At equality there is no single limiting total variation. The bounded window is for k ≥ j. At each fixed k, detection is delayed by more than any fixed power of log j in additional bits, using the external logarithmic forms bound."
@@ -1315,6 +1465,8 @@ related = ["CC-55", "CC-61", "CC-64"]
 id = "CC-67"
 title = "Total variation after one and several independent jumps"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = []
 status = "lean"
 statement = "On a finite additive group take laws P, J, R, uniform law U and nonnegative weights a+b+c = 1. Set Q = P ∗ J and M = aP+bQ+c(Q ∗ R). Then TV(M,U) differs from half the ℓ¹ norm of a(P−U)+b(Q−U) by at most c TV(Q,U)."
 scope = "The finite result also controls retained submasses and cyclic sums. Arithmetic transfer and the numerical specialization in CC-68 require separate arguments."
@@ -1326,6 +1478,8 @@ related = ["CC-63", "CC-66"]
 id = "CC-68"
 title = "Five first crossings for a translated Lambert sum"
 topic = "classical"
+group = "rational-shifts"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first overlapping binary word lengths at which the limiting total variation from uniform exceeds 10%, 25%, 50%, 70% and 80% are 158, 159, 160, 161 and 163 respectively."
 scope = "The variation lies between 0.79642700 and 0.79840387 at length 162 and exceeds 0.82042 at 163. Word frequencies use all starts and take the digit limit before varying length. No sampling rate follows."
@@ -1333,12 +1487,15 @@ input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61"]
 proof = ["notes/phase72/Crossing.md"]
 computation = ["notes/phase72/crossing.py"]
-related = ["CC-66", "CC-67", "CC-61"]
+depends_on = ["CC-67"]
+related = ["CC-66", "CC-61"]
 
 [[result]]
 id = "CC-69"
 title = "Fair binary digits with biased pairs in a signed Lambert sum"
 topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["limit-law"]
 status = "paper"
 statement = "Assuming Ringer’s transfer, the sum over odd squarefree d of 1/(2^(*kd*)+1), for integer k ≥ 1, has fair binary digits and frequency of 00 strictly above 1/4 on each fixed progression of starts."
 scope = "Conditional on the external transfer. The enclosure calculation concerns the probability law. This is a constructed Lambert sum."
@@ -1352,6 +1509,8 @@ related = ["CC-52"]
 id = "CC-70"
 title = "First-order discrepancy of the prime decimal"
 topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
 status = "paper"
 statement = "For the decimal concatenating all primes, extreme interval discrepancy has order 1/log N. The limit points of (log₁₀ N)(1/10 − Z/N), where Z counts zeros in the first N places, fill [137174211/1234567900, 1/5]."
 scope = "Uniform first-order profile including words crossing into the following prime. The computation verifies finite optimization and enclosure steps. It does not prove the analytic estimates."

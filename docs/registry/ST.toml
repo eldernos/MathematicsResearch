@@ -5,6 +5,8 @@
 id = "ST-01"
 title = "Polynomial images of odd-prime-power Stoneham numbers"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -30,13 +32,16 @@ supersedes = [
   "NormalityChecker.StonehamPolynomial.binary_power_normal",
   "NormalityChecker.StonehamSquare.binary_normal",
 ]
-related = ["ST-02", "ST-03", "ST-04", "ST-05", "ST-11"]
+specializes = ["ST-04"]
+related = ["ST-02", "ST-03"]
 figures = ["stoneham-square-lattice"]
 
 [[result]]
 id = "ST-02"
 title = "Products of Stoneham numbers along one odd-prime axis"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -63,12 +68,15 @@ lean = [
   "NormalityChecker.StonehamPolynomial.binary_three_nine_product",
 ]
 proof = ["notes/stoneham-powers-products.md#related-parameters-and-the-limit-of-the-argument"]
-related = ["ST-01", "ST-04", "ST-06"]
+specializes = ["ST-04"]
+related = ["ST-01", "ST-06"]
 
 [[result]]
 id = "ST-03"
 title = "Exact denominator profile of the binary Stoneham square"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["eventually"]
 principal = true
 status = "lean"
 statement = '''
@@ -106,6 +114,8 @@ related = ["ST-01"]
 id = "ST-04"
 title = "Combinations with a unique leading monomial"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b*, *p* and α(*b*<sup>*m*</sup>, *p*<sup>*e*</sup>) be as in ST-02. Call a product of *d* ≥ 0 such numbers, with arbitrary positive *m* and *e* in each factor, a monomial of degree *d*; the empty product is the monomial 1 of degree 0. Let *μ* be a monomial of degree *d* ≥ 1, let *c* ≠ 0 be rational, and let *μ*₁, …, *μ*<sub>*k*</sub> be monomials of degree less than *d* with rational coefficients *a*₁, …, *a*<sub>*k*</sub>. Then
@@ -125,12 +135,13 @@ lean = [
   "NormalityChecker.StonehamPolynomial.integer_sum_normal",
 ]
 proof = ["notes/stoneham-powers-products.md#related-parameters-and-the-limit-of-the-argument", "notes/stoneham-powers-products.md#the-surviving-numerator-in-every-degree"]
-related = ["ST-01", "ST-02"]
 
 [[result]]
 id = "ST-05"
 title = "Joint uniform distribution of distinct Stoneham powers"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -147,13 +158,15 @@ Here α is the Stoneham number of ST-01 with parameters *b* and *p*ᵉ, and {·}
 '''
 lean = ["NormalityChecker.StonehamPolynomial.joint_uniform_powers"]
 proof = ["notes/stoneham-powers-products.md"]
-related = ["ST-01"]
+depends_on = ["ST-01"]
 figures = ["stoneham-joint-digits"]
 
 [[result]]
 id = "ST-06"
 title = "A product on two prime axes: discrepancy below one and irrationality"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 For an integer *c* ≥ 2 let α(2, *c*) be the sum of 1/(*c*ʲ 2<sup>*c*ʲ</sup>) over *j* ≥ 1, and put *x* = α(2, 3) · α(2, 5). For *N* ≥ 1 let *D*<sub>*N*</sub> be the supremum, over 0 ≤ *u* < *v* ≤ 1, of the absolute difference between the proportion of 0 ≤ *n* < *N* with {2ⁿ*x*} ∈ [*u*, *v*) and *v* − *u*. Then *x* is irrational and
@@ -171,12 +184,14 @@ lean = [
   "NormalityChecker.ProductThreeFive.uniform_windows",
 ]
 proof = ["notes/stoneham-powers-products.md#a-product-on-different-prime-axes"]
-related = ["ST-02", "ST-07", "ST-14"]
+related = ["ST-02"]
 
 [[result]]
 id = "ST-07"
 title = "Transcendence of products of two independent Stoneham numbers"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 Let *b* ≥ 2 and let *c*, *d* ≥ 2 be multiplicatively independent integers, both coprime to *b*. Write α(*b*, *c*) for the sum of 1/(*c*ʲ *b*<sup>*c*ʲ</sup>) over *j* ≥ 1. Then the product α(*b*, *c*) · α(*b*, *d*) is transcendental, and its base-*b* interval discrepancy *D*<sub>*N*</sub> (defined as in ST-06 with radix *b*) satisfies
@@ -192,12 +207,14 @@ For the parameters (*b*, *c*, *d*) = (2, 3, 5), ST-06 gives irrationality and ST
 '''
 proof = ["notes/stoneham-powers-products.md#a-product-on-different-prime-axes"]
 inputs = ["D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957) — restricted-denominator form of Roth's theorem"]
-related = ["ST-06"]
+improves = ["ST-06"]
 
 [[result]]
 id = "ST-08"
 title = "Normality of single Stoneham components with odd parameter"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2, let *c* ≥ 3 be odd with gcd(*b*, *c*) = 1, and let *m* ≥ 1. Put
@@ -222,6 +239,8 @@ related = ["ST-01", "ST-09"]
 id = "ST-09"
 title = "Polynomially spaced insertions preserve binary normality"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *S* be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 0, and for a positive integer *r* put
@@ -247,6 +266,8 @@ related = ["ST-08"]
 id = "ST-10"
 title = "Superlinear ternary word complexity of the binary Stoneham number"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For every real *C* > 0 and every sufficiently large integer *L*, the ternary words of length *L* that start at digit positions 1, 2, …, 1 + ⌊*CL*⌋ of α are pairwise distinct. Consequently, if *p*₃(*L*) is the number of distinct words of length *L* occurring in the ternary expansion of α, then *p*₃(*L*)/*L* → ∞.
@@ -262,6 +283,8 @@ related = ["ST-01"]
 id = "ST-11"
 title = "Polynomial images for every coprime Stoneham parameter above two"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2 and *c* > 2 be coprime integers. Define
@@ -285,12 +308,15 @@ lean = [
 ]
 proof = ["notes/phase13/composite-polynomials.md", "notes/phase13/reviews/composite-polynomials.md"]
 supersedes = ["ST-01", "NormalityChecker.StonehamPolynomial.unit_limit_polynomial_normal"]
+improves = ["ST-01"]
 related = ["ST-12", "ST-13", "ST-17"]
 
 [[result]]
 id = "ST-12"
 title = "The parameter-two square and its exact prefix denominators"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 For every odd integer *b* ≥ 3, let α be the sum of 1/(2ʲ *b*<sup>2ʲ</sup>) over *j* ≥ 1. Then α² is normal in base *b*. Let *q*ₙ be the reduced denominator of the shifted square prefix obtained by summing over ordered pairs of positive indices *i*, *j* with 2ⁱ + 2ʲ ≤ *n*. Each pair contributes
@@ -316,6 +342,8 @@ related = ["ST-03", "ST-11", "ST-13"]
 id = "ST-13"
 title = "Odd prime-power degrees at Stoneham parameter two"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b* ≥ 3 be odd, let *q* be an odd prime and let *r* ≥ 0. For every rational polynomial *P* of degree exactly *q*ʳ, the number *P*(α<sub>*b*,2</sub>) is normal in base *b*. In particular, every cubic with nonzero leading coefficient is allowed, with arbitrary lower coefficients.
@@ -336,6 +364,8 @@ related = ["ST-05", "ST-11", "ST-12"]
 id = "ST-14"
 title = "A discrepancy bound of 27/40 for the product on two prime axes"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Put *x* = α<sub>2,3</sub> α<sub>2,5</sub> with both sums starting at index one. For the binary interval discrepancy of ST-06,
@@ -355,12 +385,15 @@ lean = [
 ]
 proof = ["notes/phase13/independent-axes.md#counting-all-surviving-columns", "notes/phase13/independent-axes.md#the-logarithmic-distribution-of-the-coupled-endpoints"]
 supersedes = ["NormalityChecker.ProductThreeFive.discrepancy"]
-related = ["ST-06", "ST-07", "ST-15"]
+improves = ["ST-06"]
+related = ["ST-07", "ST-15"]
 
 [[result]]
 id = "ST-15"
 title = "Exact tests and persistent denominator loss on two prime axes"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 For the product of ST-14, let *R*ₙ be its rational prefix, summing 2<sup>*n*−3ⁱ−5ʲ</sup>/(3ⁱ5ʲ) over *i*, *j* ≥ 1 with 3ⁱ + 5ʲ ≤ *n*. For *n* ≥ 5 put *K* = ⌊log₃ *n*⌋, *L* = ⌊log₅ *n*⌋, *P* = 3ᴷ and *Q* = 5ᴸ. The reduced denominator contains *P* exactly when ⌊log₅(*n* − *P*)⌋ is odd. It contains *Q* exactly when ⌊log₃(*n* − *Q*)⌋ is nonzero modulo four. Set the integer logarithm of zero to zero.
@@ -387,6 +420,8 @@ related = ["ST-06", "ST-14"]
 id = "ST-16"
 title = "Tied leading degrees with divisible coefficients"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Fix *b* ≥ 2, an odd prime *p* ∤ *b*, a product *M* of *d* ≥ 1 factors α(*b*ᵐ, *p*ᵉ) with *m*, *e* ≥ 1, and finitely many products *M*ᵢ of degrees at most *d*. There exists an integer *H* ≥ 0 such that for every choice of integers *a*ᵢ the following number is normal in base *b*.
@@ -410,6 +445,8 @@ related = ["ST-02", "ST-04"]
 id = "ST-17"
 title = "Alternate radices for polynomial images and excess zeros in radix 48"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b*, *c* ≥ 2 and *a*, *d* ≥ 1 be integers. Every rational polynomial in α<sub>*b*,*c*</sub> of degree at most *d* is nonnormal in radix *b*ᵃ*c* if *a* > (*c*ᵈ − 1) log<sub>*b*</sub> *c*. When *d* < *c*, the condition *a* > *d* log<sub>*b*</sub> *c*/(*c* − *d*) also suffices.
@@ -440,6 +477,8 @@ related = ["ST-03", "ST-10", "ST-11"]
 id = "ST-18"
 title = "Power-saving discrepancy for odd-prime Stoneham polynomials"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["every-prefix"]
 status = "lean+paper"
 statement = '''
 Let *x* be a rational linear combination as in ST-04 with a unique nonzero monomial of largest degree *d* ≥ 1. In particular *x* may be any degree-*d* polynomial in α<sub>*b*,*p*ᵉ</sub> for an odd prime *p* ∤ *b*. There is a computable constant *C* depending on the fixed data such that for every *N* ≥ 2 the base-*b* interval discrepancy satisfies
@@ -463,12 +502,14 @@ lean = [
 proof = ["notes/phase13/quantitative-normality.md"]
 input_sources = ["vandehey-2016"]
 inputs = ["J. Vandehey, exponential sums over fixed-support denominators, Theorem 5.1 (arXiv:1606.07911), and the Erdős–Turán discrepancy inequality."]
-related = ["ST-01", "ST-04"]
+improves = ["ST-01", "ST-04"]
 
 [[result]]
 id = "ST-19"
 title = "Exact prefix denominators of a parameter-two quadratic"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 Let α be the positive-index Stoneham number α(*b*, 2) of ST-12, with odd radix *b* ≥ 3. Fix integers *A* ≠ 0, *B*, *C*₀. Let *R*ₙ be the shifted rational prefix of *A*α² + *B*α + *C*₀, obtained by keeping every term of radix exponent at most *n* in the ordered expansion and multiplying by *b*ⁿ. Write *v* for the 2-adic valuation, with *v*(0) = +∞. Put *a* = *v*(2*A*) and *s* = *v*(*b*² − 1) − 1. There is an explicit κ ∈ ℚ₂ depending on *b*, *A*, *B* such that, throughout 3 · 2ᵏ⁻¹ ≤ *n* < 2ᵏ⁺¹ for *k* ≥ 1, the reduced denominator of *R*ₙ is
@@ -492,12 +533,14 @@ lean = [
   "NormalityChecker.ParameterTwoQuadratic.bounded_upper_separation",
 ]
 proof = ["notes/phase14/quadratic-denominators.md"]
-related = ["ST-12", "ST-20", "ST-22"]
+improves = ["ST-12"]
 
 [[result]]
 id = "ST-20"
 title = "A normality criterion and discrepancy bounds for every rational quadratic"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually", "limit-law"]
 status = "lean"
 statement = '''
 With *b*, α, *A*, *B*, *C*₀ and *q*ₖ as in ST-19, let *x* = (*A*α² + *B*α + *C*₀)/*D* for a positive integer *D*. Then *x* is normal in base *b* if and only if *q*ₖ → ∞. In particular, algebraicity of κ suffices. For every such *x*, the extreme interval discrepancy of the first *N* fractional parts {*b*ⁿ*x*}, starting at *n* = 0, satisfies
@@ -521,12 +564,16 @@ lean = [
   "NormalityChecker.QuadraticOrbit.rational_good_halves",
 ]
 proof = ["notes/phase14/quadratic-orbits.md"]
-related = ["ST-12", "ST-19", "ST-21", "ST-22"]
+improves = ["ST-12"]
+depends_on = ["ST-19"]
+related = ["ST-22"]
 
 [[result]]
 id = "ST-21"
 title = "The exact upper discrepancy in terms of rational cycles"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 For *x* and *R*ₙ as in ST-19 and ST-20, take *y*ₖ to be the rational point *R*ₙ/*D* modulo one at the midpoint *n* = 3 · 2ᵏ⁻¹. Write Δₖ for the extreme interval discrepancy of the uniform measure on the eventual cycle of *y*ₖ under multiplication by *b* modulo one. Then
@@ -542,12 +589,14 @@ The cycle uses the divided prefix and omits its finite preperiod. Lean verifies 
 '''
 lean = ["NormalityChecker.QuadraticOrbit.quadratic_exact_limsup", "NormalityChecker.QuadraticOrbit.quadratic_all_prefix"]
 proof = ["notes/phase14/plateau-spectrum.md", "notes/phase14/reviews/quadratic-orbits.md#counting-the-real-orbit-at-every-cutoff", "notes/phase14/reviews/quadratic-orbits.md#when-the-factor-is-attained"]
-related = ["ST-19", "ST-20"]
+depends_on = ["ST-19", "ST-20"]
 
 [[result]]
 id = "ST-22"
 title = "Two resonant radix classes for the shifted Stoneham square"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = []
 status = "lean"
 statement = '''
 Choose *A* = 1 and *B* = −2 in ST-19. Fix integers *k* ≥ 1, *s* ≥ 2 and *H* ≥ 0 with *t* = *k* − 1 − *s* − *H* > *s*. Among the odd integer radices *b* ≥ 3 satisfying *v*₂(*b*² − 1) = *s* + 1, the upper-half prefix denominator *q*ₖ(*b*) is at most 2ᴴ precisely on two opposite residue classes modulo 2ᵗ if *v*₂(*k* + 1) = *s*. If *v*₂(*k* + 1) ≠ *s*, there are no such radices.
@@ -563,12 +612,15 @@ lean = [
 ]
 proof = ["notes/phase14/resonant-radices.md"]
 computation = ["scripts/test_resonant_radices.py"]
-related = ["ST-19", "ST-20"]
+depends_on = ["ST-19"]
+related = ["ST-20"]
 
 [[result]]
 id = "ST-23"
 title = "Normality of all quartics at parameter two"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 For every odd radix *b* ≥ 3 and every rational polynomial *P* of degree exactly four, *P*(α(*b*, 2)) is normal in base *b*. In particular the fourth power of the positive-index Stoneham number is normal in its construction base.
@@ -582,12 +634,15 @@ lean = [
   "NormalityChecker.DyadicMassCells.quartic_grid_profile",
 ]
 proof = ["notes/phase14/higher-degrees.md#complete-quartic-calculation", "notes/phase14/higher-degrees.md#normality-scope-and-reproducibility"]
-related = ["ST-12", "ST-13", "ST-24"]
+specializes = ["ST-24"]
+related = ["ST-12", "ST-13"]
 
 [[result]]
 id = "ST-24"
 title = "Parameter-two polynomial normality in degrees three through fifteen"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["limit-law"]
 status = "lean+paper"
 statement = '''
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). For every rational polynomial *P* of degree 3 through 15, *P*(α) is normal in base *b*. The powers with exponents 3 through 15 together with either α or α² have jointly uniformly distributed base-*b* shifts.
@@ -601,12 +656,14 @@ lean = [
 ]
 proof = ["notes/phase14/higher-degrees.md", "notes/phase14/reviews/higher-degrees.md"]
 computation = ["scripts/phase14_dyadic_power_cells.py"]
-related = ["ST-05", "ST-12", "ST-13", "ST-23"]
+related = ["ST-05", "ST-12", "ST-13"]
 
 [[result]]
 id = "ST-25"
 title = "A discrepancy bound of 143881/250000 for the two-prime product"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["every-prefix", "eventually"]
 status = "lean"
 statement = '''
 For *x* = α(2, 3) α(2, 5), let *D*<sub>*N*</sub>(*x*) be the extreme interval discrepancy of its first *N* binary shifts. Let *F*(*N*) count *n* < *N* where both endpoint tests of ST-15 fail, counting an empty endpoint as zero in the tests. For every *N* ≥ 81⁵ one has 250000 *F*(*N*) ≤ 143881 *N*. For the actual shifts,
@@ -624,12 +681,16 @@ lean = [
 ]
 proof = ["notes/phase14/mixed-flow.md#kernel-bound-for-the-actual-product"]
 supersedes = ["NormalityChecker.ProductThreeFive.independent_product_discrepancy"]
-related = ["ST-06", "ST-14", "ST-15", "ST-26", "ST-27"]
+improves = ["ST-14"]
+depends_on = ["ST-15"]
+related = ["ST-06", "ST-27"]
 
 [[result]]
 id = "ST-26"
 title = "The ordinary upper density of simultaneous top-power failures"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 Let ρ be the upper limit of *F*(*N*)/*N* for the simultaneous ternary and quinary failures of ST-25. Then
@@ -645,12 +706,15 @@ The enclosure uses a written identification of the ordinary upper density with a
 '''
 proof = ["notes/phase14/mixed-flow.md", "notes/phase14/reviews/mixed-ordinary.md"]
 computation = ["scripts/phase14_mixed_flow.py", "notes/phase14/reviews/check_mixed_ordinary.py"]
-related = ["ST-14", "ST-15", "ST-25", "ST-27"]
+improves = ["ST-14", "ST-25"]
+related = ["ST-15", "ST-27"]
 
 [[result]]
 id = "ST-27"
 title = "Joint denominator losses at arbitrary depths in the two-prime product"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["density-one"]
 status = "lean+paper"
 statement = '''
 Use the shifted prefix *R*ₙ of *x* = α(2, 3) α(2, 5) from ST-15. Write *K* = ⌊log₃ *n*⌋, *L* = ⌊log₅ *n*⌋. For fixed *h*, *k* ≥ 1, count positions with *K* ≥ *h*, *L* ≥ *k* where the reduced denominator divides 3<sup>*K*−*h*</sup>5<sup>*L*−*k*</sup>. Their logarithmic density is
@@ -679,12 +743,15 @@ lean = [
 ]
 proof = ["notes/phase14/mixed-interpolation.md", "notes/phase14/reviews/mixed-depth.md"]
 computation = ["scripts/test_mixed_interpolation.py"]
-related = ["ST-14", "ST-15", "ST-25", "ST-26"]
+depends_on = ["ST-15"]
+related = ["ST-14", "ST-25", "ST-26"]
 
 [[result]]
 id = "ST-28"
 title = "Power-saving discrepancy for coprime Stoneham parameters"
 topic = "stoneham"
+group = "stoneham"
+quantifiers = ["every-prefix"]
 status = "lean+paper"
 statement = '''
 Let *b*, *c* ≥ 2 be coprime, let α = α(*b*, *c*) be the positive-index Stoneham number and let *P* be a rational polynomial of degree *d* ≥ 1. If *c* > 2, then for every *N* ≥ 2 the extreme interval discrepancy in base *b* satisfies
@@ -708,12 +775,15 @@ lean = [
 proof = ["notes/phase14/quantitative-composites.md", "notes/phase14/reviews/quantitative-composites.md"]
 input_sources = ["vandehey-2016"]
 inputs = ["J. Vandehey, Differencing methods for Korobov-type exponential sums, preprint Theorem 5.1, and the Erdős–Turán interval discrepancy inequality."]
-related = ["ST-11", "ST-12", "ST-13", "ST-18", "ST-20"]
+improves = ["ST-11", "ST-18"]
+related = ["ST-12", "ST-13", "ST-20"]
 
 [[result]]
 id = "ST-29"
 title = "Removing full rectangles from the mixed-product discrepancy bound"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 For the binary product α(2,3)α(2,5), the upper extreme interval discrepancy is at most 0.37047223953703. Lean proves the explicit bound 4631/12500 = 0.37048. On each full rectangle the actual denominator retains a growing power of three, even when the top-power tests both fail.
@@ -728,12 +798,15 @@ lean = [
 ]
 proof = ["notes/phase14/nonrectangular-coverage.md", "notes/phase14/reviews/refined-cancellation.md"]
 computation = ["scripts/phase14_nonrectangular.py"]
-related = ["ST-14", "ST-25", "ST-26", "ST-27"]
+improves = ["ST-14", "ST-25", "ST-26"]
+related = ["ST-27"]
 
 [[result]]
 id = "ST-30"
 title = "Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = []
 status = "lean+paper"
 statement = '''
 For the shifted parameter-two quadratic *X*² − 2*X* at odd radix *b* ≥ 3 with λ = −Log *b* ∈ 4ℤ₂ and *s* = *v*₂(*b*² − 1) − 1, the 2-adic intercept *C*(λ) and parameter κ₀(λ) = −*C*(λ)/λ satisfy the exact base-change functional equations *C*(2λ) − 2*C*(λ) = 2λ + 1 − *e*<sup>2λ</sup> and κ₀(2λ) − κ₀(λ) = (*e*<sup>2λ</sup> − 1 − 2λ)/(2λ). Both functions are transcendental over ℂ(λ, *e*<sup>λ/2ᵐ</sup> : *m* ≥ 0). The map λ ↦ κ₀(λ) is a bijective isometry of 4ℤ₂ onto −1 + 4ℤ₂ with derivative 1 + *O*(2<sup>*s*+2</sup>).
@@ -756,6 +829,8 @@ related = ["ST-12", "ST-19", "ST-20", "ST-22"]
 id = "ST-31"
 title = "Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["limit-law"]
 status = "lean+paper"
 statement = '''
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). The leading upper-set mass *M*<sub>*d*</sub>(*t*) is an ordinary integer for every real *t*, depends on [1, 2) only on *t* truncated after its *d*-th binary one, and is computed by a *d*(*d* + 1)/2-state digit automaton. For every degree 3 ≤ *d* ≤ 120, *M*<sub>*d*</sub>(*t*) ≠ 0 on all of [1, 2), with exact minimal certification precision *L*<sub>*d*</sub> = 1 + max<sub>*t*</sub> *v*₂(*M*<sub>*d*</sub>(*t*)).
@@ -772,12 +847,15 @@ lean = [
 proof = ["notes/phase16/dyadic-stoneham.md"]
 computation = ["scripts/phase16_dyadic_stoneham.py"]
 supersedes = ["ST-24"]
-related = ["ST-12", "ST-13", "ST-23", "ST-24"]
+improves = ["ST-24"]
+related = ["ST-12", "ST-13", "ST-23"]
 
 [[result]]
 id = "ST-32"
 title = "Discrepancy within 2.85 × 10⁻¹⁰ of 4/11 and iterated-logarithmic sparsity for α(2, 3) α(2, 5)"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 For *x* = α(2, 3) α(2, 5), the binary extreme interval discrepancy satisfies
@@ -798,12 +876,15 @@ lean = [
 ]
 proof = ["notes/phase16/mixed-product-precision.md"]
 computation = ["scripts/phase16_mixed_product.py"]
-related = ["ST-14", "ST-25", "ST-26", "ST-27", "ST-29"]
+improves = ["ST-14", "ST-25", "ST-26", "ST-29"]
+related = ["ST-27"]
 
 [[result]]
 id = "ST-33"
 title = "Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["limit-law"]
 status = "lean+paper"
 statement = '''
 Let *b* ≥ 3 be odd and α = α(*b*, 2). For every degree *d* ≥ 1, the minimum orbit order *F*(*d*) = min {Φ(*c*) : |*c*| = *d*, *K*(*c*) < 2} equals *G*(*d*) = Σ<sub>*k*=1..*d*</sub> ⌊log₂ *k*⌋, attained by exactly two multisets when *d* + 1 is not a power of two and one when it is. Consequently the minimum 2-adic valuation of the leading mass *M*<sub>*d*</sub>(*t*) on [1, 2) is *v*₂(*d*!) + *G*(*d*), attained on the explicit interval *J*<sub>*d*</sub>, where *M*<sub>*d*</sub> never vanishes. Here 2<sup>*r*</sup> − 1 ≤ *d* ≤ 2<sup>*r*+1</sup> − 2, and *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2) when *d* = 2<sup>*r*</sup> − 1, otherwise *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2 − 2<sup>−*r*</sup>); in both cases its length is at least 2<sup>−*r*</sup>.
@@ -822,12 +903,15 @@ lean = [
 proof = ["notes/phase17/dyadic-stoneham-classification.md"]
 computation = ["scripts/phase17_dyadic_stoneham.py"]
 supersedes = ["ST-31"]
-related = ["ST-12", "ST-13", "ST-23", "ST-30", "ST-31"]
+improves = ["ST-31"]
+related = ["ST-12", "ST-13", "ST-23", "ST-30"]
 
 [[result]]
 id = "ST-34"
 title = "Exact plateau-cycle spectra and unconditional sub-quarter bounds for parameter-two quadratics"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "paper"
 statement = '''
 For *x* = (*A*α² + *B*α + *C*₀)/*D* at parameter *c* = 2 with odd radix *b* ≥ 3 and gcd(*D*, *b*) = 1, the plateau point of *X*² − 2*X* on shell *k* is {−*Z*<sub>*k*</sub> *b*<sup>2<sup>*k*−1</sup></sup> / 2<sup>2*k*−1</sup>}. For *D* = 1 with *H* = liminf<sub>*k*</sub> log₂ *q*<sub>*k*</sub>: if *b* ≡ 1 (mod 4), then limsup *D*<sub>*N*</sub>(*x*) = 2<sup>−2−[*H*−*s*]<sub>+</sub></sup> exactly; for every odd *b*, limsup *D*<sub>*N*</sub>(*x*) = 1/4 if and only if *v*₂(*Z*<sub>*k*</sub>) ≥ 2*k* − 1 − *v*₂(*b* − 1) infinitely often.
@@ -843,12 +927,15 @@ Written deductions building on the kernel-verified Phase 14 plateau law and Phas
 '''
 proof = ["notes/phase17/dyadic-stoneham-classification.md#part-a2-resonant-quadratics"]
 computation = ["scripts/phase17_dyadic_stoneham.py"]
-related = ["ST-19", "ST-20", "ST-21", "ST-30"]
+depends_on = ["ST-30"]
+related = ["ST-19", "ST-20", "ST-21"]
 
 [[result]]
 id = "ST-35"
 title = "Empirical-mixture cycle discrepancy, zero-slack 4/11 reduction and infinite family of mixed-prime products"
 topic = "stoneham"
+group = "stoneham-products"
+quantifiers = ["eventually"]
 status = "lean+paper"
 statement = '''
 For a mixed-prime Stoneham product *x* = α(*B*, *p*) α(*B*, *q*) with distinct odd primes *p* < *q* not dividing *B*, the upper discrepancy *D*⁺(*x*) equals max<sub>*w* ∈ 𝒲</sub> Δ(σ(*w*)) over subsequential rational-cycle mixtures σ(*w*) = (1 − Σ *w*<sub>*c*</sub>)λ + Σ *w*<sub>*c*</sub> ν<sub>*c*</sub>. For *x* = α(2, 3) α(2, 5), every nonrectangular 3-adic and 5-adic root ζ<sub>*p*,*a*,*d*</sub> is non-integral (by Eisenstein linear independence), and

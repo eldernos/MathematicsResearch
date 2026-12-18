@@ -2,7 +2,7 @@
 
 const FILTERS = {
     type: 'type', objective: 'objective', constant: 'constants', family: 'family',
-    radix: 'radix', evidence: 'evidence',
+    radix: 'radix', evidence: 'evidence', subject: 'group', asserts: 'quantifiers',
 };
 const STOP_WORDS = new Set(['a', 'an', 'of', 'the', 'in', 'and', 'for']);
 

@@ -14,6 +14,8 @@
 id = "LS-01"
 title = "Unsigned finite-support dichotomy"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = ["eventually", "limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -42,12 +44,15 @@ supersedes = [
   "NormalityChecker.LocalizedSupport.maximal_of_base_primes",
   "NormalityChecker.LocalizedSupport.normal_of_two_mem",
 ]
-related = ["LS-02", "LS-03", "LS-04", "MW-01"]
+specializes = ["MW-01"]
+related = ["LS-02", "LS-03", "LS-04"]
 
 [[result]]
 id = "LS-02"
 title = "Exact discrepancy from persistent cancellation at every order"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = ["eventually"]
 principal = true
 status = "lean"
 statement = '''
@@ -94,12 +99,14 @@ supersedes = [
   "NormalityChecker.LocalizedSupport.joint_density_tendsTo_discrepancy",
   "NormalityChecker.LocalizedSupport.normal_iff_joint_density_zero",
 ]
-related = ["LS-01", "LS-03", "LS-08"]
+related = ["LS-01", "LS-08"]
 
 [[result]]
 id = "LS-03"
 title = "Persistent failed regions are null"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = []
 principal = true
 status = "lean"
 statement = '''
@@ -125,12 +132,15 @@ proof = [
   "notes/unsigned-finite-support.md#from-prime-residues-to-a-measurable-function",
   "notes/unsigned-finite-support.md#why-a-positive-measure-zero-set-is-impossible",
 ]
-related = ["LS-01", "LS-02", "LS-06", "LS-07"]
+depends_on = ["LS-02"]
+related = ["LS-01"]
 
 [[result]]
 id = "LS-04"
 title = "Two-generator localized logarithms: normality with a discrepancy rate"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = ["eventually", "limit-law"]
 status = "lean"
 statement = '''
 Let *b*, *q* ≥ 2 be integers with *q* ∣ *b*, and let *p* be an odd prime with *p* ∤ *b*. Put
@@ -171,6 +181,8 @@ related = ["LS-01", "LS-05"]
 id = "LS-05"
 title = "Rational polynomial weights on two-generator supports"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b*, *q*, *c* ≥ 2 be integers with gcd(*b*, *c*) = 1, such that every prime factor of *q* divides *b*. Let *P* be a nonzero polynomial with rational coefficients and let *s* be an integer with deg *P* < *s*. Then
@@ -207,6 +219,8 @@ related = ["LS-04", "MW-03", "MW-04"]
 id = "LS-06"
 title = "Finite-depth termination on two-prime full supports"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = []
 status = "paper"
 statement = '''
 Let *p* ≠ *q* be primes, *b* ≥ 2 with *p* ∤ *b*, and *s* ≥ 1, and take *P* = {*p*, *q*} in LS-01. Then the order-*s* certificate of LS-03 for the selected prime *p* vanishes at some finite depth: there is *k* with *F*<sub>*k*</sub> empty, so every cell passes and *C*<sub>*k*</sub> = 0. Moreover, for odd *p*, every one-sided value of the function *V*<sub>*p*,*s*</sub> of LS-02 is transcendental over ℚ.
@@ -219,12 +233,15 @@ proof = [
   "notes/fixed-depth-question.md#a-single-fixed-mask-with-failure-at-every-depth",
 ]
 inputs = ["Schlickewei's p-adic Subspace Theorem, in the form of F. Luca, J. Ouaknine and J. Worrell, Bull. London Math. Soc. (2025), Theorem 2 (doi:10.1112/blms.70033)"]
-related = ["LS-03", "LS-07"]
+improves = ["LS-03"]
+related = ["LS-07"]
 
 [[result]]
 id = "LS-07"
 title = "Finite-depth termination at large order"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = []
 status = "paper"
 statement = '''
 Fix a prime *p*. For all sufficiently large orders *s*, every finite set of primes *P* containing *p*, and every *b* ≥ 2 with *p* ∤ *b*, the order-*s* certificate of LS-03 for *p* vanishes at a finite depth determined by the top row alone; the required precision is *o*(*s*) as *s* → ∞, uniformly in *P* and *b*. For *p* = 3 this holds for every *s* ≥ 2.
@@ -234,12 +251,15 @@ This is a written proof, not a Lean theorem. For general *p* the proof gives no 
 '''
 proof = ["notes/fixed-depth-question.md#arbitrarily-many-cofactor-primes-at-large-order"]
 inputs = ["Schlickewei's p-adic Subspace Theorem over the rationals, in the form of F. Luca, J. Ouaknine and J. Worrell, Bull. London Math. Soc. (2025), Theorem 2 (doi:10.1112/blms.70033)"]
-related = ["LS-03", "LS-06"]
+improves = ["LS-03"]
+related = ["LS-06"]
 
 [[result]]
 id = "LS-08"
 title = "Order two: a deeply failed cell need not clear the prime"
 topic = "counterexamples"
+group = "localized-logarithms"
+quantifiers = ["finite-range"]
 status = "lean"
 statement = '''
 Take *b* = 36, *s* = 2, *P* = {2, 3, 7}, the selected prime *p* = 7 and the position *n* = 186, and let
@@ -261,6 +281,8 @@ related = ["LS-02"]
 id = "LS-09"
 title = "Joint rectangle frequencies at distinct localized orders"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *S* be a finite set of primes, at least one of which does not divide the radix *b* ≥ 2. Let *M*(*S*) consist of the positive integers supported on *S*, including 1. Choose pairwise distinct positive integers *s*₁, …, *s*<sub>*d*</sub> and rational polynomials *P*ᵢ with *P*ᵢ(0) ≠ 0. Define
@@ -281,12 +303,14 @@ lean = [
 ]
 proof = ["notes/phase13/localized-joint.md", "papers/02-localized-normality/paper.pdf"]
 computation = ["scripts/test_localized_joint.lean"]
-related = ["LS-01", "LS-10", "MW-01", "MW-08"]
+related = ["LS-01", "LS-10", "MW-01"]
 
 [[result]]
 id = "LS-10"
 title = "A computable common certificate depth for positive error"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = []
 status = "lean"
 statement = '''
 Fix a radix *b* ≥ 2, a prime *p* ∤ *b*, a finite set of other support primes, a finite set of positive orders *T*, and a rational ε > 0. At depth *k* let *Z*ₛ(*k*) be the failed cells of the unsigned order-*s* test of LS-02 at *p*. The search for the first *k* satisfying
@@ -312,6 +336,8 @@ related = ["LS-02", "LS-03", "LS-06", "LS-07", "LS-09"]
 id = "LS-11"
 title = "Mean square loss for choices of logarithm terms"
 topic = "localized"
+group = "localized-logarithms"
+quantifiers = ["finite-range"]
 status = "lean"
 statement = "For a nonzero frequency and a common menu of b choices, the integrated squared loss on J in a period of length 4·5ᵏ is at most |J| divided by the period length and by b raised to the number of active levels."
 scope = "The finite-window orthogonality bound B2 has no assertion about the undeleted infinite sum."
@@ -324,6 +350,8 @@ related = ["GF-216"]
 id = "LS-12"
 title = "One sparse subsum for a countable list of translations"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
 status = "lean"
 statement = "For any countable list of real x, one nonempty set D of positive odd indices excluding 1 gives x − U(D) normal for every listed x in every base divisible by 3. Here U(D) sums 2/(m·3ᵐ) over D and D uses at most log-star X terms through X ≥ 1."
 scope = "Log-star uses the tower starting at 1 and iterating powers of two. A classical existence statement. The list precedes D."
@@ -335,17 +363,21 @@ related = ["LS-11"]
 id = "LS-13"
 title = "Unequal rational forms and the diagonal of log 2"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = "There are positive complementary subsums U + V = log 2 with U as sparse as in LS-12. Every cU + dV with distinct rational c,d is normal in all bases divisible by three. In each such base the joint Weyl condition for the pair is equivalent to normality of log 2."
 scope = "No conclusion for equal coefficients. The additional step from the joint Fourier criterion to a joint interval law uses multidimensional Weyl theory."
 lean = ["NormalityChecker.Phase75Diagonal.exact_split", "NormalityChecker.Phase75Diagonal.joint_iff", "NormalityChecker.Phase75Normal.complementary"]
 proof = ["notes/phase75/Results.md"]
-related = ["LS-12"]
+depends_on = ["LS-12"]
 
 [[result]]
 id = "LS-14"
 title = "A worst-case translation requires iterated-logarithm cost"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually", "limit-law"]
 status = "paper"
 statement = "There is a computable x for which simple ternary normality of x − U(D) forces at least log-star X − O(1) terms through every sufficiently large X."
 scope = "The constant may depend on D. This is an adversarial background, not the fixed background zero. D need not be computable."
@@ -356,17 +388,22 @@ related = ["LS-12"]
 id = "LS-15"
 title = "A partition normal on every nonempty proper union"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = "Given a real sequence containing 0 and an increasing divergent allowance, one partition of the odd logarithm terms into infinitely many infinite classes works for every bounded nonconstant integer coefficient sequence, every listed translation and every base divisible by 3. Every nonempty proper union is normal."
 scope = "Each positive-index class has the iterated-logarithm bound of LS-12. Their combined allowance is log-star times the prescribed nondecreasing function at max(1,log-star). Class zero is unrestricted in size. Constant patterns are excluded."
 lean = ["NormalityChecker.Phase76Union.all_unions", "NormalityChecker.Phase76Union.exists_grid", "NormalityChecker.Phase76Pool.universal_completed", "NormalityChecker.Phase76UnionForms.union_combo"]
 proof = ["notes/phase76/Results.md"]
-related = ["LS-12", "LS-13"]
+depends_on = ["LS-12"]
+related = ["LS-13"]
 
 [[result]]
 id = "LS-16"
 title = "A second partition with a thin bound on every class"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
 status = "lean"
 statement = "Given a sequence of translations, one partition of all odd logarithm terms into infinite classes makes every nonzero finite integer form normal after every listed shift in all bases divisible by 3. Each class uses at most max(1,log-star X) terms through X ≥ 1."
 scope = "The count includes at most one extra term in each class. No assertion about arbitrary infinite unions follows from this finite-form result."
@@ -378,17 +415,21 @@ related = ["LS-15"]
 id = "LS-17"
 title = "Avoiding the algebraic closure of a prescribed countable field"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = "For a countable real subfield containing log 2 there is a sparse split as in LS-13 with U transcendental over that field. Normality of the unequal rational forms persists after any real translation algebraic over the field."
 scope = "Avoidance is unconditional. The separate statement of algebraic independence over the rationals takes the real Hermite–Lindemann implication as an explicit hypothesis."
 lean = ["NormalityChecker.Phase76Avoid.avoid", "NormalityChecker.Phase76Avoid.Split.independent_iff", "NormalityChecker.Phase76Avoid.appendix_one"]
 proof = ["notes/phase76/Results.md"]
-related = ["LS-13"]
+improves = ["LS-13"]
 
 [[result]]
 id = "LS-18"
 title = "An obstruction from bounded gaps between first indices"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = "Suppose infinitely many distinct positive labels have strictly increasing first odd indices with gaps at most G. For every real translation, a bounded nonconstant integer pattern can make the translated sum nonnormal in every integer base."
 scope = "The coefficient bound is 2(1+G)3ᴳ. This signed obstruction does not settle the unrestricted binary problem for partitions with growing gaps."
@@ -400,17 +441,22 @@ related = ["LS-15", "LS-16"]
 id = "LS-19"
 title = "A thin partition for all prescribed patterns and their stabilizing extensions"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = "For any lists of real translations and bounded integer patterns, one partition as thin as LS-16 works for all nonconstant listed patterns. It also works for every bounded nonconstant integer pattern eventually constant along one chosen infinite subsequence of labels."
 scope = "In particular a partition exists for all computable proper unions. This is not a computable partition theorem. Normality holds in every base divisible by 3."
 lean = ["NormalityChecker.Phase77Repair.repair", "NormalityChecker.Phase77Repair.lists", "NormalityChecker.Phase77Repair.computable", "NormalityChecker.Phase77Repair.odd_sets_uncountable"]
 proof = ["notes/phase77/Results.md"]
-related = ["LS-15", "LS-16"]
+improves = ["LS-16"]
+related = ["LS-15"]
 
 [[result]]
 id = "LS-20"
 title = "Exchangeable color orderings and moments over the remaining pool"
 topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
 status = "lean"
 statement = "Under exchangeable draws, for a fixed color multiset on r ≥ 4 positions with every multiplicity ≤ r−2, a specified order has conditional probability at most 1 divided by the binomial coefficient r choose 2. The restricted second moment charges each subpool against the full remaining menu."
 scope = "The finite inequality holds as a mass comparison even for a null conditioning event. The analytic bound requires the frequency and shell hypotheses of signed_full. No almost-sure extension theorem is asserted."

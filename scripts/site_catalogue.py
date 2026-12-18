@@ -85,6 +85,17 @@ def _sources():
     return _SOURCES
 
 
+_GROUPS = None
+
+
+def _groups():
+    """Subject groups keyed by key, read once per build."""
+    global _GROUPS
+    if _GROUPS is None:
+        _GROUPS = {g["key"]: g for g in portal.load_groups()}
+    return _GROUPS
+
+
 def prose(value, depth=2, known_ids=()):
     """Render the registry's Markdown subset with escaped text and trusted links."""
     def inline(text):
@@ -169,11 +180,12 @@ def cross_references(results, glossary, tools, problems):
     links = defaultdict(list)
     for result in results:
         rid = result["id"]
-        for key, label in (("related", "Related result"), ("supersedes", "Earlier result")):
+        pairs = [("related", ("Related result", "Related result")), ("supersedes", ("Earlier result", "Later result"))]
+        pairs += list(portal.RELATIONS.items())
+        for key, (label, reverse) in pairs:
             for other in result.get(key, []):
                 if portal.ID_RE.fullmatch(other):
                     links[rid].append((result_path(other), f"{label} {other}"))
-                    reverse = "Later result" if key == "supersedes" else label
                     links[other].append((result_path(rid), f"{reverse} {rid}"))
     for term in glossary.get("term", []):
         for rid in term.get("results", []):
@@ -212,7 +224,9 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
             "GF-376":"Discrepancy of E(4)", "GF-87":"Two calibrated frontiers",
         }.get(rid, result["title"])
     original = f'<p class="sub">{esc(title)}</p>' if heading != title else ""
-    body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}</p>'
+    group = _groups().get(result.get("group"))
+    subject = " · Subject · " + repo_link("docs/groups.md#" + group["key"], group["title"]) if group else ""
+    body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}{subject}</p>'
     body += f'<h2 id="statement">Registry statement</h2>{prose(result["statement"], known_ids=known_ids)}'
     body += f'<h2 id="scope">Scope</h2>{prose(result["scope"], known_ids=known_ids)}'
 
@@ -386,7 +400,8 @@ def search_data(results, papers, entries, glossary, tools, problems, benchmarks)
         tags = set(by_constant[rid]) | {key for key, pattern in CONSTANT_PATTERNS.items() if re.search(pattern, title, re.I)}
         add("result", rid, title, result_path(rid), aliases=aliases, summary=r["scope"],
             heavy=f'{r["statement"]} {r["scope"]}', family=rid.split("-")[0], topic=topic, constants=sorted(tags),
-            objective=objective_tags(title, topic), evidence=r["status"], radix=radix_tags(title))
+            objective=objective_tags(title, topic), evidence=r["status"], radix=radix_tags(title),
+            group=r.get("group", ""), quantifiers=r.get("quantifiers", []))
 
     for e in entries:
         name = e["name"]
@@ -466,12 +481,14 @@ def search_page(base):
                select("family", "Result family", {key: key for key in portal.FAMILIES}),
                select("radix", "Radix", {"2": "2", "3": "3", "4": "4", "5": "5", "8": "8", "10": "10",
                                          "16": "16", "all": "All integer radices"}),
-               select("evidence", "Evidence", EVIDENCE)]
+               select("evidence", "Evidence", EVIDENCE),
+               select("subject", "Subject", {g["key"]: f'{g["number"]:02d} · {g["title"]}' for g in portal.load_groups()}),
+               select("asserts", "Asserts", portal.QUANTIFIERS)]
     body = f'''<h1>Search the research site</h1>
 <p>Search by permanent ID, theorem name, mathematical term or paper title.</p>
 <form action="index.html" method="get" id="site-search" class="gloss-controls" role="search" hidden>
 <div><label for="search-q">Search terms</label><input id="search-q" name="q" type="search" maxlength="240"></div>
-<details id="narrow"><summary>Filter by type, objective, constant, family, radix or evidence</summary><div class="filter-grid">{"".join(filters)}</div></details>
+<details id="narrow"><summary>Filter by type, objective, constant, family, radix, evidence, subject or what a result asserts</summary><div class="filter-grid">{"".join(filters)}</div></details>
 <div><button type="submit">Search</button> <a href="index.html" id="search-reset">Clear search</a></div>
 </form>
 <p id="search-status" role="status" aria-live="polite"></p>

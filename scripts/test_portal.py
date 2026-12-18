@@ -97,6 +97,63 @@ class ExternalSourceTests(unittest.TestCase):
         self.assertTrue(any("review_status" in e for e in portal.external.validate(bad)))
 
 
+class IndexFieldTests(unittest.TestCase):
+    @staticmethod
+    def result(rid, **kw):
+        base = {"id": rid, "_file": f"docs/registry/{rid[:2]}.toml", "group": "addition", "quantifiers": []}
+        base.update(kw)
+        return base
+
+    def errors(self, results):
+        errors = []
+        portal.check_index_fields(results, errors)
+        return [e for e in errors if "has no results" not in e]
+
+    def test_registry_is_clean(self):
+        results, _ = portal.load_registry()
+        errors = []
+        portal.check_index_fields(results, errors)
+        self.assertEqual(errors, [])
+        ids = {r["id"] for r in results}
+        errors = []
+        portal.check_phases(ids, errors)
+        self.assertEqual(errors, [])
+
+    def test_rejects_bad_group_and_tags(self):
+        self.assertTrue(any("not a key" in e for e in self.errors([self.result("GF-01", group="nowhere")])))
+        self.assertTrue(any("distinct tags" in e for e in self.errors([self.result("GF-01", quantifiers=["soon"])])))
+        self.assertTrue(any("in the order" in e for e in
+                            self.errors([self.result("GF-01", quantifiers=["limit-law", "eventually"])])))
+        r = self.result("GF-01")
+        del r["quantifiers"]
+        self.assertTrue(any("missing quantifiers" in e for e in self.errors([r])))
+
+    def test_one_relation_per_pair_and_no_cycles(self):
+        a = self.result("GF-01", improves=["GF-02"])
+        b = self.result("GF-02", depends_on=["GF-01"])
+        self.assertTrue(any("typed twice" in e for e in self.errors([a, b])))
+        b = self.result("GF-02", related=["GF-01"])
+        self.assertTrue(any("also has a typed relation" in e for e in self.errors([a, b])))
+        c = self.result("GF-03", improves=["GF-01"])
+        b = self.result("GF-02", improves=["GF-03"])
+        self.assertTrue(any("cycle" in e for e in self.errors([a, b, c])))
+        self.assertEqual(self.errors([a, self.result("GF-02"), self.result("GF-03", improves=["GF-02"])]), [])
+
+    def test_inverse_labels_in_result_index(self):
+        inv = portal.inverse_relations([self.result("GF-02", improves=["GF-01"]),
+                                        self.result("GF-03", formalizes=["GF-01"])])
+        self.assertEqual(inv["GF-01"]["improves"], ["GF-02"])
+        self.assertEqual(inv["GF-01"]["formalizes"], ["GF-03"])
+        text = (portal.ROOT / "docs/results.md").read_text(encoding="utf-8")
+        self.assertIn("- **Improved by:** [GF-542](#gf-542) · [GF-548](#gf-548)", text)
+
+    def test_every_result_has_one_phase(self):
+        phases = portal.load_phases()
+        listed = [rid for p in phases for rid in p["results"]]
+        results, _ = portal.load_registry()
+        self.assertEqual(sorted(listed), sorted(r["id"] for r in results))
+
+
 def paper(**kw):
     base = {"number": "I", "dir": "papers/01-x", "title": "T", "families": ["ST"], "principal": ["ST-01"],
             "status": "internally reviewed", "abstract": "A"}

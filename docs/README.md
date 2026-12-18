@@ -18,6 +18,7 @@ This directory holds reader guides, the result indexes and the verification docu
 ## Indexes
 
 - [Curated result index](results.md): every major result with a permanent identifier, statement, scope, Lean declaration, proof, paper and kind of evidence. Generated from the [registry](registry/SCHEMA.md).
+- [Results by subject](groups.md): every registered result under one of 25 subject groups, with its evidence and the shape of what it asserts (every prefix, eventually, infinitely often, …). Generated from [`data/groups.toml`](data/groups.toml) and the registry.
 - [External sources](external-inputs.md): every outside preprint or paper that a registered result uses, its refereeing status, and the results marked provisional because they rest on an unrefereed source. Generated from [`data/external-inputs.toml`](data/external-inputs.toml); `python3 scripts/check_external_inputs.py --online` reports when a source is published.
 - [Complete declaration directory](theorems.md): every public theorem and lemma, by topic and module, with docstring summaries. Generated from the [manifest](data/declarations.json).
 - [Principal results](principal-results.md): the full statements, evidence labels and scopes of the Phase 46, Phase 45 and Phase 34 results, the five earlier theorems, the classical-targets table and the five-layer survey, moved here from the README.

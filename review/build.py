@@ -114,7 +114,9 @@ def result_rows(sha: str) -> tuple[list[list[str]], Counter]:
                 out.append("<p>" + " ".join(
                     f'<a href="{esc(blob(sha, p))}">{esc(p)}</a> ' for p in proofs) + "</p>")
             for key, title in (("lean", "Lean"), ("inputs", "Inputs"), ("computation", "Computation"),
-                               ("supersedes", "Supersedes"), ("related", "Related")):
+                               ("supersedes", "Supersedes"), ("improves", "Improves"),
+                               ("specializes", "Special case of"), ("formalizes", "Formalizes"),
+                               ("depends_on", "Uses"), ("related", "Related")):
                 if rec.get(key):
                     out.append(f"<p><b>{title}</b> &nbsp; {render_value(rec[key])}</p>")
             anchor = rec["id"].lower()
