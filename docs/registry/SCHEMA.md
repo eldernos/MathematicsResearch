@@ -31,6 +31,7 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 | `lean` | if Lean | Fully qualified declaration names. The first is the main declaration. Each must exist in `docs/data/declarations.json` or in a module source. |
 | `proof` | yes | Repository paths, optionally with anchors, to human-readable proofs. |
 | `inputs` | if any | External theorems used on paper, with the name of the source. |
+| `input_sources` | if any | Keys from `docs/data/external-inputs.toml` for the sources named in `inputs`. Required when `inputs` mentions arXiv, a preprint, Hexagon, alphaXiv or an unrefereed or unpublished source; `[]` records that such a mention is not an input (for example a priority comparison). See [External sources](#external-sources). |
 | `computation` | if any | Scripts or Lean evaluations that perform a finite computation. |
 | `supersedes` | no | Declarations or identifiers of weaker earlier results that this one implies. |
 | `related` | no | Other identifiers. |
@@ -49,6 +50,37 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 `stoneham`, `localized`, `weights`, `resonance`, `discrepancy`, `certificates`, `coverage`, `classical`, `counterexamples`.
 
 A result has one topic. Counterexamples and impossibility results keep the identifier of their family and use the `counterexamples` topic.
+
+## External sources
+
+`docs/data/external-inputs.toml` registers each outside paper whose refereeing status matters to a result: every
+arXiv, Hexagon, alphaXiv or institutional preprint and every unrefereed public claim cited in `inputs`, and
+published papers cited by an arXiv number. One `[[source]]` table per paper:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `key` | yes | Permanent lowercase key, for example `ringer-2026-erdos-borwein`. |
+| `authors` | yes | Author surnames as cited. |
+| `title` | yes | Title of the cited version. |
+| `identifier` | yes | The identifier as cited, with the version, for example `arXiv:2512.01739v2`. |
+| `url` | no | Stable public URL of the cited version. |
+| `kind` | yes | `arxiv`, `hexagon`, `alphaxiv`, `repository`, `institutional` or `journal`. |
+| `arxiv` | no | Bare arXiv number without version, queried by `scripts/check_external_inputs.py --online`. |
+| `review_status` | yes | `preprint`, `published`, `withdrawn` or `unrefereed-claim`. |
+| `published_ref`, `doi` | if published | The refereed publication containing the cited statement. |
+| `checked` | yes | ISO date on which the status was last confirmed. |
+| `notes` | no | What is cited from the source and anything a reader should check. |
+
+**Policy.** A source counts as published when a refereed publication of the cited work has been identified, from
+the journal itself or from arXiv or Crossref metadata, and recorded in `published_ref` or `doi`. When the published
+numbering has not been compared with the version the registry cites, `notes` says so. A conference talk, a new
+preprint version or a cross-model review does not count; cross-model review is not independent human peer review. Each result whose `input_sources` include a source of any other status is *provisional*:
+`portal.py` adds a *Provisional* line to `docs/results.md`, and the site adds one to the result page. Both name
+the source. The evidence label does not change, because it describes the repository's part of the argument.
+`docs/external-inputs.md` lists the sources and the results resting on each one.
+`python3 scripts/check_external_inputs.py --online` reports arXiv journal references, DOIs, new versions and
+withdrawals for the unpublished sources. It changes nothing; the register is updated after the publication is
+identified, and the next `portal.py build` removes the marks.
 
 ## `[[paper]]` tables (`papers.toml`)
 

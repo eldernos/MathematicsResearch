@@ -41,6 +41,9 @@ import unicodedata
 from collections import defaultdict
 from urllib.parse import unquote
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import check_external_inputs as external  # noqa: E402  (register of preprint sources)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/eldernos/MathematicsResearch"
 CHECKPOINT = "a09e011720bc74396a27f4cb3ce2d8a5b3ce5035"  # Checkpoint 11
@@ -186,6 +189,36 @@ def enrich_papers(papers, root=None):
     return papers
 
 
+def load_sources() -> dict[str, dict]:
+    """The register docs/data/external-inputs.toml, keyed by source key."""
+    return {s["key"]: s for s in external.load_register() if s.get("key")}
+
+
+# An `inputs` text that names one of these is citing a source outside this repository that may not have been
+# refereed, so the result must also list the source in `input_sources`.
+PREPRINT_RE = re.compile(r"arXiv|preprint|Hexagon|alphaXiv|unrefereed|unpublished", re.I)
+
+
+def provisional_sources(result, sources) -> list[dict]:
+    """The registered sources of `result` that have not been published after refereeing."""
+    return [sources[k] for k in result.get("input_sources", [])
+            if k in sources and sources[k].get("review_status") in external.UNSETTLED]
+
+
+def source_label(source) -> str:
+    return f"{source['authors']}, {source['identifier']}"
+
+
+def provisional_text(result, sources) -> str:
+    """One sentence, or "", saying which unrefereed sources a result rests on."""
+    pending = provisional_sources(result, sources)
+    if not pending:
+        return ""
+    names = "; ".join(f"{source_label(s)} ({REVIEW_LABEL[s['review_status']]})" for s in pending)
+    return (f"This result rests on {'a source' if len(pending) == 1 else 'sources'} not yet published after "
+            f"refereeing: {names}. The mark is removed when a refereed publication of the source is recorded.")
+
+
 def load_topics():
     return tomllib.loads((ROOT / "docs/data/topics.toml").read_text(encoding="utf-8"))
 
@@ -322,8 +355,9 @@ def paper_key(p):
 # ---------------------------------------------------------------------------
 # docs/results.md
 
-def build_results(results, papers, manifest, figures, ckpt):
+def build_results(results, papers, manifest, figures, ckpt, sources=None):
     frm = "docs/results.md"
+    sources = load_sources() if sources is None else sources
     fig_by_slug = {f["slug"]: f for f in figures}
     out = [GENERATED_NOTE.format(src="docs/registry/*.toml"),
            "# Curated result index\n",
@@ -332,7 +366,7 @@ def build_results(results, papers, manifest, figures, ckpt):
            "mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker "
            "declarations are listed under *Supersedes* so that the strongest theorem is easy to find. "
            "[Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · "
-           "[Figures](figures.md) · [Registry format](registry/SCHEMA.md)\n",
+           "[Figures](figures.md) · [External sources](external-inputs.md) · [Registry format](registry/SCHEMA.md)\n",
            "**Kinds of evidence.** " + " ".join(f"*{STATUS[k]}*: {v}." for k, v in STATUS_HELP.items()) +
            f" Lean links point to the current files. *{CHECKPOINT_NAME}* links point to the same declaration at "
            f"commit [`{CHECKPOINT[:7]}`]({REPO}/tree/{CHECKPOINT}), for citation in manuscripts. "
@@ -383,6 +417,9 @@ def build_results(results, papers, manifest, figures, ckpt):
             if r.get("inputs"):
                 inputs = r["inputs"] if isinstance(r["inputs"], list) else [r["inputs"]]
                 lines.append("- **External inputs:** " + " ".join(" ".join(x.split()) for x in inputs))
+            if provisional_text(r, sources):
+                lines.append(f"- **Provisional:** {provisional_text(r, sources)} "
+                             f"[Source register](external-inputs.md)")
             if r.get("computation"):
                 comp = r["computation"] if isinstance(r["computation"], list) else [r["computation"]]
                 lines.append("- **Computation:** " + " · ".join(
@@ -419,6 +456,69 @@ def build_results(results, papers, manifest, figures, ckpt):
 
 # ---------------------------------------------------------------------------
 # docs/theorems.md
+
+REVIEW_HEADINGS = {
+    "preprint": "Preprints not yet published after refereeing",
+    "unrefereed-claim": "Public claims without a paper",
+    "withdrawn": "Withdrawn",
+    "published": "Published after refereeing",
+}
+REVIEW_LABEL = {"preprint": "preprint", "unrefereed-claim": "unrefereed public claim", "withdrawn": "withdrawn"}
+
+
+def build_external_inputs(results, sources):
+    frm = "docs/external-inputs.md"
+    users = defaultdict(list)
+    for r in results:
+        for k in r.get("input_sources", []):
+            users[k].append(r["id"])
+    out = [GENERATED_NOTE.format(src="docs/data/external-inputs.toml and docs/registry/*.toml"),
+           "# External sources of registered results\n",
+           "Some registered results combine a proof in this repository with a theorem from another author's paper. "
+           "This page lists every such source whose refereeing status matters, and the results that rest on it. "
+           "A result resting on a source that has not been published after refereeing is marked *Provisional* in the "
+           "[result index](results.md) and on its site page. Its evidence label is unchanged: the label describes the "
+           "repository's own part of the argument.\n",
+           "**Policy.** A source counts as published when a refereed publication of the cited work has been "
+           "identified, from the journal or from arXiv or Crossref metadata, and recorded with its reference or DOI. "
+           "Where the published numbering has not been compared with the cited version, the entry says so. A new "
+           "preprint version, a conference talk or a cross-model review does not count; cross-model review is not "
+           "independent human peer review. `python3 scripts/check_external_inputs.py --online` asks arXiv for "
+           "journal references, DOIs, new versions and withdrawals, and reports them; it never changes the register. "
+           "When a publication is identified, the register entry is set to `review_status = \"published\"` with "
+           "`published_ref` or `doi`, and the next `python3 scripts/portal.py build` removes the marks. "
+           "Format: [registry schema](registry/SCHEMA.md#external-sources).\n"]
+    counts = defaultdict(int)
+    for src in sources.values():
+        counts[src.get("review_status")] += 1
+    out.append("| Status | Sources | Results resting on them |\n| --- | --- | --- |")
+    for status, title in REVIEW_HEADINGS.items():
+        n_res = len({rid for k, src in sources.items() if src.get("review_status") == status for rid in users[k]})
+        out.append(f"| {title} | {counts[status]} | {n_res} |")
+    out.append("")
+    for status, title in REVIEW_HEADINGS.items():
+        group = sorted((src for src in sources.values() if src.get("review_status") == status),
+                       key=lambda src: src["key"])
+        if not group:
+            continue
+        out.append(f"## {title}\n")
+        for src in group:
+            ident = f"[{src['identifier']}]({src['url']})" if src.get("url") else src["identifier"]
+            out.append(f'<a id="{src["key"]}"></a>\n')
+            out.append(f"### {src['authors']}, *{' '.join(src['title'].split())}*\n")
+            facts = [f"**Source:** {ident}", f"**Last checked:** {src['checked']}"]
+            if src.get("published_ref"):
+                facts.append(f"**Published:** {' '.join(src['published_ref'].split())}")
+            if src.get("doi"):
+                facts.append(f"**DOI:** [{src['doi']}](https://doi.org/{src['doi']})")
+            out.append(" · ".join(facts) + "\n")
+            if src.get("notes"):
+                out.append(" ".join(src["notes"].split()) + "\n")
+            ids = sorted(users[src["key"]], key=lambda x: (x[:2], int(x[3:])))
+            out.append("**Results resting on it:** " + (" · ".join(f"[{x}](results.md#{anchor(x)})" for x in ids)
+                                                        if ids else "none at present") + "\n")
+    return "\n".join(out).rstrip() + "\n"
+
 
 def build_theorems(entries, topics, results):
     frm = "docs/theorems.md"
@@ -1342,8 +1442,10 @@ def derived(refresh_checkpoint: bool):
     topics = load_topics()
     figures = load_figures()
     ckpt = checkpoint_lines(results, manifest, refresh_checkpoint)
+    sources = load_sources()
     files = {
-        "docs/results.md": build_results(results, papers, manifest, figures, ckpt),
+        "docs/results.md": build_results(results, papers, manifest, figures, ckpt, sources),
+        "docs/external-inputs.md": build_external_inputs(results, sources),
         "docs/theorems.md": build_theorems(entries, topics, results),
         "docs/figures.md": build_figures(figures),
         "docs/data/checkpoint.json": json.dumps(ckpt, indent=1) + "\n",
@@ -1470,6 +1572,8 @@ def check_registry(errors, warnings):
     manifest, entries = load_manifest()
     results, papers = load_registry()
     figures = {f["slug"] for f in load_figures()}
+    sources = load_sources()
+    errors.extend(external.validate(external.load_register()))
     ids = {}
     for r in results:
         where = f"{r.get('_file')}:{r.get('id', '?')}"
@@ -1491,6 +1595,21 @@ def check_registry(errors, warnings):
             errors.append(f"{where}: unknown status {r.get('status')!r}")
         if r.get("status") in ("lean", "lean+paper") and not r.get("lean"):
             errors.append(f"{where}: status {r['status']} requires Lean declarations")
+        keys = r.get("input_sources", [])
+        if not isinstance(keys, list) or not all(isinstance(k, str) for k in keys):
+            errors.append(f"{where}: input_sources must be a list of source keys")
+            keys = []
+        for k in keys:
+            if k not in sources:
+                errors.append(f"{where}: unknown input source {k!r} (register: docs/data/external-inputs.toml)")
+        if len(set(keys)) != len(keys):
+            errors.append(f"{where}: duplicate input source")
+        if keys and not r.get("inputs"):
+            errors.append(f"{where}: input_sources needs an `inputs` text saying what is used")
+        input_text = " ".join(r["inputs"] if isinstance(r.get("inputs"), list) else [r.get("inputs", "")])
+        if PREPRINT_RE.search(input_text) and "input_sources" not in r:
+            errors.append(f"{where}: `inputs` mentions a preprint or unrefereed source but has no input_sources "
+                          "(use [] when the mention is not an input)")
         if r.get("status") == "lean+paper" and not (r.get("inputs") or "deduction" in r.get("scope", "").lower()):
             warnings.append(f"{where}: lean+paper without `inputs`")
         for n in r.get("lean", []):

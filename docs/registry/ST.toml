@@ -461,6 +461,7 @@ lean = [
   "NormalityChecker.QuantitativeStoneham.dyadic_prefix_bound",
 ]
 proof = ["notes/phase13/quantitative-normality.md"]
+input_sources = ["vandehey-2016"]
 inputs = ["J. Vandehey, exponential sums over fixed-support denominators, Theorem 5.1 (arXiv:1606.07911), and the Erdős–Turán discrepancy inequality."]
 related = ["ST-01", "ST-04"]
 
@@ -705,6 +706,7 @@ lean = [
   "NormalityChecker.QuantitativeStoneham.clean_length_moment",
 ]
 proof = ["notes/phase14/quantitative-composites.md", "notes/phase14/reviews/quantitative-composites.md"]
+input_sources = ["vandehey-2016"]
 inputs = ["J. Vandehey, Differencing methods for Korobov-type exponential sums, preprint Theorem 5.1, and the Erdős–Turán interval discrepancy inequality."]
 related = ["ST-11", "ST-12", "ST-13", "ST-18", "ST-20"]
 
