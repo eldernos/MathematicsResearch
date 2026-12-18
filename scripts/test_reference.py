@@ -16,14 +16,20 @@ import site_postings
 class ReferenceTests(unittest.TestCase):
     def test_readme_contract(self):
         text = (portal.ROOT / "README.md").read_text(encoding="utf-8")
-        for name in ("FAMILIES", "PAPERS", "LEAN THEOREM INDEX"):
+        for name in ("FAMILIES", "PAPERS", "STATUS"):
             for end in ("BEGIN", "END"):
                 self.assertEqual(text.count(f"<!-- {end} {name} -->"), 1)
+        self.assertNotIn("LEAN THEOREM INDEX", text)
         lead = text.split("<!-- BEGIN FAMILIES -->")[0]
         self.assertIn("AdditionSpectrum.lean#L", lead)
         self.assertNotRegex(lead, r"(?mi)^#+ .*phase [0-9]+")
-        for title in ("Research papers", "Reproduce and review", "Complete declaration directory"):
+        for title in ("Research papers", "Reproduce and review", "Theorems"):
             self.assertIn("## " + title, text)
+        # The front page stays readable: the declaration list lives in docs/theorems*.md, and the old anchor resolves.
+        self.assertLess(len(text.encode("utf-8")), 64_000)
+        self.assertIn('<a id="complete-declaration-directory"></a>', text)
+        for target in ("docs/theorems.md", "docs/theorems-by-module.md", "docs/groups.md"):
+            self.assertIn(f"]({target})", text)
 
     def test_postings(self):
         s, ledger, platform = site_postings.records()
