@@ -1,0 +1,167 @@
+# Build units of the Lean library (format and checks: scripts/lean_units.py).
+# Each module of NormalityChecker/ belongs to exactly one unit, named relative to NormalityChecker.
+# A unit may import its own modules and the modules of the units listed in `imports`; the unit graph is acyclic.
+# The [[lean_lib]] blocks of lakefile.toml are generated from this file: python3 scripts/lean_units.py sync.
+# The first cut (Phase 77) put a module in NormalityCore when results of two or more registry families use it,
+# and otherwise in the unit of the one family that uses it; `python3 scripts/lean_units.py propose` repeats that
+# computation. Assignments are kept stable: a module moves only when an import or a new result requires it.
+
+[[unit]]
+name = "NormalityCore"
+title = "Shared foundation"
+description = "Modules used by the results of two or more registry families: digit words, distribution and discrepancy, Weyl and Fourier criteria, logarithmic tools."
+families = []
+imports = []
+modules = [
+  "AlternateBaseCoverage", "Analysis.Weyl", "AntisymmetricLambert", "ArithmeticCertificate",
+  "Basic", "BinaryDiscrepancy", "CellLimits", "CellModel",
+  "CellProfile", "CertificateBlocks", "CircleDiscrepancy", "ClassicalBarriers",
+  "CoefficientTransfer", "CompositeLayers", "Concentration", "Correlations",
+  "CyclotomicCell", "CyclotomicClassification", "CyclotomicFourier", "CyclotomicLift",
+  "CyclotomicTest", "DeepCancellation", "DensePolynomial", "Dilation",
+  "DiscrepancyChecker", "DiscrepancyGeometry", "Distribution", "DyadicEscape",
+  "ExactProfile", "ExpansionArchitecture", "FiniteClassification", "FirstFrequency",
+  "FourierTest", "FullPolynomialNormality", "GeneralMassTransfer", "GeneralResonance",
+  "HigherOrderCells", "HigherOrderDiscrepancy", "HigherOrderPrincipal", "HigherOrderTower",
+  "IndexedExpansion", "Insertion", "IntervalCoverage", "IntervalFourier",
+  "JointPersistent", "JointWeyl", "Linearization", "LocalizedCertificate",
+  "LocalizedCertifiedNormal", "LocalizedClearing", "LocalizedDiscrepancy", "LocalizedExamples",
+  "LocalizedExpansion", "LocalizedJoint", "LocalizedJointStatements", "LocalizedLayers",
+  "LocalizedMesh", "LocalizedMeshRate", "LocalizedMixed", "LocalizedSupport",
+  "LogShadow", "LogTwo", "LogTwoLinearForms", "LogTwoTransitions",
+  "MaskAxis", "MaskClassification", "MaskDensity", "MaskDominance",
+  "MaskedDiscrepancy", "MaskedSeries", "MaskExamples", "MaskGrid",
+  "MaskPeriods", "MaskQuotients", "MaskRational", "MaskThirds",
+  "MaskWindows", "MaximalSupport", "MixedPowers", "OrbitDifferencing",
+  "OrbitSum", "OrderedComponents", "PartialUniformity", "PeriodicWeights",
+  "PersistentRegion", "Phase17DiscrepancyBounds", "Phase18Synthetic", "Phase75Bridge",
+  "Phase75Cancel", "Phase75Gram", "Phase75Normal", "PolynomialLayers",
+  "PolynomialMasks", "PrimeCancellation", "QualityCoverage", "RadixPowerTower",
+  "RadixTelescoping", "RationalOrbitCycle", "RationalWeights", "RectangleFrequency",
+  "Resonance", "ResonantDensity", "ScaleTransfer", "SharpDiscrepancy",
+  "SharpTranslation", "SignedPhases", "SignedShellDiscrepancy", "SimpleNormalityKernel",
+  "SmoothCertificates", "SmoothOrbit", "StonehamComponents", "StonehamOrbit",
+  "StonehamOrder", "StonehamStatements", "SupportDiscrepancy", "SurvivingGrid",
+  "ThresholdDifferences", "TranslatedShells", "UnsignedNormality", "UnsignedPhase",
+  "UnsignedRays", "UnsignedRotation", "UnsignedWeights", "WeightedBlocks",
+]
+
+[[unit]]
+name = "NormalityStoneham"
+title = "Stoneham polynomial images and products"
+description = "Family ST and manuscript I."
+families = ["ST"]
+imports = ["NormalityCore"]
+modules = [
+  "AlternateBaseDilation", "AlternateBaseStoneham", "AlternateBaseWindows", "CompositePolynomial",
+  "CompositePolynomialStatements", "DominatedPerturbation", "DyadicMassCells", "DyadicQuartic",
+  "ParameterTwoQuadratic", "ParameterTwoQuadraticHeight", "ParameterTwoQuadraticLimit", "ParameterTwoQuadraticOrbits",
+  "ParameterTwoSquare", "ParameterTwoSquareArithmetic", "ParameterTwoSquareExpansion", "ParameterTwoSquareProfile",
+  "ParameterTwoSquareStatements", "PeriodicPolynomialMass", "PeriodicPolynomialNormal", "PeriodicPolynomialPrecision",
+  "Phase16StonehamBounds", "PlateauEnvelope", "PolynomialInsertions", "ProductThreeFive",
+  "ProductThreeFiveCount", "ProductThreeFiveCoverage", "ProductThreeFiveFlow", "ProductThreeFiveInterpolation",
+  "ProductThreeFiveNonrectangular", "ProductThreeFiveNonrectangularOrdinary", "ProductThreeFiveOrdinary", "ProductThreeFivePrefix",
+  "ProductThreeFiveRectangles", "ProductThreeFiveRectangleValuation", "ProductThreeFiveResidues", "ProductThreeFiveStatements",
+  "ProductThreeFiveWindows", "QuadraticOrbitLog", "QuadraticOrbitModel", "QuadraticOrbitShells",
+  "QuadraticOrbitTransfer", "QuadraticPlateauCycle", "QuadraticPlateauSpectrum", "QuantitativeCompositeDenominators",
+  "QuantitativeStonehamDiscrepancy", "QuantitativeStonehamExponents", "QuantitativeStonehamGaps", "QuantitativeStonehamSupport",
+  "QuantitativeStonehamTail", "ResonantRadix", "ResonantRadixClasses", "ResonantRadixSeries",
+  "StonehamJoint", "StonehamOddDegree", "StonehamPolynomial", "StonehamPolynomialExpansion",
+  "StonehamPolynomialNormal", "StonehamPolynomialOrthant", "StonehamPolynomialPrefix", "StonehamPolynomialRetention",
+  "StonehamSquare", "StonehamSymmetricMass", "StonehamTiedCoefficients", "StonehamTiedStatements",
+]
+
+[[unit]]
+name = "NormalityLogSeries"
+title = "Localized logarithms, polylogarithms and polynomial weights"
+description = "Families LS and MW and manuscript II."
+families = ["LS", "MW"]
+imports = ["NormalityCore"]
+modules = [
+  "HigherOrderDominance", "HigherOrderPhase", "HigherOrderPrefix", "LocalizedCertificateModulus",
+  "LocalizedDenominatorPrimes", "LocalizedSignedAxis", "PeriodicClassification", "Phase74Bessel",
+  "Phase75Diagonal", "Phase76Adversary", "Phase76Avoid", "Phase76Partition",
+  "Phase76Pool", "Phase76Thin", "Phase76Union", "Phase76UnionForms",
+  "Phase77Exchange", "Phase77Repair",
+]
+
+[[unit]]
+name = "NormalityResonance"
+title = "Resonance, exact discrepancy and rational-orbit certificates"
+description = "Families CR, DS and AC and manuscripts III and IV."
+families = ["CR", "DS", "AC"]
+imports = ["NormalityCore"]
+modules = [
+  "ApproximateDiscrepancy", "ChangingShellSchedules", "ComputableNormalityUndecidability", "CyclotomicDistribution",
+  "CyclotomicExamples", "JointFiveThirteen", "ModelCounting", "OrbitRigidity",
+  "ShellHistories", "TranslatedShellExamples",
+]
+
+[[unit]]
+name = "NormalityClassical"
+title = "Classical constant arithmetic"
+description = "Family CC and manuscript V."
+families = ["CC"]
+imports = ["NormalityCore"]
+modules = [
+  "AdaptiveLogarithmBounds", "AdjacentShadow", "AffineDenominator", "BBPDenominator",
+  "BBPShadow", "BinomialShadow", "ChebyshevPoleApproximation", "CorrectedNumeratorIncidence",
+  "CorrectedStrides", "DenominatorGrowth", "DiagonalNumerator", "DiagonalStep",
+  "DyadicLogRates", "DyadicRelations", "ErdosBorweinArrivals", "ErdosBorweinFourier",
+  "FactorialNumerators", "FredholmOrbit", "GaussianLogarithmCharacters", "GaussianLogarithmRelations",
+  "GoldenOrbit", "LogarithmBands", "LogarithmPrimaryCharacters", "LogarithmTransitionBounds",
+  "LogShadowIntegral", "Phase71Averages", "Phase72Mixture", "Polylog",
+  "PolylogGrowth", "ShadowCancellations", "ShadowDenominator", "ShadowGrowth",
+  "StrideDenominatorRate", "StridedLogarithm", "StrideResidueReturns", "TransitionWindows",
+  "TypicalShadow", "WeightedLambertIdentities", "WindowShadow",
+]
+
+[[unit]]
+name = "NormalityGeneral"
+title = "Arithmetic generating functions, synthetic expansions and prime support"
+description = "Families GF, SY and OP: research recorded before a manuscript release."
+families = ["GF", "SY", "OP"]
+imports = ["NormalityCore"]
+modules = [
+  "AdditionSpectrum", "ArithmeticBalance", "ArithmeticOptimization", "ArithmeticSynthesis",
+  "Base256Lambert", "CapTwoJointWeyl", "CarryClosure", "CharacterLambertTransfer",
+  "ClassicalDigitBounds", "ClassicalDigitObstructions", "ComplementaryRadixBounds", "ConstraintSynthesis",
+  "ConvergenceDynamics", "ConvergenceRuns", "CoupledInnovationCertificate", "CrossRadixStoneham",
+  "CyclotomicSpectra", "DerivativeTransfer", "DigitMassTransfer", "DigitRecurrenceConsolidation",
+  "DiscoveryIntegration", "EulerCubeCoverage", "EulerPentagonal", "FrontierEscape",
+  "GlobalArithmeticBounds", "GuardedTranslations", "HankelDeterminants", "InnovationInformation",
+  "IntrinsicDiscovery", "JacobiTripleProduct", "JointArithmeticFrontiers", "LambertActualDigits",
+  "LambertDisjunctivity", "LambertDivisibilitySpectrum", "LambertPairSeparation", "LambertTransitionWindows",
+  "MarkedListCapacity", "ModularHyperbolaBijection", "NafGeometricTransfer", "NormalReciprocalCore",
+  "PellOstrowskiOrbit", "Phase22Cores", "Phase23Cores", "Phase24Cores",
+  "Phase35AffineCertificate", "Phase35Resonance", "Phase54ArithmeticCertificates", "Phase55ClassicalRecurrence",
+  "Phase56ClassicalRecurrence", "Phase56Quadratic2320", "Phase57QuadraticFamily", "Phase57TernaryCarry",
+  "Phase58AllRadixQuadratic", "Phase58SaturationEndpoint", "Phase59AbcRadicals", "Phase59NonMonicQuadratic",
+  "Phase60AllRadixDiscrepancy", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase62MultiBaseDiscrepancy",
+  "Phase62MultiBaseLimsup", "Phase63DoublingWindowDiscrepancy", "Phase63QuadraticOvershoot", "Phase64DecimalEuler",
+  "Phase64MonicQuadraticAndWindows", "Phase64ParityThreshold", "Phase65DecimalEulerEffective", "Phase65EulerVariableLags",
+  "Phase65HigherDegreeCarry", "Phase65JointDigits", "Phase65SharpParity", "Phase70Cosine",
+  "Phase70Odd", "Phase70Pairs", "Phase71Blocks", "Phase71Pell",
+  "Phase72Parity", "Phase72Sine", "Phase73Cells", "Phase73Finite",
+  "Phase73Graph", "Phase73Recurrence", "Phase73Results", "Phase73Sharp",
+  "Phase73Transfer", "Phase74Allocation", "Phase74Blind", "Phase74Grid",
+  "Phase74Pair", "Phase75Product", "Phase77Original", "Phase77Score",
+  "Phase77Tag", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
+  "PrimePowerGrid", "ProtectedPole", "RadixWidthLaw", "ReciprocalPeriodicity",
+  "RepresentationSynthesis", "RetirementDenominator", "SignedBorrowClosure", "SignedLambertAsymmetry",
+  "TaylorInnovationTails", "ToeplitzDeterminants",
+]
+
+[[unit]]
+name = "NormalitySupplement"
+title = "Modules not used by a registered result"
+description = "Supporting and exploratory modules that no registry entry reaches yet. A module moves to a family unit when a registered result comes to depend on it."
+families = []
+imports = ["NormalityCore", "NormalityStoneham", "NormalityResonance", "NormalityClassical"]
+modules = [
+  "AggregateGaps", "ChebyshevModels", "DyadicMissingDiagonal", "FixedGap",
+  "GoldenCongruence", "GoldenDigits", "GrowingLags", "LocalizedFive",
+  "LocalizedLogGap", "LocalizedNormality", "LocalizedSeries", "LogPolynomialKernel",
+  "NumeratorEscape", "OrderedTail", "ResidueWindows", "ShiftedWeights",
+  "SparseTransitions", "TrigonometricMoments",
+]
