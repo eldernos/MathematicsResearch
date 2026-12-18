@@ -11,6 +11,24 @@ Everything in the repository that claims to be verified can be re-checked from a
 | Python | 3.11 or later, standard library only | exact-arithmetic tests, figures, documentation checks |
 | LaTeX | latexmk with pdfLaTeX | manuscripts only, [papers/build.sh](../papers/build.sh) |
 
+## Build units
+
+The library is also declared as seven Lake libraries, listed in [lean-units.toml](data/lean-units.toml). Each module belongs to exactly one unit, so `lake build NormalityStoneham` builds the Stoneham modules and the core they import, and nothing else. `NormalityChecker` remains the union: `lake build` and `import NormalityChecker` are unchanged, and no module or declaration was renamed.
+
+| Unit | Modules | Contents | Clean build on Hail |
+| --- | --- | --- | --- |
+| `NormalityCore` | 124 | Modules used by results of two or more registry families | 139 s |
+| `NormalityStoneham` | 64 | Family ST, manuscript I | 93 s after the core |
+| `NormalityLogSeries` | 18 | Families LS and MW, manuscript II | 17 s after the core |
+| `NormalityResonance` | 10 | Families CR, DS and AC, manuscripts III and IV | 10 s after the core |
+| `NormalityClassical` | 39 | Family CC, manuscript V | 40 s after the core |
+| `NormalityGeneral` | 106 | Families GF, SY and OP | 1,507 s after the units above |
+| `NormalitySupplement` | 18 | Modules that no registered result uses yet | 16 s after the units it imports |
+
+Timings are from Phase 77 on Hail (16 cores, Mathlib from the cache), building the units in the order shown from an empty project build directory. A clean build of the whole library took 1,728 s. It is bounded by one import chain of 1,646 s, in which four `NormalityGeneral` modules take 1,227 s: `Phase54ArithmeticCertificates` (628 s), `ClassicalDigitObstructions` (255 s), `Phase55ClassicalRecurrence` (173 s) and `Phase56Quadratic2320` (171 s). Building the units does not shorten a clean build of everything; it lets work on one family build only what that family needs.
+
+Every import between units goes into `NormalityCore`, except that `NormalitySupplement` also imports three family units. `python3 scripts/lean_units.py check` (also run by `portal.py check`) fails if a module belongs to no unit or to two, if an import crosses into a unit not listed in the importing unit's `imports`, if the unit graph has a cycle, or if `lakefile.toml` differs from the generated blocks. A new module is added to a unit in `lean-units.toml`, after which `python3 scripts/lean_units.py sync` regenerates the lakefile; `python3 scripts/lean_units.py propose` suggests a unit from the registry. A crossing import is resolved by moving a module to another unit, never by editing a proof.
+
 ## Full verification
 
 From the repository root, with [Elan](https://github.com/leanprover/elan) installed:

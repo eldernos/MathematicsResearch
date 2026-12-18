@@ -41,6 +41,9 @@ import unicodedata
 from collections import defaultdict
 from urllib.parse import unquote
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import lean_units  # noqa: E402  (build units of the Lean library)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/eldernos/MathematicsResearch"
 CHECKPOINT = "a09e011720bc74396a27f4cb3ce2d8a5b3ce5035"  # Checkpoint 11
@@ -1697,6 +1700,7 @@ def cmd_check(args):
     check_links(errors, warnings, args.strict)
     check_readme_figures(errors)
     check_figure_sources(errors)
+    errors.extend(lean_units.check())
     if not args.skip_figures:
         check_figures(errors)
     pending = sorted({w.split("missing target ", 1)[1].lstrip("./") for w in warnings if "missing target" in w})
