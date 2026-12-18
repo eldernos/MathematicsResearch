@@ -1,0 +1,2142 @@
+# Research chronology: one record per checkpoint, phase and unnumbered interval.
+# Format and checks: docs/registry/SCHEMA.md#phases. Checked by `python3 scripts/portal.py check`.
+# Seeded on 2026-12-18 from review/phases/, review/commits.tsv and git history. `results` lists each
+# registry identifier once, at the phase whose notes hold its first proof. Commit fields come from the
+# review's commit ledger and are absent where the ledger attributes no commit to the record.
+
+[[phase]]
+key = "checkpoint-1"
+kind = "checkpoint"
+number = 1
+title = "Checkpoint 1"
+headline = "For the series for ln 2, the prime-power part of the reduced denominator is characterized exactly and log Qₙ/n → 1 (kernel-verified), while nothing is proved about the digits of ln 2 itself."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "40aaa6d642a3d236dad9829505bb75136850c087"
+last_commit = "40aaa6d642a3d236dad9829505bb75136850c087"
+commits = 1
+tag = "research-checkpoint-1"
+review = "review/phases/01.html"
+folders = []
+receipts = []
+lean_modules = [
+  "Basic",
+  "DenominatorGrowth",
+  "Distribution",
+  "LogTwo",
+  "OrderedComponents",
+  "PrimeCancellation",
+  "Resonance",
+]
+results = []
+
+[[phase]]
+key = "checkpoint-2"
+kind = "checkpoint"
+number = 2
+title = "Checkpoint 2"
+headline = "A finite rational test decides binary normality of finite combinations of Stoneham-type components, so sums of normal numbers can be nonnormal, with explicit zero-block bias, in every radix (kernel-verified)."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "27daa0c479fa8707feaa08b7bba5d5f1fb0b14ff"
+last_commit = "4b8eec051f2b143badfcd34813d24e1c7a9fa019"
+commits = 7
+tag = "research-checkpoint-2"
+review = "review/phases/02.html"
+folders = []
+receipts = []
+lean_modules = [
+  "Analysis.Weyl",
+  "CellModel",
+  "Concentration",
+  "Correlations",
+  "Dilation",
+  "FiniteClassification",
+  "FourierTest",
+  "GeneralResonance",
+  "GrowingLags",
+  "Insertion",
+  "Linearization",
+  "OrbitSum",
+  "OrderedTail",
+  "Polylog",
+  "PolylogGrowth",
+  "ResonantDensity",
+  "ScaleTransfer",
+  "StonehamComponents",
+  "StonehamOrbit",
+  "StonehamOrder",
+]
+results = ["ST-08", "CR-02", "CR-03", "CR-06", "CR-07", "AC-08", "AC-09"]
+
+[[phase]]
+key = "checkpoint-3"
+kind = "checkpoint"
+number = 3
+title = "Checkpoint 3"
+headline = "For a prime parameter p not dividing the radix, normality of finite combinations of Stoneham components is classified by a cyclotomic-polynomial criterion, with exact subsequential limits (kernel-verified)."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "cd6ff8b5c54de1d254293855d0b5a5454ce344d4"
+last_commit = "a11e0aaad7efb875864777dcdf974274dbaad251"
+commits = 2
+tag = "research-checkpoint-3"
+review = "review/phases/03.html"
+folders = []
+receipts = []
+lean_modules = [
+  "CellLimits",
+  "CyclotomicCell",
+  "CyclotomicClassification",
+  "CyclotomicDistribution",
+  "CyclotomicExamples",
+  "CyclotomicFourier",
+  "CyclotomicLift",
+  "CyclotomicTest",
+]
+results = ["CR-01", "CR-04", "CR-05"]
+
+[[phase]]
+key = "checkpoint-4"
+kind = "checkpoint"
+number = 4
+title = "Checkpoint 4"
+headline = "Binary D⁺ < 1 holds if and only if digit transitions have positive lower density, with D⁺ ≤ max(2/3, 1 − t); for ln 2 this reduces strict discrepancy to a transition-density question that stays open (kernel-verified)."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "282fdc913969be42bdae0d057a30248ccbcf0f58"
+last_commit = "8a3ab431a1410368bee157135aa7e7b171b8e6df"
+commits = 2
+tag = "research-checkpoint-4"
+review = "review/phases/04.html"
+folders = []
+receipts = []
+lean_modules = [
+  "BinaryDiscrepancy",
+  "LogTwoLinearForms",
+  "LogTwoTransitions",
+  "SharpDiscrepancy",
+  "SparseTransitions",
+]
+results = ["CC-04", "CC-05"]
+
+[[phase]]
+key = "checkpoint-5"
+kind = "checkpoint"
+number = 5
+title = "Checkpoint 5"
+headline = "The ln 2 series restricted to indices 2ᵃ5ʲ is binary normal (kernel-verified), the first localized logarithm in which a prime dividing the radix cancels in a controlled way; the method fails for the full series."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "91b4a2d607cd3960d46ebc845377e084ef450106"
+last_commit = "91b4a2d607cd3960d46ebc845377e084ef450106"
+commits = 1
+tag = "research-checkpoint-5"
+review = "review/phases/05.html"
+folders = []
+receipts = []
+lean_modules = ["AggregateGaps", "FirstFrequency", "LocalizedFive", "LocalizedNormality", "LocalizedSeries"]
+results = []
+
+[[phase]]
+key = "checkpoint-6"
+kind = "checkpoint"
+number = 6
+title = "Checkpoint 6"
+headline = "The ln 2 series restricted to indices 2ᵃpʲ is binary normal for every odd prime p, and analogous two-generator supports are normal in radix b, including decimal supports {2, 7} and {5, 11} (kernel-verified)."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "bce780b6c129984dfc7a7e15c4b70f5c6d7ab901"
+last_commit = "bce780b6c129984dfc7a7e15c4b70f5c6d7ab901"
+commits = 1
+tag = "research-checkpoint-6"
+review = "review/phases/06.html"
+folders = []
+receipts = []
+lean_modules = ["FixedGap", "LocalizedExpansion", "LocalizedLayers", "LocalizedMesh", "LocalizedMixed"]
+results = ["LS-04"]
+
+[[phase]]
+key = "checkpoint-7"
+kind = "checkpoint"
+number = 7
+title = "Checkpoint 7"
+headline = "Two-generator localized logarithms have interval discrepancy O(1/log log N), and finite modular certificates give decimal normality on supports such as {2,3,5}, with a composite-generator case proved on paper."
+start = 2026-11-23
+end = 2026-11-23
+first_commit = "d8dbbd8f4a4d45c9427d3bb4d085be716de9b9b0"
+last_commit = "881bd64f5040fcf750648846eb86f97a1e8b7f83"
+commits = 2
+tag = "research-checkpoint-7"
+review = "review/phases/07.html"
+folders = []
+receipts = []
+lean_modules = [
+  "CompositeLayers",
+  "IntervalFourier",
+  "LocalizedCertificate",
+  "LocalizedCertifiedNormal",
+  "LocalizedClearing",
+  "LocalizedDiscrepancy",
+  "LocalizedExamples",
+  "LocalizedMeshRate",
+  "LocalizedSupport",
+]
+results = []
+
+[[phase]]
+key = "checkpoint-8"
+kind = "checkpoint"
+number = 8
+title = "Checkpoint 8"
+headline = "For series supported on a finite prime set, D⁺ = 1 exactly when every prime divides the radix, with an exact discrepancy formula for one off-base prime, and a general certificate yields normality (kernel-verified)."
+start = 2026-11-23
+end = 2026-11-24
+first_commit = "5e1e5da71ae9b369bd3849eedc3f7cc2e80a963a"
+last_commit = "8bf9f042706fa1d928dc88114460b2ee35098002"
+commits = 4
+tag = "research-checkpoint-8"
+review = "review/phases/08.html"
+folders = []
+receipts = []
+lean_modules = [
+  "AdjacentShadow",
+  "ApproximateDiscrepancy",
+  "ArithmeticCertificate",
+  "BBPDenominator",
+  "BBPShadow",
+  "BinomialShadow",
+  "CellProfile",
+  "CertificateBlocks",
+  "DeepCancellation",
+  "DensePolynomial",
+  "DiagonalStep",
+  "DiscrepancyChecker",
+  "DominatedPerturbation",
+  "DyadicEscape",
+  "ExactProfile",
+  "GoldenDigits",
+  "GoldenOrbit",
+  "IndexedExpansion",
+  "LocalizedLogGap",
+  "LogShadow",
+  "LogShadowIntegral",
+  "MaximalSupport",
+  "MixedPowers",
+  "ModelCounting",
+  "NumeratorEscape",
+  "OrbitDifferencing",
+  "PartialUniformity",
+  "PeriodicClassification",
+  "PeriodicWeights",
+  "PersistentRegion",
+  "PolynomialInsertions",
+  "PolynomialLayers",
+  "RadixTelescoping",
+  "RationalWeights",
+  "ShadowCancellations",
+  "ShadowDenominator",
+  "ShadowGrowth",
+  "ShiftedWeights",
+  "SignedPhases",
+  "SmoothCertificates",
+  "SmoothOrbit",
+  "SupportDiscrepancy",
+  "TrigonometricMoments",
+  "TypicalShadow",
+  "WeightedBlocks",
+  "WindowShadow",
+]
+results = [
+  "ST-09",
+  "LS-05",
+  "MW-04",
+  "MW-05",
+  "MW-06",
+  "AC-01",
+  "AC-04",
+  "AC-05",
+  "AC-10",
+  "CC-07",
+  "CC-08",
+  "CC-11",
+]
+
+[[phase]]
+key = "checkpoint-9"
+kind = "checkpoint"
+number = 9
+title = "Checkpoint 9"
+headline = "Overlapping prime tests are charged only on simultaneous failure, giving D⁺ ≤ 234/1000 on the binary support {2, 5, 13} in Lean, with the exact joint failure density near 0.2332 deduced on paper."
+start = 2026-11-24
+end = 2026-11-24
+first_commit = "836513efbbd13b7118da649e4b5cf598363f47f9"
+last_commit = "6fe84089dacb234b29a99e24c9ad9bdccb9311eb"
+commits = 4
+tag = "research-checkpoint-9"
+review = "review/phases/09.html"
+folders = []
+receipts = []
+lean_modules = [
+  "GoldenCongruence",
+  "IntervalCoverage",
+  "JointFiveThirteen",
+  "LogPolynomialKernel",
+  "OrbitRigidity",
+]
+results = ["AC-03", "AC-06", "AC-07", "CC-03", "CC-10"]
+
+[[phase]]
+key = "checkpoint-10"
+kind = "checkpoint"
+number = 10
+title = "Checkpoint 10"
+headline = "A period-six weighting of the ln 2 series improves its denominator growth to rate 1/2 (kernel-verified), and signed Stoneham shells have exact discrepancy given by the density of zero-phase positions."
+start = 2026-11-24
+end = 2026-11-24
+first_commit = "fd18ea60085d4b34dc9a12a3c8dbd8d8fc4bfeef"
+last_commit = "ab0e61273da65310a29743c9d7b05742fe6e2c74"
+commits = 5
+tag = "research-checkpoint-10"
+review = "review/phases/10.html"
+folders = []
+receipts = []
+lean_modules = [
+  "ChebyshevModels",
+  "DiagonalNumerator",
+  "JointPersistent",
+  "PolynomialMasks",
+  "QualityCoverage",
+  "SignedShellDiscrepancy",
+  "StridedLogarithm",
+]
+results = [
+  "LS-08",
+  "MW-01",
+  "MW-02",
+  "MW-03",
+  "MW-07",
+  "DS-01",
+  "DS-02",
+  "DS-06",
+  "DS-07",
+  "AC-02",
+  "CC-01",
+  "CC-02",
+]
+
+[[phase]]
+key = "checkpoint-11"
+kind = "checkpoint"
+number = 11
+title = "Checkpoint 11"
+headline = "Every nonconstant rational polynomial in a Stoneham number α(b, p) is normal in radix b, and unsigned finite-support series with any off-base prime are normal at every order (kernel-verified, with some external inputs on paper)."
+start = 2026-11-24
+end = 2026-11-24
+first_commit = "a8c988b81ac1c51ce294637a4cddd4d9fb1c5881"
+last_commit = "a09e011720bc74396a27f4cb3ce2d8a5b3ce5035"
+commits = 18
+tag = "research-checkpoint-11"
+review = "review/phases/11.html"
+folders = []
+receipts = []
+lean_modules = [
+  "ChangingShellSchedules",
+  "CircleDiscrepancy",
+  "CorrectedStrides",
+  "DyadicLogRates",
+  "DyadicRelations",
+  "FactorialNumerators",
+  "FullPolynomialNormality",
+  "HigherOrderCells",
+  "HigherOrderDiscrepancy",
+  "HigherOrderDominance",
+  "HigherOrderPhase",
+  "HigherOrderPrefix",
+  "HigherOrderPrincipal",
+  "LogarithmBands",
+  "MaskAxis",
+  "MaskClassification",
+  "MaskDensity",
+  "MaskDominance",
+  "MaskExamples",
+  "MaskGrid",
+  "MaskPeriods",
+  "MaskQuotients",
+  "MaskRational",
+  "MaskThirds",
+  "MaskWindows",
+  "MaskedDiscrepancy",
+  "MaskedSeries",
+  "ProductThreeFive",
+  "ProductThreeFivePrefix",
+  "ProductThreeFiveWindows",
+  "RationalOrbitCycle",
+  "ResidueWindows",
+  "ShellHistories",
+  "StonehamPolynomial",
+  "StonehamPolynomialExpansion",
+  "StonehamPolynomialNormal",
+  "StonehamPolynomialOrthant",
+  "StonehamPolynomialPrefix",
+  "StonehamSquare",
+  "StrideDenominatorRate",
+  "ThresholdDifferences",
+  "TranslatedShellExamples",
+  "TranslatedShells",
+  "UnsignedNormality",
+  "UnsignedPhase",
+  "UnsignedRays",
+  "UnsignedRotation",
+  "UnsignedWeights",
+]
+results = [
+  "ST-01",
+  "ST-02",
+  "ST-03",
+  "ST-04",
+  "ST-05",
+  "ST-06",
+  "ST-07",
+  "ST-10",
+  "LS-01",
+  "LS-02",
+  "LS-03",
+  "LS-06",
+  "LS-07",
+  "DS-03",
+  "DS-04",
+  "DS-05",
+  "DS-08",
+  "DS-09",
+  "DS-10",
+  "DS-11",
+  "CC-06",
+  "CC-09",
+  "CC-12",
+  "CC-13",
+]
+
+[[phase]]
+key = "publication-interval"
+kind = "interval"
+number = 12
+title = "After checkpoint 11 · Unnumbered publication interval"
+headline = "The unnumbered interval after Checkpoint 11 formalized the joint uniformity of distinct Stoneham powers (kernel-verified) and reorganized the repository as a research portal with five manuscripts and a result registry."
+start = 2026-11-24
+end = 2026-11-24
+first_commit = "afc35498a377fce8ce1d216e820990e54c7ba32c"
+last_commit = "944e0c466978dc636f348552058a4ef65c9ed8be"
+commits = 62
+review = "review/phases/12.html"
+folders = []
+receipts = []
+lean_modules = ["StonehamJoint", "StonehamStatements"]
+results = []
+
+[[phase]]
+key = "phase-13"
+kind = "phase"
+number = 13
+title = "Phase 13"
+headline = "Every nonconstant rational polynomial of a Stoneham number α(b, c) with c > 2 and gcd(b, c) = 1 is normal in radix b, with power-saving discrepancy, while α(2,3)² fails simple normality in radix 48."
+start = 2026-11-24
+end = 2026-11-24
+first_commit = "5f1a81fcc929aae47a2b75a837a9356a56724446"
+last_commit = "6d653bed452f345bf9bc5202627912f0f341237c"
+commits = 40
+review = "review/phases/13.html"
+folders = ["notes/phase13"]
+receipts = []
+lean_modules = [
+  "AlternateBaseCoverage",
+  "AlternateBaseDilation",
+  "AlternateBaseStoneham",
+  "AlternateBaseWindows",
+  "CompositePolynomial",
+  "CompositePolynomialStatements",
+  "CorrectedNumeratorIncidence",
+  "ErdosBorweinFourier",
+  "GaussianLogarithmCharacters",
+  "JointWeyl",
+  "LocalizedCertificateModulus",
+  "LocalizedDenominatorPrimes",
+  "LocalizedJoint",
+  "LocalizedJointStatements",
+  "LocalizedSignedAxis",
+  "LogarithmTransitionBounds",
+  "ParameterTwoSquare",
+  "ParameterTwoSquareArithmetic",
+  "ParameterTwoSquareExpansion",
+  "ParameterTwoSquareProfile",
+  "ParameterTwoSquareStatements",
+  "PeriodicPolynomialMass",
+  "PeriodicPolynomialNormal",
+  "PeriodicPolynomialPrecision",
+  "ProductThreeFiveCount",
+  "ProductThreeFiveCoverage",
+  "ProductThreeFiveFlow",
+  "ProductThreeFiveRectangles",
+  "ProductThreeFiveResidues",
+  "ProductThreeFiveStatements",
+  "QuantitativeStonehamDiscrepancy",
+  "QuantitativeStonehamExponents",
+  "QuantitativeStonehamTail",
+  "RectangleFrequency",
+  "StonehamOddDegree",
+  "StonehamPolynomialRetention",
+  "StonehamSymmetricMass",
+  "StonehamTiedCoefficients",
+  "StonehamTiedStatements",
+  "StrideResidueReturns",
+]
+results = [
+  "ST-11",
+  "ST-12",
+  "ST-13",
+  "ST-14",
+  "ST-15",
+  "ST-16",
+  "ST-17",
+  "ST-18",
+  "LS-09",
+  "LS-10",
+  "MW-08",
+  "MW-09",
+  "MW-10",
+  "CC-14",
+  "CC-15",
+  "CC-16",
+  "CC-17",
+  "CC-18",
+  "CC-19",
+  "CC-20",
+  "CC-21",
+  "CC-22",
+  "CC-35",
+]
+
+[[phase]]
+key = "phase-14"
+kind = "phase"
+number = 14
+title = "Phase 14"
+headline = "Rational quadratics at α(b, 2) have exact normality characterization and upper discrepancy at most 1/4, all rational polynomials of degree 3–15 are normal in odd radices, and 5/12 is the least denominator rate among certain finite combinations."
+start = 2026-11-24
+end = 2026-11-24
+first_commit = "843918948a4733571c70a2f7b7169df82f6f2e4b"
+last_commit = "2d97706896a297f1e8054c1a61c13dcb6087cd5b"
+commits = 35
+review = "review/phases/14.html"
+folders = ["notes/phase14"]
+receipts = []
+lean_modules = [
+  "DyadicMassCells",
+  "DyadicMissingDiagonal",
+  "DyadicQuartic",
+  "ErdosBorweinArrivals",
+  "GaussianLogarithmRelations",
+  "LogarithmPrimaryCharacters",
+  "ParameterTwoQuadratic",
+  "ParameterTwoQuadraticHeight",
+  "ParameterTwoQuadraticLimit",
+  "ParameterTwoQuadraticOrbits",
+  "PlateauEnvelope",
+  "ProductThreeFiveInterpolation",
+  "ProductThreeFiveNonrectangular",
+  "ProductThreeFiveNonrectangularOrdinary",
+  "ProductThreeFiveOrdinary",
+  "ProductThreeFiveRectangleValuation",
+  "QuadraticOrbitLog",
+  "QuadraticOrbitModel",
+  "QuadraticOrbitShells",
+  "QuadraticOrbitTransfer",
+  "QuadraticPlateauCycle",
+  "QuadraticPlateauSpectrum",
+  "QuantitativeCompositeDenominators",
+  "QuantitativeStonehamGaps",
+  "QuantitativeStonehamSupport",
+  "ResonantRadix",
+  "ResonantRadixClasses",
+  "ResonantRadixSeries",
+  "TransitionWindows",
+]
+results = [
+  "ST-19",
+  "ST-20",
+  "ST-21",
+  "ST-22",
+  "ST-23",
+  "ST-24",
+  "ST-25",
+  "ST-26",
+  "ST-27",
+  "ST-28",
+  "ST-29",
+  "CC-23",
+  "CC-24",
+  "CC-25",
+  "CC-26",
+  "CC-27",
+  "CC-28",
+  "CC-29",
+  "CC-30",
+]
+
+[[phase]]
+key = "phase-15"
+kind = "phase"
+number = 15
+title = "Phase 15"
+headline = "A barrier for the real orbit of ln 2: a product parameter tending to one cannot certify strict discrepancy, which is equivalent to a positive lower normalized radial deficit; no bound for ln 2 results."
+start = 2026-11-24
+end = 2026-11-25
+first_commit = "17359dfbb6734faaa9e99a632c78ccd08c9bb478"
+last_commit = "17e57702e4cbd6b66a9157636b30ab3802116a4b"
+commits = 3
+review = "review/phases/15.html"
+folders = ["notes/phase15"]
+receipts = []
+lean_modules = [
+  "AdaptiveLogarithmBounds",
+  "AffineDenominator",
+  "ChebyshevPoleApproximation",
+  "ComputableNormalityUndecidability",
+  "FredholmOrbit",
+  "WeightedLambertIdentities",
+]
+results = ["CC-31", "CC-32", "CC-33", "CC-34", "CC-36", "CC-37", "CC-38", "CC-39", "CC-40", "CC-41"]
+
+[[phase]]
+key = "phase-16"
+kind = "phase"
+number = 16
+title = "Phase 16"
+headline = "The 5/12 denominator rate persists for adaptive formulas of subexponential height in the balanced alphabet but is beaten by Chebyshev-pole formulas outside it; parameter-two polynomial normality extends to degrees 3–120."
+start = 2026-11-24
+end = 2026-11-25
+first_commit = "17359dfbb6734faaa9e99a632c78ccd08c9bb478"
+last_commit = "17e57702e4cbd6b66a9157636b30ab3802116a4b"
+commits = 3
+review = "review/phases/16.html"
+folders = ["notes/phase16"]
+receipts = []
+lean_modules = ["Phase16StonehamBounds"]
+results = ["ST-30", "ST-31", "ST-32", "CC-42", "CC-43", "CC-44", "CC-45", "CC-46", "CC-47"]
+
+[[phase]]
+key = "phase-17"
+kind = "phase"
+number = 17
+title = "Phase 17"
+headline = "Parameter-two polynomial normality extends to degree 128, Lambert discrepancy gaps are of order (log log N)/(log N)^(1−δ), and normality is undecidable on digit-oracle codes under a promise (not for explicit constants)."
+start = 2026-11-24
+end = 2026-11-25
+first_commit = "17359dfbb6734faaa9e99a632c78ccd08c9bb478"
+last_commit = "17e57702e4cbd6b66a9157636b30ab3802116a4b"
+commits = 3
+review = "review/phases/17.html"
+folders = ["notes/phase17"]
+receipts = []
+lean_modules = ["Phase17DiscrepancyBounds"]
+results = ["ST-33", "ST-34", "ST-35", "AC-11", "CC-48", "CC-49", "CC-50"]
+
+[[phase]]
+key = "phase-18"
+kind = "phase"
+number = 18
+title = "Phase 18"
+headline = "Inserting valuation-weighted coefficients p^(−s·v_p(k)) at positions t·kᵈ gives numbers normal for every s > 0 but with discrepancy 1 at s = 0, and rational states prescribe any limiting discrepancy."
+start = 2026-11-25
+end = 2026-11-25
+first_commit = "0a74e86249cb654eb1e29f585a4f40d033338180"
+last_commit = "69c171eed62aa5c57281159a6869306aa7b67247"
+commits = 20
+review = "review/phases/18.html"
+folders = ["notes/phase18"]
+receipts = ["notes/phase18/verification.md"]
+lean_modules = ["Phase18Synthetic", "PositiveSummation", "RetirementDenominator", "SharpTranslation"]
+results = [
+  "SY-01",
+  "SY-02",
+  "SY-03",
+  "SY-04",
+  "SY-05",
+  "SY-06",
+  "SY-07",
+  "SY-08",
+  "SY-09",
+  "SY-10",
+  "SY-11",
+  "SY-12",
+  "SY-13",
+  "SY-14",
+  "SY-15",
+  "SY-16",
+  "SY-17",
+  "SY-18",
+  "SY-19",
+  "SY-20",
+  "SY-21",
+  "SY-22",
+  "SY-23",
+  "SY-24",
+]
+
+[[phase]]
+key = "phase-19"
+kind = "phase"
+number = 19
+title = "Phase 19"
+headline = "In every integer radix, the limiting discrepancies of x, y and x + y fill exactly the region max(0, α + β − 1) ≤ γ ≤ 1 − |α − β| (qualitative part kernel-verified)."
+start = 2026-11-25
+end = 2026-11-25
+first_commit = "5474774e385dcedaf75d8aa386ced2c3c37240ae"
+last_commit = "4035503147386037d3f201a1380c9a8bfcb7e871"
+commits = 38
+review = "review/phases/19.html"
+folders = ["notes/phase19"]
+receipts = ["notes/phase19/verification.md"]
+lean_modules = ["AdditionSpectrum", "DiscrepancyGeometry", "PrimePowerGrid", "SurvivingGrid"]
+results = [
+  "OP-01",
+  "OP-02",
+  "OP-03",
+  "OP-04",
+  "OP-05",
+  "OP-06",
+  "OP-07",
+  "OP-08",
+  "OP-09",
+  "OP-10",
+  "OP-11",
+  "OP-12",
+  "OP-13",
+  "OP-14",
+  "OP-15",
+  "OP-16",
+  "OP-17",
+  "OP-18",
+  "OP-19",
+  "OP-20",
+  "OP-21",
+  "OP-22",
+]
+
+[[phase]]
+key = "phase-20"
+kind = "phase"
+number = 20
+title = "Phase 20"
+headline = "Integer-coefficient series with linear absolute mass and sublinear support lie in the nonnormal kernel Kᵦ, which contains Euler's product and its cube in every radix (kernel-verified); protected auxiliary primes give all-prime normal polynomial generators."
+start = 2026-11-25
+end = 2026-11-25
+first_commit = "be4a1608910b5ece343b0e529b79a712742c2b64"
+last_commit = "be4a1608910b5ece343b0e529b79a712742c2b64"
+commits = 1
+review = "review/phases/20.html"
+folders = ["notes/phase20"]
+receipts = ["notes/phase20/verification.md"]
+lean_modules = ["CharacterLambertTransfer", "CoefficientTransfer", "EulerPentagonal", "ProtectedPole"]
+results = ["GF-01", "GF-02", "GF-03", "GF-04", "GF-05", "GF-06", "GF-07", "GF-08", "GF-09", "GF-10", "GF-11"]
+
+[[phase]]
+key = "phase-21"
+kind = "phase"
+number = 21
+title = "Phase 21"
+headline = "Lambert-series discrepancy analysis becomes radix-sensitive with exact leading constants below a prime-density threshold, and a barrier at r = d shows that denominators and run lengths alone cannot rule out every digit word."
+start = 2026-11-26
+end = 2026-11-26
+first_commit = "347ec3fe631a3e7ab2ae25d53508a3a4c9ea9fa8"
+last_commit = "347ec3fe631a3e7ab2ae25d53508a3a4c9ea9fa8"
+commits = 1
+review = "review/phases/21.html"
+folders = ["notes/phase21"]
+receipts = ["notes/phase21/verification.md"]
+lean_modules = [
+  "AntisymmetricLambert",
+  "ClassicalBarriers",
+  "DerivativeTransfer",
+  "GeneralMassTransfer",
+  "NormalReciprocalCore",
+  "PowerSumPeeling",
+  "RadixWidthLaw",
+]
+results = ["GF-12", "GF-13", "GF-14", "GF-15", "GF-16", "GF-17", "GF-18"]
+
+[[phase]]
+key = "phase-22"
+kind = "phase"
+number = 22
+title = "Phase 22"
+headline = "Every member of Kᵦ is simply nonnormal for b ≥ 3, with binary simple normality exactly when two orientations balance (Lean), and the permanent 50-constant benchmark roster was fixed."
+start = 2026-11-26
+end = 2026-11-26
+first_commit = "8ca43095887858bf9697b6a8332c6a6dd0b0cda3"
+last_commit = "8ca43095887858bf9697b6a8332c6a6dd0b0cda3"
+commits = 1
+review = "review/phases/22.html"
+folders = ["notes/phase22"]
+receipts = ["notes/phase22/verification.md"]
+lean_modules = ["Phase22Cores", "RadixPowerTower", "SimpleNormalityKernel"]
+results = ["GF-19", "GF-20", "GF-21", "GF-22", "GF-23", "GF-24", "GF-25", "GF-26", "GF-27", "GF-28"]
+
+[[phase]]
+key = "phase-23"
+kind = "phase"
+number = 23
+title = "Phase 23"
+headline = "On paper, Euler's binary square has lower digit frequency at least 1/40,000 for each digit, and dense cubic-character Lambert values are biased, via signed-tail gap counting."
+start = 2026-11-27
+end = 2026-11-27
+first_commit = "cb395159c6e343c60c1413719cdfc8429e15af2c"
+last_commit = "cb395159c6e343c60c1413719cdfc8429e15af2c"
+commits = 1
+review = "review/phases/23.html"
+folders = ["notes/phase23"]
+receipts = ["notes/phase23/verification.md"]
+lean_modules = ["HigherOrderTower", "Phase23Cores"]
+results = ["GF-29", "GF-30", "GF-31", "GF-32", "GF-33", "GF-34", "GF-35"]
+
+[[phase]]
+key = "phase-24"
+kind = "phase"
+number = 24
+title = "Phase 24"
+headline = "For ordinary E(2ᵏ) = Σ 1/(2ᵏⁿ − 1) with k ≥ 3, Lean proves the upper binary frequency of 1 is at most 29/(20k) and simple nonnormality in every power-of-two radix."
+start = 2026-11-28
+end = 2026-11-28
+first_commit = "04969b91f0c897ce55d21cb62c6b2c5aa3affe97"
+last_commit = "04969b91f0c897ce55d21cb62c6b2c5aa3affe97"
+commits = 1
+review = "review/phases/24.html"
+folders = ["notes/phase24"]
+receipts = ["notes/phase24/verification.md"]
+lean_modules = ["DigitMassTransfer", "Phase24Cores"]
+results = ["GF-36", "GF-37", "GF-38", "GF-39", "GF-40"]
+
+[[phase]]
+key = "phase-25"
+kind = "phase"
+number = 25
+title = "Phase 25"
+headline = "Minimum-weight signed binary expansions give eventual binary discrepancy at least 21/500 for the signed Lambert values E₊(2ᵏ), k ≥ 3 (Lean), and every discrepancy limit in [0, 1] is realized by a reciprocal construction on paper."
+start = 2026-11-28
+end = 2026-11-28
+first_commit = "c06c97dd7d942bdf46d727aa58309869af88d5e7"
+last_commit = "c06c97dd7d942bdf46d727aa58309869af88d5e7"
+commits = 1
+review = "review/phases/25.html"
+folders = ["notes/phase25"]
+receipts = ["notes/phase25/verification.md"]
+lean_modules = ["NafGeometricTransfer"]
+results = ["GF-41", "GF-42", "GF-43", "GF-44", "GF-45", "GF-46", "GF-47", "GF-48"]
+
+[[phase]]
+key = "phase-26"
+kind = "phase"
+number = 26
+title = "Phase 26"
+headline = "On paper, every finite binary word occurs in the Lambert values E(2ᵏ), odd-divisor and signed variants, so these numbers are disjunctive, and for k ≥ 3 disjunctive yet nonnormal."
+start = 2026-11-28
+end = 2026-11-28
+first_commit = "28a97851d8ed12a8874080a2bf0caca010f75a06"
+last_commit = "28a97851d8ed12a8874080a2bf0caca010f75a06"
+commits = 1
+review = "review/phases/26.html"
+folders = ["notes/phase26"]
+receipts = ["notes/phase26/verification.md"]
+lean_modules = ["HankelDeterminants", "ToeplitzDeterminants"]
+results = ["GF-49", "GF-50", "GF-51", "GF-52", "GF-53", "GF-54", "GF-55", "GF-56", "GF-66"]
+
+[[phase]]
+key = "phase-27"
+kind = "phase"
+number = 27
+title = "Phase 27"
+headline = "Lean proves the ordinary, odd-divisor and signed Lambert values at 2ᵏ are disjunctive in all power-of-two radices, and constructive absolute normality for polynomial and rational-function images is lowered to continued-fraction cap 7 on paper."
+start = 2026-11-28
+end = 2026-11-28
+first_commit = "89856ddce4d531d06a57dd067549a6970c9fd5e2"
+last_commit = "89856ddce4d531d06a57dd067549a6970c9fd5e2"
+commits = 1
+review = "review/phases/27.html"
+folders = ["notes/phase27"]
+receipts = ["notes/phase27/verification.md"]
+lean_modules = ["ExpansionArchitecture", "LambertDisjunctivity"]
+results = ["GF-57", "GF-58", "GF-59", "GF-60", "GF-61", "GF-62", "GF-63", "GF-64", "GF-65", "GF-78"]
+
+[[phase]]
+key = "phase-28"
+kind = "phase"
+number = 28
+title = "Phase 28"
+headline = "The signed Lambert value E₊(8) is simply nonnormal in radix 256 (Lean), and real closed fields with absolutely normal transcendental elements of any transcendence degree are constructed on paper."
+start = 2026-11-28
+end = 2026-11-28
+first_commit = "7b08a1f143bee4d59c719e5a96cf8c575901a128"
+last_commit = "7b08a1f143bee4d59c719e5a96cf8c575901a128"
+commits = 1
+review = "review/phases/28.html"
+folders = ["notes/phase28"]
+receipts = ["notes/phase28/verification.md"]
+lean_modules = ["Base256Lambert", "PellOstrowskiOrbit", "ReciprocalPeriodicity"]
+results = ["GF-67", "GF-68", "GF-69", "GF-70", "GF-71", "GF-72", "GF-73", "GF-74", "GF-75"]
+
+[[phase]]
+key = "phase-29"
+kind = "phase"
+number = 29
+title = "Phase 29"
+headline = "Two simultaneous constraints on one binary orbit force the word 1111 with frequency at least α − 3ρ, though each constraint alone permits omitting it (kernel-verified)."
+start = 2026-11-29
+end = 2026-11-29
+first_commit = "80e547a019c3c69053479de7a61c5a765ab49b57"
+last_commit = "739bfe8b53acb517e794a97ea7816c524e1038a9"
+commits = 7
+review = "review/phases/29.html"
+folders = ["notes/phase29"]
+receipts = ["notes/phase29/verification.md"]
+lean_modules = ["ConstraintSynthesis", "ModularHyperbolaBijection"]
+results = ["GF-76", "GF-77", "GF-79", "GF-80", "GF-81", "GF-82", "GF-83"]
+
+[[phase]]
+key = "phase-30"
+kind = "phase"
+number = 30
+title = "Phase 30"
+headline = "Two coupled monotone binary readings of one real force limiting frequencies 1/5 for the word 100 and 2/5 for 1 under stated frequency conditions (Lean)."
+start = 2026-11-29
+end = 2026-11-29
+first_commit = "77165b0e1fb8405729aa681c55345ef6764f55c8"
+last_commit = "539f8242fe85725422b69633c07059d954cd72e9"
+commits = 21
+review = "review/phases/30.html"
+folders = ["notes/phase30"]
+receipts = ["notes/phase30/verification.md"]
+lean_modules = ["ConvergenceDynamics", "ConvergenceRuns", "CoupledInnovationCertificate"]
+results = ["GF-84", "GF-85", "GF-86", "GF-87", "GF-88", "GF-89", "GF-90", "GF-91", "GF-92", "GF-93", "GF-94"]
+
+[[phase]]
+key = "phase-31"
+kind = "phase"
+number = 31
+title = "Phase 31"
+headline = "In ordinary E(4) each binary transition has lower frequency at least 2⁻¹⁷, hence D⁺ ≤ 1 − 2⁻¹⁶ (paper proof with Lean implication), and the cap-two field tower extends to countably infinite transcendence degree."
+start = 2026-11-29
+end = 2026-11-29
+first_commit = "6b41047e66217eb4f4699ccdd20e548069814f9d"
+last_commit = "c913f8ee01e257fe90d4eb6a5f845759cfc1dcc1"
+commits = 25
+review = "review/phases/31.html"
+folders = ["notes/phase31"]
+receipts = ["notes/phase31/verification.md"]
+lean_modules = [
+  "CapTwoJointWeyl",
+  "GuardedTranslations",
+  "InnovationInformation",
+  "LambertTransitionWindows",
+  "TaylorInnovationTails",
+]
+results = [
+  "GF-95",
+  "GF-96",
+  "GF-97",
+  "GF-98",
+  "GF-99",
+  "GF-100",
+  "GF-101",
+  "GF-102",
+  "GF-103",
+  "GF-104",
+  "GF-105",
+  "GF-106",
+  "GF-107",
+  "GF-108",
+  "GF-109",
+]
+
+[[phase]]
+key = "phase-32"
+kind = "phase"
+number = 32
+title = "Phase 32"
+headline = "Ordinary E(4) has binary transition lower frequency at least 1/2000, giving D⁺ ≤ 0.999 on paper, and the factorial source for e has the same lower and finite-state dimensions as its actual digits."
+start = 2026-11-30
+end = 2026-11-30
+first_commit = "61db8310ce4c47f839d0add006f1b6c9ca4296a3"
+last_commit = "5ce554ab166535037ce9f6cfd50a2fd69d18381b"
+commits = 3
+review = "review/phases/32.html"
+folders = ["notes/phase32"]
+receipts = ["notes/phase32/verification.md"]
+lean_modules = []
+results = ["GF-110", "GF-111", "GF-112", "GF-113", "GF-114", "GF-115"]
+
+[[phase]]
+key = "phase-33"
+kind = "phase"
+number = 33
+title = "Phase 33"
+headline = "Every fixed word has positive lower frequency in ordinary E(2) and signed E₊(8), with D⁺(E(4);2) ≤ 0.9945, and the squarefree-index value E*(4) has a fixed binary one-frequency deficit (paper proofs)."
+start = 2026-11-30
+end = 2026-11-30
+first_commit = "fdc74bc09b888c9bb439b042e570c5d60657c5a9"
+last_commit = "8a24992de91233bd61a7badc9ec9b1374fbc6367"
+commits = 17
+tag = "research-phase33"
+review = "review/phases/33.html"
+folders = ["notes/phase33", "notes/consolidation-phase33"]
+receipts = ["notes/phase33/verification.md"]
+lean_modules = []
+results = [
+  "GF-116",
+  "GF-117",
+  "GF-118",
+  "GF-119",
+  "GF-120",
+  "GF-121",
+  "GF-122",
+  "GF-123",
+  "GF-124",
+  "GF-125",
+  "GF-126",
+  "GF-127",
+  "GF-128",
+  "GF-129",
+  "GF-130",
+]
+
+[[phase]]
+key = "phase-34"
+kind = "phase"
+number = 34
+title = "Phase 34"
+headline = "Ordinary, signed and odd-index Lambert values at every stretch 2ᵏ have positive lower frequency of every word in every power-of-two radix, with D⁺(E(4);2) < 0.94965 on paper."
+start = 2026-11-30
+end = 2026-11-30
+first_commit = "4f7f97dd76f500fd5e6097ba9705c9e8fa7fc031"
+last_commit = "29eb2f6c21a249be0c35cd488836c3590c12cff6"
+commits = 21
+review = "review/phases/34.html"
+folders = ["notes/phase34"]
+receipts = ["notes/phase34/verification.md"]
+lean_modules = ["MarkedListCapacity", "PositivePowerRadix"]
+results = [
+  "GF-131",
+  "GF-132",
+  "GF-133",
+  "GF-134",
+  "GF-135",
+  "GF-136",
+  "GF-137",
+  "GF-138",
+  "GF-139",
+  "GF-140",
+  "GF-141",
+  "GF-142",
+  "GF-143",
+  "GF-144",
+  "GF-145",
+  "GF-146",
+  "GF-147",
+  "GF-148",
+  "GF-149",
+  "GF-150",
+  "GF-151",
+  "GF-152",
+  "GF-153",
+  "GF-154",
+  "GF-155",
+  "GF-156",
+]
+
+[[phase]]
+key = "phase-35"
+kind = "phase"
+number = 35
+title = "Phase 35"
+headline = "Positive lower word frequencies transfer through rational-affine maps via finite certificates, and the cleared seventh-cyclotomic triple is simply nonnormal with lower and strong finite-state dimensions 1/3 and 7/9 (paper proof)."
+start = 2026-12-01
+end = 2026-12-01
+first_commit = "d4d98fdf1040dd25d857cc62f18632a1d25a6760"
+last_commit = "4f395ec6d521132d9c0a890c9ed2c083138691c0"
+commits = 17
+review = "review/phases/35.html"
+folders = ["notes/phase35"]
+receipts = ["notes/phase35/verification.md"]
+lean_modules = ["Phase35AffineCertificate", "Phase35Resonance"]
+results = [
+  "GF-157",
+  "GF-158",
+  "GF-159",
+  "GF-160",
+  "GF-161",
+  "GF-162",
+  "GF-163",
+  "GF-164",
+  "GF-165",
+  "GF-166",
+  "GF-167",
+  "GF-168",
+  "GF-169",
+  "GF-170",
+  "GF-171",
+  "GF-172",
+  "GF-173",
+  "GF-174",
+  "GF-175",
+]
+
+[[phase]]
+key = "phase-36"
+kind = "phase"
+number = 36
+title = "Phase 36"
+headline = "The signed Lambert values E₊(2ᵏ) are unconditionally simply nonnormal in base 2 for k ≥ 78 (Lean-supported paper proof), and the large-stretch limiting spectrum is dense in (0, 1)."
+start = 2026-12-01
+end = 2026-12-01
+first_commit = "ee56085a6828f3e1ac70e979a00883d2cd1a655e"
+last_commit = "f6359514be5f1463a670c40d8b5e9aef6cb6b4b1"
+commits = 28
+review = "review/phases/36.html"
+folders = ["notes/phase36"]
+receipts = ["notes/phase36/verification.md"]
+lean_modules = ["CarryClosure", "CyclotomicSpectra", "SignedLambertAsymmetry"]
+results = [
+  "GF-176",
+  "GF-177",
+  "GF-178",
+  "GF-179",
+  "GF-180",
+  "GF-181",
+  "GF-182",
+  "GF-183",
+  "GF-184",
+  "GF-185",
+  "GF-186",
+  "GF-187",
+]
+
+[[phase]]
+key = "phase-37"
+kind = "phase"
+number = 37
+title = "Phase 37"
+headline = "The threshold for simple nonnormality of signed Lambert values falls to k ≥ 20, with canonical-NAF block floors giving nonnormality in every base 2^ℓ for k ≥ 4, on Lean-supported paper proofs."
+start = 2026-12-01
+end = 2026-12-01
+first_commit = "2a17ac2f15172197afb94cae59b188500b245e35"
+last_commit = "153bdcd4ee22db301f94c971fbd0ec2c82960aed"
+commits = 22
+review = "review/phases/37.html"
+folders = ["notes/phase37"]
+receipts = ["notes/phase37/verification.md"]
+lean_modules = ["SignedBorrowClosure"]
+results = ["GF-188", "GF-189", "GF-190", "GF-191", "GF-192", "GF-193", "GF-194", "GF-195", "GF-196"]
+
+[[phase]]
+key = "phase-38"
+kind = "phase"
+number = 38
+title = "Phase 38"
+headline = "Simple-nonnormality thresholds for signed Lambert values fall to k ≥ 17, and ordinary Lambert discrepancy bounds improve (D⁺(E(4);2) ≤ 0.878996), alongside sharp dead-end barriers for representation methods."
+start = 2026-12-01
+end = 2026-12-01
+first_commit = "780f4fb05487f84bd34c38bc9842c607f9157f82"
+last_commit = "cc087900d9986dc21e50ecb559412203f852f2e5"
+commits = 29
+review = "review/phases/38.html"
+folders = ["notes/phase38"]
+receipts = ["notes/phase38/verification.md"]
+lean_modules = ["RepresentationSynthesis"]
+results = [
+  "GF-197",
+  "GF-198",
+  "GF-199",
+  "GF-200",
+  "GF-201",
+  "GF-202",
+  "GF-203",
+  "GF-204",
+  "GF-205",
+  "GF-206",
+  "GF-207",
+  "GF-208",
+  "GF-209",
+  "GF-210",
+  "GF-211",
+  "GF-212",
+  "GF-213",
+]
+
+[[phase]]
+key = "phase-39"
+kind = "phase"
+number = 39
+title = "Phase 39"
+headline = "The critical squarefree Lambert discrepancy bound improves to D⁺(E*(2);2) ≤ 1 − 1.918×10⁻⁵, and a five-term dyadic identity gives an odd-denominator rate 1/6 nat/bit for ln 2 (Lean-supported paper proofs)."
+start = 2026-12-01
+end = 2026-12-02
+first_commit = "62524d8c1722801aee841ab488ac64b5e93ea7f0"
+last_commit = "0ee96deb4ec0144598f97030cd741b937313a6bc"
+commits = 32
+review = "review/phases/39.html"
+folders = ["notes/phase39"]
+receipts = ["notes/phase39/verification.md"]
+lean_modules = ["FrontierEscape"]
+results = [
+  "GF-214",
+  "GF-215",
+  "GF-216",
+  "GF-217",
+  "GF-218",
+  "GF-219",
+  "GF-220",
+  "GF-221",
+  "GF-222",
+  "GF-223",
+  "GF-224",
+  "GF-225",
+  "GF-226",
+  "GF-227",
+]
+
+[[phase]]
+key = "phase-40"
+kind = "phase"
+number = 40
+title = "Phase 40"
+headline = "E₊(8) is simply nonnormal in base 16, completing ℓ ≥ 4, with D⁺(E*(2);2) ≤ 0.998423, a Dither Barrier showing moments alone cannot separate the carry mean from 1/2, and a partition bound MN ≤ 16N²."
+start = 2026-12-02
+end = 2026-12-02
+first_commit = "9ca1247bc2087d0c22e4133100c07e17d4d059a4"
+last_commit = "aaa7b25ed581e13e2cd44625282ae6cadf7dc5d8"
+commits = 32
+review = "review/phases/40.html"
+folders = ["notes/phase40"]
+receipts = ["notes/phase40/verification.md"]
+lean_modules = ["JointArithmeticFrontiers"]
+results = [
+  "GF-228",
+  "GF-229",
+  "GF-230",
+  "GF-231",
+  "GF-232",
+  "GF-233",
+  "GF-234",
+  "GF-235",
+  "GF-236",
+  "GF-237",
+  "GF-238",
+  "GF-239",
+  "GF-240",
+  "GF-241",
+  "GF-242",
+  "GF-243",
+  "GF-244",
+]
+
+[[phase]]
+key = "phase-41"
+kind = "phase"
+number = 41
+title = "Phase 41"
+headline = "Partition bounds improve to M_N ≤ N^(1+o(1)), a twelve-node dyadic identity for ln 2 reaches rate 1/10, and D⁺(E*(2);2) ≤ 0.996864, with the barrier results re-scoped after a rejected track."
+start = 2026-12-02
+end = 2026-12-02
+first_commit = "00f764897eaef5185b944621fa8a4efed9649efa"
+last_commit = "343979cae3cd25d5fc50e4895a34ef37505b59a2"
+commits = 34
+review = "review/phases/41.html"
+folders = ["notes/phase41"]
+receipts = ["notes/phase41/verification.md"]
+lean_modules = ["ArithmeticSynthesis"]
+results = [
+  "GF-245",
+  "GF-246",
+  "GF-247",
+  "GF-248",
+  "GF-249",
+  "GF-250",
+  "GF-251",
+  "GF-252",
+  "GF-253",
+  "GF-254",
+  "GF-255",
+  "GF-256",
+  "GF-257",
+  "GF-258",
+  "GF-259",
+  "GF-260",
+  "GF-261",
+  "GF-262",
+  "GF-263",
+]
+
+[[phase]]
+key = "phase-42"
+kind = "phase"
+number = 42
+title = "Phase 42"
+headline = "Subset-sum banks give partition bounds M_N ≪ N(log N)⁴(log log N)²⁰, a 24-node dyadic identity gives the first ln 2 denominator rate below 1/2, and D⁺(E*(2);2) ≤ 0.994447."
+start = 2026-12-02
+end = 2026-12-03
+first_commit = "eb33c1803a9f890a88fc9037f0f5de27de94f154"
+last_commit = "b25ee4f655c9362c70478028b3d3f03fd16108d6"
+commits = 50
+review = "review/phases/42.html"
+folders = ["notes/phase42"]
+receipts = ["notes/phase42/verification.md"]
+lean_modules = ["ArithmeticOptimization"]
+results = [
+  "GF-264",
+  "GF-265",
+  "GF-266",
+  "GF-267",
+  "GF-268",
+  "GF-269",
+  "GF-270",
+  "GF-271",
+  "GF-272",
+  "GF-273",
+  "GF-274",
+  "GF-275",
+  "GF-276",
+  "GF-277",
+  "GF-278",
+  "GF-279",
+  "GF-280",
+  "GF-281",
+]
+
+[[phase]]
+key = "phase-43"
+kind = "phase"
+number = 43
+title = "Phase 43"
+headline = "Local intrinsic digit statements for ln 2 and L(1,χ₋₃) via Legendre windows, with 97 certified transition shifts for ln 2 that would give D⁺ ≤ 1 − min(1/4, δ/2) conditional on a positive lower density δ."
+start = 2026-12-03
+end = 2026-12-03
+first_commit = "428e434afd86ebde95a0379ca32ba9d1f17b2fc1"
+last_commit = "9a22456fdad3d39dd9ec19500dc11494a24fa9d7"
+commits = 44
+review = "review/phases/43.html"
+folders = ["notes/phase43"]
+receipts = ["notes/phase43/verification.md"]
+lean_modules = ["IntrinsicDiscovery"]
+results = [
+  "GF-282",
+  "GF-283",
+  "GF-284",
+  "GF-285",
+  "GF-286",
+  "GF-287",
+  "GF-288",
+  "GF-289",
+  "GF-290",
+  "GF-291",
+  "GF-292",
+  "GF-293",
+  "GF-294",
+  "GF-295",
+  "GF-296",
+  "GF-297",
+  "GF-298",
+  "GF-299",
+  "GF-327",
+]
+
+[[phase]]
+key = "phase-44"
+kind = "phase"
+number = 44
+title = "Phase 44"
+headline = "Binary simple normality of ln 2 is equivalent to the corrected mean of rₙ − cₙ tending to 1/2 (Lean), with the missing cancellation mapped, plus exact laws for divisibility-chain Lambert numbers."
+start = 2026-12-03
+end = 2026-12-03
+first_commit = "04f4050203440ae4cf573df8e574a73cd7870e64"
+last_commit = "fe02fa5f5837fac2fb73bfb2631565d0c3b98145"
+commits = 36
+review = "review/phases/44.html"
+folders = ["notes/phase44"]
+receipts = [
+  "notes/phase44/dependency-aware-verification.md",
+  "notes/phase44/theta-extension-receipt.json",
+  "notes/phase44/verification.md",
+]
+lean_modules = ["ArithmeticBalance"]
+results = [
+  "GF-300",
+  "GF-301",
+  "GF-302",
+  "GF-303",
+  "GF-304",
+  "GF-305",
+  "GF-306",
+  "GF-307",
+  "GF-308",
+  "GF-309",
+  "GF-310",
+  "GF-311",
+  "GF-312",
+  "GF-313",
+  "GF-314",
+  "GF-315",
+  "GF-316",
+  "GF-317",
+  "GF-318",
+  "GF-319",
+  "GF-320",
+  "GF-321",
+  "GF-322",
+  "GF-323",
+  "GF-324",
+  "GF-325",
+  "GF-326",
+  "GF-328",
+  "GF-329",
+  "GF-330",
+  "GF-331",
+  "GF-332",
+  "GF-333",
+  "GF-334",
+  "GF-335",
+  "GF-336",
+  "GF-337",
+  "GF-338",
+  "GF-339",
+  "GF-340",
+  "GF-341",
+  "GF-342",
+  "GF-343",
+  "GF-344",
+  "GF-345",
+  "GF-346",
+]
+
+[[phase]]
+key = "phase-45"
+kind = "phase"
+number = 45
+title = "Phase 45"
+headline = "For binary ln 2 the exit carry recovers the sign of each marked run, leaving the cancellation for digit balance open, and Stoneham numbers get power-saving discrepancy and positive word frequencies in specified observation bases."
+start = 2026-12-04
+end = 2026-12-04
+first_commit = "cb88f6c5819f9db05421285bd97b2b4709a93f81"
+last_commit = "ea21382f7f3ed61f2ece213874ba5a7ee8687b8d"
+commits = 44
+review = "review/phases/45.html"
+folders = ["notes/phase45"]
+receipts = ["notes/phase45/verification.md"]
+lean_modules = ["DiscoveryIntegration"]
+results = [
+  "GF-347",
+  "GF-348",
+  "GF-349",
+  "GF-350",
+  "GF-351",
+  "GF-352",
+  "GF-353",
+  "GF-354",
+  "GF-355",
+  "GF-356",
+  "GF-357",
+  "GF-358",
+  "GF-359",
+  "GF-360",
+  "GF-361",
+  "GF-362",
+  "GF-363",
+  "GF-364",
+  "GF-365",
+  "GF-366",
+  "GF-367",
+  "GF-368",
+  "GF-369",
+  "GF-370",
+  "GF-371",
+  "GF-372",
+  "GF-373",
+  "GF-374",
+  "GF-375",
+  "GF-376",
+  "GF-377",
+  "GF-378",
+  "GF-379",
+  "GF-380",
+  "GF-381",
+  "GF-382",
+  "GF-383",
+  "GF-384",
+  "GF-385",
+  "GF-386",
+  "GF-387",
+  "GF-388",
+  "GF-389",
+  "GF-390",
+  "GF-391",
+  "GF-392",
+  "GF-393",
+  "GF-394",
+  "GF-395",
+  "GF-396",
+  "GF-397",
+  "GF-398",
+  "GF-399",
+  "GF-400",
+  "GF-401",
+]
+
+[[phase]]
+key = "phase-46"
+kind = "phase"
+number = 46
+title = "Phase 46"
+headline = "A theory of word occurrence from exact return predicates gives sharp counts for Euler's ternary cube and base-9 Euler product (paper proofs), and word laws for synchronous Stoneham windows."
+start = 2026-12-04
+end = 2026-12-04
+first_commit = "e8edd3af5343aea4d64a42fa4b1488ecc7d960f3"
+last_commit = "8842c2b25c97c1c841d6f6d3b1a3a407519e8e3a"
+commits = 40
+review = "review/phases/46.html"
+folders = ["notes/phase46"]
+receipts = ["notes/phase46/t0-hail-deployment-receipt.md", "notes/phase46/verification.md"]
+lean_modules = ["CrossRadixStoneham", "DigitRecurrenceConsolidation"]
+results = [
+  "GF-402",
+  "GF-403",
+  "GF-404",
+  "GF-405",
+  "GF-406",
+  "GF-407",
+  "GF-408",
+  "GF-409",
+  "GF-410",
+  "GF-411",
+  "GF-412",
+  "GF-413",
+  "GF-414",
+  "GF-415",
+  "GF-416",
+  "GF-417",
+  "GF-418",
+  "GF-419",
+  "GF-420",
+  "GF-421",
+  "GF-422",
+  "GF-423",
+  "GF-424",
+  "GF-425",
+  "GF-426",
+  "GF-427",
+  "GF-428",
+  "GF-429",
+  "GF-430",
+  "GF-431",
+  "GF-432",
+  "GF-433",
+  "GF-434",
+  "GF-435",
+  "GF-436",
+  "GF-437",
+  "GF-438",
+  "GF-439",
+  "GF-440",
+  "GF-441",
+]
+
+[[phase]]
+key = "phase-47"
+kind = "phase"
+number = 47
+title = "Phase 47"
+headline = "The first complete length-L binary word coverage of Euler's cubed product occurs between positions T_(2ᴸ−18) − 2 and T_(2ᴸ−10) − 2 (Lean-supported), with the half-logarithmic coverage law extended to every radix on paper."
+start = 2026-12-04
+end = 2026-12-04
+first_commit = "615eb555f9a1cb15025b0f1ab0032fdfec1d18e9"
+last_commit = "9a27be2f21655bb8157b86b296dc39dcd6a8f4ca"
+commits = 3
+review = "review/phases/47.html"
+folders = ["notes/phase47"]
+receipts = ["notes/phase47/verification.md"]
+lean_modules = ["EulerCubeCoverage"]
+results = ["GF-442", "GF-443", "GF-444", "GF-445", "GF-446", "GF-447", "GF-448", "GF-449"]
+
+[[phase]]
+key = "phase-48"
+kind = "phase"
+number = 48
+title = "Phase 48"
+headline = "The exact binary coverage threshold for every word length in Euler's cube is determined (Lean-supported paper proof), and Lean formalizes the Jacobi triple product, its cube and Euler's pentagonal identity."
+start = 2026-12-05
+end = 2026-12-05
+first_commit = "dc788a95b8b1d4e385f7627992a2f6fac0df8251"
+last_commit = "c7fb5f90ad43ece1266f7df5e93fadca1cc603a8"
+commits = 3
+review = "review/phases/48.html"
+folders = ["notes/phase48"]
+receipts = ["notes/phase48/verification.md"]
+lean_modules = ["JacobiTripleProduct", "LambertDivisibilitySpectrum"]
+results = ["GF-450", "GF-451", "GF-452", "GF-453", "GF-454"]
+
+[[phase]]
+key = "phase-49"
+kind = "phase"
+number = 49
+title = "Phase 49"
+headline = "In Lean, binary divisibility-chain Lambert sums are irrational with one-frequency converging to the formal spectrum, and a paper extension embeds a Cantor set in the pair-frequency fibre over one-frequency 10/17."
+start = 2026-12-05
+end = 2026-12-05
+first_commit = "768fd4005451dbdf67a0b19ede8afa4771b09244"
+last_commit = "59c262d092f4fcfe13cd2abd2507993c9add6a4b"
+commits = 3
+review = "review/phases/49.html"
+folders = ["notes/phase49"]
+receipts = ["notes/phase49/verification.md"]
+lean_modules = ["LambertActualDigits", "LambertPairSeparation"]
+results = ["GF-455", "GF-456", "GF-457", "GF-458", "GF-459", "GF-460"]
+
+[[phase]]
+key = "phase-50"
+kind = "phase"
+number = 50
+title = "Phase 50"
+headline = "For real quadratic irrationals with power-of-two leading coefficient, both binary digit counts exceed about √(2H)·√N in the liminf, using Ridout's theorem as an external input, via quadratic carry parity and convolution."
+start = 2026-12-05
+end = 2026-12-05
+first_commit = "5cb51ebd2c65cfbc3b42e1d530ef733de7b0dd23"
+last_commit = "1a50481a771ddf29de1c539fc4febe1aaed7a944"
+commits = 2
+review = "review/phases/50.html"
+folders = ["notes/phase50"]
+receipts = ["notes/phase50/verification.md"]
+lean_modules = ["ClassicalDigitBounds"]
+results = ["GF-461", "GF-462", "GF-463", "GF-464", "GF-465"]
+
+[[phase]]
+key = "phase-51"
+kind = "phase"
+number = 51
+title = "Phase 51"
+headline = "Coupling Fourier information of sum and difference distributions gives β₂ > 1.10369 on paper, hence binary digit counts of quadratic irrationals eventually above √2.1798·√N under Ridout, with analogous N^(1/D) bounds for cubic and quartic integers."
+start = 2026-12-05
+end = 2026-12-05
+first_commit = "f58de53443d0ef125399d02144fa8a2083f5c776"
+last_commit = "8b257de4eaae2111205008410a41394956066071"
+commits = 2
+review = "review/phases/51.html"
+folders = ["notes/phase51"]
+receipts = ["notes/phase51/verification.md"]
+lean_modules = ["GlobalArithmeticBounds"]
+results = ["GF-466", "GF-467", "GF-468", "GF-469", "GF-470", "GF-471", "GF-472", "GF-473"]
+
+[[phase]]
+key = "phase-52"
+kind = "phase"
+number = 52
+title = "Phase 52"
+headline = "Splitting low Fourier phases into sectors gives β₂ > 2297/2000, and Euler's classification of convergents gives the kernel-verified floor liminf 2ⁿ‖2ⁿe‖ ≥ 3/2, with deeper base-six Stoneham suffix control."
+start = 2026-12-05
+end = 2026-12-05
+first_commit = "e885d655c45d31c4917d8de5321843e909064471"
+last_commit = "fb72071421ae0f843a0f461b8b4a63b7a3ffc7c8"
+commits = 2
+review = "review/phases/52.html"
+folders = ["notes/phase52"]
+receipts = ["notes/phase52/verification.md"]
+lean_modules = ["ClassicalDigitObstructions"]
+results = ["GF-474", "GF-475", "GF-476", "GF-477", "GF-478", "GF-479", "GF-480", "GF-481"]
+
+[[phase]]
+key = "phase-53"
+kind = "phase"
+number = 53
+title = "Phase 53"
+headline = "The dyadic approximation floor for e rises to 73/2 on paper, and the pair discrepancy with separation 1/(b+1) has sharp universal upper bound b/(b+1) (Lean), with least moduli forcing prescribed digits in translates."
+start = 2026-12-06
+end = 2026-12-06
+first_commit = "32ce9883496669e1594c01d1efb2aee69c071e50"
+last_commit = "7e0812e972c416fdc47b9e98d7b6292c8d66d113"
+commits = 2
+review = "review/phases/53.html"
+folders = ["notes/phase53"]
+receipts = ["notes/phase53/verification.md"]
+lean_modules = ["ComplementaryRadixBounds"]
+results = ["GF-482", "GF-483", "GF-484", "GF-485", "GF-486", "GF-487"]
+
+[[phase]]
+key = "phase-54"
+kind = "phase"
+number = 54
+title = "Phase 54"
+headline = "A 406-row exact certificate gives β₂ > 117/100, so each binary digit count of √2 and φ has liminf above √(117/50)·√N under Ridout, and the dyadic floor for e reaches 287/2."
+start = 2026-12-06
+end = 2026-12-06
+first_commit = "963f0f3592bd89d76ec3077549c71da071d96572"
+last_commit = "9407400e45ae9e3b33778b608d69cd4a0f5775ef"
+commits = 2
+review = "review/phases/54.html"
+folders = ["notes/phase54"]
+receipts = ["notes/phase54/verification.md"]
+lean_modules = ["Phase54ArithmeticCertificates"]
+results = ["GF-488", "GF-489", "GF-490", "GF-491", "GF-492", "GF-493", "GF-513"]
+
+[[phase]]
+key = "phase-55"
+kind = "phase"
+number = 55
+title = "Phase 55"
+headline = "The dyadic approximation floor for e rises to 321/2, the additive-basis constant β₂ exceeds 585561/500000, and for π a displacement-versus-discrepancy inequality gives a squared-logarithm lower bound on 1 − D_N in base 16."
+start = 2026-12-07
+end = 2026-12-07
+first_commit = "6feb54b15bc84bd15a0b4faca36d0ae255abe6eb"
+last_commit = "12f22054afed354b832fb07b5944111a8ea523c9"
+commits = 2
+review = "review/phases/55.html"
+folders = ["notes/phase55"]
+receipts = ["notes/phase55/verification.md"]
+lean_modules = ["Phase55ClassicalRecurrence"]
+results = ["GF-494", "GF-495", "GF-496", "GF-497", "GF-498", "GF-499"]
+
+[[phase]]
+key = "phase-56"
+kind = "phase"
+number = 56
+title = "Phase 56"
+headline = "In Lean without external input, every additive 2-basis with k elements covering [0, n] has n + 1 < (10/23)(k² + 4k), so both binary digits of √2 and φ exceed √(23/10)·√N under Ridout."
+start = 2026-12-07
+end = 2026-12-07
+first_commit = "b7123b76723c036204ee905e2da5aa63d40df88f"
+last_commit = "4b81542ecccd4a93427e3f1e45fbecca6b431c0b"
+commits = 2
+review = "review/phases/56.html"
+folders = ["notes/phase56"]
+receipts = ["notes/phase56/verification.md"]
+lean_modules = ["Phase56ClassicalRecurrence", "Phase56Quadratic2320"]
+results = ["GF-500", "GF-501", "GF-502", "GF-503", "GF-504", "GF-505"]
+
+[[phase]]
+key = "phase-57"
+kind = "phase"
+number = 57
+title = "Phase 57"
+headline = "The binary overshoot extends to every monic or power-of-two-leading real quadratic, with a gain in every base 2ᵏ, and ternary carry laws force digits within a few places of √5 (63 Lean theorems)."
+start = 2026-12-08
+end = 2026-12-08
+first_commit = "bc6fae863988909e7295fdf04cbf49833ffeab71"
+last_commit = "cfe6a7ed4c0e967e710e0cd3be28db5c11006695"
+commits = 2
+review = "review/phases/57.html"
+folders = ["notes/phase57"]
+receipts = ["notes/phase57/verification.md"]
+lean_modules = ["Phase57QuadraticFamily", "Phase57TernaryCarry"]
+results = ["GF-506", "GF-507", "GF-508", "GF-509", "GF-510", "GF-511"]
+
+[[phase]]
+key = "phase-58"
+kind = "phase"
+number = 58
+title = "Phase 58"
+headline = "For the larger root of any monic irreducible quadratic in every base, the nonzero-digit count satisfies limsup A(N)/√N ≥ 2√(K_b⁺/π) in Lean, and the binary N^(1/10) overshoot is unconditional."
+start = 2026-12-10
+end = 2026-12-10
+first_commit = "530d2a864db055eeb0e6638b9ebf73c4c45c5ab2"
+last_commit = "2a5b64e0506d4ee2f386bba8f797b2d068c5f722"
+commits = 2
+review = "review/phases/58.html"
+folders = ["notes/phase58"]
+receipts = ["notes/phase58/verification.md"]
+lean_modules = ["Phase58AllRadixQuadratic", "Phase58SaturationEndpoint"]
+results = ["GF-512", "GF-514", "GF-515", "GF-516", "GF-517"]
+
+[[phase]]
+key = "phase-59"
+kind = "phase"
+number = 59
+title = "Phase 59"
+headline = "Non-monic quadratics get all-radix digit-count bounds with no external input, and conditional on a stated rational abc hypothesis the radicals of Padé approximation numerators for e are shown to have maximal size."
+start = 2026-12-11
+end = 2026-12-11
+first_commit = "3d2f23779f8f7aca95a7f16a57007949ee0d33fb"
+last_commit = "28da3c13618aadf70d8c002d9a2c02e8aaaef29e"
+commits = 2
+review = "review/phases/59.html"
+folders = ["notes/phase59"]
+receipts = ["notes/phase59/verification.md"]
+lean_modules = ["Phase59AbcRadicals", "Phase59NonMonicQuadratic"]
+results = ["GF-518", "GF-519", "GF-520", "GF-521", "GF-522", "GF-523"]
+
+[[phase]]
+key = "phase-60"
+kind = "phase"
+number = 60
+title = "Phase 60"
+headline = "For ln 2 and π in every base, N(1 − D_N)/(log N)² → +∞, deduced from explicit smooth-denominator hypotheses discharged only by two unrefereed external preprints."
+start = 2026-12-11
+end = 2026-12-11
+first_commit = "dc66de084ebdd7c1cdebc60345387cb59e72e637"
+last_commit = "ab69fc280a9b5e9d7c2568ce1df1f2ea49f21f43"
+commits = 2
+review = "review/phases/60.html"
+folders = ["notes/phase60"]
+receipts = ["notes/phase60/verification.md"]
+lean_modules = ["Phase60AllRadixDiscrepancy", "Phase60Bridges"]
+results = ["GF-524", "GF-525", "GF-526", "GF-527", "GF-528", "GF-529"]
+
+[[phase]]
+key = "phase-61"
+kind = "phase"
+number = 61
+title = "Phase 61"
+headline = "The squared-logarithm discrepancy rate cannot be improved from the smooth-denominator interface alone (Lean sharpness), and with no external input a multi-base law bounds discrepancy gaps over pairwise-coprime bases by 1/log λ_r."
+start = 2026-12-11
+end = 2026-12-11
+first_commit = "95cbfa28bb72677e3fb37f1d86e67ba8c9fcc27d"
+last_commit = "6663f54f8de77da456fd3286c0196fef18a9fc7b"
+commits = 2
+review = "review/phases/61.html"
+folders = ["notes/phase61"]
+receipts = ["notes/phase61/verification.md"]
+lean_modules = ["Phase61DiscrepancySharpness"]
+results = ["GF-530", "GF-531", "GF-532", "GF-533", "GF-534", "GF-535"]
+
+[[phase]]
+key = "phase-62"
+kind = "phase"
+number = 62
+title = "Phase 62"
+headline = "For all irrationals, the largest discrepancy gap over several bases has positive liminf exactly when the bases have gcd 1, and positive limsup exactly when two bases are multiplicatively independent (Lean, no external input)."
+start = 2026-12-12
+end = 2026-12-12
+first_commit = "063adf6c1a58aeb3a56ecfaf7587659876b9ebe2"
+last_commit = "03e83e6d96c58511c3ecadd76b2fac546b3adad3"
+commits = 2
+review = "review/phases/62.html"
+folders = ["notes/phase62"]
+receipts = ["notes/phase62/verification.md"]
+lean_modules = ["Phase62MultiBaseDiscrepancy", "Phase62MultiBaseLimsup"]
+results = ["GF-536", "GF-537", "GF-538", "GF-539", "GF-540", "GF-541"]
+
+[[phase]]
+key = "phase-63"
+kind = "phase"
+number = 63
+title = "Phase 63"
+headline = "Binary ones of √2, φ and irrational dyadic quadratics exceed √(8n/π) + n^(1/4)/44 infinitely often (Lean), improving the exponent 1/10 to 1/4, plus Euler floor bounds in several bases."
+start = 2026-12-12
+end = 2026-12-12
+first_commit = "3ef63df1c2e714008f691ea68b018ff0b98fb826"
+last_commit = "b69a86901cb94ae6dc11b46f1ab2ee475aebe85c"
+commits = 2
+review = "review/phases/63.html"
+folders = ["notes/phase63"]
+receipts = ["notes/phase63/verification.md"]
+lean_modules = ["Phase63DoublingWindowDiscrepancy", "Phase63QuadraticOvershoot"]
+results = ["GF-542", "GF-543", "GF-544", "GF-545", "GF-546"]
+
+[[phase]]
+key = "phase-64"
+kind = "phase"
+number = 64
+title = "Phase 64"
+headline = "For decimal e, 9·10ⁿ‖9·10ⁿe‖ exceeds 257/2 − ε eventually and decimal digits on [n+1, 2n] are not all equal, with the abc-dependent Phase 59 theorems discharged through an unrefereed external Lean release."
+start = 2026-12-12
+end = 2026-12-12
+first_commit = "eb07a77d9d351fa429bb405b2683a735d290884e"
+last_commit = "250deacac3e2a771e6ea40e00ef4a8fb92737f57"
+commits = 3
+review = "review/phases/64.html"
+folders = ["notes/phase64"]
+receipts = ["notes/phase64/verification.md"]
+lean_modules = ["Phase64DecimalEuler", "Phase64MonicQuadraticAndWindows", "Phase64ParityThreshold"]
+results = ["GF-547", "GF-548", "GF-549", "GF-550", "GF-551", "GF-552", "GF-553", "GF-554", "GF-555"]
+
+[[phase]]
+key = "phase-65"
+kind = "phase"
+number = 65
+title = "Phase 65"
+headline = "For every n ≥ 2 the decimal digits of e differ at some index strictly between n and 2n, proved with Padé estimates and finite enclosures."
+start = 2026-12-13
+end = 2026-12-13
+first_commit = "3d6cdd17fec4052534dc342a7fe4e061d44367da"
+last_commit = "5a7a92ca5f713123fd7196a62b4ff2a7c9c1a0cd"
+commits = 2
+review = "review/phases/65.html"
+folders = ["notes/phase65"]
+receipts = ["notes/phase65/verification.md"]
+lean_modules = [
+  "Phase65DecimalEulerEffective",
+  "Phase65EulerVariableLags",
+  "Phase65HigherDegreeCarry",
+  "Phase65JointDigits",
+  "Phase65SharpParity",
+]
+results = ["GF-556", "GF-557", "GF-558", "GF-559", "GF-560", "GF-561", "GF-562", "GF-563", "GF-564"]
+
+[[phase]]
+key = "phase-66"
+kind = "phase"
+number = 66
+title = "Phase 66"
+headline = "For e in any integer base, all overlapping length-n windows within the first 2n + h(n) digits are distinct on a density-one set of lengths, with logarithm-squared many exceptions at h = 0 (Lean)."
+start = 2026-12-14
+end = 2026-12-14
+first_commit = "8a5e4b6d5daa773e3f304a7d57614e032e8cad55"
+last_commit = "8a5e4b6d5daa773e3f304a7d57614e032e8cad55"
+commits = 1
+review = "review/phases/66.html"
+folders = ["reviews/phase66"]
+receipts = ["reviews/phase66/Verification.md"]
+lean_modules = []
+results = []
+
+[[phase]]
+key = "phase-67"
+kind = "phase"
+number = 67
+title = "Phase 67"
+headline = "For a word, liminf r(n)/n ≥ 2 is equivalent to density-one avoidance of repeated windows through 2n + h(n); applied to e this yields a kernel-verified upper density bound on lengths with early repeats."
+start = 2026-12-13
+end = 2026-12-13
+first_commit = "cf0518968661cce579c2099689fb2188149928b0"
+last_commit = "2637db3b8255e4ab45e32ef093d5310ae35d345d"
+commits = 2
+review = "review/phases/67.html"
+folders = ["reviews/phase67"]
+receipts = ["reviews/phase67/Verification.md"]
+lean_modules = []
+results = []
+
+[[phase]]
+key = "phase-68"
+kind = "phase"
+number = 68
+title = "Phase 68"
+headline = "For the golden ratio, the number of ternary digit changes in the first N places is at least of order N^(1/6) (Lean change bound), via a mod-5 Frobenius reduction lifted modulo 25."
+start = 2026-12-14
+end = 2026-12-14
+first_commit = "8a5e4b6d5daa773e3f304a7d57614e032e8cad55"
+last_commit = "8a5e4b6d5daa773e3f304a7d57614e032e8cad55"
+commits = 1
+review = "review/phases/68.html"
+folders = ["reviews/phase68"]
+receipts = ["reviews/phase68/Verification.md"]
+lean_modules = []
+results = []
+
+[[phase]]
+key = "phase-69"
+kind = "phase"
+number = 69
+title = "Phase 69"
+headline = "For √2 and φ, a combined ternary count of equal pairs and rarest digit grows at least like ∛4·N^(1/3) on paper, and an external input shows the Erdős–Borwein constant is neither simply nor fully binary normal."
+start = 2026-12-14
+end = 2026-12-14
+first_commit = "ead2d437b154694fd5175a939da48705ac0ab0de"
+last_commit = "0c6abee83870e658fc60c7cef21d32784f375471"
+commits = 9
+review = "review/phases/69.html"
+folders = ["notes/phase69", "reviews/phase69"]
+receipts = [
+  "notes/phase69/Verification-families.md",
+  "notes/phase69/Verification-update.md",
+  "notes/phase69/Verification.md",
+  "reviews/phase69/Verification.md",
+]
+lean_modules = []
+results = ["CC-51", "CC-52", "CC-53", "CC-54", "CC-55", "CC-56", "CC-57", "CC-58", "GF-565", "GF-566"]
+
+[[phase.track]]
+name = "Recurrence"
+notes = ["reviews/phase69/Windows/README.md", "reviews/phase69/Euler/README.md"]
+receipt = "reviews/phase69/Verification.md"
+
+[[phase.track]]
+name = "Lambert"
+notes = [
+  "notes/phase69/README.md",
+  "notes/phase69/entropy/Separation.md",
+  "notes/phase69/Families.md",
+  "notes/phase69/Fourth.md",
+]
+receipt = "notes/phase69/Verification-families.md"
+
+[[phase]]
+key = "phase-70"
+kind = "phase"
+number = 70
+title = "Phase 70"
+headline = "Lean gives square-root lower bounds on middle trits and neighbouring equal pairs for ternary expansions of quadratic integers, and on Lambert series binary discrepancy and entropy are strictly ordered across five coefficient families."
+start = 2026-12-14
+end = 2026-12-14
+first_commit = "66980310579a786deb195dc14b3346bfa084edac"
+last_commit = "ae978e4b27d84ba2144db9ec2996e62442f44ed5"
+commits = 4
+review = "review/phases/70.html"
+folders = ["notes/phase70", "reviews/phase70"]
+receipts = ["notes/phase70/Verification.md", "reviews/phase70/Verification.md"]
+lean_modules = ["Phase70Cosine", "Phase70Odd", "Phase70Pairs"]
+results = ["CC-59", "CC-60", "CC-61", "CC-62", "GF-567", "GF-568", "GF-569", "GF-570"]
+
+[[phase.track]]
+name = "Recurrence"
+notes = ["notes/phase70/README.md", "notes/phase70/Quadratic.md"]
+receipt = "reviews/phase70/Verification.md"
+
+[[phase.track]]
+name = "Lambert"
+notes = ["notes/phase70/Laws.md", "notes/phase70/Shifts.md", "notes/phase70/Parity.md"]
+receipt = "notes/phase70/Verification.md"
+
+[[phase]]
+key = "phase-71"
+kind = "phase"
+number = 71
+title = "Phase 71"
+headline = "A kernel-verified formula reads the ternary digit of 2√2 from Pell numbers, and for e the paired counts C₁(z;N) + C₁(2z;N) exceed log₂ N on paper, with Lambert Fourier-smoothing tools added."
+start = 2026-12-14
+end = 2026-12-14
+first_commit = "a5beaed7ffca9bef0c75d59275cfb8c2d4223983"
+last_commit = "016bb4332cf3ab9c1659e6d2b0322f9df54374a1"
+commits = 4
+review = "review/phases/71.html"
+folders = ["notes/phase71", "reviews/phase71"]
+receipts = ["notes/phase71/Verification.md", "reviews/phase71/Verification.md"]
+lean_modules = ["Phase71Averages", "Phase71Blocks", "Phase71Pell"]
+results = ["CC-63", "CC-64", "CC-65", "CC-66", "GF-571", "GF-572", "GF-573", "GF-574", "GF-575"]
+
+[[phase.track]]
+name = "Pell"
+notes = [
+  "notes/phase71/Pell/README.md",
+  "notes/phase71/Blocks.md",
+  "notes/phase71/Projection.md",
+  "notes/phase71/Euler/README.md",
+]
+receipt = "reviews/phase71/Verification.md"
+
+[[phase.track]]
+name = "Lambert"
+notes = ["notes/phase71/Rates.md", "notes/phase71/Words.md"]
+receipt = "notes/phase71/Verification.md"
+
+[[phase]]
+key = "phase-72"
+kind = "phase"
+number = 72
+title = "Phase 72"
+headline = "Lean extends the Pell floor reader to every cut on rows ℓ ≥ 2 with harmonic sufficient tests for recurrence of ternary digits of 2√2, whose hypotheses remain open."
+start = 2026-12-15
+end = 2026-12-15
+first_commit = "1bf5debc7417d8323710da5af34eaaf41d1be9e5"
+last_commit = "f3c918df551a53ad221ca4aa9fee6b76b19eb032"
+commits = 5
+review = "review/phases/72.html"
+folders = ["notes/phase72", "reviews/phase72"]
+receipts = ["reviews/phase72/Verification.md"]
+lean_modules = ["Phase72Mixture", "Phase72Parity", "Phase72Sine"]
+results = ["CC-67", "CC-68", "GF-576", "GF-577", "GF-578", "GF-579"]
+
+[[phase]]
+key = "phase-73"
+kind = "phase"
+number = 73
+title = "Phase 73"
+headline = "For any real x with x² = ax + b, the count of good ternary three-digit windows is at least √N asymptotically (kernel-verified), alongside a trigonometric inequality bounding it via a finite certificate."
+review = "review/phases/73.html"
+folders = ["notes/phase73"]
+receipts = []
+lean_modules = [
+  "Phase73Cells",
+  "Phase73Finite",
+  "Phase73Graph",
+  "Phase73Recurrence",
+  "Phase73Results",
+  "Phase73Sharp",
+  "Phase73Transfer",
+]
+results = ["GF-580", "GF-581"]
+
+[[phase]]
+key = "phase-74"
+kind = "phase"
+number = 74
+title = "Phase 74"
+headline = "Exact arithmetic on odd Pell rows shows that disagreeing floor parities at two cuts force a middle trit of 2√2 (kernel-verified); recurrence needs arbitrarily late negative-sign rows, which remain open."
+review = "review/phases/74.html"
+folders = ["notes/phase74"]
+receipts = []
+lean_modules = ["Phase74Allocation", "Phase74Bessel", "Phase74Blind", "Phase74Grid", "Phase74Pair"]
+results = ["LS-11", "CC-69", "GF-582", "GF-583", "GF-584"]
+
+[[phase]]
+key = "phase-75"
+kind = "phase"
+number = 75
+title = "Phase 75"
+headline = "There is a sparse set D of odd indices with x − Σ_{m∈D} 2/(m3ᵐ) normal in every base divisible by 3 for each listed x (kernel-verified existence, noncomputable), and a matching sparsity lower bound on paper."
+review = "review/phases/75.html"
+folders = ["notes/phase75"]
+receipts = []
+lean_modules = [
+  "Phase75Bridge",
+  "Phase75Cancel",
+  "Phase75Diagonal",
+  "Phase75Gram",
+  "Phase75Normal",
+  "Phase75Product",
+]
+results = ["LS-12", "LS-13", "LS-14", "GF-585"]
+
+[[phase]]
+key = "phase-76"
+kind = "phase"
+number = 76
+title = "Phase 76"
+headline = "The odd-indexed terms of the log 2 series can be partitioned so that every nonempty proper union of classes gives a normal number in every base divisible by 3, as a kernel-verified existence statement."
+review = "review/phases/76.html"
+folders = ["notes/phase76"]
+receipts = []
+lean_modules = [
+  "Phase76Adversary",
+  "Phase76Avoid",
+  "Phase76Partition",
+  "Phase76Pool",
+  "Phase76Thin",
+  "Phase76Union",
+  "Phase76UnionForms",
+]
+results = ["LS-15", "LS-16", "LS-17", "LS-18", "CC-70"]
+
+[[phase]]
+key = "phase-77"
+kind = "phase"
+number = 77
+title = "Phase 77"
+headline = "Exact ternary switch identities hold for every real: recurrence of both outer trits is equivalent to nonzero winding on late polygons of cuts (kernel-verified), and a six-bin test yields recurrence for log 2 under stated conditions."
+tag = "research-phase77"
+review = "review/phases/77.html"
+folders = ["notes/phase77", "reviews/phase77"]
+receipts = ["reviews/phase77/Verification.md"]
+lean_modules = ["Phase77Exchange", "Phase77Original", "Phase77Repair", "Phase77Score", "Phase77Tag"]
+results = ["LS-19", "LS-20", "GF-586", "GF-587"]
+
+[[phase]]
+key = "after-phase-77"
+kind = "interval"
+number = 77
+title = "After Phase 77 · Consolidation and proof index"
+headline = "The interval after Phase 77 integrated the Lean modules of Phases 73–77, registered the twenty results, and added an offline proof index with bounded proof search, with no benchmark status changed."
+start = 2026-12-16
+end = 2026-12-16
+first_commit = "480efeef5f0245f7e87590a4a9b4e9111715f04e"
+last_commit = "48c368852ae5cb5ae2f9336eab583d2d94b0880f"
+commits = 26
+review = "review/phases/77-after.html"
+folders = []
+receipts = []
+lean_modules = []
+results = []

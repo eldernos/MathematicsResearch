@@ -8,6 +8,8 @@
 id = "AC-01"
 title = "Normality from rational orbit models on most blocks"
 topic = "certificates"
+group = "certificates"
+quantifiers = ["limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -46,6 +48,8 @@ related = ["AC-04", "AC-10"]
 id = "AC-02"
 title = "Partial coverage bounds the discrepancy"
 topic = "coverage"
+group = "certificates"
+quantifiers = ["every-prefix"]
 principal = true
 status = "lean"
 statement = '''
@@ -78,6 +82,8 @@ related = ["AC-07", "CC-04"]
 id = "AC-03"
 title = "Rigidity of overlapping smooth rational models"
 topic = "coverage"
+group = "certificates"
+quantifiers = []
 principal = true
 status = "lean"
 statement = '''
@@ -104,6 +110,8 @@ related = ["AC-01", "AC-04"]
 id = "AC-04"
 title = "Cancellation in short radix orbits with smooth denominators"
 topic = "certificates"
+group = "certificates"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 Let *b*, *c* ≥ 2 be coprime integers and let *d* ≥ 0. For every η > 0 there is an integer *M* such that for every rational *y* and every integer *T* ≥ 0, if the reduced denominator *q* of *y* satisfies *q* ≥ *M*, *q* divides a power of *c*, and *q* ≤ *Tᵈ*, then
@@ -123,6 +131,8 @@ related = ["AC-01", "AC-03"]
 id = "AC-05"
 title = "Exact rational discrepancy certificates for prime-restricted logarithmic series"
 topic = "certificates"
+group = "certificates"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2 and *s* ≥ 1, let *P* be a finite set of primes, and let
@@ -156,12 +166,14 @@ proof = [
   "notes/results.md#quantitative-discrepancy-on-finite-prime-supports",
 ]
 computation = ["scripts/localized_certificate.py"]
-related = ["AC-04", "AC-06"]
+related = ["AC-04"]
 
 [[result]]
 id = "AC-06"
 title = "Charging only simultaneous failures of several prime tests"
 topic = "certificates"
+group = "certificates"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 In the setting of AC-05, let *J* be a nonempty set of primes of *P* none of which divides *b*, each with its own precision. Write *B*ₚ for the set of positions *n* whose cell coordinate fails the test for *p*. If for every ε > 0 and all sufficiently large *N* the number of *n* < *N* lying in every *B*ₚ, *p* ∈ *J*, is at most (*D* + ε)*N*, then *D*∞(*X*) ≤ *D*.
@@ -184,12 +196,14 @@ proof = [
   "notes/overlapping-certificates.md#binary-logarithmic-support-2-5-13",
 ]
 computation = ["scripts/overlap_certificate.py", "scripts/test_overlap.py"]
-related = ["AC-05"]
+improves = ["AC-05"]
 
 [[result]]
 id = "AC-07"
 title = "Discrepancy bounds from certified paths between prefix endpoints"
 topic = "coverage"
+group = "certificates"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2, *x* real and *N* > 0. For an interval [α, β) ⊆ [0, 1] let *S*(*v*) be the number of *n* < *v* with α ≤ {*bⁿx*} < β, minus *v*(β − α). Suppose that for every such interval there are integers 0 = *v*₀, *v*₁, …, *v*ₘ = *N* and costs *c*₀, …, *c*ₘ₋₁ with |*S*(*v*ᵢ₊₁) − *S*(*v*ᵢ)| ≤ *c*ᵢ and *c*₀ + ⋯ + *c*ₘ₋₁ ≤ *DN*. Then *D*<sub>*N*</sub>(*x*) ≤ *D*.
@@ -211,6 +225,8 @@ related = ["AC-02"]
 id = "AC-08"
 title = "Square-root bound for incomplete orbits of 2 modulo powers of 3"
 topic = "certificates"
+group = "certificates"
+quantifiers = ["every-prefix"]
 status = "lean"
 statement = '''
 Let *k* ≥ 2, let *A* be an integer not divisible by 3, and let *u*, *N* ≥ 0. Then
@@ -236,6 +252,8 @@ related = ["AC-04", "CR-06"]
 id = "AC-09"
 title = "Concentration near finitely many residues forces nonnormality"
 topic = "counterexamples"
+group = "certificates"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2, let *x* be real and let *C* be a finite set of real numbers. Suppose there is η > 0 such that for every ε > 0 there are infinitely many *N* for which at least η*N* of the integers 0 ≤ *n* < *N* satisfy |*bⁿx* − *t* − *z*| < ε for some *t* ∈ *C* and some integer *z*. Then *x* is not normal in base *b*.
@@ -260,6 +278,8 @@ related = ["CR-01", "DS-06"]
 id = "AC-10"
 title = "Accurate polynomial-denominator models are rare on a fixed schedule"
 topic = "counterexamples"
+group = "computability-barriers"
+quantifiers = ["almost-every"]
 status = "lean+paper"
 statement = '''
 Fix *b* ≥ 2, *d* ≥ 0, *B* ≥ 2 and *L* ≥ 2, and consider the blocks of length *T* = *Bᵏ* at the starts used in AC-01. For Lebesgue-almost every *x* in [0, 1), only finitely many of these blocks admit a rational *y* with denominator at most *Tᵈ* and, with ‖·‖ the distance to the nearest integer,
@@ -280,6 +300,8 @@ related = ["AC-01"]
 id = "AC-11"
 title = "Method-obstruction taxonomy, computable undecidability on digit-oracle codes and Rosser independence"
 topic = "counterexamples"
+group = "computability-barriers"
+quantifiers = []
 status = "lean+paper"
 statement = '''
 Eight classes of existing normality-proof methods (fixed-support smooth models, overlapping models, nearby Taylor cutoffs, balanced algebraic trace sources, single-prime/single-band statistics, higher-rank density and fixed-width projections, complex product endpoints, and irrationality-exponent run bounds) each admit explicit obstructions and paired witnesses separating *D* = 0 from *D* = 1.

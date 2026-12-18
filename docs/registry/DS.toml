@@ -9,6 +9,8 @@
 id = "DS-01"
 title = "Exact discrepancy of signed Stoneham expansions"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 principal = true
 status = "lean"
 statement = '''
@@ -38,12 +40,14 @@ lean = [
   "NormalityChecker.SignedPhases.zeroDensity_boundary_recurrence",
 ]
 proof = ["notes/signed-shell-discrepancy.md"]
-related = ["DS-02", "DS-03", "DS-04", "DS-06"]
+related = ["DS-04"]
 
 [[result]]
 id = "DS-02"
 title = "Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 principal = true
 status = "lean"
 statement = '''
@@ -69,13 +73,16 @@ lean = [
   "NormalityChecker.SignedPhases.binary_three_periods",
 ]
 proof = ["notes/signed-shell-discrepancy.md#periodic-phases-and-cutoffs-within-shells"]
-related = ["DS-01", "DS-03"]
+specializes = ["DS-01"]
+related = ["DS-03"]
 figures = ["translated-discrepancy"]
 
 [[result]]
 id = "DS-03"
 title = "Rational translation multiplies the discrepancy by that of the rational orbit"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 principal = true
 status = "lean"
 statement = '''
@@ -108,6 +115,7 @@ proof = [
   "notes/translated-shells.md",
   "notes/translated-shells.md#periodic-examples-and-small-positive-discrepancies",
 ]
+depends_on = ["DS-01"]
 related = ["DS-02", "DS-08", "DS-10"]
 figures = ["translated-discrepancy"]
 
@@ -115,6 +123,8 @@ figures = ["translated-discrepancy"]
 id = "DS-04"
 title = "The attainable discrepancies are the values of suffix-maximal binary words"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 principal = true
 status = "lean"
 statement = '''
@@ -144,12 +154,14 @@ proof = [
   "notes/attainable-shell-histories.md",
   "notes/signed-shell-discrepancy.md#which-values-occur",
 ]
-related = ["DS-01", "DS-05", "DS-11"]
+related = ["DS-01", "DS-11"]
 
 [[result]]
 id = "DS-05"
 title = "Compactness, a gap above zero and periodic approximation in the spectrum"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = []
 status = "lean"
 statement = '''
 Let *p* ≥ 2 and let *S*ₚ be the set of values *V*ₚ(*s*) of suffix-maximal binary words (DS-04). Then
@@ -171,12 +183,14 @@ lean = [
   "NormalityChecker.SignedPhases.periodicHistoryPattern_error",
 ]
 proof = ["notes/attainable-shell-histories.md#periodic-approximation-and-isolated-points"]
-related = ["DS-04", "DS-11"]
+depends_on = ["DS-04"]
 
 [[result]]
 id = "DS-06"
 title = "A signed expansion is normal exactly when its phases are eventually nonzero"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 In the setting of DS-01, the number *X* is normal in base *b* if and only if *c*ⱼ ≠ 0 for all sufficiently large *j*.
@@ -186,12 +200,14 @@ This is the qualitative form of DS-01: each zero shell occupies a fixed proporti
 '''
 lean = ["NormalityChecker.SignedPhases.normal_iff_eventually_nonzero"]
 proof = ["notes/signed-shell-discrepancy.md"]
-related = ["DS-01"]
+specializes = ["DS-01"]
 
 [[result]]
 id = "DS-07"
 title = "Irrationality criterion and transcendence of signed expansions"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = []
 status = "lean+paper"
 statement = '''
 In the setting of DS-01, the number *X* is irrational if and only if *c*ⱼ ≠ 0 for infinitely many *j*. In that case *X* is transcendental.
@@ -208,6 +224,8 @@ related = ["DS-01", "DS-04"]
 id = "DS-08"
 title = "Rational translations give arbitrarily small positive discrepancy"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2 and let *t* ≥ 2 be an integer coprime to *b*. The limiting discrepancies *D*(*t*⁻ᵏ) of the rational orbits {*bⁿ t*⁻ᵏ} are positive and tend to 0 as *k* → ∞. Consequently, in the setting of DS-01, if *D*∞(*X*) > 0 then for every ε > 0 and all sufficiently large *k*,
@@ -238,6 +256,8 @@ related = ["DS-03"]
 id = "DS-09"
 title = "Changing the shell schedule: equal zero patterns with discrepancies 9/13 and 12/13"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let *b* = 2 and *p* = 3. For the phases repeating 0, 1, 3 (starting at *c*₀) the jump at every index 3*k* + 2 vanishes, and for the phases repeating 0, 0, 1 the jump at every index 3*k* + 1 vanishes. Their limiting discrepancies are 9/13 and 12/13 respectively.
@@ -253,6 +273,8 @@ related = ["DS-01", "DS-02"]
 id = "DS-10"
 title = "Division by an integer can change the discrepancy factor"
 topic = "counterexamples"
+group = "signed-resonance"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let *b* = 2, *p* = 3, let *Y* be the expansion of DS-01 with phases repeating 1, 0, and put *X* = 9*Y* + 3/8. Then *D*∞(*X*) = 3/4 and *D*∞(*X*/9) = 1/2.
@@ -268,6 +290,8 @@ related = ["DS-03"]
 id = "DS-11"
 title = "Hausdorff dimension of the discrepancy spectrum"
 topic = "discrepancy"
+group = "signed-resonance"
+quantifiers = []
 status = "paper"
 statement = '''
 For every integer *p* ≥ 2 the set *S*ₚ of DS-05 has Hausdorff dimension log 2 / log *p*, and its Hausdorff measure in that dimension is zero. In particular *S*₂ has dimension 1 and Lebesgue measure zero, and every *S*ₚ is closed and nowhere dense. For fixed rational *r* the translated spectrum is *D*(*r*) · *S*ₚ. The union of the translated spectra over all rational *r* has dimension log 2 / log *p*, zero Hausdorff measure in that dimension, and closure [0, 1].
@@ -279,4 +303,5 @@ proof = [
   "notes/attainable-shell-histories.md#hausdorff-dimension-and-measure-paper-proof",
   "notes/attainable-shell-histories.md#rational-translations-paper-deductions",
 ]
-related = ["DS-04", "DS-05"]
+depends_on = ["DS-05"]
+related = ["DS-04"]

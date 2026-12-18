@@ -24,6 +24,8 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 | `id` | yes | Identifier such as `ST-01`. The prefix fixes the family. SY, OP and GF record research preceding a manuscript release. |
 | `title` | yes | A short name of the result, readable without notation. |
 | `topic` | yes | One of the topic keys listed below. |
+| `group` | yes | Key of the subject group in `docs/data/groups.toml`. See [Subject groups](#subject-groups). |
+| `quantifiers` | yes | Shape of the conclusion, from the tags under [Quantifier tags](#quantifier-tags), in that order; `[]` when none applies. |
 | `principal` | no | `true` for results featured in the README. |
 | `status` | yes | `lean`, `lean+paper`, `paper`, `computation`, `pending` or `withdrawn`. |
 | `statement` | yes | Precise statement in GitHub Markdown. Italic variables, Unicode relations and fenced `math` blocks with elementary TeX only. |
@@ -34,8 +36,45 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 | `input_sources` | if any | Keys from `docs/data/external-inputs.toml` for the sources named in `inputs`. Required when `inputs` mentions arXiv, a preprint, Hexagon, alphaXiv or an unrefereed or unpublished source; `[]` records that such a mention is not an input (for example a priority comparison). See [External sources](#external-sources). |
 | `computation` | if any | Scripts or Lean evaluations that perform a finite computation. |
 | `supersedes` | no | Declarations or identifiers of weaker earlier results that this one implies. |
-| `related` | no | Other identifiers. |
+| `improves` | no | Identifiers of results this one strengthens, sharpens or extends on the same question. |
+| `specializes` | no | Identifiers of results of which this one is a special case or immediate corollary. |
+| `formalizes` | no | Identifiers of results whose statement or core this one's Lean declarations formalize. |
+| `depends_on` | no | Identifiers of results this one's proof uses. |
+| `related` | no | Other identifiers, connected in some other way. |
 | `figures` | no | Figure slugs from `assets/figures/figures.json`. |
+
+### Subject groups
+
+`docs/data/groups.toml` lists the 25 subject groups of the [running review](../../review/Review.html) with a
+permanent `key`, a reading-order `number`, a `title` and a one-paragraph `summary`. Every result has one `group`,
+chosen by what it is about (the numbers or the mechanism), not by its family prefix or phase. The group is a
+reading aid and changes no statement. `docs/groups.md` lists every result under its group.
+
+### Quantifier tags
+
+`quantifiers` records the shape of what a statement asserts about the position index *N*, so that search can
+filter on it. It tags the conclusion, not the hypotheses; for an equivalence it tags the properties related.
+
+| Tag | Meaning |
+| --- | --- |
+| `every-prefix` | for every *N*, uniformly in *N* |
+| `eventually` | for all large *N*, including upper bounds on lim sup and lower bounds on lim inf, and limits equal to a value |
+| `infinitely-often` | for infinitely many *N*, including lower bounds on lim sup, upper bounds on lim inf and recurrence |
+| `density-one` | on a set of indices of density one, or a density of a set of indices |
+| `moving-window` | in windows such as (*n*, 2*n*) or [*N*, *N* + *H*) |
+| `limit-law` | a limiting frequency, distribution or measure: normality, exact frequencies, joint uniformity |
+| `almost-every` | for almost every real number or parameter |
+| `finite-range` | only finitely many *N*, digits or cases |
+
+### Typed relations
+
+A pair of results has at most one typed relation, stored on the result that carries the field, and a typed pair
+is not also listed under `related`. `improves`, `specializes` and `depends_on` contain no cycle. The result index
+and the site show each relation on both results, with the inverse labels *Improved by*, *Has special case*,
+*Formalized by* and *Used by*. A relation records how statements connect; it never supplies a proof premise, and
+`supersedes` keeps its own meaning (weaker results this one implies). The relations and the groups were assigned in
+December 2026 by reading every statement; a typed relation was used only where the statements, scope, inputs or
+`supersedes` make it evident, and everything else stayed under `related`.
 
 ### Status values
 
@@ -81,6 +120,28 @@ the source. The evidence label does not change, because it describes the reposit
 `python3 scripts/check_external_inputs.py --online` reports arXiv journal references, DOIs, new versions and
 withdrawals for the unpublished sources. It changes nothing; the register is updated after the publication is
 identified, and the next `portal.py build` removes the marks.
+
+## Phases
+
+`docs/data/phases.toml` is the research chronology: one `[[phase]]` per checkpoint, phase and unnumbered interval,
+in order. `python3 scripts/portal.py check` requires every registered result and every Lean module of
+`docs/data/lean-units.toml` to be listed under exactly one record, so a new result or module is added to the record of
+the phase that produced it.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `key` | yes | Permanent key: `checkpoint-N`, `phase-N`, `publication-interval` or `after-phase-N`. |
+| `kind` | yes | `checkpoint`, `phase` or `interval`. |
+| `number`, `title` | yes | Number used for ordering and the title used in the review. |
+| `headline` | yes | One sentence on the main advance, never stronger than the phase record. |
+| `start`, `end` | no | Dates of the first and last commit the [commit ledger](../../review/commits.tsv) attributes to the record. |
+| `first_commit`, `last_commit`, `commits` | no | Those commits (full hashes) and their number. |
+| `tag` | no | The research tag marking the record. |
+| `review` | yes | The record's entry in the running review (`review/phases/`). |
+| `folders`, `receipts` | yes | Notes and review folders, and verification receipts. |
+| `lean_modules` | yes | Modules first added in the record (module names as in `docs/data/lean-units.toml`). |
+| `results` | yes | Registry identifiers whose first human-readable proof the record holds. |
+| `[[phase.track]]` | no | For phases with parallel branches (69–71): `name`, `notes` and `receipt` of each branch. |
 
 ## `[[paper]]` tables (`papers.toml`)
 

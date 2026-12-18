@@ -5,6 +5,8 @@
 id = "CR-01"
 title = "Cyclotomic classification of finite combinations of Stoneham-type components"
 topic = "resonance"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -35,12 +37,14 @@ proof = [
   "notes/reviewers.md#finite-combinations-of-stoneham-type-components",
   "notes/results.md#the-cyclotomic-checker",
 ]
-related = ["CR-04", "CR-05", "CR-06", "CR-07"]
+related = ["CR-07"]
 
 [[result]]
 id = "CR-02"
 title = "Exactly two rational coefficients make a binary two-term sum nonnormal"
 topic = "resonance"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 For each positive integer *m* put
@@ -71,6 +75,8 @@ related = ["CR-01", "CR-06"]
 id = "CR-03"
 title = "Two positive normal numbers with an irrational nonnormal sum, in every base"
 topic = "counterexamples"
+group = "signed-resonance"
+quantifiers = ["infinitely-often", "limit-law"]
 status = "lean"
 statement = '''
 For integers *b* ≥ 2, *c* ≥ 2 and *m* ≥ 1 put
@@ -119,6 +125,8 @@ related = ["CR-02"]
 id = "CR-04"
 title = "Exact weak limits and two different limiting distributions for one resonant sum"
 topic = "resonance"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Keep the notation of CR-01. Let *R* be the number of integers *u* with *S* ≤ *u* < *pS* for which Φ<sub>*d*</sub> divides *P*ᵤ, put *w* = *R*/((*p* − 1)*S*), and let *L* be (*p* − 1) times the product over *m* ∈ *M* of the reduced denominators of *a*ₘ/*m*. For every continuous complex-valued function *f* on the circle ℝ/ℤ, put
@@ -150,12 +158,14 @@ proof = [
   "notes/reviewers.md#exact-statistical-prediction",
   "notes/results.md#the-cyclotomic-checker",
 ]
-related = ["CR-01"]
+depends_on = ["CR-01"]
 
 [[result]]
 id = "CR-05"
 title = "Positive combinations are normal when the base is 1 modulo the prime"
 topic = "resonance"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 In the setting of CR-01 suppose in addition that *b* ≡ 1 (mod *p*). Then for every nonempty finite set *M* of positive integers and every choice of positive rational coefficients *a*ₘ, the number *F* = Σ *a*ₘ *T*ₘ is normal in base *b*. In particular every such positive combination with *b* = 10 and *p* = 3 is normal in base 10.
@@ -171,12 +181,14 @@ proof = [
   "notes/reviewers.md#exact-statistical-prediction",
   "notes/results.md#the-cyclotomic-checker",
 ]
-related = ["CR-01"]
+depends_on = ["CR-01"]
 
 [[result]]
 id = "CR-06"
 title = "A finite rational test for binary combinations with parameter 3"
 topic = "resonance"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *T*ₘ be as in CR-02, let *M* be a finite set of positive integers, let *a*ₘ be rational, and let *S* be a positive integer with *m* ≤ *S* for every *m* ∈ *M*. For *S* ≤ *u* < 3*S* let *j*ₘ(*u*) be the largest *j* ≥ 0 with *m* 3ʲ ≤ *u*, and put
@@ -204,12 +216,15 @@ proof = [
   "notes/finite-sums.md",
   "notes/results.md#the-original-binary-checker",
 ]
-related = ["CR-01", "CR-02", "CR-07"]
+specializes = ["CR-01"]
+related = ["CR-02", "CR-07"]
 
 [[result]]
 id = "CR-07"
 title = "Every ordered partial sum of a decomposition of ln 2 is binary normal"
 topic = "resonance"
+group = "signed-resonance"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *T*ₘ be as in CR-02. Summing over all positive integers *m* not divisible by 3,

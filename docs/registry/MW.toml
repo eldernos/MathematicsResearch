@@ -11,6 +11,8 @@
 id = "MW-01"
 title = "Classification of full-support rational polynomial weights"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 principal = true
 status = "lean"
 statement = '''
@@ -41,12 +43,14 @@ supersedes = [
   "NormalityChecker.PolynomialMasks.normal_of_unsigned_certificates",
   "NormalityChecker.PolynomialMasks.five_thirteen_polynomial_normal",
 ]
-related = ["LS-01", "LS-03", "MW-02", "MW-07"]
+related = ["LS-03", "MW-02", "MW-07"]
 
 [[result]]
 id = "MW-02"
 title = "Masks retaining late powers of an off-base prime"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b*, *s*, *S*, *M*(*S*), *P* and *r* be as in MW-01 with *r* < *s*, and let *p* ∈ *S* be a prime with *p* ∤ *b*. Let *A* ⊆ *M*(*S*) be any set of retained indices and put
@@ -84,6 +88,8 @@ related = ["MW-01", "MW-03"]
 id = "MW-03"
 title = "Masks on a single prime-power axis"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2, let *p* be a prime with *p* ∤ *b*, let *t* ≥ 1, and let *P* be a polynomial with rational coefficients and *P*(0) ≠ 0. For a set *K* of nonnegative integers put
@@ -109,6 +115,8 @@ related = ["MW-02", "LS-05"]
 id = "MW-04"
 title = "Dense polynomial weights on power intervals"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b*, *c* ≥ 2 be coprime integers, let *P* be a nonzero polynomial with rational coefficients, and let *s* > deg *P*. Then
@@ -142,6 +150,8 @@ related = ["LS-05", "MW-05"]
 id = "MW-05"
 title = "Periodic weights on power intervals: a finite cyclic test"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *b* ≥ 2, let *p* be a prime with *p* ∤ *b*, let *d* ≥ 1, and let *A* be a rational-valued function on the residues modulo *d*. Put
@@ -184,6 +194,8 @@ related = ["MW-04", "MW-06"]
 id = "MW-06"
 title = "Nonzero periodic weights with a vanishing phase"
 topic = "counterexamples"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Let *A* be the function on residues modulo 4 with *A*(0) = −1/2, *A*(1) = 1, *A*(2) = 3/2 and *A*(3) = −3. Then
@@ -211,6 +223,8 @@ related = ["MW-05"]
 id = "MW-07"
 title = "Rational weights with discrepancy exactly two thirds"
 topic = "counterexamples"
+group = "localized-logarithms"
+quantifiers = ["eventually"]
 status = "lean"
 statement = '''
 Let *D*<sub>*N*</sub>(*x*) be the binary interval discrepancy of LS-01. The numbers
@@ -236,6 +250,8 @@ related = ["MW-01"]
 id = "MW-08"
 title = "Joint uniformity at distinct orders on a common mask"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 In the vector of LS-09, retain the same subset of the smooth indices *m* in every coordinate. If *S* = {*p*} for a prime *p* ∤ *b* and the vector is nonempty, its shifts are jointly uniformly distributed exactly when the retained exponents *k* in *m* = *p*ᵏ are unbounded.
@@ -251,12 +267,15 @@ lean = [
 ]
 proof = ["notes/phase13/localized-joint.md#common-masks"]
 computation = ["scripts/test_localized_joint.lean"]
-related = ["LS-09", "MW-02", "MW-03"]
+depends_on = ["LS-09"]
+related = ["MW-02", "MW-03"]
 
 [[result]]
 id = "MW-09"
 title = "Which rational weights have finitely many denominator primes?"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = []
 status = "lean"
 statement = '''
 Let *p* be prime and *u* ≥ 0 an integer. Let *A*, *G* be integer polynomials coprime over the rationals with *G*(0) ≠ 0. Evaluate the following coefficient at *m* = *p*ᵏ for *k* ≥ 0 wherever *G*(*m*) ≠ 0.
@@ -282,6 +301,8 @@ related = ["MW-01", "LS-09"]
 id = "MW-10"
 title = "A finite cycle test for sparse signed periodic weights"
 topic = "weights"
+group = "localized-logarithms"
+quantifiers = ["limit-law"]
 status = "lean"
 statement = '''
 Fix *b* ≥ 2, a prime *p* ∤ *b*, an integer *d* ≥ 1 and rational weights *H* on the residues modulo *d*. Let *L* ≥ 1 be a period of *p*ʲ modulo *d* after its preperiod. Set

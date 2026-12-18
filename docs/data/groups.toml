@@ -1,0 +1,153 @@
+# The 25 subject groups of the registry. Each result has exactly one `group` (docs/registry/SCHEMA.md).
+# Titles and summaries follow the portfolio of the running review (review/sections/30-portfolio.html).
+# Keys are permanent; `number` fixes the reading order.
+
+[[group]]
+number = 1
+key = "addition"
+title = "Addition and the geometry of discrepancy"
+summary = "Two normal numbers can add to a number with any limiting discrepancy from 0 to 1. The same theorem gives the exact range when neither summand is normal."
+
+[[group]]
+number = 2
+key = "stoneham"
+title = "Stoneham numbers and polynomial images"
+summary = "In the construction base, a whole rational polynomial algebra inherits normality from a Stoneham number when the coprime parameter exceeds two."
+
+[[group]]
+number = 3
+key = "stoneham-products"
+title = "The exceptional parameter, products and other radices"
+summary = "Multiplying Stoneham numbers from different prime families can leave long stretches of uniformity. The remaining obstruction is concentrated in rational cycles."
+
+[[group]]
+number = 4
+key = "localized-logarithms"
+title = "Localized logarithms and weighted supports"
+summary = "For a finite set of allowed primes, one prime outside the radix decides whether a localized logarithm is normal or maximally concentrated."
+
+[[group]]
+number = 5
+key = "signed-resonance"
+title = "Signed expansions, cancellation and spectra"
+summary = "Even positive combinations of normal series can resonate. A finite polynomial test detects when cancellation destroys normality in a structured family."
+
+[[group]]
+number = 6
+key = "prescribed-statistics"
+title = "Designing numbers with prescribed statistics"
+summary = "An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality."
+
+[[group]]
+number = 7
+key = "bounded-quotients"
+title = "Bounded partial quotients and absolute normality"
+summary = "A computable continued fraction using just 1 and 2 can be chosen so that every transcendental real algebraic over its field is normal in every integer base."
+
+[[group]]
+number = 8
+key = "sparse-carries"
+title = "Sparse coefficients, carries and the translation kernel"
+summary = "Sparse integer coefficients can force maximal discrepancy even when the coefficients grow. The proof quantifies how far carries can disturb the digits."
+
+[[group]]
+number = 9
+key = "euler-product"
+title = "Euler’s product, its cube and the last missing word"
+summary = "Euler’s cubed binary product contains all 32 five-bit words by digit 251, but not by digit 250. It has equal limiting bit frequencies and maximal discrepancy."
+
+[[group]]
+number = 10
+key = "theta-modular"
+title = "Theta series, modular forms and partition products"
+summary = "The integers represented by a quadratic form leave a measurable signature in a theta value’s digits. Their sparsity forces almost every fixed-length block to be all zeros."
+
+[[group]]
+number = 11
+key = "character-lambert"
+title = "Character Lambert series"
+summary = "A binary series can contain every word in long moving windows while the frequency of zero tends to one. The rare words have a measurable order of growth."
+
+[[group]]
+number = 12
+key = "erdos-borwein-lambert"
+title = "Erdős–Borwein and five dense Lambert laws"
+summary = "Five related Lambert sums have a positive limiting frequency for every binary word, yet zeros win in all five. For the ordinary sum at 2 the zero share is about 50.7544%."
+
+[[group]]
+number = 13
+key = "rational-shifts"
+title = "Rational shifts, entropy and the word-length transition"
+summary = "A rational shift preserves entropy but can reverse a digit bias. In one example binary words first differ from uniform by more than 80% in total variation at length 163."
+
+[[group]]
+number = 14
+key = "divisibility-chains"
+title = "Divisibility chains and the reciprocal Fermat constant"
+summary = "The sum of the reciprocals of the Fermat numbers contains every binary word, but its limiting proportion of ones is about 46.299%. Its discrepancy is about 0.211807."
+
+[[group]]
+number = 15
+key = "extremal-measures"
+title = "Extremal measures, memory and explicit normal examples"
+summary = "Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint."
+
+[[group]]
+number = 16
+key = "euler-number"
+title = "Euler’s number and first repetitions"
+summary = "Every decimal window from places n + 1 through 2n of e changes digit for n ≥ 2. In every fixed base, most block lengths also avoid an early repetition."
+
+[[group]]
+number = 17
+key = "binary-quadratic"
+title = "Binary digits of quadratic irrationals"
+summary = "For √2 and the golden ratio, the count of binary ones beats √(8N/π) by at least a fourth-root term at arbitrarily large cuts. The theorem covers a whole class of quadratic integers."
+
+[[group]]
+number = 18
+key = "ternary-quadratic"
+title = "Ternary quadratic digits, Pell equations and the Cantor set"
+summary = "One signed inequality on arbitrarily late Pell rows would prove that a specified outer digit recurs in ternary √2. A separate inequality targets the other digit."
+
+[[group]]
+number = 19
+key = "pi-log2-discrepancy"
+title = "π, log 2 and how slowly discrepancy can move"
+summary = "In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one."
+
+[[group]]
+number = 20
+key = "denominators"
+title = "Denominators and the limits of a good approximation"
+summary = "A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits."
+
+[[group]]
+number = 21
+key = "several-bases"
+title = "Several bases and simultaneous digits"
+summary = "For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime."
+
+[[group]]
+number = 22
+key = "certificates"
+title = "Rational certificates and how much coverage is enough"
+summary = "Two incomplete views of the same expansion can force an exact word frequency even when each view alone allows that word to disappear."
+
+[[group]]
+number = 23
+key = "computability-barriers"
+title = "Computability and excluded methods"
+summary = "Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs."
+
+[[group]]
+number = 24
+key = "beyond-families"
+title = "Beyond the main families"
+summary = "Some arithmetic patterns become visible only after changing the question, from ordinary bases to greedy expansions, from single digits to adjacent pairs, or from limits to waiting times."
+
+[[group]]
+number = 25
+key = "logarithm-selections"
+title = "Sparse selections and partitions of the logarithm series"
+summary = "One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open."

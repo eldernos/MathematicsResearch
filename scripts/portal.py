@@ -220,6 +220,53 @@ def provisional_text(result, sources) -> str:
             f"refereeing: {names}. The mark is removed when a refereed publication of the source is recorded.")
 
 
+# Editorial index fields of a result (docs/registry/SCHEMA.md). They describe and connect statements; they never
+# change one, and no relation supplies a proof premise.
+QUANTIFIERS = {
+    "every-prefix": "every prefix",
+    "eventually": "eventually",
+    "infinitely-often": "infinitely often",
+    "density-one": "density one",
+    "moving-window": "moving window",
+    "limit-law": "limit law",
+    "almost-every": "almost every number",
+    "finite-range": "finite range",
+}
+# field: (label on the result that carries the field, label on the result it names)
+RELATIONS = {
+    "improves": ("Improves", "Improved by"),
+    "specializes": ("Special case of", "Has special case"),
+    "formalizes": ("Formalizes", "Formalized by"),
+    "depends_on": ("Uses", "Used by"),
+}
+ACYCLIC = ("improves", "specializes", "depends_on")
+
+
+def load_groups() -> list[dict]:
+    """The subject groups of docs/data/groups.toml in reading order."""
+    data = tomllib.loads((ROOT / "docs/data/groups.toml").read_text(encoding="utf-8"))
+    return sorted(data.get("group", []), key=lambda g: g.get("number", 0))
+
+
+def load_phases() -> list[dict]:
+    """The chronology records of docs/data/phases.toml in file order."""
+    return tomllib.loads((ROOT / "docs/data/phases.toml").read_text(encoding="utf-8")).get("phase", [])
+
+
+def inverse_relations(results) -> dict[str, dict[str, list[str]]]:
+    """For each identifier, the results that name it in each typed relation field."""
+    inv = defaultdict(lambda: defaultdict(list))
+    for r in results:
+        for field in RELATIONS:
+            for other in r.get(field, []):
+                inv[other][field].append(r["id"])
+    return inv
+
+
+def phase_of(phases) -> dict[str, dict]:
+    return {rid: p for p in phases for rid in p.get("results", [])}
+
+
 def load_topics():
     return tomllib.loads((ROOT / "docs/data/topics.toml").read_text(encoding="utf-8"))
 
@@ -356,9 +403,12 @@ def paper_key(p):
 # ---------------------------------------------------------------------------
 # docs/results.md
 
-def build_results(results, papers, manifest, figures, ckpt, sources=None):
+def build_results(results, papers, manifest, figures, ckpt, sources=None, groups=None, phases=None):
     frm = "docs/results.md"
     sources = load_sources() if sources is None else sources
+    group_by_key = {g["key"]: g for g in (load_groups() if groups is None else groups)}
+    phase_by_id = phase_of(load_phases() if phases is None else phases)
+    inv = inverse_relations(results)
     fig_by_slug = {f["slug"]: f for f in figures}
     out = [GENERATED_NOTE.format(src="docs/registry/*.toml"),
            "# Curated result index\n",
@@ -367,7 +417,8 @@ def build_results(results, papers, manifest, figures, ckpt, sources=None):
            "mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker "
            "declarations are listed under *Supersedes* so that the strongest theorem is easy to find. "
            "[Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · "
-           "[Figures](figures.md) · [External sources](external-inputs.md) · [Registry format](registry/SCHEMA.md)\n",
+           "[Results by subject](groups.md) · [Figures](figures.md) · [External sources](external-inputs.md) · "
+           "[Registry format](registry/SCHEMA.md)\n",
            "**Kinds of evidence.** " + " ".join(f"*{STATUS[k]}*: {v}." for k, v in STATUS_HELP.items()) +
            f" Lean links point to the current files. *{CHECKPOINT_NAME}* links point to the same declaration at "
            f"commit [`{CHECKPOINT[:7]}`]({REPO}/tree/{CHECKPOINT}), for citation in manuscripts. "
@@ -398,6 +449,9 @@ def build_results(results, papers, manifest, figures, ckpt, sources=None):
             meta = [f"**Evidence:** {STATUS[r['status']]}"]
             if p:
                 meta.append(f"**Paper:** [{p['number']}. {p['title']}]({rel(p['dir'], frm)}) ({'posted on alphaXiv' if p['status'] == 'published' else p['status']})")
+            g = group_by_key.get(r.get("group"))
+            if g:
+                meta.append(f"**Subject:** [{g['title']}](groups.md#{g['key']})")
             out.append(" · ".join(meta) + "\n")
             out.append(r["statement"].strip() + "\n")
             out.append("**Scope.** " + " ".join(r["scope"].split()) + "\n")
@@ -415,6 +469,11 @@ def build_results(results, papers, manifest, figures, ckpt, sources=None):
                 fq = ", ".join(f"`{n}`" for n in r.get("lean", []))
                 lines.append(f"- **Fully qualified:** {fq}")
             lines.append("- **Proof:** " + " · ".join(path_link(t, frm) for t in r["proof"]))
+            if r.get("quantifiers"):
+                lines.append("- **Asserts:** " + ", ".join(QUANTIFIERS[q] for q in r["quantifiers"]))
+            ph = phase_by_id.get(r["id"])
+            if ph:
+                lines.append(f"- **Phase:** {ph['title']}")
             if r.get("inputs"):
                 inputs = r["inputs"] if isinstance(r["inputs"], list) else [r["inputs"]]
                 lines.append("- **External inputs:** " + " ".join(" ".join(x.split()) for x in inputs))
@@ -434,6 +493,11 @@ def build_results(results, papers, manifest, figures, ckpt, sources=None):
                         e = resolve(s, manifest)
                         sup.append(decl_link(e, frm) if e else f"`{s}`")
                 lines.append("- **Supersedes:** " + " · ".join(sup))
+            for field, (label, back) in RELATIONS.items():
+                if r.get(field):
+                    lines.append(f"- **{label}:** " + " · ".join(f"[{x}](#{anchor(x)})" for x in r[field]))
+                if inv[r["id"]].get(field):
+                    lines.append(f"- **{back}:** " + " · ".join(f"[{x}](#{anchor(x)})" for x in inv[r["id"]][field]))
             if r.get("related"):
                 lines.append("- **Related:** " + " · ".join(f"[{x}](#{anchor(x)})" for x in r["related"]))
             if r.get("figures"):
@@ -465,6 +529,49 @@ REVIEW_HEADINGS = {
     "published": "Published after refereeing",
 }
 REVIEW_LABEL = {"preprint": "preprint", "unrefereed-claim": "unrefereed public claim", "withdrawn": "withdrawn"}
+
+
+def build_groups(results, groups, sources=None):
+    """docs/groups.md: every registered result under its subject group."""
+    sources = load_sources() if sources is None else sources
+    by_group = defaultdict(list)
+    for r in results:
+        by_group[r.get("group")].append(r)
+    out = [GENERATED_NOTE.format(src="docs/data/groups.toml and docs/registry/*.toml"),
+           "# Results by subject\n",
+           "Every registered result belongs to one of the subject groups below, chosen by what the result is about. "
+           "The groups follow the portfolio of the [running review](../review/Review.html). A group is a reading aid "
+           "and changes no statement; the [result index](results.md) gives each statement, its scope and its "
+           "evidence.\n",
+           "The column *Asserts* records the shape of the conclusion: *every prefix* (for every *N*), *eventually* "
+           "(for all large *N*, including bounds on lim sup *D*<sub>*N*</sub> from above), *infinitely often* "
+           "(including bounds on lim sup from below and recurrence), *density one*, *moving window*, *limit law* "
+           "(normality, exact frequencies, limit measures), *almost every number* and *finite range*. "
+           "★ marks a principal result; † marks a result resting on a source not yet published after refereeing "
+           "([external sources](external-inputs.md)).\n",
+           "| Subject | Results | Kernel-verified | Lean-supported | Paper | Finite computation |",
+           "| --- | --- | --- | --- | --- | --- |"]
+    for g in groups:
+        items = by_group.get(g["key"], [])
+        count = defaultdict(int)
+        for r in items:
+            count[r["status"]] += 1
+        out.append(f"| [{g['number']:02d} · {g['title']}](#{g['key']}) | {len(items)} | {count['lean']} | "
+                   f"{count['lean+paper']} | {count['paper']} | {count['computation']} |")
+    out.append("")
+    for g in groups:
+        items = by_group.get(g["key"], [])
+        out.append(f'<a id="{g["key"]}"></a>\n')
+        out.append(f"## {g['number']:02d} · {g['title']}\n")
+        out.append(" ".join(g["summary"].split()) + "\n")
+        out.append("| ID | Result | Evidence | Asserts |\n| --- | --- | --- | --- |")
+        for r in items:
+            marks = (" ★" if r.get("principal") else "") + (" †" if provisional_sources(r, sources) else "")
+            asserts = ", ".join(QUANTIFIERS[q] for q in r.get("quantifiers", []))
+            out.append(f"| [{r['id']}](results.md#{anchor(r['id'])}){marks} | {r['title']} | "
+                       f"{STATUS[r['status']]} | {asserts} |")
+        out.append("")
+    return "\n".join(out)
 
 
 def build_external_inputs(results, sources):
@@ -1444,8 +1551,11 @@ def derived(refresh_checkpoint: bool):
     figures = load_figures()
     ckpt = checkpoint_lines(results, manifest, refresh_checkpoint)
     sources = load_sources()
+    groups = load_groups()
+    phases = load_phases()
     files = {
-        "docs/results.md": build_results(results, papers, manifest, figures, ckpt, sources),
+        "docs/results.md": build_results(results, papers, manifest, figures, ckpt, sources, groups, phases),
+        "docs/groups.md": build_groups(results, groups, sources),
         "docs/external-inputs.md": build_external_inputs(results, sources),
         "docs/theorems.md": build_theorems(entries, topics, results),
         "docs/figures.md": build_figures(figures),
@@ -1636,7 +1746,8 @@ def check_registry(errors, warnings):
             if bad:
                 errors.append(f"{where}: {text_field} uses discouraged TeX {sorted(set(bad))}")
     for r in results:
-        for x in r.get("related", []) + [s for s in r.get("supersedes", []) if ID_RE.fullmatch(s)]:
+        typed = [x for field in RELATIONS for x in r.get(field, [])]
+        for x in r.get("related", []) + typed + [s for s in r.get("supersedes", []) if ID_RE.fullmatch(s)]:
             if x not in ids:
                 errors.append(f"{r['_file']}:{r['id']}: refers to unknown identifier {x}")
     # principal results must be covered by an axiom audit (Audit.lean or a paper check file)
@@ -1800,6 +1911,135 @@ def check_readme_figures(errors):
             errors.append(f"README.md: image without alternative text: {m.group(1)}")
 
 
+def check_index_fields(results, errors):
+    """Subject group, quantifier tags and typed relations of every result (docs/registry/SCHEMA.md)."""
+    groups = {g["key"] for g in load_groups()}
+    numbers = [g.get("number") for g in load_groups()]
+    if numbers != list(range(1, len(numbers) + 1)):
+        errors.append("docs/data/groups.toml: group numbers must run 1, 2, … in order")
+    used = set()
+    typed_pairs = {}
+    for r in results:
+        where = f"{r.get('_file')}:{r.get('id', '?')}"
+        rid = r.get("id")
+        if r.get("group") not in groups:
+            errors.append(f"{where}: group {r.get('group')!r} is not a key of docs/data/groups.toml")
+        used.add(r.get("group"))
+        q = r.get("quantifiers")
+        if not isinstance(q, list):
+            errors.append(f"{where}: missing quantifiers (use [] when the statement has none)")
+        else:
+            if not set(q) <= set(QUANTIFIERS) or len(set(q)) != len(q):
+                errors.append(f"{where}: quantifiers {q} must be distinct tags from {', '.join(QUANTIFIERS)}")
+            elif q != [t for t in QUANTIFIERS if t in q]:
+                errors.append(f"{where}: list quantifiers in the order {', '.join(QUANTIFIERS)}")
+        for field in list(RELATIONS) + ["related"]:
+            vals = r.get(field, [])
+            if not isinstance(vals, list):
+                errors.append(f"{where}: {field} must be a list")
+                continue
+            if rid in vals:
+                errors.append(f"{where}: {field} names the result itself")
+            if len(set(vals)) != len(vals):
+                errors.append(f"{where}: duplicate identifier in {field}")
+        for field in RELATIONS:
+            for other in r.get(field, []):
+                pair = frozenset((rid, other))
+                if pair in typed_pairs:
+                    errors.append(f"{where}: the pair {rid}, {other} is typed twice "
+                                  f"({typed_pairs[pair]} and {field}); give one relation per pair")
+                typed_pairs[pair] = field
+    by_id = {r.get("id"): r for r in results}
+    for r in results:
+        for other in r.get("related", []):
+            if frozenset((r.get("id"), other)) in typed_pairs:
+                errors.append(f"{r.get('_file')}:{r.get('id')}: {other} is listed under related and also has a "
+                              f"typed relation ({typed_pairs[frozenset((r.get('id'), other))]})")
+    for g in sorted(groups - used):
+        errors.append(f"docs/data/groups.toml: group {g} has no results")
+    for field in ACYCLIC:
+        graph = {rid: [x for x in r.get(field, []) if x in by_id] for rid, r in by_id.items()}
+        state = {}
+        for start in graph:
+            if state.get(start):
+                continue
+            stack = [(start, iter(graph[start]))]
+            state[start] = 1
+            while stack:
+                node, it = stack[-1]
+                nxt = next(it, None)
+                if nxt is None:
+                    state[node] = 2
+                    stack.pop()
+                elif state.get(nxt) == 1:
+                    cycle = [n for n, _ in stack][[n for n, _ in stack].index(nxt):] + [nxt]
+                    errors.append(f"registry: {field} relations form a cycle: {' → '.join(cycle)}")
+                    state[nxt] = 2
+                elif not state.get(nxt):
+                    state[nxt] = 1
+                    stack.append((nxt, iter(graph[nxt])))
+
+
+PHASE_KINDS = ("checkpoint", "interval", "phase")
+PHASE_FIELDS = ("key", "kind", "number", "title", "headline", "review", "folders", "receipts", "lean_modules",
+                "results")
+
+
+def check_phases(ids, errors):
+    """docs/data/phases.toml: paths exist, modules and results are known, and each result has one phase."""
+    where = "docs/data/phases.toml"
+    try:
+        phases = load_phases()
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        errors.append(f"{where}: {exc}")
+        return
+    modules = {m for u in lean_units.load_units() for m in u["modules"]}
+    keys, seen = set(), {}
+    shallow = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True).stdout.strip() != "false"
+    for p in phases:
+        at = f"{where}:{p.get('key', '?')}"
+        for f in PHASE_FIELDS:
+            if f not in p:
+                errors.append(f"{at}: missing field {f}")
+        if p.get("key") in keys:
+            errors.append(f"{at}: duplicate key")
+        keys.add(p.get("key"))
+        if p.get("kind") not in PHASE_KINDS:
+            errors.append(f"{at}: kind must be one of {', '.join(PHASE_KINDS)}")
+        paths = [p.get("review", "")] + p.get("folders", []) + p.get("receipts", [])
+        for t in p.get("track", []):
+            paths += t.get("notes", []) + [t.get("receipt", "")]
+            if not t.get("name"):
+                errors.append(f"{at}: track without a name")
+        for path in paths:
+            if not path or not (ROOT / path).exists():
+                errors.append(f"{at}: missing path {path!r}")
+        for m in p.get("lean_modules", []):
+            if m not in modules:
+                errors.append(f"{at}: {m} is not a module of docs/data/lean-units.toml")
+        for rid in p.get("results", []):
+            if rid not in ids:
+                errors.append(f"{at}: unknown result {rid}")
+            elif rid in seen:
+                errors.append(f"{at}: {rid} is already listed under {seen[rid]}")
+            seen[rid] = p.get("key")
+        if ("start" in p) != ("end" in p) or ("start" in p and p["start"] > p["end"]):
+            errors.append(f"{at}: start and end must both be present, with start ≤ end")
+        for c in ("first_commit", "last_commit"):
+            if c in p:
+                if not re.fullmatch(r"[0-9a-f]{40}", p[c]):
+                    errors.append(f"{at}: {c} must be a full commit hash")
+                elif not shallow and subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", p[c] + "^{commit}"],
+                                                    capture_output=True).returncode:
+                    errors.append(f"{at}: {c} {p[c]} is not a commit of this repository")
+    for rid in sorted(set(ids) - set(seen)):
+        errors.append(f"{where}: result {rid} is not listed under any phase")
+    listed = {m for p in phases for m in p.get("lean_modules", [])}
+    for m in sorted(modules - listed):
+        errors.append(f"{where}: Lean module {m} is not listed under any phase")
+
+
 def cmd_check(args):
     errors, warnings = [], []
     files = derived(False)
@@ -1808,6 +2048,8 @@ def cmd_check(args):
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             errors.append(f"{path} is stale. Run python3 scripts/portal.py build")
     ids = check_registry(errors, warnings)
+    check_index_fields(load_registry()[0], errors)
+    check_phases(ids, errors)
     check_benchmarks(ids, errors)
     check_open_problems(ids, errors)
     check_occurrence_benchmarks(ids, errors)
