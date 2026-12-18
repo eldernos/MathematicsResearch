@@ -29,9 +29,9 @@
     "docs/registry/ST.toml": "3b211002149d61a295f45be91f1c159266657a1b85c97107a47c1b1d1b3c0d2a",
     "docs/registry/SY.toml": "9d61efc52ed0535a88e7039adc1353df352395c525a0425bd6c7dd88084a929d"
   },
-  "linked_hash": "3463965be606e9af9a084e1755ab15fcfc4482df7c926293b26166f8e2b6e951",
-  "notes_hash": "d6819a52812c388d2a69217e85eb7b9a1a3ad1ad54bac215061de91062cb9ce1",
-  "pin": "56c3a9b64f20067159cf15b202943a950cfd550f",
+  "linked_hash": "97e051ac111ca89f32ed0cfc610045c5d33cb857d441cd630b7cfd0198c166ba",
+  "notes_hash": "d8a01d5bf8b1a2899fbdb94f6bfd47e516749da680b09c0515aeec26b2fa1ab9",
+  "pin": "d027e2a2edbb9afc68de8ee93553d26bb6386c21",
   "private_extensions": [
     "99f3bd338d90636632517fd3039f21cd1a246473133f062a30a8b3b4a2480c05",
     "df3d7e409cb0e2d68eda44594ce7c1ec8ea238adaeca727cc260f12aea0213d6",
@@ -39,5 +39,5 @@
     "0e4bdbe74bbb4041039fd5aa0a42b2fb829b1451e93edbfb95fcf926ff617e17"
   ],
   "private_manifest": "7e948311aec62227a6cb4d7b9fe06a8b2b2e54644ebd6740c260cdba35e79bc5",
-  "public_manifest": "2fd6e08540c61a3db9b56efac8bd5460102d48680478f50dbde60db6412fc603"
+  "public_manifest": "e91f280ca53a88997933d244688c29c9e0e57bc503f902ed5b2d85cc9452867e"
 }
