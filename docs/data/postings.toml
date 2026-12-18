@@ -1,4 +1,4 @@
-# Platform observations, 2026-12-12. Never consumed by the submission pipeline.
+# Platform observations, 2026-12-12 (the three public-* entries 2026-12-15). Never consumed by the submission pipeline.
 [platform.I]
 version = "v2"
 license = "CC BY 4.0"
@@ -17,6 +17,16 @@ license = "alphaXiv non-exclusive"
 [platform."candidate-p-quadratic-binary-ones-short"]
 version = "v1"
 license = "CC BY 4.0"
+
+[platform."public-normal-subsums"]
+version = "v1"
+license = "alphaXiv non-exclusive"
+[platform."public-normal-partitions"]
+version = "v1"
+license = "alphaXiv non-exclusive"
+[platform."public-prime-decimal"]
+version = "v1"
+license = "alphaXiv non-exclusive"
 
 [posted_only]
 id = "candidate-s-radix-discrepancy-gap"

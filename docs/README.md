@@ -19,7 +19,7 @@ This directory holds reader guides, the result indexes and the verification docu
 
 - [Curated result index](results.md): every major result with a permanent identifier, statement, scope, Lean declaration, proof, paper and kind of evidence. Generated from the [registry](registry/SCHEMA.md).
 - [Complete declaration directory](theorems.md): every public theorem and lemma, by topic and module, with docstring summaries. Generated from the [manifest](data/declarations.json).
-- [Principal results](principal-results.md): the full statements, evidence labels and scopes of the Phase 34 results, the five earlier theorems, the classical-targets table and the five-layer survey, moved here from the README.
+- [Principal results](principal-results.md): the full statements, evidence labels and scopes of the Phase 46, Phase 45 and Phase 34 results, the five earlier theorems, the classical-targets table and the five-layer survey, moved here from the README.
 - [Mathematical tools](tools.md): reusable proof mechanisms with their inputs, assumptions, guarantees and limits, and four runnable utilities. Generated from [data/tools.toml](data/tools.toml) by `python3 scripts/site.py tools-doc`.
 - [Glossary](glossary.md): the terms, notation and evidence labels that the project introduces or specializes, each with a plain explanation, the precise definition, a distinction that is easy to get wrong and links to where it is proved. Generated from [data/glossary.toml](data/glossary.toml) by `python3 scripts/site.py glossary-doc`; the site has a searchable [glossary page](https://eldernos.github.io/MathematicsResearch/glossary/).
 - [Figures](figures.md): the nine scientific figures with captions, provenance, data and generators.
@@ -36,14 +36,14 @@ This directory holds reader guides, the result indexes and the verification docu
 - [Attribution and citation](attribution.md): how the work was done, what Lean verification covers, how to cite, license.
 - [Research landing site](site.md): the Pages site, its eight destinations and design system, and deployment verification.
 - [Phase 33 consolidation](../notes/consolidation-phase33/README.md): the integrated verification, candidates and Phase 34 baseline.
-- [Licensing proposal](licensing-proposal.md) and [repository metadata proposal](repository-metadata.md): decisions awaiting the owner's approval. Nothing in them has been applied.
+- [Licensing proposal](licensing-proposal.md) and [repository metadata proposal](repository-metadata.md): both adopted and applied in November 2026 (licence on 25 November, GitHub settings on 26 November). Each page keeps the proposal text as the historical record.
 - [Contributing](../CONTRIBUTING.md): how to report a correction or a literature reference.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| [README.md](../README.md) | Short entry point: two self-contained theorems, objectives, family table, tools, manuscripts and verification |
+| [README.md](../README.md) | Short entry point: one self-contained theorem, objectives, family table, tools, manuscripts and verification |
 | [papers/](../papers/README.md) | Manuscripts, publication status, notation and archiving |
 | [notes/](../notes/results.md) | Complete written proofs and research notes |
 | [docs/](README.md) | Guides, indexes, verification documentation |

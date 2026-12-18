@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,url}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{18,66,86}
+\definecolor{accent}{RGB}{16,105,107}
+\newcommand{\head}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent{\color{accent}\bfseries #1}\quad}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\osc}{\mathop{\rm osc}}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Zlo}{\frac{137174211}{1234567900}}
+\newcommand{\Dext}{\frac{257269426608790973155337497}{899999999999999999999999910}}
+\newcommand{\Dstar}{\frac{22726942660879097315533750}{89999999999999999999999991}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{ink}THE PRIME DECIMAL\hfil
+  PRIVATE MANUSCRIPT\quad / \quad v1.0}\let\@evenhead\@oddhead
+  \def\@oddfoot{\small\sffamily\color{ink}DECEMBER 2026\hfil\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\raggedbottom
+\pdfinfo{/Title (First-order discrepancy of the Copeland-Erdos decimal) /Author (Anonymous)}
+\begin{document}
+\noindent{\color{accent}\rule{\linewidth}{1.1pt}}\par\bigskip
+\noindent{\color{ink}\huge\bfseries First-order discrepancy of the\\[3pt] Copeland--Erd\H os decimal\par}
+\medskip\noindent{\large Anonymous}\par\bigskip
+\noindent\textbf{Abstract.}
+Write the primes in increasing order after a decimal point. We obtain a uniform first-order formula for the distribution of the tails of this decimal, at every cutoff. The coefficient depends on the leading digits of the last prime. Its three terms record the leading position, the incomplete final decade, and the interaction of prime endings with the next prime. In particular the proportion of zeros approaches $1/10$ from below. We determine the full range of its scaled deficit and the exact interval discrepancy constant at complete decades by finite rational calculations.
+
+\bigskip
+\head{1\quad Two consequences for the actual digits}
+\noindent
+Let $C=0.23571113171923\ldots$ and write $\fr{v}=v-\lfloor v\rfloor$.
+For $N\ge1$ set
+\[
+ F_N(x)=\frac1N\#\{0\le n<N:\fr{10^n C}<x\},\qquad E_N(x)=F_N(x)-x
+ \quad(0\le x\le1).
+\]
+The interval discrepancy is $D_N=\sup_{0\le a<b\le1}|E_N(b)-E_N(a)|$.
+The star discrepancy is $D_N^*=\sup_{0\le x\le1}|E_N(x)|$.
+Let $Z_N$ count zeros in the first $N$ places, and $N_m$ count all digits of primes below $10^m$. We use $\log$ for the natural logarithm.
+
+\sub{Theorem A.}
+The set of subsequential limits as $N\to\infty$ is
+\[
+ \operatorname{LimPts}\left((\log_{10}N)\left(\frac1{10}-\frac{Z_N}{N}\right)\right)
+ =\left[\Zlo,\ \frac15\right].
+\]
+Both discrepancies have order $1/\log N$ for all sufficiently large $N$. At the ends of complete decades,
+\[
+ \lim_{m\to\infty}(\log_{10}N_m)D_{N_m}=\Dext.
+\]
+This last value is about $0.285854918454$. It concerns one subsequence. For another, the limiting coefficient is at least $319/540$, so even after logarithmic scaling the discrepancy does not converge. The extrema over all cutoffs of the scaled interval discrepancy are left in variational form.
+
+\sub{Why the ends matter.}
+A long prime offers only one leading digit and one units digit. Neither can be zero. These two missing opportunities recur once per prime, on precisely the scale of Theorem A. The final incomplete decade can offset part of their effect, and a word spanning two primes also sees the leading digits of its successor.
+
+\vfill
+\noindent{\color{accent}\rule{\linewidth}{0.55pt}}\par
+{\small\noindent\textbf{Provenance.} AI systems generated the mathematics and wrote this manuscript. No human has reviewed it. Cross-model review is not independent human peer review. The evidence consists of a paper proof using classical external theorems and a finite certificate for the extrema. There is no claim of formal verification or priority.\par}
+\newpage
+\head{2\quad The distribution at a moving cutoff}
+\noindent
+Let $X$ be the prime containing digit $N$, even when that digit ends the prime. Write $k=\lfloor\log_{10}X\rfloor$ and $y=X/10^k$. To include both limits of a decade we allow $1\le y\le10$ in the model.
+
+Let $Y_y$ have density
+\[
+ h_y(v)=\frac{10}{9y}\ind_{[1/10,1]}(v)
+      +\frac{10}{y}\ind_{[1/10,y/10]}(v).
+\]
+The two summands have masses $1/y$ and $(y-1)/y$. Put $H_y(x)=\Pp(Y_y<x)$ on the real line. Let $U$ be uniform on $\U=\{1,3,7,9\}$, independent of $Y_y$. For $x,s\in[0,1]$ define
+\[
+ \begin{aligned}
+ g_y(x)&=H_y(x)-x, & f_x(s)&=\min(x,s)-xs,\\
+ B_y(x)&=\Pp((U+Y_y)/10<x)-x
+       =\tfrac14\sum_{u\in\U}H_y(10x-u)-x .
+ \end{aligned}
+\]
+Here $B_y$ and $s\mapsto f_x(s)$ have equal values at 0 and 1, so they extend continuously with period one.
+
+\sub{Theorem B.}
+Uniformly for $0\le x\le1$, as $N\to\infty$,
+\[
+ (\log_{10}N) E_N(x)=\Phi_y(x)+O\!\left(\frac{\log k}{k}\right), \tag{1}
+\]
+where
+\[
+ \Phi_y(x)=g_y(x)
+ +\frac1y\sum_{i\ge0}10^{-i} f_x(\fr{10^i y})
+ +\sum_{i\ge0}10^{-i}B_y(\fr{10^i x}). \tag{2}
+\]
+The family is jointly continuous on the closed rectangle. Indeed the distribution functions depend continuously on both arguments and the series converge uniformly by geometric majorants. At $y=1,10$ the densities agree almost everywhere and the middle summand of (2) vanishes. Thus $\Phi_{10}=\Phi_1$.
+
+\sub{Words.}
+A word of length $\ell$ with numerical value $a$ (initial zeros allowed) has cylinder $[u,v)=[a/10^\ell,(a+1)/10^\ell)$. Its frequency among the first $N$ starts, minus $10^{-\ell}$, multiplied by $\log_{10}N$, is
+\[
+ \Phi_y(v)-\Phi_y(u)+O((\log k)/k).
+\]
+The decimal has infinitely many digits other than 9, so half-open cylinders give precisely the intended expansions. Counting only occurrences wholly inside the prefix changes the count by at most $\ell-1$.
+
+\sub{Example.}
+At a decade end the word $11$ has coefficient $61/1800$. In fact the leading contribution is $1/90-1/100$, a start crossing into the next prime gives $(1/4)(1/9)-1/100$, and the two-digit suffix gives $1/40-1/100$. 
+
+\newpage
+\head{3\quad Prime estimates and normalization}
+\noindent
+We prove Theorem B. The external inputs are recorded here to specify the uniformity required. Write $e(u)=\exp(2\pi i u)$, let $\Lambda$ be the von Mangoldt function and $\varphi$ Euler's totient. We write $\pi(t)$ for the number of primes up to $t$ and $\pi(t;q,a)$ for the count restricted to the class $a\bmod q$.
+
+\sub{Primes in progressions.}
+For fixed $A,B>0$, $(a,q)=1$ and $q\le(\log t)^A$, Siegel--Walfisz gives
+\[
+ \pi(t;q,a)=\frac1{\varphi(q)}\int_2^t\frac{dv}{\log v}
+        +O_{A,B}(t/(\log t)^B).
+\]
+We include $q=1$ for the prime number theorem (PNT). We use $A=52$, $B=200$ below. We claim no effective starting threshold.
+
+\sub{Rational phases.}
+For $(a,q)=1$ and $1\le q\le t$, the classical Vaughan estimate gives
+\[
+ \left|\sum_{n\le t}\Lambda(n)e(an/q)\right|
+ \ll (t/\sqrt q+t^{4/5}+\sqrt{tq})\log^4(2tq).
+\]
+For any $M$ points $z_n\in[0,1)$ and integer $J\ge1$, the unnormalized Erd\H os--Tur\'an inequality bounds the absolute centered count in any half-open interval $I$ by
+\[
+ \left|\sum_{n=1}^M(\ind_I(z_n)-|I|)\right|
+ \ll \frac{M}{J}+\sum_{h=1}^J\frac1h\left|\sum_{n=1}^M e(hz_n)\right|.
+\]
+These forms suffice even when a contributing interval contains very few primes.
+
+\sub{Normalization.}
+Complete $X$ at cost at most $k+1$ starts, always using the original infinite tail. With $d(p)$ the number of digits of $p$, the shortfall from $k+1$ digits per prime is
+\[
+ \sum_{p\le X}(k+1-d(p))=\sum_{b=1}^{k}\pi(10^b)=O(X/k).
+\]
+For $b\ge k/2$ use the PNT and sum geometrically, and for smaller $b$ use the trivial bound. Thus $N/\pi(X)=k+O(1)$, $N\asymp X$ and $\log_{10}N=k+O(1)$. We first sum centered indicators divided by $\pi(X)$. Once this sum is bounded, rescaling it to (1) costs $O(1/k)$.
+
+Set $L=\lceil50\log_{10}k\rceil$ and $T=10^{k-L}$, so $k^{50}\le10^L<10k^{50}$. Discard $p<T$ at cost $O(k^2 10^{-L})$ after normalization. For large $k$, each retained prime has more than $2L$ digits. We treat starts near its left end, near its right end and in the intervening region separately.
+
+\newpage
+\head{4\quad The two ends of a prime}
+\noindent
+Map $v>0$ to $Y(v)=v/10^{\lfloor\log_{10}v\rfloor+1}$. The image of normalized length $dv/X$ on $(0,X]$ has density $h_y$. Indeed the complete decades contribute $\sum_{b\le k}10^b/X=10/(9y)$ on $[1/10,1)$, and the last contributes $10^{k+1}/X$ on $[1/10,y/10]$.
+
+For each bounded test of absolute value at most one, after counting by intervals we can replace $dv/(\pi(X)\log v)$ on $[T,X]$ by $dv/X$ with integrated error $O(1/k)$. This follows from $\pi(X)=(X/\log X)(1+O(1/k))$, $\log v\gg k$ and $\int_0^X\log(X/v)\,dv=X$. Restoring $(0,T)$ costs at most $10^{-L}$. These errors apply also to averages of tests.
+
+Write $r$ for digits skipped and $j=d(p)-r$ for digits remaining. With $W_p$ the decimal starting at the first digit of the next prime $p^+$, the exact tail at this start is
+\[
+ Z_{p,j}=\big((p\bmod 10^j)+W_p\big)/10^j,\qquad 0\le W_p<1.
+\]
+We repeatedly use a simple bound. If $|Z-Z'|\le\delta$, the strict sublevel counts for $Z$ lie between those for $Z'$ at $x-\delta$ and $x+\delta$. Clip to $[0,1]$ for values in $[0,1)$. A model density bounded by $K$ then costs at most $K\delta$ in addition to the uniform approximation error. Exceptional observations cost at most their normalized count.
+
+\sub{Left end, $0\le r<L$.}
+Dropping $W_p$ gives $\fr{10^rY(p)}$ with error at most $10^{-(k-2L)}$. In each decade its sublevel test is a union of $O(10^r+1)$ intervals. Apply the PNT at their endpoints, with error $O(X/k^{200}+1)$ each, including any convention for an endpoint prime. Even $O((L+1)10^L)$ such errors total $o(\pi(X)/k)$.
+The density comparison above gives the law of $\fr{10^rY_y}$ to $O(1/k)$ per position. Its density is bounded uniformly, since folding by an integer averages the input density over inverse branches. This also absorbs the dropped tail.
+
+For $r=0$ the centered model gives $g_y$. For $r\ge1$ the complete decades in the length model cover whole periods. Only the final partial period survives, giving
+\[
+ \frac1y\int_1^y\!\left(\ind_{\fr{10^{r-1}v}<x}-x\right)dv
+ =\frac{10^{1-r}}{y}f_x(\fr{10^{r-1}y}).
+\]
+
+\sub{Right end, $1\le j\le L$.}
+Put $q=10^j$. The PNT at $p$ and $p+p/k^{101}$ gives a prime in this interval strictly above $p$, since the main term is $\gg p/k^{102}$ and the errors are $O(p/k^{200})$. This applies even at $p=X$.
+
+\newpage
+\noindent
+Unless $p$ is the last prime of a decade, $p^+$ has the same length and
+\[
+ |W_p-Y(p)|\le(p^+-p)/10^{d(p)}+10^{-d(p)}\ll k^{-100}.
+\]
+The exceptions cost $O((L+1)/\pi(X))$ per position, including any such exception at the cutoff. Thus we first study $((p\bmod q)+Y(p))/q$.
+
+For each reduced residue $a$ in $[0,q)$ the condition $Y(p)<qx-a$ cuts out one interval per decade. All retained primes are coprime to 10. Since $q\le10k^{50}\le(\log T)^{52}$ for large $k$, Siegel--Walfisz over $O(q(L+1))$ intervals gives total error $o(\pi(X)/k)$. In the main term we average over the $\varphi(q)$ residues with weight $1/\varphi(q)$ before applying the integrated density comparison. Consequently the model is $(R_j+Y_y)/q$, where $R_j$ is an independent uniform reduced residue. The error in its distribution function is $O(1/k)$ per position. The density is bounded by $(q/\varphi(q))\|h_y\|_\infty$ almost everywhere since the translated supports have disjoint interiors. The displaced thresholds therefore justify replacing $W_p$ as well.
+
+Write $m=10^{j-1}$ and $R_j=10D+U$, where $D$ is uniform on $\{0,\ldots,m-1\}$ independently of $U,Y_y$. Counting the complete cells of length $1/m$ and the last partial cell gives
+\[
+ \Pp\big((R_j+Y_y)/q<x\big)-x=m^{-1}B_y(\fr{mx}).
+\]
+This also holds at $x=1$. The law of the next leading digits enters through $Y_y$, even though the last digit $U$ is independent of it in the model.
+
+\bigskip
+\head{5\quad The intervening positions}
+\noindent
+For $j>L$ and $r\ge L$, fixing $j$ selects exactly the primes in $[V,X]$ with $V=\max(T,10^{j+L-1})$. Skip empty intervals. For $1\le h\le k^4$ reduce $h/10^j$ to $a/q$. Then for $V\le t\le X$,
+\[
+ k^{46}\le10^j/k^4\le q\le10^j\le 10t/k^{50}\le t
+\]
+for large $k$. The Vaughan bound is $O(X/k^{18})$ uniformly here, since the logarithmic factor is $O(k^4)$ and $X^{4/5}k^4$ is negligible. Subtract prime powers at cost $O(\sqrt X\log^2 X)$ and difference the partial sums, allowing $O(\log X)$ for the lower endpoint. Partial summation with $1/\log t$ gives the same bound for the unweighted prime sum.
+
+Apply Erd\H os--Tur\'an with $J=k^4$ to the points $\fr{p/10^j}$. After division by $\pi(X)$ the centered error is $O(k^{-4}+k^{-17}\log k)$. Clipping and shifting the thresholds by $10^{-j}$ adds at most $10^{-j}$, as the target density is uniform and the contributing mass is at most one.
+
+There are $O(k)$ middle positions, so their total is $O(k^{-3})$. The two end regions cost $O(L/k)$ in errors. The omitted series in (2) start at $i=L-1$ and $i=L$, with combined size $O(10^{-L})$. The centered sum is now uniformly bounded. Restoring the normalization and the original cutoff proves (1). \hfill$\square$
+
+\newpage
+\head{6\quad Limit sets and the deficit of zeros}
+\noindent
+Every $y_0\in[1,10]$ is attained as a limiting mantissa. For any fixed subinterval of positive length inside $[1,10]$, the PNT supplies primes in its dilates by $10^k$ for all large $k$. Shrinking these intervals gives the assertion, including one-sided limits. In particular the last prime below $10^m$ has mantissa tending to $10$.
+
+For continuous $P$ write $\osc P=\max P-\min P$. Taking differences in (1) costs at most twice the uniform error, hence
+\[
+ (\log_{10}N)D_N=\osc\Phi_y+O((\log k)/k).
+\]
+For $D_N^*$ replace $\osc\Phi_y$ by $\|\Phi_y\|_\infty$. Each limit set is the closed interval from the minimum to the maximum of the indicated continuous function on $[1,10]$, by compactness and the intermediate value theorem. The same argument applies to word coefficients.
+
+\sub{Two different subsequences.}
+At $y=3$ the middle summand of (2) vanishes. For $x=3/10$, $H_3(x)=20/27$ and the units law gives probability $1/4$ below $x$. Only the first right term contributes, so
+\[
+ \Phi_3(3/10)=20/27-3/10+1/4-3/10=211/540 .
+\]
+Since $\Phi_3(1/10)=-1/5$, the interval $[1/10,3/10)$ gives $\osc\Phi_3\ge319/540$, strictly above the decade value computed in Section 8. This separates the two subsequences without optimizing over all mantissas.
+
+\sub{Zeros.}
+
+At $x=1/10$ both $g_y$ and $B_y$ equal $-1/10$ and all later right terms vanish. Thus, putting $F(t)=\sum_{i\ge0}10^{-i}f_{1/10}(\fr{10^i t})$,
+\[
+ -\Phi_y(1/10)=\frac15-\frac{F(\fr y)}{y},
+ \qquad 0\le F\le\frac{9}{100}\sum_{i\ge0}10^{-i}=\frac1{10}.
+\]
+Since $F_N(1/10)=Z_N/N$, this proves a deficit of order $N/\log N$ for every sufficiently long prefix and gives both discrepancy lower bounds. Boundedness in (1) gives the upper bounds. The maximum deficit coefficient $1/5$ occurs at integer $y$. For a given fractional part, the correction is largest at the smallest allowed integer part. Its maximum is therefore $\max_{0\le t\le1} F(t)/(1+t)$, using $F(1)=F(0)=0$.
+
+\sub{Consequences for normality.}
+All fixed words have their expected limiting frequencies by (1). Simple strong normality in base ten requires the centered count of each digit divided by $\sqrt{2N\log\log N}$ to have upper and lower limits $3/10$ and $-3/10$, respectively. For zero this quotient tends to $-\infty$. Thus the decimal is normal but fails simple strong normality.
+
+\newpage
+\head{7\quad Reduction to two finite optimizations}
+\sub{Zeros.}
+Take $c=109739369/1234567900$. To establish the claimed ratio it suffices to prove $M_0=c$, where
+\[
+ M_i=\max_{0\le x\le1}\big(F(x)-\alpha x\big),\qquad \alpha=c+i/10.
+\]
+Indeed equality gives both $F(x)\le c(1+x)$ and attainment. Write $x=(d+v)/10$, $0\le v\le1$, $d\in\{0,\ldots,9\}$. Splitting off the first term of $F$ gives the following alternatives for $M_i$, of which we take the maximum:
+\[
+ \begin{cases}
+ M_{i-9}/10 & d=0,\\
+ \big(1-(\alpha+1/10)d+M_{i+1}\big)/10 & d>0.
+ \end{cases} \tag{3}
+\]
+At fixed $v$ the nonzero branch minus the zero branch before maximizing is $(1-(\alpha+1/10)d-v)/10$. Hence retain only 0 for $\alpha\ge9/10$ and only 9 for $\alpha\le-1/10$. All retained successors stay in $-10\le i\le10$. The certificate below gives $M_0=c$ with $t=0.\overline{1111111101}$. The lower deficit endpoint is $1/5-c=1/9-1/11111111100$.
+
+\sub{Complete decades.}
+By the seam identity the limiting profile is $\Phi_1=H-x+A$, where $H(x)=(10x-1)_+/9$ on $[0,1]$, $w_+=\max(w,0)$, and $A(x)=\sum_{i\ge0}10^{-i} B_1(\fr{10^ix})$. For $\sigma=\pm1$ define
+\[
+ V_\sigma(s,t)=\max_{0\le x\le1}\left(\sigma A(x)+sx/9+tH(x)/2\right).
+\]
+The initial state $(-9\sigma,2\sigma)$ gives $\max \sigma\Phi_1$. Put $c_d=\#\{u\in\U:u<d\}$. Since $B_1((d+v)/10)=c_d/4+\ind_{d\in\U}H(v)/4-(d+v)/10$, the branch value is $r+V_\sigma(s',t')/10$, with
+\[
+ \begin{aligned}
+ r&=\sigma(c_d/4-d/10)+sd/90+t(d-1)_+/18,\\
+ s'&=s-9\sigma+5t\ind_{d>0},\qquad t'=5\sigma\ind_{d\in\U}.
+ \end{aligned}\tag{4}
+\]
+Indeed $H((d+v)/10)=((d-1)_++v\ind_{d>0})/9$. Both recursions agree at double decimal representations by continuity and periodicity of their series.
+
+For fixed $v$, increasing $d$ by one changes $B_1$ by a quantity in $[-1/10,3/20]$ and $tH/2$ by at most $5/18$ in absolute value, since $|t|\le5$. The linear term changes by $s/90$. Thus retain only 9 at $s\ge100$ and only 0 at $s\le-100$. For $\sigma=1$ the states $(s,0)$ with $s\le-100$ continue at zero forever and $(s,5)$ with $s\ge100$ continue at nine forever. Their respective values are $0$ and $s/9+5/2$ by direct evaluation at $x=0,1$.
+
+\newpage
+\head{8\quad A rational certificate}
+\noindent
+The following Bellman policies specify a maximizing digit at every state. For (3) use digit 9 on $[-10,-2]$, digit 1 on $[-1,7]$ and digit 0 on $[8,10]$. For (4) take the inclusive integer ranges below. Each pair $b:d$ means to choose digit $d$ through $s=b$, starting just after the preceding endpoint or at the left endpoint of the row.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{crrl}
+\hline
+$\sigma$ & $t$ & range of $s$ & successive pairs $b:d$\\ \hline
+$+$ & $2$ & $[-9,-9]$ & $-9:4$\\
+$+$ & $0$ & $[-99,115]$ & $-3:0,\ 1:4,\ 115:9$\\
+$+$ & $5$ & $[-108,99]$ & $-23:0,\ 99:9$\\
+$-$ & $-2$ & $[9,9]$ & $9:7$\\
+$-$ & $0$ & $[-115,108]$ & $-6:0,\ -2:1,\ 2:7,\ 108:9$\\
+$-$ & $-5$ & $[-115,117]$ & $6:0,\ 23:1,\ 27:7,\ 117:9$\\ \hline
+\end{tabular}
+\end{center}
+\noindent
+Use exact rational arithmetic. Each retained edge has reward $r$ and continuation $w$, so its value is $r+V(w)/10$. For (3) take the term independent of $M$ as $r$. For (4) preassign the two terminal families from Section 7. The following pseudocode suffices to check the table.
+{\small
+\begin{verbatim}
+for each of the three tables:
+    for each state z and every retained digit d:
+        form (r,w) from (3) or (4)
+        check w belongs to the table or is a prescribed terminal
+    check every chosen digit is retained
+    for each state without a value:
+        follow chosen edges until a valued state or a repetition
+        if a new cycle of length m begins at u:
+            let r[0],...,r[m-1] be its rewards starting at u
+            V(u) = sum(r[i]/10^i for 0 <= i < m)/(1-10^(-m))
+        traverse the path backwards, setting V(z) = r + V(w)/10
+    for every state z:
+        check V(z) = max over retained edges (r + V(w)/10)
+\end{verbatim}
+}
+\noindent
+The checks cover $21$, $424$ and $458$ states, with $111$, $4015$ and $4049$ edges respectively. The maximum operator contracts the sup norm by a factor at most $1/10$, so the checked values equal the unique solution. In particular
+\[
+ M_0=c,\qquad \max\Phi_1=\frac1{30},\qquad -\min\Phi_1=\Dstar .
+\]
+Following the chosen digits from the two initial states gives the maximizers of $\sigma\Phi_1$. The discounted remainder tends to zero along each path, with terminal states read as constant tails. The latter two values are attained at $0.4$ and $0.7\overline{1071091091091091091091097}$, respectively. Their sum gives Theorem A, and the larger is the decade star discrepancy coefficient. \hfill$\square$
+
+\smallskip\noindent{\small The supplement \texttt{verify.py} checks the printed policies directly. The separate program \texttt{Constants.py} recovers the optima by policy iteration.}
+
+\newpage
+\head{9\quad Context and sources}
+\noindent
+Copeland and Erd\H os [1] established normality. Nakai and Shiokawa [2, pp.~345--346, (1)] give an $O(1/\log N)$ frequency error for each fixed word in concatenations of positive integer-valued nonconstant polynomials at primes, including $f(x)=x$. Their implied constant may depend on word length. Madritsch [3, \S1] describes this as a discrepancy bound. We distinguish that fixed-word statement from a supremum over intervals. The pseudo-polynomial theorem of [3] and the power theorem of [4] concern related sequences. Our proof derives the entire signed distribution function directly.
+
+Catt, Coons and Velich [5, \S3] discuss the prime decimal and ask a broader question about strong normality. The public project [6] already reports failure of simple strong normality for this decimal, with a Lean argument conditional on a stated prime-interval input from Ingham. We have not audited the formalization or established its review status. Here the conclusion follows from a signed deficit at every sufficiently large cutoff.
+
+For the integer concatenation see [7]. The position-by-position method also draws on an unpublished calculation for Champernowne's decimal (GF564). That calculation is a methodological precedent only. Every positional identity needed here is proved above. In particular the right end combines the unit residue law with the actual leading mantissa of the following prime.
+
+\sub{Analytic inputs.}
+Section 3 uses the classical Siegel--Walfisz and Erd\H os--Tur\'an theorems and Vaughan's bound. General references are [8--10]. For the logarithmic power in Vaughan's estimate see also [11, (1.1) and footnote 1], which records a stronger version and attributes the fourth power to [10]. We have not checked the original book texts. No priority claim is made.
+
+\medskip
+{\small\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\entry}[2]{\par\hangindent=2.1em\noindent\makebox[2.1em][l]{[#1]}#2\par}
+\entry{1}{A.~H. Copeland and P. Erd\H os, Note on normal numbers, \emph{Bull. Amer. Math. Soc.} \textbf{52} (1946), 857--860.}
+\entry{2}{Y. Nakai and I. Shiokawa, Normality of numbers generated by the values of polynomials at primes, \emph{Acta Arith.} \textbf{81} (1997), 345--356. DOI 10.4064/aa-81-4-345-356.}
+\entry{3}{M.~G. Madritsch, Construction of normal numbers via pseudo polynomial prime sequences, arXiv:1412.3285v1 (2014).}
+\entry{4}{M.~G. Madritsch and R.~F. Tichy, Construction of normal numbers via generalized prime power sequences, arXiv:1311.5482 (2013).}
+\entry{5}{E. Catt, M. Coons and J. Velich, Strong normality and generalised Copeland--Erd\H os numbers, arXiv:1511.07532 (2015).}
+\entry{6}{CaptainSude, \emph{The Copeland--Erd\H os Constant is Not Simply Strongly Normal in Base 10}, GitHub (2026), \url{CaptainSude/Copeland-Erdos-Not-Simply-Strongly-Normal}.}
+\entry{7}{V. Becher and N. Graus, The discrepancy of the Champernowne constant, arXiv:2407.13114 (2024).}
+\entry{8}{H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press, 2007.}
+\entry{9}{L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley, 1974.}
+\entry{10}{R.~C. Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge University Press, 1997.}
+\entry{11}{P. Srivastav, Log-free bounds on exponential sums over primes, arXiv:2505.07803v2 (2026).}
+}
+\end{document}

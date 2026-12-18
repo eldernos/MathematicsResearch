@@ -4,7 +4,7 @@
 [meta]
 schema_version = 2
 # Previous status snapshot: Phase 44.
-status_as_of = "14 December 2026 (Phase 69)"
+status_as_of = "17 December 2026 (Phase 77)"
 
 # ------------------------------------------------------------ Stoneham-type numbers
 
@@ -20,7 +20,7 @@ discrepancy_status = "zero_normal"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
 evidence = "lean"
-registry_ids = ["ST-01", "ST-05", "ST-08", "ST-11", "ST-18", "ST-28", "GF-67", "GF-71", "GF-163", "GF-181", "GF-187", "GF-212", "GF-260"]
+registry_ids = ["ST-01", "ST-05", "ST-08", "ST-11", "ST-18", "ST-28", "GF-67", "GF-71", "GF-163", "GF-181", "GF-187", "GF-212", "GF-260", "GF-363", "GF-364", "GF-365", "GF-414", "GF-415", "GF-416", "GF-417", "GF-541", "GF-546", "ST-10"]
 external_sources = [
   "Stoneham 1973: normality of Stoneham numbers in the cases he treated",
   "Bailey–Crandall 2002: normality of α(b, c) for all coprime b, c ≥ 2",
@@ -57,7 +57,7 @@ discrepancy_status = "strict_upper_bound"
 digit_frequency_status = "partial"
 barrier_status = "barrier_proved"
 evidence = "paper"
-registry_ids = ["ST-06", "ST-07", "ST-14", "ST-25", "ST-29", "ST-32", "ST-35", "GF-241", "GF-260", "GF-276"]
+registry_ids = ["ST-06", "ST-07", "ST-14", "ST-25", "ST-29", "ST-32", "ST-35", "GF-241", "GF-260", "GF-276", "GF-59"]
 external_sources = ["Ridout 1957: restricted-denominator form of Roth's theorem"]
 summary = "Every member is transcendental with D⁺ < 1 (ST-07, qualitative). For α(2, 3) α(2, 5): D⁻ = 0 (cluster set [0, D⁺], GF-260), logarithmic equidistribution and D⁺ ≤ 4/11 + 2.85 × 10⁻⁴⁵ (GF-276, 15 orders of magnitude tighter than GF-241's 4/11 + 2.85 × 10⁻³⁰ and 35 orders tighter than ST-32), within 2.85 × 10⁻⁴⁵ of the fixed-depth barrier 4/11. For every odd prime pair, infinitely many radices B give D⁻ = 0, logarithmic equidistribution and explicit D⁺ < 1 (ST-35). D⁻ = 0 implies disjunctivity. Digit frequencies: for α(2, 3) α(2, 5), D⁺ ≤ 4/11 + 2.85 × 10⁻¹⁰ < 1/2 gives each binary digit lower frequency at least 0.136 and upper frequency at most 0.864 (a written step from ST-32), a nontrivial bound; this is the subfamily recorded by digit_frequency_status = partial, and digit frequencies of the other members are open."
 open_frontier = "Full normality of any mixed-prime product; the zero-slack equivalence D⁺ ≤ 4/11 of ST-35; disjunctivity without D⁻ = 0."
@@ -74,7 +74,7 @@ discrepancy_status = "classified"
 digit_frequency_status = "partial"
 barrier_status = "resolved"
 evidence = "lean"
-registry_ids = ["DS-01", "DS-02", "DS-03", "DS-04", "DS-05", "DS-06", "DS-07", "DS-11"]
+registry_ids = ["DS-01", "DS-02", "DS-03", "DS-04", "DS-05", "DS-06", "DS-07", "DS-11", "GF-546"]
 external_sources = ["Ridout 1957: restricted-denominator form of Roth's theorem (transcendence in DS-07)"]
 summary = "D_N − Z(N)/N → 0, where Z(N) counts the positions below N in zero-phase shells (DS-01); X is normal exactly when the phases are eventually nonzero (DS-06). The attainable limiting discrepancies are the values V_p(s) of suffix-maximal binary words (DS-04), a closed nowhere dense set of Hausdorff dimension log 2/log p (DS-11). Irrational members are transcendental (DS-07)."
 open_frontier = "Digit statistics in radices other than b; simple normality and disjunctivity of the nonnormal members."
@@ -110,7 +110,7 @@ discrepancy_status = "classified"
 digit_frequency_status = "partial"
 barrier_status = "resolved"
 evidence = "lean"
-registry_ids = ["LS-01", "LS-02", "LS-03", "LS-04", "LS-05", "LS-06", "LS-07", "LS-08", "LS-09", "LS-10", "GF-306", "GF-321"]
+registry_ids = ["LS-01", "LS-02", "LS-03", "LS-04", "LS-05", "LS-06", "LS-07", "LS-08", "LS-09", "LS-10", "GF-306", "GF-321", "GF-587", "LS-11", "LS-12", "LS-13", "LS-14", "LS-15", "LS-16", "LS-17", "LS-18", "LS-19", "LS-20"]
 external_sources = []
 summary = "X is normal in base b if some prime of P does not divide b, and D_N → 1 otherwise (LS-01). Two-generator supports satisfy D_N ≤ A/log log N (LS-04); distinct orders are jointly uniformly distributed (LS-09); persistent failed regions are null (LS-03)."
 open_frontier = "Estimates uniform in P (the unrestricted series for ln 2 is not covered; see BF-23); finite-depth termination of certificates beyond two-prime supports (LS-06, LS-07). Smooth and Stoneham core laws and hybrid heads concern specified restricted subseries. The whole-family status remains as recorded."
@@ -146,7 +146,7 @@ discrepancy_status = "partial"
 digit_frequency_status = "partial"
 barrier_status = "barrier_proved"
 evidence = "lean+paper"
-registry_ids = ["GF-03", "GF-04", "GF-06", "GF-08", "GF-12", "GF-17", "GF-19", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-74", "GF-181", "GF-187", "GF-237", "GF-239", "GF-256", "GF-272", "GF-290", "GF-334"]
+registry_ids = ["GF-03", "GF-04", "GF-06", "GF-08", "GF-12", "GF-17", "GF-19", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-74", "GF-181", "GF-187", "GF-237", "GF-239", "GF-256", "GF-272", "GF-290", "GF-334", "GF-407", "GF-408", "GF-499", "GF-541"]
 external_sources = [
   "Euler 1750 (published 1760): pentagonal number theorem",
   "Jacobi 1829: the cube of Euler's product",
@@ -338,7 +338,7 @@ discrepancy_status = "partial"
 digit_frequency_status = "partial"
 barrier_status = "barrier_proved"
 evidence = "lean+paper"
-registry_ids = ["CC-20", "CC-21", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-40", "GF-41", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-93", "GF-106", "GF-107", "GF-113", "GF-114", "GF-116", "GF-117", "GF-118", "GF-119", "GF-127", "GF-128", "GF-131", "GF-132", "GF-134", "GF-135", "GF-136", "GF-142", "GF-144", "GF-145", "GF-157", "GF-158", "GF-159", "GF-164", "GF-165", "GF-166", "GF-167", "GF-168", "GF-176", "GF-178", "GF-180", "GF-185", "GF-186", "GF-209", "GF-210", "GF-222", "GF-223", "GF-224", "GF-253", "GF-273", "GF-274", "GF-294", "GF-295", "GF-328", "GF-329", "GF-330", "CC-51", "CC-52", "CC-53", "CC-54", "CC-57", "CC-59", "CC-60", "CC-64", "CC-65", "CC-66", "CC-67", "CC-68"]
+registry_ids = ["CC-20", "CC-21", "CC-49", "GF-07", "GF-18", "GF-28", "GF-35", "GF-36", "GF-40", "GF-41", "GF-42", "GF-44", "GF-47", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-93", "GF-106", "GF-107", "GF-113", "GF-114", "GF-116", "GF-117", "GF-118", "GF-119", "GF-127", "GF-128", "GF-131", "GF-132", "GF-134", "GF-135", "GF-136", "GF-142", "GF-144", "GF-145", "GF-157", "GF-158", "GF-159", "GF-164", "GF-165", "GF-166", "GF-167", "GF-168", "GF-176", "GF-178", "GF-180", "GF-185", "GF-186", "GF-209", "GF-210", "GF-222", "GF-223", "GF-224", "GF-253", "GF-273", "GF-274", "GF-294", "GF-295", "GF-328", "GF-329", "GF-330", "CC-51", "CC-52", "CC-53", "CC-54", "CC-57", "CC-59", "CC-60", "CC-64", "CC-65", "CC-66", "CC-67", "CC-68", "CC-56", "CC-61"]
 external_sources = [
   "Erdős 1948: irrationality of E(2)",
   "Borwein 1991: irrationality of Σ 1/(qⁿ + r) for integers q ≥ 2 and rational r ≠ 0 with r ≠ −qⁿ",
@@ -396,7 +396,7 @@ discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
 evidence = "paper"
-registry_ids = ["GF-01", "GF-02", "GF-296"]
+registry_ids = ["GF-01", "GF-02", "GF-296", "GF-464", "GF-483", "GF-499", "GF-541", "GF-546"]
 external_sources = [
   "Kempner 1916: transcendence of Σ 2^{−2^k}",
   "Liouville 1844: transcendence of Liouville numbers",
@@ -419,7 +419,7 @@ discrepancy_status = "open"
 digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
-registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322"]
+registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-557", "GF-562", "GF-565", "GF-567", "GF-568", "GF-570", "GF-571", "GF-572", "GF-576", "GF-578", "GF-579", "GF-580", "GF-582", "GF-583"]
 external_sources = [
   "Borel 1950: conjectured normality of every algebraic irrational in every integer base",
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits",
@@ -441,7 +441,7 @@ discrepancy_status = "open"
 digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
-registry_ids = ["CC-01", "CC-02", "CC-06", "CC-42", "CC-43", "CC-50", "OP-11", "GF-09", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "LS-01", "GF-138", "GF-171", "GF-172", "GF-182", "GF-199", "GF-203", "GF-206", "GF-232", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-251", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-276", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-303", "GF-304", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-320", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-327"]
+registry_ids = ["CC-01", "CC-02", "CC-06", "CC-42", "CC-43", "CC-50", "OP-11", "GF-09", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "LS-01", "GF-138", "GF-171", "GF-172", "GF-182", "GF-199", "GF-203", "GF-206", "GF-232", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-251", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-276", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-303", "GF-304", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-320", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-327", "CC-05", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
@@ -460,7 +460,7 @@ discrepancy_status = "open"
 digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
-registry_ids = ["CC-08", "CC-12", "CC-50", "SY-21", "SY-22", "SY-23", "GF-174", "GF-184", "GF-243", "GF-261", "GF-269", "GF-271", "GF-276", "GF-288", "GF-327"]
+registry_ids = ["CC-08", "CC-12", "CC-50", "SY-21", "SY-22", "SY-23", "GF-174", "GF-184", "GF-243", "GF-261", "GF-269", "GF-271", "GF-276", "GF-288", "GF-327", "GF-465", "GF-469", "GF-476", "GF-484", "GF-490", "GF-495", "GF-504", "GF-509", "GF-516", "GF-522", "GF-528", "GF-533", "GF-540", "GF-545", "GF-563"]
 external_sources = [
   "Bailey–Borwein–Plouffe 1997: base-16 digit-extraction formula for π",
   "Bailey–Crandall 2001: normality of BBP-type constants under their Hypothesis A on an associated dynamical sequence",
@@ -499,7 +499,7 @@ discrepancy_status = "partial"
 digit_frequency_status = "partial"
 barrier_status = "barrier_proved"
 evidence = "lean+paper"
-registry_ids = ["GF-36", "GF-40", "GF-41", "GF-42", "GF-44", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-93", "GF-106", "GF-107", "GF-113", "GF-114", "GF-116", "GF-117", "GF-118", "GF-119", "GF-127", "GF-128", "GF-131", "GF-132", "GF-134", "GF-135", "GF-136", "GF-142", "GF-144", "GF-145", "GF-157", "GF-158", "GF-159", "GF-164", "GF-165", "GF-166", "GF-167", "GF-168", "GF-176", "GF-178", "GF-180", "GF-185", "GF-186", "GF-188", "GF-189", "GF-191", "GF-196", "GF-209", "GF-210", "GF-212", "GF-222", "GF-223", "GF-224", "GF-228", "GF-229", "GF-230", "GF-231", "GF-252", "GF-253", "GF-273", "GF-274", "GF-294", "GF-295", "GF-328", "GF-329", "GF-330", "GF-331", "CC-51", "CC-52", "CC-53", "CC-54", "CC-57", "CC-58", "CC-59", "CC-60", "CC-62", "CC-64", "CC-65", "CC-66", "CC-67", "CC-68"]
+registry_ids = ["GF-36", "GF-40", "GF-41", "GF-42", "GF-44", "GF-51", "GF-52", "GF-57", "GF-58", "GF-64", "GF-65", "GF-66", "GF-69", "GF-93", "GF-106", "GF-107", "GF-113", "GF-114", "GF-116", "GF-117", "GF-118", "GF-119", "GF-127", "GF-128", "GF-131", "GF-132", "GF-134", "GF-135", "GF-136", "GF-142", "GF-144", "GF-145", "GF-157", "GF-158", "GF-159", "GF-164", "GF-165", "GF-166", "GF-167", "GF-168", "GF-176", "GF-178", "GF-180", "GF-185", "GF-186", "GF-188", "GF-189", "GF-191", "GF-196", "GF-209", "GF-210", "GF-212", "GF-222", "GF-223", "GF-224", "GF-228", "GF-229", "GF-230", "GF-231", "GF-252", "GF-253", "GF-273", "GF-274", "GF-294", "GF-295", "GF-328", "GF-329", "GF-330", "GF-331", "CC-51", "CC-52", "CC-53", "CC-54", "CC-57", "CC-58", "CC-59", "CC-60", "CC-62", "CC-64", "CC-65", "CC-66", "CC-67", "CC-68", "CC-56", "CC-61"]
 external_sources = ["Senge–Straus 1973 and Stewart 1980: finiteness of integers with bounded digit sums in two multiplicatively independent bases (non-dyadic infinite-mass barrier)", "Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint"]
 summary = "CC-51–CC-54 apply to ordinary, odd-index, plus, squarefree and squarefree-plus sums. At every fixed stretch k ≥ 1 the five binary laws have positive word probabilities and strictly more zeros than ones. Simple normality fails in every power-of-two radix, including for E(2), E(4), E∗(2), plus stretches 1–15, squarefree plus 1–14 and E_+(8) in bases 4 and 8. Each value at B is normal in base B exactly when B is not a power of two. In particular E(9), E(25), E(100) are normal in bases 3, 5, 10 respectively. CC-53 encloses the limiting binary discrepancies for E(4), E(8) and E∗(2) below 0.136, 0.260 and 0.032 respectively. The critical squarefree mean carry equals its zero probability, above 0.514. The older signed estimate with 0.0581033 for k ≥ k_0 describes its own method. CC-54 describes the trend as k → ∞ after digit limits, not D_N → 1 for fixed k. For every integer b ≥ 2 and fixed k ≥ 1 the five sums at bᵏ are normal in base b exactly when b is not a power of two. The independent cases have a quantitative word law (CC-57). The order-r divisor series at 2ᵏ is normal in base 2 exactly when r ≥ 2 is not a power of two, and otherwise every binary word still has positive limiting frequency. The order-(b−1) series at bᵏ is normal in base b for b ≥ 3. For order four, CC-58 gives strict binary zero bias at every dyadic stretch and separates the one-bit frequencies at stretches 1 through 3. CC-62 separates them at all stretches, with more zeros at odd positions exactly for even stretches. The b^ω(n) series at bᵏ is nonnormal and disjunctive in base b for all b ≥ 2. CC-59 separates the five limiting binary discrepancies at parameter 2. Within each family the limiting discrepancy increases strictly with dyadic stretch and the entropy rate decreases strictly (CC-60). For rational translates by a/3ʲ with 3 ∤ a of the five sums at 2ᵏ, CC-64 and CC-65 quantify limiting discrepancy and CC-66 locates a transition in the length of overlapping word tests. The original unshifted classifications and finite observation questions are unchanged. For the ordinary sum at stretch 1000 translated by 1/3¹⁰⁰, the first overlapping word length with limiting total variation above 80 percent is 163, using Ringer’s preprint and a finite certificate."
 open_frontier = "Exact limiting digit frequencies for unrestricted residue filters and other coefficients, exact optimizing intervals and effective convergence rates for the resonant laws remain outside these results. The resonant divisor-order classification alone does not decide simple normality for general power-of-two orders."

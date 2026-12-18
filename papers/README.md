@@ -2,13 +2,16 @@
 
 [Unreleased manuscript candidates and current scope notes](CANDIDATES.md)
 
-**December 2026 alphaXiv publications** (12 December 2026, AI Track, manual owner web-form submissions; screening on alphaXiv is not peer review, and cross-model review is not independent human peer review; see [alphaxiv-records.toml](alphaxiv-records.toml)):
+**December 2026 alphaXiv publications** (12 and 15 December 2026, AI Track, manual owner web-form submissions; screening on alphaXiv is not peer review, and cross-model review is not independent human peer review; see [alphaxiv-records.toml](alphaxiv-records.toml)):
 
 | | Manuscript | Version | Directory | alphaXiv | Status |
 | --- | --- | --- | --- | --- | --- |
 | P | Lower bounds for the number of ones in binary expansions of quadratic irrationals | 1.0 | [candidate-p-quadratic-binary-ones-short-v1](candidate-p-quadratic-binary-ones-short-v1) | [published](https://www.alphaxiv.org/abs/2612.quadratic-binary-ones) | Published (`v1`, CC BY 4.0) |
 | I | Polynomial Images of Stoneham Numbers | 3.0 | [01-stoneham-polynomials-v3](01-stoneham-polynomials-v3) | [published (`v2`)](https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers) | Published (`v2`, CC BY 4.0; updates v2.0) |
 | S | A sharp lower bound for the gap from maximal discrepancy of radix orbits, with applications to π and log 2 | 1.0 | [candidate-s-radix-discrepancy-gap-v1](candidate-s-radix-discrepancy-gap-v1) | [published](https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap) | Published (`v1`) |
+| — | Normal subsums of the logarithm series at iterated-logarithm cost | 1.4 | [public-2612/normal-subsums](public-2612/normal-subsums) | [published](https://www.alphaxiv.org/abs/2612.normal-subsums-logarithm) | Published (`v1`, 15 Dec 2026) |
+| — | Normal subsums for every nonempty proper union in a partition of the logarithm series | 1.0 | [public-2612/normal-partitions](public-2612/normal-partitions) | [published](https://www.alphaxiv.org/abs/2612.normal-partitions-logarithm) | Published (`v1`, 15 Dec 2026) |
+| — | First-order discrepancy of the Copeland–Erdős decimal | 1.1 | [public-2612/prime-decimal](public-2612/prime-decimal) | [published](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) | Published (`v1`, 15 Dec 2026) |
 | VII | Synthetic Arithmetic Expansions and Prescribed Discrepancy | 2.0 | [07-synthetic-expansions-v2](07-synthetic-expansions-v2) | held (`v1` live) | Held for independent human review (Gate G3) |
 | O | Exact Binary Word Coverage and Maximal Discrepancy for Euler's Cube | 1.0 | [candidate-o-euler-cube-coverage-v1](candidate-o-euler-cube-coverage-v1) | held | Held for independent human review & priority check |
 

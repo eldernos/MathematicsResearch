@@ -1,5 +1,7 @@
 # Principal results
 
+> **Snapshot at Phase 46.** This document has not been updated since. For current results see [docs/results.md](results.md) and the [running review](../review/Review.html).
+
 This page holds the full statements of the research's principal results, with their evidence labels and exact scopes. It carries the text that used to sit on the front page of the [README](../README.md), moved here unchanged so that the README can stay a short entry point. The [research site](https://eldernos.github.io/MathematicsResearch/results/) presents the six Phase 34 flagships in a more compact form, and the [curated result index](results.md) gives the registry entry of every result.
 
 **Contents.** [Phase 46 results](#phase-46-results) · [Phase 45 results](#phase-45-results) · [Phase 34 results](#phase-34-results) · [Results through Phase 33](#results-through-phase-33) · [Flagship statements](#flagship-statements) · [Principal theorems](#principal-theorems) · [Classical targets status](#classical-targets-status) · [Results by topic](#results-by-topic) · [Open problems and limitations](#open-problems-and-limitations) · [Reading paths](#reading-paths)

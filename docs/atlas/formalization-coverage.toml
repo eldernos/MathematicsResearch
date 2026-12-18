@@ -1,4 +1,7 @@
 # Formalization at the Phase 46 Wave IV integration checkpoint.
+# This file is a Phase 46 snapshot with a few later partial additions. It was not regenerated for Phases 47 to 77,
+# so a result registered after Phase 46 is absent unless it appears below, and absence does not mean it is unformalized.
+# For the current declaration-level status of any result, use docs/registry/ and docs/data/declarations.json.
 # Headlines are the registered statements. Declarations may prove a proper part of a headline.
 # A finite certificate without an instance-specific Lean proof counts as unformalized.
 # Empty dependency lists mean no separate external analytic theorem was identified for the listed claim.

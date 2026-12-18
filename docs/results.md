@@ -816,7 +816,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 
 ### ST-01 · Polynomial images of odd-prime-power Stoneham numbers
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define
 
@@ -840,7 +840,7 @@ For every polynomial *P* with rational coefficients and degree at least one, the
 
 ### ST-02 · Products of Stoneham numbers along one odd-prime axis
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2 and let *p* be an odd prime with *p* ∤ *b*. For positive integers *m* and *e* write
 
@@ -868,7 +868,7 @@ is normal in base *b*. For example, α(2, 3) · α(2, 9) is normal in base 2.
 
 ### ST-03 · Exact denominator profile of the binary Stoneham square
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For an integer *n* ≥ 0 let *T*<sub>*n*</sub> be the set of ordered pairs (*i*, *j*) of positive integers with 3ⁱ + 3ʲ ≤ *n*, and put
 
@@ -899,7 +899,7 @@ For *n* < 81 the denominator *q*<sub>*n*</sub> equals 1 on [0, 6), 9 on [6, 12),
 
 ### ST-04 · Combinations with a unique leading monomial
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *p* and α(*b*<sup>*m*</sup>, *p*<sup>*e*</sup>) be as in ST-02. Call a product of *d* ≥ 0 such numbers, with arbitrary positive *m* and *e* in each factor, a monomial of degree *d*; the empty product is the monomial 1 of degree 0. Let *μ* be a monomial of degree *d* ≥ 1, let *c* ≠ 0 be rational, and let *μ*₁, …, *μ*<sub>*k*</sub> be monomials of degree less than *d* with rational coefficients *a*₁, …, *a*<sub>*k*</sub>. Then
 
@@ -921,7 +921,7 @@ is normal in base *b*.
 
 ### ST-05 · Joint uniform distribution of distinct Stoneham powers
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *p* and *e* be as in ST-01, and let *r*₁, …, *r*<sub>*d*</sub> be distinct positive integers. Then the points
 
@@ -983,7 +983,7 @@ In particular α(2, 3) · α(2, 5) is transcendental.
 
 ### ST-08 · Normality of single Stoneham components with odd parameter
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2, let *c* ≥ 3 be odd with gcd(*b*, *c*) = 1, and let *m* ≥ 1. Put
 
@@ -1005,7 +1005,7 @@ Then *T*<sub>*b*,*c*,*m*</sub> and *m* · *T*<sub>*b*,*c*,*m*</sub> are normal i
 
 ### ST-09 · Polynomially spaced insertions preserve binary normality
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *S* be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 0, and for a positive integer *r* put
 
@@ -1027,7 +1027,7 @@ For every *r* ≥ 1 the number *S* + *Z*<sub>*r*</sub> is normal in base 2. More
 
 ### ST-10 · Superlinear ternary word complexity of the binary Stoneham number
 
-**Evidence:** Written proof · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Written proof · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For every real *C* > 0 and every sufficiently large integer *L*, the ternary words of length *L* that start at digit positions 1, 2, …, 1 + ⌊*CL*⌋ of α are pairwise distinct. Consequently, if *p*₃(*L*) is the number of distinct words of length *L* occurring in the ternary expansion of α, then *p*₃(*L*)/*L* → ∞.
 
@@ -1041,7 +1041,7 @@ Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For ever
 
 ### ST-11 · Polynomial images for every coprime Stoneham parameter above two
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2 and *c* > 2 be coprime integers. Define
 
@@ -1063,7 +1063,7 @@ For every nonconstant polynomial *P* with rational coefficients, *P*(α<sub>*b*,
 
 ### ST-12 · The parameter-two square and its exact prefix denominators
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 For every odd integer *b* ≥ 3, let α be the sum of 1/(2ʲ *b*<sup>2ʲ</sup>) over *j* ≥ 1. Then α² is normal in base *b*. Let *q*ₙ be the reduced denominator of the shifted square prefix obtained by summing over ordered pairs of positive indices *i*, *j* with 2ⁱ + 2ʲ ≤ *n*. Each pair contributes
 
@@ -1084,7 +1084,7 @@ For *n* < 4 the denominator is 1. On every shell 2ᵏ ≤ *n* < 2ᵏ⁺¹ with *
 
 ### ST-13 · Odd prime-power degrees at Stoneham parameter two
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd, let *q* be an odd prime and let *r* ≥ 0. For every rational polynomial *P* of degree exactly *q*ʳ, the number *P*(α<sub>*b*,2</sub>) is normal in base *b*. In particular, every cubic with nonzero leading coefficient is allowed, with arbitrary lower coefficients.
 
@@ -1144,7 +1144,7 @@ For each *h* ≥ 1 there are arbitrarily late exponents *K*, *L* ≥ *h* with *P
 
 ### ST-16 · Tied leading degrees with divisible coefficients
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Fix *b* ≥ 2, an odd prime *p* ∤ *b*, a product *M* of *d* ≥ 1 factors α(*b*ᵐ, *p*ᵉ) with *m*, *e* ≥ 1, and finitely many products *M*ᵢ of degrees at most *d*. There exists an integer *H* ≥ 0 such that for every choice of integers *a*ᵢ the following number is normal in base *b*.
 
@@ -1163,7 +1163,7 @@ M+p^H\sum_i a_i M_i
 
 ### ST-17 · Alternate radices for polynomial images and excess zeros in radix 48
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *c* ≥ 2 and *a*, *d* ≥ 1 be integers. Every rational polynomial in α<sub>*b*,*c*</sub> of degree at most *d* is nonnormal in radix *b*ᵃ*c* if *a* > (*c*ᵈ − 1) log<sub>*b*</sub> *c*. When *d* < *c*, the condition *a* > *d* log<sub>*b*</sub> *c*/(*c* − *d*) also suffices.
 
@@ -1186,7 +1186,7 @@ For the binary-normal square α<sub>2,3</sub>², let *v* = 3/log₂ 48. Every fi
 
 ### ST-18 · Power-saving discrepancy for odd-prime Stoneham polynomials
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *x* be a rational linear combination as in ST-04 with a unique nonzero monomial of largest degree *d* ≥ 1. In particular *x* may be any degree-*d* polynomial in α<sub>*b*,*p*ᵉ</sub> for an odd prime *p* ∤ *b*. There is a computable constant *C* depending on the fixed data such that for every *N* ≥ 2 the base-*b* interval discrepancy satisfies
 
@@ -1209,7 +1209,7 @@ In degrees two and three the sharper bounds are *O*(*N*<sup>−1/6</sup>(1 + log
 
 ### ST-19 · Exact prefix denominators of a parameter-two quadratic
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let α be the positive-index Stoneham number α(*b*, 2) of ST-12, with odd radix *b* ≥ 3. Fix integers *A* ≠ 0, *B*, *C*₀. Let *R*ₙ be the shifted rational prefix of *A*α² + *B*α + *C*₀, obtained by keeping every term of radix exponent at most *n* in the ordered expansion and multiplying by *b*ⁿ. Write *v* for the 2-adic valuation, with *v*(0) = +∞. Put *a* = *v*(2*A*) and *s* = *v*(*b*² − 1) − 1. There is an explicit κ ∈ ℚ₂ depending on *b*, *A*, *B* such that, throughout 3 · 2ᵏ⁻¹ ≤ *n* < 2ᵏ⁺¹ for *k* ≥ 1, the reduced denominator of *R*ₙ is
 
@@ -1230,7 +1230,7 @@ If κ is algebraic over ℚ then *q*ₖ → ∞. For integers *h* ≥ 0 and *a* 
 
 ### ST-20 · A normality criterion and discrepancy bounds for every rational quadratic
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 With *b*, α, *A*, *B*, *C*₀ and *q*ₖ as in ST-19, let *x* = (*A*α² + *B*α + *C*₀)/*D* for a positive integer *D*. Then *x* is normal in base *b* if and only if *q*ₖ → ∞. In particular, algebraicity of κ suffices. For every such *x*, the extreme interval discrepancy of the first *N* fractional parts {*b*ⁿ*x*}, starting at *n* = 0, satisfies
 
@@ -1290,7 +1290,7 @@ Choose *A* = 1 and *B* = −2 in ST-19. Fix integers *k* ≥ 1, *s* ≥ 2 and *H
 
 ### ST-23 · Normality of all quartics at parameter two
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 For every odd radix *b* ≥ 3 and every rational polynomial *P* of degree exactly four, *P*(α(*b*, 2)) is normal in base *b*. In particular the fourth power of the positive-index Stoneham number is normal in its construction base.
 
@@ -1305,7 +1305,7 @@ For every odd radix *b* ≥ 3 and every rational polynomial *P* of degree exactl
 
 ### ST-24 · Parameter-two polynomial normality in degrees three through fifteen
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). For every rational polynomial *P* of degree 3 through 15, *P*(α) is normal in base *b*. The powers with exponents 3 through 15 together with either α or α² have jointly uniformly distributed base-*b* shifts.
 
@@ -1389,7 +1389,7 @@ In particular liminf *D*<sub>*N*</sub>(*x*) = 0.
 
 ### ST-28 · Power-saving discrepancy for coprime Stoneham parameters
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *c* ≥ 2 be coprime, let α = α(*b*, *c*) be the positive-index Stoneham number and let *P* be a rational polynomial of degree *d* ≥ 1. If *c* > 2, then for every *N* ≥ 2 the extreme interval discrepancy in base *b* satisfies
 
@@ -1428,7 +1428,7 @@ For the binary product α(2,3)α(2,5), the upper extreme interval discrepancy is
 
 ### ST-30 · Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 For the shifted parameter-two quadratic *X*² − 2*X* at odd radix *b* ≥ 3 with λ = −Log *b* ∈ 4ℤ₂ and *s* = *v*₂(*b*² − 1) − 1, the 2-adic intercept *C*(λ) and parameter κ₀(λ) = −*C*(λ)/λ satisfy the exact base-change functional equations *C*(2λ) − 2*C*(λ) = 2λ + 1 − *e*<sup>2λ</sup> and κ₀(2λ) − κ₀(λ) = (*e*<sup>2λ</sup> − 1 − 2λ)/(2λ). Both functions are transcendental over ℂ(λ, *e*<sup>λ/2ᵐ</sup> : *m* ≥ 0). The map λ ↦ κ₀(λ) is a bijective isometry of 4ℤ₂ onto −1 + 4ℤ₂ with derivative 1 + *O*(2<sup>*s*+2</sup>).
 
@@ -1446,7 +1446,7 @@ Define integers by *Z*₁ = 2 − 2*b*² and *Z*<sub>*k*+1</sub> = 2 + 2*b*<sup>
 
 ### ST-31 · Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). The leading upper-set mass *M*<sub>*d*</sub>(*t*) is an ordinary integer for every real *t*, depends on [1, 2) only on *t* truncated after its *d*-th binary one, and is computed by a *d*(*d* + 1)/2-state digit automaton. For every degree 3 ≤ *d* ≤ 120, *M*<sub>*d*</sub>(*t*) ≠ 0 on all of [1, 2), with exact minimal certification precision *L*<sub>*d*</sub> = 1 + max<sub>*t*</sub> *v*₂(*M*<sub>*d*</sub>(*t*)).
 
@@ -1487,7 +1487,7 @@ For each fixed nonrectangular shape (*a*, *b*), distinct active shells retaining
 
 ### ST-33 · Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd and α = α(*b*, 2). For every degree *d* ≥ 1, the minimum orbit order *F*(*d*) = min {Φ(*c*) : |*c*| = *d*, *K*(*c*) < 2} equals *G*(*d*) = Σ<sub>*k*=1..*d*</sub> ⌊log₂ *k*⌋, attained by exactly two multisets when *d* + 1 is not a power of two and one when it is. Consequently the minimum 2-adic valuation of the leading mass *M*<sub>*d*</sub>(*t*) on [1, 2) is *v*₂(*d*!) + *G*(*d*), attained on the explicit interval *J*<sub>*d*</sub>, where *M*<sub>*d*</sub> never vanishes. Here 2<sup>*r*</sup> − 1 ≤ *d* ≤ 2<sup>*r*+1</sup> − 2, and *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2) when *d* = 2<sup>*r*</sup> − 1, otherwise *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2 − 2<sup>−*r*</sup>); in both cases its length is at least 2<sup>−*r*</sup>.
 
@@ -1547,7 +1547,7 @@ For every pair of distinct odd primes *p* < *q*, infinitely many radices *B* ≥
 
 ### SY-17 · Polynomial and linear images of synthetic series
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For factorial schedules and positive valuation order, every nonconstant rational polynomial of the principal series is normal. For insertion positions t times the d-th powers, every rational polynomial image of degree r with 1 ≤ r < d and r ≤ s is normal. Distinct retained primes and distinct positive orders on the common schedule also give jointly uniform families under the stated growth hypotheses.
 
@@ -1561,7 +1561,7 @@ For factorial schedules and positive valuation order, every nonconstant rational
 
 ### OP-14 · Normality of the flagship square and quadratic forms
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For a fixed odd off-radix prime and positions t kᵈ with d ≥ 3, every nonconstant rational polynomial of total degree at most two in distinct positive valuation orders is normal. In particular the binary cubic-schedule number and its square are jointly normal.
 
@@ -3357,7 +3357,7 @@ For every integer *p* ≥ 2 the set *S*ₚ of DS-05 has Hausdorff dimension log 
 
 ### SY-02 · All-prefix normality switch for valuation-scheduled series
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 At the kth insertion use the reciprocal of p raised to s times the valuation of k. Let p be a prime coprime to the radix. On any strictly increasing schedule of multiples of the order of the radix modulo p, with the kth position at least k², the discrepancy tends to one at s = 0 and to zero at each positive integer order.
 
@@ -3372,7 +3372,7 @@ At the kth insertion use the reciprocal of p raised to s times the valuation of 
 
 ### SY-03 · Cubic positive expansions prescribing limiting discrepancy
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 Every real δ in [0,1] is the ordinary limiting extreme discrepancy of a positive rational-coefficient cubic expansion. For the balanced retired-state choice the error is O(1/∛N) on all prefixes.
 
@@ -3385,7 +3385,7 @@ Every real δ in [0,1] is the ordinary limiting extreme discrepancy of a positiv
 
 ### SY-04 · Worst change of finite discrepancy under translation
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 For every real z, integer radix b ≥ 2 and positive N, the maximum over all x of the absolute change from the discrepancy of x to that of x + z equals one minus the discrepancy of z. Equality holds at x = 0.
 
@@ -3400,7 +3400,7 @@ For every real z, integer radix b ≥ 2 and positive N, the maximum over all x o
 
 ### SY-05 · Liouville numbers with prescribed limiting discrepancy
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For every radix b ≥ 2 and every δ in [0,1], positive programmable coefficients yield a Liouville number with full discrepancy limit δ. A computable δ gives a computable Liouville number.
 
@@ -3413,7 +3413,7 @@ For every radix b ≥ 2 and every δ in [0,1], positive programmable coefficient
 
 ### SY-12 · A finite circle bound for sparse translations
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 For every positive sample length, the discrepancy change under addition is at most twice the displacement tolerance plus the fraction of shifts farther than that tolerance from an integer. For binary insertions at k(k+1) the exception count is bounded using the integer square root.
 
@@ -3428,7 +3428,7 @@ For every positive sample length, the discrepancy change under addition is at mo
 
 ### SY-13 · Prescribing limits of orbit measures with rational insertions
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 On the circle, precisely the nonempty compact connected sets of radix-invariant probability measures occur as sets of subsequential orbit-measure limits. These sets can be realized using positive rational coefficients on a fixed cubic schedule. Every ordered pair of lower and upper discrepancies in [0,1] can be prescribed.
 
@@ -3441,7 +3441,7 @@ On the circle, precisely the nonempty compact connected sets of radix-invariant 
 
 ### SY-16 · Quantitative convergence on polynomial schedules
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For fixed odd p and positive s, the complete-period proof gives exponents s/d and (d−s−1)/d in the error at degree d > s+1, with an additional logarithmic insertion-neighborhood error. In the binary cubic example with p = 3 and s = 1 this gives O(1/∛N).
 
@@ -3455,7 +3455,7 @@ For fixed odd p and positive s, the complete-period proof gives exponents s/d an
 
 ### SY-24 · Sharp translation rates for the multiplicative Lambert families
 
-**Evidence:** Written proof · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (draft)
+**Evidence:** Written proof · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (posted on alphaXiv)
 
 For the Phase 17 binary multiplicative Lambert family of support parameter δ, the worst discrepancy change after translation equals its discrepancy deficit at each positive N. Its asymptotic order is log log N divided by the (1−δ)-th power of log N.
 
@@ -3468,7 +3468,7 @@ For the Phase 17 binary multiplicative Lambert family of support parameter δ, t
 
 ### OP-01 · Exact limiting discrepancy spectrum for addition
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 In every integer radix b ≥ 2, α, β, γ in [0,1] are the ordinary limiting extreme discrepancies of x, y and x+y exactly when max(0, α+β−1) ≤ γ ≤ 1−|α−β|.
 
@@ -3483,7 +3483,7 @@ In every integer radix b ≥ 2, α, β, γ in [0,1] are the ordinary limiting ex
 
 ### OP-02 · Uniform cubic realization with algebraically independent inputs
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 Every admissible addition triple is realized with simultaneous all-prefix error O(N raised to −1/3), uniformly over triples for fixed radix and retained odd off-radix prime. The inputs may be algebraically independent and computable from computable target weights.
 
@@ -3497,7 +3497,7 @@ Every admissible addition triple is realized with simultaneous all-prefix error 
 
 ### OP-03 · Spectrum of any finite family of summands and its sum
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 For d summands and their total, the d+1 limiting discrepancy deficits range over the unit cube subject to each deficit being at most the sum of the others.
 
@@ -3524,7 +3524,7 @@ For every fixed rational matrix the limiting discrepancy spectrum of its rows is
 
 ### OP-05 · Translation deficits form finite and asymptotic pseudometrics
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 One minus the extreme discrepancy of x−y is a translation-invariant pseudometric at every positive sample length. At length at least two its zero set consists exactly of differences fixed modulo one by radix multiplication. Its upper limit is again a pseudometric. Integer multiplication has Lipschitz bound equal to the absolute multiplier.
 
@@ -3539,7 +3539,7 @@ One minus the extreme discrepancy of x−y is a translation-invariant pseudometr
 
 ### OP-06 · Rational scalar ring and fixed-point lifts
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 A rational multiplier preserves the entire numerical-preserver kernel exactly when its reduced denominator divides a radix power. Membership for one scaled preserver is decided mathematically by concentration of its nearest-integer residues on a single class. For power-related radices the intersection kernel is that of the common gcd power.
 
@@ -3552,7 +3552,7 @@ A rational multiplier preserves the entire numerical-preserver kernel exactly wh
 
 ### OP-07 · Boundary spectrum and inverse inequality for integer dilation
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 When the discrepancy of mx tends to one, the attainable full discrepancy limits of x form the closed interval from 1/m₀ to 1, where m₀ is the largest divisor of |m| coprime to the radix. An explicit finite inverse bound also forces discrepancy of x to tend to zero when that of mx tends to zero.
 
@@ -5584,7 +5584,7 @@ Let *k* ≥ 2, let *A* be an integer not divisible by 3, and let *u*, *N* ≥ 0.
 
 ### SY-01 · Denominators of shifted valuation-scheduled prefixes
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For an off-radix prime p, every shifted prefix on an increasing schedule of multiples of the order of b modulo p has reduced denominator p raised to s times the integer base-p logarithm of its last inserted index K. The coefficient at k is the reciprocal of p raised to s times the p-adic valuation of k.
 
@@ -5598,7 +5598,7 @@ For an off-radix prime p, every shifted prefix on an increasing schedule of mult
 
 ### SY-06 · A positive sum on infinitely many denominator primes
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 In the binary sum indexed by odd prime powers m from the prime 3 and the primes congruent to 2 modulo 3, put coefficient 1/m at position 2 raised to m squared. The infinite sum has discrepancy O(1/√log N). Every nonzero finite rational combination of its prime components is binary normal.
 
@@ -5611,7 +5611,7 @@ In the binary sum indexed by odd prime powers m from the prime 3 and the primes 
 
 ### SY-11 · Geometric grouping and positive programmed states
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 A weighted finite geometric group equals its designated final inverse radix power. For bounded real multipliers, grouping preserves the infinite sum. Positive rational state corrections realize every specified rational fractional prefix.
 
@@ -5625,7 +5625,7 @@ A weighted finite geometric group equals its designated final inverse radix powe
 
 ### SY-18 · A positive product with a surviving prime at every cutoff
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For distinct retained primes, a rational affine correction on the second axis makes every nonempty row prefix a fixed unit modulo the first prime. The product keeps the predicted first-prime pole at every insertion cutoff and is normal if the product of the two insertion counts has a power saving in N.
 
@@ -5638,7 +5638,7 @@ For distinct retained primes, a rational affine correction on the second axis ma
 
 ### SY-19 · A normal Liouville family on factorial schedules
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 On the schedule t times k factorial, every strictly positive valuation order in the principal family gives a base-b normal Liouville number. Positive partial-sum errors and the exact prefix denominator give irrationality and Liouville approximation separately.
 
@@ -5651,7 +5651,7 @@ On the schedule t times k factorial, every strictly positive valuation order in 
 
 ### OP-08 · Exact prime-power grid inside a complete rational orbit
 
-**Evidence:** Lean + written deduction · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For an odd prime p and coprime complement Q, the stride that fixes Q and the residue modulo p generates precisely a grid of size p to the positive part of e minus the valuation of b raised to the stride minus one, for modulus pᵉQ.
 
@@ -5666,7 +5666,7 @@ For an odd prime p and coprime complement Q, the stride that fixes Q and the res
 
 ### OP-09 · Normal Liouville series retaining every odd prime
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 Insert a term at position 2 raised to 4m for each odd prime power m=pʲ. Use coefficient 1/m for p different from 3 and 1/m² for p=3. The binary series is normal and Liouville, with all-prefix discrepancy O(1/log N).
 
@@ -6579,7 +6579,7 @@ Let *b* ≥ 2, *x* real and *N* > 0. For an interval [α, β) ⊆ [0, 1] let *S*
 
 ### SY-20 · A certified upper discrepancy for the binary cubic example squared
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For the square of the binary example with p = 3, s = 1 and d = 3, the upper extreme discrepancy is at most 14035285166320179631 / 47872170047321719707829651794, below 2.94 times 10 to the power −10.
 
@@ -7876,7 +7876,7 @@ In binary Lambert coordinates, the shifted head *H*<sub>*N*</sub><sup>Lam</sup> 
 
 ### CC-46 · Non-normality and exact disjunctive word order for character Lambert series
 
-**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (posted on alphaXiv)
 
 Let χ be a nonprincipal real Dirichlet character (such as χ₄, where (χ₄ ∗ 1)(*n*) = *r*₂(*n*)/4) and set *L*<sub>χ</sub> = Σ<sub>*m*≥1</sub> χ(*m*)/(2<sup>*m*</sup> − 1). The limiting frequency of ones in the binary expansion of *L*<sub>χ</sub> is zero, with at most *O*<sub>χ</sub>(*N*/√log *N*) ones in the first *N* bits; hence *L*<sub>χ</sub> is unconditionally not simply normal in base two. Conversely, for every fixed binary word *w* and every 7/12 < *a* ≤ 1, *w* occurs at least *c*<sub>*a*,*w*,χ</sub> *H*/√log *N* times in every sufficiently late window [*N*, *N* + *H*) with *N*<sup>*a*</sup> ≤ *H* ≤ *N*. In particular *L*<sub>χ</sub> is base-2 disjunctive, and every binary word containing a one occurs Θ<sub>*w*,χ</sub>(*N*/√log *N*) times in the first *N* bits.
 
@@ -7908,7 +7908,7 @@ For the Erdős–Borwein source displacements *V*(*m*) = *v*₂(τ(*m*)), the ex
 
 ### CC-48 · Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series
 
-**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (posted on alphaXiv)
 
 Let *q*₀ ≥ 3, let *S* be a set of primes coprime to *q*₀ containing all primes in at least one reduced residue class modulo *q*₀ with reciprocal-sum density δ ∈ (0, 1), and let *c*(*n*) be a nonnegative integer multiplicative function with *c*(*p*ᵉ) ≤ *e* + 1, *c*(*p*) = 2 on *S*, and *c*(*p*) = 0 on other primes coprime to *q*₀ (for example *L*<sub>χ</sub> = Σ χ(*m*)/(2ᵐ − 1) for any nonprincipal real Dirichlet character χ, where δ = 1/2, or the index-four family supported on *p* ≡ 1 (mod 5), where δ = 1/4). Set *L*<sub>*f*</sub> = Σ<sub>*n*≥1</sub> *c*(*n*) 2⁻ⁿ.
 
@@ -8244,7 +8244,7 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 
 ### SY-08 · Jointly normal components of logarithms, pi and rational targets
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 There are explicit exact decompositions of ln 2 in binary and π in hexadecimal into geometric rays such that every finite collection of components is jointly uniform. There are also positive jointly normal components whose sum is any prescribed positive rational.
 
@@ -8259,7 +8259,7 @@ There are explicit exact decompositions of ln 2 in binary and π in hexadecimal 
 
 ### SY-09 · Taylor rays of a fixed prime sum to the logarithm of two
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For every prime p, the binary Taylor series of ln 2 sums exactly when grouped over the p-free part of the index. Within the row for r the term of index j has value 1 divided by r times p to the power j times 2 to the power r pʲ.
 
@@ -8273,7 +8273,7 @@ For every prime p, the binary Taylor series of ln 2 sums exactly when grouped ov
 
 ### SY-10 · Completion delay for positive dyadic Taylor groups
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 The greatest original index M in any positive dyadic group containing the prime-index Taylor term of ln 2 satisfies lim inf M/(p log p) ≥ 1/(1 + log 2) as p ranges over the odd primes. At cutoff N at least a constant times N log log N / log N original indices belong to unfinished groups.
 
@@ -8286,7 +8286,7 @@ The greatest original index M in any positive dyadic group containing the prime-
 
 ### SY-15 · Finite positive dyadic groups for the logarithm and factorial series
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 All binary Taylor terms of ln 2 can be partitioned into finite groups with dyadic rational sums. For the factorial series of e, every finite subset of terms containing an index at least three has a nondyadic sum.
 
@@ -8300,7 +8300,7 @@ All binary Taylor terms of ln 2 can be partitioned into finite groups with dyadi
 
 ### SY-21 · Reduced denominator rates for BBP and Bellard prefixes
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For the literal signed row sums through row M, the logarithm of the reduced shifted denominator divided by the binary shift tends to 3/2 for the hexadecimal BBP series and to 1 for Bellard’s series.
 
@@ -8314,7 +8314,7 @@ For the literal signed row sums through row M, the logarithm of the reduced shif
 
 ### SY-22 · Chebyshev approximations to shifted pi from fixed arctangent identities
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For every positive tolerance on the exponential denominator rate there is a fixed finite arctangent identity giving rational approximants to shifted π with error O(1/N) and an upper rate below the tolerance along the specified shifts.
 
@@ -8327,7 +8327,7 @@ For every positive tolerance on the exponential denominator rate there is a fixe
 
 ### SY-23 · Linear shadowing windows for shifted pi on odd rational grids
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For a fixed finite integer arctangent identity for π whose smallest denominator is a ≥ 2, put ρ = a + √(a² + 1). At every sufficiently large binary shift n there is a rational model computed from the identity alone, with odd reduced denominator q. The upper limit of log(q)/n is at most log(2)/log(ρ), and the lower limit of the number of correct absolute-error bits divided by n is at least 1/log(ρ).
 
@@ -13178,7 +13178,7 @@ Consequently, no approximant family with positive denominator rate log *q*<sub>*
 
 ### SY-07 · Positive rational multiples with prescribed total
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 Every positive real is the sum of positive rational multiples of any prescribed sequence of strictly positive real numbers.
 
@@ -13192,7 +13192,7 @@ Every positive real is the sum of positive rational multiples of any prescribed 
 
 ### SY-14 · A limit on finite functional constructions from lacunary rays
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 The generating functions for positive-order polylogarithms, the standard four-term BBP formula, the exponential, nonintegral binomials and the alternating Apéry series lie outside the differential algebra over rational functions of any finite list of series having polylogarithmic support counts.
 
@@ -13204,7 +13204,7 @@ The generating functions for positive-order polylogarithms, the standard four-te
 
 ### OP-12 · Sparse numerical preservers with visible product and sharp rates
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 Two explicit irrational numerical preservers in every radix have product bʳ/(bʳ−1) outside the numerical-preserver kernel for r ≥ 2. For missing-digit insertion sets of dimension σ as specified in the note, the exact order of the worst discrepancy change is (log N / N) raised to 1−σ.
 
@@ -13793,7 +13793,7 @@ Publication status is maintained in [papers/README.md](../papers/README.md). No 
 
 ### I. Polynomial Images of Stoneham Numbers (version 2.0)
 
-**Status:** draft · **Results:** [ST-11](#st-11) · [ST-01](#st-01) · [ST-02](#st-02) · [ST-03](#st-03) · [Directory](../papers/01-stoneham-polynomials-v2)
+**Status:** published · **Results:** [ST-11](#st-11) · [ST-01](#st-01) · [ST-02](#st-02) · [ST-03](#st-03) · [Directory](../papers/01-stoneham-polynomials-v2)
 
 For coprime integers b ≥ 2 and c ≥ 2 let α(b,c) = Σ c^(−j) b^(−c^j), summed over j ≥ 1. Mira Cult’s public, unrefereed notes S08 (2026, Theorem 1.1 and Corollaries 1.2–1.3) show that for c > 2 every nonconstant rational polynomial in α(b,c) is normal in base b and that the distinct powers of α(b,c) are jointly normal. We give a complete kernel-verified Lean 4 proof of this ordinary case; its arithmetic step is an inclusion–exclusion argument showing that the leading prefix denominators lose only a bounded power of each prime of c. S08, Theorem 1.1(b), already gives an effective power saving with an unspecified exponent; we give the explicit scalar exponent δ_d = 1/(2(2^(d+1) − 2)) in degree d. At c = 2 and odd b ≥ 3 we determine the prefix denominators of α(b,2)^2, prove its normality, and give a denominator criterion for quadratics. A written transfer from exact finite certificates proves normality of every rational polynomial of degree 3 through 120, of degree 128, or of degree ep^r for sixteen pairs (e,p) and r ≥ 0. We determine the least 2-adic valuation of the leading mass in every degree, and show that nonvanishing of this mass on a family of open intervals of full measure would suffice in each degree. Normality of the resonant quadratic α(b,2)^2 − 2α(b,2) remains open for every odd radix b ≥ 3.
 
@@ -13823,13 +13823,13 @@ For fixed finite rational identities for log 2 built from balanced algebraic tra
 
 ### VI. Disjunctive but Nonnormal Multiplicative Lambert Series (version 1.0)
 
-**Status:** draft · **Results:** [CC-48](#cc-48) · [Directory](../papers/06-multiplicative-lambert)
+**Status:** published · **Results:** [CC-48](#cc-48) · [Directory](../papers/06-multiplicative-lambert)
 
 Let c be a nonnegative integer-valued multiplicative function with c(p^e) <= e+1. Suppose that c(p) = 2 for the primes of a set S that contains a reduced residue class and satisfies sum_{p <= x, p in S} 1/p = delta log log x + O(1) with 0 < delta < 1, that c(p) = 0 at the other primes not dividing a fixed modulus, and that c(p_0^{2u}) = 2u+1 for one p_0 in S and all u >= 0. Examples are c = chi*1 for a nonprincipal real Dirichlet character chi (delta = 1/2; for chi_4 this is r_2(n)/4) and an analogue with c(p) = 2 exactly at the primes p = 1 (mod 5) (delta = 1/4). For L = sum c(n) 2^{-n} = sum (c*mu)(m)/(2^m - 1) and every fixed a > 7/12, each fixed binary word containing a one occurs between constant multiples of H/(log N)^{1-delta} times among the shifts in [N, N+H), uniformly for N^a <= H <= N, and the all-zero word occurs H - Theta(H/(log N)^{1-delta}) times. Hence L is disjunctive in base two, while the digit one has frequency zero. For 1 + 4 L_{chi_4} = theta_3(1/2)^2, Bailey, Borwein, Crandall and Pomerance (2004) had already proved that the number of ones among the first M digits is asymptotic to C_0 M/sqrt(log M); the new content is the short windows, all words, the discrepancy order and the general class. The extreme discrepancy satisfies 1 - D_N(L) of exact order (log log N)/(log N)^{1-delta}, which by the translation identity of a companion paper is the exact worst-case change of discrepancy under translation by L. For odd characters L is transcendental by a theorem of Hamieh and Murty, extended here to imprimitive characters. The finite discrepancy inequalities are verified in Lean 4; the analytic estimates are written proofs using Shiu's theorem, a Selberg sieve and the Perelli-Pintz-Salerno short-interval prime number theorem.
 
 ### VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy (version 1.0)
 
-**Status:** draft · **Results:** [SY-02](#sy-02) · [SY-01](#sy-01) · [SY-03](#sy-03) · [OP-14](#op-14) · [Directory](../papers/07-synthetic-expansions)
+**Status:** published · **Results:** [SY-02](#sy-02) · [SY-01](#sy-01) · [SY-03](#sy-03) · [OP-14](#op-14) · [Directory](../papers/07-synthetic-expansions)
 
 Fix an integer base b >= 2, a prime p not dividing b, and let t be the order of b modulo p. For an integer d >= 2, insert the coefficient p^(-s v_p(k)) at base-b position t k^d for every k >= 1. For s = 0 the extreme discrepancy tends to one, while for every integer s >= 1 the number is normal to base b; this switch holds on every strictly increasing schedule of multiples of t dominating k^2, and it has been checked by the Lean 4 kernel together with the exact reduced denominator of every shifted prefix. For odd p and d >= s+2 complete periods give an explicit power rate, and for xi = sum_k 3^(-v_3(k)) 2^(-2k^3) a short self-contained proof gives D_N <= 200 N^(-1/3). Every radix orbit is, after a finite shift, the orbit of a positive expansion of this kind, so qualitative realization of discrepancy limits and limit sets follows from classical results. Choosing the rational state after each cubic insertion from two explicit targets, with coefficient denominators at most pk, realizes every limiting discrepancy in [0,1] with error O(N^(-1/3)) uniformly in the limit, and gives explicit arithmetic realizations of every pair of lower and upper limits and of every nonempty compact connected set of invariant measures. For odd p, s >= 1 and an integer d >= 3, every nonconstant rational polynomial of total degree at most two in the numbers of this family with distinct orders s on a common schedule is normal; in particular xi^2 is normal and (xi, xi^2) is jointly normal. The proof shows that the limiting p-adic mass of the shifted prefixes has Lebesgue-null level sets, by counting isolated jumps with van der Corput's method and a second-moment argument. Finally a positive binary series using every odd prime as a denominator prime is normal and Liouville with D_N = O(1/log N), while positive rational multiples of its jointly normal components can sum to any positive rational.
 
@@ -13847,7 +13847,7 @@ Let E = sum 1/(2^n - 1) be the Erdős–Borwein constant. Whether its binary dig
 
 ### X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations (version 1.0)
 
-**Status:** draft · **Results:** [SY-04](#sy-04) · [OP-01](#op-01) · [OP-05](#op-05) · [OP-06](#op-06) · [Directory](../papers/10-discrepancy-arithmetic)
+**Status:** published · **Results:** [SY-04](#sy-04) · [OP-01](#op-01) · [OP-05](#op-05) · [OP-06](#op-06) · [Directory](../papers/10-discrepancy-arithmetic)
 
 For an integer base b >= 2 let D_N(x) be the extreme discrepancy of x, bx, ..., b^(N-1) x modulo one. We prove the finite identity sup_x |D_N(x+z) - D_N(x)| = 1 - D_N(z), attained at x = 0, and classify the translations that preserve both limiting discrepancies of every real number: they are the numbers c + w with (b-1)c an integer and (1/N) sum_{n<N} ||b^n w|| -> 0. The limits of D_N(x), D_N(y) and D_N(x+y) are exactly the triples in [0,1]^3 with max(0, alpha+beta-1) <= gamma <= 1 - |alpha-beta|. Every such triple is realized by positive rational expansions on a cubic schedule with simultaneous error O(N^(-1/3)), uniformly in the triple, by computable and algebraically independent witnesses; the analogous deficit polytope for d summands is determined. The translation deficit 1 - D_N(x-y) is a pseudometric, an exact form of Levy's concentration function comparable to the Ky Fan distance to constants. The rational scalars preserving its asymptotic kernel are exactly Z[1/b], an individual rational scaling is decided by a residue-density test, and on the boundary D_N(mx) -> 1 the attainable limits of D_N(x) form [1/m_0, 1], where m_0 is the part of m prime to b. The finite identity, the pseudometric axioms and the qualitative addition spectrum are verified by the Lean 4 kernel.
 
