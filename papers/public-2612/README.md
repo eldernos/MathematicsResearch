@@ -8,6 +8,10 @@ Christopher Anderson posted these three preprints on alphaXiv (AI Track, alphaXi
 | Normal subsums for every nonempty proper union in a partition of the logarithm series | [2612.normal-partitions-logarithm](https://www.alphaxiv.org/abs/2612.normal-partitions-logarithm) | [paper.pdf](normal-partitions/paper.pdf), 8 pages | `6cec5091ce53b23d8618691c1636af8d3f6de69f21670c1d3e8a9ae9a13c2df0` | [LS-15](../../docs/results.md#ls-15), [LS-16](../../docs/results.md#ls-16); [Phase 76 notes](../../notes/phase76/Results.md) |
 | First-order discrepancy of the Copeland–Erdős decimal, version 1.1 | [2612.copeland-erdos-discrepancy](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) | [paper.pdf](prime-decimal/paper.pdf), 12 pages | `db3d5faaae1c604884ff866b66d5552b9dd70577592083441e4627a370ffb8e5` | [CC-70](../../docs/results.md#cc-70); [Phase 76 notes, §5](../../notes/phase76/Results.md#5-the-prime-decimal-first-order-profile); [programs](../../notes/phase76/prime-first-order/README.md) |
 
+The directory also holds the posted copy of a fourth December preprint, [A sharp lower bound for the gap from maximal discrepancy of radix orbits, with applications to π and log 2](https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap) (Paper S, posted 12 December 2026): [radix-discrepancy-gap/paper.pdf](radix-discrepancy-gap/paper.pdf), 11 pages, SHA-256 `5c12216b0474a199b77905f7f2a2cfbed93f5cf32e29619c3b947c6ef703439e`. Its source is the internal draft [candidate-s-radix-discrepancy-gap-v1](../candidate-s-radix-discrepancy-gap-v1), whose PDF differs from the posted one in the page-1 byline ([GF-524](../../docs/results.md#gf-524)).
+
+All four posted copies are carried in release [`manuscripts-v2.1.0`](../RELEASES.md).
+
 Each `paper.pdf` is the owner's local upload copy, imported byte for byte. Its hash matches the one recorded when the papers were posted. A later conversion on the platform was not compared. These files are the record of what was posted. Nothing in this directory is to be edited. A revision goes in a new directory and is recorded in [alphaxiv-records.toml](../alphaxiv-records.toml).
 
 ## Relation of each posted PDF to its source
