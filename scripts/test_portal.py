@@ -2,6 +2,7 @@
 
 import copy
 import pathlib
+import re
 import tempfile
 import unittest
 
@@ -152,6 +153,28 @@ class IndexFieldTests(unittest.TestCase):
         listed = [rid for p in phases for rid in p["results"]]
         results, _ = portal.load_registry()
         self.assertEqual(sorted(listed), sorted(r["id"] for r in results))
+
+
+class ReferencePageTests(unittest.TestCase):
+    def test_phase_cards_only_where_no_entry_file(self):
+        phases = portal.load_phases()
+        cards = portal.card_folders(phases)
+        self.assertTrue(cards)
+        for folder in cards:
+            self.assertFalse((portal.ROOT / folder / "Results.md").exists(), folder)
+        # A hand-written README is never replaced.
+        self.assertNotIn("notes/phase70", cards)
+        self.assertNotIn("notes/phase77", cards)
+
+    def test_constant_and_barrier_pages(self):
+        results, _ = portal.load_registry()
+        files = portal.build_constants(results)
+        self.assertEqual(len([f for f in files if f.startswith("docs/constants/")]), 50)
+        text = portal.build_barriers(results)
+        ids = re.findall(r'<a id="(ba-[0-9]+)"></a>', text)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertGreaterEqual(len(ids), 309)
+        self.assertIn("does not settle the property", text)
 
 
 def paper(**kw):
