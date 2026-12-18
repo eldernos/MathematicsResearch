@@ -628,6 +628,51 @@ def build_external_inputs(results, sources):
     return "\n".join(out).rstrip() + "\n"
 
 
+def build_module_directory(entries):
+    """docs/theorems-by-module.md: every named public theorem and lemma, by Lean module in source order.
+
+    This is the list that `scripts/readme_theorems.lean` kept collapsed in the README until December 2026, with links
+    rewritten relative to docs/."""
+    rows = sorted(entries, key=lambda e: (e["file"], e["line"]))
+    out = [GENERATED_NOTE.format(src="docs/data/declarations.json"),
+           "# Declarations by Lean module\n",
+           f"Every named public theorem and lemma of the Lean library, {len(rows)} in all, by module in alphabetical "
+           "order and by source line within a module. Each name links to its source line. The same declarations are "
+           "grouped by mathematical topic, with their docstrings and the results that cite them, in the "
+           "[declaration directory](theorems.md). The modules form the build units of "
+           "[docs/data/lean-units.toml](data/lean-units.toml) ([build units](verification.md#build-units)).\n"]
+    line, previous = "", None
+    for e in rows:
+        if e["file"] != previous:
+            if line:
+                out.append(line)
+            title = e["file"].removeprefix("NormalityChecker/").removesuffix(".lean")
+            line, previous = f"- **{title}** · ", e["file"]
+        else:
+            line += " · "
+        line += f"[{e['label']}](../{e['file']}#L{e['line']})"
+    if line:
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def build_status_block(results, entries, phases):
+    """The status line of the README, from the registry, the manifest, the chronology and the benchmarks."""
+    posted = tomllib.loads((ROOT / "papers/alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])
+    latest = [p for p in phases if p.get("kind") == "phase"][-1]
+    c_data, _ = load_benchmarks()
+    as_of = c_data.get("meta", {}).get("status_as_of", "") if c_data else ""
+    parts = [f"{len(results)} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
+             f"{len(entries):,} Lean theorems and lemmas ([directory](docs/theorems.md))",
+             f"{len(posted)} preprints posted on alphaXiv ([papers](#research-papers))",
+             f"research through {latest['title']} ([chronology](docs/data/phases.toml))"]
+    if as_of:
+        parts.append(f"benchmark statuses as of {as_of} ([benchmarks](docs/benchmarks/progress.md))")
+    badge = (f"[![Lean verification]({REPO}/actions/workflows/lean.yml/badge.svg)]"
+             f"({REPO}/actions/workflows/lean.yml)")
+    return "**Status.** " + " · ".join(parts) + ".\n\n" + badge
+
+
 def build_theorems(entries, topics, results):
     frm = "docs/theorems.md"
     by_module = defaultdict(list)
@@ -643,8 +688,8 @@ def build_theorems(entries, topics, results):
            "mathematical topic and then by module. Each name links to its source line. The summary is the first "
            "sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations "
            "cited in the [curated index](results.md). The machine-readable manifest is "
-           "[declarations.json](data/declarations.json). The same list, by module only, is collapsed at the end "
-           "of the [README](../README.md#complete-declaration-directory).\n",
+           "[declarations.json](data/declarations.json). The same list ordered by Lean module is "
+           "[theorems-by-module.md](theorems-by-module.md).\n",
            "Declaration counts describe the size of the library, not the mathematical significance of its results.\n"]
     toc = []
     for key, t in topics.items():
@@ -1558,6 +1603,7 @@ def derived(refresh_checkpoint: bool):
         "docs/groups.md": build_groups(results, groups, sources),
         "docs/external-inputs.md": build_external_inputs(results, sources),
         "docs/theorems.md": build_theorems(entries, topics, results),
+        "docs/theorems-by-module.md": build_module_directory(entries),
         "docs/figures.md": build_figures(figures),
         "docs/data/checkpoint.json": json.dumps(ckpt, indent=1) + "\n",
     }
@@ -1572,6 +1618,7 @@ def derived(refresh_checkpoint: bool):
         if page == "README.md":
             text = replace_block(text, "PAPERS", build_papers_block(papers))
             text = replace_block(text, "FAMILIES", build_families_block(results, papers))
+            text = replace_block(text, "STATUS", build_status_block(results, entries, phases))
         for f in figures:
             text = replace_block(text, f"FIGURE {f['slug']}", embedded_figure(f, page))
         files[page] = text

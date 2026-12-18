@@ -103,7 +103,7 @@ The dependency manifest, cache specification and Hail measurements are recorded 
 | Build | `lake build` | Every module elaborates; every proof is accepted by Lean's elaborator |
 | Independent paper statements | The paper-specific shell or Lean check in each numbered manuscript folder | The library theorems inhabit the public statement types in the two principal papers at the specified radix and indexing conventions |
 | Axiom audit | `lake env lean Audit.lean` | The listed theorems depend only on `propext`, `Classical.choice` and `Quot.sound`; no `sorry` and no added axioms |
-| Declaration directory | `NORMALITY_UPDATE_THEOREM_INDEX=0 lake env lean scripts/readme_theorems.lean` | The README directory and [declarations.json](data/declarations.json) list exactly the public theorems and lemmas of the compiled library, at their actual source lines |
+| Declaration directory | `NORMALITY_UPDATE_THEOREM_INDEX=0 lake env lean scripts/readme_theorems.lean` | [declarations.json](data/declarations.json), from which the [directories](theorems.md) are generated, lists exactly the public theorems and lemmas of the compiled library, at their actual source lines |
 | Documentation | `python3 -B scripts/portal.py check --strict` | Registry entries name existing declarations and files; every relative link and anchor resolves; every result identifier mentioned is registered; every module has a topic; generated pages, figures and data are current |
 | Kernel replay | `replayFromImports` once per library module and once on the root | The compiled declarations are re-checked by the Lean kernel, independently of the elaborator |
 
@@ -114,7 +114,7 @@ For a numbered manuscript, the gate checks for `check.sh` first, followed by `Ch
 ## Regenerating derived files
 
 ```sh
-NORMALITY_UPDATE_THEOREM_INDEX=1 lake env lean scripts/readme_theorems.lean   # directory, manifest, derived pages
+NORMALITY_UPDATE_THEOREM_INDEX=1 lake env lean scripts/readme_theorems.lean   # manifest and the pages derived from it
 python3 scripts/portal.py build          # after editing docs/registry/*.toml or docs/data/topics.toml
 python3 scripts/figures/build.py --pdf   # after editing a figure generator (PDFs need Chrome or Chromium)
 python3 scripts/portal.py check --strict # also fail on links to manuscript files that are not yet committed
