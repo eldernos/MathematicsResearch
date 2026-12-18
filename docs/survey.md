@@ -1,6 +1,6 @@
 # Detailed survey of results
 
-> **Snapshot at Phase 46.** This document has not been updated since. For current results see [docs/results.md](results.md) and the [running review](../review/Review.html).
+> **Snapshot at Phase 46.** This document has not been updated since. For current results see the [state of the project](state.md), [docs/results.md](results.md) and the [running review](../review/Review.html).
 
 This page keeps the full survey that was the front page of the repository until the release candidate `manuscripts-v2.0.0`: the notation for discrepancy, the statements of the principal theorems with their figures, the complete classical-constant matrix, and the survey of every result family with proof links. Nothing was removed; the [README](../README.md) now leads with a short selection of results and links here for the rest. Every result has a permanent identifier in the [curated result index](results.md). The prose below describes the research as of the Phase 19 checkpoint and still uses its internal phase names.
 

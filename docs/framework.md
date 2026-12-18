@@ -1,6 +1,6 @@
 # How the results fit together
 
-> **Snapshot at Phase 18.** This document has not been updated since. For current results see [docs/results.md](results.md) and the [running review](../review/Review.html).
+> **Snapshot at Phase 18.** This document has not been updated since. For current results see the [state of the project](state.md), [docs/results.md](results.md) and the [running review](../review/Review.html).
 
 This project studies how arithmetic representations constrain the intrinsic digit distributions of explicit real numbers. It draws on analytic number theory, uniform distribution, symbolic dynamics, information theory and formal verification. The five layers describe questions that connect the results. Individual proofs use the layers that apply to their arithmetic.
 

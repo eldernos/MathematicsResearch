@@ -1,5 +1,7 @@
 # Reading the results through Phase 77
 
+> **Written at Phase 77 (16 December 2026).** The generated [state of the project](state.md) and the [result index](results.md) are kept current; the [record](archive.md) lists the earlier snapshots.
+
 For the original numbers, start with the [ternary questions](research-directions.md). None of the new criteria proves recurrence of a specified ternary digit of log 2, √2 or *e*. The selection results concern different numbers obtained by distributing the terms of a series.
 
 ## Three related preprints

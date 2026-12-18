@@ -4,7 +4,7 @@ This guide explains how to check one result from this repository without reading
 
 ## Checking a single result
 
-1. **Find the identifier.** The [curated result index](results.md) lists every major result by topic with a permanent identifier such as ST-01. The README states its leading theorem in full, and [principal results](principal-results.md) holds the other full statements.
+1. **Find the identifier.** The [curated result index](results.md) lists every major result by topic with a permanent identifier such as ST-01. The [state of the project](state.md) lists the results of each subject with the strongest first and the results it improves beneath it. The README states its leading theorem in full, and the Phase 46 snapshot of [principal results](principal-results.md) keeps the full statements of that time.
 2. **Read the statement and its scope.** Each entry gives the exact hypotheses and, under *Scope*, the conventions and what is not claimed. The *Evidence* line says whether the conclusion is a Lean theorem, a Lean core with a written deduction, a written proof, or an exact finite computation.
 3. **Read the proof.** The *Proof* links go to the research notes, which are complete written proofs with worked examples. The manuscripts in [papers/](../papers/README.md) give the same proofs in conventional form, with each paper's reviewer guide (`REVIEW.md`) listing the points that most need checking.
 4. **Check the literature.** The [comparison with prior work](../notes/reviewers.md#relation-to-prior-work) records the closest results known to the project and what each one covers. Priority has not been established.

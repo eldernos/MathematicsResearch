@@ -58,10 +58,10 @@ These methods need the denominators of the rational approximations to have a fix
 
 ## How the results are checked
 
-The proofs are written out in [research notes](../notes/results.md) and in five draft [manuscripts](../papers/README.md). The main theorems are also proved in the proof assistant Lean, which checks every logical step mechanically. That guarantees the formal statements follow from their definitions; it does not guarantee that the definitions mean what the prose says, or that the results are new. [What verification covers](attribution.md#what-lean-verification-establishes)
+The proofs are written out in [research notes](../notes) and in five draft [manuscripts](../papers/README.md). The main theorems are also proved in the proof assistant Lean, which checks every logical step mechanically. That guarantees the formal statements follow from their definitions; it does not guarantee that the definitions mean what the prose says, or that the results are new. [What verification covers](attribution.md#what-lean-verification-establishes)
 
 ## Where to go next
 
-- The [README](../README.md) states the theorems precisely.
+- The [README](../README.md) states the leading theorem precisely, and the [state of the project](state.md) lists every result by subject, strongest first.
 - The [figures](figures.md) illustrate the structures in the proofs.
 - The [guide for mathematicians](guide-mathematicians.md) explains how to check a proof.
