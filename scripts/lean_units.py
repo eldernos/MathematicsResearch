@@ -114,6 +114,7 @@ def check(units=None, graph=None, lakefile_text=None) -> list[str]:
                 errors.append(f"NormalityChecker/{m.replace('.', '/')}.lean ({owner[m]}) imports {d} "
                               f"({owner[d]}), which {owner[m]} may not import")
     text = LAKEFILE.read_text(encoding="utf-8") if lakefile_text is None else lakefile_text
+    text = text.replace("\r\n", "\n")  # a Windows checkout may convert line endings
     if replace_block(text, lakefile_block(units)) != text:
         errors.append("lakefile.toml: unit libraries are stale. Run python3 scripts/lean_units.py sync")
     return errors
@@ -150,7 +151,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     units, graph = load_units(), module_imports()
     if args.command == "sync":
-        text = LAKEFILE.read_text(encoding="utf-8")
+        text = LAKEFILE.read_text(encoding="utf-8").replace("\r\n", "\n")
         new = replace_block(text, lakefile_block(units))
         if new != text:
             LAKEFILE.write_text(new, encoding="utf-8", newline="\n")
