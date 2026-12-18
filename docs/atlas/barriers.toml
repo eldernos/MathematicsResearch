@@ -1945,7 +1945,7 @@ name = "Factorial positive-partition impossibility in every radix"
 category = "actual_restriction"
 registry_ids = ["GF-247"]
 expansion_ids = []
-benchmarks = ["BC-16", "BC-18"]
+benchmarks = []
 target_property = "A positive partition into finite groups with denominators dividing a power of b for the factorial row Σ 1/(n! b^n)."
 blocked_mechanism = "Chronological positive completion of the factorial row, whose top pair of indices must be b(b+1)-smooth."
 statement = "For every radix b ≥ 2 there is no positive partition of the positive integers into finite groups such that every group sum of 1/(n! b^n) has denominator dividing a power of b. The top index of a group has all prime factors dividing b and its predecessor has all prime factors dividing b(b+1); consecutive smooth integers are finitely many by Størmer's theorem (for b = 2 the top index is at most 9)."

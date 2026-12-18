@@ -21,7 +21,7 @@ id = "I"
 alphaxiv = "https://www.alphaxiv.org/abs/2611.polynomial-images-of-stoneham-numbers"
 versions = [
   { version = "2.0", release = "manuscripts-v2.0.0", dir = "01-stoneham-polynomials-v2", published = "2026-11-26", route = "web form", platform_version = "v1", license = "CC-BY-4.0", public_pdf_sha256 = "51a6769cda364b1d517fb5512db2e91635ce9ff78651ac573c78178ce6624f2d" },
-  { version = "3.0", release = "untagged", dir = "01-stoneham-polynomials-v3", published = "2026-12-12", route = "web form (new_version_of)", platform_version = "v2", license = "CC-BY-4.0", public_pdf_sha256 = "ad8cf6c98a5149779de342afbc498654ac6a82b4e5286f2a45d258465e3f0eb7" },
+  { version = "3.0", release = "manuscripts-v2.1.0", dir = "01-stoneham-polynomials-v3", published = "2026-12-12", route = "web form (new_version_of)", platform_version = "v2", license = "CC-BY-4.0", public_pdf_sha256 = "ad8cf6c98a5149779de342afbc498654ac6a82b4e5286f2a45d258465e3f0eb7" },
 ]
 
 [[record]]
@@ -40,12 +40,40 @@ versions = [{ version = "1.0", release = "manuscripts-v2.0.0", dir = "10-discrep
 id = "candidate-s-radix-discrepancy-gap"
 alphaxiv = "https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap"
 versions = [
-  { version = "1.0", release = "untagged", dir = "candidate-s-radix-discrepancy-gap-v1", published = "2026-12-12", route = "web form", platform_version = "v1", platform_license = "alphaXiv non-exclusive", public_pdf_sha256 = "5c12216b0474a199b77905f7f2a2cfbed93f5cf32e29619c3b947c6ef703439e", repo_pdf_sha256 = "ca23783944205de63fd1e5f56cf779a3459499bbd70e693c093a5bde22abe2eb" },
+  { version = "1.0", release = "manuscripts-v2.1.0", dir = "candidate-s-radix-discrepancy-gap-v1", posted_copy = "public-2612/radix-discrepancy-gap", published = "2026-12-12", route = "web form", platform_version = "v1", platform_license = "alphaXiv non-exclusive", public_pdf_sha256 = "5c12216b0474a199b77905f7f2a2cfbed93f5cf32e29619c3b947c6ef703439e", repo_pdf_sha256 = "ca23783944205de63fd1e5f56cf779a3459499bbd70e693c093a5bde22abe2eb" },
 ]
 
 [[record]]
 id = "candidate-p-quadratic-binary-ones-short"
 alphaxiv = "https://www.alphaxiv.org/abs/2612.quadratic-binary-ones"
 versions = [
-  { version = "1.0", release = "untagged", dir = "candidate-p-quadratic-binary-ones-short-v1", published = "2026-12-12", route = "web form", platform_version = "v1", license = "CC-BY-4.0", public_pdf_sha256 = "c05f3fc580b6cea8d679367e240f23d3cd4e620eda1b47335af68f8d830cb707" },
+  { version = "1.0", release = "manuscripts-v2.1.0", dir = "candidate-p-quadratic-binary-ones-short-v1", published = "2026-12-12", route = "web form", platform_version = "v1", license = "CC-BY-4.0", public_pdf_sha256 = "c05f3fc580b6cea8d679367e240f23d3cd4e620eda1b47335af68f8d830cb707" },
+]
+
+# Posted by the owner through the alphaXiv web form (AI Track, alphaXiv non-exclusive hosting license);
+# all three were live on 15 December 2026. The upload copies were imported in Wave 0 of the organization
+# plan; see papers/public-2612/README.md for provenance and the relation of each PDF to its source.
+
+[[record]]
+id = "public-normal-subsums"
+title = "Normal subsums of the logarithm series at iterated-logarithm cost"
+alphaxiv = "https://www.alphaxiv.org/abs/2612.normal-subsums-logarithm"
+versions = [
+  { version = "1.4", release = "manuscripts-v2.1.0", dir = "public-2612/normal-subsums", published = "2026-12-15", route = "web form", platform_version = "v1", platform_license = "alphaXiv non-exclusive", public_pdf_sha256 = "670a4264ecae882e70c2b856f187807035ab854d085146df43b15cdd9c9c411d" },
+]
+
+[[record]]
+id = "public-normal-partitions"
+title = "Normal subsums for every nonempty proper union in a partition of the logarithm series"
+alphaxiv = "https://www.alphaxiv.org/abs/2612.normal-partitions-logarithm"
+versions = [
+  { version = "1.0", release = "manuscripts-v2.1.0", dir = "public-2612/normal-partitions", published = "2026-12-15", route = "web form", platform_version = "v1", platform_license = "alphaXiv non-exclusive", public_pdf_sha256 = "6cec5091ce53b23d8618691c1636af8d3f6de69f21670c1d3e8a9ae9a13c2df0" },
+]
+
+[[record]]
+id = "public-prime-decimal"
+title = "First-order discrepancy of the Copeland–Erdős decimal"
+alphaxiv = "https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy"
+versions = [
+  { version = "1.1", release = "manuscripts-v2.1.0", dir = "public-2612/prime-decimal", published = "2026-12-15", route = "web form", platform_version = "v1", platform_license = "alphaXiv non-exclusive", public_pdf_sha256 = "db3d5faaae1c604884ff866b66d5552b9dd70577592083441e4627a370ffb8e5" },
 ]

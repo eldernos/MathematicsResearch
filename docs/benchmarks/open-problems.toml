@@ -7,7 +7,7 @@
 [meta]
 schema_version = 1
 # Previous status snapshot: Phase 46.
-status_as_of = "14 December 2026 (Phase 69)"
+status_as_of = "17 December 2026 (Phase 77)"
 id_prefix = "EOP"
 
 [[problem]]

@@ -136,6 +136,9 @@ class LiveRecordTests(unittest.TestCase):
             self.assertNotIn("url_slug", request)
 
 
+# The release that papers/manifest.toml currently approves for submission.
+RELEASE = ap.read_toml("papers/manifest.toml")["release"]
+
 class ReleaseAndPdfGuardTests(unittest.TestCase):
     META = {"id": "VI", "version": "1.0"}
     CONTROL = "refs/remotes/origin/main"
@@ -172,18 +175,18 @@ class ReleaseAndPdfGuardTests(unittest.TestCase):
         for kwargs, message in cases:
             with mock.patch.object(ap, "git", side_effect=self._git(**kwargs)):
                 with self.assertRaises(ap.Refusal) as ctx:
-                    ap.check_release(self.META, "manuscripts-v2.0.0", self.CONTROL)
+                    ap.check_release(self.META, RELEASE, self.CONTROL)
                 self.assertIn(message, str(ctx.exception))
 
     def test_duplicate_version_refused_and_new_version_allowed(self) -> None:
         recorded = {"id": "VI", "alphaxiv": "https://www.alphaxiv.org/abs/t", "versions": [{"version": "1.0"}]}
         with mock.patch.object(ap, "git", side_effect=self._git()), mock.patch.object(ap, "find_record", return_value=recorded):
             with self.assertRaises(ap.Refusal) as ctx:
-                ap.check_release(self.META, "manuscripts-v2.0.0", self.CONTROL)
+                ap.check_release(self.META, RELEASE, self.CONTROL)
             self.assertIn("already recorded", str(ctx.exception))
         older = {"id": "VI", "alphaxiv": "https://www.alphaxiv.org/abs/t", "versions": [{"version": "0.9"}]}
         with mock.patch.object(ap, "git", side_effect=self._git()), mock.patch.object(ap, "find_record", return_value=older):
-            ap.check_release(self.META, "manuscripts-v2.0.0", self.CONTROL)
+            ap.check_release(self.META, RELEASE, self.CONTROL)
 
 
 class TransportTests(unittest.TestCase):

@@ -1,0 +1,118 @@
+\sect{Joint rates}{How close is the pair to its moving reference law?}
+For a real input $x$, base $b$ and cutoff $N$, let $\nu_N$ put mass
+$1/N$ at each $\{b^nx\}$ for $0\le n<N$. The reference law
+$\rho_N$ on $\T^2$ is the image of $\Leb\times\nu_N$ under
+$(u,s)\mapsto(u,s-u)$. This law has uniform marginals regardless of
+the behavior of $x$. It keeps all the diagonal Fourier coefficients
+of the actual pair.
+
+\begin{proposition}\label{boxes}
+A set satisfying Proposition~\ref{rate} can be chosen so that,
+for each prescribed $x$, each stated base and every fixed $A>0$,
+the law giving mass $1/N$ to each $(\{b^n U\},\{b^n(x-U)\})$ for $0\le n<N$ has rectangle discrepancy
+\[
+ \sup_{I,J}|\mu_N(I\times J)-\rho_N(I\times J)|
+ =o\big(\exp(-(\log\log N)^A)\big),
+\]
+where $\mu_N$ denotes this empirical law and $I,J$ range over
+half-open circular arcs, including the whole circle.
+\end{proposition}
+
+\begin{proof}
+Use the slower schedule of Section 11. At stage $j$ test all integer
+pairs $|c|,|d|\le H$ with $c\ne d$ on the same grid. The mode on the
+new term has signed frequency $c-d$. Its absolute value is at most
+$2H$ and its $p$-valuation is below $R$. Indeed the phase before multiplication by $b^n$ is
+$d x+(c-d)(W+a_{m_u})$. The common vector has norm at most one
+after restriction to a segment. Negative frequencies give conjugate
+pair sums. Thus the same moment bound holds. The exclusion fraction
+is now at most
+\[
+ 16\cdot4^R R^2(2H+1)^2 H^3\cdot175\cdot25^{-R}
+ \le 25200 R^2(4\cdot2^{5/3}/25)^R<1/16 .
+\]
+The last base is less than $3/5$ and $R\ge2^{256}$. The same rational
+decisions work with accordingly increased precision. The restored tail
+bound only doubles. The modes with $c=0$ include the earlier
+one-dimensional tests up to conjugation.
+
+For a partial interval of a shell compare its empirical sum of point
+masses to the sum of its individual reference laws, dividing both by $M$.
+For each cut the reference integrates a character as
+\[
+ \int_{\T} \e\big((c-d)u+d b^n x\big)\,\dd\Leb(u)
+ =\begin{cases}
+ \e(d b^n x)&c=d,\\
+ 0&c\ne d.
+ \end{cases}
+\]
+Diagonal modes agree exactly. Every other mode in the tested square has
+error $O(1/H)$. For a rectangle, take the product of the smoothed arc
+majorants from Section 12. Writing $g_I,g_J$ for these majorants, we have pointwise
+\[
+ 0\le g_I g_J-1_I1_J
+ \le 2(g_I-1_I)+(g_J-1_J),
+\]
+since $0\le g_J\le2$. Both reference marginals are uniform up to the
+common mass, at most one. The excess integral is thus $O(H^{-1/2})$
+even when the reference is singular. The absolute sum of the Fourier
+coefficients is $O((1+\log H)^2)$, so the error is
+$O(H^{-1/2}+(1+\log H)^2/H)$. For the reverse bound use the disjoint
+complementary rectangles $I^c\times\T$ and $I\times J^c$ for a rectangle
+$I\times J$. Summation as in Section 12 proves the result.
+\end{proof}
+
+\newpage
+\sect{The sparse coordinate}{A rate realized along the large gaps}
+The quantitative construction has a definite scale along its worst
+prefixes. Take $0$ in the prescribed list, use the schedule of
+Section 11, and write $D_N=D_N(-U;b)$ for any fixed base divisible
+by three. All logarithms below are natural unless marked.
+
+\begin{proposition}
+For each fixed integer $b$ divisible by three, with $b\ge3$, this construction gives
+\[
+ \liminf_{N\to\infty}
+ \frac{\log\log(1/D_N)}{(\log\log\log N)^2}=\frac1{\log 2}.
+\]
+\end{proposition}
+\begin{proof}
+Let $N$ fall in stage $j$ with parameter $R$. If $N$ is near its
+beginning, points from the preceding stage cannot be ignored in
+the rate. Use all dyadic intervals of size $M\ge\sqrt N$ meeting
+the prefix and let $S$ be the least of their stage parameters.
+Each of these intervals has error at most $O(M2^{-S/7})$ by
+the bounds above, since its own parameter is at least $S$.
+The earlier points cost $O(\sqrt N)$ in counts, also absorbed in this
+bound after summation since $\log_2 N\ge16S^2$. Moreover some such
+$M$ has parameter $S$, giving
+\[
+ \log_2 N\le2\log_2 M\le32\cdot 2^{2F(S)}.
+\]
+Thus $\log\log\log N\le\sqrt{\log S\cdot\log2}+O(1)$, whereas
+$\log\log(1/D_N)\ge\log S-O(1)$. This proves the lower bound for the
+ratio.
+
+Conversely let $m_j$ be the choice at stage $j$ and take
+$N=\lfloor m_{j+1}/(2\log_3 b)\rfloor$. Any initial skipped stages
+may be omitted from the products. For $R'=2^{F(R)}$,
+\[
+ 8R'\log5\le\log m_{j+1}\le10R'\log R'.
+\]
+It follows that $\log\log N=\log R'+O(\log\log R')$, and hence
+\[
+ \log\log\log N=\log F(R)+O(1)=\sqrt{\log R\cdot\log 2}+O(1).
+\]
+For $Q=\prod_{i\le j}m_i$, we have
+$\log Q\le10jR\log R$, hence $Qm_j/N\to0$ because $R'>R^4$
+and $j\le R$. The grid arc in Section 12 gives $D_N\ge1/(3Q)$,
+so $\log\log(1/D_N)\le\log R+o(\log R)$ since $R\ge T_j$ gives $j\le L(R)=o(\log R)$.
+This proves equality.
+\end{proof}
+
+No universal optimality for that rate is claimed. The same equality holds for the rectangle error in Proposition~\ref{boxes}. Use its smoothing bound with $S$ as above for
+one direction. For the other take the second arc to be the whole circle.
+The first coordinate $U$ obeys the same grid obstruction as $-U$,
+since the truncated grid is invariant under reflection.
+
+\newpage

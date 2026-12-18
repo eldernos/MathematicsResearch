@@ -1,0 +1,523 @@
+# External sources cited in the `inputs` of registry results (format: docs/registry/SCHEMA.md#external-sources).
+# review_status: published (a refereed publication of the cited work is identified and recorded in published_ref
+# or doi), preprint, withdrawn, or unrefereed-claim (a public claim, such as a repository commit, without a paper).
+# Results resting on a source that is not published are marked provisional by scripts/portal.py build.
+# scripts/check_external_inputs.py --online reports publication evidence; it never edits this file.
+
+[[source]]
+key = "ringer-2026"
+authors = "Stefan Ringer"
+title = "The Erdős–Borwein constant and the digits of Lambert series"
+identifier = "Hexagon 2612.01141v1"
+url = "https://hexagonmath.org/pdf/2612.01141v1"
+kind = "hexagon"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = ""
+
+[[source]]
+key = "bugeaud-2022"
+authors = "Yann Bugeaud"
+title = "B′"
+identifier = "arXiv:2209.00275"
+url = "https://arxiv.org/abs/2209.00275"
+kind = "arxiv"
+arxiv = "2209.00275"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "The arXiv title is B′. Neither arXiv nor Crossref shows a journal version (checked 17 December 2026)."
+
+[[source]]
+key = "anderson-2026"
+authors = "Christopher Anderson"
+title = "First-order discrepancy of the Copeland–Erdős decimal"
+identifier = "alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1)"
+url = ""
+kind = "alphaxiv"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Owner's own manuscript; no stable URL recorded in the registry."
+
+[[source]]
+key = "matomaki-radziwill-2020"
+authors = "Kaisa Matomäki; Maksym Radziwiłł"
+title = "Multiplicative functions in short intervals II"
+identifier = "arXiv:2007.04290"
+url = "https://arxiv.org/abs/2007.04290"
+kind = "arxiv"
+arxiv = "2007.04290"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Neither arXiv nor Crossref shows a journal version (checked 17 December 2026)."
+
+[[source]]
+key = "tao-teravainen-2025"
+authors = "Terence Tao; Joni Teräväinen"
+title = "Quantitative correlations and some problems on prime factors of consecutive integers"
+identifier = "arXiv:2512.01739v2"
+url = "https://arxiv.org/abs/2512.01739v2"
+kind = "arxiv"
+arxiv = "2512.01739"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "v2 is the latest version on arXiv."
+
+[[source]]
+key = "li-2022"
+authors = "Jialun Li"
+title = "Fourier decay, renewal theorem and spectral gaps for random walks on split semisimple Lie groups"
+identifier = "arXiv:1811.06484v2"
+url = "https://arxiv.org/abs/1811.06484v2"
+kind = "arxiv"
+arxiv = "1811.06484"
+review_status = "published"
+published_ref = "Ann. Sci. Éc. Norm. Supér. (4) 55 (2022), 1613–1686"
+doi = "10.24033/asens.2525"
+checked = 2026-12-17
+notes = "Crossref record matches the registry's citation."
+
+[[source]]
+key = "cult-claim-0002"
+authors = "Mira Cult"
+title = "Public unrefereed claim 0002"
+identifier = "commit 149831943806a656c9efaa14cacbd9c915b2a2ba"
+url = ""
+kind = "repository"
+arxiv = ""
+review_status = "unrefereed-claim"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Repository URL not recorded in the registry; pinned commit only."
+
+[[source]]
+key = "sondow-2003"
+authors = "Jonathan Sondow"
+title = "Criteria for irrationality of Euler's constant"
+identifier = "arXiv:math/0209070"
+url = "https://arxiv.org/abs/math/0209070"
+kind = "arxiv"
+arxiv = "math/0209070"
+review_status = "published"
+published_ref = "Proc. Amer. Math. Soc. 131 (2003), 3335–3344"
+doi = "10.1090/s0002-9939-03-07081-3"
+checked = 2026-12-17
+notes = "Journal reference from arXiv metadata, confirmed by Crossref."
+
+[[source]]
+key = "sondow-zudilin-2003"
+authors = "Jonathan Sondow; Wadim Zudilin"
+title = "Euler's constant, q-logarithms, and formulas of Ramanujan and Gosper"
+identifier = "arXiv:math/0304021"
+url = "https://arxiv.org/abs/math/0304021"
+kind = "arxiv"
+arxiv = "math/0304021"
+review_status = "published"
+published_ref = "Ramanujan J. 12 (2006), 225–244"
+doi = "10.1007/s11139-006-0075-1"
+checked = 2026-12-17
+notes = "Journal reference and DOI from arXiv metadata, confirmed by Crossref."
+
+[[source]]
+key = "kalisch-2026"
+authors = "Rotem Kalisch; Tali Monderer; Elyasheev Leibtag; Shachar Weinbaum"
+title = "An Infinite Family of Apéry-like Recurrences for Euler's Constant"
+identifier = "arXiv:2610.13919v1"
+url = "https://arxiv.org/abs/2610.13919v1"
+kind = "arxiv"
+arxiv = "2610.13919"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = ""
+
+[[source]]
+key = "ggpy-2006"
+authors = "D. A. Goldston; S. W. Graham; J. Pintz; C. Y. Yıldırım"
+title = "Small gaps between products of two primes"
+identifier = "arXiv:math/0609615"
+url = "https://arxiv.org/abs/math/0609615"
+kind = "arxiv"
+arxiv = "math/0609615"
+review_status = "published"
+published_ref = "Proc. London Math. Soc. (3) 98 (2009), 741–774"
+doi = "10.1112/plms/pdn046"
+checked = 2026-12-17
+notes = "DOI from arXiv metadata; reference from Crossref."
+
+[[source]]
+key = "ggpy-2008"
+authors = "D. A. Goldston; S. W. Graham; J. Pintz; C. Y. Yıldırım"
+title = "Small gaps between almost primes, the parity problem, and some conjectures of Erdős on consecutive integers"
+identifier = "arXiv:0803.2636"
+url = "https://arxiv.org/abs/0803.2636"
+kind = "arxiv"
+arxiv = "0803.2636"
+review_status = "published"
+published_ref = "Int. Math. Res. Not. IMRN 2010"
+doi = "10.1093/imrn/rnq124"
+checked = 2026-12-17
+notes = "Reference from Crossref; published numbering not compared with the cited version."
+
+[[source]]
+key = "leinonen-2014"
+authors = "Leena Leinonen; Marko Leinonen; Tapani Matala-aho"
+title = "On approximation measures of q-exponential function"
+identifier = "arXiv:1412.4115v1"
+url = "https://arxiv.org/abs/1412.4115v1"
+kind = "arxiv"
+arxiv = "1412.4115"
+review_status = "published"
+published_ref = "Int. J. Number Theory 12 (2016), 287–303"
+doi = "10.1142/S1793042116500172"
+checked = 2026-12-17
+notes = "DOI from arXiv metadata; reference from Crossref. The registry records that arXiv v1 was inspected directly."
+
+[[source]]
+key = "bergelson-downarowicz-2025"
+authors = "Vitaly Bergelson; Tomasz Downarowicz"
+title = "On preservation of normality and determinism under arithmetic operations"
+identifier = "arXiv:2506.12929"
+url = "https://arxiv.org/abs/2506.12929"
+kind = "arxiv"
+arxiv = "2506.12929"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = ""
+
+[[source]]
+key = "broadhurst-1998"
+authors = "D. J. Broadhurst"
+title = "Polylogarithmic ladders, hypergeometric series and the ten millionth digits of ζ(3) and ζ(5)"
+identifier = "arXiv:math/9803067"
+url = "https://arxiv.org/abs/math/9803067"
+kind = "arxiv"
+arxiv = "math/9803067"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "No journal reference found on arXiv."
+
+[[source]]
+key = "ghidelli-2019"
+authors = "Luca Ghidelli"
+title = "Arbitrarily long gaps between the values of positive-definite cubic and biquadratic diagonal forms"
+identifier = "arXiv:1910.05070"
+url = "https://arxiv.org/abs/1910.05070"
+kind = "arxiv"
+arxiv = "1910.05070"
+review_status = "published"
+published_ref = "J. London Math. Soc. (2) 102 (2020), 43–68"
+doi = "10.1112/jlms.12312"
+checked = 2026-12-17
+notes = "DOI from arXiv metadata; reference from Crossref."
+
+[[source]]
+key = "dusart-2010"
+authors = "Pierre Dusart"
+title = "Estimates of some functions over primes without R.H."
+identifier = "arXiv:1002.0442"
+url = "https://arxiv.org/abs/1002.0442"
+kind = "arxiv"
+arxiv = "1002.0442"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "arXiv shows no journal reference. Crossref lists a revised publication, Explicit estimates of some functions over primes, Ramanujan J. 45 (2018), 227–251, DOI 10.1007/s11139-016-9839-4, which has not been checked to contain the cited Prop. 6.8."
+
+[[source]]
+key = "vandehey-2016"
+authors = "Joseph Vandehey"
+title = "Differencing methods for Korobov-type exponential sums"
+identifier = "arXiv:1606.07911"
+url = "https://arxiv.org/abs/1606.07911"
+kind = "arxiv"
+arxiv = "1606.07911"
+review_status = "published"
+published_ref = "J. Anal. Math. 138 (2019), 405–439"
+doi = "10.1007/s11854-019-0038-2"
+checked = 2026-12-17
+notes = "Reference from Crossref; published numbering not compared with the cited version."
+
+[[source]]
+key = "adegoke-2016"
+authors = "Kunle Adegoke"
+title = "A novel approach to the discovery of binary BBP-type formulas for polylogarithm constants"
+identifier = "arXiv:1603.05810"
+url = "https://arxiv.org/abs/1603.05810"
+kind = "arxiv"
+arxiv = "1603.05810"
+review_status = "published"
+published_ref = "Integers 12 (2012)"
+doi = "10.1515/integ.2011.105"
+checked = 2026-12-17
+notes = "Journal reference from arXiv metadata, DOI from Crossref. The registry cites eq. 5.15 of the arXiv version; published numbering not compared with the cited version."
+
+[[source]]
+key = "granville-soundararajan-1999"
+authors = "Andrew Granville; K. Soundararajan"
+title = "Decay of mean-values of multiplicative functions"
+identifier = "arXiv:math/9911246v1"
+url = "https://arxiv.org/abs/math/9911246v1"
+kind = "arxiv"
+arxiv = "math/9911246"
+review_status = "published"
+published_ref = "Canad. J. Math. 55 (2003), 1191–1230"
+doi = "10.4153/cjm-2003-047-0"
+checked = 2026-12-17
+notes = "Reference from Crossref. The registry cites Corollary 1 of arXiv v1 and records that the journal version was not checked; published numbering not compared with the cited version."
+
+[[source]]
+key = "arndt-2012"
+authors = "Jörg Arndt"
+title = "On computing the generalized Lambert series"
+identifier = "arXiv:1202.6525"
+url = "https://arxiv.org/abs/1202.6525"
+kind = "arxiv"
+arxiv = "1202.6525"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "arXiv has a later version v3; the registry does not state which version it uses."
+
+[[source]]
+key = "barnoff-2024"
+authors = "Aaron Barnoff; Curtis Bright; Jeffrey Shallit"
+title = "Using finite automata to compute the base-b representation of the golden ratio and other quadratic irrationals"
+identifier = "arXiv:2405.02727"
+url = "https://arxiv.org/abs/2405.02727"
+kind = "arxiv"
+arxiv = "2405.02727"
+review_status = "published"
+published_ref = "CIAA 2024, Lecture Notes in Comput. Sci., 35–50; Theoret. Comput. Sci. 1071 (2026)"
+doi = "10.1007/978-3-031-71112-1_3"
+checked = 2026-12-17
+notes = "DOI (conference version) from arXiv metadata, confirmed by Crossref; the journal reference is as given in the registry."
+
+[[source]]
+key = "kohonen-2016"
+authors = "Jukka Kohonen"
+title = "An improved lower bound for finite additive 2-bases"
+identifier = "arXiv:1606.04770"
+url = "https://arxiv.org/abs/1606.04770"
+kind = "arxiv"
+arxiv = "1606.04770"
+review_status = "published"
+published_ref = "J. Number Theory 174 (2017), 518–524"
+doi = "10.1016/j.jnt.2016.11.011"
+checked = 2026-12-17
+notes = "Journal reference and DOI from arXiv metadata, confirmed by Crossref. arXiv has a later version v2."
+
+[[source]]
+key = "kohonen-koivunen-rajamaki-2017"
+authors = "Jukka Kohonen; Visa Koivunen; Robin Rajamäki"
+title = "Planar additive bases for rectangles"
+identifier = "arXiv:1711.08812"
+url = "https://arxiv.org/abs/1711.08812"
+kind = "arxiv"
+arxiv = "1711.08812"
+review_status = "published"
+published_ref = "J. Integer Seq. 21 (2018), Article 18.9.8"
+doi = ""
+checked = 2026-12-17
+notes = "Journal reference from arXiv metadata."
+
+[[source]]
+key = "corvaja-zannier-2003"
+authors = "Pietro Corvaja; Umberto Zannier"
+title = "A lower bound for the height of a rational function at S-unit points"
+identifier = "arXiv:math/0311030v2"
+url = "https://arxiv.org/abs/math/0311030v2"
+kind = "arxiv"
+arxiv = "math/0311030"
+review_status = "published"
+published_ref = "Monatsh. Math. 144 (2005), 203–224"
+doi = "10.1007/s00605-004-0273-0"
+checked = 2026-12-17
+notes = "Reference from Crossref (online 2004, hence the registry's year); published numbering not compared with the cited version."
+
+[[source]]
+key = "yu-2026"
+authors = "Yin-Kai Yu"
+title = "The base-b irrationality exponent of π is one"
+identifier = "Hexagon 2612.00356v3"
+url = "https://hexagonmath.org/pdf/2612.00356v3"
+kind = "hexagon"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Registry pins repository commit 96ae451c6e9d88c68289832334c981ebd6b1bf74; a v4 does not exist on Hexagon at check time. Same title as arXiv:2612.06532 (see yu-2026-arxiv)."
+
+[[source]]
+key = "yu-2026-arxiv"
+authors = "Yin-Kai Yu"
+title = "The base-b irrationality exponent of π is one"
+identifier = "arXiv:2612.06532v1"
+url = "https://arxiv.org/abs/2612.06532v1"
+kind = "arxiv"
+arxiv = "2612.06532"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "arXiv posting of the same result as Hexagon 2612.00356."
+
+[[source]]
+key = "yu-2026-ridout"
+authors = "Yin-Kai Yu"
+title = "Ridout's theorem for π"
+identifier = "arXiv:2612.11441v1"
+url = "https://arxiv.org/abs/2612.11441v1"
+kind = "arxiv"
+arxiv = "2612.11441"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = ""
+
+[[source]]
+key = "krisman-2026"
+authors = "Shawn Krisman"
+title = "The base-b irrationality exponent of the logarithm of a rational number is one"
+identifier = "Hexagon 2612.00426v1"
+url = "https://hexagonmath.org/pdf/2612.00426v1"
+kind = "hexagon"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6."
+
+[[source]]
+key = "krisman-2026-ridout"
+authors = "Shawn Krisman"
+title = "Ridout's theorem for logarithms of rational numbers: the denominator form"
+identifier = "Hexagon 2612.00577v1"
+url = "https://hexagonmath.org/pdf/2612.00577v1"
+kind = "hexagon"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = ""
+
+[[source]]
+key = "bilu-2008"
+authors = "Yuri Bilu"
+title = "The many faces of the Subspace Theorem (after Adamczewski, Bugeaud, Corvaja, Zannier...)"
+identifier = "arXiv:0907.2098"
+url = "https://arxiv.org/abs/0907.2098"
+kind = "arxiv"
+arxiv = "0907.2098"
+review_status = "published"
+published_ref = "Séminaire Bourbaki, exposé 967 (2006–2007)"
+doi = ""
+checked = 2026-12-17
+notes = "Reference from arXiv metadata. The registry attributes the cited Theorem 2.3 to Schlickewei and Bilu (2008)."
+
+[[source]]
+key = "openai-math-2026"
+authors = "OpenAI"
+title = "OpenAI math (OAI.NumberTheory.ABC.Main and related Lean developments)"
+identifier = "commit 0a7d702ba75db81ba09de7600adeefcd637588c1"
+url = ""
+kind = "repository"
+arxiv = ""
+review_status = "unrefereed-claim"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Public repository claim at a pinned commit, 12 Dec 2026; repository URL not recorded in the registry."
+
+[[source]]
+key = "grh-lean-2026"
+authors = "lsernau"
+title = "grh-lean (external formal proof of the Dirichlet GRH)"
+identifier = "lsernau/grh-lean@72fead10"
+url = "https://github.com/lsernau/grh-lean"
+kind = "repository"
+arxiv = ""
+review_status = "unrefereed-claim"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Used strictly as a Conditional / External-GRH input; URL inferred from the repository slug."
+
+[[source]]
+key = "borwein-bradley-zeta21"
+authors = "Jonathan M. Borwein; David M. Bradley"
+title = "Row for 672 ζ(3) (carma Zeta21 preprint, page 6)"
+identifier = "carma Zeta21 preprint"
+url = ""
+kind = "institutional"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Exact title and URL not recorded in the registry."
+
+[[source]]
+key = "moree-2008"
+authors = "Pieter Moree"
+title = "On primes in arithmetic progression having a prescribed primitive root II"
+identifier = "MPIM preprint 2008-111"
+url = ""
+kind = "institutional"
+arxiv = ""
+review_status = "published"
+published_ref = "Funct. Approx. Comment. Math. 39 (2008), 133–144"
+doi = "10.7169/facm/1229696559"
+checked = 2026-12-17
+notes = "Reference from Crossref. The registry cites the MPIM preprint 2008-111; published numbering not compared with the cited version."
+
+[[source]]
+key = "yaroshevskaya-2026a"
+authors = "I. Yaroshevskaya"
+title = "ResearchGate preprint (3 Dec 2026)"
+identifier = "ResearchGate DOI 10.13140/rg.2.2.14607.21924"
+url = "https://doi.org/10.13140/rg.2.2.14607.21924"
+kind = "repository"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated)."
+
+[[source]]
+key = "yaroshevskaya-2026b"
+authors = "I. Yaroshevskaya"
+title = "ResearchGate preprint (5 Dec 2026)"
+identifier = "ResearchGate DOI 10.13140/rg.2.2.35110.15686"
+url = "https://doi.org/10.13140/rg.2.2.35110.15686"
+kind = "repository"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-17
+notes = "Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated)."

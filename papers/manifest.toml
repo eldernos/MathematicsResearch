@@ -1,10 +1,13 @@
 # Manuscript manifest read by papers/check_release.py and papers/release_manifest.py.
 # `archived = true` marks a directory frozen at an earlier release; its files must never change.
 # Each manuscripts-v2 entry names the reviews that must exist under papers/reviews/<dir>/.
+# `posted = true` marks an edition posted on alphaXiv after manuscripts-v2.0.0. Its paper.pdf must have the
+# SHA-256 recorded for `record`/`record_version` in papers/alphaxiv-records.toml; it pins its own Lean commit
+# and does not follow the wave-2 file contract.
 
-release = "manuscripts-v2.0.0"
-lean_commit = "e4809cf561573aef588e6ffc491a35cdb79fd9ec"   # research-checkpoint-18
-previous_release = "manuscripts-v1.1.0"
+release = "manuscripts-v2.1.0"
+lean_commit = "e4809cf561573aef588e6ffc491a35cdb79fd9ec"   # research-checkpoint-18 (the manuscripts-v2.0.0 papers)
+previous_release = "manuscripts-v2.0.0"
 
 [[paper]]
 id = "I"
@@ -124,6 +127,76 @@ version = "1.0"
 batch = 2
 reviews = ["review-1", "resolution"]
 
+# ---- manuscripts-v2.1.0: editions posted on alphaXiv after manuscripts-v2.0.0 -----------
+# The papers of manuscripts-v2.0.0 above are carried unchanged.
+
+[[paper]]
+id = "I"
+dir = "01-stoneham-polynomials-v3"
+version = "3.0"
+batch = 3
+posted = true
+record = "I"
+record_version = "3.0"
+supersedes = "01-stoneham-polynomials-v2"
+reviews = ["review-1", "resolution"]
+
+[[paper]]
+id = "candidate-p-quadratic-binary-ones-short"
+dir = "candidate-p-quadratic-binary-ones-short-v1"
+label = "P"
+version = "1.0"
+batch = 3
+posted = true
+record = "candidate-p-quadratic-binary-ones-short"
+record_version = "1.0"
+reviews = ["review-1-arithmetic", "review-2-lean", "resolution"]
+
+[[paper]]
+id = "candidate-s-radix-discrepancy-gap"
+dir = "public-2612/radix-discrepancy-gap"
+label = "S"
+version = "1.0"
+batch = 3
+posted = true
+record = "candidate-s-radix-discrepancy-gap"
+record_version = "1.0"
+source = "candidate-s-radix-discrepancy-gap-v1"   # internal draft; the posted PDF differs in its page-1 byline
+reviews = []
+
+[[paper]]
+id = "public-normal-subsums"
+dir = "public-2612/normal-subsums"
+label = "Subsums"
+version = "1.4"
+batch = 3
+posted = true
+record = "public-normal-subsums"
+record_version = "1.4"
+reviews = []
+
+[[paper]]
+id = "public-normal-partitions"
+dir = "public-2612/normal-partitions"
+label = "Partitions"
+version = "1.0"
+batch = 3
+posted = true
+record = "public-normal-partitions"
+record_version = "1.0"
+reviews = []
+
+[[paper]]
+id = "public-prime-decimal"
+dir = "public-2612/prime-decimal"
+label = "Prime decimal"
+version = "1.1"
+batch = 3
+posted = true
+record = "public-prime-decimal"
+record_version = "1.1"
+reviews = []
+
 # ---- immutable earlier releases ------------------------------------------------------
 
 [[history]]
@@ -136,3 +209,8 @@ tag = "manuscripts-v1.1.0"
 commit = "944e0c466978dc636f348552058a4ef65c9ed8be"
 archive_sha256 = "ce0823a355049333eb115039b2a5d161601a347308013df9d522881175a1fcb9"
 sha256 = { "01-stoneham-polynomials" = "a1eb39ba1d70344d1b0452b1b8e6445ff9824983841bc048f204c2512a5982e8", "02-localized-normality" = "7ef10be884b1d55ac49ebf669707e2fedb715121c5e85099a871b8dba6824c03", "03-signed-resonance" = "d68e430fb75cb6ffa67eb13adc6553160b8a8ae1de095ed29fed1f3ebcc1f598", "04-arithmetic-certificates" = "dea4c4afd1330f80bd295a96aeb9cb8e1abe7a6a86d60e4a87a51903c1618f2a", "05-classical-denominators" = "9433bc84c6a615115b957e508e8d340559f7ebd9861686dee3d0f766d3c996dc" }
+
+[[history]]
+tag = "manuscripts-v2.0.0"
+commit = "83b19741a2caae1f1c0fdbcd48646524ba99b788"
+sha256 = { "01-stoneham-polynomials" = "a1eb39ba1d70344d1b0452b1b8e6445ff9824983841bc048f204c2512a5982e8", "02-localized-normality" = "7ef10be884b1d55ac49ebf669707e2fedb715121c5e85099a871b8dba6824c03", "03-signed-resonance" = "d68e430fb75cb6ffa67eb13adc6553160b8a8ae1de095ed29fed1f3ebcc1f598", "04-arithmetic-certificates" = "dea4c4afd1330f80bd295a96aeb9cb8e1abe7a6a86d60e4a87a51903c1618f2a", "05-classical-denominators" = "9433bc84c6a615115b957e508e8d340559f7ebd9861686dee3d0f766d3c996dc", "06-multiplicative-lambert" = "69f911638d29c2f2ad90e74c84a603945a7ba767fe49c8a1515202d03d4ff7b5", "01-stoneham-polynomials-v2" = "51a6769cda364b1d517fb5512db2e91635ce9ff78651ac573c78178ce6624f2d", "07-synthetic-expansions" = "703fb39ae7b6df50901faa2e757723c25e17b11479d269861d12ac417c8ccb5b", "10-discrepancy-arithmetic" = "79c045a43c3cbfea27906d89f6cd9c8ef1e505b16b01b7c2610cb8750adb4f74", "08-stoneham-product-orbits" = "6bde1d79ce3502a166a16a890275b559876506ab2796456971064da9de5b902e", "02-localized-normality-v2" = "e95d55e42b0b463cec0e3508faa19c158fc10bd60b710d97bc18b88f7551f1f3", "05-classical-denominators-v2" = "b0aa194fd33b3cde3cf65b8be89cee8eac3e0586bef73ca67f5c6bdb9ad67144", "04-arithmetic-certificates-v2" = "285385f0cf168b35210c992da353d6ded3a362fdfb91904a78a1c6ee125ee087", "03-signed-resonance-v1.2" = "38d637c2dcce9c1363570556e23328c34168296957da54bec8f656aacd588a19", "09-erdos-borwein-note" = "9fc39a023014daf591367f086b5f521928425a14e331f2603175dfdf0a324a8e" }

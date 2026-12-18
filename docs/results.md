@@ -2,7 +2,7 @@
 
 # Curated result index
 
-Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker declarations are listed under *Supersedes* so that the strongest theorem is easy to find. [Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · [Figures](figures.md) · [Registry format](registry/SCHEMA.md)
+Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker declarations are listed under *Supersedes* so that the strongest theorem is easy to find. [Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · [Figures](figures.md) · [External sources](external-inputs.md) · [Registry format](registry/SCHEMA.md)
 
 **Kinds of evidence.** *Lean*: the stated conclusion is a kernel-checked Lean theorem. *Lean + written deduction*: a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Written proof*: a human-readable proof in the repository without a Lean counterpart. *Exact computation*: an exact finite computation, which establishes only the finite statement given. *Formalization in progress*: a formal proof is in progress. Lean links point to the current files. *Checkpoint 11* links point to the same declaration at commit [`a09e011`](https://github.com/eldernos/MathematicsResearch/tree/a09e011720bc74396a27f4cb3ce2d8a5b3ce5035), for citation in manuscripts. Historical priority of these results is still under investigation; see the [literature comparisons](../notes/reviewers.md).
 
@@ -816,7 +816,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 
 ### ST-01 · Polynomial images of odd-prime-power Stoneham numbers
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2, let *p* be an odd prime with *p* ∤ *b*, and let *e* ≥ 1. Define
 
@@ -840,7 +840,7 @@ For every polynomial *P* with rational coefficients and degree at least one, the
 
 ### ST-02 · Products of Stoneham numbers along one odd-prime axis
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2 and let *p* be an odd prime with *p* ∤ *b*. For positive integers *m* and *e* write
 
@@ -868,7 +868,7 @@ is normal in base *b*. For example, α(2, 3) · α(2, 9) is normal in base 2.
 
 ### ST-03 · Exact denominator profile of the binary Stoneham square
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For an integer *n* ≥ 0 let *T*<sub>*n*</sub> be the set of ordered pairs (*i*, *j*) of positive integers with 3ⁱ + 3ʲ ≤ *n*, and put
 
@@ -899,7 +899,7 @@ For *n* < 81 the denominator *q*<sub>*n*</sub> equals 1 on [0, 6), 9 on [6, 12),
 
 ### ST-04 · Combinations with a unique leading monomial
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *p* and α(*b*<sup>*m*</sup>, *p*<sup>*e*</sup>) be as in ST-02. Call a product of *d* ≥ 0 such numbers, with arbitrary positive *m* and *e* in each factor, a monomial of degree *d*; the empty product is the monomial 1 of degree 0. Let *μ* be a monomial of degree *d* ≥ 1, let *c* ≠ 0 be rational, and let *μ*₁, …, *μ*<sub>*k*</sub> be monomials of degree less than *d* with rational coefficients *a*₁, …, *a*<sub>*k*</sub>. Then
 
@@ -921,7 +921,7 @@ is normal in base *b*.
 
 ### ST-05 · Joint uniform distribution of distinct Stoneham powers
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *p* and *e* be as in ST-01, and let *r*₁, …, *r*<sub>*d*</sub> be distinct positive integers. Then the points
 
@@ -983,7 +983,7 @@ In particular α(2, 3) · α(2, 5) is transcendental.
 
 ### ST-08 · Normality of single Stoneham components with odd parameter
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2, let *c* ≥ 3 be odd with gcd(*b*, *c*) = 1, and let *m* ≥ 1. Put
 
@@ -1005,7 +1005,7 @@ Then *T*<sub>*b*,*c*,*m*</sub> and *m* · *T*<sub>*b*,*c*,*m*</sub> are normal i
 
 ### ST-09 · Polynomially spaced insertions preserve binary normality
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *S* be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 0, and for a positive integer *r* put
 
@@ -1027,7 +1027,7 @@ For every *r* ≥ 1 the number *S* + *Z*<sub>*r*</sub> is normal in base 2. More
 
 ### ST-10 · Superlinear ternary word complexity of the binary Stoneham number
 
-**Evidence:** Written proof · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Written proof · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For every real *C* > 0 and every sufficiently large integer *L*, the ternary words of length *L* that start at digit positions 1, 2, …, 1 + ⌊*CL*⌋ of α are pairwise distinct. Consequently, if *p*₃(*L*) is the number of distinct words of length *L* occurring in the ternary expansion of α, then *p*₃(*L*)/*L* → ∞.
 
@@ -1041,7 +1041,7 @@ Let α = α(2, 3) be the sum of 1/(3ʲ 2<sup>3ʲ</sup>) over *j* ≥ 1. For ever
 
 ### ST-11 · Polynomial images for every coprime Stoneham parameter above two
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 2 and *c* > 2 be coprime integers. Define
 
@@ -1063,7 +1063,7 @@ For every nonconstant polynomial *P* with rational coefficients, *P*(α<sub>*b*,
 
 ### ST-12 · The parameter-two square and its exact prefix denominators
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 For every odd integer *b* ≥ 3, let α be the sum of 1/(2ʲ *b*<sup>2ʲ</sup>) over *j* ≥ 1. Then α² is normal in base *b*. Let *q*ₙ be the reduced denominator of the shifted square prefix obtained by summing over ordered pairs of positive indices *i*, *j* with 2ⁱ + 2ʲ ≤ *n*. Each pair contributes
 
@@ -1084,7 +1084,7 @@ For *n* < 4 the denominator is 1. On every shell 2ᵏ ≤ *n* < 2ᵏ⁺¹ with *
 
 ### ST-13 · Odd prime-power degrees at Stoneham parameter two
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd, let *q* be an odd prime and let *r* ≥ 0. For every rational polynomial *P* of degree exactly *q*ʳ, the number *P*(α<sub>*b*,2</sub>) is normal in base *b*. In particular, every cubic with nonzero leading coefficient is allowed, with arbitrary lower coefficients.
 
@@ -1144,7 +1144,7 @@ For each *h* ≥ 1 there are arbitrarily late exponents *K*, *L* ≥ *h* with *P
 
 ### ST-16 · Tied leading degrees with divisible coefficients
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Fix *b* ≥ 2, an odd prime *p* ∤ *b*, a product *M* of *d* ≥ 1 factors α(*b*ᵐ, *p*ᵉ) with *m*, *e* ≥ 1, and finitely many products *M*ᵢ of degrees at most *d*. There exists an integer *H* ≥ 0 such that for every choice of integers *a*ᵢ the following number is normal in base *b*.
 
@@ -1163,7 +1163,7 @@ M+p^H\sum_i a_i M_i
 
 ### ST-17 · Alternate radices for polynomial images and excess zeros in radix 48
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *c* ≥ 2 and *a*, *d* ≥ 1 be integers. Every rational polynomial in α<sub>*b*,*c*</sub> of degree at most *d* is nonnormal in radix *b*ᵃ*c* if *a* > (*c*ᵈ − 1) log<sub>*b*</sub> *c*. When *d* < *c*, the condition *a* > *d* log<sub>*b*</sub> *c*/(*c* − *d*) also suffices.
 
@@ -1186,7 +1186,7 @@ For the binary-normal square α<sub>2,3</sub>², let *v* = 3/log₂ 48. Every fi
 
 ### ST-18 · Power-saving discrepancy for odd-prime Stoneham polynomials
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *x* be a rational linear combination as in ST-04 with a unique nonzero monomial of largest degree *d* ≥ 1. In particular *x* may be any degree-*d* polynomial in α<sub>*b*,*p*ᵉ</sub> for an odd prime *p* ∤ *b*. There is a computable constant *C* depending on the fixed data such that for every *N* ≥ 2 the base-*b* interval discrepancy satisfies
 
@@ -1209,7 +1209,7 @@ In degrees two and three the sharper bounds are *O*(*N*<sup>−1/6</sup>(1 + log
 
 ### ST-19 · Exact prefix denominators of a parameter-two quadratic
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let α be the positive-index Stoneham number α(*b*, 2) of ST-12, with odd radix *b* ≥ 3. Fix integers *A* ≠ 0, *B*, *C*₀. Let *R*ₙ be the shifted rational prefix of *A*α² + *B*α + *C*₀, obtained by keeping every term of radix exponent at most *n* in the ordered expansion and multiplying by *b*ⁿ. Write *v* for the 2-adic valuation, with *v*(0) = +∞. Put *a* = *v*(2*A*) and *s* = *v*(*b*² − 1) − 1. There is an explicit κ ∈ ℚ₂ depending on *b*, *A*, *B* such that, throughout 3 · 2ᵏ⁻¹ ≤ *n* < 2ᵏ⁺¹ for *k* ≥ 1, the reduced denominator of *R*ₙ is
 
@@ -1230,7 +1230,7 @@ If κ is algebraic over ℚ then *q*ₖ → ∞. For integers *h* ≥ 0 and *a* 
 
 ### ST-20 · A normality criterion and discrepancy bounds for every rational quadratic
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 With *b*, α, *A*, *B*, *C*₀ and *q*ₖ as in ST-19, let *x* = (*A*α² + *B*α + *C*₀)/*D* for a positive integer *D*. Then *x* is normal in base *b* if and only if *q*ₖ → ∞. In particular, algebraicity of κ suffices. For every such *x*, the extreme interval discrepancy of the first *N* fractional parts {*b*ⁿ*x*}, starting at *n* = 0, satisfies
 
@@ -1290,7 +1290,7 @@ Choose *A* = 1 and *B* = −2 in ST-19. Fix integers *k* ≥ 1, *s* ≥ 2 and *H
 
 ### ST-23 · Normality of all quartics at parameter two
 
-**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 For every odd radix *b* ≥ 3 and every rational polynomial *P* of degree exactly four, *P*(α(*b*, 2)) is normal in base *b*. In particular the fourth power of the positive-index Stoneham number is normal in its construction base.
 
@@ -1305,7 +1305,7 @@ For every odd radix *b* ≥ 3 and every rational polynomial *P* of degree exactl
 
 ### ST-24 · Parameter-two polynomial normality in degrees three through fifteen
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). For every rational polynomial *P* of degree 3 through 15, *P*(α) is normal in base *b*. The powers with exponents 3 through 15 together with either α or α² have jointly uniformly distributed base-*b* shifts.
 
@@ -1389,7 +1389,7 @@ In particular liminf *D*<sub>*N*</sub>(*x*) = 0.
 
 ### ST-28 · Power-saving discrepancy for coprime Stoneham parameters
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b*, *c* ≥ 2 be coprime, let α = α(*b*, *c*) be the positive-index Stoneham number and let *P* be a rational polynomial of degree *d* ≥ 1. If *c* > 2, then for every *N* ≥ 2 the extreme interval discrepancy in base *b* satisfies
 
@@ -1428,7 +1428,7 @@ For the binary product α(2,3)α(2,5), the upper extreme interval discrepancy is
 
 ### ST-30 · Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 For the shifted parameter-two quadratic *X*² − 2*X* at odd radix *b* ≥ 3 with λ = −Log *b* ∈ 4ℤ₂ and *s* = *v*₂(*b*² − 1) − 1, the 2-adic intercept *C*(λ) and parameter κ₀(λ) = −*C*(λ)/λ satisfy the exact base-change functional equations *C*(2λ) − 2*C*(λ) = 2λ + 1 − *e*<sup>2λ</sup> and κ₀(2λ) − κ₀(λ) = (*e*<sup>2λ</sup> − 1 − 2λ)/(2λ). Both functions are transcendental over ℂ(λ, *e*<sup>λ/2ᵐ</sup> : *m* ≥ 0). The map λ ↦ κ₀(λ) is a bijective isometry of 4ℤ₂ onto −1 + 4ℤ₂ with derivative 1 + *O*(2<sup>*s*+2</sup>).
 
@@ -1446,7 +1446,7 @@ Define integers by *Z*₁ = 2 − 2*b*² and *Z*<sub>*k*+1</sub> = 2 + 2*b*<sup>
 
 ### ST-31 · Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). The leading upper-set mass *M*<sub>*d*</sub>(*t*) is an ordinary integer for every real *t*, depends on [1, 2) only on *t* truncated after its *d*-th binary one, and is computed by a *d*(*d* + 1)/2-state digit automaton. For every degree 3 ≤ *d* ≤ 120, *M*<sub>*d*</sub>(*t*) ≠ 0 on all of [1, 2), with exact minimal certification precision *L*<sub>*d*</sub> = 1 + max<sub>*t*</sub> *v*₂(*M*<sub>*d*</sub>(*t*)).
 
@@ -1487,7 +1487,7 @@ For each fixed nonrectangular shape (*a*, *b*), distinct active shells retaining
 
 ### ST-33 · Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families
 
-**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [I. Polynomial Images of Stoneham Numbers](../papers/01-stoneham-polynomials-v2) (posted on alphaXiv)
 
 Let *b* ≥ 3 be odd and α = α(*b*, 2). For every degree *d* ≥ 1, the minimum orbit order *F*(*d*) = min {Φ(*c*) : |*c*| = *d*, *K*(*c*) < 2} equals *G*(*d*) = Σ<sub>*k*=1..*d*</sub> ⌊log₂ *k*⌋, attained by exactly two multisets when *d* + 1 is not a power of two and one when it is. Consequently the minimum 2-adic valuation of the leading mass *M*<sub>*d*</sub>(*t*) on [1, 2) is *v*₂(*d*!) + *G*(*d*), attained on the explicit interval *J*<sub>*d*</sub>, where *M*<sub>*d*</sub> never vanishes. Here 2<sup>*r*</sup> − 1 ≤ *d* ≤ 2<sup>*r*+1</sup> − 2, and *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2) when *d* = 2<sup>*r*</sup> − 1, otherwise *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2 − 2<sup>−*r*</sup>); in both cases its length is at least 2<sup>−*r*</sup>.
 
@@ -1547,7 +1547,7 @@ For every pair of distinct odd primes *p* < *q*, infinitely many radices *B* ≥
 
 ### SY-17 · Polynomial and linear images of synthetic series
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For factorial schedules and positive valuation order, every nonconstant rational polynomial of the principal series is normal. For insertion positions t times the d-th powers, every rational polynomial image of degree r with 1 ≤ r < d and r ≤ s is normal. Distinct retained primes and distinct positive orders on the common schedule also give jointly uniform families under the stated growth hypotheses.
 
@@ -1561,7 +1561,7 @@ For factorial schedules and positive valuation order, every nonconstant rational
 
 ### OP-14 · Normality of the flagship square and quadratic forms
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For a fixed odd off-radix prime and positions t kᵈ with d ≥ 3, every nonconstant rational polynomial of total degree at most two in distinct positive valuation orders is normal. In particular the binary cubic-schedule number and its square are jointly normal.
 
@@ -3012,6 +3012,7 @@ For every odd prime p ∤ b and every nonempty consecutive interval (K, K + L] w
 - **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.two_adic_window_witness`, `NormalityChecker.JointArithmeticFrontiers.two_adic_window_center`, `NormalityChecker.JointArithmeticFrontiers.weighted_ray_prefix_clears`, `NormalityChecker.JointArithmeticFrontiers.weighted_ray_tail_window_slope`
 - **Proof:** [w1-joint-log-rays-astra.md](../notes/phase40/w1-joint-log-rays-astra.md) · [w1-joint-log-rays-sonnet.md](../notes/phase40/w1-joint-log-rays-sonnet.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
 - **External inputs:** CR-01 / GF-216 kernel-verified unique-minimum normality criterion. Dusart (arXiv:1002.0442, Prop. 6.8), Hanson (1972), Nagura (1952), Sylvester–Schur (Erdős 1934), Vandehey (arXiv:1606.07911).
+- **Provisional:** This result rests on a source not yet published after refereeing: Pierre Dusart, arXiv:1002.0442 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_joint_log_rays_astra.py](../scripts/phase40_joint_log_rays_astra.py) · [phase40_joint_log_rays_sonnet.py](../scripts/phase40_joint_log_rays_sonnet.py)
 - **Related:** [CR-01](#cr-01) · [CR-07](#cr-07) · [GF-216](#gf-216) · [GF-235](#gf-235)
 
@@ -3357,7 +3358,7 @@ For every integer *p* ≥ 2 the set *S*ₚ of DS-05 has Hausdorff dimension log 
 
 ### SY-02 · All-prefix normality switch for valuation-scheduled series
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 At the kth insertion use the reciprocal of p raised to s times the valuation of k. Let p be a prime coprime to the radix. On any strictly increasing schedule of multiples of the order of the radix modulo p, with the kth position at least k², the discrepancy tends to one at s = 0 and to zero at each positive integer order.
 
@@ -3372,7 +3373,7 @@ At the kth insertion use the reciprocal of p raised to s times the valuation of 
 
 ### SY-03 · Cubic positive expansions prescribing limiting discrepancy
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 Every real δ in [0,1] is the ordinary limiting extreme discrepancy of a positive rational-coefficient cubic expansion. For the balanced retired-state choice the error is O(1/∛N) on all prefixes.
 
@@ -3385,7 +3386,7 @@ Every real δ in [0,1] is the ordinary limiting extreme discrepancy of a positiv
 
 ### SY-04 · Worst change of finite discrepancy under translation
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 For every real z, integer radix b ≥ 2 and positive N, the maximum over all x of the absolute change from the discrepancy of x to that of x + z equals one minus the discrepancy of z. Equality holds at x = 0.
 
@@ -3400,7 +3401,7 @@ For every real z, integer radix b ≥ 2 and positive N, the maximum over all x o
 
 ### SY-05 · Liouville numbers with prescribed limiting discrepancy
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For every radix b ≥ 2 and every δ in [0,1], positive programmable coefficients yield a Liouville number with full discrepancy limit δ. A computable δ gives a computable Liouville number.
 
@@ -3413,7 +3414,7 @@ For every radix b ≥ 2 and every δ in [0,1], positive programmable coefficient
 
 ### SY-12 · A finite circle bound for sparse translations
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 For every positive sample length, the discrepancy change under addition is at most twice the displacement tolerance plus the fraction of shifts farther than that tolerance from an integer. For binary insertions at k(k+1) the exception count is bounded using the integer square root.
 
@@ -3428,7 +3429,7 @@ For every positive sample length, the discrepancy change under addition is at mo
 
 ### SY-13 · Prescribing limits of orbit measures with rational insertions
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 On the circle, precisely the nonempty compact connected sets of radix-invariant probability measures occur as sets of subsequential orbit-measure limits. These sets can be realized using positive rational coefficients on a fixed cubic schedule. Every ordered pair of lower and upper discrepancies in [0,1] can be prescribed.
 
@@ -3441,7 +3442,7 @@ On the circle, precisely the nonempty compact connected sets of radix-invariant 
 
 ### SY-16 · Quantitative convergence on polynomial schedules
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For fixed odd p and positive s, the complete-period proof gives exponents s/d and (d−s−1)/d in the error at degree d > s+1, with an additional logarithmic insertion-neighborhood error. In the binary cubic example with p = 3 and s = 1 this gives O(1/∛N).
 
@@ -3455,7 +3456,7 @@ For fixed odd p and positive s, the complete-period proof gives exponents s/d an
 
 ### SY-24 · Sharp translation rates for the multiplicative Lambert families
 
-**Evidence:** Written proof · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (draft)
+**Evidence:** Written proof · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (posted on alphaXiv)
 
 For the Phase 17 binary multiplicative Lambert family of support parameter δ, the worst discrepancy change after translation equals its discrepancy deficit at each positive N. Its asymptotic order is log log N divided by the (1−δ)-th power of log N.
 
@@ -3468,7 +3469,7 @@ For the Phase 17 binary multiplicative Lambert family of support parameter δ, t
 
 ### OP-01 · Exact limiting discrepancy spectrum for addition
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 In every integer radix b ≥ 2, α, β, γ in [0,1] are the ordinary limiting extreme discrepancies of x, y and x+y exactly when max(0, α+β−1) ≤ γ ≤ 1−|α−β|.
 
@@ -3483,7 +3484,7 @@ In every integer radix b ≥ 2, α, β, γ in [0,1] are the ordinary limiting ex
 
 ### OP-02 · Uniform cubic realization with algebraically independent inputs
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 Every admissible addition triple is realized with simultaneous all-prefix error O(N raised to −1/3), uniformly over triples for fixed radix and retained odd off-radix prime. The inputs may be algebraically independent and computable from computable target weights.
 
@@ -3497,7 +3498,7 @@ Every admissible addition triple is realized with simultaneous all-prefix error 
 
 ### OP-03 · Spectrum of any finite family of summands and its sum
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 For d summands and their total, the d+1 limiting discrepancy deficits range over the unit cube subject to each deficit being at most the sum of the others.
 
@@ -3524,7 +3525,7 @@ For every fixed rational matrix the limiting discrepancy spectrum of its rows is
 
 ### OP-05 · Translation deficits form finite and asymptotic pseudometrics
 
-**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Lean · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 One minus the extreme discrepancy of x−y is a translation-invariant pseudometric at every positive sample length. At length at least two its zero set consists exactly of differences fixed modulo one by radix multiplication. Its upper limit is again a pseudometric. Integer multiplication has Lipschitz bound equal to the absolute multiplier.
 
@@ -3539,7 +3540,7 @@ One minus the extreme discrepancy of x−y is a translation-invariant pseudometr
 
 ### OP-06 · Rational scalar ring and fixed-point lifts
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 A rational multiplier preserves the entire numerical-preserver kernel exactly when its reduced denominator divides a radix power. Membership for one scaled preserver is decided mathematically by concentration of its nearest-integer residues on a single class. For power-related radices the intersection kernel is that of the common gcd power.
 
@@ -3552,7 +3553,7 @@ A rational multiplier preserves the entire numerical-preserver kernel exactly wh
 
 ### OP-07 · Boundary spectrum and inverse inequality for integer dilation
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 When the discrepancy of mx tends to one, the attainable full discrepancy limits of x form the closed interval from 1/m₀ to 1, where m₀ is the largest divisor of |m| coprime to the radix. An explicit finite inverse bound also forces discrepancy of x to tend to zero when that of mx tends to zero.
 
@@ -3686,6 +3687,7 @@ For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_
 
 - **Proof:** [euler-square-and-theta-powers.md](../notes/phase25/euler-square-and-theta-powers.md)
 - **External inputs:** Serre (1985) and Martin (1996) CM eta-power identifications; Murty–Petersen (2013) Theorem 0.2 (or classical Siegel–Walfisz for ray class Hecke L-functions of ℚ(i)); Wirsing (1961); multiplicative large sieve; Matomäki–Radziwiłł (2020 preprint, arXiv:2007.04290) Corollary 1.2(ii) (via GF-29) for negligible carry-flip weight; Legendre–Gauss and Pall formulas for r_3 and Jacobi's formula for r_4; Pólya–Vinogradov.
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase25_euler_theta.py](../scripts/phase25_euler_theta.py)
 - **Related:** [GF-04](#gf-04) · [GF-06](#gf-06) · [GF-17](#gf-17) · [GF-27](#gf-27) · [GF-29](#gf-29) · [GF-37](#gf-37)
 
@@ -3718,6 +3720,7 @@ For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_
 
 - **Proof:** [euler-square-and-modular-determinants.md](../notes/phase26/euler-square-and-modular-determinants.md)
 - **External inputs:** GF-29, GF-43, and Matomäki–Radziwiłł (2020 preprint, arXiv:2007.04290) Corollary 1.2(ii) (for E_2² gap moments); Serre (1985) and Martin (1996) CM eta-power identifications; Legendre–Gauss, Hurwitz class-number, and Jacobi formulas for r_3, r_4; Wirsing (1961) and Selberg upper sieve.
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase26_euler_modular.py](../scripts/phase26_euler_modular.py)
 - **Related:** [GF-04](#gf-04) · [GF-06](#gf-06) · [GF-12](#gf-12) · [GF-17](#gf-17) · [GF-29](#gf-29) · [GF-37](#gf-37) · [GF-43](#gf-43)
 
@@ -4027,6 +4030,7 @@ For reals x = y + z in any radix b, every nonempty finite start set and every wi
 
 - **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w2-synthesis-literature-sonnet.md](../notes/phase38/w2-synthesis-literature-sonnet.md)
 - **External inputs:** Bourke–Hitchcock–Vinodchandran (2005) and Dai–Lathrop–Lutz–Mayordomo (2004) block-entropy characterization of finite-state dimension. Bergelson–Downarowicz (arXiv:2506.12929, unrefereed preprint), Prop. 4.9.
+- **Provisional:** This result rests on a source not yet published after refereeing: Vitaly Bergelson; Tomasz Downarowicz, arXiv:2506.12929 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py)
 - **Related:** [GF-103](#gf-103) · [GF-181](#gf-181) · [GF-190](#gf-190) · [GF-192](#gf-192)
 
@@ -4044,6 +4048,7 @@ For any normalized symmetric subadditive cost functional Δ on an additive group
 - **Fully qualified:** `NormalityChecker.RepresentationSynthesis.information_dist_comm`, `NormalityChecker.RepresentationSynthesis.information_dist_triangle`, `NormalityChecker.RepresentationSynthesis.information_cost_nonneg`, `NormalityChecker.RepresentationSynthesis.information_kernel_equivalence`, `NormalityChecker.RepresentationSynthesis.information_approximation_lower`, `NormalityChecker.RepresentationSynthesis.full_dimension_of_iInf_cost_zero`
 - **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
 - **External inputs:** Bergelson–Downarowicz (arXiv:2506.12929), Thm 3.12 and Prop. 4.9.
+- **Provisional:** This result rests on a source not yet published after refereeing: Vitaly Bergelson; Tomasz Downarowicz, arXiv:2506.12929 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py) · [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py)
 - **Related:** [OP-05](#op-05) · [SY-04](#sy-04) · [GF-197](#gf-197)
 
@@ -4126,6 +4131,7 @@ For jointly normal (u, v) in base b and subsets S_1, …, S_n ⊆ ℤ/P, the sli
 
 - **Proof:** [w1-entropy-rank-sonnet.md](../notes/phase39/w1-entropy-rank-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md)
 - **External inputs:** Progression invariance of normality (Niven–Zuckerman; Wall). Rauzy / Bergelson–Downarowicz characterization of D_b (arXiv:2506.12929). Coven–Meyerowitz / Newman / Sands cyclotomic tiling theory of cyclic groups.
+- **Provisional:** This result rests on a source not yet published after refereeing: Vitaly Bergelson; Tomasz Downarowicz, arXiv:2506.12929 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase39_entropy_rank_sonnet.py](../scripts/phase39_entropy_rank_sonnet.py)
 - **Related:** [GF-198](#gf-198) · [GF-199](#gf-199) · [GF-217](#gf-217) · [OP-05](#op-05)
 
@@ -4239,6 +4245,7 @@ Fix L ≥ 1. Outside a common set of o(N) starts, simultaneously for every integ
 
 - **Proof:** [w1-euler-modular-astra.md](../notes/phase40/w1-euler-modular-astra.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md)
 - **External inputs:** Serre, Glasgow Math. J. 27 (1985) 203–221, Theorem 2(iv). Matomäki–Radziwiłł, Multiplicative functions in short intervals (arXiv:2007.04290).
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_euler_modular_astra.py](../scripts/phase40_euler_modular_astra.py)
 - **Related:** [GF-04](#gf-04) · [GF-27](#gf-27) · [GF-43](#gf-43) · [GF-53](#gf-53) · [GF-196](#gf-196) · [GF-239](#gf-239)
 
@@ -4269,6 +4276,7 @@ The GF-74 frequency constant c* ∈ [0.114825295084, 0.114825295086] for constan
 
 - **Proof:** [w1-euler-modular-sonnet.md](../notes/phase40/w1-euler-modular-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md)
 - **External inputs:** Serre, Glasgow Math. J. 27 (1985) 203–221. Iwaniec, Acta Arith. 36 (1980) 171–202. Bombieri–Davenport, Proc. Roy. Soc. A 293 (1966). Murty–Petersen (2013); Matomäki–Radziwiłł (arXiv:2007.04290).
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_euler_modular_sonnet.py](../scripts/phase40_euler_modular_sonnet.py)
 - **Related:** [GF-29](#gf-29) · [GF-43](#gf-43) · [GF-53](#gf-53) · [GF-74](#gf-74) · [GF-196](#gf-196) · [GF-237](#gf-237)
 
@@ -4318,6 +4326,7 @@ Let μ be a Zariski-dense probability measure on SL₂(ℝ) with a finite expone
 - **Fully qualified:** `NormalityChecker.ArithmeticOptimization.theta_seven_order_two_exclusion`, `NormalityChecker.ArithmeticOptimization.theta_seven_forcing_period`, `NormalityChecker.ArithmeticOptimization.theta_seven_head_cycle`
 - **Proof:** [w1-automata-astra.md](../notes/phase42/w1-automata-astra.md) · [r3-review-dghw-sonnet.md](../notes/phase42/r3-review-dghw-sonnet.md) · [r8-review-lean-sonnet.md](../notes/phase42/r8-review-lean-sonnet.md) · [s0-audit-banks-automata-cm-sol.md](../notes/phase43/s0-audit-banks-automata-cm-sol.md)
 - **External inputs:** Classical Jacobi theta, pentagonal and cube identities (DLMF 20.2.i, 27.14.ii). J.-P. Serre (1985), §2.1 (weight one, the square) and §2.2 (weight two), K. Matomäki and M. Radziwiłł, arXiv:2007.04290, Corollary 1.2(ii) (gap moments, cited separately), and Phase 23/41 CM support and gap bounds (used in §5 coefficient analysis only; independent of §§1–4 and §6).
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase42_automata_astra.py](../scripts/phase42_automata_astra.py) · [phase43_audit_banks_automata_sol.py](../scripts/phase43_audit_banks_automata_sol.py)
 - **Related:** [GF-238](#gf-238) · [GF-254](#gf-254) · [GF-255](#gf-255) · [GF-256](#gf-256) · [GF-257](#gf-257) · [GF-289](#gf-289) · [GF-290](#gf-290)
 
@@ -5584,7 +5593,7 @@ Let *k* ≥ 2, let *A* be an integer not divisible by 3, and let *u*, *N* ≥ 0.
 
 ### SY-01 · Denominators of shifted valuation-scheduled prefixes
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For an off-radix prime p, every shifted prefix on an increasing schedule of multiples of the order of b modulo p has reduced denominator p raised to s times the integer base-p logarithm of its last inserted index K. The coefficient at k is the reciprocal of p raised to s times the p-adic valuation of k.
 
@@ -5598,7 +5607,7 @@ For an off-radix prime p, every shifted prefix on an increasing schedule of mult
 
 ### SY-06 · A positive sum on infinitely many denominator primes
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 In the binary sum indexed by odd prime powers m from the prime 3 and the primes congruent to 2 modulo 3, put coefficient 1/m at position 2 raised to m squared. The infinite sum has discrepancy O(1/√log N). Every nonzero finite rational combination of its prime components is binary normal.
 
@@ -5611,7 +5620,7 @@ In the binary sum indexed by odd prime powers m from the prime 3 and the primes 
 
 ### SY-11 · Geometric grouping and positive programmed states
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 A weighted finite geometric group equals its designated final inverse radix power. For bounded real multipliers, grouping preserves the infinite sum. Positive rational state corrections realize every specified rational fractional prefix.
 
@@ -5625,7 +5634,7 @@ A weighted finite geometric group equals its designated final inverse radix powe
 
 ### SY-18 · A positive product with a surviving prime at every cutoff
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For distinct retained primes, a rational affine correction on the second axis makes every nonempty row prefix a fixed unit modulo the first prime. The product keeps the predicted first-prime pole at every insertion cutoff and is normal if the product of the two insertion counts has a power saving in N.
 
@@ -5638,7 +5647,7 @@ For distinct retained primes, a rational affine correction on the second axis ma
 
 ### SY-19 · A normal Liouville family on factorial schedules
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 On the schedule t times k factorial, every strictly positive valuation order in the principal family gives a base-b normal Liouville number. Positive partial-sum errors and the exact prefix denominator give irrationality and Liouville approximation separately.
 
@@ -5651,7 +5660,7 @@ On the schedule t times k factorial, every strictly positive valuation order in 
 
 ### OP-08 · Exact prime-power grid inside a complete rational orbit
 
-**Evidence:** Lean + written deduction · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For an odd prime p and coprime complement Q, the stride that fixes Q and the residue modulo p generates precisely a grid of size p to the positive part of e minus the valuation of b raised to the stride minus one, for modulus pᵉQ.
 
@@ -5666,7 +5675,7 @@ For an odd prime p and coprime complement Q, the stride that fixes Q and the res
 
 ### OP-09 · Normal Liouville series retaining every odd prime
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 Insert a term at position 2 raised to 4m for each odd prime power m=pʲ. Use coefficient 1/m for p different from 3 and 1/m² for p=3. The binary series is normal and Liouville, with all-prefix discrepancy O(1/log N).
 
@@ -6508,6 +6517,7 @@ Restricted exponent one in every fixed radix is equivalent to eventual approxima
 
 - **Proof:** [s0-hexagon-preprints-audit-sol.md](../notes/phase46/s0-hexagon-preprints-audit-sol.md) · [w1-de-log-order-sol.md](../notes/phase46/w1-de-log-order-sol.md) · [r3-review-fgos0-sonnet.md](../notes/phase46/r3-review-fgos0-sonnet.md)
 - **External inputs:** Yu's π restricted-denominator preprint and Krisman's logarithm restricted-denominator preprint, as audited in S0
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase46_s0_hexagon_audit_sol.py](../scripts/phase46_s0_hexagon_audit_sol.py)
 - **Related:** [GF-401](#gf-401) · [GF-402](#gf-402) · [GF-406](#gf-406)
 
@@ -6579,7 +6589,7 @@ Let *b* ≥ 2, *x* real and *N* > 0. For an interval [α, β) ⊆ [0, 1] let *S*
 
 ### SY-20 · A certified upper discrepancy for the binary cubic example squared
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For the square of the binary example with p = 3, s = 1 and d = 3, the upper extreme discrepancy is at most 14035285166320179631 / 47872170047321719707829651794, below 2.94 times 10 to the power −10.
 
@@ -6942,6 +6952,7 @@ Quantifies explicit multi-base discrepancy lower rates across all irrationals *x
 
 - **Proof:** [w1-f-multibase-rate-astra.md](../notes/phase63/w1-f-multibase-rate-astra.md) · [r1-f-multibase-rate-review-neon.md](../notes/phase63/r1-f-multibase-rate-review-neon.md) · [w2-ex-multibase-fw-neon.md](../notes/phase63/w2-ex-multibase-fw-neon.md) · [r2-ex-multibase-fw-review-astra.md](../notes/phase63/r2-ex-multibase-fw-review-astra.md) · [r2-ex-fw-recheck-astra.md](../notes/phase63/r2-ex-fw-recheck-astra.md)
 - **External inputs:** J.-H. Evertse & R. G. Ferretti (2013), Ann. of Math. 177, 513–590, Thm 1.2/2.3 & Lemma 15.3 (published External input for explicit log log N multi-base rates); Y. Bugeaud (2012), Rev. Mat. Iberoam. 28 §5 and I. Yaroshevskaya (Dec 3 & Dec 5, 2026), ResearchGate DOIs 10.13140/rg.2.2.14607.21924 & 10.13140/rg.2.2.35110.15686 (primary-text literature audit; priority strictly withheld)
+- **Provisional:** This result rests on sources not yet published after refereeing: I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.14607.21924 (preprint); I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.35110.15686 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase63_w1_f_multibase_rate_astra.py](../scripts/phase63_w1_f_multibase_rate_astra.py) · [phase63_w2_ex_multibase_fw_neon.py](../scripts/phase63_w2_ex_multibase_fw_neon.py)
 - **Related:** [GF-535](#gf-535) · [GF-536](#gf-536) · [GF-546](#gf-546)
 
@@ -6987,6 +6998,7 @@ Refines `GF-544` across four multi-base directions while preserving strict prior
 
 - **Proof:** [w1-m-multibase-neon.md](../notes/phase64/w1-m-multibase-neon.md) · [r1-m-multibase-review-opus.md](../notes/phase64/r1-m-multibase-review-opus.md)
 - **External inputs:** J.-H. Evertse & R. G. Ferretti (2013), Ann. of Math. 177, 513–590 (published External input for explicit log log N rate upgrades); I. Yaroshevskaya (Dec 2026) ResearchGate preprints (priority strictly withheld)
+- **Provisional:** This result rests on sources not yet published after refereeing: I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.14607.21924 (preprint); I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.35110.15686 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase64_w1_m_multibase_neon.py](../scripts/phase64_w1_m_multibase_neon.py)
 - **Related:** [GF-536](#gf-536) · [GF-544](#gf-544) · [GF-546](#gf-546)
 
@@ -7876,7 +7888,7 @@ In binary Lambert coordinates, the shifted head *H*<sub>*N*</sub><sup>Lam</sup> 
 
 ### CC-46 · Non-normality and exact disjunctive word order for character Lambert series
 
-**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (posted on alphaXiv)
 
 Let χ be a nonprincipal real Dirichlet character (such as χ₄, where (χ₄ ∗ 1)(*n*) = *r*₂(*n*)/4) and set *L*<sub>χ</sub> = Σ<sub>*m*≥1</sub> χ(*m*)/(2<sup>*m*</sup> − 1). The limiting frequency of ones in the binary expansion of *L*<sub>χ</sub> is zero, with at most *O*<sub>χ</sub>(*N*/√log *N*) ones in the first *N* bits; hence *L*<sub>χ</sub> is unconditionally not simply normal in base two. Conversely, for every fixed binary word *w* and every 7/12 < *a* ≤ 1, *w* occurs at least *c*<sub>*a*,*w*,χ</sub> *H*/√log *N* times in every sufficiently late window [*N*, *N* + *H*) with *N*<sup>*a*</sup> ≤ *H* ≤ *N*. In particular *L*<sub>χ</sub> is base-2 disjunctive, and every binary word containing a one occurs Θ<sub>*w*,χ</sub>(*N*/√log *N*) times in the first *N* bits.
 
@@ -7908,7 +7920,7 @@ For the Erdős–Borwein source displacements *V*(*m*) = *v*₂(τ(*m*)), the ex
 
 ### CC-48 · Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series
 
-**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (draft)
+**Evidence:** Lean + written deduction · **Paper:** [VI. Disjunctive but Nonnormal Multiplicative Lambert Series](../papers/06-multiplicative-lambert) (posted on alphaXiv)
 
 Let *q*₀ ≥ 3, let *S* be a set of primes coprime to *q*₀ containing all primes in at least one reduced residue class modulo *q*₀ with reciprocal-sum density δ ∈ (0, 1), and let *c*(*n*) be a nonnegative integer multiplicative function with *c*(*p*ᵉ) ≤ *e* + 1, *c*(*p*) = 2 on *S*, and *c*(*p*) = 0 on other primes coprime to *q*₀ (for example *L*<sub>χ</sub> = Σ χ(*m*)/(2ᵐ − 1) for any nonprincipal real Dirichlet character χ, where δ = 1/2, or the index-four family supported on *p* ≡ 1 (mod 5), where δ = 1/4). Set *L*<sub>*f*</sub> = Σ<sub>*n*≥1</sub> *c*(*n*) 2⁻ⁿ.
 
@@ -7962,6 +7974,7 @@ For integer B ≥ 2 consider the sums of 1/(Bⁿ − 1) over positive integers, 
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7, 3.9, 3.13–3.16, 9.1–9.2
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-49](#cc-49) · [GF-134](#gf-134)
 
 <a id="cc-52"></a>
@@ -7976,6 +7989,7 @@ At each fixed parameter 2ᵏ in CC-51, k ≥ 1, zeros have limiting binary frequ
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, Theorem A, 3.6, 3.9, 3.14–3.15, D.1–D.2
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-49](#cc-49) · [GF-36](#gf-36)
 
 <a id="cc-53"></a>
@@ -7990,6 +8004,7 @@ The extreme interval discrepancy of the binary orbit converges to a value in [0.
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.9 and 3.14
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [GF-376](#gf-376)
 
 <a id="cc-54"></a>
@@ -8004,6 +8019,7 @@ Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infini
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-53](#cc-53)
 
 <a id="cc-55"></a>
@@ -8018,6 +8034,7 @@ If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over 
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Families.md](../notes/phase69/Families.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.3–7.4, 9.5(ii), 9.6–9.8 and Remark 9.10
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [GF-425](#gf-425) · [GF-426](#gf-426)
 
 <a id="cc-56"></a>
@@ -8032,6 +8049,7 @@ For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the tw
 
 - **Proof:** [Entropy and prediction](../notes/phase69/entropy/README.md) · [Separation.md](../notes/phase69/entropy/Separation.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9 Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [entropy_pairs.py](../notes/phase69/entropy/entropy_pairs.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-54](#cc-54)
 
@@ -8047,6 +8065,7 @@ Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered 
 
 - **Proof:** [Families.md](../notes/phase69/Families.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-55](#cc-55)
 
 <a id="cc-58"></a>
@@ -8061,6 +8080,7 @@ Write d₄(n) for the number of ordered quadruples of positive factors of n. For
 
 - **Proof:** [Fourth.md](../notes/phase69/Fourth.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [fourth.py](../notes/phase69/fourth.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-57](#cc-57)
 
@@ -8076,6 +8096,7 @@ At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd
 
 - **Proof:** [Laws.md](../notes/phase70/Laws.md) · [Shifts.md](../notes/phase70/Shifts.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [discrepancy.py](../notes/phase70/discrepancy.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-53](#cc-53) · [CC-56](#cc-56)
 
@@ -8091,6 +8112,7 @@ For each of the five Lambert families of CC-51, the limiting extreme binary disc
 
 - **Proof:** [Laws.md](../notes/phase70/Laws.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-54](#cc-54) · [CC-55](#cc-55) · [CC-59](#cc-59)
 
 <a id="cc-61"></a>
@@ -8105,6 +8127,7 @@ For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a p
 
 - **Proof:** [Shifts.md](../notes/phase70/Shifts.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint Bourke, Hitchcock and Vinodchandran on aligned block entropy Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), Theorem 1.1
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-55](#cc-55) · [CC-60](#cc-60) · [GF-483](#gf-483)
 
 <a id="cc-62"></a>
@@ -8119,6 +8142,7 @@ For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−k
 
 - **Proof:** [Parity.md](../notes/phase70/Parity.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [finit.py](../notes/phase70/finit.py) · [eu.py](../notes/phase70/eu.py) · [tail.py](../notes/phase70/tail.py) · [fourth.py](../notes/phase69/fourth.py)
 - **Related:** [CC-58](#cc-58)
 
@@ -8149,6 +8173,7 @@ For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be
 
 - **Proof:** [Rates.md](../notes/phase71/Rates.md) · [Words.md](../notes/phase71/Words.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Provisional:** This result rests on sources not yet published after refereeing: Yann Bugeaud, arXiv:2209.00275 (preprint); Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-61](#cc-61)
 
 <a id="cc-65"></a>
@@ -8163,6 +8188,7 @@ In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive posi
 
 - **Proof:** [Rates.md](../notes/phase71/Rates.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [blocks.py](../notes/phase71/blocks.py)
 - **Related:** [CC-61](#cc-61) · [CC-63](#cc-63) · [CC-64](#cc-64)
 
@@ -8178,6 +8204,7 @@ For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j 
 
 - **Proof:** [Words.md](../notes/phase71/Words.md) · [Rates.md](../notes/phase71/Rates.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Provisional:** This result rests on sources not yet published after refereeing: Yann Bugeaud, arXiv:2209.00275 (preprint); Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-55](#cc-55) · [CC-61](#cc-61) · [CC-64](#cc-64)
 
 <a id="cc-67"></a>
@@ -8207,6 +8234,7 @@ Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first
 
 - **Proof:** [Crossing.md](../notes/phase72/Crossing.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [crossing.py](../notes/phase72/crossing.py)
 - **Related:** [CC-66](#cc-66) · [CC-67](#cc-67) · [CC-61](#cc-61)
 
@@ -8222,6 +8250,7 @@ Assuming Ringer’s transfer, the sum over odd squarefree d of 1/(2^(*kd*)+1), f
 
 - **Proof:** [Results.md](../notes/phase74/Results.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 and Lemma 3.7 (unrefereed).
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [lambert_signed_enclosure.py](../notes/phase74/certificates/lambert_signed_enclosure.py)
 - **Related:** [CC-52](#cc-52)
 
@@ -8237,6 +8266,7 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 
 - **Proof:** [Results.md](../notes/phase76/Results.md)
 - **External inputs:** Christopher Anderson, First-order discrepancy of the Copeland–Erdős decimal, alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1 (2026). Prime number theorem, Siegel–Walfisz, Vaughan’s exponential sum estimate and the Erdős–Turán inequality.
+- **Provisional:** This result rests on a source not yet published after refereeing: Christopher Anderson, alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1) (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [verify.py](../notes/phase76/prime-first-order/Primes/verify.py) · [Constants.py](../notes/phase76/prime-first-order/Primes/Constants.py) · [AllDigits.py](../notes/phase76/prime-first-order/Primes/AllDigits.py) · [Tighter.py](../notes/phase76/prime-first-order/Primes/Tighter.py)
 - **Related:** [GF-564](#gf-564)
 
@@ -8244,7 +8274,7 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 
 ### SY-08 · Jointly normal components of logarithms, pi and rational targets
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 There are explicit exact decompositions of ln 2 in binary and π in hexadecimal into geometric rays such that every finite collection of components is jointly uniform. There are also positive jointly normal components whose sum is any prescribed positive rational.
 
@@ -8259,7 +8289,7 @@ There are explicit exact decompositions of ln 2 in binary and π in hexadecimal 
 
 ### SY-09 · Taylor rays of a fixed prime sum to the logarithm of two
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For every prime p, the binary Taylor series of ln 2 sums exactly when grouped over the p-free part of the index. Within the row for r the term of index j has value 1 divided by r times p to the power j times 2 to the power r pʲ.
 
@@ -8273,7 +8303,7 @@ For every prime p, the binary Taylor series of ln 2 sums exactly when grouped ov
 
 ### SY-10 · Completion delay for positive dyadic Taylor groups
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 The greatest original index M in any positive dyadic group containing the prime-index Taylor term of ln 2 satisfies lim inf M/(p log p) ≥ 1/(1 + log 2) as p ranges over the odd primes. At cutoff N at least a constant times N log log N / log N original indices belong to unfinished groups.
 
@@ -8286,7 +8316,7 @@ The greatest original index M in any positive dyadic group containing the prime-
 
 ### SY-15 · Finite positive dyadic groups for the logarithm and factorial series
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 All binary Taylor terms of ln 2 can be partitioned into finite groups with dyadic rational sums. For the factorial series of e, every finite subset of terms containing an index at least three has a nondyadic sum.
 
@@ -8300,7 +8330,7 @@ All binary Taylor terms of ln 2 can be partitioned into finite groups with dyadi
 
 ### SY-21 · Reduced denominator rates for BBP and Bellard prefixes
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For the literal signed row sums through row M, the logarithm of the reduced shifted denominator divided by the binary shift tends to 3/2 for the hexadecimal BBP series and to 1 for Bellard’s series.
 
@@ -8314,7 +8344,7 @@ For the literal signed row sums through row M, the logarithm of the reduced shif
 
 ### SY-22 · Chebyshev approximations to shifted pi from fixed arctangent identities
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For every positive tolerance on the exponential denominator rate there is a fixed finite arctangent identity giving rational approximants to shifted π with error O(1/N) and an upper rate below the tolerance along the specified shifts.
 
@@ -8327,7 +8357,7 @@ For every positive tolerance on the exponential denominator rate there is a fixe
 
 ### SY-23 · Linear shadowing windows for shifted pi on odd rational grids
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 For a fixed finite integer arctangent identity for π whose smallest denominator is a ≥ 2, put ρ = a + √(a² + 1). At every sufficiently large binary shift n there is a rational model computed from the identity alone, with odd reduced denominator q. The upper limit of log(q)/n is at most log(2)/log(ρ), and the lower limit of the number of correct absolute-error bits divided by n is at least 1/log(ρ).
 
@@ -8955,6 +8985,7 @@ For every integer k ≥ 1, every finite binary word w of length ℓ ≥ 1, and e
 - **Fully qualified:** `NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits`, `NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_ge_of_separated_mass`, `NormalityChecker.SharpTranslation.sharp_translation_isGreatest`
 - **Proof:** [external-grh-and-lambert-windows.md](../notes/phase26/external-grh-and-lambert-windows.md)
 - **External inputs:** Thorner–Zaman (2024, Thm 2.1, Math. Z. 306), Huxley (1975), Jutila (1977, Thm 1), and Khale (2024, Thm 1.1) for unconditional 7/12 and 1/6 windows; Shiu (1980) for universal second-moment halving; Matomäki–Radziwiłł II (arXiv:2007.04290 preprint) for almost-all a > 0 explicit constants; Selberg (1943) mean-square method and Dirichlet GRH (external formal proof lsernau/grh-lean@72fead10, strictly Conditional / External-GRH) for (4) only.
+- **Provisional:** This result rests on sources not yet published after refereeing: lsernau, lsernau/grh-lean@72fead10 (unrefereed public claim); Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase26_grh_windows.py](../scripts/phase26_grh_windows.py)
 - **Related:** [CC-48](#cc-48) · [GF-05](#gf-05) · [GF-12](#gf-12) · [GF-21](#gf-21) · [GF-22](#gf-22) · [GF-48](#gf-48)
 
@@ -9081,6 +9112,7 @@ Unconditionally kernel-verified in Lean 4 (NormalityChecker/PellOstrowskiOrbit.l
 
 - **Proof:** [lambert-intrinsic-classifications.md](../notes/phase28/lambert-intrinsic-classifications.md)
 - **External inputs:** Tao–Teräväinen (arXiv:2512.01739v2, April 2026 unrefereed preprint, Thm 3.1(ii)) strictly for A1 dyadic-scale E^*(4) simple nonnormality and A2 ONLY; published 2-D/3-D/6-D Selberg and Fundamental Lemma sieves (Halberstam–Richert; Opera de Cribro) for A1 all-prefix, A3, A4, A6 D^+ < 1; Shiu (1980, Thm 1) for A5 parts (2)–(3); Huxley–Sargos (1995, Thm 1) (a > 2/9) and Filaseta–Trifonov (1996, Thm 7 & §4; 1992) (a > 1/5) for A5 part (3); Dirichlet's theorem and Halász (1968) for A6 D^+ < 1. A5 parts (1)/(4), Lemma A5.2, and A6 base-b simple nonnormality + (p, q) automata use zero external inputs.
+- **Provisional:** This result rests on a source not yet published after refereeing: Terence Tao; Joni Teräväinen, arXiv:2512.01739v2 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase28_lambert_intrinsic.py](../scripts/phase28_lambert_intrinsic.py)
 - **Related:** [GF-36](#gf-36) · [GF-41](#gf-41) · [GF-42](#gf-42) · [GF-44](#gf-44) · [GF-51](#gf-51) · [GF-52](#gf-52) · [GF-57](#gf-57) · [GF-64](#gf-64) · [GF-65](#gf-65) · [GF-66](#gf-66)
 
@@ -9498,6 +9530,7 @@ For each fixed binary word and each fixed 7/12<a≤1, every sufficiently late mo
 
 - **Proof:** [mira-audit.md](../notes/phase33/mira-audit.md) · [mira-signed.md](../notes/phase33/reviews/mira-signed.md)
 - **External inputs:** Mira Cult, public unrefereed claim 0002 at pinned commit 149831943806a656c9efaa14cacbd9c915b2a2ba. Huxley–Iwaniec short-interval prime progression theorem, as printed by Perelli–Pintz–Salerno. Upper-bound sieve. GF-114 for the power-radix deduction.
+- **Provisional:** This result rests on a source not yet published after refereeing: Mira Cult, commit 149831943806a656c9efaa14cacbd9c915b2a2ba (unrefereed public claim). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-21](#cc-21) · [GF-57](#gf-57) · [GF-69](#gf-69) · [GF-114](#gf-114)
 
 <a id="gf-128"></a>
@@ -10083,6 +10116,7 @@ The dyadic harmonic extrapolation R_m=(m+1)H_{2^m}−mH_{2^(m+1)} satisfies the 
 - **Fully qualified:** `NormalityChecker.SignedBorrowClosure.vacca_dyadic`, `NormalityChecker.SignedBorrowClosure.vacca_harmonic_identity`
 - **Proof:** [w1-gamma-cahen-sonnet.md](../notes/phase37/w1-gamma-cahen-sonnet.md) · [w1-literature-priority-sonnet.md](../notes/phase37/w1-literature-priority-sonnet.md) · [formal-phase37.md](../notes/phase37/formal-phase37.md)
 - **External inputs:** Vacca (1910), Sondow (2003, math/0209070), Sondow–Zudilin (2003, math/0304021), Kalisch et al. (2026, arXiv:2610.13919v1, unrefereed), and prime number theorem.
+- **Provisional:** This result rests on a source not yet published after refereeing: Rotem Kalisch; Tali Monderer; Elyasheev Leibtag; Shachar Weinbaum, arXiv:2610.13919v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py) · [phase37_literature_sonnet.py](../scripts/phase37_literature_sonnet.py)
 - **Related:** [GF-182](#gf-182) · [GF-183](#gf-183) · [GF-196](#gf-196)
 
@@ -10336,6 +10370,7 @@ At (L, b) = (24, 4096) the order-two π² plane (1 − u)A + uB built from the h
 
 - **Proof:** [w1-classical-general-sol.md](../notes/phase39/w1-classical-general-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
 - **External inputs:** Bailey–Borwein–Plouffe (1997); Broadhurst (arXiv:math/9803067, formulas 48–49). Brent–McMillan γ quotients; Davison–Shallit (Monatsh. Math. 111, 1991) Cahen continued fraction. Prime number theorem and Dirichlet's theorem.
+- **Provisional:** This result rests on a source not yet published after refereeing: D. J. Broadhurst, arXiv:math/9803067 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase39_classical_general_sol.py](../scripts/phase39_classical_general_sol.py)
 - **Related:** [GF-207](#gf-207) · [GF-208](#gf-208) · [GF-193](#gf-193) · [GF-195](#gf-195) · [GF-196](#gf-196) · [SY-08](#sy-08)
 
@@ -10383,6 +10418,7 @@ Using Adegoke's published binary BBP-type identity (coefficients 144/5, 144/5, 4
 
 - **Proof:** [w1-cyclotomic-classical-sol.md](../notes/phase40/w1-cyclotomic-classical-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md)
 - **External inputs:** Adegoke (arXiv:1603.05810, eq. 5.15); Broadhurst (arXiv:math/9803067, eqs. 48–49). Sondow (Proc. AMS 2003); Brent–Johansson (Math. Comp. 2015); Davison–Shallit (Monatsh. Math. 1991).
+- **Provisional:** This result rests on a source not yet published after refereeing: D. J. Broadhurst, arXiv:math/9803067 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_cyclotomic_classical_sol.py](../scripts/phase40_cyclotomic_classical_sol.py)
 - **Related:** [GF-225](#gf-225) · [GF-193](#gf-193) · [GF-207](#gf-207) · [GF-211](#gf-211)
 
@@ -10582,6 +10618,7 @@ Using Adegoke's dilogarithm identities and period-120 lifts of the Phase 40 rows
 
 - **Proof:** [w1-stoneham-classical-sol.md](../notes/phase41/w1-stoneham-classical-sol.md) · [r3b-mopq-sonnet.md](../notes/phase41/reviews/r3b-mopq-sonnet.md)
 - **External inputs:** Adegoke, arXiv:1603.05810, eqs. (5.1), (5.7), (5.15), (6.16) (published coefficients 144/5, 144/5, 48/5 in eq. (5.15)). Borwein and Bradley, row for 672 ζ(3) (carma Zeta21 preprint, page 6); Nagura, Proc. Japan Acad. 28 (1952) (a prime in (y, 6y/5) for y ≥ 25). Broadhurst, arXiv:math/9803067. Matiyasevich and Guy, A new formula for π, Amer. Math. Monthly 93 (1986). Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957).
+- **Provisional:** This result rests on sources not yet published after refereeing: Jonathan M. Borwein; David M. Bradley, carma Zeta21 preprint (preprint); D. J. Broadhurst, arXiv:math/9803067 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase41_stoneham_classical_sol.py](../scripts/phase41_stoneham_classical_sol.py)
 - **Related:** [GF-243](#gf-243) · [GF-251](#gf-251) · [GF-193](#gf-193) · [GF-207](#gf-207) · [GF-211](#gf-211) · [GF-225](#gf-225)
 
@@ -10761,6 +10798,7 @@ For any fixed finite prime set S containing the prime divisors of radix b: (1) L
 - **Fully qualified:** `NormalityChecker.IntrinsicDiscovery.rational_grid_spacing`, `NormalityChecker.IntrinsicDiscovery.post_clearing_word_distinct`, `NormalityChecker.IntrinsicDiscovery.shifted_legendre_binary`, `NormalityChecker.IntrinsicDiscovery.bc24_coefficient_odd`
 - **Proof:** [w1-intrinsic-transfer-sol.md](../notes/phase43/w1-intrinsic-transfer-sol.md) · [w3-cross-track-exploitation-sol.md](../notes/phase43/w3-cross-track-exploitation-sol.md) · [r3-review-campaign1-sonnet.md](../notes/phase43/r3-review-campaign1-sonnet.md) · [r7-review-lean-engine-sonnet.md](../notes/phase43/r7-review-lean-engine-sonnet.md) · [r8-review-w3-exploitation-gemini.md](../notes/phase43/r8-review-w3-exploitation-gemini.md)
 - **External inputs:** Prime number theorem (lcm and odd-prime counting rates). R. Marcovecchio, The Rhin–Viola method for log 2, Acta Arith. 139 (2009), and M. Hata (1993) irrationality measures (O(log N) transition counts only). T. Andre-Jeannin (1989) irrationality of the reciprocal Fibonacci constant and J. Arndt (arXiv:1202.6525, 2012) accelerated series.
+- **Provisional:** This result rests on a source not yet published after refereeing: Jörg Arndt, arXiv:1202.6525 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase43_intrinsic_transfer_sol.py](../scripts/phase43_intrinsic_transfer_sol.py) · [phase43_exploitation_sol.py](../scripts/phase43_exploitation_sol.py)
 - **Related:** [GF-171](#gf-171) · [GF-182](#gf-182) · [GF-261](#gf-261) · [GF-264](#gf-264) · [GF-268](#gf-268) · [GF-276](#gf-276) · [GF-283](#gf-283)
 
@@ -11129,6 +11167,7 @@ Assume that for every ε > 0, the distance from 2ⁿ ln 2 to the nearest integer
 
 - **Proof:** [s0-hexagon-preprints-audit-sol.md](../notes/phase46/s0-hexagon-preprints-audit-sol.md) · [r3-review-fgos0-sonnet.md](../notes/phase46/r3-review-fgos0-sonnet.md)
 - **External inputs:** Krisman's logarithm restricted-denominator preprint, as audited in S0
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase46_s0_hexagon_audit_sol.py](../scripts/phase46_s0_hexagon_audit_sol.py)
 - **Related:** [GF-348](#gf-348) · [GF-401](#gf-401)
 
@@ -12145,6 +12184,7 @@ For every fixed integer base *b* ≥ 2 and every real *x* = *u* log *s* + *v* (*
 - **Fully qualified:** `NormalityChecker.Phase60AllRadixDiscrepancy.exists_radix_approx_of_nonhits`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixHitWait_of_radixApprox`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_radixApprox`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_mul_nat`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_affine`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_lag_of_smoothBound_affine`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_affine_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.smoothBound_affine_log_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_affine_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_hitCount_div_log`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_proportional_window_hits`, `NormalityChecker.Phase60AllRadixDiscrepancy.base4LagHitWait_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.base4FoldedLagHitWait_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base2_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base3_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base3_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base4_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base4_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base10_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base10_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base16_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base16_of_smoothBound`
 - **Proof:** [w1-a-allradix-logpi-sol.md](../notes/phase60/w1-a-allradix-logpi-sol.md) · [r1-a-allradix-review-neon.md](../notes/phase60/r1-a-allradix-review-neon.md) · [w3-lean-allradix-sol.md](../notes/phase60/w3-lean-allradix-sol.md) · [r3-lean-allradix-review-neon.md](../notes/phase60/r3-lean-allradix-review-neon.md)
 - **External inputs:** S. Krisman, Hexagon 2612.00426v1 (2026), Theorem 1.2 / MuBLog.theoremB at pin 7c531763a45e8d40ad13b902afd3579614e035c6 (External input, unrefereed preprint, independently rebuilt on Lean 4.34.1); Y.-K. Yu, Hexagon 2612.00356v3 (2026), Theorems 1.1–1.2 / PiPower.prime_support_bound at pin 96ae451c6e9d88c68289832334c981ebd6b1bf74 (External input, unrefereed preprint, independently rebuilt on Lean 4.36.0)
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase60_w1_a_allradix_sol.py](../scripts/phase60_w1_a_allradix_sol.py)
 - **Related:** [GF-402](#gf-402) · [GF-441](#gf-441) · [GF-501](#gf-501) · [GF-522](#gf-522) · [GF-525](#gf-525) · [GF-528](#gf-528)
 
@@ -12162,6 +12202,7 @@ For the nine shifted Stoneham splittings *S*<sub>*j*</sub> = *S* + *j*/9, *R*<su
 - **Fully qualified:** `NormalityChecker.Phase60Bridges.nine_shift_covering`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sum`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sum_fixed`, `NormalityChecker.Phase60Bridges.nine_shift_covering_max`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sharp`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sharp_card`
 - **Proof:** [w1-b1-log-clock-astra.md](../notes/phase60/w1-b1-log-clock-astra.md) · [r1-b1-log-clock-review-neon.md](../notes/phase60/r1-b1-log-clock-review-neon.md) · [w1-b2-log-bias-sol.md](../notes/phase60/w1-b2-log-bias-sol.md) · [r1-b2-log-bias-review-neon.md](../notes/phase60/r1-b2-log-bias-review-neon.md) · [w2-ex-log-ab-astra.md](../notes/phase60/w2-ex-log-ab-astra.md) · [r2-ex-log-ab-review-neon.md](../notes/phase60/r2-ex-log-ab-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase60/w1-hail-engine-sol.md) · [search-runs.md](../notes/phase60/search-runs.md) · [r1-hail-review-neon.md](../notes/phase60/r1-hail-review-neon.md) · [w3-lean-bridges-sol.md](../notes/phase60/w3-lean-bridges-sol.md) · [r3-lean-bridges-review-neon.md](../notes/phase60/r3-lean-bridges-review-neon.md)
 - **External inputs:** D. H. Bailey & J. M. Borwein (2012), Stoneham normality of S (External input for discrepancy transfers and normal-core controls); S. Krisman, Hexagon 2612.00426v1 (2026) (External input for common-grid eventual agreement and diverging shifted counts); R. Marcovecchio (2009) (External input for without-Krisman logarithmic lag lower bound)
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase60_w1_b1_log_astra.py](../scripts/phase60_w1_b1_log_astra.py) · [phase60_w1_b2_log_sol.py](../scripts/phase60_w1_b2_log_sol.py) · [phase60_w2_ex_log_ab_astra.py](../scripts/phase60_w2_ex_log_ab_astra.py) · [phase60_hail_log.py](../scripts/phase60_hail_log.py)
 - **Related:** [GF-508](#gf-508) · [GF-515](#gf-515) · [GF-521](#gf-521) · [GF-522](#gf-522) · [GF-524](#gf-524)
 
@@ -12209,6 +12250,7 @@ Direct native-arithmetic results for π (`BC-08`; `OB-07` open) and *e* (`BC-16`
 
 - **Proof:** [w1-e-direct-pie-astra.md](../notes/phase60/w1-e-direct-pie-astra.md) · [r1-e-direct-pie-review-neon.md](../notes/phase60/r1-e-direct-pie-review-neon.md) · [w2-ex-pi-ae-astra.md](../notes/phase60/w2-ex-pi-ae-astra.md) · [r2-ex-pi-ae-review-neon.md](../notes/phase60/r2-ex-pi-ae-review-neon.md)
 - **External inputs:** D. Zeilberger & W. Zudilin (2020), μ(π) < 7.103205334138 (published External input); L. Euler (1744) continued fraction of e (published External input); Y.-K. Yu, Hexagon 2612.00356v3 (2026) (External input for superlogarithmic/proportional-window π upgrade only)
+- **Provisional:** This result rests on a source not yet published after refereeing: Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase60_w1_e_direct_pie_astra.py](../scripts/phase60_w1_e_direct_pie_astra.py) · [phase60_w2_ex_pi_ae_astra.py](../scripts/phase60_w2_ex_pi_ae_astra.py)
 - **Related:** [GF-510](#gf-510) · [GF-516](#gf-516) · [GF-522](#gf-522) · [GF-524](#gf-524)
 
@@ -12226,6 +12268,7 @@ Establishes the full sharpness and end-to-end formalization package of Candidate
 - **Fully qualified:** `NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`, `NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness`
 - **Proof:** [w1-p1-sharpness-twosided-astra.md](../notes/phase61/w1-p1-sharpness-twosided-astra.md) · [r1-p1-sharpness-review-neon.md](../notes/phase61/r1-p1-sharpness-review-neon.md) · [w1-f1-lean-compositions-sol.md](../notes/phase61/w1-f1-lean-compositions-sol.md) · [r1-f1-lean-comp-review-neon.md](../notes/phase61/r1-f1-lean-comp-review-neon.md) · [w1-f2-lean-sharpness-sol.md](../notes/phase61/w1-f2-lean-sharpness-sol.md) · [r1-f2-lean-sharpness-review-neon.md](../notes/phase61/r1-f2-lean-sharpness-review-neon.md) · [w1-l-lit-novelty-neon.md](../notes/phase61/w1-l-lit-novelty-neon.md) · [r1-l-lit-novelty-review-sol.md](../notes/phase61/r1-l-lit-novelty-review-sol.md) · [r1-l-recheck-sol.md](../notes/phase61/r1-l-recheck-sol.md) · [r3-paper-positive-review-neon.md](../notes/phase61/r3-paper-positive-review-neon.md) · [r3-paper-sharpness-meta-review-neon.md](../notes/phase61/r3-paper-sharpness-meta-review-neon.md)
 - **External inputs:** Y.-K. Yu, Hexagon 2612.00356v3 / arXiv:2612.06532v1 (commit 96ae451c, unrefereed External input for π composition) and arXiv:2612.11441v1 §6.4 (credit for prime-part center grouping) S. Krisman, Hexagon 2612.00426v1 (commit 7c531763, unrefereed External input for log 2 composition) and Hexagon 2612.00577v1 P. G. L. Dirichlet (1842) (classical External input for μ(y) ≥ 2 alongside kernel-verified μ(y) ≤ 2)
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Shawn Krisman, Hexagon 2612.00577v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint); Yin-Kai Yu, arXiv:2612.06532v1 (preprint); Yin-Kai Yu, arXiv:2612.11441v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase61_w1_p1_sharpness_astra.py](../scripts/phase61_w1_p1_sharpness_astra.py) · [independent_check.py](../papers/candidate-s-radix-discrepancy-gap-v1/independent_check.py)
 - **Related:** [GF-501](#gf-501) · [GF-524](#gf-524) · [GF-528](#gf-528)
 
@@ -12241,6 +12284,7 @@ Advances the base-4 Stoneham-clock analysis of ln 2 (`BC-09`; `OB-12` and *D*<su
 
 - **Proof:** [w1-a1-ln2-taylor-sol.md](../notes/phase61/w1-a1-ln2-taylor-sol.md) · [r1-a1-ln2-taylor-review-neon.md](../notes/phase61/r1-a1-ln2-taylor-review-neon.md) · [w1-a2-ln2-info-astra.md](../notes/phase61/w1-a2-ln2-info-astra.md) · [r1-a2-ln2-info-review-neon.md](../notes/phase61/r1-a2-ln2-info-review-neon.md) · [w2-ex-ln2-a1a2-sol.md](../notes/phase61/w2-ex-ln2-a1a2-sol.md) · [r2-ex-ln2-review-neon.md](../notes/phase61/r2-ex-ln2-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase61/w1-hail-engine-sol.md) · [r1-hail-review-neon.md](../notes/phase61/r1-hail-review-neon.md)
 - **External inputs:** D. H. Bailey & J. M. Borwein (2012), Nonnormality of Stoneham constants, Thm 1 (published External input) S. Krisman, Hexagon 2612.00426v1 / 2612.00577v1 (2026) (unrefereed External input)
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Shawn Krisman, Hexagon 2612.00577v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase61_w1_a1_ln2_sol.py](../scripts/phase61_w1_a1_ln2_sol.py) · [phase61_w1_a2_ln2_astra.py](../scripts/phase61_w1_a2_ln2_astra.py) · [phase61_w2_ex_ln2_a1a2_sol.py](../scripts/phase61_w2_ex_ln2_a1a2_sol.py) · [phase61_hail_ln2.py](../scripts/phase61_hail_ln2.py)
 - **Related:** [GF-524](#gf-524) · [GF-525](#gf-525) · [GF-530](#gf-530)
 
@@ -12271,6 +12315,7 @@ Advances direct native-arithmetic analysis of π (`BC-08`; `OB-07`, *D*<sup>−<
 
 - **Proof:** [w1-c-pi-machin-sol.md](../notes/phase61/w1-c-pi-machin-sol.md) · [r1-c-pi-machin-review-neon.md](../notes/phase61/r1-c-pi-machin-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase61/w1-hail-engine-sol.md) · [r1-hail-review-neon.md](../notes/phase61/r1-hail-review-neon.md)
 - **External inputs:** Y.-K. Yu, arXiv:2612.11441v1 (2026), Thm 1.1 (unrefereed External input) Prime Number Theorem in arithmetic progressions (published External input)
+- **Provisional:** This result rests on a source not yet published after refereeing: Yin-Kai Yu, arXiv:2612.11441v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase61_w1_c_pi_sol.py](../scripts/phase61_w1_c_pi_sol.py) · [phase61_hail_pi.py](../scripts/phase61_hail_pi.py)
 - **Related:** [GF-524](#gf-524) · [GF-528](#gf-528) · [GF-530](#gf-530)
 
@@ -12316,6 +12361,7 @@ Advances the base-4 Stoneham-clock and unadjusted `atanh(1/3)` analysis of ln 2 
 
 - **Proof:** [w1-b1-ln2-pairs-sol.md](../notes/phase62/w1-b1-ln2-pairs-sol.md) · [r1-b1-ln2-pairs-review-neon.md](../notes/phase62/r1-b1-ln2-pairs-review-neon.md) · [w1-b2-ln2-adversarial-astra.md](../notes/phase62/w1-b2-ln2-adversarial-astra.md) · [r1-b2-ln2-adversarial-review-neon.md](../notes/phase62/r1-b2-ln2-adversarial-review-neon.md) · [w2-ex-ln2-b-astra.md](../notes/phase62/w2-ex-ln2-b-astra.md) · [r2-ex-ln2-b-review-neon.md](../notes/phase62/r2-ex-ln2-b-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase62/w1-hail-engine-sol.md) · [r1-hail-review-neon.md](../notes/phase62/r1-hail-review-neon.md)
 - **External inputs:** D. H. Bailey & J. M. Borwein (2012), Nonnormality of Stoneham constants, Thm 1 (published External input) S. Krisman, Hexagon 2612.00577v1 (2026), Thm 1.1 (unrefereed External input)
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00577v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase62_w1_b1_ln2_pairs_sol.py](../scripts/phase62_w1_b1_ln2_pairs_sol.py) · [phase62_w1_b2_ln2_adversarial_astra.py](../scripts/phase62_w1_b2_ln2_adversarial_astra.py) · [phase62_w2_ex_ln2_b_astra.py](../scripts/phase62_w2_ex_ln2_b_astra.py) · [phase62_hail_ln2.py](../scripts/phase62_hail_ln2.py)
 - **Related:** [GF-525](#gf-525) · [GF-531](#gf-531)
 
@@ -12453,6 +12499,7 @@ Establishes Appendix C1 with explicit finite two-sided inequalities and isolates
 
 - **Proof:** [w1-lp-ln2-pi-opus.md](../notes/phase64/w1-lp-ln2-pi-opus.md) · [r1-lp-ln2-pi-review-sol.md](../notes/phase64/r1-lp-ln2-pi-review-sol.md)
 - **External inputs:** Yu (2026) and Krisman (2026) unrefereed External inputs cited only for transferring the prior Phase 61 (log N)² rate to F_N; all new C1 and common-share inequalities use zero external inputs
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase64_w1_lp_ln2_pi_opus.py](../scripts/phase64_w1_lp_ln2_pi_opus.py)
 - **Related:** [GF-524](#gf-524) · [GF-545](#gf-545) · [GF-548](#gf-548)
 
@@ -12482,6 +12529,7 @@ Audits and composes three parts of OpenAI's 12 December 2026 Lean release (`open
 
 - **Proof:** [add1-abc-composition-opus.md](../notes/phase64/add1-abc-composition-opus.md) · [r1-add1-abc-review-sol.md](../notes/phase64/r1-add1-abc-review-sol.md) · [add2-curve-periods-astra.md](../notes/phase64/add2-curve-periods-astra.md) · [r1-add2-curve-periods-review-opus.md](../notes/phase64/r1-add2-curve-periods-review-opus.md) · [add3-vojta-shifted-norm-opus.md](../notes/phase64/add3-vojta-shifted-norm-opus.md) · [r1-add3-vojta-review-astra.md](../notes/phase64/r1-add3-vojta-review-astra.md) · [abc-polar-check.md](../notes/phase65/abc-polar-check.md)
 - **External inputs:** OpenAI math (12 Dec 2026, commit 0a7d702ba75db81ba09de7600adeefcd637588c1, unrefereed External input): OAI.NumberTheory.ABC.Main (Sutherland-checked ClassicalABC), CurvePeriods.integer_subspace, MixedTate.algebraicIndependent_pi_primeLogs, Vojta.truncated_height_inequality, ExtendedRiemannHypothesis (CurvePeriods/MixedTate/Vojta/GRH outside Sutherland's ABC checks); Schlickewei p-adic Subspace Theorem (Evertse 2011 Thm 1.1, published External input)
+- **Provisional:** This result rests on a source not yet published after refereeing: OpenAI, commit 0a7d702ba75db81ba09de7600adeefcd637588c1 (unrefereed public claim). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase64_add2_curve_periods_astra.py](../scripts/phase64_add2_curve_periods_astra.py) · [phase64_add3_vojta_shifted_norm_opus.py](../scripts/phase64_add3_vojta_shifted_norm_opus.py)
 - **Related:** [GF-48](#gf-48) · [GF-56](#gf-56) · [GF-519](#gf-519) · [GF-524](#gf-524) · [GF-543](#gf-543)
 
@@ -12547,6 +12595,7 @@ Formalizes the zero-external-input core of the Phase 65 Schanuel addendum (`Phas
 - **Fully qualified:** `NormalityChecker.Phase65JointDigits.recurrent_affFull`, `NormalityChecker.Phase65JointDigits.recurrent_affFull_signed`, `NormalityChecker.Phase65JointDigits.sparse_sharp`, `NormalityChecker.Phase65JointDigits.window_affFull`, `NormalityChecker.Phase65JointDigits.window_multiplicity`, `NormalityChecker.Phase65JointDigits.departures_div_log_tendsto`, `NormalityChecker.Phase65JointDigits.chain_has_spanning_window`, `NormalityChecker.Phase65JointDigits.chain_has_spanning_window_threshold`, `NormalityChecker.Phase65JointDigits.window_affFull_of_mixed`, `NormalityChecker.Phase65JointDigits.obstruction`, `NormalityChecker.Phase65JointDigits.distInt_lt_of_agree`, `NormalityChecker.Phase65JointDigits.exists_agree_of_distInt_lt`, `NormalityChecker.Phase65JointDigits.disagree_div_log_uniform`, `NormalityChecker.Phase65JointDigits.e_pi_log2_algebraicIndependent`
 - **Proof:** [w1-add-schanuel-joint-opus.md](../notes/phase65/w1-add-schanuel-joint-opus.md) · [r1-add-schanuel-review-sol.md](../notes/phase65/r1-add-schanuel-review-sol.md) · [r1-add-schanuel-recheck-sol.md](../notes/phase65/r1-add-schanuel-recheck-sol.md) · [w3-lean-joint-digits-sol.md](../notes/phase65/w3-lean-joint-digits-sol.md) · [r3-lean-joint-digits-review-neon.md](../notes/phase65/r3-lean-joint-digits-review-neon.md)
 - **External inputs:** OpenAI math (commit 0a7d702ba75db81ba09de7600adeefcd637588c1, unrefereed External input): Schanuel S and curve-period integer_subspace C enter Phase65JointDigits.lean strictly as explicit Prop hypotheses, never axioms; A. Baker (1975, Theorem 3.1, published External input) used only for the optional inhomogeneous Baker note in w1-add-schanuel-joint-opus.md
+- **Provisional:** This result rests on a source not yet published after refereeing: OpenAI, commit 0a7d702ba75db81ba09de7600adeefcd637588c1 (unrefereed public claim). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase65_w1_add_schanuel_joint_opus.py](../scripts/phase65_w1_add_schanuel_joint_opus.py)
 - **Related:** [GF-548](#gf-548) · [GF-555](#gf-555) · [GF-563](#gf-563)
 
@@ -13178,7 +13227,7 @@ Consequently, no approximant family with positive denominator rate log *q*<sub>*
 
 ### SY-07 · Positive rational multiples with prescribed total
 
-**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Lean · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 Every positive real is the sum of positive rational multiples of any prescribed sequence of strictly positive real numbers.
 
@@ -13192,7 +13241,7 @@ Every positive real is the sum of positive rational multiples of any prescribed 
 
 ### SY-14 · A limit on finite functional constructions from lacunary rays
 
-**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (draft)
+**Evidence:** Written proof · **Paper:** [VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy](../papers/07-synthetic-expansions) (posted on alphaXiv)
 
 The generating functions for positive-order polylogarithms, the standard four-term BBP formula, the exponential, nonintegral binomials and the alternating Apéry series lie outside the differential algebra over rational functions of any finite list of series having polylogarithmic support counts.
 
@@ -13204,7 +13253,7 @@ The generating functions for positive-order polylogarithms, the standard four-te
 
 ### OP-12 · Sparse numerical preservers with visible product and sharp rates
 
-**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (draft)
+**Evidence:** Written proof · **Paper:** [X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations](../papers/10-discrepancy-arithmetic) (posted on alphaXiv)
 
 Two explicit irrational numerical preservers in every radix have product bʳ/(bʳ−1) outside the numerical-preserver kernel for r ≥ 2. For missing-digit insertion sets of dimension σ as specified in the note, the exact order of the worst discrepancy change is (log N / N) raised to 1−σ.
 
@@ -13793,7 +13842,7 @@ Publication status is maintained in [papers/README.md](../papers/README.md). No 
 
 ### I. Polynomial Images of Stoneham Numbers (version 2.0)
 
-**Status:** draft · **Results:** [ST-11](#st-11) · [ST-01](#st-01) · [ST-02](#st-02) · [ST-03](#st-03) · [Directory](../papers/01-stoneham-polynomials-v2)
+**Status:** published · **Results:** [ST-11](#st-11) · [ST-01](#st-01) · [ST-02](#st-02) · [ST-03](#st-03) · [Directory](../papers/01-stoneham-polynomials-v2)
 
 For coprime integers b ≥ 2 and c ≥ 2 let α(b,c) = Σ c^(−j) b^(−c^j), summed over j ≥ 1. Mira Cult’s public, unrefereed notes S08 (2026, Theorem 1.1 and Corollaries 1.2–1.3) show that for c > 2 every nonconstant rational polynomial in α(b,c) is normal in base b and that the distinct powers of α(b,c) are jointly normal. We give a complete kernel-verified Lean 4 proof of this ordinary case; its arithmetic step is an inclusion–exclusion argument showing that the leading prefix denominators lose only a bounded power of each prime of c. S08, Theorem 1.1(b), already gives an effective power saving with an unspecified exponent; we give the explicit scalar exponent δ_d = 1/(2(2^(d+1) − 2)) in degree d. At c = 2 and odd b ≥ 3 we determine the prefix denominators of α(b,2)^2, prove its normality, and give a denominator criterion for quadratics. A written transfer from exact finite certificates proves normality of every rational polynomial of degree 3 through 120, of degree 128, or of degree ep^r for sixteen pairs (e,p) and r ≥ 0. We determine the least 2-adic valuation of the leading mass in every degree, and show that nonvanishing of this mass on a family of open intervals of full measure would suffice in each degree. Normality of the resonant quadratic α(b,2)^2 − 2α(b,2) remains open for every odd radix b ≥ 3.
 
@@ -13823,13 +13872,13 @@ For fixed finite rational identities for log 2 built from balanced algebraic tra
 
 ### VI. Disjunctive but Nonnormal Multiplicative Lambert Series (version 1.0)
 
-**Status:** draft · **Results:** [CC-48](#cc-48) · [Directory](../papers/06-multiplicative-lambert)
+**Status:** published · **Results:** [CC-48](#cc-48) · [Directory](../papers/06-multiplicative-lambert)
 
 Let c be a nonnegative integer-valued multiplicative function with c(p^e) <= e+1. Suppose that c(p) = 2 for the primes of a set S that contains a reduced residue class and satisfies sum_{p <= x, p in S} 1/p = delta log log x + O(1) with 0 < delta < 1, that c(p) = 0 at the other primes not dividing a fixed modulus, and that c(p_0^{2u}) = 2u+1 for one p_0 in S and all u >= 0. Examples are c = chi*1 for a nonprincipal real Dirichlet character chi (delta = 1/2; for chi_4 this is r_2(n)/4) and an analogue with c(p) = 2 exactly at the primes p = 1 (mod 5) (delta = 1/4). For L = sum c(n) 2^{-n} = sum (c*mu)(m)/(2^m - 1) and every fixed a > 7/12, each fixed binary word containing a one occurs between constant multiples of H/(log N)^{1-delta} times among the shifts in [N, N+H), uniformly for N^a <= H <= N, and the all-zero word occurs H - Theta(H/(log N)^{1-delta}) times. Hence L is disjunctive in base two, while the digit one has frequency zero. For 1 + 4 L_{chi_4} = theta_3(1/2)^2, Bailey, Borwein, Crandall and Pomerance (2004) had already proved that the number of ones among the first M digits is asymptotic to C_0 M/sqrt(log M); the new content is the short windows, all words, the discrepancy order and the general class. The extreme discrepancy satisfies 1 - D_N(L) of exact order (log log N)/(log N)^{1-delta}, which by the translation identity of a companion paper is the exact worst-case change of discrepancy under translation by L. For odd characters L is transcendental by a theorem of Hamieh and Murty, extended here to imprimitive characters. The finite discrepancy inequalities are verified in Lean 4; the analytic estimates are written proofs using Shiu's theorem, a Selberg sieve and the Perelli-Pintz-Salerno short-interval prime number theorem.
 
 ### VII. Synthetic Arithmetic Expansions and Prescribed Discrepancy (version 1.0)
 
-**Status:** draft · **Results:** [SY-02](#sy-02) · [SY-01](#sy-01) · [SY-03](#sy-03) · [OP-14](#op-14) · [Directory](../papers/07-synthetic-expansions)
+**Status:** published · **Results:** [SY-02](#sy-02) · [SY-01](#sy-01) · [SY-03](#sy-03) · [OP-14](#op-14) · [Directory](../papers/07-synthetic-expansions)
 
 Fix an integer base b >= 2, a prime p not dividing b, and let t be the order of b modulo p. For an integer d >= 2, insert the coefficient p^(-s v_p(k)) at base-b position t k^d for every k >= 1. For s = 0 the extreme discrepancy tends to one, while for every integer s >= 1 the number is normal to base b; this switch holds on every strictly increasing schedule of multiples of t dominating k^2, and it has been checked by the Lean 4 kernel together with the exact reduced denominator of every shifted prefix. For odd p and d >= s+2 complete periods give an explicit power rate, and for xi = sum_k 3^(-v_3(k)) 2^(-2k^3) a short self-contained proof gives D_N <= 200 N^(-1/3). Every radix orbit is, after a finite shift, the orbit of a positive expansion of this kind, so qualitative realization of discrepancy limits and limit sets follows from classical results. Choosing the rational state after each cubic insertion from two explicit targets, with coefficient denominators at most pk, realizes every limiting discrepancy in [0,1] with error O(N^(-1/3)) uniformly in the limit, and gives explicit arithmetic realizations of every pair of lower and upper limits and of every nonempty compact connected set of invariant measures. For odd p, s >= 1 and an integer d >= 3, every nonconstant rational polynomial of total degree at most two in the numbers of this family with distinct orders s on a common schedule is normal; in particular xi^2 is normal and (xi, xi^2) is jointly normal. The proof shows that the limiting p-adic mass of the shifted prefixes has Lebesgue-null level sets, by counting isolated jumps with van der Corput's method and a second-moment argument. Finally a positive binary series using every odd prime as a denominator prime is normal and Liouville with D_N = O(1/log N), while positive rational multiples of its jointly normal components can sum to any positive rational.
 
@@ -13847,7 +13896,7 @@ Let E = sum 1/(2^n - 1) be the Erdős–Borwein constant. Whether its binary dig
 
 ### X. The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra and Rational Operations (version 1.0)
 
-**Status:** draft · **Results:** [SY-04](#sy-04) · [OP-01](#op-01) · [OP-05](#op-05) · [OP-06](#op-06) · [Directory](../papers/10-discrepancy-arithmetic)
+**Status:** published · **Results:** [SY-04](#sy-04) · [OP-01](#op-01) · [OP-05](#op-05) · [OP-06](#op-06) · [Directory](../papers/10-discrepancy-arithmetic)
 
 For an integer base b >= 2 let D_N(x) be the extreme discrepancy of x, bx, ..., b^(N-1) x modulo one. We prove the finite identity sup_x |D_N(x+z) - D_N(x)| = 1 - D_N(z), attained at x = 0, and classify the translations that preserve both limiting discrepancies of every real number: they are the numbers c + w with (b-1)c an integer and (1/N) sum_{n<N} ||b^n w|| -> 0. The limits of D_N(x), D_N(y) and D_N(x+y) are exactly the triples in [0,1]^3 with max(0, alpha+beta-1) <= gamma <= 1 - |alpha-beta|. Every such triple is realized by positive rational expansions on a cubic schedule with simultaneous error O(N^(-1/3)), uniformly in the triple, by computable and algebraically independent witnesses; the analogous deficit polytope for d summands is determined. The translation deficit 1 - D_N(x-y) is a pseudometric, an exact form of Levy's concentration function comparable to the Ky Fan distance to constants. The rational scalars preserving its asymptotic kernel are exactly Z[1/b], an individual rational scaling is decided by a residue-density test, and on the boundary D_N(mx) -> 1 the attainable limits of D_N(x) form [1/m_0, 1], where m_0 is the part of m prime to b. The finite identity, the pseudometric axioms and the qualitative addition spectrum are verified by the Lean 4 kernel.
 
