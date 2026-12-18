@@ -30,7 +30,9 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual({r["id"] for r in ledger}, set(platform))
         self.assertEqual(set(platform), {"I", "VI", "VII", "X",
                                          "candidate-s-radix-discrepancy-gap",
-                                         "candidate-p-quadratic-binary-ones-short"})
+                                         "candidate-p-quadratic-binary-ones-short",
+                                         "public-normal-subsums", "public-normal-partitions",
+                                         "public-prime-decimal"})
         self.assertTrue(s.get("incorporated"))
         self.assertNotIn("release", s)
         with tempfile.TemporaryDirectory() as d:

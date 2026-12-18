@@ -4,8 +4,9 @@ from site_theme import SOURCE_REF, esc, link, mathblock, page, repo_link
 
 
 # Line references were read against this public tree. Keep them paired with it
-# when a site build points at a newer source revision.
-CLAIM_REV = "3a5340bcc04018353848c9b7a4bef005eb28b91f"
+# when a site build points at a newer source revision. Moved from 3a5340bc to main at the Phase 77
+# review merge after every line reference was compared and found unchanged.
+CLAIM_REV = "3e7324e948eb47626f6522404768c04f7a8e159d"
 PAPER_S = "https://www.alphaxiv.org/abs/2612.radix-discrepancy-gap"
 PAPER_X = "https://www.alphaxiv.org/abs/2611.arithmetic-of-extreme-discrepancy"
 PI_DRIVER = "scripts/phase61_lean_compositions/pi_composition/Phase61PiComposition.lean#L13"

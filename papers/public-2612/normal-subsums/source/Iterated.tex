@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[top=28mm,bottom=27mm,left=30mm,right=30mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,66,86}
+\definecolor{accent}{RGB}{19,102,98}
+\usepackage[pdfauthor={},pdftitle={Normal subsums of the logarithm series at iterated-logarithm cost},
+ pdfsubject={Version 1.4, 15 December 2026},colorlinks,
+ linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\pdftrailerid{}\pdfinfoomitdate=1\pdfsuppressptexinfo=15
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\small\sffamily\color{ink}Normal subsums of the logarithm series\hfil\small\rightmark}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\small\sffamily\color{ink}Version 1.4\quad\textperiodcentered\quad 15 December 2026\hfil\thepage}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\markright{#1}\section{\texorpdfstring{\color{ink}#2}{#2}}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Leb}{\lambda}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\newtheoremstyle{main}{9pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}NUMBER THEORY\hfill Version 1.4\enspace / \enspace 15 December 2026}
+\par\vspace{5pt}\hrule height .6pt\vspace{16pt}
+{\noindent\LARGE\bfseries\color{ink}Normal subsums of the logarithm series\\[4pt]
+at iterated-logarithm cost\par}
+\medskip
+\noindent
+Prescribe a countable list of real numbers. We select one subsum of
+the positive series for $\log 2$ whose subtraction makes every entry
+normal in every base divisible by three. At every cutoff $X$ the
+selection uses at most $\log_2^* X$ terms. For one computable input,
+even simple ternary normality requires this many terms up to a bounded
+additive error, however the indices are chosen.
+
+\sect{Statements}{Two bounds on the number of terms}
+For positive odd integers $m$ put $a_m=2/(m3^m)$. For any set $D$ of
+such indices write
+\[
+ U(D)=\sum_{m\in D}a_m,\qquad d_D(X)=\#\{m\in D:m\le X\}.
+\]
+The full sum is $\ell=\log 2$, by integrating the geometric series for
+$2/(1-t^2)$ from $0$ to $1/3$. Define the iterated logarithm by
+\[
+ T_0=1,\qquad T_{j+1}=2^{T_j},\qquad
+ L(X)=\min\{j\ge0:X\le T_j\}\quad(X\ge1).
+\]
+For example, $T_4=65536<10^{100}<2^{65536}=T_5$, so at most five
+terms are allowed through index $10^{100}$. One term can affect infinitely
+many digits. We count indices, irrespective of the digits changed.
+
+\begin{theorem}[Simultaneous selection]\label{upper}
+Given any sequence $(x_i)_{i\ge1}$ of real numbers, there is one set $D$
+with $d_D(X)\le L(X)$ for every real $X\ge1$ such that $x_i-U(D)$
+is normal for every $i$ in every integer base $b\ge 2$ divisible by $3$.
+For a uniformly computable sequence one can compute such a decidable
+set $D$ and a computable real $U(D)$. One may also require $0<U(D)<\epsilon$
+for any prescribed positive rational $\epsilon$.
+\end{theorem}
+
+\begin{theorem}[Worst case]\label{lower}
+There is a computable real $x_*$ such that for every set $D$ of positive
+odd integers, if $x_*-U(D)$ is simply normal in base three, then
+$d_D(X)\ge L(X)-C_D$ for all sufficiently large $X$, with some finite $C_D$.
+\end{theorem}
+
+\noindent
+A fixed choice cannot work for all inputs since $x=U(D)$ defeats it.
+The condition $3\mid b$ lets $b^n$ cancel $3^m$ once $n\ge m$.
+Theorem~\ref{lower} allows every subset, even a noncomputable one.
+Its lower bound concerns $x_*$ alone.
+
+\lead{Splitting the logarithm}
+Taking all rational multiples of $\ell$ as the list gives a decidable
+partition into positive sums $U,V$ with $U+V=\log 2$ and the same
+count bound on $U$ (Section~\ref{log}). For every $c,d\in\mathbb Q$
+with $c\ne d$, $cU+dV$ is normal in every base divisible by three.
+For $c=d$ the form is $c\ell$. Normality of $\log 2$ remains open.
+
+\newpage
+\sect{Orbit tests}{From digit frequencies to orbit sums}
+Work on $\T=\mathbb R/\Z$, represented by $[0,1)$, with probability
+length measure $\Leb$. Write $\{y\}$ for fractional part and
+$\e(t)=\exp(2\pi\mathrm i t)$. Cut $n$ means that $n$ digits have
+been read. Digit $n+1$ is $\lfloor b\{b^ny\}\rfloor$, so a terminating
+expansion continues in zeros. A number is \emph{normal} to base $b$
+if each word of length $r\ge1$ has limiting frequency $b^{-r}$
+among starting positions $1,\ldots,N$ as $N\to\infty$, allowing overlaps.
+Simple normality asks this only for $r=1$.
+
+A word of length $r$ and integer value $a$ occurs after cut $n$ exactly
+when $\{b^ny\}$ belongs to $[a/b^r,(a+1)/b^r)$. These intervals approximate
+every interval from inside and outside by finite unions, with length
+error at most $2b^{-r}$. Hence normality is equivalent to uniform
+distribution of the orbit. In particular, by the character criterion
+of Weyl~\cite{weyl}, the necessary and sufficient tests are
+\begin{equation}\label{weyl}
+ \lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}\e(hb^ny)=0
+ \qquad (h\in\Z\setminus\{0\}).
+\end{equation}
+
+\lead{A proof of the criterion}
+Interval frequencies give convergence of continuous averages by step
+approximation. Conversely, convergence on characters to their integrals
+against a probability measure implies convergence on continuous functions,
+in one or two dimensions. Indeed the trigonometric polynomial
+\[
+ F_H(t)=\frac1H\left|\sum_{r=0}^{H-1}\e(rt)\right|^2
+\]
+is nonnegative, integrates to one by expansion and tends uniformly
+to zero outside any neighborhood of $0$ by geometric summation.
+Convolving a continuous function with $F_H$ (or its product in the
+two coordinates) gives a trigonometric polynomial converging uniformly
+to the function, by uniform continuity. This proves the assertion by
+uniform approximation. For length measure, sandwich interval indicators
+between continuous functions differing only in arbitrarily short endpoint
+neighborhoods. This proves~\eqref{weyl} and supplies the weak convergence
+test used in Section~\ref{log}. In particular nonzero integer multiples
+preserve normality, by replacing $h$ with a nonzero multiple.
+
+\lead{What a single background permits}
+For $c$ coprime to 3, $c>1$, A.~N.~Korobov
+\href{https://www.mathnet.ru/eng/mzm3165}{(1990, Theorem 1)}
+gives ternary normality of $\sum_{i\ge1}1/(c^{f(i)}3^{c^{f(i)}})$
+for strictly increasing positive integer exponents $f(i)$.
+Bailey and Crandall \cite[Corollary 4.9(i),(v)]{bc} include $f(i)=i$
+and exponents with eventually nondecreasing increments.
+Taking $c=5$, $f(i)=T_{i+2}$ and doubling gives a normal ternary
+subsum with indices $5^{T_{i+2}}>T_i$. Sparsity alone for input zero
+in base three is therefore classical.
+Theorem~4.12 of \cite{bc} also allows binary changes to the exponents
+of the base while keeping the other denominator factors unchanged.
+
+Here the index determines both $m$ and $3^m$.
+We ask for simultaneous normality of the translates $x_i-U(D)$
+for a prescribed list, with one choice serving every stated base. To eliminate the background we compare two
+candidate terms on the same interval. Each pair has its own period.
+Cancellation on complete periods gives a second moment bound, which
+makes a finite search possible.
+
+\newpage
+\sect{Candidate indices}{One choice at each stage}\label{menus}
+Let $R_1=32$ and $R_{j+1}=2^{R_j}$. At stage $j$, abbreviate
+$R=R_j$ and let $p$ be the largest prime at most $R$. Thus
+$5\le p\le R$ and the primes tend to infinity, since a prime divisor
+of one plus a product of primes is outside that list. Choose one $u$
+from the finite set
+\[
+ \U_j=\{1+6p(p-1)t:t\in\Z,\ t\ge0,\ 1+6p(p-1)t\le p^{2R}\},
+ \qquad m_u=p^{8R}u.
+\]
+The chosen index is $m_u$. Each $u$ is prime to $6p$, and
+\begin{equation}\label{size}
+ B=|\U_j|=1+\left\lfloor\frac{p^{2R}-1}{6p(p-1)}\right\rfloor
+ \ge \frac{p^{2R-2}}6,\qquad p^{8R}\le m_u\le p^{10R}.
+\end{equation}
+The count follows also by rounding $p^{2R}/(6p(p-1))$ up.
+Since $p$ never decreases and $8\cdot 2^R>10R$, consecutive ranges are
+disjoint and ordered. Induction gives $R_j\ge T_j$, so $m_u>T_j$.
+If the last index counted by $X$ comes from stage $j$, there are at
+most $j$ terms through $X$ and $L(X)\ge j$. This holds also if some
+initial stages are omitted. Before the first choice the count is zero.
+
+\lead{Orbit intervals}
+Stage $j$ handles all intervals $M\le n<2M$ with
+\begin{equation}\label{shell}
+ M=2^k,\qquad 16R^2\le k<16(2^R)^2,\quad k\in\Z.
+\end{equation}
+They partition all cuts from $2^{16R_1^2}$ onward as $j$ varies.
+There are fewer than $16\cdot4^R$ intervals at the stage. Test
+\[
+ 3\mid b,\quad 3\le b<p,\qquad 1\le h\le R,\qquad 1\le i\le R
+\]
+with all parameters integral. Every fixed admissible triple occurs
+eventually at every stage. Since $\log_2p\le R$,
+$M\ge p^{16R}>m_u$ for every candidate. Thus $b^M$ cancels $3^{m_u}$
+in each denominator. This explains the restriction on the bases.
+
+\begin{lemma}[Denominator of a difference]\label{den}
+For distinct $u,v\in\U_j$ reduce $hb^M(a_{m_u}-a_{m_v})=A/q$,
+with $q>0$ and $\gcd(A,q)=1$. Then
+\[
+ q=p^a w,\quad 5R<a\le8R,\qquad w\mid uv,\quad w\le p^{4R},
+ \quad \gcd(w,bp)=1 .
+\]
+\end{lemma}
+\begin{proof}
+Before reduction the numerator and denominator are
+\[
+ 2hb^M\big(v3^{m_v}-u3^{m_u}\big),\qquad
+ p^{8R}uv3^{m_u+m_v}.
+\]
+The exponent difference is divisible by $(p-1)p^{8R}$.
+Thus $3^{m_u}\equiv3^{m_v}\pmod {p^{8R}}$ by the group order
+$(p-1)p^{8R-1}$ of the units. For clarity, multiplication by any unit
+permutes the units, so multiplying them all and cancelling gives
+$x^{(p-1)p^{8R-1}}\equiv1\pmod{p^{8R}}$ for every unit $x$.
+
+Write $v_p(t)$ for the exponent of $p$ in a nonzero integer $t$.
+The bracket has valuation $v_p(v-u)<2R$, since
+$0<|v-u|<p^{2R}$. As $p\nmid2buv$ and $v_p(h)\le\log_pR<R$,
+\[
+ a=8R-v_p(v-u)-v_p(h)>5R .
+\]
+After the powers of three cancel, every other surviving prime outside
+$p$ comes from $uv$. For each prime dividing $b$ other than three,
+its exponent in $uv$ is at most $4R\log_2p<M$, so it cancels too.
+\end{proof}
+
+\newpage
+\sect{Pairwise cancellation}{A period for each pair}
+On each interval~\eqref{shell} use the normalized inner product and vectors
+\[
+ \langle f,g\rangle=\frac1M\sum_{M\le n<2M}f(n)\overline{g(n)},
+ \qquad v_u(n)=\e(hb^n a_{m_u}).
+\]
+
+\begin{lemma}\label{pair}
+For distinct candidates $u,v$, one has
+$|\langle v_u,v_v\rangle|\le p^{-4R}$.
+\end{lemma}
+\begin{proof}
+With $A,q$ from Lemma~\ref{den}, the summand at $n=M+s$ is
+$\e(A b^s/q)$. Let $d=\ord_p b$, the least positive exponent giving
+one, and $e=v_p(b^d-1)$. Then $1\le e<p\le R$, since $d\mid p-1$
+and $b^d-1<p^d$. If $z=1+p^t c$, $p\nmid c$ and $t\ge1$, then
+$v_p(z^p-1)=t+1$. The first nonconstant term has that valuation,
+and all higher terms are divisible by $p^{t+2}$ since $p$ is odd.
+A positive power prime to $p$ preserves the valuation of $z-1$
+by the same expansion. An exponent producing one modulo $p^a$
+must be a multiple of $d$. Applying these facts to $b^d$ gives
+\[
+ \ord_{p^a}b=dp^{a-e},\qquad
+ P=\lcm(dp^{a-e},\ord_w b)\le p^a w\le p^{12R},
+\]
+where $\ord_1 b=1$. The bounds follow by counting units.
+Since $a-e>4R$ and $\ord_w b\le w\le p^{4R}$, the factor $p$
+removed in $P/p$ leaves a multiple of $\ord_w b$ and of
+$dp^{a-e-1}$, but not of $dp^{a-e}$.
+
+Consequently $z=b^{P/p}$
+is one modulo $w$ and modulo $p^{a-1}$, and differs from one modulo
+$p^a$. Equivalently $z=1+cq/p$ with $p\nmid c$. As $a\ge2$,
+$q$ divides $(q/p)^2$, and so $z^r\equiv1+rcq/p\pmod q$. For
+$0\le s<P/p$ this gives
+\[
+ \sum_{r=0}^{p-1}\e(A b^{s+rP/p}/q)
+ =\e(A b^s/q)\sum_{r=0}^{p-1}\e(r c A b^s/p)=0 ,
+\]
+because $p\nmid c A b^s$. These groups partition a full period.
+Discard complete periods among $0\le s<M$ and bound the remainder
+by $P$. Division by $M\ge p^{16R}$ proves the claim.
+\end{proof}
+
+\lead{Second moment}
+The vectors have norm one. For any coefficients $c_u$, expanding the
+square and using $(\sum |c_u|)^2\le B\sum |c_u|^2$ gives
+\[
+ \left\|\sum_{u} c_u v_u\right\|^2
+ \le \big(1+(B-1)p^{-4R}\big)\sum_u|c_u|^2.
+\]
+For $\|f\|\le1$ take $c_u=\langle f,v_u\rangle$ and $S=\sum_u|c_u|^2$.
+Cauchy--Schwarz now gives
+\[
+ S=\left\langle f,\sum_u c_u v_u\right\rangle
+ \le \left\|\sum_u c_u v_u\right\|
+ \le \sqrt{\big(1+(B-1)p^{-4R}\big)S}.
+\]
+Divide by $\sqrt S$ if $S>0$, square and use~\eqref{size}. Including
+the trivial case $S=0$, this proves
+\begin{equation}\label{moment}
+ \frac1B\sum_{u}|\langle f,v_u\rangle|^2
+ \le B^{-1}+p^{-4R}\le7p^{2-2R}\le175\cdot25^{-R}.
+\end{equation}
+Only the two candidates in a given inner product need a common period.
+
+\newpage
+\sect{Finite decisions}{Choosing a term with one stage of lookahead}
+Freeze the earlier choices and \emph{one} choice at stage $j+1$.
+Let $W$ be the sum of those terms, excluding stage $j$. In addition
+to every interval and triple at stage $j$, test each grid length
+$J=\lfloor rM/R\rfloor$ for $1\le r\le R$. The test value for $u$ is
+\begin{equation}\label{test}
+ \left|\frac1M\sum_{n=M}^{M+J-1}
+ \e\big(hb^n(x_i-W-a_{m_u})\big)\right|.
+\end{equation}
+Its denominator is $M$ even on the shortest segment. It is
+$|\langle f,v_u\rangle|$ with $f(n)=\e(hb^n(x_i-W))$ on that
+segment and zero elsewhere. In particular $f$ is common to all $u$
+and $\|f\|\le1$.
+
+\lead{A finite decision}
+Use a fixed rational approximation to each test value with absolute
+error at most $1/(4R)$. Call the history through $j+1$ bad for stage
+$j$ if some approximation is strictly greater than $2/R$. Equality
+passes. For arbitrary inputs fix rational approximations
+at every precision once and for all. For a uniformly computable list there is one algorithm giving a
+rational within $2^{-t}$ of $x_i$ on input $(i,t)$. Choose $t$ so
+$8hb^{2M}2^{-t}\le1/(8R)$, which bounds the induced error by
+$|\e(y)-\e(z)|\le2\pi|y-z|$. For the remaining $1/(8R)$, reduce
+the resulting rational phases modulo one, evaluate sine and cosine
+with bounded Taylor remainders and take the modulus by rational
+bisection. For instance approximate each complex summand to $1/(16R)$
+and the final modulus to $1/(16R)$, using the alternating arctangent
+series at one for $\pi/4$ if needed. No exact comparison of a
+computable real with a threshold occurs.
+
+\lead{Counting exclusions}
+A failed test has true value greater than $1/R$. By~\eqref{moment},
+the fraction of current choices failing it is at most
+$R^2\cdot175\cdot25^{-R}$. There are at most $R^4$ choices of
+$(b,h,i,r)$ per interval. With a uniform current choice, therefore,
+\begin{equation}\label{bad}
+ \Pr(\text{bad for stage }j)\le
+ 2800R^6(4/25)^R=:\delta_R<1/16.
+\end{equation}
+Indeed at $R=32$ the bound is less than
+$2^{12+30-64}$, using $4/25<1/4$, and the ratio at successive
+integers is at most $(33/32)^6(4/25)<1/2$.
+
+For each current choice $u$ let $\rho(u)$ be the fraction of choices
+at $j+1$ producing a bad history at $j$. The bound~\eqref{bad} holds
+for \emph{every fixed} next choice, so averaging over it gives
+$B^{-1}\sum_u\rho(u)\le\delta_R$. Fewer than a quarter of current
+choices have $\rho(u)>1/4$. Inductively, at most a quarter are already
+excluded because they would make the preceding stage bad. At the
+first stage there is no such exclusion. Choose the least $u$ outside
+both exclusions. This settles the previous stage and leaves
+$\rho(u)\le1/4$ for the next decision. Every test on the resulting
+infinite path thus passes in its truncation through the following stage.
+
+For uniformly computable inputs each search is effective. The increasing lower endpoints $p^{8R}$ let
+us stop the search for a given index once all later stages exceed it.
+This decides membership, with no practical running time asserted.
+For every positive integer $K$,
+\begin{equation}\label{tail}
+ \sum_{m\in D,\ m\ge K}a_m\le\sum_{m\ge K}2\cdot3^{-m}=3^{1-K}.
+\end{equation}
+Thus membership suffices to compute $U(D)$. Starting the entire
+procedure at any later stage omits only finitely many intervals from
+the argument, so the same bound lets us enforce $0<U(D)<\epsilon$.
+
+\newpage
+\sect{All cutoffs}{Restoring the tail and filling the gaps}\label{rest}
+The term at stage $j+1$ can matter near the end of stage $j$.
+The first term omitted in~\eqref{test} comes from $j+2$ or later.
+Put
+\[
+ Q=2^{16\cdot4^R},\qquad K=5^{8\cdot 2^{2^R}} .
+\]
+Then $2M\le Q$ by the strict upper endpoint in~\eqref{shell}, and
+every omitted index is at least $K$. For $R\ge32$ we have
+$2^R\ge 2R+5$, hence
+\[
+ \log_2 K>8\cdot2^{2^R}\ge256\cdot4^R>2\log_2Q .
+\]
+It follows from~\eqref{tail} that restoring all omitted terms changes
+each character, uniformly for $n<2M$, by at most
+\[
+ 2\pi R R^Q 3^{1-K} < 2\pi R R^Q 3^{1-Q^2}<\frac1{4R}.
+\]
+For the last inequality use $Q\ge R^2$, whence $24\pi R^2\le3^Q$,
+$R\le3^{Q/2}$ and $Q+Q^2/2<Q^2$. The same error bound holds for
+the normalized segment sums since $J\le M$.
+
+\lead{Every partial sum}
+On the chosen path the grid bounds for the full sum are at most
+$2/R+1/(4R)+1/(4R)$. Adjoin the empty segment with value zero.
+Rounding any length $0\le J\le M$ down to a grid length removes
+at most $M/R+1$ summands, while $M\ge 2R$. Thus
+\begin{equation}\label{partial}
+ \left|\sum_{n=M}^{M+J-1}\e\big(hb^n(x_i-U(D))\big)\right|
+ \le \frac{4M}{R}.
+\end{equation}
+Fix a triple $i,b,h$ with $h>0$ in the asserted range of bases.
+For any $\eta>0$, choose a dyadic starting point $M_0=2^{16R_j^2}$ at a stage $j$ with $p>b$ and
+$R_j\ge\max(i,h,4/\eta)$. From then on the triple is always tested
+and $4/R\le\eta$. For every $N\ge M_0$
+split $[0,N)$ into the head, complete dyadic intervals and possibly
+one last partial interval. Their lengths charged in~\eqref{partial}
+sum to at most $2N$, counting the last one at full size. Hence the
+absolute average is at most $M_0/N+2\eta$. Let $N\to\infty$ and then
+$\eta\downarrow0$. Conjugation covers $h<0$, proving
+Theorem~\ref{upper} by~\eqref{weyl}.
+
+\lead{Independent choices}
+Under independent uniform choices the probability
+of any bad stage from $j$ onward is at most $\sum_{t\ge j}\delta_{R_t}$,
+by conditioning and the union bound. This tends to zero by the ratio
+estimate. Thus almost every path succeeds for the prescribed list.
+For uniformly computable lists Section~5 gives a computable path.
+
+\lead{Why finitely many terms are different}
+A finite sum of these terms is rational. In any base $b$, adding
+a rational $r$ to a normal $y$ preserves normality. To see this,
+choose any $H$ distinct shifts $s\ge0$ with the same residue $b^s$
+modulo the denominator of $r$, possible by the pigeonhole principle.
+Fix an integer $h\ne0$ and put $z_n=\e(hb^n(y+r))$. For distinct
+chosen shifts $s,t$, the factor from $r$ drops out of
+$z_{n+s}\overline{z_{n+t}}$. Its average tends to zero
+by~\eqref{weyl} at frequency $h(b^s-b^t)$ for $y$. Therefore
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}
+ \left|\frac1H\sum_s z_{n+s}\right|^2=\frac1H.
+\]
+Shifting a bounded sequence by a fixed amount changes its average
+by $o(1)$. Cauchy--Schwarz thus bounds the upper limit of the absolute
+average of $z_n$ by $H^{-1/2}$ for every $H$. Applying the result to
+$-r$ gives the converse. In particular, proving normality after any
+finite deletion from $\ell$ would settle it for $\ell$ itself.
+
+\newpage
+\sect{Worst case}{A background that copies every short history}\label{worst}
+For the proof of Theorem~\ref{lower}, set
+\[
+ A_j=2^{\lfloor\sqrt{T_j}\rfloor},\qquad B_j=(A_j+1)^j\qquad(j\ge5).
+\]
+List the subsets $F$ of at most $j$ odd positive indices through $A_j$
+by size and then lexicographically. Padding increasing lists with zeros
+to length $j$ gives at most $B_j$ entries. For entry $r$, counting from
+zero, put $n=A_j(j+2)^r$ and define $x_*$ by the rule
+\begin{equation}\label{copy}
+ \text{at positions }n+1,\ldots,(j+2)n,\quad
+ \text{copy the digits of }U(F)\text{ at those same positions}.
+\end{equation}
+Use terminating ternary expansions when possible. Set all other digits to zero.
+
+\lead{Room for all the copies}
+Blocks within a stage abut without overlap.
+Write $T=T_j$. Since $T_4=65536$ and $T_5=2^{65536}$, the inequality $j\le\sqrt T/16$
+holds initially and persists by induction, as $\sqrt{2^T}\ge2\sqrt T$.
+Hence
+\[
+ \log_2 B_j\le j(1+\sqrt T)\le T/8,\qquad
+ \log_2(j+2)\le\sqrt T\le2^{T/8}.
+\]
+The last position is at most $A_j(j+2)^{B_j}$. Its base-two logarithm is at most
+$\sqrt T+2^{T/4}\le2^{1+T/4}<2^{T/2}=\log_2 A_{j+1}$, using that
+$T$ is even. In particular there is a zero between stages, so the
+expansion cannot end in recurring twos. To find a specified digit,
+only finitely many stages can start before it. All their lists and
+the digits of their rational sums are computable by integer arithmetic.
+This gives a computable real $x_*$ independent of $D$.
+
+\lead{An empty interval of indices}
+Fix any $D$. Suppose that
+\begin{equation}\label{failure}
+ d_D(A_j)\le j,\qquad D\cap(A_j,A_{j+1}]=\varnothing .
+\end{equation}
+Take the entry $F=D\cap[1,A_j]$ and its associated $n$.
+Write $\|t\|_{\T}$ for the distance from $t$ to the nearest integer.
+At every cut $n\le i<(j+1)n$ the two fractional parts after
+multiplication by $3^i$ agree for at least $n$ digits, by~\eqref{copy}.
+Their distance is at most $3^{i-(j+2)n}\le3^{-n}$. Also
+\[
+ 3^i|U(D)-U(F)|\le3^{i-A_{j+1}}\le3^{-n}
+\]
+by~\eqref{tail} with $K=A_{j+1}+1$. Consequently
+\begin{equation}\label{arc}
+ \|3^i(x_*-U(D))\|_{\T}\le2\cdot3^{-n}\qquad(n\le i<(j+1)n).
+\end{equation}
+Taking distance on the circle handles a possible borrow across zero.
+
+Since $2\cdot3^{-n}<1/3$, none of these cuts has next digit one.
+Through position $N=(j+1)n$ the proportion of ones is at most
+$1/(j+1)$. Infinitely many stages satisfying~\eqref{failure} therefore
+force lower frequency zero. The extreme interval discrepancy, the
+supremum over intervals of the absolute difference between visit
+proportion and length, even has upper limit one in that case. Indeed
+$[3^{1-n},1-3^{1-n})$ receives at most $n$ visits by~\eqref{arc},
+giving discrepancy at least $1-2\cdot3^{1-n}-1/(j+1)$.
+
+\lead{Every index cutoff}
+If $x_*-U(D)$ is simply normal in base three, then~\eqref{failure}
+eventually fails. Set $d_j=d_D(A_j)$. Either $d_j\ge j+1$ already
+or the next interval must contribute at least one term. Therefore
+\[
+ d_{j+1}\ge\min(d_j+1,j+1).
+\]
+Thus the nonnegative deficit $\max(0,j-d_j)$ is eventually
+nonincreasing. It is bounded by some $C$ depending on $D$.
+For any sufficiently large real $X$, choose $j$ with
+$A_j\le X<A_{j+1}$. Since $A_{j+1}=2^{\lfloor\sqrt{T_{j+1}}\rfloor}\le2^{T_{j+1}}=T_{j+2}$,
+\[
+ d_D(X)\ge d_j\ge j-C\ge L(X)-(C+2).
+\]
+This proves Theorem~\ref{lower} for every subset, without a computability assumption.
+
+\newpage
+\sect{Complementary sums}{Splitting the logarithm}\label{log}
+\begin{corollary}\label{split}
+There is a decidable partition of the odd positive indices into $D$
+and its complement, with $d_D(X)\le L(X)$ for every $X\ge1$, for which
+the corresponding sums $U,V$ are positive and computable, $U+V=\log 2$,
+and $cU+dV$ is normal in every base divisible by three simultaneously
+for all rationals $c\ne d$.
+\end{corollary}
+\begin{proof}
+Include every rational multiple $q\ell$ in a single uniformly computable
+list, using~\eqref{tail} to compute $\ell$. Apply Theorem~\ref{upper}
+and write $U=U(D)$ and $V=\ell-U$. We choose a term at each stage
+and never choose index one, so both sums are positive. For $c\ne d$,
+\begin{equation}\label{form}
+ cU+dV=(d-c)\left(\frac{d}{d-c}\ell-U\right).
+\end{equation}
+Nonzero rational scaling preserves normality. For nonzero integer factors
+apply~\eqref{weyl}. If $my$ is normal, $m$ a positive integer, repeat
+the shifted-square argument of Section~6 on $\e(hb^ny)$ using $H$
+distinct shifts $s$ with the same $b^s\bmod m$. For $s\ne t$ we have
+\[
+ \e(hb^{n+s}y)\overline{\e(hb^{n+t}y)}
+ =\e\left(\frac{h(b^s-b^t)}{m}\,b^n(my)\right).
+\]
+Its frequency for $my$ is a nonzero integer, so each cross average
+vanishes. Letting $H$ grow proves normality of $y$.
+Take $(c,d)=(1,0),(0,1)$ for the separate sums.
+\end{proof}
+
+\lead{Why the whole list matters}
+Taking just $0$ and $\ell$ would give normality of $-U$ and $V$,
+and hence of $U$ and $V$. To obtain all the forms at once we
+enumerate the fractions $a/k$ by increasing $|a|+k$ with $k>0$,
+breaking ties by $a$. Repetitions do no harm. Thus the list in the
+proof is fixed before any index is selected. In particular the same
+partition works for $U-V$ and $2U+V$.
+
+\begin{proposition}[The sum coordinate]\label{joint}
+Fix a partition as in Corollary~\ref{split} and a base $b$ divisible
+by three. Along any subsequence on which the empirical law of
+$\{b^n\ell\}$ tends weakly to a probability measure $\nu$ on $\T$,
+the empirical law of $(\{b^nU\},\{b^nV\})$ tends weakly to the image of
+$\Leb\times\nu$ under $(u,s)\mapsto(u,s-u)$ on $\T^2$.
+In particular the pair is jointly uniformly distributed if and only
+if $\ell$ is normal in base $b$.
+\end{proposition}
+\begin{proof}
+Empirical laws place equal mass on the first $N$ observations, starting
+at $n=0$. For integer $c,d$ and the character $(u,v)\mapsto\e(cu+dv)$ with $c\ne d$,
+the empirical mean tends to zero by Corollary~\ref{split}.
+For $c=d$, at every cut the value is exactly $\e(cb^n\ell)$.
+The proposed limit has the same character averages, since
+\[
+ \int_{\T}\int_{\T}\e((c-d)u+ds)\,\dd\Leb(u)\,\dd\nu(s)
+ =\begin{cases}0&c\ne d,\\
+ \int_{\T}\e(cs)\,\dd\nu(s)&c=d.\end{cases}
+\]
+The continuous approximation in Section 2 proves weak convergence.
+If $\ell$ is normal, every nonconstant character of the pair has mean
+tending to zero, as for product length measure. Conversely joint
+uniformity gives~\eqref{weyl} for $\ell$ on the diagonal.
+\end{proof}
+
+\noindent
+Changing $D$ leaves every diagonal character unchanged. Controlling
+these characters for $U+V$ would settle the original normality problem.
+
+\newpage
+\input{Extensions.tex}
+\input{Joint.tex}
+\sect{Examples and context}{Two examples and related constructions}
+These examples isolate two local calculations. They use smaller
+parameters than the construction and provide no evidence of a
+limiting digit frequency.
+
+\lead{A composite base}
+Take $b=6$, $p=7$, $q=7^2\cdot5=245$ and $A=1$ in the
+period calculation. Modulo $49$ the order of $6$ is $14$, since
+$6\equiv-1\pmod7$ and $6^2=1+5\cdot7$. Modulo five the order is one.
+Thus $P=14$ and $6^{P/p}=36=1+q/p$. The exponents with offsets
+$s=0,1$ give the following residues modulo $245$.
+\[
+\begin{array}{c|rrrrrrr}
+ r&0&1&2&3&4&5&6\\ \hline
+ 6^{2r}   &1&36&71&106&141&176&211\\
+ 6^{1+2r} &6&216&181&146&111&76&41
+\end{array}
+\]
+Each row advances by a nonzero multiple of $35$ modulo $245$.
+After division by $245$ its characters are a rotated set of seventh
+roots of unity. An interval of length $31$ contains two complete
+periods and leaves a remainder of three.
+
+\lead{Copying at absolute positions}
+For a miniature block take $n=3$ and $j=2$ in~\eqref{copy}, with
+$F=\{5\}$. The rational $z=U(F)=2/(5\cdot3^5)$ satisfies
+$\lfloor3^3z\rfloor=0$ and $3^{12}z=874+4/5$. Copy positions
+$4$ through $12$ into an otherwise zero expansion, giving
+$x=874/3^{12}$. At the last tested cut $i=8$ the error is
+\[
+ 3^8|x-z|=\frac4{5\cdot3^4}<3^{-3}.
+\]
+At cuts $3$ through $8$ the difference is negative and close to zero.
+The fractional parts are close to one. This illustrates the need
+for a two-sided distance in~\eqref{arc}.
+
+\lead{Sparsity in other constructions}
+Becher and Lew Deveali~\cite{bl} construct numbers normal to every
+odd base with only $O(n)$ distinct binary blocks of length $n$ and
+give an algorithm for an example. Becher, Bugeaud and Lew
+Deveali~\cite{bbl} construct numbers of entropy zero in a chosen base
+that are normal in all multiplicatively independent bases. They also
+obtain Liouville numbers in the middle-third Cantor set normal exactly
+in the integer bases coprime to three.
+
+These results constrain expansions or the set containing the number.
+Here the budget concerns the support of a subsum. Even the single
+summand $2/(5\cdot3^5)$ has a repeating ternary tail, so an estimate
+for support alone gives no comparable bound on how many ternary
+digits change when the subsum is subtracted.
+
+\newpage
+\sect{Proof status}{Formal statements and reproducibility}
+The accompanying sources give two kernel-verified statements. Each is
+an existence theorem. Neither requires computability of the inputs.
+
+\lead{The common selection}
+In \texttt{Phase75Normal.all\_words}, the argument $X:\mathbb N\to\mathbb R$
+is the list, indexed from zero. There exists a nonempty set $D$ of
+positive odd indices excluding $1$, with summable terms, satisfying
+$d_D(t)\le L(t)$ for every real $t\ge1$. For every $i$ and every
+natural $b\ge3$ divisible by three, $X(i)-U(D)$ satisfies
+\texttt{NormalIn} in base $b$ (overlapping words).
+
+\lead{The partition}
+In \texttt{Phase75Diagonal.exact\_split}, one set of positive odd
+indices satisfies the same count bound. Both complementary sums are
+positive and add to $\log 2$. In each stated base every unequal
+rational form in Corollary~\ref{split} satisfies \texttt{NormalIn}.
+For this same pair, \texttt{JointWeyl} (vanishing means for all
+nonzero integer frequency pairs) is equivalent to \texttt{NormalIn}
+for $\log 2$ in that base.
+
+\lead{Paper proofs}
+The effective and arbitrarily small choices, the almost-sure assertion,
+Theorem 2 for arbitrary sets, the joint distribution interpretation,
+the subsequential measure formula and
+Sections~9--14 are paper arguments beyond those two statements.
+The examples in Section~15 are finite illustrations.
+
+\lead{Reproduction}
+The companion package for version 1.4 contains the five formal modules
+from \texttt{Phase75Gram.lean} through \texttt{Phase75Diagonal.lean}
+in \texttt{Formal/}. Use Lean 4.36.0 and the prebuilt checkout with
+its locked dependencies at revision\par
+\noindent\texttt{f3c918df551a53ad221ca4aa9fee6b76b19eb032}.\par
+\noindent From the package root run
+\begin{verbatim}
+bash replay.sh /absolute/path/to/checkout /absolute/new/build
+(cd Paper && bash build.sh)
+\end{verbatim}
+The second command uses Bash, GNU core utilities, pdfLaTeX and Poppler.
+The manuscript and its proofs can be read independently of the code.
+
+\lead{AI disclosure}
+AI systems developed the mathematical arguments, generated the Lean
+proofs, drafted and revised the manuscript, and performed computational
+checks and cross-model review. Cross-model review is not independent
+human peer review. No manual verification or priority is claimed.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{bc}
+D.~H. Bailey and R.~E. Crandall,
+\emph{Random Generators and Normal Numbers},
+\href{https://www.davidhbailey.com/dhbpapers/bcnormal.pdf}{author manuscript, 20 March 2003},
+Corollary 4.9(i),(v) and Theorem 4.12. See also \emph{Experimental Mathematics} 11 (2002), 527--546.
+\bibitem{bl}
+V.~Becher and S.~Lew Deveali,
+\href{https://arxiv.org/abs/2607.06773v2}{Normal numbers in sparse Cantor sets},
+arXiv:2607.06773v2, 3 December 2026.
+\bibitem{bbl}
+V.~Becher, Y.~Bugeaud and S.~Lew Deveali,
+\href{https://arxiv.org/abs/2612.09007v1}{Normal numbers to multiplicatively independent bases in Cantor sets of Hausdorff dimension zero},
+arXiv:2612.09007v1, 5 December 2026.
+\bibitem{weyl}
+H.~Weyl,
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod. Eins},
+\emph{Math. Ann.} \textbf{77} (1916), 313--352.
+\end{thebibliography}
+\endgroup
+\end{document}

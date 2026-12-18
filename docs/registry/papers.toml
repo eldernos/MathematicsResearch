@@ -1,7 +1,10 @@
 # Manuscript index used for the README table, docs/results.md and the research site.
 # The canonical publication status is papers/README.md. Keep `status` in step with it.
 # Allowed status values: planned, draft, internally reviewed, external review, published.
-# None of these manuscripts has been peer reviewed or accepted.
+# None of these manuscripts has been peer reviewed or accepted. "published" means posted on alphaXiv
+# (AI Track; screening is not peer review); see papers/alphaxiv-records.toml. Manuscripts posted after
+# manuscripts-v2.0.0 (I v3.0, P, S and the three in papers/public-2612) are recorded in papers/README.md and
+# papers/alphaxiv-records.toml and are not yet entries here.
 #
 # Keys of a [[paper]] table (see also docs/registry/SCHEMA.md):
 #   number      Roman numeral of the manuscript; a revision keeps the number of the paper it replaces.
@@ -108,7 +111,7 @@ supersedes = "papers/01-stoneham-polynomials"
 title = "Polynomial Images of Stoneham Numbers"
 families = ["ST"]
 principal = ["ST-11", "ST-01", "ST-02", "ST-03"]
-status = "draft"
+status = "published"
 summary = "Revision of Paper I. Every nonconstant rational polynomial in the Stoneham number with coprime parameters b and c > 2 is normal in base b, and distinct positive powers are jointly uniformly distributed."
 
 [[paper]]
@@ -162,7 +165,7 @@ title = "Disjunctive but Nonnormal Multiplicative Lambert Series"
 families = []
 results = ["CC-48"]
 principal = ["CC-48"]
-status = "draft"
+status = "published"
 summary = "Binary multiplicative Lambert series of prime-support density between zero and one are disjunctive and not normal, with exact two-sided discrepancy gap of order (log log N)/(log N)^(1 - density)."
 
 [[paper]]
@@ -176,7 +179,7 @@ title = "Synthetic Arithmetic Expansions and Prescribed Discrepancy"
 families = ["SY"]
 results = ["OP-08", "OP-09", "OP-14"]
 principal = ["SY-02", "SY-01", "SY-03", "OP-14"]
-status = "draft"
+status = "published"
 summary = "Valuation-weighted sparse series with an all-prefix normality switch, positive rational expansions with prescribed limiting discrepancy, and the sharp translation identity."
 
 [[paper]]
@@ -218,7 +221,7 @@ title = "The Arithmetic of Extreme Discrepancy: Translation, Addition Spectra an
 families = []
 results = ["SY-04", "SY-12", "OP-01", "OP-02", "OP-03", "OP-05", "OP-06", "OP-07", "OP-12"]
 principal = ["SY-04", "OP-01", "OP-05", "OP-06"]
-status = "draft"
+status = "published"
 summary = "The sharp translation identity, the exact addition spectrum of discrepancy limits, discrepancy pseudometrics and rational operations."
 
 [[paper]]

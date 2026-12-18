@@ -481,6 +481,14 @@ def papers_page(papers, base):
             lic_note = f' · {esc(lic)}' if lic else ""
             public.append(f'<li><div class="name">P · {link("p/index.html",title)}</div>'
                           f'<div class="what">{link(rec["alphaxiv"],"alphaXiv")} · {link(rec["alphaxiv"]+".pdf","Public PDF")} · AI Track, {ver["published"]}{lic_note}.</div></li>')
+        elif rec.get("title"):
+            # Posted preprints without a release page: link the public record and the imported copy.
+            ver = rec["versions"][-1]
+            lic = platform.get(rid, {}).get("license", "")
+            lic_note = f' · {esc(lic)}' if lic else ""
+            public.append(f'<li><div class="name">{esc(rec["title"])}</div>'
+                          f'<div class="what">{link(rec["alphaxiv"],"alphaXiv")} · {repo_link("papers/"+ver["dir"]+"/paper.pdf","Posted copy")} · '
+                          f'version {esc(ver["version"])} · AI Track, {ver["published"]}{lic_note}.</div></li>')
     if s["id"] not in listed_ids and not s.get("incorporated"):
         public.append(f'<li><div class="name">S · {link("s/index.html",s["title"])}</div>'
                       f'<div class="what">{link(s["alphaxiv"],"alphaXiv")} · {link(s["alphaxiv"]+".pdf","Public PDF")} · AI Track, {s["published"]}. No repository release.</div></li>')

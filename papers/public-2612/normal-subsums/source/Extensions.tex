@@ -1,0 +1,223 @@
+\sect{Maximal oscillation}{What happens below the counting threshold}
+One can strengthen the conclusion about the adverse input. The argument
+uses finite copying as in Section~\ref{worst}, with a separate block for
+each periodic orbit. Thus even convergence of one digit frequency in
+one base forces a bounded deficit for the input below.
+
+\begin{theorem}\label{osc}
+There is a computable $x_\star$ such that for every set $D$ of positive odd indices with
+$\sup_{X\ge1}(L(X)-d_D(X))=\infty$, in every integer base $b\ge2$,
+the digit sequence of $x_\star-U(D)$ has all shift-invariant probability
+measures as subsequential empirical limits. Its lower and upper digit
+frequencies are zero and one for each digit. Extreme discrepancy has lower limit zero and upper limit one.
+\end{theorem}
+
+\begin{proof}
+Enumerate all pairs $(b,z)$ with $b\ge2$ and $z$ given by an infinite
+repetition of a nonconstant word in that base. Order first by the maximum
+of the base and the word length, breaking ties lexicographically.
+At stage $j$ use the first $j$ pairs. Already the binary words
+$0^k1$, $1\le k\le j$, show that all these bases are at most $j+2$.
+With $A_j,B_j$ from Section~\ref{worst}, take at most $j B_j$ blocks,
+one for each eligible subset $F$ and pair. Start at $n=A_j$ and
+replace $n$ by $n'=(j+2)^3n$ after each block. Skip a stage if the
+final position would reach $A_{j+1}$. This is an exact finite test.
+Eventually every stage fits since
+\[
+ \log_2(A_j(j+2)^{3j B_j})
+ \le\sqrt{T_j}+3j\,2^{T_j/8}\log_2(j+2)
+ <2^{T_j/2}.
+\]
+Indeed $3j\log_2(j+2)\le 2^{T_j/8}$ eventually by the bounds of
+Section~\ref{worst}. Fill gaps with zeros. Suppose the first $n$ ternary places specify
+the interval $I$ of length $3^{-n}$. Let $a$ be least with
+$b^a\ge3^{n+2}$. Some rational
+\[
+ r=U(F)+z+s b^{-a},\qquad s\in\Z ,
+\]
+lies in the middle third of $I$ by the mesh size. Use the least such $s$. Extend the
+ternary prefix through $n'$ using the digits of $r$. Consequently
+$|x_\star-r|\le3^{-n'}$. All endpoints can be chosen by comparisons. Order the subsets as in Section~\ref{worst}, and for each
+subset use the pairs in enumeration order. Only finitely many stages
+begin before any given digit, so this defines a computable real.
+
+At a stage satisfying~\eqref{failure} take $F=D\cap[1,A_j]$.
+At each cut $a\le i<(j+1)a$,
+\[
+ \|b^i(x_\star-U(D)-z)\|_{\T}
+ \le b^{(j+1)a}(3^{-n'}+3^{-A_{j+1}})\le2\cdot3^{-n}
+\]
+for large $j$, since $b^a<b3^{n+2}$ and $b\le j+2$ give
+$(j+1)a\log_3 b\le(j+1)(n+2+\log_3(j+2))<n'-n$.
+If the deficit is unbounded, infinitely many such stages exist by
+the recurrence in Section~\ref{worst}. Each fixed pair therefore occurs in
+arbitrarily late blocks with the correct history, even though that
+history can vary with the stage.
+\newpage
+\sect{Limit sets}{Passing from shadows to full words}
+\noindent
+\emph{Completion of the proof of Theorem~\ref{osc}.}
+Fix one pair $(b,z)$ and a word length $r$. The orbit of $z$ stays a
+positive distance from all multiples of $b^{-r}$ because the repeating
+word is nonconstant. Thus the circular bound on the preceding page
+ensures equality of the next $r$ digits at every indicated cut for
+sufficiently large matching stages. Through $(j+1)a$ starts the initial
+$a$ starts have weight $1/(j+1)$, and the remaining starts give cyclic
+frequencies up to a vanishing endpoint error. This proves convergence
+to the periodic law along that subsequence, simultaneously for all
+fixed word lengths.
+
+For clarity, empirical probability on digit sequences means the average
+of point masses at the successive left shifts of the greedy expansion.
+On the one-sided sequence space over the $b$ digits, convergence
+on cylinders suffices by uniform approximation of continuous functions.
+Any subsequential limit is invariant by telescoping, since the first
+and last terms have weight $1/N$. The limit set is closed. Indeed, if
+limit laws $\mu_k$ converge to $\mu$, take strictly increasing prefix
+lengths approximating $\mu_k$ within $1/k$ on all cylinders of length
+at most $k$. This subsequence converges to $\mu$.
+
+\lead{Density of periodic laws}
+Given an invariant probability, a cylinder length
+$r$ and a tolerance, choose a much larger block length $l$. Approximate
+the finite probability vector on length-$l$ blocks in total variation by
+a rational vector of common denominator $D_0$. Concatenate blocks with
+these integer multiplicities and repeat the resulting word. At every
+offset internal to a block the desired distribution of length-$r$ words
+is correct up to the approximation error by shift invariance.
+Boundary offsets account for at most $(r-1)/l$. Inserting the digits
+0 and 1 once per period makes it nonconstant at additional cost
+$O(r/(lD_0))$. Taking finer tolerances proves the density claim.
+
+In particular constant-digit measures occur as limit points, which gives
+the stated upper and lower frequencies. Coding the digit sequences
+continuously onto the circle gives every invariant circle law as well, since
+the canonical expansion furnishes a measurable equivariant lift of
+each such law. For the point mass at zero the intervals $[\epsilon,1-\epsilon)$
+have limiting mass zero for $0<\epsilon<1/2$. Letting $\epsilon$ tend
+to zero gives upper discrepancy one. For length measure approximate
+arcs by a fixed finite grid and then refine to obtain lower discrepancy zero. \end{proof}
+
+\lead{Range of the copying argument}
+The same proof applies to uniformly computable real summands with
+a known uniform tail $\sum_{m>A}|a_m|\le C\theta^A$, $0<\theta<1$,
+with rational bounds. Approximate the finite sum to $3^{-n'}$ by a
+rational before choosing the mesh point. The displayed bound in
+Section~9 then has a further $b^{(j+1)a}3^{-n'}$ and its last tail
+is replaced by $b^{(j+1)a}C\theta^{A_{j+1}}$, vanishing uniformly for fixed $C,\theta$,
+since $(j+1)a\log b=O(nj)$ and $A_{j+1}>n'$. No digit oracle
+for an arbitrary computable real is used.
+
+\newpage
+\sect{Rates}{An upper rate at the same counting cost}
+For a base $b$ write $D_N(y;b)$ for extreme interval discrepancy of
+the first $N$ fractional parts $\{b^ny\}$ starting at cut zero.
+We use natural logarithms unless a base is specified. A slower change
+of the candidate set gives a quantitative variant.
+
+\begin{proposition}\label{rate}
+In Theorem~\ref{upper} one may require, for each of the stated inputs
+and bases and simultaneously for every fixed $A>0$,
+\[
+ D_N(x_i-U(D);b)=o\left(\exp(-(\log\log N)^A)\right).
+\]
+Computable selection still holds for uniformly computable lists.
+\end{proposition}
+
+\begin{proof}
+Start at $R_1=2^{256}$ and put
+\[
+ F(R)=2^{\lfloor\sqrt{\lfloor\log_2R\rfloor}\rfloor},
+ \qquad R'=R_{j+1}=2^{F(R)},\qquad R=R_j .
+\]
+We have $4\log_2 R<F(R)\le R$. Put
+$s=\lfloor\sqrt{\lfloor\log_2 R\rfloor}\rfloor\ge16$ and use
+$4(s+1)^2<2^s$. Thus $R'>R^4$.
+Also $R_j\ge2^{T_{j-1}^4}$. For $j=1,2,3$ the required
+exponents $T_{j-1}^4$ are $1,16,256$, so $R_j\ge R_1$ suffices.
+For $T=T_{j-1}\ge4$, assuming the bound at $j$, $F(R_j)\ge2^{T^2}\ge2^{4T}=T_j^4$.
+Consequently the count and menu separation in Section~\ref{menus}
+persist. Keep its prime and menu rules.
+
+Use $16R^2\le k<16(R')^2$, the first $R$ inputs and the same bases.
+Increase both the frequency cutoff and the endpoint grid size to
+$H=2^{\lfloor R/3\rfloor}$. The only required frequency bound in
+Lemmas~\ref{den} and~\ref{pair} is $v_p(h)<R$, true since $v_p(h)\le R/(3\log_2p)$.
+The second moment~\eqref{moment} is unchanged.
+With approximation error $1/(4H)$ and cutoff $2/H$, the bad fraction
+for every fixed next term is at most
+\[
+ 16\cdot4^R R^2 H^4\cdot175\cdot25^{-R}
+ \le2800R^2(4\cdot2^{4/3}/25)^R<1/16 ,
+\]
+even replacing the exponential base by $1/2$ for $R\ge32$.
+The four powers of $H$ pay for frequencies, endpoints and the squared
+threshold loss. Use the same finite one-stage procedure. In particular
+the test lengths become $\lfloor rM/H\rfloor$, $1\le r\le H$.
+For a computable list choose the input precision $t$ by
+$8H b^{2M}2^{-t}\le1/(8H)$, and use the remaining $1/(8H)$
+for numerical evaluation as in Section~5.
+
+Since $2M\le2^{16(R')^2}$ and $\log H\le R<R'$, we have
+$2M\log R+2\log H\le2^{18(R')^2}=o(m_*)$ for
+$m_*=5^{8R_{j+2}}>5^{8(R')^4}$.
+The neglected tail costs at most
+$2\pi H R^{2M}3^{1-m_*}=o(1/H)$ on every test.
+\newpage
+\sect{Rate comparison}{From orbit sums to discrepancy}
+\noindent
+\emph{Completion of the proof of Proposition~\ref{rate}.}
+On each initial segment of a tested shell every normalized mode
+through $H$ has magnitude $O(1/H)$ by interpolation.
+An elementary smoothing estimate suffices. Use the nonnegative kernel
+$F_H$ of Section 2. Outside distance $r=H^{-1/2}$ from zero it has
+integral $O(1/(Hr))$ by the geometric sum bound and
+$|\sin(\pi t)|\ge2\|t\|_{\T}$. Convolve an arc enlarged by $r$
+at each end with this kernel and add the missing kernel mass as a
+constant. This majorizes the original indicator. The excess integral
+is $O(H^{-1/2})$, and the nonconstant coefficients through $H-1$
+are $O(1/h)$ by integration of the arc. Use the complementary arc
+for the other direction. Thus the count error is
+$O(M(H^{-1/2}+(1+\log H)/H))$ even on a short segment.
+
+For $\sqrt N\le M\le N$ we have
+$\log N\le2\log M\le32(R')^2\log 2$. Since $\log F(R)=O(\sqrt{\log R})$,
+\[
+ (\log\log N)^A\ll_A (1+F(R))^A=o(R).
+\]
+The count error divided by $M$ is $O(2^{-R/7})$.
+The least parameter of these shells tends to infinity, so this gives
+the asserted little-oh uniformly on them. Their lengths sum to at most
+$2N$ and all earlier shells cover at most $2\sqrt N$ cuts. This proves
+the result for the same choice at every $A$. \end{proof}
+
+\lead{A limitation for the sparse part itself}
+No selection of cost $L(X)+O(1)$ can achieve
+$D_N(-U;b)=O(\exp(-\exp((\log\log N)^\eta)))$
+for any fixed $\eta>0$ and base divisible by three.
+Finite selections give rational numbers, so suppose the chosen
+indices are $m_1<m_2<\cdots$. Write $s_i=\log\log m_i$
+for large $i$. We have $i\le L(m_i)+O(1)=O(s_i)$ by taking two
+binary logarithms and using $L(t)\le\lceil t\rceil$. Thus $\log i=o(s_i)$.
+For every fixed $C>1$, infinitely often $s_{i+1}>s_i^C$.
+Otherwise iterating $\log s_{i+1}\le C\log s_i$ gives $\log s_i=O(C^i)$.
+Applying four binary logarithms to $m_i$ then gives $O(i)$.
+This is eventually at most $2^i$, so
+$L(m_i)\le5+L(i)=o(i)$, a contradiction.
+
+Choose $C>1$ with $C\eta>1$. On these gaps put
+$Q_i=\prod_{l\le i}m_l$ and $N=\lfloor m_{i+1}/(2\log_3 b)\rfloor$.
+At cuts $m_i\le n<N$ the truncated orbit lies on the $Q_i$-grid.
+The later terms move it by at most $3^{1-m_{i+1}/2}$.
+Since $\log\log N=s_{i+1}+o(1)$, we have
+\[
+ \frac{\log(Q_i m_i)}{\log N}
+ \le (i+1)\exp(s_i-s_{i+1}+o(1))\longrightarrow0 .
+\]
+Hence $Q_i m_i/N\to0$ and the tail moves each point by less than
+$1/(4Q_i)$ eventually. The arc $[1/(4Q_i),3/(4Q_i))$ is missed by
+those cuts, giving $D_N\ge1/(2Q_i)-m_i/N\ge1/(3Q_i)$ eventually. But $(\log\log N)^\eta$ exceeds
+$\log\log Q_i\le s_i+\log i$ by an unbounded factor.
+This proves the limitation. A gap remains between the rates.
+
+\newpage

@@ -378,6 +378,10 @@ def recorded_changes():
     for key in ("BC-37", "BC-39"):
         changes[key, "evidence"] = ("paper", "external")
     changes["BC-43", "barrier_status"] = ("no_barrier_recorded", "barrier_proved")
+    # Wave 0 (Phase 77): atlas barriers BA-116 (pi^2) and BA-12/BA-13 (E_4(1/2)) limit methods for
+    # distributional properties, which is the schema definition of barrier_proved.
+    for key in ("BC-12", "BC-36"):
+        changes[key, "barrier_status"] = ("no_barrier_recorded", "barrier_proved")
     return changes
 
 

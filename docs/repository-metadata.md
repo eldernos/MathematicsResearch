@@ -2,9 +2,9 @@
 
 **Status (26 November 2026): applied.** The live GitHub repository settings match the proposal below: the homepage is `https://eldernos.github.io/MathematicsResearch/`, all 17 topics are set, GitHub Pages is enabled with the Actions source, and `manuscripts-v2.0.0` is published. The commands below are retained as the record of what was proposed and applied.
 
-## Current values
+## Values at drafting
 
-Read-only query on 2026-11-25:
+Read-only query on 2026-11-25, before the settings were applied:
 
 ```sh
 gh repo view eldernos/MathematicsResearch --json description,homepageUrl,repositoryTopics

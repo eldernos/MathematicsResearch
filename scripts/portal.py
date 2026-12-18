@@ -86,7 +86,7 @@ STATUS_HELP = {
 }
 PAPER_STATUS = ("planned", "draft", "internally reviewed", "external review", "published")
 PAPER_LABEL = {"draft": "Preprint draft", "planned": "Planned", "internally reviewed": "Internally reviewed",
-               "external review": "Under external review", "published": "Published"}
+               "external review": "Under external review", "published": "Posted preprint (alphaXiv)"}
 CANDIDATE_TAG = "manuscripts-v2.0.0"  # release candidate that carries the wave-2 manuscripts
 RELEASED_TAG = "manuscripts-v1.1.0"   # release that carries the historical v1.1 manuscripts
 WAVE2_LEAN_COMMIT = "e4809cf561573aef588e6ffc491a35cdb79fd9ec"  # research-checkpoint-18
@@ -362,7 +362,7 @@ def build_results(results, papers, manifest, figures, ckpt):
             p = paper_of(r["id"], papers)
             meta = [f"**Evidence:** {STATUS[r['status']]}"]
             if p:
-                meta.append(f"**Paper:** [{p['number']}. {p['title']}]({rel(p['dir'], frm)}) ({p['status']})")
+                meta.append(f"**Paper:** [{p['number']}. {p['title']}]({rel(p['dir'], frm)}) ({'posted on alphaXiv' if p['status'] == 'published' else p['status']})")
             out.append(" · ".join(meta) + "\n")
             out.append(r["statement"].strip() + "\n")
             out.append("**Scope.** " + " ".join(r["scope"].split()) + "\n")

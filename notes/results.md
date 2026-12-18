@@ -1,5 +1,7 @@
 # Results and examples
 
+> **Snapshot at Phase 11.** This document has not been updated since. For current results see [docs/results.md](../docs/results.md) and the [running review](../review/Review.html).
+
 ## Phase 11
 
 **Binary normality of all positive powers of the standard Stoneham number is kernel-verified.** More generally every nonconstant rational polynomial in an odd-prime-parameter Stoneham number is normal in its construction radix. The unsigned finite-prime question also has a complete answer: discrepancy tends to zero when any support prime is off-base, and to one otherwise. For the ordinary constants ln 2, π, *e*, the golden ratio and the natural logarithm and arctangent candidates, this phase establishes no strict asymptotic discrepancy bound below one.

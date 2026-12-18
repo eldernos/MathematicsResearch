@@ -1,5 +1,7 @@
 # Open problems and limitations
 
+> **Snapshot at Phase 46.** This document has not been updated since. For current results see [docs/results.md](results.md) and the [running review](../review/Review.html).
+
 This page lists what the repository has **not** proved, with the strongest partial results and where they stop. A result that bounds discrepancy, certifies part of an orbit or checks a finite range is listed with its exact scope.
 
 ## Current questions
