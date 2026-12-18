@@ -74,6 +74,17 @@ def plain(value):
     return " ".join(value.split())
 
 
+_SOURCES = None
+
+
+def _sources():
+    """The external-source register, read once per build."""
+    global _SOURCES
+    if _SOURCES is None:
+        _SOURCES = portal.load_sources()
+    return _SOURCES
+
+
 def prose(value, depth=2, known_ids=()):
     """Render the registry's Markdown subset with escaped text and trusted links."""
     def inline(text):
@@ -211,6 +222,10 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
         declarations.append(f'{source_declaration(entry)} · {link("../../" + declaration_path(name), "Directory entry")}')
     proofs = source_items(result.get("proof", []))
     inputs = [prose(value) for value in as_list(result.get("inputs"))]
+    provisional = portal.provisional_text(result, _sources())
+    if provisional:
+        inputs.append(f'<strong>Provisional.</strong> {esc(provisional)} '
+                      f'{repo_link("docs/external-inputs.md", "Source register")}')
     computations = source_items(as_list(result.get("computation")))
     body += section("Human-readable proofs", proofs)
     body += section("Lean declarations", declarations)

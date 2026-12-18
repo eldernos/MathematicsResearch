@@ -1123,6 +1123,7 @@ status = "paper"
 statement = "For integer B ≥ 2 consider the sums of 1/(Bⁿ − 1) over positive integers, odd integers or squarefree integers and of 1/(Bⁿ + 1) over positive or squarefree integers. Each value is normal in base B exactly when B is not a power of two. At B = 2ᵏ for any fixed k ≥ 1, each overlapping binary word has a positive limiting frequency given by its cylinder probability in the offset-averaged law."
 scope = "Ringer proves the classification mechanism and joint transfer. The five applications use the coefficient tables in the proof. Odd and squarefree restrictions apply to the original divisor. The natural limit supplements the moving-window lower bounds of GF-134."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7, 3.9, 3.13–3.16, 9.1–9.2"]
 related = ["CC-49", "GF-134"]
 
@@ -1134,6 +1135,7 @@ status = "paper"
 statement = "At each fixed parameter 2ᵏ in CC-51, k ≥ 1, zeros have limiting binary frequency strictly above one half. Thus simple normality fails in every radix 2<sup>ℓ</sup> for positive integers ℓ. For E(4) the limiting binary zero frequency lies in [0.595445081682, 0.595446912457]. At parameter 2 the zero probabilities lie in [0.50754291, 0.50754579] for ordinary, [0.510826248421, 0.510826610768] for odd, [0.522164474511, 0.522166157499] for plus, [0.5140071734829, 0.5140071734830] for squarefree and [0.532339118328, 0.532339118470] for squarefree plus."
 scope = "Ringer gives the ordinary and squarefree endpoints at parameter 2. The other comparisons use certified model arithmetic and a signed tail estimate. CC-49 concerned the model alone. A nonuniform word law by itself does not imply a one-bit bias."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, Theorem A, 3.6, 3.9, 3.14–3.15, D.1–D.2"]
 related = ["CC-51", "CC-49", "GF-36"]
 
@@ -1145,6 +1147,7 @@ status = "paper"
 statement = "The extreme interval discrepancy of the binary orbit converges to a value in [0.133510888463, 0.135868337935] for E(4), [0.257659854724, 0.259966238282] for E(8) and [0.029639844263, 0.031592969419] for the squarefree sum at 2. The mean carry in the critical squarefree binary representation equals its limiting zero probability."
 scope = "The law has a continuous distribution function. The enclosures do not identify optimizing intervals or give a rate of convergence."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.9 and 3.14"]
 related = ["CC-51", "CC-52", "GF-376"]
 
@@ -1156,6 +1159,7 @@ status = "paper"
 statement = "Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infinity, the binary zero probabilities tend to 1 in the ordinary, odd and squarefree sums and to 2/3 in both plus sums. The limiting binary extreme interval discrepancies tend to 1 in all five families."
 scope = "The signed law can concentrate on both sides of zero on the circle. No claim of discrepancy one at a fixed stretch."
 proof = ["notes/phase69/README.md", "notes/phase69/lambert/README.md"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7"]
 related = ["CC-51", "CC-53"]
 
@@ -1167,6 +1171,7 @@ status = "paper"
 statement = "If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over a in A is rational, then the reciprocals of the nonprimes in A have divergent sum and the reciprocals of the positive integers outside A also have divergent sum. The nonsquare support gives an irrational, binary nonnormal value. All prime indices give a binary normal sum, whereas every infinite subset of a fixed nonzero prime shift restricted to positive indices gives an irrational, binary nonnormal sum."
 scope = "Ringer’s necessary conditions, recorded here for the open problem. Sufficiency and the question for arbitrary infinite support are not settled."
 proof = ["notes/phase69/README.md", "notes/phase69/Families.md"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.3–7.4, 9.5(ii), 9.6–9.8 and Remark 9.10"]
 related = ["GF-425", "GF-426"]
 
@@ -1179,6 +1184,7 @@ statement = "For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3
 scope = "Application of individual-sequence prediction bounds. The proof supplies monotone lower and upper approximations with gap at most H(C)/(n+1) after n future bits, where C is the integer tail carry. The lower approximation uses entropy increments of the weighted columns modulo powers of two. At parameter two the certified entropy intervals for the five binary laws are pairwise disjoint. The ordinary rate is in [0.9996387084, 0.9996408503] bits per bit. No assertion about unrestricted algorithms or the exact optimal error."
 proof = ["notes/phase69/entropy/README.md", "notes/phase69/entropy/Separation.md", "notes/phase69/lambert/README.md"]
 computation = ["notes/phase69/entropy/entropy_pairs.py"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9", "Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10"]
 related = ["CC-51", "CC-52", "CC-54"]
 
@@ -1189,6 +1195,7 @@ topic = "classical"
 status = "paper"
 statement = "Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered r-tuples of positive factors of n. The series ∑ dᵣ(n)b⁻ᵏⁿ is normal in base b exactly when r and b are multiplicatively independent. In particular the order b − 1 gives normality for every b ≥ 3. For b = 2 and r a power of two, every binary word has a positive limiting frequency despite nonnormality. The series ∑ b<sup>ω(n)</sup>b⁻ᵏⁿ, with ω counting distinct prime factors, is nonnormal with positive limiting word frequencies in base b."
 scope = "Ringer’s classification with base-power and offset transfers. The independent cases have the matching-base rate of Corollary F.20, which transfers at fixed stretch. Full nonnormality does not assert a single-digit bias. See the proof for the five Lambert specializations, the shifted-prime distinction and scope exclusions."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20"]
 proof = ["notes/phase69/Families.md"]
 related = ["CC-51", "CC-55"]
@@ -1200,6 +1207,7 @@ topic = "classical"
 status = "paper"
 statement = "Write d₄(n) for the number of ordered quadruples of positive factors of n. For every integer k ≥ 1, the limiting binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> exceeds one half. Simple normality therefore fails in every power-of-two radix. At k = 1 the zero frequency is in [0.5023685011, 0.5024280345] at odd positions and [0.5024689836, 0.5026093808] at even positions, numbered from one. The overall interval is [0.5024187423, 0.5025187077]. The two one-bit marginals also differ for stretches two and three."
 scope = "Ringer’s D.2 separates the two laws at stretch one without specifying a word. This deduction resolves the one-bit comparison using the external phase law, finite integer certificates for k = 1, 2, 3 and a binary digit-sum estimate for k ≥ 4. It gives no effective onset or parity separation claim at larger stretches."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint"]
 proof = ["notes/phase69/Fourth.md"]
 computation = ["notes/phase69/fourth.py"]
@@ -1212,6 +1220,7 @@ topic = "classical"
 status = "paper"
 statement = "At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd, squarefree, plus and squarefree plus Lambert sums lie respectively in [0.013967238058, 0.013971991967], [0.020995322506, 0.021000068995], [0.029655724769, 0.029657632124], [0.047509698452, 0.047514446796] and [0.069317265516, 0.069319172871]. Adding one third to each sum makes its limiting binary zero frequency strictly less than one half."
 scope = "The discrepancies increase in the reverse order of the five entropy rates at this parameter. The intervals enclose limits, with no effective onset."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
 proof = ["notes/phase70/Laws.md", "notes/phase70/Shifts.md"]
 computation = ["notes/phase70/discrepancy.py"]
@@ -1224,6 +1233,7 @@ topic = "classical"
 status = "paper"
 statement = "For each of the five Lambert families of CC-51, the limiting extreme binary discrepancy at parameter 2ᵏ increases strictly with positive integer k, and the binary entropy rate decreases strictly."
 scope = "The convolution argument uses independent columns at a continuous positive Poisson rate. Digit limits are taken first at each fixed stretch."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
 proof = ["notes/phase70/Laws.md"]
 related = ["CC-51", "CC-54", "CC-55", "CC-59"]
@@ -1235,6 +1245,7 @@ topic = "classical"
 status = "paper"
 statement = "For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a preserves both binary finite-state dimensions and positive frequency of every word. The shifted limiting discrepancy D satisfies 0 < D ≤ 2/q. Along sequences of parameters, qD tends to 2 exactly when the number of binary one-runs of q/3 is o(k). For fixed k, qD tends to zero as j grows."
 scope = "The fixed-stretch decay uses an S-unit theorem. With j = k the discrepancy and entropy rate both tend to zero. No universal tradeoff between the two statistics follows from the five unshifted examples."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint", "Bourke, Hitchcock and Vinodchandran on aligned block entropy", "Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), Theorem 1.1"]
 proof = ["notes/phase70/Shifts.md"]
 related = ["CC-55", "CC-60", "GF-483"]
@@ -1246,6 +1257,7 @@ topic = "classical"
 status = "paper"
 statement = "For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−kn</sup> at odd fractional positions exceeds the frequency at even positions for even k and is smaller for odd k. The absolute difference exceeds 1/(20k) for k ≥ 256."
 scope = "Positions start at one. The proof uses CC-58 for k ≤ 3, exact rational enclosures through 255 and a twelve-column argument thereafter. This refines the pooled bias already known at every stretch."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint"]
 proof = ["notes/phase70/Parity.md"]
 computation = ["notes/phase70/finit.py", "notes/phase70/eu.py", "notes/phase70/tail.py", "notes/phase69/fourth.py"]
@@ -1269,6 +1281,7 @@ topic = "classical"
 status = "paper"
 statement = "For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be its limiting extreme binary discrepancy. Set δ = 1 for minus and 3/4 for plus, and A = ∑ᵢ≥₁ (1−cos(2π/2ⁱ)). For every fixed 0 < c < δA, 3ʲD is at most a computable constant times exp(−c log j/(k log log j)) for all j ≥ 3 and k ≥ 1."
 scope = "The logarithms are natural. This gives decay for k = o(log j/log log j). The linear forms constant is effective and left unevaluated. There is no effective onset for a digit sample."
+input_sources = ["bugeaud-2022", "ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
 proof = ["notes/phase71/Rates.md", "notes/phase71/Words.md"]
 related = ["CC-61"]
@@ -1280,6 +1293,7 @@ topic = "classical"
 status = "paper"
 statement = "In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive positive exponents is O((1+log J)J⁻ᵅ), uniformly in the starting exponent. One may take α = 0.901 for the minus rows and 0.792 for the plus rows."
 scope = "A transfer operator bound and a 64-level integer certificate improve the one-step estimate. For stretches with maximum o(log J) over the window, the mean still tends to zero. The averaging length counts translation exponents."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61"]
 proof = ["notes/phase71/Rates.md"]
 computation = ["notes/phase71/blocks.py"]
@@ -1292,6 +1306,7 @@ topic = "classical"
 status = "paper"
 statement = "For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j and sufficiently large j, the first binary word length with total variation above 0.1 lies from ⌊b⌋−1 through ⌈b⌉+3. For j,k tending to infinity with n/j tending to a positive finite a, the overlapping n-word entropy in bits divided by j tends to min(a,log₂ 3). Total variation tends to zero below the critical ratio and one above it."
 scope = "Digit limits precede all parameter limits. At equality there is no single limiting total variation. The bounded window is for k ≥ j. At each fixed k, detection is delayed by more than any fixed power of log j in additional bits, using the external logarithmic forms bound."
+input_sources = ["bugeaud-2022", "ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61", "Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275"]
 proof = ["notes/phase71/Words.md", "notes/phase71/Rates.md"]
 related = ["CC-55", "CC-61", "CC-64"]
@@ -1314,6 +1329,7 @@ topic = "classical"
 status = "paper"
 statement = "Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first overlapping binary word lengths at which the limiting total variation from uniform exceeds 10%, 25%, 50%, 70% and 80% are 158, 159, 160, 161 and 163 respectively."
 scope = "The variation lies between 0.79642700 and 0.79840387 at length 162 and exceeds 0.82042 at 163. Word frequencies use all starts and take the digit limit before varying length. No sampling rate follows."
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61"]
 proof = ["notes/phase72/Crossing.md"]
 computation = ["notes/phase72/crossing.py"]
@@ -1327,6 +1343,7 @@ status = "paper"
 statement = "Assuming Ringer’s transfer, the sum over odd squarefree d of 1/(2^(*kd*)+1), for integer k ≥ 1, has fair binary digits and frequency of 00 strictly above 1/4 on each fixed progression of starts."
 scope = "Conditional on the external transfer. The enclosure calculation concerns the probability law. This is a constructed Lambert sum."
 proof = ["notes/phase74/Results.md"]
+input_sources = ["ringer-2026"]
 inputs = ["Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 and Lemma 3.7 (unrefereed)."]
 computation = ["notes/phase74/certificates/lambert_signed_enclosure.py"]
 related = ["CC-52"]
@@ -1339,6 +1356,7 @@ status = "paper"
 statement = "For the decimal concatenating all primes, extreme interval discrepancy has order 1/log N. The limit points of (log₁₀ N)(1/10 − Z/N), where Z counts zeros in the first N places, fill [137174211/1234567900, 1/5]."
 scope = "Uniform first-order profile including words crossing into the following prime. The computation verifies finite optimization and enclosure steps. It does not prove the analytic estimates."
 proof = ["notes/phase76/Results.md"]
+input_sources = ["anderson-2026"]
 inputs = ["Christopher Anderson, First-order discrepancy of the Copeland–Erdős decimal, alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1 (2026).", "Prime number theorem, Siegel–Walfisz, Vaughan’s exponential sum estimate and the Erdős–Turán inequality."]
 computation = ["notes/phase76/prime-first-order/Primes/verify.py", "notes/phase76/prime-first-order/Primes/Constants.py", "notes/phase76/prime-first-order/Primes/AllDigits.py", "notes/phase76/prime-first-order/Primes/Tighter.py"]
 related = ["GF-564"]

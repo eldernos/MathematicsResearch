@@ -2,7 +2,7 @@
 
 # Curated result index
 
-Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker declarations are listed under *Supersedes* so that the strongest theorem is easy to find. [Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · [Figures](figures.md) · [Registry format](registry/SCHEMA.md)
+Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker declarations are listed under *Supersedes* so that the strongest theorem is easy to find. [Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · [Figures](figures.md) · [External sources](external-inputs.md) · [Registry format](registry/SCHEMA.md)
 
 **Kinds of evidence.** *Lean*: the stated conclusion is a kernel-checked Lean theorem. *Lean + written deduction*: a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Written proof*: a human-readable proof in the repository without a Lean counterpart. *Exact computation*: an exact finite computation, which establishes only the finite statement given. *Formalization in progress*: a formal proof is in progress. Lean links point to the current files. *Checkpoint 11* links point to the same declaration at commit [`a09e011`](https://github.com/eldernos/MathematicsResearch/tree/a09e011720bc74396a27f4cb3ce2d8a5b3ce5035), for citation in manuscripts. Historical priority of these results is still under investigation; see the [literature comparisons](../notes/reviewers.md).
 
@@ -3012,6 +3012,7 @@ For every odd prime p ∤ b and every nonempty consecutive interval (K, K + L] w
 - **Fully qualified:** `NormalityChecker.JointArithmeticFrontiers.two_adic_window_witness`, `NormalityChecker.JointArithmeticFrontiers.two_adic_window_center`, `NormalityChecker.JointArithmeticFrontiers.weighted_ray_prefix_clears`, `NormalityChecker.JointArithmeticFrontiers.weighted_ray_tail_window_slope`
 - **Proof:** [w1-joint-log-rays-astra.md](../notes/phase40/w1-joint-log-rays-astra.md) · [w1-joint-log-rays-sonnet.md](../notes/phase40/w1-joint-log-rays-sonnet.md) · [formal-phase40.md](../notes/phase40/formal-phase40.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · [r4-lean-utility-sonnet.md](../notes/phase40/reviews/r4-lean-utility-sonnet.md)
 - **External inputs:** CR-01 / GF-216 kernel-verified unique-minimum normality criterion. Dusart (arXiv:1002.0442, Prop. 6.8), Hanson (1972), Nagura (1952), Sylvester–Schur (Erdős 1934), Vandehey (arXiv:1606.07911).
+- **Provisional:** This result rests on a source not yet published after refereeing: Pierre Dusart, arXiv:1002.0442 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_joint_log_rays_astra.py](../scripts/phase40_joint_log_rays_astra.py) · [phase40_joint_log_rays_sonnet.py](../scripts/phase40_joint_log_rays_sonnet.py)
 - **Related:** [CR-01](#cr-01) · [CR-07](#cr-07) · [GF-216](#gf-216) · [GF-235](#gf-235)
 
@@ -3686,6 +3687,7 @@ For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_
 
 - **Proof:** [euler-square-and-theta-powers.md](../notes/phase25/euler-square-and-theta-powers.md)
 - **External inputs:** Serre (1985) and Martin (1996) CM eta-power identifications; Murty–Petersen (2013) Theorem 0.2 (or classical Siegel–Walfisz for ray class Hecke L-functions of ℚ(i)); Wirsing (1961); multiplicative large sieve; Matomäki–Radziwiłł (2020 preprint, arXiv:2007.04290) Corollary 1.2(ii) (via GF-29) for negligible carry-flip weight; Legendre–Gauss and Pall formulas for r_3 and Jacobi's formula for r_4; Pólya–Vinogradov.
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase25_euler_theta.py](../scripts/phase25_euler_theta.py)
 - **Related:** [GF-04](#gf-04) · [GF-06](#gf-06) · [GF-17](#gf-17) · [GF-27](#gf-27) · [GF-29](#gf-29) · [GF-37](#gf-37)
 
@@ -3718,6 +3720,7 @@ For every integer radix b ≥ 2 and integer k ≥ 1: (1) the strict inclusion K_
 
 - **Proof:** [euler-square-and-modular-determinants.md](../notes/phase26/euler-square-and-modular-determinants.md)
 - **External inputs:** GF-29, GF-43, and Matomäki–Radziwiłł (2020 preprint, arXiv:2007.04290) Corollary 1.2(ii) (for E_2² gap moments); Serre (1985) and Martin (1996) CM eta-power identifications; Legendre–Gauss, Hurwitz class-number, and Jacobi formulas for r_3, r_4; Wirsing (1961) and Selberg upper sieve.
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase26_euler_modular.py](../scripts/phase26_euler_modular.py)
 - **Related:** [GF-04](#gf-04) · [GF-06](#gf-06) · [GF-12](#gf-12) · [GF-17](#gf-17) · [GF-29](#gf-29) · [GF-37](#gf-37) · [GF-43](#gf-43)
 
@@ -4027,6 +4030,7 @@ For reals x = y + z in any radix b, every nonempty finite start set and every wi
 
 - **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w2-synthesis-literature-sonnet.md](../notes/phase38/w2-synthesis-literature-sonnet.md)
 - **External inputs:** Bourke–Hitchcock–Vinodchandran (2005) and Dai–Lathrop–Lutz–Mayordomo (2004) block-entropy characterization of finite-state dimension. Bergelson–Downarowicz (arXiv:2506.12929, unrefereed preprint), Prop. 4.9.
+- **Provisional:** This result rests on a source not yet published after refereeing: Vitaly Bergelson; Tomasz Downarowicz, arXiv:2506.12929 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py)
 - **Related:** [GF-103](#gf-103) · [GF-181](#gf-181) · [GF-190](#gf-190) · [GF-192](#gf-192)
 
@@ -4044,6 +4048,7 @@ For any normalized symmetric subadditive cost functional Δ on an additive group
 - **Fully qualified:** `NormalityChecker.RepresentationSynthesis.information_dist_comm`, `NormalityChecker.RepresentationSynthesis.information_dist_triangle`, `NormalityChecker.RepresentationSynthesis.information_cost_nonneg`, `NormalityChecker.RepresentationSynthesis.information_kernel_equivalence`, `NormalityChecker.RepresentationSynthesis.information_approximation_lower`, `NormalityChecker.RepresentationSynthesis.full_dimension_of_iInf_cost_zero`
 - **Proof:** [w1-collective-remainder-sonnet.md](../notes/phase38/w1-collective-remainder-sonnet.md) · [w1-discrepancy-remainder-sol.md](../notes/phase38/w1-discrepancy-remainder-sol.md) · [formal-phase38.md](../notes/phase38/formal-phase38.md)
 - **External inputs:** Bergelson–Downarowicz (arXiv:2506.12929), Thm 3.12 and Prop. 4.9.
+- **Provisional:** This result rests on a source not yet published after refereeing: Vitaly Bergelson; Tomasz Downarowicz, arXiv:2506.12929 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase38_collective_remainder_sonnet.py](../scripts/phase38_collective_remainder_sonnet.py) · [phase38_discrepancy_remainder_sol.py](../scripts/phase38_discrepancy_remainder_sol.py)
 - **Related:** [OP-05](#op-05) · [SY-04](#sy-04) · [GF-197](#gf-197)
 
@@ -4126,6 +4131,7 @@ For jointly normal (u, v) in base b and subsets S_1, …, S_n ⊆ ℤ/P, the sli
 
 - **Proof:** [w1-entropy-rank-sonnet.md](../notes/phase39/w1-entropy-rank-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase39/reviews/r1-sonnet-tracks-sol.md)
 - **External inputs:** Progression invariance of normality (Niven–Zuckerman; Wall). Rauzy / Bergelson–Downarowicz characterization of D_b (arXiv:2506.12929). Coven–Meyerowitz / Newman / Sands cyclotomic tiling theory of cyclic groups.
+- **Provisional:** This result rests on a source not yet published after refereeing: Vitaly Bergelson; Tomasz Downarowicz, arXiv:2506.12929 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase39_entropy_rank_sonnet.py](../scripts/phase39_entropy_rank_sonnet.py)
 - **Related:** [GF-198](#gf-198) · [GF-199](#gf-199) · [GF-217](#gf-217) · [OP-05](#op-05)
 
@@ -4239,6 +4245,7 @@ Fix L ≥ 1. Outside a common set of o(N) starts, simultaneously for every integ
 
 - **Proof:** [w1-euler-modular-astra.md](../notes/phase40/w1-euler-modular-astra.md) · [r2-astra-lambert-euler-sonnet.md](../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md)
 - **External inputs:** Serre, Glasgow Math. J. 27 (1985) 203–221, Theorem 2(iv). Matomäki–Radziwiłł, Multiplicative functions in short intervals (arXiv:2007.04290).
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_euler_modular_astra.py](../scripts/phase40_euler_modular_astra.py)
 - **Related:** [GF-04](#gf-04) · [GF-27](#gf-27) · [GF-43](#gf-43) · [GF-53](#gf-53) · [GF-196](#gf-196) · [GF-239](#gf-239)
 
@@ -4269,6 +4276,7 @@ The GF-74 frequency constant c* ∈ [0.114825295084, 0.114825295086] for constan
 
 - **Proof:** [w1-euler-modular-sonnet.md](../notes/phase40/w1-euler-modular-sonnet.md) · [r1-sonnet-tracks-sol.md](../notes/phase40/reviews/r1-sonnet-tracks-sol.md)
 - **External inputs:** Serre, Glasgow Math. J. 27 (1985) 203–221. Iwaniec, Acta Arith. 36 (1980) 171–202. Bombieri–Davenport, Proc. Roy. Soc. A 293 (1966). Murty–Petersen (2013); Matomäki–Radziwiłł (arXiv:2007.04290).
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_euler_modular_sonnet.py](../scripts/phase40_euler_modular_sonnet.py)
 - **Related:** [GF-29](#gf-29) · [GF-43](#gf-43) · [GF-53](#gf-53) · [GF-74](#gf-74) · [GF-196](#gf-196) · [GF-237](#gf-237)
 
@@ -4318,6 +4326,7 @@ Let μ be a Zariski-dense probability measure on SL₂(ℝ) with a finite expone
 - **Fully qualified:** `NormalityChecker.ArithmeticOptimization.theta_seven_order_two_exclusion`, `NormalityChecker.ArithmeticOptimization.theta_seven_forcing_period`, `NormalityChecker.ArithmeticOptimization.theta_seven_head_cycle`
 - **Proof:** [w1-automata-astra.md](../notes/phase42/w1-automata-astra.md) · [r3-review-dghw-sonnet.md](../notes/phase42/r3-review-dghw-sonnet.md) · [r8-review-lean-sonnet.md](../notes/phase42/r8-review-lean-sonnet.md) · [s0-audit-banks-automata-cm-sol.md](../notes/phase43/s0-audit-banks-automata-cm-sol.md)
 - **External inputs:** Classical Jacobi theta, pentagonal and cube identities (DLMF 20.2.i, 27.14.ii). J.-P. Serre (1985), §2.1 (weight one, the square) and §2.2 (weight two), K. Matomäki and M. Radziwiłł, arXiv:2007.04290, Corollary 1.2(ii) (gap moments, cited separately), and Phase 23/41 CM support and gap bounds (used in §5 coefficient analysis only; independent of §§1–4 and §6).
+- **Provisional:** This result rests on a source not yet published after refereeing: Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase42_automata_astra.py](../scripts/phase42_automata_astra.py) · [phase43_audit_banks_automata_sol.py](../scripts/phase43_audit_banks_automata_sol.py)
 - **Related:** [GF-238](#gf-238) · [GF-254](#gf-254) · [GF-255](#gf-255) · [GF-256](#gf-256) · [GF-257](#gf-257) · [GF-289](#gf-289) · [GF-290](#gf-290)
 
@@ -6508,6 +6517,7 @@ Restricted exponent one in every fixed radix is equivalent to eventual approxima
 
 - **Proof:** [s0-hexagon-preprints-audit-sol.md](../notes/phase46/s0-hexagon-preprints-audit-sol.md) · [w1-de-log-order-sol.md](../notes/phase46/w1-de-log-order-sol.md) · [r3-review-fgos0-sonnet.md](../notes/phase46/r3-review-fgos0-sonnet.md)
 - **External inputs:** Yu's π restricted-denominator preprint and Krisman's logarithm restricted-denominator preprint, as audited in S0
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase46_s0_hexagon_audit_sol.py](../scripts/phase46_s0_hexagon_audit_sol.py)
 - **Related:** [GF-401](#gf-401) · [GF-402](#gf-402) · [GF-406](#gf-406)
 
@@ -6942,6 +6952,7 @@ Quantifies explicit multi-base discrepancy lower rates across all irrationals *x
 
 - **Proof:** [w1-f-multibase-rate-astra.md](../notes/phase63/w1-f-multibase-rate-astra.md) · [r1-f-multibase-rate-review-neon.md](../notes/phase63/r1-f-multibase-rate-review-neon.md) · [w2-ex-multibase-fw-neon.md](../notes/phase63/w2-ex-multibase-fw-neon.md) · [r2-ex-multibase-fw-review-astra.md](../notes/phase63/r2-ex-multibase-fw-review-astra.md) · [r2-ex-fw-recheck-astra.md](../notes/phase63/r2-ex-fw-recheck-astra.md)
 - **External inputs:** J.-H. Evertse & R. G. Ferretti (2013), Ann. of Math. 177, 513–590, Thm 1.2/2.3 & Lemma 15.3 (published External input for explicit log log N multi-base rates); Y. Bugeaud (2012), Rev. Mat. Iberoam. 28 §5 and I. Yaroshevskaya (Dec 3 & Dec 5, 2026), ResearchGate DOIs 10.13140/rg.2.2.14607.21924 & 10.13140/rg.2.2.35110.15686 (primary-text literature audit; priority strictly withheld)
+- **Provisional:** This result rests on sources not yet published after refereeing: I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.14607.21924 (preprint); I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.35110.15686 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase63_w1_f_multibase_rate_astra.py](../scripts/phase63_w1_f_multibase_rate_astra.py) · [phase63_w2_ex_multibase_fw_neon.py](../scripts/phase63_w2_ex_multibase_fw_neon.py)
 - **Related:** [GF-535](#gf-535) · [GF-536](#gf-536) · [GF-546](#gf-546)
 
@@ -6987,6 +6998,7 @@ Refines `GF-544` across four multi-base directions while preserving strict prior
 
 - **Proof:** [w1-m-multibase-neon.md](../notes/phase64/w1-m-multibase-neon.md) · [r1-m-multibase-review-opus.md](../notes/phase64/r1-m-multibase-review-opus.md)
 - **External inputs:** J.-H. Evertse & R. G. Ferretti (2013), Ann. of Math. 177, 513–590 (published External input for explicit log log N rate upgrades); I. Yaroshevskaya (Dec 2026) ResearchGate preprints (priority strictly withheld)
+- **Provisional:** This result rests on sources not yet published after refereeing: I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.14607.21924 (preprint); I. Yaroshevskaya, ResearchGate DOI 10.13140/rg.2.2.35110.15686 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase64_w1_m_multibase_neon.py](../scripts/phase64_w1_m_multibase_neon.py)
 - **Related:** [GF-536](#gf-536) · [GF-544](#gf-544) · [GF-546](#gf-546)
 
@@ -7962,6 +7974,7 @@ For integer B ≥ 2 consider the sums of 1/(Bⁿ − 1) over positive integers, 
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7, 3.9, 3.13–3.16, 9.1–9.2
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-49](#cc-49) · [GF-134](#gf-134)
 
 <a id="cc-52"></a>
@@ -7976,6 +7989,7 @@ At each fixed parameter 2ᵏ in CC-51, k ≥ 1, zeros have limiting binary frequ
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, Theorem A, 3.6, 3.9, 3.14–3.15, D.1–D.2
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-49](#cc-49) · [GF-36](#gf-36)
 
 <a id="cc-53"></a>
@@ -7990,6 +8004,7 @@ The extreme interval discrepancy of the binary orbit converges to a value in [0.
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.9 and 3.14
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [GF-376](#gf-376)
 
 <a id="cc-54"></a>
@@ -8004,6 +8019,7 @@ Take the infinite-digit limit for each 2ᵏ in CC-51 first. As k tends to infini
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 3.6–3.7
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-53](#cc-53)
 
 <a id="cc-55"></a>
@@ -8018,6 +8034,7 @@ If A is an infinite set of positive integers and the sum of 1/(2ᵃ − 1) over 
 
 - **Proof:** [Lambert deductions](../notes/phase69/README.md) · [Families.md](../notes/phase69/Families.md)
 - **External inputs:** Stefan Ringer (2026), The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, 10 December 2026, preprint, 7.3–7.4, 9.5(ii), 9.6–9.8 and Remark 9.10
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [GF-425](#gf-425) · [GF-426](#gf-426)
 
 <a id="cc-56"></a>
@@ -8032,6 +8049,7 @@ For each fixed k ≥ 1 and each series at 2ᵏ in CC-51, put δ = 3/4 for the tw
 
 - **Proof:** [Entropy and prediction](../notes/phase69/entropy/README.md) · [Separation.md](../notes/phase69/entropy/Separation.md) · [Transfer and certificates](../notes/phase69/lambert/README.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), 3.6–3.7 and Remark 9.9 Bourke, Hitchcock and Vinodchandran, Entropy rates and finite-state dimension, Theorems 5.4 and 5.10
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [entropy_pairs.py](../notes/phase69/entropy/entropy_pairs.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-54](#cc-54)
 
@@ -8047,6 +8065,7 @@ Let b, r ≥ 2 and k ≥ 1 be integers. Write dᵣ(n) for the number of ordered 
 
 - **Proof:** [Families.md](../notes/phase69/Families.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem C, Theorem 3.6, Lemma 3.7, Corollary 9.1, Lemma A.3 and Corollary F.20
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-55](#cc-55)
 
 <a id="cc-58"></a>
@@ -8061,6 +8080,7 @@ Write d₄(n) for the number of ordered quadruples of positive factors of n. For
 
 - **Proof:** [Fourth.md](../notes/phase69/Fourth.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1 (2026), Theorem 3.6 and Proposition D.2, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [fourth.py](../notes/phase69/fourth.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-57](#cc-57)
 
@@ -8076,6 +8096,7 @@ At parameter 2 the limiting extreme interval discrepancies for the ordinary, odd
 
 - **Proof:** [Laws.md](../notes/phase70/Laws.md) · [Shifts.md](../notes/phase70/Shifts.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [discrepancy.py](../notes/phase70/discrepancy.py)
 - **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-53](#cc-53) · [CC-56](#cc-56)
 
@@ -8091,6 +8112,7 @@ For each of the five Lambert families of CC-51, the limiting extreme binary disc
 
 - **Proof:** [Laws.md](../notes/phase70/Laws.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-51](#cc-51) · [CC-54](#cc-54) · [CC-55](#cc-55) · [CC-59](#cc-59)
 
 <a id="cc-61"></a>
@@ -8105,6 +8127,7 @@ For any of the five sums at 2ᵏ, adding a/q with q = 3ʲ, j ≥ 1 and 3 ∤ a p
 
 - **Proof:** [Shifts.md](../notes/phase70/Shifts.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint Bourke, Hitchcock and Vinodchandran on aligned block entropy Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), Theorem 1.1
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-55](#cc-55) · [CC-60](#cc-60) · [GF-483](#gf-483)
 
 <a id="cc-62"></a>
@@ -8119,6 +8142,7 @@ For each positive integer k, the binary zero frequency of ∑ d₄(n) 2<sup>−k
 
 - **Proof:** [Parity.md](../notes/phase70/Parity.md)
 - **External inputs:** Stefan Ringer, Hexagon 2612.01141v1 (2026), Theorem 3.6, external preprint
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [finit.py](../notes/phase70/finit.py) · [eu.py](../notes/phase70/eu.py) · [tail.py](../notes/phase70/tail.py) · [fourth.py](../notes/phase69/fourth.py)
 - **Related:** [CC-58](#cc-58)
 
@@ -8149,6 +8173,7 @@ For any of the five Lambert sums at 2ᵏ shifted by a/3ʲ with 3 ∤ a, let D be
 
 - **Proof:** [Rates.md](../notes/phase71/Rates.md) · [Words.md](../notes/phase71/Words.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Provisional:** This result rests on sources not yet published after refereeing: Yann Bugeaud, arXiv:2209.00275 (preprint); Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-61](#cc-61)
 
 <a id="cc-65"></a>
@@ -8163,6 +8188,7 @@ In the setting of CC-64 at stretch one, the mean of 3ʲD over J consecutive posi
 
 - **Proof:** [Rates.md](../notes/phase71/Rates.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [blocks.py](../notes/phase71/blocks.py)
 - **Related:** [CC-61](#cc-61) · [CC-63](#cc-63) · [CC-64](#cc-64)
 
@@ -8178,6 +8204,7 @@ For the five translated sums of CC-64 put b = j log₂ 3. Uniformly for k ≥ j 
 
 - **Proof:** [Words.md](../notes/phase71/Words.md) · [Rates.md](../notes/phase71/Rates.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61 Linear forms in logarithms as in Yann Bugeaud, B′, Theorem 1.1 (1.2), arXiv:2209.00275
+- **Provisional:** This result rests on sources not yet published after refereeing: Yann Bugeaud, arXiv:2209.00275 (preprint); Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-55](#cc-55) · [CC-61](#cc-61) · [CC-64](#cc-64)
 
 <a id="cc-67"></a>
@@ -8207,6 +8234,7 @@ Take x = ∑ over r ≥ 1 of 1/(2¹⁰⁰⁰ʳ−1), plus 1/3¹⁰⁰. The first
 
 - **Proof:** [Crossing.md](../notes/phase72/Crossing.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 (external preprint), via CC-51 and CC-61
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [crossing.py](../notes/phase72/crossing.py)
 - **Related:** [CC-66](#cc-66) · [CC-67](#cc-67) · [CC-61](#cc-61)
 
@@ -8222,6 +8250,7 @@ Assuming Ringer’s transfer, the sum over odd squarefree d of 1/(2^(*kd*)+1), f
 
 - **Proof:** [Results.md](../notes/phase74/Results.md)
 - **External inputs:** Stefan Ringer, The Erdős–Borwein constant and the digits of Lambert series, Hexagon 2612.01141v1, Theorem 3.6 and Lemma 3.7 (unrefereed).
+- **Provisional:** This result rests on a source not yet published after refereeing: Stefan Ringer, Hexagon 2612.01141v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [lambert_signed_enclosure.py](../notes/phase74/certificates/lambert_signed_enclosure.py)
 - **Related:** [CC-52](#cc-52)
 
@@ -8237,6 +8266,7 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 
 - **Proof:** [Results.md](../notes/phase76/Results.md)
 - **External inputs:** Christopher Anderson, First-order discrepancy of the Copeland–Erdős decimal, alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1 (2026). Prime number theorem, Siegel–Walfisz, Vaughan’s exponential sum estimate and the Erdős–Turán inequality.
+- **Provisional:** This result rests on a source not yet published after refereeing: Christopher Anderson, alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1) (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [verify.py](../notes/phase76/prime-first-order/Primes/verify.py) · [Constants.py](../notes/phase76/prime-first-order/Primes/Constants.py) · [AllDigits.py](../notes/phase76/prime-first-order/Primes/AllDigits.py) · [Tighter.py](../notes/phase76/prime-first-order/Primes/Tighter.py)
 - **Related:** [GF-564](#gf-564)
 
@@ -8955,6 +8985,7 @@ For every integer k ≥ 1, every finite binary word w of length ℓ ≥ 1, and e
 - **Fully qualified:** `NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits`, `NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_ge_of_separated_mass`, `NormalityChecker.SharpTranslation.sharp_translation_isGreatest`
 - **Proof:** [external-grh-and-lambert-windows.md](../notes/phase26/external-grh-and-lambert-windows.md)
 - **External inputs:** Thorner–Zaman (2024, Thm 2.1, Math. Z. 306), Huxley (1975), Jutila (1977, Thm 1), and Khale (2024, Thm 1.1) for unconditional 7/12 and 1/6 windows; Shiu (1980) for universal second-moment halving; Matomäki–Radziwiłł II (arXiv:2007.04290 preprint) for almost-all a > 0 explicit constants; Selberg (1943) mean-square method and Dirichlet GRH (external formal proof lsernau/grh-lean@72fead10, strictly Conditional / External-GRH) for (4) only.
+- **Provisional:** This result rests on sources not yet published after refereeing: lsernau, lsernau/grh-lean@72fead10 (unrefereed public claim); Kaisa Matomäki; Maksym Radziwiłł, arXiv:2007.04290 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase26_grh_windows.py](../scripts/phase26_grh_windows.py)
 - **Related:** [CC-48](#cc-48) · [GF-05](#gf-05) · [GF-12](#gf-12) · [GF-21](#gf-21) · [GF-22](#gf-22) · [GF-48](#gf-48)
 
@@ -9081,6 +9112,7 @@ Unconditionally kernel-verified in Lean 4 (NormalityChecker/PellOstrowskiOrbit.l
 
 - **Proof:** [lambert-intrinsic-classifications.md](../notes/phase28/lambert-intrinsic-classifications.md)
 - **External inputs:** Tao–Teräväinen (arXiv:2512.01739v2, April 2026 unrefereed preprint, Thm 3.1(ii)) strictly for A1 dyadic-scale E^*(4) simple nonnormality and A2 ONLY; published 2-D/3-D/6-D Selberg and Fundamental Lemma sieves (Halberstam–Richert; Opera de Cribro) for A1 all-prefix, A3, A4, A6 D^+ < 1; Shiu (1980, Thm 1) for A5 parts (2)–(3); Huxley–Sargos (1995, Thm 1) (a > 2/9) and Filaseta–Trifonov (1996, Thm 7 & §4; 1992) (a > 1/5) for A5 part (3); Dirichlet's theorem and Halász (1968) for A6 D^+ < 1. A5 parts (1)/(4), Lemma A5.2, and A6 base-b simple nonnormality + (p, q) automata use zero external inputs.
+- **Provisional:** This result rests on a source not yet published after refereeing: Terence Tao; Joni Teräväinen, arXiv:2512.01739v2 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase28_lambert_intrinsic.py](../scripts/phase28_lambert_intrinsic.py)
 - **Related:** [GF-36](#gf-36) · [GF-41](#gf-41) · [GF-42](#gf-42) · [GF-44](#gf-44) · [GF-51](#gf-51) · [GF-52](#gf-52) · [GF-57](#gf-57) · [GF-64](#gf-64) · [GF-65](#gf-65) · [GF-66](#gf-66)
 
@@ -9498,6 +9530,7 @@ For each fixed binary word and each fixed 7/12<a≤1, every sufficiently late mo
 
 - **Proof:** [mira-audit.md](../notes/phase33/mira-audit.md) · [mira-signed.md](../notes/phase33/reviews/mira-signed.md)
 - **External inputs:** Mira Cult, public unrefereed claim 0002 at pinned commit 149831943806a656c9efaa14cacbd9c915b2a2ba. Huxley–Iwaniec short-interval prime progression theorem, as printed by Perelli–Pintz–Salerno. Upper-bound sieve. GF-114 for the power-radix deduction.
+- **Provisional:** This result rests on a source not yet published after refereeing: Mira Cult, commit 149831943806a656c9efaa14cacbd9c915b2a2ba (unrefereed public claim). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Related:** [CC-21](#cc-21) · [GF-57](#gf-57) · [GF-69](#gf-69) · [GF-114](#gf-114)
 
 <a id="gf-128"></a>
@@ -10083,6 +10116,7 @@ The dyadic harmonic extrapolation R_m=(m+1)H_{2^m}−mH_{2^(m+1)} satisfies the 
 - **Fully qualified:** `NormalityChecker.SignedBorrowClosure.vacca_dyadic`, `NormalityChecker.SignedBorrowClosure.vacca_harmonic_identity`
 - **Proof:** [w1-gamma-cahen-sonnet.md](../notes/phase37/w1-gamma-cahen-sonnet.md) · [w1-literature-priority-sonnet.md](../notes/phase37/w1-literature-priority-sonnet.md) · [formal-phase37.md](../notes/phase37/formal-phase37.md)
 - **External inputs:** Vacca (1910), Sondow (2003, math/0209070), Sondow–Zudilin (2003, math/0304021), Kalisch et al. (2026, arXiv:2610.13919v1, unrefereed), and prime number theorem.
+- **Provisional:** This result rests on a source not yet published after refereeing: Rotem Kalisch; Tali Monderer; Elyasheev Leibtag; Shachar Weinbaum, arXiv:2610.13919v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase37_gamma_cahen_sonnet.py](../scripts/phase37_gamma_cahen_sonnet.py) · [phase37_literature_sonnet.py](../scripts/phase37_literature_sonnet.py)
 - **Related:** [GF-182](#gf-182) · [GF-183](#gf-183) · [GF-196](#gf-196)
 
@@ -10336,6 +10370,7 @@ At (L, b) = (24, 4096) the order-two π² plane (1 − u)A + uB built from the h
 
 - **Proof:** [w1-classical-general-sol.md](../notes/phase39/w1-classical-general-sol.md) · [r3-sol-frontier-classical-sonnet.md](../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
 - **External inputs:** Bailey–Borwein–Plouffe (1997); Broadhurst (arXiv:math/9803067, formulas 48–49). Brent–McMillan γ quotients; Davison–Shallit (Monatsh. Math. 111, 1991) Cahen continued fraction. Prime number theorem and Dirichlet's theorem.
+- **Provisional:** This result rests on a source not yet published after refereeing: D. J. Broadhurst, arXiv:math/9803067 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase39_classical_general_sol.py](../scripts/phase39_classical_general_sol.py)
 - **Related:** [GF-207](#gf-207) · [GF-208](#gf-208) · [GF-193](#gf-193) · [GF-195](#gf-195) · [GF-196](#gf-196) · [SY-08](#sy-08)
 
@@ -10383,6 +10418,7 @@ Using Adegoke's published binary BBP-type identity (coefficients 144/5, 144/5, 4
 
 - **Proof:** [w1-cyclotomic-classical-sol.md](../notes/phase40/w1-cyclotomic-classical-sol.md) · [r3-astra-log-part-klm-sonnet.md](../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md)
 - **External inputs:** Adegoke (arXiv:1603.05810, eq. 5.15); Broadhurst (arXiv:math/9803067, eqs. 48–49). Sondow (Proc. AMS 2003); Brent–Johansson (Math. Comp. 2015); Davison–Shallit (Monatsh. Math. 1991).
+- **Provisional:** This result rests on a source not yet published after refereeing: D. J. Broadhurst, arXiv:math/9803067 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase40_cyclotomic_classical_sol.py](../scripts/phase40_cyclotomic_classical_sol.py)
 - **Related:** [GF-225](#gf-225) · [GF-193](#gf-193) · [GF-207](#gf-207) · [GF-211](#gf-211)
 
@@ -10582,6 +10618,7 @@ Using Adegoke's dilogarithm identities and period-120 lifts of the Phase 40 rows
 
 - **Proof:** [w1-stoneham-classical-sol.md](../notes/phase41/w1-stoneham-classical-sol.md) · [r3b-mopq-sonnet.md](../notes/phase41/reviews/r3b-mopq-sonnet.md)
 - **External inputs:** Adegoke, arXiv:1603.05810, eqs. (5.1), (5.7), (5.15), (6.16) (published coefficients 144/5, 144/5, 48/5 in eq. (5.15)). Borwein and Bradley, row for 672 ζ(3) (carma Zeta21 preprint, page 6); Nagura, Proc. Japan Acad. 28 (1952) (a prime in (y, 6y/5) for y ≥ 25). Broadhurst, arXiv:math/9803067. Matiyasevich and Guy, A new formula for π, Amer. Math. Monthly 93 (1986). Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957).
+- **Provisional:** This result rests on sources not yet published after refereeing: Jonathan M. Borwein; David M. Bradley, carma Zeta21 preprint (preprint); D. J. Broadhurst, arXiv:math/9803067 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase41_stoneham_classical_sol.py](../scripts/phase41_stoneham_classical_sol.py)
 - **Related:** [GF-243](#gf-243) · [GF-251](#gf-251) · [GF-193](#gf-193) · [GF-207](#gf-207) · [GF-211](#gf-211) · [GF-225](#gf-225)
 
@@ -10761,6 +10798,7 @@ For any fixed finite prime set S containing the prime divisors of radix b: (1) L
 - **Fully qualified:** `NormalityChecker.IntrinsicDiscovery.rational_grid_spacing`, `NormalityChecker.IntrinsicDiscovery.post_clearing_word_distinct`, `NormalityChecker.IntrinsicDiscovery.shifted_legendre_binary`, `NormalityChecker.IntrinsicDiscovery.bc24_coefficient_odd`
 - **Proof:** [w1-intrinsic-transfer-sol.md](../notes/phase43/w1-intrinsic-transfer-sol.md) · [w3-cross-track-exploitation-sol.md](../notes/phase43/w3-cross-track-exploitation-sol.md) · [r3-review-campaign1-sonnet.md](../notes/phase43/r3-review-campaign1-sonnet.md) · [r7-review-lean-engine-sonnet.md](../notes/phase43/r7-review-lean-engine-sonnet.md) · [r8-review-w3-exploitation-gemini.md](../notes/phase43/r8-review-w3-exploitation-gemini.md)
 - **External inputs:** Prime number theorem (lcm and odd-prime counting rates). R. Marcovecchio, The Rhin–Viola method for log 2, Acta Arith. 139 (2009), and M. Hata (1993) irrationality measures (O(log N) transition counts only). T. Andre-Jeannin (1989) irrationality of the reciprocal Fibonacci constant and J. Arndt (arXiv:1202.6525, 2012) accelerated series.
+- **Provisional:** This result rests on a source not yet published after refereeing: Jörg Arndt, arXiv:1202.6525 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase43_intrinsic_transfer_sol.py](../scripts/phase43_intrinsic_transfer_sol.py) · [phase43_exploitation_sol.py](../scripts/phase43_exploitation_sol.py)
 - **Related:** [GF-171](#gf-171) · [GF-182](#gf-182) · [GF-261](#gf-261) · [GF-264](#gf-264) · [GF-268](#gf-268) · [GF-276](#gf-276) · [GF-283](#gf-283)
 
@@ -11129,6 +11167,7 @@ Assume that for every ε > 0, the distance from 2ⁿ ln 2 to the nearest integer
 
 - **Proof:** [s0-hexagon-preprints-audit-sol.md](../notes/phase46/s0-hexagon-preprints-audit-sol.md) · [r3-review-fgos0-sonnet.md](../notes/phase46/r3-review-fgos0-sonnet.md)
 - **External inputs:** Krisman's logarithm restricted-denominator preprint, as audited in S0
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase46_s0_hexagon_audit_sol.py](../scripts/phase46_s0_hexagon_audit_sol.py)
 - **Related:** [GF-348](#gf-348) · [GF-401](#gf-401)
 
@@ -12145,6 +12184,7 @@ For every fixed integer base *b* ≥ 2 and every real *x* = *u* log *s* + *v* (*
 - **Fully qualified:** `NormalityChecker.Phase60AllRadixDiscrepancy.exists_radix_approx_of_nonhits`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixHitWait_of_radixApprox`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_radixApprox`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_mul_nat`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_of_smoothBound_affine`, `NormalityChecker.Phase60AllRadixDiscrepancy.radixApprox_lag_of_smoothBound_affine`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_affine_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.smoothBound_affine_log_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_affine_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_hitCount_div_log`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_proportional_window_hits`, `NormalityChecker.Phase60AllRadixDiscrepancy.base4LagHitWait_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4LagHitCount_div_log_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_proportional_window_hits_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_base4Lag_Wq_hits_log2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.base4FoldedLagHitWait_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base2_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base2_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base3_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base3_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base4_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base4_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base10_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base10_of_smoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_log2_base16_of_logSmoothBound`, `NormalityChecker.Phase60AllRadixDiscrepancy.tendsto_radix_gap_pi_base16_of_smoothBound`
 - **Proof:** [w1-a-allradix-logpi-sol.md](../notes/phase60/w1-a-allradix-logpi-sol.md) · [r1-a-allradix-review-neon.md](../notes/phase60/r1-a-allradix-review-neon.md) · [w3-lean-allradix-sol.md](../notes/phase60/w3-lean-allradix-sol.md) · [r3-lean-allradix-review-neon.md](../notes/phase60/r3-lean-allradix-review-neon.md)
 - **External inputs:** S. Krisman, Hexagon 2612.00426v1 (2026), Theorem 1.2 / MuBLog.theoremB at pin 7c531763a45e8d40ad13b902afd3579614e035c6 (External input, unrefereed preprint, independently rebuilt on Lean 4.34.1); Y.-K. Yu, Hexagon 2612.00356v3 (2026), Theorems 1.1–1.2 / PiPower.prime_support_bound at pin 96ae451c6e9d88c68289832334c981ebd6b1bf74 (External input, unrefereed preprint, independently rebuilt on Lean 4.36.0)
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase60_w1_a_allradix_sol.py](../scripts/phase60_w1_a_allradix_sol.py)
 - **Related:** [GF-402](#gf-402) · [GF-441](#gf-441) · [GF-501](#gf-501) · [GF-522](#gf-522) · [GF-525](#gf-525) · [GF-528](#gf-528)
 
@@ -12162,6 +12202,7 @@ For the nine shifted Stoneham splittings *S*<sub>*j*</sub> = *S* + *j*/9, *R*<su
 - **Fully qualified:** `NormalityChecker.Phase60Bridges.nine_shift_covering`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sum`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sum_fixed`, `NormalityChecker.Phase60Bridges.nine_shift_covering_max`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sharp`, `NormalityChecker.Phase60Bridges.nine_shift_covering_sharp_card`
 - **Proof:** [w1-b1-log-clock-astra.md](../notes/phase60/w1-b1-log-clock-astra.md) · [r1-b1-log-clock-review-neon.md](../notes/phase60/r1-b1-log-clock-review-neon.md) · [w1-b2-log-bias-sol.md](../notes/phase60/w1-b2-log-bias-sol.md) · [r1-b2-log-bias-review-neon.md](../notes/phase60/r1-b2-log-bias-review-neon.md) · [w2-ex-log-ab-astra.md](../notes/phase60/w2-ex-log-ab-astra.md) · [r2-ex-log-ab-review-neon.md](../notes/phase60/r2-ex-log-ab-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase60/w1-hail-engine-sol.md) · [search-runs.md](../notes/phase60/search-runs.md) · [r1-hail-review-neon.md](../notes/phase60/r1-hail-review-neon.md) · [w3-lean-bridges-sol.md](../notes/phase60/w3-lean-bridges-sol.md) · [r3-lean-bridges-review-neon.md](../notes/phase60/r3-lean-bridges-review-neon.md)
 - **External inputs:** D. H. Bailey & J. M. Borwein (2012), Stoneham normality of S (External input for discrepancy transfers and normal-core controls); S. Krisman, Hexagon 2612.00426v1 (2026) (External input for common-grid eventual agreement and diverging shifted counts); R. Marcovecchio (2009) (External input for without-Krisman logarithmic lag lower bound)
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase60_w1_b1_log_astra.py](../scripts/phase60_w1_b1_log_astra.py) · [phase60_w1_b2_log_sol.py](../scripts/phase60_w1_b2_log_sol.py) · [phase60_w2_ex_log_ab_astra.py](../scripts/phase60_w2_ex_log_ab_astra.py) · [phase60_hail_log.py](../scripts/phase60_hail_log.py)
 - **Related:** [GF-508](#gf-508) · [GF-515](#gf-515) · [GF-521](#gf-521) · [GF-522](#gf-522) · [GF-524](#gf-524)
 
@@ -12209,6 +12250,7 @@ Direct native-arithmetic results for π (`BC-08`; `OB-07` open) and *e* (`BC-16`
 
 - **Proof:** [w1-e-direct-pie-astra.md](../notes/phase60/w1-e-direct-pie-astra.md) · [r1-e-direct-pie-review-neon.md](../notes/phase60/r1-e-direct-pie-review-neon.md) · [w2-ex-pi-ae-astra.md](../notes/phase60/w2-ex-pi-ae-astra.md) · [r2-ex-pi-ae-review-neon.md](../notes/phase60/r2-ex-pi-ae-review-neon.md)
 - **External inputs:** D. Zeilberger & W. Zudilin (2020), μ(π) < 7.103205334138 (published External input); L. Euler (1744) continued fraction of e (published External input); Y.-K. Yu, Hexagon 2612.00356v3 (2026) (External input for superlogarithmic/proportional-window π upgrade only)
+- **Provisional:** This result rests on a source not yet published after refereeing: Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase60_w1_e_direct_pie_astra.py](../scripts/phase60_w1_e_direct_pie_astra.py) · [phase60_w2_ex_pi_ae_astra.py](../scripts/phase60_w2_ex_pi_ae_astra.py)
 - **Related:** [GF-510](#gf-510) · [GF-516](#gf-516) · [GF-522](#gf-522) · [GF-524](#gf-524)
 
@@ -12226,6 +12268,7 @@ Establishes the full sharpness and end-to-end formalization package of Candidate
 - **Fully qualified:** `NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness`, `NormalityChecker.Phase61DiscrepancySharpness.exists_discrepancy_sharpness`
 - **Proof:** [w1-p1-sharpness-twosided-astra.md](../notes/phase61/w1-p1-sharpness-twosided-astra.md) · [r1-p1-sharpness-review-neon.md](../notes/phase61/r1-p1-sharpness-review-neon.md) · [w1-f1-lean-compositions-sol.md](../notes/phase61/w1-f1-lean-compositions-sol.md) · [r1-f1-lean-comp-review-neon.md](../notes/phase61/r1-f1-lean-comp-review-neon.md) · [w1-f2-lean-sharpness-sol.md](../notes/phase61/w1-f2-lean-sharpness-sol.md) · [r1-f2-lean-sharpness-review-neon.md](../notes/phase61/r1-f2-lean-sharpness-review-neon.md) · [w1-l-lit-novelty-neon.md](../notes/phase61/w1-l-lit-novelty-neon.md) · [r1-l-lit-novelty-review-sol.md](../notes/phase61/r1-l-lit-novelty-review-sol.md) · [r1-l-recheck-sol.md](../notes/phase61/r1-l-recheck-sol.md) · [r3-paper-positive-review-neon.md](../notes/phase61/r3-paper-positive-review-neon.md) · [r3-paper-sharpness-meta-review-neon.md](../notes/phase61/r3-paper-sharpness-meta-review-neon.md)
 - **External inputs:** Y.-K. Yu, Hexagon 2612.00356v3 / arXiv:2612.06532v1 (commit 96ae451c, unrefereed External input for π composition) and arXiv:2612.11441v1 §6.4 (credit for prime-part center grouping) S. Krisman, Hexagon 2612.00426v1 (commit 7c531763, unrefereed External input for log 2 composition) and Hexagon 2612.00577v1 P. G. L. Dirichlet (1842) (classical External input for μ(y) ≥ 2 alongside kernel-verified μ(y) ≤ 2)
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Shawn Krisman, Hexagon 2612.00577v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint); Yin-Kai Yu, arXiv:2612.06532v1 (preprint); Yin-Kai Yu, arXiv:2612.11441v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase61_w1_p1_sharpness_astra.py](../scripts/phase61_w1_p1_sharpness_astra.py) · [independent_check.py](../papers/candidate-s-radix-discrepancy-gap-v1/independent_check.py)
 - **Related:** [GF-501](#gf-501) · [GF-524](#gf-524) · [GF-528](#gf-528)
 
@@ -12241,6 +12284,7 @@ Advances the base-4 Stoneham-clock analysis of ln 2 (`BC-09`; `OB-12` and *D*<su
 
 - **Proof:** [w1-a1-ln2-taylor-sol.md](../notes/phase61/w1-a1-ln2-taylor-sol.md) · [r1-a1-ln2-taylor-review-neon.md](../notes/phase61/r1-a1-ln2-taylor-review-neon.md) · [w1-a2-ln2-info-astra.md](../notes/phase61/w1-a2-ln2-info-astra.md) · [r1-a2-ln2-info-review-neon.md](../notes/phase61/r1-a2-ln2-info-review-neon.md) · [w2-ex-ln2-a1a2-sol.md](../notes/phase61/w2-ex-ln2-a1a2-sol.md) · [r2-ex-ln2-review-neon.md](../notes/phase61/r2-ex-ln2-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase61/w1-hail-engine-sol.md) · [r1-hail-review-neon.md](../notes/phase61/r1-hail-review-neon.md)
 - **External inputs:** D. H. Bailey & J. M. Borwein (2012), Nonnormality of Stoneham constants, Thm 1 (published External input) S. Krisman, Hexagon 2612.00426v1 / 2612.00577v1 (2026) (unrefereed External input)
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Shawn Krisman, Hexagon 2612.00577v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase61_w1_a1_ln2_sol.py](../scripts/phase61_w1_a1_ln2_sol.py) · [phase61_w1_a2_ln2_astra.py](../scripts/phase61_w1_a2_ln2_astra.py) · [phase61_w2_ex_ln2_a1a2_sol.py](../scripts/phase61_w2_ex_ln2_a1a2_sol.py) · [phase61_hail_ln2.py](../scripts/phase61_hail_ln2.py)
 - **Related:** [GF-524](#gf-524) · [GF-525](#gf-525) · [GF-530](#gf-530)
 
@@ -12271,6 +12315,7 @@ Advances direct native-arithmetic analysis of π (`BC-08`; `OB-07`, *D*<sup>−<
 
 - **Proof:** [w1-c-pi-machin-sol.md](../notes/phase61/w1-c-pi-machin-sol.md) · [r1-c-pi-machin-review-neon.md](../notes/phase61/r1-c-pi-machin-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase61/w1-hail-engine-sol.md) · [r1-hail-review-neon.md](../notes/phase61/r1-hail-review-neon.md)
 - **External inputs:** Y.-K. Yu, arXiv:2612.11441v1 (2026), Thm 1.1 (unrefereed External input) Prime Number Theorem in arithmetic progressions (published External input)
+- **Provisional:** This result rests on a source not yet published after refereeing: Yin-Kai Yu, arXiv:2612.11441v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase61_w1_c_pi_sol.py](../scripts/phase61_w1_c_pi_sol.py) · [phase61_hail_pi.py](../scripts/phase61_hail_pi.py)
 - **Related:** [GF-524](#gf-524) · [GF-528](#gf-528) · [GF-530](#gf-530)
 
@@ -12316,6 +12361,7 @@ Advances the base-4 Stoneham-clock and unadjusted `atanh(1/3)` analysis of ln 2 
 
 - **Proof:** [w1-b1-ln2-pairs-sol.md](../notes/phase62/w1-b1-ln2-pairs-sol.md) · [r1-b1-ln2-pairs-review-neon.md](../notes/phase62/r1-b1-ln2-pairs-review-neon.md) · [w1-b2-ln2-adversarial-astra.md](../notes/phase62/w1-b2-ln2-adversarial-astra.md) · [r1-b2-ln2-adversarial-review-neon.md](../notes/phase62/r1-b2-ln2-adversarial-review-neon.md) · [w2-ex-ln2-b-astra.md](../notes/phase62/w2-ex-ln2-b-astra.md) · [r2-ex-ln2-b-review-neon.md](../notes/phase62/r2-ex-ln2-b-review-neon.md) · [w1-hail-engine-sol.md](../notes/phase62/w1-hail-engine-sol.md) · [r1-hail-review-neon.md](../notes/phase62/r1-hail-review-neon.md)
 - **External inputs:** D. H. Bailey & J. M. Borwein (2012), Nonnormality of Stoneham constants, Thm 1 (published External input) S. Krisman, Hexagon 2612.00577v1 (2026), Thm 1.1 (unrefereed External input)
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00577v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase62_w1_b1_ln2_pairs_sol.py](../scripts/phase62_w1_b1_ln2_pairs_sol.py) · [phase62_w1_b2_ln2_adversarial_astra.py](../scripts/phase62_w1_b2_ln2_adversarial_astra.py) · [phase62_w2_ex_ln2_b_astra.py](../scripts/phase62_w2_ex_ln2_b_astra.py) · [phase62_hail_ln2.py](../scripts/phase62_hail_ln2.py)
 - **Related:** [GF-525](#gf-525) · [GF-531](#gf-531)
 
@@ -12453,6 +12499,7 @@ Establishes Appendix C1 with explicit finite two-sided inequalities and isolates
 
 - **Proof:** [w1-lp-ln2-pi-opus.md](../notes/phase64/w1-lp-ln2-pi-opus.md) · [r1-lp-ln2-pi-review-sol.md](../notes/phase64/r1-lp-ln2-pi-review-sol.md)
 - **External inputs:** Yu (2026) and Krisman (2026) unrefereed External inputs cited only for transferring the prior Phase 61 (log N)² rate to F_N; all new C1 and common-share inequalities use zero external inputs
+- **Provisional:** This result rests on sources not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint); Yin-Kai Yu, Hexagon 2612.00356v3 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase64_w1_lp_ln2_pi_opus.py](../scripts/phase64_w1_lp_ln2_pi_opus.py)
 - **Related:** [GF-524](#gf-524) · [GF-545](#gf-545) · [GF-548](#gf-548)
 
@@ -12482,6 +12529,7 @@ Audits and composes three parts of OpenAI's 12 December 2026 Lean release (`open
 
 - **Proof:** [add1-abc-composition-opus.md](../notes/phase64/add1-abc-composition-opus.md) · [r1-add1-abc-review-sol.md](../notes/phase64/r1-add1-abc-review-sol.md) · [add2-curve-periods-astra.md](../notes/phase64/add2-curve-periods-astra.md) · [r1-add2-curve-periods-review-opus.md](../notes/phase64/r1-add2-curve-periods-review-opus.md) · [add3-vojta-shifted-norm-opus.md](../notes/phase64/add3-vojta-shifted-norm-opus.md) · [r1-add3-vojta-review-astra.md](../notes/phase64/r1-add3-vojta-review-astra.md) · [abc-polar-check.md](../notes/phase65/abc-polar-check.md)
 - **External inputs:** OpenAI math (12 Dec 2026, commit 0a7d702ba75db81ba09de7600adeefcd637588c1, unrefereed External input): OAI.NumberTheory.ABC.Main (Sutherland-checked ClassicalABC), CurvePeriods.integer_subspace, MixedTate.algebraicIndependent_pi_primeLogs, Vojta.truncated_height_inequality, ExtendedRiemannHypothesis (CurvePeriods/MixedTate/Vojta/GRH outside Sutherland's ABC checks); Schlickewei p-adic Subspace Theorem (Evertse 2011 Thm 1.1, published External input)
+- **Provisional:** This result rests on a source not yet published after refereeing: OpenAI, commit 0a7d702ba75db81ba09de7600adeefcd637588c1 (unrefereed public claim). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase64_add2_curve_periods_astra.py](../scripts/phase64_add2_curve_periods_astra.py) · [phase64_add3_vojta_shifted_norm_opus.py](../scripts/phase64_add3_vojta_shifted_norm_opus.py)
 - **Related:** [GF-48](#gf-48) · [GF-56](#gf-56) · [GF-519](#gf-519) · [GF-524](#gf-524) · [GF-543](#gf-543)
 
@@ -12547,6 +12595,7 @@ Formalizes the zero-external-input core of the Phase 65 Schanuel addendum (`Phas
 - **Fully qualified:** `NormalityChecker.Phase65JointDigits.recurrent_affFull`, `NormalityChecker.Phase65JointDigits.recurrent_affFull_signed`, `NormalityChecker.Phase65JointDigits.sparse_sharp`, `NormalityChecker.Phase65JointDigits.window_affFull`, `NormalityChecker.Phase65JointDigits.window_multiplicity`, `NormalityChecker.Phase65JointDigits.departures_div_log_tendsto`, `NormalityChecker.Phase65JointDigits.chain_has_spanning_window`, `NormalityChecker.Phase65JointDigits.chain_has_spanning_window_threshold`, `NormalityChecker.Phase65JointDigits.window_affFull_of_mixed`, `NormalityChecker.Phase65JointDigits.obstruction`, `NormalityChecker.Phase65JointDigits.distInt_lt_of_agree`, `NormalityChecker.Phase65JointDigits.exists_agree_of_distInt_lt`, `NormalityChecker.Phase65JointDigits.disagree_div_log_uniform`, `NormalityChecker.Phase65JointDigits.e_pi_log2_algebraicIndependent`
 - **Proof:** [w1-add-schanuel-joint-opus.md](../notes/phase65/w1-add-schanuel-joint-opus.md) · [r1-add-schanuel-review-sol.md](../notes/phase65/r1-add-schanuel-review-sol.md) · [r1-add-schanuel-recheck-sol.md](../notes/phase65/r1-add-schanuel-recheck-sol.md) · [w3-lean-joint-digits-sol.md](../notes/phase65/w3-lean-joint-digits-sol.md) · [r3-lean-joint-digits-review-neon.md](../notes/phase65/r3-lean-joint-digits-review-neon.md)
 - **External inputs:** OpenAI math (commit 0a7d702ba75db81ba09de7600adeefcd637588c1, unrefereed External input): Schanuel S and curve-period integer_subspace C enter Phase65JointDigits.lean strictly as explicit Prop hypotheses, never axioms; A. Baker (1975, Theorem 3.1, published External input) used only for the optional inhomogeneous Baker note in w1-add-schanuel-joint-opus.md
+- **Provisional:** This result rests on a source not yet published after refereeing: OpenAI, commit 0a7d702ba75db81ba09de7600adeefcd637588c1 (unrefereed public claim). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [phase65_w1_add_schanuel_joint_opus.py](../scripts/phase65_w1_add_schanuel_joint_opus.py)
 - **Related:** [GF-548](#gf-548) · [GF-555](#gf-555) · [GF-563](#gf-563)
 

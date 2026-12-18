@@ -61,6 +61,42 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(numbers, sorted(numbers))
 
 
+class ExternalSourceTests(unittest.TestCase):
+    SOURCES = {
+        "pre": {"key": "pre", "authors": "A. Author", "identifier": "arXiv:2501.00001v1", "review_status": "preprint"},
+        "pub": {"key": "pub", "authors": "B. Author", "identifier": "arXiv:2501.00002", "review_status": "published"},
+        "claim": {"key": "claim", "authors": "C. Author", "identifier": "commit abc", "review_status": "unrefereed-claim"},
+    }
+
+    def test_provisional_only_for_unpublished_sources(self):
+        self.assertEqual(portal.provisional_text({"input_sources": ["pub"]}, self.SOURCES), "")
+        self.assertEqual(portal.provisional_text({}, self.SOURCES), "")
+        text = portal.provisional_text({"input_sources": ["pub", "pre", "claim"]}, self.SOURCES)
+        self.assertIn("sources not yet published", text)
+        self.assertIn("A. Author, arXiv:2501.00001v1 (preprint)", text)
+        self.assertIn("unrefereed public claim", text)
+        self.assertNotIn("B. Author", text)
+
+    def test_register_validates_and_every_preprint_mention_is_mapped(self):
+        sources = portal.external.load_register()
+        self.assertEqual(portal.external.validate(sources), [])
+        keys = {s["key"] for s in sources}
+        results, _ = portal.load_registry()
+        for r in results:
+            for k in r.get("input_sources", []):
+                self.assertIn(k, keys, r["id"])
+            text = " ".join(r["inputs"] if isinstance(r.get("inputs"), list) else [r.get("inputs", "")])
+            if portal.PREPRINT_RE.search(text):
+                self.assertIn("input_sources", r, r["id"])
+
+    def test_validate_rejects_published_without_reference(self):
+        bad = [{"key": "x", "authors": "A", "title": "T", "identifier": "arXiv:1", "kind": "arxiv",
+                "review_status": "published", "checked": "2026-12-17"}]
+        self.assertTrue(any("published_ref or doi" in e for e in portal.external.validate(bad)))
+        bad[0]["review_status"] = "refereed"
+        self.assertTrue(any("review_status" in e for e in portal.external.validate(bad)))
+
+
 def paper(**kw):
     base = {"number": "I", "dir": "papers/01-x", "title": "T", "families": ["ST"], "principal": ["ST-01"],
             "status": "internally reviewed", "abstract": "A"}
